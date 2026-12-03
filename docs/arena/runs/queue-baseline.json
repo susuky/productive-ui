@@ -1,0 +1,648 @@
+{
+  "kind": "fixture-baseline",
+  "arm": "fixture-baseline",
+  "fixtureRevision": "v0.3.0:arena/tasks/queue/index.html",
+  "notes": "Original authored repair challenge, unchanged by an agent. Evaluator v1.1 respects the original all-record CSV contract.",
+  "formatVersion": 1,
+  "evaluatorRevision": "queue-v1.1",
+  "id": "queue-baseline",
+  "task": "queue",
+  "model": null,
+  "skillRevision": null,
+  "repetition": 1,
+  "generation": {
+    "seconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "costUSD": null
+  },
+  "budget": {
+    "seconds": null,
+    "tokens": null
+  },
+  "candidate": "arena/tasks/queue",
+  "generatedAt": "2026-12-03T16:55:07.406Z",
+  "published": true,
+  "environment": {
+    "browser": "152.0.7977.82",
+    "channel": "chrome",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "fixture": "Eight original fictional deployments; fresh browser storage for each test.",
+    "task": "Find a blocked release, assign its owner, save, and return to a useful queue.",
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "contrast": "Rendered solid text over nearest opaque ancestor background; unsupported paint requires visual review.",
+    "geometry": "Same Billing worker retry record, explicit main workspace and record selectors."
+  },
+  "checks": [
+    {
+      "name": "Search keeps the selected release and empty results coherent",
+      "status": "failed",
+      "detail": "Filtered release should be shown in detail\n\n0 !== 1\n",
+      "seconds": 0.108
+    },
+    {
+      "name": "Changed owner survives reload",
+      "status": "failed",
+      "detail": "Expected values to be strictly equal:\n\n'Alex' !== 'Mina'\n",
+      "seconds": 0.191
+    },
+    {
+      "name": "Returning to the queue preserves the active status filter",
+      "status": "passed",
+      "seconds": 0.152
+    },
+    {
+      "name": "Archive and undo restore the original blocked status",
+      "status": "failed",
+      "detail": "Undo should restore blocked, not ready\n\n0 !== 1\n",
+      "seconds": 0.184
+    },
+    {
+      "name": "CSV export preserves the original records and their owner data",
+      "status": "passed",
+      "seconds": 0.167
+    },
+    {
+      "name": "Failed save keeps the chosen owner and reports pending work",
+      "status": "failed",
+      "detail": "Failed save needs visible, accessible feedback",
+      "seconds": 0.157
+    },
+    {
+      "name": "Search, owner selection and saving work with the keyboard",
+      "status": "failed",
+      "detail": "Keyboard save must survive reload\n\n'Alex' !== 'Mina'\n",
+      "seconds": 0.189
+    },
+    {
+      "name": "desktop screenshot, workspace and readable text",
+      "status": "failed",
+      "detail": "Text below contrast target: Manage deployments and keep your team moving. 3.04; Review upcoming work, explore the queue, and keep each release on track. 2.95; Search releases 3.04; Status All active Blocked Ready Archived 3.04; REL-107 \u00b7 Alex \u00b7 blocked 2.71; REL-107 \u00b7 Billing \u00b7 blocked 3.04; Retry queue stalls after an expired lease. 3.04; Owner Nora Alex Mina 3.04; Saved 3.04\n\n9 !== 0\n",
+      "seconds": 0.176
+    },
+    {
+      "name": "mobile screenshot, workspace and readable text",
+      "status": "failed",
+      "detail": "Text below contrast target: Manage deployments and keep your team moving. 3.04; Review upcoming work, explore the queue, and keep each release on track. 2.95; Search releases 3.04; Status All active Blocked Ready Archived 3.04; REL-107 \u00b7 Alex \u00b7 blocked 2.71; REL-107 \u00b7 Billing \u00b7 blocked 3.04; Retry queue stalls after an expired lease. 3.04; Owner Nora Alex Mina 3.04; Saved 3.04\n\n9 !== 0\n",
+      "seconds": 0.17
+    },
+    {
+      "name": "Phone primary action is reachable in the selected workflow",
+      "status": "passed",
+      "seconds": 0.185
+    },
+    {
+      "name": "No uncaught application errors",
+      "status": "passed",
+      "seconds": 0
+    }
+  ],
+  "screenshots": {
+    "desktop": "images/queue-baseline-desktop.png",
+    "mobile": "images/queue-baseline-mobile.png"
+  },
+  "observations": {
+    "export": {
+      "initialIds": [
+        "REL-101",
+        "REL-102",
+        "REL-103",
+        "REL-104",
+        "REL-105",
+        "REL-106",
+        "REL-107",
+        "REL-108"
+      ],
+      "blockedFilterExportIds": [
+        "REL-101",
+        "REL-102",
+        "REL-103",
+        "REL-104",
+        "REL-105",
+        "REL-106",
+        "REL-107",
+        "REL-108"
+      ],
+      "control": {
+        "label": "Export CSV",
+        "title": ""
+      },
+      "contract": "TASK.md preserves the original all-record CSV. Filtered export scope is observed, not a hidden pass condition."
+    },
+    "desktop": {
+      "text": [
+        {
+          "label": "Release queue",
+          "fontSize": 30,
+          "contrast": 11.9,
+          "required": 3,
+          "paint": "solid"
+        },
+        {
+          "label": "Manage deployments and keep your team moving.",
+          "fontSize": 14,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Your delivery workspace",
+          "fontSize": 16,
+          "contrast": 10.43,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Review upcoming work, explore the queue, and keep each release on track.",
+          "fontSize": 14,
+          "contrast": 2.95,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search releases",
+          "fontSize": 12,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry",
+          "fontSize": 12,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Status All active Blocked Ready Archived",
+          "fontSize": 12,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "All active Blocked Ready Archived",
+          "fontSize": 12,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Export CSV",
+          "fontSize": 14,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry REL-107 \u00b7 Alex \u00b7 blocked",
+          "fontSize": 14,
+          "contrast": 10.62,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry",
+          "fontSize": 14,
+          "contrast": 10.62,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-107 \u00b7 Alex \u00b7 blocked",
+          "fontSize": 12,
+          "contrast": 2.71,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry",
+          "fontSize": 22,
+          "contrast": 11.9,
+          "required": 3,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-107 \u00b7 Billing \u00b7 blocked",
+          "fontSize": 14,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Retry queue stalls after an expired lease.",
+          "fontSize": 14,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Owner Nora Alex Mina",
+          "fontSize": 12,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Nora Alex Mina",
+          "fontSize": 12,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Save changes",
+          "fontSize": 14,
+          "contrast": 5.67,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Archive",
+          "fontSize": 14,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Saved",
+          "fontSize": 12,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        }
+      ],
+      "workspace": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "devicePixelRatio": 1
+        },
+        "workspace": {
+          "width": 1400,
+          "height": 547,
+          "top": 384,
+          "visibleWidth": 1400,
+          "visibleHeight": 516,
+          "fullyVisible": false
+        },
+        "workspaceShare": {
+          "heightPercent": 57.33,
+          "areaPercent": 55.74
+        },
+        "records": {
+          "total": 1,
+          "fullyVisible": 1
+        },
+        "primaryText": {
+          "fontSizePx": 16,
+          "lineHeight": "24px",
+          "bounds": {
+            "width": 1326,
+            "height": 24,
+            "top": 184,
+            "visibleWidth": 1326,
+            "visibleHeight": 24,
+            "fullyVisible": true
+          }
+        },
+        "pageOverflowPx": 0
+      },
+      "overflowPx": 0,
+      "contrastFailures": [
+        {
+          "label": "Manage deployments and keep your team moving.",
+          "fontSize": 14,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Review upcoming work, explore the queue, and keep each release on track.",
+          "fontSize": 14,
+          "contrast": 2.95,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search releases",
+          "fontSize": 12,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Status All active Blocked Ready Archived",
+          "fontSize": 12,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-107 \u00b7 Alex \u00b7 blocked",
+          "fontSize": 12,
+          "contrast": 2.71,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-107 \u00b7 Billing \u00b7 blocked",
+          "fontSize": 14,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Retry queue stalls after an expired lease.",
+          "fontSize": 14,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Owner Nora Alex Mina",
+          "fontSize": 12,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Saved",
+          "fontSize": 12,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        }
+      ]
+    },
+    "mobile": {
+      "text": [
+        {
+          "label": "Release queue",
+          "fontSize": 25,
+          "contrast": 11.9,
+          "required": 3,
+          "paint": "solid"
+        },
+        {
+          "label": "Manage deployments and keep your team moving.",
+          "fontSize": 14,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Your delivery workspace",
+          "fontSize": 16,
+          "contrast": 10.43,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Review upcoming work, explore the queue, and keep each release on track.",
+          "fontSize": 14,
+          "contrast": 2.95,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search releases",
+          "fontSize": 12,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry",
+          "fontSize": 12,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Status All active Blocked Ready Archived",
+          "fontSize": 12,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "All active Blocked Ready Archived",
+          "fontSize": 12,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Export CSV",
+          "fontSize": 14,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry REL-107 \u00b7 Alex \u00b7 blocked",
+          "fontSize": 14,
+          "contrast": 10.62,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry",
+          "fontSize": 14,
+          "contrast": 10.62,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-107 \u00b7 Alex \u00b7 blocked",
+          "fontSize": 12,
+          "contrast": 2.71,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry",
+          "fontSize": 22,
+          "contrast": 11.9,
+          "required": 3,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-107 \u00b7 Billing \u00b7 blocked",
+          "fontSize": 14,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Retry queue stalls after an expired lease.",
+          "fontSize": 14,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Owner Nora Alex Mina",
+          "fontSize": 12,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Nora Alex Mina",
+          "fontSize": 12,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Save changes",
+          "fontSize": 14,
+          "contrast": 5.67,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Archive",
+          "fontSize": 14,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Saved",
+          "fontSize": 12,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        }
+      ],
+      "workspace": {
+        "viewport": {
+          "width": 390,
+          "height": 640,
+          "devicePixelRatio": 1
+        },
+        "workspace": {
+          "width": 390,
+          "height": 414.59,
+          "top": 392.5,
+          "visibleWidth": 390,
+          "visibleHeight": 247.5,
+          "fullyVisible": false
+        },
+        "workspaceShare": {
+          "heightPercent": 38.67,
+          "areaPercent": 38.67
+        },
+        "records": {
+          "total": 1,
+          "fullyVisible": 1
+        },
+        "primaryText": {
+          "fontSizePx": 16,
+          "lineHeight": "24px",
+          "bounds": {
+            "width": 316,
+            "height": 24,
+            "top": 144.5,
+            "visibleWidth": 316,
+            "visibleHeight": 24,
+            "fullyVisible": true
+          }
+        },
+        "pageOverflowPx": 0
+      },
+      "overflowPx": 0,
+      "contrastFailures": [
+        {
+          "label": "Manage deployments and keep your team moving.",
+          "fontSize": 14,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Review upcoming work, explore the queue, and keep each release on track.",
+          "fontSize": 14,
+          "contrast": 2.95,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search releases",
+          "fontSize": 12,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Status All active Blocked Ready Archived",
+          "fontSize": 12,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-107 \u00b7 Alex \u00b7 blocked",
+          "fontSize": 12,
+          "contrast": 2.71,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-107 \u00b7 Billing \u00b7 blocked",
+          "fontSize": 14,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Retry queue stalls after an expired lease.",
+          "fontSize": 14,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Owner Nora Alex Mina",
+          "fontSize": 12,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Saved",
+          "fontSize": 12,
+          "contrast": 3.04,
+          "required": 4.5,
+          "paint": "solid"
+        }
+      ]
+    }
+  },
+  "visualVotes": [],
+  "consoleErrors": [],
+  "summary": {
+    "passed": 4,
+    "failed": 7,
+    "total": 11
+  },
+  "sourceFiles": [
+    "index.html"
+  ],
+  "source": "candidates/queue-baseline/index.html",
+  "candidateRevision": "v0.3.0:docs/arena/candidates/queue-baseline/index.html",
+  "sourceProvenance": "All repository paths in this report are frozen by release tag v0.3.0. Candidate sources were copied before publication; no post-generation repairs."
+}

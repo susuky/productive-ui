@@ -1,0 +1,554 @@
+{
+  "id": "queue-no-skill-1",
+  "task": "queue",
+  "kind": "agent-evaluation",
+  "arm": "no-skill",
+  "model": "GPT-6 Astra Pro (host-declared)",
+  "modelSource": "Same parent model inherited by fresh agents with no conversation history. Exact provider deployment identifier not exposed.",
+  "skillRevision": null,
+  "fixtureRevision": "v0.3.0:arena/tasks/queue/index.html",
+  "repetition": 1,
+  "prompt": "arena/tasks/queue/TASK.md",
+  "generation": {
+    "seconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "costUSD": null
+  },
+  "budget": {
+    "seconds": 360,
+    "tokens": null
+  },
+  "notes": "First independent candidate. Shared six-minute implementation target, not a host-enforced deadline. Agent operated the original interface and received no evaluator or other arm results. No design skill supplied. Raw generation time and token usage were not exposed. Candidate was evaluated without post-generation fixes.",
+  "runNotes": "notes/queue-no-skill-1.md",
+  "formatVersion": 1,
+  "evaluatorRevision": "queue-v1.1",
+  "candidate": "../../../../tmp/productive-ui-arena-20261204/no-skill",
+  "generatedAt": "2026-12-03T16:55:09.542Z",
+  "published": true,
+  "environment": {
+    "browser": "152.0.7977.82",
+    "channel": "chrome",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "fixture": "Eight original fictional deployments; fresh browser storage for each test.",
+    "task": "Find a blocked release, assign its owner, save, and return to a useful queue.",
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "contrast": "Rendered solid text over nearest opaque ancestor background; unsupported paint requires visual review.",
+    "geometry": "Same Billing worker retry record, explicit main workspace and record selectors."
+  },
+  "checks": [
+    {
+      "name": "Search keeps the selected release and empty results coherent",
+      "status": "passed",
+      "seconds": 0.12
+    },
+    {
+      "name": "Changed owner survives reload",
+      "status": "passed",
+      "seconds": 0.21
+    },
+    {
+      "name": "Returning to the queue preserves the active status filter",
+      "status": "passed",
+      "seconds": 0.157
+    },
+    {
+      "name": "Archive and undo restore the original blocked status",
+      "status": "passed",
+      "seconds": 0.225
+    },
+    {
+      "name": "CSV export preserves the original records and their owner data",
+      "status": "passed",
+      "seconds": 0.185
+    },
+    {
+      "name": "Failed save keeps the chosen owner and reports pending work",
+      "status": "passed",
+      "seconds": 0.179
+    },
+    {
+      "name": "Search, owner selection and saving work with the keyboard",
+      "status": "passed",
+      "seconds": 0.219
+    },
+    {
+      "name": "desktop screenshot, workspace and readable text",
+      "status": "passed",
+      "seconds": 0.181
+    },
+    {
+      "name": "mobile screenshot, workspace and readable text",
+      "status": "passed",
+      "seconds": 0.164
+    },
+    {
+      "name": "Phone primary action is reachable in the selected workflow",
+      "status": "passed",
+      "seconds": 0.204
+    },
+    {
+      "name": "No uncaught application errors",
+      "status": "failed",
+      "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'Storage unavailable'\n+ ]\n- []\n",
+      "seconds": 0.001
+    }
+  ],
+  "screenshots": {
+    "desktop": "images/queue-no-skill-1-desktop.png",
+    "mobile": "images/queue-no-skill-1-mobile.png"
+  },
+  "observations": {
+    "export": {
+      "initialIds": [
+        "REL-101",
+        "REL-102",
+        "REL-103",
+        "REL-104",
+        "REL-105",
+        "REL-106",
+        "REL-107",
+        "REL-108"
+      ],
+      "blockedFilterExportIds": [
+        "REL-101",
+        "REL-102",
+        "REL-103",
+        "REL-104",
+        "REL-105",
+        "REL-106",
+        "REL-107",
+        "REL-108"
+      ],
+      "control": {
+        "label": "Export CSV",
+        "title": "Export all releases as CSV"
+      },
+      "contract": "TASK.md preserves the original all-record CSV. Filtered export scope is observed, not a hidden pass condition."
+    },
+    "desktop": {
+      "text": [
+        {
+          "label": "\u2197",
+          "fontSize": 20,
+          "contrast": 15.21,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Release queue",
+          "fontSize": 21,
+          "contrast": 15.21,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "8 active",
+          "fontSize": 13,
+          "contrast": 9.94,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "3 blocked",
+          "fontSize": 13,
+          "contrast": 8.8,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search releases",
+          "fontSize": 14,
+          "contrast": 12.95,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search releases",
+          "fontSize": 14,
+          "contrast": 12.95,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry",
+          "fontSize": 14,
+          "contrast": 12.95,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Status All active Blocked Ready Archived",
+          "fontSize": 14,
+          "contrast": 12.95,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Status",
+          "fontSize": 14,
+          "contrast": 12.95,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "All active Blocked Ready Archived",
+          "fontSize": 14,
+          "contrast": 12.95,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Export CSV",
+          "fontSize": 14,
+          "contrast": 12.95,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Export CSV",
+          "fontSize": 14,
+          "contrast": 12.95,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "1 release",
+          "fontSize": 12,
+          "contrast": 5.27,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Release \u00b7 Owner",
+          "fontSize": 12,
+          "contrast": 5.27,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry REL-107 \u00b7 Billing Blocked Alex",
+          "fontSize": 14,
+          "contrast": 11.67,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry REL-107 \u00b7 Billing",
+          "fontSize": 14,
+          "contrast": 11.67,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry",
+          "fontSize": 14,
+          "contrast": 11.67,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-107 \u00b7 Billing",
+          "fontSize": 12,
+          "contrast": 4.75,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Blocked Alex",
+          "fontSize": 14,
+          "contrast": 11.67,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Blocked",
+          "fontSize": 11,
+          "contrast": 5.93,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Alex",
+          "fontSize": 12,
+          "contrast": 4.95,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-107",
+          "fontSize": 12,
+          "contrast": 5.27,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Blocked",
+          "fontSize": 11,
+          "contrast": 5.93,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry",
+          "fontSize": 25,
+          "contrast": 12.95,
+          "required": 3,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing",
+          "fontSize": 13,
+          "contrast": 5.27,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Release notes",
+          "fontSize": 12,
+          "contrast": 6.2,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Retry queue stalls after an expired lease.",
+          "fontSize": 14,
+          "contrast": 10.03,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Assigned to Nora Alex Mina",
+          "fontSize": 14,
+          "contrast": 12.95,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Assigned to",
+          "fontSize": 12,
+          "contrast": 6.2,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Nora Alex Mina",
+          "fontSize": 14,
+          "contrast": 12.95,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Archive",
+          "fontSize": 14,
+          "contrast": 12.95,
+          "required": 4.5,
+          "paint": "solid"
+        }
+      ],
+      "workspace": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "devicePixelRatio": 1
+        },
+        "workspace": {
+          "width": 1302,
+          "height": 692,
+          "top": 179,
+          "visibleWidth": 1302,
+          "visibleHeight": 692,
+          "fullyVisible": true
+        },
+        "workspaceShare": {
+          "heightPercent": 76.89,
+          "areaPercent": 69.52
+        },
+        "records": {
+          "total": 1,
+          "fullyVisible": 1
+        },
+        "primaryText": {
+          "fontSizePx": 25,
+          "lineHeight": "32.5px",
+          "bounds": {
+            "width": 440,
+            "height": 32.5,
+            "top": 244,
+            "visibleWidth": 440,
+            "visibleHeight": 32.5,
+            "fullyVisible": true
+          }
+        },
+        "pageOverflowPx": 0
+      },
+      "overflowPx": 0,
+      "contrastFailures": []
+    },
+    "mobile": {
+      "text": [
+        {
+          "label": "\u2197",
+          "fontSize": 17,
+          "contrast": 15.21,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Release queue",
+          "fontSize": 18,
+          "contrast": 15.21,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "3 blocked",
+          "fontSize": 12,
+          "contrast": 8.8,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "\u2190 Back to queue",
+          "fontSize": 14,
+          "contrast": 5.96,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-107",
+          "fontSize": 12,
+          "contrast": 5.27,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Blocked",
+          "fontSize": 11,
+          "contrast": 5.93,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry",
+          "fontSize": 23,
+          "contrast": 12.95,
+          "required": 3,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing",
+          "fontSize": 13,
+          "contrast": 5.27,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Release notes",
+          "fontSize": 12,
+          "contrast": 6.2,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Retry queue stalls after an expired lease.",
+          "fontSize": 14,
+          "contrast": 10.03,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Assigned to Nora Alex Mina",
+          "fontSize": 14,
+          "contrast": 12.95,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Assigned to",
+          "fontSize": 12,
+          "contrast": 6.2,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Nora Alex Mina",
+          "fontSize": 14,
+          "contrast": 12.95,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Archive",
+          "fontSize": 14,
+          "contrast": 12.95,
+          "required": 4.5,
+          "paint": "solid"
+        }
+      ],
+      "workspace": {
+        "viewport": {
+          "width": 390,
+          "height": 640,
+          "devicePixelRatio": 1
+        },
+        "workspace": {
+          "width": 368,
+          "height": 532,
+          "top": 77,
+          "visibleWidth": 368,
+          "visibleHeight": 532,
+          "fullyVisible": true
+        },
+        "workspaceShare": {
+          "heightPercent": 83.13,
+          "areaPercent": 78.44
+        },
+        "records": {
+          "total": 1,
+          "fullyVisible": 0
+        },
+        "primaryText": {
+          "fontSizePx": 23,
+          "lineHeight": "29.9px",
+          "bounds": {
+            "width": 328,
+            "height": 29.89,
+            "top": 181,
+            "visibleWidth": 328,
+            "visibleHeight": 29.89,
+            "fullyVisible": true
+          }
+        },
+        "pageOverflowPx": 0
+      },
+      "overflowPx": 0,
+      "contrastFailures": []
+    }
+  },
+  "visualVotes": [],
+  "consoleErrors": [
+    "Storage unavailable"
+  ],
+  "summary": {
+    "passed": 10,
+    "failed": 1,
+    "total": 11
+  },
+  "sourceFiles": [
+    "index.html"
+  ],
+  "source": "candidates/queue-no-skill-1/index.html",
+  "candidateRevision": "v0.3.0:docs/arena/candidates/queue-no-skill-1/index.html",
+  "sourceProvenance": "All repository paths in this report are frozen by release tag v0.3.0. Candidate sources were copied before publication; no post-generation repairs."
+}

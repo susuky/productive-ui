@@ -15,7 +15,7 @@ I built Productive UI for apps people work in all day: editors, dashboards, queu
 
 The skill asks a coding agent to open the app, complete a real task, reclaim wasted screen space, and check the result through the interface.
 
-In our purpose-built examples at 1440 × 900, with the same sample data and font size, the inbox shows 8 complete tickets instead of 4. Its workspace gains 35.9% in height. The editor gains 40.3% more room for the document.
+In our purpose-built examples at 1440 × 900, with the same sample data and font size, the inbox shows 8 complete tickets instead of 4. Its workspace gains 35.9% in height. The editor gains 40.5% more room for the document.
 
 You can switch between the two layouts and use the examples yourself:
 https://susuky.github.io/productive-ui/
@@ -45,7 +45,7 @@ Desktop measurements use the same sample data and font size at **1440 × 900**.
 | --- | --- | --- | --- |
 | Complete inbox tickets visible | 4 | 8 | 4 more complete tickets |
 | Inbox workspace height | 616.61 px | 838 px | +35.9% |
-| Editor document height | 474.61 px | 665.81 px | +40.3% |
+| Editor document height | 471.61 px | 662.81 px | +40.5% |
 
 Chrome completed the browser workflow checks with **zero console errors**. At **390 × 844**, the mobile layout has **no horizontal overflow**. These measurements describe the purpose-built examples in this repository.
 

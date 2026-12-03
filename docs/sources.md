@@ -1,120 +1,49 @@
 # Sources and design influences
 
-Productive UI draws on the following projects to improve software people use throughout the day: editors, dashboards, queues, and other working interfaces.
+Productive UI combines task-oriented review, deliberate visual decisions, and reproducible comparisons. The chapters in the installable skill are original guidance with links to the relevant primary documentation.
 
-The emphasis is practical: protect the workspace, shorten repeated actions, preserve useful context, and exercise the whole task in a running application.
+Public repository descriptions and the primary references below were reviewed on December 4, 2026. Use each project's current release and invocation when including it in an evaluation.
 
-Reviewed on December 3, 2026.
+## Project map
 
-## Source map
+| Project | Relevant contribution | Productive UI application |
+|---|---|---|
+| [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) | Browser capabilities, compatibility, platform implementation | Choose native behavior against the supported runtime |
+| [Stitch Skills](https://github.com/google-labs-code/stitch-skills) | Design extraction, screen generation, visual variants | Understand the existing system and compare coherent directions |
+| [Jakub Krehel's Skills](https://github.com/jakubkrehel/skills) | Focused typography, color, layout, motion, and interface review | Connect precise visual decisions to exercised workflows |
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Art direction, reference imagery, rendered review | Give a product recognizable character and inspect the result |
+| [Impeccable](https://github.com/pbakaus/impeccable) | Product context, visual-system documentation, focused design passes | Keep decisions consistent across existing product surfaces |
+| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Design-system generation and targeted retrieval | Retrieve the knowledge that fits the product and implementation |
+| [Hallmark](https://github.com/Nutlope/hallmark) | Distinct visual directions and rendered independent review | Explore substantially different compositions when needed |
+| [Diagram Design](https://github.com/cathrynlavery/diagram-design) | Editorial diagrams and purposeful visual relationships | Make flow, ownership, and dependencies legible |
+| [Apple Design Skill](https://github.com/dickwu/apple-design-skill) | Platform-aware HIG review across implementation frameworks | Match navigation and input behavior to the target device |
 
-| Project | Influence | Upstream license |
-| --- | --- | --- |
-| [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) | Focused platform guidance and browser-aware native implementations | Code: Apache-2.0; guides: CC BY 4.0 |
-| [Stitch Skills](https://github.com/google-labs-code/stitch-skills) | Extract the existing design system before exploring alternatives | Apache-2.0 |
-| [Jakub Krehel's Skills](https://github.com/jakubkrehel/skills) | Observable interface review, frequent interactions, and state coverage | MIT |
-| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Coherent art direction and rendered checks at intended sizes | MIT |
-| [Impeccable](https://github.com/pbakaus/impeccable) | Focused design passes and product-aware iteration | Apache-2.0 |
-| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Targeted retrieval by product, interaction, and implementation stack | MIT |
-| [Hallmark](https://github.com/Nutlope/hallmark) | Deliberate visual alternatives and independent final review | MIT |
-| [Diagram Design](https://github.com/cathrynlavery/diagram-design) | Meaningful visual relationships and removal of redundant structure | MIT |
-| [Apple Design Skill](https://github.com/dickwu/apple-design-skill) | Familiar platform behavior and device-specific review | Repository: MIT; HIG references contain Apple documentation |
+The evaluation protocol uses the same task and acceptance gates for every candidate. See the installed [evaluation reference](../skills/productive-ui/references/evaluation.md).
 
-## What each project contributed
+## Primary references
 
-### Modern Web Guidance
+| Topic | Source | Skill chapter |
+|---|---|---|
+| Text contrast | [W3C WCAG 2.2 contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | [Color](../skills/productive-ui/references/color.md) |
+| Control and graphical contrast | [W3C non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) | [Accessibility](../skills/productive-ui/references/accessibility.md) |
+| Target size | [W3C target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) | [Layout](../skills/productive-ui/references/layout.md) |
+| Enlargement and reflow | [Resize text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html), [reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow) | [Accessibility](../skills/productive-ui/references/accessibility.md) |
+| Modal behavior | [WAI-ARIA dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) | [Accessibility](../skills/productive-ui/references/accessibility.md) |
+| CJK text | [W3C Chinese layout requirements](https://www.w3.org/TR/clreq/) | [Typography](../skills/productive-ui/references/typography.md) |
+| Numeric typography | [MDN font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric) | [Typography](../skills/productive-ui/references/typography.md) |
+| Perceptual palette controls | [MDN OKLCH](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch) | [Color](../skills/productive-ui/references/color.md) |
+| Motion preference | [MDN reduced motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion) | [Motion](../skills/productive-ui/references/motion.md) |
+| Composition input | [MDN isComposing](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing) | [Interaction](../skills/productive-ui/references/interaction.md) |
+| Apple controls and text | [Apple accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [typography](https://developer.apple.com/design/human-interface-guidelines/typography) | [Platforms](../skills/productive-ui/references/platforms.md) |
+| Android controls and adaptation | [Compose accessibility](https://developer.android.com/develop/ui/compose/accessibility/api-defaults), [adaptive apps](https://developer.android.com/develop/ui/compose/layouts/adaptive) | [Platforms](../skills/productive-ui/references/platforms.md) |
+| Wear OS interaction | [Wear OS accessibility](https://developer.android.com/training/wearables/accessibility) | [Platforms](../skills/productive-ui/references/platforms.md) |
 
-Use the browser's native capabilities when they fit the supported runtime. Retrieve guidance for the actual interaction before introducing a custom implementation or dependency.
+## Applying sources
 
-Productive UI follows that approach for dialogs, form controls, responsive layouts, and rendering behavior.
+Use official standards for measurable requirements and platform documentation for current behavior. Treat the skill's suggested type sizes, transition durations, and composition examples as starting choices to test in the actual product.
 
-[Skill](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/SKILL.md) · [License details](https://github.com/GoogleChrome/modern-web-guidance#license)
+The comparison fixtures use original sample data. Public course links can serve as reading references; use original examples, licensed material, or permission-cleared excerpts for redistributed fixtures and screenshots.
 
-### Stitch Skills
+When adapting upstream code or text, retain its applicable notices and identify the adaptation in the contribution. The upstream repositories publish their own licenses; this source map credits ideas and links to their implementations.
 
-Its code-to-design workflow extracts a self-contained interface and a design-system document before moving into visual iteration.
-
-The useful lesson for an existing product is to understand its working interface and conventions before proposing a replacement.
-
-[Code-to-design skill](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-design/skills/code-to-design/SKILL.md) · [License](https://github.com/google-labs-code/stitch-skills/blob/main/LICENSE)
-
-### Jakub Krehel's Skills
-
-The interface review connects findings to observable behavior and ranks them by their effect on a task. Its motion guidance treats typing, row interaction, tab changes, and frequently opened menus differently from occasional transitions.
-
-Productive UI uses the same emphasis on immediate response and complete task states when reviewing daily work.
-
-[Interface review](https://github.com/jakubkrehel/skills/blob/main/skills/better-interface/SKILL.md) · [Motion](https://github.com/jakubkrehel/skills/blob/main/skills/better-motion/SKILL.md) · [License](https://github.com/jakubkrehel/skills/blob/main/LICENSE)
-
-### Taste Skill
-
-Taste establishes a deliberate visual direction and checks the rendered page at multiple viewport sizes.
-
-Its company-website rules are especially useful when preparing the public presentation of a product: consistent edges, intentional imagery, and a coherent visual system.
-
-[Skill](https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill/SKILL.md) · [License](https://github.com/Leonxlnx/taste-skill/blob/main/LICENSE)
-
-### Impeccable
-
-Impeccable gives a design pass a clear purpose: simplify, clarify, adapt, harden, or polish. Its current skill distinguishes persuasive and experiential surfaces from operational and reading surfaces.
-
-Productive UI shares its preference for precision and familiar behavior in working interfaces, with particular attention to space consumed by controls and steps repeated through the day.
-
-[Published skill](https://github.com/pbakaus/impeccable/blob/main/plugin/skills/impeccable/SKILL.md) · [Commands](https://github.com/pbakaus/impeccable#how-it-works) · [License](https://github.com/pbakaus/impeccable/blob/main/LICENSE)
-
-### UI UX Pro Max
-
-Its search workflow selects a narrow query around a product, component, or implementation concern. This is useful when an agent needs a specific layout, interaction, chart, or accessibility decision.
-
-Productive UI keeps guidance focused on the current task and its input devices.
-
-[Skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md) · [License](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/LICENSE)
-
-### Hallmark
-
-Hallmark deliberately explores distinct design directions and inspects the rendered result. A fresh reviewer makes the final assessment.
-
-Productive UI applies that independent look to the complete user task: finding the action, carrying it out, seeing the result, and recovering when something goes wrong.
-
-[Skill](https://github.com/Nutlope/hallmark/blob/main/skills/hallmark/SKILL.md) · [License](https://github.com/Nutlope/hallmark/blob/main/LICENSE)
-
-### Diagram Design
-
-Diagram Design asks each node and connection to carry useful information. It removes structure that layout can already explain.
-
-Productive UI extends this idea to interface layout: each persistent row of controls should earn the workspace it consumes.
-
-[Skill](https://github.com/cathrynlavery/diagram-design/blob/main/skills/diagram-design/SKILL.md) · [License](https://github.com/cathrynlavery/diagram-design/blob/main/LICENSE)
-
-### Apple Design Skill
-
-Apple Design Skill routes a review to relevant platform guidelines and translates their terminology for the implementation framework.
-
-Productive UI draws on familiar navigation, focus, selection, undo, and feedback behavior, adapted to the product's devices and existing visual language.
-
-[Skill](https://github.com/dickwu/apple-design-skill/blob/main/SKILL.md) · [License](https://github.com/dickwu/apple-design-skill/blob/main/LICENSE) · [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/)
-
-## Decisions for working interfaces
-
-The source projects serve different kinds of software. Productive UI resolves their competing defaults through the task being performed.
-
-| Decision | Productive UI's rule |
-| --- | --- |
-| Screen-sized sections | Give the editor, table, queue, or chart the space its task needs. |
-| Repeated secondary controls | Place them in the existing toolbar or beside the content they affect. |
-| Transition duration | Keep typing, selection, and frequent navigation immediately usable. Add motion when it explains a change. |
-| Dense desktop layouts | Preserve readable text, focus visibility, and usable targets while reducing redundant chrome. |
-| Touch layouts | Size and space controls for touch; keep the active task usable when the keyboard opens. |
-| Horizontal overflow | Fix accidental page overflow. Keep deliberate table or canvas scrolling reachable. |
-| Visual variety | Explore alternatives when choosing a direction; maintain consistent behavior within the shipped product. |
-| Before-and-after evidence | Use the same task, data, viewport, and starting state, then show the resulting behavior. |
-
-## Attribution and reuse
-
-This document credits the ideas that shaped Productive UI and links to the original projects for deeper reading.
-
-When contributing material adapted from another project, identify its source, preserve its copyright and license notices, and describe the adaptation alongside the contribution.
-
-Modern Web Guidance distinguishes its Apache-2.0 software from its CC BY 4.0 guide content. Apple Design Skill's HIG reference files contain Apple's wording; link to the relevant Apple guideline when discussing a platform requirement.
-
-For Productive UI's own distribution terms, see [LICENSE](../LICENSE).
+Productive UI's own distribution terms are in [LICENSE](../LICENSE).

@@ -52,6 +52,8 @@ Show pending work at the affected item.
 Only label an operation saved after the data layer confirms it.
 Use an explicit "Saved locally" or equivalent when that is the actual persistence model.
 
+When the app uses browser storage, keep durable saves and optional session-state writes inside their appropriate error boundaries. A failed filter or scroll-state write should leave navigation usable. Exercise the existing storage failure path and inspect page errors as well as the on-screen message. Verify every visible saved indicator agrees with the actual write result.
+
 Retain input after a failed submission.
 Offer retry close to the failure.
 Avoid duplicate sends when a user activates the same action again during a request.

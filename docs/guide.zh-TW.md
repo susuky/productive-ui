@@ -4,9 +4,25 @@
 
 從你每天都會用的畫面開始：一直要捲動的表格、工具列擠滿的編輯器，或送出失敗就把內容清空的表單。給 agent 一個實際任務，讓它圍繞這件事改善介面。
 
-## 實測工作區
+## 量測工作區與檢查介面
 
-在既有瀏覽器測試中使用內附的[工作區量測函式](../skills/productive-ui/scripts/measure-workspace.mjs)。指定真正的工作區、資料列與正文，在相同視窗及初始狀態完成任務，並比較前後截圖與數據。[量測方法](../skills/productive-ui/references/measure.md) · [版本間實測案例](review.md)
+在既有瀏覽器測試中使用內附的兩個函式，指定真正的工作區、資料列與正文，在相同視窗及初始狀態重做任務。
+
+```js
+import { measureWorkspace } from './skills/productive-ui/scripts/measure-workspace.mjs';
+import { auditInterface } from './skills/productive-ui/scripts/audit-interface.mjs';
+
+const space = await page.evaluate(measureWorkspace, {
+  workspace: '#editor', records: '[data-note]', text: '.document-text'
+});
+const audit = await page.evaluate(auditInterface, {
+  root: '#app', minTextPx: 12, targetPx: 24
+});
+```
+
+量測函式會扣除捲動區與視窗裁切，計算可用工作區及完整資料列。檢查函式會記錄文字對比與字級、控制項名稱與操作範圍、頁面溢出，以及需要看圖判斷的背景；表單內容、提示文字、選單選值與 SVG 文字也會納入。把選擇器、視窗尺寸、門檻與原始結果一起保留。
+
+[量測方法](../skills/productive-ui/references/measure.md) · [介面檢查用法](../skills/productive-ui/references/accessibility.md#browser-audit-recipe) · [展示實測](results.md) · [Codex Fleet 實際產品案例](cases/codex-fleet.html) · [Arena](arena/index.html)
 
 ## 安裝
 
@@ -53,7 +69,7 @@ New-Item -ItemType Directory -Force .agents/skills/productive-ui | Out-Null
 Copy-Item ../productive-ui-skill/skills/productive-ui/* .agents/skills/productive-ui/ -Recurse -Force
 ```
 
-使用 Claude Code 時，將複製指令中的 `.agents` 改成 `.claude`。保留技能內的 `SKILL.md`、`references/` 和 `agents/`，展示網站與教學文件留在 repository。
+使用 Claude Code 時，將複製指令中的 `.agents` 改成 `.claude`。保留技能內的 `SKILL.md`、`references/`、`scripts/` 與 `agents/`，展示網站與教學文件留在 repository。
 
 ## 第一次用的十分鐘
 
@@ -200,4 +216,24 @@ npx skills update productive-ui
 
 手動安裝時，更新複製下來的 repository，再將 `skills/productive-ui/` 的內容複製到原本的安裝位置。
 
-完整工作流程與四份專項參考，請看[核心技能](../skills/productive-ui/SKILL.md)。
+## 選用相關設計參考
+
+[核心技能](../skills/productive-ui/SKILL.md) 會依任務選擇影響設計決策的參考。完整安裝包含 13 份：
+
+| 要做的決策 | 參考 |
+|---|---|
+| 閱讀層級、中文排版、數字對齊 | [字體與排版](../skills/productive-ui/references/typography.md) |
+| 語意配色、狀態、深色模式 | [色彩](../skills/productive-ui/references/color.md) |
+| 構圖、資訊密度、響應式面板 | [布局](../skills/productive-ui/references/layout.md) |
+| 選取、草稿、表單、復原 | [互動](../skills/productive-ui/references/interaction.md) |
+| 操作回饋與轉場 | [動態](../skills/productive-ui/references/motion.md) |
+| 設計 token 與元件一致性 | [設計系統](../skills/productive-ui/references/design-systems.md) |
+| Web、桌面、iOS、Android、Wear OS | [平台](../skills/productive-ui/references/platforms.md) |
+| 單位、期間、缺值、匯出範圍 | [圖表](../skills/productive-ui/references/charts.md) |
+| 流程、層級、圖形關係 | [關係圖](../skills/productive-ui/references/diagrams.md) |
+| 鍵盤、名稱、對比、文字放大 | [無障礙](../skills/productive-ui/references/accessibility.md) |
+| 完整流程與回歸檢查 | [審查](../skills/productive-ui/references/review.md) |
+| 工作區幾何與操作次數 | [量測](../skills/productive-ui/references/measure.md) |
+| 公平生成條件與盲評 | [評估](../skills/productive-ui/references/evaluation.md) |
+
+比較技能時，依[評估標準](evaluation-standard.md) 記錄完整任務與來源，保留每次嘗試，分清產品錯誤與評估器錯誤；每組至少做三次獨立生成後再比較分布。收到回饋後的修改，以及中斷後續做的結果，都要標出實際條件。Arena 會從通過任務檢查且條件相符的作品中配對，再分別收集任務清楚度與視覺品質的投票。

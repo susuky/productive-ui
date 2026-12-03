@@ -1,5 +1,7 @@
 # Layout: give work the screen
 
+[Workspace](#find-the-space-that-matters) · [Height](#spend-height-deliberately) · [Hierarchy](#build-hierarchy-with-fewer-containers) · [Composition](#choose-the-composition-from-the-task) · [Sizing](#size-panes-from-the-content) · [Mobile](#adapt-to-short-screens-and-phones) · [Checks](#finish-checks)
+
 ## Find the space that matters
 
 Identify the primary working region before changing CSS:
@@ -57,6 +59,23 @@ Truncate only when the full value is reachable by focus, touch, or opening the i
 
 Use the task's reading order as the DOM order.
 Avoid CSS arrangements that make keyboard focus jump around the visual layout.
+
+## Size panes from the content
+
+Use the minimum readable list and detail widths to choose a breakpoint. If a 280 px list, a 520 px detail pane, and surrounding navigation no longer fit, switch to a list/detail route. Preserve the selected item and return location.
+
+In a flex or grid shell, give shrinking content `min-width: 0` and scrollable children `min-height: 0`. Keep scrolling on the intended region. A useful two-pane starting point is:
+
+```css
+.work { display: grid; grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr); }
+.work > * { min-width: 0; min-height: 0; }
+.records { overflow: auto; }
+.detail { overflow: auto; }
+```
+
+Choose independent pane scrolling only when the task uses both panes. A reading page usually benefits from one scroll. Preserve the DOM order when changing visual composition.
+
+For tables, pin identity only when it helps comparison and does not consume the narrow screen. Keep a visible path to secondary columns or row details. Check sticky headers against dialogs and tooltips.
 
 ## Adapt to short screens and phones
 

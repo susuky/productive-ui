@@ -1,0 +1,64 @@
+# Accessibility: complete the same task
+
+## Inspect the interaction first
+
+Use semantic elements and established accessible components. Give each control a name that describes its action. Keep a visible label on fields whose meaning matters after typing. Mark decorative icons as decorative; name icon-only actions.
+
+Follow the main task with a keyboard. Check Tab order, Enter and Space behavior, Escape, focus visibility, and recovery after menus or dialogs close. Keep the visual reading order aligned with the DOM.
+
+For a modal dialog, move focus inside, contain the Tab sequence, make the background inert, and return focus to the opener or a useful successor. Prefer the project's existing dialog primitive. [WAI-ARIA dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
+
+## Use concrete visual checks
+
+| Check | Working criterion |
+|---|---|
+| Ordinary text | WCAG AA contrast of at least 4.5:1 against its actual background |
+| Large text | At least 3:1 when it qualifies as large text |
+| Important control boundaries and graphics | Apply the 3:1 non-text contrast criterion where required |
+| Web targets | Check WCAG 2.2's 24 × 24 CSS px minimum or its applicable exceptions |
+| Frequent touch actions | Prefer a comfortable larger hit area; use platform guidance |
+| Text enlargement | Preserve content and functionality at 200% |
+| Reflow | Check a 320 CSS px width, with deliberate two-dimensional regions handled locally |
+
+Check selected and hovered surfaces as well as the default state. Keep target hit areas distinct. Measure the full clickable region.
+
+Sources: [contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), [target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), [resize text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html), [reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow).
+
+## Browser audit recipe
+
+Run the bundled [interface audit](../scripts/audit-interface.mjs) in an existing browser evaluation setup. Use the project's root selector and explicit readability targets:
+
+```js
+import { auditInterface } from './path/to/productive-ui/scripts/audit-interface.mjs';
+const findings = await page.evaluate(auditInterface, {
+  root: '#app', minTextPx: 12, targetPx: 24
+});
+```
+
+The text-size threshold is a project target. Increase it when the task or device needs larger text.
+
+The audit reports observed text and controls, including current input values, selected options, placeholders and SVG text. It checks contrast for supported backgrounds, small text, missing control names, target sizes, and page overflow. Inspect the rendered screenshots for its manual background cases, including gradients, images, and overlapping surfaces. Then exercise focus, navigation, and the task's result.
+
+Keep the exact selector, viewport, thresholds, and findings with the comparison. Resolve findings against the control's role and applicable exceptions. Report observations and remaining failed checks directly.
+
+## Forms and live updates
+
+Associate errors with their fields. Explain what must change and preserve input. On a failed submission, focus an appropriate error summary or field according to the form's size and existing pattern.
+
+Announce meaningful result changes with a restrained status region. Avoid announcing every keystroke, polling cycle, or decorative update. Keep focus stable when a list refreshes; a rerender should not send the user back to the top.
+
+Use actual disabled state when an action is unavailable and expose the reason nearby when it is not obvious. Required fields, selection, and errors need more than color.
+
+## Charts, content, and input
+
+Give charts an accessible summary and access to the meaningful values through focusable detail or a table. Keep the same filters and units across those routes.
+
+Test mixed-language input, pasted text, and composition. Accepting an IME candidate should leave the user in control of submission. Exercise the real target browser's event flow.
+
+Check text selection, copy and paste, reduced motion, and touch interaction. Test a screen reader for the changed critical flow when available.
+
+## Finish with exercised evidence
+
+Follow automated findings with the task itself: find the item, edit, save, navigate away, return, and correct a mistake.
+
+Report which keyboard and assistive-technology flows were exercised. Use any remaining failed action to choose the next repair.
