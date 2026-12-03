@@ -1,0 +1,224 @@
+(() => {
+'use strict';
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icons = {
+inbox:'M4 4h16v16H4z M4 13h5l2 3h2l2-3h5',
+note:'M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h5',
+chart:'M4 3v17h17 M8 16v-5 M13 16V7 M18 16v-9',
+search:'m21 21-5-5 M18 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0',
+archive:'M4 4h16v5H4z M6 9v11h12V9 M10 13h4',
+arrow:'m10 5-7 7 7 7 M3 12h18',
+send:'m3 3 19 9-19 9 4-9-4-9 M7 12h15',
+plus:'M12 5v14 M5 12h14',
+check:'m5 12 4 4L19 6',
+file:'M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h5',
+chevron:'m8 4 8 8-8 8',
+undo:'M4 9h10a6 6 0 0 1 0 12 M4 9l5-5 M4 9l5 5',
+grid:'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z',
+filter:'M3 5h18 M6 12h12 M9 19h6',
+clock:'M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
+download:'M12 3v12 m-5-5 5 5 5-5 M4 16v5h16v-5',
+bolt:'m13 2-8 12h6l-1 8 9-13h-6z',
+list:'M8 6h12 M8 12h12 M8 18h12 M3 6h1 M3 12h1 M3 18h1'
+};
+const icon = name => '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[name]+'"/></svg>';
+const seedTickets = [
+{id:1042,name:'Maya Chen',email:'maya@example.com',time:'3m',subject:'Can we move the launch date?',preview:'The team would love a few extra days to review.',body:'Hi Alex,\n\nWe finished the first round of testing. The workspace feels great, and the team would love a few extra days to review the import flow.\n\nCould we move the launch from Thursday to Monday? That would give us time to check the last few edge cases together.\n\nThanks,\nMaya',status:'open',color:'purple'},
+{id:1041,name:'Leo Martin',email:'leo@example.com',time:'12m',subject:'A quick question about exports',preview:'Does the CSV include archived records too?',body:'Hi Alex,\n\nI am putting together our monthly report. Does the CSV export include archived records, or just the items in the current view?\n\nI need both for the finance team.\n\nThanks,\nLeo',status:'open',color:'orange'},
+{id:1040,name:'Priya Shah',email:'priya@example.com',time:'24m',subject:'The new workspace is ready',preview:'Everything is set up for our Monday onboarding.',body:'Hi Alex,\n\nThe new workspace is ready and everyone has accepted their invitation. We are looking forward to the onboarding session on Monday.\n\nIs there anything you would like us to prepare?\n\nPriya',status:'waiting',color:'green'},
+{id:1039,name:'Noah Wilson',email:'noah@example.com',time:'38m',subject:'Keyboard shortcut for search',preview:'Is there a way to jump directly to search?',body:'Hi,\n\nI spend a lot of time moving between projects. Is there a keyboard shortcut to focus search from anywhere in the app?\n\nNoah',status:'open',color:'blue'},
+{id:1038,name:'Sofia Rossi',email:'sofia@example.com',time:'51m',subject:'Invoice details for November',preview:'Could you update the billing contact?',body:'Hi Alex,\n\nCould you update the billing contact for the November invoice? We now use accounts@example.com for all invoices.\n\nThank you,\nSofia',status:'waiting',color:'purple'},
+{id:1037,name:'Ethan Park',email:'ethan@example.com',time:'1h',subject:'Import finished successfully',preview:'All 240 records came through. Thank you!',body:'Hi Alex,\n\nThe import finished and all 240 records came through with their attachments. Thank you for the quick help yesterday.\n\nEthan',status:'open',color:'green'},
+{id:1036,name:'Amara Okafor',email:'amara@example.com',time:'1h',subject:'Feedback on the mobile view',preview:'The message composer is much easier to find.',body:'Hi,\n\nI tried the new mobile layout this morning. The message composer is much easier to find now. It would be useful to keep my draft when I switch tickets.\n\nAmara',status:'open',color:'orange'},
+{id:1035,name:'Oliver Lee',email:'oliver@example.com',time:'2h',subject:'Sharing a saved report',preview:'Can I send the same view to the whole team?',body:'Hi Alex,\n\nI have a saved report with a few custom filters. Can I share that exact view with the rest of the team?\n\nOliver',status:'waiting',color:'blue'},
+{id:1034,name:'Isabella Garcia',email:'isabella@example.com',time:'2h',subject:'A small change to our plan',preview:'We would like to add two more seats.',body:'Hello,\n\nWe have two new teammates joining next week and would like to add two seats to our current plan. What is the easiest way to do that?\n\nIsabella',status:'open',color:'purple'},
+{id:1033,name:'Lucas Brown',email:'lucas@example.com',time:'3h',subject:'Thanks for sorting that out',preview:'The data looks right after the refresh.',body:'Hi Alex,\n\nThe dashboard data looks right after the refresh. Everything matches the numbers in our export now.\n\nThanks again,\nLucas',status:'open',color:'green'},
+{id:1032,name:'Ava Thompson',email:'ava@example.com',time:'3h',subject:'Setting up our first project',preview:'We have a few questions about the workflow.',body:'Hi Alex,\n\nWe are setting up our first project and have a few questions about how statuses work across the team. Could we walk through an example together?\n\nAva',status:'waiting',color:'orange'},
+{id:1031,name:'James Kim',email:'james@example.com',time:'4h',subject:'Keeping our notes in sync',preview:'Our team switches between desktop and mobile.',body:'Hi Alex,\n\nOur team switches between desktop and mobile during the day. How do we know when a note has finished syncing?\n\nJames',status:'open',color:'blue'}
+];
+const seedNotes = [
+{id:1,title:'A quieter workspace',body:'# The goal\n\nHelp people finish the work they opened the app to do. Give their content the clearest space on the screen.\n\n# What changes\n\nKeep the page title, search, and primary action together. Move occasional actions into the places where they belong.\n\nRemove the subtitle that repeats the title. Let alignment and spacing show what belongs together.\n\n# Everyday interactions\n\nMake common actions feel immediate. Keep drafts when people switch views. Let them undo an accidental archive.\n\nUse a visible label for an unfamiliar action. Keep keyboard focus easy to follow.\n\n# Ready to ship\n\nOpen the app at a narrow width. Create something, edit it, save it, and reopen it. Try the same task with the keyboard.\n\nThe finished screen should feel calm because every element has a job.',time:'Edited just now'},
+{id:2,title:'Customer interview notes',body:'# What we heard\n\nPeople switch between the inbox and their notes several times an hour. They want the selected conversation to stay in place when they return.\n\n# Useful details\n\nShow the sender and subject together. Keep the latest reply readable without opening another panel.\n\n# Next session\n\nAsk someone to find an old conversation and send a reply on their phone.',time:'Edited 20 min ago'},
+{id:3,title:'Release checklist',body:'# Before release\n\n- Open every navigation destination.\n- Complete the main task with a keyboard.\n- Save an edit and reload the page.\n- Check empty results and a long title.\n- Keep the composer visible on a small screen.\n\n# Screenshots\n\nUse the same viewport and data for the comparison.\n\n# Publish\n\nExplain the useful change in one sentence. Include a working example.',time:'Edited 1 hour ago'},
+{id:4,title:'Inbox improvements',body:'# Find the next reply\n\nShow open conversations first, with a short subject and preview. Keep the filter next to search.\n\n# Keep the flow\n\nAfter archiving, move to the next conversation. Offer Undo in the confirmation.\n\n# Drafts\n\nKeep a separate draft for each conversation.',time:'Edited yesterday'},
+{id:5,title:'Chart decisions',body:'# Meaning first\n\nGive the chart a clear unit and date range. Leave a gap where data is missing.\n\n# Table view\n\nKeep the same date range in the table. Show missing observations as a dash.\n\n# Readable on mobile\n\nReduce tick labels while keeping the data points.',time:'Edited yesterday'},
+{id:6,title:'Design tokens',body:'# Color\n\nUse one accent for the selected item and primary action.\n\n# Type\n\nUse a familiar system font. Reserve the largest type for the document itself.\n\n# Spacing\n\nUse tighter spacing for related controls and larger gaps between separate tasks.',time:'Edited 2 days ago'}
+];
+const storageKey = 'productive-ui-demo-v1';
+const fresh = () => ({tickets:seedTickets.map(t=>({...t,replies:[],draft:''})),notes:seedNotes.map(n=>({...n}))});
+let state = fresh();
+try { const saved = localStorage.getItem(storageKey); if (saved) { const parsed=JSON.parse(saved); if (Array.isArray(parsed.tickets)&&Array.isArray(parsed.notes)) state=parsed; }} catch (_) {}
+let savedNotes = state.notes.map(n=>({...n}));
+const params = new URLSearchParams(location.search);
+let scene = ['inbox','editor','analytics'].includes(params.get('scene')) ? params.get('scene') : 'inbox';
+let mode = params.get('mode') === 'before' ? 'before' : 'after';
+let selectedTicket = state.tickets.find(t=>t.status!=='archived')?.id ?? null;
+let selectedNote = state.notes[0]?.id ?? null;
+let inboxQuery = '', inboxFilter = 'active', detailOpen = false;
+let range = 14, analyticsView = 'chart';
+let undoArchive = null, toastTimer;
+const histories = new Map(), dirtyNotes = new Set();
+document.body.classList.toggle('embed',params.get('embed')==='1');
+const ticketById = () => state.tickets.find(t=>t.id===selectedTicket);
+const noteById = () => state.notes.find(n=>n.id===selectedNote);
+function persist(notes = savedNotes) {
+  try { localStorage.setItem(storageKey,JSON.stringify({tickets:state.tickets,notes})); return true; }
+  catch (_) { return false; }
+}
+function toast(message,action,callback) {
+  clearTimeout(toastTimer);const box=$('#toast');box.replaceChildren();
+  const text=document.createElement('span');text.textContent=message;box.append(text);
+  if(action){const b=document.createElement('button');b.textContent=action;b.addEventListener('click',()=>{box.hidden=true;callback();});box.append(b);}
+  box.hidden=false;
+  if(!action)toastTimer=setTimeout(()=>{box.hidden=true;},4200);
+}
+function setUrl() {
+  const u=new URL(location.href);u.searchParams.set('scene',scene);u.searchParams.set('mode',mode);
+  try {history.replaceState(null,'',u);} catch (_) {}
+}
+function nav() {
+  return '<aside class="app-sidebar"><div class="app-logo"><span class="logo-icon">'+icon('bolt')+'</span>Stillwork</div><div class="sidebar-label">Workspace</div><nav class="side-nav" aria-label="Workspace"><button data-nav="inbox"'+(scene==='inbox'?' aria-current="page"':'')+'>'+icon('inbox')+'Inbox<span class="count">'+state.tickets.filter(t=>t.status!=='archived').length+'</span></button><button data-nav="editor"'+(scene==='editor'?' aria-current="page"':'')+'>'+icon('note')+'Documents</button><button data-nav="analytics"'+(scene==='analytics'?' aria-current="page"':'')+'>'+icon('chart')+'Analytics</button></nav><div class="side-spacer"></div><div class="user-block"><div class="avatar blue">AL</div><div>Alex Lee<small>Personal workspace</small></div></div></aside>';
+}
+function heading(title,subtitle,actions,count='') {
+  return '<header class="workspace-heading"><div><h1>'+title+'</h1><p class="heading-subtitle before-only">'+subtitle+'</p></div>'+(count?'<span class="heading-count">'+count+'</span>':'')+'<div class="heading-actions">'+actions+'</div></header>';
+}
+function banner(title,body) {return '<section class="intro-banner before-only"><h2>'+title+'</h2><p>'+body+'</p></section>';}
+function render() {
+  document.body.classList.toggle('mode-before',mode==='before');document.body.classList.toggle('mode-after',mode==='after');
+  $$('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===scene)));
+  $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+  const content=scene==='inbox'?inbox():scene==='editor'?editor():analytics();
+  $('#workspace').innerHTML='<div class="app-shell">'+nav()+'<section class="app-main">'+content+'</section></div>';
+  $$('[data-nav]').forEach(b=>b.addEventListener('click',()=>changeScene(b.dataset.nav)));
+  if(scene==='inbox')bindInbox();else if(scene==='editor')bindEditor();else bindAnalytics();
+  setUrl();
+}
+function changeScene(next){const fromSidebar=document.activeElement?.matches('[data-nav]');scene=next;detailOpen=false;render();if(fromSidebar)$('[data-nav="'+scene+'"]')?.focus();}
+function visibleTickets() {
+  return state.tickets.filter(t=>(inboxFilter==='archived'?t.status==='archived':inboxFilter==='open'?t.status==='open':inboxFilter==='waiting'?t.status==='waiting':t.status!=='archived')&&(t.name+' '+t.subject+' '+t.preview).toLowerCase().includes(inboxQuery.toLowerCase()));
+}
+function inbox() {
+  const active=state.tickets.filter(t=>t.status!=='archived').length;
+  return heading('Inbox','Manage your customer conversations and stay connected with your team.','<button class="btn" id="show-archive">'+icon('archive')+'Archived</button>',active+' conversations')+
+    banner('Your conversations, all in one place','Search, organize, and reply to customer conversations from your shared inbox.')+
+    '<div class="workspace-toolbar"><button class="filter-chip '+(inboxFilter==='active'?'active':'')+'" data-filter="active">All messages</button><button class="filter-chip '+(inboxFilter==='open'?'active':'')+'" data-filter="open">Needs reply</button><button class="filter-chip '+(inboxFilter==='waiting'?'active':'')+'" data-filter="waiting">Waiting</button></div>'+
+    '<div class="inbox-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="inbox-list-panel" aria-label="Conversations"><div class="list-top"><label class="search">'+icon('search')+'<span class="visually-hidden">Search conversations</span><input id="inbox-search" type="search" placeholder="Search" value="'+esc(inboxQuery)+'"></label><label class="visually-hidden" for="inbox-filter">Conversation status</label><select id="inbox-filter"><option value="active"'+(inboxFilter==='active'?' selected':'')+'>Active</option><option value="open"'+(inboxFilter==='open'?' selected':'')+'>Open</option><option value="waiting"'+(inboxFilter==='waiting'?' selected':'')+'>Waiting</option><option value="archived"'+(inboxFilter==='archived'?' selected':'')+'>Archived</option></select></div><div class="ticket-list" id="ticket-list">'+ticketList()+'</div></section><section class="thread" id="thread" aria-label="Conversation">'+thread()+'</section></div>';
+}
+function ticketList() {
+  const tickets=visibleTickets();
+  if(!tickets.length)return '<div class="empty"><strong>No conversations</strong>'+(inboxQuery?'Try a different search.':inboxFilter==='archived'?'Archived messages will appear here.':'You are all caught up.')+'</div>';
+  return tickets.map(t=>'<button class="ticket '+(selectedTicket===t.id?'selected':'')+'" data-ticket="'+t.id+'" data-record aria-pressed="'+(selectedTicket===t.id)+'"><span class="ticket-top"><span class="ticket-name">'+esc(t.name)+'</span>'+(t.status==='open'?'<span class="ticket-dot" aria-label="Needs reply"></span>':'')+'<span class="ticket-time">'+esc(t.time)+'</span></span><span class="ticket-subject">'+esc(t.subject)+'</span><p class="ticket-preview">'+esc(t.preview)+'</p></button>').join('');
+}
+function thread() {
+  const t=ticketById();
+  if(!t)return '<div class="empty"><strong>Select a conversation</strong>Choose a message to read and reply.</div>';
+  const status=t.status==='waiting'?'Waiting':t.status==='archived'?'Archived':'Open';
+  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to inbox">'+icon('arrow')+'</button><span class="avatar '+esc(t.color)+'">'+esc(t.name.split(' ').map(p=>p[0]).join(''))+'</span><div class="thread-person"><strong>'+esc(t.name)+'</strong><small>'+esc(t.email)+'</small></div><span class="tag '+t.status+'">'+status+'</span><button class="icon-btn" id="archive-ticket" aria-label="'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'" title="'+(t.status==='archived'?'Restore':'Archive')+'">'+icon(t.status==='archived'?'undo':'archive')+'</button></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="thread-meta"><span>#'+t.id+'</span><span>·</span><span>Email</span><span>·</span><span>'+esc(t.time)+' ago</span></div><div class="message">'+t.body.split('\n\n').map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('')+'</div>'+t.replies.map(r=>'<div class="sent-message"><strong>You · just now</strong><p>'+esc(r)+'</p></div>').join('')+'</div><form class="reply-box" id="reply-form"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Send reply '+icon('send')+'</button></div></form>';
+}
+function bindTicketList() {
+  $$('[data-ticket]').forEach(b=>b.addEventListener('click',()=>{selectedTicket=Number(b.dataset.ticket);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-inbox')?.focus();}));
+}
+function bindInbox() {
+  bindTicketList();
+  $('#inbox-search').addEventListener('input',e=>{inboxQuery=e.target.value;$('#ticket-list').innerHTML=ticketList();bindTicketList();});
+  $('#inbox-filter').addEventListener('change',e=>{inboxFilter=e.target.value;selectedTicket=visibleTickets()[0]?.id??null;render();$('#inbox-filter').focus();});
+  $$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{inboxFilter=b.dataset.filter;selectedTicket=visibleTickets()[0]?.id??null;render();$('[data-filter="'+inboxFilter+'"]')?.focus();}));
+  $('#show-archive').addEventListener('click',()=>{inboxFilter=inboxFilter==='archived'?'active':'archived';detailOpen=false;selectedTicket=visibleTickets()[0]?.id??null;render();$('#show-archive').focus();});
+  $('#back-inbox')?.addEventListener('click',()=>{detailOpen=false;render();$('[data-ticket="'+selectedTicket+'"]')?.focus();});
+  $('#archive-ticket')?.addEventListener('click',()=>{
+    const t=ticketById();if(!t)return;
+    if(t.status==='archived'){t.status='open';const stored=persist();render();toast(stored?'Conversation restored.':'Conversation restored in this tab. Browser storage is unavailable.');return;}
+    undoArchive={id:t.id,status:t.status};t.status='archived';const stored=persist();selectedTicket=visibleTickets()[0]?.id??null;detailOpen=false;render();
+    toast(stored?'Conversation archived.':'Conversation archived in this tab. Browser storage is unavailable.','Undo',()=>{const undo=state.tickets.find(x=>x.id===undoArchive?.id);if(undo){undo.status=undoArchive.status;selectedTicket=undo.id;inboxFilter='active';const restored=persist();render();$('[data-ticket="'+undo.id+'"]')?.focus();toast(restored?'Conversation restored.':'Conversation restored in this tab. Browser storage is unavailable.');}undoArchive=null;});
+  });
+  $('#reply-text')?.addEventListener('input',e=>{const t=ticketById();t.draft=e.target.value;$('#send-reply').disabled=!t.draft.trim();if(!persist())toast('Draft kept in this tab. Browser storage is unavailable.');});
+  $('#reply-form')?.addEventListener('submit',e=>{e.preventDefault();sendReply();});
+  $('#reply-text')?.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.isComposing){e.preventDefault();sendReply();}});
+}
+function sendReply() {
+  const t=ticketById();if(!t?.draft.trim())return;
+  const draft=t.draft,previousStatus=t.status;t.replies.push(draft.trim());t.draft='';t.status='waiting';
+  const stored=persist();if(!stored){t.replies.pop();t.draft=draft;t.status=previousStatus;}
+  render();toast(stored?'Reply sent in this demo.':'Reply draft kept in this tab. Browser storage is unavailable.');$('#reply-text')?.focus();const area=$('.thread-content');if(area)area.scrollTop=area.scrollHeight;
+}
+function editor() {
+  const n=noteById();
+  return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button><button class="btn primary" id="save-note">'+icon('check')+'Save</button>',state.notes.length+' notes')+
+    banner('A home for your ideas','Capture your thoughts, bring your notes together, and keep your team on the same page.')+
+    '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents">'+state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+esc(note.time)+'</small><p>'+esc(note.body.replace(/#/g,'').replace(/\n/g,' ').slice(0,90))+'</p></button>').join('')+'</section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><input class="document-title" id="note-title" value="'+esc(n.title)+'" placeholder="Untitled"><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body" spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty"><strong>Create your first note</strong><button class="btn" id="empty-new-note">New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
+}
+function words(s){return s.trim()?s.trim().split(/\s+/).length:0;}
+function outline(body) {
+  let offset=0;const headings=[];
+  body.split('\n').forEach(line=>{if(/^#{1,3} /.test(line))headings.push({offset,title:line.replace(/^#+ /,''),deep:line.startsWith('###')});offset+=line.length+1;});
+  return headings.length?headings.map(h=>'<button data-offset="'+h.offset+'"'+(h.deep?' class="outline-h3"':'')+'>'+esc(h.title)+'</button>').join(''):'<span style="font-size:11px;color:#95a0af">Add a # heading</span>';
+}
+function pushHistory(n){const h=histories.get(n.id)||[];h.push({title:n.title,body:n.body});if(h.length>60)h.shift();histories.set(n.id,h);}
+function markDirty(n) {
+  dirtyNotes.add(n.id);$('#save-state').textContent='Unsaved changes';$('#save-state').className='';
+  $('#word-count').textContent=words(n.body)+' words · Markdown';$('#outline-links').innerHTML=outline(n.body);bindOutline();
+  const row=$('[data-note="'+n.id+'"]');if(row){$('strong',row).textContent=n.title||'Untitled';$('p',row).textContent=n.body.replace(/#/g,'').replace(/\n/g,' ').slice(0,90);}
+}
+function bindOutline() {
+  $$('[data-offset]').forEach(b=>b.addEventListener('click',()=>{const area=$('#note-body');const offset=Number(b.dataset.offset);area.focus();area.setSelectionRange(offset,offset);const lines=area.value.slice(0,offset).split('\n').length-1;area.scrollTop=lines*parseFloat(getComputedStyle(area).lineHeight);}));
+}
+function newNote() {
+  const id=Math.max(0,...state.notes.map(n=>n.id),...savedNotes.map(n=>n.id))+1;state.notes.unshift({id,title:'Untitled',body:'',time:'Created just now'});selectedNote=id;detailOpen=true;dirtyNotes.add(id);render();$('#note-title').focus();$('#note-title').select();
+}
+function saveNote() {
+  const n=noteById();if(!n)return;
+  const saved={...n,time:'Edited just now'};
+  const nextNotes=savedNotes.some(note=>note.id===n.id)?savedNotes.map(note=>note.id===n.id?saved:note):[saved,...savedNotes];
+  if(persist(nextNotes)){savedNotes=nextNotes;n.time=saved.time;dirtyNotes.delete(n.id);$('#save-state').textContent='Saved';$('#save-state').className='saved';const row=$('[data-note="'+n.id+'"]');if(row)$('small',row).textContent=n.time;toast('Document saved.');}
+  else{markDirty(n);toast('Document kept in this tab. Browser storage is unavailable.');}
+}
+function bindEditor() {
+  $('#new-note').addEventListener('click',newNote);$('#save-note').addEventListener('click',saveNote);$('#empty-new-note')?.addEventListener('click',newNote);
+  $$('[data-note]').forEach(b=>b.addEventListener('click',()=>{selectedNote=Number(b.dataset.note);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-notes')?.focus();}));
+  $('#back-notes')?.addEventListener('click',()=>{detailOpen=false;render();$('[data-note="'+selectedNote+'"]')?.focus();});
+  $('#note-title')?.addEventListener('input',e=>{const n=noteById();if(n.title===e.target.value)return;pushHistory(n);n.title=e.target.value;markDirty(n);});
+  $('#note-body')?.addEventListener('input',e=>{const n=noteById();if(n.body===e.target.value)return;pushHistory(n);n.body=e.target.value;markDirty(n);});
+  $('#undo-edit')?.addEventListener('click',()=>{const n=noteById(),h=histories.get(n.id);if(!h?.length){toast('No edits to undo.');return;}const previous=h.pop();n.title=previous.title;n.body=previous.body;$('#note-title').value=n.title;$('#note-body').value=n.body;markDirty(n);$('#note-body').focus();});
+  $$('[data-format]').forEach(b=>b.addEventListener('click',()=>{const n=noteById(),area=$('#note-body');pushHistory(n);const a=area.selectionStart,z=area.selectionEnd,selected=area.value.slice(a,z),kind=b.dataset.format;const insert=kind==='bold'?'**'+(selected||'bold text')+'**':kind==='italic'?'*'+(selected||'italic text')+'*':kind==='heading'?'\n# '+(selected||'Heading')+'\n':'\n- '+(selected||'List item');area.setRangeText(insert,a,z,'end');n.body=area.value;markDirty(n);area.focus();}));
+  bindOutline();
+}
+const daily = Array.from({length:30},(_,i)=>({day:i+1,incoming:74+(i*19%57)+Math.round(Math.sin(i/2)*13),resolved:i===24?null:68+(i*17%48)+Math.round(Math.sin(i/2)*12),reply:i===24?null:12+(i*7%15)}));
+function analytics() {
+  const data=daily.slice(-range),observed=data.filter(d=>d.resolved!==null);
+  const total=observed.reduce((s,d)=>s+d.resolved,0),first=observed.length?Math.round(observed.reduce((s,d)=>s+d.reply,0)/observed.length):0;
+  return heading('Analytics','Understand your support performance with detailed insights and reporting.','<label class="visually-hidden" for="date-range">Date range</label><select class="select-control" id="date-range"><option value="7"'+(range===7?' selected':'')+'>Last 7 days</option><option value="14"'+(range===14?' selected':'')+'>Last 14 days</option><option value="30"'+(range===30?' selected':'')+'>Last 30 days</option></select><button class="btn secondary-action" id="export-data" aria-label="Export CSV" title="Export CSV">'+icon('download')+'<span class="export-label">Export</span></button>')+
+    banner('Turn insights into action','Explore your team performance, track key metrics, and discover opportunities to improve.')+
+    '<div class="workspace-toolbar"><span style="font-size:11px;color:#7c899c">Nov '+data[0].day+'–30, 2026 · UTC</span><div class="view-tabs" style="margin-left:auto"><button data-view="chart" aria-pressed="'+(analyticsView==='chart')+'">Overview</button><button data-view="table" aria-pressed="'+(analyticsView==='table')+'">Table</button></div></div>'+
+    '<div class="analytics-workspace '+(analyticsView==='table'?'table-only':'')+'" data-workspace data-role="workspace-content"><section class="metric-grid" aria-label="Summary"><div class="metric"><p class="metric-label">Resolved conversations</p><div class="metric-value">'+total.toLocaleString('en-US')+'</div><div class="metric-note">'+observed.length+' reporting days</div></div><div class="metric"><p class="metric-label">Avg. first reply</p><div class="metric-value">'+first+'<small>minutes</small></div><div class="metric-note">Across reporting days</div></div><div class="metric"><p class="metric-label">Reporting coverage</p><div class="metric-value">'+observed.length+'<small>of '+range+' days</small></div><div class="metric-note">Nov 25: missing observation</div></div></section><section class="chart-card"><header class="chart-head"><div><h2>Resolved conversations</h2><small>Conversations / day</small></div><span class="chart-legend"><i></i>Daily total</span></header><div class="chart-area">'+chart(data)+'</div><div class="chart-foot"><strong>Nov 25</strong> is missing. The line pauses at the gap.</div></section><section aria-label="Daily results"><div class="data-head"><h2>Daily results</h2><small>Source: demo dataset · UTC</small></div><div class="table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Incoming</th><th scope="col">Resolved</th><th scope="col">First reply (min)</th></tr></thead><tbody>'+[...data].reverse().map(d=>'<tr data-record><td>Nov '+d.day+'</td><td>'+d.incoming+'</td><td>'+(d.resolved===null?'<span title="Missing observation">—</span>':d.resolved)+'</td><td>'+(d.reply===null?'<span title="Missing observation">—</span>':d.reply)+'</td></tr>').join('')+'</tbody></table></div></section></div>';
+}
+function chart(data) {
+  const w=matchMedia('(max-width:760px)').matches?Math.max(280,innerWidth-84):760,h=215,left=37,right=20,top=18,bottom=34,max=160;
+  const x=i=>left+i*(w-left-right)/(data.length-1),y=v=>top+(max-v)*(h-top-bottom)/max;
+  let segments=[],segment=[];
+  data.forEach((d,i)=>{if(d.resolved===null){if(segment.length)segments.push(segment);segment=[];}else segment.push([x(i),y(d.resolved)]);});if(segment.length)segments.push(segment);
+  const paths=segments.map(s=>'<path d="'+s.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" stroke="#5276e6" stroke-width="2.5" fill="none"/>').join('');
+  const ticks=[0,40,80,120,160].map(v=>'<line x1="'+left+'" x2="'+(w-right)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#edf0f6"/><text x="'+(left-12)+'" y="'+(y(v)+3)+'" text-anchor="end" fill="#9aa5b6" font-size="10">'+v+'</text>').join('');
+  const indexes=new Set((w<450?[0,.5,1]:[0,.25,.5,.75,1]).map(f=>Math.round(f*(data.length-1)))),labels=data.map((d,i)=>indexes.has(i)?'<text x="'+x(i)+'" y="'+(h-10)+'" text-anchor="middle" fill="#96a1b2" font-size="10">Nov '+d.day+'</text>':'').join('');
+  const points=data.map((d,i)=>d.resolved===null?'':'<circle cx="'+x(i)+'" cy="'+y(d.resolved)+'" r="3" fill="#fff" stroke="#5276e6" stroke-width="1.7"><title>Nov '+d.day+': '+d.resolved+' resolved conversations</title></circle>').join('');
+  return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-labelledby="chart-title chart-description"><title id="chart-title">Resolved conversations per day</title><desc id="chart-description">Daily resolved conversations from November '+data[0].day+' to 30. November 25 is missing. Exact values are available in the table below.</desc>'+ticks+paths+points+labels+'</svg>';
+}
+function bindAnalytics() {
+  $('#date-range').addEventListener('change',e=>{range=Number(e.target.value);render();$('#date-range').focus();});
+  $$('[data-view]').forEach(b=>b.addEventListener('click',()=>{analyticsView=b.dataset.view;render();$('[data-view="'+analyticsView+'"]').focus();}));
+  $('#export-data')?.addEventListener('click',()=>{const csv='date,incoming,resolved,first_reply_minutes\n'+daily.slice(-range).map(d=>'2026-11-'+String(d.day).padStart(2,'0')+','+d.incoming+','+(d.resolved??'')+','+(d.reply??'')).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='stillwork-demo-'+range+'-days.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('CSV exported.');});
+}
+$$('[data-scene]').forEach(b=>b.addEventListener('click',()=>changeScene(b.dataset.scene)));
+$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;render();}));
+$('#reset-data').addEventListener('click',()=>{state=fresh();const nextNotes=state.notes.map(n=>({...n}));const stored=persist(nextNotes);if(stored)savedNotes=nextNotes;selectedTicket=state.tickets[0].id;selectedNote=state.notes[0].id;inboxQuery='';inboxFilter='active';detailOpen=false;histories.clear();dirtyNotes.clear();if(!stored)state.notes.forEach(n=>dirtyNotes.add(n.id));undoArchive=null;render();toast(stored?'Demo reset.':'Demo reset in this tab. Browser storage is unavailable.');});
+document.addEventListener('keydown',e=>{if(scene==='editor'&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&!e.isComposing){e.preventDefault();saveNote();}});
+window.addEventListener('message',event=>{
+  if(event.source!==parent||event.origin!==location.origin||event.data?.type!=='productive-ui-demo')return;
+  const next=event.data;let changed=false;
+  if(['inbox','editor','analytics'].includes(next.scene)&&next.scene!==scene){scene=next.scene;detailOpen=false;changed=true;}
+  if(['before','after'].includes(next.mode)&&next.mode!==mode){mode=next.mode;changed=true;}
+  if(changed)render();
+});
+render();
+})();
