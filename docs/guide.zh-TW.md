@@ -4,6 +4,10 @@
 
 從你每天都會用的畫面開始：一直要捲動的表格、工具列擠滿的編輯器，或送出失敗就把內容清空的表單。給 agent 一個實際任務，讓它圍繞這件事改善介面。
 
+## 實測工作區
+
+在既有瀏覽器測試中使用內附的[工作區量測函式](../skills/productive-ui/scripts/measure-workspace.mjs)。指定真正的工作區、資料列與正文，在相同視窗及初始狀態完成任務，並比較前後截圖與數據。[量測方法](../skills/productive-ui/references/measure.md) · [版本間實測案例](review.md)
+
 ## 安裝
 
 在你的 app 專案目錄執行，使用 **Node.js 22.20 以上版本**：

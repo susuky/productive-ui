@@ -1,0 +1,29 @@
+name: Report a bug
+description: A broken installation, skill behavior, or interactive demo
+title: "[Bug] "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Installation
+        - Skill behavior
+        - Measurement
+        - Interactive demo
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the agent or browser, version, input prompt or task, and actual result.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true

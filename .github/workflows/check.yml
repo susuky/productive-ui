@@ -17,4 +17,15 @@ jobs:
         with:
           node-version: '22'
       - run: python3 scripts/check.py
-      - run: node --check docs/site.js && node --check docs/demo/demo.js
+      - run: node --check docs/site.js && node --check docs/demo/demo.js && node --check docs/evidence.js && node --check skills/productive-ui/scripts/measure-workspace.mjs
+      - run: npm install --ignore-scripts --package-lock=false
+      - run: npx playwright install --with-deps chromium
+      - run: BROWSER_CHANNEL=chromium npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-results
+          path: |
+            docs/measurements.json
+            docs/assets/*-after.png
+            docs/assets/*-mobile.png

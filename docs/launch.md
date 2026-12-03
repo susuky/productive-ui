@@ -1,6 +1,6 @@
 # Launch kit
 
-**More room for the work. Fewer steps to finish it.**
+**Less UI. More work.**
 
 Productive UI is an agent skill for editors, dashboards, queues, and tools people use throughout the day. Its work centers on usable screen space, repeated actions, familiar behavior, and testing a complete task.
 
@@ -15,7 +15,7 @@ I built Productive UI for apps people work in all day: editors, dashboards, queu
 
 The skill asks a coding agent to open the app, complete a real task, reclaim wasted screen space, and check the result through the interface.
 
-In our purpose-built examples at 1440 × 900, with the same sample data and font size, the inbox shows 7 complete tickets instead of 4. Its workspace gains 28% in height. The editor gains 40.3% more room for the document.
+In our purpose-built examples at 1440 × 900, with the same sample data and font size, the inbox shows 8 complete tickets instead of 4. Its workspace gains 35.9% in height. The editor gains 40.3% more room for the document.
 
 You can switch between the two layouts and use the examples yourself:
 https://susuky.github.io/productive-ui/
@@ -43,11 +43,11 @@ Desktop measurements use the same sample data and font size at **1440 × 900**.
 
 | Measure | Before | After | Change |
 | --- | --- | --- | --- |
-| Complete inbox tickets visible | 4 | 7 | 3 more complete tickets |
-| Inbox workspace height | 616.61 px | 789 px | +28% |
+| Complete inbox tickets visible | 4 | 8 | 4 more complete tickets |
+| Inbox workspace height | 616.61 px | 838 px | +35.9% |
 | Editor document height | 474.61 px | 665.81 px | +40.3% |
 
-Chrome completed **12 of 12 workflow checks** with **zero console errors**. At **390 × 844**, the mobile layout has **no horizontal overflow**. These measurements describe the purpose-built examples in this repository.
+Chrome completed the browser workflow checks with **zero console errors**. At **390 × 844**, the mobile layout has **no horizontal overflow**. These measurements describe the purpose-built examples in this repository.
 
 ## Launch objective
 

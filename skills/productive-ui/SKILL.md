@@ -23,6 +23,12 @@ For an existing app, open it and attempt the main task before deciding what to r
 For a new app, identify the person, task, device, and expected saved result from the request.
 Ask only when a missing fact would change the implementation materially.
 
+## Start with one user task
+
+Before changing the design, identify the **most frequent or most costly task** and its success condition. Open the running app when available. Record the screen, exact input, selected item, viewport, and result. Do not start from a component inventory or a visual trend.
+
+Write a compact working contract: `Task → starting state → expected result → target devices → behavior to preserve`. For broad reviews, use one contract per distinct workflow. A task that cannot complete takes priority over layout polish.
+
 ## Define success in user actions
 
 Describe the task in one sentence: "Find the overdue item, edit its owner, and return to the same list."
@@ -48,6 +54,7 @@ Keep this coverage note in the working report, outside the product interface.
 | Forms, keyboard, touch, motion, loading, persistence | [Interaction](references/interaction.md) |
 | Charts, metrics, time ranges, data meaning | [Charts](references/charts.md) |
 | Exploration, states, before/after measurement, handoff | [Review](references/review.md) |
+| Measure usable space or visible records in a browser | [Measure](references/measure.md) |
 
 Load only the references relevant to the current change.
 Reuse existing components, styles, dependencies, and project conventions.
@@ -72,7 +79,9 @@ Preserve readable type, visible focus, comfortable targets, and enough separatio
 Use a table for repeated comparable records; use a card when a record needs a distinct composition.
 Select mobile columns deliberately and provide a discoverable route to omitted details.
 
-Measure the workspace at the user's actual viewport.
+Measure the workspace at the user's actual viewport. When the browser exposes DOM evaluation, use [measure-workspace.mjs](scripts/measure-workspace.mjs) with explicit selectors for the real workspace, repeated rows and primary text. Capture matching before/after states. See [measurement recipes](references/measure.md).
+
+For a repeated workflow, count the actions (clicks, taps, keyboard shortcuts, navigation changes) required to reach the same saved result from the same starting state. Record the sequence, not a guessed speed multiplier. Use this evidence to choose among competing layouts.
 Use a percentage target only when the user or task specifies one.
 For example, a requested 75% transcript region becomes an explicit layout check.
 Avoid forcing one density target across editors, forms, dashboards, and phones.
@@ -144,6 +153,20 @@ Match the product's existing visual language during local improvements.
 Explore substantially different compositions when the current structure prevents the task.
 Once a direction is selected, apply it consistently across related screens.
 
+## Decide what to change
+
+Use observed friction to choose the edit:
+
+| Observation | First edit | Verify |
+|---|---|---|
+| A second toolbar repeats controls | Consolidate the controls in their closest existing region | Same actions remain available; measure visible work |
+| Users scan a long collection | Align comparable values and preserve search, selection and scroll | Find a known row, edit it, return to the same filtered list |
+| Detail pane replaces the list on a phone | Keep a discoverable back action and restore the previous item | Open, edit, save, return; repeat with the keyboard open |
+| Filters change one part of a dashboard | Derive all affected views and exports from the same filtered data | Check a known value and missing data at two ranges |
+| Editing or switching loses state | Keep drafts separate from persisted records; fix the state transition | Type, switch, save a different record, reload, undo |
+
+If the initial layout is already effective, keep it. If two proposals are close, choose the one with fewer repeated actions and less persistent chrome while retaining readable content and visible frequent controls.
+
 ## Work in this order
 
 1. **Observe.** Open the real surface, try the task, inspect related code, and capture the starting state.
@@ -184,7 +207,7 @@ Treat these as different outputs:
 - **Designed example:** a controlled demonstration built to explain a pattern.
 
 Keep performance claims tied to traces or repeated measurements.
-Report the task result, not an invented quality score.
+Report the task result, not an invented quality score. List the exact actions that now succeed. Run the baseline and candidate with the same task and data; publish screenshots, measurements and the failing/passing behavior when possible.
 When a device or service blocks a check, name the blocked action and its practical effect.
 
 ## Finish with a usable handoff

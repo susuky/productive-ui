@@ -49,7 +49,11 @@ New-Item -ItemType Directory -Force .agents/skills/productive-ui | Out-Null
 Copy-Item ../productive-ui-skill/skills/productive-ui/* .agents/skills/productive-ui/ -Recurse -Force
 ```
 
-For Claude Code, replace `.agents` with `.claude` in the copy commands. Keep `SKILL.md`, `references/`, and `agents/` together. The repository's showcase and documentation stay outside the installed skill.
+For Claude Code, replace `.agents` with `.claude` in the copy commands. Keep `SKILL.md`, `references/`, `scripts/`, and `agents/` together. The repository's showcase and documentation stay outside the installed skill.
+
+## Measure your first change
+
+Use the bundled [workspace meter](../skills/productive-ui/scripts/measure-workspace.mjs) in an existing browser evaluation or Playwright test. Start with the actual working region, capture the before and after in the same viewport, and replay the same task. See [measurement recipes](../skills/productive-ui/references/measure.md) and [the review of our own released app](review.md).
 
 ## Your first ten minutes
 

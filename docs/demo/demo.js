@@ -59,6 +59,9 @@ let selectedNote = state.notes[0]?.id ?? null;
 let inboxQuery = '', inboxFilter = 'active', detailOpen = false;
 let range = 14, analyticsView = 'chart';
 let undoArchive = null, toastTimer;
+const positions = new Map();
+let renderedScene = null;
+let renderedRecord = null;
 const histories = new Map(), dirtyNotes = new Set();
 document.body.classList.toggle('embed',params.get('embed')==='1');
 const ticketById = () => state.tickets.find(t=>t.id===selectedTicket);
@@ -85,26 +88,53 @@ function heading(title,subtitle,actions,count='') {
   return '<header class="workspace-heading"><div><h1>'+title+'</h1><p class="heading-subtitle before-only">'+subtitle+'</p></div>'+(count?'<span class="heading-count">'+count+'</span>':'')+'<div class="heading-actions">'+actions+'</div></header>';
 }
 function banner(title,body) {return '<section class="intro-banner before-only"><h2>'+title+'</h2><p>'+body+'</p></section>';}
+function syncControls() {
+  document.body.classList.toggle('mode-before',mode==='before');
+  document.body.classList.toggle('mode-after',mode==='after');
+  $$('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===scene)));
+  $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+  setUrl();
+  if(params.get('embed')==='1' && parent!==window) parent.postMessage({type:'productive-ui-state',scene,mode},location.origin==='null'?'*':location.origin);
+}
+function setMode(next) {
+  const row=scene==='inbox'?$('[data-ticket="'+selectedTicket+'"]'):scene==='editor'?$('[data-note="'+selectedNote+'"]'):null;
+  const list=scene==='inbox'?$('#ticket-list'):$('.notes-panel');
+  const rect=row?.getBoundingClientRect(),clip=list?.getBoundingClientRect();
+  const wasVisible=rect&&clip&&rect.height>0&&rect.bottom>clip.top&&rect.top<clip.bottom;
+  mode=next;syncControls();
+  if(wasVisible)row.scrollIntoView({block:'nearest',inline:'nearest'});
+}
 function render() {
-  document.body.classList.toggle('mode-before',mode==='before');document.body.classList.toggle('mode-after',mode==='after');
+  if(renderedScene) {
+    const list=$('#ticket-list') || $('.notes-panel');
+    if(list && list.clientHeight) positions.set(renderedScene+'-list',list.scrollTop);
+    const content=$('.thread-content') || $('#note-body') || $('.analytics-workspace');
+    if(content && content.clientHeight) positions.set(renderedScene+'-'+renderedRecord,content.scrollTop);
+  }
+  if(scene==='inbox'&&!visibleTickets().some(t=>t.id===selectedTicket))selectedTicket=visibleTickets()[0]?.id??null;
+  syncControls();
   $$('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===scene)));
   $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
   const content=scene==='inbox'?inbox():scene==='editor'?editor():analytics();
   $('#workspace').innerHTML='<div class="app-shell">'+nav()+'<section class="app-main">'+content+'</section></div>';
   $$('[data-nav]').forEach(b=>b.addEventListener('click',()=>changeScene(b.dataset.nav)));
   if(scene==='inbox')bindInbox();else if(scene==='editor')bindEditor();else bindAnalytics();
-  setUrl();
+  renderedScene=scene;renderedRecord=scene==='inbox'?selectedTicket:scene==='editor'?selectedNote:'data';
+  const list=$('#ticket-list') || $('.notes-panel');
+  if(list) list.scrollTop=positions.get(scene+'-list')||0;
+  const region=$('.thread-content') || $('#note-body') || $('.analytics-workspace');
+  if(region) region.scrollTop=positions.get(scene+'-'+renderedRecord)||0;
 }
-function changeScene(next){const fromSidebar=document.activeElement?.matches('[data-nav]');scene=next;detailOpen=false;render();if(fromSidebar)$('[data-nav="'+scene+'"]')?.focus();}
+function changeScene(next){if(next===scene)return;const fromSidebar=document.activeElement?.matches('[data-nav]');scene=next;detailOpen=false;render();if(fromSidebar)$('[data-nav="'+scene+'"]')?.focus();}
 function visibleTickets() {
   return state.tickets.filter(t=>(inboxFilter==='archived'?t.status==='archived':inboxFilter==='open'?t.status==='open':inboxFilter==='waiting'?t.status==='waiting':t.status!=='archived')&&(t.name+' '+t.subject+' '+t.preview).toLowerCase().includes(inboxQuery.toLowerCase()));
 }
 function inbox() {
   const active=state.tickets.filter(t=>t.status!=='archived').length;
-  return heading('Inbox','Manage your customer conversations and stay connected with your team.','<button class="btn" id="show-archive">'+icon('archive')+'Archived</button>',active+' conversations')+
+  return heading('Inbox','Manage your customer conversations and stay connected with your team.','<button class="btn before-control" id="show-archive">'+icon('archive')+'Archived</button>',active+' conversations')+
     banner('Your conversations, all in one place','Search, organize, and reply to customer conversations from your shared inbox.')+
-    '<div class="workspace-toolbar"><button class="filter-chip '+(inboxFilter==='active'?'active':'')+'" data-filter="active">All messages</button><button class="filter-chip '+(inboxFilter==='open'?'active':'')+'" data-filter="open">Needs reply</button><button class="filter-chip '+(inboxFilter==='waiting'?'active':'')+'" data-filter="waiting">Waiting</button></div>'+
-    '<div class="inbox-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="inbox-list-panel" aria-label="Conversations"><div class="list-top"><label class="search">'+icon('search')+'<span class="visually-hidden">Search conversations</span><input id="inbox-search" type="search" placeholder="Search" value="'+esc(inboxQuery)+'"></label><label class="visually-hidden" for="inbox-filter">Conversation status</label><select id="inbox-filter"><option value="active"'+(inboxFilter==='active'?' selected':'')+'>Active</option><option value="open"'+(inboxFilter==='open'?' selected':'')+'>Open</option><option value="waiting"'+(inboxFilter==='waiting'?' selected':'')+'>Waiting</option><option value="archived"'+(inboxFilter==='archived'?' selected':'')+'>Archived</option></select></div><div class="ticket-list" id="ticket-list">'+ticketList()+'</div></section><section class="thread" id="thread" aria-label="Conversation">'+thread()+'</section></div>';
+    '<div class="workspace-toolbar inbox-filters before-control"><button aria-pressed="'+(inboxFilter==='active')+'" class="filter-chip '+(inboxFilter==='active'?'active':'')+'" data-filter="active">All messages</button><button aria-pressed="'+(inboxFilter==='open')+'" class="filter-chip '+(inboxFilter==='open'?'active':'')+'" data-filter="open">Needs reply</button><button aria-pressed="'+(inboxFilter==='waiting')+'" class="filter-chip '+(inboxFilter==='waiting'?'active':'')+'" data-filter="waiting">Waiting</button></div>'+
+    '<div class="inbox-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="inbox-list-panel" aria-label="Conversations"><div class="list-top"><label class="search">'+icon('search')+'<span class="visually-hidden">Search conversations</span><input id="inbox-search" type="search" placeholder="Search" value="'+esc(inboxQuery)+'"></label><label class="visually-hidden" for="inbox-filter">Conversation status</label><select id="inbox-filter"><option value="active"'+(inboxFilter==='active'?' selected':'')+'>All active</option><option value="open"'+(inboxFilter==='open'?' selected':'')+'>Needs reply</option><option value="waiting"'+(inboxFilter==='waiting'?' selected':'')+'>Waiting</option><option value="archived"'+(inboxFilter==='archived'?' selected':'')+'>Archived</option></select></div><div class="ticket-list" id="ticket-list">'+ticketList()+'</div></section><section class="thread" id="thread" aria-label="Conversation">'+thread()+'</section></div>';
 }
 function ticketList() {
   const tickets=visibleTickets();
@@ -113,41 +143,51 @@ function ticketList() {
 }
 function thread() {
   const t=ticketById();
-  if(!t)return '<div class="empty"><strong>Select a conversation</strong>Choose a message to read and reply.</div>';
+  if(!t)return '<div class="empty"><strong>No conversation selected</strong></div>';
   const status=t.status==='waiting'?'Waiting':t.status==='archived'?'Archived':'Open';
-  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to inbox">'+icon('arrow')+'</button><span class="avatar '+esc(t.color)+'">'+esc(t.name.split(' ').map(p=>p[0]).join(''))+'</span><div class="thread-person"><strong>'+esc(t.name)+'</strong><small>'+esc(t.email)+'</small></div><span class="tag '+t.status+'">'+status+'</span><button class="icon-btn" id="archive-ticket" aria-label="'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'" title="'+(t.status==='archived'?'Restore':'Archive')+'">'+icon(t.status==='archived'?'undo':'archive')+'</button></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="thread-meta"><span>#'+t.id+'</span><span>·</span><span>Email</span><span>·</span><span>'+esc(t.time)+' ago</span></div><div class="message">'+t.body.split('\n\n').map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('')+'</div>'+t.replies.map(r=>'<div class="sent-message"><strong>You · just now</strong><p>'+esc(r)+'</p></div>').join('')+'</div><form class="reply-box" id="reply-form"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Send reply '+icon('send')+'</button></div></form>';
+  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to inbox">'+icon('arrow')+'</button><span class="avatar '+esc(t.color)+'">'+esc(t.name.split(' ').map(p=>p[0]).join(''))+'</span><div class="thread-person"><strong>'+esc(t.name)+'</strong><small>'+esc(t.email)+'</small></div><span class="tag '+t.status+'">'+status+'</span><button class="icon-btn" id="archive-ticket" aria-label="'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'" title="'+(t.status==='archived'?'Restore':'Archive')+'">'+icon(t.status==='archived'?'undo':'archive')+'</button></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="thread-meta"><span>#'+t.id+'</span><span>·</span><span>Email</span><span>·</span><span>'+esc(t.time)+' ago</span></div><div class="message">'+t.body.split('\n\n').map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('')+'</div>'+t.replies.map(r=>'<div class="sent-message"><strong>You · just now</strong><p>'+esc(r)+'</p></div>').join('')+'</div>'+(t.status==='archived'?'':'<form class="reply-box" id="reply-form"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Send reply '+icon('send')+'</button></div></form>');
 }
 function bindTicketList() {
-  $$('[data-ticket]').forEach(b=>b.addEventListener('click',()=>{selectedTicket=Number(b.dataset.ticket);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-inbox')?.focus();}));
+  $$('[data-ticket]').forEach(b=>b.addEventListener('click',()=>{selectedTicket=Number(b.dataset.ticket);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-inbox')?.focus();else $('[data-ticket="'+selectedTicket+'"]')?.focus({preventScroll:true});}));
 }
 function bindInbox() {
   bindTicketList();
-  $('#inbox-search').addEventListener('input',e=>{inboxQuery=e.target.value;$('#ticket-list').innerHTML=ticketList();bindTicketList();});
+  $('#inbox-search').addEventListener('input',e=>{
+    inboxQuery=e.target.value;
+    const previous=selectedTicket;
+    if(!visibleTickets().some(t=>t.id===selectedTicket))selectedTicket=visibleTickets()[0]?.id??null;
+    $('#ticket-list').innerHTML=ticketList();$('#ticket-list').scrollTop=0;bindTicketList();
+    if(previous!==selectedTicket){$('#thread').innerHTML=thread();renderedRecord=selectedTicket;bindThread();}
+  });
   $('#inbox-filter').addEventListener('change',e=>{inboxFilter=e.target.value;selectedTicket=visibleTickets()[0]?.id??null;render();$('#inbox-filter').focus();});
   $$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{inboxFilter=b.dataset.filter;selectedTicket=visibleTickets()[0]?.id??null;render();$('[data-filter="'+inboxFilter+'"]')?.focus();}));
   $('#show-archive').addEventListener('click',()=>{inboxFilter=inboxFilter==='archived'?'active':'archived';detailOpen=false;selectedTicket=visibleTickets()[0]?.id??null;render();$('#show-archive').focus();});
-  $('#back-inbox')?.addEventListener('click',()=>{detailOpen=false;render();$('[data-ticket="'+selectedTicket+'"]')?.focus();});
+  bindThread();
+}
+function bindThread() {
+  $('#back-inbox')?.addEventListener('click',()=>{detailOpen=false;render();$('[data-ticket="'+selectedTicket+'"]')?.focus({preventScroll:true});});
   $('#archive-ticket')?.addEventListener('click',()=>{
     const t=ticketById();if(!t)return;
-    if(t.status==='archived'){t.status='open';const stored=persist();render();toast(stored?'Conversation restored.':'Conversation restored in this tab. Browser storage is unavailable.');return;}
-    undoArchive={id:t.id,status:t.status};t.status='archived';const stored=persist();selectedTicket=visibleTickets()[0]?.id??null;detailOpen=false;render();
-    toast(stored?'Conversation archived.':'Conversation archived in this tab. Browser storage is unavailable.','Undo',()=>{const undo=state.tickets.find(x=>x.id===undoArchive?.id);if(undo){undo.status=undoArchive.status;selectedTicket=undo.id;inboxFilter='active';const restored=persist();render();$('[data-ticket="'+undo.id+'"]')?.focus();toast(restored?'Conversation restored.':'Conversation restored in this tab. Browser storage is unavailable.');}undoArchive=null;});
+    if(t.status==='archived'){t.status=t.archivedFrom||'open';delete t.archivedFrom;const stored=persist();detailOpen=false;render();$('#inbox-filter')?.focus();toast(stored?'Conversation restored.':'Conversation restored in this tab. Browser storage is unavailable.');return;}
+    undoArchive={id:t.id,status:t.status,filter:inboxFilter,detail:detailOpen};t.archivedFrom=t.status;t.status='archived';const stored=persist();selectedTicket=visibleTickets()[0]?.id??null;detailOpen=false;render();
+    toast(stored?'Conversation archived.':'Conversation archived in this tab. Browser storage is unavailable.','Undo',()=>{const undo=state.tickets.find(x=>x.id===undoArchive?.id);if(undo){undo.status=undoArchive.status;delete undo.archivedFrom;selectedTicket=undo.id;inboxFilter=undoArchive.filter;detailOpen=undoArchive.detail;const restored=persist();render();$('[data-ticket="'+undo.id+'"]')?.focus();toast(restored?'Conversation restored.':'Conversation restored in this tab. Browser storage is unavailable.');}undoArchive=null;});
   });
   $('#reply-text')?.addEventListener('input',e=>{const t=ticketById();t.draft=e.target.value;$('#send-reply').disabled=!t.draft.trim();if(!persist())toast('Draft kept in this tab. Browser storage is unavailable.');});
   $('#reply-form')?.addEventListener('submit',e=>{e.preventDefault();sendReply();});
-  $('#reply-text')?.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.isComposing){e.preventDefault();sendReply();}});
+  $('#reply-text')?.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();sendReply();}});
 }
 function sendReply() {
-  const t=ticketById();if(!t?.draft.trim())return;
+  const t=ticketById();if(!t?.draft.trim()||t.status==='archived')return;
   const draft=t.draft,previousStatus=t.status;t.replies.push(draft.trim());t.draft='';t.status='waiting';
   const stored=persist();if(!stored){t.replies.pop();t.draft=draft;t.status=previousStatus;}
-  render();toast(stored?'Reply sent in this demo.':'Reply draft kept in this tab. Browser storage is unavailable.');$('#reply-text')?.focus();const area=$('.thread-content');if(area)area.scrollTop=area.scrollHeight;
+  if(stored&&!visibleTickets().some(x=>x.id===t.id)){selectedTicket=visibleTickets()[0]?.id??null;detailOpen=false;}
+  render();toast(stored?'Reply sent in this demo.':'Reply draft kept in this tab. Browser storage is unavailable.');if(detailOpen||!matchMedia('(max-width:760px)').matches)$('#reply-text')?.focus();else $('#inbox-search')?.focus();const area=$('.thread-content');if(area)area.scrollTop=area.scrollHeight;
 }
 function editor() {
   const n=noteById();
-  return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button><button class="btn primary" id="save-note">'+icon('check')+'Save</button>',state.notes.length+' notes')+
+  return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button><button class="btn primary" id="save-note"'+(!n?' disabled':'')+'>'+icon('check')+'Save</button>',state.notes.length+' notes')+
     banner('A home for your ideas','Capture your thoughts, bring your notes together, and keep your team on the same page.')+
-    '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents">'+state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+esc(note.time)+'</small><p>'+esc(note.body.replace(/#/g,'').replace(/\n/g,' ').slice(0,90))+'</p></button>').join('')+'</section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><input class="document-title" id="note-title" value="'+esc(n.title)+'" placeholder="Untitled"><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body" spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty"><strong>Create your first note</strong><button class="btn" id="empty-new-note">New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
+    '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents">'+state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+esc(note.time)+'</small><p>'+esc(note.body.replace(/#/g,'').replace(/\n/g,' ').slice(0,90))+'</p></button>').join('')+'</section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'</summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><input class="document-title" id="note-title" value="'+esc(n.title)+'" placeholder="Untitled"><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body" spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty"><strong>Create your first note</strong><button class="btn" id="empty-new-note">New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
 }
 function words(s){return s.trim()?s.trim().split(/\s+/).length:0;}
 function outline(body) {
@@ -157,12 +197,15 @@ function outline(body) {
 }
 function pushHistory(n){const h=histories.get(n.id)||[];h.push({title:n.title,body:n.body});if(h.length>60)h.shift();histories.set(n.id,h);}
 function markDirty(n) {
-  dirtyNotes.add(n.id);$('#save-state').textContent='Unsaved changes';$('#save-state').className='';
-  $('#word-count').textContent=words(n.body)+' words · Markdown';$('#outline-links').innerHTML=outline(n.body);bindOutline();
+  const saved=savedNotes.find(note=>note.id===n.id);
+  const dirty=!saved||saved.title!==n.title||saved.body!==n.body;
+  if(dirty)dirtyNotes.add(n.id);else dirtyNotes.delete(n.id);
+  $('#save-state').textContent=dirty?'Unsaved changes':'Saved';$('#save-state').className=dirty?'':'saved';
+  $('#word-count').textContent=words(n.body)+' words · Markdown';$('#outline-links').innerHTML=outline(n.body);$('.outline-menu-items').innerHTML=outline(n.body);bindOutline();
   const row=$('[data-note="'+n.id+'"]');if(row){$('strong',row).textContent=n.title||'Untitled';$('p',row).textContent=n.body.replace(/#/g,'').replace(/\n/g,' ').slice(0,90);}
 }
 function bindOutline() {
-  $$('[data-offset]').forEach(b=>b.addEventListener('click',()=>{const area=$('#note-body');const offset=Number(b.dataset.offset);area.focus();area.setSelectionRange(offset,offset);const lines=area.value.slice(0,offset).split('\n').length-1;area.scrollTop=lines*parseFloat(getComputedStyle(area).lineHeight);}));
+  $$('[data-offset]').forEach(b=>b.onclick=()=>{const area=$('#note-body');const offset=Number(b.dataset.offset);const menu=b.closest('details');if(menu)menu.open=false;area.focus();area.setSelectionRange(offset,offset);const lines=area.value.slice(0,offset).split('\n').length-1;area.scrollTop=lines*parseFloat(getComputedStyle(area).lineHeight);});
 }
 function newNote() {
   const id=Math.max(0,...state.notes.map(n=>n.id),...savedNotes.map(n=>n.id))+1;state.notes.unshift({id,title:'Untitled',body:'',time:'Created just now'});selectedNote=id;detailOpen=true;dirtyNotes.add(id);render();$('#note-title').focus();$('#note-title').select();
@@ -174,13 +217,22 @@ function saveNote() {
   if(persist(nextNotes)){savedNotes=nextNotes;n.time=saved.time;dirtyNotes.delete(n.id);$('#save-state').textContent='Saved';$('#save-state').className='saved';const row=$('[data-note="'+n.id+'"]');if(row)$('small',row).textContent=n.time;toast('Document saved.');}
   else{markDirty(n);toast('Document kept in this tab. Browser storage is unavailable.');}
 }
+function undoEdit(field=$('#note-body')) {
+  const n=noteById(),h=histories.get(n?.id);
+  if(!h?.length){toast('No edits to undo.');return;}
+  const previous=h.pop();n.title=previous.title;n.body=previous.body;
+  $('#note-title').value=n.title;$('#note-body').value=n.body;markDirty(n);field?.focus();
+}
 function bindEditor() {
   $('#new-note').addEventListener('click',newNote);$('#save-note').addEventListener('click',saveNote);$('#empty-new-note')?.addEventListener('click',newNote);
-  $$('[data-note]').forEach(b=>b.addEventListener('click',()=>{selectedNote=Number(b.dataset.note);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-notes')?.focus();}));
-  $('#back-notes')?.addEventListener('click',()=>{detailOpen=false;render();$('[data-note="'+selectedNote+'"]')?.focus();});
+  $$('[data-note]').forEach(b=>b.addEventListener('click',()=>{selectedNote=Number(b.dataset.note);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-notes')?.focus();else $('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});}));
+  $('#back-notes')?.addEventListener('click',()=>{detailOpen=false;render();$('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});});
   $('#note-title')?.addEventListener('input',e=>{const n=noteById();if(n.title===e.target.value)return;pushHistory(n);n.title=e.target.value;markDirty(n);});
   $('#note-body')?.addEventListener('input',e=>{const n=noteById();if(n.body===e.target.value)return;pushHistory(n);n.body=e.target.value;markDirty(n);});
-  $('#undo-edit')?.addEventListener('click',()=>{const n=noteById(),h=histories.get(n.id);if(!h?.length){toast('No edits to undo.');return;}const previous=h.pop();n.title=previous.title;n.body=previous.body;$('#note-title').value=n.title;$('#note-body').value=n.body;markDirty(n);$('#note-body').focus();});
+  $('#undo-edit')?.addEventListener('click',()=>undoEdit());
+  for(const field of [$('#note-title'),$('#note-body')]) field?.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();undoEdit(field);}
+  });
   $$('[data-format]').forEach(b=>b.addEventListener('click',()=>{const n=noteById(),area=$('#note-body');pushHistory(n);const a=area.selectionStart,z=area.selectionEnd,selected=area.value.slice(a,z),kind=b.dataset.format;const insert=kind==='bold'?'**'+(selected||'bold text')+'**':kind==='italic'?'*'+(selected||'italic text')+'*':kind==='heading'?'\n# '+(selected||'Heading')+'\n':'\n- '+(selected||'List item');area.setRangeText(insert,a,z,'end');n.body=area.value;markDirty(n);area.focus();}));
   bindOutline();
 }
@@ -210,15 +262,16 @@ function bindAnalytics() {
   $('#export-data')?.addEventListener('click',()=>{const csv='date,incoming,resolved,first_reply_minutes\n'+daily.slice(-range).map(d=>'2026-11-'+String(d.day).padStart(2,'0')+','+d.incoming+','+(d.resolved??'')+','+(d.reply??'')).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='stillwork-demo-'+range+'-days.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('CSV exported.');});
 }
 $$('[data-scene]').forEach(b=>b.addEventListener('click',()=>changeScene(b.dataset.scene)));
-$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;render();}));
-$('#reset-data').addEventListener('click',()=>{state=fresh();const nextNotes=state.notes.map(n=>({...n}));const stored=persist(nextNotes);if(stored)savedNotes=nextNotes;selectedTicket=state.tickets[0].id;selectedNote=state.notes[0].id;inboxQuery='';inboxFilter='active';detailOpen=false;histories.clear();dirtyNotes.clear();if(!stored)state.notes.forEach(n=>dirtyNotes.add(n.id));undoArchive=null;render();toast(stored?'Demo reset.':'Demo reset in this tab. Browser storage is unavailable.');});
-document.addEventListener('keydown',e=>{if(scene==='editor'&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&!e.isComposing){e.preventDefault();saveNote();}});
+$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+function resetDemo(){state=fresh();const nextNotes=state.notes.map(n=>({...n}));const stored=persist(nextNotes);if(stored)savedNotes=nextNotes;selectedTicket=state.tickets[0].id;selectedNote=state.notes[0].id;inboxQuery='';inboxFilter='active';detailOpen=false;histories.clear();dirtyNotes.clear();if(!stored)state.notes.forEach(n=>dirtyNotes.add(n.id));undoArchive=null;range=14;analyticsView='chart';positions.clear();renderedScene=null;render();toast(stored?'Demo reset.':'Demo reset in this tab. Browser storage is unavailable.');}
+$('#reset-data').addEventListener('click',resetDemo);
+document.addEventListener('keydown',e=>{if(scene==='editor'&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&!e.isComposing&&e.keyCode!==229&&$('#note-body')?.getClientRects().length){e.preventDefault();saveNote();}});
 window.addEventListener('message',event=>{
   if(event.source!==parent||event.origin!==location.origin||event.data?.type!=='productive-ui-demo')return;
-  const next=event.data;let changed=false;
-  if(['inbox','editor','analytics'].includes(next.scene)&&next.scene!==scene){scene=next.scene;detailOpen=false;changed=true;}
-  if(['before','after'].includes(next.mode)&&next.mode!==mode){mode=next.mode;changed=true;}
-  if(changed)render();
+  const next=event.data;
+  if(next.reset===true){resetDemo();return;}
+  if(['before','after'].includes(next.mode)&&next.mode!==mode)setMode(next.mode);
+  if(['inbox','editor','analytics'].includes(next.scene)&&next.scene!==scene)changeScene(next.scene);
 });
 render();
 })();

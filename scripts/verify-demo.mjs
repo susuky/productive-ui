@@ -4,6 +4,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, extname, resolve, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { measureWorkspace } from '../skills/productive-ui/scripts/measure-workspace.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const docs = resolve(root, 'docs');
@@ -22,7 +23,7 @@ if (!baseURL) {
       res.end(data);
     } catch { res.writeHead(404); res.end('Not found'); }
   });
-  await new Promise((accept, reject) => { server.once('error', reject); server.listen(Number(process.env.PORT || 8765), '127.0.0.1', accept); });
+  await new Promise((accept, reject) => { server.once('error', reject); server.listen(Number(process.env.PORT || 0), '127.0.0.1', accept); });
   baseURL = 'http://127.0.0.1:' + server.address().port + '/';
 }
 baseURL = baseURL.replace(/\/?$/, '/');
@@ -79,47 +80,24 @@ async function noOverflow(page) {
   assert.ok(widths.document <= widths.viewport + 1 && widths.body <= widths.viewport + 1, 'Unexpected horizontal page overflow: ' + JSON.stringify(widths));
 }
 async function measure(page) {
-  return page.evaluate(() => {
-    const clipValues = new Set(['auto','scroll','hidden','clip']);
-    function geometry(el) {
-      if (!el) return null;
-      const r = el.getBoundingClientRect();
-      const style = getComputedStyle(el);
-      if (!r.width || !r.height || style.display === 'none' || style.visibility === 'hidden') return null;
-      let left = 0, top = 0, right = innerWidth, bottom = innerHeight;
-      for (let p = el.parentElement; p; p = p.parentElement) {
-        const s = getComputedStyle(p);
-        if (s.display === 'none' || s.visibility === 'hidden') return null;
-        const b = p.getBoundingClientRect();
-        if (clipValues.has(s.overflowX)) { left=Math.max(left,b.left+p.clientLeft); right=Math.min(right,b.left+p.clientLeft+p.clientWidth); }
-        if (clipValues.has(s.overflowY)) { top=Math.max(top,b.top+p.clientTop); bottom=Math.min(bottom,b.top+p.clientTop+p.clientHeight); }
-      }
-      return {
-        top:r.top,left:r.left,width:r.width,height:r.height,
-        visibleHeight:Math.max(0,Math.min(r.bottom,bottom)-Math.max(r.top,top)),
-        visibleWidth:Math.max(0,Math.min(r.right,right)-Math.max(r.left,left)),
-        fullyVisible:r.top>=top-.5&&r.bottom<=bottom+.5&&r.left>=left-.5&&r.right<=right+.5
-      };
-    }
-    const workspace = geometry(document.querySelector('[data-workspace]'));
-    const records = [...document.querySelectorAll('[data-record]')].map(geometry);
-    const editor = geometry(document.querySelector('#note-body'));
-    const primaryText = document.querySelector('#note-body') || document.querySelector('.message') || document.querySelector('td');
-    const round = n => n === null ? null : Math.round(n*100)/100;
-    return {
-      viewport:{width:innerWidth,height:innerHeight},
-      workspaceTopPx:round(workspace?.top ?? null),
-      workspaceHeightPx:round(workspace?.height ?? null),
-      workspaceVisibleHeightPx:round(workspace?.visibleHeight ?? null),
-      workspaceViewportPercent:round(workspace ? workspace.visibleHeight/innerHeight*100 : null),
-      fullyVisibleRecordRows:records.filter(r=>r?.fullyVisible).length,
-      totalRecordRows:records.length,
-      editorTextHeightPx:round(editor?.height ?? null),
-      editorVisibleTextHeightPx:round(editor?.visibleHeight ?? null),
-      primaryTextFontSizePx:primaryText ? parseFloat(getComputedStyle(primaryText).fontSize) : null,
-      pageOverflowPx:Math.max(document.documentElement.scrollWidth-innerWidth,document.body.scrollWidth-innerWidth,0)
-    };
-  });
+  const primary = await page.locator('#note-body').count() ? '#note-body' :
+    await page.locator('.message').count() ? '.message' : 'td';
+  const m = await page.evaluate(measureWorkspace, {workspace:'[data-workspace]',records:'[data-record]',text:primary});
+  const editor = primary === '#note-body' ? m.primaryText.bounds : null;
+  return {
+    viewport:{width:m.viewport.width,height:m.viewport.height},
+    workspaceTopPx:m.workspace.top,
+    workspaceHeightPx:m.workspace.height,
+    workspaceVisibleHeightPx:m.workspace.visibleHeight,
+    workspaceViewportPercent:m.workspaceShare.heightPercent,
+    workspaceAreaPercent:m.workspaceShare.areaPercent,
+    fullyVisibleRecordRows:m.records.fullyVisible,
+    totalRecordRows:m.records.total,
+    editorTextHeightPx:editor?.height??null,
+    editorVisibleTextHeightPx:editor?.visibleHeight??null,
+    primaryTextFontSizePx:m.primaryText.fontSizePx,
+    pageOverflowPx:m.pageOverflowPx
+  };
 }
 async function saveReport() {
   await writeFile(resolve(docs,'measurements.json'), JSON.stringify(measurements,null,2)+'\n');
@@ -192,6 +170,11 @@ try {
       await frame.locator('#date-range').waitFor({state:'visible'});
       await page.locator('[data-scene="inbox"]').click();
       await frame.locator('#inbox-search').waitFor({state:'visible'});
+      await frame.locator('[data-nav="editor"]').click();
+      await page.waitForFunction(()=>document.querySelector('[data-scene="editor"]').getAttribute('aria-pressed')==='true');
+      assert.match(await page.locator('#open-demo').getAttribute('href'),/scene=editor/);
+      await frame.locator('[data-nav="inbox"]').click();
+      await page.waitForFunction(()=>document.querySelector('[data-scene="inbox"]').getAttribute('aria-pressed')==='true');
       await noOverflow(page);
       await page.evaluate(() => window.scrollTo({top:0,left:0,behavior:'instant'}));
       await page.evaluate(() => new Promise(requestAnimationFrame));
@@ -383,6 +366,135 @@ try {
       assert.equal(await page.locator('tbody tr').count(),7);
       await noOverflow(page);
     } finally { await context.close(); }
+  });
+  await test('inbox: search selects matching thread and clearing restores the list', async () => {
+    const {context,page}=await session();
+    try {
+      await open(page,demoURL('inbox'));
+      await page.locator('#inbox-search').fill('Leo');
+      assert.equal(await page.locator('[data-ticket]').count(),1);
+      await textIncludes(page,'.thread-person','Leo Martin');
+      assert.equal(await page.locator('[data-ticket="1041"]').getAttribute('aria-pressed'),'true');
+      await page.locator('#inbox-search').fill('nothing-matches-xyz');
+      assert.equal(await page.locator('#reply-text').count(),0);
+      await textIncludes(page,'#thread','No conversation selected');
+      await page.locator('#inbox-search').fill('');
+      assert.equal(await page.locator('[data-ticket]').count(),12);
+      await visible(page,'#reply-text');
+      assert.equal(await page.locator('.inbox-filters').isVisible(),false);
+      await page.locator('[data-mode="before"]').click();
+      await visible(page,'.inbox-filters');
+    } finally {await context.close();}
+  });
+  await test('archive: archived conversations are read-only; restore retains waiting status',async()=>{
+    const {context,page}=await session();
+    try {
+      await open(page,demoURL('inbox'));
+      await page.locator('[data-ticket="1040"]').click();
+      await textIncludes(page,'.thread .tag','Waiting');
+      await page.locator('#archive-ticket').click();
+      await page.locator('#inbox-filter').selectOption('archived');
+      await textIncludes(page,'.thread .tag','Archived');
+      assert.equal(await page.locator('#reply-text').count(),0);
+      await page.reload({waitUntil:'load'});
+      await page.locator('#inbox-filter').selectOption('archived');
+      await page.locator('#archive-ticket').click();
+      assert.equal(await page.locator('[data-ticket]').count(),0);
+      await page.locator('#inbox-filter').selectOption('waiting');
+      await page.locator('[data-ticket="1040"]').click();
+      await textIncludes(page,'.thread .tag','Waiting');
+    }finally{await context.close();}
+  });
+  await test('inbox: reply in Needs reply filter preserves filter and selects a valid record',async()=>{
+    const {context,page}=await session();
+    try{
+      await open(page,demoURL('inbox'));
+      await page.locator('#inbox-filter').selectOption('open');
+      await page.locator('#reply-text').fill('Resolved with a keyboard shortcut.');
+      await page.locator('#reply-text').evaluate(el=>el.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',ctrlKey:true,isComposing:true,bubbles:true,cancelable:true})));
+      assert.equal(await page.locator('.sent-message').count(),0);
+      await page.locator('#reply-text').press('Control+Enter');
+      await textIncludes(page,'#toast','Reply sent');
+      assert.equal(await page.locator('#inbox-filter').inputValue(),'open');
+      assert.equal(await page.locator('[data-ticket="1042"]').count(),0);
+      await textIncludes(page,'.thread-person','Leo Martin');
+      await page.locator('#inbox-filter').selectOption('waiting');
+      await page.locator('[data-ticket="1042"]').click();
+      await textIncludes(page,'.sent-message','Resolved with a keyboard shortcut.');
+    }finally{await context.close();}
+  });
+  await test('editor: keyboard undo restores saved state and narrow outline stays available',async()=>{
+    const {context,page}=await session({width:390,height:844},false,true);
+    try{
+      await open(page,demoURL('editor'));
+      assert.equal(await page.locator('#save-note').isVisible(),false);
+      await page.locator('[data-note="1"]').click();
+      const original=await page.locator('#note-body').inputValue();
+      await page.locator('#note-body').fill(original+'\nAccidental edit');
+      await page.locator('#note-body').press('Control+z');
+      assert.equal(await page.locator('#note-body').inputValue(),original);
+      await textIncludes(page,'#save-state','Saved');
+      await page.locator('.outline-menu summary').click();
+      await page.locator('.outline-menu-items button').filter({hasText:'Ready to ship'}).click();
+      assert.equal(await page.locator('.outline-menu').getAttribute('open'),null);
+      assert.ok(await page.locator('#note-body').evaluate(el=>el.selectionStart)>0);
+      await page.locator('#note-title').fill('Renamed through the keyboard');
+      await page.locator('#note-title').press('Control+s');
+      await textIncludes(page,'#save-state','Saved');
+      await page.reload({waitUntil:'load'});
+      await page.locator('[data-note="1"]').click();
+      assert.equal(await page.locator('#note-title').inputValue(),'Renamed through the keyboard');
+    }finally{await context.close();}
+  });
+  await test('landing: mobile copy install, scene switching, reset and layout',async()=>{
+    const {context,page}=await session({width:390,height:844},false,true);
+    try{
+      await context.grantPermissions(['clipboard-read','clipboard-write']);
+      await page.goto(baseURL,{waitUntil:'load'});
+      const install=page.locator('#install-command');
+      assert.ok((await install.boundingBox()).y<844,'Install command should be above the mobile fold');
+      await page.locator('[data-copy="install-command"]').click();
+      await textIncludes(page,'#copy-status','Copied');
+      assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/npx skills add susuky\/productive-ui/);
+      const frame=page.frameLocator('#demo-frame');
+      await page.locator('[data-scene="editor"]').click();
+      await page.waitForFunction(()=>document.querySelector('[data-scene="editor"]').getAttribute('aria-pressed')==='true');
+      assert.match(await page.locator('#open-demo').getAttribute('href'),/scene=editor/);
+      await frame.locator('[data-note="1"]').click();
+      await frame.locator('#note-body').fill('Reset this test note.');
+      await page.locator('#reset-preview').click();
+      await frame.locator('[data-note="1"]').click();
+      assert.notEqual(await frame.locator('#note-body').inputValue(),'Reset this test note.');
+      await noOverflow(page);
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      await page.screenshot({path:resolve(docs,'assets','site-mobile.png'),fullPage:false});
+    }finally{await context.close();}
+  });
+  await test('portable meter: partially clipped and hidden rows are excluded',async()=>{
+    const {context,page}=await session({width:800,height:600});
+    try{
+      await page.setContent('<style>body{margin:0}.clip{width:400px;height:130px;overflow:auto}.work{width:400px;height:240px}.row{height:60px;font-size:16px}</style><div class="clip"><div class="work"><div class="row">One</div><div class="row">Two</div><div class="row">Partial</div><div class="row" style="display:none">Hidden</div></div></div>');
+      const m=await page.evaluate(measureWorkspace,{workspace:'.work',records:'.row',text:'.row'});
+      assert.equal(m.workspace.visibleHeight,130);assert.equal(m.records.total,4);assert.equal(m.records.fullyVisible,2);
+      assert.equal(m.primaryText.fontSizePx,16);assert.equal(m.pageOverflowPx,0);
+    }finally{await context.close();}
+  });
+  await test('responsive: 320, 390-short, 768, 1024 and 1440 px workspaces',async()=>{
+    for(const [width,height] of [[320,568],[390,480],[768,768],[1024,600],[1440,900]]){
+      const {context,page}=await session({width,height},false,width<=760);
+      try{
+        for(const scene of ['inbox','editor','analytics']){
+          await open(page,demoURL(scene,'after',true));
+          if(width<=760&&scene==='inbox')await page.locator('[data-ticket]').first().click();
+          if(width<=760&&scene==='editor')await page.locator('[data-note]').first().click();
+          await noOverflow(page);
+          const target=scene==='inbox'?'#send-reply':scene==='editor'?'#save-note':'#date-range';
+          await visible(page,target);
+          const box=await page.locator(target).boundingBox();
+          assert.ok(box.y>=0&&box.y+box.height<=height+1,scene+' action clipped at '+width+'×'+height+' '+JSON.stringify(box));
+        }
+      }finally{await context.close();}
+    }
   });
   await test('no application console errors', async () => { assert.deepEqual(consoleErrors,[]); });
 } catch (error) {

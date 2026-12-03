@@ -18,7 +18,7 @@ else:
         errors.append("Missing skill description")
     if len(text.splitlines()) > 500:
         errors.append("Keep SKILL.md under 500 lines")
-    for name in ["layout", "interaction", "charts", "review"]:
+    for name in ["layout", "interaction", "charts", "review", "measure"]:
         if not (skill.parent / f"references/{name}.md").exists():
             errors.append(f"Missing reference: {name}")
     if "TODO" in text:
