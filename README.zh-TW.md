@@ -2,7 +2,6 @@
 
 **把畫面還給工作，讓常用操作少繞路。** 專為編輯器、儀表板、後台、客服收件匣與資料密集介面設計的 Agent Skill。
 
-[![前後對比：完整可見對話增加一倍](docs/assets/comparison.png)](https://susuky.github.io/productive-ui/)
 
 [**互動展示**](https://susuky.github.io/productive-ui/) · [完整教學](docs/guide.zh-TW.md) · [實測成果](docs/results.md) · [English](README.md)
 
@@ -24,6 +23,9 @@ npx skills add susuky/productive-ui --skill productive-ui
 ```
 
 ## 實際成果
+
+[![前後對比：完整可見對話增加一倍](docs/assets/comparison.png)](https://susuky.github.io/productive-ui/)
+
 
 同樣的 1440 × 900 視窗、資料與主要閱讀字級：
 
