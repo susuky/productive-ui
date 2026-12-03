@@ -1,38 +1,41 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="An agent skill for software people use all day. Reclaim the workspace, shorten repeated actions, and test the entire task.">
+<meta name="description" content="An open-source Agent Skill for fixing crowded apps, restoring usable workspace, and proving workflows work in the browser.">
 <meta name="theme-color" content="#f5f4ee">
-<meta property="og:title" content="Productive UI — More room for the work.">
+<meta property="og:title" content="Productive UI — Less UI. More work.">
 <meta property="og:description" content="An open-source agent skill. Three interactive before-and-after demos. One command to install.">
 <meta property="og:image" content="https://susuky.github.io/productive-ui/assets/social.png">
 <meta property="og:url" content="https://susuky.github.io/productive-ui/">
 <meta name="twitter:card" content="summary_large_image">
-<title>Productive UI — More room for the work.</title>
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css"><script src="site.js" defer></script>
+<title>Productive UI — Less UI. More work.</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css"><script src="evidence.js" defer></script><script src="site.js" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header wrap"><a class="brand" href="./" aria-label="Productive UI home"><img src="assets/mark.svg" width="28" height="28" alt="">productive<span>ui</span></a><nav aria-label="Main navigation"><a href="#install">Install</a><a href="https://github.com/susuky/productive-ui/blob/main/docs/guide.md">Guide</a><a class="github" href="https://github.com/susuky/productive-ui">GitHub ↗</a></nav></header>
+<header class="site-header wrap"><a class="brand" href="./" aria-label="Productive UI home"><img src="assets/mark.svg" width="28" height="28" alt="">productive<span>ui</span></a><nav aria-label="Main navigation"><a href="#install-command">Install</a><a href="https://github.com/susuky/productive-ui/blob/main/docs/guide.md">Guide</a><a class="github" href="https://github.com/susuky/productive-ui">GitHub ↗</a></nav></header>
 <main id="main">
-<section class="hero wrap"><div><p class="eyebrow">AN AGENT SKILL FOR EVERYDAY SOFTWARE</p><h1>More room<br>for the <em>work.</em></h1></div><div class="hero-side"><p>Editors. Dashboards. Tools you live in.<br>Give your agent a sharper eye for space,<br class="wide"> repeated actions, and the details you feel.</p><a class="primary" href="#install">Get the skill <span aria-hidden="true">↓</span></a><span class="meta">Open source · MIT · Framework agnostic</span></div></section>
-<section class="showcase wrap" aria-labelledby="compare-title">
-<div class="showcase-heading"><div><p class="eyebrow">TRY THE DIFFERENCE</p><h2 id="compare-title">Same work. A better place to do it.</h2></div><a href="demo/?scene=inbox&mode=after" id="open-demo" target="_blank" rel="noopener">Open full demo ↗</a></div>
-<div class="compare-bar"><div class="scene-tabs" role="group" aria-label="Example"><button type="button" data-scene="inbox" aria-pressed="true">Inbox</button><button type="button" data-scene="editor" aria-pressed="false">Editor</button><button type="button" data-scene="analytics" aria-pressed="false">Analytics</button></div><div class="mode-switch" role="group" aria-label="Layout"><button type="button" data-mode="before" aria-pressed="false">Before</button><button type="button" data-mode="after" aria-pressed="true">After <span aria-hidden="true">↗</span></button></div></div>
-<div class="preview-frame"><iframe id="demo-frame" title="Interactive inbox in the improved layout" src="demo/?scene=inbox&mode=after&embed=1" loading="eager"></iframe></div>
-<div class="preview-note"><p id="scene-note">Search, reply, archive, and undo. The same sample conversations in both layouts.</p><a href="https://github.com/susuky/productive-ui/blob/main/docs/results.md">See measurements &amp; checks ↗</a></div>
+<section class="hero wrap">
+<div><p class="eyebrow">OPEN-SOURCE AGENT SKILL</p><h1>Less UI.<br>More <em>work.</em></h1><p class="hero-description">Fix crowded editors, dashboards, and internal tools. Make the common action faster to reach. Prove the result in a real browser.</p></div>
+<div class="hero-side"><div class="hero-install"><label for="install-command">Install in your project</label><div class="command-line"><pre><code id="install-command">npx skills add susuky/productive-ui --skill productive-ui</code></pre><button type="button" data-copy="install-command" aria-label="Copy installation command">Copy</button></div><p class="compatibility">Codex · Claude Code · Cursor · MIT</p></div><div class="hero-actions"><a class="primary" href="#compare-title">Try the demo <span aria-hidden="true">↓</span></a><a href="https://github.com/susuky/productive-ui">View on GitHub ↗</a></div></div>
 </section>
-<section class="principles wrap" aria-labelledby="principles-title"><div class="section-intro"><p class="eyebrow">THE APPROACH</p><h2 id="principles-title">Every row has a job.</h2><p>Put the document, conversation, or data first.<br>Keep the controls close to the work.</p></div><div class="principle-list">
+<section class="showcase wrap" aria-labelledby="compare-title">
+<div class="showcase-heading"><h2 id="compare-title">Same data. More usable space.</h2><a href="demo/?scene=inbox&mode=after" id="open-demo" target="_blank" rel="noopener">Full-screen demo ↗</a></div>
+<div class="proof"><strong id="proof-value">4 → 8</strong><span id="proof-label">complete conversations visible</span><a href="https://github.com/susuky/productive-ui/blob/main/docs/results.md">1440 × 900 test · results ↗</a></div>
+<div class="compare-bar"><div class="scene-tabs" role="group" aria-label="Example"><button type="button" data-scene="inbox" aria-pressed="true">Inbox</button><button type="button" data-scene="editor" aria-pressed="false">Editor</button><button type="button" data-scene="analytics" aria-pressed="false">Analytics</button></div><div class="mode-switch" role="group" aria-label="Layout"><button type="button" data-mode="before" aria-pressed="false">Before</button><button type="button" data-mode="after" aria-pressed="true">After</button></div><button type="button" id="reset-preview" aria-label="Reset demo data" title="Reset demo data">Reset</button></div>
+<div class="preview-frame"><iframe id="demo-frame" title="Interactive inbox in the improved layout" src="demo/?scene=inbox&mode=after&embed=1" loading="eager"></iframe></div>
+<div class="preview-note"><p id="scene-note">Try: search for Maya, reply, then archive and undo.</p><a href="https://github.com/susuky/productive-ui/blob/main/docs/results.md">Reproduce the test ↗</a></div>
+</section>
+<section class="principles wrap" aria-labelledby="principles-title"><div class="section-intro"><h2 id="principles-title">A workflow for the agent.</h2><p>Observe the task, measure the baseline, fix the friction, and replay the task.</p></div><div class="principle-list">
 <article><span class="number">01</span><div><h3>Reclaim the workspace.</h3><p>Fold secondary actions into existing toolbars. Remove repeated headings and explanations. Keep text readable and targets easy to hit.</p></div></article>
 <article><span class="number">02</span><div><h3>Make frequent actions feel immediate.</h3><p>Type, select, switch, and keep going. Use familiar shortcuts, predictable focus, and undo where a mistake is easy to reverse.</p></div></article>
-<article><span class="number">03</span><div><h3>Finish the entire task.</h3><p>Try the small screen. Enter a long title. Lose a connection. Reload. Check that the result and the user's work survive.</p></div></article></div></section>
-<section class="install wrap" id="install" aria-labelledby="install-title"><div><p class="eyebrow">START WITH ONE SCREEN</p><h2 id="install-title">Install. Give it a task.</h2><p>Use it with Codex, Claude Code, Cursor, or another agent that supports skills.</p><a href="https://github.com/susuky/productive-ui/blob/main/docs/guide.md">Installation &amp; usage guide ↗</a></div>
-<div class="install-code"><div class="code-label"><span>Install in your project</span><button type="button" data-copy="install-command" aria-label="Copy installation command">Copy</button></div><pre><code id="install-command">npx skills add susuky/productive-ui --skill productive-ui</code></pre>
-<div class="code-label prompt-label"><span>Then ask your agent</span><button type="button" data-copy="prompt" aria-label="Copy example prompt">Copy</button></div><pre class="prompt"><code id="prompt">Use productive-ui to improve this screen.
-Keep every feature. Reclaim the workspace,
-shorten repeated actions, and verify the
-whole task on desktop and mobile.
-Show the before-and-after evidence.</code></pre><p class="install-meta">Node.js 22.20+ for the installer. The skill itself is Markdown.</p></div></section>
-<section class="contribute wrap"><div><p class="eyebrow">BUILD THE EXAMPLE LIBRARY</p><h2>Show us a screen<br>you made better.</h2></div><div><p>A convincing comparison uses the same data, viewport, and task. Share what changed and what you actually tried.</p><a class="primary" href="https://github.com/susuky/productive-ui/issues/new?template=showcase.yml">Share a before &amp; after ↗</a></div></section>
+<article><span class="number">03</span><div><h3>Finish the entire task.</h3><p>Exercise the actual controls. Check keyboard, narrow viewports, persistence, and recovery. Compare the same task and report the evidence.</p></div></article></div></section>
+<section class="install wrap" id="install" aria-labelledby="install-title"><div><h2 id="install-title">Give it a real task.</h2><p>Use it with Codex, Claude Code, Cursor, or another agent that supports skills.</p><a href="https://github.com/susuky/productive-ui/blob/main/docs/guide.md">Installation &amp; usage guide ↗</a></div>
+<div class="install-code"><div class="code-label"><span>Then ask your agent</span><button type="button" data-copy="prompt" aria-label="Copy example prompt">Copy</button></div><pre class="prompt"><code id="prompt">Use productive-ui on the screen I use most.
+Open it and complete the main task. Measure the baseline.
+Remove redundant UI, preserve every feature, and fix friction.
+Repeat the task on desktop and mobile.
+Show matching screenshots and actual results.</code></pre><p class="install-meta">Includes a portable browser measurement function. Node.js 22.20+ for the installer.</p></div></section>
+<section class="contribute wrap"><div><h2>Show us a screen<br>you made better.</h2></div><div><p>A convincing comparison uses the same data, viewport, and task. Share what changed and what you actually tried.</p><a class="primary" href="https://github.com/susuky/productive-ui/issues/new?template=showcase.yml">Share a before &amp; after ↗</a></div></section>
 </main><footer class="wrap"><a class="brand" href="./">productive<span>ui</span></a><span>Made by <a href="https://github.com/susuky">susuky</a> · MIT</span><div><a href="https://github.com/susuky/productive-ui/blob/main/docs/sources.md">Influences</a><a href="https://github.com/susuky/productive-ui/blob/main/README.zh-TW.md" lang="zh-Hant">繁體中文</a><a href="https://github.com/susuky/productive-ui">Source ↗</a></div></footer>
 <p id="copy-status" class="sr-only" role="status"></p>
 </body></html>

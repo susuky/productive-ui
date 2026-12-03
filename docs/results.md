@@ -1,129 +1,97 @@
 # Measured results
 
-**12 of 12 browser checks passed, with 0 application console errors.** At the same 1440 × 900 viewport, the Inbox shows 7 complete conversations instead of 4, and the Editor gives its text area 665.81 px of height instead of 474.61 px.
+**19 of 19 browser checks passed; 0 application console errors or uncaught page errors.**
 
-These are purpose-built controlled examples: the Before and After layouts share the same app, synthetic dataset, available features, selected record, and initial scroll position. The comparison measures how much visible space each layout gives the work.
+Controlled Before/After examples use the same app, synthetic data, available features, selected item, initial scroll, and viewport. The [release-to-release review](review.md) separately compares the actual v0.1.0 and v0.2.0 product versions.
 
-[Live comparison](https://susuky.github.io/productive-ui/demo/) · [Raw measurements](measurements.json) · [Verification script](../scripts/verify-demo.mjs)
+[Interactive demo](https://susuky.github.io/productive-ui/) · [Raw measurements](measurements.json) · [Verification script](../scripts/verify-demo.mjs)
 
-## Desktop measurements
+## Desktop
 
-Recorded on **2026-12-03 at 15:19 UTC**, using Playwright 1.65.2 and Google Chrome 152.0.7977.82. Each screenshot starts in a fresh browser context at **1440 × 900 CSS pixels**, with a device scale factor of 1 and reduced motion enabled.
+Measured at **1440 × 900 CSS px**, device scale factor 1, reduced motion, fresh browser contexts. Chrome 152.0.7977.82; 2026-12-03T15:50:18.083Z.
 
 | Measurement | Before | After |
-| --- | ---: | ---: |
-| Inbox: complete conversation rows | 4 of 12 | 7 of 12 |
-| Inbox: workspace height | 616.61 px | 789 px |
-| Inbox: workspace share of viewport height | 68.51% | 87.67% |
-| Inbox: workspace begins at | 283.39 px | 111 px |
-| Editor: body text area height | 474.61 px | 665.81 px |
-| Editor: workspace height | 677.61 px | 838 px |
-| Editor: workspace share of viewport height | 75.29% | 93.11% |
-| Editor: complete note rows | 5 of 6 | 6 of 6 |
-| Analytics: complete daily-result rows | 0 of 14 | 6 of 14 |
-| Analytics: workspace height | 616.61 px | 789 px |
+|---|---:|---:|
+| Inbox: fully visible conversations | 4 | 8 |
+| Inbox: workspace height (px) | 616.61 | 838 |
+| Inbox: workspace share of viewport height (%) | 68.51 | 93.11 |
+| Inbox: workspace share of viewport area (%) | 59.47 | 82.89 |
+| Editor: body text area height (px) | 474.61 | 665.81 |
+| Editor: workspace height (px) | 677.61 | 838 |
+| Editor: fully visible note rows | 5 | 6 |
+| Analytics: fully visible daily-result rows | 0 | 6 |
+| Analytics: workspace height (px) | 616.61 | 789 |
 
-Primary text sizes stay equal between the desktop layouts: Inbox message text is **14 px**, Editor body text is **15 px**, and Analytics table text is **11 px**.
-
-The Inbox gains **172.39 px** of workspace height. The Editor gains **191.20 px** of text area height. In Analytics, both the chart and complete table rows appear in the initial viewport after the layout change.
+The main reading sizes are unchanged: inbox messages 14 px, editor text 15 px, analytics table 11 px. The working area grows by removing redundant chrome and consolidating controls.
 
 ### Inbox
 
-The page title, search, and primary controls fit into a compact header. Conversations and the reply stay in the working area.
-
 | Before | After |
-| --- | --- |
-| ![Inbox before: four complete conversation rows](assets/inbox-before.png) | ![Inbox after: seven complete conversation rows](assets/inbox-after.png) |
+|---|---|
+| ![Inbox before](assets/inbox-before.png) | ![Inbox after](assets/inbox-after.png) |
 
 ### Editor
 
-The document occupies the main canvas. The toolbar, document list, and outline stay available while the body has more vertical room.
-
 | Before | After |
-| --- | --- |
-| ![Editor before: 474.61 px body text area](assets/editor-before.png) | ![Editor after: 665.81 px body text area](assets/editor-after.png) |
+|---|---|
+| ![Editor before](assets/editor-before.png) | ![Editor after](assets/editor-after.png) |
 
 ### Analytics
 
-Range selection and export share the header. The chart keeps its missing-data gap, and daily results enter the initial viewport.
-
 | Before | After |
-| --- | --- |
-| ![Analytics before: chart visible, daily rows below the viewport](assets/analytics-before.png) | ![Analytics after: chart and six complete daily-result rows visible](assets/analytics-after.png) |
+|---|---|
+| ![Analytics before](assets/analytics-before.png) | ![Analytics after](assets/analytics-after.png) |
 
-## Completed interaction checks
+## Mobile
 
-The same run exercises real controls, saved state, downloaded CSV content, and failure feedback.
+At 390 × 844, the detail pane is open for Inbox and Editor. All three layouts have zero horizontal page overflow.
 
-| Check | Verified outcome |
-| --- | --- |
-| Desktop comparison | Six screenshots and workspace measurements captured from fresh contexts. |
-| Mobile screenshots | Three After layouts captured at 390 × 844. |
-| Embedded demo | The landing page loads all three scenes; an unsaved document survives Before / After switching. |
-| Inbox actions | Search, reply, reload, archive, Undo, and reload preserve the expected conversation state. |
-| Empty search | An unmatched query shows the empty result state; clearing it restores the full list. |
-| Editor actions | Save, reload, Undo, new note, save, and reload preserve the expected text. |
-| Save isolation | Editing note A, saving note B, and saving an Inbox draft leaves A's unsaved edits out of persistent storage. |
-| Storage failure: editing and reply | An isolated context makes `localStorage.setItem` throw; the document stays unsaved and the reply draft survives. |
-| Storage failure: archive and Undo | Feedback accurately describes the change held in the current tab. |
-| Analytics and CSV | 7-, 14-, and 30-day ranges have matching dates, row counts, summary values, missing observations, and exported content. |
-| Mobile interactions | Inbox and Editor support list → detail → back; reply, save, and Analytics controls work. |
-| Runtime errors | 0 application console errors and 0 uncaught page errors. |
-
-## Mobile at 390 × 844
-
-All three After layouts have **0 px horizontal page overflow**. Inbox and Editor use a list → detail → back flow; the screenshots below show the first item opened.
-
-| Measurement | Inbox | Editor | Analytics |
-| --- | ---: | ---: | ---: |
-| Visible workspace height | 744 px | 788 px | 744 px |
-| Workspace share of viewport height | 88.15% | 93.36% | 88.15% |
-| Body text area height | — | 618.81 px | — |
-| Horizontal page overflow | 0 px | 0 px | 0 px |
+| Metric | Inbox | Editor | Analytics |
+|---|---:|---:|---:|
+| Visible workspace height (px) | 788 | 788 | 744 |
+| Workspace height share (%) | 93.36 | 93.36 | 88.15 |
+| Page overflow (px) | 0 | 0 | 0 |
 
 | Inbox | Editor | Analytics |
-| --- | --- | --- |
-| ![Mobile Inbox detail and reply](assets/inbox-mobile.png) | ![Mobile Editor with visible save control](assets/editor-mobile.png) | ![Mobile Analytics range, chart, and daily results](assets/analytics-mobile.png) |
+|---|---|---|
+| ![Mobile inbox](assets/inbox-mobile.png) | ![Mobile editor](assets/editor-mobile.png) | ![Mobile analytics](assets/analytics-mobile.png) |
 
-## How the measurements work
+## Browser checks
 
-The script reads the rendered geometry of `[data-workspace]` and `#note-body`. Workspace share is visible workspace height divided by viewport height.
+- [x] desktop comparison screenshots and clipped workspace measurements
+- [x] mobile screenshots at 390 × 844
+- [x] public landing page loads with a working embedded demo
+- [x] inbox: search → reply → reload → archive → undo → reload
+- [x] inbox: empty search and restoring the full result list
+- [x] editor: save → reload → undo → new note → save → reload
+- [x] editor: saving B and an inbox draft leaves A unsaved
+- [x] storage failure: editor remains unsaved and reply draft survives
+- [x] storage failure: archive and undo show accurate in-tab feedback
+- [x] analytics: 7/14/30 days, summary values, missing observation, CSV export
+- [x] mobile: inbox and editor list → detail → back; analytics controls
+- [x] inbox: search selects matching thread and clearing restores the list
+- [x] archive: archived conversations are read-only; restore retains waiting status
+- [x] inbox: reply in Needs reply filter preserves filter and selects a valid record
+- [x] editor: keyboard undo restores saved state and narrow outline stays available
+- [x] landing: mobile copy install, scene switching, reset and layout
+- [x] portable meter: partially clipped and hidden rows are excluded
+- [x] responsive: 320, 390-short, 768, 1024 and 1440 px workspaces
+- [x] no application console errors
 
-A `[data-record]` row counts only when the entire row is visible. The calculation intersects its rectangle with the viewport and every scrolling or clipping ancestor, independently on each axis. A partly cut-off row contributes zero.
+The responsive check exercises all three improved layouts at 320×568, 390×480, 768×768, 1024×600 and 1440×900. It verifies that the primary action is inside the viewport and that the page has no horizontal overflow. Keyboard composition is simulated with a browser event; native IME/soft keyboard and real-device accessibility remain separate manual test cases.
 
-Desktop captures use `embed=1`, the initial selection, and the initial scroll position. Each layout receives a fresh copy of the same data. The report stores viewport dimensions, workspace start position and height, complete visible records, text area height, font size, overflow, screenshot paths, and every check's result.
+## Method
+
+The [portable workspace meter](../skills/productive-ui/scripts/measure-workspace.mjs) computes visible bounds clipped by the viewport and scrolling ancestors. It counts only fully visible records within the chosen workspace. Primary text geometry and font sizes are measured from computed styles. See [measurement recipes](../skills/productive-ui/references/measure.md) for applying this to another app.
 
 ## Reproduce
 
-From the repository root, with Node.js and Google Chrome installed:
-
-```bash
+\`\`\`bash
 npm install --ignore-scripts --package-lock=false
-npm test
-```
+npx playwright install chromium
+BROWSER_CHANNEL=chromium npm test
+\`\`\`
 
-The script starts a local server on port 8765, runs Chrome, regenerates the screenshots and `docs/measurements.json`, then closes its browser and server. It exits with a nonzero status when a check fails.
+The default browser is installed Chrome. The test starts a local server on an available port, records screenshots and measurements, and exits nonzero on failures. Set \`PORT\` for a fixed port or \`BASE_URL\` for an existing server. Tests run in [GitHub Actions](https://github.com/susuky/productive-ui/actions/workflows/check.yml).
 
-Use another port if 8765 is occupied:
-
-```bash
-PORT=8876 npm test
-```
-
-To verify a server that is already running:
-
-```bash
-BASE_URL=http://127.0.0.1:8876/ BROWSER_CHANNEL=chrome npm test
-```
-
-For manual comparison:
-
-```bash
-python3 -m http.server 8765 --directory docs
-```
-
-Open `http://localhost:8765/demo/?scene=inbox&mode=before&embed=1`, then change `mode` to `after`. Use `scene=editor` or `scene=analytics` for the other examples.
-
-## Contribute a case
-
-Use the [case template](../.github/ISSUE_TEMPLATE/showcase.yml) to share a real screen: the task, the starting state, the viewport, Before / After captures, the observed result, and the change that produced it. Keep the task and data comparable so someone else can repeat the result.
+[Contribute a comparison](https://github.com/susuky/productive-ui/issues/new?template=showcase.yml).

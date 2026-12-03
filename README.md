@@ -1,137 +1,97 @@
 # Productive UI
 
-### More room for the work. Fewer steps to finish it.
+**Less UI. More work.** An Agent Skill for the software people actually work in: editors, dashboards, internal tools, inboxes, and data-heavy apps.
 
-An agent skill for editors, dashboards, and tools people use all day. Reclaim the workspace, shorten repeated actions, and verify the entire task.
+[![Interactive before and after: twice as many visible conversations](docs/assets/comparison.png)](https://susuky.github.io/productive-ui/)
 
-[**Try the interactive demos →**](https://susuky.github.io/productive-ui/) · [Usage guide](docs/guide.md) · [Results](docs/results.md) · [繁體中文](README.zh-TW.md)
-
-[![Three working before-and-after comparisons](docs/assets/demo.gif)](https://susuky.github.io/productive-ui/)
+[**Try the live demo**](https://susuky.github.io/productive-ui/) · [Usage guide](docs/guide.md) · [Measured results](docs/results.md) · [繁體中文](README.zh-TW.md)
 
 ## Install
-
-Run from the project you want to improve:
 
 ```bash
 npx skills add susuky/productive-ui --skill productive-ui
 ```
 
-Choose your coding agent in the installer. Supports the Agent Skills format used by Codex, Claude Code, Cursor, and other compatible agents. The installer requires Node.js 22.20+; the skill itself is Markdown. [Manual install →](docs/guide.md#manual-installation)
+Works with the Agent Skills format used by Codex, Claude Code, Cursor and other compatible agents. The skill is Markdown with a dependency-free browser measurement function. [Manual installation](docs/guide.md#manual-installation) · [Download ZIP](https://github.com/susuky/productive-ui/releases/latest)
 
-Then give it a real task:
+Then ask your agent:
 
 ```text
-Use productive-ui to improve this screen.
-Keep every feature. Reclaim the workspace, shorten repeated actions,
-and verify the whole task on desktop and mobile.
-Show the before-and-after evidence.
+Use productive-ui on the screen I use most.
+Open it and complete the main task. Measure the baseline.
+Remove redundant UI, preserve every feature, and fix friction.
+Repeat the task on desktop and mobile.
+Show matching screenshots and actual results.
 ```
 
-For agents that support explicit skill mentions, use `$productive-ui`.
+## See the difference
 
-## What changes
+At the same 1440 × 900 viewport, with the same sample data and primary text sizes:
 
-A document editor opens with six rows of navigation, titles, help, and buttons. The document starts halfway down the screen. A compact save indicator and a useful toolbar can return that space to writing.
-
-Productive UI gives your agent a repeatable way to make those choices:
-
-| When you see… | The skill directs the agent to… |
-|---|---|
-| Secondary actions consuming full-width rows | Move them into an existing toolbar or their related component |
-| A heading, subtitle, badge, and caption saying the same thing | Keep the information once, at the point of use |
-| A beautiful screen that hides the common action | Make the frequent path visible and predictable |
-| Animation delaying typing, selection, or switching | Let the action happen immediately |
-| Desktop columns squeezed onto a phone | Use a focused list/detail flow |
-| A chart with unlabeled units or missing values shown as zero | Preserve the meaning of the data |
-| A save button that looks successful | Verify the result after navigation or reload |
-| A review based on one screenshot | Complete the task, recover from a mistake, and try the relevant states |
-
-Keep useful context, readable text, accessible names, and comfortable controls. Density comes from removing repetition.
-
-## Try three working comparisons
-
-| Demo | Try it |
-|---|---|
-| [**Inbox**](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | Search, open a conversation, reply, archive, and undo |
-| [**Editor**](https://susuky.github.io/productive-ui/demo/?scene=editor&mode=after) | Choose a note, edit, save, reload, and switch layouts |
-| [**Analytics**](https://susuky.github.io/productive-ui/demo/?scene=analytics&mode=after) | Change the date range, compare chart and table, inspect a missing day |
-
-Switch **Before / After** to compare the same sample data and features. These are purpose-built examples with reproducible geometry and interaction checks. [Measurements and method →](docs/results.md)
-
-The demos run in your browser with sample data. Open `docs/demo/index.html` directly for offline use.
-
-## Measured in the demos
-
-| At the same 1440 × 900 viewport | Before | After |
+| Task | Before | After |
 |---|---:|---:|
-| Fully visible inbox conversations | 4 | **7** |
-| Inbox workspace height | 616.61 px | **789 px (+28%)** |
-| Editor text area height | 474.61 px | **665.81 px (+40.3%)** |
+| [Inbox](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after): fully visible conversations | 4 | **8** |
+| Inbox: workspace height | 616.61 px | **838 px (+35.9%)** |
+| [Editor](https://susuky.github.io/productive-ui/demo/?scene=editor&mode=after): text area height | 474.61 px | **665.81 px (+40.3%)** |
+| [Analytics](https://susuky.github.io/productive-ui/demo/?scene=analytics&mode=after): complete visible table rows | 0 | **6** |
 
-The message and editor text keep the same font size. All **12 browser checks pass**, including save/reload, undo, storage failures, CSV contents, and phone navigation. [Screenshots, measurements, and reproduction steps →](docs/results.md)
+[![Three working comparison layouts](docs/assets/demo.gif)](https://susuky.github.io/productive-ui/)
 
-## Use it on your product
+These are controlled examples with working controls, synthetic data, matching initial states and reproducible browser measurements. Search, reply, archive, undo, edit, save, reload, change date ranges, and export CSV yourself. [Method and complete screenshots](docs/results.md).
 
-**Fix one crowded screen**
+**A real release-to-release case:** We applied the skill to our own published v0.1.0 interface, fixed actual workflow defects, and removed four redundant status controls. [Before/after review, reproduction and evidence](docs/review.md).
 
-```text
-Use productive-ui on the inbox. Keep search, assignment, replies,
-and filters easy to find. Remove redundant chrome and test
-search → open → reply → archive → undo.
+## What the skill does
+
+| The friction | The change |
+|---|---|
+| Secondary controls take up permanent rows | Put them where the work happens |
+| Frequent actions are buried in menus | Make the next action visible and predictable |
+| Search results disagree with the selected item | Preserve a valid selection and the user's place |
+| Desktop panels disappear on a phone | Keep a usable list/detail flow and reachable controls |
+| A filter changes the chart but not the export | Use the same filtered data and verify it |
+| Edits look saved but disappear on reload | Exercise persistence, undo, and recovery |
+
+**Observe → measure → remove friction → implement → replay the task → compare.**
+
+Productive UI complements general design skills: focus it on operational workflows and the measurable result of using the product. Keep the existing visual language and framework when they work.
+
+## Use it for real work
+
+| Goal | Example prompt |
+|---|---|
+| Build | Use productive-ui to build the order queue. A user must find an overdue order, change its owner, and return to the list. |
+| Improve | Use productive-ui on the editor. Reclaim the text area, keep all tools available, and verify saving and undo. |
+| Review | Use productive-ui to review the analytics workflow. Report the most consequential reproducible failures before changing anything. |
+| Full pass | Use productive-ui to open every screen, menu, dialog, and chart. Fix the failures, then repeat each affected task on desktop and mobile. |
+
+[More prompts and a ten-minute walkthrough](docs/guide.md).
+
+## Measure your own UI
+
+The skill includes a portable [browser measurement function](skills/productive-ui/scripts/measure-workspace.mjs). Pass explicit selectors for the working region, rows, and primary text in your existing Playwright setup.
+
+```js
+import { measureWorkspace } from './skills/productive-ui/scripts/measure-workspace.mjs';
+const result = await page.evaluate(measureWorkspace, {
+  workspace: '#editor',
+  records: '[data-note]',
+  text: '.document-text'
+});
 ```
 
-**Review a whole application**
+It reports clipped visible height and area, fully visible records, text size and horizontal overflow. The [measurement recipes](skills/productive-ui/references/measure.md) explain how to compare equivalent tasks and count actions. The same function powers the public results.
 
-```text
-Use productive-ui to review every screen and feature.
-Explore navigation, menus, dialogs, tables, charts, and settings.
-Fix what you find and repeat each failed task after the fix.
-Show which surfaces were exercised.
+## Reproduce & contribute
+
+```bash
+npm install --ignore-scripts --package-lock=false
+npx playwright install chromium
+BROWSER_CHANNEL=chromium npm test
 ```
 
-**Improve a chart**
+[![Browser checks](https://github.com/susuky/productive-ui/actions/workflows/check.yml/badge.svg)](https://github.com/susuky/productive-ui/actions/workflows/check.yml)
 
-```text
-Use productive-ui on this dashboard. Make the question, units,
-time range, and missing data clear. Verify that every filter
-changes the chart and the underlying table consistently.
-```
+[Share a before/after case](https://github.com/susuky/productive-ui/issues/new?template=showcase.yml) · [Report a bug](https://github.com/susuky/productive-ui/issues/new?template=bug.yml) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
-**Make a phone workflow usable**
-
-```text
-Use productive-ui to make this editor usable at 390px width.
-I need to find a note, edit it, save, and return to the list.
-Keep the keyboard from covering the action I need next.
-```
-
-[More examples and the ten-minute walkthrough →](docs/guide.md)
-
-## How the skill works
-
-**Observe → remove friction → build → exercise → inspect → recheck.**
-
-The core skill stays small. It loads four references when needed:
-
-- [Layout](skills/productive-ui/references/layout.md): workspace height, density, responsive panels.
-- [Interaction](skills/productive-ui/references/interaction.md): keyboard, touch, IME, undo, persistence, motion.
-- [Charts](skills/productive-ui/references/charts.md): units, time, missing data, filters, accessible inspection.
-- [Review](skills/productive-ui/references/review.md): exploratory tasks, state coverage, comparison methods.
-
-It works with your existing stack and design system. The output is a changed interface and evidence from the task you asked it to improve.
-
-## Contribute a before & after
-
-[Share a screen you made better](https://github.com/susuky/productive-ui/issues/new?template=showcase.yml). Use the same viewport, data, and task; show what changed and how you checked it.
-
-[Contribution guide](CONTRIBUTING.md) · [Launch kit](docs/launch.md)
-
-## Influences
-
-This project grew from studying [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance), [Stitch Skills](https://github.com/google-labs-code/stitch-skills), [Jakub Krehel's Skills](https://github.com/jakubkrehel/skills), [Taste](https://github.com/Leonxlnx/taste-skill), [Impeccable](https://github.com/pbakaus/impeccable), [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [Hallmark](https://github.com/Nutlope/hallmark), [Diagram Design](https://github.com/cathrynlavery/diagram-design), and [Apple Design Skill](https://github.com/dickwu/apple-design-skill).
-
-The skill, demos, and workflow are written for Productive UI. [Source notes and design choices →](docs/sources.md)
-
-## License
-
-[MIT](LICENSE) · Created by [susuky](https://github.com/susuky).
+[Core skill](skills/productive-ui/SKILL.md) · [Sources and design influences](docs/sources.md) · [MIT license](LICENSE)
