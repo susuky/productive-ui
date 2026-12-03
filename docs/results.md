@@ -86,12 +86,12 @@ The [portable workspace meter](../skills/productive-ui/scripts/measure-workspace
 
 ## Reproduce
 
-\`\`\`bash
+```bash
 npm install --ignore-scripts --package-lock=false
 npx playwright install chromium
 BROWSER_CHANNEL=chromium npm test
-\`\`\`
+```
 
-The default browser is installed Chrome. The test starts a local server on an available port, records screenshots and measurements, and exits nonzero on failures. Set \`PORT\` for a fixed port or \`BASE_URL\` for an existing server. Tests run in [GitHub Actions](https://github.com/susuky/productive-ui/actions/workflows/check.yml).
+The default browser is installed Chrome. The test starts a local server on an available port, records screenshots and measurements, and exits nonzero on failures. Set `PORT` for a fixed port or `BASE_URL` for an existing server. Tests run in [GitHub Actions](https://github.com/susuky/productive-ui/actions/workflows/check.yml).
 
 [Contribute a comparison](https://github.com/susuky/productive-ui/issues/new?template=showcase.yml).

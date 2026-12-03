@@ -2,7 +2,6 @@
 
 **Less UI. More work.** An Agent Skill for the software people actually work in: editors, dashboards, internal tools, inboxes, and data-heavy apps.
 
-[![Interactive before and after: twice as many visible conversations](docs/assets/comparison.png)](https://susuky.github.io/productive-ui/)
 
 [**Try the live demo**](https://susuky.github.io/productive-ui/) · [Usage guide](docs/guide.md) · [Measured results](docs/results.md) · [繁體中文](README.zh-TW.md)
 
@@ -25,6 +24,9 @@ Show matching screenshots and actual results.
 ```
 
 ## See the difference
+
+[![Interactive before and after: twice as many visible conversations](docs/assets/comparison.png)](https://susuky.github.io/productive-ui/)
+
 
 At the same 1440 × 900 viewport, with the same sample data and primary text sizes:
 
