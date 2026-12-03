@@ -60,6 +60,16 @@ Truncate only when the full value is reachable by focus, touch, or opening the i
 Use the task's reading order as the DOM order.
 Avoid CSS arrangements that make keyboard focus jump around the visual layout.
 
+## Refine a mature interface
+
+Write down the successful visual decisions before editing: the document's reading measure, the navigation rhythm, the semantic colors, or the relationship between a chart and its value. Carry them through the changed flow.
+
+Inspect the full composition at normal viewing size, then inspect the changed component in its active state. Ask whether the primary object has enough space, whether the hierarchy is intentional, and whether a first-time user can recognize the next action. Use actual long titles and populated records.
+
+Increase a navigation pane's width when truncated identities prevent recognition. Combine related metadata before reducing type size. When moving filters into a menu, retain a visible selected state and a direct clear action; compare the extra filter-opening action with the browsing benefit.
+
+Choose a visual change from the task: an editable property should resemble the other fields, a selected chart date should have a persistent marker, and a library should make document identity readable. Keep the product's strong typography and surface language.
+
 ## Size panes from the content
 
 Use the minimum readable list and detail widths to choose a breakpoint. If a 280 px list, a 520 px detail pane, and surrounding navigation no longer fit, switch to a list/detail route. Preserve the selected item and return location.

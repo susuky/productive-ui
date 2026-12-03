@@ -2,7 +2,7 @@
 
 **Design software people can finish work in.** An Agent Skill for deliberate visual design, complete workflows, and browser evidence.
 
-[**Live demo**](https://susuky.github.io/productive-ui/) · [**Codex Fleet case**](https://susuky.github.io/productive-ui/cases/codex-fleet.html) · [**Arena**](https://susuky.github.io/productive-ui/arena/) · [Usage guide](docs/guide.md) · [繁體中文](README.zh-TW.md)
+[**Live demo**](https://susuky.github.io/productive-ui/) · [**Real product comparisons**](https://susuky.github.io/productive-ui/cases/) · [**Arena**](https://susuky.github.io/productive-ui/arena/) · [Usage guide](docs/guide.md) · [繁體中文](README.zh-TW.md)
 
 ## Install
 
@@ -21,21 +21,24 @@ Repeat the task on desktop and mobile.
 Show matching screenshots and actual results.
 ```
 
-## An existing product, improved
+## Six existing apps, refined
 
-[![Codex Fleet after: readable task titles and seven complete jobs](docs/assets/codex-fleet-after-desktop.png)](https://susuky.github.io/productive-ui/cases/codex-fleet.html)
+[![Training Atlas: selected-day health trend with a persistent marker and matching detail links](docs/cases/products/atlas/after-desktop.png)](https://susuky.github.io/productive-ui/cases/?case=atlas&view=desktop&mode=compare)
 
-Codex Fleet's job monitor was difficult to scan and lost the user's search on reload. We improved the actual frontend, replayed the same workflow against 36 original sample jobs, and applied the verified change while its services continued running.
+The cases start from apps already in use. Keep their successful visual direction, improve a daily task, then review the rendered result and replay saving, navigation, and return.
 
-| Observed result | Before | After |
-|---|---:|---:|
-| Complete jobs at 1440 × 900 | 4 | **7** |
-| Complete jobs at 390 × 844 | 1 | **3** |
-| Complete jobs at 390 × 480 | 0 | **1** |
-| Task title size | 13 px | **14 px** |
-| Search and filter survive reload | No | **Yes** |
+| Product | Task | Observed change |
+|---|---|---|
+| [Training Atlas](https://susuky.github.io/productive-ui/cases/?case=atlas) | Select a day and open its record | Selection, summary, detail destination, and return agree on the date |
+| [Kanso](https://susuky.github.io/productive-ui/cases/?case=kanso) | Edit a database record on a phone | Recognizable editable fields, one-row completion controls, retained list position |
+| [Markword](https://susuky.github.io/productive-ui/cases/?case=markword) | Find a document and continue writing | 14 px titles, more room for names, 5 → 7 complete phone entries |
+| [Course Hub](https://susuky.github.io/productive-ui/cases/?case=coursehub) | Find a course and open a lesson | Clearer action hierarchy and working lesson assets from the actual host |
+| [System Design](https://susuky.github.io/productive-ui/cases/?case=system-design) | Read, operate a diagram, and resume | Readable controls, one playback row, earlier access to the lesson |
+| [DSA](https://susuky.github.io/productive-ui/cases/?case=dsa) | Read, bookmark, and continue | Readable navigation and preserved notes, bookmarks, and offline state |
 
-Phone detail has a usable Back action. Returning restores the selected task, focus, and scroll. An independent reviewer reproduced the public runner at all six viewport sizes. [Case, screenshots, source snapshots, patch, and reproduction](docs/cases/codex-fleet.md).
+**[Compare the actual screens →](https://susuky.github.io/productive-ui/cases/)** Choose the product, viewport, and Before / Compare / After. Every pair uses matched content and conditions. Case reports include revisions, source changes, browser observations, and issues caught during iteration.
+
+The earlier [Codex Fleet case](docs/cases/codex-fleet.md) retains its measurements and the owner's rejection of its visual finish. Visual review now has an explicit acceptance decision in the [evaluation standard](docs/evaluation-standard.md).
 
 ## Try three working examples
 

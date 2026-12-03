@@ -1,5 +1,6 @@
 # Codex Fleet: find the task, keep your place
 
+**Visual review: needs revision.** The product owner rejected this result as draft-like. Its workflow and geometry observations remain available; the [product iteration collection](index.html) follows the subsequent work on mature applications.
 The job monitor used opaque IDs as the main labels. Its headers and summary panels pushed the first task to 511 px on a laptop and 694 px on a phone. A failure filter and search query disappeared on reload. On phones, opening a job moved the reader below the entire list.
 
 Productive UI changed this existing dashboard around one task: **find the export failure, inspect the report, return to the same filtered list, and reload without rebuilding the search.**

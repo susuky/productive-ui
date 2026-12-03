@@ -1,0 +1,513 @@
+diff --git a/frontend/src/App.tsx b/frontend/src/App.tsx
+index 05c1a01..b6b61a2 100644
+--- a/frontend/src/App.tsx
++++ b/frontend/src/App.tsx
+@@ -1257,7 +1257,7 @@ export default function App({ initialDocumentId, documentsOpen, onDocumentsOpenC
+       <div className="workspace-sidebar">
+         {mode === 'markdown' && mobileOutlineOpen ? <button className="outline-scrim" type="button" aria-label={t('Collapse document outline')} onClick={() => setMobileOutlineOpen(false)} /> : null}
+         {documentsOpen ? <DocumentPanel currentId={documentId} busy={Boolean(fileBusy) || assetBusy || Boolean(clientExporting)} onClose={closeDocuments}
+-          onOpen={openDocument} onDuplicate={duplicateDocument} onRename={renameDocument} onOrganize={organizeDocument} onTrash={trashDocument} onRestore={restoreDocument}
++          onCreate={createDocument} onOpen={openDocument} onDuplicate={duplicateDocument} onRename={renameDocument} onOrganize={organizeDocument} onTrash={trashDocument} onRestore={restoreDocument}
+           onSaveCopy={persistenceStatus === 'conflict' ? () => duplicateDocument(documentId) : undefined} /> : null}
+         {mode === 'markdown' && !documentsOpen ? <OutlinePanel mobileOpen={mobileOutlineOpen} onMobileClose={() => setMobileOutlineOpen(false)} headings={headings} collapsed={outlineCollapsed} activeLine={activeLine} onCollapsedChange={setOutlineCollapsed} onJump={(line) => {
+           if (visualEditing && !showVisualSource) {
+diff --git a/frontend/src/components/DocumentMenus.tsx b/frontend/src/components/DocumentMenus.tsx
+index 7086635..ad6ea12 100644
+--- a/frontend/src/components/DocumentMenus.tsx
++++ b/frontend/src/components/DocumentMenus.tsx
+@@ -100,12 +100,22 @@ export function ExportMenu({ mode, disabled, exporting, clientExporting, exportS
+ }) {
+   const { t } = useI18n()
+   const busy = Boolean(exporting || clientExporting)
++  const pdfHint = mode !== 'html' || IS_STATIC_DEPLOYMENT
++    ? IS_STATIC_DEPLOYMENT ? t('Not available here. Download HTML and print to PDF.') : hasAssets ? t('Supports PNG, JPEG, GIF, WebP and BMP images') : t('Uses the {style} print layout', { style: t(EXPORT_STYLES[exportStyle].label) })
++    : ''
++  const wordHint = mode !== 'html' || IS_STATIC_DEPLOYMENT
++    ? IS_STATIC_DEPLOYMENT ? t('Word export is not available in this edition.') : hasAssets ? t('Supports PNG, JPEG, GIF, WebP and BMP images') : t('Uses the current palette and remains editable')
++    : ''
++  const htmlHint = mode === 'html' ? t('Embeds local images, styles and scripts') : t('Embeds the {style} layout, editable source and local assets', { style: t(EXPORT_STYLES[exportStyle].label) })
+   return (
+     <ToolbarMenu primary disabled={busy} label={t(busy ? 'Preparing download…' : 'Export')} trigger={<><Download size={17} aria-hidden="true" /><span>{t(busy ? 'Preparing download…' : 'Export')}</span></>}>
+       {(close) => <div className="export-menu" role="dialog" aria-label={t('Download and export')}>
+-        <div className="menu-heading"><strong>{t('Download and export')}</strong>{mode !== 'html' ? <span>{t('Layouts apply to HTML and PDF')}</span> : null}</div>
++        <div className="export-menu__heading">
++          <strong>{t('Export')}</strong>
++          <button type="button" disabled={disabled} aria-label={t('Export settings and preview')} title={t('Export settings and preview')} onClick={() => { close(); onPreview() }}><Settings2 size={18} aria-hidden="true" /><span>{t('Preview')}</span></button>
++        </div>
+         {mode !== 'html' ? <details className="export-style-picker">
+-          <summary>
++          <summary title={t('Layouts apply to HTML and PDF')}>
+             <span>{t('Document layout')}</span>
+             <strong>{t(EXPORT_STYLES[exportStyle].label)}</strong>
+             <ChevronDown size={16} aria-hidden="true" />
+@@ -114,22 +124,21 @@ export function ExportMenu({ mode, disabled, exporting, clientExporting, exportS
+             <strong>{t(EXPORT_STYLES[name].label)}</strong><small>{t(EXPORT_STYLES[name].description)}</small>
+           </button>)}</div>
+         </details> : null}
+-        <div className="export-menu__section">
+-          <button type="button" disabled={disabled} onClick={() => { close(); onPreview() }}><Settings2 size={18} aria-hidden="true" /><span><strong>{t('Export settings and preview')}</strong><small>{t('Check paper size, margins and font size before downloading')}</small></span></button>
+-          <span>{t('Source and web')}</span>
+-          {onSaveAs ? <button type="button" disabled={disabled} onClick={() => { close(); onSaveAs() }}><Save size={18} aria-hidden="true" /><span><strong>{t('Save as…')}</strong><small>{t('Choose a file name and location')}</small></span></button> : null}
+-          <button type="button" disabled={disabled} onClick={() => { close(); onSource() }}><FileDown size={18} aria-hidden="true" /><span><strong>{mode === 'html' ? 'HTML' : t(DOCUMENT_MODES[mode].label)}</strong><small>{t('Keep the editable source')}</small></span></button>
+-          <button type="button" disabled={disabled} onClick={() => { close(); onProject('document') }}><Archive size={18} aria-hidden="true" /><span><strong>{t('Project ZIP')}</strong><small>{t('Document and referenced local assets')}</small></span></button>
+-          <button type="button" disabled={disabled} onClick={() => { close(); onProject('all') }}><Archive size={18} aria-hidden="true" /><span><strong>{t('Document + asset library ZIP')}</strong><small>{t('Current document and all local assets; revisions not included')}</small></span></button>
+-          <button type="button" onClick={() => { close(); onWorkspace() }}><Archive size={18} aria-hidden="true" /><span><strong>{t('All documents ZIP')}</strong><small>{t('Documents, folders, tags and local assets')}</small></span></button>
+-          <button type="button" disabled={disabled} onClick={() => { close(); onHtml() }}><Code2 size={18} aria-hidden="true" /><span><strong>{t('Portable HTML')}</strong><small>{mode === 'html' ? t('Embeds local images, styles and scripts') : t('Embeds the {style} layout, editable source and local assets', { style: t(EXPORT_STYLES[exportStyle].label) })}</small></span></button>
+-        </div>
+         <div className="export-menu__section">
+           <span>{t('Document formats')}</span>
+-          <button type="button" disabled={disabled || IS_STATIC_DEPLOYMENT} onClick={() => { close(); onExport('pdf') }}><Download size={18} aria-hidden="true" /><span><strong>PDF</strong>{mode !== 'html' || IS_STATIC_DEPLOYMENT ? <small>{IS_STATIC_DEPLOYMENT ? t('Not available here. Download HTML and print to PDF.') : hasAssets ? t('Supports PNG, JPEG, GIF, WebP and BMP images') : t('Uses the {style} print layout', { style: t(EXPORT_STYLES[exportStyle].label) })}</small> : null}</span></button>
+-          <button type="button" disabled={disabled || IS_STATIC_DEPLOYMENT} onClick={() => { close(); onExport('docx') }}><FileText size={18} aria-hidden="true" /><span><strong>Word</strong>{mode !== 'html' || IS_STATIC_DEPLOYMENT ? <small>{IS_STATIC_DEPLOYMENT ? t('Word export is not available in this edition.') : hasAssets ? t('Supports PNG, JPEG, GIF, WebP and BMP images') : t('Uses the current palette and remains editable')}</small> : null}</span></button>
++          {onSaveAs ? <button type="button" disabled={disabled} aria-label={t('Save as…') + ' ' + t('Choose a file name and location')} onClick={() => { close(); onSaveAs() }}><Save size={18} aria-hidden="true" /><span><strong>{t('Save as…')}</strong></span></button> : null}
++          <button type="button" disabled={disabled} aria-label={(mode === 'html' ? 'HTML' : t(DOCUMENT_MODES[mode].label)) + ' ' + t('Keep the editable source')} onClick={() => { close(); onSource() }}><FileDown size={18} aria-hidden="true" /><span><strong>{mode === 'html' ? 'HTML' : t(DOCUMENT_MODES[mode].label)}</strong></span></button>
++          <button type="button" disabled={disabled} aria-label={t('Portable HTML') + ' ' + htmlHint} title={htmlHint} onClick={() => { close(); onHtml() }}><Code2 size={18} aria-hidden="true" /><span><strong>{t('Portable HTML')}</strong><small>{t('Includes local assets')}</small></span></button>
++          <button type="button" disabled={disabled || IS_STATIC_DEPLOYMENT} aria-label={'PDF' + (pdfHint ? ' ' + pdfHint : '')} title={pdfHint || undefined} onClick={() => { close(); onExport('pdf') }}><Download size={18} aria-hidden="true" /><span><strong>PDF</strong>{IS_STATIC_DEPLOYMENT ? <small>{pdfHint}</small> : null}</span></button>
++          <button type="button" disabled={disabled || IS_STATIC_DEPLOYMENT} aria-label={'Word' + (wordHint ? ' ' + wordHint : '')} title={wordHint || undefined} onClick={() => { close(); onExport('docx') }}><FileText size={18} aria-hidden="true" /><span><strong>Word</strong>{IS_STATIC_DEPLOYMENT ? <small>{wordHint}</small> : null}</span></button>
+           {hasAssets && !IS_STATIC_DEPLOYMENT ? <span>{t('For video, audio and other attachments, use a ZIP.')}</span> : null}
+         </div>
++        <div className="export-menu__section">
++          <span>{t('ZIP archives')}</span>
++          <button type="button" disabled={disabled} aria-label={t('Project ZIP') + ' ' + t('Document and referenced local assets')} onClick={() => { close(); onProject('document') }}><Archive size={18} aria-hidden="true" /><span><strong>{t('Project ZIP')}</strong><small>{t('Document + used assets')}</small></span></button>
++          <button type="button" disabled={disabled} onClick={() => { close(); onProject('all') }}><Archive size={18} aria-hidden="true" /><span><strong>{t('Document + asset library ZIP')}</strong><small>{t('Current document and all local assets; revisions not included')}</small></span></button>
++          <button type="button" onClick={() => { close(); onWorkspace() }}><Archive size={18} aria-hidden="true" /><span><strong>{t('All documents ZIP')}</strong><small>{t('Documents, folders, tags and local assets')}</small></span></button>
++        </div>
+       </div>}
+     </ToolbarMenu>
+   )
+diff --git a/frontend/src/components/DocumentPanel.tsx b/frontend/src/components/DocumentPanel.tsx
+index 40dae68..fe8aa6b 100644
+--- a/frontend/src/components/DocumentPanel.tsx
++++ b/frontend/src/components/DocumentPanel.tsx
+@@ -1,4 +1,4 @@
+-import { Copy, Ellipsis, FileText, FolderOpen, Link2, RotateCcw, Search, Star, Trash2, X } from 'lucide-react'
++import { Copy, Ellipsis, FileText, FolderOpen, Link2, Plus, RotateCcw, Search, SlidersHorizontal, Star, Trash2, X } from 'lucide-react'
+ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+ import { useI18n } from '../i18n'
+ import { documentName, listWorkspaceDrafts, loadPreference, savePreference, subscribeToDocuments, type DraftMetadata } from '../storage'
+@@ -16,6 +16,7 @@ interface DocumentPanelProps {
+   currentId: string
+   busy: boolean
+   onClose: () => void
++  onCreate: () => Promise<void>
+   onOpen: (id: string, query?: string) => Promise<void>
+   onDuplicate: (id: string) => Promise<void>
+   onRename: (id: string, name: string, version: number) => Promise<void>
+@@ -34,13 +35,17 @@ function Highlight({ text, terms }: { text: string; terms: string[] }) {
+   return <>{text.split(pattern).map((part, index) => terms.includes(part.toLocaleLowerCase()) ? <mark key={index}>{part}</mark> : part)}</>
+ }
+ 
+-export function DocumentPanel({ currentId, busy, onClose, onOpen, onDuplicate, onRename, onOrganize, onTrash, onRestore, onSaveCopy }: DocumentPanelProps) {
++export function DocumentPanel({ currentId, busy, onClose, onCreate, onOpen, onDuplicate, onRename, onOrganize, onTrash, onRestore, onSaveCopy }: DocumentPanelProps) {
+   const { locale, t } = useI18n()
+   const mobile = useSyncExternalStore(subscribeToMobile, () => mobileQuery.matches)
+   const [documents, setDocuments] = useState<SearchableDocument[]>([])
+   const [loading, setLoading] = useState(true)
+   const [query, setQuery] = useState(() => loadPreference('document-search', ''))
+   const [filters, setFilters] = useState<Filters>(() => ({ ...defaultFilters, ...loadPreference('document-filters', defaultFilters) }))
++  const [filtersOpen, setFiltersOpen] = useState(false)
++  const filtersRef = useRef<HTMLDivElement>(null)
++  const filterTriggerRef = useRef<HTMLButtonElement>(null)
++  const filterCount = Number(Boolean(filters.folder)) + Number(Boolean(filters.tag))
+   const trash = filters.view === 'trash'
+   const [renaming, setRenaming] = useState<{ id: string; name: string; version: number } | null>(null)
+   const [organizing, setOrganizing] = useState<{ id: string; folder: string; tags: string; favorite: boolean; version: number } | null>(null)
+@@ -82,6 +87,19 @@ export function DocumentPanel({ currentId, busy, onClose, onOpen, onDuplicate, o
+   }, [refresh])
+   useEffect(() => { savePreference('document-filters', filters) }, [filters])
+   useEffect(() => { savePreference('document-search', query) }, [query])
++  useEffect(() => {
++    if (!filtersOpen) return
++    filtersRef.current?.querySelector('select')?.focus()
++    const dismiss = (event: PointerEvent) => {
++      if (!filtersRef.current?.contains(event.target as Node)) setFiltersOpen(false)
++    }
++    document.addEventListener('pointerdown', dismiss)
++    return () => document.removeEventListener('pointerdown', dismiss)
++  }, [filtersOpen])
++  const closeFilters = () => {
++    setFiltersOpen(false)
++    filterTriggerRef.current?.focus()
++  }
+   const run = async (action: DocumentAction, retry = false) => {
+     setMessage('')
+     retryAction.current = action
+@@ -99,6 +117,7 @@ export function DocumentPanel({ currentId, busy, onClose, onOpen, onDuplicate, o
+   const filtered = Boolean(query.trim() || filters.folder || filters.tag || filters.view === 'favorites')
+   const changeView = (view: Filters['view']) => {
+     setFilters((current) => ({ ...current, view, folder: '', tag: '' }))
++    setFiltersOpen(false)
+     setRenaming(null); setOrganizing(null); setLink(null); clearAction()
+   }
+   const copyLink = async (document: SearchableDocument) => {
+@@ -114,28 +133,35 @@ export function DocumentPanel({ currentId, busy, onClose, onOpen, onDuplicate, o
+     if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return
+     if (event.key === 'Escape') {
+       event.stopPropagation()
++      if (filtersOpen) { closeFilters(); return }
+       if (renaming || organizing || link) { setRenaming(null); setOrganizing(null); setLink(null); clearAction() } else onClose()
+     }
+   }}>
+-    <header><h2>{t('Documents')}</h2><button type="button" className="icon-button" onClick={onClose} aria-label={t('Close documents')}><X size={18} aria-hidden="true" /></button></header>
+-    <label className="document-panel__search"><Search size={16} aria-hidden="true" /><input ref={searchRef} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t('Search all documents')} aria-label={t('Search documents')} /></label>
++    <header><h2>{t('Documents')}</h2><div className="document-panel__actions"><button type="button" className="icon-button" disabled={busy} onClick={() => void run(async () => { await onCreate(); savePreference('document-search', ''); savePreference('document-filters', defaultFilters); setQuery(''); setFilters(defaultFilters); if (mobile) onClose() })} aria-label={t('New document')} title={t('New document')}><Plus size={19} aria-hidden="true" /></button><button type="button" className="icon-button" onClick={onClose} aria-label={t('Close documents')}><X size={18} aria-hidden="true" /></button></div></header>
++    <div className="document-panel__search-row">
++      <label className="document-panel__search"><Search size={16} aria-hidden="true" /><input ref={searchRef} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t('Search all documents')} aria-label={t('Search documents')} /></label>
++      <div className="document-panel__filter-menu" ref={filtersRef} onBlur={(event) => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) setFiltersOpen(false) }}>
++        <button ref={filterTriggerRef} type="button" className={'document-filter-trigger ' + (filterCount ? 'is-active' : '')} aria-label={t('Document filters')} title={[t('Document filters'), filters.folder && filters.folder.replaceAll('/', ' / '), filters.tag && '#' + filters.tag].filter(Boolean).join(' · ')} aria-haspopup="dialog" aria-expanded={filtersOpen} aria-controls="document-filters" onClick={() => setFiltersOpen((value) => !value)}><SlidersHorizontal size={17} aria-hidden="true" />{filterCount ? <span className="document-filter-count">{filterCount}</span> : null}</button>
++        {filtersOpen ? <div id="document-filters" className="document-panel__filters" role="dialog" aria-label={t('Document filters')}>
++          <label>{t('Folder')}<select aria-label={t('Filter by folder')} value={filters.folder} onChange={(event) => setFilters({ ...filters, folder: event.target.value })}>
++            <option value="">{t('All folders')}</option><option value="__unfiled__">{t('Unfiled')}</option>
++            {filters.folder && filters.folder !== '__unfiled__' && !folders.includes(filters.folder) ? <option value={filters.folder}>{filters.folder}</option> : null}
++            {folders.map((folder) => <option key={folder} value={folder}>{folder.replaceAll('/', ' / ')}</option>)}
++          </select></label>
++          <label>{t('Tags')}<select aria-label={t('Filter by tag')} value={filters.tag} onChange={(event) => setFilters({ ...filters, tag: event.target.value })}>
++            <option value="">{t('All tags')}</option>
++            {filters.tag && !tags.includes(filters.tag) ? <option value={filters.tag}>{filters.tag}</option> : null}
++            {tags.map((tag) => <option key={tag} value={tag}>#{tag}</option>)}
++          </select></label>
++          <div className="document-filter-actions"><button type="button" disabled={!filterCount} onClick={() => setFilters({ ...filters, folder: '', tag: '' })}>{t('Clear filters')}</button><button type="button" onClick={closeFilters}>{t('Done')}</button></div>
++        </div> : null}
++      </div>
++    </div>
+     <div className="document-panel__tabs" role="group" aria-label={t('Document list')}>
+       <button type="button" aria-pressed={filters.view === 'all'} onClick={() => changeView('all')}>{t('Documents')}</button>
+       <button type="button" aria-pressed={filters.view === 'favorites'} onClick={() => changeView('favorites')}><Star size={14} aria-hidden="true" />{t('Favorites')}</button>
+       <button type="button" aria-pressed={trash} onClick={() => changeView('trash')}><Trash2 size={14} aria-hidden="true" />{t('Trash')}</button>
+     </div>
+-    <div className="document-panel__filters" role="group" aria-label={t('Document filters')}>
+-      <select aria-label={t('Filter by folder')} value={filters.folder} onChange={(event) => setFilters({ ...filters, folder: event.target.value })}>
+-        <option value="">{t('All folders')}</option><option value="__unfiled__">{t('Unfiled')}</option>
+-        {filters.folder && filters.folder !== '__unfiled__' && !folders.includes(filters.folder) ? <option value={filters.folder}>{filters.folder}</option> : null}
+-        {folders.map((folder) => <option key={folder} value={folder}>{folder.replaceAll('/', ' / ')}</option>)}
+-      </select>
+-      <select aria-label={t('Filter by tag')} value={filters.tag} onChange={(event) => setFilters({ ...filters, tag: event.target.value })}>
+-        <option value="">{t('All tags')}</option>
+-        {filters.tag && !tags.includes(filters.tag) ? <option value={filters.tag}>{filters.tag}</option> : null}
+-        {tags.map((tag) => <option key={tag} value={tag}>#{tag}</option>)}
+-      </select>
+-    </div>
+     {message || readError || onSaveCopy ? <p className="document-panel__message" role="alert">
+       {message || readError || t('Another tab saved changes. Save a copy to keep these edits.')}
+       {onSaveCopy
+@@ -148,8 +174,10 @@ export function DocumentPanel({ currentId, busy, onClose, onOpen, onDuplicate, o
+           <button type="button" className="document-list__open" disabled={busy || trash} aria-current={currentId === document.id ? 'page' : undefined} onClick={() => void run(async () => { await onOpen(document.id, documentMatchQuery(document.text, query)); if (mobile) onClose() })} title={document.name}>
+             <FileText size={16} aria-hidden="true" /><span>
+               <strong>{document.favorite ? <Star size={12} className="document-list__star" aria-label={t('Favorite')} /> : null}<Highlight text={document.name} terms={terms} /></strong>
+-              <small>{document.folder ? document.folder.replaceAll('/', ' / ') : new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(document.updatedAt)}</small>
+-              {document.tags.length ? <small className="document-list__tags">{document.tags.map((tag) => '#' + tag).join(' ')}</small> : null}
++              <small className="document-list__metadata" title={[document.folder.replaceAll('/', ' / '), document.tags.map((tag) => '#' + tag).join(' ')].filter(Boolean).join(' · ')}>
++                <span>{document.folder ? document.folder.replaceAll('/', ' / ') : new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(document.updatedAt)}</span>
++                {document.tags.length ? <span className="document-list__tags">{document.tags.map((tag) => '#' + tag).join(' ')}</span> : null}
++              </small>
+               {query.trim() ? <span className="document-list__excerpt"><Highlight text={documentExcerpt(document.text, terms)} terms={terms} /></span> : null}
+             </span>
+           </button>
+diff --git a/frontend/src/i18n.tsx b/frontend/src/i18n.tsx
+index cd7c6cf..4c10837 100644
+--- a/frontend/src/i18n.tsx
++++ b/frontend/src/i18n.tsx
+@@ -6,6 +6,9 @@ type Variables = Record<string, string | number>
+ const LOCALE_KEY = 'markword.preference.locale'
+ 
+ const ZH_TW: Record<string, string> = {
++  'Includes local assets': '內含本地素材',
++  'ZIP archives': 'ZIP 封存檔',
++  'Document + used assets': '文件與使用到的素材',
+   'Could not download {count} resources. Add these files in a project ZIP.': '有 {count} 個資源未能下載，請將這些檔案一併放入專案 ZIP。',
+   'Open HTML': '開啟 HTML',
+   'Paste an HTML page or an HTML code block.': '請貼上 HTML 頁面或 HTML 程式碼區塊。',
+diff --git a/frontend/src/styles.css b/frontend/src/styles.css
+index 59cdf48..7ac0248 100644
+--- a/frontend/src/styles.css
++++ b/frontend/src/styles.css
+@@ -44,8 +44,8 @@
+ .export-style-picker button.is-selected { border-color: #88b9aa; color: var(--accent); background: var(--accent-soft); }
+ .export-style-picker strong { font-size: 13px; }
+ .export-style-picker small { color: var(--muted); font-size: 12px; line-height: 1.5; }
+-.export-menu__section { display: grid; gap: 4px; padding: 12px 0 4px; border-top: 1px solid var(--border); }
+-.export-menu__section > button { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px 8px; border: 0; border-radius: 7px; background: transparent; text-align: left; }
++.export-menu__section { display: grid; gap: 2px; padding: 8px 0 4px; border-top: 1px solid var(--border); }
++.export-menu__section > button { min-height: 44px; display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px 8px; border: 0; border-radius: 7px; background: transparent; text-align: left; }
+ .export-menu__section > button:hover:not(:disabled) { color: var(--accent); background: var(--accent-soft); }
+ .export-menu__section > button > span { display: grid; gap: 4px; }
+ .export-menu__section strong { font-size: 14px; }
+@@ -250,3 +250,8 @@
+ .stats-grid dd { margin: 5px 0 0; font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+ .clear-button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 40px; border: 1px solid #eac9c9; border-radius: 7px; color: #a32929; background: var(--surface); font-size: 13px; }
+ .clear-button:hover { background: #fff4f4; }
++
++.export-menu__heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px 4px; }
++.export-menu__heading > strong { font-size: 15px; }
++.export-menu__heading > button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface-soft); font-size: 14px; }
++.export-menu__heading > button:hover:not(:disabled) { color: var(--accent); background: var(--accent-soft); }
+diff --git a/frontend/src/workspaceDocuments.css b/frontend/src/workspaceDocuments.css
+index b8a4460..abe0412 100644
+--- a/frontend/src/workspaceDocuments.css
++++ b/frontend/src/workspaceDocuments.css
+@@ -1,4 +1,4 @@
+-.document-panel { display: flex; flex: 0 0 272px; flex-direction: column; min-width: 0; min-height: 0; border-right: 1px solid var(--border); color: var(--text); background: var(--surface-soft); }
++.document-panel { --accent: #984122; display: flex; flex: 0 0 272px; flex-direction: column; min-width: 0; min-height: 0; border-right: 1px solid var(--border); color: var(--text); background: var(--surface-soft); }
+ .document-panel > header { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; padding: 8px 12px 8px 18px; }
+ .document-panel h2 { margin: 0; font-size: 16px; }
+ .document-panel .icon-button { width: 36px; height: 36px; border: 0; border-radius: 6px; color: var(--muted); background: transparent; }
+@@ -48,7 +48,28 @@
+ 
+ .document-panel__tabs { gap: 2px; }
+ .document-panel__tabs button { flex: 1; padding-inline: 7px; font-size: 13px; }
+-.document-panel__filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px 4px; }
++/* Library filters share the search row; the current document remains in view. */
++.document-panel__actions { display: flex; align-items: center; gap: 2px; }
++.document-panel__search-row { position: relative; display: flex; flex: none; align-items: center; gap: 8px; margin: 0 14px 10px; }
++.document-panel__search-row .document-panel__search { flex: 1; min-width: 0; margin: 0; }
++.document-panel__filter-menu { flex: none; }
++.document-filter-trigger { position: relative; display: flex; align-items: center; justify-content: center; gap: 3px; min-width: 36px; height: 38px; padding: 0 8px; border: 1px solid var(--border); border-radius: 7px; color: var(--muted); background: var(--surface); }
++.document-filter-trigger:hover, .document-filter-trigger[aria-expanded="true"], .document-filter-trigger.is-active { color: var(--accent); border-color: #d2a184; background: var(--accent-soft); }
++.document-filter-count { font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; }
++.document-panel__filters { position: absolute; z-index: 5; top: calc(100% + 8px); inset-inline: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); box-shadow: var(--shadow-panel); }
++.document-panel__filters > label { display: grid; gap: 6px; min-width: 0; color: var(--muted); font-size: 12px; }
++.document-filter-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 2px; }
++.document-filter-actions button { min-height: 36px; padding: 6px 10px; border: 0; border-radius: 6px; color: var(--accent); background: transparent; font-size: 12px; }
++.document-filter-actions button:last-child { color: #fff; background: var(--rail); }
++.document-filter-actions button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px currentColor; }
++.document-list__metadata { display: flex; flex-wrap: wrap; column-gap: 8px; row-gap: 2px; line-height: 1.5; }
++.document-list__metadata > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
++.document-list__metadata > .document-list__tags { color: var(--muted); }
++@media (max-width: 900px) {
++  .document-panel .document-panel__actions .icon-button { width: 44px; height: 44px; }
++  .document-filter-trigger { min-width: 44px; height: 44px; }
++  .document-filter-actions button { min-height: 44px; font-size: 14px; }
++}
+ .document-panel__filters select { min-width: 0; width: 100%; min-height: 36px; padding: 5px 6px; border: 1px solid var(--border); border-radius: 6px; color: var(--text); background: var(--surface); font: inherit; font-size: 12px; text-overflow: ellipsis; }
+ .document-panel__filters select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ .document-list__row { position: relative; }
+diff --git a/frontend/src/workspaceShell.css b/frontend/src/workspaceShell.css
+index a627ae9..39d11f8 100644
+--- a/frontend/src/workspaceShell.css
++++ b/frontend/src/workspaceShell.css
+@@ -45,6 +45,7 @@ button:disabled { cursor: not-allowed; opacity: .5; }
+   width: 100%; height: 100dvh; overflow: hidden; background: var(--surface-soft);
+ }
+ .app-shell.has-sidebar { --sidebar-width: 236px; }
++.app-shell.has-sidebar:has(.document-panel) { --sidebar-width: 292px; }
+ .app-loading { grid-column: 1 / -1; grid-row: 1 / -1; }
+ .activity-rail {
+   grid-area: rail; z-index: 30; display: flex; flex-direction: column; align-items: center;
+@@ -65,7 +66,7 @@ button:disabled { cursor: not-allowed; opacity: .5; }
+ .rail-spacer { flex: 1; min-height: 16px; }
+ .rail-count { position: absolute; top: 3px; right: 1px; display: grid; place-items: center; min-width: 16px; height: 16px; padding-inline: 3px; border-radius: 5px; color: #fff; background: #9d4a28; font-size: 10px; }
+ .workspace-sidebar { grid-area: sidebar; min-width: 0; min-height: 0; overflow: hidden; background: var(--surface-soft); }
+-.workspace-sidebar > :is(.document-panel, .outline-panel) { width: 236px; height: 100%; border-right: 1px solid var(--border); }
++.workspace-sidebar > :is(.document-panel, .outline-panel) { width: var(--sidebar-width); height: 100%; border-right: 1px solid var(--border); }
+ .workspace-sidebar .outline-panel.is-collapsed { display: none; }
+ .document-panel { color: var(--text); background: var(--surface-soft); }
+ .document-panel > header, .outline-panel > header { min-height: 64px; padding: 10px 14px 10px 20px; }
+@@ -78,12 +79,12 @@ button:disabled { cursor: not-allowed; opacity: .5; }
+ .document-list { padding: 12px 8px; }
+ .document-list > li { border-radius: 7px; }
+ .document-list__open { min-height: 58px; padding: 11px 10px; gap: 9px; color: var(--text); }
+-.document-list__open strong { font-size: 13px; font-weight: 550; }
+-.document-list__open small { color: var(--muted); font-size: 11px; }
++.document-list__open strong { display: -webkit-box; overflow-wrap: anywhere; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; font-size: 14px; font-weight: 600; line-height: 1.5; }
++.document-list__open small { color: var(--muted); font-size: 12px; }
+ .document-list__actions { padding-top: 9px; }
+ .document-list__actions summary { width: 30px; height: 34px; }
+ .document-list > li.is-current .document-list__open { color: var(--accent); }
+-.document-panel > footer { padding: 14px 16px; border-top: 0; font-size: 11px; line-height: 1.5; }
++.document-panel > footer { padding: 14px 16px; border-top: 0; font-size: 12px; line-height: 1.5; }
+ .outline-panel { display: flex; flex-direction: column; min-width: 0; background: var(--surface-soft); }
+ .outline-panel > header { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; color: var(--text); font-size: 14px; font-weight: 600; }
+ .outline-panel > header > span { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+@@ -230,7 +231,7 @@ button:disabled { cursor: not-allowed; opacity: .5; }
+ }
+ @media (min-width: 901px) and (max-width: 1150px) {
+   .app-shell.has-sidebar { --sidebar-width: 210px; }
+-  .workspace-sidebar > :is(.document-panel, .outline-panel) { width: 210px; }
++  .app-shell.has-sidebar:has(.document-panel) { --sidebar-width: 264px; }
+   .app-header, .workspace-toolbar { padding-inline: 16px; gap: 12px; }
+   .app-shell { --preview-inset: 18px; }
+   .markdown-body { padding: 28px; }
+@@ -253,7 +254,7 @@ button:disabled { cursor: not-allowed; opacity: .5; }
+   .header-actions .toolbar-button { min-width: 36px; min-height: 40px; padding-inline: 8px; }
+   .header-actions .export-trigger { min-width: 70px; }
+   .header-actions .export-trigger > svg:last-child { display: none; }
+-  .focus-trigger { display: none; }
++  .focus-trigger, .header-actions .paste-html-trigger { display: none; }
+   .workspace-toolbar { gap: 6px; justify-content: space-between; padding-inline: 8px; }
+   .app-shell.is-toolbar-collapsed { --workspace-toolbar-height: 50px; }
+   .is-toolbar-collapsed .workspace-toolbar { visibility: visible; overflow: visible; border-bottom: 1px solid var(--border); }
+diff --git a/frontend/tests/document-library-polish.spec.ts b/frontend/tests/document-library-polish.spec.ts
+new file mode 100644
+index 0000000..d88f131
+--- /dev/null
++++ b/frontend/tests/document-library-polish.spec.ts
+@@ -0,0 +1,82 @@
++import { freshTest as test, expect } from './shared-workspace-fixture'
++import type { APIRequestContext } from '@playwright/test'
++
++async function seed(request: APIRequestContext) {
++  for (const [id, name, folder, tags] of [
++    ['current', 'Product notes', 'Research', 'Design'],
++    ['doc-reading', 'A long document title that should stay readable in the library', 'Reading', 'Notes'],
++  ]) {
++    expect((await request.post('/api/workspace/drafts/' + id, {
++      data: { content: '# ' + name + '\n\nKeep this saved paragraph.', metadata: { mode: 'markdown', name, folder, tags }, expectedVersion: null },
++    })).ok()).toBe(true)
++  }
++}
++
++test('library filters retain context, return focus, and restore after reload', async ({ page, request }) => {
++  await seed(request)
++  await page.goto('/')
++  await page.locator('.activity-rail').getByRole('button', { name: 'Documents', exact: true }).click()
++  const panel = page.getByRole('complementary', { name: 'Documents', exact: true })
++  const trigger = panel.getByRole('button', { name: 'Document filters', exact: true })
++  await trigger.click()
++  await expect(panel.getByRole('combobox', { name: 'Filter by folder' })).toBeFocused()
++  await panel.getByRole('combobox', { name: 'Filter by folder' }).selectOption('Reading')
++  await panel.getByRole('combobox', { name: 'Filter by tag' }).selectOption('Notes')
++  await page.keyboard.press('Escape')
++  await expect(trigger).toBeFocused()
++  await expect(trigger).toHaveAttribute('aria-expanded', 'false')
++  await expect(panel).toBeVisible()
++  await expect(panel.locator('.document-list__open')).toHaveCount(1)
++  await expect(trigger).toContainText('2')
++  await page.reload()
++  await expect(panel.locator('.document-list__open')).toHaveCount(1)
++  await expect(trigger).toContainText('2')
++  await trigger.click()
++  await expect(panel.getByRole('combobox', { name: 'Filter by folder' })).toHaveValue('Reading')
++  await expect(panel.getByRole('combobox', { name: 'Filter by tag' })).toHaveValue('Notes')
++  await panel.getByRole('button', { name: 'Done', exact: true }).click()
++  await panel.locator('footer').getByRole('button', { name: 'Clear filters', exact: true }).click()
++  await expect(panel.locator('.document-list__open')).toHaveCount(2)
++  expect((await (await request.get('/api/workspace/drafts/current')).json()).content).toContain('Keep this saved paragraph.')
++})
++
++test('create from a filtered mobile library opens a saved editable document', async ({ page, request }) => {
++  await page.setViewportSize({ width: 390, height: 844 })
++  await seed(request)
++  await page.goto('/')
++  await page.locator('.activity-rail').getByRole('button', { name: 'Documents', exact: true }).click()
++  const panel = page.getByRole('complementary', { name: 'Documents', exact: true })
++  await panel.getByRole('searchbox', { name: 'Search documents' }).fill('not present')
++  await expect(panel).toContainText('No matching documents.')
++  await panel.getByRole('button', { name: 'New document', exact: true }).click()
++  await expect(panel).toBeHidden()
++  const writing = page.locator('.markdown-body [contenteditable]').first()
++  await writing.fill('A new thought from the document library.')
++  await expect(page.locator('.save-status')).toHaveText('Saved locally')
++  await page.reload()
++  await expect(page.locator('.markdown-body')).toContainText('A new thought from the document library.')
++  await page.locator('.activity-rail').getByRole('button', { name: 'Documents', exact: true }).click()
++  await expect(panel.getByRole('searchbox', { name: 'Search documents' })).toHaveValue('')
++  await expect(panel.locator('.document-list__open')).toHaveCount(3)
++  expect((await (await request.get('/api/workspace/drafts/current')).json()).content).toContain('Keep this saved paragraph.')
++})
++
++test('short phone library keeps filters reachable and Paste HTML remains available', async ({ page, request }) => {
++  await page.setViewportSize({ width: 320, height: 568 })
++  await seed(request)
++  await page.goto('/')
++  await page.getByRole('button', { name: 'More tools', exact: true }).click()
++  await page.getByRole('dialog', { name: 'More tools', exact: true }).getByRole('button', { name: 'Paste HTML', exact: true }).click()
++  await expect(page.getByRole('dialog', { name: 'Paste HTML', exact: true })).toBeVisible()
++  await page.keyboard.press('Escape')
++  await page.locator('.activity-rail').getByRole('button', { name: 'Documents', exact: true }).click()
++  const panel = page.getByRole('complementary', { name: 'Documents', exact: true })
++  await panel.getByRole('button', { name: 'Document filters', exact: true }).click()
++  await expect(panel.getByRole('combobox', { name: 'Filter by folder' })).toBeInViewport()
++  await expect(panel.getByRole('button', { name: 'Done', exact: true })).toBeInViewport()
++  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
++  await page.keyboard.press('Escape')
++  await expect(panel).toBeVisible()
++  await panel.getByRole('button', { name: 'Close documents', exact: true }).click()
++  await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeInViewport()
++})
+diff --git a/frontend/tests/document-library.spec.ts b/frontend/tests/document-library.spec.ts
+index 083122f..1ca45ec 100644
+--- a/frontend/tests/document-library.spec.ts
++++ b/frontend/tests/document-library.spec.ts
+@@ -73,14 +73,18 @@ test('organizing the current note preserves pending text and metadata, filters s
+   expect(saved.content).toBe(edited)
+   expect(saved.metadata).toMatchObject({ retainedSetting: true, folder: 'History/Europe', tags: '課堂, 考試', favorite: true })
+   await library(page).getByRole('button', { name: 'Favorites', exact: true }).click()
++  await library(page).getByRole('button', { name: 'Document filters', exact: true }).click()
+   await library(page).getByRole('combobox', { name: 'Filter by folder' }).selectOption('History/Europe')
+   await library(page).getByRole('combobox', { name: 'Filter by tag' }).selectOption('考試')
++  await page.keyboard.press('Escape')
+   await expect(library(page).locator('.document-list__open')).toHaveCount(1)
+   await page.reload()
+   await openLibrary(page)
+   await expect(library(page).getByRole('button', { name: 'Favorites', exact: true })).toHaveAttribute('aria-pressed', 'true')
++  await library(page).getByRole('button', { name: 'Document filters', exact: true }).click()
+   await expect(library(page).getByRole('combobox', { name: 'Filter by folder' })).toHaveValue('History/Europe')
+   await expect(library(page).getByRole('combobox', { name: 'Filter by tag' })).toHaveValue('考試')
++  await page.keyboard.press('Escape')
+   await expect(library(page).locator('.document-list__open')).toHaveCount(1)
+   await page.locator('.cm-content').fill(edited + '\n\nAdditional note.')
+   await expect(page.locator('.save-status')).toHaveText('Saved locally')
+diff --git a/frontend/tests/export-menu-mobile.spec.ts b/frontend/tests/export-menu-mobile.spec.ts
+new file mode 100644
+index 0000000..d74b493
+--- /dev/null
++++ b/frontend/tests/export-menu-mobile.spec.ts
+@@ -0,0 +1,44 @@
++import { expect, test } from './shared-workspace-fixture'
++
++test('short-phone export keeps common formats visible and preserves download, layout and return', async ({ page }) => {
++  await page.setViewportSize({ width: 320, height: 568 })
++  await page.goto('/')
++  await expect(page.locator('.cm-content')).toBeEditable()
++  const source = '# Export choices\n\nKeep this editable document.'
++  await page.locator('.cm-content').fill(source)
++  const trigger = page.getByRole('button', { name: 'Export', exact: true })
++  const menu = page.getByRole('dialog', { name: 'Download and export', exact: true })
++  await trigger.click()
++  for (const format of ['Markdown', 'Portable HTML', 'PDF', 'Word']) {
++    const button = menu.getByRole('button', { name: new RegExp('^' + format + '(?: |$)') })
++    await expect(button).toBeInViewport({ ratio: 1 })
++    const box = (await button.boundingBox())!
++    expect(box.height).toBeGreaterThanOrEqual(44)
++  }
++  expect(await menu.evaluate(element => element.scrollTop)).toBe(0)
++  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
++  const pending = page.waitForEvent('download')
++  await menu.getByRole('button', { name: /^Markdown / }).click()
++  const download = await pending
++  const chunks: Buffer[] = []
++  for await (const chunk of (await download.createReadStream())!) chunks.push(Buffer.from(chunk))
++  expect(Buffer.concat(chunks).toString()).toBe(source)
++  expect(download.suggestedFilename()).toBe('Export choices.md')
++  await expect(trigger).toBeFocused()
++  await trigger.click()
++  await menu.locator('.export-style-picker > summary').click()
++  await menu.getByRole('button', { name: /^Editorial / }).click()
++  await expect(menu.locator('.export-style-picker > summary')).toContainText('Editorial')
++  await page.keyboard.press('Escape')
++  await expect(menu).toBeHidden()
++  await expect(trigger).toBeFocused()
++  await trigger.click()
++  await menu.getByRole('button', { name: 'Export settings and preview', exact: true }).click()
++  const preview = page.getByRole('dialog', { name: 'Export settings and preview', exact: true })
++  await expect(preview.getByLabel('Document layout', { exact: true })).toHaveValue('Editorial')
++  await expect(page.frameLocator('iframe[title="Export appearance"]').locator('h1')).toHaveText('Export choices')
++  await page.keyboard.press('Escape')
++  await expect(preview).toBeHidden()
++  await expect(trigger).toBeFocused()
++  expect((await page.locator('.cm-line').allTextContents()).join('\n')).toBe(source)
++})
+diff --git a/frontend/tests/portable-workspace.spec.ts b/frontend/tests/portable-workspace.spec.ts
+index b9a1b3e..9d79306 100644
+--- a/frontend/tests/portable-workspace.spec.ts
++++ b/frontend/tests/portable-workspace.spec.ts
+@@ -45,8 +45,10 @@ test('document ZIP keeps its organization and editable source when reopened', as
+   await page.locator('.activity-rail').getByRole('button', { name: 'Documents', exact: true }).click()
+   const panel = page.getByRole('complementary', { name: 'Documents', exact: true })
+   await panel.getByRole('button', { name: 'Favorites', exact: true }).click()
++  await panel.getByRole('button', { name: 'Document filters', exact: true }).click()
+   await panel.getByRole('combobox', { name: 'Filter by folder' }).selectOption('歷史/世界史')
+   await panel.getByRole('combobox', { name: 'Filter by tag' }).selectOption('期末')
++  await page.keyboard.press('Escape')
+   await expect(panel.locator('.document-list__open')).toHaveCount(2)
+ })
+ 

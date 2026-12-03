@@ -51,6 +51,10 @@ Keep hover details inside the viewport.
 Allow touch users to inspect the same data.
 Make selected ranges and filters visible.
 
+When clicking a chart selects an observation, update the primary value, date, source, and related detail destinations together. Keep a marker or guide visible after the pointer leaves. Support touch and keyboard selection.
+
+Label a period anchor as the period's end; show the selected observation's date with its value. When the selected day is missing, show that absence and keep related actions on the selected day.
+
 When clicking a chart opens detail, preserve the chart's range and selection on return.
 When a legend toggles a series, distinguish hidden from absent data.
 For zoom and pan, provide a clear reset route.

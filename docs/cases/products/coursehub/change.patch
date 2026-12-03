@@ -1,0 +1,323 @@
+diff --git a/src/course_hub/course_server.py b/src/course_hub/course_server.py
+index 06c262f..4cec935 100644
+--- a/src/course_hub/course_server.py
++++ b/src/course_hub/course_server.py
+@@ -414,7 +414,7 @@ def published_html_file(target):
+     return rendered
+ 
+ 
+-def public_file(public_root, relative):
++def public_file(public_root, relative, *, inject_html=True):
+     try:
+         target = (public_root / relative).resolve()
+         if not target.is_relative_to(public_root.resolve()) or not target.is_file():
+@@ -427,7 +427,7 @@ def public_file(public_root, relative):
+     headers = {'Content-Type': mime} if mime else {}
+     headers.update({'Cache-Control': 'private, no-cache', 'X-Content-Type-Options': 'nosniff',
+                     'Referrer-Policy': 'same-origin'})
+-    if target.suffix.lower() == '.html':
++    if inject_html and target.suffix.lower() == '.html':
+         target = published_html_file(target)
+     elif LEARNING_SITE is not None and target == (LEARNING_SITE / 'assets/app.js').resolve():
+         target = cached_file(RUNTIME_ROOT / 'generated-hub', published_bytes(target), '.js')
+@@ -478,6 +478,18 @@ async def course(request):
+         return public_file(*COURSE_PAGES[entry])
+     if path + '/' in COURSE_PAGES:
+         raise web.HTTPFound(path + '/')
++    for course in ('data-structures-algorithms-notes', 'system-design-notes'):
++        prefix = '/learn-cs/' + course + '/'
++        if not path.startswith(prefix):
++            continue
++        relative = path.removeprefix(prefix)
++        source_zip = ('data-structures-algorithms-source.zip' if course.startswith('data-')
++                      else 'system-design-notes-source.zip')
++        if (relative in ('offline.html', source_zip)
++                or re.fullmatch(r'assets/(?:course(?:-[0-9]+)?\.(?:css|js)|python-runtime\.js)', relative)
++                or re.fullmatch(r'downloads/projects/[A-Za-z0-9_-]+\.zip', relative)):
++            return public_file(LEARN_CS / course, relative, inject_html=relative != 'offline.html')
++        raise web.HTTPNotFound()
+     if POTETO is not None and path.startswith(POTETO_PATH):
+         relative = path.removeprefix(POTETO_PATH)
+         if POTETO_LESSON.fullmatch(relative) or relative in ('assets/styles.css', 'assets/app.js'):
+@@ -659,16 +671,35 @@ async def origin_host_guard(request, handler):
+     return await handler(request)
+ 
+ 
++CATALOG_WARMUP = web.AppKey('catalog_warmup', asyncio.Task)
++
++
+ async def prepare_catalog(application):
+-    from .course_mcp import _documents
+-    documents = await asyncio.to_thread(_documents)
+-    logging.info('course_index_ready documents=%s', len(documents))
++    async def warm_catalog():
++        from .course_mcp import _documents
++        try:
++            documents = await asyncio.to_thread(_documents)
++            logging.info('course_index_ready documents=%s', len(documents))
++        except Exception:
++            logging.exception('course_index_failed')
++    application[CATALOG_WARMUP] = asyncio.create_task(warm_catalog())
++
++
++async def close_catalog(application):
++    task = application.get(CATALOG_WARMUP)
++    if task is not None:
++        task.cancel()
++        try:
++            await task
++        except asyncio.CancelledError:
++            pass
+ 
+ 
+ def create_app():
+     """Create an origin with independent routes, agent state and cleanup hooks."""
+     application = web.Application(client_max_size=131072, middlewares=[origin_host_guard])
+     application.on_startup.append(prepare_catalog)
++    application.on_cleanup.append(close_catalog)
+     register_oauth_consumption(application, PRIVATE_ROOT)
+     application.router.add_post('/mcp', mcp_post)
+     application.router.add_get('/api/course-order', course_order)
+diff --git a/tests/python/test_course_catalog_startup.py b/tests/python/test_course_catalog_startup.py
+new file mode 100644
+index 0000000..0d6c9e3
+--- /dev/null
++++ b/tests/python/test_course_catalog_startup.py
+@@ -0,0 +1,72 @@
++"""The origin serves reading pages while its first catalogue index is still loading."""
++import asyncio
++import json
++from pathlib import Path
++import tempfile
++import threading
++import unittest
++from unittest.mock import patch
++
++from aiohttp.test_utils import TestClient, TestServer
++from course_hub import course_mcp as catalog, course_server as server
++
++
++class CatalogueStartup(unittest.TestCase):
++    def test_slow_first_index_does_not_block_reading_or_return_empty_search(self):
++        async def run():
++            entered, release = threading.Event(), threading.Event()
++            documents = {'fixture:lesson:original': {
++                'id': 'fixture:lesson:original', 'course': 'fixture',
++                'title': 'Original lesson', 'text': 'original searchable content',
++                'url': 'https://courses.example.test/fixture/', 'kind': 'lesson',
++            }}
++            def slow_load():
++                entered.set()
++                if not release.wait(15):
++                    raise RuntimeError('test did not release the catalogue')
++                return documents
++            with tempfile.TemporaryDirectory() as temporary:
++                root = Path(temporary)
++                for name in ('index.html', 'lesson.html'):
++                    (root / name).write_text('<html><head></head><body><h1>Ready to read</h1></body></html>', encoding='utf-8')
++                cache = {'documents': {}, 'until': 0, 'generation': 0,
++                         'invalidated': False, 'refreshing': False}
++                with patch.object(catalog, '_CACHE', cache), patch.object(catalog, '_load', slow_load), \
++                        patch.object(catalog, 'refresh_courses', lambda *a, **kw: None), \
++                        patch.object(server, 'HERE', root), patch.object(server, 'published_html_file', lambda path: path), \
++                        patch.object(server, 'ORDER_FILE', root / 'order.json'), \
++                        patch.object(server, 'COURSE_PAGES', {'/fixture/': (root, 'lesson.html')}):
++                    client = TestClient(TestServer(server.create_app()))
++                    try:
++                        await asyncio.wait_for(client.start_server(), 1)
++                        self.assertTrue(await asyncio.to_thread(entered.wait, 1))
++                        for path in ('/', '/fixture/'):
++                            response = await asyncio.wait_for(client.get(path), 3)
++                            self.assertEqual(response.status, 200)
++                            self.assertIn('Ready to read', await response.text())
++                        async def search():
++                            response = await client.post('/mcp', json={
++                                'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call',
++                                'params': {'name': 'search_lessons', 'arguments': {'query': 'original'}}})
++                            self.assertEqual(response.status, 200)
++                            return await response.json()
++                        waiting_search = asyncio.create_task(search())
++                        await asyncio.sleep(.05)
++                        self.assertFalse(waiting_search.done(), 'First search must await the initial index')
++                        for path in ('/', '/fixture/'):
++                            response = await asyncio.wait_for(client.get(path), 3)
++                            self.assertEqual(response.status, 200)
++                            self.assertIn('Ready to read', await response.text())
++                        release.set()
++                        response = await asyncio.wait_for(waiting_search, 2)
++                        result = json.loads(response['result']['content'][0]['text'])
++                        self.assertEqual(result['total'], 1)
++                        self.assertEqual(result['results'][0]['id'], 'fixture:lesson:original')
++                    finally:
++                        release.set()
++                        await client.close()
++        asyncio.run(run())
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/tests/python/test_cs_course_assets.py b/tests/python/test_cs_course_assets.py
+new file mode 100644
+index 0000000..9110360
+--- /dev/null
++++ b/tests/python/test_cs_course_assets.py
+@@ -0,0 +1,64 @@
++"""Serve the two CS courses' published bundles, offline editions and project downloads."""
++import asyncio
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import patch
++from aiohttp.test_utils import TestClient, TestServer
++from course_hub import course_server as server
++
++
++class ComputerScienceAssets(unittest.TestCase):
++    def test_bundles_downloads_head_range_and_private_sources(self):
++        async def run():
++            async def empty_catalog(_):
++                pass
++            with tempfile.TemporaryDirectory() as temporary:
++                base = Path(temporary)
++                cases = {
++                    'assets/course.css': 'body { color: #222; }',
++                    'assets/course-1.js': 'window.courseReady = true;',
++                    'assets/course-8.js': 'window.extraModule = true;',
++                    'assets/python-runtime.js': 'window.pythonRuntime = true;',
++                    'downloads/projects/reliable-worker.zip': 'project archive',
++                    'offline.html': '<html><head></head><body>Offline edition</body></html>',
++                }
++                for course in ('data-structures-algorithms-notes', 'system-design-notes'):
++                    root = base / course
++                    source_zip = ('data-structures-algorithms-source.zip' if course.startswith('data-')
++                                  else 'system-design-notes-source.zip')
++                    files = {**cases, source_zip: 'source archive', 'source/app.js': 'private source',
++                             'build.py': 'private build', 'assets/private.json': '{}',
++                             'assets/unpublished.js': 'private', '.env': 'private'}
++                    for relative, content in files.items():
++                        target = root / relative
++                        target.parent.mkdir(parents=True, exist_ok=True)
++                        target.write_text(content, encoding='utf-8')
++                with patch.object(server, 'LEARN_CS', base), patch.object(server, 'ORDER_FILE', base / 'order.json'), patch.object(server, 'prepare_catalog', empty_catalog):
++                    async with TestClient(TestServer(server.create_app())) as client:
++                        for course in ('data-structures-algorithms-notes', 'system-design-notes'):
++                            prefix = '/learn-cs/' + course + '/'
++                            source_zip = ('data-structures-algorithms-source.zip' if course.startswith('data-')
++                                          else 'system-design-notes-source.zip')
++                            for relative in [*cases, source_zip]:
++                                url = prefix + relative
++                                response = await client.get(url)
++                                self.assertEqual(response.status, 200, url)
++                                body = await response.read()
++                                if relative == 'offline.html':
++                                    self.assertEqual(body, cases[relative].encode('utf-8'))
++                                head = await client.head(url)
++                                self.assertEqual(head.status, 200, url)
++                                self.assertEqual(int(head.headers['Content-Length']), len(body), url)
++                                partial = await client.get(url, headers={'Range': 'bytes=0-3'})
++                                self.assertEqual(partial.status, 206, url)
++                                self.assertEqual(await partial.read(), body[:4], url)
++                            for relative in ('source/app.js', 'build.py', '.env', '.git/config',
++                                             'assets/private.json', 'assets/unpublished.js',
++                                             'assets/missing.css', 'downloads/projects/private.txt'):
++                                self.assertEqual((await client.get(prefix + relative)).status, 404, relative)
++        asyncio.run(run())
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/web/hub-ui.css b/web/hub-ui.css
+index 241fbba..c00a060 100644
+--- a/web/hub-ui.css
++++ b/web/hub-ui.css
+@@ -203,3 +203,90 @@
+ .library-home-footer{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.25rem;padding:1.5rem 0;color:var(--muted,#515e74);font-size:.875rem}.library-home-footer button,.library-home-footer a{font:inherit;color:inherit;border:0;background:none;min-height:44px;display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;text-decoration:none}.library-home-footer kbd{font-size:.75rem;border:1px solid #d9deeb;border-radius:4px;padding:0 .3rem}@container hub (max-width:44rem){.hero-copy{padding:.625rem 1rem;gap:.5rem}.hero-copy h1{font-size:1.5rem}.hub-hero{margin-block-end:.5rem}.header-actions [data-learning-open] .agent-label{display:none}}
+ 
+ @container hub (max-width:44rem){.hub-hero ~ .catalog .catalog-toolbar{margin-block:.5rem .75rem}.header-actions{gap:.375rem}.hub-brand{font-size:1.1rem}.hub-header{gap:.5rem}.header-agent{padding-inline:.625rem}.hub-logout{padding-inline:.375rem}}@media(max-width:360px){.hub-brand>span:last-child{display:none}.hub-header{padding-inline:1rem}}
++
++/* The daily task leads; the catalogue and utility controls share a quieter scale. */
++@layer base {
++  :root { --accent:#2448c7; --accent-hover:#1b3698; --accent-soft:#edf1ff; --canvas:#f7f8fb; --line:#dfe3eb; --control-line:#8490a5; }
++}
++@layer shell {
++  .hub-header { min-block-size:4.5rem; padding-inline:clamp(1rem,3.5cqi,3.5rem); background:var(--surface); }
++  .hub-brand { gap:.75rem; font-size:1.4rem; letter-spacing:-.025em; }
++  .brand-mark { inline-size:2.5rem; block-size:2.5rem; border-radius:.7rem; }
++  .brand-mark svg { inline-size:1.65rem; block-size:1.65rem; }
++  .header-actions { gap:.5rem; }
++  .header-agent { min-block-size:2.75rem; padding:.5rem .85rem; gap:.5rem; font-size:.9375rem; border-color:transparent; border-radius:.6rem; color:var(--muted); background:transparent; }
++  .header-agent svg { inline-size:1.25rem; block-size:1.25rem; }
++  .header-agent:hover { background:var(--accent-soft); color:var(--accent); border-color:transparent; }
++  .header-agent[data-course-agent-open] { color:var(--accent); background:var(--accent-soft); }
++  .hub-logout { font-size:.875rem; margin-inline-start:.25rem; }
++  .hub-main { max-inline-size:88rem; padding:1.75rem clamp(1rem,3.5cqi,3.5rem) 3rem; }
++  .catalog-toolbar { gap:.75rem; margin-block:.25rem 1.25rem; }
++  .hub-categories { gap:1.3rem; align-self:stretch; }
++  .category-link { position:relative; min-block-size:2.75rem; border-radius:0; padding:.5rem 0; font-size:.9375rem; font-weight:500; color:var(--muted); }
++  .category-link:is([aria-pressed="true"],[aria-current="location"]) { color:var(--accent); background:transparent; font-weight:650; }
++  .category-link:is([aria-pressed="true"],[aria-current="location"])::after { content:""; position:absolute; inset-inline:0; bottom:0; height:2px; background:currentColor; }
++  .category-link:hover,.category-link:is([aria-pressed="true"],[aria-current="location"]):hover { color:var(--accent); background:transparent; }
++}
++@layer components {
++  .course-search { min-block-size:2.875rem; gap:.65rem; padding-inline:.875rem; border-color:#a3adc0; border-radius:.65rem; }
++  .course-search input { min-block-size:2.75rem; padding:.5rem 0; font-size:1rem; }
++  .course-search svg { inline-size:1.25rem; block-size:1.25rem; color:var(--muted); }
++  .catalog-toolbar > .button { min-block-size:2.75rem; padding:.5rem .75rem; gap:.5rem; font-size:.875rem; border-color:var(--line); border-radius:.6rem; background:var(--surface); }
++  .catalog-toolbar > .button svg { inline-size:1.25rem; block-size:1.25rem; }
++  .course-list { gap:.875rem; }
++  .course { min-block-size:5.5rem; padding:1rem 1.15rem; gap:1rem; border-color:var(--line); border-radius:.8rem; background:var(--surface); }
++  .course:hover { transform:none; border-color:#8c9edb; box-shadow:0 3px 12px #20365309; }
++  .course-mark { inline-size:2.75rem; block-size:2.75rem; border-radius:.65rem; color:#364c83; background:#eff2fa; }
++  .course-mark svg { inline-size:1.75rem; block-size:1.75rem; }
++  .course-title,.subcatalog .course > span:not(.course-mark) { font-size:1.25rem; font-weight:650; letter-spacing:-.015em; line-height:1.5; }
++  .course-arrow,.subcatalog .course > svg { inline-size:1.25rem; block-size:1.25rem; color:var(--muted); }
++}
++.hub-catalog-heading { margin:1.75rem 0 .85rem; }
++.hub-catalog-heading h2 { font-size:1.5rem; letter-spacing:-.02em; }
++.hub-catalog-heading .course-search { width:min(33rem,65%); }
++#learning-home { --learning-accent:#2448c7; --learning-soft:#edf1ff; border-radius:.9rem; padding:1.25rem 1.5rem; border-color:#d5ddeb; }
++#learning-home .learning-home-heading h1 { font-size:.9375rem; font-weight:600; color:var(--learning-muted); }
++#learning-home .engine-home-title { font-size:1.6rem; line-height:1.45; letter-spacing:-.02em; }
++#learning-home .learning-primary { background:var(--learning-accent); border-color:var(--learning-accent); border-radius:.6rem; }
++#learning-home .learning-primary:hover { background:#1b3698; }
++#learning-home .learning-home-row { margin-top:1rem; padding-top:.65rem; }
++@container hub (max-width:44rem) {
++  .hub-header { min-block-size:4rem; padding:.5rem 1rem; gap:.5rem; }
++  .hub-brand { font-size:1.05rem; gap:.5rem; }
++  .brand-mark { inline-size:2rem; block-size:2rem; border-radius:.55rem; }
++  .brand-mark svg { inline-size:1.35rem; block-size:1.35rem; }
++  .header-actions { gap:.125rem; }
++  .header-agent { inline-size:2.75rem; padding:.625rem; }
++  .hub-logout { padding-inline:.25rem; margin:0; font-size:.8125rem; }
++  .hub-main { padding-top:1.1rem; }
++  .hub-catalog-heading { display:flex; flex-wrap:wrap; gap:.75rem; margin:1.4rem 0 .5rem; }
++  .hub-catalog-heading h2 { font-size:1.25rem; }
++  .hub-catalog-heading .course-search { width:100%; }
++  #learning-home { padding:1rem; border-radius:.8rem; }
++  #learning-home .engine-home-title { font-size:1.25rem; }
++  #learning-home ~ .catalog .catalog-toolbar { display:flex; flex-wrap:nowrap; gap:.5rem; margin-block:.35rem .9rem; align-items:center; }
++  #learning-home ~ .catalog .hub-categories { display:flex; flex-wrap:nowrap; overflow-x:auto; flex:1; gap:.5rem; justify-content:flex-start; scrollbar-width:thin; }
++  #learning-home ~ .catalog .category-link { flex:0 0 auto; padding:.5rem 0; font-size:.875rem; white-space:nowrap; }
++  #learning-home ~ .catalog .catalog-toolbar > .button { inline-size:2.75rem; min-inline-size:2.75rem; }
++  #learning-home ~ .catalog .catalog-toolbar:has(.catalog-status:not(:empty)) { flex-wrap:wrap; }
++  #learning-home ~ .catalog .catalog-toolbar > .catalog-status { flex-basis:100%; font-size:.875rem; }
++  .course-list { gap:.625rem; }
++  .course { min-block-size:5.25rem; padding:.85rem 1rem; border-radius:.7rem; }
++  .course-title { font-size:1.0625rem; }
++}
++
++/* Keep the current lesson beside the primary action; Today already opens the workspace. */
++#learning-home:has(.engine-home-title) { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.5rem 1rem; }
++#learning-home:has(.engine-home-title) .learning-home-heading,
++#learning-home:has(.engine-home-title) .engine-home-copy { grid-column:1 / -1; }
++#learning-home:has(.engine-home-title) .learning-engine-home,
++#learning-home:has(.engine-home-title) .engine-home-row { display:contents; }
++#learning-home:has(.engine-home-title) .engine-home-row > .learning-button { grid-column:1; grid-row:3; justify-self:start; }
++#learning-home:has(.engine-home-title) .learning-home-row { grid-column:2; grid-row:3; min-width:0; align-self:center; justify-self:end; margin:0; padding:0; border:0; }
++#learning-home:has(.engine-home-title) .learning-home-row > .learning-quiet { display:none; }
++#learning-home:has(.engine-home-title) .learning-home-resume { min-height:44px; justify-content:center; max-width:100%; }
++
++/* A long lesson title yields to the action, including on a 320px screen. */
++#learning-home:has(.engine-home-title) .learning-home-row { inline-size:100%; max-inline-size:100%; justify-self:stretch; }
++#learning-home:has(.engine-home-title) .learning-home-resume { display:flex; flex-direction:column; align-items:flex-end; min-inline-size:0; inline-size:100%; max-inline-size:100%; overflow:hidden; }
++#learning-home:has(.engine-home-title) .learning-home-resume strong { display:block; min-inline-size:0; max-inline-size:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }

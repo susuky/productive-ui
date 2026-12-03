@@ -2,7 +2,7 @@
 
 **讓介面好看、好用，而且能把工作做完。** 涵蓋視覺設計、完整操作流程與瀏覽器驗收的 Agent Skill。
 
-[**互動展示**](https://susuky.github.io/productive-ui/) · [**Codex Fleet 實改**](https://susuky.github.io/productive-ui/cases/codex-fleet.html) · [**Arena 評測**](https://susuky.github.io/productive-ui/arena/) · [完整教學](docs/guide.zh-TW.md) · [English](README.md)
+[**互動展示**](https://susuky.github.io/productive-ui/) · [**實際產品前後比較**](https://susuky.github.io/productive-ui/cases/) · [**Arena 評測**](https://susuky.github.io/productive-ui/arena/) · [完整教學](docs/guide.zh-TW.md) · [English](README.md)
 
 ## 安裝
 
@@ -20,21 +20,24 @@ npx skills add susuky/productive-ui --skill productive-ui
 在桌面與手機重做任務，交付同條件截圖與實測結果。
 ```
 
-## 已套用到實際產品
+## 六個實際產品，逐輪精修
 
-[![Codex Fleet 改版後：以任務名稱辨識工作，首屏完整顯示七筆](docs/assets/codex-fleet-after-desktop.png)](https://susuky.github.io/productive-ui/cases/codex-fleet.html)
+[![Training Atlas：選取日期後保留圖表標記，摘要與明細跟隨選取日](docs/cases/products/atlas/after-desktop.png)](https://susuky.github.io/productive-ui/cases/?case=atlas&view=desktop&mode=compare)
 
-Codex Fleet 的任務列表原本難以掃讀，重新整理也會丟失搜尋條件。這次修改實際前端，用 36 個原創合成任務重做同一流程，通過驗收後套用；服務與正在執行的任務持續運作。
+從已經在使用的產品出發，保留有效的視覺風格，改善每天會做的任務。每輪都檢查實際畫面，再走過儲存、離開與返回的完整流程。
 
-| 實測項目 | 改善前 | 改善後 |
-|---|---:|---:|
-| 1440 × 900 完整可見任務 | 4 筆 | **7 筆** |
-| 390 × 844 完整可見任務 | 1 筆 | **3 筆** |
-| 390 × 480 完整可見任務 | 0 筆 | **1 筆** |
-| 任務主標字級 | 13 px | **14 px** |
-| 搜尋與篩選保留至重載後 | 否 | **是** |
+| 產品 | 任務 | 實際改善 |
+|---|---|---|
+| [Training Atlas](https://susuky.github.io/productive-ui/cases/?case=atlas) | 選一天，查看當日記錄 | 選取、摘要、明細目的頁與返回狀態一致 |
+| [Kanso](https://susuky.github.io/productive-ui/cases/?case=kanso) | 手機編輯資料庫記錄 | 可編輯欄位更清楚，完成操作合為一列，返回保留列表位置 |
+| [Markword](https://susuky.github.io/productive-ui/cases/?case=markword) | 找到文件，繼續寫作 | 主標 14 px、長名稱更好辨識，手機完整可見文件 5 → 7 筆 |
+| [Course Hub](https://susuky.github.io/productive-ui/cases/?case=coursehub) | 找教材，進入課程 | 操作主次更清楚，實際入口能載入教材樣式與腳本 |
+| [System Design](https://susuky.github.io/productive-ui/cases/?case=system-design) | 閱讀、操作圖解、接續學習 | 控制字級加大、播放控制合為一列、正文更早出現 |
+| [DSA](https://susuky.github.io/productive-ui/cases/?case=dsa) | 閱讀、加書籤、接續進度 | 導覽更好讀，筆記、書籤與離線進度保留 |
 
-手機詳情有清楚的返回入口，返回時恢復選取、焦點與捲動位置。獨立 reviewer 使用公開 runner 重現了六種尺寸的結果。[案例、截圖、原始碼快照與重現步驟](docs/cases/codex-fleet.md)。
+**[直接切換前後畫面 →](https://susuky.github.io/productive-ui/cases/)** 可選產品、尺寸與 Before / Compare / After。每組採用相同內容與條件；報告附上版本、程式差異、實測記錄與迭代中抓到的問題。
+
+[Codex Fleet 舊案例](docs/cases/codex-fleet.md) 保留原始量測，並記錄使用者對視覺完成度的否決。[評測標準](docs/evaluation-standard.md) 已加入明確的視覺驗收決定。
 
 ## 三組可操作的展示
 
