@@ -69,7 +69,7 @@ const audit = await page.evaluate(auditInterface, {
 
 The meter reports clipped workspace geometry and complete rows. The audit records text contrast and size, control names and targets, page overflow, and paint requiring visual review. It includes form values, placeholders, selected options, and SVG text. Keep the selectors, viewport, thresholds, and raw findings with the comparison.
 
-[Measurement recipes](../skills/productive-ui/references/measure.md) · [Audit recipe](../skills/productive-ui/references/accessibility.md#browser-audit-recipe) · [Demo results](results.md) · [Codex Fleet case](cases/codex-fleet.html) · [Arena](arena/index.html)
+[Measurement recipes](../skills/productive-ui/references/measure.md) · [Audit recipe](../skills/productive-ui/references/accessibility.md#browser-audit-recipe) · [Demo results](results.md) · [Real product studies](cases/index.html) · [Arena](arena/index.html)
 
 ## Your first ten minutes
 

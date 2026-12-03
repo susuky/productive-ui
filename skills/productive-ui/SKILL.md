@@ -43,6 +43,10 @@ Extract the existing visual system before changing it. Reuse successful conventi
 
 For local fixes, refine the current direction. Keep the change focused on the requested flow.
 
+For a mature product, name what already works and keep it. Choose the smallest coherent change that improves the observed task. A strong case may fix selection, navigation, or an editable field while retaining the whole visual language. Select showcase projects for the quality of the resulting experience and the relevance of the task.
+
+Judge visual completion explicitly: inspect the main object, type hierarchy, spacing, alignment, surfaces, and active states at normal viewing size. Give a concrete reason the composition fits this product. Refine any draft-like region, then inspect the same screen again.
+
 ## Load the relevant references
 
 Read the smallest set that changes the decision. Each chapter contains concrete choices and checks.
@@ -85,8 +89,8 @@ Read the smallest set that changes the decision. Each chapter contains concrete 
 2. **Decide:** identify the consequential friction and choose the relevant design references.
 3. **Implement:** change one coherent flow using the existing data model and framework.
 4. **Replay:** complete the original task, check the stored result, and try correction or failure.
-5. **Inspect:** review actual rendering on desktop, a short viewport, and supported mobile sizes. Test keyboard and relevant platform accessibility.
-6. **Compare:** keep data, viewport, zoom, selection, and starting scroll equal. Use measurements appropriate to the task.
+5. **Inspect:** review actual rendering on desktop, a short viewport, and supported mobile sizes. Critique visual completion and test keyboard and relevant platform accessibility. Repeat the failing or visually weak state after each revision.
+6. **Compare:** keep data, viewport, zoom, selection, and starting scroll equal. Wait for meaningful content, fonts, saved state, and displayed statistics to settle. Use measurements appropriate to the task.
 7. **Deliver:** show the working result and exact checks. Link the preview, changes, and evidence.
 
 For a full pass, follow navigation, menus, dialogs, editors, settings, and charts to their actual outcomes. Track exercised, fixed-and-rechecked, and blocked actions in the development report. Opening a screen begins its review.
@@ -97,7 +101,7 @@ Use a fresh reviewer when available. Give them the task and running app before y
 
 For web interfaces, run the bundled [interface audit](scripts/audit-interface.mjs) on the changed workflow in its default and selected states. Resolve observed contrast, naming, overflow, and applicable target findings; inspect its manual paint cases. Exercise the failure path of storage the app actually uses, including optional view-state writes, and inspect browser errors before the handoff.
 
-Release a changed workflow when its task completes correctly, necessary features remain reachable, the user's work survives expected navigation, and applicable accessibility and device checks pass. Reject a space improvement that hides frequent controls, damages reading, or increases errors.
+Release a changed workflow when its task completes correctly, necessary features remain reachable, the user's work survives expected navigation, the visual review is accepted, and applicable accessibility and device checks pass. Reject a space improvement that hides frequent controls, damages reading, or increases errors.
 
 Report numerical outcomes with their method. Count actual deliberate actions; use timed trials or traces for speed claims. Label designed examples, observed product improvements, and controlled skill evaluations where the evidence is presented. Compare skills with the [evaluation protocol](references/evaluation.md).
 

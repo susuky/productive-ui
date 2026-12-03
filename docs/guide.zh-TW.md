@@ -22,7 +22,7 @@ const audit = await page.evaluate(auditInterface, {
 
 量測函式會扣除捲動區與視窗裁切，計算可用工作區及完整資料列。檢查函式會記錄文字對比與字級、控制項名稱與操作範圍、頁面溢出，以及需要看圖判斷的背景；表單內容、提示文字、選單選值與 SVG 文字也會納入。把選擇器、視窗尺寸、門檻與原始結果一起保留。
 
-[量測方法](../skills/productive-ui/references/measure.md) · [介面檢查用法](../skills/productive-ui/references/accessibility.md#browser-audit-recipe) · [展示實測](results.md) · [Codex Fleet 實際產品案例](cases/codex-fleet.html) · [Arena](arena/index.html)
+[量測方法](../skills/productive-ui/references/measure.md) · [介面檢查用法](../skills/productive-ui/references/accessibility.md#browser-audit-recipe) · [展示實測](results.md) · [實際產品前後比較](cases/index.html) · [Arena](arena/index.html)
 
 ## 安裝
 

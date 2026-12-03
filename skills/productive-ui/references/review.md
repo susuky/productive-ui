@@ -19,7 +19,8 @@ Follow the feature to its saved result.
 
 ## Explore as a new user
 
-Start from the normal entry point.
+Start from the normal entry point. For a hosted or embedded app, enter through its actual host, library, or import route as well as the direct standalone page. Check the CSS, scripts, lesson links, and downloads that this route must serve.
+Begin at the ordinary entry URL, make a selection through the UI, then check reload, browser Back and Forward, and the app's own return controls.
 Use visible labels, buttons, menus, and navigation.
 Complete the task without editing the database, calling internal handlers, or preselecting hidden state.
 
@@ -53,6 +54,7 @@ Check the main desktop size, a short desktop viewport, and the supported mobile 
 Inspect overlays and controls while active.
 Check text enlargement, keyboard focus, and reduced motion.
 Use screenshots to inspect clipped content, spacing, type hierarchy, and crowded states.
+Accept screenshots only after meaningful content and visible statistics have settled. Inspect the saved image itself. Place the matched before and after beside each other and name the remaining visual issue; fix it and repeat. Preserve a successful original composition.
 
 If mobile behavior depends on the operating-system keyboard, exercise that behavior on the target surface.
 State an unavailable device check by naming the exact behavior left unobserved.
@@ -80,7 +82,7 @@ Avoid inferring saved time from click counts alone.
 
 Fix blocked completion, data loss, wrong results, and inaccessible actions first.
 Then fix discoverability, wasted space, confusing feedback, and inconsistent interaction.
-Polish typography, spacing, color, and motion after the workflow works.
+Refine typography, spacing, color, and motion until the changed flow looks complete in its default and active states. Record a visual acceptance judgment with the specific reason.
 
 Keep local improvements small enough to review.
 For structural changes, complete one coherent flow before expanding across the product.

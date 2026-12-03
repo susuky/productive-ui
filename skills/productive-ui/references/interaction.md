@@ -46,6 +46,18 @@ On touch, expose the same essential actions without hover.
 Keep the active field and completion action visible above the software keyboard.
 Check a real touch surface when behavior depends on gestures or the keyboard.
 
+## Selection and contextual actions
+
+Bind the selected object to every dependent value and destination. Selecting a day in a chart should update the readout, its date, and the links to that day's details. Selecting a record should preserve its identity through editing, completion, and returning to the list.
+
+Keep a persistent visual selection after hover ends. Distinguish a range's end date from the selected observation when both controls exist. Test a nonfinal item and a missing observation, then navigate away and return.
+
+When a selection should survive navigation or reload, synchronize it with the product's existing route or session state. Make the selection through the actual UI, then exercise browser Back, Forward, reload, and the app's own return controls. Use replacement for in-page state changes when scrubbing or repeated selection should keep one history entry.
+
+Give editable properties the same visible field treatment as their peers. A colored value inside a selection field needs a recognizable control boundary and a usable hit area. Check the actual rendered component and its matched styles.
+
+When a successful action closes or replaces a panel, verify any needed view-state updates survive that unmount. Test reopening the panel and reloading the app.
+
 ## Saving and failure
 
 Show pending work at the affected item.

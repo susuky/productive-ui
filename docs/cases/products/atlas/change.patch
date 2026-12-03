@@ -1,0 +1,409 @@
+diff --git a/apps/web/src/components/WellnessCharts.css b/apps/web/src/components/WellnessCharts.css
+index 50827e1..cb1e1c9 100644
+--- a/apps/web/src/components/WellnessCharts.css
++++ b/apps/web/src/components/WellnessCharts.css
+@@ -20,3 +20,11 @@
+ .stress-chart .stress-future{opacity:.08}
+ .stress-chart .stress-timeline{touch-action:pan-y}
+ @media(max-width:360px){.stress-chart .stress-band{padding:.65rem .5rem}.stress-distribution{gap:.35rem}.stress-coverage{column-gap:.65rem}}
++
++.daily-trend-plot { cursor: crosshair; }
++.daily-trend-plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: .25rem; }
++.trend-date-label { font-size: 12px; }
++
++.trend-baseline { justify-content: flex-end; }
++.trend-baseline>span { display: inline-flex; align-items: center; gap: .5rem; }
++.trend-baseline>span::before { content: ''; inline-size: 1.5rem; border-block-start: 1px dashed var(--muted); }
+diff --git a/apps/web/src/components/WellnessCharts.tsx b/apps/web/src/components/WellnessCharts.tsx
+index e94d8ed..a19108a 100644
+--- a/apps/web/src/components/WellnessCharts.tsx
++++ b/apps/web/src/components/WellnessCharts.tsx
+@@ -11,8 +11,8 @@ function usePlotWidth(){
+     return {ref,width};
+ }
+ export type DailyPoint = { date: string; value: number | null; sourceKey?:string; source?:string };
+-export function DailyTrend({ points, from, to, unit, label, baseline,baselineLabel=c('基準','Baseline','基準'),height=76 }: {
+-    points: DailyPoint[]; from: string; to: string; unit: string; label: string; baseline?: number | null;baselineLabel?:string;height?:number;
++export function DailyTrend({ points, from, to, unit, label, baseline,baselineLabel=c('基準','Baseline','基準'),height=76,selectedDate,onSelectDate }: {
++    points: DailyPoint[]; from: string; to: string; unit: string; label: string; baseline?: number | null;baselineLabel?:string;height?:number;selectedDate?:string|null;onSelectDate?:(date:string|null)=>void;
+ }) {
+     const {ref,width}=usePlotWidth();
+     const byDate = new Map(points.map(p => [p.date, p]));
+@@ -20,8 +20,11 @@ export function DailyTrend({ points, from, to, unit, label, baseline,baselineLab
+     for (let time = Date.parse(from), end = Date.parse(to); time <= end; time += 86400000) {
+         const date = new Date(time).toISOString().slice(0, 10); data.push(byDate.get(date) ?? {date,value:null});
+     }
+-    const [picked, setPicked] = React.useState<number | null>(null);
+-    React.useEffect(() => setPicked(null), [from, to]);
++    const [selection, setSelection] = React.useState<number | null>(null), [hovered, setHovered] = React.useState<number | null>(null);
++    React.useEffect(() => { setSelection(null); setHovered(null); }, [from, to]);
++    const controlled = selectedDate === undefined ? selection : selectedDate === null ? null : data.findIndex(p => p.date === selectedDate);
++    const picked = hovered ?? (controlled != null && controlled >= 0 ? controlled : null);
++    const select = (index: number | null) => { setSelection(index); setHovered(null); onSelectDate?.(index === null ? null : data[index].date); };
+     const values = data.flatMap(p => p.value === null ? [] : [p.value]);
+     const min = Math.min(...values, baseline ?? Infinity), max = Math.max(...values, baseline ?? -Infinity), range = max - min;
+     const axisDigits = range < 1 ? 2 : range < 10 ? 1 : 0;
+@@ -37,15 +40,18 @@ export function DailyTrend({ points, from, to, unit, label, baseline,baselineLab
+     const reading=point?.value==null?c('缺測','Missing','欠測'):[fmt(point.value),unit,point.source].filter(Boolean).join(' ');
+     const inspect = (e: React.PointerEvent<HTMLDivElement>) => {
+         const rect = e.currentTarget.getBoundingClientRect();
+-        setPicked(Math.round(Math.max(0, Math.min(1, (e.clientX - rect.left - left) / Math.max(1,rect.width-left-right))) * (data.length - 1)));
++        return Math.round(Math.max(0, Math.min(1, (e.clientX - rect.left - left) / Math.max(1,rect.width-left-right))) * (data.length - 1));
+     };
++    const tickCount = width < 420 ? 3 : 5;
++    const count = Math.min(tickCount, data.length);
++    const ticks = Array.from(new Set(Array.from({length: count}, (_, i) => Math.round(i / Math.max(1, count - 1) * (data.length - 1)))));
+     return <div className="daily-trend" ref={ref}>
+-        <div className="trend-readout" aria-live="polite"><span>{point ? point.date.slice(5).replace('-', '/') : from.slice(5).replace('-', '/') + '–' + to.slice(5).replace('-', '/')}</span>
+-            <span>{point ? reading : baseline != null ? baselineLabel+' ' + fmt(baseline) + ' ' + unit : unit}</span></div>
++        {selectedDate === undefined ? <div className="trend-readout" aria-live="polite"><span>{point ? point.date.slice(5).replace('-', '/') : from.slice(5).replace('-', '/') + '–' + to.slice(5).replace('-', '/')}</span>
++            <span>{point ? reading : baseline != null ? baselineLabel+' ' + fmt(baseline) + ' ' + unit : unit}</span></div> : baseline != null && <div className="trend-readout trend-baseline"><span>{baselineLabel+' ' + fmt(baseline) + ' ' + unit}</span></div>}
+         {values.length ? <div className="daily-trend-plot" role="slider" tabIndex={0} aria-label={label} aria-valuemin={0} aria-valuemax={Math.max(0, data.length - 1)} aria-valuenow={picked ?? data.length - 1}
+             aria-valuetext={point ? point.date + ' ' + reading : to}
+-            onPointerDown={inspect} onPointerMove={e => { if (e.buttons || e.pointerType === 'mouse') inspect(e); }} onPointerLeave={() => setPicked(null)}
+-            onKeyDown={e => { const n = picked ?? data.length - 1; if (e.key === 'ArrowLeft') setPicked(Math.max(0, n - 1)); else if (e.key === 'ArrowRight') setPicked(Math.min(data.length - 1, n + 1)); else if (e.key === 'Home') setPicked(0); else if (e.key === 'End') setPicked(data.length - 1); else if (e.key === 'Escape') setPicked(null); else return; e.preventDefault(); }}>
++            onPointerDown={e => select(inspect(e))} onPointerMove={e => { if (e.buttons) select(inspect(e)); else if (e.pointerType === 'mouse' && selectedDate === undefined) setHovered(inspect(e)); }} onPointerLeave={() => setHovered(null)}
++            onKeyDown={e => { const n = controlled ?? data.length - 1; if (e.key === 'ArrowLeft') select(Math.max(0, n - 1)); else if (e.key === 'ArrowRight') select(Math.min(data.length - 1, n + 1)); else if (e.key === 'Home') select(0); else if (e.key === 'End') select(data.length - 1); else if (e.key === 'Escape') select(null); else return; e.preventDefault(); }}>
+             <svg viewBox={'0 0 '+width+' '+height} width="100%" height={height} aria-hidden="true">
+                 <text className="chart-axis-label" x={left-7} y={y(max)+3} textAnchor="end">{fmt(max,axisDigits)}</text>
+                 {max!==min&&<text className="chart-axis-label" x={left-7} y={height-15} textAnchor="end">{fmt(min,axisDigits)}</text>}
+@@ -54,7 +60,8 @@ export function DailyTrend({ points, from, to, unit, label, baseline,baselineLab
+                 {baseline != null && <line x1={left} x2={width-right} y1={y(baseline)} y2={y(baseline)} className="trend-reference"/>}
+                 <path d={path} className="trend-line"/>
+                 {data.map((p, i) => p.value != null && <circle key={p.date} cx={x(i)} cy={y(p.value)} r={picked === i ? 3.5 : 1.7} fill="currentColor"/>)}
+-                {picked !== null && <line x1={x(picked)} x2={x(picked)} y1="6" y2={height-12} className="trend-cursor"/>}
++                {picked !== null && <line x1={x(picked)} x2={x(picked)} y1="6" y2={height-19} className="trend-cursor"/>}
++                {height >= 100 && ticks.map(i => <text key={i} className="chart-axis-label trend-date-label" x={x(i)} y={height-2} textAnchor={i===0?'start':i===data.length-1?'end':'middle'}>{data[i].date.slice(5).replace('-','/')}</text>)}
+             </svg>
+         </div> : <div className="trend-empty">{c('這段期間沒有紀錄','No records in this period','この期間の記録はありません')}</div>}
+     </div>;
+diff --git a/apps/web/src/lib/app-navigation.ts b/apps/web/src/lib/app-navigation.ts
+index 50fd6c2..ad9cb02 100644
+--- a/apps/web/src/lib/app-navigation.ts
++++ b/apps/web/src/lib/app-navigation.ts
+@@ -20,7 +20,10 @@ export class AppNavigation {
+         window.addEventListener('atlas:back', this.nativeBack);
+     }
+ 
+-    private changed = () => {
++    private changed = (event: HashChangeEvent) => {
++        // In-page filters and chart selections replace the current browser entry.
++        if (event.oldURL && !this.navigating && this.routes.length)
++            this.routes[this.routes.length - 1] = new URL(event.oldURL).hash.slice(1) || '/overview';
+         const route = currentRoute(), previous = this.routes.lastIndexOf(route);
+         if (route.split('?')[0] === '/overview') this.routes = [route];
+         else if (previous >= 0) this.routes = this.routes.slice(0, previous + 1);
+diff --git a/apps/web/src/pages/DailyHealthDetail.css b/apps/web/src/pages/DailyHealthDetail.css
+index d49d26c..2721d3a 100644
+--- a/apps/web/src/pages/DailyHealthDetail.css
++++ b/apps/web/src/pages/DailyHealthDetail.css
+@@ -30,3 +30,29 @@
+  .daily-recovery-context { gap: .5rem; }
+  .daily-recovery-context>a { padding: .6rem; }
+ }
++
++/* Keep the selected day, its range and the chart in one reading surface. */
++.daily-detail-chart { padding: 1.5rem; margin-block: .5rem 1rem; }
++.daily-detail-chart-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; }
++.daily-detail-chart-heading .daily-detail-reading { padding: 0; min-inline-size: 0; }
++.daily-detail-reading>time { display: block; color: var(--muted); font-size: .8125rem; margin-block-end: .35rem; font-variant-numeric: tabular-nums; }
++.daily-detail-chart-heading .health-period { inline-size: min(100%, 23rem); flex: 0 1 23rem; padding-block-start: .25rem; }
++.daily-detail-chart-heading .daily-detail-range { border: 1px solid var(--line); padding: .25rem; border-radius: .75rem; background: var(--paper); }
++.daily-detail-chart-heading .health-period .daily-detail-range>button { border: 0; border-radius: .5rem; }
++.daily-detail-chart-heading .health-period .daily-detail-range>[aria-pressed=true] { color: var(--ink); background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); }
++.daily-detail-chart>.daily-trend { margin-block: 1.5rem 0; }
++.daily-detail-chart .daily-trend-plot, .daily-detail-chart .daily-trend-plot svg { height: 220px; }
++.daily-detail-chart .trend-readout { min-block-size: 28px; font-size: .75rem; }
++.daily-detail-chart>.recovery-quality { margin-block-start: .75rem; }
++.daily-detail-links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; border: 0; margin-block: .25rem .75rem; }
++.daily-detail-links>a { flex: 0 1 auto; gap: .75rem; min-block-size: 44px; border: 0; padding-inline: .125rem; }
++.daily-detail-history button[aria-pressed=true] { color: var(--ink); text-decoration: underline; text-underline-offset: .25rem; }
++@container wellness (max-width: 42rem) {
++ .daily-detail-chart { padding: 1rem; }
++ .daily-detail-chart-heading { flex-direction: column; gap: .75rem; }
++ .daily-detail-chart-heading .health-period { flex: auto; inline-size: 100%; padding-block-start: 0; }
++ .daily-detail-chart>.daily-trend { margin-block-start: 1rem; }
++ .daily-detail-links { column-gap: 1.25rem; }
++}
++
++.daily-detail-chart .chart-axis-label { font-size: 12px; }
+diff --git a/apps/web/src/pages/DailyHealthDetail.tsx b/apps/web/src/pages/DailyHealthDetail.tsx
+index 0cc5581..38699ea 100644
+--- a/apps/web/src/pages/DailyHealthDetail.tsx
++++ b/apps/web/src/pages/DailyHealthDetail.tsx
+@@ -30,25 +30,30 @@ export function DailyHealthDetail({ctx,route}:{ctx:UIContext;route:string}){
+     const from=days==='custom'&&validDate(params.get('from'))&&params.get('from')!<=day?params.get('from')!:dayMove(day,-(Number(days)||28)+1),{timezone}=getPreferences();
+     const scopes:RecordQuery[]=[{kinds:['preferences','metrics']},{kinds:['sleep'],from:dayMove(from,-31),to:dayMove(day,1)},...['hrv','night_hrv','rhr','energy_score','skin_temperature','respiratory_rate'].map(name=>({kinds:['health'] as RecordQuery['kinds'],metric:name,from:dayMove(from,-35),to:dayMove(day,1),healthSummary:true as const}))];
+     const scoped=useScopedRows(ctx,scopes),rows=ctx.repo.readScopedView?scoped.rows||[]:ctx.rows;
+-    const view=React.useMemo(()=>dailyHealthSummary(rows,ctx.user.id,day,timezone),[rows,ctx.user.id,day,timezone]);
+     const morningDetail=metric==='hrv'&&params.get('point')==='morning';
+-    const hrvTrend=React.useMemo(()=>metric==='hrv'?dailyHrvTrend(view.nights,view.morningReadings,from,day,morningDetail?'morning_seated':'night'):null,[metric,view,from,day,morningDetail]);
+-    const morningReading=morningDetail?view.morningReadings.find(r=>r.date===day):undefined;
++    const selectedParam=validDate(params.get('selected'))&&params.get('selected')!>=from&&params.get('selected')!<=day?params.get('selected'):null;
++    const [pickedDate,setPickedDate]=React.useState<string|null>(selectedParam);
++    React.useEffect(()=>setPickedDate(selectedParam),[from,day,metric,morningDetail,selectedParam]);
++    const readingDay=pickedDate&&pickedDate>=from&&pickedDate<=day?pickedDate:day;
++    const rangeView=React.useMemo(()=>dailyHealthSummary(rows,ctx.user.id,day,timezone),[rows,ctx.user.id,day,timezone]);
++    const view=React.useMemo(()=>readingDay===day?rangeView:dailyHealthSummary(rows,ctx.user.id,readingDay,timezone),[rows,ctx.user.id,readingDay,day,timezone,rangeView]);
++    const hrvTrend=React.useMemo(()=>metric==='hrv'?dailyHrvTrend(rangeView.nights,rangeView.morningReadings,from,day,morningDetail?'morning_seated':'night'):null,[metric,rangeView,from,day,morningDetail]);
++    const morningReading=morningDetail?view.morningReadings.find(r=>r.date===readingDay):undefined;
+     const pinnedScore=params.get('score');
+-    const samsungEnergy=recovery&&(pinnedScore==='samsung'||pinnedScore!=='atlas'&&view.recoveryDisplay.kind==='samsung');
+-    const samsungHistory=React.useMemo(()=>recovery?samsungEnergyHistory(view.rows,ctx.user.id,from,day):[],[recovery,view.rows,ctx.user.id,from,day]);
+-    const atlasHistory=React.useMemo(()=>recovery?dailyRecoveryHistory(view.nights,view.morningReadings,from,day,view.profile.sleepNeedHours??8):[],[recovery,view,from,day]);
++    const samsungEnergy=recovery&&(pinnedScore==='samsung'||pinnedScore!=='atlas'&&rangeView.recoveryDisplay.kind==='samsung');
++    const samsungHistory=React.useMemo(()=>recovery?samsungEnergyHistory(rangeView.rows,ctx.user.id,from,day):[],[recovery,rangeView.rows,ctx.user.id,from,day]);
++    const atlasHistory=React.useMemo(()=>recovery?dailyRecoveryHistory(rangeView.nights,rangeView.morningReadings,from,day,rangeView.profile.sleepNeedHours??8):[],[recovery,rangeView,from,day]);
+     const otherScoreAvailable=samsungEnergy?atlasHistory.some(p=>p.value!=null):samsungHistory.length>0;
+-    const samsungScore=samsungHistory.find(p=>p.date===day)?.value;
++    const samsungScore=samsungHistory.find(p=>p.date===readingDay)?.value;
+     const value=recovery?(samsungEnergy?samsungScore:view.recovery?.score):morningDetail?morningReading?.value:view.night?.[metric as 'hrv'|'rhr'];
+     const scoreBand=recovery?recoveryScoreBand(value,view.recovery?.mode,samsungEnergy?'samsung':'atlas'):undefined;
+     const label=recovery?samsungEnergy?c('Samsung 活力分數','Samsung Energy Score','Samsungエナジースコア'):c('Atlas 恢復','Atlas Recovery','Atlas回復'):morningDetail?c('晨間 HRV','Morning HRV','朝の HRV'):metric==='hrv'?c('夜間 HRV','Night HRV','夜間 HRV'):c('夜間靜息心率','Night resting heart rate','夜間安静時心拍');
+     const unit=recovery?' / 100':metric==='hrv'?' ms':' bpm';
+     const sleepMinutes=view.night?.minutes??view.night?.observedMinutes;
+-    const points=recovery?(samsungEnergy?samsungHistory:atlasHistory):hrvTrend?.points??view.nights.filter(n=>n.date>=from&&n.date<=day).map(n=>({date:n.date,value:n.rhr}));
++    const points=recovery?(samsungEnergy?samsungHistory:atlasHistory):hrvTrend?.points??rangeView.nights.filter(n=>n.date>=from&&n.date<=day).map(n=>({date:n.date,value:n.rhr}));
+     const morning=view.hrvReading.point==='morning_seated';
+     const historyModeLabel=(date:string)=>{const mode=atlasHistory.find(p=>p.date===date)?.mode;return mode==='partial'?c('部分資料','Partial data','一部のデータ'):mode==='baseline_needed'?c('基準不足','Building baseline','基準を作成中'):'—';};
+-    const hrvHref=morning?'#/body/vitals?metric=hrv&record='+encodeURIComponent(view.hrvReading.id||'')+'&date='+day:'#/body/night?metric=hrv&date='+day;
++    const hrvHref=morning?'#/body/vitals?metric=hrv&record='+encodeURIComponent(view.hrvReading.id||'')+'&date='+readingDay:'#/body/night?metric=hrv&date='+day+'&selected='+readingDay;
+     const detailUrl=(date:string,range:string,first:string,score=pinnedScore)=>{
+         const query=new URLSearchParams({date,days:range,from:first,to:date});
+         if(!recovery)query.set('metric',metric);
+@@ -57,36 +62,46 @@ export function DailyHealthDetail({ctx,route}:{ctx:UIContext;route:string}){
+         for(const key of ['returnTo','source'])if(params.get(key))query.set(key,params.get(key)!);
+         return (recovery?'/body/recovery':'/body/night')+'?'+query;
+     };
++    const selectDate=(date:string|null)=>{
++        if(date===pickedDate)return;
++        setPickedDate(date);
++        history.replaceState(history.state,'','#'+detailUrl(day,days,from)+(date?'&selected='+date:''));
++    };
+     const change=(date=day,range=days,first=range==='custom'?dayMove(from,Math.round((Date.parse(date)-Date.parse(day))/86400000)):dayMove(date,1-Number(range)),score=pinnedScore)=>ctx.goto(detailUrl(date,range,first,score));
+     const period=(next:HealthPeriodValue)=>change(next.to,next.days,next.from);
+     const rangeQuery='&days='+days+'&from='+from+'&to='+day+(params.get('source')?'&source='+encodeURIComponent(params.get('source')!):'');
+     const returnTo=params.get('returnTo'),backHref=returnTo&&(returnTo.startsWith('/body/night?')||returnTo.startsWith('/body/recovery?'))?returnTo:undefined;
+-    const currentDetail=detailUrl(day,days,from);
++    const currentDetail=detailUrl(day,days,from)+(pickedDate?'&selected='+readingDay:'');
+     const contextQuery=rangeQuery+'&returnTo='+encodeURIComponent(currentDetail);
+-    const baseline=metric==='hrv'?hrvTrend?.baseline:metric==='rhr'?view.recovery?.rhr?.baseline:null;
++    const dayContextQuery='&days=custom&from='+readingDay+'&to='+readingDay+'&returnTo='+encodeURIComponent(currentDetail)+(params.get('source')?'&source='+encodeURIComponent(params.get('source')!):'');
++    const baseline=metric==='hrv'?hrvTrend?.baseline:metric==='rhr'?rangeView.recovery?.rhr?.baseline:null;
+     const source=recovery?(samsungEnergy?'Samsung Health':'Atlas'):morningDetail?(morningReading&&healthSourceName({provider:morningReading.source})):metric==='hrv'?view.night?.hrvSource:view.night?.rhrSource;
+     const measuredAt=morningDetail?morningReading?.measuredAt:recovery&&morning?view.morning?.measuredAt:view.night?.endAt;
+     const pending=samsungEnergy?c('尚無當日 Samsung 活力分數','No Samsung Energy Score for this date','当日のSamsungエナジースコアなし'):recovery?recoveryPendingText(view):morningDetail?c('尚無當日晨間 HRV','No morning HRV for this date','当日の朝のHRVなし'):metric==='hrv'?nightHrvPendingText(view.rows,view.night):c('這晚尚無靜息心率','No resting heart rate for this night','この夜の安静時心拍なし');
+-    const individualReadings='#/body/vitals?metric='+metric+contextQuery+(morningReading?'&record='+encodeURIComponent(morningReading.id):'');
++    const individualReadings='#/body/vitals?metric='+metric+'&date='+readingDay+dayContextQuery+(morningReading?'&record='+encodeURIComponent(morningReading.id):'');
+     return <div className="wellness daily-health-detail">
+-        <HealthNavigation title={label} backHref={backHref} active={recovery?'recovery':'night'} day={day} onDevice={()=>ctx.modal(c('裝置與同步','Devices & sync','デバイスと同期'),<HealthDeviceStatus ctx={ctx}/>)} actions={<div className="wellness-date-row"><div className="wellness-date"><button aria-label={c('前一天','Previous day','前日')} onClick={()=>change(dayMove(day,-1))}><Icon name="arrow" size={16}/></button><span className="wellness-date-picker"><span aria-hidden="true">{day.replaceAll('-','/')}</span><Icon name="calendar" size={16}/><input aria-label={c('日期','Date','日付')} type="date" value={day} max={today()} onChange={e=>{if(e.target.value)change(e.target.value);}}/></span><button aria-label={c('後一天','Next day','翌日')} disabled={day>=today()} onClick={()=>change(dayMove(day,1))}><Icon name="arrow" size={16}/></button></div>{day!==today()&&<Button kind="text small" onClick={()=>change(today())}>{c('今天','Today','今日')}</Button>}</div>}/>
++        <HealthNavigation title={label} backHref={backHref} active={recovery?'recovery':'night'} day={day} onDevice={()=>ctx.modal(c('裝置與同步','Devices & sync','デバイスと同期'),<HealthDeviceStatus ctx={ctx}/>)} actions={<div className="wellness-date-row"><div className="wellness-date"><button aria-label={c('前一天','Previous day','前日')} onClick={()=>change(dayMove(day,-1))}><Icon name="arrow" size={16}/></button><span className="wellness-date-picker"><span aria-hidden="true">{from.slice(0,4)===day.slice(0,4)?from.slice(5).replace('-','/')+' – '+day.slice(5).replace('-','/'):from.replaceAll('-','/')+' – '+day.replaceAll('-','/')}</span><Icon name="calendar" size={16}/><input aria-label={c('期間結束日期','Range end date','期間の終了日')} type="date" value={day} max={today()} onChange={e=>{if(e.target.value)change(e.target.value);}}/></span><button aria-label={c('後一天','Next day','翌日')} disabled={day>=today()} onClick={()=>change(dayMove(day,1))}><Icon name="arrow" size={16}/></button></div>{day!==today()&&<Button kind="text small" onClick={()=>change(today())}>{c('今天','Today','今日')}</Button>}</div>}/>
+         {scoped.failed?<div className="error-box" role="alert">{c('健康資料讀取失敗','Could not load health data','健康データを読み込めません')}<Button onClick={scoped.retry}>{c('重試','Retry','再試行')}</Button></div>:ctx.repo.readScopedView&&!scoped.rows?<progress aria-label={c('讀取健康資料','Loading health data','健康データを読み込み中')}/>:<>
+-        <section className="daily-detail-reading" data-score-band={scoreBand}><strong>{value==null?'—':number(value,metric==='recovery'?0:1)}<small>{value==null?'':unit}</small></strong>{scoreBand&&<span>{recoveryBandText(scoreBand)}</span>}{source&&<p>{source}{!samsungEnergy&&measuredAt&&<> · {dateTime(measuredAt,{dateStyle:'short',timeStyle:'short'})}</>}</p>}</section>
++        <section className="daily-detail-chart">
++        <div className="daily-detail-chart-heading">
++            <section className="daily-detail-reading" data-score-band={scoreBand} aria-label={c('當日數值','Daily reading','当日の値')}><time dateTime={readingDay}>{readingDay.replaceAll('-','/')}</time><strong>{value==null?'—':number(value,metric==='recovery'?0:1)}<small>{value==null?'':unit}</small></strong>{scoreBand&&<span>{recoveryBandText(scoreBand)}</span>}{source&&<p>{source}{!samsungEnergy&&measuredAt&&<> · {dateTime(measuredAt,{dateStyle:undefined,timeStyle:'short'})}</>}</p>}</section>
++            <HealthPeriod days={days} from={from} to={day} onChange={period}/>
++        </div>
+         {recovery&&(view.recoveryFreshness.state==='pending'?<RecoveryFreshness freshness={view.recoveryFreshness} previousRecovery={view.previousRecovery} sourceLabel={samsungEnergy?'Atlas':undefined}/>:<RecoveryQuality recovery={view.recovery} sourceLabel={samsungEnergy?'Atlas':undefined}/>)}
+         {value==null&&!recovery&&<p className="daily-detail-pending" role="status">{pending}</p>}
+         {((metric==='hrv'&&!morningDetail)||recovery&&view.hrvReading.value==null)&&view.night?.hrv==null&&view.sleep&&<NightHrvStatus ctx={ctx} sleep={view.sleep} rows={view.rows}/>}
+-        <HealthPeriod days={days} from={from} to={day} onChange={period}/>
+-        <section className="daily-detail-chart"><DailyTrend height={180} points={points} from={from} to={day} unit={recovery?'':metric==='hrv'?'ms':'bpm'} label={label} baseline={baseline}/></section>
+-        {recovery&&<div className="daily-recovery-context"><a href={hrvHref+contextQuery}><span>{morning?c('晨間 HRV','Morning HRV','朝の HRV'):'HRV'}</span><strong>{view.hrvReading.value==null?'—':number(view.hrvReading.value,1)} ms</strong></a><a href={'#/body/night?metric=rhr&date='+day+contextQuery}><span>{c('靜息心率','Resting heart rate','安静時心拍')}</span><strong>{view.night?.rhr==null?'—':number(view.night.rhr,1)} bpm</strong></a><a href={'#/body/sleep?date='+day+contextQuery}><span>{view.night?.minutes==null&&sleepMinutes!=null?c('已記錄睡眠','Recorded sleep','記録済みの睡眠'):c('睡眠','Sleep','睡眠')}</span><strong>{sleepMinutes==null?'—':Math.floor(Math.round(sleepMinutes)/60)+'h '+Math.round(sleepMinutes)%60+'m'}</strong></a></div>}
++        <DailyTrend height={220} points={points} from={from} to={day} unit={recovery?'':metric==='hrv'?'ms':'bpm'} label={label} baseline={baseline} selectedDate={pickedDate} onSelectDate={selectDate}/>
++        </section>
++        {recovery&&<div className="daily-recovery-context"><a href={hrvHref+(morning?dayContextQuery:contextQuery)}><span>{morning?c('晨間 HRV','Morning HRV','朝の HRV'):'HRV'}</span><strong>{view.hrvReading.value==null?'—':number(view.hrvReading.value,1)} ms</strong></a><a href={'#/body/night?metric=rhr&date='+day+'&selected='+readingDay+contextQuery}><span>{c('靜息心率','Resting heart rate','安静時心拍')}</span><strong>{view.night?.rhr==null?'—':number(view.night.rhr,1)} bpm</strong></a><a href={'#/body/sleep?date='+readingDay+dayContextQuery}><span>{view.night?.minutes==null&&sleepMinutes!=null?c('已記錄睡眠','Recorded sleep','記録済みの睡眠'):c('睡眠','Sleep','睡眠')}</span><strong>{sleepMinutes==null?'—':Math.floor(Math.round(sleepMinutes)/60)+'h '+Math.round(sleepMinutes)%60+'m'}</strong></a></div>}
+         <nav className="daily-detail-links">
+-            {recovery&&otherScoreAvailable&&<a href={'#'+detailUrl(day,days,from,samsungEnergy?'atlas':'samsung')}>{samsungEnergy?c('查看 Atlas 恢復','View Atlas Recovery','Atlas回復を見る'):c('查看 Samsung 活力分數','View Samsung Energy Score','Samsungエナジースコアを見る')}<Icon name="arrow" size={16}/></a>}
+-            {metric==='hrv'&&(morningDetail?view.nights.some(n=>n.hrv!=null&&n.date>=from&&n.date<=day):view.morningReadings.some(r=>r.date>=from&&r.date<=day))&&<a href={'#/body/night?metric=hrv&date='+day+rangeQuery+(morningDetail?'':'&point=morning')+(backHref?'&returnTo='+encodeURIComponent(backHref):'')}>{morningDetail?c('查看夜間 HRV','View night HRV','夜間HRVを見る'):c('查看晨間 HRV','View morning HRV','朝のHRVを見る')}<Icon name="arrow" size={16}/></a>}
+-            <a href={'#/body/sleep?date='+day+contextQuery}>{c('查看這晚睡眠','View this night','この夜の睡眠')}<Icon name="arrow" size={16}/></a>
+-            {recovery?<a href={'#/body/recovery?view=training&date='+day}>{c('訓練恢復分析','Training recovery','トレーニング回復分析')}<Icon name="arrow" size={16}/></a>:<a href={individualReadings}>{c('量測明細','Individual readings','測定の詳細')}<Icon name="arrow" size={16}/></a>}
+-            <a href={'#/plans?view=schedule&date='+day}>{c('當日課表','Day’s plan','その日のプラン')}<Icon name="arrow" size={16}/></a>
++            {recovery&&otherScoreAvailable&&<a href={'#'+detailUrl(day,days,from,samsungEnergy?'atlas':'samsung')+(pickedDate?'&selected='+readingDay:'')}>{samsungEnergy?c('查看 Atlas 恢復','View Atlas Recovery','Atlas回復を見る'):c('查看 Samsung 活力分數','View Samsung Energy Score','Samsungエナジースコアを見る')}<Icon name="arrow" size={16}/></a>}
++            {metric==='hrv'&&(morningDetail?view.nights.some(n=>n.hrv!=null&&n.date>=from&&n.date<=day):view.morningReadings.some(r=>r.date>=from&&r.date<=day))&&<a href={'#/body/night?metric=hrv&date='+day+rangeQuery+(morningDetail?'':'&point=morning')+(pickedDate?'&selected='+readingDay:'')+(backHref?'&returnTo='+encodeURIComponent(backHref):'')}>{morningDetail?c('查看夜間 HRV','View night HRV','夜間HRVを見る'):c('查看晨間 HRV','View morning HRV','朝のHRVを見る')}<Icon name="arrow" size={16}/></a>}
++            <a href={'#/body/sleep?date='+readingDay+dayContextQuery}>{c('查看這晚睡眠','View this night','この夜の睡眠')}<Icon name="arrow" size={16}/></a>
++            {recovery?<a href={'#/body/recovery?view=training&date='+readingDay}>{c('訓練恢復分析','Training recovery','トレーニング回復分析')}<Icon name="arrow" size={16}/></a>:<a href={individualReadings}>{c('量測明細','Individual readings','測定の詳細')}<Icon name="arrow" size={16}/></a>}
++            <a href={'#/plans?view=schedule&date='+readingDay}>{c('當日課表','Day’s plan','その日のプラン')}<Icon name="arrow" size={16}/></a>
+         </nav>
+         <details className="daily-detail-method"><summary>{c('來源與計算方式','Source & method','データソースと計算方法')}</summary>{!recovery&&source&&<p>{source}</p>}{recovery&&!samsungEnergy&&<dl className="daily-detail-sources">{view.hrvReading.value!=null&&view.hrvReading.source&&<><dt>HRV</dt><dd>{view.hrvReading.source}</dd></>}{view.night?.rhr!=null&&view.night.rhrSource&&<><dt>{c('靜息心率','Resting heart rate','安静時心拍')}</dt><dd>{view.night.rhrSource}</dd></>}{view.sleep&&<><dt>{c('睡眠','Sleep','睡眠')}</dt><dd>{healthSourceLabel(view.sleep.data)}</dd></>}</dl>}<p>{samsungEnergy?c('採用 Samsung Health 當日活力分數。','Uses Samsung Health’s Energy Score for this date.','この日のSamsung Healthエナジースコアを使用します。'):recovery?c('HRV、靜息心率各以近 28 天同來源資料建立基準，夜間與晨間 HRV 分開計算。兩項生理指標各有 7 天基準，且當日 HRV、靜息心率與睡眠齊全時顯示分數。','HRV and resting heart rate each use 28 days from their own source to build a baseline; night and morning HRV are separate. Scores require seven baseline days for each physiology input and current HRV, resting heart rate and sleep.','HRVと安静時心拍は、それぞれ同じデータソースの過去28日間から基準を作成。夜間と朝のHRVは別々に計算します。両指標の基準が各7日あり、当日のHRV・安静時心拍・睡眠が揃うとスコアを表示します。'):morningDetail?c('採用當天最近一次完成的五分鐘坐姿 RMSSD。','Uses the latest completed five-minute seated RMSSD reading that day.','その日に完了した直近の5分間の座位RMSSDを使用します。'):metric==='hrv'?c('採用這晚睡眠對應的 RMSSD。','Uses the RMSSD associated with this night’s sleep.','この夜の睡眠に対応するRMSSDを使用します。'):c('採用與這晚睡眠對應的靜息心率。','Uses the resting heart rate associated with this night.','この夜の睡眠に対応する安静時心拍を使用します。')}</p><a href="#/settings/preferences">{c('資料來源設定','Source settings','データソースの設定')}</a></details>
+-        <details className="daily-detail-history"><summary>{c('歷史紀錄','History','履歴')}</summary><table><thead><tr><th>{c('日期','Date','日付')}</th><th>{label}</th></tr></thead><tbody>{points.slice().reverse().map(p=><tr key={p.date}><td><button onClick={()=>change(p.date,days,undefined,recovery?(samsungEnergy?'samsung':'atlas'):null)}>{p.date}</button></td><td>{p.value==null?recovery&&!samsungEnergy?historyModeLabel(p.date):'—':number(p.value,1)}{p.value!=null?unit:''}</td></tr>)}</tbody></table></details>
++        <details className="daily-detail-history"><summary>{c('歷史紀錄','History','履歴')}</summary><table><thead><tr><th>{c('日期','Date','日付')}</th><th>{label}</th></tr></thead><tbody>{points.slice().reverse().map(p=><tr key={p.date}><td><button onClick={()=>selectDate(p.date)} aria-pressed={readingDay===p.date}>{p.date}</button></td><td>{p.value==null?recovery&&!samsungEnergy?historyModeLabel(p.date):'—':number(p.value,1)}{p.value!=null?unit:''}</td></tr>)}</tbody></table></details>
+         </>}
+     </div>;
+ }
+diff --git a/tests/health-trend-selection.browser.py b/tests/health-trend-selection.browser.py
+new file mode 100644
+index 0000000..a397715
+--- /dev/null
++++ b/tests/health-trend-selection.browser.py
+@@ -0,0 +1,169 @@
++"""Trend selection must open the selected day's records and restore the original range.
++
++Run recovery-journey.browser-fixture.mts first against an isolated local server.
++"""
++import json
++import os
++import re
++from datetime import date, timedelta
++from pathlib import Path
++from urllib.parse import parse_qs, urlparse
++from playwright.sync_api import sync_playwright, expect
++
++BASE = os.environ['ATLAS_TEST_URL'].rstrip('/')
++assert re.fullmatch(r'http://(?:127\.0\.0\.1|localhost):\d+', BASE)
++OUT = Path(os.environ['ATLAS_TEST_OUTPUT'])
++FIX = json.loads((OUT / 'recovery-journey-fixtures.json').read_text())
++DAY = FIX['day']
++SELECTED = (date.fromisoformat(DAY) - timedelta(days=18)).isoformat()
++FIRST = (date.fromisoformat(DAY) - timedelta(days=27)).isoformat()
++MISSING = (date.fromisoformat(DAY) - timedelta(days=89)).isoformat()
++SECRET = os.environ['ATLAS_TEST_DEV_SECRET']
++results = []
++
++
++def verify_return(page, slider, selected, period, width, missing=False):
++    reading = page.locator('.daily-detail-reading strong')
++    if missing:
++        expect(reading).to_have_text('—')
++    else:
++        expect(reading).not_to_have_text('—')
++    value = reading.inner_text()
++    def restored():
++        expect(page.locator('.daily-detail-reading time')).to_have_attribute('datetime', selected)
++        expect(page.locator('.daily-detail-reading strong')).to_have_text(value)
++        expect(page.get_by_role('button', name='自訂' if period == 'custom' else period + ' 天', exact=True)).to_have_attribute('aria-pressed', 'true')
++        query = parse_qs(page.url.split('?', 1)[1])
++        assert query['selected'] == [selected] and query['days'] == [period], query
++    def sleep_opened():
++        expect(page.get_by_role('heading', name='睡眠', exact=True)).to_be_visible()
++        expect(page.locator('.sleep-history h3')).to_have_count(0 if missing else 1)
++        if not missing:
++            expect(page.locator('.sleep-history h3')).to_have_text(selected)
++    restored()
++    # Reload directly after a real chart interaction, before any returnTo link has been used.
++    page.reload()
++    restored()
++    page.get_by_role('link', name='查看這晚睡眠', exact=True).click()
++    sleep_opened()
++    page.go_back()
++    restored()
++    page.go_forward()
++    sleep_opened()
++    page.get_by_role('link', name='返回', exact=True).click()
++    restored()
++    if width < 800:
++        page.get_by_role('link', name='查看這晚睡眠', exact=True).click()
++        sleep_opened()
++        page.get_by_role('button', name='返回', exact=True).click()
++        restored()
++    page.reload()
++    restored()
++
++with sync_playwright() as pw:
++    browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_EXECUTABLE'))
++    for width, height in [(1440, 1000), (390, 844), (320, 568)]:
++        context = browser.new_context(viewport={'width': width, 'height': height}, locale='zh-TW',
++                                      timezone_id='UTC', service_workers='block', has_touch=width < 800)
++        page = context.new_page()
++        errors = []
++        page.on('pageerror', lambda error: errors.append(str(error)))
++        page.clock.set_fixed_time(FIX['at'])
++        page.goto(BASE)
++        page.get_by_label('帳號', exact=True).fill(FIX['quality']['name'])
++        page.get_by_label('密碼', exact=True).fill(SECRET)
++        page.get_by_role('button', name='登入', exact=True).click()
++        expect(page.get_by_role('heading', name='今日', exact=True)).to_be_visible()
++        expect(page.get_by_role('button', name='已同步', exact=True)).to_be_visible(timeout=60000)
++
++        for metric, label, route in [
++            ('hrv', '夜間 HRV', '/body/night?metric=hrv'),
++            ('rhr', '夜間靜息心率', '/body/night?metric=rhr'),
++            ('recovery', 'Atlas 恢復', '/body/recovery?score=atlas'),
++        ]:
++            page.goto(BASE + '/#' + route + '&days=28&date=' + DAY)
++            slider = page.get_by_role('slider', name=label, exact=True)
++            expect(slider).to_be_visible()
++            history_length = page.evaluate('history.length')
++            box = slider.bounding_box()
++            position = {'x': 44 + (box['width'] - 52) * 9 / 27, 'y': 40}
++            if width < 800:
++                slider.tap(position=position)
++            else:
++                slider.click(position=position)
++            assert page.evaluate('history.length') == history_length
++            expect(page.locator('.daily-detail-reading time')).to_have_attribute('datetime', SELECTED)
++            expect(slider).to_have_attribute('aria-valuetext', re.compile(SELECTED))
++            assert page.locator('.daily-detail-reading strong').inner_text().strip() != '—'
++            assert page.locator('.trend-cursor').count() == 1
++            if metric == 'hrv':
++                expect(page.locator('.daily-detail-chart .trend-baseline')).to_contain_text('基準')
++
++            sleep = page.get_by_role('link', name='查看這晚睡眠', exact=True)
++            query = parse_qs(urlparse(sleep.get_attribute('href').lstrip('#')).query)
++            assert query['from'] == query['to'] == [SELECTED], query
++            assert query['days'] == ['custom'], query
++            if metric != 'recovery':
++                query = parse_qs(urlparse(page.get_by_role('link', name='量測明細', exact=True).get_attribute('href').lstrip('#')).query)
++                assert query['from'] == query['to'] == [SELECTED], query
++
++            verify_return(page, slider, SELECTED, '28', width)
++
++            if width == 1440 and metric == 'hrv':
++                box = slider.bounding_box()
++                history_length = page.evaluate('history.length')
++                page.mouse.move(box['x'] + 44 + (box['width'] - 52) * 4 / 27, box['y'] + 40)
++                page.mouse.down()
++                page.mouse.move(box['x'] + 44 + (box['width'] - 52) * 9 / 27, box['y'] + 40, steps=12)
++                page.mouse.up()
++                expect(page.locator('.daily-detail-reading time')).to_have_attribute('datetime', SELECTED)
++                assert page.evaluate('history.length') == history_length
++
++            history_length = page.evaluate('history.length')
++            slider.press('End')
++            expect(page.locator('.daily-detail-reading time')).to_have_attribute('datetime', DAY)
++            slider.press('Home')
++            expect(page.locator('.daily-detail-reading time')).to_have_attribute('datetime', FIRST)
++            slider.press('Escape')
++            expect(page.locator('.daily-detail-reading time')).to_have_attribute('datetime', DAY)
++            assert 'selected=' not in page.url
++            assert page.evaluate('history.length') == history_length
++
++            page.get_by_role('button', name='7 天', exact=True).click()
++            expect(slider).to_have_attribute('aria-valuemax', '6')
++            page.get_by_role('button', name='90 天', exact=True).click()
++            expect(slider).to_have_attribute('aria-valuemax', '89')
++            slider.press('Home')
++            expect(page.locator('.daily-detail-reading time')).to_have_attribute('datetime', MISSING)
++            expect(page.locator('.daily-detail-reading strong')).to_have_text('—')
++            expect(slider).to_have_attribute('aria-valuetext', re.compile('缺測'))
++            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
++            if metric == 'hrv' and width == 390:
++                for period, selected, offset in [
++                    ('7', (date.fromisoformat(DAY) - timedelta(days=3)).isoformat(), 3),
++                    ('90', MISSING, 0),
++                    ('custom', SELECTED, 6),
++                ]:
++                    if period == 'custom':
++                        page.get_by_role('button', name='自訂', exact=True).click()
++                        page.get_by_label('開始', exact=True).fill((date.fromisoformat(DAY) - timedelta(days=24)).isoformat())
++                        page.get_by_label('結束', exact=True).fill((date.fromisoformat(DAY) - timedelta(days=9)).isoformat())
++                        page.get_by_role('button', name='套用', exact=True).click()
++                    else:
++                        page.get_by_role('button', name=period + ' 天', exact=True).click()
++                    expect(slider).to_have_attribute('aria-valuemax', {'7': '6', '90': '89', 'custom': '15'}[period])
++                    history_length = page.evaluate('history.length')
++                    slider.press('Home')
++                    for _ in range(offset):
++                        slider.press('ArrowRight')
++                    expect(page.locator('.daily-detail-reading time')).to_have_attribute('datetime', selected)
++                    assert page.evaluate('history.length') == history_length
++                    verify_return(page, slider, selected, period, width, missing=period == '90')
++                    results.append({'metric': metric, 'width': width, 'period': period, 'selected': selected, 'browserBackForward': True, 'reload': True, 'appBack': True})
++            results.append({'metric': metric, 'width': width, 'period': '28', 'selected': SELECTED, 'missing': MISSING, 'browserBackForward': True, 'reload': True, 'appBack': True})
++        assert not errors, errors
++        context.close()
++    browser.close()
++
++(OUT / 'health-trend-selection-results.json').write_text(json.dumps(results, ensure_ascii=False, indent=2))
++print('PASS: 9 metric/viewport and 3 range cases, direct reload, browser Back/Forward, both app Back controls, no added point-selection history')

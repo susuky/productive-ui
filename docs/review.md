@@ -52,6 +52,6 @@ Use `BROWSER_CHANNEL=chromium` after installing Playwright Chromium, or use inst
 
 ## Other evidence
 
-The existing three comparison demos are designed examples. This case uses two actual published-product versions. The [Codex Fleet case](cases/codex-fleet.md) adds an existing-product improvement, and [Arena](arena.md) records independent candidate generation. For contributed cases, use real tasks and a shareable fixture; publish the before state, prompt, code change, test, and outcome.
+The existing three comparison demos are designed examples. This case uses two actual published-product versions. The [product studies](cases/index.html) add existing-product improvements with recorded visual reviews, and [Arena](arena.md) records independent candidate generation. For contributed cases, use real tasks and a shareable fixture; publish the before state, prompt, code change, test, and outcome.
 
 [Contribute a case](https://github.com/susuky/productive-ui/issues/new?template=showcase.yml) · [Demo results](results.md)

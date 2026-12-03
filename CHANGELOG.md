@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.4.0
+
+- Publish six real product studies: Training Atlas, Kanso, Markword, Course Hub, System Design, and DSA, with a responsive before/after viewer, matched screenshots, revisions, source changes, and browser observations.
+- Refine mature visual systems through actual use: selected-day destinations and return state, mobile record editing, document discovery, working course host routes, and readable lesson controls.
+- Add explicit guidance for preserving successful composition, tracing selection through its destination, retaining position after editing, and capturing stable application states.
+- Correct the browser audit and workspace meter to exclude hidden contents of closed native disclosures while keeping their visible summaries. Add a real-browser regression covering nested disclosures and reopening.
+- Require a recorded visual acceptance decision alongside task checks and rendered measurements. Retain the owner’s rejected visual verdict on the older Codex Fleet study and replace its flagship placement.
+- Add browser coverage for the product comparison controls, linked evidence, deep links, image dimensions, keyboard operation, and responsive layouts.
+- Keep the original Arena runs and their reported failures unchanged.
+
 ## v0.3.0
 
 - Expand the core into task-led product design with 13 references covering typography, color, layout, interaction, motion, design systems, platforms, charts, diagrams, accessibility, review, measurement, and evaluation.

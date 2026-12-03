@@ -2,7 +2,7 @@
 
 **19 workflow, 4 quality, and 4 Arena/case report checks passed (27 total).** The workflow run recorded 0 application console or uncaught page errors.
 
-The three designed examples use the same app, original sample data, available features, selected item, initial scroll, and viewport within each before/after pair. The [Codex Fleet case](cases/codex-fleet.html) follows a change to an existing product; [Arena](arena/index.html) records independent agent generations. See the [evaluation standard](evaluation-standard.md) for their methods and acceptance gates.
+The three designed examples use the same app, original sample data, available features, selected item, initial scroll, and viewport within each before/after pair. The [real product studies](cases/index.html) follow changes to existing apps; [Arena](arena/index.html) records independent agent generations. See the [evaluation standard](evaluation-standard.md) for their methods and acceptance gates.
 
 [Interactive demo](https://susuky.github.io/productive-ui/) · [Raw measurements](measurements.json) · [Raw quality checks](quality-checks.json) · [Workflow script](../scripts/verify-demo.mjs) · [Quality script](../scripts/verify-quality.mjs)
 

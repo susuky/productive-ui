@@ -25,6 +25,12 @@ export function auditInterface({root = 'body', minTextPx = 12, targetPx = 24} = 
     return (parent && parent !== host ? selector(parent) + ' > ' : '') + el.tagName.toLowerCase() + ':nth-of-type(' + n + ')';
   }
   function visible(el) {
+    for (let p = el.parentElement; p; p = p.parentElement) {
+      if (p.tagName === 'DETAILS' && !p.open) {
+        const summary = [...p.children].find(child => child.tagName === 'SUMMARY');
+        if (!summary?.contains(el)) return false;
+      }
+    }
     if (!el.getClientRects().length) return false;
     const r = el.getBoundingClientRect(), s = getComputedStyle(el);
     return r.width > 0 && r.height > 0 && s.visibility === 'visible' && Number(s.opacity) > 0;
@@ -46,7 +52,7 @@ export function auditInterface({root = 'body', minTextPx = 12, targetPx = 24} = 
   for (const el of [host, ...host.querySelectorAll('*')]) {
     if (!visible(el) || /^(SCRIPT|STYLE|NOSCRIPT|SVG|PATH)$/.test(el.tagName) || el.closest('.visually-hidden,.sr-only,[aria-hidden="true"]')) continue;
     const s = getComputedStyle(el), loc = selector(el);
-    const direct = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim();
+    const direct = el.matches('details:not([open])') ? '' : [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim();
     const samples = [];
     const svgText = el.matches('svg text,svg tspan');
     const formText = el.matches('textarea,select,input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"])');

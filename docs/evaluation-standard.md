@@ -62,6 +62,8 @@ Run **at least three independent repetitions per arm** before comparing distribu
 
 Pair comparable candidates that pass the task gates. Randomize neutral A/B order; match data, selection, viewport, zoom, and starting scroll. Review desktop and mobile states. Give reviewers the task, then collect separate choices for task clarity and visual craft, with ties and short reasons.
 
+Record a visual acceptance decision for each product case: accepted or needs revision, the actual reviewer, and the visible reason. Require a coherent composition, readable hierarchy, recognizable controls, and finished active states. Keep the verdict beside the task results.
+
 Record pair IDs, viewport, reviewer provenance, voter count, and the choices before revealing identities. Browser-local votes can be exported from Arena. Publish the actual collected votes with any preference claim.
 
 ## First exploratory queue runs
@@ -87,7 +89,7 @@ A fresh builder used the revised skill and original task. A connector interrupti
 ## Publish the appropriate kind of evidence
 
 - **Designed example:** a fixed-content demonstration of a design or interaction decision, such as the [three demos](results.md).
-- **Product case:** a change to an existing application, with original source, a reproducible fixture, matched observations, and the resulting patch. The [Codex Fleet case](cases/codex-fleet.md) includes all four.
+- **Product case:** a change to an existing application, with original source, a reproducible fixture, matched observations, and the resulting patch. The [product iteration collection](cases/) shows changes across existing applications. The [Codex Fleet experiment](cases/codex-fleet.md) retains its source and measurements; its visual result was rejected during product review and is no longer the flagship case.
 - **Skill evaluation:** independent generations under declared conditions, with every attempt and the same acceptance gates.
 
 Link the working result, exact source, raw observations, screenshots, and reproduction command. Keep numerical claims synchronized with the current published artifacts.

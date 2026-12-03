@@ -10,6 +10,10 @@ export function measureWorkspace({workspace, records, text}) {
     if (!r.width || !r.height || s.visibility !== 'visible') return null;
     let l = 0, t = 0, right = innerWidth, bottom = innerHeight;
     for (let p = el.parentElement; p; p = p.parentElement) {
+      if (p.tagName === 'DETAILS' && !p.open) {
+        const summary = [...p.children].find(child => child.tagName === 'SUMMARY');
+        if (!summary?.contains(el)) return null;
+      }
       const c = getComputedStyle(p);
       if (c.visibility !== 'visible' || c.display === 'none') return null;
       const b = p.getBoundingClientRect();
