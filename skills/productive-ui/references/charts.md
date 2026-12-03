@@ -12,6 +12,8 @@ Choose the chart and controls from that question.
 | How does a value compare with a target? | Value plus explicit target and gap |
 | Where are events clustered? | Timeline, heatmap, or spatial view matching the data |
 | How uncertain is the estimate? | Interval, distribution, or clearly explained range |
+| How are observations distributed? | Histogram with explicit bins or a compact distribution plot |
+| How do two measurements relate? | Scatter plot with units and identified observations |
 
 Keep decoration subordinate to comparison.
 Use the simplest chart that preserves the relevant relationships.
@@ -58,7 +60,9 @@ For zoom and pan, provide a clear reset route.
 Check a known record against the plotted value.
 Try the smallest supported data set, a missing interval, a zero, and a large value.
 Check time-zone boundaries when the data uses dates.
-Verify filters change both the graph and the related totals.
+Verify filters change the graph, related totals, accessible table, and export from the same selected data.
+Check the denominator of percentages and averages. An average of daily averages requires a deliberate weighting choice; show the aggregation that matches the question.
+Keep event time and display time zone explicit at date boundaries. Test the first and last included record.
 
 Compare each chart with the question it serves.
 Remove charts that repeat a number without adding comparison, distribution, or trend.

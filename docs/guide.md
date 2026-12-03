@@ -51,9 +51,25 @@ Copy-Item ../productive-ui-skill/skills/productive-ui/* .agents/skills/productiv
 
 For Claude Code, replace `.agents` with `.claude` in the copy commands. Keep `SKILL.md`, `references/`, `scripts/`, and `agents/` together. The repository's showcase and documentation stay outside the installed skill.
 
-## Measure your first change
+## Measure and audit your first change
 
-Use the bundled [workspace meter](../skills/productive-ui/scripts/measure-workspace.mjs) in an existing browser evaluation or Playwright test. Start with the actual working region, capture the before and after in the same viewport, and replay the same task. See [measurement recipes](../skills/productive-ui/references/measure.md) and [the review of our own released app](review.md).
+Use the two dependency-free browser functions in an existing evaluation or Playwright test. Point them at the actual working region and replay the same task before and after.
+
+```js
+import { measureWorkspace } from './skills/productive-ui/scripts/measure-workspace.mjs';
+import { auditInterface } from './skills/productive-ui/scripts/audit-interface.mjs';
+
+const space = await page.evaluate(measureWorkspace, {
+  workspace: '#editor', records: '[data-note]', text: '.document-text'
+});
+const audit = await page.evaluate(auditInterface, {
+  root: '#app', minTextPx: 12, targetPx: 24
+});
+```
+
+The meter reports clipped workspace geometry and complete rows. The audit records text contrast and size, control names and targets, page overflow, and paint requiring visual review. It includes form values, placeholders, selected options, and SVG text. Keep the selectors, viewport, thresholds, and raw findings with the comparison.
+
+[Measurement recipes](../skills/productive-ui/references/measure.md) · [Audit recipe](../skills/productive-ui/references/accessibility.md#browser-audit-recipe) · [Demo results](results.md) · [Codex Fleet case](cases/codex-fleet.html) · [Arena](arena/index.html)
 
 ## Your first ten minutes
 
@@ -207,4 +223,24 @@ npx skills update productive-ui
 
 For a manual copy, update the cloned repository and copy its `skills/productive-ui/` contents into the same destination.
 
-Read the [core skill](../skills/productive-ui/SKILL.md) for the complete workflow and its four focused references.
+## Choose the relevant design references
+
+The [core skill](../skills/productive-ui/SKILL.md) routes each task to the references that change its design decisions. The installed directory includes all 13:
+
+| Decision | Reference |
+|---|---|
+| Reading hierarchy, CJK, numeric alignment | [Typography](../skills/productive-ui/references/typography.md) |
+| Semantic palette, states, dark mode | [Color](../skills/productive-ui/references/color.md) |
+| Composition, density, responsive panes | [Layout](../skills/productive-ui/references/layout.md) |
+| Selection, drafts, forms, recovery | [Interaction](../skills/productive-ui/references/interaction.md) |
+| Feedback and transitions | [Motion](../skills/productive-ui/references/motion.md) |
+| Tokens and consistent components | [Design systems](../skills/productive-ui/references/design-systems.md) |
+| Web, desktop, iOS, Android, Wear OS | [Platforms](../skills/productive-ui/references/platforms.md) |
+| Units, ranges, missing data, exports | [Charts](../skills/productive-ui/references/charts.md) |
+| Flow, hierarchy, graph relationships | [Diagrams](../skills/productive-ui/references/diagrams.md) |
+| Keyboard, names, contrast, enlargement | [Accessibility](../skills/productive-ui/references/accessibility.md) |
+| Workflow exploration and regressions | [Review](../skills/productive-ui/references/review.md) |
+| Workspace geometry and action counts | [Measurement](../skills/productive-ui/references/measure.md) |
+| Fair generations and blind judging | [Evaluation](../skills/productive-ui/references/evaluation.md) |
+
+For a skill comparison, use the [evaluation standard](evaluation-standard.md): declare the exact task and sources, retain every attempt, adjudicate evaluator failures, and compare at least three independent repetitions per arm. Publish feedback iterations under their actual conditions. Arena collects visual votes only for comparable candidates that pass task gates.

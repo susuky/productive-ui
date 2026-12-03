@@ -467,6 +467,9 @@ try {
       assert.notEqual(await frame.locator('#note-body').inputValue(),'Reset this test note.');
       await noOverflow(page);
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      await page.locator('[data-scene="inbox"]').click();
+      await page.locator('[data-copy="install-command"]').waitFor({state:'visible'});
+      await page.waitForFunction(()=>document.querySelector('[data-copy="install-command"]').textContent==='Copy');
       await page.screenshot({path:resolve(docs,'assets','site-mobile.png'),fullPage:false});
     }finally{await context.close();}
   });

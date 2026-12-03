@@ -18,7 +18,8 @@ else:
         errors.append("Missing skill description")
     if len(text.splitlines()) > 500:
         errors.append("Keep SKILL.md under 500 lines")
-    for name in ["layout", "interaction", "charts", "review", "measure"]:
+    for name in ["typography", "color", "layout", "interaction", "motion", "design-systems",
+                 "platforms", "charts", "diagrams", "accessibility", "review", "measure", "evaluation"]:
         if not (skill.parent / f"references/{name}.md").exists():
             errors.append(f"Missing reference: {name}")
     if "TODO" in text:
@@ -32,7 +33,7 @@ def check_link(source, target):
     if not path.exists():
         errors.append(f"{source.relative_to(ROOT)}: broken link {target}")
 
-for path in [*ROOT.glob("*.md"), *ROOT.glob("docs/*.md"), *ROOT.glob("skills/**/*.md")]:
+for path in [*ROOT.glob("*.md"), *ROOT.glob("docs/**/*.md"), *ROOT.glob("skills/**/*.md")]:
     for target in re.findall(r"!?\[[^\]]*\]\(([^\s)]+)(?:\s+[^)]*)?\)", path.read_text()):
         check_link(path, target)
 

@@ -1,0 +1,299 @@
+--- a/src/codex_fleet/static/index.html
++++ b/src/codex_fleet/static/index.html
+@@ -174,10 +174,10 @@
+ 
+     <section id="jobs" role="tabpanel" aria-labelledby="tab-jobs" hidden>
+       <div class="page-heading">
+-        <h1>任務監控</h1>
++        <h1>任務監控 <span id="jobs-count" class="badge mono" role="status" hidden></span><button id="toggle-job-metrics" type="button" class="button compact" aria-controls="job-metrics" aria-expanded="true">概況</button></h1>
+         <span class="sync"><span class="dot" id="sync-dot" aria-hidden="true"></span><span id="refresh-status">同步中…</span></span>
+       </div>
+-      <dl class="metrics">
++      <dl id="job-metrics" class="metrics">
+         <div><dt><span data-icon="layers"></span>本機總任務</dt><dd id="kpi-total">—</dd></div>
+         <div><dt><span data-icon="pulse"></span>本機執行中</dt><dd id="kpi-running">—</dd></div>
+         <div><dt><span data-icon="check"></span>已完成</dt><dd><span id="kpi-done">—</span><small class="metric-scope" hidden>近 50 筆</small></dd></div>
+@@ -190,13 +190,7 @@
+ 
+       <div id="jobs-workspace" class="jobs-workspace">
+         <section class="surface ledger" aria-labelledby="ledger-title">
+-          <div class="panel-head">
+-            <div class="heading-group">
+-              <h2 id="ledger-title">任務清單</h2>
+-              <span id="jobs-count" class="badge mono" hidden></span>
+-            </div>
+-            <button class="button primary" id="btn-spawn" type="button" aria-haspopup="dialog">+ 派發任務</button>
+-          </div>
++          <h2 id="ledger-title" class="sr-only">任務清單</h2>
+           <div class="table-tools">
+             <label class="search"><span data-icon="search"></span><span class="sr-only">搜尋 ID、任務、模型或路徑</span><input id="job-search" type="search" placeholder="搜尋任務" autocomplete="off"></label>
+             <div class="filters" role="group" aria-label="篩選任務狀態">
+@@ -206,6 +200,7 @@
+               <button type="button" data-filter="done" aria-pressed="false">已完成</button>
+               <button type="button" data-filter="failed_or_cancelled" aria-pressed="false">待處理・取消</button>
+             </div>
++            <button class="button primary" id="btn-spawn" type="button" aria-haspopup="dialog">+ 派發任務</button>
+           </div>
+           <div class="table-wrap">
+             <table class="jobs-table" aria-labelledby="ledger-title">
+@@ -225,20 +220,21 @@
+           <div id="empty-state" class="empty" hidden>
+             <span class="empty-mark" data-icon="layers"></span>
+             <p id="empty-message">尚無任務</p>
++            <button class="button compact" id="clear-job-filters" type="button" hidden>清除篩選</button>
+           </div>
+         </section>
+ 
+         <aside id="detail-panel" class="surface inspector" aria-labelledby="detail-title" hidden>
+           <div class="panel-head inspector-head">
+             <h2 id="detail-title" class="mono">任務詳情</h2>
+-            <button class="icon-button" id="btn-close-detail" type="button" aria-label="關閉任務詳情" title="關閉" data-icon="close"></button>
++            <button class="button compact" id="btn-close-detail" type="button" aria-label="回到任務清單" title="回到任務清單"><span data-icon="close"></span><span>返回清單</span></button>
+           </div>
+           <p id="detail-feedback" class="feedback inset" role="status" hidden></p>
+           <p id="detail-loading" class="muted inset" hidden>載入任務詳情中…</p>
+           <div id="detail-content" hidden>
+             <div class="inspector-section">
+               <div id="detail-status" class="detail-status"></div>
+-              <dl id="detail-meta" class="detail-meta"></dl>
++              <details class="detail-meta-disclosure"><summary>執行資訊</summary><dl id="detail-meta" class="detail-meta"></dl></details>
+               <p id="detail-cache" class="detail-cache" hidden></p>
+               <div id="detail-actions" class="actions"></div>
+             </div>
+--- a/src/codex_fleet/static/app.js
++++ b/src/codex_fleet/static/app.js
+@@ -275,6 +275,18 @@
+   const tbody = $('jobs-tbody');
+   const search = $('job-search');
+   const take = 50;
++  const compactMonitor = matchMedia('(max-width: 47rem) and (max-height: 650px)');
++  function syncMetricDisclosure() {
++    $('job-metrics').hidden = compactMonitor.matches;
++    $('toggle-job-metrics').setAttribute('aria-expanded', String(!compactMonitor.matches));
++  }
++  syncMetricDisclosure();
++  compactMonitor.addEventListener('change', syncMetricDisclosure);
++  $('toggle-job-metrics').addEventListener('click', () => {
++    const metrics = $('job-metrics');
++    metrics.hidden = !metrics.hidden;
++    $('toggle-job-metrics').setAttribute('aria-expanded', String(!metrics.hidden));
++  });
+ 
+   let info;
+   let profiles = {};
+@@ -285,7 +297,19 @@
+   let settingsDirty = false;
+   let currentProfile;
+   let isCreatingProfile = false;
+-  let currentFilter = 'all';
++  const monitorParams = new URL(location.href).searchParams;
++  let currentFilter = filters.some((control) => control.dataset.filter === monitorParams.get('filter')) ? monitorParams.get('filter') : 'all';
++  search.value = monitorParams.get('q') || '';
++  for (const control of filters) control.setAttribute('aria-pressed', String(control.dataset.filter === currentFilter));
++
++  function saveMonitorLocation() {
++    const url = new URL(location.href);
++    if (currentFilter === 'all') url.searchParams.delete('filter');
++    else url.searchParams.set('filter', currentFilter);
++    if (search.value.trim()) url.searchParams.set('q', search.value.trim());
++    else url.searchParams.delete('q');
++    history.replaceState(null, '', url);
++  }
+   let recentJobs = [];
+   let filteredJobs = null;
+   let refreshTimer;
+@@ -377,7 +401,10 @@
+   function jobRow(job) {
+     const row = makeEl('tr');
+     row.setAttribute('data-job-id', job.job_id);
+-    const link = makeEl('button', 'row-link row-title mono', job.job_id);
++    const titleText = job.summary_preview || job.prompt_preview || job.job_id;
++    const link = makeEl('button', 'row-link row-title', titleText);
++    link.title = titleText;
++    link.setAttribute('aria-label', titleText + '，' + (statuses[displayJobStatus(job)] || job.status) + '，查看詳情');
+     link.type = 'button';
+     link.setAttribute('aria-controls', 'detail-panel');
+     row.addEventListener('click', () => openDetail(job.job_id));
+@@ -393,7 +420,7 @@
+     if (job.last_activity) activity.setAttribute('title', job.last_activity);
+     const timestamp = job.finished_at || job.started_at || job.created_at;
+     const timeLabel = job.finished_at ? '結束' : job.started_at ? '開始' : '建立';
+-    const title = withSecondary(makeEl('td'), link, job.summary_preview || job.prompt_preview);
++    const title = withSecondary(makeEl('td'), link, job.job_id);
+     title.append(jobBadges(job, 'narrow-badges'));
+     const role = withSecondary(makeEl('td', 'wide-column'), makeEl('span', 'row-title', job.role + ' / ' + job.profile), branch);
+     role.append(jobBadges(job));
+@@ -434,6 +461,7 @@
+     if (focusedJob) (jobButton(focusedJob) || search).focus({ preventScroll: true });
+     $('jobs-loading').hidden = true;
+     $('empty-state').hidden = visible.length > 0;
++    $('clear-job-filters').hidden = visible.length > 0 || (!query && currentFilter === 'all');
+     put($('empty-message'), query || currentFilter !== 'all' ? '找不到符合條件的任務' : '尚無任務');
+     const count = $('jobs-count');
+     count.hidden = false;
+@@ -447,12 +475,22 @@
+   }
+ 
+   search.addEventListener('input', () => {
++    saveMonitorLocation();
+     if (info) renderJobs();
++  });
++  $('clear-job-filters').addEventListener('click', () => {
++    search.value = '';
++    setFilter('all');
++    saveMonitorLocation();
++    if (info) renderJobs();
++    search.focus();
++    void refreshAll();
+   });
+   for (const control of filters) {
+     control.addEventListener('click', () => {
+       if (control.dataset.filter === currentFilter) return;
+       setFilter(control.dataset.filter);
++      saveMonitorLocation();
+       if (info) renderJobs();
+       void refreshAll();
+     });
+@@ -532,18 +570,22 @@
+   let detailRevision = 0;
+   let detailBusy = false;
+   let detailActionsState;
++  let listScrollY = 0;
+ 
+   function openDetail(id) {
+     if (id === selectedJobId) {
+       closeDetailButton.focus();
+       return;
+     }
++    if (!selectedJobId) listScrollY = window.scrollY;
+     selectedJobId = id;
++    document.body.classList.add('job-detail-open');
+     resetConfirmation?.();
+     lastDetail = null;
+     detailActionsState = null;
+     feedback('detail-feedback', '');
+-    put($('detail-title'), id);
++    const listedJob = [...(filteredJobs || []), ...recentJobs].find((job) => job.job_id === id);
++    put($('detail-title'), listedJob?.summary_preview || listedJob?.prompt_preview || id);
+     $('detail-content').hidden = true;
+     $('detail-loading').hidden = false;
+     for (const field of ['detail-report', 'detail-diff-stat', 'detail-diff-body', 'detail-logs']) {
+@@ -555,20 +597,25 @@
+     detailPanel.hidden = false;
+     detailPanel.scrollTop = 0;
+     updateRowSelection();
+-    closeDetailButton.focus();
++    closeDetailButton.focus({ preventScroll: true });
++    if (matchMedia('(max-width: 63.99rem)').matches) window.scrollTo(0, 0);
+     void loadDetail(id);
+   }
+ 
+   function closeDetail() {
+     const previous = selectedJobId;
+     selectedJobId = null;
++    document.body.classList.remove('job-detail-open');
+     resetConfirmation?.();
+     lastDetail = null;
+     ++detailRevision;
+     detailPanel.hidden = true;
+     $('jobs-workspace').classList.remove('with-detail');
+     updateRowSelection();
+-    if (!$('jobs').hidden) (jobButton(previous) || search).focus();
++    if (!$('jobs').hidden) {
++      (jobButton(previous) || search).focus({ preventScroll: true });
++      window.scrollTo(0, listScrollY);
++    }
+   }
+ 
+   closeDetailButton.addEventListener('click', closeDetail);
+@@ -655,6 +702,7 @@
+       const model = [detail.model || '預設模型', detail.reasoning_effort].filter(Boolean).join(' / ');
+       $('detail-status').replaceChildren(statusLabel(displayJobStatus(detail)), nodeBadge(detail.node), makeEl('span', 'badge mono', model));
+       const metadata = [
++        ['任務 ID', detail.job_id],
+         ['角色 / 設定檔', detail.role + ' / ' + detail.profile],
+         ['工作目錄', detail.workdir],
+         ['分支', detail.branch],
+--- a/src/codex_fleet/static/style.css
++++ b/src/codex_fleet/static/style.css
+@@ -888,3 +888,80 @@
+   .task-card-body { max-block-size: min(32dvh, 16rem); padding: .75rem 1rem; }
+   .step-progress { inline-size: 3.25rem; }
+ }
++
++
++/* Keep monitoring focused on the task list and preserve its place on phones. */
++body:not(.workspace-active) .main { padding-block-start: 1rem; }
++#jobs .page-heading { margin-block-end: .75rem; }
++#jobs .page-heading h1 { font-size: 1.35rem; letter-spacing: -.025em; }
++#jobs .metrics { margin-block-end: .85rem; border-radius: .45rem; }
++#jobs .metrics > div { padding: .6rem .9rem; }
++#jobs .metrics dt { font-size: .8125rem; }
++#jobs .metrics dd { font-size: 1.4rem; margin-block-start: .2rem; letter-spacing: -.025em; }
++#jobs .metric-cache small { font-size: .75rem; }
++#jobs .table-tools { gap: .5rem; padding: .65rem .85rem; }
++#jobs .table-tools .search { max-inline-size: 21rem; }
++#jobs #btn-spawn { margin-inline-start: auto; white-space: nowrap; }
++#jobs .jobs-table .row-link { font-family: var(--sans); font-size: .875rem; color: var(--text); }
++#jobs .jobs-table .row-link:focus-visible { color: var(--accent); }
++#jobs .jobs-table th:nth-child(3) { inline-size: 15%; }
++#jobs .jobs-table th:nth-child(4) { inline-size: 12%; }
++#jobs .jobs-table th:nth-child(5) { inline-size: 7rem; }
++#jobs .jobs-table .duration-column { white-space: nowrap; }
++#jobs .jobs-table td { padding-block: .55rem; }
++#jobs .job-badges { display: inline-flex; margin-inline-start: .4rem; margin-block-start: .15rem; }
++#jobs .narrow-badges { display: none; }
++#jobs .wide-column .row-secondary { display: inline; }
++#detail-title { font: 650 1rem/1.4 var(--sans); }
++#btn-close-detail { flex: none; white-space: nowrap; }
++#clear-job-filters { margin-block-start: .75rem; }
++@media (min-width: 64rem) {
++  #jobs .inspector { inset-block-start: 7.75rem; max-block-size: calc(100dvh - 8.75rem); }
++}
++@media (max-width: 63.99rem) {
++  #jobs .jobs-table .narrow-badges { display: inline-flex; }
++  body.job-detail-open #jobs > .page-heading,
++  body.job-detail-open #jobs > .metrics,
++  body.job-detail-open #jobs-workspace > .ledger { display: none; }
++  body.job-detail-open #jobs-workspace { display: block; }
++  body.job-detail-open #detail-panel { min-block-size: calc(100dvh - 10rem); }
++  #jobs .inspector-head { position: sticky; inset-block-start: 0; }
++}
++@media (max-width: 47rem) {
++  #jobs .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  #jobs .metrics > div { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; padding: .4rem .7rem; }
++  #jobs .metrics dt { font-size: .8125rem; }
++  #jobs .metrics dt .icon { display: none; }
++  #jobs .metrics dd { font-size: 1.1rem; margin: 0; }
++  #jobs .metric-cache { grid-column: 1 / -1; }
++  #jobs .metric-cache dd { align-items: baseline; }
++  #jobs .table-tools .search { flex: 1 1 100%; max-inline-size: none; }
++  #jobs .filters { display: flex; flex-wrap: nowrap; overflow-x: auto; max-inline-size: 100%; padding-block: .15rem; }
++  #jobs .filters button { min-block-size: 2.75rem; }
++  #jobs .jobs-table th:nth-child(2) { inline-size: 4.8rem; }
++  #jobs .jobs-table th:nth-child(6) { inline-size: 24%; }
++  #jobs .jobs-table th:last-child { inline-size: 2.75rem; }
++  #jobs .jobs-table .row-link { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
++  #jobs .jobs-table td { padding-block: .65rem; }
++  #jobs .inspector-head { align-items: start; }
++}
++
++#jobs .page-heading h1 { display: flex; align-items: center; gap: .65rem; }
++#jobs .page-heading h1 .badge { font-size: .75rem; font-weight: 400; letter-spacing: normal; }
++#jobs .detail-meta-disclosure { margin-block: .55rem; }
++@media (max-width: 47rem) {
++  #jobs .table-tools .search { flex: 1 1 8rem; }
++  #jobs .table-tools #btn-spawn { order: 1; margin-inline-start: 0; }
++  #jobs .table-tools .filters { order: 2; flex-basis: 100%; }
++}
++
++#toggle-job-metrics { display: none; }
++@media (max-width: 47rem) and (max-height: 650px) {
++  #toggle-job-metrics { display: inline-flex; }
++  #jobs .page-heading h1 { font-size: 1.1rem; gap: .4rem; }
++}
++
++@media (max-width: 47rem) and (max-height: 650px) {
++  body:not(.workspace-active) .main { padding-block-start: .5rem; }
++  #jobs .page-heading { margin-block-end: .4rem; }
++}

@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.3.0
+
+- Expand the core into task-led product design with 13 references covering typography, color, layout, interaction, motion, design systems, platforms, charts, diagrams, accessibility, review, measurement, and evaluation.
+- Add a portable interface audit for text, form values, placeholders, SVG labels, contrast, control names, targets, and overflow.
+- Improve the existing Codex Fleet frontend: readable task titles, retained filters/search, phone list/detail navigation, restored focus/scroll, and accessible short-screen summaries. Publish source snapshots, the applied UI patch, and a six-viewport runner.
+- Add Arena with original task data, candidate files, raw assertions, screenshots, provenance, and blind comparison. Publish the first no-skill, Productive UI, and Impeccable exploratory runs and retain their failures.
+- Correct evaluator assumptions about owner labels, CSV scope, and keyboard selection; rerun the original candidates without changing their files. Label feedback iterations separately.
+- Raise analytics data text to 13 px on desktop and phone. Preserve 44 px mobile editor targets and keep Reset beside the layout controls.
+- Refresh the demo evidence: inbox 4 → 8 complete conversations, editor 471.61 → 662.81 px text area, analytics 0 → 5 complete desktop rows.
+- Add four quality checks alongside the 19 workflow checks, an evaluation standard, and updated bilingual usage and contribution guides.
+
 ## v0.2.0
 
 - Add an installable, selector-driven workspace meter and measurement recipes.

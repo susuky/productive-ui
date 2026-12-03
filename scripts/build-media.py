@@ -65,3 +65,13 @@ draw.text((855, 590), "susuky / productive-ui", fill=GREEN, font=font(17, True))
 social.save(ASSETS / "social.png", optimize=True)
 for name in ["comparison.png", "demo.gif", "social.png"]:
     print(name, (ASSETS / name).stat().st_size, "bytes")
+
+# Publish the same observed values used by the README and site.
+editor = D["editor"]
+gain = 100 * (editor["after"]["editorTextHeightPx"] / editor["before"]["editorTextHeightPx"] - 1)
+proof = {
+    "inbox": {"value": f"{N_BEFORE} → {N_AFTER}", "label": "complete conversations visible"},
+    "editor": {"value": f"+{gain:.1f}%", "label": "document text area"},
+    "analytics": {"value": f'{D["analytics"]["before"]["fullyVisibleRecordRows"]} → {D["analytics"]["after"]["fullyVisibleRecordRows"]}', "label": "complete daily result rows visible"},
+}
+(ROOT / "docs/evidence.js").write_text("window.productiveEvidence = " + json.dumps(proof, ensure_ascii=False, indent=2) + ";\n")
