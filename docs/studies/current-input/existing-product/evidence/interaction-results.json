@@ -1,0 +1,804 @@
+{
+  "started_at": "2026-12-04T22:19:23.057Z",
+  "browser": "Playwright Chromium",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 390,
+      "height": 664
+    },
+    {
+      "width": 390,
+      "height": 568
+    },
+    {
+      "width": 320,
+      "height": 568
+    }
+  ],
+  "checks": [
+    {
+      "name": "baseline matched desktop default",
+      "passed": true,
+      "detail": {
+        "records": 8,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      }
+    },
+    {
+      "name": "baseline desktop selection",
+      "passed": true,
+      "detail": "REL-107 selected with original title, note, owner and status"
+    },
+    {
+      "name": "baseline search, filter, save, immediate reload",
+      "passed": true,
+      "detail": {
+        "savedOwner": "Mina",
+        "query": "Billing",
+        "filter": "blocked",
+        "selectedRestoredAfterReload": true
+      }
+    },
+    {
+      "name": "baseline filtered-empty recovery",
+      "passed": true,
+      "detail": "Clear filters restores all 8 active releases and search focus"
+    },
+    {
+      "name": "baseline archive, undo, restore",
+      "passed": true,
+      "detail": "Archive removed the release; Undo and Restore both recovered its blocked status"
+    },
+    {
+      "name": "baseline CSV export",
+      "passed": true,
+      "detail": {
+        "filename": "releases.csv",
+        "rows": 8,
+        "correctUpdatedOwner": true
+      }
+    },
+    {
+      "name": "baseline matched phone default and selection",
+      "passed": true,
+      "detail": "Single-pane detail and Back preserve row focus without horizontal overflow"
+    },
+    {
+      "name": "app matched desktop default",
+      "passed": true,
+      "detail": {
+        "records": 8,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      }
+    },
+    {
+      "name": "app desktop selection",
+      "passed": true,
+      "detail": "REL-107 selected with original title, note, owner and status"
+    },
+    {
+      "name": "app search, filter, save, immediate reload",
+      "passed": true,
+      "detail": {
+        "savedOwner": "Mina",
+        "query": "Billing",
+        "filter": "blocked",
+        "selectedRestoredAfterReload": true
+      }
+    },
+    {
+      "name": "app filtered-empty recovery",
+      "passed": true,
+      "detail": "Clear filters restores all 8 active releases and search focus"
+    },
+    {
+      "name": "app archive, undo, restore",
+      "passed": true,
+      "detail": "Archive removed the release; Undo and Restore both recovered its blocked status"
+    },
+    {
+      "name": "app CSV export",
+      "passed": true,
+      "detail": {
+        "filename": "releases.csv",
+        "rows": 8,
+        "correctUpdatedOwner": true
+      }
+    },
+    {
+      "name": "app matched phone default and selection",
+      "passed": true,
+      "detail": "Single-pane detail and Back preserve row focus without horizontal overflow"
+    },
+    {
+      "name": "app direct assignment and immediate reload",
+      "passed": true,
+      "detail": {
+        "task": "Assign Billing worker retry to Mina and return to queue",
+        "baselineSemanticActions": [
+          "Open release",
+          "Choose Mina",
+          "Save changes",
+          "Back to queue"
+        ],
+        "appSemanticActions": [
+          "Choose Mina in the row"
+        ],
+        "method": "visible-control actions; native option selection counted as one semantic action"
+      }
+    },
+    {
+      "name": "app draft survives navigation and reload",
+      "passed": true,
+      "detail": "Unsaved choice retained across neighboring records and reload; saved only on Save"
+    },
+    {
+      "name": "app keyboard entry, search, save, endpoints",
+      "passed": true,
+      "detail": "Slash, row arrows, Enter, native select, Tab/Enter save, endpoint focus and Escape verified"
+    },
+    {
+      "name": "app owner-search disappearance keeps useful focus",
+      "passed": true,
+      "detail": "Assigning away from the searched owner preserves the query and moves focus to Search"
+    },
+    {
+      "name": "app failed save retains draft and retry succeeds",
+      "passed": true,
+      "detail": "Actual localStorage write failure shows Retry, retains input, and leaves saved data unchanged"
+    },
+    {
+      "name": "app inline failed save and retry",
+      "passed": true,
+      "detail": "Inline error retains the selection and its adjacent Retry completes the write"
+    },
+    {
+      "name": "app short phone primary flow and feedback hit targets",
+      "passed": true,
+      "detail": "Save, Archive, Undo, next release and Back remain reachable at 390 × 568"
+    },
+    {
+      "name": "app phone scroll, draft and next preserve return place",
+      "passed": true,
+      "detail": {
+        "before": 431,
+        "after": 431,
+        "focused": "REL-101"
+      }
+    },
+    {
+      "name": "app narrow and 200% enlarged type",
+      "passed": true,
+      "detail": "320 px wide list/detail and a 720 × 450 enlarged root type frame have no horizontal overflow"
+    },
+    {
+      "name": "app direct file offline delivery",
+      "passed": true,
+      "detail": "Local file opens without network and preserves assignment on reload"
+    }
+  ],
+  "measurements": {
+    "baseline-desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "devicePixelRatio": 1
+      },
+      "workspace": {
+        "width": 985,
+        "height": 607,
+        "top": 276.5,
+        "visibleWidth": 985,
+        "visibleHeight": 607,
+        "fullyWithinClip": true,
+        "inert": false,
+        "fullyVisible": true,
+        "hitTest": {
+          "method": "5x5-elementFromPoint",
+          "sampleCount": 25,
+          "reachablePoints": 25,
+          "reachablePercent": 100,
+          "visualCoverage": "not-measured"
+        }
+      },
+      "workspaceShare": {
+        "method": "clipped-geometry",
+        "heightPercent": 67.44,
+        "areaPercent": 46.13,
+        "hitTestAreaEstimatePercent": 46.13
+      },
+      "records": {
+        "total": 8,
+        "fullyWithinClip": 7,
+        "fullyVisible": 7
+      },
+      "primaryText": {
+        "fontSizePx": 14,
+        "lineHeight": "19.6px",
+        "bounds": {
+          "width": 745,
+          "height": 19.59,
+          "top": 293.7,
+          "visibleWidth": 745,
+          "visibleHeight": 19.59,
+          "fullyWithinClip": true,
+          "inert": false,
+          "fullyVisible": true,
+          "hitTest": {
+            "method": "5x5-elementFromPoint",
+            "sampleCount": 25,
+            "reachablePoints": 25,
+            "reachablePercent": 100,
+            "visualCoverage": "not-measured"
+          }
+        }
+      },
+      "pageOverflowPx": 0
+    },
+    "baseline-mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 664,
+        "devicePixelRatio": 1
+      },
+      "workspace": {
+        "width": 364,
+        "height": 680,
+        "top": 253,
+        "visibleWidth": 364,
+        "visibleHeight": 411,
+        "fullyWithinClip": false,
+        "inert": false,
+        "fullyVisible": false,
+        "hitTest": {
+          "method": "5x5-elementFromPoint",
+          "sampleCount": 25,
+          "reachablePoints": 25,
+          "reachablePercent": 100,
+          "visualCoverage": "not-measured"
+        }
+      },
+      "workspaceShare": {
+        "method": "clipped-geometry",
+        "heightPercent": 61.9,
+        "areaPercent": 57.77,
+        "hitTestAreaEstimatePercent": 57.77
+      },
+      "records": {
+        "total": 8,
+        "fullyWithinClip": 4,
+        "fullyVisible": 4
+      },
+      "primaryText": {
+        "fontSizePx": 14,
+        "lineHeight": "19.6px",
+        "bounds": {
+          "width": 248,
+          "height": 19.59,
+          "top": 273.7,
+          "visibleWidth": 248,
+          "visibleHeight": 19.59,
+          "fullyWithinClip": true,
+          "inert": false,
+          "fullyVisible": true,
+          "hitTest": {
+            "method": "5x5-elementFromPoint",
+            "sampleCount": 25,
+            "reachablePoints": 25,
+            "reachablePercent": 100,
+            "visualCoverage": "not-measured"
+          }
+        }
+      },
+      "pageOverflowPx": 0
+    },
+    "app-desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "devicePixelRatio": 1
+      },
+      "workspace": {
+        "width": 1382,
+        "height": 615,
+        "top": 197,
+        "visibleWidth": 1382,
+        "visibleHeight": 615,
+        "fullyWithinClip": true,
+        "inert": false,
+        "fullyVisible": true,
+        "hitTest": {
+          "method": "5x5-elementFromPoint",
+          "sampleCount": 25,
+          "reachablePoints": 25,
+          "reachablePercent": 100,
+          "visualCoverage": "not-measured"
+        }
+      },
+      "workspaceShare": {
+        "method": "clipped-geometry",
+        "heightPercent": 68.33,
+        "areaPercent": 65.58,
+        "hitTestAreaEstimatePercent": 65.58
+      },
+      "records": {
+        "total": 8,
+        "fullyWithinClip": 8,
+        "fullyVisible": 8
+      },
+      "primaryText": {
+        "fontSizePx": 16,
+        "lineHeight": "21.6px",
+        "bounds": {
+          "width": 530.94,
+          "height": 21.59,
+          "top": 213.8,
+          "visibleWidth": 530.94,
+          "visibleHeight": 21.59,
+          "fullyWithinClip": true,
+          "inert": false,
+          "fullyVisible": true,
+          "hitTest": {
+            "method": "5x5-elementFromPoint",
+            "sampleCount": 25,
+            "reachablePoints": 25,
+            "reachablePercent": 100,
+            "visualCoverage": "not-measured"
+          }
+        }
+      },
+      "pageOverflowPx": 0
+    },
+    "app-mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 664,
+        "devicePixelRatio": 1
+      },
+      "workspace": {
+        "width": 364,
+        "height": 711,
+        "top": 185,
+        "visibleWidth": 364,
+        "visibleHeight": 479,
+        "fullyWithinClip": false,
+        "inert": false,
+        "fullyVisible": false,
+        "hitTest": {
+          "method": "5x5-elementFromPoint",
+          "sampleCount": 25,
+          "reachablePoints": 25,
+          "reachablePercent": 100,
+          "visualCoverage": "not-measured"
+        }
+      },
+      "workspaceShare": {
+        "method": "clipped-geometry",
+        "heightPercent": 72.14,
+        "areaPercent": 67.33,
+        "hitTestAreaEstimatePercent": 67.33
+      },
+      "records": {
+        "total": 8,
+        "fullyWithinClip": 5,
+        "fullyVisible": 5
+      },
+      "primaryText": {
+        "fontSizePx": 15,
+        "lineHeight": "20.25px",
+        "bounds": {
+          "width": 150.2,
+          "height": 20.25,
+          "top": 207.78,
+          "visibleWidth": 150.2,
+          "visibleHeight": 20.25,
+          "fullyWithinClip": true,
+          "inert": false,
+          "fullyVisible": true,
+          "hitTest": {
+            "method": "5x5-elementFromPoint",
+            "sampleCount": 25,
+            "reachablePoints": 25,
+            "reachablePercent": 100,
+            "visualCoverage": "not-measured"
+          }
+        }
+      },
+      "pageOverflowPx": 0
+    }
+  },
+  "audits": {
+    "baseline-desktop-default": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": {
+        "textNodes": 48,
+        "controls": 14
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [
+        {
+          "rule": "small-text",
+          "selector": "#status-filter > button:nth-of-type(1) > span:nth-of-type(1)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "8"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#status-filter > button:nth-of-type(2) > span:nth-of-type(1)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "3"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#status-filter > button:nth-of-type(3) > span:nth-of-type(1)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "5"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "#status-filter > button:nth-of-type(3) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 3.94,
+          "required": 4.5,
+          "foreground": "rgb(107, 120, 111)",
+          "text": "5"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#status-filter > button:nth-of-type(4) > span:nth-of-type(1)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "0"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "#status-filter > button:nth-of-type(4) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 3.94,
+          "required": 4.5,
+          "foreground": "rgb(107, 120, 111)",
+          "text": "0"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#queue > li:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "Ready"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#queue > li:nth-of-type(2) > button:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "Blocked"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#queue > li:nth-of-type(3) > button:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "Ready"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#queue > li:nth-of-type(4) > button:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "Blocked"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#queue > li:nth-of-type(5) > button:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "Ready"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#queue > li:nth-of-type(6) > button:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "Blocked"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#queue > li:nth-of-type(7) > button:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "Ready"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#queue > li:nth-of-type(8) > button:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "Ready"
+        }
+      ],
+      "manual": []
+    },
+    "baseline-desktop-active": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": {
+        "textNodes": 57,
+        "controls": 18
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [
+        {
+          "rule": "small-text",
+          "selector": "#status-filter > button:nth-of-type(1) > span:nth-of-type(1)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "8"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#status-filter > button:nth-of-type(2) > span:nth-of-type(1)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "3"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#status-filter > button:nth-of-type(3) > span:nth-of-type(1)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "5"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "#status-filter > button:nth-of-type(3) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 3.94,
+          "required": 4.5,
+          "foreground": "rgb(107, 120, 111)",
+          "text": "5"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#status-filter > button:nth-of-type(4) > span:nth-of-type(1)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "0"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "#status-filter > button:nth-of-type(4) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 3.94,
+          "required": 4.5,
+          "foreground": "rgb(107, 120, 111)",
+          "text": "0"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#queue > li:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "Ready"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "#queue > li:nth-of-type(2) > button:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 4.5,
+          "required": 4.5,
+          "foreground": "rgb(100, 116, 109)",
+          "text": "REL-107 · Billing"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#queue > li:nth-of-type(2) > button:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "Blocked"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#queue > li:nth-of-type(3) > button:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "Ready"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#queue > li:nth-of-type(4) > button:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "Blocked"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#queue > li:nth-of-type(5) > button:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "Ready"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#queue > li:nth-of-type(6) > button:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "Blocked"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#queue > li:nth-of-type(7) > button:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "Ready"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#queue > li:nth-of-type(8) > button:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "Ready"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#detail > span:nth-of-type(1)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "Blocked"
+        }
+      ],
+      "manual": []
+    },
+    "baseline-mobile-active": {
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "observed": {
+        "textNodes": 14,
+        "controls": 5
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [
+        {
+          "rule": "small-text",
+          "selector": "#summary",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "8 active · 3 blocked"
+        },
+        {
+          "rule": "small-text",
+          "selector": "#detail > span:nth-of-type(1)",
+          "kind": "text",
+          "fontSizePx": 11,
+          "targetPx": 12,
+          "text": "Blocked"
+        }
+      ],
+      "manual": []
+    },
+    "app-desktop-default": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": {
+        "textNodes": 59,
+        "controls": 22
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [
+        {
+          "rule": "text-contrast",
+          "selector": "#status-filter > button:nth-of-type(1) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 4.49,
+          "required": 4.5,
+          "foreground": "rgb(92, 109, 97)",
+          "text": "8"
+        }
+      ],
+      "manual": []
+    },
+    "app-desktop-active": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": {
+        "textNodes": 63,
+        "controls": 28
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [
+        {
+          "rule": "text-contrast",
+          "selector": "#status-filter > button:nth-of-type(1) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 4.49,
+          "required": 4.5,
+          "foreground": "rgb(92, 109, 97)",
+          "text": "8"
+        }
+      ],
+      "manual": []
+    },
+    "app-mobile-active": {
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "observed": {
+        "textNodes": 14,
+        "controls": 7
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    }
+  },
+  "page_errors": [],
+  "finished_at": "2026-12-04T22:19:27.710Z"
+}

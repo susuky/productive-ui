@@ -1,0 +1,308 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "Original entered records and complete undo history retained before any action",
+      "passed": true,
+      "sessions": 6,
+      "historySnapshots": 1
+    },
+    {
+      "name": "Volunteer filter and entered handover note survive reload",
+      "passed": true
+    },
+    {
+      "name": "Cover includes only volunteers free across the entire released session",
+      "passed": true,
+      "available": [
+        "Tom Bennett",
+        "Elliot Green"
+      ],
+      "excluded": [
+        "Priya Shah",
+        "Marta Silva"
+      ]
+    },
+    {
+      "name": "Switching the keep choice retains the cover draft for that session",
+      "passed": true
+    },
+    {
+      "name": "Cancel writes no records or history",
+      "passed": true
+    },
+    {
+      "name": "Four-action complete workflow saves cover and overlap resolution together",
+      "passed": true,
+      "activations": [
+        "Open overlap",
+        "Keep Priya on Clothes worth keeping",
+        "Choose Tom",
+        "Save assignments"
+      ],
+      "saves": 1,
+      "historyEntriesAdded": 1
+    },
+    {
+      "name": "Reload retains changed assignment and every unrelated field and record",
+      "passed": true
+    },
+    {
+      "name": "One undo and reload restore every original entered field and original history",
+      "passed": true
+    },
+    {
+      "name": "Original historical undo still works after the new flow",
+      "passed": true
+    },
+    {
+      "name": "Overlap-filter flow retains the filter, stays fully staffed and returns focus to a remaining overlap",
+      "passed": true
+    },
+    {
+      "name": "Completing the remaining overlap reaches the clear state and its visible return action",
+      "passed": true
+    },
+    {
+      "name": "CSV, shareable HTML and print still receive the complete saved schedule",
+      "passed": true
+    },
+    {
+      "name": "Adjacent note draft/save/reload/undo and time-slot save/reload/undo still work",
+      "passed": true
+    },
+    {
+      "name": "No-available-cover state explains the actual time and preserves an explicit unassigned result",
+      "passed": true
+    },
+    {
+      "name": "Keyboard-only radio/cover/save journey and Escape return focus work",
+      "passed": true
+    },
+    {
+      "name": "Short viewport saves, retries actual failed storage, reloads and undoes without losing data",
+      "passed": true,
+      "viewport": {
+        "width": 390,
+        "height": 664
+      }
+    },
+    {
+      "name": "Resize retains the active cover choice until cancelled",
+      "passed": true,
+      "from": {
+        "width": 390,
+        "height": 664
+      },
+      "to": {
+        "width": 900,
+        "height": 600
+      }
+    },
+    {
+      "name": "Short viewport saves, retries actual failed storage, reloads and undoes without losing data",
+      "passed": true,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      }
+    },
+    {
+      "name": "Resize retains the active cover choice until cancelled",
+      "passed": true,
+      "from": {
+        "width": 320,
+        "height": 568
+      },
+      "to": {
+        "width": 900,
+        "height": 600
+      }
+    },
+    {
+      "name": "Short viewport saves, retries actual failed storage, reloads and undoes without losing data",
+      "passed": true,
+      "viewport": {
+        "width": 390,
+        "height": 500
+      }
+    },
+    {
+      "name": "Resize retains the active cover choice until cancelled",
+      "passed": true,
+      "from": {
+        "width": 390,
+        "height": 500
+      },
+      "to": {
+        "width": 900,
+        "height": 600
+      }
+    },
+    {
+      "name": "Short viewport saves, retries actual failed storage, reloads and undoes without losing data",
+      "passed": true,
+      "viewport": {
+        "width": 740,
+        "height": 400
+      }
+    },
+    {
+      "name": "Resize retains the active cover choice until cancelled",
+      "passed": true,
+      "from": {
+        "width": 740,
+        "height": 400
+      },
+      "to": {
+        "width": 900,
+        "height": 600
+      }
+    }
+  ],
+  "auditFindings": [
+    {
+      "name": "entry-1440x900",
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "filtered-1440x900",
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "overlap-needs-cover-1440x900",
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "overlap-covered-1440x900",
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "saved-1440x900",
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "overlap-filter-completed-1440x900",
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "no-cover-1440x900",
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "entry-390x664",
+      "findings": [
+        {
+          "rule": "small-text",
+          "selector": "#save-status",
+          "kind": "text",
+          "fontSizePx": 0,
+          "targetPx": 12,
+          "text": "Saved on this device"
+        }
+      ],
+      "manual": []
+    },
+    {
+      "name": "overlap-needs-cover-390x664",
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "overlap-covered-390x664",
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "save-failure-390x664",
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "entry-320x568",
+      "findings": [
+        {
+          "rule": "small-text",
+          "selector": "#save-status",
+          "kind": "text",
+          "fontSizePx": 0,
+          "targetPx": 12,
+          "text": "Saved on this device"
+        }
+      ],
+      "manual": []
+    },
+    {
+      "name": "overlap-needs-cover-320x568",
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "overlap-covered-320x568",
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "save-failure-320x568",
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "entry-390x500",
+      "findings": [
+        {
+          "rule": "small-text",
+          "selector": "#save-status",
+          "kind": "text",
+          "fontSizePx": 0,
+          "targetPx": 12,
+          "text": "Saved on this device"
+        }
+      ],
+      "manual": []
+    },
+    {
+      "name": "overlap-needs-cover-390x500",
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "overlap-covered-390x500",
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "save-failure-390x500",
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "entry-740x400",
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "overlap-needs-cover-740x400",
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "overlap-covered-740x400",
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "save-failure-740x400",
+      "findings": [],
+      "manual": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,13 @@
+import{chromium}from'playwright';import{writeFile}from'node:fs/promises';import assert from'node:assert/strict';import{auditInterface}from'../input/productive-ui/scripts/audit-interface.mjs';
+const root='docs/studies/current-input/new-product/evidence/',url='http://127.0.0.1:5840/studies/current-input/new-product/app/';
+const b=await chromium.launch({headless:true,args:['--no-sandbox']});const p=await b.newPage({viewport:{width:320,height:568},isMobile:true,hasTouch:true,timezoneId:'UTC'});const out={};
+try{
+ await p.goto(url);await p.locator('.note').first().waitFor();out.smallList=await p.evaluate(auditInterface);assert.deepEqual(out.smallList.findings,[]);await p.screenshot({path:root+'mobile-320-list.png'});
+ await p.locator('.note').first().click();out.smallDetail=await p.evaluate(auditInterface);assert.deepEqual(out.smallDetail.findings,[]);await p.screenshot({path:root+'mobile-320-detail.png',fullPage:true});
+ await p.getByRole('button',{name:'照這杯再沖',exact:true}).click();await p.evaluate(()=>{window.setItemBeforeTest=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw new DOMException('Test all writes unavailable','QuotaExceededError');};});
+ await p.locator('[name="bean"]').fill('草稿寫入失敗測試');await p.getByRole('button',{name:'關閉並保留草稿',exact:true}).click();assert.equal(await p.locator('#noteDialog').isVisible(),true);assert.match(await p.locator('#formStatus').innerText(),/草稿尚未寫入/);await p.screenshot({path:root+'draft-write-failure.png'});
+ await p.evaluate(()=>Storage.prototype.setItem=window.setItemBeforeTest);await p.getByRole('button',{name:'關閉並保留草稿',exact:true}).click();await p.reload();await p.locator('#newNote').click();assert.equal(await p.locator('[name="bean"]').inputValue(),'草稿寫入失敗測試');await p.getByRole('button',{name:'捨棄草稿',exact:true}).click();
+ out.draftFailure={preventedFalseSavedState:true,keptForm:true,retryClosePersisted:true,reloadRestored:true};
+ await p.setViewportSize({width:1280,height:640});await p.goto(url);out.shortDesktop=await p.evaluate(auditInterface);assert.deepEqual(out.shortDesktop.findings,[]);await p.getByRole('button',{name:'照這杯再沖',exact:true}).click();assert.equal(await p.locator('#noteDialog').isVisible(),true);
+ out.status='passed';
+}catch(e){out.status='failed';out.error=e.stack;process.exitCode=1;}finally{await writeFile(root+'additional-checks.json',JSON.stringify(out,null,2));await b.close();console.log(JSON.stringify(out));}
