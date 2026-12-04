@@ -13,7 +13,7 @@ function send(extra={}) {
 function updatePreview(transmit=true) {
   if(transmit)send();
   preview.title = 'Interactive ' + scene + ' in the ' + (mode === 'after' ? 'improved' : 'original') + ' layout';
-  document.querySelector('#open-demo').href = 'demo/?scene=' + scene + '&mode=' + mode;
+  document.querySelector('#open-demo').href = 'demo/?scene=' + scene + '&mode=' + mode + '&embed=1';
   document.querySelector('#scene-note').textContent = notes[scene];
   const proof = window.productiveEvidence?.[scene];
   if(proof){document.querySelector('#proof-value').textContent=proof.value;document.querySelector('#proof-label').textContent=proof.label;}

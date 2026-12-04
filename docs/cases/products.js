@@ -10,8 +10,9 @@ let state;
 function fromURL() {
   const params = new URLSearchParams(location.search);
   const product = cases.find((item) => item.id === params.get('case')) || cases[0];
-  const view = product.views.find((item) => item.id === params.get('view')) || product.views[0];
-  return { product, view, mode: modes.includes(params.get('mode')) ? params.get('mode') : 'compare' };
+  const preferred = matchMedia('(max-width:700px)').matches ? 'phone' : 'desktop';
+  const view = product.views.find((item) => item.id === params.get('view')) || product.views.find((item) => item.id === preferred) || product.views[0];
+  return { product, view, mode: modes.includes(params.get('mode')) ? params.get('mode') : 'after' };
 }
 
 function textList(id, values) {
@@ -35,14 +36,19 @@ function render({ updateURL = false, announce = false } = {}) {
   shots.dataset.mode = mode;
   shots.dataset.format = view.width < 600 ? 'phone' : 'desktop';
   for (const phase of ['before', 'after']) {
-    const url = 'products/' + product.id + '/' + phase + '-' + view.id + '.png';
+    const url = view[phase] || 'products/' + product.id + '/' + phase + '-' + view.id + '.png';
     const picture = byId(phase + '-image');
     picture.src = url;
     picture.width = view.width;
     picture.height = view.height;
     picture.alt = (phase === 'before' ? 'Before' : 'After') + ': ' + product.title + ' — ' + view.description;
     byId(phase + '-link').href = url;
+    byId(phase + '-link').tabIndex = mode==='compare' ? -1 : 0;
   }
+  byId('reveal-control').hidden=mode!=='compare';
+  byId('full-size-link').href=byId((mode==='before'?'before':'after')+'-link').href;
+  byId('reveal-position').value=50;
+  shots.style.setProperty('--reveal','50%');
   document.querySelectorAll('.shot-size').forEach((label) => { label.textContent = view.width + ' × ' + view.height; });
   byId('capture-note').textContent = view.note || product.capture;
   textList('changes', product.changes);
@@ -93,5 +99,10 @@ modeButtons.forEach((button) => button.addEventListener('click', () => {
   render({ updateURL: true, announce: true });
 }));
 addEventListener('popstate', () => { state = fromURL(); render({ announce: true }); });
+byId('reveal-position').addEventListener('input',event=>{
+  const position=Number(event.target.value);
+  byId('product-shots').style.setProperty('--reveal',position+'%');
+  event.target.setAttribute('aria-valuetext',position+' percent before, '+(100-position)+' percent after');
+});
 state = fromURL();
 render();

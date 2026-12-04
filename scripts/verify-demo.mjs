@@ -40,7 +40,7 @@ const measurements = {
     mobile:'390 × 844 CSS pixels, touch context, embed=1; first item opened in inbox and editor.',
     workspace:'Bounding box of [data-workspace], with visible height clipped to viewport and scrolling/hidden ancestors.',
     records:'Fully visible [data-record] rows only, clipped independently on each axis by viewport and scrolling/hidden ancestors. Initial scroll position.',
-    editor:'Rendered #note-body height; the initial editor content and font size are identical across layouts.',
+    editor:'Rendered #note-body height; the initial editor content is identical; the release records each rendered font size separately.',
     scope:'Rendered geometry and completed demo interactions.'
   },
   desktop:{},
@@ -297,6 +297,77 @@ try {
       await visible(page,'#toast');
     } finally { await context.close(); }
   });
+
+  await test('editor: preview, outline, edit and keyboard save preserve the document', async () => {
+    const {context,page}=await session();
+    try {
+      await open(page,demoURL('editor'));
+      const original=await page.locator('#note-body').inputValue();
+      await page.getByRole('button',{name:'Preview',exact:true}).click();
+      assert.equal(await page.locator('#document-preview h2').first().textContent(),'The goal');
+      assert.equal(await page.locator('#note-body').inputValue(),original);
+      await page.getByRole('button',{name:'Write',exact:true}).click();
+      const revised=original+'\n\n# A deliberate edit\n\nA **clear** preview keeps the source intact.';
+      await page.locator('#note-body').fill(revised);
+      await page.getByRole('button',{name:'Preview',exact:true}).click();
+      assert.equal(await page.locator('#document-preview strong').textContent(),'clear');
+      await page.locator('#outline-links').getByRole('button',{name:'A deliberate edit',exact:true}).click();
+      assert.equal(await page.evaluate(()=>document.activeElement.textContent),'A deliberate edit');
+      await page.locator('[data-mode="before"]').click();
+      assert.equal(await page.locator('#document-preview').isVisible(),true);
+      assert.equal(await page.locator('#note-body').inputValue(),revised);
+      await page.locator('[data-mode="after"]').click();
+      await page.keyboard.press('Control+s');
+      await textIncludes(page,'#save-state','Saved');
+      await page.reload();
+      assert.equal(await page.locator('#note-body').inputValue(),revised);
+      await noOverflow(page);
+    } finally {await context.close();}
+  });
+
+  await test('review regressions: narrow titles, reachable feedback and a visible mobile trend', async () => {
+    for (const embed of [false,true]) {
+      const {context,page}=await session({width:320,height:568},false,true);
+      try {
+        await open(page,demoURL('editor','after',embed));
+        await page.locator('[data-note="1"]').click();
+        const title='Research notes for the next product planning session';
+        await page.locator('#note-title').fill(title);
+        const box=await page.locator('#note-title').evaluate(e=>({height:e.clientHeight,scroll:e.scrollHeight}));
+        assert.ok(box.height>=60 && box.scroll<=box.height+1,'Long title wraps without clipped text');
+        const outline=await page.locator('.outline-menu summary').boundingBox();
+        assert.ok(outline.x>=0 && outline.x+outline.width<=320 && outline.width>=44);
+        await page.locator('#save-note').click();
+        await page.reload();
+        await page.locator('[data-note="1"]').click();
+        assert.equal(await page.locator('#note-title').inputValue(),title);
+        await page.setViewportSize({width:390,height:640});
+        await noOverflow(page);
+        await open(page,demoURL('analytics','after',embed));
+        await page.setViewportSize({width:320,height:568});
+        const plot=await page.locator('.chart-area').boundingBox();
+        assert.ok(plot.y+plot.height<=568,'Full trend is visible on the first short-phone frame: '+JSON.stringify(plot));
+        await noOverflow(page);
+      } finally { await context.close(); }
+    }
+    for(const scene of ['editor','inbox']){
+      const {context,page}=await session({width:320,height:568},true,true);
+      try {
+        await open(page,demoURL(scene));
+        await page.locator(scene==='editor'?'[data-note="1"]':'[data-ticket="1042"]').click();
+        await page.locator(scene==='editor'?'#note-body':'#reply-text').fill('Keep this draft after a failed write.');
+        const action=scene==='editor'?'#save-note':'#send-reply';
+        await page.locator(action).click();
+        await visible(page,'#toast');
+        const notice=await page.locator('#toast').boundingBox(),button=await page.locator(action).boundingBox();
+        assert.ok(notice.y+notice.height<=button.y || button.y+button.height<=notice.y,'Feedback leaves the primary action clear');
+        await page.locator(action).click();
+        if(scene==='editor')await page.getByRole('button',{name:'Preview',exact:true}).click();
+        else assert.equal(await page.locator('#reply-text').inputValue(),'Keep this draft after a failed write.');
+      } finally { await context.close(); }
+    }
+  });
+
   await test('analytics: 7/14/30 days, summary values, missing observation, CSV export', async () => {
     const {context,page} = await session();
     try {

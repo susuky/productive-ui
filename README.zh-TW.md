@@ -4,6 +4,8 @@
 
 [**互動展示**](https://susuky.github.io/productive-ui/) · [**實際產品前後比較**](https://susuky.github.io/productive-ui/cases/) · [**Arena 評測**](https://susuky.github.io/productive-ui/arena/) · [完整教學](docs/guide.zh-TW.md) · [English](README.md)
 
+[![Productive UI: distinctive products, complete workflows](docs/assets/showcase.jpg)](https://susuky.github.io/productive-ui/)
+
 ## 安裝
 
 ```bash
@@ -31,55 +33,65 @@ npx skills add susuky/productive-ui --skill productive-ui
 
 ## 從日常需求到可操作的成品
 
-[![Margin 獨立書店：原創封面、編輯式書架與個人待讀清單](docs/assets/margin-desktop.jpg)](https://susuky.github.io/productive-ui/studies/margin/)
+**[打開 Margin →](https://susuky.github.io/productive-ui/studies/margin/)** 原創插畫封面、編輯式構圖、個人待讀清單，以及完整的回訪閱讀流程。
 
-**[打開 Margin →](https://susuky.github.io/productive-ui/studies/margin/)** 全新 agent 收到一份日常語言的書店需求與六本虛構書籍，自行選構圖、繪製封面，完成瀏覽、分類與作者搜尋、詳情，以及重訪後仍保留的待讀清單。兩個公開版本通過 **17 項獨立瀏覽器檢查**，包含鍵盤、儲存失敗恢復、離線重載與 320 px 手機。
+案例從一份日常語言需求、六本虛構書籍與全新 agent 開始。本次 v0.7 精修把閱讀字體、主推薦、封面插畫與詳情狀態做成一致的設計；手機更早進入書架，待讀清單只顯示相關分類，Continue review 會回到上次比較的書。
 
-另一個全新 agent 接手後，保留原有視覺，改善回訪流程：桌面與手機重新比較同樣三本書的操作從 **8 次降到 4 次**。
+原始雙版本驗收通過 **17 項檢查**；新版另完成 **10 組流程、9 組實際畫面稽核**，包含搜尋、清單保存、前後書籍比較、焦點、移除與 Undo、重載、短手機操作、儲存失敗重試與直接開檔離線使用。[新版設計與證據](docs/studies/margin/v07/notes.md) · [初版與原始需求](docs/studies/margin/README.md)。
 
-[初版](https://susuky.github.io/productive-ui/studies/margin/initial/)、[完整需求與下一輪精修紀錄](docs/studies/margin/README.md)、[瀏覽器驗收](docs/studies/checks.json) 一起公開。
+**[操作新版 release queue →](https://susuky.github.io/productive-ui/arena/candidates/queue-productive-ui-v07-1/)** 明亮的發佈清單搭配深墨色審閱區，通過 **11/11 項原始評測**與 **16 組開發驗證情境**。相同短手機從 v0.5 的 **5 筆提升為 6 筆**完整紀錄，標題維持 15 px；桌面保留完整八筆。[本輪紀錄](docs/arena/notes/queue-v07-development.md) · [原始評測結果](docs/arena/runs/queue-productive-ui-v07-1.json)。
 
-v0.5 的 [release queue](docs/arena/runs/queue-productive-ui-v05-1.json) 通過 **11/11 項獨立任務檢查**。相同初始條件下，桌面完整可見紀錄 **5 → 8**，短手機 **2 → 5**，標題字級也從 14 增加到 15 px。[建置與量測紀錄](docs/arena/notes/queue-productive-ui-v05-1.md)。
+## 用實際安裝的 skill，從一句話重新驗證
+
+**[打開 Afterimage →](https://susuky.github.io/productive-ui/studies/festival/)** 全新 agent 只接到已安裝的 v0.7 skill 和日常語言需求：做一個單日設計影展網站，能瀏覽六場放映、安排個人行程並察覺時間衝突。
+
+視覺方向、虛構節目和原創海報由 agent 自行決定。成品包含電影詳情、行程保存、精確重疊時段、一鍵處理衝突、移除與 Undo，以及真實儲存失敗後的重試。桌面、手機與320 px流程先完成實作驗證，再交給獨立 reviewer。[完整需求、初版與介入紀錄](docs/studies/festival/experiment.md) · [獨立審查](docs/reviews/v07/festival-review.md)。
+
+[![Afterimage：一句白話需求完成的影展網站](docs/studies/festival/evidence/final-1440.jpg)](https://susuky.github.io/productive-ui/studies/festival/)
 
 ## 精進成熟的外部產品
 
-[Squoosh 實測案例](docs/studies/squoosh/README.md)：直接改善 Google Chrome Labs 開源圖片壓縮工具。以原有可見縮放控制完成全圖比較，手機操作 **5 → 1 次**，短手機 **6 → 1 次**。視窗改變後比較分隔線維持 50%，三個尺寸的 JPEG 匯出內容逐位元組一致，並保留原本的視覺語言。
+**[查看 Squoosh 精修 →](https://susuky.github.io/productive-ui/studies/squoosh/)** 在已經精修過的圖片工具上再往前一步。v0.7 把 Fit 做成44px 手機目標，提供即時回饋，縮小比較把手的視覺遮擋，並修正大照片在手機上被移到視窗外的座標問題。
 
-[實際程式差異、前後畫面與可重現測試](docs/studies/squoosh/README.md)。這次經驗也已寫入技能的[品質上限方法](skills/productive-ui/references/quality-frontier.md)。
+320px 手機現在能看見完整照片。收合的設定不再佔用鍵盤焦點，展開與下載各有清楚入口。最終版本完成 **12 組產品／圖片／尺寸情境**及真實 MozJPEG、WebP 下載。[新版程式差異、配對畫面與重播](docs/studies/squoosh/v07/README.md) · [原始5→1操作實驗](docs/studies/squoosh/README.md)。
 
 ## 六個實際產品，逐輪精修
 
-[![Training Atlas：選取日期後保留圖表標記，摘要與明細跟隨選取日](docs/cases/products/atlas/after-desktop.png)](https://susuky.github.io/productive-ui/cases/?case=atlas&view=desktop&mode=compare)
+[![Training Atlas：選取日期後保留圖表標記，摘要與明細跟隨選取日](docs/cases/products/atlas/v07/after-desktop.png)](https://susuky.github.io/productive-ui/cases/?case=atlas&view=desktop&mode=compare)
 
 從已經在使用的產品出發，保留有效的視覺風格，改善每天會做的任務。每輪都檢查實際畫面，再走過儲存、離開與返回的完整流程。
 
 | 產品 | 任務 | 實際改善 |
 |---|---|---|
-| [Training Atlas](https://susuky.github.io/productive-ui/cases/?case=atlas) | 選一天，查看當日記錄 | 選取、摘要、明細目的頁與返回狀態一致 |
-| [Kanso](https://susuky.github.io/productive-ui/cases/?case=kanso) | 手機編輯資料庫記錄 | 可編輯欄位更清楚，完成操作合為一列，返回保留列表位置 |
-| [Markword](https://susuky.github.io/productive-ui/cases/?case=markword) | 找到文件，繼續寫作 | 主標 14 px、長名稱更好辨識，手機完整可見文件 5 → 7 筆 |
-| [Course Hub](https://susuky.github.io/productive-ui/cases/?case=coursehub) | 找教材，進入課程 | 操作主次更清楚，實際入口能載入教材樣式與腳本 |
-| [System Design](https://susuky.github.io/productive-ui/cases/?case=system-design) | 閱讀、操作圖解、接續學習 | 控制字級加大、播放控制合為一列、正文更早出現 |
-| [DSA](https://susuky.github.io/productive-ui/cases/?case=dsa) | 閱讀、加書籤、接續進度 | 導覽更好讀，筆記、書籤與離線進度保留 |
+| [Training Atlas](https://susuky.github.io/productive-ui/cases/?case=atlas) | 選一天，查看當日記錄 | 選定數值與曲線組成深藍儀表；手機曲線443→325px，明細連到正確夜間資料 |
+| [Kanso](https://susuky.github.io/productive-ui/cases/?case=kanso) | 手機編輯資料庫記錄 | 手機工作區起點152→116px，編輯、工具與返回位置保持連續 |
+| [Markword](https://susuky.github.io/productive-ui/cases/?case=markword) | 找到文件，繼續寫作 | 手機寫作起點108→56px，儲存、匯出與短螢幕文件庫都可直接使用 |
+| [Course Hub](https://susuky.github.io/productive-ui/cases/?case=coursehub) | 找教材，進入課程 | 完整續讀標題、實際保存位置，已讀教材直接接回上次頁面 |
+| [System Design](https://susuky.github.io/productive-ui/cases/?case=system-design) | 閱讀、操作圖解、接續學習 | 播放控制放在圖前，線性系統由左往右，作用中狀態更清楚 |
+| [DSA](https://susuky.github.io/productive-ui/cases/?case=dsa) | 閱讀、加書籤、接續進度 | 推理、練習、筆記與完整下一節標題形成連續閱讀流程 |
 
 **[直接切換前後畫面 →](https://susuky.github.io/productive-ui/cases/)** 可選產品、尺寸與 Before / Compare / After。每組採用相同內容與條件；報告附上版本、程式差異、實測記錄與迭代中抓到的問題。
 
 [Codex Fleet 舊案例](docs/cases/codex-fleet.md) 保留原始量測，並記錄使用者對視覺完成度的否決。[評測標準](docs/evaluation-standard.md) 已加入明確的視覺驗收決定。
 
+## 為什麼設為預設 skill
+
+說出一個想完成的結果，讓 agent 選擇設計並完成真實流程。公開案例把第一眼視覺、儲存的工作、返回狀態與持續精修連起來。[九個替代方案的選用依據](docs/adoption.md) · [獨立版本審查](docs/reviews/v07/README.md) · [設計評分標準](docs/design-quality-rubric.md) · [安裝實測](docs/installation-check.json)。
+
 ## 三組可操作的展示
 
 [![前後比較：完整可見對話增加一倍](docs/assets/comparison.png)](https://susuky.github.io/productive-ui/)
 
-每組採用相同的 1440 × 900 視窗、原創資料、功能與主要閱讀字級：
+每組採用相同的 1440 × 900 視窗、原創資料、功能、選取項目與初始捲動位置；新版同時提高閱讀字級：
 
 | 項目 | 改善前 | 改善後 |
 |---|---:|---:|
-| [收件匣](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after)完整可見對話 | 4 筆 | **8 筆** |
-| 收件匣工作區高度 | 616.61 px | **838 px（+35.9%）** |
-| [編輯器](https://susuky.github.io/productive-ui/demo/?scene=editor&mode=after)正文高度 | 471.61 px | **662.81 px（+40.5%）** |
-| [分析圖表](https://susuky.github.io/productive-ui/demo/?scene=analytics&mode=after)完整可見資料列 | 0 列 | **5 列** |
+| [收件匣](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after&embed=1)完整可見對話 | 4 筆 | **8 筆** |
+| 收件匣工作區高度 | 616.61 px | **840 px（+36.2%）** |
+| [編輯器](https://susuky.github.io/productive-ui/demo/?scene=editor&mode=after&embed=1)正文高度 | 459.61 px | **622 px（+35.3%）** |
+| [分析圖表](https://susuky.github.io/productive-ui/demo/?scene=analytics&mode=after&embed=1)完整可見資料列 | 0 列 | **4 列** |
 
-搜尋、回覆、封存、復原、編輯、儲存、重載、切換期間與匯出 CSV 都能操作。分析表格在桌面與手機均採用 13 px 字級。[完整量測與測試](docs/results.md)。
+搜尋、回覆、封存、復原、編輯、Markdown 預覽、儲存、重載、切換期間與匯出 CSV 都能操作。新版訊息正文為 15 px、編輯器正文 17 px；分析資料在桌面與手機均維持 13 px。[完整量測與測試](docs/results.md)。
 
 [![三組可操作展示](docs/assets/demo.gif)](https://susuky.github.io/productive-ui/)
 

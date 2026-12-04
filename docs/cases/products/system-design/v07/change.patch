@@ -1,0 +1,172 @@
+--- a/source/scenes.js
++++ b/source/scenes.js
+@@ -180,8 +180,9 @@
+     const count = current.nodes.length;
+     const branches = key === 'zones' || key === 'sharding';
+     const viewWidth = compact ? 320 : 744;
+-    const nodeWidth = compact ? 140 : branches && count === 5 ? 163 : 190;
+-    const nodeHeight = compact ? 68 : 76;
++    const linearRow = !compact && count === 4 && !branches && !['cache', 'shortener', 'auth'].includes(key);
++    const nodeWidth = compact ? 140 : linearRow ? 166 : branches && count === 5 ? 163 : 190;
++    const nodeHeight = compact ? 72 : linearRow ? 90 : 76;
+     const layouts = compact ? {
+       3: [[12, 18], [168, 18], [168, 116]],
+       4: [[12, 18], [168, 18], [168, 116], [12, 116]],
+@@ -191,7 +192,7 @@
+       4: [[70, 21], [484, 21], [484, 139], [70, 139]],
+       5: [[26, 21], [277, 21], [528, 21], [528, 139], [277, 139]]
+     };
+-    let positions = layouts[count];
++    let positions = linearRow ? [[10, 24], [196, 24], [382, 24], [568, 24]] : layouts[count];
+     if (branches) {
+       const span = (viewWidth - 36 - nodeWidth) / (count - 2);
+       positions = compact
+@@ -244,15 +245,15 @@
+       const [x, y] = positions[index];
+       const glyph = glyphs.find(([pattern]) => pattern.test(item.name))?.[1] || 'activity';
+       const focused = index === current.focus ? ' is-active' : '';
+-      const iconSize = compact ? 23 : 34;
+-      const valueX = compact ? 10 : 58;
+-      const nameX = compact ? 39 : 58;
++      const iconSize = compact || linearRow ? 23 : 34;
++      const valueX = compact || linearRow ? 10 : 58;
++      const nameX = compact || linearRow ? 39 : 58;
+       return `<g class="scene-node ${esc(item.kind)}${focused}" transform="translate(${x} ${y})">
+         <rect class="scene-box" width="${nodeWidth}" height="${nodeHeight}" rx="10"/>
+-        <rect class="scene-glyph-bg" x="10" y="${compact ? 10 : 21}" width="${iconSize}" height="${iconSize}" rx="5"/>
+-        <use class="scene-glyph" href="#sd-icon-${glyph}" x="${compact ? 14 : 17}" y="${compact ? 14 : 28}" width="${compact ? 15 : 20}" height="${compact ? 15 : 20}"/>
+-        ${textLine(item.name, 'scene-node-name', nameX, compact ? 26 : 29, nodeWidth - nameX - 8, compact ? 13 : 15)}
+-        ${textLine(item.value, 'scene-node-value', valueX, compact ? 54 : 54, nodeWidth - valueX - 10, compact ? 15 : 17)}
++        <rect class="scene-glyph-bg" x="10" y="${compact || linearRow ? 10 : 21}" width="${iconSize}" height="${iconSize}" rx="5"/>
++        <use class="scene-glyph" href="#sd-icon-${glyph}" x="${compact || linearRow ? 14 : 17}" y="${compact || linearRow ? 14 : 28}" width="${compact || linearRow ? 15 : 20}" height="${compact || linearRow ? 15 : 20}"/>
++        ${textLine(item.name, 'scene-node-name', nameX, compact || linearRow ? 26 : 29, nodeWidth - nameX - 8, compact ? 16 : 15)}
++        ${textLine(item.value, 'scene-node-value', valueX, linearRow ? 65 : 56, nodeWidth - valueX - 10, compact ? 18 : 17)}
+       </g>`;
+     }).join('');
+     const alt = current.title + '：' + current.nodes.map(item => item.name + ' ' + item.value).join('，');
+@@ -268,8 +269,8 @@
+     let frames=[],index=0,timer=null,playing=false;
+     const id='sd-scene-'+key;
+     container.innerHTML='<div class="scene-heading"><h4 id="'+id+'-title">'+esc(definition.title)+'</h4></div>'+
++      '<div class="scene-controls" role="group" aria-label="'+esc(definition.title)+'操作"><button type="button" data-scene-action="prev" aria-label="上一步：'+esc(definition.title)+'">上一步</button><button type="button" data-scene-action="next" aria-label="下一步：'+esc(definition.title)+'">下一步</button><button type="button" data-scene-action="play" aria-label="播放：'+esc(definition.title)+'">播放</button><button type="button" data-scene-action="reset" aria-label="重來：'+esc(definition.title)+'">重來</button></div>'+
+       '<div class="scene-stage"><div class="scene-visual"></div><div class="scene-narrative"><p class="scene-position"></p><h5 class="scene-phase"></h5><p class="scene-why" aria-live="polite" aria-atomic="true"></p></div></div>'+
+-      '<div class="scene-controls" role="group" aria-label="'+esc(definition.title)+'操作"><button type="button" data-scene-action="prev" aria-label="上一步：'+esc(definition.title)+'">上一步</button><button type="button" data-scene-action="next" aria-label="下一步：'+esc(definition.title)+'">下一步</button><button type="button" data-scene-action="play" aria-label="播放：'+esc(definition.title)+'">播放</button><button type="button" data-scene-action="reset" aria-label="重來：'+esc(definition.title)+'">重來</button></div>'+
+       '<div class="scene-timeline" role="group" aria-label="'+esc(definition.title)+'步驟"></div><dl class="scene-metrics"></dl>'+
+       '<div class="scene-inputs"><div><div class="scene-label"><label for="'+id+'-range">'+esc(definition.label)+'</label><output for="'+id+'-range" class="scene-value" aria-live="off"></output></div>'+
+       '<input id="'+id+'-range" name="value" type="range" min="'+definition.min+'" max="'+definition.max+'" step="1" value="'+definition.value+'"></div>'+
+--- a/source/scenes.css
++++ b/source/scenes.css
+@@ -153,3 +153,42 @@
+   .scene-controls { padding-inline-end:.5rem; }
+   .scene-timeline { justify-content:flex-end; padding-inline-start:.5rem; }
+ }
++
++/* Read the system, then advance it without leaving the diagram. */
++.sd-scene { border-radius:10px; overflow:clip; border-color:#c8d8d5; }
++.scene-heading { padding:1.05rem 1.1rem .45rem; }
++.scene-heading h4 { font-size:1.15rem !important; font-weight:700; }
++.scene-controls { padding:.35rem 1rem .75rem; }
++.scene-controls button { font-size:.875rem; font-weight:550; }
++.scene-stage { margin-bottom:.75rem; }
++.scene-node-name { fill:#d4e7e5; font-weight:600; }
++.scene-node-value { fill:#f4faf7; font-weight:700; }
++.scene-graph-compact .scene-node-name { font-size:16px; }
++.scene-graph-compact .scene-node-value { font-size:18px; }
++.scene-node.is-active .scene-box { fill:#224b4a; stroke-width:2.4; }
++.scene-node:not(.is-active) .scene-box { stroke:#6c8a8e; }
++.scene-phase { font-size:1.08rem !important; font-weight:700; }
++.scene-why { font-size:.9375rem !important; line-height:1.7 !important; }
++.scene-narrative { padding:1rem 1.1rem; }
++.scene-position { letter-spacing:.06em; }
++.scene-metrics { padding:.5rem .9rem; }
++.scene-metrics dt { font-size:.8125rem; }
++.scene-metrics dd { font-size:1.0625rem; }
++@media(min-width:901px) {
++  .scene-heading { grid-row:1; }
++  .scene-controls { grid-column:1; grid-row:2; padding-block:.35rem .75rem; }
++  .scene-timeline { grid-column:2; grid-row:2; padding-block:.35rem .75rem; }
++  .scene-stage { grid-row:3; }
++  .scene-metrics { grid-row:4; }
++  .scene-inputs { grid-row:5; }
++}
++@container sd-scene (inline-size <= 400px) {
++  .scene-heading { padding:.85rem .75rem .35rem; }
++  .scene-controls { padding:.2rem .68rem .65rem; gap:.3rem; }
++  .scene-controls button { padding-inline:.35rem; font-size:.8125rem; }
++  .scene-narrative { padding:.75rem .85rem; }
++  .scene-why { font-size:.9rem !important; }
++  .scene-timeline { padding-top:0; }
++}
++
++@media print { .scene-node-name, .scene-node-value { fill:var(--sd-stage-text); } }
+--- a/source/reader.js
++++ b/source/reader.js
+@@ -8,6 +8,31 @@
+   let mode = 'unit', activeChapter = null, activeTarget = null;
+   let activeLab = gallery?.querySelector('[data-sd-simulation], [data-sd-lab], [data-lab]')?.id;
+   const sublists = new Map();
++  const compactReader = matchMedia('(max-width:650px)');
++  const readerTools = document.querySelector('.reader-tools');
++  const topbar = document.querySelector('.topbar');
++  const topbarActions = document.querySelector('.topbar-actions');
++  const themeControl = document.querySelector('.theme-control');
++  const toolsHome = document.createComment('reader tools');
++  const themeHome = document.createComment('theme control');
++  readerTools.before(toolsHome);
++  themeControl.before(themeHome);
++  function syncReaderChrome() {
++    const compact = compactReader.matches && !!activeChapter;
++    const focused = document.activeElement;
++    const preserveFocus = readerTools.contains(focused) || themeControl.contains(focused);
++    if (compact) {
++      if (readerTools.parentElement !== topbar) topbar.insertBefore(readerTools, topbarActions);
++      const drawerHeading = document.querySelector('.sidebar-top');
++      if (themeControl.parentElement !== drawerHeading) drawerHeading.insertBefore(themeControl, byId('sidebar-close'));
++    } else {
++      if (readerTools.previousSibling !== toolsHome) toolsHome.after(readerTools);
++      if (themeControl.previousSibling !== themeHome) themeHome.after(themeControl);
++    }
++    if (preserveFocus && document.activeElement !== focused) focused.focus({preventScroll:true});
++  }
++  compactReader.addEventListener('change', syncReaderChrome);
++
+ 
+   const sceneLinks = document.createElement('nav');
+   sceneLinks.className = 'scenario-directory';
+@@ -68,6 +93,7 @@
+   function show(chapter, target) {
+     activeChapter = chapter;
+     document.body.classList.toggle('is-reading', !!chapter);
++    syncReaderChrome();
+     document.body.dataset.readingView = mode;
+     for (const [id, list] of sublists) list.hidden = !chapter || id !== chapter.id;
+     document.querySelectorAll('button[data-reading-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.readingView === mode)));
+--- a/source/reader.css
++++ b/source/reader.css
+@@ -311,3 +311,26 @@
+ @media (min-width:901px) {
+   body.is-reading .unit-steps { display:none; }
+ }
++
++/* Reading controls share one phone header; next-unit navigation follows the lesson. */
++body[data-course="sd"] .reader { padding-bottom:40px; }
++body[data-course="sd"] .chapter-pagination { position:static; inset:auto; max-inline-size:54rem; margin:1.5rem 0 0; padding:1rem 0; box-shadow:none; grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr); gap:1rem; }
++body[data-course="sd"] .chapter-pagination a { min-block-size:44px; }
++body[data-course="sd"] .chapter-pagination strong { white-space:normal; overflow:visible; text-overflow:clip; max-inline-size:none; line-height:1.6; }
++body[data-course="sd"] .chapter-pagination #next-chapter span::after { content:" →"; }
++@media (max-width:650px) {
++  html:has(body.is-reading[data-course="sd"]) { scroll-padding-top:76px; }
++  body.is-reading[data-course="sd"] .topbar { min-height:60px; height:60px; gap:6px; padding-inline:10px; }
++  body.is-reading[data-course="sd"] .topbar>.brand { display:none; }
++  body.is-reading[data-course="sd"] .topbar>.reader-tools { position:static; inset:auto; flex:1; min-width:0; min-height:44px; height:44px; margin:0; padding:0; border:0; background:transparent; box-shadow:none; }
++  body.is-reading[data-course="sd"] .topbar .reader-location { display:none; }
++  body.is-reading[data-course="sd"] .topbar .reader-tool-buttons { display:grid; grid-template-columns:92px 44px 44px; justify-content:center; gap:4px; flex:1; width:100%; min-width:0; }
++  body.is-reading[data-course="sd"] .topbar .reading-view { width:92px; margin:0; padding:0; }
++  body.is-reading[data-course="sd"] .topbar .small-button { position:relative; width:44px; height:44px; min-width:44px; padding:10px; }
++  body.is-reading[data-course="sd"] .topbar .small-button svg { width:18px; height:18px; }
++  body.is-reading[data-course="sd"] .topbar .small-button span { display:block; position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
++  body.is-reading[data-course="sd"] .topbar-actions { margin:0; gap:0; }
++  body.is-reading[data-course="sd"] .sidebar-top .theme-control { margin-inline-start:auto; }
++  body.is-reading[data-course="sd"] .sidebar-top .theme-control select { min-height:44px; max-width:92px; }
++  body[data-course="sd"] .chapter-pagination { margin-top:1rem; gap:.7rem; }
++}

@@ -8,7 +8,7 @@ description: >-
 
 Turn the user's intent into a finished experience at the standard of excellent professional product design and frontend engineering. The user can start with an idea, a working app, or an already exceptional app and ask in ordinary language. Take responsibility for decisions, implementation, and the task someone can complete. The user judges the result, not design terminology.
 
-For substantial creation, redesign, or a request for world-class quality, use [Quality frontier](references/quality-frontier.md). Establish a relevant high-quality comparison before choosing a direction, then drive the result beyond the starting point. Make this part of the work, not a questionnaire or a separate review deliverable.
+Make the first view worth looking at. Put the product's actual value on screen: a compelling object, a revealing comparison, a beautifully legible workspace, or a distinctive piece of imagery. Give it one memorable compositional decision and an immediately discoverable action. Carry that quality through use. For substantial creation, redesign, or a request for world-class quality, use [Quality frontier](references/quality-frontier.md); establish a relevant high-quality comparison and finish the strongest direction.
 
 ## Take the brief, then do the work
 
@@ -34,6 +34,8 @@ For a **review**, report prioritized findings with steps and visible consequence
 
 Read [Art direction](references/art-direction.md) for a new visual direction, [Refinement](references/refinement.md) for an existing strong product, and [Frontend engineering](references/frontend-engineering.md) for implementation. Load other chapters only when they change a decision.
 
+Scale the work yourself. A local fix inherits the visual system and gets its affected-flow replay. A new flow gets a complete representative slice and adjacent-state checks. A new identity or broad redesign gets reference inspection, competing compositions, and an independent final pass when available. Do not make the user select a mode or read a process report. Load the core and the chapters needed for the current decision; keep ordinary iteration inside the implementation.
+
 ## Make the direction concrete
 
 Identify the object the person came for: a document, course, product, record, message, trend, or creative work. Give it the strongest visual position. Choose the composition from the task:
@@ -47,7 +49,7 @@ Identify the object the person came for: a document, course, product, record, me
 | Monitor | Exceptions, time context, legible trends, reachable detail | Correct interpretation and investigation |
 | Glance or act on mobile | One clear decision and the next relevant action | Touch, legibility, safe areas, and short paths |
 
-For a new identity or a requested redesign, render two small, materially different compositions using the same real content and viewport. A representative region is enough to compare; keep these as development previews. Change hierarchy, framing, type character, imagery, or interaction; an accent-color swap is one composition. Inspect both at normal viewing size, choose the stronger direction yourself, and carry its grammar through the journey. A local fix should inherit the existing direction.
+For a new identity or a requested redesign, state a concrete visual thesis in development notes: primary object, dominant visual move, supporting type/material, and next action. Render two small, materially different compositions using the same real content and viewport. A representative region is enough to compare; keep these as development previews. Change hierarchy, framing, type character, imagery, or interaction; an accent-color swap is one composition. Inspect both at normal viewing size and as thumbnails. Choose the one whose purpose, character, and first action survive that glance, then carry its grammar through the journey. If neither has a clear focal point or recognizable character, change composition or the main asset before polishing details. A local fix should inherit the existing direction.
 
 Set a small visual grammar: type roles, spacing rhythm, semantic colors, surface hierarchy, control geometry, and motion behavior. When choosing new type roles, read [Typography](references/typography.md); for a new palette, read [Color](references/color.md). For a new app or changes spanning screens, use [Design systems](references/design-systems.md) to carry these decisions into shared code. A local refinement inherits the existing rules. Use one or two distinctive decisions with a reason specific to the product. Give details the same care as the hero: selected rows, menus, inline errors, empty results, and long names.
 
@@ -55,7 +57,7 @@ Set a small visual grammar: type roles, spacing rhythm, semantic colors, surface
 
 Make the main journey work before expanding it across screens. Preserve the framework's routing, data model, accessible primitives, and successful components. Use actual project data where authorized and original realistic fixtures where needed.
 
-Connect every visible action to its outcome. Put choices next to the object they affect; use the product's nouns and verbs. Show saved or sent state after the relevant storage or service confirms it. Retain useful input on failure.
+Connect every visible action to its outcome. Put choices next to the object they affect; use the product's nouns and verbs. Show saved or sent state after the relevant storage or service confirms it. Retain useful input on failure. Place success, error, and Undo feedback beside its action in the active layout. Inside a dialog or sheet, keep feedback in its content or action area so Save, Retry, Close, and navigation remain visible and independently clickable on a short phone.
 
 Keep the user's place through navigation: selection, filters, drafts, focus, and scroll at the scope the task needs. Provide a visible route for occasional actions and a fast path for repeated work. Keyboard shortcuts accompany discoverable controls. Accepting a Chinese, Japanese, or Korean composition must not submit the form.
 
@@ -65,7 +67,7 @@ For a new project, choose the smallest stack that supports the requested interac
 
 ## Inspect the finish, then refine it
 
-Open the rendered interface at normal viewing size. Judge the page as a composition before zooming into details:
+Open the rendered interface at normal viewing size. Make a short first-impression pass before reading your implementation notes: identify what this is, the dominant object, the action to take, and the visual detail worth remembering. Inspect the first desktop and phone frames. A page that needs explanatory copy to reveal its hierarchy needs another composition pass. Judge the page before zooming into details:
 
 - **Hierarchy:** the main object and next action are immediately recognizable.
 - **Character:** the type, imagery, geometry, and color belong to this product.
@@ -74,7 +76,7 @@ Open the rendered interface at normal viewing size. Judge the page as a composit
 - **Adaptation:** narrow layouts preserve the journey; short viewports and the software keyboard keep its next action reachable.
 - **Behavior:** repeated actions feel immediate, transitions can be interrupted, and content remains stable as it loads.
 
-Name the weakest visible region and fix its actual cause. For example, replace repeated generic cards with a meaningful reading order; give ambiguous editable text a recognizable control; move a detached action to its object; align related values before reducing font size. Reopen the same state after each repair. For a substantial design, compare the actual finished views and tasks against the chosen quality references. A neat first version is a draft until its most consequential gaps have been addressed. Inspect the experience without your implementation notes; if its strongest competing design would still be preferable for the intended task, identify why, make the next change and repeat. Finish when the requested journey passes, the visual direction is coherent, and further changes are genuine preference choices or require new product intent.
+Use [Art direction's repair table](references/art-direction.md#repair-the-specific-visual-failure) to turn a weak visual impression into a concrete change. Name the weakest visible region and fix its actual cause. For example, replace repeated generic cards with a meaningful reading order; give ambiguous editable text a recognizable control; move a detached action to its object; align related values before reducing font size. Reopen the same state after each repair. For a substantial design, compare the actual finished views and tasks against the chosen quality references. A neat first version is a draft until its most consequential gaps have been addressed. Inspect the experience without your implementation notes; if its strongest competing design would still be preferable for the intended task, identify why, make the next change and repeat. Finish when the requested journey passes, the visual direction is coherent, and further changes are genuine preference choices or require new product intent.
 
 For an already excellent interface, investigate [Refinement](references/refinement.md) and [Quality frontier](references/quality-frontier.md): repeated work, information comparison, long content, history, interruption, touch, keyboard, and rendering cost often reveal the next improvement. Keep a change when it produces a visible or observed gain while preserving the product's strengths.
 

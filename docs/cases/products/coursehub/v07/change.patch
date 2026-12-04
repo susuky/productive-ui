@@ -1,0 +1,243 @@
+--- a/web/course-learning.js
++++ b/web/course-learning.js
+@@ -227,22 +227,61 @@
+       return node('li', {class: 'learning-reading-row'}, a, remove);
+     }));
+   }
++  function updateCourseReading() {
++    document.querySelectorAll('#course-list > li[data-course]').forEach(row => {
++      const link = row.querySelector('a.course');
++      if (!link) return;
++      const original = link.dataset.courseHref || link.getAttribute('href');
++      link.dataset.courseHref = original;
++      const root = sourceURL(original, ORIGIN);
++      const item = root && state.progress.find(record => {
++        const page = sourceURL(record.page, ORIGIN);
++        return page && (page === root || page.startsWith(root.endsWith('/') ? root : root + '/'));
++      });
++      let copy = link.querySelector('.course-copy');
++      if (!copy) {
++        copy = node('span', {class: 'course-copy'});
++        const title = link.querySelector('.course-title');
++        title.before(copy); copy.append(title);
++      }
++      copy.querySelector('.course-reading')?.remove();
++      row.querySelector('.course-directory')?.remove();
++      row.classList.toggle('has-reading', !!item);
++      link.setAttribute('href', item && !item.completed ? resumeURL(item.page, ORIGIN) : original);
++      if (!item) return;
++      const position = Math.max(0, Math.min(1, Number(item.position) || 0));
++      const label = item.completed ? '這篇已讀' : '接著讀 · ' + Math.round(position * 100) + '%';
++      copy.append(node('span', {class: 'course-reading'},
++        node('span', {class: 'course-reading-status'}, label),
++        node('span', {class: 'course-reading-title'}, item.title || item.pageTitle || '上次的位置')));
++      link.style.setProperty('--reading-position', (position * 100) + '%');
++      if (!item.completed) {
++        const title = link.querySelector('.course-title').textContent;
++        row.append(node('a', {class: 'course-directory', href: original, 'aria-label': title + '目錄'}, '目錄'));
++      }
++    });
++  }
+   function renderHome() {
+     if (!home) return;
+-    const latest = state.progress.find(item => !item.completed);
+-    const line = node('div', {class: 'learning-home-row'},
+-      latest ? node('a', {class: 'learning-home-resume', href: resumeURL(latest.page, ORIGIN), title: latest.title},
+-        node('span', {}, '繼續閱讀'), node('strong', {}, latest.title || latest.pageTitle || '教材')) :
+-        node('span', {class: 'learning-home-empty'}, state.reviewedToday ? '已複習 ' + state.reviewedToday + ' 題' : ''),
+-      node('a', {href: workspaceURL('today'), class: 'learning-button learning-quiet'}, '學習工作區'));
++    const latest = state.progress.find(item => !item.completed && sourceURL(item.page, ORIGIN));
++    home.classList.toggle('has-reading', !!latest);
+     homeEngineView?.dispose();
+     homeEngineSlot ||= node('section', {id: 'learning-engine-home', class: 'learning-engine-home', 'aria-label': '學習目標', 'data-learning-root': ''});
++    const position = Math.max(0, Math.min(1, Number(latest?.position) || 0));
++    const reading = latest ? node('div', {class: 'learning-continue'},
++      node('h2', {}, node('a', {href: resumeURL(latest.page, ORIGIN)}, latest.title || latest.pageTitle || '上次閱讀的教材')),
++      node('div', {class: 'learning-continue-actions'},
++        node('div', {class: 'learning-continue-position'},
++          node('span', {}, '閱讀位置 ' + Math.round(position * 100) + '%'),
++          node('progress', {max: 1, value: position, 'aria-label': '上次閱讀位置'})),
++        node('a', {class: 'learning-button learning-primary', href: resumeURL(latest.page, ORIGIN)}, '繼續閱讀', node('span', {'aria-hidden': 'true'}, ' →')))) : null;
+     home.replaceChildren(node('div', {class: 'learning-home-heading'}, node('h1', {id: 'page-title'}, '今日學習'),
+-      node('span', {class: 'learning-meta'}, state.settings.dailyMinutes + ' 分鐘')), homeEngineSlot, ...(latest || state.reviewedToday ? [line] : []));
++      node('span', {class: 'learning-meta'}, state.settings.dailyMinutes + ' 分鐘')), reading, homeEngineSlot);
+     homeEngineView = global.CourseLearningEngine?.mountHome(homeEngineSlot, {...engineHooks(), onOpen: action => {
+       global.location.assign(workspaceURL(action.kind === 'setup' ? 'practice' : 'today', '', action));
+     }});
+     home.hidden = false;
++    updateCourseReading();
+   }
+   function ensureDialog() {
+     if (dialog) return;
+--- a/web/hub-ui.css
++++ b/web/hub-ui.css
+@@ -281,18 +281,74 @@
+   .course-title { font-size:1.0625rem; }
+ }
+ 
+-/* Keep the current lesson beside the primary action; Today already opens the workspace. */
+-#learning-home:has(.engine-home-title) { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.5rem 1rem; }
+-#learning-home:has(.engine-home-title) .learning-home-heading,
+-#learning-home:has(.engine-home-title) .engine-home-copy { grid-column:1 / -1; }
+-#learning-home:has(.engine-home-title) .learning-engine-home,
+-#learning-home:has(.engine-home-title) .engine-home-row { display:contents; }
+-#learning-home:has(.engine-home-title) .engine-home-row > .learning-button { grid-column:1; grid-row:3; justify-self:start; }
+-#learning-home:has(.engine-home-title) .learning-home-row { grid-column:2; grid-row:3; min-width:0; align-self:center; justify-self:end; margin:0; padding:0; border:0; }
+-#learning-home:has(.engine-home-title) .learning-home-row > .learning-quiet { display:none; }
+-#learning-home:has(.engine-home-title) .learning-home-resume { min-height:44px; justify-content:center; max-width:100%; }
+-
+-/* A long lesson title yields to the action, including on a 320px screen. */
+-#learning-home:has(.engine-home-title) .learning-home-row { inline-size:100%; max-inline-size:100%; justify-self:stretch; }
+-#learning-home:has(.engine-home-title) .learning-home-resume { display:flex; flex-direction:column; align-items:flex-end; min-inline-size:0; inline-size:100%; max-inline-size:100%; overflow:hidden; }
+-#learning-home:has(.engine-home-title) .learning-home-resume strong { display:block; min-inline-size:0; max-inline-size:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
++/* Reading and deliberate practice share one daily workspace. */
++#learning-home.has-reading { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(15rem,1fr); gap:.7rem 2rem; padding:1.4rem 1.5rem; }
++#learning-home.has-reading .learning-home-heading { grid-column:1 / -1; margin:0; }
++.learning-continue { min-inline-size:0; padding:.45rem 2rem .2rem 0; border-inline-end:1px solid #d8dfef; }
++.learning-continue h2 { font-size:clamp(1.4rem,2.4vw,2.2rem); line-height:1.45; letter-spacing:-.035em; margin:0 0 1rem; max-inline-size:24em; font-weight:700; }
++.learning-continue h2 a { text-decoration:none; color:#172c67; }
++.learning-continue h2 a:hover { color:var(--accent); text-decoration:underline; text-underline-offset:.2em; }
++.learning-continue-actions { display:flex; align-items:center; justify-content:space-between; gap:1.25rem; }
++.learning-continue-position { display:grid; gap:.45rem; color:var(--muted); font-size:.8125rem; flex:1; max-inline-size:15rem; }
++.learning-continue-position progress { inline-size:100%; block-size:4px; border:0; border-radius:0; background:#e6eaf4; color:var(--accent); }
++.learning-continue-position progress::-webkit-progress-bar { background:#e6eaf4; }
++.learning-continue-position progress::-webkit-progress-value { background:var(--accent); }
++.learning-continue-position progress::-moz-progress-bar { background:var(--accent); }
++#learning-home.has-reading .learning-engine-home { display:flex; align-items:center; min-width:0; }
++#learning-home.has-reading .engine-home-row { display:flex; flex-wrap:wrap; gap:.8rem; padding:0; align-items:flex-start; }
++#learning-home.has-reading .engine-home-copy { flex-basis:100%; }
++#learning-home.has-reading .engine-home-title { font-size:1.125rem; line-height:1.6; margin:0 0 .4rem; color:var(--ink); }
++#learning-home.has-reading .engine-home-copy .learning-meta { margin:.3rem 0; font-size:.875rem; }
++#learning-home.has-reading .engine-home-row>.learning-button { background:var(--accent-soft); border-color:#c6d1f0; color:var(--accent); }
++#learning-home.has-reading .engine-home-row>.learning-button:hover { background:#e0e7fb; }
++#learning-home.has-reading .engine-notice:empty { display:none; }
++.course-list>li { position:relative; }
++.course-copy { display:flex; flex-direction:column; min-inline-size:0; gap:.3rem; flex:1; }
++.course-reading { display:flex; flex-wrap:wrap; column-gap:.45rem; row-gap:.15rem; font-size:.8125rem; line-height:1.4; color:var(--muted); }
++.course-reading-status { color:#344b91; white-space:nowrap; font-weight:600; }
++.course-reading-title { display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; min-width:0; }
++.course-list>li.has-reading .course { padding-block:.85rem; padding-inline-end:3.65rem; position:relative; overflow:hidden; min-height:6.35rem; }
++.course-list>li.has-reading .course::after { content:""; position:absolute; inset-inline-start:0; bottom:0; block-size:3px; inline-size:var(--reading-position); background:#8095ce; }
++.course-list>li.has-reading .course-arrow { display:none; }
++.course-directory { position:absolute; inset-inline-end:.55rem; top:50%; transform:translateY(-50%); min-width:44px; min-height:44px; display:grid; place-items:center; color:var(--muted); text-decoration:none; font-size:.8125rem; border-radius:.35rem; }
++.course-directory:hover { color:var(--accent); background:var(--accent-soft); }
++@container hub (max-width:44rem) {
++  #learning-home.has-reading { grid-template-columns:minmax(0,1fr); gap:.6rem; padding:.9rem 1rem; }
++  #learning-home.has-reading .learning-home-heading { font-size:.8125rem; }
++  .learning-continue { padding:0; border:0; }
++  .learning-continue h2 { font-size:1.25rem; line-height:1.45; letter-spacing:-.025em; margin:0 0 .7rem; }
++  .learning-continue-actions { gap:1rem; }
++  #learning-home.has-reading .learning-engine-home { border-top:1px solid #d8dfef; padding-top:.7rem; }
++  #learning-home.has-reading .engine-home-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.75rem; inline-size:100%; }
++  #learning-home.has-reading .engine-home-title { font-size:.875rem; line-height:1.5; margin:0; font-weight:600; }
++  #learning-home.has-reading .engine-home-copy .learning-meta { display:none; }
++  #learning-home.has-reading .engine-home-row>.learning-button { padding:.5rem .65rem; min-height:44px; white-space:nowrap; }
++  .course-reading-title { max-inline-size:100%; }
++  .course-list>li.has-reading .course { min-height:5.8rem; gap:.8rem; padding-inline-start:.85rem; }
++  .course-list>li.has-reading .course-mark { inline-size:2.5rem; block-size:2.5rem; }
++}
++
++#learning-home .learning-continue h2 { font-size:clamp(1.5rem,2.3vw,2.15rem); line-height:1.45; margin:0 0 1rem; }
++.course-list>li .course { block-size:100%; }
++@container hub (max-width:44rem) { #learning-home .learning-continue h2 { font-size:1.25rem; margin:0 0 .7rem; } }
++
++.course-search>.library-home-search { flex:0 0 44px; inline-size:44px; min-inline-size:44px; block-size:44px; min-block-size:44px; padding:0; margin:0; border:0; border-radius:.3rem; background:var(--accent-soft); color:var(--accent); font-size:.8125rem; white-space:nowrap; }
++
++#learning-home .learning-continue h2 { text-wrap:balance; }
++
++.catalog-search-toggle,.category-scroll { display:none; }
++@container hub (max-width:44rem) {
++  #learning-home + .hub-catalog-heading { display:flex; flex-direction:row; flex-wrap:nowrap; align-items:center; gap:.5rem; margin:1.15rem 0 .35rem; min-height:44px; }
++  #learning-home + .hub-catalog-heading h2 { flex:1; }
++  #learning-home + .hub-catalog-heading>.course-search { display:none; width:auto; }
++  #learning-home + .hub-catalog-heading>.catalog-search-toggle,#learning-home + .hub-catalog-heading>#sort-toggle,.category-scroll:not([hidden]) { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; min-width:44px; min-height:44px; padding:10px; border:1px solid var(--line); border-radius:.6rem; background:var(--surface); color:var(--muted); }
++  #learning-home + .hub-catalog-heading>.catalog-search-toggle svg,#learning-home + .hub-catalog-heading>#sort-toggle svg,.category-scroll svg { width:20px; height:20px; }
++  #learning-home + .hub-catalog-heading>#sort-toggle span { display:none; }
++  #learning-home + .hub-catalog-heading.is-searching>h2 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
++  #learning-home + .hub-catalog-heading.is-searching>.course-search { display:flex; flex:1; min-width:0; }
++  #learning-home + .hub-catalog-heading.is-searching>#sort-toggle { display:none; }
++  #learning-home ~ .catalog .catalog-toolbar { gap:.35rem; margin:.25rem 0 .65rem; }
++  #learning-home ~ .catalog .hub-categories { padding-inline-end:.25rem; scroll-padding-inline:2px; }
++  .category-scroll { flex:0 0 44px; border-color:transparent!important; background:transparent!important; }
++  .category-scroll.at-end svg { transform:rotate(180deg); }
++}
+--- a/web/course-library.js
++++ b/web/course-library.js
+@@ -194,9 +194,9 @@
+   if (homeInput) {
+     homeInput.placeholder = '搜尋教材、內文與筆記';
+     homeInput.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); open('search', homeInput.value); } });
+-    const full = create('button', '搜尋全部內容', 'library-home-search'); full.type = 'button'; full.hidden = true;
+-    full.addEventListener('click', () => open('search', homeInput.value));
+-    homeInput.closest('.course-search').after(full);
++    const full = create('button', '搜尋', 'library-home-search'); full.type = 'button'; full.hidden = true; full.setAttribute('aria-label', '搜尋全部內容');
++    full.addEventListener('click', event => { event.preventDefault(); open('search', homeInput.value); });
++    homeInput.closest('.course-search').append(full);
+     homeInput.addEventListener('input', () => { full.hidden = !homeInput.value.trim(); });
+   }
+   function previewText(value) {
+@@ -330,3 +330,64 @@
+   }
+   window.CourseLibrary = Object.freeze({open, safeLink});
+ })();
++
++/* Compact catalogue controls retain the existing search and sort actions. */
++(() => {
++  const heading = document.querySelector('.hub-catalog-heading');
++  const field = heading?.querySelector('.course-search');
++  const input = document.getElementById('course-search');
++  const sort = document.getElementById('sort-toggle');
++  const categories = document.querySelector('.hub-categories');
++  if (!heading || !field || !input || !sort || !categories) return;
++  const phone = matchMedia('(max-width:704px)');
++  const sortHome = document.createComment('catalogue sort');
++  sort.before(sortHome);
++  const toggle = document.createElement('button');
++  toggle.type = 'button'; toggle.className = 'catalog-search-toggle';
++  toggle.setAttribute('aria-label','搜尋教材'); toggle.setAttribute('aria-expanded','false');
++  toggle.setAttribute('aria-controls','course-search');
++  const searchIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>';
++  const closeIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
++  toggle.innerHTML = searchIcon; heading.append(toggle);
++  function setSearch(open, focus = true) {
++    heading.classList.toggle('is-searching',open);
++    toggle.setAttribute('aria-expanded',String(open));
++    toggle.setAttribute('aria-label',open?'關閉搜尋':'搜尋教材');
++    toggle.innerHTML = open?closeIcon:searchIcon;
++    if (!open && input.value) { input.value=''; input.dispatchEvent(new Event('input',{bubbles:true})); }
++    if (focus) (open?input:toggle).focus({preventScroll:true});
++  }
++  toggle.addEventListener('click',()=>setSearch(!heading.classList.contains('is-searching')));
++  input.addEventListener('keydown',event=>{
++    if (event.key==='Escape' && phone.matches) { event.preventDefault(); setSearch(false); }
++  });
++  const more = document.createElement('button');
++  more.type='button'; more.className='category-scroll'; more.hidden=true;
++  more.setAttribute('aria-label','更多教材分類');
++  more.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
++  categories.after(more);
++  function updateCategories() {
++    const overflow=categories.scrollWidth>categories.clientWidth+2;
++    const atEnd=categories.scrollLeft+categories.clientWidth>=categories.scrollWidth-2;
++    more.hidden=!phone.matches||!overflow;
++    more.classList.toggle('at-end',atEnd);
++    more.setAttribute('aria-label',atEnd?'返回前面分類':'更多教材分類');
++  }
++  more.addEventListener('click',()=>{
++    const atEnd=categories.scrollLeft+categories.clientWidth>=categories.scrollWidth-2;
++    categories.scrollTo({left:atEnd?0:categories.scrollWidth,behavior:'auto'});
++    updateCategories();
++  });
++  categories.addEventListener('scroll',updateCategories,{passive:true});
++  categories.addEventListener('focusin',event=>{
++    if (event.target.matches('.category-link')) { event.target.scrollIntoView({block:'nearest',inline:'nearest'}); updateCategories(); }
++  });
++  function syncCatalogue() {
++    if (phone.matches) { if (sort.parentElement!==heading) heading.insertBefore(sort,toggle); }
++    else { if (sort.previousSibling!==sortHome) sortHome.after(sort); }
++    updateCategories();
++  }
++  phone.addEventListener('change',syncCatalogue);
++  window.addEventListener('resize',updateCategories);
++  syncCatalogue();
++})();

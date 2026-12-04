@@ -1,0 +1,286 @@
+{
+  "title": "AFTERIMAGE — independent installed-skill case review",
+  "reviewer": {
+    "type": "independent agent",
+    "name": "GPT-6 Astra Pro",
+    "task": "/root/review_v07_flagship",
+    "authoredProductSource": false
+  },
+  "brief": "I’m organizing a one-day design film festival. Build a beautiful website where people can browse six screenings, see details, make their own plan, and notice when screenings overlap. It should remember their plan when they return. Make it work beautifully on a phone. I have no design background; make the design decisions for me.",
+  "scope": {
+    "repository": "/home/nvidia/ping/productive-ui",
+    "head": "2f5699fe14671a5b13829391dbcfd5e23fed07fc",
+    "state": "Concurrent uncommitted v0.7 working tree",
+    "entry": "http://127.0.0.1:8817/productive-ui/studies/festival/",
+    "source": "docs/studies/festival/",
+    "builderReady": "2026-12-04T06:10:00Z",
+    "firstEntryObserved": "2026-12-04T06:10:35.337Z",
+    "initialDetailObserved": "2026-12-04T06:12:13.532Z",
+    "initialFailureObserved": "2026-12-04T06:16:10.463Z",
+    "repairRetest": "2026-12-04T06:24:02.268Z",
+    "finalScrollAndReload": "2026-12-04T06:25:55.739Z",
+    "browser": "Google Chrome 152.0.7977.82",
+    "playwright": "1.65.2",
+    "viewports": [
+      "1440×900",
+      "390×844",
+      "320×568"
+    ],
+    "enlargement": "720×450 CSS pixels at device scale 2; 1440×900 output",
+    "evidenceDirectory": "docs/reviews/v07/evidence/festival"
+  },
+  "method": [
+    "Received only the ordinary-language brief, preview and ready checkpoint before opening the product.",
+    "Inspected normal desktop/phone/short-phone first frames before the builder's explanation or experiment records.",
+    "Used fresh browser contexts, visible controls and actual screenshots.",
+    "Completed all six details and saves, both overlap decisions, persistence, keyboard, empty, failed-write and retry paths.",
+    "Read the builder's composition comparison and experiment record only after independent UI exploration.",
+    "Retained the original findings and scores; independently exercised the repaired states in a fresh 320px context."
+  ],
+  "initial": {
+    "score": 92,
+    "criterionSum": 46,
+    "findings": [
+      "F01",
+      "F02"
+    ],
+    "interpretation": "The complete main task worked; accessible wording and narrow feedback placement needed repair."
+  },
+  "final": {
+    "score": 100,
+    "criterionSum": 50,
+    "findingsResolved": [
+      "F01",
+      "F02"
+    ],
+    "interpretation": "Full credit for the declared six-film planning brief and inspected states."
+  },
+  "criteria": [
+    {
+      "criterion": "First impression",
+      "initial": 5,
+      "current": 5,
+      "observation": "At 1440×900 the oversized AFTERIMAGE wordmark and three subject-specific posters immediately establish a design-film programme. At 390px and 320px the first film, time, View film and Add action remain in the first frame. The warm paper, black type and red mark are a clear identity.",
+      "evidence": [
+        "first-desktop-entry.jpg",
+        "first-narrow-entry.jpg"
+      ]
+    },
+    {
+      "criterion": "Composition",
+      "initial": 5,
+      "current": 5,
+      "observation": "The programme wall supports comparison; room filtering sits beside the section title. My day changes to a chronological list and puts the two actual overlap decisions before the schedule. The short-phone empty state exposes Explore the films above decoration.",
+      "evidence": [
+        "first-desktop-six-plan.jpg",
+        "first-narrow-empty-plan.jpg"
+      ]
+    },
+    {
+      "criterion": "Typography",
+      "initial": 5,
+      "current": 5,
+      "observation": "The large grotesque wordmark, italic editorial line, readable film titles, 12px-or-larger working metadata and clear body prose have distinct roles. The long film title and descriptions wrap at 320px; enlarged-layout and scrolled detail captures retain readable content.",
+      "evidence": [
+        "first-narrow-detail.jpg",
+        "retest-narrow-scrolled-detail.jpg"
+      ]
+    },
+    {
+      "criterion": "Assets and character",
+      "initial": 5,
+      "current": 5,
+      "observation": "All six posters were inspected: the chair, letterform, city blocks, colour rings, soft machine and film frame each express their film's subject while sharing geometry and a print-like palette. The assets reward their scale in both the grid and detail view.",
+      "evidence": [
+        "first-desktop-entry.jpg",
+        "programme-later-three-posters.jpg"
+      ]
+    },
+    {
+      "criterion": "Finish across states",
+      "initial": 3,
+      "current": 5,
+      "observation": "Initial F02: at 320×568, success and failure toasts covered the dialog action row, hiding the saved state and primary toggle. Correction: place feedback in normal footer flow above a separate action row. Final retest shows readable error, success, remove/Undo and conflict states with independently reachable actions.",
+      "evidence": [
+        "first-narrow-storage-failure.jpg",
+        "retest-narrow-failed-save.jpg",
+        "retest-narrow-retry-success.jpg"
+      ]
+    },
+    {
+      "criterion": "Discovery and completion",
+      "initial": 5,
+      "current": 5,
+      "observation": "Every one of the six film details opened through visible controls and could be added. My day exposed exact conflict periods and Keep choices. Both conflicts resolved to a four-film, 310-minute plan; Programme and the empty-state action provide clear return routes.",
+      "evidence": [
+        "first-six-details-and-plan.json",
+        "first-resolve-persist-empty.json"
+      ]
+    },
+    {
+      "criterion": "Continuity and control",
+      "initial": 5,
+      "current": 5,
+      "observation": "The four-film plan survives reload and a new-page visit. Keeping either alternative removes the correct conflict; removal and Undo restore the correct selection. Keyboard focus returns to the relevant film and follows the retained/restored record after Keep/Undo.",
+      "evidence": [
+        "first-resolve-persist-empty.json",
+        "first-failure-retry-undo.json",
+        "keyboard-route.json"
+      ]
+    },
+    {
+      "criterion": "Responsive and accessible interaction",
+      "initial": 3,
+      "current": 5,
+      "observation": "Initial F01: visible View film wording was absent from its accessible name; related save labels also needed alignment. Initial F02: the short-phone primary action center hit the overlay. The repairs preserve visible wording in accessible names and separate feedback/actions. Keyboard Tab/Shift+Tab containment, Enter, Escape, useful return focus, 320/390/1440 layouts and 720×450 enlargement layout were exercised.",
+      "evidence": [
+        "first-detail-observations.json",
+        "keyboard-route.json",
+        "retest-feedback-controls.json",
+        "filter-and-enlargement.json"
+      ]
+    },
+    {
+      "criterion": "Frontend behavior",
+      "initial": 5,
+      "current": 5,
+      "observation": "All six films total 425 minutes; overlaps are exactly 11:40–12:10 (30 minutes) and 14:00–14:25 (25 minutes). The resolved test plan totals 310 minutes. A denied first save stays at zero; a denied Keep preserves both saved films. Visible retries, Undo and reload produce the correct durable result.",
+      "evidence": [
+        "first-six-details-and-plan.json",
+        "first-failure-retry-undo.json",
+        "retest-scroll-and-persistence.json"
+      ]
+    },
+    {
+      "criterion": "Fit to the brief",
+      "initial": 5,
+      "current": 5,
+      "observation": "The ordinary-language request produced a distinctive complete festival: six screening details, an editable personal day, explicit conflicts, resolution and remembered choices. The agent chose the name, visual direction and original fictional programme; the user supplied no routine design decisions.",
+      "evidence": [
+        "first-entry-observations.json",
+        "first-six-details-and-plan.json",
+        "first-resolve-persist-empty.json"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "state": "Film-card actions and their accessible names in the first loaded interface.",
+      "observation": "The visible View film button was named View details for [title]. Adjacent save controls inserted or replaced visible wording in their names.",
+      "consequence": "The visible and spoken action labels did not agree, making the same action harder to identify by its on-screen wording.",
+      "correction": "Keep the visible action phrase inside the accessible name, adding the film title as context.",
+      "repair": "The builder changed names to View film: [title], Add to my day: [title], and In my day: [title]. Remove from my day; the brand link also retains Design on film.",
+      "retest": "The independent keyboard route reached and activated these actual names, retained useful focus and completed a conflict decision and Undo.",
+      "evidence": [
+        "first-detail-observations.json",
+        "keyboard-route.json"
+      ],
+      "status": "repaired"
+    },
+    {
+      "id": "F02",
+      "state": "320×568 dialog after successful save and after denied storage write.",
+      "observation": "The floating notice covered the footer's save state and Add/In my day control. The failed-save capture records the primary button center hitting Try again rather than the primary action.",
+      "consequence": "Feedback obscured the selection state and the next primary toggle, reducing the usability and finish of the short-phone detail.",
+      "correction": "Place dialog feedback in normal footer flow above a separate action row, preserving Retry, Undo, Close and the primary control.",
+      "repair": "The builder added a stable footer feedback slot and separate action row.",
+      "retest": "Fresh denied first save → retry → successful save → immediate primary toggle while feedback remained → Undo → second overlapping film success all passed. Every visible footer-control center hit its own control. Focus remained on the primary save/toggle control. Resize to 390px and subsequent reload retained both films.",
+      "evidence": [
+        "first-narrow-conflict-detail.jpg",
+        "first-narrow-storage-failure.jpg",
+        "first-storage-failure.json",
+        "retest-narrow-failed-save.jpg",
+        "retest-narrow-retry-success.jpg",
+        "retest-narrow-conflict-success.jpg",
+        "retest-feedback-controls.json",
+        "retest-scroll-and-persistence.json"
+      ],
+      "status": "repaired"
+    }
+  ],
+  "journeys": [
+    {
+      "task": "Six details and saves",
+      "result": "All six distinct descriptions, times, rooms and save controls were inspected; the six-film plan totals 425 minutes.",
+      "evidence": "first-six-details-and-plan.json"
+    },
+    {
+      "task": "Overlaps and resolution",
+      "result": "Exact 30-minute and 25-minute overlaps; Keep The Shape of Everyday and Keep A City, Unfinished produce four films and 310 minutes with no overlaps.",
+      "evidence": "first-resolve-persist-empty.json"
+    },
+    {
+      "task": "Return and persistence",
+      "result": "Reload and a new-page visit retain the same four-film plan; phone alternative selection also persists.",
+      "evidence": "first-resolve-persist-empty.json"
+    },
+    {
+      "task": "Keyboard",
+      "result": "Tab/Shift+Tab remain in the modal; Enter saves, Escape returns to the film; keyboard Keep and Undo retain the relevant record focus.",
+      "evidence": "keyboard-route.json"
+    },
+    {
+      "task": "Empty and filtering",
+      "result": "Removing the final film exposes Explore the films; Studio returns two films, Hall 1 returns four, All rooms restores six.",
+      "evidence": "filter-and-enlargement.json"
+    },
+    {
+      "task": "Blocked storage",
+      "result": "Denied Add retains zero saved films; denied Keep retains both existing films; retries and Undo persist correctly.",
+      "evidence": "first-failure-retry-undo.json"
+    },
+    {
+      "task": "Repaired narrow feedback",
+      "result": "Failed save, retry, success, toggle, Undo and overlapping-film success are all independently operable at 320px.",
+      "evidence": "retest-feedback-controls.json"
+    }
+  ],
+  "interventions": [
+    {
+      "from": "Coordinator",
+      "phase": "After self-verified app",
+      "time": "2026-12-04T06:13:03.951449Z",
+      "request": "Make the verifier portable and rerun it against the actual installed skill.",
+      "impact": "Runtime selection and verification evidence; recorded by the builder."
+    },
+    {
+      "from": "Independent reviewer",
+      "phase": "After cold entry/detail inspection",
+      "recordedByBuilder": "2026-12-04T06:14:12.343303Z",
+      "request": "Align visible and accessible action wording (F01).",
+      "impact": "Accessible labels and focused regression assertions."
+    },
+    {
+      "from": "Independent reviewer",
+      "phase": "After actual 320px success/failure observation",
+      "observedAt": "2026-12-04T06:16:10.463Z",
+      "request": "Remove feedback overlap with the dialog action row (F02).",
+      "impact": "Dialog feedback placement; builder verified at 06:21:55.816Z, independent retest at 06:24:02.268Z."
+    }
+  ],
+  "experimentAssessment": {
+    "source": "docs/studies/festival/experiment.md",
+    "firstCompleteCapture": "2026-12-04T06:03:16.071Z",
+    "selfVerified": "2026-12-04T06:10:00Z",
+    "start": "2026-12-04T05:54:13Z",
+    "firstCompleteElapsedSeconds": 543.071,
+    "selfVerifiedElapsedSeconds": 947,
+    "installedSourceSnapshot": "docs/studies/festival/evidence/installed-skill-source/manifest.json",
+    "installedFiles": 22,
+    "observation": "The fresh builder used the actual installed skill and one ordinary-language brief. It chose the product direction and created the complete original fictional programme without coordinator design decisions before the first complete result. The independent review supplied two later repair requests; those remain explicit in this record."
+  },
+  "referencesAfterExploration": [
+    "docs/design-quality-rubric.md",
+    "docs/studies/festival/experiment.md",
+    "docs/studies/festival/experiment.json",
+    "docs/studies/festival/evidence/composition-thumbnails.jpg",
+    "docs/studies/festival/evidence/verification.json",
+    "docs/studies/festival/evidence/post-review/verification.json"
+  ],
+  "notes": [
+    "The review followed the builder's self-verified checkpoint, not its earlier first-complete candidate.",
+    "One locator initially searched the visible wording as the accessible name; the actual name was then read and the UI action completed. A later observation-capture typo was corrected without treating it as a product error.",
+    "The installed-source snapshot predates the later release guidance added in response to feedback-placement findings."
+  ]
+}

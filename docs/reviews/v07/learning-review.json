@@ -1,0 +1,492 @@
+{
+  "title": "Independent learning-product review — v0.7",
+  "reviewer": {
+    "kind": "independent agent review",
+    "agent": "/root/review_v07_learning",
+    "model": "GPT-6 Astra Pro",
+    "authorship": "Reviewed images and actual running apps; did not edit product source. Reported corrections were implemented by /root/margin_design, then independently retested."
+  },
+  "startedAt": "2026-12-04T05:52:38.219Z",
+  "completedAt": "2026-12-04T06:07:01Z",
+  "rubric": "docs/design-quality-rubric.md",
+  "criteria": [
+    "First impression",
+    "Composition",
+    "Typography",
+    "Assets and character",
+    "Finish across states",
+    "Discovery and completion",
+    "Continuity and control",
+    "Responsive and accessible interaction",
+    "Frontend behavior",
+    "Fit to the brief"
+  ],
+  "scoring": "Each criterion0–5; total=sum×2. First-pass visual marks remain separate from the completed browser review.",
+  "environment": {
+    "os": "Windows",
+    "browser": "Google Chrome157.0.8103.79",
+    "automation": [
+      "WebCodex browser-tools for exploratory desktop practice",
+      "Reviewer-authored Playwright scripts for narrow journeys"
+    ],
+    "viewports": [
+      [
+        1440,
+        1000
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        568
+      ]
+    ],
+    "additionalViewport": [
+      1280,
+      800
+    ],
+    "enlargement": "1440×1000 with document root font-size200%; DSA body text measured34.56px. This is a text-enlargement observation.",
+    "sourceRoot": "D:/projects/learn_cs/.productive-ui-v07/current"
+  },
+  "protocol": [
+    "Inspected delivered real desktop, phone and narrow screenshots, then relevant baseline captures.",
+    "Read implementation notes after the first visual inspection; read verifier code to locate fixtures, launch the original applications and identify entry routes.",
+    "Used independent browser contexts and a separate temporary Course Hub store for real UI journeys.",
+    "Preserved15 pre-repair images and first-pass findings before the builder changed the current captures.",
+    "Reported concrete geometry and fixture problems, then inspected the new images and independently reopened the repaired controls.",
+    "Scored the declared refined workflows from observed outcomes; supplied build/offline/continuity reports are identified separately."
+  ],
+  "firstPass": {
+    "reviewer_type": "independent-agent",
+    "reviewed_at": "2026-12-04T05:52:38.219Z",
+    "revision": "v0.7 current before independent-review repairs",
+    "rubric": "docs/design-quality-rubric.md",
+    "viewports": [
+      [
+        1440,
+        1000
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        568
+      ]
+    ],
+    "artifacts": "docs/reviews/v07/learning-firstpass/{coursehub,system-design,dsa}/current-*.jpg",
+    "observations": [
+      {
+        "id": "HUB-01",
+        "product": "coursehub",
+        "state": "current-narrow.jpg,320×568",
+        "criterion": [
+          "First impression",
+          "Composition"
+        ],
+        "observation": "First catalogue card begins at y=509.8125. The separate 教材 heading, search row and filter row leave only its upper edge in the first viewport.",
+        "consequence": "The saved lesson is clear, while the second main object, the catalogue, loses a complete entry on a short phone.",
+        "correction": "Combine the catalogue heading and search affordance within one existing row and reclaim roughly 60px; retain full input on demand.",
+        "firstpass_score": 4
+      },
+      {
+        "id": "HUB-02",
+        "product": "coursehub",
+        "state": "current-narrow.jpg,320×568",
+        "criterion": [
+          "Discovery and completion",
+          "Responsive and accessible interaction",
+          "Finish across states"
+        ],
+        "observation": "The final 學習方法 category is outside the visible horizontal strip; the sort control is visible at its end and there is no clear continuation cue in the image.",
+        "consequence": "A new user can infer that the four visible labels are the complete category list.",
+        "correction": "Expose all categories or provide a visible horizontal continuation affordance, with keyboard access.",
+        "firstpass_score": 4
+      },
+      {
+        "id": "SD-01",
+        "product": "system-design",
+        "state": "current-narrow.jpg and current-narrow-diagram.jpg,320×568",
+        "criterion": [
+          "First impression",
+          "Composition",
+          "Finish across states",
+          "Responsive and accessible interaction"
+        ],
+        "observation": "The reader top rows occupy about118px. Fixed .chapter-pagination occupies y494–568 (74px); the normal first frame's diagram begins around488px, behind that footer. In the aligned diagram frame the same footer covers the narrative.",
+        "consequence": "The interactive system is absent from the normal short-phone first frame, and reading the active explanation requires additional scroll against persistent chrome.",
+        "correction": "Move short-phone pagination into document flow and compress reader controls so the active diagram and its narrative gain unobstructed space.",
+        "firstpass_score": 4
+      },
+      {
+        "id": "DSA-01",
+        "product": "dsa",
+        "state": "current-narrow-reasoning.jpg,320×568",
+        "criterion": [
+          "Composition",
+          "Finish across states",
+          "Discovery and completion"
+        ],
+        "observation": "The question, open reasoning, practice, recall, notes and full next-unit destination form one continuous block with all three action controls in one row.",
+        "consequence": "The explanation flows directly into a concrete next action. Compared with before-narrow-reasoning.jpg, the fixed footer no longer separates the question from practice.",
+        "correction": null,
+        "firstpass_score": 5
+      },
+      {
+        "id": "HUB-03",
+        "product": "coursehub",
+        "state": "Initial desktop versus phone captures",
+        "observation": "Desktop sorting persisted into subsequent viewports while public names were assigned by DOM index. The38% record changed from 動作控制 to 槓鈴入門 and its icon/title association changed.",
+        "consequence": "The matched screenshots did not represent identical catalogue records.",
+        "correction": "Assign public names by stable course ID and reset server order before each viewport.",
+        "category": "Evidence fidelity"
+      }
+    ],
+    "scoring_note": "First-pass observations were captured before independent behavioral inspection finished; no combined total was assigned to unreviewed criteria."
+  },
+  "cases": [
+    {
+      "id": "coursehub",
+      "name": "Course Hub",
+      "brief": "Resume the saved lesson, distinguish recent and completed reading, and find another course through visible catalogue controls.",
+      "entry": "http://127.0.0.1:57880/",
+      "source": "D:/projects/learn_cs/.productive-ui-v07/current/coursehub",
+      "initialScores": [
+        4,
+        4,
+        5,
+        5,
+        4,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "initialTotal": null,
+      "latestScores": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "latestTotal": 100,
+      "latestReasons": [
+        "The complete saved title and blue resume action dominate desktop and phone. The 62% position connects the large daily workspace to an actual saved lesson. In the final320 px frame the first catalogue entry is also fully visible.",
+        "The daily reading and goal share one panel; desktop uses a clear two-column split. On phone 教材, sort and search occupy one 44 px heading row. The first card moved from y509.8125 to 445.8125, reclaiming64 px.",
+        "The long saved title wraps in full at 320 px; source title, position, course names and secondary recent-page text have distinct sizes and weights. No page overflow appeared at the declared widths or the desktop 200% root-font setting.",
+        "Blue navigation and actions, pale surfaces and consistent subject icons preserve the established Course Hub identity. Progress is carried by the entry's lower edge and text, making the catalogue's state part of its geometry.",
+        "Visited, completed and untouched entries remain visibly distinct. Search opens at the existing catalogue heading; Escape clears the query and restores focus. The final-category continuation is visible at 320 px and unnecessary at 390 px, where all categories fit.",
+        "Independently followed the saved resume action into the real System Design reader and used browser Back. Opened full-text search, selected a real DSA result and reached its reader. The last category was reached through the visible direction control and activated with Enter.",
+        "The source title and0.62 saved position matched the seeded learning store. Resume and browser Back preserved a useful home state. Search clear/refocus and sort cancellation/refocus worked from the relocated controls; supplied verification also covers persisted reordering.",
+        "Search and sort measured44 × 44 px on both phone widths. The category continuation measured44 px; its final category was hit-testable and keyboard-activatable. At 320 and390 px the full first course fit, with no horizontal document overflow.",
+        "Actual resume, full-text result navigation, category filtering and focus return completed in a temporary server-backed store with zero page errors. The capture fixture now maps names by course ID and resets order for each viewport, preserving title, icon and progress correspondence.",
+        "The result preserves the familiar catalogue, blue identity, notes and Course Agent entry while exposing saved reading as the main action. The extra search row and hidden final category were repaired without introducing a new vertical section."
+      ],
+      "actions": [
+        {
+          "path": "Category direction → final category → Enter",
+          "viewport": [
+            320,
+            568
+          ],
+          "passed": true,
+          "job": "cc6607eb32f24752b73690b2b3735fc7"
+        },
+        {
+          "path": "Resume saved source → actual System Design chapter → browser Back",
+          "viewport": [
+            320,
+            568
+          ],
+          "passed": true,
+          "job": "cc6607eb32f24752b73690b2b3735fc7"
+        },
+        {
+          "path": "Search open → Escape clear/focus → full-text result → actual DSA reader",
+          "viewport": [
+            320,
+            568
+          ],
+          "passed": true,
+          "job": "cc6607eb32f24752b73690b2b3735fc7"
+        },
+        {
+          "path": "Sort → Escape → focus return",
+          "viewport": [
+            320,
+            568
+          ],
+          "passed": true,
+          "job": "cc6607eb32f24752b73690b2b3735fc7"
+        },
+        {
+          "path": "Final row geometry, search recovery and final-category keyboard activation",
+          "viewports": [
+            [
+              320,
+              568
+            ],
+            [
+              390,
+              844
+            ]
+          ],
+          "passed": true,
+          "job": "40ad9587e6524561be8106a54dcfcb63"
+        }
+      ],
+      "repairs": [
+        {
+          "id": "HUB-01",
+          "result": "Heading, search and sort now share one44px row; first course top445.8125 and bottom544.0625 at320×568.",
+          "retested": true
+        },
+        {
+          "id": "HUB-02",
+          "result": "A visible direction control reveals the final category; its center was hit-testable and Enter filtered to the single learning-method course.",
+          "retested": true
+        },
+        {
+          "id": "HUB-03",
+          "result": "Public names are assigned by stable course ID, and server order is reset before each viewport. The38% record, 動作控制 label and layered icon now match in desktop/phone/narrow captures.",
+          "retested": true
+        }
+      ],
+      "gate": "Passed for the declared saved-reading and catalogue workflow.",
+      "errors": [],
+      "evidence": [
+        "docs/cases/products/coursehub/v07/current-desktop.jpg",
+        "docs/cases/products/coursehub/v07/current-phone.jpg",
+        "docs/cases/products/coursehub/v07/current-narrow.jpg"
+      ],
+      "baseline": "docs/cases/products/coursehub/v07/before-phone.jpg"
+    },
+    {
+      "id": "system-design",
+      "name": "System Design",
+      "brief": "Read a unit, inspect its live system diagram, step through a scenario, vary its workload and continue reading.",
+      "entry": "http://127.0.0.1:55776/system-design-notes/index.html#ch01-course-introduction",
+      "source": "D:/projects/learn_cs/.productive-ui-v07/current/system-design-notes",
+      "initialScores": [
+        4,
+        4,
+        5,
+        5,
+        4,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "initialTotal": null,
+      "latestScores": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "latestTotal": 100,
+      "latestReasons": [
+        "The pale lesson surface and dark system workspace provide a clear visual center. The final320 px first frame exposes the live graph and its Next/Play controls; at 390 px the diagram and complete active explanation are visible in the first reading frame.",
+        "The mobile header now occupies60 px instead of two rows totaling about 118 px. Pagination sits in document flow. In the aligned320 px diagram view, graph, complete explanation and step buttons are visible together, without a footer overlay.",
+        "Title, node role, live numeric value, step count and explanation have distinct reading roles. The compact graph retains legible labels at 320 px; long explanatory copy wraps without clipping. Desktop 200% root-font setting produced no document overflow.",
+        "The mint active-node outline, dark dotted workspace, restrained role icons and arrows form a technical identity grounded in the actual system. Desktop's four roles follow the processing sequence left to right; phone retains the connected topology.",
+        "Initial, next, reset and changed-condition states retain the same diagram frame. The relocated tools stay reachable while reading. The theme control works inside the drawer, applies dark mode, persists across reload and returns menu focus on Escape.",
+        "Independently used Next, changed the scenario condition, increased workload with ArrowRight and reset to the first step. Next-unit navigation reached the actual next unit through the in-flow destination.",
+        "Bookmark state survived reload. Unit and chapter view controls still changed the reading mode after relocation. Theme selection survived reload; next-unit navigation preserved a working lesson route.",
+        "At 320 px the toolbar is one 60 px row and the document does not overflow. Primary scene controls are44 px high in the inspected captures; keyboard workload adjustment moved1 to 2. Icon-only bookmark, completion and search controls retain explicit accessible names.",
+        "The independent scene, condition, workload, reset, bookmark and navigation paths completed with zero page errors. The relocated theme and reading-mode controls operated correctly. Supplied focused/offline continuity records remain linked separately.",
+        "The refinement preserves the existing reader, course navigation and real diagram while putting the working system ahead of persistent chrome. The short-phone obstruction identified in the first pass is resolved."
+      ],
+      "actions": [
+        {
+          "path": "Next → condition → ArrowRight workload1→2 → reset",
+          "viewport": [
+            320,
+            568
+          ],
+          "passed": true,
+          "job": "f1b5eccfd06c4aa4bfb2c22b2da92ead"
+        },
+        {
+          "path": "Bookmark → reload → in-flow next unit",
+          "viewport": [
+            320,
+            568
+          ],
+          "passed": true,
+          "job": "f1b5eccfd06c4aa4bfb2c22b2da92ead"
+        },
+        {
+          "path": "Relocated unit/chapter controls and desktop200% root-font setting",
+          "passed": true,
+          "job": "f1b5eccfd06c4aa4bfb2c22b2da92ead"
+        },
+        {
+          "path": "Drawer → dark theme → Escape/menu focus → reload/persistence → light theme",
+          "viewport": [
+            320,
+            568
+          ],
+          "passed": true,
+          "job": "188dcaf46b5e4033ad7d7455f5707abc"
+        }
+      ],
+      "repairs": [
+        {
+          "id": "SD-01",
+          "result": "Toolbar now60px; pagination position is static. Final narrow capture shows the complete active narrative and step controls without an overlay.",
+          "retested": true
+        }
+      ],
+      "gate": "Passed for the declared reading and live-diagram workflow.",
+      "errors": [],
+      "evidence": [
+        "docs/cases/products/system-design/v07/current-desktop.jpg",
+        "docs/cases/products/system-design/v07/current-phone.jpg",
+        "docs/cases/products/system-design/v07/current-narrow.jpg",
+        "docs/cases/products/system-design/v07/current-narrow-diagram.jpg"
+      ],
+      "baseline": "docs/cases/products/system-design/v07/before-narrow-diagram.jpg"
+    },
+    {
+      "id": "dsa",
+      "name": "Data Structures & Algorithms",
+      "brief": "Read one lesson, inspect its reasoning, complete the linked practice and return with saved learning state.",
+      "entry": "http://127.0.0.1:55776/data-structures-algorithms-notes/index.html#c01-contract",
+      "initialScores": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "initialTotal": null,
+      "latestScores": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "latestTotal": 100,
+      "actions": [
+        {
+          "path": "Reasoning → exercise → answer → correct feedback → finish set",
+          "viewport": [
+            320,
+            568
+          ],
+          "passed": true,
+          "job": "18c79e35e72f44ce967333ab21a63668"
+        },
+        {
+          "path": "Bookmark and exact note → saved feedback → reload → exact recovery",
+          "viewport": [
+            320,
+            568
+          ],
+          "passed": true,
+          "job": "18c79e35e72f44ce967333ab21a63668"
+        },
+        {
+          "path": "Keyboard disclosure → next unit → chapter/unit switching",
+          "viewport": [
+            320,
+            568
+          ],
+          "passed": true,
+          "job": "600c003792f8494c9210f13bde02a308"
+        },
+        {
+          "path": "200% root text enlargement",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "passed": true,
+          "textPixels": 34.56,
+          "scrollWidth": 1440,
+          "job": "600c003792f8494c9210f13bde02a308"
+        }
+      ],
+      "browser": "Google Chrome157.0.8103.79",
+      "errors": [],
+      "gate": "Passed for the declared reading-to-practice scope.",
+      "repairs": [],
+      "evidence": [
+        "docs/cases/products/dsa/v07/current-desktop.jpg",
+        "docs/cases/products/dsa/v07/current-phone.jpg",
+        "docs/cases/products/dsa/v07/current-narrow-reasoning.jpg"
+      ],
+      "baseline": "docs/cases/products/dsa/v07/before-narrow-reasoning.jpg",
+      "latestReasons": [
+        "Desktop and phone immediately read as an editorial lesson: cream paper, dark forest title, compact inline code and a clear reasoning question. The first useful action is reading; the green practice control leads the follow-through.",
+        "The question, disclosure, practice, recall, notes and complete next-unit destination form one continuous section. At 320 × 568 the open reasoning and all three action controls fit together without a fixed footer.",
+        "Chinese display, body and control roles remain distinct. Inline examples stay readable; full destination titles wrap. At 1440 px with200% root text, body text measured34.56 px and the document did not overflow.",
+        "Cream, forest green, restrained hairlines and monospace code create a coherent technical reading identity. The colored action strip gives the lesson's worked example a clear endpoint without competing illustration.",
+        "Closed and open reasoning, expanded notes, exercise submission, correct-answer feedback and completion retain readable spacing. The narrow selected block keeps the same order as desktop.",
+        "Independently opened reasoning, started the real linked exercise, entered the correct answer, observed 答對了 and finished the set; the app reported one answer and one independently correct result.",
+        "Independently saved an exact note and bookmark, reloaded, and recovered both. Next-unit navigation reached c01-big-o; switching chapter and unit modes retained the active reading route.",
+        "At 320 × 568, keyboard Enter operated the reasoning disclosure; visible next-unit and practice controls worked. Target grouping, names and saved-state feedback were inspected. Desktop 200% text reflow remained within1440 px.",
+        "The changed follow-through remained bound to the active lesson. The reviewer completed the real exercise and persistent-note paths with zero page errors. Supplied focused and continuity records additionally retain offline and export/import coverage.",
+        "The refinement keeps the existing cream-and-green reader and course content while removing the old separation between reasoning and practice. No material correction remained in the declared reading-to-practice scope."
+      ]
+    }
+  ],
+  "independentEvidence": "docs/reviews/v07/evidence/learning/independent-journeys.json",
+  "suppliedEvidence": [
+    {
+      "product": "coursehub",
+      "path": "docs/cases/products/coursehub/v07/verification.json",
+      "scope": "Focused browser journeys, stored progress refresh and persisted reordering."
+    },
+    {
+      "product": "system-design",
+      "path": "docs/cases/products/system-design/v07/verification.json",
+      "scope": "Focused scene paths plus normal/offline bookmark, note and export/import continuity."
+    },
+    {
+      "product": "dsa",
+      "path": "docs/cases/products/dsa/v07/verification.json",
+      "scope": "Focused reasoning/practice paths plus normal/offline bookmark, note and export/import continuity."
+    }
+  ],
+  "remainingCorrections": [],
+  "result": {
+    "casesReviewed": 3,
+    "allCompletionGatesPassed": true,
+    "totals": {
+      "coursehub": 100,
+      "system-design": 100,
+      "dsa": 100
+    }
+  }
+}

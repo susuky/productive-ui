@@ -40,6 +40,9 @@ Browser storage can throw; keep the write inside the error handling that control
 
 Verify a successful edit by leaving, returning, and reloading. Exercise the actual write failure once; confirm input remains and no saved message appears.
 
+Place feedback in the layout that owns the action. A dialog's save/error message belongs beside its footer controls, with room for both the message and retry. A fixed toast can cover those controls even when every element passes a contrast and target-size audit. This occurred during the Margin, Queue and fresh festival reviews. At the shortest supported viewport, trigger success, failure and Undo, then click the actual Save, Retry, navigation and Close controls while the message is present. Inspect their rendered bounds and pointer hit targets; confirm the intended control receives the action. Keep live announcements concise and avoid stealing focus after a routine save.
+
+
 ## Build controls with their behavior
 
 Start with links, buttons, labels, inputs, selects, and forms. Use the project's accessible primitives for dialogs, tabs, menus, and comboboxes. Style their supplied states. A form should submit from its normal keyboard route; a field error should identify its field and preserve entered text.
@@ -54,7 +57,7 @@ For continuous controls (comparison sliders, timeline scrubbers, chart brushes),
 
 A Fit action in an image or canvas tool should frame the content in the available visible working area, accounting for actual overlay controls. Keep original zoom and pan actions; verify that both compared views use the same transform. Inspect landscape, portrait, short viewports and the new fit after user manipulation.
 
-## Make responsive behavior real
+## Preserve the flow across available space
 
 Switch list/detail to a single-pane route when both panes lose useful width. Preserve the selected ID and return position across that switch. Use flexible tracks and `min-width: 0` where long content would force overflow. Exercise long CJK titles, enlarged text, a short viewport, and the active software keyboard. Keep completion actions reachable in each layout.
 
@@ -67,3 +70,10 @@ Acknowledge selection and typing promptly. Reserve media and placeholder geometr
 ## Finish one coherent flow
 
 Run existing build and relevant checks, then operate the rendered task through its saved result. Inspect default, selected, focused, pending, and failed states. Repair clipping, shifting alignment, weak contrast, and unfinished assets in the actual view. The handoff should show a working path, the important checks, and the code locations that own it.
+
+
+## Exercise the content's real geometry
+
+For an image, canvas, diagram, or zoomable document, replay the main action with inputs that differ in intrinsic size and aspect ratio. A small fixture can conceal a bad transform: the Squoosh study's technical image fitted correctly while its large photograph moved completely outside the phone. Keep the layout origin separate from scale and translation, and measure the transformed content inside the actual unobstructed area. Replay Fit, numeric zoom, pan, resize, and the original export after the repair.
+
+For a locally opened or offline deliverable, exercise that exact delivery path. A font that loads over HTTP may be rejected from a file URL. Keep licensed assets with the deliverable and choose a loading form that preserves the intended typography in its supported environment. Use the observed failed path to choose the fix.

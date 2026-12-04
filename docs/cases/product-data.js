@@ -2,433 +2,572 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "training-atlas.md",
-    "task": "Select a day. Open that day’s record.",
-    "beforeCommit": "0fe96212bd4aa18a52be62a695f461294683ff43",
-    "afterCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
+    "report": "products/atlas/v07/README.md",
+    "task": "Choose a night. See its place in the trend.",
+    "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
+    "afterCommit": "v0.7.0 source refinement; apply the published change.patch to the recorded baseline",
     "views": [
       {
         "id": "phone",
         "label": "Phone · 390 × 844",
         "width": 390,
         "height": 844,
-        "description": "night HRV with November 16 selected"
+        "description": "November 16 selected in the same HRV trend",
+        "before": "products/atlas/v07/before-phone.png",
+        "after": "products/atlas/v07/after-phone.png"
       },
       {
         "id": "desktop",
         "label": "Desktop · 1440 × 1000",
         "width": 1440,
         "height": 1000,
-        "description": "night HRV with November 16 selected"
+        "description": "the same task and fixture on desktop",
+        "before": "products/atlas/v07/before-desktop.png",
+        "after": "products/atlas/v07/after-desktop.png"
       },
       {
         "id": "narrow",
         "label": "Small phone · 320 × 568",
         "width": 320,
         "height": 568,
-        "description": "night HRV with November 16 selected"
+        "description": "the same task on a short narrow phone",
+        "before": "products/atlas/v07/before-narrow.png",
+        "after": "products/atlas/v07/after-narrow.png"
       }
     ],
-    "capture": "Same synthetic account, daily records, 28-day range, and selection action. The original summary stays on the latest day; the revised summary follows November 16.",
+    "capture": "Matched actual builds, original synthetic fixture, selected item, initial scroll, locale zh-TW, Asia/Taipei, and fixed browser time 2026-12-04T12:00:00Z. The Before state is the recorded source snapshot at this refinement’s start.",
     "changes": [
-      "The selected day drives the value, source, and sleep, measurement, and training links.",
-      "The value, range control, and chart form one panel. A retained point and line show the selection; the dashed baseline keeps its label.",
-      "Three related detail links share one row. Date labels remain visible on the phone chart."
+      "The selected reading, time range and chart form one coherent navy panel.",
+      "The phone health header owns Back and health actions; the 390 px curve starts at y325 instead of y443.",
+      "The 320 px range selector keeps its 44 px target while the complete curve fits in the first screen.",
+      "Selected-night sleep and measurement records begin with the reading; optional period controls open in place, with one phone return header."
     ],
     "checks": [
-      "Select a date by touch or keyboard; switch 7, 28, and 90 days, custom ranges, and days without data.",
-      "Open the actual sleep page for November 16. Use app return, browser Back/Forward, and reload; retain the range and selection.",
-      "Exercise HRV, resting heart rate, and recovery at 1440, 390, and 320 px."
+      "Nine metric/viewport combinations and three additional ranges.",
+      "Pointer, drag and keyboard selection; matching selected-day detail links.",
+      "Reload, browser Back/Forward, both app return controls, missing readings and retained history.",
+      "The nightly HRV destination displays the actual selected observation; context return preserves metric, date and range."
     ],
     "kept": "The existing navy and lime palette, navigation, metric typography, and source detail.",
-    "iteration": "Opening the real sleep page first exposed a destination that preferred the range end over the selected date. Independent review then found that native Back and reload lost a selection made by touch. The final version sends an explicit one-day destination and replaces the current route state as selection changes, keeping one history entry while scrubbing.",
-    "method": "A synthetic Alex account supplies 359 records across the same 30 days in both versions. Separately compiled apps use isolated preview services. Nine metric/viewport combinations, three range scenarios, existing trend regressions, and actual destination-and-return flows passed. The history regression begins without a selected parameter, makes a real selection, and then reloads or navigates.",
-    "review": "Visual and workflow inspection: accepted after independent review and repair. The reviewer replayed the failing touch context, browser Back/Forward, both app return controls, reload, range changes, and keyboard selection.",
+    "iteration": "The first candidate still retained two phone headers. Consolidating the navigation moved the curve 118 px earlier at 390 px. At 320 px, a redundant segmented period control initially remained beside the native selector; the final layout uses the selector alone.",
+    "method": "The same synthetic Alex account, 359 records, 28-day range and November 16 selection are served by separately compiled isolated apps. The 390 px plot grows from 220 to 240 px; the short 320 px plot uses 180 px so its complete axes fit above the bottom navigation.",
+    "review": "The independent agent review records first-look findings, completed browser tasks and the final per-criterion judgment. Original observations remain beside the repair retests.",
     "evidence": [
       {
-        "label": "Workflow observations",
-        "href": "products/atlas/workflow-results.json"
+        "label": "Independent review and repair retests",
+        "href": "../reviews/v07/products-review.md"
       },
       {
-        "label": "Interface audit",
-        "href": "products/atlas/interface-audit.json"
+        "label": "Matched measurements and audit",
+        "href": "products/atlas/v07/comparison.json"
       },
       {
         "label": "Applied source changes",
-        "href": "products/atlas/change.patch"
+        "href": "products/atlas/v07/change.patch"
       },
       {
-        "label": "Independent review",
-        "href": "products/atlas/independent-review.md"
+        "label": "Source and verification record",
+        "href": "products/atlas/v07/source.json"
       },
       {
-        "label": "Independent history replay",
-        "href": "products/atlas/independent-history-results.json"
+        "label": "Replay setup",
+        "href": "products/atlas/v07/README.md"
+      },
+      {
+        "label": "Earlier study",
+        "href": "training-atlas.md"
       }
     ]
   },
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "kanso.md",
-    "task": "Edit a record. Return to the same place.",
-    "beforeCommit": "f69436f92de7275d97e32547f33b1d297ac95ec8",
-    "afterCommit": "071185e0f42a4595464879f2927d1bc23129d1c1",
+    "report": "products/kanso/v07/README.md",
+    "task": "Read the database. Edit without losing your place.",
+    "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
+    "afterCommit": "v0.7.0 source refinement; apply the published change.patch to the recorded baseline",
     "views": [
       {
         "id": "phone",
-        "label": "Phone record · 390 × 844",
+        "label": "Phone · 390 × 844",
         "width": 390,
         "height": 844,
-        "description": "editing a database record"
-      },
-      {
-        "id": "list",
-        "label": "Phone list · 390 × 844",
-        "width": 390,
-        "height": 844,
-        "description": "the reading database"
+        "description": "the same reading database",
+        "before": "products/kanso/v07/before-phone.png",
+        "after": "products/kanso/v07/after-phone.png"
       },
       {
         "id": "desktop",
-        "label": "Desktop table · 1440 × 1000",
+        "label": "Desktop · 1440 × 1000",
         "width": 1440,
         "height": 1000,
-        "description": "the existing desktop database"
-      },
-      {
-        "id": "writing",
-        "label": "Document · 1440 × 1000",
-        "width": 1440,
-        "height": 1000,
-        "description": "the preserved document workspace"
-      }
-    ],
-    "capture": "Same built-in sample database and document, viewport, selected record, and initial scroll. The completed redesign was committed before this refinement.",
-    "changes": [
-      "The status value has the same field boundary and chevron as other editable properties, with a 44 px target.",
-      "Record/table switching joins the existing database toolbar. Full-page opening moves to the record header.",
-      "Save state, undo, redo, scheduling, and Done fit together in one footer row. Status and save text are at least 12 px."
-    ],
-    "checks": [
-      "Edit the thirteenth record with a long title; change status and date, save, and reopen.",
-      "Use Done or full-page editing and Back; recover the record, exact list scroll, and keyboard focus.",
-      "Replay at 390 × 844, 320 × 740, and 390 × 430, including a keyboard-sized viewport."
-    ],
-    "kept": "The calm green navigation, document composition, desktop table, and existing editing model.",
-    "iteration": "Natural-size review exposed a missing status-field boundary and a two-row footer. Follow-up checks caught focus moving to the new header action and an optional preference write emitting an error. The final version preserves Close focus and reuses the existing preference helper.",
-    "method": "Before and after compiled builds use the same original built-in content and an isolated SQLite copy. The new three-size record workflow, six existing density scenarios, and eight option-picker scenarios passed. The rendered audit has zero findings and zero manual paint cases for the default database and edit sheet at 320 and 390 px.",
-    "review": "Visual inspection: accepted. The independent reviewer reproduced long-title editing, status/theme changes, full-page return, keyboard opening, and Escape focus restoration.",
-    "evidence": [
-      {
-        "label": "Workflow observations",
-        "href": "products/kanso/workflow-results.json"
-      },
-      {
-        "label": "Interface audit",
-        "href": "products/kanso/interface-audit.json"
-      },
-      {
-        "label": "Applied source changes",
-        "href": "products/kanso/change.patch"
-      },
-      {
-        "label": "Independent review",
-        "href": "products/kanso/independent-review.md"
-      }
-    ]
-  },
-  {
-    "id": "markword",
-    "title": "Markword",
-    "report": "markword.md",
-    "task": "Find the document. Keep writing.",
-    "beforeCommit": "0206cdd4d002f82e7a0211cc9783b17cd576b167",
-    "afterCommit": "d4524bd41c2449e56aaa86a8f4d76d90a04752ce",
-    "views": [
-      {
-        "id": "phone",
-        "label": "Phone library · 390 × 844",
-        "width": 390,
-        "height": 844,
-        "description": "the document library with eight sample documents"
-      },
-      {
-        "id": "desktop",
-        "label": "Desktop library · 1440 × 1000",
-        "width": 1440,
-        "height": 1000,
-        "description": "the document library beside the current note"
+        "description": "the same task and fixture on desktop",
+        "before": "products/kanso/v07/before-desktop.png",
+        "after": "products/kanso/v07/after-desktop.png"
       },
       {
         "id": "narrow",
         "label": "Small phone · 320 × 568",
         "width": 320,
         "height": 568,
-        "description": "the library on a short narrow phone"
+        "description": "the same task on a short narrow phone",
+        "before": "products/kanso/v07/before-narrow.png",
+        "after": "products/kanso/v07/after-narrow.png"
       },
       {
-        "id": "writing",
-        "label": "Phone writing · 390 × 844",
+        "id": "record-phone",
+        "label": "Phone record · 390 × 844",
         "width": 390,
         "height": 844,
-        "description": "the existing writing workspace"
+        "description": "editing the same database record",
+        "before": "products/kanso/v07/before-record-phone.png",
+        "after": "products/kanso/v07/after-record-phone.png"
       },
       {
-        "id": "export-phone",
-        "label": "Phone export · 390 × 844",
-        "width": 390,
-        "height": 844,
-        "description": "the export menu with every format visible"
-      },
-      {
-        "id": "export-short",
-        "label": "Short export · 320 × 568",
+        "id": "record-narrow",
+        "label": "Small-phone record · 320 × 568",
         "width": 320,
         "height": 568,
-        "description": "the export menu with common formats in the initial view"
+        "description": "the same record editor",
+        "before": "products/kanso/v07/before-record-narrow.png",
+        "after": "products/kanso/v07/after-record-narrow.png"
       }
     ],
-    "capture": "Eight original sample documents, the same current note, ordering, saved state, and 330-word content. Captures wait for the library, save indicator, and word count.",
+    "capture": "Matched actual builds, original synthetic fixture, selected item, initial scroll, locale zh-TW, Asia/Taipei, and fixed browser time 2026-12-04T12:00:00Z. The Before state is the recorded source snapshot at this refinement’s start.",
     "changes": [
-      "Document titles increase from 13 to 14 px, wrap to two lines, and have more width on desktop. Folder and tag metadata share a readable line.",
-      "Folder and tag filters open beside search; selected filters remain visible. New-document creation is available inside the phone library.",
-      "The 390 px phone shows seven complete document entries instead of five. The existing writing canvas keeps its warm visual style.",
-      "Export preview shares the menu heading. Common formats come before ZIP archives, with concise descriptions where they distinguish output."
+      "A single navigation pane is the first-use default; the secondary list and existing saved preferences remain available.",
+      "The active desktop editor gains 279 px of width with a clearer title and 15 px record text.",
+      "View, record/table mode, Tools and New share the phone toolbar; the editor begins 36 px earlier."
     ],
     "checks": [
-      "Search titles and body text; combine folder, tag, and favorite filters; clear, close, and restore them after reload.",
-      "Create from an empty filtered list, write and save, reopen the library, and find the new document.",
-      "Replay touch, keyboard, undo, document switching, and actual Markdown download at desktop, 390, and 320 px.",
-      "Download Markdown, preview and change layout, restore keyboard focus, and run the existing HTML-to-PDF/Word and asset-export regressions."
+      "Long-title record, status and date changes, backend saving, and reopening at three phone sizes.",
+      "Return from sheet and full-page editing with the same record, scroll position and focus.",
+      "Records/table switching, other fields, reload and failed preference storage; bounded Tools and view choices."
     ],
-    "kept": "The warm paper palette, serif writing surface, rich editor, import/export features, outline width, and local saving model.",
-    "iteration": "A new document created from filtered results initially disappeared when the library reopened: the old search preference had survived the component closing. Creation now updates both the visible filter state and the existing saved preference. A later audit corrected the selected-text contrast and 11 px feedback.",
-    "method": "The before revision and revised app use separate frontend servers with one isolated fixture API. Matched views cover 1440 × 1000, 1280 × 720, 390 × 844, and 320 × 568. Twenty-five browser checks were exercised; thirteen affected library checks were rerun after the creation fix. The final six-view interface audit has zero findings and zero manual paint cases. A further fourteen export scenarios passed. On a 390 px phone the entire 647 px export menu fits; at 320 px its content height falls from 878 to 647 px while retaining 44 px actions.",
-    "review": "Visual inspection: accepted. A separate reviewer completed search, create/edit/undo, saving and reopening, combined filters, touch use, and a real Markdown download. The writing UI was judged cohesive at natural size. A final root visual review accepted the compact export menu at 320 px; its new browser regression and existing export checks passed.",
+    "kept": "The calm green navigation, document composition, desktop table, and existing editing model.",
+    "iteration": "Actual short-window use exposed a long view name covering the presentation switch and a Tools panel extending below the dock. The final layout contains the label and scrolls both the panel and its nested view choices within the available space.",
+    "method": "The baseline records the user’s existing working tree, preserved with its patch and additional source files. The isolated builds use the original two-record catalogue; separate workflow tests use twenty synthetic records to exercise deep-list return. The final nested-view-menu branch is included in the independent review.",
+    "review": "The independent agent review records first-look findings, completed browser tasks and the final per-criterion judgment. Original observations remain beside the repair retests.",
     "evidence": [
       {
-        "label": "Matched measurements",
-        "href": "products/markword/comparison.json"
+        "label": "Independent review and repair retests",
+        "href": "../reviews/v07/products-review.md"
       },
       {
-        "label": "Interface audit",
-        "href": "products/markword/interface-audit.json"
-      },
-      {
-        "label": "Independent review",
-        "href": "products/markword/independent-review.md"
+        "label": "Matched measurements and audit",
+        "href": "products/kanso/v07/comparison.json"
       },
       {
         "label": "Applied source changes",
-        "href": "products/markword/change.patch"
+        "href": "products/kanso/v07/change.patch"
       },
       {
-        "label": "Export workflow and audit",
-        "href": "products/markword/export-results.json"
+        "label": "Source and verification record",
+        "href": "products/kanso/v07/source.json"
+      },
+      {
+        "label": "Replay setup",
+        "href": "products/kanso/v07/README.md"
+      },
+      {
+        "label": "Earlier study",
+        "href": "kanso.md"
+      }
+    ]
+  },
+  {
+    "id": "markword",
+    "title": "Markword",
+    "report": "products/markword/v07/README.md",
+    "task": "Open the document. Stay with the thought.",
+    "beforeCommit": "d4524bd41c2449e56aaa86a8f4d76d90a04752ce",
+    "afterCommit": "v0.7.0 source refinement; apply the published change.patch to the recorded baseline",
+    "views": [
+      {
+        "id": "phone",
+        "label": "Phone · 390 × 844",
+        "width": 390,
+        "height": 844,
+        "description": "writing the same 330-word document",
+        "before": "products/markword/v07/before-phone.png",
+        "after": "products/markword/v07/after-phone.png"
+      },
+      {
+        "id": "desktop",
+        "label": "Desktop · 1440 × 1000",
+        "width": 1440,
+        "height": 1000,
+        "description": "the same task and fixture on desktop",
+        "before": "products/markword/v07/before-desktop.png",
+        "after": "products/markword/v07/after-desktop.png"
+      },
+      {
+        "id": "narrow",
+        "label": "Small phone · 320 × 568",
+        "width": 320,
+        "height": 568,
+        "description": "the same task on a short narrow phone",
+        "before": "products/markword/v07/before-narrow.png",
+        "after": "products/markword/v07/after-narrow.png"
+      },
+      {
+        "id": "library-phone",
+        "label": "Phone library · 390 × 844",
+        "width": 390,
+        "height": 844,
+        "description": "the original eight-document library",
+        "before": "products/markword/v07/before-library-phone.png",
+        "after": "products/markword/v07/after-library-phone.png"
+      },
+      {
+        "id": "library-desktop",
+        "label": "Desktop library · 1440 × 1000",
+        "width": 1440,
+        "height": 1000,
+        "description": "the original document library and writing workspace",
+        "before": "products/markword/v07/before-library-desktop.png",
+        "after": "products/markword/v07/after-library-desktop.png"
+      },
+      {
+        "id": "library-narrow",
+        "label": "Small-phone library · 320 × 568",
+        "width": 320,
+        "height": 568,
+        "description": "the same library on a narrow phone",
+        "before": "products/markword/v07/before-library-narrow.png",
+        "after": "products/markword/v07/after-library-narrow.png"
+      }
+    ],
+    "capture": "Matched actual builds, original synthetic fixture, selected item, initial scroll, locale zh-TW, Asia/Taipei, and fixed browser time 2026-12-04T12:00:00Z. The Before state is the recorded source snapshot at this refinement’s start.",
+    "changes": [
+      "The writing page begins below a single 56 px document bar; Save, Export and the labeled Tools action remain visible.",
+      "The initial toolbar preference is collapsed on desktop and phone, and existing preferences are preserved.",
+      "Phone writing space gains 52 px of height. Task checkboxes and table resize handles have 24 px targets."
+    ],
+    "checks": [
+      "Edit, explicitly save, verify stored text, open Tools, switch Source/Write, collapse and reload.",
+      "Search the library, open another document, return, and download the actual Markdown file.",
+      "Desktop, phone, short windows, and existing table drag, undo, cancel and keyboard-resize behavior."
+    ],
+    "kept": "The warm paper palette, serif writing surface, rich editor, import/export features, outline width, and local saving model.",
+    "iteration": "The initial toolbar preference alone left the phone toolbar visible because its CSS forced a second row. The final phone layout honors the same preference and retains a labeled Tools entry. Larger table handles were checked against the existing drag/undo regression.",
+    "method": "The same eight original sample documents and 330-word current note run in separately compiled frontends with an isolated fixture API. Four browser tests cover the three writing-tool sizes and the existing table-resize workflow. Reading type and article content are unchanged.",
+    "review": "The independent agent review records first-look findings, completed browser tasks and the final per-criterion judgment. Original observations remain beside the repair retests.",
+    "evidence": [
+      {
+        "label": "Independent review and repair retests",
+        "href": "../reviews/v07/products-review.md"
+      },
+      {
+        "label": "Matched measurements and audit",
+        "href": "products/markword/v07/comparison.json"
+      },
+      {
+        "label": "Applied source changes",
+        "href": "products/markword/v07/change.patch"
+      },
+      {
+        "label": "Source and verification record",
+        "href": "products/markword/v07/source.json"
+      },
+      {
+        "label": "Replay setup",
+        "href": "products/markword/v07/README.md"
+      },
+      {
+        "label": "Earlier study",
+        "href": "markword.md"
       }
     ]
   },
   {
     "id": "coursehub",
     "title": "Course Hub",
-    "report": "coursehub.md",
-    "task": "Resume the goal. Find the next course.",
-    "beforeCommit": "9e15f980e5a9b58b927a3cec1943a3061a8afd8f",
-    "afterCommit": "f97d082d0b598ca2f9bfe80de4dd8ab200b526eb",
+    "report": "products/coursehub/v07/notes.md",
+    "task": "Pick up the exact page you were reading.",
+    "beforeCommit": "Actual Windows working-tree snapshot,2026-12-04; original source state is recorded in source.json",
+    "afterCommit": "v0.7.0 isolated implementation; exact incremental change.patch",
     "views": [
       {
         "id": "phone",
         "label": "Phone · 390 × 844",
         "width": 390,
         "height": 844,
-        "description": "the same learning goal, long source title and nine original catalogue labels"
+        "description": "Same original fixture, selection and viewport",
+        "before": "products/coursehub/v07/before-phone.jpg",
+        "after": "products/coursehub/v07/current-phone.jpg"
       },
       {
         "id": "desktop",
         "label": "Desktop · 1440 × 1000",
         "width": 1440,
         "height": 1000,
-        "description": "the same learning goal, long source title and nine original catalogue labels"
+        "description": "Same original fixture, selection and viewport",
+        "before": "products/coursehub/v07/before-desktop.jpg",
+        "after": "products/coursehub/v07/current-desktop.jpg"
+      },
+      {
+        "id": "narrow",
+        "label": "Small phone · 320 × 568",
+        "width": 320,
+        "height": 568,
+        "description": "Same original fixture, selection and viewport",
+        "before": "products/coursehub/v07/before-narrow.jpg",
+        "after": "products/coursehub/v07/current-narrow.jpg"
       }
     ],
-    "capture": "Same original goal, source title, catalogue entries, viewport and initial scroll. Before loads the saved original stylesheet; after uses the final CSS.",
+    "capture": "Actual running Windows application and original public fixture, at matched1440×1000,390×844 and320×568 viewports. Existing owner source was preserved in isolated baseline/current copies.",
     "changes": [
-      "The primary action and lesson source share one row. The source keeps a 44 px phone target and truncates long titles within its space.",
-      "Quieter header actions and a single category row bring the first phone course 143 px earlier. Three complete entries fit instead of two.",
-      "Actual course entry now serves its published assets and offline edition. Catalogue indexing warms in the background while reading remains available."
+      "The complete saved lesson title leads the workspace, with its real reading position and direct resume action.",
+      "Visited courses show the saved page and resume it. Directory access remains in the same entry.",
+      "Search and sort share the catalogue heading. The first 320 px course appears64 px earlier, and the category continuation exposes the last category."
     ],
     "checks": [
-      "Use categories, search, sorting with cancellation and notes in before/after desktop and phone views.",
-      "Enter System Design and DSA from Course Hub; navigate, search an exact topic, reload notes and bookmarks, and switch reading views.",
-      "Check long titles at 320, 390 and 1440 px; exercise asset downloads, offline HTML and reading during a slow first index."
+      "7 focused browser journeys passed across desktop, phone and narrow viewports; zero browser errors.",
+      "Resume, navigation and persistent state were exercised through real application controls.",
+      "Original working-tree status remained unchanged; exact source changes and reproduction commands are public."
     ],
-    "kept": "The blue identity, recognizable course icons, catalogue cards, full search, notes, learning workspace and agent entry.",
-    "iteration": "A long saved lesson title overlapped the primary action after the first compact layout. Independent capture review caught it; the final source link can shrink and truncate while retaining a 44 px target. Real course entry also exposed missing asset routes and startup waiting for catalogue indexing.",
-    "method": "Original public fixtures are applied to the actual rendered app. Final paired geometry is measured after fonts are ready. Four catalogue flows, four real course-entry flows, three long-title widths and two focused server regressions passed. The final origin's published assets, offline downloads and MCP endpoints were checked again. The before stylesheet was saved from the existing working copy; prior uncommitted changes were retained in both captures, and the published patch isolates this task.",
-    "review": "Independent visual inspection: accepted for case publication. The reviewer examined all four final captures and recorded workflow results; the implementation author executed the interactions.",
+    "kept": "The blue identity, course icons, catalogue, full-text search, learning goal and Course Agent entry.",
+    "iteration": "Independent review found a hidden last category and a redundant search row. Visible continuation and inline search now keep the entire first course in the 320 px frame. Capture labels use stable course IDs at every width.",
+    "method": "Read source.json for the exact existing working-tree baseline; change.patch is incremental to that snapshot. verification.json records actual browser operations. Screenshots contain the original demonstration prose rendered by the application.",
+    "review": "The independent agent review records first-look findings, completed browser tasks and the final per-criterion judgment. Original observations remain beside the repair retests.",
     "evidence": [
       {
-        "label": "Matched measurements",
-        "href": "products/coursehub/comparison.json"
+        "label": "Independent review and repair retests",
+        "href": "../reviews/v07/learning-review.md"
       },
       {
-        "label": "Workflow observations",
-        "href": "products/coursehub/workflow-results.json"
+        "label": "Workflow verification",
+        "href": "products/coursehub/v07/verification.json"
       },
       {
-        "label": "Long-title regression",
-        "href": "products/coursehub/long-source-results.json"
-      },
-      {
-        "label": "Server test output",
-        "href": "products/coursehub/server-regressions.txt"
-      },
-      {
-        "label": "Final service checks",
-        "href": "products/coursehub/service-results.json"
+        "label": "Original fixture",
+        "href": "products/coursehub/v07/fixtures.json"
       },
       {
         "label": "Applied source changes",
-        "href": "products/coursehub/change.patch"
+        "href": "products/coursehub/v07/change.patch"
       },
       {
-        "label": "Independent visual review",
-        "href": "products/coursehub/independent-review.md"
+        "label": "Source and original working-tree state",
+        "href": "products/coursehub/v07/source.json"
       },
       {
-        "label": "Live search and open",
-        "href": "products/coursehub/production-search.json"
+        "label": "Earlier published case",
+        "href": "coursehub.md"
       }
     ]
   },
   {
     "id": "system-design",
     "title": "System Design",
-    "report": "system-design.md",
-    "task": "Read the explanation. Step through the system.",
-    "beforeCommit": "38af82367b0fe50a93fd05c12343ca75f2aa8263",
-    "afterCommit": "31a01cca246d538e8013ab69ecabfdc5a5283107",
+    "report": "products/system-design/v07/notes.md",
+    "task": "See the system. Step through its behavior.",
+    "beforeCommit": "Actual Windows working-tree snapshot,2026-12-04; original source state is recorded in source.json",
+    "afterCommit": "v0.7.0 isolated implementation; exact incremental change.patch",
     "views": [
       {
         "id": "phone",
         "label": "Phone · 390 × 844",
         "width": 390,
         "height": 844,
-        "description": "the first topic with an original background-job explanation and scene narrative"
+        "description": "Same original fixture, selection and viewport with the diagram aligned",
+        "before": "products/system-design/v07/before-phone-diagram.jpg",
+        "after": "products/system-design/v07/current-phone-diagram.jpg"
       },
       {
         "id": "desktop",
         "label": "Desktop · 1440 × 1000",
         "width": 1440,
         "height": 1000,
-        "description": "the first topic with an original background-job explanation and scene narrative"
+        "description": "Same original fixture, selection and viewport with the diagram aligned",
+        "before": "products/system-design/v07/before-desktop-diagram.jpg",
+        "after": "products/system-design/v07/current-desktop-diagram.jpg"
+      },
+      {
+        "id": "narrow",
+        "label": "Small phone · 320 × 568",
+        "width": 320,
+        "height": 568,
+        "description": "Same original fixture, selection and viewport with the diagram aligned",
+        "before": "products/system-design/v07/before-narrow-diagram.jpg",
+        "after": "products/system-design/v07/current-narrow-diagram.jpg"
+      },
+      {
+        "id": "reading-phone",
+        "label": "Reading · phone · 390 × 844",
+        "width": 390,
+        "height": 844,
+        "description": "The same initial reading position",
+        "before": "products/system-design/v07/before-phone.jpg",
+        "after": "products/system-design/v07/current-phone.jpg"
+      },
+      {
+        "id": "reading-desktop",
+        "label": "Reading · desktop · 1440 × 1000",
+        "width": 1440,
+        "height": 1000,
+        "description": "The same initial reading position",
+        "before": "products/system-design/v07/before-desktop.jpg",
+        "after": "products/system-design/v07/current-desktop.jpg"
+      },
+      {
+        "id": "reading-narrow",
+        "label": "Reading · small phone · 320 × 568",
+        "width": 320,
+        "height": 568,
+        "description": "The same initial reading position",
+        "before": "products/system-design/v07/before-narrow.jpg",
+        "after": "products/system-design/v07/current-narrow.jpg"
       }
     ],
-    "capture": "Same first topic, original fixture paragraphs, diagram state and viewport. Before reconstructs the bundle with saved original reader and scene CSS; after uses the tested final CSS.",
+    "capture": "Actual running Windows application and original public fixture, at matched1440×1000,390×844 and320×568 viewports. Existing owner source was preserved in isolated baseline/current copies.",
     "changes": [
-      "The desktop reader uses the named sidebar outline and removes a duplicate numbered strip. The first heading starts 64 px earlier.",
-      "Reader controls use 14 px text on desktop and 13 px on a phone, retaining 44 px targets. Sidebar labels become easier to read.",
-      "Playback and numbered step selection share one desktop row. Scene controls have 44 px targets and wrap on a phone."
+      "Playback sits immediately above the diagram in both reading order and layout.",
+      "Linear four-role diagrams run left to right on desktop; branching topology remains intact.",
+      "Stronger active-node borders, clearer labels and larger compact text preserve the reader’s visual identity.",
+      "The phone toolbar occupies one60 px row; in-flow pagination keeps the complete active diagram explanation visible."
     ],
     "checks": [
-      "Use next, previous, direct step selection, reset, play and pause at desktop and phone widths.",
-      "Save bookmarks and notes, export and import into a fresh context, and merge an older export after removing a bookmark.",
-      "Read index and offline editions at 1440, 390 and 320 px; repeat chapter and exact-topic navigation through the actual Course Hub entry."
+      "6 focused browser journeys passed across desktop, phone and narrow viewports; zero browser errors.",
+      "Six additional normal/offline continuity cases passed, including notes, bookmarks, export/import and removal merging.",
+      "Resume, navigation and persistent state were exercised through real application controls.",
+      "Original working-tree status remained unchanged; exact source changes and reproduction commands are public."
     ],
-    "kept": "The cool reading surface, green outline, body typography, responsive diagrams, phone composition and offline/progress model.",
-    "iteration": "The first pass reclaimed the duplicate navigation row but still left scene playback and step selection on separate desktop rows. The next pass joined them while preserving touch targets. Real host entry then exposed missing published asset routes, repaired in Course Hub before repeating the reading flow.",
-    "method": "Public captures use original lesson copy in the actual app structure. Geometry compares the same original first topic and includes visible heading rectangles. Six continuity cases, two real-host reading flows and two viewport scene-playback checks passed for this course.",
-    "review": "Independent visual inspection: accepted for case publication. All four final captures and the recorded continuity, host-entry and playback results were examined; the author ran those interactions.",
+    "kept": "The pale reader, green controls, original diagrams and narrative, chapter navigation, progress and offline edition.",
+    "iteration": "Independent review found that stacked reading controls and fixed pagination obscured the320 px diagram. A single60 px toolbar and in-flow next-unit navigation expose the actual system; theme remains in the existing menu.",
+    "method": "Read source.json for the exact existing working-tree baseline; change.patch is incremental to that snapshot. verification.json records actual browser operations. Screenshots contain the original demonstration prose rendered by the application.",
+    "review": "The independent agent review records first-look findings, completed browser tasks and the final per-criterion judgment. Original observations remain beside the repair retests.",
     "evidence": [
       {
-        "label": "Matched measurements",
-        "href": "products/system-design/comparison.json"
+        "label": "Independent review and repair retests",
+        "href": "../reviews/v07/learning-review.md"
       },
       {
-        "label": "Real-entry workflows",
-        "href": "products/system-design/workflow-results.json"
+        "label": "Workflow verification",
+        "href": "products/system-design/v07/verification.json"
       },
       {
-        "label": "Reading continuity",
-        "href": "products/system-design/continuity-results.txt"
-      },
-      {
-        "label": "Playback checks",
-        "href": "products/system-design/playback-results.json"
+        "label": "Original fixture",
+        "href": "products/system-design/v07/fixtures.json"
       },
       {
         "label": "Applied source changes",
-        "href": "products/system-design/change.patch"
+        "href": "products/system-design/v07/change.patch"
       },
       {
-        "label": "Independent visual review",
-        "href": "products/system-design/independent-review.md"
+        "label": "Source and original working-tree state",
+        "href": "products/system-design/v07/source.json"
+      },
+      {
+        "label": "Earlier published case",
+        "href": "system-design.md"
       }
     ]
   },
   {
     "id": "dsa",
     "title": "DSA",
-    "report": "dsa.md",
-    "task": "Work through a topic. Keep your place.",
-    "beforeCommit": "be7996be6725d15e42fecf39f885508bad447d7a",
-    "afterCommit": "9b724801b551f93d56c43160092bfbd20490617a",
+    "report": "products/dsa/v07/notes.md",
+    "task": "Reason through it. Put the idea into practice.",
+    "beforeCommit": "Actual Windows working-tree snapshot,2026-12-04; original source state is recorded in source.json",
+    "afterCommit": "v0.7.0 isolated implementation; exact incremental change.patch",
     "views": [
       {
         "id": "phone",
         "label": "Phone · 390 × 844",
         "width": 390,
         "height": 844,
-        "description": "the first topic with original paragraphs and a duplicate-maximum exercise"
+        "description": "Same original fixture, selection and viewport with reasoning open",
+        "before": "products/dsa/v07/before-phone-reasoning.jpg",
+        "after": "products/dsa/v07/current-phone-reasoning.jpg"
       },
       {
         "id": "desktop",
         "label": "Desktop · 1440 × 1000",
         "width": 1440,
         "height": 1000,
-        "description": "the first topic with original paragraphs and a duplicate-maximum exercise"
+        "description": "Same original fixture, selection and viewport with reasoning open",
+        "before": "products/dsa/v07/before-desktop-reasoning.jpg",
+        "after": "products/dsa/v07/current-desktop-reasoning.jpg"
+      },
+      {
+        "id": "narrow",
+        "label": "Small phone · 320 × 568",
+        "width": 320,
+        "height": 568,
+        "description": "Same original fixture, selection and viewport with reasoning open",
+        "before": "products/dsa/v07/before-narrow-reasoning.jpg",
+        "after": "products/dsa/v07/current-narrow-reasoning.jpg"
+      },
+      {
+        "id": "reading-phone",
+        "label": "Reading · phone · 390 × 844",
+        "width": 390,
+        "height": 844,
+        "description": "The same initial reading position",
+        "before": "products/dsa/v07/before-phone.jpg",
+        "after": "products/dsa/v07/current-phone.jpg"
+      },
+      {
+        "id": "reading-desktop",
+        "label": "Reading · desktop · 1440 × 1000",
+        "width": 1440,
+        "height": 1000,
+        "description": "The same initial reading position",
+        "before": "products/dsa/v07/before-desktop.jpg",
+        "after": "products/dsa/v07/current-desktop.jpg"
+      },
+      {
+        "id": "reading-narrow",
+        "label": "Reading · small phone · 320 × 568",
+        "width": 320,
+        "height": 568,
+        "description": "The same initial reading position",
+        "before": "products/dsa/v07/before-narrow.jpg",
+        "after": "products/dsa/v07/current-narrow.jpg"
       }
     ],
-    "capture": "Same original heading, three paragraphs, exercise, selected topic and viewport. Before loads the saved original reader and topic-player CSS; after uses the tested final CSS.",
+    "capture": "Actual running Windows application and original public fixture, at matched1440×1000,390×844 and320×568 viewports. Existing owner source was preserved in isolated baseline/current copies.",
     "changes": [
-      "A duplicate desktop unit strip is removed where the named sidebar outline is present. The first heading starts 64 px earlier.",
-      "Toolbar text increases to 14 px on desktop and 13 px on a phone. Larger sidebar labels wrap naturally.",
-      "Existing playback layout is retained; legacy and topic-player controls gain 44 px targets, with 13 px topic-player text."
+      "Reasoning, practice, recall, notes and next-unit navigation form one continuous lesson section.",
+      "Practice owns the primary action. Recall and notes stay alongside it in one row, including at320px.",
+      "Next-unit navigation sits in the reading flow with its complete destination title."
     ],
     "checks": [
-      "Exercise both algorithm and topic players: next, previous, jump, reset, play and pause on desktop and phone.",
-      "Save and reopen notes and bookmarks, export to a fresh context, and merge an older export after bookmark removal.",
-      "Check index and offline editions at 1440, 390 and 320 px, then navigate and search through the real Course Hub entry."
+      "6 focused browser journeys passed across desktop, phone and narrow viewports; zero browser errors.",
+      "Six additional normal/offline continuity cases passed, including notes, bookmarks, export/import and removal merging.",
+      "Resume, navigation and persistent state were exercised through real application controls.",
+      "Original working-tree status remained unchanged; exact source changes and reproduction commands are public."
     ],
-    "kept": "The warm paper palette, green outline, body text, exercise treatment, compact phone reader and existing desktop playback layout.",
-    "iteration": "Review focused the desktop change on repeated navigation while keeping the already compact phone layout. Follow-up checks exercised both player renderers, where target sizing needed different CSS rules. The final host-entry replay also verified the shared Course Hub asset-route repair.",
-    "method": "Original fixture prose is applied to the actual first-topic DOM. The separate geometry file compares the same original topic and excludes hidden headings. Six continuity cases, two real-host reading flows and two viewport checks covering both player renderers passed.",
-    "review": "Independent visual inspection: accepted for case publication. The reviewer inspected all four final captures, corrected an exercise-fixture selector before recapture, and examined the author's workflow results.",
+    "kept": "Cream paper, forest green navigation, Chinese reading measure, exercises, saved notes, bookmarks and offline reading.",
+    "iteration": "Two real desktop compositions were evaluated. The inline sequence preserves code width and reading order; its320px actions were then corrected into one row.",
+    "method": "Read source.json for the exact existing working-tree baseline; change.patch is incremental to that snapshot. verification.json records actual browser operations. Screenshots contain the original demonstration prose rendered by the application.",
+    "review": "The independent agent review records first-look findings, completed browser tasks and the final per-criterion judgment. Original observations remain beside the repair retests.",
     "evidence": [
       {
-        "label": "Matched measurements",
-        "href": "products/dsa/comparison.json"
+        "label": "Independent review and repair retests",
+        "href": "../reviews/v07/learning-review.md"
       },
       {
-        "label": "Real-entry workflows",
-        "href": "products/dsa/workflow-results.json"
+        "label": "Workflow verification",
+        "href": "products/dsa/v07/verification.json"
       },
       {
-        "label": "Reading continuity",
-        "href": "products/dsa/continuity-results.txt"
-      },
-      {
-        "label": "Playback checks",
-        "href": "products/dsa/playback-results.json"
+        "label": "Original fixture",
+        "href": "products/dsa/v07/fixtures.json"
       },
       {
         "label": "Applied source changes",
-        "href": "products/dsa/change.patch"
+        "href": "products/dsa/v07/change.patch"
       },
       {
-        "label": "Independent visual review",
-        "href": "products/dsa/independent-review.md"
+        "label": "Source and original working-tree state",
+        "href": "products/dsa/v07/source.json"
+      },
+      {
+        "label": "Earlier published case",
+        "href": "dsa.md"
       }
     ]
   }

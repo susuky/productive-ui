@@ -36,6 +36,12 @@ Use system text roles and accommodate Dynamic Type through flexible layouts. Che
 
 Apple's current [accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility) lists 44 × 44 pt as the default iOS/iPadOS control size. Start with that comfortable target for important touch actions and inspect spacing between neighbors. Check safe areas, software keyboard overlap, VoiceOver names, and focus after modal dismissal.
 
+### Worked native flow: library → detail → edit
+
+For a SwiftUI library, model selection by the record's stable ID. Use [NavigationSplitView](https://developer.apple.com/documentation/swiftui/navigationsplitview) with a selection-aware list and detail; it coordinates columns and collapses navigation for narrow sizes. Keep the draft with its record, separate from navigation selection. Put creation and occasional commands in the existing toolbar, and record-specific commands beside the record. Use a sheet for a bounded edit with the project's established save/cancel behavior; keep the reading journey in navigation.
+
+Render the same selected record in a wide iPad or Mac window and compact iPhone layout. Enlarge text until title and field labels wrap. Open the keyboard, edit, fail the actual save, retry, dismiss and return. The record, draft, current selection and meaningful focus must remain consistent. For icon-only actions, provide a content/action name with [accessibilityLabel](https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:)-1d7jv); use the control's existing trait for its role. Inspect the native rendering and VoiceOver route in the target runtime.
+
 ## Android: respond to the current window
 
 Use the existing Material components and semantics. Android's [Compose defaults](https://developer.android.com/develop/ui/compose/accessibility/api-defaults) recommend 48 dp touch targets. Reserve layout space for expanded hit areas so neighboring controls remain distinct.
@@ -43,6 +49,12 @@ Use the existing Material components and semantics. Android's [Compose defaults]
 Derive pane structure from available width and height using the project's adaptive APIs. Android's [window size classes](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes) describe available app space; resizing, split screen, or folding can change that space during use. A short landscape window may need a different composition from a tall window of the same width.
 
 Apply insets to the actual scroll and action regions. Use system Back consistently with the current hierarchy. Preserve selected objects and drafts across configuration changes through the existing state mechanism. Exercise rotation or resizing while editing, then save and return.
+
+### Worked adaptive flow: list → selected record
+
+Use the project's supported [NavigableListDetailPaneScaffold](https://developer.android.com/develop/ui/compose/layouts/adaptive/list-detail) when it already uses Material adaptive navigation. Keep selected identity in its navigator, and draft content in the established state owner. Use a saveable content key as the documented API requires. The scaffold adapts list/detail presentation and provides navigation; retain the user's working state as the available window changes.
+
+Choose Back behavior deliberately: returning to the list fits a selection task; stepping through prior records fits a history task. Exercise two record selections, a window resize, system Back, editing and recreation. Inspect the current installed library's API before changing dependencies. Test font scale, TalkBack order, and a keyboard-covered form in the native runtime.
 
 ## Wear OS: finish one short action
 

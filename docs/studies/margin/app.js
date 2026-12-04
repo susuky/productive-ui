@@ -12,7 +12,7 @@ const contextKey = 'margin-browsing-context';
 const $ = id => document.getElementById(id);
 let saved;
 try { saved = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]').filter(id => books.some(b=>b.id===id))); } catch { saved = new Set(); }
-let view = 'shelves', selected = null, lastOpener = null, toastTimer;
+let view = 'shelves', selected = null, lastOpener = null, lastReviewed = null, toastTimer, toastReturnFocus = null;
 const views = {shelves:{category:'All',query:''}, list:{category:'All',query:''}};
 const state = () => views[view];
 const categories = ['All','Fiction','Essays','Art','Travel','Nature','Poetry'];
@@ -20,6 +20,7 @@ const categories = ['All','Fiction','Essays','Art','Travel','Nature','Poetry'];
 try {
   const remembered = JSON.parse(localStorage.getItem(contextKey) || 'null');
   if(remembered) {
+    lastReviewed = books.some(book=>book.id===remembered.lastReviewed) ? remembered.lastReviewed : null;
     view = remembered.view === 'list' ? 'list' : 'shelves';
     for(const name of ['shelves','list']) {
       const previous = remembered.views?.[name];
@@ -46,7 +47,7 @@ function rememberContext({push=false,clearHash=false}={}) {
   if(s.query) url.searchParams.set('q',s.query);
   if(clearHash) url.hash='';
   history[push?'pushState':'replaceState'](push?null:history.state,'',url.pathname+url.search+url.hash);
-  try { localStorage.setItem(contextKey,JSON.stringify({view,views})); } catch {}
+  try { localStorage.setItem(contextKey,JSON.stringify({view,views,lastReviewed})); } catch {}
 }
 function filteredBooks() {
   const s = state(), query = s.query.trim().toLowerCase();
@@ -64,9 +65,11 @@ function render() {
   $('search-input').value = s.query;
   $('clear-search').hidden = !s.query;
   $('search-wrap').hidden = view==='list' && !pool.length;
-  $('filters').hidden = view==='list' && !pool.length;
-  $('filters').innerHTML = categories.map(category=>'<button class="filter-button" data-category="'+category+'" aria-pressed="'+(s.category===category)+'">'+category+'</button>').join('');
-  $('book-grid').innerHTML = results.map(book=>'<article class="book-card" data-book="'+book.id+'"><button class="book-stage" style="--stage:'+book.stage+'" data-open="'+book.id+'" aria-label="Explore '+book.title+'"><img src="assets/'+book.id+'.svg" alt="" width="360" height="500"><span class="folio" aria-hidden="true">'+String(books.indexOf(book)+1).padStart(2,'0')+' / MARGIN</span><span class="stage-arrow" aria-hidden="true">↗</span></button><div class="book-meta"><div><p class="book-category">'+book.category+'</p><h3 class="book-title"><button data-open="'+book.id+'">'+book.title+'</button></h3><p class="book-author">'+book.author+'</p></div><button class="save-button" data-save="'+book.id+'">'+bookmark+'</button></div></article>').join('');
+  const availableCategories=view==='list'?categories.filter(category=>category==='All'||category===s.category||pool.some(book=>book.category===category)):categories;
+  const onlyCategory=pool.length&&pool.every(book=>book.category===pool[0].category);
+  $('filters').hidden = view==='list' && (!pool.length || (onlyCategory && (s.category==='All'||s.category===pool[0].category)));
+  $('filters').innerHTML = availableCategories.map(category=>'<button class="filter-button" data-category="'+category+'" aria-pressed="'+(s.category===category)+'">'+category+'</button>').join('');
+  $('book-grid').innerHTML = results.map(book=>'<article class="book-card" data-book="'+book.id+'"><button class="book-stage" style="--stage:'+book.stage+'" data-open="'+book.id+'" aria-label="Explore '+book.title+'"><img src="assets/'+book.id+'.svg" alt="" width="360" height="500"><span class="folio" aria-hidden="true">'+String(books.indexOf(book)+1).padStart(2,'0')+'</span><span class="stage-arrow" aria-hidden="true">↗</span></button><div class="book-meta"><div><p class="book-category">'+book.category+'</p><h3 class="book-title"><button data-open="'+book.id+'">'+book.title+'</button></h3><p class="book-author">'+book.author+'</p><p class="book-summary">'+book.description+'</p></div><button class="save-button" data-save="'+book.id+'">'+bookmark+'</button></div></article>').join('');
   $('empty-state').hidden = results.length!==0;
   if(!results.length) {
     const noList=view==='list'&&!pool.length;
@@ -78,8 +81,9 @@ function render() {
   $('list-nav').classList.toggle('active',view==='list');
   $('shelves-nav').setAttribute('aria-pressed',view==='shelves');
   $('list-nav').setAttribute('aria-pressed',view==='list');
+  $('detail-back-label').textContent = view==='list' ? 'Reading list' : 'The shelves';
   syncSaved();
-  if(selected)lastOpener=document.querySelector('[data-book="'+selected+'"] .book-stage')||lastOpener;
+  if(selected && !lastOpener?.isConnected)lastOpener=document.querySelector('[data-book="'+selected+'"] .book-stage')||lastOpener;
 }
 function syncSaved() {
   $('list-count').textContent=saved.size;
@@ -96,6 +100,14 @@ function syncSaved() {
     $('detail-save').setAttribute('aria-pressed',has);
     $('detail-save').setAttribute('aria-label',(has?'Remove from':'Save to')+' reading list');
   }
+  const candidates=filteredBooks();
+  const resume=candidates.find(book=>book.id===lastReviewed)||candidates[0];
+  $('review-list').hidden=view!=='list'||!resume;
+  if(resume) {
+    $('review-list').dataset.open=resume.id;
+    $('review-list').innerHTML=(resume.id===lastReviewed?'Continue review':'Review list')+' <span aria-hidden="true">↗</span>';
+    $('review-list').setAttribute('aria-label',(resume.id===lastReviewed?'Continue reviewing ':'Review reading list, starting with ')+resume.title);
+  }
   syncReview();
 }
 function switchView(next) {
@@ -109,9 +121,10 @@ function syncReview() {
   const bookIndex = books.findIndex(book=>book.id===selected);
   const previous = pool.filter(book=>books.indexOf(book)<bookIndex).at(-1);
   const next = pool.find(book=>books.indexOf(book)>bookIndex);
-  const reviewing = view==='list' && selected && (pool.length>1 || (index<0 && pool.length>0));
+  const reviewing = selected && (pool.length>1 || (index<0 && pool.length>0));
   $('detail-review').hidden = !reviewing;
-  $('detail-hint').hidden = !!reviewing;
+  $('detail-hint').hidden = false;
+  $('detail-review').setAttribute('aria-label',view==='list'?'Review reading list':'Browse books');
   if(!reviewing)return;
   $('detail-position').textContent = index<0 ? (saved.has(selected)?'Outside selection':'Removed') : (index+1)+' of '+pool.length;
   for(const [direction,book] of [['previous',previous],['next',next]]) {
@@ -133,17 +146,30 @@ function reviewBook(id) {
   }
   $('book-dialog').scrollTop=0;
 }
-function showToast(message, action, label, permanent=false) {
-  const returnToBook=$('book-dialog').open && document.activeElement===$('toast-action') && !action;
+function feedbackFocus() {
+  const target=$('book-dialog').open ? $('detail-save') : (toastReturnFocus?.isConnected && toastReturnFocus!==document.body ? toastReturnFocus : document.querySelector('[data-save]')||$('empty-action')||$('catalogue'));
+  target.focus({preventScroll:true});
+}
+function dismissToast() {
+  const heldFocus=$('toast').contains(document.activeElement);
   clearTimeout(toastTimer);
-  ($('book-dialog').open ? $('book-dialog') : document.body).appendChild($('toast'));
+  $('toast').hidden=true;
+  if(heldFocus)feedbackFocus();
+}
+function showToast(message, action, label, permanent=false) {
+  const actionHadFocus=document.activeElement===$('toast-action');
+  if(!$('toast').contains(document.activeElement))toastReturnFocus=document.activeElement;
+  clearTimeout(toastTimer);
+  ($('book-dialog').open ? $('book-dialog').querySelector('.detail-actions') : document.body).appendChild($('toast'));
   $('toast-message').textContent=message;
   $('toast-action').hidden=!action;
   $('toast-action').textContent=label||'';
   $('toast-action').onclick=()=>{action?.();};
   $('toast').hidden=false;
-  if(returnToBook)$('detail-save').focus({preventScroll:true});
-  if(!permanent)toastTimer=setTimeout(()=>$('toast').hidden=true,6500);
+  if(actionHadFocus&&!action)feedbackFocus();
+  if(!permanent)toastTimer=setTimeout(()=>{
+    if(!$('toast').contains(document.activeElement))dismissToast();
+  },6500);
 }
 function commitList(next, message, undo=true) {
   const previous = new Set(saved);
@@ -181,11 +207,19 @@ function syncLocation() {
   const id=location.hash.startsWith('#book/')?location.hash.slice(6):null;
   const book=books.find(b=>b.id===id);
   if(!book) {
-    if($('book-dialog').open)$('book-dialog').close();
+    if($('book-dialog').open){
+      $('book-dialog').close();
+      document.body.style.overflow='';
+      document.body.appendChild($('toast'));
+
+    }
     selected=null;
+    document.title='Margin — A little room for a good book';
     return;
   }
   selected=book.id;
+  document.title=book.title+' — Margin';
+  if(view==='list'&&saved.has(book.id)){lastReviewed=book.id;rememberContext();}
   if(!lastOpener)lastOpener=document.querySelector('[data-book="'+book.id+'"] .book-stage');
   $('detail-cover').style.setProperty('--stage',book.stage);
   $('detail-cover').innerHTML='<img src="assets/'+book.id+'.svg" alt="Cover of '+book.title+'" width="360" height="500">';
@@ -235,10 +269,14 @@ $('book-dialog').addEventListener('click',event=>{
 $('book-dialog').addEventListener('close',()=>{
   document.body.style.overflow='';
   document.body.appendChild($('toast'));
-  if(lastOpener?.isConnected)lastOpener.focus();
-  else ($('book-grid').querySelector('[data-open]')||$('catalogue')).focus({preventScroll:true});
+  // Restore after native fragment navigation has focused its anchor.
+  requestAnimationFrame(()=>{
+    if($('book-dialog').open)return;
+    if(lastOpener?.isConnected)lastOpener.focus({preventScroll:true});
+    else ($('book-grid').querySelector('[data-open]')||$('catalogue')).focus({preventScroll:true});
+  });
 });
-$('toast-close').onclick=()=>{$('toast').hidden=true;clearTimeout(toastTimer);};
+$('toast-close').onclick=dismissToast;
 window.addEventListener('popstate',syncLocation);
 window.addEventListener('hashchange',syncLocation);
 window.addEventListener('storage',event=>{
