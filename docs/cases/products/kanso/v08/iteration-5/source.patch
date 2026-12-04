@@ -1,0 +1,79 @@
+--- a/src/components/CanvasEditor.tsx
++++ b/src/components/CanvasEditor.tsx
+@@ -206,8 +206,8 @@
+   workspaceNotes.current = notes;
+   const initial = useRef<any>(null);
+   const restoredViewport = useRef(false);
+-  const localOrigin = useRef({}),
+-    lastViewportSave = useRef(0);
++  const localOrigin = useRef({});
++  const viewportSaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+   useEffect(() => {
+     let live = true;
+     session.ready.then(() => {
+@@ -311,7 +311,7 @@
+   useEffect(() => {
+     const host = stage.current;
+     if (!drawing || !host) return;
+-    let width = host.clientWidth;
++    let width = host.clientWidth, height = host.clientHeight;
+     const fit = (content: any[]) => {
+       const availableWidth = host.clientWidth, availableHeight = host.clientHeight;
+       if (!availableWidth || !availableHeight || !content.length) return;
+@@ -327,9 +327,10 @@
+       if (!restoredViewport.current) fit(drawing.getSceneElements());
+     });
+     const observer = new ResizeObserver(() => {
+-      const nextWidth = host.clientWidth;
+-      if (!nextWidth || !host.clientHeight || Math.abs(nextWidth - width) < 20) return;
++      const nextWidth = host.clientWidth, nextHeight = host.clientHeight;
++      if (!nextWidth || !nextHeight || (Math.abs(nextWidth - width) < 20 && Math.abs(nextHeight - height) < 20)) return;
+       width = nextWidth;
++      height = nextHeight;
+       cancelAnimationFrame(frame);
+       frame = requestAnimationFrame(() => {
+         const state = drawing.getAppState();
+@@ -347,6 +348,22 @@
+     observer.observe(host);
+     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+   }, [drawing]);
++  useEffect(() => {
++    if (!drawing) return;
++    const saveView = () => {
++      if (viewportSaveTimer.current) clearTimeout(viewportSaveTimer.current);
++      viewportSaveTimer.current = null;
++      const state = drawing.getAppState();
++      setLocalPreference("kanso-canvas-view-" + note.id, JSON.stringify({
++        scrollX: state.scrollX, scrollY: state.scrollY, zoom: state.zoom,
++      }));
++    };
++    window.addEventListener("pagehide", saveView);
++    return () => {
++      window.removeEventListener("pagehide", saveView);
++      saveView();
++    };
++  }, [drawing, note.id]);
+   function changed(next: readonly any[], state: any, assets: any) {
+     if (!ready) return;
+     const selectedIds = Object.keys(state.selectedElementIds);
+@@ -363,8 +380,9 @@
+       const card = selectedCards.size === 1 ? [...selectedCards.values()][0] : null;
+       setSource(card ? { noteId: card.customData.noteId, blockId: card.customData.blockId } : null);
+     }
+-    if (Date.now() - lastViewportSave.current > 500) {
+-      lastViewportSave.current = Date.now();
++    if (viewportSaveTimer.current) clearTimeout(viewportSaveTimer.current);
++    viewportSaveTimer.current = setTimeout(() => {
++      viewportSaveTimer.current = null;
+       setLocalPreference(
+         "kanso-canvas-view-" + note.id,
+         JSON.stringify({
+@@ -373,7 +391,7 @@
+           zoom: state.zoom,
+         }),
+       );
+-    }
++    }, 200);
+     session.doc.transact(() => {
+       for (const el of next) {
+         // Excalidraw's import routine turns an empty text draft into a deletion.

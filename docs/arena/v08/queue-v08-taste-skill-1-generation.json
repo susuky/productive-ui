@@ -1,0 +1,50 @@
+{
+  "status": "completed",
+  "startedAt": "2026-12-04T12:32:30.243702+00:00",
+  "completedAt": "2026-12-04T12:38:16.648847+00:00",
+  "generation": {
+    "seconds": 346.405145,
+    "inputTokens": null,
+    "outputTokens": null,
+    "costUSD": null
+  },
+  "skillFilesRead": [
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/taste-skill/skills/taste-skill/SKILL.md",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/taste-skill/skills/taste-skill/references/copy.md",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/taste-skill/skills/taste-skill/references/copy-voice.md",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/taste-skill/skills/taste-skill/references/system.md",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/taste-skill/skills/taste-skill/references/layout-v4.md",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/taste-skill/skills/taste-skill/references/sections.md"
+  ],
+  "actionsActuallyExercised": [
+    "Before editing: used the original desktop interface to filter Blocked, open Billing worker retry, assign Mina, save, and reload; observed that the owner reverted to Alex.",
+    "Inspected original screenshots at 1440x900 and 390x640.",
+    "Desktop: filtered Blocked, opened Billing worker retry, assigned Mina, saved, and returned to the same blocked queue with focus on the selected release.",
+    "Reloaded and verified the saved owner and Blocked filter persisted.",
+    "Archived a blocked release and used Undo; verified its exact blocked status was restored.",
+    "Opened the Archived filter and restored an archived release to its previous blocked status.",
+    "Verified Ready and All active filter counts.",
+    "Searched for Billing, returned with Escape while retaining the search, searched for a nonexistent term, and used Clear filters.",
+    "Downloaded releases.csv and verified all eight records, including the saved owner and original blocked status.",
+    "At 390x640, opened a release with Enter, changed the owner with the keyboard, saved using Tab and Enter, and returned using Escape.",
+    "After fixing a notification overlap, opened Checkout validation from the bottom of the mobile queue and returned to the same scroll position: 303px before and after.",
+    "Inspected final desktop details, phone details, and phone queue screenshots; final phone check found no horizontal overflow or JavaScript errors.",
+    "Ran assigned skill copy-lint: 0 FAIL and 0 WARN. Attempted the assigned finish gate; stopped after its 45-second execution budget."
+  ],
+  "briefSummary": "Rebuilt the release queue as a compact dark green workspace with visible status badges, inline filter counts, a desktop detail pane, a dedicated mobile detail view, keyboard navigation, preserved search/filter/scroll context, persistent ownership edits, exact archive undo and restore, and CSV export. All eight original records remain unchanged in the shipped seed data.",
+  "interruptions": [
+    "Initial final-row mobile click was blocked by a persistent save notification; fixed dismissal on return and a four-second timeout, then verified the row and scroll restoration.",
+    "Assigned taste-skill finish gate exceeded the 45-second execution budget; no gate pass is claimed."
+  ],
+  "dependency": null,
+  "arm": "taste-skill",
+  "repetition": 1,
+  "skillRevision": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+  "fixtureRevision": "1796f28:arena/tasks/queue",
+  "kind": "agent-evaluation",
+  "model": "host-provided GPT-6 Astra Pro; no override",
+  "budget": {
+    "seconds": 360,
+    "enforced": false
+  }
+}

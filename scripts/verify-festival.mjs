@@ -90,7 +90,7 @@ try{
   await p.locator('dialog [data-save="letters"]').click();await checkDialogFeedback(p,'saved-overlapping-film');await screenshot(p,'conflict-detail-feedback-'+width);await close(p);await dismiss(p);
   await p.locator('.site-header [data-view="plan"]').click();
   assert.equal(await p.locator('.plan-row').count(),2);
-  assert.ok((await p.locator('.conflict-panel').textContent()).includes('11:40 to 12:10 (30 minutes)'));
+  assert.match(await p.locator('.conflict-panel h2').textContent(),/11:40–12:10 overlap\s*30 min/);
   await screenshot(p,'conflict-'+width);
   const auditActive=await p.evaluate(auditInterface,{root:'body',minTextPx:12,targetPx:24});
   assert.deepEqual(auditActive.findings,[],'active-state interface audit');
@@ -156,7 +156,7 @@ try{
   await dismiss(p);await p.locator('.site-header [data-view="plan"]').click();
   assert.equal(await p.locator('.plan-row').count(),6);
   assert.equal(await p.locator('.conflict-pair').count(),2);
-  assert.ok((await p.locator('.conflict-panel').textContent()).includes('14:00 to 14:25 (25 minutes)'));
+  assert.match(await p.locator('.conflict-panel').textContent(),/14:00–14:25 overlap\s*25 min/);
   await p.getByRole('button',{name:'Keep The Shape of Everyday',exact:true}).click();
   await p.getByRole('button',{name:'Keep A City, Unfinished',exact:true}).click();
   assert.equal(await p.locator('.plan-row').count(),4);

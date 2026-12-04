@@ -8,20 +8,20 @@ The redesigned examples use the same original data, available features, selected
 
 ## Desktop
 
-Actual run: **2026-12-04T05:54:37.123Z**, browser **152.0.7977.82**, **1440 × 900 CSS px**, `embed=1`, scale factor 1, reduced motion, fresh contexts.
+Actual run: **2026-12-04T12:32:03.134Z**, browser **152.0.7977.82**, **1440 × 900 CSS px**, `embed=1`, scale factor 1, reduced motion, fresh contexts.
 
 | Measurement | Before | After |
 |---|---:|---:|
 | Inbox: fully visible conversations | 4 | 8 |
 | Inbox: workspace height | 616.61 px | 840 px |
 | Inbox: message text | 14 px | 15 px |
-| Editor: text area height | 459.61 px | 622 px |
+| Editor: text area height | 459.61 px | 617.61 px |
 | Editor: text size | 15 px | 17 px |
 | Editor: fully visible note rows | 5 | 6 |
 | Analytics: fully visible daily-result rows | 0 | 4 |
 | Analytics: data text | 13 px | 13 px |
 
-The editor gives prose a constrained reading width, larger serif text and a rendered Markdown preview. Inbox separates list scanning from reading and replying. The chart uses the available width, preserves missing observations as gaps, and retains matching export data.
+The editor gives prose a constrained reading width, larger serif text and a rendered Markdown preview. Inbox separates list scanning from reading and replying. Daily quantities use zero-based bars. A missing observation has an outlined hatch and a label, distinct from a recorded zero; table rows and CSV preserve that distinction.
 
 ### Inbox
 
@@ -102,7 +102,7 @@ The quality suite includes known-failure fixtures for the browser measurement fu
 
 | Artifact | Current evidence |
 |---|---|
-| Margin | [Original 17-check comparison](studies/checks.json), [v0.7 journeys and audits](studies/margin/v07/verification.json), [design record](studies/margin/v07/notes.md) |
+| Margin | [Original 17-check comparison](studies/checks.json), [v0.8 journeys and audits](reviews/v08/showcase/margin-journeys/verification.json), [design record](studies/margin/v07/notes.md) |
 | Release queue | [11/11 original evaluator](arena/runs/queue-productive-ui-v07-1.json), [17 implementation scenarios](arena/notes/queue-v07-verification.json) |
 | Six existing apps | [Responsive comparison viewer](cases/index.html), each with matched source, screenshots, actual workflows and iteration notes |
 | Squoosh | [Applied upstream refinement](studies/squoosh/index.html), source patch, real downloads and replay instructions |

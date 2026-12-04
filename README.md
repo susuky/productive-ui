@@ -1,139 +1,121 @@
 # Productive UI
 
-**Tell it what you want to make. Let it design the details.** An Agent Skill for visual direction, complete UX, frontend implementation, and browser verification—from a first idea to the next refinement.
+**An open-source UI/UX skill and autonomous design engineer for coding agents.** Describe what people should be able to do. Let the agent choose the visual direction, build the experience, use it, and make the next improvement.
 
-[**Live demo**](https://susuky.github.io/productive-ui/) · [**Real product comparisons**](https://susuky.github.io/productive-ui/cases/) · [**Arena**](https://susuky.github.io/productive-ui/arena/) · [Usage guide](docs/guide.md) · [繁體中文](README.zh-TW.md)
+[**Live examples**](https://susuky.github.io/productive-ui/) · [**Product comparisons**](https://susuky.github.io/productive-ui/cases/) · [**Arena**](https://susuky.github.io/productive-ui/arena/) · [Usage guide](docs/guide.md) · [繁體中文](README.zh-TW.md)
 
-[![Productive UI: distinctive products, complete workflows](docs/assets/showcase.jpg)](https://susuky.github.io/productive-ui/)
+[![Productive UI: original art direction and working products](docs/assets/showcase.jpg)](https://susuky.github.io/productive-ui/)
 
 ## Install
 
-```bash
+~~~bash
 npx skills add susuky/productive-ui --skill productive-ui
-```
+~~~
 
-Use with Codex, Claude Code, Cursor, or another Agent Skills-compatible agent. The installed directory contains the core, 17 focused references, and two dependency-free browser functions. [Manual installation](docs/guide.md#manual-installation) · [Release](https://github.com/susuky/productive-ui/releases/latest)
+Use with Codex, Claude Code, Cursor, or another Agent Skills-compatible agent. The installed package contains a focused core, 17 references loaded as needed, two dependency-free browser functions, and the agent configuration. [Manual installation](docs/guide.md#manual-installation).
 
-No design vocabulary required. Start with what someone should be able to do:
+Start with an ordinary product request:
 
-```text
-Use $productive-ui to build my bookshop website so readers can discover books and keep a reading list.
-```
+~~~text
+Use $productive-ui to build my bookshop website.
+Help readers discover books and keep a reading list.
+I have no design background; choose how it should look and work.
+~~~
 
-## One skill, three starting points
+## First impressions that lead somewhere
 
-| Your starting point | What the agent does |
-|---|---|
-| **An idea** | Chooses a visual direction, builds the main journey, and makes the details work together |
-| **An existing app** | Uses the product, finds the consequential friction, and improves the flow while keeping useful conventions |
-| **An already excellent product** | Investigates repeated work, adjacent states, comparison, and continuity; implements a worthwhile next refinement |
+**[Margin](https://susuky.github.io/productive-ui/studies/margin/)** combines original book-cover illustrations, warm paper and peach, expressive reading typography, and a complete discovery-to-reading-list journey. **[Afterimage](https://susuky.github.io/productive-ui/studies/festival/)** uses original posters, an oversized festival identity, and an actual saved day with overlap resolution. **[Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after&embed=1)** gives an everyday workspace a quiet, deliberate hierarchy.
 
-You describe the goal. The skill guides composition, typography, color, interaction, implementation, and verification. [Three prompts you can use immediately](docs/guide.md#start-with-one-sentence).
+The latest [showcase refinement](docs/reviews/v08/showcase/refinement-3/README.md) exposes phone book titles and film actions earlier, puts filtered results directly below their controls, and preserves actual saved-list and overlap/Undo flows across 15 matched cases. Rendered alternatives and earlier source remain available. [The next Afterimage repair](docs/reviews/v08/showcase/refinement-4/README.md) keeps the selected venue through My day, reload, film detail and browser Back at all three tested sizes.
 
+## Build it. Then make it better.
 
-## From a brief to a working product
+**[Use MEND, the repair café planner →](https://susuky.github.io/productive-ui/studies/repair-cafe/fourth/)**
 
-**[Open Margin →](https://susuky.github.io/productive-ui/studies/margin/)** An editorial bookshop with original illustrated covers, a personal reading list, and a complete returning-reader journey.
+Four fresh builder contexts received ordinary requests, with each follow-up preserving the work already entered. The builder chose the visual direction and the next intervention. The latest request was:
 
-The study began with a fresh agent, a plain-language brief, and six fictional books. The current v0.7 iteration sharpens the art direction with expressive reading typography, a single featured recommendation, richer covers, and consistent detail states. The phone presents the catalogue sooner, saved lists show relevant categories, and Continue review returns to the last inspected book.
+> Keep improving this app for the next repair café. I will mainly use my phone while helping at the event. Keep everything I have already entered, and make it feel exceptional.
 
-The original two-version suite passes **17 checks**. The new release also exercises **10 journey groups and 9 rendered audits**: search, list persistence, previous/next review, endpoint focus, remove/Undo, reload, short-phone controls, failed storage and retry, and direct-file offline use. [Current design and evidence](docs/studies/margin/v07/notes.md) · [First build and original brief](docs/studies/margin/README.md).
+| Generation | Actual time | Implemented result |
+|---|---:|---|
+| Initial | 657.446 s | Six sessions, four volunteers, saved assignments, overlap detection and exports. |
+| Evolved | 602.421 s | Nearest shared free interval preserves duration; overlap correction takes 4 → 3 control operations. |
+| Continued | 1,279.952 s | Read handover notes directly in the schedule; narrow session titles gain room. |
+| Fourth | 1,528.688 s | Compact dated entry, focused handover editing and retained drafts; the first session moves from y282.09 → y181.69 at 390 × 844. |
 
-**[Try the release queue →](https://susuky.github.io/productive-ui/arena/candidates/queue-productive-ui-v07-1/)** The new release ledger pairs the list with an ink-colored review pane. It passes **11/11 original evaluator checks** and **17 development scenarios**. The same short phone shows **6 complete records instead of v0.5's 5**, with 15 px titles; desktop keeps all eight. [Current iteration](docs/arena/notes/queue-v07-development.md) · [Original evaluator result](docs/arena/runs/queue-productive-ui-v07-1.json).
+The evolved editor eliminates 122 px of overflow at 390 × 664. The continued run retains its 68 assertions and density tradeoffs. The fourth run passes 21 operational groups and three file-delivery checks, including actual CSV/HTML, storage retry, Undo/reload and short-phone operation. Every original output, failed probe, exact input and elapsed time remains public. [Experiment and first three generations](docs/studies/repair-cafe/experiment.md) · [Fourth ordinary brief](docs/studies/repair-cafe/iteration-4/TASK.md) · [Fourth decisions and matched evidence](docs/studies/repair-cafe/fourth/DECISIONS.md) · [Final replay](docs/studies/repair-cafe/fourth/verification.json).
 
-## A fresh installed-skill trial
+## Improve the apps you already use
 
-**[Open Afterimage →](https://susuky.github.io/productive-ui/studies/festival/)** A new agent received the installed v0.7 skill and one ordinary-language request: build a one-day design film festival where visitors can browse six screenings, make a personal plan and notice overlaps.
+[![Training Atlas iteration 7: workout and daily context](docs/cases/products/atlas/v08/iteration-7/after-1440.png)](https://susuky.github.io/productive-ui/cases/?case=atlas&mode=after)
 
-The agent chose the visual direction and created the fictional programme and original poster artworks. The working product includes film details, a saved day, exact overlap periods, one-action conflict resolution, remove/Undo and truthful storage recovery. Desktop, phone and320 px journeys were exercised before independent review. [Exact brief, initial output and intervention history](docs/studies/festival/experiment.md) · [Independent review](docs/reviews/v07/festival-review.md).
+**Training Atlas** puts the current workout and next set first, with a pale workout surface, quiet health context and a time-aligned sleep ribbon. The Continue button ends at y301.67 instead of y343.27 on both phone sizes. Iteration 8 also preserves an explicit Record action through an immediate reload: the same three scenarios improve from 1/3 to 3/3, with exact server values retained. [Atlas versions, measurements and actual journeys](docs/cases/products/atlas/v08/README.md).
 
-[![Afterimage: a complete festival programme built from one ordinary-language brief](docs/studies/festival/evidence/final-1440.jpg)](https://susuky.github.io/productive-ui/studies/festival/)
+**Kanso** gives real notes a deliberate entry and preserves writing, search and return context. Iteration 8 frees 279 px of desktop canvas width, strengthens source-card typography and restores framing when the source is open during a viewport resize. Its daily replay improves from 24/35 to 35/35; existing cards, caret and graph behavior remain verified. [Kanso versions, before/after and actual journeys](docs/cases/products/kanso/v08/README.md).
 
-## Refine an established external product
+The comparison viewer includes the preserved earlier iterations and their subsequent repairs. Each independent score names the version actually inspected. [Training Atlas](https://susuky.github.io/productive-ui/cases/?case=atlas) · [Kanso](https://susuky.github.io/productive-ui/cases/?case=kanso) · [Cold review and version mapping](docs/reviews/v08/README.md).
 
-**[See the Squoosh refinement →](https://susuky.github.io/productive-ui/studies/squoosh/)** A mature image tool, improved again. The v0.7 study makes Fit a 44 px phone target, gives it immediate feedback, reveals more of the photograph around a lighter comparison handle, and fixes the large-photo transform that placed the image outside phone viewports.
+The same collection includes **Markword, Course Hub, System Design and DSA**: document discovery and writing, lesson resume, interactive diagrams, and a continuous reading/practice flow. [Explore all six products](https://susuky.github.io/productive-ui/cases/).
 
-The complete photograph now fits at 320 px. Mobile settings have native disclosure buttons and a keyboard path through visible controls. **12 application/fixture/viewport cases** and real MozJPEG/WebP downloads verify the final build. [Current source, matched captures and replay](docs/studies/squoosh/v07/README.md) · [Original 5→1 framing study](docs/studies/squoosh/README.md).
+## Find the next gain in an excellent tool
 
-## Six existing apps, refined
+**[Squoosh: Fit once. Keep it in view. →](https://susuky.github.io/productive-ui/studies/squoosh/)**
 
-[![Training Atlas: selected-day health trend with a persistent marker and matching detail links](docs/cases/products/atlas/v07/after-desktop.png)](https://susuky.github.io/productive-ui/cases/?case=atlas&view=desktop&mode=compare)
+A further refinement follows the fitted photograph through a desktop-to-phone resize. The previous build retained an 816 px image in a 390 px viewport, with its left edge at −213 px. The new selected Fit mode recomputes the framing: **366 px wide, left edge 12 px, zero corrective Fit actions**. Manual zoom remains manual and the phone toolbar stays 102 px high.
 
-The cases start from apps already in use. Keep their successful visual direction, improve a daily task, then review the rendered result and replay saving, navigation, and return.
+The actual upstream app, two image fixtures, three viewports, and real MozJPEG/WebP downloads were replayed in **12 application/fixture/viewport cases**. [Source patch, matched images, observations and clean-checkout recipe](docs/studies/squoosh/v08/README.md).
 
-| Product | Task | Observed change |
-|---|---|---|
-| [Training Atlas](https://susuky.github.io/productive-ui/cases/?case=atlas) | Select a day and open its record | A navy reading instrument; phone curve starts at 325 px instead of 443 px, with the correct selected-night record |
-| [Kanso](https://susuky.github.io/productive-ui/cases/?case=kanso) | Edit a database record on a phone | Phone workspace starts at 116 px instead of 152 px; records, Tools and return retain their context |
-| [Markword](https://susuky.github.io/productive-ui/cases/?case=markword) | Find a document and continue writing | Writing starts at 56 px instead of 108 px on phone; Save, Export and the short-screen document library remain reachable |
-| [Course Hub](https://susuky.github.io/productive-ui/cases/?case=coursehub) | Find a course and open a lesson | Complete saved lesson and direct resume; inline catalogue tools expose the first 320 px course 64 px earlier |
-| [System Design](https://susuky.github.io/productive-ui/cases/?case=system-design) | Read, operate a diagram, and resume | A single 60 px phone toolbar; complete diagram narrative and in-flow next unit |
-| [DSA](https://susuky.github.io/productive-ui/cases/?case=dsa) | Read, bookmark, and continue | Reasoning, practice, notes and the full next-unit title form one continuous reading flow |
-
-**[Compare the actual screens →](https://susuky.github.io/productive-ui/cases/)** Choose the product, viewport, and Before / Compare / After. Every pair uses matched content and conditions. Case reports include revisions, source changes, browser observations, and issues caught during iteration.
-
-The earlier [Codex Fleet case](docs/cases/codex-fleet.md) retains its measurements and the owner's rejection of its visual finish. Visual review now has an explicit acceptance decision in the [evaluation standard](docs/evaluation-standard.md).
-
-## Try three working examples
-
-[![Interactive before and after: twice as many visible conversations](docs/assets/comparison.png)](https://susuky.github.io/productive-ui/)
-
-Same 1440 × 900 viewport, original sample data, available features, selection, and initial scroll. The improved layout also strengthens the reading typography:
-
-| Task | Before | After |
-|---|---:|---:|
-| [Inbox](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after&embed=1): complete conversations | 4 | **8** |
-| Inbox: workspace height | 616.61 px | **840 px (+36.2%)** |
-| [Editor](https://susuky.github.io/productive-ui/demo/?scene=editor&mode=after&embed=1): text area height | 459.61 px | **622 px (+35.3%)** |
-| [Analytics](https://susuky.github.io/productive-ui/demo/?scene=analytics&mode=after&embed=1): complete table rows | 0 | **4** |
-
-Search, reply, archive, undo, edit, preview Markdown, save, reload, change ranges, and export CSV. Improved message text is 15 px and editor text is 17 px; analytics data remains 13 px on desktop and phone. [Measurements and browser checks](docs/results.md).
-
-[![Three interactive comparisons](docs/assets/demo.gif)](https://susuky.github.io/productive-ui/)
+The next [phone settings refinement](docs/studies/squoosh/v08/iteration-2/README.md) preserves a visible image band while settings are expanded: 59.19 → 200.56 px at 390 × 640 and 0 → 128 px at 320 px. The [accessibility finish](docs/studies/squoosh/v08/iteration-2/accessibility-finish/README.md) names controls and improves painted contrast. [Iteration 3](docs/studies/squoosh/v08/iteration-3/README.md) names the main upload action and brings phone samples from y636.98 to y424.78; keyboard opens the native chooser, and the actual quality-55 JPEG remains 544,853 bytes at 3872 × 2592.
 
 ## Why make it your default
 
-Delegate one outcome and let the agent choose the design and complete the real workflow. The public cases connect visual craft with saved work, return paths, and continued refinement. [How to compare the nine alternatives](docs/adoption.md) · [Independent release reviews](docs/reviews/v07/README.md) · [Design review rubric](docs/design-quality-rubric.md) · [Verified installation](docs/installation-check.json).
+Give one outcome to one design-engineering workflow. The agent chooses the relevant disciplines, tests two meaningful compositions when the direction needs exploration, implements the actual journey, and follows it into editing, saved work, return and failure states. A later request asks it to find and implement the next useful improvement.
 
-## One workflow, relevant design knowledge
+The switching evidence is the work: an original visual identity, fewer routine design decisions for you, a complete saved result, and a coherent next iteration. [Comparison with the nine projects](docs/adoption.md) · [Design rubric](docs/design-quality-rubric.md) · [Independent reviews](docs/reviews/v08/README.md).
 
-The core starts with the person, task, saved outcome, device, and behavior to preserve. It chooses a strategy for operation, reading, creation, monitoring, discovery, or glanceable use, then loads the references relevant to that decision.
+## Compare every attempt
 
-| Design decision | Included guidance |
+[Productive UI Arena](https://susuky.github.io/productive-ui/arena/) publishes the same eight-record task across **11 arms: no skill, Productive UI and all nine requested alternatives**. Three registered attempts per arm produce **30 rendered outputs and three Stitch dependency-unavailable outcomes**. All 33 original attempts remain published.
+
+Fresh builders receive their assigned skill and ordinary task with the same model, tools, starting data and requested 360-second target. That target was not a hard execution cutoff; actual duration is retained. The common queue-v1.4.5 evaluator checks eleven user outcomes. Productive UI's three original outputs each pass **11/11**. [Complete all-arm matrix](docs/adoption.md#observed-original-batch) · [Exact protocol and corrections](docs/arena/v08/protocol.md) · [Pinned upstream inputs](docs/arena/v08/upstreams.json).
+
+Later work is separately registered: three visual-direction generations, one 287.773-second task-facts generation, and one **905.115975-second ordinary continuation** of that product. All pass the eleven task outcomes. The continuation advances to the next matching blocked release in **1 action instead of 2**, moves the phone owner input from y365.84 to y273.80 and retains drafts through navigation/reload. [Inputs, actual effort and matched result](docs/arena/v08/feedback/queue-evolution/README.md). The next [visual/task continuation](docs/arena/v08/feedback/visual-task-convergence/README.md) adds note-phrase search and makes three blocked descriptions visible, while retaining 11/11 task outcomes. Its 1,246.024-second elapsed record includes the connector wait interval; its anonymous preference judgment is recorded separately.
+
+Independent image preference remains visible. Review 1 places the original Productive UI candidate fifth; review 2 places visual-direction repetition 2 third visually and ninth for clarity; review 3 places repetition 3 second in both, while the separate task-facts candidate is tenth in both. The three completed reviewers answer **No / No / Yes** to sole-default adoption, ordinary-brief world-class quality and consequential autonomous improvement. Review 4's frozen twelve-candidate vote ranks the ordinary continuation first for task clarity and fourth visually; visual-direction repetition 3 is second in both, and Diagram Design wins visually. Review 4 retains its completed observations; it ended before the Kanso review and combined verdict. A new, fresh-context review 5 is operating the thirteen-candidate panel and latest products. [Votes, exact reviewed versions and scores](docs/reviews/v08/README.md).
+
+## Working examples, measured
+
+Same 1440 × 900 viewport, original data, features, selection and initial scroll:
+
+| Task | Before | After |
+|---|---:|---:|
+| Inbox: complete conversations | 4 | **8** |
+| Inbox: workspace height | 616.61 px | **840 px** |
+| Editor: text area height | 459.61 px | **617.61 px** |
+| Analytics: complete daily-result rows | 0 | **4** |
+
+Search, reply, archive, undo, write, preview Markdown, save, reload, change range, and export CSV. Daily quantities use zero-based bars; a missing observation remains distinct from zero. [Browser checks and measurements](docs/results.md).
+
+[![Interactive before and after](docs/assets/comparison.png)](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after&embed=1)
+
+## Relevant knowledge, loaded when needed
+
+| Decision | Guidance |
 |---|---|
-| Character and hierarchy | Content-led art direction, composition studies, type specimens, CJK, spacing |
-| Consistency | Semantic color, project design context, tokens, states, components, dark mode |
-| Engineering and refinement | State ownership, async work, rendering cost, mature-product improvements |
+| Character and hierarchy | Content-led art direction, composition, type specimens, CJK, spacing |
+| Consistency | Semantic color, project context, tokens, states, components, dark mode |
+| Product refinement | Task discovery, repeated work, saved context, meaningful next improvements |
+| Frontend engineering | State ownership, async work, rendering cost, retained user input |
 | Interaction | Keyboard, touch, motion, selection, drafts, persistence, undo |
-| Information | Charts, units, missing data, export scope, diagram structure |
+| Information | Charts, units, missing data, export scope, actual diagram relationships |
 | Platform | Web, desktop, iOS, Android, Wear OS |
-| Acceptance | Accessibility, rendered audit, matched measurements, fresh review |
-
-**Observe → decide → implement → replay → inspect → compare.**
-
-Keep the product's successful conventions. Improve a local flow with a local change; give a new product a coherent visual direction. The core explicitly protects ongoing work and running services.
-
-## Evaluate the delivered interface
-
-[Productive UI Arena](https://susuky.github.io/productive-ui/arena/) publishes the task, source, model label, budget, checks, failures, and matching screenshots.
-
-The first pilot includes fresh-agent runs for **no skill**, **Productive UI**, and **Impeccable** under the same task and requested time budget. Original candidate files remain unchanged after evaluation. A feedback iteration is labeled separately. Read all attempts in the report.
-
-The [evaluation standard](docs/evaluation-standard.md) defines task gates, evidence, evaluator adjudication, and comparison conditions. Blind review opens for comparable runs that pass the task checks; task clarity and visual craft receive separate votes. The [arm registry](arena/competitors.json) includes all nine comparison projects and their setup requirements.
-
-```bash
-node scripts/arena-evaluate.mjs \
-  --candidate PATH --id my-run --arm productive-ui \
-  --metadata run.json --publish --publish-source
-```
-
-[Protocol](arena/protocol.md) · [Task prompt](arena/tasks/queue/TASK.md) · [Run metadata example](arena/run.example.json) · [Contribute an evaluation](CONTRIBUTING.md#contribute-an-evaluation)
+| Acceptance | Rendered audit, task replay, matched measurements, independent review |
 
 ## Measure and audit your own UI
 
-Inside this repository, use the functions in an existing browser test. For an installed skill, use its directory as the import path. Point them at the actual working region.
+Use the bundled functions inside an existing browser test. For an installed skill, use its directory as the import path.
 
-```js
+~~~js
 import { measureWorkspace } from './skills/productive-ui/scripts/measure-workspace.mjs';
 import { auditInterface } from './skills/productive-ui/scripts/audit-interface.mjs';
 
@@ -143,18 +125,18 @@ const space = await page.evaluate(measureWorkspace, {
 const audit = await page.evaluate(auditInterface, {
   root: '#app', minTextPx: 12, targetPx: 24
 });
-```
+~~~
 
-The meter reports clipped workspace geometry and complete rows. The audit checks supported text paint, including form values, placeholders, selected options, and SVG labels; it reports contrast, text size, names, target sizes, overflow, and paint requiring manual review. Replay the actual task and inspect the saved result. [Recipes](skills/productive-ui/references/accessibility.md#browser-audit-recipe).
+The meter records clipped working space and complete rows. The audit records supported text contrast, input values, placeholders, SVG labels, names, target sizes and overflow. [Recipes](skills/productive-ui/references/accessibility.md#browser-audit-recipe).
 
 ## Reproduce and contribute
 
-```bash
+~~~bash
 npm install --ignore-scripts --package-lock=false
 npx playwright install chromium
 BROWSER_CHANNEL=chromium npm test
 python3 scripts/check.py
-```
+~~~
 
 [![Browser checks](https://github.com/susuky/productive-ui/actions/workflows/check.yml/badge.svg)](https://github.com/susuky/productive-ui/actions/workflows/check.yml)
 

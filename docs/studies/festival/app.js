@@ -52,6 +52,7 @@ function toggleSave(id) {
  if(commit(next,was?f.title+' removed.':f.title+' added.',was)) focusSavedControl(id);
 }
 function renderFilms() {
+ document.body.classList.toggle('programme-filtered',currentRoom!=='all');
  $('#film-grid').innerHTML=films.filter(f=>currentRoom==='all'||f.room===currentRoom).map(f=>{
  const conflicts=conflictsFor(f);
  return '<article class="film-card" data-film="'+f.id+'"><a href="?film='+f.id+'" class="film-open" data-detail="'+f.id+'"><div class="film-art"><img src="./assets/'+f.art+'" alt="" width="900" height="600"><span class="film-index">'+f.number+' / 06</span><span class="film-genre">'+f.theme+'</span><span class="art-arrow" aria-hidden="true">↗</span></div><div class="film-time"><span>'+time(f.start)+'–'+time(f.end)+'</span><span>'+f.room+' · '+duration(f)+' min</span></div><h3>'+f.title+'</h3></a><p class="film-description">'+f.line+'</p><div class="card-actions"><button class="details-button" data-detail="'+f.id+'" aria-label="View film: '+f.title+'">View film <span aria-hidden="true">↗</span></button>'+saveButton(f)+'</div>'+(conflicts.length?'<div class="card-conflict">Overlaps with '+conflicts.map(c=>c.title).join(' and ')+'</div>':'')+'</article>';
@@ -65,13 +66,13 @@ function renderPlan() {
  if(!selected.length) {
  $('#plan-content').innerHTML=error+'<div class="empty-plan"><div class="empty-art" aria-hidden="true"><span>your<br>day.</span></div><div class="empty-copy"><h2>Leave room for a new perspective.</h2><p>Add a film from the programme to start your day. We’ll keep your choices here and flag any overlaps.</p><button class="primary-button" data-view="programme">Explore the films <span aria-hidden="true">↗</span></button></div></div>'; return;
  }
- const conflictHtml=clashes.length?'<section class="conflict-panel" aria-label="Screening overlaps">'+clashes.map(([a,b])=>'<div class="conflict-pair"><h2>Two films, one time.</h2><p><strong>'+a.title+'</strong> and <strong>'+b.title+'</strong> overlap from '+time(Math.max(a.start,b.start))+' to '+time(Math.min(a.end,b.end))+' ('+(Math.min(a.end,b.end)-Math.max(a.start,b.start))+' minutes). Choose the one you’d like to see.</p><div class="conflict-choice"><button data-keep="'+a.id+'" data-drop="'+b.id+'">Keep '+a.title+'</button><button data-keep="'+b.id+'" data-drop="'+a.id+'">Keep '+b.title+'</button></div></div>').join('')+'</section>':'';
- $('#plan-content').innerHTML=error+conflictHtml+'<div class="plan-summary"><strong>'+selected.length+' screening'+(selected.length===1?'':'s')+' · '+selected.reduce((n,f)=>n+duration(f),0)+' minutes of film</strong><span>'+(clashes.length?clashes.length+' overlap'+(clashes.length===1?'':'s')+' to resolve':'No overlaps. Enjoy your day.')+'</span></div><ol class="plan-list">'+selected.map(f=>'<li class="plan-row" data-planned="'+f.id+'"><div class="plan-time">'+time(f.start)+'<small>until '+time(f.end)+'</small></div><img src="./assets/'+f.art+'" alt="" width="900" height="600"><div class="plan-film"><h2><a href="?view=plan&film='+f.id+'" data-detail="'+f.id+'">'+f.title+'</a></h2><p>'+f.room+' · '+duration(f)+' min</p></div><button class="plan-remove" data-remove="'+f.id+'" aria-label="Remove '+f.title+' from my day"><span class="remove-label">Remove</span><span aria-hidden="true">×</span></button></li>').join('')+'</ol><div class="plan-bottom"><p>Make a day of it.</p><button class="text-button" data-view="programme">Back to programme <span aria-hidden="true">↗</span></button></div>';
+ const conflictHtml=clashes.length?'<section class="conflict-panel" aria-label="Screening overlaps">'+clashes.map(([a,b])=>'<div class="conflict-pair"><h2>'+time(Math.max(a.start,b.start))+'–'+time(Math.min(a.end,b.end))+' overlap <small>'+(Math.min(a.end,b.end)-Math.max(a.start,b.start))+' min</small></h2><div class="conflict-choice"><button data-keep="'+a.id+'" data-drop="'+b.id+'">Keep '+a.title+'</button><button data-keep="'+b.id+'" data-drop="'+a.id+'">Keep '+b.title+'</button></div></div>').join('')+'</section>':'';
+ $('#plan-content').innerHTML=error+conflictHtml+'<div class="plan-summary"><strong>'+selected.length+' screening'+(selected.length===1?'':'s')+' · '+selected.reduce((n,f)=>n+duration(f),0)+' min</strong><span>'+(clashes.length?clashes.length+' overlap'+(clashes.length===1?'':'s')+'':'No overlaps')+'</span></div><ol class="plan-list">'+selected.map(f=>'<li class="plan-row" data-planned="'+f.id+'"><div class="plan-time">'+time(f.start)+'<small>until '+time(f.end)+'</small></div><img src="./assets/'+f.art+'" alt="" width="900" height="600"><div class="plan-film"><h2><a href="?view=plan&film='+f.id+'" data-detail="'+f.id+'">'+f.title+'</a></h2><p>'+f.room+' · '+duration(f)+' min</p></div><button class="plan-remove" data-remove="'+f.id+'" aria-label="Remove '+f.title+' from my day"><span class="remove-label">Remove</span><span aria-hidden="true">×</span></button></li>').join('')+'</ol><div class="plan-bottom"><p>Make a day of it.</p><button class="text-button" data-view="programme">Back to programme <span aria-hidden="true">↗</span></button></div>';
 }
 function renderDetail(id) {
  const f=filmById(id);if(!f)return;
  currentFilm=id;const conflicts=conflictsFor(f);
- $('#detail-content').innerHTML='<div class="detail-art"><img src="./assets/'+f.art+'" alt="" width="900" height="600"><span class="film-index">'+f.number+' / 06 · '+f.theme+'</span></div><div class="detail-body"><div class="detail-meta"><span>SAT 19 JUNE</span><span>'+time(f.start)+'–'+time(f.end)+'</span><span>'+f.room+'</span></div><h2 id="detail-title">'+f.title+'</h2><p class="detail-synopsis">'+f.synopsis+'</p><dl class="detail-facts"><div><dt>Running time</dt><dd>'+duration(f)+' minutes</dd></div><div><dt>Room</dt><dd>'+f.room+'</dd></div><div><dt>Festival</dt><dd>The Assembly, Bristol</dd></div></dl></div>'+(conflicts.length?'<p class="detail-conflict"><strong>Time overlap:</strong> '+conflicts.map(c=>c.title+' ('+time(c.start)+'–'+time(c.end)+')').join('; ')+'. You can choose between them in My day.</p>':'');
+ $('#detail-content').innerHTML='<div class="detail-art"><img src="./assets/'+f.art+'" alt="" width="900" height="600"><span class="film-index">'+f.number+' / 06 · '+f.theme+'</span></div><div class="detail-body"><div class="detail-meta"><span>SAT 19 JUNE</span><span>'+time(f.start)+'–'+time(f.end)+' · '+duration(f)+' min</span><span>'+f.room+'</span></div><h2 id="detail-title">'+f.title+'</h2><p class="detail-synopsis">'+f.synopsis+'</p><dl class="detail-facts"><div><dt>Festival</dt><dd>The Assembly, Bristol</dd></div></dl></div>'+(conflicts.length?'<p class="detail-conflict"><strong>Time overlap:</strong> '+conflicts.map(c=>c.title+' ('+time(c.start)+'–'+time(c.end)+')').join('; ')+'. You can choose between them in My day.</p>':'');
  $('#detail-actions').innerHTML='<p>'+(saved.has(id)?'Saved on this device.':'Make this film part of your day.')+'</p>'+saveButton(f);
 }
 function renderAll() {
@@ -89,6 +90,9 @@ function route(patch,replace=false) {
 }
 function renderRoute() {
  const url=new URL(location.href), view=url.searchParams.get('view')==='plan'?'plan':'programme',id=url.searchParams.get('film');
+ const requestedRoom=url.searchParams.get('room');
+ const nextRoom=films.some(f=>f.room===requestedRoom)?requestedRoom:'all';
+ if(nextRoom!==currentRoom){currentRoom=nextRoom;$('#room-filter').value=currentRoom;renderFilms();}
  const changed=view!==currentView;
  if(changed&&currentView==='programme')programmeScroll=window.scrollY;
  currentView=view;
@@ -114,7 +118,7 @@ document.addEventListener('click',e=>{
  else if(control.dataset.keep){const next=new Set(saved);next.delete(control.dataset.drop);if(commit(next,'Kept '+filmById(control.dataset.keep).title+'.')) {const target=document.querySelector('[data-planned="'+control.dataset.keep+'"] a');target?.focus({preventScroll:true});}}
  else if(control.hasAttribute('data-retry-load')){readSaved();renderAll();document.querySelector('#plan-content button')?.focus();}
 });
-$('#room-filter').addEventListener('change',e=>{currentRoom=e.target.value;renderFilms();});
+$('#room-filter').addEventListener('change',e=>route({room:e.target.value==='all'?null:e.target.value}));
 $('#close-dialog').addEventListener('click',()=>route({film:null},true));
 $('#film-dialog').addEventListener('cancel',e=>{e.preventDefault();route({film:null},true);});
 $('#film-dialog').addEventListener('keydown',e=>{

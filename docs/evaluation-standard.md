@@ -8,7 +8,7 @@ Judge the delivered interface by the work someone can complete, the result it pr
 
 A person with no design training can direct the work with a plain-language goal and obtain world-class design and frontend execution, whether starting from an idea, an existing app, or a world-class interface. Compare the strongest relevant working products, with their actual tasks and states. Treat this as the acceptance target.
 
-Keep three kinds of evidence distinct: independent generations under matched conditions, direct applied-product studies, and independent design preference judgments. The v0.6 [Squoosh study](studies/squoosh/README.md) establishes an external-product improvement with a repeatable before/after test. Its next evidence bar is repeated matched fresh-agent runs of the updated skill on new and established products, with independent design judgments after functional gates.
+Keep three kinds of evidence distinct: independent generations under matched conditions, direct applied-product studies, and independent design preference judgments. The v0.6 [Squoosh study](studies/squoosh/README.md) establishes an external-product improvement with a repeatable before/after test. The v08 [batch](arena/v08/protocol.md) records repeated fresh-agent generations, while the [repair café experiment](studies/repair-cafe/experiment.md) gives a second independent agent an ordinary follow-up request to improve an existing result. Independent visual judgments and functional gates are recorded separately.
 
 ## Define an observable task contract
 
@@ -64,9 +64,9 @@ Use independent contexts and candidate directories. Preserve every attempt in th
 
 Run **at least three independent repetitions per arm** before comparing distributions. Report the number attempted and completed, each gate result, and raw measurements. Describe a single repetition as an exploratory run.
 
-## Collect visual judgment after the gates
+## Collect visual judgment independently of the gates
 
-Pair comparable candidates that pass the task gates. Randomize neutral A/B order; match data, selection, viewport, zoom, and starting scroll. Review desktop and mobile states. Give reviewers the task, then collect separate choices for task clarity and visual craft, with ties and short reasons.
+Pair comparable completed artifacts, including candidates with failed task gates. Collect visual judgment before revealing functional results. Release acceptance requires passing the task gates and an accepted visual judgment. Randomize neutral A/B order; match data, selection, viewport, zoom, and starting scroll. Review desktop and mobile states. Give reviewers the task, then collect separate choices for task clarity and visual craft, with ties and short reasons.
 
 Record a visual acceptance decision for each product case: accepted or needs revision, the actual reviewer, and the visible reason. Require a coherent composition, readable hierarchy, recognizable controls, and finished active states. Keep the verdict beside the task results.
 

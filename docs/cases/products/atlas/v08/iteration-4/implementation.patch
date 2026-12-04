@@ -1,0 +1,105 @@
+--- a/apps/web/src/components/OverviewBlocks.tsx
++++ b/apps/web/src/components/OverviewBlocks.tsx
+@@ -35,7 +35,9 @@
+     const editing=draft!==null;
+     React.useEffect(()=>{if(editing)void Promise.all([import('../../../../packages/domain/validate.ts'),import('../../../../packages/domain/training-workflow.ts')]).catch(()=>{});},[editing]);
+     const layout=reconcileOverviewBlocks(defaults,draft??preference?.data.blocks),visible=layout.filter(b=>!b.hidden),hidden=layout.filter(b=>b.hidden);
+-    const composed=['workout','recovery','sleep','hrv','rhr','quick'].every(id=>byId.has(id))&&layout.every((item,index)=>item.id===defaults[index]?.id&&item.width===defaults[index]?.width&&!item.hidden);
++    const hero=['workout','recovery','sleep','hrv','rhr','quick'];
++    // A chart farther down the page can change width without dismantling today's summary.
++    const composed=hero.every((id,index)=>{const item=layout[index],original=defaults[index];return item?.id===id&&original?.id===id&&item.width===original.width&&!item.hidden;});
+     const mutate=(fn:(items:Entry[])=>Entry[])=>{if(!busy)setDraft(fn(layout));};
+     const save=async()=>{
+         if(busy)return;setBusy(true);setError('');
+--- a/apps/web/src/components/OverviewBlocks.css
++++ b/apps/web/src/components/OverviewBlocks.css
+@@ -7,7 +7,7 @@
+ .overview-layout-block>.overview-metric { width:100%; height:100%; }
+ .overview-layout-block>.overview-activity,.overview-layout-block>.overview-recent { padding:1rem 1.2rem; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+ .overview-layout-block>.today-strength { padding:0; border:0; }
+-.overview-block-grid.has-dashboard-composition:not(.is-editing) { align-items:stretch; }
++.overview-block-grid.has-dashboard-composition:not(.is-editing)>.overview-layout-block:nth-child(-n+6) { align-self:stretch; }
+ .overview-block-grid.has-dashboard-composition:not(.is-editing)>[data-overview-block=workout] { grid-row:span 3; }
+ .overview-block-grid.is-editing .overview-layout-block { outline:1px dashed var(--line); outline-offset:3px; border-radius:var(--radius); }
+ .overview-block-tools { display:flex; align-items:center; gap:.25rem; padding:.35rem; color:var(--muted); flex-wrap:wrap; }
+--- a/apps/web/src/components/TodayOverview.tsx
++++ b/apps/web/src/components/TodayOverview.tsx
+@@ -12,7 +12,7 @@
+ import {overviewMetrics} from '../lib/overview-reading.ts';
+ import {summarizeGrip} from '../../../../packages/domain/grip-strength.ts';
+ import {GripForm} from './GripStrength.tsx';
+-import {Button,Heading,Icon} from './ui.tsx';
++import {Button,Icon} from './ui.tsx';
+ import {coachText as c} from '../lib/coach-copy.ts';
+ import {HealthDeviceStatus} from './HealthDeviceStatus.tsx';
+ import {DailyTrend} from './WellnessCharts.tsx';
+@@ -93,7 +93,7 @@
+     const journal=latestDailyJournal(owned,date,ctx.user.id);
+     const firstDay=!plan&&!owned.some(row=>['sessions','nutrition_records','sleep','health','activities','body_journal'].includes(row.kind)&&!(row.kind==='health'&&row.data.metric==='grip_strength'));
+     const scoreBand=recoveryScoreBand(summary.recoveryDisplay.score,summary.recovery?.mode,summary.recoveryDisplay.kind);
+-    const heading=(action:React.ReactNode)=><Heading title={c('今日','Today','今日')} action={<div className="today-heading-actions"><time dateTime={date}>{new Intl.DateTimeFormat(locale,{month:'long',day:'numeric',weekday:'short',timeZone:'UTC'}).format(new Date(date+'T12:00Z'))}</time><Button kind="text icon" aria-label={c('裝置與同步','Devices & sync','デバイスと同期')} title={c('裝置與同步','Devices & sync','デバイスと同期')} onClick={()=>ctx.modal(c('裝置與同步','Devices & sync','デバイスと同期'),<HealthDeviceStatus ctx={ctx}/>)}><Icon name="watch" size={20}/></Button>{action}<span className="page-coach-anchor" id="page-coach-anchor"/></div>}/>;
++    const heading=(action:React.ReactNode)=><header className="page-heading today-heading"><div className="today-heading-identity"><h1>{c('今日','Today','今日')}</h1><time dateTime={date}>{new Intl.DateTimeFormat(locale,{month:'long',day:'numeric',weekday:'short',timeZone:'UTC'}).format(new Date(date+'T12:00Z'))}</time></div><div className="today-heading-actions"><Button kind="text icon" aria-label={c('裝置與同步','Devices & sync','デバイスと同期')} title={c('裝置與同步','Devices & sync','デバイスと同期')+' · '+ctx.syncStatus} onClick={()=>ctx.modal(c('裝置與同步','Devices & sync','デバイスと同期'),<HealthDeviceStatus ctx={ctx}/>)}><Icon name="watch" size={20}/>{(ctx.pending>0||ctx.syncStatus!=='已同步')&&<span className="today-sync-pending" aria-hidden="true"/>}</Button>{action}<span className="page-coach-anchor" id="page-coach-anchor"/></div></header>;
+     return <div className="today-overview"><OverviewBlocks ctx={ctx} heading={heading} settings={settings}>
+         {firstDay&&<OverviewBlock blockId="setup" title={c("開始使用","Get started","はじめる")} width={12}><FirstDaySetup ctx={ctx}/></OverviewBlock>}
+         <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={6}><section className="today-workout" data-overview-workout><div className="today-workout-heading"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):c('今日課表','Today’s plan','今日のプラン')}</span><a href={'#/plans?view=schedule&date='+date} aria-label={c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a></div>
+--- a/apps/web/src/components/TodayOverview.css
++++ b/apps/web/src/components/TodayOverview.css
+@@ -1,6 +1,10 @@
+ .today-overview { margin-block-end: 1.5rem; }
+-.today-heading-actions { display:flex; align-items:center; gap:.5rem; }
+-.today-heading-actions time { color:var(--muted); font-size:.8125rem; padding-inline:.25rem; white-space:nowrap; }
++.today-heading { flex-wrap:nowrap; }
++.today-heading-identity { display:flex; align-items:baseline; gap:1rem; }
++.today-heading-identity time { color:var(--muted); font-size:.8125rem; white-space:nowrap; }
++.today-heading-actions { display:flex; align-items:center; gap:.5rem; flex-shrink:0; }
++.today-heading-actions>.btn { position:relative; }
++.today-sync-pending { position:absolute; top:.45rem; right:.45rem; width:.375rem; height:.375rem; border-radius:50%; background:var(--warning); }
+ .today-health, .today-health-values { block-size:100%; min-inline-size:0; }
+ .today-health-values { border:1px solid var(--line); border-radius:var(--radius); background:transparent; padding:0; }
+ .today-health-values>a { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:.6rem; min-block-size:8.75rem; padding:1.2rem; border-radius:var(--radius); block-size:100%; }
+@@ -75,7 +79,7 @@
+ .today-week { min-inline-size:0; padding:1rem 1.2rem; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+ .today-week header,.today-timeline header { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-block-end:.3rem; }
+ .today-week h2,.today-timeline h2 { font-size:1rem; }
+-.today-week header a,.today-timeline header a { display:inline-flex; align-items:center; gap:.25rem; min-block-size:2.75rem; color:var(--muted); font-size:.8125rem; }
++.today-week header a,.today-timeline header a { min-inline-size:1.5rem; display:inline-flex; align-items:center; gap:.25rem; min-block-size:2.75rem; color:var(--muted); font-size:.8125rem; }
+ .today-timeline { min-inline-size:0; padding:.5rem .25rem; }
+ .today-timeline>a { display:flex; align-items:center; gap:.75rem; min-block-size:3.25rem; padding-block:.6rem; border-block-end:1px solid var(--line); }
+ .today-timeline strong { min-inline-size:0; font-size:.875rem; font-weight:500; overflow-wrap:anywhere; }
+@@ -93,7 +97,7 @@
+ }
+ @container workspace (max-width:52rem) {
+  .today-heading-actions { gap:.2rem; }
+- .today-heading-actions time { font-size:.75rem; }
++ .today-heading-identity time { font-size:.75rem; }
+  .today-health-values>a { min-block-size:7rem; padding:.8rem; gap:.45rem; }
+  .today-health-values strong { font-size:clamp(1.6rem,7cqi,2.1rem); }
+  .today-metric-label { font-size:.75rem; gap:.35rem; }
+@@ -117,5 +121,14 @@
+  .today-health-values>a { padding:.75rem; }
+  .today-health-values strong { font-size:1.75rem; }
+  .today-workout h2 { font-size:1.55rem; }
+- .today-heading-actions time { font-size:.75rem; }
++ .today-heading-identity time { font-size:.75rem; }
+ }
++
++@media (max-width:760px) {
++ .today-heading { align-items:center; gap:.5rem; margin-block-end:.75rem; }
++ .today-heading-identity { flex-direction:column; align-items:flex-start; gap:.1rem; }
++ .today-heading-identity h1 { font-size:1.5rem; line-height:1.2; }
++ .today-heading-identity time { font-size:.75rem; line-height:1.4; }
++ .today-heading-actions { gap:0; }
++ .today-heading:has(+.overview-layout-settings) .today-heading-identity time { display:none; }
++}
+--- a/apps/web/src/styles/shell.css
++++ b/apps/web/src/styles/shell.css
+@@ -114,3 +114,9 @@
+  .topbar .mobile-heading{flex-shrink:0}
+ }
+ @media(max-width:400px){.topbar .mobile-brand-name{display:none}}
++
++/* Today's existing device control owns sync; Settings remains in More. */
++@media(max-width:760px){
++ .main-shell:has(.today-overview)>.topbar:not(.requires-reauth){display:none}
++ .main-content:has(.today-overview){padding-block-start:max(.75rem,env(safe-area-inset-top))}
++}

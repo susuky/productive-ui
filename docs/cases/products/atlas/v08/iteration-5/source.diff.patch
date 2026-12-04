@@ -1,0 +1,87 @@
+--- a/apps/web/src/components/SetLogger.tsx
++++ b/apps/web/src/components/SetLogger.tsx
+@@ -138,6 +138,39 @@
+     const isCurrent = () => mounted.current && latestOwner.current.repo === owner.repo && latestOwner.current.userId === owner.userId && latestOwner.current.generation === owner.generation && latestOwner.current.blockId === owner.blockId
+         && (!latestOwner.current.api?.accountId || latestOwner.current.api?.accountId === owner.userId);
+     const sectionRef = React.useRef<HTMLElement>(null);
++    React.useEffect(() => {
++        const section = sectionRef.current;
++        if (!section) return;
++        const viewport = window.visualViewport;
++        let frame = 0;
++        const reveal = () => {
++            cancelAnimationFrame(frame);
++            frame = requestAnimationFrame(() => {
++                const active = document.activeElement;
++                if (!(active instanceof HTMLElement) || !section.contains(active)) return;
++                const row = active.closest<HTMLElement>('.training-pending-row') || active;
++                const bounds = row.getBoundingClientRect();
++                const header = document.querySelector<HTMLElement>('.topbar');
++                const nav = document.querySelector<HTMLElement>('.mobile-nav');
++                const top = Math.max(viewport?.offsetTop || 0, header?.getClientRects().length ? header.getBoundingClientRect().bottom : 0) + 8;
++                const bottom = Math.min((viewport?.offsetTop || 0) + (viewport?.height || window.innerHeight),
++                    nav?.getClientRects().length ? nav.getBoundingClientRect().top : window.innerHeight) - 8;
++                const distance = bounds.bottom > bottom ? bounds.bottom - bottom : bounds.top < top ? bounds.top - top : 0;
++                if (Math.abs(distance) > 1) window.scrollBy({ top: distance, behavior: 'instant' });
++            });
++        };
++        section.addEventListener('focusin', reveal);
++        window.addEventListener('resize', reveal);
++        viewport?.addEventListener('resize', reveal);
++        viewport?.addEventListener('scroll', reveal);
++        return () => {
++            cancelAnimationFrame(frame);
++            section.removeEventListener('focusin', reveal);
++            window.removeEventListener('resize', reveal);
++            viewport?.removeEventListener('resize', reveal);
++            viewport?.removeEventListener('scroll', reveal);
++        };
++    }, [block.id]);
+     const pendingFocus = React.useRef<{ id: string; keyboard: boolean } | null>(null);
+     const busy = React.useRef(false);
+     const recordedInputs = React.useRef(new Set<string>());
+--- a/apps/web/src/components/OverviewBlocks.tsx
++++ b/apps/web/src/components/OverviewBlocks.tsx
+@@ -38,6 +38,23 @@
+     const hero=['workout','recovery','sleep','hrv','rhr','quick'];
+     // A chart farther down the page can change width without dismantling today's summary.
+     const composed=hero.every((id,index)=>{const item=layout[index],original=defaults[index];return item?.id===id&&original?.id===id&&item.width===original.width&&!item.hidden;});
++    const gridRef=React.useRef<HTMLDivElement>(null);
++    React.useLayoutEffect(()=>{
++        const grid=gridRef.current;
++        if(!grid||composed||editing)return;
++        const items=Array.from(grid.children) as HTMLElement[];
++        let frame=0;
++        const sizeRows=()=>{
++            const gap=parseFloat(getComputedStyle(grid).columnGap);
++            for(const item of items){
++                const rows=String(Math.ceil(item.getBoundingClientRect().height+gap));
++                if(item.style.getPropertyValue('--overview-rows')!==rows)item.style.setProperty('--overview-rows',rows);
++            }
++        };
++        const observer=new ResizeObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(sizeRows);});
++        sizeRows();observer.observe(grid);items.forEach(item=>observer.observe(item));
++        return ()=>{cancelAnimationFrame(frame);observer.disconnect();};
++    },[composed,editing,children,draft,preference]);
+     const mutate=(fn:(items:Entry[])=>Entry[])=>{if(!busy)setDraft(fn(layout));};
+     const save=async()=>{
+         if(busy)return;setBusy(true);setError('');
+@@ -51,7 +68,7 @@
+     return <>
+         {heading(editing?<><Button kind="text" disabled={busy} onClick={()=>{setDraft(null);setError('');}}>{c('取消','Cancel','キャンセル')}</Button><Button kind="primary" disabled={busy} aria-busy={busy} onClick={()=>void save()}>{busy?c('儲存中…','Saving…','保存中…'):c('完成','Done','完了')}</Button></>:<Button kind="text icon" aria-label={c('編輯總覽','Edit overview','概要を編集')} title={c('編輯總覽','Edit overview','概要を編集')} onClick={()=>{setDraft(layout);setError('');}}><Icon name="edit" size={20}/></Button>)}
+         {editing&&<div className="overview-layout-settings">{settings}<Button kind="text" disabled={busy} onClick={()=>setDraft(defaults)}>{c('重設版面','Reset layout','レイアウトをリセット')}</Button>{error&&<span role="alert">{error}</span>}</div>}
+-        <div className={'overview-block-grid'+(composed?' has-dashboard-composition':'')+(editing?' is-editing':'')} data-overview-block-grid>
++        <div ref={gridRef} className={'overview-block-grid'+(composed?' has-dashboard-composition':'')+(editing?' is-editing':!composed?' has-flow-layout':'')} data-overview-block-grid>
+             {visible.map((entry,index)=>{
+                 const block=byId.get(entry.id)!;
+                 return <div key={entry.id} className="overview-layout-block" data-overview-block={entry.id} data-width={entry.width}
+--- a/apps/web/src/components/OverviewBlocks.css
++++ b/apps/web/src/components/OverviewBlocks.css
+@@ -28,3 +28,7 @@
+  .overview-block-grid { grid-template-columns:1fr; }
+  .overview-layout-block[data-width] { grid-column:span 1; }
+ }
++
++/* Variable-height custom cards retain their chosen order and column widths. */
++.overview-block-grid.has-flow-layout { grid-auto-rows:1px; row-gap:0; }
++.overview-block-grid.has-flow-layout>.overview-layout-block { grid-row-end:span var(--overview-rows,1); }

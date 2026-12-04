@@ -12,7 +12,7 @@ Record the declared model, available reasoning setting, execution budget, skill 
 
 Reject a candidate when the required task fails, data is lost, results are incorrect, necessary features disappear, or an applicable critical accessibility path breaks.
 
-Among candidates that pass those gates, compare:
+Record the following dimensions for every completed artifact, including a candidate with a failed gate. Collect visual preference before revealing functional results, so a gate failure cannot select the visual comparison pool. Release acceptance requires both completed task gates and an accepted design judgment:
 
 | Dimension | Evidence |
 |---|---|

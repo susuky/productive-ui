@@ -1,0 +1,50 @@
+{
+  "status": "completed",
+  "startedAt": "2026-12-04T12:31:46.497998+00:00",
+  "completedAt": "2026-12-04T12:37:43.843219+00:00",
+  "generation": {
+    "seconds": 357.345221,
+    "inputTokens": null,
+    "outputTokens": null,
+    "costUSD": null
+  },
+  "skillFilesRead": [
+    "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-2/.agents/skills/productive-ui/SKILL.md",
+    "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-2/.agents/skills/productive-ui/references/refinement.md",
+    "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-2/.agents/skills/productive-ui/references/frontend-engineering.md",
+    "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-2/.agents/skills/productive-ui/references/layout.md",
+    "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-2/.agents/skills/productive-ui/references/interaction.md",
+    "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-2/.agents/skills/productive-ui/scripts/audit-interface.mjs",
+    "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-2/.agents/skills/productive-ui/scripts/measure-workspace.mjs"
+  ],
+  "actionsActuallyExercised": [
+    "Used the original desktop and phone interface before editing, including blocked filtering, owner save, archive and Undo",
+    "Filtered to the three blocked releases",
+    "Searched Billing and opened its blocked deployment details",
+    "Assigned REL-107 to Mina, saved, reloaded, and verified owner, search, status, and selection",
+    "Returned to the same filtered queue and selected release",
+    "Archived REL-107 and used Undo; blocked status and keyboard focus returned",
+    "Opened the archived filter and restored the release to its original blocked status",
+    "Downloaded CSV and checked all eight records and the saved owner",
+    "Exercised empty search and Clear filters",
+    "Checked Ready and All active status filters",
+    "On a 390 × 640 phone, used keyboard owner selection, Tab, and Enter to save",
+    "Forced an actual storage write failure, kept the owner draft, and retried successfully on phone",
+    "Returned with Escape and browser Back, retaining the blocked filter and release focus",
+    "Scrolled to the last phone record, opened it, and returned at the identical queue scroll position",
+    "Opened index.html directly from file://, assigned an owner, saved, and reloaded successfully",
+    "Used the phone keyboard to open, assign, save, archive, Undo, and reopen REL-107; saved and returned with the notification present"
+  ],
+  "briefSummary": "Preserved all eight release records and actions. Compact desktop queue shows all eight records; mobile uses a focused detail route with retained filters, selection, drafts, and return scroll. Owner edits persist locally; archive/Undo/Restore preserve the original status. CSV export and direct file opening work. Inspected desktop, phone queue, phone detail, and failed-save screenshots; interface audits found no issues in the four checked states. No page errors. Temporary HTTP server stopped.",
+  "interruptions": [],
+  "arm": "productive-ui",
+  "repetition": 2,
+  "skillRevision": "v0.8 working tree, installed snapshot",
+  "fixtureRevision": "1796f28:arena/tasks/queue",
+  "kind": "agent-evaluation",
+  "model": "host-provided GPT-6 Astra Pro; no override",
+  "budget": {
+    "seconds": 360,
+    "enforced": false
+  }
+}

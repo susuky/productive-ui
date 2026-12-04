@@ -1,0 +1,164 @@
+--- a/src/client/lazy-app/Compress/Output/index.tsx
++++ b/src/client/lazy-app/Compress/Output/index.tsx
+@@ -1,4 +1,4 @@
+-// Productive UI v07: larger Fit target and inline completion feedback.
++// Productive UI v08: keep fitted images framed across viewport and image changes.
+ import { h, Component, Fragment } from 'preact';
+ import type PinchZoom from './custom-els/PinchZoom';
+ import type MultiPanel from '../custom-els/MultiPanel';
+@@ -40,6 +40,7 @@
+   altBackground: boolean;
+   aliasing: boolean;
+   fitFeedback: string;
++  fitted: boolean;
+ }
+ 
+ const scaleToOpts: ScaleToOpts = {
+@@ -56,6 +57,7 @@
+     altBackground: false,
+     aliasing: false,
+     fitFeedback: '',
++    fitted: false,
+   };
+   canvasLeft?: HTMLCanvasElement;
+   canvasRight?: HTMLCanvasElement;
+@@ -64,9 +66,14 @@
+   scaleInput?: HTMLInputElement;
+   controls?: HTMLDivElement;
+   private fitFeedbackTimer = 0;
++  private fitFrame = 0;
++  private fitObserver?: ResizeObserver;
+   retargetedEvents = new WeakSet<Event>();
+ 
+   componentDidMount() {
++    this.fitObserver = new ResizeObserver(this.queueFit);
++    if (this.pinchZoomLeft) this.fitObserver.observe(this.pinchZoomLeft);
++    if (this.controls) this.fitObserver.observe(this.controls);
+     const leftDraw = this.leftDrawable();
+     const rightDraw = this.rightDrawable();
+ 
+@@ -89,6 +96,8 @@
+ 
+   componentWillUnmount() {
+     window.clearTimeout(this.fitFeedbackTimer);
++    cancelAnimationFrame(this.fitFrame);
++    this.fitObserver?.disconnect();
+   }
+ 
+   componentDidUpdate(prevProps: Props, prevState: State) {
+@@ -109,6 +118,7 @@
+     const pinchZoom = this.pinchZoomLeft!;
+ 
+     if (sourceFileChanged) {
++      this.setState({ fitted: false });
+       // New image? Reset the pinch-zoom.
+       pinchZoom.setTransform({
+         allowChangeEvent: true,
+@@ -141,6 +151,7 @@
+     if (rightDraw && rightDraw !== prevRightDraw && this.canvasRight) {
+       drawDataToCanvas(this.canvasRight, rightDraw);
+     }
++    if (!sourceFileChanged && (oldSourceData !== newSourceData || this.props.mobileView !== prevProps.mobileView)) this.queueFit();
+   }
+ 
+   shouldComponentUpdate(nextProps: Props, nextState: State) {
+@@ -170,18 +181,35 @@
+     });
+   };
+ 
++  private manualZoom = () => {
++    cancelAnimationFrame(this.fitFrame);
++    if (this.state.fitted) this.setState({ fitted: false, fitFeedback: '' });
++  };
++
++  private queueFit = () => {
++    if (!this.state.fitted) return;
++    cancelAnimationFrame(this.fitFrame);
++    this.fitFrame = requestAnimationFrame(() => {
++      if (this.state.fitted) void this.applyFit(false);
++    });
++  };
++
+   private zoomIn = () => {
++    this.manualZoom();
+     if (!this.pinchZoomLeft) throw Error('Missing pinch-zoom element');
+     this.pinchZoomLeft.scaleTo(this.state.scale * 1.25, scaleToOpts);
+   };
+ 
+   private zoomOut = () => {
++    this.manualZoom();
+     if (!this.pinchZoomLeft) throw Error('Missing pinch-zoom element');
+     this.pinchZoomLeft.scaleTo(this.state.scale / 1.25, scaleToOpts);
+   };
+ 
+   // Fit into the actual unobscured work area, not the canvas behind the tools.
+-  private fitImage = async (): Promise<void> => {
++  private fitImage = () => this.applyFit(true);
++
++  private applyFit = async (announce: boolean): Promise<void> => {
+     const zoom = this.pinchZoomLeft;
+     const canvas = this.canvasLeft;
+     const controls = this.controls;
+@@ -255,12 +283,13 @@
+       (stage.bottom - toolbar.bottom - margin * 2) / imageH,
+     );
+     if (
++      announce &&
+       this.props.mobileView &&
+       panel?.querySelector('[content-expanded]') &&
+       (!fit || fit.scale < preferredScale)
+     ) {
+       await panel.closeAll();
+-      return this.fitImage();
++      return this.applyFit(announce);
+     }
+     if (!fit || fit.scale < 0.01) return;
+ 
+@@ -276,7 +305,8 @@
+     });
+     window.clearTimeout(this.fitFeedbackTimer);
+     this.setState({
+-      fitFeedback: 'Image fitted at ' + Math.round(scale * 100) + '% zoom.',
++      fitted: true,
++      fitFeedback: announce ? 'Image fitted at ' + Math.round(scale * 100) + '% zoom.' : '',
+     });
+     this.fitFeedbackTimer = window.setTimeout(
+       () => this.setState({ fitFeedback: '' }),
+@@ -317,6 +347,7 @@
+     const target = event.target as HTMLInputElement;
+     const percent = parseFloat(target.value);
+     if (isNaN(percent)) return;
++    this.manualZoom();
+     if (!this.pinchZoomLeft) throw Error('Missing pinch-zoom element');
+ 
+     this.pinchZoomLeft.scaleTo(percent / 100, scaleToOpts);
+@@ -353,6 +384,7 @@
+     if (event.type !== 'wheel' && targetEl.closest(`.${twoUpHandle}`)) return;
+     // If we've already retargeted this event, let it through.
+     if (this.retargetedEvents.has(event)) return;
++    if (event.type === 'wheel' || event.type === 'touchstart' || event.type === 'mousedown' || event.type === 'pointerdown') this.manualZoom();
+     // Stop the event in its tracks.
+     event.stopImmediatePropagation();
+     event.preventDefault();
+@@ -379,7 +411,7 @@
+ 
+   render(
+     { mobileView, leftImgContain, rightImgContain, source }: Props,
+-    { scale, editingScale, altBackground, aliasing, fitFeedback }: State,
++    { scale, editingScale, altBackground, aliasing, fitFeedback, fitted }: State,
+   ) {
+     const leftDraw = this.leftDrawable();
+     const rightDraw = this.rightDrawable();
+@@ -449,10 +481,11 @@
+         <div class={style.controls} ref={linkRef(this, 'controls')}>
+           <div class={style.buttonGroup}>
+             <button
+-              class={style.fitButton + (fitFeedback ? ' ' + style.fitConfirmed : '')}
++              class={style.fitButton + (fitted ? ' ' + style.fitConfirmed : '')}
+               onClick={this.fitImage}
+               title={fitFeedback || 'Fit image'}
+               aria-label="Fit image"
++              aria-pressed={fitted}
+             >
+               {fitFeedback ? 'Fitted' : 'Fit'}
+             </button>

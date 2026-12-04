@@ -382,8 +382,13 @@ try {
         const sum = rows.reduce((total,row)=>total+(row[2]==='—'?0:Number(row[2])),0);
         assert.equal((await page.locator('.metric-value').first().innerText()).replaceAll(',',''),String(sum));
         await textIncludes(page,'.metric-grid',String(range-1)+' reporting days');
-        assert.equal(await page.locator('.chart-area svg circle').count(),range-1);
-        assert.equal(await page.locator('.chart-area svg path').count(),2);
+        assert.equal(await page.locator('.chart-area .chart-bar').count(),range-1);
+        assert.equal(await page.locator('.chart-area .chart-missing').count(),1);
+        assert.equal(await page.locator('.chart-area .chart-missing').getAttribute('data-day'),'25');
+        assert.equal(await page.locator('.chart-area svg path').count(),0);
+        const bars=await page.locator('.chart-bar').evaluateAll(nodes=>nodes.map(n=>({day:Number(n.dataset.day),y:Number(n.getAttribute('y')),height:Number(n.getAttribute('height')),title:n.textContent})));
+        const zero=bars[0].y+bars[0].height,scale=bars.find(b=>b.day===30).height/92;
+        for(const bar of bars){const value=Number(rows.find(row=>row[0]==='Nov '+bar.day)[2]);assert.ok(Math.abs(bar.y+bar.height-zero)<.01);assert.ok(Math.abs(bar.height-value*scale)<.01);assert.ok(bar.title.includes(String(value)+' resolved conversations'))}
         const downloadPromise = page.waitForEvent('download',{timeout:12000});
         await page.locator('#export-data').click();
         const download = await downloadPromise;

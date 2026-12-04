@@ -30,7 +30,7 @@ Build two materially different representations of a significant new direction wi
 
 For a substantial improvement to an existing product, compare a focused refinement with one structurally different approach where the observation warrants it. Preserve useful constraints rather than treating the current layout as fixed. Examples: a comparison task may call for aligned adjacent values instead of navigation between individually polished cards; a recurrent editing task may call for in-context editing instead of another dialog.
 
-Use the highest-leverage option that works in the product. Smaller changes can create more value than a wholesale redesign when they remove a repeated decision, a mode switch, or a loss of context. A strong layout still needs readable type, purposeful assets, deliberate spacing, consistent control states and excellent interaction.
+Use the highest-leverage option that works in the product. Smaller changes can create more value than a wholesale redesign when they remove a repeated decision, a mode switch, or a loss of context. Compare task effort and visual preference independently in the same entry and active states. When the clearer option loses the visual comparison, recompose that option with the stronger type, surface and selection decisions before delivery. Preserve its functional gain through that pass. A strong layout needs readable type, purposeful assets, deliberate spacing, consistent control states and excellent interaction.
 
 ## Raise the ceiling on mature products
 
@@ -43,7 +43,7 @@ Explore the complete task from first visit to expert repetition. Seek opportunit
 
 Rank the observed problems by how often they happen, their consequences, and how much of the user's work they affect. Make the highest-impact improvement that can be completed and exercised. When the original is exceptional, protect its distinctive composition and interaction model; measure the gain where the product actually changed. Repeat on a new task or state rather than cycling stylistic preferences.
 
-**Worked example:** A professional compression tool already gives a large image canvas with an adjustable comparison divider. A narrow viewport initially shows a cropped 100% image. Rather than redesigning its distinctive panels, add an obvious Fit action to the existing zoom group and calculate the actual visible work area around the controls. Keep synchronized image transforms, original compression and download, and a precise keyboard path. Change viewport and check whether the comparison position survives. See the [Squoosh mature-product study](https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/README.md).
+**Worked example:** A professional compression tool already gives a large image canvas with an adjustable comparison divider. A narrow viewport initially shows a cropped 100% image. Rather than redesigning its distinctive panels, add an obvious Fit action to the existing zoom group and calculate the actual visible work area around the controls. Keep synchronized image transforms, original compression and download, and a precise keyboard path. On a further request, follow the fitted image through viewport changes: preserve Fit as a selected mode, while manual zoom and pan retain the person’s chosen view. Check the actual resized image and unchanged compression result. See the [Squoosh mature-product study](https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/README.md).
 
 ## Earn attention before asking for it
 
@@ -56,6 +56,14 @@ Carry the selected direction through the useful journey. A launch page, gallery 
 Trace the implementation through data, layout, and interaction. Use the project's existing abstractions where they support the design; make a reusable component only when an actual second use or a shared state requires it. For a new component, define its normal, pending, error, and completion behavior where relevant. Reuse platform semantics and predictable keyboard behavior. Build real assets and states rather than a decorative prototype.
 
 When measuring improvement, retain the actual task output and behavior. Use the browser to inspect visible geometry, not merely a declared CSS width. For an overlay-heavy app, check what actually covers the content. For responsive tools, check resize/orientation, not just two separate fresh screenshots. For a precise control, test pointer and keyboard paths against the same underlying value. For performance, measure the relevant interaction before and after.
+
+## Calibrate the judgment before assigning a score
+
+Choose one strong external anchor for the task and inspect its actual artifact. State the specific craft to meet: information hierarchy at normal size, typography of long content, identity of an active state, or directness of a repeated action. A well-known brand name by itself provides no calibration.
+
+Show the result and anchor at comparable sizes with the same kind of content. Hide the builder's score and intended verdict from a fresh reviewer. Ask for an immediate preference, then complete the core task and ask again. Record the reason for each decision. A polished UI may still lose because its main information is generic, its asset is weak, or its active state loses the composition.
+
+Turn the strongest observed reason to prefer the alternative into one concrete design change. Rebuild the representative region and compare again. Do not move the acceptance standard to accommodate the current result. Correctness findings close when the behavior is repaired; exceptional craft is earned by the rendered choice.
 
 ## Review from the user's point of view
 

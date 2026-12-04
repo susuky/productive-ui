@@ -1,0 +1,232 @@
+{
+  "account": "Atlas V08 design 1796390343063",
+  "checks": [
+    {
+      "name": "cookie-only state can read before first mutation",
+      "passed": true,
+      "data": {
+        "indexedDBIncluded": false
+      }
+    },
+    {
+      "name": "cookie-only first mutation gives actionable DEVICE_MISMATCH",
+      "passed": true,
+      "data": [
+        {
+          "context": "cookie-only",
+          "path": "/v1/sync/push",
+          "status": 403,
+          "error": {
+            "error": "DEVICE_MISMATCH",
+            "message": "裝置不符"
+          }
+        }
+      ]
+    },
+    {
+      "name": "pending local set survives reload before reauthentication",
+      "passed": true,
+      "data": {
+        "set": "e6371652-312a-4b58-9f9b-8d9ed703637c",
+        "weight": 72.5,
+        "reps": 5,
+        "rpe": 8
+      }
+    },
+    {
+      "name": "same-account reauthentication pushes local outbox",
+      "passed": true,
+      "data": null
+    },
+    {
+      "name": "recovered first-use client survives immediate reload",
+      "passed": true,
+      "data": null
+    },
+    {
+      "name": "fresh device reads exact recovered set from server",
+      "passed": true,
+      "data": null
+    },
+    {
+      "name": "overview progress reflects recovered set",
+      "passed": true,
+      "data": null
+    },
+    {
+      "name": "no runtime page errors",
+      "passed": true,
+      "data": null
+    }
+  ],
+  "pageErrors": [],
+  "sync": [
+    {
+      "context": "original-client",
+      "path": "/v1/sync/snapshot",
+      "status": 200
+    },
+    {
+      "context": "original-client",
+      "path": "/v1/sync/snapshot",
+      "status": 200
+    },
+    {
+      "context": "original-client",
+      "path": "/v1/sync/snapshot",
+      "status": 200
+    },
+    {
+      "context": "original-client",
+      "path": "/v1/sync/pull",
+      "status": 200
+    },
+    {
+      "context": "original-client",
+      "path": "/v1/sync/status",
+      "status": 200
+    },
+    {
+      "context": "fresh-login",
+      "path": "/v1/sync/snapshot",
+      "status": 200
+    },
+    {
+      "context": "fresh-login",
+      "path": "/v1/sync/snapshot",
+      "status": 200
+    },
+    {
+      "context": "fresh-login",
+      "path": "/v1/sync/snapshot",
+      "status": 200
+    },
+    {
+      "context": "fresh-login",
+      "path": "/v1/sync/pull",
+      "status": 200
+    },
+    {
+      "context": "fresh-login",
+      "path": "/v1/sync/status",
+      "status": 200
+    },
+    {
+      "context": "cookie-only",
+      "path": "/v1/sync/snapshot",
+      "status": 200
+    },
+    {
+      "context": "cookie-only",
+      "path": "/v1/sync/snapshot",
+      "status": 200
+    },
+    {
+      "context": "cookie-only",
+      "path": "/v1/sync/snapshot",
+      "status": 200
+    },
+    {
+      "context": "cookie-only",
+      "path": "/v1/sync/pull",
+      "status": 200
+    },
+    {
+      "context": "cookie-only",
+      "path": "/v1/sync/status",
+      "status": 200
+    },
+    {
+      "context": "cookie-only",
+      "path": "/v1/sync/push",
+      "status": 403,
+      "error": {
+        "error": "DEVICE_MISMATCH",
+        "message": "裝置不符"
+      }
+    },
+    {
+      "context": "cookie-only",
+      "path": "/v1/sync/push",
+      "status": 403,
+      "error": {
+        "error": "DEVICE_MISMATCH",
+        "message": "裝置不符"
+      }
+    },
+    {
+      "context": "cookie-only",
+      "path": "/v1/sync/push",
+      "status": 403,
+      "error": {
+        "error": "CURSOR_OWNER",
+        "message": "游標不屬於此帳號／裝置"
+      }
+    },
+    {
+      "context": "cookie-only",
+      "path": "/v1/sync/snapshot",
+      "status": 200
+    },
+    {
+      "context": "cookie-only",
+      "path": "/v1/sync/snapshot",
+      "status": 200
+    },
+    {
+      "context": "cookie-only",
+      "path": "/v1/sync/snapshot",
+      "status": 200
+    },
+    {
+      "context": "cookie-only",
+      "path": "/v1/sync/push",
+      "status": 200
+    },
+    {
+      "context": "cookie-only",
+      "path": "/v1/sync/pull",
+      "status": 200
+    },
+    {
+      "context": "cookie-only",
+      "path": "/v1/sync/status",
+      "status": 200
+    },
+    {
+      "context": "cookie-only",
+      "path": "/v1/sync/pull",
+      "status": 200
+    },
+    {
+      "context": "cookie-only",
+      "path": "/v1/sync/status",
+      "status": 200
+    },
+    {
+      "context": "server-verification",
+      "path": "/v1/sync/snapshot",
+      "status": 200
+    },
+    {
+      "context": "server-verification",
+      "path": "/v1/sync/snapshot",
+      "status": 200
+    },
+    {
+      "context": "server-verification",
+      "path": "/v1/sync/snapshot",
+      "status": 200
+    },
+    {
+      "context": "server-verification",
+      "path": "/v1/sync/pull",
+      "status": 200
+    },
+    {
+      "context": "server-verification",
+      "path": "/v1/sync/status",
+      "status": 200
+    }
+  ]
+}

@@ -77,6 +77,7 @@ function render() {
     $('empty-action').onclick=()=>{if(noList)switchView('shelves');else{state().category='All';state().query='';rememberContext();render();$('search-input').focus();}};
   }
   document.body.classList.toggle('list-view',view==='list');
+  document.body.classList.toggle('filtered-view',view==='shelves' && Boolean(s.query.trim() || s.category!=='All'));
   $('shelves-nav').classList.toggle('active',view==='shelves');
   $('list-nav').classList.toggle('active',view==='list');
   $('shelves-nav').setAttribute('aria-pressed',view==='shelves');

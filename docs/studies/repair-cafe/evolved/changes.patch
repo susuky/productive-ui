@@ -1,0 +1,133 @@
+--- before/index.html
++++ after/index.html
+@@ -1 +1 @@
+-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mend — Saturday rota</title><link rel="stylesheet" href="assets/style.css"></head><body><header class="masthead"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">m.</span><span>MEND<span class="brand-sub">Neighbourhood repair café</span></span></a><div class="header-actions"><span id="save-status" role="status">Saved on this device</span><button id="undo" disabled>↶ Undo</button><details class="export"><summary>Export <span aria-hidden="true">↗</span></summary><div class="export-menu"><button id="export-html">Shareable schedule (.html)</button><button id="export-csv">Spreadsheet (.csv)</button><button id="print">Print schedule</button></div></details></div></header><main><section class="day-header"><div class="date"><p class="eyebrow">THE SATURDAY ROTA</p><h1>5 December <span>2026</span></h1><p>Oakfield Community Hall <span class="dot">·</span> <span id="day-time">09:30–16:00</span></p></div><div class="overview"><span><strong>6</strong> sessions</span><span><strong>4</strong> volunteers</span><span id="coverage"></span></div></section><section class="workspace"><div class="workspace-bar"><h2>On the workbench</h2><div class="filters"><label for="filter" class="sr-only">Filter by volunteer</label><select id="filter"><option value="all">Everyone</option></select><button id="conflict-filter" aria-pressed="false">Overlaps <span id="conflict-count">0</span></button></div></div><div class="table-head" aria-hidden="true"><span>TIME</span><span>REPAIR SESSION</span><span>VOLUNTEERS</span><span></span></div><div id="sessions"></div><div id="empty" hidden><h3>A clear workbench.</h3><p>No sessions match this view.</p><button id="clear-filter">Show all sessions</button></div></section><footer><span id="summary"></span><span>Made to mend. Together.</span></footer></main><dialog id="editor" aria-labelledby="editor-heading"><form id="session-form"><div class="dialog-head"><div><p class="eyebrow" id="editor-kicker">REPAIR SESSION</p><h2 id="editor-heading">Edit session</h2></div><button type="button" id="close-editor" class="icon-button" aria-label="Close editor">×</button></div><div class="form-body"><label>Session name<input id="title" name="title" required maxlength="100"></label><div class="form-row"><label>Starts<input id="start" name="start" type="time" required></label><label>Ends<input id="end" name="end" type="time" required></label></div><label>Workbench<input id="station" name="station" required maxlength="70"></label><fieldset><legend>Volunteers <span>Choose anyone available</span></legend><div id="volunteer-options"></div></fieldset><label>Session notes<textarea id="notes" name="notes" rows="3" placeholder="Parts to bring, handover details…"></textarea></label></div><div class="dialog-foot"><p id="form-message" role="status"></p><div><button type="button" id="cancel-edit">Cancel</button><button type="submit" class="primary">Save changes</button></div></div></form></dialog><script src="assets/app.js"></script></body></html>+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mend — Saturday rota</title><link rel="stylesheet" href="assets/style.css"></head><body><header class="masthead"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">m.</span><span>MEND<span class="brand-sub">Neighbourhood repair café</span></span></a><div class="header-actions"><span id="save-status" role="status">Saved on this device</span><button id="undo" disabled>↶ Undo</button><details class="export"><summary>Export <span aria-hidden="true">↗</span></summary><div class="export-menu"><button id="export-html">Shareable schedule (.html)</button><button id="export-csv">Spreadsheet (.csv)</button><button id="print">Print schedule</button></div></details></div></header><main><section class="day-header"><div class="date"><p class="eyebrow">THE SATURDAY ROTA</p><h1>5 December <span>2026</span></h1><p>Oakfield Community Hall <span class="dot">·</span> <span id="day-time">09:30–16:00</span></p></div><div class="overview"><span><strong>6</strong> sessions</span><span><strong>4</strong> volunteers</span><span id="coverage"></span></div></section><section class="workspace"><div class="workspace-bar"><h2>On the workbench</h2><div class="filters"><label for="filter" class="sr-only">Filter by volunteer</label><select id="filter"><option value="all">Everyone</option></select><button id="conflict-filter" aria-pressed="false">Overlaps <span id="conflict-count">0</span></button></div></div><div class="table-head" aria-hidden="true"><span>TIME</span><span>REPAIR SESSION</span><span>VOLUNTEERS</span><span></span></div><div id="sessions"></div><div id="empty" hidden><h3>A clear workbench.</h3><p>No sessions match this view.</p><button id="clear-filter">Show all sessions</button></div></section><footer><span id="summary"></span><span>Made to mend. Together.</span></footer></main><dialog id="editor" aria-labelledby="editor-heading"><form id="session-form"><div class="dialog-head"><div><p class="eyebrow" id="editor-kicker">REPAIR SESSION</p><h2 id="editor-heading">Edit session</h2></div><button type="button" id="close-editor" class="icon-button" aria-label="Close editor">×</button></div><div class="form-body"><div class="form-row"><label>Starts<input id="start" name="start" type="time" required></label><label>Ends<input id="end" name="end" type="time" required></label></div><section id="availability" aria-live="polite" aria-atomic="true"></section><fieldset><legend>Volunteers</legend><div id="volunteer-options"></div></fieldset><details id="session-details"><summary>Session details &amp; notes</summary><div class="details-fields"><label>Session name<input id="title" name="title" required maxlength="100"></label><label>Workbench<input id="station" name="station" required maxlength="70"></label><label>Session notes<textarea id="notes" name="notes" rows="3" placeholder="Parts to bring, handover details…"></textarea></label></div></details></div><div class="dialog-foot"><p id="form-message" role="status"></p><div><button type="button" id="cancel-edit">Cancel</button><button type="submit" class="primary">Save changes</button></div></div></form></dialog><script src="assets/app.js"></script></body></html>--- before/assets/app.js
++++ after/assets/app.js
+@@ -6,8 +6,66 @@
+ function save(){try{localStorage.setItem(KEY,JSON.stringify({sessions,history}));storageError=false;$('#save-status').textContent='Saved on this device';return true}catch(e){storageError=true;$('#save-status').textContent='Not saved — export to keep a copy';return false}}
+ function peopleHTML(ids){return ids.length?ids.map(id=>{let p=PEOPLE.find(x=>x.id===id);return `<span class="person" data-person="${p.id}"><span class="avatar" aria-hidden="true">${p.initials}</span>${p.name}</span>`}).join(''):'<span class="unassigned">Needs a volunteer</span>'}
+ function render(){const allConflicts=sessions.flatMap(s=>conflicts(s)),count=allConflicts.length/2;$('#conflict-count').textContent=count;$('#conflict-filter').setAttribute('aria-pressed',overlapsOnly);$('#coverage').innerHTML=`<strong>${sessions.filter(s=>s.volunteers.length).length}/6</strong> covered`;$('#summary').textContent=storageError?'Changes are in this tab. Export to keep a copy.':`${sessions.filter(s=>!s.volunteers.length).length} unstaffed · ${count} ${count===1?'overlap':'overlaps'} · All changes saved`;$('#undo').disabled=!history.length;$('#day-time').textContent=[...sessions].map(s=>s.start).sort()[0]+'–'+[...sessions].map(s=>s.end).sort().at(-1);const filter=$('#filter').value;let list=[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).filter(s=>(filter==='all'||s.volunteers.includes(filter))&&(!overlapsOnly||conflicts(s).length));$('#empty').hidden=!!list.length;$('#sessions').innerHTML=list.map(s=>{const cf=conflicts(s);return `<article class="session ${cf.length?'overlap':''}" data-id="${s.id}"><div class="time">${s.start}<span class="end">until ${s.end}</span></div><div class="session-info"><h3>${esc(s.title)}</h3><p class="meta"><span class="category cat-${s.category.toLowerCase()}"></span>${esc(s.station)}</p><p class="notes-peek">${esc(s.notes)}</p></div><div class="assignment"><div class="people">${peopleHTML(s.volunteers)}</div>${cf.length?`<span class="overlap-note">↔ ${[...new Set(cf.map(c=>c.person.name.split(' ')[0]))].join(', ')} also on ${cf.map(c=>esc(c.session.title)).join('; ')}</span>`:''}</div><button class="edit ${s.volunteers.length?'':'assign'}" data-edit="${s.id}" aria-label="${s.volunteers.length?'Edit':'Assign'} ${esc(s.title)}">${s.volunteers.length?'Edit':'Assign'}</button></article>`}).join('');}
+-function choices(){const checked=[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value);const orig=sessions.find(s=>s.id===selected);const ids=$('#volunteer-options').children.length?checked:orig.volunteers;$('#volunteer-options').innerHTML=PEOPLE.map(p=>{const busy=sessions.filter(s=>s.id!==selected&&s.volunteers.includes(p.id)&&$('#start').value<s.end&&s.start<$('#end').value);return `<label class="vol-option"><input type="checkbox" name="volunteer" value="${p.id}" ${ids.includes(p.id)?'checked':''}><span><strong>${p.name}</strong><small class="${busy.length?'busy':''}">${busy.length?`Overlaps ${busy.map(s=>`${s.start}–${s.end}`).join(', ')}`:'Available for this session'}</small></span></label>`}).join('')}
+-function openEditor(id){selected=id;const s=sessions.find(s=>s.id===id);for(const name of ['title','station','start','end','notes'])$('#'+name).value=s[name];$('#editor-heading').textContent=s.volunteers.length?'Edit session':'Assign volunteers';$('#editor-kicker').textContent='SATURDAY 5 DECEMBER';$('#volunteer-options').innerHTML='';$('#form-message').textContent='';choices();$('#editor').showModal();$('#title').focus()}
++const minutes = value => {const [h,m]=value.split(':').map(Number);return h*60+m};
++const timeText = value => String(Math.floor(value/60)).padStart(2,'0')+':'+String(value%60).padStart(2,'0');
++function editorDraft(){
++  return {...sessions.find(s=>s.id===selected),start:$('#start').value,end:$('#end').value,
++    volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};
++}
++function nearestOpenSlot(draft){
++  const duration=minutes(draft.end)-minutes(draft.start),start=minutes(draft.start);
++  if(!Number.isFinite(duration)||duration<=0||!draft.volunteers.length)return null;
++  const dayStart=Math.min(...sessions.map(s=>minutes(s.start)));
++  const dayEnd=Math.max(...sessions.map(s=>minutes(s.end)));
++  const blocked=sessions.filter(s=>s.id!==draft.id&&s.volunteers.some(id=>draft.volunteers.includes(id)));
++  const candidates=[...new Set([dayStart,dayEnd-duration,...blocked.flatMap(s=>[minutes(s.end),minutes(s.start)-duration])])];
++  const best=candidates.filter(t=>t>=dayStart&&t+duration<=dayEnd&&blocked.every(s=>t+duration<=minutes(s.start)||t>=minutes(s.end)))
++    .sort((a,b)=>Math.abs(a-start)-Math.abs(b-start)||a-b)[0];
++  return best===undefined?null:{start:timeText(best),end:timeText(best+duration),shift:best-start,duration};
++}
++function availability(){
++  const draft=editorDraft(),panel=$('#availability'),duration=minutes(draft.end)-minutes(draft.start);
++  if(!draft.start||!draft.end||duration<=0){panel.className='';panel.innerHTML='';return}
++  if(!draft.volunteers.length){panel.className='availability-empty';panel.innerHTML='<p>Choose a volunteer below.</p>';return}
++  const overlap=conflicts(draft);
++  if(!overlap.length){panel.className='availability-clear';panel.innerHTML='<p><span aria-hidden="true">✓</span> Everyone selected is available <span class="duration">'+duration+' min</span></p>';return}
++  const slot=nearestOpenSlot(draft);
++  panel.className='availability-conflict';
++  const grouped=[...new Set(overlap.map(c=>c.session.id))].map(id=>{
++    const items=overlap.filter(c=>c.session.id===id),s=items[0].session;
++    const names=items.map(c=>esc(c.person.name.split(' ')[0])).join(' & ');
++    return '<p><strong>'+names+'</strong> '+(items.length>1?'are':'is')+' on <strong>'+esc(s.title)+'</strong>, '+s.start+'–'+s.end+'.</p>';
++  }).join('');
++  panel.innerHTML=grouped+(slot?'<button type="button" id="use-slot" data-start="'+slot.start+'" data-end="'+slot.end+'"><span>Move to '+slot.start+'–'+slot.end+' <span aria-hidden="true">→</span></span><small>'+Math.abs(slot.shift)+' min '+(slot.shift<0?'earlier':'later')+' · same '+slot.duration+' min</small></button>':'<p class="no-slot">No shared '+duration+'-minute slot during café hours. Choose other volunteers or adjust the times.</p>');
++}
++function choices(){
++  const checked=[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value);
++  const orig=sessions.find(s=>s.id===selected);
++  const ids=$('#volunteer-options').children.length?checked:orig.volunteers;
++  $('#volunteer-options').innerHTML=PEOPLE.map(p=>{
++    const busy=sessions.filter(s=>s.id!==selected&&s.volunteers.includes(p.id)&&$('#start').value<s.end&&s.start<$('#end').value);
++    return '<label class="vol-option"><input type="checkbox" name="volunteer" value="'+p.id+'" '+(ids.includes(p.id)?'checked':'')+'><span><strong>'+p.name+'</strong><small class="'+(busy.length?'busy':'')+'">'+(busy.length?'Busy '+busy.map(s=>s.start+'–'+s.end).join(', '):'Available')+'</small></span></label>';
++  }).join('');
++  availability();
++}
++function openEditor(id){
++  selected=id;const s=sessions.find(s=>s.id===id);
++  for(const name of ['title','station','start','end','notes'])$('#'+name).value=s[name];
++  $('#editor-heading').textContent=s.title;$('#editor-heading').tabIndex=-1;
++  $('#editor-kicker').textContent=s.station;
++  $('#session-details').open=false;
++  $('#volunteer-options').innerHTML='';$('#form-message').textContent='';
++  choices();$('#editor').showModal();$('.form-body').scrollTop=0;$('#editor-heading').focus();
++}
++$('#availability').addEventListener('click',e=>{
++  const button=e.target.closest('#use-slot');if(!button)return;
++  $('#start').value=button.dataset.start;$('#end').value=button.dataset.end;
++  choices();$('#start').focus();
++});
++$('#volunteer-options').addEventListener('change',availability);
++$('#session-form').addEventListener('invalid',e=>{
++  if(e.target.closest('#session-details'))$('#session-details').open=true;
++},true);
+ function closeEditor(){$('#editor').close();(document.querySelector(`[data-edit="${selected}"]`)||$('#filter')).focus()}
+ $('#filter').insertAdjacentHTML('beforeend',PEOPLE.map(p=>`<option value="${p.id}">${p.name}</option>`).join(''));$('#filter').addEventListener('change',render);$('#conflict-filter').onclick=()=>{overlapsOnly=!overlapsOnly;render()};$('#clear-filter').onclick=()=>{$('#filter').value='all';overlapsOnly=false;render()};$('#sessions').addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b)openEditor(b.dataset.edit)});$('#close-editor').onclick=closeEditor;$('#cancel-edit').onclick=closeEditor;$('#editor').addEventListener('cancel',()=>setTimeout(()=>(document.querySelector(`[data-edit="${selected}"]`)||$('#filter')).focus(),0));$('#start').onchange=choices;$('#end').onchange=choices;
+ $('#session-form').addEventListener('submit',e=>{e.preventDefault();if(e.isComposing)return;const data=Object.fromEntries(new FormData(e.target));if(data.end<=data.start){$('#form-message').textContent='Choose an end time after the start time.';$('#end').focus();return}if(data.start<'08:00'||data.end>'20:00'){$('#form-message').textContent='Keep sessions between 08:00 and 20:00 on Saturday.';return}const before=structuredClone(sessions);const updated={...sessions.find(s=>s.id===selected),...Object.fromEntries(['title','start','end','station','notes'].map(k=>[k,data[k].trim()])),volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};sessions=sessions.map(s=>s.id===selected?updated:s);history.push(before);if(history.length>20)history.shift();if(!save()){sessions=before;history.pop();$('#form-message').textContent='Could not save on this device. Your changes are still here. Try Save changes again.';return}render();closeEditor()});
+--- before/assets/style.css
++++ after/assets/style.css
+@@ -5,3 +5,56 @@
+ @media(max-width:600px){.masthead{padding-top:14px;padding-bottom:14px}main{padding-top:20px}.date h1{font-size:34px}.eyebrow,.filters button,#conflict-count,.time .end,.meta,.overlap-note,footer,.vol-option small{font-size:12px}.workspace-bar h2{font-size:17px}.workspace-bar{padding:12px}.filters select{max-width:98px}.filters button{padding:6px}.session{min-height:116px;padding-top:14px;padding-bottom:14px;row-gap:9px}.session:has(.overlap-note){min-height:136px}.assignment{margin-top:0}.vol-option strong{font-size:13px}.vol-option{padding:8px;gap:7px}.vol-option input{width:20px;height:24px}.form-body{gap:14px}.dialog-head .eyebrow{font-size:12px}}
+ @media(max-width:600px){.vol-option input{width:24px}.workspace-bar h2{white-space:normal;min-width:0}.filters{flex-shrink:0}}
+ .vol-option:has(input:checked) small:not(.busy){color:#506052}
++
++/* Availability is the first decision; occasional details stay in the editor. */
++#editor{width:min(580px,calc(100% - 24px))}
++.dialog-head{padding:19px 24px 16px}
++.dialog-head h2{font-size:27px;line-height:1.18;overflow-wrap:anywhere}
++.dialog-head .eyebrow{font-size:12px;letter-spacing:1.3px}
++#editor-heading:focus{outline:none}
++.form-body{padding:18px 24px;gap:16px}
++#availability:empty{display:none}
++#availability p{font-size:13px;line-height:1.5;margin:0}
++.availability-conflict{padding:12px 14px;background:var(--amber-bg);color:var(--amber);border-radius:6px;border-left:3px solid var(--amber)}
++.availability-conflict p+p{margin-top:6px!important}
++#use-slot{width:100%;margin-top:11px;background:var(--surface);border-color:#a46740;text-align:left;display:grid;gap:3px;padding:10px 12px}
++#use-slot>span{display:flex;justify-content:space-between;gap:8px;font-size:15px}
++#use-slot small{font-size:12px;color:var(--muted);font-weight:400}
++#use-slot:hover{background:#fff}
++.availability-clear{background:var(--select);border-radius:5px;padding:9px 12px;color:var(--green)}
++.availability-clear p{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
++.duration{margin-left:auto;font-size:12px;white-space:nowrap}
++.availability-empty{color:var(--muted)}
++.no-slot{margin-top:8px!important}
++.vol-option{min-height:65px}
++#session-details{border-top:1px solid var(--border)}
++#session-details summary{font-size:13px;font-weight:600;padding:12px 0;min-height:44px}
++#session-details summary:hover{background:transparent;color:var(--green)}
++.details-fields{display:grid;gap:15px;padding:4px 0 7px}
++.dialog-foot{padding:13px 24px 18px}
++@media(max-width:600px){
++  #editor{width:calc(100% - 24px);margin:auto;max-height:calc(100dvh - 24px)}
++  .dialog-head{padding:15px 18px 13px}
++  .dialog-head h2{font-size:23px}
++  .dialog-head .eyebrow{margin-bottom:6px}
++  .form-body{padding:15px 18px;gap:13px}
++  #availability p{font-size:13px}
++  .availability-conflict{padding:10px 11px}
++  #use-slot{padding:8px 10px;margin-top:9px}
++  #use-slot>span{font-size:14px}
++  .vol-option{min-height:63px}
++  .vol-option small{font-size:12px}
++  .dialog-foot{padding:12px 18px 16px}
++}
++
++@media(max-width:600px) and (max-height:620px){
++  .dialog-head{padding-top:12px;padding-bottom:11px}
++  .form-body{padding-top:12px;padding-bottom:12px;gap:10px}
++  .availability-conflict{padding:9px 10px}
++  #use-slot{margin-top:7px}
++  .vol-option{min-height:58px}
++}
++
++@media(max-width:600px){
++  .dialog-head h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
++}

@@ -1,0 +1,63 @@
+- banner:
+  - heading "Release queue" [level=1]
+  - text: 3 blocked · 8 active
+  - button "Export CSV"
+- text: Search releases
+- searchbox "Search releases"
+- text: Status
+- combobox "Status":
+  - option "All active" [selected]
+  - option "Blocked"
+  - option "Ready"
+  - option "Archived"
+- status: 8 releases
+- main:
+  - region "Release queue":
+    - list "Releases":
+      - listitem:
+        - button "Search index rebuild REL-108 · Search Nora Ready" [pressed]:
+          - strong: Search index rebuild
+          - text: REL-108 · Search Nora Ready
+      - listitem:
+        - button "Billing worker retry REL-107 · Billing Alex Blocked":
+          - strong: Billing worker retry
+          - text: REL-107 · Billing Alex Blocked
+      - listitem:
+        - button "Mobile session refresh REL-106 · Identity Mina Ready":
+          - strong: Mobile session refresh
+          - text: REL-106 · Identity Mina Ready
+      - listitem:
+        - button "Image cache eviction REL-105 · Media Nora Blocked":
+          - strong: Image cache eviction
+          - text: REL-105 · Media Nora Blocked
+      - listitem:
+        - button "Audit event export REL-104 · Admin Alex Ready":
+          - strong: Audit event export
+          - text: REL-104 · Admin Alex Ready
+      - listitem:
+        - button "Warehouse reconciliation REL-103 · Inventory Mina Blocked":
+          - strong: Warehouse reconciliation
+          - text: REL-103 · Inventory Mina Blocked
+      - listitem:
+        - button "Notification batching REL-102 · Messaging Nora Ready":
+          - strong: Notification batching
+          - text: REL-102 · Messaging Nora Ready
+      - listitem:
+        - button "Checkout validation REL-101 · Checkout Alex Ready":
+          - strong: Checkout validation
+          - text: REL-101 · Checkout Alex Ready
+  - region "Release details":
+    - button "← Back to queue · Esc"
+    - text: REL-108 Ready
+    - heading "Search index rebuild" [level=2]
+    - paragraph: Search service
+    - paragraph: Refresh the public product index.
+    - text: Owner
+    - combobox "Owner":
+      - option "Nora" [selected]
+      - option "Alex"
+      - option "Mina"
+    - button "Save changes"
+    - status: Saved
+    - text: Remove from active queue
+    - button "Archive"

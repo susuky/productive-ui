@@ -1,0 +1,1 @@
+const r={};for(const [k,p]of Object.entries(pages))r[k]=await p.locator('body').ariaSnapshot();return r;

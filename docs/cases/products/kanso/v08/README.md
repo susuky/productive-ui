@@ -1,0 +1,60 @@
+# Kanso v0.8 — delivered iterations and review
+
+## Iteration 8: canvas working width, source hierarchy and return
+
+[Current repair and actual replay](iteration-8/README.md): 24/35 → 35/35 matched daily-use checks; existing cards 10/10, camera/caret 59/59, graph 60/60. Production healthy.
+
+## Current delivered evidence
+
+The latest completed record is [iteration 8](iteration-8/README.md), deployed through the normal Docker service. The selected desktop canvas gains 279 px, source-card typography improves, and source → resize → Back restores automatic framing while retaining manual camera choices. The matched daily replay improves from 24/35 to 35/35, with existing-card, camera/caret and graph checks passing.
+
+| Version | Implemented improvement | Matched evidence |
+|---|---|---|
+| Original v08 and [iteration 2](iteration-2/README.md) | Real-content discovery with preserved search, writing and return context. | Original matched entry and workflow evidence remains below. |
+| [Iteration 3](iteration-3/README.md) | Long titles, readable tags and source-rich canvas cards. | Desktop title width 479 → 607 px; title height 99 → 50 px; actual source body retained. |
+| [Iteration 4](iteration-4/report.md) and [accessibility follow-up](iteration-4/accessibility-followup/README.md) | Consolidated writing controls, confirmed saving and named editing surfaces. | Desktop action cluster 10 → 5, phone header controls 7 → 5; eleven focused flows and nine workspace groups. |
+| [Iteration 5](iteration-5/README.md) | Selected canvas view survives resize and immediate reload. | Original source geometry and deliberate manual pan retained. |
+| [Iteration 6](iteration-6/README.md) | Larger phone local graph and complete relevant nodes. | At 390 × 640, stage height 224.61 → 425 px and complete two-node graph 1 → 2 nodes; at 320 × 568, 142.11 → 353 px and 0 → 2 nodes. Final 60/60 checks and 5/5 layout races. |
+| [Iteration 7](iteration-7/README.md) | Unselected canvas source return, visible Fit and compact source controls; active caret follows a shrinking viewport. | Matched replay 45/59 → 59/59; selected-card regression passes; exact scene, text, selection and manual reading position retained. |
+| [Iteration 8](iteration-8/README.md) | More canvas width, source-card hierarchy and return after unmounted resize. | Daily replay 24/35 → 35/35; existing cards 10/10, camera/caret 59/59, graph 60/60. |
+
+At 390 × 640, opening a source note, returning, reloading on desktop and shrinking to phone previously left the unselected card at x311.99/y406.90, clipped at right and bottom. Iteration 7 places the complete 320 × 314.2 px card at x35/y215.40, retaining zoom 1 and 20/16 px title/excerpt type. The Fit action shares the existing 51 px toolbar. At 390 × 400, complete-scene framing uses a small overview scale; deliberate zoom or the original-note action supplies reading space. [Exact canvas geometry and before/after captures](iteration-7/README.md#canvas-the-actual-return-path).
+
+The active caret at 390 px width moves from y503.86–526.86, below the reduced 400 px viewport, to y360.86–383.86 within two animation frames without another keystroke. The exact document and selection remain unchanged. A deliberate manual scroll stays where the reader placed it. The first candidate's 3 px source-label overflow is retained beside the corrected final result. [Caret measurements and first candidate](iteration-7/README.md#editor-visible-caret-without-another-keystroke).
+
+## Independent reviewed versions
+
+| Review | Artifact actually inspected | Score /100 | Consequential observation |
+|---|---|---:|---|
+| [Initial cold product review](../../../../reviews/v08/cold-products-1/first-report.md) | Original supplied product before subsequent repair passes | 74 | First findings retained in the original report. |
+| [Acceptance 1](../../../../reviews/v08/acceptance-1/judgments.json) | Supplied v08 snapshot for that review | 74 | Search/write/tag/reload/return, long document, graph and real source canvas. |
+| [Acceptance 2](../../../../reviews/v08/acceptance-2/criterion-ledger.md) | Iteration 3 | 68 | Saved content persisted; narrow canvas framing and a clipped local-graph node failed the observed task gates. |
+| [Acceptance 3](../../../../reviews/v08/acceptance-3/criterion-ledger.md) | Iteration 5 | 78 | Content and source identity persisted; the unselected original-note return and focused-caret resize paths remained unfinished. |
+
+Iterations 6 and 7 address those actual graph, return and resize paths. Review 4 ended before its Kanso live review. Review 5 is operating iteration 8 in an independent synthetic workspace. [Complete review/version index](../../../../reviews/v08/README.md).
+
+## Original v08 matched comparison
+
+The following sections preserve the original implementation, fixture, measurements and deployment observation. Later iterations above retain their own incremental patches and actual replays.
+
+The same fourteen-note synthetic backend, local fonts, zh-TW locale, Asia/Taipei timezone and fixed 2026-12-04 time are used in both builds. capture-matched.mjs records entry, searching for 快取, opening 快取不是越多越好 and returning with the query preserved. Viewports: 1440 × 960, 390 × 844 and 320 × 568. All twenty-four frames show zero horizontal overflow and no page errors. matched-observations.json records each state.
+
+The original entry shows a narrow note list beside an automatically opened editor. The new entry gives a real saved note the dominant surface and uses the full content width for discovery. Complete initial titles remain seven, plus the featured source; the original compact list shows ten full rows, the new index seven. This is a composition tradeoff for readable previews, not an increase in record density.
+
+## Workflow improvement
+
+The exploration query, notebook/type choice, scroll and focused record survive opening and returning from a note. A discovered regression changed the featured note on return, removed the original row and restored focus outside the visible area. Keeping the feature stable in the current session preserves the same original row at scrollTop 506. The regression reproduces this through real controls.
+
+Desktop and short-phone checks exercise keyboard search, IME, editing title/body, reload, organizing into another notebook, empty search recovery, favorites, quick-capture drafts and saving. A simulated failed title save retains the text and shows a reachable retry. A long document returns to scrollTop 10704 with headings 43–45 still visible. The existing graph, canvas and database open from the index.
+
+## Timing
+
+The original benchmark.json retains five locator-based samples for load, search, opening and returning. An additional browser-clock trace isolates pointerdown to the first rendered editable content through requestAnimationFrame, alternating five fresh contexts per build against the same backend. Before samples: 453, 423, 462, 419, 438 ms. After: 446, 433, 424, 474, 433 ms. Medians are 438 and approximately 433 ms. The task opening time is approximately unchanged. See open-trace-initial.json and its replay script.
+
+## Integration and reproduction
+
+Source: /home/nvidia/ping/kanso. The existing dirty working tree was preserved in /tmp/kanso-v08-baseline-20261204 before work. implementation.patch contains this refinement’s incremental changes, including KnowledgeDesk.tsx, its stylesheet, precise App/useWorkspaceTabs integration, and the focused browser regression. It does not package unrelated existing edits.
+
+For this original implementation, TypeScript, the production build and all three focused knowledge-desk regression groups passed. Its normal Docker deployment recorded a healthy container and HTTP 200 for public HTML, JS and CSS. [Original deployment observation](deployment.json) and [original regression](regression-result.json) retain that dated scope. Later deployment observations are linked in the current version table.
+
+Replay URLs, exact commands, source decisions, raw checks and maintained fixture services are documented in handoff.md. All write tests use isolated synthetic data. Cold review observations and subsequent repairs are retained as separate records.

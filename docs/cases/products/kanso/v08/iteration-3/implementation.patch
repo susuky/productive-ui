@@ -1,0 +1,132 @@
+--- a/src/components/CanvasEditor.tsx
++++ b/src/components/CanvasEditor.tsx
+@@ -29,14 +29,25 @@
+   return characters.length > limit ? characters.slice(0, limit - 1).join("").trimEnd() + "…" : characters.join("");
+ }
+ 
++function referenceExcerpt(note: Partial<Note>) {
++  const blocks = Array.from(documentBlocks(note.content?.blocks || []));
++  const paragraphs = blocks.map(block => {
++    const text = blockText(block.content).replace(/\s+/g, " ").trim();
++    return text ? (block.type === "bulletListItem" ? "• " : "") + text : "";
++  }).filter(text => text && text !== note.title).slice(0, 3);
++  const content = paragraphs.length ? paragraphs.join("\n\n") : listExcerpt(note as Note);
++  const characters = Array.from(content.trim());
++  return characters.length > 180 ? characters.slice(0, 179).join("").trimEnd() + "…" : characters.join("");
++}
++
+ function referenceCard(note: Partial<Note>, theme: "light" | "dark", x: number, y: number, width: number, previous: any[] = []) {
+   const oldCard = previous[0], id = oldCard?.id || uuidv4();
+   const groupIds = oldCard?.customData?.noteCardLayout === "group" ? oldCard.groupIds : [...(oldCard?.groupIds || []), id + "-group"];
+   const oldTitle = previous.find(el => el.customData?.noteCardPart === "title") || previous.find(el => el.containerId === id);
+   const oldExcerpt = previous.find(el => el.customData?.noteCardPart === "excerpt");
+-  const titleSize = oldTitle?.customData?.noteCardPart ? oldTitle.fontSize : 18;
+-  const excerptSize = oldExcerpt?.fontSize || titleSize * 14 / 18;
+-  const padding = titleSize * 16 / 18;
++  const titleSize = oldTitle?.customData?.noteCardPart ? oldTitle.fontSize : 20;
++  const excerptSize = oldExcerpt?.fontSize || titleSize * 16 / 20;
++  const padding = titleSize;
+   const text = (part: "title" | "excerpt", value: string, top: number, size: number, old: any) => {
+     // Use Excalidraw's native bound-text layout to wrap the text to the card width.
+     const [, measured] = convertToExcalidrawElements([{
+@@ -49,15 +60,15 @@
+       customData: { noteCardId: id, noteCardPart: part },
+     };
+   };
+-  const title = text("title", cardText(note.title || "未命名", 36), y + padding, titleSize, oldTitle);
+-  const summary = cardText(listExcerpt(note as Note), 72);
++  const title = text("title", cardText(note.title || "未命名", 64), y + padding, titleSize, oldTitle);
++  const summary = referenceExcerpt(note);
+   const excerpt = summary ? text("excerpt", summary, title.y + title.height + padding * 0.6, excerptSize, oldExcerpt) : null;
+   const height = Math.max(padding * 5, (excerpt || title).y + (excerpt || title).height - y + padding);
+   const [card] = convertToExcalidrawElements([{
+     ...oldCard, id, type: "rectangle", x, y, width, height,
+     roughness: 0, strokeWidth: 1,
+-    backgroundColor: theme === "dark" ? "#21322a" : "#edf6f2",
+-    strokeColor: theme === "dark" ? "#5ec299" : "#2d7d60", roundness: { type: 3 },
++    backgroundColor: theme === "dark" ? "#21322a" : "#fffef9",
++    strokeColor: theme === "dark" ? "#5b7868" : "#a9bcb0", roundness: null,
+     link: "/?note=" + note.id, groupIds,
+     boundElements: oldCard?.boundElements?.filter((binding: any) => binding.type !== "text") || [],
+     customData: { ...oldCard?.customData, noteId: note.id, kind: note.kind, noteCardLayout: "group" },
+@@ -394,7 +405,7 @@
+       if (!cards.length) return;
+       const needsBlocks = cards.some((card: any) => card.customData.blockId);
+       const current =
+-        needsBlocks || !meta.title
++        needsBlocks || !meta.content
+           ? await api<Note>("/notes/" + meta.id)
+           : meta;
+       if (!live) return;
+@@ -412,7 +423,7 @@
+       for (const card of cards) {
+         if (!card.customData.graph && !card.customData.blockId && card.type === "rectangle") {
+           const parts = existing.filter((el: any) => el.containerId === card.id || el.customData?.noteCardId === card.id);
+-          const title = cardText(current.title || "未命名", 36), excerpt = cardText(listExcerpt(current as Note), 72);
++          const title = cardText(current.title || "未命名", 64), excerpt = referenceExcerpt(current);
+           const same = card.customData.noteCardLayout === "group"
+             && parts.find((el: any) => !el.isDeleted && el.customData?.noteCardPart === "title")?.originalText === title
+             && (parts.find((el: any) => !el.isDeleted && el.customData?.noteCardPart === "excerpt")?.originalText || "") === excerpt;
+@@ -516,6 +527,7 @@
+     setDrawingTools(false);
+     setError("");
+     try {
++      if (n.kind !== "html") n = await api<Note>("/notes/" + n.id);
+       const state = drawing.getAppState();
+       const bounds = stage.current.getBoundingClientRect();
+       const center = viewportCoordsToSceneCoords(
+@@ -528,8 +540,9 @@
+       const width =
+         n.kind === "html"
+           ? Math.min(600, Math.max(280, bounds.width / state.zoom.value - 32))
+-          : 300;
+-      const height = n.kind === "html" ? width * 0.7 : 118;
++          : 320;
++      const reference = n.kind === "html" ? null : referenceCard(n, theme, 0, 0, width);
++      const height = reference ? reference[0].height : width * 0.7;
+       const y = center.y - height / 2;
+       let x = center.x - width / 2;
+       const neighbors = [];
+@@ -578,7 +591,7 @@
+               ] as any,
+               null,
+             )
+-          : referenceCard(n, theme, x, y, width);
++          : reference!.map(element => ({ ...element, x: element.x + x, y: element.y + y }));
+       drawing.setActiveTool({ type: "selection" });
+       drawing.updateScene({
+         elements: [...drawing.getSceneElementsIncludingDeleted(), ...additions],
+--- a/src/components/knowledge-desk.css
++++ b/src/components/knowledge-desk.css
+@@ -143,8 +143,8 @@
+ .desk-search { max-width:none; }
+ .desk-opening { display:block; margin-bottom:30px; }
+ .desk-feature { padding:20px 26px 14px; }
+-.desk-feature-open { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,.8fr); column-gap:42px; align-items:center; padding:18px 0; }
+-.desk-feature-open h2 { grid-column:1; grid-row:1/3; margin:0; max-width:22ch; }
++.desk-feature-open { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr); column-gap:32px; align-items:center; padding:18px 0; }
++.desk-feature-open h2 { grid-column:1; grid-row:1/3; margin:0; max-width:none; letter-spacing:normal; }
+ .desk-feature-open p { grid-column:2; grid-row:1; -webkit-line-clamp:3; max-width:none; margin:0 0 13px; font-size:14px; }
+ .desk-resume-link { grid-column:2; grid-row:2; }
+ .desk-library { display:block; }
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -625,6 +625,7 @@
+ }
+ 
+ .tag-field {
++  flex: 1;
+   min-height: 30px;
+   display: flex;
+   align-items: center;
+@@ -639,7 +640,9 @@
+   background: none;
+   font-size: 12px;
+   max-width: 100%;
+-  width: 12em;
++  width: 100%;
++  min-width: 0;
++  flex: 1;
+ }
+ .tag-field:focus-within {
+   color: var(--accent);

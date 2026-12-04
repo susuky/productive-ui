@@ -41,9 +41,9 @@ Score each criterion from 0 to 5. Multiply the sum by two for a score out of 100
 - **2 — Draft:** the basic approach exists, with several consequential problems.
 - **3 — Competent:** the criterion works, with a concrete design or interaction weakness.
 - **4 — Strong:** a clearly finished result, with a specific worthwhile refinement remaining.
-- **5 — Excellent for this brief:** the reviewer observed the full-credit behavior and found no material correction within the declared scope; remaining alternatives are preferences or a new product goal.
+- **5 — Exceptional execution:** the reviewer identifies a concrete advantage over the declared strong reference or matched alternative, sees deliberate craft in the entry and active states, and completes the required task. Name the advantage and show the observed artifact. For engineering criteria, demonstrate the difficult state and preserved result.
 
-Every score below five needs a concrete finding with the state, consequence, and proposed correction. Every five needs a short observation pointing to the artifact or completed action. Do not convert an unobserved state into a passing check. If a criterion cannot yet be assessed, record it as unreviewed and finish the relevant inspection before publishing a total.
+Every score below five needs a concrete finding with the state, consequence, and proposed correction. Every five needs a short observation pointing to the artifact or completed action and, for visual criteria, the external calibration. Closing a defect changes the affected gate; it does not automatically award full visual credit. Do not convert an unobserved state into a passing check. If a criterion cannot yet be assessed, record it as unreviewed and finish the relevant inspection before publishing a total.
 
 A score is a review of a particular artifact and scope. Publish the dated observations and revised result rather than changing an earlier evaluation in place.
 
@@ -74,3 +74,17 @@ Use a short record per reviewed revision:
 - Remaining design choices that depend on product intent.
 
 Link the actual source, checks and views. A screenshot supports visual review; a completed browser action supports its behavior. Keep those observations together so another reviewer can reproduce the judgment.
+
+## v0.8 cold acceptance
+
+Use a new agent context for each acceptance review. Provide the task, running result, required setup, this rubric, and the comparison source. Withhold builder diagnoses, previous scores, preferred answers and other reviewers' reports until the first review is saved.
+
+Record three judgments in the reviewer's own words:
+
+1. Would you choose Productive UI as your sole installed UI/UX skill for the tasks exercised, replacing the alternatives you inspected? Name the artifact or behavior that determines the choice.
+2. Can a person with no design background obtain a world-class interface and complete product experience through this skill, using the ordinary-language requests in this evaluation?
+3. Did a further ordinary-language request produce a new useful improvement while preserving the already accepted product?
+
+Give a score only after actual inspection. Preserve each first verdict with its exact source and environment. Save repairs and retests separately; never edit the first verdict to imply it passed initially. A review can accept one task and identify a transfer gap on another.
+
+The target is affirmative evidence across new-product, existing-product and continued-refinement work, with three independent cold reviews. Report the number actually completed and their exact judgments. Public claims use observed results.

@@ -1,0 +1,82 @@
+{
+  "status": "frozen",
+  "startedAt": "2026-12-04T12:55:56.025527+00:00",
+  "completedAt": "2026-12-04T13:06:53.471263+00:00",
+  "generation": {
+    "seconds": 657.446,
+    "inputTokens": null,
+    "outputTokens": null,
+    "costUSD": null
+  },
+  "inputTokens": null,
+  "outputTokens": null,
+  "costUSD": null,
+  "skillFilesRead": [
+    ".agents/skills/productive-ui/SKILL.md",
+    ".agents/skills/productive-ui/references/quality-frontier.md",
+    ".agents/skills/productive-ui/references/art-direction.md",
+    ".agents/skills/productive-ui/references/frontend-engineering.md",
+    ".agents/skills/productive-ui/references/typography.md",
+    ".agents/skills/productive-ui/references/color.md",
+    ".agents/skills/productive-ui/references/design-systems.md",
+    ".agents/skills/productive-ui/scripts/audit-interface.mjs",
+    ".agents/skills/productive-ui/scripts/measure-workspace.mjs"
+  ],
+  "sourcesActuallyObserved": [
+    {
+      "url": "https://support.google.com/calendar/answer/6110849?hl=en",
+      "observation": "Official support search results describing Day and Schedule view choices; not a signed-in app session."
+    },
+    {
+      "url": "https://workspace.google.com/products/calendar/",
+      "observation": "Rendered official marketing page in Chrome. Inspected its calendar-grid and contextual meeting-card illustration at normal size and as a thumbnail. Screenshot and page text saved in evidence/reference-calendar.png and reference-observation.txt."
+    }
+  ],
+  "actionsActuallyExercised": [
+    "Six sessions with one seeded overlap",
+    "Assign uncovered session; preserve notes",
+    "Resolve a real overlapping assignment",
+    "Any of four volunteers can be assigned and undone",
+    "Rearrange a session; discover resulting overlap; retain work on reload",
+    "Volunteer filter, empty overlap view and clear filters",
+    "Invalid time preserves entered notes and accepts correction",
+    "Storage failure retains draft; reachable Save retries successfully on short phone",
+    "Escape closes editor and returns focus; IME Enter does not save",
+    "Both shareable HTML and CSV exports include saved data",
+    "Phone export is readable as a local standalone file",
+    "Narrow 320px viewport and long text preserve controls",
+    "Local index file loads and remembers saved edits after reload",
+    "Moved a session to the end of the day; verified order and displayed date bounds after reload; Undo restored original ordering.",
+    "Replayed failed write after selected-state contrast fix, then successfully retried.",
+    "Rendered two materially different compositions with identical seed content; opened a session editor in each; inspected full views and thumbnail comparison.",
+    "Inspected real desktop, phone, short-phone, failure, saved, and exported HTML screenshots.",
+    "Started and stopped an owned ephemeral server; drained its output and confirmed its port was closed."
+  ],
+  "chosenDesignAndRejectedAlternative": {
+    "chosen": "Session-first chronological ledger, warm paper and dark green masthead, aligned time/name/volunteer rows, contextual editor and direct conflict text.",
+    "rejected": "Volunteer-column board. Multi-person work appeared repeatedly and uncovered work fell into a fifth lane, making chronological coverage harder to see. Preserved as development/composition-b.html.",
+    "observedRefinement": "Reduced masthead and row whitespace: all six session rows fit within the measured 1365×900 desktop viewport. Raised phone metadata to 12px. Corrected selected-volunteer metadata contrast after the rendered audit."
+  },
+  "interruptions": [],
+  "implementationIterations": [
+    "Initial browser attempt exposed a CSV newline JavaScript parse error; repaired before completing rendered checks.",
+    "First full workflow assertion expected a space rather than the visual line break between 6/6 and covered; normalized expected whitespace.",
+    "Rendered selected-volunteer metadata measured 4.39:1 contrast; changed the selected-state foreground and reran default, active and failure audits."
+  ],
+  "evidence": {
+    "workflow": "evidence/workflow-check.json",
+    "finalChecks": "evidence/final-check.json",
+    "initialChecks": "evidence/initial-check.json",
+    "process": "evidence/process-log.txt",
+    "server": "evidence/server-process.json",
+    "desktop": "evidence/desktop-final-default.png",
+    "phone": "evidence/phone-final-default.png",
+    "active": "evidence/desktop-active-final.png",
+    "shortPhone": "evidence/phone-active-final.png",
+    "failure": "evidence/phone-save-failure.png",
+    "comparison": "evidence/composition-thumbnails.png"
+  },
+  "browserErrors": [],
+  "serverClosed": true,
+  "frozen": true
+}

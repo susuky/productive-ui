@@ -1,0 +1,77 @@
+const PEOPLE=[{id:'p1',name:'Priya Shah',initials:'PS',skill:'Electronics & small appliances'},{id:'p2',name:'Tom Bennett',initials:'TB',skill:'Cycles & mechanical repairs'},{id:'p3',name:'Marta Silva',initials:'MS',skill:'Textiles & sewing'},{id:'p4',name:'Elliot Green',initials:'EG',skill:'Woodwork & general repairs'}];
+const SEED=[{id:'s1',title:'Toasters & kettles',category:'Electrical',station:'Workbench 1',start:'09:30',end:'10:45',volunteers:['p1'],notes:'Bring the multimeter and spare fuses.'},{id:'s2',title:'Clothes worth keeping',category:'Textiles',station:'Sewing corner',start:'10:00',end:'11:30',volunteers:['p3','p1'],notes:'Two sewing machines ready. Hand-sewing kits on the shelf.'},{id:'s3',title:'Bikes back on the road',category:'Cycles',station:'Courtyard',start:'11:00',end:'12:30',volunteers:['p2'],notes:'Punctures, brakes and gear checks.'},{id:'s4',title:'Chairs, stools & small fixes',category:'Woodwork',station:'Workbench 2',start:'12:30',end:'13:45',volunteers:[],notes:'Wood glue, clamps and a selection of screws.'},{id:'s5',title:'Lamps & little electronics',category:'Electrical',station:'Workbench 1',start:'13:30',end:'14:45',volunteers:['p1','p4'],notes:'Replacement plugs are in the green parts box.'},{id:'s6',title:'Last fixes & a second look',category:'Mixed repairs',station:'Main table',start:'14:45',end:'16:00',volunteers:['p2','p3','p4'],notes:'Finish open repairs and leave a handover note for next month.'}];
+const KEY='mend-saturday-plan-v1';let sessions=structuredClone(SEED),history=[],selected=null,overlapsOnly=false,storageError=false;const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved?.sessions?.length===6){sessions=saved.sessions;history=saved.history||[]}}catch(e){storageError=true}
+function conflicts(s,all=sessions){return all.filter(o=>o.id!==s.id&&s.start<o.end&&o.start<s.end).flatMap(o=>s.volunteers.filter(p=>o.volunteers.includes(p)).map(p=>({person:PEOPLE.find(x=>x.id===p),session:o})))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sessions,history}));storageError=false;$('#save-status').textContent='Saved on this device';return true}catch(e){storageError=true;$('#save-status').textContent='Not saved — export to keep a copy';return false}}
+function peopleHTML(ids){return ids.length?ids.map(id=>{let p=PEOPLE.find(x=>x.id===id);return `<span class="person" data-person="${p.id}"><span class="avatar" aria-hidden="true">${p.initials}</span>${p.name}</span>`}).join(''):'<span class="unassigned">Needs a volunteer</span>'}
+function render(){const allConflicts=sessions.flatMap(s=>conflicts(s)),count=allConflicts.length/2;$('#conflict-count').textContent=count;$('#conflict-filter').setAttribute('aria-pressed',overlapsOnly);$('#coverage').innerHTML=`<strong>${sessions.filter(s=>s.volunteers.length).length}/6</strong> covered`;$('#summary').textContent=storageError?'Changes are in this tab. Export to keep a copy.':`${sessions.filter(s=>!s.volunteers.length).length} unstaffed · ${count} ${count===1?'overlap':'overlaps'} · All changes saved`;$('#undo').disabled=!history.length;$('#day-time').textContent=[...sessions].map(s=>s.start).sort()[0]+'–'+[...sessions].map(s=>s.end).sort().at(-1);const filter=$('#filter').value;let list=[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).filter(s=>(filter==='all'||s.volunteers.includes(filter))&&(!overlapsOnly||conflicts(s).length));$('#empty').hidden=!!list.length;$('#sessions').innerHTML=list.map(s=>{const cf=conflicts(s);return `<article class="session ${cf.length?'overlap':''}" data-id="${s.id}"><div class="time">${s.start}<span class="end">until ${s.end}</span></div><div class="session-info"><h3>${esc(s.title)}</h3><p class="meta"><span class="category cat-${s.category.toLowerCase()}"></span>${esc(s.station)}</p><p class="notes-peek">${esc(s.notes)}</p></div><div class="assignment"><div class="people">${peopleHTML(s.volunteers)}</div>${cf.length?`<span class="overlap-note">↔ ${[...new Set(cf.map(c=>c.person.name.split(' ')[0]))].join(', ')} also on ${cf.map(c=>esc(c.session.title)).join('; ')}</span>`:''}</div><button class="edit ${s.volunteers.length?'':'assign'}" data-edit="${s.id}" aria-label="${s.volunteers.length?'Edit':'Assign'} ${esc(s.title)}">${s.volunteers.length?'Edit':'Assign'}</button></article>`}).join('');}
+const minutes = value => {const [h,m]=value.split(':').map(Number);return h*60+m};
+const timeText = value => String(Math.floor(value/60)).padStart(2,'0')+':'+String(value%60).padStart(2,'0');
+function editorDraft(){
+  return {...sessions.find(s=>s.id===selected),start:$('#start').value,end:$('#end').value,
+    volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};
+}
+function nearestOpenSlot(draft){
+  const duration=minutes(draft.end)-minutes(draft.start),start=minutes(draft.start);
+  if(!Number.isFinite(duration)||duration<=0||!draft.volunteers.length)return null;
+  const dayStart=Math.min(...sessions.map(s=>minutes(s.start)));
+  const dayEnd=Math.max(...sessions.map(s=>minutes(s.end)));
+  const blocked=sessions.filter(s=>s.id!==draft.id&&s.volunteers.some(id=>draft.volunteers.includes(id)));
+  const candidates=[...new Set([dayStart,dayEnd-duration,...blocked.flatMap(s=>[minutes(s.end),minutes(s.start)-duration])])];
+  const best=candidates.filter(t=>t>=dayStart&&t+duration<=dayEnd&&blocked.every(s=>t+duration<=minutes(s.start)||t>=minutes(s.end)))
+    .sort((a,b)=>Math.abs(a-start)-Math.abs(b-start)||a-b)[0];
+  return best===undefined?null:{start:timeText(best),end:timeText(best+duration),shift:best-start,duration};
+}
+function availability(){
+  const draft=editorDraft(),panel=$('#availability'),duration=minutes(draft.end)-minutes(draft.start);
+  if(!draft.start||!draft.end||duration<=0){panel.className='';panel.innerHTML='';return}
+  if(!draft.volunteers.length){panel.className='availability-empty';panel.innerHTML='<p>Choose a volunteer below.</p>';return}
+  const overlap=conflicts(draft);
+  if(!overlap.length){panel.className='availability-clear';panel.innerHTML='<p><span aria-hidden="true">✓</span> Everyone selected is available <span class="duration">'+duration+' min</span></p>';return}
+  const slot=nearestOpenSlot(draft);
+  panel.className='availability-conflict';
+  const grouped=[...new Set(overlap.map(c=>c.session.id))].map(id=>{
+    const items=overlap.filter(c=>c.session.id===id),s=items[0].session;
+    const names=items.map(c=>esc(c.person.name.split(' ')[0])).join(' & ');
+    return '<p><strong>'+names+'</strong> '+(items.length>1?'are':'is')+' on <strong>'+esc(s.title)+'</strong>, '+s.start+'–'+s.end+'.</p>';
+  }).join('');
+  panel.innerHTML=grouped+(slot?'<button type="button" id="use-slot" data-start="'+slot.start+'" data-end="'+slot.end+'"><span>Move to '+slot.start+'–'+slot.end+' <span aria-hidden="true">→</span></span><small>'+Math.abs(slot.shift)+' min '+(slot.shift<0?'earlier':'later')+' · same '+slot.duration+' min</small></button>':'<p class="no-slot">No shared '+duration+'-minute slot during café hours. Choose other volunteers or adjust the times.</p>');
+}
+function choices(){
+  const checked=[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value);
+  const orig=sessions.find(s=>s.id===selected);
+  const ids=$('#volunteer-options').children.length?checked:orig.volunteers;
+  $('#volunteer-options').innerHTML=PEOPLE.map(p=>{
+    const busy=sessions.filter(s=>s.id!==selected&&s.volunteers.includes(p.id)&&$('#start').value<s.end&&s.start<$('#end').value);
+    return '<label class="vol-option"><input type="checkbox" name="volunteer" value="'+p.id+'" '+(ids.includes(p.id)?'checked':'')+'><span><strong>'+p.name+'</strong><small class="'+(busy.length?'busy':'')+'">'+(busy.length?'Busy '+busy.map(s=>s.start+'–'+s.end).join(', '):'Available')+'</small></span></label>';
+  }).join('');
+  availability();
+}
+function openEditor(id){
+  selected=id;const s=sessions.find(s=>s.id===id);
+  for(const name of ['title','station','start','end','notes'])$('#'+name).value=s[name];
+  $('#editor-heading').textContent=s.title;$('#editor-heading').tabIndex=-1;
+  $('#editor-kicker').textContent=s.station;
+  $('#session-details').open=false;
+  $('#volunteer-options').innerHTML='';$('#form-message').textContent='';
+  choices();$('#editor').showModal();$('.form-body').scrollTop=0;$('#editor-heading').focus();
+}
+$('#availability').addEventListener('click',e=>{
+  const button=e.target.closest('#use-slot');if(!button)return;
+  $('#start').value=button.dataset.start;$('#end').value=button.dataset.end;
+  choices();$('#start').focus();
+});
+$('#volunteer-options').addEventListener('change',availability);
+$('#session-form').addEventListener('invalid',e=>{
+  if(e.target.closest('#session-details'))$('#session-details').open=true;
+},true);
+function closeEditor(){$('#editor').close();(document.querySelector(`[data-edit="${selected}"]`)||$('#filter')).focus()}
+$('#filter').insertAdjacentHTML('beforeend',PEOPLE.map(p=>`<option value="${p.id}">${p.name}</option>`).join(''));$('#filter').addEventListener('change',render);$('#conflict-filter').onclick=()=>{overlapsOnly=!overlapsOnly;render()};$('#clear-filter').onclick=()=>{$('#filter').value='all';overlapsOnly=false;render()};$('#sessions').addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b)openEditor(b.dataset.edit)});$('#close-editor').onclick=closeEditor;$('#cancel-edit').onclick=closeEditor;$('#editor').addEventListener('cancel',()=>setTimeout(()=>(document.querySelector(`[data-edit="${selected}"]`)||$('#filter')).focus(),0));$('#start').onchange=choices;$('#end').onchange=choices;
+$('#session-form').addEventListener('submit',e=>{e.preventDefault();if(e.isComposing)return;const data=Object.fromEntries(new FormData(e.target));if(data.end<=data.start){$('#form-message').textContent='Choose an end time after the start time.';$('#end').focus();return}if(data.start<'08:00'||data.end>'20:00'){$('#form-message').textContent='Keep sessions between 08:00 and 20:00 on Saturday.';return}const before=structuredClone(sessions);const updated={...sessions.find(s=>s.id===selected),...Object.fromEntries(['title','start','end','station','notes'].map(k=>[k,data[k].trim()])),volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};sessions=sessions.map(s=>s.id===selected?updated:s);history.push(before);if(history.length>20)history.shift();if(!save()){sessions=before;history.pop();$('#form-message').textContent='Could not save on this device. Your changes are still here. Try Save changes again.';return}render();closeEditor()});
+$('#undo').onclick=()=>{if(!history.length)return;const current=structuredClone(sessions),previous=history.pop();sessions=previous;if(!save()){sessions=current;history.push(previous)}render()};
+function download(content,type,name){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('.export').open=false}
+$('#export-csv').onclick=()=>{const cell=s=>'"'+String(s).replaceAll('"','""')+'"';const rows=[['Date','Start','End','Session','Workbench','Volunteers','Notes','Overlaps'],...[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>['2026-12-05',s.start,s.end,s.title,s.station,s.volunteers.map(id=>PEOPLE.find(p=>p.id===id).name).join('; '),s.notes,conflicts(s).map(c=>c.person.name+' / '+c.session.title).join('; ')])];download('﻿'+rows.map(r=>r.map(cell).join(',')).join(String.fromCharCode(13,10)),'text/csv;charset=utf-8','mend-saturday-rota.csv')};
+$('#export-html').onclick=()=>{const rows=[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>`<article><time>${s.start}–${s.end}</time><div><h2>${esc(s.title)}</h2><p>${esc(s.station)}</p><strong>${s.volunteers.map(id=>esc(PEOPLE.find(p=>p.id===id).name)).join(' · ')||'Needs a volunteer'}</strong><p>${esc(s.notes)}</p>${conflicts(s).length?`<p class="warning">Overlap: ${conflicts(s).map(c=>esc(c.person.name)+' also on '+esc(c.session.title)).join('; ')}</p>`:''}</div></article>`).join('');download(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mend — Saturday rota</title><style>body{max-width:850px;margin:30px auto;padding:0 20px;background:#f3f1e9;color:#243b32;font:16px/1.5 Arial,sans-serif}h1{font:42px Georgia,serif}article{display:grid;grid-template-columns:130px 1fr;gap:20px;border-top:1px solid #b9c5b9;padding:24px 0;break-inside:avoid}h2{font-size:20px;margin:0}p{margin:6px 0}time{font-weight:bold}.warning{color:#8a3c1b}@media(max-width:500px){article{grid-template-columns:1fr;gap:7px}h1{font-size:34px}}</style><header><p>MEND · NEIGHBOURHOOD REPAIR CAFÉ</p><h1>Saturday, 5 December 2026</h1><p>Oakfield Community Hall · ${esc($('#day-time').textContent)}</p></header>${rows}<footer>Shared from Mend · ${new Date().toLocaleDateString('en-GB')}</footer></html>`,'text/html;charset=utf-8','mend-saturday-rota.html')};$('#print').onclick=()=>{$('.export').open=false;window.print()};render();
+
+$('#session-form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.isComposing)e.preventDefault()});

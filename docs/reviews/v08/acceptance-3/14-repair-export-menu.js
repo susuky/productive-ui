@@ -1,0 +1,1 @@
+const r={};for(const k of ['evolved','continued']){await pages[k].getByText('Export ↗',{exact:true}).click();r[k]=await pages[k].locator('body').ariaSnapshot();}return r;

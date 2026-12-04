@@ -114,3 +114,12 @@ Source: [W3C target size guidance](https://www.w3.org/WAI/WCAG22/Understanding/t
 - Long names and larger data sets preserve the layout.
 - Resizing does not detach a dialog, tooltip, or selected item from its context.
 - The mobile keyboard does not cover the field or action needed to finish.
+
+
+## Preserve recognition as the layout narrows
+
+Before composing a repeated-use list, name the few facts that let someone decide which item needs action. A shift might need time and assigned person; an inbox might need sender and unread state; a reading queue might need progress and the saved place. Keep the deciding facts visible beside the item at every supported width. Hiding them can make a compact-looking list require one extra opening per item. Compose the values together: align columns on wide screens and use a compact metadata group on phones. Repeated field names can become a shared heading or an accessible name when the visible meaning is already clear. A new fact does not automatically need another row. Remove duplicate identity, optional metadata and decorative framing first.
+
+Compare candidate compositions using the same next decision. If one requires extra openings just to recover those facts, repair it before choosing between its colors, type or surfaces. Place the frequent action near the edited field or selected item; use a distant persistent footer when it solves a real scroll or keyboard problem.
+
+On the first phone frame, inspect the actual work visible below stable navigation. The header should orient the person once. A second department, brand or operations masthead needs a distinct navigation job to earn its space. Carry visual character through the content and active state.

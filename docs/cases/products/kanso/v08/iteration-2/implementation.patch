@@ -1,0 +1,957 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,4 +1,5 @@
+ import KnowledgeDesk from "./components/KnowledgeDesk";
++import "./components/active-workspace.css";
+ import { Compass } from "lucide-react";
+ import { useWorkspaceLayout, type EditorPane, type WorkspaceMode } from "./lib/useWorkspaceLayout";
+ import WorkspaceEditors, { WorkspaceModeMenu } from "./components/WorkspaceEditors";
+@@ -427,6 +428,7 @@
+     [query, setQuery] = useState(""),
+     [sort, setSort] = useState(() => localStorage.getItem("kanso-sort") || "updated"),
+     [knowledgeDesk, setKnowledgeDesk] = useState(false),
++    [deskReading, setDeskReading] = useState(() => Boolean(history.state?.fromDesk)),
+     [graph, setGraph] = useState(false),
+     [graphLocation, setGraphLocation] = useState<GraphRange & { entry: number }>({ depth: 0, entry: 0 }),
+     [courseLibrary, setCourseLibrary] = useState(false),
+@@ -651,7 +653,7 @@
+   const [detailError, setDetailError] = useState<{ id: string; block?: string; message: string; summary?: Note } | null>(null);
+   const wideWorkspace = knowledgeDesk || graph || courseLibrary || tasksView;
+   const agentDocked = agent && !agentStandalone;
+-  const effectiveListHidden = agentDocked || (wideWorkspace ? !wideListShown : listHidden);
++  const effectiveListHidden = agentDocked || (wideWorkspace ? !wideListShown : listHidden || deskReading);
+   useEffect(() => setHtmlPending(false), [active?.id]);
+   const hasNotionLibrary = useRef(false);
+   const catalogs = useRef<{ all: Map<string, Note> | null; trash: Map<string, Note> | null }>({
+@@ -1268,6 +1270,7 @@
+     );
+     const params = new URLSearchParams({ note: id });
+     const previousAddress = new URLSearchParams(location.search);
++    if (previousAddress.get("view") === "home" || (mode === "initial" || mode === "history") && history.state?.fromDesk) setDeskReading(true);
+     const selectedView = viewId || (previousAddress.get("note") === id ? previousAddress.get("dbView") : "");
+     if (selectedView) params.set("dbView", selectedView);
+     if (block) params.set("block", block);
+@@ -1881,6 +1884,7 @@
+       endSelection();
+     }
+     setScope(next);
++    setDeskReading(false);
+     setKnowledgeDesk(false);
+     setCourseLibrary(false);
+     setTasksView(false);
+@@ -2385,7 +2389,7 @@
+     toggleList: () => {
+       if (agentDocked) setAgent(false);
+       if (wideWorkspace) setWideListShown(effectiveListHidden);
+-      else setListHidden(agentDocked ? false : !listHidden);
++      else { setDeskReading(false); setListHidden(agentDocked || deskReading ? false : !listHidden); }
+     },
+     save: async () => {
+       await flushEditors();
+@@ -3842,7 +3846,7 @@
+                   className="icon-button desktop-pane-toggle"
+                   aria-label="展開筆記清單"
+                   title="展開筆記清單"
+-                  onClick={() => { if (agentDocked) setAgent(false); if (wideWorkspace) setWideListShown(true); else setListHidden(false); }}
++                  onClick={() => { if (agentDocked) setAgent(false); if (wideWorkspace) setWideListShown(true); else { setDeskReading(false); setListHidden(false); } }}
+                 >
+                   <List size={17} />
+                 </button>
+@@ -3890,8 +3894,8 @@
+           )}
+           <div className="toolbar-actions">
+             {!wideWorkspace && <WorkspaceModeMenu mode={workspaceMode} onSelect={mode => void applyWorkspaceMode(mode)}
+-              navHidden={navHidden} listHidden={listHidden} onNav={() => setNavHidden(value => !value)}
+-              onList={() => setListHidden(value => !value)} onSave={() => setWorkspacesPanel(true)}/>}
++              navHidden={navHidden} listHidden={effectiveListHidden} onNav={() => setNavHidden(value => !value)}
++              onList={() => { setDeskReading(false); setListHidden(!effectiveListHidden); }} onSave={() => setWorkspacesPanel(true)}/>}
+             <WorkspaceMentions name={displayName} onOpen={(id,block)=>void openNote(id,block)}/>
+             {readingCourse && <div className="course-inline-tools" ref={setMaterialToolbarHost} />}
+             {active && !wideWorkspace && <button
+@@ -4131,7 +4135,7 @@
+                   <button aria-pressed={courseNotes} onClick={() => setCourseNotes(true)}>筆記</button>
+                 </div>}
+                 {(active.record || active.content?.pageProperties) && <FeatureBoundary label="資料列欄位" fallback={null}><RecordProperties note={active} onOpenNote={openEditorNote} /></FeatureBoundary>}
+-                <div className="document-properties with-tags">
++                <div className="document-properties with-tags" data-empty={!active.tags?.length || undefined} data-editing={editingTags === active.id || undefined}>
+                   <label className="tag-field"><Tag size={13} />
+                     <DocumentTags key={active.id} tags={active.tags || []} disabled={opening}
+                       focus={editingTags === active.id} onFocus={() => setEditingTags("")}
+--- a/src/components/SaveStatus.tsx
++++ b/src/components/SaveStatus.tsx
+@@ -1,5 +1,8 @@
++import { useId, useRef } from "react";
+ import { Check, CloudOff, LoaderCircle, CircleAlert, RefreshCw } from "lucide-react";
+ import { getDocumentConflictNote, retrySync, useSyncState } from "../lib/collab";
++import { useAnchoredPopover } from "../lib/useAnchoredPopover";
++import "./SaveStatus.css";
+ 
+ export default function SaveStatus({ pending = false, failed = false, onRetry }: {
+   pending?: boolean;
+@@ -10,10 +13,28 @@
+   const state = sync === "offline" ? "offline" : failed ? "error" : sync === "saved" && pending ? "saving" : sync;
+   const label = state === "conflict" ? "有修改衝突" : state === "draft" ? "未儲存・草稿已保留" : state === "saved" ? "已儲存" : state === "offline" ? "離線・待同步"
+     : state === "connecting" ? "正在連線…" : state === "error" ? "儲存失敗" : "儲存中…";
++  const detail = state === "offline" ? "修改待同步，連線恢復後會自動儲存。"
++    : state === "draft" ? "草稿已留在這台裝置，尚有修改等待儲存。"
++    : state === "saved" ? "目前的修改已完成儲存。"
++    : state === "conflict" ? "開啟筆記，選擇要保留的修改。"
++    : state === "error" ? "這次修改尚未儲存，可以重試。"
++    : state === "connecting" ? "正在恢復連線，修改完成同步後會顯示已儲存。"
++    : "正在儲存目前的修改。";
+   const Icon = state === "saved" ? Check : state === "offline" ? CloudOff : state === "error" || state === "conflict" ? CircleAlert : LoaderCircle;
++  const id = useId(), trigger = useRef<HTMLButtonElement>(null), panel = useRef<HTMLDivElement>(null);
++  const popover = useAnchoredPopover(trigger, panel, 270);
+   return <div className={"save-status is-" + state} data-state={state}>
+-    <span role="status" aria-live="polite" aria-label={label} title={label}><Icon size={14} aria-hidden="true" />{state === "conflict" ? <a href={"/?note=" + encodeURIComponent(getDocumentConflictNote() || "")}>{label}</a> : <span>{label}</span>}</span>
+-    {(state === "error" || state === "connecting") && <button type="button" aria-label="重試儲存" title="重試儲存"
+-      onClick={() => { onRetry?.(); retrySync(); }}><RefreshCw size={14} aria-hidden="true" /></button>}
++    <span role="status" aria-live="polite" aria-label={label}>
++      <button type="button" ref={trigger} className="save-status-trigger" aria-label={label} title={label} popoverTarget={id}>
++        <Icon size={14} aria-hidden="true" /><span>{label}</span>
++      </button>
++    </span>
++    <div id={id} ref={panel} popover="auto" className="save-status-detail" onToggle={popover.onToggle}>
++      <strong>{label}</strong><p>{detail}</p>
++      {state === "conflict" && <a href={"/?note=" + encodeURIComponent(getDocumentConflictNote() || "")}>開啟有衝突的筆記</a>}
++      {(state === "error" || state === "connecting") && <button type="button" onClick={() => { onRetry?.(); retrySync(); }}>
++        <RefreshCw size={14} aria-hidden="true" />重試儲存
++      </button>}
++    </div>
+   </div>;
+ }
+--- a/src/components/SaveStatus.css
++++ b/src/components/SaveStatus.css
+@@ -0,0 +1,13 @@
++.save-status .save-status-trigger { display:inline-flex; align-items:center; gap:4px; inline-size:auto; block-size:28px; padding:3px 4px; border:0; background:transparent; font:inherit; white-space:nowrap; }
++.save-status .save-status-trigger:hover { background:var(--hover); }
++.save-status-detail { position:fixed; inset:auto; margin:0; box-sizing:border-box; padding:14px 16px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text); box-shadow:0 8px 28px #0002; font:13px/1.6 var(--ui-font); white-space:normal; }
++.save-status-detail strong { font-size:14px; }
++.save-status-detail p { margin:6px 0 0; color:var(--muted); }
++.save-status-detail button,.save-status-detail a { display:inline-flex; gap:6px; align-items:center; min-block-size:36px; margin-top:10px; padding:5px 10px; border:1px solid var(--border); border-radius:6px; color:var(--accent); background:var(--surface); text-decoration:none; }
++@media(max-width:760px) {
++  .content-toolbar .save-status { margin-inline:0; }
++  .content-toolbar .save-status.is-error { position:static; width:auto; padding:0; border:0; background:transparent; }
++  .content-toolbar .save-status .save-status-trigger { min-inline-size:40px; min-block-size:44px; justify-content:center; padding:0; }
++  .content-toolbar .save-status-trigger > span { display:none; }
++  .save-status-detail button,.save-status-detail a { min-block-size:44px; }
++}
+--- a/src/components/RecordProperties.tsx
++++ b/src/components/RecordProperties.tsx
+@@ -4,7 +4,7 @@
+ import { setPendingEdit } from "../lib/collab";
+ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+ import { createPortal } from "react-dom";
+-import { ArrowUpRight, Check, ChevronDown, ChevronUp, Pencil, X } from "lucide-react";
++import { ArrowUpRight, Check, ChevronDown, ChevronUp, Pencil, SlidersHorizontal, X } from "lucide-react";
+ import { api, type Note } from "../lib/api";
+ import { CellField, FieldIcon, readCell, relationTitle, type CellValue, type Property, type Row } from "./DatabaseEditor";
+ import "./RecordProperties.css";
+@@ -104,9 +104,18 @@
+   const [expanded, toggleFields] = useRecordDisclosure(note.id, "all");
+   const anchor = useRef<HTMLSpanElement>(null);
+   const [detailHost, setDetailHost] = useState<HTMLElement | null>(null);
++  const [controlHost, setControlHost] = useState<HTMLElement | null>(null);
++  const [narrow, setNarrow] = useState(() => matchMedia("(max-width:760px)").matches);
++  useEffect(() => {
++    const media = matchMedia("(max-width:760px)");
++    const changed = () => setNarrow(media.matches);
++    media.addEventListener("change", changed);
++    return () => media.removeEventListener("change", changed);
++  }, []);
+   useLayoutEffect(() => {
+     const workspace = anchor.current?.closest<HTMLElement>(".note-workspace");
+     if (!workspace) return;
++    setControlHost(workspace.querySelector(".document-heading .document-properties"));
+     workspace.classList.toggle("record-full-width", !!data?.pageLayout?.fullWidth);
+     let host: HTMLElement | null = null;
+     const place = () => {
+@@ -300,7 +309,9 @@
+   });
+   const compact = new Set(fields.slice(0, 6).map(field => field.id));
+   const preview = fields.filter(field=>compact.has(field.id)||field.type==="relation"&&(field.relationVisibility||"always")==="always");
+-  const visible = configured || expanded ? fields : [...preview,...fields.filter(field => field.id === editing && !preview.includes(field))];
++  const visible = narrow && !expanded
++    ? fields.filter(field => filled(data!.row[field.id]) || pinnedIds.has(field.id) || field.id === editing)
++    : configured || expanded ? fields : [...preview,...fields.filter(field => field.id === editing && !preview.includes(field))];
+   const pinned = visible.filter(field => pinnedIds.has(field.id));
+   const remaining = visible.filter(field => !pinnedIds.has(field.id));
+   const assigned = new Set((layout.groups || []).flatMap(group => group.properties));
+@@ -352,16 +363,20 @@
+   </section>)}</div>;
+   return <>
+     <span ref={anchor} className="record-layout-anchor" aria-hidden="true"/>
+-    {(message || fields.length > 0) && <section className={"record-properties record-mode-" + (layout.mode || "default")} aria-label="資料列欄位">
++    {(message || visible.length > 0) && <section className={"record-properties record-mode-" + (layout.mode || "default") + (narrow ? " record-compact" : "")} data-expanded={expanded || undefined} aria-label="資料列欄位">
+       {message && <div role="alert" className="record-property-error">{message}
+         {draftError ? <button onClick={() => void retainDrafts()}>重試保留草稿</button> : !editing && <button onClick={() => setRetry(value => value + 1)}>重試</button>}
+       </div>}
+       {!!pinned.length && <dl className="record-pinned-properties">{pinned.map(renderField)}</dl>}
+       {detailHost ? createPortal(<div className="record-properties record-detail-properties">{content}</div>,detailHost) : content}
+-      {!configured && fields.length > preview.length && <button className="record-show-fields" aria-expanded={expanded} onClick={() => {
++      {!narrow && !configured && fields.length > preview.length && <button className="record-show-fields" aria-expanded={expanded} onClick={() => {
+         toggleFields(); setEditing("");
+       }}>{expanded ? <ChevronUp size={14}/> : <ChevronDown size={14}/>}{expanded ? "收合屬性" : "顯示全部屬性"}</button>}
+     </section>}
++    {narrow && controlHost && fields.length > 0 && createPortal(
++      <button type="button" className="record-property-toggle" aria-label={expanded ? "收合屬性" : "展開屬性"} title="屬性" aria-expanded={expanded}
++        onClick={() => { toggleFields(); if (expanded) setEditing(""); }}><SlidersHorizontal size={15}/><span>屬性</span></button>,
++      controlHost)}
+   </>;
+ }
+ 
+--- a/src/components/NoteTabs.tsx
++++ b/src/components/NoteTabs.tsx
+@@ -1,7 +1,8 @@
+-import { useEffect, useRef, type KeyboardEvent } from "react";
+-import { Copy, Link2, MoreHorizontal, Pencil, Plus, X } from "lucide-react";
++import { useEffect, useId, useRef, type KeyboardEvent } from "react";
++import { Copy, Link2, MoreHorizontal, Pencil, Plus, PanelsTopLeft, X } from "lucide-react";
+ import { ContextMenu, useContextMenu } from "./ContextMenu";
+ import NoteIcon from "./NoteIcon";
++import { useAnchoredPopover } from "../lib/useAnchoredPopover";
+ import { kindIcons, type NoteTab } from "../lib/workspaceNotes";
+ 
+ export function NoteTabs({
+@@ -27,6 +28,8 @@
+ }) {
+   const strip = useRef<HTMLDivElement>(null);
+   const menu = useContextMenu<NoteTab>();
++  const mobileId = useId(), mobileTrigger = useRef<HTMLButtonElement>(null), mobilePanel = useRef<HTMLDivElement>(null);
++  const mobilePopover = useAnchoredPopover(mobileTrigger, mobilePanel, 340);
+   useEffect(() => {
+     const node = strip.current;
+     if (!node) return;
+@@ -75,6 +78,18 @@
+ 
+   return (
+     <div className="tab-area">
++      <button type="button" className="mobile-tabs-trigger icon-button" ref={mobileTrigger} popoverTarget={mobileId}
++        aria-label={"已開啟的筆記，" + tabs.length + " 篇"} title="已開啟的筆記"><PanelsTopLeft size={18}/>{tabs.length > 1 && <span>{tabs.length}</span>}</button>
++      <div id={mobileId} ref={mobilePanel} className="mobile-tabs-panel" popover="auto" onToggle={mobilePopover.onToggle}>
++        {tabs.map(tab => <div key={tab.id} className={"mobile-tab-item" + (tab.id === current ? " selected" : "")}>
++          <button type="button" onClick={() => { mobilePanel.current?.hidePopover(); onOpen(tab.id); }} aria-current={tab.id === current ? "page" : undefined}>{tab.title || "未命名"}</button>
++          <button type="button" className="icon-button" aria-label={"分頁操作 " + tab.title} onClick={event => {
++            const box = event.currentTarget.getBoundingClientRect(); mobilePanel.current?.hidePopover(); menu.open(tab, { x:box.left, y:box.bottom, trigger:mobileTrigger.current || event.currentTarget });
++          }}><MoreHorizontal size={16}/></button>
++          {tabs.length > 1 && <button type="button" className="icon-button" aria-label={"關閉分頁 " + tab.title} onClick={() => onClose(tab.id)}><X size={16}/></button>}
++        </div>)}
++        <button type="button" className="mobile-tab-add" onClick={() => { mobilePanel.current?.hidePopover(); onAdd(); }}><Plus size={16}/>新增分頁</button>
++      </div>
+       <div
+         className="note-tabs"
+         role="tablist"
+--- a/src/components/CanvasEditor.tsx
++++ b/src/components/CanvasEditor.tsx
+@@ -5,6 +5,7 @@
+   Excalidraw,
+   convertToExcalidrawElements,
+   CaptureUpdateAction,
++  getCommonBounds,
+   viewportCoordsToSceneCoords,
+   sceneCoordsToViewportCoords,
+   newElementWith,
+@@ -13,9 +14,10 @@
+ } from "@excalidraw/excalidraw";
+ import "@excalidraw/excalidraw/index.css";
+ import HtmlPreview from "./HtmlPreview";
+-import { FilePlus2, ArrowUpRight, Network, StickyNote, MoreHorizontal } from "lucide-react";
++import { FilePlus2, ArrowUpRight, Network, StickyNote, MoreHorizontal, PencilRuler, Plus, Scan } from "lucide-react";
+ import CanvasNotePicker from "./CanvasNotePicker";
+ import "./structured-workspace.css";
++import "./canvas-focus.css";
+ import "./editor-context-menus.css";
+ import { api, type Note } from "../lib/api";
+ import { useCollabSession } from "../lib/collab";
+@@ -95,6 +97,7 @@
+   );
+   const [ready, setReady] = useState(false),
+     [drawing, setDrawing] = useState<any>(null),
++    [drawingTools, setDrawingTools] = useState(false),
+     [picker, setPicker] = useState(false),
+     [source, setSource] = useState<{ noteId: string; blockId?: string } | null>(
+       null,
+@@ -191,6 +194,7 @@
+   const workspaceNotes = useRef(notes);
+   workspaceNotes.current = notes;
+   const initial = useRef<any>(null);
++  const restoredViewport = useRef(false);
+   const localOrigin = useRef({}),
+     lastViewportSave = useRef(0);
+   useEffect(() => {
+@@ -200,9 +204,9 @@
+       let savedView = {};
+       let savedLibrary = [];
+       try {
+-        savedView = JSON.parse(
+-          localStorage.getItem("kanso-canvas-view-" + note.id) || "{}",
+-        );
++        const saved = localStorage.getItem("kanso-canvas-view-" + note.id);
++        restoredViewport.current = Boolean(saved);
++        savedView = JSON.parse(saved || "{}");
+       } catch {}
+       try {
+         savedLibrary = JSON.parse(localStorage.getItem(libraryKey) || "[]");
+@@ -293,6 +297,45 @@
+       files.unobserve(updateFiles);
+     };
+   }, [drawing, elements, files]);
++  useEffect(() => {
++    const host = stage.current;
++    if (!drawing || !host) return;
++    let width = host.clientWidth;
++    const fit = (content: any[]) => {
++      const availableWidth = host.clientWidth, availableHeight = host.clientHeight;
++      if (!availableWidth || !availableHeight || !content.length) return;
++      const [x1, y1, x2, y2] = getCommonBounds(content);
++      const zoom = Math.max(0.1, Math.min(1, (availableWidth - 32) / Math.max(1, x2 - x1), (availableHeight - 32) / Math.max(1, y2 - y1)));
++      drawing.updateScene({ appState: {
++        zoom: { value: zoom },
++        scrollX: availableWidth / (2 * zoom) - (x1 + x2) / 2,
++        scrollY: availableHeight / (2 * zoom) - (y1 + y2) / 2,
++      }, captureUpdate: CaptureUpdateAction.NEVER });
++    };
++    let frame = requestAnimationFrame(() => {
++      if (!restoredViewport.current) fit(drawing.getSceneElements());
++    });
++    const observer = new ResizeObserver(() => {
++      const nextWidth = host.clientWidth;
++      if (!nextWidth || !host.clientHeight || Math.abs(nextWidth - width) < 20) return;
++      width = nextWidth;
++      cancelAnimationFrame(frame);
++      frame = requestAnimationFrame(() => {
++        const state = drawing.getAppState();
++        const content = drawing.getSceneElements();
++        const selected = content.filter((el:any) => state.selectedElementIds[el.id]);
++        const bounds = host.getBoundingClientRect();
++        const visible = content.some((el:any) => {
++          const start = sceneCoordsToViewportCoords({sceneX:el.x,sceneY:el.y},state);
++          const end = sceneCoordsToViewportCoords({sceneX:el.x+el.width,sceneY:el.y+el.height},state);
++          return end.x > bounds.left+16 && start.x < bounds.right-16 && end.y > bounds.top+16 && start.y < bounds.bottom-16;
++        });
++        if (selected.length || !visible && content.length) fit(selected.length ? selected : content);
++      });
++    });
++    observer.observe(host);
++    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
++  }, [drawing]);
+   function changed(next: readonly any[], state: any, assets: any) {
+     if (!ready) return;
+     const selectedIds = Object.keys(state.selectedElementIds);
+@@ -470,6 +513,7 @@
+     if (!drawing || !stage.current) return;
+     focusAfterPicker.current = true;
+     setPicker(false);
++    setDrawingTools(false);
+     setError("");
+     try {
+       const state = drawing.getAppState();
+@@ -541,13 +585,13 @@
+         appState: { selectedElementIds: Object.fromEntries(additions.map((el: any) => [el.id, true])) },
+         captureUpdate: CaptureUpdateAction.IMMEDIATELY,
+       });
+-      if (neighbors.length) {
++      {
+         drawing.scrollToContent(
+-          [neighbors[neighbors.length - 1], ...additions],
++          neighbors.length ? [neighbors[neighbors.length - 1], ...additions] : additions,
+           {
+             fitToViewport: true,
+             viewportZoomFactor: 0.82,
+-            maxZoom: state.zoom.value,
++            maxZoom: 1,
+           },
+         );
+       }
+@@ -684,31 +728,24 @@
+     }
+   }
+   return (
+-    <section className="canvas-editor">
++    <section className={"canvas-editor" + (drawingTools ? " drawing-tools-open" : "") + (source ? " has-source" : "")}>
+       <div className="canvas-tools">
++        {source && <button className="canvas-open-source" onClick={() => onOpenNote(source.noteId, source.blockId)}
++          title={notes.find(n => n.id === source.noteId)?.title}><ArrowUpRight size={16}/><span>開啟原筆記</span></button>}
+         <button onClick={() => setPicker(true)} disabled={!drawing} title="插入筆記" aria-label="插入筆記">
+-          <FilePlus2 size={16} />
+-          <span>插入筆記</span>
++          <FilePlus2 size={16}/><span>插入筆記</span>
+         </button>
+-        <button onClick={addStickyNote} disabled={!drawing} title="便條貼" aria-label="便條貼">
+-          <StickyNote size={16} />
+-          <span>便條貼</span>
+-        </button>
+-        <button onClick={addGraph} disabled={!drawing} title={source ? "插入關聯圖" : "插入圖譜"} aria-label={source ? "插入關聯圖" : "插入圖譜"}>
+-          <Network size={16} />
+-          <span>{source ? "插入關聯圖" : "插入圖譜"}</span>
+-        </button>
++        <details className="canvas-add-menu">
++          <summary className="icon-button" aria-label="新增白板物件" title="新增白板物件"><Plus size={17}/></summary>
++          <div className="popover-menu">
++            <button onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); addStickyNote(); }} disabled={!drawing}><StickyNote size={16}/>便條貼</button>
++            <button onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); void addGraph(); }} disabled={!drawing}><Network size={16}/>{source ? "插入關聯圖" : "插入圖譜"}</button>
++            <button onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); drawing?.scrollToContent(undefined, {fitToViewport:true,viewportZoomFactor:0.82,maxZoom:1}); }} disabled={!drawing}><Scan size={16}/>顯示全部內容</button>
++          </div>
++        </details>
++        <button className="canvas-drawing-toggle" type="button" aria-label={drawingTools ? "收合繪圖工具" : "展開繪圖工具"} title="繪圖工具" aria-pressed={drawingTools}
++          onClick={() => { setDrawingTools(value => !value); if (drawingTools) drawing?.setActiveTool({type:"selection"}); }}><PencilRuler size={17}/><span>繪圖</span></button>
+         <button type="button" aria-label="白板操作" title="白板操作" aria-haspopup="menu" disabled={!drawing} onClick={openCanvasMenu}><MoreHorizontal size={17}/></button>
+-        {source && (
+-          <button
+-            className="canvas-open-source"
+-            onClick={() => onOpenNote(source.noteId, source.blockId)}
+-            title={notes.find((n) => n.id === source.noteId)?.title}
+-          >
+-            <ArrowUpRight size={15} />
+-            開啟原筆記
+-          </button>
+-        )}
+       </div>
+       {picker && (
+         <CanvasNotePicker
+@@ -741,6 +778,7 @@
+               session.provider.awareness?.setLocalStateField("button", payload.button);
+             }}
+             theme={theme}
++            zenModeEnabled={!drawingTools}
+             langCode="zh-TW"
+             validateEmbeddable={(link) => {
+               try {
+--- a/src/components/CanvasNotePicker.tsx
++++ b/src/components/CanvasNotePicker.tsx
+@@ -40,6 +40,7 @@
+   const [retry, setRetry] = useState(0);
+   const optionsId = useId();
+   const list = useRef<HTMLUListElement>(null);
++  const pendingPick = useRef<string | null>(null);
+   const term = query.trim().toLocaleLowerCase();
+   const options = useMemo(() => {
+     const cached = notes.filter(
+@@ -88,6 +89,11 @@
+     };
+   }, [query, term, retry]);
+   const index = Math.min(active, options.length - 1);
++  useEffect(() => {
++    if (pendingPick.current !== term || remote?.term !== term) return;
++    pendingPick.current = null;
++    if (!remote.error && options[index]) onPick(options[index]);
++  }, [term, remote, options, index, onPick]);
+   function step(next: number) {
+     const n = Math.max(0, Math.min(next, options.length - 1));
+     setActive(n);
+@@ -119,6 +125,7 @@
+           }
+           value={query}
+           onChange={(e) => {
++            pendingPick.current = null;
+             setQuery(e.target.value);
+             setActive(0);
+             list.current?.scrollTo({ top: 0 });
+@@ -129,10 +136,11 @@
+               e.preventDefault();
+               e.stopPropagation();
+               step(index + (e.key === "ArrowDown" ? 1 : -1));
+-            } else if (e.key === "Enter" && index >= 0) {
++            } else if (e.key === "Enter") {
+               e.preventDefault();
+               e.stopPropagation();
+-              onPick(options[index]);
++              if (term && remote?.term !== term) pendingPick.current = term;
++              else if (index >= 0) onPick(options[index]);
+             }
+           }}
+         />
+@@ -142,6 +150,7 @@
+         id={optionsId}
+         role="listbox"
+         aria-label="筆記"
++        aria-busy={Boolean(term && remote?.term !== term)}
+         className="canvas-picker-results"
+       >
+         {options.map((n, i) => {
+--- a/src/components/active-workspace.css
++++ b/src/components/active-workspace.css
+@@ -0,0 +1,35 @@
++.mobile-tabs-trigger { display:none; }
++.mobile-tabs-panel { position:fixed; inset:auto; margin:0; box-sizing:border-box; overflow:auto; padding:6px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text); box-shadow:0 8px 28px #0002; }
++.mobile-tab-item { display:flex; align-items:center; border-radius:6px; }
++.mobile-tab-item.selected { background:var(--selected); }
++.mobile-tab-item > button:first-child { flex:1; min-width:0; padding:10px; min-height:44px; border:0; background:transparent; text-align:left; font-size:14px; line-height:1.45; color:inherit; }
++.mobile-tab-item .icon-button { flex:none; width:40px; min-width:40px; height:44px; }
++.mobile-tab-add { display:flex; gap:8px; align-items:center; width:100%; min-height:44px; padding:8px 10px; border:0; border-top:1px solid var(--border); margin-top:4px; background:transparent; color:var(--muted); font-size:13px; }
++@media(max-width:760px) {
++  .content-toolbar .tab-area { flex:1; overflow:visible; }
++  .content-toolbar .tab-area > .note-tabs,.content-toolbar .tab-area > .tab-add { display:none; }
++  .content-toolbar .mobile-tabs-trigger { display:inline-flex; align-items:center; justify-content:center; gap:4px; min-width:44px; min-height:44px; width:auto; padding-inline:6px; }
++  .mobile-tabs-trigger > span { font-size:11px; color:var(--muted); }
++  .kind-document > .document-heading:not(.has-course-switch) > .document-properties { grid-column:1/-1; }
++  .kind-document > .document-heading { padding-block:12px 4px; }
++  .record-properties.record-compact { margin:4px 0 0; font-size:12px; }
++  .record-compact:not([data-expanded]) .record-property-group > dl { display:flex; gap:8px 16px; flex-wrap:wrap; }
++  .record-compact:not([data-expanded]) .record-property { display:flex; gap:6px; padding:0; }
++  .record-compact:not([data-expanded]) .record-property dt { font-size:12px; }
++  .document-properties .record-property-toggle { display:flex; flex:none; align-items:center; justify-content:center; gap:5px; min-height:40px; padding:5px; border:0; background:transparent; color:var(--muted); font-size:12px; order:2; }
++  .document-properties .record-property-toggle[aria-expanded=true] { color:var(--accent); }
++  .document-properties .note-task-entry { order:3; }
++  .document-properties .note-task-entry > button { font-size:0; gap:0; min-width:40px; min-height:40px; padding:6px; }
++  .document-properties .note-task-entry > button > span { margin-left:3px; }
++  .kind-document > .document-heading .tag-field { min-height:40px; }
++  .kind-canvas .document-properties[data-empty]:not([data-editing]):not(:focus-within) { display:none; }
++  .note-workspace.kind-canvas > .document-heading { padding-block:10px 7px; gap:3px; }
++}
++@media(max-width:380px) {
++  .document-properties .record-property-toggle > span { display:none; }
++}
++
++@media(max-width:760px) {
++  .note-workspace.kind-document .document-properties .note-task-entry > button { font-size:0; min-width:40px; gap:0; }
++  .note-workspace.kind-document .document-properties .note-task-entry > button > span { font-size:12px; margin-left:3px; }
++}
+--- a/src/components/canvas-focus.css
++++ b/src/components/canvas-focus.css
+@@ -0,0 +1,26 @@
++.canvas-editor .canvas-tools { flex-wrap:nowrap; }
++.canvas-editor .canvas-tools .canvas-open-source { order:0; margin-inline:0 auto; color:var(--accent); background:var(--selected); }
++.canvas-editor .canvas-tools .canvas-drawing-toggle[aria-pressed=true] { color:var(--accent); background:var(--selected); }
++.canvas-add-menu { position:relative; flex:none; }
++.canvas-add-menu > summary { display:flex; align-items:center; justify-content:center; min-width:34px; min-height:34px; list-style:none; cursor:pointer; }
++.canvas-add-menu > summary::-webkit-details-marker { display:none; }
++.canvas-add-menu .popover-menu { min-width:190px; inset-block-start:calc(100% + 5px); inset-inline-start:0; z-index:40; }
++.canvas-add-menu .popover-menu button { width:100%; justify-content:flex-start; white-space:nowrap; }
++.canvas-editor:not(.drawing-tools-open) .excalidraw .App-toolbar,
++.canvas-editor:not(.drawing-tools-open) .excalidraw .disable-zen-mode { display:none; }
++.canvas-editor:not(.drawing-tools-open) .excalidraw .zen-mode-transition { transition:none; }
++@media(max-width:760px) {
++  .note-workspace.kind-canvas .canvas-tools { flex-wrap:nowrap; padding:3px 8px; gap:2px; }
++  .canvas-editor .canvas-tools > button,.canvas-add-menu > summary { flex:none; min-width:44px; width:44px; min-height:44px; padding:6px; }
++  .canvas-editor .canvas-tools > button > span { display:none; }
++  .canvas-editor .canvas-tools > button:first-child:not(.canvas-open-source) { width:auto; gap:5px; }
++  .canvas-editor .canvas-tools > button:first-child:not(.canvas-open-source) > span { display:inline; }
++  .canvas-editor .canvas-tools > .canvas-open-source { flex:1; min-width:0; width:auto; gap:3px; padding-inline:6px; font-size:12px; white-space:nowrap; }
++  .canvas-editor .canvas-tools > .canvas-open-source > span { display:inline; }
++  .canvas-add-menu .popover-menu { position:fixed; inset: auto 12px auto auto; max-width:calc(100vw - 24px); }
++  .canvas-editor:not(.drawing-tools-open) .excalidraw .App-bottom-bar,
++  .canvas-editor:not(.drawing-tools-open) .excalidraw .App-menu_top__left,
++  .canvas-editor:not(.drawing-tools-open) .excalidraw .App-menu_top__right { display:none; }
++}
++
++.canvas-editor:not(.drawing-tools-open) .excalidraw .mobile-misc-tools-container { display:none; }
+--- a/src/components/knowledge-desk.css
++++ b/src/components/knowledge-desk.css
+@@ -174,3 +174,15 @@
+   .desk-opening { margin-bottom:24px; }
+   .desk-record-open { padding-block:13px; min-height:72px; }
+ }
++
++@media(max-width:760px) {
++  .desk-feature { padding:12px 16px 8px; }
++  .desk-feature-top { letter-spacing:0; }
++  .desk-feature-open { padding:9px 0 6px; }
++  .desk-feature-open h2 { font-size:23px; line-height:1.28; margin:0 0 7px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
++  .desk-feature-open p { -webkit-line-clamp:1; margin:0; }
++  .desk-resume-link { display:none; }
++  .desk-feature-foot { padding-top:5px; }
++  .desk-feature-foot button { min-height:30px; }
++  .desk-opening { margin-bottom:17px; }
++}
+--- a/src/components/GraphView.tsx
++++ b/src/components/GraphView.tsx
+@@ -55,6 +55,7 @@
+ import { ContextMenu, useContextMenu, type ContextMenuItem } from "./ContextMenu";
+ import { copyText } from "../lib/copyText";
+ import { useGraphLayout } from "../lib/useGraphLayout";
++import { connectedGraphLayout } from "../lib/connectedGraphLayout";
+ import { editableRelation, relationLabels, type RelationAnchors } from "../lib/knowledgeRelations";
+ import "./GraphView.css";
+ import "@xyflow/react/dist/style.css";
+@@ -174,7 +175,7 @@
+   const { zoom } = useViewport();
+   const diameter = handleDiameter(zoom);
+   const updateNodeInternals = useUpdateNodeInternals();
+-  useLayoutEffect(() => { updateNodeInternals(id); }, [id, data.vertical, diameter, updateNodeInternals]);
++  useLayoutEffect(() => { updateNodeInternals(id); }, [id, data.vertical, data.sourcePosition, data.targetPosition, diameter, updateNodeInternals]);
+   const Icon = data.cluster ? Layers : data.course ? BookOpen : kinds[data.noteKind]?.icon || FileText;
+   return (
+     <div
+@@ -195,7 +196,7 @@
+         className={"ks-graph-handle" + (data.cluster || !data.canLink ? " is-disabled" : "")}
+         title="連到這篇筆記"
+         style={{ width: diameter, height: diameter }}
+-        position={data.vertical ? Position.Top : Position.Left}
++        position={data.targetPosition || (data.vertical ? Position.Top : Position.Left)}
+         isConnectable={!data.cluster && data.canLink}
+       />
+       <button
+@@ -250,7 +251,7 @@
+         className={"ks-graph-handle" + (data.cluster || !data.canLink ? " is-disabled" : "")}
+         title="從這篇筆記連線"
+         style={{ width: diameter, height: diameter }}
+-        position={data.vertical ? Position.Bottom : Position.Right}
++        position={data.sourcePosition || (data.vertical ? Position.Bottom : Position.Right)}
+         isConnectable={!data.cluster && data.canLink}
+       />
+     </div>
+@@ -278,12 +279,14 @@
+     const distance = Math.hypot(dx, dy) || 1;
+     x -= (dy * offset) / distance;
+     y += (dx * offset) / distance;
+-    const vertical = sourcePosition === Position.Bottom;
+     const handle = Math.min(72, Math.max(22, distance / 4));
+-    const sx = sourceX + (vertical ? 0 : handle),
+-      sy = sourceY + (vertical ? handle : 0);
+-    const tx = targetX - (vertical ? 0 : handle),
+-      ty = targetY - (vertical ? handle : 0);
++    const direction = (position: Position) => ({
++      x: position === Position.Left ? -1 : position === Position.Right ? 1 : 0,
++      y: position === Position.Top ? -1 : position === Position.Bottom ? 1 : 0,
++    });
++    const start = direction(sourcePosition), end = direction(targetPosition);
++    const sx = sourceX + start.x * handle, sy = sourceY + start.y * handle;
++    const tx = targetX + end.x * handle, ty = targetY + end.y * handle;
+     path = `M ${sourceX},${sourceY} C ${sx},${sy} ${x - dx / 7},${y - dy / 7} ${x},${y} S ${tx},${ty} ${targetX},${targetY}`;
+   }
+   // Long and reverse vertical links travel beside a column, so unrelated cards never
+@@ -824,17 +827,28 @@
+         row += Math.ceil(items.length / (stageSize.width < 400 ? 1 : 2));
+       }
+     }
+-    const columns = narrow ? (stageSize.width < 400 ? 1 : 2) : Math.max(1, Math.min(
+-      Math.ceil(Math.sqrt(groups.length)), Math.floor((stageSize.width - 64) / 224),
+-    ));
+-    return groups.map((g, i) => {
+-      const angle = (i * Math.PI * 2) / Math.max(groups.length, 1);
+-      const radius = Math.max(205, groups.length * 32);
+-      const position =
+-        localPositions.get(g.id) ||
+-        (!narrow && groups.length < 12 && groups.length > 1
+-          ? { x: Math.cos(angle) * radius, y: Math.sin(angle) * radius * 0.7 }
+-          : { x: (i % columns) * (narrow ? 220 : 256), y: Math.floor(i / columns) * (narrow ? 140 : 125) });
++    const globalPositions = !depth && !courseLayout ? connectedGraphLayout(
++      groups,
++      graph.edges.filter(edge => relationFilter ? edge.type === relationFilter : showStructure || edge.type !== "contains"),
++      stageSize.canvasWidth || stageSize.width,
++      narrow,
++    ) : new Map<string, { x: number; y: number }>();
++    const memberGroups = new Map<string, string>();
++    for (const group of groups) for (const id of group.members) memberGroups.set(id, group.id);
++    const visibleLinks = graph.edges.filter(edge => relationFilter ? edge.type === relationFilter : showStructure || edge.type !== "contains");
++    const pointFor = (id: string) => layout.positions[id] || globalPositions.get(id);
++    const facing = (from: {x: number; y: number}, to: {x: number; y: number}) =>
++      Math.abs(to.x - from.x) > Math.abs(to.y - from.y) * 1.5
++        ? to.x > from.x ? Position.Right : Position.Left
++        : to.y > from.y ? Position.Bottom : Position.Top;
++    return groups.map((g) => {
++      const position = localPositions.get(g.id) || globalPositions.get(g.id) || { x: 0, y: 0 };
++      const placed = layout.positions[g.id] || position;
++      const incoming = visibleLinks.filter(edge => memberGroups.get(edge.target) === g.id)
++        .map(edge => pointFor(memberGroups.get(edge.source)!)).filter(Boolean);
++      const outgoing = visibleLinks.filter(edge => memberGroups.get(edge.source) === g.id)
++        .map(edge => pointFor(memberGroups.get(edge.target)!)).filter(Boolean);
++      const directional = !depth && !courseLayout && !narrow && incoming.length <= 1 && outgoing.length <= 1;
+       return {
+         id: g.id,
+         type: "note",
+@@ -844,6 +858,8 @@
+           focused: focusedGroups?.has(g.id),
+           dimmed: focusedGroups && !focusedGroups.has(g.id),
+           vertical: narrow || !!depth && vertical,
++          sourcePosition: directional && outgoing[0] ? facing(placed, outgoing[0]) : undefined,
++          targetPosition: directional && incoming[0] ? facing(placed, incoming[0]) : undefined,
+           active: g.members.includes((depth ? centerId : currentId) || ""),
+           open: () => openGroup(g.id, g.members, g.cluster, "folderId" in g ? g.folderId : undefined, g.label),
+           explore: () => explore(g.id),
+@@ -868,6 +884,9 @@
+     focusedGroups,
+     neighbors,
+     layout.positions,
++    graph.edges,
++    relationFilter,
++    showStructure,
+   ]);
+   const edges = useMemo(() => {
+     const memberGroups = new Map<string, string>();
+@@ -978,7 +997,7 @@
+       }
+       if (narrow && !depth) {
+         const zoom = 0.95;
+-        const center = nodes.find(node => node.id === currentId) || nodes[0];
++        const center = nodes.find(node => node.id === currentId) || [...nodes].sort((a, b) => a.position.y - b.position.y || a.position.x - b.position.x)[0];
+         if (!center) return;
+         const width = stageSize.canvasWidth || stageSize.width;
+         const height = stageSize.canvasHeight || stageSize.height;
+--- a/src/components/GraphView.css
++++ b/src/components/GraphView.css
+@@ -252,6 +252,10 @@
+   max-inline-size: calc(100% - 80px);
+   max-block-size: calc(100% - 24px);
+   padding: 8px;
++}
++.graph-stage:not(.ks-graph-narrow) .ks-graph-neighbors {
++  inset-block-start: 12px;
++  inset-block-end: auto;
+ }
+ .ks-graph-neighbor-heading {
+   flex: none;
+--- a/src/lib/connectedGraphLayout.ts
++++ b/src/lib/connectedGraphLayout.ts
+@@ -0,0 +1,115 @@
++type GraphGroup = { id: string; members: string[] };
++type GraphLink = { source: string; target: string };
++type Point = { x: number; y: number };
++
++// Only actual, visible relations affect proximity. User positions are applied by GraphView.
++export function connectedGraphLayout(groups: GraphGroup[], links: GraphLink[], width: number, narrow: boolean) {
++  const owners = new Map(groups.flatMap(group => group.members.map(id => [id, group.id] as const)));
++  const adjacency = new Map(groups.map(group => [group.id, new Set<string>()]));
++  for (const edge of links) {
++    const source = owners.get(edge.source), target = owners.get(edge.target);
++    if (!source || !target || source === target) continue;
++    adjacency.get(source)!.add(target);
++    adjacency.get(target)!.add(source);
++  }
++  const byConnection = (a: string, b: string) =>
++    adjacency.get(b)!.size - adjacency.get(a)!.size || a.localeCompare(b);
++  const seen = new Set<string>();
++  const components: string[][] = [];
++  for (const root of [...adjacency.keys()].sort(byConnection)) {
++    if (seen.has(root)) continue;
++    const ids: string[] = [], pending = [root];
++    while (pending.length) {
++      const id = pending.pop()!;
++      if (seen.has(id)) continue;
++      seen.add(id); ids.push(id);
++      pending.push(...[...adjacency.get(id)!].filter(next => !seen.has(next)).sort(byConnection).reverse());
++    }
++    components.push(ids);
++  }
++  components.sort((a, b) => b.length - a.length || a[0].localeCompare(b[0]));
++  const positions = new Map<string, Point>();
++  const stepX = narrow ? 220 : 252, stepY = narrow ? 140 : 132;
++  const available = Math.max(stepX, width - 72);
++  let left = 0, top = 0, rowHeight = 0;
++  for (const ids of components) {
++    const isPath = ids.length > 1 && ids.every(id => adjacency.get(id)!.size <= 2)
++      && ids.filter(id => adjacency.get(id)!.size === 1).length === 2;
++    if (isPath) {
++      const ordered: string[] = [];
++      let current: string | undefined = ids.filter(id => adjacency.get(id)!.size === 1).sort()[0];
++      while (current) {
++        ordered.push(current);
++        current = [...adjacency.get(current)!].find(id => id !== ordered[ordered.length - 2]);
++      }
++      ids.splice(0, ids.length, ...ordered);
++    }
++    const points = ids.map((id, index) => ({
++      id, x: Math.cos(index * Math.PI * 2 / ids.length) * Math.sqrt(ids.length) * .55,
++      y: Math.sin(index * Math.PI * 2 / ids.length) * Math.sqrt(ids.length) * .55,
++    }));
++    if (narrow || ids.length === 1) {
++      points.forEach((point, index) => { point.x = 0; point.y = index; });
++    } else if (isPath) {
++      // Fold a continuous path into readable rows; consecutive notes remain adjacent.
++      const columns = Math.max(2, Math.min(Math.ceil(Math.sqrt(ids.length)), Math.floor((available + 60) / stepX)));
++      points.forEach((point, index) => {
++        const row = Math.floor(index / columns), column = index % columns;
++        point.x = row % 2 ? columns - column - 1 : column;
++        point.y = row * 1.2;
++      });
++    } else {
++      const index = new Map(ids.map((id, i) => [id, i]));
++      const pairs: [number, number][] = [];
++      ids.forEach((id, i) => adjacency.get(id)!.forEach(other => {
++        const j = index.get(other)!;
++        if (j > i) pairs.push([i, j]);
++      }));
++      for (let iteration = 0; iteration < 180; iteration++) {
++        const forces = points.map(point => ({ x: -point.x * .025, y: -point.y * .025 }));
++        for (let i = 0; i < points.length; i++) for (let j = i + 1; j < points.length; j++) {
++          const dx = points[j].x - points[i].x, dy = points[j].y - points[i].y;
++          const distance = Math.max(.08, Math.hypot(dx, dy));
++          const repel = .19 / (distance * distance);
++          const fx = dx / distance * repel, fy = dy / distance * repel;
++          forces[i].x -= fx; forces[i].y -= fy;
++          forces[j].x += fx; forces[j].y += fy;
++        }
++        for (const [i, j] of pairs) {
++          const dx = points[j].x - points[i].x, dy = points[j].y - points[i].y;
++          const distance = Math.max(.08, Math.hypot(dx, dy));
++          const pull = (distance - 1.18) * .24;
++          const fx = dx / distance * pull, fy = dy / distance * pull;
++          forces[i].x += fx; forces[i].y += fy;
++          forces[j].x -= fx; forces[j].y -= fy;
++        }
++        const speed = .55 * (1 - iteration / 240);
++        points.forEach((point, i) => {
++          point.x += Math.max(-.18, Math.min(.18, forces[i].x * speed));
++          point.y += Math.max(-.18, Math.min(.18, forces[i].y * speed));
++        });
++        // Resolve rectangular cards in layout units, including room for their handles.
++        for (let i = 0; i < points.length; i++) for (let j = i + 1; j < points.length; j++) {
++          const dx = points[j].x - points[i].x, dy = points[j].y - points[i].y;
++          const overlapX = 1 - Math.abs(dx), overlapY = .85 - Math.abs(dy);
++          if (overlapX <= 0 || overlapY <= 0) continue;
++          if (overlapX < overlapY) {
++            const shift = (dx < 0 ? -1 : 1) * overlapX / 2;
++            points[i].x -= shift; points[j].x += shift;
++          } else {
++            const shift = (dy < 0 ? -1 : 1) * overlapY / 2;
++            points[i].y -= shift; points[j].y += shift;
++          }
++        }
++      }
++    }
++    const minX = Math.min(...points.map(point => point.x)), minY = Math.min(...points.map(point => point.y));
++    const componentWidth = (Math.max(...points.map(point => point.x)) - minX) * stepX + (narrow ? 180 : 192);
++    const componentHeight = (Math.max(...points.map(point => point.y)) - minY) * stepY + 84;
++    if (left && left + componentWidth > available) { left = 0; top += rowHeight + 100; rowHeight = 0; }
++    points.forEach(point => positions.set(point.id, { x: left + (point.x - minX) * stepX, y: top + (point.y - minY) * stepY }));
++    left += componentWidth + 100;
++    rowHeight = Math.max(rowHeight, componentHeight);
++  }
++  return positions;
++}
+--- a/tests/active-workspace.browser.mjs
++++ b/tests/active-workspace.browser.mjs
+@@ -0,0 +1,142 @@
++import assert from "node:assert/strict";
++import {mkdtemp,mkdir,rm,writeFile} from "node:fs/promises";
++import {tmpdir} from "node:os";
++import {join,resolve} from "node:path";
++import {chromium,expect} from "@playwright/test";
++import {startKanso} from "../server/index.mjs";
++delete process.env.KANSO_ACCESS_TOKEN;
++const dir=await mkdtemp(join(tmpdir(),"kanso-active-workspace-"));
++const evidence=resolve(process.env.KANSO_EVIDENCE_DIR||"artifacts/kanso-v08/iteration-2/flows");
++await mkdir(evidence,{recursive:true});
++const app=await startKanso({dataDir:dir,host:"127.0.0.1",port:0,previewPort:0,seed:false});
++app.ctx.createNotebook({id:"research",name:"研究"});
++app.ctx.createNote({id:"inbox-note",title:"明天的收件匣",kind:"document",content:{blocks:[{id:"inbox-body",type:"paragraph",content:"另外一項工作。"}]}});
++const blocks=[{id:"intro",type:"paragraph",content:"Query、Key 與 Value 把問題與脈絡連在一起。理解注意力，從一個可以親手算的例子開始。"}];
++for(let i=1;i<=45;i++)blocks.push({id:"h"+i,type:"heading",props:{level:2},content:"研究筆記 "+i+"：比較不同的資訊路徑"},{id:"p"+i,type:"paragraph",content:"把問題和證據連在一起，留下下一次思考可以重新開始的地方。".repeat(6)});
++app.ctx.createNote({id:"attention",title:"Attention：讓資訊找到彼此",kind:"document",notebook_id:"research",tags:["機器學習","研究筆記"],favorite:true,content:{blocks}});
++app.ctx.createNote({id:"cache",title:"快取不是越多越好",kind:"document",notebook_id:"research",content:{blocks:[{id:"cache-body",type:"paragraph",content:"以讀取工作負載決定需要保留的資訊。"}]}});
++app.ctx.createNote({id:"canvas",title:"研究地圖",kind:"canvas",notebook_id:"research",content:{elements:[],appState:{},files:{}}});
++app.ctx.createNote({id:"database",title:"閱讀清單",kind:"database",notebook_id:"research",content:{properties:[{id:"title",name:"名稱",type:"title"},{id:"status",name:"進度",type:"select",options:["閱讀中","待讀"]}],rows:[{id:"r1",title:"Attention：讓資訊找到彼此",noteId:"attention",status:""}],views:[{id:"table",name:"全部",type:"table"}]}});
++const browser=await chromium.launch();
++const context=await browser.newContext({viewport:{width:1440,height:960},locale:"zh-TW",serviceWorkers:"block"});
++const page=await context.newPage(),errors=[],results=[];
++page.on("pageerror",e=>errors.push(e.message));
++const base="http://127.0.0.1:"+app.port;
++const report=(name,data={})=>{results.push({name,...data});console.log("PASS",name,JSON.stringify(data));};
++const screenshot=async(name)=>{await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:join(evidence,name+".png")});};
++const home=async(query)=>{if(await page.locator(".brand-home").isVisible())await page.locator(".brand-home").click();else await page.getByRole("button",{name:"探索工作區",exact:true}).last().click();await expect(page.getByLabel("搜尋全部知識")).toBeVisible();await page.getByLabel("搜尋全部知識").fill(query);await expect(page.locator(".desk-records")).toHaveAttribute("aria-busy","false");};
++const openResult=async(id)=>{await page.locator('.desk-record-open[data-desk-note="'+id+'"]').click();await expect(page.getByLabel("筆記標題",{exact:true})).toBeVisible();};
++const hit=async locator=>locator.evaluate(el=>{const b=el.getBoundingClientRect(),t=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return{width:b.width,height:b.height,top:b.top,bottom:b.bottom,reachable:!!t&&(el===t||el.contains(t))};});
++try{
++ await page.goto(base+"/?view=home");await expect(page.locator(".desk-records")).toHaveAttribute("aria-busy","false");
++ await page.getByRole("button",{name:"收件匣",exact:true}).first().click();
++ await home("Attention");
++ const pref=await page.evaluate(()=>JSON.parse(localStorage.getItem("kanso-workspace-layout")).listHidden);
++ await openResult("attention");await expect(page.locator(".note-primary .bn-editor")).toBeVisible();
++ await expect(page.locator(".notes-pane")).not.toBeVisible();
++ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("kanso-workspace-layout")).listHidden),pref);
++ await page.reload();await expect(page.locator(".note-primary .bn-editor")).toBeVisible();await expect(page.locator(".notes-pane")).not.toBeVisible();
++ await screenshot("search-open-desktop");
++ report("search opens into reading space; previous list preference and reload preserved");
++ await page.getByRole("button",{name:"展開筆記清單",exact:true}).click();await expect(page.locator(".notes-pane")).toBeVisible();
++ await page.getByRole("button",{name:"白板",exact:true}).first().click();await home("閱讀清單");await openResult("database");
++ await expect(page.locator(".database-editor")).toBeVisible();await expect(page.locator(".notes-pane")).not.toBeVisible();
++ report("database opened from exploration does not retain the canvas column");
++ await home("Attention");await page.getByLabel("搜尋全部知識").press("ArrowDown");await page.keyboard.press("Enter");await expect(page.locator(".note-primary .bn-editor")).toBeVisible();
++ await page.setViewportSize({width:320,height:568});
++ await expect(page.locator(".mobile-dock")).toBeVisible();
++ await expect(page.getByRole("button",{name:"編輯進度",exact:true})).not.toBeVisible();
++ const bodyY=await page.locator(".note-primary .bn-editor p").first().evaluate(el=>el.getBoundingClientRect().top);
++ assert.ok(bodyY<280,bodyY);
++ await page.getByRole("button",{name:"展開屬性",exact:true}).click();
++ await page.getByRole("button",{name:"編輯進度",exact:true}).click();
++ await page.getByRole("button",{name:"閱讀中",exact:true}).click();
++ await page.getByRole("button",{name:"收合屬性",exact:true}).click();
++ await expect(page.getByRole("button",{name:"編輯進度",exact:true})).toContainText("閱讀中");
++ await page.getByLabel("筆記標籤",{exact:true}).fill("機器學習, 研究筆記, 第二輪");
++ await page.getByLabel("筆記標籤",{exact:true}).press("Enter");
++ await page.reload();await expect(page.locator(".note-primary .bn-editor")).toBeVisible();
++ await expect(page.getByLabel("筆記標籤",{exact:true})).toHaveValue("機器學習, 研究筆記, 第二輪");
++ await expect(page.getByRole("button",{name:"編輯進度",exact:true})).toContainText("閱讀中");
++ await page.getByRole("button",{name:/已開啟的筆記，/}).click();
++ await expect(page.locator(".mobile-tabs-panel")).toBeVisible();await expect(page.locator(".mobile-tabs-panel")).toContainText("Attention：讓資訊找到彼此");
++ await page.keyboard.press("Escape");await screenshot("phone-metadata-edited");
++ report("320px empty properties collapse, useful progress remains, tags and property editing reload", {bodyY});
++ await page.setViewportSize({width:390,height:360});
++ await context.setOffline(true);
++ await page.getByLabel("筆記標題",{exact:true}).fill("Attention：讓資訊找到彼此｜第二輪");
++ await page.getByLabel("筆記標題",{exact:true}).blur();
++ await expect(page.locator(".save-status")).toHaveAttribute("data-state","offline");
++ await page.getByRole("button",{name:"離線・待同步",exact:true}).click();
++ await expect(page.locator(".save-status-detail:popover-open")).toContainText("連線恢復後會自動儲存");
++ const statusBox=await hit(page.getByRole("button",{name:"離線・待同步",exact:true}));assert.ok(statusBox.reachable);
++ await screenshot("short-offline-explanation");await page.keyboard.press("Escape");
++ await context.setOffline(false);await expect(page.locator(".save-status")).toHaveAttribute("data-state","saved");
++ await page.reload();await expect(page.getByLabel("筆記標題",{exact:true})).toHaveValue("Attention：讓資訊找到彼此｜第二輪");
++ report("390x360 offline status is touch-visible and reconnect saves title",{statusBox});
++ // Exercise an actual server-rejected metadata save through the same compact status.
++ await page.route("**/api/notes/attention",route=>route.request().method()==="PATCH"?route.fulfill({status:500,contentType:"application/json",body:JSON.stringify({error:"測試暫停儲存"})}):route.continue());
++ await page.getByLabel("筆記標題",{exact:true}).fill("Attention：讓資訊找到彼此｜重試");
++ await page.getByLabel("筆記標題",{exact:true}).blur();
++ await expect(page.locator(".save-status")).toHaveAttribute("data-state","error");
++ await page.getByRole("button",{name:"儲存失敗",exact:true}).click();const retry=page.getByRole("button",{name:"重試儲存",exact:true});assert.ok((await hit(retry)).reachable);
++ await page.unroute("**/api/notes/attention");await retry.click();await expect(page.locator(".save-status")).toHaveAttribute("data-state","saved");await page.keyboard.press("Escape");
++ report("failed save exposes a reachable retry and completes without losing title");
++ const editor=page.locator(".note-primary .bn-editor[contenteditable=true]");
++ await editor.click();await page.keyboard.press("Control+End");await page.keyboard.press("Enter");await page.keyboard.insertText("第二輪：先比較分母，再改變查詢向量。");
++ await expect(page.locator(".mobile-dock")).not.toBeVisible();
++ await screenshot("short-long-document-edit");
++ await page.getByRole("button",{name:"返回探索",exact:true}).click();await expect(page.getByLabel("搜尋全部知識")).toHaveValue("Attention");
++ await openResult("attention");await expect(editor).toContainText("第二輪：先比較分母，再改變查詢向量。");
++ await page.reload();await expect(editor).toContainText("第二輪：先比較分母，再改變查詢向量。");await expect(editor).toContainText("研究筆記 45");
++ report("45-section body editing, immediate departure, search return and reload retain content");
++ await home("研究地圖");await openResult("canvas");await expect(page.locator(".excalidraw canvas.interactive")).toBeVisible();
++ await page.setViewportSize({width:1440,height:960});
++ await page.getByRole("button",{name:"插入筆記",exact:true}).click();
++ await page.getByRole("combobox",{name:"搜尋要插入的筆記"}).fill("Attention");
++ await page.getByRole("combobox",{name:"搜尋要插入的筆記"}).press("Enter");
++ await expect(page.getByRole("button",{name:"開啟原筆記",exact:true})).toBeVisible();
++ await expect(page.locator(".excalidraw .App-toolbar")).not.toBeVisible();
++ await screenshot("canvas-focused-desktop");
++ await page.getByRole("button",{name:"展開繪圖工具",exact:true}).click();await expect(page.locator(".excalidraw .App-toolbar")).toBeVisible();await screenshot("canvas-drawing-desktop");
++ await page.getByRole("button",{name:"收合繪圖工具",exact:true}).click();
++ const resizeReadings=[];
++ for(const [width,height] of [[390,640],[320,568],[1440,960],[390,640],[320,568]]) {
++  await page.setViewportSize({width,height});
++  await page.waitForTimeout(150);
++  const rendered=await page.locator(".excalidraw").evaluate(element=>{
++   let fiber=element[Object.keys(element).find(key=>key.startsWith("__reactFiber$"))];
++   while(fiber) {
++    const app=fiber.stateNode;
++    if(app?.state?.zoom&&app.scene?.getNonDeletedElements){
++     const elements=app.scene.getNonDeletedElements(),card=elements.find(e=>e.customData?.noteId==="attention"),text=elements.filter(e=>e.customData?.noteCardId===card?.id);
++     return {zoom:app.state.zoom.value,canvasWidth:app.state.width,cardWidth:card.width*app.state.zoom.value,textSizes:text.map(e=>({part:e.customData.noteCardPart,px:e.fontSize*app.state.zoom.value}))};
++    }
++    fiber=fiber.return;
++   }
++   throw new Error("Canvas viewport state unavailable");
++  });
++  assert.ok(rendered.cardWidth>=250,JSON.stringify(rendered));
++  assert.ok(rendered.textSizes.every(t=>t.px>=12),JSON.stringify(rendered));
++  resizeReadings.push({width,height,...rendered});
++ }
++ await screenshot("canvas-focused-narrow");
++ report("selected canvas card stays readable through five consecutive resizes",{resizeReadings});
++ assert.ok((await hit(page.getByRole("button",{name:"開啟原筆記",exact:true}))).reachable);
++ const stage=await page.locator(".canvas-stage").boundingBox();assert.ok(stage.height>300,JSON.stringify(stage));
++ await page.getByRole("button",{name:"開啟原筆記",exact:true}).click();await expect(editor).toContainText("第二輪：先比較分母，再改變查詢向量。");
++ report("canvas insertion leads with selected source, drawing tools are reversible, phone source opens",{stage});
++ await home("");
++ await page.getByRole("button",{name:"快速記錄",exact:true}).click();
++ await page.getByLabel("快速記錄內容").fill("第二輪草稿\n稍後回來完成這個想法。");
++ await page.getByRole("dialog",{name:"快速記錄"}).getByRole("button",{name:"關閉",exact:true}).click();
++ await page.getByRole("button",{name:"快速記錄",exact:true}).click();
++ await expect(page.getByLabel("快速記錄內容")).toHaveValue("第二輪草稿\n稍後回來完成這個想法。");
++ await page.setViewportSize({width:390,height:360});
++ const save=page.getByRole("dialog",{name:"快速記錄"}).getByRole("button",{name:"儲存",exact:true});
++ const saveBox=await hit(save);assert.ok(saveBox.reachable&&saveBox.bottom<=360);
++ await screenshot("short-draft-recovered");await save.click();await expect(page.getByRole("dialog",{name:"快速記錄"})).toHaveCount(0);
++ report("draft close/reopen and 390x360 save remain reachable",{saveBox});
++ assert.deepEqual(errors,[]);
++} catch(error){await screenshot("failure").catch(()=>{});console.error("STATE",page.url(),(await page.locator("body").innerText()).slice(0,1800));throw error;}
++finally{await writeFile(join(evidence,"results.json"),JSON.stringify({results,errors},null,2));await browser.close();await app.close();await rm(dir,{recursive:true,force:true});}

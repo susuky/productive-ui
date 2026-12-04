@@ -1,152 +1,110 @@
 # Productive UI
 
-**說出你想做什麼，設計細節交給它。** 從第一個想法到成熟產品的下一次精進，涵蓋視覺方向、完整 UX、前端實作與瀏覽器驗收的 Agent Skill。
+**能夠自主進化產品體驗的設計工程師 Skill。** 說出使用者要完成什麼，讓 agent 選擇視覺方向、實作完整體驗、親自操作，再找出下一個值得改善的地方。
 
-[**互動展示**](https://susuky.github.io/productive-ui/) · [**實際產品前後比較**](https://susuky.github.io/productive-ui/cases/) · [**Arena 評測**](https://susuky.github.io/productive-ui/arena/) · [完整教學](docs/guide.zh-TW.md) · [English](README.md)
+[**互動展示**](https://susuky.github.io/productive-ui/) · [**產品前後比較**](https://susuky.github.io/productive-ui/cases/) · [**Arena 評測**](https://susuky.github.io/productive-ui/arena/) · [使用教學](docs/guide.zh-TW.md) · [English](README.md)
 
-[![Productive UI: distinctive products, complete workflows](docs/assets/showcase.jpg)](https://susuky.github.io/productive-ui/)
+[![Productive UI：原創視覺與可操作產品](docs/assets/showcase.jpg)](https://susuky.github.io/productive-ui/)
 
 ## 安裝
 
-```bash
+~~~bash
 npx skills add susuky/productive-ui --skill productive-ui
-```
+~~~
 
-支援 Codex、Claude Code、Cursor 等採用 Agent Skills 格式的工具。安裝內容包含核心流程、17 份按需載入的參考，以及兩個無額外依賴的瀏覽器函式。[手動安裝](docs/guide.zh-TW.md#手動安裝) · [最新版](https://github.com/susuky/productive-ui/releases/latest)
+支援 Codex、Claude Code、Cursor 等採用 Agent Skills 格式的工具。安裝內容包含核心流程、17 份按需讀取的參考、兩個無額外依賴的瀏覽器函式，以及 agent 設定。[手動安裝](docs/guide.zh-TW.md#手動安裝)。
 
-不需要懂設計術語。直接說想讓使用者完成什麼：
+直接描述產品：
 
-```text
-使用 $productive-ui 幫我的獨立書店做網站，讓讀者能發現喜歡的書、留下待讀清單。
-```
+~~~text
+用 $productive-ui 幫我的獨立書店做網站。
+讓讀者發現喜歡的書，留下待讀清單。
+我沒有設計背景，妳決定外觀和使用方式。
+~~~
 
-## 同一個 skill，三種起點
+## 第一眼值得看，接下來值得用
 
-| 你的起點 | Agent 會做什麼 |
-|---|---|
-| **只有一個想法** | 選擇視覺方向，實作主要流程，把畫面與互動細節做好 |
-| **已經有 app** | 實際使用，找出最影響體驗的問題，沿用好用的慣例改善 |
-| **已經很好的產品** | 深入重複工作、相鄰狀態、資料比較和操作連續性，實作有價值的精進 |
+**[Margin 書店](https://susuky.github.io/productive-ui/studies/margin/)** 用原創書封、暖紙與蜜桃色、閱讀字體，完成發現書籍到待讀清單的體驗。**[Afterimage 電影節](https://susuky.github.io/productive-ui/studies/festival/)** 用原創海報與鮮明主視覺，搭配真正可儲存、能處理場次重疊的個人行程。**[Stillwork 工作區](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after&embed=1)** 讓訊息、寫作與資料各自擁有清楚的工作順序。
 
-你提出目標；構圖、字體、色彩、互動、實作和驗收由技能帶著 agent 完成。[三種可直接使用的指令](docs/guide.zh-TW.md#用一句話開始)。
+最新[展示產品修正](docs/reviews/v08/showcase/refinement-3/README.md) 讓手機更早看到書名與電影操作，篩選結果緊接控制列，並在 15 組前後比較中保留待讀清單與排片衝突／Undo 流程；替代構圖與先前版本都可檢視。
 
+## 從零做出產品，再自主改善
 
-## 從日常需求到可操作的成品
+**[打開 MEND 維修咖啡館排班工具 →](https://susuky.github.io/productive-ui/studies/repair-cafe/fourth/)**
 
-**[打開 Margin →](https://susuky.github.io/productive-ui/studies/margin/)** 原創插畫封面、編輯式構圖、個人待讀清單，以及完整的回訪閱讀流程。
+四個全新 context 的 builder 接收日常需求，每輪延續並保留已輸入的工作，自行選擇視覺方向與下一個改善。最新一輪只收到：
 
-案例從一份日常語言需求、六本虛構書籍與全新 agent 開始。本次 v0.7 精修把閱讀字體、主推薦、封面插畫與詳情狀態做成一致的設計；手機更早進入書架，待讀清單只顯示相關分類，Continue review 會回到上次比較的書。
+> Keep improving this app for the next repair café. I will mainly use my phone while helping at the event. Keep everything I have already entered, and make it feel exceptional.
 
-原始雙版本驗收通過 **17 項檢查**；新版另完成 **10 組流程、9 組實際畫面稽核**，包含搜尋、清單保存、前後書籍比較、焦點、移除與 Undo、重載、短手機操作、儲存失敗重試與直接開檔離線使用。[新版設計與證據](docs/studies/margin/v07/notes.md) · [初版與原始需求](docs/studies/margin/README.md)。
+| 生成版本 | 實際耗時 | 自行完成的改善 |
+|---|---:|---|
+| Initial | 657.446 秒 | 六場活動、四位志工、保存指派、排班衝突與匯出。 |
+| Evolved | 602.421 秒 | 找出所有已選志工的最近共同空檔，保留活動時長；修正衝突從 4 個控制操作減至 3 個。 |
+| Continued | 1,279.952 秒 | 直接在清單讀取交接備註，增加窄螢幕活動標題的可讀寬度。 |
+| Fourth | 1,528.688 秒 | 精簡日期入口、集中交接編輯、保留草稿；390 × 844 首場活動從 y282.09 提前至 y181.69。 |
 
-**[操作新版 release queue →](https://susuky.github.io/productive-ui/arena/candidates/queue-productive-ui-v07-1/)** 明亮的發佈清單搭配深墨色審閱區，通過 **11/11 項原始評測**與 **17 組開發驗證情境**。相同短手機從 v0.5 的 **5 筆提升為 6 筆**完整紀錄，標題維持 15 px；桌面保留完整八筆。[本輪紀錄](docs/arena/notes/queue-v07-development.md) · [原始評測結果](docs/arena/runs/queue-productive-ui-v07-1.json)。
+Evolved 消除 390 × 664 編輯器的 122 px 溢出。Continued 保留 68 個斷言與不同尺寸的密度取捨。Fourth 通過 21 組實際操作與 3 組檔案交付檢查，涵蓋真正的 CSV／HTML、儲存失敗重試、Undo／重載與短螢幕操作。每輪原始輸出、失敗探測、確切輸入與耗時全部保留。[前三輪實驗](docs/studies/repair-cafe/experiment.md) · [第四輪日常 brief](docs/studies/repair-cafe/iteration-4/TASK.md) · [設計決策與前後證據](docs/studies/repair-cafe/fourth/DECISIONS.md) · [最終 replay](docs/studies/repair-cafe/fourth/verification.json)。
 
-## 用實際安裝的 skill，從一句話重新驗證
+## 改善每天正在用的產品
 
-**[打開 Afterimage →](https://susuky.github.io/productive-ui/studies/festival/)** 全新 agent 只接到已安裝的 v0.7 skill 和日常語言需求：做一個單日設計影展網站，能瀏覽六場放映、安排個人行程並察覺時間衝突。
+**Training Atlas** 讓進行中的訓練與下一組先出現，用淺色訓練卡、安靜的健康數據和對齊時間的睡眠節奏建立層次。兩種手機尺寸的繼續訓練按鈕下緣從 y343.27 提前至 y301.67。Iteration 8 也修好按下記錄就立刻重整的完成狀態：同三種情境從 1/3 改善至 3/3，伺服器中的數值完整保留。[Atlas 各版本、前後量測與實際流程](docs/cases/products/atlas/v08/README.md)。
 
-視覺方向、虛構節目和原創海報由 agent 自行決定。成品包含電影詳情、行程保存、精確重疊時段、一鍵處理衝突、移除與 Undo，以及真實儲存失敗後的重試。桌面、手機與320 px流程先完成實作驗證，再交給獨立 reviewer。[完整需求、初版與介入紀錄](docs/studies/festival/experiment.md) · [獨立審查](docs/reviews/v07/festival-review.md)。
+**Kanso** 讓真實筆記成為清楚的入口，保存寫作、搜尋與返回情境。Iteration 8 增加約 279 px 桌面白板寬度、調整來源卡片字級層次，並修好原筆記開啟期間改變螢幕尺寸後的白板返回；同一日常 replay 從 24/35 改善至 35/35，既有卡片、游標與圖譜操作保留。[Kanso 各版本、前後畫面與實際流程](docs/cases/products/kanso/v08/README.md)。
 
-[![Afterimage：一句白話需求完成的影展網站](docs/studies/festival/evidence/final-1440.jpg)](https://susuky.github.io/productive-ui/studies/festival/)
+比較器保留早期版本與後續修正；每個獨立分數都對應評審實際看過的版本。[Training Atlas](https://susuky.github.io/productive-ui/cases/?case=atlas) · [Kanso](https://susuky.github.io/productive-ui/cases/?case=kanso) · [冷審與版本對照](docs/reviews/v08/README.md)。
 
-## 精進成熟的外部產品
+案例還包含 **Markword、Course Hub、System Design、DSA**：找文件並續寫、接續課程、操作圖解，以及連貫的閱讀與練習。[六個實際產品](https://susuky.github.io/productive-ui/cases/)。
 
-**[查看 Squoosh 精修 →](https://susuky.github.io/productive-ui/studies/squoosh/)** 在已經精修過的圖片工具上再往前一步。v0.7 把 Fit 做成44px 手機目標，提供即時回饋，縮小比較把手的視覺遮擋，並修正大照片在手機上被移到視窗外的座標問題。
+## 已經很好的工具，繼續變好
 
-320px 手機現在能看見完整照片。收合的設定不再佔用鍵盤焦點，展開與下載各有清楚入口。最終版本完成 **12 組產品／圖片／尺寸情境**及真實 MozJPEG、WebP 下載。[新版程式差異、配對畫面與重播](docs/studies/squoosh/v07/README.md) · [原始5→1操作實驗](docs/studies/squoosh/README.md)。
+**[Squoosh：按一次 Fit，畫面改變時繼續保持完整 →](https://susuky.github.io/productive-ui/studies/squoosh/)**
 
-## 六個實際產品，逐輪精修
+同一張照片先在桌面 Fit，再縮成 390 px 手機：舊版留下 816 px 寬、左緣 −213 px 的照片；新版保持 Fit 狀態，照片寬 **366 px、左緣 12 px、不用再按 Fit**。手動縮放仍保留使用者選擇，工具列維持 102 px。
 
-[![Training Atlas：選取日期後保留圖表標記，摘要與明細跟隨選取日](docs/cases/products/atlas/v07/after-desktop.png)](https://susuky.github.io/productive-ui/cases/?case=atlas&view=desktop&mode=compare)
+真實上游程式、兩張圖、三種尺寸與實際 MozJPEG／WebP 下載，共完成 **12 組應用程式／素材／viewport replay**。[修改檔、前後畫面、原始數據與重現指令](docs/studies/squoosh/v08/README.md)。
 
-從已經在使用的產品出發，保留有效的視覺風格，改善每天會做的任務。每輪都檢查實際畫面，再走過儲存、離開與返回的完整流程。
+後續[手機設定版面](docs/studies/squoosh/v08/iteration-2/README.md) 讓展開設定時仍可看見圖片：390 × 640 圖片區從 59.19 增至 200.56 px，320 px 從 0 增至 128 px。[可及性修正](docs/studies/squoosh/v08/iteration-2/accessibility-finish/README.md) 補齊控制名稱與實際呈現的對比。[Iteration 3](docs/studies/squoosh/v08/iteration-3/README.md) 命名主要上傳操作，手機範例入口從 y636.98 提前至 y424.78；鍵盤可打開原生檔案選擇器，quality 55 實際 JPEG 仍為 544,853 bytes、3872 × 2592。
 
-| 產品 | 任務 | 實際改善 |
-|---|---|---|
-| [Training Atlas](https://susuky.github.io/productive-ui/cases/?case=atlas) | 選一天，查看當日記錄 | 選定數值與曲線組成深藍儀表；手機曲線443→325px，明細連到正確夜間資料 |
-| [Kanso](https://susuky.github.io/productive-ui/cases/?case=kanso) | 手機編輯資料庫記錄 | 手機工作區起點152→116px，編輯、工具與返回位置保持連續 |
-| [Markword](https://susuky.github.io/productive-ui/cases/?case=markword) | 找到文件，繼續寫作 | 手機寫作起點108→56px，儲存、匯出與短螢幕文件庫都可直接使用 |
-| [Course Hub](https://susuky.github.io/productive-ui/cases/?case=coursehub) | 找教材，進入課程 | 完整續讀標題、實際保存位置，已讀教材直接接回上次頁面 |
-| [System Design](https://susuky.github.io/productive-ui/cases/?case=system-design) | 閱讀、操作圖解、接續學習 | 播放控制放在圖前，線性系統由左往右，作用中狀態更清楚 |
-| [DSA](https://susuky.github.io/productive-ui/cases/?case=dsa) | 閱讀、加書籤、接續進度 | 推理、練習、筆記與完整下一節標題形成連續閱讀流程 |
+## 為什麼把它設為預設
 
-**[直接切換前後畫面 →](https://susuky.github.io/productive-ui/cases/)** 可選產品、尺寸與 Before / Compare / After。每組採用相同內容與條件；報告附上版本、程式差異、實測記錄與迭代中抓到的問題。
+你交付一個產品目標，agent 自行組合需要的設計與工程知識。方向需要探索時，它比較真正不同的構圖；實作後，它沿著主要流程走進編輯、保存、返回與失敗狀態；下一次要求改善時，它自己找出值得做的下一步。
 
-[Codex Fleet 舊案例](docs/cases/codex-fleet.md) 保留原始量測，並記錄使用者對視覺完成度的否決。[評測標準](docs/evaluation-standard.md) 已加入明確的視覺驗收決定。
+採用價值在可操作的成果：有辨識度的畫面、減少你必須提供的設計決策、完整保存的工作，以及連貫的下一輪改善。[九個專案的比較](docs/adoption.md) · [設計評分標準](docs/design-quality-rubric.md) · [獨立審查](docs/reviews/v08/README.md)。
 
-## 為什麼設為預設 skill
+## 每次生成都留下來比較
 
-說出一個想完成的結果，讓 agent 選擇設計並完成真實流程。公開案例把第一眼視覺、儲存的工作、返回狀態與持續精修連起來。[九個替代方案的選用依據](docs/adoption.md) · [獨立版本審查](docs/reviews/v07/README.md) · [設計評分標準](docs/design-quality-rubric.md) · [安裝實測](docs/installation-check.json)。
+[Arena](https://susuky.github.io/productive-ui/arena/) 使用同一個八筆資料的 release queue，設置 **11 組：不裝 skill、Productive UI、九個指定對照專案**。每組三次註冊嘗試，結果為 **30 個可執行輸出、3 次 Stitch 依賴服務不可用**；原始 33 次嘗試全部保留。
 
-## 三組可操作的展示
+各組使用相同模型、工具、資料與 360 秒目標。360 秒是要求的目標，執行沒有強制在該秒數截止，每次實際耗時都有記錄。共用 queue-v1.4.5 evaluator 檢查 11 個使用者任務結果；Productive UI 三次原始輸出均為 **11/11**。[所有組別完整矩陣](docs/adoption.md#observed-original-batch) · [方法與修正紀錄](docs/arena/v08/protocol.md) · [上游版本](docs/arena/v08/upstreams.json)。
 
-[![前後比較：完整可見對話增加一倍](docs/assets/comparison.png)](https://susuky.github.io/productive-ui/)
+後續另行註冊三次視覺方向生成、一次 287.773 秒的任務辨識生成，以及在該產品上追加 **905.115975 秒的日常延續改善**；各自通過 11 個結果。延續版切到下一筆符合條件的 blocked release，從 **2 次操作減至 1 次**；手機 owner 欄位從 y365.84 提前至 y273.80，切換與重載後保留草稿。[各自輸入、耗時與前後結果](docs/arena/v08/feedback/queue-evolution/README.md)。
 
-每組採用相同的 1440 × 900 視窗、原創資料、功能、選取項目與初始捲動位置；新版同時提高閱讀字級：
+匿名視覺偏好保留原始結果：第一輪原始 Productive UI 排第五；第二輪視覺方向 repetition 2 排視覺第三、任務辨識第九；第三輪 repetition 3 兩項皆第二，另一個 task-facts 輸出兩項皆第十。三輪完整冷審對「只留這個 skill／日常 brief 達世界級／自主做出有價值的改善」均回答 **No／No／Yes**。第四輪已凍結的 12 個候選投票，把日常延續版排為任務辨識第一、視覺第四；視覺方向 repetition 3 兩項第二，Diagram Design 視覺第一。整體驗收判決仍在進行。[原始投票、確切評審版本與分數](docs/reviews/v08/README.md)。
 
-| 項目 | 改善前 | 改善後 |
+## 實際互動與測量
+
+同一個 1440 × 900 viewport、原始資料、功能、選取內容與捲動位置：
+
+| 工作 | 改前 | 改後 |
 |---|---:|---:|
-| [收件匣](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after&embed=1)完整可見對話 | 4 筆 | **8 筆** |
-| 收件匣工作區高度 | 616.61 px | **840 px（+36.2%）** |
-| [編輯器](https://susuky.github.io/productive-ui/demo/?scene=editor&mode=after&embed=1)正文高度 | 459.61 px | **622 px（+35.3%）** |
-| [分析圖表](https://susuky.github.io/productive-ui/demo/?scene=analytics&mode=after&embed=1)完整可見資料列 | 0 列 | **4 列** |
+| Inbox 完整對話列 | 4 | **8** |
+| Inbox 工作區高度 | 616.61 px | **840 px** |
+| Editor 文字區高度 | 459.61 px | **617.61 px** |
+| Analytics 完整每日資料列 | 0 | **4** |
 
-搜尋、回覆、封存、復原、編輯、Markdown 預覽、儲存、重載、切換期間與匯出 CSV 都能操作。新版訊息正文為 15 px、編輯器正文 17 px；分析資料在桌面與手機均維持 13 px。[完整量測與測試](docs/results.md)。
-
-[![三組可操作展示](docs/assets/demo.gif)](https://susuky.github.io/productive-ui/)
-
-## 一個流程，依問題載入設計知識
-
-核心先確認使用者、任務、完成後的資料、裝置與應保留的行為，再依日常操作、閱讀、創作、監控、探索或快速查看的情境選擇設計方式。
-
-| 設計問題 | 內附內容 |
-|---|---|
-| 視覺特色與層級 | 從內容選方向、構圖比較、字體試排、中文排版、間距 |
-| 一致性 | 語意配色、專案設計脈絡、token、狀態、元件、深色模式 |
-| 工程與精進 | 狀態歸屬、非同步操作、渲染成本、成熟產品改善 |
-| 操作 | 鍵盤、觸控、動態、選取、草稿、儲存、復原 |
-| 資訊 | 圖表、單位、缺失值、匯出範圍、流程與架構圖 |
-| 平台 | Web、桌面、iOS、Android、Wear OS |
-| 驗收 | 無障礙、渲染檢查、同條件量測、獨立 review |
-
-**觀察 → 決定 → 實作 → 重做任務 → 檢視 → 比較。**
-
-保留產品已經有效的慣例；局部問題做局部改善，新產品則建立一致的視覺方向。核心也明確要求保護現有工作與正在執行的服務。
-
-## 讓交付結果接受評測
-
-[Productive UI Arena](https://susuky.github.io/productive-ui/arena/) 公開任務、程式碼、模型標示、預算、逐項結果、失敗原因與同尺寸截圖。
-
-首輪由三個全新 agent 分別使用 **無 skill、Productive UI、Impeccable**，在相同任務與要求的時間預算下完成實作。評測後保留原始候選檔案；依首輪結果改善技能後的驗證另標為回饋迭代。全部嘗試都能在報告中檢查。
-
-[評測標準](docs/evaluation-standard.md) 定義功能門檻、證據、驗收程式的誤判處理，以及比較條件。通過任務檢查的可比較作品才能進入盲評，操作清楚度與視覺品質分開投票。[比較組設定](arena/competitors.json) 收錄九個參考專案及各自的使用條件。
-
-```bash
-node scripts/arena-evaluate.mjs \
-  --candidate PATH --id my-run --arm productive-ui \
-  --metadata run.json --publish --publish-source
-```
-
-## 量測自己的產品
-
-內附兩個可在既有瀏覽器測試中使用的函式：
-
-- [measureWorkspace](skills/productive-ui/scripts/measure-workspace.mjs)：裁切後的工作區幾何、抽樣可命中比例、完整資料列、字級與橫向溢出。
-- [auditInterface](skills/productive-ui/scripts/audit-interface.mjs)：文字對比、字級、控制名稱、點擊區與溢出；包含輸入值、選單值、placeholder 與 SVG 標籤，並列出需人工檢視的背景。
-
-指定真正的工作區，在相同條件下量測，再完成主要任務並確認儲存結果。[使用方式](skills/productive-ui/references/accessibility.md#browser-audit-recipe)
+可以搜尋、回覆、封存、Undo、寫作、預覽 Markdown、保存、重載、切換日期與匯出 CSV。每日數量使用零基準長條；缺值和零保持不同。[操作檢查與數據](docs/results.md)。
 
 ## 重現與貢獻
 
-```bash
+~~~bash
 npm install --ignore-scripts --package-lock=false
 npx playwright install chromium
 BROWSER_CHANNEL=chromium npm test
 python3 scripts/check.py
-```
+~~~
 
-[![瀏覽器測試](https://github.com/susuky/productive-ui/actions/workflows/check.yml/badge.svg)](https://github.com/susuky/productive-ui/actions/workflows/check.yml)
+[核心 Skill](skills/productive-ui/SKILL.md) · [使用教學](docs/guide.zh-TW.md) · [參考來源](docs/sources.md) · [貢獻指南](CONTRIBUTING.md) · [版本紀錄](CHANGELOG.md) · [MIT](LICENSE)
 
-[投稿案例](https://github.com/susuky/productive-ui/issues/new?template=showcase.yml) · [回報問題](https://github.com/susuky/productive-ui/issues/new?template=bug.yml) · [貢獻指南](CONTRIBUTING.md) · [版本紀錄](CHANGELOG.md)
+## 最新驗證與搜尋入口
 
-[核心 skill](skills/productive-ui/SKILL.md) · [來源與設計取捨](docs/sources.md) · [MIT](LICENSE)
+第五輪全新 context 評審正在操作 13 個匿名候選與最新日常產品。第四輪已保存的投票和操作觀察完整保留；其流程在 Kanso 與總評前中止。新增的 [視覺與任務延續](docs/arena/v08/feedback/visual-task-convergence/README.md) 保留 11/11 任務結果；1,246.024 秒包含連線等待時間。[Afterimage 最新修正](docs/reviews/v08/showcase/refinement-4/README.md) 在三種尺寸保留場地篩選、重整與返回情境。

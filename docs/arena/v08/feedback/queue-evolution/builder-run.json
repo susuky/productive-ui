@@ -1,0 +1,142 @@
+{
+  "task": "Keep improving this release queue for everyday use.",
+  "workdir": "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-evolved-1",
+  "entry_point": "index.html",
+  "start_time": "2026-12-04T16:10:21.631860+00:00",
+  "end_time": "2026-12-04T16:25:26.747835+00:00",
+  "elapsed_seconds": 905.115975,
+  "timing_basis": "UTC wall clock from first workdir inspection command to final generation record",
+  "files_read": [
+    "TASK.md",
+    "ORIGINAL-TASK.md",
+    "index.html",
+    "verify.mjs",
+    ".agents/skills/productive-ui/SKILL.md",
+    ".agents/skills/productive-ui/references/art-direction.md",
+    ".agents/skills/productive-ui/references/typography.md",
+    ".agents/skills/productive-ui/references/quality-frontier.md",
+    ".agents/skills/productive-ui/references/refinement.md",
+    ".agents/skills/productive-ui/references/frontend-engineering.md",
+    ".agents/skills/productive-ui/references/interaction.md",
+    ".agents/skills/productive-ui/references/design-systems.md",
+    ".agents/skills/productive-ui/references/measure.md",
+    ".agents/skills/productive-ui/scripts/measure-workspace.mjs",
+    ".agents/skills/productive-ui/scripts/audit-interface.mjs"
+  ],
+  "tool_instruction_read": "c4/webcodex-tasks",
+  "references": [
+    {
+      "url": "https://linear.app/docs/inbox",
+      "inspected": "Official Inbox screenshot; counted priority scopes and content-led rows."
+    },
+    {
+      "url": "https://linear.app/docs/assigning-issues",
+      "inspected": "Official assignment screenshot; properties remain adjacent to the active issue."
+    }
+  ],
+  "chosen_direction": "Preserve the precise light queue and contextual detail pane. Expose counted desktop status scopes, compact mobile record metadata, and scope-aware previous/next detail navigation. Keep draft assignments and queue context in session storage.",
+  "decisions": [
+    "Original eight records, order, status meanings, explicit owner save, archive/restore/Undo and all-record CSV retained.",
+    "Previous/next traverse the current filtered search results; keyboard focus moves to the new heading at endpoints.",
+    "Session drafts survive navigation and reload; saved records change only after localStorage confirms the write.",
+    "Mobile detail uses its own navigation as the header, and archive shares the record metadata row.",
+    "Archive/Undo feedback lives in the queue layout; save errors stay next to the input and Save.",
+    "Phone owner values use a fixed shared column across different status badge widths."
+  ],
+  "baseline_observations": [
+    "Desktop: blocked filter → Billing → owner Mina → Save → reload; saved owner and blocked filter retained.",
+    "Phone: blocked → Billing → Mina → Save → Back → Image cache eviction. Moving to next blocked release required two navigation actions.",
+    "Phone: draft owner survived Back/reopen but was lost after reload."
+  ],
+  "observed_gains": {
+    "next_release_navigation_actions": {
+      "before": 2,
+      "after": 1,
+      "beforeSequence": [
+        "Back to queue",
+        "Open Image cache eviction"
+      ],
+      "afterSequence": [
+        "Next release"
+      ]
+    },
+    "phone_owner_input_top_px": {
+      "before": 365.84375,
+      "after": 273.796875
+    },
+    "phone_fully_visible_records": {
+      "before": 4,
+      "after": 5
+    },
+    "measurement_method": "measureWorkspace clipped geometry and 5×5 sampled pointer reachability, plus actual screenshots; no pixel-area or task-time inference"
+  },
+  "actual_checks": [
+    "Desktop: blocked filter → inspect Billing → assign Mina → Save → Next → Previous → search → reload; saved owner and scope retained.",
+    "Archive, failed Undo with visible retry, successful Undo, Archived filter, and Restore preserved the exact prior blocked status and owner.",
+    "Failed owner save retained the entered value, retry succeeded, and CSV contained all eight records with the saved owner.",
+    "Phone: keyboard owner selection and Save; one-action next release; scoped previous/next endpoints; draft survived navigation and reload without changing saved owner; Discard restored the saved owner.",
+    "Phone Back/Escape and reload preserved queue focus, filters and scroll. Active header retained search. Failed save kept draft, and Save/Back remained visible and pointer-reachable; retry persisted on reload.",
+    "Phone archive/Undo kept feedback inside the queue; no-match recovery and Ready status returned the correct records.",
+    "Composition Enter event was prevented from submitting; at 390×420 the Save button stayed pointer-reachable; resizing retained selection and owner.",
+    "Long mixed-script title and description wrapped without page overflow; owner/save remained reachable with 200% text enlargement.",
+    "Direct file:// delivery: open, assign, save and reload worked without external requests.",
+    "Phone owner column aligns across all states, 320 px queue has no overflow, and saving an owner-search match out of scope offers the next matching release.",
+    "Archive notification and exact Undo survive reload in the current session."
+  ],
+  "verification": {
+    "main_suite_status": "passed",
+    "main_suite_started_at": "2026-12-04T16:20:59.011Z",
+    "main_suite_finished_at": "2026-12-04T16:21:01.419Z",
+    "focused_suite_status": "passed",
+    "browser_errors": [],
+    "audit_findings": {
+      "desktopDefault": [],
+      "desktopActive": [],
+      "phoneDefault": [],
+      "phoneActive": [],
+      "phoneFailure": [],
+      "phoneEmpty": [],
+      "longContent": []
+    },
+    "phone_320_audit_findings": [],
+    "ime_check": "Synthetic isComposing Enter guard; no physical IME candidate session was run."
+  },
+  "visual_inspection": {
+    "images_inspected": [
+      "before-desktop.png",
+      "before-phone.png",
+      "before-phone-active.png",
+      "composition-a.png",
+      "composition-b.png",
+      "composition-thumbnails.jpg",
+      "reference-inbox.jpg",
+      "reference-assignment.jpg",
+      "after-desktop.png",
+      "after-desktop-active.png",
+      "after-phone.png",
+      "after-phone-active.png",
+      "after-phone-failed-write.png",
+      "after-phone-short.png",
+      "after-phone-archive.png",
+      "after-phone-320.png"
+    ],
+    "verdict": "Accepted: precise rows retain the original identity, counted scopes clarify the first action, phone metadata aligns, selected work leads the active phone frame, and save/recovery controls stay composed and reachable.",
+    "review_type": "Self review of actual rendered views and task replay; no independent reviewer was used."
+  },
+  "commands_executed": [
+    "node .private/baseline-use.mjs",
+    "node verify.mjs",
+    "node .private/final-check.mjs"
+  ],
+  "runtime": "Single self-contained index.html; system fonts and inline SVG; no external services or dependencies at runtime.",
+  "process_cleanup": "Each owned Playwright browser and HTTP server closed in finally; all three node executions completed with exit code 0.",
+  "delivery_files": [
+    "index.html",
+    "DECISIONS.md",
+    "run.json",
+    "verify.mjs",
+    "verification.json",
+    "screenshots/"
+  ],
+  "private_materials": ".private/ contains the preserved source, alternative compositions, detailed working notes, and baseline/focused check scripts."
+}

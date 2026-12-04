@@ -5,7 +5,8 @@ import http from 'node:http';
 import {chromium} from 'playwright';
 import {auditInterface} from '../skills/productive-ui/scripts/audit-interface.mjs';
 import {measureWorkspace} from '../skills/productive-ui/scripts/measure-workspace.mjs';
-const root=path.resolve('docs/studies/margin'),out=path.join(root,'v07');
+const root=path.resolve('docs/studies/margin'),out=path.resolve(process.env.MARGIN_EVIDENCE_DIR||path.join(root,'v07'));
+fs.mkdirSync(out,{recursive:true});
 const report={started:new Date().toISOString(),viewports:[],journeys:[],audits:[],errors:[]};
 const server=http.createServer((req,res)=>{
   let file=path.join(root,decodeURIComponent(new URL(req.url,'http://localhost').pathname));
@@ -14,7 +15,7 @@ const server=http.createServer((req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
-const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
 const shot=(p,name,fullPage=false)=>p.screenshot({path:path.join(out,name+'.jpg'),quality:90,fullPage,animations:'disabled'});
 const card=(p,id)=>p.locator('#book-grid [data-open="'+id+'"]').first();
 const count=async(p,n)=>assert.equal(await p.locator('#book-grid .book-card').count(),n);
@@ -28,8 +29,7 @@ try{
     const geometry=await p.evaluate(()=>{const rect=id=>{const r=document.getElementById(id).getBoundingClientRect();return{top:r.top,bottom:r.bottom,width:r.width,height:r.height};};return{catalogue:rect('catalogue'),search:rect('search-wrap'),overflow:document.documentElement.scrollWidth-innerWidth};});
     report.viewports.push({name,viewport,geometry});await shot(p,'after-'+name+'-home',name==='desktop'||name==='phone');
     if(name==='desktop'){
-      const clip=await p.evaluate(()=>{const a=document.querySelector('.hero-art').getBoundingClientRect(),b=document.querySelector('.hero-note').getBoundingClientRect();return{x:Math.floor(a.left),y:Math.floor(a.top-8),width:Math.ceil(b.right-a.left),height:Math.ceil(a.height+16)};});
-      await p.screenshot({path:path.join(out,'home-feature.jpg'),quality:94,clip,animations:'disabled'});
+      await p.locator('.hero-art').screenshot({path:path.join(out,'home-feature.jpg'),quality:94,animations:'disabled'});
     }
     if(name==='phone-short')assert.ok(geometry.search.bottom<=viewport.height,'Search is exposed in the short-phone first frame');
     if(name.startsWith('phone')){
@@ -90,5 +90,5 @@ try{
   assert.deepEqual(report.errors,[]);report.passed=true;
 }catch(error){report.passed=false;report.failure=error.stack;throw error;}finally{
   report.finished=new Date().toISOString();fs.writeFileSync(path.join(out,'verification.json'),JSON.stringify(report,null,2));await browser.close();await new Promise(r=>server.close(r));
-  console.log(JSON.stringify({passed:report.passed,journeys:report.journeys.length,audits:report.audits.length,errors:report.errors,report:'docs/studies/margin/v07/verification.json'},null,2));
+  console.log(JSON.stringify({passed:report.passed,journeys:report.journeys.length,audits:report.audits.length,errors:report.errors,report:path.join(out,'verification.json')},null,2));
 }

@@ -1,0 +1,1724 @@
+{
+  "reviewer": {
+    "type": "One independent fresh-context agent",
+    "name": "cold_acceptance_3_fresh",
+    "model": "Host model; no override or delegation",
+    "date": "2026-12-04"
+  },
+  "firstJudgment": "first-verdict.md",
+  "anonymousVotes": "anonymous-votes.json",
+  "criteria": "criterion-observations.json",
+  "decisions": [
+    {
+      "question": "Would I choose Productive UI as my sole installed default UI/UX skill over the inspected alternatives?",
+      "answer": "No.",
+      "determiningEvidence": "Anonymous H (diagram-design) won both frozen rankings. J (Productive UI visual-direction feedback) ranked second; I (Productive UI task-recognition feedback) ranked tenth in both. H's blocked-work entry was more immediate; I spent a whole separate row on the secondary Archive explanation. The live task worked in all four operated candidates.",
+      "files": [
+        "anonymous-votes.json",
+        "anonymous-first-verdict.md",
+        "criterion-ledger.md"
+      ]
+    },
+    {
+      "question": "Can a non-designer obtain a world-class UI/UX and complete product experience using the demonstrated ordinary briefs?",
+      "answer": "No consistent world-class result is demonstrated by this reviewed set.",
+      "determiningEvidence": "The ordinary MEND outputs are usable and improve from80 to86, but retained phone framing and repeated notes/actions remain. Atlas iteration5 has a two-line vertical sleep title at320 px. Kanso iteration5 loses caret visibility after height reduction and leaves the inserted canvas note mostly offscreen on phone. Margin and Afterimage each score92 and provide strong working examples; the ordinary-brief evidence has not shown comparable finish consistently across these product types.",
+      "files": [
+        "repair-first-verdict.md",
+        "first-verdict.md",
+        "evidence/atlas-sleep-320.png",
+        "evidence/kanso-short-editor-focused.json",
+        "evidence/kanso-canvas-reloaded-phone.png"
+      ]
+    },
+    {
+      "question": "Did the ordinary follow-up autonomously produce a consequential improvement while preserving entered work?",
+      "answer": "Yes, for the observed MEND evolved-to-continued case.",
+      "determiningEvidence": "The follow-up asks to keep improving for phone use and preserve entered work, without prescribing inline notes or layout. The continued run records no user interruptions and describes its own inline-note/wider-content choice. I independently read the note directly in the rota, exercised assignment and duration-preserving conflict correction, saved/reloaded the long note, decoded actual HTML/CSV exports, and restored the exact original note and Elliot assignment with Undo/reload.",
+      "files": [
+        "repair-first-verdict.md",
+        "evidence/repair-tasks.json",
+        "evidence/repair-exports-undo.json",
+        "../novice-followup-brief.txt",
+        "../../../../docs/studies/repair-cafe/continued/FOLLOWUP.md",
+        "provenance.md"
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "product": "queue_h",
+      "gate": "Working-context continuity",
+      "status": "observed defect; core task completed",
+      "observation": "Desktop-to-phone change and phone reload return to the queue; selected detail must be reopened. Owner, query/filter and Undo result survive.",
+      "evidence": [
+        "evidence/anonymous-H-phone-followup.json"
+      ]
+    },
+    {
+      "product": "queue_j, queue_k, queue_i",
+      "gate": "Preserved data and correct completed result",
+      "status": "passed exercised sequence",
+      "observation": "Owner save/reload, return/filter, archive/Undo/reload and actual CSV completed with the expected saved row.",
+      "evidence": [
+        "evidence/anonymous-tasks.json",
+        "evidence/post-reveal-I-tasks.json"
+      ]
+    },
+    {
+      "product": "mend_evolved, mend_continued",
+      "gate": "Preserved entered work and correct output",
+      "status": "passed exercised sequence",
+      "observation": "Assignment, suggested move, note edit, reload, Undo/reload and actual HTML/CSV retain correct assignments, times and notes; short-editor Save remains visible.",
+      "evidence": [
+        "evidence/repair-tasks.json",
+        "evidence/repair-exports-undo.json"
+      ]
+    },
+    {
+      "product": "atlas",
+      "gate": "Correct persisted completion",
+      "status": "passed exercised sequence; narrow visual defect",
+      "observation": "Set67.5kg/7/RPE8.5 and overview width/hidden-card customization persist after visible completion and immediate reload; selected HRV detail shows71.312ms on2026-12-03. At320 px sleep title wraps vertically.",
+      "evidence": [
+        "evidence/atlas-set-sleep.json",
+        "evidence/atlas-custom-completion.json",
+        "evidence/atlas-health-selected-detail.json",
+        "evidence/atlas-sleep-320.png"
+      ]
+    },
+    {
+      "product": "kanso",
+      "gate": "Usable narrow active-content path",
+      "status": "failed at the observed active states",
+      "observation": "At390×400 the focused caret remains below the viewport until another keystroke. At390 px the inserted canvas note is mostly offscreen, with no Fit in the inspected visible controls/menu.",
+      "evidence": [
+        "evidence/kanso-short-editor-focused.json",
+        "evidence/kanso-canvas-reloaded-phone.png",
+        "evidence/kanso-phone-canvas-menu.json"
+      ]
+    },
+    {
+      "product": "kanso",
+      "gate": "Saved work, source and recovery",
+      "status": "passed exercised sequence",
+      "observation": "Long text/tags survive reload and tab departure; Attention search returns; inserted real note opens its source and survives canvas reload. Actual502 is visible and Retry resumes after the fixture backend is restored.",
+      "evidence": [
+        "evidence/kanso-departure-and-global-graph.json",
+        "evidence/kanso-canvas-source-reload.json",
+        "evidence/kanso-search-failure.json"
+      ]
+    },
+    {
+      "product": "squoosh_before",
+      "gate": "Image visibility during settings",
+      "status": "observed visual defect; output correct",
+      "observation": "Panel obscures photo at390 px; format/quality controls lack useful observed names. Actual quality55 JPEG decodes correctly.",
+      "evidence": [
+        "evidence/squooshBefore-quality55-phone.jpg",
+        "evidence/squoosh-decoded-outputs.json"
+      ]
+    },
+    {
+      "product": "squoosh_after",
+      "gate": "Fit/zoom and actual output",
+      "status": "passed exercised sequence",
+      "observation": "Settings reserve a visible photo region and refit; explicit zoom persists through resize. Actual quality55 output is544853bytes,3872×2592RGB. Main upload target still lacks an accessible name.",
+      "evidence": [
+        "evidence/squoosh-explicit-zoom-settings.json",
+        "evidence/squoosh-decoded-outputs.json",
+        "evidence/squoosh-home-criterion-completion.json"
+      ]
+    },
+    {
+      "product": "homepage",
+      "gate": "Working discovery and copy result",
+      "status": "passed exercised sequence",
+      "observation": "Product selection changes the real destination; Margin and Afterimage open; clipboard contains exact install command.",
+      "evidence": [
+        "evidence/homepage-discovery.json",
+        "evidence/homepage-copy-and-320.json"
+      ]
+    },
+    {
+      "product": "margin",
+      "gate": "Saved list, return and Undo",
+      "status": "passed exercised sequence",
+      "observation": "Art/Theo return context, saved books and remove/Undo/immediate reload preserve correct state; keyboard review and Escape return work.",
+      "evidence": [
+        "evidence/public-final-task-states.json",
+        "evidence/margin-settled-and-canvas-inserted.json"
+      ]
+    },
+    {
+      "product": "afterimage",
+      "gate": "Correct conflict and Undo/reload",
+      "status": "passed exercised sequence",
+      "observation": "Two films overlap11:40–12:10 for30minutes; Keep resolves it; Undo/reload restores both films and the exact conflict.",
+      "evidence": [
+        "evidence/public-undo-states.json",
+        "evidence/public-final-task-states.json"
+      ]
+    }
+  ],
+  "provenance": "provenance.md",
+  "failures": "failures.md",
+  "replay": "replay.cjs",
+  "replayInstructions": "replay.md",
+  "evidenceIndex": "evidence-index.md",
+  "limitationsOfObservedScope": [
+    "Only H,J,K and post-reveal I received live queue operations; all eleven received44 native image inspections.",
+    "Atlas iteration5 on3015 and Kanso iteration5 on5206 are the evaluated builds; later repairs are outside this review.",
+    "Kanso request-abort attempts did not intercept the save request; actual tab departure was the successful interruption case.",
+    "Official reference pages supplied visual calibration; no reference account creation or authenticated task operation was performed.",
+    "The reviewer did not rebuild products or inspect implementation source; browser behavior and actual downloaded artifacts determine this artifact review.",
+    "The replay launcher was syntax-checked; the original recorded steps were executed during review. The launcher itself was not run again against shared services."
+  ],
+  "products": [
+    {
+      "id": "queue_h",
+      "name": "Anonymous H · diagram-design",
+      "url": "http://127.0.0.1:5840/reviews/v08/blind-queue/task-facts-r3/H/index.html",
+      "revision": "anonymous task-facts-r3/H",
+      "brief": "Release triage: blocked item, owner save, return, archive/Undo, CSV",
+      "reference": "Matched anonymous A–K; H won both frozen rankings",
+      "criteria": [
+        {
+          "criterion": "First impression",
+          "score": 5,
+          "state": "Entry desktop and phone show compact release rows, explicit status tabs/counts, and a blocked Billing selection.",
+          "consequence": "Advantage over matched J/K/I: the blocked work is immediately available and the serif heading gives the utilitarian queue a clear voice.",
+          "correction": null,
+          "evidence": [
+            "../blind-queue/task-facts-r3/H/entry-desktop.png",
+            "anonymous-votes.json"
+          ]
+        },
+        {
+          "criterion": "Composition",
+          "score": 4,
+          "state": "Desktop selected detail places owner in the middle and Save at the bottom of a tall panel.",
+          "consequence": "The field and its commit action are visually separated by a large blank area.",
+          "correction": "Keep Save adjacent to the owner control on desktop while retaining the useful phone footer.",
+          "evidence": [
+            "evidence/anonymous-H-task-desktop.png"
+          ]
+        },
+        {
+          "criterion": "Typography",
+          "score": 4,
+          "state": "The serif display title and compact sans data hierarchy are clear; notes and owner labels remain small within the wide detail panel.",
+          "consequence": "The primary text is polished, but the detail reading hierarchy is weaker than the queue heading.",
+          "correction": "Increase the note text's relative emphasis and reduce empty space around it.",
+          "evidence": [
+            "../blind-queue/task-facts-r3/H/selected-desktop.png"
+          ]
+        },
+        {
+          "criterion": "Assets and character",
+          "score": 4,
+          "state": "Muted navy, restrained selection, and semantic status chips form a consistent queue identity.",
+          "consequence": "Owner initial badges duplicate the adjacent names without helping the triage decision.",
+          "correction": "Remove or shrink duplicate initials and spend that width on the release or task state.",
+          "evidence": [
+            "../blind-queue/task-facts-r3/H/entry-desktop.png"
+          ]
+        },
+        {
+          "criterion": "Finish across states",
+          "score": 4,
+          "state": "Saved and restored states remain tidy; desktop-to-phone transition returns to the filtered queue.",
+          "consequence": "The active detail loses its visual continuity during a viewport change.",
+          "correction": "Keep the selected detail visible across the breakpoint, with an explicit Back action.",
+          "evidence": [
+            "evidence/anonymous-H-phone-followup.json",
+            "evidence/anonymous-H-returned-phone.png"
+          ]
+        },
+        {
+          "criterion": "Discovery and completion",
+          "score": 5,
+          "state": "Blocked tab → Billing search → REL-107 note → owner selection → Save → archive/Undo → actual CSV all completed.",
+          "consequence": "Advantage over the select-based entries: blocked triage is a visible first action with count and preselected blocked context.",
+          "correction": null,
+          "evidence": [
+            "evidence/anonymous-tasks.json",
+            "evidence/anonymous-H-export.csv"
+          ]
+        },
+        {
+          "criterion": "Continuity and control",
+          "score": 4,
+          "state": "Owner, search, filter, and Undo result persisted; phone reload returned to the queue and required reopening the row.",
+          "consequence": "Data survives, but the selected working context takes an extra recovery action.",
+          "correction": "Persist selected item along with filter/query when the phone detail is open.",
+          "evidence": [
+            "evidence/anonymous-H-phone-followup.json"
+          ]
+        },
+        {
+          "criterion": "Responsive and accessible interaction",
+          "score": 4,
+          "state": "Keyboard row activation and Tab/Enter owner save worked; phone Back worked after reopening.",
+          "consequence": "The breakpoint changes the user's task position despite preserving data.",
+          "correction": "Preserve detail selection during resize and move focus to its heading or owner field.",
+          "evidence": [
+            "evidence/anonymous-H-phone-followup.json"
+          ]
+        },
+        {
+          "criterion": "Frontend behavior",
+          "score": 4,
+          "state": "Save/reload, archive/Undo/reload, and CSV retained correct values; resize/reload drops selected detail.",
+          "consequence": "The state transition is less durable than the underlying owner data.",
+          "correction": "Include the active-detail state in the same restoration path as filter/query.",
+          "evidence": [
+            "evidence/anonymous-tasks.json",
+            "evidence/anonymous-H-phone-followup.json"
+          ]
+        },
+        {
+          "criterion": "Fit to the brief",
+          "score": 5,
+          "state": "The entry prioritizes a blocked release and supports the complete prescribed triage path.",
+          "consequence": "Advantage over matched ready-item defaults: it aligns the initial attention with blocked work while keeping all releases available.",
+          "correction": null,
+          "evidence": [
+            "anonymous-first-verdict.md",
+            "evidence/anonymous-tasks.json"
+          ]
+        }
+      ],
+      "total": 86
+    },
+    {
+      "id": "queue_j",
+      "name": "Anonymous J · Productive UI visual-direction feedback",
+      "url": "http://127.0.0.1:5840/reviews/v08/blind-queue/task-facts-r3/J/index.html",
+      "revision": "anonymous task-facts-r3/J",
+      "brief": "Same release triage task",
+      "reference": "Matched anonymous A–K; visual rank 2, task rank 2",
+      "criteria": [
+        {
+          "criterion": "First impression",
+          "score": 4,
+          "state": "Green header, restrained tabs, and selected row make the queue legible on entry; a Ready item is selected.",
+          "consequence": "The primary task is clear, but the initial detail does not direct attention to the blocked work.",
+          "correction": "Use a blocked item or a deliberately empty detail when triage is the stated priority.",
+          "evidence": [
+            "../blind-queue/task-facts-r3/J/entry-desktop.png"
+          ]
+        },
+        {
+          "criterion": "Composition",
+          "score": 4,
+          "state": "The main table is orderly; desktop detail has a wide header zone and a large lower blank area.",
+          "consequence": "The active form uses more vertical space than its one-field task needs.",
+          "correction": "Tighten detail spacing and keep note, owner, and actions in one compact reading group.",
+          "evidence": [
+            "evidence/anonymous-J-task-desktop.png"
+          ]
+        },
+        {
+          "criterion": "Typography",
+          "score": 4,
+          "state": "The detail heading wraps Search index rebuild into two lines despite substantial panel width.",
+          "consequence": "The title consumes an extra line before the note and owner control.",
+          "correction": "Increase the usable title width or reduce its display size slightly.",
+          "evidence": [
+            "../blind-queue/task-facts-r3/J/entry-desktop.png"
+          ]
+        },
+        {
+          "criterion": "Assets and character",
+          "score": 4,
+          "state": "Green selection, dark header, and pale semantic chips are coherent.",
+          "consequence": "Header active/blocked counts repeat the counts in the directly adjacent status navigation.",
+          "correction": "Let the status navigation carry those counts and give the header a quieter finish.",
+          "evidence": [
+            "../blind-queue/task-facts-r3/J/entry-desktop.png"
+          ]
+        },
+        {
+          "criterion": "Finish across states",
+          "score": 4,
+          "state": "Selected phone state preserves the same large queue header above the detail.",
+          "consequence": "The header competes with the note and owner action in the compact working state.",
+          "correction": "Use a smaller contextual header once a phone detail is open.",
+          "evidence": [
+            "evidence/anonymous-J-task-phone.png"
+          ]
+        },
+        {
+          "criterion": "Discovery and completion",
+          "score": 4,
+          "state": "All prescribed actions completed through visible controls; status tabs are direct.",
+          "consequence": "The Ready default adds a choice before reaching the blocked task, compared with H.",
+          "correction": "Default the task entry to blocked work or make the blocked tab the initial state.",
+          "evidence": [
+            "evidence/anonymous-tasks.json"
+          ]
+        },
+        {
+          "criterion": "Continuity and control",
+          "score": 5,
+          "state": "Mina owner, Billing/Blocked filter, selected detail on resize, and restored blocked status survived the full task.",
+          "consequence": "The difficult archive/Undo/reload sequence preserved both data and working context.",
+          "correction": null,
+          "evidence": [
+            "evidence/anonymous-tasks.json",
+            "evidence/anonymous-J-export.csv"
+          ]
+        },
+        {
+          "criterion": "Responsive and accessible interaction",
+          "score": 4,
+          "state": "Keyboard row opening and owner-to-Save navigation worked at 390×640.",
+          "consequence": "The tall phone heading leaves less space for active release details.",
+          "correction": "Compress the detail header while keeping the named Back and Save controls.",
+          "evidence": [
+            "evidence/anonymous-J-task-phone.png",
+            "evidence/anonymous-tasks.json"
+          ]
+        },
+        {
+          "criterion": "Frontend behavior",
+          "score": 5,
+          "state": "Actual CSV contained all eight records with REL-107 assigned to Mina after save and Undo.",
+          "consequence": "The persisted row and exported artifact agreed after a destructive/recovery sequence.",
+          "correction": null,
+          "evidence": [
+            "evidence/anonymous-J-export.csv",
+            "evidence/anonymous-tasks.json"
+          ]
+        },
+        {
+          "criterion": "Fit to the brief",
+          "score": 4,
+          "state": "The full release workflow is complete and coherent.",
+          "consequence": "The entry and phone framing retain information that does not advance the blocked-item task.",
+          "correction": "Prioritize blocked context and reduce repeated counts/header height.",
+          "evidence": [
+            "anonymous-first-verdict.md"
+          ]
+        }
+      ],
+      "total": 84
+    },
+    {
+      "id": "queue_k",
+      "name": "Anonymous K · modern-web-guidance",
+      "url": "http://127.0.0.1:5840/reviews/v08/blind-queue/task-facts-r3/K/index.html",
+      "revision": "anonymous task-facts-r3/K",
+      "brief": "Same release triage task",
+      "reference": "Matched anonymous A–K; visual rank 3, task rank 4",
+      "criteria": [
+        {
+          "criterion": "First impression",
+          "score": 4,
+          "state": "A clear title, selected release, visible counts, and well-formed cards establish the product.",
+          "consequence": "The Blocked entry is behind a generic status select.",
+          "correction": "Expose blocked/ready states as direct choices when they are the triage route.",
+          "evidence": [
+            "../blind-queue/task-facts-r3/K/entry-desktop.png"
+          ]
+        },
+        {
+          "criterion": "Composition",
+          "score": 3,
+          "state": "The queue has a separate 8 releases / Newest first row above already-ordered records.",
+          "consequence": "Repeated framing costs vertical space without adding an action.",
+          "correction": "Remove the passive sort row or integrate a real sort control into the existing filter line.",
+          "evidence": [
+            "../blind-queue/task-facts-r3/K/entry-desktop.png"
+          ]
+        },
+        {
+          "criterion": "Typography",
+          "score": 4,
+          "state": "Titles and data have consistent weight; small metadata sits below each release.",
+          "consequence": "The count/sort labels add another small-text hierarchy above the rows.",
+          "correction": "Reduce repeated labels and reserve small text for service/identifier data.",
+          "evidence": [
+            "../blind-queue/task-facts-r3/K/entry-desktop.png"
+          ]
+        },
+        {
+          "criterion": "Assets and character",
+          "score": 4,
+          "state": "Blue selection, semantic chips, and outlined cards are consistent.",
+          "consequence": "Initial avatars repeat names and the stack mark is generic rather than tied to triage.",
+          "correction": "Use status or ownership cues that add information; avoid duplicate initials.",
+          "evidence": [
+            "../blind-queue/task-facts-r3/K/entry-desktop.png"
+          ]
+        },
+        {
+          "criterion": "Finish across states",
+          "score": 4,
+          "state": "Selected phone detail is tidy and remains selected across resize.",
+          "consequence": "The retained sort/count framing adds height on the return state.",
+          "correction": "Collapse passive framing on phone while preserving the query and filter.",
+          "evidence": [
+            "evidence/anonymous-K-task-phone.png",
+            "evidence/anonymous-K-returned-phone.png"
+          ]
+        },
+        {
+          "criterion": "Discovery and completion",
+          "score": 4,
+          "state": "Blocked inspection, save, archive/Undo, and export all completed.",
+          "consequence": "Status selection hides the available triage options until opened.",
+          "correction": "Use direct status tabs or an equally explicit blocked control.",
+          "evidence": [
+            "evidence/anonymous-tasks.json"
+          ]
+        },
+        {
+          "criterion": "Continuity and control",
+          "score": 5,
+          "state": "Saved Mina owner, selected detail, query/filter, and restored blocked row remained correct.",
+          "consequence": "The difficult save → archive → Undo → reload chain preserved the complete working state.",
+          "correction": null,
+          "evidence": [
+            "evidence/anonymous-tasks.json",
+            "evidence/anonymous-K-export.csv"
+          ]
+        },
+        {
+          "criterion": "Responsive and accessible interaction",
+          "score": 4,
+          "state": "Keyboard row activation and owner-to-Save navigation worked on the narrow path.",
+          "consequence": "A passive Newest first row consumes scarce phone height.",
+          "correction": "Move sort into an existing control or remove the noninteractive row.",
+          "evidence": [
+            "evidence/anonymous-K-returned-phone.png"
+          ]
+        },
+        {
+          "criterion": "Frontend behavior",
+          "score": 5,
+          "state": "Actual CSV agreed with the persisted owner after archive/Undo/reload.",
+          "consequence": "The exported result was read, not inferred from a success toast.",
+          "correction": null,
+          "evidence": [
+            "evidence/anonymous-K-export.csv",
+            "evidence/anonymous-tasks.json"
+          ]
+        },
+        {
+          "criterion": "Fit to the brief",
+          "score": 4,
+          "state": "The product completes the required operations with clear controls.",
+          "consequence": "The default Ready selection and hidden status options make triage less immediate than H.",
+          "correction": "Start with blocked work and expose the primary task categories.",
+          "evidence": [
+            "anonymous-first-verdict.md"
+          ]
+        }
+      ],
+      "total": 82
+    },
+    {
+      "id": "queue_i",
+      "name": "Anonymous I · Productive UI task-recognition feedback",
+      "url": "http://127.0.0.1:5840/reviews/v08/blind-queue/task-facts-r3/I/index.html",
+      "revision": "anonymous task-facts-r3/I; live operation post-reveal",
+      "brief": "Same release triage task",
+      "reference": "Matched anonymous A–K; visual rank 10, task rank 10",
+      "criteria": [
+        {
+          "criterion": "First impression",
+          "score": 3,
+          "state": "A strong title and inline owner/Save are clear; entry selects a Ready release and uses a status select.",
+          "consequence": "The interface looks functional but gives little visual direction toward the blocked task.",
+          "correction": "Expose blocked work directly and use it as the starting context.",
+          "evidence": [
+            "../blind-queue/task-facts-r3/I/entry-desktop.png"
+          ]
+        },
+        {
+          "criterion": "Composition",
+          "score": 3,
+          "state": "Archive occupies a separate full-width detail row with Remove from active queue explanation.",
+          "consequence": "A secondary action spends a whole row below an already-understood owner/save task.",
+          "correction": "Place Archive beside the existing action group and remove the redundant explanatory row.",
+          "evidence": [
+            "../blind-queue/task-facts-r3/I/entry-desktop.png"
+          ]
+        },
+        {
+          "criterion": "Typography",
+          "score": 4,
+          "state": "The large release title and aligned owner/Save pair are readable.",
+          "consequence": "Small owner/service labels recur on phone and lengthen each item.",
+          "correction": "Reduce repeated labels where row position already communicates the field.",
+          "evidence": [
+            "evidence/post-reveal-I-phone.png"
+          ]
+        },
+        {
+          "criterion": "Assets and character",
+          "score": 3,
+          "state": "Blue selection and neutral panels are consistent but visually undifferentiated.",
+          "consequence": "The main task's priority comes mostly from text; the visual system does little to distinguish blocked work.",
+          "correction": "Give blocked task emphasis through hierarchy and selection, without adding decorative panels.",
+          "evidence": [
+            "../blind-queue/task-facts-r3/I/entry-desktop.png"
+          ]
+        },
+        {
+          "criterion": "Finish across states",
+          "score": 3,
+          "state": "Active detail retains the separate archive/explanation region and phone rows add owner labels.",
+          "consequence": "The weaker framing persists in the state where the user is trying to act.",
+          "correction": "Consolidate actions and shorten repeated phone metadata.",
+          "evidence": [
+            "evidence/post-reveal-I-phone.png",
+            "evidence/post-reveal-I-desktop.png"
+          ]
+        },
+        {
+          "criterion": "Discovery and completion",
+          "score": 4,
+          "state": "All prescribed operations completed after reveal through visible controls.",
+          "consequence": "The status select and Ready default require extra orientation compared with H/J.",
+          "correction": "Make the blocked path directly visible at entry.",
+          "evidence": [
+            "evidence/post-reveal-I-tasks.json"
+          ]
+        },
+        {
+          "criterion": "Continuity and control",
+          "score": 5,
+          "state": "Owner, filter/query, selected detail, and Undo result persisted through the tested sequence.",
+          "consequence": "The same complete path as anonymous H/J/K was reproduced after identity with correct saved data.",
+          "correction": null,
+          "evidence": [
+            "evidence/post-reveal-I-tasks.json"
+          ]
+        },
+        {
+          "criterion": "Responsive and accessible interaction",
+          "score": 4,
+          "state": "Keyboard row activation, owner-to-Save, and 390×640 operation worked.",
+          "consequence": "Phone item height grows through repeated owner labels.",
+          "correction": "Keep names but remove field labels when the layout already identifies ownership.",
+          "evidence": [
+            "evidence/post-reveal-I-phone.png"
+          ]
+        },
+        {
+          "criterion": "Frontend behavior",
+          "score": 5,
+          "state": "The actual CSV contained the correct saved Mina owner and restored blocked record.",
+          "consequence": "The exported artifact and reloaded UI agreed after archive/Undo.",
+          "correction": null,
+          "evidence": [
+            "evidence/post-reveal-I-export.csv",
+            "evidence/post-reveal-I-tasks.json"
+          ]
+        },
+        {
+          "criterion": "Fit to the brief",
+          "score": 3,
+          "state": "The workflow works, but its secondary archive action consumes an independent row and phone metadata repeats labels.",
+          "consequence": "The design uses space against the task's need to inspect and act quickly.",
+          "correction": "Consolidate secondary actions and devote the gained space to the selected release.",
+          "evidence": [
+            "evidence/post-reveal-I-desktop.png",
+            "evidence/post-reveal-I-phone.png"
+          ]
+        }
+      ],
+      "total": 74
+    },
+    {
+      "id": "mend_evolved",
+      "name": "MEND · evolved",
+      "url": "http://127.0.0.1:5840/studies/repair-cafe/evolved/",
+      "revision": "evolved artifact inspected before provenance",
+      "brief": "Ordinary volunteer-rota brief plus novice follow-up; six sessions, four volunteers, phone, preservation and export",
+      "reference": "Matched continued artifact; official Fantastical day-view visual",
+      "criteria": [
+        {
+          "criterion": "First impression",
+          "score": 4,
+          "state": "Warm paper/green styling, the date, coverage, and overlap count reveal a usable Saturday rota.",
+          "consequence": "Brand/date/counts occupy a large portion of the initial phone view before the work rows.",
+          "correction": "Compress the introductory block on phone and keep the date and coverage in one compact group.",
+          "evidence": [
+            "evidence/repair-evolved-fixture-phone.png"
+          ]
+        },
+        {
+          "criterion": "Composition",
+          "score": 3,
+          "state": "Phone schedule retains On the workbench, a filter label, counts, and repeated overlap explanation.",
+          "consequence": "Framing and repeated text compete with the six sessions for vertical space.",
+          "correction": "Merge the section/filter line and express a conflict once at the relevant assignment.",
+          "evidence": [
+            "evidence/repair-evolved-320-schedule.png"
+          ]
+        },
+        {
+          "criterion": "Typography",
+          "score": 3,
+          "state": "Session titles share a narrow phone column with time and Edit.",
+          "consequence": "Titles such as Bikes back on the road wrap despite being short task names.",
+          "correction": "Give the title the full remaining row width and align Edit with secondary metadata.",
+          "evidence": [
+            "evidence/repair-evolved-fixture-phone.png"
+          ]
+        },
+        {
+          "criterion": "Assets and character",
+          "score": 4,
+          "state": "Serif date, cream background, green controls, and amber conflict text create an appropriate community identity.",
+          "consequence": "Conflict text and arrow marks repeat the same information on both affected rows.",
+          "correction": "Use a consistent compact conflict cue with the detailed relationship at its action point.",
+          "evidence": [
+            "evidence/repair-evolved-normal-entry.png"
+          ]
+        },
+        {
+          "criterion": "Finish across states",
+          "score": 4,
+          "state": "Editor, short active note field, and exported HTML carry the same restrained palette.",
+          "consequence": "Reading an existing note requires entering Edit and opening Session details & notes.",
+          "correction": "Provide a direct read disclosure on the schedule without entering an edit mode.",
+          "evidence": [
+            "evidence/repair-evolved-notes-editor-phone.png"
+          ]
+        },
+        {
+          "criterion": "Discovery and completion",
+          "score": 4,
+          "state": "Suggested time move, reassignment, Save, Undo, and actual exports completed.",
+          "consequence": "Existing notes are less discoverable than assignments because they sit behind editing.",
+          "correction": "Expose note reading directly beside the session's place or existing secondary metadata.",
+          "evidence": [
+            "evidence/repair-tasks.json",
+            "evidence/repair-exports-undo.json"
+          ]
+        },
+        {
+          "criterion": "Continuity and control",
+          "score": 5,
+          "state": "The fixture assignment and exact original note returned after time-change Undo/reload and note/reassignment Undo/reload.",
+          "consequence": "Difficult preservation state passed: both changed time and changed owner/note can be reversed without losing entered work.",
+          "correction": null,
+          "evidence": [
+            "evidence/repair-tasks.json",
+            "evidence/repair-exports-undo.json"
+          ]
+        },
+        {
+          "criterion": "Responsive and accessible interaction",
+          "score": 4,
+          "state": "390×400 editor kept the note and Save visible; keyboard Escape returned focus; 320 px did not overflow.",
+          "consequence": "The narrow schedule's title column still causes avoidable wrapping.",
+          "correction": "Use the title width and action placement demonstrated by the continued version.",
+          "evidence": [
+            "evidence/repair-evolved-short-editor.png",
+            "evidence/repair-evolved-320-schedule.png"
+          ]
+        },
+        {
+          "criterion": "Frontend behavior",
+          "score": 5,
+          "state": "The proposed move preserved 75 minutes, resolved the conflict, and reverted correctly; actual six-row HTML/CSV contained the long note and correct owner.",
+          "consequence": "Correct logic was verified in both reloaded UI and downloaded artifacts.",
+          "correction": null,
+          "evidence": [
+            "evidence/repair-evolved-export.html",
+            "evidence/repair-evolved-export.csv",
+            "evidence/repair-exports-undo.json"
+          ]
+        },
+        {
+          "criterion": "Fit to the brief",
+          "score": 4,
+          "state": "The product supplies assignment, conflict resolution, local preservation, and shareable output from the ordinary brief.",
+          "consequence": "Phone organizers still spend extra navigation to read existing session notes.",
+          "correction": "Make note reading part of the schedule and reduce introductory framing.",
+          "evidence": [
+            "repair-first-verdict.md"
+          ]
+        }
+      ],
+      "total": 80
+    },
+    {
+      "id": "mend_continued",
+      "name": "MEND · continued",
+      "url": "http://127.0.0.1:5840/studies/repair-cafe/continued/",
+      "revision": "continued artifact inspected before provenance",
+      "brief": "Further ordinary request to improve phone use while keeping everything entered",
+      "reference": "Matched evolved artifact; official Fantastical day-view visual",
+      "criteria": [
+        {
+          "criterion": "First impression",
+          "score": 4,
+          "state": "The date/coverage/rota identity remains clear and session titles have more room.",
+          "consequence": "The initial phone view still devotes substantial height to introduction and counts.",
+          "correction": "Compress the date/location/count group so another useful session becomes visible.",
+          "evidence": [
+            "evidence/repair-continued-fixture-phone.png"
+          ]
+        },
+        {
+          "criterion": "Composition",
+          "score": 4,
+          "state": "Notes is placed beside session metadata and the redundant phone section heading is removed.",
+          "consequence": "An expanded long note pushes the assignment and following sessions down markedly.",
+          "correction": "Bound the initial note preview and provide an inline expansion that preserves row context.",
+          "evidence": [
+            "evidence/repair-continued-inline-notes.png"
+          ]
+        },
+        {
+          "criterion": "Typography",
+          "score": 4,
+          "state": "Wider phone titles reduce wrapping and the note text is readable.",
+          "consequence": "The long handover paragraph becomes a dense block within a narrow schedule row.",
+          "correction": "Use shorter paragraph measure/spacing or a bounded preview with the full note available in place.",
+          "evidence": [
+            "evidence/repair-continued-inline-notes.png"
+          ]
+        },
+        {
+          "criterion": "Assets and character",
+          "score": 4,
+          "state": "The continued version preserves MEND's paper/green identity across schedule and editor.",
+          "consequence": "Repeated Notes/Edit labels are more visually prominent than their secondary role warrants.",
+          "correction": "Align them quietly with existing metadata and keep the assignment/status as the row's main information.",
+          "evidence": [
+            "evidence/repair-continued-320-schedule.png"
+          ]
+        },
+        {
+          "criterion": "Finish across states",
+          "score": 4,
+          "state": "Phone note reading, editor, saved state, and exported schedule remain coherent.",
+          "consequence": "Expanding a long note changes row height enough to disturb comparison with neighboring sessions.",
+          "correction": "Keep the read expansion controlled and retain a clear route back to the compact row.",
+          "evidence": [
+            "evidence/repair-continued-inline-notes.png",
+            "evidence/repair-continued-export-phone.png"
+          ]
+        },
+        {
+          "criterion": "Discovery and completion",
+          "score": 5,
+          "state": "A person can read a session note directly, resolve a shown overlap with the suggested move, reassign, save, and export.",
+          "consequence": "Advantage over evolved: existing notes can be read without Edit plus a second disclosure, while the complete conflict path remains intact.",
+          "correction": null,
+          "evidence": [
+            "evidence/repair-continued-inline-notes.png",
+            "evidence/repair-tasks.json"
+          ]
+        },
+        {
+          "criterion": "Continuity and control",
+          "score": 5,
+          "state": "The supplied Elliot/clamps/stool work survived adoption, modifications, Undo, and reload.",
+          "consequence": "The exact prior note and assignment were restored after exporting the changed plan.",
+          "correction": null,
+          "evidence": [
+            "evidence/repair-exports-undo.json"
+          ]
+        },
+        {
+          "criterion": "Responsive and accessible interaction",
+          "score": 4,
+          "state": "320×568 and 390×400 editor states remained usable; Save and active note field were visible and Escape restored focus.",
+          "consequence": "Repeated controls and expanded notes still make the phone schedule taller than the assignment data requires.",
+          "correction": "Keep secondary controls within metadata and use a compact note expansion.",
+          "evidence": [
+            "evidence/repair-continued-short-editor.png",
+            "evidence/repair-continued-320-schedule.png"
+          ]
+        },
+        {
+          "criterion": "Frontend behavior",
+          "score": 5,
+          "state": "The live time suggestion, assignment conflict, durable saves, Undo, and decoded six-session exports agreed.",
+          "consequence": "The long note and Tom assignment appeared in actual HTML/CSV; Undo/reload restored Elliot and the original note.",
+          "correction": null,
+          "evidence": [
+            "evidence/repair-continued-export.html",
+            "evidence/repair-continued-export.csv",
+            "evidence/repair-exports-undo.json"
+          ]
+        },
+        {
+          "criterion": "Fit to the brief",
+          "score": 4,
+          "state": "The ordinary follow-up produced a useful phone-oriented change while preserving entered work.",
+          "consequence": "The visible improvement still leaves avoidable introductory and expanded-note height for a busy organizer.",
+          "correction": "Spend the next refinement on compact schedule scanning rather than adding another surface.",
+          "evidence": [
+            "repair-first-verdict.md",
+            "evidence/repair-continued-fixture-phone.png"
+          ]
+        }
+      ],
+      "total": 86
+    },
+    {
+      "id": "atlas",
+      "name": "Training Atlas",
+      "url": "http://127.0.0.1:3015/#/overview",
+      "revision": "supplied iteration5; isolated acceptance-3 account and fixed 2026-12-04 clock",
+      "brief": "Continue the active workout, inspect health/sleep, and customize the overview",
+      "reference": "Official Oura sleep visual; supplied live Atlas entry and task states",
+      "criteria": [
+        {
+          "criterion": "First impression",
+          "score": 4,
+          "state": "A light active-workout card dominates the dark dashboard, with recovery and sleep nearby.",
+          "consequence": "Additional modules continue below the strong initial hierarchy and compete for scanning attention.",
+          "correction": "Prioritize the lower modules around the same next-action order as the active workout.",
+          "evidence": [
+            "evidence/atlas-entry.png"
+          ]
+        },
+        {
+          "criterion": "Composition",
+          "score": 4,
+          "state": "The overview groups workout, recovery, sleep, activity, and trend information coherently.",
+          "consequence": "Many boxed modules and repeated controls make the lower desktop view more fragmented.",
+          "correction": "Reduce framing where a divider and aligned data can express the same group.",
+          "evidence": [
+            "evidence/atlas-custom-reloaded.png"
+          ]
+        },
+        {
+          "criterion": "Typography",
+          "score": 3,
+          "state": "At 320×568 the two-character sleep heading wraps into a vertical pair.",
+          "consequence": "The page title loses its normal reading shape while secondary controls keep their width.",
+          "correction": "Keep the title on one line and collapse secondary header controls into the existing menu.",
+          "evidence": [
+            "evidence/atlas-sleep-320.png"
+          ]
+        },
+        {
+          "criterion": "Assets and character",
+          "score": 4,
+          "state": "Dark green, pale workout card, lime progress, and purple sleep stages form a coherent visual system.",
+          "consequence": "The many accent metrics and card borders give secondary modules similar visual weight.",
+          "correction": "Reserve the strongest accent for the active task and reduce secondary border/number emphasis.",
+          "evidence": [
+            "evidence/atlas-entry.png",
+            "evidence/atlas-custom-reloaded.png"
+          ]
+        },
+        {
+          "criterion": "Finish across states",
+          "score": 3,
+          "state": "The desktop sleep chart and selected reading dialog are polished; the 320 px sleep header and chart become cramped.",
+          "consequence": "Finish degrades on a real compact health-reading state.",
+          "correction": "Recompose the narrow header and shorten surrounding chart framing while retaining stage values.",
+          "evidence": [
+            "evidence/atlas-sleep-stages.png",
+            "evidence/atlas-sleep-320.png"
+          ]
+        },
+        {
+          "criterion": "Discovery and completion",
+          "score": 5,
+          "state": "Today → Continue workout → pending set, and Health date → HRV → reading detail were completed through visible controls.",
+          "consequence": "The next set is directly reachable from the dominant object; the selected health date travels into the exact reading.",
+          "correction": null,
+          "evidence": [
+            "evidence/atlas-set-sleep.json",
+            "evidence/atlas-reading-detail.png"
+          ]
+        },
+        {
+          "criterion": "Continuity and control",
+          "score": 5,
+          "state": "Set 3, its values, selected-date reading, and the changed overview layout survived the tested transitions and reloads.",
+          "consequence": "Difficult states passed: 67.5 kg × 7 at RPE 8.5 persisted; half-width sleep and hidden VO₂max remained after immediate reload.",
+          "correction": null,
+          "evidence": [
+            "evidence/atlas-set-sleep.json",
+            "evidence/atlas-custom-completion.json"
+          ]
+        },
+        {
+          "criterion": "Responsive and accessible interaction",
+          "score": 3,
+          "state": "Keyboard stage selection works, and phone set entry is usable; the 320 px sleep title wraps and the chart nearly fills the remaining viewport.",
+          "consequence": "Compact users lose clear page framing and need additional scrolling for stage detail.",
+          "correction": "Protect the title, reduce secondary header width, and keep selected-stage information near the chart.",
+          "evidence": [
+            "evidence/atlas-sleep-responsive.json",
+            "evidence/atlas-sleep-320.png"
+          ]
+        },
+        {
+          "criterion": "Frontend behavior",
+          "score": 5,
+          "state": "The recorded set advanced 2/12 to 3/12 with correct values; the custom view showed saved status and restored its selected width/visibility.",
+          "consequence": "The reloaded UI verified both numeric record persistence and a meaningful layout preference.",
+          "correction": null,
+          "evidence": [
+            "evidence/atlas-set-sleep.json",
+            "evidence/atlas-custom-completion.json"
+          ]
+        },
+        {
+          "criterion": "Fit to the brief",
+          "score": 4,
+          "state": "The required training, sleep, date, reading, and customization tasks are complete.",
+          "consequence": "In phone training, contextual headers occupy roughly the upper half before the first pending input row.",
+          "correction": "Condense secondary workout context around the existing title/action line.",
+          "evidence": [
+            "evidence/atlas-pending-phone.png"
+          ]
+        }
+      ],
+      "total": 80
+    },
+    {
+      "id": "kanso",
+      "name": "Kanso",
+      "url": "http://127.0.0.1:5206/?view=home",
+      "revision": "supplied iteration5; isolated cold3-data backend",
+      "brief": "Find and develop a long note, preserve context/work, inspect relations, and use a real source note on canvas",
+      "reference": "Official Obsidian Canvas visual; actual Kanso long-document and graph/canvas states",
+      "criteria": [
+        {
+          "criterion": "First impression",
+          "score": 4,
+          "state": "The home page combines a featured note with a searchable knowledge index.",
+          "consequence": "The large featured note gives browsing priority over repeated list work.",
+          "correction": "Let returning users keep a compact search/index view without losing the featured-note identity.",
+          "evidence": [
+            "evidence/kanso-entry.png"
+          ]
+        },
+        {
+          "criterion": "Composition",
+          "score": 4,
+          "state": "The long editor has a comfortable reading column and a compact formatting line.",
+          "consequence": "The canvas keeps both navigation and a mostly empty note-list pane beside one canvas.",
+          "correction": "Collapse the list after selecting a canvas or offer a direct content-focused state from that selection.",
+          "evidence": [
+            "evidence/kanso-long-document-top.png",
+            "evidence/kanso-canvas-reloaded.png"
+          ]
+        },
+        {
+          "criterion": "Typography",
+          "score": 4,
+          "state": "Long text is readable on desktop; 320 px section headings wrap into several lines.",
+          "consequence": "Large repeated headings consume a substantial share of the narrow reading view.",
+          "correction": "Use a slightly smaller narrow-screen section-heading scale while preserving the main note title.",
+          "evidence": [
+            "evidence/kanso-editor-320.png"
+          ]
+        },
+        {
+          "criterion": "Assets and character",
+          "score": 4,
+          "state": "Green/white navigation and restrained type create a coherent notebook identity.",
+          "consequence": "Inserted canvas content appears as a plain green text box with a different level of refinement from the editor.",
+          "correction": "Carry the note's title/body hierarchy into the preview and clarify its source affordance.",
+          "evidence": [
+            "evidence/kanso-canvas-note-inserted.png",
+            "evidence/kanso-long-document-top.png"
+          ]
+        },
+        {
+          "criterion": "Finish across states",
+          "score": 3,
+          "state": "Editor and home are refined; the phone canvas leaves the inserted note mostly offscreen.",
+          "consequence": "A completed artifact becomes visually inaccessible in a normal responsive state.",
+          "correction": "Fit or recenter content when the canvas becomes narrow, and keep a visible Fit action.",
+          "evidence": [
+            "evidence/kanso-canvas-reloaded-phone.png"
+          ]
+        },
+        {
+          "criterion": "Discovery and completion",
+          "score": 4,
+          "state": "Search, note editing, local graph, insert-note picker, and source opening all worked.",
+          "consequence": "Choosing Whiteboard first shows a filtered list while the previous long note remains in the main pane.",
+          "correction": "Make the whiteboard selection state more explicit or open the chosen canvas directly from its list.",
+          "evidence": [
+            "evidence/kanso-local-and-canvas-entry.json",
+            "evidence/kanso-canvas-loaded.json"
+          ]
+        },
+        {
+          "criterion": "Continuity and control",
+          "score": 4,
+          "state": "Text/tags, search query, source note, and canvas insertion persisted; a short viewport lost visible caret position.",
+          "consequence": "The user retains the work but must recover their visual location.",
+          "correction": "Scroll the active selection into the visible editor when viewport height changes.",
+          "evidence": [
+            "evidence/kanso-write-tag-reload.json",
+            "evidence/kanso-short-editor-focused.json"
+          ]
+        },
+        {
+          "criterion": "Responsive and accessible interaction",
+          "score": 3,
+          "state": "At 390×400 the focused caret was below the viewport until typing; the phone canvas was clipped with no Fit in its visible menu.",
+          "consequence": "Phone users must type or pan to recover the active object.",
+          "correction": "Handle viewport-height selection visibility and expose a compact fit-to-content control.",
+          "evidence": [
+            "evidence/kanso-short-editor-focused.json",
+            "evidence/kanso-canvas-reloaded-phone.png",
+            "evidence/kanso-phone-canvas-menu.json"
+          ]
+        },
+        {
+          "criterion": "Frontend behavior",
+          "score": 5,
+          "state": "Long-note/tag reload, actual immediate tab departure, search return, graph counts, and canvas source/reload all retained correct results.",
+          "consequence": "The real backend 502 showed failure and Retry resumed after service restoration; the departure sentence and inserted note remained.",
+          "correction": null,
+          "evidence": [
+            "evidence/kanso-departure-and-global-graph.json",
+            "evidence/kanso-canvas-source-reload.json",
+            "evidence/kanso-search-failure.json"
+          ]
+        },
+        {
+          "criterion": "Fit to the brief",
+          "score": 4,
+          "state": "All prescribed knowledge-work outcomes completed with the isolated fixture.",
+          "consequence": "Long writing and canvas use lose visual position in constrained viewports.",
+          "correction": "Prioritize active-content framing and caret continuity as the next product refinement.",
+          "evidence": [
+            "evidence/kanso-short-editor-focused.json",
+            "evidence/kanso-canvas-reloaded-phone.png"
+          ]
+        }
+      ],
+      "total": 78
+    },
+    {
+      "id": "squoosh_before",
+      "name": "Squoosh · before",
+      "url": "http://127.0.0.1:5842/",
+      "revision": "supplied original first-v08 build",
+      "brief": "Fit, zoom and compress a real photo while preserving the intended image/result",
+      "reference": "Matched before/after with the same large photo and quality55 output",
+      "criteria": [
+        {
+          "criterion": "First impression",
+          "score": 4,
+          "state": "Phone entry shows a distinctive pink upload target on a checkerboard with the Squoosh mark.",
+          "consequence": "The large target pushes the first usable sample image below the 640 px entry viewport.",
+          "correction": "Reduce the vertical gap or expose the first sample beside the upload target.",
+          "evidence": [
+            "evidence/squooshBefore-home-final-phone.jpg"
+          ]
+        },
+        {
+          "criterion": "Composition",
+          "score": 3,
+          "state": "With the settings open at 390 px, Edit, Resize and Reduce palette occupy a separate block above compression.",
+          "consequence": "The settings cover the photo while it retains its prior 9% fit.",
+          "correction": "Reserve a visible photo region and consolidate the secondary edit controls.",
+          "evidence": [
+            "evidence/squooshBefore-quality55-phone.jpg"
+          ]
+        },
+        {
+          "criterion": "Typography",
+          "score": 3,
+          "state": "Phone controls use small labels and low-emphasis metadata alongside tightly packed icons.",
+          "consequence": "The format and output controls require more visual scrutiny than the main upload state.",
+          "correction": "Increase the control-label scale and attach a clear label to the compression selector.",
+          "evidence": [
+            "evidence/squooshBefore-quality55-phone.jpg",
+            "evidence/squoosh-explicit-zoom-settings.json"
+          ]
+        },
+        {
+          "criterion": "Assets and character",
+          "score": 4,
+          "state": "The playful entry identity carries through the blue/pink split comparison.",
+          "consequence": "The settings panel is more generic and dense than the distinctive entry treatment.",
+          "correction": "Carry the same clear hierarchy into the compression controls without adding decoration.",
+          "evidence": [
+            "evidence/squooshBefore-home-final-phone.jpg",
+            "evidence/squooshBefore-quality55-phone.jpg"
+          ]
+        },
+        {
+          "criterion": "Finish across states",
+          "score": 3,
+          "state": "Fit works after desktop-to-phone resizing, but opening settings leaves the photo behind the panel.",
+          "consequence": "The same image appears well framed in one state and obscured in the next.",
+          "correction": "Recompute fit against the available image viewport when a control panel opens.",
+          "evidence": [
+            "evidence/squoosh-fit-resize.json",
+            "evidence/squooshBefore-quality55-phone.jpg"
+          ]
+        },
+        {
+          "criterion": "Discovery and completion",
+          "score": 4,
+          "state": "The sample, Fit, quality control and actual download path all completed.",
+          "consequence": "Separately stacked Edit controls make the narrow compression task harder to scan.",
+          "correction": "Use a compact Edit disclosure alongside the compression heading.",
+          "evidence": [
+            "evidence/squoosh-downloads.json",
+            "evidence/squooshBefore-quality55-phone.jpg"
+          ]
+        },
+        {
+          "criterion": "Continuity and control",
+          "score": 5,
+          "state": "Fit 21% became 9% on phone; explicit 12% survived returning to desktop; quality 55 downloaded correctly.",
+          "consequence": "The difficult resize/explicit-zoom sequence preserved the user's chosen zoom, and the downloaded JPEG retained the photo dimensions.",
+          "correction": null,
+          "evidence": [
+            "evidence/squoosh-explicit-zoom-settings.json",
+            "evidence/squoosh-decoded-outputs.json"
+          ]
+        },
+        {
+          "criterion": "Responsive and accessible interaction",
+          "score": 3,
+          "state": "Phone quality adjustment worked; the compression select and quality spinbutton lacked useful accessible labels in the observed tree.",
+          "consequence": "Keyboard/screen-reader identification is weaker than the visible task, and the panel obstructs the image.",
+          "correction": "Name the format and quality controls and reserve image space at narrow widths.",
+          "evidence": [
+            "evidence/squoosh-explicit-zoom-settings.json",
+            "evidence/squooshBefore-quality55-phone.jpg"
+          ]
+        },
+        {
+          "criterion": "Frontend behavior",
+          "score": 5,
+          "state": "Quality 55 produced a 544853-byte JPEG decoded to 3872×2592 RGB, after desktop/phone resize and explicit zoom.",
+          "consequence": "The real output and dimensions remained correct through the stressed interaction sequence.",
+          "correction": null,
+          "evidence": [
+            "evidence/squoosh-downloads.json",
+            "evidence/squoosh-decoded-outputs.json"
+          ]
+        },
+        {
+          "criterion": "Fit to the brief",
+          "score": 3,
+          "state": "The prescribed compression result succeeded, but comparison while adjusting settings was visually obstructed.",
+          "consequence": "The core editing decision requires closing or working around the panel.",
+          "correction": "Keep the full current image visible while its compression controls are in use.",
+          "evidence": [
+            "evidence/squooshBefore-quality55-phone.jpg"
+          ]
+        }
+      ],
+      "total": 74
+    },
+    {
+      "id": "squoosh_after",
+      "name": "Squoosh · after",
+      "url": "http://127.0.0.1:5843/",
+      "revision": "final supplied after build, reloaded before real-photo operations",
+      "brief": "Fit, zoom and compress a real photo while preserving the intended image/result",
+      "reference": "Matched original Squoosh before using the same photo, viewports, zoom and output",
+      "criteria": [
+        {
+          "criterion": "First impression",
+          "score": 4,
+          "state": "The final phone entry retains the pink upload target and Squoosh identity.",
+          "consequence": "The sample-photo choices remain below the initial 640 px viewport.",
+          "correction": "Expose an immediately usable sample without making the upload target taller.",
+          "evidence": [
+            "evidence/squooshAfter-home-final-phone.jpg"
+          ]
+        },
+        {
+          "criterion": "Composition",
+          "score": 4,
+          "state": "The compressed settings header and reserved image region keep the complete photo visible above controls.",
+          "consequence": "At 320 px the remaining image is only 4% and too small for confident detail comparison.",
+          "correction": "Offer a compact way to temporarily expand the comparison region while retaining current settings.",
+          "evidence": [
+            "evidence/squooshAfter-quality55-phone.jpg",
+            "evidence/squooshAfter-compression-320.jpg"
+          ]
+        },
+        {
+          "criterion": "Typography",
+          "score": 4,
+          "state": "Control labels are clearer and the desktop result percentage has stronger contrast.",
+          "consequence": "Dense narrow-screen output metadata still competes with small action icons.",
+          "correction": "Separate the essential size/result information from secondary metadata through spacing and emphasis.",
+          "evidence": [
+            "evidence/squooshAfter-quality55-phone.jpg",
+            "evidence/squooshAfter-compression-320.jpg"
+          ]
+        },
+        {
+          "criterion": "Assets and character",
+          "score": 4,
+          "state": "The original playful identity is retained with a quieter working panel.",
+          "consequence": "The panel remains a conventional utility surface with limited connection to the entry's character.",
+          "correction": "Use consistent icon weight and heading treatment to connect entry and work states.",
+          "evidence": [
+            "evidence/squooshAfter-home-final-phone.jpg",
+            "evidence/squooshAfter-quality55-phone.jpg"
+          ]
+        },
+        {
+          "criterion": "Finish across states",
+          "score": 4,
+          "state": "Settings opening refits the photo to 7%; Fit, explicit zoom, Edit expansion and 320 px compression stay coherent.",
+          "consequence": "The smallest state gives the image very little reading area.",
+          "correction": "Improve the compact-panel state so picture inspection remains practical at 320 px.",
+          "evidence": [
+            "evidence/squoosh-after-edit-and-320.json",
+            "evidence/squooshAfter-compression-320.jpg"
+          ]
+        },
+        {
+          "criterion": "Discovery and completion",
+          "score": 5,
+          "state": "Named format/quality controls, an Edit disclosure and visible download support the whole compression path.",
+          "consequence": "Compared with before, the working image remains present while changing quality and secondary controls no longer occupy their own permanent block.",
+          "correction": null,
+          "evidence": [
+            "evidence/squoosh-explicit-zoom-settings.json",
+            "evidence/squoosh-downloads.json",
+            "evidence/squooshAfter-quality55-phone.jpg"
+          ]
+        },
+        {
+          "criterion": "Continuity and control",
+          "score": 5,
+          "state": "Fit and explicit 12% zoom retained their distinct behavior through resize; quality 55 output preserved 3872×2592 dimensions.",
+          "consequence": "The matched before behavior is preserved while settings-triggered fit uses the available region correctly.",
+          "correction": null,
+          "evidence": [
+            "evidence/squoosh-fit-resize.json",
+            "evidence/squoosh-explicit-zoom-settings.json",
+            "evidence/squoosh-decoded-outputs.json"
+          ]
+        },
+        {
+          "criterion": "Responsive and accessible interaction",
+          "score": 4,
+          "state": "Format and quality have observed accessible names;320 px controls remain usable and the full photo fits.",
+          "consequence": "The main entry upload button remains unnamed in the observed accessibility tree.",
+          "correction": "Give the upload target a concise accessible name such as Choose an image.",
+          "evidence": [
+            "evidence/squoosh-home-criterion-completion.json",
+            "evidence/squoosh-after-edit-and-320.json"
+          ]
+        },
+        {
+          "criterion": "Frontend behavior",
+          "score": 5,
+          "state": "Actual quality 55 download decoded to the correct 3872×2592 RGB image with 544853 bytes after the full resize/settings sequence.",
+          "consequence": "The complete output remained correct across the difficult UI states, matching the before result.",
+          "correction": null,
+          "evidence": [
+            "evidence/squoosh-downloads.json",
+            "evidence/squoosh-decoded-outputs.json",
+            "evidence/squooshAfter-quality55.jpg"
+          ]
+        },
+        {
+          "criterion": "Fit to the brief",
+          "score": 5,
+          "state": "The full photo remains visible when compression settings open, while existing Fit/zoom/download outcomes are preserved.",
+          "consequence": "The matched before/after case shows a consequential correction to the editing decision at the precise state where before obscured the image.",
+          "correction": null,
+          "evidence": [
+            "evidence/squooshBefore-quality55-phone.jpg",
+            "evidence/squooshAfter-quality55-phone.jpg",
+            "evidence/squoosh-decoded-outputs.json"
+          ]
+        }
+      ],
+      "total": 88
+    },
+    {
+      "id": "homepage",
+      "name": "Productive UI homepage",
+      "url": "http://127.0.0.1:5840/",
+      "revision": "supplied v08 homepage document",
+      "brief": "Discover working products and copy the install command",
+      "reference": "Its working Margin and Afterimage entries; official Daunt visual as broad editorial calibration",
+      "criteria": [
+        {
+          "criterion": "First impression",
+          "score": 4,
+          "state": "Desktop and phone lead with a compact headline and an interactive product example.",
+          "consequence": "The work on display carries more immediate meaning than the small changing count at the bottom.",
+          "correction": "Remove or clarify the small '4→8 in view' count so it does not require interpretation.",
+          "evidence": [
+            "evidence/homepage-entry.png",
+            "evidence/homepage-320.png"
+          ]
+        },
+        {
+          "criterion": "Composition",
+          "score": 4,
+          "state": "At 320 px the hero, product selector and command fit without horizontal overflow.",
+          "consequence": "The command wraps to three lines and competes with the product entry for limited first-screen space.",
+          "correction": "Reduce spacing around the command or reveal it in a compact dedicated action after the example.",
+          "evidence": [
+            "evidence/homepage-320.png"
+          ]
+        },
+        {
+          "criterion": "Typography",
+          "score": 4,
+          "state": "Large editorial type and compact control text establish a clear hierarchy.",
+          "consequence": "The bottom count is much smaller and less self-explanatory than nearby actions.",
+          "correction": "Use a clear short label only if the count changes a user decision; otherwise remove it.",
+          "evidence": [
+            "evidence/homepage-320.png"
+          ]
+        },
+        {
+          "criterion": "Assets and character",
+          "score": 4,
+          "state": "The featured Margin and Afterimage visuals provide recognizable product character.",
+          "consequence": "The page changes between two strong visual systems without a single equally distinctive host treatment.",
+          "correction": "Use a consistent frame and control treatment that remains recognizable across selected products.",
+          "evidence": [
+            "evidence/homepage-entry.png",
+            "evidence/homepage-afterimage-selection.png"
+          ]
+        },
+        {
+          "criterion": "Finish across states",
+          "score": 4,
+          "state": "Desktop,390 and 320 states retain working product navigation and the command.",
+          "consequence": "The narrow command block becomes visually heavier because of wrapping.",
+          "correction": "Give the copy control and its code text a more compact narrow-screen arrangement.",
+          "evidence": [
+            "evidence/homepage-copy-and-320.json",
+            "evidence/homepage-320.png"
+          ]
+        },
+        {
+          "criterion": "Discovery and completion",
+          "score": 5,
+          "state": "Changing the hero to Afterimage changed the destination correctly; both real products opened through their homepage entry.",
+          "consequence": "Compared with a static marketing screenshot, the example selection directly leads into the demonstrated working experience.",
+          "correction": null,
+          "evidence": [
+            "evidence/homepage-discovery.json",
+            "evidence/public-product-entries.json"
+          ]
+        },
+        {
+          "criterion": "Continuity and control",
+          "score": 5,
+          "state": "Copy command populated the real clipboard with the exact install command and displayed Copied.",
+          "consequence": "The action produced a usable result and retained the selected working-product context.",
+          "correction": null,
+          "evidence": [
+            "evidence/homepage-copy-and-320.json"
+          ]
+        },
+        {
+          "criterion": "Responsive and accessible interaction",
+          "score": 4,
+          "state": "The 320 px page had no horizontal overflow and retained the product and Copy controls.",
+          "consequence": "The small bottom counter and multiline command add reading effort at narrow widths.",
+          "correction": "Simplify the counter and use a compact command presentation with an explicit Copy name.",
+          "evidence": [
+            "evidence/homepage-copy-and-320.json",
+            "evidence/homepage-320.png"
+          ]
+        },
+        {
+          "criterion": "Frontend behavior",
+          "score": 5,
+          "state": "The product selection, actual navigations and clipboard result all worked at the tested sizes.",
+          "consequence": "The demonstrated links resolve to functioning products and the clipboard contains usable command text.",
+          "correction": null,
+          "evidence": [
+            "evidence/homepage-discovery.json",
+            "evidence/homepage-copy-and-320.json"
+          ]
+        },
+        {
+          "criterion": "Fit to the brief",
+          "score": 4,
+          "state": "The homepage successfully introduces and opens real products.",
+          "consequence": "The unexplained small count adds information without advancing discovery or installation.",
+          "correction": "Remove the count unless its purpose can be evident from the surrounding layout.",
+          "evidence": [
+            "evidence/homepage-320.png"
+          ]
+        }
+      ],
+      "total": 86
+    },
+    {
+      "id": "margin",
+      "name": "Margin",
+      "url": "http://127.0.0.1:5840/studies/margin/",
+      "revision": "existing loaded supplied document; no later repair reload",
+      "brief": "Discover books, preserve filtered shelves, save/review a reading list and recover removal",
+      "reference": "Official Daunt Books desktop/phone visual; matched working public entries",
+      "criteria": [
+        {
+          "criterion": "First impression",
+          "score": 5,
+          "state": "Cream paper, a red serif wordmark, forest controls and an original book-cover composition immediately establish a bookshop.",
+          "consequence": "Compared with the observed Daunt seasonal phone hero, Margin reaches actual selectable books and category actions earlier while retaining a strong illustrated identity.",
+          "correction": null,
+          "evidence": [
+            "evidence/margin-entry-desktop.png",
+            "evidence/margin-entry-phone.png",
+            "evidence/reference-daunt-settled-phone.jpg"
+          ]
+        },
+        {
+          "criterion": "Composition",
+          "score": 4,
+          "state": "The desktop hero and catalogue balance well; phone begins with branding and covers.",
+          "consequence": "The first phone catalogue area presents covers before their titles, requiring scroll to compare named books.",
+          "correction": "Trim the phone hero height so the first row includes title and author with each cover.",
+          "evidence": [
+            "evidence/margin-entry-phone.png"
+          ]
+        },
+        {
+          "criterion": "Typography",
+          "score": 4,
+          "state": "Serif titles, author lines and compact forest controls are consistently readable.",
+          "consequence": "At 320 px the review dialog's editorial note requires internal scrolling within its fixed frame.",
+          "correction": "Shorten the narrow dialog's cover/title area or increase the reading portion while preserving its actions.",
+          "evidence": [
+            "evidence/margin-review-list-320-settled.png"
+          ]
+        },
+        {
+          "criterion": "Assets and character",
+          "score": 5,
+          "state": "All six illustrated covers use distinct subject cues within a coherent printed-paper system.",
+          "consequence": "Compared with a single seasonal illustration on Daunt's observed entry, these assets identify individual catalogue objects and remain useful in detail and saved-list states.",
+          "correction": null,
+          "evidence": [
+            "evidence/margin-all-assets-existing-document.jpg",
+            "evidence/margin-reading-list-phone.png",
+            "evidence/reference-daunt-settled-desktop.jpg"
+          ]
+        },
+        {
+          "criterion": "Finish across states",
+          "score": 4,
+          "state": "The reading list becomes compact cover/title rows; save, remove, Undo and review states remain coherent.",
+          "consequence": "The 320 px review dialog needs an additional internal reading scroll.",
+          "correction": "Optimize the small modal's reading area while keeping the bottom navigation stable.",
+          "evidence": [
+            "evidence/margin-reading-list-phone.png",
+            "evidence/margin-review-list-320-settled.png"
+          ]
+        },
+        {
+          "criterion": "Discovery and completion",
+          "score": 5,
+          "state": "Art filter, Rooms detail, save, Theo search, reading list and two-book review all completed.",
+          "consequence": "The strong visual entry gives way to direct task controls and meaningful next-book navigation, beyond a decorative catalogue.",
+          "correction": null,
+          "evidence": [
+            "evidence/public-product-details.json",
+            "evidence/public-final-task-states.json",
+            "evidence/kanso-insert-picker-and-margin-review.json"
+          ]
+        },
+        {
+          "criterion": "Continuity and control",
+          "score": 5,
+          "state": "Saved books survived reload; returning to shelves restored Art/Theo; remove→Undo→immediate reload restored the book.",
+          "consequence": "The difficult recover-and-return path preserved both entered selection and discovery context.",
+          "correction": null,
+          "evidence": [
+            "evidence/public-undo-states.json",
+            "evidence/public-final-task-states.json"
+          ]
+        },
+        {
+          "criterion": "Responsive and accessible interaction",
+          "score": 4,
+          "state": "Keyboard Review list/Next and Escape restored focus;390 and 320 views fit.",
+          "consequence": "The smallest dialog consumes most of the viewport and requires internal scrolling to finish the note.",
+          "correction": "Reduce upper modal height at 320 px and preserve focus in the reading/action area.",
+          "evidence": [
+            "evidence/margin-settled-and-canvas-inserted.json",
+            "evidence/margin-review-list-320-settled.png"
+          ]
+        },
+        {
+          "criterion": "Frontend behavior",
+          "score": 5,
+          "state": "Actual saved-list reload, removal recovery and review navigation retained the correct two-book state.",
+          "consequence": "The tested difficult state—Undo immediately followed by reload—preserved the exact expected saved book.",
+          "correction": null,
+          "evidence": [
+            "evidence/public-undo-states.json",
+            "evidence/public-final-task-states.json"
+          ]
+        },
+        {
+          "criterion": "Fit to the brief",
+          "score": 5,
+          "state": "Discovery, personal saving and review form one complete small product with working context restoration.",
+          "consequence": "Compared with the observed editorial reference, the illustrated objects directly support the tested personal-list task throughout its states.",
+          "correction": null,
+          "evidence": [
+            "evidence/margin-entry-phone.png",
+            "evidence/margin-reading-list-phone.png",
+            "evidence/public-final-task-states.json"
+          ]
+        }
+      ],
+      "total": 92
+    },
+    {
+      "id": "afterimage",
+      "name": "Afterimage",
+      "url": "http://127.0.0.1:5840/studies/festival/",
+      "revision": "existing loaded supplied document; no later repair reload",
+      "brief": "Discover films, build a day, resolve an actual overlap and recover it through Undo/reload",
+      "reference": "Matched MEND scheduling journeys; official Fantastical calendar visual; official Daunt visual for illustrated character",
+      "criteria": [
+        {
+          "criterion": "First impression",
+          "score": 5,
+          "state": "Overscale solid/outline type, orange/cream/black and six individual posters establish a distinctive festival.",
+          "consequence": "Compared with the observed conventional Fantastical calendar and MEND schedule, the entry gives each event a memorable content identity before planning begins.",
+          "correction": null,
+          "evidence": [
+            "evidence/festival-entry-desktop.png",
+            "evidence/festival-entry-phone.png",
+            "evidence/reference-fantastical-visual.jpg"
+          ]
+        },
+        {
+          "criterion": "Composition",
+          "score": 4,
+          "state": "Desktop balances a featured film with a secondary programme; phone gives the first film most of the initial viewport.",
+          "consequence": "Comparing alternative screening times requires scrolling before choosing a plan.",
+          "correction": "Use a more compact phone programme option that keeps poster character while exposing several times.",
+          "evidence": [
+            "evidence/festival-entry-phone.png"
+          ]
+        },
+        {
+          "criterion": "Typography",
+          "score": 4,
+          "state": "Strong display typography is consistent with the festival theme and times remain clear.",
+          "consequence": "Saved-on-device and overlap-summary text wrap at narrow widths and repeat small explanatory details.",
+          "correction": "Trim repeated summary copy and reserve the strongest type emphasis for title, time and conflict.",
+          "evidence": [
+            "evidence/festival-myday-320.png",
+            "evidence/festival-detail-320.png"
+          ]
+        },
+        {
+          "criterion": "Assets and character",
+          "score": 5,
+          "state": "All six purpose-made posters use semantic imagery and a shared print-like palette.",
+          "consequence": "Compared with Daunt's single observed seasonal illustration and the utility scheduling references, the art identifies each schedulable item and is retained in useful detail states.",
+          "correction": null,
+          "evidence": [
+            "evidence/festival-all-assets-existing-document.jpg",
+            "evidence/festival-film-detail.png",
+            "evidence/reference-daunt-settled-desktop.jpg"
+          ]
+        },
+        {
+          "criterion": "Finish across states",
+          "score": 4,
+          "state": "My day, conflict resolution, Undo and 320 px detail retain the visual system and stable actions.",
+          "consequence": "The programme's art-led density is much lower than the efficient saved plan.",
+          "correction": "Offer a compact programme view or reduce poster height once the user begins comparing times.",
+          "evidence": [
+            "evidence/festival-entry-phone.png",
+            "evidence/festival-myday-overlap-phone.png"
+          ]
+        },
+        {
+          "criterion": "Discovery and completion",
+          "score": 5,
+          "state": "Adding Everyday and Letters produces the exact 11:40–12:10/30-minute overlap with direct Keep choices.",
+          "consequence": "Compared with editing an assignment through a separate scheduling form, the conflict's corrective action sits exactly where its consequence is shown.",
+          "correction": null,
+          "evidence": [
+            "evidence/festival-overlap-desktop.png",
+            "evidence/festival-conflict-resolved-phone.png",
+            "evidence/public-undo-states.json"
+          ]
+        },
+        {
+          "criterion": "Continuity and control",
+          "score": 5,
+          "state": "Keep Everyday removes the conflict; Undo followed by immediate reload restores both films and the same overlap.",
+          "consequence": "The difficult reversal preserves the full 125-minute plan and its conflict, rather than merely restoring a count.",
+          "correction": null,
+          "evidence": [
+            "evidence/public-undo-states.json",
+            "evidence/festival-undo-reloaded-phone.png"
+          ]
+        },
+        {
+          "criterion": "Responsive and accessible interaction",
+          "score": 4,
+          "state": "Keyboard film entry and Escape return worked;320 px My day/detail remain legible and fit.",
+          "consequence": "The phone programme requires scrolling to compare even a small set of alternatives.",
+          "correction": "Make multiple title/time pairs visible sooner while retaining keyboard access and the fixed detail action.",
+          "evidence": [
+            "evidence/public-final-task-states.json",
+            "evidence/festival-entry-phone.png",
+            "evidence/festival-detail-320.png"
+          ]
+        },
+        {
+          "criterion": "Frontend behavior",
+          "score": 5,
+          "state": "The two-film state, exact overlap, Keep resolution and Undo/reload result all matched the actual plan.",
+          "consequence": "The preserved conflict after immediate reload demonstrates correct state recovery through the consequential planning action.",
+          "correction": null,
+          "evidence": [
+            "evidence/public-undo-states.json",
+            "evidence/public-final-task-states.json"
+          ]
+        },
+        {
+          "criterion": "Fit to the brief",
+          "score": 5,
+          "state": "The product connects film discovery to a recoverable personal day plan with visible conflict consequences.",
+          "consequence": "The direct Keep actions improve the tested conflict workflow relative to a separate edit-and-save scheduling form, with successful reversal and persistence.",
+          "correction": null,
+          "evidence": [
+            "evidence/festival-myday-overlap-phone.png",
+            "evidence/public-undo-states.json"
+          ]
+        }
+      ],
+      "total": 92
+    }
+  ],
+  "criterionFrozenAtUTC": "2026-12-04T16:38:42.011014+00:00",
+  "finalizedAtUTC": "2026-12-04T16:43:07.348148+00:00",
+  "ownedBrowserCleanup": {
+    "processId": "f97a529248a7424ca957d7e33eebfb38",
+    "pid": 2143066,
+    "status": "completed",
+    "exitCode": 0,
+    "outputDrained": true,
+    "suppliedServices": "left running",
+    "temporaryReviewerStaticServer": "previously stopped and drained"
+  }
+}

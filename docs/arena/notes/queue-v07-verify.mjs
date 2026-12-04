@@ -6,16 +6,16 @@ import { pathToFileURL } from 'node:url';
 import { auditInterface } from '../../../skills/productive-ui/scripts/audit-interface.mjs';
 import { measureWorkspace } from '../../../skills/productive-ui/scripts/measure-workspace.mjs';
 const startedAt=new Date().toISOString();
-const root=process.cwd(),file='docs/arena/candidates/queue-productive-ui-v07-1/index.html',baseline='docs/arena/candidates/queue-productive-ui-v05-1/index.html';
+const root=process.cwd(),file=process.env.QUEUE_CANDIDATE||'docs/arena/candidates/queue-productive-ui-v07-1/index.html',baseline='docs/arena/candidates/queue-productive-ui-v05-1/index.html';
 const url=pathToFileURL(root+'/'+file).href;
 const result={startedAt,runtime:{node:process.version,platform:process.platform,playwright:'1.65.2'},checks:[],measurements:[],audits:[],screenshots:[],browserErrors:[]};
-const b=await chromium.launch({headless:true,channel:process.env.BROWSER_CHANNEL||'chrome',args:['--no-sandbox']});
+const b=await chromium.launch({headless:true,channel:process.env.BROWSER_CHANNEL||'chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
 result.runtime.browser=await b.version();
 const check=async(name,fn)=>{try{await fn();result.checks.push({name,passed:true});console.log('PASS',name)}catch(e){result.checks.push({name,passed:false,error:e.message});console.log('FAIL',name,e.message);throw e}};
 const context=async(width=1440,height=900)=>{const c=await b.newContext({viewport:{width,height},acceptDownloads:true});const p=await c.newPage();p.on('pageerror',e=>result.browserErrors.push(e.message));await p.goto(url);return {c,p}};
 const state=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('release-queue')));
 const idState=async(p,id)=>(await state(p))?.find(x=>x.id===id);
-const shot=async(p,name)=>{const path='docs/arena/images/queue-v07-'+name+'.png';await p.screenshot({path});result.screenshots.push(path)};
+const shot=async(p,name)=>{const path=(process.env.QUEUE_EVIDENCE_PREFIX||'docs/arena/images/queue-v07-')+name+'.png';await p.screenshot({path});result.screenshots.push(path)};
 const audit=async(p,name)=>{await p.waitForTimeout(180);const data=await p.evaluate(auditInterface);result.audits.push({name,...data});console.log('AUDIT',name,JSON.stringify(data.findings||[]))};
 const measured=async(p,name)=>{const data=await p.evaluate(measureWorkspace,{workspace:'#queue',records:'.record',text:'.record strong'});result.measurements.push({name,...data});console.log('MEASURE',name,JSON.stringify(data))};
 try{
@@ -182,4 +182,4 @@ try{
  await check('No browser script errors',async()=>assert.deepEqual(result.browserErrors,[]));
  result.completedAt=new Date().toISOString();result.elapsedSeconds=(Date.parse(result.completedAt)-Date.parse(startedAt))/1000;
 }catch(e){result.error=e.stack;result.completedAt=new Date().toISOString();result.elapsedSeconds=(Date.parse(result.completedAt)-Date.parse(startedAt))/1000;process.exitCode=1}
-finally{await b.close();await fs.writeFile('docs/arena/notes/queue-v07-verification.json',JSON.stringify(result,null,2));console.log('RESULT',JSON.stringify({checks:result.checks,errors:result.browserErrors,startedAt:result.startedAt,completedAt:result.completedAt,elapsedSeconds:result.elapsedSeconds}))}
+finally{await b.close();await fs.writeFile((process.env.QUEUE_REPORT||'docs/arena/notes/queue-v07-verification.json'),JSON.stringify(result,null,2));console.log('RESULT',JSON.stringify({checks:result.checks,errors:result.browserErrors,startedAt:result.startedAt,completedAt:result.completedAt,elapsedSeconds:result.elapsedSeconds}))}

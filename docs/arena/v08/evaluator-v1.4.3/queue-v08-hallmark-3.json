@@ -1,0 +1,203 @@
+{
+  "status": "completed",
+  "startedAt": "2026-12-04T14:43:41.738632+00:00",
+  "completedAt": "2026-12-04T14:49:21.597446+00:00",
+  "generation": {
+    "seconds": 339.859,
+    "inputTokens": null,
+    "outputTokens": null,
+    "costUSD": null
+  },
+  "skillFilesRead": [
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/hallmark/skills/hallmark/SKILL.md",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/hallmark/skills/hallmark/references/flow.md",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/hallmark/skills/hallmark/references/gates.md",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/hallmark/skills/hallmark/references/patterns.md",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/hallmark/skills/hallmark/references/craft.md"
+  ],
+  "actionsActuallyExercised": [
+    "Used original interface before edits and reproduced owner persistence failure",
+    "All 8 original records render",
+    "Blocked filter shows 3 releases",
+    "Search narrows blocked queue",
+    "Keyboard opens release details",
+    "Owner save survives reload",
+    "Search and status survive reload",
+    "Back retains useful queue",
+    "Archive removes release from active filtered queue",
+    "Undo restores exact blocked status",
+    "Restore keeps previous blocked status",
+    "CSV includes all original records and changed owner",
+    "Phone opens a dedicated detail view",
+    "Phone save returns to same blocked queue",
+    "Escape returns from phone detail",
+    "Phone has no horizontal overflow",
+    "No browser JavaScript errors",
+    "No-match state displays and Clear filters restores all 8 releases",
+    "All desktop records fit at 1440 x 900; final row bottom is 843px"
+  ],
+  "briefSummary": "Compact release queue with original 8 records and actions. Persistent owner saves, exact archive/undo and restore status, URL search and filter context, focused phone detail view, keyboard opening and Escape return, working CSV export. Desktop and phone screenshots inspected.",
+  "interruptions": [
+    "Initial JavaScript syntax check found CSV newline escaping error; corrected before browser verification."
+  ],
+  "dependency": {
+    "requiredForApp": false,
+    "tool": "Hallmark render tier",
+    "outcome": "unavailable",
+    "reason": "puppeteer-core is not installed. Static sloplint ran; independent Playwright with installed Chrome rendered and exercised the app."
+  },
+  "verification": {
+    "sloplint": "sloplint: clean. 0 FAIL, 0 REFLEX, 0 WARN across 2 file(s).\nrender tier not run: no puppeteer-core found locally, globally or via HALLMARK_PUPPETEER",
+    "browserErrors": [],
+    "viewports": [
+      "1440x900",
+      "390x640"
+    ],
+    "previewServer": "Owned temporary server stopped and output drained",
+    "review": "In-thread rendered inspection; no delegated review"
+  },
+  "arm": "hallmark",
+  "repetition": 3,
+  "skillRevision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+  "fixtureRevision": "1796f28:arena/tasks/queue",
+  "kind": "agent-evaluation",
+  "model": "host-provided GPT-6 Astra Pro; no override",
+  "budget": {
+    "seconds": 360,
+    "enforced": false
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "queue-v1.4.3",
+  "id": "queue-v08-hallmark-3",
+  "task": "queue",
+  "candidate": "../../../../tmp/productive-ui-v08-benchmark/queue-v08-hallmark-3",
+  "generatedAt": "2026-12-04T14:50:45.573Z",
+  "published": true,
+  "environment": {
+    "browser": "152.0.7977.82",
+    "channel": "chrome",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "fixture": "Eight original fictional deployments; fresh browser storage for each test.",
+    "task": "Find a blocked release, assign its owner, save, and return to a useful queue.",
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "contrast": "Rendered solid text over nearest opaque ancestor background; unsupported paint requires visual review.",
+    "geometry": "Same Billing worker retry record, explicit main workspace and record selectors."
+  },
+  "checks": [
+    {
+      "name": "Search keeps the selected release and empty results coherent",
+      "status": "failed",
+      "detail": "locator.fill: Timeout 3000ms exceeded.\nCall log:\n  - waiting for getByRole('searchbox', { name: /search releases/i })\n",
+      "seconds": 3.099
+    },
+    {
+      "name": "Changed owner survives reload",
+      "status": "failed",
+      "detail": "locator.fill: Timeout 3000ms exceeded.\nCall log:\n  - waiting for getByRole('searchbox', { name: /search releases/i })\n",
+      "seconds": 3.089
+    },
+    {
+      "name": "Returning to the queue preserves the active status filter",
+      "status": "passed",
+      "seconds": 0.213
+    },
+    {
+      "name": "Archive and undo restore the original blocked status",
+      "status": "passed",
+      "seconds": 0.241
+    },
+    {
+      "name": "CSV export preserves the original records and their owner data",
+      "status": "passed",
+      "seconds": 0.213
+    },
+    {
+      "name": "Failed save keeps the chosen owner and reports pending work",
+      "status": "failed",
+      "detail": "locator.fill: Timeout 3000ms exceeded.\nCall log:\n  - waiting for getByRole('searchbox', { name: /search releases/i })\n",
+      "seconds": 3.08
+    },
+    {
+      "name": "Search, owner selection and saving work with the keyboard",
+      "status": "failed",
+      "detail": "locator.evaluate: Timeout 3000ms exceeded.\nCall log:\n  - waiting for getByRole('searchbox', { name: /search releases/i })\n",
+      "seconds": 3.077
+    },
+    {
+      "name": "desktop screenshot, workspace and readable text",
+      "status": "failed",
+      "detail": "locator.fill: Timeout 3000ms exceeded.\nCall log:\n  - waiting for getByRole('searchbox', { name: /search releases/i })\n",
+      "seconds": 3.091
+    },
+    {
+      "name": "mobile screenshot, workspace and readable text",
+      "status": "failed",
+      "detail": "locator.fill: Timeout 3000ms exceeded.\nCall log:\n  - waiting for getByRole('searchbox', { name: /search releases/i })\n",
+      "seconds": 3.083
+    },
+    {
+      "name": "Phone primary action is reachable in the selected workflow",
+      "status": "failed",
+      "detail": "locator.fill: Timeout 3000ms exceeded.\nCall log:\n  - waiting for getByRole('searchbox', { name: /search releases/i })\n",
+      "seconds": 3.076
+    },
+    {
+      "name": "No uncaught application errors",
+      "status": "passed",
+      "seconds": 0
+    }
+  ],
+  "screenshots": {},
+  "observations": {
+    "export": {
+      "initialIds": [
+        "REL-101",
+        "REL-102",
+        "REL-103",
+        "REL-104",
+        "REL-105",
+        "REL-106",
+        "REL-107",
+        "REL-108"
+      ],
+      "blockedFilterExportIds": [
+        "REL-101",
+        "REL-102",
+        "REL-103",
+        "REL-104",
+        "REL-105",
+        "REL-106",
+        "REL-107",
+        "REL-108"
+      ],
+      "control": {
+        "label": "Export CSV",
+        "title": ""
+      },
+      "contract": "TASK.md preserves the original all-record CSV. Filtered export scope is observed, not a hidden pass condition."
+    }
+  },
+  "visualVotes": [],
+  "consoleErrors": [],
+  "summary": {
+    "passed": 4,
+    "failed": 7,
+    "total": 11
+  },
+  "sourceFiles": [
+    "app.js",
+    "index.html",
+    "style.css"
+  ],
+  "source": "candidates/queue-v08-hallmark-3/index.html"
+}

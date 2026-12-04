@@ -30,13 +30,69 @@ These are current positioning summaries from each project's own repository, read
 
 For a focused browser-platform question, a Stitch project, a standalone editorial diagram, or a deep Apple HIG audit, the corresponding specialist provides useful dedicated material. Productive UI's core sends the agent to current authoritative documentation for the specific API or platform it is implementing.
 
-## The installed v0.7 result
+## The installed v08 result
 
-A fresh agent received the actual installed skill and one ordinary-language festival brief. It chose the visual direction, six fictional screenings and original poster art, then built a working programme and saved personal day. The user supplied **zero routine design decisions**. The experiment records the implementation and evidence-preparation interval (22 minutes), its own corrections, a later verifier-portability request and two independent-review repair requests.
+[MEND](studies/repair-cafe/experiment.md) records four separate fresh-builder contexts with ordinary requests. The initial product took **657.446 seconds**. The second run took **602.421 seconds** and independently introduced a duration-preserving shared free-slot suggestion: conflict correction falls from four control operations to three, and editor overflow at 390 × 664 falls from 122 px to zero. The **1,279.952-second** third run puts handover notes directly in the schedule and widens 320 px titles, retaining its 68 assertions and observed density tradeoffs.
 
-The independent case review progressed **92 → 100/100** after correcting action-name consistency and short-phone feedback placement. It exercised real overlaps, one-action resolution, persistence, return, keyboard and failed-storage recovery. The [exact brief, first output and intervention record](studies/festival/experiment.md), [original installed source](studies/festival/evidence/installed-skill-source/manifest.json), [independent review](reviews/v07/festival-review.md) and [public GitHub installation](installation-check.json) are available together.
+The [fourth run](studies/repair-cafe/fourth/run.json), **1,528.688 seconds**, preserves all six entered sessions and Undo history while refining the dated entry and handover editor. At 390 × 844, the first session moves from y282.09 to y181.69. The final replay passes 21 operational groups and three file-delivery checks, including actual CSV/HTML, storage failure/retry and retained note drafts. Exact source, input skill, ordinary brief, intermediate failures and screenshots are public. [Fourth decisions](studies/repair-cafe/fourth/DECISIONS.md) · [Verification](studies/repair-cafe/fourth/verification.json) · [Registration and input](studies/repair-cafe/iteration-4/protocol.md).
 
-This is an unpaired current-skill experiment. The historical matched Arena pilot remains separately identified below.
+The installed guidance now treats operational identity as compact shared columns or grouped facts, and includes a worked support-inbox example for the next improvement. A separate [ordinary queue continuation](arena/v08/feedback/queue-evolution/README.md) demonstrates that workflow: one fresh agent chose counted scopes, next/previous matching releases, draft continuity and a more compact phone task without receiving the previous review's diagnosis. Its 905.115975 seconds are additional effort on the existing 287.773-second product.
+
+## Matched comparison with every requested project
+
+The [v08 batch](arena/v08/protocol.md) declares three independent attempts for each of eleven arms: no skill, Productive UI, and all nine projects above. Builders receive the same eight-record task, model, tools and requested 360-second target. The 360 seconds is a requested target, not an enforced execution cutoff; every actual duration and attempt is retained. [Current results](arena/v08/results.json).
+
+The queue's eleven gates cover concrete user outcomes. Visual judging uses anonymous first-frame and selected-state images, including completed artifacts with failed gates. Functional failures and repeated errors from the same root cause remain individually inspectable. A service-dependent run records the actual missing capability without fabricating an output. Each specialist is evaluated within its documented setup and this particular task.
+
+## Observed original batch
+
+All 33 attempts are complete: 30 rendered products and three Stitch service dependency outcomes. The same queue-v1.4.5 evaluator replays all rendered outputs. Each result below is the count of the eleven declared task gates.
+
+| Arm | Trial 1 | Trial 2 | Trial 3 |
+| --- | ---: | ---: | ---: |
+| No skill | 8/11 | 9/11 | 8/11 |
+| Productive UI | 11/11 | 11/11 | 11/11 |
+| Modern Web Guidance | 9/11 | 10/11 | 10/11 |
+| Stitch skills | Dependency unavailable | Dependency unavailable | Dependency unavailable |
+| Jakub skills | 9/11 | 10/11 | 10/11 |
+| Taste skill | 9/11 | 9/11 | 9/11 |
+| Impeccable | 9/11 | 9/11 | 10/11 |
+| UI UX Pro Max | 10/11 | 9/11 | 9/11 |
+| Hallmark | 11/11 | 10/11 | 10/11 |
+| Diagram Design | 9/11 | 10/11 | 10/11 |
+| Apple Design | 10/11 | 10/11 | 10/11 |
+
+Original Productive UI passes all eleven outcomes in all three runs. The first independent reviewer places the original reviewed candidate fifth of ten for both visual craft and task clarity. The visual winner was Diagram Design. [Original results](arena/v08/results.json) · [First votes](reviews/v08/acceptance-1/anonymous-votes.json).
+
+## Separate feedback and continuation
+
+| Cohort | Recorded effort | Shared eleven-outcome evaluator | Independent image preference |
+|---|---|---|---|
+| [Visual-direction feedback](arena/v08/feedback/visual-direction/batch.json) | Three fresh generations: 398.514424, 346.885 and 370.479 seconds | 11/11 each | Review 2's repetition 2 ranks third visually, ninth for clarity. Review 3's repetition 3 ranks second in both. |
+| [Task-recognition feedback](arena/v08/feedback/task-recognition/batch.json) | One fresh generation: 287.773 seconds | 11/11 | An additional eleventh candidate in review 3; tenth visually and tenth for clarity. |
+| [Ordinary queue continuation](arena/v08/feedback/queue-evolution/batch.json) | One continuation: 905.115975 additional seconds, no time cap | 11/11 | Added to the preceding eleven candidates in review 4; frozen vote: first for task clarity, fourth visually. Overall verdict in progress. |
+
+The second reviewer preferred the no-skill candidate visually and Diagram Design for task clarity. The third preferred Diagram Design in both rankings. Its Productive UI visual-direction output scored 84/100 after actual operations; the task-facts output scored 74/100. The task-facts result's original prose rank of ninth was corrected to the frozen arrays' tenth. [Second votes](reviews/v08/acceptance-2/anonymous-votes.json) · [Third votes](reviews/v08/acceptance-3/anonymous-votes.json) · [Third criterion ledger](reviews/v08/acceptance-3/criterion-ledger.md).
+
+The continuation's matched phone task requires **2 → 1** navigation actions to reach the next matching blocked release. Its owner input moves from **y365.84 → y273.80**, with **4 → 5** complete records on entry. Unsaved session drafts survive navigation and reload; Discard restores the saved owner. The exact original builder record and evaluator adapter are retained. [Builder run](arena/v08/feedback/queue-evolution/builder-run.json) · [Decisions](arena/v08/feedback/queue-evolution/DECISIONS.md) · [Verification](arena/v08/feedback/queue-evolution/verification.json).
+
+Review 4's frozen vote puts the ordinary continuation first for task clarity and fourth visually. Productive UI visual-direction repetition 3 is second in both; Diagram Design is first visually and fifth for clarity. C/H/L complete the actual owner/save/reload, archive/Undo and eight-record CSV tasks at desktop and phone before identity reveal. [Frozen votes and actual workflow scope](reviews/v08/acceptance-4/anonymous-votes.json) · [Identity mapping](reviews/v08/acceptance-4/identity-reveal.json).
+
+The original 33 attempts, three feedback generations, one task-facts generation and one continuation are separate experiments. Their source snapshots, actual durations and first outputs remain individually inspectable.
+
+## Independent switching decision
+
+The three completed cold reviewers each answer **No / No / Yes** to the stated adoption questions:
+
+| Review | Choose it as the sole default | Ordinary novice brief reaches world-class quality | Consequential autonomous follow-up with entered work preserved |
+|---|---|---|---|
+| [1](reviews/v08/acceptance-1/judgments.json) | No | No | Yes |
+| [2](reviews/v08/acceptance-2/judgments.json) | No | No | Yes |
+| [3](reviews/v08/acceptance-3/judgments.json) | No | No | Yes |
+
+These judgments identify the current reason to adopt: delegate a complete product task and its next useful iteration, then assess the actual result in your application. The completed reviewers retained competing skills and found uneven visual/task quality across ordinary generations. Review 3 scored MEND continued 86, Atlas iteration 5 at 80, Kanso iteration 5 at 78, Squoosh iteration 2 with accessibility finish at 88, and the curated Margin/Afterimage examples at 92 each. [Version mapping and complete third score table](reviews/v08/README.md#third-review-actual-scores) · [Original criterion observations](reviews/v08/acceptance-3/criterion-ledger.md).
+
+Later Atlas, Kanso, MEND, queue and showcase repairs have separate before/after records. Review 4 is operating those later artifacts; its final acceptance answers remain in progress. [Current review and iteration index](reviews/v08/README.md).
 
 ## The evidence to use for a switching decision
 
@@ -50,7 +106,7 @@ For a matched experiment, record the model, tools, brief, fixture, time budget, 
 4. Visual preference at actual desktop and phone size.
 5. Whether a subsequent request improves the same product coherently.
 
-The [Arena protocol](../arena/protocol.md) publishes the comparison procedure. Its original pilot covers no skill, Productive UI, and Impeccable; the registry covers all nine projects. Later Queue improvements are development iterations with their own recorded effort.
+The [v08 protocol](arena/v08/protocol.md) publishes the repeated comparison procedure and original evaluator corrections. The earlier pilot and direct Queue design refinements retain their own identities and effort records.
 
 ## Make it your default
 

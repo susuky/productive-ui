@@ -1,0 +1,85 @@
+--- a/packages/domain/wellness.ts
++++ b/packages/domain/wellness.ts
+@@ -3,7 +3,7 @@
+ export const median=(xs:number[])=>{const s=xs.filter(Number.isFinite).sort((a,b)=>a-b),m=Math.floor(s.length/2);return s.length?(s.length%2?s[m]:(s[m-1]+s[m])/2):null;};
+ const clip=(x:number,a:number,b:number)=>Math.min(b,Math.max(a,x));
+ const valid=(x:unknown):x is number=>typeof x==='number'&&Number.isFinite(x);
+-export type Night={date:string;source:string;startAt:string;endAt:string;minutes:number|null;observedMinutes?:number|null;unknownMinutes?:number;hrv:number|null;rhr:number|null;skinTemperature?:number|null;respiratoryRate?:number|null;bedMinutes:number;wakeMinutes:number;coverage?:number;id?:string;hrvSource?:string;rhrSource?:string;sleepSourceKey?:string;hrvSourceKey?:string;rhrSourceKey?:string;skinTemperatureSourceKey?:string;respiratoryRateSourceKey?:string};
++export type Night={date:string;source:string;startAt:string;endAt:string;minutes:number|null;observedMinutes?:number|null;unknownMinutes?:number;hrv:number|null;rhr:number|null;skinTemperature?:number|null;respiratoryRate?:number|null;bedMinutes:number;wakeMinutes:number;coverage?:number;id?:string;hrvRecordId?:string;rhrRecordId?:string;hrvMetric?:string;hrvSource?:string;rhrSource?:string;sleepSourceKey?:string;hrvSourceKey?:string;rhrSourceKey?:string;skinTemperatureSourceKey?:string;respiratoryRateSourceKey?:string};
+ export type RecoveryObservation=Omit<Night,'startAt'|'bedMinutes'|'wakeMinutes'>;
+ export type RecoveryMode='complete'|'partial'|'baseline_needed';
+ export type RecoveryInput='hrv'|'rhr'|'sleep';
+--- a/packages/domain/recovery-health.ts
++++ b/packages/domain/recovery-health.ts
+@@ -106,7 +106,7 @@
+         return {date:endDate,source:sleepSource+'|'+(hrvSourceKey||'')+'|'+(rhrSourceKey||''),sleepSourceKey:sleepSource,hrvSourceKey,rhrSourceKey,
+             skinTemperatureSourceKey:temperature.source,respiratoryRateSourceKey:respiration.source,
+             startAt:d.startAt,endAt:d.endAt,minutes:display.totalAsleepMs!==null?display.totalAsleepMs/60000:null,observedMinutes:display.asleepMs!==null?display.asleepMs/60000:null,unknownMinutes:display.unknownMs/60000,
+-            hrv:measuredHrv,rhr:rhrRow?.data.value??null,hrvSource:hrvRow?sourceName(hrvRow.data):undefined,rhrSource:rhrRow?sourceName(rhrRow.data):undefined,
++            hrv:measuredHrv,rhr:rhrRow?.data.value??null,hrvRecordId:nightHrv?.id??(hrv.length===1?hrv[0].id:!hrv.length&&directHrv.length<=1?direct?.id:undefined),rhrRecordId:rhrRow?.id,hrvMetric:hrvRow?.data.metric,hrvSource:hrvRow?sourceName(hrvRow.data):undefined,rhrSource:rhrRow?sourceName(rhrRow.data):undefined,
+             skinTemperature:temperature.value,respiratoryRate:respiration.value,
+             bedMinutes:clock(d.startAt,timezone),wakeMinutes:clock(d.endAt,timezone),coverage:nightHrv?.data.coverageRatio??coverage.coverageRatio,id:row.id};
+     });
+--- a/apps/web/src/pages/DailyHealthDetail.tsx
++++ b/apps/web/src/pages/DailyHealthDetail.tsx
+@@ -78,7 +78,9 @@
+     const source=recovery?(samsungEnergy?'Samsung Health':'Atlas'):morningDetail?(morningReading&&healthSourceName({provider:morningReading.source})):metric==='hrv'?view.night?.hrvSource:view.night?.rhrSource;
+     const measuredAt=morningDetail?morningReading?.measuredAt:recovery&&morning?view.morning?.measuredAt:view.night?.endAt;
+     const pending=samsungEnergy?c('尚無當日 Samsung 活力分數','No Samsung Energy Score for this date','当日のSamsungエナジースコアなし'):recovery?recoveryPendingText(view):morningDetail?c('尚無當日晨間 HRV','No morning HRV for this date','当日の朝のHRVなし'):metric==='hrv'?nightHrvPendingText(view.rows,view.night):c('這晚尚無靜息心率','No resting heart rate for this night','この夜の安静時心拍なし');
+-    const individualReadings='#/body/vitals?metric='+metric+'&date='+readingDay+dayContextQuery+(morningReading?'&record='+encodeURIComponent(morningReading.id):'');
++    const readingMetric=metric==='hrv'&&!morningDetail?(view.night?.hrvMetric||'hrv'):metric;
++    const readingRecord=morningReading?.id||(metric==='hrv'&&!morningDetail?view.night?.hrvRecordId:metric==='rhr'?view.night?.rhrRecordId:undefined);
++    const individualReadings='#/body/vitals?metric='+readingMetric+'&date='+readingDay+dayContextQuery+(readingRecord?'&record='+encodeURIComponent(readingRecord):'');
+     return <div className="wellness daily-health-detail">
+         <HealthNavigation title={label} backHref={backHref} active={recovery?'recovery':'night'} day={day} onDevice={()=>ctx.modal(c('裝置與同步','Devices & sync','デバイスと同期'),<HealthDeviceStatus ctx={ctx}/>)} actions={<div className="wellness-date-row"><div className="wellness-date"><button aria-label={c('前一天','Previous day','前日')} onClick={()=>change(dayMove(day,-1))}><Icon name="arrow" size={16}/></button><span className="wellness-date-picker"><span aria-hidden="true">{from.slice(0,4)===day.slice(0,4)?from.slice(5).replace('-','/')+' – '+day.slice(5).replace('-','/'):from.replaceAll('-','/')+' – '+day.replaceAll('-','/')}</span><Icon name="calendar" size={16}/><input aria-label={c('期間結束日期','Range end date','期間の終了日')} type="date" value={day} max={today()} onChange={e=>{if(e.target.value)change(e.target.value);}}/></span><button aria-label={c('後一天','Next day','翌日')} disabled={day>=today()} onClick={()=>change(dayMove(day,1))}><Icon name="arrow" size={16}/></button></div>{day!==today()&&<Button kind="text small" onClick={()=>change(today())}>{c('今天','Today','今日')}</Button>}</div>}/>
+         {scoped.failed?<div className="error-box" role="alert">{c('健康資料讀取失敗','Could not load health data','健康データを読み込めません')}<Button onClick={scoped.retry}>{c('重試','Retry','再試行')}</Button></div>:ctx.repo.readScopedView&&!scoped.rows?<progress aria-label={c('讀取健康資料','Loading health data','健康データを読み込み中')}/>:<>
+--- a/apps/web/src/pages/Body.tsx
++++ b/apps/web/src/pages/Body.tsx
+@@ -247,7 +247,7 @@
+         this.requestedRecord = scoped ? requested || undefined : row?.id;
+         this.coachRecordId = row?.id;
+         this.explicitUrl = !!url || !!this.requestedRecord;
+-        this.state = this.visibleView(row ? this.viewForRecord(row, fallback, scoped) : url || fallback, scoped);
++        this.state = this.visibleView(row ? this.viewForRecord(row, url || fallback, scoped) : url || fallback, scoped);
+         this.owner = { repo: p.ctx.repo, userId: p.ctx.user.id, generation: p.ctx.privacyGeneration ?? 0 };
+     }
+     private visibleView = ({ tab, metric, days, from, to }: BodyReadingView, scoped: boolean): BodyReadingView => ({
+@@ -258,7 +258,7 @@
+         return {
+             ...view,
+             tab: row.kind === 'sleep' ? 'sleep' : row.kind === 'body_journal' ? 'journal' : row.data.metric === 'grip_strength' ? 'grip' : VITAL_METRICS.includes(row.data.metric) ? 'vitals' : 'measurements',
+-            metric: row.data.metric || 'weight', ...(scoped && validDate(day) ? { days: 'custom', from: day, to: day } : { days: 'all', from: '', to: '' }),
++            metric: row.data.metric || 'weight', ...(validDate(day) && validDate(view.from) && validDate(view.to) && day >= view.from && day <= view.to ? { days: view.days, from: view.from, to: view.to } : scoped && validDate(day) ? { days: 'custom', from: day, to: day } : { days: 'all', from: '', to: '' }),
+         };
+     };
+     private loadSleepSignals = async (row:RecordRow) => {
+@@ -429,7 +429,7 @@
+             this.requestedRecord = scoped ? requested || undefined : row?.id;
+             this.exactRequest = undefined; this.detailRequest = undefined; this.pendingRecord = undefined;
+             this.coachRecordId = row?.id;
+-            const view = row ? this.viewForRecord(row, this.state, scoped) : url || { ...this.state, ...(BODY_TABS.includes(tab) ? { tab } : {}) };
++            const view = row ? this.viewForRecord(row, url || this.state, scoped) : url || { ...this.state, ...(BODY_TABS.includes(tab) ? { tab } : {}) };
+             const readable = this.visibleView(bodyReadingView(view, this.state), scoped);
+             if (scoped && requested) void this.openRequested(requested, readable.tab);
+             this.setState({ ...readable, sleepRecordId: undefined }, () => {
+--- a/apps/web/src/lib/presentation.ts
++++ b/apps/web/src/lib/presentation.ts
+@@ -4,6 +4,7 @@
+ import { coachText as c } from './coach-copy.ts';
+ import { getPreferences, measurement, dateTime } from './preferences.ts';
+ import { METRICS } from '../../../../packages/domain/types.ts';
++import { ATLAS_HEALTH_METRICS } from '../../../../packages/domain/health-metrics.ts';
+ import { NUTRIENTS } from '../../../../packages/domain/nutrient-registry.ts';
+ 
+ export const isProvenanceField = (key: string): boolean => (/^(source|provider|provenance|origin|transport)/i.test(key) || /Sources?(?:[A-Z]|$)/.test(key) || ['receivedAt', 'latestReceivedAt', 'scheduleVersion'].includes(key));
+@@ -107,6 +108,10 @@
+ const userText = new Set(['name', 'nameSnapshot', 'note', 'content', 'equipment', 'aliases', 'family', 'measurementPoint', 'title', 'reason', 'discomfort', 'point', 'muscle', 'method', 'measurementWindow']);
+ export function displayValue(value: any, key = '', context?: any): string {
+     if (value == null || value === '') return '—';
++    if (key === 'metric' && typeof value === 'string') {
++        const metric = ATLAS_HEALTH_METRICS.find(item => item[0] === value);
++        if (metric) return t(metric[1]);
++    }
+     if (key === 'comparisonConditions' && typeof value === 'object') {
+         const names: Record<string, string> = { rom: c('活動範圍', 'Range of motion', '可動域'), romNote: c('範圍備註', 'Range note', '可動域のメモ'), variation: c('變化式', 'Variation', 'バリエーション'), equipment: c('器材', 'Equipment', '器具'), gear: c('裝備', 'Gear', '装備'), tempo: c('節奏', 'Tempo', 'テンポ'), pauseSeconds: c('停頓', 'Pause', 'ポーズ') };
+         return Object.entries(names).flatMap(([field, label]) => {

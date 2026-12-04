@@ -1,0 +1,72 @@
+import * as React from 'react';
+import type { UIContext } from '../lib/context.ts';
+import { latestPreference } from '../../../../packages/domain/preferences.ts';
+import { id } from '../../../../packages/domain/types.ts';
+import { Button, Icon } from './ui.tsx';
+import { coachText as c } from '../lib/coach-copy.ts';
+import './OverviewBlocks.css';
+
+type Width = 3 | 4 | 6 | 12;
+type Entry = { id: string; width: Width; hidden?: boolean };
+type BlockProps = { blockId: string; title: string; width: Width; children: React.ReactNode };
+export function OverviewBlock({children}:BlockProps){return <>{children}</>;}
+const widths:Width[]=[3,4,6,12];
+export function reconcileOverviewBlocks(defaults:Entry[],saved:unknown):Entry[]{
+    const byId=new Map(defaults.map(b=>[b.id,b])), result:Entry[]=[];
+    if(Array.isArray(saved))for(const item of saved){
+        if(!item||typeof item.id!=='string'||!byId.has(item.id))continue;
+        const original=byId.get(item.id)!;byId.delete(item.id);
+        result.push({id:item.id,width:widths.includes(item.width)?item.width:original.width,hidden:item.hidden===true});
+    }
+    return [...result,...byId.values()];
+}
+export function moveOverviewBlock(items:Entry[],from:string,to:string){
+    const a=items.findIndex(x=>x.id===from),b=items.findIndex(x=>x.id===to);
+    if(a<0||b<0||a===b)return items;
+    const next=items.slice(),[item]=next.splice(a,1);next.splice(b,0,item);return next;
+}
+export function OverviewBlocks({ctx,children,heading,settings}:{ctx:UIContext;children:React.ReactNode;heading:(action:React.ReactNode)=>React.ReactNode;settings?:React.ReactNode}){
+    const blocks=React.Children.toArray(children).filter((child):child is React.ReactElement<BlockProps>=>React.isValidElement<BlockProps>(child)&&typeof child.props.blockId==='string');
+    const byId=new Map(blocks.map(b=>[b.props.blockId,b])),defaults=blocks.map(b=>({id:b.props.blockId,width:b.props.width}));
+    const preference=latestPreference(ctx.rows.filter(r=>r.userId===ctx.user.id),'overview_layout');
+    const [draft,setDraft]=React.useState<Entry[]|null>(null),[busy,setBusy]=React.useState(false),[error,setError]=React.useState('');
+    const drag=React.useRef<string|null>(null),prefId=React.useRef(id()),latest=React.useRef(ctx);latest.current=ctx;
+    React.useEffect(()=>{setDraft(null);setBusy(false);setError('');prefId.current=id();},[ctx.user.id,ctx.repo,ctx.privacyGeneration]);
+    const editing=draft!==null;
+    React.useEffect(()=>{if(editing)void Promise.all([import('../../../../packages/domain/validate.ts'),import('../../../../packages/domain/training-workflow.ts')]).catch(()=>{});},[editing]);
+    const layout=reconcileOverviewBlocks(defaults,draft??preference?.data.blocks),visible=layout.filter(b=>!b.hidden),hidden=layout.filter(b=>b.hidden);
+    const composed=['workout','recovery','sleep','hrv','rhr','quick'].every(id=>byId.has(id))&&layout.every((item,index)=>item.id===defaults[index]?.id&&item.width===defaults[index]?.width&&!item.hidden);
+    const mutate=(fn:(items:Entry[])=>Entry[])=>{if(!busy)setDraft(fn(layout));};
+    const save=async()=>{
+        if(busy)return;setBusy(true);setError('');
+        try{
+            // Keep settings of temporarily unavailable modules (e.g. a chart without records).
+            const retained=Array.isArray(preference?.data.blocks)?preference!.data.blocks.filter((item:Entry)=>!byId.has(item.id)):[];
+            await ctx.write('preferences',{key:'overview_layout',blocks:[...layout,...retained]},preference?.id||prefId.current,false,preference?.revision);
+            if(latest.current.user.id===ctx.user.id&&latest.current.repo===ctx.repo){setDraft(null);ctx.toast(c('已儲存','Saved','保存しました'));}
+        }catch(e:any){setError(e.message);}finally{setBusy(false);}
+    };
+    return <>
+        {heading(editing?<><Button kind="text" disabled={busy} onClick={()=>{setDraft(null);setError('');}}>{c('取消','Cancel','キャンセル')}</Button><Button kind="primary" disabled={busy} aria-busy={busy} onClick={()=>void save()}>{busy?c('儲存中…','Saving…','保存中…'):c('完成','Done','完了')}</Button></>:<Button kind="text icon" aria-label={c('編輯總覽','Edit overview','概要を編集')} title={c('編輯總覽','Edit overview','概要を編集')} onClick={()=>{setDraft(layout);setError('');}}><Icon name="edit" size={20}/></Button>)}
+        {editing&&<div className="overview-layout-settings">{settings}<Button kind="text" disabled={busy} onClick={()=>setDraft(defaults)}>{c('重設版面','Reset layout','レイアウトをリセット')}</Button>{error&&<span role="alert">{error}</span>}</div>}
+        <div className={'overview-block-grid'+(composed?' has-dashboard-composition':'')+(editing?' is-editing':'')} data-overview-block-grid>
+            {visible.map((entry,index)=>{
+                const block=byId.get(entry.id)!;
+                return <div key={entry.id} className="overview-layout-block" data-overview-block={entry.id} data-width={entry.width}
+                    onDragOver={editing?e=>{e.preventDefault();e.dataTransfer.dropEffect='move';}:undefined}
+                    onDrop={editing?e=>{e.preventDefault();const from=drag.current||e.dataTransfer.getData('text/plain');mutate(items=>moveOverviewBlock(items,from,entry.id));drag.current=null;}:undefined}>
+                    {editing&&<div className="overview-block-tools">
+                        <button type="button" draggable={!busy} disabled={busy} aria-label={c('拖曳','Drag','ドラッグ')+' '+block.props.title} className="overview-block-handle" onDragStart={e=>{drag.current=entry.id;e.dataTransfer.setData('text/plain',entry.id);e.dataTransfer.effectAllowed='move';}} onDragEnd={()=>drag.current=null}>⠿</button>
+                        <strong>{block.props.title}</strong>
+                        <button type="button" aria-label={c('往前移動','Move earlier','前へ移動')} disabled={busy||index===0} onClick={()=>mutate(items=>moveOverviewBlock(items,entry.id,visible[index-1].id))}>↑</button>
+                        <button type="button" aria-label={c('往後移動','Move later','後へ移動')} disabled={busy||index===visible.length-1} onClick={()=>mutate(items=>moveOverviewBlock(items,entry.id,visible[index+1].id))}>↓</button>
+                        <select disabled={busy} aria-label={block.props.title+' '+c('寬度','Width','幅')} value={entry.width} onChange={e=>mutate(items=>items.map(b=>b.id===entry.id?{...b,width:Number(e.target.value) as Width}:b))}><option value={3}>¼</option><option value={4}>⅓</option><option value={6}>½</option><option value={12}>1</option></select>
+                        <button type="button" disabled={busy} aria-label={c('隱藏','Hide','非表示')+' '+block.props.title} onClick={()=>mutate(items=>items.map(b=>b.id===entry.id?{...b,hidden:true}:b))}><Icon name="close" size={15}/></button>
+                    </div>}
+                    {block}
+                </div>;
+            })}
+        </div>
+        {editing&&hidden.length>0&&<div className="overview-hidden-blocks">{hidden.map(entry=><Button key={entry.id} disabled={busy} kind="text" onClick={()=>mutate(items=>items.map(b=>b.id===entry.id?{...b,hidden:false}:b))}><Icon name="plus" size={16}/>{byId.get(entry.id)?.props.title}</Button>)}</div>}
+    </>;
+}

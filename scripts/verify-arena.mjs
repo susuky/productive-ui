@@ -23,7 +23,7 @@ try{
   try{
    await page.goto('file://'+resolve(root,'arena/index.html'));
    assert.equal(await page.locator('#run-select option').count(),reports.length);
-   for(let i=0;i<reports.length;i++){await page.locator('#run-select').selectOption(String(i));assert.ok(await page.locator('.score strong').innerText());assert.ok(await page.locator('.run-setup').count());assert.equal(await page.locator('.shots img').evaluateAll(images=>images.every(i=>i.complete&&i.naturalWidth>0)),true)}
+   for(let i=0;i<reports.length;i++){await page.locator('#run-select').selectOption(String(i));assert.ok(await page.locator('.score strong').innerText());assert.ok(await page.locator('.run-setup').count());await page.waitForFunction(()=>[...document.querySelectorAll('.shots img')].every(i=>i.complete&&i.naturalWidth>0))}
    const pending=page.waitForEvent('download');await page.locator('#download').click();const exported=JSON.parse(await contents(await pending));assert.equal(exported.length,reports.length);
   }finally{await context.close()}
  });
@@ -47,24 +47,24 @@ try{
    }finally{await context.close()}
   }
  });
- await check('Blind review gates failed runs and supports desktop, phone and vote export',async()=>{
+ await check('Blind review matches experimental conditions, includes failed gates, and records state and vote',async()=>{
   const {page,context}=await pageAt({width:1440,height:900});
   try{
-   const inputs=reports.filter(r=>r.kind==='agent-evaluation').slice(0,2);
+   const inputs=reports.filter(r=>r.kind==='agent-evaluation'&&r.evaluatorRevision==='queue-v1.4.5').slice(0,2);
    assert.equal(inputs.length,2);
    // Isolated component fixtures; never written to the public run data.
-   let data=inputs.map(r=>({...r,summary:{passed:10,failed:1,total:11}}));
+   let data=inputs.map((r,i)=>({...r,evaluatorRevision:'different-'+i,summary:{passed:10,failed:1,total:11}}));
    await page.route('**/data.js',route=>route.fulfill({contentType:'text/javascript',body:'window.ARENA_RESULTS = '+JSON.stringify(data)}));
    await page.goto(base+'/arena/');await page.locator('#blind-tab').click();
    assert.ok(await page.locator('#vote-controls').isHidden());assert.equal(await page.locator('#pair img').count(),0);
-   data=inputs.map(r=>({...r,summary:{passed:11,failed:0,total:11}}));
+   data=inputs.map(r=>({...r,summary:{passed:10,failed:1,total:11}}));
    await page.reload();await page.locator('#blind-tab').click();assert.equal(await page.locator('#pair img').count(),2);
    assert.ok(await page.locator('#reveal').isDisabled());
    await page.locator('#blind-viewport').selectOption('mobile');
    assert.equal(await page.locator('#pair img').evaluateAll(images=>images.every(i=>i.src.includes('-mobile.png'))),true);
    await page.locator('[data-vote="task"][data-choice="tie"]').click();await page.locator('[data-vote="craft"][data-choice="a"]').click();await page.locator('#reveal').click();
    assert.match(await page.locator('#blind-status').innerText(),/Vote saved/);
-   const pending=page.waitForEvent('download');await page.locator('#export-votes').click();const votes=JSON.parse(await contents(await pending));assert.equal(votes.length,1);assert.equal(votes[0].viewport,'mobile');assert.equal(votes[0].taskPreference,'tie');
+   const pending=page.waitForEvent('download');await page.locator('#export-votes').click();const votes=JSON.parse(await contents(await pending));assert.equal(votes.length,1);assert.equal(votes[0].viewport,'mobile');assert.equal(votes[0].taskPreference,'tie');assert.equal(votes[0].state,'entry');assert.match(await page.locator('#blind-status').innerText(),/10\/11 task checks/);await page.locator('#blind-state').selectOption('active');assert.equal(await page.locator('#pair img').count(),2);
   }finally{await context.close()}
  });
  await check('Report and case have no uncaught application errors',()=>assert.deepEqual(result.consoleErrors,[]));
