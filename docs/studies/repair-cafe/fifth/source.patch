@@ -1,0 +1,194 @@
+--- fourth/index.html
++++ fifth/index.html
+@@ -50,6 +50,22 @@
+       <div class="dialog-foot"><p id="note-message" role="status"></p><div><button type="button" id="cancel-note">Cancel</button><button type="submit" class="primary">Save note</button></div></div>
+     </form>
+   </dialog>
++  <dialog id="overlap-editor" aria-labelledby="overlap-heading">
++    <form id="overlap-form">
++      <div class="dialog-head">
++        <div><p id="overlap-context" class="overlap-context"></p><h2 id="overlap-heading" tabindex="-1"></h2></div>
++        <button type="button" id="close-overlap" class="icon-button" aria-label="Close overlap">×</button>
++      </div>
++      <div class="overlap-body">
++        <fieldset id="overlap-choices"></fieldset>
++        <p id="overlap-note"></p>
++      </div>
++      <div class="dialog-foot">
++        <p id="overlap-message" role="status"></p>
++        <div><button type="button" id="overlap-cancel">Cancel</button><button type="submit" id="overlap-apply" class="primary">Save assignment</button></div>
++      </div>
++    </form>
++  </dialog>
+   <script src="assets/app.js"></script>
+ </body>
+ </html>
+--- fourth/assets/app.js
++++ fifth/assets/app.js
+@@ -34,8 +34,7 @@
+       '<div class="session-info"><h3>'+esc(s.title)+'</h3>'+
+       '<p class="meta"><span class="category cat-'+s.category.toLowerCase()+'"></span><span class="station">'+esc(s.station)+'</span>'+
+       '<button type="button" class="note-toggle" data-notes="'+s.id+'" aria-label="Notes for '+esc(s.title)+'" aria-expanded="'+expanded+'" aria-controls="notes-'+s.id+'">Notes <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button></p></div>'+
+-      '<div class="assignment"><div class="people">'+peopleHTML(s.volunteers)+'</div>'+
+-      (cf.length?'<span class="overlap-note">↔ '+[...new Set(cf.map(c=>c.person.name.split(' ')[0]))].join(', ')+' also on '+cf.map(c=>esc(c.session.title)).join('; ')+'</span>':'')+'</div>'+
++      '<div class="assignment">'+(cf.length?overlapButtons(s,cf):'<div class="people">'+peopleHTML(s.volunteers)+'</div>')+'</div>'+
+       '<button class="edit '+(s.volunteers.length?'':'assign')+'" data-edit="'+s.id+'" aria-label="'+(s.volunteers.length?'Edit':'Assign')+' '+esc(s.title)+'">'+(s.volunteers.length?'Edit':'Assign')+'</button>'+
+       '<div id="notes-'+s.id+'" class="notes-peek '+(expanded?'is-open':'')+' '+(!s.notes?'is-empty':'')+'"><p>'+esc(s.notes||'Add a handover note')+'</p><button type="button" class="note-edit" data-note-edit="'+s.id+'" aria-label="Edit notes for '+esc(s.title)+'" title="Edit note"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L20 8a2.8 2.8 0 0 0-4-4L5 15 4 20Z"/></svg></button></div>'+
+       '</article>';
+@@ -176,3 +175,96 @@
+ $('#note-form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.isComposing)e.preventDefault()});
+ document.addEventListener('click',e=>{if(!e.target.closest('.export'))$('.export').open=false});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.export').open){$('.export').open=false;$('.export summary').focus()}});
++
++
++/* Resolve one shared assignment with both sessions visible. */
++let overlapPair = null, overlapPerson = null, overlapSource = null, overlapSaved = false, overlapBefore = null;
++function overlapButtons(session, items) {
++  return items.map((item,index) => {
++    const start = session.start > item.session.start ? session.start : item.session.start;
++    const end = session.end < item.session.end ? session.end : item.session.end;
++    return '<button type="button" class="overlap-link" data-overlap-person="'+item.person.id+'" data-overlap-other="'+item.session.id+'" aria-label="Resolve '+esc(item.person.name)+' overlap between '+esc(session.title)+' and '+esc(item.session.title)+'">'+(index===0?'<span class="people">'+peopleHTML(session.volunteers)+'</span>':'')+'<span class="overlap-line"><span>'+esc(item.person.name.split(' ')[0])+' · '+(minutes(end)-minutes(start))+' min overlap with '+esc(item.session.title)+'</span><span aria-hidden="true">→</span></span></button>';
++  }).join('');
++}
++function overlapKeepId() { return document.querySelector('[name="keep-session"]:checked')?.value; }
++function overlapCards() {
++  const keep = overlapKeepId();
++  document.querySelectorAll('.overlap-choice').forEach(card => {
++    const session = sessions.find(s => s.id === card.dataset.session);
++    const retained = overlapSaved ? session.volunteers : session.volunteers.filter(id => id !== overlapPerson.id || session.id === keep);
++    card.classList.toggle('is-kept', session.id === keep);
++    card.classList.toggle('needs-cover', !retained.length);
++    card.querySelector('.crew-after').textContent = retained.length ? retained.map(id=>PEOPLE.find(p=>p.id===id).name).join(' · ') : 'Needs a volunteer';
++    card.querySelector('input').disabled = overlapSaved;
++  });
++  if (!overlapSaved) {
++    const released = sessions.find(s=>overlapPair.includes(s.id)&&s.id!==keep);
++    $('#overlap-message').textContent = released.volunteers.length===1 ? released.title+' will need a volunteer.' : '';
++    $('#overlap-message').className = '';
++  }
++}
++function openOverlap(source, other, person) {
++  overlapPair = [source, other].sort((a,b)=>sessions.find(s=>s.id===a).start.localeCompare(sessions.find(s=>s.id===b).start));
++  overlapPerson = PEOPLE.find(p=>p.id===person); overlapSource = source; overlapSaved = false; overlapBefore = null;
++  const pair = overlapPair.map(id=>sessions.find(s=>s.id===id));
++  const start = pair.map(s=>s.start).sort().at(-1), end = pair.map(s=>s.end).sort()[0];
++  const keep = pair.find(s=>s.volunteers.length===1)?.id || pair[0].id;
++  $('#overlap-context').textContent = start+'–'+end+' · '+(minutes(end)-minutes(start))+' min overlap';
++  $('#overlap-heading').textContent = 'Keep '+overlapPerson.name.split(' ')[0]+' on…';
++  $('#overlap-choices').innerHTML = '<legend class="sr-only">Choose the session for '+esc(overlapPerson.name)+'</legend>'+pair.map(s=>
++    '<label class="overlap-choice" data-session="'+s.id+'"><input type="radio" name="keep-session" value="'+s.id+'" '+(s.id===keep?'checked':'')+'><span class="choice-copy"><strong class="choice-title">'+esc(s.title)+'</strong><span class="choice-time">'+s.start+'–'+s.end+' <span aria-hidden="true">·</span> '+esc(s.station)+'</span><span class="crew-after"></span></span></label>'
++  ).join('');
++  $('#overlap-apply').textContent = 'Save assignment';
++  $('#overlap-cancel').textContent = 'Cancel';
++  $('#overlap-note').textContent = 'Both sessions keep their times.';
++  overlapCards(); $('#overlap-editor').showModal(); $('#overlap-heading').focus();
++}
++function focusOverlapSource() {
++  const exact = document.querySelector('[data-id="'+overlapSource+'"] [data-overlap-person="'+overlapPerson.id+'"]');
++  (exact || document.querySelector('[data-id="'+overlapSource+'"] [data-edit]') || document.querySelector('.overlap-link') || $('#conflict-filter')).focus({preventScroll:true});
++}
++function closeOverlap() { $('#overlap-editor').close(); focusOverlapSource(); }
++$('#sessions').addEventListener('click',e=>{
++  const target=e.target.closest('[data-overlap-person]');
++  if(target)openOverlap(target.closest('[data-id]').dataset.id,target.dataset.overlapOther,target.dataset.overlapPerson);
++});
++$('#overlap-choices').addEventListener('change',overlapCards);
++$('#close-overlap').onclick=closeOverlap;
++$('#overlap-editor').addEventListener('cancel',()=>setTimeout(focusOverlapSource,0));
++$('#overlap-cancel').onclick=()=>{
++  if(!overlapSaved){closeOverlap();return;}
++  const current=structuredClone(sessions),currentHistory=structuredClone(history);
++  sessions=structuredClone(overlapBefore.sessions);history=structuredClone(overlapBefore.history);
++  if(!save()){
++    sessions=current;history=currentHistory;
++    $('#overlap-message').className='';
++    $('#overlap-message').textContent='Could not undo on this device. Try Undo again.';
++    return;
++  }
++  overlapSaved=false;render();
++  $('#overlap-heading').textContent='Keep '+overlapPerson.name.split(' ')[0]+' on…';
++  $('#overlap-apply').textContent='Save assignment';$('#overlap-cancel').textContent='Cancel';
++  $('#overlap-note').textContent='Both sessions keep their times.';
++  overlapCards();$('#overlap-apply').focus();
++};
++$('#overlap-form').addEventListener('submit',e=>{
++  e.preventDefault();
++  if(overlapSaved){closeOverlap();return;}
++  const keep=overlapKeepId(),released=overlapPair.find(id=>id!==keep);
++  const before={sessions:structuredClone(sessions),history:structuredClone(history)};
++  sessions=sessions.map(s=>s.id===released?{...s,volunteers:s.volunteers.filter(id=>id!==overlapPerson.id)}:s);
++  history=[...history,before.sessions].slice(-20);
++  if(!save()){
++    sessions=before.sessions;history=before.history;
++    $('#overlap-message').className='';
++    $('#overlap-message').textContent='Could not save on this device. Your choice is still here. Try Save assignment again.';
++    return;
++  }
++  overlapBefore=before;overlapSaved=true;render();overlapCards();
++  $('#overlap-heading').textContent='Overlap resolved';
++  $('#overlap-note').textContent=overlapPerson.name.split(' ')[0]+' stays on '+sessions.find(s=>s.id===keep).title+'.';
++  $('#overlap-message').className='saved-message';
++  $('#overlap-message').textContent='Saved on this device';
++  $('#overlap-apply').textContent='Done';$('#overlap-cancel').textContent='Undo';
++  $('#overlap-apply').focus();
++});
+--- fourth/assets/style.css
++++ fifth/assets/style.css
+@@ -171,3 +171,57 @@
+   .notes-peek.is-empty{display:none}.notes-peek p{font-size:13px;color:var(--ink)}
+   body{background:white}.workspace-bar{padding:10px 0}.workspace-bar h2{display:block}.context-strip{padding:10px 0}dialog{display:none}
+ }
++
++/* The repair tickets carry the café's warm serif into the working view. */
++.session h3 { font-family: Georgia, 'Times New Roman', serif; font-size: 21px; font-weight: 400; letter-spacing: -.25px; line-height:1.22; }
++.overlap-link { display:block; width:100%; min-height:44px; border:0; border-radius:4px; margin:0; padding:0; text-align:left; font-weight:400; line-height:1.45; }
++.overlap-link .people { display:flex; gap:6px 10px; color:var(--ink); }
++.overlap-line { display:flex; align-items:center; gap:8px; margin-top:5px; color:var(--amber); font-size:12px; }
++.overlap-line>span:first-child { min-width:0; flex:1; }
++.overlap-line>span:last-child { font-size:17px; flex-shrink:0; }
++.overlap-link:hover { background:var(--amber-bg); }
++.overlap-link:focus-visible { outline-offset:3px; }
++#overlap-form { display:flex; flex-direction:column; max-height:calc(100dvh - 26px); }
++#overlap-editor { width:min(540px,calc(100% - 24px)); }
++#overlap-editor .dialog-head { border-bottom:0; padding-bottom:9px; }
++#overlap-heading { font-size:30px; }
++.overlap-context { font-size:12px; color:var(--amber); margin:0 0 7px; font-variant-numeric:tabular-nums; }
++.overlap-body { min-height:0; overflow-y:auto; padding:8px 24px 17px; }
++#overlap-choices { display:grid; gap:12px; }
++.overlap-choice { display:flex; align-items:flex-start; gap:12px; padding:15px; border:1px solid #a9b7a5; border-radius:6px; cursor:pointer; background:var(--surface); font-weight:400; }
++.overlap-choice input { appearance:none; flex-shrink:0; width:24px; height:24px; border:1px solid #8c9b8f; border-radius:50%; background:var(--surface); margin:2px 0 0; padding:0; }
++.overlap-choice input:checked { border:5px solid var(--surface); background:var(--green); outline:1px solid #d9e4cf; }
++.overlap-choice input:focus-visible { outline:3px solid #bd6c27; outline-offset:3px; }
++.overlap-choice .choice-copy { display:block; min-width:0; flex:1; }
++.choice-title { display:block; font:22px/1.2 Georgia,serif; overflow-wrap:anywhere; }
++.choice-time { display:block; font-size:13px; color:var(--muted); margin-top:7px; font-variant-numeric:tabular-nums; }
++.crew-after { display:block; font-size:14px; padding-top:10px; margin-top:11px; border-top:1px solid var(--border); }
++.overlap-choice.is-kept { background:var(--green); color:var(--surface); border-color:var(--green); }
++.overlap-choice.is-kept .choice-time { color:#e1eadd; }
++.overlap-choice.is-kept .crew-after { border-top-color:#5e806b; }
++.overlap-choice.needs-cover .crew-after { color:var(--amber); }
++#overlap-note { font-size:13px; color:var(--muted); margin:13px 0 0; line-height:1.5; }
++#overlap-message.saved-message { color:var(--green); }
++#overlap-editor:has(#overlap-message.saved-message) .overlap-choice { cursor:default; }
++#overlap-editor .dialog-foot>div { justify-content:space-between; }
++@media(max-width:600px) {
++ .session h3 { font-size:20px; }
++ .session { padding-block:12px; row-gap:5px; }
++ .overlap-link { padding-right:2px; }
++ #overlap-editor { margin:auto; }
++ #overlap-heading { font-size:28px; }
++ .overlap-body { padding:7px 18px 16px; }
++ .overlap-choice { padding:13px 12px; gap:10px; }
++ .choice-title { font-size:21px; }
++ #overlap-choices { gap:10px; }
++}
++@media(max-height:580px) {
++ #overlap-editor .dialog-head { padding-top:12px; padding-bottom:7px; }
++ #overlap-heading { font-size:25px; }
++ .overlap-choice { padding:11px; }
++ .choice-title { font-size:20px; }
++ .crew-after { margin-top:8px; padding-top:8px; }
++ .overlap-body { padding-top:3px; padding-bottom:12px; }
++ #overlap-note { margin-top:10px; }
++}
++@media print { .overlap-link { display:block; padding:0; margin:5px 0 0; min-height:0; } .overlap-line>span:last-child { display:none; } }

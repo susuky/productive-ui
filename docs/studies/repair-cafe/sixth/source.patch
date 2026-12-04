@@ -1,0 +1,274 @@
+--- a/index.html
++++ b/index.html
+@@ -35,9 +35,9 @@
+     <form id="session-form">
+       <div class="dialog-head"><div><p class="eyebrow" id="editor-kicker">REPAIR SESSION</p><h2 id="editor-heading" tabindex="-1">Edit session</h2></div><button type="button" id="close-editor" class="icon-button" aria-label="Close editor">×</button></div>
+       <div class="form-body">
+-        <div class="form-row"><label>Starts<input id="start" name="start" type="time" required></label><label>Ends<input id="end" name="end" type="time" required></label></div>
++        <div class="time-fields"><div class="form-row"><label>Starts<input id="start" name="start" type="time" min="08:00" max="20:00" aria-describedby="time-message" required></label><label>Ends<input id="end" name="end" type="time" min="08:00" max="20:00" aria-describedby="time-message" required></label></div><p id="time-message" role="status"></p></div>
++        <fieldset><legend>Volunteers</legend><div id="volunteer-options"></div></fieldset>
+         <section id="availability" aria-live="polite" aria-atomic="true"></section>
+-        <fieldset><legend>Volunteers</legend><div id="volunteer-options"></div></fieldset>
+         <details id="session-details"><summary>Session details &amp; notes</summary><div class="details-fields"><label>Session name<input id="title" name="title" required maxlength="100"></label><label>Workbench<input id="station" name="station" required maxlength="70"></label><label>Session notes<textarea id="notes" name="notes" rows="3" placeholder="Parts to bring, handover details…"></textarea></label></div></details>
+       </div>
+       <div class="dialog-foot"><p id="form-message" role="status"></p><div><button type="button" id="cancel-edit">Cancel</button><button type="submit" class="primary">Save changes</button></div></div>
+--- a/assets/app.js
++++ b/assets/app.js
+@@ -1,7 +1,7 @@
+ const PEOPLE=[{id:'p1',name:'Priya Shah',initials:'PS',skill:'Electronics & small appliances'},{id:'p2',name:'Tom Bennett',initials:'TB',skill:'Cycles & mechanical repairs'},{id:'p3',name:'Marta Silva',initials:'MS',skill:'Textiles & sewing'},{id:'p4',name:'Elliot Green',initials:'EG',skill:'Woodwork & general repairs'}];
+ const SEED=[{"id":"s1","title":"Toasters & kettles","category":"Electrical","station":"Workbench 1","start":"09:30","end":"10:45","volunteers":["p1"],"notes":"Bring the multimeter and spare fuses."},{"id":"s2","title":"Clothes worth keeping","category":"Textiles","station":"Sewing corner","start":"10:00","end":"11:30","volunteers":["p3","p1"],"notes":"Two sewing machines ready. Hand-sewing kits on the shelf."},{"id":"s3","title":"Bikes back on the road","category":"Cycles","station":"Courtyard","start":"11:00","end":"12:30","volunteers":["p2"],"notes":"Punctures, brakes and gear checks."},{"id":"s4","title":"Chairs, stools & small fixes","category":"Woodwork","station":"Workbench 2","start":"12:30","end":"13:45","volunteers":["p4"],"notes":"Elliot will bring two clamps. Keep the oak stool for the 13:15 collection."},{"id":"s5","title":"Lamps & little electronics","category":"Electrical","station":"Workbench 1","start":"13:30","end":"14:45","volunteers":["p1","p4"],"notes":"Replacement plugs are in the green parts box."},{"id":"s6","title":"Last fixes & a second look","category":"Mixed repairs","station":"Main table","start":"14:45","end":"16:00","volunteers":["p2","p3","p4"],"notes":"Finish open repairs and leave a handover note for next month."}];
+ const INITIAL_HISTORY=[[{"id":"s1","title":"Toasters & kettles","category":"Electrical","station":"Workbench 1","start":"09:30","end":"10:45","volunteers":["p1"],"notes":"Bring the multimeter and spare fuses."},{"id":"s2","title":"Clothes worth keeping","category":"Textiles","station":"Sewing corner","start":"10:00","end":"11:30","volunteers":["p3","p1"],"notes":"Two sewing machines ready. Hand-sewing kits on the shelf."},{"id":"s3","title":"Bikes back on the road","category":"Cycles","station":"Courtyard","start":"11:00","end":"12:30","volunteers":["p2"],"notes":"Punctures, brakes and gear checks."},{"id":"s4","title":"Chairs, stools & small fixes","category":"Woodwork","station":"Workbench 2","start":"12:30","end":"13:45","volunteers":[],"notes":"Wood glue, clamps and a selection of screws."},{"id":"s5","title":"Lamps & little electronics","category":"Electrical","station":"Workbench 1","start":"13:30","end":"14:45","volunteers":["p1","p4"],"notes":"Replacement plugs are in the green parts box."},{"id":"s6","title":"Last fixes & a second look","category":"Mixed repairs","station":"Main table","start":"14:45","end":"16:00","volunteers":["p2","p3","p4"],"notes":"Finish open repairs and leave a handover note for next month."}]];
+-const KEY='mend-saturday-plan-v1';let sessions=structuredClone(SEED),history=structuredClone(INITIAL_HISTORY),selected=null,overlapsOnly=new URLSearchParams(location.search).get('overlaps')==='1',storageError=false,loadedSaved=false;const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
++const KEY='mend-saturday-plan-v1';let sessions=structuredClone(SEED),history=structuredClone(INITIAL_HISTORY),selected=null,overlapsOnly=new URLSearchParams(location.search).get('overlaps')==='1',storageError=false,loadedSaved=false,lastChange=null;const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved?.sessions?.length===6){sessions=saved.sessions;history=saved.history||[];loadedSaved=true}}catch(e){storageError=true}
+ const viewParams=new URLSearchParams(location.search);
+ const openNotes=new Set((viewParams.get('notes')||'').split(',').filter(id=>sessions.some(s=>s.id===id)));
+@@ -22,16 +22,19 @@
+   $('#conflict-filter').setAttribute('aria-pressed',overlapsOnly);
+   $('#coverage').innerHTML='<strong>'+sessions.filter(s=>s.volunteers.length).length+'/6</strong> covered';
+   $('#summary').textContent=storageError?'Last change not saved on this device.':sessions.filter(s=>!s.volunteers.length).length+' unstaffed · '+count+' '+(count===1?'overlap':'overlaps')+' · All changes saved';
++  if(!storageError&&lastChange)$('#summary').textContent=lastChange.message+' · Undo available';
+   $('#undo').disabled=!history.length;
+   $('#day-time').textContent=[...sessions].map(s=>s.start).sort()[0]+'–'+[...sessions].map(s=>s.end).sort().at(-1);
+   const filter=$('#filter').value;
+   const list=[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).filter(s=>(filter==='all'||s.volunteers.includes(filter))&&(!overlapsOnly||conflicts(s).length));
+   $('#empty').hidden=!!list.length;
++  $('#empty h3').textContent=overlapsOnly&&!count?'No overlaps left.':'A clear workbench.';
++  $('#empty p').hidden=overlapsOnly&&!count;
+   $('#sessions').innerHTML=list.map(s=>{
+-    const cf=conflicts(s),expanded=openNotes.has(s.id);
+-    return '<article class="session '+(cf.length?'overlap':'')+'" data-id="'+s.id+'">'+
++    const cf=conflicts(s),expanded=openNotes.has(s.id),changed=lastChange?.ids.includes(s.id);
++    return '<article class="session '+(cf.length?'overlap':'')+(changed?' is-updated':'')+'" data-id="'+s.id+'">'+
+       '<div class="time">'+s.start+'<span class="end"><span class="end-prefix">until </span>'+s.end+'</span></div>'+
+-      '<div class="session-info"><h3>'+esc(s.title)+'</h3>'+
++      '<div class="session-info"><h3>'+esc(s.title)+(changed?'<span class="saved-mark" role="img" aria-label="Saved">✓</span>':'')+'</h3>'+
+       '<p class="meta"><span class="category cat-'+s.category.toLowerCase()+'"></span><span class="station">'+esc(s.station)+'</span>'+
+       '<button type="button" class="note-toggle" data-notes="'+s.id+'" aria-label="Notes for '+esc(s.title)+'" aria-expanded="'+expanded+'" aria-controls="notes-'+s.id+'">Notes <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button></p></div>'+
+       '<div class="assignment">'+(cf.length?overlapButtons(s,cf):'<div class="people">'+peopleHTML(s.volunteers)+'</div>')+'</div>'+
+@@ -58,10 +61,22 @@
+     .sort((a,b)=>Math.abs(a-start)-Math.abs(b-start)||a-b)[0];
+   return best===undefined?null:{start:timeText(best),end:timeText(best+duration),shift:best-start,duration};
+ }
++function timeIssue(draft=editorDraft()){
++  if(!draft.start||!draft.end)return {fields:['start','end'].filter(key=>!draft[key]),message:!draft.start&&!draft.end?'Set session times to check availability.':'Set '+(!draft.start?'a start':'an end')+' time to check availability.'};
++  if(draft.end<=draft.start)return {fields:['end'],message:'Choose an end time after the start time.'};
++  if(draft.start<'08:00'||draft.end>'20:00')return {fields:['start','end'].filter(key=>draft[key]<'08:00'||draft[key]>'20:00'),message:'Keep sessions between 08:00 and 20:00.'};
++  return null;
++}
++function showTimeState(draft){
++  const issue=timeIssue(draft);
++  $('#time-message').textContent=issue?.message||'';
++  for(const key of ['start','end'])$('#'+key).setAttribute('aria-invalid',String(!!issue?.fields.includes(key)));
++  return issue;
++}
+ function availability(){
+   const draft=editorDraft(),panel=$('#availability'),duration=minutes(draft.end)-minutes(draft.start);
+-  if(!draft.start||!draft.end||duration<=0){panel.className='';panel.innerHTML='';return}
+-  if(!draft.volunteers.length){panel.className='availability-empty';panel.innerHTML='<p>Choose a volunteer below.</p>';return}
++  const otherTimesOpen=!!$('#other-times')?.open;
++  if(showTimeState(draft)||!draft.volunteers.length){panel.className='';panel.innerHTML='';return}
+   const overlap=conflicts(draft);
+   if(!overlap.length){panel.className='availability-clear';panel.innerHTML='<p><span aria-hidden="true">✓</span> Everyone selected is available <span class="duration">'+duration+' min</span></p>';return}
+   const slot=nearestOpenSlot(draft);
+@@ -71,15 +86,17 @@
+     const names=items.map(c=>esc(c.person.name.split(' ')[0])).join(' & ');
+     return '<p><strong>'+names+'</strong> '+(items.length>1?'are':'is')+' on <strong>'+esc(s.title)+'</strong>, '+s.start+'–'+s.end+'.</p>';
+   }).join('');
+-  panel.innerHTML=grouped+(slot?'<button type="button" id="use-slot" data-start="'+slot.start+'" data-end="'+slot.end+'"><span>Move to '+slot.start+'–'+slot.end+' <span aria-hidden="true">→</span></span><small>'+Math.abs(slot.shift)+' min '+(slot.shift<0?'earlier':'later')+' · same '+slot.duration+' min</small></button>':'<p class="no-slot">No shared '+duration+'-minute slot during café hours. Choose other volunteers or adjust the times.</p>');
++  panel.innerHTML=grouped+'<details id="other-times"'+(otherTimesOpen?' open':'')+'><summary>Find another time</summary>'+
++    (slot?'<button type="button" id="use-slot" data-start="'+slot.start+'" data-end="'+slot.end+'"><span>Move to '+slot.start+'–'+slot.end+' <span aria-hidden="true">→</span></span><small>'+Math.abs(slot.shift)+' min '+(slot.shift<0?'earlier':'later')+' · same '+slot.duration+' min</small></button>':'<p class="no-slot">No shared '+duration+'-minute slot during café hours. Choose other volunteers or adjust the times.</p>')+'</details>';
+ }
+ function choices(){
+   const checked=[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value);
+   const orig=sessions.find(s=>s.id===selected);
+   const ids=$('#volunteer-options').children.length?checked:orig.volunteers;
++  const draft={...orig,start:$('#start').value,end:$('#end').value},issue=timeIssue(draft);
+   $('#volunteer-options').innerHTML=PEOPLE.map(p=>{
+-    const busy=sessions.filter(s=>s.id!==selected&&s.volunteers.includes(p.id)&&$('#start').value<s.end&&s.start<$('#end').value);
+-    return '<label class="vol-option"><input type="checkbox" name="volunteer" value="'+p.id+'" '+(ids.includes(p.id)?'checked':'')+'><span><strong>'+p.name+'</strong><small class="'+(busy.length?'busy':'')+'">'+(busy.length?'Busy '+busy.map(s=>s.start+'–'+s.end).join(', '):'Available')+'</small></span></label>';
++    const busy=issue?[]:sessions.filter(s=>s.id!==selected&&s.volunteers.includes(p.id)&&draft.start<s.end&&s.start<draft.end);
++    return '<label class="vol-option"><input type="checkbox" name="volunteer" value="'+p.id+'" '+(ids.includes(p.id)?'checked':'')+'><span><strong>'+p.name+'</strong><small class="'+(busy.length?'busy':'')+'">'+(issue?'':busy.length?'Busy '+busy.map(s=>s.start+'–'+s.end).join(', '):'Available')+'</small></span></label>';
+   }).join('');
+   availability();
+ }
+@@ -100,8 +117,13 @@
+ $('#volunteer-options').addEventListener('change',availability);
+ $('#session-form').addEventListener('invalid',e=>{
+   if(e.target.closest('#session-details'))$('#session-details').open=true;
++  if(e.target.matches('#start,#end'))showTimeState(editorDraft());
+ },true);
+-function closeEditor(){$('#editor').close();(document.querySelector(`[data-edit="${selected}"]`)||$('#filter')).focus()}
++function focusSessionAction(id){
++  const target=document.querySelector('[data-edit="'+id+'"]')||document.querySelector('#sessions [data-edit]')||(!$('#empty').hidden?$('#clear-filter'):$('#filter'));
++  target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});
++}
++function closeEditor(){$('#editor').close();focusSessionAction(selected)}
+ $('#filter').insertAdjacentHTML('beforeend',PEOPLE.map(p=>`<option value="${p.id}">${p.name}</option>`).join(''));if(PEOPLE.some(p=>p.id===viewParams.get('volunteer')))$('#filter').value=viewParams.get('volunteer');
+ $('#filter').addEventListener('change',()=>{rememberView();render()});
+ $('#conflict-filter').onclick=()=>{overlapsOnly=!overlapsOnly;rememberView();render()};
+@@ -121,9 +143,17 @@
+   }
+   const b=e.target.closest('[data-edit]');
+   if(b)openEditor(b.dataset.edit);
+-});$('#close-editor').onclick=closeEditor;$('#cancel-edit').onclick=closeEditor;$('#editor').addEventListener('cancel',()=>setTimeout(()=>(document.querySelector(`[data-edit="${selected}"]`)||$('#filter')).focus(),0));$('#start').onchange=choices;$('#end').onchange=choices;
+-$('#session-form').addEventListener('submit',e=>{e.preventDefault();if(e.isComposing)return;const data=Object.fromEntries(new FormData(e.target));if(data.end<=data.start){$('#form-message').textContent='Choose an end time after the start time.';$('#end').focus();return}if(data.start<'08:00'||data.end>'20:00'){$('#form-message').textContent='Keep sessions between 08:00 and 20:00 on Saturday.';return}const before=structuredClone(sessions),beforeHistory=structuredClone(history);const updated={...sessions.find(s=>s.id===selected),...Object.fromEntries(['title','start','end','station','notes'].map(k=>[k,data[k].trim()])),volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};sessions=sessions.map(s=>s.id===selected?updated:s);history.push(before);if(history.length>20)history.shift();if(!save()){sessions=before;history=beforeHistory;$('#form-message').textContent='Could not save on this device. Your changes are still here. Try Save changes again.';return}noteDrafts.delete(selected);render();closeEditor()});
+-$('#undo').onclick=()=>{if(!history.length)return;const current=structuredClone(sessions),previous=history.pop();sessions=previous;if(!save()){sessions=current;history.push(previous)}render()};
++});$('#close-editor').onclick=closeEditor;$('#cancel-edit').onclick=closeEditor;$('#editor').addEventListener('cancel',()=>setTimeout(()=>focusSessionAction(selected),0));for(const input of [$('#start'),$('#end')])input.addEventListener('input',choices);
++$('#session-form').addEventListener('submit',e=>{e.preventDefault();if(e.isComposing)return;const data=Object.fromEntries(new FormData(e.target));const issue=showTimeState(editorDraft());if(issue){$('#'+issue.fields[0]).focus();return}const before=structuredClone(sessions),beforeHistory=structuredClone(history);const updated={...sessions.find(s=>s.id===selected),...Object.fromEntries(['title','start','end','station','notes'].map(k=>[k,data[k].trim()])),volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};sessions=sessions.map(s=>s.id===selected?updated:s);history.push(before);if(history.length>20)history.shift();if(!save()){sessions=before;history=beforeHistory;$('#form-message').textContent='Could not save on this device. Your changes are still here. Try Save changes again.';return}noteDrafts.delete(selected);lastChange={ids:[selected],message:'Saved '+updated.title};render();closeEditor()});
++$('#undo').onclick=()=>{
++  if(!history.length)return;
++  const current=structuredClone(sessions),previous=history.pop();
++  sessions=previous;
++  if(!save()){sessions=current;history.push(previous);render();return}
++  lastChange=null;render();
++  $('#summary').textContent='Last change undone';
++  if($('#undo').disabled){const restored=previous.find(item=>JSON.stringify(item)!==JSON.stringify(current.find(old=>old.id===item.id)));focusSessionAction(restored?.id||selected)}
++};
+ function download(content,type,name){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('.export').open=false}
+ $('#export-csv').onclick=()=>{const cell=s=>'"'+String(s).replaceAll('"','""')+'"';const rows=[['Date','Start','End','Session','Workbench','Volunteers','Notes','Overlaps'],...[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>['2026-12-05',s.start,s.end,s.title,s.station,s.volunteers.map(id=>PEOPLE.find(p=>p.id===id).name).join('; '),s.notes,conflicts(s).map(c=>c.person.name+' / '+c.session.title).join('; ')])];download('﻿'+rows.map(r=>r.map(cell).join(',')).join(String.fromCharCode(13,10)),'text/csv;charset=utf-8','mend-saturday-rota.csv')};
+ $('#export-html').onclick=()=>{const rows=[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>`<article><time>${s.start}–${s.end}</time><div><h2>${esc(s.title)}</h2><p>${esc(s.station)}</p><strong>${s.volunteers.map(id=>esc(PEOPLE.find(p=>p.id===id).name)).join(' · ')||'Needs a volunteer'}</strong><p>${esc(s.notes)}</p>${conflicts(s).length?`<p class="warning">Overlap: ${conflicts(s).map(c=>esc(c.person.name)+' also on '+esc(c.session.title)).join('; ')}</p>`:''}</div></article>`).join('');download(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mend — Saturday rota</title><style>body{max-width:850px;margin:30px auto;padding:0 20px;background:#f3f1e9;color:#243b32;font:16px/1.5 Arial,sans-serif}h1{font:42px/1.15 Georgia,serif;margin:10px 0}h1 span{font:20px Arial,sans-serif;color:#627065}header>p:first-child{font-size:12px;letter-spacing:1.2px}article{display:grid;grid-template-columns:130px 1fr;gap:20px;border-top:1px solid #b9c5b9;padding:24px 0;break-inside:avoid}h2{font-size:20px;margin:0}p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}time{font-weight:bold}.warning{color:#8a3c1b}@media(max-width:500px){article{grid-template-columns:1fr;gap:7px}h1{font-size:30px}h1 span{font-size:17px}body{margin:20px auto}article{padding:20px 0}}</style><header><p>MEND · SATURDAY ROTA</p><h1>5 December <span>2026</span></h1><p>Oakfield Community Hall · ${esc($('#day-time').textContent)}</p></header>${rows}<footer>Shared from Mend · ${new Date().toLocaleDateString('en-GB')}</footer></html>`,'text/html;charset=utf-8','mend-saturday-rota.html')};$('#print').onclick=()=>{$('.export').open=false;window.print()};if(!loadedSaved)save();render();
+@@ -170,7 +200,7 @@
+     $('#note-message').textContent='Could not save on this device. Your note is still here. Try Save note again.';
+     return;
+   }
+-  noteDrafts.delete(noteSelected);render();closeNoteEditor();
++  noteDrafts.delete(noteSelected);lastChange={ids:[noteSelected],message:'Saved note for '+current.title};render();closeNoteEditor();
+ });
+ $('#note-form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.isComposing)e.preventDefault()});
+ document.addEventListener('click',e=>{if(!e.target.closest('.export'))$('.export').open=false});
+@@ -178,7 +208,7 @@
+ 
+ 
+ /* Resolve one shared assignment with both sessions visible. */
+-let overlapPair = null, overlapPerson = null, overlapSource = null, overlapSaved = false, overlapBefore = null;
++let overlapPair = null, overlapPerson = null, overlapSource = null;
+ function overlapButtons(session, items) {
+   return items.map((item,index) => {
+     const start = session.start > item.session.start ? session.start : item.session.start;
+@@ -191,13 +221,12 @@
+   const keep = overlapKeepId();
+   document.querySelectorAll('.overlap-choice').forEach(card => {
+     const session = sessions.find(s => s.id === card.dataset.session);
+-    const retained = overlapSaved ? session.volunteers : session.volunteers.filter(id => id !== overlapPerson.id || session.id === keep);
++    const retained = session.volunteers.filter(id => id !== overlapPerson.id || session.id === keep);
+     card.classList.toggle('is-kept', session.id === keep);
+     card.classList.toggle('needs-cover', !retained.length);
+     card.querySelector('.crew-after').textContent = retained.length ? retained.map(id=>PEOPLE.find(p=>p.id===id).name).join(' · ') : 'Needs a volunteer';
+-    card.querySelector('input').disabled = overlapSaved;
+   });
+-  if (!overlapSaved) {
++  {
+     const released = sessions.find(s=>overlapPair.includes(s.id)&&s.id!==keep);
+     $('#overlap-message').textContent = released.volunteers.length===1 ? released.title+' will need a volunteer.' : '';
+     $('#overlap-message').className = '';
+@@ -205,7 +234,7 @@
+ }
+ function openOverlap(source, other, person) {
+   overlapPair = [source, other].sort((a,b)=>sessions.find(s=>s.id===a).start.localeCompare(sessions.find(s=>s.id===b).start));
+-  overlapPerson = PEOPLE.find(p=>p.id===person); overlapSource = source; overlapSaved = false; overlapBefore = null;
++  overlapPerson = PEOPLE.find(p=>p.id===person); overlapSource = source;
+   const pair = overlapPair.map(id=>sessions.find(s=>s.id===id));
+   const start = pair.map(s=>s.start).sort().at(-1), end = pair.map(s=>s.end).sort()[0];
+   const keep = pair.find(s=>s.volunteers.length===1)?.id || pair[0].id;
+@@ -219,37 +248,23 @@
+   $('#overlap-note').textContent = 'Both sessions keep their times.';
+   overlapCards(); $('#overlap-editor').showModal(); $('#overlap-heading').focus();
+ }
+-function focusOverlapSource() {
+-  const exact = document.querySelector('[data-id="'+overlapSource+'"] [data-overlap-person="'+overlapPerson.id+'"]');
+-  (exact || document.querySelector('[data-id="'+overlapSource+'"] [data-edit]') || document.querySelector('.overlap-link') || $('#conflict-filter')).focus({preventScroll:true});
+-}
+-function closeOverlap() { $('#overlap-editor').close(); focusOverlapSource(); }
++function focusOverlapSource(preferred=overlapSource) {
++  const exact = document.querySelector('[data-id="'+preferred+'"] [data-overlap-person="'+overlapPerson.id+'"]');
++  const target=exact || document.querySelector('[data-id="'+preferred+'"] [data-edit]') || document.querySelector('.overlap-link') || (!$('#empty').hidden?$('#clear-filter'):$('#conflict-filter'));
++  target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});
++}
++function closeOverlap(preferred=overlapSource) { $('#overlap-editor').close(); focusOverlapSource(preferred); }
+ $('#sessions').addEventListener('click',e=>{
+   const target=e.target.closest('[data-overlap-person]');
+   if(target)openOverlap(target.closest('[data-id]').dataset.id,target.dataset.overlapOther,target.dataset.overlapPerson);
+ });
+ $('#overlap-choices').addEventListener('change',overlapCards);
+-$('#close-overlap').onclick=closeOverlap;
++$('#close-overlap').onclick=()=>closeOverlap();
+ $('#overlap-editor').addEventListener('cancel',()=>setTimeout(focusOverlapSource,0));
+-$('#overlap-cancel').onclick=()=>{
+-  if(!overlapSaved){closeOverlap();return;}
+-  const current=structuredClone(sessions),currentHistory=structuredClone(history);
+-  sessions=structuredClone(overlapBefore.sessions);history=structuredClone(overlapBefore.history);
+-  if(!save()){
+-    sessions=current;history=currentHistory;
+-    $('#overlap-message').className='';
+-    $('#overlap-message').textContent='Could not undo on this device. Try Undo again.';
+-    return;
+-  }
+-  overlapSaved=false;render();
+-  $('#overlap-heading').textContent='Keep '+overlapPerson.name.split(' ')[0]+' on…';
+-  $('#overlap-apply').textContent='Save assignment';$('#overlap-cancel').textContent='Cancel';
+-  $('#overlap-note').textContent='Both sessions keep their times.';
+-  overlapCards();$('#overlap-apply').focus();
+-};
++$('#overlap-cancel').onclick=()=>closeOverlap();
+ $('#overlap-form').addEventListener('submit',e=>{
+   e.preventDefault();
+-  if(overlapSaved){closeOverlap();return;}
++  if(e.isComposing)return;
+   const keep=overlapKeepId(),released=overlapPair.find(id=>id!==keep);
+   const before={sessions:structuredClone(sessions),history:structuredClone(history)};
+   sessions=sessions.map(s=>s.id===released?{...s,volunteers:s.volunteers.filter(id=>id!==overlapPerson.id)}:s);
+@@ -260,11 +275,6 @@
+     $('#overlap-message').textContent='Could not save on this device. Your choice is still here. Try Save assignment again.';
+     return;
+   }
+-  overlapBefore=before;overlapSaved=true;render();overlapCards();
+-  $('#overlap-heading').textContent='Overlap resolved';
+-  $('#overlap-note').textContent=overlapPerson.name.split(' ')[0]+' stays on '+sessions.find(s=>s.id===keep).title+'.';
+-  $('#overlap-message').className='saved-message';
+-  $('#overlap-message').textContent='Saved on this device';
+-  $('#overlap-apply').textContent='Done';$('#overlap-cancel').textContent='Undo';
+-  $('#overlap-apply').focus();
+-});
++  lastChange={ids:[released],message:overlapPerson.name.split(' ')[0]+' assigned to '+sessions.find(s=>s.id===keep).title};
++  render();closeOverlap(released);
++});
+--- a/assets/style.css
++++ b/assets/style.css
+@@ -225,3 +225,36 @@
+  #overlap-note { margin-top:10px; }
+ }
+ @media print { .overlap-link { display:block; padding:0; margin:5px 0 0; min-height:0; } .overlap-line>span:last-child { display:none; } }
++
++
++/* Assignment comes first; rescheduling is an explicit secondary choice. */
++.time-fields { min-width:0; }
++#time-message { color:var(--amber); font-size:13px; line-height:1.45; margin:8px 0 0; }
++#time-message:empty { display:none; }
++input[aria-invalid=true] { border-color:var(--amber); background:#fff7f0; }
++.vol-option small:empty { display:none; }
++#other-times { margin-top:3px; }
++#other-times summary { display:flex; align-items:center; gap:8px; min-height:44px; padding:7px 0 0; font-size:13px; font-weight:600; list-style:none; }
++#other-times summary::after { content:'+'; font-size:19px; font-weight:400; }
++#other-times[open] summary::after { content:'−'; }
++#other-times summary::-webkit-details-marker { display:none; }
++#other-times summary:hover { background:transparent; text-decoration:underline; }
++#other-times #use-slot { margin-top:6px; }
++.session.is-updated { background:#f0f5eb; }
++.saved-mark { display:inline-grid; place-items:center; width:18px; height:18px; margin-left:7px; vertical-align:middle; border-radius:50%; background:var(--green); color:var(--surface); font:12px/1 Arial,sans-serif; }
++#editor .dialog-head h2 { font-size:27px; }
++@media(max-width:600px) {
++  #editor .dialog-head h2 { font-size:24px; }
++  #volunteer-options { gap:8px; }
++  .vol-option strong { font-size:14px; line-height:1.3; }
++}
++@media(max-width:360px) {
++  .vol-option { align-items:flex-start; padding:9px 7px; }
++  .vol-option input { margin-top:1px; }
++  .vol-option strong { font-size:13px; }
++}
++@media(max-height:540px) {
++  #editor .dialog-head h2 { font-size:23px; }
++  #editor .dialog-head .eyebrow { margin-bottom:4px; }
++}
++@media print { .saved-mark { display:none; } .session.is-updated { background:transparent; } }

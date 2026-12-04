@@ -9,13 +9,13 @@ Tell your coding agent what you want to make or what feels awkward. Productive U
 Run from your app's project directory with **Node.js 22.20 or later**:
 
 ```bash
-npx skills add susuky/productive-ui --skill productive-ui
+npx skills add "susuky/productive-ui#skill" --skill productive-ui
 ```
 
 Choose your agent in the installer. To choose Codex directly:
 
 ```bash
-npx skills add susuky/productive-ui --skill productive-ui -a codex
+npx skills add "susuky/productive-ui#skill" --skill productive-ui -a codex
 ```
 
 For Claude Code use `-a claude-code`. See the installer's [supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) and [CLI documentation](https://github.com/vercel-labs/skills).
@@ -25,7 +25,7 @@ For Claude Code use `-a claude-code`. See the installer's [supported agents](htt
 Clone the source beside your project:
 
 ```bash
-git clone https://github.com/susuky/productive-ui.git ../productive-ui-skill
+git clone --depth 1 --single-branch --branch skill https://github.com/susuky/productive-ui.git ../productive-ui-skill
 ```
 
 Copy the complete `skills/productive-ui` directory to your agent's skill location.
@@ -145,7 +145,7 @@ See the [evaluation standard](evaluation-standard.md) and [protocol](../arena/pr
 Run the installer again for this skill:
 
 ```bash
-npx skills add susuky/productive-ui --skill productive-ui
+npx skills add "susuky/productive-ui#skill" --skill productive-ui
 ```
 
 For manual installations, pull the source and copy the updated complete skill directory to its existing location.

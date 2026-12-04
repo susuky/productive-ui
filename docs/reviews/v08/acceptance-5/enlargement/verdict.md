@@ -1,0 +1,15 @@
+# Supplemental text enlargement observations
+
+Performed after first-verdict.md was frozen, for the rubric's text-enlargement consideration. The probe doubles each rendered element's computed font size and numeric line height at 390×640. This is a CSS text-only stress observation; native browser zoom was not claimed. Only the current browser document was styled; product files and stored data were unchanged. All ten resulting screenshots were directly viewed.
+
+- Queue E/M: content stays within 390px. The top context truncates; E's larger three-line title pushes the Owner/Save group just below the first viewport. M's two-line title leaves both visible. Existing scrolling makes the controls reachable. Allow the header context to wrap and constrain display-heading growth independently from reading text.
+- Queue B/L: fixed top bars clip the enlarged Release queue heading at the top and let it spill below the bar. Allow bar height to follow its content and wrap the utility action. Both document widths remain 390px.
+- Queue J: the bar grows, but it occupies 168px and the large three-line selected title moves Owner far below the first viewport. Reduce selected-detail chrome and let the working text own the short screen.
+- MEND before/after: the session-time column does not widen with text, so 09:30 and Toasters overlap. Before also expands the document to 436px and truncates the staffing summary; after stays at 390px. Make the time column size from its text or place the time above the session title at enlarged settings. The after header remains more compact and useful.
+- Kanso iteration8: the three-line title, tags and formatting reach roughly y=394, leaving only a short slice of the first paragraph above fixed navigation at y=572. The content fits the width; tag text truncates. Collapse optional metadata/formatting during active writing, and let expanded title/metadata scroll out of the working area.
+- Margin: the detail preserves its large Save action, but its enlarged title consumes most of the available reading area. The underlying top navigation expands the document to 587px. Let the navigation wrap and retain a sufficiently large scrollable description region in detail.
+- Afterimage: the enlarged footer's 'Make this film part of your day' sentence becomes a tall narrow column and occupies nearly half the detail sheet beside Add to my day. Remove this secondary sentence at constrained text sizes and allow the primary film information to use that area.
+
+These observations add concrete refinements to the responsive/typographic criteria. The anonymous rankings and original workflow results remain frozen. Kanso used the exact supplied iteration8 distribution, with its fixture server launched and terminated inside the bounded probe. Atlas3015 had moved to iteration9, so its iteration8 grade remains based on the original desktop, narrow and focused-short observations. Homepage had also advanced and is recorded separately if reobserved.
+
+Evidence: observations.json and *-phone.png. Replay: node docs/reviews/v08/acceptance-5/text-enlargement.cjs.

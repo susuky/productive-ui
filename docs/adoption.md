@@ -1,5 +1,7 @@
 # Why choose Productive UI
 
+[Public side-by-side comparison](compare/) · [Latest independent first verdict](reviews/v08/acceptance-5/first-verdict.md)
+
 **Use one ordinary-language brief to delegate the visual direction, the complete journey, and the implementation.** Start with a new product, bring an existing application, or ask for the next worthwhile improvement in something already good.
 
 The switching proposition is less design management for the person using the agent. The agent chooses the direction, completes the real action, inspects the result on the intended devices, and repairs consequential weaknesses. The [working examples](https://susuky.github.io/productive-ui/), [product studies](cases/index.html), and [review rubric](design-quality-rubric.md) make that proposition inspectable.
@@ -32,9 +34,11 @@ For a focused browser-platform question, a Stitch project, a standalone editoria
 
 ## The installed v08 result
 
-[MEND](studies/repair-cafe/experiment.md) records four separate fresh-builder contexts with ordinary requests. The initial product took **657.446 seconds**. The second run took **602.421 seconds** and independently introduced a duration-preserving shared free-slot suggestion: conflict correction falls from four control operations to three, and editor overflow at 390 × 664 falls from 122 px to zero. The **1,279.952-second** third run puts handover notes directly in the schedule and widens 320 px titles, retaining its 68 assertions and observed density tradeoffs.
+[MEND](studies/repair-cafe/experiment.md) records five separate fresh-builder contexts with ordinary requests. The initial product took **657.446 seconds**. The second run took **602.421 seconds** and independently introduced a duration-preserving shared free-slot suggestion: conflict correction falls from four control operations to three, and editor overflow at 390 × 664 falls from 122 px to zero. The **1,279.952-second** third run puts handover notes directly in the schedule and widens 320 px titles, retaining its 68 assertions and observed density tradeoffs.
 
 The [fourth run](studies/repair-cafe/fourth/run.json), **1,528.688 seconds**, preserves all six entered sessions and Undo history while refining the dated entry and handover editor. At 390 × 844, the first session moves from y282.09 to y181.69. The final replay passes 21 operational groups and three file-delivery checks, including actual CSV/HTML, storage failure/retry and retained note drafts. Exact source, input skill, ordinary brief, intermediate failures and screenshots are public. [Fourth decisions](studies/repair-cafe/fourth/DECISIONS.md) · [Verification](studies/repair-cafe/fourth/verification.json) · [Registration and input](studies/repair-cafe/iteration-4/protocol.md).
+
+The fifth ordinary continuation, 827.905 seconds, brings both overlapping sessions and their resulting crews into the same decision. A separate fresh blind review prefers it at 89/100 versus the fourth's 86. The sixth, explicitly feedback-informed continuation takes 1,094.191 seconds, exposes all four volunteer choices on short phones and returns from the explicit-choice overlap task in three activations rather than four. [Fifth](studies/repair-cafe/fifth/README.md) · [Sixth](studies/repair-cafe/sixth/README.md) · [Independent fifth review](reviews/v08/mend-fifth-cold/first-verdict.md).
 
 The installed guidance now treats operational identity as compact shared columns or grouped facts, and includes a worked support-inbox example for the next improvement. A separate [ordinary queue continuation](arena/v08/feedback/queue-evolution/README.md) demonstrates that workflow: one fresh agent chose counted scopes, next/previous matching releases, draft continuity and a more compact phone task without receiving the previous review's diagnosis. Its 905.115975 seconds are additional effort on the existing 287.773-second product.
 
@@ -70,7 +74,8 @@ Original Productive UI passes all eleven outcomes in all three runs. The first i
 |---|---|---|---|
 | [Visual-direction feedback](arena/v08/feedback/visual-direction/batch.json) | Three fresh generations: 398.514424, 346.885 and 370.479 seconds | 11/11 each | Review 2's repetition 2 ranks third visually, ninth for clarity. Review 3's repetition 3 ranks second in both. |
 | [Task-recognition feedback](arena/v08/feedback/task-recognition/batch.json) | One fresh generation: 287.773 seconds | 11/11 | An additional eleventh candidate in review 3; tenth visually and tenth for clarity. |
-| [Ordinary queue continuation](arena/v08/feedback/queue-evolution/batch.json) | One continuation: 905.115975 additional seconds, no time cap | 11/11 | Added to the preceding eleven candidates in review 4; frozen vote: first for task clarity, fourth visually. Overall verdict in progress. |
+| [Ordinary queue continuation](arena/v08/feedback/queue-evolution/batch.json) | One continuation: 905.115975 additional seconds, no time cap | 11/11 | Added to the preceding eleven candidates in review 4; frozen vote: first for task clarity, fourth visually. Review 4 remains partial; review 5 ranks this candidate third visually and second for clarity. |
+| [Visual/task continuation](arena/v08/feedback/visual-task-convergence/README.md) | 1,246.024 additional seconds, including connector wait | 11/11 | Review 5: first in visual craft and task clarity among thirteen anonymous candidates, 90/100 after actual operation. |
 
 The second reviewer preferred the no-skill candidate visually and Diagram Design for task clarity. The third preferred Diagram Design in both rankings. Its Productive UI visual-direction output scored 84/100 after actual operations; the task-facts output scored 74/100. The task-facts result's original prose rank of ninth was corrected to the frozen arrays' tenth. [Second votes](reviews/v08/acceptance-2/anonymous-votes.json) · [Third votes](reviews/v08/acceptance-3/anonymous-votes.json) · [Third criterion ledger](reviews/v08/acceptance-3/criterion-ledger.md).
 
@@ -82,17 +87,18 @@ The original 33 attempts, three feedback generations, one task-facts generation 
 
 ## Independent switching decision
 
-The three completed cold reviewers each answer **No / No / Yes** to the stated adoption questions:
+The four completed broad cold reviewers each answer **No / No / Yes** to the stated adoption questions:
 
 | Review | Choose it as the sole default | Ordinary novice brief reaches world-class quality | Consequential autonomous follow-up with entered work preserved |
 |---|---|---|---|
 | [1](reviews/v08/acceptance-1/judgments.json) | No | No | Yes |
 | [2](reviews/v08/acceptance-2/judgments.json) | No | No | Yes |
 | [3](reviews/v08/acceptance-3/judgments.json) | No | No | Yes |
+| [5](reviews/v08/acceptance-5/judgments.json) | No | No | Yes |
 
 These judgments identify the current reason to adopt: delegate a complete product task and its next useful iteration, then assess the actual result in your application. The completed reviewers retained competing skills and found uneven visual/task quality across ordinary generations. Review 3 scored MEND continued 86, Atlas iteration 5 at 80, Kanso iteration 5 at 78, Squoosh iteration 2 with accessibility finish at 88, and the curated Margin/Afterimage examples at 92 each. [Version mapping and complete third score table](reviews/v08/README.md#third-review-actual-scores) · [Original criterion observations](reviews/v08/acceptance-3/criterion-ledger.md).
 
-Later Atlas, Kanso, MEND, queue and showcase repairs have separate before/after records. Review 4 is operating those later artifacts; its final acceptance answers remain in progress. [Current review and iteration index](reviews/v08/README.md).
+Review 5 prefers the latest queue in both anonymous rankings and scores its operated workflow 90/100. It still declines sole-default adoption because the daily products and ordinary outputs remain uneven. Its Atlas iteration 8 save/reload finding is subsequently repaired in iteration 9. A new daily-product reviewer would use Atlas 9 and Kanso 8 daily, scoring them 84 and 80. Review 4 remains partial; its original observations stay available. [Versions, concrete costs and independent judgments](reviews/v08/README.md).
 
 ## The evidence to use for a switching decision
 
@@ -113,7 +119,7 @@ The [v08 protocol](arena/v08/protocol.md) publishes the repeated comparison proc
 Install in your project:
 
 ```bash
-npx skills add susuky/productive-ui --skill productive-ui
+npx skills add "susuky/productive-ui#skill" --skill productive-ui
 ```
 
 Then describe an outcome:

@@ -9,7 +9,7 @@ const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs
 const server=createServer(async(req,res)=>{try {let path=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!path.startsWith(root+'/')&&path!==root){res.writeHead(403).end();return;}if((await stat(path)).isDirectory())path=resolve(path,'index.html');res.setHeader('Content-Type',types[extname(path)]||'application/octet-stream');res.end(await readFile(path));}catch{res.writeHead(404).end('Not found');}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({channel:'chrome',headless:true});
-const expected='npx skills add susuky/productive-ui --skill productive-ui';
+const expected='npx skills add "susuky/productive-ui#skill" --skill productive-ui';
 const result={observedAt:new Date().toISOString(),phase,browser:browser.version(),home:[],pages:[],failures:[]};
 function check(condition,message){if(!condition)result.failures.push(message);}
 try{
@@ -25,17 +25,17 @@ try{
   await page.locator('.hero-install').screenshot({path:resolve(out,'install-'+width+'.png')});
   await page.getByRole('button',{name:'Copy installation command',exact:true}).click();item.clipboard=await page.evaluate(()=>navigator.clipboard.readText());item.copyStatus=await page.locator('#copy-status').textContent();
   check(item.clipboard===expected,'Home '+width+': exact install clipboard');
-  if(phase!=='before'){check(!item.overflow,'Home '+width+': document overflow');check(!item.commandOverflow,'Home '+width+': command overflow');check(item.tokens.length===6&&item.tokens.every(t=>t.rects===1),'Home '+width+': unbroken command tokens');check(item.mend==='studies/repair-cafe/fourth/','Home '+width+': latest completed MEND link');}
+  if(phase!=='before'){check(!item.overflow,'Home '+width+': document overflow');check(!item.commandOverflow,'Home '+width+': command overflow');check(item.tokens.length===6&&item.tokens.every(t=>t.rects===1),'Home '+width+': unbroken command tokens');check(item.mend==='studies/repair-cafe/sixth/','Home '+width+': latest completed MEND link');}
   result.home.push(item);await context.close();
  }
  if(phase!=='before'){
-  const paths=['/','/about/','/install/','/evidence/','/arena/','/cases/','/demo/','/studies/margin/','/studies/festival/','/studies/squoosh/'];
+  const paths=['/','/about/','/install/','/evidence/','/compare/','/arena/','/cases/','/demo/','/studies/margin/','/studies/festival/','/studies/squoosh/'];
   const context=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});
   for(const path of paths){
    const page=await context.newPage();const response=await page.goto(origin+path,{waitUntil:'networkidle'});
    const entry=await page.evaluate(()=>({title:document.title,description:document.querySelector('meta[name=description]')?.content,canonical:document.querySelector('link[rel=canonical]')?.getAttribute('href'),og:document.querySelector('meta[property="og:url"]')?.content,schemas:[...document.querySelectorAll('script[type="application/ld+json"]')].map(s=>JSON.parse(s.textContent)),textLength:document.body.innerText.length,overflow:document.documentElement.scrollWidth>innerWidth,links:[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))}));entry.path=path;entry.status=response.status();
    check(entry.status===200,path+': HTTP200');check(entry.canonical==='https://susuky.github.io/productive-ui'+path,path+': canonical URL');check(Boolean(entry.description),path+': description');check(entry.og===entry.canonical,path+': social canonical');
-   if(['/about/','/install/','/evidence/'].includes(path)){check(entry.textLength>500,path+': server-readable content');check(!entry.overflow,path+': mobile overflow');await page.screenshot({path:resolve(out,path.split('/')[1]+'-390.jpg'),type:'jpeg',quality:85,fullPage:true});}
+   if(['/about/','/install/','/evidence/','/compare/'].includes(path)){check(entry.textLength>500,path+': server-readable content');check(!entry.overflow,path+': mobile overflow');await page.screenshot({path:resolve(out,path.split('/')[1]+'-390.jpg'),type:'jpeg',quality:85,fullPage:true});}
    result.pages.push(entry);await page.close();
   }await context.close();
   const context2=await browser.newContext({viewport:{width:320,height:780},permissions:['clipboard-read','clipboard-write']});const page=await context2.newPage();await page.goto(origin+'/install/',{waitUntil:'networkidle'});await page.getByRole('button',{name:'Copy installation command',exact:true}).click();result.installClipboard=await page.evaluate(()=>navigator.clipboard.readText());check(result.installClipboard===expected,'Install page: exact clipboard');check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Install page320: no overflow');await page.screenshot({path:resolve(out,'install-page-320.jpg'),type:'jpeg',quality:85});await context2.close();

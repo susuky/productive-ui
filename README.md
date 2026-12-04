@@ -9,10 +9,10 @@
 ## Install
 
 ~~~bash
-npx skills add susuky/productive-ui --skill productive-ui
+npx skills add "susuky/productive-ui#skill" --skill productive-ui
 ~~~
 
-Use with Codex, Claude Code, Cursor, or another Agent Skills-compatible agent. The installed package contains a focused core, 17 references loaded as needed, two dependency-free browser functions, and the agent configuration. [Manual installation](docs/guide.md#manual-installation).
+Use with Codex, Claude Code, Cursor, or another Agent Skills-compatible agent. The lightweight installation branch took 3.431 seconds in the recorded fresh-target run, compared with 73.443 and 41.366 seconds for the full evidence repository. [Actual install records](docs/reviews/v08/release-checks/install-lightweight/README.md). The installed package contains a focused core, 17 references loaded as needed, two dependency-free browser functions, and the agent configuration. [Manual installation](docs/guide.md#manual-installation).
 
 Start with an ordinary product request:
 
@@ -26,13 +26,15 @@ I have no design background; choose how it should look and work.
 
 **[Margin](https://susuky.github.io/productive-ui/studies/margin/)** combines original book-cover illustrations, warm paper and peach, expressive reading typography, and a complete discovery-to-reading-list journey. **[Afterimage](https://susuky.github.io/productive-ui/studies/festival/)** uses original posters, an oversized festival identity, and an actual saved day with overlap resolution. **[Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after&embed=1)** gives an everyday workspace a quiet, deliberate hierarchy.
 
-The latest [showcase refinement](docs/reviews/v08/showcase/refinement-3/README.md) exposes phone book titles and film actions earlier, puts filtered results directly below their controls, and preserves actual saved-list and overlap/Undo flows across 15 matched cases. Rendered alternatives and earlier source remain available. [The next Afterimage repair](docs/reviews/v08/showcase/refinement-4/README.md) keeps the selected venue through My day, reload, film detail and browser Back at all three tested sizes.
+The [showcase refinement](docs/reviews/v08/showcase/refinement-3/README.md) exposes phone book titles and film actions earlier, puts filtered results directly below their controls, and preserves actual saved-list and overlap/Undo flows across 15 matched cases. Rendered alternatives and earlier source remain available. [The next Afterimage repair](docs/reviews/v08/showcase/refinement-4/README.md) keeps the selected venue through My day, reload, film detail and browser Back at all three tested sizes.
+
+The [homepage follow-up](docs/reviews/v08/showcase/refinement-5/README.md) links current products and removes repeated promotional blocks. At 390 px the page becomes 1,215 px shorter, and the Squoosh image begins 63 px into its section instead of 560 px. The next [return/phone refinement](docs/reviews/v08/showcase/refinement-6/README.md) keeps the selected work across reload and browser Back, presents a readable phone inbox, and gives the lower heading its full width.
 
 ## Build it. Then make it better.
 
-**[Use MEND, the repair café planner →](https://susuky.github.io/productive-ui/studies/repair-cafe/fourth/)**
+**[Use MEND, the repair café planner →](https://susuky.github.io/productive-ui/studies/repair-cafe/sixth/)**
 
-Four fresh builder contexts received ordinary requests, with each follow-up preserving the work already entered. The builder chose the visual direction and the next intervention. The latest request was:
+Five fresh builder contexts received ordinary requests, with each follow-up preserving the work already entered. The builder chose the visual direction and the next intervention. The fifth ordinary request was:
 
 > Keep improving this app for the next repair café. I will mainly use my phone while helping at the event. Keep everything I have already entered, and make it feel exceptional.
 
@@ -42,14 +44,19 @@ Four fresh builder contexts received ordinary requests, with each follow-up pres
 | Evolved | 602.421 s | Nearest shared free interval preserves duration; overlap correction takes 4 → 3 control operations. |
 | Continued | 1,279.952 s | Read handover notes directly in the schedule; narrow session titles gain room. |
 | Fourth | 1,528.688 s | Compact dated entry, focused handover editing and retained drafts; the first session moves from y282.09 → y181.69 at 390 × 844. |
+| Fifth | 827.905 s | Paired overlap decisions show both sessions and resulting crews, preserve times and expose Undo after saving. |
 
 The evolved editor eliminates 122 px of overflow at 390 × 664. The continued run retains its 68 assertions and density tradeoffs. The fourth run passes 21 operational groups and three file-delivery checks, including actual CSV/HTML, storage retry, Undo/reload and short-phone operation. Every original output, failed probe, exact input and elapsed time remains public. [Experiment and first three generations](docs/studies/repair-cafe/experiment.md) · [Fourth ordinary brief](docs/studies/repair-cafe/iteration-4/TASK.md) · [Fourth decisions and matched evidence](docs/studies/repair-cafe/fourth/DECISIONS.md) · [Final replay](docs/studies/repair-cafe/fourth/verification.json).
+
+The independent [fifth-versus-fourth review](docs/reviews/v08/mend-fifth-cold/first-verdict.md) prefers the fifth and scores it 89/100 versus 86/100. The paired decision improves context; both complete action loops still take three activations. [Fifth input and evidence](docs/studies/repair-cafe/sixth/README.md).
+
+A separate [sixth, feedback-informed continuation](docs/studies/repair-cafe/sixth/README.md), **1,094.191 seconds**, puts all four volunteer choices within reach on the two short phone views, handles incomplete times beside the field, and completes an explicit overlap decision in **3 actions instead of 4**. Its 20 operational groups and 12 rendered audits cover storage failure/retry, retained history, actual exports, offline reopening and keyboard return. The five ordinary generations and this feedback-informed run retain their own inputs.
 
 ## Improve the apps you already use
 
 [![Training Atlas iteration 7: workout and daily context](docs/cases/products/atlas/v08/iteration-7/after-1440.png)](https://susuky.github.io/productive-ui/cases/?case=atlas&mode=after)
 
-**Training Atlas** puts the current workout and next set first, with a pale workout surface, quiet health context and a time-aligned sleep ribbon. The Continue button ends at y301.67 instead of y343.27 on both phone sizes. Iteration 8 also preserves an explicit Record action through an immediate reload: the same three scenarios improve from 1/3 to 3/3, with exact server values retained. [Atlas versions, measurements and actual journeys](docs/cases/products/atlas/v08/README.md).
+**Training Atlas** puts the current workout and next set first, with a pale workout surface, quiet health context and a time-aligned sleep ribbon. The Continue button ends at y301.67 instead of y343.27 on both phone sizes. Iteration 8 preserves an explicit Record action through immediate reload, improving the same scenarios from 1/3 to 3/3 with exact server values retained. Iteration 9 also preserves a just-saved overview layout: the real pointer/reload failure is repaired, with width, order and visibility matching the backend across all three tested paths. [Atlas versions, measurements and actual journeys](docs/cases/products/atlas/v08/README.md).
 
 **Kanso** gives real notes a deliberate entry and preserves writing, search and return context. Iteration 8 frees 279 px of desktop canvas width, strengthens source-card typography and restores framing when the source is open during a viewport resize. Its daily replay improves from 24/35 to 35/35; existing cards, caret and graph behavior remain verified. [Kanso versions, before/after and actual journeys](docs/cases/products/kanso/v08/README.md).
 
@@ -81,7 +88,9 @@ Fresh builders receive their assigned skill and ordinary task with the same mode
 
 Later work is separately registered: three visual-direction generations, one 287.773-second task-facts generation, and one **905.115975-second ordinary continuation** of that product. All pass the eleven task outcomes. The continuation advances to the next matching blocked release in **1 action instead of 2**, moves the phone owner input from y365.84 to y273.80 and retains drafts through navigation/reload. [Inputs, actual effort and matched result](docs/arena/v08/feedback/queue-evolution/README.md). The next [visual/task continuation](docs/arena/v08/feedback/visual-task-convergence/README.md) adds note-phrase search and makes three blocked descriptions visible, while retaining 11/11 task outcomes. Its 1,246.024-second elapsed record includes the connector wait interval; its anonymous preference judgment is recorded separately.
 
-Independent image preference remains visible. Review 1 places the original Productive UI candidate fifth; review 2 places visual-direction repetition 2 third visually and ninth for clarity; review 3 places repetition 3 second in both, while the separate task-facts candidate is tenth in both. The three completed reviewers answer **No / No / Yes** to sole-default adoption, ordinary-brief world-class quality and consequential autonomous improvement. Review 4's frozen twelve-candidate vote ranks the ordinary continuation first for task clarity and fourth visually; visual-direction repetition 3 is second in both, and Diagram Design wins visually. Review 4 retains its completed observations; it ended before the Kanso review and combined verdict. A new, fresh-context review 5 is operating the thirteen-candidate panel and latest products. [Votes, exact reviewed versions and scores](docs/reviews/v08/README.md).
+Independent image preference remains visible. The original Productive UI candidate ranks fifth; visual-direction repetition 3 later ranks second; the latest visual/task continuation ranks **first for both visual craft and task clarity among thirteen anonymous candidates** and scores **90/100** after actual operation. Its extra 1,246.024 seconds remain explicit. Four completed broad cold reviews answer **No / No / Yes** to sole-default adoption, reliable world-class ordinary-brief results, and consequential autonomous improvement. Review 4 remains partial. [Complete votes, exact versions and 140 latest criterion records](docs/reviews/v08/README.md).
+
+A separate fresh daily-product review chooses both products for daily use: **Atlas iteration 9, 84/100; Kanso iteration 8, 80/100**. It records the specific phone editing, canvas and customization costs that drive the next repairs. [First judgments](docs/reviews/v08/daily-products-cold-6/first-verdict.md).
 
 ## Working examples, measured
 
@@ -143,3 +152,9 @@ python3 scripts/check.py
 [Share a case](https://github.com/susuky/productive-ui/issues/new?template=showcase.yml) · [Report a bug](https://github.com/susuky/productive-ui/issues/new?template=bug.yml) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 [Core skill](skills/productive-ui/SKILL.md) · [Sources and influences](docs/sources.md) · [MIT](LICENSE)
+
+## Discoverability and reproducible search evidence
+
+The public site includes dedicated [About](https://susuky.github.io/productive-ui/about/), [Install](https://susuky.github.io/productive-ui/install/), [Evidence](https://susuky.github.io/productive-ui/evidence/) and [Compare](https://susuky.github.io/productive-ui/compare/) pages, explicit canonical metadata, structured source identity and a sitemap. [Observed public responses and search results](docs/discoverability/README.md).
+
+The separate **[AI Discoverability skill](https://github.com/susuky/ai-discoverability)** turns that work into a reusable source/HTTP/search observation workflow. Its public installation completed in 3.151 seconds; fixture checks and an independent novice task retain actual before/after output. Google brand and category queries currently show no owned result among the eight inspected organic results. The dated observation stays separate from source and deployment checks.

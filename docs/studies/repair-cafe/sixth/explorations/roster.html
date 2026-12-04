@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#214f3a">
+  <title>Mend — Saturday rota</title>
+  <link rel="stylesheet" href="../assets/style.css">
+<style>#volunteer-options{grid-template-columns:1fr;gap:5px}.vol-option{min-height:54px;padding:8px 10px}.vol-option>span{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-width:0}.vol-option strong{font-size:14px}.vol-option small{text-align:right;max-width:145px}.vol-option:has(input:checked){background:var(--select)}</style></head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="./" aria-label="Mend Saturday rota"><span class="brand-mark" aria-hidden="true">m.</span><span class="brand-name">MEND<span class="brand-sub">Neighbourhood repair café</span></span></a>
+      <div class="event-heading"><p class="eyebrow">SATURDAY · 2026</p><h1>5 December</h1></div>
+      <div class="header-actions">
+        <span id="save-status" role="status">Saved on this device</span>
+        <button id="undo" disabled aria-label="Undo last change" title="Undo last change"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M3 10h10a7 7 0 0 1 7 7"/></svg><span class="action-label">Undo</span></button>
+        <details class="export"><summary aria-label="Export schedule" title="Export schedule"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M5 12v8h14v-8"/></svg><span class="action-label">Export</span></summary>
+          <div class="export-menu"><button id="export-html">Shareable schedule (.html)</button><button id="export-csv">Spreadsheet (.csv)</button><button id="print">Print schedule</button></div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="context-strip" aria-label="Event details"><p>Oakfield Community Hall <span class="dot">·</span> <span id="day-time">09:30–16:00</span></p><div class="overview"><span><strong>6</strong> sessions</span><span><strong>4</strong> volunteers</span><span id="coverage"></span></div></section>
+    <section class="workspace" aria-label="Repair sessions">
+      <div class="workspace-bar"><h2>On the workbench</h2><div class="filters"><label for="filter" class="sr-only">Filter by volunteer</label><select id="filter"><option value="all">Everyone</option></select><button id="conflict-filter" aria-pressed="false">Overlaps <span id="conflict-count">0</span></button></div></div>
+      <div class="table-head" aria-hidden="true"><span>TIME</span><span>REPAIR SESSION</span><span>VOLUNTEERS</span><span></span></div>
+      <div id="sessions"></div>
+      <div id="empty" hidden><h3>A clear workbench.</h3><p>No sessions match this view.</p><button id="clear-filter">Show all sessions</button></div>
+    </section>
+    <footer><span id="summary" role="status"></span><span>Made to mend. Together.</span></footer>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-heading">
+    <form id="session-form">
+      <div class="dialog-head"><div><p class="eyebrow" id="editor-kicker">REPAIR SESSION</p><h2 id="editor-heading" tabindex="-1">Edit session</h2></div><button type="button" id="close-editor" class="icon-button" aria-label="Close editor">×</button></div>
+      <div class="form-body">
+        <div class="time-fields"><div class="form-row"><label>Starts<input id="start" name="start" type="time" min="08:00" max="20:00" aria-describedby="time-message" required></label><label>Ends<input id="end" name="end" type="time" min="08:00" max="20:00" aria-describedby="time-message" required></label></div><p id="time-message" role="status"></p></div>
+        <fieldset><legend>Volunteers</legend><div id="volunteer-options"></div></fieldset>
+        <section id="availability" aria-live="polite" aria-atomic="true"></section>
+        <details id="session-details"><summary>Session details &amp; notes</summary><div class="details-fields"><label>Session name<input id="title" name="title" required maxlength="100"></label><label>Workbench<input id="station" name="station" required maxlength="70"></label><label>Session notes<textarea id="notes" name="notes" rows="3" placeholder="Parts to bring, handover details…"></textarea></label></div></details>
+      </div>
+      <div class="dialog-foot"><p id="form-message" role="status"></p><div><button type="button" id="cancel-edit">Cancel</button><button type="submit" class="primary">Save changes</button></div></div>
+    </form>
+  </dialog>
+  <dialog id="note-editor" aria-labelledby="note-heading">
+    <form id="note-form">
+      <div class="dialog-head"><div><p id="note-context" class="note-context"></p><h2 id="note-heading" tabindex="-1"></h2></div><button type="button" id="close-note" class="icon-button" aria-label="Close notes">×</button></div>
+      <div class="note-body"><label for="note-text">Handover notes</label><textarea id="note-text" name="note" rows="6" placeholder="Parts to bring, handover details…"></textarea></div>
+      <div class="dialog-foot"><p id="note-message" role="status"></p><div><button type="button" id="cancel-note">Cancel</button><button type="submit" class="primary">Save note</button></div></div>
+    </form>
+  </dialog>
+  <dialog id="overlap-editor" aria-labelledby="overlap-heading">
+    <form id="overlap-form">
+      <div class="dialog-head">
+        <div><p id="overlap-context" class="overlap-context"></p><h2 id="overlap-heading" tabindex="-1"></h2></div>
+        <button type="button" id="close-overlap" class="icon-button" aria-label="Close overlap">×</button>
+      </div>
+      <div class="overlap-body">
+        <fieldset id="overlap-choices"></fieldset>
+        <p id="overlap-note"></p>
+      </div>
+      <div class="dialog-foot">
+        <p id="overlap-message" role="status"></p>
+        <div><button type="button" id="overlap-cancel">Cancel</button><button type="submit" id="overlap-apply" class="primary">Save assignment</button></div>
+      </div>
+    </form>
+  </dialog>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
