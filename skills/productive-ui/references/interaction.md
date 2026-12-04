@@ -10,6 +10,12 @@ Use clear labels for state changes.
 Disable an action only when the reason is understandable and the next step is available.
 Avoid silently accepting input that will later be discarded.
 
+## Editing in decision order
+
+Put the frequent choice before optional suggestions derived from it. Keep that choice and its completion control reachable on a small phone. Exercise an unfinished selection and an invalid value: availability and recommendations should describe the valid current state, without inviting a large secondary change while the primary decision is incomplete.
+
+Measure completion through returning to useful work. A successful save should leave the user able to continue without an extra acknowledgement unless the result requires a new decision. Put Undo beside the resulting work or in the existing recovery control. Count every activation through that return, including closing a success panel.
+
 ## Keyboard and text input
 
 Use native elements for buttons, links, inputs, and selection controls.
