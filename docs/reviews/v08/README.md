@@ -128,3 +128,5 @@ The first judgment describes both as useful daily products and identifies the un
 ## MEND: independent continuations
 
 The separate [fifth-versus-fourth review](mend-fifth-cold/first-verdict.md) prefers the fifth at 89/100 versus 86/100. Both default overlap paths still take three activations to return; the fifth's gain is decision context. The sixth explicitly responds to later observed costs, with its own [input](../../studies/repair-cafe/iteration-6/TASK.md), [source](../../studies/repair-cafe/sixth/source.patch), [20 operational groups and 12 rendered audits](../../studies/repair-cafe/sixth/evidence/verification.json). Its comparison uses the complete explicit-choice sequence, 4 → 3 activations.
+
+A second, separately frozen [sixth-versus-fifth cold review](mend-sixth-cold/README.md) also prefers the sixth: **84/100 versus 78/100** within that reviewer’s scale. It records a two-activation overlap return versus three for its defined starting state, and a four-activation suggested reschedule versus three. Both exports, exact notes and Undo passed. Neither receives an unqualified world-class judgment; the six-generation provenance remains explicit.

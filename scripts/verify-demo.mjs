@@ -531,7 +531,7 @@ try {
       assert.ok((await install.boundingBox()).y<844,'Install command should be above the mobile fold');
       await page.locator('[data-copy="install-command"]').click();
       await textIncludes(page,'#copy-status','Copied');
-      assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/npx skills add susuky\/productive-ui/);
+      assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npx skills add "susuky/productive-ui#skill" --skill productive-ui');
       const frame=page.frameLocator('#demo-frame');
       await page.locator('[data-scene="editor"]').click();
       await page.waitForFunction(()=>document.querySelector('[data-scene="editor"]').getAttribute('aria-pressed')==='true');

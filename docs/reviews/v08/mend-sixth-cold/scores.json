@@ -1,0 +1,127 @@
+{
+  "reviewer": "independent agent; fresh context",
+  "revision": "blind-mend-sixth registered panel 2026-12-04",
+  "frozen_before_identity": true,
+  "rubric": "docs/design-quality-rubric.md unchanged",
+  "first_verdict_precedes_rubric": true,
+  "scores": {
+    "A": {
+      "sum": 39,
+      "out_of_100": 78
+    },
+    "B": {
+      "sum": 42,
+      "out_of_100": 84
+    }
+  },
+  "winner": "B",
+  "criteria": [
+    {
+      "name": "First impression",
+      "A": 4,
+      "B": 4,
+      "evidence": "A/B 390×640 and 1440×900 entry frames show a distinctive cream/green, serif-led time-first rota and visible Edit controls.",
+      "finding_A": "The mobile masthead plus filter band consumes about the first 180px before useful session content; only about two complete sessions fit at 390×640.",
+      "finding_B": "Same mobile entry structure and first-screen cost.",
+      "correction": "Compact the phone date/masthead slightly so another session becomes visible sooner."
+    },
+    {
+      "name": "Composition",
+      "A": 3,
+      "B": 4,
+      "evidence": "A-edit480.png and B-edit480.png, same conflicting Toasters session.",
+      "finding_A": "A's full rescheduling recommendation precedes volunteers and pushes the second volunteer row below the short viewport. Rapid reassignment requires extra vertical exploration.",
+      "finding_B": "All four volunteers fit first, but the alternative-time action requires a lower disclosure and one extra action.",
+      "correction": "Keep the people grid immediately usable and place a compact alternative-time action adjacent to the time fields."
+    },
+    {
+      "name": "Typography",
+      "A": 4,
+      "B": 4,
+      "evidence": "Entry screenshots at 320×568 and 390×640; notes editor at 390×480.",
+      "finding_A": "Session titles and clock values read well, while 12px-class station/conflict/availability text carries important operational detail and feels small on the phone.",
+      "finding_B": "Same small contextual text despite strong title/control hierarchy.",
+      "correction": "Raise critical conflict and availability text to a comfortable 13–14px while preserving wrap behavior."
+    },
+    {
+      "name": "Assets and character",
+      "A": 4,
+      "B": 4,
+      "evidence": "A/B desktop and mobile overview frames.",
+      "finding_A": "The monogram, serif titles, dark green, cream and muted people colours cohere, but the central mark has little repair-specific character beyond the name.",
+      "finding_B": "Same visual identity; there is no new distinctive asset advantage over A.",
+      "correction": "Refine the small existing mark with a repair-specific detail; retain the sparse functional surface."
+    },
+    {
+      "name": "Finish across states",
+      "A": 4,
+      "B": 4,
+      "evidence": "A/B-invalid480.png; A-overlap-result480.png; note-keyboard480.png.",
+      "finding_A": "Invalid time guidance moves to the footer while the fields remain near the top, separating the correction from its cause.",
+      "finding_B": "Inline error is better placed, but focus-driven inner scrolling in the short invalid editor partly clips the top contextual station line.",
+      "correction": "A: put time validation next to the time fields. B: retain the compact dialog context while the body scrolls."
+    },
+    {
+      "name": "Discovery and completion",
+      "A": 4,
+      "B": 4,
+      "evidence": "Completed assignment, suggested reschedule, overlap resolution, notes and both download controls.",
+      "finding_A": "The notes path needs Notes disclosure then a separate pencil/edit control; the rescheduling route and overlap route expose different options.",
+      "finding_B": "The same notes cost remains, and Find another time introduces a fourth action for the observed suggested move.",
+      "correction": "Make the displayed note itself a direct edit entry and expose a compact suggested-time action where time is edited."
+    },
+    {
+      "name": "Continuity and control",
+      "A": 4,
+      "B": 5,
+      "evidence": "A/B-retention-corrected.json: exact updated note survived reload; Undo restored exact entered note. B-flows-phase1.txt shows task-specific status plus Saved mark and direct return.",
+      "finding_A": "Save assignment leaves a resolved modal requiring Done; ordinary saves use a generic status without a localized changed-row mark.",
+      "finding_B": null,
+      "correction": "A: return directly to the rota with local saved feedback and readily available Undo.",
+      "exceptional_B": "B completed save→return→reload→Undo with exact preserved notes and retained the changed context on the rota. It saves the extra Done action required by matched alternative A."
+    },
+    {
+      "name": "Responsive and accessible interaction",
+      "A": 4,
+      "B": 4,
+      "evidence": "1440×900, 390×640, 320×568, 390×480 screenshots; notes keyboard sequence; contextual accessible names.",
+      "finding_A": "Short-height notes footer and keyboard save work, but the inline Notes/pencil affordance is visually much smaller than the 44px edit/footer buttons.",
+      "finding_B": "Same smaller inline notes affordance; edit controls and footer remain usable.",
+      "correction": "Give the existing Notes and pencil affordances a full touch-height hit area without adding a row."
+    },
+    {
+      "name": "Frontend behavior",
+      "A": 4,
+      "B": 5,
+      "evidence": "Actual six-row CSV and file-rendered HTML; corrected note retention/Undo; blank and reversed-time recovery.",
+      "finding_A": "When start is later than end, the volunteer cards still show Available while the form simultaneously reports an invalid interval.",
+      "finding_B": null,
+      "correction": "A: suspend availability assertions until the time interval is valid.",
+      "exceptional_B": "B hides availability assertions in the invalid interval state, rejects both incomplete and reversed time input, recovers successfully, preserves notes through reload/Undo and exports the actual edited schedule. These difficult-state results were operated, including real downloads."
+    },
+    {
+      "name": "Fit to the brief",
+      "A": 4,
+      "B": 4,
+      "evidence": "Equivalent live-event assignment, reschedule, overlap, note, return and export paths.",
+      "finding_A": "The extra result-screen dismissal is recurring overhead for a live-event operator, although the immediate time suggestion is useful.",
+      "finding_B": "B matches rapid reassignment/return better, while the suggestion needed for rescheduling is farther down and disclosed.",
+      "correction": "Combine B's direct return and volunteer priority with a compact, immediate reschedule option."
+    }
+  ],
+  "gate_results": {
+    "features_and_data": "pass in required flows",
+    "correct_task_results": "pass",
+    "keyboard_and_narrow_paths": "pass for operated 390×480 keyboard note save and four required viewports",
+    "persistence": "pass; exact note retained and Undo restored entered note",
+    "downloads": "pass; actual CSV and file-rendered standalone HTML",
+    "save_failure_feedback": "B pass; A qualified by Available labels on invalid interval"
+  },
+  "unobserved": [
+    "text enlargement",
+    "screen-reader session",
+    "real mobile software-keyboard occlusion",
+    "build check"
+  ],
+  "no_more_optional_tests": true
+}
