@@ -6,7 +6,9 @@ description: >-
 
 # Productive UI
 
-Turn the user's intent into a finished experience. Take responsibility for the design decisions, the implementation, and the task someone can complete.
+Turn the user's intent into a finished experience at the standard of excellent professional product design and frontend engineering. The user can start with an idea, a working app, or an already exceptional app and ask in ordinary language. Take responsibility for decisions, implementation, and the task someone can complete. The user judges the result, not design terminology.
+
+For substantial creation, redesign, or a request for world-class quality, use [Quality frontier](references/quality-frontier.md). Establish a relevant high-quality comparison before choosing a direction, then drive the result beyond the starting point. Make this part of the work, not a questionnaire or a separate review deliverable.
 
 ## Take the brief, then do the work
 
@@ -72,9 +74,9 @@ Open the rendered interface at normal viewing size. Judge the page as a composit
 - **Adaptation:** narrow layouts preserve the journey; short viewports and the software keyboard keep its next action reachable.
 - **Behavior:** repeated actions feel immediate, transitions can be interrupted, and content remains stable as it loads.
 
-Name the weakest visible region and fix its actual cause. For example, replace repeated generic cards with a meaningful reading order; give ambiguous editable text a recognizable control; move a detached action to its object; align related values before reducing font size. Reopen the same state after each repair. Finish when the remaining changes are preference choices or require new product intent, and the requested journey passes.
+Name the weakest visible region and fix its actual cause. For example, replace repeated generic cards with a meaningful reading order; give ambiguous editable text a recognizable control; move a detached action to its object; align related values before reducing font size. Reopen the same state after each repair. For a substantial design, compare the actual finished views and tasks against the chosen quality references. A neat first version is a draft until its most consequential gaps have been addressed. Inspect the experience without your implementation notes; if its strongest competing design would still be preferable for the intended task, identify why, make the next change and repeat. Finish when the requested journey passes, the visual direction is coherent, and further changes are genuine preference choices or require new product intent.
 
-For an already excellent interface, investigate [Refinement](references/refinement.md): repeated work, information comparison, long content, history, interruption, touch, keyboard, and rendering cost often reveal the next improvement. Keep a change when it produces a visible or observed gain while preserving the product's strengths.
+For an already excellent interface, investigate [Refinement](references/refinement.md) and [Quality frontier](references/quality-frontier.md): repeated work, information comparison, long content, history, interruption, touch, keyboard, and rendering cost often reveal the next improvement. Keep a change when it produces a visible or observed gain while preserving the product's strengths.
 
 ## Verify through the interface
 
@@ -84,12 +86,13 @@ For web work, run [auditInterface](scripts/audit-interface.mjs) on default and a
 
 Compare the same content, viewport, zoom, selection, scroll, and settled fonts/data. Judge meaningful outcomes: correct completion, readable content, retained context, action count, response time, or finished visual composition. Give task success and visual quality separate verdicts; both must pass for a finished delivery.
 
-If another reviewer is available, give them the task and running result before your diagnosis. Fix observed regressions and replay the failing path. Add a focused regression test when it protects meaningful behavior. For controlled skill comparisons, use [Evaluation](references/evaluation.md).
+For a substantial delivery, make a cold review of the actual interface: start without instructions and perform the task, then inspect the rendered work beside its reference or baseline. If another reviewer is available, give them the task and running result before your diagnosis. Fix observed regressions and replay the failing path. Add a focused regression test when it protects meaningful behavior. For controlled skill comparisons, use [Evaluation](references/evaluation.md).
 
 ## Reference shelf
 
 | Decision | Read |
 |---|---|
+| Calibrate against excellent products, raise the quality ceiling | [Quality frontier](references/quality-frontier.md) |
 | Visual identity, compositions, imagery, worked transformations | [Art direction](references/art-direction.md) |
 | Improve an already strong experience | [Refinement](references/refinement.md) |
 | Components, state, async work, performance, browser delivery | [Frontend engineering](references/frontend-engineering.md) |

@@ -4,6 +4,12 @@ Judge the delivered interface by the work someone can complete, the result it pr
 
 [Open Arena](arena/index.html) · [Run protocol](../arena/protocol.md) · [Queue task](../arena/tasks/queue/TASK.md) · [Metadata example](../arena/run.example.json)
 
+## Quality target
+
+A person with no design training can direct the work with a plain-language goal and obtain world-class design and frontend execution, whether starting from an idea, an existing app, or a world-class interface. Compare the strongest relevant working products, with their actual tasks and states. Treat this as the acceptance target.
+
+Keep three kinds of evidence distinct: independent generations under matched conditions, direct applied-product studies, and independent design preference judgments. The v0.6 [Squoosh study](studies/squoosh/README.md) establishes an external-product improvement with a repeatable before/after test. Its next evidence bar is repeated matched fresh-agent runs of the updated skill on new and established products, with independent design judgments after functional gates.
+
 ## Define an observable task contract
 
 Write the contract before generation: **person → starting state → action → saved result → devices → behavior to preserve**. Name the records, units, export scope, navigation context, and recovery that matter to the task. Identify the first action and what the user should see when the work succeeds.

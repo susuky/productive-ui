@@ -10,14 +10,12 @@
 npx skills add susuky/productive-ui --skill productive-ui
 ```
 
-Use with Codex, Claude Code, Cursor, or another Agent Skills-compatible agent. The installed directory contains the core, 16 focused references, and two dependency-free browser functions. [Manual installation](docs/guide.md#manual-installation) · [Release](https://github.com/susuky/productive-ui/releases/latest)
+Use with Codex, Claude Code, Cursor, or another Agent Skills-compatible agent. The installed directory contains the core, 17 focused references, and two dependency-free browser functions. [Manual installation](docs/guide.md#manual-installation) · [Release](https://github.com/susuky/productive-ui/releases/latest)
 
 No design vocabulary required. Start with what someone should be able to do:
 
 ```text
-Use $productive-ui to build a site for my independent bookshop.
-Help people discover a book and keep a reading list.
-Choose the design and make it work well on my phone.
+Use $productive-ui to build my bookshop website so readers can discover books and keep a reading list.
 ```
 
 ## One skill, three starting points
@@ -42,6 +40,12 @@ A second fresh agent kept the visual direction and refined the returning-reader 
 The [first build](https://susuky.github.io/productive-ui/studies/margin/initial/), [full brief and refinement notes](docs/studies/margin/README.md), and [browser checks](docs/studies/checks.json) are published together.
 
 The v0.5 [release-queue run](docs/arena/runs/queue-productive-ui-v05-1.json) completed **11/11 independent task checks**. At matched initial states, complete records increased **5 → 8** on desktop and **2 → 5** on a short phone, with release titles increasing from 14 to 15 px. [Generation and measurement notes](docs/arena/notes/queue-productive-ui-v05-1.md).
+
+## Refine an established external product
+
+[Squoosh study](docs/studies/squoosh/README.md): a direct refinement of the upstream Google Chrome Labs image-compression app. Full-image framing on a phone takes **5 → 1 actions**, or **6 → 1** on a short phone, along the tested visible zoom-control route. Centered comparison stays at 50% across resizing, and all three matched JPEG downloads are byte-for-byte identical. The original visual language remains intact.
+
+[Actual patch, screenshots and repeatable browser test](docs/studies/squoosh/README.md). The [quality-frontier guidance](skills/productive-ui/references/quality-frontier.md) integrates the same approach into the installed skill.
 
 ## Six existing apps, refined
 

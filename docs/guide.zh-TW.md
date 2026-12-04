@@ -53,7 +53,7 @@ Copy-Item ../productive-ui-skill/skills/productive-ui/* .agents/skills/productiv
 
 ## 用一句話開始
 
-選一個接近你的情境，把產品和目標換成自己的就能使用。
+選一個接近你的情境，把產品和目標換成自己的就能使用。大型設計任務由 agent 主動研究相關優秀產品、比較不同設計方向、完成實作，並以實際成果對照品質目標。[品質上限方法](../skills/productive-ui/references/quality-frontier.md)
 
 ### 從零建立
 

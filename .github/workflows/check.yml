@@ -18,6 +18,7 @@ jobs:
           node-version: '22'
       - run: python3 scripts/check.py
       - run: node --check docs/site.js && node --check docs/demo/demo.js && node --check docs/evidence.js && node --check docs/arena/arena.js && node --check docs/cases/case.js && node --check docs/cases/products.js && node --check docs/cases/product-data.js && node --check scripts/verify-products.mjs && node --check scripts/arena-evaluate.mjs && node --check scripts/verify-quality.mjs && node --check scripts/verify-measurements.mjs && node --check scripts/verify-studies.mjs && node --check scripts/verify-arena.mjs && node --check skills/productive-ui/scripts/measure-workspace.mjs && node --check skills/productive-ui/scripts/audit-interface.mjs
+      - run: node --check docs/studies/squoosh/verify.mjs
       - run: npm install --ignore-scripts --package-lock=false
       - run: npx playwright install --with-deps chromium
       - run: BROWSER_CHANNEL=chromium npm test
