@@ -1,0 +1,462 @@
+diff --git a/src/client/lazy-app/Compress/Options/index.tsx b/src/client/lazy-app/Compress/Options/index.tsx
+--- a/src/client/lazy-app/Compress/Options/index.tsx
++++ b/src/client/lazy-app/Compress/Options/index.tsx
+@@ -221,8 +221,7 @@
+           (encoderState ? '' : style.originalImage)
+         }
+       >
+-        {mobileView && (
+-          <h3 class={style.optionsTitle + ' ' + style.mobileTitle}>
++        <h3 class={style.optionsTitle + ' ' + style.controlsTitle}>
+             <div class={style.titleAndButtons}>
+               {(!editOpen || !encoderState) && <span>Compress</span>}
+               {encoderState && (
+@@ -246,23 +245,27 @@
+               {encoderState && editOpen && editTools}
+             </div>
+           </h3>
+-        )}
+         <Expander>
+           {!encoderState ? null : (
+-            <div id={editId} hidden={mobileView && !editOpen}>
+-              {!mobileView && (
+-                <h3 class={style.optionsTitle}>
+-                  <div class={style.titleAndButtons}>Edit{editTools}</div>
+-                </h3>
+-              )}
+-              <label class={style.sectionEnabler}>
+-                Resize
+-                <Toggle
+-                  name="resize.enable"
+-                  checked={!!processorState.resize.enabled}
+-                  onChange={this.onProcessorEnabledChange}
+-                />
+-              </label>
++            <div id={editId} hidden={!editOpen}>
++              <div class={style.editToggles}>
++                <label class={style.sectionEnabler}>
++                  Resize
++                  <Toggle
++                    name="resize.enable"
++                    checked={!!processorState.resize.enabled}
++                    onChange={this.onProcessorEnabledChange}
++                  />
++                </label>
++                <label class={style.sectionEnabler}>
++                  Reduce palette
++                  <Toggle
++                    name="quantize.enable"
++                    checked={!!processorState.quantize.enabled}
++                    onChange={this.onProcessorEnabledChange}
++                  />
++                </label>
++              </div>
+               <Expander>
+                 {processorState.resize.enabled ? (
+                   <ResizeOptionsComponent
+@@ -275,14 +278,6 @@
+                 ) : null}
+               </Expander>
+ 
+-              <label class={style.sectionEnabler}>
+-                Reduce palette
+-                <Toggle
+-                  name="quantize.enable"
+-                  checked={!!processorState.quantize.enabled}
+-                  onChange={this.onProcessorEnabledChange}
+-                />
+-              </label>
+               <Expander>
+                 {processorState.quantize.enabled ? (
+                   <QuantOptionsComponent
+@@ -294,8 +289,6 @@
+             </div>
+           )}
+         </Expander>
+-
+-        {!mobileView && <h3 class={style.optionsTitle}>Compress</h3>}
+ 
+         <section class={`${style.optionOneCell} ${style.optionsSection}`}>
+           {supportedEncoderMap ? (
+diff --git a/src/client/lazy-app/Compress/Options/style.css b/src/client/lazy-app/Compress/Options/style.css
+--- a/src/client/lazy-app/Compress/Options/style.css
++++ b/src/client/lazy-app/Compress/Options/style.css
+@@ -161,11 +161,12 @@
+   }
+ }
+ 
+-/* Keep occasional image edits in the existing phone header. */
+-.mobile-title {
++/* Compression and occasional edits share the same header on every viewport. */
++.controls-title {
+   padding: 0 10px 0 var(--horizontal-padding);
+ 
+   .title-and-buttons {
++    min-height: 44px;
+     align-items: center;
+     gap: 4px;
+   }
+@@ -218,3 +219,21 @@
+   border-radius: 50%;
+   background: currentColor;
+ }
++
++/* The occasional edit toggles share one row; their forms retain their full width. */
++.edit-toggles {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
++
++  .section-enabler {
++    box-sizing: border-box;
++    min-height: 52px;
++    padding: 8px 10px;
++    gap: 8px;
++    line-height: 1.25;
++  }
++
++  .section-enabler + .section-enabler {
++    border-left: 1px solid var(--off-black);
++  }
++}
+diff --git a/src/client/lazy-app/Compress/Output/index.tsx b/src/client/lazy-app/Compress/Output/index.tsx
+--- a/src/client/lazy-app/Compress/Output/index.tsx
++++ b/src/client/lazy-app/Compress/Output/index.tsx
+@@ -72,8 +72,7 @@
+ 
+   componentDidMount() {
+     this.fitObserver = new ResizeObserver(this.queueFit);
+-    if (this.pinchZoomLeft) this.fitObserver.observe(this.pinchZoomLeft);
+-    if (this.controls) this.fitObserver.observe(this.controls);
++    this.observeFitArea();
+     const leftDraw = this.leftDrawable();
+     const rightDraw = this.rightDrawable();
+ 
+@@ -118,14 +117,8 @@
+     const pinchZoom = this.pinchZoomLeft!;
+ 
+     if (sourceFileChanged) {
+-      this.setState({ fitted: false });
+-      // New image? Reset the pinch-zoom.
+-      pinchZoom.setTransform({
+-        allowChangeEvent: true,
+-        x: 0,
+-        y: 0,
+-        scale: 1,
+-      });
++      // A new image begins framed; later manual zoom/pan remains the user's choice.
++      this.setState({ fitted: true, fitFeedback: '' }, this.queueFit);
+     } else if (
+       oldSourceData &&
+       newSourceData &&
+@@ -151,6 +144,7 @@
+     if (rightDraw && rightDraw !== prevRightDraw && this.canvasRight) {
+       drawDataToCanvas(this.canvasRight, rightDraw);
+     }
++    if (this.props.mobileView !== prevProps.mobileView) this.observeFitArea();
+     if (!sourceFileChanged && (oldSourceData !== newSourceData || this.props.mobileView !== prevProps.mobileView)) this.queueFit();
+   }
+ 
+@@ -184,6 +178,15 @@
+   private manualZoom = () => {
+     cancelAnimationFrame(this.fitFrame);
+     if (this.state.fitted) this.setState({ fitted: false, fitFeedback: '' });
++  };
++
++  private observeFitArea = () => {
++    this.fitObserver?.disconnect();
++    if (this.pinchZoomLeft) this.fitObserver?.observe(this.pinchZoomLeft);
++    if (this.controls) this.fitObserver?.observe(this.controls);
++    this.controls?.parentElement?.querySelectorAll('[data-fit-panel]').forEach((panel) => {
++      this.fitObserver?.observe(panel);
++    });
+   };
+ 
+   private queueFit = () => {
+@@ -230,6 +233,7 @@
+     const back = controls
+       .parentElement!.querySelector('[data-fit-back]')!
+       .getBoundingClientRect();
++    const toolbarAtTop = toolbar.top < stage.top + stage.height / 2;
+     const margin = 12;
+     const imageW = canvas.offsetWidth;
+     const imageH = canvas.offsetHeight;
+@@ -246,18 +250,18 @@
+           {
+             left: stage.left,
+             right: stage.right,
+-            top: back.bottom,
++            top: Math.max(back.bottom, toolbarAtTop ? toolbar.bottom : stage.top),
+             bottom: Math.min(
+               stage.bottom,
+-              toolbar.top,
++              toolbarAtTop ? stage.bottom : toolbar.top,
+               ...panels.map((panel) => panel.top),
+             ),
+           },
+           {
+             left: Math.max(stage.left, panels[0]?.right || stage.left),
+             right: Math.min(stage.right, panels[1]?.left || stage.right),
+-            top: stage.top,
+-            bottom: toolbar.top,
++            top: toolbarAtTop ? toolbar.bottom : stage.top,
++            bottom: toolbarAtTop ? stage.bottom : toolbar.top,
+           },
+         ];
+     const fits = regions
+@@ -479,7 +483,7 @@
+           </two-up>
+         </div>
+         <div class={style.controls} ref={linkRef(this, 'controls')}>
+-          <div class={style.buttonGroup}>
++          <div class={style.buttonGroup} role="group" aria-label="Zoom">
+             <button
+               class={style.fitButton + (fitted ? ' ' + style.fitConfirmed : '')}
+               onClick={this.fitImage}
+@@ -534,11 +538,12 @@
+               <AddIcon />
+             </button>
+           </div>
+-          <div class={style.buttonGroup}>
++          <div class={style.buttonGroup} role="group" aria-label="Image view">
+             <button
+               class={style.firstButton}
+               onClick={this.onRotateClick}
+-              title="Rotate"
++              title="Rotate image clockwise"
++              aria-label="Rotate image clockwise"
+             >
+               <RotateIcon />
+             </button>
+@@ -546,7 +551,9 @@
+               <button
+                 class={style.button}
+                 onClick={this.toggleAliasing}
+-                title="Toggle smoothing"
++                title="Pixelated preview"
++                aria-label="Pixelated preview"
++                aria-pressed={aliasing}
+               >
+                 {aliasing ? (
+                   <ToggleAliasingActiveIcon />
+@@ -558,7 +565,9 @@
+             <button
+               class={style.lastButton}
+               onClick={this.toggleBackground}
+-              title="Toggle background"
++              title="Light background"
++              aria-label="Light background"
++              aria-pressed={altBackground}
+             >
+               {altBackground ? (
+                 <ToggleBackgroundActiveIcon />
+diff --git a/src/client/lazy-app/Compress/Output/style.css b/src/client/lazy-app/Compress/Output/style.css
+--- a/src/client/lazy-app/Compress/Output/style.css
++++ b/src/client/lazy-app/Compress/Output/style.css
+@@ -64,7 +64,7 @@
+ 
+   @media (min-width: 860px) {
+     padding: 9px;
+-    gap: 6px;
++    gap: 12px;
+     flex-wrap: wrap-reverse;
+     grid-area: viewportOpts;
+     align-self: end;
+@@ -93,8 +93,9 @@
+   cursor: pointer;
+ 
+   &:focus-visible {
+-    box-shadow: 0 0 0 2px #fff;
+-    outline: none;
++    box-shadow: 0 0 0 2px var(--blue);
++    outline: 1px solid #101010;
++    outline-offset: -1px;
+     z-index: 1;
+   }
+ }
+@@ -140,13 +141,13 @@
+ }
+ button.zoom {
+   color: #939393;
+-  font-size: 1rem;
++  font-size: 13px;
+   line-height: 1.2;
+-  font-weight: 100;
++  font-weight: 500;
+ }
+ input.zoom {
+-  font-size: 1.2rem;
+-  letter-spacing: 0.05rem;
++  font-size: 16px;
++  letter-spacing: 0;
+   font-weight: 700;
+   text-indent: 3px;
+   color: #fff;
+@@ -155,11 +156,11 @@
+ .zoom-value {
+   margin: 0 3px 0 0;
+   padding: 0 2px;
+-  font-size: 1.2rem;
+-  letter-spacing: 0.05rem;
++  font-size: 16px;
++  letter-spacing: 0;
+   font-weight: 700;
+   color: #fff;
+-  border-bottom: 1px dashed #999;
++  border-bottom: 1px dotted #aaa;
+ }
+ 
+ .buttons-no-wrap {
+@@ -218,3 +219,8 @@
+     min-height: 0;
+   }
+ }
++
++.button[aria-pressed='true']:not(.fit-button) {
++  background: #474b4e;
++  box-shadow: inset 0 -3px var(--blue);
++}
+diff --git a/src/client/lazy-app/Compress/Results/index.tsx b/src/client/lazy-app/Compress/Results/index.tsx
+--- a/src/client/lazy-app/Compress/Results/index.tsx
++++ b/src/client/lazy-app/Compress/Results/index.tsx
+@@ -97,7 +97,7 @@
+               <div class={style.fileSize}>
+                 {prettySize ? (
+                   <Fragment>
+-                    {prettySize.value}{' '}
++                    <span class={style.byteValue}>{prettySize.value}</span>{' '}
+                     <span class={style.unit}>{prettySize.unit}</span>
+                     <span class={style.typeLabel}> {typeLabel}</span>
+                   </Fragment>
+diff --git a/src/client/lazy-app/Compress/Results/style.css b/src/client/lazy-app/Compress/Results/style.css
+--- a/src/client/lazy-app/Compress/Results/style.css
++++ b/src/client/lazy-app/Compress/Results/style.css
+@@ -402,3 +402,49 @@
+     color: var(--white);
+   }
+ }
++
++/* Let the output size lead; format and reduction retain their distinct roles. */
++.byte-value {
++  font-size: 17px;
++  font-weight: 700;
++  font-variant-numeric: tabular-nums;
++}
++
++.unit {
++  font-size: 13px;
++}
++
++@media (max-width: 599px) {
++  .results {
++    min-height: 56px;
++    grid-template-columns: 32px [bubble] 1fr [download] 56px;
++  }
++  .expand-arrow { margin: 0 9px; }
++  .size-info {
++    background: none;
++    border-radius: 0;
++    padding: 4px 0;
++    margin: 0;
++  }
++  .type-label {
++    display: block;
++    color: #c2c5c7;
++    font-size: 12px;
++    line-height: 1.3;
++  }
++  .bubble-inner { gap: 8px; align-items: center; }
++  .percent-info { margin: 0; }
++  .size-value { font-size: 24px; }
++  .size-direction { font-size: 16px; top: 1px; }
++  .percent-char { font-size: 12px; top: 2px; }
++  .download {
++    --size: 52px;
++    --download-overflow-size: 0px;
++    margin: 0;
++    margin-left: 0;
++    margin-right: 0;
++    justify-self: center;
++  }
++}
++
++.is-original .percent-info { display: none; }
+diff --git a/src/client/lazy-app/Compress/index.tsx b/src/client/lazy-app/Compress/index.tsx
+--- a/src/client/lazy-app/Compress/index.tsx
++++ b/src/client/lazy-app/Compress/index.tsx
+@@ -981,8 +981,8 @@
+           preprocessorState={preprocessorState}
+           onPreprocessorChange={this.onPreprocessorChange}
+         />
+-        <button class={style.back} onClick={onBack} data-fit-back="">
+-          <svg viewBox="0 0 61 53.3">
++        <button class={style.back} onClick={onBack} data-fit-back="" aria-label="Close image" title="Close image">
++          <svg viewBox="0 0 61 53.3" aria-hidden="true">
+             <title>Back</title>
+             <path
+               class={style.backBlob}
+diff --git a/src/client/lazy-app/Compress/style.css b/src/client/lazy-app/Compress/style.css
+--- a/src/client/lazy-app/Compress/style.css
++++ b/src/client/lazy-app/Compress/style.css
+@@ -3,7 +3,7 @@
+   height: 100%;
+   contain: strict;
+   display: grid;
+-  grid-template-rows: max-content minmax(128px, 1fr) minmax(0, max-content);
++  grid-template-rows: max-content minmax(clamp(160px, 27.5vh, 184px), 1fr) minmax(0, max-content);
+   grid-template-areas:
+     'header'
+     'preview'
+@@ -26,7 +26,7 @@
+   font-size: 1.2rem;
+   max-width: 400px;
+   margin: 0 auto;
+-  width: calc(100% - 60px);
++  width: calc(100% - 24px);
+   min-height: 0;
+   max-height: 100%;
+   overflow: hidden;
+@@ -89,7 +89,7 @@
+   /* Reorder so headings appear after content: */
+   & > :nth-child(1) {
+     order: 2;
+-    margin-bottom: 10px;
++    margin-bottom: 8px;
+   }
+ 
+   & > :nth-child(2) {
+@@ -114,13 +114,17 @@
+   margin: 9px;
+   justify-self: start;
+   align-self: start;
++  min-width: 44px;
++  min-height: 44px;
++  display: grid;
++  place-items: center;
+ 
+   & > svg {
+     width: 47px;
+     overflow: visible;
+   }
+ 
+-  &:focus .back-blob {
++  &:focus-visible .back-blob {
+     stroke: var(--deep-blue);
+     stroke-width: 5px;
+     animation: strokePulse 500ms ease forwards;
+@@ -145,8 +149,15 @@
+ }
+ 
+ .back-blob {
++  fill: #ffffff12;
++  stroke: #ffffff55;
++  stroke-width: 1px;
++}
++
++.back:hover .back-blob,
++.back:focus-visible .back-blob {
+   fill: var(--hot-pink);
+-  opacity: 0.77;
++  stroke: var(--pink);
+ }
+ 
+ .back-x {

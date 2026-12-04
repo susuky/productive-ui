@@ -10,7 +10,8 @@ let state;
 function fromURL() {
   const params = new URLSearchParams(location.search);
   const product = cases.find((item) => item.id === params.get('case')) || cases[0];
-  const preferred = matchMedia('(max-width:700px)').matches ? 'phone' : 'desktop';
+  const size = matchMedia('(max-width:700px)').matches ? 'phone' : 'desktop';
+  const preferred = product.defaultViews?.[size] || size;
   const view = product.views.find((item) => item.id === params.get('view')) || product.views.find((item) => item.id === preferred) || product.views[0];
   return { product, view, mode: modes.includes(params.get('mode')) ? params.get('mode') : 'after' };
 }

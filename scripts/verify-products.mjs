@@ -119,12 +119,13 @@ try {
 
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(url('?case=missing&view=missing&mode=missing'));
-  await selected(page, cases[0], cases[0].views.find(view=>view.id==='desktop')||cases[0].views[0]); await assertMode(page, 'after');
+  await selected(page, cases[0], cases[0].views.find(view=>view.id===(cases[0].defaultViews?.desktop||'desktop'))||cases[0].views[0]); await assertMode(page, 'after');
   results.checks.push('Invalid case/view/mode opens the first product at the matching viewport in After mode.');
 
   await page.setViewportSize({width:390,height:844});
   await page.goto(url());await ready(page);
-  assert.equal(await page.locator('#view-select').inputValue(),'phone');
+  assert.equal(await page.locator('#view-select').inputValue(),cases[0].defaultViews?.phone||'phone');
+  assert.ok(Number(await page.locator('#after-image').getAttribute('width'))<600);
   await assertMode(page,'after');
   await page.getByRole('button',{name:'Compare',exact:true}).click();
   const divider=page.getByRole('slider',{name:/Comparison divider/});

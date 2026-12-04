@@ -55,7 +55,7 @@ Route app shortcuts around text editing. Guard submission during composition usi
 
 For continuous controls (comparison sliders, timeline scrubbers, chart brushes), use one source of truth for the semantic value. Derive the pixel position from it after a resize or orientation change; avoid storing a pixel offset and a competing normalized value. Test exact endpoints and a center value with pointer and keyboard. Use existing semantics or a named slider, exposed value, logical increments and visible focus. A visual control can be retained while making its operation precise.
 
-A Fit action in an image or canvas tool should frame the content in the available visible working area, accounting for actual overlay controls. Keep original zoom and pan actions; verify that both compared views use the same transform. Inspect landscape, portrait, short viewports and the new fit after user manipulation.
+A new image or canvas should enter a useful initial view. Fit frames content in the actual visible working area, accounting for controls at either edge. Track whether the person is still using automatic Fit: manual zoom or pan becomes deliberate view state and survives ordinary panel or viewport changes; an explicit Fit returns to automatic framing. Verify that both compared views share the same transform. Inspect initial loading, intentional zoom and pan, portrait and landscape, short viewports, and an explicit Fit after manipulation.
 
 ## Preserve the flow across available space
 

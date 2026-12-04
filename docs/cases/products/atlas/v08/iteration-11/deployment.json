@@ -1,0 +1,72 @@
+{
+  "baselineEntryAsset": "/assets/index-MyIBjgAR.js",
+  "historicalPidProbe": [
+    {
+      "port": 3015,
+      "pid": 229504,
+      "processAlive": false,
+      "staticRoot": ".state/instances/preview/web",
+      "httpStatus": 200,
+      "entryAsset": "/assets/index-MyIBjgAR.js"
+    },
+    {
+      "port": 3001,
+      "pid": 1548898,
+      "processAlive": false,
+      "staticRoot": "apps/web/dist",
+      "httpStatus": 200,
+      "entryAsset": "/assets/index-MyIBjgAR.js"
+    }
+  ],
+  "beforeFinalDeployment": [
+    {
+      "port": 3015,
+      "pid": 2760250,
+      "processAlive": true,
+      "serviceGroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/training-atlas-api-preview.service",
+      "staticRoot": ".state/instances/preview/web",
+      "httpStatus": 200,
+      "entryAsset": "/assets/index-0ASTBsck.js",
+      "developerAuthEnabled": true
+    },
+    {
+      "port": 3001,
+      "pid": 2737161,
+      "processAlive": true,
+      "serviceGroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/training-atlas-api-main.service",
+      "staticRoot": "apps/web/dist",
+      "httpStatus": 200,
+      "entryAsset": "/assets/index-MyIBjgAR.js",
+      "developerAuthEnabled": false
+    }
+  ],
+  "after": [
+    {
+      "port": 3015,
+      "pid": 2760250,
+      "processAlive": true,
+      "serviceGroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/training-atlas-api-preview.service",
+      "staticRoot": ".state/instances/preview/web",
+      "httpStatus": 200,
+      "entryAsset": "/assets/index-D9n6V3BK.js",
+      "developerAuthEnabled": true,
+      "sameProcessAsFinalDeploymentStart": true,
+      "baselineEntryAssetRetained": true
+    },
+    {
+      "port": 3001,
+      "pid": 2737161,
+      "processAlive": true,
+      "serviceGroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/training-atlas-api-main.service",
+      "staticRoot": "apps/web/dist",
+      "httpStatus": 200,
+      "entryAsset": "/assets/index-D9n6V3BK.js",
+      "developerAuthEnabled": false,
+      "sameProcessAsFinalDeploymentStart": true,
+      "baselineEntryAssetRetained": true
+    }
+  ],
+  "candidateRoot": "/home/nvidia/ping/training-atlas/.artifacts/v08/iteration-11/dist",
+  "mainDeveloperAuthEnabled": false,
+  "method": "Copy completed assets first, retain old assets, replace index last; no service restart or auth/settings changes."
+}

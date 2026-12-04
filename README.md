@@ -32,7 +32,12 @@ The [homepage follow-up](docs/reviews/v08/showcase/refinement-5/README.md) links
 
 ## Build it. Then make it better.
 
-**[Use MEND, the repair café planner →](https://susuky.github.io/productive-ui/studies/repair-cafe/sixth/)**
+**[Use MEND, the repair café planner →](https://susuky.github.io/productive-ui/studies/repair-cafe/seventh/)**
+
+The [seventh refinement](docs/studies/repair-cafe/seventh/README.md) places the suggested time beside Starts, makes the full handover note editable, and brings the phone schedule up 26 px. The same suggested reschedule takes 3 activations instead of 4. Eight matched version/viewport groups, 20 operational groups and 12 rendered audits pass. This direct refinement records the root builder’s existing feedback context and retains the earlier ordinary-generation record.
+
+<details>
+<summary>Five ordinary generations and later refinements</summary>
 
 Five fresh builder contexts received ordinary requests, with each follow-up preserving the work already entered. The builder chose the visual direction and the next intervention. The fifth ordinary request was:
 
@@ -48,23 +53,34 @@ Five fresh builder contexts received ordinary requests, with each follow-up pres
 
 The evolved editor eliminates 122 px of overflow at 390 × 664. The continued run retains its 68 assertions and density tradeoffs. The fourth run passes 21 operational groups and three file-delivery checks, including actual CSV/HTML, storage retry, Undo/reload and short-phone operation. Every original output, failed probe, exact input and elapsed time remains public. [Experiment and first three generations](docs/studies/repair-cafe/experiment.md) · [Fourth ordinary brief](docs/studies/repair-cafe/iteration-4/TASK.md) · [Fourth decisions and matched evidence](docs/studies/repair-cafe/fourth/DECISIONS.md) · [Final replay](docs/studies/repair-cafe/fourth/verification.json).
 
-The independent [fifth-versus-fourth review](docs/reviews/v08/mend-fifth-cold/first-verdict.md) prefers the fifth and scores it 89/100 versus 86/100. The paired decision improves context; both complete action loops still take three activations. [Fifth input and evidence](docs/studies/repair-cafe/sixth/README.md).
+The independent [fifth-versus-fourth review](docs/reviews/v08/mend-fifth-cold/first-verdict.md) prefers the fifth and scores it 89/100 versus 86/100. The paired decision improves context; both complete action loops still take three activations. [Fifth input and evidence](docs/studies/repair-cafe/fifth/README.md).
 
 A separate [sixth, feedback-informed continuation](docs/studies/repair-cafe/sixth/README.md), **1,094.191 seconds**, puts all four volunteer choices within reach on the two short phone views, handles incomplete times beside the field, and completes an explicit overlap decision in **3 actions instead of 4**. Its 20 operational groups and 12 rendered audits cover storage failure/retry, retained history, actual exports, offline reopening and keyboard return. The five ordinary generations and this feedback-informed run retain their own inputs. A second [fresh blind review](docs/reviews/v08/mend-sixth-cold/README.md) prefers the sixth, 84 versus fifth 78 within that reviewer’s scale, with both actual exports and exact note/Undo recovery completed.
 
+</details>
+
 ## Improve the apps you already use
 
-[![Training Atlas iteration 7: workout and daily context](docs/cases/products/atlas/v08/iteration-7/after-1440.png)](https://susuky.github.io/productive-ui/cases/?case=atlas&mode=after)
+[![Training Atlas: current workout and daily context](docs/cases/products/atlas/v08/iteration-11/after/overview-normal-1440x900.png)](https://susuky.github.io/productive-ui/cases/?case=atlas&mode=after)
 
-**Training Atlas** puts the current workout and next set first, with a pale workout surface, quiet health context and a time-aligned sleep ribbon. The Continue button ends at y301.67 instead of y343.27 on both phone sizes. Iteration 8 preserves an explicit Record action through immediate reload, improving the same scenarios from 1/3 to 3/3 with exact server values retained. Iteration 9 also preserves a just-saved overview layout: the real pointer/reload failure is repaired, with width, order and visibility matching the backend across all three tested paths. Iteration 10 makes Today follow the next pending exercise, halves the narrow editing toolbar (103.19 → 52 px), and closes the saved-layout gap (136.83 → 16 px). [Atlas versions, measurements and actual journeys](docs/cases/products/atlas/v08/README.md).
+**Training Atlas** keeps today's active workout and next set in focus. The current deployed version places the recovery score beside HRV, resting heart rate and sleep; editing preserves the saved overview arrangement; short focused input gains 65.19 px and restores navigation afterward. The final replay passes 22 context checks, three immediate layout reloads and three exact record reloads. [Current matched views and actual journeys](docs/cases/products/atlas/v08/iteration-11/README.md) · [All previous iterations](docs/cases/products/atlas/v08/README.md).
 
-**Kanso** gives real notes a deliberate entry and preserves writing, search and return context. Iteration 8 frees 279 px of desktop canvas width, strengthens source-card typography and restores framing when the source is open during a viewport resize. Its daily replay improves from 24/35 to 35/35; existing cards, caret and graph behavior remain verified. Iteration 9 returns directly from source to canvas, keeps the second phone card readable (4.8 → 14.4 px text), and expands short-height writing from 147 to 254 px; its matched daily replay is 14/21 → 21/21, with 20/20 preservation checks. [Kanso versions, before/after and actual journeys](docs/cases/products/kanso/v08/README.md).
+**Kanso** brings long-note chapters into the existing toolbar, reducing entry from two activations to one. Source cards gain a clear title, section and body hierarchy while preserving their positions; the two-node graph gains 537.67 px of working width. Seventeen final keyboard, graph and navigation checks pass, and the production service is deployed. [Current matched views and actual journeys](docs/cases/products/kanso/v08/iteration-10/README.md) · [All previous iterations](docs/cases/products/kanso/v08/README.md).
 
 The comparison viewer includes the preserved earlier iterations and their subsequent repairs. Each independent score names the version actually inspected. [Training Atlas](https://susuky.github.io/productive-ui/cases/?case=atlas) · [Kanso](https://susuky.github.io/productive-ui/cases/?case=kanso) · [Cold review and version mapping](docs/reviews/v08/README.md).
 
 The same collection includes **Markword, Course Hub, System Design and DSA**: document discovery and writing, lesson resume, interactive diagrams, and a continuous reading/practice flow. [Explore all six products](https://susuky.github.io/productive-ui/cases/).
 
 ## Find the next gain in an excellent tool
+
+**[Squoosh: see the whole photograph, then inspect the detail →](https://susuky.github.io/productive-ui/studies/squoosh/)**
+
+The latest [short-height refinement](docs/studies/squoosh/v08/iteration-5/README.md) keeps Width and Height visible above the output rows at 390 × 400 and 320 × 360. Fourteen grouped checks pass, including real resized JPEG downloads and preserved manual zoom/pan.
+
+The current feedback-led refinement opens new images already fitted, then preserves deliberate zoom and pan as settings or viewport change. Opening Edit leaves a 152 px photograph at 390 × 640 instead of 104 px; the desktop output panel shrinks from 432.27 to 287.44 px. All 38 grouped interactions pass, with eleven real JPEG/WebP downloads decoded. [Current source, matched images and operations](docs/studies/squoosh/v08/iteration-4/README.md).
+
+<details>
+<summary>Earlier Squoosh refinements and preserved comparisons</summary>
 
 **[Squoosh: Fit once. Keep it in view. →](https://susuky.github.io/productive-ui/studies/squoosh/)**
 
@@ -73,6 +89,8 @@ A further refinement follows the fitted photograph through a desktop-to-phone re
 The actual upstream app, two image fixtures, three viewports, and real MozJPEG/WebP downloads were replayed in **12 application/fixture/viewport cases**. [Source patch, matched images, observations and clean-checkout recipe](docs/studies/squoosh/v08/README.md).
 
 The next [phone settings refinement](docs/studies/squoosh/v08/iteration-2/README.md) preserves a visible image band while settings are expanded: 59.19 → 200.56 px at 390 × 640 and 0 → 128 px at 320 px. The [accessibility finish](docs/studies/squoosh/v08/iteration-2/accessibility-finish/README.md) names controls and improves painted contrast. [Iteration 3](docs/studies/squoosh/v08/iteration-3/README.md) names the main upload action and brings phone samples from y636.98 to y424.78; keyboard opens the native chooser, and the actual quality-55 JPEG remains 544,853 bytes at 3872 × 2592.
+
+</details>
 
 ## Why make it your default
 
@@ -92,7 +110,7 @@ Independent image preference remains visible. The original Productive UI candida
 
 The next [Queue, Margin and Afterimage refinement](docs/reviews/v08/showcase/refinement-7/comparison.html) responds to the observed enlargement and sparse-state costs. At 390 px with doubled text, Queue Save moves from below the screen to y567.75, Margin stays within the viewport, and Afterimage’s footer drops from 281 to 86 px. All 38 matched workflow checks and 26 carry-forward/narrow-view checks complete; the new queue retains 11/11 on the original evaluator.
 
-A separate fresh daily-product review chooses both products for daily use: **Atlas iteration 9, 84/100; Kanso iteration 8, 80/100**. It records the specific phone editing, canvas and customization costs that drive the next repairs. [First judgments](docs/reviews/v08/daily-products-cold-6/first-verdict.md).
+The latest independent daily-product review chooses both for daily use: **Atlas iteration 10, 94/100; Kanso iteration 9, 86/100**. It affirms world-class quality for the operated Atlas training/recovery loop and identifies the remaining Kanso research-workspace refinements. [Frozen first judgments and criterion evidence](docs/reviews/v08/daily-products-cold-7/criterion-ledger.md).
 
 ## Working examples, measured
 
@@ -159,4 +177,4 @@ python3 scripts/check.py
 
 The public site includes dedicated [About](https://susuky.github.io/productive-ui/about/), [Install](https://susuky.github.io/productive-ui/install/), [Evidence](https://susuky.github.io/productive-ui/evidence/) and [Compare](https://susuky.github.io/productive-ui/compare/) pages, explicit canonical metadata, structured source identity and a sitemap. [Observed public responses and search results](docs/discoverability/README.md).
 
-The separate **[AI Discoverability skill](https://github.com/susuky/ai-discoverability)** turns that work into a reusable source/HTTP/search observation workflow. Its public installation completed in 3.151 seconds; fixture checks and an independent novice task retain actual before/after output. Google brand and category queries currently show no owned result among the eight inspected organic results. The dated observation stays separate from source and deployment checks.
+The separate **[AI Discoverability skill](https://github.com/susuky/ai-discoverability)** turns that work into a reusable source/HTTP/search observation workflow. Its public installation completed in 3.151 seconds; fixture checks and an independent novice task retain actual before/after output. The last completed Google brand and category measurements show no owned result among the eight inspected organic results. A subsequent fixed-query attempt requested reCAPTCHA and records no new rank. [Latest observed state](docs/discoverability/published/google-followup-challenge.json).

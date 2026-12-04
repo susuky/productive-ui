@@ -5,8 +5,53 @@ export const cases = [
     "report": "products/atlas/v08/README.md",
     "task": "Continue today’s workout. Read the night behind it.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "v0.8 iterations 1–10; current main and preview services deployed",
+    "afterCommit": "v0.8 iterations 1–11; public main and preview serve the current build",
     "views": [
+      {
+        "id": "recovery-11",
+        "label": "Recovery readings together",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 11: actual previous and deployed builds, same synthetic account, fixed date, records, viewport and task state",
+        "before": "products/atlas/v08/iteration-11/before/recovery-390x640.png",
+        "after": "products/atlas/v08/iteration-11/after/recovery-390x640.png"
+      },
+      {
+        "id": "layout-edit-11",
+        "label": "Edit the actual overview",
+        "width": 1440,
+        "height": 900,
+        "description": "Iteration 11: actual previous and deployed builds, same synthetic account, fixed date, records, viewport and task state",
+        "before": "products/atlas/v08/iteration-11/before/overview-edit-1440x900.png",
+        "after": "products/atlas/v08/iteration-11/after/overview-edit-1440x900.png"
+      },
+      {
+        "id": "saved-preview-11",
+        "label": "Edit the saved composition",
+        "width": 1440,
+        "height": 900,
+        "description": "Iteration 11: actual previous and deployed builds, same synthetic account, fixed date, records, viewport and task state",
+        "before": "products/atlas/v08/iteration-11/before/layout-custom-preview-1440x900.png",
+        "after": "products/atlas/v08/iteration-11/after/layout-custom-preview-1440x900.png"
+      },
+      {
+        "id": "short-entry-11",
+        "label": "Active and next set",
+        "width": 390,
+        "height": 360,
+        "description": "Iteration 11: actual previous and deployed builds, same synthetic account, fixed date, records, viewport and task state",
+        "before": "products/atlas/v08/iteration-11/before/short-active-390x360.png",
+        "after": "products/atlas/v08/iteration-11/after/short-active-390x360.png"
+      },
+      {
+        "id": "recovery-narrow-11",
+        "label": "Recovery readings · 320 px",
+        "width": 320,
+        "height": 568,
+        "description": "Iteration 11: actual previous and deployed builds, same synthetic account, fixed date, records, viewport and task state",
+        "before": "products/atlas/v08/iteration-11/before/recovery-320x568.png",
+        "after": "products/atlas/v08/iteration-11/after/recovery-320x568.png"
+      },
       {
         "id": "next-exercise-10",
         "label": "Next pending exercise",
@@ -244,19 +289,13 @@ export const cases = [
     ],
     "capture": "Each view pairs the same synthetic records, selected day, route, clock, locale and viewport. The latest views use the actual saved one-third lower HRV chart; earlier matched groups retain their own original fixture.",
     "changes": [
-      "After completing bench press, Today leads with the next pending seated row, 45 kg × 10.",
-      "Narrow customization controls use one 52 px row and the existing per-card options. The saved sleep-first composition groups Recovery with the compact vital readings.",
-      "At 390 × 360, the focused row retains its exercise heading and gains room above bottom navigation: 8.16 → 53.16 px in the matched replay.",
-      "A completed overview customization survives an immediate reload with its selected width, order and visibility intact.",
-      "Explicitly recording a set survives immediate reload with its exact weight, reps, RPE and completed state.",
-      "The normal active workout places its plan link in the existing status row. Continue training appears 41.59 px earlier on both phone sizes, with quieter health-value framing and recovery/sleep side by side at 320 px.",
-      "The active workout leads with actual sets and a direct Continue action. Its first six summary blocks retain their composition when only a lower chart is customized.",
-      "The phone overview groups Today and its date once. Existing Device & sync, editing, coach and More destinations retain their actions.",
-      "Selecting a night HRV point opens that exact underlying reading and selected date, with a return to the same trend.",
-      "Sleep detail retains all chronological stage intervals. Saved block order, widths and hidden choices survive actual completed writes and immediate reload.",
-      "The focused set stays above the fixed navigation after the keyboard-height change. Custom cards use their actual heights while retaining saved order and widths."
+      "Recovery score, HRV, resting heart rate and sleep share the first frame; the same readings need no extra scrolling at 390 or 320 px.",
+      "Overview editing preserves all six leading summary rectangles and the saved custom composition, using contextual grips without repeated module titles.",
+      "At 390 × 360, focused set entry releases 65.19 px of navigation space; active and next sets are fully reachable, with navigation restored on return.",
+      "Today follows the next pending exercise. Completed sets, exact values, source dates, custom ranges, layout order, widths and visibility persist across return and immediate reload."
     ],
     "checks": [
+      "Iteration 11: 22 context checks, 3/3 immediate layout reloads, 3/3 exact record reloads, 12/12 daily observations and 10 recording unit tests pass. Public origin serves the final asset; typecheck/build pass.",
       "Iteration 10: twelve actual journey observations pass; layout reload 3/3, Record reload 3/3 and recording unit checks 10/10. Main and preview serve the same new build with unchanged process IDs.",
       "Iteration 9: all three UI and backend layout paths pass; exact Record/reload data passes 3/3 and recording unit tests pass 10/10.",
       "Iteration 8: the same three reload operations improve from 1/3 to 3/3; exact server values, six synthetic records cleaned up and 17/17 unit tests.",
@@ -269,10 +308,14 @@ export const cases = [
       "Twenty iteration-5 journeys retain the exact original workout while testing focused short-height entry, completed-set reopening and preference restoration."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "Ten applied iterations preserve the original matched evidence, independent verdicts and subsequent actual repairs.",
+    "iteration": "Eleven applied iterations preserve the original matched evidence, independent verdicts and subsequent actual repairs.",
     "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
     "review": "Independent inspection records are kept beside subsequent repair evidence. Reviewers receive the running product and tasks before implementation notes.",
     "evidence": [
+      {
+        "label": "Recovery context, faithful editing preview and short entry",
+        "href": "products/atlas/v08/iteration-11/README.md"
+      },
       {
         "label": "Next exercise, compact editing and saved-layout composition",
         "href": "products/atlas/v08/iteration-10/README.md"
@@ -333,7 +376,11 @@ export const cases = [
         "label": "Previous refinement",
         "href": "products/atlas/v07/README.md"
       }
-    ]
+    ],
+    "defaultViews": {
+      "phone": "recovery-11",
+      "desktop": "layout-edit-11"
+    }
   },
   {
     "id": "kanso",
@@ -341,8 +388,71 @@ export const cases = [
     "report": "products/kanso/v08/README.md",
     "task": "Find a useful idea. Return exactly where you left it.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "v0.8 iterations 1–9; current production service deployed",
+    "afterCommit": "v0.8 iterations 1–10; current production service deployed",
     "views": [
+      {
+        "id": "reading-10",
+        "label": "Long research note toolbar · 1440 px",
+        "width": 1440,
+        "height": 900,
+        "description": "Iteration 10: same fictional notes, work and viewport. Baseline: iteration 9.",
+        "before": "products/kanso/v08/iteration-10/evidence/before-long-note-1440x900.png",
+        "after": "products/kanso/v08/iteration-10/evidence/release-long-note-1440x900.png"
+      },
+      {
+        "id": "chapters-10",
+        "label": "Chapter search at 320px · 320 px",
+        "width": 320,
+        "height": 568,
+        "description": "Iteration 10: same fictional notes, work and viewport. Baseline: iteration 9.",
+        "before": "products/kanso/v08/iteration-10/evidence/before-outline-filter-320x568.png",
+        "after": "products/kanso/v08/iteration-10/evidence/release-outline-filter-320x568.png"
+      },
+      {
+        "id": "reading-return-10",
+        "label": "Heading return with short viewport · 390 px",
+        "width": 390,
+        "height": 360,
+        "description": "Iteration 10: same fictional notes, work and viewport. Baseline: iteration 9.",
+        "before": "products/kanso/v08/iteration-10/evidence/before-section-35-390x360.png",
+        "after": "products/kanso/v08/iteration-10/evidence/release-section-35-390x360.png"
+      },
+      {
+        "id": "cards-10",
+        "label": "Two native source cards · 1440 px",
+        "width": 1440,
+        "height": 900,
+        "description": "Iteration 10: same fictional notes, work and viewport. Baseline: iteration 9.",
+        "before": "products/kanso/v08/iteration-10/evidence/before-canvas-two-cards-1440x900.png",
+        "after": "products/kanso/v08/iteration-10/evidence/release-canvas-two-cards-1440x900.png"
+      },
+      {
+        "id": "fit-10",
+        "label": "Fit all at 320px · 320 px",
+        "width": 320,
+        "height": 568,
+        "description": "Iteration 10: same fictional notes, work and viewport. Baseline: iteration 9.",
+        "before": "products/kanso/v08/iteration-10/evidence/before-canvas-fit-320x568.png",
+        "after": "products/kanso/v08/iteration-10/evidence/release-canvas-fit-320x568.png"
+      },
+      {
+        "id": "sidebar-10",
+        "label": "Empty shortcuts and tag disclosure · 1440 px",
+        "width": 1440,
+        "height": 900,
+        "description": "Iteration 10: same fictional notes, work and viewport. Baseline: reading/card stage before supplemental changes.",
+        "before": "products/kanso/v08/iteration-10/evidence/supplemental-final-before-sidebar-empty-1440x900.png",
+        "after": "products/kanso/v08/iteration-10/evidence/supplemental-complete-sidebar-empty-1440x900.png"
+      },
+      {
+        "id": "graph-10",
+        "label": "Two-node graph workspace · 1440 px",
+        "width": 1440,
+        "height": 900,
+        "description": "Iteration 10: same fictional notes, work and viewport. Baseline: reading/card stage before supplemental changes.",
+        "before": "products/kanso/v08/iteration-10/evidence/supplemental-final-before-graph-two-nodes-1440x900.png",
+        "after": "products/kanso/v08/iteration-10/evidence/supplemental-complete-graph-two-nodes-1440x900.png"
+      },
       {
         "id": "explore-9",
         "label": "Find a note · 320 px",
@@ -643,19 +753,15 @@ export const cases = [
     ],
     "capture": "Every view compares the same source notes, fonts, locale, clock, state and viewport within its matched group. Latest writing views use the same 45-section note and single-device state. Earlier fourteen-note exploration comparisons remain available.",
     "changes": [
-      "App Back returns from a source note to its originating canvas, including after source reload.",
-      "A second phone card begins at a readable scale: 4.8 → 14.4 px text. Existing card positions and deliberate zoom remain intact.",
-      "Short-height writing gains 107 px of body space; tags/reload retain a visible title, and long-note reload keeps the reading block.",
-      "Desktop canvas gains 279 px of usable width; source return fits the card, and actual note headings and paragraphs retain distinct reading hierarchy.",
-      "The exploration home features an actual note; its long title gains 128 px of measure, and the desktop tag field shows its full value.",
-      "Canvas cards use actual source blocks and preserve paragraph breaks, with readable excerpts through continuous desktop/phone resizing.",
-      "The desktop note action cluster reduces from 10 visible controls to 5 through the existing overflow. Phone headers reduce from 7 to 5 and show confirmed saving.",
-      "Search, notebook/type choices, list scroll, long-document reading position, original card positions and return focus retain their context.",
-      "The selected canvas survives height changes and immediate reload; its latest camera is saved, while manual pan and card positions remain intact.",
-      "Phone local graphs begin with room for their real linked nodes; existing inspector controls expose the details and retain manual camera changes.",
-      "Unselected canvas content survives source return, desktop reload and a phone resize. A focused long-document caret stays visible when the viewport shrinks."
+      "Long notes expose chapter search in one existing-toolbar activation; selecting a heading closes the overlay and puts focus on the actual text.",
+      "Source cards retain their original positions and manual resizing, with 23 px titles, 17 px section headings and 16 px body text at 24 px line height.",
+      "An empty shortcut section no longer occupies a permanent row. The existing notebook header contains its pin entry; previous tag preferences remain.",
+      "The two-node desktop graph gains working width from 685.33 to 1223 px while its inspector remains available in the existing header.",
+      "Native database radios respond to Space and arrow keys inside the canvas, and save the selected value.",
+      "Search, notebook choices, long-document reading position, manual pan, source links, exact card geometry and original note content retain their context."
     ],
     "checks": [
+      "Iteration 10: reading/card groups 34/34, 16/16, 21/21 and 20/20; supplemental keyboard/graph/navigation groups 17/17. Normal production build, typecheck and deployment pass.",
       "Iteration 9: matched daily replay 14/21 → 21/21; caret, selection, reading, camera and source-return preservation 20/20. Production API/container healthy with the existing data mount.",
       "Iteration 8: daily-use replay 24/35 → 35/35; existing cards 10/10, canvas/caret 59/59, graph 60/60. Production health passes.",
       "Final toolbar regression: 11 completed flows, including keyboard focus return, favorites, work modes, AI, short-phone overflow and real touch on save status.",
@@ -667,10 +773,14 @@ export const cases = [
       "Canvas/caret iteration 7: 59/59 checks versus 45/59 on its preserved baseline, with original selected-card continuity retained."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "Nine applied iterations retain the original cold verdicts and their subsequent actual repairs.",
+    "iteration": "Ten applied iterations retain each original cold verdict and its subsequent actual repairs.",
     "method": "The original baseline and new production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
     "review": "Cold reviewers use a separate synthetic writing account and inspect the initial frame before reading implementation notes. Their observations and repairs remain separate.",
     "evidence": [
+      {
+        "label": "Direct chapter search, readable source cards and larger graph workspace",
+        "href": "products/kanso/v08/iteration-10/README.md"
+      },
       {
         "label": "Readable phone cards, direct source return and short-height writing",
         "href": "products/kanso/v08/iteration-9/README.md"
@@ -731,7 +841,11 @@ export const cases = [
         "label": "Previous database refinement",
         "href": "products/kanso/v07/README.md"
       }
-    ]
+    ],
+    "defaultViews": {
+      "desktop": "cards-10",
+      "phone": "chapters-10"
+    }
   },
   {
     "id": "markword",

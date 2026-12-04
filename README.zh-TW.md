@@ -30,7 +30,12 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 ## 從零做出產品，再自主改善
 
-**[打開 MEND 維修咖啡館排班工具 →](https://susuky.github.io/productive-ui/studies/repair-cafe/sixth/)**
+**[打開 MEND 維修咖啡館排班工具 →](https://susuky.github.io/productive-ui/studies/repair-cafe/seventh/)**
+
+[MEND 第七版](docs/studies/repair-cafe/seventh/README.md)把建議改期放回開始時間旁、讓整段交接備註都能編輯，並將手機首筆活動上移 26 px。同一改期流程由 4 次降至 3 次操作；8 組前後視窗重播、20 組完整操作與 12 次畫面 audit 通過。這一輪記錄為帶有既有回饋的直接修改，保留前五輪普通語言生成的獨立紀錄。
+
+<details>
+<summary>五輪日常需求生成與後續精修</summary>
 
 前五個全新 context 的 builder 接收日常需求，每輪延續並保留已輸入的工作，自行選擇視覺方向與下一個改善。第五輪收到的日常需求是：
 
@@ -50,17 +55,28 @@ Evolved 消除 390 × 664 編輯器的 122 px 溢出。Continued 保留 68 個�
 
 第六版明確使用新觀察到的操作問題作為回饋，以 **1,094.191 秒**完成：320 × 568 與 390 × 480 完整可點的志工從 **2/4 增至 4/4**；包含明確選擇的衝突處理，從 **4 次操作減至 3 次**並回到工作。20 組操作與 12 次畫面 audit 涵蓋失敗重試、原有 history、Undo、實際匯出、離線開啟與鍵盤返回。[第六版原始輸入、修改與前後證據](docs/studies/repair-cafe/sixth/README.md)。另一輪[全新盲評](docs/reviews/v08/mend-sixth-cold/README.md)也偏好第六版，同一 reviewer 給第六版 84、第五版 78；兩版實際匯出與完整備註／Undo 恢復都完成。
 
+</details>
+
 ## 改善每天正在用的產品
 
-**Training Atlas** 讓進行中的訓練與下一組先出現，用淺色訓練卡、安靜的健康數據和對齊時間的睡眠節奏建立層次。兩種手機尺寸的繼續訓練按鈕下緣從 y343.27 提前至 y301.67。Iteration 8 也修好按下記錄就立刻重整的完成狀態：同三種情境從 1/3 改善至 3/3，伺服器中的數值完整保留。Iteration 9 也保留剛完成的自訂總覽：真實滑鼠點擊後立即重整，三條路徑的寬度、順序與隱藏設定都與後端相符。Iteration 10 接續顯示下一個待做動作，窄卡控制列從 103.19 減至 52 px，自訂 Recovery 區下方空間從 136.83 收為 16 px。[Atlas 各版本、前後量測與實際流程](docs/cases/products/atlas/v08/README.md)。
+**Training Atlas** 讓今天的訓練與下一組先出現。目前正式版把恢復分數、HRV、靜息心率與睡眠放在同一首屏；編輯保留已儲存的總覽排列；短視窗輸入多出 65.19 px，離開後恢復導覽。最終 22 項情境檢查、3 次立即重載版面與 3 次精確紀錄重載均通過。[目前版本的前後畫面與實際流程](docs/cases/products/atlas/v08/iteration-11/README.md) · [完整版本紀錄](docs/cases/products/atlas/v08/README.md)。
 
-**Kanso** 讓真實筆記成為清楚的入口，保存寫作、搜尋與返回情境。Iteration 8 增加約 279 px 桌面白板寬度、調整來源卡片字級層次，並修好原筆記開啟期間改變螢幕尺寸後的白板返回；同一日常 replay 從 24/35 改善至 35/35，既有卡片、游標與圖譜操作保留。Iteration 9 直接返回原白板，第二張手機卡文字 4.8 → 14.4 px，短高度正文 147 → 254 px；同一日常操作 14/21 → 21/21，20 個保存回歸也通過。[Kanso 各版本、前後畫面與實際流程](docs/cases/products/kanso/v08/README.md)。
+**Kanso** 把長筆記章節放進既有工具列，兩次操作縮為一次。來源卡片建立清楚的標題、章節與正文層次並保留原位置；雙節點圖譜增加 537.67 px 工作寬度。最終 17 項鍵盤、圖譜與導覽檢查通過，正式服務已部署。[目前版本的前後畫面與實際流程](docs/cases/products/kanso/v08/iteration-10/README.md) · [完整版本紀錄](docs/cases/products/kanso/v08/README.md)。
 
 比較器保留早期版本與後續修正；每個獨立分數都對應評審實際看過的版本。[Training Atlas](https://susuky.github.io/productive-ui/cases/?case=atlas) · [Kanso](https://susuky.github.io/productive-ui/cases/?case=kanso) · [冷審與版本對照](docs/reviews/v08/README.md)。
 
 案例還包含 **Markword、Course Hub、System Design、DSA**：找文件並續寫、接續課程、操作圖解，以及連貫的閱讀與練習。[六個實際產品](https://susuky.github.io/productive-ui/cases/)。
 
 ## 已經很好的工具，繼續變好
+
+**[Squoosh：先看全圖，再檢查細節 →](https://susuky.github.io/productive-ui/studies/squoosh/)**
+
+最新[短高度修正](docs/studies/squoosh/v08/iteration-5/README.md) 讓 390 × 400 與 320 × 360 的寬、高欄位可見並可操作；14 組檢查通過，包括實際縮圖下載，以及手動縮放與平移保存。
+
+目前這一輪回饋修訂讓新圖片直接 Fit，手動縮放與拖曳則跨設定與視窗變化保留。390 × 640 展開 Edit 時的照片從 104 增至 152 px，桌面輸出面板從 432.27 收至 287.44 px。38 組互動通過，11 份真正下載的 JPEG／WebP 已完整解碼。[目前原始碼、同狀態前後畫面與實際操作](docs/studies/squoosh/v08/iteration-4/README.md)。
+
+<details>
+<summary>先前 Squoosh 改善與原始比較</summary>
 
 **[Squoosh：按一次 Fit，畫面改變時繼續保持完整 →](https://susuky.github.io/productive-ui/studies/squoosh/)**
 
@@ -69,6 +85,8 @@ Evolved 消除 390 × 664 編輯器的 122 px 溢出。Continued 保留 68 個�
 真實上游程式、兩張圖、三種尺寸與實際 MozJPEG／WebP 下載，共完成 **12 組應用程式／素材／viewport replay**。[修改檔、前後畫面、原始數據與重現指令](docs/studies/squoosh/v08/README.md)。
 
 後續[手機設定版面](docs/studies/squoosh/v08/iteration-2/README.md) 讓展開設定時仍可看見圖片：390 × 640 圖片區從 59.19 增至 200.56 px，320 px 從 0 增至 128 px。[可及性修正](docs/studies/squoosh/v08/iteration-2/accessibility-finish/README.md) 補齊控制名稱與實際呈現的對比。[Iteration 3](docs/studies/squoosh/v08/iteration-3/README.md) 命名主要上傳操作，手機範例入口從 y636.98 提前至 y424.78；鍵盤可打開原生檔案選擇器，quality 55 實際 JPEG 仍為 544,853 bytes、3872 × 2592。
+
+</details>
 
 ## 為什麼把它設為預設
 
@@ -88,7 +106,7 @@ Evolved 消除 390 × 664 編輯器的 122 px 溢出。Continued 保留 68 個�
 
 接續完成的 [Queue、Margin 與 Afterimage 改善](docs/reviews/v08/showcase/refinement-7/comparison.html) 修整文字放大與稀疏保存狀態。390 px、兩倍文字下，Queue Save 從畫面外移至 y567.75；Margin 頁寬維持 390 px；Afterimage 頁尾 281 → 86 px。38 個配對流程、26 個舊狀態續用／窄螢幕檢查全部完成，新 queue 維持原 evaluator 11/11。
 
-四輪完整冷審對「只留這個 skill／日常 brief 穩定達世界級／自主做出有價值的改善」均回答 **No／No／Yes**；第四輪保持未完成狀態，原有證據仍保留。另一位全新 context reviewer 願意每天使用 **Atlas iteration 9（84/100）與 Kanso iteration 8（80/100）**，並逐項留下手機編輯、畫布返回與自訂版面的實際成本，作為後續修正依據。[日常產品第一判斷](docs/reviews/v08/daily-products-cold-6/first-verdict.md)。
+四輪完整冷審對「只留這個 skill／日常 brief 穩定達世界級／自主做出有價值的改善」均回答 **No／No／Yes**；第四輪保持未完成狀態，原有證據仍保留。最新一位全新 context reviewer 願意每天使用 **Atlas iteration 10（94/100）與 Kanso iteration 9（86/100）**，並肯定這次實際操作的 Atlas 日常訓練／恢復流程達世界級；Kanso 的研究工作介面還有明確精修項。[凍結判斷、逐項分數與證據](docs/reviews/v08/daily-products-cold-7/criterion-ledger.md)。
 
 ## 實際互動與測量
 
@@ -120,4 +138,4 @@ python3 scripts/check.py
 
 正式網站提供 [About](https://susuky.github.io/productive-ui/about/)、[Install](https://susuky.github.io/productive-ui/install/)、[Evidence](https://susuky.github.io/productive-ui/evidence/) 與 [Compare](https://susuky.github.io/productive-ui/compare/) 的可直接讀取 HTML、canonical、社群預覽、真實來源結構化資料與 sitemap。[公開 HTTP 與搜尋觀察](docs/discoverability/README.md)。
 
-研究過程另外產出 **[AI Discoverability Skill](https://github.com/susuky/ai-discoverability)**，保留來源檢查、公開爬取、搜尋觀察及實際前後對比；公開安裝為 3.151 秒，也有獨立新手任務與 CI。最近的 Google 品牌和類別查詢，在各自檢查的八個一般自然結果中尚未出現自有頁面；每次觀察都有日期、查詢及實際結果。
+研究過程另外產出 **[AI Discoverability Skill](https://github.com/susuky/ai-discoverability)**，保留來源檢查、公開爬取、搜尋觀察及實際前後對比；公開安裝為 3.151 秒，也有獨立新手任務與 CI。最近一次完成的 Google 品牌與類別量測，各自檢查的八個一般自然結果尚未出現自有頁面；後續固定查詢遇到 reCAPTCHA，已記錄為未取得新排名。[後續實際狀態](docs/discoverability/published/google-followup-challenge.json)。

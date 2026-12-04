@@ -1,6 +1,6 @@
 # v0.8 review and iteration record
 
-**Four completed cold acceptance reviews answer No / No / Yes:** retain other UI/UX skills, ordinary-brief quality remains uneven, and consequential autonomous follow-ups preserve entered work. Review 5 ranks Productive UI visual/task queue continuation 1 first for visual craft and task clarity among thirteen anonymous candidates, and scores its actual workflow 90/100. Review 4 remains partial. A separate fresh daily-product review scores Atlas iteration 9 at 84 and Kanso iteration 8 at 80; it would use both daily. Every score below names the artifact actually inspected.
+**Four completed cold acceptance reviews answer No / No / Yes:** retain other UI/UX skills, ordinary-brief quality remains uneven, and consequential autonomous follow-ups preserve entered work. Review 5 ranks Productive UI visual/task queue continuation 1 first for visual craft and task clarity among thirteen anonymous candidates, and scores its actual workflow 90/100. Review 4 remains partial. The latest fresh daily-product review scores Atlas iteration 10 at 94 and Kanso iteration 9 at 86; it would use both daily and affirms world-class quality for the Atlas loop it operated. Every score below names the artifact actually inspected.
 
 ## Acceptance questions
 
@@ -139,3 +139,40 @@ A second, separately frozen [sixth-versus-fifth cold review](mend-sixth-cold/REA
 [Kanso iteration 9](../../cases/products/kanso/v08/iteration-9/README.md) restores the in-product source-to-canvas return, preserves readable new phone cards and saved viewport intent, and gives short-height writing 254 px instead of 147 px. The same daily replay improves from 14/21 to 21/21 with 20/20 preservation checks.
 
 [Showcase refinement 7](showcase/refinement-7/comparison.html) updates the current Margin and Afterimage products and introduces [Queue continuation 2](../../arena/candidates/queue-v08-productive-ui-converged-2/). Its 38 matched workflow checks, 26 carry-forward/narrow-view checks and unchanged 11-outcome queue evaluator all complete. The first continuation and its 90/100 review remain separately available.
+
+## Daily products: fresh review 7
+
+A new context used its own fourteen-note Kanso workspace and a new Atlas account, froze each first judgment, then consulted the rubric and independently chosen official product imagery. It operated neither reference product. [Frozen first verdict](daily-products-cold-7/first-verdict.md) · [Ten-criterion ledger](daily-products-cold-7/criterion-ledger.md) · [Raw journeys and 50 product views](daily-products-cold-7/evidence/README.md).
+
+| Operated product | Score /100 | Daily adoption | World-class judgment |
+|---|---:|---|---|
+| Atlas iteration 10 | 94 | Yes | Yes for the actual daily training and recovery loop |
+| Kanso iteration 9 | 86 | Yes | Further research-workspace refinements identified |
+
+Atlas retained 67.5 kg × 7 at RPE 8.5, progressed through 2→3→4→5/12, revealed the next exercise, preserved custom layout changes, and returned from the selected sleep date to the chosen recovery range. Kanso retained long-note edits and tags, graph scope, canvas content, source return and chosen zoom. All original findings remain with their exact views; this product-level review supplies no separate sole-default or novice-generation vote.
+
+## MEND: seventh delivered refinement
+
+[Seventh implementation and matched evidence](../../studies/repair-cafe/seventh/README.md) brings the phone schedule up 26 px, moves suggested rescheduling beside Starts (4 → 3 activations), and makes the full handover note its edit target. All eight matched version/viewport groups, 20 operational groups and 12 rendered audits pass. This root-built refinement uses existing feedback context; its [registration](../../studies/repair-cafe/iteration-7/registration.json) and [actual elapsed interval](../../studies/repair-cafe/seventh/run.json) remain separate from the five ordinary generations.
+
+## Squoosh: fourth delivered refinement
+
+[Iteration 4](../../studies/squoosh/v08/iteration-4/README.md) starts new images in Fit and preserves deliberate 26% zoom and pan across panel and viewport changes. At 390 × 640 the edited photograph grows from 104 to 152 px; at 320 × 568 it grows from 104 to 136 px. The desktop output panel falls from 432.27 to 287.44 px. All 38 grouped checks pass, and eleven actual downloads are decoded. Its provenance records direct implementation from reviewer feedback; the builder did not invoke the shipping Productive UI skill.
+
+The shipping skill now incorporates the general observations from these repairs: a useful automatic first view that yields to deliberate view state, customization controls that preserve the visible composition, and occasional actions attached to their current object. These instruction changes follow the completed evidence and do not retroactively change any generation input or score.
+
+## Atlas: eleventh delivered refinement
+
+[Iteration 11](../../cases/products/atlas/v08/iteration-11/README.md) places the same recovery readings beside the score, retains exact overview geometry while editing, and releases 65.19 px during short focused input. All 22 current observations, three immediate layout reloads, three exact record reloads and twelve daily-regression observations pass. The deployed public asset, source scope and original failed candidates remain in the record.
+
+
+## Completed Kanso iteration 10
+
+[The deployed reading and research refinement](../../cases/products/kanso/v08/iteration-10/README.md) adds direct chapter access, preserves the actual heading across editing/reload, refines source-card hierarchy and expands the two-node graph. Seven new matched pairs distinguish the iteration-9 baseline from the intermediate reading/card baseline. The final keyboard, graph and navigation replay passes 17/17; native canvas radio Space/arrow interaction saves correctly. Fresh daily review 8 operates this version independently and retains its own first judgment.
+
+
+## Fresh polish review 8
+
+The anonymous [first judgment](polish-cold-8/first-verdict.md) preceded the rubric and official calibration. A maps to MEND seventh, B to sixth. [The criterion ledger](polish-cold-8/criterion-ledger.md) records 90/100 and 82/100 respectively and prefers seventh for daily operation, with a world-class verdict for the operated six-session workflow.
+
+The same reviewer scores Squoosh iteration 4 at 72/100 across the complete requested scope because 390 × 400 Resize fields and focus were covered by output rows. The [subsequent iteration 5](../../studies/squoosh/v08/iteration-5/README.md) enlarges the actual form viewport from 18 to 98 px, passes 14 grouped checks and decodes two real short-height downloads. That repair retains the original independent verdict.

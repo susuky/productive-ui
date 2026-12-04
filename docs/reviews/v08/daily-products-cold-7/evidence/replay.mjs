@@ -1,0 +1,22 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import {spawn} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+
+const product=process.argv[2];
+if(!['kanso','atlas'].includes(product))throw Error('Usage: node replay.mjs kanso|atlas');
+const here=path.dirname(fileURLToPath(import.meta.url));
+const actionFile=path.join(here,product==='kanso'?'actions.jsonl':'atlas-actions.jsonl');
+const records=(await fs.readFile(actionFile,'utf8')).trim().split('\n').map(x=>JSON.parse(x));
+const actions=records.filter(x=>typeof x.code==='string'&&!x.code.includes('fs.')&&!x.code.includes('browser.newPage'));
+const replayRoot=await fs.mkdtemp(path.join(os.tmpdir(),'daily-products-cold7-'+product+'-'));
+const output=path.join(replayRoot,'evidence');
+await fs.mkdir(output,{recursive:true});
+const driver=path.join(here,product==='kanso'?'driver.mjs':'atlas-driver.mjs');
+const child=spawn('node',[driver],{cwd:'/home/nvidia/ping/productive-ui',env:{...process.env,DAILY_COLD7_OUT:output},stdio:['pipe','pipe','pipe']});
+child.stdout.pipe(process.stdout);child.stderr.pipe(process.stderr);
+child.stdin.end(actions.map(x=>JSON.stringify({code:x.code})).join('\n')+'\n__quit__\n');
+const code=await new Promise(resolve=>child.once('exit',resolve));
+console.log('Replay output: '+output);
+process.exitCode=Number(code)||0;
