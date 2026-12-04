@@ -1,154 +1,83 @@
 # Launch kit
 
-**Less UI. More work.**
+**Design the whole experience.**
 
-Productive UI is an agent skill for editors, dashboards, queues, and tools people use throughout the day. Its work centers on usable screen space, repeated actions, familiar behavior, and testing a complete task.
+Productive UI turns a plain-language request into visual direction, a complete journey, frontend implementation, and browser verification. It works from a first idea, an existing application, or the next refinement of a product people already like.
 
-- Repository: https://github.com/susuky/productive-ui
-- Interactive demo: https://susuky.github.io/productive-ui/
-- Installation and usage: [README](../README.md)
-- Design influences: [Sources](sources.md)
+- [Repository](https://github.com/susuky/productive-ui)
+- [Working examples](https://susuky.github.io/productive-ui/)
+- [Margin bookshop](https://susuky.github.io/productive-ui/studies/margin/)
+- [Six existing-product studies](https://susuky.github.io/productive-ui/cases/)
+- [Usage guide](guide.md)
 
-## First launch copy — draft
+## Release post — draft
 
-I built Productive UI for apps people work in all day: editors, dashboards, queues, and internal tools.
+I built Productive UI so you can describe what you want to make and let the agent take the design decisions.
 
-The skill asks a coding agent to open the app, complete a real task, reclaim wasted screen space, and check the result through the interface.
+For the new bookshop example, a fresh agent received the shop's purpose and six fictional books. It chose the visual direction, made original covers, and built browsing, search, details, and a reading list that survives the next visit. Then a different fresh agent took over the finished site to improve the repeated visit.
 
-In our purpose-built examples at 1440 × 900, with the same sample data and font size, the inbox shows 8 complete tickets instead of 4. Its workspace gains 35.9% in height. The editor gains 40.5% more room for the document.
+For an existing release queue, the v0.5 run completed 11/11 independent task checks. The same eight records now fit on the desktop, with larger titles; the short phone shows five complete records instead of two. Saved edits, archive/undo, failed-write recovery, and returning to the same queue all work.
 
-You can switch between the two layouts and use the examples yourself:
+The site includes the working outputs, initial versions, prompts, generation notes, screenshots, and checks:
+
 https://susuky.github.io/productive-ui/
 
-Install it in your project:
+Install:
 
 ```bash
 npx skills add susuky/productive-ui --skill productive-ui
 ```
 
-Source, usage examples, and the design references:
-https://github.com/susuky/productive-ui
-
-### Media ready for the first post
-
-| Asset | Use |
-| --- | --- |
-| [Demo GIF](https://raw.githubusercontent.com/susuky/productive-ui/main/docs/assets/demo.gif) | Attach to the launch post so the layout change is visible in the feed. |
-| [Before/after comparison](https://raw.githubusercontent.com/susuky/productive-ui/main/docs/assets/comparison.png) | Use as the still image for posts, articles, and community discussions. |
-| [Social image](https://raw.githubusercontent.com/susuky/productive-ui/main/docs/assets/social.png) | Use for a project preview or announcement card. |
-
-### Measured example results
-
-Desktop measurements use the same sample data and font size at **1440 × 900**.
-
-| Measure | Before | After | Change |
-| --- | --- | --- | --- |
-| Complete inbox tickets visible | 4 | 8 | 4 more complete tickets |
-| Inbox workspace height | 616.61 px | 838 px | +35.9% |
-| Editor document height | 471.61 px | 662.81 px | +40.5% |
-
-Chrome completed the browser workflow checks with **zero console errors**. At **390 × 844**, the mobile layout has **no horizontal overflow**. These measurements describe the purpose-built examples in this repository.
-
-## Launch objective
-
-Build toward 100,000 GitHub stars through useful demonstrations, successful installs, and contributed improvements. Give people a small change they can reproduce in their own application and a result worth sharing.
-
-The first two weeks should establish a repeatable route from seeing the comparison to trying the skill and contributing a case.
+Then describe your product or the experience you want to improve. The skill chooses the visual direction, implements the change, and checks the result in the browser.
 
 ## Show HN
 
-### Title
+**Title:** Show HN: Productive UI — an agent skill to design, build, and keep refining an app
 
-Show HN: Productive UI — an agent skill for software you use all day
+**Link:** https://github.com/susuky/productive-ui
 
-### Link
+**First comment — draft:**
 
-https://github.com/susuky/productive-ui
+The everyday request I wanted to support was: “Build this; choose the design.” Or, for something already good: “I like this product. Make this repeated task easier.”
 
-### First comment
+Productive UI makes the agent responsible for both the visual finish and the completed task. New directions begin with two small rendered compositions. Existing products keep the conventions that work. Refinement starts by following real use through comparison, editing, return, and repeated visits.
 
-I built Productive UI after repeatedly running into the same problem with agent-generated interfaces: the screen filled up with headings, descriptions, oversized panels, and secondary toolbars, while the actual workspace kept getting smaller.
+The package has a short core, 16 references, and two portable browser functions. The references include worked art direction, typography, semantic colors, motion, state ownership, async work, charts, diagrams, and refinement of mature interfaces.
 
-The skill focuses on daily software: editors, dashboards, queues, and similar tools. It asks the agent to understand the main task, reclaim space consumed by redundant controls, shorten repeated actions, and test the resulting workflow in the running interface.
+The public examples include a new independent bookshop, a release queue, and six existing-product studies. The Arena preserves earlier failures, candidate files, generation conditions, and evaluator corrections. The new v0.5 run is development validation; the original matched pilot remains visible.
 
-A few decisions are deliberate. Frequent actions should respond immediately. Secondary controls should sit in an existing toolbar or next to the content they affect. A redesign should keep focus, selection, undo, and recovery usable. Useful text stays readable.
-
-The repository includes before-and-after examples and an interactive demo:
+Try a complete task in the examples:
 https://susuky.github.io/productive-ui/
 
-The source notes credit the design skills that informed the project, including Jakub Krehel's skills, Impeccable, Modern Web Guidance, and the other projects linked in the README.
+## Short post — draft
 
-I'm interested in concrete cases from real software: a screen where the controls crowd out the work, or a repeated action that takes more steps than it should. A screenshot with the task and viewport is enough to start a useful discussion.
+Describe the product. Let the agent choose the design.
 
-Code and installation:
-https://github.com/susuky/productive-ui
+Productive UI handles the visual direction, frontend, and details that make it work—from the first build to the next worthwhile improvement.
 
-## X
-
-### Short launch post
-
-I built Productive UI for software you use all day.
-
-An agent skill to reclaim the workspace, shorten repeated actions, and test the complete task.
-
-Try the before/after demo:
+Try the bookshop and existing-app comparisons:
 https://susuky.github.io/productive-ui/
 
-Code:
-https://github.com/susuky/productive-ui
+Install:
+`npx skills add susuky/productive-ui --skill productive-ui`
 
-### Follow-up with a real case
+## Show the result
 
-Use a single case per post: show the same screen at the same viewport, describe the task in one sentence, and name the specific interaction that improved.
+| Asset | Use |
+|---|---|
+| [Margin desktop](assets/margin-desktop.jpg) | Show a new product with an original visual direction |
+| [Margin phone](assets/margin-phone.jpg) | Show the same identity on a narrow screen |
+| [Queue desktop before](arena/images/queue-v05-before-desktop.png) / [after](arena/images/queue-v05-after-desktop.png) | Show matched density and reading improvements |
+| [Queue phone before](arena/images/queue-v05-before-mobile.png) / [after](arena/images/queue-v05-after-mobile.png) | Show the actual short-screen journey |
+| [Interactive comparison](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | Let readers try search, reply, archive, and undo |
 
-Add measured values after reproducing them with the committed demo or case. Link directly to that case so readers can inspect the work.
+Record the complete outcome. For the bookshop, discover a book, save it, reopen the site, and continue choosing. For the queue, find a blocked release, change its owner, save, return, and undo a mistake. Keep source and result links beside the demonstration.
 
-## Reddit developer post
+## Useful contributions
 
-Choose one relevant developer community whose current rules allow project feedback or show-and-tell. Use its required flair and post format.
+A small contribution needs a task, a runnable starting point or shareable screen, the request given to the agent, and the result. Include the viewport and the steps someone can repeat. Use original fixtures or material the contributor can publish.
 
-### Title
-
-I made an agent skill for crowded app interfaces: more workspace and fewer repeated steps
-
-### Body
-
-I've been using coding agents to build tools, and kept running into a very practical UI problem: the generated interface was full of headings, explanatory text, large cards, and separate toolbars. The actual editor, table, or queue ended up with less room.
-
-I put the workflow I wanted into an open-source skill called Productive UI.
-
-It starts with the user's task. Then it looks at where the interface spends screen space and how often someone has to repeat an action. The agent is asked to simplify the layout, keep familiar input behavior, and exercise the full task in the running application.
-
-Some examples of the decisions it encourages:
-
-- Put secondary actions in an existing toolbar instead of adding another row.
-- Keep typing, selection, and frequently used navigation immediately responsive.
-- Preserve readable text while increasing useful space.
-- Check empty, loading, and error states, then test how someone gets back to work.
-- Compare the same workflow and viewport before and after the change.
-
-There's an interactive demo:
-https://susuky.github.io/productive-ui/
-
-The repo has installation instructions, example prompts, and links to the design skills that influenced it:
-https://github.com/susuky/productive-ui
-
-If you have a crowded screen from a project you can share, a screenshot plus the task you were trying to complete would be useful. I'm especially interested in editors, data-heavy applications, and internal tools.
-
-## Thirty-second demo
-
-Record the working demo at one desktop viewport, with the pointer visible and enough resolution to read the content.
-
-| Time | Shot | What the viewer should understand |
-| --- | --- | --- |
-| 0–4 s | Show the initial interface with the task already selected. | The user came here to do a specific piece of work. |
-| 4–9 s | Carry out the task in the initial version. | Which controls consume space or interrupt the sequence. |
-| 9–14 s | Switch to the improved version at the same viewport. | The work area and related controls are easier to scan. |
-| 14–22 s | Repeat the same task, including its final action. | The interaction improvement is visible in use. |
-| 22–26 s | Exercise one meaningful recovery: undo, retry, or return to the prior selection. | The interface supports the rest of the task. |
-| 26–30 s | Show the install command and repository URL. | How to try it in an existing project. |
-
-Use the measured results shown by the demo when adding captions. Keep the cursor movement and action sequence readable at normal playback speed.
+The most useful adoption evidence is a successful task in another person's project. Follow that with its next refinement: what improved again, and which good parts survived. Use those cases to choose the next skill change.
 
 ## Two-week publishing plan
 
@@ -188,18 +117,3 @@ Track the sequence that produces useful adoption:
 Use aggregate counts. Collect additional events only for a concrete adoption question. Keep the demo usable without tracking.
 
 A visit, installation attempt, and successful use are separate funnel events. Calculate each conversion from its matching numerator and denominator. When a stage has no event source, use the available user reports and improve the next visible step.
-
-## Community before-and-after cases
-
-Ask contributors for a small, reproducible case:
-
-1. **Task:** What someone is trying to finish, and how often.
-2. **Starting point:** A shareable screenshot or minimal runnable example.
-3. **Conditions:** Viewport, input method, and enough sample data to repeat the task.
-4. **Change:** The interface edit and the behavior it is meant to improve.
-5. **Result:** Matching screenshots plus the action sequence, including undo or error recovery when relevant.
-6. **Reproduction:** The prompt, relevant environment details, and commands needed to run the example.
-
-Use sample data the contributor has permission to publish. Link the case to its author and invite them to review the final comparison.
-
-A useful first contribution can be a single awkward toolbar, editor header, table action, or mobile keyboard interaction. Review that one task carefully and publish what changed.

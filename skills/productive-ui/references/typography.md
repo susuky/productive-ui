@@ -1,51 +1,76 @@
-# Typography: hierarchy without wasted space
+# Typography: give content a recognizable voice
 
-## Choose a working scale
+## Start with a real specimen
 
-Start from the current font and its actual rendered glyphs. For a new web work interface, try 16 px body text, 14 px dense records, 12–13 px secondary metadata, and 20–28 px page headings. These are starting choices; inspect the target device and content. Keep essential values comfortably readable without zoom.
+Before choosing a family or scale, render the longest common title, a paragraph, a navigation item, a button, a numeric column, and the scripts the product uses. Compare fonts at equal apparent size. Inspect lowercase height, punctuation, ambiguous characters such as I/l/1, and numeral width.
 
-Make hierarchy through size, weight, placement, and spacing. Avoid using faint text as the only distinction between primary and secondary information. Use one body family; add a display family only when it contributes recognizable character. Verify font loading and the fallback layout.
+Keep the existing family when it already suits the product. For new work, choose from the available, appropriately licensed fonts; make the decision instead of asking the user to name a typeface.
 
-| Content | Initial choice | Check |
+| Desired reading behavior | Type treatment to try | Inspect |
 |---|---|---|
-| Reading | 16–18 px, relaxed leading, bounded measure | Read several paragraphs without losing the next line |
-| Dense records | 14–16 px, aligned columns, concise labels | Compare two similar records accurately |
-| Editor | Comfortable text with visible selection and caret | Edit long content and resume after navigation |
-| Metrics | Large value, adjacent unit, quieter label | Tell value, scale, and period apart |
-| Controls | Match the surrounding text rhythm | Long translations fit without shrinking |
+| Frequent scanning and editing | One highly legible UI family, distinct medium weight, tabular figures where needed | Dense labels and similar numbers remain easy to distinguish |
+| Reading and interpretation | A text face with comfortable paragraph rhythm; a contrasting display face if useful | Several paragraphs, emphasis, links, footnotes, and quotations |
+| Editorial discovery | Expressive display type paired with quiet captions and controls | The headline retains its character at narrow widths |
+| Technical creation | UI family for navigation; monospace for code or aligned tokens | Delimiters, indentation, selected text, and mixed prose |
+| Multilingual work | Families with compatible script coverage and apparent size | CJK punctuation, Latin baselines, fallback glyphs, and bold weight |
 
-Use spacing to show what belongs together. A section heading should sit closer to its section than to the preceding one. Keep heading levels semantic and visual order consistent.
+Use contrast between roles deliberately. A condensed title can give a catalogue character while its controls stay familiar. Reserve monospace for content whose character positions matter.
 
-## Reading measure and wrapping
+## Build the scale around the task
 
-For Latin prose, begin around 60–75 characters per line and adjust to the font and task. In CJK text, inspect actual line length rather than copying Latin character counts. On large displays, bound long-form text while allowing tables and canvases to use wider space.
+Choose a small set of roles, then render them together. For a new work interface, try 15–16 px body and controls, 14–16 px records, 12–13 px secondary metadata, and 22–28 px page titles. For long reading, start at 17–19 px with more leading. These are initial choices, not an obligation to use every size.
 
-Use natural wrapping for titles and important descriptions. Truncate repeated summaries only when the complete value is reachable by keyboard and touch. Keep distinguishing information visible: two files named “Quarterly results…” need enough suffix or context to tell them apart.
+Give the main content a clear advantage over navigation. Use weight, spacing, and placement before adding another size. If every label is semibold, return routine labels to regular weight and reserve emphasis for the active object and decisive value.
 
-A long identifier should wrap in a details view. Code can keep deliberate horizontal scrolling inside its own region. Avoid forcing the entire page to scroll sideways.
-
-## Chinese, Japanese, Korean, and mixed text
-
-Set the correct document or element language so fonts and line breaking can respond. Use a font stack with the intended script coverage. Inspect Chinese punctuation, Latin baselines, numbers, and bold weights together. Preserve the user's script and terminology.
-
-Do not add manual spaces between every CJK character or use blanket negative tracking. Check line-start and line-end punctuation with the browser's language-aware layout. Test a full-width punctuation sentence, mixed English identifiers, and a long translated label.
-
-W3C's [Chinese layout requirements](https://www.w3.org/TR/clreq/) explain punctuation placement, spacing, and line composition.
-
-## Make numbers comparable
-
-Right-align magnitudes in tables and keep units in column headings or consistently beside values. Use tabular numerals for timers, changing counters, and comparable numeric columns when the font supports them:
+A reading-oriented web specimen:
 
 ```css
+:root {
+  --font-ui: system-ui, sans-serif;
+  --text-ui: 0.9375rem;
+  --text-reading: 1.125rem;
+}
+body { font-family: var(--font-ui); font-size: var(--text-ui); }
+.display {
+  font-size: clamp(2.25rem, 1.3rem + 3.6vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  max-inline-size: 14ch;
+  text-wrap: balance;
+}
+.prose { font-size: var(--text-reading); line-height: 1.65; max-inline-size: 68ch; }
 .numeric { font-variant-numeric: tabular-nums; text-align: end; }
-.prose { max-inline-size: 68ch; line-height: 1.65; }
-.record-title { overflow-wrap: anywhere; }
+.display:lang(zh), .display:lang(ja), .display:lang(ko) {
+  letter-spacing: normal;
+  line-height: 1.2;
+  max-inline-size: 16em;
+}
 ```
 
-Format separators, decimals, currency, and dates consistently with the audience's locale. Distinguish zero, missing, and unavailable values. Preserve enough precision for the decision without filling every row with insignificant decimals.
+Use rem-based sizes to respect browser preferences. Balance short headings when supported; keep editable paragraphs stable while people type. [MDN documents text wrapping behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-wrap).
 
-[MDN: numeric font variants](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric).
+## Make the typography feel finished
 
-## Inspect the result
+Set paragraph measure from actual reading. Start around 60–75 Latin characters per line; inspect CJK prose in full-width characters and adjust to the content. Let tables and canvases use their own wider region.
 
-Check the actual typeface after fonts load, the fallback font, 200% enlargement, long labels, selected text, and the smallest supported viewport. Read a representative paragraph and compare a real table. Fix clipping and hierarchy before adding another font weight.
+Place a heading closer to the content it introduces than to the previous section. Align captions, labels, and values to shared edges. Optically center an icon beside text after checking the icon's visible shape; its bounding box may contain unequal empty space.
+
+For a variable font with an optical-size axis, retain `font-optical-sizing: auto` so glyph design can adapt to size. Use supported weights rather than relying on synthetic bold. Inspect the actual loaded font and the fallback before finalizing wraps. See [MDN: optical sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-optical-sizing).
+
+Use natural line breaks for important titles. A deliberate display break belongs to a specific composition; re-evaluate it on small screens and in translation. Let identifiers wrap in details, and keep deliberate code scrolling inside its own region. Truncate repeated summaries only when the full value is reachable by keyboard and touch; preserve distinguishing names or suffixes.
+
+## Set numbers and mixed scripts carefully
+
+Right-align comparable magnitudes and use consistent decimal precision. Keep the unit in a column heading or consistently beside the value. Use tabular figures for changing counters and aligned numeric columns; retain proportional figures in prose when they read better. Distinguish zero, missing, and unavailable values.
+
+Set the correct language, such as `lang="zh-Hant"`. Check the intended regional glyphs, opening and closing punctuation, Latin names, and full-width marks. Preserve the user's terminology. Avoid manually inserting spaces between CJK characters or applying Latin display tracking to whole CJK paragraphs. [W3C Chinese Layout Requirements](https://www.w3.org/TR/clreq/) provides the underlying composition guidance.
+
+## Worked transformation and acceptance
+
+A research screen has a 36 px “Library” heading, 18 px card titles, faint 12 px authors, and a 16 px reading pane. The visual priority sits on navigation.
+
+For a reading-desk direction, reduce the library heading to 22 px, set the selected article title to 28–32 px, give its prose 18 px with a bounded measure, and use 14 px readable index entries with aligned metadata. Keep the current family. Inspect whether the selected article now leads, the index remains scannable, and the long title wraps cleanly.
+
+Read several paragraphs and compare a real table at normal size. Then inspect loaded and fallback fonts, long translations, 200% enlargement, and the narrowest supported viewport. Reject clipping, ambiguous numerals, or hierarchy achieved by making necessary text too faint.
+
+Design influence: [Jakub Krehel's Skills](https://github.com/jakubkrehel/skills), particularly the focused typography and interface treatments.

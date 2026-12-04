@@ -24,16 +24,73 @@ export function auditInterface({root = 'body', minTextPx = 12, targetPx = 24} = 
     const n = parent ? [...parent.children].filter(x => x.tagName === el.tagName).indexOf(el) + 1 : 1;
     return (parent && parent !== host ? selector(parent) + ' > ' : '') + el.tagName.toLowerCase() + ':nth-of-type(' + n + ')';
   }
-  function visible(el) {
+  function inClosedDetails(el) {
     for (let p = el.parentElement; p; p = p.parentElement) {
       if (p.tagName === 'DETAILS' && !p.open) {
         const summary = [...p.children].find(child => child.tagName === 'SUMMARY');
-        if (!summary?.contains(el)) return false;
+        if (!summary?.contains(el)) return true;
       }
     }
-    if (!el.getClientRects().length) return false;
+    return false;
+  }
+  function visible(el) {
+    if (!el.getClientRects().length || inClosedDetails(el)) return false;
+    for (let p = el; p; p = p.parentElement) {
+      const s = getComputedStyle(p);
+      if (Number(s.opacity) === 0 || s.contentVisibility === 'hidden') return false;
+    }
     const r = el.getBoundingClientRect(), s = getComputedStyle(el);
-    return r.width > 0 && r.height > 0 && s.visibility === 'visible' && Number(s.opacity) > 0;
+    return r.width > 0 && r.height > 0 && s.visibility === 'visible';
+  }
+  const controlRoles = new Set(['button','link','checkbox','radio','switch','tab','textbox','searchbox',
+    'combobox','listbox','option','slider','spinbutton','scrollbar','menuitem','menuitemcheckbox','menuitemradio','treeitem']);
+  const contentNameRoles = new Set(['button','link','checkbox','radio','switch','tab','option',
+    'menuitem','menuitemcheckbox','menuitemradio','treeitem']);
+  const roleOf = el => (el.getAttribute('role') || '').trim().split(/\s+/)[0];
+  const clean = value => (value || '').replace(/\s+/g, ' ').trim();
+  function nameHidden(el) {
+    if (el.closest('[aria-hidden="true"],[inert]') || inClosedDetails(el)) return true;
+    const s = getComputedStyle(el);
+    if (s.visibility !== 'visible') return true;
+    for (let p = el; p; p = p.parentElement) if (getComputedStyle(p).display === 'none') return true;
+    return false;
+  }
+  function nameText(node, includeHidden = false) {
+    if (node.nodeType === 3) return node.textContent;
+    if (node.nodeType !== 1 || /^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT)$/.test(node.tagName)) return '';
+    if (!includeHidden && nameHidden(node)) return '';
+    const label = clean(node.getAttribute('aria-label'));
+    if (label) return label;
+    if (node.matches('img,area,input[type="image"]')) {
+      return /^(none|presentation)$/.test(roleOf(node)) ? '' : node.getAttribute('alt') || '';
+    }
+    if (node.matches('svg')) {
+      const title = [...node.children].find(child => child.tagName.toLowerCase() === 'title');
+      if (title) return title.textContent;
+    }
+    if (node.matches('input,select,textarea')) return '';
+    return [...node.childNodes].map(child => nameText(child, includeHidden)).join(' ');
+  }
+  function controlName(el) {
+    // Common author/native name sources; hidden referenced labels remain valid.
+    const refs = (el.getAttribute('aria-labelledby') || '').split(/\s+/).map(id => document.getElementById(id)).filter(Boolean);
+    if (refs.length) return clean(refs.map(ref => nameText(ref, nameHidden(ref))).join(' '));
+    const label = clean(el.getAttribute('aria-label'));
+    if (label) return label;
+    const labels = [...(el.labels || [])];
+    if (labels.length) {
+      const name = clean(labels.map(label => nameText(label)).join(' '));
+      if (name) return name;
+    }
+    if (el.matches('input[type="image"]')) return clean(el.getAttribute('alt') || el.title || 'Submit Query');
+    if (el.matches('input[type="submit"],input[type="reset"],input[type="button"]')) {
+      return clean(el.value || (el.type === 'submit' ? 'Submit' : el.type === 'reset' ? 'Reset' : '') || el.title);
+    }
+    if (el.matches('button,a[href],summary') || contentNameRoles.has(roleOf(el))) {
+      const name = clean(nameText(el));
+      if (name) return name;
+    }
+    return clean(el.title || (el.matches('input,textarea') ? el.placeholder : ''));
   }
   function background(el) {
     let mixed = [0, 0, 0, 0];
@@ -82,13 +139,12 @@ export function auditInterface({root = 'body', minTextPx = 12, targetPx = 24} = 
         if (ratio + .001 < required) findings.push({rule:'text-contrast', selector:loc, kind, ratio:round(ratio), required, foreground:sample.foreground, text:text.slice(0,80)});
       } else if (!disabled) manual.push({rule:'painted-background', selector:loc, kind, text:text.slice(0,80)});
     }
-    if (el.matches('button,a[href],input:not([type="hidden"]),select,textarea,[role="button"]') && !el.closest(':disabled,[aria-disabled="true"]')) {
+    if ((el.matches('button,a[href],input:not([type="hidden"]),select,textarea,details > summary:first-of-type') || controlRoles.has(roleOf(el))) && !el.closest(':disabled,[aria-disabled="true"],[inert]')) {
       controls++;
       const r = el.getBoundingClientRect();
       const inline = el.matches('a') && s.display === 'inline';
       if (!inline && (r.width < targetPx || r.height < targetPx)) findings.push({rule:'target-size', selector:loc, width:round(r.width), height:round(r.height), targetPx});
-      const name = el.getAttribute('aria-label') || (el.getAttribute('aria-labelledby') || '').split(/\s+/).map(id => document.getElementById(id)?.textContent || '').join(' ').trim() || [...(el.labels || [])].map(l => l.textContent).join(' ').trim() || el.textContent.trim() || el.getAttribute('title') || (el.matches('input[type="submit"],input[type="button"]') ? el.value : '');
-      if (!name) findings.push({rule:'control-name', selector:loc});
+      if (!controlName(el)) findings.push({rule:'control-name', selector:loc});
     }
   }
   const overflow = Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth);

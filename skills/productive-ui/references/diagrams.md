@@ -1,50 +1,68 @@
-# Diagrams: make relationships easy to follow
+# Diagrams: make the important relationship visible
 
-## Choose the structure from the question
+## Choose the form from the question
 
-| Question | Useful form | Main risk |
+Write the question, entities, and relationships before drawing. Preserve the actual direction, state names, ownership, and quantities from the source. When the source leaves a relationship unspecified, keep it unspecified.
+
+| Question | Form to use | Composition decision |
 |---|---|---|
-| What happens next, including failure? | Flowchart or state diagram | Happy path hides recovery |
-| Who communicates with whom, in what order? | Sequence diagram | Too many participants make time hard to follow |
-| Which parts own or contain others? | Hierarchy or architecture view | Boxes imply relationships that do not exist |
-| What depends on what? | Directed graph | Crossings obscure the important dependency |
-| How do two options differ? | Table or paired schematic | Decorative arrows add no comparison |
-| How do quantities change or divide? | Chart with explicit scales | Shape or area exaggerates the difference |
+| What happens next, including recovery? | Flowchart or state diagram | Main path on one axis; recovery beside it |
+| Who communicates in what order? | Sequence diagram | Participants across the top; time downward |
+| Who owns or contains each part? | Hierarchy or architecture view | Group by meaningful ownership boundary |
+| What depends on what? | Directed graph | Dependencies between layers; emphasize the relevant route |
+| How do alternatives differ? | Comparison table or paired schematic | Align equivalent parts and annotate the difference |
+| How do quantities change or divide? | Chart with explicit scale | Encode the actual magnitude consistently |
 
-Write the question and the relevant entities before drawing. Preserve the actual relationship direction, state names, and boundaries from source material.
+Choose a table when exact pairwise comparison carries the answer. Choose a diagram when topology, branching, or order carries it.
 
-## Compose around the important path
+## Keep an editable model and choose a renderer
 
-Choose a reading direction and keep it consistent. Align comparable nodes and use spacing to group related entities. Use a containing region when ownership or boundary matters; leave out a wrapper that repeats a heading.
+For a product graph, retain stable node IDs, visible labels, entity types, edge endpoints, relationship labels, and meaningful grouping separately from layout coordinates. Use the project's existing model when present.
 
-Keep edge paths clear of labels. Prefer short labels on edges for actions and noun phrases on nodes for entities. Separate frequent flow from rare recovery through placement and line treatment.
+Use Mermaid for compact, text-maintained relationships whose automatic layout reads well. Use SVG or an existing graph library for exact geometry, selected states, custom routing, or direct editing. Use HTML plus SVG for an editorial diagram that combines precise relationships with live text and controls. Keep the editable source with an exported image.
 
-For dense graphs, select the relevant neighborhood or split into overview and detail. A huge diagram scaled until text is tiny is a failed reading experience.
+Generated imagery suits atmosphere and illustration. Draw exact labels, arrows, axes, and values with editable geometry.
 
-## Use a coherent visual language
+## Compose a route, then the supporting detail
 
-Give node shapes, colors, line types, and arrowheads stable meanings. Keep decorative shadows and gradients away from small labels. Reserve emphasis for the relationship being explained.
+Start with the relationship the reader needs to understand. Align its nodes along a consistent reading direction. Place rare branches to the side and return them clearly to the correct point. Group entities only when a boundary communicates ownership, location, or scope.
 
-Match diagram typography and semantic colors to the surrounding product. Give selected nodes a clear state and ensure edges remain distinguishable in dark mode. Pair color with labels or line patterns where meaning requires it.
+For a precise SVG starting layout, try 160 × 56 unit nodes, 24–40 unit gaps, 16 unit labels, and 1.5–2 unit strokes. Inspect their final displayed size: shrinking a large viewBox also shrinks its text. Wrap longer labels into measured lines and expand nodes before squeezing type.
 
-Use native SVG or a diagram library already present in the project when precision and interaction matter. Use Mermaid when its supported layout expresses the relationship clearly. Pick the renderer from the deliverable and the relationship being shown.
+Route edges between explicit boundary ports. Keep arrowheads outside the target label, leave space for the marker, and route around neighboring nodes. Give edge labels a clear segment with a few units of breathing room. Resolve crossings by moving layers, routing through reserved channels, or separating overview and detail.
 
-## Make interactive diagrams operable
+Use shape, color, and line style consistently. A dashed line should have one stated meaning. Give the selected path stronger contrast; let context remain legible. Use a legend only for conventions the labels and structure do not already explain.
 
-Provide keyboard selection, readable names, and a visible focus state. Keep a discoverable reset or fit-to-view action near the canvas controls. Offer a list or details route for important information.
+## Worked example: a publication workflow
 
-Preserve the user's viewport when data updates. Distinguish selecting a node, dragging it, panning, and editing a label. Verify stored node positions and edges after reload when the product supports editing.
+The source states: a draft goes to review; review either publishes it or requests revisions; revisions return to review. Make the approval route vertically legible, with the revision loop beside it:
 
-On touch, use deliberate handles or modes where panning conflicts with dragging. Keep essential actions reachable without hover.
+```mermaid
+flowchart TD
+  accTitle: Publication workflow
+  accDescr: Drafts enter review. Approval publishes them. Requested revisions return to review.
+  Draft["Draft"] --> Review["Review"]
+  Review -->|Approve| Published["Published"]
+  Review -->|Request changes| Revisions["Revisions"]
+  Revisions -->|Resubmit| Review
+```
 
-## Validate meaning and rendering
+For an operating product, distinguish the current state and available action. For a handbook explaining responsibility, group the same states by author and reviewer ownership. Preserve all four states and each transition while changing the visual explanation.
 
-Trace a real path from start to result, then trace a failure or branch. Check labels against the source. At the delivered size, read every important label without enlarging the whole page.
+Mermaid's [accessibility syntax](https://mermaid.js.org/config/accessibility) supplies SVG titles and descriptions. Give the surrounding document a concise explanation of the key relationship; include a structured textual route when the diagram contains detailed information people need to access independently.
 
-Resize the view, inspect edge crossings, and select long names. Export using the intended output format and inspect the exported result.
+## Refine a mature diagram
 
-A good before/after preserves entities and relationships while making the key path easier to find. Show the same graph and viewport.
+A working dependency viewer may already have excellent typography and controls but place sixteen equally emphasized nodes in a circular layout. If the user is investigating one failed service, keep the existing visual system and arrange that service, its upstream dependencies, and its affected consumers in layers. Emphasize the selected route and show other edges quietly.
 
-## Design influence
+Preserve relevant entities and relationships. If groups are collapsed, show their scope and provide an obvious expansion action. Keep the user's pan, zoom, and selection when data updates; reserve fit-to-view for an explicit command or initial framing.
 
-[Diagram Design](https://github.com/cathrynlavery/diagram-design) emphasizes editorial hierarchy and purposeful relationships. This chapter applies those ideas to product diagrams with working controls and observable task outcomes.
+## Make interaction and export feel complete
+
+Put fit, reset, and zoom in the existing canvas toolbar. Support keyboard selection, readable names, a visible focus state, and a route to node details. Distinguish selecting a node, dragging it, panning, and editing its label. On touch, use handles or explicit modes where these gestures conflict. Keep essential actions available without hover.
+
+For editable graphs, change an edge, rename a long node, save, and reload. Verify the resulting model and positions. Export to the requested format and inspect the actual file: labels, arrowheads, clipping, background, and page dimensions. Keep labels selectable in SVG where possible.
+
+Trace the main path and a branch against the source, then read the delivered diagram at its intended size. Reject overlapping labels, ambiguous arrows, unexplained line meanings, or an overview that requires tiny text. Compare before and after with the same graph and viewport.
+
+Design influence: [Diagram Design](https://github.com/cathrynlavery/diagram-design) emphasizes editorial hierarchy and precise HTML/SVG composition. These recipes apply those ideas to editable product diagrams and concrete user tasks.

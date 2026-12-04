@@ -2,6 +2,9 @@
 
 This repository publishes an agent skill and working comparison demos for software people use every day.
 
+- Take ordinary design decisions for the user. Support a new build, an existing product, and a further refinement of a mature interface through plain-language requests.
+- Validate substantial skill changes with fresh-agent work from the actual task and skill. Inspect the rendered result and complete its main journey; feed observed weaknesses back into the skill.
+
 - Keep the installable skill in `skills/productive-ui/`. Keep tutorials, launch materials, and demo assets outside that folder.
 - Preserve the task, sample data, and available features across the before/after demos. Measure both at the same viewport and initial state.
 - Protect usable workspace height. Put secondary actions in an existing toolbar or the relevant component; do not give an action that already has an entry point a separate full-width row.

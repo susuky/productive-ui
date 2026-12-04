@@ -19,7 +19,21 @@ console.log(result);
 
 The records selector is relative to the workspace. Omit records or text when that measurement does not apply. If using a browser tool with an evaluate action, read the function and pass it with the same arguments. The function does not click, edit, store, or transmit page content.
 
-Compare the visible region height and area, fully visible record count, text size, and horizontal page overflow. The function accounts for clipping by scrolling ancestors. It measures rendered geometry; for overlapping fixed chrome, dialogs, keyboard or unusual transforms, inspect the screenshot and measure the actual remaining region. Keep the data, viewport, zoom and initial scroll identical.
+Compare clipped geometry, sampled pointer reachability, record counts, text size, and horizontal page overflow at the same viewport, zoom, data and scroll position.
+
+| Result | Meaning |
+|---|---|
+| `workspace.visibleWidth` / `visibleHeight` | Element rectangle intersected with the viewport and clipping ancestors |
+| `workspace.fullyWithinClip` | The complete rectangle fits inside those clipping bounds |
+| `workspace.hitTest` | A 5 × 5 grid of equal-area cell centres tested with `elementFromPoint`; a hit on the element or any descendant is reachable |
+| `workspace.fullyVisible` | Compatibility field: fully within clipping bounds, with all sampled points reachable |
+| `workspaceShare.heightPercent` / `areaPercent` | Clipped rectangle share of the viewport; `method: "clipped-geometry"` identifies these existing fields |
+| `workspaceShare.hitTestAreaEstimatePercent` | Clipped area share multiplied by the sampled reachable fraction; an estimate |
+| `records.fullyWithinClip` / `fullyVisible` | Counts using the same geometry and sampled-reachability definitions |
+
+An opaque, pointer-intercepting overlay covering an 800 × 600 workspace in an 800 × 600 viewport produces 100% geometric area, 0% estimated reachable area, and `fullyVisible: false`. Fixed or sticky siblings are detected when they intercept sample points. Opacity-zero subtrees and closed disclosure contents are excluded. Inert records retain their geometry and fail the reachability check.
+
+`hitTest.visualCoverage: "not-measured"` is explicit in every bounds result. Use screenshots to assess painted coverage, including pointer-transparent overlays, transparent pointer blockers, thin overlaps between grid points, irregular shapes, and transforms. A hit on any descendant counts as part of the selected region, so select the list, editor or canvas rather than a whole app containing its own dialogs. Publish geometric share and estimated reachable share with their method labels; reserve pixel-area claims for a pixel measurement.
 
 ## Workflow recipe
 

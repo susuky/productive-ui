@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f1e8">
+<meta name="description" content="Margin, an independent bookshop. Find a good book and make a reading list of your own.">
+<title>Margin — A little room for a good book</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#catalogue">Skip to the books</a>
+<header class="site-header wrap">
+<a class="wordmark" href="index.html" aria-label="Margin home">Margin<span aria-hidden="true">✳</span></a>
+<nav aria-label="Main navigation">
+<button id="shelves-nav" class="nav-link active" aria-pressed="true">The shelves</button>
+<button id="list-nav" class="nav-link" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Reading list</span><span class="list-count" id="list-count">0</span></button>
+</nav>
+</header>
+<main>
+<section class="hero wrap" id="hero" aria-labelledby="hero-title">
+<div class="hero-copy">
+<p class="eyebrow"><span class="little-line"></span> AN INDEPENDENT BOOKSHOP</p>
+<h1 id="hero-title">A little room<br>for a <em>good book.</em></h1>
+<p class="hero-description">For the curious, the wandering, and the<br class="desktop-br"> happily lost in a page.</p>
+<a class="text-link hero-link" href="#catalogue">Find your next read <span aria-hidden="true">↘</span></a>
+</div>
+<div class="hero-art" aria-label="Two illustrated books from our shelves">
+<div class="arch" aria-hidden="true"></div>
+<button class="hero-book hero-book-back" data-open="elsewhere" aria-label="Explore A Field Guide to Elsewhere"><img src="assets/elsewhere.svg" alt="" width="360" height="500"></button>
+<button class="hero-book hero-book-front" data-open="quiet-day" aria-label="Explore The Shape of a Quiet Day"><img src="assets/quiet-day.svg" alt="" width="360" height="500"></button>
+<div class="chapter-stamp" aria-hidden="true"><span>JUST</span>one more<br>chapter<span>✦</span></div>
+<span class="art-caption" aria-hidden="true">GOOD COMPANY, COVER TO COVER.</span>
+</div>
+</section>
+<section id="catalogue" class="catalogue wrap" aria-labelledby="catalogue-title" tabindex="-1">
+<div class="catalogue-top">
+<div class="shelf-heading"><h2 id="catalogue-title">On our shelves</h2><span id="result-count" class="result-count" aria-live="polite">06 books</span></div>
+<div class="search" id="search-wrap">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+<label class="sr-only" for="search-input">Search title or author</label>
+<input id="search-input" type="search" placeholder="Search title or author" autocomplete="off">
+<button id="clear-search" aria-label="Clear search" hidden>×</button>
+</div>
+</div>
+<div class="filter-row" id="filters" role="group" aria-label="Book category"></div>
+<div class="book-grid" id="book-grid"></div>
+<div class="empty-state" id="empty-state" hidden></div>
+</section>
+</main>
+<footer class="site-footer wrap">
+<a class="wordmark footer-wordmark" href="index.html">Margin<span aria-hidden="true">✳</span></a>
+<p>A good place to get lost.</p>
+<span>Independent minds. Open books.</span>
+</footer>
+<dialog id="book-dialog" aria-labelledby="detail-title">
+<button class="close-dialog" id="close-dialog" aria-label="Close book details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<div class="detail-cover" id="detail-cover"></div>
+<div class="detail-copy">
+<p class="eyebrow" id="detail-category"></p>
+<h2 id="detail-title"></h2><p class="detail-author" id="detail-author"></p>
+<p class="detail-description" id="detail-description"></p>
+<div class="bookseller-note"><span>IN THE MARGIN</span><p id="detail-note"></p></div>
+<button class="primary-button" id="detail-save"></button>
+<p class="detail-hint">Your reading list, here when you return.</p>
+</div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-message"></span><button id="toast-action" hidden></button><button id="toast-close" aria-label="Dismiss notification">×</button></div>
+</body>
+</html>

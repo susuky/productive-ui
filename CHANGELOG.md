@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.5.0
+
+- Make plain-language requests the starting point. The agent chooses the visual direction, builds the complete journey, and supports new products, existing applications, and further refinement of strong interfaces.
+- Add practical art direction, frontend engineering, and refinement references. Expand typography, semantic color, interruptible motion, diagram composition, platform guidance, and durable design decisions with worked examples.
+- Route relevant references from the main skill and keep ordinary design choices with the agent. Require inspection of both the visual finish and the working result.
+- Feed independent review back into the skill: preserve meaningful focus when navigation disables a control or undo recreates an item; exercise these transitions through the keyboard.
+- Separate clipped workspace geometry from sampled pointer reachability. Detect pointer-intercepting overlays, sticky obstructions, inert content, and opacity-zero subtrees, with explicit measurement methods.
+- Improve accessible-name and target checks for image buttons, referenced labels, disclosure controls, and interactive ARIA roles. Add seven focused Chromium regressions to the quality suite.
+- Publish a fresh-agent bookshop build and its next refinement, with runnable source, prompts, visual evidence, and browser checks.
+- Publish the v0.5 release-queue development run: 11/11 independent checks; matched complete rows increase 5 → 8 on desktop and 2 → 5 on a short phone. Preserve the initial evaluator false failure and its correction.
+- Update the bilingual installation and usage guides, three entry-point examples, and public introduction.
+
 ## v0.4.0
 
 - Publish six real product studies: Training Atlas, Kanso, Markword, Course Hub, System Design, and DSA, with a responsive before/after viewer, matched screenshots, revisions, source changes, and browser observations.
