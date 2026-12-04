@@ -1,0 +1,120 @@
+--- sixth/index.html
++++ seventh/index.html
+@@ -10,8 +10,8 @@
+ <body>
+   <header class="masthead">
+     <div class="masthead-inner">
+-      <a class="brand" href="./" aria-label="Mend Saturday rota"><span class="brand-mark" aria-hidden="true">m.</span><span class="brand-name">MEND<span class="brand-sub">Neighbourhood repair café</span></span></a>
+-      <div class="event-heading"><p class="eyebrow">SATURDAY · 2026</p><h1>5 December</h1></div>
++      <a class="brand" href="./" aria-label="Mend Saturday rota"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 29V17a6 6 0 0 1 12 0v12M19 17a6 6 0 0 1 12 0v12"/><path class="repair-stitch" d="m27 7 6 6m-2-8-6 10m8 10-6 6"/></svg></span><span class="brand-name">MEND<span class="brand-sub">Neighbourhood repair café</span></span></a>
++      <div class="event-heading"><p class="eyebrow"><span class="weekday-full">SATURDAY</span><span class="weekday-short">SAT</span> · 2026</p><h1><time datetime="2026-12-05"><span class="date-full">5 December</span><span class="date-short">5 Dec</span></time></h1></div>
+       <div class="header-actions">
+         <span id="save-status" role="status">Saved on this device</span>
+         <button id="undo" disabled aria-label="Undo last change" title="Undo last change"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M3 10h10a7 7 0 0 1 7 7"/></svg><span class="action-label">Undo</span></button>
+@@ -35,7 +35,7 @@
+     <form id="session-form">
+       <div class="dialog-head"><div><p class="eyebrow" id="editor-kicker">REPAIR SESSION</p><h2 id="editor-heading" tabindex="-1">Edit session</h2></div><button type="button" id="close-editor" class="icon-button" aria-label="Close editor">×</button></div>
+       <div class="form-body">
+-        <div class="time-fields"><div class="form-row"><label>Starts<input id="start" name="start" type="time" min="08:00" max="20:00" aria-describedby="time-message" required></label><label>Ends<input id="end" name="end" type="time" min="08:00" max="20:00" aria-describedby="time-message" required></label></div><p id="time-message" role="status"></p></div>
++        <div class="time-fields"><div class="form-row"><div class="time-field"><div class="time-label"><label for="start">Starts</label><button type="button" id="use-slot" hidden></button></div><input id="start" name="start" type="time" min="08:00" max="20:00" aria-describedby="time-message" required></div><div class="time-field"><div class="time-label"><label for="end">Ends</label></div><input id="end" name="end" type="time" min="08:00" max="20:00" aria-describedby="time-message" required></div></div><p id="time-message" role="status"></p></div>
+         <fieldset><legend>Volunteers</legend><div id="volunteer-options"></div></fieldset>
+         <section id="availability" aria-live="polite" aria-atomic="true"></section>
+         <details id="session-details"><summary>Session details &amp; notes</summary><div class="details-fields"><label>Session name<input id="title" name="title" required maxlength="100"></label><label>Workbench<input id="station" name="station" required maxlength="70"></label><label>Session notes<textarea id="notes" name="notes" rows="3" placeholder="Parts to bring, handover details…"></textarea></label></div></details>
+--- sixth/assets/app.js
++++ seventh/assets/app.js
+@@ -39,7 +39,7 @@
+       '<button type="button" class="note-toggle" data-notes="'+s.id+'" aria-label="Notes for '+esc(s.title)+'" aria-expanded="'+expanded+'" aria-controls="notes-'+s.id+'">Notes <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button></p></div>'+
+       '<div class="assignment">'+(cf.length?overlapButtons(s,cf):'<div class="people">'+peopleHTML(s.volunteers)+'</div>')+'</div>'+
+       '<button class="edit '+(s.volunteers.length?'':'assign')+'" data-edit="'+s.id+'" aria-label="'+(s.volunteers.length?'Edit':'Assign')+' '+esc(s.title)+'">'+(s.volunteers.length?'Edit':'Assign')+'</button>'+
+-      '<div id="notes-'+s.id+'" class="notes-peek '+(expanded?'is-open':'')+' '+(!s.notes?'is-empty':'')+'"><p>'+esc(s.notes||'Add a handover note')+'</p><button type="button" class="note-edit" data-note-edit="'+s.id+'" aria-label="Edit notes for '+esc(s.title)+'" title="Edit note"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L20 8a2.8 2.8 0 0 0-4-4L5 15 4 20Z"/></svg></button></div>'+
++      '<div id="notes-'+s.id+'" class="notes-peek '+(expanded?'is-open':'')+' '+(!s.notes?'is-empty':'')+'"><button type="button" class="note-edit note-content" data-note-edit="'+s.id+'" aria-label="Edit notes for '+esc(s.title)+'" title="Edit note"><span>'+esc(s.notes||'Add a handover note')+'</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L20 8a2.8 2.8 0 0 0-4-4L5 15 4 20Z"/></svg></button></div>'+
+       '</article>';
+   }).join('');
+ }
+@@ -75,7 +75,7 @@
+ }
+ function availability(){
+   const draft=editorDraft(),panel=$('#availability'),duration=minutes(draft.end)-minutes(draft.start);
+-  const otherTimesOpen=!!$('#other-times')?.open;
++  const move=$('#use-slot');move.hidden=true;
+   if(showTimeState(draft)||!draft.volunteers.length){panel.className='';panel.innerHTML='';return}
+   const overlap=conflicts(draft);
+   if(!overlap.length){panel.className='availability-clear';panel.innerHTML='<p><span aria-hidden="true">✓</span> Everyone selected is available <span class="duration">'+duration+' min</span></p>';return}
+@@ -86,8 +86,13 @@
+     const names=items.map(c=>esc(c.person.name.split(' ')[0])).join(' & ');
+     return '<p><strong>'+names+'</strong> '+(items.length>1?'are':'is')+' on <strong>'+esc(s.title)+'</strong>, '+s.start+'–'+s.end+'.</p>';
+   }).join('');
+-  panel.innerHTML=grouped+'<details id="other-times"'+(otherTimesOpen?' open':'')+'><summary>Find another time</summary>'+
+-    (slot?'<button type="button" id="use-slot" data-start="'+slot.start+'" data-end="'+slot.end+'"><span>Move to '+slot.start+'–'+slot.end+' <span aria-hidden="true">→</span></span><small>'+Math.abs(slot.shift)+' min '+(slot.shift<0?'earlier':'later')+' · same '+slot.duration+' min</small></button>':'<p class="no-slot">No shared '+duration+'-minute slot during café hours. Choose other volunteers or adjust the times.</p>')+'</details>';
++  if(slot){
++    move.hidden=false;move.dataset.start=slot.start;move.dataset.end=slot.end;
++    move.textContent='Move '+slot.start;
++    move.setAttribute('aria-label','Move session to '+slot.start+'–'+slot.end);
++    move.title='Move to '+slot.start+'–'+slot.end+' · same '+slot.duration+' min';
++  }
++  panel.innerHTML=grouped+(slot?'':'<p class="no-slot">No shared '+duration+'-minute slot during café hours. Choose other volunteers or adjust the times.</p>');
+ }
+ function choices(){
+   const checked=[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value);
+@@ -109,7 +114,7 @@
+   $('#volunteer-options').innerHTML='';$('#form-message').textContent='';
+   choices();$('#editor').showModal();$('.form-body').scrollTop=0;$('#editor-heading').focus();
+ }
+-$('#availability').addEventListener('click',e=>{
++$('#use-slot').addEventListener('click',e=>{
+   const button=e.target.closest('#use-slot');if(!button)return;
+   $('#start').value=button.dataset.start;$('#end').value=button.dataset.end;
+   choices();$('#start').focus();
+--- sixth/assets/style.css
++++ seventh/assets/style.css
+@@ -258,3 +258,50 @@
+   #editor .dialog-head .eyebrow { margin-bottom:4px; }
+ }
+ @media print { .saved-mark { display:none; } .session.is-updated { background:transparent; } }
++
++/* Keep live-event decisions in their existing working groups. */
++.brand-mark{padding:0;letter-spacing:0}
++.brand-mark svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
++.brand-mark .repair-stitch{stroke:#e7be82;stroke-width:1.8}
++.date-short,.weekday-short{display:none}
++#editor{overflow:hidden}
++.time-field{min-width:0}
++.time-label{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:44px;margin-bottom:4px}
++.time-label label{display:block}
++.time-label #use-slot{width:auto;min-height:44px;margin:0;padding:5px 4px;display:inline-flex;align-items:center;border:0;background:transparent;color:var(--green);font-size:13px;line-height:1.25;font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
++.time-label #use-slot[hidden]{display:none}
++.time-label #use-slot:hover{background:var(--select)}
++.session .meta,.vol-option small{font-size:13px}
++.overlap-note,.overlap-line,.overlap-context{font-size:14px}
++.notes-peek,.notes-peek.is-open{grid-template-columns:minmax(0,1fr)}
++.notes-peek .note-content{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:4px 0;border:0;background:transparent;text-align:left;font-size:14px;font-weight:400;line-height:1.6;color:var(--ink)}
++.note-content>span{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
++.note-content svg{flex:0 0 17px;color:var(--green)}
++.note-content:hover>span{text-decoration:underline;text-decoration-color:#8c9b8f;text-underline-offset:3px}
++@media(max-width:720px){
++ .session{grid-template-columns:max-content minmax(0,1fr)}
++ .time{width:max-content}
++ .edit{min-width:54px;width:100%}
++ .notes-peek.is-open{padding-block:8px}
++}
++@media(max-width:600px){
++ .masthead-inner{padding-block:8px}
++ .brand-mark svg{width:28px;height:28px}
++ .date-full,.weekday-full{display:none}
++ .date-short,.weekday-short{display:inline}
++ .context-strip{padding-block:6px}
++ .workspace-bar{padding-block:6px}
++}
++@media print{
++ .notes-peek .note-content{display:block!important;min-height:0;padding:0}
++ .note-content svg{display:none}
++ .date-full,.weekday-full{display:inline}
++ .date-short,.weekday-short{display:none}
++}
++
++/* Let an enlarged native filter keep its selected name readable. */
++@media(max-width:720px){
++ .filters{flex-wrap:wrap}
++ .filters select{min-width:min(100%,calc(12ch + 28px))}
++ .filters button{flex:0 0 auto}
++}

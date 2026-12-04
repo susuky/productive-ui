@@ -1,6 +1,6 @@
 # MEND — one ordinary brief, then an independent improvement
 
-[Use the fourth app](fourth/index.html) · [Previous continued app](continued/index.html) · [Original result](initial/index.html) · [Latest completed run](fourth/run.json)
+[Use the current app](seventh/index.html) · [Previous continued app](continued/index.html) · [Original result](initial/index.html) · [Latest completed run](seventh/run.json)
 
 ## What the person supplied
 
@@ -76,4 +76,4 @@ The builder completed 21 operational groups and three direct-file checks. Its fi
 | --- | --- |
 | ![Continued entered work](fourth/evidence/baseline/mobile-390.png) | ![Fourth entered work](fourth/screenshots/mobile-390.png) |
 
-A fifth ordinary continuation is registered separately in [iteration-5](iteration-5/protocol.md). Its outcome will be added after the real delivery and independent operation; the fourth app remains unchanged.
+The [fifth ordinary continuation](fifth/README.md) completed in 827.905 seconds and adds paired overlap decisions. The [sixth refinement](sixth/README.md) used explicit observed workflow feedback in a fresh builder context and completed in 1094.191 seconds. The [seventh refinement](seventh/README.md) uses the root builder’s existing feedback context to place suggested rescheduling next to Starts, expand direct note editing and refine phone framing. Each input, effort, actual replay and independent judgment retains its own version. Earlier apps remain unchanged.

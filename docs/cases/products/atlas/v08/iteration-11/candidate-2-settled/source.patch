@@ -1,0 +1,216 @@
+--- a/tests/overview-training-compact.browser.py
++++ b/tests/overview-training-compact.browser.py
+@@ -101,8 +101,8 @@
+         bench_sets=sorted([r for r in actual if r['data'].get('blockId')==next(x['data']['blockId'] for x in originals if x['data'].get('position')==2 and x['data'].get('weight')==65)],key=lambda r:r['data']['position'])
+         check('Both completed sets preserve exact entered values',all(bench_sets[i]['data'].get('status')=='completed' and all(bench_sets[i]['data'].get(k)==v for k,v in expected.items()) for i,expected in [(2,{'weight':67.5,'reps':8,'effort':8.5}),(3,{'weight':65,'reps':7,'effort':9})]),observed=[{'id':r['id'],'data':r['data']} for r in bench_sets[2:4]])
+         p.get_by_role('button',name='編輯總覽',exact=True).click();p.evaluate('scrollTo(0,0)');snap('layout-controls-390x640')
+-        tools=p.locator('[data-overview-block=recovery] .overview-block-tools').bounding_box();result['measurements']['mobileControls']=tools
+-        check('Narrow metric editor controls occupy one row',tools['height']<=60,observed=tools)
++        tools=p.locator('[data-overview-block=recovery] .overview-block-options summary').bounding_box();result['measurements']['mobileControls']=tools
++        check('Narrow metric adjustment remains compact',tools['height']<=60,observed=tools)
+         sleep=p.locator('[data-overview-block=sleep]');open_options(sleep);sleep.get_by_role('button',name='往前移動',exact=True).click()
+         open_options(sleep);sleep.locator('select').select_option('6');close_options(sleep)
+         weight=p.locator('[data-overview-block="metric:vo2max"]');open_options(weight);weight.get_by_role('button',name='隱藏 VO₂max（估計）',exact=True).click()
+--- a/apps/web/src/pages/DailyHealthDetail.tsx
++++ b/apps/web/src/pages/DailyHealthDetail.tsx
+@@ -86,7 +86,10 @@
+         {scoped.failed?<div className="error-box" role="alert">{c('健康資料讀取失敗','Could not load health data','健康データを読み込めません')}<Button onClick={scoped.retry}>{c('重試','Retry','再試行')}</Button></div>:ctx.repo.readScopedView&&!scoped.rows?<progress aria-label={c('讀取健康資料','Loading health data','健康データを読み込み中')}/>:<>
+         <section className="daily-detail-chart">
+         <div className="daily-detail-chart-heading">
++            <div className="daily-detail-summary">
+             <section className="daily-detail-reading" data-score-band={scoreBand} aria-label={c('當日數值','Daily reading','当日の値')}><time dateTime={readingDay}>{readingDay.replaceAll('-','/')}</time><strong>{value==null?'—':number(value,metric==='recovery'?0:1)}<small>{value==null?'':unit}</small></strong>{measuredAt&&<p>{dateTime(measuredAt,{dateStyle:undefined,timeStyle:'short'})}</p>}</section>
++            {recovery&&<div className="daily-recovery-context"><a href={hrvHref+(morning?dayContextQuery:contextQuery)}><span>{morning?c('晨間 HRV','Morning HRV','朝の HRV'):'HRV'}</span><strong>{view.hrvReading.value==null?'—':number(view.hrvReading.value,1)} ms</strong></a><a href={'#/body/night?metric=rhr&date='+day+'&selected='+readingDay+contextQuery}><span>{c('靜息心率','Resting heart rate','安静時心拍')}</span><strong>{view.night?.rhr==null?'—':number(view.night.rhr,1)} bpm</strong></a><a href={'#/body/sleep?date='+readingDay+dayContextQuery}><span>{view.night?.minutes==null&&sleepMinutes!=null?c('已記錄睡眠','Recorded sleep','記録済みの睡眠'):c('睡眠','Sleep','睡眠')}</span><strong>{sleepMinutes==null?'—':Math.floor(Math.round(sleepMinutes)/60)+'h '+Math.round(sleepMinutes)%60+'m'}</strong></a></div>}
++            </div>
+             <HealthPeriod days={days} from={from} to={day} onChange={period}/>
+         </div>
+         {recovery&&value==null&&(view.recoveryFreshness.state==='pending'?<RecoveryFreshness freshness={view.recoveryFreshness} previousRecovery={view.previousRecovery} sourceLabel={samsungEnergy?'Atlas':undefined}/>:<RecoveryQuality recovery={view.recovery} sourceLabel={samsungEnergy?'Atlas':undefined}/>)}
+@@ -94,7 +97,6 @@
+         {((metric==='hrv'&&!morningDetail)||recovery&&view.hrvReading.value==null)&&view.night?.hrv==null&&view.sleep&&<NightHrvStatus ctx={ctx} sleep={view.sleep} rows={view.rows}/>}
+         <DailyTrend height={220} percentDomain={recovery} points={points} from={from} to={day} unit={recovery?'':metric==='hrv'?'ms':'bpm'} label={label} baseline={baseline} selectedDate={pickedDate} onSelectDate={selectDate}/>
+         </section>
+-        {recovery&&<div className="daily-recovery-context"><a href={hrvHref+(morning?dayContextQuery:contextQuery)}><span>{morning?c('晨間 HRV','Morning HRV','朝の HRV'):'HRV'}</span><strong>{view.hrvReading.value==null?'—':number(view.hrvReading.value,1)} ms</strong></a><a href={'#/body/night?metric=rhr&date='+day+'&selected='+readingDay+contextQuery}><span>{c('靜息心率','Resting heart rate','安静時心拍')}</span><strong>{view.night?.rhr==null?'—':number(view.night.rhr,1)} bpm</strong></a><a href={'#/body/sleep?date='+readingDay+dayContextQuery}><span>{view.night?.minutes==null&&sleepMinutes!=null?c('已記錄睡眠','Recorded sleep','記録済みの睡眠'):c('睡眠','Sleep','睡眠')}</span><strong>{sleepMinutes==null?'—':Math.floor(Math.round(sleepMinutes)/60)+'h '+Math.round(sleepMinutes)%60+'m'}</strong></a></div>}
+         <nav className="daily-detail-links">
+             {recovery&&otherScoreAvailable&&<a href={'#'+detailUrl(day,days,from,samsungEnergy?'atlas':'samsung')+(pickedDate?'&selected='+readingDay:'')}>{samsungEnergy?c('查看 Atlas 恢復','View Atlas Recovery','Atlas回復を見る'):c('查看 Samsung 活力分數','View Samsung Energy Score','Samsungエナジースコアを見る')}<Icon name="arrow" size={16}/></a>}
+             {metric==='hrv'&&(morningDetail?view.nights.some(n=>n.hrv!=null&&n.date>=from&&n.date<=day):view.morningReadings.some(r=>r.date>=from&&r.date<=day))&&<a href={'#/body/night?metric=hrv&date='+day+rangeQuery+(morningDetail?'':'&point=morning')+(pickedDate?'&selected='+readingDay:'')+(backHref?'&returnTo='+encodeURIComponent(backHref):'')}>{morningDetail?c('查看夜間 HRV','View night HRV','夜間HRVを見る'):c('查看晨間 HRV','View morning HRV','朝のHRVを見る')}<Icon name="arrow" size={16}/></a>}
+--- a/apps/web/src/pages/DailyHealthDetail.css
++++ b/apps/web/src/pages/DailyHealthDetail.css
+@@ -56,3 +56,20 @@
+ }
+ 
+ .daily-detail-chart .chart-axis-label { font-size: 12px; }
++
++/* Read the selected score and the same day's component values together. */
++.daily-detail-summary { display:flex; align-items:center; gap:2rem; min-width:0; flex:1; }
++.daily-detail-summary .daily-detail-reading { flex:0 0 auto; }
++.daily-detail-summary .daily-recovery-context { flex:1; padding:0; border:0; gap:1rem; min-width:0; }
++.daily-detail-summary .daily-recovery-context>a { border:0; border-radius:0; padding:0; background:transparent; gap:.25rem; min-width:0; }
++.daily-detail-summary .daily-recovery-context strong { font-size:1rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
++@container wellness (min-width:42.001rem) and (max-width:64rem) {
++ .daily-detail-chart-heading:has(.daily-recovery-context) { flex-direction:column; gap:1rem; }
++ .daily-detail-chart-heading:has(.daily-recovery-context) .daily-detail-summary { width:100%; }
++ .daily-detail-chart-heading:has(.daily-recovery-context) .health-period { flex:auto; inline-size:100%; }
++}
++@container wellness (max-width:42rem) {
++ .daily-detail-summary { width:100%; justify-content:space-between; gap:1rem; }
++ .daily-detail-summary .daily-recovery-context { flex:0 1 auto; grid-template-columns:1fr; gap:.5rem; }
++ .daily-detail-summary .daily-recovery-context>a { gap:.125rem; }
++}
+--- a/apps/web/src/components/OverviewBlocks.css
++++ b/apps/web/src/components/OverviewBlocks.css
+@@ -7,21 +7,20 @@
+ .overview-layout-block>.overview-metric { width:100%; height:100%; }
+ .overview-layout-block>.overview-activity,.overview-layout-block>.overview-recent { padding:1rem 1.2rem; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+ .overview-layout-block>.today-strength { padding:0; border:0; }
+-.overview-block-grid.has-dashboard-composition:not(.is-editing)>.overview-layout-block:nth-child(-n+6) { align-self:stretch; }
+-.overview-block-grid.has-dashboard-composition:not(.is-editing)>[data-overview-block=workout] { grid-row:span 3; }
+-.overview-block-grid.is-editing .overview-layout-block { outline:1px dashed var(--line); outline-offset:3px; border-radius:var(--radius); }
+-.overview-block-tools { position:relative; display:flex; align-items:center; gap:.25rem; padding:.25rem; color:var(--muted); flex-wrap:nowrap; }
+-.overview-block-tools strong { font-size:.75rem; flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
++.overview-block-grid.has-dashboard-composition>.overview-layout-block:nth-child(-n+6) { align-self:stretch; }
++.overview-block-grid.has-dashboard-composition>[data-overview-block=workout] { grid-row:span 3; }
++.overview-block-grid.is-editing .overview-layout-block { position:relative; outline:1px dashed var(--line); outline-offset:3px; border-radius:var(--radius); }
++.overview-block-tools { position:absolute; inset:0; color:var(--muted); pointer-events:none; }
+ .overview-block-tools button,.overview-block-tools select { border:0; background:var(--raised); padding:.35rem; border-radius:.4rem; font-size:.8125rem; color:var(--ink); min-width:2.75rem; min-height:2.75rem; }
+ .overview-block-tools button:disabled { opacity:.3; }
+-.overview-block-handle { cursor:grab; touch-action:none; font-size:1.15rem!important; }
+-.overview-block-options { position:static; flex:0 0 auto; }
+-.overview-block-options>summary { display:grid; place-items:center; min-width:2.75rem; min-height:2.75rem; padding:.35rem; border-radius:.4rem; list-style:none; cursor:pointer; background:var(--raised); color:var(--ink); font-size:1.25rem; }
++.overview-block-handle { cursor:grab; font-size:1.15rem!important; }
++.overview-block-options { position:static; }
++.overview-block-options>summary { position:absolute; inset-block-start:var(--overview-tool-top,.25rem); inset-inline-end:var(--overview-tool-right,.25rem); z-index:2; pointer-events:auto; display:grid; place-items:center; min-width:2.75rem; min-height:2.75rem; padding:.35rem; border-radius:.4rem; list-style:none; cursor:pointer; background:var(--raised); color:var(--ink); font-size:1.25rem; }
+ .overview-block-options>summary::-webkit-details-marker { display:none; }
+ .overview-block-options>summary::after { display:none; }
+ .overview-block-options>summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+ .overview-layout-block:has(.overview-block-options[open]) { position:relative; z-index:4; }
+-.overview-block-menu { scroll-margin-block:5rem; position:absolute; inset-block-start:calc(100% + .25rem); inset-inline-end:0; z-index:5; display:flex; flex-direction:column; width:12rem; max-width:calc(100% - .5rem); padding:.375rem; gap:.25rem; border:1px solid var(--line); border-radius:.75rem; background:var(--surface); box-shadow:var(--shadow); }
++.overview-block-menu { scroll-margin-block:5rem; position:absolute; inset-block-start:calc(var(--overview-tool-top,.25rem) + 3rem); inset-inline-end:var(--overview-tool-right,.25rem); z-index:5; pointer-events:auto; display:flex; flex-direction:column; width:12rem; max-width:calc(100% - .5rem); padding:.375rem; gap:.25rem; border:1px solid var(--line); border-radius:.75rem; background:var(--surface); box-shadow:var(--shadow); }
+ .overview-block-menu>button { display:flex; align-items:center; gap:.625rem; text-align:start; padding-inline:.625rem; background:transparent; }
+ .overview-block-menu>label { display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding-inline:.625rem; font-size:.8125rem; }
+ .overview-block-menu>label select { min-width:4rem; }
+@@ -32,7 +31,7 @@
+  .overview-block-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+  .overview-layout-block[data-width="3"],.overview-layout-block[data-width="4"] { grid-column:span 1; }
+  .overview-layout-block[data-width="6"],.overview-layout-block[data-width="12"] { grid-column:span 2; }
+- .overview-block-grid.has-dashboard-composition:not(.is-editing)>[data-overview-block=workout] { grid-row:auto; }
++ .overview-block-grid.has-dashboard-composition>[data-overview-block=workout] { grid-row:auto; }
+  .overview-layout-block>.overview-activity,.overview-layout-block>.overview-recent { padding:.85rem; }
+ }
+ @container workspace (max-width:18rem) {
+@@ -46,9 +45,25 @@
+ 
+ /* A wide Sleep reading shares the summary with Recovery and two compact vitals. */
+ @container workspace (min-width:52.001rem) {
+- .overview-block-grid.has-wide-sleep-composition:not(.is-editing)>[data-overview-block=recovery] { grid-row:span 2; }
+- .overview-block-grid.has-wide-sleep-composition:not(.is-editing)>[data-overview-block=recovery]>.today-health,
+- .overview-block-grid.has-wide-sleep-composition:not(.is-editing)>[data-overview-block=recovery] .today-health-values { flex:1; display:flex; block-size:auto; }
+- .overview-block-grid.has-wide-sleep-composition:not(.is-editing)>[data-overview-block=recovery] .today-health-values>a { flex:1; block-size:auto; justify-content:center; }
+- .overview-block-grid.has-wide-sleep-composition:not(.is-editing)>[data-overview-block=recovery] .today-health-values strong { font-size:clamp(2.75rem,4.5cqi,4rem); }
++ .overview-block-grid.has-wide-sleep-composition>[data-overview-block=recovery] { grid-row:span 2; }
++ .overview-block-grid.has-wide-sleep-composition>[data-overview-block=recovery]>.today-health,
++ .overview-block-grid.has-wide-sleep-composition>[data-overview-block=recovery] .today-health-values { flex:1; display:flex; block-size:auto; }
++ .overview-block-grid.has-wide-sleep-composition>[data-overview-block=recovery] .today-health-values>a { flex:1; block-size:auto; justify-content:center; }
++ .overview-block-grid.has-wide-sleep-composition>[data-overview-block=recovery] .today-health-values strong { font-size:clamp(2.75rem,4.5cqi,4rem); }
+ }
++
++/* The saved module remains the editing preview; its grip opens the existing options. */
++.overview-block-grid.is-editing .today-week>header,
++.overview-block-grid.is-editing .today-timeline>header,
++.overview-block-grid.is-editing .overview-layout-block>.overview-activity>.section-heading,
++.overview-block-grid.is-editing .overview-layout-block>.overview-recent>.section-heading { padding-inline-end:2.75rem; }
++.overview-block-grid.is-editing .today-metric-label,
++.overview-block-grid.is-editing .overview-metric>span:first-child { padding-inline-end:2.25rem; }
++
++.overview-layout-block[data-overview-block=workout] { --overview-tool-top:1.5rem; --overview-tool-right:1.75rem; }
++.overview-layout-block[data-overview-block=quick] { --overview-tool-top:calc(100% - 3.1rem); --overview-tool-right:.75rem; }
++.overview-block-grid.is-editing .today-workout-heading>a:last-child,
++.overview-block-grid.is-editing .today-quick-grip>button { visibility:hidden; }
++@container workspace (max-width:52rem) {
++ .overview-layout-block[data-overview-block=workout] { --overview-tool-top:.85rem; --overview-tool-right:1rem; }
++}
+--- a/apps/web/src/components/OverviewBlocks.tsx
++++ b/apps/web/src/components/OverviewBlocks.tsx
+@@ -73,7 +73,7 @@
+     const gridRef=React.useRef<HTMLDivElement>(null);
+     React.useLayoutEffect(()=>{
+         const grid=gridRef.current;
+-        if(!grid||composed||editing)return;
++        if(!grid||composed)return;
+         const items=Array.from(grid.children) as HTMLElement[];
+         let frame=0;
+         const sizeRows=()=>{
+@@ -103,22 +103,20 @@
+     return <>
+         {heading(editing?<><Button kind="text" disabled={busy} onClick={()=>{clearIntent();setDraft(null);setError('');}}>{c('取消','Cancel','キャンセル')}</Button><Button kind="primary" disabled={busy} aria-busy={busy} onClick={()=>void save()}>{busy?c('儲存中…','Saving…','保存中…'):c('完成','Done','完了')}</Button></>:<Button kind="text icon" aria-label={c('編輯總覽','Edit overview','概要を編集')} title={c('編輯總覽','Edit overview','概要を編集')} onClick={()=>{setDraft(layout);setError('');}}><Icon name="edit" size={20}/></Button>)}
+         {editing&&<div className="overview-layout-settings">{settings}<Button kind="text" disabled={busy} onClick={()=>setDraft(defaults)}>{c('重設版面','Reset layout','レイアウトをリセット')}</Button>{error&&<span role="alert">{error}</span>}</div>}
+-        <div ref={gridRef} className={'overview-block-grid'+(composed?' has-dashboard-composition':'')+(wideSleepComposition?' has-wide-sleep-composition':'')+(editing?' is-editing':!composed?' has-flow-layout':'')} data-overview-block-grid>
++        <div ref={gridRef} className={'overview-block-grid'+(composed?' has-dashboard-composition':'')+(wideSleepComposition?' has-wide-sleep-composition':'')+(editing?' is-editing':'')+(!composed?' has-flow-layout':'')} data-overview-block-grid>
+             {visible.map((entry,index)=>{
+                 const block=byId.get(entry.id)!;
+                 return <div key={entry.id} className="overview-layout-block" data-overview-block={entry.id} data-width={entry.width}
+                     onDragOver={editing?e=>{e.preventDefault();e.dataTransfer.dropEffect='move';}:undefined}
+                     onDrop={editing?e=>{e.preventDefault();const from=drag.current||e.dataTransfer.getData('text/plain');mutate(items=>moveOverviewBlock(items,from,entry.id));drag.current=null;}:undefined}>
+                     {editing&&<div className="overview-block-tools">
+-                        <button type="button" draggable={!busy} disabled={busy} aria-label={c('拖曳','Drag','ドラッグ')+' '+block.props.title} className="overview-block-handle" onDragStart={e=>{drag.current=entry.id;e.dataTransfer.setData('text/plain',entry.id);e.dataTransfer.effectAllowed='move';}} onDragEnd={()=>drag.current=null}>⠿</button>
+-                        <strong>{block.props.title}</strong>
+                         <details className="overview-block-options" onToggle={event=>{
+                             const current=event.currentTarget;
+                             if(!current.open)return;
+                             gridRef.current?.querySelectorAll<HTMLDetailsElement>('.overview-block-options[open]').forEach(other=>{if(other!==current)other.open=false;});
+                             requestAnimationFrame(()=>{if(current.open)current.querySelector<HTMLElement>('.overview-block-menu')?.scrollIntoView({block:'nearest',behavior:'instant'});});
+                         }}>
+-                            <summary aria-label={c('調整','Adjust','調整')+' '+block.props.title} aria-disabled={busy} onClick={e=>{if(busy)e.preventDefault();}}>⋯</summary>
++                            <summary className="overview-block-handle" draggable={!busy} aria-label={c('調整','Adjust','調整')+' '+block.props.title} title={c('拖曳以移動，點按以調整','Drag to move, click to adjust','ドラッグで移動、クリックで調整')} aria-disabled={busy} onDragStart={e=>{drag.current=entry.id;e.dataTransfer.setData('text/plain',entry.id);e.dataTransfer.effectAllowed='move';}} onDragEnd={()=>drag.current=null} onClick={e=>{if(busy)e.preventDefault();}}>⠿</summary>
+                             <div className="overview-block-menu">
+                                 <button type="button" aria-label={c('往前移動','Move earlier','前へ移動')} disabled={busy||index===0} onClick={()=>mutate(items=>moveOverviewBlock(items,entry.id,visible[index-1].id))}><span aria-hidden="true">↑</span>{c('往前移動','Move earlier','前へ移動')}</button>
+                                 <button type="button" aria-label={c('往後移動','Move later','後へ移動')} disabled={busy||index===visible.length-1} onClick={()=>mutate(items=>moveOverviewBlock(items,entry.id,visible[index+1].id))}><span aria-hidden="true">↓</span>{c('往後移動','Move later','後へ移動')}</button>
+--- a/apps/web/src/components/SetLogger.tsx
++++ b/apps/web/src/components/SetLogger.tsx
+@@ -148,6 +148,8 @@
+             cancelAnimationFrame(frame);
+             frame = requestAnimationFrame(() => {
+                 const active = document.activeElement;
++                const editingField = active instanceof HTMLElement && section.contains(active) && active.matches('input:not([type=checkbox]):not([type=radio]),select,textarea');
++                section.toggleAttribute('data-short-edit', editingField && window.innerWidth <= 480 && (viewport?.height || window.innerHeight) < 480);
+                 if (!(active instanceof HTMLElement) || !section.contains(active)) return;
+                 const row = active.closest<HTMLElement>('.training-pending-row') || active;
+                 const bounds = row.getBoundingClientRect();
+@@ -167,13 +169,16 @@
+             });
+         };
+         section.addEventListener('focusin', reveal);
++        section.addEventListener('focusout', reveal);
+         section.addEventListener('change', reveal);
+         window.addEventListener('resize', reveal);
+         viewport?.addEventListener('resize', reveal);
+         viewport?.addEventListener('scroll', reveal);
+         return () => {
+             cancelAnimationFrame(frame);
++            section.removeAttribute('data-short-edit');
+             section.removeEventListener('focusin', reveal);
++            section.removeEventListener('focusout', reveal);
+             section.removeEventListener('change', reveal);
+             window.removeEventListener('resize', reveal);
+             viewport?.removeEventListener('resize', reveal);
+--- a/apps/web/src/components/TodayOverview.css
++++ b/apps/web/src/components/TodayOverview.css
+@@ -135,7 +135,7 @@
+ 
+ /* Let the active workout lead while related readings share quiet dividers. */
+ 
+-@container workspace (max-width:18rem){.overview-block-grid.has-dashboard-composition:not(.is-editing){grid-template-columns:repeat(2,minmax(0,1fr))}.overview-block-grid.has-dashboard-composition:not(.is-editing)>.overview-layout-block[data-width="3"]{grid-column:span 1}.overview-block-grid.has-dashboard-composition:not(.is-editing)>.overview-layout-block:is([data-width="6"],[data-width="12"]){grid-column:span 2}.today-health-values strong{font-size:1.65rem}}
++@container workspace (max-width:18rem){.overview-block-grid.has-dashboard-composition{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-block-grid.has-dashboard-composition>.overview-layout-block[data-width="3"]{grid-column:span 1}.overview-block-grid.has-dashboard-composition>.overview-layout-block:is([data-width="6"],[data-width="12"]){grid-column:span 2}.today-health-values strong{font-size:1.65rem}}
+ 
+ .today-health-values{border:0;border-radius:0;background:transparent}
+ .today-health-values>a{border-radius:6px}
+--- a/apps/web/src/styles/shell.css
++++ b/apps/web/src/styles/shell.css
+@@ -120,3 +120,9 @@
+  .main-shell:has(.today-overview)>.topbar:not(.requires-reauth){display:none}
+  .main-content:has(.today-overview){padding-block-start:max(.75rem,env(safe-area-inset-top))}
+ }
++
++/* Give a short, focused set entry the space normally used by navigation. */
++@media(max-width:760px) {
++ .app-shell:has(.workout-editor [data-short-edit])>.mobile-nav { display:none; }
++ .app-shell:has(.workout-editor [data-short-edit]) .main-content { padding-block-end:1rem; }
++}

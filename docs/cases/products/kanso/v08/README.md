@@ -1,8 +1,16 @@
 # Kanso v0.8 — delivered iterations and review
 
+## Iteration 10: direct chapters and readable research work
+
+The [current deployed refinement](iteration-10/README.md) opens long-note chapters in one toolbar activation, returns to the selected heading after editing and reload, and preserves existing source-card positions and manual resizing. Cards use 23 px titles, 17 px section headings and 16 px body text with 24 px line height. An empty shortcut header no longer occupies 44 px; its pin action stays in the notebook header.
+
+The two-node desktop graph grows from 685.33 to 1223 px of working width, and native canvas database radios accept Space and arrow keys and save the result. Reading/card checks complete in four groups (34, 16, 21 and 20); the final supplemental replay passes 17/17. Typecheck, production build and normal deployment pass with the existing data mount.
+
+Seven matched comparisons retain their exact baseline: the first five compare iteration 9 with the final reading/card work; the final two compare the reading/card stage with its subsequent sidebar and graph changes. [Exact pair manifest](iteration-10/caseviewer-pairs.json).
+
 ## Iteration 9: return to the canvas and keep phone work readable
 
-The latest [delivered refinement](iteration-9/README.md) makes app Back return to the originating canvas even after source reload. At 320 × 568, a second card's text changes from 4.8 to 14.4 px while existing card positions and manual zoom remain. At 390 × 360, writing space grows from 147 to 254 px; title reload moves below the 53 px app bar, and the actual reading block remains in view.
+The [iteration 9 refinement](iteration-9/README.md) makes app Back return to the originating canvas even after source reload. At 320 × 568, a second card's text changes from 4.8 to 14.4 px while existing card positions and manual zoom remain. At 390 × 360, writing space grows from 147 to 254 px; title reload moves below the 53 px app bar, and the actual reading block remains in view.
 
 The same daily replay improves **14/21 → 21/21**; twenty additional caret, selection, reading and camera checks pass. The normal Docker service on 4310 is healthy and retains its data mount. Previous iterations keep their own original source and results.
 
@@ -16,6 +24,7 @@ The same daily replay improves **14/21 → 21/21**; twenty additional caret, sel
 | [Iteration 7](iteration-7/README.md) | Unselected canvas source return, visible Fit and compact source controls; active caret follows a shrinking viewport. | Matched replay 45/59 → 59/59; selected-card regression passes; exact scene, text, selection and manual reading position retained. |
 | [Iteration 8](iteration-8/README.md) | More canvas width, source-card hierarchy and return after unmounted resize. | Daily replay 24/35 → 35/35; existing cards 10/10, camera/caret 59/59, graph 60/60. |
 | [Iteration 9](iteration-9/README.md) | Direct app Back to the source canvas, readable second phone card, more short-height writing space and visible title/reading block after reload. | Daily replay 14/21 → 21/21; preservation 20/20; 320 px complete ordinary note rows 1 → 2. |
+| [Iteration 10](iteration-10/README.md) | Direct chapter access, reading return, card typography, compact sidebar, graph width and native canvas keyboard selection. | Seven matched views; reading/card groups 34/34, 16/16, 21/21 and 20/20; supplemental 17/17. |
 
 At 390 × 640, opening a source note, returning, reloading on desktop and shrinking to phone previously left the unselected card at x311.99/y406.90, clipped at right and bottom. Iteration 7 places the complete 320 × 314.2 px card at x35/y215.40, retaining zoom 1 and 20/16 px title/excerpt type. The Fit action shares the existing 51 px toolbar. At 390 × 400, complete-scene framing uses a small overview scale; deliberate zoom or the original-note action supplies reading space. [Exact canvas geometry and before/after captures](iteration-7/README.md#canvas-the-actual-return-path).
 
@@ -59,3 +68,7 @@ Source: /home/nvidia/ping/kanso. The existing dirty working tree was preserved i
 For this original implementation, TypeScript, the production build and all three focused knowledge-desk regression groups passed. Its normal Docker deployment recorded a healthy container and HTTP 200 for public HTML, JS and CSS. [Original deployment observation](deployment.json) and [original regression](regression-result.json) retain that dated scope. Later deployment observations are linked in the current version table.
 
 Replay URLs, exact commands, source decisions, raw checks and maintained fixture services are documented in handoff.md. All write tests use isolated synthetic data. Cold review observations and subsequent repairs are retained as separate records.
+
+## Latest independent daily review
+
+[Cold review 7](../../../../reviews/v08/daily-products-cold-7/criterion-ledger.md) operated iteration 9 in a fresh fictional workspace and awarded **86/100**. It would use the product daily and identifies further research-workspace craft refinements. Its first judgment preceded the rubric and author-run build records; its complete operations, screenshots and remaining costs are retained.

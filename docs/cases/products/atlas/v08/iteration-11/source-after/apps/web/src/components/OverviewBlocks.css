@@ -1,0 +1,70 @@
+.overview-block-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:1rem; align-items:start; }
+.overview-layout-block { min-width:0; grid-column:span 12; display:flex; flex-direction:column; gap:.35rem; }
+.overview-layout-block[data-width="3"] { grid-column:span 3; }
+.overview-layout-block[data-width="4"] { grid-column:span 4; }
+.overview-layout-block[data-width="6"] { grid-column:span 6; }
+.overview-layout-block>* { min-width:0; grid-column:auto; grid-row:auto; }
+.overview-layout-block>.overview-metric { width:100%; height:100%; }
+.overview-layout-block>.overview-activity,.overview-layout-block>.overview-recent { padding:1rem 1.2rem; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+.overview-layout-block>.today-strength { padding:0; border:0; }
+.overview-block-grid.has-dashboard-composition>.overview-layout-block:nth-child(-n+6) { align-self:stretch; }
+.overview-block-grid.has-dashboard-composition>[data-overview-block=workout] { grid-row:span 3; }
+.overview-block-grid.is-editing .overview-layout-block { position:relative; outline:1px dashed var(--line); outline-offset:3px; border-radius:var(--radius); }
+.overview-block-tools { position:absolute; inset:0; color:var(--muted); pointer-events:none; }
+.overview-block-tools button,.overview-block-tools select { border:0; background:var(--raised); padding:.35rem; border-radius:.4rem; font-size:.8125rem; color:var(--ink); min-width:2.75rem; min-height:2.75rem; }
+.overview-block-tools button:disabled { opacity:.3; }
+.overview-block-handle { cursor:grab; font-size:1.15rem!important; }
+.overview-block-options { position:static; }
+.overview-block-options>summary { position:absolute; inset-block-start:var(--overview-tool-top,.25rem); inset-inline-end:var(--overview-tool-right,.25rem); z-index:2; pointer-events:auto; display:grid; place-items:center; min-width:2.75rem; min-height:2.75rem; padding:.35rem; border-radius:.4rem; list-style:none; cursor:pointer; background:var(--raised); color:var(--ink); font-size:1.25rem; }
+.overview-block-options>summary::-webkit-details-marker { display:none; }
+.overview-block-options>summary::after { display:none; }
+.overview-block-options>summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.overview-layout-block:has(.overview-block-options[open]) { position:relative; z-index:4; }
+.overview-block-menu { scroll-margin-block:5rem; position:absolute; inset-block-start:calc(var(--overview-tool-top,.25rem) + 3rem); inset-inline-end:var(--overview-tool-right,.25rem); z-index:5; pointer-events:auto; display:flex; flex-direction:column; width:12rem; max-width:calc(100% - .5rem); padding:.375rem; gap:.25rem; border:1px solid var(--line); border-radius:.75rem; background:var(--surface); box-shadow:var(--shadow); }
+.overview-block-menu>button { display:flex; align-items:center; gap:.625rem; text-align:start; padding-inline:.625rem; background:transparent; }
+.overview-block-menu>label { display:flex; align-items:center; justify-content:space-between; gap:.25rem; padding-inline:.375rem; font-size:.8125rem; }
+.overview-block-menu>label>span { white-space:nowrap; }
+.overview-block-menu>label select { min-width:3rem; inline-size:3rem; }
+.overview-block-menu>button:hover { background:var(--raised); }
+.overview-layout-settings,.overview-hidden-blocks { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; margin:.5rem 0 1rem; }
+.overview-layout-settings .overview-metric-settings { margin:0; }
+@container workspace (max-width:52rem) {
+ .overview-block-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+ .overview-layout-block[data-width="3"],.overview-layout-block[data-width="4"] { grid-column:span 1; }
+ .overview-layout-block[data-width="6"],.overview-layout-block[data-width="12"] { grid-column:span 2; }
+ .overview-block-grid.has-dashboard-composition>[data-overview-block=workout] { grid-row:auto; }
+ .overview-layout-block>.overview-activity,.overview-layout-block>.overview-recent { padding:.85rem; }
+}
+@container workspace (max-width:18rem) {
+ .overview-block-grid { grid-template-columns:1fr; }
+ .overview-layout-block[data-width] { grid-column:span 1; }
+}
+
+/* Variable-height custom cards retain their chosen order and column widths. */
+.overview-block-grid.has-flow-layout { grid-auto-rows:1px; row-gap:0; }
+.overview-block-grid.has-flow-layout>.overview-layout-block { grid-row-end:span var(--overview-rows,1); }
+
+/* A wide Sleep reading shares the summary with Recovery and two compact vitals. */
+@container workspace (min-width:52.001rem) {
+ .overview-block-grid.has-wide-sleep-composition>[data-overview-block=recovery] { grid-row:span 2; }
+ .overview-block-grid.has-wide-sleep-composition>[data-overview-block=recovery]>.today-health,
+ .overview-block-grid.has-wide-sleep-composition>[data-overview-block=recovery] .today-health-values { flex:1; display:flex; block-size:auto; }
+ .overview-block-grid.has-wide-sleep-composition>[data-overview-block=recovery] .today-health-values>a { flex:1; block-size:auto; justify-content:center; }
+ .overview-block-grid.has-wide-sleep-composition>[data-overview-block=recovery] .today-health-values strong { font-size:clamp(2.75rem,4.5cqi,4rem); }
+}
+
+/* The saved module remains the editing preview; its grip opens the existing options. */
+.overview-block-grid.is-editing .today-week>header,
+.overview-block-grid.is-editing .today-timeline>header,
+.overview-block-grid.is-editing .overview-layout-block>.overview-activity>.section-heading,
+.overview-block-grid.is-editing .overview-layout-block>.overview-recent>.section-heading { padding-inline-end:2.75rem; }
+.overview-block-grid.is-editing .today-metric-label,
+.overview-block-grid.is-editing .overview-metric>span:first-child { padding-inline-end:2.25rem; }
+
+.overview-layout-block[data-overview-block=workout] { --overview-tool-top:1.5rem; --overview-tool-right:1.75rem; }
+.overview-layout-block[data-overview-block=quick] { --overview-tool-top:calc(100% - 3.1rem); --overview-tool-right:.75rem; }
+.overview-block-grid.is-editing .today-workout-heading>a:last-child,
+.overview-block-grid.is-editing .today-quick-grip>button { visibility:hidden; }
+@container workspace (max-width:52rem) {
+ .overview-layout-block[data-overview-block=workout] { --overview-tool-top:.85rem; --overview-tool-right:1rem; }
+}

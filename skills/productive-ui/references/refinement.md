@@ -22,6 +22,8 @@ Explore the states that change those costs: a different selection, long content,
 | Interpreting a number by opening another view | Bring its unit, period, baseline, or owner into the current context | Correct interpretation without another lookup |
 | Losing momentum after saving | Keep the next meaningful action available where work ends | Continue without restoring filters, scroll, or selection |
 | An already clear screen feels unresolved | Adjust the specific type, alignment, rhythm, or state inconsistency | Coherent rendering in matched default and active views |
+| Entering customization rearranges the preview itself | Put editing controls in the existing footprint and preserve the chosen composition | The same content keeps its geometry until the person changes it |
+| A useful occasional action stays hidden during a long task | Expose the existing action beside its relevant object or working surface | First-time discovery with fewer activations and no permanent utility row |
 
 A useful overview can conceal a costly destination. Follow its primary action and measure where the first editable row, readable paragraph or informative chart begins. Repeated titles, empty properties, unavailable metrics and utility rows often occupy the best part of a phone. Recompose around the current working object and attach optional information to an existing entry. On return, inspect every visible pane: it should show the same query, date or related set of objects.
 

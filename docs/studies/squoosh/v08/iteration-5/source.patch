@@ -1,0 +1,15 @@
+--- a/src/client/lazy-app/Compress/style.css
++++ b/src/client/lazy-app/Compress/style.css
+@@ -8,6 +8,12 @@
+     'header'
+     'preview'
+     'opts';
++
++  /* Short phone windows need a usable scrolling settings region above the
++     existing output rows. The preview expands when settings are collapsed. */
++  @media (max-width: 599px) and (max-height: 480px) {
++    grid-template-rows: max-content minmax(clamp(40px, calc(100vh - 320px), 80px), 1fr) minmax(0, max-content);
++  }
+ 
+   --options-radius: 7px;
+ 
