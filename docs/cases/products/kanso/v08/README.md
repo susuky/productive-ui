@@ -72,3 +72,7 @@ Replay URLs, exact commands, source decisions, raw checks and maintained fixture
 ## Latest independent daily review
 
 [Cold review 7](../../../../reviews/v08/daily-products-cold-7/criterion-ledger.md) operated iteration 9 in a fresh fictional workspace and awarded **86/100**. It would use the product daily and identifies further research-workspace craft refinements. Its first judgment preceded the rubric and author-run build records; its complete operations, screenshots and remaining costs are retained.
+
+## Iteration 11: faithful relation evidence and complete drawing controls
+
+[Six matched pairs, source, actual operations and deployment](iteration-11/README.md). Database relations show typed field values instead of literal object strings, and native drawing controls open within the available canvas. Empty progress metadata moves into its existing entry; featured titles show an opening affordance and research actions lead the existing More menu. Twenty-three operated browser observations, seven graph tests and typecheck/build pass. The normal production container retains the original data mount, and the public origin serves its Google sign-in entry. The [broader cold review 8](../../../../reviews/v08/daily-products-cold-8/score-ledger.md) remains 78/100 on the previous iteration 10.

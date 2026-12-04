@@ -25,11 +25,11 @@ try{
   await page.locator('.hero-install').screenshot({path:resolve(out,'install-'+width+'.png')});
   await page.getByRole('button',{name:'Copy installation command',exact:true}).click();item.clipboard=await page.evaluate(()=>navigator.clipboard.readText());item.copyStatus=await page.locator('#copy-status').textContent();
   check(item.clipboard===expected,'Home '+width+': exact install clipboard');
-  if(phase!=='before'){check(!item.overflow,'Home '+width+': document overflow');check(!item.commandOverflow,'Home '+width+': command overflow');check(item.tokens.length===6&&item.tokens.every(t=>t.rects===1),'Home '+width+': unbroken command tokens');check(item.mend==='studies/repair-cafe/sixth/','Home '+width+': latest completed MEND link');}
+  if(phase!=='before'){check(!item.overflow,'Home '+width+': document overflow');check(!item.commandOverflow,'Home '+width+': command overflow');check(item.tokens.length===6&&item.tokens.every(t=>t.rects===1),'Home '+width+': unbroken command tokens');check(item.mend==='studies/repair-cafe/ninth/','Home '+width+': latest completed MEND link');}
   result.home.push(item);await context.close();
  }
  if(phase!=='before'){
-  const paths=['/','/about/','/install/','/evidence/','/compare/','/arena/','/cases/','/demo/','/studies/margin/','/studies/festival/','/studies/squoosh/'];
+  const paths=['/','/about/','/install/','/evidence/','/compare/','/arena/','/cases/','/demo/','/studies/margin/','/studies/festival/','/studies/squoosh/','/studies/repair-cafe/ninth/'];
   const context=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});
   for(const path of paths){
    const page=await context.newPage();const response=await page.goto(origin+path,{waitUntil:'networkidle'});

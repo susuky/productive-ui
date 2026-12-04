@@ -114,3 +114,11 @@ The original checkpoint remains preserved alongside the completed cold reviews a
 ## Iteration 11: current deployed result
 
 [Actual before/after, source and replay](iteration-11/README.md). Recovery score and three readings share the first phone frame; overview editing retains the exact saved module arrangement; short focused set entry releases 65.19 px and restores navigation afterward. Final context 22/22, layout reload 3/3, exact record reload 3/3 and daily regression 12/12 pass. The public app serves the same build as the validated main and preview.
+
+## Iteration 12: HRV comparison after applying a range
+
+[Source, matched views and nine actual flows](iteration-12/README.md). The applied custom form collapses, placing the complete 180 px plot in the 390 × 640 first frame after source return/reload. The existing legend explains period means and changes; the 320 px title fits one line. Four matched contexts retain exact readings and routes. The broader [cold review 8](../../../../reviews/v08/daily-products-cold-8/score-ledger.md) scored the previous iteration 11 at 82/100 and retained its daily-use Yes; this subsequent repair has separate author-run evidence.
+
+## Iteration 13: find and arrange the desired metric
+
+[Four matched views, source, nine operated paths and deployment](iteration-13/README.md). The common metric chooser adds search inside its existing disclosure; 31 choices become one result for 握力, and the 320 px expanded panel shrinks from 738 to 378.59 px. The narrow Today header has two actions; devices remain reachable through the existing routes. Adjustment menus use a familiar three-dot control without changing the six primary cards’ rectangles. Selection, order, width and visibility survive immediate reload; the HRV custom range remains intact.

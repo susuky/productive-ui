@@ -1,0 +1,82 @@
+--- eighth/index.html
++++ ninth/index.html
+@@ -8,20 +8,20 @@
+   <link rel="stylesheet" href="assets/style.css">
+ 
+ <meta name="description" content="Run a six-session volunteer rota, resolve overlaps, save entered work and export a shareable schedule. A working Productive UI design study with matched evidence.">
+-<link rel="canonical" href="https://susuky.github.io/productive-ui/studies/repair-cafe/eighth/">
++<link rel="canonical" href="https://susuky.github.io/productive-ui/studies/repair-cafe/ninth/">
+ <meta name="robots" content="index,follow,max-image-preview:large">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="Productive UI">
+ <meta property="og:title" content="MEND Repair Café Planner — Productive UI Design Study">
+ <meta property="og:description" content="Run a six-session volunteer rota, resolve overlaps, save entered work and export a shareable schedule. A working Productive UI design study with matched evidence.">
+-<meta property="og:url" content="https://susuky.github.io/productive-ui/studies/repair-cafe/eighth/">
+-<meta property="og:image" content="https://susuky.github.io/productive-ui/studies/repair-cafe/eighth/evidence/after/entry-1440x900.png">
++<meta property="og:url" content="https://susuky.github.io/productive-ui/studies/repair-cafe/ninth/">
++<meta property="og:image" content="https://susuky.github.io/productive-ui/studies/repair-cafe/ninth/evidence/after/entry-1440x1000.png">
+ <meta property="og:image:alt" content="MEND repair café schedule with six sessions and four volunteers">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="MEND Repair Café Planner — Productive UI Design Study">
+ <meta name="twitter:description" content="Run a six-session volunteer rota, resolve overlaps, save entered work and export a shareable schedule. A working Productive UI design study with matched evidence.">
+-<meta name="twitter:image" content="https://susuky.github.io/productive-ui/studies/repair-cafe/eighth/evidence/after/entry-1440x900.png">
+-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://susuky.github.io/productive-ui/studies/repair-cafe/eighth/#page","name":"MEND Repair Café Planner — Productive UI Design Study","description":"Run a six-session volunteer rota, resolve overlaps, save entered work and export a shareable schedule. A working Productive UI design study with matched evidence.","url":"https://susuky.github.io/productive-ui/studies/repair-cafe/eighth/","inLanguage":"en","about":{"@id":"https://susuky.github.io/productive-ui/#software","@type":"SoftwareSourceCode","name":"Productive UI","url":"https://susuky.github.io/productive-ui/"}}</script>
++<meta name="twitter:image" content="https://susuky.github.io/productive-ui/studies/repair-cafe/ninth/evidence/after/entry-1440x1000.png">
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://susuky.github.io/productive-ui/studies/repair-cafe/ninth/#page","name":"MEND Repair Café Planner — Productive UI Design Study","description":"Run a six-session volunteer rota, resolve overlaps, save entered work and export a shareable schedule. A working Productive UI design study with matched evidence.","url":"https://susuky.github.io/productive-ui/studies/repair-cafe/ninth/","inLanguage":"en","about":{"@id":"https://susuky.github.io/productive-ui/#software","@type":"SoftwareSourceCode","name":"Productive UI","url":"https://susuky.github.io/productive-ui/"}}</script>
+ </head>
+ <body>
+   <header class="masthead">
+@@ -54,7 +54,7 @@
+         <div class="time-fields"><div class="form-row"><div class="time-field"><div class="time-label"><label for="start">Starts</label><button type="button" id="use-slot" hidden></button></div><input id="start" name="start" type="time" min="08:00" max="20:00" aria-describedby="time-message" required></div><div class="time-field"><div class="time-label"><label for="end">Ends</label></div><input id="end" name="end" type="time" min="08:00" max="20:00" aria-describedby="time-message" required></div></div><p id="time-message" role="status"></p></div>
+         <fieldset><legend>Volunteers</legend><div id="volunteer-options"></div></fieldset>
+         <section id="availability" aria-live="polite" aria-atomic="true"></section>
+-        <details id="session-details"><summary>Session details &amp; notes</summary><div class="details-fields"><label>Session name<input id="title" name="title" required maxlength="100"></label><label>Workbench<input id="station" name="station" required maxlength="70"></label><label>Session notes<textarea id="notes" name="notes" rows="3" placeholder="Parts to bring, handover details…"></textarea></label></div></details>
++        <details id="session-details"><summary>Session details &amp; notes</summary><div class="details-fields"><label>Session name<textarea id="title" name="title" rows="1" required maxlength="100"></textarea></label><label>Workbench<input id="station" name="station" required maxlength="70"></label><label>Session notes<textarea id="notes" name="notes" rows="3" placeholder="Parts to bring, handover details…"></textarea></label></div></details>
+       </div>
+       <div class="dialog-foot"><p id="form-message" role="status"></p><div><button type="button" id="cancel-edit">Cancel</button><button type="submit" class="primary">Save changes</button></div></div>
+     </form>
+--- eighth/assets/app.js
++++ ninth/assets/app.js
+@@ -111,8 +111,20 @@
+   $('#editor-heading').textContent=s.title;$('#editor-heading').tabIndex=-1;
+   $('#editor-kicker').textContent=s.station;
+   $('#session-details').open=false;
++  const titleField=$('#title').closest('label');
++  $('#session-details .details-fields').prepend(titleField);
++  $('#title').style.height='';
+   $('#volunteer-options').innerHTML='';$('#form-message').textContent='';
+-  choices();$('#editor').showModal();$('.form-body').scrollTop=0;$('#editor-heading').focus();
++  choices();$('#editor').showModal();
++  const titleHeight=$('#editor-heading').getBoundingClientRect().height;
++  const titleLine=parseFloat(getComputedStyle($('#editor-heading')).lineHeight);
++  if(titleHeight>titleLine*2.1){
++    $('#editor-heading').textContent='Edit session';
++    $('.form-body').prepend(titleField);
++    $('#title').style.height='auto';
++    $('#title').style.height=$('#title').scrollHeight+'px';
++  }
++  $('.form-body').scrollTop=0;$('#editor-heading').focus();
+ }
+ $('#use-slot').addEventListener('click',e=>{
+   const button=e.target.closest('#use-slot');if(!button)return;
+--- eighth/assets/style.css
++++ ninth/assets/style.css
+@@ -324,3 +324,18 @@
+  #editor legend{margin-bottom:5px}
+  #editor .vol-option{min-height:54px;padding-block:5px}
+ }
++
++/* Let intrinsic header groups reflow when magnification reduces their room. */
++.masthead-inner{flex-wrap:wrap}
++.event-heading,.header-actions{flex-shrink:0}
++.header-actions #save-status{flex-shrink:0}
++#title{min-height:44px;resize:vertical}
++
++.masthead{container:mend-header / inline-size}
++@container mend-header (max-width:720px){
++ .brand-sub{display:none}
++ .header-actions .action-label{display:none}
++ .header-actions #save-status{display:block;max-width:none;font-size:0;white-space:nowrap;margin-right:3px}
++ #save-status::before{content:attr(data-short);font:11px/1.3 Arial,Helvetica,sans-serif}
++ #undo,.export summary{width:44px;padding-inline:0}
++}

@@ -30,7 +30,11 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 ## 從零做出產品，再自主改善
 
-**[打開 MEND 維修咖啡館排班工具 →](https://susuky.github.io/productive-ui/studies/repair-cafe/seventh/)**
+**[打開 MEND 維修咖啡館排班工具 →](https://susuky.github.io/productive-ui/studies/repair-cafe/ninth/)**
+
+[MEND 第九版](docs/studies/repair-cafe/ninth/README.md)修正放大頁首的文字重疊，長標題手機編輯區由 226.42 增至 399.20 px。把 Edit 搬到標題旁的方案實測讓活動變高，因此保留原排列。8 組前後比較與 5 組實際操作流程通過。
+
+[MEND 第八版](docs/studies/repair-cafe/eighth/README.md)在既有手機頁首保留名稱與儲存狀態、放大排程次要字級，並讓 390 × 400 初始編輯畫面完整顯示四名志工。8 組前後檢查與 5 組失敗重試、鍵盤及實際匯出流程通過。獨立 90/100 分數維持對應評審實際操作的第七版。
 
 [MEND 第七版](docs/studies/repair-cafe/seventh/README.md)把建議改期放回開始時間旁、讓整段交接備註都能編輯，並將手機首筆活動上移 26 px。同一改期流程由 4 次降至 3 次操作；8 組前後視窗重播、20 組完整操作與 12 次畫面 audit 通過。這一輪記錄為帶有既有回饋的直接修改，保留前五輪普通語言生成的獨立紀錄。
 
@@ -59,9 +63,9 @@ Evolved 消除 390 × 664 編輯器的 122 px 溢出。Continued 保留 68 個�
 
 ## 改善每天正在用的產品
 
-**Training Atlas** 讓今天的訓練與下一組先出現。目前正式版把恢復分數、HRV、靜息心率與睡眠放在同一首屏；編輯保留已儲存的總覽排列；短視窗輸入多出 65.19 px，離開後恢復導覽。最終 22 項情境檢查、3 次立即重載版面與 3 次精確紀錄重載均通過。[目前版本的前後畫面與實際流程](docs/cases/products/atlas/v08/iteration-11/README.md) · [完整版本紀錄](docs/cases/products/atlas/v08/README.md)。
+**Training Atlas** 把進行中的訓練與恢復讀數放在同一首屏。最新 HRV 修正說明週期標記，並讓套用日期後直接回到圖表：390 × 640 經來源返回及重載後，可見圖表高度從 0 增至完整 180 px。9 項受影響流程與 4 組前後情境檢查全數通過。[HRV 比較](docs/cases/products/atlas/v08/iteration-12/README.md) · [目前指標選擇與版面控制](docs/cases/products/atlas/v08/iteration-13/README.md) · [完整版本紀錄](docs/cases/products/atlas/v08/README.md)。
 
-**Kanso** 把長筆記章節放進既有工具列，兩次操作縮為一次。來源卡片建立清楚的標題、章節與正文層次並保留原位置；雙節點圖譜增加 537.67 px 工作寬度。最終 17 項鍵盤、圖譜與導覽檢查通過，正式服務已部署。[目前版本的前後畫面與實際流程](docs/cases/products/kanso/v08/iteration-10/README.md) · [完整版本紀錄](docs/cases/products/kanso/v08/README.md)。
+**Kanso** 正確顯示結構化關聯依據，繪圖工具從開啟時就留在畫布內。空白進度使用既有屬性入口，首頁標題有清楚的開啟動作，研究功能提前到原選單頂端。23 項瀏覽器操作與 7 項圖譜測試通過，卡片位置、手動縮放與來源返回編輯均保留；正常部署保留原資料。[目前前後證據與流程](docs/cases/products/kanso/v08/iteration-11/README.md) · [完整版本紀錄](docs/cases/products/kanso/v08/README.md)。
 
 比較器保留早期版本與後續修正；每個獨立分數都對應評審實際看過的版本。[Training Atlas](https://susuky.github.io/productive-ui/cases/?case=atlas) · [Kanso](https://susuky.github.io/productive-ui/cases/?case=kanso) · [冷審與版本對照](docs/reviews/v08/README.md)。
 
@@ -83,6 +87,8 @@ Evolved 消除 390 × 664 編輯器的 122 px 溢出。Continued 保留 68 個�
 同一張照片先在桌面 Fit，再縮成 390 px 手機：舊版留下 816 px 寬、左緣 −213 px 的照片；新版保持 Fit 狀態，照片寬 **366 px、左緣 12 px、不用再按 Fit**。手動縮放仍保留使用者選擇，工具列維持 102 px。
 
 真實上游程式、兩張圖、三種尺寸與實際 MozJPEG／WebP 下載，共完成 **12 組應用程式／素材／viewport replay**。[修改檔、前後畫面、原始數據與重現指令](docs/studies/squoosh/v08/README.md)。
+
+[Squoosh 第六輪](docs/studies/squoosh/v08/iteration-6/README.md)把手機工具列由 102 縮至 54 px、補上範例名稱、讓實際檔案大小成為主資訊，並穩定下載按鈕。短視窗設定區由 98 增至 158 px；14 組操作、6 個零缺陷 audit 狀態與實際 JPEG／WebP 下載解碼通過。
 
 後續[手機設定版面](docs/studies/squoosh/v08/iteration-2/README.md) 讓展開設定時仍可看見圖片：390 × 640 圖片區從 59.19 增至 200.56 px，320 px 從 0 增至 128 px。[可及性修正](docs/studies/squoosh/v08/iteration-2/accessibility-finish/README.md) 補齊控制名稱與實際呈現的對比。[Iteration 3](docs/studies/squoosh/v08/iteration-3/README.md) 命名主要上傳操作，手機範例入口從 y636.98 提前至 y424.78；鍵盤可打開原生檔案選擇器，quality 55 實際 JPEG 仍為 544,853 bytes、3872 × 2592。
 
@@ -106,7 +112,9 @@ Evolved 消除 390 × 664 編輯器的 122 px 溢出。Continued 保留 68 個�
 
 接續完成的 [Queue、Margin 與 Afterimage 改善](docs/reviews/v08/showcase/refinement-7/comparison.html) 修整文字放大與稀疏保存狀態。390 px、兩倍文字下，Queue Save 從畫面外移至 y567.75；Margin 頁寬維持 390 px；Afterimage 頁尾 281 → 86 px。38 個配對流程、26 個舊狀態續用／窄螢幕檢查全部完成，新 queue 維持原 evaluator 11/11。
 
-四輪完整冷審對「只留這個 skill／日常 brief 穩定達世界級／自主做出有價值的改善」均回答 **No／No／Yes**；第四輪保持未完成狀態，原有證據仍保留。最新一位全新 context reviewer 願意每天使用 **Atlas iteration 10（94/100）與 Kanso iteration 9（86/100）**，並肯定這次實際操作的 Atlas 日常訓練／恢復流程達世界級；Kanso 的研究工作介面還有明確精修項。[凍結判斷、逐項分數與證據](docs/reviews/v08/daily-products-cold-7/criterion-ledger.md)。
+[最新獨立採用審查](docs/reviews/v08/skill-adoption-cold-9/final-review.md)願意把 Productive UI 當作實際操作過的網頁流程之預設 skill，保留平台與整合專科，並肯定歷史普通需求生成能自主改善且保留工作。已另行登記目前 input 的新產品、既有產品與持續精修實測。
+
+四輪完整冷審對「只留這個 skill／日常 brief 穩定達世界級／自主做出有價值的改善」均回答 **No／No／Yes**。最新全新 context reviewer 在更廣的實際流程中給 **Atlas iteration 11：82/100、Kanso iteration 10：78/100**，願意每天使用兩者；HRV 與研究介面的具體扣分已進入後續修正。[原始判斷與逐項證據](docs/reviews/v08/daily-products-cold-8/score-ledger.md)。前一輪的 **Atlas 10：94/100、Kanso 9：86/100** 保留在其[原有操作範圍](docs/reviews/v08/daily-products-cold-7/criterion-ledger.md)。
 
 ## 實際互動與測量
 

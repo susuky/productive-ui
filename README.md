@@ -32,7 +32,11 @@ The [homepage follow-up](docs/reviews/v08/showcase/refinement-5/README.md) links
 
 ## Build it. Then make it better.
 
-**[Use MEND, the repair café planner →](https://susuky.github.io/productive-ui/studies/repair-cafe/seventh/)**
+**[Use MEND, the repair café planner →](https://susuky.github.io/productive-ui/studies/repair-cafe/ninth/)**
+
+The [ninth refinement](docs/studies/repair-cafe/ninth/README.md) removes the observed magnified-header collision and gives a long-title phone editor 399.20 px of scrolling space instead of 226.42 px. Its title-row action alternative was rejected after increasing session height. Eight matched groups and five focused operational groups pass.
+
+The [eighth refinement](docs/studies/repair-cafe/eighth/README.md) keeps MEND and its lasting save status in the phone header, enlarges secondary schedule type, and fits all four volunteer choices at 390 × 400. Eight matched groups and five focused failure/retry, keyboard and actual-export groups pass. The independent 90/100 verdict remains attached to the seventh version it evaluated.
 
 The [seventh refinement](docs/studies/repair-cafe/seventh/README.md) places the suggested time beside Starts, makes the full handover note editable, and brings the phone schedule up 26 px. The same suggested reschedule takes 3 activations instead of 4. Eight matched version/viewport groups, 20 operational groups and 12 rendered audits pass. This direct refinement records the root builder’s existing feedback context and retains the earlier ordinary-generation record.
 
@@ -63,9 +67,9 @@ A separate [sixth, feedback-informed continuation](docs/studies/repair-cafe/sixt
 
 [![Training Atlas: current workout and daily context](docs/cases/products/atlas/v08/iteration-11/after/overview-normal-1440x900.png)](https://susuky.github.io/productive-ui/cases/?case=atlas&mode=after)
 
-**Training Atlas** keeps today's active workout and next set in focus. The current deployed version places the recovery score beside HRV, resting heart rate and sleep; editing preserves the saved overview arrangement; short focused input gains 65.19 px and restores navigation afterward. The final replay passes 22 context checks, three immediate layout reloads and three exact record reloads. [Current matched views and actual journeys](docs/cases/products/atlas/v08/iteration-11/README.md) · [All previous iterations](docs/cases/products/atlas/v08/README.md).
+**Training Atlas** keeps the active workout and recovery readings together. The latest HRV refinement explains the period marks and folds the applied date form back into the chart: at 390 × 640, visible plot height improves from 0 to 180 px after source return and reload. All nine affected flows and four matched context checks pass. [HRV comparison](docs/cases/products/atlas/v08/iteration-12/README.md) · [Current metric selection and layout controls](docs/cases/products/atlas/v08/iteration-13/README.md) · [Complete version history](docs/cases/products/atlas/v08/README.md).
 
-**Kanso** brings long-note chapters into the existing toolbar, reducing entry from two activations to one. Source cards gain a clear title, section and body hierarchy while preserving their positions; the two-node graph gains 537.67 px of working width. Seventeen final keyboard, graph and navigation checks pass, and the production service is deployed. [Current matched views and actual journeys](docs/cases/products/kanso/v08/iteration-10/README.md) · [All previous iterations](docs/cases/products/kanso/v08/README.md).
+**Kanso** renders structured relationship evidence faithfully and keeps drawing tools inside the canvas from opening. Empty progress metadata uses the existing property entry; the featured title opens visibly and research actions lead the same More menu. All 23 browser observations and seven graph tests pass, preserving card geometry, deliberate zoom/pan and source-return edits. The normal production deployment retains its original data. [Current matched evidence and workflows](docs/cases/products/kanso/v08/iteration-11/README.md) · [Complete version history](docs/cases/products/kanso/v08/README.md).
 
 The comparison viewer includes the preserved earlier iterations and their subsequent repairs. Each independent score names the version actually inspected. [Training Atlas](https://susuky.github.io/productive-ui/cases/?case=atlas) · [Kanso](https://susuky.github.io/productive-ui/cases/?case=kanso) · [Cold review and version mapping](docs/reviews/v08/README.md).
 
@@ -87,6 +91,8 @@ The current feedback-led refinement opens new images already fitted, then preser
 A further refinement follows the fitted photograph through a desktop-to-phone resize. The previous build retained an 816 px image in a 390 px viewport, with its left edge at −213 px. The new selected Fit mode recomputes the framing: **366 px wide, left edge 12 px, zero corrective Fit actions**. Manual zoom remains manual and the phone toolbar stays 102 px high.
 
 The actual upstream app, two image fixtures, three viewports, and real MozJPEG/WebP downloads were replayed in **12 application/fixture/viewport cases**. [Source patch, matched images, observations and clean-checkout recipe](docs/studies/squoosh/v08/README.md).
+
+The [sixth Squoosh refinement](docs/studies/squoosh/v08/iteration-6/README.md) reduces the phone toolbar from 102 to 54 px, adds visible sample names, restores output-size hierarchy and uses a steady download control. Short settings grow from 98 to 158 px; fourteen actual groups, six clean audited states and decoded JPEG/WebP downloads pass.
 
 The next [phone settings refinement](docs/studies/squoosh/v08/iteration-2/README.md) preserves a visible image band while settings are expanded: 59.19 → 200.56 px at 390 × 640 and 0 → 128 px at 320 px. The [accessibility finish](docs/studies/squoosh/v08/iteration-2/accessibility-finish/README.md) names controls and improves painted contrast. [Iteration 3](docs/studies/squoosh/v08/iteration-3/README.md) names the main upload action and brings phone samples from y636.98 to y424.78; keyboard opens the native chooser, and the actual quality-55 JPEG remains 544,853 bytes at 3872 × 2592.
 
@@ -110,7 +116,9 @@ Independent image preference remains visible. The original Productive UI candida
 
 The next [Queue, Margin and Afterimage refinement](docs/reviews/v08/showcase/refinement-7/comparison.html) responds to the observed enlargement and sparse-state costs. At 390 px with doubled text, Queue Save moves from below the screen to y567.75, Margin stays within the viewport, and Afterimage’s footer drops from 281 to 86 px. All 38 matched workflow checks and 26 carry-forward/narrow-view checks complete; the new queue retains 11/11 on the original evaluator.
 
-The latest independent daily-product review chooses both for daily use: **Atlas iteration 10, 94/100; Kanso iteration 9, 86/100**. It affirms world-class quality for the operated Atlas training/recovery loop and identifies the remaining Kanso research-workspace refinements. [Frozen first judgments and criterion evidence](docs/reviews/v08/daily-products-cold-7/criterion-ledger.md).
+The [latest adoption review](docs/reviews/v08/skill-adoption-cold-9/final-review.md) chooses Productive UI as the default for the web workflows it operated. It retains platform/integration specialists and accepts the historical ordinary continuation’s autonomous improvement and preserved work. Current-input generation across new, existing and mature starting points is the next registered study.
+
+The latest fresh review scores the broader operated scope at **Atlas iteration 11, 82/100; Kanso iteration 10, 78/100**, choosing both for daily use. Its concrete HRV and research-workspace findings drive subsequent repairs. [Frozen judgments and criterion evidence](docs/reviews/v08/daily-products-cold-8/score-ledger.md). The earlier training/recovery review remains **Atlas 10: 94/100; Kanso 9: 86/100**, with its exact scope retained in [review 7](docs/reviews/v08/daily-products-cold-7/criterion-ledger.md).
 
 ## Working examples, measured
 

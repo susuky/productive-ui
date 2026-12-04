@@ -1,0 +1,37 @@
+.record-properties {
+  width: 100%;
+  margin: 12px 0 18px;
+  font-size: .875rem;
+  line-height: 1.45;
+}
+.record-properties dl { margin: 0; }
+.record-property { display: grid; grid-template-columns: minmax(6rem, 28%) minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 3px 0; }
+.record-property dt { display: flex; align-items: center; gap: 8px; color: var(--muted); overflow-wrap: anywhere; }
+.record-property dt svg { flex-shrink: 0; }
+.record-property dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.record-property dd a { color: inherit; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 3px; }
+.record-links { display: inline-flex; flex-wrap: wrap; align-items: baseline; max-width: 100%; gap: 4px; }
+.record-links > :is(a, span, button) { max-width: 100%; min-width: 0; padding: 1px 6px; border-radius: 4px; }
+.record-links > :is(a, span) { background: var(--hover); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.record-property .record-links a { text-decoration: none; }
+.record-property .record-links a:hover { text-decoration: underline; background: var(--selected); }
+.record-links a svg { margin-left: 2px; vertical-align: text-bottom; }
+.record-more-links { border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.record-more-links:hover { background: var(--hover); }
+.record-property button { font: inherit; color: inherit; }
+.record-field-value, .record-edit-icon, .record-show-fields, .record-field-editor > button {
+  background: transparent; border: 0; border-radius: 4px; cursor: pointer;
+}
+.record-field-value { text-align: start; white-space: pre-wrap; padding: 2px 5px; margin-left: -5px; max-width: 100%; overflow-wrap: anywhere; }
+.record-edit-icon, .record-field-editor > button { display: inline-flex; align-items: center; justify-content: center; padding: 4px; vertical-align: middle; }
+.record-edit-icon { margin-left: 4px; opacity: 0; }
+.record-property:hover .record-edit-icon, .record-property:focus-within .record-edit-icon { opacity: 1; }
+.record-field-value:hover, .record-edit-icon:hover, .record-field-editor > button:hover, .record-show-fields:hover { background: var(--hover); }
+.record-empty, .record-show-fields { color: var(--muted); }
+.record-show-fields { display: inline-flex; align-items: center; gap: 5px; padding: 4px 2px; margin-top: 5px; font: inherit; }
+.record-field-editor { display: flex; align-items: center; gap: 3px; }
+.record-field-editor > :first-child { min-width: 0; max-width: 100%; }
+.record-field-editor > :is(input:not([type=checkbox]), select) { border: 1px solid var(--border); border-radius: 4px; padding: 4px 6px; color: inherit; background: var(--surface); flex: 1; font: inherit; }
+.record-property-error { display: flex; align-items: center; gap: 8px; color: var(--danger); }
+@media (hover: none) { .record-edit-icon { opacity: 1; } }
+@media (max-width: 460px) { .record-property { grid-template-columns: minmax(5rem, 31%) minmax(0, 1fr); gap: 7px; } }

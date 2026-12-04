@@ -1,0 +1,26 @@
+.canvas-editor .canvas-tools { flex-wrap:nowrap; }
+.canvas-editor .canvas-tools .canvas-open-source { order:0; margin-inline:0 auto; color:var(--accent); background:var(--selected); }
+.canvas-editor .canvas-tools .canvas-drawing-toggle[aria-pressed=true] { color:var(--accent); background:var(--selected); }
+.canvas-add-menu { position:relative; flex:none; }
+.canvas-add-menu > summary { display:flex; align-items:center; justify-content:center; min-width:34px; min-height:34px; list-style:none; cursor:pointer; }
+.canvas-add-menu > summary::-webkit-details-marker { display:none; }
+.canvas-add-menu .popover-menu { min-width:190px; inset-block-start:calc(100% + 5px); inset-inline-start:0; z-index:40; }
+.canvas-add-menu .popover-menu button { width:100%; justify-content:flex-start; white-space:nowrap; }
+.canvas-editor:not(.drawing-tools-open) .excalidraw .App-toolbar,
+.canvas-editor:not(.drawing-tools-open) .excalidraw .disable-zen-mode { display:none; }
+.canvas-editor:not(.drawing-tools-open) .excalidraw .zen-mode-transition { transition:none; }
+@media(max-width:760px) {
+  .note-workspace.kind-canvas .canvas-tools { flex-wrap:nowrap; padding:3px 8px; gap:2px; }
+  .canvas-editor .canvas-tools > button,.canvas-add-menu > summary { flex:none; min-width:44px; width:44px; min-height:44px; padding:6px; }
+  .canvas-editor .canvas-tools > button > span { display:none; }
+  .canvas-editor .canvas-tools > button:first-child:not(.canvas-open-source) { width:auto; gap:5px; }
+  .canvas-editor .canvas-tools > button:first-child:not(.canvas-open-source) > span { display:inline; }
+  .canvas-editor .canvas-tools > .canvas-open-source { flex:1; min-width:0; width:auto; gap:3px; padding-inline:6px; font-size:12px; white-space:nowrap; }
+  .canvas-editor .canvas-tools > .canvas-open-source > span { display:inline; }
+  .canvas-add-menu .popover-menu { position:fixed; inset: auto 12px auto auto; max-width:calc(100vw - 24px); }
+  .canvas-editor:not(.drawing-tools-open) .excalidraw .App-bottom-bar,
+  .canvas-editor:not(.drawing-tools-open) .excalidraw .App-menu_top__left,
+  .canvas-editor:not(.drawing-tools-open) .excalidraw .App-menu_top__right { display:none; }
+}
+
+.canvas-editor:not(.drawing-tools-open) .excalidraw .mobile-misc-tools-container { display:none; }

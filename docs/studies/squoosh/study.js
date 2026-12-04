@@ -1,11 +1,11 @@
 'use strict';
-const views={phone:{width:390,height:640,label:'Phone'},short:{width:320,height:568,label:'Small phone'},desktop:{width:1440,height:900,label:'Desktop'}};
+const views={phone:{width:390,height:640,label:'Phone'},short:{width:320,height:360,label:'Short phone'},desktop:{width:1440,height:900,label:'Desktop'}};
 const params=new URLSearchParams(location.search);
 let device=views[params.get('view')]?params.get('view'):matchMedia('(max-width:360px)').matches?'short':'phone';
 let phase=params.get('version')==='before'?'before':'refined';
 function render(updateURL=false){
  document.getElementById('study-viewport').value=device;
- const view=views[device],url='v08/iteration-4/'+(phase==='before'?'before':'after')+'-'+view.width+'-initial.jpg',img=document.getElementById('study-image');
+ const view=views[device],url='v08/iteration-6/'+(phase==='before'?'before':'after')+'-'+view.width+'x'+view.height+'-initial.jpg',img=document.getElementById('study-image');
  for(const b of document.querySelectorAll('button[data-device]'))b.setAttribute('aria-pressed',String(b.dataset.device===device));
  for(const b of document.querySelectorAll('button[data-phase]'))b.setAttribute('aria-pressed',String(b.dataset.phase===phase));
  document.getElementById('comparison-grid').dataset.device=device;

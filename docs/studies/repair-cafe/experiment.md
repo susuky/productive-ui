@@ -1,6 +1,6 @@
 # MEND — one ordinary brief, then an independent improvement
 
-[Use the current app](seventh/index.html) · [Previous continued app](continued/index.html) · [Original result](initial/index.html) · [Latest completed run](seventh/run.json)
+[Use the current app](ninth/index.html) · [Previous continued app](continued/index.html) · [Original result](initial/index.html) · [Latest completed run](ninth/run.json)
 
 ## What the person supplied
 
@@ -77,3 +77,11 @@ The builder completed 21 operational groups and three direct-file checks. Its fi
 | ![Continued entered work](fourth/evidence/baseline/mobile-390.png) | ![Fourth entered work](fourth/screenshots/mobile-390.png) |
 
 The [fifth ordinary continuation](fifth/README.md) completed in 827.905 seconds and adds paired overlap decisions. The [sixth refinement](sixth/README.md) used explicit observed workflow feedback in a fresh builder context and completed in 1094.191 seconds. The [seventh refinement](seventh/README.md) uses the root builder’s existing feedback context to place suggested rescheduling next to Starts, expand direct note editing and refine phone framing. Each input, effort, actual replay and independent judgment retains its own version. Earlier apps remain unchanged.
+
+## Eighth: act on the independent seventh-version review
+
+The [eighth direct refinement](eighth/README.md) keeps mobile identity and saved status in the existing header, raises secondary schedule type and shows all four volunteer choices at 390 × 400. Eight matched groups and five targeted failure/retry/keyboard/export groups pass. The separate [seventh-version review](../../reviews/v08/polish-cold-8/criterion-ledger.md) remains 90/100.
+
+## Ninth: intrinsic header grouping and long editing content
+
+The [ninth direct refinement](ninth/README.md) resolves the reviewer’s CSS-magnification header collision and moves an actually long title into the scrolling form. Eight matched groups and five operational groups pass; the competing phone action layout remains a documented rejected alternative.
