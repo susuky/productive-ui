@@ -1,0 +1,9 @@
+--- a/apps/web/src/components/HealthNavigation.css
++++ b/apps/web/src/components/HealthNavigation.css
+@@ -3,3 +3,6 @@
+ .health-tools .page-coach-anchor:not(:empty){min-inline-size:2.75rem}
+ 
+ .health-heading h1{min-width:0}.health-title-select{min-height:44px;max-width:100%;width:auto;padding:.2rem 1.5rem .2rem 0;border:0;background-color:transparent;font-size:inherit;font-weight:650;letter-spacing:inherit;color:var(--ink)}.body-page-vitals .body-record-heading:empty{display:none}.body-page-vitals .health-navigation{margin-bottom:1rem}
++
++/* Keep the sleep title and its existing controls on one narrow-screen row. */
++@media(max-width:350px){.body-page-sleep .health-navigation{column-gap:0}.body-page-sleep .health-navigation .health-heading h1{font-size:22px;white-space:nowrap}.body-page-sleep .health-period-trigger{width:40px}}

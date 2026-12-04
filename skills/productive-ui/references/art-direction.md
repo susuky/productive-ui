@@ -12,7 +12,7 @@ Write one sentence for yourself:
 
 Example: “An oversized open book and a contrasting shelf of covers establish a literary collection; ink-colored editorial type on warm paper sets the tone; each cover opens a readable detail.” This determines actual geometry and assets. “Premium, clean, modern” leaves the decisions undone.
 
-Inspect one or two relevant strong references. Extract a mechanism: an image crop, a relationship between scale and density, a reading sequence, a selected-state treatment. Compose the actual project's content. For an existing product, its best view is also a reference: retain recognizable type, geometry, and behavior unless changing them serves the requested goal.
+Inspect one or two relevant strong references. Extract a mechanism: an image crop, a relationship between scale and density, a reading sequence, a selected-state treatment. Compose the actual project's content. For an existing product, inspect its best view and active state as candidates for preservation. Name the actual strengths: a distinctive type relationship, a recognizable selected state, a particularly clear reading order. Existing CSS is a starting point. Carry those strengths forward and recompose the weak relationships when the user asks to improve the UI.
 
 ## Make alternatives differ in structure
 
@@ -47,6 +47,24 @@ A weak version gives every book an identical large rounded card, repeats its cat
 A stronger editorial route places one featured cover beside a tightly set title and short reading proposition. The remaining covers form a consistent visual rhythm with author and title aligned below. Search and the saved list share the existing header. The detail view repeats the cover's color, keeps a comfortable reading column, and offers a clear save action. On a phone, the featured object and action remain in the first view; the shelf becomes a readable sequence.
 
 The gain comes from a content-led hierarchy and coherent states. Use a different structure when the main task is comparing editions or reviewing saved notes.
+
+### Worked transformation: an operational workbench
+
+A weak support inbox repeats the team masthead and page title, uses separate summary cards for each status, and stacks sender, assignee and state as individually labeled rows inside every ticket. The detail pane gives a short form a large empty canvas and puts Save far from the changed field. All the information is present; its relationships are hard to scan.
+
+A stronger route gives the record titles a confident type role, aligns the deciding values, and uses one precise selection treatment across list and detail. Frequently used statuses and their counts share the existing filter bar. On a phone, the title leads; sender, assignee and state form a compact second group whose meaning is clear from position and wording. Use a shared label when repeated values need explanation. Give a long subject enough width before adding height. Put Save with the changed assignment and let its state communicate pending, saved or retry. Keep occasional archive/help actions in the existing action area.
+
+On entering a phone detail, the selected subject becomes the orientation. Back retains the list's search and selection. Compare this active frame as carefully as the inbox: readable subject, useful content, edited field and next action should form one composition. The type relationship, selection and alignment supply character throughout the task.
+
+Choose a different arrangement when comparing all records at once is the primary job. Test the actual longest title and the first phone frame before repeating the component.
+
+## Give the working object a memorable form
+
+A record can carry the visual identity without an added branding region. Compare actual treatments of the content: an editorial ledger with a distinctive title face, disciplined sans-serif metadata and a dark selected band; an instrument panel with a strong geometric title, aligned numerals and a sharply defined active surface. Use the product’s own material and palette. Both keep the same deciding facts, compact header and nearby action. Inspect the selected view as well as the list: its title, values and edited control should still look like one product.
+
+The useful choice is concrete. Which title silhouette is recognizable at a glance? Which selected row draws the eye without obscuring its status? Which detail has enough contrast between its main object and supporting facts? Render those decisions; “cleaner” or “more premium” does not select a treatment. Keep a strong type or surface relationship when compressing the layout. Remove repeated framing, then rebalance the remaining content at normal size.
+
+When relationships are the subject, let geometry carry them. A schedule may align sessions on a shared time axis so simultaneous work becomes visible; a research workspace may put a cited passage beside the sentence using it. Compare that representation with the existing list using the same full titles, facts, conflicts and actions. Keep the one that makes the real decision visible and gives its content the stronger composition, including on a phone.
 
 ## Make the dominant asset worth its space
 

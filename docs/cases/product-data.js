@@ -2,176 +2,622 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "products/atlas/v07/README.md",
-    "task": "Choose a night. See its place in the trend.",
+    "report": "products/atlas/v08/README.md",
+    "task": "Continue today’s workout. Read the night behind it.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "v0.7.0 source refinement; apply the published change.patch to the recorded baseline",
+    "afterCommit": "v0.8 iterations 1–8; current main service deployed",
     "views": [
       {
         "id": "phone",
-        "label": "Phone · 390 × 844",
+        "label": "Today overview · 390 px",
         "width": 390,
-        "height": 844,
-        "description": "November 16 selected in the same HRV trend",
-        "before": "products/atlas/v07/before-phone.png",
-        "after": "products/atlas/v07/after-phone.png"
+        "height": 640,
+        "description": "Iteration 7: same active workout, values, data destinations, configured blocks, clock and viewport",
+        "before": "products/atlas/v08/iteration-7/before-390.png",
+        "after": "products/atlas/v08/iteration-7/after-390.png"
       },
       {
         "id": "desktop",
-        "label": "Desktop · 1440 × 1000",
+        "label": "Today overview · 1440 px",
         "width": 1440,
-        "height": 1000,
-        "description": "the same task and fixture on desktop",
-        "before": "products/atlas/v07/before-desktop.png",
-        "after": "products/atlas/v07/after-desktop.png"
+        "height": 960,
+        "description": "Iteration 7: same active workout, values, data destinations, configured blocks, clock and viewport",
+        "before": "products/atlas/v08/iteration-7/before-1440.png",
+        "after": "products/atlas/v08/iteration-7/after-1440.png"
       },
       {
         "id": "narrow",
-        "label": "Small phone · 320 × 568",
+        "label": "Today overview · 320 px",
         "width": 320,
         "height": 568,
-        "description": "the same task on a short narrow phone",
-        "before": "products/atlas/v07/before-narrow.png",
-        "after": "products/atlas/v07/after-narrow.png"
-      }
-    ],
-    "capture": "Matched actual builds, original synthetic fixture, selected item, initial scroll, locale zh-TW, Asia/Taipei, and fixed browser time 2026-12-04T12:00:00Z. The Before state is the recorded source snapshot at this refinement’s start.",
-    "changes": [
-      "The selected reading, time range and chart form one coherent navy panel.",
-      "The phone health header owns Back and health actions; the 390 px curve starts at y325 instead of y443.",
-      "The 320 px range selector keeps its 44 px target while the complete curve fits in the first screen.",
-      "Selected-night sleep and measurement records begin with the reading; optional period controls open in place, with one phone return header."
-    ],
-    "checks": [
-      "Nine metric/viewport combinations and three additional ranges.",
-      "Pointer, drag and keyboard selection; matching selected-day detail links.",
-      "Reload, browser Back/Forward, both app return controls, missing readings and retained history.",
-      "The nightly HRV destination displays the actual selected observation; context return preserves metric, date and range."
-    ],
-    "kept": "The existing navy and lime palette, navigation, metric typography, and source detail.",
-    "iteration": "The first candidate still retained two phone headers. Consolidating the navigation moved the curve 118 px earlier at 390 px. At 320 px, a redundant segmented period control initially remained beside the native selector; the final layout uses the selector alone.",
-    "method": "The same synthetic Alex account, 359 records, 28-day range and November 16 selection are served by separately compiled isolated apps. The 390 px plot grows from 220 to 240 px; the short 320 px plot uses 180 px so its complete axes fit above the bottom navigation.",
-    "review": "The independent agent review records first-look findings, completed browser tasks and the final per-criterion judgment. Original observations remain beside the repair retests.",
-    "evidence": [
-      {
-        "label": "Independent review and repair retests",
-        "href": "../reviews/v07/products-review.md"
+        "description": "Iteration 7: same active workout, values, data destinations, configured blocks, clock and viewport",
+        "before": "products/atlas/v08/iteration-7/before-320.png",
+        "after": "products/atlas/v08/iteration-7/after-320.png"
       },
       {
-        "label": "Matched measurements and audit",
-        "href": "products/atlas/v07/comparison.json"
+        "id": "sleep-header-6",
+        "label": "Sleep header · 320 px",
+        "width": 320,
+        "height": 568,
+        "description": "Iteration 6: same selected seven-day sleep view; the earlier capture shows sync in progress, the final shows synced",
+        "before": "products/atlas/v08/iteration-6/before-sleep-320.png",
+        "after": "products/atlas/v08/iteration-6/after-sleep-320-7day.png"
+      },
+      {
+        "id": "latest-phone",
+        "label": "phone · 390 × 640 · earlier iteration",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 4: same saved lower-chart width, original workout, values, route and scroll",
+        "before": "products/atlas/v08/iteration-4/before-overview-390x640.png",
+        "after": "products/atlas/v08/iteration-4/after-overview-390x640.png"
+      },
+      {
+        "id": "latest-desktop",
+        "label": "desktop · 1440 × 960 · earlier iteration",
+        "width": 1440,
+        "height": 960,
+        "description": "Iteration 4: same saved lower-chart width, original workout, values, route and scroll",
+        "before": "products/atlas/v08/iteration-4/before-overview-1440x960.png",
+        "after": "products/atlas/v08/iteration-4/after-overview-1440x960.png"
+      },
+      {
+        "id": "latest-narrow",
+        "label": "small phone · 320 × 568 · earlier iteration",
+        "width": 320,
+        "height": 568,
+        "description": "Iteration 4: same saved lower-chart width, original workout, values, route and scroll",
+        "before": "products/atlas/v08/iteration-4/before-overview-320x568.png",
+        "after": "products/atlas/v08/iteration-4/after-overview-320x568.png"
+      },
+      {
+        "id": "initial-phone",
+        "label": "Phone · 390 × 844",
+        "width": 390,
+        "height": 844,
+        "description": "Same original records, route, selected day and viewport",
+        "before": "products/atlas/v08/before-overview-390.png",
+        "after": "products/atlas/v08/iteration-2/after-overview-390.png"
+      },
+      {
+        "id": "initial-desktop",
+        "label": "Desktop · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Same original records, route, selected day and viewport",
+        "before": "products/atlas/v08/before-overview-1440.png",
+        "after": "products/atlas/v08/iteration-2/after-overview-1440.png"
+      },
+      {
+        "id": "initial-narrow",
+        "label": "Small phone · 360 × 640",
+        "width": 360,
+        "height": 640,
+        "description": "Same original records, route, selected day and viewport",
+        "before": "products/atlas/v08/before-overview-360.png",
+        "after": "products/atlas/v08/iteration-2/after-overview-360.png"
+      },
+      {
+        "id": "sleep-phone",
+        "label": "Sleep / Phone · 390 × 844",
+        "width": 390,
+        "height": 844,
+        "description": "Same original records, route, selected day and viewport",
+        "before": "products/atlas/v08/before-sleep-390.png",
+        "after": "products/atlas/v08/iteration-2/after-sleep-390.png"
+      },
+      {
+        "id": "sleep-desktop",
+        "label": "Sleep / Desktop · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Same original records, route, selected day and viewport",
+        "before": "products/atlas/v08/before-sleep-1440.png",
+        "after": "products/atlas/v08/iteration-2/after-sleep-1440.png"
+      },
+      {
+        "id": "sleep-narrow",
+        "label": "Sleep / Small phone · 360 × 640",
+        "width": 360,
+        "height": 640,
+        "description": "Same original records, route, selected day and viewport",
+        "before": "products/atlas/v08/before-sleep-360.png",
+        "after": "products/atlas/v08/iteration-2/after-sleep-360.png"
+      },
+      {
+        "id": "steps-phone",
+        "label": "Health / Phone · 390 × 844",
+        "width": 390,
+        "height": 844,
+        "description": "Same original records, route, selected day and viewport",
+        "before": "products/atlas/v08/before-steps-390.png",
+        "after": "products/atlas/v08/iteration-2/after-steps-390.png"
+      },
+      {
+        "id": "steps-desktop",
+        "label": "Health / Desktop · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Same original records, route, selected day and viewport",
+        "before": "products/atlas/v08/before-steps-1440.png",
+        "after": "products/atlas/v08/iteration-2/after-steps-1440.png"
+      },
+      {
+        "id": "steps-narrow",
+        "label": "Health / Small phone · 360 × 640",
+        "width": 360,
+        "height": 640,
+        "description": "Same original records, route, selected day and viewport",
+        "before": "products/atlas/v08/before-steps-360.png",
+        "after": "products/atlas/v08/iteration-2/after-steps-360.png"
+      },
+      {
+        "id": "training-phone",
+        "label": "Workout / Phone · 390 × 844",
+        "width": 390,
+        "height": 844,
+        "description": "Same original records, route, selected day and viewport",
+        "before": "products/atlas/v08/before-training-390.png",
+        "after": "products/atlas/v08/iteration-2/after-training-390.png"
+      },
+      {
+        "id": "training-narrow",
+        "label": "Workout / Small phone · 360 × 640",
+        "width": 360,
+        "height": 640,
+        "description": "Same original records, route, selected day and viewport",
+        "before": "products/atlas/v08/before-training-360.png",
+        "after": "products/atlas/v08/iteration-2/after-training-360.png"
+      },
+      {
+        "id": "custom-overview",
+        "label": "Custom layout · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Iteration 5: same saved Sleep-first half-width layout, values, row order and original workout",
+        "before": "products/atlas/v08/iteration-5/before-custom-sleep-first-1440x960.png",
+        "after": "products/atlas/v08/iteration-5/after-custom-sleep-first-1440x960.png"
+      },
+      {
+        "id": "focused-short-set",
+        "label": "Focused set · 390 × 360",
+        "width": 390,
+        "height": 360,
+        "description": "Iteration 5: same weight input and caret after 390 × 640 shrinks to keyboard height",
+        "before": "products/atlas/v08/iteration-5/before-focus-after-shrink-390x360.png",
+        "after": "products/atlas/v08/iteration-5/after-focus-after-shrink-390x360.png"
+      },
+      {
+        "id": "record-reload-8",
+        "label": "Record and reload · phone",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 8: same synthetic workout and exact entered set; reload before the asynchronous recording acknowledgement",
+        "before": "products/atlas/v08/iteration-8/immediate-reload-before/after-0.png",
+        "after": "products/atlas/v08/iteration-8/immediate-reload-after/after-0.png"
+      }
+    ],
+    "capture": "Each view pairs the same synthetic records, selected day, route, clock, locale and viewport. The latest views use the actual saved one-third lower HRV chart; earlier matched groups retain their own original fixture.",
+    "changes": [
+      "Explicitly recording a set survives immediate reload with its exact weight, reps, RPE and completed state.",
+      "The normal active workout places its plan link in the existing status row. Continue training appears 41.59 px earlier on both phone sizes, with quieter health-value framing and recovery/sleep side by side at 320 px.",
+      "The active workout leads with actual sets and a direct Continue action. Its first six summary blocks retain their composition when only a lower chart is customized.",
+      "The phone overview groups Today and its date once. Existing Device & sync, editing, coach and More destinations retain their actions.",
+      "Selecting a night HRV point opens that exact underlying reading and selected date, with a return to the same trend.",
+      "Sleep detail retains all chronological stage intervals. Saved block order, widths and hidden choices survive actual completed writes and immediate reload.",
+      "The focused set stays above the fixed navigation after the keyboard-height change. Custom cards use their actual heights while retaining saved order and widths."
+    ],
+    "checks": [
+      "Iteration 8: the same three reload operations improve from 1/3 to 3/3; exact server values, six synthetic records cleaned up and 17/17 unit tests.",
+      "Iteration 7: 20 actual workout/custom-layout journeys and 26 value, route, block-order/width and navigation checks pass. Existing entries and eight test-record cleanup are recorded.",
+      "Latest 320 × 568 workout top: 187 → 71.19 px; recovery bottom: 594.08 → 478.27 px, above the bottom navigation.",
+      "Latest 1440 × 960 night HRV / resting heart rate top: 558.39 → 285.16 px, with the same saved layout choices.",
+      "Fourteen iteration-4 journeys cover actual sync, failed preference write and retry, immediate reload, cancellation/reset and a separate synthetic workout completion.",
+      "The exact 71.312 ms night reading opens from its trend; selected day and return context are retained.",
+      "Latest overview/training audit across three sizes records zero findings and page errors. Typecheck and both deployed builds pass.",
+      "Twenty iteration-5 journeys retain the exact original workout while testing focused short-height entry, completed-set reopening and preference restoration."
+    ],
+    "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
+    "iteration": "Eight applied iterations, with preserved matched baseline evidence and original independent verdicts.",
+    "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
+    "review": "Independent inspection records are kept beside subsequent repair evidence. Reviewers receive the running product and tasks before implementation notes.",
+    "evidence": [
+      {
+        "label": "Immediate set-recording reload",
+        "href": "products/atlas/v08/iteration-8/README.md"
+      },
+      {
+        "label": "Latest daily overview and exact retained work",
+        "href": "products/atlas/v08/iteration-7/README.md"
+      },
+      {
+        "label": "Narrow sleep heading and controls",
+        "href": "products/atlas/v08/iteration-6/README.md"
+      },
+      {
+        "label": "Short-height set entry and saved custom layout",
+        "href": "products/atlas/v08/iteration-5/README.md"
+      },
+      {
+        "label": "Latest matched layout and phone entry",
+        "href": "products/atlas/v08/iteration-4/README.md"
+      },
+      {
+        "label": "Latest 14 completed journeys",
+        "href": "products/atlas/v08/iteration-4/journey-results.json"
+      },
+      {
+        "label": "Exact night reading and source patch",
+        "href": "products/atlas/v08/iteration-3/README.md"
+      },
+      {
+        "label": "Matched positions, data and audit",
+        "href": "products/atlas/v08/comparison.json"
+      },
+      {
+        "label": "Completed journeys",
+        "href": "products/atlas/v08/journey-results.json"
       },
       {
         "label": "Applied source changes",
-        "href": "products/atlas/v07/change.patch"
+        "href": "products/atlas/v08/implementation.patch"
       },
       {
-        "label": "Source and verification record",
-        "href": "products/atlas/v07/source.json"
+        "label": "Live paint and service checks",
+        "href": "products/atlas/v08/paint-and-service.json"
       },
       {
-        "label": "Replay setup",
+        "label": "Reproduction and source record",
+        "href": "products/atlas/v08/README.md"
+      },
+      {
+        "label": "Previous refinement",
         "href": "products/atlas/v07/README.md"
-      },
-      {
-        "label": "Earlier study",
-        "href": "training-atlas.md"
       }
     ]
   },
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "products/kanso/v07/README.md",
-    "task": "Read the database. Edit without losing your place.",
+    "report": "products/kanso/v08/README.md",
+    "task": "Find a useful idea. Return exactly where you left it.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "v0.7.0 source refinement; apply the published change.patch to the recorded baseline",
+    "afterCommit": "v0.8 iterations 1–8; current production service deployed",
     "views": [
+      {
+        "id": "graph-phone",
+        "label": "Local graph · 390 × 844",
+        "width": 390,
+        "height": 844,
+        "description": "Iteration 6: same two linked notes, initial camera and local scope; phone inspector starts at its existing disclosure",
+        "before": "products/kanso/v08/iteration-6/evidence/before-initial-normal-phone.png",
+        "after": "products/kanso/v08/iteration-6/evidence/after-initial-normal-phone.png"
+      },
+      {
+        "id": "graph-short",
+        "label": "Local graph · 390 × 640",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 6: same two linked notes, initial camera and local scope; phone inspector starts at its existing disclosure",
+        "before": "products/kanso/v08/iteration-6/evidence/before-initial-short-phone.png",
+        "after": "products/kanso/v08/iteration-6/evidence/after-initial-short-phone.png"
+      },
+      {
+        "id": "graph-narrow",
+        "label": "Local graph · 320 × 568",
+        "width": 320,
+        "height": 568,
+        "description": "Iteration 6: same two linked notes, initial camera and local scope; phone inspector starts at its existing disclosure",
+        "before": "products/kanso/v08/iteration-6/evidence/before-initial-320-phone.png",
+        "after": "products/kanso/v08/iteration-6/evidence/after-initial-320-phone.png"
+      },
+      {
+        "id": "unselected-canvas",
+        "label": "Source return · 390 × 640",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 7: same real source card or long document, existing selection and continuous resize/return sequence",
+        "before": "products/kanso/v08/iteration-7/evidence/before-canvas-returned-reloaded-390.png",
+        "after": "products/kanso/v08/iteration-7/evidence/after-canvas-returned-reloaded-390.png"
+      },
+      {
+        "id": "canvas-narrow",
+        "label": "Source return · 320 × 568",
+        "width": 320,
+        "height": 568,
+        "description": "Iteration 7: same real source card or long document, existing selection and continuous resize/return sequence",
+        "before": "products/kanso/v08/iteration-7/evidence/before-canvas-returned-reloaded-320.png",
+        "after": "products/kanso/v08/iteration-7/evidence/after-canvas-returned-reloaded-320.png"
+      },
+      {
+        "id": "caret-short",
+        "label": "Active caret · 390 × 400",
+        "width": 390,
+        "height": 400,
+        "description": "Iteration 7: same real source card or long document, existing selection and continuous resize/return sequence",
+        "before": "products/kanso/v08/iteration-7/evidence/before-caret-390-400.png",
+        "after": "products/kanso/v08/iteration-7/evidence/after-caret-390-400.png"
+      },
+      {
+        "id": "caret-narrow",
+        "label": "Active caret · 320 × 400",
+        "width": 320,
+        "height": 400,
+        "description": "Iteration 7: same real source card or long document, existing selection and continuous resize/return sequence",
+        "before": "products/kanso/v08/iteration-7/evidence/before-caret-320-400.png",
+        "after": "products/kanso/v08/iteration-7/evidence/after-caret-320-400.png"
+      },
+      {
+        "id": "latest-home",
+        "label": "home · 1440 × 960 · earlier iteration",
+        "width": 1440,
+        "height": 960,
+        "description": "Iteration 3: identical long title, tag values and source notes",
+        "before": "products/kanso/v08/iteration-3/before-home-desktop.png",
+        "after": "products/kanso/v08/iteration-3/after-home-desktop.png"
+      },
+      {
+        "id": "latest-camera",
+        "label": "Canvas return · 390 × 640",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 5: same source card, desktop/short-phone resize, then immediate reload",
+        "before": "products/kanso/v08/iteration-5/before/tall-reloaded.png",
+        "after": "products/kanso/v08/iteration-5/after/tall-reloaded.png"
+      },
+      {
+        "id": "latest-canvas",
+        "label": "canvas · 1440 × 960 · earlier iteration",
+        "width": 1440,
+        "height": 960,
+        "description": "Iteration 3: identical source notes, original card positions and viewport",
+        "before": "products/kanso/v08/iteration-3/before-canvas-desktop.png",
+        "after": "products/kanso/v08/iteration-3/after-canvas-desktop.png"
+      },
+      {
+        "id": "latest-note-desktop",
+        "label": "writing · 1440 × 960 · earlier iteration",
+        "width": 1440,
+        "height": 960,
+        "description": "Iteration 4: same 45-section note, metadata and single-device state",
+        "before": "products/kanso/v08/iteration-4/before/1440x960.png",
+        "after": "products/kanso/v08/iteration-4/after/1440x960.png"
+      },
+      {
+        "id": "latest-note-phone",
+        "label": "phone writing · 390 × 640 · earlier iteration",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 4: same 45-section note, metadata and single-device state",
+        "before": "products/kanso/v08/iteration-4/before/390x640.png",
+        "after": "products/kanso/v08/iteration-4/after/390x640.png"
+      },
+      {
+        "id": "latest-note-narrow",
+        "label": "small-phone writing · 320 × 568 · earlier iteration",
+        "width": 320,
+        "height": 568,
+        "description": "Iteration 4: same 45-section note, metadata and single-device state",
+        "before": "products/kanso/v08/iteration-4/before/320x568.png",
+        "after": "products/kanso/v08/iteration-4/after/320x568.png"
+      },
       {
         "id": "phone",
         "label": "Phone · 390 × 844",
         "width": 390,
         "height": 844,
-        "description": "the same reading database",
-        "before": "products/kanso/v07/before-phone.png",
-        "after": "products/kanso/v07/after-phone.png"
+        "description": "Same fourteen-note backend, query, selected note and viewport",
+        "before": "products/kanso/v08/matched-before-phone-entry.png",
+        "after": "products/kanso/v08/iteration-2/matched-after-phone-entry.png"
       },
       {
         "id": "desktop",
-        "label": "Desktop · 1440 × 1000",
+        "label": "Desktop · 1440 × 960",
         "width": 1440,
-        "height": 1000,
-        "description": "the same task and fixture on desktop",
-        "before": "products/kanso/v07/before-desktop.png",
-        "after": "products/kanso/v07/after-desktop.png"
+        "height": 960,
+        "description": "Same fourteen-note backend, query, selected note and viewport",
+        "before": "products/kanso/v08/matched-before-desktop-entry.png",
+        "after": "products/kanso/v08/iteration-2/matched-after-desktop-entry.png"
       },
       {
         "id": "narrow",
         "label": "Small phone · 320 × 568",
         "width": 320,
         "height": 568,
-        "description": "the same task on a short narrow phone",
-        "before": "products/kanso/v07/before-narrow.png",
-        "after": "products/kanso/v07/after-narrow.png"
+        "description": "Same fourteen-note backend, query, selected note and viewport",
+        "before": "products/kanso/v08/matched-before-narrow-entry.png",
+        "after": "products/kanso/v08/iteration-2/matched-after-narrow-entry.png"
       },
       {
-        "id": "record-phone",
-        "label": "Phone record · 390 × 844",
+        "id": "search-phone",
+        "label": "Find / Phone · 390 × 844",
         "width": 390,
         "height": 844,
-        "description": "editing the same database record",
-        "before": "products/kanso/v07/before-record-phone.png",
-        "after": "products/kanso/v07/after-record-phone.png"
+        "description": "Same fourteen-note backend, query, selected note and viewport",
+        "before": "products/kanso/v08/matched-before-phone-search.png",
+        "after": "products/kanso/v08/iteration-2/matched-after-phone-search.png"
       },
       {
-        "id": "record-narrow",
-        "label": "Small-phone record · 320 × 568",
+        "id": "search-desktop",
+        "label": "Find / Desktop · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Same fourteen-note backend, query, selected note and viewport",
+        "before": "products/kanso/v08/matched-before-desktop-search.png",
+        "after": "products/kanso/v08/iteration-2/matched-after-desktop-search.png"
+      },
+      {
+        "id": "search-narrow",
+        "label": "Find / Small phone · 320 × 568",
         "width": 320,
         "height": 568,
-        "description": "the same record editor",
-        "before": "products/kanso/v07/before-record-narrow.png",
-        "after": "products/kanso/v07/after-record-narrow.png"
-      }
-    ],
-    "capture": "Matched actual builds, original synthetic fixture, selected item, initial scroll, locale zh-TW, Asia/Taipei, and fixed browser time 2026-12-04T12:00:00Z. The Before state is the recorded source snapshot at this refinement’s start.",
-    "changes": [
-      "A single navigation pane is the first-use default; the secondary list and existing saved preferences remain available.",
-      "The active desktop editor gains 279 px of width with a clearer title and 15 px record text.",
-      "View, record/table mode, Tools and New share the phone toolbar; the editor begins 36 px earlier."
-    ],
-    "checks": [
-      "Long-title record, status and date changes, backend saving, and reopening at three phone sizes.",
-      "Return from sheet and full-page editing with the same record, scroll position and focus.",
-      "Records/table switching, other fields, reload and failed preference storage; bounded Tools and view choices."
-    ],
-    "kept": "The calm green navigation, document composition, desktop table, and existing editing model.",
-    "iteration": "Actual short-window use exposed a long view name covering the presentation switch and a Tools panel extending below the dock. The final layout contains the label and scrolls both the panel and its nested view choices within the available space.",
-    "method": "The baseline records the user’s existing working tree, preserved with its patch and additional source files. The isolated builds use the original two-record catalogue; separate workflow tests use twenty synthetic records to exercise deep-list return. The final nested-view-menu branch is included in the independent review.",
-    "review": "The independent agent review records first-look findings, completed browser tasks and the final per-criterion judgment. Original observations remain beside the repair retests.",
-    "evidence": [
-      {
-        "label": "Independent review and repair retests",
-        "href": "../reviews/v07/products-review.md"
+        "description": "Same fourteen-note backend, query, selected note and viewport",
+        "before": "products/kanso/v08/matched-before-narrow-search.png",
+        "after": "products/kanso/v08/iteration-2/matched-after-narrow-search.png"
       },
       {
-        "label": "Matched measurements and audit",
-        "href": "products/kanso/v07/comparison.json"
+        "id": "edit-phone",
+        "label": "Edit / Phone · 390 × 844",
+        "width": 390,
+        "height": 844,
+        "description": "Same fourteen-note backend, query, selected note and viewport",
+        "before": "products/kanso/v08/matched-before-phone-edit.png",
+        "after": "products/kanso/v08/iteration-2/matched-after-phone-edit.png"
+      },
+      {
+        "id": "edit-desktop",
+        "label": "Edit / Desktop · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Same fourteen-note backend, query, selected note and viewport",
+        "before": "products/kanso/v08/matched-before-desktop-edit.png",
+        "after": "products/kanso/v08/iteration-2/matched-after-desktop-edit.png"
+      },
+      {
+        "id": "edit-narrow",
+        "label": "Edit / Small phone · 320 × 568",
+        "width": 320,
+        "height": 568,
+        "description": "Same fourteen-note backend, query, selected note and viewport",
+        "before": "products/kanso/v08/matched-before-narrow-edit.png",
+        "after": "products/kanso/v08/iteration-2/matched-after-narrow-edit.png"
+      },
+      {
+        "id": "return-phone",
+        "label": "Return / Phone · 390 × 844",
+        "width": 390,
+        "height": 844,
+        "description": "Same fourteen-note backend, query, selected note and viewport",
+        "before": "products/kanso/v08/matched-before-phone-return.png",
+        "after": "products/kanso/v08/iteration-2/matched-after-phone-return.png"
+      },
+      {
+        "id": "return-desktop",
+        "label": "Return / Desktop · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Same fourteen-note backend, query, selected note and viewport",
+        "before": "products/kanso/v08/matched-before-desktop-return.png",
+        "after": "products/kanso/v08/iteration-2/matched-after-desktop-return.png"
+      },
+      {
+        "id": "return-narrow",
+        "label": "Return / Small phone · 320 × 568",
+        "width": 320,
+        "height": 568,
+        "description": "Same fourteen-note backend, query, selected note and viewport",
+        "before": "products/kanso/v08/matched-before-narrow-return.png",
+        "after": "products/kanso/v08/iteration-2/matched-after-narrow-return.png"
+      },
+      {
+        "id": "canvas-width-8",
+        "label": "Canvas workspace · desktop",
+        "width": 1440,
+        "height": 960,
+        "description": "Iteration 8: Same synthetic canvas task and desktop viewport; the existing list reveal retains search and selection",
+        "before": "products/kanso/v08/iteration-8/evidence/replay-before-selected-canvas.png",
+        "after": "products/kanso/v08/iteration-8/evidence/replay-after-selected-canvas.png"
+      },
+      {
+        "id": "canvas-return-8",
+        "label": "Immediate source return · 320 px",
+        "width": 320,
+        "height": 640,
+        "description": "Iteration 8: Same source-return workflow, with viewport change while the canvas is unmounted",
+        "before": "products/kanso/v08/iteration-8/evidence/replay-before-canvas-immediate-mobile-return.png",
+        "after": "products/kanso/v08/iteration-8/evidence/replay-after-canvas-immediate-mobile-return.png"
+      },
+      {
+        "id": "source-heading-8",
+        "label": "Source heading · 390 px",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 8: Same heading and source reading task at 390 px",
+        "before": "products/kanso/v08/iteration-8/evidence/replay-before-heading-390.png",
+        "after": "products/kanso/v08/iteration-8/evidence/replay-after-heading-390.png"
+      }
+    ],
+    "capture": "Every view compares the same source notes, fonts, locale, clock, state and viewport within its matched group. Latest writing views use the same 45-section note and single-device state. Earlier fourteen-note exploration comparisons remain available.",
+    "changes": [
+      "Desktop canvas gains 279 px of usable width; source return fits the card, and actual note headings and paragraphs retain distinct reading hierarchy.",
+      "The exploration home features an actual note; its long title gains 128 px of measure, and the desktop tag field shows its full value.",
+      "Canvas cards use actual source blocks and preserve paragraph breaks, with readable excerpts through continuous desktop/phone resizing.",
+      "The desktop note action cluster reduces from 10 visible controls to 5 through the existing overflow. Phone headers reduce from 7 to 5 and show confirmed saving.",
+      "Search, notebook/type choices, list scroll, long-document reading position, original card positions and return focus retain their context.",
+      "The selected canvas survives height changes and immediate reload; its latest camera is saved, while manual pan and card positions remain intact.",
+      "Phone local graphs begin with room for their real linked nodes; existing inspector controls expose the details and retain manual camera changes.",
+      "Unselected canvas content survives source return, desktop reload and a phone resize. A focused long-document caret stays visible when the viewport shrinks."
+    ],
+    "checks": [
+      "Iteration 8: daily-use replay 24/35 → 35/35; existing cards 10/10, canvas/caret 59/59, graph 60/60. Production health passes.",
+      "Final toolbar regression: 11 completed flows, including keyboard focus return, favorites, work modes, AI, short-phone overflow and real touch on save status.",
+      "Final active-workspace regression: nine groups cover offline/retry, 45-section departure/reload, canvas insertion and five continuous viewport changes.",
+      "Same featured title height: 99 → 50 px at unchanged 36.72 px type. Populated tag width: 140 → 651 px.",
+      "Canvas body type is 16 px at desktop/390 px and 14.4 px at 320 px. Manual positions, source links and note content persist.",
+      "TypeScript, production build and normal Docker deployment pass; the existing data mount is retained.",
+      "Graph iteration 6: 60/60 checks versus 45/60 on its preserved baseline; layout-race replay 5/5.",
+      "Canvas/caret iteration 7: 59/59 checks versus 45/59 on its preserved baseline, with original selected-card continuity retained."
+    ],
+    "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
+    "iteration": "Eight applied iterations retain the original cold verdicts and their subsequent actual repairs.",
+    "method": "The original baseline and new production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
+    "review": "Cold reviewers use a separate synthetic writing account and inspect the initial frame before reading implementation notes. Their observations and repairs remain separate.",
+    "evidence": [
+      {
+        "label": "Canvas working width and source return",
+        "href": "products/kanso/v08/iteration-8/README.md"
+      },
+      {
+        "label": "Unselected canvas and focused-caret continuity",
+        "href": "products/kanso/v08/iteration-7/README.md"
+      },
+      {
+        "label": "Phone graph space and real node relationships",
+        "href": "products/kanso/v08/iteration-6/README.md"
+      },
+      {
+        "label": "Canvas height changes and immediate reload",
+        "href": "products/kanso/v08/iteration-5/README.md"
+      },
+      {
+        "label": "Latest toolbar, actual flows and deployment",
+        "href": "products/kanso/v08/iteration-4/report.md"
+      },
+      {
+        "label": "Long titles, tags and real canvas excerpts",
+        "href": "products/kanso/v08/iteration-3/README.md"
+      },
+      {
+        "label": "Matched captures and overflow",
+        "href": "products/kanso/v08/matched-observations.json"
+      },
+      {
+        "label": "Interaction evidence",
+        "href": "products/kanso/v08/workflow-results.json"
+      },
+      {
+        "label": "Browser-clock open latency",
+        "href": "products/kanso/v08/open-trace-initial.json"
+      },
+      {
+        "label": "Focused regression",
+        "href": "products/kanso/v08/regression-result.json"
       },
       {
         "label": "Applied source changes",
-        "href": "products/kanso/v07/change.patch"
+        "href": "products/kanso/v08/implementation.patch"
       },
       {
-        "label": "Source and verification record",
-        "href": "products/kanso/v07/source.json"
+        "label": "Deployment evidence",
+        "href": "products/kanso/v08/deployment.json"
       },
       {
-        "label": "Replay setup",
+        "label": "Reproduction and source record",
+        "href": "products/kanso/v08/README.md"
+      },
+      {
+        "label": "Previous database refinement",
         "href": "products/kanso/v07/README.md"
-      },
-      {
-        "label": "Earlier study",
-        "href": "kanso.md"
       }
     ]
   },

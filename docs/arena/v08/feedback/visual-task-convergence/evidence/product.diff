@@ -1,0 +1,61 @@
+--- before/index.html
++++ index.html
+@@ -17,6 +17,37 @@
+ @media(max-width:850px){.app-header{min-height:56px;padding:0 16px;gap:8px}.brand{gap:8px}.mark{width:27px;height:27px;font-size:17px}h1{font-size:1.25rem}.export-label{display:none}#export{width:40px;min-height:40px;padding:9px}.toolbar{padding:10px 16px;gap:8px}.scopes{display:none}.search-wrap{width:auto;flex:1;margin:0;min-width:0}.search-wrap input{font-size:.94rem;min-width:0;padding-right:8px}.search-wrap kbd{display:none}.phone-filter{display:block;flex:none}.phone-filter select{width:136px;font-size:.9rem;padding:8px 7px;min-height:44px}.workspace{display:block;min-height:0}.queue-pane{height:100%;border:0}.column-head{display:none}.record{grid-template-columns:minmax(0,1fr) 44px 72px;gap:7px 12px;padding:15px 16px;min-height:86px}.main-cell{display:contents}.record strong{grid-column:1/-1;font-size:1.067rem}.record .metadata{grid-column:1;grid-row:2;margin:0;font-size:.8rem}.record .owner{grid-column:2;grid-row:2;font-size:.85rem;justify-content:flex-end}.record .badge{grid-column:3;grid-row:2;justify-self:end;font-size:.8rem}.record .identifier{font-size:12px}.detail{display:none;height:100%;overflow:auto}.detail-nav{padding:5px 12px;min-height:56px}.back{min-width:80px;min-height:44px}.nav-button{width:42px;min-height:44px}.position{font-size:.8rem;margin-right:4px;max-width:150px}.detail-content{padding:18px 20px 28px}.detail-meta{gap:9px}.detail-meta .service{font-size:.84rem}#archive{min-height:38px;padding:7px;font-size:.8rem;gap:5px}#archive svg{width:16px;height:16px}.detail h2{font-size:1.85rem;line-height:1.22;margin:15px 0}.note{font-size:1.067rem;line-height:1.6}.detail form{margin-top:24px;padding-top:20px}.assignment{gap:10px}.assignment label{font-size:.86rem}.assignment button{padding-left:12px;padding-right:12px}.save-feedback{margin-top:8px}body.detail-open .app-header,body.detail-open .toolbar,body.detail-open .queue-pane{display:none}body.detail-open .detail{display:block}#notification{padding:9px 12px 9px 16px;gap:7px}.empty{padding:28px 20px}}
+ @media(max-width:360px){.phone-filter select{width:121px}.search-wrap input{padding-left:32px;font-size:.87rem}.search-wrap>svg{left:9px}.record{gap:7px 8px}.position{max-width:115px}.detail-content{padding-left:16px;padding-right:16px}.detail h2{font-size:1.7rem}.detail-meta{gap:7px}.detail-meta .service{font-size:.8rem}}
+ @media(prefers-reduced-motion:no-preference){button{transition:background-color .12s ease}}
++
++:root{--ink:#233957}
++.app-header{min-height:56px}
++.toolbar{padding-top:8px;padding-bottom:8px}
++.workspace{grid-template-columns:minmax(420px,1.2fr) minmax(380px,1fr)}
++.record,.column-head{padding-left:24px;padding-right:24px;grid-template-columns:minmax(0,1fr) 70px 82px;gap:16px}
++.record strong{font-size:1.067rem;font-weight:630;letter-spacing:-.16px}
++.record[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:inset 3px 0 #7898ff}
++.record[aria-pressed=true] .metadata,.record[aria-pressed=true] .identifier{color:#d0dbeb}
++.record[aria-pressed=true]:hover{background:#293f5e}
++.record[aria-pressed=true]:focus-visible{outline-color:#a4baff}
++.reason{display:block;margin-top:4px;font-size:.9rem;line-height:1.5;color:#4b5c73;overflow-wrap:anywhere}
++.record[aria-pressed=true] .reason{color:#e0e7f2}
++.has-preview .metadata{margin-top:6px}
++.detail-nav{min-height:54px}
++.detail-content{padding:26px 32px 34px}
++.detail h2{font-size:2.2rem;font-weight:660;letter-spacing:-.85px}
++.detail form{margin-top:24px;padding-top:20px}
++@media(max-width:850px){
++ .app-header{min-height:56px}
++ .toolbar{padding-top:8px;padding-bottom:8px}
++ .record{padding:14px 16px;grid-template-columns:minmax(0,1fr) 44px 72px;gap:7px 12px}
++ .record strong{font-size:1.067rem}
++ .reason{grid-column:1/-1;grid-row:2;margin:0;font-size:.9rem;line-height:1.5}
++ .record.has-preview .metadata,.record.has-preview .owner,.record.has-preview .badge{grid-row:3}
++ .record.has-preview .metadata{margin:0}
++ .detail-content{padding:20px}
++ .detail h2{font-size:2rem;line-height:1.2;margin-top:17px}
++ .detail-nav{min-height:56px}
++}
++
+ </style>
+ </head>
+ <body>
+@@ -69,7 +100,7 @@
+ let selected=view.selected||items[0]?.id,query=view.query||'',filter=view.filter||'active';
+ let drafts=view.drafts||{},queueScroll=view.scroll||0,detailOpen=Boolean(view.detailOpen);
+ let undoRecord=view.undoRecord||null,notice=view.notice||null,queueRendered=false;
+-function visible(){return items.filter(x=>(filter==='active'?x.status!=='archived':x.status===filter)&&(x.title+' '+x.service+' '+x.id+' '+x.owner).toLowerCase().includes(query.toLowerCase()))}
++function visible(){return items.filter(x=>(filter==='active'?x.status!=='archived':x.status===filter)&&(x.title+' '+x.service+' '+x.id+' '+x.owner+' '+x.note).toLowerCase().includes(query.toLowerCase()))}
+ function current(){return items.find(x=>x.id===selected)}
+ function dirty(x){return drafts[x.id]!==undefined&&drafts[x.id]!==x.owner}
+ function remember(){try{sessionStorage.setItem('release-queue-view',JSON.stringify({selected,query,filter,scroll:queueScroll,drafts,detailOpen,undoRecord,notice}))}catch{}}
+@@ -91,9 +122,9 @@
+   $('#status-filter').value=filter;
+ }
+ function renderList(){
+-  const rows=visible(),hadFocus=document.activeElement?.classList.contains('record'),focused=document.activeElement?.dataset.id;
++  const rows=visible(),showPreview=filter==='blocked'||Boolean(query.trim()),hadFocus=document.activeElement?.classList.contains('record'),focused=document.activeElement?.dataset.id;
+   if(queueRendered&&$('#queue').getClientRects().length)queueScroll=$('#queue').scrollTop;
+-  $('#queue').innerHTML=rows.length?rows.map(x=>'<li><button class="record" data-id="'+escapeHTML(x.id)+'" aria-pressed="'+(selected===x.id)+'"><span class="main-cell"><strong>'+escapeHTML(x.title)+'</strong><span class="metadata"><span class="identifier">'+escapeHTML(x.id)+'</span> · '+escapeHTML(x.service)+'</span></span><span class="owner">'+escapeHTML(x.owner)+(dirty(x)?'<span class="draft-dot" title="Unsaved owner change" aria-hidden="true"></span><span class="sr-only">Unsaved owner change</span>':'')+'</span><span class="badge '+x.status+'">'+cap(x.status)+'</span></button></li>').join(''):
++  $('#queue').innerHTML=rows.length?rows.map(x=>'<li><button class="record'+(showPreview?' has-preview':'')+'" data-id="'+escapeHTML(x.id)+'" aria-pressed="'+(selected===x.id)+'"><span class="main-cell"><strong>'+escapeHTML(x.title)+'</strong>'+(showPreview?'<span class="reason">'+escapeHTML(x.note)+'</span>':'')+'<span class="metadata"><span class="identifier">'+escapeHTML(x.id)+'</span> · '+escapeHTML(x.service)+'</span></span><span class="owner">'+escapeHTML(x.owner)+(dirty(x)?'<span class="draft-dot" title="Unsaved owner change" aria-hidden="true"></span><span class="sr-only">Unsaved owner change</span>':'')+'</span><span class="badge '+x.status+'">'+cap(x.status)+'</span></button></li>').join(''):
+     '<li class="empty"><strong>'+(query?'No matching releases':filter==='archived'?'No archived releases':'No '+labels[filter].toLowerCase()+' releases')+'</strong><p>'+(query?'Try a different search or return to all active releases.':filter==='archived'?'Archived releases will appear here.':'Choose another status to keep reviewing.')+'</p><button id="clear-filters">Show all active</button></li>';
+   $('#queue').scrollTop=queueScroll;queueRendered=true;$('#count').textContent=rows.length;renderScopes();
+   if(hadFocus){const row=[...document.querySelectorAll('.record')].find(x=>x.dataset.id===focused);row?.focus({preventScroll:true})}

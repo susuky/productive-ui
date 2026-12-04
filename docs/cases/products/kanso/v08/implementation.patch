@@ -1,0 +1,720 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,3 +1,5 @@
++import KnowledgeDesk from "./components/KnowledgeDesk";
++import { Compass } from "lucide-react";
+ import { useWorkspaceLayout, type EditorPane, type WorkspaceMode } from "./lib/useWorkspaceLayout";
+ import WorkspaceEditors, { WorkspaceModeMenu } from "./components/WorkspaceEditors";
+ import { resolveBlockTarget } from "./lib/blockIdentity";
+@@ -424,6 +426,7 @@
+     [tag, setTag] = useState(""),
+     [query, setQuery] = useState(""),
+     [sort, setSort] = useState(() => localStorage.getItem("kanso-sort") || "updated"),
++    [knowledgeDesk, setKnowledgeDesk] = useState(false),
+     [graph, setGraph] = useState(false),
+     [graphLocation, setGraphLocation] = useState<GraphRange & { entry: number }>({ depth: 0, entry: 0 }),
+     [courseLibrary, setCourseLibrary] = useState(false),
+@@ -646,7 +649,7 @@
+   const metadataWrites = useRef(new Map<string, Promise<Note | undefined>>());
+   const [failedSaveCount, setFailedSaveCount] = useState(initialFailedSaves.size);
+   const [detailError, setDetailError] = useState<{ id: string; block?: string; message: string; summary?: Note } | null>(null);
+-  const wideWorkspace = graph || courseLibrary || tasksView;
++  const wideWorkspace = knowledgeDesk || graph || courseLibrary || tasksView;
+   const agentDocked = agent && !agentStandalone;
+   const effectiveListHidden = agentDocked || (wideWorkspace ? !wideListShown : listHidden);
+   useEffect(() => setHtmlPending(false), [active?.id]);
+@@ -1074,6 +1077,23 @@
+     if (depth && root) { params.set("root", root); params.set("depth", String(depth)); }
+     tabs.address("/?" + params, mode);
+   }
++  async function showKnowledgeDesk(mode: OpenMode = "current") {
++    const navigation = ++navigationRun.current;
++    await flushEditors();
++    if (navigation !== navigationRun.current) return;
++    await flushTitle();
++    if (navigation !== navigationRun.current) return;
++    setKnowledgeDesk(true);
++    setGraph(false);
++    setCourseLibrary(false);
++    setTasksView(false);
++    setWideListShown(false);
++    setPanel("");
++    setFocusMode(false);
++    setMobileDetail(true);
++    setMobileNav(false);
++    tabs.address("/?view=home", mode);
++  }
+   async function showGraph(mode: OpenMode = "current", range: GraphRange = { depth: 0 }, noteId = activeId.current) {
+     const navigation = ++navigationRun.current;
+     await flushEditors();
+@@ -1089,6 +1109,7 @@
+       activeMetadata.current = known || null;
+       setActive(known || noteFromTab({ id: noteId, title: "未命名", kind: "document", notebook_id: "" }));
+     }
++    setKnowledgeDesk(false);
+     setCourseLibrary(false);
+     setTasksView(false);
+     setWideListShown(false);
+@@ -1104,6 +1125,7 @@
+     if (navigation !== navigationRun.current) return;
+     await flushTitle();
+     if (navigation !== navigationRun.current) return;
++    setKnowledgeDesk(false);
+     setGraph(false);
+     setCourseLibraryMounted(true);
+     setCourseLibrary(true);
+@@ -1124,6 +1146,7 @@
+     await flushTitle();
+     if (navigation !== navigationRun.current) return;
+     setGraph(false);
++    setKnowledgeDesk(false);
+     setCourseLibrary(false);
+     setTasksView(true);
+     setWideListShown(false);
+@@ -1160,6 +1183,7 @@
+     const navigation = ++navigationRun.current;
+     await flushEditors();
+     if (navigation !== navigationRun.current) return;
++    setKnowledgeDesk(false);
+     setCourseLibrary(false);
+     setTasksView(false);
+     setGraph(false);
+@@ -1249,6 +1273,7 @@
+     if (block) params.set("block", block);
+     const restoringList = (mode === "initial" || mode === "history" || retry) && previousAddress.get("view") === "list";
+     tabs.address(restoringList ? location.pathname + location.search : "/?" + params, mode);
++    setKnowledgeDesk(false);
+     setGraph(false);
+     setCourseLibrary(false);
+     setTasksView(false);
+@@ -1856,6 +1881,7 @@
+       endSelection();
+     }
+     setScope(next);
++    setKnowledgeDesk(false);
+     setCourseLibrary(false);
+     setTasksView(false);
+     setWideListShown(false);
+@@ -1999,7 +2025,9 @@
+         const summary = firstRows.find((note) => note.id === id) || d.notes.find((note) => note.id === id);
+         const listRoute = p.get("view") === "list" || (!requested && !p.has("view"));
+         setLoading(false);
+-        if (viewport.matches && listRoute) {
++        if (p.get("view") === "home" || (!requested && !p.has("view") && !localStorage.getItem("kanso-active-note"))) {
++          await showKnowledgeDesk("initial");
++        } else if (viewport.matches && listRoute) {
+           deferredNote.current = id ? { id, block, summary } : null;
+           const destination: ListLocation = entryBook ? { scope: "notebook", id: entryBook.id }
+             : saved && (Object.hasOwn(scopeLabels, saved.scope) || saved.scope === "tag") ? saved : { scope: "all", id: "" };
+@@ -2075,7 +2103,7 @@
+   }, [!!boot, online]);
+   useEffect(() => {
+     const pending = deferredNote.current;
+-    const overview = ["graph", "course", "tasks"].includes(new URLSearchParams(location.search).get("view") || "");
++    const overview = ["home", "graph", "course", "tasks"].includes(new URLSearchParams(location.search).get("view") || "");
+     if (!compact && !wideWorkspace && !overview && pending) {
+       void openNote(pending.id, pending.block, "initial", pending.summary);
+     }
+@@ -2308,6 +2336,7 @@
+     restoreAddress: async () => {
+       const url = new URLSearchParams(location.search);
+       const id = url.get("note");
++      if (url.get("view") === "home") { await showKnowledgeDesk("history"); return; }
+       if (url.get("view") === "list") {
+         const destination = listLocation(url);
+         if (destination && (destination.scope !== scope || destination.id !== listId))
+@@ -2336,11 +2365,7 @@
+         return;
+       }
+       if (id) { await openNote(id, url.get("block") || undefined, "history"); return; }
+-      navigationRun.current++;
+-      setCourseLibrary(false);
+-      setTasksView(false);
+-      setGraph(false);
+-      setMobileDetail(false);
++      await showKnowledgeDesk("history");
+     },
+     historyMove: (forward: boolean) => {
+       if (forward ? tabs.canForward : tabs.canBack) {
+@@ -2609,6 +2634,7 @@
+   const nav = (
+     <>
+       <div className="brand">
++        <button type="button" className="brand-home" aria-label="探索工作區" title="探索工作區" onClick={() => void showKnowledgeDesk()}>
+         <img
+           className="brand-logo"
+           src="/icon.svg"
+@@ -2617,6 +2643,7 @@
+           height="29"
+         />
+         <span>kanso</span>
++        </button>
+         <button
+           className="icon-button brand-collapse"
+           aria-label="收合導覽欄"
+@@ -2926,7 +2953,7 @@
+         : scopeLabels[scope];
+   const emptyListText = query ? "沒有符合的筆記" : emptyScopeText[scope] || "還沒有筆記";
+   const showingList = (compact && !mobileDetail) || new URLSearchParams(location.search).get("view") === "list";
+-  const browserTitle = !boot || requiresAuth ? "" : tasksView ? "任務" : courseLibrary ? "教材" : graph ? "知識圖譜"
++  const browserTitle = !boot || requiresAuth ? "" : knowledgeDesk ? "探索" : tasksView ? "任務" : courseLibrary ? "教材" : graph ? "知識圖譜"
+     : showingList ? listTitle
+     : active?.title || (detailError ? "無法開啟筆記" : listTitle);
+   useEffect(() => {
+@@ -3349,6 +3376,7 @@
+     <div
+       className={
+         "workspace " +
++        (knowledgeDesk ? "desk-open " : "") +
+         (navHidden ? "nav-hidden " : "") +
+         (effectiveListHidden ? "list-hidden " : "") +
+         (mobileDetail ? "mobile-detail " : "") +
+@@ -3776,12 +3804,13 @@
+         <DatabasePropertySyncNotice onOpen={id => { void openNote(id); }} />
+         <TaskReminderNotice onOpen={() => void showTasks()} />
+         <header className="content-toolbar">
++          {knowledgeDesk && <button type="button" className="icon-button desk-mobile-menu" aria-label="開啟導覽" onClick={() => setMobileNav(true)}><Menu size={19}/></button>}
+           <button
+             className="icon-button mobile-back"
+-            aria-label="返回筆記清單"
++            aria-label={history.state?.fromDesk ? "返回探索" : "返回筆記清單"}
+             onClick={() => {
+               if (courseLibrary) closeCourseLibrary();
+-              else if (history.state?.fromList && tabs.canBack) history.back();
++              else if ((history.state?.fromList || history.state?.fromDesk) && tabs.canBack) history.back();
+               else showNoteList();
+             }}
+           >
+@@ -3841,7 +3870,7 @@
+             </button>
+           </div>
+           {!wideWorkspace && <PageTrail items={trail} />}
+-          {tasksView ? <div className="graph-location"><ListChecks size={15}/>任務</div> : courseLibrary ? <div className="graph-location"><Folder size={15}/>教材</div> : graph ? (
++          {knowledgeDesk ? <div className="graph-location"><Compass size={15}/>探索</div> : tasksView ? <div className="graph-location"><ListChecks size={15}/>任務</div> : courseLibrary ? <div className="graph-location"><Folder size={15}/>教材</div> : graph ? (
+             <div className="graph-location">
+               <Network size={15} />
+               知識圖譜
+@@ -4051,6 +4080,13 @@
+           </div>
+         </header>
+         {!inMobileList && errorMessage}
++        <KnowledgeDesk visible={knowledgeDesk} notes={allNotes} notebooks={notebooks} recent={tabs.recent}
++          onOpen={note => { void openNote(note.id, note.match_block, "current", note); }}
++          onCreate={() => { void createNote(); }}
++          onBrowse={book => navigate(book ? "notebook" : "all", book)}
++          onGraph={id => { void showGraph("current", id ? {root:id,depth:1} : {depth:0}, id); }}
++          onMenu={(note,trigger) => { const box=trigger.getBoundingClientRect(); showRowMenu(note,box.right-200,box.bottom+3,trigger); }}
++          onWarm={warmPage}/>
+         {courseLibraryMounted && <div className="course-library-workspace" hidden={!courseLibrary}>
+           <FeatureBoundary label="教材" fallback={<Loading />}><CourseMaterials workspace initialPath="/" onOpenNote={openEditorNote} onClose={closeCourseLibrary} onSaved={() => setCoursePreviewRevision(value => value + 1)} /></FeatureBoundary>
+         </div>}
+@@ -4077,7 +4113,7 @@
+             </FeatureBoundary>
+           )}
+         <WorkspaceEditors panes={editorPanes} direction={splitDirection} sizes={paneSizes} onSizes={setPaneSizes}
+-          hidden={courseLibrary || tasksView || graph || (compact && !mobileDetail)} focusMode={focusMode}
++          hidden={knowledgeDesk || courseLibrary || tasksView || graph || (compact && !mobileDetail)} focusMode={focusMode}
+           compact={compact} selected={mobilePane} onSelect={setMobilePane} title={active?.title || "筆記"}
+           paneTitle={pane => allNotes.find(item => item.id === (pane.pinned ? pane.id : activeId.current))?.title || "參考筆記"} renderPane={pane => renderSecondary(pane)}>
+           {opening ? (
+@@ -4346,8 +4382,8 @@
+         </>)}
+       </main>
+       {compact && !focusMode && !agent && <nav className="mobile-dock" aria-label="主要功能">
+-        <button type="button" aria-label="筆記清單" aria-current={!tasksView && !graph && !courseLibrary ? "page" : undefined}
+-          onClick={() => navigate("all")}><List size={21} /><span>筆記</span></button>
++        <button type="button" aria-label="探索工作區" aria-current={knowledgeDesk ? "page" : undefined}
++          onClick={() => void showKnowledgeDesk()}><Compass size={21} /><span>探索</span></button>
+         <button type="button" aria-label="搜尋工作區" onClick={() => showCommands()}><Search size={21} /><span>搜尋</span></button>
+         <button type="button" className="mobile-dock-capture" aria-label="快速記錄" onClick={() => void openCapture()}>
+           <SquarePen size={21} /><span>記錄</span></button>
+--- a/src/lib/useWorkspaceTabs.ts
++++ b/src/lib/useWorkspaceTabs.ts
+@@ -136,7 +136,8 @@
+       const next = previous + 1;
+       const fromList =
+         new URLSearchParams(location.search).get("view") === "list";
+-      history.pushState({ kansoStep: next, fromList }, "", url);
++      const fromDesk = new URLSearchParams(location.search).get("view") === "home";
++      history.pushState({ kansoStep: next, fromList, fromDesk }, "", url);
+       setStep(next);
+       setLastStep(next);
+       sessionStorage.setItem("kanso-last-step", String(next));
+--- /dev/null
++++ b/src/components/KnowledgeDesk.tsx
+@@ -0,0 +1,199 @@
++import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
++import { ArrowDown, ArrowRight, BookOpen, Compass, Folder, MoreHorizontal, Network, Plus, Search, Star, X } from "lucide-react";
++import { api, type Note, type Notebook } from "../lib/api";
++import { isComposingKey } from "../lib/keyboard";
++import { kindIcons, kindLabels, listExcerpt, noteDate, type NoteTab } from "../lib/workspaceNotes";
++import NoteIcon from "./NoteIcon";
++import "./knowledge-desk.css";
++
++type DeskState = { query: string; book: string; filter: string; scroll: number };
++const emptyState: DeskState = { query: "", book: "", filter: "all", scroll: 0 };
++function restoreDesk(): DeskState {
++  try { return { ...emptyState, ...JSON.parse(sessionStorage.getItem("kanso-desk") || "{}") }; }
++  catch { return emptyState; }
++}
++type Props = {
++  visible: boolean;
++  notes: Note[];
++  notebooks: Notebook[];
++  recent: NoteTab[];
++  onOpen: (note: Note) => void;
++  onCreate: () => void;
++  onBrowse: (book?: string) => void;
++  onGraph: (id?: string) => void;
++  onMenu: (note: Note, trigger: HTMLButtonElement) => void;
++  onWarm: (id: string) => void;
++};
++export default function KnowledgeDesk({ visible, notes, notebooks, recent, onOpen, onCreate, onBrowse, onGraph, onMenu, onWarm }: Props) {
++  const [state, setState] = useState(restoreDesk);
++  const { query, book, filter } = state;
++  const [rows, setRows] = useState<Note[]>(notes.filter(note => !note.trashed).slice(0, 60));
++  const [total, setTotal] = useState(rows.length);
++  const [pending, setPending] = useState(false);
++  const [error, setError] = useState("");
++  const [retry, setRetry] = useState(0);
++  const [limit, setLimit] = useState(60);
++  const viewport = useRef<HTMLDivElement>(null);
++  const search = useRef<HTMLInputElement>(null);
++  const lastFocus = useRef("");
++  const scroll = useRef(state.scroll);
++  const wasVisible = useRef(false);
++  const requestKey = query.trim() + "|" + book + "|" + filter + "|" + limit;
++  const [settledKey, setSettledKey] = useState("");
++  const [deskFeature, setDeskFeature] = useState<Note | null>(null);
++  const currentRows = settledKey === requestKey;
++  const books = useMemo(() => new Map(notebooks.map(item => [item.id, item])), [notebooks]);
++  const summaries = useMemo(() => new Map(notes.map(note => [note.id, note])), [notes]);
++  const collectionBooks = useMemo(() => notebooks.filter(item => item.id !== "inbox" && !item.parent_id), [notebooks]);
++  const filtered = Boolean(query.trim() || book || filter !== "all");
++  const resultRows = rows.map(row => {
++    const newer = summaries.get(row.id);
++    return newer && newer.updated_at >= row.updated_at ? { ...row, ...newer, match_block: row.match_block, match_excerpt: row.match_excerpt } : row;
++  }).filter(note => !note.trashed);
++  const recentNotes = recent.map(item => summaries.get(item.id) || rows.find(note => note.id === item.id))
++    .filter((note): note is Note => Boolean(note && !note.trashed));
++  const candidate = recentNotes[0] || resultRows.find(note => note.favorite && ["document", "markdown", "html"].includes(note.kind))
++    || resultRows.find(note => ["document", "markdown", "html"].includes(note.kind)) || resultRows[0];
++  const knownFeature = deskFeature && (summaries.get(deskFeature.id) || resultRows.find(note => note.id === deskFeature.id) || deskFeature);
++  const featured = knownFeature && !knownFeature.trashed ? knownFeature : candidate;
++  const displayRows = filtered ? resultRows : resultRows.filter(note => note.id !== featured?.id);
++  useEffect(() => {
++    // A return visit keeps the desk's reading anchor, so its result does not disappear
++    // from under the restored keyboard focus and scroll position.
++    if (visible && currentRows && candidate && (!deskFeature || knownFeature?.trashed)) setDeskFeature(candidate);
++  }, [visible, currentRows, deskFeature, candidate?.id, knownFeature?.trashed]);
++
++  function update(patch: Partial<DeskState>) {
++    scroll.current = 0;
++    setState(previous => ({ ...previous, ...patch, scroll: 0 }));
++    setLimit(60);
++    viewport.current?.scrollTo(0, 0);
++  }
++  function remember() {
++    sessionStorage.setItem("kanso-desk", JSON.stringify({ ...state, scroll: scroll.current }));
++  }
++  useEffect(() => { remember(); }, [state]);
++  useEffect(() => {
++    const save = () => remember();
++    window.addEventListener("pagehide", save);
++    return () => window.removeEventListener("pagehide", save);
++  }, [state]);
++  useEffect(() => {
++    if (!visible) return;
++    const controller = new AbortController();
++    setError("");
++    const timer = window.setTimeout(async () => {
++      setPending(true);
++      const params = new URLSearchParams({ scope: filter === "favorites" ? "favorites" : "all", sort: "updated", limit: String(limit), q: query.trim() });
++      if (book) params.set("notebook_id", book);
++      if (!["all", "favorites"].includes(filter)) params.set("kind", filter);
++      try {
++        const result = await api<{ notes: Note[]; total: number }>("/notes?" + params, { signal: controller.signal });
++        if (controller.signal.aborted) return;
++        setRows(result.notes);
++        setTotal(result.total);
++        setSettledKey(requestKey);
++      } catch (reason) {
++        if (!controller.signal.aborted) setError((reason as Error).message);
++      } finally {
++        if (!controller.signal.aborted) setPending(false);
++      }
++    }, query.trim() ? 150 : 0);
++    return () => { controller.abort(); clearTimeout(timer); };
++  }, [visible, query, book, filter, limit, retry]);
++  useLayoutEffect(() => {
++    if (visible && !wasVisible.current) {
++      const node = viewport.current;
++      if (node) node.scrollTop = scroll.current;
++      if (lastFocus.current) requestAnimationFrame(() => {
++        node?.querySelector<HTMLButtonElement>('[data-desk-note="' + CSS.escape(lastFocus.current) + '"]')?.focus({ preventScroll: true });
++      });
++    }
++    wasVisible.current = visible;
++  }, [visible]);
++  function open(note: Note) {
++    lastFocus.current = note.id;
++    remember();
++    onOpen(note);
++  }
++  function resultKey(event: KeyboardEvent<HTMLButtonElement>) {
++    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
++    const buttons = [...(viewport.current?.querySelectorAll<HTMLButtonElement>(".desk-record-open") || [])];
++    const index = buttons.indexOf(event.currentTarget);
++    const next = event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1 : Math.min(buttons.length - 1, Math.max(0, index + (event.key === "ArrowDown" ? 1 : -1)));
++    event.preventDefault(); buttons[next]?.focus();
++  }
++  const selectedBook = books.get(book);
++  const label = query.trim() ? "搜尋結果" : selectedBook?.page?.title || selectedBook?.name || (filter === "favorites" ? "收藏" : "全部筆記");
++  return <div className="knowledge-desk" hidden={!visible} ref={viewport} onScroll={event => { scroll.current = event.currentTarget.scrollTop; }} aria-label="探索工作區">
++    <div className="desk-inner">
++      <header className="desk-heading">
++        <div className="desk-wordmark"><Compass size={20}/><h1>探索</h1></div>
++        <div className="desk-search" role="search">
++          <Search size={19}/>
++          <input ref={search} value={query} aria-label="搜尋全部知識" placeholder="搜尋筆記、概念、線索…" aria-controls="desk-results"
++            onChange={event => update({ query: event.target.value })}
++            onKeyDown={event => {
++              if (isComposingKey(event.nativeEvent)) return;
++              if (event.key === "Escape" && query) { event.preventDefault(); update({query:""}); }
++              if (event.key === "Enter" && currentRows && resultRows[0] && !error) { event.preventDefault(); open(resultRows[0]); }
++              if (event.key === "ArrowDown" && currentRows) { event.preventDefault(); viewport.current?.querySelector<HTMLButtonElement>(".desk-record-open")?.focus(); }
++            }}/>
++          {query && <button type="button" className="icon-button" aria-label="清除探索搜尋" onClick={() => { update({query:""}); search.current?.focus(); }}><X size={16}/></button>}
++        </div>
++        <button type="button" className="desk-create" aria-label="新增筆記" title="新增筆記" onClick={onCreate}><Plus size={17}/><span>新增筆記</span></button>
++      </header>
++
++      {!filtered && featured && <section className="desk-opening" aria-label="接續工作">
++        <div className="desk-feature">
++          <div className="desk-feature-top"><span>{recentNotes.some(note => note.id === featured.id) ? "接續上次的思考" : featured.favorite ? "收藏的線索" : "從這篇開始"}</span><span className="desk-feature-kind">{kindLabels[featured.kind]}</span></div>
++          <button type="button" className="desk-feature-open" data-desk-note={featured.id} onPointerEnter={() => onWarm(featured.id)} onFocus={() => onWarm(featured.id)} onClick={() => open(featured)}>
++            <h2>{featured.title || "未命名"}</h2>
++            <p>{listExcerpt(featured).slice(0, 210)}</p>
++            <span className="desk-resume-link">接著讀 <ArrowRight size={18}/></span>
++          </button>
++          <div className="desk-feature-foot">
++            <span><Folder size={13}/>{books.get(featured.notebook_id)?.name || kindLabels[featured.kind]}</span>
++            <button type="button" onClick={() => onGraph(featured.id)}><Network size={15}/>探索關聯<ArrowRight size={13}/></button>
++          </div>
++        </div>
++
++      </section>}
++
++      <section className="desk-library" aria-label="知識索引">
++        <div className="desk-index">
++          <div className="desk-index-heading">
++            <h2>{label}<span aria-live="polite">{currentRows ? total.toLocaleString("zh-TW") : ""}</span></h2>
++            <div className="desk-index-actions">
++              <select className="desk-mobile-collection" aria-label="探索筆記本" value={book} onChange={event => update({book:event.target.value})}><option value="">全部筆記本</option>{collectionBooks.map(item => <option key={item.id} value={item.id}>{item.page?.title || item.name}</option>)}</select>
++              <select aria-label="內容類型" value={filter} onChange={event => update({filter:event.target.value})}><option value="all">所有類型</option><option value="favorites">收藏</option><option value="document">筆記</option><option value="markdown">Markdown</option><option value="html">互動筆記</option><option value="canvas">白板</option><option value="database">表格</option></select>
++              <button type="button" className="desk-organize" onClick={() => onBrowse(book)} title="在筆記清單中整理">整理<ArrowRight size={14}/></button>
++            </div>
++          </div>
++          {filtered && <div className="desk-active-filters">
++            {book && <button type="button" onClick={() => update({book:""})}>{selectedBook?.page?.title || selectedBook?.name}<X size={12}/></button>}
++            {filter !== "all" && <button type="button" onClick={() => update({filter:"all"})}>{filter==="favorites"?"收藏":kindLabels[filter as Note["kind"]]}<X size={12}/></button>}
++          </div>}
++          {error && <div className="desk-error" role="alert"><span>{error}</span><button type="button" onClick={() => setRetry(value => value + 1)}>重試</button></div>}
++          <ul id="desk-results" className="desk-records" aria-label={label} aria-busy={pending || (!currentRows && !error)} data-pending={!currentRows || undefined}>
++            {displayRows.map(note => { const Icon=kindIcons[note.kind]; return <li className="desk-record" key={note.id}>
++              <button type="button" className="desk-record-open" data-desk-note={note.id} disabled={!currentRows} onPointerEnter={() => onWarm(note.id)} onFocus={() => onWarm(note.id)} onClick={() => open(note)} onKeyDown={resultKey}>
++                <span className="desk-note-icon"><NoteIcon icon={note.icon} fallback={<Icon size={19}/>}/></span>
++                <span className="desk-record-copy"><strong>{note.title || "未命名"}{note.favorite && <Star size={12} fill="currentColor" aria-label="已收藏"/>}</strong><span>{listExcerpt(note,note.match_excerpt) || kindLabels[note.kind]}</span></span>
++                <span className="desk-record-context">{!book && <span>{books.get(note.notebook_id)?.name || kindLabels[note.kind]}</span>}<time dateTime={note.updated_at}>{noteDate(note.updated_at)}</time></span>
++              </button>
++              <button type="button" className="desk-record-more icon-button" disabled={!currentRows} aria-label={"筆記操作 " + note.title} aria-haspopup="dialog" onClick={event => onMenu(note,event.currentTarget)}><MoreHorizontal size={17}/></button>
++            </li>; })}
++          </ul>
++          {!resultRows.length && !pending && currentRows && !error && <div className="desk-empty">
++            <BookOpen size={30}/>
++            <h3>{filtered ? "沒有符合的筆記" : "第一個想法，從這裡開始"}</h3>
++            {filtered ? <button type="button" onClick={() => update({query:"",book:"",filter:"all"})}>清除篩選</button> : <button type="button" onClick={onCreate}><Plus size={16}/>寫下第一篇筆記</button>}
++          </div>}
++          {pending && !resultRows.length && <div className="desk-loading" role="status">正在讀取筆記…</div>}
++          {currentRows && resultRows.length < total && <button type="button" className="desk-load-more" disabled={pending} onClick={() => setLimit(value => value + 60)}>{pending ? "載入中…" : "載入更多"}<ArrowDown size={15}/></button>}
++        </div>
++      </section>
++    </div>
++  </div>;
++}
+--- /dev/null
++++ b/src/components/knowledge-desk.css
+@@ -0,0 +1,176 @@
++/* Knowledge desk: one open page, a quiet index, and a stable way back. */
++.knowledge-desk {
++  --desk-paper:#f8f8f2;
++  --desk-ink:#263d33;
++  --desk-rule:#cfd6c8;
++  flex:1; min-width:0; min-height:0; overflow:auto; overscroll-behavior:contain;
++  background:var(--surface); scrollbar-gutter:stable; scroll-padding-block:20px;
++}
++.knowledge-desk[hidden] { display:none; }
++:root[data-theme="dark"] .knowledge-desk { --desk-paper:#222e28; --desk-ink:#e1e9de; --desk-rule:#465248; }
++.desk-inner { max-width:1320px; margin:0 auto; padding:36px clamp(24px,4.2vw,64px) 72px; }
++.desk-heading { display:flex; align-items:center; gap:24px; margin-bottom:32px; }
++.desk-wordmark { display:flex; align-items:center; gap:10px; flex:0 0 auto; color:var(--accent); }
++.desk-wordmark h1 { margin:0; font-size:25px; letter-spacing:-.04em; font-weight:630; color:var(--text); }
++.desk-search { display:flex; align-items:center; gap:11px; flex:1; min-width:0; max-width:640px; min-height:46px; padding:0 14px; border:1px solid var(--border); background:var(--surface); border-radius:8px; color:var(--muted); }
++.desk-search:focus-within { border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 10%,transparent); }
++.desk-search input { flex:1; min-width:0; border:0; background:transparent; outline:0; font-size:14px; height:44px; }
++.desk-search input::placeholder { color:var(--muted); opacity:1; }
++.desk-search > svg { flex-shrink:0; }
++.desk-create { margin-left:auto; display:flex; align-items:center; gap:6px; border:0; background:var(--accent); color:var(--accent-ink); border-radius:7px; padding:0 13px; height:38px; white-space:nowrap; font-size:13px; }
++.desk-opening { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(230px,.8fr); gap:36px; margin:0 0 42px; }
++.desk-feature { position:relative; display:flex; flex-direction:column; min-width:0; background:var(--desk-paper); border-top:3px solid var(--accent); padding:22px 26px 16px; border-radius:0 0 2px 2px; }
++.desk-feature-top { display:flex; justify-content:space-between; gap:12px; color:var(--accent); font-size:12px; font-weight:600; letter-spacing:.07em; }
++.desk-feature-kind { opacity:.75; font-weight:400; }
++.desk-feature-open { display:block; flex:1; width:100%; padding:20px 0 18px; border:0; background:transparent; border-radius:0; color:var(--desk-ink); text-align:left; }
++.desk-feature-open h2 { margin:0 0 13px; font-family:"Iowan Old Style","Noto Serif CJK TC","Songti TC","PMingLiU",ui-serif,Georgia,serif; font-size:clamp(28px,2.55vw,40px); letter-spacing:-.035em; line-height:1.35; font-weight:650; text-wrap:balance; }
++.desk-feature-open p { margin:0 0 20px; max-width:54ch; color:color-mix(in srgb,var(--desk-ink) 78%,transparent); font-size:13px; line-height:1.8; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
++.desk-resume-link { display:flex; gap:10px; align-items:center; font-size:12px; font-weight:650; color:var(--accent); }
++.desk-feature-open:hover .desk-resume-link svg { transform:translateX(4px); }
++.desk-resume-link svg { transition:transform 160ms ease-out; }
++.desk-feature-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--desk-rule); padding-top:12px; font-size:12px; color:var(--desk-ink); }
++.desk-feature-foot > span { display:flex; gap:6px; align-items:center; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; opacity:.75; }
++.desk-feature-foot button { display:flex; align-items:center; gap:6px; padding:4px 0; border:0; background:transparent; border-radius:3px; color:var(--accent); white-space:nowrap; }
++.desk-section-label { font-size:12px; color:var(--muted); font-weight:600; letter-spacing:.07em; }
++.desk-library { display:grid; grid-template-columns:166px minmax(0,1fr); gap:34px; align-items:start; }
++.desk-index { min-width:0; }
++.desk-index-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:32px; padding-bottom:13px; border-bottom:1px solid var(--border); }
++.desk-index-heading h2 { display:flex; align-items:center; gap:10px; min-width:0; font-size:14px; line-height:1.4; margin:0; font-weight:650; }
++.desk-index-heading h2 > span { font-size:12px; font-weight:400; color:var(--muted); font-variant-numeric:tabular-nums; }
++.desk-index-actions { display:flex; gap:8px; align-items:center; flex-shrink:0; }
++.desk-index-actions select { border:0; padding:4px 18px 4px 3px; color:var(--muted); background:transparent; max-width:145px; font-size:12px; border-radius:3px; }
++.desk-index-actions .desk-mobile-collection { display:none; }
++.desk-organize { display:flex; align-items:center; gap:5px; padding:4px 0 4px 7px; color:var(--muted); border:0; background:transparent; font-size:12px; }
++.desk-active-filters { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
++.desk-active-filters:has(button) { padding:10px 0 0; }
++.desk-active-filters button { display:flex; align-items:center; gap:6px; min-height:26px; border:1px solid var(--border); border-radius:4px; background:var(--surface); font-size:12px; padding:2px 6px; }
++.desk-records { list-style:none; margin:0; padding:0; }
++.desk-record { display:flex; align-items:center; border-bottom:1px solid var(--line-soft); }
++.desk-record-open { display:flex; align-items:center; flex:1; min-width:0; gap:13px; text-align:left; padding:16px 3px 16px 0; min-height:80px; border:0; border-radius:0; background:transparent; }
++.desk-record:hover { background:color-mix(in srgb,var(--hover) 65%,transparent); }
++.desk-note-icon { display:flex; align-items:center; justify-content:center; color:var(--muted); flex:0 0 25px; }
++.desk-record-copy { flex:1; min-width:0; }
++.desk-record-copy strong { display:flex; align-items:center; gap:7px; font-size:15px; font-weight:550; line-height:1.5; }
++.desk-record-copy strong svg { flex:0 0 auto; color:var(--accent); }
++.desk-record-copy > span { display:block; color:var(--muted); margin-top:5px; font-size:12px; line-height:1.55; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
++.desk-record-context { display:flex; flex-direction:column; align-items:flex-end; gap:7px; font-size:12px; color:var(--muted); min-width:72px; max-width:130px; }
++.desk-record-context > span { max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
++.desk-record-context time { font-variant-numeric:tabular-nums; }
++.desk-record-more { flex:0 0 30px; min-width:30px; width:30px; min-height:30px; height:30px; opacity:0; }
++.desk-record:hover .desk-record-more,.desk-record:focus-within .desk-record-more { opacity:1; }
++.desk-record-open:focus-visible,.desk-feature-open:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:3px; }
++.desk-records[data-pending] { opacity:.55; pointer-events:none; }
++.desk-empty { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:56px 12px; gap:15px; color:var(--muted); text-align:center; }
++.desk-empty h3 { margin:0; color:var(--text); font-size:16px; font-weight:550; }
++.desk-empty button,.desk-load-more { display:flex; align-items:center; justify-content:center; gap:7px; padding:9px 13px; background:var(--surface); border:1px solid var(--border); color:var(--accent); font-size:12px; border-radius:5px; }
++.desk-load-more { margin:24px auto 0; }
++.desk-error { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; color:var(--danger); font-size:13px; }
++.desk-error button { border:1px solid currentColor; border-radius:4px; background:transparent; padding:5px 9px; }
++.desk-loading { padding:30px 0; color:var(--muted); }
++.brand-home { display:flex; align-items:center; gap:8px; border:0; padding:0; background:transparent; font:inherit; letter-spacing:inherit; text-align:left; }
++.workspace.desk-open .content-toolbar .desktop-pane-toggle[aria-label="展開筆記清單"] { display:none; }
++.workspace.desk-open .content-toolbar .mobile-back { display:none; }
++.desk-mobile-menu { display:none; }
++@media (max-width:1100px) {
++  .desk-inner { padding:28px 28px 60px; }
++  .desk-heading { gap:16px; }
++  .desk-opening { gap:24px; grid-template-columns:minmax(0,1fr) minmax(210px,.7fr); }
++  .desk-feature { padding:18px 22px 13px; }
++  .desk-feature-open h2 { font-size:30px; }
++  .desk-library { grid-template-columns:138px minmax(0,1fr); gap:24px; }
++  .desk-record-context { min-width:50px; }
++}
++@media (max-width:760px) {
++  .knowledge-desk { scrollbar-gutter:auto; }
++  .desk-inner { padding:16px 20px 32px; }
++  .desk-heading { display:grid; grid-template-columns:1fr auto; gap:15px 12px; margin-bottom:22px; }
++  .desk-wordmark h1 { font-size:24px; }
++  .desk-wordmark > svg { width:18px; }
++  .desk-search { grid-column:1/-1; grid-row:2; min-height:44px; padding:0 12px; }
++  .desk-search input { font-size:16px; height:42px; }
++  .desk-create { grid-column:2; grid-row:1; height:36px; padding:0 9px; font-size:12px; }
++  .desk-opening { display:block; margin-bottom:26px; }
++  .desk-feature { padding:16px 20px 12px; }
++  .desk-feature-top { font-size:12px; }
++  .desk-feature-open { padding:14px 0 13px; }
++  .desk-feature-open h2 { font-size:27px; line-height:1.4; margin-bottom:11px; }
++  .desk-feature-open p { font-size:12px; line-height:1.7; margin-bottom:15px; }
++  .desk-feature-foot { font-size:12px; padding-top:8px; }
++  .desk-feature-foot button { min-height:30px; }
++  .desk-library { display:block; }
++  .desk-index-heading { flex-wrap:wrap; gap:8px; padding-bottom:8px; }
++  .desk-index-heading h2 { font-size:14px; }
++  .desk-index-actions { gap:4px; }
++  .desk-index-actions .desk-mobile-collection { display:block; max-width:116px; }
++  .desk-index-actions select { min-height:36px; font-size:12px; max-width:98px; padding-right:12px; }
++  .desk-organize { padding:7px 0 7px 5px; min-height:36px; font-size:12px; }
++  .desk-organize svg { display:none; }
++  .desk-record-open { gap:10px; padding:15px 0; min-height:85px; }
++  .desk-record-copy strong { font-size:15px; display:block; }
++  .desk-record-copy strong svg { margin-left:5px; }
++  .desk-record-copy > span { font-size:12px; margin-top:5px; }
++  .desk-record-context { display:none; }
++  .desk-note-icon { flex-basis:22px; }
++  .desk-record-more { opacity:1; flex-basis:32px; min-width:32px; width:32px; min-height:44px; height:44px; }
++  .desk-mobile-menu { display:flex; }
++  .workspace.desk-open .content-toolbar .history-control { display:none; }
++  .workspace.desk-open .content-toolbar .graph-location { display:none; }
++}
++@media(max-width:760px) and (max-height:650px) {
++  .desk-inner { padding-top:12px; }
++  .desk-heading { gap:10px; margin-bottom:16px; }
++  .desk-feature { padding:12px 17px 8px; }
++  .desk-feature-open h2 { font-size:24px; margin-bottom:8px; }
++  .desk-feature-open p { -webkit-line-clamp:1; margin-bottom:10px; }
++  .desk-feature-open { padding:10px 0; }
++  .desk-opening { margin-bottom:20px; }
++}
++@media(prefers-reduced-motion:reduce) { .knowledge-desk *, .knowledge-desk *::before { transition:none!important; } }
++
++@media (max-width:760px) {
++  .workspace.desk-open .content-toolbar .graph-location { display:flex; flex:1; font-size:15px; color:var(--text); font-weight:600; }
++  .desk-heading { display:flex; gap:10px; margin-bottom:20px; }
++  .desk-wordmark { display:none; }
++  .desk-search { flex:1; }
++  .desk-create { flex:0 0 44px; width:44px; height:44px; padding:0; justify-content:center; }
++  .desk-create span { display:none; }
++  .desk-feature-open h2 { font-size:25px; }
++}
++
++/* One source of navigation: the sidebar; the desk gives its width to notes. */
++.desk-create { display:none; }
++.workspace.nav-hidden .desk-create { display:flex; }
++.desk-search { max-width:none; }
++.desk-opening { display:block; margin-bottom:30px; }
++.desk-feature { padding:20px 26px 14px; }
++.desk-feature-open { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,.8fr); column-gap:42px; align-items:center; padding:18px 0; }
++.desk-feature-open h2 { grid-column:1; grid-row:1/3; margin:0; max-width:22ch; }
++.desk-feature-open p { grid-column:2; grid-row:1; -webkit-line-clamp:3; max-width:none; margin:0 0 13px; font-size:14px; }
++.desk-resume-link { grid-column:2; grid-row:2; }
++.desk-library { display:block; }
++.desk-index-actions .desk-mobile-collection { display:block; max-width:160px; }
++.desk-record-open { min-height:76px; }
++@media(max-width:760px) {
++  .desk-create { display:flex; }
++  .desk-feature { padding:16px 20px 12px; }
++  .desk-feature-open { display:block; padding:14px 0 13px; }
++  .desk-feature-open h2 { max-width:none; margin:0 0 11px; }
++  .desk-feature-open p { -webkit-line-clamp:2; font-size:12px; margin:0 0 15px; }
++  .desk-opening { margin-bottom:22px; }
++  .desk-index-actions .desk-mobile-collection { max-width:115px; }
++  .desk-record-open { min-height:85px; }
++}
++@media(max-width:760px) and (max-height:650px) {
++  .desk-feature { padding:12px 17px 8px; }
++  .desk-feature-open { padding:10px 0; }
++  .desk-feature-open h2 { margin-bottom:8px; }
++  .desk-feature-open p { -webkit-line-clamp:1; margin-bottom:10px; }
++}
++
++@media(min-width:761px) {
++  .desk-feature { padding:16px 26px 12px; }
++  .desk-feature-open { padding:14px 0; }
++  .desk-feature-open p { -webkit-line-clamp:2; }
++  .desk-opening { margin-bottom:24px; }
++  .desk-record-open { padding-block:13px; min-height:72px; }
++}
+--- /dev/null
++++ b/tests/knowledge-desk.browser.mjs
+@@ -0,0 +1,94 @@
++import assert from "node:assert/strict";
++import { mkdtemp, mkdir, rm } from "node:fs/promises";
++import { tmpdir } from "node:os";
++import { join, resolve } from "node:path";
++import { chromium, expect } from "@playwright/test";
++import { startKanso } from "../server/index.mjs";
++
++delete process.env.KANSO_ACCESS_TOKEN;
++const dir = await mkdtemp(join(tmpdir(), "kanso-knowledge-desk-"));
++const evidence = resolve("artifacts/knowledge-desk");
++await mkdir(evidence, { recursive: true });
++const app = await startKanso({ dataDir: dir, host: "127.0.0.1", port: 0, previewPort: 0, seed: false });
++const book = app.ctx.createNotebook({ id: "desk-book", name: "研究" });
++for (let i = 0; i < 28; i++) {
++  app.ctx.createNote({
++    id: "desk-" + i, title: i === 0 ? "接續閱讀的來源" : "研究筆記 " + i,
++    kind: "document", notebook_id: book.id, favorite: i === 0,
++    content: { blocks: [{ id: "text-" + i, type: "paragraph", content: "留下可以重新啟動思考的問題與證據。" }] },
++  });
++  app.ctx.db.prepare("update notes set updated_at=? where id=?").run(new Date(Date.UTC(2026, 11, 1) - i * 60000).toISOString(), "desk-" + i);
++}
++const browser = await chromium.launch();
++const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, serviceWorkers: "block" });
++const errors = [];
++page.on("pageerror", error => errors.push(error.message));
++try {
++  await page.goto("http://127.0.0.1:" + app.port + "/");
++  await expect(page).toHaveURL(/view=home/);
++  await expect(page.locator(".desk-records")).toHaveAttribute("aria-busy", "false");
++  const feature = await page.locator(".desk-feature-open h2").innerText();
++  const destination = page.locator('.desk-record-open[data-desk-note="desk-27"]');
++  await destination.scrollIntoViewIfNeeded();
++  const scroll = await page.locator(".knowledge-desk").evaluate(element => element.scrollTop);
++  await destination.click();
++  await expect(page.getByLabel("筆記標題", { exact: true })).toHaveValue("研究筆記 27");
++  await page.getByRole("button", { name: "上一頁", exact: true }).click();
++  await expect(page.locator(".desk-records")).toHaveAttribute("aria-busy", "false");
++  await expect(destination).toBeFocused();
++  await expect(page.locator(".desk-feature-open h2")).toHaveText(feature);
++  assert.equal(await page.locator(".knowledge-desk").evaluate(element => element.scrollTop), scroll);
++  assert.ok(await destination.evaluate(element => {
++    const box = element.getBoundingClientRect(), view = element.closest(".knowledge-desk").getBoundingClientRect();
++    return box.top >= view.top && box.bottom <= view.bottom;
++  }));
++  console.log("PASS scrolled return retains the original result, focus and reading anchor");
++
++  const search = page.getByLabel("搜尋全部知識");
++  await search.fill("研究筆記 17");
++  await expect(page.locator(".desk-record-open")).toHaveCount(1);
++  await expect(page.locator(".desk-records")).toHaveAttribute("aria-busy", "false");
++  await search.dispatchEvent("keydown", { key: "Enter", code: "Enter", isComposing: true, bubbles: true });
++  await expect(page).toHaveURL(/view=home/);
++  await search.press("ArrowDown");
++  await expect(page.locator(".desk-record-open")).toBeFocused();
++  await page.keyboard.press("Enter");
++  await expect(page.getByLabel("筆記標題", { exact: true })).toHaveValue("研究筆記 17");
++  await page.getByLabel("筆記標題", { exact: true }).fill("研究筆記 17：已整理");
++  await page.locator(".brand-home").click();
++  await expect(search).toHaveValue("研究筆記 17");
++  await expect(page.locator(".desk-record-open")).toContainText("研究筆記 17：已整理");
++  await expect(page.locator(".desk-record-open")).toBeFocused();
++  await page.reload();
++  await expect(search).toHaveValue("研究筆記 17");
++  await expect(page.locator(".desk-records")).toHaveAttribute("aria-busy", "false");
++  await expect(page.locator(".desk-record-open")).toHaveCount(1);
++  await expect(page.locator(".desk-record-open")).toContainText("研究筆記 17：已整理");
++  console.log("PASS IME, keyboard opening, edited return and reload persistence");
++
++  await page.setViewportSize({ width: 390, height: 600 });
++  await page.locator(".desk-record-open").click();
++  await expect(page.getByRole("button", { name: "返回探索", exact: true })).toBeVisible();
++  await page.getByRole("button", { name: "返回探索", exact: true }).click();
++  await expect(search).toHaveValue("研究筆記 17");
++  await search.fill("沒有這一篇");
++  await expect(page.locator(".desk-empty")).toContainText("沒有符合的筆記");
++  await page.locator(".desk-empty").getByRole("button", { name: "清除篩選" }).click();
++  await expect(search).toHaveValue("");
++  const create = page.locator(".desk-create");
++  await expect(create).toHaveAccessibleName("新增筆記");
++  assert.ok(await create.evaluate(element => {
++    const b = element.getBoundingClientRect(), hit = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
++    return b.width >= 44 && b.height >= 44 && !!hit && (element === hit || element.contains(hit));
++  }));
++  await page.screenshot({ path: join(evidence, "short-phone.png") });
++  console.log("PASS short-phone return, empty-result recovery and named touch action");
++  assert.deepEqual(errors, []);
++} catch (error) {
++  await page.screenshot({ path: join(evidence, "failure.png") }).catch(() => {});
++  throw error;
++} finally {
++  await browser.close();
++  await app.close();
++  await rm(dir, { recursive: true, force: true });
++}

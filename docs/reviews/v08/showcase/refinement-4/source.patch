@@ -1,0 +1,21 @@
+--- before/app.js
++++ after/app.js
+@@ -90,6 +90,9 @@
+ }
+ function renderRoute() {
+  const url=new URL(location.href), view=url.searchParams.get('view')==='plan'?'plan':'programme',id=url.searchParams.get('film');
++ const requestedRoom=url.searchParams.get('room');
++ const nextRoom=films.some(f=>f.room===requestedRoom)?requestedRoom:'all';
++ if(nextRoom!==currentRoom){currentRoom=nextRoom;$('#room-filter').value=currentRoom;renderFilms();}
+  const changed=view!==currentView;
+  if(changed&&currentView==='programme')programmeScroll=window.scrollY;
+  currentView=view;
+@@ -115,7 +118,7 @@
+  else if(control.dataset.keep){const next=new Set(saved);next.delete(control.dataset.drop);if(commit(next,'Kept '+filmById(control.dataset.keep).title+'.')) {const target=document.querySelector('[data-planned="'+control.dataset.keep+'"] a');target?.focus({preventScroll:true});}}
+  else if(control.hasAttribute('data-retry-load')){readSaved();renderAll();document.querySelector('#plan-content button')?.focus();}
+ });
+-$('#room-filter').addEventListener('change',e=>{currentRoom=e.target.value;renderFilms();});
++$('#room-filter').addEventListener('change',e=>route({room:e.target.value==='all'?null:e.target.value}));
+ $('#close-dialog').addEventListener('click',()=>route({film:null},true));
+ $('#film-dialog').addEventListener('cancel',e=>{e.preventDefault();route({film:null},true);});
+ $('#film-dialog').addEventListener('keydown',e=>{

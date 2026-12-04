@@ -1,83 +1,51 @@
-# Charts: make the decision legible
+# Charts: make a useful comparison visible
 
-## Identify the question
+## Choose the representation from the decision
 
-Write the question the chart should answer in plain language.
-Choose the chart and controls from that question.
+Write the question in ordinary language before drawing a chart. Identify the measurement: total, instantaneous sample, duration, event, distribution, estimate, or derived ratio. The representation must preserve that meaning.
 
-| Question | Useful starting point |
-|---|---|
-| How did a value change over time? | Line or area chart with a readable time axis |
-| Which categories are larger? | Sorted bars with comparable baselines |
-| How does a value compare with a target? | Value plus explicit target and gap |
-| Where are events clustered? | Timeline, heatmap, or spatial view matching the data |
-| How uncertain is the estimate? | Interval, distribution, or clearly explained range |
-| How are observations distributed? | Histogram with explicit bins or a compact distribution plot |
-| How do two measurements relate? | Scatter plot with units and identified observations |
+| The person needs to know… | First representation to investigate | What must remain explicit |
+|---|---|---|
+| How much activity happened each day? | Aligned vertical bars | Zero baseline, daily total, missing days, selected day |
+| Is a measurement unusual for this person? | Observation marks against a personal reference interval | Units, interval definition, enough underlying history, missingness |
+| When did states change and how long did they last? | Segmented time lane or hypnogram | Actual start/end, gaps, state order, total duration |
+| Which categories contribute most? | Sorted bars or aligned small multiples | Common baseline, denominator, meaningful ordering |
+| Does a continuous signal rise or fall? | Line with honest gaps | Sample times, scale, interpolation policy |
+| How do sessions or conditions differ? | Adjacent distributions or paired marks | Comparable samples, units, spread, selection |
+| Where does the selected value sit? | Dot or bullet on a labeled range | Current value, reference/target, unit, direction |
+| Which events overlap? | Aligned interval lanes | Shared time axis, exact overlap and available action |
+| How are quantities related? | Scatter or linked small multiples | Units, sample identity, observations rather than causal claims |
 
-Keep decoration subordinate to comparison.
-Use the simplest chart that preserves the relevant relationships.
+Prefer a line when continuity carries meaning. Daily totals, sleep stages and independent observations deserve their own structure. Avoid smoothing that implies measurements between samples. Treat reference ranges as product data with a defined method; do not invent a physiological threshold or clinical interpretation.
 
-## Show enough context to interpret the value
+For a substantial redesign, render two encodings with the same data. Ask a concrete reading question in both: identify the selected day, compare it with a neighbor, find the missing interval, or locate an overlap. Choose the one that makes the answer easiest to see at the supported size. Preserve the chosen dataset and question in evidence.
 
-Include units, time range, aggregation, and meaningful labels.
-Identify the source and update time where freshness or provenance affects the decision.
-Show the active filters near the chart or in its existing toolbar.
+## Compose a reading instrument
 
-Keep zero, missing, unavailable, and not-yet-loaded values distinct.
-Represent gaps in a time series honestly.
-Use a visible indication when a value is estimated.
-Explain whether a daily value is a total, mean, maximum, or other aggregate.
+Place the selected value, unit and date together. Make the plot large enough for the relationships it exists to reveal; give its marks more contrast than its grid. Use direct labels or a compact legend at the point of comparison. Express an important interval through aligned geometry, then label it. Use a small multiple when several series have different scales.
 
-Place thresholds where users can compare against them.
-Give threshold labels a unit and scope.
-Expose the relevant time zone when it could change interpretation.
+Match visual emphasis to the user's question. A giant single number earns its size when the decision is about that number. A comparison task needs the comparison at the same visual level. Surrounding cards should not consume more space than the useful chart.
 
-## Choose scales deliberately
+Keep the active range and relevant actions in the existing toolbar. Expose provenance or calculation detail at the existing detail entry when it helps a decision; respect the product's preference for a clean default surface. Use plain units and dates as primary UI, with no implementation notes. On a phone, show the important relationship before secondary summaries. Give the chart a useful short-screen height, readable labels and a touch path.
 
-Use comparable scales for charts intended for direct comparison.
-Use a zero baseline for ordinary magnitude bar comparisons.
-When a nonzero line-chart range makes small changes useful to inspect, keep the scale clear.
-Explain log scales and other transformations in the nearby context.
+## Own one consistent data scope
 
-Avoid dual axes unless the relationship is necessary and the series are unambiguous.
-Keep color assignments consistent across views.
-Use labels, line patterns, shapes, or direct annotations in addition to color where needed.
+Define the selected metric, range, timezone, aggregation, record identity and selected date in one state owner. Derive the plotted marks, main value, detail destination, accessible values and export from that scope. A click must update the whole selected observation, including the date used by related detail links.
 
-## Make the chart usable
+Distinguish zero, missing, loading and unavailable. A missing day stays visible as a gap or an explicit empty selection. Keep a selected guide or mark visible after hover ends. A period anchor is the period's end; a selected observation has its own date.
 
-Expose the meaningful value on keyboard focus or through an accessible table or summary.
-Keep hover details inside the viewport.
-Allow touch users to inspect the same data.
-Make selected ranges and filters visible.
+Use zero for ordinary magnitude bars. For nonzero continuous scales, label endpoints clearly and keep paired plots comparable. Do not apply two unrelated axes merely to fit more data into one picture. When comparing proportions, preserve the same denominator. Weight aggregates deliberately; test a mean against known source records rather than averaging averages by default.
 
-When clicking a chart selects an observation, update the primary value, date, source, and related detail destinations together. Keep a marker or guide visible after the pointer leaves. Support touch and keyboard selection.
+Keep event timestamps and display timezone consistent across midnight. Duration is elapsed time; it is not a subtraction of ambiguous displayed clock strings. Check first/last included records and an interval crossing a day boundary.
 
-Label a period anchor as the period's end; show the selected observation's date with its value. When the selected day is missing, show that absence and keep related actions on the selected day.
+## Make inspection work with pointer, touch and keyboard
 
-When clicking a chart opens detail, preserve the chart's range and selection on return.
-When a legend toggles a series, distinguish hidden from absent data.
-For zoom and pan, provide a clear reset route.
+A meaningful mark can be selected or read with a keyboard, through a visible list, or through an accessible data view appropriate to the task. Touch reveals the same observation as hover. Keep details within the viewport and preserve the range and selection when returning from a record.
 
-## Test data meaning
+For interval inspection, retain the shared time axis while opening a detail. For multiple series, distinguish hidden from absent data. For zoom/pan, expose a clear reset in the chart's existing control group. Provide a useful focus indicator without duplicating every plot label in the visible UI.
 
-Check a known record against the plotted value.
-Try the smallest supported data set, a missing interval, a zero, and a large value.
-Check time-zone boundaries when the data uses dates.
-Verify filters change the graph, related totals, accessible table, and export from the same selected data.
-Check the denominator of percentages and averages. An average of daily averages requires a deliberate weighting choice; show the aggregation that matches the question.
-Keep event time and display time zone explicit at date boundaries. Test the first and last included record.
+## Verify the decision, data and result
 
-Compare each chart with the question it serves.
-Remove charts that repeat a number without adding comparison, distribution, or trend.
-Merge duplicated filters into the existing chart toolbar.
+Use a fixture containing a zero, a missing value, an outlier and a boundary record. Check known values through the plot, summary, detail and export. Resize an already selected chart; change range; open detail and return. Confirm that each step retains the expected record identity.
 
-## Evaluate the result
-
-Use the same data, time window, series, viewport, and scale when comparing versions.
-Report changes such as:
-"The unit and selected period stay visible while the chart scrolls."
-"Missing observations appear as gaps, and the tooltip identifies the last update."
-
-Use actual output for any numerical claim.
-For a designed example, label the data and scenario where the comparison is presented.
+Record matched before/after viewports, data, range and initial state. Measure the relevant gain: fewer lookups to compare two observations, accurate overlap detection, the complete plot available in the first frame, or repeated task completion time. Keep chart-reading correctness and visual preference visible in the review. A bar-vs-line decision is accepted by the question it helps answer, not by a fashionable style.

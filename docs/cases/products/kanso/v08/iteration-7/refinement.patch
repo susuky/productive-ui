@@ -1,0 +1,227 @@
+--- a/src/components/CanvasEditor.tsx
++++ b/src/components/CanvasEditor.tsx
+@@ -206,6 +206,8 @@
+   workspaceNotes.current = notes;
+   const initial = useRef<any>(null);
+   const restoredViewport = useRef(false);
++  const manualViewport = useRef(false);
++  const pointerViewport = useRef<{ scrollX: number; scrollY: number; zoom: number } | null>(null);
+   const localOrigin = useRef({});
+   const viewportSaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+   useEffect(() => {
+@@ -217,7 +219,9 @@
+       try {
+         const saved = localStorage.getItem("kanso-canvas-view-" + note.id);
+         restoredViewport.current = Boolean(saved);
+-        savedView = JSON.parse(saved || "{}");
++        const { manual = false, ...viewport } = JSON.parse(saved || "{}");
++        manualViewport.current = manual;
++        savedView = viewport;
+       } catch {}
+       try {
+         savedLibrary = JSON.parse(localStorage.getItem(libraryKey) || "[]");
+@@ -329,34 +333,49 @@
+     const observer = new ResizeObserver(() => {
+       const nextWidth = host.clientWidth, nextHeight = host.clientHeight;
+       if (!nextWidth || !nextHeight || (Math.abs(nextWidth - width) < 20 && Math.abs(nextHeight - height) < 20)) return;
+-      width = nextWidth;
+-      height = nextHeight;
++      const previousWidth = width, previousHeight = height;
+       cancelAnimationFrame(frame);
+       frame = requestAnimationFrame(() => {
++        width = nextWidth;
++        height = nextHeight;
+         const state = drawing.getAppState();
++        if (manualViewport.current) {
++          // Keep the user's world center and zoom when the available surface changes.
++          drawing.updateScene({ appState: {
++            scrollX: state.scrollX + (nextWidth - previousWidth) / (2 * state.zoom.value),
++            scrollY: state.scrollY + (nextHeight - previousHeight) / (2 * state.zoom.value),
++          }, captureUpdate: CaptureUpdateAction.NEVER });
++          return;
++        }
+         const content = drawing.getSceneElements();
+         const selected = content.filter((el:any) => state.selectedElementIds[el.id]);
+-        const bounds = host.getBoundingClientRect();
+-        const visible = content.some((el:any) => {
+-          const start = sceneCoordsToViewportCoords({sceneX:el.x,sceneY:el.y},state);
+-          const end = sceneCoordsToViewportCoords({sceneX:el.x+el.width,sceneY:el.y+el.height},state);
+-          return end.x > bounds.left+16 && start.x < bounds.right-16 && end.y > bounds.top+16 && start.y < bounds.bottom-16;
+-        });
+-        if (selected.length || !visible && content.length) fit(selected.length ? selected : content);
++        fit(selected.length ? selected : content);
+       });
+     });
+     observer.observe(host);
+     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+   }, [drawing]);
++  function persistViewport(state: any) {
++    setLocalPreference("kanso-canvas-view-" + note.id, JSON.stringify({
++      scrollX: state.scrollX, scrollY: state.scrollY, zoom: state.zoom, manual: manualViewport.current,
++    }));
++  }
++  function finishViewportGesture() {
++    const start = pointerViewport.current;
++    pointerViewport.current = null;
++    if (!start || !drawing) return;
++    const state = drawing.getAppState();
++    if (state.scrollX !== start.scrollX || state.scrollY !== start.scrollY || state.zoom.value !== start.zoom) {
++      manualViewport.current = true;
++      persistViewport(state);
++    }
++  }
+   useEffect(() => {
+     if (!drawing) return;
+     const saveView = () => {
+       if (viewportSaveTimer.current) clearTimeout(viewportSaveTimer.current);
+       viewportSaveTimer.current = null;
+-      const state = drawing.getAppState();
+-      setLocalPreference("kanso-canvas-view-" + note.id, JSON.stringify({
+-        scrollX: state.scrollX, scrollY: state.scrollY, zoom: state.zoom,
+-      }));
++      persistViewport(drawing.getAppState());
+     };
+     window.addEventListener("pagehide", saveView);
+     return () => {
+@@ -383,14 +402,7 @@
+     if (viewportSaveTimer.current) clearTimeout(viewportSaveTimer.current);
+     viewportSaveTimer.current = setTimeout(() => {
+       viewportSaveTimer.current = null;
+-      setLocalPreference(
+-        "kanso-canvas-view-" + note.id,
+-        JSON.stringify({
+-          scrollX: state.scrollX,
+-          scrollY: state.scrollY,
+-          zoom: state.zoom,
+-        }),
+-      );
++      persistViewport(state);
+     }, 200);
+     session.doc.transact(() => {
+       for (const el of next) {
+@@ -617,6 +629,7 @@
+         captureUpdate: CaptureUpdateAction.IMMEDIATELY,
+       });
+       {
++        manualViewport.current = false;
+         drawing.scrollToContent(
+           neighbors.length ? [neighbors[neighbors.length - 1], ...additions] : additions,
+           {
+@@ -748,6 +761,7 @@
+         appState: { selectedElementIds: {} },
+         captureUpdate: CaptureUpdateAction.IMMEDIATELY,
+       });
++      manualViewport.current = false;
+       drawing.scrollToContent(graphElements, {
+         fitToViewport: true,
+         viewportZoomFactor: 0.82,
+@@ -762,7 +776,7 @@
+     <section className={"canvas-editor" + (drawingTools ? " drawing-tools-open" : "") + (source ? " has-source" : "")}>
+       <div className="canvas-tools">
+         {source && <button className="canvas-open-source" onClick={() => onOpenNote(source.noteId, source.blockId)}
+-          title={notes.find(n => n.id === source.noteId)?.title}><ArrowUpRight size={16}/><span>開啟原筆記</span></button>}
++          title={notes.find(n => n.id === source.noteId)?.title} aria-label="開啟原筆記"><ArrowUpRight size={16}/><span>原筆記</span></button>}
+         <button onClick={() => setPicker(true)} disabled={!drawing} title="插入筆記" aria-label="插入筆記">
+           <FilePlus2 size={16}/><span>插入筆記</span>
+         </button>
+@@ -771,9 +785,12 @@
+           <div className="popover-menu">
+             <button onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); addStickyNote(); }} disabled={!drawing}><StickyNote size={16}/>便條貼</button>
+             <button onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); void addGraph(); }} disabled={!drawing}><Network size={16}/>{source ? "插入關聯圖" : "插入圖譜"}</button>
+-            <button onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); drawing?.scrollToContent(undefined, {fitToViewport:true,viewportZoomFactor:0.82,maxZoom:1}); }} disabled={!drawing}><Scan size={16}/>顯示全部內容</button>
+           </div>
+         </details>
++        <button type="button" aria-label="顯示全部內容" title="顯示全部內容" disabled={!drawing} onClick={() => {
++          manualViewport.current = false;
++          drawing?.scrollToContent(undefined, {fitToViewport:true,viewportZoomFactor:0.82,maxZoom:1});
++        }}><Scan size={17}/></button>
+         <button className="canvas-drawing-toggle" type="button" aria-label={drawingTools ? "收合繪圖工具" : "展開繪圖工具"} title="繪圖工具" aria-pressed={drawingTools}
+           onClick={() => { setDrawingTools(value => !value); if (drawingTools) drawing?.setActiveTool({type:"selection"}); }}><PencilRuler size={17}/><span>繪圖</span></button>
+         <button type="button" aria-label="白板操作" title="白板操作" aria-haspopup="menu" disabled={!drawing} onClick={openCanvasMenu}><MoreHorizontal size={17}/></button>
+@@ -792,7 +809,20 @@
+           {error}
+         </div>
+       )}
+-      <div className="canvas-stage" ref={stage} onKeyDown={event => {
++      <div className="canvas-stage" ref={stage}
++        onPointerDownCapture={() => {
++          if (!drawing) return;
++          const state = drawing.getAppState();
++          pointerViewport.current = { scrollX: state.scrollX, scrollY: state.scrollY, zoom: state.zoom.value };
++        }}
++        onPointerUpCapture={finishViewportGesture}
++        onPointerCancelCapture={finishViewportGesture}
++        onWheelCapture={event => { if (event.target instanceof HTMLCanvasElement) manualViewport.current = true; }}
++        onClickCapture={event => { if ((event.target as Element).closest(".zoom-actions")) manualViewport.current = true; }}
++        onKeyDownCapture={event => {
++          if (["+", "-", "="].includes(event.key) && !(event.target as Element).closest("input,textarea,[contenteditable=true]")) manualViewport.current = true;
++        }}
++        onKeyDown={event => {
+         if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) {
+           if ((event.target as Element).closest("input,textarea,[contenteditable=true]")) return;
+           event.preventDefault(); event.stopPropagation(); openCanvasMenu();
+--- a/src/components/BlockEditor.tsx
++++ b/src/components/BlockEditor.tsx
+@@ -841,6 +841,62 @@
+       window.removeEventListener("pagehide", save);
+     };
+   }, [editor, note.id]);
++  useLayoutEffect(() => {
++    const view = editor.prosemirrorView;
++    const surface = view.dom.closest<HTMLElement>(".note-workspace");
++    if (!surface) return;
++    const viewport = window.visualViewport;
++    let frame = 0, caretWasVisible = false;
++    const caret = () => {
++      const selection = view.dom.ownerDocument.getSelection();
++      if (view.isDestroyed || !view.hasFocus() || !selection?.focusNode || !view.dom.contains(selection.focusNode)) return null;
++      return view.coordsAtPos(view.posAtDOM(selection.focusNode, selection.focusOffset));
++    };
++    const visibleBounds = () => {
++      const box = surface.getBoundingClientRect();
++      const top = viewport?.offsetTop || 0;
++      return {
++        top: Math.max(box.top, top) + (parseFloat(getComputedStyle(surface).scrollPaddingTop) || 0) + 8,
++        bottom: Math.min(box.bottom, top + (viewport?.height || window.innerHeight)) - 16,
++      };
++    };
++    const rememberVisibility = () => {
++      if (frame) return;
++      const rect = caret(), bounds = visibleBounds();
++      caretWasVisible = Boolean(rect && rect.top >= bounds.top && rect.bottom <= bounds.bottom);
++    };
++    const resized = () => {
++      const followCaret = caretWasVisible;
++      cancelAnimationFrame(frame);
++      frame = requestAnimationFrame(() => {
++        frame = requestAnimationFrame(() => {
++          frame = 0;
++          const rect = followCaret && caret();
++          if (rect) {
++            const bounds = visibleBounds();
++            const delta = rect.bottom > bounds.bottom ? rect.bottom - bounds.bottom
++              : rect.top < bounds.top ? rect.top - bounds.top : 0;
++            if (delta) surface.scrollTop += delta;
++          }
++          rememberVisibility();
++        });
++      });
++    };
++    rememberVisibility();
++    view.dom.addEventListener("focus", rememberVisibility);
++    view.dom.ownerDocument.addEventListener("selectionchange", rememberVisibility);
++    surface.addEventListener("scroll", rememberVisibility, { passive: true });
++    window.addEventListener("resize", resized);
++    viewport?.addEventListener("resize", resized);
++    return () => {
++      cancelAnimationFrame(frame);
++      view.dom.removeEventListener("focus", rememberVisibility);
++      view.dom.ownerDocument.removeEventListener("selectionchange", rememberVisibility);
++      surface.removeEventListener("scroll", rememberVisibility);
++      window.removeEventListener("resize", resized);
++      viewport?.removeEventListener("resize", resized);
++    };
++  }, [editor]);
+   useLayoutEffect(() => {
+     const block = blockId && editor.getBlock(blockId);
+     if (block && editor.schema.blockSchema[block.type].content === "inline")

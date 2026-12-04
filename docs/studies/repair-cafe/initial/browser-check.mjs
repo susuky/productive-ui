@@ -1,0 +1,16 @@
+import {chromium} from '/home/nvidia/ping/productive-ui/node_modules/playwright/index.mjs';
+import {auditInterface} from './.agents/skills/productive-ui/scripts/audit-interface.mjs';
+import {measureWorkspace} from './.agents/skills/productive-ui/scripts/measure-workspace.mjs';
+import fs from 'node:fs/promises';
+const ROOT='/tmp/productive-ui-v08-novice/repair-cafe';
+const {port}=JSON.parse(await fs.readFile(ROOT+'/server.json','utf8'));
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const context=await browser.newContext({viewport:{width:1365,height:1000},acceptDownloads:true});
+const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+await page.goto(`http://127.0.0.1:${port}`);await page.screenshot({path:ROOT+'/evidence/composition-a-desktop.png'});
+const defaultAudit=await page.evaluate(auditInterface);const geometry=await page.evaluate(measureWorkspace,{workspace:'.workspace',records:'.session',text:'.session h3'});
+await page.goto(`http://127.0.0.1:${port}/development/composition-b.html`);await page.screenshot({path:ROOT+'/evidence/composition-b-desktop.png'});
+await page.locator('[data-edit="s1"]').first().click();await page.screenshot({path:ROOT+'/evidence/composition-b-active.png'});await page.getByRole('button',{name:'Cancel',exact:true}).click();
+await page.goto(`http://127.0.0.1:${port}`);await page.locator('[data-edit="s1"]').click();await page.screenshot({path:ROOT+'/evidence/composition-a-active.png'});await page.getByRole('button',{name:'Cancel',exact:true}).click();
+await page.setViewportSize({width:390,height:844});await page.screenshot({path:ROOT+'/evidence/phone-initial.png'});const phoneAudit=await page.evaluate(auditInterface);
+await fs.writeFile(ROOT+'/evidence/initial-check.json',JSON.stringify({defaultAudit,phoneAudit,geometry,errors},null,2));await browser.close();console.log('Initial screenshots, both compositions and audits complete');

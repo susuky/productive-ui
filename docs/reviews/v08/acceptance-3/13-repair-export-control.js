@@ -1,0 +1,1 @@
+const r={};for(const k of ['evolved','continued'])r[k]=await pages[k].locator('summary').allTextContents();return r;

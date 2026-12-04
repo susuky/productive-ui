@@ -1,0 +1,62 @@
+ Image kanso:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 490B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 741B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#3 DONE 0.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 274B done
+#4 DONE 0.0s
+
+#5 [1/9] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#5 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 65.27kB 0.0s done
+#6 DONE 0.0s
+
+#7 [4/9] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [5/9] RUN npm ci --loglevel=error
+#8 CACHED
+
+#9 [7/9] COPY --chown=node:node . .
+#9 CACHED
+
+#10 [2/9] WORKDIR /app
+#10 CACHED
+
+#11 [6/9] RUN npx playwright install --with-deps chromium
+#11 CACHED
+
+#12 [3/9] RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ ca-certificates poppler-utils tesseract-ocr tesseract-ocr-chi-tra dbus gnome-keyring libsecret-tools && rm -rf /var/lib/apt/lists/*
+#12 CACHED
+
+#13 [8/9] RUN npm run build
+#13 CACHED
+
+#14 [9/9] RUN mkdir -p /data && chown node:node /data
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:0d64c36c8cf32bfd764163093b47af846c24bf6de1b96821402515b77cbfb856 done
+#15 exporting config sha256:ac9114f8994716ca973bb5cf4fde7a995b8d540fe6b5ffaa41ba79369a28e244 done
+#15 exporting attestation manifest sha256:8c4ea38df3016dec80d68334cb344406b074f805b838db97b66d0b6b377b62f2 0.1s done
+#15 exporting manifest list sha256:60057533432d5ae092e9033c6a1fe3431aabfb4ce60e4467941598ac4d349ca3
+#15 exporting manifest list sha256:60057533432d5ae092e9033c6a1fe3431aabfb4ce60e4467941598ac4d349ca3 0.0s done
+#15 naming to docker.io/library/kanso:local done
+#15 unpacking to docker.io/library/kanso:local 0.0s done
+#15 DONE 0.2s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image kanso:local Built 

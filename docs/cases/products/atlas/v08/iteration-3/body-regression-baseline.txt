@@ -1,0 +1,99 @@
+(node:2001083) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ Real Body shares analysis grouping for side, legacy point, posture, method and sampling window (399.444709ms)
+✔ Legacy measurement point is populated in the real edit form and remains original user text (4.71722ms)
+✔ Strength chart labels retain user names and translate side and raw weight meaning (0.332064ms)
+✔ Body combines ordinary manual and imported weights while hiding provenance and preserving raw rows (2.488151ms)
+✔ Body date presets retain the complete chart history for dragging beyond the selected dates (1.881642ms)
+✖ Body all-time heart rate view uses the complete timestamp domain within a day (1.432567ms)
+✔ Body tab and range changes do not revisit unrelated heart samples, and data or display changes refresh the trend (76.85987ms)
+✔ MiniChart previews ranges locally and commits the final range once without restoring stale external dates (0.869425ms)
+✔ measurement chart completion updates the header period and history list together (2.160964ms)
+✔ an empty measurement period cannot show values or a chart from outside its dates, and All restores history (1.329488ms)
+✔ empty physiology periods show a missing period state without plotting nearby observations (1.335648ms)
+✖ HRV, resting heart rate and respiratory rate show individual points for seven days and disjoint averages beyond 28 days (6.507481ms)
+(node:2001084) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a saved Samsung source cannot hide WHOOP HRV when switching metrics (0.66585ms)
+✔ an available selected source remains selected and does not mix transported copies (0.165246ms)
+✔ WHOOP recovery and activity measurements use readable labels and the physiology route (0.634532ms)
+✔ automatic adoption keeps manual values and follows the default Samsung source on each day (1.979173ms)
+(node:2001090) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Real Journal range arrows move the inclusive date window and return exactly (132.35813ms)
+✔ Real Journal exercise arrows move the inclusive date window and return exactly (0.274375ms)
+✔ Real Journal compare arrows move the inclusive date window and return exactly (0.190304ms)
+✔ Week start preferences, leap day and temporarily empty date inputs remain stable (0.643666ms)
+✔ Real measurement form unit round trips save the original canonical precision (14.942675ms)
+✔ Actual inch edits update canonical cm once and switching metric clears the old value (2.481251ms)
+✔ Shortening actual entered precision saves the last visible number and an unchanged display keeps it (0.947556ms)
+✔ Real Journal day accepts an empty anchor, restores it safely and resumes navigation (36.116565ms)
+✔ Real Journal week accepts an empty anchor, restores it safely and resumes navigation (22.320434ms)
+✔ Real Journal month accepts an empty anchor, restores it safely and resumes navigation (35.150339ms)
+✔ Real Journal year accepts an empty anchor, restores it safely and resumes navigation (30.510138ms)
+✔ All custom date views leave empty or reversed dates editable and disable their arrows (139.111873ms)
+✔ Named cycle arrows follow owned active date order, show their actual bounds and stop at each end (12.772748ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 26
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 651.281378
+
+✖ failing tests:
+
+test at tests/body-grouping.test.ts:21:1
+✖ Real Body shares analysis grouping for side, legacy point, posture, method and sampling window (399.444709ms)
+  AssertionError [ERR_ASSERTION]: 上臂中點・放鬆
+      at TestContext.<anonymous> (/tmp/atlas-v08-body-baseline-1xh7b94p/tests/body-grouping.test.ts:31:35)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/body-grouping.test.ts:90:1
+✖ Body all-time heart rate view uses the complete timestamp domain within a day (1.432567ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '2026-10-28T02:00:00.000Z'
+  - '2026-10-28T02:00:00Z'
+                        ^
+  
+      at TestContext.<anonymous> (/tmp/atlas-v08-body-baseline-1xh7b94p/tests/body-grouping.test.ts:96:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '2026-10-28T02:00:00.000Z',
+    expected: '2026-10-28T02:00:00Z',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/body-grouping.test.ts:189:1
+✖ HRV, resting heart rate and respiratory rate show individual points for seven days and disjoint averages beyond 28 days (6.507481ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /chart-rolling-trend/. Input:
+  
+  '<section class="panel body-series health-trend-panel" data-metric="hrv"><section class="daily-detail-reading health-trend-head"><span class="health-trend-kicker">期間平均</span><strong>46.9<small> ms</small></strong></section><div class="mini-chart atlas-chart has-average-periods" data-point-count="60" data-window-count="28" data-range-start="0" data-range-end="27"><svg viewBox="0 0 320 264" style="height:264px;cursor:grab" role="slider" tabindex="0" aria-label="Vitals" aria-valuemin="1" aria-valuemax="60" aria-valuenow="28" aria-valuetext="2026/9/28: 47 ms · 7 日平均 9/22 – 9/28: 46.9 ms"><defs><linearGradient id="mini-trace-fill-3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="var(--accent)" stop-opacity=".14"></stop><stop offset="100%" stop-color="var(--accent)" stop-opacity="0"></stop></linearGradient></defs><rect x="38" y="110.60000000000001" width="270" height="13.933333333333323" class="chart-reference-band"></rect><g><line x1="38" x2="308" y1="236" y2="236" class="chart-grid"></line><text x="29" y="240" text-anchor="end" class="chart-axis">30</text></g><g><line x1="38" x2="308" y1="166.33333333333331" y2="166.33333333333331" class="chart-grid"></line><text x="29" y="170.33333333333331" text-anchor="end" class="chart-axis">40</text></g><g><line x1="38" x2="308" y1="96.66666666666666" y2="96.66666666666666" class="chart-grid"></line><text x="29" y="100.66666666666666" text-anchor="end" class="chart-axis">50</text></g><g><line x1="38" x2="308" y1="27" y2="27" class="chart-grid"></line><text x="29" y="31" text-anchor="end" class="chart-axis">60</text></g><path d="M42.82142857142857,131.5 L52.464285714285715,124.53333333333333 L62.10714285714286,117.56666666666666 L71.75,110.60000000000001 L81.39285714285714,103.63333333333333 L91.03571428571428,131.5 L100.67857142857143,124.53333333333333 L110.32142857142857,117.56666666666666 L119.96428571428571,110.60000000000001 L129.60714285714286,103.63333333333333 L139.25,131.5 L148.89285714285714,124.53333333333333 L158.53571428571428,117.56666666666666 L168.17857142857144,110.60000000000001 L177.82142857142858,103.63333333333333 L187.46428571428572,131.5 L197.10714285714286,124.53333333333333 L206.75,117.56666666666666 L216.39285714285714,110.60000000000001 L226.03571428571428,103.63333333333333 L235.67857142857142,131.5 L245.32142857142858,124.53333333333333 L254.96428571428572,117.56666666666666 L264.6071428571429,110.60000000000001 L274.25,103.63333333333333 L283.8928571428571,131.5 L293.5357142857143,124.53333333333333 L303.1785714285714,117.56666666666666" class="chart-trend" vector-effect="non-scaling-stroke"></path><g class="chart-average-period" data-direction="flat" data-from="2026-09-01" data-to="2026-09-07"><title>2026-09-01 – 2026-09-07 · 47</title><line x1="41" x2="102.5" y1="120.55238095238097" y2="120.55238095238097" class="chart-period-trend"></line><text x="71.75" y="111.55238095238097" text-anchor="middle" class="chart-period-value">47</text></g><g class="chart-average-period" data-direction="up" data-from="2026-09-08" data-to="2026-09-14"><title>2026-09-08 – 2026-09-14 · 47 · +1%</title><line x1="108.5" x2="170" y1="116.57142857142856" y2="116.57142857142856" class="chart-period-trend"></line><text x="139.25" y="107.57142857142856" text-anchor="middle" class="chart-period-value">47</text><text x="139.25" y="133.57142857142856" text-anchor="middle" class="chart-period-change">+1%</text></g><g class="chart-average-period" data-direction="flat" data-from="2026-09-15" data-to="2026-09-21"><title>2026-09-15 – 2026-09-21 · 47</title><line x1="176" x2="237.5" y1="117.56666666666666" y2="117.56666666666666" class="chart-period-trend"></line><text x="206.75" y="108.56666666666666" text-anchor="middle" class="chart-period-value">47</text></g><g class="chart-average-period" data-direction="flat" data-from="2026-09-22" data-to="2026-09-28"><title>2026-09-22 – 2026-09-28 · 47</title><line x1="243.5" x2="305" y1="118.56190476190478" y2="118.56190476190478" class="chart-period-trend"></line><text x="274.25" y="109.56190476190478" text-anchor="middle" class="chart-period-value">47</text></g><text x="42.82142857142857" y="258" text-anchor="start" class="chart-axis">9/1</text><text x="110.32142857142857" y="258" text-anchor="middle" class="chart-axis">9/8</text><text x="177.82142857142858" y="258" text-anchor="middle" class="chart-axis">9/15</text><text x="235.67857142857142" y="258" text-anchor="middle" class="chart-axis">9/21</text><text x="303.1785714285714" y="258" text-anchor="end" class="chart-axis">9/28</text></svg><div class="health-trend-key" role="group" aria-label="圖層"><span><i class="health-key-raw"></i>量測值</span><button type="button" aria-pressed="true"><i class="health-key-average"></i>7 日平均</button><button type="button" aria-pressed="true"><i class="health-key-baseline"></i>個人範圍</button></div></div><details class="health-period-statistics"><summary>期間統計<time>2026/09/01 – 09/28</time></summary><div class="health-trend-stats"><div class="health-trend-average"><span>期間平均</span><strong>46.89 <small>ms</small></strong><small>28 / 28 天</small></div><div class="health-trend-comparison"><span>較前期</span><strong data-direction="unknown">— <small></small></strong><small>2026/08/04 – 08/31</small></div><div class="health-trend-recent"><span>近 7 天平均</span><strong>46.86 <small>ms</small></strong><small>−0.14 ms · 前7天</small></div></div></details></section>'
+  
+      at TestContext.<anonymous> (/tmp/atlas-v08-body-baseline-1xh7b94p/tests/body-grouping.test.ts:198:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<section class="panel body-series health-trend-panel" data-metric="hrv"><section class="daily-detail-reading health-trend-head"><span class="health-trend-kicker">期間平均</span><strong>46.9<small> ms</small></strong></section><div class="mini-chart atlas-chart has-average-periods" data-point-count="60" data-window-count="28" data-range-start="0" data-range-end="27"><svg viewBox="0 0 320 264" style="height:264px;cursor:grab" role="slider" tabindex="0" aria-label="Vitals" aria-valuemin="1" aria-valuemax="60" aria-valuenow="28" aria-valuetext="2026/9/28: 47 ms · 7 日平均 9/22 – 9/28: 46.9 ms"><defs><linearGradient id="mini-trace-fill-3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="var(--accent)" stop-opacity=".14"></stop><stop offset="100%" stop-color="var(--accent)" stop-opacity="0"></stop></linearGradient></defs><rect x="38" y="110.60000000000001" width="270" height="13.933333333333323" class="chart-reference-band"></rect><g><line x1="38" x2="308" y1="236" y2="236" class="chart-grid"></line><text x="29" y="240" text-anchor="end" class="chart-axis">30</text></g><g><line x1="38" x2="308" y1="166.33333333333331" y2="166.33333333333331" class="chart-grid"></line><text x="29" y="170.33333333333331" text-anchor="end" class="chart-axis">40</text></g><g><line x1="38" x2="308" y1="96.66666666666666" y2="96.66666666666666" class="chart-grid"></line><text x="29" y="100.66666666666666" text-anchor="end" class="chart-axis">50</text></g><g><line x1="38" x2="308" y1="27" y2="27" class="chart-grid"></line><text x="29" y="31" text-anchor="end" class="chart-axis">60</text></g><path d="M42.82142857142857,131.5 L52.464285714285715,124.53333333333333 L62.10714285714286,117.56666666666666 L71.75,110.60000000000001 L81.39285714285714,103.63333333333333 L91.03571428571428,131.5 L100.67857142857143,124.53333333333333 L110.32142857142857,117.56666666666666 L119.96428571428571,110.60000000000001 L129.60714285714286,103.63333333333333 L139.25,131.5 L148.89285714285714,124.53333333333333 L158.53571428571428,117.56666666666666 L168.17857142857144,110.60000000000001 L177.82142857142858,103.63333333333333 L187.46428571428572,131.5 L197.10714285714286,124.53333333333333 L206.75,117.56666666666666 L216.39285714285714,110.60000000000001 L226.03571428571428,103.63333333333333 L235.67857142857142,131.5 L245.32142857142858,124.53333333333333 L254.96428571428572,117.56666666666666 L264.6071428571429,110.60000000000001 L274.25,103.63333333333333 L283.8928571428571,131.5 L293.5357142857143,124.53333333333333 L303.1785714285714,117.56666666666666" class="chart-trend" vector-effect="non-scaling-stroke"></path><g class="chart-average-period" data-direction="flat" data-from="2026-09-01" data-to="2026-09-07"><title>2026-09-01 – 2026-09-07 · 47</title><line x1="41" x2="102.5" y1="120.55238095238097" y2="120.55238095238097" class="chart-period-trend"></line><text x="71.75" y="111.55238095238097" text-anchor="middle" class="chart-period-value">47</text></g><g class="chart-average-period" data-direction="up" data-from="2026-09-08" data-to="2026-09-14"><title>2026-09-08 – 2026-09-14 · 47 · +1%</title><line x1="108.5" x2="170" y1="116.57142857142856" y2="116.57142857142856" class="chart-period-trend"></line><text x="139.25" y="107.57142857142856" text-anchor="middle" class="chart-period-value">47</text><text x="139.25" y="133.57142857142856" text-anchor="middle" class="chart-period-change">+1%</text></g><g class="chart-average-period" data-direction="flat" data-from="2026-09-15" data-to="2026-09-21"><title>2026-09-15 – 2026-09-21 · 47</title><line x1="176" x2="237.5" y1="117.56666666666666" y2="117.56666666666666" class="chart-period-trend"></line><text x="206.75" y="108.56666666666666" text-anchor="middle" class="chart-period-value">47</text></g><g class="chart-average-period" data-direction="flat" data-from="2026-09-22" data-to="2026-09-28"><title>2026-09-22 – 2026-09-28 · 47</title><line x1="243.5" x2="305" y1="118.56190476190478" y2="118.56190476190478" class="chart-period-trend"></line><text x="274.25" y="109.56190476190478" text-anchor="middle" class="chart-period-value">47</text></g><text x="42.82142857142857" y="258" text-anchor="start" class="chart-axis">9/1</text><text x="110.32142857142857" y="258" text-anchor="middle" class="chart-axis">9/8</text><text x="177.82142857142858" y="258" text-anchor="middle" class="chart-axis">9/15</text><text x="235.67857142857142" y="258" text-anchor="middle" class="chart-axis">9/21</text><text x="303.1785714285714" y="258" text-anchor="end" class="chart-axis">9/28</text></svg><div class="health-trend-key" role="group" aria-label="圖層"><span><i class="health-key-raw"></i>量測值</span><button type="button" aria-pressed="true"><i class="health-key-average"></i>7 日平均</button><button type="button" aria-pressed="true"><i class="health-key-baseline"></i>個人範圍</button></div></div><details class="health-period-statistics"><summary>期間統計<time>2026/09/01 – 09/28</time></summary><div class="health-trend-stats"><div class="health-trend-average"><span>期間平均</span><strong>46.89 <small>ms</small></strong><small>28 / 28 天</small></div><div class="health-trend-comparison"><span>較前期</span><strong data-direction="unknown">— <small></small></strong><small>2026/08/04 – 08/31</small></div><div class="health-trend-recent"><span>近 7 天平均</span><strong>46.86 <small>ms</small></strong><small>−0.14 ms · 前7天</small></div></div></details></section>',
+    expected: /chart-rolling-trend/,
+    operator: 'match',
+    diff: 'simple'
+  }

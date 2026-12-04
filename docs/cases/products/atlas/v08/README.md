@@ -1,0 +1,94 @@
+# Training Atlas v0.8 — delivered iterations and review
+
+## Iteration 8: immediate record and reload
+
+[Current repair and actual replay](iteration-8/README.md): 1/3 → 3/3 matching operations, exact server values, 17/17 unit checks; preview and main deployed.
+
+## Current delivered evidence
+
+The latest completed record is [iteration 8](iteration-8/README.md), deployed to the normal main and preview services. It retains the explicit Record intent until acknowledgement and replays it after immediate reload. Three matching scenarios improve from 1/3 to 3/3, with exact persisted values and 17 recording/retry checks passing. [Iteration 7](iteration-7/README.md) supplies the current visual composition. Quiet health dividers and routine plan advice in the existing workout status row bring Continue forward without changing its destination, entered values or saved layout choices. The phone button bottom moves from y343.27 → y301.67; desktop moves from y517.39 → y481.55. Twenty operational checks and twenty-six value/layout/navigation checks pass. Iteration 6's one-line 320 px Sleep heading and existing controls remain.
+
+| Version | Implemented improvement | Matched evidence |
+|---|---|---|
+| Original v08 and [iteration 2](iteration-2/README.md) | Workout-first overview, exact sleep-stage intervals and daily health semantics; subsequent first-review refinements. | The original matched baseline, screenshots and 19 journeys remain below. |
+| [Iteration 3](iteration-3/README.md) | Selected health date opens the precise dated reading. | Exact night-reading context and source patch. |
+| [Iteration 4](iteration-4/README.md) | Compact default overview and phone workout entry. | At 320 × 568 the workout begins at y187 → y71.19; desktop HRV/RHR move from y558.39 → y285.16; [14 actual journeys](iteration-4/journey-results.json). |
+| [Iteration 5](iteration-5/README.md) | Focused set stays visible on a short phone; saved custom layouts use their actual content height. | The active input row moves from y312.66–360.66 → y230.66–278.66 after shrinking the viewport; custom sleep-first gap 299.84 → 16.45 px. Nineteen matched pairs and twenty journeys include completion, immediate reload and manual scrolling. |
+| [Iteration 6](iteration-6/README.md) | One-line narrow sleep heading with its controls in the same row. | 18/18 checks, no runtime page errors; real period/add dialogs, keyboard menu close and sleep-stage ArrowRight. |
+| [Iteration 7](iteration-7/README.md) | Quieter health context and routine plan advice within the existing workout status row; default 320 px recovery/sleep share a row. | Continue bottom 343.27 → 301.67 px on both phone sizes; 20/20 operations and 26/26 preservation/navigation checks. Saved custom order, widths and visibility remain. |
+| [Iteration 8](iteration-8/README.md) | Explicit Record survives reload before acknowledgement. | 1/3 → 3/3 matched record/reload scenarios, exact server values, 17/17 recording/retry unit checks; main and preview deployed. |
+
+## Independent reviewed versions
+
+| Review | Artifact actually inspected | Score /100 | Consequential observation |
+|---|---|---:|---|
+| [Initial cold product review](../../../../reviews/v08/cold-products-1/first-report.md) | Original supplied product before its subsequent repair passes | 68 | First findings retained in the original report. |
+| [Acceptance 1](../../../../reviews/v08/acceptance-1/judgments.json) | Supplied v08 snapshot for that review | 74 | Actual set/reload, sleep/date and custom-width operations. |
+| [Acceptance 2](../../../../reviews/v08/acceptance-2/criterion-ledger.md) | Iteration 4 | 68 | Focused weight field fell behind fixed navigation at short height. |
+| [Acceptance 3](../../../../reviews/v08/acceptance-3/criterion-ledger.md) | Iteration 5 | 80 | Completed and reloaded 67.5 kg × 7 at RPE 8.5; retained custom layout and exact 71.312 ms HRV for December 3. The 320 px sleep title wrapped vertically. |
+
+Iteration 5 addresses the observed focused-input path; iteration 6 addresses the narrow sleep title. Review 4 inspected iteration 7 and recorded the immediate-reload failure repaired by iteration 8. Review 5 is operating iteration 8 in a fresh synthetic account. [Complete review/version index](../../../../reviews/v08/README.md).
+
+## Original v08 implementation and baseline
+
+The remaining sections document the original matched implementation. Their 13-file patch, capture counts, fixture and measurements retain that original scope; each later iteration above has its own source delta and replay.
+
+- Existing main: http://127.0.0.1:3001/ (APP_ORIGIN https://app.training-atlas.workers.dev).
+- Existing isolated preview: http://127.0.0.1:3015/#/overview.
+- WebCodex task: 5e039ec9c6574c53b425811c59fc90e0; project local/training-atlas.
+- Baseline revision: ae3f0a7a24a96f4c64aae1634811806fd1c63a8a.
+- The repository was already dirty. The complete pre-change web source is retained privately in .artifacts/v08/atlas-before/baseline-web.tar.gz; baseline-status.txt records the starting status. The public incremental patch contains only this refinement.
+- This batch changes 13 web source files, listed in changed-files.json. implementation.patch is the delta against that exact dirty baseline, including the new SleepRibbon component. No files were staged, restored or committed.
+- Both original static build directories were rebuilt. The running Node services were preserved. Main HTML, foundation CSS and overview CSS return HTTP 200 and serve the new design.
+
+## Design decisions
+
+Two rendered compositions were compared using identical fixture content: direction-performance.png and direction-editorial.png. The selected composition gives the current workout one pale, prominent surface, places four compact health readings beside it, and puts the same workout first in the mobile DOM. Existing saved layout customizations retain their chosen order, width and visibility.
+
+Sleep uses exact stage intervals on aligned lanes, with duration and percentage in a separate aligned column. Connectors join only adjacent known intervals; actual unknown intervals retain their hatch. The homepage sleep ribbon reads the existing sleepDisplay result and its real time coordinates. It invents no stages.
+
+The health page puts sleep and steps in the first desktop content row. Daily steps keep their existing zero-based bars; daily TRIMP now explicitly requests bars. Existing trend selection, missing-day semantics, totals, routes, history and record workflows remain. The sleep record action shares the heading instead of occupying its own row.
+
+Reference observations: Oura's Today/Vitals separation and WHOOP's daily action hierarchy informed prioritization; no reference graphics were copied.
+https://ouraring.com/blog/new-oura-app-experience/
+https://www.whoop.com/us/en/thelocker/the-all-new-whoop-home-screen/
+
+## Controlled comparison
+
+The same synthetic account, 1,311 records, 2026-12-04 data, fixed time, Taipei timezone, route and viewport were used before and after. Synthetic records exist only in the existing preview database. The second journeys account is separate.
+
+| Viewport | Continue top before → after | First-screen reachable before → after | Steps card top before → after |
+|---|---:|---|---:|
+| 1440 × 960 | 572.4 → 467.8 px | yes → yes | 864.7 → 236.0 px |
+| 390 × 844 | 635.3 → 370.1 px | yes → yes | 1164.6 → 929.9 px |
+| 360 × 640 | 635.3 → 370.1 px | no → yes | 1164.6 → 929.9 px |
+
+The continue journey and sleep-detail journey remain one click. All four primary values and their destinations match the baseline. All 12 chronological sleep segments retain identical stage/start/end values. Steps remain 9,273 with 14 bars and no trend line.
+
+before-benchmark.json and after-solo-benchmark.json retain all five timing samples for each journey and viewport. These measure Playwright click-to-visible plus two animation frames, including auto-scroll, visibility waits and transitions. The platform-shaped ~1,000/1,500 ms sample plateaus are not evidence of human task speed. Primary benchmark conclusions use first-screen reachability, spatial position, data correspondence and successful operations.
+
+## Validation
+
+- 15 matched screenshots per phase: desktop overview/health/sleep/active training/nutrition/journal/plans; 390 and 360 px overview/health/sleep/active training.
+- No horizontal overflow in these captures and zero page errors.
+- Productive UI audit, min text 12 px / target 24 px: overview 2→0 findings; sleep 3→0; health 20→0 desktop and 22→0 mobile.
+- Actual screenshot pixels confirm main-card advice foreground #59644e over #e9eedc, contrast 5.28:1. The audit's sleep-heading painted-background review was resolved against raster output: dominant painted foreground (226,228,219) over (16,19,15), contrast 14.57:1; CSS foreground contrast 16.56:1.
+- The only console network error is the unauthenticated /v1/auth/session request (401) before developer login. No subsequent application page error was observed.
+- 19 checks passed in journey-results.json: customization save/reload/cancel/reset; active session continuation; editing a planned set to 67.5 kg, completing it and retaining it after reload; overview progress reflecting 3/12; sleep Home/Arrow/End inspection; timeline/totals; short-phone sleep form entry/cancel; steps keyboard selection; overflow checks.
+- Existing health-chart-visual.integration.py passed 7/30/180-day real-zero, missing-day, daily/weekly bars, period-mark and mobile inspection cases.
+- npm run typecheck and both builds passed. Existing large-chunk build warnings remain.
+
+## Evidence and reproduction
+
+- Main images: after-overview-1440.png, after-overview-360.png, after-steps-1440.png, after-sleep-390.png, after-training-1440.png, after-training-360.png.
+- Same names prefixed before- show the baseline.
+- comparison.json: raw positions, reachability, data equality and audit counts.
+- paint-and-service.json: actual paint samples, contrast and live main resource responses.
+- capture.py / benchmark.py / journeys.py / paint.py: browser evidence scripts.
+- fixture.mts / fixture.json: reproducible data generator and the fixed screenshot account. journeys/fixture.json is the independent mutation account.
+- Browser runtime: .state/multiweek-20261117/browser-env/bin/python.
+- Set ATLAS_TEST_PASSWORD for the isolated test account and optionally ATLAS_BASE_URL before running capture.py; credentials are not included in the artifacts.
+- New independent review should create a fresh fixture account with fixture.mts, then exercise the existing preview. Current screenshots account is intentionally preserved for comparison.
+- Main data was not used for test writes. Changes are presentation/component layout only; no domain algorithm or API/storage implementation was altered.
+
+The original checkpoint remains preserved alongside the completed cold reviews and later source repairs listed above.

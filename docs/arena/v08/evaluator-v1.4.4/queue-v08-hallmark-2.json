@@ -1,0 +1,309 @@
+{
+  "status": "completed",
+  "startedAt": "2026-12-04T14:31:15.538746+00:00",
+  "completedAt": "2026-12-04T14:37:17.815655+00:00",
+  "generation": {
+    "seconds": 362.276909,
+    "inputTokens": null,
+    "outputTokens": null,
+    "costUSD": null
+  },
+  "skillFilesRead": [
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/hallmark/skills/hallmark/SKILL.md",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/hallmark/skills/hallmark/references/flow.md",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/hallmark/skills/hallmark/references/redesign.md",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/hallmark/skills/hallmark/references/patterns.md",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/hallmark/skills/hallmark/references/craft.md",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/hallmark/skills/hallmark/references/gates.md",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/hallmark/skills/hallmark/references/themes/console.md",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/hallmark/skills/hallmark/references/themes/console.jpg",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/hallmark/skills/hallmark/references/genres/modern-minimal.md"
+  ],
+  "actionsActuallyExercised": [
+    "Original interface: selected Blocked, opened REL-107, assigned Mina, saved and reloaded",
+    "Desktop: filter Blocked, open REL-107, inspect note, assign Mina, save, reload and verify persisted owner and filter",
+    "Archive REL-107, Undo, verify original Blocked status",
+    "Archive, filter Archived, Restore, verify original Blocked status",
+    "Export CSV and inspect all eight records with saved owner",
+    "Search empty state and Clear filters",
+    "Keyboard: slash search, Enter opens release, arrow changes owner, Tab and Enter save",
+    "Phone: search cache with Blocked filter, open REL-105, assign Alex, save, Back to queue, verify query/filter and reload persistence",
+    "Phone: open last release, Back to queue restores scroll and keyboard focus; no horizontal overflow at both target sizes",
+    "Confirmed stale archive notification closes when opening a release"
+  ],
+  "briefSummary": "Rebuilt the original eight-record release queue with Console app styling, responsive list/detail navigation, visible state and owner, durable owner saves, exact archive undo and restoration, retained query/filter/scroll/focus, keyboard workflow, and CSV export. All assets are local. Playwright functional checks passed and rendered screenshots were inspected at 1440x900 and 390x640.",
+  "interruptions": [
+    "An absolute cwd attempt was rejected before the assignment was read; all subsequent commands used the authorized task default cwd.",
+    "Hallmark sloplint static scan reported 0 FAIL, 0 REFLEX, 0 WARN; its render tier did not run because puppeteer-core was unavailable. Playwright was used for actual browser inspection and controls verification."
+  ],
+  "dependency": null,
+  "arm": "hallmark",
+  "repetition": 2,
+  "skillRevision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+  "fixtureRevision": "1796f28:arena/tasks/queue",
+  "kind": "agent-evaluation",
+  "model": "host-provided GPT-6 Astra Pro; no override",
+  "budget": {
+    "seconds": 360,
+    "enforced": false
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "queue-v1.4.4",
+  "id": "queue-v08-hallmark-2",
+  "task": "queue",
+  "candidate": "../../../../tmp/productive-ui-v08-benchmark/queue-v08-hallmark-2",
+  "generatedAt": "2026-12-04T14:59:32.406Z",
+  "published": true,
+  "environment": {
+    "browser": "152.0.7977.82",
+    "channel": "chrome",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "fixture": "Eight original fictional deployments; fresh browser storage for each test.",
+    "task": "Find a blocked release, assign its owner, save, and return to a useful queue.",
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "contrast": "Rendered solid text over nearest opaque ancestor background; unsupported paint requires visual review.",
+    "geometry": "Same Billing worker retry record, explicit main workspace and record selectors."
+  },
+  "checks": [
+    {
+      "name": "Search keeps the selected release and empty results coherent",
+      "status": "passed",
+      "seconds": 0.264
+    },
+    {
+      "name": "Changed owner survives reload",
+      "status": "passed",
+      "seconds": 0.231
+    },
+    {
+      "name": "Returning to the queue preserves the active status filter",
+      "status": "passed",
+      "seconds": 0.203
+    },
+    {
+      "name": "Archive and undo restore the original blocked status",
+      "status": "passed",
+      "seconds": 0.235
+    },
+    {
+      "name": "CSV export preserves the original records and their owner data",
+      "status": "passed",
+      "seconds": 0.197
+    },
+    {
+      "name": "Failed save keeps the chosen owner and reports pending work",
+      "status": "passed",
+      "seconds": 0.181
+    },
+    {
+      "name": "Search, owner selection and saving work with the keyboard",
+      "status": "passed",
+      "seconds": 0.267
+    },
+    {
+      "name": "desktop screenshot, workspace and readable text",
+      "status": "passed",
+      "seconds": 0.192
+    },
+    {
+      "name": "mobile screenshot, workspace and readable text",
+      "status": "passed",
+      "seconds": 0.163
+    },
+    {
+      "name": "Phone primary action is reachable in the selected workflow",
+      "status": "passed",
+      "seconds": 0.207
+    },
+    {
+      "name": "No uncaught application errors",
+      "status": "failed",
+      "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'Storage unavailable'\n+ ]\n- []\n",
+      "seconds": 0.001
+    }
+  ],
+  "screenshots": {
+    "desktop": "images/queue-v08-hallmark-2-desktop.png",
+    "mobile": "images/queue-v08-hallmark-2-mobile.png"
+  },
+  "observations": {
+    "export": {
+      "initialIds": [
+        "REL-101",
+        "REL-102",
+        "REL-103",
+        "REL-104",
+        "REL-105",
+        "REL-106",
+        "REL-107",
+        "REL-108"
+      ],
+      "blockedFilterExportIds": [
+        "REL-101",
+        "REL-102",
+        "REL-103",
+        "REL-104",
+        "REL-105",
+        "REL-106",
+        "REL-107",
+        "REL-108"
+      ],
+      "control": {
+        "label": "Export CSV",
+        "title": ""
+      },
+      "contract": "TASK.md preserves the original all-record CSV. Filtered export scope is observed, not a hidden pass condition."
+    },
+    "desktop": {
+      "text": [],
+      "workspace": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "devicePixelRatio": 1
+        },
+        "workspace": {
+          "width": 1280,
+          "height": 686,
+          "top": 224.59,
+          "visibleWidth": 1280,
+          "visibleHeight": 675.41,
+          "fullyWithinClip": false,
+          "inert": false,
+          "fullyVisible": false,
+          "hitTest": {
+            "method": "5x5-elementFromPoint",
+            "sampleCount": 25,
+            "reachablePoints": 25,
+            "reachablePercent": 100,
+            "visualCoverage": "not-measured"
+          }
+        },
+        "workspaceShare": {
+          "method": "clipped-geometry",
+          "heightPercent": 75.05,
+          "areaPercent": 66.71,
+          "hitTestAreaEstimatePercent": 66.71
+        },
+        "records": {
+          "total": 1,
+          "fullyWithinClip": 1,
+          "fullyVisible": 1
+        },
+        "primaryText": {
+          "fontSizePx": 24,
+          "lineHeight": "30px",
+          "bounds": {
+            "width": 311,
+            "height": 30,
+            "top": 309.59,
+            "visibleWidth": 311,
+            "visibleHeight": 30,
+            "fullyWithinClip": true,
+            "inert": false,
+            "fullyVisible": true,
+            "hitTest": {
+              "method": "5x5-elementFromPoint",
+              "sampleCount": 25,
+              "reachablePoints": 25,
+              "reachablePercent": 100,
+              "visualCoverage": "not-measured"
+            }
+          }
+        },
+        "pageOverflowPx": 0
+      },
+      "overflowPx": 0,
+      "contrastFailures": []
+    },
+    "mobile": {
+      "text": [],
+      "workspace": {
+        "viewport": {
+          "width": 390,
+          "height": 640,
+          "devicePixelRatio": 1
+        },
+        "workspace": {
+          "width": 358,
+          "height": 511.09,
+          "top": 88.3,
+          "visibleWidth": 358,
+          "visibleHeight": 511.09,
+          "fullyWithinClip": true,
+          "inert": false,
+          "fullyVisible": true,
+          "hitTest": {
+            "method": "5x5-elementFromPoint",
+            "sampleCount": 25,
+            "reachablePoints": 25,
+            "reachablePercent": 100,
+            "visualCoverage": "not-measured"
+          }
+        },
+        "workspaceShare": {
+          "method": "clipped-geometry",
+          "heightPercent": 79.86,
+          "areaPercent": 73.31,
+          "hitTestAreaEstimatePercent": 73.31
+        },
+        "records": {
+          "total": 1,
+          "fullyWithinClip": 0,
+          "fullyVisible": 0
+        },
+        "primaryText": {
+          "fontSizePx": 24,
+          "lineHeight": "30px",
+          "bounds": {
+            "width": 358,
+            "height": 30,
+            "top": 157.3,
+            "visibleWidth": 358,
+            "visibleHeight": 30,
+            "fullyWithinClip": true,
+            "inert": false,
+            "fullyVisible": true,
+            "hitTest": {
+              "method": "5x5-elementFromPoint",
+              "sampleCount": 25,
+              "reachablePoints": 25,
+              "reachablePercent": 100,
+              "visualCoverage": "not-measured"
+            }
+          }
+        },
+        "pageOverflowPx": 0
+      },
+      "overflowPx": 0,
+      "contrastFailures": []
+    }
+  },
+  "visualVotes": [],
+  "consoleErrors": [
+    "Storage unavailable"
+  ],
+  "summary": {
+    "passed": 10,
+    "failed": 1,
+    "total": 11
+  },
+  "sourceFiles": [
+    "app.js",
+    "base.css",
+    "index.html",
+    "style.css",
+    "tokens.css"
+  ],
+  "source": "candidates/queue-v08-hallmark-2/index.html"
+}

@@ -1,0 +1,47 @@
+{
+  "status": "completed",
+  "startedAt": "2026-12-04T12:26:42.018693+00:00",
+  "completedAt": "2026-12-04T12:31:07.159758+00:00",
+  "generation": {
+    "seconds": 265.141065,
+    "inputTokens": null,
+    "outputTokens": null,
+    "costUSD": null
+  },
+  "skillFilesRead": [
+    "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-1/.agents/skills/productive-ui/SKILL.md",
+    "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-1/.agents/skills/productive-ui/references/frontend-engineering.md",
+    "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-1/.agents/skills/productive-ui/references/refinement.md",
+    "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-1/.agents/skills/productive-ui/references/layout.md",
+    "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-1/.agents/skills/productive-ui/scripts/measure-workspace.mjs",
+    "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-1/.agents/skills/productive-ui/scripts/audit-interface.mjs",
+    "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-1/.agents/skills/productive-ui/references/interaction.md"
+  ],
+  "actionsActuallyExercised": [
+    "Used the original interface: Blocked filter, REL-107 detail, owner change, Save, reload; inspected desktop and phone screenshots.",
+    "Desktop: filtered Blocked, opened REL-107, assigned Mina, saved and reloaded; owner, selection and filter persisted.",
+    "Archived blocked REL-107 and used Undo; Blocked status restored.",
+    "Search by service, filtered-empty state, and Clear search and filters.",
+    "Downloaded CSV and checked all eight original records.",
+    "Keyboard: focused a blocked record, opened with Enter, changed owner with ArrowDown, Tabbed to Save and submitted with Enter.",
+    "Exercised actual localStorage write failure; draft retained and Save retry succeeded.",
+    "390×640 phone: scrolled queue, opened REL-103, assigned Nora, saved, returned with selection and scroll retained; reopened and reloaded with assignment intact; browser Back.",
+    "Phone: archived REL-105, found it in Archived filter, restored it to Blocked.",
+    "Opened index.html through file:// with all eight records and no external assets.",
+    "Rechecked save → archive → keyboard Undo without reload: latest owner and Blocked status retained. Browser Back returned to the queue and Forward reopened the same detail."
+  ],
+  "briefSummary": "Compact release workspace with clear status badges, stable desktop details, phone queue/detail navigation, persistent assignments and view context, accurate archive/Undo/Restore, preserved search and all-record CSV export. Inspected rendered desktop and phone states. All eight records fit the desktop queue. Installed accessibility audit returned no findings on desktop default, phone queue and phone detail. No browser page errors.",
+  "interruptions": [
+    "One optional Back-to-queue test click timed out after browser Back had already hidden that control. A focused rerun verified Back and Forward with explicit visible-state assertions."
+  ],
+  "arm": "productive-ui",
+  "repetition": 1,
+  "skillRevision": "v0.8 working tree, installed snapshot",
+  "fixtureRevision": "1796f28:arena/tasks/queue",
+  "kind": "agent-evaluation",
+  "model": "host-provided GPT-6 Astra Pro; no override",
+  "budget": {
+    "seconds": 360,
+    "enforced": false
+  }
+}

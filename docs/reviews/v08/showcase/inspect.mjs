@@ -1,0 +1,10 @@
+import {chromium} from 'playwright';
+import fs from 'node:fs';import http from 'node:http';import path from 'node:path';
+const root=path.resolve('docs'),out=path.join(root,'reviews/v08/showcase');
+const server=http.createServer((req,res)=>{let p=path.join(root,decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(fs.existsSync(p)&&fs.statSync(p).isDirectory())p=path.join(p,'index.html');try{res.setHeader('Content-Type',({'.html':'text/html','.css':'text/css','.js':'text/javascript','.woff2':'font/woff2','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png'})[path.extname(p)]||'application/octet-stream');res.end(fs.readFileSync(p));}catch{res.writeHead(404);res.end();}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+const {auditInterface}=await import('../../../../skills/productive-ui/scripts/audit-interface.mjs');
+const routes={home:'/',margin:'/studies/margin/',festival:'/studies/festival/',demo:'/demo/?scene=inbox&mode=after&embed=1',queue:'/arena/candidates/queue-productive-ui-v08-1/'};
+const names=process.argv[2]?.split(',')||Object.keys(routes),prefix=process.argv[3]||'after',observations=[];
+try{for(const name of names){for(const [size,viewport]of Object.entries({desktop:{width:1440,height:900},phone:{width:390,height:844},short:{width:320,height:568}})){const context=await browser.newContext({viewport,deviceScaleFactor:1,reducedMotion:'reduce'}),page=await context.newPage();await page.goto('http://127.0.0.1:'+server.address().port+routes[name]);await page.evaluate(()=>document.fonts.ready);const audit=await page.evaluate(auditInterface,{root:'body',minTextPx:12,targetPx:24});observations.push({name,size,findings:audit.findings});await context.close();}}fs.writeFileSync(out+'/audit-first.json',JSON.stringify(observations,null,2));console.log(JSON.stringify(observations));}finally{await browser.close();await new Promise(r=>server.close(r));}

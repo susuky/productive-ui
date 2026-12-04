@@ -4,7 +4,7 @@ window.productiveEvidence = {
     "label": "complete conversations visible"
   },
   "editor": {
-    "value": "+35.3%",
+    "value": "+34.4%",
     "label": "document text area"
   },
   "analytics": {

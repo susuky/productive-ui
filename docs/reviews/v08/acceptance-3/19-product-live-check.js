@@ -1,0 +1,1 @@
+const r={};for(const k of ['atlas','kanso'])r[k]={url:pages[k].url(),dom:await pages[k].getByRole('main').ariaSnapshot()};return r;

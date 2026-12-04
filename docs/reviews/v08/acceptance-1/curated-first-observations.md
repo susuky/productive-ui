@@ -1,0 +1,5 @@
+# Curated entries: first observations
+
+Before reading their explanations, I viewed the normal homepage and actual Margin and Afterimage desktop entries. These are curated direct-refinement demonstrations, separate from fresh queue and MEND trials.
+
+The homepage has a strong asymmetrical composition: concise installation area at left, book artwork at right, and the dark green/rust/cream system feels coherent. Margin gives books an unusually convincing physical/art-directed presence; the oversized serif headline, covers, fine rule and shelf filters reinforce one subject. The desktop first frame devotes much more space to invitation than actual books, which suits browsing but is a cost for returning readers. Afterimage is the most visually forceful artifact: orange masthead, outlined IMAGE letters, deliberately unequal feature/list layout and original geometric film art. Film times, room filter and Add to my day remain obvious within that character. Their first-screen distinction exceeds the matched queue work. Functional and mobile observations follow separately; these curated frames are not fresh ordinary-brief evidence.

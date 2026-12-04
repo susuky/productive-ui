@@ -1,0 +1,27 @@
+(node:1837524) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Stopping sync while reading the old outbox prevents an upload after account switch (1.651877ms)
+✔ Stopping after an upload preserves its unacknowledged operation for safe replay (0.756241ms)
+✔ Stopping after a pull ignores its late response and callbacks (0.269838ms)
+✔ Invalid, expired, previous-device and old-epoch cursors recover through a snapshot while keeping blocked edits (1.200678ms)
+✔ Snapshot pages stage separately and catch up from the first watermark after the final page (0.461234ms)
+✔ Interrupted and mismatched snapshots never commit an incomplete page (0.708547ms)
+✔ Snapshot keyset pages include every record, tombstones and cross-page edits through catch-up (34.594084ms)
+✔ HTTP snapshot negotiates pagination and rejects a truncated response for legacy clients (38.74031ms)
+✔ Snapshot paging crosses the former 100000-per-kind limit without duplicates (687.246647ms)
+✔ Authentication failures require login without fetching an unauthenticated snapshot (0.651829ms)
+✔ A stale push (SNAPSHOT_REQUIRED) snapshots first and replays the same pending IDs using the fresh cursor (2.089073ms)
+✔ A stale push (CURSOR_OWNER) snapshots first and replays the same pending IDs using the fresh cursor (0.403064ms)
+✔ A verified account-deleted response purges cached records and pending edits and stops future sync (0.25212ms)
+✔ The pull safety limit keeps pending status when more pages remain (1.452918ms)
+✔ Sync reports only counts and the applied cursor; unavailable diagnostics do not fail core sync or leak a stopped account (0.270569ms)
+✔ Repository acknowledgements and conflict resolution reject rows belonging to another account (0.657427ms)
+✔ Server cursor errors are recoverable sync errors and preserve account/device binding (14.438253ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1741.197045

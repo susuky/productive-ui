@@ -1,0 +1,493 @@
+{
+  "started_at": "2026-12-04T17:14:38Z",
+  "status": "completed",
+  "workdir": "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-converged-1",
+  "actual_read_files": [
+    "TASK.md",
+    "ORIGINAL-TASK.md",
+    "index.html",
+    ".agents/skills/productive-ui/SKILL.md",
+    ".agents/skills/productive-ui/references/quality-frontier.md",
+    ".agents/skills/productive-ui/references/art-direction.md",
+    ".agents/skills/productive-ui/references/typography.md",
+    ".agents/skills/productive-ui/references/refinement.md",
+    ".agents/skills/productive-ui/references/frontend-engineering.md",
+    ".agents/skills/productive-ui/references/interaction.md",
+    ".agents/skills/productive-ui/references/layout.md",
+    ".agents/skills/productive-ui/references/design-systems.md",
+    ".agents/skills/productive-ui/scripts/audit-interface.mjs",
+    ".agents/skills/productive-ui/scripts/measure-workspace.mjs",
+    "explorations/split.html",
+    "evidence/before.html",
+    "explorations/inline.html",
+    "baseline.mjs",
+    "explore.mjs",
+    "verify.mjs",
+    "evidence/reference-linear-triage.png",
+    "evidence/before-results.json",
+    "evidence/exploration-results.json",
+    "evidence/verification-results.json",
+    "evidence/product.diff",
+    "run.json"
+  ],
+  "commands": [
+    {
+      "request_id": "queue-converged-read-instructions-01",
+      "executable": "python3",
+      "operation": "Read TASK.md, ORIGINAL-TASK.md and installed productive-ui/SKILL.md",
+      "result": "completed, exit 0"
+    },
+    {
+      "request_id": "queue-converged-reference-read-01",
+      "executable": "python3; rg --files --hidden -g !node_modules -g !.git",
+      "operation": "Inventory own directory; read quality-frontier/art-direction/typography; initialize run.json",
+      "result": "completed, exit 0"
+    },
+    {
+      "request_id": "queue-converged-product-read-01",
+      "executable": "python3",
+      "operation": "Read index.html, refinement/frontend-engineering/interaction; discover Node module availability",
+      "result": "completed, exit 0; Node v24.15.0; default module resolution lacked Playwright"
+    },
+    {
+      "request_id": "queue-converged-script-read-01",
+      "executable": "python3; npm root -g",
+      "operation": "Read complete app script and refinement; discover installed browser executables and runtime package paths",
+      "result": "completed, exit 0; /usr/bin/google-chrome and installed Playwright module found"
+    },
+    {
+      "request_id": "queue-converged-verification-tools-01",
+      "executable": "python3",
+      "operation": "Read audit-interface.mjs and measure-workspace.mjs; preserve exact starting index as evidence/before.html",
+      "result": "completed; files read and baseline preserved"
+    },
+    {
+      "request_id": "queue-converged-write-baseline-01",
+      "executable": "python3",
+      "operation": "Write baseline.mjs",
+      "result": "completed, exit 0"
+    },
+    {
+      "request_id": "queue-converged-run-baseline-01",
+      "argv": [
+        "node",
+        "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-converged-1/baseline.mjs"
+      ],
+      "result": "completed, exit 0; desktop and phone assign/save/return/reload; zero page errors; four baseline screenshots"
+    },
+    {
+      "request_id": "queue-converged-reference-asset-01",
+      "executable": "python3",
+      "operation": "Download official public Linear Triage reference; read layout/design-systems",
+      "result": "completed, exit 0; reference asset 294625 bytes"
+    },
+    {
+      "request_id": "queue-converged-explorations-02",
+      "executable": "python3",
+      "operation": "Write split and inline representative prototypes and DECISIONS.md",
+      "result": "completed, exit 0"
+    },
+    {
+      "request_id": "queue-converged-write-explore-01",
+      "executable": "python3",
+      "operation": "Write explore.mjs",
+      "result": "queued during connector stall, then completed with exit 0 using original job"
+    },
+    {
+      "request_id": "queue-converged-run-explore-01",
+      "argv": [
+        "node",
+        "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-converged-1/explore.mjs"
+      ],
+      "result": "queued during connector stall, then completed, exit 0; four owner-save flows passed; preview insertion later found absent by source inspection"
+    },
+    {
+      "request_id": "queue-converged-exploration-source-01",
+      "executable": "python3",
+      "operation": "Read preview render source",
+      "result": "completed, exit 0; missing note markup identified"
+    },
+    {
+      "request_id": "queue-converged-correct-preview-01",
+      "executable": "python3",
+      "operation": "Preserve failed prototype/screenshots; repair note insertion anchor",
+      "result": "completed, exit 0"
+    },
+    {
+      "request_id": "queue-converged-run-explore-02",
+      "argv": [
+        "node",
+        "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-converged-1/explore.mjs"
+      ],
+      "result": "completed, exit 0; both compositions rendered at desktop/phone and each Save action passed"
+    },
+    {
+      "request_id": "queue-converged-implement-01",
+      "executable": "python3",
+      "operation": "Copy chosen split candidate to index.html; record decisions and exact unified source diff",
+      "result": "completed, exit 0"
+    },
+    {
+      "request_id": "queue-converged-write-verify-01",
+      "executable": "python3",
+      "operation": "Write verify.mjs from verification plan prepared during connector stall",
+      "result": "completed, exit 0"
+    },
+    {
+      "request_id": "queue-converged-run-verify-01",
+      "argv": [
+        "node",
+        "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-converged-1/verify.mjs"
+      ],
+      "result": "completed, exit 0; 11 checks passed; no audit findings, manual paint cases, page errors or external product requests"
+    },
+    {
+      "request_id": "queue-converged-review-source-01",
+      "executable": "python3",
+      "operation": "Read complete evidence/product.diff",
+      "result": "completed, exit 0; changes confined to presentation, note search and note preview"
+    },
+    {
+      "request_id": "queue-converged-final-evidence-read-01",
+      "executable": "python3",
+      "operation": "Read verification and baseline results; inspect rendered measurements and deliverable file sizes",
+      "result": "completed, exit 0"
+    },
+    {
+      "request_id": "queue-converged-finalize-record-01",
+      "executable": "python3",
+      "operation": "Finalize run.json and DECISIONS.md from actual evidence and UTC time",
+      "result": "self-checked required artifacts and verification result before final write"
+    }
+  ],
+  "screenshots": [
+    {
+      "before": "evidence/before-desktop-default.png",
+      "after": "evidence/after-desktop-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fixture": "Unmodified original eight records",
+      "query": "",
+      "filter": "active",
+      "selected": "REL-108",
+      "saved_owner": "Nora",
+      "queue_scroll": 0,
+      "detail_scroll": 0,
+      "device_scale_factor": 1,
+      "zoom": "100%",
+      "phone_surface": "queue"
+    },
+    {
+      "before": "evidence/before-desktop-blocked.png",
+      "after": "evidence/after-desktop-blocked.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fixture": "Unmodified original eight records",
+      "query": "",
+      "filter": "blocked",
+      "selected": "REL-107",
+      "saved_owner": "Alex",
+      "queue_scroll": 0,
+      "detail_scroll": 0,
+      "device_scale_factor": 1,
+      "zoom": "100%",
+      "phone_surface": "queue"
+    },
+    {
+      "before": "evidence/before-desktop-active.png",
+      "after": "evidence/after-desktop-active.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fixture": "Unmodified original eight records",
+      "query": "",
+      "filter": "blocked",
+      "selected": "REL-107",
+      "saved_owner": "Alex",
+      "queue_scroll": 0,
+      "detail_scroll": 0,
+      "device_scale_factor": 1,
+      "zoom": "100%",
+      "phone_surface": "detail"
+    },
+    {
+      "before": "evidence/before-phone-default.png",
+      "after": "evidence/after-phone-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 640
+      },
+      "fixture": "Unmodified original eight records",
+      "query": "",
+      "filter": "active",
+      "selected": "REL-108",
+      "saved_owner": "Nora",
+      "queue_scroll": 0,
+      "detail_scroll": 0,
+      "device_scale_factor": 1,
+      "zoom": "100%",
+      "phone_surface": "queue"
+    },
+    {
+      "before": "evidence/before-phone-blocked.png",
+      "after": "evidence/after-phone-blocked.png",
+      "viewport": {
+        "width": 390,
+        "height": 640
+      },
+      "fixture": "Unmodified original eight records",
+      "query": "",
+      "filter": "blocked",
+      "selected": "REL-107",
+      "saved_owner": "Alex",
+      "queue_scroll": 0,
+      "detail_scroll": 0,
+      "device_scale_factor": 1,
+      "zoom": "100%",
+      "phone_surface": "queue"
+    },
+    {
+      "before": "evidence/before-phone-active.png",
+      "after": "evidence/after-phone-active.png",
+      "viewport": {
+        "width": 390,
+        "height": 640
+      },
+      "fixture": "Unmodified original eight records",
+      "query": "",
+      "filter": "blocked",
+      "selected": "REL-107",
+      "saved_owner": "Alex",
+      "queue_scroll": 0,
+      "detail_scroll": 0,
+      "device_scale_factor": 1,
+      "zoom": "100%",
+      "phone_surface": "detail"
+    }
+  ],
+  "connector_wait_intervals": [
+    {
+      "started_at": "2026-12-04T17:20:32.350Z",
+      "ended_at": "2026-12-04T17:28:27.942Z",
+      "wall_seconds": 475.592,
+      "reason": "Shared ll1 dispatch stall; runner online; same queued jobs resumed"
+    }
+  ],
+  "changes": [
+    "Descriptions visible in blocked and searched queues",
+    "Search includes release notes",
+    "Navy selected row; larger release titles; balanced desktop panes; compact header",
+    "Original data, save/draft state and all original actions retained"
+  ],
+  "product_entry": "index.html",
+  "product_assets": "Original inline SVG icons and browser system fonts; no external runtime assets or services",
+  "chosen_direction": "Stable split queue/detail on desktop, dedicated detail page on phone; full descriptions in blocked and searched queues; navy selected record",
+  "verification": {
+    "script": "verify.mjs",
+    "results": "evidence/verification-results.json",
+    "started_at": "2026-12-04T17:31:31.644Z",
+    "finished_at": "2026-12-04T17:31:35.817Z",
+    "summary": {
+      "passed": 11,
+      "failed": 0,
+      "audit_findings": [],
+      "manual_paint_checks": []
+    },
+    "page_errors": [],
+    "external_requests": [],
+    "checks": [
+      {
+        "name": "Matched original fixtures and entry/active screenshots",
+        "result": "passed"
+      },
+      {
+        "name": "desktop assignment, useful return and immediate reload",
+        "result": "passed"
+      },
+      {
+        "name": "phone assignment, useful return and immediate reload",
+        "result": "passed"
+      },
+      {
+        "name": "Keyboard-only search, open, assignment, save, return and navigation endpoints",
+        "result": "passed"
+      },
+      {
+        "name": "Independent drafts survive navigation and reload; Discard restores only the active record",
+        "result": "passed"
+      },
+      {
+        "name": "Archive, undo after reload, restore, focus and CSV export",
+        "result": "passed"
+      },
+      {
+        "name": "Actual failed storage writes retain the draft and support save/archive/undo retry",
+        "result": "passed"
+      },
+      {
+        "name": "Existing search fields, status filters, no-results and clear route",
+        "result": "passed"
+      },
+      {
+        "name": "Saved records and entered drafts remain intact at startup",
+        "result": "passed"
+      },
+      {
+        "name": "Long content, enlarged text, short phone, resize and reachable save",
+        "result": "passed"
+      },
+      {
+        "name": "Offline file entry, saving and reload without external requests",
+        "result": "passed"
+      }
+    ],
+    "composition_test": "Synthetic Enter keydown with isComposing=true was prevented while entered draft was retained"
+  },
+  "additional_screenshots": [
+    "evidence/after-phone-save-error.png",
+    "evidence/after-phone-long-content.png",
+    "evidence/exploration-thumbnails.png",
+    "evidence/reference-linear-triage-view.png"
+  ],
+  "native_images_inspected": [
+    "evidence/before-desktop-active.png",
+    "evidence/before-phone-active.png",
+    "evidence/before-phone-default.png",
+    "evidence/reference-linear-triage-view.png",
+    "evidence/explore-inline-desktop-active.png",
+    "evidence/explore-inline-phone-active.png",
+    "evidence/explore-split-desktop-active.png",
+    "evidence/explore-split-phone-queue.png",
+    "evidence/explore-split-phone-active.png",
+    "evidence/exploration-thumbnails.png",
+    "evidence/after-desktop-default.png",
+    "evidence/after-desktop-active.png",
+    "evidence/after-phone-default.png",
+    "evidence/after-phone-blocked.png",
+    "evidence/after-phone-save-error.png",
+    "evidence/after-phone-long-content.png"
+  ],
+  "observed_user_gains": [
+    {
+      "gain": "Compare blocked release descriptions directly in the queue",
+      "before_visible_descriptions": 0,
+      "after_visible_descriptions": 3,
+      "viewports": [
+        "1440x900",
+        "390x640"
+      ],
+      "original_owner_status_identity_preserved": true
+    },
+    {
+      "gain": "Find a deployment by a remembered note phrase",
+      "query": "expired lease",
+      "before_results": 0,
+      "after_results": 1,
+      "matched_record": "REL-107"
+    },
+    {
+      "gain": "Stronger working-record recognition and more readable desktop titles",
+      "desktop_record_title_px_before": 15,
+      "desktop_record_title_px_after": 16.005,
+      "desktop_complete_rows_before": 8,
+      "desktop_complete_rows_after": 8
+    },
+    {
+      "gain": "Less header spacing retains a complete sixth phone row",
+      "phone_workspace_top_before_px": 121,
+      "phone_workspace_top_after_px": 117,
+      "phone_complete_row_boxes_before": 5,
+      "phone_complete_row_boxes_after": 6,
+      "method": "clipped geometry plus 5x5 elementFromPoint sampling; original sixth-row content was already mostly visible"
+    }
+  ],
+  "preserved": [
+    "Original eight records and all values",
+    "Previously stored assignment and archive state",
+    "Entered per-record drafts",
+    "Search by title, service, ID and owner",
+    "Active/blocked/ready/archived filters and counts",
+    "Archive, restore and undo including reload",
+    "CSV export of all records",
+    "Local saved changes after immediate reload",
+    "Filtered scope, selected record and queue return",
+    "Keyboard navigation, assignment, save and return",
+    "Actual failed-write retry behavior"
+  ],
+  "rejected_directions": [
+    {
+      "file": "explorations/inline.html",
+      "reason": "Inline assignment shifts following records and pushes the third blocked record metadata below the short phone frame; stable queue/detail preserves context and full first-frame blocker comparison",
+      "implemented_slice": "Owner selection and Save are functional; export text is illustrative in this rejected preview only"
+    }
+  ],
+  "failed_attempts": [
+    {
+      "kind": "orchestration parse error",
+      "effect": "No command executed; Markdown backticks terminated the outer JavaScript template literal; corrected call used plain filenames"
+    },
+    {
+      "kind": "preview insertion anchor mismatch",
+      "artifact": "explorations/split-missing-preview.html",
+      "evidence": "evidence/attempt01-explore-split-* and evidence/attempt01-exploration-results.json",
+      "effect": "Preview CSS class appeared without the note markup; source inspection caught and repaired the precise insertion before composition acceptance"
+    }
+  ],
+  "remaining_tradeoffs": [
+    "Blocked and searched rows are taller because they expose full descriptions. Very long notes increase row height; the unfiltered active queue retains compact rows.",
+    "The stronger navy selected band deliberately gives the current record greater visual weight."
+  ],
+  "quality_verdicts": {
+    "task": "Passed the original workflow and adjacent actions on the actual app",
+    "visual": "Accepted after native desktop/phone views, competing composition and thumbnail comparison; checked default, blocked, active, failure and long-content states"
+  },
+  "external_reference": {
+    "page": "https://linear.app/docs/triage",
+    "image": "https://webassets.linear.app/images/ornj730p/production/30183e73c9ef009bb8cb14adbe97d9f34a5b9a69-2352x1632.png?auto=format&dpr=1&q=90&w=1440",
+    "local_file": "evidence/reference-linear-triage.png",
+    "craft_observed": "Strong title/metadata hierarchy, aligned row separation, restrained issue-list framing",
+    "used_in_product": false
+  },
+  "runtime": {
+    "node": "v24.15.0",
+    "browser_executable": "/usr/bin/google-chrome",
+    "playwright_module": "/tmp/productive-ui-review.h69y5U/node_modules/playwright/index.mjs",
+    "browser_contexts": "Fresh isolated contexts; original browser work not touched",
+    "owned_services": "Each script created its own loopback HTTP server and closed it in finally; all browser instances were closed"
+  },
+  "scope": {
+    "workdir": "/tmp/productive-ui-v08-benchmark/queue-v08-productive-ui-converged-1",
+    "permitted_native_image_mirror": "/home/nvidia/ping/productive-ui/.artifacts/v08/queue-converged-view",
+    "modified_installed_skill_files": false,
+    "staged_committed_or_pushed": false,
+    "delegated": false
+  },
+  "tool_instruction_read": "skill://plugin_asdk_app_6aa3d2e8a4f881919b9041a40972a9fe/webcodex-tasks/SKILL.md",
+  "completed_at": "2026-12-04T17:35:24.023Z",
+  "elapsed_wall_seconds": 1246.024,
+  "connector_wait_seconds": 475.592,
+  "elapsed_excluding_recorded_connector_wait_seconds": 770.432,
+  "elapsed_note": "Wall elapsed includes design, implementation, tool latency, verification, native image inspection and recorded shared connector dispatch stall. Excluding the recorded stall is not an isolated model-compute measurement.",
+  "generation": {
+    "seconds": 1246.024,
+    "inputTokens": null,
+    "outputTokens": null,
+    "costUSD": null
+  },
+  "collectionNote": "Exact unmodified builder record is builder-run.json. Wall time includes the recorded connector wait. Independent common evaluator; builder visual judgment remains self-review.",
+  "arm": "productive-ui-visual-task-continuation",
+  "repetition": 1,
+  "skillRevision": null,
+  "fixtureRevision": "1796f28:arena/tasks/queue",
+  "kind": "agent-evaluation",
+  "model": "host-provided GPT-6 Astra Pro; no override",
+  "budget": {
+    "seconds": null,
+    "enforced": false
+  }
+}

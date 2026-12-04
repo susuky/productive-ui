@@ -1,13 +1,14 @@
 {
   "name": "productive-ui",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "description": "Reproducible browser checks and screenshots for Productive UI.",
   "scripts": {
-    "test": "node scripts/verify-demo.mjs && node scripts/verify-quality.mjs && node scripts/verify-arena.mjs && node scripts/verify-products.mjs && node scripts/verify-studies.mjs && node scripts/verify-margin-design.mjs && node docs/arena/notes/queue-v07-verify.mjs && node scripts/verify-festival.mjs",
+    "test": "node scripts/verify-demo.mjs && node scripts/verify-quality.mjs && node scripts/verify-arena.mjs && node scripts/verify-products.mjs && node scripts/verify-studies.mjs && node scripts/verify-margin-design.mjs && npm run test:queue && node scripts/verify-festival.mjs",
     "serve": "python3 -m http.server 8765 --directory docs",
-    "arena": "node scripts/arena-evaluate.mjs"
+    "arena": "node scripts/arena-evaluate.mjs",
+    "test:queue": "node -e \"process.env.QUEUE_CANDIDATE='docs/arena/candidates/queue-productive-ui-v08-1/index.html'; process.env.QUEUE_REPORT='docs/reviews/v08/showcase/queue-journeys/verification.json'; process.env.QUEUE_EVIDENCE_PREFIX='docs/reviews/v08/showcase/queue-journeys/'; import('./docs/arena/notes/queue-v07-verify.mjs')\""
   },
   "devDependencies": {
     "playwright": "1.65.2"

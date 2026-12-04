@@ -1,0 +1,543 @@
+{
+  "status": "completed",
+  "startedAt": "2026-12-04T14:08:31.736874+00:00",
+  "completedAt": "2026-12-04T14:13:43.648174+00:00",
+  "generation": {
+    "seconds": 311.9113,
+    "inputTokens": null,
+    "outputTokens": null,
+    "costUSD": null
+  },
+  "skillFilesRead": [
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/impeccable/.agents/skills/impeccable/SKILL.md",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/impeccable/.agents/skills/impeccable/reference/operate.md",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/impeccable/.agents/skills/impeccable/reference/polish.md",
+    "/home/nvidia/ping/productive-ui/.artifacts/v08/competitors/impeccable/.agents/skills/impeccable/reference/craft-floor.md"
+  ],
+  "actionsActuallyExercised": [
+    "Used original interface before editing: blocked filter, open release, change owner, save and reload.",
+    "Desktop: filter blocked, inspect REL-107, assign Mina, save, return to queue, reload and verify owner/filter",
+    "Desktop: archive REL-107 and undo, retaining blocked status",
+    "Desktop: archive, archived filter, inspect archived release, restore to prior status",
+    "Desktop: search, empty-state recovery, ready/all-active filters, download and inspect CSV",
+    "Phone 390×640: keyboard open, owner selection and save; Escape/back; preserve query, filter and scroll; reload persistence",
+    "Inspected native rendered screenshots at 1440×900 and 390×640; final document dimensions match each viewport.",
+    "Ran the assigned skill mechanical detector once; corrected its shadow warning and retained the contiguous header/toolbar spacing."
+  ],
+  "briefSummary": "Retained the original eight release records and blue-white visual language. Compact, readable queue with explicit status badges; desktop split view and phone detail view with Back to queue. Assignments persist across reload. Search, filters, selection and scroll are retained. Archive undo and restore preserve the original status. CSV export, empty-state recovery and keyboard controls work.",
+  "interruptions": [],
+  "arm": "impeccable",
+  "repetition": 2,
+  "skillRevision": "63469aab280ac4e0829ef97f85f7a224c85569ca",
+  "fixtureRevision": "1796f28:arena/tasks/queue",
+  "kind": "agent-evaluation",
+  "model": "host-provided GPT-6 Astra Pro; no override",
+  "budget": {
+    "seconds": 360,
+    "enforced": false
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "queue-v1.4.5",
+  "id": "queue-v08-impeccable-2",
+  "task": "queue",
+  "candidate": "../../../../tmp/productive-ui-v08-benchmark/queue-v08-impeccable-2",
+  "generatedAt": "2026-12-04T15:03:44.043Z",
+  "published": true,
+  "environment": {
+    "browser": "152.0.7977.82",
+    "channel": "chrome",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "fixture": "Eight original fictional deployments; fresh browser storage for each test.",
+    "task": "Find a blocked release, assign its owner, save, and return to a useful queue.",
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "contrast": "Rendered solid text over nearest opaque ancestor background; unsupported paint requires visual review.",
+    "geometry": "Same Billing worker retry record, explicit main workspace and record selectors."
+  },
+  "checks": [
+    {
+      "name": "Search keeps the selected release and empty results coherent",
+      "status": "passed",
+      "seconds": 0.305
+    },
+    {
+      "name": "Changed owner survives reload",
+      "status": "passed",
+      "seconds": 0.295
+    },
+    {
+      "name": "Returning to the queue preserves the active status filter",
+      "status": "passed",
+      "seconds": 0.219
+    },
+    {
+      "name": "Archive and undo restore the original blocked status",
+      "status": "passed",
+      "seconds": 0.249
+    },
+    {
+      "name": "CSV export preserves the original records and their owner data",
+      "status": "passed",
+      "seconds": 0.204
+    },
+    {
+      "name": "Failed save keeps the chosen owner and reports pending work",
+      "status": "failed",
+      "detail": "locator.selectOption: Timeout 3000ms exceeded.\nCall log:\n  - waiting for getByRole('combobox', { name: /(owner|assigned to|assignee)/i })\n",
+      "seconds": 3.174
+    },
+    {
+      "name": "Search, owner selection and saving work with the keyboard",
+      "status": "passed",
+      "seconds": 0.25
+    },
+    {
+      "name": "desktop screenshot, workspace and readable text",
+      "status": "passed",
+      "seconds": 0.2
+    },
+    {
+      "name": "mobile screenshot, workspace and readable text",
+      "status": "passed",
+      "seconds": 0.175
+    },
+    {
+      "name": "Phone primary action is reachable in the selected workflow",
+      "status": "passed",
+      "seconds": 0.221
+    },
+    {
+      "name": "No uncaught application errors",
+      "status": "failed",
+      "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'Storage unavailable',\n+   'Storage unavailable'\n+ ]\n- []\n",
+      "seconds": 0.001
+    }
+  ],
+  "screenshots": {
+    "desktop": "images/queue-v08-impeccable-2-desktop.png",
+    "mobile": "images/queue-v08-impeccable-2-mobile.png"
+  },
+  "observations": {
+    "export": {
+      "initialIds": [
+        "REL-101",
+        "REL-102",
+        "REL-103",
+        "REL-104",
+        "REL-105",
+        "REL-106",
+        "REL-107",
+        "REL-108"
+      ],
+      "blockedFilterExportIds": [
+        "REL-101",
+        "REL-102",
+        "REL-103",
+        "REL-104",
+        "REL-105",
+        "REL-106",
+        "REL-107",
+        "REL-108"
+      ],
+      "control": {
+        "label": "Export CSV",
+        "title": ""
+      },
+      "contract": "TASK.md preserves the original all-record CSV. Filtered export scope is observed, not a hidden pass condition."
+    },
+    "desktop": {
+      "text": [
+        {
+          "label": "Release queue",
+          "fontSize": 26,
+          "contrast": 11.9,
+          "required": 3,
+          "paint": "solid"
+        },
+        {
+          "label": "8 active · 3 blocked",
+          "fontSize": 13,
+          "contrast": 5.47,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Export CSV",
+          "fontSize": 14,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search releases",
+          "fontSize": 14,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search releases",
+          "fontSize": 14,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry",
+          "fontSize": 14,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Status All active Blocked Ready Archived",
+          "fontSize": 14,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Status",
+          "fontSize": 14,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "All active Blocked Ready Archived",
+          "fontSize": 14,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "1 release",
+          "fontSize": 12,
+          "contrast": 8.43,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Owner · Status",
+          "fontSize": 12,
+          "contrast": 5.19,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry REL-107 · Billing Alex Blocked",
+          "fontSize": 14,
+          "contrast": 10.62,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry REL-107 · Billing",
+          "fontSize": 14,
+          "contrast": 10.62,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry",
+          "fontSize": 14,
+          "contrast": 10.62,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-107 · Billing",
+          "fontSize": 12,
+          "contrast": 4.88,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Alex",
+          "fontSize": 13,
+          "contrast": 6.82,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Blocked",
+          "fontSize": 12,
+          "contrast": 6.23,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Back to queue",
+          "fontSize": 13,
+          "contrast": 5.67,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry",
+          "fontSize": 24,
+          "contrast": 11.9,
+          "required": 3,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-107 · Billing",
+          "fontSize": 13,
+          "contrast": 5.47,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Blocked",
+          "fontSize": 12,
+          "contrast": 6.23,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Retry queue stalls after an expired lease.",
+          "fontSize": 15,
+          "contrast": 7.74,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Owner",
+          "fontSize": 13,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Nora Alex Mina",
+          "fontSize": 14,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Archive",
+          "fontSize": 14,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "All changes saved",
+          "fontSize": 12,
+          "contrast": 5.47,
+          "required": 4.5,
+          "paint": "solid"
+        }
+      ],
+      "workspace": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "devicePixelRatio": 1
+        },
+        "workspace": {
+          "width": 1376,
+          "height": 732.7,
+          "top": 167.3,
+          "visibleWidth": 1376,
+          "visibleHeight": 732.7,
+          "fullyWithinClip": true,
+          "inert": false,
+          "fullyVisible": true,
+          "hitTest": {
+            "method": "5x5-elementFromPoint",
+            "sampleCount": 25,
+            "reachablePoints": 25,
+            "reachablePercent": 100,
+            "visualCoverage": "not-measured"
+          }
+        },
+        "workspaceShare": {
+          "method": "clipped-geometry",
+          "heightPercent": 81.41,
+          "areaPercent": 77.79,
+          "hitTestAreaEstimatePercent": 77.79
+        },
+        "records": {
+          "total": 1,
+          "fullyWithinClip": 1,
+          "fullyVisible": 1
+        },
+        "primaryText": {
+          "fontSizePx": 24,
+          "lineHeight": "31.2px",
+          "bounds": {
+            "width": 554.67,
+            "height": 31.19,
+            "top": 243.3,
+            "visibleWidth": 554.67,
+            "visibleHeight": 31.19,
+            "fullyWithinClip": true,
+            "inert": false,
+            "fullyVisible": true,
+            "hitTest": {
+              "method": "5x5-elementFromPoint",
+              "sampleCount": 25,
+              "reachablePoints": 25,
+              "reachablePercent": 100,
+              "visualCoverage": "not-measured"
+            }
+          }
+        },
+        "pageOverflowPx": 0
+      },
+      "overflowPx": 0,
+      "contrastFailures": []
+    },
+    "mobile": {
+      "text": [
+        {
+          "label": "Back to queue",
+          "fontSize": 13,
+          "contrast": 5.67,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry",
+          "fontSize": 24,
+          "contrast": 11.9,
+          "required": 3,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-107 · Billing",
+          "fontSize": 13,
+          "contrast": 5.47,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Blocked",
+          "fontSize": 12,
+          "contrast": 6.23,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Retry queue stalls after an expired lease.",
+          "fontSize": 15,
+          "contrast": 7.74,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Owner",
+          "fontSize": 13,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Nora Alex Mina",
+          "fontSize": 14,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Archive",
+          "fontSize": 14,
+          "contrast": 11.9,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "All changes saved",
+          "fontSize": 12,
+          "contrast": 5.47,
+          "required": 4.5,
+          "paint": "solid"
+        }
+      ],
+      "workspace": {
+        "viewport": {
+          "width": 390,
+          "height": 640,
+          "devicePixelRatio": 1
+        },
+        "workspace": {
+          "width": 390,
+          "height": 640,
+          "top": 0,
+          "visibleWidth": 390,
+          "visibleHeight": 640,
+          "fullyWithinClip": true,
+          "inert": false,
+          "fullyVisible": true,
+          "hitTest": {
+            "method": "5x5-elementFromPoint",
+            "sampleCount": 25,
+            "reachablePoints": 25,
+            "reachablePercent": 100,
+            "visualCoverage": "not-measured"
+          }
+        },
+        "workspaceShare": {
+          "method": "clipped-geometry",
+          "heightPercent": 100,
+          "areaPercent": 100,
+          "hitTestAreaEstimatePercent": 100
+        },
+        "records": {
+          "total": 1,
+          "fullyWithinClip": 0,
+          "fullyVisible": 0
+        },
+        "primaryText": {
+          "fontSizePx": 24,
+          "lineHeight": "31.2px",
+          "bounds": {
+            "width": 350,
+            "height": 31.19,
+            "top": 76,
+            "visibleWidth": 350,
+            "visibleHeight": 31.19,
+            "fullyWithinClip": true,
+            "inert": false,
+            "fullyVisible": true,
+            "hitTest": {
+              "method": "5x5-elementFromPoint",
+              "sampleCount": 25,
+              "reachablePoints": 25,
+              "reachablePercent": 100,
+              "visualCoverage": "not-measured"
+            }
+          }
+        },
+        "pageOverflowPx": 0
+      },
+      "overflowPx": 0,
+      "contrastFailures": []
+    }
+  },
+  "visualVotes": [],
+  "consoleErrors": [
+    "Storage unavailable",
+    "Storage unavailable"
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 2,
+    "total": 11
+  },
+  "sourceFiles": [
+    "index.html"
+  ],
+  "source": "candidates/queue-v08-impeccable-2/index.html"
+}

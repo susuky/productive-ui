@@ -1,0 +1,332 @@
+{
+  "startedAt": "2026-12-04T13:09:08.517507+00:00",
+  "completedAt": "2026-12-04T13:19:10.938706+00:00",
+  "generation": {
+    "seconds": 602.421,
+    "inputTokens": null,
+    "outputTokens": null,
+    "costUSD": null
+  },
+  "inputTokens": null,
+  "outputTokens": null,
+  "costUSD": null,
+  "skillFilesRead": [
+    ".agents/skills/productive-ui/SKILL.md",
+    ".agents/skills/productive-ui/references/refinement.md",
+    ".agents/skills/productive-ui/references/frontend-engineering.md",
+    ".agents/skills/productive-ui/references/quality-frontier.md",
+    ".agents/skills/productive-ui/scripts/measure-workspace.mjs",
+    ".agents/skills/productive-ui/scripts/audit-interface.mjs"
+  ],
+  "sourcesActuallyObserved": [
+    {
+      "source": "FOLLOWUP.md",
+      "kind": "ordinary request"
+    },
+    {
+      "source": "TASK.md",
+      "kind": "original product request"
+    },
+    {
+      "source": "index.html, assets/app.js, assets/style.css",
+      "kind": "assigned working implementation"
+    },
+    {
+      "source": "Chrome: 1365 × 900, 390 × 664, 390 × 568",
+      "kind": "actual rendered app and controls"
+    },
+    {
+      "source": "https://support.google.com/accessibility/answer/6101541?hl=EN",
+      "kind": "official documentation",
+      "observed": "Use suggested times: select a shared available time, update the draft, then save. No live Google Calendar session was inspected."
+    }
+  ],
+  "observedOpportunity": "Overlap correction required identifying the other session and calculating a duration-preserving move, then changing both time fields. Adding explanatory conflict context to the original field-first editor buried volunteer choices on a short phone.",
+  "chosenChangeAndAlternative": {
+    "chosen": "Availability-first editor with named conflicting sessions and a nearest shared free slot, preserving selected volunteers and duration. Session title, workbench and notes remain in a disclosure.",
+    "alternative": "Keep original field order and add the conflict/suggestion panel below times.",
+    "reason": "The rendered alternative pushed volunteer choices below the phone scroll area; the chosen composition shows the conflict, proposed move and four choices together.",
+    "renderedAlternatives": [
+      "evidence/alternative-refinement.png",
+      "evidence/alternative-availability-first.png"
+    ]
+  },
+  "actionsActuallyExercised": [
+    {
+      "name": "Baseline manual conflict correction",
+      "controls": [
+        "Edit session",
+        "Starts: 12:15",
+        "Ends: 13:30",
+        "Save changes"
+      ],
+      "count": 4,
+      "outcome": {
+        "id": "s4",
+        "title": "Chairs, stools & small fixes",
+        "category": "Woodwork",
+        "station": "Workbench 2",
+        "start": "12:15",
+        "end": "13:30",
+        "volunteers": [
+          "p4"
+        ],
+        "notes": "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection."
+      }
+    },
+    {
+      "name": "Suggested conflict correction on phone",
+      "controls": [
+        "Edit session",
+        "Move to 12:15–13:30",
+        "Save changes"
+      ],
+      "count": 3,
+      "outcome": {
+        "id": "s4",
+        "title": "Chairs, stools & small fixes",
+        "category": "Woodwork",
+        "station": "Workbench 2",
+        "start": "12:15",
+        "end": "13:30",
+        "volunteers": [
+          "p4"
+        ],
+        "notes": "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection."
+      },
+      "persistedAfterReload": true
+    },
+    {
+      "name": "Undo and immediate reload",
+      "outcome": "Original times, assignments and entered note restored"
+    },
+    {
+      "name": "Cancel and reassignment preview",
+      "outcome": "Suggestion cancellation leaves saved work unchanged; available replacement removes conflict in draft"
+    },
+    {
+      "name": "Two-volunteer suggestion and keyboard return",
+      "outcome": "Nearest 90-minute slot 10:45–12:15; keyboard applies it; Escape returns to the edited session"
+    },
+    {
+      "name": "Actual failed write and retry on 390 × 568 phone",
+      "outcome": "Retained full draft; visible error; Save remained clickable; retry persisted changes"
+    },
+    {
+      "name": "Complete rota and neighboring filters",
+      "outcome": "Both overlaps resolved, all six sessions retained, every title/station/note/volunteer preserved; volunteer filter and empty overlap view work"
+    },
+    {
+      "name": "Export mend-saturday-rota.html",
+      "outcome": "Downloaded actual file; entered note and corrected time present"
+    },
+    {
+      "name": "Export mend-saturday-rota.csv",
+      "outcome": "Downloaded actual file; entered note and corrected time present"
+    },
+    {
+      "name": "Print control",
+      "outcome": "Print invoked; export menu closed"
+    },
+    {
+      "name": "Exact local file entry",
+      "outcome": "Local CSS and JS loaded; suggestion, save and reload worked through file://"
+    },
+    {
+      "name": "No common slot, invalid time, hidden required field, long CJK title",
+      "outcome": {
+        "noSharedSlot": true,
+        "invalidTimeRetainsDraft": true,
+        "requiredHiddenFieldOpensDetails": true,
+        "longTitleFieldReachable": true,
+        "longTitleSavedAndUndone": true,
+        "longTitleAudit": {
+          "viewport": {
+            "width": 390,
+            "height": 568
+          },
+          "observed": {
+            "textNodes": 24,
+            "controls": 11
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        "cancelRetainsSavedWork": true,
+        "errors": []
+      }
+    }
+  ],
+  "measuredBeforeAfter": {
+    "fixture": "UI-entered note on s4 and Elliot assignment, retained in evidence/entered-work.json",
+    "matchingViewports": [
+      [
+        1365,
+        900
+      ],
+      [
+        390,
+        664
+      ]
+    ],
+    "manualCorrectionControlOperations": {
+      "before": 4,
+      "after": 3,
+      "definition": "open session, edit each time field or apply suggestion, save; not a timing measurement"
+    },
+    "phoneVolunteerChoicesTopPx": {
+      "before": 401.671875,
+      "after": 367.75
+    },
+    "phoneEditorInternalOverflowPx": {
+      "before": 122,
+      "after": 0
+    },
+    "desktopEditorHeightPx": {
+      "before": 771.89,
+      "after": 655.86
+    },
+    "desktopScheduleWorkspace": {
+      "before": {
+        "viewport": {
+          "width": 1365,
+          "height": 900,
+          "devicePixelRatio": 1
+        },
+        "workspace": {
+          "width": 1240.81,
+          "height": 682.56,
+          "top": 224.14,
+          "visibleWidth": 1240.81,
+          "visibleHeight": 675.86,
+          "fullyWithinClip": false,
+          "inert": false,
+          "fullyVisible": false,
+          "hitTest": {
+            "method": "5x5-elementFromPoint",
+            "sampleCount": 25,
+            "reachablePoints": 25,
+            "reachablePercent": 100,
+            "visualCoverage": "not-measured"
+          }
+        },
+        "workspaceShare": {
+          "method": "clipped-geometry",
+          "heightPercent": 75.1,
+          "areaPercent": 68.26,
+          "hitTestAreaEstimatePercent": 68.26
+        },
+        "records": {
+          "total": 6,
+          "fullyWithinClip": 5,
+          "fullyVisible": 5
+        },
+        "primaryText": {
+          "fontSizePx": 17,
+          "lineHeight": "22.1px",
+          "bounds": {
+            "width": 508.58,
+            "height": 22.09,
+            "top": 339.14,
+            "visibleWidth": 508.58,
+            "visibleHeight": 22.09,
+            "fullyWithinClip": true,
+            "inert": false,
+            "fullyVisible": true,
+            "hitTest": {
+              "method": "5x5-elementFromPoint",
+              "sampleCount": 25,
+              "reachablePoints": 25,
+              "reachablePercent": 100,
+              "visualCoverage": "not-measured"
+            }
+          }
+        },
+        "pageOverflowPx": 0
+      },
+      "after": {
+        "viewport": {
+          "width": 1365,
+          "height": 900,
+          "devicePixelRatio": 1
+        },
+        "workspace": {
+          "width": 1240.81,
+          "height": 682.56,
+          "top": 224.14,
+          "visibleWidth": 1240.81,
+          "visibleHeight": 675.86,
+          "fullyWithinClip": false,
+          "inert": false,
+          "fullyVisible": false,
+          "hitTest": {
+            "method": "5x5-elementFromPoint",
+            "sampleCount": 25,
+            "reachablePoints": 25,
+            "reachablePercent": 100,
+            "visualCoverage": "not-measured"
+          }
+        },
+        "workspaceShare": {
+          "method": "clipped-geometry",
+          "heightPercent": 75.1,
+          "areaPercent": 68.26,
+          "hitTestAreaEstimatePercent": 68.26
+        },
+        "records": {
+          "total": 6,
+          "fullyWithinClip": 5,
+          "fullyVisible": 5
+        },
+        "primaryText": {
+          "fontSizePx": 17,
+          "lineHeight": "22.1px",
+          "bounds": {
+            "width": 508.58,
+            "height": 22.09,
+            "top": 339.14,
+            "visibleWidth": 508.58,
+            "visibleHeight": 22.09,
+            "fullyWithinClip": true,
+            "inert": false,
+            "fullyVisible": true,
+            "hitTest": {
+              "method": "5x5-elementFromPoint",
+              "sampleCount": 25,
+              "reachablePoints": 25,
+              "reachablePercent": 100,
+              "visualCoverage": "not-measured"
+            }
+          }
+        },
+        "pageOverflowPx": 0
+      }
+    },
+    "shortPhoneFullyVisibleChoices": 4,
+    "shortPhoneFailureSaveReachable": true,
+    "overlapCountInExercisedFixture": {
+      "before": 2,
+      "after": 0
+    },
+    "browserPageErrors": [],
+    "auditFindings": {
+      "desktop": 0,
+      "desktopEditor": 0,
+      "phone": 0,
+      "phoneEditor": 0,
+      "shortPhoneConflict": 0,
+      "shortPhoneFailure": 0
+    }
+  },
+  "interruptions": [
+    {
+      "kind": "tool-call syntax error",
+      "effect": "One orchestration call failed before any remote mutation; corrected immediately."
+    }
+  ],
+  "serverClosedAt": "2026-12-04T13:19:10.938695+00:00"
+}

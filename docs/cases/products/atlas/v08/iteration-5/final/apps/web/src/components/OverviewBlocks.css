@@ -1,0 +1,34 @@
+.overview-block-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:1rem; align-items:start; }
+.overview-layout-block { min-width:0; grid-column:span 12; display:flex; flex-direction:column; gap:.35rem; }
+.overview-layout-block[data-width="3"] { grid-column:span 3; }
+.overview-layout-block[data-width="4"] { grid-column:span 4; }
+.overview-layout-block[data-width="6"] { grid-column:span 6; }
+.overview-layout-block>* { min-width:0; grid-column:auto; grid-row:auto; }
+.overview-layout-block>.overview-metric { width:100%; height:100%; }
+.overview-layout-block>.overview-activity,.overview-layout-block>.overview-recent { padding:1rem 1.2rem; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+.overview-layout-block>.today-strength { padding:0; border:0; }
+.overview-block-grid.has-dashboard-composition:not(.is-editing)>.overview-layout-block:nth-child(-n+6) { align-self:stretch; }
+.overview-block-grid.has-dashboard-composition:not(.is-editing)>[data-overview-block=workout] { grid-row:span 3; }
+.overview-block-grid.is-editing .overview-layout-block { outline:1px dashed var(--line); outline-offset:3px; border-radius:var(--radius); }
+.overview-block-tools { display:flex; align-items:center; gap:.25rem; padding:.35rem; color:var(--muted); flex-wrap:wrap; }
+.overview-block-tools strong { font-size:.75rem; flex:1; min-width:2.5rem; overflow-wrap:anywhere; }
+.overview-block-tools button,.overview-block-tools select { border:0; background:var(--raised); padding:.35rem; border-radius:.4rem; font-size:.8125rem; color:var(--ink); min-width:2.75rem; min-height:2.75rem; }
+.overview-block-tools button:disabled { opacity:.3; }
+.overview-block-handle { cursor:grab; touch-action:none; font-size:1.15rem!important; }
+.overview-layout-settings,.overview-hidden-blocks { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; margin:.5rem 0 1rem; }
+.overview-layout-settings .overview-metric-settings { margin:0; }
+@container workspace (max-width:52rem) {
+ .overview-block-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+ .overview-layout-block[data-width="3"],.overview-layout-block[data-width="4"] { grid-column:span 1; }
+ .overview-layout-block[data-width="6"],.overview-layout-block[data-width="12"] { grid-column:span 2; }
+ .overview-block-grid.has-dashboard-composition:not(.is-editing)>[data-overview-block=workout] { grid-row:auto; }
+ .overview-layout-block>.overview-activity,.overview-layout-block>.overview-recent { padding:.85rem; }
+}
+@container workspace (max-width:18rem) {
+ .overview-block-grid { grid-template-columns:1fr; }
+ .overview-layout-block[data-width] { grid-column:span 1; }
+}
+
+/* Variable-height custom cards retain their chosen order and column widths. */
+.overview-block-grid.has-flow-layout { grid-auto-rows:1px; row-gap:0; }
+.overview-block-grid.has-flow-layout>.overview-layout-block { grid-row-end:span var(--overview-rows,1); }

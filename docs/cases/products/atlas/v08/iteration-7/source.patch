@@ -1,0 +1,38 @@
+--- a/apps/web/src/components/TodayOverview.tsx
++++ b/apps/web/src/components/TodayOverview.tsx
+@@ -92,13 +92,14 @@
+     const mixedDates=nightDate!==date&&core.some(m=>m.date!==nightDate);
+     const journal=latestDailyJournal(owned,date,ctx.user.id);
+     const firstDay=!plan&&!owned.some(row=>['sessions','nutrition_records','sleep','health','activities','body_journal'].includes(row.kind)&&!(row.kind==='health'&&row.data.metric==='grip_strength'));
++    const inlinePlan=Boolean(active&&active.data.date===date&&workoutAdvice.suggestedChoice==='plan'&&!active.data.recoveryDecision);
+     const scoreBand=recoveryScoreBand(summary.recoveryDisplay.score,summary.recovery?.mode,summary.recoveryDisplay.kind);
+     const heading=(action:React.ReactNode)=><header className="page-heading today-heading"><div className="today-heading-identity"><h1>{c('今日','Today','今日')}</h1><time dateTime={date}>{new Intl.DateTimeFormat(locale,{month:'long',day:'numeric',weekday:'short',timeZone:'UTC'}).format(new Date(date+'T12:00Z'))}</time></div><div className="today-heading-actions"><Button kind="text icon" aria-label={c('裝置與同步','Devices & sync','デバイスと同期')} title={c('裝置與同步','Devices & sync','デバイスと同期')+' · '+ctx.syncStatus} onClick={()=>ctx.modal(c('裝置與同步','Devices & sync','デバイスと同期'),<HealthDeviceStatus ctx={ctx}/>)}><Icon name="watch" size={20}/>{(ctx.pending>0||ctx.syncStatus!=='已同步')&&<span className="today-sync-pending" aria-hidden="true"/>}</Button>{action}<span className="page-coach-anchor" id="page-coach-anchor"/></div></header>;
+     return <div className="today-overview"><OverviewBlocks ctx={ctx} heading={heading} settings={settings}>
+         {firstDay&&<OverviewBlock blockId="setup" title={c("開始使用","Get started","はじめる")} width={12}><FirstDaySetup ctx={ctx}/></OverviewBlock>}
+-        <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={6}><section className="today-workout" data-overview-workout><div className="today-workout-heading"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):c('今日課表','Today’s plan','今日のプラン')}</span><a href={'#/plans?view=schedule&date='+date} aria-label={c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a></div>
++        <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={6}><section className="today-workout" data-overview-workout><div className="today-workout-heading"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):c('今日課表','Today’s plan','今日のプラン')}</span>{inlinePlan&&<a className="today-workout-context" href={'#/train?session='+encodeURIComponent(active!.id)}>{recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>}<a href={'#/plans?view=schedule&date='+date} aria-label={c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a></div>
+             <h2>{sessionDisplayName(active?.data)||plan?.sourcePlan?.data.name||plan?.plan.data.name||c('開始今天的訓練','Start today’s workout','今日のトレーニング')}</h2>
+-            {(!active||active.data.date===date)&&<div className="today-workout-advice" data-overview-recovery-choice={workoutAdvice.suggestedChoice}><a href={active?'#/train?session='+encodeURIComponent(active.id):'#/body/recovery?date='+date}>{!active&&!plan&&workoutAdvice.suggestedChoice==='plan'?c('依原定強度訓練','Train at intended intensity','予定の強度でトレーニング'):recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>{active?.data.recoveryDecision&&<p>{c('已選擇：','Selected: ','選択：')}{recoveryChoiceLabel(active.data.recoveryDecision.choice)}</p>}</div>}
++            {!inlinePlan&&(!active||active.data.date===date)&&<div className="today-workout-advice" data-overview-recovery-choice={workoutAdvice.suggestedChoice}><a href={active?'#/train?session='+encodeURIComponent(active.id):'#/body/recovery?date='+date}>{!active&&!plan&&workoutAdvice.suggestedChoice==='plan'?c('依原定強度訓練','Train at intended intensity','予定の強度でトレーニング'):recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>{active?.data.recoveryDecision&&<p>{c('已選擇：','Selected: ','選択：')}{recoveryChoiceLabel(active.data.recoveryDecision.choice)}</p>}</div>}
+             {active&&<div className="today-workout-progress"><span><strong>{loggedSets}</strong> / {activeSets.length} {c('組','sets','セット')}</span>{activeSets.length>0&&<><span className="today-set-progress" aria-hidden="true">{activeSets.map(set=><i key={set.id} className={set.data.status!=='planned'?'is-complete':undefined}/>)}</span><progress className="sr-only" value={loggedSets} max={activeSets.length} aria-label={c('訓練進度','Workout progress','トレーニング進捗')}/></>}</div>}
+             {workoutPreview.length>0&&<ul className="today-workout-preview">{workoutPreview.map(item=><li key={item.id}><strong>{item.name}</strong><span>{item.weight&&item.reps!=null?<>{number(item.weight.value)} <small>{item.weight.unit}{item.weightContext?' · '+item.weightContext:''}</small> × {item.reps}</>:<>{item.sets} {c('組','sets','セット')}</>}</span></li>)}</ul>}
+             <Button kind="primary" onClick={()=>void start(plan)}><Icon name="train" size={19}/>{active?c('繼續訓練','Continue workout','トレーニングを続ける'):c('開始訓練','Start workout','トレーニングを開始')}</Button>
+--- a/apps/web/src/components/TodayOverview.css
++++ b/apps/web/src/components/TodayOverview.css
+@@ -132,3 +132,16 @@
+  .today-heading-actions { gap:0; }
+  .today-heading:has(+.overview-layout-settings) .today-heading-identity time { display:none; }
+ }
++
++/* Let the active workout lead while related readings share quiet dividers. */
++
++@container workspace (max-width:18rem){.overview-block-grid.has-dashboard-composition:not(.is-editing){grid-template-columns:repeat(2,minmax(0,1fr))}.overview-block-grid.has-dashboard-composition:not(.is-editing)>.overview-layout-block[data-width="3"]{grid-column:span 1}.overview-block-grid.has-dashboard-composition:not(.is-editing)>.overview-layout-block:is([data-width="6"],[data-width="12"]){grid-column:span 2}.today-health-values strong{font-size:1.65rem}}
++
++.today-health-values{border:0;border-radius:0;background:transparent}
++.today-health-values>a{border-radius:6px}
++.today-health-values [data-overview-metric=hrv] strong{color:var(--ink)}
++.overview-layout-block:is([data-overview-block=hrv],[data-overview-block=rhr]) .today-health-values{border-top:1px solid var(--line)}
++.today-quick{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
++.today-energy,.today-week{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
++.today-workout-heading>a.today-workout-context{width:auto;min-height:44px;font-size:.75rem;white-space:nowrap;padding-inline:.4rem;margin-inline-start:auto}
++.today-workout-context+a{margin-inline-start:0}

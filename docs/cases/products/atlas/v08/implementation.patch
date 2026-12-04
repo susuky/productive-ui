@@ -1,0 +1,751 @@
+--- a/apps/web/src/styles/foundation.css
++++ b/apps/web/src/styles/foundation.css
+@@ -1,21 +1,21 @@
+ :root {
+   color-scheme: dark;
+-  --bg: #0b1016;
+-  --sidebar: #0e151d;
+-  --surface: #141e28;
+-  --raised: #1d2b38;
+-  --paper: #18232e;
+-  --line: #2b3b48;
+-  --ink: #f1f6fa;
+-  --muted: #a6b6c5;
+-  --subtle: #8fa2b3;
+-  --accent: #b9f56a;
+-  --accent-bg: #24371e;
+-  --on-accent: #17270e;
++  --bg: #10130f;
++  --sidebar: #131811;
++  --surface: #191f17;
++  --raised: #262e22;
++  --paper: #20271c;
++  --line: #343d2d;
++  --ink: #f0f2e9;
++  --muted: #adb7a5;
++  --subtle: #94a28b;
++  --accent: #cbe88b;
++  --accent-bg: #2c3a20;
++  --on-accent: #24301a;
+   --accent-ink: var(--on-accent);
+-  --accent-hover: #cef991;
+-  --sleep: #b9b4ff;
+-  --vital: #75dfcc;
++  --accent-hover: #ddf3ac;
++  --sleep: #b8b0ed;
++  --vital: #9ed5c2;
+   --danger: #ffada3;
+   --danger-bg: #332320;
+   --warning: #ebc27a;
+@@ -25,8 +25,13 @@
+   --glass-bar: color-mix(in srgb, var(--sidebar) 76%, transparent);
+   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
++  --sleep-awake:#d9d4b8;
++  --sleep-rem:#cfb8ed;
++  --sleep-light:#9a95d8;
++  --sleep-deep:#7566cf;
++  --sleep-unclassified:#a8a0bf;
+   --radius: 1rem;
+-  --sidebar-width: 13.75rem;
++  --sidebar-width: 12.5rem;
+   --content-gutter: clamp(1rem, 2.5vw, 2rem);
+   --content-max: 92rem;
+   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang TC", "Noto Sans TC", Inter, ui-sans-serif, system-ui, "Microsoft JhengHei", sans-serif;
+--- a/apps/web/src/components/TodayOverview.tsx
++++ b/apps/web/src/components/TodayOverview.tsx
+@@ -18,6 +18,7 @@
+ import {DailyTrend} from './WellnessCharts.tsx';
+ import {dayMove} from '../lib/api.ts';
+ import {OverviewStrength} from './OverviewStrength.tsx';
++import {SleepRibbon} from './SleepRibbon.tsx';
+ import {FirstDaySetup} from './FirstDaySetup.tsx';
+ import {latestDailyJournal} from '../../../../packages/domain/daily-journal.ts';
+ import {RecoveryQuality} from './RecoveryQuality.tsx';
+@@ -95,23 +96,25 @@
+     const heading=(action:React.ReactNode)=><Heading title={c('今日','Today','今日')} action={<div className="today-heading-actions"><time dateTime={date}>{new Intl.DateTimeFormat(locale,{month:'long',day:'numeric',weekday:'short',timeZone:'UTC'}).format(new Date(date+'T12:00Z'))}</time><Button kind="text icon" aria-label={c('裝置與同步','Devices & sync','デバイスと同期')} title={c('裝置與同步','Devices & sync','デバイスと同期')} onClick={()=>ctx.modal(c('裝置與同步','Devices & sync','デバイスと同期'),<HealthDeviceStatus ctx={ctx}/>)}><Icon name="watch" size={20}/></Button>{action}<span className="page-coach-anchor" id="page-coach-anchor"/></div>}/>;
+     return <div className="today-overview"><OverviewBlocks ctx={ctx} heading={heading} settings={settings}>
+         {firstDay&&<OverviewBlock blockId="setup" title={c("開始使用","Get started","はじめる")} width={12}><FirstDaySetup ctx={ctx}/></OverviewBlock>}
++        <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={6}><section className="today-workout" data-overview-workout><div className="today-workout-heading"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):c('今日課表','Today’s plan','今日のプラン')}</span><a href={'#/plans?view=schedule&date='+date} aria-label={c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a></div>
++            <h2>{sessionDisplayName(active?.data)||plan?.sourcePlan?.data.name||plan?.plan.data.name||c('開始今天的訓練','Start today’s workout','今日のトレーニング')}</h2>
++            {(!active||active.data.date===date)&&<div className="today-workout-advice" data-overview-recovery-choice={workoutAdvice.suggestedChoice}><a href={active?'#/train?session='+encodeURIComponent(active.id):'#/body/recovery?date='+date}>{!active&&!plan&&workoutAdvice.suggestedChoice==='plan'?c('依原定強度訓練','Train at intended intensity','予定の強度でトレーニング'):recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>{active?.data.recoveryDecision&&<p>{c('已選擇：','Selected: ','選択：')}{recoveryChoiceLabel(active.data.recoveryDecision.choice)}</p>}</div>}
++            {active&&<div className="today-workout-progress"><span><strong>{loggedSets}</strong> / {activeSets.length} {c('組','sets','セット')}</span>{activeSets.length>0&&<><span className="today-set-progress" aria-hidden="true">{activeSets.map(set=><i key={set.id} className={set.data.status!=='planned'?'is-complete':undefined}/>)}</span><progress className="sr-only" value={loggedSets} max={activeSets.length} aria-label={c('訓練進度','Workout progress','トレーニング進捗')}/></>}</div>}
++            {workoutPreview.length>0&&<ul className="today-workout-preview">{workoutPreview.map(item=><li key={item.id}><strong>{item.name}</strong><span>{item.weight&&item.reps!=null?<>{number(item.weight.value)} <small>{item.weight.unit}{item.weightContext?' · '+item.weightContext:''}</small> × {item.reps}</>:<>{item.sets} {c('組','sets','セット')}</>}</span></li>)}</ul>}
++            <Button kind="primary" onClick={()=>void start(plan)}><Icon name="train" size={19}/>{active?c('繼續訓練','Continue workout','トレーニングを続ける'):c('開始訓練','Start workout','トレーニングを開始')}</Button>
++            {remainingPlans.length>0&&<nav className="today-plan-list">{remainingPlans.map(item=><button key={item.entry.id} onClick={()=>active?ctx.goto('/plans?view=schedule&date='+date):void start(item)}>{item.sourcePlan?.data.name||item.plan.data.name}<Icon name="arrow" size={16}/></button>)}</nav>}
++        </section></OverviewBlock>
+         {core.map(m=>{
+                 const note=readingStamp(m.date,date);
+                 return <OverviewBlock key={m.key} blockId={m.key} title={m.label} width={3}><section className="today-health"><div className="today-health-values"><a data-overview-metric={m.key} data-recovery-state={m.key==='recovery'?summary.recovery?.mode:undefined} data-score-band={m.key==='recovery'?scoreBand:undefined} href={'#'+m.route+(m.route.includes('?')?'&':'?')+'date='+m.date}>
+                     <span className="today-metric-label"><Icon name={m.key==='sleep'?'moon':m.key==='rhr'?'heart':'body'} size={17}/>{m.label}</span>
+                     <strong className={m.key==='recovery'&&summary.recoveryDisplay.score==null?'recovery-unscored':undefined}>{m.value}<small>{m.key==='recovery'&&summary.recoveryDisplay.score==null?'':'unit'in m?m.unit:''}</small></strong>
+                     {m.key==='recovery'&&summary.recoveryDisplay.score==null&&(summary.recoveryFreshness.state==='pending'?<RecoveryFreshness freshness={summary.recoveryFreshness} previousRecovery={summary.previousRecovery} sourceLabel={summary.recoveryDisplay.kind==='samsung'?'Atlas':undefined}/>:<RecoveryQuality recovery={summary.recovery} compact sourceLabel={summary.recoveryDisplay.kind==='samsung'?'Atlas':undefined}/>)}
++                    {m.key==='sleep'&&summary.sleep&&<SleepRibbon row={summary.sleep}/>}
++                    {m.key==='recovery'&&summary.recoveryDisplay.score!=null&&<span className="today-recovery-meter" aria-hidden="true"><i style={{width:Math.max(0,Math.min(100,summary.recoveryDisplay.score))+'%'}}/></span>}
+                     {note&&<time className="reading-date" dateTime={m.date}>{note}</time>}
+                 </a></div></section></OverviewBlock>;
+             })}
+-        <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={6}><section className="today-workout" data-overview-workout><div className="today-workout-heading"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):c('今日課表','Today’s plan','今日のプラン')}</span><a href={'#/plans?view=schedule&date='+date} aria-label={c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a></div>
+-            <h2>{sessionDisplayName(active?.data)||plan?.sourcePlan?.data.name||plan?.plan.data.name||c('開始今天的訓練','Start today’s workout','今日のトレーニング')}</h2>
+-            {(!active||active.data.date===date)&&<div className="today-workout-advice" data-overview-recovery-choice={workoutAdvice.suggestedChoice}><a href={active?'#/train?session='+encodeURIComponent(active.id):'#/body/recovery?date='+date}>{!active&&!plan&&workoutAdvice.suggestedChoice==='plan'?c('依原定強度訓練','Train at intended intensity','予定の強度でトレーニング'):recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>{active?.data.recoveryDecision&&<p>{c('已選擇：','Selected: ','選択：')}{recoveryChoiceLabel(active.data.recoveryDecision.choice)}</p>}</div>}
+-            {active&&<div className="today-workout-progress"><span><strong>{loggedSets}</strong> / {activeSets.length} {c('組','sets','セット')}</span>{activeSets.length>0&&<progress value={loggedSets} max={activeSets.length} aria-label={c('訓練進度','Workout progress','トレーニング進捗')}/>}</div>}
+-            {workoutPreview.length>0&&<ul className="today-workout-preview">{workoutPreview.map(item=><li key={item.id}><strong>{item.name}</strong><span>{item.weight&&item.reps!=null?<>{number(item.weight.value)} <small>{item.weight.unit}{item.weightContext?' · '+item.weightContext:''}</small> × {item.reps}</>:<>{item.sets} {c('組','sets','セット')}</>}</span></li>)}</ul>}
+-            <Button kind="primary" onClick={()=>void start(plan)}><Icon name="train" size={19}/>{active?c('繼續訓練','Continue workout','トレーニングを続ける'):c('開始訓練','Start workout','トレーニングを開始')}</Button>
+-            {remainingPlans.length>0&&<nav className="today-plan-list">{remainingPlans.map(item=><button key={item.entry.id} onClick={()=>active?ctx.goto('/plans?view=schedule&date='+date):void start(item)}>{item.sourcePlan?.data.name||item.plan.data.name}<Icon name="arrow" size={16}/></button>)}</nav>}
+-        </section></OverviewBlock>
+         <OverviewBlock blockId="quick" title={c("快速記錄","Quick actions","クイック操作")} width={6}><nav className="today-quick" aria-label={c('快速記錄','Quick actions','クイック操作')}>
+             <a href={'#/nutrition?date='+date}><Icon name="nutrition" size={20}/><strong>{c('記飲食','Log food','食事を記録')}</strong><Icon name="arrow" size={17}/></a>
+             <a href={'#/body/journal?date='+date}><Icon name="journal" size={20}/><strong>{journal?c('更新身體狀態','Update check-in','体調を更新'):c('記身體狀態','Log how you feel','体調を記録')}</strong><Icon name="plus" size={17}/></a>
+--- a/apps/web/src/components/TodayOverview.css
++++ b/apps/web/src/components/TodayOverview.css
+@@ -1,203 +1,121 @@
+-.today-overview { margin-block-end: 1.75rem; }
+-.today-heading-actions { display: flex; align-items: center; gap: .75rem; }
+-.today-heading-actions time { padding: .45rem .75rem; border: 1px solid var(--line); border-radius: 999px; font-size: .8125rem; color: var(--muted); }
+-.today-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+-.today-layout > * { min-inline-size: 0; }
+-.today-health { grid-column: 1 / -1; }
+-.today-night-date { margin: 0 0 .5rem .25rem; color: var(--muted); font-size: .75rem; }
+-.today-health-values { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); padding: 1.25rem .5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; }
+-.today-health-values > a { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .5rem; min-inline-size: 0; min-block-size: 6rem; padding: .25rem 1.25rem; border-radius: .5rem; }
+-.today-health-values > a + a { border-inline-start: 1px solid var(--line); }
+-.today-metric-label { display: flex; align-items: center; gap: .5rem; color: var(--muted); font-size: .8125rem; }
+-.today-metric-label svg { flex-shrink: 0; }
+-.today-health-values strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem; font-size: clamp(1.75rem, 1.4rem + 1.5cqi, 2.5rem); line-height: 1.15; font-weight: 650; letter-spacing: -.045em; }
+-.today-health-values strong > small { color: var(--muted); font-size: .8125rem; font-weight: 450; letter-spacing: 0; }
+-.today-health-values [data-overview-metric="recovery"] strong { color: var(--accent); }
+-.today-health-values [data-overview-metric="sleep"] strong { color: var(--sleep); }
+-.today-health-values [data-overview-metric="hrv"] strong { color: var(--vital); }
+-.today-metric-source { font-size: .6875rem; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
+-.today-missing { display: flex; align-items: center; gap: .5rem; min-block-size: 2.75rem; font-size: .8125rem; color: var(--muted); }
+-.today-workout { grid-column: 1; grid-row: 2 / 4; align-self: stretch; display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid color-mix(in srgb, var(--accent) 23%, var(--line)); border-radius: 1.25rem; background: var(--surface); }
+-.today-workout-heading { display: flex; align-items: center; gap: .6rem; color: var(--muted); font-size: .8125rem; }
+-.today-workout-heading > svg { color: var(--accent); }
+-.today-workout-heading a { display: grid; place-items: center; min-inline-size: 2.75rem; min-block-size: 2.75rem; margin-inline-start: auto; border-radius: .5rem; }
+-.today-workout-status { display: inline-flex; align-items: center; gap: .4rem; }
+-.today-workout-status.active { color: var(--accent); }
+-.today-workout-status.active::before { content: ''; inline-size: .375rem; block-size: .375rem; border-radius: 50%; background: currentColor; }
+-.today-workout h2 { margin: .25rem 0 .75rem; font-size: clamp(1.5rem, 1.25rem + 1.8cqi, 2.25rem); line-height: 1.25; letter-spacing: -.04em; overflow-wrap: anywhere; }
+-.today-workout-checkin { display:flex; align-items:center; justify-content:space-between; gap:.5rem; min-block-size:2.75rem; margin-block-end:.5rem; font-size:.8125rem; color:var(--muted); }
+-.today-workout-checkin svg { flex-shrink:0; }
+-.today-workout-progress { display: flex; align-items: center; gap: 1rem; margin-block-end: .75rem; color: var(--muted); font-size: .8125rem; }
+-.today-workout-progress strong { color: var(--ink); font-weight: 600; }
+-.today-workout-progress > span { flex-shrink: 0; }
+-.today-workout-progress progress { appearance: none; border: 0; border-radius: 99px; background: var(--raised); inline-size: 100%; block-size: .25rem; accent-color: var(--accent); }
+-.today-workout-progress progress::-webkit-progress-bar { background: var(--raised); border-radius: 99px; }
+-.today-workout-progress progress::-webkit-progress-value { background: var(--accent); border-radius: 99px; }
+-.today-workout-progress progress::-moz-progress-bar { background: var(--accent); border-radius: 99px; }
+-.today-workout-preview { list-style: none; padding: 0; margin: 0 0 1.25rem; }
+-.today-workout-preview li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; min-block-size: 2.75rem; padding-block: .6rem; border-block-end: 1px solid var(--line); }
+-.today-workout-preview li > strong { min-inline-size: 0; font-size: .9375rem; font-weight: 500; overflow-wrap: anywhere; }
+-.today-workout-preview li > span { min-inline-size: 0; max-inline-size: 60%; text-align: end; overflow-wrap: anywhere; font-size: .875rem; color: var(--muted); }
+-.today-workout-preview small { font-size: .75rem; }
+-.today-workout > .btn { inline-size: 100%; min-block-size: 3rem; margin-block-start: auto; }
+-.today-plan-list { margin-block-start: .75rem; }
+-.today-plan-list button { display: flex; justify-content: space-between; align-items: center; gap: .5rem; inline-size: 100%; min-block-size: 2.75rem; background: none; border: 0; text-align: start; font-size: .875rem; }
+-.today-quick { grid-column: 2; grid-row: 2; padding: .25rem 1.125rem; border: 1px solid var(--line); border-radius: 1.125rem; background: var(--surface); }
+-.today-quick > a, .today-quick > button { display: flex; align-items: center; gap: .75rem; inline-size: 100%; min-block-size: 3.25rem; padding: .5rem 0; border: 0; background: none; color: var(--ink); text-align: start; }
+-.today-quick > * + * { border-block-start: 1px solid var(--line); }
+-.today-quick > * > svg:first-child { color: var(--accent); flex-shrink: 0; }
+-.today-quick strong { font-size: .875rem; font-weight: 550; }
+-.today-quick span { margin-inline-start: auto; color: var(--muted); font-size: .75rem; }
+-.today-quick svg:last-child { margin-inline-start: auto; flex-shrink: 0; color: var(--muted); }
+-.today-energy { grid-column: 2; grid-row: 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 1rem .25rem; border: 1px solid var(--line); border-radius: 1.125rem; background: var(--surface); }
+-.today-energy > a:not(.today-energy-balance) { display: flex; align-items: center; gap: .65rem; min-inline-size: 0; min-block-size: 3rem; padding-inline: .9rem; }
+-.today-energy > a:nth-child(2) { border-inline-start: 1px solid var(--line); }
+-.today-energy > a > svg { color: var(--muted); flex-shrink: 0; }
+-.today-energy a > span { font-size: .75rem; color: var(--muted); }
+-.today-energy strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem; color: var(--ink); font-size: 1.625rem; line-height: 1.3; letter-spacing: -.035em; font-weight: 600; }
+-.today-energy small { color: var(--muted); font-size: .75rem; font-weight: 450; letter-spacing: 0; }
+-.today-energy-balance { grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; min-block-size: 2.75rem; margin-block-start: .75rem; padding: .75rem .9rem 0; border-block-start: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
+-.today-week { grid-column: 1; grid-row: 4; padding: 1.25rem; border: 1px solid var(--line); border-radius: 1.125rem; background: var(--surface); }
+-.today-week header, .today-timeline header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-block-end: .5rem; }
+-.today-week h2, .today-timeline h2 { font-size: 1.0625rem; }
+-.today-week header a, .today-timeline header a { display: inline-flex; align-items: center; gap: .25rem; min-block-size: 2.75rem; color: var(--muted); font-size: .8125rem; }
++.today-overview { margin-block-end: 1.5rem; }
++.today-heading-actions { display:flex; align-items:center; gap:.5rem; }
++.today-heading-actions time { color:var(--muted); font-size:.8125rem; padding-inline:.25rem; white-space:nowrap; }
++.today-health, .today-health-values { block-size:100%; min-inline-size:0; }
++.today-health-values { border:1px solid var(--line); border-radius:var(--radius); background:transparent; padding:0; }
++.today-health-values>a { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:.6rem; min-block-size:8.75rem; padding:1.2rem; border-radius:var(--radius); block-size:100%; }
++.today-metric-label { display:flex; align-items:center; gap:.45rem; color:var(--muted); font-size:.8125rem; }
++.today-metric-label svg { flex-shrink:0; }
++.today-health-values strong { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem; font-size:clamp(1.9rem,3.35cqi,2.8rem); font-weight:650; line-height:1.08; letter-spacing:-.055em; }
++.today-health-values strong>small { font-size:.75rem; font-weight:450; color:var(--muted); letter-spacing:0; }
++.today-health-values [data-overview-metric=recovery] strong { color:var(--accent); }
++.today-health-values [data-score-band=middle] strong { color:var(--warning); }
++.today-health-values [data-score-band=low] strong { color:var(--danger); }
++.today-health-values [data-overview-metric=sleep] strong { color:var(--sleep); }
++.today-health-values [data-overview-metric=hrv] strong { color:var(--vital); }
++.today-health-values .reading-date { margin:0; font-size:.75rem; }
++.today-recovery-meter { display:block; width:100%; height:4px; border-radius:99px; overflow:hidden; background:var(--raised); }
++.today-recovery-meter>i { display:block; height:100%; background:var(--accent); border-radius:inherit; }
++[data-score-band=middle] .today-recovery-meter>i { background:var(--warning); }
++[data-score-band=low] .today-recovery-meter>i { background:var(--danger); }
++.today-sleep-ribbon { display:block; width:100%; }
++.today-sleep-ribbon svg { display:block; width:100%; height:25px; overflow:visible; }
++.today-sleep-ribbon>span { display:flex; justify-content:space-between; color:var(--muted); font-size:.75rem; margin-block-start:.2rem; }
++.today-metric-source { color:var(--muted); font-size:.75rem; line-height:1.4; overflow-wrap:anywhere; }
++.today-missing { display:flex; align-items:center; gap:.5rem; min-block-size:2.75rem; color:var(--muted); font-size:.8125rem; }
+ 
+-.today-timeline { grid-column: 2; grid-row: 4; padding: .5rem .25rem; }
+-.today-timeline > a { display: flex; align-items: center; gap: .75rem; min-block-size: 3.25rem; padding-block: .6rem; border-block-end: 1px solid var(--line); }
+-.today-timeline strong { min-inline-size: 0; font-size: .875rem; font-weight: 500; overflow-wrap: anywhere; }
+-.today-timeline time { margin-inline-start: auto; color: var(--muted); white-space: nowrap; font-size: .75rem; }
+-.today-timeline svg { flex-shrink: 0; color: var(--muted); }
+-.today-timeline .today-log-empty { justify-content: space-between; color: var(--muted); font-size: .875rem; }
+-.today-strength { grid-column: 1 / -1; grid-row: 5; min-block-size: 1px; }
+-.today-strength:has(.overview-strength) { padding-block: 1rem; border-block: 1px solid var(--line); }
+-.today-strength .section-heading { margin-block-end: .5rem; }
+-@media (hover: hover) {
+-  .today-health-values > a:hover, .today-workout-heading a:hover { background: var(--raised); }
+-  .today-quick > a:hover strong, .today-quick > button:hover strong, .today-timeline > a:hover strong { color: var(--accent); }
++.today-workout {
++  --workout-ink:#25301e; --workout-muted:#59644e; --workout-line:#c7cfba;
++  display:flex; flex-direction:column; min-inline-size:0; block-size:100%; padding:1.5rem 1.75rem;
++  color:var(--workout-ink); background:#e9eedc; border:1px solid #e9eedc; border-radius:var(--radius);
+ }
+-@container workspace (max-width: 52rem) {
+-  .today-layout { grid-template-columns: minmax(0, 1fr); gap: .875rem; }
+-  .today-layout > * { grid-column: auto; grid-row: auto; }
+-  .today-health-values { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .25rem .75rem; border-radius: 1.125rem; }
+-  .today-health-values > a { min-block-size: 6rem; padding: .9rem .5rem; }
+-  .today-health-values > a + a { border-inline-start: 0; }
+-  .today-health-values > a:nth-child(even) { border-inline-start: 1px solid var(--line); padding-inline-start: 1rem; }
+-  .today-health-values > a:nth-child(n+3) { border-block-start: 1px solid var(--line); }
+-  .today-health-values strong { font-size: clamp(1.625rem, 1.2rem + 2.5cqi, 2rem); }
+-  .today-metric-label { font-size: .75rem; gap: .375rem; }
+-  .today-health-values strong > small { font-size: .75rem; }
+-  .today-workout { padding: 1rem 1.125rem 1.125rem; }
+-  .today-workout h2 { font-size: 1.5rem; }
+-  .today-workout-heading { min-block-size: 2.75rem; }
+-  .today-workout-preview { margin-block-end: .875rem; }
+-  .today-workout-preview li:nth-child(n+2) { display: none; }
+-  .today-quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr)); gap: .5rem; padding: .75rem; }
+-  .today-quick > a, .today-quick > button { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; gap: .4rem; min-block-size: 3rem; padding: .25rem; }
+-  .today-quick > * + * { border-block-start: 0; border-inline-start: 1px solid var(--line); padding-inline-start: .75rem; }
+-  .today-quick strong { font-size: .8125rem; line-height: 1.5; overflow-wrap: anywhere; }
+-  .today-quick span { grid-column: 1 / -1; margin-inline-start: 0; font-size: .6875rem; }
+-  .today-quick svg:last-child { display: none; }
+-  .today-week { padding: .75rem; }
+-  .today-timeline { padding-inline: .25rem; }
+-  .today-heading-actions { gap: .25rem; }
+-  .today-heading-actions time { font-size: .75rem; padding-inline: .5rem; }
++.today-workout-heading { display:flex; align-items:center; gap:.5rem; color:var(--workout-muted); font-size:.8125rem; }
++.today-workout-heading>svg { color:var(--workout-muted); }
++.today-workout-heading>a { display:grid; place-items:center; margin-inline-start:auto; inline-size:2.75rem; min-block-size:2.75rem; border-radius:.5rem; }
++.today-workout-status { display:inline-flex; align-items:center; gap:.4rem; }
++.today-workout-status.active::before { content:''; inline-size:.35rem; block-size:.35rem; border-radius:50%; background:#536e32; }
++.today-workout h2 { font-size:clamp(1.7rem,3.2cqi,2.75rem); line-height:1.15; letter-spacing:-.045em; font-weight:650; margin:.75rem 0 .65rem; overflow-wrap:anywhere; }
++.today-workout-advice { margin-block-end:1rem; }
++.today-workout .today-workout-advice>a { display:inline-flex; align-items:center; min-block-size:1.75rem; color:var(--workout-muted); font-size:.875rem; }
++.today-workout .today-workout-advice p { color:var(--workout-muted); font-size:.8125rem; margin-block-start:.25rem; }
++.today-workout-progress { display:flex; align-items:center; gap:.75rem; color:var(--workout-muted); font-size:.8125rem; margin-block-end:1rem; }
++.today-workout-progress>span:first-child { flex-shrink:0; }
++.today-workout-progress strong { color:var(--workout-ink); font-weight:650; }
++.today-set-progress { display:flex; flex:1; gap:3px; block-size:6px; }
++.today-set-progress>i { flex:1; min-width:0; background:var(--workout-line); border-radius:2px; }
++.today-set-progress>i.is-complete { background:#536e32; }
++.today-workout-preview { list-style:none; padding:0; margin:0 0 1.25rem; }
++.today-workout-preview li { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; min-block-size:2.75rem; padding-block:.7rem; border-block-end:1px solid var(--workout-line); }
++.today-workout-preview li>strong { min-inline-size:0; font-size:.9375rem; font-weight:550; overflow-wrap:anywhere; }
++.today-workout-preview li>span { max-inline-size:60%; min-inline-size:0; color:var(--workout-muted); font-size:.875rem; text-align:end; overflow-wrap:anywhere; }
++.today-workout-preview small { color:var(--workout-muted); font-size:.75rem; }
++.today-workout>.btn.primary { min-block-size:3.1rem; inline-size:100%; margin-block-start:auto; background:var(--workout-ink); border-color:var(--workout-ink); color:#edf5d6; border-radius:.65rem; }
++.today-workout :focus-visible { outline-color:#536e32; }
++.today-plan-list { margin-block-start:.75rem; }
++.today-plan-list button { display:flex; align-items:center; justify-content:space-between; gap:.5rem; inline-size:100%; min-block-size:2.75rem; border:0; background:none; text-align:start; color:var(--workout-ink); font-size:.875rem; }
++
++.today-quick { display:grid; grid-template-columns:1fr 1fr; gap:0 1rem; min-inline-size:0; padding:.25rem 1rem; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); }
++.today-quick>a { display:flex; align-items:center; gap:.6rem; min-inline-size:0; min-block-size:3rem; padding:.5rem 0; }
++.today-quick strong { font-size:.8125rem; font-weight:550; }
++.today-quick>a>svg:first-child,.today-quick-grip>a>svg:first-child { color:var(--accent); flex-shrink:0; }
++.today-quick>a>svg:last-child { margin-inline-start:auto; color:var(--muted); flex-shrink:0; }
++.today-quick-grip { grid-column:1/-1; display:flex; align-items:center; gap:.5rem; min-block-size:3rem; border-block-start:1px solid var(--line); }
++.today-quick-grip>a { min-block-size:2.75rem; display:flex; align-items:center; flex:1; min-inline-size:0; gap:.6rem; }
++.today-quick-grip>a>span { margin-inline-start:auto; color:var(--muted); font-size:.75rem; white-space:nowrap; }
++.today-quick-grip>button { flex-shrink:0; }
++
++.today-energy { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:1.1rem 1.2rem; gap:0; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); min-inline-size:0; }
++.today-energy>a:not(.today-energy-balance) { display:flex; align-items:center; gap:.75rem; min-inline-size:0; min-block-size:3.5rem; padding:.25rem 0 .5rem; }
++.today-energy>a:nth-child(2) { border-inline-start:1px solid var(--line); padding-inline-start:1.25rem; }
++.today-energy>a>svg { color:var(--muted); flex-shrink:0; }
++.today-energy a>span { color:var(--muted); font-size:.8125rem; }
++.today-energy strong { display:flex; flex-wrap:wrap; align-items:baseline; gap:.25rem; color:var(--ink); font-size:2rem; line-height:1.2; font-weight:600; letter-spacing:-.04em; }
++.today-energy small { color:var(--muted); font-size:.75rem; font-weight:450; letter-spacing:0; }
++.today-energy-balance { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.25rem .75rem; min-block-size:2.75rem; margin-block-start:.75rem; padding-block-start:.75rem; border-block-start:1px solid var(--line); color:var(--muted); font-size:.75rem; }
++.today-week { min-inline-size:0; padding:1rem 1.2rem; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
++.today-week header,.today-timeline header { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-block-end:.3rem; }
++.today-week h2,.today-timeline h2 { font-size:1rem; }
++.today-week header a,.today-timeline header a { display:inline-flex; align-items:center; gap:.25rem; min-block-size:2.75rem; color:var(--muted); font-size:.8125rem; }
++.today-timeline { min-inline-size:0; padding:.5rem .25rem; }
++.today-timeline>a { display:flex; align-items:center; gap:.75rem; min-block-size:3.25rem; padding-block:.6rem; border-block-end:1px solid var(--line); }
++.today-timeline strong { min-inline-size:0; font-size:.875rem; font-weight:500; overflow-wrap:anywhere; }
++.today-timeline time { margin-inline-start:auto; color:var(--muted); font-size:.75rem; white-space:nowrap; }
++.today-timeline svg { flex-shrink:0; color:var(--muted); }
++.today-timeline .today-log-empty { justify-content:space-between; color:var(--muted); font-size:.875rem; }
++.today-strength { min-block-size:1px; }
++.today-strength:has(.overview-strength) { padding-block:1rem; border-block:1px solid var(--line); }
++.today-strength .section-heading { margin-block-end:.5rem; }
++@media (hover:hover) {
++ .today-health-values>a:hover { background:var(--surface); }
++ .today-workout-heading>a:hover { background:#dbe3ca; }
++ .today-workout>.btn.primary:hover { background:#3b4c2d; }
++ .today-quick>a:hover strong,.today-quick-grip>a:hover strong,.today-timeline>a:hover strong { color:var(--accent); }
+ }
+-@container workspace (max-width: 23rem) {
+-  .today-metric-label svg { display: none; }
+-  .today-health-values > a { padding-inline: .4rem; }
+-  .today-health-values > a:nth-child(even) { padding-inline-start: .75rem; }
+-  .today-energy > a:not(.today-energy-balance) { padding-inline: .65rem; gap: .4rem; }
+-  .today-quick { gap: .25rem; padding-inline: .5rem; }
+-  .today-quick > * + * { padding-inline-start: .5rem; }
++@container workspace (max-width:52rem) {
++ .today-heading-actions { gap:.2rem; }
++ .today-heading-actions time { font-size:.75rem; }
++ .today-health-values>a { min-block-size:7rem; padding:.8rem; gap:.45rem; }
++ .today-health-values strong { font-size:clamp(1.6rem,7cqi,2.1rem); }
++ .today-metric-label { font-size:.75rem; gap:.35rem; }
++ .today-workout { padding:.85rem 1rem 1rem; }
++ .today-workout h2 { font-size:1.65rem; margin:.35rem 0 .5rem; }
++ .today-workout-advice { margin-block-end:.65rem; }
++ .today-workout-progress { margin-block-end:.5rem; }
++ .today-workout-preview { margin-block-end:.85rem; }
++ .today-workout-preview li:nth-child(n+2) { display:none; }
++ .today-workout-preview li { min-block-size:2.5rem; padding-block:.5rem; }
++ .today-workout>.btn.primary { min-block-size:2.875rem; }
++ .today-quick { padding:.2rem .85rem; gap:0 .75rem; }
++ .today-energy { padding:.85rem; }
++ .today-energy>a:nth-child(2) { padding-inline-start:.75rem; }
++ .today-energy>a:not(.today-energy-balance) { gap:.5rem; }
++ .today-energy strong { font-size:1.65rem; }
++ .today-week { padding:.75rem .85rem; }
+ }
+-@container workspace (max-width: 18rem) {
+-  .today-health-values, .today-energy { grid-template-columns: 1fr; }
+-  .today-health-values > a:nth-child(even), .today-energy > a:nth-child(2) { border-inline-start: 0; padding-inline-start: .5rem; }
+-  .today-health-values > a + a { border-block-start: 1px solid var(--line); }
+-  .today-energy > a:nth-child(2) { border-block-start: 1px solid var(--line); margin-block-start: .65rem; padding-block-start: .65rem; }
+-  .today-workout-preview li { flex-wrap: wrap; gap: .25rem; }
+-  .today-quick { grid-template-columns: 1fr; }
+-  .today-quick > * + * { border-inline-start: 0; border-block-start: 1px solid var(--line); padding-inline-start: .25rem; }
+-  .today-heading-actions { flex-wrap: wrap; justify-content: end; }
++@container workspace (max-width:23rem) {
++ .today-metric-label svg { display:none; }
++ .today-health-values>a { padding:.75rem; }
++ .today-health-values strong { font-size:1.75rem; }
++ .today-workout h2 { font-size:1.55rem; }
++ .today-heading-actions time { font-size:.75rem; }
+ }
+-
+-/* Recovery and sleep lead; physiology supports the daily decision. */
+-.today-health-values{gap:0;background:var(--surface);padding:1rem .35rem}
+-.today-health-values > a[data-overview-metric=recovery],.today-health-values > a[data-overview-metric=sleep]{min-block-size:6.5rem}
+-.today-health-values > a[data-overview-metric=recovery] > strong,.today-health-values > a[data-overview-metric=sleep] > strong{font-size:clamp(2.1rem,4cqi,3.25rem);font-weight:650;letter-spacing:-.045em}
+-.today-health-values > a[data-overview-metric=recovery] > strong{color:var(--muted)}
+-.today-health-values > a[data-overview-metric=recovery][data-score-band=high] > strong{color:var(--accent)}
+-.today-health-values > a[data-overview-metric=recovery][data-score-band=middle] > strong{color:var(--warning)}
+-.today-health-values > a[data-overview-metric=recovery][data-score-band=low] > strong{color:var(--danger)}
+-.today-health-values > a[data-overview-metric=hrv] > strong,.today-health-values > a[data-overview-metric=rhr] > strong{font-size:1.75rem}
+-.today-health-values .recovery-quality{margin-block-start:.1rem}
+-.today-health-values .recovery-quality-mode{color:var(--ink)}
+-@container workspace (max-width:52rem){
+- .today-health-values{padding:.25rem .65rem}
+- .today-health-values > a[data-overview-metric=recovery],.today-health-values > a[data-overview-metric=sleep]{min-block-size:7rem;padding-block:1rem}
+- .today-health-values > a[data-overview-metric=hrv],.today-health-values > a[data-overview-metric=rhr]{min-block-size:5.4rem;padding-block:.75rem}
+- .today-health-values > a[data-overview-metric=recovery] > strong,.today-health-values > a[data-overview-metric=sleep] > strong{font-size:clamp(2rem,8cqi,2.75rem)}
+- .today-health-values > a[data-overview-metric=hrv] > strong,.today-health-values > a[data-overview-metric=rhr] > strong{font-size:1.55rem}
+- .today-workout{border-color:color-mix(in srgb,var(--accent) 22%,var(--line))}
+-}
+-
+-@container workspace (max-width:18rem){
+- .today-health-values{grid-template-columns:repeat(2,minmax(0,1fr))}
+- .today-health-values>a:nth-child(2){border-block-start:0;border-inline-start:1px solid var(--line);padding-inline-start:.7rem}
+- .today-health-values>a:nth-child(4){border-inline-start:1px solid var(--line);padding-inline-start:.7rem}
+- .today-health-values .recovery-quality{font-size:.7rem}
+- .today-health-values>a[data-overview-metric=recovery]>strong,.today-health-values>a[data-overview-metric=sleep]>strong{font-size:1.9rem}
+-}
+-
+-.today-grip { display: flex; align-items: center; gap: 1.25rem; min-inline-size: 0; padding: .65rem 1rem; margin-block-end: 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+-.today-grip-history { display: flex; align-items: center; gap: .3rem; min-block-size: 44px; flex-shrink: 0; color: var(--ink); }
+-.today-grip-history svg { color: var(--muted); }
+-.today-grip-values { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; flex: 1; max-inline-size: 20rem; }
+-.today-grip-values > div { display: flex; flex-direction: column; gap: .1rem; min-inline-size: 0; }
+-.today-grip-values span { font-size: .75rem; color: var(--muted); }
+-.today-grip-values strong { font-size: 1.3rem; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.2; white-space: nowrap; }
+-.today-grip-values small { margin-inline-start: .2rem; color: var(--muted); font-size: .7rem; font-weight: 400; }
+-.today-grip > .btn { margin-inline-start: auto; min-block-size: 44px; flex-shrink: 0; white-space: nowrap; }
+-@container workspace (max-width: 32rem) {
+-  .today-grip { gap: .65rem; padding: .55rem .75rem; margin-block-end: .75rem; }
+-  .today-grip-values { gap: .45rem; }
+-  .today-grip-values strong { font-size: 1.1rem; }
+-  .today-grip > .btn { padding-inline: .7rem; }
+-  .today-grip > .btn svg { display: none; }
+-}
+-@container workspace (max-width: 20rem) {
+-  .today-grip { gap: .5rem; padding-inline: .6rem; }
+-  .today-grip-history { font-size: .875rem; gap: .15rem; }
+-  .today-grip-values { gap: .35rem; }
+-  .today-grip-values strong { font-size: 1rem; }
+-  .today-grip-values small { margin-inline-start: .1rem; font-size: .65rem; }
+-  .today-grip > .btn { padding-inline: .6rem; font-size: .8125rem; }
+-}
+-
+-.today-heading-actions time { border: 0; padding-inline: .25rem; color: var(--muted); }
+-.today-workout { padding: 1.25rem; border-radius: var(--radius); }
+-.today-workout h2 { font-size: clamp(1.5rem, 2.6cqi, 2rem); }
+-.today-workout-advice { margin-block-end: .75rem; }
+-.today-workout-advice>a { color: var(--accent); font-size: .875rem; }
+-.today-workout-advice p { color: var(--muted); font-size: .8125rem; margin-block-start: .25rem; }
+-.today-health-values { border-radius: var(--radius); padding-block: .75rem; }
+-.today-quick, .today-energy, .today-week { border-radius: var(--radius); }
+-.today-grip { padding-block: .45rem; border-radius: .875rem; }
+-.today-grip-history { font-size: .875rem; }
+-.today-grip-values>div { flex-direction: row; align-items: baseline; gap: .5rem; }
+-.today-grip-values strong { font-size: 1.15rem; }
+-.today-grip-values { max-inline-size: 22rem; }
+-@container workspace (max-width: 32rem) {
+- .today-grip-values>div { flex-direction: column; gap: .1rem; }
+- .today-heading-actions time { font-size: .75rem; }
+- .today-workout { padding: 1rem; }
+-}
+-
+-.today-quick-grip { display:flex; align-items:center; gap:.5rem; min-height:3.25rem; }
+-.today-quick-grip > a { display:flex; flex:1; align-items:center; gap:.75rem; min-width:0; }
+-.today-quick-grip > a > svg {color:var(--accent); flex-shrink:0;}
+-.today-quick-grip > a > span { margin-inline-start:auto; white-space:nowrap; }
+-.today-quick-grip > button { flex-shrink:0; }
+-@container workspace (max-width:52rem) {
+- .today-quick-grip {grid-column:1/-1; border-inline-start:0!important; border-block-start:1px solid var(--line)!important; padding-inline-start:0!important;}
+-}
+--- a/apps/web/src/components/OverviewBlocks.tsx
++++ b/apps/web/src/components/OverviewBlocks.tsx
+@@ -33,6 +33,7 @@
+     const drag=React.useRef<string|null>(null),prefId=React.useRef(id()),latest=React.useRef(ctx);latest.current=ctx;
+     React.useEffect(()=>{setDraft(null);setBusy(false);setError('');prefId.current=id();},[ctx.user.id,ctx.repo,ctx.privacyGeneration]);
+     const editing=draft!==null,layout=reconcileOverviewBlocks(defaults,draft??preference?.data.blocks),visible=layout.filter(b=>!b.hidden),hidden=layout.filter(b=>b.hidden);
++    const composed=['workout','recovery','sleep','hrv','rhr','quick'].every(id=>byId.has(id))&&layout.every((item,index)=>item.id===defaults[index]?.id&&item.width===defaults[index]?.width&&!item.hidden);
+     const mutate=(fn:(items:Entry[])=>Entry[])=>setDraft(fn(layout));
+     const save=async()=>{
+         if(busy)return;setBusy(true);setError('');
+@@ -46,7 +47,7 @@
+     return <>
+         {heading(editing?<><Button kind="text" disabled={busy} onClick={()=>{setDraft(null);setError('');}}>{c('取消','Cancel','キャンセル')}</Button><Button kind="primary" disabled={busy} onClick={()=>void save()}>{c('完成','Done','完了')}</Button></>:<Button kind="text icon" aria-label={c('編輯總覽','Edit overview','概要を編集')} title={c('編輯總覽','Edit overview','概要を編集')} onClick={()=>{setDraft(layout);setError('');}}><Icon name="edit" size={20}/></Button>)}
+         {editing&&<div className="overview-layout-settings">{settings}<Button kind="text" onClick={()=>setDraft(defaults)}>{c('重設版面','Reset layout','レイアウトをリセット')}</Button>{error&&<span role="alert">{error}</span>}</div>}
+-        <div className={'overview-block-grid'+(editing?' is-editing':'')} data-overview-block-grid>
++        <div className={'overview-block-grid'+(composed?' has-dashboard-composition':'')+(editing?' is-editing':'')} data-overview-block-grid>
+             {visible.map((entry,index)=>{
+                 const block=byId.get(entry.id)!;
+                 return <div key={entry.id} className="overview-layout-block" data-overview-block={entry.id} data-width={entry.width}
+--- a/apps/web/src/components/OverviewBlocks.css
++++ b/apps/web/src/components/OverviewBlocks.css
+@@ -1,29 +1,30 @@
+-.overview-block-grid {display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:1rem; align-items:start;}
+-.overview-layout-block {min-width:0; grid-column:span 12; display:flex; flex-direction:column; gap:.35rem;}
+-.overview-layout-block[data-width="3"] {grid-column:span 3;}
+-.overview-layout-block[data-width="4"] {grid-column:span 4;}
+-.overview-layout-block[data-width="6"] {grid-column:span 6;}
+-.overview-layout-block > * {min-width:0; grid-column:auto;grid-row:auto;}
+-.overview-layout-block > .today-health .today-health-values {display:block; padding:.35rem;}
+-.overview-layout-block > .today-health .today-health-values > a {min-height:7rem; border:0; padding:.75rem 1rem;}
+-.overview-layout-block > .overview-metric {width:100%; height:100%;}
+-.overview-layout-block > .overview-activity,.overview-layout-block > .overview-recent {padding:1rem; border:1px solid var(--line); border-radius:1.125rem; background:var(--surface);}
+-.overview-layout-block > .today-strength {padding:0;border:0;}
+-.overview-block-grid.is-editing .overview-layout-block {outline:1px dashed var(--line);outline-offset:3px;border-radius:1rem;}
+-.overview-block-tools {display:flex;align-items:center; gap:.25rem;padding:.35rem .45rem;color:var(--muted);min-height:2.5rem;flex-wrap:wrap;}
+-.overview-block-tools strong {font-size:.75rem;flex:1;min-width:2.5rem;overflow-wrap:anywhere;}
+-.overview-block-tools button,.overview-block-tools select {border:0;background:var(--raised);padding:.35rem;border-radius:.35rem;font-size:.8rem;color:var(--ink); min-width:1.8rem;min-height:1.8rem;}
+-.overview-block-tools button:disabled {opacity:.3;}
+-.overview-block-handle {cursor:grab;touch-action:none;font-size:1.15rem!important;}
+-.overview-layout-settings,.overview-hidden-blocks {display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem;}
+-.overview-layout-settings .overview-metric-settings {margin:0;}
++.overview-block-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:1rem; align-items:start; }
++.overview-layout-block { min-width:0; grid-column:span 12; display:flex; flex-direction:column; gap:.35rem; }
++.overview-layout-block[data-width="3"] { grid-column:span 3; }
++.overview-layout-block[data-width="4"] { grid-column:span 4; }
++.overview-layout-block[data-width="6"] { grid-column:span 6; }
++.overview-layout-block>* { min-width:0; grid-column:auto; grid-row:auto; }
++.overview-layout-block>.overview-metric { width:100%; height:100%; }
++.overview-layout-block>.overview-activity,.overview-layout-block>.overview-recent { padding:1rem 1.2rem; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
++.overview-layout-block>.today-strength { padding:0; border:0; }
++.overview-block-grid.has-dashboard-composition:not(.is-editing) { align-items:stretch; }
++.overview-block-grid.has-dashboard-composition:not(.is-editing)>[data-overview-block=workout] { grid-row:span 3; }
++.overview-block-grid.is-editing .overview-layout-block { outline:1px dashed var(--line); outline-offset:3px; border-radius:var(--radius); }
++.overview-block-tools { display:flex; align-items:center; gap:.25rem; padding:.35rem; color:var(--muted); flex-wrap:wrap; }
++.overview-block-tools strong { font-size:.75rem; flex:1; min-width:2.5rem; overflow-wrap:anywhere; }
++.overview-block-tools button,.overview-block-tools select { border:0; background:var(--raised); padding:.35rem; border-radius:.4rem; font-size:.8125rem; color:var(--ink); min-width:2.75rem; min-height:2.75rem; }
++.overview-block-tools button:disabled { opacity:.3; }
++.overview-block-handle { cursor:grab; touch-action:none; font-size:1.15rem!important; }
++.overview-layout-settings,.overview-hidden-blocks { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; margin:.5rem 0 1rem; }
++.overview-layout-settings .overview-metric-settings { margin:0; }
+ @container workspace (max-width:52rem) {
+-  .overview-block-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;}
+-  .overview-layout-block[data-width="3"],.overview-layout-block[data-width="4"] {grid-column:span 1;}
+-  .overview-layout-block[data-width="6"],.overview-layout-block[data-width="12"] {grid-column:span 2;}
+-  .overview-layout-block > .today-health .today-health-values > a {min-height:6.5rem;padding:.6rem;}
++ .overview-block-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
++ .overview-layout-block[data-width="3"],.overview-layout-block[data-width="4"] { grid-column:span 1; }
++ .overview-layout-block[data-width="6"],.overview-layout-block[data-width="12"] { grid-column:span 2; }
++ .overview-block-grid.has-dashboard-composition:not(.is-editing)>[data-overview-block=workout] { grid-row:auto; }
++ .overview-layout-block>.overview-activity,.overview-layout-block>.overview-recent { padding:.85rem; }
+ }
+-@container workspace (max-width:20rem) {
+-  .overview-block-grid {grid-template-columns:1fr;}
+-  .overview-layout-block[data-width] {grid-column:span 1;}
++@container workspace (max-width:18rem) {
++ .overview-block-grid { grid-template-columns:1fr; }
++ .overview-layout-block[data-width] { grid-column:span 1; }
+ }
+--- /dev/null
++++ b/apps/web/src/components/SleepRibbon.tsx
+@@ -0,0 +1,17 @@
++import * as React from 'react';
++import type {RecordRow} from '../../../../packages/domain/types.ts';
++import {sleepDisplay,SLEEP_STAGE_LABELS,durationClock,type SleepStage} from '../lib/sleep-display.ts';
++import {getPreferences} from '../lib/preferences.ts';
++import {t} from '../lib/i18n.ts';
++const colors:Record<SleepStage,string>={awake:'var(--sleep-awake)',light:'var(--sleep-light)',deep:'var(--sleep-deep)',rem:'var(--sleep-rem)',sleeping:'var(--sleep-unclassified)',unknown:'var(--muted)'};
++const depth:Record<SleepStage,number>={awake:0,rem:5,light:10,deep:15,sleeping:10,unknown:10};
++export function SleepRibbon({row}:{row:RecordRow}){
++ const display=React.useMemo(()=>sleepDisplay(row.data),[row.data]);
++ if(!display?.segments.length)return null;
++ const clock=(at:number)=>new Intl.DateTimeFormat(getPreferences().locale,{timeZone:getPreferences().timezone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(at);
++ const label=Object.entries(display.totals).filter(([,value])=>value>0).map(([stage,value])=>t(SLEEP_STAGE_LABELS[stage as SleepStage])+' '+durationClock(value)).join('，');
++ return <span className="today-sleep-ribbon" role="img" aria-label={clock(display.start)+'–'+clock(display.end)+'，'+label}>
++  <svg viewBox="0 0 200 25" preserveAspectRatio="none" aria-hidden="true">{display.segments.map(segment=><rect key={segment.start} x={(segment.start-display.start)/display.durationMs*200} y={depth[segment.stage]} width={(segment.end-segment.start)/display.durationMs*200} height="10" rx=".8" fill={colors[segment.stage]} opacity={segment.stage==='unknown'?.25:1}/>)}</svg>
++  <span aria-hidden="true"><time>{clock(display.start)}</time><time>{clock(display.end)}</time></span>
++ </span>;
++}
+--- a/apps/web/src/components/SleepTimeline.tsx
++++ b/apps/web/src/components/SleepTimeline.tsx
+@@ -42,9 +42,9 @@
+     const cursor = cursorTime != null && cursorTime >= visible.start && cursorTime <= visible.end ? sleepSegmentAt(display.segments, cursorTime) : undefined;
+     const current = cursor || visibleSegments[0], currentIndex = current ? display.segments.indexOf(current) : 0;
+     const detailed = display.totals.light + display.totals.deep + display.totals.rem > 0;
+-    const stages = SLEEP_STAGE_ORDER.filter(stage =>
++    const stages = (['awake','rem','light','deep','sleeping','unknown'] as SleepStage[]).filter(stage =>
+         display.totals[stage] > 0 || detailed && ['awake', 'rem', 'light', 'deep'].includes(stage));
+-    const rowHeight = 60, height = stages.length * rowHeight;
++    const rowHeight = 48, height = stages.length * rowHeight;
+     const hatchId = "sleep-hatch-" + React.useId().replace(/:/g, "");
+     const top = (stage: SleepStage) => stages.indexOf(stage) * rowHeight;
+     const x = (time: number) => (time - visible.start) / duration * 100;
+@@ -81,44 +81,45 @@
+     const offsetChanged = offset(display.start) !== offset(display.end);
+     const timeAxisLabel = (time: number) => (crossDay ? axisClock(time) : clock(time)) + (offsetChanged ? ' ' + offset(time) : '');
+     return <div className="sleep-stage-timeline">
+-        <div className={"sleep-stage-readout"+(cursorTime==null?" is-idle":"")} data-sleep-stage-inspection aria-live="polite" style={{ '--stage-color': colors[current.stage] } as React.CSSProperties} title={timeLabel(current)}>
+-            <span><i aria-hidden="true"/>{t(SLEEP_STAGE_LABELS[current.stage])}</span>
+-            <time>{timeAxisLabel(current.start)} – {timeAxisLabel(current.end)}</time>
+-            <strong>{durationClock(current.end - current.start)}</strong>
++        <div className={"sleep-stage-readout"+(cursorTime==null?" is-idle":"")} data-sleep-stage-inspection aria-live="polite" style={{'--stage-color':colors[current.stage]} as React.CSSProperties} title={timeLabel(current)}>
++            <span><i aria-hidden="true"/>{t(SLEEP_STAGE_LABELS[current.stage])}</span><time>{timeAxisLabel(current.start)} – {timeAxisLabel(current.end)}</time><strong>{durationClock(current.end-current.start)}</strong>
+         </div>
+         <div className="sleep-stage-graph">
+-
++            <div className="sleep-stage-legend sleep-track-labels" role="group" aria-label={t('睡眠階段')}>{stages.map(stage=><div className="sleep-track-label" key={stage} style={{height:rowHeight/16+'rem','--stage-color':colors[stage]} as React.CSSProperties}>
++                <button type="button" aria-pressed={selected===stage} onClick={()=>onSelect(selected===stage?null:stage)} aria-label={t(SLEEP_STAGE_LABELS[stage])+' '+durationClock(display.totals[stage])}><i aria-hidden="true"/><span>{t(SLEEP_STAGE_LABELS[stage])}</span></button>
++            </div>)}</div>
+             <div className="sleep-stage-plot-column">
+                 <div ref={plot} className="sleep-stages sleep-stage-plot" data-sleep-mode="timeline" role="slider" tabIndex={0}
+-                    aria-label={c('檢視睡眠階段', 'Inspect sleep stages', '睡眠段階を確認')} aria-valuemin={0} aria-valuemax={Math.max(0, display.segments.length - 1)} aria-valuenow={currentIndex} aria-valuetext={timeLabel(current)}
+-                    onFocus={event => { if (cursorTime == null && event.currentTarget.matches(':focus-visible')) onInspect(current.start); }}
+-                    onDoubleClick={() => onRangeChange({ start: display.start, end: display.end })}
+-                    onKeyDown={event => {
+-                        let next: number;
+-                        if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') next = Math.max(0, currentIndex - 1);
+-                        else if (event.key === 'ArrowRight' || event.key === 'ArrowUp') next = Math.min(display.segments.length - 1, currentIndex + 1);
+-                        else if (event.key === 'Home') next = 0;
+-                        else if (event.key === 'End') next = display.segments.length - 1;
+-                        else if (event.key === 'Escape') { event.preventDefault(); onRangeChange({ start: display.start, end: display.end }); onInspect(null); return; }
++                    aria-label={c('檢視睡眠階段','Inspect sleep stages','睡眠段階を確認')} aria-valuemin={0} aria-valuemax={Math.max(0,display.segments.length-1)} aria-valuenow={currentIndex} aria-valuetext={timeLabel(current)}
++                    onFocus={event=>{if(cursorTime==null&&event.currentTarget.matches(':focus-visible'))onInspect(current.start);}}
++                    onDoubleClick={()=>onRangeChange({start:display.start,end:display.end})}
++                    onKeyDown={event=>{
++                        let next:number;
++                        if(event.key==='ArrowLeft'||event.key==='ArrowDown')next=Math.max(0,currentIndex-1);
++                        else if(event.key==='ArrowRight'||event.key==='ArrowUp')next=Math.min(display.segments.length-1,currentIndex+1);
++                        else if(event.key==='Home')next=0;
++                        else if(event.key==='End')next=display.segments.length-1;
++                        else if(event.key==='Escape'){event.preventDefault();onRangeChange({start:display.start,end:display.end});onInspect(null);return;}
+                         else return;
+-                        event.preventDefault(); focusSegment(next);
++                        event.preventDefault();focusSegment(next);
+                     }}>
+-                    <svg viewBox={'0 0 100 ' + height} width="100%" height={height} style={{height:height/16+'rem'}} preserveAspectRatio="none" aria-hidden="true">
+-                        <defs><pattern id={hatchId} width="2.2" height="7" patternUnits="userSpaceOnUse"><path d="M-1,7 L1.2,0 M1.2,7 L3.4,0" stroke="var(--muted)" strokeOpacity=".21" strokeWidth=".5" vectorEffect="non-scaling-stroke"/></pattern></defs>
+-                        {stages.map(stage=><rect key={stage} x="0" y={top(stage)+35} width="100" height="14" rx=".8" fill={'url(#'+hatchId+')'}/>)}
+-                        {visibleSegments.map((segment, index) => {
+-                            return <g key={segment.start} data-sleep-stage={segment.stage} data-start={segment.start} data-end={segment.end} opacity={selected && selected !== segment.stage ? .68 : 1}>
+-                                <rect x={x(Math.max(visible.start, segment.start))} y={top(segment.stage) + 35} width={(Math.min(visible.end, segment.end) - Math.max(visible.start, segment.start)) / duration * 100} height="14" rx=".35" fill={selected && selected!==segment.stage ? "var(--muted)" : colors[segment.stage]} fillOpacity={segment.stage === 'unknown' ? .25 : 1} stroke={segment.stage === 'unknown' ? 'var(--muted)' : undefined} strokeDasharray={segment.stage === 'unknown' ? '3 3' : undefined} strokeWidth={segment.stage === 'unknown' ? '.7' : undefined} vectorEffect="non-scaling-stroke"><title>{timeLabel(segment)}</title></rect>
++                    <svg viewBox={'0 0 100 '+height} width="100%" height={height} style={{height:height/16+'rem'}} preserveAspectRatio="none" aria-hidden="true">
++                        <defs><pattern id={hatchId} width="2.2" height="7" patternUnits="userSpaceOnUse"><path d="M-1,7 L1.2,0 M1.2,7 L3.4,0" stroke="var(--muted)" strokeOpacity=".5" strokeWidth=".5" vectorEffect="non-scaling-stroke"/></pattern></defs>
++                        {stages.map(stage=><line key={stage} x1="0" x2="100" y1={top(stage)+rowHeight/2} y2={top(stage)+rowHeight/2} className="sleep-lane-rule" vectorEffect="non-scaling-stroke"/>)}
++                        {[25,50,75].map(tick=><line key={tick} x1={tick} x2={tick} y1="0" y2={height} className="sleep-time-rule" vectorEffect="non-scaling-stroke"/>)}
++                        {visibleSegments.map((segment,index)=>{
++                            const previous=visibleSegments[index-1],joined=previous&&previous.end===segment.start&&previous.stage!==segment.stage&&previous.stage!=='unknown'&&segment.stage!=='unknown';
++                            return <g key={segment.start} data-sleep-stage={segment.stage} data-start={segment.start} data-end={segment.end} opacity={selected&&selected!==segment.stage?.28:1}>
++                                {joined&&<line x1={x(segment.start)} x2={x(segment.start)} y1={top(previous.stage)+rowHeight/2} y2={top(segment.stage)+rowHeight/2} className="sleep-stage-join" vectorEffect="non-scaling-stroke"/>}
++                                <rect x={x(Math.max(visible.start,segment.start))} y={top(segment.stage)+10} width={(Math.min(visible.end,segment.end)-Math.max(visible.start,segment.start))/duration*100} height={rowHeight-20} rx=".45" fill={segment.stage==='unknown'?'url(#'+hatchId+')':colors[segment.stage]}><title>{timeLabel(segment)}</title></rect>
+                             </g>;
+                         })}
+-                        {cursorTime != null && cursorTime >= visible.start && cursorTime <= visible.end && <line x1={x(cursorTime)} x2={x(cursorTime)} y1="0" y2={height} className="sleep-chart-cursor" vectorEffect="non-scaling-stroke"/>}
++                        {cursorTime!=null&&cursorTime>=visible.start&&cursorTime<=visible.end&&<line x1={x(cursorTime)} x2={x(cursorTime)} y1="0" y2={height} className="sleep-chart-cursor" vectorEffect="non-scaling-stroke"/>}
+                     </svg>
+                 </div>
+-                <div className="sleep-stage-legend sleep-track-labels" role="group" aria-label={t('睡眠階段')}>{stages.map(stage=><div className="sleep-track-label" key={stage} style={{height:rowHeight/16+'rem','--stage-color':colors[stage]} as React.CSSProperties}>
+-                    <button type="button" aria-pressed={selected===stage} onClick={()=>onSelect(selected===stage?null:stage)} aria-label={t(SLEEP_STAGE_LABELS[stage])+' '+durationClock(display.totals[stage])}><i aria-hidden="true"/><span>{t(SLEEP_STAGE_LABELS[stage])}</span><small>{Math.round(display.totals[stage]/display.durationMs*100)}%</small></button><strong>{durationClock(display.totals[stage])}</strong>
+-                </div>)}</div>
+-                <div className="sleep-time-axis sleep-stage-time-axis"><span>{timeAxisLabel(visible.start)}</span><span>{timeAxisLabel(visible.start + duration / 2)}</span><span>{timeAxisLabel(visible.end)}</span></div>
++                <div className="sleep-time-axis sleep-stage-time-axis"><span>{timeAxisLabel(visible.start)}</span><span>{clock(visible.start+duration/2)}</span><span>{timeAxisLabel(visible.end)}</span></div>
+             </div>
++            <div className="sleep-stage-durations" aria-hidden="true">{stages.map(stage=><div key={stage} style={{height:rowHeight/16+'rem'}}><strong>{durationClock(display.totals[stage])}</strong><small>{Math.round(display.totals[stage]/display.durationMs*100)}%</small></div>)}</div>
+         </div>
+     </div>;
+ }
+--- a/apps/web/src/components/SleepTimeline.css
++++ b/apps/web/src/components/SleepTimeline.css
+@@ -1,5 +1,5 @@
+ .sleep-session { container: sleep / inline-size; }
+-.sleep-session { --sleep-awake: #d1d9de; --sleep-light: #aaa3f5; --sleep-deep: #e492db; --sleep-rem: #b87ae4; --sleep-unclassified: #85b6cd; --sleep-heart: #9ac5d1; padding: 16px; min-width: 0; }
++.sleep-session { --sleep-heart: #9ac5d1; padding: 16px; min-width: 0; }
+ .sleep-session-heading { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+ .sleep-session-heading > div:first-child { flex: 1; min-width: 0; }
+ .sleep-session-heading h3 { margin: 0; font-size: 1rem; line-height: 1.5; font-weight: 600; }
+@@ -199,3 +199,38 @@
+ .sleep-restorative>strong{font-size:1.2rem;font-variant-numeric:tabular-nums}
+ .sleep-heart{margin-bottom:.8rem}
+ .sleep-heart-interaction{margin-top:.25rem}
++
++/* Time, stage and duration are aligned on one readable grid. */
++.sleep-stage-graph { display:grid; grid-template-columns:3.5rem minmax(0,1fr) 3.5rem; gap:.75rem; padding:0; align-items:start; }
++.sleep-track-labels,.sleep-compact .sleep-track-labels { position:static; display:block; margin:0; pointer-events:auto; }
++.sleep-track-label { display:flex; align-items:center; }
++.sleep-track-label>button { display:flex; align-items:center; width:100%; min-height:2.75rem; gap:.4rem; padding:0; font-size:.8125rem; color:var(--muted); font-weight:500; border:0; border-radius:.3rem; background:transparent; }
++.sleep-track-label>button>i { width:3px; height:1rem; flex:0 0 3px; border:0; border-radius:2px; background:var(--stage-color); }
++.sleep-track-label>button[aria-pressed=true] { color:var(--ink); font-weight:650; }
++.sleep-track-label>button[aria-pressed=true]>i { box-shadow:none; }
++.sleep-track-label>button:hover { color:var(--ink); }
++.sleep-stage-durations>div { display:flex; flex-direction:column; justify-content:center; align-items:flex-end; line-height:1.3; gap:.15rem; }
++.sleep-stage-durations strong { font-size:.875rem; font-weight:650; }
++.sleep-stage-durations small { color:var(--muted); font-size:.75rem; }
++.sleep-stage-plot-column { margin:0; position:relative; }
++.sleep-stage-plot { overflow:hidden; }
++.sleep-lane-rule { stroke:var(--line); stroke-width:1; stroke-opacity:.7; }
++.sleep-time-rule { stroke:var(--line); stroke-width:1; stroke-dasharray:2 4; stroke-opacity:.5; }
++.sleep-stage-join { stroke:var(--sleep-light); stroke-width:1.5; stroke-opacity:.45; }
++.sleep-stage-time-axis { margin-top:.4rem; font-size:.75rem; gap:.5rem; line-height:1.4; }
++.sleep-stage-time-axis>span { overflow-wrap:normal; }
++.sleep-stage-readout { min-height:1.8rem; font-size:.75rem; padding:0 0 .35rem; gap:.5rem; }
++.sleep-stage-readout>time { font-size:.75rem; }
++.sleep-stage-track { background:var(--raised); height:1rem; }
++.sleep-stage-label i { width:8px; height:8px; border:0; background:var(--stage-color); }
++.sleep-stage-row.selected .sleep-stage-label i { box-shadow:none; }
++.sleep-restorative { margin-top:.75rem; padding:.8rem 0 .3rem; }
++@container sleep (inline-size < 25rem) {
++ .sleep-stage-graph { grid-template-columns:2.75rem minmax(0,1fr) 2.75rem; gap:.4rem; }
++ .sleep-track-label>button { font-size:.75rem; gap:.3rem; }
++ .sleep-stage-durations strong { font-size:.8125rem; }
++ .sleep-stage-time-axis { font-size:.75rem; }
++ .sleep-stage-time-axis>span:nth-child(2) { display:none; }
++}
++
++.sleep-compact .sleep-stage-time-axis { font-size:.75rem; }
+--- a/apps/web/src/pages/Wellness.tsx
++++ b/apps/web/src/pages/Wellness.tsx
+@@ -303,10 +303,9 @@
+             <section className="wellness-sleep"><header><h2>睡眠分期</h2><div className="sleep-header-actions"><Button kind="text small" aria-label="睡眠規劃" onClick={()=>ctx.modal("睡眠規劃",<SleepPlanner ctx={localCtx} day={day} timezone={timezone} plan={view.sleepPlan} onSaved={reload}/>)}>規劃</Button>{view.sleep&&<Button kind="text small" onClick={()=>sleep()}>調整時間</Button>}<a className="health-inline-link" href={'#/body/sleep?date='+nightDate}>歷史 <Icon name="arrow" size={14}/></a></div></header>
+                 {view.sleep?<SleepTimeline compact expanded row={view.sleep} rows={rows} loadSignals={loadSleepSignals} day={nightDate} onDetails={sleep}/>:<div className="wellness-empty"><span>這天尚無睡眠資料</span>{latestNight&&<a href={'#'+wellnessPath('today',latestNight.date)}>查看 {latestNight.date.slice(5).replace('-','/')} 紀錄 <Icon name="arrow" size={14}/></a>}<Button onClick={device}>同步健康資料</Button></div>}
+             </section>
+-            <section className="wellness-stress"><header><h2>壓力分布</h2></header> {historyReady?<StressChart points={view.stress} start={view.dayBounds.start} end={view.dayBounds.end} excluded={view.stressExcluded} observedUntil={view.stressObservedUntil}/>:<Button kind="text" disabled={includeHeartHistory} onClick={()=>setHeartHistoryKey(scopeKey)}>{includeHeartHistory?'讀取中…':'顯示圖表'}</Button>}</section>
+             <div className="wellness-metrics">
+                 <section className="wellness-steps"><header><h2>步數</h2><span className="metric-note">{''}</span></header><div className="wellness-big">{number(view.steps.steps)}<small> 步</small></div>
+-                    <DailyTrend points={view.stepDays} from={move(day,-13)} to={day} unit="步" label="每日步數趨勢" baseline={view.profile.stepsGoal??8000} baselineLabel="目標"/>
++                    <DailyTrend points={view.stepDays} from={move(day,-13)} to={day} unit="步" label="每日步數趨勢" chartType="bar" baseline={view.profile.stepsGoal??8000} baselineLabel="目標"/>
+                     {(view.steps.nonExerciseSteps!=null||view.steps.activitySteps!=null)&&<dl className="wellness-mini"><div><dt>非運動</dt><dd>{number(view.steps.nonExerciseSteps)}</dd></div><div><dt>運動內</dt><dd>{number(view.steps.activitySteps)}</dd></div></dl>}
+                     <details><summary>步數紀錄</summary><table><thead><tr><th>日期</th><th>步數</th></tr></thead><tbody>{view.stepDays.slice(-30).reverse().map(x=><tr key={x.date}><td>{x.date}</td><td>{number(x.value)}</td></tr>)}</tbody></table></details>
+                 </section>
+@@ -314,10 +313,11 @@
+                     <p className="metric-note">{view.energyCycle?'週期消耗':view.energyAt?'截至 '+dateTime(view.energyAt,{timeStyle:'short',dateStyle:undefined}):view.energy.totalKcal!=null?'每日估計':'尚無消耗資料'}</p>
+                     <details><summary>消耗明細</summary><dl className="wellness-breakdown">{[['靜息',view.energy.rmrKcal],['活動淨消耗',view.energy.eatKcal],['非運動活動',view.energy.neatKcal],['食物熱效應',view.energy.tefKcal],['去脂體重公式',view.energy.cunninghamKcal]].map(([k,v])=><div key={String(k)}><dt>{k}</dt><dd>{number(v as number)} kcal</dd></div>)}</dl><p>差額 = 攝取 − 消耗</p><p>{view.energyCycle?'採用 WHOOP 生理週期消耗。':view.energy.method==='device_total'?'採用手錶每日總消耗。':'依身體資料與已記錄活動估計。'}</p>{view.calibration?<p>飲食／體重校準 {number(view.calibration.value)} kcal／日 · {view.calibration.days} 天</p>:<p>TDEE 校準需要 4–6 週完整飲食與體重紀錄。</p>}</details>
+                 </section>
+-                <section id="load-details" ref={historyAnchor}><header><h2>心血管負荷</h2><span className="metric-note">{loadAvailable?number(view.load,1)+' TRIMP':'缺測'}</span></header> {historyReady?<DailyTrend points={view.loadTrend} from={move(day,-13)} to={day} unit="TRIMP" label="每日心血管負荷趨勢"/>:<div className="trend-empty"><Button kind="text" disabled={includeHeartHistory} onClick={()=>setHeartHistoryKey(scopeKey)}>{includeHeartHistory?'讀取趨勢…':'顯示趨勢'}</Button></div>}
++                <section id="load-details" ref={historyAnchor}><header><h2>心血管負荷</h2><span className="metric-note">{loadAvailable?number(view.load,1)+' TRIMP':'缺測'}</span></header> {historyReady?<DailyTrend points={view.loadTrend} from={move(day,-13)} to={day} unit="TRIMP" label="每日心血管負荷趨勢" chartType="bar"/>:<div className="trend-empty"><Button kind="text" disabled={includeHeartHistory} onClick={()=>setHeartHistoryKey(scopeKey)}>{includeHeartHistory?'讀取趨勢…':'顯示趨勢'}</Button></div>}
+                     <Zones seconds={view.zoneSeconds}/>
+                 </section>
+             </div>
++            <section className="wellness-stress"><header><h2>壓力分布</h2></header> {historyReady?<StressChart points={view.stress} start={view.dayBounds.start} end={view.dayBounds.end} excluded={view.stressExcluded} observedUntil={view.stressObservedUntil}/>:<Button kind="text" disabled={includeHeartHistory} onClick={()=>setHeartHistoryKey(scopeKey)}>{includeHeartHistory?'讀取中…':'顯示圖表'}</Button>}</section>
+             {gripPanel}
+             <nav className="health-destinations" aria-label="健康分類">{[['sleep','睡眠'],['vitals','生理指標'],['activity','活動'],['measurements','身體量測'],['journal-impact','生活影響'],['healthspan','長期健康']].map(([key,label])=><a key={key} href={'#/body/'+key+'?date='+(key==='sleep'?nightDate:day)}><span>{label}</span><Icon name="arrow" size={16}/></a>)}</nav>
+             
+--- a/apps/web/src/components/WellnessCharts.tsx
++++ b/apps/web/src/components/WellnessCharts.tsx
+@@ -15,8 +15,8 @@
+     return {ref,width};
+ }
+ export type DailyPoint = { date: string; value: number | null; sourceKey?:string; source?:string };
+-export function DailyTrend({ points, from, to, unit, label, baseline,baselineLabel=c('基準','Baseline','基準'),height=124,selectedDate,onSelectDate,percentDomain=false,weeklyTotal=false,periodMarks=true,seriesColor }: {
+-    points: DailyPoint[]; from: string; to: string; unit: string; label: string; baseline?: number | null;baselineLabel?:string;height?:number;selectedDate?:string|null;onSelectDate?:(date:string|null)=>void;percentDomain?:boolean;weeklyTotal?:boolean;periodMarks?:boolean;seriesColor?:string;
++export function DailyTrend({ points, from, to, unit, label, baseline,baselineLabel=c('基準','Baseline','基準'),height=124,selectedDate,onSelectDate,percentDomain=false,weeklyTotal=false,periodMarks=true,seriesColor,chartType }: {
++    points: DailyPoint[]; from: string; to: string; unit: string; label: string; baseline?: number | null;baselineLabel?:string;height?:number;selectedDate?:string|null;onSelectDate?:(date:string|null)=>void;percentDomain?:boolean;weeklyTotal?:boolean;periodMarks?:boolean;seriesColor?:string;chartType?:'line'|'bar';
+ }) {
+     const {ref,width}=usePlotWidth();
+     const fillId = React.useId().replace(/:/g, '');
+@@ -31,7 +31,7 @@
+     const controlled = selectedDate === undefined ? selection : selectedDate === null ? null : data.findIndex(p => p.date === selectedDate);
+     const picked = hovered ?? (controlled != null && controlled >= 0 ? controlled : null);
+     const select = (index: number | null) => { setSelection(index); setHovered(null); onSelectDate?.(index === null ? null : data[index].date); };
+-    const dailyBars=!weeklyTotal&&["步","steps"].includes(unit.toLowerCase());
++    const dailyBars=!weeklyTotal&&(chartType==='bar'||chartType!=='line'&&["步","steps"].includes(unit.toLowerCase()));
+     const barChart=weeklyTotal||dailyBars;
+     const blockDays=data.length<=31?7:30;
+     const periods=periodMarks&&data.length>=28?chartTrendBlocks(data,from,to,blockDays,weeklyTotal):[];
+--- a/apps/web/src/pages/Wellness.css
++++ b/apps/web/src/pages/Wellness.css
+@@ -307,3 +307,27 @@
+  .wellness-empty { min-height: 100px; }
+  .wellness-stress .stress-chart svg { height: 116px; }
+ }
++
++/* The first health frame pairs the night's intervals with daily movement. */
++@container wellness (inline-size >= 55rem) {
++ .wellness-dashboard { grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-areas:none; align-items:stretch; gap:1rem; }
++ .wellness-summary { grid-area:auto; grid-column:1/-1; grid-template-columns:1.2fr 1fr; border-radius:var(--radius); }
++ .wellness-summary .overview-stat { min-height:7.75rem; }
++ .wellness-sleep { grid-area:auto; grid-column:span 2; }
++ .wellness-metrics { display:contents; }
++ .wellness-metrics>section { grid-column:auto; margin:0; }
++ .wellness-stress { grid-area:auto; grid-column:auto; }
++ .wellness-grip,.health-destinations { grid-area:auto; grid-column:1/-1; }
++ .wellness-steps { display:flex; flex-direction:column; }
++ .wellness-steps>.daily-trend { flex:1; align-content:center; }
++ .wellness-steps>.daily-trend .daily-trend-plot { height:10.5rem!important; }
++ .wellness-steps .wellness-big { font-size:2.8rem; color:var(--accent); }
++ .wellness-energy .energy-totals { margin-top:.75rem; }
++}
++@container wellness (inline-size < 38rem) {
++ .wellness-summary .overview-stat { min-height:7rem; }
++ .wellness-vitals>a { gap:.2rem; }
++ .wellness-sleep { border-radius:var(--radius); }
++}
++
++.wellness-vitals>a>span,.wellness-vitals>a>small,.wellness-zones dt,.wellness-zones small,.wellness-grip span,.wellness-grip small,.sleep-compact .sleep-secondary>.sleep-selected-duration {font-size:.75rem;}
+--- a/apps/web/src/pages/Body.tsx
++++ b/apps/web/src/pages/Body.tsx
+@@ -545,7 +545,7 @@
+         const metricTitle=(code:string,label:string)=>({hrv:'HRV',rhr:c('靜息心率','Resting HR','安静時心拍数'),heart_rate:c('心率','Heart rate','心拍数'),respiratory_rate:c('呼吸','Respiration','呼吸数'),skin_temperature:c('皮溫','Skin temp.','皮膚温度'),temperature:c('體溫','Temperature','体温'),spo2:c('血氧','SpO₂','血中酸素'),recovery_score:c('恢復分數','Recovery','回復'),strain:c('負荷','Strain','負荷')} as Record<string,string>)[code]||label;
+         const returnTo=new URLSearchParams((typeof location==='undefined'?'':location.hash).split('?')[1]||'').get('returnTo');
+         const backHref=tab==='recovery'?'/body/recovery?date='+(to||today()):returnTo&&(returnTo.startsWith('/body/night?')||returnTo.startsWith('/body/recovery?'))?returnTo:undefined;
+-        return <div className={'body-page body-page-' + tab}><HealthNavigation active={tab} titleControl={tab==='vitals'?<select className="health-title-select" aria-label={t('指標')} value={metric} onChange={e=>this.change({metric:e.target.value})}>{available.map(([code,label])=><option key={code} value={code}>{metricTitle(code,label)}</option>)}</select>:undefined} headerActions={tab==='vitals'?<button className="health-tool" type="button" aria-label={t('新增量測')} onClick={add}><Icon name="plus" size={20}/></button>:undefined} title={tab==='recovery'?c('訓練恢復','Training recovery','トレーニング回復分析'):tab==='vitals'?defs.find(d=>d[0]===metric)?.[1]:undefined} backHref={backHref} day={to||today()} onDevice={()=>ctx.modal('資料同步',<HealthDeviceStatus ctx={ctx}/>)}/><div className="body-record-heading">{tab!=='recovery'&&tab!=='vitals'&&<Button kind="primary" onClick={add}><Icon name="plus"/>{tab==='sleep'?'記錄睡眠':tab==='journal'?'記日誌':tab==='grip'?'記錄握力':'新增量測'}</Button>}</div>
++        return <div className={'body-page body-page-' + tab}><HealthNavigation active={tab} titleControl={tab==='vitals'?<select className="health-title-select" aria-label={t('指標')} value={metric} onChange={e=>this.change({metric:e.target.value})}>{available.map(([code,label])=><option key={code} value={code}>{metricTitle(code,label)}</option>)}</select>:undefined} headerActions={tab!=='recovery'?<button className="health-tool health-tool-primary" type="button" aria-label={t(tab==='sleep'?'記錄睡眠':tab==='journal'?'記日誌':tab==='grip'?'記錄握力':'新增量測')} onClick={add}><Icon name="plus" size={20}/></button>:undefined} title={tab==='recovery'?c('訓練恢復','Training recovery','トレーニング回復分析'):tab==='vitals'?defs.find(d=>d[0]===metric)?.[1]:undefined} backHref={backHref} day={to||today()} onDevice={()=>ctx.modal('資料同步',<HealthDeviceStatus ctx={ctx}/>)}/>
+             {tab !== 'recovery' && <div className="body-controls" data-body-controls>
+                 {tab==='measurements'&&<div className="body-data-picker"><label className="body-measurement-select"><span>{t('指標')}</span><select aria-label={t('指標')} data-ux-action="choose_health_metric" value={metric} onChange={e=>this.change({metric:e.target.value})}>{available.map(d=><option key={d[0]} value={d[0]}>{d[1]}</option>)}</select></label></div>}
+                 <div className="body-range-row"><HealthPeriod days={days} from={from} to={to} extended allowAll={!scope} onChange={value=>this.change({...value,rangeFromChart:false})}/><BodyActions>
+--- a/apps/web/src/pages/Body.css
++++ b/apps/web/src/pages/Body.css
+@@ -155,3 +155,5 @@
+ .body-record-heading{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:.5rem 0 1rem}.body-record-heading h2{font-size:1rem;margin:0}.body-page .health-navigation{margin-bottom:.5rem}.body-page-sleep .body-range-row{margin:.3rem 0}.body-page-sleep .body-controls{margin-bottom:.75rem}.sleep-history{display:grid;gap:0;min-width:0}.sleep-history .sleep-session-heading h3{font-size:.875rem}.sleep-history .sleep-session-heading>.sleep-source-picker{max-width:40%}
+ .modal-content>.body-record-form>.form-actions{position:sticky;bottom:-1.5rem;z-index:5;background:var(--surface);padding:1rem 0;margin-top:1.25rem;border-top:1px solid var(--line);box-shadow:0 -10px 16px var(--surface)}
+ @media(max-width:600px){.body-page .health-heading h1{font-size:1.75rem}.body-record-heading>.btn{font-size:.8125rem}.modal-content>.body-record-form>.form-actions{bottom:-1rem;padding-bottom:max(.85rem,env(safe-area-inset-bottom))}}
++
++.health-tool.health-tool-primary {background:var(--accent-bg);color:var(--accent);border-radius:.625rem;}

@@ -1,0 +1,3 @@
+Initial capture harness imported expect from the playwright runtime package; the import error occurred before any browser or artifact capture. The completed replay uses Node assertions and the installed Playwright runtime.
+The first festival replay retained a literal old conflict sentence. The new heading preserves the same exact11:40–12:10 interval and30-minute duration; that assertion now checks the compact heading. The failed output remains in festival-flow-copy-assertion-before; no task outcome was removed.
+A second old literal sentence assertion for the14:00–14:25,25-minute overlap was updated to the same compact exact-interval format. Its raw run remains in festival-flow-second-copy-assertion-before.

@@ -1,0 +1,1325 @@
+--- a/apps/web/src/App.tsx
++++ b/apps/web/src/App.tsx
+@@ -995,6 +995,6 @@
+         ];
+         const navigationLink = ([url, icon, label]: string[]) => <a href={'#' + url} key={url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined}><Icon name={icon}/>{t(label)}</a>;
+         const moreActive = moreGroups.some(group => group.items.some(([url]) => activeRoute(path, url)));
+-        return <ActivityProvider key={ctx.user.id+':'+(ctx.privacyGeneration||0)} ctx={ctx}><div className="app-shell"><UxTraceCapture repo={ctx.repo} route={path}/><a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>{t("跳至主要內容")}</a><aside className="sidebar"><a className="brand" href="#/overview"><div className="brand-mark"><img src="/icon.svg" alt="" aria-hidden="true"/></div><strong>Training Atlas</strong></a><nav aria-label={t('主要導航')}>{groups.map(group => <section className="nav-group" key={group.label} aria-label={group.label}><h2>{group.label}</h2>{group.items.map(navigationLink)}</section>)}</nav><div className="sidebar-bottom"><div className="sidebar-settings-row"><a href="#/settings/data" className={activeRoute(path,'/settings/data') ? 'active' : ''} aria-current={activeRoute(path,'/settings/data') ? 'page' : undefined}><Icon name="settings"/>{t("資料與設定")}</a><div id="desktop-sync-slot" className="sidebar-sync-slot"/></div><AccountMenu key={this.state.user.id} name={this.state.user.name} logout={this.logout} route={path}/></div></aside><div className="main-shell"><header className={'topbar' + (this.state.reauthRequired ? ' requires-reauth' : '')}><MobileHeader route={path} onBack={() => { this.navigation?.back(); }}/><div className="topbar-actions">{this.state.reauthRequired && <Button onClick={this.reauthenticate}>{t("重新登入")}</Button>}<ShellSyncStatus><button className={'sync-indicator ' + (this.state.status === '已同步' ? 'synced' : '')} onClick={() => this.state.status === '有衝突' ? this.goto('/settings/sync') : this.sync()} aria-label={t(this.state.status === '有衝突' ? '有衝突，開啟同步詳情' : this.state.status)} title={t(this.state.status === '有衝突' ? '查看待處理紀錄' : this.state.status === '已同步' ? '紀錄與附件皆已同步' : '立即同步')}><span className="status-dot"/>{t(this.state.status==='已同步'?'紀錄已同步':this.state.status)}{this.state.pending > 0 ? ` (${this.state.pending})` : ''}</button></ShellSyncStatus><a href="#/settings/data" className="mobile-settings" aria-label={t("設定")} aria-current={path.startsWith('/settings') ? 'page' : undefined}><Icon name="settings"/></a></div></header><ActivityDock ctx={ctx}/><main id="main-content" tabIndex={-1} className="main-content" key={this.state.user.id + ':' + path.split('/')[1]}><PageErrorBoundary route={path}><React.Suspense fallback={<div className="loading-state" role="status">{t("載入中…")}</div>}>{page}</React.Suspense></PageErrorBoundary></main></div><nav className="mobile-nav" aria-label={t("主要導航")}>{mobileNav.map(([url, icon, label]) => <a key={url} href={'#' + url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined}><Icon name={icon} size={20}/><span>{t(label)}</span></a>)}<button className={'mobile-more' + (moreActive ? ' active' : '')} aria-label={t('更多功能')} aria-haspopup="dialog" data-ux-action="open_more" onClick={()=>ctx.modal(t('更多功能'),<nav className="more-navigation" aria-label={t('更多功能')}>{moreGroups.map(group => <section className="nav-group" key={group.label} aria-label={group.label}><h2>{group.label}</h2>{group.items.map(([url,icon,label])=><a key={url} href={'#'+url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined} onClick={ctx.close}><Icon name={icon}/>{t(label)}</a>)}</section>)}</nav>)}><Icon name="more"/><span>{t('更多')}</span></button></nav>{pageReady && !path.startsWith('/coach') && <PageCoach key={ctx.user.id + ':' + (ctx.privacyGeneration || 0)} ctx={ctx} route={path} page={coachPage} request={coachRequest} blocked={!!this.state.modal}/>}{this.state.modal && <Modal title={this.state.modal.title} onClose={() => this.setState({ modal: null })}>{this.state.modal.content}</Modal>}{this.state.toast && <div className="toast" role="status"><span>{t(this.state.toast)}</span><button onClick={() => this.setState({ toast: '' })} aria-label={t("關閉提示")}><Icon name="close" size={16}/></button></div>}</div></ActivityProvider>;
++        return <ActivityProvider key={ctx.user.id+':'+(ctx.privacyGeneration||0)} ctx={ctx}><div className="app-shell"><UxTraceCapture repo={ctx.repo} route={path}/><a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>{t("跳至主要內容")}</a><aside className="sidebar"><a className="brand" href="#/overview"><div className="brand-mark"><img src="/icon.svg" alt="" aria-hidden="true"/></div><strong>Training Atlas</strong></a><nav aria-label={t('主要導航')}>{groups.map(group => <section className="nav-group" key={group.label} aria-label={group.label}><h2>{group.label}</h2>{group.items.map(navigationLink)}</section>)}</nav><div className="sidebar-bottom"><div className="sidebar-settings-row"><a href="#/settings/data" className={activeRoute(path,'/settings/data') ? 'active' : ''} aria-current={activeRoute(path,'/settings/data') ? 'page' : undefined}><Icon name="settings"/>{t("資料與設定")}</a><div id="desktop-sync-slot" className="sidebar-sync-slot"/></div><AccountMenu key={this.state.user.id} name={this.state.user.name} logout={this.logout} route={path}/></div></aside><div className="main-shell"><header className={'topbar' + (this.state.reauthRequired ? ' requires-reauth' : '')}><MobileHeader route={path} onBack={() => { this.navigation?.back(); }}/><div className="topbar-actions">{this.state.reauthRequired && <Button onClick={this.reauthenticate}>{t("重新登入")}</Button>}<ShellSyncStatus><button className={'sync-indicator ' + (this.state.status === '已同步' ? 'synced' : '')} onClick={() => this.state.reauthRequired ? this.reauthenticate() : this.state.status === '有衝突' ? this.goto('/settings/sync') : this.sync()} aria-label={t(this.state.status === '有衝突' ? '有衝突，開啟同步詳情' : this.state.status)} title={t(this.state.status === '有衝突' ? '查看待處理紀錄' : this.state.reauthRequired ? '重新登入並同步本機紀錄' : this.state.status === '已同步' ? '紀錄與附件皆已同步' : '立即同步')}><span className="status-dot"/>{t(this.state.status==='已同步'?'紀錄已同步':this.state.status)}{this.state.pending > 0 ? ` (${this.state.pending})` : ''}</button></ShellSyncStatus><a href="#/settings/data" className="mobile-settings" aria-label={t("設定")} aria-current={path.startsWith('/settings') ? 'page' : undefined}><Icon name="settings"/></a></div></header><ActivityDock ctx={ctx}/><main id="main-content" tabIndex={-1} className="main-content" key={this.state.user.id + ':' + path.split('/')[1]}><PageErrorBoundary route={path}><React.Suspense fallback={<div className="loading-state" role="status">{t("載入中…")}</div>}>{page}</React.Suspense></PageErrorBoundary></main></div><nav className="mobile-nav" aria-label={t("主要導航")}>{mobileNav.map(([url, icon, label]) => <a key={url} href={'#' + url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined}><Icon name={icon} size={20}/><span>{t(label)}</span></a>)}<button className={'mobile-more' + (moreActive ? ' active' : '')} aria-label={t('更多功能')} aria-haspopup="dialog" data-ux-action="open_more" onClick={()=>ctx.modal(t('更多功能'),<nav className="more-navigation" aria-label={t('更多功能')}>{moreGroups.map(group => <section className="nav-group" key={group.label} aria-label={group.label}><h2>{group.label}</h2>{group.items.map(([url,icon,label])=><a key={url} href={'#'+url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined} onClick={ctx.close}><Icon name={icon}/>{t(label)}</a>)}</section>)}</nav>)}><Icon name="more"/><span>{t('更多')}</span></button></nav>{pageReady && !path.startsWith('/coach') && <PageCoach key={ctx.user.id + ':' + (ctx.privacyGeneration || 0)} ctx={ctx} route={path} page={coachPage} request={coachRequest} blocked={!!this.state.modal}/>}{this.state.modal && <Modal title={this.state.modal.title} onClose={() => this.setState({ modal: null })}>{this.state.modal.content}</Modal>}{this.state.toast && <div className="toast" role="status"><span>{t(this.state.toast)}</span><button onClick={() => this.setState({ toast: '' })} aria-label={t("關閉提示")}><Icon name="close" size={16}/></button></div>}</div></ActivityProvider>;
+     }
+ }
+--- a/apps/web/src/components/HealthNavigation.tsx
++++ b/apps/web/src/components/HealthNavigation.tsx
+@@ -12,10 +12,11 @@
+     return <div className={'health-navigation'+(actions?' health-navigation--dated':'')}>
+         <header className="health-heading">{active!=='today'&&<a className="health-back" href={'#'+(backHref||'/body/today?date='+day)} aria-label={backHref?c('返回','Back','戻る'):c('返回健康','Back to health','健康に戻る')}><Icon name="arrow" size={20}/></a>}<h1>{titleControl||title||labels[active]||c('健康','Health','健康')}</h1></header>
+         <div className="health-tools">{headerActions}<span className="page-coach-anchor" id="page-coach-anchor"/>
+-            {onDevice?<button className="health-tool" type="button" onClick={onDevice} aria-label={c('裝置與同步','Devices & sync','デバイスと同期')}><Icon name="watch" size={20}/></button>:<a className="health-tool" href="#/settings/galaxy-watch" aria-label={c('裝置與同步','Devices & sync','デバイスと同期')}><Icon name="watch" size={20}/></a>}
++            {active!=='sleep'&&(onDevice?<button className="health-tool" type="button" onClick={onDevice} aria-label={c('裝置與同步','Devices & sync','デバイスと同期')}><Icon name="watch" size={20}/></button>:<a className="health-tool" href="#/settings/galaxy-watch" aria-label={c('裝置與同步','Devices & sync','デバイスと同期')}><Icon name="watch" size={20}/></a>)}
+             <details ref={menu} className="health-more" onKeyDown={e=>{if(e.key==='Escape'){close();menu.current?.querySelector('summary')?.focus();}}}><summary aria-label={c('健康功能','Health menu','健康メニュー')}><Icon name="more" size={20}/></summary>
+                 <nav aria-label={c('健康功能','Health menu','健康メニュー')} onClick={close}>
+                     {Object.entries(labels).filter(([key])=>key!=='night').map(([key,label])=><a key={key} href={'#/body/'+key+'?date='+day} aria-current={active===key?'page':undefined}>{label}</a>)}
++                    {active==='sleep'&&(onDevice?<button className="health-tool" type="button" onClick={onDevice} aria-label={c('裝置與同步','Devices & sync','デバイスと同期')}><Icon name="watch" size={20}/></button>:<a className="health-tool" href="#/settings/galaxy-watch" aria-label={c('裝置與同步','Devices & sync','デバイスと同期')}><Icon name="watch" size={20}/></a>)}
+                     {onProfile&&<button type="button" onClick={onProfile}>{c('個人資料','Profile','プロフィール')}</button>}
+                     <a href="#/settings/preferences">{c('資料來源','Data sources','データソース')}</a>{children}
+                 </nav>
+--- a/apps/web/src/components/MobileHeader.tsx
++++ b/apps/web/src/components/MobileHeader.tsx
+@@ -3,7 +3,7 @@
+ import './MobileHeader.css';
+ 
+ export function MobileHeader({ route, onBack }: { route: string; onBack: () => void }) {
+-    const showBack = !['/overview', '/train', '/journal', '/nutrition'].includes(route.split('?')[0]);
++    const showBack = !route.startsWith('/body/') && !['/overview', '/train', '/journal', '/nutrition'].includes(route.split('?')[0]);
+     return <div className="mobile-heading">
+         {showBack && <button type="button" className="mobile-back" onClick={onBack} aria-label={t('返回')}>
+             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>
+--- a/apps/web/src/components/OverviewBlocks.css
++++ b/apps/web/src/components/OverviewBlocks.css
+@@ -1,29 +1,30 @@
+-.overview-block-grid {display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:1rem; align-items:start;}
+-.overview-layout-block {min-width:0; grid-column:span 12; display:flex; flex-direction:column; gap:.35rem;}
+-.overview-layout-block[data-width="3"] {grid-column:span 3;}
+-.overview-layout-block[data-width="4"] {grid-column:span 4;}
+-.overview-layout-block[data-width="6"] {grid-column:span 6;}
+-.overview-layout-block > * {min-width:0; grid-column:auto;grid-row:auto;}
+-.overview-layout-block > .today-health .today-health-values {display:block; padding:.35rem;}
+-.overview-layout-block > .today-health .today-health-values > a {min-height:7rem; border:0; padding:.75rem 1rem;}
+-.overview-layout-block > .overview-metric {width:100%; height:100%;}
+-.overview-layout-block > .overview-activity,.overview-layout-block > .overview-recent {padding:1rem; border:1px solid var(--line); border-radius:1.125rem; background:var(--surface);}
+-.overview-layout-block > .today-strength {padding:0;border:0;}
+-.overview-block-grid.is-editing .overview-layout-block {outline:1px dashed var(--line);outline-offset:3px;border-radius:1rem;}
+-.overview-block-tools {display:flex;align-items:center; gap:.25rem;padding:.35rem .45rem;color:var(--muted);min-height:2.5rem;flex-wrap:wrap;}
+-.overview-block-tools strong {font-size:.75rem;flex:1;min-width:2.5rem;overflow-wrap:anywhere;}
+-.overview-block-tools button,.overview-block-tools select {border:0;background:var(--raised);padding:.35rem;border-radius:.35rem;font-size:.8rem;color:var(--ink); min-width:1.8rem;min-height:1.8rem;}
+-.overview-block-tools button:disabled {opacity:.3;}
+-.overview-block-handle {cursor:grab;touch-action:none;font-size:1.15rem!important;}
+-.overview-layout-settings,.overview-hidden-blocks {display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem;}
+-.overview-layout-settings .overview-metric-settings {margin:0;}
++.overview-block-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:1rem; align-items:start; }
++.overview-layout-block { min-width:0; grid-column:span 12; display:flex; flex-direction:column; gap:.35rem; }
++.overview-layout-block[data-width="3"] { grid-column:span 3; }
++.overview-layout-block[data-width="4"] { grid-column:span 4; }
++.overview-layout-block[data-width="6"] { grid-column:span 6; }
++.overview-layout-block>* { min-width:0; grid-column:auto; grid-row:auto; }
++.overview-layout-block>.overview-metric { width:100%; height:100%; }
++.overview-layout-block>.overview-activity,.overview-layout-block>.overview-recent { padding:1rem 1.2rem; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
++.overview-layout-block>.today-strength { padding:0; border:0; }
++.overview-block-grid.has-dashboard-composition:not(.is-editing) { align-items:stretch; }
++.overview-block-grid.has-dashboard-composition:not(.is-editing)>[data-overview-block=workout] { grid-row:span 3; }
++.overview-block-grid.is-editing .overview-layout-block { outline:1px dashed var(--line); outline-offset:3px; border-radius:var(--radius); }
++.overview-block-tools { display:flex; align-items:center; gap:.25rem; padding:.35rem; color:var(--muted); flex-wrap:wrap; }
++.overview-block-tools strong { font-size:.75rem; flex:1; min-width:2.5rem; overflow-wrap:anywhere; }
++.overview-block-tools button,.overview-block-tools select { border:0; background:var(--raised); padding:.35rem; border-radius:.4rem; font-size:.8125rem; color:var(--ink); min-width:2.75rem; min-height:2.75rem; }
++.overview-block-tools button:disabled { opacity:.3; }
++.overview-block-handle { cursor:grab; touch-action:none; font-size:1.15rem!important; }
++.overview-layout-settings,.overview-hidden-blocks { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; margin:.5rem 0 1rem; }
++.overview-layout-settings .overview-metric-settings { margin:0; }
+ @container workspace (max-width:52rem) {
+-  .overview-block-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;}
+-  .overview-layout-block[data-width="3"],.overview-layout-block[data-width="4"] {grid-column:span 1;}
+-  .overview-layout-block[data-width="6"],.overview-layout-block[data-width="12"] {grid-column:span 2;}
+-  .overview-layout-block > .today-health .today-health-values > a {min-height:6.5rem;padding:.6rem;}
++ .overview-block-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
++ .overview-layout-block[data-width="3"],.overview-layout-block[data-width="4"] { grid-column:span 1; }
++ .overview-layout-block[data-width="6"],.overview-layout-block[data-width="12"] { grid-column:span 2; }
++ .overview-block-grid.has-dashboard-composition:not(.is-editing)>[data-overview-block=workout] { grid-row:auto; }
++ .overview-layout-block>.overview-activity,.overview-layout-block>.overview-recent { padding:.85rem; }
+ }
+-@container workspace (max-width:20rem) {
+-  .overview-block-grid {grid-template-columns:1fr;}
+-  .overview-layout-block[data-width] {grid-column:span 1;}
++@container workspace (max-width:18rem) {
++ .overview-block-grid { grid-template-columns:1fr; }
++ .overview-layout-block[data-width] { grid-column:span 1; }
+ }
+--- a/apps/web/src/components/OverviewBlocks.tsx
++++ b/apps/web/src/components/OverviewBlocks.tsx
+@@ -32,8 +32,11 @@
+     const [draft,setDraft]=React.useState<Entry[]|null>(null),[busy,setBusy]=React.useState(false),[error,setError]=React.useState('');
+     const drag=React.useRef<string|null>(null),prefId=React.useRef(id()),latest=React.useRef(ctx);latest.current=ctx;
+     React.useEffect(()=>{setDraft(null);setBusy(false);setError('');prefId.current=id();},[ctx.user.id,ctx.repo,ctx.privacyGeneration]);
+-    const editing=draft!==null,layout=reconcileOverviewBlocks(defaults,draft??preference?.data.blocks),visible=layout.filter(b=>!b.hidden),hidden=layout.filter(b=>b.hidden);
+-    const mutate=(fn:(items:Entry[])=>Entry[])=>setDraft(fn(layout));
++    const editing=draft!==null;
++    React.useEffect(()=>{if(editing)void Promise.all([import('../../../../packages/domain/validate.ts'),import('../../../../packages/domain/training-workflow.ts')]).catch(()=>{});},[editing]);
++    const layout=reconcileOverviewBlocks(defaults,draft??preference?.data.blocks),visible=layout.filter(b=>!b.hidden),hidden=layout.filter(b=>b.hidden);
++    const composed=['workout','recovery','sleep','hrv','rhr','quick'].every(id=>byId.has(id))&&layout.every((item,index)=>item.id===defaults[index]?.id&&item.width===defaults[index]?.width&&!item.hidden);
++    const mutate=(fn:(items:Entry[])=>Entry[])=>{if(!busy)setDraft(fn(layout));};
+     const save=async()=>{
+         if(busy)return;setBusy(true);setError('');
+         try{
+@@ -44,26 +47,26 @@
+         }catch(e:any){setError(e.message);}finally{setBusy(false);}
+     };
+     return <>
+-        {heading(editing?<><Button kind="text" disabled={busy} onClick={()=>{setDraft(null);setError('');}}>{c('取消','Cancel','キャンセル')}</Button><Button kind="primary" disabled={busy} onClick={()=>void save()}>{c('完成','Done','完了')}</Button></>:<Button kind="text icon" aria-label={c('編輯總覽','Edit overview','概要を編集')} title={c('編輯總覽','Edit overview','概要を編集')} onClick={()=>{setDraft(layout);setError('');}}><Icon name="edit" size={20}/></Button>)}
+-        {editing&&<div className="overview-layout-settings">{settings}<Button kind="text" onClick={()=>setDraft(defaults)}>{c('重設版面','Reset layout','レイアウトをリセット')}</Button>{error&&<span role="alert">{error}</span>}</div>}
+-        <div className={'overview-block-grid'+(editing?' is-editing':'')} data-overview-block-grid>
++        {heading(editing?<><Button kind="text" disabled={busy} onClick={()=>{setDraft(null);setError('');}}>{c('取消','Cancel','キャンセル')}</Button><Button kind="primary" disabled={busy} aria-busy={busy} onClick={()=>void save()}>{busy?c('儲存中…','Saving…','保存中…'):c('完成','Done','完了')}</Button></>:<Button kind="text icon" aria-label={c('編輯總覽','Edit overview','概要を編集')} title={c('編輯總覽','Edit overview','概要を編集')} onClick={()=>{setDraft(layout);setError('');}}><Icon name="edit" size={20}/></Button>)}
++        {editing&&<div className="overview-layout-settings">{settings}<Button kind="text" disabled={busy} onClick={()=>setDraft(defaults)}>{c('重設版面','Reset layout','レイアウトをリセット')}</Button>{error&&<span role="alert">{error}</span>}</div>}
++        <div className={'overview-block-grid'+(composed?' has-dashboard-composition':'')+(editing?' is-editing':'')} data-overview-block-grid>
+             {visible.map((entry,index)=>{
+                 const block=byId.get(entry.id)!;
+                 return <div key={entry.id} className="overview-layout-block" data-overview-block={entry.id} data-width={entry.width}
+                     onDragOver={editing?e=>{e.preventDefault();e.dataTransfer.dropEffect='move';}:undefined}
+                     onDrop={editing?e=>{e.preventDefault();const from=drag.current||e.dataTransfer.getData('text/plain');mutate(items=>moveOverviewBlock(items,from,entry.id));drag.current=null;}:undefined}>
+                     {editing&&<div className="overview-block-tools">
+-                        <button type="button" draggable aria-label={c('拖曳','Drag','ドラッグ')+' '+block.props.title} className="overview-block-handle" onDragStart={e=>{drag.current=entry.id;e.dataTransfer.setData('text/plain',entry.id);e.dataTransfer.effectAllowed='move';}} onDragEnd={()=>drag.current=null}>⠿</button>
++                        <button type="button" draggable={!busy} disabled={busy} aria-label={c('拖曳','Drag','ドラッグ')+' '+block.props.title} className="overview-block-handle" onDragStart={e=>{drag.current=entry.id;e.dataTransfer.setData('text/plain',entry.id);e.dataTransfer.effectAllowed='move';}} onDragEnd={()=>drag.current=null}>⠿</button>
+                         <strong>{block.props.title}</strong>
+-                        <button type="button" aria-label={c('往前移動','Move earlier','前へ移動')} disabled={index===0} onClick={()=>mutate(items=>moveOverviewBlock(items,entry.id,visible[index-1].id))}>↑</button>
+-                        <button type="button" aria-label={c('往後移動','Move later','後へ移動')} disabled={index===visible.length-1} onClick={()=>mutate(items=>moveOverviewBlock(items,entry.id,visible[index+1].id))}>↓</button>
+-                        <select aria-label={block.props.title+' '+c('寬度','Width','幅')} value={entry.width} onChange={e=>mutate(items=>items.map(b=>b.id===entry.id?{...b,width:Number(e.target.value) as Width}:b))}><option value={3}>¼</option><option value={4}>⅓</option><option value={6}>½</option><option value={12}>1</option></select>
+-                        <button type="button" aria-label={c('隱藏','Hide','非表示')+' '+block.props.title} onClick={()=>mutate(items=>items.map(b=>b.id===entry.id?{...b,hidden:true}:b))}><Icon name="close" size={15}/></button>
++                        <button type="button" aria-label={c('往前移動','Move earlier','前へ移動')} disabled={busy||index===0} onClick={()=>mutate(items=>moveOverviewBlock(items,entry.id,visible[index-1].id))}>↑</button>
++                        <button type="button" aria-label={c('往後移動','Move later','後へ移動')} disabled={busy||index===visible.length-1} onClick={()=>mutate(items=>moveOverviewBlock(items,entry.id,visible[index+1].id))}>↓</button>
++                        <select disabled={busy} aria-label={block.props.title+' '+c('寬度','Width','幅')} value={entry.width} onChange={e=>mutate(items=>items.map(b=>b.id===entry.id?{...b,width:Number(e.target.value) as Width}:b))}><option value={3}>¼</option><option value={4}>⅓</option><option value={6}>½</option><option value={12}>1</option></select>
++                        <button type="button" disabled={busy} aria-label={c('隱藏','Hide','非表示')+' '+block.props.title} onClick={()=>mutate(items=>items.map(b=>b.id===entry.id?{...b,hidden:true}:b))}><Icon name="close" size={15}/></button>
+                     </div>}
+                     {block}
+                 </div>;
+             })}
+         </div>
+-        {editing&&hidden.length>0&&<div className="overview-hidden-blocks">{hidden.map(entry=><Button key={entry.id} kind="text" onClick={()=>mutate(items=>items.map(b=>b.id===entry.id?{...b,hidden:false}:b))}><Icon name="plus" size={16}/>{byId.get(entry.id)?.props.title}</Button>)}</div>}
++        {editing&&hidden.length>0&&<div className="overview-hidden-blocks">{hidden.map(entry=><Button key={entry.id} disabled={busy} kind="text" onClick={()=>mutate(items=>items.map(b=>b.id===entry.id?{...b,hidden:false}:b))}><Icon name="plus" size={16}/>{byId.get(entry.id)?.props.title}</Button>)}</div>}
+     </>;
+ }
+--- a/apps/web/src/components/SessionActivityButton.tsx
++++ b/apps/web/src/components/SessionActivityButton.tsx
+@@ -17,10 +17,6 @@
+     };
+     return <div className="session-activity-control">
+         {(day===today()&&session.data.status==='active'||linked)&&<Button kind="text small" disabled={control?.busy||!!control?.pending} onClick={run}><Icon name="watch" size={17}/>{label}</Button>}
+-        <nav className="session-health-links" aria-label={c('當日紀錄','Records for this day','当日の記録')}>
+-            <a href={'#/body/recovery?date='+day}>{c('恢復','Recovery','回復')}</a>
+-            <a href={'#/body/activity?date='+day}>{c('活動與心率','Activity & heart rate','活動と心拍')}</a>
+-            <a href={'#/nutrition?date='+day}>{c('飲食','Food','食事')}</a>
+-        </nav>
++
+     </div>;
+ }
+--- a/apps/web/src/components/SetLogger.css
++++ b/apps/web/src/components/SetLogger.css
+@@ -106,3 +106,40 @@
+ .routine-block .hand-weight-grid input { width: 100%; min-width: 0; }
+ .routine-block .hand-weight-grid > :last-child { grid-column: 1 / -1; }
+ .routine-block .paired-weight { width: 100%; padding-inline: .125rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
++
++.routine-block>header{margin-block-end:.35rem}
++.routine-block .set-block-heading{gap:.65rem}
++.routine-block .block-context{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .6rem}
++.routine-block .set-completed-toggle{display:inline-flex;align-items:center;gap:.3rem;min-block-size:1.75rem;padding:0;border:0;background:none;color:var(--accent);font-size:.75rem}
++.routine-block .set-completed-toggle svg{transform:rotate(90deg)}
++.routine-block .set-completed-toggle[aria-expanded=true] svg{transform:rotate(-90deg)}
++.routine-block .routine-set-table tbody[hidden]{display:none!important}
++.routine-block .set-block-tools{padding-block:.35rem 0}
++.routine-block .set-complete-label{display:block;font-size:.75rem;line-height:1.1;color:inherit;margin-top:2px}
++.routine-block .set-record-control:not([data-recorded=true])>button{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--accent);border-color:var(--accent)}
++.routine-block .set-record-control:not([data-recorded=true]) .set-record-mark{display:none}
++.routine-block .set-record-control .set-badge{font-size:.875rem;line-height:1}
++.routine-block .routine-set-table .row-options{inline-size:2.75rem}
++.routine-block .set-row-controls{justify-content:flex-end}
++.routine-block .routine-set-table tbody[data-next-set=true]{--ink:#25301e;--muted:#59644e;--surface:#e9eedc;--line:#b6c1a8;--accent:#3e5b22;background:#e9eedc;border-radius:.75rem}
++.routine-block .routine-set-table tbody[data-next-set=true] input,
++.routine-block .routine-set-table tbody[data-next-set=true] select{background:#f5f7ed;color:var(--ink);border-color:var(--line)}
++.routine-block .routine-set-table tbody[data-next-set=true] .set-fields{color:var(--ink)}
++.routine-block .routine-set-table tbody[data-next-set=true] .set-record-control>button{background:#334823;color:#eff4e4;border-color:#334823}
++.routine-block.is-recorded-block{padding-block:.5rem}
++.routine-block.is-recorded-block>header{margin:0}
++.routine-block.is-recorded-block .set-block-tools,
++.routine-block.is-recorded-block .previous-history,
++.routine-block.is-recorded-block .set-add-actions,
++.routine-block.is-recorded-block .routine-table-wrap{display:none}
++@container training (inline-size < 44rem){
++ .routine-block .routine-table-wrap .routine-set-table tr:not(.set-detail-row),
++ .routine-block .routine-table-wrap .routine-set-table:has(.training-reorder-handle) tr:not(.set-detail-row){grid-template-columns:3rem minmax(3.25rem,1.4fr) minmax(2.5rem,1fr) minmax(2.75rem,1fr) 2.75rem;gap:.2rem}
++ .routine-block .routine-table-wrap .routine-set-table tbody[data-next-set=true] tr:not(.set-detail-row){padding:.5rem .25rem;border:0}
++ .routine-block .routine-set-table tbody[data-next-set=true] .metric-cell input,
++ .routine-block .routine-set-table tbody[data-next-set=true] .set-effort-controls select{min-block-size:3rem;font-size:1.125rem;font-weight:600}
++ .routine-block .routine-set-table tbody[data-next-set=true] .set-record-control>button{min-block-size:3rem}
++}
++
++.routine-block .routine-set-table tbody[data-next-set=true] .set-record-control .set-badge{color:inherit;border-color:currentColor;background:transparent}
++.routine-block .exercise-analysis-link{min-block-size:1.5rem}
+--- a/apps/web/src/components/SetLogger.tsx
++++ b/apps/web/src/components/SetLogger.tsx
+@@ -99,6 +99,8 @@
+     const allSets = recordRowsByKind(ctx.rows, 'sets'), allBlocks = recordRowsByKind(ctx.rows, 'blocks');
+     const historyRows = recordRowsForKinds(ctx.rows, ['sessions', 'blocks', 'sets']);
+     const [state, setState] = React.useState<DraftState | null>(null);
++    const [showRecorded,setShowRecorded]=React.useState(session.data.status!=='active');
++    React.useEffect(()=>setShowRecorded(session.data.status!=='active'),[session.id,session.data.status]);
+     const storedSets = React.useMemo(() => allSets.filter(row => row.userId === ctx.user.id && row.data.sessionId === session.id && row.data.blockId === block.id).sort(sortByPosition), [allSets, ctx.user.id, session.id, block.id]);
+     const storedById = React.useMemo(() => new Map(storedSets.map(row => [row.id, row])), [storedSets]);
+     const removedEdits = Object.values(state?.edits || {}).filter(edit => !storedById.has(edit.id));
+@@ -490,18 +492,11 @@
+         return () => { disposed = true; };
+     }, [savedSetIds, !!state, ctx.repo, ctx.user.id, ctx.privacyGeneration, block.id]);
+     const recoveryCount = state?.batchCount ?? 1;
+-    return <section ref={sectionRef} className="block-panel routine-block" aria-label={t`${exerciseName(block.data.nameSnapshot)}記組`} aria-busy={!!saving || reading}>
+-        <header><div className="set-block-heading"><ExerciseThumbnail ctx={ctx} exercise={exercise} mediaId={mediaId} playing={false}/><div className="set-block-title"><h3>{onAnalysis ? <button type="button" className="exercise-analysis-link" disabled={disabled || !!saving || !state} aria-label={strengthCopy(`分析 ${exerciseName(block.data.nameSnapshot)}`, `Analyze ${exerciseName(block.data.nameSnapshot)}`)} onClick={onAnalysis}>{exerciseName(block.data.nameSnapshot)}</button> : exerciseName(block.data.nameSnapshot)}</h3><p className="block-context">{[equipment ?? exercise?.data.equipment, c(rows.length + ' 組', rows.length + ' sets', rows.length + ' セット'), referenceSets.length ? t('前次') + ' ' + history!.session.data.date : ''].filter(Boolean).join(' · ')}</p></div></div>{headerAction}</header>
+-        <div className="set-block-tools"><SetRestStopwatch ctx={ctx} blockId={block.id} disabled={disabled}/>{!!referenceSets.length && <Button kind="small use-previous-sets" disabled={!state || !!saving || disabled} onClick={bringPrevious}>{t('帶入上次紀錄')}</Button>}
+-        {state && definition && <TrainingPrescription ctx={ctx} session={session} block={block} exercise={definition} targets={trainingPrescriptionTargets(sets, state, units)} disabled={!!saving || disabled} onApply={async (decision, targetIds) => {
+-            if (!isCurrent() || !loaded.current || disabled || busy.current) throw Error(c('這次訓練已關閉，請重新開啟。', 'Reopen this training session.', 'このトレーニングを開き直してください。'));
+-            const next = stageTrainingPrescription({ state: current.current, sets, exercise: definition, block, decision, targetIds, units: unitsRef.current });
+-            update({ ...current.current, ...next });
+-            await pendingTrainingWrite(ctx.repo, metaKey);
+-        }}/>}
+-        </div>
+-        {isBackoffAnchor && state && !!pendingEntries().length && <Button kind="small" disabled={!!saving || disabled} onClick={() => void saveAnchor()}>{c('儲存主組', 'Save top set', '主セットを保存')}</Button>}
+-        {!!referenceSets.length && <details className="previous-history" open={historyExpanded} onToggle={event => setHistoryExpanded(event.currentTarget.open)}><summary>{t`查看前次 ${referenceSets.length} 組`}</summary>{historyExpanded && <ol>{referenceSets.map((row, index) => <li key={row.id}><span className={'set-badge ' + row.data.setKind}>{index + 1}</span><div><strong>{setSummary(row.data, exercise)}</strong><small>{setAnnotation(row.data, row.data.tags, true)}</small></div></li>)}</ol>}</details>}
++    const recordedCount=rows.filter(({row})=>row&&row.data.status!=='planned'&&!state?.edits[row.id]).length;
++    const nextIndex=rows.findIndex(({row})=>!row||row.data.status==='planned'||!!state?.edits[row.id]);
++    const foldedBlock=session.data.status==='active'&&recordedCount===rows.length&&rows.length>0&&!showRecorded;
++    return <section ref={sectionRef} className={"block-panel routine-block"+(foldedBlock?" is-recorded-block":"")} data-recorded-folded={foldedBlock} aria-label={t`${exerciseName(block.data.nameSnapshot)}記組`} aria-busy={!!saving || reading}>
++        <header><div className="set-block-heading"><ExerciseThumbnail ctx={ctx} exercise={exercise} mediaId={mediaId} playing={false}/><div className="set-block-title"><h3>{onAnalysis ? <button type="button" className="exercise-analysis-link" disabled={disabled || !!saving || !state} aria-label={strengthCopy(`分析 ${exerciseName(block.data.nameSnapshot)}`, `Analyze ${exerciseName(block.data.nameSnapshot)}`)} onClick={onAnalysis}>{exerciseName(block.data.nameSnapshot)}</button> : exerciseName(block.data.nameSnapshot)}</h3><p className="block-context">{recordedCount>0&&<button type="button" className="set-completed-toggle" aria-expanded={showRecorded} onClick={()=>setShowRecorded(value=>!value)}>{recordedCount} / {rows.length} {c('已記錄','recorded','記録済み')} <Icon name="arrow" size={12}/></button>}{[equipment ?? exercise?.data.equipment, c(rows.length + ' 組', rows.length + ' sets', rows.length + ' セット'), referenceSets.length ? t('前次') + ' ' + history!.session.data.date : ''].filter(Boolean).join(' · ')}</p></div></div>{headerAction}</header>
+         <span className="sr-only" role="status">{orderAnnouncement}</span>
+         {!state ? !error && <p className="pad muted">{t("正在讀取記組資料…")}</p> : !!rows.length && <div className="table-scroll routine-table-wrap"><table className="set-table routine-set-table" data-fields={fields.length} data-reorder-list>
+             <thead><tr><th scope="col" className="set-number">{t("組")}</th><th scope="col" className="previous-cell">{t("前次紀錄")}</th>{fields.map(field => <th scope="col" className={'metric-cell metric-' + field.key} key={field.key}>{field.label}</th>)}<th scope="col" className="set-effort-cell">{effortScale}</th><th scope="col" className="row-options"><span className="sr-only">{t("更多操作")}</span></th></tr></thead>
+@@ -520,7 +515,7 @@
+                         await ctx.repo.meta(draftKey, ids);
+                     }
+                 };
+-                return <SetInputRow key={draft.id} draft={conflict?.draft || draft} index={index} effortScale={effortScale}
++                return <SetInputRow key={draft.id} hidden={session.data.status==='active'&&!showRecorded&&!!row&&row.data.status!=='planned'&&!state.edits[row.id]} next={index===nextIndex} draft={conflict?.draft || draft} index={index} effortScale={effortScale}
+                     syncConflict={row && conflict && choice && <div className="notice set-sync-choice" data-sync-conflict={row.id} role="group" aria-label={c(`第 ${index + 1} 組的同步差異`, `Sync differences for set ${index + 1}`, `セット ${index + 1} の同期差分`)}>
+                         <strong>{draft.base === null ? c('草稿與同步紀錄不同', 'The draft differs from the synced set', '下書きと同期済みのセットが異なります') : c('另一裝置也修改了這組', 'Another device edited this set', '別の端末でもこのセットが編集されました')}</strong>
+                         <p>{c('我的輸入', 'My input', '自分の入力')} · {conflictValues(conflict.conflicts, conflict.draft)}</p>
+@@ -539,6 +534,17 @@
+                     mediaAction={<><TrainingRecordButton ctx={ctx} target={row ? { kind: 'sets', id: row.id } : undefined} draftKey={draftKey} mode="upload" disabled={!!saving || disabled} label={c(`上傳第 ${index + 1} 組影片`, `Upload video for set ${index + 1}`, `セット ${index + 1} の動画を追加`)} onAdded={addedVideo}/><TrainingMediaButton ctx={ctx} target={row} disabled={!!saving || disabled} label={c('所有附件', 'All attachments', 'すべての添付ファイル')} accessibleLabel={c(`第 ${index + 1} 組圖片與影片`, `Images and videos for set ${index + 1}`, `セット ${index + 1} の写真・動画`)}/></>}/>;
+             })}
+         </table></div>}
++        <div className="set-block-tools"><SetRestStopwatch ctx={ctx} blockId={block.id} disabled={disabled}/>{!!referenceSets.length && <Button kind="small use-previous-sets" disabled={!state || !!saving || disabled} onClick={bringPrevious}>{t('帶入上次紀錄')}</Button>}
++        {state && definition && <TrainingPrescription ctx={ctx} session={session} block={block} exercise={definition} targets={trainingPrescriptionTargets(sets, state, units)} disabled={!!saving || disabled} onApply={async (decision, targetIds) => {
++            if (!isCurrent() || !loaded.current || disabled || busy.current) throw Error(c('這次訓練已關閉，請重新開啟。', 'Reopen this training session.', 'このトレーニングを開き直してください。'));
++            const next = stageTrainingPrescription({ state: current.current, sets, exercise: definition, block, decision, targetIds, units: unitsRef.current });
++            update({ ...current.current, ...next });
++            await pendingTrainingWrite(ctx.repo, metaKey);
++        }}/>}
++        </div>
++        {isBackoffAnchor && state && !!pendingEntries().length && <Button kind="small" disabled={!!saving || disabled} onClick={() => void saveAnchor()}>{c('儲存主組', 'Save top set', '主セットを保存')}</Button>}
++        {!!referenceSets.length && <details className="previous-history" open={historyExpanded} onToggle={event => setHistoryExpanded(event.currentTarget.open)}><summary>{t`查看前次 ${referenceSets.length} 組`}</summary>{historyExpanded && <ol>{referenceSets.map((row, index) => <li key={row.id}><span className={'set-badge ' + row.data.setKind}>{index + 1}</span><div><strong>{setSummary(row.data, exercise)}</strong><small>{setAnnotation(row.data, row.data.tags, true)}</small></div></li>)}</ol>}</details>}
++
+         {removedEdits.map(edit => <div key={edit.id} className="notice set-sync-choice" data-sync-conflict={edit.id}>
+             <strong>{c('這組已從訓練移除', 'This set was removed from the workout', 'このセットはトレーニングから削除されました')}</strong>
+             <p>{[setSummary({ ...edit.values, ...Object.fromEntries(fields.map(field => [field.key, draftMetric(edit, field.key)])) }, exercise), setAnnotation(edit.values, edit.tags)].filter(Boolean).join(' · ')}</p>
+@@ -554,7 +560,8 @@
+     </section>;
+ }
+ 
+-function SetInputRow({ draft, index, effortScale, fields, showUnits, exercise, previous, busy, saving, planned, recorded = false, previouslyRecorded = false, onRecord, onChange, onComplete, onRemove, mediaAction, recordAction, reorder, syncConflict }: {
++function SetInputRow({ hidden, next, draft, index, effortScale, fields, showUnits, exercise, previous, busy, saving, planned, recorded = false, previouslyRecorded = false, onRecord, onChange, onComplete, onRemove, mediaAction, recordAction, reorder, syncConflict }: {
++    hidden?:boolean; next?:boolean;
+     draft: Draft; index: number; effortScale: TrainingEffortScale; fields: ReturnType<typeof trackingFields>; showUnits: boolean; exercise?: RecordRow; previous?: RecordRow;
+     busy: boolean; saving: boolean; planned: boolean; recorded?: boolean; previouslyRecorded?: boolean; onRecord: () => Promise<boolean>; onChange: (draft: Draft) => void; onComplete: (keyboard: boolean) => void; onRemove: () => void; mediaAction?: React.ReactNode; recordAction?: React.ReactNode;
+     reorder?: { before?: string; after?: string; move: (targetId: string) => boolean }; syncConflict?: React.ReactNode;
+@@ -587,7 +594,19 @@
+     const pairMode = draft.values.handMode === 'pair';
+     const validInputs = () => (!pairMode || !!draftHandWeights(draft)) && [...Array.from(rowRef.current?.querySelectorAll('input') || []), ...Array.from(detailsRef.current?.querySelectorAll('input') || [])].every(input => input.reportValidity());
+     const finish = (keyboard: boolean) => { if (validInputs()) onComplete(keyboard); };
+-    const record = () => !recorded && validInputs() ? onRecord() : Promise.resolve(false);
++    const record = async (keyboard = false) => {
++        if (recorded || !validInputs()) return false;
++        const saved = await onRecord();
++        if (saved) requestAnimationFrame(() => {
++            const row = rowRef.current;
++            if (!row?.closest('tbody')?.hidden) return;
++            const next = row.closest('.workout-exercises')?.querySelector<HTMLElement>('.routine-block:not(.is-recorded-block) tbody[data-next-set=true]');
++            const control = next?.querySelector<HTMLElement>(keyboard ? 'input:not(:disabled)' : '.set-number button:not(:disabled)')
++                || row.closest('.routine-block')?.querySelector<HTMLElement>('.set-completed-toggle');
++            control?.focus({ preventScroll: !keyboard });
++        });
++        return saved;
++    };
+     const recordLabel = recorded ? c(`第 ${index + 1} 組已記錄`, `Set ${index + 1} recorded`, `Set ${index + 1} recorded`)
+         : previouslyRecorded ? c(`儲存第 ${index + 1} 組修改`, `Save changes to set ${index + 1}`, `Save changes to set ${index + 1}`)
+         : c(`記錄第 ${index + 1} 組`, `Record set ${index + 1}`, `Record set ${index + 1}`);
+@@ -596,7 +615,7 @@
+     const badge = <span className={'set-badge ' + effectiveSetKind(draft.values.setKind)} title={displayValue(effectiveSetKind(draft.values.setKind))}>{draft.values.setKind === 'warmup' ? t('暖') : draft.values.setKind === 'test' ? t('測') : index + 1}</span>;
+     const prescription = draft.prescriptionDecision;
+     const changedPrescription = !!prescription && (draftMetric(draft, 'weight') !== prescription.weightKg || draftMetric(draft, 'reps') !== prescription.reps);
+-    return <tbody data-reorder-id={draft.id}>
++    return <tbody data-reorder-id={draft.id} hidden={hidden} data-next-set={next||undefined}>
+         <tr ref={rowRef} className="pending-set training-pending-row" data-draft-id={draft.id} data-record-status={planned ? 'planned' : recorded ? 'completed' : 'draft'} onKeyDownCapture={event => {
+             if (event.key !== 'Enter' || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
+             if (event.repeat || enterHeld.current) { event.preventDefault(); event.stopPropagation(); }
+@@ -605,10 +624,10 @@
+             if (!event.currentTarget.contains(event.relatedTarget as Node | null)) enterHeld.current = false;
+         }}>
+             <td className="set-number"><span className="set-record-control" data-recorded={recorded} title={recordLabel}>{reorder ? <TrainingReorderHandle label={recorded ? c(`調整第 ${index + 1} 組順序`, `Reorder set ${index + 1}`, `Reorder set ${index + 1}`) : recordLabel} disabled={busy} expanded={recorded ? expanded : undefined} controls={recorded && expanded ? detailsId : undefined} onMove={reorder.move} onClick={event => {
+-                if (!recorded) { void record(); return; }
++                if (!recorded) { void record(event.detail === 0); return; }
+                 flushSync(() => { setEditingNote(false); setExpanded(!expanded); });
+                 if (!expanded && event.detail === 0) detailsRef.current?.querySelector<HTMLButtonElement>('.set-move-actions button')?.focus();
+-            }}>{badge}<span className="set-record-mark" aria-hidden="true"><Icon name="check" size={13}/></span></TrainingReorderHandle> : <Button kind="text small set-record-button" disabled={busy || recorded} aria-label={recordLabel} onClick={() => void record()}>{badge}<span className="set-record-mark" aria-hidden="true"><Icon name="check" size={13}/></span></Button>}</span>{draft.values.status && draft.values.status !== 'completed' && <small>{displayValue(draft.values.status)}</small>}</td>
++            }}>{badge}{!recorded&&<small className="set-complete-label">{c('完成','Done','完了')}</small>}<span className="set-record-mark" aria-hidden="true"><Icon name="check" size={13}/></span></TrainingReorderHandle> : <Button kind="text small set-record-button" disabled={busy || recorded} aria-label={recordLabel} onClick={(event: React.MouseEvent<HTMLButtonElement>) => void record(event.detail === 0)}>{badge}{!recorded&&<small className="set-complete-label">{c('完成','Done','完了')}</small>}<span className="set-record-mark" aria-hidden="true"><Icon name="check" size={13}/></span></Button>}</span>{draft.values.status && draft.values.status !== 'completed' && <small>{displayValue(draft.values.status)}</small>}</td>
+             <td className="previous-cell">{previous ? <Button kind="text small previous-value" onClick={() => onChange(stageMetricValues(draft, previous.data, fields.map(field => field.key)))} disabled={busy} aria-label={t`帶入第 ${index + 1} 組前次紀錄`} title={t("帶入這組的前次數值")}>{setSummary(previous.data, exercise)}<Icon name="download" size={13}/></Button> : <span className="muted">—</span>}</td>
+             {fields.map((field, fieldIndex) => <td className={'metric-cell metric-' + field.key} key={field.key}><label><span className={showUnits ? "small metric-label" : "mobile-label metric-label"}>{field.label}</span>{field.key === 'weight' && pairMode ? <Button kind="text small paired-weight" disabled={busy} aria-label={c('編輯雙手重量', 'Edit hand weights', '両手の重量を編集')} onClick={() => setExpanded(true)}>{draft.values.handA || '—'} + {draft.values.handB || '—'}</Button> : <input aria-label={t`第 ${index + 1} 組${field.label}`} name={field.key} type={field.key === 'weight' ? 'text' : 'number'} pattern={field.key === 'weight' ? '(?:\\+|-)?(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)' : undefined} inputMode={field.key === 'reps' ? 'numeric' : 'decimal'} enterKeyHint={fieldIndex < fields.length - 1 ? 'next' : 'done'} required={!field.optional} min={field.min} max={field.key === 'weight' ? Number(convertUnit(5000, 'kg', unit).toFixed(9)) : field.key === 'reps' ? 100000 : field.key === 'seconds' ? convertUnit(604800, 's', units.timeUnit) : convertUnit(10000000, 'm', units.distanceUnit)} step={field.step} value={draft.values[field.key]} placeholder={field.optional ? t('選填') : '—'} disabled={busy} onFocus={e => e.currentTarget.select()} onChange={e => {
+                 const value = e.target.value;
+@@ -622,7 +641,7 @@
+                 const effort = effortInputData(draft.values, effortScale, event.target.value);
+                 onChange({ ...draft, values: { ...draft.values, effort: effort.effort == null ? '' : String(effort.effort), effortScale: effort.effortScale } });
+             }}>{effortOptions(effortScale, shownEffort).map(value => <option key={value} value={value}>{value || '—'}</option>)}</select></div>{prescription && <small className="set-prescription-target">{prescription.targetRpe != null ? c('目標', 'Target', '目標') + ' RPE ' + prescription.targetRpe : prescription.targetPercent + (prescription.method === 'relative' ? c('% 主組', '% top set', '% 主セット') : '% Training 1RM')}{changedPrescription ? c(' · 已手動修改', ' · edited', '・手動変更') : ''}</small>}</td>
+-            <td className="row-options"><div className="set-row-controls">{recordAction}<Button kind="text small set-fields" disabled={busy} onClick={() => { setEditingNote(false); setExpanded(!expanded); }} aria-label={t`編輯第 ${index + 1} 組`} aria-expanded={expanded} aria-controls={detailsId}><SetOptionsIcon/></Button></div></td>
++            <td className="row-options"><div className="set-row-controls"><Button kind="text small set-fields" disabled={busy} onClick={() => { setEditingNote(false); setExpanded(!expanded); }} aria-label={t`編輯第 ${index + 1} 組`} aria-expanded={expanded} aria-controls={detailsId}><SetOptionsIcon/></Button></div></td>
+         </tr>
+         {syncConflict && <tr className="set-detail-row"><td colSpan={fields.length + 4}>{syncConflict}</td></tr>}
+         {!expanded && (annotation || draft.values.note || editingNote) && <tr className="set-detail-row set-summary-row" data-detail-for={draft.id}><td colSpan={fields.length + 4}>
+@@ -650,7 +669,7 @@
+             {!pairMode && hasWeightAdjustment(exercise) && fields.some(field => field.key === 'weight') && <Button kind="text small set-weight-sign" disabled={busy || flippedWeight === (draft.values.weight ?? '')} aria-label={c('切換第 ' + (index + 1) + ' 組重量正負', 'Toggle set ' + (index + 1) + ' weight sign', '重量の正負を切り替え')} onClick={() => setValue('weight', flippedWeight)}>± {t('重量')}</Button>}
+             <SetTags value={draft.tags} disabled={busy} label={t`第 ${index + 1} 組標籤`} onChange={tags => onChange({ ...draft, tags })}/>
+             <label className="field set-note-field"><span>{t('筆記')}</span><textarea rows={1} maxLength={20000} aria-label={noteLabel} name="note" value={draft.values.note} disabled={busy} onChange={e => setValue('note', e.target.value)}/></label>
+-            <div className="set-media-options">{mediaAction}<Button kind="text small danger-text set-delete" disabled={busy} onClick={onRemove} aria-label={t`刪除第 ${index + 1} 組`}><DeleteSetIcon/>{t('刪除這組')}</Button></div>
++            <div className="set-media-options">{recordAction}{mediaAction}<Button kind="text small danger-text set-delete" disabled={busy} onClick={onRemove} aria-label={t`刪除第 ${index + 1} 組`}><DeleteSetIcon/>{t('刪除這組')}</Button></div>
+         </div></td></tr>}
+     </tbody>;
+ }
+--- /dev/null
++++ b/apps/web/src/components/SleepRibbon.tsx
+@@ -0,0 +1,17 @@
++import * as React from 'react';
++import type {RecordRow} from '../../../../packages/domain/types.ts';
++import {sleepDisplay,SLEEP_STAGE_LABELS,durationClock,type SleepStage} from '../lib/sleep-display.ts';
++import {getPreferences} from '../lib/preferences.ts';
++import {t} from '../lib/i18n.ts';
++const colors:Record<SleepStage,string>={awake:'var(--sleep-awake)',light:'var(--sleep-light)',deep:'var(--sleep-deep)',rem:'var(--sleep-rem)',sleeping:'var(--sleep-unclassified)',unknown:'var(--muted)'};
++const depth:Record<SleepStage,number>={awake:0,rem:5,light:10,deep:15,sleeping:10,unknown:10};
++export function SleepRibbon({row}:{row:RecordRow}){
++ const display=React.useMemo(()=>sleepDisplay(row.data),[row.data]);
++ if(!display?.segments.length)return null;
++ const clock=(at:number)=>new Intl.DateTimeFormat(getPreferences().locale,{timeZone:getPreferences().timezone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(at);
++ const label=Object.entries(display.totals).filter(([,value])=>value>0).map(([stage,value])=>t(SLEEP_STAGE_LABELS[stage as SleepStage])+' '+durationClock(value)).join('，');
++ return <span className="today-sleep-ribbon" role="img" aria-label={clock(display.start)+'–'+clock(display.end)+'，'+label}>
++  <svg viewBox="0 0 200 25" preserveAspectRatio="none" aria-hidden="true">{display.segments.map(segment=><rect key={segment.start} x={(segment.start-display.start)/display.durationMs*200} y={depth[segment.stage]} width={(segment.end-segment.start)/display.durationMs*200} height="10" rx=".8" fill={colors[segment.stage]} opacity={segment.stage==='unknown'?.25:1}/>)}</svg>
++  <span aria-hidden="true"><time>{clock(display.start)}</time><time>{clock(display.end)}</time></span>
++ </span>;
++}
+--- a/apps/web/src/components/SleepTimeline.css
++++ b/apps/web/src/components/SleepTimeline.css
+@@ -1,5 +1,5 @@
+ .sleep-session { container: sleep / inline-size; }
+-.sleep-session { --sleep-awake: #d1d9de; --sleep-light: #aaa3f5; --sleep-deep: #e492db; --sleep-rem: #b87ae4; --sleep-unclassified: #85b6cd; --sleep-heart: #9ac5d1; padding: 16px; min-width: 0; }
++.sleep-session { --sleep-heart: #9ac5d1; padding: 16px; min-width: 0; }
+ .sleep-session-heading { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+ .sleep-session-heading > div:first-child { flex: 1; min-width: 0; }
+ .sleep-session-heading h3 { margin: 0; font-size: 1rem; line-height: 1.5; font-weight: 600; }
+@@ -199,3 +199,68 @@
+ .sleep-restorative>strong{font-size:1.2rem;font-variant-numeric:tabular-nums}
+ .sleep-heart{margin-bottom:.8rem}
+ .sleep-heart-interaction{margin-top:.25rem}
++
++/* Time, stage and duration are aligned on one readable grid. */
++.sleep-stage-graph { display:grid; grid-template-columns:3.5rem minmax(0,1fr) 3.5rem; gap:.75rem; padding:0; align-items:start; }
++.sleep-track-labels,.sleep-compact .sleep-track-labels { position:static; display:block; margin:0; pointer-events:auto; }
++.sleep-track-label { display:flex; align-items:center; }
++.sleep-track-label>button { display:flex; align-items:center; width:100%; min-height:2.75rem; gap:.4rem; padding:0; font-size:.8125rem; color:var(--muted); font-weight:500; border:0; border-radius:.3rem; background:transparent; }
++.sleep-track-label>button>i { width:3px; height:1rem; flex:0 0 3px; border:0; border-radius:2px; background:var(--stage-color); }
++.sleep-track-label>button[aria-pressed=true] { color:var(--ink); font-weight:650; }
++.sleep-track-label>button[aria-pressed=true]>i { box-shadow:none; }
++.sleep-track-label>button:hover { color:var(--ink); }
++.sleep-stage-durations>div { display:flex; flex-direction:column; justify-content:center; align-items:flex-end; line-height:1.3; gap:.15rem; }
++.sleep-stage-durations strong { font-size:.875rem; font-weight:650; }
++.sleep-stage-durations small { color:var(--muted); font-size:.75rem; }
++.sleep-stage-plot-column { margin:0; position:relative; }
++.sleep-stage-plot { overflow:hidden; }
++.sleep-lane-rule { stroke:var(--line); stroke-width:1; stroke-opacity:.7; }
++.sleep-time-rule { stroke:var(--line); stroke-width:1; stroke-dasharray:2 4; stroke-opacity:.5; }
++.sleep-stage-join { stroke:var(--sleep-light); stroke-width:1.5; stroke-opacity:.45; }
++.sleep-stage-time-axis { margin-top:.4rem; font-size:.75rem; gap:.5rem; line-height:1.4; }
++.sleep-stage-time-axis>span { overflow-wrap:normal; }
++.sleep-stage-readout { min-height:1.8rem; font-size:.75rem; padding:0 0 .35rem; gap:.5rem; }
++.sleep-stage-readout>time { font-size:.75rem; }
++.sleep-stage-track { background:var(--raised); height:1rem; }
++.sleep-stage-label i { width:8px; height:8px; border:0; background:var(--stage-color); }
++.sleep-stage-row.selected .sleep-stage-label i { box-shadow:none; }
++.sleep-restorative { margin-top:.75rem; padding:.8rem 0 .3rem; }
++@container sleep (inline-size < 25rem) {
++ .sleep-stage-graph { grid-template-columns:2.75rem minmax(0,1fr) 2.75rem; gap:.4rem; }
++ .sleep-track-label>button { font-size:.75rem; gap:.3rem; }
++ .sleep-stage-durations strong { font-size:.8125rem; }
++ .sleep-stage-time-axis { font-size:.75rem; }
++ .sleep-stage-time-axis>span:nth-child(2) { display:none; }
++}
++
++.sleep-compact .sleep-stage-time-axis { font-size:.75rem; }
++
++/* A night is understood from its interval and phases before secondary signals. */
++.sleep-session:not(.sleep-compact) .sleep-session-heading{margin-block-end:.65rem;min-height:2rem}
++.sleep-session:not(.sleep-compact) .sleep-key-values{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.75rem;margin:0 0 .5rem}
++.sleep-session:not(.sleep-compact) .sleep-primary{grid-column:1;grid-row:1}
++.sleep-session:not(.sleep-compact) .sleep-primary strong{font-size:2.3rem;line-height:1.1}
++.sleep-session:not(.sleep-compact) .sleep-secondary{grid-column:2;grid-row:1;align-items:center;text-align:center;gap:.2rem}
++.sleep-session:not(.sleep-compact) .sleep-efficiency{grid-column:3;grid-row:1}
++.sleep-session:not(.sleep-compact) .sleep-secondary strong{font-size:.8125rem}
++.sleep-session:not(.sleep-compact) .sleep-key-values span{font-size:.75rem}
++.sleep-session .sleep-stage-heading{padding-top:.25rem;margin-bottom:.3rem;border-top:0;min-height:2.75rem}
++.sleep-stage-readout.is-idle{display:none}
++.sleep-stage-readout:not(.is-idle){margin-top:.5rem;padding:.4rem 0 0;border-top:1px solid var(--line);white-space:normal;flex-wrap:wrap}
++.sleep-chart-detail>.sleep-heart{margin-top:1.1rem}
++.sleep-chart-detail>.sleep-data-note{margin:.85rem 0 .35rem}
++@container sleep (inline-size < 22rem){
++ .sleep-session:not(.sleep-compact) .sleep-key-values{gap:.35rem}
++ .sleep-session:not(.sleep-compact) .sleep-primary strong{font-size:2rem}
++ .sleep-session:not(.sleep-compact) .sleep-secondary strong{font-size:.75rem;white-space:nowrap}
++ .sleep-session:not(.sleep-compact) .sleep-efficiency strong{font-size:1.2rem}
++ .sleep-session:not(.sleep-compact) .sleep-efficiency span{max-width:3.5rem;text-align:end;line-height:1.25}
++ .sleep-session:not(.sleep-compact) .sleep-secondary .sleep-awake-total{font-size:.75rem}
++}
++
++@media (max-width:760px) and (max-height:600px){
++ .body-page-sleep .sleep-session:not(.sleep-compact){padding:.75rem}
++ .body-page-sleep .sleep-session:not(.sleep-compact) .sleep-session-heading{margin-block-end:.35rem}
++ .sleep-stage-plot>svg{height:calc(var(--sleep-lanes) * 2.75rem)!important}
++ .sleep-track-label,.sleep-stage-durations>div{height:2.75rem!important}
++}
+--- a/apps/web/src/components/SleepTimeline.tsx
++++ b/apps/web/src/components/SleepTimeline.tsx
+@@ -42,9 +42,9 @@
+     const cursor = cursorTime != null && cursorTime >= visible.start && cursorTime <= visible.end ? sleepSegmentAt(display.segments, cursorTime) : undefined;
+     const current = cursor || visibleSegments[0], currentIndex = current ? display.segments.indexOf(current) : 0;
+     const detailed = display.totals.light + display.totals.deep + display.totals.rem > 0;
+-    const stages = SLEEP_STAGE_ORDER.filter(stage =>
++    const stages = (['awake','rem','light','deep','sleeping','unknown'] as SleepStage[]).filter(stage =>
+         display.totals[stage] > 0 || detailed && ['awake', 'rem', 'light', 'deep'].includes(stage));
+-    const rowHeight = 60, height = stages.length * rowHeight;
++    const rowHeight = 48, height = stages.length * rowHeight;
+     const hatchId = "sleep-hatch-" + React.useId().replace(/:/g, "");
+     const top = (stage: SleepStage) => stages.indexOf(stage) * rowHeight;
+     const x = (time: number) => (time - visible.start) / duration * 100;
+@@ -81,44 +81,45 @@
+     const offsetChanged = offset(display.start) !== offset(display.end);
+     const timeAxisLabel = (time: number) => (crossDay ? axisClock(time) : clock(time)) + (offsetChanged ? ' ' + offset(time) : '');
+     return <div className="sleep-stage-timeline">
+-        <div className={"sleep-stage-readout"+(cursorTime==null?" is-idle":"")} data-sleep-stage-inspection aria-live="polite" style={{ '--stage-color': colors[current.stage] } as React.CSSProperties} title={timeLabel(current)}>
+-            <span><i aria-hidden="true"/>{t(SLEEP_STAGE_LABELS[current.stage])}</span>
+-            <time>{timeAxisLabel(current.start)} – {timeAxisLabel(current.end)}</time>
+-            <strong>{durationClock(current.end - current.start)}</strong>
+-        </div>
+-        <div className="sleep-stage-graph">
+-
++        <div className="sleep-stage-graph" style={{'--sleep-lanes':stages.length} as React.CSSProperties}>
++            <div className="sleep-stage-legend sleep-track-labels" role="group" aria-label={t('睡眠階段')}>{stages.map(stage=><div className="sleep-track-label" key={stage} style={{height:rowHeight/16+'rem','--stage-color':colors[stage]} as React.CSSProperties}>
++                <button type="button" aria-pressed={selected===stage} onClick={()=>onSelect(selected===stage?null:stage)} aria-label={t(SLEEP_STAGE_LABELS[stage])+' '+durationClock(display.totals[stage])}><i aria-hidden="true"/><span>{t(SLEEP_STAGE_LABELS[stage])}</span></button>
++            </div>)}</div>
+             <div className="sleep-stage-plot-column">
+                 <div ref={plot} className="sleep-stages sleep-stage-plot" data-sleep-mode="timeline" role="slider" tabIndex={0}
+-                    aria-label={c('檢視睡眠階段', 'Inspect sleep stages', '睡眠段階を確認')} aria-valuemin={0} aria-valuemax={Math.max(0, display.segments.length - 1)} aria-valuenow={currentIndex} aria-valuetext={timeLabel(current)}
+-                    onFocus={event => { if (cursorTime == null && event.currentTarget.matches(':focus-visible')) onInspect(current.start); }}
+-                    onDoubleClick={() => onRangeChange({ start: display.start, end: display.end })}
+-                    onKeyDown={event => {
+-                        let next: number;
+-                        if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') next = Math.max(0, currentIndex - 1);
+-                        else if (event.key === 'ArrowRight' || event.key === 'ArrowUp') next = Math.min(display.segments.length - 1, currentIndex + 1);
+-                        else if (event.key === 'Home') next = 0;
+-                        else if (event.key === 'End') next = display.segments.length - 1;
+-                        else if (event.key === 'Escape') { event.preventDefault(); onRangeChange({ start: display.start, end: display.end }); onInspect(null); return; }
++                    aria-label={c('檢視睡眠階段','Inspect sleep stages','睡眠段階を確認')} aria-valuemin={0} aria-valuemax={Math.max(0,display.segments.length-1)} aria-valuenow={currentIndex} aria-valuetext={timeLabel(current)}
++                    onFocus={event=>{if(cursorTime==null&&event.currentTarget.matches(':focus-visible'))onInspect(current.start);}}
++                    onDoubleClick={()=>onRangeChange({start:display.start,end:display.end})}
++                    onKeyDown={event=>{
++                        let next:number;
++                        if(event.key==='ArrowLeft'||event.key==='ArrowDown')next=Math.max(0,currentIndex-1);
++                        else if(event.key==='ArrowRight'||event.key==='ArrowUp')next=Math.min(display.segments.length-1,currentIndex+1);
++                        else if(event.key==='Home')next=0;
++                        else if(event.key==='End')next=display.segments.length-1;
++                        else if(event.key==='Escape'){event.preventDefault();onRangeChange({start:display.start,end:display.end});onInspect(null);return;}
+                         else return;
+-                        event.preventDefault(); focusSegment(next);
++                        event.preventDefault();focusSegment(next);
+                     }}>
+-                    <svg viewBox={'0 0 100 ' + height} width="100%" height={height} style={{height:height/16+'rem'}} preserveAspectRatio="none" aria-hidden="true">
+-                        <defs><pattern id={hatchId} width="2.2" height="7" patternUnits="userSpaceOnUse"><path d="M-1,7 L1.2,0 M1.2,7 L3.4,0" stroke="var(--muted)" strokeOpacity=".21" strokeWidth=".5" vectorEffect="non-scaling-stroke"/></pattern></defs>
+-                        {stages.map(stage=><rect key={stage} x="0" y={top(stage)+35} width="100" height="14" rx=".8" fill={'url(#'+hatchId+')'}/>)}
+-                        {visibleSegments.map((segment, index) => {
+-                            return <g key={segment.start} data-sleep-stage={segment.stage} data-start={segment.start} data-end={segment.end} opacity={selected && selected !== segment.stage ? .68 : 1}>
+-                                <rect x={x(Math.max(visible.start, segment.start))} y={top(segment.stage) + 35} width={(Math.min(visible.end, segment.end) - Math.max(visible.start, segment.start)) / duration * 100} height="14" rx=".35" fill={selected && selected!==segment.stage ? "var(--muted)" : colors[segment.stage]} fillOpacity={segment.stage === 'unknown' ? .25 : 1} stroke={segment.stage === 'unknown' ? 'var(--muted)' : undefined} strokeDasharray={segment.stage === 'unknown' ? '3 3' : undefined} strokeWidth={segment.stage === 'unknown' ? '.7' : undefined} vectorEffect="non-scaling-stroke"><title>{timeLabel(segment)}</title></rect>
++                    <svg viewBox={'0 0 100 '+height} width="100%" height={height} style={{height:height/16+'rem'}} preserveAspectRatio="none" aria-hidden="true">
++                        <defs><pattern id={hatchId} width="2.2" height="7" patternUnits="userSpaceOnUse"><path d="M-1,7 L1.2,0 M1.2,7 L3.4,0" stroke="var(--muted)" strokeOpacity=".5" strokeWidth=".5" vectorEffect="non-scaling-stroke"/></pattern></defs>
++                        {stages.map(stage=><line key={stage} x1="0" x2="100" y1={top(stage)+rowHeight/2} y2={top(stage)+rowHeight/2} className="sleep-lane-rule" vectorEffect="non-scaling-stroke"/>)}
++                        {[25,50,75].map(tick=><line key={tick} x1={tick} x2={tick} y1="0" y2={height} className="sleep-time-rule" vectorEffect="non-scaling-stroke"/>)}
++                        {visibleSegments.map((segment,index)=>{
++                            const previous=visibleSegments[index-1],joined=previous&&previous.end===segment.start&&previous.stage!==segment.stage&&previous.stage!=='unknown'&&segment.stage!=='unknown';
++                            return <g key={segment.start} data-sleep-stage={segment.stage} data-start={segment.start} data-end={segment.end} opacity={selected&&selected!==segment.stage?.28:1}>
++                                {joined&&<line x1={x(segment.start)} x2={x(segment.start)} y1={top(previous.stage)+rowHeight/2} y2={top(segment.stage)+rowHeight/2} className="sleep-stage-join" vectorEffect="non-scaling-stroke"/>}
++                                <rect x={x(Math.max(visible.start,segment.start))} y={top(segment.stage)+10} width={(Math.min(visible.end,segment.end)-Math.max(visible.start,segment.start))/duration*100} height={rowHeight-20} rx=".45" fill={segment.stage==='unknown'?'url(#'+hatchId+')':colors[segment.stage]}><title>{timeLabel(segment)}</title></rect>
+                             </g>;
+                         })}
+-                        {cursorTime != null && cursorTime >= visible.start && cursorTime <= visible.end && <line x1={x(cursorTime)} x2={x(cursorTime)} y1="0" y2={height} className="sleep-chart-cursor" vectorEffect="non-scaling-stroke"/>}
++                        {cursorTime!=null&&cursorTime>=visible.start&&cursorTime<=visible.end&&<line x1={x(cursorTime)} x2={x(cursorTime)} y1="0" y2={height} className="sleep-chart-cursor" vectorEffect="non-scaling-stroke"/>}
+                     </svg>
+                 </div>
+-                <div className="sleep-stage-legend sleep-track-labels" role="group" aria-label={t('睡眠階段')}>{stages.map(stage=><div className="sleep-track-label" key={stage} style={{height:rowHeight/16+'rem','--stage-color':colors[stage]} as React.CSSProperties}>
+-                    <button type="button" aria-pressed={selected===stage} onClick={()=>onSelect(selected===stage?null:stage)} aria-label={t(SLEEP_STAGE_LABELS[stage])+' '+durationClock(display.totals[stage])}><i aria-hidden="true"/><span>{t(SLEEP_STAGE_LABELS[stage])}</span><small>{Math.round(display.totals[stage]/display.durationMs*100)}%</small></button><strong>{durationClock(display.totals[stage])}</strong>
+-                </div>)}</div>
+-                <div className="sleep-time-axis sleep-stage-time-axis"><span>{timeAxisLabel(visible.start)}</span><span>{timeAxisLabel(visible.start + duration / 2)}</span><span>{timeAxisLabel(visible.end)}</span></div>
++                <div className="sleep-time-axis sleep-stage-time-axis"><span>{timeAxisLabel(visible.start)}</span><span>{clock(visible.start+duration/2)}</span><span>{timeAxisLabel(visible.end)}</span></div>
+             </div>
++            <div className="sleep-stage-durations" aria-hidden="true">{stages.map(stage=><div key={stage} style={{height:rowHeight/16+'rem'}}><strong>{durationClock(display.totals[stage])}</strong><small>{Math.round(display.totals[stage]/display.durationMs*100)}%</small></div>)}</div>
++        </div>
++        <div className={"sleep-stage-readout"+(cursorTime==null?" is-idle":"")} data-sleep-stage-inspection aria-live="polite" style={{'--stage-color':colors[current.stage]} as React.CSSProperties} title={timeLabel(current)}>
++            <span><i aria-hidden="true"/>{t(SLEEP_STAGE_LABELS[current.stage])}</span><time>{timeAxisLabel(current.start)} – {timeAxisLabel(current.end)}</time><strong>{durationClock(current.end-current.start)}</strong>
+         </div>
+     </div>;
+ }
+@@ -209,6 +210,14 @@
+         {segments.length > 0 && !open && <div className="sleep-overview" role="img" aria-label={stages.map(stage => t(SLEEP_STAGE_LABELS[stage]) + ' ' + durationClock(totals[stage])).join('，')}>{segments.map((segment, i) => <span key={i} style={{ left: position(segment.start) + '%', width: (segment.end - segment.start) / durationMs * 100 + '%', backgroundColor: colors[segment.stage] }}/>)}</div>}
+         {summaryOnly && display.hasStageData && !open && <div className="sleep-composition" role="img" aria-label={t('階段總量') + '：' + stages.map(stage => t(SLEEP_STAGE_LABELS[stage]) + ' ' + durationClock(totals[stage])).join('，')}>{stages.filter(stage => totals[stage] > 0).map(stage => <span key={stage} style={{ width: totals[stage] / durationMs * 100 + '%', backgroundColor: colors[stage] }}/>)}</div>}
+         {open && <div ref={signalRoot} className="sleep-chart-detail" data-visible-start={visible.start} data-visible-end={visible.end}>
++            {!compact&&<div className="sleep-stage-heading"><h4>{t('睡眠階段')} <small>{durationClock(durationMs)}</small></h4>{viewSwitch}</div>}
++            {timeline ? <SleepStageTimeline display={display} visible={visible} selected={selected} cursorTime={cursorTime} onSelect={setSelected} onInspect={setCursorTime} onRangeChange={changeWindow} clock={clock}/> :
++                <div className="sleep-stages" data-sleep-mode="total">{stages.map(stage => <button type="button" className={'sleep-stage-row' + (selected === stage ? ' selected' : '') + (selected && selected !== stage ? ' dimmed' : '')} key={stage} aria-pressed={selected === stage} onClick={() => setSelected(selected === stage ? null : stage)} style={{ '--stage-color': colors[stage] } as React.CSSProperties}>
++                    <span className="sleep-stage-label"><i aria-hidden="true"/>{t(SLEEP_STAGE_LABELS[stage])}<small>{Math.round(totals[stage] / durationMs * 100)}%</small><strong>{durationClock(totals[stage])}</strong></span>
++                    <span className="sleep-stage-track">{totals[stage] > 0 && <span style={{ left: 0, width: totals[stage] / durationMs * 100 + '%' }}/>}</span>
++                </button>)}</div>}
++            {(totals.deep>0||totals.rem>0)&&<div className="sleep-restorative"><span><i/>深眠＋REM</span><strong>{durationClock(totals.deep+totals.rem)}</strong></div>}
++            {!display.hasStageData && !timeline && <p className="sleep-data-note">{t('沒有睡眠階段紀錄')}</p>}
+             {signalLoading&&<p className="sleep-data-note" role="status">讀取心率…</p>}{signalError&&<p role="alert">{signalError} <Button onClick={retrySignals}>重試</Button></p>}
+             {heart.length > 0 && <div className="sleep-heart"><div className="sleep-heart-heading" aria-live="polite"><span>{cursor ? <>{clock(cursor.time)}{cursorStage && <small> · {t(SLEEP_STAGE_LABELS[cursorStage])}</small>}</> : cursorTime!=null?'缺測':c('全段平均心率', 'Full-session average HR', '全区間の平均心拍数')}</span><strong>{cursorTime!=null&&!cursor?'—':Math.round(cursor?.bpm ?? average)} <small>bpm</small></strong></div>
+                 <div ref={heartContainer} className="sleep-heart-interaction" style={{height}} role="slider" tabIndex={0} aria-label={t('檢視睡眠心率')} aria-valuemin={0} aria-valuemax={Math.max(0, heart.length - 1)} aria-valuenow={cursorIndex >= 0 ? cursorIndex : heart.length - 1} aria-valuetext={cursorTime!=null&&!cursor?clock(cursorTime)+' 缺測':(cursor ? clock(cursor.time) : clock(heart.at(-1)!.time)) + ' ' + Math.round(cursor?.bpm ?? heart.at(-1)!.bpm) + ' bpm'}
+@@ -227,14 +236,6 @@
+                 </div><div className="sleep-time-axis heart-axis"><span>{clock(visible.start)}</span><span>{clock(visible.start + visibleDuration / 2)}</span><span>{clock(visible.end)}</span></div>
+             </div>}
+             {!signalLoading&&!signalError&&!heart.length&&<p className="sleep-data-note">尚無睡眠心率紀錄</p>}
+-            {!compact&&<div className="sleep-stage-heading"><h4>{t('睡眠階段')} <small>{durationClock(durationMs)}</small></h4>{viewSwitch}</div>}
+-            {timeline ? <SleepStageTimeline display={display} visible={visible} selected={selected} cursorTime={cursorTime} onSelect={setSelected} onInspect={setCursorTime} onRangeChange={changeWindow} clock={clock}/> :
+-                <div className="sleep-stages" data-sleep-mode="total">{stages.map(stage => <button type="button" className={'sleep-stage-row' + (selected === stage ? ' selected' : '') + (selected && selected !== stage ? ' dimmed' : '')} key={stage} aria-pressed={selected === stage} onClick={() => setSelected(selected === stage ? null : stage)} style={{ '--stage-color': colors[stage] } as React.CSSProperties}>
+-                    <span className="sleep-stage-label"><i aria-hidden="true"/>{t(SLEEP_STAGE_LABELS[stage])}<small>{Math.round(totals[stage] / durationMs * 100)}%</small><strong>{durationClock(totals[stage])}</strong></span>
+-                    <span className="sleep-stage-track">{totals[stage] > 0 && <span style={{ left: 0, width: totals[stage] / durationMs * 100 + '%' }}/>}</span>
+-                </button>)}</div>}
+-            {(totals.deep>0||totals.rem>0)&&<div className="sleep-restorative"><span><i/>深眠＋REM</span><strong>{durationClock(totals.deep+totals.rem)}</strong></div>}
+-            {!display.hasStageData && !timeline && <p className="sleep-data-note">{t('沒有睡眠階段紀錄')}</p>}
+             <details className="sleep-signals" open={signalsOpen} onToggle={e=>setSignalsOpen(e.currentTarget.open)}><summary>血氧與皮溫</summary><div className="sleep-signal-plots">
+                 {signalsOpen&&!signalLoading&&!signalError&&<><SleepAuxiliaryChart points={oxygen.points} source={oxygen.source} label="血氧" unit="%" width={width} visible={visible} cursorTime={cursorTime} onInspect={setCursorTime} onRangeChange={changeWindow} clock={clock}/><SleepAuxiliaryChart points={temperature.points} source={temperature.source} label="皮溫" unit="°C" width={width} visible={visible} cursorTime={cursorTime} onInspect={setCursorTime} onRangeChange={changeWindow} clock={clock}/></>}
+             </div></details>
+--- a/apps/web/src/components/TodayOverview.css
++++ b/apps/web/src/components/TodayOverview.css
+@@ -1,203 +1,121 @@
+-.today-overview { margin-block-end: 1.75rem; }
+-.today-heading-actions { display: flex; align-items: center; gap: .75rem; }
+-.today-heading-actions time { padding: .45rem .75rem; border: 1px solid var(--line); border-radius: 999px; font-size: .8125rem; color: var(--muted); }
+-.today-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+-.today-layout > * { min-inline-size: 0; }
+-.today-health { grid-column: 1 / -1; }
+-.today-night-date { margin: 0 0 .5rem .25rem; color: var(--muted); font-size: .75rem; }
+-.today-health-values { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); padding: 1.25rem .5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; }
+-.today-health-values > a { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .5rem; min-inline-size: 0; min-block-size: 6rem; padding: .25rem 1.25rem; border-radius: .5rem; }
+-.today-health-values > a + a { border-inline-start: 1px solid var(--line); }
+-.today-metric-label { display: flex; align-items: center; gap: .5rem; color: var(--muted); font-size: .8125rem; }
+-.today-metric-label svg { flex-shrink: 0; }
+-.today-health-values strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem; font-size: clamp(1.75rem, 1.4rem + 1.5cqi, 2.5rem); line-height: 1.15; font-weight: 650; letter-spacing: -.045em; }
+-.today-health-values strong > small { color: var(--muted); font-size: .8125rem; font-weight: 450; letter-spacing: 0; }
+-.today-health-values [data-overview-metric="recovery"] strong { color: var(--accent); }
+-.today-health-values [data-overview-metric="sleep"] strong { color: var(--sleep); }
+-.today-health-values [data-overview-metric="hrv"] strong { color: var(--vital); }
+-.today-metric-source { font-size: .6875rem; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
+-.today-missing { display: flex; align-items: center; gap: .5rem; min-block-size: 2.75rem; font-size: .8125rem; color: var(--muted); }
+-.today-workout { grid-column: 1; grid-row: 2 / 4; align-self: stretch; display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid color-mix(in srgb, var(--accent) 23%, var(--line)); border-radius: 1.25rem; background: var(--surface); }
+-.today-workout-heading { display: flex; align-items: center; gap: .6rem; color: var(--muted); font-size: .8125rem; }
+-.today-workout-heading > svg { color: var(--accent); }
+-.today-workout-heading a { display: grid; place-items: center; min-inline-size: 2.75rem; min-block-size: 2.75rem; margin-inline-start: auto; border-radius: .5rem; }
+-.today-workout-status { display: inline-flex; align-items: center; gap: .4rem; }
+-.today-workout-status.active { color: var(--accent); }
+-.today-workout-status.active::before { content: ''; inline-size: .375rem; block-size: .375rem; border-radius: 50%; background: currentColor; }
+-.today-workout h2 { margin: .25rem 0 .75rem; font-size: clamp(1.5rem, 1.25rem + 1.8cqi, 2.25rem); line-height: 1.25; letter-spacing: -.04em; overflow-wrap: anywhere; }
+-.today-workout-checkin { display:flex; align-items:center; justify-content:space-between; gap:.5rem; min-block-size:2.75rem; margin-block-end:.5rem; font-size:.8125rem; color:var(--muted); }
+-.today-workout-checkin svg { flex-shrink:0; }
+-.today-workout-progress { display: flex; align-items: center; gap: 1rem; margin-block-end: .75rem; color: var(--muted); font-size: .8125rem; }
+-.today-workout-progress strong { color: var(--ink); font-weight: 600; }
+-.today-workout-progress > span { flex-shrink: 0; }
+-.today-workout-progress progress { appearance: none; border: 0; border-radius: 99px; background: var(--raised); inline-size: 100%; block-size: .25rem; accent-color: var(--accent); }
+-.today-workout-progress progress::-webkit-progress-bar { background: var(--raised); border-radius: 99px; }
+-.today-workout-progress progress::-webkit-progress-value { background: var(--accent); border-radius: 99px; }
+-.today-workout-progress progress::-moz-progress-bar { background: var(--accent); border-radius: 99px; }
+-.today-workout-preview { list-style: none; padding: 0; margin: 0 0 1.25rem; }
+-.today-workout-preview li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; min-block-size: 2.75rem; padding-block: .6rem; border-block-end: 1px solid var(--line); }
+-.today-workout-preview li > strong { min-inline-size: 0; font-size: .9375rem; font-weight: 500; overflow-wrap: anywhere; }
+-.today-workout-preview li > span { min-inline-size: 0; max-inline-size: 60%; text-align: end; overflow-wrap: anywhere; font-size: .875rem; color: var(--muted); }
+-.today-workout-preview small { font-size: .75rem; }
+-.today-workout > .btn { inline-size: 100%; min-block-size: 3rem; margin-block-start: auto; }
+-.today-plan-list { margin-block-start: .75rem; }
+-.today-plan-list button { display: flex; justify-content: space-between; align-items: center; gap: .5rem; inline-size: 100%; min-block-size: 2.75rem; background: none; border: 0; text-align: start; font-size: .875rem; }
+-.today-quick { grid-column: 2; grid-row: 2; padding: .25rem 1.125rem; border: 1px solid var(--line); border-radius: 1.125rem; background: var(--surface); }
+-.today-quick > a, .today-quick > button { display: flex; align-items: center; gap: .75rem; inline-size: 100%; min-block-size: 3.25rem; padding: .5rem 0; border: 0; background: none; color: var(--ink); text-align: start; }
+-.today-quick > * + * { border-block-start: 1px solid var(--line); }
+-.today-quick > * > svg:first-child { color: var(--accent); flex-shrink: 0; }
+-.today-quick strong { font-size: .875rem; font-weight: 550; }
+-.today-quick span { margin-inline-start: auto; color: var(--muted); font-size: .75rem; }
+-.today-quick svg:last-child { margin-inline-start: auto; flex-shrink: 0; color: var(--muted); }
+-.today-energy { grid-column: 2; grid-row: 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 1rem .25rem; border: 1px solid var(--line); border-radius: 1.125rem; background: var(--surface); }
+-.today-energy > a:not(.today-energy-balance) { display: flex; align-items: center; gap: .65rem; min-inline-size: 0; min-block-size: 3rem; padding-inline: .9rem; }
+-.today-energy > a:nth-child(2) { border-inline-start: 1px solid var(--line); }
+-.today-energy > a > svg { color: var(--muted); flex-shrink: 0; }
+-.today-energy a > span { font-size: .75rem; color: var(--muted); }
+-.today-energy strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem; color: var(--ink); font-size: 1.625rem; line-height: 1.3; letter-spacing: -.035em; font-weight: 600; }
+-.today-energy small { color: var(--muted); font-size: .75rem; font-weight: 450; letter-spacing: 0; }
+-.today-energy-balance { grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; min-block-size: 2.75rem; margin-block-start: .75rem; padding: .75rem .9rem 0; border-block-start: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
+-.today-week { grid-column: 1; grid-row: 4; padding: 1.25rem; border: 1px solid var(--line); border-radius: 1.125rem; background: var(--surface); }
+-.today-week header, .today-timeline header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-block-end: .5rem; }
+-.today-week h2, .today-timeline h2 { font-size: 1.0625rem; }
+-.today-week header a, .today-timeline header a { display: inline-flex; align-items: center; gap: .25rem; min-block-size: 2.75rem; color: var(--muted); font-size: .8125rem; }
++.today-overview { margin-block-end: 1.5rem; }
++.today-heading-actions { display:flex; align-items:center; gap:.5rem; }
++.today-heading-actions time { color:var(--muted); font-size:.8125rem; padding-inline:.25rem; white-space:nowrap; }
++.today-health, .today-health-values { block-size:100%; min-inline-size:0; }
++.today-health-values { border:1px solid var(--line); border-radius:var(--radius); background:transparent; padding:0; }
++.today-health-values>a { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:.6rem; min-block-size:8.75rem; padding:1.2rem; border-radius:var(--radius); block-size:100%; }
++.today-metric-label { display:flex; align-items:center; gap:.45rem; color:var(--muted); font-size:.8125rem; }
++.today-metric-label svg { flex-shrink:0; }
++.today-health-values strong { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem; font-size:clamp(1.9rem,3.35cqi,2.8rem); font-weight:650; line-height:1.08; letter-spacing:-.055em; }
++.today-health-values strong>small { font-size:.75rem; font-weight:450; color:var(--muted); letter-spacing:0; }
++.today-health-values [data-overview-metric=recovery] strong { color:var(--accent); }
++.today-health-values [data-score-band=middle] strong { color:var(--warning); }
++.today-health-values [data-score-band=low] strong { color:var(--danger); }
++.today-health-values [data-overview-metric=sleep] strong { color:var(--sleep); }
++.today-health-values [data-overview-metric=hrv] strong { color:var(--vital); }
++.today-health-values .reading-date { margin:0; font-size:.75rem; }
++.today-recovery-meter { display:block; width:100%; height:4px; border-radius:99px; overflow:hidden; background:var(--raised); }
++.today-recovery-meter>i { display:block; height:100%; background:var(--accent); border-radius:inherit; }
++[data-score-band=middle] .today-recovery-meter>i { background:var(--warning); }
++[data-score-band=low] .today-recovery-meter>i { background:var(--danger); }
++.today-sleep-ribbon { display:block; width:100%; }
++.today-sleep-ribbon svg { display:block; width:100%; height:25px; overflow:visible; }
++.today-sleep-ribbon>span { display:flex; justify-content:space-between; color:var(--muted); font-size:.75rem; margin-block-start:.2rem; }
++.today-metric-source { color:var(--muted); font-size:.75rem; line-height:1.4; overflow-wrap:anywhere; }
++.today-missing { display:flex; align-items:center; gap:.5rem; min-block-size:2.75rem; color:var(--muted); font-size:.8125rem; }
+ 
+-.today-timeline { grid-column: 2; grid-row: 4; padding: .5rem .25rem; }
+-.today-timeline > a { display: flex; align-items: center; gap: .75rem; min-block-size: 3.25rem; padding-block: .6rem; border-block-end: 1px solid var(--line); }
+-.today-timeline strong { min-inline-size: 0; font-size: .875rem; font-weight: 500; overflow-wrap: anywhere; }
+-.today-timeline time { margin-inline-start: auto; color: var(--muted); white-space: nowrap; font-size: .75rem; }
+-.today-timeline svg { flex-shrink: 0; color: var(--muted); }
+-.today-timeline .today-log-empty { justify-content: space-between; color: var(--muted); font-size: .875rem; }
+-.today-strength { grid-column: 1 / -1; grid-row: 5; min-block-size: 1px; }
+-.today-strength:has(.overview-strength) { padding-block: 1rem; border-block: 1px solid var(--line); }
+-.today-strength .section-heading { margin-block-end: .5rem; }
+-@media (hover: hover) {
+-  .today-health-values > a:hover, .today-workout-heading a:hover { background: var(--raised); }
+-  .today-quick > a:hover strong, .today-quick > button:hover strong, .today-timeline > a:hover strong { color: var(--accent); }
++.today-workout {
++  --workout-ink:#25301e; --workout-muted:#59644e; --workout-line:#c7cfba;
++  display:flex; flex-direction:column; min-inline-size:0; block-size:100%; padding:1.5rem 1.75rem;
++  color:var(--workout-ink); background:#e9eedc; border:1px solid #e9eedc; border-radius:var(--radius);
+ }
+-@container workspace (max-width: 52rem) {
+-  .today-layout { grid-template-columns: minmax(0, 1fr); gap: .875rem; }
+-  .today-layout > * { grid-column: auto; grid-row: auto; }
+-  .today-health-values { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .25rem .75rem; border-radius: 1.125rem; }
+-  .today-health-values > a { min-block-size: 6rem; padding: .9rem .5rem; }
+-  .today-health-values > a + a { border-inline-start: 0; }
+-  .today-health-values > a:nth-child(even) { border-inline-start: 1px solid var(--line); padding-inline-start: 1rem; }
+-  .today-health-values > a:nth-child(n+3) { border-block-start: 1px solid var(--line); }
+-  .today-health-values strong { font-size: clamp(1.625rem, 1.2rem + 2.5cqi, 2rem); }
+-  .today-metric-label { font-size: .75rem; gap: .375rem; }
+-  .today-health-values strong > small { font-size: .75rem; }
+-  .today-workout { padding: 1rem 1.125rem 1.125rem; }
+-  .today-workout h2 { font-size: 1.5rem; }
+-  .today-workout-heading { min-block-size: 2.75rem; }
+-  .today-workout-preview { margin-block-end: .875rem; }
+-  .today-workout-preview li:nth-child(n+2) { display: none; }
+-  .today-quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr)); gap: .5rem; padding: .75rem; }
+-  .today-quick > a, .today-quick > button { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; gap: .4rem; min-block-size: 3rem; padding: .25rem; }
+-  .today-quick > * + * { border-block-start: 0; border-inline-start: 1px solid var(--line); padding-inline-start: .75rem; }
+-  .today-quick strong { font-size: .8125rem; line-height: 1.5; overflow-wrap: anywhere; }
+-  .today-quick span { grid-column: 1 / -1; margin-inline-start: 0; font-size: .6875rem; }
+-  .today-quick svg:last-child { display: none; }
+-  .today-week { padding: .75rem; }
+-  .today-timeline { padding-inline: .25rem; }
+-  .today-heading-actions { gap: .25rem; }
+-  .today-heading-actions time { font-size: .75rem; padding-inline: .5rem; }
++.today-workout-heading { display:flex; align-items:center; gap:.5rem; color:var(--workout-muted); font-size:.8125rem; }
++.today-workout-heading>svg { color:var(--workout-muted); }
++.today-workout-heading>a { display:grid; place-items:center; margin-inline-start:auto; inline-size:2.75rem; min-block-size:2.75rem; border-radius:.5rem; }
++.today-workout-status { display:inline-flex; align-items:center; gap:.4rem; }
++.today-workout-status.active::before { content:''; inline-size:.35rem; block-size:.35rem; border-radius:50%; background:#536e32; }
++.today-workout h2 { font-size:clamp(1.7rem,3.2cqi,2.75rem); line-height:1.15; letter-spacing:-.045em; font-weight:650; margin:.75rem 0 .65rem; overflow-wrap:anywhere; }
++.today-workout-advice { margin-block-end:1rem; }
++.today-workout .today-workout-advice>a { display:inline-flex; align-items:center; min-block-size:1.75rem; color:var(--workout-muted); font-size:.875rem; }
++.today-workout .today-workout-advice p { color:var(--workout-muted); font-size:.8125rem; margin-block-start:.25rem; }
++.today-workout-progress { display:flex; align-items:center; gap:.75rem; color:var(--workout-muted); font-size:.8125rem; margin-block-end:1rem; }
++.today-workout-progress>span:first-child { flex-shrink:0; }
++.today-workout-progress strong { color:var(--workout-ink); font-weight:650; }
++.today-set-progress { display:flex; flex:1; gap:3px; block-size:6px; }
++.today-set-progress>i { flex:1; min-width:0; background:var(--workout-line); border-radius:2px; }
++.today-set-progress>i.is-complete { background:#536e32; }
++.today-workout-preview { list-style:none; padding:0; margin:0 0 1.25rem; }
++.today-workout-preview li { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; min-block-size:2.75rem; padding-block:.7rem; border-block-end:1px solid var(--workout-line); }
++.today-workout-preview li>strong { min-inline-size:0; font-size:.9375rem; font-weight:550; overflow-wrap:anywhere; }
++.today-workout-preview li>span { max-inline-size:60%; min-inline-size:0; color:var(--workout-muted); font-size:.875rem; text-align:end; overflow-wrap:anywhere; }
++.today-workout-preview small { color:var(--workout-muted); font-size:.75rem; }
++.today-workout>.btn.primary { min-block-size:3.1rem; inline-size:100%; margin-block-start:auto; background:var(--workout-ink); border-color:var(--workout-ink); color:#edf5d6; border-radius:.65rem; }
++.today-workout :focus-visible { outline-color:#536e32; }
++.today-plan-list { margin-block-start:.75rem; }
++.today-plan-list button { display:flex; align-items:center; justify-content:space-between; gap:.5rem; inline-size:100%; min-block-size:2.75rem; border:0; background:none; text-align:start; color:var(--workout-ink); font-size:.875rem; }
++
++.today-quick { display:grid; grid-template-columns:1fr 1fr; gap:0 1rem; min-inline-size:0; padding:.25rem 1rem; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); }
++.today-quick>a { display:flex; align-items:center; gap:.6rem; min-inline-size:0; min-block-size:3rem; padding:.5rem 0; }
++.today-quick strong { font-size:.8125rem; font-weight:550; }
++.today-quick>a>svg:first-child,.today-quick-grip>a>svg:first-child { color:var(--accent); flex-shrink:0; }
++.today-quick>a>svg:last-child { margin-inline-start:auto; color:var(--muted); flex-shrink:0; }
++.today-quick-grip { grid-column:1/-1; display:flex; align-items:center; gap:.5rem; min-block-size:3rem; border-block-start:1px solid var(--line); }
++.today-quick-grip>a { min-block-size:2.75rem; display:flex; align-items:center; flex:1; min-inline-size:0; gap:.6rem; }
++.today-quick-grip>a>span { margin-inline-start:auto; color:var(--muted); font-size:.75rem; white-space:nowrap; }
++.today-quick-grip>button { flex-shrink:0; }
++
++.today-energy { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:1.1rem 1.2rem; gap:0; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); min-inline-size:0; }
++.today-energy>a:not(.today-energy-balance) { display:flex; align-items:center; gap:.75rem; min-inline-size:0; min-block-size:3.5rem; padding:.25rem 0 .5rem; }
++.today-energy>a:nth-child(2) { border-inline-start:1px solid var(--line); padding-inline-start:1.25rem; }
++.today-energy>a>svg { color:var(--muted); flex-shrink:0; }
++.today-energy a>span { color:var(--muted); font-size:.8125rem; }
++.today-energy strong { display:flex; flex-wrap:wrap; align-items:baseline; gap:.25rem; color:var(--ink); font-size:2rem; line-height:1.2; font-weight:600; letter-spacing:-.04em; }
++.today-energy small { color:var(--muted); font-size:.75rem; font-weight:450; letter-spacing:0; }
++.today-energy-balance { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.25rem .75rem; min-block-size:2.75rem; margin-block-start:.75rem; padding-block-start:.75rem; border-block-start:1px solid var(--line); color:var(--muted); font-size:.75rem; }
++.today-week { min-inline-size:0; padding:1rem 1.2rem; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
++.today-week header,.today-timeline header { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-block-end:.3rem; }
++.today-week h2,.today-timeline h2 { font-size:1rem; }
++.today-week header a,.today-timeline header a { display:inline-flex; align-items:center; gap:.25rem; min-block-size:2.75rem; color:var(--muted); font-size:.8125rem; }
++.today-timeline { min-inline-size:0; padding:.5rem .25rem; }
++.today-timeline>a { display:flex; align-items:center; gap:.75rem; min-block-size:3.25rem; padding-block:.6rem; border-block-end:1px solid var(--line); }
++.today-timeline strong { min-inline-size:0; font-size:.875rem; font-weight:500; overflow-wrap:anywhere; }
++.today-timeline time { margin-inline-start:auto; color:var(--muted); font-size:.75rem; white-space:nowrap; }
++.today-timeline svg { flex-shrink:0; color:var(--muted); }
++.today-timeline .today-log-empty { justify-content:space-between; color:var(--muted); font-size:.875rem; }
++.today-strength { min-block-size:1px; }
++.today-strength:has(.overview-strength) { padding-block:1rem; border-block:1px solid var(--line); }
++.today-strength .section-heading { margin-block-end:.5rem; }
++@media (hover:hover) {
++ .today-health-values>a:hover { background:var(--surface); }
++ .today-workout-heading>a:hover { background:#dbe3ca; }
++ .today-workout>.btn.primary:hover { background:#3b4c2d; }
++ .today-quick>a:hover strong,.today-quick-grip>a:hover strong,.today-timeline>a:hover strong { color:var(--accent); }
+ }
+-@container workspace (max-width: 23rem) {
+-  .today-metric-label svg { display: none; }
+-  .today-health-values > a { padding-inline: .4rem; }
+-  .today-health-values > a:nth-child(even) { padding-inline-start: .75rem; }
+-  .today-energy > a:not(.today-energy-balance) { padding-inline: .65rem; gap: .4rem; }
+-  .today-quick { gap: .25rem; padding-inline: .5rem; }
+-  .today-quick > * + * { padding-inline-start: .5rem; }
++@container workspace (max-width:52rem) {
++ .today-heading-actions { gap:.2rem; }
++ .today-heading-actions time { font-size:.75rem; }
++ .today-health-values>a { min-block-size:7rem; padding:.8rem; gap:.45rem; }
++ .today-health-values strong { font-size:clamp(1.6rem,7cqi,2.1rem); }
++ .today-metric-label { font-size:.75rem; gap:.35rem; }
++ .today-workout { padding:.85rem 1rem 1rem; }
++ .today-workout h2 { font-size:1.65rem; margin:.35rem 0 .5rem; }
++ .today-workout-advice { margin-block-end:.65rem; }
++ .today-workout-progress { margin-block-end:.5rem; }
++ .today-workout-preview { margin-block-end:.85rem; }
++ .today-workout-preview li:nth-child(n+2) { display:none; }
++ .today-workout-preview li { min-block-size:2.5rem; padding-block:.5rem; }
++ .today-workout>.btn.primary { min-block-size:2.875rem; }
++ .today-quick { padding:.2rem .85rem; gap:0 .75rem; }
++ .today-energy { padding:.85rem; }
++ .today-energy>a:nth-child(2) { padding-inline-start:.75rem; }
++ .today-energy>a:not(.today-energy-balance) { gap:.5rem; }
++ .today-energy strong { font-size:1.65rem; }
++ .today-week { padding:.75rem .85rem; }
+ }
+-@container workspace (max-width: 18rem) {
+-  .today-health-values, .today-energy { grid-template-columns: 1fr; }
+-  .today-health-values > a:nth-child(even), .today-energy > a:nth-child(2) { border-inline-start: 0; padding-inline-start: .5rem; }
+-  .today-health-values > a + a { border-block-start: 1px solid var(--line); }
+-  .today-energy > a:nth-child(2) { border-block-start: 1px solid var(--line); margin-block-start: .65rem; padding-block-start: .65rem; }
+-  .today-workout-preview li { flex-wrap: wrap; gap: .25rem; }
+-  .today-quick { grid-template-columns: 1fr; }
+-  .today-quick > * + * { border-inline-start: 0; border-block-start: 1px solid var(--line); padding-inline-start: .25rem; }
+-  .today-heading-actions { flex-wrap: wrap; justify-content: end; }
++@container workspace (max-width:23rem) {
++ .today-metric-label svg { display:none; }
++ .today-health-values>a { padding:.75rem; }
++ .today-health-values strong { font-size:1.75rem; }
++ .today-workout h2 { font-size:1.55rem; }
++ .today-heading-actions time { font-size:.75rem; }
+ }
+-
+-/* Recovery and sleep lead; physiology supports the daily decision. */
+-.today-health-values{gap:0;background:var(--surface);padding:1rem .35rem}
+-.today-health-values > a[data-overview-metric=recovery],.today-health-values > a[data-overview-metric=sleep]{min-block-size:6.5rem}
+-.today-health-values > a[data-overview-metric=recovery] > strong,.today-health-values > a[data-overview-metric=sleep] > strong{font-size:clamp(2.1rem,4cqi,3.25rem);font-weight:650;letter-spacing:-.045em}
+-.today-health-values > a[data-overview-metric=recovery] > strong{color:var(--muted)}
+-.today-health-values > a[data-overview-metric=recovery][data-score-band=high] > strong{color:var(--accent)}
+-.today-health-values > a[data-overview-metric=recovery][data-score-band=middle] > strong{color:var(--warning)}
+-.today-health-values > a[data-overview-metric=recovery][data-score-band=low] > strong{color:var(--danger)}
+-.today-health-values > a[data-overview-metric=hrv] > strong,.today-health-values > a[data-overview-metric=rhr] > strong{font-size:1.75rem}
+-.today-health-values .recovery-quality{margin-block-start:.1rem}
+-.today-health-values .recovery-quality-mode{color:var(--ink)}
+-@container workspace (max-width:52rem){
+- .today-health-values{padding:.25rem .65rem}
+- .today-health-values > a[data-overview-metric=recovery],.today-health-values > a[data-overview-metric=sleep]{min-block-size:7rem;padding-block:1rem}
+- .today-health-values > a[data-overview-metric=hrv],.today-health-values > a[data-overview-metric=rhr]{min-block-size:5.4rem;padding-block:.75rem}
+- .today-health-values > a[data-overview-metric=recovery] > strong,.today-health-values > a[data-overview-metric=sleep] > strong{font-size:clamp(2rem,8cqi,2.75rem)}
+- .today-health-values > a[data-overview-metric=hrv] > strong,.today-health-values > a[data-overview-metric=rhr] > strong{font-size:1.55rem}
+- .today-workout{border-color:color-mix(in srgb,var(--accent) 22%,var(--line))}
+-}
+-
+-@container workspace (max-width:18rem){
+- .today-health-values{grid-template-columns:repeat(2,minmax(0,1fr))}
+- .today-health-values>a:nth-child(2){border-block-start:0;border-inline-start:1px solid var(--line);padding-inline-start:.7rem}
+- .today-health-values>a:nth-child(4){border-inline-start:1px solid var(--line);padding-inline-start:.7rem}
+- .today-health-values .recovery-quality{font-size:.7rem}
+- .today-health-values>a[data-overview-metric=recovery]>strong,.today-health-values>a[data-overview-metric=sleep]>strong{font-size:1.9rem}
+-}
+-
+-.today-grip { display: flex; align-items: center; gap: 1.25rem; min-inline-size: 0; padding: .65rem 1rem; margin-block-end: 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+-.today-grip-history { display: flex; align-items: center; gap: .3rem; min-block-size: 44px; flex-shrink: 0; color: var(--ink); }
+-.today-grip-history svg { color: var(--muted); }
+-.today-grip-values { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; flex: 1; max-inline-size: 20rem; }
+-.today-grip-values > div { display: flex; flex-direction: column; gap: .1rem; min-inline-size: 0; }
+-.today-grip-values span { font-size: .75rem; color: var(--muted); }
+-.today-grip-values strong { font-size: 1.3rem; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.2; white-space: nowrap; }
+-.today-grip-values small { margin-inline-start: .2rem; color: var(--muted); font-size: .7rem; font-weight: 400; }
+-.today-grip > .btn { margin-inline-start: auto; min-block-size: 44px; flex-shrink: 0; white-space: nowrap; }
+-@container workspace (max-width: 32rem) {
+-  .today-grip { gap: .65rem; padding: .55rem .75rem; margin-block-end: .75rem; }
+-  .today-grip-values { gap: .45rem; }
+-  .today-grip-values strong { font-size: 1.1rem; }
+-  .today-grip > .btn { padding-inline: .7rem; }
+-  .today-grip > .btn svg { display: none; }
+-}
+-@container workspace (max-width: 20rem) {
+-  .today-grip { gap: .5rem; padding-inline: .6rem; }
+-  .today-grip-history { font-size: .875rem; gap: .15rem; }
+-  .today-grip-values { gap: .35rem; }
+-  .today-grip-values strong { font-size: 1rem; }
+-  .today-grip-values small { margin-inline-start: .1rem; font-size: .65rem; }
+-  .today-grip > .btn { padding-inline: .6rem; font-size: .8125rem; }
+-}
+-
+-.today-heading-actions time { border: 0; padding-inline: .25rem; color: var(--muted); }
+-.today-workout { padding: 1.25rem; border-radius: var(--radius); }
+-.today-workout h2 { font-size: clamp(1.5rem, 2.6cqi, 2rem); }
+-.today-workout-advice { margin-block-end: .75rem; }
+-.today-workout-advice>a { color: var(--accent); font-size: .875rem; }
+-.today-workout-advice p { color: var(--muted); font-size: .8125rem; margin-block-start: .25rem; }
+-.today-health-values { border-radius: var(--radius); padding-block: .75rem; }
+-.today-quick, .today-energy, .today-week { border-radius: var(--radius); }
+-.today-grip { padding-block: .45rem; border-radius: .875rem; }
+-.today-grip-history { font-size: .875rem; }
+-.today-grip-values>div { flex-direction: row; align-items: baseline; gap: .5rem; }
+-.today-grip-values strong { font-size: 1.15rem; }
+-.today-grip-values { max-inline-size: 22rem; }
+-@container workspace (max-width: 32rem) {
+- .today-grip-values>div { flex-direction: column; gap: .1rem; }
+- .today-heading-actions time { font-size: .75rem; }
+- .today-workout { padding: 1rem; }
+-}
+-
+-.today-quick-grip { display:flex; align-items:center; gap:.5rem; min-height:3.25rem; }
+-.today-quick-grip > a { display:flex; flex:1; align-items:center; gap:.75rem; min-width:0; }
+-.today-quick-grip > a > svg {color:var(--accent); flex-shrink:0;}
+-.today-quick-grip > a > span { margin-inline-start:auto; white-space:nowrap; }
+-.today-quick-grip > button { flex-shrink:0; }
+-@container workspace (max-width:52rem) {
+- .today-quick-grip {grid-column:1/-1; border-inline-start:0!important; border-block-start:1px solid var(--line)!important; padding-inline-start:0!important;}
+-}
+--- a/apps/web/src/components/TodayOverview.tsx
++++ b/apps/web/src/components/TodayOverview.tsx
+@@ -18,6 +18,7 @@
+ import {DailyTrend} from './WellnessCharts.tsx';
+ import {dayMove} from '../lib/api.ts';
+ import {OverviewStrength} from './OverviewStrength.tsx';
++import {SleepRibbon} from './SleepRibbon.tsx';
+ import {FirstDaySetup} from './FirstDaySetup.tsx';
+ import {latestDailyJournal} from '../../../../packages/domain/daily-journal.ts';
+ import {RecoveryQuality} from './RecoveryQuality.tsx';
+@@ -95,23 +96,25 @@
+     const heading=(action:React.ReactNode)=><Heading title={c('今日','Today','今日')} action={<div className="today-heading-actions"><time dateTime={date}>{new Intl.DateTimeFormat(locale,{month:'long',day:'numeric',weekday:'short',timeZone:'UTC'}).format(new Date(date+'T12:00Z'))}</time><Button kind="text icon" aria-label={c('裝置與同步','Devices & sync','デバイスと同期')} title={c('裝置與同步','Devices & sync','デバイスと同期')} onClick={()=>ctx.modal(c('裝置與同步','Devices & sync','デバイスと同期'),<HealthDeviceStatus ctx={ctx}/>)}><Icon name="watch" size={20}/></Button>{action}<span className="page-coach-anchor" id="page-coach-anchor"/></div>}/>;
+     return <div className="today-overview"><OverviewBlocks ctx={ctx} heading={heading} settings={settings}>
+         {firstDay&&<OverviewBlock blockId="setup" title={c("開始使用","Get started","はじめる")} width={12}><FirstDaySetup ctx={ctx}/></OverviewBlock>}
++        <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={6}><section className="today-workout" data-overview-workout><div className="today-workout-heading"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):c('今日課表','Today’s plan','今日のプラン')}</span><a href={'#/plans?view=schedule&date='+date} aria-label={c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a></div>
++            <h2>{sessionDisplayName(active?.data)||plan?.sourcePlan?.data.name||plan?.plan.data.name||c('開始今天的訓練','Start today’s workout','今日のトレーニング')}</h2>
++            {(!active||active.data.date===date)&&<div className="today-workout-advice" data-overview-recovery-choice={workoutAdvice.suggestedChoice}><a href={active?'#/train?session='+encodeURIComponent(active.id):'#/body/recovery?date='+date}>{!active&&!plan&&workoutAdvice.suggestedChoice==='plan'?c('依原定強度訓練','Train at intended intensity','予定の強度でトレーニング'):recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>{active?.data.recoveryDecision&&<p>{c('已選擇：','Selected: ','選択：')}{recoveryChoiceLabel(active.data.recoveryDecision.choice)}</p>}</div>}
++            {active&&<div className="today-workout-progress"><span><strong>{loggedSets}</strong> / {activeSets.length} {c('組','sets','セット')}</span>{activeSets.length>0&&<><span className="today-set-progress" aria-hidden="true">{activeSets.map(set=><i key={set.id} className={set.data.status!=='planned'?'is-complete':undefined}/>)}</span><progress className="sr-only" value={loggedSets} max={activeSets.length} aria-label={c('訓練進度','Workout progress','トレーニング進捗')}/></>}</div>}
++            {workoutPreview.length>0&&<ul className="today-workout-preview">{workoutPreview.map(item=><li key={item.id}><strong>{item.name}</strong><span>{item.weight&&item.reps!=null?<>{number(item.weight.value)} <small>{item.weight.unit}{item.weightContext?' · '+item.weightContext:''}</small> × {item.reps}</>:<>{item.sets} {c('組','sets','セット')}</>}</span></li>)}</ul>}
++            <Button kind="primary" onClick={()=>void start(plan)}><Icon name="train" size={19}/>{active?c('繼續訓練','Continue workout','トレーニングを続ける'):c('開始訓練','Start workout','トレーニングを開始')}</Button>
++            {remainingPlans.length>0&&<nav className="today-plan-list">{remainingPlans.map(item=><button key={item.entry.id} onClick={()=>active?ctx.goto('/plans?view=schedule&date='+date):void start(item)}>{item.sourcePlan?.data.name||item.plan.data.name}<Icon name="arrow" size={16}/></button>)}</nav>}
++        </section></OverviewBlock>
+         {core.map(m=>{
+                 const note=readingStamp(m.date,date);
+                 return <OverviewBlock key={m.key} blockId={m.key} title={m.label} width={3}><section className="today-health"><div className="today-health-values"><a data-overview-metric={m.key} data-recovery-state={m.key==='recovery'?summary.recovery?.mode:undefined} data-score-band={m.key==='recovery'?scoreBand:undefined} href={'#'+m.route+(m.route.includes('?')?'&':'?')+'date='+m.date}>
+                     <span className="today-metric-label"><Icon name={m.key==='sleep'?'moon':m.key==='rhr'?'heart':'body'} size={17}/>{m.label}</span>
+                     <strong className={m.key==='recovery'&&summary.recoveryDisplay.score==null?'recovery-unscored':undefined}>{m.value}<small>{m.key==='recovery'&&summary.recoveryDisplay.score==null?'':'unit'in m?m.unit:''}</small></strong>
+                     {m.key==='recovery'&&summary.recoveryDisplay.score==null&&(summary.recoveryFreshness.state==='pending'?<RecoveryFreshness freshness={summary.recoveryFreshness} previousRecovery={summary.previousRecovery} sourceLabel={summary.recoveryDisplay.kind==='samsung'?'Atlas':undefined}/>:<RecoveryQuality recovery={summary.recovery} compact sourceLabel={summary.recoveryDisplay.kind==='samsung'?'Atlas':undefined}/>)}
++                    {m.key==='sleep'&&summary.sleep&&<SleepRibbon row={summary.sleep}/>}
++                    {m.key==='recovery'&&summary.recoveryDisplay.score!=null&&<span className="today-recovery-meter" aria-hidden="true"><i style={{width:Math.max(0,Math.min(100,summary.recoveryDisplay.score))+'%'}}/></span>}
+                     {note&&<time className="reading-date" dateTime={m.date}>{note}</time>}
+                 </a></div></section></OverviewBlock>;
+             })}
+-        <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={6}><section className="today-workout" data-overview-workout><div className="today-workout-heading"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):c('今日課表','Today’s plan','今日のプラン')}</span><a href={'#/plans?view=schedule&date='+date} aria-label={c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a></div>
+-            <h2>{sessionDisplayName(active?.data)||plan?.sourcePlan?.data.name||plan?.plan.data.name||c('開始今天的訓練','Start today’s workout','今日のトレーニング')}</h2>
+-            {(!active||active.data.date===date)&&<div className="today-workout-advice" data-overview-recovery-choice={workoutAdvice.suggestedChoice}><a href={active?'#/train?session='+encodeURIComponent(active.id):'#/body/recovery?date='+date}>{!active&&!plan&&workoutAdvice.suggestedChoice==='plan'?c('依原定強度訓練','Train at intended intensity','予定の強度でトレーニング'):recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>{active?.data.recoveryDecision&&<p>{c('已選擇：','Selected: ','選択：')}{recoveryChoiceLabel(active.data.recoveryDecision.choice)}</p>}</div>}
+-            {active&&<div className="today-workout-progress"><span><strong>{loggedSets}</strong> / {activeSets.length} {c('組','sets','セット')}</span>{activeSets.length>0&&<progress value={loggedSets} max={activeSets.length} aria-label={c('訓練進度','Workout progress','トレーニング進捗')}/>}</div>}
+-            {workoutPreview.length>0&&<ul className="today-workout-preview">{workoutPreview.map(item=><li key={item.id}><strong>{item.name}</strong><span>{item.weight&&item.reps!=null?<>{number(item.weight.value)} <small>{item.weight.unit}{item.weightContext?' · '+item.weightContext:''}</small> × {item.reps}</>:<>{item.sets} {c('組','sets','セット')}</>}</span></li>)}</ul>}
+-            <Button kind="primary" onClick={()=>void start(plan)}><Icon name="train" size={19}/>{active?c('繼續訓練','Continue workout','トレーニングを続ける'):c('開始訓練','Start workout','トレーニングを開始')}</Button>
+-            {remainingPlans.length>0&&<nav className="today-plan-list">{remainingPlans.map(item=><button key={item.entry.id} onClick={()=>active?ctx.goto('/plans?view=schedule&date='+date):void start(item)}>{item.sourcePlan?.data.name||item.plan.data.name}<Icon name="arrow" size={16}/></button>)}</nav>}
+-        </section></OverviewBlock>
+         <OverviewBlock blockId="quick" title={c("快速記錄","Quick actions","クイック操作")} width={6}><nav className="today-quick" aria-label={c('快速記錄','Quick actions','クイック操作')}>
+             <a href={'#/nutrition?date='+date}><Icon name="nutrition" size={20}/><strong>{c('記飲食','Log food','食事を記録')}</strong><Icon name="arrow" size={17}/></a>
+             <a href={'#/body/journal?date='+date}><Icon name="journal" size={20}/><strong>{journal?c('更新身體狀態','Update check-in','体調を更新'):c('記身體狀態','Log how you feel','体調を記録')}</strong><Icon name="plus" size={17}/></a>
+--- a/apps/web/src/components/WellnessCharts.tsx
++++ b/apps/web/src/components/WellnessCharts.tsx
+@@ -15,8 +15,8 @@
+     return {ref,width};
+ }
+ export type DailyPoint = { date: string; value: number | null; sourceKey?:string; source?:string };
+-export function DailyTrend({ points, from, to, unit, label, baseline,baselineLabel=c('基準','Baseline','基準'),height=124,selectedDate,onSelectDate,percentDomain=false,weeklyTotal=false,periodMarks=true,seriesColor }: {
+-    points: DailyPoint[]; from: string; to: string; unit: string; label: string; baseline?: number | null;baselineLabel?:string;height?:number;selectedDate?:string|null;onSelectDate?:(date:string|null)=>void;percentDomain?:boolean;weeklyTotal?:boolean;periodMarks?:boolean;seriesColor?:string;
++export function DailyTrend({ points, from, to, unit, label, baseline,baselineLabel=c('基準','Baseline','基準'),height=124,selectedDate,onSelectDate,percentDomain=false,weeklyTotal=false,periodMarks=true,seriesColor,chartType,onOpenDate }: {
++    points: DailyPoint[]; from: string; to: string; unit: string; label: string; baseline?: number | null;baselineLabel?:string;height?:number;selectedDate?:string|null;onSelectDate?:(date:string|null)=>void;percentDomain?:boolean;weeklyTotal?:boolean;periodMarks?:boolean;seriesColor?:string;chartType?:'line'|'bar';onOpenDate?:(date:string)=>void;
+ }) {
+     const {ref,width}=usePlotWidth();
+     const fillId = React.useId().replace(/:/g, '');
+@@ -31,7 +31,7 @@
+     const controlled = selectedDate === undefined ? selection : selectedDate === null ? null : data.findIndex(p => p.date === selectedDate);
+     const picked = hovered ?? (controlled != null && controlled >= 0 ? controlled : null);
+     const select = (index: number | null) => { setSelection(index); setHovered(null); onSelectDate?.(index === null ? null : data[index].date); };
+-    const dailyBars=!weeklyTotal&&["步","steps"].includes(unit.toLowerCase());
++    const dailyBars=!weeklyTotal&&(chartType==='bar'||chartType!=='line'&&["步","steps"].includes(unit.toLowerCase()));
+     const barChart=weeklyTotal||dailyBars;
+     const blockDays=data.length<=31?7:30;
+     const periods=periodMarks&&data.length>=28?chartTrendBlocks(data,from,to,blockDays,weeklyTotal):[];
+@@ -86,7 +86,7 @@
+         {values.length ? <div className="daily-trend-plot" style={{height}} role="slider" tabIndex={0} aria-label={label} aria-valuemin={0} aria-valuemax={Math.max(0, data.length - 1)} aria-valuenow={current}
+             aria-valuetext={point ? point.date + ' ' + reading : activePoint ? activePoint.date + ' ' + (weeklyTotal?(bars.find(b=>b.from<=activePoint.date&&b.to>=activePoint.date)?timeText(bars.find(b=>b.from<=activePoint.date&&b.to>=activePoint.date)!.value)+' h':c('缺測','Missing','欠測')):activePoint.value==null?c('缺測','Missing','欠測'):fmt(activePoint.value)+' '+unit) : to}
+             onPointerDown={beginInspect} onPointerMove={moveInspect} onPointerUp={endInspect} onPointerCancel={()=>{touch.current=null;}} onPointerLeave={() => setHovered(null)}
+-            onKeyDown={e => { const n = controlled ?? data.length - 1; if (e.key === 'ArrowLeft') select(Math.max(0, n - 1)); else if (e.key === 'ArrowRight') select(Math.min(data.length - 1, n + 1)); else if (e.key === 'Home') select(0); else if (e.key === 'End') select(data.length - 1); else if (e.key === 'Escape') select(null); else return; e.preventDefault(); }}>
++            onKeyDown={e => { if(e.key==='Enter'&&onOpenDate&&activePoint){e.preventDefault();onOpenDate(activePoint.date);return;} const n = controlled ?? data.length - 1; if (e.key === 'ArrowLeft') select(Math.max(0, n - 1)); else if (e.key === 'ArrowRight') select(Math.min(data.length - 1, n + 1)); else if (e.key === 'Home') select(0); else if (e.key === 'End') select(data.length - 1); else if (e.key === 'Escape') select(null); else return; e.preventDefault(); }}>
+             <svg viewBox={'0 0 '+width+' '+height} width="100%" height={height} style={{height:'100%'}} aria-hidden="true">
+                 <defs><linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="currentColor" stopOpacity=".16"/><stop offset="100%" stopColor="currentColor" stopOpacity="0"/></linearGradient></defs>
+                 {domain.ticks.map(v=><g key={v}><line x1={left} x2={width-right} y1={y(v)} y2={y(v)} className="trend-grid"/><text className="chart-axis-label" x={left-9} y={y(v)+4} textAnchor="end">{weeklyTotal?timeText(v):chartAxisNumber(v,domain.step)}</text></g>)}
+--- a/apps/web/src/pages/Body.css
++++ b/apps/web/src/pages/Body.css
+@@ -155,3 +155,13 @@
+ .body-record-heading{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:.5rem 0 1rem}.body-record-heading h2{font-size:1rem;margin:0}.body-page .health-navigation{margin-bottom:.5rem}.body-page-sleep .body-range-row{margin:.3rem 0}.body-page-sleep .body-controls{margin-bottom:.75rem}.sleep-history{display:grid;gap:0;min-width:0}.sleep-history .sleep-session-heading h3{font-size:.875rem}.sleep-history .sleep-session-heading>.sleep-source-picker{max-width:40%}
+ .modal-content>.body-record-form>.form-actions{position:sticky;bottom:-1.5rem;z-index:5;background:var(--surface);padding:1rem 0;margin-top:1.25rem;border-top:1px solid var(--line);box-shadow:0 -10px 16px var(--surface)}
+ @media(max-width:600px){.body-page .health-heading h1{font-size:1.75rem}.body-record-heading>.btn{font-size:.8125rem}.modal-content>.body-record-form>.form-actions{bottom:-1rem;padding-bottom:max(.85rem,env(safe-area-inset-bottom))}}
++
++.health-tool.health-tool-primary {background:var(--accent-bg);color:var(--accent);border-radius:.625rem;}
++
++.body-page-sleep .health-navigation{gap:.25rem;margin-block-end:.6rem}
++.body-page-sleep .health-tools{gap:0}
++.body-page-sleep .health-heading{gap:0}
++.body-page-sleep .sleep-session{padding:1rem}
++.health-period-trigger{font-size:.8125rem;white-space:nowrap;font-variant-numeric:tabular-nums}
++.sleep-period-dialog .health-period{margin-block-end:1rem}
++.sleep-period-dialog .form-actions{margin-top:1rem}
+--- a/apps/web/src/pages/Body.tsx
++++ b/apps/web/src/pages/Body.tsx
+@@ -34,7 +34,7 @@
+ import { summarizeGrip } from '../../../../packages/domain/grip-strength.ts';
+ import { coachText as c } from '../lib/coach-copy.ts';
+ import './Body.css';
+-import {HealthPeriod} from '../components/HealthPeriod.tsx';
++import {HealthPeriod,type HealthPeriodValue} from '../components/HealthPeriod.tsx';
+ import {HealthNavigation} from '../components/HealthNavigation.tsx';
+ import {HealthDeviceStatus} from '../components/HealthDeviceStatus.tsx';
+ export { BodyJournalForm } from '../components/BodyJournalForm.tsx';
+@@ -166,6 +166,14 @@
+     rangeFromChart?: boolean; historyCount?: number; deletingId?: string; deleteError?: string; sleepRecordId?: string;
+     local?: { key: string; rows?: RecordRow[]; error?: string };
+ }
++function SleepPeriodDialog({initial,allowAll,onApply}:{initial:HealthPeriodValue;allowAll:boolean;onApply:(value:HealthPeriodValue)=>void}){
++    const [range,setRange]=React.useState(initial);
++    return <div className="sleep-period-dialog"><HealthPeriod {...range} extended allowAll={allowAll} onChange={value=>{
++        if(value.days==='custom'&&range.days!=='custom')setRange(value);
++        else onApply(value);
++    }}/></div>;
++}
++
+ export class Body extends React.Component<{ ctx: UIContext; tab?: string }, BodyState> {
+     mounted = false;
+     ready = false;
+@@ -545,8 +553,8 @@
+         const metricTitle=(code:string,label:string)=>({hrv:'HRV',rhr:c('靜息心率','Resting HR','安静時心拍数'),heart_rate:c('心率','Heart rate','心拍数'),respiratory_rate:c('呼吸','Respiration','呼吸数'),skin_temperature:c('皮溫','Skin temp.','皮膚温度'),temperature:c('體溫','Temperature','体温'),spo2:c('血氧','SpO₂','血中酸素'),recovery_score:c('恢復分數','Recovery','回復'),strain:c('負荷','Strain','負荷')} as Record<string,string>)[code]||label;
+         const returnTo=new URLSearchParams((typeof location==='undefined'?'':location.hash).split('?')[1]||'').get('returnTo');
+         const backHref=tab==='recovery'?'/body/recovery?date='+(to||today()):returnTo&&(returnTo.startsWith('/body/night?')||returnTo.startsWith('/body/recovery?'))?returnTo:undefined;
+-        return <div className={'body-page body-page-' + tab}><HealthNavigation active={tab} titleControl={tab==='vitals'?<select className="health-title-select" aria-label={t('指標')} value={metric} onChange={e=>this.change({metric:e.target.value})}>{available.map(([code,label])=><option key={code} value={code}>{metricTitle(code,label)}</option>)}</select>:undefined} headerActions={tab==='vitals'?<button className="health-tool" type="button" aria-label={t('新增量測')} onClick={add}><Icon name="plus" size={20}/></button>:undefined} title={tab==='recovery'?c('訓練恢復','Training recovery','トレーニング回復分析'):tab==='vitals'?defs.find(d=>d[0]===metric)?.[1]:undefined} backHref={backHref} day={to||today()} onDevice={()=>ctx.modal('資料同步',<HealthDeviceStatus ctx={ctx}/>)}/><div className="body-record-heading">{tab!=='recovery'&&tab!=='vitals'&&<Button kind="primary" onClick={add}><Icon name="plus"/>{tab==='sleep'?'記錄睡眠':tab==='journal'?'記日誌':tab==='grip'?'記錄握力':'新增量測'}</Button>}</div>
+-            {tab !== 'recovery' && <div className="body-controls" data-body-controls>
++        return <div className={'body-page body-page-' + tab}><HealthNavigation active={tab} titleControl={tab==='vitals'?<select className="health-title-select" aria-label={t('指標')} value={metric} onChange={e=>this.change({metric:e.target.value})}>{available.map(([code,label])=><option key={code} value={code}>{metricTitle(code,label)}</option>)}</select>:undefined} headerActions={tab!=='recovery'?<>{tab==='sleep'&&<button className="health-tool health-period-trigger" type="button" aria-label={t('睡眠期間')} onClick={()=>ctx.modal(t('睡眠期間'),<SleepPeriodDialog initial={{days,from,to}} allowAll={!scope} onApply={value=>{this.change({...value,rangeFromChart:false});ctx.close();}}/>)}>{days==='all'?t('全部'):days==='custom'?t('期間'):days+t('天')}</button>}<button className="health-tool health-tool-primary" type="button" aria-label={t(tab==='sleep'?'記錄睡眠':tab==='journal'?'記日誌':tab==='grip'?'記錄握力':'新增量測')} onClick={add}><Icon name="plus" size={20}/></button></>:undefined} title={tab==='recovery'?c('訓練恢復','Training recovery','トレーニング回復分析'):tab==='vitals'?defs.find(d=>d[0]===metric)?.[1]:undefined} backHref={backHref} day={to||today()} onDevice={()=>ctx.modal('資料同步',<HealthDeviceStatus ctx={ctx}/>)}>{tab==='sleep'&&<Button kind="text" onClick={()=>ctx.modal(t('匯入身體 CSV'),<HealthImport ctx={ctx} kind="sleep"/>)}>{t('匯入 CSV')}</Button>}</HealthNavigation>
++            {tab !== 'recovery' && tab!=='sleep' && <div className="body-controls" data-body-controls>
+                 {tab==='measurements'&&<div className="body-data-picker"><label className="body-measurement-select"><span>{t('指標')}</span><select aria-label={t('指標')} data-ux-action="choose_health_metric" value={metric} onChange={e=>this.change({metric:e.target.value})}>{available.map(d=><option key={d[0]} value={d[0]}>{d[1]}</option>)}</select></label></div>}
+                 <div className="body-range-row"><HealthPeriod days={days} from={from} to={to} extended allowAll={!scope} onChange={value=>this.change({...value,rangeFromChart:false})}/><BodyActions>
+                     <Button kind="text" onClick={() => ctx.modal(t('匯入身體 CSV'), <HealthImport ctx={ctx} kind={tab === 'sleep' ? 'sleep' : tab === 'journal' ? 'body_journal' : 'health'}/>)}>{t('匯入 CSV')}</Button>
+--- a/apps/web/src/pages/Training.css
++++ b/apps/web/src/pages/Training.css
+@@ -192,3 +192,33 @@
+   .training-history-layout { gap: .25rem; margin-block-start: .5rem; }
+   .training-calendar-disclosure[open] { padding-block-end: .75rem; }
+ }
++
++/* Active work starts with the pending set, with context available in place. */
++.workout-editor{max-inline-size:62rem;margin-inline:auto}
++.workout-editor .compact-session-top{margin-block-end:.35rem;gap:.5rem}
++.workout-editor .compact-session-top h2{font-size:clamp(1.4rem,3cqi,2rem);text-align:start;text-wrap:wrap}
++.workout-editor .compact-session-top p{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 0;font-size:.75rem}
++.session-set-progress{margin-inline-start:auto;color:var(--accent);font-variant-numeric:tabular-nums;font-weight:650}
++.workout-command-bar{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .5rem;margin:0 0 .75rem;padding-block:.2rem;border-block-end:1px solid var(--line)}
++.workout-command-bar>.session-activity-control{margin:0;display:contents}
++.workout-command-bar .session-activity-control>.btn{padding-inline:.25rem;font-size:.75rem}
++.workout-command-bar>.workout-recovery{margin:0;padding:0 .25rem;border:0;border-radius:0;background:transparent;font-size:.75rem}
++.workout-command-bar>.workout-recovery>summary{min-block-size:2.75rem;padding:.7rem 0;white-space:nowrap;font-size:.75rem}
++.workout-command-bar>.workout-recovery[open]{flex-basis:100%;order:3;padding:.5rem;border:1px solid var(--line);border-radius:.75rem;background:var(--surface)}
++.workout-command-bar>.workout-recovery[open]>summary{white-space:normal}
++.workout-command-bar>.workout-tools{margin-inline-start:auto;position:relative}
++.workout-command-bar .workout-quick-actions{padding:0}
++.workout-command-bar .workout-more-toggle{border:0;background:transparent;box-shadow:none}
++.workout-command-bar .workout-secondary-actions{position:absolute;inset-block-start:100%;inset-inline-end:0;z-index:18;inline-size:min(22rem,calc(100vw - 2rem));padding:.75rem;box-shadow:var(--shadow)}
++.workout-command-bar .workout-secondary-actions>.btn{min-block-size:2.75rem;justify-content:flex-start;flex:1 1 9rem}
++.workout-command-bar .workout-secondary-actions .session-health-links{display:flex;flex-wrap:wrap;gap:.75rem;inline-size:100%}
++.workout-command-bar .session-health-links a{display:inline-flex;align-items:center;min-block-size:2.75rem}
++.workout-command-bar>.rest-timer{flex-basis:100%;order:4}
++.workout-exercises>.training-exercise-block{margin-block-end:1.25rem}
++@container training (inline-size < 38rem){
++ .workout-editor .compact-session-top .session-back{padding:0;inline-size:2rem;min-inline-size:2rem}
++ .workout-editor .compact-session-top h2{font-size:1.4rem}
++ .workout-command-bar{gap:.2rem .35rem}
++}
++
++.workout-exercises>.training-exercise-block:first-child .routine-block{margin-block-start:0;border-block-start:0}
+--- a/apps/web/src/pages/Training.tsx
++++ b/apps/web/src/pages/Training.tsx
+@@ -435,10 +435,8 @@
+     return <div className="workout-tools" onKeyDown={event => {
+         if (event.key === 'Escape' && expanded) { event.stopPropagation(); setExpanded(false); moreButton.current?.focus(); }
+     }}><div className="workout-quick-actions" role="group" aria-label={t('訓練紀錄')}>
+-        {children}
+         <button type="button" ref={moreButton} className="btn text small workout-icon-action workout-more-toggle" aria-label={moreLabel} title={moreLabel} aria-expanded={expanded} aria-controls={panelId} disabled={disabled} onClick={() => setExpanded(value => !value)}><Icon name="more" size={22}/></button>
+-        {planReference}
+-    </div><div className="workout-secondary-actions" id={panelId} hidden={!expanded}>{timerToggle}{more}</div></div>;
++    </div><div className="workout-secondary-actions" id={panelId} hidden={!expanded}>{children}{planReference}{timerToggle}{more}</div></div>;
+ }
+ 
+ function historyBlockMetrics(summary?: TrainingHistoryBlockSummary) {
+@@ -979,6 +977,8 @@
+         }
+         const reorderId = (block: RecordRow) => groups.get(block.id)?.group.blockIds[0] || block.id;
+         const reorderIds = [...new Set(orderedBlocks.map(reorderId))];
++        const workingSets=session?records(loggerContext,'sets').filter(row=>row.data.sessionId===session.id):[];
++        const recordedSets=workingSets.filter(row=>row.data.status!=='planned').length;
+         const disabled = this.state.recoverySaving || this.state.saving || this.state.navigating || this.state.supersetSaving || this.state.reordering || !!this.state.deletingSessionId || !!this.state.deletingBlockId || !!this.state.changingBlockId;
+         const visibleSessions = this.state.selectedDate ? sessions.filter(item => item.data.date === this.state.selectedDate) : sessions;
+         const pageCount = Math.ceil(visibleSessions.length / TRAINING_HISTORY_PAGE_SIZE), page = Math.min(this.state.historyPage, Math.max(0, pageCount - 1));
+@@ -987,18 +987,19 @@
+         return <div className="training-page">{!(session && this.state.tab === 'sessions') && <><Heading title={t("訓練紀錄")} action={this.state.tab === 'sessions' && <div className="training-heading-actions">{(scoped || sessions.length > 0) && <Button kind="text small training-copy-last" aria-label={c('複製上次訓練', 'Copy last workout', '前回のトレーニングをコピー')} title={c('複製上次訓練', 'Copy last workout', '前回のトレーニングをコピー')} disabled={this.state.copyingLast} onClick={() => void this.copyLast(sessions.find(item => item.data.status === 'completed') || sessions[0])}><Icon name="copy"/></Button>}<Button kind="primary" data-ux-action="start_workout" onClick={this.start}><Icon name="plus"/>{t("新增訓練紀錄")}</Button></div>}/>
+             <div className="tabs"><button className={this.state.tab === 'sessions' ? 'selected' : ''} aria-pressed={this.state.tab === 'sessions'} onClick={() => this.navigate({ tab: '', view: 'history', session: '' })}>{t("訓練")}</button><button className={this.state.tab === 'exercises' ? 'selected' : ''} aria-pressed={this.state.tab === 'exercises'} onClick={() => this.navigate({ tab: 'exercises', session: '' })}>{t("動作庫")}<span>{exerciseCatalog(ctx.rows, ctx.user.id, undefined, true).exercises.length}</span></button></div></>}
+             {this.state.tab === 'exercises' ? <ExerciseLibrary ctx={ctx}/> : session ? <div className="workout-editor">
+-                <div className="session-top compact-session-top"><Button kind="text small session-back" aria-label={this.returnPath()?.startsWith('/insights') ? strengthCopy('返回分析', 'Back to analysis') : this.returnPath()?.startsWith('/journal') ? t('返回日誌') : this.returnPath() ? strengthCopy('返回', 'Back') : t('返回列表')} disabled={disabled} onClick={this.backToJournal}><span className="flipped"><Icon name="arrow" size={18}/></span></Button><div className="grow"><h2>{sessionDisplayName(session.data) || t('訓練紀錄')}</h2><p>{session.data.date} · {session.data.status === 'active' ? t('草稿') : session.data.status === 'skipped' ? t('未進行') : t('已記錄')}</p></div></div>
+-                <SessionActivityButton key={ctx.user.id+':'+session.id+':'+ctx.privacyGeneration} ctx={ctx} session={session}/>
+-                <WorkoutRecovery key={ctx.user.id+':'+session.id+':'+ctx.privacyGeneration} ctx={ctx} session={session} disabled={disabled} onBusy={recoverySaving=>this.setState({recoverySaving})} prepareInputs={this.prepareRecoveryInputs}/>
++                <div className="session-top compact-session-top"><Button kind="text small session-back" aria-label={this.returnPath()?.startsWith('/insights') ? strengthCopy('返回分析', 'Back to analysis') : this.returnPath()?.startsWith('/journal') ? t('返回日誌') : this.returnPath() ? strengthCopy('返回', 'Back') : t('返回列表')} disabled={disabled} onClick={this.backToJournal}><span className="flipped"><Icon name="arrow" size={18}/></span></Button><div className="grow"><h2>{sessionDisplayName(session.data) || t('訓練紀錄')}</h2><p>{session.data.date}{session.data.status==='active'&&workingSets.length>0&&<span className="session-set-progress">{recordedSets} / {workingSets.length} {t('組')}</span>} · {session.data.status === 'active' ? t('進行中') : session.data.status === 'skipped' ? t('未進行') : t('已記錄')}</p></div></div>
++
++                <div className="workout-command-bar">                <SessionActivityButton key={ctx.user.id+':'+session.id+':'+ctx.privacyGeneration} ctx={ctx} session={session}/>
++                <WorkoutRecovery key={ctx.user.id+':'+session.id+':'+ctx.privacyGeneration} ctx={ctx} session={session} disabled={disabled} onBusy={recoverySaving=>this.setState({recoverySaving})} prepareInputs={this.prepareRecoveryInputs}/>                <RestTimer key={ctx.user.id + ':' + (ctx.privacyGeneration || 0) + ':' + session.id} ctx={ctx} session={session} blocks={sessionBlocks} renderToggle={timerToggle => <WorkoutActions disabled={disabled} timerToggle={timerToggle}
++                    planReference={<WorkoutPlanReference ctx={ctx} date={session.data.date} session={session} disabled={disabled}/>}
++                    more={<><nav className="session-health-links" aria-label={c('當日紀錄','Records for this day','当日の記録')}><a href={'#/body/recovery?date='+session.data.date}>{t('恢復')}</a><a href={'#/body/activity?date='+session.data.date}>{t('活動與心率')}</a><a href={'#/nutrition?date='+session.data.date}>{t('飲食')}</a></nav><ShareTrainingButton ctx={ctx} sessionIds={[session.id]}/><TrainingMediaButton ctx={ctx} target={session} disabled={disabled}/><Button kind="text small" disabled={disabled} onClick={() => ctx.modal(c('複製訓練', 'Copy workout', 'トレーニングをコピー'), <WorkoutCopyForm ctx={ctx} source={session} onCreated={this.selectSession} readBlockSets={this.readEditorSets}/>)}>{c('複製這次訓練', 'Copy this workout', 'このトレーニングをコピー')}</Button><Button kind="text small" disabled={disabled || !sessionBlocks.length} onClick={() => { try { const planId = id(), virtual = { ...session, kind: 'plans' as const, id: planId, revision: 0, data: { name: sessionDisplayName(session.data) || c('訓練模板', 'Workout template', 'トレーニングテンプレート'), sourceRefs: [{ kind: 'sessions', id: session.id, revision: session.revision }], restSeconds: session.data.restSeconds, note: session.data.note || '' } }; ctx.modal(c('保存常用模板', 'Save workout template', 'テンプレートを保存'), <PlanForm ctx={ctx} row={virtual} version={{ ...session, kind: 'plan_versions', id: id(), revision: 0, data: { planId, version: 0, targets: sessionTemplateTargets(ctx.rows, session, this.readEditorSets), restSeconds: session.data.restSeconds } }}/>); } catch (error: any) { ctx.toast(error.message); } }}>{c('保存為模板', 'Save as template', 'テンプレートとして保存')}</Button>{(session.data.intent === 'competition' || session.data.competition) && <Button kind="text small" disabled={disabled} onClick={() => ctx.modal(c('比賽三把與成績', 'Meet attempts and results', '大会の試技・成績'), <CompetitionForm ctx={ctx} session={session}/>)}>{c('比賽三把／GL', 'Meet attempts / GL', '大会試技／GL')}</Button>}</>}>
++                    <Button kind="danger small" disabled={disabled} aria-label={t('刪除訓練')} title={t('刪除訓練')} onClick={() => this.removeSession(session)}><Icon name="trash" size={18}/>{t('刪除訓練')}</Button>
++                    <Button kind="text small" disabled={disabled} aria-label={c('日期與訓練目的', 'Date and intent', '日付・目的')} title={c('日期與訓練目的', 'Date and intent', '日付・目的')} onClick={() => ctx.modal(c('訓練設定', 'Workout settings', 'トレーニング設定'), <SessionForm ctx={ctx} row={session}/>)}><Icon name="calendar" size={18}/>{t('訓練設定')}</Button>
++                </WorkoutActions>}/></div>
+                 {this.state.saveError && <div className="error-box" role="alert">{t(this.state.saveError)}{this.failedChange?.session.id === session.id && <Button kind="text small" disabled={!!this.changeRequest} onClick={() => { const failed = this.failedChange; if (failed) void this.changeExercise(failed.session, failed.block, failed.exerciseId).catch(() => {}); }}>{t('重試')}</Button>}{this.failedRemoval?.session.id === session.id && <Button kind="text small" disabled={disabled} onClick={() => { const failed = this.failedRemoval; if (failed) void this.removeBlock(failed.session, failed.block, true); }}>{t('重試')}</Button>}</div>}
+                 {this.state.finishingSessionId === session.id && activityControl?.pending?.sessionId === session.id && <p role="status">{c('各組已儲存，等待活動結束確認…', 'Sets saved. Waiting for the activity to finish…', 'セットを保存しました。活動の終了を確認中…')}</p>}
+                 {this.state.previousError && <p className="error-box" role="alert">{c('無法讀取前次組數', 'Previous sets could not be loaded', '前回のセットを読み込めません')} <Button kind="text small" onClick={() => void this.loadPreviousWorkouts(true)}>{t('重試')}</Button></p>}
+-                <RestTimer key={ctx.user.id + ':' + (ctx.privacyGeneration || 0) + ':' + session.id} ctx={ctx} session={session} blocks={sessionBlocks} renderToggle={timerToggle => <WorkoutActions disabled={disabled} timerToggle={timerToggle}
+-                    planReference={<WorkoutPlanReference ctx={ctx} date={session.data.date} session={session} disabled={disabled}/>}
+-                    more={<><ShareTrainingButton ctx={ctx} sessionIds={[session.id]}/><TrainingMediaButton ctx={ctx} target={session} disabled={disabled}/><Button kind="text small" disabled={disabled} onClick={() => ctx.modal(c('複製訓練', 'Copy workout', 'トレーニングをコピー'), <WorkoutCopyForm ctx={ctx} source={session} onCreated={this.selectSession} readBlockSets={this.readEditorSets}/>)}>{c('複製這次訓練', 'Copy this workout', 'このトレーニングをコピー')}</Button><Button kind="text small" disabled={disabled || !sessionBlocks.length} onClick={() => { try { const planId = id(), virtual = { ...session, kind: 'plans' as const, id: planId, revision: 0, data: { name: sessionDisplayName(session.data) || c('訓練模板', 'Workout template', 'トレーニングテンプレート'), sourceRefs: [{ kind: 'sessions', id: session.id, revision: session.revision }], restSeconds: session.data.restSeconds, note: session.data.note || '' } }; ctx.modal(c('保存常用模板', 'Save workout template', 'テンプレートを保存'), <PlanForm ctx={ctx} row={virtual} version={{ ...session, kind: 'plan_versions', id: id(), revision: 0, data: { planId, version: 0, targets: sessionTemplateTargets(ctx.rows, session, this.readEditorSets), restSeconds: session.data.restSeconds } }}/>); } catch (error: any) { ctx.toast(error.message); } }}>{c('保存為模板', 'Save as template', 'テンプレートとして保存')}</Button>{(session.data.intent === 'competition' || session.data.competition) && <Button kind="text small" disabled={disabled} onClick={() => ctx.modal(c('比賽三把與成績', 'Meet attempts and results', '大会の試技・成績'), <CompetitionForm ctx={ctx} session={session}/>)}>{c('比賽三把／GL', 'Meet attempts / GL', '大会試技／GL')}</Button>}</>}>
+-                    <Button kind="danger small workout-icon-action" disabled={disabled} aria-label={t('刪除訓練')} title={t('刪除訓練')} onClick={() => this.removeSession(session)}><Icon name="trash" size={22}/></Button>
+-                    <Button kind="text small workout-icon-action" disabled={disabled} aria-label={c('日期與訓練目的', 'Date and intent', '日付・目的')} title={c('日期與訓練目的', 'Date and intent', '日付・目的')} onClick={() => ctx.modal(c('訓練設定', 'Workout settings', 'トレーニング設定'), <SessionForm ctx={ctx} row={session}/>)}><Icon name="calendar" size={22}/></Button>
+-                </WorkoutActions>}/>
++
+                 {(!scoped || !this.state.saving) && <WorkoutProgress ctx={ctx} session={session}/>}
+                 <CompetitionComparison rows={ctx.rows} session={session} scope={scoped ? ctx : undefined}/>{session.data.note && <p className="note-panel">{session.data.note}</p>}
+                 <span className="sr-only" role="status">{this.state.orderAnnouncement}</span>
+--- a/apps/web/src/pages/Wellness.css
++++ b/apps/web/src/pages/Wellness.css
+@@ -307,3 +307,32 @@
+  .wellness-empty { min-height: 100px; }
+  .wellness-stress .stress-chart svg { height: 116px; }
+ }
++
++/* The first health frame pairs the night's intervals with daily movement. */
++@container wellness (inline-size >= 55rem) {
++ .wellness-dashboard { grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-areas:none; align-items:stretch; gap:1rem; }
++ .wellness-summary { grid-area:auto; grid-column:1/-1; grid-template-columns:1.2fr 1fr; border-radius:var(--radius); }
++ .wellness-summary .overview-stat { min-height:7.75rem; }
++ .wellness-sleep { grid-area:auto; grid-column:span 2; }
++ .wellness-metrics { display:contents; }
++ .wellness-metrics>section { grid-column:auto; margin:0; }
++ .wellness-stress { grid-area:auto; grid-column:auto; }
++ .wellness-grip,.health-destinations { grid-area:auto; grid-column:1/-1; }
++ .wellness-steps { display:flex; flex-direction:column; }
++ .wellness-steps>.daily-trend { flex:1; align-content:center; }
++ .wellness-steps>.daily-trend .daily-trend-plot { height:10.5rem!important; }
++ .wellness-steps .wellness-big { font-size:2.8rem; color:var(--accent); }
++ .wellness-energy .energy-totals { margin-top:.75rem; }
++}
++@container wellness (inline-size < 38rem) {
++ .wellness-summary .overview-stat { min-height:7rem; }
++ .wellness-vitals>a { gap:.2rem; }
++ .wellness-sleep { border-radius:var(--radius); }
++}
++
++.wellness-vitals>a>span,.wellness-vitals>a>small,.wellness-zones dt,.wellness-zones small,.wellness-grip span,.wellness-grip small,.sleep-compact .sleep-secondary>.sleep-selected-duration {font-size:.75rem;}
++
++.wellness-steps details td>a{display:inline-flex;align-items:center;min-block-size:2.75rem;color:var(--ink)}
++.wellness-steps details td>a:hover{color:var(--accent)}
++.step-context-link{min-block-size:2.75rem}
++.trend-cursor{pointer-events:none}
+--- a/apps/web/src/pages/Wellness.tsx
++++ b/apps/web/src/pages/Wellness.tsx
+@@ -82,6 +82,8 @@
+ 
+ export function Wellness({ctx,route}:{ctx:UIContext;route:string}){
+     const {day,tab}=wellnessRoute(route,today());
++    const [stepDate,setStepDate]=React.useState<string|null>(null);
++    React.useEffect(()=>setStepDate(null),[day]);
+     const activityController=useActivityController();
+     const setDay=(value:string)=>ctx.goto(wellnessPath(tab,value));
+     const setTab=(value:WellnessTab)=>ctx.goto(wellnessPath(value,day));
+@@ -303,21 +305,21 @@
+             <section className="wellness-sleep"><header><h2>睡眠分期</h2><div className="sleep-header-actions"><Button kind="text small" aria-label="睡眠規劃" onClick={()=>ctx.modal("睡眠規劃",<SleepPlanner ctx={localCtx} day={day} timezone={timezone} plan={view.sleepPlan} onSaved={reload}/>)}>規劃</Button>{view.sleep&&<Button kind="text small" onClick={()=>sleep()}>調整時間</Button>}<a className="health-inline-link" href={'#/body/sleep?date='+nightDate}>歷史 <Icon name="arrow" size={14}/></a></div></header>
+                 {view.sleep?<SleepTimeline compact expanded row={view.sleep} rows={rows} loadSignals={loadSleepSignals} day={nightDate} onDetails={sleep}/>:<div className="wellness-empty"><span>這天尚無睡眠資料</span>{latestNight&&<a href={'#'+wellnessPath('today',latestNight.date)}>查看 {latestNight.date.slice(5).replace('-','/')} 紀錄 <Icon name="arrow" size={14}/></a>}<Button onClick={device}>同步健康資料</Button></div>}
+             </section>
+-            <section className="wellness-stress"><header><h2>壓力分布</h2></header> {historyReady?<StressChart points={view.stress} start={view.dayBounds.start} end={view.dayBounds.end} excluded={view.stressExcluded} observedUntil={view.stressObservedUntil}/>:<Button kind="text" disabled={includeHeartHistory} onClick={()=>setHeartHistoryKey(scopeKey)}>{includeHeartHistory?'讀取中…':'顯示圖表'}</Button>}</section>
+             <div className="wellness-metrics">
+-                <section className="wellness-steps"><header><h2>步數</h2><span className="metric-note">{''}</span></header><div className="wellness-big">{number(view.steps.steps)}<small> 步</small></div>
+-                    <DailyTrend points={view.stepDays} from={move(day,-13)} to={day} unit="步" label="每日步數趨勢" baseline={view.profile.stepsGoal??8000} baselineLabel="目標"/>
+-                    {(view.steps.nonExerciseSteps!=null||view.steps.activitySteps!=null)&&<dl className="wellness-mini"><div><dt>非運動</dt><dd>{number(view.steps.nonExerciseSteps)}</dd></div><div><dt>運動內</dt><dd>{number(view.steps.activitySteps)}</dd></div></dl>}
+-                    <details><summary>步數紀錄</summary><table><thead><tr><th>日期</th><th>步數</th></tr></thead><tbody>{view.stepDays.slice(-30).reverse().map(x=><tr key={x.date}><td>{x.date}</td><td>{number(x.value)}</td></tr>)}</tbody></table></details>
++                <section className="wellness-steps"><header><h2>步數</h2><a className="health-inline-link step-context-link" href={'#/body/activity?date='+(stepDate||day)}>{stepDate&&stepDate.slice(5).replace('-','/')+' '}活動 <Icon name="arrow" size={14}/></a></header><div className="wellness-big" aria-live="polite">{number(stepDate?view.stepDays.find(point=>point.date===stepDate)?.value??null:view.steps.steps)}<small> 步</small></div>
++                    <DailyTrend points={view.stepDays} from={move(day,-13)} to={day} unit="步" label="每日步數趨勢" chartType="bar" selectedDate={stepDate} onSelectDate={setStepDate} onOpenDate={date=>ctx.goto('/body/activity?date='+date)} baseline={view.profile.stepsGoal??8000} baselineLabel="目標"/>
++                    {(!stepDate||stepDate===day)&&(view.steps.nonExerciseSteps!=null||view.steps.activitySteps!=null)&&<dl className="wellness-mini"><div><dt>非運動</dt><dd>{number(view.steps.nonExerciseSteps)}</dd></div><div><dt>運動內</dt><dd>{number(view.steps.activitySteps)}</dd></div></dl>}
++                    <details><summary>步數紀錄</summary><table><thead><tr><th>日期</th><th>步數</th></tr></thead><tbody>{view.stepDays.slice(-30).reverse().map(x=><tr key={x.date}><td><a href={'#/body/today?date='+x.date}>{x.date}</a></td><td>{number(x.value)}</td></tr>)}</tbody></table></details>
+                 </section>
+                 <section className="wellness-energy"><header><h2>能量</h2><a className="health-inline-link" href={'#/nutrition?date='+day}>飲食 <Icon name="arrow" size={14}/></a></header><div className="energy-totals"><div><span>消耗</span><strong>{number(view.energy.totalKcal)}</strong></div><div><span>{view.intake.kcal!=null&&!view.intake.kcalComplete?'已知攝取':'攝取'}</span><strong>{number(view.intake.kcal)}</strong></div><div><span>差額</span><strong>{view.energy.balanceKcal!=null&&view.energy.balanceKcal>0?'+':''}{number(view.energy.balanceKcal)}</strong></div></div>
+                     <p className="metric-note">{view.energyCycle?'週期消耗':view.energyAt?'截至 '+dateTime(view.energyAt,{timeStyle:'short',dateStyle:undefined}):view.energy.totalKcal!=null?'每日估計':'尚無消耗資料'}</p>
+                     <details><summary>消耗明細</summary><dl className="wellness-breakdown">{[['靜息',view.energy.rmrKcal],['活動淨消耗',view.energy.eatKcal],['非運動活動',view.energy.neatKcal],['食物熱效應',view.energy.tefKcal],['去脂體重公式',view.energy.cunninghamKcal]].map(([k,v])=><div key={String(k)}><dt>{k}</dt><dd>{number(v as number)} kcal</dd></div>)}</dl><p>差額 = 攝取 − 消耗</p><p>{view.energyCycle?'採用 WHOOP 生理週期消耗。':view.energy.method==='device_total'?'採用手錶每日總消耗。':'依身體資料與已記錄活動估計。'}</p>{view.calibration?<p>飲食／體重校準 {number(view.calibration.value)} kcal／日 · {view.calibration.days} 天</p>:<p>TDEE 校準需要 4–6 週完整飲食與體重紀錄。</p>}</details>
+                 </section>
+-                <section id="load-details" ref={historyAnchor}><header><h2>心血管負荷</h2><span className="metric-note">{loadAvailable?number(view.load,1)+' TRIMP':'缺測'}</span></header> {historyReady?<DailyTrend points={view.loadTrend} from={move(day,-13)} to={day} unit="TRIMP" label="每日心血管負荷趨勢"/>:<div className="trend-empty"><Button kind="text" disabled={includeHeartHistory} onClick={()=>setHeartHistoryKey(scopeKey)}>{includeHeartHistory?'讀取趨勢…':'顯示趨勢'}</Button></div>}
++                <section id="load-details" ref={historyAnchor}><header><h2>心血管負荷</h2><span className="metric-note">{loadAvailable?number(view.load,1)+' TRIMP':'缺測'}</span></header> {historyReady?<DailyTrend points={view.loadTrend} from={move(day,-13)} to={day} unit="TRIMP" label="每日心血管負荷趨勢" chartType="bar"/>:<div className="trend-empty"><Button kind="text" disabled={includeHeartHistory} onClick={()=>setHeartHistoryKey(scopeKey)}>{includeHeartHistory?'讀取趨勢…':'顯示趨勢'}</Button></div>}
+                     <Zones seconds={view.zoneSeconds}/>
+                 </section>
+             </div>
++            <section className="wellness-stress"><header><h2>壓力分布</h2></header> {historyReady?<StressChart points={view.stress} start={view.dayBounds.start} end={view.dayBounds.end} excluded={view.stressExcluded} observedUntil={view.stressObservedUntil}/>:<Button kind="text" disabled={includeHeartHistory} onClick={()=>setHeartHistoryKey(scopeKey)}>{includeHeartHistory?'讀取中…':'顯示圖表'}</Button>}</section>
+             {gripPanel}
+             <nav className="health-destinations" aria-label="健康分類">{[['sleep','睡眠'],['vitals','生理指標'],['activity','活動'],['measurements','身體量測'],['journal-impact','生活影響'],['healthspan','長期健康']].map(([key,label])=><a key={key} href={'#/body/'+key+'?date='+(key==='sleep'?nightDate:day)}><span>{label}</span><Icon name="arrow" size={16}/></a>)}</nav>
+             
+--- a/apps/web/src/styles/foundation.css
++++ b/apps/web/src/styles/foundation.css
+@@ -1,21 +1,21 @@
+ :root {
+   color-scheme: dark;
+-  --bg: #0b1016;
+-  --sidebar: #0e151d;
+-  --surface: #141e28;
+-  --raised: #1d2b38;
+-  --paper: #18232e;
+-  --line: #2b3b48;
+-  --ink: #f1f6fa;
+-  --muted: #a6b6c5;
+-  --subtle: #8fa2b3;
+-  --accent: #b9f56a;
+-  --accent-bg: #24371e;
+-  --on-accent: #17270e;
++  --bg: #10130f;
++  --sidebar: #131811;
++  --surface: #191f17;
++  --raised: #262e22;
++  --paper: #20271c;
++  --line: #343d2d;
++  --ink: #f0f2e9;
++  --muted: #adb7a5;
++  --subtle: #94a28b;
++  --accent: #cbe88b;
++  --accent-bg: #2c3a20;
++  --on-accent: #24301a;
+   --accent-ink: var(--on-accent);
+-  --accent-hover: #cef991;
+-  --sleep: #b9b4ff;
+-  --vital: #75dfcc;
++  --accent-hover: #ddf3ac;
++  --sleep: #b8b0ed;
++  --vital: #9ed5c2;
+   --danger: #ffada3;
+   --danger-bg: #332320;
+   --warning: #ebc27a;
+@@ -25,8 +25,13 @@
+   --glass-bar: color-mix(in srgb, var(--sidebar) 76%, transparent);
+   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
++  --sleep-awake:#d9d4b8;
++  --sleep-rem:#cfb8ed;
++  --sleep-light:#9a95d8;
++  --sleep-deep:#7566cf;
++  --sleep-unclassified:#a8a0bf;
+   --radius: 1rem;
+-  --sidebar-width: 13.75rem;
++  --sidebar-width: 12.5rem;
+   --content-gutter: clamp(1rem, 2.5vw, 2rem);
+   --content-max: 92rem;
+   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang TC", "Noto Sans TC", Inter, ui-sans-serif, system-ui, "Microsoft JhengHei", sans-serif;
+--- a/apps/web/src/styles/shell.css
++++ b/apps/web/src/styles/shell.css
+@@ -106,3 +106,11 @@
+ .sidebar nav a.active svg { color: var(--accent); }
+ .mobile-nav a.active, .mobile-more.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, var(--sidebar)); }
+ @media (min-width: 1400px) { .main-content { padding-block-start: 1.75rem; } }
++
++@media(max-width:760px){
++ .topbar{min-block-size:3.25rem;flex-wrap:nowrap}
++ .topbar-actions{flex:0 1 auto;min-inline-size:0}
++ .topbar-actions .sync-indicator{min-inline-size:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++ .topbar .mobile-heading{flex-shrink:0}
++}
++@media(max-width:400px){.topbar .mobile-brand-name{display:none}}
+--- a/packages/sync/client.ts
++++ b/packages/sync/client.ts
+@@ -108,7 +108,7 @@
+                     response = await this.request('/v1/sync/push', 'POST', { cursor, operations: selected.map(({ order, blocked, ...op }) => op) });
+                 } catch (e: any) {
+                     if (this.stopped) return;
+-                    if (!pushRecovered && ['CURSOR_EXPIRED', 'INVALID_CURSOR', 'SNAPSHOT_REQUIRED'].includes(e.code)) {
++                    if (!pushRecovered && ['CURSOR_EXPIRED', 'INVALID_CURSOR', 'CURSOR_OWNER', 'SNAPSHOT_REQUIRED'].includes(e.code)) {
+                         cursor = await this.snapshot(); changed = true;
+                         if (this.stopped || !cursor) return;
+                         pushRecovered = true;
+@@ -141,7 +141,7 @@
+                     catch (e: any) {
+                         if (this.stopped)
+                             return;
+-                        if (!recovered && ['CURSOR_EXPIRED', 'INVALID_CURSOR', 'SNAPSHOT_REQUIRED'].includes(e.code)) {
++                        if (!recovered && ['CURSOR_EXPIRED', 'INVALID_CURSOR', 'CURSOR_OWNER', 'SNAPSHOT_REQUIRED'].includes(e.code)) {
+                             cursor = await this.snapshot(); changed = true;
+                             if (this.stopped || !cursor) return;
+                             recovered = true;
+@@ -207,7 +207,7 @@
+             if (!this.stopped) {
+                 const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+                 const permanent = ['LOCAL_BATCH_INCOMPLETE', 'LOCAL_BATCH_TOO_LARGE'].includes(e.code) || e.status >= 400 && e.status < 500 && ![401, 408, 409, 425, 429].includes(e.status);
+-                const state = e.status === 401 ? 'auth' : offline ? 'offline' : 'failed';
++                const state = e.status === 401 || e.code === 'DEVICE_MISMATCH' ? 'auth' : offline ? 'offline' : 'failed';
+                 this.lastResult = { ...this.lastResult, state, retryable: state !== 'auth' && !permanent, error: e.code || 'SYNC_FAILED' };
+                 this.status(state === 'auth' ? '需重新登入' : offline ? '離線 · 已存本機' : permanent ? '同步失敗 · 需要處理' : '同步待重試');
+             }
+--- a/tests/sync.test.ts
++++ b/tests/sync.test.ts
+@@ -76,15 +76,15 @@
+     assert.deepEqual(statuses, ['同步中']);
+ });
+ 
+-test('Invalid, expired and old-epoch cursors recover through a snapshot while keeping blocked edits', async () => {
+-    for (const code of ['INVALID_CURSOR', 'CURSOR_EXPIRED', 'SNAPSHOT_REQUIRED']) {
++test('Invalid, expired, previous-device and old-epoch cursors recover through a snapshot while keeping blocked edits', async () => {
++    for (const code of ['INVALID_CURSOR', 'CURSOR_EXPIRED', 'CURSOR_OWNER', 'SNAPSHOT_REQUIRED']) {
+         const op = { ...operation(), blocked: 'existing-conflict' };
+         const requests: string[] = [], snapshots: any[] = [], statuses: string[] = [];
+         const repo = repository({ async pending() { return [op]; }, async snapshot(records, cursor) { snapshots.push({ records, cursor }); } });
+         const client = new SyncClient(repo, { async request(path) {
+             requests.push(path);
+             if (path.startsWith('/v1/sync/pull')) {
+-                if (!snapshots.length) throw Object.assign(Error(code), { code, status: 410 });
++                if (!snapshots.length) throw Object.assign(Error(code), { code, status: code === 'CURSOR_OWNER' ? 403 : 410 });
+                 return { changes: [], cursor: 'fresh-cursor', hasMore: false };
+             }
+             return { records: [], cursor: 'fresh-cursor' };
+@@ -195,16 +195,21 @@
+ });
+ 
+ test('Authentication failures require login without fetching an unauthenticated snapshot', async () => {
+-    const requests: string[] = [], statuses: string[] = [];
+-    let purges = 0;
+-    const client = new SyncClient(repository({ async purgeAccount() { purges++; } }), { async request(path) { requests.push(path); throw Object.assign(Error('Expired session'), { status: 401, code: 'UNAUTHENTICATED' }); } }, () => {}, v => statuses.push(v));
+-    await client.sync();
+-    assert.equal(requests.length, 1);
+-    assert.equal(statuses.at(-1), '需重新登入');
+-    assert.equal(purges, 0);
+-});
+-
+-test('A stale push snapshots first and replays the same pending IDs using the fresh epoch cursor', async () => {
++    for (const failure of [{ status: 401, code: 'UNAUTHENTICATED' }, { status: 403, code: 'DEVICE_MISMATCH' }]) {
++        const requests: string[] = [], statuses: string[] = [], pending = [operation()];
++        let purges = 0;
++        const repo = repository({ async pending() { return pending; }, async purgeAccount() { purges++; } });
++        const client = new SyncClient(repo, { async request(path) { requests.push(path); throw Object.assign(Error('Login required'), failure); } }, () => {}, v => statuses.push(v));
++        await client.sync();
++        assert.equal(requests.length, 1);
++        assert.equal(statuses.at(-1), '需重新登入');
++        assert.equal(client.lastResult.retryable, false);
++        assert.deepEqual(await repo.pending(), pending);
++        assert.equal(purges, 0);
++    }
++});
++
++for (const failure of [{ code: 'SNAPSHOT_REQUIRED', status: 410 }, { code: 'CURSOR_OWNER', status: 403 }]) test('A stale push (' + failure.code + ') snapshots first and replays the same pending IDs using the fresh cursor', async () => {
+     const op = operation(), blocked = { ...operation(), blocked: 'keep-conflict' };
+     let pending = [op, blocked], cursor = 'old-epoch';
+     const uploads: any[] = [], order: string[] = [], statuses: string[] = [];
+@@ -217,7 +222,7 @@
+     const client = new SyncClient(repo, { async request(path, _method, body) {
+         if (path === '/v1/sync/push') {
+             uploads.push(body); order.push('push');
+-            if (uploads.length === 1) throw Object.assign(Error('stale'), { code: 'SNAPSHOT_REQUIRED', status: 410 });
++            if (uploads.length === 1) throw Object.assign(Error('stale'), failure);
+             return { receipts: [{ opId: op.opId, status: 'applied' }] };
+         }
+         if (path.startsWith('/v1/sync/snapshot')) { order.push('snapshot'); return { records: [], cursor: 'new-epoch', snapshotId: id(), hasMore: false }; }

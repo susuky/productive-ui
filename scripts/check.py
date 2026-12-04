@@ -7,6 +7,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
+archived_errors = []
 skill = ROOT / "skills/productive-ui/SKILL.md"
 if not skill.exists():
     errors.append("Missing skills/productive-ui/SKILL.md")
@@ -32,7 +33,14 @@ def check_link(source, target):
         return
     path = (source.parent / unquote(parts.path)).resolve()
     if not path.exists():
-        errors.append(f"{source.relative_to(ROOT)}: broken link {target}")
+        message = f"{source.relative_to(ROOT)}: broken link {target}"
+        # Benchmark submissions are frozen evidence, including incomplete unused demos.
+        # Keep reporting their broken links; maintained product/skill links remain fatal.
+        relative = source.relative_to(ROOT).as_posix()
+        if relative.startswith(("docs/arena/candidates/", "docs/reviews/v08/blind-queue/")):
+            archived_errors.append(message)
+        else:
+            errors.append(message)
 
 for path in [*ROOT.glob("*.md"), *ROOT.glob("docs/**/*.md"), *ROOT.glob("skills/**/*.md")]:
     for target in re.findall(r"!?\[[^\]]*\]\(([^\s)]+)(?:\s+[^)]*)?\)", path.read_text()):
@@ -53,4 +61,7 @@ for path in ROOT.glob("docs/**/*.html"):
 if errors:
     print("\n".join(errors))
     sys.exit(1)
-print("Skill structure and local links passed.")
+print("Skill structure and maintained local links passed.")
+if archived_errors:
+    print(f"Retained {len(archived_errors)} broken links in frozen benchmark submissions:")
+    print("\n".join(archived_errors))

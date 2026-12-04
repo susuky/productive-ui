@@ -2,6 +2,8 @@
 
 ## Establish what deserves to survive
 
+Use this chapter after judging the rendered visual direction. A broad request to improve an ordinary existing app starts with [Art direction](art-direction.md) and [Typography](typography.md); then use the task observations below to improve how it works.
+
 Complete the ordinary task in the current product. Capture the screen, starting state, and result. Name the successful qualities concretely: stable list position, recognizable status colors, readable density, predictable editing, or a strong visual identity. Keep these as constraints for the next iteration.
 
 Start with the request's implied outcome. For a polished or world-class product, calibrate the next improvement using [Quality frontier](quality-frontier.md). Look for a missing capability or higher level of precision, not just a small reduction in spacing. “Make this excellent dashboard better” calls for finding a consequential opportunity and implementing it. Infer the relevant user and routine from the product, documentation, and available data. Ask for a missing fact only when it changes the task or implementation.
@@ -20,6 +22,8 @@ Explore the states that change those costs: a different selection, long content,
 | Interpreting a number by opening another view | Bring its unit, period, baseline, or owner into the current context | Correct interpretation without another lookup |
 | Losing momentum after saving | Keep the next meaningful action available where work ends | Continue without restoring filters, scroll, or selection |
 | An already clear screen feels unresolved | Adjust the specific type, alignment, rhythm, or state inconsistency | Coherent rendering in matched default and active views |
+
+A useful overview can conceal a costly destination. Follow its primary action and measure where the first editable row, readable paragraph or informative chart begins. Repeated titles, empty properties, unavailable metrics and utility rows often occupy the best part of a phone. Recompose around the current working object and attach optional information to an existing entry. On return, inspect every visible pane: it should show the same query, date or related set of objects.
 
 A sparse screen can benefit from more decision-relevant information. A dense screen can benefit from a stronger hierarchy with the same record count. Choose from the work observed.
 
@@ -57,6 +61,14 @@ Measure context switches or repeated task time under the same fixture. Inspect w
 
 ## Accept the gain and check its neighbors
 
-Compare baseline and candidate at the same viewport, content, scroll, and selection. Evaluate the stated outcome, visual completion, and behavior that was meant to survive. Repeat the changed path under its most relevant neighboring state.
+Compare baseline and candidate at the same viewport, content, scroll, and selection. Evaluate the stated outcome, visual completion, and behavior that was meant to survive. Repeat the changed path under its most relevant neighboring state. Finish a customization, then reload immediately; select a chart observation, then reach its actual record; open a result, then inspect the neighboring navigation scope. Confirm a failed service operation offers a recovery appropriate to the observed failure.
 
 If the expected benefit fails, revise the mechanism or restore the successful baseline and investigate the next grounded opportunity. If it succeeds, finish all touched states, update the compact [design context](design-systems.md), and report the change with its observed evidence. Keep further refinements tied to new observations. Repeat the most revealing path at a different viewport and during the adjacent task. For an external product, keep its upstream revision, the original workflow, and a scoped change that can be evaluated against the actual app.
+
+## Continue into a genuinely new improvement
+
+After the first accepted change, start the next request from the current working product. Reopen the same user's routine and inspect an adjacent decision: what they compare next, what they need after a return, or what they now repeat. A second round should have a new hypothesis and a new observed benefit. Replaying the first repair under a new name adds no value.
+
+Maintain a six-line product note: task, strengths, design direction, rejected route and reason, observed outcome, next open opportunity. Prefer code and actual observations whenever the note is stale. Keep historical choices available so a new agent can preserve the product's identity while challenging the next constraint.
+
+For example, round one may bring two values into a comparison view; round two may preserve the chosen comparison through a return; round three may let the user act on that comparison without reopening each item. Evaluate each on its own task and retain earlier successful behavior. Explore a different mechanism when two cosmetic refinements leave the same user cost.

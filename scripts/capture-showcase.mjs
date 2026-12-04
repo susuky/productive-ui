@@ -3,7 +3,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,extname} from 'node:path';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
-const root=resolve('docs'),out=resolve('.artifacts/v07-release');
+const root=resolve('docs'),out=resolve('.artifacts/v08-release');
 await mkdir(out,{recursive:true});
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2','.json':'application/json'};
 const server=createServer(async(req,res)=>{try{const u=new URL(req.url,'http://localhost');if(u.pathname==='/favicon.ico'){res.writeHead(204);res.end();return;}const p=resolve(root,'.'+decodeURIComponent(u.pathname)+(u.pathname.endsWith('/')?'index.html':''));const data=await readFile(p);res.writeHead(200,{'Content-Type':types[extname(p)]||'application/octet-stream'});res.end(data);}catch{res.writeHead(404);res.end();}});
@@ -13,7 +13,7 @@ const report={observedAt:new Date().toISOString(),browser:browser.version(),capt
 try{
  for(const [name,path,width,height,target]of[
  ['margin','/studies/margin/',1440,1000,'docs/assets/margin-desktop.jpg'],
- ['queue','/arena/candidates/queue-productive-ui-v07-1/',1200,780,'docs/assets/queue-feature.jpg'],
+ ['queue','/arena/candidates/queue-productive-ui-v08-1/',1200,780,'docs/assets/queue-feature.jpg'],
  ['home','/',1440,1000,'docs/assets/showcase.jpg'],
  ['home-phone','/',390,844,out+'/home-phone.jpg'],
  ['home-narrow','/',320,568,out+'/home-narrow.jpg'],
@@ -30,16 +30,17 @@ try{
   await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,name+' overflow');
   await page.screenshot({path:target,...(target.endsWith('.jpg')?{quality:90}:{})});
+  if(name==='margin')await page.locator('.hero-art').screenshot({path:'docs/assets/margin-v08-feature.jpg',quality:94});
   report.captures.push({name,viewport:{width,height},file:target});
   if(name.startsWith('squoosh')){
    await page.getByRole('button',{name:'Before',exact:true}).click();
-   assert.match(await page.locator('#study-image').getAttribute('src'),/before-photo/);
+   assert.match(await page.locator('#study-image').getAttribute('src'),/before-.*-settings/);
    if(width<760)await page.getByRole('combobox',{name:'Viewport',exact:true}).selectOption('desktop');
    else await page.getByRole('button',{name:'Phone',exact:true}).click();
    await page.getByRole('button',{name:'After',exact:true}).click();
    await page.reload();
    await page.locator('#study-image').waitFor();
-   assert.match(await page.locator('#study-image').getAttribute('src'),new RegExp('refined-photo-'+(width<760?'desktop':'phone')));
+   assert.match(await page.locator('#study-image').getAttribute('src'),new RegExp('accessibility-finish/after-'+(width<760?'desktop':'phone')+'\\.jpg$'));
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,name+' comparison overflow');
   }
   await ctx.close();

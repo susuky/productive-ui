@@ -1,0 +1,342 @@
+diff --git a/src/client/lazy-app/Compress/Options/index.tsx b/src/client/lazy-app/Compress/Options/index.tsx
+--- a/src/client/lazy-app/Compress/Options/index.tsx
++++ b/src/client/lazy-app/Compress/Options/index.tsx
+@@ -1,4 +1,4 @@
+-import { h, Component } from 'preact';
++import { h, Component, Fragment } from 'preact';
+ 
+ import * as style from './style.css';
+ import 'add-css:./style.css';
+@@ -17,7 +17,7 @@
+ import Select from './Select';
+ import { Options as QuantOptionsComponent } from 'features/processors/quantize/client';
+ import { Options as ResizeOptionsComponent } from 'features/processors/resize/client';
+-import { ImportIcon, SaveIcon, SwapIcon } from 'client/lazy-app/icons';
++import { ImportIcon, SaveIcon, SwapIcon, Arrow } from 'client/lazy-app/icons';
+ 
+ interface Props {
+   index: 0 | 1;
+@@ -34,6 +34,7 @@
+ }
+ 
+ interface State {
++  editOpen: boolean;
+   supportedEncoderMap?: PartialButNotUndefined<typeof encoderMap>;
+   leftSideSettings?: string | null;
+   rightSideSettings?: string | null;
+@@ -63,6 +64,7 @@
+ 
+ export default class Options extends Component<Props, State> {
+   state: State = {
++    editOpen: false,
+     supportedEncoderMap: undefined,
+     leftSideSettings: localStorage.getItem('leftSideSettings'),
+     rightSideSettings: localStorage.getItem('rightSideSettings'),
+@@ -147,13 +149,69 @@
+     this.props.onImportSideSettingsClick(this.props.index);
+   };
+ 
++  private toggleEdit = () => {
++    this.setState({ editOpen: !this.state.editOpen }, () => {
++      // Return to the first relevant control when the edit section changes.
++      if (this.props.mobileView)
++        (this.base as HTMLElement).parentElement!.scrollTop = 0;
++    });
++  };
++
+   render(
+-    { source, encoderState, processorState }: Props,
+-    { supportedEncoderMap }: State,
++    { source, encoderState, processorState, mobileView, index }: Props,
++    { supportedEncoderMap, editOpen }: State,
+   ) {
+     const encoder = encoderState && encoderMap[encoderState.type];
+     const EncoderOptionComponent =
+       encoder && 'Options' in encoder ? encoder.Options : undefined;
++
++    const editId = 'image-edits-' + index;
++    const edits = [
++      processorState.resize.enabled ? 'Resize' : '',
++      processorState.quantize.enabled ? 'Palette' : '',
++    ]
++      .filter(Boolean)
++      .join(', ');
++    const editTools = (
++      <Fragment>
++        <button
++          class={style.copyOverButton}
++          title="Copy settings to other side"
++          onClick={this.onCopyToOtherSideClick}
++        >
++          <SwapIcon />
++        </button>
++        <button
++          class={style.saveButton}
++          title="Save side settings"
++          onClick={this.onSaveSideSettingClick}
++        >
++          <SaveIcon />
++        </button>
++        <button
++          class={
++            style.importButton +
++            ' ' +
++            (!this.state.leftSideSettings && this.props.index === 0
++              ? style.buttonOpacity
++              : '') +
++            ' ' +
++            (!this.state.rightSideSettings && this.props.index === 1
++              ? style.buttonOpacity
++              : '')
++          }
++          title="Import saved side settings"
++          onClick={this.onImportSideSettingsClick}
++          disabled={
++            // Disabled if this side's settings haven't been saved
++            (!this.state.leftSideSettings && this.props.index === 0) ||
++            (!this.state.rightSideSettings && this.props.index === 1)
++          }
++        >
++          <ImportIcon />
++        </button>
++      </Fragment>
++    );
+ 
+     return (
+       <div
+@@ -163,51 +221,40 @@
+           (encoderState ? '' : style.originalImage)
+         }
+       >
++        {mobileView && (
++          <h3 class={style.optionsTitle + ' ' + style.mobileTitle}>
++            <div class={style.titleAndButtons}>
++              {(!editOpen || !encoderState) && <span>Compress</span>}
++              {encoderState && (
++                <button
++                  type="button"
++                  class={style.editDisclosure}
++                  aria-label={
++                    edits ? 'Edit image, ' + edits + ' enabled' : 'Edit image'
++                  }
++                  aria-controls={editId}
++                  aria-expanded={editOpen}
++                  onClick={this.toggleEdit}
++                >
++                  Edit
++                  {edits && (
++                    <span class={style.editsApplied} aria-hidden="true" />
++                  )}
++                  <Arrow />
++                </button>
++              )}
++              {encoderState && editOpen && editTools}
++            </div>
++          </h3>
++        )}
+         <Expander>
+           {!encoderState ? null : (
+-            <div>
+-              <h3 class={style.optionsTitle}>
+-                <div class={style.titleAndButtons}>
+-                  Edit
+-                  <button
+-                    class={style.copyOverButton}
+-                    title="Copy settings to other side"
+-                    onClick={this.onCopyToOtherSideClick}
+-                  >
+-                    <SwapIcon />
+-                  </button>
+-                  <button
+-                    class={style.saveButton}
+-                    title="Save side settings"
+-                    onClick={this.onSaveSideSettingClick}
+-                  >
+-                    <SaveIcon />
+-                  </button>
+-                  <button
+-                    class={
+-                      style.importButton +
+-                      ' ' +
+-                      (!this.state.leftSideSettings && this.props.index === 0
+-                        ? style.buttonOpacity
+-                        : '') +
+-                      ' ' +
+-                      (!this.state.rightSideSettings && this.props.index === 1
+-                        ? style.buttonOpacity
+-                        : '')
+-                    }
+-                    title="Import saved side settings"
+-                    onClick={this.onImportSideSettingsClick}
+-                    disabled={
+-                      // Disabled if this side's settings haven't been saved
+-                      (!this.state.leftSideSettings &&
+-                        this.props.index === 0) ||
+-                      (!this.state.rightSideSettings && this.props.index === 1)
+-                    }
+-                  >
+-                    <ImportIcon />
+-                  </button>
+-                </div>
+-              </h3>
++            <div id={editId} hidden={mobileView && !editOpen}>
++              {!mobileView && (
++                <h3 class={style.optionsTitle}>
++                  <div class={style.titleAndButtons}>Edit{editTools}</div>
++                </h3>
++              )}
+               <label class={style.sectionEnabler}>
+                 Resize
+                 <Toggle
+@@ -248,11 +295,12 @@
+           )}
+         </Expander>
+ 
+-        <h3 class={style.optionsTitle}>Compress</h3>
++        {!mobileView && <h3 class={style.optionsTitle}>Compress</h3>}
+ 
+         <section class={`${style.optionOneCell} ${style.optionsSection}`}>
+           {supportedEncoderMap ? (
+             <Select
++              aria-label="Compression format"
+               value={encoderState ? encoderState.type : 'identity'}
+               onChange={this.onEncoderTypeChange}
+               large
+diff --git a/src/client/lazy-app/Compress/Options/style.css b/src/client/lazy-app/Compress/Options/style.css
+--- a/src/client/lazy-app/Compress/Options/style.css
++++ b/src/client/lazy-app/Compress/Options/style.css
+@@ -1,7 +1,7 @@
+ .options-scroller {
+   --horizontal-padding: 15px;
+   border-radius: var(--scroller-radius);
+-  overflow: hidden;
++  overflow: clip;
+ 
+   /* At smaller widths, the multi-panel handles the scrolling */
+   @media (min-width: 600px) {
+@@ -156,3 +156,61 @@
+     opacity: 0.5;
+   }
+ }
++
++/* Keep occasional image edits in the existing phone header. */
++.mobile-title {
++  padding: 0 10px 0 var(--horizontal-padding);
++
++  .title-and-buttons {
++    align-items: center;
++    gap: 4px;
++  }
++
++  .title-button {
++    width: 36px;
++    height: 44px;
++    display: grid;
++    place-items: center;
++  }
++}
++
++.edit-disclosure {
++  composes: unbutton from global;
++  display: flex;
++  align-items: center;
++  justify-self: start;
++  min-width: 64px;
++  min-height: 44px;
++  gap: 8px;
++  padding: 0 8px;
++  color: inherit;
++  font: inherit;
++  border-radius: 4px;
++
++  svg {
++    width: 10px;
++    height: 10px;
++    fill: currentColor;
++    transform: none;
++  }
++
++  &[aria-expanded='true'] svg {
++    transform: rotate(180deg);
++  }
++
++  &:focus-visible {
++    outline: 2px solid currentColor;
++    outline-offset: -3px;
++  }
++
++  &:hover {
++    background: #0001;
++  }
++}
++
++.edits-applied {
++  width: 5px;
++  height: 5px;
++  border-radius: 50%;
++  background: currentColor;
++}
+diff --git a/src/client/lazy-app/Compress/style.css b/src/client/lazy-app/Compress/style.css
+--- a/src/client/lazy-app/Compress/style.css
++++ b/src/client/lazy-app/Compress/style.css
+@@ -3,9 +3,10 @@
+   height: 100%;
+   contain: strict;
+   display: grid;
+-  grid-template-rows: max-content 1fr;
++  grid-template-rows: max-content minmax(128px, 1fr) minmax(0, max-content);
+   grid-template-areas:
+     'header'
++    'preview'
+     'opts';
+ 
+   --options-radius: 7px;
+@@ -26,6 +27,7 @@
+   max-width: 400px;
+   margin: 0 auto;
+   width: calc(100% - 60px);
++  min-height: 0;
+   max-height: 100%;
+   overflow: hidden;
+   grid-area: opts;
+@@ -92,6 +94,7 @@
+ 
+   & > :nth-child(2) {
+     order: 1;
++    scroll-padding-top: 44px;
+   }
+ 
+   & > :nth-child(3) {
+@@ -100,6 +103,7 @@
+ 
+   & > :nth-child(4) {
+     order: 3;
++    scroll-padding-top: 44px;
+   }
+ }
+ 
+diff --git a/src/client/lazy-app/Compress/Output/style.css b/src/client/lazy-app/Compress/Output/style.css
+--- a/src/client/lazy-app/Compress/Output/style.css
++++ b/src/client/lazy-app/Compress/Output/style.css
+@@ -176,7 +176,6 @@
+   image-rendering: pixelated;
+ }
+ 
+-
+ .fit-button {
+   composes: first-button;
+   width: 56px;
+@@ -209,3 +208,13 @@
+     min-width: 44px;
+   }
+ }
++
++/* Keep the comparison divider inside the visible phone preview. */
++@media (max-width: 599px) {
++  .two-up {
++    position: relative;
++    inset: auto;
++    grid-area: preview;
++    min-height: 0;
++  }
++}

@@ -1,0 +1,133 @@
+---
+name: productive-ui
+description: >-
+  Design and build polished, distinctive, working interfaces from a plain-language request. Use to create a website or app from scratch, improve an existing product, refine an already excellent interface, design systems and components, or review UI/UX and frontend quality. Covers visual direction, interaction, accessibility, responsive implementation, charts, diagrams, and browser verification. Takes design decisions for users who have no design background.
+---
+
+# Productive UI
+
+Act as the product's design engineer: discover what would improve the experience, choose a visual direction, implement it, and evaluate the result through use. Turn the user's intent into a finished experience at the standard of excellent professional product design and frontend engineering. The user can start with an idea, a working app, or an already exceptional app and ask in ordinary language. Take responsibility for decisions, implementation, and the task someone can complete. The user judges the result, not design terminology.
+
+Make the first view worth looking at. Put the product's actual value on screen: a compelling object, a revealing comparison, a beautifully legible workspace, or a distinctive piece of imagery. Give it one memorable compositional decision and an immediately discoverable action. Carry that quality through use. For substantial creation, redesign, or a request for world-class quality, use [Quality frontier](references/quality-frontier.md); establish a relevant high-quality comparison and finish the strongest direction.
+
+## Take the brief, then do the work
+
+Read the project's instructions and inspect its framework, routes, components, tokens, assets, and data. Open an existing interface and attempt its main task. For a new product, infer a sensible audience, content structure, and first useful journey from the request.
+
+A person should be able to say “build this” or “make this better.” Choose typography, composition, palette, interaction, and implementation yourself. Ask only for a missing fact that would change the product: who it serves, an essential capability, a brand restriction, or an irreversible action. Use a strong default for ordinary design choices. Keep process notes out of the product UI.
+
+Translate the request into a short working brief in existing development notes:
+
+**Person and goal → useful first action → completed result → device → things that must survive.**
+
+Inspect available browser and build tools early. Establish a working preview using the project's normal command. Keep active services and real user work intact; use fixtures or an isolated test instance for changes that could disturb them.
+
+## Choose the entry point
+
+| Starting point | Do first | Deliver |
+|---|---|---|
+| New product | Choose a content-led visual direction and build the main journey end to end | A coherent identity, real controls, responsive states, and a useful completed result |
+| Existing product | Use it, find the consequential friction, and extract what already works | An improved flow that belongs to the product, with matched before/after evidence |
+| Mature, polished product | Follow a demanding real task through adjacent states and repeated use | A specific gain in comprehension, control, continuity, accessibility, or speed, with its tradeoffs checked |
+
+For a **review**, report prioritized findings with steps and visible consequences. For **build / improve**, implement the authorized changes. For **every screen / full pass**, follow all requested routes, dialogs, controls, chart states, and recovery paths; opening a page starts its review.
+
+Read [Art direction](references/art-direction.md) for a new visual direction, [Refinement](references/refinement.md) for an existing strong product, and [Frontend engineering](references/frontend-engineering.md) for implementation. Load other chapters only when they change a decision.
+
+Scale the work yourself. A local fix inherits the visual system and gets its affected-flow replay. A new flow gets a complete representative slice and adjacent-state checks. A new identity or broad redesign gets reference inspection, competing compositions, and an independent final pass when available. Do not make the user select a mode or read a process report. Load the core and the chapters needed for the current decision; keep ordinary iteration inside the implementation.
+
+## Make the direction concrete
+
+Identify the object the person came for: a document, course, product, record, message, trend, or creative work. Give it the strongest visual position. Choose the composition from the task:
+
+| Job | Composition to investigate | Quality to protect |
+|---|---|---|
+| Discover or decide | Editorial sequence, product specimen, comparison, compelling imagery | Meaningful first impression and an obvious next step |
+| Read or learn | Comfortable measure, clear progression, examples near the explanation | Reading rhythm, understanding, and return to place |
+| Operate repeatedly | Stable navigation, scannable records, contextual detail | Recognition, frequent actions, and safe repetition |
+| Create | Spacious canvas, tools near the selection, contextual properties | Uninterrupted work, undo, saving, and resuming |
+| Monitor | Exceptions, time context, legible trends, reachable detail | Correct interpretation and investigation |
+| Glance or act on mobile | One clear decision and the next relevant action | Touch, legibility, safe areas, and short paths |
+
+For a new identity or a requested redesign, state a concrete visual thesis in development notes: primary object, dominant visual move, supporting type/material, and next action. Render two small, materially different compositions using the same real content and viewport. A representative region is enough to compare; keep these as development previews. Change hierarchy, framing, type character, imagery, or interaction; an accent-color swap is one composition. Inspect both at normal viewing size and as thumbnails. Choose the one whose purpose, character, and first action survive that glance, then carry its grammar through the journey. If neither has a clear focal point or recognizable character, change composition or the main asset before polishing details. A local fix should inherit the existing direction.
+
+Set a small visual grammar: type roles, spacing rhythm, semantic colors, surface hierarchy, control geometry, and motion behavior. When choosing new type roles, read [Typography](references/typography.md); for a new palette, read [Color](references/color.md). For a new app or changes spanning screens, use [Design systems](references/design-systems.md) to carry these decisions into shared code. A local refinement inherits the existing rules. Use one or two distinctive decisions with a reason specific to the product. Give details the same care as the hero: selected rows, menus, inline errors, empty results, and long names.
+
+## Challenge the solution before polishing it
+
+For substantial work, name the user's next decision and the information or action they currently have to reconstruct. Compare a focused refinement with a different way of doing that work. Examples: align two records instead of making the user remember them; show daily totals as a rhythm of bars instead of a decorative curve; connect a note to its source instead of adding another navigation panel.
+
+Render the alternatives with identical real content. Choose by what someone can understand and accomplish, then by visual character. If two iterations only change spacing, color, or radii while the same task cost remains, revisit the representation or interaction. Keep existing strengths as constraints. Make the first useful result visible in the first frame; preserve room for it on a short phone.
+
+Use an excellent relevant product or supplied reference as an external design anchor. Inspect the exact screen and important state. Record one concrete craft standard to match and one task advantage this product should create. Compare actual views side by side at normal size, then as thumbnails. Judge both the entry and an active state. A passing audit opens the visual review; the review must identify the strongest remaining reason to prefer the reference and address it.
+
+## Evolve the product across requests
+
+For “make this better” or “keep improving,” find the next worthwhile change yourself. Inspect a recurring journey, its difficult state, and what happens when the person returns. Rank the observed opportunities by consequence and recurrence; implement the one with the clearest useful gain. Preserve the current identity unless its structure causes the problem.
+
+Keep a compact decision note in the project's existing documentation: user task, successful qualities, chosen direction, rejected alternative and reason, observed gain, next open opportunity. On the next request, inspect the current product and refresh that note. Use it to avoid rediscovering solved problems and repeating rejected ideas. Ordinary evolution should add a useful capability, remove a remembered value or context switch, improve understanding, or make repeated work more immediate.
+
+Check the proposed gain on the same fixture and task before and after. Retest neighboring actions. Keep the change when it improves the intended outcome and preserves the strengths. Finish an accepted improvement before exploring another; do not make users manage an optimization loop.
+
+## Build one complete slice
+
+Make the main journey work before expanding it across screens. Preserve the framework's routing, data model, accessible primitives, and successful components. Use actual project data where authorized and original realistic fixtures where needed.
+
+Connect every visible action to its outcome. Put choices next to the object they affect; use the product's nouns and verbs. Show saved or sent state after the relevant storage or service confirms it. Retain useful input on failure. Place success, error, and Undo feedback beside its action in the active layout. Inside a dialog or sheet, keep feedback in its content or action area so Save, Retry, Close, and navigation remain visible and independently clickable on a short phone.
+
+Keep the user's place through navigation: selection, filters, drafts, focus, and scroll at the scope the task needs. Provide a visible route for occasional actions and a fast path for repeated work. Keyboard shortcuts accompany discoverable controls. Accepting a Chinese, Japanese, or Korean composition must not submit the form.
+
+Use layout to explain the interface. Reclaim unnecessary framing before shrinking content. Group related controls, remove repeated headings, and keep units, scope, labels, and recovery messages. A secondary action with an existing entry point gets no separate permanent row. Adapt multi-pane views into useful single-pane journeys when their content stops fitting.
+
+For a new project, choose the smallest stack that supports the requested interactions. Use installed tools and real assets. Keep unavailable services visible as an honest next step; local drafts, downloads, and preferences should actually work. Define state transitions before wiring async effects. See [Frontend engineering](references/frontend-engineering.md).
+
+## Inspect the finish, then refine it
+
+Open the rendered interface at normal viewing size. Make a short first-impression pass before reading your implementation notes: identify what this is, the dominant object, the action to take, and the visual detail worth remembering. Inspect the first desktop and phone frames. A page that needs explanatory copy to reveal its hierarchy needs another composition pass. Judge the page before zooming into details:
+
+- **Hierarchy:** the main object and next action are immediately recognizable.
+- **Character:** the type, imagery, geometry, and color belong to this product.
+- **Rhythm:** alignment and spacing express relationships, including dense and empty regions.
+- **States:** focused, selected, loading, error, saved, and disabled controls remain legible and intentional.
+- **Adaptation:** narrow layouts preserve the journey; short viewports and the software keyboard keep its next action reachable.
+- **Behavior:** repeated actions feel immediate, transitions can be interrupted, and content remains stable as it loads.
+
+Use [Art direction's repair table](references/art-direction.md#repair-the-specific-visual-failure) to turn a weak visual impression into a concrete change. Name the weakest visible region and fix its actual cause. For example, replace repeated generic cards with a meaningful reading order; give ambiguous editable text a recognizable control; move a detached action to its object; align related values before reducing font size. Reopen the same state after each repair. For a substantial design, compare the actual finished views and tasks against the chosen quality references. A neat first version is a draft until its most consequential gaps have been addressed. Inspect the experience without your implementation notes; if its strongest competing design would still be preferable for the intended task, identify why, make the next change and repeat. Finish when the requested journey passes, the visual direction is coherent, and further changes are genuine preference choices or require new product intent.
+
+For an already excellent interface, investigate [Refinement](references/refinement.md) and [Quality frontier](references/quality-frontier.md): repeated work, information comparison, long content, history, interruption, touch, keyboard, and rendering cost often reveal the next improvement. Keep a change when it produces a visible or observed gain while preserving the product's strengths.
+
+## Verify through the interface
+
+Replay the original task using visible controls and inspect the actual result. Check the states the feature exposes: populated, empty, filtered-empty, pending, failure, and saved. Include navigation and return, refresh or reopen, undo or correction, long content, keyboard transitions that disable or replace controls, and the supported narrow layout. For storage changes, exercise the app's actual failed-write path and check browser errors.
+
+For web work, run [auditInterface](scripts/audit-interface.mjs) on default and active states; resolve relevant findings and inspect manual paint cases. Use [measureWorkspace](scripts/measure-workspace.mjs) with explicit selectors when space or visible records matter. Read its geometric and coverage methods before making visibility claims. Use traces or repeated timed tasks for speed claims. For charts, read [Charts](references/charts.md) before choosing a visual encoding; derive summaries, selected observations, detail routes and exports from the same data scope.
+
+Compare the same content, viewport, zoom, selection, scroll, and settled fonts/data. Judge meaningful outcomes: correct completion, readable content, retained context, action count, response time, or finished visual composition. Give task success and visual quality separate verdicts; both must pass for a finished delivery.
+
+For a substantial delivery, make a cold review of the actual interface: start without instructions and perform the task, then inspect the rendered work beside its reference or baseline. If another reviewer is available, start a fresh context with only the ordinary-language task, running result and required setup. Give them your diagnosis and previous scores only after their first observations. Ask whether they would choose this result over the relevant alternative, and what specifically prevents that choice. Fix observed regressions and replay the failing path. Add a focused regression test when it protects meaningful behavior. For controlled skill comparisons, use [Evaluation](references/evaluation.md).
+
+## Reference shelf
+
+| Decision | Read |
+|---|---|
+| Calibrate against excellent products, raise the quality ceiling | [Quality frontier](references/quality-frontier.md) |
+| Visual identity, compositions, imagery, worked transformations | [Art direction](references/art-direction.md) |
+| Improve an already strong experience | [Refinement](references/refinement.md) |
+| Components, state, async work, performance, browser delivery | [Frontend engineering](references/frontend-engineering.md) |
+| Type scale, font character, CJK, numeric alignment | [Typography](references/typography.md) |
+| Semantic palettes, contrast, dark mode, state colors | [Color](references/color.md) |
+| Workspace, density, responsive panes, composition | [Layout](references/layout.md) |
+| Forms, selection, drafts, touch, persistence, undo | [Interaction](references/interaction.md) |
+| Feedback, transitions, direct manipulation, reduced motion | [Motion](references/motion.md) |
+| Tokens, components, persisted design context | [Design systems](references/design-systems.md) |
+| Web, desktop, Apple, Android, Wear OS | [Platforms](references/platforms.md) |
+| Trends, scales, units, missing data, export scope | [Charts](references/charts.md) |
+| Architecture, flow, editable diagrams, export | [Diagrams](references/diagrams.md) |
+| Focus, names, contrast, input, enlargement | [Accessibility](references/accessibility.md) |
+| Route exploration and workflow regression | [Review](references/review.md) |
+| Workspace geometry and action sequences | [Measurement](references/measure.md) |
+| Matched comparisons and independent review | [Evaluation](references/evaluation.md) |
+
+## Deliver the useful result
+
+Lead with the working preview and what someone can now do. Show the selected visual direction, the consequential improvements, matched evidence when a baseline exists, and checks actually completed. Keep technical details with the changes. Give the user a short next action in their own language; ordinary use should require no design vocabulary.
