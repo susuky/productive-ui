@@ -2,7 +2,7 @@
 
 The release joins visual direction, working product behavior and repeatable evidence. Independent agents opened the actual desktop and phone interfaces, completed the declared tasks and retested concrete repairs. Visual criteria carry 50 of the 100 case points.
 
-[Review rubric](../../design-quality-rubric.md) · [Fresh installed-skill experiment](../../studies/festival/experiment.md) · [Installation record](../../installation-check.json)
+[Review rubric](../../design-quality-rubric.md) · [Repository adoption review](repository-review.md) · [Public-site verification](publication-check.json) · [Fresh installed-skill experiment](../../studies/festival/experiment.md) · [Installation record](../../installation-check.json)
 
 ## Case results
 
@@ -42,6 +42,7 @@ Afterimage has its own [fresh-agent review](festival-review.md): **92/100 initia
 | Squoosh | 12 app/fixture/viewport cases, real JPEG/WebP downloads, keyboard settings, ordinary-host replay | [Current study](../../studies/squoosh/v07/README.md) |
 | Learning apps | 7 Hub, 6 System Design and 6 DSA focused journeys; 12 existing reader continuity cases | [Independent learning review](learning-review.md) |
 | Afterimage | Complete programme, overlaps, conflict resolution, persistence, keyboard and storage recovery at three sizes | [Fresh trial](../../studies/festival/experiment.md) |
+| Published website | 106/106 site responses; deployed Queue font, filter and keyboard save retakes | [Public check](publication-check.json) · [Browser captures](evidence/publication/README.md) |
 
 Run the repository suite with BROWSER_CHANNEL=chromium npm test after installing the documented Playwright browser. Existing-product patches include their own source baseline and replay setup. The case viewer uses the final matched captures; reviewer folders preserve the initial failed states and the later retests.
 
