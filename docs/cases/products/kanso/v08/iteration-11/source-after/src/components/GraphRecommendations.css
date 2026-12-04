@@ -1,0 +1,37 @@
+.ks-recommendation { border-block-start: 1px solid var(--border); padding-block: 3px; }
+.ks-recommendation .ks-neighbor-row { border: 0; }
+.ks-recommendation .ks-neighbor-row > button:not(.ks-neighbor-note) { flex: 0 0 32px; min-inline-size: 32px; min-block-size: 32px; display: grid; place-items: center; border-radius: 6px; }
+.ks-recommendation .ks-neighbor-row > button:not(.ks-neighbor-note):hover { color: var(--accent); background: var(--hover); }
+.ks-recommendation-evidence { padding: 0 8px 7px; }
+.ks-recommendation-evidence > summary { font-size: 11px; color: var(--muted); cursor: pointer; padding: 2px 0 !important; }
+.ks-recommendation-evidence blockquote { margin: 7px 0; padding: 3px 8px; border-inline-start: 2px solid var(--border); font-size: 13px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.ks-recommendation-evidence blockquote small { display: block; color: var(--muted); font-size: 11px; }
+.ks-suggestion-undo { display: flex; align-items: center; gap: 8px; padding: 6px 8px; font-size: 12px; }
+.ks-suggestion-undo span { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.ks-suggestion-undo button { color: var(--accent); padding: 5px; }
+@media (pointer: coarse), (max-width: 760px) { .ks-recommendation .ks-neighbor-row > button:not(.ks-neighbor-note) { flex-basis: 44px; min-inline-size: 44px; min-block-size: 44px; } .ks-recommendation-evidence > summary { min-block-size: 44px; display: flex; align-items: center; } }
+
+.ks-recommendation-status { padding: 6px 8px; margin: 0; color: var(--muted); font-size: 12px; }
+
+.ks-graph-recommendations > summary { display: flex; align-items: center; gap: 7px; list-style: none; }
+.ks-graph-recommendations > summary::-webkit-details-marker { display: none; }
+.ks-graph-recommendations > summary .connection-chevron { margin-inline-start: auto; flex: none; transition: transform 120ms; }
+.ks-graph-recommendations[open] > summary .connection-chevron { transform: rotate(90deg); }
+.connection-preview { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; min-inline-size: 0; flex: 1; }
+.ks-recommendation .ks-neighbor-note { display: flex; gap: 8px; align-items: flex-start; }
+.ks-recommendation .ks-neighbor-note > svg { flex: none; margin-block-start: 3px; color: var(--muted); }
+.ks-recommendation .ks-neighbor-note > span { flex: 1; min-inline-size: 0; }
+.ks-recommendation .ks-neighbor-note > span > small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.5; }
+.ks-recommendation .ks-neighbor-row > button:has(.recommendation-connect-label) { display: inline-flex; gap: 4px; flex-basis: auto; padding-inline: 7px; color: var(--accent); font-size: 12px; white-space: nowrap; }
+@media (max-width: 760px), (pointer: coarse) {
+ .ks-recommendation .ks-neighbor-row > button { min-block-size: 44px; }
+ .ks-graph-recommendations > summary, .ks-recommendation-evidence > summary { min-block-size: 44px; }
+ .ks-suggestion-undo button { min-block-size: 44px; min-inline-size: 44px; }
+}
+
+.ks-recommendation-items { container-type: inline-size; }
+@container (max-width: 360px) {
+ .ks-graph-recommendations .ks-recommendation .ks-neighbor-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; }
+ .ks-recommendation .ks-neighbor-row > .ks-neighbor-note { grid-column: 1 / -1; inline-size: 100%; }
+ .ks-recommendation .ks-neighbor-row > button:has(.recommendation-connect-label) { grid-column: 2; }
+}

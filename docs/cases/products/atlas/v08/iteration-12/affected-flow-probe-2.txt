@@ -1,0 +1,10 @@
+PASS period legend follows actual 7/30-day block semantics
+PASS custom draft opens with field focus; invalid range is disabled; Escape restores trigger without navigation
+PASS Enter applies exact custom dates and closes editor at its existing trigger
+PASS custom applied chart is fully visible and sampled reachable at 390x640
+PASS keyboard and touch select the exact source-day value; selection survives resize
+Traceback (most recent call last):
+  File "/home/nvidia/ping/training-atlas/tests/hrv-range-reading.browser.py", line 87, in <module>
+    assert 'date=2026-11-21' in p.url and 'from=2026-11-21' in p.url and 'to=2026-11-21' in p.url, {'actual':p.url,'href':sleep_href,'selected':selected,'reading':reading}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'actual': 'http://127.0.0.1:3015/#/body/sleep?metric=weight&source=preferred&days=custom&from=2026-11-21&to=2026-11-21&returnTo=%2Fbody%2Fnight%3Fdate%3D2026-12-03%26days%3Dcustom%26from%3D2026-11-20%26to%3D2026-12-03%26metric%3Dhrv%26selected%3D2026-11-21', 'href': '#/body/sleep?date=2026-11-21&days=custom&from=2026-11-21&to=2026-11-21&returnTo=%2Fbody%2Fnight%3Fdate%3D2026-12-03%26days%3Dcustom%26from%3D2026-11-20%26to%3D2026-12-03%26metric%3Dhrv%26selected%3D2026-11-21', 'selected': 'http://127.0.0.1:3015/#/body/night?date=2026-12-03&days=custom&from=2026-11-20&to=2026-12-03&metric=hrv&selected=2026-11-21', 'reading': '2026/11/21\n64.1 ms\n\n清晨7:00'}

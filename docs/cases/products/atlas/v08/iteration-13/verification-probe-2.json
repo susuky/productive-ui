@@ -1,0 +1,563 @@
+{
+  "started_at": "2026-12-04T21:54:16.385608+00:00",
+  "checks": [
+    {
+      "name": "keyboard search and exact metric selection",
+      "passed": true,
+      "observed": {
+        "query": "握力",
+        "checked": true,
+        "results": 1
+      }
+    },
+    {
+      "name": "clear and empty results preserve selection and return focus",
+      "passed": true,
+      "observed": {
+        "catalog_count": 31,
+        "selected": [
+          "training",
+          "sleep",
+          "weight",
+          "hrv",
+          "rhr",
+          "grip_strength",
+          "vo2max"
+        ]
+      }
+    },
+    {
+      "name": "selected metric survives Done and immediate reload",
+      "passed": true,
+      "observed": {
+        "grip": true
+      }
+    },
+    {
+      "name": "keyboard menu, move, width and hidden block survive immediate reload",
+      "passed": true,
+      "observed": [
+        {
+          "id": "workout",
+          "width": "6"
+        },
+        {
+          "id": "sleep",
+          "width": "6"
+        },
+        {
+          "id": "recovery",
+          "width": "3"
+        },
+        {
+          "id": "hrv",
+          "width": "3"
+        },
+        {
+          "id": "rhr",
+          "width": "3"
+        },
+        {
+          "id": "quick",
+          "width": "6"
+        },
+        {
+          "id": "energy",
+          "width": "6"
+        },
+        {
+          "id": "hrv-trend",
+          "width": "6"
+        },
+        {
+          "id": "timeline",
+          "width": "6"
+        },
+        {
+          "id": "strength",
+          "width": "6"
+        },
+        {
+          "id": "metric:weight",
+          "width": "3"
+        },
+        {
+          "id": "training-trend",
+          "width": "6"
+        },
+        {
+          "id": "recent-training",
+          "width": "6"
+        }
+      ]
+    },
+    {
+      "name": "cancel preserves saved order and widths",
+      "passed": true,
+      "observed": [
+        {
+          "id": "workout",
+          "width": "6"
+        },
+        {
+          "id": "sleep",
+          "width": "6"
+        },
+        {
+          "id": "recovery",
+          "width": "3"
+        },
+        {
+          "id": "hrv",
+          "width": "3"
+        },
+        {
+          "id": "rhr",
+          "width": "3"
+        },
+        {
+          "id": "quick",
+          "width": "6"
+        },
+        {
+          "id": "energy",
+          "width": "6"
+        },
+        {
+          "id": "hrv-trend",
+          "width": "6"
+        },
+        {
+          "id": "timeline",
+          "width": "6"
+        },
+        {
+          "id": "strength",
+          "width": "6"
+        },
+        {
+          "id": "metric:weight",
+          "width": "3"
+        },
+        {
+          "id": "training-trend",
+          "width": "6"
+        },
+        {
+          "id": "recent-training",
+          "width": "6"
+        }
+      ]
+    },
+    {
+      "name": "narrow device and actual sync remain reachable through existing entries",
+      "passed": true,
+      "observed": {
+        "more_destination": "#/settings/galaxy-watch",
+        "device_dialog": "資料同步\nGalaxy Watch\n裝置狀態\n在手機連接\n健康資料上傳\n—\n最新健康紀錄\n2026年12月4日 晚上8:00\n訓練與手動紀錄\n已同步\n立即同步\n裝置與權限\n\n已讀取雲端紀錄\n\nSamsung Health\n請在手機 App 連接\n\n在手機的 Training Atlas 開啟連線頁，按「連接 Samsung Health」。\n\n安裝或更新手機 App\n授權設定"
+      }
+    },
+    {
+      "name": "narrow search retains readable result without page overflow",
+      "passed": true,
+      "observed": {
+        "viewport": [
+          320,
+          568
+        ],
+        "search": {
+          "x": 55,
+          "y": 111,
+          "width": 231,
+          "height": 44
+        },
+        "result": {
+          "x": 31,
+          "y": 166,
+          "width": 60,
+          "height": 44
+        }
+      }
+    },
+    {
+      "name": "short search can reach its result",
+      "passed": true,
+      "observed": {
+        "viewport": [
+          390,
+          360
+        ],
+        "target": {
+          "x": 31,
+          "y": 166,
+          "width": 60,
+          "height": 44
+        }
+      }
+    }
+  ],
+  "audits": [
+    {
+      "state": "390 overview",
+      "result": {
+        "viewport": {
+          "width": 390,
+          "height": 640
+        },
+        "observed": {
+          "textNodes": 94,
+          "controls": 38
+        },
+        "targets": {
+          "minTextPx": 12,
+          "targetPx": 24
+        },
+        "findings": [],
+        "manual": [
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+            "kind": "text",
+            "text": "今日"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
+            "kind": "text",
+            "text": "12月4日週五"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+            "kind": "text",
+            "text": "恢復"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > strong:nth-of-type(1)",
+            "kind": "text",
+            "text": "74"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > strong:nth-of-type(1) > small:nth-of-type(1)",
+            "kind": "text",
+            "text": "/ 100"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+            "kind": "text",
+            "text": "睡眠"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > strong:nth-of-type(1)",
+            "kind": "text",
+            "text": "7h 20m"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4) > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+            "kind": "text",
+            "text": "夜間 HRV"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4) > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > strong:nth-of-type(1)",
+            "kind": "text",
+            "text": "67.6"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4) > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > strong:nth-of-type(1) > small:nth-of-type(1)",
+            "kind": "text",
+            "text": "ms"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(5) > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+            "kind": "text",
+            "text": "靜息心率"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(5) > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > strong:nth-of-type(1)",
+            "kind": "text",
+            "text": "53.3"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(5) > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > strong:nth-of-type(1) > small:nth-of-type(1)",
+            "kind": "text",
+            "text": "bpm"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(6) > nav:nth-of-type(1) > a:nth-of-type(1) > strong:nth-of-type(1)",
+            "kind": "text",
+            "text": "記飲食"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(6) > nav:nth-of-type(1) > a:nth-of-type(2) > strong:nth-of-type(1)",
+            "kind": "text",
+            "text": "更新身體狀態"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(6) > nav:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > strong:nth-of-type(1)",
+            "kind": "text",
+            "text": "握力"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > section:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+            "kind": "text",
+            "text": "步數"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > section:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1) > strong:nth-of-type(1)",
+            "kind": "text",
+            "text": "9,273"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > section:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1) > strong:nth-of-type(1) > small:nth-of-type(1)",
+            "kind": "text",
+            "text": "步"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > section:nth-of-type(1) > a:nth-of-type(2) > span:nth-of-type(1)",
+            "kind": "text",
+            "text": "攝取"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > section:nth-of-type(1) > a:nth-of-type(2) > span:nth-of-type(1) > strong:nth-of-type(1)",
+            "kind": "text",
+            "text": "1,200"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > section:nth-of-type(1) > a:nth-of-type(2) > span:nth-of-type(1) > strong:nth-of-type(1) > small:nth-of-type(1)",
+            "kind": "text",
+            "text": "kcal"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > section:nth-of-type(1) > a:nth-of-type(3)",
+            "kind": "text",
+            "text": "消耗   2,714  kcal"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > section:nth-of-type(1) > a:nth-of-type(3) > span:nth-of-type(1)",
+            "kind": "text",
+            "text": "差額   -1,514"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(8) > section:nth-of-type(1) > header:nth-of-type(1) > h2:nth-of-type(1)",
+            "kind": "text",
+            "text": "近 7 天夜間 HRV"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(8) > section:nth-of-type(1) > header:nth-of-type(1) > a:nth-of-type(1)",
+            "kind": "text",
+            "text": "詳情"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(8) > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "kind": "text",
+            "text": "11/28–12/04"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(8) > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "kind": "text",
+            "text": "基準 66.6 ms"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(9) > section:nth-of-type(1) > header:nth-of-type(1) > h2:nth-of-type(1)",
+            "kind": "text",
+            "text": "今日紀錄"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(9) > section:nth-of-type(1) > header:nth-of-type(1) > a:nth-of-type(1)",
+            "kind": "text",
+            "text": "日誌"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(9) > section:nth-of-type(1) > a:nth-of-type(1) > strong:nth-of-type(1)",
+            "kind": "text",
+            "text": "身體與生活"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(9) > section:nth-of-type(1) > a:nth-of-type(1) > time:nth-of-type(1)",
+            "kind": "text",
+            "text": "晚上8:00"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(9) > section:nth-of-type(1) > a:nth-of-type(2) > strong:nth-of-type(1)",
+            "kind": "text",
+            "text": "上肢力量 · A"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(9) > section:nth-of-type(1) > a:nth-of-type(2) > time:nth-of-type(1)",
+            "kind": "text",
+            "text": "下午6:30"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(9) > section:nth-of-type(1) > a:nth-of-type(3) > strong:nth-of-type(1)",
+            "kind": "text",
+            "text": "步行"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(9) > section:nth-of-type(1) > a:nth-of-type(3) > time:nth-of-type(1)",
+            "kind": "text",
+            "text": "下午6:00"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(9) > section:nth-of-type(1) > a:nth-of-type(4) > strong:nth-of-type(1)",
+            "kind": "text",
+            "text": "燕麥優格與水果"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(9) > section:nth-of-type(1) > a:nth-of-type(4) > time:nth-of-type(1)",
+            "kind": "text",
+            "text": "中午12:00"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(9) > section:nth-of-type(1) > a:nth-of-type(5) > strong:nth-of-type(1)",
+            "kind": "text",
+            "text": "香煎雞胸飯"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(9) > section:nth-of-type(1) > a:nth-of-type(5) > time:nth-of-type(1)",
+            "kind": "text",
+            "text": "中午12:00"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(10) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+            "kind": "text",
+            "text": "三項力量"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(10) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+            "kind": "text",
+            "text": "次數估算 1RM  →"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(10) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1) > span:nth-of-type(1)",
+            "kind": "text",
+            "text": "深蹲"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(10) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1) > strong:nth-of-type(1)",
+            "kind": "text",
+            "text": "123.8"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(10) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1) > strong:nth-of-type(1) > small:nth-of-type(1)",
+            "kind": "text",
+            "text": "kg"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(10) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1) > time:nth-of-type(1)",
+            "kind": "text",
+            "text": "12-02"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(10) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2) > span:nth-of-type(1)",
+            "kind": "text",
+            "text": "臥推"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(10) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2) > strong:nth-of-type(1)",
+            "kind": "text",
+            "text": "80.7"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(10) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2) > strong:nth-of-type(1) > small:nth-of-type(1)",
+            "kind": "text",
+            "text": "kg"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(10) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2) > time:nth-of-type(1)",
+            "kind": "text",
+            "text": "12-04"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(10) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3) > span:nth-of-type(1)",
+            "kind": "text",
+            "text": "硬舉"
+          },
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(10) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3) > strong:nth-of-type(1)",
+            "kind": "text",
+            "text": "—"
+          }
+        ]
+      }
+    },
+    {
+      "state": "320 filtered catalog",
+      "result": {
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "observed": {
+          "textNodes": 98,
+          "controls": 54
+        },
+        "targets": {
+          "minTextPx": 12,
+          "targetPx": 24
+        },
+        "findings": [],
+        "manual": [
+          {
+            "rule": "painted-background",
+            "selector": "div:nth-of-type(1) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+            "kind": "text",
+            "text": "選擇總覽指標"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "failure": "Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" with timeout 30000ms\n  - waiting for get_by_text(\"71.3\", exact=True)\n",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/docs/cases/products/atlas/v08/iteration-13/verify.py\", line 74, in <module>\n    page.set_viewport_size({'width':390,'height':640});page.get_by_role('button',name='取消',exact=True).click();page.goto(SETUP['baseUrl']+'/#/body/night?date=2026-12-03&days=custom&from=2026-11-20&to=2026-12-03&metric=hrv');expect(page.locator('.health-heading h1')).to_have_text('夜間 HRV');expect(page.get_by_text('71.3',exact=True)).to_be_visible(timeout=30000);assert page.get_by_role('textbox',name='從').count()==0;page.screenshot(path=str(folder/'retained-hrv-390.png'));record('prior applied HRV comparison remains intact',{'route':page.url,'reading':'71.3 ms'})\n                                                                                                                                                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 20529, in to_be_visible\n    self._sync(self._impl_obj.to_be_visible(visible=visible, timeout=timeout))\n  File \"/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/_impl/_assertions.py\", line 765, in to_be_visible\n    await self._expect_impl(\n  File \"/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/_impl/_assertions.py\", line 85, in _expect_impl\n    raise AssertionError(\nAssertionError: Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" with timeout 30000ms\n  - waiting for get_by_text(\"71.3\", exact=True)\n\n",
+  "finished_at": "2026-12-04T21:54:54.168557+00:00"
+}

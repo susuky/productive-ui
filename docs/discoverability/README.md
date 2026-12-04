@@ -131,3 +131,9 @@ README, installable skill source, frozen candidates and independent review score
 ## Extracted installable workflow
 
 [AI Discoverability](https://github.com/susuky/ai-discoverability) contains the reusable SEO/GEO/LLMO skill, a standard-library HTTP audit, twelve tested cases, a fresh-context implementation experiment and this live Productive UI case. Its public install completed in 3.151 seconds using an existing npm cache and a fresh target directory.
+
+## Current demonstrated app route
+
+The completed eighth MEND app is now the twelfth maintained sitemap page, with its own truthful title, description, canonical URL, social metadata and WebPage identity linked to Productive UI. The main website and llms.txt point to the same current app; the ordinary-generation and prior-review records retain their original URLs. The rendered discovery check now requires this exact current entry.
+
+The next current release keeps twelve maintained routes, with MEND ninth replacing eighth in the sitemap. [Rendered release check](release-5/render-checks.json) observes HTTP 200, indexable initial HTML, canonical/description/social metadata and no page overflow for all twelve pages. The homepage at 1440, 390 and 320 px copies the exact installation command and opens the current completed MEND app. Squoosh uses the sixth refinement’s current captures. Public response verification is recorded separately after publication.

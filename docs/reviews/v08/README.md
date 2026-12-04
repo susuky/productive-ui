@@ -1,6 +1,6 @@
 # v0.8 review and iteration record
 
-**Four completed cold acceptance reviews answer No / No / Yes:** retain other UI/UX skills, ordinary-brief quality remains uneven, and consequential autonomous follow-ups preserve entered work. Review 5 ranks Productive UI visual/task queue continuation 1 first for visual craft and task clarity among thirteen anonymous candidates, and scores its actual workflow 90/100. Review 4 remains partial. The latest fresh daily-product review scores Atlas iteration 10 at 94 and Kanso iteration 9 at 86; it would use both daily and affirms world-class quality for the Atlas loop it operated. Every score below names the artifact actually inspected.
+**The latest adoption review chooses Productive UI as the default for its operated web workflows and retains specialized skills.** Four earlier complete broad reviews answer No / No / Yes: retain other UI/UX skills, ordinary-brief quality remains uneven, and consequential autonomous follow-ups preserve entered work. Review 5 ranks Productive UI visual/task queue continuation 1 first for visual craft and task clarity among thirteen anonymous candidates, and scores its actual workflow 90/100. Review 4 remains partial. The latest fresh daily-product review scores Atlas iteration 11 at 82 and Kanso iteration 10 at 78 in its broader HRV/research scope; it would use both daily. The earlier review retains Atlas 10 at 94 and Kanso 9 at 86 in its recorded scope. Every score below names the artifact actually inspected.
 
 ## Acceptance questions
 
@@ -176,3 +176,32 @@ The shipping skill now incorporates the general observations from these repairs:
 The anonymous [first judgment](polish-cold-8/first-verdict.md) preceded the rubric and official calibration. A maps to MEND seventh, B to sixth. [The criterion ledger](polish-cold-8/criterion-ledger.md) records 90/100 and 82/100 respectively and prefers seventh for daily operation, with a world-class verdict for the operated six-session workflow.
 
 The same reviewer scores Squoosh iteration 4 at 72/100 across the complete requested scope because 390 × 400 Resize fields and focus were covered by output rows. The [subsequent iteration 5](../../studies/squoosh/v08/iteration-5/README.md) enlarges the actual form viewport from 18 to 98 px, passes 14 grouped checks and decodes two real short-height downloads. That repair retains the original independent verdict.
+
+
+## Subsequent MEND eighth refinement
+
+[The eighth version](../../studies/repair-cafe/eighth/README.md) addresses the seventh-version review's phone identity/status, secondary type and compact-height volunteer observations. The existing phone header carries the wordmark and live save status; 390 × 400 shows all four volunteer choices instead of two. Eight matched groups and five focused retry/keyboard/export groups pass. The independent 90/100 score remains attached to seventh.
+
+## Fresh daily-product review 8
+
+[First judgments](daily-products-cold-8/first-verdict.md) · [Ten-criterion ledger](daily-products-cold-8/score-ledger.md). The fresh context operated a new synthetic Atlas account and Kanso research workspace before reading implementation reports. Atlas iteration 11 scores **82/100**, Kanso iteration 10 **78/100**; daily adoption is Yes for both, and world-class is Not yet for the full operated scope. HRV semantics/applied range/title, typed relation evidence and clipped drawing controls are recorded with exact reproduction states. Previous scores remain unchanged.
+
+[Atlas iteration 12](../../cases/products/atlas/v08/iteration-12/README.md) subsequently repairs the three HRV findings, with four matched contexts, nine affected flows and seven audited states. These results are not substituted for the reviewer’s frozen verdict.
+
+## Fresh adoption review 9
+
+[Independent final review](skill-adoption-cold-9/final-review.md) · [Criterion evidence](skill-adoption-cold-9/criterion-ledger.md). The reviewer adopts Productive UI as the default for the operated web workflows and retains browser/Figma/Apple/diagram specialists. Historical fifth ordinary continuation receives 82/100 and autonomous-preservation acceptance; seventh receives 88/100. Repeatable world-class generation with the current shipping input awaits the separately registered three-brief study. This review used the current skill capture and kept the historical generation input distinct.
+
+[Subsequent MEND ninth refinement](../../studies/repair-cafe/ninth/README.md) repairs magnified header grouping and long-title editing, records the rejected phone action alternative and passes eight matched groups plus five actual operational groups. Neither prior reviewer score is rewritten.
+
+## Subsequent Squoosh iteration 6
+
+[Ten matched pairs, source and fourteen actual groups](../../studies/squoosh/v08/iteration-6/README.md). Named samples, a 54 px phone toolbar, compact inactive output and steady download control address the remaining polish review findings. Short settings grow 98 → 158 px, all six audited states have zero findings, and manual zoom/pan and actual downloads persist. Cold review 8’s 72/100 remains attached to iteration 4.
+
+## Completed Atlas iteration 13
+
+[Search and adjustment refinement](../../cases/products/atlas/v08/iteration-13/README.md) closes the remaining daily-review observations: a 320 px header with two actions, direct metric search and recognizable contextual menus. Nine affected flows, two zero-finding audits, preserved normal/editing geometry, actual device/sync routes and the public assets are recorded. A tested neutral fixture helper is included for the next independent context.
+
+## Completed Kanso iteration 11
+
+[Typed relation evidence and contained drawing controls](../../cases/products/kanso/v08/iteration-11/README.md) repairs the frozen daily-review findings. Six matched pairs retain the same synthetic records and tasks. Twenty-three actual browser observations, seven graph tests and production health/login readiness pass; original data, card geometry, chosen viewport and saved work remain intact. The public smoke initially expected an authenticated workspace from the sign-in URL; its failed observation and corrected authentication-ready scope are retained.

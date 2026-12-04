@@ -5,8 +5,80 @@ export const cases = [
     "report": "products/atlas/v08/README.md",
     "task": "Continue today’s workout. Read the night behind it.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "v0.8 iterations 1–11; public main and preview serve the current build",
+    "afterCommit": "v0.8 iterations 1–13; current public main and preview build",
     "views": [
+      {
+        "id": "today-narrow-13",
+        "label": "Quiet Today header · 320 px",
+        "width": 320,
+        "height": 568,
+        "description": "Iteration 13: same synthetic account, records, fixed date, six selected metrics, catalog state and viewport. Filtered search results are separately recorded in the report.",
+        "before": "products/atlas/v08/iteration-13/before/overview-320.png",
+        "after": "products/atlas/v08/iteration-13/after/overview-320.png"
+      },
+      {
+        "id": "layout-edit-13",
+        "label": "Recognizable controls, same preview",
+        "width": 1440,
+        "height": 900,
+        "description": "Iteration 13: same synthetic account, records, fixed date, six selected metrics, catalog state and viewport. Filtered search results are separately recorded in the report.",
+        "before": "products/atlas/v08/iteration-13/before/editing-1440.png",
+        "after": "products/atlas/v08/iteration-13/after/editing-1440.png"
+      },
+      {
+        "id": "catalog-phone-13",
+        "label": "Searchable metric catalog",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 13: same synthetic account, records, fixed date, six selected metrics, catalog state and viewport. Filtered search results are separately recorded in the report.",
+        "before": "products/atlas/v08/iteration-13/before/catalog-390.png",
+        "after": "products/atlas/v08/iteration-13/after/catalog-390.png"
+      },
+      {
+        "id": "catalog-narrow-13",
+        "label": "Metric choices · 320 px",
+        "width": 320,
+        "height": 568,
+        "description": "Iteration 13: same synthetic account, records, fixed date, six selected metrics, catalog state and viewport. Filtered search results are separately recorded in the report.",
+        "before": "products/atlas/v08/iteration-13/before/catalog-320.png",
+        "after": "products/atlas/v08/iteration-13/after/catalog-320.png"
+      },
+      {
+        "id": "custom-range-12",
+        "label": "Read the applied range after return",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 12: same synthetic account, fixed date, selected observation, range, source return, reload and viewport; actual previous and deployed builds",
+        "before": "products/atlas/v08/iteration-12/before/custom-return-390.png",
+        "after": "products/atlas/v08/iteration-12/after/custom-return-390.png"
+      },
+      {
+        "id": "hrv-phone-12",
+        "label": "Complete HRV comparison · 390 px",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 12: same synthetic account, fixed date, selected observation, range, source return, reload and viewport; actual previous and deployed builds",
+        "before": "products/atlas/v08/iteration-12/before/night-390.png",
+        "after": "products/atlas/v08/iteration-12/after/night-390.png"
+      },
+      {
+        "id": "hrv-narrow-12",
+        "label": "Intact HRV heading · 320 px",
+        "width": 320,
+        "height": 568,
+        "description": "Iteration 12: same synthetic account, fixed date, selected observation, range, source return, reload and viewport; actual previous and deployed builds",
+        "before": "products/atlas/v08/iteration-12/before/night-320.png",
+        "after": "products/atlas/v08/iteration-12/after/night-320.png"
+      },
+      {
+        "id": "hrv-desktop-12",
+        "label": "Explicit period comparison",
+        "width": 1440,
+        "height": 900,
+        "description": "Iteration 12: same synthetic account, fixed date, selected observation, range, source return, reload and viewport; actual previous and deployed builds",
+        "before": "products/atlas/v08/iteration-12/before/night-1440.png",
+        "after": "products/atlas/v08/iteration-12/after/night-1440.png"
+      },
       {
         "id": "recovery-11",
         "label": "Recovery readings together",
@@ -289,12 +361,16 @@ export const cases = [
     ],
     "capture": "Each view pairs the same synthetic records, selected day, route, clock, locale and viewport. The latest views use the actual saved one-third lower HRV chart; earlier matched groups retain their own original fixture.",
     "changes": [
+      "A searchable catalog finds the desired metric directly. At 320 px, the expanded list is 378.59 px instead of 738 px; Today retains two primary header actions and the existing device routes.",
+      "Applied custom dates collapse back into the comparison. At 390 × 640, its chart moves from zero visible plot height to the full 180 px after source return and reload.",
       "Recovery score, HRV, resting heart rate and sleep share the first frame; the same readings need no extra scrolling at 390 or 320 px.",
       "Overview editing preserves all six leading summary rectangles and the saved custom composition, using contextual grips without repeated module titles.",
       "At 390 × 360, focused set entry releases 65.19 px of navigation space; active and next sets are fully reachable, with navigation restored on return.",
       "Today follows the next pending exercise. Completed sets, exact values, source dates, custom ranges, layout order, widths and visibility persist across return and immediate reload."
     ],
     "checks": [
+      "Iteration 13: 9 actual affected flows, 2 audited states with zero findings, identical six-card rectangles in normal/editing views, and immediate selection/layout reloads. Typecheck/build and public page/assets pass.",
+      "Iteration 12: 9 affected flows and 4 matched context checks pass; 7 audited states have zero findings. Period summaries match the actual 7/30-day calculation, selected raw values persist, and the public page and assets return HTTP 200.",
       "Iteration 11: 22 context checks, 3/3 immediate layout reloads, 3/3 exact record reloads, 12/12 daily observations and 10 recording unit tests pass. Public origin serves the final asset; typecheck/build pass.",
       "Iteration 10: twelve actual journey observations pass; layout reload 3/3, Record reload 3/3 and recording unit checks 10/10. Main and preview serve the same new build with unchanged process IDs.",
       "Iteration 9: all three UI and backend layout paths pass; exact Record/reload data passes 3/3 and recording unit tests pass 10/10.",
@@ -308,10 +384,18 @@ export const cases = [
       "Twenty iteration-5 journeys retain the exact original workout while testing focused short-height entry, completed-set reopening and preference restoration."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "Eleven applied iterations preserve the original matched evidence, independent verdicts and subsequent actual repairs.",
+    "iteration": "Thirteen applied iterations preserve original matched evidence, independent verdicts and subsequent actual repairs.",
     "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
     "review": "Independent inspection records are kept beside subsequent repair evidence. Reviewers receive the running product and tasks before implementation notes.",
     "evidence": [
+      {
+        "label": "Searchable metrics, recognizable adjustment and narrow header",
+        "href": "products/atlas/v08/iteration-13/README.md"
+      },
+      {
+        "label": "HRV semantics, applied date range and narrow heading",
+        "href": "products/atlas/v08/iteration-12/README.md"
+      },
       {
         "label": "Recovery context, faithful editing preview and short entry",
         "href": "products/atlas/v08/iteration-11/README.md"
@@ -378,8 +462,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "phone": "recovery-11",
-      "desktop": "layout-edit-11"
+      "phone": "custom-range-12",
+      "desktop": "layout-edit-13"
     }
   },
   {
@@ -388,8 +472,62 @@ export const cases = [
     "report": "products/kanso/v08/README.md",
     "task": "Find a useful idea. Return exactly where you left it.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "v0.8 iterations 1–10; current production service deployed",
+    "afterCommit": "v0.8 iterations 1–11; normal production deployment with original data mount",
     "views": [
+      {
+        "id": "typed-evidence-11",
+        "label": "Structured database evidence",
+        "width": 1440,
+        "height": 900,
+        "description": "Iteration 11: same fresh synthetic workspace, fixture records, viewport and operated state. Previous frontend/server compared with the final frozen frontend/server.",
+        "before": "products/kanso/v08/iteration-11/evidence/before-final-related-evidence-1440x900.png",
+        "after": "products/kanso/v08/iteration-11/evidence/complete-related-evidence-1440x900.png"
+      },
+      {
+        "id": "drawing-opening-11",
+        "label": "Drawing controls at 400 ms",
+        "width": 1440,
+        "height": 900,
+        "description": "Iteration 11: same fresh synthetic workspace, fixture records, viewport and operated state. Previous frontend/server compared with the final frozen frontend/server.",
+        "before": "products/kanso/v08/iteration-11/evidence/before-final-drawing-opening-400ms-1440x900.png",
+        "after": "products/kanso/v08/iteration-11/evidence/complete-drawing-opening-400ms-1440x900.png"
+      },
+      {
+        "id": "reading-meta-11",
+        "label": "Empty metadata in the existing row",
+        "width": 1440,
+        "height": 900,
+        "description": "Iteration 11: same fresh synthetic workspace, fixture records, viewport and operated state. Previous frontend/server compared with the final frozen frontend/server.",
+        "before": "products/kanso/v08/iteration-11/evidence/before-final-note-top-1440x900.png",
+        "after": "products/kanso/v08/iteration-11/evidence/complete-note-top-1440x900.png"
+      },
+      {
+        "id": "home-narrow-11",
+        "label": "Featured title opening affordance at 320 px",
+        "width": 320,
+        "height": 568,
+        "description": "Iteration 11: same fresh synthetic workspace, fixture records, viewport and operated state. Previous frontend/server compared with the final frozen frontend/server.",
+        "before": "products/kanso/v08/iteration-11/evidence/before-final-home-320x568.png",
+        "after": "products/kanso/v08/iteration-11/evidence/complete-home-320x568.png"
+      },
+      {
+        "id": "research-menu-11",
+        "label": "Research actions in the existing More menu",
+        "width": 1440,
+        "height": 900,
+        "description": "Iteration 11: same fresh synthetic workspace, fixture records, viewport and operated state. Previous frontend/server compared with the final frozen frontend/server.",
+        "before": "products/kanso/v08/iteration-11/evidence/before-final-note-menu-1440x900.png",
+        "after": "products/kanso/v08/iteration-11/evidence/complete-note-menu-1440x900.png"
+      },
+      {
+        "id": "drawing-controls-11",
+        "label": "Native drawing controls and green selection tokens",
+        "width": 1440,
+        "height": 900,
+        "description": "Iteration 11: same fresh synthetic workspace, fixture records, viewport and operated state. Previous frontend/server compared with the final frozen frontend/server.",
+        "before": "products/kanso/v08/iteration-11/evidence/before-final-drawing-controls-1440x900.png",
+        "after": "products/kanso/v08/iteration-11/evidence/complete-drawing-controls-1440x900.png"
+      },
       {
         "id": "reading-10",
         "label": "Long research note toolbar · 1440 px",
@@ -753,6 +891,7 @@ export const cases = [
     ],
     "capture": "Every view compares the same source notes, fonts, locale, clock, state and viewport within its matched group. Latest writing views use the same 45-section note and single-device state. Earlier fourteen-note exploration comparisons remain available.",
     "changes": [
+      "Related evidence renders database field names and typed values; drawing controls stay inside the available canvas from opening. Empty progress metadata uses the existing property entry and research actions lead the existing More menu.",
       "Long notes expose chapter search in one existing-toolbar activation; selecting a heading closes the overlay and puts focus on the actual text.",
       "Source cards retain their original positions and manual resizing, with 23 px titles, 17 px section headings and 16 px body text at 24 px line height.",
       "An empty shortcut section no longer occupies a permanent row. The existing notebook header contains its pin entry; previous tag preferences remain.",
@@ -761,6 +900,7 @@ export const cases = [
       "Search, notebook choices, long-document reading position, manual pan, source links, exact card geometry and original note content retain their context."
     ],
     "checks": [
+      "Iteration 11: 23 actual browser workflow observations and 7 graph tests pass; no runtime errors. Same card geometry, manual viewport, source edits/return, keyboard controls and saved arrow persist; build/typecheck and deployed health/login-ready pass.",
       "Iteration 10: reading/card groups 34/34, 16/16, 21/21 and 20/20; supplemental keyboard/graph/navigation groups 17/17. Normal production build, typecheck and deployment pass.",
       "Iteration 9: matched daily replay 14/21 → 21/21; caret, selection, reading, camera and source-return preservation 20/20. Production API/container healthy with the existing data mount.",
       "Iteration 8: daily-use replay 24/35 → 35/35; existing cards 10/10, canvas/caret 59/59, graph 60/60. Production health passes.",
@@ -773,10 +913,14 @@ export const cases = [
       "Canvas/caret iteration 7: 59/59 checks versus 45/59 on its preserved baseline, with original selected-card continuity retained."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "Ten applied iterations retain each original cold verdict and its subsequent actual repairs.",
+    "iteration": "Eleven applied iterations preserve original captures, independent reviews, real failure probes and subsequent fixes.",
     "method": "The original baseline and new production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
     "review": "Cold reviewers use a separate synthetic writing account and inspect the initial frame before reading implementation notes. Their observations and repairs remain separate.",
     "evidence": [
+      {
+        "label": "Typed evidence, contained drawing controls and research polish",
+        "href": "products/kanso/v08/iteration-11/README.md"
+      },
       {
         "label": "Direct chapter search, readable source cards and larger graph workspace",
         "href": "products/kanso/v08/iteration-10/README.md"
@@ -843,8 +987,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "cards-10",
-      "phone": "chapters-10"
+      "desktop": "reading-meta-11",
+      "phone": "home-narrow-11"
     }
   },
   {

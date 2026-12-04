@@ -1,0 +1,1 @@
+Fix intrinsic header grouping under CSS magnification, inspect a phone title-row edit alternative, and keep a long session title in the scrolling editor body. Preserve entered sessions, history and actual failure/retry, Undo and exports.

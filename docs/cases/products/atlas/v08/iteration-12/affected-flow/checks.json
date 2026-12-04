@@ -1,0 +1,253 @@
+{
+  "checks": [
+    {
+      "name": "period legend follows actual 7/30-day block semantics",
+      "passed": true
+    },
+    {
+      "name": "custom draft opens with field focus; invalid range is disabled; Escape restores trigger without navigation",
+      "passed": true
+    },
+    {
+      "name": "Enter applies exact custom dates and closes editor at its existing trigger",
+      "passed": true,
+      "url": "http://127.0.0.1:3015/#/body/night?date=2026-12-03&days=custom&from=2026-11-20&to=2026-12-03&metric=hrv",
+      "reading": "2026/12/03\n71.3 ms\n\n清晨7:00"
+    },
+    {
+      "name": "custom applied chart is fully visible and sampled reachable at 390x640",
+      "passed": true,
+      "measurement": {
+        "viewport": {
+          "width": 390,
+          "height": 640,
+          "devicePixelRatio": 1
+        },
+        "workspace": {
+          "width": 343,
+          "height": 379,
+          "top": 182,
+          "visibleWidth": 343,
+          "visibleHeight": 379,
+          "fullyWithinClip": true,
+          "inert": false,
+          "fullyVisible": true,
+          "hitTest": {
+            "method": "5x5-elementFromPoint",
+            "sampleCount": 25,
+            "reachablePoints": 25,
+            "reachablePercent": 100,
+            "visualCoverage": "not-measured"
+          }
+        },
+        "workspaceShare": {
+          "method": "clipped-geometry",
+          "heightPercent": 59.22,
+          "areaPercent": 52.08,
+          "hitTestAreaEstimatePercent": 52.08
+        },
+        "records": {
+          "total": 1,
+          "fullyWithinClip": 1,
+          "fullyVisible": 1
+        },
+        "primaryText": {
+          "fontSizePx": 44,
+          "lineHeight": "55px",
+          "bounds": {
+            "width": 106.92,
+            "height": 55,
+            "top": 199,
+            "visibleWidth": 106.92,
+            "visibleHeight": 55,
+            "fullyWithinClip": true,
+            "inert": false,
+            "fullyVisible": true,
+            "hitTest": {
+              "method": "5x5-elementFromPoint",
+              "sampleCount": 25,
+              "reachablePoints": 25,
+              "reachablePercent": 100,
+              "visualCoverage": "not-measured"
+            }
+          }
+        },
+        "pageOverflowPx": 0
+      }
+    },
+    {
+      "name": "keyboard and touch select the exact source-day value; selection survives resize",
+      "passed": true,
+      "selected": "http://127.0.0.1:3015/#/body/night?date=2026-12-03&days=custom&from=2026-11-20&to=2026-12-03&metric=hrv&selected=2026-11-21",
+      "reading": "2026/11/21\n64.1 ms\n\n清晨7:00"
+    },
+    {
+      "name": "selected night sleep detail, Back and reload retain range, selected day and exact HRV",
+      "passed": true,
+      "sleepHref": "#/body/sleep?date=2026-11-21&days=custom&from=2026-11-21&to=2026-11-21&returnTo=%2Fbody%2Fnight%3Fdate%3D2026-12-03%26days%3Dcustom%26from%3D2026-11-20%26to%3D2026-12-03%26metric%3Dhrv%26selected%3D2026-11-21",
+      "returned": "http://127.0.0.1:3015/#/body/night?date=2026-12-03&days=custom&from=2026-11-20&to=2026-12-03&metric=hrv&selected=2026-11-21"
+    },
+    {
+      "name": "actual measurement record opens and returns to the same selected chart",
+      "passed": true,
+      "href": "#/body/vitals?metric=night_hrv&date=2026-11-21&days=custom&from=2026-11-21&to=2026-11-21&returnTo=%2Fbody%2Fnight%3Fdate%3D2026-12-03%26days%3Dcustom%26from%3D2026-11-20%26to%3D2026-12-03%26metric%3Dhrv%26selected%3D2026-11-21&record=6eb6d60a-f8ab-4e91-9287-c5477cebe318",
+      "visibleSourceDetail": "跳至主要內容\n紀錄已同步\nHRV\n靜息心率\n心率\n呼吸\n血氧\n體溫\n夜間 HRV\nSamsung 活力分數\nAtlas 恢復\n每日步數\n每日距離\n爬樓層數\n每日總消耗\n活動消耗\nVO₂max\n呼吸率估計\n心血管負荷\n7 天\n28 天\n90 天\n自訂\n更多\n180 天\n全部\n開始\n結束\n套用\n期間平均\n64.09 ms\n▲ +2% · 較前期\n50\n60\n70\n80\n11/21\n量測值\n個人範圍\n期間統計\n2026/11/21 – 11/21\n今日\n訓練\n健康\n飲食\n更多\n量測紀錄\n指標\n夜間 HRV\n數值\n64.086 ms\n日期\n2026-11-21\n單位\nms",
+      "returned": "http://127.0.0.1:3015/#/body/night?date=2026-12-03&days=custom&from=2026-11-20&to=2026-12-03&metric=hrv&selected=2026-11-21"
+    },
+    {
+      "name": "320px title stays on one line and device action works through the existing menu",
+      "passed": true
+    },
+    {
+      "name": "date editing and Enter work in a reduced 390x360 viewport",
+      "passed": true,
+      "geometry": {
+        "tag": "INPUT",
+        "top": 155.0625,
+        "bottom": 204.65625,
+        "unobstructedBottom": 294.8125,
+        "centerReachable": true
+      },
+      "method": "Headless reduced viewport; physical software keyboard not invoked"
+    }
+  ],
+  "audits": [
+    {
+      "name": "default-390",
+      "viewport": {
+        "width": 390,
+        "height": 640
+      },
+      "observed": {
+        "textNodes": 15,
+        "controls": 14
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": [
+        {
+          "rule": "painted-background",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > header:nth-of-type(1) > h1:nth-of-type(1)",
+          "kind": "text",
+          "text": "夜間 HRV"
+        },
+        {
+          "rule": "painted-background",
+          "selector": "div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+          "kind": "text",
+          "text": "查看這晚睡眠"
+        },
+        {
+          "rule": "painted-background",
+          "selector": "div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+          "kind": "text",
+          "text": "量測明細"
+        },
+        {
+          "rule": "painted-background",
+          "selector": "div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+          "kind": "text",
+          "text": "當日課表"
+        },
+        {
+          "rule": "painted-background",
+          "selector": "div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+          "kind": "text",
+          "text": "歷史紀錄"
+        }
+      ]
+    },
+    {
+      "name": "custom-applied-390",
+      "viewport": {
+        "width": 390,
+        "height": 640
+      },
+      "observed": {
+        "textNodes": 15,
+        "controls": 16
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "narrow-header-after-device",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "observed": {
+        "textNodes": 15,
+        "controls": 15
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    },
+    {
+      "name": "custom-reloaded-390",
+      "viewport": {
+        "width": 390,
+        "height": 640
+      },
+      "observed": {
+        "textNodes": 15,
+        "controls": 16
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": [
+        {
+          "rule": "painted-background",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > header:nth-of-type(1) > h1:nth-of-type(1)",
+          "kind": "text",
+          "text": "夜間 HRV"
+        },
+        {
+          "rule": "painted-background",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(1)",
+          "kind": "text",
+          "text": "今天"
+        },
+        {
+          "rule": "painted-background",
+          "selector": "div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+          "kind": "text",
+          "text": "查看這晚睡眠"
+        },
+        {
+          "rule": "painted-background",
+          "selector": "div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+          "kind": "text",
+          "text": "量測明細"
+        },
+        {
+          "rule": "painted-background",
+          "selector": "div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+          "kind": "text",
+          "text": "當日課表"
+        },
+        {
+          "rule": "painted-background",
+          "selector": "div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+          "kind": "text",
+          "text": "歷史紀錄"
+        }
+      ]
+    }
+  ],
+  "browserErrors": []
+}
