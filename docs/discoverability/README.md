@@ -4,7 +4,9 @@ Observed and implemented on 5 December 2026 (Asia/Taipei).
 
 ## Result at this checkpoint
 
-The source now provides a consistent Productive UI identity, ten canonical maintained pages, an XML sitemap, and server-readable product, installation and evidence pages. Release 9ad24df is public and its GitHub CI and Pages deployment passed. The live audit, all ten canonical page responses and actual post-release Google results are retained under [published/](published/). An additional [comparison page](../compare/) adds the original nine-skill results and later independent judgments for the next release.
+Release **4c35565** is publicly deployed with eleven canonical maintained pages, including the comparison with all nine requested skill projects. All eleven live URLs return HTTP 200, one matching canonical and social URL, a description and structured data. The actual cloud-browser homepage also shows the repaired arrows, exact clipboard command and selected-work retention after reload. [Public verification](published/release-4c35565.json).
+
+Release 9ad24df's original ten-page audit, source comparison and Google observations remain retained under [published/](published/). The new comparison page is part of the deployed eleven-page sitemap.
 
 The actual Google baseline does **not** meet the first-organic-result acceptance target. Productive UI appeared in neither query's eight standard organic web results on the observed first page.
 
@@ -21,14 +23,14 @@ These observations came from actual Google Search in cloud Chrome, with hl=en, g
 
 | Area | Before | Implemented source |
 |---|---|---|
-| Project identity | Homepage title led with the slogan | Productive UI — UI/UX Design Engineer Skill; a clear category in the existing hero kicker |
-| Canonical URLs | No homepage canonical | Self-referencing canonical, matching Open Graph URL and unique description on ten maintained pages |
-| Product information | Guide and review details chiefly in repository Markdown | Static HTML [About](../about/), [Install](../install/) and [Evidence](../evidence/) pages with ordinary navigation links |
+| Project identity | Homepage title led with the slogan | Productive UI — UI/UX Design Engineer Skill; an outcome-led label in the existing hero kicker |
+| Canonical URLs | No homepage canonical | Self-referencing canonical, matching Open Graph URL and unique description on eleven maintained pages |
+| Product information | Guide and review details chiefly in repository Markdown | Static HTML [About](../about/), [Install](../install/), [Evidence](../evidence/) and [Compare](../compare/) pages with ordinary navigation links |
 | Structured data | No homepage JSON-LD | Truthful SoftwareSourceCode identity and relevant AboutPage, CollectionPage or WebPage descriptions |
-| Sitemap | Public URL returned 404 | [sitemap.xml](../sitemap.xml) contains ten absolute canonical URLs |
+| Sitemap | Public URL returned 404 | [sitemap.xml](../sitemap.xml) contains eleven absolute canonical URLs |
 | Agent navigation | Public llms.txt returned 404 | A short [llms.txt](../llms.txt) navigation index |
 | Mobile command | At 390 px, the two hyphens of --skill split across lines | Individual tokens remain intact; wrapping happens at spaces |
-| MEND entry | Linked to the continued generation | Linked to the latest completed fourth generation and its actual preview |
+| MEND entry | Linked to the continued generation | Linked to the sixth delivered version, with its feedback-informed provenance preserved |
 
 The hero headline, product preview, installation placement and existing interactions retain their layout. The kicker stays in its original 19.19 px band at all three tested widths.
 
@@ -39,16 +41,16 @@ No robots.txt was placed in the project directory. The actual origin policy URL 
 - [Before rendering](before/render-checks.json), [after rendering](after/render-checks.json): 1440 × 1000, 390 × 844 and 320 × 780 homepage captures; exact clipboard text; unbroken tokens; no page or command overflow.
 - [Before mobile installation](before/install-390.png) and [after mobile installation](after/install-390.png) show the corrected flag wrapping.
 - [Desktop after](after/home-1440.jpg) and [320 px after](after/home-320.jpg) show the retained composition and in-place category label.
-- About, Install and Evidence retain readable content with JavaScript disabled. All ten maintained pages serve successfully in the local fixture and expose the expected canonical, description and social URL.
+- About, Install and Evidence retain readable content with JavaScript disabled. The initial ten maintained pages serve successfully in the local fixture and expose the expected canonical, description and social URL.
 - [About phone](after/about-390.jpg), [installation at 320 px](after/install-page-320.jpg), [evidence phone](after/evidence-390.jpg).
 - [Static checks](after/static-checks.json): the repository's scripts/check.py passes maintained links and skill structure; retained broken links in frozen benchmark submissions are reported separately. Added JavaScript syntax checks pass.
-- [Sitemap checks](after/sitemap-checks.json): ten unique URLs, existing maintained HTML and exactly one matching canonical per page.
+- [Initial sitemap checks](after/sitemap-checks.json): ten unique URLs; [current release checks](release-3/render-checks.json) and [public responses](published/release-4c35565.json) cover all eleven maintained pages.
 - [Public HTTP baseline](baseline/public-http.json) records the published homepage and missing sitemap/index endpoints before release.
 - [GitHub metadata baseline](baseline/github-metadata.json) records the existing description, homepage and topics.
 
 Run from the repository root:
 
-    node scripts/verify-discoverability.mjs after
+    node scripts/verify-discoverability.mjs my-check
 
 A Google observation records the actual Google interface, query, locale, time, result order and owned result. Search-service provider ordering is not used as Google position.
 
@@ -76,8 +78,8 @@ The same unquoted Google queries still show no owned result among the eight stan
 
 ## Next indexing actions
 
-1. Completed for release 9ad24df: source publication, CI, Pages deployment, all ten canonical responses and social image. Recheck the added comparison page after the next release.
-2. In an owned Search Console property for URL prefix https://susuky.github.io/productive-ui/, submit https://susuky.github.io/productive-ui/sitemap.xml. Inspect the homepage, About, Install and Evidence URLs, Google's selected canonical and indexed-page state. Request indexing for new or changed URLs through the normal interface.
+1. Completed: public source, Pages deployment, eleven live canonical responses and social image. Release 4c35565 also synchronizes the lightweight install branch; the old installer-pattern CI assertion was corrected to require the complete new command.
+2. In an owned Search Console property for URL prefix https://susuky.github.io/productive-ui/, submit https://susuky.github.io/productive-ui/sitemap.xml. Inspect the homepage, About, Install, Evidence and Compare URLs, Google's selected canonical and indexed-page state. Request indexing for new or changed URLs through the normal interface.
 3. Inspect **Settings → Search generative AI**. Record the actual Include, Exclude or Inherit state and effective parent setting. The [official control documentation](https://support.google.com/webmasters/answer/16908024) describes it. This session did not access an owned Search Console account.
 4. Repeat the same ordinary Google brand query after publication and retain result order, time, locale and rendered evidence. Acceptance is the owned homepage or repository at the first standard organic position.
 5. Use Search Console impressions, clicks, queries and generative-AI performance when account data becomes available. Record query-specific AI citations from their actual engine interface separately.

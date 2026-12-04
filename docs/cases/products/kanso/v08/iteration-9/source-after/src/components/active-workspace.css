@@ -1,0 +1,64 @@
+.mobile-tabs-trigger { display:none; }
+.mobile-tabs-panel { position:fixed; inset:auto; margin:0; box-sizing:border-box; overflow:auto; padding:6px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text); box-shadow:0 8px 28px #0002; }
+.mobile-tab-item { display:flex; align-items:center; border-radius:6px; }
+.mobile-tab-item.selected { background:var(--selected); }
+.mobile-tab-item > button:first-child { flex:1; min-width:0; padding:10px; min-height:44px; border:0; background:transparent; text-align:left; font-size:14px; line-height:1.45; color:inherit; }
+.mobile-tab-item .icon-button { flex:none; width:40px; min-width:40px; height:44px; }
+.mobile-tab-add { display:flex; gap:8px; align-items:center; width:100%; min-height:44px; padding:8px 10px; border:0; border-top:1px solid var(--border); margin-top:4px; background:transparent; color:var(--muted); font-size:13px; }
+@media(max-width:760px) {
+  .content-toolbar .tab-area { flex:1; overflow:visible; }
+  .content-toolbar .tab-area > .note-tabs,.content-toolbar .tab-area > .tab-add { display:none; }
+  .content-toolbar .mobile-tabs-trigger { display:inline-flex; align-items:center; justify-content:center; gap:4px; min-width:44px; min-height:44px; width:auto; padding-inline:6px; }
+  .mobile-tabs-trigger > span { font-size:11px; color:var(--muted); }
+  .kind-document > .document-heading:not(.has-course-switch) > .document-properties { grid-column:1/-1; }
+  .kind-document > .document-heading { padding-block:12px 4px; }
+  .record-properties.record-compact { margin:4px 0 0; font-size:12px; }
+  .record-compact:not([data-expanded]) .record-property-group > dl { display:flex; gap:8px 16px; flex-wrap:wrap; }
+  .record-compact:not([data-expanded]) .record-property { display:flex; gap:6px; padding:0; }
+  .record-compact:not([data-expanded]) .record-property dt { font-size:12px; }
+  .document-properties .record-property-toggle { display:flex; flex:none; align-items:center; justify-content:center; gap:5px; min-height:40px; padding:5px; border:0; background:transparent; color:var(--muted); font-size:12px; order:2; }
+  .document-properties .record-property-toggle[aria-expanded=true] { color:var(--accent); }
+  .document-properties .note-task-entry { order:3; }
+  .document-properties .note-task-entry > button { font-size:0; gap:0; min-width:40px; min-height:40px; padding:6px; }
+  .document-properties .note-task-entry > button > span { margin-left:3px; }
+  .kind-document > .document-heading .tag-field { min-height:40px; }
+  .kind-canvas .document-properties[data-empty]:not([data-editing]):not(:focus-within) { display:none; }
+  .note-workspace.kind-canvas > .document-heading { padding-block:10px 7px; gap:3px; }
+}
+@media(max-width:380px) {
+  .document-properties .record-property-toggle > span { display:none; }
+}
+
+@media(max-width:760px) {
+  .note-workspace.kind-document .document-properties .note-task-entry > button { font-size:0; min-width:40px; gap:0; }
+  .note-workspace.kind-document .document-properties .note-task-entry > button > span { font-size:12px; margin-left:3px; }
+}
+
+/* Keep writing, navigation and confirmed saving in the first row. */
+.content-toolbar.has-note .save-status { font-size:12px; }
+.content-toolbar .document-menu .mobile-agent-action { display:none; }
+.header-collapsed .content-toolbar .document-menu .mobile-agent-action { display:flex; }
+.content-toolbar .document-menu > .popover-menu { min-inline-size:220px; max-inline-size:calc(100vw - 16px); inset-block-start:calc(100% + 4px); }
+.document-menu .workspace-mode-menu.is-embedded > summary { display:flex; gap:8px; border:0; padding:7px 10px; min-height:34px; border-radius:5px; font-size:13px; }
+.document-menu .workspace-mode-menu.is-embedded > summary > span { display:inline; flex:1; }
+.document-menu .workspace-mode-menu.is-embedded > summary > small { color:var(--muted); font-size:12px; }
+.document-menu .workspace-mode-menu.is-embedded > summary::after { content:"›"; color:var(--muted); font-size:18px; line-height:1; }
+.document-menu .workspace-mode-menu.is-embedded[open] > summary::after { transform:rotate(90deg); }
+.document-menu .workspace-mode-menu.is-embedded > .workspace-mode-options { position:static; width:auto; max-height:none; margin:2px 0 4px 18px; padding:2px; border:0; border-left:1px solid var(--border); border-radius:0; box-shadow:none; overflow:visible; }
+.document-menu .workspace-mode-menu.is-embedded .workspace-mode-options button { padding:7px 10px; }
+@media(max-width:760px) {
+  .content-toolbar .document-menu > .popover-menu { max-block-size:calc(100dvh - 64px - var(--mobile-dock-space, 0px)); }
+  .content-toolbar .document-menu > .popover-menu > button,
+  .content-toolbar .document-menu .export-submenu > summary { min-block-size:44px; }
+  .content-toolbar.has-note > .toolbar-actions > .agent-toggle { display:none; }
+  .content-toolbar.has-note .document-menu .mobile-agent-action { display:flex; }
+  .content-toolbar.has-note .save-status .save-status-trigger { padding-inline:5px; gap:4px; }
+  .content-toolbar.has-note .save-status .save-status-trigger > span { display:inline; max-inline-size:34vw; overflow:hidden; text-overflow:ellipsis; }
+  .document-menu .workspace-mode-menu.is-embedded > summary,
+  .document-menu .workspace-mode-menu.is-embedded .workspace-mode-options button { min-height:44px; }
+}
+
+/* The reduced writing viewport gives its height to the active editor. */
+@media (max-width:760px) and (max-height:450px) {
+  .workspace .note-primary .kind-document:has(.editor-region:focus-within) > :is(.document-heading,.note-page-cover) { display:none; }
+}

@@ -1,0 +1,243 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -3984,10 +3984,10 @@
+           {knowledgeDesk && <button type="button" className="icon-button desk-mobile-menu" aria-label="開啟導覽" onClick={() => setMobileNav(true)}><Menu size={19}/></button>}
+           <button
+             className="icon-button mobile-back"
+-            aria-label={history.state?.fromDesk ? "返回探索" : "返回筆記清單"}
++            aria-label={history.state?.fromNote ? "返回" + (allNotesById.get(history.state.fromNote)?.title || tabs.recent.find(note => note.id === history.state.fromNote)?.title || "上一頁") : history.state?.fromDesk ? "返回探索" : "返回筆記清單"}
+             onClick={() => {
+               if (courseLibrary) closeCourseLibrary();
+-              else if ((history.state?.fromList || history.state?.fromDesk) && tabs.canBack) history.back();
++              else if ((history.state?.fromNote || history.state?.fromList || history.state?.fromDesk) && tabs.canBack) history.back();
+               else showNoteList();
+             }}
+           >
+--- a/src/lib/useWorkspaceTabs.ts
++++ b/src/lib/useWorkspaceTabs.ts
+@@ -136,8 +136,10 @@
+       const next = previous + 1;
+       const fromList =
+         new URLSearchParams(location.search).get("view") === "list";
+-      const fromDesk = new URLSearchParams(location.search).get("view") === "home";
+-      history.pushState({ kansoStep: next, fromList, fromDesk }, "", url);
++      const previousAddress = new URLSearchParams(location.search);
++      const fromDesk = previousAddress.get("view") === "home";
++      const fromNote = !previousAddress.has("view") ? previousAddress.get("note") : null;
++      history.pushState({ kansoStep: next, fromList, fromDesk, fromNote }, "", url);
+       setStep(next);
+       setLastStep(next);
+       sessionStorage.setItem("kanso-last-step", String(next));
+--- a/src/components/knowledge-desk.css
++++ b/src/components/knowledge-desk.css
+@@ -186,3 +186,14 @@
+   .desk-feature-foot button { min-height:30px; }
+   .desk-opening { margin-bottom:17px; }
+ }
++
++/* Keep two ordinary notes in reach on short phones. */
++@media (max-width:760px) and (max-height:650px) {
++  .desk-feature-top, .desk-feature-open p { display:none; }
++  .desk-feature { padding-block:6px 5px; }
++  .desk-feature-open { padding-block:8px; }
++  .desk-feature-open h2 { margin:0; }
++  .desk-index-heading { flex-wrap:nowrap; min-height:44px; padding-bottom:4px; }
++  .desk-index-heading h2 { display:none; }
++  .desk-index-actions { width:100%; justify-content:space-between; }
++}
+--- a/src/components/NoteSurface.tsx
++++ b/src/components/NoteSurface.tsx
+@@ -62,7 +62,7 @@
+     if (!node || note.kind !== "document") return;
+     const key = "kanso-scroll-" + note.id;
+     const block = jump?.id === note.id ? jump.block : undefined;
+-    const saved = Number(localStorage.getItem(key)) || 0;
++    let saved = Number(localStorage.getItem(key)) || 0;
+     const anchorKey = key + "-block";
+     type PageAnchor = { id: string; offset: number };
+     let anchor: PageAnchor | null = JSON.parse(localStorage.getItem(anchorKey) || "null");
+@@ -74,6 +74,14 @@
+     const sizes = new ResizeObserver(restore);
+     const editor = node.querySelector(".editor-region");
+     const heading = node.querySelector(".document-heading");
++    const title = heading?.querySelector(".document-title");
++    // Metadata focus can scroll a few pixels into the title. Reopen at the
++    // complete heading; positions further into the document stay untouched.
++    if (saved > 0 && title && saved < title.getBoundingClientRect().bottom - node.getBoundingClientRect().top + node.scrollTop) {
++      saved = 0;
++      position = 0;
++      anchor = null;
++    }
+     function stop() {
+       restoring = false;
+       mutations.disconnect();
+@@ -109,7 +117,7 @@
+             return;
+           }
+         }
+-        const target = anchor && editor?.classList.contains("long-document")
++        const target = anchor && editor
+           ? editor.querySelector<HTMLElement>('.bn-block-outer[data-id="' + CSS.escape(anchor.id) + '"]') : null;
+         if (target && anchor) {
+           if (!holdingAnchor) {
+@@ -135,8 +143,7 @@
+       position = node.scrollTop;
+     }
+     function persist() {
+-      const blocks = editor?.classList.contains("long-document")
+-        ? editor.querySelector(".bn-editor > .bn-block-group")?.children : null;
++      const blocks = editor?.querySelector(".bn-editor > .bn-block-group")?.children;
+       if (!restoring && node?.isConnected && blocks?.length) {
+         position = node.scrollTop;
+         anchor = null;
+--- a/src/components/CanvasEditor.tsx
++++ b/src/components/CanvasEditor.tsx
+@@ -217,6 +217,7 @@
+   workspaceNotes.current = notes;
+   const initial = useRef<any>(null);
+   const restoredViewport = useRef(false);
++  const restoredSelection = useRef<Record<string, boolean>>({});
+   const restoredViewportSize = useRef<{ width: number; height: number } | null>(null);
+   const manualViewport = useRef(false);
+   const pointerViewport = useRef<{ scrollX: number; scrollY: number; zoom: number } | null>(null);
+@@ -231,7 +232,8 @@
+       try {
+         const saved = localStorage.getItem("kanso-canvas-view-" + note.id);
+         restoredViewport.current = Boolean(saved);
+-        const { manual = false, viewportWidth, viewportHeight, ...viewport } = JSON.parse(saved || "{}");
++        const { manual = false, viewportWidth, viewportHeight, selectedElementIds = {}, ...viewport } = JSON.parse(saved || "{}");
++        restoredSelection.current = selectedElementIds;
+         restoredViewportSize.current = viewportWidth && viewportHeight ? { width: viewportWidth, height: viewportHeight } : null;
+         manualViewport.current = manual;
+         savedView = viewport;
+@@ -325,23 +327,26 @@
+       files.unobserve(updateFiles);
+     };
+   }, [drawing, elements, files]);
++  function frameContent(content: any[], keepZoom = false) {
++    const host = stage.current;
++    if (!drawing || !host || !content.length) return;
++    const width = host.clientWidth, height = host.clientHeight;
++    if (!width || !height) return;
++    const [x1, y1, x2, y2] = getCommonBounds(content);
++    const zoom = keepZoom ? drawing.getAppState().zoom.value
++      : Math.max(0.1, Math.min(1, (width - 32) / Math.max(1, x2 - x1), (height - 32) / Math.max(1, y2 - y1)));
++    drawing.updateScene({ appState: {
++      zoom: { value: zoom },
++      scrollX: width / (2 * zoom) - (x1 + x2) / 2,
++      scrollY: height / (2 * zoom) - (y1 + y2) / 2,
++    }, captureUpdate: CaptureUpdateAction.NEVER });
++  }
+   useEffect(() => {
+     const host = stage.current;
+     if (!drawing || !host) return;
+     let width = host.clientWidth, height = host.clientHeight;
+-    const fit = (content: any[]) => {
+-      const availableWidth = host.clientWidth, availableHeight = host.clientHeight;
+-      if (!availableWidth || !availableHeight || !content.length) return;
+-      const [x1, y1, x2, y2] = getCommonBounds(content);
+-      const zoom = Math.max(0.1, Math.min(1, (availableWidth - 32) / Math.max(1, x2 - x1), (availableHeight - 32) / Math.max(1, y2 - y1)));
+-      drawing.updateScene({ appState: {
+-        zoom: { value: zoom },
+-        scrollX: availableWidth / (2 * zoom) - (x1 + x2) / 2,
+-        scrollY: availableHeight / (2 * zoom) - (y1 + y2) / 2,
+-      }, captureUpdate: CaptureUpdateAction.NEVER });
+-    };
+-    const preserveCenter = (previousWidth: number, previousHeight: number, nextWidth: number, nextHeight: number) => {
+-      const state = drawing.getAppState();
++    const fit = (content: any[]) => frameContent(content);
++    const preserveCenter = (previousWidth: number, previousHeight: number, nextWidth: number, nextHeight: number, state = drawing.getAppState()) => {
+       drawing.updateScene({ appState: {
+         scrollX: state.scrollX + (nextWidth - previousWidth) / (2 * state.zoom.value),
+         scrollY: state.scrollY + (nextHeight - previousHeight) / (2 * state.zoom.value),
+@@ -350,8 +355,15 @@
+     let frame = requestAnimationFrame(() => {
+       const saved = restoredViewportSize.current;
+       const resized = saved && (Math.abs(saved.width - width) > 1 || Math.abs(saved.height - height) > 1);
+-      if (!restoredViewport.current || (!manualViewport.current && (!saved || resized))) fit(drawing.getSceneElements());
+-      else if (manualViewport.current && saved && resized) preserveCenter(saved.width, saved.height, width, height);
++      if (!restoredViewport.current || (!manualViewport.current && (!saved || resized))) {
++        const content = drawing.getSceneElements(), state = drawing.getAppState();
++        const selected = content.filter((el: any) => state.selectedElementIds[el.id] || restoredSelection.current[el.id]);
++        fit(selected.length ? selected : content);
++      } else if (manualViewport.current && saved && resized) {
++        // Excalidraw can expose its API before applying initialData. Restore
++        // from the saved camera, not that transient zero-scroll state.
++        preserveCenter(saved.width, saved.height, width, height, initial.current.appState);
++      }
+     });
+     const observer = new ResizeObserver(() => {
+       const nextWidth = host.clientWidth, nextHeight = host.clientHeight;
+@@ -378,6 +390,7 @@
+   function persistViewport(state: any) {
+     setLocalPreference("kanso-canvas-view-" + note.id, JSON.stringify({
+       scrollX: state.scrollX, scrollY: state.scrollY, zoom: state.zoom, manual: manualViewport.current,
++      selectedElementIds: state.selectedElementIds,
+       viewportWidth: stage.current?.clientWidth || state.width, viewportHeight: stage.current?.clientHeight || state.height,
+     }));
+   }
+@@ -602,14 +615,15 @@
+           : 320;
+       const reference = n.kind === "html" ? null : referenceCard(n, theme, 0, 0, width);
+       const height = reference ? reference[0].height : width * 0.7;
+-      const y = center.y - height / 2;
++      let y = center.y - height / 2;
+       let x = center.x - width / 2;
++      const phone = bounds.width <= 600;
+       const neighbors = [];
+-      // Put another reference beside the existing cards at the drop location.
++      // Follow the available reading direction without moving existing cards.
+       const cards = drawing
+         .getSceneElements()
+         .filter((el: any) => el.customData?.noteId && !el.isDeleted)
+-        .sort((a: any, b: any) => a.x - b.x);
++        .sort((a: any, b: any) => phone ? a.y - b.y : a.x - b.x);
+       for (const card of cards) {
+         if (
+           card.x < x + width &&
+@@ -618,7 +632,8 @@
+           card.y + card.height > y
+         ) {
+           neighbors.push(card);
+-          x = card.x + card.width + 24;
++          if (phone) y = card.y + card.height + 24;
++          else x = card.x + card.width + 24;
+         }
+       }
+       const preview =
+@@ -657,17 +672,13 @@
+         appState: { selectedElementIds: Object.fromEntries(additions.map((el: any) => [el.id, true])) },
+         captureUpdate: CaptureUpdateAction.IMMEDIATELY,
+       });
+-      {
+-        manualViewport.current = false;
+-        drawing.scrollToContent(
+-          neighbors.length ? [neighbors[neighbors.length - 1], ...additions] : additions,
+-          {
+-            fitToViewport: true,
+-            viewportZoomFactor: 0.82,
+-            maxZoom: 1,
+-          },
+-        );
+-      }
++      // New references get a readable phone view. A chosen zoom stays chosen;
++      // only the new selection is centered. Fit all remains an explicit action.
++      frameContent(
++        !phone && !manualViewport.current && neighbors.length
++          ? [neighbors[neighbors.length - 1], ...additions] : additions,
++        manualViewport.current,
++      );
+     } catch (e: any) {
+       setError(e.message);
+     }
+--- a/src/components/active-workspace.css
++++ b/src/components/active-workspace.css
+@@ -57,3 +57,8 @@
+   .document-menu .workspace-mode-menu.is-embedded > summary,
+   .document-menu .workspace-mode-menu.is-embedded .workspace-mode-options button { min-height:44px; }
+ }
++
++/* The reduced writing viewport gives its height to the active editor. */
++@media (max-width:760px) and (max-height:450px) {
++  .workspace .note-primary .kind-document:has(.editor-region:focus-within) > :is(.document-heading,.note-page-cover) { display:none; }
++}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Queue, Margin, Afterimage — refinement 7</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#1f2f2a;background:#f5f3ed}*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:32px 24px 64px}h1{font-size:clamp(28px,5vw,44px);line-height:1.12;letter-spacing:-.035em;margin:12px 0 18px}h2{font-size:26px;line-height:1.2;margin:0 0 12px}p{max-width:75ch}a{color:#1f4f74;text-underline-offset:3px}.links{display:flex;gap:18px;flex-wrap:wrap;margin:20px 0 32px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}section{padding:32px 0;border-top:1px solid #bdc5bc}figure{margin:0;min-width:0}figcaption{font-size:14px;font-weight:650;margin-bottom:10px}img{display:block;width:100%;height:auto;border:1px solid #bdc5bc;background:white}.phone{max-width:390px;margin-inline:auto}.metric{font-size:22px;line-height:1.3;letter-spacing:-.02em}.meta{color:#58635c;font-size:14px}table{border-collapse:collapse;width:100%;margin:20px 0}th,td{padding:11px 8px;text-align:left;border-bottom:1px solid #bdc5bc}th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{text-align:right}.checks{padding:16px 0;margin:0}footer{border-top:1px solid #bdc5bc;padding-top:24px}@media(max-width:620px){main{padding:24px 16px 48px}.pair{gap:12px}.metric{font-size:19px}section{padding-block:26px}figcaption{font-size:13px}.wide .pair{grid-template-columns:1fr}.links{gap:12px 18px}}
+</style>
+<main>
+<p class="meta">Refinement 7 · 4 December 2026</p>
+<h1>Queue, Margin, Afterimage</h1>
+<p>The selected work has more room when text grows. The same saved decisions, original artwork and recoverable workflows remain in use.</p>
+<nav class="links" aria-label="Evidence">
+<a href="README.md">Findings and tradeoffs</a><a href="comparison.json">Measurements</a><a href="source.patch">Source patch</a><a href="continuity/results.json">Stored-state checks</a>
+</nav>
+<p class="checks"><strong>38/38 matched workflow checks · 26/26 carry-forward and narrow-view checks · 11/11 existing Queue outcome checks</strong></p>
+<p class="meta">Same 390×640 viewport and selected record. Text stress doubles computed font sizes and numeric line heights, matching acceptance-5. Primary reading text remains 32.01px / 44px / 32px for Queue / Margin / Afterimage.</p>
+<section>
+<h2>Queue: keep the owner action in view</h2>
+<p class="metric">Save bottom: 696.52 → 567.75px</p>
+<p>The full position wraps. Information scrolls within the existing detail; the Owner/Save group remains together.</p>
+<div class="pair">
+<figure class="phone"><figcaption>Before · converged-1</figcaption><a href="before/queue-enlarged-text-2x.png"><img src="before/queue-enlarged-text-2x.png" width="390" height="640" alt="Before: truncated queue position and Save below the initial viewport"></a></figure>
+<figure class="phone"><figcaption>After · converged-2</figcaption><a href="after/queue-enlarged-text-2x.png"><img src="after/queue-enlarged-text-2x.png" width="390" height="640" alt="After: full queue position and visible Owner and Save"></a></figure>
+</div>
+</section>
+<section>
+<h2>Margin: let the title use the available width</h2>
+<p class="metric">Description starts: 558.22 → 418.64px</p>
+<p>The original cover sits beside the first title lines. The title flows below it; the description keeps its 44px enlarged reading size. Navigation fits the 390px document.</p>
+<div class="pair">
+<figure class="phone"><figcaption>Before</figcaption><a href="before/margin-enlarged-text-2x.png"><img src="before/margin-enlarged-text-2x.png" width="390" height="640" loading="lazy" alt="Before: large book title consumes the sheet above Save"></a></figure>
+<figure class="phone"><figcaption>After</figcaption><a href="after/margin-enlarged-text-2x.png"><img src="after/margin-enlarged-text-2x.png" width="390" height="640" loading="lazy" alt="After: cover, reflowed title and beginning of description above Save"></a></figure>
+</div>
+</section>
+<section>
+<h2>Afterimage: give the film its reading area</h2>
+<p class="metric">Detail footer: 281 → 86px</p>
+<p>The phone's secondary footer sentence yields to the existing action. The original poster, full title, timing and beginning of the synopsis are visible.</p>
+<div class="pair">
+<figure class="phone"><figcaption>Before</figcaption><a href="before/afterimage-enlarged-text-2x.png"><img src="before/afterimage-enlarged-text-2x.png" width="390" height="640" loading="lazy" alt="Before: footer sentence wraps into a tall column"></a></figure>
+<figure class="phone"><figcaption>After</figcaption><a href="after/afterimage-enlarged-text-2x.png"><img src="after/afterimage-enlarged-text-2x.png" width="390" height="640" loading="lazy" alt="After: full film title above compact save action"></a></figure>
+</div>
+</section>
+<section class="wide">
+<h2>Queue: continue after the filtered record is archived</h2>
+<p>The next active release uses the existing desktop detail. Undo stays visible. Opening the cue retains the active Billing/Blocked context.</p>
+<div class="pair">
+<figure><figcaption>Before · empty detail</figcaption><a href="before/queue-archived-desktop.png"><img src="before/queue-archived-desktop.png" width="1440" height="900" loading="lazy" alt="Before: select a release message in mostly empty detail"></a></figure>
+<figure><figcaption>After · next actual release</figcaption><a href="after/queue-archived-desktop.png"><img src="after/queue-archived-desktop.png" width="1440" height="900" loading="lazy" alt="After: REL-106 next active release cue and preserved Undo"></a></figure>
+</div>
+</section>
+<section class="wide">
+<h2>Afterimage: a composed one-film plan</h2>
+<p class="metric">Planning row: 1360 → 960px</p>
+<p>The same chosen screening, original artwork, 55-minute total and no-overlap result share a narrower working column.</p>
+<div class="pair">
+<figure><figcaption>Before</figcaption><a href="before/afterimage-one-film-plan-desktop.png"><img src="before/afterimage-one-film-plan-desktop.png" width="1440" height="900" loading="lazy" alt="Before: single screening stretches across the full desktop width"></a></figure>
+<figure><figcaption>After</figcaption><a href="after/afterimage-one-film-plan-desktop.png"><img src="after/afterimage-one-film-plan-desktop.png" width="1440" height="900" loading="lazy" alt="After: original poster, time and film title in a compact planning column"></a></figure>
+</div>
+</section>
+<footer>
+<p><a href="../../../../arena/candidates/queue-v08-productive-ui-converged-2/">Use Queue</a> · <a href="../../../../studies/margin/">Use Margin</a> · <a href="../../../../studies/festival/">Use Afterimage</a></p>
+<p class="meta">Long information scrolls within the detail at enlarged text. At 320px, Queue's owner action wraps and Margin's description follows its title within the reading region. See the retained intermediate images and actual workflow records in the <a href="README.md">full report</a>.</p>
+</footer>
+</main>
+</html>

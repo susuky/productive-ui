@@ -1,0 +1,316 @@
+--- a/apps/web/src/components/OverviewBlocks.tsx
++++ b/apps/web/src/components/OverviewBlocks.tsx
+@@ -65,7 +65,11 @@
+     const layout=reconcileOverviewBlocks(defaults,draft??preference?.data.blocks),visible=layout.filter(b=>!b.hidden),hidden=layout.filter(b=>b.hidden);
+     const hero=['workout','recovery','sleep','hrv','rhr','quick'];
+     // A chart farther down the page can change width without dismantling today's summary.
+-    const composed=hero.every((id,index)=>{const item=layout[index],original=defaults[index];return item?.id===id&&original?.id===id&&item.width===original.width&&!item.hidden;});
++    const defaultComposition=hero.every((id,index)=>{const item=layout[index],original=defaults[index];return item?.id===id&&original?.id===id&&item.width===original.width&&!item.hidden;});
++    const wideSleepComposition=[['workout',6],['sleep',6],['recovery',3],['hrv',3],['rhr',3]].every(([id,width],index)=>{
++        const item=layout[index];return item?.id===id&&item.width===width&&!item.hidden;
++    });
++    const composed=defaultComposition||wideSleepComposition;
+     const gridRef=React.useRef<HTMLDivElement>(null);
+     React.useLayoutEffect(()=>{
+         const grid=gridRef.current;
+@@ -99,7 +103,7 @@
+     return <>
+         {heading(editing?<><Button kind="text" disabled={busy} onClick={()=>{clearIntent();setDraft(null);setError('');}}>{c('取消','Cancel','キャンセル')}</Button><Button kind="primary" disabled={busy} aria-busy={busy} onClick={()=>void save()}>{busy?c('儲存中…','Saving…','保存中…'):c('完成','Done','完了')}</Button></>:<Button kind="text icon" aria-label={c('編輯總覽','Edit overview','概要を編集')} title={c('編輯總覽','Edit overview','概要を編集')} onClick={()=>{setDraft(layout);setError('');}}><Icon name="edit" size={20}/></Button>)}
+         {editing&&<div className="overview-layout-settings">{settings}<Button kind="text" disabled={busy} onClick={()=>setDraft(defaults)}>{c('重設版面','Reset layout','レイアウトをリセット')}</Button>{error&&<span role="alert">{error}</span>}</div>}
+-        <div ref={gridRef} className={'overview-block-grid'+(composed?' has-dashboard-composition':'')+(editing?' is-editing':!composed?' has-flow-layout':'')} data-overview-block-grid>
++        <div ref={gridRef} className={'overview-block-grid'+(composed?' has-dashboard-composition':'')+(wideSleepComposition?' has-wide-sleep-composition':'')+(editing?' is-editing':!composed?' has-flow-layout':'')} data-overview-block-grid>
+             {visible.map((entry,index)=>{
+                 const block=byId.get(entry.id)!;
+                 return <div key={entry.id} className="overview-layout-block" data-overview-block={entry.id} data-width={entry.width}
+@@ -108,10 +112,20 @@
+                     {editing&&<div className="overview-block-tools">
+                         <button type="button" draggable={!busy} disabled={busy} aria-label={c('拖曳','Drag','ドラッグ')+' '+block.props.title} className="overview-block-handle" onDragStart={e=>{drag.current=entry.id;e.dataTransfer.setData('text/plain',entry.id);e.dataTransfer.effectAllowed='move';}} onDragEnd={()=>drag.current=null}>⠿</button>
+                         <strong>{block.props.title}</strong>
+-                        <button type="button" aria-label={c('往前移動','Move earlier','前へ移動')} disabled={busy||index===0} onClick={()=>mutate(items=>moveOverviewBlock(items,entry.id,visible[index-1].id))}>↑</button>
+-                        <button type="button" aria-label={c('往後移動','Move later','後へ移動')} disabled={busy||index===visible.length-1} onClick={()=>mutate(items=>moveOverviewBlock(items,entry.id,visible[index+1].id))}>↓</button>
+-                        <select disabled={busy} aria-label={block.props.title+' '+c('寬度','Width','幅')} value={entry.width} onChange={e=>mutate(items=>items.map(b=>b.id===entry.id?{...b,width:Number(e.target.value) as Width}:b))}><option value={3}>¼</option><option value={4}>⅓</option><option value={6}>½</option><option value={12}>1</option></select>
+-                        <button type="button" disabled={busy} aria-label={c('隱藏','Hide','非表示')+' '+block.props.title} onClick={()=>mutate(items=>items.map(b=>b.id===entry.id?{...b,hidden:true}:b))}><Icon name="close" size={15}/></button>
++                        <details className="overview-block-options" onToggle={event=>{
++                            const current=event.currentTarget;
++                            if(!current.open)return;
++                            gridRef.current?.querySelectorAll<HTMLDetailsElement>('.overview-block-options[open]').forEach(other=>{if(other!==current)other.open=false;});
++                            requestAnimationFrame(()=>{if(current.open)current.querySelector<HTMLElement>('.overview-block-menu')?.scrollIntoView({block:'nearest',behavior:'instant'});});
++                        }}>
++                            <summary aria-label={c('調整','Adjust','調整')+' '+block.props.title} aria-disabled={busy} onClick={e=>{if(busy)e.preventDefault();}}>⋯</summary>
++                            <div className="overview-block-menu">
++                                <button type="button" aria-label={c('往前移動','Move earlier','前へ移動')} disabled={busy||index===0} onClick={()=>mutate(items=>moveOverviewBlock(items,entry.id,visible[index-1].id))}><span aria-hidden="true">↑</span>{c('往前移動','Move earlier','前へ移動')}</button>
++                                <button type="button" aria-label={c('往後移動','Move later','後へ移動')} disabled={busy||index===visible.length-1} onClick={()=>mutate(items=>moveOverviewBlock(items,entry.id,visible[index+1].id))}><span aria-hidden="true">↓</span>{c('往後移動','Move later','後へ移動')}</button>
++                                <label><span>{c('寬度','Width','幅')}</span><select disabled={busy} aria-label={block.props.title+' '+c('寬度','Width','幅')} value={entry.width} onChange={e=>mutate(items=>items.map(b=>b.id===entry.id?{...b,width:Number(e.target.value) as Width}:b))}><option value={3}>¼</option><option value={4}>⅓</option><option value={6}>½</option><option value={12}>1</option></select></label>
++                                <button type="button" disabled={busy} aria-label={c('隱藏','Hide','非表示')+' '+block.props.title} onClick={()=>mutate(items=>items.map(b=>b.id===entry.id?{...b,hidden:true}:b))}><Icon name="close" size={15}/>{c('隱藏','Hide','非表示')}</button>
++                            </div>
++                        </details>
+                     </div>}
+                     {block}
+                 </div>;
+--- a/apps/web/src/components/OverviewBlocks.css
++++ b/apps/web/src/components/OverviewBlocks.css
+@@ -10,11 +10,22 @@
+ .overview-block-grid.has-dashboard-composition:not(.is-editing)>.overview-layout-block:nth-child(-n+6) { align-self:stretch; }
+ .overview-block-grid.has-dashboard-composition:not(.is-editing)>[data-overview-block=workout] { grid-row:span 3; }
+ .overview-block-grid.is-editing .overview-layout-block { outline:1px dashed var(--line); outline-offset:3px; border-radius:var(--radius); }
+-.overview-block-tools { display:flex; align-items:center; gap:.25rem; padding:.35rem; color:var(--muted); flex-wrap:wrap; }
+-.overview-block-tools strong { font-size:.75rem; flex:1; min-width:2.5rem; overflow-wrap:anywhere; }
++.overview-block-tools { position:relative; display:flex; align-items:center; gap:.25rem; padding:.25rem; color:var(--muted); flex-wrap:nowrap; }
++.overview-block-tools strong { font-size:.75rem; flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+ .overview-block-tools button,.overview-block-tools select { border:0; background:var(--raised); padding:.35rem; border-radius:.4rem; font-size:.8125rem; color:var(--ink); min-width:2.75rem; min-height:2.75rem; }
+ .overview-block-tools button:disabled { opacity:.3; }
+ .overview-block-handle { cursor:grab; touch-action:none; font-size:1.15rem!important; }
++.overview-block-options { position:static; flex:0 0 auto; }
++.overview-block-options>summary { display:grid; place-items:center; min-width:2.75rem; min-height:2.75rem; padding:.35rem; border-radius:.4rem; list-style:none; cursor:pointer; background:var(--raised); color:var(--ink); font-size:1.25rem; }
++.overview-block-options>summary::-webkit-details-marker { display:none; }
++.overview-block-options>summary::after { display:none; }
++.overview-block-options>summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
++.overview-layout-block:has(.overview-block-options[open]) { position:relative; z-index:4; }
++.overview-block-menu { scroll-margin-block:5rem; position:absolute; inset-block-start:calc(100% + .25rem); inset-inline-end:0; z-index:5; display:flex; flex-direction:column; width:12rem; max-width:calc(100% - .5rem); padding:.375rem; gap:.25rem; border:1px solid var(--line); border-radius:.75rem; background:var(--surface); box-shadow:var(--shadow); }
++.overview-block-menu>button { display:flex; align-items:center; gap:.625rem; text-align:start; padding-inline:.625rem; background:transparent; }
++.overview-block-menu>label { display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding-inline:.625rem; font-size:.8125rem; }
++.overview-block-menu>label select { min-width:4rem; }
++.overview-block-menu>button:hover { background:var(--raised); }
+ .overview-layout-settings,.overview-hidden-blocks { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; margin:.5rem 0 1rem; }
+ .overview-layout-settings .overview-metric-settings { margin:0; }
+ @container workspace (max-width:52rem) {
+@@ -32,3 +43,12 @@
+ /* Variable-height custom cards retain their chosen order and column widths. */
+ .overview-block-grid.has-flow-layout { grid-auto-rows:1px; row-gap:0; }
+ .overview-block-grid.has-flow-layout>.overview-layout-block { grid-row-end:span var(--overview-rows,1); }
++
++/* A wide Sleep reading shares the summary with Recovery and two compact vitals. */
++@container workspace (min-width:52.001rem) {
++ .overview-block-grid.has-wide-sleep-composition:not(.is-editing)>[data-overview-block=recovery] { grid-row:span 2; }
++ .overview-block-grid.has-wide-sleep-composition:not(.is-editing)>[data-overview-block=recovery]>.today-health,
++ .overview-block-grid.has-wide-sleep-composition:not(.is-editing)>[data-overview-block=recovery] .today-health-values { flex:1; display:flex; block-size:auto; }
++ .overview-block-grid.has-wide-sleep-composition:not(.is-editing)>[data-overview-block=recovery] .today-health-values>a { flex:1; block-size:auto; justify-content:center; }
++ .overview-block-grid.has-wide-sleep-composition:not(.is-editing)>[data-overview-block=recovery] .today-health-values strong { font-size:clamp(2.75rem,4.5cqi,4rem); }
++}
+--- a/apps/web/src/components/SetLogger.tsx
++++ b/apps/web/src/components/SetLogger.tsx
+@@ -156,17 +156,25 @@
+                 const top = Math.max(viewport?.offsetTop || 0, header?.getClientRects().length ? header.getBoundingClientRect().bottom : 0) + 8;
+                 const bottom = Math.min((viewport?.offsetTop || 0) + (viewport?.height || window.innerHeight),
+                     nav?.getClientRects().length ? nav.getBoundingClientRect().top : window.innerHeight) - 8;
+-                const distance = bounds.bottom > bottom ? bounds.bottom - bottom : bounds.top < top ? bounds.top - top : 0;
++                const available = bottom - top;
++                const compact = (viewport?.height || window.innerHeight) < 480 && bounds.height < available;
++                const heading = section.querySelector<HTMLElement>(':scope > header')?.getBoundingClientRect();
++                const context = heading ? bounds.top - heading.top : 0;
++                const compactTop = top + Math.min(Math.max((available - bounds.height) / 2, context), available - bounds.height);
++                const distance = compact ? bounds.top - compactTop
++                    : bounds.bottom > bottom ? bounds.bottom - bottom : bounds.top < top ? bounds.top - top : 0;
+                 if (Math.abs(distance) > 1) window.scrollBy({ top: distance, behavior: 'instant' });
+             });
+         };
+         section.addEventListener('focusin', reveal);
++        section.addEventListener('change', reveal);
+         window.addEventListener('resize', reveal);
+         viewport?.addEventListener('resize', reveal);
+         viewport?.addEventListener('scroll', reveal);
+         return () => {
+             cancelAnimationFrame(frame);
+             section.removeEventListener('focusin', reveal);
++            section.removeEventListener('change', reveal);
+             window.removeEventListener('resize', reveal);
+             viewport?.removeEventListener('resize', reveal);
+             viewport?.removeEventListener('scroll', reveal);
+--- a/apps/web/src/components/TodayOverview.tsx
++++ b/apps/web/src/components/TodayOverview.tsx
+@@ -43,7 +43,9 @@
+     const selected=overviewMetrics(owned,ctx.user.id),plan=plans[0],remainingPlans=active?plans:plans.slice(1);
+     const activeSets=React.useMemo(()=>active?owned.filter(r=>r.kind==='sets'&&r.data.sessionId===active.id):[],[owned,active?.id]);
+     const loggedSets=activeSets.filter(r=>r.data.status!=='planned').length;
+-    const workoutPreview=React.useMemo(()=>active?owned.filter(r=>r.kind==='blocks'&&r.data.sessionId===active.id).sort((a,b)=>(a.data.position??0)-(b.data.position??0)).slice(0,3).map(block=>{
++    const workoutPreview=React.useMemo(()=>{
++        if(!active)return [];
++        const items=owned.filter(r=>r.kind==='blocks'&&r.data.sessionId===active.id).sort((a,b)=>(a.data.position??0)-(b.data.position??0)).map(block=>{
+         const sets=activeSets.filter(r=>r.data.blockId===block.id).sort((a,b)=>(a.data.position??0)-(b.data.position??0));
+         const next=sets.find(r=>r.data.status==='planned');
+         const exercise=owned.find(r=>r.kind==='exercises'&&r.id===block.data.exerciseId);
+@@ -51,8 +53,11 @@
+         const weight=next&&typeof next.data.weight==='number'?{value:exerciseDisplay(next.data.weight,'weight',units),unit:units.weightUnit}:null;
+         const mode=next?.data.weightMode||block.data.weightMode||exercise?.data.weightMode;
+         const weightContext=weight&&['per_hand','per_side','added','assistance'].includes(mode)?displayValue(mode,'weightMode'):'';
+-        return {id:block.id,name:block.data.nameSnapshot||exercise?.data.name||c('動作','Exercise','種目'),sets:sets.length,weight,weightContext,reps:next?.data.reps};
+-    }):[],[owned,active?.id,activeSets,weightUnit]);
++        return {id:block.id,name:block.data.nameSnapshot||exercise?.data.name||c('動作','Exercise','種目'),sets:sets.length,weight,weightContext,reps:next?.data.reps,pending:!!next};
++        });
++        const pending=items.filter(item=>item.pending);
++        return (pending.length?pending:items).slice(0,3);
++    },[owned,active?.id,activeSets,weightUnit]);
+ 
+     const mounted=React.useRef(true),latest=React.useRef(ctx);latest.current=ctx;
+     React.useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;};},[]);
+--- a/tests/overview-layout-immediate-reload.browser.py
++++ b/tests/overview-layout-immediate-reload.browser.py
+@@ -56,8 +56,11 @@
+             sync()
+             baseline = layout()
+             p.get_by_role('button', name='編輯總覽', exact=True).click()
++            p.locator('[data-overview-block=workout] .overview-block-options summary').click()
+             p.locator('[data-overview-block=workout] select').select_option('12')
++            p.locator('[data-overview-block=sleep] .overview-block-options summary').click()
+             p.locator('[data-overview-block=sleep]').get_by_role('button', name='往前移動', exact=True).click()
++            p.locator('[data-overview-block=quick] .overview-block-options summary').click()
+             p.locator('[data-overview-block=quick] button[aria-label^="隱藏"]').click()
+             expected = layout()
+             full = [{**entry, 'hidden': False} for entry in baseline]
+--- /dev/null
++++ b/tests/overview-training-compact.browser.py
+@@ -0,0 +1,154 @@
++"""Replay the daily workout and layout edits at matched viewport sizes."""
++import json, os
++from pathlib import Path
++from urllib.parse import urlparse
++from uuid import uuid4
++from playwright.sync_api import sync_playwright, expect
++
++ROOT = Path(__file__).resolve().parents[1]
++setup = json.loads(Path(os.environ['ATLAS_TEST_SETUP']).read_text())
++base = setup['baseUrl'].rstrip('/')
++assert urlparse(base).hostname in ('localhost','127.0.0.1','::1')
++assert 'Atlas V08' in setup['name']
++out = Path(os.environ['ATLAS_TEST_OUTPUT']); out.mkdir(parents=True,exist_ok=True)
++result = {'checks': [], 'errors': [], 'measurements': {}, 'cleanup': {}}
++def persist():
++    (out/'results.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
++
++with sync_playwright() as pw:
++    browser = pw.chromium.launch(headless=True,channel='chrome')
++    context = browser.new_context(storage_state=setup['state'],viewport={'width':390,'height':640},locale='zh-TW',timezone_id='Asia/Taipei',service_workers='block')
++    p=context.new_page();p.clock.set_fixed_time(setup['at']);p.set_default_timeout(20000)
++    p.on('pageerror',lambda e:result['errors'].append(str(e)))
++    def rows(kind):
++        r=p.request.get(base+'/v1/records/'+kind+'?limit=500');assert r.ok
++        return [x for x in r.json() if not x.get('deletedAt')]
++    def sync():
++        device=p.get_by_role('button',name='裝置與同步',exact=True)
++        if '#/overview' in p.url:
++            expect(device).to_be_visible(timeout=45000)
++            device.click(); dialog=p.get_by_role('dialog')
++            dialog.get_by_role('button',name='立即同步',exact=True).click()
++            expect(dialog.get_by_role('button',name='立即同步',exact=True)).to_be_enabled(timeout=45000)
++            dialog.get_by_role('button',name='關閉',exact=True).click()
++        else:
++            c=p.locator('.sync-indicator:visible'); c.click();expect(c).to_contain_text('紀錄已同步',timeout=45000)
++    def write(kind,row,data,remove=False):
++        csrf=p.request.get(base+'/v1/auth/session').json()['csrf']
++        r=p.request.post(base+'/v1/records/'+kind,headers={'x-csrf-token':csrf},data={'action':'delete' if remove else 'put','schemaVersion':1,'opId':str(uuid4()),'entityId':row['id'],'baseRevision':row['revision'],'data':data})
++        assert r.ok and r.json().get('status')=='applied'
++    def snap(name):
++        p.wait_for_timeout(350);p.screenshot(path=out/(name+'.png'),animations='disabled')
++    def check(name,passed,**details):
++        result['checks'].append({'name':name,'passed':bool(passed),**details});persist()
++    def bounds():
++        return p.evaluate("""() => {
++          const rect = el => {if(!el || !el.getClientRects().length)return null;const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom,right:r.right}};
++          const row=document.activeElement?.closest('.training-pending-row') || document.querySelector('.routine-block:not(.is-recorded-block) tbody[data-next-set=true] .training-pending-row');
++          const viewport=window.visualViewport;
++          return {viewport:{width:innerWidth,height:innerHeight,visualHeight:viewport?.height,offsetTop:viewport?.offsetTop},scrollY,active:document.activeElement?.outerHTML.slice(0,350),row:rect(row),header:rect(document.querySelector('.topbar')),nav:rect(document.querySelector('.mobile-nav')),body:rect(document.body),shell:rect(document.querySelector('.main-shell')),horizontalOverflow:document.documentElement.scrollWidth>innerWidth};
++        }""")
++    def open_options(block):
++        toggle=block.locator('.overview-block-options summary')
++        if toggle.count() and not block.locator('.overview-block-options').evaluate("el=>el.open"):toggle.click()
++    def close_options(block):
++        toggle=block.locator('.overview-block-options summary')
++        if toggle.count() and block.locator('.overview-block-options').evaluate("el=>el.open"):toggle.click()
++    originals=[];original_layouts=[]
++    try:
++        p.goto(base+'/#/overview');expect(p.locator('.today-workout-progress')).to_contain_text('2 / 12',timeout=45000)
++        originals=[r for r in rows('sets') if r['data'].get('sessionId')==setup['activeId']]
++        original_layouts=[r for r in rows('preferences') if r['data'].get('key')=='overview_layout']
++        snap('overview-initial-390x640')
++        p.get_by_role('button',name='繼續訓練',exact=True).click()
++        expect(p.locator('.workout-editor')).to_be_visible()
++        bench=p.locator('.routine-block').filter(has=p.locator('h3').filter(has_text='槓鈴臥推'))
++        third=bench.locator('tbody[data-next-set=true] .training-pending-row')
++        third.locator('input[name=weight]').fill('67.5');third.locator('input[name=reps]').fill('8');third.locator('select[name=effort]').select_option('8.5')
++        bench.get_by_role('button',name='記錄第 3 組',exact=True).click()
++        expect(p.locator('.session-set-progress')).to_contain_text('3 / 12')
++        snap('third-recorded-390x640')
++        p.locator('.mobile-nav a[href="#/overview"]').click();expect(p.locator('.today-workout-progress')).to_contain_text('3 / 12')
++        p.reload();expect(p.locator('.today-workout-progress')).to_contain_text('3 / 12',timeout=45000)
++        p.get_by_role('button',name='繼續訓練',exact=True).click()
++        p.set_viewport_size({'width':320,'height':568});snap('workout-320x568')
++        fourth=bench.locator('tbody[data-next-set=true] .training-pending-row')
++        fourth.locator('input[name=weight]').fill('65')
++        p.set_viewport_size({'width':390,'height':360})
++        fourth.locator('input[name=reps]').fill('7');fourth.locator('select[name=effort]').select_option('9')
++        p.screenshot(path=out/'constrained-edit-390x360.png')
++        result['measurements']['shortEdit']=bounds()
++        b=result['measurements']['shortEdit'];check('Edited row fully visible at 390x360',b['row']['y']>=max(0,(b['header'] or {}).get('bottom',0))-1 and b['row']['bottom']<=min(360,(b['nav'] or {}).get('y',360))+1,observed=b)
++        p.wait_for_timeout(350);result['measurements']['shortEditSettled']=bounds()
++        p.screenshot(path=out/'constrained-edit-settled-390x360.png')
++        bench.get_by_role('button',name='記錄第 4 組',exact=True).click()
++        expect(p.locator('.session-set-progress')).to_contain_text('4 / 12')
++        p.wait_for_timeout(350);result['measurements']['shortCompleted']=bounds();snap('constrained-completed-390x360')
++        row=p.locator('.routine-block').filter(has=p.locator('h3').filter(has_text='坐姿划船'))
++        next_row=row.locator('tbody[data-next-set=true] .training-pending-row')
++        b=next_row.bounding_box();header=p.locator('.topbar').bounding_box()
++        check('Next exercise row visible after completion',b and b['y']>=((header or {}).get('y',0)+(header or {}).get('height',0))-1 and b['y']+b['height']<=361,observed=b)
++        p.set_viewport_size({'width':390,'height':640})
++        p.locator('.mobile-nav a[href="#/overview"]').click();expect(p.locator('.today-workout-progress')).to_contain_text('4 / 12')
++        snap('overview-after-bench-390x640')
++        summary=p.locator('.today-workout-preview li:visible').all_inner_texts()
++        check('Today summary follows next pending exercise',len(summary)>0 and '坐姿划船' in summary[0],observed=summary)
++        p.get_by_role('button',name='繼續訓練',exact=True).click()
++        expect(next_row).to_be_visible()
++        check('Continue retains active session',('session='+setup['activeId']) in p.url and next_row.is_visible(),url=p.url.split('/#')[-1])
++        p.locator('.mobile-nav a[href="#/overview"]').click();sync()
++        actual=[r for r in rows('sets') if r['data'].get('sessionId')==setup['activeId']]
++        bench_sets=sorted([r for r in actual if r['data'].get('blockId')==next(x['data']['blockId'] for x in originals if x['data'].get('position')==2 and x['data'].get('weight')==65)],key=lambda r:r['data']['position'])
++        check('Both completed sets preserve exact entered values',all(bench_sets[i]['data'].get('status')=='completed' and all(bench_sets[i]['data'].get(k)==v for k,v in expected.items()) for i,expected in [(2,{'weight':67.5,'reps':8,'effort':8.5}),(3,{'weight':65,'reps':7,'effort':9})]),observed=[{'id':r['id'],'data':r['data']} for r in bench_sets[2:4]])
++        p.get_by_role('button',name='編輯總覽',exact=True).click();p.evaluate('scrollTo(0,0)');snap('layout-controls-390x640')
++        tools=p.locator('[data-overview-block=recovery] .overview-block-tools').bounding_box();result['measurements']['mobileControls']=tools
++        check('Narrow metric editor controls occupy one row',tools['height']<=60,observed=tools)
++        sleep=p.locator('[data-overview-block=sleep]');open_options(sleep);sleep.get_by_role('button',name='往前移動',exact=True).click()
++        open_options(sleep);sleep.locator('select').select_option('6');close_options(sleep)
++        weight=p.locator('[data-overview-block="metric:vo2max"]');open_options(weight);weight.get_by_role('button',name='隱藏 VO₂max（估計）',exact=True).click()
++        intended=p.locator('[data-overview-block]').evaluate_all("els=>els.map(el=>({id:el.dataset.overviewBlock,width:Number(el.dataset.width)}))")
++        p.evaluate('scrollTo(0,0)');snap('layout-edited-390x640')
++        p.get_by_role('button',name='完成',exact=True).click();p.reload()
++        expect(p.get_by_role('button',name='編輯總覽',exact=True)).to_be_visible(timeout=45000)
++        layout=p.locator('[data-overview-block]').evaluate_all("els=>els.map(el=>({id:el.dataset.overviewBlock,width:Number(el.dataset.width)}))")
++        check('Custom order width and hide survive immediate reload',layout==intended,intended=intended,actual=layout)
++        snap('layout-saved-390x640')
++        p.set_viewport_size({'width':1440,'height':900});p.evaluate('scrollTo(0,0)');p.wait_for_timeout(700);snap('layout-saved-1440x900')
++        rects=p.locator('[data-overview-block]').evaluate_all("""els=>els.map(el=>{const r=el.getBoundingClientRect();return {id:el.dataset.overviewBlock,width:Number(el.dataset.width),x:r.x,y:r.y,right:r.right,bottom:r.bottom,height:r.height}})""")
++        recovery=next(r for r in rects if r['id']=='recovery')
++        below=[r for r in rects if r['id']!='recovery' and r['y']>=recovery['bottom']-1 and r['x']<recovery['right']-1 and r['right']>recovery['x']+1]
++        gap=min(r['y'] for r in below)-recovery['bottom']
++        result['measurements']['desktopLayout']={'rects':rects,'gapBelowRecovery':gap}
++        check('Saved layout fills space beneath Recovery',gap<=20,observedGap=gap)
++        check('Saved layout preserves visual top-left sequence',all((a['y']<b['y']+1 and (abs(a['y']-b['y'])>=1 or a['x']<=b['x'])) for a,b in zip(rects,rects[1:])),observed=rects)
++        p.set_viewport_size({'width':320,'height':568});p.evaluate('scrollTo(0,0)');snap('layout-saved-320x568')
++        check('Custom overview fits 320px',not p.evaluate('document.documentElement.scrollWidth>innerWidth'))
++        p.get_by_role('button',name='編輯總覽',exact=True).click()
++        recovery_block=p.locator('[data-overview-block=recovery]')
++        if recovery_block.locator('.overview-block-options summary').count():
++            open_options(recovery_block)
++            snap('layout-options-320x568')
++            box=recovery_block.locator('.overview-block-menu').bounding_box()
++            nav=p.locator('.mobile-nav').bounding_box()
++            check('Metric options fit the 320px viewport',box and box['x']>=0 and box['x']+box['width']<=320 and box['y']>=0 and box['y']+box['height']<=nav['y'],observed=box)
++        p.get_by_role('button',name='取消',exact=True).click()
++
++        sync();server=[r for r in rows('preferences') if r['data'].get('key')=='overview_layout']
++        result['serverLayout']=server
++        check('Server retains chosen layout',len(server)==1 and [{'id':r['id'],'width':r['width']} for r in server[0]['data']['blocks'] if not r.get('hidden')]==intended)
++    finally:
++        try:
++            original_by_id={r['id']:r for r in originals}
++            for r in rows('sets'):
++                if r['id'] in original_by_id and r['data']!=original_by_id[r['id']]['data']:write('sets',r,original_by_id[r['id']]['data'])
++            by_id={r['id']:r for r in original_layouts}
++            for r in rows('preferences'):
++                if r['data'].get('key')=='overview_layout':
++                    if r['id'] in by_id:write('preferences',r,by_id[r['id']]['data'])
++                    else:write('preferences',r,{},True)
++            sync()
++            result['cleanup']={'restoredSets':len(originals),'remainingLayouts':len([r for r in rows('preferences') if r['data'].get('key')=='overview_layout'])}
++        finally:
++            persist();context.close();browser.close()
++print(json.dumps({'checks':[{'name':c['name'],'passed':c['passed']} for c in result['checks']],'errors':result['errors'],'cleanup':result['cleanup']},ensure_ascii=False))
++if os.environ.get('ATLAS_EXPECT_FIXED')=='1':assert all(c['passed'] for c in result['checks']) and not result['errors']

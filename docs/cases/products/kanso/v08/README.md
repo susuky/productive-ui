@@ -1,12 +1,10 @@
 # Kanso v0.8 — delivered iterations and review
 
-## Iteration 8: canvas working width, source hierarchy and return
+## Iteration 9: return to the canvas and keep phone work readable
 
-[Current repair and actual replay](iteration-8/README.md): 24/35 → 35/35 matched daily-use checks; existing cards 10/10, camera/caret 59/59, graph 60/60. Production healthy.
+The latest [delivered refinement](iteration-9/README.md) makes app Back return to the originating canvas even after source reload. At 320 × 568, a second card's text changes from 4.8 to 14.4 px while existing card positions and manual zoom remain. At 390 × 360, writing space grows from 147 to 254 px; title reload moves below the 53 px app bar, and the actual reading block remains in view.
 
-## Current delivered evidence
-
-The latest completed record is [iteration 8](iteration-8/README.md), deployed through the normal Docker service. The selected desktop canvas gains 279 px, source-card typography improves, and source → resize → Back restores automatic framing while retaining manual camera choices. The matched daily replay improves from 24/35 to 35/35, with existing-card, camera/caret and graph checks passing.
+The same daily replay improves **14/21 → 21/21**; twenty additional caret, selection, reading and camera checks pass. The normal Docker service on 4310 is healthy and retains its data mount. Previous iterations keep their own original source and results.
 
 | Version | Implemented improvement | Matched evidence |
 |---|---|---|
@@ -17,6 +15,7 @@ The latest completed record is [iteration 8](iteration-8/README.md), deployed th
 | [Iteration 6](iteration-6/README.md) | Larger phone local graph and complete relevant nodes. | At 390 × 640, stage height 224.61 → 425 px and complete two-node graph 1 → 2 nodes; at 320 × 568, 142.11 → 353 px and 0 → 2 nodes. Final 60/60 checks and 5/5 layout races. |
 | [Iteration 7](iteration-7/README.md) | Unselected canvas source return, visible Fit and compact source controls; active caret follows a shrinking viewport. | Matched replay 45/59 → 59/59; selected-card regression passes; exact scene, text, selection and manual reading position retained. |
 | [Iteration 8](iteration-8/README.md) | More canvas width, source-card hierarchy and return after unmounted resize. | Daily replay 24/35 → 35/35; existing cards 10/10, camera/caret 59/59, graph 60/60. |
+| [Iteration 9](iteration-9/README.md) | Direct app Back to the source canvas, readable second phone card, more short-height writing space and visible title/reading block after reload. | Daily replay 14/21 → 21/21; preservation 20/20; 320 px complete ordinary note rows 1 → 2. |
 
 At 390 × 640, opening a source note, returning, reloading on desktop and shrinking to phone previously left the unselected card at x311.99/y406.90, clipped at right and bottom. Iteration 7 places the complete 320 × 314.2 px card at x35/y215.40, retaining zoom 1 and 20/16 px title/excerpt type. The Fit action shares the existing 51 px toolbar. At 390 × 400, complete-scene framing uses a small overview scale; deliberate zoom or the original-note action supplies reading space. [Exact canvas geometry and before/after captures](iteration-7/README.md#canvas-the-actual-return-path).
 
@@ -30,8 +29,10 @@ The active caret at 390 px width moves from y503.86–526.86, below the reduced 
 | [Acceptance 1](../../../../reviews/v08/acceptance-1/judgments.json) | Supplied v08 snapshot for that review | 74 | Search/write/tag/reload/return, long document, graph and real source canvas. |
 | [Acceptance 2](../../../../reviews/v08/acceptance-2/criterion-ledger.md) | Iteration 3 | 68 | Saved content persisted; narrow canvas framing and a clipped local-graph node failed the observed task gates. |
 | [Acceptance 3](../../../../reviews/v08/acceptance-3/criterion-ledger.md) | Iteration 5 | 78 | Content and source identity persisted; the unselected original-note return and focused-caret resize paths remained unfinished. |
+| [Acceptance 5](../../../../reviews/v08/acceptance-5/criterion-ledger.md) | Iteration 8 | 80 | Content and real source cards persist; short active writing and graph framing remain cramped. |
+| [Daily products 6](../../../../reviews/v08/daily-products-cold-6/criterion-ledger.md) | Iteration 8 | 80 | Daily adoption yes; app Back adds a selection and a second phone card becomes too small. |
 
-Iterations 6 and 7 address those actual graph, return and resize paths. Review 4 ended before its Kanso live review. Review 5 is operating iteration 8 in an independent synthetic workspace. [Complete review/version index](../../../../reviews/v08/README.md).
+Iterations 6 and 7 address those actual graph, return and resize paths. Review 4 ended before its Kanso live review. Review 5 and a separate fresh daily-product review each score iteration 8 at 80/100. The latter would use it daily and observes the exact source-return and second-card costs addressed by iteration 9. [Complete review/version index](../../../../reviews/v08/README.md).
 
 ## Original v08 matched comparison
 
