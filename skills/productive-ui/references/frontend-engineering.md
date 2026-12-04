@@ -48,6 +48,12 @@ For a modal, provide a name, useful initial focus, contained Tab navigation, Esc
 
 Route app shortcuts around text editing. Guard submission during composition using the target browser's composition events and [isComposing](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing). Test accepting a Chinese, Japanese, or Korean candidate, continuing the sentence, then submitting deliberately.
 
+## Make precision and responsive behavior real
+
+For continuous controls (comparison sliders, timeline scrubbers, chart brushes), use one source of truth for the semantic value. Derive the pixel position from it after a resize or orientation change; avoid storing a pixel offset and a competing normalized value. Test exact endpoints and a center value with pointer and keyboard. Use existing semantics or a named slider, exposed value, logical increments and visible focus. A visual control can be retained while making its operation precise.
+
+A Fit action in an image or canvas tool should frame the content in the available visible working area, accounting for actual overlay controls. Keep original zoom and pan actions; verify that both compared views use the same transform. Inspect landscape, portrait, short viewports and the new fit after user manipulation.
+
 ## Make responsive behavior real
 
 Switch list/detail to a single-pane route when both panes lose useful width. Preserve the selected ID and return position across that switch. Use flexible tracks and `min-width: 0` where long content would force overflow. Exercise long CJK titles, enlarged text, a short viewport, and the active software keyboard. Keep completion actions reachable in each layout.

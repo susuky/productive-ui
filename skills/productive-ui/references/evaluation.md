@@ -41,6 +41,12 @@ Provide the task with the screenshots so a dense operations screen is judged for
 
 Retain votes and short reasons, reveal candidate identities after judgment, and state how many people or agents judged each comparison. Keep an agent review labeled with the supplied reviewer provenance.
 
+## Evidence for a world-class quality target
+
+For a claim about raising a novice's delivery level, evaluate a plain-language brief without extra design instructions, an existing real product, and an external established polished interface. Use the same-model control, relevant competing skills, and independently chosen mature references. Ask reviewers to compare useful task results, visual craft and frontend behavior in realistic states; don't turn minor defects or passing checks into an aesthetic ranking. A candidate must preserve the original strengths as well as create a concrete gain.
+
+Publish the actual scope: designed examples, direct applied-product experiments, fresh-agent skill evaluations and independent human preference trials are different kinds of evidence. A direct applied-product experiment is valuable for discovering a transferable method and validating a patch. Keep it distinct from a controlled causal comparison of skills.
+
 ## Keep evidence useful
 
 Save the initial fixture, prompt, result, exact check output, and screenshots needed to replay the case. Use normal repository version history to identify source versions.

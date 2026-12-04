@@ -4,7 +4,7 @@
 
 Complete the ordinary task in the current product. Capture the screen, starting state, and result. Name the successful qualities concretely: stable list position, recognizable status colors, readable density, predictable editing, or a strong visual identity. Keep these as constraints for the next iteration.
 
-Start with the request's implied outcome. “Make this excellent dashboard better” calls for finding a consequential opportunity and implementing it. Infer the relevant user and routine from the product, documentation, and available data. Ask for a missing fact only when it changes the task or implementation.
+Start with the request's implied outcome. For a polished or world-class product, calibrate the next improvement using [Quality frontier](quality-frontier.md). Look for a missing capability or higher level of precision, not just a small reduction in spacing. “Make this excellent dashboard better” calls for finding a consequential opportunity and implementing it. Infer the relevant user and routine from the product, documentation, and available data. Ask for a missing fact only when it changes the task or implementation.
 
 ## Replay the work around the obvious screen
 
@@ -59,4 +59,4 @@ Measure context switches or repeated task time under the same fixture. Inspect w
 
 Compare baseline and candidate at the same viewport, content, scroll, and selection. Evaluate the stated outcome, visual completion, and behavior that was meant to survive. Repeat the changed path under its most relevant neighboring state.
 
-If the expected benefit fails, revise the mechanism or restore the successful baseline and investigate the next grounded opportunity. If it succeeds, finish all touched states, update the compact [design context](design-systems.md), and report the change with its observed evidence. Keep further refinements tied to new observations.
+If the expected benefit fails, revise the mechanism or restore the successful baseline and investigate the next grounded opportunity. If it succeeds, finish all touched states, update the compact [design context](design-systems.md), and report the change with its observed evidence. Keep further refinements tied to new observations. Repeat the most revealing path at a different viewport and during the adjacent task. For an external product, keep its upstream revision, the original workflow, and a scoped change that can be evaluated against the actual app.

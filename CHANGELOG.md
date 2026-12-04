@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.0
+
+- Make world-class design and frontend delivery from a plain-language request the explicit acceptance target for all three starting points.
+- Add quality-frontier guidance: learn from relevant excellent products, compare materially different directions for substantial work, review the rendered result, and seek a consequential improvement in an already strong interface.
+- Publish an applied external-product study of Squoosh with the upstream revision, patch, fixture, matched screenshots and browser test. The tested full-image framing route drops from 5 or 6 actions to 1 on phones, the comparison divider preserves its position across resizing, and the original JPEG output is unchanged.
+- Feed findings back into refinement and frontend engineering guidance, including actual unobstructed work areas, precise controls, viewport changes, and preserving expert interactions.
+- Document the distinction between direct applied studies, independent generations, and independent visual judgments.
+
 ## v0.5.0
 
 - Make plain-language requests the starting point. The agent chooses the visual direction, builds the complete journey, and supports new products, existing applications, and further refinement of strong interfaces.

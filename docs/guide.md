@@ -53,7 +53,7 @@ For Claude Code replace `.agents` with `.claude`. Keep the core, references, scr
 
 ## Start with one sentence
 
-Choose the example closest to your situation. Replace the product and goal with your own.
+Choose the example closest to your situation. Replace the product and goal with your own. For a substantial design, the agent examines relevant excellent interfaces, compares different directions, builds the result, and reviews it against that quality target. See the [quality-frontier method](../skills/productive-ui/references/quality-frontier.md).
 
 ### Make something new
 

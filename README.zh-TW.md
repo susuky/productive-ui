@@ -10,14 +10,12 @@
 npx skills add susuky/productive-ui --skill productive-ui
 ```
 
-支援 Codex、Claude Code、Cursor 等採用 Agent Skills 格式的工具。安裝內容包含核心流程、16 份按需載入的參考，以及兩個無額外依賴的瀏覽器函式。[手動安裝](docs/guide.zh-TW.md#手動安裝) · [最新版](https://github.com/susuky/productive-ui/releases/latest)
+支援 Codex、Claude Code、Cursor 等採用 Agent Skills 格式的工具。安裝內容包含核心流程、17 份按需載入的參考，以及兩個無額外依賴的瀏覽器函式。[手動安裝](docs/guide.zh-TW.md#手動安裝) · [最新版](https://github.com/susuky/productive-ui/releases/latest)
 
 不需要懂設計術語。直接說想讓使用者完成什麼：
 
 ```text
-使用 $productive-ui 幫我的獨立書店做網站。
-讓讀者能發現喜歡的書，並留下自己的待讀清單。
-設計交給你，手機上也要很好用。
+使用 $productive-ui 幫我的獨立書店做網站，讓讀者能發現喜歡的書、留下待讀清單。
 ```
 
 ## 同一個 skill，三種起點
@@ -42,6 +40,12 @@ npx skills add susuky/productive-ui --skill productive-ui
 [初版](https://susuky.github.io/productive-ui/studies/margin/initial/)、[完整需求與下一輪精修紀錄](docs/studies/margin/README.md)、[瀏覽器驗收](docs/studies/checks.json) 一起公開。
 
 v0.5 的 [release queue](docs/arena/runs/queue-productive-ui-v05-1.json) 通過 **11/11 項獨立任務檢查**。相同初始條件下，桌面完整可見紀錄 **5 → 8**，短手機 **2 → 5**，標題字級也從 14 增加到 15 px。[建置與量測紀錄](docs/arena/notes/queue-productive-ui-v05-1.md)。
+
+## 精進成熟的外部產品
+
+[Squoosh 實測案例](docs/studies/squoosh/README.md)：直接改善 Google Chrome Labs 開源圖片壓縮工具。以原有可見縮放控制完成全圖比較，手機操作 **5 → 1 次**，短手機 **6 → 1 次**。視窗改變後比較分隔線維持 50%，三個尺寸的 JPEG 匯出內容逐位元組一致，並保留原本的視覺語言。
+
+[實際程式差異、前後畫面與可重現測試](docs/studies/squoosh/README.md)。這次經驗也已寫入技能的[品質上限方法](skills/productive-ui/references/quality-frontier.md)。
 
 ## 六個實際產品，逐輪精修
 
