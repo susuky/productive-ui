@@ -38,7 +38,7 @@ Afterimage has its own [fresh-agent review](festival-review.md): **92/100 initia
 | Stillwork | 21 task checks plus 12 quality checks | [Browser results](../../results.md) |
 | Product comparison viewer | 5 check groups and 29 matched views across six products | [Viewer checks](../../cases/product-checks.json) |
 | Margin | 17 original/current checks; 10 current journey groups and 9 audits | [Current study](../../studies/margin/v07/notes.md) |
-| Release queue | 11 original Arena checks; 16 current scenarios and 7 audits | [Replay and provenance](../../arena/notes/queue-v07-development.md) |
+| Release queue | 11 original Arena checks; 17 current scenarios and 8 audits | [Replay and provenance](../../arena/notes/queue-v07-development.md) |
 | Squoosh | 12 app/fixture/viewport cases, real JPEG/WebP downloads, keyboard settings, ordinary-host replay | [Current study](../../studies/squoosh/v07/README.md) |
 | Learning apps | 7 Hub, 6 System Design and 6 DSA focused journeys; 12 existing reader continuity cases | [Independent learning review](learning-review.md) |
 | Afterimage | Complete programme, overlaps, conflict resolution, persistence, keyboard and storage recovery at three sizes | [Fresh trial](../../studies/festival/experiment.md) |

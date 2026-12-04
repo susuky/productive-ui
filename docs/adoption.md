@@ -30,6 +30,14 @@ These are current positioning summaries from each project's own repository, read
 
 For a focused browser-platform question, a Stitch project, a standalone editorial diagram, or a deep Apple HIG audit, the corresponding specialist provides useful dedicated material. Productive UI's core sends the agent to current authoritative documentation for the specific API or platform it is implementing.
 
+## The installed v0.7 result
+
+A fresh agent received the actual installed skill and one ordinary-language festival brief. It chose the visual direction, six fictional screenings and original poster art, then built a working programme and saved personal day. The user supplied **zero routine design decisions**. The experiment records the implementation and evidence-preparation interval (22 minutes), its own corrections, a later verifier-portability request and two independent-review repair requests.
+
+The independent case review progressed **92 → 100/100** after correcting action-name consistency and short-phone feedback placement. It exercised real overlaps, one-action resolution, persistence, return, keyboard and failed-storage recovery. The [exact brief, first output and intervention record](studies/festival/experiment.md), [original installed source](studies/festival/evidence/installed-skill-source/manifest.json), [independent review](reviews/v07/festival-review.md) and [public GitHub installation](installation-check.json) are available together.
+
+This is an unpaired current-skill experiment. The historical matched Arena pilot remains separately identified below.
+
 ## The evidence to use for a switching decision
 
 Open a finished example before reading the implementation notes. Identify its purpose and first action. Then complete that action, reload, and return to the work. Compare the same task in your current workflow.

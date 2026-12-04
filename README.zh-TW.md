@@ -39,7 +39,7 @@ npx skills add susuky/productive-ui --skill productive-ui
 
 原始雙版本驗收通過 **17 項檢查**；新版另完成 **10 組流程、9 組實際畫面稽核**，包含搜尋、清單保存、前後書籍比較、焦點、移除與 Undo、重載、短手機操作、儲存失敗重試與直接開檔離線使用。[新版設計與證據](docs/studies/margin/v07/notes.md) · [初版與原始需求](docs/studies/margin/README.md)。
 
-**[操作新版 release queue →](https://susuky.github.io/productive-ui/arena/candidates/queue-productive-ui-v07-1/)** 明亮的發佈清單搭配深墨色審閱區，通過 **11/11 項原始評測**與 **16 組開發驗證情境**。相同短手機從 v0.5 的 **5 筆提升為 6 筆**完整紀錄，標題維持 15 px；桌面保留完整八筆。[本輪紀錄](docs/arena/notes/queue-v07-development.md) · [原始評測結果](docs/arena/runs/queue-productive-ui-v07-1.json)。
+**[操作新版 release queue →](https://susuky.github.io/productive-ui/arena/candidates/queue-productive-ui-v07-1/)** 明亮的發佈清單搭配深墨色審閱區，通過 **11/11 項原始評測**與 **17 組開發驗證情境**。相同短手機從 v0.5 的 **5 筆提升為 6 筆**完整紀錄，標題維持 15 px；桌面保留完整八筆。[本輪紀錄](docs/arena/notes/queue-v07-development.md) · [原始評測結果](docs/arena/runs/queue-productive-ui-v07-1.json)。
 
 ## 用實際安裝的 skill，從一句話重新驗證
 

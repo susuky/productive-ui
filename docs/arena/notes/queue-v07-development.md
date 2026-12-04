@@ -61,4 +61,10 @@ Selector: workspace #queue, records .record, primary text .record strong; fresh 
 
 ## Independent review and release replay
 
-The initial timed implementation above was followed by parent repairs for the reviewer-observed narrow archive/Undo feedback and repeat-save obstruction. The final maintained verifier contains **16 scenarios**, seven interface audits and zero page errors. The original 11-check Arena evaluator is also replayed against the final artifact. Additional review and repair time is recorded separately from the initial941.472-second implementation. [Independent findings and retests](../../reviews/v07/flagship-review.md).
+The initial timed implementation above was followed by parent repairs for the reviewer-observed narrow archive/Undo feedback and repeat-save obstruction. The final maintained verifier contains **17 scenarios**, eight interface audits and zero page errors. The original 11-check Arena evaluator is also replayed against the final artifact. Additional review and repair time is recorded separately from the initial941.472-second implementation. [Independent findings and retests](../../reviews/v07/flagship-review.md).
+
+## Linux CI refinement
+
+The first GitHub Actions run exposed10 px of overflow at320×640 with DejaVu Sans. Four nowrap filter items required321.16 px; the standard local font required302 px. The narrow layout reduces gaps and count padding, bringing the DejaVu requirement to301.16 px while preserving all labels,12 px text and44 px controls. The new fallback-font scenario covers320×568 and320×640.
+
+A rapid keyboard sequence also exposed a delayed row-focus callback: it could run after the person had already advanced to Owner or Save. Row focus now happens immediately after the synchronous list render. The maintained keyboard path verifies that the next frame preserves the intended control. Final Chromium159 replay passed17 scenarios and8 audits with no errors; the original11-check evaluator also passed. [Actual narrow-font capture](../images/queue-v07-narrow-ci-font.png).

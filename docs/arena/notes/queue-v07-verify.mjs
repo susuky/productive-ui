@@ -35,6 +35,37 @@ try{
   const bc=await b.newContext({viewport:{width,height}}),bp=await bc.newPage();await bp.goto(pathToFileURL(root+'/'+baseline).href);
   await measured(bp,'baseline-'+name);if(name!=='desktop')await shot(bp,'baseline-'+name);await bc.close();
  }
+ await check('Narrow filters fit the CI fallback font with readable labels and full touch targets',async()=>{
+  const {c,p}=await context(320,640);
+  await p.addStyleTag({content:':root{font-family:"DejaVu Sans",sans-serif!important}'});
+  await p.evaluate(()=>document.fonts.ready);
+  result.fallbackFont={family:'DejaVu Sans',viewports:[]};
+  for(const height of [640,568]){
+   await p.setViewportSize({width:320,height});
+   const geometry=await p.evaluate(()=>({
+    width:innerWidth,height:innerHeight,overflow:document.documentElement.scrollWidth-innerWidth,
+    controls:[...document.querySelectorAll('.filter')].map(button=>{
+     const rect=button.getBoundingClientRect(),style=getComputedStyle(button);
+     const range=document.createRange();range.selectNodeContents(button);
+     const content=range.getBoundingClientRect();
+     return {label:button.textContent.trim().replace(/\s+/g,' '),left:rect.left,right:rect.right,width:rect.width,height:rect.height,fontSize:parseFloat(style.fontSize),contentLeft:content.left,contentRight:content.right};
+    })
+   }));
+   result.fallbackFont.viewports.push(geometry);
+   assert.equal(geometry.overflow,0,'CI fallback page overflow at 320×'+height);
+   for(const control of geometry.controls){
+    assert.ok(control.left>=0&&control.right<=320,control.label+' remains in viewport');
+    assert.ok(control.contentLeft>=control.left&&control.contentRight<=control.right,control.label+' text fits its button');
+    assert.ok(control.fontSize>=12,control.label+' readable font');
+    assert.ok(control.height>=44,control.label+' full touch height');
+   }
+   for(const [filter,count] of [['blocked',3],['ready',5],['archived',0],['active',8]]){
+    await p.locator('[data-filter="'+filter+'"]').click();assert.equal(await p.locator('.record').count(),count);
+   }
+  }
+  await shot(p,'narrow-ci-font');await audit(p,'narrow-ci-font');
+  await c.close();
+ });
  const {c,p}=await context();
  await check('Search by title, service, owner and ID; all status filters',async()=>{
   assert.equal(await p.locator('.record').count(),8);
@@ -99,7 +130,9 @@ try{
   for(let i=0;i<10&&await k.evaluate(()=>document.activeElement.id)!=='owner';i++)await k.keyboard.press('Tab');
   assert.equal(await k.evaluate(()=>document.activeElement.id),'owner');
   await k.keyboard.press('ArrowDown');assert.equal(await k.locator('#owner').inputValue(),'Mina');
-  await k.keyboard.press('Tab');assert.equal(await k.evaluate(()=>document.activeElement.id),'save');await k.keyboard.press('Enter');
+  await k.keyboard.press('Tab');assert.equal(await k.evaluate(()=>document.activeElement.id),'save');
+  await k.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  assert.equal(await k.evaluate(()=>document.activeElement.id),'save','Deferred row focus must not steal Save focus');await k.keyboard.press('Enter');
   assert.equal((await idState(k,'REL-107')).owner,'Mina');assert.equal(await k.evaluate(()=>document.activeElement.id),'owner');
   await k.locator('[data-id="REL-107"]').focus();await k.keyboard.press('ArrowDown');assert.equal(await k.evaluate(()=>document.activeElement.dataset.id),'REL-105');
   await k.keyboard.press('End');assert.equal(await k.evaluate(()=>document.activeElement.dataset.id),'REL-103');await k.keyboard.press('Home');assert.equal(await k.evaluate(()=>document.activeElement.dataset.id),'REL-107');

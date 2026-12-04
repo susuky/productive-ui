@@ -103,7 +103,7 @@ The quality suite includes known-failure fixtures for the browser measurement fu
 | Artifact | Current evidence |
 |---|---|
 | Margin | [Original 17-check comparison](studies/checks.json), [v0.7 journeys and audits](studies/margin/v07/verification.json), [design record](studies/margin/v07/notes.md) |
-| Release queue | [11/11 original evaluator](arena/runs/queue-productive-ui-v07-1.json), [16 implementation scenarios](arena/notes/queue-v07-verification.json) |
+| Release queue | [11/11 original evaluator](arena/runs/queue-productive-ui-v07-1.json), [17 implementation scenarios](arena/notes/queue-v07-verification.json) |
 | Six existing apps | [Responsive comparison viewer](cases/index.html), each with matched source, screenshots, actual workflows and iteration notes |
 | Squoosh | [Applied upstream refinement](studies/squoosh/index.html), source patch, real downloads and replay instructions |
 | Case viewer | [Dimensions, adaptive entry, comparison divider, keyboard and reload](cases/product-checks.json) |

@@ -9,7 +9,8 @@ const base=resolve('.artifacts/world-class-v07'),out=resolve('docs/studies/squoo
 const startedAt=new Date().toISOString(),results=[],downloads=new Map();
 const report={startedAt,baseline:'v06 refined application, after docs/studies/squoosh/refinement.patch',runtime:{node:process.version,platform:process.platform},results};
 await mkdir(out,{recursive:true});
-const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE||'/opt/google/chrome/chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
+const channel=process.env.BROWSER_CHANNEL||'chrome';
+const browser=await chromium.launch({headless:true,...(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE}:channel==='chromium'?{}:{channel}),args:['--no-sandbox','--disable-dev-shm-usage']});
 report.runtime.browser=browser.version();
 async function serve(root,headers=true){
  const sock=net.createServer();sock.listen(0,'127.0.0.1');await once(sock,'listening');const port=sock.address().port;await new Promise(r=>sock.close(r));

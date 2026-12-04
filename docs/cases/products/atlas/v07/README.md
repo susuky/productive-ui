@@ -87,6 +87,6 @@ The linked sleep and measurement destinations now share the single contextual he
 
 The independent narrow-screen follow-up found the metric selector squeezed to31.83 px. The contextual record header now keeps Add and the existing More entry; coach and device controls remain reachable inside that menu. Sleep uses the same header action row, reclaiming its separate entry row. At320 px the complete Night HRV label is visible and the sleep reading begins around y149.
 
-The maintained browser replay now checks the actual selected label width, the relocated coach/device entries, Escape focus return, and same-row sleep action alongside the9 metric/viewport and3 range journeys. The final production build and all12 journeys passed. [Independent follow-up](../../../../reviews/v07/products-review.md).
+The maintained browser replay now checks the actual selected label width, the relocated coach/device entries, Escape focus return, and same-row sleep action alongside the 9 metric/viewport and 3 range journeys. The final production build and all 12 journeys passed. [Independent follow-up](../../../../reviews/v07/products-review.md).
 
 The final keyboard retest opens the relocated device and coach dialogs with Enter and returns focus to the visible More summary on Escape. The date disclosure also closes from its input and restores its own summary. The same paths are included in the maintained regression.
