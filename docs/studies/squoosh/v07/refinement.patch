@@ -1,0 +1,437 @@
+--- a/src/client/lazy-app/Compress/Output/index.tsx
++++ b/src/client/lazy-app/Compress/Output/index.tsx
+@@ -1,3 +1,4 @@
++// Productive UI v07: larger Fit target and inline completion feedback.
+ import { h, Component, Fragment } from 'preact';
+ import type PinchZoom from './custom-els/PinchZoom';
+ import type MultiPanel from '../custom-els/MultiPanel';
+@@ -38,6 +39,7 @@
+   editingScale: boolean;
+   altBackground: boolean;
+   aliasing: boolean;
++  fitFeedback: string;
+ }
+ 
+ const scaleToOpts: ScaleToOpts = {
+@@ -53,6 +55,7 @@
+     editingScale: false,
+     altBackground: false,
+     aliasing: false,
++    fitFeedback: '',
+   };
+   canvasLeft?: HTMLCanvasElement;
+   canvasRight?: HTMLCanvasElement;
+@@ -60,6 +63,7 @@
+   pinchZoomRight?: PinchZoom;
+   scaleInput?: HTMLInputElement;
+   controls?: HTMLDivElement;
++  private fitFeedbackTimer = 0;
+   retargetedEvents = new WeakSet<Event>();
+ 
+   componentDidMount() {
+@@ -81,6 +85,10 @@
+     if (this.canvasRight && rightDraw) {
+       drawDataToCanvas(this.canvasRight, rightDraw);
+     }
++  }
++
++  componentWillUnmount() {
++    window.clearTimeout(this.fitFeedbackTimer);
+   }
+ 
+   componentDidUpdate(prevProps: Props, prevState: State) {
+@@ -266,6 +274,14 @@
+       y: (fit.top + fit.bottom - imageH * scale) / 2 - baseY,
+       allowChangeEvent: true,
+     });
++    window.clearTimeout(this.fitFeedbackTimer);
++    this.setState({
++      fitFeedback: 'Image fitted at ' + Math.round(scale * 100) + '% zoom.',
++    });
++    this.fitFeedbackTimer = window.setTimeout(
++      () => this.setState({ fitFeedback: '' }),
++      1600,
++    );
+   };
+ 
+   private onRotateClick = () => {
+@@ -312,6 +328,7 @@
+     }
+     this.setState({
+       scale: this.pinchZoomLeft.scale,
++      fitFeedback: '',
+     });
+     this.pinchZoomRight.setTransform({
+       scale: this.pinchZoomLeft.scale,
+@@ -362,7 +379,7 @@
+ 
+   render(
+     { mobileView, leftImgContain, rightImgContain, source }: Props,
+-    { scale, editingScale, altBackground, aliasing }: State,
++    { scale, editingScale, altBackground, aliasing, fitFeedback }: State,
+   ) {
+     const leftDraw = this.leftDrawable();
+     const rightDraw = this.rightDrawable();
+@@ -432,13 +449,16 @@
+         <div class={style.controls} ref={linkRef(this, 'controls')}>
+           <div class={style.buttonGroup}>
+             <button
+-              class={style.firstButton}
++              class={style.fitButton + (fitFeedback ? ' ' + style.fitConfirmed : '')}
+               onClick={this.fitImage}
+-              title="Fit image"
++              title={fitFeedback || 'Fit image'}
+               aria-label="Fit image"
+             >
+-              Fit
++              {fitFeedback ? 'Fitted' : 'Fit'}
+             </button>
++            <span class={style.fitStatus} role="status">
++              {fitFeedback}
++            </span>
+             <button
+               class={style.button}
+               onClick={this.zoomOut}
+--- a/src/client/lazy-app/Compress/Output/style.css
++++ b/src/client/lazy-app/Compress/Output/style.css
+@@ -1,3 +1,4 @@
++/* Productive UI v07: Fit feedback and 44px phone controls in the existing rows. */
+ .output {
+   display: contents;
+ 
+@@ -47,13 +48,13 @@
+   contain: content;
+   grid-area: header;
+   align-self: center;
+-  padding: 9px 66px;
++  padding: 5px 66px;
+ 
+   @media (max-width: 379px) {
+-    padding: 9px 56px;
++    padding: 5px 56px;
+   }
+   position: relative;
+-  gap: 6px;
++  gap: 4px;
+ 
+   /* Allow clicks to fall through to the pinch zoom area */
+   pointer-events: none;
+@@ -63,6 +64,7 @@
+ 
+   @media (min-width: 860px) {
+     padding: 9px;
++    gap: 6px;
+     flex-wrap: wrap-reverse;
+     grid-area: viewportOpts;
+     align-self: end;
+@@ -173,3 +175,37 @@
+   image-rendering: crisp-edges;
+   image-rendering: pixelated;
+ }
++
++
++.fit-button {
++  composes: first-button;
++  width: 56px;
++  justify-content: center;
++  padding: 0;
++  font-size: 1.2rem;
++  font-weight: 600;
++}
++
++.fit-confirmed,
++.fit-confirmed:hover {
++  background: var(--blue);
++  color: var(--dark-text);
++}
++
++.fit-status {
++  position: absolute;
++  width: 1px;
++  height: 1px;
++  padding: 0;
++  overflow: hidden;
++  clip: rect(0, 0, 0, 0);
++  white-space: nowrap;
++}
++
++@media (max-width: 859px) {
++  .button,
++  .zoom {
++    height: 44px;
++    min-width: 44px;
++  }
++}
+--- a/src/client/lazy-app/Compress/Output/custom-els/TwoUp/styles.css
++++ b/src/client/lazy-app/Compress/Output/custom-els/TwoUp/styles.css
+@@ -1,3 +1,4 @@
++/* Productive UI v07: smaller phone thumb, wider invisible drag target. */
+ two-up {
+   display: grid;
+   position: relative;
+@@ -135,3 +136,9 @@
+     box-shadow: inset 0 0 0 3px #fff, 0 0 0 2px #111;
+   }
+ }
++
++two-up[orientation='vertical'] {
++  --thumb-size: 36px;
++  --bar-size: 2px;
++  --bar-touch-size: 44px;
++}
+--- a/src/client/lazy-app/Compress/Output/custom-els/PinchZoom/index.ts
++++ b/src/client/lazy-app/Compress/Output/custom-els/PinchZoom/index.ts
+@@ -1,3 +1,4 @@
++// Productive UI v07: constrain transformed bounds in the centered layout coordinates.
+ import PointerTracker, { Pointer } from 'pointer-tracker';
+ import 'add-css:./styles.css';
+ import { isSafari } from 'client/lazy-app/util';
+@@ -75,10 +76,6 @@
+ 
+ function createMatrix(): SVGMatrix {
+   return getSVG().createSVGMatrix();
+-}
+-
+-function createPoint(): SVGPoint {
+-  return getSVG().createSVGPoint();
+ }
+ 
+ const MIN_SCALE = 0.01;
+@@ -207,23 +204,16 @@
+       return;
+     }
+ 
+-    // Create points for _positioningEl.
+-    let topLeft = createPoint();
+-    topLeft.x = positioningElBounds.left - thisBounds.left;
+-    topLeft.y = positioningElBounds.top - thisBounds.top;
+-    let bottomRight = createPoint();
+-    bottomRight.x = positioningElBounds.width + topLeft.x;
+-    bottomRight.y = positioningElBounds.height + topLeft.y;
+-
+-    // Calculate the intended position of _positioningEl.
+-    const matrix = createMatrix()
+-      .translate(x, y)
+-      .scale(scale)
+-      // Undo current transform
+-      .multiply(this._transform.inverse());
+-
+-    topLeft = topLeft.matrixTransform(matrix);
+-    bottomRight = bottomRight.matrixTransform(matrix);
++    // CSS transforms start at the child's layout origin. Flex centering is
++    // already part of its layout offset and must not be scaled a second time.
++    // Otherwise fitting a large photo can be clamped completely offscreen.
++    const layoutX = positioningElBounds.left - thisBounds.left - this.x;
++    const layoutY = positioningElBounds.top - thisBounds.top - this.y;
++    const topLeft = { x: layoutX + x, y: layoutY + y };
++    const bottomRight = {
++      x: topLeft.x + (positioningElBounds.width / this.scale) * scale,
++      y: topLeft.y + (positioningElBounds.height / this.scale) * scale,
++    };
+ 
+     // Ensure _positioningEl can't move beyond out-of-bounds.
+     // Correct for x
+--- a/src/static-build/pages/index/index.tsx
++++ b/src/static-build/pages/index/index.tsx
+@@ -1,3 +1,4 @@
++// Modified by Productive UI v0.7: explicit UTF-8 encoding and browser zoom.
+ /**
+  * Copyright 2020 Google Inc. All Rights Reserved.
+  * Licensed under the Apache License, Version 2.0 (the "License");
+@@ -27,6 +28,7 @@
+ const Index: FunctionalComponent<Props> = () => (
+   <html lang="en">
+     <head>
++      <meta charSet="utf-8" />
+       <title>Squoosh</title>
+       <meta
+         name="description"
+@@ -54,7 +56,7 @@
+       />
+       <meta
+         name="viewport"
+-        content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
++        content="width=device-width, initial-scale=1"
+       />
+       <meta name="mobile-web-app-capable" content="yes" />
+       <meta name="apple-mobile-web-app-capable" content="yes" />
+--- a/src/client/lazy-app/Compress/custom-els/MultiPanel/index.ts
++++ b/src/client/lazy-app/Compress/custom-els/MultiPanel/index.ts
+@@ -1,3 +1,4 @@
++// Modified by Productive UI v0.7: native disclosure state and collapsed keyboard focus.
+ import * as style from './styles.css';
+ import 'add-css:./styles.css';
+ import { transitionHeight } from 'client/lazy-app/util';
+@@ -9,6 +10,9 @@
+ const openOneOnlyAttr = 'open-one-only';
+ 
+ function getClosestHeading(el: Element): HTMLElement | undefined {
++  const toggle = el.closest('[data-panel-toggle]');
++  if (toggle) return toggle.closest('multi-panel > *') as HTMLElement || undefined;
++
+   // Look for the child of multi-panel, but stop at interactive elements like links & buttons
+   const closestEl = el.closest('multi-panel > *, a, button');
+   if (closestEl && closestEl.classList.contains(style.panelHeading)) {
+@@ -17,6 +21,10 @@
+   return undefined;
+ }
+ 
++function getToggle(heading: Element): HTMLElement {
++  return heading.querySelector<HTMLElement>('[data-panel-toggle]') || heading as HTMLElement;
++}
++
+ async function close(heading: HTMLElement) {
+   const content = heading.nextElementSibling as HTMLElement;
+ 
+@@ -26,6 +34,9 @@
+   const from = content.getBoundingClientRect().height;
+ 
+   heading.removeAttribute('content-expanded');
++  getToggle(heading).setAttribute('aria-expanded', 'false');
++  if (content.contains(document.activeElement)) getToggle(heading).focus();
++  content.setAttribute('inert', '');
+   content.setAttribute('aria-expanded', 'false');
+ 
+   // Wait a microtask so other calls to open/close can get the final sizes.
+@@ -49,6 +60,8 @@
+   const from = content.getBoundingClientRect().height;
+ 
+   heading.setAttribute('content-expanded', '');
++  getToggle(heading).setAttribute('aria-expanded', 'true');
++  content.removeAttribute('inert');
+   content.setAttribute('aria-expanded', 'true');
+ 
+   const to = content.getBoundingClientRect().height;
+@@ -119,7 +132,7 @@
+     if (!heading) return;
+ 
+     // if something inside of heading has focus, ignore
+-    if (selectedEl !== heading) return;
++    if (selectedEl !== getToggle(heading)) return;
+ 
+     // don’t handle modifier shortcuts used by assistive technology.
+     if (event.altKey) return;
+@@ -159,9 +172,7 @@
+ 
+     event.preventDefault();
+     if (newHeading) {
+-      selectedEl.setAttribute('tabindex', '-1');
+-      newHeading.setAttribute('tabindex', '0');
+-      newHeading.focus();
++      getToggle(newHeading).focus();
+     }
+   }
+ 
+@@ -192,7 +203,6 @@
+ 
+   // children of multi-panel should always be even number (heading/content pair)
+   private _childrenChange() {
+-    let preserveTabIndex = false;
+     let heading = this.firstElementChild;
+ 
+     while (heading) {
+@@ -225,17 +235,14 @@
+ 
+       // Assign ids and aria-X for heading/content pair.
+       heading.id = `panel-heading-${randomId}`;
+-      heading.setAttribute('aria-controls', `panel-content-${randomId}`);
++      heading.removeAttribute('tabindex');
++      const toggle = getToggle(heading);
++      toggle.id = `panel-toggle-${randomId}`;
++      toggle.setAttribute('aria-controls', `panel-content-${randomId}`);
++      toggle.setAttribute('aria-expanded', 'false');
+       content.id = `panel-content-${randomId}`;
+-      content.setAttribute('aria-labelledby', `panel-heading-${randomId}`);
+-
+-      // If tabindex 0 is assigned to a heading, flag to preserve tab index position.
+-      // Otherwise, make sure tabindex -1 is set to heading elements.
+-      if (heading.getAttribute('tabindex') === '0') {
+-        preserveTabIndex = true;
+-      } else {
+-        heading.setAttribute('tabindex', '-1');
+-      }
++      content.setAttribute('aria-labelledby', toggle.id);
++      content.setAttribute('inert', '');
+ 
+       // It's possible that the heading & content expanded attributes are now out of sync. Resync
+       // them using the heading as the source of truth.
+@@ -248,11 +255,6 @@
+       heading = content.nextElementSibling;
+     }
+ 
+-    // if no flag, make 1st heading as tabindex 0 (otherwise keep previous tab index position).
+-    if (!preserveTabIndex && this.firstElementChild) {
+-      this.firstElementChild.setAttribute('tabindex', '0');
+-    }
+-
+     // In case we're openOneOnly, and an additional open item has been added:
+     if (this.openOneOnly) this.closeAll({ exceptFirst: true });
+   }
+@@ -261,12 +263,13 @@
+   private _prevHeading() {
+     // activeElement would be the currently selected heading
+     // 2 elements before that would be the previous heading unless it is the first element.
+-    if (this.firstElementChild === document.activeElement) {
++    const current = getClosestHeading(document.activeElement!);
++    if (this.firstElementChild === current) {
+       return this.firstElementChild as HTMLElement;
+     }
+     // previous Element of active Element is previous Content,
+     // previous Element of previous Content is previousHeading
+-    const previousContent = document.activeElement!.previousElementSibling;
++    const previousContent = current?.previousElementSibling;
+     if (previousContent) {
+       return previousContent.previousElementSibling as HTMLElement;
+     }
+@@ -276,7 +279,7 @@
+   private _nextHeading() {
+     // activeElement would be the currently selected heading
+     // 2 elemements after that would be the next heading.
+-    const nextContent = document.activeElement!.nextElementSibling;
++    const nextContent = getClosestHeading(document.activeElement!)?.nextElementSibling;
+     if (nextContent) {
+       return nextContent.nextElementSibling as HTMLElement;
+     }
+--- a/src/client/lazy-app/Compress/Results/index.tsx
++++ b/src/client/lazy-app/Compress/Results/index.tsx
+@@ -1,3 +1,4 @@
++// Modified by Productive UI v0.7: native settings disclosure separate from Download.
+ import { h, Component, Fragment } from 'preact';
+ 
+ import * as style from './style.css';
+@@ -81,6 +82,12 @@
+           (isOriginal ? style.isOriginal : '')
+         }
+       >
++        <button
++          type="button"
++          class={style.panelToggle}
++          data-panel-toggle=""
++          aria-label={`${typeLabel} settings`}
++        />
+         <div class={style.expandArrow}>
+           <Arrow />
+         </div>
+--- a/src/client/lazy-app/Compress/Results/style.css
++++ b/src/client/lazy-app/Compress/Results/style.css
+@@ -357,3 +357,20 @@
+     opacity: 0.76;
+   }
+ }
++
++
++/* Productive UI v0.7: a native mobile disclosure control, separate from Download. */
++.results { position: relative; }
++.panel-toggle {
++  position: absolute;
++  inset: 0;
++  z-index: 1;
++  border: 0;
++  border-radius: 5px;
++  padding: 0;
++  background: transparent;
++  cursor: pointer;
++}
++.panel-toggle:focus-visible { outline: 2px solid white; outline-offset: -3px; }
++.download { z-index: 2; }
++@media (min-width: 600px) { .panel-toggle { display: none; } }

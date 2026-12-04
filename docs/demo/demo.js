@@ -57,7 +57,7 @@ let mode = params.get('mode') === 'before' ? 'before' : 'after';
 let selectedTicket = state.tickets.find(t=>t.status!=='archived')?.id ?? null;
 let selectedNote = state.notes[0]?.id ?? null;
 let inboxQuery = '', inboxFilter = 'active', detailOpen = false;
-let range = 14, analyticsView = 'chart';
+let range = 14, analyticsView = 'chart', editorPreview = false;
 let undoArchive = null, toastTimer;
 const positions = new Map();
 let renderedScene = null;
@@ -70,11 +70,12 @@ function persist(notes = savedNotes) {
   try { localStorage.setItem(storageKey,JSON.stringify({tickets:state.tickets,notes})); return true; }
   catch (_) { return false; }
 }
+function placeToast(){const box=$('#toast'),heading=$('.workspace-heading');if(box&&!box.hidden&&heading){box.classList.add('inline-feedback');heading.insertAdjacentElement('afterend',box);}}
 function toast(message,action,callback) {
   clearTimeout(toastTimer);const box=$('#toast');box.replaceChildren();
   const text=document.createElement('span');text.textContent=message;box.append(text);
   if(action){const b=document.createElement('button');b.textContent=action;b.addEventListener('click',()=>{box.hidden=true;callback();});box.append(b);}
-  box.hidden=false;
+  box.hidden=false;placeToast();
   if(!action)toastTimer=setTimeout(()=>{box.hidden=true;},4200);
 }
 function setUrl() {
@@ -89,6 +90,7 @@ function heading(title,subtitle,actions,count='') {
 }
 function banner(title,body) {return '<section class="intro-banner before-only"><h2>'+title+'</h2><p>'+body+'</p></section>';}
 function syncControls() {
+  document.body.dataset.scene=scene;
   document.body.classList.toggle('mode-before',mode==='before');
   document.body.classList.toggle('mode-after',mode==='after');
   $$('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===scene)));
@@ -102,6 +104,8 @@ function setMode(next) {
   const rect=row?.getBoundingClientRect(),clip=list?.getBoundingClientRect();
   const wasVisible=rect&&clip&&rect.height>0&&rect.bottom>clip.top&&rect.top<clip.bottom;
   mode=next;syncControls();
+  if(scene==='analytics'&&$('.chart-area'))$('.chart-area').innerHTML=chart(daily.slice(-range));
+  if(scene==='editor')fitDocumentTitle();
   if(wasVisible)row.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function render() {
@@ -116,6 +120,7 @@ function render() {
   $$('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===scene)));
   $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
   const content=scene==='inbox'?inbox():scene==='editor'?editor():analytics();
+  const feedback=$('#toast');if(feedback)document.body.appendChild(feedback);
   $('#workspace').innerHTML='<div class="app-shell">'+nav()+'<section class="app-main">'+content+'</section></div>';
   $$('[data-nav]').forEach(b=>b.addEventListener('click',()=>changeScene(b.dataset.nav)));
   if(scene==='inbox')bindInbox();else if(scene==='editor')bindEditor();else bindAnalytics();
@@ -124,6 +129,7 @@ function render() {
   if(list) list.scrollTop=positions.get(scene+'-list')||0;
   const region=$('.thread-content') || $('#note-body') || $('.analytics-workspace');
   if(region) region.scrollTop=positions.get(scene+'-'+renderedRecord)||0;
+  placeToast();
 }
 function changeScene(next){if(next===scene)return;const fromSidebar=document.activeElement?.matches('[data-nav]');scene=next;detailOpen=false;render();if(fromSidebar)$('[data-nav="'+scene+'"]')?.focus();}
 function visibleTickets() {
@@ -187,8 +193,36 @@ function editor() {
   const n=noteById();
   return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button><button class="btn primary" id="save-note"'+(!n?' disabled':'')+'>'+icon('check')+'Save</button>',state.notes.length+' notes')+
     banner('A home for your ideas','Capture your thoughts, bring your notes together, and keep your team on the same page.')+
-    '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents">'+state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+esc(note.time)+'</small><p>'+esc(note.body.replace(/#/g,'').replace(/\n/g,' ').slice(0,90))+'</p></button>').join('')+'</section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'</summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><input class="document-title" id="note-title" value="'+esc(n.title)+'" placeholder="Untitled"><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body" spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty"><strong>Create your first note</strong><button class="btn" id="empty-new-note">New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
+    '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents">'+state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+esc(note.time)+'</small><p>'+esc(noteExcerpt(note.body))+'</p></button>').join('')+'</section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'</summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Write':'Preview')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty"><strong>Create your first note</strong><button class="btn" id="empty-new-note">New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
 }
+
+function noteExcerpt(body) {
+  const text=body.replace(/^#{1,3} /gm,'').replace(/\s+/g,' ').trim();
+  if(text.length<=100)return text;
+  const cut=text.slice(0,100),boundary=cut.lastIndexOf(' ');
+  return cut.slice(0,boundary>65?boundary:100)+'…';
+}
+function renderMarkdown(body) {
+  const inline=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
+  let offset=0;
+  return body.split(/\n\n+/).map(block=>{
+    const at=body.indexOf(block,offset);offset=at+block.length;
+    if(/^#{1,3} /.test(block)){const level=block.startsWith('### ')?'h3':'h2';return '<'+level+' tabindex="-1" data-preview-offset="'+at+'">'+inline(block.replace(/^#+ /,''))+'</'+level+'>';}
+    if(block.split('\n').every(line=>/^- /.test(line)))return '<ul>'+block.split('\n').map(line=>'<li>'+inline(line.slice(2))+'</li>').join('')+'</ul>';
+    return '<p>'+inline(block).replace(/\n/g,'<br>')+'</p>';
+  }).join('');
+}
+function syncEditorPreview() {
+  const area=$('#note-body'),preview=$('#document-preview'),button=$('#preview-note');
+  if(!area||!preview||!button)return;
+  area.hidden=editorPreview;preview.hidden=!editorPreview;
+  preview.innerHTML=renderMarkdown(noteById()?.body||'');
+  button.textContent=editorPreview?'Write':'Preview';
+  button.setAttribute('aria-pressed',String(editorPreview));
+  $$('[data-format]').forEach(b=>{b.disabled=editorPreview;});
+}
+
+function fitDocumentTitle(){const title=$('#note-title');if(!title)return;title.style.height='auto';title.style.height=title.scrollHeight+'px';}
 function words(s){return s.trim()?s.trim().split(/\s+/).length:0;}
 function outline(body) {
   let offset=0;const headings=[];
@@ -197,15 +231,17 @@ function outline(body) {
 }
 function pushHistory(n){const h=histories.get(n.id)||[];h.push({title:n.title,body:n.body});if(h.length>60)h.shift();histories.set(n.id,h);}
 function markDirty(n) {
+  fitDocumentTitle();
   const saved=savedNotes.find(note=>note.id===n.id);
   const dirty=!saved||saved.title!==n.title||saved.body!==n.body;
   if(dirty)dirtyNotes.add(n.id);else dirtyNotes.delete(n.id);
   $('#save-state').textContent=dirty?'Unsaved changes':'Saved';$('#save-state').className=dirty?'':'saved';
   $('#word-count').textContent=words(n.body)+' words · Markdown';$('#outline-links').innerHTML=outline(n.body);$('.outline-menu-items').innerHTML=outline(n.body);bindOutline();
-  const row=$('[data-note="'+n.id+'"]');if(row){$('strong',row).textContent=n.title||'Untitled';$('p',row).textContent=n.body.replace(/#/g,'').replace(/\n/g,' ').slice(0,90);}
+  if(editorPreview)$('#document-preview').innerHTML=renderMarkdown(n.body);
+  const row=$('[data-note="'+n.id+'"]');if(row){$('strong',row).textContent=n.title||'Untitled';$('p',row).textContent=noteExcerpt(n.body);}
 }
 function bindOutline() {
-  $$('[data-offset]').forEach(b=>b.onclick=()=>{const area=$('#note-body');const offset=Number(b.dataset.offset);const menu=b.closest('details');if(menu)menu.open=false;area.focus();area.setSelectionRange(offset,offset);const lines=area.value.slice(0,offset).split('\n').length-1;area.scrollTop=lines*parseFloat(getComputedStyle(area).lineHeight);});
+  $$('[data-offset]').forEach(b=>b.onclick=()=>{const area=$('#note-body');const offset=Number(b.dataset.offset);const menu=b.closest('details');if(menu)menu.open=false;if(editorPreview){const target=$('[data-preview-offset="'+offset+'"]');target?.scrollIntoView({block:'start'});target?.focus({preventScroll:true});return;}area.focus();area.setSelectionRange(offset,offset);const lines=area.value.slice(0,offset).split('\n').length-1;area.scrollTop=lines*parseFloat(getComputedStyle(area).lineHeight);});
 }
 function newNote() {
   const id=Math.max(0,...state.notes.map(n=>n.id),...savedNotes.map(n=>n.id))+1;state.notes.unshift({id,title:'Untitled',body:'',time:'Created just now'});selectedNote=id;detailOpen=true;dirtyNotes.add(id);render();$('#note-title').focus();$('#note-title').select();
@@ -224,6 +260,9 @@ function undoEdit(field=$('#note-body')) {
   $('#note-title').value=n.title;$('#note-body').value=n.body;markDirty(n);field?.focus();
 }
 function bindEditor() {
+  syncEditorPreview();
+  fitDocumentTitle();
+  $('#preview-note')?.addEventListener('click',()=>{editorPreview=!editorPreview;syncEditorPreview();});
   $('#new-note').addEventListener('click',newNote);$('#save-note').addEventListener('click',saveNote);$('#empty-new-note')?.addEventListener('click',newNote);
   $$('[data-note]').forEach(b=>b.addEventListener('click',()=>{selectedNote=Number(b.dataset.note);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-notes')?.focus();else $('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});}));
   $('#back-notes')?.addEventListener('click',()=>{detailOpen=false;render();$('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});});
@@ -246,7 +285,10 @@ function analytics() {
     '<div class="analytics-workspace '+(analyticsView==='table'?'table-only':'')+'" data-workspace data-role="workspace-content"><section class="metric-grid" aria-label="Summary"><div class="metric"><p class="metric-label">Resolved conversations</p><div class="metric-value">'+total.toLocaleString('en-US')+'</div><div class="metric-note">'+observed.length+' reporting days</div></div><div class="metric"><p class="metric-label">Avg. first reply</p><div class="metric-value">'+first+'<small>minutes</small></div><div class="metric-note">Across reporting days</div></div><div class="metric"><p class="metric-label">Reporting coverage</p><div class="metric-value">'+observed.length+'<small>of '+range+' days</small></div><div class="metric-note">Nov 25: missing observation</div></div></section><section class="chart-card"><header class="chart-head"><div><h2>Resolved conversations</h2><small>Conversations / day</small></div><span class="chart-legend"><i></i>Daily total</span></header><div class="chart-area">'+chart(data)+'</div><div class="chart-foot"><strong>Nov 25</strong> is missing. The line pauses at the gap.</div></section><section aria-label="Daily results"><div class="data-head"><h2>Daily results</h2><small>Source: demo dataset · UTC</small></div><div class="table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Incoming</th><th scope="col">Resolved</th><th scope="col">First reply (min)</th></tr></thead><tbody>'+[...data].reverse().map(d=>'<tr data-record><td>Nov '+d.day+'</td><td>'+d.incoming+'</td><td>'+(d.resolved===null?'<span title="Missing observation">—</span>':d.resolved)+'</td><td>'+(d.reply===null?'<span title="Missing observation">—</span>':d.reply)+'</td></tr>').join('')+'</tbody></table></div></section></div>';
 }
 function chart(data) {
-  const w=matchMedia('(max-width:760px)').matches?Math.max(280,innerWidth-84):760,h=215,left=37,right=20,top=18,bottom=34,max=160;
+  const mobile=matchMedia('(max-width:760px)').matches, workspaceStyle=getComputedStyle($('#workspace'));
+  const usable=$('#workspace').clientWidth-parseFloat(workspaceStyle.paddingLeft)-parseFloat(workspaceStyle.paddingRight);
+  const sidebar=mobile?0:parseFloat(getComputedStyle(document.body).getPropertyValue('--sidebar'));
+  const w=mobile?Math.max(260,innerWidth-84):Math.max(480,usable-sidebar-96),h=215,left=37,right=20,top=18,bottom=34,max=160;
   const x=i=>left+i*(w-left-right)/(data.length-1),y=v=>top+(max-v)*(h-top-bottom)/max;
   let segments=[],segment=[];
   data.forEach((d,i)=>{if(d.resolved===null){if(segment.length)segments.push(segment);segment=[];}else segment.push([x(i),y(d.resolved)]);});if(segment.length)segments.push(segment);
@@ -263,9 +305,11 @@ function bindAnalytics() {
 }
 $$('[data-scene]').forEach(b=>b.addEventListener('click',()=>changeScene(b.dataset.scene)));
 $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
-function resetDemo(){state=fresh();const nextNotes=state.notes.map(n=>({...n}));const stored=persist(nextNotes);if(stored)savedNotes=nextNotes;selectedTicket=state.tickets[0].id;selectedNote=state.notes[0].id;inboxQuery='';inboxFilter='active';detailOpen=false;histories.clear();dirtyNotes.clear();if(!stored)state.notes.forEach(n=>dirtyNotes.add(n.id));undoArchive=null;range=14;analyticsView='chart';positions.clear();renderedScene=null;render();toast(stored?'Demo reset.':'Demo reset in this tab. Browser storage is unavailable.');}
+addEventListener('resize',()=>{if(scene==='analytics'&&$('.chart-area'))$('.chart-area').innerHTML=chart(daily.slice(-range));
+  if(scene==='editor')fitDocumentTitle();});
+function resetDemo(){editorPreview=false;state=fresh();const nextNotes=state.notes.map(n=>({...n}));const stored=persist(nextNotes);if(stored)savedNotes=nextNotes;selectedTicket=state.tickets[0].id;selectedNote=state.notes[0].id;inboxQuery='';inboxFilter='active';detailOpen=false;histories.clear();dirtyNotes.clear();if(!stored)state.notes.forEach(n=>dirtyNotes.add(n.id));undoArchive=null;range=14;analyticsView='chart';positions.clear();renderedScene=null;render();toast(stored?'Demo reset.':'Demo reset in this tab. Browser storage is unavailable.');}
 $('#reset-data').addEventListener('click',resetDemo);
-document.addEventListener('keydown',e=>{if(scene==='editor'&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&!e.isComposing&&e.keyCode!==229&&$('#note-body')?.getClientRects().length){e.preventDefault();saveNote();}});
+document.addEventListener('keydown',e=>{if(scene==='editor'&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&!e.isComposing&&e.keyCode!==229&&$('.editor-panel')?.getClientRects().length){e.preventDefault();saveNote();}});
 window.addEventListener('message',event=>{
   if(event.source!==parent||event.origin!==location.origin||event.data?.type!=='productive-ui-demo')return;
   const next=event.data;

@@ -50,7 +50,8 @@ async function selected(page, product, view) {
     src: new URL(img.currentSrc).pathname, width: img.naturalWidth, height: img.naturalHeight, alt: img.alt
   })));
   for (let i = 0; i < images.length; i++) {
-    assert.ok(images[i].src.endsWith('/products/' + product.id + '/' + (i === 0 ? 'before' : 'after') + '-' + view.id + '.png'));
+    const expected=view[i===0?'before':'after']||'products/'+product.id+'/'+(i===0?'before':'after')+'-'+view.id+'.png';
+    assert.ok(images[i].src.endsWith('/'+expected));
     assert.deepEqual([images[i].width, images[i].height], [view.width, view.height]);
     assert.ok(images[i].alt.includes(product.title));
   }
@@ -118,9 +119,26 @@ try {
 
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(url('?case=missing&view=missing&mode=missing'));
-  await selected(page, cases[0], cases[0].views[0]); await assertMode(page, 'compare');
-  results.checks.push('Invalid case/view/mode falls back to the first comparison.');
+  await selected(page, cases[0], cases[0].views.find(view=>view.id==='desktop')||cases[0].views[0]); await assertMode(page, 'after');
+  results.checks.push('Invalid case/view/mode opens the first product at the matching viewport in After mode.');
 
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(url());await ready(page);
+  assert.equal(await page.locator('#view-select').inputValue(),'phone');
+  await assertMode(page,'after');
+  await page.getByRole('button',{name:'Compare',exact:true}).click();
+  const divider=page.getByRole('slider',{name:/Comparison divider/});
+  await divider.focus();await page.keyboard.press('Home');
+  assert.equal(await divider.inputValue(),'0');
+  await page.keyboard.press('End');assert.equal(await divider.inputValue(),'100');
+  const capture=await page.locator('figure[data-phase="after"]').evaluate(el=>getComputedStyle(el).clipPath);
+  assert.ok(capture.includes('100%'));
+  await page.keyboard.press('Home');await page.keyboard.press('ArrowRight');
+  assert.equal(await divider.inputValue(),'1');
+  await page.getByRole('button',{name:'After',exact:true}).click();
+  assert.equal(await divider.isVisible(),false);
+  results.checks.push('Phone entry uses a phone capture; the same-position comparison works with keyboard Home, End, arrows and After mode.');
+  await page.setViewportSize({width:1440,height:1000});
   await page.goto(url()); await ready(page);
   for (let step = 0; step < 30; step++) {
     if (await page.evaluate(() => document.activeElement?.id === 'product-select')) break;

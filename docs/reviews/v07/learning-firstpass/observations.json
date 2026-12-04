@@ -1,0 +1,89 @@
+{
+  "reviewer_type": "independent-agent",
+  "reviewed_at": "2026-12-04T05:52:38.219Z",
+  "revision": "v0.7 current before independent-review repairs",
+  "rubric": "docs/design-quality-rubric.md",
+  "viewports": [
+    [
+      1440,
+      1000
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      320,
+      568
+    ]
+  ],
+  "artifacts": "docs/reviews/v07/learning-firstpass/{coursehub,system-design,dsa}/current-*.jpg",
+  "observations": [
+    {
+      "id": "HUB-01",
+      "product": "coursehub",
+      "state": "current-narrow.jpg,320×568",
+      "criterion": [
+        "First impression",
+        "Composition"
+      ],
+      "observation": "First catalogue card begins at y=509.8125. The separate 教材 heading, search row and filter row leave only its upper edge in the first viewport.",
+      "consequence": "The saved lesson is clear, while the second main object, the catalogue, loses a complete entry on a short phone.",
+      "correction": "Combine the catalogue heading and search affordance within one existing row and reclaim roughly 60px; retain full input on demand.",
+      "firstpass_score": 4
+    },
+    {
+      "id": "HUB-02",
+      "product": "coursehub",
+      "state": "current-narrow.jpg,320×568",
+      "criterion": [
+        "Discovery and completion",
+        "Responsive and accessible interaction",
+        "Finish across states"
+      ],
+      "observation": "The final 學習方法 category is outside the visible horizontal strip; the sort control is visible at its end and there is no clear continuation cue in the image.",
+      "consequence": "A new user can infer that the four visible labels are the complete category list.",
+      "correction": "Expose all categories or provide a visible horizontal continuation affordance, with keyboard access.",
+      "firstpass_score": 4
+    },
+    {
+      "id": "SD-01",
+      "product": "system-design",
+      "state": "current-narrow.jpg and current-narrow-diagram.jpg,320×568",
+      "criterion": [
+        "First impression",
+        "Composition",
+        "Finish across states",
+        "Responsive and accessible interaction"
+      ],
+      "observation": "The reader top rows occupy about118px. Fixed .chapter-pagination occupies y494–568 (74px); the normal first frame's diagram begins around488px, behind that footer. In the aligned diagram frame the same footer covers the narrative.",
+      "consequence": "The interactive system is absent from the normal short-phone first frame, and reading the active explanation requires additional scroll against persistent chrome.",
+      "correction": "Move short-phone pagination into document flow and compress reader controls so the active diagram and its narrative gain unobstructed space.",
+      "firstpass_score": 4
+    },
+    {
+      "id": "DSA-01",
+      "product": "dsa",
+      "state": "current-narrow-reasoning.jpg,320×568",
+      "criterion": [
+        "Composition",
+        "Finish across states",
+        "Discovery and completion"
+      ],
+      "observation": "The question, open reasoning, practice, recall, notes and full next-unit destination form one continuous block with all three action controls in one row.",
+      "consequence": "The explanation flows directly into a concrete next action. Compared with before-narrow-reasoning.jpg, the fixed footer no longer separates the question from practice.",
+      "correction": null,
+      "firstpass_score": 5
+    },
+    {
+      "id": "HUB-03",
+      "product": "coursehub",
+      "state": "Initial desktop versus phone captures",
+      "observation": "Desktop sorting persisted into subsequent viewports while public names were assigned by DOM index. The38% record changed from 動作控制 to 槓鈴入門 and its icon/title association changed.",
+      "consequence": "The matched screenshots did not represent identical catalogue records.",
+      "correction": "Assign public names by stable course ID and reset server order before each viewport.",
+      "category": "Evidence fidelity"
+    }
+  ],
+  "scoring_note": "First-pass observations were captured before independent behavioral inspection finished; no combined total was assigned to unreviewed criteria."
+}

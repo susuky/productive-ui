@@ -1,0 +1,182 @@
+--- a/frontend/src/App.tsx
++++ b/frontend/src/App.tsx
+@@ -175,7 +175,7 @@
+   const [showMarkdownSource, setShowMarkdownSource] = useState(() => loadPreference<unknown>('show-source', !loadPreference('live-editing', true)) !== false)
+   const [showHtmlSource, setShowHtmlSource] = useState(() => loadPreference('html-show-source', false))
+   const showVisualSource = mode === 'html' ? showHtmlSource : showMarkdownSource
+-  const [toolbarCollapsed, setToolbarCollapsed] = useState(() => loadPreference('toolbar-collapsed', false))
++  const [toolbarCollapsed, setToolbarCollapsed] = useState(() => loadPreference('toolbar-collapsed', true))
+   const toggleSource = useCallback(() => {
+     if (mode === 'html') setShowHtmlSource((shown) => !shown)
+     else setShowMarkdownSource((shown) => !shown)
+@@ -1277,7 +1277,7 @@
+           <button className="toolbar-button paste-html-trigger" type="button" disabled={Boolean(fileBusy) || importingWord} onClick={() => setPasteHtmlDraft('')} aria-label={t('Paste HTML')} title={t('Paste HTML')}><ClipboardPaste size={17} aria-hidden="true" /><span>{t('Paste HTML')}</span></button>
+           <button className="toolbar-button open-trigger" type="button" disabled={Boolean(fileBusy) || importingWord} onClick={() => void loadFile()} aria-label={t(importingWord ? 'Converting Word…' : 'Open document or project')} title={t('Open document or project')}><FolderOpen size={17} aria-hidden="true" /><span>{t(importingWord ? 'Converting Word…' : 'Open')}</span></button>
+           <button className="toolbar-button save-trigger" type="button" disabled={Boolean(fileBusy) || assetBusy} onClick={() => void saveDocument()} aria-label={t(!IS_STATIC_DEPLOYMENT ? 'Save' : canSaveLocalFile ? 'Save file' : 'Download source')} title={t(!IS_STATIC_DEPLOYMENT ? 'Save' : canSaveLocalFile ? 'Save file' : 'Download source')}><Save size={17} aria-hidden="true" /><span>{t(fileBusy === 'saving' ? 'Saving…' : !IS_STATIC_DEPLOYMENT || canSaveLocalFile ? 'Save' : 'Download')}</span></button>
+-          <button className="toolbar-button workspace-toolbar-toggle" type="button" aria-label={t(toolbarCollapsed ? 'Show toolbar' : 'Hide toolbar')} title={t(toolbarCollapsed ? 'Show toolbar' : 'Hide toolbar')} aria-controls="workspace-tools" aria-expanded={!toolbarCollapsed} onClick={() => setToolbarCollapsed((collapsed) => !collapsed)}>{toolbarCollapsed ? <PanelTopOpen size={17} aria-hidden="true" /> : <PanelTopClose size={17} aria-hidden="true" />}</button>
++          <button className="toolbar-button workspace-toolbar-toggle" type="button" aria-label={t(toolbarCollapsed ? 'Show toolbar' : 'Hide toolbar')} title={t(toolbarCollapsed ? 'Show toolbar' : 'Hide toolbar')} aria-controls="workspace-tools" aria-expanded={!toolbarCollapsed} onClick={() => setToolbarCollapsed((collapsed) => !collapsed)}>{toolbarCollapsed ? <PanelTopOpen size={17} aria-hidden="true" /> : <PanelTopClose size={17} aria-hidden="true" />}<span>{t('Tools')}</span></button>
+           <ExportMenu mode={mode} disabled={!markdown.trim()} exporting={exporting} clientExporting={clientExporting} exportStyle={exportStyle} onStyleChange={setExportStyle} onPreview={() => setExportPreviewOpen(true)} hasAssets={referencedAssets.size > 0} onSource={downloadSource} onSaveAs={canSaveLocalFile ? () => void saveFile(true) : undefined} onProject={(scope) => void downloadProject(scope)} onWorkspace={() => void downloadWorkspace()} onHtml={() => void downloadHtml()} onExport={(format) => void handleExport(format)} />
+         </nav>
+       </header>
+@@ -1299,8 +1299,10 @@
+         <div className="mobile-tool-menu">
+           <ToolbarMenu label={t('More tools')} trigger={<Ellipsis size={19} aria-hidden="true" />}>
+             {(close) => <div className="mobile-tool-panel" role="dialog" aria-label={t('More tools')}>
++              <button type="button" onClick={() => { close(); setImportSummaryOpen(false); setStatsOpen(false); setMobileOutlineOpen(false); setDocumentsOpen(true) }}><FolderOpen size={17} />{t('Documents')}</button>
+               <button type="button" onClick={() => { close(); commandActions.find(action => action.id === 'search')?.run() }}><Search size={17} />{t('Search document')}</button>
+               {visualEditing && <button type="button" onClick={() => { close(); previewRef.current?.addBlock() }}><Plus size={17} />{t('Add content')}</button>}
++              <button type="button" onClick={() => { close(); void loadFile() }}><FolderOpen size={17} />{t('Open document or project')}</button>
+               <button type="button" onClick={() => { close(); setPasteHtmlDraft('') }}><ClipboardPaste size={17} />{t('Paste HTML')}</button>
+               <button type="button" onClick={() => { close(); setTemplatesOpen(true) }}><LayoutTemplate size={17} />{t('Templates')}</button>
+               <button type="button" onClick={() => { close(); editorRef.current?.undo() }}><Undo2 size={17} />{t('Undo')}</button>
+--- a/frontend/src/i18n.tsx
++++ b/frontend/src/i18n.tsx
+@@ -341,6 +341,7 @@
+   'A space for your words': '給文字一個空間',
+   'Untitled document': '未命名文件',
+   'Workspace tools': '工作區工具',
++  'Tools': '工具',
+   'Find a command': '尋找操作',
+   'Saved in this browser': '已儲存在此瀏覽器',
+   'Saved locally': '已儲存在本機',
+--- a/frontend/src/workspaceShell.css
++++ b/frontend/src/workspaceShell.css
+@@ -355,3 +355,40 @@
+ @media (max-width: 370px) {
+   .mobile-view-tabs button { font-size: 12px; padding-inline: 4px; gap: 4px; }
+ }
++
++/* Writing starts on the page; its complete toolbar remains one tap away. */
++.app-shell { --header-height: 56px; }
++.app-header { background: #fafaf7; }
++.rail-brand { height: 56px; }
++.document-heading { font-size: 13px; }
++.workspace-toolbar-toggle { gap: 6px; color: var(--accent); }
++.workspace-toolbar-toggle > span { font-size: 12px; }
++.preview-scroll { background: #eeeee8; }
++.markdown-body.theme-light { background: #fffefb; }
++.app-shell.is-toolbar-collapsed:not(.is-focus-mode) { --workspace-toolbar-height: 0px; }
++.app-shell.is-toolbar-collapsed .workspace-toolbar { visibility: hidden; overflow: hidden; border: 0; }
++@media (max-width:900px) {
++ .app-shell { --header-height: 56px; --preview-inset: 12px; }
++ .header-actions { gap: 4px; }
++ .header-actions .toolbar-button { min-height: 44px; min-width: 44px; }
++ .header-actions .utility-command, .header-actions .open-trigger { display: none; }
++ .header-actions .workspace-toolbar-toggle { display: inline-flex; }
++ .header-actions .workspace-toolbar-toggle > span { display: none; }
++ .header-actions .export-trigger { min-width: 68px; }
++ .document-heading { font-size: 13px; flex: 1; }
++ .app-shell.is-toolbar-collapsed { --workspace-toolbar-height: 0px; }
++ .app-shell.is-toolbar-collapsed .workspace-toolbar { visibility: hidden; overflow: hidden; border: 0; }
++ .app-shell.is-toolbar-collapsed .mobile-tool-panel { visibility: hidden; }
++ .markdown-body { border-radius: 6px; }
++ .markdown-body.theme-light h1 { font-size: 2em; }
++}
++
++.outline-panel nav button.is-active { color: #9b4524; }
++.outline-panel > footer, .utility-command kbd, .status-bar, .status-bar .status-action, .status-bar .save-status { font-size: 12px; }
++@media (max-width:900px) {
++ .header-actions .workspace-toolbar-toggle > span { display: inline; font-size: 12px; }
++ .header-actions .workspace-toolbar-toggle { gap: 4px; padding-inline: 6px; }
++ .status-bar, .status-bar .status-action, .status-bar .save-status { font-size: 12px; }
++}
++
++.markdown-body input[type="checkbox"] { inline-size: 24px; block-size: 24px; vertical-align: middle; }
+--- a/frontend/src/styles.css
++++ b/frontend/src/styles.css
+@@ -98,12 +98,12 @@
+ .preview-table__resize::after { position: absolute; content: ''; background: var(--md-accent); opacity: 0; }
+ .preview-table__resize:hover::after, .preview-table__resize:focus-visible::after, .preview-table__surface[data-resizing] .preview-table__resize:focus::after { opacity: 1; }
+ .preview-table__resize:focus-visible { outline: 2px solid var(--md-accent); outline-offset: 2px; }
+-.preview-table__resize--column { width: 10px; transform: translateX(-50%); cursor: col-resize; }
+-.preview-table__resize--column::after { top: 0; bottom: 0; left: 4px; width: 2px; }
+-.preview-table__resize--row { height: 10px; transform: translateY(-50%); cursor: row-resize; }
+-.preview-table__resize--row::after { top: 4px; right: 0; left: 0; height: 2px; }
+-.preview-table__resize--table { z-index: 3; width: 14px; height: 14px; transform: translate(-50%, -50%); cursor: nwse-resize; }
+-.preview-table__resize--table::after { inset: 4px; border: 1px solid var(--md-bg); opacity: 1; }
++.preview-table__resize--column { width: 24px; transform: translateX(-50%); cursor: col-resize; }
++.preview-table__resize--column::after { top: 0; bottom: 0; left: 11px; width: 2px; }
++.preview-table__resize--row { height: 24px; transform: translateY(-50%); cursor: row-resize; }
++.preview-table__resize--row::after { top: 11px; right: 0; left: 0; height: 2px; }
++.preview-table__resize--table { z-index: 3; width: 24px; height: 24px; transform: translate(-50%, -50%); cursor: nwse-resize; }
++.preview-table__resize--table::after { inset: 9px; border: 1px solid var(--md-bg); opacity: 1; }
+ .preview-table__surface[data-resizing] { user-select: none; }
+ .preview-table__surface[data-resizing="column"], .preview-table__surface[data-resizing="column"] * { cursor: col-resize; }
+ .preview-table__surface[data-resizing="row"], .preview-table__surface[data-resizing="row"] * { cursor: row-resize; }
+--- /dev/null
++++ b/frontend/tests/writing-toolbar.spec.ts
+@@ -0,0 +1,74 @@
++import { freshTest as test, expect } from './shared-workspace-fixture'
++import { readFile } from 'node:fs/promises'
++
++for (const [name, width, height] of [['desktop',1440,1000],['phone',390,844],['short',320,568]] as const) {
++  test('writing tools preserve editing, export and return at '+name, async ({page, request}) => {
++    await page.setViewportSize({width,height})
++    for(const [id,title,content] of [
++      ['current','Product notes','# Product notes\n\nKeep the original sentence.\n\n## Decisions\n\nReturn to the same document after using tools.'],
++      ['reading','Reading notes','# Reading notes\n\nA separate document.'],
++    ]) expect((await request.post('/api/workspace/drafts/'+id,{data:{content,metadata:{mode:'markdown',name:title,theme:'Light'},expectedVersion:null}})).ok()).toBe(true)
++    await page.goto('/?document=current')
++    const tools=page.locator('#workspace-tools')
++    await expect(tools).toBeHidden()
++    const paragraph=page.locator('.markdown-body p [contenteditable]').first()
++    await paragraph.fill('The edited sentence stays saved after opening tools.')
++    await page.getByRole('button',{name:'Save',exact:true}).click()
++    await expect(page.locator('.save-status')).toHaveText('Saved locally')
++    await expect.poll(async()=> (await (await request.get('/api/workspace/drafts/current')).json()).content).toContain('The edited sentence stays saved')
++    await page.getByRole('button',{name:'Show toolbar',exact:true}).click()
++    await expect(tools).toBeVisible()
++    if(width<=900){
++      await page.getByRole('tab',{name:'Source',exact:true}).click()
++      await expect(page.locator('.pane--editor')).toBeVisible()
++      await page.getByRole('tab',{name:'Write',exact:true}).click()
++      await page.getByRole('button',{name:'More tools',exact:true}).click()
++      await expect(page.getByRole('dialog',{name:'More tools',exact:true}).getByRole('button',{name:'Open document or project',exact:true})).toBeVisible()
++      await page.keyboard.press('Escape')
++    }else{
++      await page.getByRole('button',{name:'Split',exact:true}).click()
++      await expect(page.locator('.pane--editor')).toBeVisible()
++      await page.getByRole('button',{name:'Write',exact:true}).click()
++    }
++    await page.getByRole('button',{name:'Hide toolbar',exact:true}).click()
++    await expect(tools).toBeHidden()
++    await page.reload()
++    await expect(tools).toBeHidden()
++    await expect(page.locator('.markdown-body')).toContainText('The edited sentence stays saved')
++    await page.locator('.activity-rail').getByRole('button',{name:'Documents',exact:true}).click()
++    const library=page.getByRole('complementary',{name:'Documents',exact:true})
++    await library.getByRole('searchbox',{name:'Search documents'}).fill('Reading notes')
++    await library.locator('.document-list__open').first().click()
++    await expect(page.locator('.markdown-body h1')).toHaveText('Reading notes')
++    if(width<=900)await page.locator('.activity-rail').getByRole('button',{name:'Documents',exact:true}).click()
++    await library.getByRole('searchbox',{name:'Search documents'}).fill('Product notes')
++    await library.locator('.document-list__open').first().click()
++    if(width>900)await library.getByRole('button',{name:'Close documents',exact:true}).click()
++    await expect(page.locator('.markdown-body')).toContainText('The edited sentence stays saved')
++    await page.getByRole('button',{name:'Export',exact:true}).click()
++    const downloading=page.waitForEvent('download')
++    await page.getByRole('button',{name:'Markdown Keep the editable source',exact:true}).click()
++    const download=await downloading
++    expect(await readFile((await download.path())!,'utf8')).toContain('The edited sentence stays saved')
++    if(width<=900){
++      await page.setViewportSize({width,height:430})
++      await expect(page.getByRole('button',{name:'Show toolbar',exact:true})).toBeInViewport()
++      await expect(page.getByRole('button',{name:'Export',exact:true})).toBeInViewport()
++      await page.getByRole('button',{name:'Show toolbar',exact:true}).click()
++      await expect(page.getByRole('tab',{name:'Source',exact:true})).toBeInViewport()
++      await page.getByRole('button',{name:'More tools',exact:true}).click()
++      await page.getByRole('dialog',{name:'More tools',exact:true}).getByRole('button',{name:'Documents',exact:true}).click()
++      await expect(library).toBeVisible()
++      await library.getByRole('searchbox',{name:'Search documents'}).fill('Reading notes')
++      await library.locator('.document-list__open').first().click()
++      await expect(page.locator('.markdown-body h1')).toHaveText('Reading notes')
++      await page.getByRole('button',{name:'More tools',exact:true}).click()
++      await page.getByRole('dialog',{name:'More tools',exact:true}).getByRole('button',{name:'Documents',exact:true}).click()
++      await library.getByRole('searchbox',{name:'Search documents'}).fill('Product notes')
++      await library.locator('.document-list__open').first().click()
++      await expect(page.locator('.markdown-body')).toContainText('The edited sentence stays saved')
++      await page.getByRole('button',{name:'Hide toolbar',exact:true}).click()
++    }
++    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width)
++  })
++}

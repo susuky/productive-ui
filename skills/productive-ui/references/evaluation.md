@@ -39,7 +39,7 @@ Use identical content, viewport, zoom, and starting state. Randomize candidate o
 
 Provide the task with the screenshots so a dense operations screen is judged for operations. Review interactive behavior separately through its actual workflow.
 
-Retain votes and short reasons, reveal candidate identities after judgment, and state how many people or agents judged each comparison. Keep an agent review labeled with the supplied reviewer provenance.
+Retain votes and short reasons, reveal candidate identities after judgment, and state how many people or agents judged each comparison. Keep an agent review labeled with the supplied reviewer provenance. If the user requests a score, fix the rubric before judging, give the first impression and visual craft explicit weight, and require an observed reason for each mark. Preserve the original review and record repairs in a later review. The repository's [design quality rubric](https://github.com/susuky/productive-ui/blob/main/docs/design-quality-rubric.md) provides one case-review format.
 
 ## Evidence for a world-class quality target
 

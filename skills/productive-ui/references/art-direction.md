@@ -1,67 +1,92 @@
-# Art direction: turn the product into a visual idea
+# Art direction: make the value visible at first glance
 
-## Derive a direction from the actual work
+[Thesis](#choose-a-visual-thesis) · [Composition](#make-alternatives-differ-in-structure) · [Craft](#build-character-through-connected-decisions) · [Assets](#make-the-dominant-asset-worth-its-space) · [Repairs](#repair-the-specific-visual-failure) · [Finish](#accept-the-first-frame-and-the-working-states)
 
-Identify the main object the user came for: a photograph, a document, a decision, a collection, a canvas, or a changing system. Give that object the strongest position, scale, and contrast. Name the intended feeling through observable decisions: “a research desk with an open document, compact index, and quiet paper surfaces” tells an implementer more than “premium and modern.”
+## Choose a visual thesis
 
-For an existing product, inspect its strongest screen alongside the requested flow. Extract its type character, image treatment, spacing, geometry, and active states. Keep the recognizable parts. A mature product may need a more legible selected item or better composition inside one panel; carry those refinements through its existing vocabulary.
+Read the brief as a person choosing whether to stay. Identify the object they came for and the reason it deserves attention. Put that value in the first view. A product page can show the product; a research tool can reveal an illuminating source; a monitoring tool can make the important change unusually clear. A beautiful operations screen earns attention through precision and control.
 
-For a new product, make a provisional choice from the task and content. Ask about identity only when a missing brand requirement changes the result. Let a user describe what they want to accomplish in ordinary language.
+Write one sentence for yourself:
 
-| Content or task signal | Composition to try | Distinctive detail | Reject when |
-|---|---|---|---|
-| People choose by appearance | Large images with a tight, aligned factual index | Deliberate crops and consistent image lighting | Imagery obscures the attributes needed to choose |
-| People judge an argument | Strong headline, bounded reading column, evidence near each claim | Editorial type contrast and precise captions | Promotional framing dominates the actual evidence |
-| People repeatedly compare records | Aligned list or table with a stable detail region | Crisp number columns, restrained separators, clear selection | Equal cards break comparison or consume the work area |
-| People make visual material | Spacious canvas with tools near the selected object | Neutral framing and excellent handles, rulers, previews | Brand decoration competes with the user's creation |
-| People discover a cultural collection | Unequal image scale with a clear editorial sequence | A recurring caption, frame, or folio treatment | Visual variety makes the browsing order ambiguous |
+**[Primary object] dominates through [composition]; [type and material] give it character; [visible action] starts the task.**
 
-Treat these as starting compositions. Adapt them to the actual content rather than assigning a style to an industry.
+Example: “An oversized open book and a contrasting shelf of covers establish a literary collection; ink-colored editorial type on warm paper sets the tone; each cover opens a readable detail.” This determines actual geometry and assets. “Premium, clean, modern” leaves the decisions undone.
+
+Inspect one or two relevant strong references. Extract a mechanism: an image crop, a relationship between scale and density, a reading sequence, a selected-state treatment. Compose the actual project's content. For an existing product, its best view is also a reference: retain recognizable type, geometry, and behavior unless changing them serves the requested goal.
 
 ## Make alternatives differ in structure
 
-When a new direction is needed, render two small compositions with identical content and viewport. Compare a representative region in the browser before choosing; keep both previews in development files. Change the dominant object, reading order, image scale, and relationship between navigation and content. A hue swap is useful for palette selection; composition exploration needs a different arrangement.
+For a consequential new direction, render two representative first views with the same real content, viewport, and useful action. Change the dominant object, reading order, image scale, or relationship between navigation and content. Keep these exploration files outside the delivered product. A local repair inherits the established direction.
 
-**Worked brief: “Make my research library inviting and easy to use.”**
+| Task signal | Route A | Route B | Decide by |
+|---|---|---|---|
+| Discover a collection | One immersive featured object followed by a compact index | Editorial spread with a large title and unequal object scales | Can someone recognize the collection and choose an item? |
+| Compare options | Aligned specimens with facts directly beneath | One selected specimen with a persistent comparison rail | Are the deciding attributes visible together? |
+| Repeated operations | Quiet navigation, precise rows, strong selection and contextual detail | Task-focused queue with a compact exception summary | Can the person recognize priority and act without losing place? |
+| Read and create | Generous document with tools at the reading edge | Source index beside an open document | Does useful content dominate, including while editing? |
+| Monitor change | One explanatory trend and concise supporting values | A small-multiple comparison with shared scales | Can the person explain the change and inspect its cause? |
 
-- **Reading desk:** a compact library index beside one generous open article; the title and first paragraph establish character; sources sit at the reading edge. Choose this when resuming and annotating are frequent.
-- **Editorial shelf:** one featured collection above an image-led catalogue, with authors and reading time on a consistent baseline. Choose this when discovering unfamiliar material is the primary action.
-- **Evidence workbench:** search results with aligned dates and topics beside excerpts from the selected source. Choose this when comparing and citing several documents matters most.
+Show both at actual size, then as small thumbnails. Choose the route with the clearer focal object, stronger identity, and more natural first action. Operate that action when the structures differ. If neither is memorable, change the composition or dominant asset before fine spacing. A new gradient on the same generic arrangement leaves that problem intact.
 
-Choose the route supported by the brief and demonstrate its main task. Use another route only when the content or observed behavior provides a better reason. For a local refinement, work directly in the established composition.
+## Build character through connected decisions
 
-## Build character through a few connected decisions
+Choose one dominant move and two supporting choices. Carry them into the selected, detail, empty, and narrow states.
 
-Choose a dominant visual move and support it with two quieter decisions. An archive might combine oversized collection titles, a thin rule, and small folio numbers. A live operations product might combine a dark navigation rail, very precise tabular values, and a sharply drawn selected row. Carry the same decisions into empty, detail, and editing states.
+- **Scale:** give one object, number, image, or headline visual precedence. Set surrounding material against that dominant scale. In a dense tool, the selected row and detail can provide the contrast without a promotional hero.
+- **Type:** choose type roles for content, navigation, and comparable values. Use deliberate line breaks for display text, comfortable measure for prose, and aligned numerals for comparison. Test the real title before committing a face.
+- **Material and color:** establish a canvas, a content surface, and an active state. Pick color roles from the content and task; repeat them deliberately. A restrained interface can still have a decisive colored region.
+- **Geometry:** use edges, spacing, and alignment to show relationships. Let content sometimes sit directly on the page. Put a frame around an actual grouped object or interaction, rather than around every heading and paragraph.
+- **Motion:** reinforce cause and continuity. A reveal should lead attention to useful content; selection and state changes should respond immediately. Compose a strong resting frame that also works with reduced motion.
 
-Set the material according to what the interface contains:
+Use gradients, shadows, glass, serif type, saturated fields, or flat geometry when they support the thesis. Inspect the final rendered effect. Reject whichever treatment competes with the main object or lowers reading quality.
 
-- **Flat, precise surfaces:** use aligned edges, clear border roles, and small corner radii for tightly packed records. Separate controls from content through placement and contrast.
-- **Soft, tactile surfaces:** use warm neutrals, restrained depth, and rounded object frames when images or personal collections dominate. Keep nested corner curves visually concentric; an inset surface usually needs a smaller radius.
-- **Immersive surfaces:** use a strong photograph, saturated field, or dark stage when the content benefits from atmosphere. Reserve a stable, readable area for controls and text.
+### Worked transformation: a reading collection
 
-Use gradients, shadows, glass, serif type, or expressive color when they strengthen that direction. Examine their effect at the final size. Remove an effect whose main contribution is another competing focal point.
+A weak version gives every book an identical large rounded card, repeats its category above and below the title, and places an oversized welcome message above the shelf.
 
-## Choose and produce imagery deliberately
+A stronger editorial route places one featured cover beside a tightly set title and short reading proposition. The remaining covers form a consistent visual rhythm with author and title aligned below. Search and the saved list share the existing header. The detail view repeats the cover's color, keeps a comfortable reading column, and offers a clear save action. On a phone, the featured object and action remain in the first view; the shelf becomes a readable sequence.
 
-Inspect supplied and repository assets first. Give every new image a job:
+The gain comes from a content-led hierarchy and coherent states. Use a different structure when the main task is comparing editions or reviewing saved notes.
 
-| Job | Useful asset |
-|---|---|
-| Prove how software works | A real, readable product view with representative content |
-| Help choose a physical item | Accurate product photography with comparable framing |
-| Establish place, craft, or atmosphere | Relevant photography with a deliberate subject and crop |
-| Explain a concept or create a distinctive world | An original illustration or generated image |
-| Explain exact relationships or values | Editable SVG, diagram, or chart |
+## Make the dominant asset worth its space
 
-When generating imagery, specify subject, setting, viewpoint, light, material, palette, and empty space required by the composition. Example: “Overhead photograph of a worn linen notebook and three botanical specimens, soft side light, warm ivory background, muted olive detail, subjects on the right third, open space on the left, no lettering.” Keep interface copy as live text.
+Inspect supplied and repository assets first. Choose the asset before polishing the frame around it.
 
-Choose the desktop and narrow-screen crop before polishing the page. Check faces, product edges, focal point, and text contrast in both. Reserve image dimensions; use responsive image sources when useful. Keep supplied or generated assets with the project and retain required attribution for sourced work.
+| Asset's job | Produce or select | Inspect |
+|---|---|---|
+| Demonstrate software | A real product view at a useful state | Text remains readable; the shown action actually works |
+| Sell or compare an object | Accurate photography or a faithful render | Relevant details, consistent lighting, comparable framing |
+| Establish place or craft | Specific photography with a deliberate subject | Subject, crop, light, atmosphere, and relation to the actual offer |
+| Create an original visual world | Illustration or generated imagery | Composition, distinctive detail, coherent material, image defects |
+| Explain values or relationships | Real chart, editable SVG, or diagram | Labels, source meaning, geometry, interaction and export |
 
-## Finish at the level people notice
+When suitable tools are available, create the original asset the direction requires. Specify subject, viewpoint, lighting, material, palette, crop, and the area reserved for live UI text. Keep titles and controls as live text. An original cover, portrait, or specimen can establish more character than layers of generic interface decoration.
 
-Inspect the rendered screen at normal size, then as a small thumbnail. The thumbnail should reveal one primary object and a clear sequence; normal size should reward reading with aligned captions, sensible line breaks, coherent icons, and convincing states.
+For example: “Overhead view of a worn linen notebook and pressed botanical specimens, soft side light, warm ivory paper, muted olive accents, objects concentrated on the right third, open left area, no lettering.” Adapt the prompt to the actual object; inspect the output before use.
 
-Repair the weakest visible region: an incidental image, cramped heading, oversized empty card, mismatched icon weight, or control that floats without alignment. Check a long-content state and a selected or editing state. A direction passes when the actual task remains clear and the visual decisions recur coherently across those states.
+Check desktop and phone crops before final layout. Keep faces, product edges, and focal detail intact. Art-direct a second crop when one cannot serve both. Reserve dimensions, use sensible image sizes, and keep required licensing or attribution with the project. Replace temporary assets before delivery. If imagery supplies the main character, generic placeholder shapes are a draft.
 
-Design influences: [Taste Skill](https://github.com/Leonxlnx/taste-skill) connects art direction, reference imagery, and rendered inspection; [Hallmark](https://github.com/Nutlope/hallmark) explores distinct visual directions. The recipes above are original task-based applications.
+## Repair the specific visual failure
+
+| Observed first impression | Likely cause to inspect | Concrete next change |
+|---|---|---|
+| Everything looks equally important | Equal-sized cards, type, spacing or color | Enlarge the task's main object; collapse secondary framing; establish one clear reading sequence |
+| The result could belong to any product | Generic copy and assets; unrelated decorative effects | Base the dominant move on real content; produce a distinctive asset or content treatment |
+| It looks polished but dull | Weak scale contrast; no expressive material or image | Compare an editorial, specimen-led, or precision-led composition with the same content |
+| It feels noisy or amateur | Several accents, icon styles, shadows or unrelated alignments | Keep one visual vocabulary; remove effects that do not express hierarchy or state |
+| The first phone view contains only branding | Desktop hero copied into a tall stack | Put a meaningful product object and useful action in the first phone frame |
+| The hero is excellent and the app looks unfinished | Direction applied to one static state | Carry type, surface, geometry and alignment into detail, editing, empty and recovery states |
+| Dense content feels cheap | Small weak type, arbitrary gaps, unstable columns | Fix reading roles and alignment; reclaim surrounding chrome before reducing useful content |
+| Whitespace feels accidental | Objects lack shared edges or deliberate grouping | Set a clear alignment system and use spacing to express task relationships |
+
+Choose the failure visible in the actual rendering. Do not apply every repair or add every effect.
+
+## Accept the first frame and the working states
+
+Inspect the settled desktop and phone view at normal size, without implementation notes. In a short glance, identify the product, its primary object, the first useful action, and one visual decision that makes it recognizable. Treat this as an internal review exercise; label a timed user study only when one was actually run.
+
+Then inspect detail, selected, editing, empty, pending and failure states that belong to the task. Long names, real data, focus rings and mobile controls must look designed. Compare the finished view beside the strongest relevant reference and explain any remaining preference in concrete terms.
+
+Fix the weakest consequential region, reopen the same state, and repeat. Finish when the main task works, the identity is coherent throughout it, and the reviewer can point to both the visual reason to stay and the useful result.
+
+Design influences: [Taste Skill](https://github.com/Leonxlnx/taste-skill) and [Hallmark](https://github.com/Nutlope/hallmark). The task-based compositions and repair method above are original applications.

@@ -1,0 +1,1849 @@
+diff --git a/scripts/export-coursehub.py b/scripts/export-coursehub.py
+--- a/scripts/export-coursehub.py
++++ b/scripts/export-coursehub.py
+@@ -67,7 +67,8 @@ def candidates(server):
+             if server.POTETO:
+                 trees.extend(server.POTETO / x for x in ("index.html", "lessons", "assets", "frames", "subtitles", "notes"))
+             for name in ("data-structures-algorithms-notes", "system-design-notes"):
+-                trees.append(root / name / "index.html")
++                trees.extend(root / name / x for x in ("index.html", "assets", "offline.html", "downloads/projects",
++                             "data-structures-algorithms-source.zip" if name.startswith("data-") else "system-design-notes-source.zip"))
+             for path in root.joinpath("freecodecamp").glob("*/index.html"):
+                 course = path.parent
+                 trees.extend(course / x for x in ("index.html", "ai-web-apps-course.html", "assets",
+@@ -88,7 +89,7 @@ def candidates(server):
+ 
+ 
+ class Selected:
+-    def __init__(self, root, relative):
++    def __init__(self, root, relative, **_):
+         self.root = Path(root)
+         self.path = self.root / relative
+         self.headers = {}
+@@ -103,7 +104,7 @@ async def publishing_files(server):
+             server, "discover_powerlifting_courses", lambda *args: discovered):
+         for url in dict.fromkeys(candidates(server)):
+             try:
+-                found = await server.course(SimpleNamespace(path=url))
++                found = await server.course(SimpleNamespace(path=url, method="SOURCE", query={}, headers={}))
+             except (web.HTTPNotFound, web.HTTPFound):
+                 continue
+             if not isinstance(found, Selected):
+diff --git a/scripts/serve-coursehub.py b/scripts/serve-coursehub.py
+--- a/scripts/serve-coursehub.py
++++ b/scripts/serve-coursehub.py
+@@ -1,5 +1,6 @@
+ """Serve indexed Course Hub originals through Kanso's private SSH Unix socket."""
+ import argparse
++import asyncio
+ from contextlib import closing
+ from collections import OrderedDict
+ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+@@ -19,6 +20,8 @@ import tempfile
+ import threading
+ import time
+ from urllib.parse import parse_qs, unquote, urlsplit
++from types import SimpleNamespace
++from unittest.mock import patch
+ 
+ 
+ TEXT = re.compile(r"\.(?:html?|css|[cm]?js|jsx|ts|tsx|json|jsonl|ndjson|md|txt|csv|tsv|vtt|srt|svg|xml|ya?ml|py|ipynb|toml|ini|sql|r|sh)$", re.I)
+@@ -235,8 +238,37 @@ def published_index(name, data):
+     return getattr(course_server, PUBLISHED_INDEXES[name])(data)
+ 
+ 
++def published_source_file(name):
++    # Reuse Course Hub's own publication allowlist, as the initial export does.
++    # This process runs separately from the public web server.
++    project = Path.cwd() / "src"
++    if not (project / "course_hub" / "course_server.py").is_file():
++        return None
++    if str(project) not in sys.path:
++        sys.path.insert(0, str(project))
++    from aiohttp import web
++    from course_hub import course_server
++
++    class Selected:
++        def __init__(self, root, relative, **_):
++            self.root = Path(root).resolve()
++            self.path = (self.root / relative).resolve()
++            self.headers = {}
++
++    try:
++        with patch.object(course_server, "public_file", Selected):
++            result = asyncio.run(course_server.course(SimpleNamespace(
++                path=name, method="SOURCE", query={}, headers={})))
++    except (web.HTTPNotFound, web.HTTPFound):
++        return None
++    if isinstance(result, Selected) and result.path.is_file() and result.path.is_relative_to(result.root):
++        return result.path
++    return None
++
++
+ def source_handler(database, course_port=58190):
+     write_lock = threading.Lock()
++    discovery_lock = threading.Lock()
+     index_uri = database.resolve().as_uri() + "?mode=ro"
+ 
+     class Handler(BaseHTTPRequestHandler):
+@@ -292,9 +324,18 @@ def source_handler(database, course_port=58190):
+             name = unquote(url.path)
+             with closing(sqlite3.connect(index_uri, uri=True)) as db:
+                 row = db.execute("SELECT local FROM files WHERE path=?", (name,)).fetchone()
+-            if not row:
++            if row:
++                return name, Path(row[0]), parse_qs(url.query)
++            # Discover files newly published since the last export, without
++            # rescanning every lesson or serving private files.
++            with discovery_lock:
++                file = published_source_file(name)
++            if file is None:
+                 raise FileNotFoundError(name)
+-            return name, Path(row[0]), parse_qs(url.query)
++            with write_lock, closing(sqlite3.connect(database)) as db:
++                db.execute("INSERT OR IGNORE INTO files(path,local) VALUES(?,?)", (name, str(file)))
++                db.commit()
++            return name, file, parse_qs(url.query)
+ 
+         def selection(self, stream, query):
+             return find_record(stream, query["record"][0],
+diff --git a/server/course-materials.mjs b/server/course-materials.mjs
+--- a/server/course-materials.mjs
++++ b/server/course-materials.mjs
+@@ -53,7 +53,30 @@ async function locate(ctx, value, index = false) {
+   } catch (cause) {
+     if (cause.code === "ENOENT" || cause.code === "ENOTDIR") {
+       const name = "/" + segments.join("/");
+-      const row = manifestFile(ctx,name) || (name === "/" && ctx.db.prepare("SELECT 1 FROM course_material_files LIMIT 1").get() ? { directory:1,size:0,modified:0 } : null);
++      let row = manifestFile(ctx,name) || (name === "/" && ctx.db.prepare("SELECT 1 FROM course_material_files LIMIT 1").get() ? { directory:1,size:0,modified:0 } : null);
++      // A lesson may have been updated to reference a file added after the last
++      // catalog import. Resolve it against the live published source on demand.
++      if (!row && name !== "/" && hasLiveSource(ctx,name)) {
++        const upstream = await openSource(ctx,name,"HEAD");
++        upstream.resume();
++        if (upstream.statusCode === 200) {
++          const size = Number(upstream.headers["x-course-size"]);
++          const revision = upstream.headers["x-course-revision"];
++          if (!Number.isSafeInteger(size) || size < 0 || !/^\d+$/.test(revision || ""))
++            throw error(503, "Course Hub 原始教材服務需要更新");
++          const modified = Number(BigInt(revision) / 1000000n);
++          const insert = ctx.db.prepare("INSERT OR IGNORE INTO course_material_files(path,parent,name,directory,size,modified) VALUES(?,?,?,?,?,?)");
++          ctx.db.transaction(() => {
++            let parent = "/";
++            for (const segment of segments.slice(0,-1)) {
++              const folder = (parent === "/" ? "" : parent) + "/" + segment;
++              insert.run(folder,parent,segment,1,0,0); parent = folder;
++            }
++            insert.run(name,parent,segments.at(-1),0,size,modified);
++          })();
++          row = manifestFile(ctx,name);
++        } else if (upstream.statusCode >= 500) throw error(503, "教材暫時無法開啟");
++      }
+       if (!row) throw error(404, "找不到教材檔案");
+       if (index && row.directory) return locate(ctx, "/" + [...segments,"index.html"].join("/"));
+       return { name,target:null,info:{ size:row.size,mtimeMs:row.modified,isDirectory:()=>!!row.directory,isFile:()=>!row.directory } };
+diff --git a/server/database-calculations.mjs b/server/database-calculations.mjs
+--- a/server/database-calculations.mjs
++++ b/server/database-calculations.mjs
+@@ -1,4 +1,6 @@
+ import { compileFormula, evaluateDatabaseFormula, formulaIssue, formulaText } from "./formula-engine.mjs";
++import { matchesLocalDatabaseFilter } from "./database-view-filter.mjs";
++import { filterProperty } from "./database-filter-tree.mjs";
+ export { evaluateDatabaseFormula, formulaIssue, formulaText } from "./formula-engine.mjs";
+ 
+ const many = (v) => Array.isArray(v) ? v : v === null || v === undefined || v === "" ? [] : [v];
+@@ -83,50 +85,75 @@ export function matchesDatabaseView(row, view, properties, context = {}) {
+     const days = { today: 0, tomorrow: 1, yesterday: -1, one_week_ago: -7, one_week_from_now: 7 };
+     return Object.hasOwn(days, v) ? offsetDay(days[v]) : civilDate(v, context);
+   };
++  function offsetPeriod(count, unit) {
++    if (unit !== "month" && unit !== "year") return offsetDay(count * (unit === "week" ? 7 : 1));
++    const date = new Date(today()), day = date.getUTCDate();
++    date.setUTCDate(1); date.setUTCMonth(date.getUTCMonth() + count * (unit === "year" ? 12 : 1));
++    const end = new Date(date); end.setUTCMonth(end.getUTCMonth()+1); end.setUTCDate(0);
++    date.setUTCDate(Math.min(day,end.getUTCDate())); return date;
++  }
++  const empty = value => !many(value).length || value?.start === "" || value?.type === "formula_error";
+   function matches(filter, override) {
+-    if (!filter) return true;
++    if (!filter) return null;
+     if (filter.filter) return matches(filter.filter, override);
+-    if (filter.filters) return filter.operator === "or" ? filter.filters.some((f) => matches(f)) : filter.filters.every((f) => matches(f));
+-    const prop = propertyOf(properties, filter.property);
+-    if (!prop) return true;
+-    const actual = override === undefined ? row[prop.id] : override;
++    if (Array.isArray(filter.filters)) {
++      const results = filter.filters.map(f=>matches(f,override)).filter(value=>value!==null);
++      if (!results.length) return null;
++      return filter.operator === "or" ? results.some(Boolean) : results.every(Boolean);
++    }
++    const prop = filterProperty(properties, filter.property);
++    if (!prop) return null;
++    let actual = override === undefined ? row[prop.id] : override;
++    if (filter.datePart === "end" && actual && typeof actual === "object" && !Array.isArray(actual)) actual = actual.end || actual.start || "";
+     if (filter.resultFilter) {
+-      const list = many(actual);
+-      if (filter.operator === "any") return list.some((item) => matches(filter.resultFilter, item));
+-      return list.length ? list.every((item) => matches(filter.resultFilter, item)) : matches(filter.resultFilter, "");
++      const list = many(actual), results = (list.length ? list : [""]).map(item=>matches(filter.resultFilter,item)).filter(value=>value!==null);
++      return results.length ? filter.operator === "any" ? results.some(Boolean) : results.every(Boolean) : null;
++    }
++    if (filter.type === "local") {
++      if (!["is_empty","is_not_empty"].includes(filter.operator) && (filter.value == null || String(filter.value).trim() === "")) return null;
++      const label = override === undefined && filter.datePart !== "end" ? context.filterLabel?.(actual,prop) ?? formulaText(actual) : formulaText(actual);
++      return matchesLocalDatabaseFilter({...row,[prop.id]:actual},prop,filter.operator,filter.value,label,context);
+     }
+-    if (filter.operator === "is_empty") return !many(actual).length;
+-    if (filter.operator === "is_not_empty") return Boolean(many(actual).length);
+-    const choices = many(filter.value).filter((item) => item?.value !== undefined && item?.value !== null);
+-    if (!choices.length) return true;
++    if (filter.operator === "is_empty") return empty(actual);
++    if (filter.operator === "is_not_empty") return !empty(actual);
++    const choices = many(filter.value).filter(item=>item?.value !== undefined && item?.value !== null && item?.value !== "");
++    if (!choices.length) return null;
+     const values = many(actual);
+-    return choices.some((choice) => {
++    const evaluate = (choice) => {
+       const wanted = choice.value;
+       switch (filter.operator) {
+         case "status_is":
+-          return choice.type === "is_group" ? (prop.groups?.[groupKey(wanted)] || []).some((option) => (option.name ?? option) === actual) : actual === wanted;
++        case "status_is_not": {
++          const equal = choice.type === "is_group" ? (prop.groups?.[groupKey(wanted)] || []).some(option=>(option.name ?? option) === actual) : actual === wanted;
++          return filter.operator === "status_is" ? equal : !equal;
++        }
+         case "checkbox_is": return Boolean(actual) === wanted;
+         case "checkbox_is_not": return Boolean(actual) !== wanted;
+         case "enum_is_not": return actual !== wanted;
+         case "enum_does_not_contain": return !values.includes(wanted);
+-        case "number_equals": return actual !== "" && Number(actual) === Number(wanted);
+-        case "number_greater_than": return actual !== "" && Number(actual) > Number(wanted);
+-        case "relation_contains": return values.some((v) => entityKey(v) === entityKey(wanted));
++        case "number_equals": case "number_not_equals": case "number_greater_than": case "number_greater_than_or_equal_to": case "number_less_than": case "number_less_than_or_equal_to": {
++          const a=Number(actual), b=Number(wanted);
++          if (empty(actual) || !Number.isFinite(a) || !Number.isFinite(b)) return filter.operator==="number_not_equals";
++          return ({number_equals:a===b,number_not_equals:a!==b,number_greater_than:a>b,number_greater_than_or_equal_to:a>=b,number_less_than:a<b,number_less_than_or_equal_to:a<=b})[filter.operator];
++        }
++        case "relation_contains": return values.some(v=>entityKey(v)===entityKey(wanted));
++        case "relation_does_not_contain": return !values.some(v=>entityKey(v)===entityKey(wanted));
+         case "enum_is": return actual === wanted;
+         case "enum_contains": return values.includes(wanted);
+-        case "string_contains": return String(actual ?? "").toLocaleLowerCase().includes(String(wanted).toLocaleLowerCase());
+-        case "person_contains": {
++        case "string_contains": case "string_does_not_contain": case "string_is": case "string_is_not": case "string_starts_with": case "string_ends_with": {
++          const a=formulaText(actual).toLocaleLowerCase(), b=String(wanted).toLocaleLowerCase();
++          return ({string_contains:a.includes(b),string_does_not_contain:!a.includes(b),string_is:a===b,string_is_not:a!==b,string_starts_with:a.startsWith(b),string_ends_with:a.endsWith(b)})[filter.operator];
++        }
++        case "person_contains": case "person_does_not_contain": {
+           const user = wanted === "me" ? context.currentUser || view.currentUser : wanted;
+-          const ids = many(user).flatMap((p) => typeof p === "object" ? [p.id, p.name, p.url] : [p]).filter(Boolean).map(entityKey);
+-          return ids.length > 0 && values.some((p) => (typeof p === "object" ? [p.id, p.name, p.url] : [p]).some((id) => ids.includes(entityKey(id))));
++          const ids = many(user).flatMap(p=>typeof p==="object"?[p.id,p.name,p.url]:[p]).filter(Boolean).map(entityKey);
++          const equal = ids.length > 0 && values.some(p=>(typeof p==="object"?[p.id,p.name,p.url]:[p]).some(id=>ids.includes(entityKey(id))));
++          return filter.operator==="person_contains"?equal:!equal;
+         }
+-        case "date_is":
+-        case "date_is_on_or_before":
+-        case "date_is_on_or_after": {
++        case "date_is": case "date_is_not": case "date_is_before": case "date_is_after": case "date_is_on_or_before": case "date_is_on_or_after": {
+           const day = civilDate(actual, context), target = relativeDay(wanted);
+           if (!day || !target) return false;
+-          if (filter.operator === "date_is") return +day === +target;
+-          return filter.operator === "date_is_on_or_before" ? day <= target : day >= target;
++          return ({date_is:+day===+target,date_is_not:+day!==+target,date_is_before:day<target,date_is_after:day>target,date_is_on_or_before:day<=target,date_is_on_or_after:day>=target})[filter.operator];
+         }
+         case "date_is_relative_to":
+         case "date_is_within": {
+@@ -136,15 +163,19 @@ export function matchesDatabaseView(row, view, properties, context = {}) {
+             const start = civilDate(wanted.start_date, context), end = civilDate(wanted.end_date || wanted.start_date, context);
+             return !!(start && end) && day >= start && day <= end;
+           }
+-          const count = ["the_past_week", "the_next_week"].includes(wanted) ? 7 : Number(choice.count || 1) * (choice.unit === "week" ? 7 : 1);
+-          const bound = offsetDay(choice.direction === "future" || wanted === "the_next_week" ? count : -count);
++          const preset = /^the_(past|next)_(day|week|month|year)$/.exec(String(wanted));
++          const count = Number(choice.count ?? 1);
++          if (!Number.isFinite(count) || count < 0) return false;
++          const bound = offsetPeriod((choice.direction === "future" || preset?.[1]==="next" ? 1 : -1)*count, preset?.[2] || choice.unit || "day");
+           return +day >= Math.min(+today(), +bound) && +day <= Math.max(+today(), +bound);
+         }
+         default: return true;
+       }
+-    });
++    };
++    const negative = /(?:_is_not|_not_equals|_does_not_contain)$/.test(filter.operator);
++    return negative ? choices.every(evaluate) : choices.some(evaluate);
+   }
+-  return matches(view?.advancedFilter) && (view?.simpleFilters || []).every((filter) => matches(filter));
++  return matches(view?.advancedFilter) !== false && (view?.simpleFilters || []).every(filter=>matches(filter)!==false);
+ }
+ 
+ export function databaseDependencies(properties) {
+diff --git a/server/workspace-navigation.mjs b/server/workspace-navigation.mjs
+--- a/server/workspace-navigation.mjs
++++ b/server/workspace-navigation.mjs
+@@ -97,19 +97,42 @@ export function createWorkspaceNavigationRouter(ctx, broadcast) {
+       res.json(result);
+     } catch (error) { next(error); }
+   });
++  const shortcutKey = item => [item.id, String(item.viewId || "")];
++  const sameShortcut = (a, b) => shortcutKey(a).every((key, i) => key === shortcutKey(b)[i]);
++  const writeShortcuts = (res, shortcuts) => {
++    ctx.setSetting("workspaceTreeShortcuts", shortcuts);
++    const settings = ctx.settings();
++    broadcast("settings", settings);
++    res.json(settings);
++  };
+   router.post("/workspace-tree/shortcuts", (req, res, next) => {
+     try {
+-      const { id, viewId, title, sourceTitle } = req.body || {};
+-      const note = ctx.getNote(id);
+-      const entry = { id: note.id, viewId: String(viewId || ""), title: String(title || note.title).slice(0, 200),
+-        sourceTitle: String(sourceTitle || note.title).slice(0, 200) };
++      const { id, viewId, title, sourceTitle, notebookId } = req.body || {};
++      const note = notebookId
++        ? ctx.db.prepare("SELECT id,name AS title FROM notebooks WHERE id=?").get(notebookId)
++        : ctx.db.prepare("SELECT id,title FROM notes WHERE id=? AND trashed=0").get(id);
++      if (!note) throw Object.assign(new Error("找不到捷徑目標"), { status: 404 });
++      const entry = { id: note.id, viewId: notebookId ? "" : String(viewId || ""), title: String(title || note.title).trim().slice(0, 200),
++        sourceTitle: String(sourceTitle || note.title).slice(0, 200), ...(notebookId ? {notebookId:note.id} : {}) };
+       const previous = ctx.settings().workspaceTreeShortcuts || [];
+-      const shortcuts = [...previous.filter(item => item.id !== entry.id || item.viewId !== entry.viewId), entry];
+-      ctx.setSetting("workspaceTreeShortcuts", shortcuts);
+-      broadcast("settings", ctx.settings());
+-      res.json(ctx.settings());
++      const index = previous.findIndex(item => sameShortcut(item,entry));
++      if (index < 0) writeShortcuts(res,[...previous,entry]);
++      else writeShortcuts(res,previous.map((item,i)=>i===index?{...item,...entry}:item));
+     } catch (error) { next(error); }
+   });
++  router.patch("/workspace-tree/shortcuts", (req, res, next) => {
++    try {
++      const input=req.body||{}, shortcuts=[...(ctx.settings().workspaceTreeShortcuts||[])];
++      const index=shortcuts.findIndex(item=>sameShortcut(item,input));
++      if(index<0)throw Object.assign(new Error("捷徑不存在"),{status:404});
++      if(typeof input.title==="string"&&input.title.trim())shortcuts[index]={...shortcuts[index],title:input.title.trim().slice(0,200)};
++      if(input.direction===1||input.direction===-1){
++        const to=Math.max(0,Math.min(shortcuts.length-1,index+input.direction));
++        shortcuts.splice(to,0,...shortcuts.splice(index,1));
++      }
++      writeShortcuts(res,shortcuts);
++    } catch(error){next(error);}
++  });
+   router.delete("/workspace-tree/shortcuts", (req, res) => {
+     const previous = ctx.settings().workspaceTreeShortcuts || [];
+     ctx.setSetting("workspaceTreeShortcuts", previous.filter(item => item.id !== req.body.id || item.viewId !== req.body.viewId));
+diff --git a/src/App.tsx b/src/App.tsx
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -102,6 +102,7 @@ import type { GraphRange } from "./components/GraphView";
+ import { PageTrail, WorkspaceTree, type TrailItem, type TreeShortcut } from "./components/WorkspaceNavigation";
+ import { DocumentTitle, NoteSurface } from "./components/NoteSurface";
+ import NoteIcon from "./components/NoteIcon";
++import ShortcutPicker, { type ShortcutTarget } from "./components/ShortcutPicker";
+ import NotionImportReview, { type ImportReview, type ImportDecisions } from "./components/NotionImportReview";
+ import { NoteAppearanceControls, NoteAppearanceDialog } from "./components/NoteAppearance";
+ import { noteCover, openNoteAppearance } from "./lib/noteAppearance";
+@@ -438,7 +439,7 @@ export default function App() {
+   const { layout, setLayout, navHidden, setNavHidden, listHidden, setListHidden, focusMode, setFocusMode,
+     navWidth, setNavWidth, listWidth, setListWidth, headerCollapsed, setHeaderCollapsed,
+     editorPanes, setEditorPanes, splitDirection, setSplitDirection, paneSizes, setPaneSizes,
+-    mobilePane, setMobilePane, panel, setPanel, panelWidth, setPanelWidth, pinnedContext, setPinnedContext } = useWorkspaceLayout();
++    mobilePane, setMobilePane, panel, setPanel, panelWidth, setPanelWidth, sidePeekWidth, setSidePeekWidth, pinnedContext, setPinnedContext } = useWorkspaceLayout();
+   const [materialToolbarHost, setMaterialToolbarHost] = useState<HTMLDivElement | null>(null);
+   const [contextDepth, setContextDepth] = useState(1);
+   const contextNote = pinnedContext || active;
+@@ -492,6 +493,61 @@ export default function App() {
+     [savingSnapshot, setSavingSnapshot] = useState(false),
+     [workspaceDragOver, setWorkspaceDragOver] = useState(false),
+     [captureDragOver, setCaptureDragOver] = useState(false);
++  // A native image drag may advertise Files even though it started in Kanso.
++  const localDrag = useRef(false);
++  const dropHintTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
++  function clearDropHint() {
++    clearTimeout(dropHintTimer.current);
++    setWorkspaceDragOver(false);
++    setCaptureDragOver(false);
++  }
++  function showDropHint() {
++    clearTimeout(dropHintTimer.current);
++    setWorkspaceDragOver(true);
++    // Native drags may disappear into an iframe or be cancelled by the OS,
++    // without sending dragend to this document.
++    dropHintTimer.current = setTimeout(clearDropHint, 900);
++  }
++  useEffect(() => {
++    const start = () => { localDrag.current = true; clearDropHint(); };
++    const finish = () => { localDrag.current = false; clearDropHint(); };
++    const key = (event: KeyboardEvent) => { if (event.key === "Escape") finish(); };
++    const pointer = (event: PointerEvent) => {
++      if (!(event.target instanceof Element && event.target.closest(".workspace-drop-card button"))) finish();
++    };
++    const leave = (event: DragEvent) => {
++      if (!event.relatedTarget && (event.clientX <= 0 || event.clientY <= 0 ||
++        event.clientX >= innerWidth || event.clientY >= innerHeight)) clearDropHint();
++    };
++    const hidden = () => { if (document.hidden) finish(); };
++    document.addEventListener("dragstart", start, true);
++    // Capture runs even when the editor consumes a drop.
++    document.addEventListener("drop", clearDropHint, true);
++    document.addEventListener("dragend", finish, true);
++    document.addEventListener("dragleave", leave, true);
++    document.addEventListener("pointerdown", pointer, true);
++    document.addEventListener("keydown", key, true);
++    document.addEventListener("visibilitychange", hidden);
++    window.addEventListener("blur", finish);
++    return () => {
++      clearTimeout(dropHintTimer.current);
++      document.removeEventListener("dragstart", start, true);
++      document.removeEventListener("drop", clearDropHint, true);
++      document.removeEventListener("dragend", finish, true);
++      document.removeEventListener("dragleave", leave, true);
++      document.removeEventListener("pointerdown", pointer, true);
++      document.removeEventListener("keydown", key, true);
++      document.removeEventListener("visibilitychange", hidden);
++      window.removeEventListener("blur", finish);
++    };
++  }, []);
++  function workspaceFileDrag(event: { dataTransfer: DataTransfer; target: EventTarget | null; defaultPrevented: boolean }) {
++    return !localDrag.current && !event.defaultPrevented &&
++      event.dataTransfer.types.includes("Files") &&
++      !event.dataTransfer.types.some(type => type.startsWith("kanso/") || type.startsWith("application/x-kanso")) &&
++      !(event.target instanceof Element && event.target.closest(".bn-editor, .markdown-source, .cm-editor, [contenteditable=true], dialog[open], .capture-dropzone, .modal"));
++  }
++
+   const [importReview, setImportReview] = useState<{
+     files: File[]; reviews: ImportReview[]; notebookId: string; error?: string;
+   } | null>(null);
+@@ -512,7 +568,8 @@ export default function App() {
+     window.addEventListener("kanso:open-note-preview", open);
+     return () => window.removeEventListener("kanso:open-note-preview", open);
+   }, []);
+-  const [appearanceTarget, setAppearanceTarget] = useState<{note: Note; field: "icon" | "cover"} | null>(null);
++  const [appearanceTarget, setAppearanceTarget] = useState<{note: Note; field: "icon" | "cover"; notebook?: boolean} | null>(null);
++  const [shortcutPicker,setShortcutPicker] = useState<{initial?:ShortcutTarget;rename?:TreeShortcut}|null>(null);
+   useEffect(() => {
+     let sequence = 0, live = true;
+     const open = (event: Event) => {
+@@ -543,9 +600,9 @@ export default function App() {
+     [restoringVersion, setRestoringVersion] = useState(false),
+     [linkingMention, setLinkingMention] = useState(""),
+     [outline, setOutline] = useState<OutlineHeading[]>([]),
+-    [collapsed, setCollapsed] = useState<Set<string>>(() => {
+-      try { return new Set(JSON.parse(localStorage.getItem("kanso-workspace-tree") || localStorage.getItem("kanso-collapsed-notebooks") || "[]")); }
+-      catch { return new Set(); }
++    [treeDisclosure, setTreeDisclosure] = useState<Record<string, boolean>>(() => {
++      try { return JSON.parse(localStorage.getItem("kanso-workspace-disclosure") || "{}") || {}; }
++      catch { return {}; }
+     }),
+     [scrollTop, setScrollTop] = useState(0),
+     [listHeight, setListHeight] = useState(700),
+@@ -593,7 +650,6 @@ export default function App() {
+   const agentDocked = agent && !agentStandalone;
+   const effectiveListHidden = agentDocked || (wideWorkspace ? !wideListShown : listHidden);
+   useEffect(() => setHtmlPending(false), [active?.id]);
+-  const hasNotebookState = useRef(localStorage.getItem("kanso-workspace-tree") !== null);
+   const hasNotionLibrary = useRef(false);
+   const catalogs = useRef<{ all: Map<string, Note> | null; trash: Map<string, Note> | null }>({
+     all: null,
+@@ -697,15 +753,41 @@ export default function App() {
+   const booksByPage = useMemo(() => new Map(notebooks.flatMap((book) => book.page ? [[book.page.id, book] as const] : [])), [notebooks]);
+   const selectedBook = scope === "notebook" ? booksById.get(notebookId) : undefined;
+   const sourceList = !!(selectedBook?.notionRoot || selectedBook?.page);
++  // Only explicit disclosure actions change the tree. Source headings show the
++  // top-level workspace names; every ordinary workspace starts collapsed.
++  const collapsed = useMemo(() => new Set(notebooks.filter(book =>
++    !(treeDisclosure[book.id] ?? Boolean(book.notionRoot))).map(book => book.id)), [notebooks, treeDisclosure]);
+   useEffect(() => {
+-    if (hasNotebookState.current) setLocalPreference("kanso-workspace-tree", JSON.stringify([...collapsed]));
+-  }, [collapsed]);
++    setLocalPreference("kanso-workspace-disclosure", JSON.stringify(treeDisclosure));
++  }, [treeDisclosure]);
+   const allNotes = useMemo(() => {
+     const m = new Map((boot?.notes || []).map((n) => [n.id, n]));
+     for (const n of notes) m.set(n.id, n);
+     if (active) m.set(active.id, active);
+     return [...m.values()];
+   }, [boot?.notes, notes, active?.id, active?.title, active?.updated_at, active?.kind, active?.notebook_id, active?.trashed, active?.favorite, active?.icon, active?.cover, active?.coverPosition]);
++  const allNotesById=useMemo(()=>new Map(allNotes.map(note=>[note.id,note])),[allNotes]);
++  const treeShortcuts:TreeShortcut[]=boot?.settings.workspaceTreeShortcuts||[];
++  const shortcutPages=useMemo(()=>{
++    const pages=new Map<string,ShortcutTarget>();
++    for(const item of treeShortcuts){
++      const page=booksByPage.get(item.id)?.page, known=allNotesById.get(item.id);
++      if(known&&!known.trashed)pages.set(item.id,{id:known.id,title:known.title,kind:known.kind,icon:known.icon});
++      else if(page)pages.set(item.id,page);
++    }
++    return pages;
++  },[treeShortcuts,booksByPage,allNotesById]);
++  // Enumerate the complete target list only while the picker is actually open.
++  const shortcutTargets=useMemo(()=>{
++    if(!shortcutPicker||shortcutPicker.rename)return [];
++    const targets=new Map<string,ShortcutTarget>();
++    for(const note of allNotes)if(!note.trashed)targets.set(note.id,{id:note.id,title:note.title,kind:note.kind,icon:note.icon,parentName:booksById.get(note.notebook_id)?.name});
++    for(const book of notebooks){
++      if(book.page&&!targets.has(book.page.id))targets.set(book.page.id,{...book.page,parentName:booksById.get(book.parent_id||"")?.name});
++      else if(!book.page&&!book.id.startsWith("notion-folder-"))targets.set(book.id,{id:book.id,title:book.name,kind:"document",icon:book.icon,notebookId:book.id,parentName:booksById.get(book.parent_id||"")?.name});
++    }
++    return [...targets.values()];
++  },[shortcutPicker,notebooks,allNotes,booksById]);
+   const tagNames = useMemo(() => boot?.tags
+     ? boot.tags.map((entry) => entry.name).sort((a, b) => a.localeCompare(b, "zh-Hant"))
+     : [...new Set(allNotes.flatMap((note) => note.tags || []))],
+@@ -749,7 +831,7 @@ export default function App() {
+     const book = scope === "notebook" ? booksById.get(notebookId) : undefined;
+     const children = book?.rootPages || book?.childPages;
+     if (children && (book?.page || book?.notionRoot)) {
+-      return children.map(page => allNotes.find(note => note.id === page.id)
++      return children.map(page => allNotesById.get(page.id)
+         || noteFromTab({ ...page, notebook_id: notebookId }));
+     }
+     const catalog = catalogs.current[scope === "trash" ? "trash" : "all"];
+@@ -1104,7 +1186,9 @@ export default function App() {
+   function warmPage(id: string) {
+     clearTimeout(navigationIntent.current);
+     if (id === activeId.current || cache.current.has(id)) return;
+-    navigationIntent.current = setTimeout(() => prefetchOpening(id), 100);
++    const summary=allNotesById.get(id)||booksByPage.get(id)?.page||shortcutPages.get(id);
++    if(summary)preloadNoteEditor(summary as Note);
++    navigationIntent.current = setTimeout(() => prefetchOpening(id), 60);
+   }
+   const currentOpenNote = useRef(openNote);
+   currentOpenNote.current = openNote;
+@@ -1129,6 +1213,11 @@ export default function App() {
+     const deferred = deferredNote.current?.id === id;
+     const changed = activeId.current !== id;
+     if (changed) {
++      // Fetch the destination alongside the previous editor's local flush.
++      // Hover/focus already starts the same cancellable request.
++      if (!block && !cache.current.has(id) && !localNote(id)) prefetchOpening(id);
++      const known = initialSummary || allNotesById.get(id) || booksByPage.get(id)?.page;
++      if (known) preloadNoteEditor(known as Note);
+       await flushEditors();
+       if (navigation !== navigationRun.current) return;
+       // Title edits are already persisted locally. Do not put the network save on the navigation path.
+@@ -1141,7 +1230,7 @@ export default function App() {
+     const old = localNote(id) || cache.current.get(id);
+     const priorTab = tabs.recent.find((n) => n.id === id) || tabs.tabs.find((n) => n.id === id);
+     const summary = initialSummary || catalogs.current.all?.get(id) || catalogs.current.trash?.get(id)
+-      || allNotes.find((n) => n.id === id) || (priorTab?.notebook_id ? noteFromTab(priorTab) : undefined);
++      || allNotesById.get(id) || (priorTab?.notebook_id ? noteFromTab(priorTab) : undefined);
+     const available = old && summary ? withNoteMetadata(old, summary) : old || summary;
+     const embedded = bootstrapStates.current.get(id);
+     const meta = available && embedded && !available.yjs_state && embedded.updatedAt === available.updated_at
+@@ -1304,7 +1393,6 @@ export default function App() {
+       const n = newLocalNote("document", "未命名", parent.notebook_id);
+       n.parentPageId = parentId; n.attachToParent = true;
+       await addLocalNote(n);
+-      setCollapsed(previous => { const next = new Set(previous); const folder = booksByPage.get(parentId); if (folder) next.delete(folder.id); return next; });
+       requestAnimationFrame(() => document.querySelector<HTMLTextAreaElement>(".document-title")?.select());
+     } catch (reason) { report(reason); }
+   }
+@@ -1422,7 +1510,7 @@ export default function App() {
+     // Keep the local metadata draft current before updating the visible page.
+     const writing = patchNote(id, patch);
+     const cached = cache.current.get(id);
+-    const known = activeMetadata.current?.id === id ? activeMetadata.current : cached || allNotes.find(item => item.id === id);
++    const known = activeMetadata.current?.id === id ? activeMetadata.current : cached || allNotesById.get(id) || (booksByPage.get(id)?.page ? noteFromTab({...booksByPage.get(id)!.page!,notebook_id:booksByPage.get(id)!.parent_id||"inbox"}) : undefined);
+     if (known) {
+       const next = { ...known, ...patch };
+       if (activeId.current === id) {
+@@ -1435,6 +1523,11 @@ export default function App() {
+       setBoot(value => value ? { ...value, notes: value.notes.map(item => item.id === id ? { ...item, ...patch } : item) } : value);
+       tabs.updateNote(next);
+     }
++    if ("icon" in patch) setNotebooks(books=>books.map(book=>{
++      const update=(page:any)=>page?.id===id?{...page,icon:patch.icon}:page;
++      if(book.page?.id!==id&&!book.childPages?.some(page=>page.id===id)&&!book.rootPages?.some(page=>page.id===id))return book;
++      return {...book,...(book.page?{page:update(book.page)}:{}),...(book.childPages?{childPages:book.childPages.map(update)}:{}),...(book.rootPages?{rootPages:book.rootPages.map(update)}:{})};
++    }));
+     const result = await writing;
+     if (navigator.onLine && failedMetadataIds.current.has(id)) throw new Error("儲存失敗，請重試");
+     return result;
+@@ -1787,17 +1880,34 @@ export default function App() {
+     const scopeId = book.page?.id === page.id && !hasChildren ? book.parent_id || "inbox" : book.id;
+     navigate("notebook", scopeId, true);
+     const owner = book.page?.id === page.id ? book.parent_id || book.id : book.id;
+-    const summary = allNotes.find((item) => item.id === page.id) ||
++    const summary = allNotesById.get(page.id) ||
+       noteFromTab({ ...page, notebook_id: owner });
+     void openNote(page.id, undefined, "current", summary);
+   }
++  async function changeShortcut(item:TreeShortcut,method:"POST"|"PATCH"|"DELETE"="POST",direction?:number) {
++    const settings=await api<Record<string,any>>("/workspace-tree/shortcuts",{method,body:JSON.stringify({...item,...(direction?{direction}:{})})});
++    setBoot(old=>old?{...old,settings}:old);
++  }
++  function addShortcutForNote(note:Note){
++    setShortcutPicker({initial:{id:note.id,title:note.title,kind:note.kind,icon:note.icon}});
++  }
++  function openTreeIcon(page:NonNullable<Notebook["page"]>,book?:Notebook){
++    setAppearanceTarget({note:allNotesById.get(page.id)||cache.current.get(page.id)||noteFromTab({...page,notebook_id:book?.parent_id||book?.id||"inbox"}),field:"icon"});
++  }
++  function openBookIcon(book:Notebook){
++    if(book.page){openTreeIcon(book.page,book);return;}
++    setAppearanceTarget({note:noteFromTab({id:book.id,title:book.name,kind:"document",notebook_id:book.id,icon:book.icon}),field:"icon",notebook:true});
++  }
++  async function saveBookIcon(bookId:string,patch:Partial<Note>){
++    const result=await api<Notebook>("/notebooks/"+encodeURIComponent(bookId),{method:"PATCH",body:JSON.stringify({icon:patch.icon||""})});
++    setNotebooks(old=>old.map(book=>book.id===bookId?{...book,...result}:book));
++  }
+   useEffect(() => {
+     const addShortcut = (event: Event) => {
+       const item = (event as CustomEvent<TreeShortcut>).detail;
+       if (!item?.id) return;
+       event.preventDefault();
+-      void api<Record<string, any>>("/workspace-tree/shortcuts", { method: "POST", body: JSON.stringify(item) })
+-        .then(settings => setBoot(old => old ? { ...old, settings } : old)).catch(report);
++      void changeShortcut(item).catch(report);
+     };
+     window.addEventListener("kanso:add-sidebar-shortcut", addShortcut);
+     return () => window.removeEventListener("kanso:add-sidebar-shortcut", addShortcut);
+@@ -1847,11 +1957,6 @@ export default function App() {
+         d.notes = syncSummaries(d.notes);
+         setBoot(d);
+         setNotebooks(d.notebooks);
+-        if (!hasNotebookState.current) {
+-          const parents = new Set(d.notebooks.map((notebook) => notebook.parent_id));
+-          setCollapsed((previous) => new Set([...previous, ...d.notebooks.filter((book) => book.parent_id && (book.childPages?.length || parents.has(book.id))).map((book) => book.id)]));
+-          hasNotebookState.current = true;
+-        }
+         const p = new URLSearchParams(location.search);
+         const requested = p.get("note");
+         let saved: ListLocation | null = null;
+@@ -2589,6 +2694,7 @@ export default function App() {
+         )}
+       </div>
+       <nav className="main-nav" aria-label="主導覽">
++        <div className="sidebar-scroll">
+         <div className="primary-nav">
+           {(
+             [
+@@ -2655,22 +2761,34 @@ export default function App() {
+           <button className={!wideWorkspace && scope === "canvas" ? "active" : ""} aria-current={!wideWorkspace && scope === "canvas" ? "page" : undefined} onClick={() => navigate("canvas")}><PenTool size={18} />白板</button>
+           <button className={courseLibrary ? "active" : ""} aria-label="Course Hub" title="教材" aria-current={courseLibrary ? "page" : undefined} onClick={() => showCourseLibrary()}><Folder size={18} />教材</button>
+         </div>
+-        <div className="sidebar-scroll">
+         {!!boot?.settings.savedSearches?.length && <div className="primary-nav saved-search-nav" aria-label="已儲存的搜尋">
+           {boot.settings.savedSearches.map((item: {id:string;title:string}) => <button key={item.id} onClick={() => { setMobileNav(false); setSearchPanel({query:"", savedId:item.id}); }}><Search size={16}/>{item.title}</button>)}
+         </div>}
+         <WorkspaceTree
+           notebooks={notebooks}
+           order={boot?.settings.workspaceTreeOrder || {}}
+-          shortcuts={boot?.settings.workspaceTreeShortcuts || []}
+-          onShortcut={item => {
+-            void openNote(item.id, undefined, "current", undefined, false, item.viewId).then(() =>
+-              window.dispatchEvent(new CustomEvent("kanso:select-database-view", { detail: { id: item.id, viewId: item.viewId } })));
++          shortcuts={treeShortcuts}
++          shortcutPages={shortcutPages}
++          onAddShortcut={()=>setShortcutPicker({})}
++          onPageIcon={openTreeIcon}
++          onBookIcon={openBookIcon}
++          onShortcutIcon={item=>{
++            if(item.notebookId){const book=booksById.get(item.notebookId);if(book)openBookIcon(book);return;}
++            const page=shortcutPages.get(item.id);
++            if(page)openTreeIcon(page,booksByPage.get(item.id));
++            else void api<Note>("/notes/"+encodeURIComponent(item.id)).then(note=>setAppearanceTarget({note,field:"icon"})).catch(report);
+           }}
+-          onRemoveShortcut={item => {
+-            void api<Record<string, any>>("/workspace-tree/shortcuts", { method: "DELETE", body: JSON.stringify(item) })
+-              .then(settings => setBoot(old => old ? { ...old, settings } : old)).catch(report);
++          onRenameShortcut={item=>setShortcutPicker({rename:item})}
++          onMoveShortcut={(item,direction)=>void changeShortcut(item,"PATCH",direction).catch(report)}
++          onShortcut={item => {
++            if(item.notebookId){const book=booksById.get(item.notebookId);if(book)openNotebook(book);return;}
++            const page=shortcutPages.get(item.id);
++            const summary=allNotesById.get(item.id)||(page?noteFromTab({...page,notebook_id:booksByPage.get(item.id)?.parent_id||"inbox"}):undefined);
++            void openNote(item.id, undefined, "current", summary, false, item.viewId || undefined).then(() =>{
++              if(item.viewId)window.dispatchEvent(new CustomEvent("kanso:select-database-view", { detail: { id: item.id, viewId: item.viewId } }));
++            });
+           }}
++          onRemoveShortcut={item => {void changeShortcut(item,"DELETE").catch(report);}}
+           onReorder={async move => {
+             const result = await api<{ notebooks: Notebook[]; settings: Record<string, any> }>("/workspace-tree/move", { method: "POST", body: JSON.stringify(move) });
+             setNotebooks(result.notebooks);
+@@ -2685,17 +2803,15 @@ export default function App() {
+           activePage={wideWorkspace ? "" : active?.id || ""}
+           selectedBook={scope === "notebook" && !wideWorkspace ? notebookId : ""}
+           collapsed={collapsed}
+-          onToggle={(id) => setCollapsed((previous) => {
+-            const next = new Set(previous);
+-            if (next.has(id)) next.delete(id); else next.add(id);
+-            return next;
+-          })}
++          onToggle={(id) => setTreeDisclosure(previous => ({
++            ...previous, [id]: !(previous[id] ?? Boolean(booksById.get(id)?.notionRoot)),
++          }))}
+           onNotebook={openNotebook}
+           onPage={openTreePage}
+           onPageIntent={warmPage}
+           onPageMenu={(page, book, point) => {
+             const owner = book.page?.id === page.id ? book.parent_id || book.id : book.id;
+-            const summary = allNotes.find(note => note.id === page.id) || noteFromTab({ ...page, notebook_id: owner });
++            const summary = allNotesById.get(page.id) || noteFromTab({ ...page, notebook_id: owner });
+             showRowMenu(summary, point.x, point.y, point.trigger);
+           }}
+           onCreatePage={(page) => void createChildPage(page.id)}
+@@ -3039,7 +3155,7 @@ export default function App() {
+     await flushEditors(); await flushTitle();
+     if (Array.isArray(value.tabs) && value.tabs.length) tabs.restore(value.tabs, value.current || value.tabs[0].id);
+     const restored = { ...layout };
+-    for (const field of ["navHidden", "listHidden", "focusMode", "headerCollapsed", "navWidth", "listWidth", "splitDirection", "paneSizes", "editorPanes", "mobilePane", "panel", "panelWidth", "pinnedContext"] as const) {
++    for (const field of ["navHidden", "listHidden", "focusMode", "headerCollapsed", "navWidth", "listWidth", "splitDirection", "paneSizes", "editorPanes", "mobilePane", "panel", "panelWidth", "sidePeekWidth", "pinnedContext"] as const) {
+       if (value[field] !== undefined) (restored as any)[field] = value[field];
+     }
+     if (!value.editorPanes && value.secondary?.id) restored.editorPanes = [{...value.secondary, mode:"split", key:uuidv4(), pinned:true}];
+@@ -3084,6 +3200,7 @@ export default function App() {
+       previewOrigin={boot?.previewOrigin || ""} onNavigate={(id, block) => pane ? changePane({id,block,pinned:true}) : setSecondary(current => current ? { ...current, id, block } : null)}
+       onClose={() => pane ? closeEditorPane(pane.key) : setSecondary(null)}
+       onMode={mode => { if (mode === "split") { void openSecondary({ ...state, mode }); setSecondary(null); } else setSecondary(current => current ? { ...current, mode } : null); }}
++      onSideResize={state.mode === "side" ? setSidePeekWidth : undefined}
+       pinned={pane?.pinned} onTogglePin={pane ? () => changePane({pinned:!pane.pinned,id:state.id}) : undefined}
+       onAddPane={() => void openSecondary({ id:state.id, block:state.block, mode:"split" })}
+       onChangeDirection={() => setSplitDirection(value => value === "horizontal" ? "vertical" : "horizontal")}
+@@ -3239,34 +3356,37 @@ export default function App() {
+           "--nav-width": navWidth + "px",
+           "--list-width": listWidth + "px",
+           "--context-width": panelWidth + "px",
++          ...(sidePeekWidth != null ? {"--side-peek-preferred": sidePeekWidth + "px"} : {}),
+         } as CSSProperties
+       }
+       onClickCapture={intercept}
+       onAuxClickCapture={intercept}
+       onDragOver={(e) => {
+-        if (e.dataTransfer.types.includes("Files")) {
++        if (!capture && workspaceFileDrag(e)) {
+           e.preventDefault();
+-          if (!capture && !workspaceDragOver) setWorkspaceDragOver(true);
+-        }
++          e.dataTransfer.dropEffect = "copy";
++          showDropHint();
++        } else if (workspaceDragOver) clearDropHint();
+       }}
+       onDragLeave={(e) => {
+-        if (!e.currentTarget.contains(e.relatedTarget as Node))
+-          setWorkspaceDragOver(false);
++        if (e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget)) return;
++        clearDropHint();
+       }}
+       onDrop={(e) => {
+-        setWorkspaceDragOver(false);
+-        if (!e.defaultPrevented && e.dataTransfer.files.length) {
++        clearDropHint();
++        if (!capture && workspaceFileDrag(e) && e.dataTransfer.files.length) {
+           e.preventDefault();
+-          importFiles(e.dataTransfer.files);
++          void importFiles(e.dataTransfer.files);
+         }
++        localDrag.current = false;
+       }}
+     >
+       {workspaceDragOver && (
+-        <div className="workspace-drop-overlay" aria-hidden="true">
+-          <div className="workspace-drop-card">
+-            <Upload size={28} />
++        <div className="workspace-drop-overlay">
++          <div className="workspace-drop-card" role="status">
++            <Upload size={19} />
+             <strong>放開以匯入至工作區</strong>
+-            <span>支援 Markdown、Word、HTML、CSV、Evernote、Notion ZIP 與各式附件</span>
++            <button type="button" className="icon-button" aria-label="關閉匯入提示" onClick={clearDropHint}><X size={16}/></button>
+           </div>
+         </div>
+       )}
+@@ -3487,6 +3607,7 @@ export default function App() {
+                     disabled={!listMatchesQuery}
+                     onChange={() => toggleRow(n.id)}
+                   />
++                  {!selecting&&<button type="button" className="list-page-icon list-icon-edit" aria-label={"更換圖示 "+n.title} title="更換圖示" onClick={event=>{event.stopPropagation();setAppearanceTarget({note:n,field:"icon"});}}><NoteIcon icon={n.icon} fallback={<Icon size={20}/>}/></button>}
+                   <button
+                     className="note-open"
+                     data-note-id={n.id}
+@@ -3544,10 +3665,8 @@ export default function App() {
+                       );
+                     }}
+                   >
+-                    {sourceList && <span className="list-page-icon"><NoteIcon icon={n.icon} fallback={<Icon size={20} />} /></span>}
+                     <div className="note-row-copy">
+                       <div className="note-row-title">
+-                        {!sourceList && n.icon && <NoteIcon icon={n.icon} />}
+                         <span>{n.title || "未命名"}</span>
+                         {n.favorite && <Star className="row-star" size={12} fill="currentColor" aria-label="已收藏" />}
+                       </div>
+@@ -3813,6 +3932,7 @@ export default function App() {
+                     <button className="mobile-tab-action" onClick={() => showCommands(true)}><Plus size={15} />在新分頁開啟</button>
+                     <button className="narrow-header-action" onClick={() => setHeaderCollapsed(value => !value)}>{headerCollapsed ? <ChevronDown size={15}/> : <ChevronUp size={15}/>} {headerCollapsed ? "展開頂部" : "收合頂部"}</button>
+                     <button onClick={() => setAppearanceTarget({ note: active, field: "icon" })}><FileText size={15}/>更換圖示</button>
++                    <button onClick={()=>addShortcutForNote(active)}><Pin size={15}/>加入捷徑</button>
+                     <button onClick={() => setAppearanceTarget({ note: active, field: "cover" })}><Upload size={15}/>更換封面</button>
+                     {noteCover(active)&&<button onClick={()=>{setHeaderCollapsed(false);openNoteAppearance(active.id,"position");}}><Maximize2 size={15}/>調整封面位置</button>}
+                     <button onClick={()=>void createChildPage(active.id)}><Plus size={15}/>{active.kind==="database"?"新增資料列":"新增子頁面"}</button>
+@@ -4278,6 +4398,7 @@ export default function App() {
+             void openNote(rowMenu.note.id);
+           }}
+           appearance={field => setAppearanceTarget({ note: cache.current.get(rowMenu.note.id) || rowMenu.note, field })}
++          shortcut={!rowMenu.note.trashed ? ()=>addShortcutForNote(rowMenu.note) : undefined}
+           createChild={!rowMenu.note.trashed ? () => void createChildPage(rowMenu.note.id) : undefined}
+           duplicate={() => void duplicateNotes(rowMenuIds())}
+           exportNotes={() => downloadBackup(rowMenuIds())}
+@@ -4286,7 +4407,8 @@ export default function App() {
+           }}
+         />
+       )}
+-      {appearanceTarget && <NoteAppearanceDialog note={appearanceTarget.note} field={appearanceTarget.field} onChange={patch => saveAppearance(appearanceTarget.note.id, patch)} onClose={() => setAppearanceTarget(null)}/>}
++      {appearanceTarget && <NoteAppearanceDialog note={appearanceTarget.note} field={appearanceTarget.field} notebook={appearanceTarget.notebook} onChange={patch => appearanceTarget.notebook ? saveBookIcon(appearanceTarget.note.id,patch) : saveAppearance(appearanceTarget.note.id, patch)} onClose={() => setAppearanceTarget(null)}/>}
++      {shortcutPicker&&<ShortcutPicker targets={shortcutTargets} initial={shortcutPicker.initial} rename={shortcutPicker.rename} shortcuts={boot?.settings.workspaceTreeShortcuts||[]} onClose={()=>setShortcutPicker(null)} onSave={entry=>changeShortcut(entry,shortcutPicker.rename?"PATCH":"POST")}/>}
+       {moveNotes && <NotebookPicker notebooks={notebooks} current={moveNotes.current} moving={moveNotes.ids}
+         onClose={() => setMoveNotes(null)} onSelect={(id) => moveToNotebook(moveNotes.ids, id)} />}
+       {chooseNotebookParent && <NotebookPicker foldersOnly notebooks={notebooks} current={notebookParent}
+diff --git a/src/apple-theme.css b/src/apple-theme.css
+--- a/src/apple-theme.css
++++ b/src/apple-theme.css
+@@ -840,44 +840,31 @@ select:focus-visible {
+   color: var(--danger);
+ }
+ 
+-/* Workspace Drag-and-Drop Frosted Overlay */
++/* File drops use a non-modal hint; editing remains available. */
+ .workspace-drop-overlay {
+   position: fixed;
+-  inset: 0;
++  inset-inline: 12px;
++  inset-block-end: max(18px, env(safe-area-inset-bottom));
+   z-index: 90;
+-  display: grid;
+-  place-items: center;
+-  background: rgba(0, 0, 0, 0.24);
+-  backdrop-filter: blur(10px);
+-  -webkit-backdrop-filter: blur(10px);
++  display: flex;
++  justify-content: center;
+   pointer-events: none;
+-  transition: opacity 180ms var(--ease-out);
+ }
+ .workspace-drop-card {
+   display: flex;
+-  flex-direction: column;
+   align-items: center;
+   gap: 10px;
+-  padding: 32px 44px;
+-  border-radius: 20px;
+-  border: 1.5px dashed var(--accent);
+-  background: var(--surface-glass);
++  max-width: 100%;
++  padding: 8px 10px 8px 13px;
++  border-radius: 10px;
++  border: 1px solid var(--accent);
++  background: var(--surface);
+   box-shadow: var(--shadow-modal);
+   color: var(--text);
+-  text-align: center;
+ }
+-.workspace-drop-card svg {
+-  color: var(--accent);
+-}
+-.workspace-drop-card strong {
+-  font-size: 17px;
+-  font-weight: 620;
+-}
+-.workspace-drop-card span {
+-  font-size: 13px;
+-  color: var(--muted);
+-}
+-
++.workspace-drop-card > svg { color: var(--accent); flex: none; }
++.workspace-drop-card strong { font-size: 13px; font-weight: 550; }
++.workspace-drop-card .icon-button { pointer-events: auto; }
+ /* CourseMaterials Inline Discard Confirmation */
+ .course-materials-confirm {
+   display: flex;
+@@ -1098,8 +1085,6 @@ select:focus-visible {
+ .sidebar-scroll {
+   padding-block-end: 18px;
+   scroll-padding-block: 12px;
+-  mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent 100%);
+-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent 100%);
+ }
+ .notebook-section:has(.notebook-tree:empty):not(:has(.section-add)) {
+   display: none;
+diff --git a/src/components/BlockEditor.tsx b/src/components/BlockEditor.tsx
+--- a/src/components/BlockEditor.tsx
++++ b/src/components/BlockEditor.tsx
+@@ -750,6 +750,43 @@ function ReadyEditor({
+   );
+   const actions = useEditorActions(editor, note, notes, session, onOpenNote);
+   const openDate = actions.openDate;
++  // BlockNote only creates a paragraph when its narrow trailing widget is
++  // clicked. Treat the rest of the empty writing surface as that same target.
++  useLayoutEffect(() => {
++    const view = editor.prosemirrorView;
++    function clickTail(event: MouseEvent) {
++      if(event.button!==0||event.shiftKey||event.ctrlKey||event.metaKey||event.altKey||!editor.isEditable||view.isDestroyed||!view.dom.isConnected)return;
++      const target=event.target instanceof Element?event.target:null;
++      const surface=view.dom.closest(".note-workspace");
++      if(!target||!surface||target.closest(".note-workspace")!==surface||target.closest("button,a,input,textarea,select,dialog,[role=menu],.database-embed"))return;
++      const root=view.dom.querySelector(":scope > .bn-block-group");
++      if(!root)return;
++      const parentEditor=target.closest(".bn-editor");
++      if(parentEditor&&parentEditor!==view.dom)return;
++      const tail=root.lastElementChild?.matches(".bn-trailing-block")?root.lastElementChild:null;
++      const last=tail?tail.previousElementSibling:root.lastElementChild;
++      if(!last)return;
++      const lastBlock=view.state.doc.firstChild?.lastChild;
++      if(!lastBlock||!lastBlock.attrs.id)return;
++      const empty=lastBlock.type.name==="blockContainer"&&lastBlock.childCount===1&&lastBlock.firstChild?.type.name==="paragraph"&&lastBlock.firstChild.content.size===0;
++      const directTail=!!tail&&tail.contains(target);
++      const emptyParagraph=empty&&last.contains(target);
++      const bare=target===root||target===view.dom||target===surface||target.matches(".bn-container,.block-context-surface,.editor-region,.retained-document-editor,.document-editor-host");
++      if(!directTail&&!emptyParagraph&&!(bare&&event.clientY>=last.getBoundingClientRect().bottom-1))return;
++      // Keep the native mouse-down from choosing an atom (image/table) or a
++      // position between blocks. Reuse an existing empty paragraph on repeat.
++      event.preventDefault();event.stopPropagation();
++      editor.transact(()=>{
++        const paragraph=empty?lastBlock.attrs.id:editor.insertBlocks([{type:"paragraph"}],lastBlock.attrs.id,"after")[0].id;
++        editor.setTextCursorPosition(paragraph,"start");
++      });
++      view.focus();
++    }
++    // Capture before BlockNote's own mouse selection logic. Only the editor
++    // belonging to the clicked surface handles it, including retained tabs.
++    document.addEventListener("mousedown",clickTail,true);
++    return()=>document.removeEventListener("mousedown",clickTail,true);
++  },[editor]);
+   useLayoutEffect(() => {
+     const view = editor.prosemirrorView;
+     const binding = ySyncPluginKey.getState(view.state)?.binding;
+diff --git a/src/components/DatabaseEditor.tsx b/src/components/DatabaseEditor.tsx
+--- a/src/components/DatabaseEditor.tsx
++++ b/src/components/DatabaseEditor.tsx
+@@ -89,7 +89,9 @@ import DatabasePropertyEditor from "./DatabasePropertyEditor";
+ import { requestedDatabaseProperty, clearDatabasePropertyRequest } from "../lib/databasePropertyQueue";
+ import { mergeDatabaseProperty } from "../../server/database-property-merge.mjs";
+ import { computeDatabaseRows, databaseDay, matchesDatabaseView, mergeRelationSelection } from "../../server/database-calculations.mjs";
+-import { databaseFilterDefaults, matchesLocalDatabaseFilter, inferDatabaseFilterProperties, databaseFilterType, databaseFilterOperators } from "../../server/database-view-filter.mjs";
++import { databaseFilterDefaults, matchesLocalDatabaseFilter, inferDatabaseFilterProperties, databaseFilterType } from "../../server/database-view-filter.mjs";
++import { databaseFilterTree, filterCount, filterGroup, filterTreeDefaults } from "../../server/database-filter-tree.mjs";
++import DatabaseFilterEditor, { makeFilterRule } from "./DatabaseFilterEditor";
+ import { databasePagePreview } from "../../server/database-page-preview.mjs";
+ import "./structured-workspace.css";
+ import "./database-view-options.css";
+@@ -856,10 +858,6 @@ export default function DatabaseEditor({
+   function openSettings(page:DatabaseSettingsPage,anchor?:HTMLElement){setSettingsPage(page);setSettingsAnchor(anchor||settingsTrigger.current);setViewSettingsOpen(true);setTemplateMenuOpen(false);setFilterOpen(page==="filter");setSortOpen(page==="sort");}
+   function closeSettings(){setViewSettingsOpen(false);setFilterOpen(false);setSortOpen(false);}
+   const [templateMenuOpen, setTemplateMenuOpen] = useState(false);
+-  function setFilterOp(value: string) { settingsEdited.current = true; setFilterOpState(value); }
+-  function setExtraFilters(value: typeof extraFilters | ((old: typeof extraFilters) => typeof extraFilters)) {
+-    settingsEdited.current = true; setExtraFiltersState(value);
+-  }
+   const [actionMessage, setActionMessage] = useState("");
+   const [sorts, setSorts] = useState<ViewSort[]>(()=>initialSorts.filter(rule=>rule.id).map(rule=>({id:rule.id,descending:!!rule.descending})));
+   const [sortOpen, setSortOpen] = useState(false);
+@@ -1000,8 +998,9 @@ export default function DatabaseEditor({
+     return rows;
+   }, [properties, sourceRows, calculationContext, databaseContext, rowsMap, rowIndex, active]);
+   const filterProperties = useMemo(() => inferDatabaseFilterProperties(properties, calculatedRows) as Property[], [properties,calculatedRows]);
+-  const hasSourceFilters = Boolean(activeView?.simpleFilters?.length || activeView?.advancedFilter);
+-  const sourceFilterActive = hasSourceFilters && !ignoreSourceFilters;
++  const filterTree = useMemo(() => databaseFilterTree(activeView, {fieldId,filterOp,criterion,extraFilters,ignoreSourceFilters}), [activeView,fieldId,filterOp,criterion,extraFilters,ignoreSourceFilters]);
++  const activeFilterCount = filterCount(filterTree);
++  const sourceFilterActive = activeFilterCount > 0;
+   const shownPropertyIds = activeView?.displayProperties;
+   const displayProperties = useMemo(() => {
+     if (!shownPropertyIds) return properties;
+@@ -1041,7 +1040,6 @@ export default function DatabaseEditor({
+   const rowDragType = "kanso/board-" + encodeURIComponent(rowDragOwner).toLowerCase();
+   const displayedAmounts = displayProperties.filter((p) => p.type === "number" && (p.numberFormat || p.number_format)?.includes("dollar"));
+   const groupAmount = group?.type === "date" && displayedAmounts.length === 1 ? displayedAmounts[0] : undefined;
+-  const filterField = filterProperties.find((p) => p.id === fieldId);
+   const sortFields = useMemo(() => sorts.flatMap(rule => {
+     const field = properties.find(property => property.id === rule.id);
+     return isSortableDatabaseProperty(field) ? [{ ...rule,field }] : [];
+@@ -1078,11 +1076,11 @@ export default function DatabaseEditor({
+   }
+   const filteredRows = useMemo(() => {
+     const search = query.trim().toLocaleLowerCase();
+-    const matchesRule = (row: Row, field: Property | undefined, op: string, rawVal: string) =>
+-      matchesLocalDatabaseFilter(row, field, op, rawVal, field ? cellLabel(row[field.id],field,noteNames) : "", calculationContext);
++    const viewFilter = { advancedFilter: filterTree };
++    const context = { ...calculationContext, filterLabel: (value: CellValue, field: Property) => cellLabel(value,field,noteNames) };
+     const rows = calculatedRows.filter((current) => {
+       const row = rowForView(current);
+-      if (sourceFilterActive && !matchesDatabaseView(row, activeView, properties, calculationContext)) return false;
++      if (sourceFilterActive && !matchesDatabaseView(row, viewFilter, filterProperties, context)) return false;
+       if (
+         search &&
+         !properties.some((p) =>
+@@ -1092,11 +1090,6 @@ export default function DatabaseEditor({
+         )
+       )
+         return false;
+-      if (!matchesRule(row, filterField, filterOp, criterion)) return false;
+-      for (const extra of extraFilters) {
+-        const prop = filterProperties.find((p) => p.id === extra.fieldId);
+-        if (!matchesRule(row, prop, extra.op, extra.value)) return false;
+-      }
+       return true;
+     });
+     if (sortFields.length) rows.sort((a,b) => {
+@@ -1115,13 +1108,9 @@ export default function DatabaseEditor({
+     rowForView,
+     calculationContext,
+     sourceFilterActive,
+-    activeView,
++    filterTree,
+     properties,
+     query,
+-    criterion,
+-    filterOp,
+-    extraFilters,
+-    filterField,
+     filterProperties,
+     sortFields,
+     noteNames,
+@@ -1521,7 +1510,7 @@ export default function DatabaseEditor({
+     try {
+       const template = templateId ?? activeView?.defaultPageTemplate ?? databaseContext.defaultPageTemplate;
+       const preset = databaseContext.templates?.find(item => item.id === template)?.properties;
+-      const filters = [{ fieldId, op: filterOp, value: criterion }, ...extraFilters];
++      const filters = filterTreeDefaults(filterTree, properties);
+       const values: Record<string, CellValue> = { ...databaseFilterDefaults(properties, filters, preset), ...extraValues };
+       const target = groupValue === undefined ? undefined : groups.get(groupValue);
+       if (group && target) values[group.id] = boardValue(group, undefined, "", target, dateUnit, databaseContext.timeZone);
+@@ -1639,7 +1628,7 @@ export default function DatabaseEditor({
+     if (JSON.stringify(viewMeta.get("view:" + activeViewId)) !== JSON.stringify(settings))
+       viewMeta.set("view:" + activeViewId, settings);
+   }, [ready, view, activeViewId, groupBy, dateField, sorts, fieldId, criterion, filterOp, extraFilters, ignoreSourceFilters, viewMeta]);
+-  useEffect(() => { setRowLimit(Number(activeView?.loadLimit) || 200); setBoardLimits({}); }, [activeViewId,activeView?.loadLimit,view,groupBy,query,criterion,filterOp,extraFilters,fieldId,sorts]);
++  useEffect(() => { setRowLimit(Number(activeView?.loadLimit) || 200); setBoardLimits({}); }, [activeViewId,activeView?.loadLimit,view,groupBy,query,filterTree,sorts]);
+   function editSetting<T>(set: (value: T) => void, value: T) {
+     if(locked)return;
+     settingsEdited.current = true;
+@@ -1675,6 +1664,7 @@ export default function DatabaseEditor({
+       for(const field of ["type","groupBy","dateField","sorts"])if(Object.hasOwn(patch,field))settingsPatch[field]=patch[field];
+       if(!Object.hasOwn(patch,"dateField")&&(patch.calendarBy||patch.timelineBy))settingsPatch.dateField=patch.calendarBy||patch.timelineBy;
+       if(patch.databaseSourceId&&patch.databaseSourceId!==dataId)viewMeta.set(key,{type:patch.type||view,groupBy:"",dateField:"",sorts:[],fieldId:"",criterion:"",filterOp:"default",extraFilters:[],ignoreSourceFilters:true,...settingsPatch});
++      else if(Object.hasOwn(patch,"advancedFilter"))viewMeta.set(key,{...previousSettings,...settingsPatch,fieldId:"",criterion:"",filterOp:"default",extraFilters:[],ignoreSourceFilters:false});
+       else if(Object.keys(settingsPatch).length)viewMeta.set(key,{...previousSettings,...settingsPatch});
+       const index = viewsArray.toArray().findIndex(item => item.id === activeViewId);
+       if (index >= 0) { const current = viewsArray.get(index); viewsArray.delete(index,1); viewsArray.insert(index,[{...current,...patch}]); }
+@@ -1871,7 +1861,7 @@ export default function DatabaseEditor({
+     const type=databaseFilterType(field);
+     if(type==="checkbox")return [["true","已勾選"],["false","未勾選"]];
+     if(["select","status","multi_select"].includes(field.type))return (field.options||[]).map(value=>[value,value]);
+-    if(field.type!=="relation"&&type!=="list")return null;
++    if(!["relation","people","person"].includes(field.type)&&type!=="list")return null;
+     const choices=new Map<string,string>(current?[[current,current]]:[]);
+     for(const row of calculatedRows)for(const item of boardMembers(row[field.id],field)){
+       const key=String(item?.id??item?.noteId??formulaText(item));if(!key)continue;
+@@ -1879,15 +1869,15 @@ export default function DatabaseEditor({
+     }
+     return [...choices];
+   }
+-  const filterOptions=filterChoices(filterField,criterion);
+-  const hasActiveFilters = Boolean(query || criterion || sourceFilterActive || filterOp !== "default" || extraFilters.length);
++  const hasActiveFilters = Boolean(query || activeFilterCount);
++  function saveFilterTree(tree: any) {
++    if (locked) return;
++    settingsEdited.current = false;
++    patchView({advancedFilter:tree.filters?.length?tree:null,simpleFilters:[],filter:null,filterDescription:""});
++  }
+   function clearFilters() {
+     setQuery("");
+-    setCriterion("");
+-    setFieldId("");
+-    setFilterOp("default");
+-    setExtraFilters([]);
+-    editSetting(setIgnoreSourceFilters, true);
++    saveFilterTree(filterGroup());
+   }
+   const menuTarget = databaseMenu.target?.value;
+   const menuRow = menuTarget?.rowId ? rowIndex.get(menuTarget.rowId) : undefined;
+@@ -1957,7 +1947,7 @@ export default function DatabaseEditor({
+       { id: "edit-property", label: "編輯欄位", disabled:locked, icon: <SlidersHorizontal size={16}/>, onSelect: () => { setPropertyEditorInitial(menuProperty.id); setPropertyEditorRow(menuRow?.id); setPropertyEditorOpen(true); } },
+       { id: "sort-asc", label: "遞增排序", disabled:locked||!isSortableDatabaseProperty(menuProperty), icon: <ArrowUp size={16}/>, onSelect: () => editSetting(setSorts, [{ id: menuProperty.id, descending: false }, ...sorts.filter(rule => rule.id !== menuProperty.id)]) },
+       { id: "sort-desc", label: "遞減排序", disabled:locked||!isSortableDatabaseProperty(menuProperty), icon: <ArrowDown size={16}/>, onSelect: () => editSetting(setSorts, [{ id: menuProperty.id, descending: true }, ...sorts.filter(rule => rule.id !== menuProperty.id)]) },
+-      { id: "filter", label: "篩選此欄位", disabled:locked, icon: <ListFilter size={16}/>, onSelect: () => { editSetting(setFieldId, menuProperty.id); openSettings("filter"); } },
++      { id: "filter", label: "篩選此欄位", disabled:locked, icon: <ListFilter size={16}/>, onSelect: () => { saveFilterTree({...filterTree,filters:[...filterTree.filters,makeFilterRule(filterProperties.find(p=>p.id===menuProperty.id))]}); openSettings("filter"); } },
+       ...(view==="table"&&!menuRow?[{id:"calculate-column",label:"計算",icon:<Calculator size={16}/>,disabled:locked,children:[["","不計算"],...columnCalculationOptions(menuProperty)].map(([kind,label])=>({
+         id:"calculate-"+kind,label,checked:normalizeColumnCalculation(activeView?.calculations?.[menuProperty.id]||"")===kind,
+         onSelect:()=>patchView({calculations:{...activeView?.calculations,[menuProperty.id]:kind}}),
+@@ -1965,158 +1955,7 @@ export default function DatabaseEditor({
+       ...(sorts.some(rule => rule.id === menuProperty.id) ? [{ id: "clear-sort", label: "清除此欄排序", onSelect: () => editSetting(setSorts, sorts.filter(rule => rule.id !== menuProperty.id)) }] : []),
+     ] : []),
+   ];
+-  const filterPanel = <>
+-      {hasSourceFilters && <div className="db-options db-source-filter">
+-        <label><input type="checkbox" checked={!ignoreSourceFilters} onChange={(event) => editSetting(setIgnoreSourceFilters, !event.target.checked)} />套用檢視篩選</label>
+-        <span>{activeView?.filterDescription}</span>
+-      </div>}
+-      {true && (
+-        <div className="db-filter-stack">
+-          <div className="db-options db-filter">
+-            <ListFilter size={15} aria-hidden="true" />
+-            <select
+-              aria-label="篩選欄位"
+-              value={fieldId}
+-              onChange={(e) => {
+-                editSetting(setFieldId, e.target.value);
+-                setCriterion("");
+-                setFilterOp("default");
+-              }}
+-            >
+-              <option value="">選擇欄位</option>
+-              {properties.map((p) => (
+-                <option key={p.id} value={p.id}>
+-                  {p.name}
+-                </option>
+-              ))}
+-            </select>
+-            {filterField && (
+-              <select
+-                aria-label="篩選運算子"
+-                value={filterOp}
+-                onChange={(e) => setFilterOp(e.target.value)}
+-              >
+-                {databaseFilterOperators(filterField).map(([value,label])=><option key={value} value={value}>{label}</option>)}
+-              </select>
+-            )}
+-            {filterField &&
+-              !["is_empty", "is_not_empty"].includes(filterOp) &&
+-              (filterOptions && ["default","equals","not_equals","contains","not_contains"].includes(filterOp) ? (
+-                <select
+-                  aria-label="篩選值"
+-                  value={criterion}
+-                  onChange={(e) => editSetting(setCriterion, e.target.value)}
+-                >
+-                  <option value="">全部</option>
+-                  {filterOptions.map(([id, name]) => (
+-                    <option key={id} value={id}>
+-                      {name}
+-                    </option>
+-                  ))}
+-                </select>
+-              ) : (
+-                <input
+-                  aria-label="篩選值"
+-                  placeholder={
+-                    databaseFilterType(filterField) === "number" ? "數值" : "篩選值"
+-                  }
+-                  type={
+-                    databaseFilterType(filterField) === "date"
+-                      ? "date"
+-                      : databaseFilterType(filterField) === "number"
+-                        ? "number"
+-                        : "text"
+-                  }
+-                  value={criterion}
+-                  onChange={(e) => editSetting(setCriterion, e.target.value)}
+-                />
+-              ))}
+-            {filterField && (
+-              <button
+-                type="button"
+-                className="db-add-filter"
+-                aria-label="新增篩選條件"
+-                onClick={() =>
+-                  setExtraFilters((old) => [
+-                    ...old,
+-                    { fieldId: properties[0]?.id || "title", op: "default", value: "" },
+-                  ])
+-                }
+-              >
+-                <Plus size={14} />條件
+-              </button>
+-            )}
+-            <button
+-              className="icon-button"
+-              aria-label="清除篩選條件"
+-              onClick={() => {
+-                editSetting(setFieldId, "");
+-                setCriterion("");
+-                setFilterOp("default");
+-                setExtraFilters([]);
+-                setFilterOpen(false);
+-              }}
+-            >
+-              <X size={15} />
+-            </button>
+-          </div>
+-          {extraFilters.map((rule, idx) => {
+-            const prop = filterProperties.find((p) => p.id === rule.fieldId);
+-            const choices=filterChoices(prop,rule.value);
+-            return (
+-              <div className="db-options db-filter db-filter-extra" key={idx}>
+-                <span className="db-filter-conjunction">且</span>
+-                <select
+-                  aria-label={`第 ${idx + 2} 篩選欄位`}
+-                  value={rule.fieldId}
+-                  onChange={(e) =>
+-                    setExtraFilters((old) =>
+-                      old.map((item, i) => (i === idx ? { ...item, fieldId: e.target.value, value: "" } : item)),
+-                    )
+-                  }
+-                >
+-                  {properties.map((p) => (
+-                    <option key={p.id} value={p.id}>{p.name}</option>
+-                  ))}
+-                </select>
+-                <select
+-                  aria-label={`第 ${idx + 2} 篩選運算子`}
+-                  value={rule.op}
+-                  onChange={(e) =>
+-                    setExtraFilters((old) =>
+-                      old.map((item, i) => (i === idx ? { ...item, op: e.target.value } : item)),
+-                    )
+-                  }
+-                >
+-                  {databaseFilterOperators(prop).map(([value,label])=><option key={value} value={value}>{label}</option>)}
+-                </select>
+-                {!["is_empty", "is_not_empty"].includes(rule.op) && (choices&&["default","equals","not_equals","contains","not_contains"].includes(rule.op)?<select aria-label={`第 ${idx + 2} 篩選值`} value={rule.value} onChange={event=>setExtraFilters(old=>old.map((item,i)=>i===idx?{...item,value:event.target.value}:item))}><option value="">全部</option>{choices.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select>:
+-                  <input
+-                    aria-label={`第 ${idx + 2} 篩選值`}
+-                    type={databaseFilterType(prop) === "date" ? "date" : databaseFilterType(prop) === "number" ? "number" : "text"}
+-                    placeholder="值"
+-                    value={rule.value}
+-                    onChange={(e) =>
+-                      setExtraFilters((old) =>
+-                        old.map((item, i) => (i === idx ? { ...item, value: e.target.value } : item)),
+-                      )
+-                    }
+-                  />
+-                )}
+-                <button
+-                  type="button"
+-                  className="icon-button"
+-                  aria-label={`移除第 ${idx + 2} 篩選條件`}
+-                  onClick={() => setExtraFilters((old) => old.filter((_, i) => i !== idx))}
+-                >
+-                  <X size={14} />
+-                </button>
+-              </div>
+-            );
+-          })}
+-        </div>
+-      )}
+-  </>;
++  const filterPanel = <DatabaseFilterEditor tree={filterTree} properties={filterProperties} choices={filterChoices} onChange={saveFilterTree} onClear={()=>{saveFilterTree(filterGroup());closeSettings();}} />;
+   return (
+     <section ref={scrollHost} onKeyDown={event=>{
+       if((event.ctrlKey||event.metaKey)&&(event.key==="/"||event.code==="Slash")&&selectedRows.size){event.preventDefault();event.stopPropagation();startBulk();return;}
+@@ -2193,8 +2032,8 @@ export default function DatabaseEditor({
+         </button>}
+         <div className="db-actions">
+           <button className="db-tool db-tool-labeled" title="篩選" aria-expanded={filterOpen} aria-label="篩選條件"
+-            data-active={Boolean(criterion || fieldId || extraFilters.length) || sourceFilterActive} onClick={event => filterOpen?closeSettings():openSettings("filter",event.currentTarget)}>
+-            <ListFilter size={17} aria-hidden="true" /><span>篩選</span>
++            data-active={sourceFilterActive} onClick={event => filterOpen?closeSettings():openSettings("filter",event.currentTarget)}>
++            <ListFilter size={17} aria-hidden="true" /><span>{activeFilterCount ? activeFilterCount+" 條規則" : "篩選"}</span>
+           </button>
+           <button className="db-tool db-tool-labeled" title="排序" aria-label="排序設定" aria-expanded={sortOpen}
+             data-active={sortFields.length > 0} onClick={event => sortOpen?closeSettings():openSettings("sort",event.currentTarget)}><ArrowUpDown size={16} aria-hidden="true" /><span>排序</span></button>
+@@ -2259,7 +2098,7 @@ export default function DatabaseEditor({
+         onMove={moveView} onDuplicate={duplicateView} onDelete={removeView} onCopyLink={()=>void copyViewLink()}
+         canMoveBefore={viewChoices[0]?.id!==activeViewId} canMoveAfter={viewChoices.at(-1)?.id!==activeViewId} canDelete={viewChoices.length>1}
+         onMoveProperty={moveProperty} filterPanel={filterPanel} sortPanel={<div className="db-options"><SortRules rules={sorts} properties={properties} onChange={next=>editSetting(setSorts,next)}/></div>}
+-        filterCount={extraFilters.length+Number(Boolean(fieldId||criterion||filterOp!=="default"))+Number(sourceFilterActive)} sortCount={sortFields.length}
++        filterCount={activeFilterCount} sortCount={sortFields.length}
+         sourcePanel={<DatabaseSourceSettings noteId={note.id} dataId={dataId} notes={notes} properties={properties} rows={sourceRows} view={{...activeView,type:view}} onViewChange={patchView} onOpenNote={onOpenNote} sourceDoc={dataSession.doc} viewDoc={session.doc}/>}
+         chartPanel={(["chart","feed","map"].includes(view))?<DatabaseAdvancedSettings type={view as "chart"|"feed"|"map"} view={activeView||{}} properties={properties} onViewChange={patchView}/>:undefined}
+       />}
+diff --git a/src/components/DatabaseViewSettings.tsx b/src/components/DatabaseViewSettings.tsx
+--- a/src/components/DatabaseViewSettings.tsx
++++ b/src/components/DatabaseViewSettings.tsx
+@@ -17,7 +17,7 @@ export function DatabasePopover({anchor,label,children,onClose,className=""}:{an
+   useLayoutEffect(()=>{
+     const place=()=>{const box=anchor?.getBoundingClientRect(); if(!box)return;
+       if(box.bottom<=0||box.top>=window.innerHeight||box.right<=0||box.left>=window.innerWidth){close.current();return;}
+-      const width=Math.min(304,window.innerWidth-16), height=panel.current?.scrollHeight||420;
++      const width=Math.min(panel.current?.offsetWidth||304,window.innerWidth-16), height=panel.current?.scrollHeight||420;
+       const below=window.innerHeight-box.bottom-12, above=box.top-12;
+       const preferredTop=below>=Math.min(height,260)||below>=above ? box.bottom+6 : box.top-Math.min(height,above)-6;
+       const top=Math.max(8,Math.min(preferredTop,window.innerHeight-100));
+@@ -26,7 +26,7 @@ export function DatabasePopover({anchor,label,children,onClose,className=""}:{an
+     place(); const observer=new ResizeObserver(place); if(panel.current)observer.observe(panel.current);
+     window.addEventListener("resize",place); document.addEventListener("scroll",place,true);
+     return()=>{observer.disconnect();window.removeEventListener("resize",place);document.removeEventListener("scroll",place,true);};
+-  },[anchor]);
++  },[anchor,className]);
+   useEffect(()=>{
+     const outside=(event:PointerEvent)=>{if(!panel.current?.contains(event.target as Node)&&!anchor?.contains(event.target as Node))close.current();};
+     const keyboard=(event:KeyboardEvent)=>{if(event.key==="Escape"){if(panel.current?.querySelector("[popover]:popover-open"))return;event.preventDefault();event.stopPropagation();close.current();anchor?.focus({preventScroll:true});}};
+@@ -65,7 +65,7 @@ export default function DatabaseViewSettings(props:Props){
+   const sourceRow=(label:string,icon:ReactNode,panel:string,value?:ReactNode)=><button className="db-setting-row" onClick={()=>{setSourcePage(panel);setPage("source");}}>{icon}<span>{label}</span><small>{value}</small><ChevronRight size={15}/></button>;
+   const colors=view.conditionalColors||[];
+   function colorPatch(index:number,patch:any){onChange({conditionalColors:colors.map((rule:any,i:number)=>i===index?{...rule,...patch}:rule)});}
+-  return <DatabasePopover anchor={anchor} label="目前檢視設定" onClose={onClose}>
++  return <DatabasePopover anchor={anchor} label="目前檢視設定" onClose={onClose} className={page==="filter"?"db-filter-popover":""}>
+     {page!=="source"?<header className="db-popover-head">{page!=="main"&&<button className="icon-button" aria-label="返回檢視設定" onClick={()=>setPage("main")}><ChevronLeft size={16}/></button>}<strong>{pages[page]}</strong><button className="icon-button" aria-label="關閉檢視設定" onClick={onClose}><X size={16}/></button></header>:<button className="icon-button db-popover-close" aria-label="關閉檢視設定" onClick={onClose}><X size={16}/></button>}
+     {page==="main"&&<>
+       <div className="db-setting-name"><input className="db-view-icon-input" aria-label="檢視圖示" disabled={props.locked} value={view.icon||""} placeholder="◫" onChange={event=>onChange({icon:event.target.value})}/><input aria-label="檢視名稱" disabled={props.locked} value={view.name} onChange={event=>onChange({name:event.target.value})} onBlur={event=>{if(!event.target.value.trim())onChange({name:layout.name});}}/></div>
+diff --git a/src/components/NoteAppearance.tsx b/src/components/NoteAppearance.tsx
+--- a/src/components/NoteAppearance.tsx
++++ b/src/components/NoteAppearance.tsx
+@@ -1,8 +1,10 @@
+-import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+-import { BookOpen, Bookmark, Briefcase, CalendarDays, Camera, Check, Code2, Coffee, Compass, Dumbbell, FileText, Folder, Globe, GraduationCap, Heart, Image as ImageIcon, ImageOff, Leaf, Lightbulb, Moon, Move, Music2, Smile, Star, Sun, Target, Trash2, Upload, Wallet, X } from "lucide-react";
++import { createContext, lazy, Suspense, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
++import { Image as ImageIcon, ImageOff, Move, Smile, Trash2, Upload, X } from "lucide-react";
+ import { api, type Note } from "../lib/api";
+ import { appearanceEvent, imageThumbnail, imageThumbnailSet, noteCover, noteCoverPosition, coverOverflow, moveCoverPosition, type AppearanceField, type CoverPosition } from "../lib/noteAppearance";
+ import NoteIcon from "./NoteIcon";
++import { rememberAppearance } from "../lib/appearanceRecent";
++const AppearanceCatalog = lazy(() => import("./AppearanceCatalog"));
+ import "./note-appearance.css";
+ 
+ type AppearanceChange = (patch: Partial<Note>) => void | Promise<unknown>;
+@@ -116,30 +118,12 @@ export function NoteCover() {
+   </div>;
+ }
+ 
+-const emojis = [
+-  ["📝", "筆記"], ["📚", "書籍"], ["📖", "閱讀"], ["📌", "圖釘"], ["📅", "日曆"], ["✅", "完成"],
+-  ["💡", "想法"], ["💻", "程式"], ["🧠", "學習"], ["🧪", "實驗"], ["🔬", "科學"], ["🎓", "課程"],
+-  ["💰", "金錢"], ["💳", "支出"], ["📊", "圖表"], ["🎯", "目標"], ["💼", "工作"], ["🏠", "生活"],
+-  ["🌱", "成長"], ["🍃", "葉子"], ["🌸", "花"], ["☀️", "太陽"], ["🌙", "月亮"], ["⭐", "星星"],
+-  ["❤️", "愛心"], ["☕", "咖啡"], ["🍎", "飲食"], ["🏋️", "運動"], ["🧘", "冥想"], ["🎵", "音樂"],
+-  ["🎨", "藝術"], ["📷", "照片"], ["✈️", "旅行"], ["🗺️", "地圖"], ["🌍", "世界"], ["🧭", "方向"],
+-  ["🔖", "書籤"], ["📁", "資料夾"], ["🔧", "工具"], ["🔗", "連結"], ["🪴", "植物"], ["🐈", "貓"],
+-];
+-const builtins = [
+-  ["筆記", FileText], ["書籍", BookOpen], ["書籤", Bookmark], ["資料夾", Folder],
+-  ["程式", Code2], ["課程", GraduationCap], ["想法", Lightbulb], ["工作", Briefcase],
+-  ["日曆", CalendarDays], ["完成", Check], ["目標", Target], ["錢包", Wallet],
+-  ["愛心", Heart], ["星星", Star], ["葉子", Leaf], ["太陽", Sun],
+-  ["月亮", Moon], ["咖啡", Coffee], ["運動", Dumbbell], ["音樂", Music2],
+-  ["相機", Camera], ["世界", Globe], ["方向", Compass], ["圖片", ImageIcon],
+-] as const;
+-
+ function imageInput(value: string) {
+   return /^(?:https?:\/\/|\/attachments\/|\/icons\/|\/api\/notion-icons\/|data:image\/)/i.test(value.trim());
+ }
+ 
+-export function NoteAppearanceDialog({ note, field, onChange, onClose }: {
+-  note: Note; field: AppearanceField; onChange: AppearanceChange; onClose: () => void;
++export function NoteAppearanceDialog({ note, field, onChange, onClose, notebook = false }: {
++  note: Note; field: AppearanceField; onChange: AppearanceChange; onClose: () => void; notebook?: boolean;
+ }) {
+   const icon = field === "icon", positioning = field === "position";
+   const dialog = useRef<HTMLDialogElement>(null), file = useRef<HTMLInputElement>(null), controller = useRef<AbortController | null>(null);
+@@ -149,9 +133,6 @@ export function NoteAppearanceDialog({ note, field, onChange, onClose }: {
+   const [value, setValue] = useState(icon ? note.icon || "" : noteCover(note));
+   const [position, setPosition] = useState<CoverPosition>(noteCoverPosition(note));
+   const [localPreview, setLocalPreview] = useState("");
+-  const [query, setQuery] = useState("");
+-  const [selectedBuiltin, setSelectedBuiltin] = useState("");
+-  const matchingIcons = builtins.filter(([name]) => name.includes(query.trim()));
+   const [busy, setBusy] = useState(false), [saving, setSaving] = useState(false), [error, setError] = useState("");
+   const drag = useRef<{ x: number; y: number; value: CoverPosition; overflow: CoverPosition } | null>(null);
+   const image = localPreview || (imageInput(value) ? value : "");
+@@ -173,7 +154,7 @@ export function NoteAppearanceDialog({ note, field, onChange, onClose }: {
+ 
+   function chooseValue(next: string) {
+     controller.current?.abort(); controller.current = null;
+-    setBusy(false); setLocalPreview(""); setValue(next); setSelectedBuiltin("");
++    setBusy(false); setLocalPreview(""); setValue(next);
+   }
+ 
+   async function upload(candidate?: File) {
+@@ -181,10 +162,10 @@ export function NoteAppearanceDialog({ note, field, onChange, onClose }: {
+     if (!candidate.type.startsWith("image/")) { setError("請選擇圖片檔案"); return; }
+     controller.current?.abort();
+     const request = new AbortController(); controller.current = request;
+-    setError(""); setBusy(true); setTab("upload"); setSelectedBuiltin(""); setLocalPreview(URL.createObjectURL(candidate));
++    setError(""); setBusy(true); setTab("upload"); setLocalPreview(URL.createObjectURL(candidate));
+     try {
+       const form = new FormData();
+-      form.append("file", candidate); form.append("note_id", note.id);
++      form.append("file", candidate); if (!notebook) form.append("note_id", note.id);
+       const result = await api<{ url: string }>("/attachments", { method: "POST", body: form, signal: request.signal });
+       if (request.signal.aborted) return;
+       setValue(result.url); setPosition({ x: 50, y: 50 });
+@@ -201,12 +182,13 @@ export function NoteAppearanceDialog({ note, field, onChange, onClose }: {
+     setSaving(true); setError("");
+     try {
+       await onChange(icon ? { icon: next } : { cover: next, coverPosition: remove ? { x: 50, y: 50 } : position });
++      if (icon && !remove) rememberAppearance(next);
+       if (mounted.current) onClose();
+     } catch (reason) { if (mounted.current) setError((reason as Error).message); }
+     finally { if (mounted.current) setSaving(false); }
+   }
+ 
+-  return <dialog ref={dialog} className="note-appearance-dialog" aria-labelledby={heading}
++  return <dialog ref={dialog} className={"note-appearance-dialog"+(icon?" icon-catalog-dialog":"")} aria-labelledby={heading}
+     onCancel={event => { event.preventDefault(); onClose(); }}
+     onPointerDown={event => {
+       if (event.target !== event.currentTarget) return;
+@@ -228,23 +210,9 @@ export function NoteAppearanceDialog({ note, field, onChange, onClose }: {
+         <button type="button" key={id} aria-pressed={tab === id} onClick={() => { setTab(id); setError(""); }}>{label}</button>
+       )}
+     </div>}
+-    {icon && tab === "emoji" && <>
+-      <label className="appearance-field" htmlFor={inputLabel}>Emoji
+-        <input id={inputLabel} data-autofocus value={imageInput(value) ? "" : value} maxLength={64} placeholder="輸入 Emoji" onChange={event => { chooseValue(event.target.value); }} onKeyDown={event => { if (event.key === "Enter" && !event.nativeEvent.isComposing) { event.preventDefault(); void save(); } }}/>
+-      </label>
+-      <div className="appearance-icon-grid">{emojis.map(([emoji, name]) => <button type="button" key={emoji} title={name} aria-label={name} aria-pressed={value === emoji} onClick={() => { chooseValue(emoji); }}>{emoji}</button>)}</div>
+-    </>}
+-    {icon && tab === "icons" && <>
+-      <input className="appearance-icon-search" aria-label="搜尋圖示" value={query} placeholder="搜尋圖示" onChange={event => setQuery(event.target.value)}/>
+-      <div className="appearance-icon-grid">{matchingIcons.map(([name, Icon]) => <button type="button" key={name} title={name} aria-label={name} aria-pressed={selectedBuiltin === name} onClick={event => {
+-        const svg = event.currentTarget.querySelector("svg")!.cloneNode(true) as SVGElement;
+-        svg.setAttribute("xmlns", "http://www.w3.org/2000/svg"); svg.setAttribute("stroke", "#555555");
+-        svg.removeAttribute("class"); svg.removeAttribute("aria-hidden");
+-        chooseValue("data:image/svg+xml," + encodeURIComponent(svg.outerHTML)); setSelectedBuiltin(name);
+-      }}><Icon size={24}/></button>)}</div>
+-      {!matchingIcons.length && <p className="appearance-no-results">沒有符合的圖示</p>}
+-      {image && <div className="appearance-icon-selected"><NoteIcon icon={value}/></div>}
+-    </>}
++    {icon && (tab === "emoji" || tab === "icons") && <Suspense fallback={<div className="appearance-no-results" role="status">載入圖示…</div>}>
++      <AppearanceCatalog key={tab} kind={tab} value={value} onChange={chooseValue} onEnter={()=>void save()}/>
++    </Suspense>}
+     {!positioning && tab === "upload" && <div className="appearance-drop">
+       <Upload size={23}/>
+       <button type="button" data-autofocus={!icon || undefined} disabled={busy || saving} onClick={() => file.current?.click()}>{busy ? "上傳中…" : "選擇圖片"}</button>
+diff --git a/src/components/NoteRowMenu.tsx b/src/components/NoteRowMenu.tsx
+--- a/src/components/NoteRowMenu.tsx
++++ b/src/components/NoteRowMenu.tsx
+@@ -1,10 +1,10 @@
+-import { CheckSquare, Columns2, Copy, FolderInput, Link2, PanelTopOpen, Pencil, RotateCcw, Star, Trash2, Download, Image, Smile, Tag, Plus } from "lucide-react";
++import { CheckSquare, Columns2, Copy, FolderInput, Link2, PanelTopOpen, Pencil, RotateCcw, Star, Trash2, Download, Image, Smile, Tag, Plus, Bookmark } from "lucide-react";
+ import type { Note } from "../lib/api";
+ import { ContextMenu, type ContextMenuPoint, type ContextMenuItem } from "./ContextMenu";
+ 
+ export type RowMenuTarget = ContextMenuPoint & { note: Note };
+ 
+-export function NoteRowMenu({ target, count = 1, selected = false, onClose, openTab, openSplit, patch, select, copy, move, rename, editTags, duplicate, createChild, exportNotes, appearance }: {
++export function NoteRowMenu({ target, count = 1, selected = false, onClose, openTab, openSplit, patch, select, copy, move, rename, editTags, duplicate, createChild, exportNotes, appearance, shortcut }: {
+   target: RowMenuTarget;
+   count?: number;
+   selected?: boolean;
+@@ -21,6 +21,7 @@ export function NoteRowMenu({ target, count = 1, selected = false, onClose, open
+   createChild?: () => void;
+   exportNotes?: () => void;
+   appearance?: (field: "icon" | "cover") => void;
++  shortcut?: () => void;
+ }) {
+   const note = target.note, plural = count > 1;
+   const items: ContextMenuItem[] = [
+@@ -33,6 +34,7 @@ export function NoteRowMenu({ target, count = 1, selected = false, onClose, open
+     ] : []),
+     ...(!plural && createChild ? [{id:"child",label:"新增子頁面",icon:<Plus size={16}/>,onSelect:createChild}] : []),
+     { id: "duplicate", label: plural ? "複製所選筆記" : "複製筆記", icon: <Copy size={16}/>, onSelect: duplicate },
++    ...(!plural && shortcut ? [{id:"shortcut",label:"加入捷徑",icon:<Bookmark size={16}/>,onSelect:shortcut}] : []),
+     { id: "favorite", label: note.favorite ? "取消收藏" : "加入收藏", icon: <Star size={16}/>, onSelect: () => patch({ favorite: !note.favorite }) },
+     { id: "copy", label: "複製連結", icon: <Link2 size={16}/>, onSelect: copy },
+     { id: "move", label: "移至…", icon: <FolderInput size={16}/>, onSelect: move },
+diff --git a/src/components/SecondaryNote.tsx b/src/components/SecondaryNote.tsx
+--- a/src/components/SecondaryNote.tsx
++++ b/src/components/SecondaryNote.tsx
+@@ -1,4 +1,4 @@
+-import { lazy, useCallback, useEffect, useRef, useState, type MutableRefObject } from "react";
++import { lazy, useCallback, useEffect, useLayoutEffect, useRef, useState, type MutableRefObject } from "react";
+ import { ArrowUpRight, Columns2, Search, X, Pin, PinOff, Plus, Rows2, MoreHorizontal, Smile, Image as ImageIcon } from "lucide-react";
+ import { api, type Note, type Notebook } from "../lib/api";
+ import { NoteSurface, DocumentTitle } from "./NoteSurface";
+@@ -18,7 +18,60 @@ const DatabaseEditor = lazy(() => import("./DatabaseEditor"));
+ const RecordProperties = lazy(() => import("./RecordProperties"));
+ const CourseMaterials = lazy(() => import("./CourseMaterials"));
+ export type SecondaryState = { id: string; mode: "side" | "center" | "split"; block?: string };
+-export default function SecondaryNote({ state, notes, notebooks, theme, previewOrigin, onNavigate, onClose, onMode, onOpenFull, onPatch, flushRef, beginTransition, pinned, onTogglePin, onAddPane, onChangeDirection }: {
++function SidePeekResizer({onResize}:{onResize:(width:number|null)=>void}) {
++  const handle=useRef<HTMLDivElement>(null);
++  const drag=useRef<{pointer:number;x:number;width:number;max:number;workspace:HTMLElement;latest:number}|null>(null);
++  const [size,setSize]=useState({width:0,max:260});
++  function geometry() {
++    const pane=handle.current?.parentElement, workspace=pane?.closest<HTMLElement>(".workspace");
++    const main=workspace?.querySelector<HTMLElement>(":scope > .content-workspace");
++    if(!pane||!workspace||!main)return null;
++    return {width:pane.getBoundingClientRect().width,max:Math.max(260,workspace.getBoundingClientRect().right-main.getBoundingClientRect().left-320),workspace};
++  }
++  useLayoutEffect(()=>{
++    const pane=handle.current?.parentElement;
++    if(!pane)return;
++    const measure=()=>{const g=geometry();if(g)setSize(old=>{const width=Math.round(g.width),max=Math.round(g.max);return old.width===width&&old.max===max?old:{width,max};});};
++    measure();const observer=new ResizeObserver(measure);observer.observe(pane);
++    return()=>observer.disconnect();
++  },[]);
++  function finish() {
++    const current=drag.current;if(!current)return;
++    drag.current=null;
++    current.workspace.classList.remove("side-peek-resizing");
++    onResize(Math.round(current.latest));
++    current.workspace.style.removeProperty("--side-peek-drag-width");
++  }
++  return <div ref={handle} className="side-peek-resizer" role="separator" aria-label="側邊預覽寬度"
++    aria-orientation="vertical" aria-valuemin={260} aria-valuemax={size.max} aria-valuenow={size.width}
++    aria-valuetext={size.width+" px"} title="拖曳調整預覽寬度 · 點兩下還原" tabIndex={0}
++    onDoubleClick={()=>onResize(null)}
++    onKeyDown={event=>{
++      if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
++      const g=geometry();if(!g)return;event.preventDefault();
++      const next=event.key==="Home"?260:event.key==="End"?g.max:g.width+(event.key==="ArrowLeft"?24:-24);
++      onResize(Math.round(Math.max(260,Math.min(g.max,next))));
++    }}
++    onPointerDown={event=>{
++      if(event.button!==0)return;
++      const g=geometry();if(!g)return;
++      event.preventDefault();
++      event.currentTarget.focus({preventScroll:true});
++      event.currentTarget.setPointerCapture(event.pointerId);
++      drag.current={pointer:event.pointerId,x:event.clientX,width:g.width,max:g.max,workspace:g.workspace,latest:g.width};
++      g.workspace.classList.add("side-peek-resizing");
++    }}
++    onPointerMove={event=>{
++      const d=drag.current;if(!d||event.pointerId!==d.pointer)return;
++      const width=Math.max(260,Math.min(d.max,d.width+d.x-event.clientX));d.latest=width;
++      d.workspace.style.setProperty("--side-peek-drag-width",width+"px");
++    }}
++    onPointerUp={event=>{if(drag.current?.pointer===event.pointerId)finish();}}
++    onPointerCancel={finish} onLostPointerCapture={finish}/>;
++}
++
++export default function SecondaryNote({ state, notes, notebooks, theme, previewOrigin, onNavigate, onClose, onMode, onOpenFull, onPatch, flushRef, beginTransition, pinned, onTogglePin, onAddPane, onChangeDirection, onSideResize }: {
++  onSideResize?: (width:number|null)=>void;
+   pinned?: boolean; onTogglePin?: () => void; onAddPane?: () => void; onChangeDirection?: () => void;
+   flushRef?: MutableRefObject<(() => Promise<void>) | null>;
+   beginTransition: () => () => boolean;
+@@ -124,6 +177,7 @@ export default function SecondaryNote({ state, notes, notebooks, theme, previewO
+     { id: "full", label: "開啟完整頁面", icon: <ArrowUpRight size={17}/>, onSelect: openFull },
+   ];
+   return <div className={"secondary-container " + state.mode} onPointerDown={event=>{if(state.mode==="center"&&event.target===event.currentTarget)void close();}}>
++    {state.mode==="side"&&onSideResize&&<SidePeekResizer onResize={onSideResize}/>}
+     <section ref={host} tabIndex={-1} className="secondary-pane" role={state.mode === "split" ? "region" : "dialog"} aria-label={note?.title || "筆記預覽"}
+       aria-modal={state.mode==="center"||undefined}
+       onKeyDown={event=>{
+diff --git a/src/components/WorkspaceNavigation.tsx b/src/components/WorkspaceNavigation.tsx
+--- a/src/components/WorkspaceNavigation.tsx
++++ b/src/components/WorkspaceNavigation.tsx
+@@ -1,13 +1,14 @@
+ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+ import { ChevronDown, ChevronRight, Folder, FolderOpen, FileText, Table2, MoreHorizontal, Plus, Pencil, GripVertical, X } from "lucide-react";
+ import { ContextMenu, useContextMenu, type ContextMenuPoint } from "./ContextMenu";
+-import type { Notebook } from "../lib/api";
++import type { Notebook, NoteKind } from "../lib/api";
++import { kindIcons } from "../lib/workspaceNotes";
+ import NoteIcon from "./NoteIcon";
+ import "./workspace-tree.css";
+ 
+ type PageLink = NonNullable<Notebook["page"]>;
+ export type TreeMove = { itemId: string; targetId: string; placement: "before" | "after" | "inside" };
+-export type TreeShortcut = { id: string; viewId: string; title: string; sourceTitle?: string };
++export type TreeShortcut = { id: string; viewId: string; title: string; sourceTitle?: string; notebookId?: string };
+ type TreeProps = {
+   notebooks: Notebook[]; selectedBook: string; activePage: string; collapsed: Set<string>;
+   onToggle: (id: string) => void; onNotebook: (book: Notebook) => void;
+@@ -18,15 +19,24 @@ type TreeProps = {
+   onCreateChild: (book: Notebook) => void; onCreate: () => void; onRename: (book: Notebook) => void;
+   dropTarget: string; onDragTarget: (id: string) => void; onMove: (id: string, notebookId: string) => void;
+   order?: Record<string, string[]>; onReorder: (move: TreeMove) => Promise<void>;
+-  shortcuts?: TreeShortcut[]; onShortcut: (item: TreeShortcut) => void; onRemoveShortcut: (item: TreeShortcut) => void;
++  shortcuts?: TreeShortcut[];
++  onAddShortcut: () => void;
++  onPageIcon: (page: PageLink, book?: Notebook) => void;
++  onBookIcon: (book: Notebook) => void;
++  onShortcutIcon: (item: TreeShortcut) => void;
++  onRenameShortcut: (item: TreeShortcut) => void;
++  onMoveShortcut: (item: TreeShortcut, direction: number) => void;
++  shortcutPages?: Map<string, PageLink>;
++  onShortcut: (item: TreeShortcut) => void; onRemoveShortcut: (item: TreeShortcut) => void;
+ };
+ type Entry = { book?: Notebook; parent: Notebook; page?: PageLink; key: string };
+ const keyOf = (book?: Notebook, page?: PageLink) => page ? "note:" + page.id : "book:" + book!.id;
+ 
+-export function WorkspaceTree({ notebooks, selectedBook, activePage, collapsed, onToggle, onNotebook, onPage, onPageIntent, onPageMenu, onCreatePage, onCreateChild, onCreate, onRename, dropTarget, onDragTarget, onMove, order = {}, onReorder, shortcuts = [], onShortcut, onRemoveShortcut }: TreeProps) {
++export function WorkspaceTree({ notebooks, selectedBook, activePage, collapsed, onToggle, onNotebook, onPage, onPageIntent, onPageMenu, onCreatePage, onCreateChild, onCreate, onRename, dropTarget, onDragTarget, onMove, order = {}, onReorder, shortcuts = [], onAddShortcut, onPageIcon, onBookIcon, onShortcutIcon, onRenameShortcut, onMoveShortcut, shortcutPages, onShortcut, onRemoveShortcut }: TreeProps) {
+   const context = useContextMenu<{ book?: Notebook; parent: Notebook; page?: PageLink }>((value, point) => {
+     if (value.page) { onPageMenu(value.page, value.book || value.parent, point); return true; }
+   });
++  const shortcutMenu = useContextMenu<TreeShortcut>();
+   const [drop, setDrop] = useState<TreeMove | null>(null), [error, setError] = useState(""), [busy, setBusy] = useState(false);
+   const [focusedKey, setFocusedKey] = useState(""), [draggingKey, setDraggingKey] = useState("");
+   const [viewport, setViewport] = useState({ top: 0, height: 600, width: 0, left: 0 });
+@@ -80,10 +90,8 @@ export function WorkspaceTree({ notebooks, selectedBook, activePage, collapsed,
+         }
+       }
+     }
+-    if (shortcuts.length) {
+-      lines.push({ kind: "heading", key: "heading:shortcuts", heading: "shortcuts" });
+-      for (const shortcut of shortcuts) lines.push({ kind: "shortcut", key: "shortcut:" + shortcut.id + ":" + shortcut.viewId, shortcut });
+-    }
++    lines.push({ kind: "heading", key: "heading:shortcuts", heading: "shortcuts" });
++    for (const shortcut of shortcuts) lines.push({ kind: "shortcut", key: "shortcut:" + shortcut.id + ":" + shortcut.viewId, shortcut });
+     const roots = folders.get(null) || [];
+     for (const book of roots.filter(book => book.notionRoot)) {
+       lines.push({ kind: "heading", key: "heading:" + book.id, heading: "source", book });
+@@ -187,28 +195,6 @@ export function WorkspaceTree({ notebooks, selectedBook, activePage, collapsed,
+     button.focus({ preventScroll: true });
+     nextFocus.current = "";
+   }, [focusedKey, first, last, model]);
+-  const revealedPath = useRef<string[]>([]), revealActive = useRef(""), shortcutNavigation = useRef("");
+-  useLayoutEffect(() => {
+-    const active = byPage.get(activePage), path = [activePage], ancestors: Notebook[] = [];
+-    let parent = active?.parent_id ? byBook.get(active.parent_id) : undefined;
+-    while (parent) { ancestors.push(parent); path.push(parent.id); parent = parent.parent_id ? byBook.get(parent.parent_id) : undefined; }
+-    const changed = path.length !== revealedPath.current.length || path.some((id, index) => id !== revealedPath.current[index]);
+-    if (changed) {
+-      revealedPath.current = path; revealActive.current = activePage;
+-      if (shortcutNavigation.current === activePage) {
+-        shortcutNavigation.current = "";
+-        revealActive.current = "";
+-        return;
+-      }
+-      const closed = ancestors.filter(book => collapsed.has(book.id));
+-      for (const book of closed) onToggle(book.id);
+-      if (closed.length) return;
+-    }
+-    if (!revealActive.current || ancestors.some(book => collapsed.has(book.id))) return;
+-    const key = ["note:" + activePage, ...ancestors.map(book => keyOf(book, book.page))].find(key => model.byKey.has(key));
+-    if (key && reveal(key)) revealActive.current = "";
+-  }, [activePage, byPage, byBook, collapsed, model, layout, viewport.height]);
+-
+   function accepts(value: TreeMove) {
+     if (!value.itemId || value.itemId === value.targetId) return false;
+     const source = value.itemId.startsWith("note:") ? byPage.get(value.itemId.slice(5)) : byBook.get(value.itemId.slice(5));
+@@ -263,8 +249,6 @@ export function WorkspaceTree({ notebooks, selectedBook, activePage, collapsed,
+     setBusy(true); setError("");
+     try {
+       await onReorder(value);
+-      const target = value.targetId.startsWith("note:") ? byPage.get(value.targetId.slice(5)) : byBook.get(value.targetId.slice(5));
+-      if (value.placement === "inside" && target && collapsed.has(target.id)) onToggle(target.id);
+     }
+     catch (reason) { setError((reason as Error).message || "移動失敗，請再試一次"); }
+     finally { setBusy(false); }
+@@ -323,7 +307,6 @@ export function WorkspaceTree({ notebooks, selectedBook, activePage, collapsed,
+         if (note && (book || page)) {
+           event.preventDefault(); event.stopPropagation(); onDragTarget("");
+           onMove(note, page ? "page-folder-" + page.id : book!.id);
+-          if (book && collapsed.has(book.id)) onToggle(book.id);
+         }
+       }}
+       onKeyDown={event => {
+@@ -341,8 +324,11 @@ export function WorkspaceTree({ notebooks, selectedBook, activePage, collapsed,
+       }}>
+       <button type="button" className="tree-drag-handle" aria-label={"拖曳排序 " + name} title="拖曳排序；Alt＋方向鍵移動" onPointerDown={event => touchDrag(event, key)} tabIndex={-1}><GripVertical size={12}/></button>
+       {canExpand ? <button type="button" className="tree-toggle" tabIndex={tabIndex} aria-expanded={!collapsed.has(id)} aria-label={(collapsed.has(id) ? "展開 " : "收合 ") + name} onClick={() => onToggle(id)}>{collapsed.has(id) ? <ChevronRight size={13}/> : <ChevronDown size={13}/>}</button> : <span className="tree-leaf-spacer"/>}
++      <button type="button" className="tree-page-icon tree-icon-edit" title="更換圖示" aria-label={"更換圖示 " + name} tabIndex={tabIndex} onClick={event => {event.stopPropagation(); if (page) onPageIcon(page,book||parent); else if(book) onBookIcon(book);}}>
++        <NoteIcon icon={icon} fallback={page ? (()=>{const Icon=kindIcons[page.kind]||FileText;return <Icon size={15}/>})() : <Folder size={15}/>}/>
++      </button>
+       <button type="button" className="notebook-name" tabIndex={tabIndex} title={name} aria-current={isActive ? "page" : undefined} onPointerEnter={() => { if (page) onPageIntent?.(page.id); else if (book?.page) onPageIntent?.(book.page.id); }} onClick={() => page ? onPage(page, book || parent) : book && onNotebook(book)}>
+-        <span className="tree-page-icon">{icon ? <NoteIcon icon={icon}/> : page?.kind === "database" ? <Table2 size={15}/> : page ? <FileText size={15}/> : <Folder size={15}/>}</span><span>{name}</span>
++        <span>{name}</span>
+       </button>
+       {page && <button type="button" tabIndex={tabIndex} className="notebook-more tree-add-page icon-button" aria-label={"新增子頁面 " + name} title="新增子頁面" onClick={() => onCreatePage(page)}><Plus size={15}/></button>}
+       <button type="button" tabIndex={tabIndex} className="notebook-more icon-button" aria-label={"更多操作 " + name} aria-haspopup="menu" onClick={event => { const box = event.currentTarget.getBoundingClientRect(); context.open({ book, parent, page }, { x: box.left, y: box.bottom, trigger: event.currentTarget }); }}><MoreHorizontal size={15}/></button>
+@@ -352,10 +338,13 @@ export function WorkspaceTree({ notebooks, selectedBook, activePage, collapsed,
+     const top = layout.offsets[index];
+     if (line.kind === "entry") return row(line, top);
+     if (line.kind === "shortcut") {
+-      const item = line.shortcut;
+-      return <div key={line.key} className="tree-virtual-row notebook-row tree-shortcut" style={{ top, insetInlineStart: viewport.left, inlineSize: viewport.width || "100%" }}>
+-        <button className="notebook-name" title={[item.sourceTitle, item.title].filter(Boolean).join(" · ")} onClick={() => { shortcutNavigation.current = item.id === activePage ? "" : item.id; onShortcut(item); }}><Table2 size={15}/><span>{item.title}</span></button>
+-        <button className="icon-button notebook-more" aria-label={"移除捷徑 " + item.title} onClick={() => onRemoveShortcut(item)}><X size={14}/></button>
++      const item = line.shortcut, page = shortcutPages?.get(item.id) || byPage.get(item.id)?.page;
++      const book = item.notebookId ? byBook.get(item.notebookId) : undefined;
++      const Icon = book ? Folder : item.viewId ? Table2 : kindIcons[page?.kind || "document"] || FileText;
++      return <div key={line.key} className={"tree-virtual-row notebook-row tree-shortcut"+(activePage===item.id&&!item.notebookId?" active":"")} style={{ top, insetInlineStart: viewport.left, inlineSize: viewport.width || "100%" }} {...shortcutMenu.bind(item)}>
++        <button type="button" className="tree-page-icon tree-icon-edit" title="更換圖示" aria-label={"更換圖示 " + item.title} onClick={()=>onShortcutIcon(item)}><NoteIcon icon={book?.icon||page?.icon} fallback={<Icon size={15}/>}/></button>
++        <button className="notebook-name" title={[item.sourceTitle, item.title].filter(Boolean).join(" · ")} onPointerEnter={()=>{if(!item.notebookId)onPageIntent?.(item.id);}} onFocus={()=>{if(!item.notebookId)onPageIntent?.(item.id);}} onClick={() => onShortcut(item)}><span>{item.title}</span></button>
++        <button className="icon-button notebook-more" aria-label={"捷徑操作 " + item.title} title="捷徑操作" aria-haspopup="menu" onClick={event=>{const box=event.currentTarget.getBoundingClientRect();shortcutMenu.open(item,{x:box.left,y:box.bottom,trigger:event.currentTarget});}}><MoreHorizontal size={15}/></button>
+       </div>;
+     }
+     const book = line.book;
+@@ -363,7 +352,7 @@ export function WorkspaceTree({ notebooks, selectedBook, activePage, collapsed,
+       {book ? <div className="section-label source-section" {...context.bind({ book, parent: book })}>
+         <button className="section-name" title={book.name} onClick={() => onNotebook(book)} aria-current={selectedBook === book.id ? "page" : undefined}>{book.name}</button>
+         <button className="icon-button section-toggle" aria-expanded={!collapsed.has(book.id)} aria-label={(collapsed.has(book.id) ? "展開 " : "收合 ") + book.name} onClick={() => onToggle(book.id)}>{collapsed.has(book.id) ? <ChevronRight size={14}/> : <ChevronDown size={14}/>}</button>
+-      </div> : <div className="section-label"><span>{line.heading === "shortcuts" ? "捷徑" : "筆記本"}</span>{line.heading === "books" && <button className="icon-button section-add" aria-label="新增筆記本" onClick={onCreate}><Plus size={15}/></button>}</div>}
++      </div> : <div className="section-label"><span>{line.heading === "shortcuts" ? "捷徑" : "筆記本"}</span><button className="icon-button section-add" aria-label={line.heading === "shortcuts" ? "新增捷徑" : "新增筆記本"} title={line.heading === "shortcuts" ? "新增捷徑" : "新增筆記本"} onClick={line.heading === "shortcuts" ? onAddShortcut : onCreate}><Plus size={15}/></button></div>}
+     </div>;
+   }
+   return <div ref={tree} className="workspace-tree" aria-busy={busy} onDragLeave={event => {
+@@ -375,8 +364,16 @@ export function WorkspaceTree({ notebooks, selectedBook, activePage, collapsed,
+         {rendered.map(index => renderLine(model.lines[index], index))}
+       </div>
+     </div>
++    {shortcutMenu.target && <ContextMenu target={shortcutMenu.target} label={"捷徑操作 "+shortcutMenu.target.value.title} onClose={shortcutMenu.close} items={[
++      {id:"rename",label:"重新命名捷徑",icon:<Pencil size={16}/>,onSelect:()=>onRenameShortcut(shortcutMenu.target!.value)},
++      {id:"icon",label:"更換圖示",icon:<FileText size={16}/>,onSelect:()=>onShortcutIcon(shortcutMenu.target!.value)},
++      {id:"up",label:"向上移動",disabled:shortcuts[0]===shortcutMenu.target.value,onSelect:()=>onMoveShortcut(shortcutMenu.target!.value,-1)},
++      {id:"down",label:"向下移動",disabled:shortcuts.at(-1)===shortcutMenu.target.value,onSelect:()=>onMoveShortcut(shortcutMenu.target!.value,1)},
++      {id:"remove",label:"移除捷徑",icon:<X size={16}/>,onSelect:()=>onRemoveShortcut(shortcutMenu.target!.value)},
++    ]}/>}
+     {context.target?.value.book && <ContextMenu target={context.target} label={"筆記本操作 " + context.target.value.book.name} onClose={context.close} items={[
+       { id: "open", label: "開啟筆記本", icon: <FolderOpen size={16}/>, onSelect: () => onNotebook(context.target!.value.book!) },
++      {id:"icon",label:"更換圖示",icon:<FileText size={16}/>,onSelect:()=>onBookIcon(context.target!.value.book!)},
+       { id: "rename", label: "編輯筆記本…", icon: <Pencil size={16}/>, onSelect: () => onRename(context.target!.value.book!) },
+       { id: "child", label: "新增子筆記本", icon: <Plus size={16}/>, onSelect: () => onCreateChild(context.target!.value.book!) },
+       ...((folders.get(context.target.value.book.id)?.length || context.target.value.book.childPages?.length) ? [{ id: "expand", label: collapsed.has(context.target.value.book.id) ? "展開" : "收合", icon: <ChevronDown size={14}/>, onSelect: () => onToggle(context.target!.value.book!.id) }] : []),
+diff --git a/src/components/note-appearance.css b/src/components/note-appearance.css
+--- a/src/components/note-appearance.css
++++ b/src/components/note-appearance.css
+@@ -129,3 +129,60 @@
+ .secondary-pane .note-appearance-controls.compact .note-icon-image { inline-size:27px;block-size:27px; }
+ 
+ .secondary-pane .secondary-toolbar .secondary-toolbar-more { display: inline-flex; }
++
++/* A bounded, scrollable catalog keeps the tabs, search and actions in view. */
++.note-appearance-dialog.icon-catalog-dialog { inline-size:min(530px,calc(100vw - 20px)); padding:14px; box-sizing:border-box; }
++.icon-catalog-dialog header { margin-block-end:8px; }
++.icon-catalog-dialog .appearance-tabs { margin-block-end:10px; }
++.icon-catalog-dialog footer { margin-block-start:10px; }
++.appearance-catalog { min-width:0; }
++.appearance-catalog-toolbar { display:flex;align-items:center;gap:5px;min-width:0;margin-bottom:8px; }
++.appearance-search-box { display:flex;align-items:center;flex:1;min-width:0;gap:6px;border:1px solid var(--border);border-radius:7px;padding:0 8px;color:var(--muted);background:var(--sidebar); }
++.appearance-search-box input { min-width:0;width:100%;border:0;outline:none!important;background:transparent;color:var(--text);font:inherit;height:34px;padding:0; }
++.appearance-search-box:focus-within { border-color:var(--accent);outline:1px solid var(--accent); }
++.appearance-catalog-toolbar button,.appearance-catalog-toolbar select,.appearance-catalog-toolbar .appearance-direct-emoji,.appearance-colors summary { height:36px;box-sizing:border-box;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--text);padding:5px 7px;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;font-size:13px; }
++.appearance-catalog-toolbar .appearance-direct-emoji { width:63px;text-align:center;font-size:18px; }
++.appearance-catalog-toolbar .appearance-direct-emoji::placeholder { font-size:11px; }
++.appearance-catalog-toolbar .appearance-tone { max-width:56px;min-width:0; }
++.appearance-catalog-toolbar .appearance-random { width:36px; }
++.appearance-catalog-toolbar button:hover,.appearance-colors summary:hover { background:var(--hover); }
++.appearance-colors { position:relative;flex:none; }
++.appearance-colors summary { list-style:none;cursor:pointer; }
++.appearance-colors summary::-webkit-details-marker { display:none; }
++.appearance-colors i { width:17px;height:17px;border-radius:50%;display:block;flex:none; }
++.appearance-color-grid { position:absolute;right:0;top:calc(100% + 5px);z-index:3;padding:7px;display:grid;grid-template-columns:repeat(5,31px);gap:3px;background:var(--surface);border:1px solid var(--border);border-radius:9px;box-shadow:0 6px 22px #0002; }
++.appearance-color-grid button { width:31px;height:31px;border-color:transparent; }
++.appearance-color-grid button[aria-pressed=true] { background:var(--selected);border-color:var(--accent); }
++.appearance-catalog-scroll { height:min(350px,43dvh);min-height:120px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-inline-end:3px; }
++.appearance-catalog-scroll section { margin:0 0 12px; }
++.appearance-catalog-scroll h3 { font-size:12px;font-weight:550;color:var(--muted);margin:7px 2px 5px; }
++.appearance-catalog .appearance-icon-grid { grid-template-columns:repeat(auto-fill,minmax(35px,1fr));gap:3px; }
++.appearance-catalog .appearance-icon-grid button { min-block-size:34px;aspect-ratio:1;max-height:40px;padding:3px;font-size:23px;border-radius:6px; }
++.appearance-catalog .appearance-icon-grid button svg { flex:none;max-width:25px;max-height:25px; }
++.appearance-catalog-footer { display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--border);padding-top:8px;color:var(--muted);font-size:12px; }
++.appearance-catalog-footer select { border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);max-width:65%;padding:5px 8px;min-height:32px; }
++.appearance-more { display:block;width:100%;padding:7px;border-radius:6px;color:var(--muted);font-size:13px; }
++.appearance-more:hover { background:var(--hover); }
++@media(max-width:480px) {
++ .note-appearance-dialog.icon-catalog-dialog { padding:12px; }
++ .appearance-catalog-toolbar { gap:4px; }
++ .appearance-catalog-toolbar .appearance-direct-emoji { width:48px; }
++ .appearance-catalog-toolbar .appearance-tone { max-width:48px; }
++ .appearance-catalog-toolbar button,.appearance-catalog-toolbar select,.appearance-catalog-toolbar .appearance-direct-emoji,.appearance-colors summary { padding-inline:5px; }
++ .appearance-search-box { padding-inline:5px; }
++ .appearance-search-box input { font-size:16px; }
++ .appearance-catalog .appearance-icon-grid { grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:2px; }
++ .appearance-catalog .appearance-icon-grid button { min-block-size:38px; }
++}
++
++
++/* Virtual rows keep the scroll geometry constant and isolate icon painting. */
++.icon-catalog-dialog::backdrop { backdrop-filter:none; }
++.appearance-catalog-scroll { scrollbar-gutter:stable; overflow-anchor:none; contain:layout paint style; }
++.appearance-virtual-content { position:relative; width:100%; }
++.appearance-catalog .appearance-virtual-row { position:absolute; inset-inline:0; gap:3px; align-items:center; padding-block:1px; box-sizing:border-box; }
++.appearance-catalog .appearance-virtual-row button { width:100%; height:36px; min-block-size:0; max-height:none; aspect-ratio:auto; }
++.appearance-catalog-scroll .appearance-virtual-heading { position:absolute; inset-inline:2px 0; margin:0; display:flex; align-items:center; box-sizing:border-box; }
++@media(max-width:480px) {
++ .appearance-catalog .appearance-virtual-row button { height:40px; }
++}
+diff --git a/src/components/reading-workflows.css b/src/components/reading-workflows.css
+--- a/src/components/reading-workflows.css
++++ b/src/components/reading-workflows.css
+@@ -54,6 +54,7 @@
+ .unlinked-row small { color:var(--muted); font-size:12px; line-height:1.6; font-weight:400; margin-top:4px; white-space:normal; overflow-wrap:anywhere; }
+ @media(max-width:760px) {
+  .secondary-container.side { inset:0; width:100%; z-index:110; }
++ .side-peek-resizer { display:none; }
+  .secondary-container.center { padding:0; }
+  .secondary-container.center .secondary-pane { width:100%; height:100dvh; border-radius:0; }
+  .note-split { flex-direction:column; }
+@@ -71,7 +72,18 @@
+ 
+ /* Reserve space for a side peek rather than covering the active editor. */
+ @media (min-width: 761px) {
+-  .workspace.has-side-peek { --side-peek-width: clamp(340px, 40vw, 680px); }
++  .workspace.has-side-peek {
++    --side-peek-nav-space: calc(var(--nav-track, var(--nav-width)) + 1px);
++    --side-peek-list-space: calc(var(--list-track, var(--list-width)) + 1px);
++    --side-peek-max: max(260px, calc(100vw - var(--side-peek-nav-space) - var(--side-peek-list-space) - 320px));
++    --side-peek-width: clamp(260px, var(--side-peek-drag-width, var(--side-peek-preferred, clamp(340px, 40vw, 680px))), var(--side-peek-max));
++  }
++  .workspace.has-side-peek:is(.nav-hidden,.focus-mode) { --side-peek-nav-space:0px; }
++  .workspace.has-side-peek:is(.list-hidden,.focus-mode) { --side-peek-list-space:0px; }
++  .side-peek-resizer { position:absolute; inset-block:0; inset-inline-start:-5px; width:9px; cursor:col-resize; touch-action:none; z-index:5; outline:none; }
++  .side-peek-resizer::after { content:""; position:absolute; inset-block:0; inset-inline-start:4px; width:2px; }
++  .side-peek-resizer:is(:hover,:focus-visible)::after,.side-peek-resizing .side-peek-resizer::after { background:var(--accent); }
++  .side-peek-resizing,.side-peek-resizing * { cursor:col-resize!important; user-select:none!important; }
+   .workspace.has-side-peek > .content-workspace { margin-inline-end: var(--side-peek-width); }
+   .workspace.has-side-peek > .secondary-container.side { width: var(--side-peek-width); inset-block-start:0; box-shadow:none; }
+   .workspace.has-side-peek .content-workspace.has-context > .workspace-editors {margin-inline-end:0}
+@@ -79,12 +91,12 @@
+   .workspace.has-side-peek .content-workspace > .context-resizer {display:none}
+ }
+ @media (min-width:761px) and (max-width:1700px) {
+-  .workspace.has-side-peek { --list-track:0px; }
++  .workspace.has-side-peek { --list-track:0px; --side-peek-list-space:1px; }
+   .workspace.has-side-peek > .notes-pane,
+   .workspace.has-side-peek > .notes-pane + .pane-resizer { visibility:hidden; overflow:hidden; }
+ }
+ @media (min-width:761px) and (max-width:1150px) {
+-  .workspace.has-side-peek { --nav-track:0px; }
++  .workspace.has-side-peek { --nav-track:0px; --side-peek-nav-space:1px; }
+   .workspace.has-side-peek > .sidebar,
+   .workspace.has-side-peek > .sidebar + .pane-resizer { visibility:hidden;overflow:hidden; }
+ }
+diff --git a/src/components/workspace-tree.css b/src/components/workspace-tree.css
+--- a/src/components/workspace-tree.css
++++ b/src/components/workspace-tree.css
+@@ -35,3 +35,10 @@
+ .mobile-sidebar .workspace-tree { --tree-row-height:44px; }
+ @media(pointer:coarse){.workspace-tree .tree-add-page{opacity:1}.workspace-tree .notebook-name{font-size:14px}}
+ @media(prefers-reduced-motion:reduce){.workspace-tree .tree-add-page{transition:none}}
++
++.workspace-tree .tree-icon-edit{display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px;width:24px;height:26px;padding:3px;border:0;border-radius:5px;background:transparent;cursor:pointer}
++.workspace-tree .tree-icon-edit:hover,.workspace-tree .tree-icon-edit:focus-visible{background:var(--hover)}
++.workspace-tree .tree-icon-edit .note-icon-image{width:16px;height:16px;object-fit:contain}
++.workspace-tree .tree-shortcut{padding-inline:16px 3px;gap:4px}
++.workspace-tree .tree-virtual-row>.notebook-name{padding-inline-start:2px}
++.workspace-tree .section-label .section-add{opacity:1;visibility:visible}
+diff --git a/src/lib/useWorkspaceLayout.ts b/src/lib/useWorkspaceLayout.ts
+--- a/src/lib/useWorkspaceLayout.ts
++++ b/src/lib/useWorkspaceLayout.ts
+@@ -9,7 +9,7 @@ export interface WorkspaceLayout {
+   navWidth: number; listWidth: number; headerCollapsed: boolean;
+   splitDirection: "horizontal" | "vertical"; paneSizes: number[];
+   editorPanes: EditorPane[]; mobilePane: string;
+-  panel: string; panelWidth: number; pinnedContext: { id: string; title: string } | null;
++  panel: string; panelWidth: number; sidePeekWidth: number | null; pinnedContext: { id: string; title: string } | null;
+ }
+ const key = "kanso-workspace-layout";
+ function readLayout(): WorkspaceLayout {
+@@ -20,7 +20,7 @@ function readLayout(): WorkspaceLayout {
+     navWidth: Number(localStorage.getItem("kanso-nav-width")) || 216,
+     listWidth: Number(localStorage.getItem("kanso-list-width")) || 278,
+     splitDirection: localStorage.getItem("kanso-split-direction") === "vertical" ? "vertical" : "horizontal",
+-    paneSizes: [], editorPanes: [], mobilePane: "primary", panel: "", panelWidth: 340, pinnedContext: null,
++    paneSizes: [], editorPanes: [], mobilePane: "primary", panel: "", panelWidth: 340, sidePeekWidth: null, pinnedContext: null,
+   };
+   try {
+     const saved = JSON.parse(localStorage.getItem(key) || "null");
+@@ -49,6 +49,7 @@ export function useWorkspaceLayout() {
+     setMobilePane: (value: SetStateAction<string>) => setField("mobilePane", value),
+     setPanel: (value: SetStateAction<string>) => setField("panel", value),
+     setPanelWidth: (value: SetStateAction<number>) => setField("panelWidth", value),
++    setSidePeekWidth: (value: SetStateAction<number | null>) => setField("sidePeekWidth", value),
+     setPinnedContext: (value: SetStateAction<WorkspaceLayout["pinnedContext"]>) => setField("pinnedContext", value),
+   }), [setField]);
+   return { ...layout, ...setters, layout, setLayout };
+diff --git a/src/workspace-modern.css b/src/workspace-modern.css
+--- a/src/workspace-modern.css
++++ b/src/workspace-modern.css
+@@ -390,7 +390,7 @@
+ 
+ /* Workspace chrome: stable navigation, clear selection, room for the page. */
+ .sidebar .main-nav { overflow:hidden; display:flex; flex-direction:column; }
+-.sidebar .main-nav > .primary-nav { flex:none; }
++.sidebar .sidebar-scroll > .primary-nav { flex:none; }
+ .sidebar .sidebar-scroll { flex:1 1 0; min-block-size:0; overflow-y:auto; overscroll-behavior:contain; }
+ .sidebar .workspace-tools.primary-nav { padding-block:7px; margin-block:7px 3px; }
+ .sidebar .primary-nav > button { gap:11px; padding-inline:11px; min-block-size:34px; }
+@@ -457,3 +457,9 @@
+   .database-editor .db-mobile-mode {min-width:44px;min-height:44px;padding:8px;}
+   .database-editor .db-view-tabs>button {min-block-size:44px;}
+ }
++
++/* Every list icon is an independent, discoverable appearance control. */
++.notes-pane:not(.selecting-notes) .note-row .note-open{padding-inline-start:46px}
++.notes-pane .note-row>.list-icon-edit{position:absolute;inset-inline-start:9px;inset-block-start:50%;transform:translateY(-50%);z-index:2;width:30px;height:34px;display:grid;place-items:center;padding:3px;cursor:pointer;border-radius:6px}
++.notes-pane .note-row>.list-icon-edit:hover,.notes-pane .note-row>.list-icon-edit:focus-visible{background:var(--hover)}
++.notes-pane .note-row>.list-icon-edit .note-icon-image{width:20px;height:20px;object-fit:contain}

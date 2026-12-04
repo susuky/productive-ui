@@ -64,7 +64,9 @@ async function listCount(page, count) {
   await page.getByRole('button', { name: 'Reading list, ' + count + (count === 1 ? ' book' : ' books'), exact: true }).waitFor({ state: 'visible' });
 }
 async function focusOn(locator) {
-  await locator.page().waitForFunction(el => el === document.activeElement, await locator.elementHandle());
+  await locator.page().evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  try { await locator.page().waitForFunction(el => el === document.activeElement, await locator.elementHandle()); }
+  catch(error){throw new Error('Expected focus '+await locator.evaluate(el=>el.outerHTML)+'; actual '+await locator.page().evaluate(()=>document.activeElement.outerHTML),{cause:error});}
 }
 async function noOverflow(page) {
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Page overflows horizontally');
@@ -128,7 +130,7 @@ try {
         const detail = await fn();
         result.checks.push({ id, name, status: 'passed', detail, durationMs: Date.now() - start });
       } catch (error) {
-        result.checks.push({ id, name, status: 'failed', error: error.message, durationMs: Date.now() - start });
+        result.checks.push({ id, name, status: 'failed', error: error.stack, durationMs: Date.now() - start });
       }
       console.log(candidate.name + ': ' + result.checks.at(-1).status.toUpperCase() + ' — ' + name);
     };

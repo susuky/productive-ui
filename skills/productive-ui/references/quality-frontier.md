@@ -2,6 +2,10 @@
 
 Use this for significant new work, a broad improvement, or a polished product whose next gain is not obvious. A user without design or engineering vocabulary supplies intent; the agent chooses how to realize it.
 
+## Scale the effort to the decision
+
+For a local fix, inspect its actual view, inherit the visual grammar, repair the cause, and replay the affected action. For a new flow, complete one representative slice and its return path before repeating it. For a new identity or broad redesign, inspect strong references, compare small alternative compositions, and review the final result independently when possible. Keep reference gathering bounded by the decision it informs. Choose the next implementation step yourself; a novice should receive a useful result without steering palettes, patterns, or architecture.
+
 ## Establish the target in the work
 
 Identify the real job, what good work looks like, and the specific thing that would make the result exceptional in its category. A researcher needs to verify evidence while writing. A designer needs to inspect and manipulate content without losing it. A reader needs understanding and continuity. The quality target is the result of those tasks, the experience of doing them, and the craft of every important state.
@@ -40,6 +44,12 @@ Explore the complete task from first visit to expert repetition. Seek opportunit
 Rank the observed problems by how often they happen, their consequences, and how much of the user's work they affect. Make the highest-impact improvement that can be completed and exercised. When the original is exceptional, protect its distinctive composition and interaction model; measure the gain where the product actually changed. Repeat on a new task or state rather than cycling stylistic preferences.
 
 **Worked example:** A professional compression tool already gives a large image canvas with an adjustable comparison divider. A narrow viewport initially shows a cropped 100% image. Rather than redesigning its distinctive panels, add an obvious Fit action to the existing zoom group and calculate the actual visible work area around the controls. Keep synchronized image transforms, original compression and download, and a precise keyboard path. Change viewport and check whether the comparison position survives. See the [Squoosh mature-product study](https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/README.md).
+
+## Earn attention before asking for it
+
+Use [Art direction](art-direction.md) to choose the dominant object, visual move, asset and first action. Inspect the first desktop and phone frames before expanding the design. If the value remains below a tall generic heading or the composition has no recognizable character, repair that first. For a mature tool, precision, state clarity and a beautifully composed working area can supply the strongest first impression; retain its successful identity.
+
+Carry the selected direction through the useful journey. A launch page, gallery or case study should show the actual strongest result early enough to judge; explanatory paragraphs support the visible work. Use real screenshots and working surfaces, and label their actual origin.
 
 ## Make the engineering match the design
 

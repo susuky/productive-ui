@@ -25,7 +25,7 @@ def preview(name, width):
 # Identical crops of the original 1440 × 900 screenshots make the records readable.
 sheet = Image.new("RGB", (1600, 1080), PAPER)
 draw = ImageDraw.Draw(sheet)
-draw.text((35, 25), "Less UI. More work.", fill=INK, font=font(43, True))
+draw.text((35, 25), "Design that carries through.", fill=INK, font=font(43, True))
 draw.text((35, 87), f"{N_BEFORE} → {N_AFTER} complete conversations · same data and viewport", fill=GREEN, font=font(26, True))
 for x, mode, count in [(35, "before", N_BEFORE), (820, "after", N_AFTER)]:
     draw.text((x, 145), mode.upper() + f"  /  {count} conversations", fill=GREEN if mode == "after" else "#687385", font=font(20, True))
@@ -47,22 +47,12 @@ for scene in names:
         draw.text((930, 25), mode.upper(), fill="white" if mode == "after" else INK, font=font(17, True))
         shot = preview(scene + "-" + mode + ".png", 1070)
         frame.paste(shot, (25, 78))
-        draw.text((25, 758), "Less UI. More work.  /  Same data, same viewport.", fill=GREEN, font=font(16))
+        draw.text((25, 758), "Design that carries through.  /  Same data, same viewport.", fill=GREEN, font=font(16))
         frames.append(frame.quantize(colors=128))
 frames[0].save(ASSETS / "demo.gif", save_all=True, append_images=frames[1:], duration=1900, loop=0, optimize=True, disposal=2)
 
-social = Image.new("RGB", (1200, 630), PAPER)
-draw = ImageDraw.Draw(social)
-draw.text((36, 22), "productive ui", fill=GREEN, font=font(23, True))
-draw.text((36, 73), "Less UI. More work.", fill=INK, font=font(43, True))
-draw.text((36, 134), f"{N_BEFORE} → {N_AFTER} visible conversations. Same data. Same viewport.", fill="#5e665f", font=font(21))
-for x, mode in [(36, "before"), (624, "after")]:
-    draw.text((x, 192), mode.upper(), fill=GREEN if mode == "after" else "#687385", font=font(15, True))
-    shot = preview("inbox-" + mode + ".png", 540)
-    social.paste(shot, (x, 224))
-draw.text((36, 590), "Three working demos  /  One-command install  /  MIT", fill=GREEN, font=font(17))
-draw.text((855, 590), "susuky / productive-ui", fill=GREEN, font=font(17, True))
-social.save(ASSETS / "social.png", optimize=True)
+# social.png is an actual1200×630 browser capture of the current homepage.
+# Refresh it with node scripts/capture-showcase.mjs.
 for name in ["comparison.png", "demo.gif", "social.png"]:
     print(name, (ASSETS / name).stat().st_size, "bytes")
 

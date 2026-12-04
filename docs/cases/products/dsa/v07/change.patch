@@ -1,0 +1,85 @@
+--- a/source/shell.html
++++ b/source/shell.html
+@@ -61,8 +61,10 @@
+ <details class="topic-toc js-only" id="topic-toc"><summary>本章單元 <span id="topic-count"></span></summary><nav aria-label="本章小節"><ol id="topic-list"></ol></nav></details>
+ <nav class="unit-steps js-only" id="unit-steps" aria-label="本章單元進度"></nav>
+ <div id="chapters">{{CHAPTERS}}</div>
+-<section id="reader-practice" class="reader-practice js-only" aria-label="單元練習"><div class="reader-practice-top"><p>把剛學的原理，用在一個新問題上。</p><button id="reader-return-practice" class="small-button" type="button" hidden>回到本次練習</button><button id="reader-recall-button" class="button secondary" type="button">閉卷說一遍</button><button id="reader-practice-button" class="button secondary" type="button">練習這一節</button></div><details><summary>我的學習筆記</summary><label for="reader-note">用自己的話說明：什麼情況會用這個方法？哪個邊界最容易寫錯？</label><textarea id="reader-note" maxlength="64000" placeholder="寫下推導、反例或還想驗證的假設。"></textarea><span id="reader-note-status" role="status"></span></details></section>
++<div id="reader-followthrough">
++<section id="reader-practice" class="reader-practice js-only" aria-label="單元練習"><div class="reader-practice-top"><button id="reader-return-practice" class="small-button" type="button" hidden>回到本次練習</button><button id="reader-practice-button" class="button secondary" type="button">練習這一節</button><button id="reader-recall-button" class="button secondary" type="button">閉卷說一遍</button></div><details><summary>筆記</summary><label for="reader-note">用自己的話說明：什麼情況會用這個方法？哪個邊界最容易寫錯？</label><textarea id="reader-note" maxlength="64000" placeholder="寫下推導、反例或還想驗證的假設。"></textarea><span id="reader-note-status" role="status"></span></details></section>
+ <nav class="chapter-pagination js-only" aria-label="單元導覽"><a id="prev-chapter" href="#course-home"><span>上一節</span><strong>課程地圖</strong></a><div class="unit-position" id="unit-position"></div><a id="next-chapter" href="#chapter-02"><span>下一節</span><strong>繼續學習</strong></a></nav>
++</div>
+ </div>
+ {{ENGINEERING_READING}}
+ <footer class="site-footer"><span>資料結構與演算法</span><a href="#course-home">課程地圖</a></footer>
+--- a/source/reader.js
++++ b/source/reader.js
+@@ -145,6 +145,20 @@
+       setPagination('prev-chapter', topics[topicIndex - 1], '上一節');
+       setPagination('next-chapter', topics[topicIndex + 1], '下一節');
+     }
++    const followthrough = byId('reader-followthrough');
++    if (mode === 'unit' && unit) {
++      let flow = unit.querySelector(':scope > .lesson-flow');
++      if (!flow) {
++        flow = document.createElement('div');
++        flow.className = 'lesson-flow';
++        const checks = [...unit.querySelectorAll(':scope > .check-yourself')];
++        const lastCheck = checks.at(-1);
++        if (lastCheck && lastCheck === unit.lastElementChild) {
++          lastCheck.before(flow); flow.append(lastCheck);
++        } else unit.append(flow);
++      }
++      flow.append(followthrough);
++    } else byId('chapters').after(followthrough);
+     byId('topic-toc').open = false;
+     document.dispatchEvent(new CustomEvent('course:route', {detail: {chapter: chapter.id, unit: topicId}}));
+     return target;
+--- a/source/reader.css
++++ b/source/reader.css
+@@ -523,3 +523,45 @@
+ @media (min-width:901px) {
+   body.is-reading .unit-steps { display:none; }
+ }
++
++/* One continuous lesson: question, reasoning, practice, then the next unit. */
++body[data-course="dsa"] .reader { padding-bottom:48px; }
++body[data-course="dsa"] .lesson-unit > h3 { font-size:clamp(1.35rem,2.6vw,2.35rem); line-height:1.45; letter-spacing:-.025em; margin-bottom:1.3rem; }
++body[data-course="dsa"] .lesson-unit { padding-bottom:0; }
++.lesson-flow { max-inline-size:54rem; margin:1.5rem 0 2.5rem; border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:0 0 8px 8px; background:var(--surface); }
++.lesson-flow>.check-yourself { border:0; margin:0; padding:1.2rem 1.4rem .75rem; background:transparent; max-inline-size:none; }
++.lesson-flow>.check-yourself>p { margin:0 0 .8rem; font-size:1rem; font-weight:600; line-height:1.75; }
++.lesson-flow>.check-yourself details { border:0; border-top:1px solid var(--line); border-radius:0; padding:0; background:transparent; margin:0; }
++.lesson-flow>.check-yourself summary { padding:.65rem 0; min-block-size:44px; font-size:.9375rem; }
++.lesson-flow>.check-yourself details>p { margin:.15rem 0 .6rem; }
++#reader-followthrough { max-inline-size:54rem; margin:1.25rem 0 0; background:var(--surface); border:1px solid var(--line); border-radius:8px; }
++.lesson-flow>#reader-followthrough { margin:0; border:0; border-top:1px solid var(--line); border-radius:0 0 8px 8px; background:var(--tint); }
++#reader-followthrough #reader-practice { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; padding:1rem 1.4rem; margin:0; border:0; border-radius:0; background:transparent; }
++#reader-followthrough .reader-practice-top { display:contents; }
++#reader-followthrough #reader-practice-button { background:var(--accent); border-color:var(--accent); color:var(--surface); font-weight:600; }
++#reader-followthrough #reader-recall-button { background:var(--surface); }
++#reader-followthrough #reader-practice>details { margin:0 0 0 auto; }
++#reader-followthrough #reader-practice>details[open] { flex-basis:100%; }
++#reader-followthrough #reader-practice>details>summary { min-block-size:44px; display:flex; align-items:center; gap:.5rem; padding:.45rem .35rem; font-size:.875rem; }
++#reader-followthrough #reader-practice>details>summary::before { content:"+"; font-size:1.15rem; }
++#reader-followthrough #reader-practice>details[open]>summary::before { content:"−"; }
++#reader-followthrough .chapter-pagination { position:static; inset:auto; inline-size:auto; margin:0; padding:1rem 1.4rem; border-top:1px solid var(--line); border-radius:0 0 8px 8px; background:var(--surface); grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr); gap:.9rem; }
++#reader-followthrough .chapter-pagination a { min-block-size:44px; }
++#reader-followthrough .chapter-pagination strong { white-space:normal; overflow:visible; text-overflow:clip; font-size:.9375rem; line-height:1.5; }
++#reader-followthrough .chapter-pagination span { font-size:.75rem; }
++#reader-followthrough .chapter-pagination #next-chapter { text-align:end; }
++#reader-followthrough .chapter-pagination #next-chapter span::after { content:" →"; }
++#reader-followthrough .unit-position { font-variant-numeric:tabular-nums; }
++@media(max-width:650px) {
++  body[data-course="dsa"] .lesson-unit > h3 { font-size:1.3rem; }
++  .lesson-flow { margin:1.25rem 0 1.5rem; }
++  .lesson-flow>.check-yourself { padding:1rem 1rem .5rem; }
++  #reader-followthrough #reader-practice { padding:.75rem; gap:.35rem; }
++  #reader-followthrough #reader-practice :is(.button,.small-button) { font-size:.8125rem; padding:.5rem .55rem; min-height:44px; }
++  #reader-followthrough #reader-practice>details>summary { font-size:.8125rem; }
++  #reader-followthrough .chapter-pagination { padding:.85rem 1rem; gap:.6rem; }
++  #reader-followthrough .chapter-pagination strong { font-size:.8125rem; }
++}
++
++#reader-followthrough #reader-practice>details:not([open]) { flex:0 0 auto; inline-size:auto; min-inline-size:0; margin-inline-start:auto; padding:0; border:0; background:transparent; }
++#reader-followthrough #reader-practice>details>summary { border:0; background:transparent; box-shadow:none; border-radius:0; padding:.4rem .15rem; min-inline-size:44px; }

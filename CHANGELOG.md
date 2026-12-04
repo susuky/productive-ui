@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.7.0
+
+- Make the first impression an explicit design gate: content-led composition, distinctive typography and assets, coherent interaction states and fresh independent review.
+- Add Afterimage, a fresh installed-skill build from one plain-language festival brief, with original poster art, saved schedules, precise conflict resolution, complete browser journeys and independent review.
+- Rebuild the public introduction around actual work and an immediate install-to-guide path; refine the adaptive before/after product viewer.
+- Give Margin an editorial identity and original covers; refine its saved-list, sequential review, failure feedback and focus continuity. Give the release queue a readable ledger and ink review pane, preserving all eight records and its original11-check evaluator.
+- Refine all six real product cases with current source patches, matched desktop/phone/narrow captures, saved-state journeys and preserved original worktrees.
+- Continue the Squoosh study with a real large photograph, corrected transform geometry, larger phone Fit targets, a lighter comparison handle, native keyboard settings and actual codec downloads.
+- Improve Stillwork's reading typography, Markdown preview, long titles,320px tools, inline feedback and first-frame phone analytics.
+- Publish an evidence-based comparison of nine related projects, verified installation, a ten-criterion design rubric and independent first-pass/repair-retest reports.
+- Preserve historical studies and evaluator outcomes; version current refinements and their actual replay evidence separately.
+
 ## v0.6.0
 
 - Make world-class design and frontend delivery from a plain-language request the explicit acceptance target for all three starting points.

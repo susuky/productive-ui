@@ -1,0 +1,315 @@
+--- a/apps/web/src/pages/DailyHealthDetail.tsx
++++ b/apps/web/src/pages/DailyHealthDetail.tsx
+@@ -78,14 +78,15 @@
+     const source=recovery?(samsungEnergy?'Samsung Health':'Atlas'):morningDetail?(morningReading&&healthSourceName({provider:morningReading.source})):metric==='hrv'?view.night?.hrvSource:view.night?.rhrSource;
+     const measuredAt=morningDetail?morningReading?.measuredAt:recovery&&morning?view.morning?.measuredAt:view.night?.endAt;
+     const pending=samsungEnergy?c('尚無當日 Samsung 活力分數','No Samsung Energy Score for this date','当日のSamsungエナジースコアなし'):recovery?recoveryPendingText(view):morningDetail?c('尚無當日晨間 HRV','No morning HRV for this date','当日の朝のHRVなし'):metric==='hrv'?nightHrvPendingText(view.rows,view.night):c('這晚尚無靜息心率','No resting heart rate for this night','この夜の安静時心拍なし');
+-    const individualReadings='#/body/vitals?metric='+metric+'&date='+readingDay+dayContextQuery+(morningReading?'&record='+encodeURIComponent(morningReading.id):'');
++    const readingMetric=metric==='hrv'&&!morningDetail?'night_hrv':metric;
++    const individualReadings='#/body/vitals?metric='+readingMetric+'&date='+readingDay+dayContextQuery+(morningReading?'&record='+encodeURIComponent(morningReading.id):'');
+     return <div className="wellness daily-health-detail">
+-        <HealthNavigation title={label} backHref={backHref} active={recovery?'recovery':'night'} day={day} onDevice={()=>ctx.modal(c('裝置與同步','Devices & sync','デバイスと同期'),<HealthDeviceStatus ctx={ctx}/>)} actions={<div className="wellness-date-row"><div className="wellness-date"><button aria-label={c('前一天','Previous day','前日')} onClick={()=>change(dayMove(day,-1))}><Icon name="arrow" size={16}/></button><span className="wellness-date-picker"><span aria-hidden="true">{from.slice(0,4)===day.slice(0,4)?from.slice(5).replace('-','/')+' – '+day.slice(5).replace('-','/'):from.replaceAll('-','/')+' – '+day.replaceAll('-','/')}</span><Icon name="calendar" size={16}/><input aria-label={c('期間結束日期','Range end date','期間の終了日')} type="date" value={day} max={today()} onChange={e=>{if(e.target.value)change(e.target.value);}}/></span><button aria-label={c('後一天','Next day','翌日')} disabled={day>=today()} onClick={()=>change(dayMove(day,1))}><Icon name="arrow" size={16}/></button></div>{day!==today()&&<Button kind="text small" onClick={()=>change(today())}>{c('今天','Today','今日')}</Button>}</div>}/>
++        <HealthNavigation title={label} backHref={backHref} active={recovery?'recovery':'night'} day={day} onDevice={()=>ctx.modal(c('裝置與同步','Devices & sync','デバイスと同期'),<HealthDeviceStatus ctx={ctx}/>)}/>
+         {scoped.failed?<div className="error-box" role="alert">{c('健康資料讀取失敗','Could not load health data','健康データを読み込めません')}<Button onClick={scoped.retry}>{c('重試','Retry','再試行')}</Button></div>:ctx.repo.readScopedView&&!scoped.rows?<progress aria-label={c('讀取健康資料','Loading health data','健康データを読み込み中')}/>:<>
+         <section className="daily-detail-chart">
+         <div className="daily-detail-chart-heading">
+             <section className="daily-detail-reading" data-score-band={scoreBand} aria-label={c('當日數值','Daily reading','当日の値')}><time dateTime={readingDay}>{readingDay.replaceAll('-','/')}</time><strong>{value==null?'—':number(value,metric==='recovery'?0:1)}<small>{value==null?'':unit}</small></strong>{scoreBand&&<span>{recoveryBandText(scoreBand)}</span>}{source&&<p>{source}{!samsungEnergy&&measuredAt&&<> · {dateTime(measuredAt,{dateStyle:undefined,timeStyle:'short'})}</>}</p>}</section>
+-            <HealthPeriod days={days} from={from} to={day} onChange={period}/>
++            <div className="daily-detail-controls"><div className="wellness-date-row"><div className="wellness-date"><button aria-label={c('前一天','Previous day','前日')} onClick={()=>change(dayMove(day,-1))}><Icon name="arrow" size={16}/></button><span className="wellness-date-picker"><span aria-hidden="true">{from.slice(0,4)===day.slice(0,4)?from.slice(5).replace('-','/')+' – '+day.slice(5).replace('-','/'):from.replaceAll('-','/')+' – '+day.replaceAll('-','/')}</span><Icon name="calendar" size={16}/><input aria-label={c('期間結束日期','Range end date','期間の終了日')} type="date" value={day} max={today()} onChange={e=>{if(e.target.value)change(e.target.value);}}/></span><button aria-label={c('後一天','Next day','翌日')} disabled={day>=today()} onClick={()=>change(dayMove(day,1))}><Icon name="arrow" size={16}/></button></div>{day!==today()&&<Button kind="text small" onClick={()=>change(today())}>{c('今天','Today','今日')}</Button>}</div><HealthPeriod days={days} from={from} to={day} onChange={period} compact/></div>
+         </div>
+         {recovery&&(view.recoveryFreshness.state==='pending'?<RecoveryFreshness freshness={view.recoveryFreshness} previousRecovery={view.previousRecovery} sourceLabel={samsungEnergy?'Atlas':undefined}/>:<RecoveryQuality recovery={view.recovery} sourceLabel={samsungEnergy?'Atlas':undefined}/>)}
+         {value==null&&!recovery&&<p className="daily-detail-pending" role="status">{pending}</p>}
+--- a/apps/web/src/pages/DailyHealthDetail.css
++++ b/apps/web/src/pages/DailyHealthDetail.css
+@@ -56,3 +56,92 @@
+ }
+ 
+ .daily-detail-chart .chart-axis-label { font-size: 12px; }
++
++/* The selected reading and its time window form one instrument. */
++.daily-health-detail .health-navigation { margin-block-end: .5rem; }
++.daily-detail-chart { padding: 1.5rem 1.75rem; border-radius: 18px; }
++.daily-detail-chart-heading { align-items: center; gap: 1.25rem; }
++.daily-detail-reading > strong { font-size: clamp(3.5rem, 7cqi, 5rem); line-height: 1.15; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
++.daily-detail-reading > time { color: var(--ink); font-weight: 550; }
++.daily-detail-reading p { font-size: .8125rem; }
++.daily-detail-controls { display: grid; gap: .5rem; inline-size: min(100%, 23rem); }
++.daily-detail-controls .wellness-date-row { justify-content: flex-end; margin: 0; }
++.daily-detail-controls .wellness-date { width: 100%; justify-content: space-between; background: transparent; border-color: transparent; }
++.daily-detail-controls .wellness-date-picker { flex: 1; }
++.daily-detail-controls .health-period { inline-size: 100%; padding: 0; }
++.daily-detail-chart > .daily-trend { margin-block-start: 1rem; }
++.daily-detail-chart .daily-trend-plot, .daily-detail-chart .daily-trend-plot svg { height: 260px; }
++.daily-detail-links { gap: .25rem 1rem; justify-content: space-between; }
++.daily-detail-links > a { color: var(--ink); }
++@container wellness (max-width: 42rem) {
++ .daily-detail-chart { padding: 1.25rem 1rem 1rem; }
++ .daily-detail-chart-heading { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; gap: 1rem .75rem; }
++ .daily-detail-reading { grid-column: 1 / -1; }
++ .daily-detail-reading > strong { font-size: 4rem; }
++ .daily-detail-reading p { margin-block-start: .25rem; }
++ .daily-detail-controls { display: contents; }
++ .daily-detail-controls .wellness-date-row { grid-column: 1 / -1; grid-row: 2; }
++ .daily-detail-controls .wellness-date { min-block-size: 44px; padding: 0; border: 0; }
++ .daily-detail-controls .health-period { grid-column: 1 / -1; }
++ .daily-detail-chart > .daily-trend { margin-block-start: .75rem; }
++ .daily-detail-chart .daily-trend-plot, .daily-detail-chart .daily-trend-plot svg { height: 240px; }
++}
++@container wellness (min-width: 20rem) and (max-width: 42rem) {
++ .daily-detail-chart-heading { grid-template-columns: minmax(0,1fr) 156px; }
++ .daily-detail-reading { grid-column: 1; grid-row: 1; }
++ .daily-detail-controls .wellness-date-row { grid-column: 2; grid-row: 1; align-self: center; }
++ .daily-detail-controls .wellness-date { display: grid; grid-template-columns: 44px 1fr 44px; }
++ .daily-detail-controls .wellness-date-picker { grid-column: 1 / -1; grid-row: 1; min-height: 44px; }
++ .daily-detail-controls .wellness-date > button:first-child { grid-column: 1; grid-row: 2; }
++ .daily-detail-controls .wellness-date > button:last-child { grid-column: 3; grid-row: 2; }
++}
++@media (max-width:760px) {
++ .main-shell:has(.daily-health-detail) > .topbar { min-height: 44px; height: 44px; }
++ .daily-health-detail .health-heading h1 { font-size: 1.375rem; }
++ .daily-health-detail .health-navigation { gap: .25rem; }
++ .daily-health-detail .health-heading { gap: .125rem; }
++ .daily-health-detail .daily-detail-links { gap: 0; }
++ .daily-health-detail .daily-detail-links > a { font-size: .8125rem; gap: .25rem; }
++}
++
++@container wellness (max-width: 42rem) {
++ .daily-detail-chart-heading { row-gap: .25rem; }
++ .daily-detail-reading > strong { font-size: 3.5rem; }
++ .daily-detail-controls .health-period { margin-block-start: .5rem; }
++}
++@container wellness (min-width: 20rem) and (max-width: 42rem) {
++ .daily-detail-chart-heading { grid-template-columns: minmax(0,1fr) 142px; }
++ .daily-detail-reading { display: contents; }
++ .daily-detail-reading > time { grid-column: 1; grid-row: 1; margin: 0; }
++ .daily-detail-reading > strong { grid-column: 1; grid-row: 2; }
++ .daily-detail-reading > p { grid-column: 1 / -1; grid-row: 3; margin: .25rem 0 0; }
++ .daily-detail-reading > span { grid-column: 1; }
++ .daily-detail-controls .wellness-date-row { grid-column: 2; grid-row: 1 / 3; }
++ .daily-detail-controls .health-period { grid-column: 1 / -1; grid-row: 4; }
++}
++@media (max-width:760px) {
++ /* The page header owns Back and health actions; Today remains in the tab bar. */
++ .main-shell:has(.daily-health-detail) > .topbar:not(.requires-reauth) { display: none; }
++}
++
++.daily-detail-controls .health-period-compact-select { display: none; }
++@container wellness (max-width: 19.99rem) {
++ .daily-detail-chart { padding: .75rem; }
++ .daily-detail-chart-heading { grid-template-columns: minmax(0,1fr) 90px; column-gap: .5rem; row-gap: .25rem; }
++ .daily-detail-reading { display: contents; }
++ .daily-detail-reading > time { grid-column: 1; grid-row: 1; margin: 0; }
++ .daily-detail-reading > strong { grid-column: 1; grid-row: 2; font-size: 3.1rem; }
++ .daily-detail-reading > p { grid-column: 1 / -1; grid-row: 3; margin: .25rem 0; font-size: .75rem; }
++ .daily-detail-reading > span { grid-column: 1; }
++ .daily-detail-controls .wellness-date-row { grid-column: 1 / -1; grid-row: 4; }
++ .daily-detail-controls .health-period { grid-column: 2; grid-row: 1 / 3; align-self: center; margin: 0; }
++ .daily-detail-controls .health-period-compact-select { display: block; min-height: 44px; width: 100%; padding: .5rem; color: var(--ink); background: var(--raised); border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: .875rem; }
++ .daily-detail-chart-heading .daily-detail-controls .health-period > .daily-detail-range { display: none; }
++ .daily-detail-controls .health-period:has(.health-period-custom) { grid-column: 1 / -1; grid-row: 4; }
++ .daily-detail-chart-heading:has(.health-period-custom) .wellness-date-row { grid-row: 5; }
++ .daily-detail-chart > .daily-trend { margin-block-start: .25rem; }
++ .daily-detail-chart .daily-trend-plot, .daily-detail-chart .daily-trend-plot svg { height: 180px; }
++}
++@media (max-width:360px) {
++ .daily-health-detail .health-heading h1 { font-size: 1.125rem; white-space: nowrap; }
++}
+--- a/apps/web/src/components/HealthPeriod.tsx
++++ b/apps/web/src/components/HealthPeriod.tsx
+@@ -6,12 +6,13 @@
+ import './HealthPeriod.css';
+ 
+ export type HealthPeriodValue={days:string;from:string;to:string};
+-export function HealthPeriod({days,from,to,onChange,extended=false,allowAll=true}:{days:string;from:string;to:string;onChange:(value:HealthPeriodValue)=>void;extended?:boolean;allowAll?:boolean}){
++export function HealthPeriod({days,from,to,onChange,extended=false,allowAll=true,compact=false}:{days:string;from:string;to:string;onChange:(value:HealthPeriodValue)=>void;extended?:boolean;allowAll?:boolean;compact?:boolean}){
+     const [draft,setDraft]=React.useState({from,to});
+     React.useEffect(()=>setDraft({from,to}),[from,to]);
+     const select=(value:string)=>onChange(value==='custom'?{days:value,from:from||to||today(),to:to||today()}:value==='all'?{days:value,from:'',to:''}:{days:value,from:dayMove(to||today(),1-Number(value)),to:to||today()});
+     const valid=validDate(draft.from)&&validDate(draft.to)&&draft.from<=draft.to&&draft.to<=today();
+     return <div className="health-period">
++        {compact&&<select className="health-period-compact-select" aria-label={c('趨勢期間','Trend range','推移期間')} value={days} onChange={e=>select(e.target.value)}>{['7','28','90'].map(value=><option value={value} key={value}>{value} {c('天','days','日')}</option>)}<option value="custom">{c('自訂','Custom','期間指定')}</option></select>}
+         <div className="daily-detail-range" role="group" aria-label={c('趨勢期間','Trend range','推移期間')}>
+             {['7','28','90'].map(value=><button type="button" key={value} aria-pressed={days===value} onClick={()=>select(value)}>{value} {c('天','days','日')}</button>)}
+             <button type="button" aria-pressed={days==='custom'} onClick={()=>select('custom')}>{c('自訂','Custom','期間指定')}</button>
+--- a/tests/health-trend-selection.browser.py
++++ b/tests/health-trend-selection.browser.py
+@@ -32,11 +32,16 @@
+     def restored():
+         expect(page.locator('.daily-detail-reading time')).to_have_attribute('datetime', selected)
+         expect(page.locator('.daily-detail-reading strong')).to_have_text(value)
+-        expect(page.get_by_role('button', name='自訂' if period == 'custom' else period + ' 天', exact=True)).to_have_attribute('aria-pressed', 'true')
++        if width < 360:
++            expect(page.get_by_role('combobox', name='趨勢期間', exact=True)).to_have_value(period)
++        else:
++            expect(page.get_by_role('button', name='自訂' if period == 'custom' else period + ' 天', exact=True)).to_have_attribute('aria-pressed', 'true')
+         query = parse_qs(page.url.split('?', 1)[1])
+         assert query['selected'] == [selected] and query['days'] == [period], query
+     def sleep_opened():
+         expect(page.get_by_role('heading', name='睡眠', exact=True)).to_be_visible()
++        expect(page.get_by_role('button', name='記錄睡眠', exact=True)).to_be_visible()
++        expect(page.locator('.body-record-heading')).to_be_hidden()
+         expect(page.locator('.sleep-history h3')).to_have_count(0 if missing else 1)
+         if not missing:
+             expect(page.locator('.sleep-history h3')).to_have_text(selected)
+@@ -55,7 +60,9 @@
+     if width < 800:
+         page.get_by_role('link', name='查看這晚睡眠', exact=True).click()
+         sleep_opened()
+-        page.get_by_role('button', name='返回', exact=True).click()
++        expect(page.locator('.main-shell > .topbar')).to_be_hidden()
++        page.get_by_role('link', name='返回', exact=True).focus()
++        page.keyboard.press('Enter')
+         restored()
+     page.reload()
+     restored()
+@@ -106,6 +113,40 @@
+             if metric != 'recovery':
+                 query = parse_qs(urlparse(page.get_by_role('link', name='量測明細', exact=True).get_attribute('href').lstrip('#')).query)
+                 assert query['from'] == query['to'] == [SELECTED], query
++                assert query['metric'] == ['night_hrv' if metric == 'hrv' else 'rhr'], query
++                if metric == 'hrv':
++                    selected_value=page.locator('.daily-detail-reading strong').inner_text().split()[0]
++                    page.get_by_role('link', name='量測明細', exact=True).click()
++                    expect(page.locator('.body-trends')).to_contain_text(selected_value)
++                    title_fit = page.locator('.health-title-select').evaluate('''el => {
++                        const css=getComputedStyle(el), canvas=document.createElement('canvas'), c=canvas.getContext('2d');
++                        c.font=css.font;
++                        return {width:el.getBoundingClientRect().width,needed:c.measureText(el.selectedOptions[0].text).width+parseFloat(css.paddingLeft)+parseFloat(css.paddingRight)};
++                    }''')
++                    assert title_fit['width'] >= title_fit['needed'], title_fit
++                    menu=page.locator('.health-more > summary')
++                    menu.click()
++                    expect(page.get_by_role('button', name='裝置與同步', exact=True)).to_be_visible()
++                    expect(page.get_by_role('button', name='開啟教練', exact=True)).to_be_visible()
++                    page.keyboard.press('Escape')
++                    expect(menu).to_be_focused()
++                    if width == 320:
++                        for label, dialog_name in [('裝置與同步', '資料同步'), ('開啟教練', '教練')]:
++                            menu.click()
++                            page.get_by_role('button', name=label, exact=True).click()
++                            dialog=page.get_by_role('dialog', name=dialog_name, exact=True)
++                            expect(dialog).to_be_visible()
++                            page.keyboard.press('Escape')
++                            expect(dialog).to_be_hidden()
++                            expect(menu).to_be_focused()
++                    expect(page.locator('.body-reading-period > summary')).to_contain_text(SELECTED.replace('-', '/'))
++                    page.locator('.body-reading-period > summary').click()
++                    expect(page.locator('.body-reading-period .health-period')).to_be_visible()
++                    page.keyboard.press('Escape')
++                    expect(page.locator('.body-reading-period .health-period')).to_be_hidden()
++                    expect(page.locator('.body-reading-period > summary')).to_be_focused()
++                    page.get_by_role('link', name='返回', exact=True).click()
++
+ 
+             verify_return(page, slider, SELECTED, '28', width)
+ 
+@@ -129,9 +170,15 @@
+             assert 'selected=' not in page.url
+             assert page.evaluate('history.length') == history_length
+ 
+-            page.get_by_role('button', name='7 天', exact=True).click()
++            if width < 360:
++                page.get_by_role('combobox', name='趨勢期間', exact=True).select_option('7')
++            else:
++                page.get_by_role('button', name='7 天', exact=True).click()
+             expect(slider).to_have_attribute('aria-valuemax', '6')
+-            page.get_by_role('button', name='90 天', exact=True).click()
++            if width < 360:
++                page.get_by_role('combobox', name='趨勢期間', exact=True).select_option('90')
++            else:
++                page.get_by_role('button', name='90 天', exact=True).click()
+             expect(slider).to_have_attribute('aria-valuemax', '89')
+             slider.press('Home')
+             expect(page.locator('.daily-detail-reading time')).to_have_attribute('datetime', MISSING)
+@@ -166,4 +213,4 @@
+     browser.close()
+ 
+ (OUT / 'health-trend-selection-results.json').write_text(json.dumps(results, ensure_ascii=False, indent=2))
+-print('PASS: 9 metric/viewport and 3 range cases, direct reload, browser Back/Forward, both app Back controls, no added point-selection history')
++print('PASS: 9 metric/viewport and 3 range cases, direct reload, browser Back/Forward, contextual app Back and keyboard return, no added point-selection history')
+--- a/apps/web/src/pages/Body.tsx
++++ b/apps/web/src/pages/Body.tsx
+@@ -528,10 +528,12 @@
+         const metricTitle=(code:string,label:string)=>({hrv:'HRV',rhr:c('靜息心率','Resting HR','安静時心拍数'),heart_rate:c('心率','Heart rate','心拍数'),respiratory_rate:c('呼吸','Respiration','呼吸数'),skin_temperature:c('皮溫','Skin temp.','皮膚温度'),temperature:c('體溫','Temperature','体温'),spo2:c('血氧','SpO₂','血中酸素'),recovery_score:c('恢復分數','Recovery','回復'),strain:c('負荷','Strain','負荷')} as Record<string,string>)[code]||label;
+         const returnTo=new URLSearchParams((typeof location==='undefined'?'':location.hash).split('?')[1]||'').get('returnTo');
+         const backHref=tab==='recovery'?'/body/recovery?date='+(to||today()):returnTo&&(returnTo.startsWith('/body/night?')||returnTo.startsWith('/body/recovery?'))?returnTo:undefined;
+-        return <div className={'body-page body-page-' + tab}><HealthNavigation active={tab} titleControl={tab==='vitals'?<select className="health-title-select" aria-label={t('指標')} value={metric} onChange={e=>this.change({metric:e.target.value})}>{available.map(([code,label])=><option key={code} value={code}>{metricTitle(code,label)}</option>)}</select>:undefined} headerActions={tab==='vitals'?<button className="health-tool" type="button" aria-label={t('新增量測')} onClick={add}><Icon name="plus" size={20}/></button>:undefined} title={tab==='recovery'?c('訓練恢復','Training recovery','トレーニング回復分析'):tab==='vitals'?defs.find(d=>d[0]===metric)?.[1]:undefined} backHref={backHref} day={to||today()} onDevice={()=>ctx.modal('資料同步',<HealthDeviceStatus ctx={ctx}/>)}/><div className="body-record-heading">{tab!=='recovery'&&tab!=='vitals'&&<Button kind="primary" onClick={add}><Icon name="plus"/>{tab==='sleep'?'記錄睡眠':tab==='journal'?'記日誌':tab==='grip'?'記錄握力':'新增量測'}</Button>}</div>
++        const readingContext=Boolean(backHref&&(tab==='vitals'||tab==='sleep')&&from===to&&from);
++        const periodControl=<HealthPeriod days={days} from={from} to={to} extended allowAll={!scope} onChange={value=>this.change({...value,rangeFromChart:false})}/>;
++        return <div className={'body-page body-page-' + tab+(backHref?' body-context-detail':'')}><HealthNavigation active={tab} compactActions={Boolean(backHref)} titleControl={tab==='vitals'?<select className="health-title-select" aria-label={t('指標')} value={metric} onChange={e=>this.change({metric:e.target.value})}>{available.map(([code,label])=><option key={code} value={code}>{metricTitle(code,label)}</option>)}</select>:undefined} headerActions={tab==='vitals'||(readingContext&&tab==='sleep')?<button className="health-tool" type="button" aria-label={t(tab==='sleep'?'記錄睡眠':'新增量測')} onClick={add}><Icon name="plus" size={20}/></button>:undefined} title={tab==='recovery'?c('訓練恢復','Training recovery','トレーニング回復分析'):tab==='vitals'?defs.find(d=>d[0]===metric)?.[1]:undefined} backHref={backHref} day={to||today()} onDevice={()=>ctx.modal('資料同步',<HealthDeviceStatus ctx={ctx}/>)}/><div className="body-record-heading">{tab!=='recovery'&&tab!=='vitals'&&!(readingContext&&tab==='sleep')&&<Button kind="primary" onClick={add}><Icon name="plus"/>{tab==='sleep'?'記錄睡眠':tab==='journal'?'記日誌':tab==='grip'?'記錄握力':'新增量測'}</Button>}</div>
+             {tab !== 'recovery' && <div className="body-controls" data-body-controls>
+                 {tab==='measurements'&&<div className="body-data-picker"><label className="body-measurement-select"><span>{t('指標')}</span><select aria-label={t('指標')} data-ux-action="choose_health_metric" value={metric} onChange={e=>this.change({metric:e.target.value})}>{available.map(d=><option key={d[0]} value={d[0]}>{d[1]}</option>)}</select></label></div>}
+-                <div className="body-range-row"><HealthPeriod days={days} from={from} to={to} extended allowAll={!scope} onChange={value=>this.change({...value,rangeFromChart:false})}/><BodyActions>
++                <div className="body-range-row">{readingContext?<details className="body-reading-period" onKeyDown={event=>{if(event.key==='Escape'){event.preventDefault();event.currentTarget.open=false;event.currentTarget.querySelector('summary')?.focus();}}}><summary><Icon name="calendar" size={16}/>{from.replaceAll('-','/')}</summary>{periodControl}</details>:periodControl}<BodyActions>
+                     <Button kind="text" onClick={() => ctx.modal(t('匯入身體 CSV'), <HealthImport ctx={ctx} kind={tab === 'sleep' ? 'sleep' : tab === 'journal' ? 'body_journal' : 'health'}/>)}>{t('匯入 CSV')}</Button>
+                     {tab === 'journal' && <BodyQuestionsButton ctx={ctx}/>}
+                     {tab === 'measurements' && <Button kind="text" onClick={() => ctx.modal(t('自訂量測項目'), <form onSubmit={async e => { e.preventDefault(); const d = formData(e.currentTarget); await ctx.write('metrics', { code: String(d.code), label: d.label, unit: d.unit }); ctx.close(); }}><Field label={t('代碼（英文或自訂識別）')} name="code" required/><Field label={t('顯示名稱')} name="label" required/><Field label={t('單位')} name="unit" required/><div className="form-actions"><Button kind="primary" type="submit">{t('新增指標')}</Button></div></form>)}>{t('自訂項目')}</Button>}
+--- a/apps/web/src/pages/Body.css
++++ b/apps/web/src/pages/Body.css
+@@ -155,3 +155,16 @@
+ .body-record-heading{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:.5rem 0 1rem}.body-record-heading h2{font-size:1rem;margin:0}.body-page .health-navigation{margin-bottom:.5rem}.body-page-sleep .body-range-row{margin:.3rem 0}.body-page-sleep .body-controls{margin-bottom:.75rem}.sleep-history{display:grid;gap:0;min-width:0}.sleep-history .sleep-session-heading h3{font-size:.875rem}.sleep-history .sleep-session-heading>.sleep-source-picker{max-width:40%}
+ .modal-content>.body-record-form>.form-actions{position:sticky;bottom:-1.5rem;z-index:5;background:var(--surface);padding:1rem 0;margin-top:1.25rem;border-top:1px solid var(--line);box-shadow:0 -10px 16px var(--surface)}
+ @media(max-width:600px){.body-page .health-heading h1{font-size:1.75rem}.body-record-heading>.btn{font-size:.8125rem}.modal-content>.body-record-form>.form-actions{bottom:-1rem;padding-bottom:max(.85rem,env(safe-area-inset-bottom))}}
++
++
++/* A selected-night destination keeps the reading ahead of optional range editing. */
++.body-context-detail .body-record-heading:empty { display:none; }
++.body-reading-period { flex:1; min-width:0; }
++.body-reading-period > summary { display:flex; align-items:center; gap:.5rem; width:max-content; min-height:44px; padding:.5rem .75rem; border:1px solid var(--line); border-radius:8px; color:var(--ink); cursor:pointer; }
++.body-reading-period[open] > summary { margin-bottom:.75rem; }
++.body-reading-period > .health-period { width:100%; }
++@media(max-width:760px) {
++ .main-shell:has(.body-context-detail) > .topbar:not(.requires-reauth) { display:none; }
++ .body-context-detail .body-range-row { align-items:flex-start; }
++ .body-context-detail .health-heading { gap:.125rem; }
++}
+--- a/apps/web/src/components/HealthNavigation.tsx
++++ b/apps/web/src/components/HealthNavigation.tsx
+@@ -4,17 +4,32 @@
+ import {coachText as c} from '../lib/coach-copy.ts';
+ import './HealthNavigation.css';
+ const healthLabels=():Record<string,string>=>({today:c('健康','Health','健康'),activity:c('活動','Activity','活動'),grip:c('握力','Grip','握力'),vitals:c('生理指標','Vitals','生理指標'),measurements:c('身體量測','Body measurements','身体測定'),sleep:c('睡眠','Sleep','睡眠'),journal:c('身體與生活','Daily journal','体調と生活'),recovery:c('恢復','Recovery','回復'),'journal-impact':c('生活影響','Lifestyle impact','生活の影響'),healthspan:c('長期健康','Long-term health','長期的な健康'),night:c('夜間生理','Night physiology','夜間の生理指標')});
+-export function HealthNavigation({active,title,day=today(),onProfile,onDevice,actions,children,backHref,titleControl,headerActions}:{active:string;title?:string;day?:string;onProfile?:()=>void;onDevice?:()=>void;actions?:React.ReactNode;children?:React.ReactNode;backHref?:string;titleControl?:React.ReactNode;headerActions?:React.ReactNode}){
++export function HealthNavigation({active,title,day=today(),onProfile,onDevice,actions,children,backHref,titleControl,headerActions,compactActions=false}:{active:string;title?:string;day?:string;onProfile?:()=>void;onDevice?:()=>void;actions?:React.ReactNode;children?:React.ReactNode;backHref?:string;titleControl?:React.ReactNode;headerActions?:React.ReactNode;compactActions?:boolean}){
+     const labels=healthLabels(),menu=React.useRef<HTMLDetailsElement>(null);
+     const close=()=>{if(menu.current)menu.current.open=false;};
+     React.useEffect(close,[active,day]);
++    React.useEffect(()=>{
++        if(!compactActions||!menu.current)return;
++        const node=menu.current;
++        // The launcher may disappear when its dialog opens; keep a visible native return target.
++        const launch=(event:MouseEvent)=>{
++            if(event.target instanceof Element&&event.target.closest('button')){
++                close();node.querySelector('summary')?.focus();
++            }
++        };
++        node.addEventListener('click',launch,true);
++        return()=>node.removeEventListener('click',launch,true);
++    },[compactActions]);
++
+     React.useEffect(()=>{const outside=(e:PointerEvent)=>{if(!menu.current?.contains(e.target as Node))close();};document.addEventListener('pointerdown',outside);return()=>document.removeEventListener('pointerdown',outside);},[]);
+     return <div className={'health-navigation'+(actions?' health-navigation--dated':'')}>
+         <header className="health-heading">{active!=='today'&&<a className="health-back" href={'#'+(backHref||'/body/today?date='+day)} aria-label={backHref?c('返回','Back','戻る'):c('返回健康','Back to health','健康に戻る')}><Icon name="arrow" size={20}/></a>}<h1>{titleControl||title||labels[active]||c('健康','Health','健康')}</h1></header>
+-        <div className="health-tools">{headerActions}<span className="page-coach-anchor" id="page-coach-anchor"/>
+-            {onDevice?<button className="health-tool" type="button" onClick={onDevice} aria-label={c('裝置與同步','Devices & sync','デバイスと同期')}><Icon name="watch" size={20}/></button>:<a className="health-tool" href="#/settings/galaxy-watch" aria-label={c('裝置與同步','Devices & sync','デバイスと同期')}><Icon name="watch" size={20}/></a>}
++        <div className="health-tools">{headerActions}{!compactActions&&<span className="page-coach-anchor" id="page-coach-anchor"/>}
++            {!compactActions&&(onDevice?<button className="health-tool" type="button" onClick={onDevice} aria-label={c('裝置與同步','Devices & sync','デバイスと同期')}><Icon name="watch" size={20}/></button>:<a className="health-tool" href="#/settings/galaxy-watch" aria-label={c('裝置與同步','Devices & sync','デバイスと同期')}><Icon name="watch" size={20}/></a>)}
+             <details ref={menu} className="health-more" onKeyDown={e=>{if(e.key==='Escape'){close();menu.current?.querySelector('summary')?.focus();}}}><summary aria-label={c('健康功能','Health menu','健康メニュー')}><Icon name="more" size={20}/></summary>
+                 <nav aria-label={c('健康功能','Health menu','健康メニュー')} onClick={close}>
++                    {compactActions&&<><span className="page-coach-anchor" id="page-coach-anchor"/>{onDevice?<button type="button" onClick={onDevice}><Icon name="watch" size={20}/>{c('裝置與同步','Devices & sync','デバイスと同期')}</button>:<a href="#/settings/galaxy-watch"><Icon name="watch" size={20}/>{c('裝置與同步','Devices & sync','デバイスと同期')}</a>}</>}
++
+                     {Object.entries(labels).filter(([key])=>key!=='night').map(([key,label])=><a key={key} href={'#/body/'+key+'?date='+day} aria-current={active===key?'page':undefined}>{label}</a>)}
+                     {onProfile&&<button type="button" onClick={onProfile}>{c('個人資料','Profile','プロフィール')}</button>}
+                     <a href="#/settings/preferences">{c('資料來源','Data sources','データソース')}</a>{children}
+--- a/apps/web/src/components/HealthNavigation.css
++++ b/apps/web/src/components/HealthNavigation.css
+@@ -3,3 +3,9 @@
+ .health-tools .page-coach-anchor:not(:empty){min-inline-size:2.75rem}
+ 
+ .health-heading h1{min-width:0}.health-title-select{min-height:44px;max-width:100%;width:auto;padding:.2rem 1.5rem .2rem 0;border:0;background-color:transparent;font-size:inherit;font-weight:650;letter-spacing:inherit;color:var(--ink)}.body-page-vitals .body-record-heading:empty{display:none}.body-page-vitals .health-navigation{margin-bottom:1rem}
++
++/* Contextual record menus retain global tools without squeezing the reading title. */
++.health-more>nav :is(a,button){gap:.6rem}
++.health-more>nav .page-coach-anchor,.health-more>nav .page-coach-launcher{display:flex;width:100%;max-width:none}
++.health-more>nav .page-coach-anchor .btn.icon.page-coach-button{display:flex;inline-size:100%;border:0;background:none;box-shadow:none;min-height:44px;border-radius:6px;padding:.55rem .75rem;color:var(--ink)}
++.health-more>nav .page-coach-button::after{content:attr(aria-label);font-size:.875rem;white-space:nowrap}

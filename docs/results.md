@@ -1,28 +1,27 @@
 # Measured results
 
-**19 workflow, 4 quality, and 4 Arena/case report checks passed (27 total).** The workflow run recorded 0 application console or uncaught page errors.
+**21 core workflow checks, 12 quality checks, and 4 Arena-report checks passed.** The core run recorded zero application console or uncaught page errors.
 
-The three designed examples use the same app, original sample data, available features, selected item, initial scroll, and viewport within each before/after pair. The [real product studies](cases/index.html) follow changes to existing apps; [Arena](arena/index.html) records independent agent generations. See the [evaluation standard](evaluation-standard.md) for their methods and acceptance gates.
+The redesigned examples use the same original data, available features, selected item, initial scroll and viewport within each pair. The improved version also changes visual composition and reading typography. The [real product studies](cases/index.html) record applied changes in existing apps; [Arena](arena/index.html) keeps independent generations and later development iterations distinct.
 
-[Interactive demo](https://susuky.github.io/productive-ui/) · [Raw measurements](measurements.json) · [Raw quality checks](quality-checks.json) · [Workflow script](../scripts/verify-demo.mjs) · [Quality script](../scripts/verify-quality.mjs)
+[Interactive demo](https://susuky.github.io/productive-ui/) · [Raw measurements](measurements.json) · [Quality checks](quality-checks.json) · [Design review rubric](design-quality-rubric.md)
 
 ## Desktop
 
-Measured at **1440 × 900 CSS px**, device scale factor 1, reduced motion, and fresh browser contexts. Chrome 152.0.7977.82; measurement run **2026-12-03T17:09:42.405Z**.
+Actual run: **2026-12-04T05:54:37.123Z**, browser **152.0.7977.82**, **1440 × 900 CSS px**, `embed=1`, scale factor 1, reduced motion, fresh contexts.
 
 | Measurement | Before | After |
 |---|---:|---:|
 | Inbox: fully visible conversations | 4 | 8 |
-| Inbox: workspace height (px) | 616.61 | 838 |
-| Inbox: workspace share of viewport height (%) | 68.51 | 93.11 |
-| Inbox: workspace share of viewport area (%) | 59.47 | 82.89 |
-| Editor: body text area height (px) | 471.61 | 662.81 |
-| Editor: workspace height (px) | 677.61 | 838 |
+| Inbox: workspace height | 616.61 px | 840 px |
+| Inbox: message text | 14 px | 15 px |
+| Editor: text area height | 459.61 px | 622 px |
+| Editor: text size | 15 px | 17 px |
 | Editor: fully visible note rows | 5 | 6 |
-| Analytics: fully visible daily-result rows | 0 | 5 |
-| Analytics: workspace height (px) | 616.61 | 789 |
+| Analytics: fully visible daily-result rows | 0 | 4 |
+| Analytics: data text | 13 px | 13 px |
 
-The editor text area grows **40.5%** and the inbox workspace grows **35.9%**. The main reading sizes match within each pair: inbox messages **14 px**, editor text **15 px**, and analytics table data **13 px**. Framing and control placement account for the additional working area.
+The editor gives prose a constrained reading width, larger serif text and a rendered Markdown preview. Inbox separates list scanning from reading and replying. The chart uses the available width, preserves missing observations as gaps, and retains matching export data.
 
 ### Inbox
 
@@ -44,19 +43,19 @@ The editor text area grows **40.5%** and the inbox workspace grows **35.9%**. Th
 
 ## Mobile
 
-At **390 × 844**, the first detail pane is open for Inbox and Editor. All three layouts have zero horizontal page overflow. Analytics data text is **13 px**, matching desktop.
+At **390 × 844**, Inbox and Editor show their first detail. All three layouts have zero horizontal page overflow. At320×568 the complete trend is visible in the first frame, followed by summary and detail.
 
-| Metric | Inbox | Editor | Analytics |
+| Measurement | Inbox | Editor | Analytics |
 |---|---:|---:|---:|
-| Visible workspace height (px) | 788 | 788 | 744 |
-| Workspace height share (%) | 93.36 | 93.36 | 88.15 |
-| Page overflow (px) | 0 | 0 | 0 |
+| Visible workspace height | 790 px | 790 px | 746 px |
+| Workspace height share | 93.60% | 93.60% | 88.39% |
+| Main reading/data size | 15 px | 17 px | 13 px |
 
 | Inbox | Editor | Analytics |
 |---|---|---|
-| ![Mobile inbox](assets/inbox-mobile.png) | ![Mobile editor](assets/editor-mobile.png) | ![Mobile analytics](assets/analytics-mobile.png) |
+| ![Phone inbox](assets/inbox-mobile.png) | ![Phone editor](assets/editor-mobile.png) | ![Phone analytics](assets/analytics-mobile.png) |
 
-## Workflow checks
+## Core workflow checks
 
 - [x] desktop comparison screenshots and clipped workspace measurements
 - [x] mobile screenshots at 390 × 844
@@ -67,6 +66,8 @@ At **390 × 844**, the first detail pane is open for Inbox and Editor. All three
 - [x] editor: saving B and an inbox draft leaves A unsaved
 - [x] storage failure: editor remains unsaved and reply draft survives
 - [x] storage failure: archive and undo show accurate in-tab feedback
+- [x] editor: preview, outline, edit and keyboard save preserve the document
+- [x] review regressions: narrow titles, reachable feedback and a visible mobile trend
 - [x] analytics: 7/14/30 days, summary values, missing observation, CSV export
 - [x] mobile: inbox and editor list → detail → back; analytics controls
 - [x] inbox: search selects matching thread and clearing restores the list
@@ -78,28 +79,43 @@ At **390 × 844**, the first detail pane is open for Inbox and Editor. All three
 - [x] responsive: 320, 390-short, 768, 1024 and 1440 px workspaces
 - [x] no application console errors
 
-Responsive checks exercise all three improved layouts at 320 × 568, 390 × 480, 768 × 768, 1024 × 600, and 1440 × 900. They check the primary action's visible bounds and horizontal page overflow. The composition check uses browser events; native IME and software-keyboard testing uses the target device.
+The responsive operations cover 320 × 568, 390 × 480, 768 × 768, 1024 × 600 and 1440 × 900. They exercise the primary action and check actual viewport bounds. The preview regression edits Markdown, checks semantic rendered text, follows an outline link, saves with the keyboard and reloads the original source.
 
 ## Quality checks
 
-Quality run **2026-12-03T17:09:52.637Z**, Chrome 152.0.7977.82:
-
+- [x] workspace separates clipped geometry from sampled overlay obstruction
+- [x] sticky chrome blocks a record whose box is fully inside the scrollport
+- [x] opacity, inert state and closed details retain their distinct meanings
+- [x] image alternatives and hidden referenced labels name controls
+- [x] hidden decoration and unlabelled field values do not become control names
+- [x] ARIA tabs and other interactive roles receive target-size checks
+- [x] pointer-transparent paint is explicitly outside hit-test coverage
 - [x] auditor finds known failures and accepts readable text
+- [x] collapsed disclosures exclude hidden content from audits and visible records
 - [x] contrast and data readability across all demo scenes
 - [x] Reset shares a toolbar line with the layout controls on phones
 - [x] mobile formatting controls keep 44px hit areas without overflow
 
-The scene gates check supported text contrast, control names, and page overflow at 1440 × 900 and 390 × 640. Analytics data text must be at least 13 px. Mobile formatting actions must retain 44 px hit areas, and Reset shares the layout-control row. The [raw audit](quality-checks.json) also retains smaller-text observations and manual paint cases with their selectors and thresholds.
+The quality suite includes known-failure fixtures for the browser measurement functions and rendered checks on all three scenes. It exercises clipping, overlays, sticky obstruction, hidden disclosures, opacity, inert state, accessible naming, interactive roles, supported contrast, data type size, and phone controls. Raw observations retain thresholds and unsupported paint cases.
 
-## Arena and case report checks
+## Further case evidence
 
-The [report runner](../scripts/verify-arena.mjs) verifies offline loading, all published runs, result downloads, desktop and short-phone layouts, case viewport controls, passing-only blind pairing, desktop/phone selection, local votes and vote export. [Raw report checks](arena/report-checks.json).
+| Artifact | Current evidence |
+|---|---|
+| Margin | [Original 17-check comparison](studies/checks.json), [v0.7 journeys and audits](studies/margin/v07/verification.json), [design record](studies/margin/v07/notes.md) |
+| Release queue | [11/11 original evaluator](arena/runs/queue-productive-ui-v07-1.json), [16 implementation scenarios](arena/notes/queue-v07-verification.json) |
+| Six existing apps | [Responsive comparison viewer](cases/index.html), each with matched source, screenshots, actual workflows and iteration notes |
+| Squoosh | [Applied upstream refinement](studies/squoosh/index.html), source patch, real downloads and replay instructions |
+| Case viewer | [Dimensions, adaptive entry, comparison divider, keyboard and reload](cases/product-checks.json) |
+| Installation | [Actual isolated project installation](installation-check.json) |
 
 ## Method
 
-The [portable workspace meter](../skills/productive-ui/scripts/measure-workspace.mjs) clips visible bounds to the viewport and scrolling ancestors and counts complete records in the selected workspace. Text geometry and font sizes come from computed styles. The [interface audit](../skills/productive-ui/scripts/audit-interface.mjs) observes rendered text, including form values, placeholders, selected options, and SVG labels. [Measurement recipes](../skills/productive-ui/references/measure.md) · [Audit recipe](../skills/productive-ui/references/accessibility.md#browser-audit-recipe).
+The [workspace meter](../skills/productive-ui/scripts/measure-workspace.mjs) clips the selected work region and rows to the viewport and scrolling ancestors. The [interface audit](../skills/productive-ui/scripts/audit-interface.mjs) inspects rendered text, controls, names, targets, supported contrast and overflow. Workflow assertions verify the actual user outcome. The [design rubric](design-quality-rubric.md) records visual judgment separately.
 
-For the historical v0.1.0 → v0.2.0 comparison, see the [release review](review.md).
+The [Arena report checks](arena/report-checks.json) cover offline report loading, all published runs, downloads, desktop and short-phone layouts, case controls, eligible blind comparisons and local vote export. Historical source and failures remain published with their respective revisions.
+
+For the earlier v0.1.0 → v0.2.0 comparison, read the [historical release review](review.md).
 
 ## Reproduce
 
@@ -108,6 +124,9 @@ npm install --ignore-scripts --package-lock=false
 npx playwright install chromium
 BROWSER_CHANNEL=chromium npm test
 python3 scripts/check.py
+python3 scripts/build-media.py
 ```
 
-The default browser is installed Chrome. Tests start a temporary local server, record screenshots and observations, and exit nonzero on a failed gate. See [GitHub Actions](https://github.com/susuky/productive-ui/actions/workflows/check.yml) and [contribution requirements](../CONTRIBUTING.md).
+The default browser is installed Chrome. Each browser suite starts its own local server or direct-file context and exits nonzero on a failed check. External-app studies include their own source, fixture, build and replay instructions.
+
+[GitHub Actions](https://github.com/susuky/productive-ui/actions/workflows/check.yml) · [Contribute](../CONTRIBUTING.md)

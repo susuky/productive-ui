@@ -4,11 +4,11 @@ window.productiveEvidence = {
     "label": "complete conversations visible"
   },
   "editor": {
-    "value": "+40.5%",
+    "value": "+35.3%",
     "label": "document text area"
   },
   "analytics": {
-    "value": "0 → 5",
+    "value": "0 → 4",
     "label": "complete daily result rows visible"
   }
 };

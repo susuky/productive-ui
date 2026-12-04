@@ -1,0 +1,175 @@
+--- a/src/lib/useWorkspaceLayout.ts
++++ b/src/lib/useWorkspaceLayout.ts
+@@ -15,7 +15,7 @@
+ function readLayout(): WorkspaceLayout {
+   const defaults: WorkspaceLayout = {
+     navHidden: localStorage.getItem("kanso-nav-hidden") === "true",
+-    listHidden: localStorage.getItem("kanso-list-hidden") === "true",
++    listHidden: localStorage.getItem("kanso-list-hidden") !== "false",
+     focusMode: false, headerCollapsed: localStorage.getItem("kanso-header-collapsed") === "true",
+     navWidth: Number(localStorage.getItem("kanso-nav-width")) || 216,
+     listWidth: Number(localStorage.getItem("kanso-list-width")) || 278,
+--- a/src/components/DatabaseEditor.tsx
++++ b/src/components/DatabaseEditor.tsx
+@@ -2011,7 +2011,7 @@
+             }}>
+             {viewChoices.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+           </select>
+-          {availableViews.length > 0 && !locked && <details className="db-view-add" onKeyDown={(event) => {
++          {(!narrow || innerWidth > 760) && availableViews.length > 0 && !locked && <details className="db-view-add" onKeyDown={(event) => {
+             if (event.key === "Escape") {
+               event.currentTarget.open = false;
+               event.currentTarget.querySelector("summary")?.focus();
+@@ -2030,7 +2030,29 @@
+         {narrow && innerWidth <= 760 && view === "table" && <button className="db-mobile-mode" aria-label={mobileTable ? "目前為表格，切換為記錄" : "目前為記錄，切換為表格"} title={mobileTable ? "目前為表格，切換為記錄" : "目前為記錄，切換為表格"} onClick={() => changeMobileMode(!mobileTable)}>
+           {mobileTable ? <List size={17}/> : <Table2 size={17}/>}
+         </button>}
+-        <div className="db-actions">
++        <details className="db-action-menu" open={!narrow || innerWidth > 760} onToggle={event => {
++          if (!event.currentTarget.open || !narrow || innerWidth > 760) return;
++          const actions = event.currentTarget.querySelector<HTMLElement>(".db-actions");
++          const summary = event.currentTarget.querySelector("summary");
++          if (!actions || !summary) return;
++          const bottom = document.querySelector(".mobile-dock")?.getBoundingClientRect().top ?? innerHeight;
++          actions.style.maxHeight = Math.max(88, bottom - summary.getBoundingClientRect().bottom - 12) + "px";
++        }} onKeyDown={event=>{if(event.key==="Escape"){event.currentTarget.open=false;event.currentTarget.querySelector("summary")?.focus();}}}><summary aria-label="資料庫工具" title="資料庫工具"><SlidersHorizontal size={17}/></summary><div className="db-actions">
++          {narrow && innerWidth <= 760 && availableViews.length > 0 && !locked && <details className="db-view-add" onKeyDown={(event) => {
++            if (event.key === "Escape") {
++              event.currentTarget.open = false;
++              event.currentTarget.querySelector("summary")?.focus();
++            }
++          }}>
++            <summary aria-label="新增檢視" title="新增檢視"><Plus size={16} aria-hidden="true" /><span>新增檢視</span></summary>
++            <div className="db-view-menu" aria-label="檢視類型">
++              {availableViews.map((item) => <button key={item.id} onClick={(event) => {
++                const menu = event.currentTarget.closest("details");
++                addView(item);
++                if (menu) menu.open = false;
++              }}><ViewIcon type={item.type} />{item.name}</button>)}
++            </div>
++          </details>}
+           <button className="db-tool db-tool-labeled" title="篩選" aria-expanded={filterOpen} aria-label="篩選條件"
+             data-active={sourceFilterActive} onClick={event => filterOpen?closeSettings():openSettings("filter",event.currentTarget)}>
+             <ListFilter size={17} aria-hidden="true" /><span>{activeFilterCount ? activeFilterCount+" 條規則" : "篩選"}</span>
+@@ -2048,7 +2070,7 @@
+           <button ref={settingsTrigger} className="db-tool" title="檢視設定" aria-label="檢視設定" aria-expanded={viewSettingsOpen}
+             onClick={event => viewSettingsOpen&&settingsPage==="main"?closeSettings():openSettings("main",event.currentTarget)}><MoreHorizontal size={17} /></button>
+           {narrow && innerWidth <= 760 && mobileTable && view === "table" && displayProperties.length > 1 && <button className="db-tool db-scroll-columns" aria-label="其他欄位" title="其他欄位" onClick={() => table.current?.parentElement?.scrollBy({left:180,behavior:"smooth"})}><ChevronRight size={17}/></button>}
+-        </div>
++        </div></details>
+         <label className="db-search" data-expanded={searchVisible || Boolean(query)}>
+           <Search size={15} aria-hidden="true" />
+           <input ref={searchInput} type="search" aria-label="篩選資料" value={query} placeholder="搜尋資料列"
+--- a/src/workspace-modern.css
++++ b/src/workspace-modern.css
+@@ -463,3 +463,64 @@
+ .notes-pane .note-row>.list-icon-edit{position:absolute;inset-inline-start:9px;inset-block-start:50%;transform:translateY(-50%);z-index:2;width:30px;height:34px;display:grid;place-items:center;padding:3px;cursor:pointer;border-radius:6px}
+ .notes-pane .note-row>.list-icon-edit:hover,.notes-pane .note-row>.list-icon-edit:focus-visible{background:var(--hover)}
+ .notes-pane .note-row>.list-icon-edit .note-icon-image{width:20px;height:20px;object-fit:contain}
++
++/* One calm navigation pane leaves the active document room to work. */
++.note-workspace.kind-database { --database-gutter: clamp(24px, 4vw, 56px); }
++.note-workspace.kind-database > .document-heading { padding-block: 30px 20px; }
++.note-workspace.kind-database .document-title { font-size: clamp(2rem,3vw,2.5rem); letter-spacing: -.045em; }
++.note-workspace.kind-database .database-table { font-size: 15px; }
++.note-workspace.kind-database .database-table tbody td { height: 56px; }
++.note-workspace.kind-database .database-table thead { background: color-mix(in srgb,var(--selected) 50%,var(--surface)); }
++.note-workspace.kind-database .database-table thead th { border-block-end: 1px solid var(--border); }
++.database-editor .db-action-menu { grid-area: actions; min-width: 0; position: relative; }
++.database-editor .db-action-menu > summary { display: none; }
++.database-editor .db-action-menu:not([open]) > .db-actions { display: flex; }
++.database-editor .db-view-tabs > button { min-block-size: 38px; font-size: .875rem; }
++.database-editor .db-actions .db-tool { min-block-size: 38px; min-inline-size: 36px; }
++.database-editor .db-actions .db-tool-labeled > span { display: inline; }
++.database-editor .db-bar > .db-create-group > button { min-block-size: 38px; }
++@media (max-width:760px) {
++ .note-workspace.kind-database { --database-gutter: 16px; }
++ .note-workspace.kind-database > .document-heading { grid-template-columns: minmax(0,1fr) auto; padding-block: 16px 10px; gap: 0 8px; }
++ .note-workspace.kind-database .document-title { font-size: 1.75rem; }
++ .note-workspace.kind-database .document-properties { justify-self: end; }
++ .note-workspace.kind-database .document-properties .tag-input { max-width: 44px; }
++ .database-editor.structured-db .db-bar[data-mobile-layout="true"] { grid-template-columns: minmax(0,1fr) 44px 44px auto; grid-template-areas: "views layout actions create" "search search search search"; gap: 4px; padding-block: 4px 10px; }
++ .database-editor .db-action-menu > summary { display: grid; place-items: center; width: 44px; height: 44px; list-style: none; color: var(--muted); cursor: pointer; border-radius: 8px; }
++ .database-editor .db-action-menu > summary::-webkit-details-marker { display: none; }
++ .database-editor .db-action-menu[open] > summary { background: var(--selected); color: var(--accent); }
++ .database-editor .db-action-menu:not([open]) > .db-actions { display: none; }
++ .database-editor .db-action-menu[open] > .db-actions { position: absolute; z-index: 40; inset-block-start: calc(100% + 4px); inset-inline-end: 0; display: grid; grid-template-columns: 1fr; gap: 2px; inline-size: 180px; min-inline-size: 180px; max-inline-size: 180px; padding: 6px; border: 1px solid var(--border); background: var(--surface); box-shadow: 0 12px 32px #172e2522; border-radius: 10px; }
++ .database-editor .db-action-menu .db-actions .db-tool { min-height: 44px; width: 100%; justify-content: flex-start; gap: 10px; padding-inline: 12px; }
++ .database-editor .db-action-menu .db-actions .db-tool > span { display: inline; }
++ .database-editor .db-action-menu .db-actions .db-search-toggle::after { content: '搜尋'; }
++ .database-editor .db-action-menu .db-actions [aria-label="檢視設定"]::after { content: '檢視設定'; }
++ .database-editor .db-action-menu .db-actions [aria-label="其他欄位"]::after { content: '其他欄位'; }
++ .database-editor .db-action-menu .db-actions .db-tool:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
++ .database-editor .db-bar > .db-create-group > button { min-height: 44px; }
++ .database-editor .db-mobile-record { padding-block: 16px; }
++}
++
++.kind-database input::placeholder { color: #626d68; opacity: 1; }
++.kind-database .document-properties input { min-height: 28px; }
++.kind-database .db-row-select { min-width: 24px; min-height: 24px; }
++
++@media (max-width:760px) {
++ .database-editor .db-view-nav[data-single-view="true"] .db-view-tabs { flex: 1 1 auto; min-width: 0; overflow: hidden; }
++ .database-editor .db-view-nav[data-single-view="true"] .db-view-tabs > button { min-width: 0; max-width: 100%; overflow: hidden; }
++ .database-editor .db-view-tabs > button > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
++ .database-editor .db-action-menu .db-view-add { width: 100%; }
++ .database-editor .db-action-menu .db-view-add > summary { display: flex; align-items: center; gap: 10px; padding-inline: 12px; min-height: 44px; width: 100%; }
++ .database-editor .db-action-menu .db-view-add > summary > span { display: inline; }
++ .database-editor .db-action-menu .db-view-menu { position: static; inline-size: 100%; min-inline-size: 0; border: 0; box-shadow: none; background: var(--selected); margin-block: 4px; }
++ .database-editor .db-action-menu .db-view-menu > button { min-block-size: 44px; }
++}
++
++@media (max-width:760px) {
++ .database-editor .db-action-menu[open] > .db-actions { max-height: min(400px, calc(100dvh - 250px)); overflow-y: auto; overscroll-behavior: contain; }
++}
++
++.database-editor.structured-db .database-table .db-row-select { inline-size: 24px; min-inline-size: 24px; max-inline-size: 24px; block-size: 24px; flex: 0 0 24px; }
++
++/* Keep the primary create action legible through pointer and keyboard states. */
++.database-editor .db-new-record:is(:hover,:focus-visible) { background:var(--accent); color:var(--surface); }
+--- a/tests/database-mobile-record-workflow.browser.mjs
++++ b/tests/database-mobile-record-workflow.browser.mjs
+@@ -82,7 +82,9 @@
+     await expect.poll(async()=>Math.abs((await cards.evaluate(node=>node.scrollTop))-position)).toBeLessThan(2);
+     await page.getByRole("button",{name:/切換為表格/}).click();
+     await expect(page.getByRole("region",{name:"資料庫表格",exact:true})).toBeVisible();
++    await page.locator(".db-action-menu > summary").click();
+     await page.getByRole("button",{name:"其他欄位",exact:true}).click();
++    await page.locator(".db-action-menu > summary").click();
+     await expect.poll(()=>page.getByRole("region",{name:"資料庫表格",exact:true}).evaluate(el=>el.scrollLeft)).toBeGreaterThan(0);
+     await page.getByRole("button",{name:/切換為記錄/}).click();
+     await expect(cards).toBeVisible();
+@@ -93,6 +95,22 @@
+     results.push({width,height,changedRecord:"item-12",status:"已整理",due:"2026-12-18",restoredScroll:position,footerRows,targets});
+     await context.close();
+   }
++  const toolsDb=create("短視窗檢視工具");
++  const toolsContext=await browser.newContext({viewport:{width:390,height:430},hasTouch:true,isMobile:true,serviceWorkers:"block"});
++  const toolsPage=await toolsContext.newPage();toolsPage.on("pageerror",error=>errors.push(error.message));
++  await toolsPage.goto(base+"/?note="+toolsDb.id);
++  await toolsPage.locator(".db-action-menu > summary").click();
++  const actionBox=await toolsPage.locator(".db-action-menu > .db-actions").boundingBox();
++  const dockBox=await toolsPage.locator(".mobile-dock").boundingBox();
++  assert.ok(actionBox.width>=180 && actionBox.y+actionBox.height<dockBox.y,"Tools fit above the dock.");
++  await toolsPage.locator(".db-action-menu .db-view-add > summary").click();
++  const lastView=toolsPage.locator(".db-action-menu .db-view-menu").getByRole("button",{name:"地圖",exact:true});
++  await lastView.scrollIntoViewIfNeeded();
++  assert.ok(await lastView.evaluate(el=>{const r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}),"Every view type remains reachable in the short window.");
++  await toolsPage.locator(".db-action-menu .db-view-menu").getByRole("button",{name:"看板",exact:true}).click();
++  await expect(toolsPage.locator(".kanban-board")).toBeVisible();
++  await toolsPage.reload();await expect(toolsPage.locator(".kanban-board")).toBeVisible();
++  await toolsContext.close();
+   const db=create("偏好儲存失敗");
+   const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,serviceWorkers:"block"});
+   await context.addInitScript(()=>{const set=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key.startsWith("kanso:mobile-table:"))throw new DOMException("Preference storage unavailable","QuotaExceededError");return set.call(this,key,value);};});
+@@ -104,8 +122,8 @@
+   await expect(page.locator(".db-mobile-records")).toBeVisible();
+   await context.close();
+   assert.deepEqual(errors,[]);
+-  await writeFile(join(out,"results.json"),JSON.stringify({results,errors,preferenceFailure:"Current view stays usable with no page error."},null,2));
+-  console.log("PASS: 3 phone/short viewports; non-first record status and date save/reopen; keyboard date focus; long title and 44px actions; one-row footer; record and full-page return preserve scroll; table/cards and other columns; preference write failure.");
++  await writeFile(join(out,"results.json"),JSON.stringify({results,errors,mobileTools:"180px panel above dock; all view choices reachable; new board persists after reload.",preferenceFailure:"Current view stays usable with no page error."},null,2));
++  console.log("PASS: 3 phone/short viewports; non-first record status and date save/reopen; keyboard date focus; long title and 44px actions; one-row footer; record and full-page return preserve scroll; table/cards and other columns; short tools and new view; preference write failure.");
+ } finally {
+   await browser.close(); await app.close(); await rm(dataDir,{recursive:true,force:true});
+ }

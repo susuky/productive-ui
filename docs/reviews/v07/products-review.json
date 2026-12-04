@@ -1,0 +1,675 @@
+{
+  "title": "Independent product review — v0.7",
+  "reviewer": {
+    "kind": "independent agent review",
+    "agent": "/root/review_v07_products",
+    "model": "GPT-6 Astra Pro",
+    "authorship": "Did not edit application source; parent author repaired reported defects. Retests are separate from initial observations."
+  },
+  "startedAt": "2026-12-04T05:28:26Z",
+  "environment": {
+    "browser": "Google Chrome 152.0.7977.82",
+    "automation": "Repository Playwright and reviewer-owned headless CDP browser",
+    "os": "Linux",
+    "locale": "en-US",
+    "timezone": "Asia/Taipei",
+    "clock": "Real runtime, supplied 2026-12-04 fixture",
+    "viewports": [
+      [
+        1440,
+        1000
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        568
+      ],
+      [
+        390,
+        430
+      ]
+    ]
+  },
+  "protocol": "Opened normal desktop/phone entry and working surfaces before reading author implementation explanations. Read rubric after first look, then completed real browser operations and reviewed actual captures. Initial scores below preserve discovered failures; subsequent scores change only after independent retest.",
+  "rubric": "docs/design-quality-rubric.md",
+  "criteria": [
+    "First impression",
+    "Composition",
+    "Typography",
+    "Assets and character",
+    "Finish across states",
+    "Discovery and completion",
+    "Continuity and control",
+    "Responsive and accessible interaction",
+    "Frontend behavior",
+    "Fit to the brief"
+  ],
+  "sourceBaseline": {
+    "productiveUiHead": "2f5699fe14671a5b13829391dbcfd5e23fed07fc",
+    "state": "Current uncommitted v07 working builds; initial git inventory in .artifacts/review-v07-products/metadata.json",
+    "atlas": {
+      "revision": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
+      "current": ".artifacts/product-refinements-v07/atlas/current"
+    },
+    "kanso": {
+      "revision": "071185e0f42a4595464879f2927d1bc23129d1c1",
+      "current": ".artifacts/product-refinements-v07/kanso/current",
+      "note": "Includes the preexisting working-tree source listed in source.json"
+    },
+    "markword": {
+      "revision": "d4524bd41c2449e56aaa86a8f4d76d90a04752ce",
+      "current": ".artifacts/product-refinements-v07/markword/current"
+    },
+    "squoosh": {
+      "revision": "e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3",
+      "current": ".artifacts/world-class-v07/squoosh",
+      "note": "Upstream plus preserved v06 and current v07 refinements"
+    }
+  },
+  "artifactRoot": ".artifacts/review-v07-products",
+  "cases": [
+    {
+      "id": "atlas",
+      "name": "Training Atlas",
+      "brief": "Select a night, understand its trend, open its record and return.",
+      "entry": "http://127.0.0.1:39872/#/body/night?metric=hrv&days=28&date=2026-12-04&selected=2026-11-16",
+      "initialScores": [
+        5,
+        5,
+        5,
+        5,
+        4,
+        3,
+        5,
+        5,
+        3,
+        4
+      ],
+      "initialReasons": [
+        "The 70.9 ms reading and lime curve immediately establish the selected night on desktop and phone; the navy instrument is distinctive and coherent.",
+        "Reading, range, baseline and plot form one object. Desktop retains the established sidebar; phone removes the redundant application band from the trend entry.",
+        "Headline reading, subordinate source and restrained axis text have distinct roles. At 320 px the SVG axis text is 12 px with 13 px rendered bounds; the native range selector avoids crushed labels.",
+        "Navy surfaces, lime signal and device/source attribution retain the established health identity without decorative competition.",
+        "A1: The linked sleep page reinstates two Back controls in stacked headers and a large custom date form before the one-night record. At 390×844 the record begins around y468. The handoff loses the entry's compact order. Correction: retain one contextual header and show the selected record before optional period editing.",
+        "A2: Measurement details from the exact70.9 ms night opens an empty ordinary-HRV page. The reader cannot reach the plotted observation through this offered action. Correction: map the nightly-HRV link to night_hrv.",
+        "ArrowRight selected11/17 at 59.1 ms; opening sleep, returning and reloading retained the chosen night and 28-day window. Browser Back also returned to the curve.",
+        "The complete plot fits320×568. The native range selector and chart ArrowRight/Home/End are usable; 7-day Home/End selected11/28 and 12/04.",
+        "A2: Destination metric=hrv reports no data, while selecting Night HRV through the destination control reveals70.92 ms on11/16. Correction: route to the stored nightly metric and assert the rendered destination value.",
+        "A2: The sleep branch completes, but the measurement-record branch misses the selected observation. Correct its metric mapping to complete all offered record paths."
+      ],
+      "actions": [
+        "Logged in with supplied synthetic Alex fixture.",
+        "Inspected1440×1000,390×844 and 320×568 trend.",
+        "Selected11/17 with keyboard, opened and expanded sleep record, returned and reloaded.",
+        "Changed to 7-day range and exercised Home/End.",
+        "Reproduced empty Measurement details on11/16 and 12/04; visible Night HRV selector revealed actual 70.92 ms record.",
+        "Read maintained nine metric/viewport and three range-case PASS output.",
+        "Second independent reviewer visually inspected entry and both detail destinations at1440×1000,390×844,320×568; replayed real sleep/measurement/date/return journeys and final menu-dialog keyboard restoration."
+      ],
+      "evidence": [
+        "atlas-night-desktop.png",
+        "atlas-night-phone.png",
+        "atlas-record-phone.png",
+        "atlas-narrow-final.png",
+        "atlas-selected-measurement-detail.png",
+        "atlas-second-review/final-sleep-narrow.jpg",
+        "atlas-second-review/final-measurement-narrow.jpg",
+        "atlas-second-review/actions.json",
+        "atlas-second-review/final-focus-retest.json"
+      ],
+      "baselineVisual": "docs/cases/products/atlas/v07/before-phone.png",
+      "initialGate": "Failed: measurement detail does not show the plotted observation.",
+      "preferences": [
+        "Relative emphasis of headline reading and chart is a reasonable product preference; no deduction."
+      ],
+      "initialTotal": 88,
+      "latestScores": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "latestTotal": 100,
+      "latestGate": "Passed after second independent review: selected-night workflow, three-size visual retakes and repaired keyboard return paths.",
+      "latestReasons": [
+        "The selected-night entry presents 70.9 ms, the selected date and lime signal as a coherent navy instrument at 1440×1000, 390×844 and 320×568.",
+        "One contextual detail header precedes a 44 px date disclosure. The selected sleep record begins at approximately y149 on both phone widths; optional period controls remain collapsed.",
+        "Night HRV is completely readable at 320 px after its selector widened from 31.83 px to 124.61 px. The 70.92 ms measurement, source/date and 7:20 sleep value retain distinct hierarchy.",
+        "The original navy surfaces, lime readings, sleep-stage strip, source attribution and responsive health navigation retain a specific, coherent product identity.",
+        "A1 and the interim narrow-title regression are repaired: one Back control, in-row Add, visible true record, optional date controls and no horizontal overflow in all six final detail captures.",
+        "Both actual chart links reach their records: selected 11/16 measurement is 70.92 ms; sleep is 7:20 with 23:00–07:00 interval, 0:40 awake and 92% efficiency when expanded.",
+        "ArrowRight selected 11/17 at 59.1 ms. Changing detail dates did not overwrite the return context; in-app Return plus reload preserved metric=hrv, date=2026-12-04, days=28 and selected night. ArrowLeft restored 11/16 at 70.9 ms.",
+        "At 320×568, keyboard Enter opens both Device and Coach from the visible health menu. Escape closes each dialog and menu and restores focus to the persistent health summary. Escape inside a date input closes the disclosure and restores its 44 px summary. Chart keyboard selection, full title, visible focus and no horizontal overflow all passed.",
+        "Real date editing yielded 11/15 at 72.95 ms; Return/reload restored 11/16 at 70.9 ms. Independent journeys recorded zero page errors.",
+        "The selected-night chart, sleep and measurement paths complete with actual stored values and retained context; the compact detail repair meets the record-first brief."
+      ],
+      "secondIndependentReviewer": "/root/review_v07_learning",
+      "secondIndependentEvidence": "docs/reviews/v07/evidence/products/atlas-second-review",
+      "secondIndependentCompletedAt": "2026-12-04T06:23:21.376Z"
+    },
+    {
+      "id": "kanso",
+      "name": "Kanso",
+      "brief": "Read the database, edit a record and return without losing context.",
+      "entry": "http://127.0.0.1:39874/?note=reading-database",
+      "initialScores": [
+        5,
+        5,
+        5,
+        5,
+        4,
+        5,
+        5,
+        4,
+        5,
+        5
+      ],
+      "initialReasons": [
+        "The familiar green workspace makes the database dominant; records and New give natural first actions.",
+        "One desktop navigation pane gives fields a broad working area. Phone puts view, presentation, tools and New in one row.",
+        "Title,15 px record text, field labels and state badges have clear roles. Original English and Chinese titles remain readable at 320 px.",
+        "Green navigation, lightly tinted badges, white fields and consistent icons preserve Kanso's identity. Original sparse data is not padded for appearance.",
+        "K1: Hovering New at 320×568 makes its background transparent while text remains white, so its label disappears. Correction: keep the primary green background on hover.",
+        "Records open directly into labeled editing. At 390×430 all Add view choices were reachable inside the bounded scrolling Tools panel; Map was reached and Board selected.",
+        "Edited topic persisted through Done/reload/reopen. Board survived reload. Keyboard record opening, full-page entry and browser-back return worked. Review edits and temporary view were restored through UI.",
+        "K1: The primary action loses contrast on narrow pointer hover. Correction: explicitly retain its green background and readable foreground. Inspected sheet/footer actions otherwise stay reachable at 390×430.",
+        "Real save/reopen succeeded. Saved final regression output covers three sizes, long records, short Tools/new view and preference-write failure.",
+        "The reading/editing brief completes while preserving original records, field model, navigation and direct editing."
+      ],
+      "actions": [
+        "Read original two records at desktop and phone.",
+        "At 390×430 opened Tools/Add view, scrolled to Map, chose Board and verified reload.",
+        "Edited Topic to Transformer · v07 review, used Done, reloaded and reopened to confirm it.",
+        "Inspected short record sheet and one-row completion footer.",
+        "Keyboard Enter opened a record at 320×568; full page and browser Back worked.",
+        "Restored topic and removed only the review-created Board through View settings.",
+        "Reproduced New hover label disappearance.",
+        "Read final-menu-replay.txt PASS."
+      ],
+      "evidence": [
+        "kanso-first-desktop.png",
+        "kanso-first-phone.png",
+        "kanso-record-phone.png",
+        "kanso-edited-short.png",
+        "kanso-addview-short-phone-cdp.png",
+        "kanso-last-addview-short.png",
+        "kanso-narrow-new-hover.png"
+      ],
+      "baselineVisual": "docs/cases/products/kanso/v07/before-desktop.png",
+      "initialGate": "Record task passed; primary New hover contrast failed.",
+      "preferences": [
+        "Spacious original two-row data is appropriate; invented filler would not improve the task.",
+        "Native view selection when several views exist is a reasonable responsive choice."
+      ],
+      "initialTotal": 96,
+      "latestScores": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "latestTotal": 100,
+      "latestGate": "Passed for the declared brief and inspected states."
+    },
+    {
+      "id": "markword",
+      "name": "Markword",
+      "brief": "Continue the existing document, save, reveal tools as needed, find another document and return, export Markdown.",
+      "entry": "http://127.0.0.1:39876/?document=current",
+      "initialScores": [
+        5,
+        5,
+        5,
+        5,
+        4,
+        4,
+        5,
+        3,
+        5,
+        4
+      ],
+      "initialReasons": [
+        "Warm paper, serif heading and rust accent make the document dominant, with Save, Tools and Export immediately visible.",
+        "The 56 px document bar gives prose the first working row. Activity rail, outline and page retain a clear hierarchy without an added settings band.",
+        "Chinese headings, long prose, quote and table remain readable on desktop and phone. Display and control text retain distinct roles.",
+        "Warm paper, dark rail and rust selection preserve the established writing identity; the actual document supplies visual content.",
+        "M1: At 390×430 the activity navigation disappears and More tools initially lacks Documents. A normal saved-document flow has no visible continuation. Correction: put Documents in the existing More tools panel.",
+        "M1: Library search/return are discoverable at 390×844, but the library entry disappears at 390×430. Correction: expose the same library through More tools.",
+        "The appended continuation survived explicit Save and reload; opening Design workshop and returning preserved the edited current document. Collapsed Tools preference survived reload.",
+        "M1: Short viewport hides Documents/outline/history; More tools offers local Open but no saved library. The required task needs resizing or a shortcut. Correction: provide Documents in the existing panel.",
+        "Actual Markdown download was1141 bytes and contained original content plus the saved continuation. Maintained tests also cover table drag/undo/cancel/keyboard and three writing-tool journeys.",
+        "M1: The primary desktop/phone task completes;390×430 initially loses saved-document access. Restore that entry for the same brief at the short size."
+      ],
+      "actions": [
+        "Inspected current document on desktop and phone.",
+        "Revealed Tools; paragraph double-click opened Source editing.",
+        "Appended Independent v07 review: saved continuation.; explicitly saved, reloaded and verified persistence.",
+        "Searched 課程, opened 設計工作坊, searched 產品決策 and returned.",
+        "Exported actual Markdown,1141 bytes including continuation.",
+        "Inspected320×568 writing and 390×430 More tools; reported missing library entry.",
+        "Restored original content through Source editor and saved after preserving review export.",
+        "Read four-pass writing/table regression output."
+      ],
+      "evidence": [
+        "markword-first-desktop.png",
+        "markword-first-phone.png",
+        "markword-tools-phone.png",
+        "markword-search-phone.png",
+        "markword-more-tools-short.png",
+        "markword-export.md",
+        "markword-returned-phone.png"
+      ],
+      "baselineVisual": "docs/cases/products/markword/v07/before-phone.png",
+      "initialGate": "Saved editing/export passed; visible library access failed at390×430.",
+      "preferences": [
+        "Persisting the selected Write pane on reload would be a convenience preference here; saved content and Tools preference survived, and editable Source remained usable.",
+        "Visible block handles belong to the established document model; no cosmetic penalty for preserving them."
+      ],
+      "initialTotal": 90,
+      "latestScores": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "latestTotal": 100,
+      "latestGate": "Passed for the declared brief and inspected states."
+    },
+    {
+      "id": "squoosh",
+      "name": "Squoosh",
+      "brief": "Open upstream Large photo, Fit the full image, inspect comparison, zoom/pan/resize and obtain the compressed file.",
+      "entry": "http://127.0.0.1:39984/",
+      "initialScores": [
+        5,
+        5,
+        4,
+        5,
+        4,
+        5,
+        5,
+        3,
+        4,
+        5
+      ],
+      "initialReasons": [
+        "The unmodified opening and actual photograph keep Squoosh recognizable. Visible Fit gives a natural recovery from the initial 100% crop.",
+        "Image, divider, zoom controls and original/compressed result panels form one coherent canvas. Fit adds no toolbar row.",
+        "S1: Ordinary static hosting initially renders savings as â†“69%. A main result label is visibly corrupted. Correction: put UTF-8 metadata first in the emitted document.",
+        "The upstream red-panda photograph rewards whole-image composition and close detail; familiar accents, checkerboard and download shapes preserve character.",
+        "S1: Corrupted savings direction appears in both desktop and narrow completed-output states. Correction: ship explicit encoding and retest a fresh origin.",
+        "The upstream Large photo, visible Fit, Resize50% and real download complete the pointer task through the actual app.",
+        "Fit recovers after manual zoom/pan; divider Home/End/ArrowUp changes0/100/99. Resizing the viewport preserves usable fitting; output resize produces 1936×1296.",
+        "S2: At 320×568, Tab reaches codec/Resize/quality controls while collapsed panels cover them. Headings lack button role/expanded state. The settings path loses visible focus. Correction: semantic toggles and exclude collapsed controls from Tab or expand on focus.",
+        "S1: document.characterSet is windows-1252 on ordinary hosting, corrupting Unicode. Processing still produces valid JPEGs. Correction: early UTF-8 meta and default-host retest.",
+        "The real photograph is fully framed on desktop,390 px and 320 px; actual comparison, zoom/pan,50% resize and download serve the requested mature-product task."
+      ],
+      "actions": [
+        "Started reviewer-owned ordinary Python static server at current build root without isolation headers.",
+        "Opened upstream Large photo with the normal 2.8MB demo button.",
+        "Inspected100% crop and Fit at 1440×900,390×844 and 320×568.",
+        "Used divider Home/End/ArrowUp, zoom button, actual mouse pan and refit.",
+        "Enabled Resize via keyboard Space; chose50%; downloaded 259593-byte1936×1296 JPEG.",
+        "Decoded downloaded image dimensions with Pillow; no checksum mechanism added.",
+        "Reported ordinary-host encoding defect.",
+        "Tab-walked collapsed mobile settings and reported hidden focus stops.",
+        "Inspected expanded settings surface and refit."
+      ],
+      "evidence": [
+        "squoosh-first-desktop.png",
+        "squoosh-editor-desktop.jpg",
+        "squoosh-editor-phone.png",
+        "squoosh-fit-desktop.jpg",
+        "squoosh-fit-phone.jpg",
+        "squoosh-fit-narrow.jpg",
+        "squoosh-resized-desktop.jpg",
+        "squoosh-half.jpg",
+        "squoosh-collapsed-keyboard-focus.jpg",
+        "squoosh-expanded-phone.jpg"
+      ],
+      "baselineVisual": "docs/studies/squoosh/v07/before-photo-short-fit.jpg",
+      "initialGate": "Pointer image task passed; collapsed-settings keyboard failed and normal-host savings label was corrupted.",
+      "preferences": [
+        "Space around a fitted landscape photograph on a portrait phone follows the whole-image task; filling it by cropping is a different goal.",
+        "Preserving upstream settings geometry and colors is appropriate; a wholesale restyle is not required."
+      ],
+      "initialTotal": 90,
+      "latestScores": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "latestTotal": 100,
+      "latestGate": "Passed for the declared brief and inspected states."
+    }
+  ],
+  "findings": [
+    {
+      "id": "A1",
+      "case": "atlas",
+      "severity": "worthwhile refinement",
+      "state": "390×844 linked sleep record",
+      "consequence": "Duplicated Back headers/date form push the one-night record down.",
+      "correction": "One contextual header; selected record before optional date editing.",
+      "status": "repaired and independently retested",
+      "evidence": "atlas-record-phone.png",
+      "secondReviewEvidence": "atlas-second-review/final-sleep-narrow.jpg"
+    },
+    {
+      "id": "A2",
+      "case": "atlas",
+      "severity": "completion failure",
+      "state": "11/16,70.9ms→Measurement details",
+      "consequence": "Wrong metric opens no-data page despite available70.92ms nightly record.",
+      "correction": "Use night_hrv and verify actual destination value and return context.",
+      "status": "repaired and independently retested",
+      "evidence": "atlas-selected-measurement-detail.png"
+    },
+    {
+      "id": "K1",
+      "case": "kanso",
+      "severity": "contrast failure",
+      "state": "320×568 New hover",
+      "consequence": "White label on transparent background disappears.",
+      "correction": "Keep primary green hover background.",
+      "status": "repaired and independently retested",
+      "evidence": "kanso-narrow-new-hover.png"
+    },
+    {
+      "id": "M1",
+      "case": "markword",
+      "severity": "short-viewport completion failure",
+      "state": "390×430 More tools",
+      "consequence": "Saved document library has no visible entry.",
+      "correction": "Documents inside existing More tools panel.",
+      "status": "repaired and independently retested",
+      "evidence": "markword-more-tools-short.png"
+    },
+    {
+      "id": "S1",
+      "case": "squoosh",
+      "severity": "output-label defect",
+      "state": "Ordinary static host",
+      "consequence": "windows-1252 corrupts savings arrow.",
+      "correction": "Early UTF-8 meta in prerender/emitted HTML.",
+      "status": "repaired and independently retested",
+      "evidence": "squoosh-editor-phone.png"
+    },
+    {
+      "id": "S2",
+      "case": "squoosh",
+      "severity": "keyboard completion failure",
+      "state": "320×568 collapsed settings",
+      "consequence": "Tab reaches hidden controls and toggle state lacks semantics.",
+      "correction": "Native settings buttons; inert collapsed content; visible keyboard operation.",
+      "status": "repaired and independently retested",
+      "evidence": "squoosh-collapsed-keyboard-focus.jpg"
+    },
+    {
+      "id": "A3",
+      "case": "atlas",
+      "severity": "narrow title clipping",
+      "state": "320×568 first revised measurement header",
+      "consequence": "Night HRV selector was 31.83 px wide and clipped its title.",
+      "correction": "Move Coach and Device into the existing health menu; preserve 124.61 px for the full title.",
+      "status": "repaired and independently retested",
+      "evidence": "atlas-second-review/measurement-narrow.jpg",
+      "repairEvidence": "atlas-second-review/final-measurement-narrow.jpg"
+    },
+    {
+      "id": "A4",
+      "case": "atlas",
+      "severity": "keyboard continuity failure",
+      "state": "320×568 health More → Device/Coach → Escape",
+      "consequence": "Dialog closes but focus returns to BODY, confirmed after 500 ms. Coach leaves the menu open. Date disclosure also remains open on Escape.",
+      "correction": "Close each surface and return focus to its visible summary; date Escape returns to date summary.",
+      "status": "repaired and independently retested",
+      "evidence": "atlas-second-review/final-actions-settled.json",
+      "repairEvidence": "atlas-second-review/final-focus-retest.json"
+    }
+  ],
+  "retests": [
+    {
+      "id": "S1-retest",
+      "time": "2026-12-04T05:38–05:39Z",
+      "case": "squoosh",
+      "finding": "S1",
+      "result": "passed",
+      "details": "Fresh localhost origin returned UTF-8, correct↓69%, normal viewport metadata, full-photo Fit320×568 and real 862478-byte3872×2592 MozJPEG.",
+      "evidence": [
+        "squoosh-retest-utf8-clear-narrow.jpg",
+        "squoosh-utf8-photo.jpg"
+      ],
+      "scoreChanges": {
+        "Typography": 5,
+        "Finish across states": 5,
+        "Frontend behavior": 5
+      }
+    },
+    {
+      "id": "K1-retest",
+      "time": "2026-12-04T05:44–05:45Z",
+      "case": "kanso",
+      "finding": "K1",
+      "result": "passed",
+      "details": "Reloaded new build and hovered New at 320×568. Background rgb(39,102,83), foreground white; actual screenshot preserves label.",
+      "evidence": [
+        "kanso-retest-new-hover-narrow.png"
+      ],
+      "scoreChanges": {
+        "Finish across states": 5,
+        "Responsive and accessible interaction": 5
+      }
+    },
+    {
+      "id": "M1-retest",
+      "time": "2026-12-04T05:44–05:45Z",
+      "case": "markword",
+      "finding": "M1",
+      "result": "passed",
+      "details": "At 390×430 Tools→More tools→Documents opens library. Searched/opened Design workshop, reopened library, searched Product decision notes and returned at the same size.",
+      "evidence": [
+        "markword-retest-library-short.png"
+      ],
+      "scoreChanges": {
+        "Finish across states": 5,
+        "Discovery and completion": 5,
+        "Responsive and accessible interaction": 5,
+        "Fit to the brief": 5
+      }
+    },
+    {
+      "id": "A2-retest",
+      "time": "2026-12-04T05:47Z",
+      "case": "atlas",
+      "finding": "A2",
+      "result": "passed",
+      "details": "The exact11/16 chart link now opens metric=night_hrv and visible 70.92 ms. In-app Return and reload preserve11/16,70.9 ms and 28-day range.",
+      "evidence": [
+        "atlas-retest-correct-night-measurement.png"
+      ],
+      "scoreChanges": {
+        "Discovery and completion": 5,
+        "Frontend behavior": 5,
+        "Fit to the brief": 5
+      }
+    },
+    {
+      "id": "S2-retest",
+      "time": "2026-12-04T05:50:12–05:51:05Z",
+      "case": "squoosh",
+      "finding": "S2",
+      "result": "passed",
+      "details": "After Fit at 320×568, both collapsed panels have inert=true and zero height. An 18-step Tab traversal visits visible toolbar, semantic settings buttons, Download and divider; no hidden settings receive focus. Enter opens MozJPEG settings. Tab reaches visible Resize, codec and quality. Space enables Resize; 50% gives 1936×1296. Space collapses; the original panel opens independently. Download remains separate and returns a 259,593-byte JPEG while the compressed panel remains collapsed. Desktop-to-phone resizing restores closed inert phone panels.",
+      "evidence": [
+        "squoosh-retest-tabs.json",
+        "squoosh-retest-keyboard-results.json",
+        "squoosh-retest-keyboard-expanded-narrow.jpg",
+        "squoosh-retest-keyboard-final-phone.jpg",
+        "squoosh-retest-keyboard-half.jpg"
+      ],
+      "scoreChanges": {
+        "Responsive and accessible interaction": 5
+      }
+    },
+    {
+      "id": "Atlas-second-independent-interim",
+      "case": "atlas",
+      "reviewer": "/root/review_v07_learning",
+      "time": "2026-12-04T06:12–06:21Z",
+      "browser": "Google Chrome 152.0.7977.82 on Linux",
+      "viewports": [
+        [
+          1440,
+          1000
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          568
+        ]
+      ],
+      "finding": [
+        "A1",
+        "A3",
+        "A4"
+      ],
+      "result": "A1 and A3 passed; A4 pending",
+      "previousScores": [
+        5,
+        5,
+        5,
+        5,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "scores": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        4,
+        5,
+        5
+      ],
+      "total": 98,
+      "details": "Actual records and date edits passed: sleep 7:20, nightly HRV70.92, alternate11/15 value72.95; return/reload retained HRV28days, anchor12/04 and selected11/16. Narrow title restored and sleep card at y149. Settled dialog Escape focus remains on BODY.",
+      "evidence": [
+        "atlas-second-review/actions.json",
+        "atlas-second-review/final-exploration.json",
+        "atlas-second-review/final-actions-settled.json"
+      ]
+    },
+    {
+      "id": "A4-second-independent-final",
+      "case": "atlas",
+      "reviewer": "/root/review_v07_learning",
+      "time": "2026-12-04T06:23:21.376Z",
+      "browser": "Google Chrome 152.0.7977.82 on Linux",
+      "viewport": [
+        320,
+        568
+      ],
+      "finding": "A4",
+      "result": "passed",
+      "previousScores": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        4,
+        5,
+        5
+      ],
+      "scores": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "total": 100,
+      "details": "Keyboard Enter opened Device and Coach from the health menu. After Escape both dialogs were gone, menu closed and focus returned to the visible health summary. Escape from an actual date input closed the disclosure and returned focus to its44px summary. Return/reload retained HRV,28days,12/04 anchor,11/16 selected and70.9ms; zero page errors.",
+      "scoreChanges": {
+        "Responsive and accessible interaction": 5
+      },
+      "evidence": [
+        "atlas-second-review/final-focus-retest.json",
+        "atlas-second-review/final-focus-restored-narrow.jpg",
+        "atlas-second-review/final-date-restored-narrow.jpg"
+      ]
+    }
+  ],
+  "engineeringEvidence": [
+    "docs/cases/products/atlas/v07/verification/test-output.txt",
+    "docs/cases/products/kanso/v07/verification/final-menu-replay.txt",
+    "docs/cases/products/markword/v07/verification/test-output.txt",
+    "docs/studies/squoosh/v07/results.json"
+  ],
+  "notes": [
+    "Scores apply to the declared brief and observed states.5 means no material correction found within that scope; no human preference vote or market-star prediction was performed.",
+    "All independent screenshots came from the running apps and were visually inspected with ll1 view_image; large Squoosh views used actual JPEG captures.",
+    "Some background-tab Playwright screenshots timed out; direct Page.captureScreenshot in the reviewer-owned headless browser completed. This is a capture-method issue.",
+    "Squoosh files named squoosh-retest-utf8-ready-narrow.jpg and squoosh-retest-photo.jpg belong to an old-session retry and are excluded from repair proof.",
+    "Original Kanso topic and document content were restored; the temporary review-created Board was removed through UI.",
+    "No application source was edited, committed or pushed by this reviewer. Only review reports and reviewer-owned evidence were written."
+  ],
+  "initialReviewRecordedAt": "2026-12-04T05:49:56.333161+00:00",
+  "finalReviewRecordedAt": "2026-12-04T05:52:04.936100+00:00",
+  "finalOpenFindings": [],
+  "reviewBoundary": "Current product tasks and explicit viewport states; scores do not rate every feature of the full applications.",
+  "finalReviewedSource": "Same current source roots listed above, with author repairs A2, K1, M1, S1 and S2 independently replayed as of2026-12-04T05:52Z.",
+  "completedAt": "2026-12-04T05:52:44.709959+00:00",
+  "atlasSecondReviewRecordedAt": "2026-12-04T06:23:21.376Z",
+  "atlasFinalReviewedSource": ".artifacts/product-refinements-v07/atlas/current, served at127.0.0.1:39872; final focused retake2026-12-04T06:23:21.376Z."
+}

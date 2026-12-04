@@ -51,6 +51,20 @@ For an operating product, distinguish the current state and available action. Fo
 
 Mermaid's [accessibility syntax](https://mermaid.js.org/config/accessibility) supplies SVG titles and descriptions. Give the surrounding document a concise explanation of the key relationship; include a structured textual route when the diagram contains detailed information people need to access independently.
 
+## Make an editorial diagram feel authored
+
+Give the diagram a visual hierarchy derived from the explanation: the main route, its supporting context, and secondary annotations. Use one shared type system and a small set of entity roles. A clear entry, strong group alignment, and deliberate whitespace can make a complex relationship immediately legible. Use a short title that states the question or finding; put detailed prose beside the relevant region rather than inside every node.
+
+For a layered architecture, first list the real entities and edges. Arrange the main request route on one axis, place storage or control-plane relationships in separate lanes, and reserve channels for returning edges. Draw and inspect the main path before adding secondary relationships. Share a common baseline and node geometry among equivalent entities. Make a boundary mean ownership, deployment, or trust; label that meaning where it affects interpretation.
+
+When a narrow screen cannot preserve readable labels, reflow the relationship or show an overview with selectable detail. Keep the source topology unchanged. A reader should recognize the main route in the first view and reach the detailed explanation without hunting through tiny text.
+
+### Worked source-to-export inspection
+
+For the publication example, record exactly four nodes and four transitions, including the two distinct outcomes from Review. In SVG, put Draft, Review and Published on the main axis; put Revisions beside Review, with separate outgoing and returning edge channels. Center edge labels in their own clear segments. Preserve the same meaning in the compact Mermaid source.
+
+Before delivery, trace each source transition against its rendered arrow and inspect the diagram at the intended reading size. Export the real file, reopen it, and check the outer viewBox, fonts, long labels and arrowheads. In a product, also select the revision loop and return to the overview. Correct topology, clear hierarchy and usable export belong to the same delivered diagram.
+
 ## Refine a mature diagram
 
 A working dependency viewer may already have excellent typography and controls but place sixteen equally emphasized nodes in a circular layout. If the user is investigating one failed service, keep the existing visual system and arrange that service, its upstream dependencies, and its affected consumers in layers. Emphasize the selected route and show other edges quietly.
