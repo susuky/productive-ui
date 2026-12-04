@@ -5,7 +5,7 @@ export const cases = [
     "report": "products/atlas/v08/README.md",
     "task": "Continue today’s workout. Read the night behind it.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "v0.8 iterations 1–8; current main service deployed",
+    "afterCommit": "v0.8 iterations 1–9; current main and preview services deployed",
     "views": [
       {
         "id": "phone",
@@ -195,10 +195,20 @@ export const cases = [
         "description": "Iteration 8: same synthetic workout and exact entered set; reload before the asynchronous recording acknowledgement",
         "before": "products/atlas/v08/iteration-8/immediate-reload-before/after-0.png",
         "after": "products/atlas/v08/iteration-8/immediate-reload-after/after-0.png"
+      },
+      {
+        "id": "layout-reload-9",
+        "label": "Save layout and reload · phone",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 9: same width, order and hidden choices, then a real pointer Done and immediate reload; before reverted, after retained the chosen layout",
+        "before": "products/atlas/v08/iteration-9/before/after-1.png",
+        "after": "products/atlas/v08/iteration-9/after/after-1.png"
       }
     ],
     "capture": "Each view pairs the same synthetic records, selected day, route, clock, locale and viewport. The latest views use the actual saved one-third lower HRV chart; earlier matched groups retain their own original fixture.",
     "changes": [
+      "A completed overview customization survives an immediate reload with its selected width, order and visibility intact.",
       "Explicitly recording a set survives immediate reload with its exact weight, reps, RPE and completed state.",
       "The normal active workout places its plan link in the existing status row. Continue training appears 41.59 px earlier on both phone sizes, with quieter health-value framing and recovery/sleep side by side at 320 px.",
       "The active workout leads with actual sets and a direct Continue action. Its first six summary blocks retain their composition when only a lower chart is customized.",
@@ -208,20 +218,25 @@ export const cases = [
       "The focused set stays above the fixed navigation after the keyboard-height change. Custom cards use their actual heights while retaining saved order and widths."
     ],
     "checks": [
+      "Iteration 9: all three UI and backend layout paths pass; exact Record/reload data passes 3/3 and recording unit tests pass 10/10.",
       "Iteration 8: the same three reload operations improve from 1/3 to 3/3; exact server values, six synthetic records cleaned up and 17/17 unit tests.",
       "Iteration 7: 20 actual workout/custom-layout journeys and 26 value, route, block-order/width and navigation checks pass. Existing entries and eight test-record cleanup are recorded.",
-      "Latest 320 × 568 workout top: 187 → 71.19 px; recovery bottom: 594.08 → 478.27 px, above the bottom navigation.",
-      "Latest 1440 × 960 night HRV / resting heart rate top: 558.39 → 285.16 px, with the same saved layout choices.",
+      "Iteration 4 320 × 568 workout top: 187 → 71.19 px; recovery bottom: 594.08 → 478.27 px, above the bottom navigation.",
+      "Iteration 4 1440 × 960 night HRV / resting heart rate top: 558.39 → 285.16 px, with the same saved layout choices.",
       "Fourteen iteration-4 journeys cover actual sync, failed preference write and retry, immediate reload, cancellation/reset and a separate synthetic workout completion.",
       "The exact 71.312 ms night reading opens from its trend; selected day and return context are retained.",
       "Latest overview/training audit across three sizes records zero findings and page errors. Typecheck and both deployed builds pass.",
       "Twenty iteration-5 journeys retain the exact original workout while testing focused short-height entry, completed-set reopening and preference restoration."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "Eight applied iterations, with preserved matched baseline evidence and original independent verdicts.",
+    "iteration": "Nine applied iterations, with preserved matched baseline evidence and original independent verdicts.",
     "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
     "review": "Independent inspection records are kept beside subsequent repair evidence. Reviewers receive the running product and tasks before implementation notes.",
     "evidence": [
+      {
+        "label": "Save layout and immediate reload",
+        "href": "products/atlas/v08/iteration-9/README.md"
+      },
       {
         "label": "Immediate set-recording reload",
         "href": "products/atlas/v08/iteration-8/README.md"

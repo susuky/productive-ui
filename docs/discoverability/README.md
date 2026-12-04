@@ -4,7 +4,7 @@ Observed and implemented on 5 December 2026 (Asia/Taipei).
 
 ## Result at this checkpoint
 
-The source now provides a consistent Productive UI identity, ten canonical maintained pages, an XML sitemap, and server-readable product, installation and evidence pages. Local rendering, links, installer clipboard and syntax checks pass. Public deployment and a post-deployment crawl are the next release steps.
+The source now provides a consistent Productive UI identity, ten canonical maintained pages, an XML sitemap, and server-readable product, installation and evidence pages. Release 9ad24df is public and its GitHub CI and Pages deployment passed. The live audit, all ten canonical page responses and actual post-release Google results are retained under [published/](published/). An additional [comparison page](../compare/) adds the original nine-skill results and later independent judgments for the next release.
 
 The actual Google baseline does **not** meet the first-organic-result acceptance target. Productive UI appeared in neither query's eight standard organic web results on the observed first page.
 
@@ -68,29 +68,35 @@ Official documentation checked on 5 December 2026:
 
 The llms.txt index is an explicit experiment for consumers that choose to use it. No ranking or citation gain is attributed to it.
 
-## Release and account actions
+## Published observations and account actions
 
-1. Publish the source, then fetch every sitemap URL and the social image from https://susuky.github.io/productive-ui/. Save live responses separately from the baseline.
+The same 12-page crawl budget recorded 15 findings before and 5 after release; navigation changes mean the URL sets differ. The new AI Discoverability repo also fetched the exact original 12 URLs again: 11 now declare their intended canonical; the one frozen benchmark candidate stays unchanged. All ten maintained sitemap pages return HTTP 200 with individual metadata and matching canonical URLs. [Live audit](published/audit-published.json) · [Canonical responses](published/canonical-pages.json) · [Google post-release observation](published/google-browser-observation.json).
+
+The same unquoted Google queries still show no owned result among the eight standard organic results inspected per query. The Search Console workflow reached the Google owner-account sign-in page. Authenticated property verification, sitemap submission and URL inspection await that login.
+
+## Next indexing actions
+
+1. Completed for release 9ad24df: source publication, CI, Pages deployment, all ten canonical responses and social image. Recheck the added comparison page after the next release.
 2. In an owned Search Console property for URL prefix https://susuky.github.io/productive-ui/, submit https://susuky.github.io/productive-ui/sitemap.xml. Inspect the homepage, About, Install and Evidence URLs, Google's selected canonical and indexed-page state. Request indexing for new or changed URLs through the normal interface.
 3. Inspect **Settings → Search generative AI**. Record the actual Include, Exclude or Inherit state and effective parent setting. The [official control documentation](https://support.google.com/webmasters/answer/16908024) describes it. This session did not access an owned Search Console account.
 4. Repeat the same ordinary Google brand query after publication and retain result order, time, locale and rendered evidence. Acceptance is the owned homepage or repository at the first standard organic position.
 5. Use Search Console impressions, clicks, queries and generative-AI performance when account data becomes available. Record query-specific AI citations from their actual engine interface separately.
 
-No Search Console submission, indexing event, Google first-place result or AI citation is claimed at this source checkpoint.
+Provider outcomes remain recorded individually: Google target absent in the inspected results; Search Console actions awaiting the owner login; AI citations unobserved.
 
-## Proposed repository copy
+## Published repository identity
 
-The GitHub homepage already points to the correct public origin. Proposed description:
+The GitHub homepage already points to the correct public origin. Published description:
 
 > A UI/UX design engineer skill for coding agents. Build distinctive interfaces, evolve real product workflows, and inspect working examples, browser checks and independent reviews.
 
 Existing topics already cover agent-skills, design-engineering, ui-ux, accessibility, design-systems, codex, claude-code, cursor and playwright. Keep these relevant terms.
 
-Suggested README opening, for the release owner to apply:
+The README explains the same product workflow:
 
 > Productive UI is a UI/UX design engineering skill for coding agents. Describe what you want to build or improve; the agent chooses a visual direction, implements the complete journey, and checks the result on desktop and phone.
 
-Suggested links below the existing installation entry: [Use the skill](../install/) · [Working products](../) · [Evidence and reviews](../evidence/).
+Public navigation: [Use the skill](../install/) · [Working products](../) · [Evidence and reviews](../evidence/).
 
 ## Owned files
 
@@ -119,3 +125,7 @@ Approved homepage refinements: docs/index.html and appended rules in docs/home.c
 Evidence and reproducer: docs/discoverability/ and scripts/verify-discoverability.mjs.
 
 README, installable skill source, frozen candidates and independent review scores were not edited by this discoverability change.
+
+## Extracted installable workflow
+
+[AI Discoverability](https://github.com/susuky/ai-discoverability) contains the reusable SEO/GEO/LLMO skill, a standard-library HTTP audit, twelve tested cases, a fresh-context implementation experiment and this live Productive UI case. Its public install completed in 3.151 seconds using an existing npm cache and a fresh target directory.

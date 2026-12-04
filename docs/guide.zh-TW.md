@@ -9,13 +9,13 @@
 在 app 專案目錄執行，使用 **Node.js 22.20 以上版本**：
 
 ```bash
-npx skills add susuky/productive-ui --skill productive-ui
+npx skills add "susuky/productive-ui#skill" --skill productive-ui
 ```
 
 從安裝選單選擇你的 agent。也可以直接指定 Codex：
 
 ```bash
-npx skills add susuky/productive-ui --skill productive-ui -a codex
+npx skills add "susuky/productive-ui#skill" --skill productive-ui -a codex
 ```
 
 Claude Code 使用 `-a claude-code`。其他工具可參考[支援清單](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)與 [CLI 文件](https://github.com/vercel-labs/skills)。
@@ -25,7 +25,7 @@ Claude Code 使用 `-a claude-code`。其他工具可參考[支援清單](https:
 把原始碼放到 app 專案旁：
 
 ```bash
-git clone https://github.com/susuky/productive-ui.git ../productive-ui-skill
+git clone --depth 1 --single-branch --branch skill https://github.com/susuky/productive-ui.git ../productive-ui-skill
 ```
 
 將完整的 `skills/productive-ui` 目錄複製到 agent 的技能位置。
@@ -145,7 +145,7 @@ const audit = await page.evaluate(auditInterface, {
 重新執行這個技能的安裝指令：
 
 ```bash
-npx skills add susuky/productive-ui --skill productive-ui
+npx skills add "susuky/productive-ui#skill" --skill productive-ui
 ```
 
 手動安裝時，更新原始碼，將完整的技能目錄複製回原本位置。

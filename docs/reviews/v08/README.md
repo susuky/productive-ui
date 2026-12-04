@@ -1,6 +1,6 @@
 # v0.8 review and iteration record
 
-**Three completed cold acceptance reviews answer No / No / Yes:** retain other UI/UX skills, do not yet judge the ordinary-brief result reliably world-class, and confirm a consequential autonomous follow-up that preserves entered work. Review 4 retains frozen votes and completed observations, ending before the Kanso live review and combined verdict. A fresh-context review 5 is now operating all thirteen anonymous candidates and the latest products. The table below identifies what each completed reviewer actually saw.
+**Four completed cold acceptance reviews answer No / No / Yes:** retain other UI/UX skills, ordinary-brief quality remains uneven, and consequential autonomous follow-ups preserve entered work. Review 5 ranks the latest Productive UI queue first for visual craft and task clarity among thirteen anonymous candidates, and scores its actual workflow 90/100. Review 4 remains partial. A separate fresh daily-product review scores Atlas iteration 9 at 84 and Kanso iteration 8 at 80; it would use both daily. Every score below names the artifact actually inspected.
 
 ## Acceptance questions
 
@@ -17,6 +17,7 @@ The target is judged through rendered products, actual tasks and relevant strong
 | [1: first verdict](acceptance-1/first-verdict.md) · [judgments](acceptance-1/judgments.json) | No | No | Yes | Original ten-candidate queue panel: Productive UI fifth for visual craft and fifth for clarity. MEND initial/evolved, the supplied Atlas/Kanso v08 snapshots, original Squoosh v07/v08 comparison and original curated examples. |
 | [2: first verdict](acceptance-2/first-verdict.md) · [criterion ledger](acceptance-2/criterion-ledger.md) | No | No | Yes | Ten-candidate panel substitutes visual-direction feedback repetition 2: Productive UI third visually, ninth for clarity. Atlas iteration 4, Kanso iteration 3, MEND evolved/continued, first Squoosh v08, and showcase refinement 2. |
 | [3: first verdict](acceptance-3/first-verdict.md) · [criterion ledger](acceptance-3/criterion-ledger.md) | No | No | Yes | Eleven-candidate panel includes visual-direction feedback repetition 3 and the separate task-facts generation. They rank second/second and tenth/tenth respectively. Atlas iteration 5, Kanso iteration 5, MEND evolved/continued, Squoosh iteration 2 with accessibility finish, and the previously loaded showcase refinement 2. |
+| [5: first verdict](acceptance-5/first-verdict.md) · [criterion ledger](acceptance-5/criterion-ledger.md) | No | No | Yes | Thirteen-candidate panel: latest visual/task continuation E first in both rankings, 90/100 after actual workflows. Atlas iteration 8, Kanso iteration 8, MEND continued/fourth, Squoosh iteration 3, current showcase products; homepage refinement 5 separately observed. |
 
 Review 1 live-scored the three leading queue candidates; its Productive UI result is an image ranking. Review 2 froze image votes before identity reveal, then operated Productive UI's candidate in a documented post-reveal addition. Review 3 operated its three leading candidates before reveal and the task-facts candidate afterward. The original votes remain unchanged. [Review 1 scope](acceptance-1/judgments.json) · [Review 2 scope and scores](acceptance-2/judgments.json) · [Review 3 provenance](acceptance-3/provenance.md).
 
@@ -58,7 +59,7 @@ The continuation builder received an ordinary improvement request and no previou
 
 ## Ordinary product evolution: MEND
 
-Each generation used a fresh builder context and an ordinary request. The public record preserves the exact input skill, entered work, output, failed probes and downloads.
+The first five generations used fresh builder contexts and ordinary requests. The sixth uses explicit observed workflow feedback in a separate fresh builder context. The public record preserves the exact input skill, entered work, output, failed probes and downloads.
 
 | Generation | Actual time | Observed change |
 |---|---:|---|
@@ -66,6 +67,8 @@ Each generation used a fresh builder context and an ordinary request. The public
 | [Evolved](../../studies/repair-cafe/evolved/run.json) | 602.421 s | Shared free-slot suggestion preserves duration; conflict correction 4 → 3 controls; 390 × 664 editor overflow 122 → 0 px. |
 | [Continued](../../studies/repair-cafe/continued/run.json) | 1,279.952 s | Notes readable directly in the schedule; 320 px title width 119 → 188 px. Its 68 assertions and density tradeoffs are retained. |
 | [Fourth](../../studies/repair-cafe/fourth/run.json) | 1,528.688 s | Dated compact entry, focused handover editor and retained note drafts; first session y282.09 → y181.69 at 390 × 844. |
+| [Fifth](../../studies/repair-cafe/fifth/run.json) | 827.905 s | Both overlapping sessions, remaining crews and an uncovered-session warning are visible in one decision. Fresh blind review prefers it, 89 versus fourth 86. |
+| [Sixth, feedback-informed](../../studies/repair-cafe/sixth/run.json) | 1,094.191 s | On 320 × 568 and 390 × 480, fully reachable volunteer choices rise from 2/4 to 4/4. The explicit-choice overlap loop returns to work in 3 actions instead of 4. |
 
 The fourth run passes 21 operational groups and three file-delivery checks, preserves the six entered sessions and Undo history, and exercises actual CSV/HTML, failed-storage retry and short-phone use. Its first failed persistence harness, HTML-newline failure and later AM/PM clipping are retained alongside the corrected final replay. [Experiment](../../studies/repair-cafe/experiment.md) · [Fourth ordinary brief and input](../../studies/repair-cafe/iteration-4/TASK.md) · [Decisions](../../studies/repair-cafe/fourth/DECISIONS.md) · [Verification](../../studies/repair-cafe/fourth/verification.json).
 
@@ -85,12 +88,43 @@ Review 4's twelve-candidate image votes are frozen: ordinary continuation C rank
 
 Review 4's completed observations are retained in its [review directory](acceptance-4/). The dispatch interruption stopped before the Kanso live review and final adoption verdict. The static review service and an isolated Kanso iteration-8 workspace were restored; the current parent has not substituted a self-review for the missing independent judgment.
 
-After resuming, [Atlas iteration 8](../../cases/products/atlas/v08/iteration-8/README.md) repaired the review's immediate reload failure (1/3 → 3/3 and exact server data), and [Kanso iteration 8](../../cases/products/kanso/v08/iteration-8/README.md) completed deployment and 164 passing focused assertions. The registered [visual/task continuation](../../arena/v08/feedback/visual-task-convergence/README.md) also completed: new note-phrase search and three visible blocked descriptions, with 11/11 on the unchanged evaluator. Its independent visual ranking is outstanding.
+After resuming, [Atlas iteration 8](../../cases/products/atlas/v08/iteration-8/README.md) repaired the review's immediate reload failure (1/3 → 3/3 and exact server data), and [Kanso iteration 8](../../cases/products/kanso/v08/iteration-8/README.md) completed deployment and 164 passing focused assertions. The registered [visual/task continuation](../../arena/v08/feedback/visual-task-convergence/README.md) also completed: new note-phrase search and three visible blocked descriptions, with 11/11 on the unchanged evaluator. Review 5 ranks that continuation first for both visual craft and task clarity in the thirteen-candidate panel.
 
 ## Earlier cold product review
 
 Before acceptance review 1, a separate fresh reviewer scored **Training Atlas 68/100 and Kanso 74/100**. That [first cold product report](cold-products-1/first-report.md) remains unchanged with the original screenshots and observations. [Atlas case history](../../cases/products/atlas/v08/README.md) and [Kanso case history](../../cases/products/kanso/v08/README.md) preserve each subsequent source patch, matched comparison and actual journey.
 
-## Fifth review: registered and running
+## Fifth review: complete
 
-The [fifth assignment](acceptance-5-task.txt) begins with the [thirteen-candidate anonymous panel](blind-queue/convergence-r5/inputs.json). It freezes visual and task-clarity votes before identity, then operates the latest daily products using independent synthetic accounts. [Runtime version mapping](acceptance-5-runtime.json). Its source input is the complete 22-file current skill snapshot. Completed judgments will be linked when the reviewer finishes.
+The [fifth assignment](acceptance-5-task.txt) began with the [thirteen-candidate anonymous panel](blind-queue/convergence-r5/inputs.json), then operated five queue revisions and the daily/showcase products. First judgments preceded the rubric and provenance. [Runtime mapping](acceptance-5-runtime.json) · [Final judgments](acceptance-5/judgments.json) · [Provenance](acceptance-5/provenance.md) · [Replay](acceptance-5/REPLAY.md).
+
+| Actual reviewed artifact | Score /100 |
+|---|---:|
+| Productive UI latest visual/task queue continuation, E | 90 |
+| Taste Skill repetition 3, B | 80 |
+| Productive UI ordinary queue continuation, M | 86 |
+| Productive UI visual-direction repetition 3, J | 80 |
+| Productive UI task-recognition generation, L | 72 |
+| MEND continued / fourth | 78 / 84 |
+| Training Atlas iteration 8 | 74 |
+| Kanso iteration 8 | 80 |
+| Squoosh before / supplied iteration 3 | 74 / 86 |
+| Margin / Afterimage | 86 / 86 |
+| Homepage refinement 5, separate follow-up | 82 |
+
+The [140-criterion ledger](acceptance-5/criterion-ledger.md) keeps each consequence and concrete improvement. The Atlas grade includes an observed layout-save/immediate-reload failure in iteration 8. [Iteration 9](../../cases/products/atlas/v08/iteration-9/README.md) subsequently repairs that exact pointer path; its result does not alter the frozen grade. The homepage's next [refinement 6](showcase/refinement-6/README.md) retains hero selection on reload/return and replaces the tiny phone workspace preview with the actual phone conversation.
+
+## Daily products: fresh review 6
+
+An independent context operated a new synthetic Atlas account and fourteen-note Kanso workspace before opening the rubric or any source/change report. [Frozen first verdict](daily-products-cold-6/first-verdict.md) · [Criterion ledger](daily-products-cold-6/criterion-ledger.md) · [Judgments](daily-products-cold-6/judgments.json).
+
+| Product | Score /100 | Daily adoption | Actual remaining costs |
+|---|---:|---|---|
+| Training Atlas iteration 9 | 84 | Yes | RPE editing at 390 × 360, two-row customization controls, a gap after a saved wider sleep card, and the completed exercise remaining in the Today summary. |
+| Kanso iteration 8 | 80 | Yes | App Back from a canvas source returns to the list; a second phone card becomes too small under automatic fit; short editor framing and title return need refinement. |
+
+The first judgment describes both as useful daily products and identifies the unfinished states directly. The published screenshots preserve all 45 inspected views; later repairs retain their own before/after records.
+
+## MEND: independent continuations
+
+The separate [fifth-versus-fourth review](mend-fifth-cold/first-verdict.md) prefers the fifth at 89/100 versus 86/100. Both default overlap paths still take three activations to return; the fifth's gain is decision context. The sixth explicitly responds to later observed costs, with its own [input](../../studies/repair-cafe/iteration-6/TASK.md), [source](../../studies/repair-cafe/sixth/source.patch), [20 operational groups and 12 rendered audits](../../studies/repair-cafe/sixth/evidence/verification.json). Its comparison uses the complete explicit-choice sequence, 4 → 3 activations.

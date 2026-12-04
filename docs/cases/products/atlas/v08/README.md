@@ -1,12 +1,16 @@
 # Training Atlas v0.8 — delivered iterations and review
 
+## Iteration 9: save overview and reload
+
+[Current repair and actual replay](iteration-9/README.md): the real pointer Done → immediate reload failure is repaired. Width, order and hidden choices match the backend across all three tested paths; the existing three Record/reload journeys and ten recording unit tests pass. Main and preview serve the new assets without restarting their services.
+
 ## Iteration 8: immediate record and reload
 
 [Current repair and actual replay](iteration-8/README.md): 1/3 → 3/3 matching operations, exact server values, 17/17 unit checks; preview and main deployed.
 
 ## Current delivered evidence
 
-The latest completed record is [iteration 8](iteration-8/README.md), deployed to the normal main and preview services. It retains the explicit Record intent until acknowledgement and replays it after immediate reload. Three matching scenarios improve from 1/3 to 3/3, with exact persisted values and 17 recording/retry checks passing. [Iteration 7](iteration-7/README.md) supplies the current visual composition. Quiet health dividers and routine plan advice in the existing workout status row bring Continue forward without changing its destination, entered values or saved layout choices. The phone button bottom moves from y343.27 → y301.67; desktop moves from y517.39 → y481.55. Twenty operational checks and twenty-six value/layout/navigation checks pass. Iteration 6's one-line 320 px Sleep heading and existing controls remain.
+The current layout persistence repair is [iteration 9](iteration-9/README.md). The preceding record repair is [iteration 8](iteration-8/README.md), deployed to the normal main and preview services. It retains the explicit Record intent until acknowledgement and replays it after immediate reload. Three matching scenarios improve from 1/3 to 3/3, with exact persisted values and 17 recording/retry checks passing. [Iteration 7](iteration-7/README.md) supplies the current visual composition. Quiet health dividers and routine plan advice in the existing workout status row bring Continue forward without changing its destination, entered values or saved layout choices. The phone button bottom moves from y343.27 → y301.67; desktop moves from y517.39 → y481.55. Twenty operational checks and twenty-six value/layout/navigation checks pass. Iteration 6's one-line 320 px Sleep heading and existing controls remain.
 
 | Version | Implemented improvement | Matched evidence |
 |---|---|---|
@@ -17,6 +21,7 @@ The latest completed record is [iteration 8](iteration-8/README.md), deployed to
 | [Iteration 6](iteration-6/README.md) | One-line narrow sleep heading with its controls in the same row. | 18/18 checks, no runtime page errors; real period/add dialogs, keyboard menu close and sleep-stage ArrowRight. |
 | [Iteration 7](iteration-7/README.md) | Quieter health context and routine plan advice within the existing workout status row; default 320 px recovery/sleep share a row. | Continue bottom 343.27 → 301.67 px on both phone sizes; 20/20 operations and 26/26 preservation/navigation checks. Saved custom order, widths and visibility remain. |
 | [Iteration 8](iteration-8/README.md) | Explicit Record survives reload before acknowledgement. | 1/3 → 3/3 matched record/reload scenarios, exact server values, 17/17 recording/retry unit checks; main and preview deployed. |
+| [Iteration 9](iteration-9/README.md) | Done preserves overview configuration through immediate reload. | 3/3 UI and backend paths, existing 3/3 Record/reload regression, 10/10 recording unit checks; deployed to the existing main/preview static roots. |
 
 ## Independent reviewed versions
 
@@ -27,7 +32,7 @@ The latest completed record is [iteration 8](iteration-8/README.md), deployed to
 | [Acceptance 2](../../../../reviews/v08/acceptance-2/criterion-ledger.md) | Iteration 4 | 68 | Focused weight field fell behind fixed navigation at short height. |
 | [Acceptance 3](../../../../reviews/v08/acceptance-3/criterion-ledger.md) | Iteration 5 | 80 | Completed and reloaded 67.5 kg × 7 at RPE 8.5; retained custom layout and exact 71.312 ms HRV for December 3. The 320 px sleep title wrapped vertically. |
 
-Iteration 5 addresses the observed focused-input path; iteration 6 addresses the narrow sleep title. Review 4 inspected iteration 7 and recorded the immediate-reload failure repaired by iteration 8. Review 5 is operating iteration 8 in a fresh synthetic account. [Complete review/version index](../../../../reviews/v08/README.md).
+Iteration 5 addresses the observed focused-input path; iteration 6 addresses the narrow sleep title. Review 4 inspected iteration 7 and recorded the immediate-reload failure repaired by iteration 8. Review 5 inspected iteration 8 in a fresh synthetic account and observed the custom-layout race repaired in iteration 9. A separate fresh review now operates iteration 9. [Complete review/version index](../../../../reviews/v08/README.md).
 
 ## Original v08 implementation and baseline
 
