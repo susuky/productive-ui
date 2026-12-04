@@ -5,6 +5,7 @@ import {resolve,extname} from 'node:path';
 import {chromium} from 'playwright';
 import {auditInterface} from '../skills/productive-ui/scripts/audit-interface.mjs';
 import {measureWorkspace} from '../skills/productive-ui/scripts/measure-workspace.mjs';
+import {verifyMeasurementRegressions} from './verify-measurements.mjs';
 const roots={current:resolve('docs'),baseline:resolve('.artifacts/v03-before/docs')};
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png'};
 const server=createServer(async(req,res)=>{
@@ -23,6 +24,7 @@ const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrom
 const result={generatedAt:new Date().toISOString(),browser:browser.version(),checks:[],observations:[]};
 async function check(name,task){try{await task();result.checks.push({name,status:'passed'});console.log('PASS '+name);}catch(e){result.checks.push({name,status:'failed',detail:e.message});console.log('FAIL '+name+': '+e.message);}}
 try{
+  await verifyMeasurementRegressions(browser,check);
   await check('auditor finds known failures and accepts readable text',async()=>{
     const page=await browser.newPage({viewport:{width:800,height:600}});
     await page.setContent('<body style="background:white;color:#182233"><p style="color:#999;font-size:10px">Too small and pale</p><p style="font-size:16px">Readable</p><button style="width:12px;height:12px;padding:0"></button></body>');
@@ -40,7 +42,7 @@ try{
     await page.setContent("<style>body{color:#182233;background:white;font:16px sans-serif}button{display:block;width:150px;height:44px;margin:4px}summary{font-size:16px}details{font-size:10px}#folded{color:#999;background:white;font-size:10px}</style><section id=\"workspace\"><button class=\"row\" id=\"outside\">Visible action</button><details id=\"closed\"><summary><span>More options</span></summary>Hidden raw copy<button class=\"row\" id=\"folded\">Hidden action</button><details open><summary>Nested options</summary><button class=\"row\" id=\"nested\">Nested action</button></details></details><details open><summary>Open options</summary><button class=\"row\" id=\"opened\">Open action</button></details></section>");
     const closed=await page.evaluate(auditInterface);
     const closedSpace=await page.evaluate(measureWorkspace,{workspace:'#workspace',records:'.row',text:'#outside'});
-    assert.equal(closed.observed.controls,2);
+    assert.equal(closed.observed.controls,4);
     assert.equal(closedSpace.records.total,4);
     assert.equal(closedSpace.records.fullyVisible,2);
     assert.ok(!closed.findings.some(x=>['#closed','#folded','#nested'].includes(x.selector)));
@@ -48,12 +50,12 @@ try{
     await page.getByText('More options',{exact:true}).click();
     const opened=await page.evaluate(auditInterface);
     const openedSpace=await page.evaluate(measureWorkspace,{workspace:'#workspace',records:'.row',text:'#outside'});
-    assert.equal(opened.observed.controls,4);
+    assert.equal(opened.observed.controls,7);
     assert.equal(openedSpace.records.fullyVisible,4);
     assert.ok(opened.findings.some(x=>x.selector==='#folded'&&x.rule==='text-contrast'));
     assert.ok(opened.findings.some(x=>x.selector==='#closed'&&x.text==='Hidden raw copy'));
     await page.getByText('More options',{exact:true}).click();
-    assert.equal((await page.evaluate(auditInterface)).observed.controls,2);
+    assert.equal((await page.evaluate(auditInterface)).observed.controls,4);
     result.observations.push({fixture:'native-disclosure',closed,closedSpace,opened,openedSpace});
     await page.close();
   });

@@ -1,0 +1,169 @@
+const books = [
+{id:'quiet-day',title:'The Shape of a Quiet Day',author:'Mara Ellis',category:'Essays',description:'A collection about noticing the small rituals that shape an ordinary day.',note:'For the morning you choose the slow route. Small observations, with room to breathe.',stage:'#e2e4d7'},
+{id:'rooms',title:'Rooms for Looking',author:'Theo Bell',category:'Art',description:"Visits to artists’ working rooms, with reflections on objects, light, and attention.",note:'A reminder that the things we keep around us can change the way we see.',stage:'#dedfdc'},
+{id:'elsewhere',title:'A Field Guide to Elsewhere',author:'June Park',category:'Travel',description:'Short journeys on foot through familiar cities seen from unfamiliar routes.',note:'For anyone who has ever taken a wrong turn and decided to keep going.',stage:'#e6dfcc'},
+{id:'lightkeeper',title:'The Last Lightkeeper',author:'Iris Hale',category:'Fiction',description:'Two siblings return to an island lighthouse and the unfinished story their father left behind.',note:'An island, a family, and the stories that find their way back to shore.',stage:'#d7e0dc'},
+{id:'growing',title:'Growing in Company',author:'Ada North',category:'Nature',description:'A gardener follows the friendships between plants through one changing year.',note:'For the windowsill gardener and anyone learning to grow alongside others.',stage:'#e8dcd2'},
+{id:'night-train',title:'Notes from the Night Train',author:'Luca Vale',category:'Poetry',description:'Poems about distance, chance meetings, and the places we carry home.',note:'A companion for the journey, and for the quiet after you arrive.',stage:'#dedce4'}
+];
+const bookmark = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+const storageKey = 'margin-reading-list';
+const $ = id => document.getElementById(id);
+let saved;
+try { saved = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]').filter(id => books.some(b=>b.id===id))); } catch { saved = new Set(); }
+let view = 'shelves', selected = null, lastOpener = null, toastTimer;
+const views = {shelves:{category:'All',query:''}, list:{category:'All',query:''}};
+const state = () => views[view];
+const categories = ['All','Fiction','Essays','Art','Travel','Nature','Poetry'];
+
+function render() {
+  const s = state();
+  const pool = view === 'list' ? books.filter(b=>saved.has(b.id)) : books;
+  const query = s.query.trim().toLowerCase();
+  const results = pool.filter(b=>(s.category==='All'||b.category===s.category)&&(!query||(b.title+' '+b.author).toLowerCase().includes(query)));
+  $('catalogue-title').textContent = view==='list' ? 'Your reading list' : 'On our shelves';
+  $('result-count').textContent = String(results.length).padStart(2,'0') + (results.length===1?' book':' books');
+  $('search-input').value = s.query;
+  $('clear-search').hidden = !s.query;
+  $('search-wrap').hidden = view==='list' && !pool.length;
+  $('filters').hidden = view==='list' && !pool.length;
+  $('filters').innerHTML = categories.map(category=>'<button class="filter-button" data-category="'+category+'" aria-pressed="'+(s.category===category)+'">'+category+'</button>').join('');
+  $('book-grid').innerHTML = results.map(book=>'<article class="book-card" data-book="'+book.id+'"><button class="book-stage" style="--stage:'+book.stage+'" data-open="'+book.id+'" aria-label="Explore '+book.title+'"><img src="assets/'+book.id+'.svg" alt="" width="360" height="500"><span class="folio" aria-hidden="true">'+String(books.indexOf(book)+1).padStart(2,'0')+' / MARGIN</span><span class="stage-arrow" aria-hidden="true">↗</span></button><div class="book-meta"><div><p class="book-category">'+book.category+'</p><h3 class="book-title"><button data-open="'+book.id+'">'+book.title+'</button></h3><p class="book-author">'+book.author+'</p></div><button class="save-button" data-save="'+book.id+'">'+bookmark+'</button></div></article>').join('');
+  $('empty-state').hidden = results.length!==0;
+  if(!results.length) {
+    const noList=view==='list'&&!pool.length;
+    $('empty-state').innerHTML = '<div class="empty-symbol" aria-hidden="true">'+(noList?'✳':'⌕')+'</div><h3>'+(noList?'A shelf of your own.':'No books on this shelf.')+'</h3><p>'+(noList?'Save a book that catches your eye.<br>It will be waiting here when you return.':'Try another title, author, or category.')+'</p><button class="primary-button" id="empty-action">'+(noList?'Browse the shelves':'Clear filters')+' <span aria-hidden="true">↗</span></button>';
+    $('empty-action').onclick=()=>{if(noList)switchView('shelves');else{state().category='All';state().query='';render();$('search-input').focus();}};
+  }
+  document.body.classList.toggle('list-view',view==='list');
+  $('shelves-nav').classList.toggle('active',view==='shelves');
+  $('list-nav').classList.toggle('active',view==='list');
+  $('shelves-nav').setAttribute('aria-pressed',view==='shelves');
+  $('list-nav').setAttribute('aria-pressed',view==='list');
+  syncSaved();
+}
+function syncSaved() {
+  $('list-count').textContent=saved.size;
+  $('list-nav').setAttribute('aria-label','Reading list, '+saved.size+' '+(saved.size===1?'book':'books'));
+  document.querySelectorAll('[data-save]').forEach(el=>{
+    const book=books.find(b=>b.id===el.dataset.save), has=saved.has(book.id);
+    el.setAttribute('aria-pressed',has);
+    el.setAttribute('aria-label',(has?'Remove ':'Save ')+book.title+(has?' from':' to')+' reading list');
+    el.title=has?'Remove from reading list':'Save to reading list';
+  });
+  if(selected) {
+    const has=saved.has(selected);
+    $('detail-save').innerHTML=bookmark+(has?'Saved to reading list':'Save to reading list');
+    $('detail-save').setAttribute('aria-pressed',has);
+    $('detail-save').setAttribute('aria-label',(has?'Remove from':'Save to')+' reading list');
+  }
+}
+function switchView(next) {
+  view=next;render();
+  if(view==='list') window.scrollTo({top:0,behavior:'instant'});
+  else $('catalogue').scrollIntoView({behavior:'instant',block:'start'});
+}
+function showToast(message, action, label, permanent=false) {
+  clearTimeout(toastTimer);
+  ($('book-dialog').open ? $('book-dialog') : document.body).appendChild($('toast'));
+  $('toast-message').textContent=message;
+  $('toast-action').hidden=!action;
+  $('toast-action').textContent=label||'';
+  $('toast-action').onclick=()=>{action?.();};
+  $('toast').hidden=false;
+  if(!permanent)toastTimer=setTimeout(()=>$('toast').hidden=true,6500);
+}
+function commitList(next, message, undo=true) {
+  const previous = new Set(saved);
+  try { localStorage.setItem(storageKey,JSON.stringify([...next])); }
+  catch { showToast("Your list couldn’t be saved.",()=>commitList(next,message,undo),'Try again',true);return false; }
+  saved=next;
+  if(view==='list')render();else syncSaved();
+  showToast(message,undo?()=>commitList(previous,'Change undone.',false):null,undo?'Undo':'');
+  return true;
+}
+function toggleSave(id) {
+  const next=new Set(saved), removing=next.has(id);
+  if(removing)next.delete(id);else next.add(id);
+  const focusWasCard=document.activeElement?.dataset.save===id;
+  if(commitList(next,removing?'Removed from your reading list.':'Saved to your reading list.')&&focusWasCard&&view==='list'){
+    const nextFocus=document.querySelector('[data-save]')||$('empty-action');
+    nextFocus?.focus({preventScroll:true});
+  }
+}
+function openBook(id, opener) {
+  if(!books.some(b=>b.id===id))return;
+  lastOpener=opener||document.activeElement;
+  history.pushState({marginBook:true},'','#book/'+id);
+  syncLocation();
+}
+function closeBook() {
+  if(history.state?.marginBook)history.back();
+  else {history.replaceState(null,'',location.pathname+location.search);syncLocation();}
+}
+function syncLocation() {
+  const id=location.hash.startsWith('#book/')?location.hash.slice(6):null;
+  const book=books.find(b=>b.id===id);
+  if(!book) {
+    if($('book-dialog').open)$('book-dialog').close();
+    selected=null;
+    return;
+  }
+  selected=book.id;
+  $('detail-cover').style.setProperty('--stage',book.stage);
+  $('detail-cover').innerHTML='<img src="assets/'+book.id+'.svg" alt="Cover of '+book.title+'" width="360" height="500">';
+  $('detail-title').textContent=book.title;
+  $('detail-category').textContent=book.category+' / '+String(books.indexOf(book)+1).padStart(2,'0');
+  $('detail-author').textContent='by '+book.author;
+  $('detail-description').textContent=book.description;
+  $('detail-note').textContent=book.note;
+  syncSaved();
+  if(!$('book-dialog').open) {
+    $('book-dialog').showModal();
+    document.body.style.overflow='hidden';
+    $('close-dialog').focus({preventScroll:true});
+  }
+}
+document.addEventListener('click',event=>{
+  const opener=event.target.closest('[data-open]');
+  if(opener)openBook(opener.dataset.open,opener);
+  const save=event.target.closest('[data-save]');
+  if(save)toggleSave(save.dataset.save);
+  const category=event.target.closest('[data-category]');
+  if(category){state().category=category.dataset.category;render();document.querySelector('[data-category="'+state().category+'"]').focus({preventScroll:true});}
+});
+$('search-input').addEventListener('input',event=>{state().query=event.target.value;render();});
+$('clear-search').onclick=()=>{state().query='';render();$('search-input').focus();};
+$('list-nav').onclick=()=>switchView('list');
+$('shelves-nav').onclick=()=>switchView('shelves');
+$('detail-save').onclick=()=>toggleSave(selected);
+$('close-dialog').onclick=closeBook;
+$('book-dialog').addEventListener('cancel',event=>{event.preventDefault();closeBook();});
+$('book-dialog').addEventListener('keydown',event=>{
+  if(event.key!=='Tab')return;
+  const controls=[...$('book-dialog').querySelectorAll('button')].filter(el=>!el.disabled&&el.getClientRects().length);
+  const first=controls[0],last=controls[controls.length-1];
+  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+});
+
+$('book-dialog').addEventListener('click',event=>{
+  if(event.target===$('book-dialog')){
+    const r=$('book-dialog').getBoundingClientRect();
+    if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeBook();
+  }
+});
+$('book-dialog').addEventListener('close',()=>{
+  document.body.style.overflow='';
+  document.body.appendChild($('toast'));
+  if(lastOpener?.isConnected)lastOpener.focus({preventScroll:true});
+  else ($('book-grid').querySelector('[data-open]')||$('catalogue')).focus({preventScroll:true});
+});
+$('toast-close').onclick=()=>{$('toast').hidden=true;clearTimeout(toastTimer);};
+window.addEventListener('popstate',syncLocation);
+window.addEventListener('hashchange',syncLocation);
+window.addEventListener('storage',event=>{
+  if(event.key!==storageKey)return;
+  try{saved=new Set(JSON.parse(event.newValue||'[]'));if(view==='list')render();else syncSaved();}catch{}
+});
+render();syncLocation();

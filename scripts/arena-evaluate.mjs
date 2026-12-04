@@ -18,7 +18,7 @@ const out=join(root,'docs/arena');
 await mkdir(join(out,'runs'),{recursive:true});
 await mkdir(join(out,'images'),{recursive:true});
 const results={
-  ...metadata,formatVersion:1,evaluatorRevision:'queue-v1.1',id,task:'queue',kind:option('kind',metadata.kind||'agent-evaluation'),
+  ...metadata,formatVersion:1,evaluatorRevision:'queue-v1.3',id,task:'queue',kind:option('kind',metadata.kind||'agent-evaluation'),
   arm:option('arm',metadata.arm||'unspecified'),model:metadata.model??null,skillRevision:metadata.skillRevision??null,
   fixtureRevision:metadata.fixtureRevision??null,repetition:metadata.repetition??1,
   generation:metadata.generation||{seconds:null,inputTokens:null,outputTokens:null,costUSD:null},
@@ -50,7 +50,25 @@ async function session(viewport={width:1440,height:900},storageFailure=false){
   return {page,context};
 }
 const search=page=>page.getByRole('searchbox',{name:/search releases/i});
-const status=page=>page.getByRole('combobox',{name:/^status$/i});
+// TASK.md permits either a native status select or a visible segmented filter.
+const status=page=>{
+  const select=page.getByRole('combobox',{name:/^status$/i});
+  const choices=page.getByRole('group',{name:/^status$/i});
+  const labels={active:/^all active(?:\s|$)/i,blocked:/^blocked(?:\s|$)/i,ready:/^ready(?:\s|$)/i,archived:/^archived(?:\s|$)/i};
+  return {
+    async selectOption(value){
+      if(await select.count())return select.selectOption(value);
+      await choices.getByRole('button',{name:labels[value]}).click();
+    },
+    async inputValue(){
+      if(await select.count())return select.inputValue();
+      const label=await choices.getByRole('button',{pressed:true}).innerText();
+      const match=Object.entries(labels).find(([,pattern])=>pattern.test(label));
+      assert.ok(match,'Selected status filter needs an identifiable value');
+      return match[0];
+    }
+  };
+};
 const owner=page=>page.getByRole('combobox',{name:/^(owner|assigned to|assignee)$/i});
 const save=page=>page.getByRole('button',{name:/^save changes$/i});
 const row=(page,title)=>page.getByRole('button',{name:new RegExp(title)});
@@ -102,7 +120,7 @@ try{
   await check('Returning to the queue preserves the active status filter',()=>isolated(async page=>{
     await status(page).selectOption('blocked');await row(page,'Image cache eviction').click();
     await owner(page).selectOption('Alex');await save(page).click();
-    const back=page.getByRole('button',{name:/back to (queue|releases)/i});
+    const back=page.getByRole('button',{name:/^(back to (queue|releases)|queue)$/i});
     if(await back.isVisible().catch(()=>false))await back.click();
     assert.equal(await status(page).inputValue(),'blocked');
     assert.equal(await row(page,'Search index rebuild').count(),0);
@@ -136,8 +154,8 @@ try{
   await check('Failed save keeps the chosen owner and reports pending work',()=>isolated(async page=>{
     await choose(page,'Billing worker retry');await owner(page).selectOption('Mina');await save(page).click();
     assert.equal(await owner(page).inputValue(),'Mina','Failed save should retain input');
-    const feedback=await page.getByRole('status').allTextContents();
-    assert.ok(feedback.some(t=>/unsaved|unavailable|failed|could not|couldn.t|cannot|error/i.test(t)), 'Failed save needs visible, accessible feedback');
+    const feedback=await page.getByRole('status').or(page.getByRole('alert')).allTextContents();
+    assert.ok(feedback.some(t=>/unsaved|not saved|unavailable|failed|could not|couldn.t|cannot|error/i.test(t)), 'Failed save needs visible, accessible feedback');
     assert.ok(!feedback.some(t=>/^(all (changes|work) )?saved( locally)?[.!]?$/i.test(t.trim())), 'Failed save must remain pending');
   },undefined,true));
 

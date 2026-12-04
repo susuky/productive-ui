@@ -19,7 +19,8 @@ else:
     if len(text.splitlines()) > 500:
         errors.append("Keep SKILL.md under 500 lines")
     for name in ["typography", "color", "layout", "interaction", "motion", "design-systems",
-                 "platforms", "charts", "diagrams", "accessibility", "review", "measure", "evaluation"]:
+                 "platforms", "charts", "diagrams", "accessibility", "review", "measure", "evaluation",
+                 "art-direction", "refinement", "frontend-engineering"]:
         if not (skill.parent / f"references/{name}.md").exists():
             errors.append(f"Missing reference: {name}")
     if "TODO" in text:

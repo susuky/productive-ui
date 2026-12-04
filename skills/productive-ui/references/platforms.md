@@ -1,55 +1,57 @@
-# Platforms: adapt the task to its device
+# Platforms: route the task to the actual device
 
-## Establish the target
+## Identify the implementation target
 
-Identify the framework, supported OS or browser range, input devices, and window sizes from the project. Read the relevant current official documentation when adopting an unfamiliar control or capability.
+Read the project manifest, runtime, supported browser or OS range, and available input surfaces. Start from the platform already in use. For a new product, infer the device from the requested routine and deployment environment. Choose a native capability when the task depends on it; use the project's supported web runtime for browser-delivered work.
 
-Share task meaning across platforms. Adapt navigation, target size, density, and feedback to how people operate the device.
+Share task language and brand roles across platforms. Adapt navigation, layout, target geometry, and feedback to the available window and input.
 
-| Platform | Default direction | Exercise |
+| Target | Start with | Decisive replay |
 |---|---|---|
-| Web | Semantic HTML, usable URLs and history, responsive layout | Reload, Back, keyboard, zoom, browser range |
-| Desktop | Stable panes, menus, shortcuts, resizable windows | Focus, text selection, window resize, multiple windows |
-| iOS/iPadOS | Familiar navigation, safe areas, Dynamic Type, platform controls | Back navigation, keyboard, larger text, split view |
-| Android | System Back, window insets, adaptive panes, Material semantics | Back, rotation, font scale, keyboard, compact and expanded windows |
-| Wear OS | One glance or short action, round-screen layout, rotary input | Edge clipping, scroll, touch, reconnect, completion feedback |
+| Browser | Semantic controls, existing router, responsive CSS | Deep link, Back, reload, keyboard, zoom |
+| Desktop app | Existing window framework, menus, shortcuts, stable panes | Resize, activate, switch windows, edit and save |
+| iOS/iPadOS | System controls, navigation, safe areas, text styles | Back, modal dismissal, keyboard, larger text, multitasking |
+| Android | Existing Material components, system Back, insets, adaptive layout | Back, rotation, font scale, keyboard, window resizing |
+| Wear OS | Wear components, glanceable content, short actions | Round edges, rotary input, font size, recording or sync state |
 
-## Web and desktop
+## Web: preserve browser behavior
 
-Use native links for navigation and buttons for actions. Preserve browser Back and a useful URL when users expect a shareable location. Keep ordinary selection, copying, and browser shortcuts intact.
+Use links with real destinations for navigation, including open-in-new-tab behavior; use buttons for actions and forms for submission. Keep shareable task state in the existing router. Push a destination that should be reached with Back; replace a repeated adjustment within the same location. Read [History API behavior](https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API) for a custom router.
 
-Prefer established dialog and popover implementations. Inspect browser support before using a newer platform API. Native controls can remove custom code while preserving expected keyboard behavior.
+Prefer the project's accessible overlay primitives. If starting without one, inspect the native [dialog element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog) and supported browser range. Exercise actual focus, dismissal, and scroll behavior. Use [frontend-engineering.md](frontend-engineering.md) for state, requests, saving, and performance.
 
-In desktop wrappers, check actual window behavior and platform shortcuts. Keep application shortcuts out of editable fields unless they are familiar editing commands. Exercise window activation and native menus in the desktop runtime.
+Choose layout changes where content stops fitting comfortably. A source list and editor can share a wide window; a narrow window gets one useful pane with a visible return route. Test the selected item through the transition, including an open keyboard and enlarged text.
 
-[Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) provides current browser-oriented implementation guidance.
+## Desktop: keep commands attached to the task
 
-## Apple platforms
+Use the runtime's normal menu and shortcut facilities. In Electron, [menu accelerators](https://www.electronjs.org/docs/latest/tutorial/keyboard-shortcuts) support local commands and `CommandOrControl` across operating systems. Put a shortcut beside its visible menu action. Scope application commands around focused editors so typing, copying, and undo remain predictable.
 
-Use system text styles and colors where they fit, and accommodate Dynamic Type. The current HIG lists 44 × 44 pt as the default iOS/iPadOS control size. Use that comfortable default for important touch actions; inspect actual spacing and hit areas.
+Keep resize handles, text selection, and window dragging distinct. Preserve the active document, useful pane sizes, and focus when another window becomes active. Test close behavior with an unsaved draft and an in-progress save using the product's established rules. Inspect menus and file interactions in the desktop runtime.
 
-Keep top-level navigation stable and details reachable through familiar back behavior. Check safe-area handling, keyboard overlap, modal dismissal, and VoiceOver names in the actual implementation.
+## Apple: use native hierarchy and sizing
 
-Sources: [Apple accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [typography](https://developer.apple.com/design/human-interface-guidelines/typography), [navigation](https://developer.apple.com/design/human-interface-guidelines/navigation-and-search).
+Use familiar top-level navigation and detail transitions. A sidebar can organize leading navigation in a wide layout; preserve its hierarchy when space becomes compact. Follow Apple's [sidebars guidance](https://developer.apple.com/design/human-interface-guidelines/sidebars).
 
-## Android
+Use system text roles and accommodate Dynamic Type through flexible layouts. Check long titles, wrapped field labels, and action reachability with larger text. See [Apple typography](https://developer.apple.com/design/human-interface-guidelines/typography).
 
-Prefer the project's Material components and semantics. Compose guidance recommends at least 48 dp interaction targets; keep expanded hit areas from overlapping. Let layout adapt to available window size and posture rather than assuming every device is a portrait phone.
+Apple's current [accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility) lists 44 × 44 pt as the default iOS/iPadOS control size. Start with that comfortable target for important touch actions and inspect spacing between neighbors. Check safe areas, software keyboard overlap, VoiceOver names, and focus after modal dismissal.
 
-Keep system Back consistent with the task, preserve state across configuration changes, and apply insets to the actual scrolling and action regions. Test with the keyboard visible and increased font scale.
+## Android: respond to the current window
 
-Sources: [Compose accessibility defaults](https://developer.android.com/develop/ui/compose/accessibility/api-defaults), [adaptive apps](https://developer.android.com/develop/ui/compose/layouts/adaptive).
+Use the existing Material components and semantics. Android's [Compose defaults](https://developer.android.com/develop/ui/compose/accessibility/api-defaults) recommend 48 dp touch targets. Reserve layout space for expanded hit areas so neighboring controls remain distinct.
 
-## Wear OS
+Derive pane structure from available width and height using the project's adaptive APIs. Android's [window size classes](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes) describe available app space; resizing, split screen, or folding can change that space during use. A short landscape window may need a different composition from a tall window of the same width.
 
-Choose one short task per view. Put the most important value and action where a glance can find them. Use round-screen-aware components, keep labels clear of curved edges, and make lists work with touch and rotary scrolling.
+Apply insets to the actual scroll and action regions. Use system Back consistently with the current hierarchy. Preserve selected objects and drafts across configuration changes through the existing state mechanism. Exercise rotation or resizing while editing, then save and return.
 
-Android recommends 48 dp targets, with some 40 dp exceptions on Wear OS; start with the larger target for frequent actions. Keep device connection, recording, and sync states accurate. After a phone or network interruption, show the real state and the next available action.
+## Wear OS: finish one short action
 
-Test on the target watch or emulator for rotary behavior, screen shape, font scale, and app lifecycle. For physical keyboard, gesture, or sensor-dependent behavior, name the exact observed device in the evidence.
+Choose a single glance or brief decision. Put its value and completion action where the screen shape leaves usable space. Use Wear components, short labels, and rotary scrolling for relevant lists. Keep recording, connection, and sync state faithful to the underlying service.
 
-[Android: Wear OS accessibility](https://developer.android.com/training/wearables/accessibility).
+[Wear OS accessibility guidance](https://developer.android.com/training/wearables/accessibility) recommends 48 dp touch targets, with 40 dp allowed in some watch situations. Check both touch and TalkBack, larger fonts, first/last list items, and curved edges. Use the target watch or emulator for rotary behavior and lifecycle.
 
-## Report device evidence precisely
+## Worked route and device evidence
 
-Use desktop viewport checks for layout, mobile browser contexts for responsive interaction, emulators for platform behavior, and physical devices for hardware-dependent flows. Keep each result attached to the device and action actually exercised.
+For a reading app that already ships on web, improve its browser flow first: preserve the source URL, selection, note draft, and return position. Build a two-pane reading view only at widths that support its reading measure; use source → reader navigation on narrow screens. Replay citation lookup and note saving on both.
+
+Attach evidence to the surface exercised: browser viewport for layout, mobile browser for touch interaction, emulator for platform navigation, and physical device for hardware-dependent behavior. Report the exact device and task for those claims.

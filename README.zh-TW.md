@@ -1,6 +1,6 @@
 # Productive UI
 
-**讓介面好看、好用，而且能把工作做完。** 涵蓋視覺設計、完整操作流程與瀏覽器驗收的 Agent Skill。
+**說出你想做什麼，設計細節交給它。** 從第一個想法到成熟產品的下一次精進，涵蓋視覺方向、完整 UX、前端實作與瀏覽器驗收的 Agent Skill。
 
 [**互動展示**](https://susuky.github.io/productive-ui/) · [**實際產品前後比較**](https://susuky.github.io/productive-ui/cases/) · [**Arena 評測**](https://susuky.github.io/productive-ui/arena/) · [完整教學](docs/guide.zh-TW.md) · [English](README.md)
 
@@ -10,15 +10,38 @@
 npx skills add susuky/productive-ui --skill productive-ui
 ```
 
-支援 Codex、Claude Code、Cursor 等採用 Agent Skills 格式的工具。安裝內容包含核心流程、13 份按需載入的參考，以及兩個無額外依賴的瀏覽器函式。[手動安裝](docs/guide.zh-TW.md#手動安裝) · [最新版](https://github.com/susuky/productive-ui/releases/latest)
+支援 Codex、Claude Code、Cursor 等採用 Agent Skills 格式的工具。安裝內容包含核心流程、16 份按需載入的參考，以及兩個無額外依賴的瀏覽器函式。[手動安裝](docs/guide.zh-TW.md#手動安裝) · [最新版](https://github.com/susuky/productive-ui/releases/latest)
+
+不需要懂設計術語。直接說想讓使用者完成什麼：
 
 ```text
-使用 productive-ui 改善我最常用的畫面。
-先打開產品完成主要任務，量測原版。
-改善資訊層級、閱讀與操作，保留既有功能。
-確認離開、返回、儲存與復原後，工作內容仍然正確。
-在桌面與手機重做任務，交付同條件截圖與實測結果。
+使用 $productive-ui 幫我的獨立書店做網站。
+讓讀者能發現喜歡的書，並留下自己的待讀清單。
+設計交給你，手機上也要很好用。
 ```
+
+## 同一個 skill，三種起點
+
+| 你的起點 | Agent 會做什麼 |
+|---|---|
+| **只有一個想法** | 選擇視覺方向，實作主要流程，把畫面與互動細節做好 |
+| **已經有 app** | 實際使用，找出最影響體驗的問題，沿用好用的慣例改善 |
+| **已經很好的產品** | 深入重複工作、相鄰狀態、資料比較和操作連續性，實作有價值的精進 |
+
+你提出目標；構圖、字體、色彩、互動、實作和驗收由技能帶著 agent 完成。[三種可直接使用的指令](docs/guide.zh-TW.md#用一句話開始)。
+
+
+## 從日常需求到可操作的成品
+
+[![Margin 獨立書店：原創封面、編輯式書架與個人待讀清單](docs/assets/margin-desktop.jpg)](https://susuky.github.io/productive-ui/studies/margin/)
+
+**[打開 Margin →](https://susuky.github.io/productive-ui/studies/margin/)** 全新 agent 收到一份日常語言的書店需求與六本虛構書籍，自行選構圖、繪製封面，完成瀏覽、分類與作者搜尋、詳情，以及重訪後仍保留的待讀清單。兩個公開版本通過 **17 項獨立瀏覽器檢查**，包含鍵盤、儲存失敗恢復、離線重載與 320 px 手機。
+
+另一個全新 agent 接手後，保留原有視覺，改善回訪流程：桌面與手機重新比較同樣三本書的操作從 **8 次降到 4 次**。
+
+[初版](https://susuky.github.io/productive-ui/studies/margin/initial/)、[完整需求與下一輪精修紀錄](docs/studies/margin/README.md)、[瀏覽器驗收](docs/studies/checks.json) 一起公開。
+
+v0.5 的 [release queue](docs/arena/runs/queue-productive-ui-v05-1.json) 通過 **11/11 項獨立任務檢查**。相同初始條件下，桌面完整可見紀錄 **5 → 8**，短手機 **2 → 5**，標題字級也從 14 增加到 15 px。[建置與量測紀錄](docs/arena/notes/queue-productive-ui-v05-1.md)。
 
 ## 六個實際產品，逐輪精修
 
@@ -62,8 +85,9 @@ npx skills add susuky/productive-ui --skill productive-ui
 
 | 設計問題 | 內附內容 |
 |---|---|
-| 視覺特色與層級 | 構圖、字體、中文排版、間距、視覺方向 |
-| 一致性 | 語意配色、設計 token、狀態、元件、深色模式 |
+| 視覺特色與層級 | 從內容選方向、構圖比較、字體試排、中文排版、間距 |
+| 一致性 | 語意配色、專案設計脈絡、token、狀態、元件、深色模式 |
+| 工程與精進 | 狀態歸屬、非同步操作、渲染成本、成熟產品改善 |
 | 操作 | 鍵盤、觸控、動態、選取、草稿、儲存、復原 |
 | 資訊 | 圖表、單位、缺失值、匯出範圍、流程與架構圖 |
 | 平台 | Web、桌面、iOS、Android、Wear OS |
@@ -91,7 +115,7 @@ node scripts/arena-evaluate.mjs \
 
 內附兩個可在既有瀏覽器測試中使用的函式：
 
-- [measureWorkspace](skills/productive-ui/scripts/measure-workspace.mjs)：實際可見工作區、完整資料列、字級與橫向溢出。
+- [measureWorkspace](skills/productive-ui/scripts/measure-workspace.mjs)：裁切後的工作區幾何、抽樣可命中比例、完整資料列、字級與橫向溢出。
 - [auditInterface](skills/productive-ui/scripts/audit-interface.mjs)：文字對比、字級、控制名稱、點擊區與溢出；包含輸入值、選單值、placeholder 與 SVG 標籤，並列出需人工檢視的背景。
 
 指定真正的工作區，在相同條件下量測，再完成主要任務並確認儲存結果。[使用方式](skills/productive-ui/references/accessibility.md#browser-audit-recipe)

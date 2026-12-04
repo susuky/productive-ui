@@ -1,7 +1,35 @@
 {
-  "generatedAt": "2026-12-03T18:42:47.405Z",
+  "generatedAt": "2026-12-04T03:29:22.744Z",
   "browser": "152.0.7977.82",
   "checks": [
+    {
+      "name": "workspace separates clipped geometry from sampled overlay obstruction",
+      "status": "passed"
+    },
+    {
+      "name": "sticky chrome blocks a record whose box is fully inside the scrollport",
+      "status": "passed"
+    },
+    {
+      "name": "opacity, inert state and closed details retain their distinct meanings",
+      "status": "passed"
+    },
+    {
+      "name": "image alternatives and hidden referenced labels name controls",
+      "status": "passed"
+    },
+    {
+      "name": "hidden decoration and unlabelled field values do not become control names",
+      "status": "passed"
+    },
+    {
+      "name": "ARIA tabs and other interactive roles receive target-size checks",
+      "status": "passed"
+    },
+    {
+      "name": "pointer-transparent paint is explicitly outside hit-test coverage",
+      "status": "passed"
+    },
     {
       "name": "auditor finds known failures and accepts readable text",
       "status": "passed"
@@ -33,13 +61,28 @@
         },
         "observed": {
           "textNodes": 4,
-          "controls": 2
+          "controls": 4
         },
         "targets": {
           "minTextPx": 12,
           "targetPx": 24
         },
-        "findings": [],
+        "findings": [
+          {
+            "rule": "target-size",
+            "selector": "#closed > summary:nth-of-type(1)",
+            "width": 784,
+            "height": 18,
+            "targetPx": 24
+          },
+          {
+            "rule": "target-size",
+            "selector": "#workspace > details:nth-of-type(2) > summary:nth-of-type(1)",
+            "width": 784,
+            "height": 18,
+            "targetPx": 24
+          }
+        ],
         "manual": []
       },
       "closedSpace": {
@@ -54,14 +97,26 @@
           "top": 8,
           "visibleWidth": 784,
           "visibleHeight": 132,
-          "fullyVisible": true
+          "fullyWithinClip": true,
+          "inert": false,
+          "fullyVisible": true,
+          "hitTest": {
+            "method": "5x5-elementFromPoint",
+            "sampleCount": 25,
+            "reachablePoints": 25,
+            "reachablePercent": 100,
+            "visualCoverage": "not-measured"
+          }
         },
         "workspaceShare": {
+          "method": "clipped-geometry",
           "heightPercent": 22,
-          "areaPercent": 21.56
+          "areaPercent": 21.56,
+          "hitTestAreaEstimatePercent": 21.56
         },
         "records": {
           "total": 4,
+          "fullyWithinClip": 2,
           "fullyVisible": 2
         },
         "primaryText": {
@@ -73,7 +128,16 @@
             "top": 8,
             "visibleWidth": 150,
             "visibleHeight": 44,
-            "fullyVisible": true
+            "fullyWithinClip": true,
+            "inert": false,
+            "fullyVisible": true,
+            "hitTest": {
+              "method": "5x5-elementFromPoint",
+              "sampleCount": 25,
+              "reachablePoints": 25,
+              "reachablePercent": 100,
+              "visualCoverage": "not-measured"
+            }
           }
         },
         "pageOverflowPx": 0
@@ -85,7 +149,7 @@
         },
         "observed": {
           "textNodes": 8,
-          "controls": 4
+          "controls": 7
         },
         "targets": {
           "minTextPx": 12,
@@ -99,6 +163,13 @@
             "fontSizePx": 10,
             "targetPx": 12,
             "text": "Hidden raw copy"
+          },
+          {
+            "rule": "target-size",
+            "selector": "#closed > summary:nth-of-type(1)",
+            "width": 784,
+            "height": 18,
+            "targetPx": 24
           },
           {
             "rule": "small-text",
@@ -116,6 +187,20 @@
             "required": 4.5,
             "foreground": "rgb(153, 153, 153)",
             "text": "Hidden action"
+          },
+          {
+            "rule": "target-size",
+            "selector": "#closed > details:nth-of-type(1) > summary:nth-of-type(1)",
+            "width": 784,
+            "height": 18,
+            "targetPx": 24
+          },
+          {
+            "rule": "target-size",
+            "selector": "#workspace > details:nth-of-type(2) > summary:nth-of-type(1)",
+            "width": 784,
+            "height": 18,
+            "targetPx": 24
           }
         ],
         "manual": []
@@ -132,14 +217,26 @@
           "top": 8,
           "visibleWidth": 784,
           "visibleHeight": 265,
-          "fullyVisible": true
+          "fullyWithinClip": true,
+          "inert": false,
+          "fullyVisible": true,
+          "hitTest": {
+            "method": "5x5-elementFromPoint",
+            "sampleCount": 25,
+            "reachablePoints": 25,
+            "reachablePercent": 100,
+            "visualCoverage": "not-measured"
+          }
         },
         "workspaceShare": {
+          "method": "clipped-geometry",
           "heightPercent": 44.17,
-          "areaPercent": 43.28
+          "areaPercent": 43.28,
+          "hitTestAreaEstimatePercent": 43.28
         },
         "records": {
           "total": 4,
+          "fullyWithinClip": 4,
           "fullyVisible": 4
         },
         "primaryText": {
@@ -151,7 +248,16 @@
             "top": 8,
             "visibleWidth": 150,
             "visibleHeight": 44,
-            "fullyVisible": true
+            "fullyWithinClip": true,
+            "inert": false,
+            "fullyVisible": true,
+            "hitTest": {
+              "method": "5x5-elementFromPoint",
+              "sampleCount": 25,
+              "reachablePoints": 25,
+              "reachablePercent": 100,
+              "visualCoverage": "not-measured"
+            }
           }
         },
         "pageOverflowPx": 0

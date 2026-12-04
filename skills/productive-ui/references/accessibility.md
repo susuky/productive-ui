@@ -37,7 +37,11 @@ const findings = await page.evaluate(auditInterface, {
 
 The text-size threshold is a project target. Increase it when the task or device needs larger text.
 
-The audit reports observed text and controls, including current input values, selected options, placeholders and SVG text. It checks contrast for supported backgrounds, small text, missing control names, target sizes, and page overflow. Inspect the rendered screenshots for its manual background cases, including gradients, images, and overlapping surfaces. Then exercise focus, navigation, and the task's result.
+The audit reports observed text and controls, including current input values, selected options, placeholders and SVG text. It checks contrast for supported backgrounds, small text, missing control names, target sizes, and page overflow. Native controls and disclosure summaries are included, along with interactive ARIA roles such as tabs, switches, checkboxes, menu items, textboxes, listboxes, options, sliders and tree items. Controls in inert subtrees are excluded; their rendered text can still receive readability findings. Opacity-zero subtrees and closed disclosure contents are excluded from rendered checks.
+
+Common control-name sources include `aria-labelledby`, `aria-label`, associated labels, image alternatives, visible or screen-reader-only descendant text, native button values and titles. Explicitly referenced hidden labels can supply names. Hidden decorative descendants and unlabelled field values do not supply names. For complex widgets, inspect the browser accessibility tree alongside the findings.
+
+Inspect rendered screenshots for manual background cases, including gradients, images, and overlapping surfaces. Then exercise focus, navigation, and the task's result.
 
 Keep the exact selector, viewport, thresholds, and findings with the comparison. Resolve findings against the control's role and applicable exceptions. Report observations and remaining failed checks directly.
 

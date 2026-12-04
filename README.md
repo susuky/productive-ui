@@ -1,6 +1,6 @@
 # Productive UI
 
-**Design software people can finish work in.** An Agent Skill for deliberate visual design, complete workflows, and browser evidence.
+**Tell it what you want to make. Let it design the details.** An Agent Skill for visual direction, complete UX, frontend implementation, and browser verification—from a first idea to the next refinement.
 
 [**Live demo**](https://susuky.github.io/productive-ui/) · [**Real product comparisons**](https://susuky.github.io/productive-ui/cases/) · [**Arena**](https://susuky.github.io/productive-ui/arena/) · [Usage guide](docs/guide.md) · [繁體中文](README.zh-TW.md)
 
@@ -10,16 +10,38 @@
 npx skills add susuky/productive-ui --skill productive-ui
 ```
 
-Use with Codex, Claude Code, Cursor, or another Agent Skills-compatible agent. The installed directory contains the core, 13 focused references, and two dependency-free browser functions. [Manual installation](docs/guide.md#manual-installation) · [Release](https://github.com/susuky/productive-ui/releases/latest)
+Use with Codex, Claude Code, Cursor, or another Agent Skills-compatible agent. The installed directory contains the core, 16 focused references, and two dependency-free browser functions. [Manual installation](docs/guide.md#manual-installation) · [Release](https://github.com/susuky/productive-ui/releases/latest)
+
+No design vocabulary required. Start with what someone should be able to do:
 
 ```text
-Use productive-ui on the screen I use most.
-Open it and complete the main task. Measure the baseline.
-Improve its hierarchy, readability, and interaction.
-Preserve the work through navigation, saving, and recovery.
-Repeat the task on desktop and mobile.
-Show matching screenshots and actual results.
+Use $productive-ui to build a site for my independent bookshop.
+Help people discover a book and keep a reading list.
+Choose the design and make it work well on my phone.
 ```
+
+## One skill, three starting points
+
+| Your starting point | What the agent does |
+|---|---|
+| **An idea** | Chooses a visual direction, builds the main journey, and makes the details work together |
+| **An existing app** | Uses the product, finds the consequential friction, and improves the flow while keeping useful conventions |
+| **An already excellent product** | Investigates repeated work, adjacent states, comparison, and continuity; implements a worthwhile next refinement |
+
+You describe the goal. The skill guides composition, typography, color, interaction, implementation, and verification. [Three prompts you can use immediately](docs/guide.md#start-with-one-sentence).
+
+
+## From a brief to a working product
+
+[![Margin bookshop: original covers, editorial browsing, and a personal reading list](docs/assets/margin-desktop.jpg)](https://susuky.github.io/productive-ui/studies/margin/)
+
+**[Open Margin →](https://susuky.github.io/productive-ui/studies/margin/)** A fresh agent received a plain-language bookshop brief and six fictional books. It chose the composition, created the covers, and implemented browsing, category and author search, details, and a persistent reading list. Both published versions pass **17 independent browser checks**, including keyboard, failed-write recovery, offline reload, and a 320 px phone.
+
+A second fresh agent kept the visual direction and refined the returning-reader journey: the same three-book review now takes **4 actions instead of 8** on desktop and phone.
+
+The [first build](https://susuky.github.io/productive-ui/studies/margin/initial/), [full brief and refinement notes](docs/studies/margin/README.md), and [browser checks](docs/studies/checks.json) are published together.
+
+The v0.5 [release-queue run](docs/arena/runs/queue-productive-ui-v05-1.json) completed **11/11 independent task checks**. At matched initial states, complete records increased **5 → 8** on desktop and **2 → 5** on a short phone, with release titles increasing from 14 to 15 px. [Generation and measurement notes](docs/arena/notes/queue-productive-ui-v05-1.md).
 
 ## Six existing apps, refined
 
@@ -63,8 +85,9 @@ The core starts with the person, task, saved outcome, device, and behavior to pr
 
 | Design decision | Included guidance |
 |---|---|
-| Character and hierarchy | Composition, typography, CJK text, spacing, visual direction |
-| Consistency | Semantic color, design tokens, states, components, dark mode |
+| Character and hierarchy | Content-led art direction, composition studies, type specimens, CJK, spacing |
+| Consistency | Semantic color, project design context, tokens, states, components, dark mode |
+| Engineering and refinement | State ownership, async work, rendering cost, mature-product improvements |
 | Interaction | Keyboard, touch, motion, selection, drafts, persistence, undo |
 | Information | Charts, units, missing data, export scope, diagram structure |
 | Platform | Web, desktop, iOS, Android, Wear OS |
@@ -92,7 +115,7 @@ node scripts/arena-evaluate.mjs \
 
 ## Measure and audit your own UI
 
-Use the functions in an existing browser test. Point them at the actual working region.
+Inside this repository, use the functions in an existing browser test. For an installed skill, use its directory as the import path. Point them at the actual working region.
 
 ```js
 import { measureWorkspace } from './skills/productive-ui/scripts/measure-workspace.mjs';

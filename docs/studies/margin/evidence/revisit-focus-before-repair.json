@@ -1,0 +1,41 @@
+{
+  "recordedAt": "2026-12-04T03:26:08.581Z",
+  "candidate": "docs/studies/margin",
+  "state": "Before refinement focus repair",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "browser": "Chrome 152.0.7977.82",
+  "observations": [
+    {
+      "scenario": "Three saved books; keyboard Enter on Next from book 2 to book 3",
+      "afterTwoAnimationFrames": {
+        "activeElement": "BODY",
+        "insideDialog": false
+      },
+      "followingTab": {
+        "activeElement": "Close book details",
+        "insideDialog": true
+      },
+      "consequence": "Visible keyboard focus is lost at the end of the review sequence; Tab recovers to Close."
+    },
+    {
+      "scenario": "In book 3 dialog, remove the book, focus Undo and press Enter",
+      "afterTwoAnimationFrames": {
+        "activeElement": "BODY",
+        "insideDialog": false
+      },
+      "followingTab": {
+        "activeElement": "Dismiss notification",
+        "insideDialog": true
+      },
+      "consequence": "Undo removes its focused button without handing focus to a useful detail control."
+    }
+  ],
+  "history": {
+    "back": "Closes the reviewed detail and restores the filtered reading list.",
+    "forward": "Reopens the last reviewed book."
+  },
+  "expectation": "After each state transition, focus remains inside the open dialog on a useful operable control or content target."
+}

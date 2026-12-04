@@ -1,49 +1,92 @@
-# Color: meaning, contrast, and atmosphere
+# Color: establish atmosphere and make states legible
 
-## Name colors by their job
+## Choose the color relationship before the palette
 
-Separate palette values from semantic roles. Begin with canvas, surface, raised surface, text, secondary text, border, accent, focus, success, warning, and danger. Reuse the same roles across screens.
+Inspect the actual content on the screen. Photograph-heavy work benefits from surfaces that let images lead. An operations view needs unmistakable exceptions and selection. A cultural publication can use a large saturated field when its text and navigation retain a clear hierarchy.
 
-Keep selection distinct from hover, keyboard focus, disabled, and error. A red number needs context: overdue, loss, or an invalid value. Pair a status color with text or a meaningful icon.
+Begin with the existing brand when it works. For new work, choose a neutral temperature and an accent relationship from the content:
 
-For brand character, choose a restrained accent and a deliberate neutral temperature. A reading product might use warm paper surfaces; an operations console may benefit from cooler neutrals. Choose from the actual content and brand rather than assigning a fixed palette to an industry.
+| Visual intention | Starting relationship | Where the character appears |
+|---|---|---|
+| Warm, collected, tactile | Ivory canvas, dark warm text, botanical or mineral accent | Reading surface, image frames, selected collection |
+| Precise, technical, quiet | Near-neutral canvas, strong text, one clear action accent | Numeric alignment, selection, active controls |
+| Expressive, cultural, energetic | A saturated dominant field with a restrained complementary accent | One major section or image treatment |
+| Immersive, image-first | Dark low-chroma surfaces and controlled bright text | Content stage and unobtrusive surrounding controls |
 
-## Build a palette in context
+Use these as direction choices. Compare the palette on a real screen with its images and states. A set of attractive swatches has no hierarchy until applied to content.
 
-OKLCH exposes lightness, chroma, and hue, which makes controlled palette adjustments easier. Define a conventional fallback where the supported browser range needs it. Inspect actual rendered colors, including alpha compositing and gamut mapping.
+## Give tokens semantic jobs
+
+Separate palette values from roles. Start with canvas, surface, text, secondary text, border, accent/on-accent, selection/on-selection, focus, success, warning, and danger. Add tokens when the product has another meaningful role.
+
+Keep hover, selection, focus, and error distinguishable. Selection persists; hover follows a pointer; focus marks keyboard position. They can occur together. Reserve state colors for their actual meanings and accompany them with text, shape, or a meaningful icon.
+
+This warm reading palette demonstrates paired roles:
 
 ```css
 :root {
   color-scheme: light;
-  --canvas: #f6f7f9;
+  --canvas: #f7f5ef;
   --surface: #ffffff;
-  --text: #1d2735;
-  --text-secondary: #536174;
-  --accent: #2456d6;
+  --text: #242822;
+  --text-secondary: #596153;
+  --border: #d8ddd3;
+  --accent: #365f47;
+  --on-accent: #ffffff;
+  --selection: #dcebdc;
+  --on-selection: #193d25;
+  --focus: #365f47;
 }
-@supports (color: oklch(50% 0.15 260)) {
-  :root { --accent: oklch(48% 0.19 264); }
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #171c19;
+  --surface: #202823;
+  --text: #e8eee9;
+  --text-secondary: #b0bdb3;
+  --border: #49564c;
+  --accent: #a5d5b1;
+  --on-accent: #11301c;
+  --selection: #2f4b39;
+  --on-selection: #e5f7e8;
+  --focus: #a5d5b1;
 }
+.primary { background: var(--accent); color: var(--on-accent); }
+.row[aria-selected="true"] {
+  background: var(--selection);
+  color: var(--on-selection);
+  box-shadow: inset 3px 0 var(--accent);
+}
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 ```
 
-Treat this as a worked example; retain the product's existing palette when it works. [MDN: OKLCH](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch).
+Assign selected secondary labels an appropriate selected-state foreground too. A quiet separator token can organize content; use a stronger token where a boundary is necessary to identify a control.
 
-## Measure rendered contrast
+## Adjust the dimension that causes the problem
 
-WCAG 2.2 AA uses 4.5:1 for ordinary text and 3:1 for large text. Large text is at least 18 pt regular or 14 pt bold, approximately 24 or 18.67 CSS px. Evaluate the actual foreground and background pair. Check metadata, placeholders, axis labels, table headings, selected rows, and hover states as carefully as body text.
+OKLCH separates lightness, chroma, and hue. Use it to change one quality deliberately. For a nearly neutral tinted surface, try high lightness and very low chroma, such as `oklch(97% 0.01 90)`. For an accent that feels too loud, reduce chroma before moving to an unrelated hue. For faint text, change the foreground/background lightness relationship and measure the rendered pair.
 
-Transparency, gradients, photographs, and overlays require checking the effective background. Decorative borders and disabled controls have different requirements; judge their role before classifying a failure. Important graphical objects and control boundaries need the applicable non-text contrast checks.
+Inspect colors after gamut mapping and alpha compositing. Choose fallbacks according to the project's supported browsers. See [MDN: OKLCH](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch).
 
-Sources: [text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).
+| Observed problem | Concrete correction | Recheck |
+|---|---|---|
+| Everything feels equally important | Give the main text a stronger value; reserve accent fill for the decisive action | Primary content leads at thumbnail size |
+| Screen feels washed out | Strengthen the darkest anchor and clarify surface separation | Metadata remains readable without becoming the focal point |
+| Status chips dominate every row | Use quieter fills and smaller status markers; retain readable labels | Exceptions remain immediately discoverable |
+| Hover looks like selection | Reduce hover emphasis; give selection a persistent edge or marker | Hover a selected item and move keyboard focus elsewhere |
+| Dark mode glows or looks muddy | Reduce large bright fields; separate surface lightness and strengthen relevant borders | Text, inputs, charts, and overlays remain distinct |
 
-## Design dark mode as a palette
+## Measure meaning-bearing contrast
 
-Map semantic roles to a dark set. Keep surface separation through controlled lightness and borders; inspect shadows against dark backgrounds. Reduce excessive saturation in large accent areas while keeping control labels and state meaning readable.
+WCAG 2.2 AA requires 4.5:1 for ordinary text and 3:1 for large text. Large text means at least 18 pt regular or 14 pt bold, approximately 24 or 18.67 CSS px. Check actual foreground/background pairs in default, hovered, selected, and invalid states, including placeholders and chart labels. Required control boundaries and meaningful graphical objects use the applicable 3:1 non-text contrast criterion.
 
-Use the platform preference as the default. If the product has a theme setting, respect the explicit choice across reloads. Set the relevant color-scheme so native form controls fit. Check focus, selected rows, charts, disabled controls, input autofill, and browser-provided widgets in both themes.
+For photographs or gradients, inspect the least favorable background under the text; a controlled backing surface or crop often gives a cleaner result than excessive shadow. Adjust transparency at the specific role rather than fading an entire component.
 
-## Review with the content
+Sources: [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [WCAG non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).
 
-View the screen in grayscale to see whether hierarchy still works. Follow one important state across navigation, a table, a detail pane, and a chart. Confirm that the same meaning uses the same visual treatment.
+## Refine a mature palette
 
-Fix semantic confusion before changing hue. Fix low contrast by adjusting the relevant token, then recheck every component that uses it. Keep the tested foreground, background, state, and measured ratio with the result.
+A polished product already has a recognizable blue action color, but selected rows, hover, and focus share the same pale blue fill. Keep the brand. Give hover a low-emphasis surface, selection a stronger fill plus edge marker, and focus a visible outline that survives selection. Change the shared state tokens and inspect every affected component.
+
+For dark mode, remap the roles deliberately, including on-accent text. Respect an existing explicit theme choice and set the matching color-scheme for native controls. Inspect autofill, menus, charts, and selected text.
+
+Review the screen in grayscale for hierarchy, then in color for semantic consistency. Reject a palette that makes a common state ambiguous or forces essential text into low contrast. Record the actual tested foreground, background, state, and measured ratio when reporting a contrast result.
