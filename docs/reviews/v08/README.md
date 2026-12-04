@@ -1,6 +1,6 @@
 # v0.8 review and iteration record
 
-**Four completed cold acceptance reviews answer No / No / Yes:** retain other UI/UX skills, ordinary-brief quality remains uneven, and consequential autonomous follow-ups preserve entered work. Review 5 ranks the latest Productive UI queue first for visual craft and task clarity among thirteen anonymous candidates, and scores its actual workflow 90/100. Review 4 remains partial. A separate fresh daily-product review scores Atlas iteration 9 at 84 and Kanso iteration 8 at 80; it would use both daily. Every score below names the artifact actually inspected.
+**Four completed cold acceptance reviews answer No / No / Yes:** retain other UI/UX skills, ordinary-brief quality remains uneven, and consequential autonomous follow-ups preserve entered work. Review 5 ranks Productive UI visual/task queue continuation 1 first for visual craft and task clarity among thirteen anonymous candidates, and scores its actual workflow 90/100. Review 4 remains partial. A separate fresh daily-product review scores Atlas iteration 9 at 84 and Kanso iteration 8 at 80; it would use both daily. Every score below names the artifact actually inspected.
 
 ## Acceptance questions
 
@@ -130,3 +130,12 @@ The first judgment describes both as useful daily products and identifies the un
 The separate [fifth-versus-fourth review](mend-fifth-cold/first-verdict.md) prefers the fifth at 89/100 versus 86/100. Both default overlap paths still take three activations to return; the fifth's gain is decision context. The sixth explicitly responds to later observed costs, with its own [input](../../studies/repair-cafe/iteration-6/TASK.md), [source](../../studies/repair-cafe/sixth/source.patch), [20 operational groups and 12 rendered audits](../../studies/repair-cafe/sixth/evidence/verification.json). Its comparison uses the complete explicit-choice sequence, 4 → 3 activations.
 
 A second, separately frozen [sixth-versus-fifth cold review](mend-sixth-cold/README.md) also prefers the sixth: **84/100 versus 78/100** within that reviewer’s scale. It records a two-activation overlap return versus three for its defined starting state, and a four-activation suggested reschedule versus three. Both exports, exact notes and Undo passed. Neither receives an unqualified world-class judgment; the six-generation provenance remains explicit.
+
+
+## Subsequent delivered refinements
+
+[Atlas iteration 10](../../cases/products/atlas/v08/iteration-10/README.md) follows the next pending exercise, reduces narrow editing controls from 103.19 to 52 px, and preserves a saved sleep-first composition with a 16 px Recovery gap. Its short-height edit has 53.16 px below the complete active row. Twelve journeys, three immediate layout reloads and three exact record reloads complete on the deployed revision.
+
+[Kanso iteration 9](../../cases/products/kanso/v08/iteration-9/README.md) restores the in-product source-to-canvas return, preserves readable new phone cards and saved viewport intent, and gives short-height writing 254 px instead of 147 px. The same daily replay improves from 14/21 to 21/21 with 20/20 preservation checks.
+
+[Showcase refinement 7](showcase/refinement-7/comparison.html) updates the current Margin and Afterimage products and introduces [Queue continuation 2](../../arena/candidates/queue-v08-productive-ui-converged-2/). Its 38 matched workflow checks, 26 carry-forward/narrow-view checks and unchanged 11-outcome queue evaluator all complete. The first continuation and its 90/100 review remain separately available.

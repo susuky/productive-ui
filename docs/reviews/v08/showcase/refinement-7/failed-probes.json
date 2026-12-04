@@ -1,0 +1,41 @@
+[
+  {
+    "probe": "baseline conflict heading comparison",
+    "cause": "Rendered innerText includes a newline before 30 min; exact expected text used a space. Both values describe the same 11:40\u201312:10 30-minute overlap.",
+    "raw_checks": [
+      {
+        "name": "afterimage desktop actual conflict",
+        "actual": "11:40\u201312:10 overlap\n30 min",
+        "expected": "11:40\u201312:10 overlap 30 min",
+        "passed": false
+      },
+      {
+        "name": "afterimage phone actual conflict",
+        "actual": "11:40\u201312:10 overlap\n30 min",
+        "expected": "11:40\u201312:10 overlap 30 min",
+        "passed": false
+      }
+    ],
+    "correction": "Normalize whitespace for text comparison; raw actual value retained."
+  },
+  {
+    "probe": "initial source command",
+    "cause": "Absolute cwd argument was rejected; project-relative default cwd succeeded. No source changed."
+  },
+  {
+    "probe": "evaluator search",
+    "cause": "One rg search named a nonexistent directory and used an overbroad numeric pattern; replaced by rg --files scripts. No source changed."
+  },
+  {
+    "probe": "Queue normal selected-state visual review",
+    "cause": "The existing margin:auto centered the new flex detail vertically at normal text size, leaving an unnecessary empty band.",
+    "correction": "Use margin:0 auto to keep the detail top aligned while preserving horizontal centering.",
+    "retained_evidence": "first-pass-queue/"
+  },
+  {
+    "probe": "Queue 320px doubled-text visual review",
+    "cause": "Although Save fit the viewport and persisted correctly, the native Owner select was squeezed to 64px and obscured the saved owner.",
+    "correction": "Allow the existing Owner/Save group to wrap only when it cannot fit; use the existing 44px Back icon at narrow width so context wraps in two lines.",
+    "retained_evidence": "first-pass-narrow/"
+  }
+]

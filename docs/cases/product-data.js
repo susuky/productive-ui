@@ -5,8 +5,44 @@ export const cases = [
     "report": "products/atlas/v08/README.md",
     "task": "Continue today’s workout. Read the night behind it.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "v0.8 iterations 1–9; current main and preview services deployed",
+    "afterCommit": "v0.8 iterations 1–10; current main and preview services deployed",
     "views": [
+      {
+        "id": "next-exercise-10",
+        "label": "Next pending exercise",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 10: same synthetic workout, completed sets and saved layout choices at the same viewport; exact operations and baseline differences are retained",
+        "before": "products/atlas/v08/iteration-10/before/overview-after-bench-390x640.png",
+        "after": "products/atlas/v08/iteration-10/after/overview-after-bench-390x640.png"
+      },
+      {
+        "id": "layout-edit-10",
+        "label": "Compact overview editing",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 10: same synthetic workout, completed sets and saved layout choices at the same viewport; exact operations and baseline differences are retained",
+        "before": "products/atlas/v08/iteration-10/before/layout-controls-390x640.png",
+        "after": "products/atlas/v08/iteration-10/after/layout-controls-390x640.png"
+      },
+      {
+        "id": "rpe-short-10",
+        "label": "Short-height set entry",
+        "width": 390,
+        "height": 360,
+        "description": "Iteration 10: same synthetic workout, completed sets and saved layout choices at the same viewport; exact operations and baseline differences are retained",
+        "before": "products/atlas/v08/iteration-10/before/constrained-edit-390x360.png",
+        "after": "products/atlas/v08/iteration-10/after/constrained-edit-390x360.png"
+      },
+      {
+        "id": "saved-composition-10",
+        "label": "Saved sleep-first composition",
+        "width": 1440,
+        "height": 900,
+        "description": "Iteration 10: same synthetic workout, completed sets and saved layout choices at the same viewport; exact operations and baseline differences are retained",
+        "before": "products/atlas/v08/iteration-10/before/layout-saved-1440x900.png",
+        "after": "products/atlas/v08/iteration-10/after/layout-saved-1440x900.png"
+      },
       {
         "id": "phone",
         "label": "Today overview · 390 px",
@@ -208,6 +244,9 @@ export const cases = [
     ],
     "capture": "Each view pairs the same synthetic records, selected day, route, clock, locale and viewport. The latest views use the actual saved one-third lower HRV chart; earlier matched groups retain their own original fixture.",
     "changes": [
+      "After completing bench press, Today leads with the next pending seated row, 45 kg × 10.",
+      "Narrow customization controls use one 52 px row and the existing per-card options. The saved sleep-first composition groups Recovery with the compact vital readings.",
+      "At 390 × 360, the focused row retains its exercise heading and gains room above bottom navigation: 8.16 → 53.16 px in the matched replay.",
       "A completed overview customization survives an immediate reload with its selected width, order and visibility intact.",
       "Explicitly recording a set survives immediate reload with its exact weight, reps, RPE and completed state.",
       "The normal active workout places its plan link in the existing status row. Continue training appears 41.59 px earlier on both phone sizes, with quieter health-value framing and recovery/sleep side by side at 320 px.",
@@ -218,6 +257,7 @@ export const cases = [
       "The focused set stays above the fixed navigation after the keyboard-height change. Custom cards use their actual heights while retaining saved order and widths."
     ],
     "checks": [
+      "Iteration 10: twelve actual journey observations pass; layout reload 3/3, Record reload 3/3 and recording unit checks 10/10. Main and preview serve the same new build with unchanged process IDs.",
       "Iteration 9: all three UI and backend layout paths pass; exact Record/reload data passes 3/3 and recording unit tests pass 10/10.",
       "Iteration 8: the same three reload operations improve from 1/3 to 3/3; exact server values, six synthetic records cleaned up and 17/17 unit tests.",
       "Iteration 7: 20 actual workout/custom-layout journeys and 26 value, route, block-order/width and navigation checks pass. Existing entries and eight test-record cleanup are recorded.",
@@ -229,10 +269,14 @@ export const cases = [
       "Twenty iteration-5 journeys retain the exact original workout while testing focused short-height entry, completed-set reopening and preference restoration."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "Nine applied iterations, with preserved matched baseline evidence and original independent verdicts.",
+    "iteration": "Ten applied iterations preserve the original matched evidence, independent verdicts and subsequent actual repairs.",
     "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
     "review": "Independent inspection records are kept beside subsequent repair evidence. Reviewers receive the running product and tasks before implementation notes.",
     "evidence": [
+      {
+        "label": "Next exercise, compact editing and saved-layout composition",
+        "href": "products/atlas/v08/iteration-10/README.md"
+      },
       {
         "label": "Save layout and immediate reload",
         "href": "products/atlas/v08/iteration-9/README.md"
@@ -297,8 +341,53 @@ export const cases = [
     "report": "products/kanso/v08/README.md",
     "task": "Find a useful idea. Return exactly where you left it.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "v0.8 iterations 1–8; current production service deployed",
+    "afterCommit": "v0.8 iterations 1–9; current production service deployed",
     "views": [
+      {
+        "id": "explore-9",
+        "label": "Find a note · 320 px",
+        "width": 320,
+        "height": 568,
+        "description": "Iteration 9: same fictional notes, initial work and ordinary operation at the same viewport; the resulting navigation, camera or editing space is the compared outcome",
+        "before": "products/kanso/v08/iteration-9/evidence/before-explore-320x568.png",
+        "after": "products/kanso/v08/iteration-9/evidence/after-explore-320x568.png"
+      },
+      {
+        "id": "second-card-9",
+        "label": "Second source card · 320 px",
+        "width": 320,
+        "height": 568,
+        "description": "Iteration 9: same fictional notes, initial work and ordinary operation at the same viewport; the resulting navigation, camera or editing space is the compared outcome",
+        "before": "products/kanso/v08/iteration-9/evidence/before-second-card-320x568.png",
+        "after": "products/kanso/v08/iteration-9/evidence/after-second-card-320x568.png"
+      },
+      {
+        "id": "writing-short-9",
+        "label": "Write at short height",
+        "width": 390,
+        "height": 360,
+        "description": "Iteration 9: same fictional notes, initial work and ordinary operation at the same viewport; the resulting navigation, camera or editing space is the compared outcome",
+        "before": "products/kanso/v08/iteration-9/evidence/before-writing-start-390x360.png",
+        "after": "products/kanso/v08/iteration-9/evidence/after-writing-start-390x360.png"
+      },
+      {
+        "id": "source-return-9",
+        "label": "Return to the source canvas",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 9: same fictional notes, initial work and ordinary operation at the same viewport; the resulting navigation, camera or editing space is the compared outcome",
+        "before": "products/kanso/v08/iteration-9/evidence/before-source-return-390x640.png",
+        "after": "products/kanso/v08/iteration-9/evidence/after-source-return-390x640.png"
+      },
+      {
+        "id": "tag-reload-9",
+        "label": "Tags and title after reload",
+        "width": 320,
+        "height": 568,
+        "description": "Iteration 9: same fictional notes, initial work and ordinary operation at the same viewport; the resulting navigation, camera or editing space is the compared outcome",
+        "before": "products/kanso/v08/iteration-9/evidence/before-tag-reload-320x568.png",
+        "after": "products/kanso/v08/iteration-9/evidence/after-tag-reload-320x568.png"
+      },
       {
         "id": "graph-phone",
         "label": "Local graph · 390 × 844",
@@ -554,6 +643,9 @@ export const cases = [
     ],
     "capture": "Every view compares the same source notes, fonts, locale, clock, state and viewport within its matched group. Latest writing views use the same 45-section note and single-device state. Earlier fourteen-note exploration comparisons remain available.",
     "changes": [
+      "App Back returns from a source note to its originating canvas, including after source reload.",
+      "A second phone card begins at a readable scale: 4.8 → 14.4 px text. Existing card positions and deliberate zoom remain intact.",
+      "Short-height writing gains 107 px of body space; tags/reload retain a visible title, and long-note reload keeps the reading block.",
       "Desktop canvas gains 279 px of usable width; source return fits the card, and actual note headings and paragraphs retain distinct reading hierarchy.",
       "The exploration home features an actual note; its long title gains 128 px of measure, and the desktop tag field shows its full value.",
       "Canvas cards use actual source blocks and preserve paragraph breaks, with readable excerpts through continuous desktop/phone resizing.",
@@ -564,6 +656,7 @@ export const cases = [
       "Unselected canvas content survives source return, desktop reload and a phone resize. A focused long-document caret stays visible when the viewport shrinks."
     ],
     "checks": [
+      "Iteration 9: matched daily replay 14/21 → 21/21; caret, selection, reading, camera and source-return preservation 20/20. Production API/container healthy with the existing data mount.",
       "Iteration 8: daily-use replay 24/35 → 35/35; existing cards 10/10, canvas/caret 59/59, graph 60/60. Production health passes.",
       "Final toolbar regression: 11 completed flows, including keyboard focus return, favorites, work modes, AI, short-phone overflow and real touch on save status.",
       "Final active-workspace regression: nine groups cover offline/retry, 45-section departure/reload, canvas insertion and five continuous viewport changes.",
@@ -574,10 +667,14 @@ export const cases = [
       "Canvas/caret iteration 7: 59/59 checks versus 45/59 on its preserved baseline, with original selected-card continuity retained."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "Eight applied iterations retain the original cold verdicts and their subsequent actual repairs.",
+    "iteration": "Nine applied iterations retain the original cold verdicts and their subsequent actual repairs.",
     "method": "The original baseline and new production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
     "review": "Cold reviewers use a separate synthetic writing account and inspect the initial frame before reading implementation notes. Their observations and repairs remain separate.",
     "evidence": [
+      {
+        "label": "Readable phone cards, direct source return and short-height writing",
+        "href": "products/kanso/v08/iteration-9/README.md"
+      },
       {
         "label": "Canvas working width and source return",
         "href": "products/kanso/v08/iteration-8/README.md"

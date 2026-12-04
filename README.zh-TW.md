@@ -48,13 +48,13 @@ Evolved 消除 390 × 664 編輯器的 122 px 溢出。Continued 保留 68 個�
 
 第五版的新盲評偏好第五版，**89/100 對第四版 86/100**；預設衝突路徑完整返回工作仍各需三次操作，優勢在決策時能同時看清兩場活動。[獨立判斷](docs/reviews/v08/mend-fifth-cold/first-verdict.md)。
 
-第六版明確使用新觀察到的操作問題作為回饋，以 **1,094.191 秒**完成：320 × 568 與 390 × 480 完整可點的志工從 **2/4 增至 4/4**；包含明確選擇的衝突處理，從 **4 次操作減至 3 次**並回到工作。20 組操作與 12 次畫面 audit 涵蓋失敗重試、原有 history、Undo、實際匯出、離線開啟與鍵盤返回。[第六版原始輸入、修改與前後證據](docs/studies/repair-cafe/sixth/README.md)。
+第六版明確使用新觀察到的操作問題作為回饋，以 **1,094.191 秒**完成：320 × 568 與 390 × 480 完整可點的志工從 **2/4 增至 4/4**；包含明確選擇的衝突處理，從 **4 次操作減至 3 次**並回到工作。20 組操作與 12 次畫面 audit 涵蓋失敗重試、原有 history、Undo、實際匯出、離線開啟與鍵盤返回。[第六版原始輸入、修改與前後證據](docs/studies/repair-cafe/sixth/README.md)。另一輪[全新盲評](docs/reviews/v08/mend-sixth-cold/README.md)也偏好第六版，同一 reviewer 給第六版 84、第五版 78；兩版實際匯出與完整備註／Undo 恢復都完成。
 
 ## 改善每天正在用的產品
 
-**Training Atlas** 讓進行中的訓練與下一組先出現，用淺色訓練卡、安靜的健康數據和對齊時間的睡眠節奏建立層次。兩種手機尺寸的繼續訓練按鈕下緣從 y343.27 提前至 y301.67。Iteration 8 也修好按下記錄就立刻重整的完成狀態：同三種情境從 1/3 改善至 3/3，伺服器中的數值完整保留。Iteration 9 也保留剛完成的自訂總覽：真實滑鼠點擊後立即重整，三條路徑的寬度、順序與隱藏設定都與後端相符。[Atlas 各版本、前後量測與實際流程](docs/cases/products/atlas/v08/README.md)。
+**Training Atlas** 讓進行中的訓練與下一組先出現，用淺色訓練卡、安靜的健康數據和對齊時間的睡眠節奏建立層次。兩種手機尺寸的繼續訓練按鈕下緣從 y343.27 提前至 y301.67。Iteration 8 也修好按下記錄就立刻重整的完成狀態：同三種情境從 1/3 改善至 3/3，伺服器中的數值完整保留。Iteration 9 也保留剛完成的自訂總覽：真實滑鼠點擊後立即重整，三條路徑的寬度、順序與隱藏設定都與後端相符。Iteration 10 接續顯示下一個待做動作，窄卡控制列從 103.19 減至 52 px，自訂 Recovery 區下方空間從 136.83 收為 16 px。[Atlas 各版本、前後量測與實際流程](docs/cases/products/atlas/v08/README.md)。
 
-**Kanso** 讓真實筆記成為清楚的入口，保存寫作、搜尋與返回情境。Iteration 8 增加約 279 px 桌面白板寬度、調整來源卡片字級層次，並修好原筆記開啟期間改變螢幕尺寸後的白板返回；同一日常 replay 從 24/35 改善至 35/35，既有卡片、游標與圖譜操作保留。[Kanso 各版本、前後畫面與實際流程](docs/cases/products/kanso/v08/README.md)。
+**Kanso** 讓真實筆記成為清楚的入口，保存寫作、搜尋與返回情境。Iteration 8 增加約 279 px 桌面白板寬度、調整來源卡片字級層次，並修好原筆記開啟期間改變螢幕尺寸後的白板返回；同一日常 replay 從 24/35 改善至 35/35，既有卡片、游標與圖譜操作保留。Iteration 9 直接返回原白板，第二張手機卡文字 4.8 → 14.4 px，短高度正文 147 → 254 px；同一日常操作 14/21 → 21/21，20 個保存回歸也通過。[Kanso 各版本、前後畫面與實際流程](docs/cases/products/kanso/v08/README.md)。
 
 比較器保留早期版本與後續修正；每個獨立分數都對應評審實際看過的版本。[Training Atlas](https://susuky.github.io/productive-ui/cases/?case=atlas) · [Kanso](https://susuky.github.io/productive-ui/cases/?case=kanso) · [冷審與版本對照](docs/reviews/v08/README.md)。
 
@@ -84,7 +84,9 @@ Evolved 消除 390 × 664 編輯器的 122 px 溢出。Continued 保留 68 個�
 
 後續另行註冊三次視覺方向生成、一次 287.773 秒的任務辨識生成，以及在該產品上追加 **905.115975 秒的日常延續改善**；各自通過 11 個結果。延續版切到下一筆符合條件的 blocked release，從 **2 次操作減至 1 次**；手機 owner 欄位從 y365.84 提前至 y273.80，切換與重載後保留草稿。[各自輸入、耗時與前後結果](docs/arena/v08/feedback/queue-evolution/README.md)。
 
-匿名視覺偏好保留原始結果：第一輪原始 Productive UI 排第五；第三輪視覺方向 repetition 3 兩項第二；最新視覺／任務延續版在第五輪 **13 個匿名候選中，視覺與任務辨識都排第一**，完成實際流程後為 **90/100**。這次延續的 1,246.024 秒包含連線等待，與原始同條件生成分開列出。[原始投票、確切版本、140 項觀察與分數](docs/reviews/v08/README.md)。
+匿名視覺偏好保留原始結果：第一輪原始 Productive UI 排第五；第三輪視覺方向 repetition 3 兩項第二；視覺／任務延續版 1 在第五輪 **13 個匿名候選中，視覺與任務辨識都排第一**，完成實際流程後為 **90/100**。這次延續的 1,246.024 秒包含連線等待，與原始同條件生成分開列出。[原始投票、確切版本、140 項觀察與分數](docs/reviews/v08/README.md)。
+
+接續完成的 [Queue、Margin 與 Afterimage 改善](docs/reviews/v08/showcase/refinement-7/comparison.html) 修整文字放大與稀疏保存狀態。390 px、兩倍文字下，Queue Save 從畫面外移至 y567.75；Margin 頁寬維持 390 px；Afterimage 頁尾 281 → 86 px。38 個配對流程、26 個舊狀態續用／窄螢幕檢查全部完成，新 queue 維持原 evaluator 11/11。
 
 四輪完整冷審對「只留這個 skill／日常 brief 穩定達世界級／自主做出有價值的改善」均回答 **No／No／Yes**；第四輪保持未完成狀態，原有證據仍保留。另一位全新 context reviewer 願意每天使用 **Atlas iteration 9（84/100）與 Kanso iteration 8（80/100）**，並逐項留下手機編輯、畫布返回與自訂版面的實際成本，作為後續修正依據。[日常產品第一判斷](docs/reviews/v08/daily-products-cold-6/first-verdict.md)。
 
