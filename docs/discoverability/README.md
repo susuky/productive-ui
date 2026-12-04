@@ -4,9 +4,11 @@ Observed and implemented on 5 December 2026 (Asia/Taipei).
 
 ## Result at this checkpoint
 
-Release **4c35565** is publicly deployed with eleven canonical maintained pages, including the comparison with all nine requested skill projects. All eleven live URLs return HTTP 200, one matching canonical and social URL, a description and structured data. The actual cloud-browser homepage also shows the repaired arrows, exact clipboard command and selected-work retention after reload. [Public verification](published/release-4c35565.json).
+The latest completed public HTTP observation is release **66b42c0**: twelve maintained pages, sitemap, llms.txt and case-viewer data all return HTTP 200. Each maintained page exposes the matching canonical/social URL, a description and structured data. The live homepage uses MEND ninth and Squoosh sixth; the viewer contains six products and 106 matched views. [Public verification](published/release-66b42c0.json).
 
-Release 9ad24df's original ten-page audit, source comparison and Google observations remain retained under [published/](published/). The new comparison page is part of the deployed eleven-page sitemap.
+The subsequent current-input study adds a thirteenth canonical page linking three ordinary-request products. [Rendered release-6 checks](release-6/render-checks.json) pass for all thirteen local routes, including readable initial HTML and the existing exact installation clipboard workflow.
+
+Release 9ad24df's original ten-page audit, source comparison and Google observations remain retained under [published/](published/). Release 4c35565 records the subsequent eleven-page comparison-page deployment. [Eleven-page public verification](published/release-4c35565.json).
 
 The actual Google baseline does **not** meet the first-organic-result acceptance target. Productive UI appeared in neither query's eight standard organic web results on the observed first page.
 
@@ -19,7 +21,7 @@ These observations came from actual Google Search in cloud Chrome, with hl=en, g
 
 [Google page transcription and query context](baseline/google-browser-observation.json) · [Remote browser challenge record](baseline/google-serp.json) · [Brand challenge capture](baseline/brand.jpg) · [Category challenge capture](baseline/category.jpg). The successful cloud-browser screenshots were emitted in the originating conversation; the JSON identifies its transcription status.
 
-## What changed
+## Initial discoverability implementation
 
 | Area | Before | Implemented source |
 |---|---|---|
@@ -137,3 +139,5 @@ README, installable skill source, frozen candidates and independent review score
 The completed eighth MEND app is now the twelfth maintained sitemap page, with its own truthful title, description, canonical URL, social metadata and WebPage identity linked to Productive UI. The main website and llms.txt point to the same current app; the ordinary-generation and prior-review records retain their original URLs. The rendered discovery check now requires this exact current entry.
 
 The next current release keeps twelve maintained routes, with MEND ninth replacing eighth in the sitemap. [Rendered release check](release-5/render-checks.json) observes HTTP 200, indexable initial HTML, canonical/description/social metadata and no page overflow for all twelve pages. The homepage at 1440, 390 and 320 px copies the exact installation command and opens the current completed MEND app. Squoosh uses the sixth refinement’s current captures. Public response verification is recorded separately after publication.
+
+[Published twelve-page verification](published/release-66b42c0.json) confirms the current HTTPS responses after release: all twelve pages, sitemap, llms.txt and case-viewer data return 200. The live homepage points to MEND ninth and the sixth Squoosh refinement; the live viewer contains six products and 106 matched views. GitHub Check run 47435626228 passed for release 66b42c0.

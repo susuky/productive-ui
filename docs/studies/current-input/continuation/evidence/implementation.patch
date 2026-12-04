@@ -1,0 +1,141 @@
+--- baseline/assets/app.js
++++ app/assets/app.js
+@@ -226,6 +226,7 @@
+ 
+ /* Resolve one shared assignment with both sessions visible. */
+ let overlapPair = null, overlapPerson = null, overlapSource = null;
++const overlapCover = new Map();
+ function overlapButtons(session, items) {
+   return items.map((item,index) => {
+     const start = session.start > item.session.start ? session.start : item.session.start;
+@@ -234,22 +235,44 @@
+   }).join('');
+ }
+ function overlapKeepId() { return document.querySelector('[name="keep-session"]:checked')?.value; }
++function overlapCoverCandidates(session) {
++  return PEOPLE.filter(person => person.id !== overlapPerson.id && !session.volunteers.includes(person.id) &&
++    !sessions.some(other => other.id !== session.id && other.volunteers.includes(person.id) &&
++      session.start < other.end && other.start < session.end));
++}
++function overlapFeedback() {
++  const released = sessions.find(s => overlapPair.includes(s.id) && s.id !== overlapKeepId());
++  const needsCover = released.volunteers.length === 1 && !overlapCover.get(released.id);
++  $('#overlap-message').textContent = needsCover ? released.title+' will need a volunteer.' : '';
++  $('#overlap-message').className = '';
++  $('#overlap-apply').textContent = overlapCover.get(released.id) ? 'Save assignments' : 'Save assignment';
++}
+ function overlapCards() {
+   const keep = overlapKeepId();
+   document.querySelectorAll('.overlap-choice').forEach(card => {
+     const session = sessions.find(s => s.id === card.dataset.session);
+     const retained = session.volunteers.filter(id => id !== overlapPerson.id || session.id === keep);
++    const cover = overlapCover.get(session.id) || '';
+     card.classList.toggle('is-kept', session.id === keep);
+-    card.classList.toggle('needs-cover', !retained.length);
+-    card.querySelector('.crew-after').textContent = retained.length ? retained.map(id=>PEOPLE.find(p=>p.id===id).name).join(' · ') : 'Needs a volunteer';
++    card.classList.toggle('needs-cover', !retained.length && !cover);
++    const crew = card.querySelector('.crew-after');
++    if (retained.length) {
++      crew.textContent = retained.map(id => PEOPLE.find(p => p.id === id).name).join(' · ');
++      return;
++    }
++    const candidates = overlapCoverCandidates(session);
++    crew.innerHTML = candidates.length ?
++      '<label for="cover-'+session.id+'" class="cover-label">Available cover</label>'+
++      '<select id="cover-'+session.id+'" data-cover-session="'+session.id+'" aria-label="Cover for '+esc(session.title)+'">'+
++      '<option value="">Leave unassigned</option>'+
++      candidates.map(person => '<option value="'+person.id+'" '+(person.id === cover ? 'selected' : '')+'>'+esc(person.name)+'</option>').join('')+
++      '</select><p class="cover-skill">'+esc(PEOPLE.find(person => person.id === cover)?.skill || '')+'</p>' :
++      '<span class="no-cover">No one else is free '+session.start+'–'+session.end+'.</span>';
+   });
+-  {
+-    const released = sessions.find(s=>overlapPair.includes(s.id)&&s.id!==keep);
+-    $('#overlap-message').textContent = released.volunteers.length===1 ? released.title+' will need a volunteer.' : '';
+-    $('#overlap-message').className = '';
+-  }
++  overlapFeedback();
+ }
+ function openOverlap(source, other, person) {
++  overlapCover.clear();
+   overlapPair = [source, other].sort((a,b)=>sessions.find(s=>s.id===a).start.localeCompare(sessions.find(s=>s.id===b).start));
+   overlapPerson = PEOPLE.find(p=>p.id===person); overlapSource = source;
+   const pair = overlapPair.map(id=>sessions.find(s=>s.id===id));
+@@ -258,7 +281,7 @@
+   $('#overlap-context').textContent = start+'–'+end+' · '+(minutes(end)-minutes(start))+' min overlap';
+   $('#overlap-heading').textContent = 'Keep '+overlapPerson.name.split(' ')[0]+' on…';
+   $('#overlap-choices').innerHTML = '<legend class="sr-only">Choose the session for '+esc(overlapPerson.name)+'</legend>'+pair.map(s=>
+-    '<label class="overlap-choice" data-session="'+s.id+'"><input type="radio" name="keep-session" value="'+s.id+'" '+(s.id===keep?'checked':'')+'><span class="choice-copy"><strong class="choice-title">'+esc(s.title)+'</strong><span class="choice-time">'+s.start+'–'+s.end+' <span aria-hidden="true">·</span> '+esc(s.station)+'</span><span class="crew-after"></span></span></label>'
++    '<div class="overlap-choice" data-session="'+s.id+'"><label class="keep-choice"><input type="radio" name="keep-session" value="'+s.id+'" '+(s.id===keep?'checked':'')+'><span class="choice-copy"><strong class="choice-title">'+esc(s.title)+'</strong><span class="choice-time">'+s.start+'–'+s.end+' <span aria-hidden="true">·</span> '+esc(s.station)+'</span></span></label><div class="crew-after"></div></div>'
+   ).join('');
+   $('#overlap-apply').textContent = 'Save assignment';
+   $('#overlap-cancel').textContent = 'Cancel';
+@@ -275,7 +298,18 @@
+   const target=e.target.closest('[data-overlap-person]');
+   if(target)openOverlap(target.closest('[data-id]').dataset.id,target.dataset.overlapOther,target.dataset.overlapPerson);
+ });
+-$('#overlap-choices').addEventListener('change',overlapCards);
++$('#overlap-choices').addEventListener('change',e => {
++  const control = e.target.closest('[data-cover-session]');
++  if (control) {
++    overlapCover.set(control.dataset.coverSession,control.value);
++    const card = control.closest('.overlap-choice');
++    card.classList.toggle('needs-cover',!control.value);
++    card.querySelector('.cover-skill').textContent = PEOPLE.find(person => person.id === control.value)?.skill || '';
++    overlapFeedback();
++    return;
++  }
++  overlapCards();
++});
+ $('#close-overlap').onclick=()=>closeOverlap();
+ $('#overlap-editor').addEventListener('cancel',()=>setTimeout(focusOverlapSource,0));
+ $('#overlap-cancel').onclick=()=>closeOverlap();
+@@ -284,14 +318,15 @@
+   if(e.isComposing)return;
+   const keep=overlapKeepId(),released=overlapPair.find(id=>id!==keep);
+   const before={sessions:structuredClone(sessions),history:structuredClone(history)};
+-  sessions=sessions.map(s=>s.id===released?{...s,volunteers:s.volunteers.filter(id=>id!==overlapPerson.id)}:s);
++  const cover = overlapCover.get(released);
++  sessions=sessions.map(s=>s.id===released?{...s,volunteers:[...s.volunteers.filter(id=>id!==overlapPerson.id),...(cover && s.volunteers.length===1 ? [cover] : [])]}:s);
+   history=[...history,before.sessions].slice(-20);
+   if(!save()){
+     sessions=before.sessions;history=before.history;
+     $('#overlap-message').className='';
+-    $('#overlap-message').textContent='Could not save on this device. Your choice is still here. Try Save assignment again.';
++    $('#overlap-message').textContent='Could not save on this device. Your choice is still here. Try '+$('#overlap-apply').textContent+' again.';
+     return;
+   }
+-  lastChange={ids:[released],message:overlapPerson.name.split(' ')[0]+' assigned to '+sessions.find(s=>s.id===keep).title};
++  lastChange={ids:[released],message:overlapPerson.name.split(' ')[0]+' assigned to '+sessions.find(s=>s.id===keep).title+(cover?' · '+PEOPLE.find(p=>p.id===cover).name.split(' ')[0]+' covering '+sessions.find(s=>s.id===released).title:'')};
+   render();closeOverlap(released);
+ });
+--- baseline/assets/style.css
++++ app/assets/style.css
+@@ -339,3 +339,28 @@
+  #save-status::before{content:attr(data-short);font:11px/1.3 Arial,Helvetica,sans-serif}
+  #undo,.export summary{width:44px;padding-inline:0}
+ }
++
++/* Cover belongs to the session that would otherwise be left empty. */
++.overlap-choice { display:block; padding:0; cursor:default; }
++.keep-choice { display:flex; align-items:flex-start; gap:12px; padding:15px 15px 0; font-weight:400; cursor:pointer; }
++.keep-choice .choice-copy { min-width:0; }
++.overlap-choice .crew-after { margin:11px 15px 15px 51px; }
++.overlap-choice.needs-cover .cover-label { color:var(--ink); }
++.cover-label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
++.crew-after select { width:100%; min-width:0; background:var(--surface); font-size:15px; font-weight:400; }
++.cover-skill { margin:5px 0 0; font-size:13px; line-height:1.4; color:var(--muted); font-weight:400; }
++.cover-skill:empty { display:none; }
++.no-cover { display:block; font-size:14px; line-height:1.5; }
++@media(max-width:600px) {
++ .keep-choice { padding:13px 12px 0; gap:10px; }
++ .overlap-choice .crew-after { margin:9px 12px 13px 46px; padding-top:9px; }
++}
++@media(max-height:580px) {
++ .keep-choice { padding:11px 11px 0; gap:10px; }
++ .overlap-choice .crew-after { margin:8px 11px 11px 45px; padding-top:8px; }
++}
++
++/* Keep the existing compact header readable and touchable. */
++.brand { min-height:44px; }
++@media(max-width:720px) { #save-status::before { font-size:12px; } }
++@container mend-header (max-width:720px) { #save-status::before { font-size:12px; } }

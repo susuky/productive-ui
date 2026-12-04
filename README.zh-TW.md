@@ -75,20 +75,20 @@ Evolved 消除 390 × 664 編輯器的 122 px 溢出。Continued 保留 68 個�
 
 **[Squoosh：先看全圖，再檢查細節 →](https://susuky.github.io/productive-ui/studies/squoosh/)**
 
-最新[短高度修正](docs/studies/squoosh/v08/iteration-5/README.md) 讓 390 × 400 與 320 × 360 的寬、高欄位可見並可操作；14 組檢查通過，包括實際縮圖下載，以及手動縮放與平移保存。
-
-目前這一輪回饋修訂讓新圖片直接 Fit，手動縮放與拖曳則跨設定與視窗變化保留。390 × 640 展開 Edit 時的照片從 104 增至 152 px，桌面輸出面板從 432.27 收至 287.44 px。38 組互動通過，11 份真正下載的 JPEG／WebP 已完整解碼。[目前原始碼、同狀態前後畫面與實際操作](docs/studies/squoosh/v08/iteration-4/README.md)。
+[Squoosh 第六輪](docs/studies/squoosh/v08/iteration-6/README.md)把手機工具列由 102 縮至 54 px、補上範例名稱、讓實際檔案大小成為主資訊，並穩定下載按鈕。短視窗設定區由 98 增至 158 px；14 組操作、6 個零缺陷 audit 狀態與實際 JPEG／WebP 下載解碼通過。
 
 <details>
 <summary>先前 Squoosh 改善與原始比較</summary>
+
+第五輪[短高度修正](docs/studies/squoosh/v08/iteration-5/README.md) 讓 390 × 400 與 320 × 360 的寬、高欄位可見並可操作；14 組檢查通過，包括實際縮圖下載，以及手動縮放與平移保存。
+
+第四輪回饋修訂讓新圖片直接 Fit，手動縮放與拖曳則跨設定與視窗變化保留。390 × 640 展開 Edit 時的照片從 104 增至 152 px，桌面輸出面板從 432.27 收至 287.44 px。38 組互動通過，11 份真正下載的 JPEG／WebP 已完整解碼。[第四輪原始碼、同狀態前後畫面與實際操作](docs/studies/squoosh/v08/iteration-4/README.md)。
 
 **[Squoosh：按一次 Fit，畫面改變時繼續保持完整 →](https://susuky.github.io/productive-ui/studies/squoosh/)**
 
 同一張照片先在桌面 Fit，再縮成 390 px 手機：舊版留下 816 px 寬、左緣 −213 px 的照片；新版保持 Fit 狀態，照片寬 **366 px、左緣 12 px、不用再按 Fit**。手動縮放仍保留使用者選擇，工具列維持 102 px。
 
 真實上游程式、兩張圖、三種尺寸與實際 MozJPEG／WebP 下載，共完成 **12 組應用程式／素材／viewport replay**。[修改檔、前後畫面、原始數據與重現指令](docs/studies/squoosh/v08/README.md)。
-
-[Squoosh 第六輪](docs/studies/squoosh/v08/iteration-6/README.md)把手機工具列由 102 縮至 54 px、補上範例名稱、讓實際檔案大小成為主資訊，並穩定下載按鈕。短視窗設定區由 98 增至 158 px；14 組操作、6 個零缺陷 audit 狀態與實際 JPEG／WebP 下載解碼通過。
 
 後續[手機設定版面](docs/studies/squoosh/v08/iteration-2/README.md) 讓展開設定時仍可看見圖片：390 × 640 圖片區從 59.19 增至 200.56 px，320 px 從 0 增至 128 px。[可及性修正](docs/studies/squoosh/v08/iteration-2/accessibility-finish/README.md) 補齊控制名稱與實際呈現的對比。[Iteration 3](docs/studies/squoosh/v08/iteration-3/README.md) 命名主要上傳操作，手機範例入口從 y636.98 提前至 y424.78；鍵盤可打開原生檔案選擇器，quality 55 實際 JPEG 仍為 544,853 bytes、3872 × 2592。
 
@@ -112,7 +112,7 @@ Evolved 消除 390 × 664 編輯器的 122 px 溢出。Continued 保留 68 個�
 
 接續完成的 [Queue、Margin 與 Afterimage 改善](docs/reviews/v08/showcase/refinement-7/comparison.html) 修整文字放大與稀疏保存狀態。390 px、兩倍文字下，Queue Save 從畫面外移至 y567.75；Margin 頁寬維持 390 px；Afterimage 頁尾 281 → 86 px。38 個配對流程、26 個舊狀態續用／窄螢幕檢查全部完成，新 queue 維持原 evaluator 11/11。
 
-[最新獨立採用審查](docs/reviews/v08/skill-adoption-cold-9/final-review.md)願意把 Productive UI 當作實際操作過的網頁流程之預設 skill，保留平台與整合專科，並肯定歷史普通需求生成能自主改善且保留工作。已另行登記目前 input 的新產品、既有產品與持續精修實測。
+[最新獨立採用審查](docs/reviews/v08/skill-adoption-cold-9/final-review.md)願意把 Productive UI 當作實際操作過的網頁流程之預設 skill，保留平台與整合專科，並肯定歷史普通需求生成能自主改善且保留工作。後續[目前 input 實測](docs/studies/current-input/README.md)已交付[咖啡筆記、release queue 與 MEND 延續版](https://susuky.github.io/productive-ui/studies/current-input/)，三輪普通需求的實際耗時為 1,597.510、1,520.456、953.936 秒；新 queue 也通過原共用 evaluator 的 11／11 項結果。
 
 四輪完整冷審對「只留這個 skill／日常 brief 穩定達世界級／自主做出有價值的改善」均回答 **No／No／Yes**。最新全新 context reviewer 在更廣的實際流程中給 **Atlas iteration 11：82/100、Kanso iteration 10：78/100**，願意每天使用兩者；HRV 與研究介面的具體扣分已進入後續修正。[原始判斷與逐項證據](docs/reviews/v08/daily-products-cold-8/score-ledger.md)。前一輪的 **Atlas 10：94/100、Kanso 9：86/100** 保留在其[原有操作範圍](docs/reviews/v08/daily-products-cold-7/criterion-ledger.md)。
 

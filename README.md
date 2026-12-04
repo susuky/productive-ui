@@ -79,20 +79,20 @@ The same collection includes **Markword, Course Hub, System Design and DSA**: do
 
 **[Squoosh: see the whole photograph, then inspect the detail →](https://susuky.github.io/productive-ui/studies/squoosh/)**
 
-The latest [short-height refinement](docs/studies/squoosh/v08/iteration-5/README.md) keeps Width and Height visible above the output rows at 390 × 400 and 320 × 360. Fourteen grouped checks pass, including real resized JPEG downloads and preserved manual zoom/pan.
-
-The current feedback-led refinement opens new images already fitted, then preserves deliberate zoom and pan as settings or viewport change. Opening Edit leaves a 152 px photograph at 390 × 640 instead of 104 px; the desktop output panel shrinks from 432.27 to 287.44 px. All 38 grouped interactions pass, with eleven real JPEG/WebP downloads decoded. [Current source, matched images and operations](docs/studies/squoosh/v08/iteration-4/README.md).
+The [sixth Squoosh refinement](docs/studies/squoosh/v08/iteration-6/README.md) reduces the phone toolbar from 102 to 54 px, adds visible sample names, restores output-size hierarchy and uses a steady download control. Short settings grow from 98 to 158 px; fourteen actual groups, six clean audited states and decoded JPEG/WebP downloads pass.
 
 <details>
 <summary>Earlier Squoosh refinements and preserved comparisons</summary>
+
+The fifth [short-height refinement](docs/studies/squoosh/v08/iteration-5/README.md) keeps Width and Height visible above the output rows at 390 × 400 and 320 × 360. Fourteen grouped checks pass, including real resized JPEG downloads and preserved manual zoom/pan.
+
+The fourth feedback-led refinement opens new images already fitted, then preserves deliberate zoom and pan as settings or viewport change. Opening Edit leaves a 152 px photograph at 390 × 640 instead of 104 px; the desktop output panel shrinks from 432.27 to 287.44 px. All 38 grouped interactions pass, with eleven real JPEG/WebP downloads decoded. [Version-four source, matched images and operations](docs/studies/squoosh/v08/iteration-4/README.md).
 
 **[Squoosh: Fit once. Keep it in view. →](https://susuky.github.io/productive-ui/studies/squoosh/)**
 
 A further refinement follows the fitted photograph through a desktop-to-phone resize. The previous build retained an 816 px image in a 390 px viewport, with its left edge at −213 px. The new selected Fit mode recomputes the framing: **366 px wide, left edge 12 px, zero corrective Fit actions**. Manual zoom remains manual and the phone toolbar stays 102 px high.
 
 The actual upstream app, two image fixtures, three viewports, and real MozJPEG/WebP downloads were replayed in **12 application/fixture/viewport cases**. [Source patch, matched images, observations and clean-checkout recipe](docs/studies/squoosh/v08/README.md).
-
-The [sixth Squoosh refinement](docs/studies/squoosh/v08/iteration-6/README.md) reduces the phone toolbar from 102 to 54 px, adds visible sample names, restores output-size hierarchy and uses a steady download control. Short settings grow from 98 to 158 px; fourteen actual groups, six clean audited states and decoded JPEG/WebP downloads pass.
 
 The next [phone settings refinement](docs/studies/squoosh/v08/iteration-2/README.md) preserves a visible image band while settings are expanded: 59.19 → 200.56 px at 390 × 640 and 0 → 128 px at 320 px. The [accessibility finish](docs/studies/squoosh/v08/iteration-2/accessibility-finish/README.md) names controls and improves painted contrast. [Iteration 3](docs/studies/squoosh/v08/iteration-3/README.md) names the main upload action and brings phone samples from y636.98 to y424.78; keyboard opens the native chooser, and the actual quality-55 JPEG remains 544,853 bytes at 3872 × 2592.
 
@@ -116,7 +116,7 @@ Independent image preference remains visible. The original Productive UI candida
 
 The next [Queue, Margin and Afterimage refinement](docs/reviews/v08/showcase/refinement-7/comparison.html) responds to the observed enlargement and sparse-state costs. At 390 px with doubled text, Queue Save moves from below the screen to y567.75, Margin stays within the viewport, and Afterimage’s footer drops from 281 to 86 px. All 38 matched workflow checks and 26 carry-forward/narrow-view checks complete; the new queue retains 11/11 on the original evaluator.
 
-The [latest adoption review](docs/reviews/v08/skill-adoption-cold-9/final-review.md) chooses Productive UI as the default for the web workflows it operated. It retains platform/integration specialists and accepts the historical ordinary continuation’s autonomous improvement and preserved work. Current-input generation across new, existing and mature starting points is the next registered study.
+The [latest adoption review](docs/reviews/v08/skill-adoption-cold-9/final-review.md) chooses Productive UI as the default for the web workflows it operated. It retains platform/integration specialists and accepts the historical ordinary continuation’s autonomous improvement and preserved work. The subsequent [current-input study](docs/studies/current-input/README.md) delivers [coffee notes, a release queue and a MEND continuation](https://susuky.github.io/productive-ui/studies/current-input/) from three ordinary requests. Actual elapsed times are 1,597.510, 1,520.456 and 953.936 seconds; the new queue also passes the unchanged shared evaluator, 11/11.
 
 The latest fresh review scores the broader operated scope at **Atlas iteration 11, 82/100; Kanso iteration 10, 78/100**, choosing both for daily use. Its concrete HRV and research-workspace findings drive subsequent repairs. [Frozen judgments and criterion evidence](docs/reviews/v08/daily-products-cold-8/score-ledger.md). The earlier training/recovery review remains **Atlas 10: 94/100; Kanso 9: 86/100**, with its exact scope retained in [review 7](docs/reviews/v08/daily-products-cold-7/criterion-ledger.md).
 

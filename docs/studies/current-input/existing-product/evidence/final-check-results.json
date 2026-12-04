@@ -1,0 +1,140 @@
+{
+  "started_at": "2026-12-04T22:21:35.482Z",
+  "checks": [
+    {
+      "name": "final desktop default and active audit",
+      "passed": true,
+      "detail": "No automatic findings after the selected count contrast correction"
+    },
+    {
+      "name": "resize retains selected record",
+      "passed": true,
+      "detail": "1440 → 390 → 1440 preserves selected release and restores the two-pane layout"
+    },
+    {
+      "name": "short phone archive failure, retry, undo failure, undo and dismissal",
+      "passed": true,
+      "detail": "Both retry routes completed their real write; Undo recovered blocked status; notification did not intercept controls"
+    },
+    {
+      "name": "phone filtered navigation preserves context",
+      "passed": true,
+      "detail": "Owner, identifier and service search work; Back keeps the current query and status"
+    },
+    {
+      "name": "long CJK record remains readable and editable",
+      "passed": true,
+      "detail": "Original fixture modified only inside this isolated browser context; full title wraps and assignment saves at 320 px"
+    },
+    {
+      "name": "reduced effective viewport at 720 × 450",
+      "passed": true,
+      "detail": "Same effective CSS viewport as 200% zoom on 1440 × 900; tested reflow and save, not OS text enlargement"
+    }
+  ],
+  "audits": {
+    "desktop_default": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": {
+        "textNodes": 59,
+        "controls": 22
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    },
+    "desktop_active": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": {
+        "textNodes": 63,
+        "controls": 28
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": [
+        {
+          "rule": "painted-background",
+          "selector": "#detail > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+          "kind": "text",
+          "text": "REL-107"
+        },
+        {
+          "rule": "painted-background",
+          "selector": "#archive",
+          "kind": "text",
+          "text": "Archive"
+        },
+        {
+          "rule": "painted-background",
+          "selector": "#detail-title",
+          "kind": "text",
+          "text": "Billing worker retry"
+        },
+        {
+          "rule": "painted-background",
+          "selector": "#detail > div:nth-of-type(2) > p:nth-of-type(1)",
+          "kind": "text",
+          "text": "Billing"
+        },
+        {
+          "rule": "painted-background",
+          "selector": "#edit > label:nth-of-type(1)",
+          "kind": "text",
+          "text": "Assigned to"
+        },
+        {
+          "rule": "painted-background",
+          "selector": "#save-state",
+          "kind": "text",
+          "text": "Saved locally"
+        }
+      ]
+    },
+    "mobile_active": {
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "observed": {
+        "textNodes": 14,
+        "controls": 7
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    },
+    "mobile_default": {
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "observed": {
+        "textNodes": 51,
+        "controls": 22
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    }
+  },
+  "page_errors": [],
+  "finished_at": "2026-12-04T22:21:36.942Z"
+}
