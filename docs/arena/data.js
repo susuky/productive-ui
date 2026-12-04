@@ -3304,7 +3304,7 @@ window.ARENA_RESULTS = [
   {
     "source": "candidates/queue-productive-ui-v07-1/index.html",
     "model": null,
-    "skillRevision": "working tree for v0.7.0, based on 2f5699f",
+    "skillRevision": "v0.7.0, first published at cd655c0; final CI refinement in the current working tree",
     "fixtureRevision": "eight original Queue deployments, unchanged",
     "generation": {
       "seconds": null,
@@ -3328,7 +3328,9 @@ window.ARENA_RESULTS = [
       "changes": [
         "Narrow archive/undo and repeat owner-save feedback",
         "Hidden Undo control state",
-        "Reviewer-observed toast obstruction and context repair"
+        "Reviewer-observed toast obstruction and context repair",
+        "Narrow DejaVu Sans filter widths preserve labels and44px controls",
+        "Immediate row focus prevents a queued animation frame from stealing keyboard focus"
       ],
       "review": "../../reviews/v07/flagship-review.md",
       "timing": "Additional parent implementation and independent retests followed the initial timed pass; no total generation time was captured."
@@ -3341,7 +3343,7 @@ window.ARENA_RESULTS = [
     "arm": "productive-ui-v07",
     "repetition": 1,
     "candidate": "docs/arena/candidates/queue-productive-ui-v07-1",
-    "generatedAt": "2026-12-04T06:10:58.503Z",
+    "generatedAt": "2026-12-04T06:42:55.411Z",
     "published": true,
     "environment": {
       "browser": "152.0.7977.82",
@@ -3367,52 +3369,52 @@ window.ARENA_RESULTS = [
       {
         "name": "Search keeps the selected release and empty results coherent",
         "status": "passed",
-        "seconds": 0.337
+        "seconds": 0.23
       },
       {
         "name": "Changed owner survives reload",
         "status": "passed",
-        "seconds": 0.557
+        "seconds": 0.316
       },
       {
         "name": "Returning to the queue preserves the active status filter",
         "status": "passed",
-        "seconds": 0.438
+        "seconds": 0.24
       },
       {
         "name": "Archive and undo restore the original blocked status",
         "status": "passed",
-        "seconds": 0.643
+        "seconds": 0.392
       },
       {
         "name": "CSV export preserves the original records and their owner data",
         "status": "passed",
-        "seconds": 0.46
+        "seconds": 0.269
       },
       {
         "name": "Failed save keeps the chosen owner and reports pending work",
         "status": "passed",
-        "seconds": 0.484
+        "seconds": 0.229
       },
       {
         "name": "Search, owner selection and saving work with the keyboard",
         "status": "passed",
-        "seconds": 0.753
+        "seconds": 0.351
       },
       {
         "name": "desktop screenshot, workspace and readable text",
         "status": "passed",
-        "seconds": 0.419
+        "seconds": 0.281
       },
       {
         "name": "mobile screenshot, workspace and readable text",
         "status": "passed",
-        "seconds": 0.379
+        "seconds": 0.211
       },
       {
         "name": "Phone primary action is reachable in the selected workflow",
         "status": "passed",
-        "seconds": 0.443
+        "seconds": 0.256
       },
       {
         "name": "No uncaught application errors",

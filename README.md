@@ -39,7 +39,7 @@ The study began with a fresh agent, a plain-language brief, and six fictional bo
 
 The original two-version suite passes **17 checks**. The new release also exercises **10 journey groups and 9 rendered audits**: search, list persistence, previous/next review, endpoint focus, remove/Undo, reload, short-phone controls, failed storage and retry, and direct-file offline use. [Current design and evidence](docs/studies/margin/v07/notes.md) · [First build and original brief](docs/studies/margin/README.md).
 
-**[Try the release queue →](https://susuky.github.io/productive-ui/arena/candidates/queue-productive-ui-v07-1/)** The new release ledger pairs the list with an ink-colored review pane. It passes **11/11 original evaluator checks** and **16 development scenarios**. The same short phone shows **6 complete records instead of v0.5's 5**, with 15 px titles; desktop keeps all eight. [Current iteration](docs/arena/notes/queue-v07-development.md) · [Original evaluator result](docs/arena/runs/queue-productive-ui-v07-1.json).
+**[Try the release queue →](https://susuky.github.io/productive-ui/arena/candidates/queue-productive-ui-v07-1/)** The new release ledger pairs the list with an ink-colored review pane. It passes **11/11 original evaluator checks** and **17 development scenarios**. The same short phone shows **6 complete records instead of v0.5's 5**, with 15 px titles; desktop keeps all eight. [Current iteration](docs/arena/notes/queue-v07-development.md) · [Original evaluator result](docs/arena/runs/queue-productive-ui-v07-1.json).
 
 ## A fresh installed-skill trial
 
@@ -51,9 +51,9 @@ The agent chose the visual direction and created the fictional programme and ori
 
 ## Refine an established external product
 
-**[See the Squoosh refinement →](https://susuky.github.io/productive-ui/studies/squoosh/)** A mature image tool, improved again. The v0.7 study makes Fit a44px phone target, gives it immediate feedback, reveals more of the photograph around a lighter comparison handle, and fixes the large-photo transform that placed the image outside phone viewports.
+**[See the Squoosh refinement →](https://susuky.github.io/productive-ui/studies/squoosh/)** A mature image tool, improved again. The v0.7 study makes Fit a 44 px phone target, gives it immediate feedback, reveals more of the photograph around a lighter comparison handle, and fixes the large-photo transform that placed the image outside phone viewports.
 
-The complete photograph now fits at320px. Mobile settings have native disclosure buttons and a keyboard path through visible controls. **12 application/fixture/viewport cases** and real MozJPEG/WebP downloads verify the final build. [Current source, matched captures and replay](docs/studies/squoosh/v07/README.md) · [Original5→1 framing study](docs/studies/squoosh/README.md).
+The complete photograph now fits at 320 px. Mobile settings have native disclosure buttons and a keyboard path through visible controls. **12 application/fixture/viewport cases** and real MozJPEG/WebP downloads verify the final build. [Current source, matched captures and replay](docs/studies/squoosh/v07/README.md) · [Original 5→1 framing study](docs/studies/squoosh/README.md).
 
 ## Six existing apps, refined
 
@@ -63,11 +63,11 @@ The cases start from apps already in use. Keep their successful visual direction
 
 | Product | Task | Observed change |
 |---|---|---|
-| [Training Atlas](https://susuky.github.io/productive-ui/cases/?case=atlas) | Select a day and open its record | A navy reading instrument; phone curve starts at325px instead of443px, with the correct selected-night record |
-| [Kanso](https://susuky.github.io/productive-ui/cases/?case=kanso) | Edit a database record on a phone | Phone workspace starts at116px instead of152px; records, Tools and return retain their context |
-| [Markword](https://susuky.github.io/productive-ui/cases/?case=markword) | Find a document and continue writing | Writing starts at56px instead of108px on phone; Save, Export and the short-screen document library remain reachable |
-| [Course Hub](https://susuky.github.io/productive-ui/cases/?case=coursehub) | Find a course and open a lesson | Complete saved lesson and direct resume; inline catalogue tools expose the first320 px course64 px earlier |
-| [System Design](https://susuky.github.io/productive-ui/cases/?case=system-design) | Read, operate a diagram, and resume | A single60 px phone toolbar; complete diagram narrative and in-flow next unit |
+| [Training Atlas](https://susuky.github.io/productive-ui/cases/?case=atlas) | Select a day and open its record | A navy reading instrument; phone curve starts at 325 px instead of 443 px, with the correct selected-night record |
+| [Kanso](https://susuky.github.io/productive-ui/cases/?case=kanso) | Edit a database record on a phone | Phone workspace starts at 116 px instead of 152 px; records, Tools and return retain their context |
+| [Markword](https://susuky.github.io/productive-ui/cases/?case=markword) | Find a document and continue writing | Writing starts at 56 px instead of 108 px on phone; Save, Export and the short-screen document library remain reachable |
+| [Course Hub](https://susuky.github.io/productive-ui/cases/?case=coursehub) | Find a course and open a lesson | Complete saved lesson and direct resume; inline catalogue tools expose the first 320 px course 64 px earlier |
+| [System Design](https://susuky.github.io/productive-ui/cases/?case=system-design) | Read, operate a diagram, and resume | A single 60 px phone toolbar; complete diagram narrative and in-flow next unit |
 | [DSA](https://susuky.github.io/productive-ui/cases/?case=dsa) | Read, bookmark, and continue | Reasoning, practice, notes and the full next-unit title form one continuous reading flow |
 
 **[Compare the actual screens →](https://susuky.github.io/productive-ui/cases/)** Choose the product, viewport, and Before / Compare / After. Every pair uses matched content and conditions. Case reports include revisions, source changes, browser observations, and issues caught during iteration.

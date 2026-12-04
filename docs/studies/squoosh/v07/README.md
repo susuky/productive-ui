@@ -89,16 +89,29 @@ Two replay-development issues were corrected before this successful run: the des
 
 The upstream base is GoogleChromeLabs/Squoosh revision `e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3`. Apply the existing [v06 patch](../refinement.patch) first, then this directory's [v07 incremental patch](refinement.patch). The v07 patch was dry-run successfully against copies of all eight v06-refined source files.
 
-The isolated working source is `.artifacts/world-class-v07/squoosh`; the copied v06 compiled baseline is `.artifacts/world-class-v07/before-v06`. The source copy uses the existing dependency installation without changing it. From the Productive UI repository:
+### Reproduce from a clean checkout
+
+From a clean Productive UI checkout, the commands below create both required builds. The first build applies only the v06 patch and becomes the compiled baseline; the second adds this v07 patch. Node.js, npm and Git are required.
 
 ```sh
-cd .artifacts/world-class-v07/squoosh
-npm run build
-cd ../../..
-node docs/studies/squoosh/v07/verify.mjs
+npm install --ignore-scripts --package-lock=false
+npx playwright install chromium
+mkdir -p .artifacts/world-class-v07
+git clone https://github.com/GoogleChromeLabs/squoosh.git .artifacts/world-class-v07/squoosh
+git -C .artifacts/world-class-v07/squoosh checkout --detach e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3
+(cd .artifacts/world-class-v07/squoosh && npm ci --ignore-scripts --no-audit --no-fund)
+git -C .artifacts/world-class-v07/squoosh apply "$PWD/docs/studies/squoosh/refinement.patch"
+(cd .artifacts/world-class-v07/squoosh && npm run build)
+mkdir -p .artifacts/world-class-v07/before-v06
+cp -a .artifacts/world-class-v07/squoosh/build/. .artifacts/world-class-v07/before-v06/
+git -C .artifacts/world-class-v07/squoosh apply "$PWD/docs/studies/squoosh/v07/refinement.patch"
+(cd .artifacts/world-class-v07/squoosh && npm run build)
+BROWSER_CHANNEL=chromium node docs/studies/squoosh/v07/verify.mjs
 ```
 
-The verifier allocates its own local preview ports, blocks external page requests, and closes its browsers and servers. It expects the two compiled directories above and the original `docs/studies/squoosh/specimen.png`. Chrome defaults to `/opt/google/chrome/chrome`; `BROWSER_EXECUTABLE` can override that path.
+The verifier opens the compiled baseline at .artifacts/world-class-v07/before-v06 and the current build at .artifacts/world-class-v07/squoosh/build. It allocates preview ports, blocks external page requests during the test, uses the repository's original specimen.png, and closes its browsers and servers. New captures and observations are written to this v07 study directory.
+
+BROWSER_CHANNEL=chromium uses the browser installed by the command above. An installed Chrome can be selected with BROWSER_CHANNEL=chrome, the default; BROWSER_EXECUTABLE can select another installed binary. The exact incremental patch has also passed an apply check against the recorded v06 source.
 
 ## Photo source and licensing
 
@@ -121,3 +134,7 @@ This is an unpaired implementation refinement. The parent evaluation is separate
 - Initial author inspection and first replay: **1,155.629 seconds**; the independent review and parent repairs continued through the final replay above.
 - Runtime: Node **v24.15.0**, Playwright **1.65.2**, Chrome **152.0.7977.82**, Linux.
 - Latest production compilation completed successfully in **6.9 seconds**.
+
+### Portable-browser replay
+
+The clean-checkout recipe selects Playwright Chromium. An additional actual run used that same browser-selection path and passed all 12 cases plus the ordinary-host photo/download check in 77.717 seconds. Its runtime and timing are in [results.json](results.json); the earlier Chrome152 run remains in [chrome-152-results.json](chrome-152-results.json). The application source and expected codec values are unchanged between these replays.
