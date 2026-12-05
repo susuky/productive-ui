@@ -1,0 +1,5 @@
+page.set_viewport_size({'width':1440,'height':900})
+page.goto('http://127.0.0.1:6452/?note=eefab475-c586-4ad5-afd5-c6f13b013872&followup=final03')
+page.wait_for_timeout(1600)
+save('24-imported-board-ready')
+emit(page.locator('body').aria_snapshot())

@@ -1,0 +1,57 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project docs/studies/plain-brief-native/initial/project/Afterlight.xcodeproj -scheme Afterlight -configuration Debug -destination "platform=iOS Simulator,id=C231B9E7-0AAD-424B-AE62-E5FDB90E8C57,arch=arm64" -derivedDataPath /Users/runner/work/_temp/native20-build -resultBundlePath /Users/runner/work/_temp/native20-evidence/large-tests.xcresult -parallel-testing-enabled NO "-only-testing:AfterlightUITests/AfterlightUITests/test30SystemDynamicType" CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Writing result bundle at path:
+	/Users/runner/work/_temp/native20-evidence/large-tests.xcresult
+
+2026-12-05 10:43:55.710989+0000 AfterlightUITests-Runner[20451:64091] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-05 10:44:01.072.
+Test Suite 'AfterlightUITests.xctest' started at 2026-12-05 10:44:01.073.
+Test Suite 'AfterlightUITests' started at 2026-12-05 10:44:01.073.
+Test Case '-[AfterlightUITests.AfterlightUITests test30SystemDynamicType]' started.
+    t =     0.00s Start Test at 2026-12-05 10:44:01.075
+    t =     0.13s Set Up
+    t =     0.13s Open com.productiveui.afterlight
+    t =     0.13s     Launch com.productiveui.afterlight
+2026-12-05 10:44:02.834 xcodebuild[19508:61501] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-05 10:44:02.835 xcodebuild[19508:61501] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[20451]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a954310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x109d0c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =    14.19s         Setting up automation session
+    t =    16.72s         Wait for com.productiveui.afterlight to idle
+    t =    26.26s Waiting 5.0s for "record-title" StaticText to exist
+    t =    27.30s     Checking `Expect predicate `existsNoRetry == 1` for object "record-title" StaticText`
+    t =    27.30s         Checking existence of `"record-title" StaticText`
+    t =    27.69s Find the "record-title" StaticText
+/Users/runner/work/productive-ui/productive-ui/docs/studies/plain-brief-native/initial/tests/AfterlightUITests.swift:108: error: -[AfterlightUITests.AfterlightUITests test30SystemDynamicType] : XCTAssertEqual failed: ("當河流記得城市的名字：光、紙與潮汐的漫長對話 / The River Remembers Our Unfinished City") is not equal to ("給尚未抵達的人：第三扇窗與一百零八次呼吸 / A Window for Those Still on Their Way")
+    t =    27.99s Tear Down
+    t =    28.26s     Added attachment named 'end-test30SystemDynamicType'
+    t =    28.26s     Requesting snapshot of accessibility hierarchy for app with pid 21422
+    t =    28.52s     Requesting snapshot of accessibility hierarchy for app with pid 21422
+    t =    28.60s     Added attachment named 'end-test30SystemDynamicType-accessibility-tree'
+    t =    28.60s     Added attachment named 'authored-actions'
+    t =    28.60s     Added attachment named 'accessibility-audit-results'
+    t =    28.61s     Terminate com.productiveui.afterlight:21422
+Test Case '-[AfterlightUITests.AfterlightUITests test30SystemDynamicType]' failed (29.676 seconds).
+Test Suite 'AfterlightUITests' failed at 2026-12-05 10:44:30.751.
+	 Executed 1 test, with 1 failure (0 unexpected) in 29.676 (29.678) seconds
+Test Suite 'AfterlightUITests.xctest' failed at 2026-12-05 10:44:30.752.
+	 Executed 1 test, with 1 failure (0 unexpected) in 29.676 (29.679) seconds
+Test Suite 'Selected tests' failed at 2026-12-05 10:44:30.752.
+	 Executed 1 test, with 1 failure (0 unexpected) in 29.676 (29.680) seconds
+2026-12-05 10:45:03.341 xcodebuild[19508:61501] [MT] IDETestOperationsObserverDebug: 88.799 elapsed -- Testing started completed.
+2026-12-05 10:45:03.341 xcodebuild[19508:61501] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-05 10:45:03.341 xcodebuild[19508:61501] [MT] IDETestOperationsObserverDebug: 88.799 sec, +88.799 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/native20-evidence/large-tests.xcresult
+
+Failing tests:
+	AfterlightUITests.test30SystemDynamicType()
+
+** TEST EXECUTE FAILED **
+
+Testing started

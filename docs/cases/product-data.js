@@ -2,11 +2,71 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "../reviews/v08/daily-cold-21-followup/handoff.md",
+    "report": "../reviews/v08/daily-cold-22-followup/handoff.md",
     "task": "Continue today’s workout. Read the night behind it.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "v0.8 iterations 1–22; normal deployed service and frozen comparison builds",
+    "afterCommit": "v0.8 iterations 1–23; merged production frontend and frozen comparison builds",
     "views": [
+      {
+        "id": "overview-23-1440x900",
+        "label": "Overview · 1440 × 900 · 23",
+        "width": 1440,
+        "height": 900,
+        "description": "Related daily information shares a deliberate composition.",
+        "before": "../assets/daily-23-22/atlas-overview-before-1440x900.png",
+        "after": "../assets/daily-23-22/atlas-overview-after-1440x900.png",
+        "beforeRevision": "Iteration 22 · frozen build",
+        "afterRevision": "Iteration 23 · candidate source deployed after contextual merge",
+        "note": "Same authored synthetic records, viewport, normal text and starting scroll. Original source snapshots, native downloads and all enlarged-text actions are in the linked implementation report."
+      },
+      {
+        "id": "overview-23-1024x768",
+        "label": "Overview · 1024 × 768 · 23",
+        "width": 1024,
+        "height": 768,
+        "description": "Related daily information shares a deliberate composition.",
+        "before": "../assets/daily-23-22/atlas-overview-before-1024x768.png",
+        "after": "../assets/daily-23-22/atlas-overview-after-1024x768.png",
+        "beforeRevision": "Iteration 22 · frozen build",
+        "afterRevision": "Iteration 23 · candidate source deployed after contextual merge",
+        "note": "Same authored synthetic records, viewport, normal text and starting scroll. Original source snapshots, native downloads and all enlarged-text actions are in the linked implementation report."
+      },
+      {
+        "id": "overview-23-390x640",
+        "label": "Overview · 390 × 640 · 23",
+        "width": 390,
+        "height": 640,
+        "description": "Related daily information shares a deliberate composition.",
+        "before": "../assets/daily-23-22/atlas-overview-before-390x640.png",
+        "after": "../assets/daily-23-22/atlas-overview-after-390x640.png",
+        "beforeRevision": "Iteration 22 · frozen build",
+        "afterRevision": "Iteration 23 · candidate source deployed after contextual merge",
+        "note": "Same authored synthetic records, viewport, normal text and starting scroll. Original source snapshots, native downloads and all enlarged-text actions are in the linked implementation report."
+      },
+      {
+        "id": "overview-23-320x568",
+        "label": "Overview · 320 × 568 · 23",
+        "width": 320,
+        "height": 568,
+        "description": "Related daily information shares a deliberate composition.",
+        "before": "../assets/daily-23-22/atlas-overview-before-320x568.png",
+        "after": "../assets/daily-23-22/atlas-overview-after-320x568.png",
+        "beforeRevision": "Iteration 22 · frozen build",
+        "afterRevision": "Iteration 23 · candidate source deployed after contextual merge",
+        "note": "Same authored synthetic records, viewport, normal text and starting scroll. Original source snapshots, native downloads and all enlarged-text actions are in the linked implementation report."
+      },
+      {
+        "id": "overview-23-390x420",
+        "label": "Overview · 390 × 420 · 23",
+        "width": 390,
+        "height": 420,
+        "description": "Related daily information shares a deliberate composition.",
+        "before": "../assets/daily-23-22/atlas-overview-before-390x420.png",
+        "after": "../assets/daily-23-22/atlas-overview-after-390x420.png",
+        "beforeRevision": "Iteration 22 · frozen build",
+        "afterRevision": "Iteration 23 · candidate source deployed after contextual merge",
+        "note": "Same authored synthetic records, viewport, normal text and starting scroll. Original source snapshots, native downloads and all enlarged-text actions are in the linked implementation report."
+      },
       {
         "id": "workout-22-desktop",
         "label": "Next set · 1440 × 900 · 22",
@@ -679,6 +739,9 @@ export const cases = [
     ],
     "capture": "The latest pairs use the same authored synthetic records, viewport and scroll start in the frozen prior and candidate builds. Earlier pairs retain their own versions and capture conditions.",
     "changes": [
+      "The enlarged lesson heading scrolls with the form; usable form height grows from 64 to 289 px at 390 × 420.",
+      "Sleep and recovery information share paired columns while retaining custom order, widths and reset.",
+      "The existing export action names its Strength Level CSV format before download.",
       "The next weight input moves from y493 to y397 at 320 × 568, above the bottom navigation.",
       "Completed exercises use an expandable summary; activity timing and ordering use the existing actions.",
       "Journal tabs, search and filters share the existing toolbar; date controls share the period row and day cards keep their natural height.",
@@ -687,6 +750,9 @@ export const cases = [
       "The seated-row alias resolves the existing exercise image. Existing stored workouts and the normal service database remain in place."
     ],
     "checks": [
+      "Actual 67.5 kg × 6 lesson entry, Save new version and fresh login preserve original prescriptions.",
+      "The complete authored session title, three paragraphs, duration and both sets survive offline work and a fresh visible login.",
+      "The actual CSV retains all 64 original rows; paired-card drag, width changes, Save/reload and reset preserve all 14 blocks.",
       "The same 52.5 × 12 set, a new 20.5 × 9 set, and an unsaved 22.5 × 7 set survive the recorded real-input, Undo, offline and fresh-login paths.",
       "The same completed record changes to 115 kg × 4 @8.5; the journal, reopened editor and reload agree on 3/3 and 1,560 kg·reps.",
       "Offline whole-session Save retains an unfinished 70 kg × 6 row as pending; explicit completion moves the session from 4/12 to 5/12 and survives offline/online reload.",
@@ -694,10 +760,22 @@ export const cases = [
       "Product TypeScript and production build pass; the existing 3001 backend/database and 3015 preview remain."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "Iteration 22 compacts the next-set flow. The source patch and normal service deployment are recorded separately.",
+    "iteration": "Iteration 23 improves daily working space and preserves the existing data and service.",
     "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
-    "review": "Independent daily review 22 scored this iteration 84/100. Daily logging adoption is conditional Yes; world-class No. The short-screen enlarged-text lesson editor is blocked by its sticky heading. Original actions and geometry are preserved in the verdict.",
+    "review": "Independent daily review 22 scored the prior iteration 22 84/100. Its original verdict remains public. A fresh reviewer is operating the exact merged and deployed frontend for this iteration; that result is pending.",
     "evidence": [
+      {
+        "label": "Current implementation, actual input and native readback",
+        "href": "../reviews/v08/daily-cold-22-followup/handoff.md"
+      },
+      {
+        "label": "Current merged production frontend",
+        "href": "products/atlas/v08/iteration-23/merged-build.json"
+      },
+      {
+        "label": "Current deployment receipt",
+        "href": "products/atlas/v08/iteration-23/deployment.json"
+      },
       {
         "label": "Independent first-use review 22 and original actions",
         "href": "../reviews/v08/daily-cold-22/verdict.md"
@@ -808,18 +886,78 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "workout-22-desktop",
-      "phone": "workout-22-phone"
+      "desktop": "overview-23-1440x900",
+      "phone": "overview-23-320x568"
     }
   },
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "../reviews/v08/daily-cold-21-followup/handoff.md",
+    "report": "../reviews/v08/daily-cold-22-followup/handoff.md",
     "task": "Find a useful idea. Return exactly where you left it.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "v0.8 iterations 1–21; normal deployed service and frozen comparison builds",
+    "afterCommit": "v0.8 iterations 1–22; merged production frontend and frozen comparison builds",
     "views": [
+      {
+        "id": "canvas-22-1440x900",
+        "label": "Canvas · 1440 × 900 · 22",
+        "width": 1440,
+        "height": 900,
+        "description": "Drawing tools preserve the native scene and leave working room for the canvas.",
+        "before": "../assets/daily-23-22/kanso-canvas-before-1440x900.png",
+        "after": "../assets/daily-23-22/kanso-canvas-after-1440x900.png",
+        "beforeRevision": "Iteration 21 · frozen build",
+        "afterRevision": "Iteration 22 · candidate source deployed after contextual merge",
+        "note": "Same authored synthetic records, viewport, normal text and starting scroll. Original source snapshots, native downloads and all enlarged-text actions are in the linked implementation report."
+      },
+      {
+        "id": "canvas-22-1024x768",
+        "label": "Canvas · 1024 × 768 · 22",
+        "width": 1024,
+        "height": 768,
+        "description": "Drawing tools preserve the native scene and leave working room for the canvas.",
+        "before": "../assets/daily-23-22/kanso-canvas-before-1024x768.png",
+        "after": "../assets/daily-23-22/kanso-canvas-after-1024x768.png",
+        "beforeRevision": "Iteration 21 · frozen build",
+        "afterRevision": "Iteration 22 · candidate source deployed after contextual merge",
+        "note": "Same authored synthetic records, viewport, normal text and starting scroll. Original source snapshots, native downloads and all enlarged-text actions are in the linked implementation report."
+      },
+      {
+        "id": "canvas-22-390x640",
+        "label": "Canvas · 390 × 640 · 22",
+        "width": 390,
+        "height": 640,
+        "description": "Drawing tools preserve the native scene and leave working room for the canvas.",
+        "before": "../assets/daily-23-22/kanso-canvas-before-390x640.png",
+        "after": "../assets/daily-23-22/kanso-canvas-after-390x640.png",
+        "beforeRevision": "Iteration 21 · frozen build",
+        "afterRevision": "Iteration 22 · candidate source deployed after contextual merge",
+        "note": "Same authored synthetic records, viewport, normal text and starting scroll. Original source snapshots, native downloads and all enlarged-text actions are in the linked implementation report."
+      },
+      {
+        "id": "canvas-22-320x568",
+        "label": "Canvas · 320 × 568 · 22",
+        "width": 320,
+        "height": 568,
+        "description": "Drawing tools preserve the native scene and leave working room for the canvas.",
+        "before": "../assets/daily-23-22/kanso-canvas-before-320x568.png",
+        "after": "../assets/daily-23-22/kanso-canvas-after-320x568.png",
+        "beforeRevision": "Iteration 21 · frozen build",
+        "afterRevision": "Iteration 22 · candidate source deployed after contextual merge",
+        "note": "Same authored synthetic records, viewport, normal text and starting scroll. Original source snapshots, native downloads and all enlarged-text actions are in the linked implementation report."
+      },
+      {
+        "id": "canvas-22-390x420",
+        "label": "Canvas · 390 × 420 · 22",
+        "width": 390,
+        "height": 420,
+        "description": "Drawing tools preserve the native scene and leave working room for the canvas.",
+        "before": "../assets/daily-23-22/kanso-canvas-before-390x420.png",
+        "after": "../assets/daily-23-22/kanso-canvas-after-390x420.png",
+        "beforeRevision": "Iteration 21 · frozen build",
+        "afterRevision": "Iteration 22 · candidate source deployed after contextual merge",
+        "note": "Same authored synthetic records, viewport, normal text and starting scroll. Original source snapshots, native downloads and all enlarged-text actions are in the linked implementation report."
+      },
       {
         "id": "canvas-21-desktop",
         "label": "Native canvas · 1440 × 900 · 21",
@@ -1550,6 +1688,10 @@ export const cases = [
     ],
     "capture": "The latest pairs use the same authored synthetic records, viewport and scroll start in the frozen prior and candidate builds. Earlier pairs retain their own versions and capture conditions.",
     "changes": [
+      "The first unprimed rectangle on a fresh blank board retains its intended 270 × 150 geometry.",
+      "An actual .excalidraw file imports as an editable canvas with original object IDs, geometry and bindings.",
+      "Collapsing the palette retains the selected hand tool; panning and Undo preserve native objects.",
+      "At 1024 × 768 with doubled text, working canvas height grows from 319.91 to 497.91 px.",
       "The drawing toolbar owns horizontal scrolling; the native canvas remains at x0.",
       "At 390 × 420 and doubled text, the tool band shrinks from 82 to 58 px.",
       "Default sticky text uses readable ink: light-theme contrast 2.07:1 → 8.04:1.",
@@ -1557,6 +1699,9 @@ export const cases = [
       "Research mode removes the native hint that covered annotations at doubled text."
     ],
     "checks": [
+      "Fresh direct-first drawing is exercised with both paced and ordinary real pointer input.",
+      "Five-object native scene import retains original text and bindings; native movement and Undo preserve meaningful geometry.",
+      "At 390 × 420 with doubled text, native zoom and pan expose both complete text objects and preserve the native download.",
       "Actual enlarged-text entry, native object movement, download, fresh native import and a 680 × 290 PNG are retained. A short-screen edit reopens with seven native objects.",
       "Actual 24-element native comparison: only the legacy default text color changes.",
       "Earlier recorded creation, Undo, save/reload and 110% camera replay remain attached to their original fixture; review 22 records the new-blank-board first-stroke defect.",
@@ -1564,10 +1709,22 @@ export const cases = [
       "Normal port 4310 frontend deployed; existing backend, environment and data mount retained."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "Iteration 21 preserves the native canvas position while reaching enlarged drawing tools.",
+    "iteration": "Iteration 22 improves daily working space and preserves the existing data and service.",
     "method": "Earlier opening-time study: the original baseline and its compared production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
-    "review": "Independent daily review 22 scored this iteration 86/100. Daily writing adoption is Yes; world-class No. The first stroke on a new blank canvas distorts, and the tested .excalidraw import route produces an attachment. Actual pointer events and native files are preserved.",
+    "review": "Independent daily review 22 scored the prior iteration 21 86/100. Its original verdict remains public. A fresh reviewer is operating the exact merged and deployed frontend for this iteration; that result is pending.",
     "evidence": [
+      {
+        "label": "Current implementation, actual input and native readback",
+        "href": "../reviews/v08/daily-cold-22-followup/handoff.md"
+      },
+      {
+        "label": "Current merged production frontend",
+        "href": "products/kanso/v08/iteration-22/merged-build.json"
+      },
+      {
+        "label": "Current deployment receipt",
+        "href": "products/kanso/v08/iteration-22/deployment.json"
+      },
       {
         "label": "Independent first-use review 22 and original actions",
         "href": "../reviews/v08/daily-cold-22/verdict.md"
@@ -1682,8 +1839,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "canvas-21-desktop",
-      "phone": "canvas-21-phone"
+      "desktop": "canvas-22-1440x900",
+      "phone": "canvas-22-320x568"
     }
   },
   {

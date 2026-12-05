@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f0e8"><meta name="description" content="陶藝課程、學員與候補，放在同一本課程手帳。">
+<title>土間 · 陶藝課程</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f3f0e8'/%3E%3Cpath d='M12 23h40c0 21-10 26-20 26S12 44 12 23Z' fill='none' stroke='%238b492f' stroke-width='3'/%3E%3Cellipse cx='32' cy='23' rx='20' ry='5' fill='none' stroke='%238b492f' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css"><script defer src="app.js"></script>
+</head>
+<body><div id="app">
+<header class="app-header">
+<div class="brand"><svg class="brand-mark" viewBox="0 0 42 34" fill="none" aria-hidden="true"><path d="M4 10h34c0 17-7 21-17 21S4 27 4 10Z" stroke="currentColor" stroke-width="1.7"/><ellipse cx="21" cy="10" rx="17" ry="4" stroke="currentColor" stroke-width="1.7"/></svg><span class="brand-name">土間</span><span class="brand-purpose">陶藝課程</span><span id="demo-label" class="demo-label">示範</span></div>
+<div class="header-actions"><button type="button" id="new-class" class="button secondary"><span data-icon="plus"></span><span id="new-class-label">新增課程</span></button><button type="button" id="data-menu-button" class="icon-button" aria-label="資料管理" aria-haspopup="menu" aria-expanded="false"><span data-icon="more"></span></button></div>
+</header>
+<div id="feedback" class="feedback" hidden><span id="feedback-message" role="status"></span><button type="button" id="undo-button" class="text-button">撤銷</button><button type="button" id="dismiss-feedback" class="icon-button" aria-label="關閉提示"><span data-icon="close"></span></button></div>
+<main id="workspace" class="workspace">
+<section class="course-pane" aria-label="課程">
+<div class="month-toolbar"><h1 id="month-heading"><span id="month-label">12 月</span><span id="year-label">2026</span></h1><div class="month-actions"><button type="button" id="previous-month" class="icon-button" aria-label="上個月"><span data-icon="left"></span></button><button type="button" id="this-month" class="text-button">今天</button><button type="button" id="next-month" class="icon-button" aria-label="下個月"><span data-icon="right"></span></button></div></div>
+<div class="course-tools"><label class="search-box"><span data-icon="search"></span><span class="sr-only">搜尋課程或學員</span><input type="search" id="search" placeholder="搜尋課程或學員" autocomplete="off"></label><label class="filter-box"><span class="sr-only">課程篩選</span><select id="course-filter" aria-label="課程篩選"><option value="all">全部</option><option value="open">有名額</option><option value="waiting">有候補</option></select></label></div>
+<div id="course-list" class="course-list"></div>
+</section>
+<section id="detail-pane" class="detail-pane" aria-label="課程名單" tabindex="-1"></section>
+</main>
+<div id="action-menu" class="action-menu" role="menu" popover></div>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
+</div></body></html>

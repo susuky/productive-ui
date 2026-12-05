@@ -1,0 +1,36 @@
+fresh=browser.new_context(viewport={'width':1440,'height':900},accept_downloads=True)
+fresh.add_init_script("""window.__reviewEvents=[];for(const type of ['focusin','focusout','input','change','click','keydown'])document.addEventListener(type,e=>{const t=e.target;if(t instanceof HTMLElement)window.__reviewEvents.push({type,at:performance.now(),tag:t.tagName,label:t.getAttribute('aria-label'),value:t.type==='password'?'[private]':t.value,key:e.key})},true)""")
+page=fresh.new_page();page.set_default_timeout(12000);page.goto('http://127.0.0.1:6451/');page.bring_to_front()
+account=json.loads((BASE/'private/atlas-account/setup.json').read_text())
+for label,key in [('帳號','name'),('密碼','secret')]:
+ f=page.get_by_role('textbox',name=label,exact=True);f.click();page.keyboard.insert_text(account[key]);f.press('Tab')
+page.get_by_role('button',name='登入',exact=True).click()
+expect(page.get_by_role('button',name='登入',exact=True)).to_have_count(0,timeout=20000)
+page.get_by_role('button',name='繼續訓練',exact=True).click();page.wait_for_timeout(400)
+bench=page.get_by_role('region',name='槓鈴臥推記組',exact=True)
+bench.get_by_role('button',name='4 / 4 已記錄',exact=True).click()
+sets=[]
+for i in [3,4]:
+ sets.append({'position':i,'weight':bench.get_by_role('textbox',name=f'第 {i} 組總重量 kg',exact=True).input_value(),'reps':bench.get_by_role('spinbutton',name=f'第 {i} 組次數',exact=True).input_value(),'rpe':bench.get_by_role('combobox',name=f'第 {i} 組 RPE',exact=True).input_value()})
+page.get_by_role('button',name='當日筆記與訓練設定',exact=True).click();page.wait_for_timeout(250)
+authored=json.loads((BASE/'authored-atlas.json').read_text())
+r={'freshContext':True,'visibleLogin':True,'titleExact':page.get_by_role('textbox',name='訓練名稱（選填）',exact=True).input_value()==authored['title'],'notesExact':page.get_by_role('textbox',name='當日筆記',exact=True).input_value()==authored['notes'],'duration':page.get_by_role('spinbutton',name='訓練總時間（分鐘，可留空）',exact=True).input_value(),'sets':sets}
+save('20-fresh-login-session-readback')
+(OUT/'20-fresh-readback.json').write_text(json.dumps(r,ensure_ascii=False,indent=2));emit(r)
+assert r['titleExact'] and r['notesExact'] and r['duration']=='58'
+assert sets==[{'position':3,'weight':'67.5','reps':'7','rpe':'8.5'},{'position':4,'weight':'62.5','reps':'9','rpe':'7.5'}]
+page.get_by_role('dialog').get_by_role('button',name='取消',exact=True).click()
+page.get_by_role('link',name='資料與設定',exact=True).click();page.wait_for_timeout(300)
+page.get_by_role('button',name='偏好與權限',exact=True).click();page.wait_for_timeout(250)
+prefs=page.locator('select').evaluate_all("es=>es.filter(e=>e.getClientRects().length).map(e=>({label:e.labels?.[0]?.innerText,value:e.value,selected:e.selectedOptions[0]?.textContent}))")
+(OUT/'20-fresh-preferences.json').write_text(json.dumps(prefs,ensure_ascii=False,indent=2));emit({'preferences':prefs})
+page.get_by_role('button',name='匯入與備份',exact=True).click();page.wait_for_timeout(250)
+page.set_viewport_size({'width':390,'height':420});page.wait_for_timeout(250)
+page.evaluate((BASE/'text-resize.js').read_text());m=page.evaluate('window.dailyDoubleText()')
+(OUT/'21-csv-short-2x-fonts.json').write_text(json.dumps(m,ensure_ascii=False,indent=2))
+with page.expect_download() as d:page.get_by_role('button',name='下載 Strength Level CSV',exact=True).click()
+d.value.save_as(str(OUT/'21-fresh-short-2x.csv'))
+save('21-csv-short-2x-downloaded')
+emit({'downloaded':d.value.suggested_filename,'fontFailures':len(m['failures'])})
+(OUT/'20-fresh-complete-events.json').write_text(json.dumps(page.evaluate('window.__reviewEvents'),ensure_ascii=False,indent=2))
+page.evaluate('window.dailyRestoreText()');fresh.close()

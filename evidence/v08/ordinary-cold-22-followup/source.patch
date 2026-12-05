@@ -1,0 +1,276 @@
+--- docs/studies/current-input/new-product/refinement-11/app/app.js
++++ docs/studies/current-input/new-product/refinement-12/app/app.js
+@@ -232,7 +232,6 @@
+ }
+ $('#newNote').addEventListener('click',()=>openForm('new'));
+ $('#closeForm').addEventListener('click',()=>closeForm());
+-$('#keepDraft').addEventListener('click',()=>closeForm());
+ $('#discardDraft').addEventListener('click',()=>{clearCurrentDraft();closeForm(false);notify('已捨棄這份草稿。');});
+ $('#noteDialog').addEventListener('cancel',e=>{e.preventDefault();closeForm();});
+ $('#noteDialog').addEventListener('close',()=>{if(opener?.isConnected)opener.focus({preventScroll:true});else $('#newNote').focus({preventScroll:true});});
+--- docs/studies/current-input/new-product/refinement-11/app/index.html
++++ docs/studies/current-input/new-product/refinement-12/app/index.html
+@@ -76,7 +76,7 @@
+ 
+ <dialog id="noteDialog" aria-labelledby="formTitle">
+  <form id="noteForm">
+-  <header class="dialog-head"><div><span class="small-caption" id="formKicker">新的品飲記憶</span><h2 id="formTitle">記一杯</h2></div><button type="button" id="closeForm" class="icon-button" aria-label="關閉並保留草稿"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
++  <header class="dialog-head"><div><span class="small-caption" id="formKicker">新的品飲記憶</span><h2 id="formTitle">記一杯</h2></div><button type="button" id="closeForm" class="pause-draft" aria-label="先放著並保留草稿">先放著</button></header>
+   <div class="form-body">
+    <div class="form-section">
+     <div class="section-heading"><h3>這次的豆子</h3><label class="date-field"><span>品飲日期</span><input type="date" name="date" aria-label="品飲日期" required></label></div>
+@@ -100,7 +100,7 @@
+     <label class="field">沖煮步驟<textarea name="recipe" rows="2" placeholder="例：悶蒸 30 秒，分三次注水至 270 g"></textarea></label>
+    </details>
+   </div>
+-  <footer class="dialog-footer"><p id="formStatus" role="status" hidden></p><div class="form-actions"><button type="button" id="discardDraft" class="text-button" aria-label="捨棄草稿">捨棄</button><div><button type="button" id="keepDraft" class="secondary">先放著</button><button type="submit" class="primary" id="saveNote" aria-label="儲存筆記">儲存 <svg aria-hidden="true"><use href="#i-check"/></svg></button></div></div></footer>
++  <footer class="dialog-footer"><p id="formStatus" role="status" hidden></p><div class="form-actions"><button type="button" id="discardDraft" class="text-button" aria-label="捨棄草稿">捨棄</button><div><button type="submit" class="primary" id="saveNote" aria-label="儲存筆記">儲存 <svg aria-hidden="true"><use href="#i-check"/></svg></button></div></div></footer>
+  </form>
+ </dialog>
+ <dialog id="confirmDialog" aria-labelledby="confirmTitle" class="confirm-dialog"><h2 id="confirmTitle">移除示範筆記？</h2><p>移除 6 杯示範內容，從自己的咖啡開始。</p><div><button class="secondary" id="cancelRemove">保留</button><button class="primary" id="confirmRemove">移除示範</button></div></dialog>
+--- docs/studies/current-input/new-product/refinement-11/app/styles.css
++++ docs/studies/current-input/new-product/refinement-12/app/styles.css
+@@ -176,3 +176,8 @@
+  .detail-tools .icon-button{padding:6px 8px;min-height:40px}
+  .detail-meta{font-size:.875rem}
+ }
++
++/* Refinement 12: one clear pause action; saving keeps the existing footer. */
++#noteDialog .dialog-head{gap:12px}
++#noteDialog .pause-draft{flex:none;min-height:44px;padding:2px 6px;border:0;background:transparent;color:var(--forest);font:inherit;font-size:.875rem;line-height:1.4;white-space:nowrap;border-radius:5px;cursor:pointer}
++#noteDialog .pause-draft:hover{text-decoration:underline;text-underline-offset:.2em}
+--- docs/studies/current-input/new-product/refinement-11/app/sw.js
++++ docs/studies/current-input/new-product/refinement-12/app/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='aftertaste-offline-refinement-11';
++const CACHE='aftertaste-offline-refinement-12';
+ const ASSETS=['./','./index.html','./styles.css','./app.js','./mark.svg'];
+ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+--- docs/studies/plain-brief-pottery/refinement-6/app/app.js
++++ docs/studies/plain-brief-pottery/refinement-7/app/app.js
+@@ -86,17 +86,17 @@
+ const c=selected(),host=$('#detail-pane');
+ if(!c){host.innerHTML='<div class="empty-detail">'+icon('bowl').replace('<svg ','<svg class="bowl" ')+'<h2>'+(data.classes.length?'選一堂課，打開名單':'下一堂課，從這裡開始')+'</h2><p>'+(data.classes.length?'學員、名額與候補，都在同一處。':'點「新增課程」，安排第一堂陶藝課。')+'</p></div>';return;}
+ const n=enrolled(c).length,w=waiting(c).length,cap=free(c);
+-const classMenu='<button type="button" class="icon-button" data-action="class-menu" aria-label="課程選項" aria-haspopup="menu" aria-expanded="false">'+icon('more')+'</button>';
+-const titleMarkup=c.title.length>24?'<details class="long-course-title"><summary aria-label="展開或收起完整課程名稱"><h1 id="detail-title" class="detail-title" tabindex="-1">'+esc(c.title)+'</h1></summary></details>':'<h1 id="detail-title" class="detail-title" tabindex="-1">'+esc(c.title)+'</h1>';
++const classMenu='<button type="button" class="icon-button manage-button" data-action="class-menu" aria-label="課程選項" aria-haspopup="menu" aria-expanded="false">管理</button>';
++const titleMarkup=c.title.length>24?'<div class="long-course-title"><h1 id="detail-title" class="detail-title" tabindex="-1"><button type="button" class="course-title-button" data-action="course-name" aria-haspopup="dialog" aria-label="查看完整課程名稱：'+esc(c.title)+'"><span class="course-title-preview">'+esc(c.title)+'</span>'+icon('right')+'</button></h1></div>':'<h1 id="detail-title" class="detail-title" tabindex="-1">'+esc(c.title)+'</h1>';
+ const registrationButton='<button type="button" id="add-registration" class="button" data-action="add-registration">'+icon('plus')+(drafts.has('person:'+c.id)?'繼續報名':'新增報名')+'</button>';
+ const capacityMarkup='<span class="capacity"><span class="capacity-numbers">'+n+' <span>/ '+c.capacity+' 位</span></span>'+(w?'<button type="button" class="status-chip wait-jump" data-action="jump-waiting" aria-label="查看候補 '+w+' 位">候補 '+w+' ↓</button>':'<span class="status-chip '+(cap?'open':'')+'">'+(cap?'剩 '+cap+' 位':'已額滿')+'</span>')+'</span>';
+-host.innerHTML='<div class="detail-heading"><div class="detail-topline"><button type="button" class="mobile-back" data-action="back">'+icon('left')+'課程</button><p class="detail-date">'+prettyDate(c.date)+(c.date===today()?' · 今天':'')+'</p><div class="detail-actions">'+registrationButton+classMenu+'</div></div>'+titleMarkup+'<div class="detail-time">'+icon('clock')+'<span>'+esc(c.start)+'–'+esc(c.end)+'</span><span class="separator">·</span><span>'+duration(c)+'</span><span class="meta-divider" aria-hidden="true"></span>'+capacityMarkup+(c.note?'<details class="class-note"><summary>課程備註</summary><p>'+esc(c.note)+'</p></details>':'')+'</div></div><div id="enrolled-roster">'+(n?roster(c,enrolled(c),'enrolled'):'<div class="empty-roster">尚無報名</div>')+'</div>'+(w?'<section class="wait-section" aria-labelledby="wait-heading"><div class="section-heading"><h2 id="wait-heading" tabindex="-1">候補 <span>'+w+'</span></h2><span class="order-label">依報名順序</span></div><div class="wait-box" id="waiting-roster">'+roster(c,waiting(c),'waiting')+'</div></section>':'')+(cancelled(c).length?'<details class="cancelled-section"><summary>已取消 · '+cancelled(c).length+'</summary>'+roster(c,cancelled(c),'cancelled')+'</details>':'');
++host.innerHTML='<div class="detail-heading"><div class="detail-topline"><button type="button" class="mobile-back" data-action="back">'+icon('left')+'課程</button><p class="detail-date">'+prettyDate(c.date)+(c.date===today()?' · 今天':'')+'</p><div class="detail-actions">'+registrationButton+classMenu+'</div></div>'+titleMarkup+'<div class="detail-time">'+icon('clock')+'<span>'+esc(c.start)+'–'+esc(c.end)+'</span><span class="separator">·</span><span>'+duration(c)+'</span><span class="meta-divider" aria-hidden="true"></span>'+capacityMarkup+(c.note?'<details class="class-note"><summary>課程備註</summary><p>'+esc(c.note)+'</p></details>':'')+'</div></div><div id="enrolled-roster">'+(n?roster(c,enrolled(c),'enrolled'):w?'':'<div class="empty-roster">尚無報名</div>')+'</div>'+(w?'<section class="wait-section" aria-labelledby="wait-heading"><div class="section-heading"><h2 id="wait-heading" tabindex="-1">候補 <span>'+w+'</span></h2><span class="order-label">依報名順序</span></div><div class="wait-box" id="waiting-roster">'+roster(c,waiting(c),'waiting')+'</div></section>':'')+(cancelled(c).length?'<details class="cancelled-section"><summary>已取消 · '+cancelled(c).length+'</summary>'+roster(c,cancelled(c),'cancelled')+'</details>':'');
+ }
+ function roster(c,rows,status){
+ const first=waiting(c)[0]?.id;
+ return '<table class="roster '+(status==='waiting'&&free(c)>0?'has-promotion':'')+'"><colgroup><col class="number-col"><col class="name-col"><col class="phone-col"><col><col class="action-col"></colgroup><thead><tr><th scope="col"><span class="sr-only">順序</span></th><th scope="col">學員</th><th scope="col">聯絡電話</th><th scope="col">備註</th><th scope="col"><span class="sr-only">操作</span></th></tr></thead><tbody>'+rows.map((p,i)=>{
+ const match=ui.q&&[p.name,p.phone,p.note].some(v=>v.toLowerCase().includes(ui.q.toLowerCase()));
+-return '<tr data-person="'+esc(p.id)+'" class="'+(match?'match':'')+'"><td class="cell-number">'+String(i+1).padStart(2,'0')+'</td><td class="cell-name">'+esc(p.name)+'</td><td class="cell-phone">'+(p.phone?'<a href="tel:'+esc(p.phone.replace(/\s/g,''))+'" aria-label="撥打 '+esc(p.name)+' 的電話">'+esc(phoneFormat(p.phone))+'</a>':'<span aria-label="未提供電話">—</span>')+'</td><td class="cell-note">'+(p.note?'<details class="person-note"><summary aria-label="展開或收起'+esc(p.name)+'的完整備註"><span class="note-preview">'+esc(p.note)+'</span></summary></details>':'')+'</td><td class="cell-actions">'+(status==='cancelled'?'<button type="button" class="restore-button" data-action="restore" data-person="'+esc(p.id)+'">恢復報名</button>':'<div class="wait-actions">'+(status==='waiting'&&p.id===first&&free(c)>0?'<button type="button" class="promote-button" data-action="promote" data-person="'+esc(p.id)+'">遞補正取</button>':'')+'<button type="button" class="icon-button" data-action="person-menu" data-person="'+esc(p.id)+'" aria-label="管理 '+esc(p.name)+' 的報名" aria-haspopup="menu" aria-expanded="false">'+icon('more')+'</button></div>')+'</td></tr>';
++return '<tr data-person="'+esc(p.id)+'" class="'+(match?'match':'')+'"><td class="cell-number">'+String(i+1).padStart(2,'0')+'</td><td class="cell-name">'+esc(p.name)+'</td><td class="cell-phone">'+(p.phone?'<a href="tel:'+esc(p.phone.replace(/\s/g,''))+'" aria-label="撥打 '+esc(p.name)+' 的電話">'+esc(phoneFormat(p.phone))+'</a>':'<span aria-label="未提供電話">—</span>')+'</td><td class="cell-note">'+(p.note?'<details class="person-note"><summary aria-label="展開或收起'+esc(p.name)+'的完整備註"><span class="note-preview">'+esc(p.note)+'</span></summary></details>':'')+'</td><td class="cell-actions">'+(status==='cancelled'?'<button type="button" class="restore-button" data-action="restore" data-person="'+esc(p.id)+'">恢復報名</button>':'<div class="wait-actions">'+(status==='waiting'&&p.id===first&&free(c)>0?'<button type="button" class="promote-button" data-action="promote" data-person="'+esc(p.id)+'">遞補正取</button>':'')+'<button type="button" class="icon-button manage-button" data-action="person-menu" data-person="'+esc(p.id)+'" aria-label="管理 '+esc(p.name)+' 的報名" aria-haspopup="menu" aria-expanded="false">管理</button></div>')+'</td></tr>';
+ }).join('')+'</tbody></table>';
+ }
+ function selectClass(id,push=true){ui.listScroll=scrollY;ui.selected=id;ui.detailOpen=true;render();updateURL(push);if(mobile()){scrollTo(0,0);requestAnimationFrame(()=>$('#detail-title')?.focus({preventScroll:true}));}}
+@@ -116,6 +116,12 @@
+ if(e.key==='Home'||e.key==='End'){e.preventDefault();bs[e.key==='Home'?0:bs.length-1]?.focus();}
+ if(e.key==='Escape'){e.preventDefault();closeMenu();menuTrigger?.focus();}if(e.key==='Tab')closeMenu();
+ });
++function openCourseName(){
++ const c=selected();if(!c)return;
++ modalOpener=document.activeElement;modalMode={kind:'course-name',key:''};
++ modal.innerHTML='<div class="course-name-view"><header class="modal-header"><h2 id="modal-title">完整課名</h2><button type="button" class="icon-button" data-action="close-dialog" aria-label="返回名單">'+icon('close')+'</button></header><div class="modal-body" tabindex="0"><p class="full-course-name">'+esc(c.title)+'</p></div></div>';
++ modal.showModal();$('.modal-body',modal).focus();
++}
+ function modalShell(title,subtitle,body,label,{danger=false,kind='',key=''}={}){
+ modalOpener=menuTrigger?.isConnected&&document.activeElement?.closest('#action-menu')?menuTrigger:document.activeElement;modalMode={kind,key};
+ modal.innerHTML='<form id="active-form"><header class="modal-header"><div><h2 id="modal-title">'+esc(title)+'</h2></div><button type="button" class="icon-button" data-action="close-dialog" aria-label="關閉">'+icon('close')+'</button></header><div class="modal-body">'+(subtitle?'<p class="modal-subtitle">'+esc(subtitle)+'</p>':'')+body+'</div><footer class="modal-footer"><p id="form-error" class="modal-error" role="alert" tabindex="-1" hidden></p><button type="button" class="button secondary" data-action="close-dialog">返回</button><button type="submit" id="submit-form" class="button '+(danger?'danger':'')+'">'+esc(label)+'</button></footer></form>';
+@@ -128,7 +134,7 @@
+ modal.addEventListener('input',rememberDraft);modal.addEventListener('change',rememberDraft);
+ function closeModal({saved=false}={}){
+ if(!saved)rememberDraft();else if(modalMode?.key){drafts.delete(modalMode.key);persistDrafts();}
+-const opener=modalOpener;modalMode=null;modal.close();renderDetail();
++const opener=modalOpener,readingName=modalMode?.kind==='course-name';modalMode=null;modal.close();if(!readingName)renderDetail();
+ requestAnimationFrame(()=>{if(opener?.isConnected&&opener.getClientRects().length)opener.focus({preventScroll:true});else if(selected())$('#add-registration')?.focus({preventScroll:true});else $('#new-class').focus({preventScroll:true});});
+ }
+ modal.addEventListener('cancel',e=>{e.preventDefault();closeModal();});
+@@ -235,7 +241,7 @@
+ if(action==='select-class')selectClass(b.dataset.id);if(action==='back')goBack();
+ if(action==='clear-filter'){ui.q='';ui.filter='all';render();updateURL();$('#search').focus();}
+ if(action==='jump-waiting'){$('#wait-heading').scrollIntoView({block:'start'});$('#wait-heading').focus({preventScroll:true});}
+-if(action==='add-registration')openPerson();if(action==='close-dialog')closeModal();
++if(action==='add-registration')openPerson();if(action==='course-name')openCourseName();if(action==='close-dialog')closeModal();
+ if(action==='person-menu'){const c=selected(),p=c.people.find(p=>p.id===b.dataset.person);openMenu(b,[{label:'編輯報名',icon:'edit',run:()=>openPerson(p.id)},{label:p.status==='waiting'?'取消候補':'取消報名',icon:'close',danger:true,run:()=>cancelPerson(p.id)}],p.name);}
+ if(action==='promote')promotePerson(b.dataset.person);if(action==='restore')restorePerson(b.dataset.person);
+ if(action==='class-menu'){const c=selected();openMenu(b,[
+--- docs/studies/plain-brief-pottery/refinement-6/app/styles.css
++++ docs/studies/plain-brief-pottery/refinement-7/app/styles.css
+@@ -164,3 +164,22 @@
+ .long-course-title[open] .detail-title{display:block;overflow:visible}
+ .long-course-title[open] summary::after{transform:rotate(225deg)}
+ @media(max-width:900px){.long-course-title{grid-column:1/-1;grid-row:3}}
++
++/* Refinement 7: name the existing actions and keep the roster in place. */
++.manage-button{font-size:.875rem;line-height:1.5;font-weight:550;padding:8px;min-height:44px;color:var(--accent);white-space:nowrap}
++.roster .action-col{width:calc(2em + 24px)}
++.wait-box .roster.has-promotion .action-col{width:calc(6em + 36px)}
++#enrolled-roster:empty+.wait-section{margin-top:0}
++.long-course-title .detail-title{display:block;overflow:visible}
++.course-title-button{display:flex;align-items:flex-start;gap:10px;width:100%;min-width:0;padding:0;border:0;background:transparent;color:inherit;text-align:left;font:inherit;letter-spacing:inherit;line-height:inherit;cursor:pointer}
++.course-title-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;flex:1;min-width:0}
++.course-title-button svg{width:18px;height:18px;flex:none;margin-top:.45em;color:var(--accent)}
++.course-title-button:hover .course-title-preview{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
++#modal:has(.course-name-view){width:min(720px,calc(100vw - 24px))}
++.course-name-view{display:flex;flex-direction:column;max-height:calc(100dvh - 26px)}
++.course-name-view .modal-body{padding-bottom:26px}
++.full-course-name{font-family:var(--font-title);font-size:2.125rem;line-height:1.35;font-weight:600;letter-spacing:.015em;overflow-wrap:anywhere;margin:0}
++@media(max-width:900px){.full-course-name{font-size:1.75rem;line-height:1.4}.detail-actions .manage-button{padding-inline:6px}}
++@media(max-width:360px){.full-course-name{font-size:1.65rem}}
++
++.course-title-button svg{transform:rotate(90deg)}
+--- docs/studies/plain-brief-pottery/refinement-6/app/sw.js
++++ docs/studies/plain-brief-pottery/refinement-7/app/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='tujian-offline-refinement-6';
++const CACHE='tujian-offline-refinement-7';
+ const ASSETS=['./','./index.html','./styles.css','./app.js'];
+ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+--- docs/studies/plain-brief-gear/refinement-5/app/app.js
++++ docs/studies/plain-brief-gear/refinement-6/app/app.js
+@@ -72,13 +72,20 @@
+   }
+   function updateMainAction() {
+     $('#main-action').innerHTML=view==='gear'?'<span aria-hidden="true">＋</span> 新增器材':retainedDraft?'繼續填寫':'<span aria-hidden="true">＋</span> 新增借出';
++    const starter=$('#first-loan-form');
++    $('#main-action').hidden=Boolean(starter);
++    if(starter){
++      const input=$('#first-borrower');
++      if(document.activeElement!==input)input.value=retainedDraft?.borrower||'';
++      starter.querySelector('button').textContent=retainedDraft?.gearIds?.length?'繼續填寫':'選擇器材 →';
++    }
+   }
+   function render() {
+     const active=activeLoans(), count=active.reduce((n,l)=>n+activeItems(l).length,0);
+     $('#loan-count').textContent=count;
+     $$('.main-nav a').forEach(a=>{if(a.dataset.view===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+     $('.main-nav a[aria-current="page"]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+-    $('#page-title').textContent=({loans:'器材在誰手上？',gear:'我的器材',history:'借用紀錄'}[view]);
++    $('#page-title').textContent=({loans:data.loans.length?'器材在誰手上？':'記下第一筆借出',gear:'我的器材',history:'借用紀錄'}[view]);
+     $('#search').value=query;$('#search').placeholder=view==='gear'?'搜尋器材':'搜尋器材或朋友';
+     $('.search-field .sr-only').textContent=$('#search').placeholder;
+     updateMainAction();
+@@ -88,7 +95,7 @@
+     filter.hidden=view==='history'||(view==='loans'?!dueCount&&!onlyDue:!archived&&!showArchived);
+     filter.innerHTML=view==='gear'?'封存 <span>'+archived+'</span>':'已到期 <span>'+dueCount+'</span>';
+     filter.setAttribute('aria-pressed',String(view==='gear'?showArchived:onlyDue));
+-    renderList();
++    renderList();updateMainAction();
+     $('#search-toggle').hidden=$('#toolbar').hidden;
+     $('#toolbar').classList.toggle('expanded',searchExpanded);
+     $('#search-toggle').setAttribute('aria-expanded',String(searchExpanded));
+@@ -116,8 +123,13 @@
+   }
+   function emptyState(type) {
+     if(type==='filtered')return '<div class="empty filtered"><h2>沒有符合的紀錄</h2><p>'+(query?'「'+esc(query)+'」沒有搜尋結果。':view==='gear'?'目前沒有封存的器材。':'目前沒有已到期的借用。')+'</p><button class="link-button" data-action="clear-filter">顯示全部</button></div>';
+-    const text=({loans:data.loans.length?['器材都回來了','下次借給朋友時，再記一筆就好。']:['每件器材，都有去向','記下借給誰，下次就不用翻聊天紀錄。'],gear:['先把器材放進借用簿','新增相機、鏡頭或配件，借出時直接選取。'],history:['還沒有借用紀錄','借出與歸還，都會留在這裡。']}[type]);
+-    return '<div class="empty">'+emptyArt()+'<h2>'+text[0]+'</h2><p>'+text[1]+'</p>'+(!DEMO&&!data.gear.length&&type==='loans'?'<a class="link-button" href="?demo=1">先看看範例 <span aria-hidden="true">↗</span></a>':'')+'</div>';
++    if(type==='loans'&&!data.loans.length)return '<form id="first-loan-form" class="first-loan"><label for="first-borrower">借給誰</label><div class="first-loan-entry"><input id="first-borrower" name="borrower" required autocomplete="off" placeholder="姓名或團隊名稱" value="'+esc(retainedDraft?.borrower||'')+'"><button class="button primary" type="submit">'+(retainedDraft?.gearIds?.length?'繼續填寫':'選擇器材 →')+'</button></div></form>';
++    return '<div class="empty compact-empty"><h2>'+(type==='loans'?'器材都回來了':type==='gear'?'還沒有器材':'還沒有借用紀錄')+'</h2></div>';
++  }
++  function captureFirstBorrower() {
++    if(!draft)draft={loanId:null,borrower:'',borrowedAt:today(),dueAt:'',note:'',gearIds:[],newGear:[],pendingName:'',pendingKind:'camera'};
++    draft.borrower=$('#first-borrower').value;
++    return saveDraft();
+   }
+   function lastReturn(l) {return l.items.map(i=>i.returnedAt||'').sort().at(-1)||'';}
+   function dueDisplay(l) {
+@@ -259,7 +271,7 @@
+     const choices=waiting.map(i=>{const g=gearById(i.gearId);return '<div class="gear-choice"><input type="checkbox" id="return-'+esc(i.gearId)+'" name="return-gear" value="'+esc(i.gearId)+'" checked><label for="return-'+esc(i.gearId)+'">'+'<span class="choice-name">'+esc(g?.name||'器材')+'</span>'+(g?.note?'<small>'+esc(g.note)+'</small>':'')+'</label><span class="choice-kind">'+kindName(g?.kind)+'</span>'+((g?.name||'').length>28?'<button type="button" class="choice-expand" data-action="expand-choice" aria-expanded="false" aria-label="展開器材名稱">⌄</button>':'')+'</div>';}).join('');
+     const already=completed.length?'<section class="received-history" aria-labelledby="received-title"><h3 id="received-title">先前已歸還</h3>'+completed.map(i=>'<p><span>'+checkIcon+esc(gearById(i.gearId)?.name||'器材')+'</span><time datetime="'+esc(i.returnedAt)+'">'+esc(fullDate(i.returnedAt))+'</time></p>').join('')+'</section>':'';
+     const note=l.note?'<section class="handoff-note" aria-labelledby="return-note-title"><h3 id="return-note-title">借用備註</h3><p>'+esc(l.note)+'</p></section>':'';
+-    const html=heading('記錄歸還',l.borrower)+'<form id="return-form" class="dialog-form"><div class="dialog-body return-body"><div class="return-work"><fieldset class="gear-choices"><legend>這次收到的器材</legend><div class="choice-list">'+choices+'</div></fieldset><div class="field"><label for="returned-at">歸還日期</label><input id="returned-at" type="date" value="'+today()+'" min="'+esc(l.borrowedAt)+'" max="'+today()+'" required></div>'+already+'</div>'+note+'</div><div class="dialog-footer">'+messageHTML+'<div class="dialog-actions"><button type="button" class="button quiet" data-action="close-dialog">取消</button><button id="confirm-return" type="submit" class="button primary">確認歸還 '+waiting.length+' 件</button></div></div></form>';
++    const html=heading('記錄歸還')+'<form id="return-form" class="dialog-form"><div class="dialog-body return-body"><details class="return-borrower"><summary aria-label="展開或收起完整借用人"><span class="return-borrower-label">借用人</span><span class="return-borrower-name">'+esc(l.borrower)+'</span></summary></details><div class="return-work"><fieldset class="gear-choices"><legend>這次收到的器材</legend><div class="choice-list">'+choices+'</div></fieldset><div class="field"><label for="returned-at">歸還日期</label><input id="returned-at" type="date" value="'+today()+'" min="'+esc(l.borrowedAt)+'" max="'+today()+'" required></div>'+already+'</div>'+note+'</div><div class="dialog-footer">'+messageHTML+'<div class="dialog-actions"><button id="confirm-return" type="submit" class="button primary">確認歸還 '+waiting.length+' 件</button></div></div></form>';
+     openModal(html,'return','input[name="return-gear"]');
+   }
+   function updateReturnCount() {
+@@ -325,6 +337,15 @@
+   $('#due-filter').addEventListener('click',()=>{if(view==='gear')showArchived=!showArchived;else onlyDue=!onlyDue;updateURL();render();$('#due-filter').focus();});
+   $$('.main-nav a').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();goView(a.dataset.view);}));
+   $('#main-action').addEventListener('click',()=>view==='gear'?openGear():openBorrow());
++  $('#workspace').addEventListener('input',e=>{if(e.target.id==='first-borrower')captureFirstBorrower();});
++  $('#workspace').addEventListener('compositionstart',()=>{composing=true;});
++  $('#workspace').addEventListener('compositionend',()=>{composing=false;});
++  $('#workspace').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.isComposing||composing))e.preventDefault();});
++  $('#workspace').addEventListener('submit',e=>{
++    if(e.target.id!=='first-loan-form')return;
++    e.preventDefault();if(composing||!captureFirstBorrower())return;
++    openBorrow();requestAnimationFrame(()=>{const next=$('#new-gear-name')||$('input[name="loan-gear"]:not(:disabled)');if(next?.getClientRects().length)next.focus();});
++  });
+   $('#editor').addEventListener('cancel',e=>{e.preventDefault();requestClose();});
+   $('#editor').addEventListener('compositionstart',()=>{composing=true;});
+   $('#editor').addEventListener('compositionend',()=>{composing=false;});
+--- docs/studies/plain-brief-gear/refinement-5/app/styles.css
++++ docs/studies/plain-brief-gear/refinement-6/app/styles.css
+@@ -126,3 +126,54 @@
+ .ledger-head>:first-child{padding-left:78px}
+ @media(max-width:980px){.ledger-head>:first-child{padding-left:70px}}
+ @media(max-width:720px){.loan-row{grid-template-columns:minmax(0,1fr) max-content}}
++
++/* Refinement 6: the lending record supplies the visual structure. */
++.main{padding-top:28px}
++.page-heading{margin-bottom:22px}
++.ledger-head{background:var(--accent);color:var(--surface);padding-block:12px;padding-inline:16px;font-size:.8125rem;border-radius:8px 8px 0 0}
++.ledger{border-top:0}
++.loan-row{background:var(--surface);padding-inline:16px}
++.gear-art{background:var(--selected);box-shadow:none;border-radius:8px}
++.gear-art svg{filter:none}
++.empty.ledger-empty{min-height:0;display:block;padding:0;text-align:left;border:0;background:transparent;border-radius:0}
++.empty-ledger-head{display:grid;grid-template-columns:minmax(0,1fr) 1fr 1fr;gap:24px;background:var(--accent);color:var(--surface);border-radius:8px 8px 0 0;padding:13px 24px;font-size:.875rem}
++.empty-ledger-body{padding:32px 24px;border-bottom:1px solid var(--line);background:var(--surface)}
++.empty.ledger-empty h2{font-size:1.375rem;margin:0;font-weight:580}
++.empty.compact-empty{min-height:0;padding:30px 24px;text-align:left;align-items:flex-start;border-radius:8px;background:var(--surface)}
++.empty.compact-empty h2{margin:0}
++.empty.compact-empty p{margin-top:8px}
++.first-loan{max-width:760px;background:var(--surface);border-top:4px solid var(--accent);padding:28px 30px 30px;border-bottom:1px solid var(--line)}
++.first-loan label{display:block;font-size:1.125rem;line-height:1.5;font-weight:620;margin-bottom:14px}
++.first-loan-entry{display:flex;align-items:stretch;gap:12px}
++.first-loan input{min-width:0;flex:1;font:inherit;font-size:1rem;line-height:1.5;padding:14px 15px;border:1px solid var(--control);border-radius:7px;background:var(--surface)}
++.first-loan button{flex:none;white-space:normal}
++.first-loan input::placeholder{color:var(--muted)}
++.return-borrower{grid-column:1/-1;min-width:0;margin:0}
++.return-borrower summary{cursor:pointer;display:flex;align-items:baseline;gap:10px;list-style:none;min-height:44px;padding:8px 0;border-bottom:1px solid var(--line)}
++.return-borrower summary::-webkit-details-marker{display:none}
++.return-borrower summary::after{content:'⌄';flex:none;color:var(--accent)}
++.return-borrower[open] summary::after{content:'⌃'}
++.return-borrower-label{font-size:.875rem;line-height:1.5;color:var(--muted);flex:none}
++.return-borrower-name{font-size:1rem;line-height:1.5;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:580}
++.return-borrower[open] summary{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:4px}
++.return-borrower[open] summary::after{grid-column:2;grid-row:1}
++.return-borrower[open] .return-borrower-name{grid-column:1/-1;white-space:normal;overflow:visible;overflow-wrap:anywhere}
++.return-body{row-gap:16px}
++dialog[data-mode="return"] .dialog-actions{flex-wrap:nowrap}
++dialog[data-mode="return"] .dialog-footer .button{width:100%}
++@media(max-width:720px){
++ .main{padding-top:22px}
++ .loan-row{padding-inline:0;background:transparent}
++ .ledger{border-top:3px solid var(--accent);border-radius:6px 6px 0 0}
++ .empty-ledger-head{gap:12px;padding:12px 18px}
++ .empty-ledger-body{padding:26px 18px}
++ .first-loan{padding:24px 20px}
++ .first-loan-entry{flex-direction:column}
++ .first-loan input{width:100%;flex:none}
++ .first-loan button{align-self:flex-start;min-height:48px}
++}
++@media(max-width:480px){
++ dialog[data-mode="return"] .dialog-header{padding-block:14px}
++ dialog[data-mode="return"] .dialog-footer{padding-top:12px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
++ .return-borrower summary{gap:8px}
++}
+--- docs/studies/plain-brief-gear/refinement-5/app/sw.js
++++ docs/studies/plain-brief-gear/refinement-6/app/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='jieguang-gear-refinement-5';
++const CACHE='jieguang-gear-refinement-6';
+ const ASSETS=['./','index.html','styles.css','app.js','icon.svg','manifest.webmanifest'];
+ self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));});
+ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));

@@ -1,0 +1,4 @@
+page.get_by_role('button',name='當日筆記與訓練設定',exact=True).click();page.wait_for_timeout(300)
+emit(page.get_by_role('dialog').aria_snapshot())
+emit({'authoredKeys':list(json.loads((BASE/'authored-atlas.json').read_text()))})
+save('14-session-settings-default')

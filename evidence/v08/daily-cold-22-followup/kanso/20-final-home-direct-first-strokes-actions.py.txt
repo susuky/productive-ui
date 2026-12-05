@@ -1,0 +1,45 @@
+fresh=browser.new_context(viewport={'width':1440,'height':900},accept_downloads=True)
+fresh.add_init_script("""window.__reviewEvents=[];window.__strokeEvents=[];for(const type of ['click','input','change','focusin','focusout','pointerdown','pointermove','pointerup'])document.addEventListener(type,e=>{const t=e.target;if(type==='pointermove'&&!e.buttons)return;const v={type,x:e.clientX,y:e.clientY,at:performance.now(),tag:t.tagName,label:t.getAttribute?.('aria-label'),text:(t.innerText||'').slice(0,100),value:t.value};window.__reviewEvents.push(v);if(type.startsWith('pointer'))window.__strokeEvents.push({...v,canvas:[...document.querySelectorAll('canvas')].map(c=>JSON.parse(JSON.stringify(c.getBoundingClientRect())))});},true)""")
+page=fresh.new_page();page.goto('http://127.0.0.1:6452/?view=home');page.wait_for_timeout(1400)
+page.bring_to_front();page.set_default_timeout(12000)
+home=[]
+for w,h in [(1440,900),(1024,768),(390,640),(320,568),(390,420)]:
+ page.set_viewport_size({'width':w,'height':h});page.wait_for_timeout(350);save(f'20-final-after-home-{w}x{h}')
+ home.append({'viewport':[w,h],'feature':page.locator('.desk-feature').bounding_box(),'title':page.locator('.desk-feature-heading').inner_text(),'firstRecord':page.locator('.desk-record').first.bounding_box()})
+(OUT/'20-final-after-home-geometry.json').write_text(json.dumps(home,ensure_ascii=False,indent=2))
+page.set_viewport_size({'width':1440,'height':900});page.wait_for_timeout(250)
+audit=(BASE/'skill-input/audit-interface.mjs').read_text().replace('export function auditInterface','function auditInterface')
+r=page.evaluate('opts=>{'+audit+';return auditInterface(opts)}',{'root':'.knowledge-desk'})
+(OUT/'20-final-home-default-audit.json').write_text(json.dumps(r,ensure_ascii=False,indent=2))
+results=[]
+for paced in [True,False]:
+ page.get_by_role('button',name='選擇文件類型',exact=True).click()
+ page.get_by_role('button',name='白板',exact=True).first.click()
+ expect(page.get_by_role('button',name='展開繪圖工具',exact=True)).to_be_visible()
+ untouchedTitle=page.get_by_role('textbox',name='筆記標題',exact=True).input_value()
+ page.get_by_role('button',name='展開繪圖工具',exact=True).click();page.wait_for_timeout(400)
+ radio=page.get_by_role('radio',name='長方形',exact=True)
+ b=radio.bounding_box();page.mouse.click(b['x']+b['width']/2,b['y']+b['height']/2)
+ page.wait_for_timeout(350);expect(radio).to_be_checked()
+ page.evaluate('window.__strokeEvents=[]')
+ page.mouse.move(550,400);page.mouse.down()
+ if paced:
+  page.wait_for_timeout(120)
+  for i in range(1,16):
+   page.mouse.move(550+270*i/15,400+150*i/15);page.wait_for_timeout(35)
+ else:page.mouse.move(820,550,steps=16)
+ page.mouse.up();page.wait_for_timeout(900)
+ mode='paced' if paced else 'ordinary'
+ save(f'21-final-fresh-direct-first-{mode}')
+ events=page.evaluate('window.__strokeEvents')
+ (OUT/f'21-final-fresh-direct-first-{mode}-events.json').write_text(json.dumps(events,ensure_ascii=False,indent=2))
+ (OUT/f'21-final-fresh-direct-first-{mode}-complete-events.json').write_text(json.dumps(page.evaluate('window.__reviewEvents'),ensure_ascii=False,indent=2))
+ page.locator('summary[aria-label="白板檔案與操作"]').click()
+ with page.expect_download() as d:page.get_by_role('button',name='白板 .excalidraw',exact=True).click()
+ dest=OUT/f'21-final-fresh-direct-first-{mode}.excalidraw';d.value.save_as(str(dest))
+ active=[e for e in json.loads(dest.read_text())['elements'] if not e.get('isDeleted')]
+ r={'mode':mode,'url':page.url,'untouchedTitle':untouchedTitle,'firstContentOperation':'native rectangle drag','exportsBeforeStroke':0,'importsBeforeStroke':0,'elements':[{k:e.get(k) for k in ['id','type','x','y','width','height']} for e in active]}
+ results.append(r);emit(r)
+ assert len(active)==1 and active[0]['width']==270 and active[0]['height']==150
+(OUT/'21-final-fresh-direct-first-comparison.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+fresh.close()

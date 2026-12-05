@@ -1,0 +1,5 @@
+page.locator('.program-session').get_by_role('button',name='編輯課表',exact=True).click();page.wait_for_timeout(350)
+page.set_viewport_size({'width':390,'height':420});page.wait_for_timeout(300)
+save('07-before-lesson-normal-short')
+emit(page.get_by_role('dialog').aria_snapshot())
+emit((BASE/'text-resize.js').read_text()[:12000])

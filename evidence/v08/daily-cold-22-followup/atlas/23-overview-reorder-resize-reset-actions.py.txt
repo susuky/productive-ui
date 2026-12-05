@@ -1,0 +1,28 @@
+grid=page.locator('[data-overview-block-grid]')
+def state():
+ return grid.evaluate("""e=>({classes:e.className,pairs:e.querySelectorAll('.overview-detail-pair').length,blocks:[...e.querySelectorAll('[data-overview-block]')].map(x=>({id:x.dataset.overviewBlock,width:x.dataset.width,height:x.getBoundingClientRect().height})),directChildren:e.children.length})""")
+before=state()
+page.evaluate("""()=>{window.__overviewDragEvents=[];for(const type of ['dragstart','dragover','drop','dragend'])document.addEventListener(type,e=>window.__overviewDragEvents.push({type,target:e.target.closest('[data-overview-block]')?.dataset.overviewBlock,data:e.dataTransfer?.getData('text/plain')}),true)}""")
+page.locator('[data-overview-block="energy"] summary').drag_to(page.locator('[data-overview-block="hrv-trend"]'),target_position={'x':200,'y':100})
+page.wait_for_timeout(400)
+reordered=state();emit({'afterNestedDrag':reordered});assert reordered['pairs']==0 and len(reordered['blocks'])==14
+page.locator('[data-overview-block="energy"] summary').click();page.wait_for_timeout(200)
+sel=page.get_by_label('活動與飲食 寬度',exact=True);sel.click();sel.press('Home');sel.press('ArrowDown');sel.press('Enter');sel.press('Tab');page.wait_for_timeout(250)
+emit({'widthVisibleValue':sel.input_value()});assert sel.input_value()=='4'
+page.locator('[data-overview-block="workout"] summary').click();page.wait_for_timeout(200)
+page.locator('[data-overview-block="workout"]').get_by_role('button',name='往後移動',exact=True).click();page.wait_for_timeout(400)
+custom=state();save('23-overview-custom-order-width')
+assert 'has-flow-layout' in custom['classes'] and len(custom['blocks'])==14 and all(x['height']>0 for x in custom['blocks'])
+page.get_by_role('button',name='完成',exact=True).click();expect(page.get_by_role('button',name='編輯總覽',exact=True)).to_be_visible();page.wait_for_timeout(900)
+page.reload();page.wait_for_timeout(1200)
+readback=state();save('23-overview-custom-reloaded')
+expected=[(x['id'],x['width']) for x in custom['blocks']];actual=[(x['id'],x['width']) for x in readback['blocks']]
+assert actual==expected and len(actual)==14
+page.get_by_role('button',name='編輯總覽',exact=True).click();page.get_by_role('button',name='重設版面',exact=True).click();page.wait_for_timeout(400)
+reset=state();assert reset['pairs']==1 and len(reset['blocks'])==14
+page.get_by_role('button',name='完成',exact=True).click();expect(page.get_by_role('button',name='編輯總覽',exact=True)).to_be_visible();page.wait_for_timeout(900)
+page.reload();page.wait_for_timeout(1200)
+resetback=state();save('23-overview-reset-reloaded')
+assert [(x['id'],x['width']) for x in resetback['blocks']]==[(x['id'],x['width']) for x in before['blocks']]
+r={'before':before,'afterNestedDrag':reordered,'custom':custom,'customReadback':readback,'reset':reset,'resetReadback':resetback,'customPersisted':actual==expected,'resetPersisted':True}
+(OUT/'23-overview-reorder-resize-reset.json').write_text(json.dumps(r,ensure_ascii=False,indent=2));emit({'customPersisted':True,'resetPersisted':True,'allBlocksRetained':len(actual)==14})

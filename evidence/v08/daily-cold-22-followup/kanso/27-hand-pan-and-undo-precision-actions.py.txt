@@ -1,0 +1,30 @@
+def export_scene(name):
+ page.locator('summary[aria-label="白板檔案與操作"]').click()
+ with page.expect_download() as d:page.get_by_role('button',name='白板 .excalidraw',exact=True).click()
+ d.value.save_as(str(OUT/name));return json.loads((OUT/name).read_text())
+keys=['id','type','x','y','width','height','angle','text','originalText','points','startBinding','endBinding','boundElements','groupIds','containerId','fontFamily','fontSize','lineHeight','textAlign','verticalAlign','roundness','strokeColor','backgroundColor','fillStyle','strokeWidth','strokeStyle','roughness','opacity','frameId','link','locked','seed']
+def objects(s):return {e['id']:{k:e.get(k) for k in keys} for e in s['elements'] if not e.get('isDeleted')}
+a=objects(json.loads((OUT/'25-before-native-move.excalidraw').read_text()));restored=objects(json.loads((OUT/'26-undo-restored-native.excalidraw').read_text()))
+diff=[{'id':i,'field':k,'before':a[i][k],'undo':restored[i][k]} for i in a for k in keys if a[i][k]!=restored[i][k]]
+r={'rawDifferences':diff,'ellipsePositionDimensionsExact':all(a['pcS2p7CDaDyyBjigoVeI6'][k]==restored['pcS2p7CDaDyyBjigoVeI6'][k] for k in ['x','y','width','height']),'arrowEndpointDelta':restored['jvAkI32olgCX_FCL74a1b']['width']-a['jvAkI32olgCX_FCL74a1b']['width'],'idsTextBindingsAndOtherFieldsExact':len(diff)==2 and {x['field'] for x in diff}=={'width','points'}}
+(OUT/'26-undo-precision-correction.json').write_text(json.dumps(r,ensure_ascii=False,indent=2));emit(r);assert r['ellipsePositionDimensionsExact'] and r['idsTextBindingsAndOtherFieldsExact']
+r=page.get_by_role('radio',name='手形（平移工具） — H',exact=True).bounding_box();page.mouse.click(r['x']+r['width']/2,r['y']+r['height']/2);page.wait_for_timeout(250)
+page.get_by_role('button',name='收合繪圖工具',exact=True).click();page.wait_for_timeout(250)
+checked=page.get_by_role('radio',name='手形（平移工具） — H',exact=True,include_hidden=True).is_checked()
+page.evaluate("""()=>{window.__nativePointers=[];for(const t of ['pointerdown','pointermove','pointerup'])document.addEventListener(t,e=>{if(e.buttons||t!=='pointermove')window.__nativePointers.push({at:performance.now(),type:t,x:e.clientX,y:e.clientY,tag:e.target.tagName,buttons:e.buttons})},true)}""")
+page.mouse.move(542,515)
+cursor=page.locator('canvas').last.evaluate('e=>getComputedStyle(e).cursor')
+page.mouse.down()
+for i in range(1,11):
+ page.mouse.move(542+8*i,515+4*i);page.wait_for_timeout(35)
+page.mouse.up();page.wait_for_timeout(700)
+save('27-hand-collapse-pan')
+panned=export_scene('27-hand-collapse-pan-native.excalidraw')
+pr={'handStillCheckedAfterCollapse':checked,'canvasCursor':cursor,'nativeObjectsExactAfterPan':objects(panned)==restored,'pointers':page.evaluate('window.__nativePointers')}
+page.get_by_role('button',name='展開繪圖工具',exact=True).click();page.wait_for_timeout(300)
+pr['handVisiblyCheckedOnReopen']=page.get_by_role('radio',name='手形（平移工具） — H',exact=True).is_checked()
+save('27-hand-mode-reopened')
+(OUT/'27-hand-collapse-pan-comparison.json').write_text(json.dumps(pr,ensure_ascii=False,indent=2));emit({k:v for k,v in pr.items() if k!='pointers'})
+assert checked and pr['nativeObjectsExactAfterPan'] and pr['handVisiblyCheckedOnReopen']
+fresh=browser.new_context(viewport={'width':1440,'height':900},accept_downloads=True);page=fresh.new_page();page.goto('http://127.0.0.1:6452/?note=eefab475-c586-4ad5-afd5-c6f13b013872');page.wait_for_timeout(1400)
+again=export_scene('27-fresh-move-undo-readback.excalidraw');rr={'allMeaningfulFieldsExactToPostUndo':objects(again)==restored,'count':len(objects(again))};(OUT/'27-fresh-move-undo-comparison.json').write_text(json.dumps(rr,indent=2));emit(rr);assert rr['allMeaningfulFieldsExactToPostUndo'];save('27-fresh-move-undo-readback');fresh.close()

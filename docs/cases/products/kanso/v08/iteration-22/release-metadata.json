@@ -1,0 +1,49 @@
+{
+  "candidate_status": "verified",
+  "frozen_at": "2026-12-05T14:54:31.806918+00:00",
+  "baseline_acquisition_record": "2026-12-05T14:02:26.403105+00:00",
+  "source_before_inventory_at": "2026-12-05T14:17:29.769695+00:00",
+  "verification": "docs/reviews/v08/daily-cold-22-followup/handoff.md",
+  "source_scope": "evidence/v08/daily-cold-22-followup/source-freeze.json",
+  "evidence_directory": "evidence/v08/daily-cold-22-followup",
+  "deployment_owner": "parent coordinator",
+  "reviewer_changed_actual_repositories": false,
+  "self_score": null,
+  "private_preview_status": "stopped; all owned children exit 0",
+  "cleanup": "docs/reviews/v08/daily-cold-22-followup/cleanup.json",
+  "original_sealed_verdict": "docs/reviews/v08/daily-cold-22/verdict.md",
+  "public_manifest": "evidence/v08/daily-cold-22-followup/public-manifest.json",
+  "product": "Kanso",
+  "iteration": 22,
+  "frontend_build": "/tmp/kanso-v08/dist-iteration22-isolated-release",
+  "baseline_build": "/tmp/kanso-v08/dist-iteration21-isolated-release",
+  "source_repository": "/home/nvidia/ping/kanso",
+  "isolated_source": "/tmp/kanso-v08/daily-cold-22-isolated-source",
+  "baseline_source": "/tmp/kanso-v08/daily-cold-21-isolated-source",
+  "fixture_setup": "docs/cases/products/kanso/v08/iteration-22/fixture-setup.md",
+  "tested_private_preview": "http://127.0.0.1:6452/",
+  "tested_private_html_preview": "http://127.0.0.1:6453/",
+  "build": {
+    "command": [
+      "npm",
+      "run",
+      "build",
+      "--",
+      "--outDir",
+      "/tmp/kanso-v08/dist-iteration22-isolated-release"
+    ],
+    "includes": "tsc --noEmit and Vite",
+    "exit": 0,
+    "log": "evidence/v08/daily-cold-22-followup/kanso-build-03.log"
+  },
+  "owned_patch": "docs/reviews/v08/daily-cold-22-followup/kanso22.patch",
+  "app_only_patch": "docs/reviews/v08/daily-cold-22-followup/kanso22-app-only.patch",
+  "without_app_patch": "docs/reviews/v08/daily-cold-22-followup/kanso22-without-app.patch",
+  "files_changed": 8,
+  "app_baseline_and_candidate": {
+    "successful_import_closes_settings": true,
+    "export_workspace_closes_settings": true,
+    "workspace_restored_listener": false
+  },
+  "integration_note": "Merge the three App hunks contextually; preserve concurrent expense, backup, workspace-restored and other existing actual-repository changes."
+}

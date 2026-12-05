@@ -1,6 +1,28 @@
 # v0.8 review and iteration record
 
-## Latest frozen observations: ordinary and daily 22; mature/photo 20
+## Latest frozen observations: ordinary 23; daily 22; mature/photo 20
+
+| Product and version operated | Score | Adoption | World-class in the operated task |
+|---|---:|---|---|
+| [Coffee notes refinement 12](ordinary-cold-23/phase1-verdict.md) | 96/100 | Yes | Yes |
+| [Pottery refinement 7](ordinary-cold-23/phase1-verdict.md) | 95/100 | Yes | Yes |
+| [Equipment lending refinement 6](ordinary-cold-23/phase1-verdict.md) | 94/100 | Yes | Yes |
+| [Homepage / Stillwork 24](ordinary-cold-23/phase1-verdict.md) | 84/100 | Yes for notes; No for the integrated workspace | No |
+| [Training Atlas 22](daily-cold-22/verdict.md) | 84/100 | Yes; short-screen program editing needs repair | No |
+| [Kanso 21](daily-cold-22/verdict.md) | 86/100 | Yes for writing; first-stroke canvas repair required | No |
+| [Squoosh 13](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+| [Architecture diagram refinement 4](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+| [Photography refinement 1](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+
+The ordinary reviewer sealed its result at 2026-12-05T15:10:30Z before reading product source or previous reviews. Coffee, pottery and equipment met its own adoption and world-class rules. All three retained its full original content and IDs through actual downloads and empty-context imports. Stillwork recovered new and existing drafts after reload and retained its notes through a real backup. Its integrated-workspace judgment remains No: the notes backup omits inbox replies and state, search is absent, and document framing uses unnecessary space. Its 153 screenshots, ten actual downloads, original criterion ledger, failed probes and controlled reopen corrections remain public.
+
+[Atlas 23 and Kanso 22](daily-cold-22-followup/handoff.md) are now deployed from merged production sources. Atlas restores a 289 px usable enlarged lesson form from the former 64 px form viewport, pairs related overview information, retains editable custom layouts and names its CSV format before download. Kanso preserves the first rectangle on a fresh blank board, imports actual .excalidraw files into editable canvases and returns working height to the drawing area. Existing API processes, data mounts and concurrent application features remain in place. A new independent reviewer is operating the exact deployed frontend builds with its own input; no later score is assigned here.
+
+The [native ordinary-request product](../../studies/plain-brief-native/) is frozen at a3fa2a8bf3a135096426839f6047ebd6ad3c5177. It includes downloadable Xcode source, the actual Simulator app, 162 original native screenshots and all [13 original run archives](https://github.com/susuky/productive-ui/releases/tag/native-first-20-evidence). Original failures, successful normal and AX5 keyboard runs, and source exposure are preserved. A fresh reviewer is operating the unchanged app with its own input. The [Figma and portable design-system study](../../studies/figma-handoff/) is also public. The [package assessment 20](mature-photo-cold-20/phase2-skill-replacement.md) retains its original five-of-nine adoption result until a fresh package assessment is sealed.
+
+Every earlier delivery, score, failed probe and correction remains below.
+
+## Historical frozen observations: ordinary and daily 22; mature/photo 20
 
 | Product and version operated | Score | Adoption | World-class in the operated task |
 |---|---:|---|---|
@@ -18,9 +40,9 @@ The ordinary reviewer froze its first verdict at 2026-12-05T13:30:13.526Z before
 
 The daily reviewer froze at 2026-12-05T13:58:47.816180Z without frontend source, earlier scores or repair narratives. Both products retained authored content through fresh contexts. Atlas's enlarged lesson editor had a 208 px sticky heading over a 64 px form viewport. Kanso's first rectangle on a new blank board stored a distorted shape after a paced real pointer sequence; the second stroke matched the requested geometry. Native Kanso JSON restored editable objects, IDs, geometry and bindings; the tested .excalidraw route created an attachment. These observed failures remain attached to their exact builds.
 
-[Home 24](release-checks/home-24/README.md) now has recoverable unsaved notes and one phone writing-action row, with actual same-content comparisons and readback. Its independent review is pending. Ordinary and daily follow-up implementations are kept in separate candidate versions.
+[Home 24](release-checks/home-24/README.md) now has recoverable unsaved notes and one phone writing-action row, with actual same-content comparisons and readback. Its independent review is pending. [Coffee 12, pottery 7 and equipment 6](ordinary-cold-22-followup/implementation-report.md) add a direct first loan, a compact return dialog, an explicit course-management entry and clearer coffee-draft action. Actual matching downloads, offline work, fresh-context imports and their own source snapshots are retained. Their independent review is pending. Daily follow-up implementations are kept in separate candidate versions.
 
-The [Figma and portable design-system study](../../studies/figma-handoff/README.md) and [original native build archives](https://github.com/susuky/productive-ui/releases/tag/native-first-20-evidence) provide additional concrete handoff evidence. The native ordinary-request product is still being built and verified. The [package assessment 20](mature-photo-cold-20/phase2-skill-replacement.md) retains its original five-of-nine workflow adoption result until a fresh package assessment is frozen.
+The [Figma and portable design-system study](../../studies/figma-handoff/README.md) and [original native build archives](https://github.com/susuky/productive-ui/releases/tag/native-first-20-evidence) provide additional concrete handoff evidence. The [native ordinary-request product](../../studies/plain-brief-native/) is frozen at a3fa2a8bf3a135096426839f6047ebd6ad3c5177. It includes downloadable source, the actual Simulator app, 162 original native screenshots and 13 original run archives. A fresh reviewer is operating the unchanged app with its own input; its verdict is pending. The [package assessment 20](mature-photo-cold-20/phase2-skill-replacement.md) retains its original five-of-nine workflow adoption result until a fresh package assessment is frozen.
 
 Every earlier delivery, score, failed probe and correction remains below.
 
