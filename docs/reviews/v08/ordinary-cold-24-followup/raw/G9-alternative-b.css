@@ -1,0 +1,40 @@
+
+/* Refinement 9: a warm equipment ledger with consistent paper, ink and brass. */
+:root{--canvas:#f3f0e7;--surface:#fffdf7;--ink:#26392f;--muted:#626c60;--line:#d1cebf;--control:#87917f;--accent:#294333;--accent-hover:#1d3327;--selected:#e9eddf;--yellow:#e7c35b}
+.app-header{border-bottom:2px solid var(--accent)}
+.brand{font-family:Georgia,"Noto Serif CJK TC","Songti TC",serif;font-size:1.625rem;font-weight:700;letter-spacing:.05em}
+.brand-caption{font-family:Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:0}
+.main{padding-top:36px}
+h1{font-family:Georgia,"Noto Serif CJK TC","Songti TC",serif;font-size:2.25rem;line-height:1.4;font-weight:650;letter-spacing:.015em}
+.button{border-radius:4px}
+.ledger-head{border-top:2px solid var(--accent);background:#e9e5d8;color:#4f5a4c;border-bottom:1px solid var(--line);padding-block:13px}
+.loan-row{background:var(--surface);border-left:0;padding-left:16px}
+.loan-row:hover{background:#f8f5e9}
+.gear-art{background:#f0e3b8;border:1px solid #d6c593;border-radius:50%;color:#4e5c3e}
+.object-link .gear-name{color:var(--accent);font-weight:650}
+.borrower-link{font-weight:550}
+.gear-list{background:var(--surface);padding:0 18px}
+.inventory-row .gear-art{background:#f0e3b8}
+.first-loan{position:relative;max-width:none;border:1px solid #c4b995;border-left:5px solid var(--accent);background:#ede4c8;padding:30px}
+.first-loan label{font-family:Georgia,"Noto Serif CJK TC","Songti TC",serif;font-size:1.5rem;font-weight:650;margin-bottom:18px}
+.first-loan input{background:var(--surface);border-radius:3px;padding:14px}
+.first-loan-entry{gap:12px}
+@media(max-width:720px){
+ .app-header{border-bottom-width:1px}
+ .brand{font-size:1.375rem}
+ .main{padding-top:24px}
+ h1,.page-heading h1{font-family:Georgia,"Noto Serif CJK TC","Songti TC",serif;font-size:1.625rem;line-height:1.4}
+ .loan-row{padding-left:0;background:transparent}
+ .ledger{border-top:2px solid var(--accent)}
+ .gear-list{padding:0;background:transparent}
+ .first-loan{padding:22px 20px}
+ .first-loan label{font-size:1.25rem;margin-bottom:14px}
+}
+
+.main:has(.first-loan){max-width:900px;padding-top:56px}
+.main:has(.first-loan) h1{font-size:2.625rem}
+.main:has(.first-loan) .page-heading{margin-bottom:22px}
+.main:has(.first-loan) .first-loan{border:1px solid var(--line);border-top:5px solid var(--accent);background:var(--surface);padding:32px}
+.main:has(.first-loan) .first-loan label{font-size:1.375rem}
+.main:has(.first-loan) .first-loan input{background:#f6f2e5}
+@media(max-width:720px){.main:has(.first-loan){padding-top:24px}.main:has(.first-loan) h1{font-size:1.625rem}.main:has(.first-loan) .first-loan{padding:22px 20px}}

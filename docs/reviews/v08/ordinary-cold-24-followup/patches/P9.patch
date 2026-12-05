@@ -1,0 +1,87 @@
+--- docs/studies/plain-brief-pottery/refinement-8/app/app.js
++++ docs/studies/plain-brief-pottery/refinement-9/app/app.js
+@@ -38,7 +38,7 @@
+ try{const raw=localStorage.getItem(STORE);data=raw?JSON.parse(raw):seed();}catch(error){data=seed();readError='讀取資料失敗，請確認瀏覽器允許儲存資料。';}
+ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+ const params=new URLSearchParams(location.search);
+-const ui={month:params.get('month')||today().slice(0,7),q:params.get('q')||'',filter:params.get('filter')||'all',selected:params.get('class')||null,detailOpen:!!params.get('class'),listScroll:0};
++const ui={month:params.get('month')||today().slice(0,7),q:params.get('q')||'',filter:params.get('filter')||'all',selected:params.get('class')||null,lastSelected:params.get('class')||null,detailOpen:!!params.get('class'),listScroll:0};
+ let undoData=null,undoSelection=null,menuTrigger=null,modalOpener=null,modalMode=null,composing=false,idCounter=0;
+ const drafts=new Map(),modal=$('#modal'),menu=$('#action-menu');
+ try{for(const [key,value] of JSON.parse(localStorage.getItem(DRAFT_STORE)||'[]'))drafts.set(key,value);}catch(error){readError||='讀取草稿失敗，請確認瀏覽器允許儲存資料。';}
+@@ -71,7 +71,8 @@
+ }
+ function render(){
+ const list=filteredClasses();
+-if(!ui.selected||!cls(ui.selected)||!list.some(c=>c.id===ui.selected)){ui.selected=!mobile()&&list.length?list[0].id:null;if(!ui.selected)ui.detailOpen=false;}
++if(!ui.selected||!cls(ui.selected)||!list.some(c=>c.id===ui.selected)){const previous=list.find(c=>c.id===ui.lastSelected);ui.selected=previous?.id||(!mobile()&&list.length?list[0].id:null);if(!ui.selected)ui.detailOpen=false;}
++if(ui.selected)ui.lastSelected=ui.selected;
+ if(!mobile()&&ui.selected)ui.detailOpen=true;
+ $('#demo-label').hidden=!data.demo;updateDraftActions();
+ const [year,month]=ui.month.split('-');$('#month-label').textContent=Number(month)+' 月';$('#year-label').textContent=year;
+@@ -96,7 +97,7 @@
+ const first=waiting(c)[0]?.id,hasPhone=rows.some(p=>p.phone.trim());
+ return '<table class="roster '+(hasPhone?'has-phone':'no-phone')+' '+(status==='waiting'&&free(c)>0?'has-promotion':'')+'"><colgroup><col class="number-col"><col class="name-col">'+(hasPhone?'<col class="phone-col">':'')+'<col><col class="action-col"></colgroup><thead><tr><th scope="col"><span class="sr-only">順序</span></th><th scope="col">學員</th>'+(hasPhone?'<th scope="col">聯絡電話</th>':'')+'<th scope="col">備註</th><th scope="col"><span class="sr-only">操作</span></th></tr></thead><tbody>'+rows.map((p,i)=>{
+ const match=ui.q&&[p.name,p.phone,p.note].some(v=>v.toLowerCase().includes(ui.q.toLowerCase()));
+-return '<tr data-person="'+esc(p.id)+'" class="'+(match?'match':'')+'"><td class="cell-number">'+String(i+1).padStart(2,'0')+'</td><td class="cell-name">'+esc(p.name)+'</td>'+(hasPhone?'<td class="cell-phone">'+(p.phone?'<a href="tel:'+esc(p.phone.replace(/\s/g,''))+'" aria-label="撥打 '+esc(p.name)+' 的電話">'+esc(phoneFormat(p.phone))+'</a>':'<span aria-label="未提供電話">—</span>')+'</td>':'')+'<td class="cell-note">'+(p.note?'<p class="roster-note">'+esc(p.note)+'</p>':'')+'</td><td class="cell-actions">'+(status==='cancelled'?'<button type="button" class="restore-button" data-action="restore" data-person="'+esc(p.id)+'">恢復報名</button>':'<div class="wait-actions">'+(status==='waiting'&&p.id===first&&free(c)>0?'<button type="button" class="promote-button" data-action="promote" data-person="'+esc(p.id)+'">遞補正取</button>':'')+'<button type="button" class="row-edit" data-action="edit-person" data-person="'+esc(p.id)+'" aria-label="編輯 '+esc(p.name)+' 的報名">編輯</button><button type="button" class="row-cancel" data-action="cancel-person" data-person="'+esc(p.id)+'" aria-label="取消 '+esc(p.name)+(status==='waiting'?' 的候補':' 的報名')+'">取消</button></div>')+'</td></tr>';
++return '<tr data-person="'+esc(p.id)+'" class="'+(match?'match':'')+'"><td class="cell-number">'+String(i+1).padStart(2,'0')+'</td><td class="cell-name">'+esc(p.name)+'</td>'+(hasPhone?'<td class="cell-phone">'+(p.phone?'<a href="tel:'+esc(p.phone.replace(/\s/g,''))+'" aria-label="撥打 '+esc(p.name)+' 的電話">'+esc(phoneFormat(p.phone))+'</a>':'<span aria-label="未提供電話">—</span>')+'</td>':'')+'<td class="cell-note">'+(p.note?(p.note.length>160?'<details class="note-disclosure"><summary aria-label="'+esc(p.name)+' 的完整備註"><span class="note-preview">'+esc(p.note)+'</span></summary><p class="roster-note">'+esc(p.note)+'</p></details>':'<p class="roster-note">'+esc(p.note)+'</p>'):'')+'</td><td class="cell-actions">'+(status==='cancelled'?'<button type="button" class="restore-button" data-action="restore" data-person="'+esc(p.id)+'">恢復報名</button>':'<div class="wait-actions">'+(status==='waiting'&&p.id===first&&free(c)>0?'<button type="button" class="promote-button" data-action="promote" data-person="'+esc(p.id)+'">遞補正取</button>':'')+'<button type="button" class="row-edit" data-action="edit-person" data-person="'+esc(p.id)+'" aria-label="編輯 '+esc(p.name)+' 的報名">編輯</button><button type="button" class="row-cancel" data-action="cancel-person" data-person="'+esc(p.id)+'" aria-label="取消 '+esc(p.name)+(status==='waiting'?' 的候補':' 的報名')+'">取消</button></div>')+'</td></tr>';
+ }).join('')+'</tbody></table>';
+ }
+ function selectClass(id,push=true){ui.listScroll=scrollY;ui.selected=id;ui.detailOpen=true;render();updateURL(push);if(mobile()){scrollTo(0,0);requestAnimationFrame(()=>$('#detail-title')?.focus({preventScroll:true}));}}
+@@ -253,8 +254,8 @@
+ $('#new-class').addEventListener('click',()=>openClass());$('#data-menu-button').addEventListener('click',e=>dataMenu(e.currentTarget));
+ $('#previous-month').addEventListener('click',()=>changeMonth(-1));$('#next-month').addEventListener('click',()=>changeMonth(1));
+ $('#this-month').addEventListener('click',()=>{ui.month=today().slice(0,7);ui.q='';ui.filter='all';ui.selected=null;ui.detailOpen=false;render();updateURL(true);});
+-$('#search').addEventListener('input',e=>{ui.q=e.target.value;ui.selected=null;ui.detailOpen=false;render();updateURL();});
+-$('#course-filter').addEventListener('change',e=>{ui.filter=e.target.value;ui.selected=null;ui.detailOpen=false;render();updateURL();});
++$('#search').addEventListener('input',e=>{ui.q=e.target.value;render();updateURL();});
++$('#course-filter').addEventListener('change',e=>{ui.filter=e.target.value;render();updateURL();});
+ $('#dismiss-feedback').addEventListener('click',()=>$('#feedback').hidden=true);
+ $('#undo-button').addEventListener('click',()=>{
+ if(!undoData)return;try{localStorage.setItem(STORE,JSON.stringify(undoData));}catch(error){showFeedback('尚未復原。瀏覽器目前無法寫入資料，請允許儲存後再試一次。',{error:true,undo:true});return;}
+--- docs/studies/plain-brief-pottery/refinement-8/app/styles.css
++++ docs/studies/plain-brief-pottery/refinement-9/app/styles.css
+@@ -209,3 +209,35 @@
+  .roster .row-edit,.roster .row-cancel{padding-inline:2px}
+  .roster-note{font-size:.9375rem}
+ }
++
++/* Refinement 9: give full studio notes a reading line when table columns stop fitting. */
++#enrolled-roster,#waiting-roster,.cancelled-section{container-type:inline-size}
++@container (max-width:42em){
++ .roster{display:block}
++ .roster colgroup{display:none}
++ .roster thead{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden}
++ .roster tbody{display:block}
++ .roster tr{display:grid;grid-template-columns:calc(2ch + 5px) minmax(0,1fr) auto;gap:0 10px;padding:14px 0;border-bottom:1px solid #e4ded2;min-height:78px}
++ .roster td{display:block;min-width:0;padding:0!important;border:0}
++ .roster .cell-number{grid-column:1;grid-row:1/4;padding-top:3px!important}
++ .roster .cell-name{grid-column:2;grid-row:1;align-self:start}
++ .roster .cell-phone{grid-column:2;grid-row:2;color:var(--muted)}
++ .roster .cell-phone a{padding:2px 0;min-height:28px}
++ .roster .cell-note,.roster.no-phone .cell-note{grid-column:2/-1;grid-row:3;padding-top:7px!important}
++ .roster .cell-note:empty{display:none}
++ .roster .cell-actions{grid-column:3;grid-row:1/3;align-self:start}
++ .roster .wait-actions{flex-direction:column;gap:0}
++ .wait-box .roster tr:last-child,.cancelled-section .roster tr:last-child{border-bottom:0}
++}
++
++/* Long notes stay in their own cell; the native disclosure opens the complete text. */
++.note-disclosure{min-width:0}
++.note-disclosure summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;list-style:none;cursor:pointer;min-height:44px;align-items:start;border-radius:3px}
++.note-disclosure summary::-webkit-details-marker{display:none}
++.note-disclosure summary::after{content:'＋';font-size:1rem;line-height:1.75;color:var(--accent);padding:0 2px}
++.note-disclosure .note-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9375rem;line-height:1.75}
++.note-disclosure[open] summary{display:block;float:right;min-height:32px;margin-left:6px}
++.note-disclosure[open] summary::after{content:'−'}
++.note-disclosure[open] .note-preview{display:none}
++.note-disclosure[open]::after{content:'';display:block;clear:both}
++.note-disclosure summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+--- docs/studies/plain-brief-pottery/refinement-8/app/sw.js
++++ docs/studies/plain-brief-pottery/refinement-9/app/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='tujian-offline-refinement-8';
++const CACHE='tujian-offline-refinement-9-note-preview';
+ const ASSETS=['./','./index.html','./styles.css','./app.js'];
+ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));

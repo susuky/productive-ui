@@ -93,8 +93,14 @@ try{
     const page=await browser.newPage({viewport:{width:320,height:568}});
     await page.goto(base+'/current/demo/index.html?scene=editor&mode=after&embed=1');
     await page.locator('[data-note]').first().click();
+    await page.locator('.notes-data-menu > summary').click();
+    const controls=[];
     for(const el of await page.locator('.document-tools .icon-btn,.outline-menu summary').all()){
-      const box=await el.boundingBox();assert.ok(box.width>=44&&box.height>=44&&box.x>=0&&box.x+box.width<=320);
+      controls.push({label:await el.getAttribute('aria-label'),box:await el.boundingBox()});
+    }
+    result.observations.push({fixture:'mobile-formatting-controls',viewport:{width:320,height:568},controls});
+    for(const {label,box} of controls){
+      assert.ok(box&&box.width>=44&&box.height>=44&&box.x>=0&&box.x+box.width<=320,JSON.stringify({label,box}));
     }
     await page.close();
   });

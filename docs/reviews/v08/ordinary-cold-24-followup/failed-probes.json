@@ -1,0 +1,101 @@
+{
+  "workerFailures": [
+    {
+      "at": "2026-12-05T17:05:12.498Z",
+      "type": "failed-probe",
+      "id": "A04",
+      "context": "A14",
+      "error": "TimeoutError: locator.fill: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[name=origin]')\u001b[22m\n\u001b[2m    - locator resolved to <textarea rows=\"1\" name=\"origin\" maxlength=\"80\" class=\"short-text\" placeholder=\"例：衣索比亞\"></textarea>\u001b[22m\n\u001b[2m    - fill(\"Costa Rica · Tarrazú / 聖馬可斯, 1,850 m\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    16 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying fill action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "stack": "locator.fill: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[name=origin]')\u001b[22m\n\u001b[2m    - locator resolved to <textarea rows=\"1\" name=\"origin\" maxlength=\"80\" class=\"short-text\" placeholder=\"例：衣索比亞\"></textarea>\u001b[22m\n\u001b[2m    - fill(\"Costa Rica · Tarrazú / 聖馬可斯, 1,850 m\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    16 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying fill action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at eval (<anonymous>:1:1237)\n    at async /home/nvidia/ping/productive-ui/evidence/v08/ordinary-cold-24-followup/worker.cjs:23:710",
+      "classification": "development-cache",
+      "resolution": "An existing development context retained the prior auto-open script. The final fresh context loaded closed-by-default code; all five form operations passed."
+    },
+    {
+      "at": "2026-12-05T17:19:04.395Z",
+      "type": "failed-probe",
+      "id": "A10",
+      "context": "A14-final",
+      "error": "TimeoutError: locator.click: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '儲存', exact: true })\u001b[22m\n",
+      "stack": "locator.click: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '儲存', exact: true })\u001b[22m\n\n    at eval (<anonymous>:1:211)\n    at async /home/nvidia/ping/productive-ui/evidence/v08/ordinary-cold-24-followup/worker.cjs:23:710",
+      "classification": "harness-selector",
+      "resolution": "Harness used visible text 儲存 instead of accessible name 儲存筆記. Clicking the original saveNote control succeeded."
+    },
+    {
+      "at": "2026-12-05T17:20:26.406Z",
+      "type": "failed-probe",
+      "id": "P08-G01",
+      "context": "P9-final",
+      "error": "Error: page.evaluate: Error: Audit root did not match: #detail\n    at auditInterface (eval at evaluate (:370:30), <anonymous>:3:20)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "stack": "page.evaluate: Error: Audit root did not match: #detail\n    at auditInterface (eval at evaluate (:370:30), <anonymous>:3:20)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at audit (/home/nvidia/ping/productive-ui/evidence/v08/ordinary-cold-24-followup/worker.cjs:22:59)\n    at eval (<anonymous>:1:619)\n    at async /home/nvidia/ping/productive-ui/evidence/v08/ordinary-cold-24-followup/worker.cjs:23:710",
+      "classification": "harness-selector",
+      "resolution": "Harness audit root #detail did not exist. Body audit was rerun successfully; original screenshot retained."
+    },
+    {
+      "at": "2026-12-05T17:24:58.524Z",
+      "type": "failed-probe",
+      "id": "G04-P10",
+      "context": "P9-final-v2",
+      "error": "TimeoutError: locator.getAttribute: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-action=\"select-class\"].selected')\u001b[22m\n",
+      "stack": "locator.getAttribute: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-action=\"select-class\"].selected')\u001b[22m\n\n    at eval (<anonymous>:1:987)\n    at async /home/nvidia/ping/productive-ui/evidence/v08/ordinary-cold-24-followup/worker.cjs:23:710",
+      "classification": "harness-selector",
+      "resolution": "Harness assumed a selected CSS class. Product uses aria-current=true; read-only DOM and five search/filter paths confirmed original selected ID."
+    }
+  ],
+  "observations": [
+    {
+      "at": "2026-12-05T17:03:42.037Z",
+      "type": "observation",
+      "id": "B01",
+      "explanation": "JSON serialization order is not field equality. Compare fields recursively and preserve both results."
+    },
+    {
+      "at": "2026-12-05T17:05:04.098Z",
+      "type": "correction",
+      "id": "A14-open-provenance",
+      "classification": "rendered-tradeoff",
+      "explanation": "The first placement improvement exposed all optional metadata before the brew recipe in edit mode. Keep the existing disclosure closed on entry, preserving first-frame brew inputs; original intermediate screenshots retained."
+    },
+    {
+      "at": "2026-12-05T17:09:07.596Z",
+      "type": "correction",
+      "id": "A04",
+      "classification": "intermediate-development-cache",
+      "explanation": "The existing browser context retained the previous script that auto-opened provenance. Its UI reported open:true while the served and filesystem script used open=false. A fresh context A06 loaded the final script and reported open:false. Final use evidence is collected in A14-final without modifying browser storage."
+    }
+  ],
+  "additional": [
+    {
+      "id": "task-project-name",
+      "classification": "tool-setup",
+      "observation": "Initial task creation used productive-ui; corrected to local/productive-ui. Original response remains in tool transcript."
+    },
+    {
+      "id": "P-note-preview-specificity",
+      "classification": "intermediate-implementation",
+      "observation": "Inherited .roster .note-preview initially produced three lines. Scoped disclosure selector now gives two. Both original image and computed lineClamp=3 observation retained; final roster record verifies2."
+    },
+    {
+      "id": "repo-check-during-neighbor-publication",
+      "classification": "workspace-timing",
+      "observation": "First check exited1 for daily-cold-23-followup links during publication. Subsequent check exited0; both full outputs published."
+    },
+    {
+      "id": "G-empty-title-wrap",
+      "classification": "visual-refinement",
+      "observation": "Initial48px desktop title left an isolated final character at1024 true2×. Final40–48px rule yields80px computed text in two lines at1024; original image retained."
+    },
+    {
+      "id": "freeze-stdin-size",
+      "classification": "tool-validation",
+      "observation": "Single publication command exceeded write_stdin input limit and was rejected before execution. Split into bounded commands; raw rejection remains in tool transcript."
+    },
+    {
+      "id": "publication-A13-filename",
+      "classification": "publication-link",
+      "before": "A13-1024x768-editor.png",
+      "after": "A13-1024x768-original-editor.png",
+      "observation": "First final publication check found the report and gallery referred to a shortened filename that did not exist. Both links now use the original captured filename. Candidate source and image content unchanged.",
+      "originalOutput": "repo-check-publication-first.txt"
+    }
+  ]
+}
