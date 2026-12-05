@@ -93,7 +93,7 @@ class NativeCold22Base: XCTestCase {
     }
 
     func saveVisit() throws {
-        guard let save = button(["save-visit", "save-exhibition"], labels: ["儲存", "存下", "新增展覽"]) else {
+        guard let save = button(["save-record", "save-visit", "save-exhibition"], labels: ["儲存", "存下", "新增展覽"]) else {
             capture("missing-save-visit"); throw NativeCold22Error.missing("Save exhibition")
         }
         save.tap()
@@ -106,11 +106,11 @@ class NativeCold22Base: XCTestCase {
         }
         add.tap()
         capture(key + "-new-form")
-        let title = try field(["visit-title", "exhibition-title"], hints: ["title", "展覽名稱", "展覽名"], fallback: 0)
-        let venue = try field(["visit-venue", "visit-place", "exhibition-venue"], hints: ["venue", "place", "場館", "地點"], fallback: 1)
+        let title = try field(["title-field", "visit-title", "exhibition-title"], hints: ["title", "展覽名稱", "展覽名"], fallback: 0)
+        let venue = try field(["place-field", "visit-venue", "visit-place", "exhibition-venue"], hints: ["venue", "place", "場館", "地點"], fallback: 1)
         let titleValue = try paste(key + ".title", into: title)
         _ = try paste(key + ".venue", into: venue)
-        _ = try paste(key + ".body", into: textView(["visit-note", "visit-thought", "visit-reflection"]))
+        _ = try paste(key + ".body", into: textView(["note-field", "visit-note", "visit-thought", "visit-reflection"]))
         capture(key + "-complete-input-software-keyboard")
         return titleValue
     }
@@ -132,18 +132,18 @@ class NativeCold22Base: XCTestCase {
         }
         add.tap()
         capture(key + "-work-form")
-        let title = try field(["work-title", "artwork-title"], hints: ["title", "作品名稱"], fallback: 0)
+        let title = try field(["title-field", "work-title", "artwork-title"], hints: ["title", "作品名稱"], fallback: 0)
         _ = try paste(key + ".work.title", into: title)
         var notePrefixes: [String] = []
-        let artist = app.textFields.allElementsBoundByIndex.first { ($0.identifier + " " + $0.label).lowercased().contains("artist") || ($0.identifier + " " + $0.label).contains("藝術家") || ($0.identifier + " " + $0.label).contains("作者") }
+        let artist = app.textFields.allElementsBoundByIndex.first { ($0.identifier + " " + $0.label + " " + ($0.placeholderValue ?? "")).lowercased().contains("artist") || ($0.identifier + " " + $0.label + " " + ($0.placeholderValue ?? "")).contains("藝術家") || ($0.identifier + " " + $0.label + " " + ($0.placeholderValue ?? "")).contains("作者") }
         if let artistField = artist { _ = try paste(key + ".work.artist", into: artistField) }
         else { notePrefixes.append(key + ".work.artist") }
-        let medium = app.textFields.allElementsBoundByIndex.first { ($0.identifier + " " + $0.label).lowercased().contains("medium") || ($0.identifier + " " + $0.label).contains("媒材") }
+        let medium = app.textFields.allElementsBoundByIndex.first { ($0.identifier + " " + $0.label + " " + ($0.placeholderValue ?? "")).lowercased().contains("medium") || ($0.identifier + " " + $0.label + " " + ($0.placeholderValue ?? "")).contains("媒材") }
         if let mediumField = medium { _ = try paste(key + ".work.medium", into: mediumField) }
         else { notePrefixes.append(key + ".work.medium") }
-        _ = try paste(key + ".work.body", into: textView(["work-note", "work-reflection"]), prefixKeys: notePrefixes)
+        _ = try paste(key + ".work.body", into: textView(["note-field", "work-note", "work-reflection"]), prefixKeys: notePrefixes)
         capture(key + "-work-complete-input-keyboard")
-        guard let save = button(["save-work", "save-artwork"], labels: ["儲存", "存下", "新增作品"]) else {
+        guard let save = button(["save-record", "save-work", "save-artwork"], labels: ["儲存", "存下", "新增作品"]) else {
             capture(key + "-missing-save-work"); throw NativeCold22Error.missing("Save work")
         }
         save.tap()

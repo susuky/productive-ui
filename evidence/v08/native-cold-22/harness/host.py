@@ -83,6 +83,42 @@ def snapshot(name):
     event("data-snapshot", name=name, files=rows)
     return {"name": name, "files": rows}
 
+
+def prepare_narrow():
+    if STATE.get("narrow"):
+        return STATE["narrow"]
+    result = command(["xcrun", "simctl", "create", "NativeCold22Narrow", "com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation", "com.apple.CoreSimulator.SimRuntime.iOS-26-5"])
+    if result["exit_code"] != 0:
+        raise RuntimeError(result["stderr"])
+    narrow = result["stdout"].strip()
+    STATE["narrow"] = {"status": "preparing", "simulator": narrow}
+    event("narrow-simulator-created", simulator=narrow, device="iPhone SE (3rd generation)")
+    def work():
+        try:
+            base = OUT.parent
+            (base / "primary-simulator-id.txt").write_text(SIM + "\n")
+            steps = [
+                (["xcrun", "simctl", "boot", narrow], 30),
+                (["xcrun", "simctl", "bootstatus", narrow, "-b"], 300),
+                (["xcrun", "simctl", "ui", narrow, "appearance", "light"], 30),
+                (["xcrun", "simctl", "ui", narrow, "content_size", "large"], 30),
+                (["xcrun", "simctl", "install", narrow, str(base / "frozen/Afterlight.app")], 30)
+            ]
+            for argv, timeout in steps:
+                result = command(argv, timeout=timeout)
+                event("narrow-setup-command", **result)
+                if result["exit_code"] != 0:
+                    raise RuntimeError(result["stderr"])
+            (base / "simulator-id.txt").write_text(narrow + "\n")
+            (base / "narrow-simulator-id.txt").write_text(narrow + "\n")
+            STATE["narrow"] = {"status": "ready", "simulator": narrow}
+            event("narrow-ready", simulator=narrow)
+        except Exception as error:
+            STATE["narrow"] = {"status": "failed", "simulator": narrow, "error": repr(error)}
+            event("narrow-setup-failed", error=repr(error))
+    threading.Thread(target=work, daemon=True).start()
+    return STATE["narrow"]
+
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         route = urllib.parse.urlparse(self.path)
@@ -109,6 +145,10 @@ class Handler(BaseHTTPRequestHandler):
                     raise RuntimeError(result["stderr"])
                 event("clipboard-original", key=key, characters=len(value))
                 data = {"key": key, "value": value}
+            elif route.path == "/prepare-narrow":
+                data = prepare_narrow()
+            elif route.path == "/narrow-state":
+                data = STATE.get("narrow", {"status": "not-started"})
             elif route.path == "/snapshot":
                 data = snapshot(q["name"][0])
             elif route.path == "/content-size":
