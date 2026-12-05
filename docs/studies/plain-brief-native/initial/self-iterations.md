@@ -88,3 +88,12 @@ No independent review was received before this work. Each change below follows t
 - Both TextEditor frames end at y467 above the toolbar at496. The actual normal screenshot still clips the final line and lower caret at the editor's own edge. AX5 shows only the start of the final paragraph at that edge; its ending is outside the visible area.
 - Keeping the outer height stable did not resolve this visual problem. The successful test results and obstructed images are retained unchanged.
 - The next source adds the official native TextEditor scrollContent bottom margin, scaled from 24 points relative to body text. The same test42 is repeated at normal and AX5. No reading, search, model or persistence change is made.
+
+## Run 09 — normal caret visible; AX5 obstruction remains
+
+- Commit: c587b9745f9f004b3834fd29ec28bab86d53cda5
+- GitHub Actions: https://github.com/susuky/productive-ui/actions/runs/47520709455
+- Result: CI success in 13m47s; normal test42 passed in 69.659 seconds and AX5 in 49.283 seconds. All 13 persisted-data comparisons passed. No new audit was invoked.
+- The actual normal keyboard screenshot shows the complete final sentence and insertion caret. The AX5 screenshot still stops at the beginning of the final paragraph; the final line and caret remain outside the visible area.
+- The complete run facts, source-owner excerpt and test42 operation are fixed under evidence/v08/plain-brief-native-initial/run-09/. This run does not complete first delivery.
+- Next step measures the existing native UITextView focus, selection, caret/window geometry and internal scroll state at text change and after actual layout completion. The same test42 captures both moments; neither the probe nor test scrolls to the end.

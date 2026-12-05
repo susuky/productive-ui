@@ -1,25 +1,30 @@
 # Native first-delivery evidence
 
-This folder records actual GitHub-hosted macOS / iOS Simulator execution for Afterlight. Failed runs remain part of the first-delivery history.
+Application: Afterlight / 餘光. Study material: docs/studies/plain-brief-native/initial/.
 
-| Run | Tested commit | Outcome | Evidence |
-| --- | --- | --- | --- |
-| 01 — native alternatives | b4f6cf5b4031775f8c8199201f1bac6ecc1aff92 | Native composition test passed | [Run 01](run-01/) |
-| 02 — full authored workflow | 989546374bcf0f2266128ef2e21ea71186c92f2f | Built and operated; focus/audit failures retained | [Run 02](run-02/) |
-| 03 — completed authored flow | 3e098b49554431c7a74a226ea6011c34e675f26c | Functional journeys completed; reading-title Dynamic Type findings retained | [Run 03](run-03/) |
+- run-history.json: exact run IDs, tested commits, job times, invocation outcomes and original artifact metadata.
+- screenshot-index.json: every exported native PNG, with original test/attachment name and capture time.
+- raw-evidence-locations.md: full downloaded xcresult/recording locations and original CI archive IDs, URLs, bytes and expiry.
+- run-NN/observations.json where present: builder observations tied to actual images, data and unmodified original findings.
 
-Each run retains its workflow metadata, complete workflow log, actual runner/SDK/device inventory, XCTest result artifacts and exported attachments. The largest result bundles are packaged as ZIP files; unzip them to open the original .xcresult in Xcode. Screenshots are exported native XCTest attachments.
+## Completed runs
 
-## Run 02 inspected failure frames
+| Run | Tested source | CI result | Job seconds | Original artifact bytes |
+| --- | --- | --- | ---: | ---: |
+| [run-01](https://github.com/susuky/productive-ui/actions/runs/47504009381) | b4f6cf5b4031775f8c8199201f1bac6ecc1aff92 | success | 484 | 1,477,225 |
+| [run-02](https://github.com/susuky/productive-ui/actions/runs/47505353167) | 989546374bcf0f2266128ef2e21ea71186c92f2f | failure | 860 | 191,301,674 |
+| [run-03](https://github.com/susuky/productive-ui/actions/runs/47507503613) | 3e098b49554431c7a74a226ea6011c34e675f26c | failure | 1148 | 382,297,782 |
+| [run-04](https://github.com/susuky/productive-ui/actions/runs/47509531478) | 01b1f844fd90721b178e44c3138e07708a2bf1d0 | failure | 1053 | 176,052,176 |
+| [run-05](https://github.com/susuky/productive-ui/actions/runs/47511613810) | f982790d16d4c695025dc22132bae09e294fbe30 | failure | 981 | 209,852,230 |
+| [run-06](https://github.com/susuky/productive-ui/actions/runs/47513746594) | 92500f44a15ec04e4386ced1f55ad928d7bffc03 | failure | 1041 | 353,864,758 |
+| [run-07](https://github.com/susuky/productive-ui/actions/runs/47516523478) | b393af3cfd2c204ef43ab9267cd39c01574e0e73 | failure | 906 | 322,723,804 |
+| [run-08](https://github.com/susuky/productive-ui/actions/runs/47518663567) | 19566e506adc54ecfba74cd5fbace09d008ba7dc | success | 806 | 106,941,820 |
+| [run-09](https://github.com/susuky/productive-ui/actions/runs/47520709455) | c587b9745f9f004b3834fd29ec28bab86d53cda5 | success | 827 | 108,522,477 |
 
-- [Library](run-02/native-first-20-47505353167/normal-attachments/F6E8EEC8-7ECB-44F6-9003-3396FC9C97B2.png)
-- [Existing-record editor](run-02/native-first-20-47505353167/normal-attachments/0DBDDA43-1846-42F3-AA94-3682460C1BBF.png)
-- [Authored exhibition saved](run-02/native-first-20-47505353167/normal-attachments/6BC06538-33EF-4DAA-B6D5-8436C0F427F7.png)
-- [Work note obscured by keyboard](run-02/native-first-20-47505353167/normal-attachments/06DF52AC-303A-4CDE-9137-4332F54BC400.png)
-- [Actual enlarged selected exhibition](run-02/native-first-20-47505353167/large-attachments/262A5CBC-BF94-4D9A-BF91-443753FDEDA3.png)
-- [Actual persisted data](run-02/native-first-20-47505353167/authored-library-normal.json)
-- [Comparison with the authored text](run-02/native-first-20-47505353167/observed-data-comparison.json)
+Run 06 completed the full authored exhibition/work lifecycle and all 13 actual-data comparisons. Its final normal audit assertion failed. Run 07 completed reading/editor/save assertions and all 13 data comparisons; the four native-clear boundary taps succeeded. Its final reading audit assertions failed. Run 08 completed both editor tests and all 13 data comparisons; actual image inspection still found the final-line obstruction. All these outcomes remain unchanged.
 
-Accessibility audits are automated XCUIAutomation operations. Actual VoiceOver operation has not been performed in these runs. The app's local data flow has no network calls; the Simulator's radio/network connectivity was not switched off.
+Run 09 (47520709455), source c587b9745f9f004b3834fd29ec28bab86d53cda5, repeats only the editor test with a native content bottom margin. Both editor assertions and all 13 data comparisons pass. Normal final sentence and caret are visible; AX5 final line and caret remain outside the viewport. run-09/FACTS.md fixes these results while first delivery continues.
 
-The 9:41 status bar, full battery and Wi-Fi glyph are standardized by simctl for consistent screenshots; they are not network-connectivity evidence.
+The integration manifest includes the small original evidence and native screenshots. Full xcresult bundles, automatic recordings and binary event snapshots remain at the raw locations. The run 02 normal-tests.xcresult.zip is 98,189,470 bytes and is excluded from the narrow integration list.
+
+Automated accessibility audits and active accessibility trees are recorded. Actual VoiceOver operation was not performed.
