@@ -94,9 +94,16 @@ class Handler(BaseHTTPRequestHandler):
                 key = q["key"][0]
                 value = INPUTS
                 for component in key.split("."):
-                    value = value[component]
+                    value = value[int(component)] if isinstance(value, list) else value[component]
                 if not isinstance(value, str):
                     raise ValueError("Clipboard request must select one original string")
+                prefixes = []
+                for prefix_key in q.get("prefix", []):
+                    prefix_value = INPUTS
+                    for component in prefix_key.split("."):
+                        prefix_value = prefix_value[int(component)] if isinstance(prefix_value, list) else prefix_value[component]
+                    prefixes.append(prefix_value)
+                value = "\n\n".join(prefixes + [value])
                 result = command(["xcrun", "simctl", "pbcopy", SIM], data=value.encode())
                 if result["exit_code"] != 0:
                     raise RuntimeError(result["stderr"])
