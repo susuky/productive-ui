@@ -2,7 +2,13 @@
 
 Implementation began on 5 December 2026 (Asia/Taipei). Each public response, search attempt and provider receipt retains its observation timestamp.
 
-## Current public release
+## Current frontend and measurement update
+
+Training Atlas 25 is deployed, and the maintained case catalogue now contains 209 views. Its [twenty new matched pairs and complete native restore](../reviews/v08/daily-cold-24-followup/atlas-builder-result.md) retain original input and original failures. The [integration record](../reviews/v08/release-checks/integration-28.md) also documents the native Margin Undo repair and the text-enlargement measurement correction.
+
+The latest [actual unquoted Google query](published/google-ui-followup-20261205-27.json), at **2026-12-05 19:26:02 UTC**, returned Google's traffic-verification page. No organic position was observed; the first-organic-result acceptance criterion remains unmet. The original eight-query result order remains attached below.
+
+## Published checkpoint 98576a6
 
 Published release **98576a6** serves **18 canonical routes** and **189 matched case views**. The canonical coffee app opens refinement 14, and the ordinary-product page links pottery 9 and gear 9. Training Atlas 24 and Kanso 23 are deployed in the user's actual frontends. The latest independent scores remain in the [review register](../reviews/v08/README.md); a repaired candidate receives a new score after its independent review.
 
@@ -14,7 +20,7 @@ Static case publication now preserves the full-size image's relative URL. The [a
 
 The four canonical pages changed by 98576a6 received [HTTP 200 from IndexNow](published/indexnow-response-98576.json) at **2026-12-05 18:16:44 UTC**. [Exact submitted URLs](published/indexnow-dispatch-98576.json) · [Executed workflow](https://github.com/susuky/productive-ui/actions/runs/47552658883).
 
-The latest [actual unquoted Google query](published/google-ui-followup-20261205-25.json), at **2026-12-05 18:00:26 UTC**, returned Google's traffic-verification page. Its organic rank is unobserved and the first-organic-result acceptance criterion remains unmet. The original successful eight-result inspections below retain their original result order.
+The earlier [actual unquoted Google query](published/google-ui-followup-20261205-25.json), at **2026-12-05 18:00:26 UTC**, returned Google's traffic-verification page. Its organic rank is unobserved and the first-organic-result acceptance criterion remains unmet. The original successful eight-result inspections below retain their original result order.
 
 ## Earlier public checkpoints
 

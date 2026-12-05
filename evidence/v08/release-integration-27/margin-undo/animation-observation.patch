@@ -1,0 +1,14 @@
+--- before/scripts/verify-studies.mjs
++++ after/scripts/verify-studies.mjs
+@@ -121,7 +121,10 @@
+       } finally { await context.close(); }
+     };
+     const audit = async (page, state, root = 'body') => {
+-      result.audits.push({ state, root, ...await page.evaluate(auditInterface, { root }) });
++      await page.locator(root).evaluateAll(elements => Promise.all(elements.flatMap(element => element.getAnimations()).map(animation => animation.finished)));
++      const observed = await page.evaluate(auditInterface, { root });
++      assert(observed.observed.textNodes > 0 && observed.observed.controls > 0, `${state}: rendered audit must observe actual text and controls`);
++      result.audits.push({ state, root, ...observed });
+     };
+     const shot = (page, state, fullPage = false) => page.screenshot({ path: resolve(repo, evidence, prefix + '-' + state + '.png'), fullPage });
+     const check = async (id, name, fn) => {

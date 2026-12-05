@@ -1,0 +1,13 @@
+--- apps/web/src/components/TodayOverview.css
++++ apps/web/src/components/TodayOverview.css
+@@ -198,3 +198,10 @@
+ }
+ 
+ .today-health-values .today-recovery-reference { font-size:.8125rem; line-height:1.4; }
++
++/* Quick actions keep room for enlarged text and distinct grip controls. */
++.today-quick { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; gap:8px; padding:4px 0; }
++.today-quick>:is(a,button) { flex-wrap:wrap; gap:4px 8px; min-block-size:44px; padding:8px 0; }
++.today-quick-grip { gap:4px; min-block-size:44px; }
++.today-quick-grip>a { min-block-size:44px; }
++.today-quick-grip>button { min-inline-size:44px; min-block-size:44px; padding:8px; }

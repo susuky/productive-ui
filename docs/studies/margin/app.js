@@ -268,6 +268,7 @@ $('book-dialog').addEventListener('click',event=>{
   }
 });
 $('book-dialog').addEventListener('close',()=>{
+  if($('book-dialog').open)return;
   document.body.style.overflow='';
   document.body.appendChild($('toast'));
   // Restore after native fragment navigation has focused its anchor.

@@ -23,6 +23,10 @@ The separate [ordinary package assessment](ordinary-cold-25-phase2/adoption-verd
 
 [Afterlight refinement 1](native-cold-21-followup/README.md) is now downloadable with its exact source and Simulator app. It adds direct full-note reading and editing, improved keyboard and maximum-text layouts, metadata reflow and full date editing. Nine original runs, including failed probes and a real bounded-offline save/reopen, remain attached. A fresh reviewer is operating the delivered binary with new content. The original app's 87/100 remains attached to that original build.
 
+[Training Atlas 25](daily-cold-24-followup/atlas-builder-result.md) is deployed. Its ready archive downloads through the existing streamed browser path; a fresh account restores and re-exports all 1,321 original records without data or relationship changes. Fully recorded workouts expose Complete workout, long titles expand in place and the check-in row stays compact at doubled text. Twenty matched case pairs and eleven successfully operated completion scenarios are attached. The original Atlas 24 score remains unchanged until a fresh review operates this delivery.
+
+The [integration record](release-checks/integration-28.md) also includes the repaired native Margin Undo lifecycle and complete text-enlargement observations, with original failures retained.
+
 Every earlier delivery, score, failed probe and correction remains below.
 
 ## Historical frozen observations: ordinary 24; daily 23; native 21; mature/photo 20
