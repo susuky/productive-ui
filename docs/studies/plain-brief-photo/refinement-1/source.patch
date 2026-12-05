@@ -1,0 +1,209 @@
+--- initial/app/index.html
++++ refinement-1/app/index.html
+@@ -6,14 +6,14 @@
+ <header class="appbar">
+  <a class="brand" href="#" aria-label="光盒，返回案件"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 5h22v18H3zM9 5v18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 6h4v16H4z" fill="currentColor"/></svg><span>光盒</span></a>
+  <span class="app-kind">攝影交件簿</span><span id="save-state" role="status">此裝置</span>
+- <button class="primary" id="new-project"><span aria-hidden="true">＋</span> 新增案件</button>
+- <details class="menu" id="data-menu"><summary aria-label="資料選單" title="資料選單">•••</summary><div class="menu-content"><button data-action="export">匯出備份</button><button data-action="import">匯入備份</button><button data-action="clean-samples">清除未修改範例</button></div></details>
++ <button class="primary" id="new-project" aria-label="新增案件" title="新增案件"><span aria-hidden="true">＋</span><span class="action-label">新增案件</span></button>
++ <details class="menu" id="data-menu"><summary aria-label="資料選單" title="資料選單"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="12" r="2"/></svg></summary><div class="menu-content"><button data-action="export">匯出備份</button><button data-action="import">匯入備份</button><button data-action="clean-samples">清除未修改範例</button></div></details>
+ </header>
+ <div id="notice" class="notice" hidden role="status"></div>
+ <main id="workspace" class="workspace">
+  <aside id="project-pane" aria-label="案件清單">
+   <div class="list-heading"><h1>案件</h1><select id="scope" aria-label="案件範圍"><option value="active">進行中</option><option value="done">已交付</option><option value="all">全部案件</option><option value="archived">已封存</option></select><span id="project-count" class="count"></span></div>
+-  <div class="searchline"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input id="search" type="search" placeholder="搜尋案件、客戶" aria-label="搜尋案件、客戶"><button id="sort" class="quiet sort" title="切換案件排序" aria-label="目前依交付日期排序">日期 ↑</button></div>
++  <div class="searchline"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input id="search" type="search" placeholder="搜尋案件、客戶" aria-label="搜尋案件、客戶"><button id="clear-search" class="clear-search primary" data-action="clear-search" aria-label="清除搜尋" hidden>清除</button><button id="sort" class="quiet sort" title="切換案件排序" aria-label="目前依交付日期排序">日期 ↑</button></div>
+   <div id="list-notice" class="list-notice"></div><div id="project-list" tabindex="-1"></div>
+  </aside>
+  <section id="detail-pane" aria-label="案件內容"><div class="empty"><h2>正在開啟交件簿…</h2></div></section>
+--- initial/app/app.js
++++ refinement-1/app/app.js
+@@ -7,7 +7,7 @@
+ const shortDate=d=>d?d.slice(5,10).replace('-','.'): '—';
+ const dateText=d=>d?Number(d.slice(5,7))+' 月 '+Number(d.slice(8,10))+' 日':'尚未安排日期';
+ const bytes=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';
+-let db,state={projects:[]},saveQueue=Promise.resolve(),route={},undoState=null,formReturn=null,showResolved=false,viewerId=null,pendingUpload=null,listScroll=0;
++let db,state={projects:[]},saveQueue=Promise.resolve(),pendingSaves=0,route={},undoState=null,formReturn=null,showResolved=false,viewerId=null,pendingUpload=null,listScroll=0;
+ function samplePhoto(id,name,file,n){return {id,name,src:'assets/'+file,bytes:n,type:'image/jpeg',addedAt:'2026-12-04T09:00:00Z'};}
+ function seed(){
+  const photos=[samplePhoto('coffee-1','MO_001.jpg','coffee.jpg',124019),samplePhoto('coffee-2','MO_014.jpg','pour.jpg',140440),samplePhoto('coffee-3','MO_028.jpg','cup.jpg',379121)];
+@@ -18,17 +18,33 @@
+  {id:'mia',title:'Mia・個人寫真',client:'Mia Chen',due:'2026-12-16',stage:'修圖中',notes:'交付橫式與直式各一組，方便個人網站使用。',sample:true,archived:false,updatedAt:'2026-12-01T08:00:00Z',photos:[samplePhoto('mia-1','MIA_032.jpg','portrait.jpg',225634)],feedback:[],deliveries:[]}
+  ]};
+ }
+-function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open('lightbox-photo-initial',1);req.onupgradeneeded=()=>req.result.createObjectStore('data');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
++function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open('lightbox-photo-refinement-1',1);req.onupgradeneeded=()=>req.result.createObjectStore('data');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+ function readState(){return new Promise((resolve,reject)=>{const req=db.transaction('data').objectStore('data').get('workspace');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+-function writeState(value){return new Promise((resolve,reject)=>{let tx;try{tx=db.transaction('data','readwrite');tx.objectStore('data').put(value,'workspace');}catch(e){reject(e);return;}tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('儲存空間無法寫入'));tx.onabort=()=>reject(tx.error||new Error('儲存作業已中止'));});}
++function writeState(value){return new Promise((resolve,reject)=>{
++ let tx;try{tx=db.transaction('data','readwrite');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('儲存空間無法寫入'));tx.onabort=()=>reject(tx.error||new Error('儲存作業已中止'));tx.objectStore('data').put(value,'workspace');tx.commit();}catch(e){reject(e);}
++});}
++function syncSaveControls(){
++ const busy=pendingSaves>0;$('#save-state').setAttribute('aria-busy',String(busy));
++ for(const control of $$('#stage-select,[data-action="toggle-feedback"],[data-action="mark-delivered"],[data-action="archive"],[data-action="remove-photo"],[data-action="undo"]'))control.disabled=busy;
++}
+ function saved(text='已儲存'){ $('#save-state').textContent=text; }
+ function notice(text,opts={}){
+  const n=$('#notice');n.hidden=false;n.className='notice'+(opts.error?' error':'');
+  n.innerHTML='<span>'+esc(text)+'</span>'+(opts.undo?'<button data-action="undo">復原</button>':'')+(opts.retry?'<button data-action="'+esc(opts.retry)+'">再試一次</button>':'')+'<button class="dismiss" data-action="dismiss" aria-label="關閉訊息">×</button>';
+ }
+ function commit(change,options={}){
+- const job=async()=>{const before=clone(state),beforeRoute={...route},next=clone(state);change(next);saved('儲存中…');try{await writeState(next);}catch(e){saved('尚未儲存');throw e;}state=next;saved();if(options.undo){undoState={state:before,route:beforeRoute};notice(options.undo,{undo:true});}else{$('#notice').hidden=true;undoState=null;}return next;};
+- saveQueue=saveQueue.then(job,job);return saveQueue;
++ const queued=pendingSaves>0;
++ pendingSaves++;saved('儲存中…');syncSaveControls();
++ const job=async()=>{
++  const before=clone(state),beforeRoute={...route},next=clone(state);change(next);
++  await writeState(next);state=next;
++  if(options.undo){undoState={state:before,route:beforeRoute};notice(options.undo,{undo:true});}else{$('#notice').hidden=true;undoState=null;}
++  return next;
++ };
++ // Start the first transaction in this input event; later writes keep their order.
++ const writing=queued?saveQueue.then(job,job):job();
++ saveQueue=writing.then(next=>{pendingSaves--;syncSaveControls();saved(pendingSaves?'儲存中…':'已儲存');return next;},error=>{pendingSaves--;syncSaveControls();saved(pendingSaves?'儲存中…':'尚未儲存');throw error;});
++ return saveQueue;
+ }
+ function changeProject(id,change,options={}){return commit(s=>{const p=s.projects.find(x=>x.id===id);if(!p)throw new Error('案件已移除');change(p);p.sample=false;p.updatedAt=iso();},options);}
+ function readRoute(){const p=new URLSearchParams(location.hash.slice(1));return {id:p.get('id')||'',tab:['photos','feedback','delivery'].includes(p.get('tab'))?p.get('tab'):'photos',q:p.get('q')||'',scope:['active','done','all','archived'].includes(p.get('scope'))?p.get('scope'):'active',sort:p.get('sort')==='recent'?'recent':'due'};}
+@@ -42,17 +58,19 @@
+  const p=selected(),rows=filtered();document.body.classList.toggle('detail-open',!!route.id&&!!p);
+  if($('#search').value!==route.q)$('#search').value=route.q;$('#scope').value=route.scope;
+  $('#sort').textContent=route.sort==='due'?'日期 ↑':'最近 ↓';$('#sort').setAttribute('aria-label',route.sort==='due'?'目前依交付日期排序，切換為最近更新':'目前依最近更新排序，切換為交付日期');
++ $('#sort').hidden=!!route.q;$('#clear-search').hidden=!route.q;
+  $('#project-count').textContent=rows.length+' 件';
+  $('#list-notice').textContent='';
+- $('#project-list').innerHTML=rows.length?rows.map(x=>{const count=x.feedback.filter(f=>!f.done).length,im=x.photos[0];return '<button class="project-row '+(p?.id===x.id?'selected':'')+'" data-action="open-project" data-id="'+esc(x.id)+'" aria-current="'+(p?.id===x.id)+'"><span>'+(im?'<img class="cover" src="'+esc(im.src)+'" alt="">':'<span class="cover placeholder" aria-hidden="true">◧</span>')+'</span><span class="project-info"><span class="project-title">'+esc(x.title)+'</span><span class="project-client muted">'+esc(x.client)+'</span><span class="project-bottom"><span class="state">'+esc(x.stage)+'</span>'+(count?'<span class="feedback-count">'+count+' 則待處理</span>':'')+'</span></span><span class="row-date"><strong>'+esc(shortDate(x.due))+'</strong><span class="muted">'+esc(x.stage==='已交付'?'已交付':dueLabel(x.due))+'</span></span></button>';}).join(''):empty(route.q?'沒有符合的案件':route.scope==='archived'?'目前沒有封存案件':'從第一個案件開始',route.q?'換個案件名稱或客戶名稱試試。':'把客戶、交付日期和這次要做的事記在一起。',route.q?'<button data-action="clear-search">清除搜尋</button>':'<button class="primary" data-action="new-project">新增案件</button>');
+- if(!p){$('#detail-pane').innerHTML=empty('每份作品，都有一個位置。','新增案件，開始整理照片、交付與客戶回饋。','<button class="primary" data-action="new-project">新增案件</button>');return;}
++ $('#project-list').innerHTML=rows.length?rows.map(x=>{const count=x.feedback.filter(f=>!f.done).length,im=x.photos[0];return '<button class="project-row '+(p?.id===x.id?'selected':'')+'" data-action="open-project" data-id="'+esc(x.id)+'" aria-current="'+(p?.id===x.id)+'"><span>'+(im?'<img class="cover" src="'+esc(im.src)+'" alt="">':'<span class="cover placeholder" aria-hidden="true">◧</span>')+'</span><span class="project-info"><span class="project-title">'+esc(x.title)+'</span><span class="project-client muted">'+esc(x.client)+'</span><span class="project-bottom"><span class="state">'+esc(x.stage)+'</span>'+(count?'<span class="feedback-count">'+count+' 則待處理</span>':'')+'</span></span><span class="row-date"><strong>'+esc(shortDate(x.due))+'</strong><span class="muted">'+esc(x.stage==='已交付'?'已交付':dueLabel(x.due))+'</span></span></button>';}).join(''):route.q?'':empty(route.scope==='archived'?'目前沒有封存案件':'從第一個案件開始','把客戶、交付日期和這次要做的事記在一起。','<button class="primary" data-action="new-project">新增案件</button>');
++ if(!p){$('#detail-pane').innerHTML=route.q?empty('沒有符合的案件',''):empty('每份作品，都有一個位置。','新增案件，開始整理照片、交付與客戶回饋。','<button class="primary" data-action="new-project">新增案件</button>');syncSaveControls();return;}
+  const count=p.feedback.filter(x=>!x.done).length;
+  const tabs=[['photos','照片',p.photos.length],['feedback','回饋',count],['delivery','交付',p.deliveries.length]];
+- $('#detail-pane').innerHTML='<div class="detail-top"><button class="mobile-back" data-action="back">← 案件</button><span class="detail-client muted">'+esc(p.client)+'</span><details class="menu"><summary aria-label="案件選單" title="案件選單">•••</summary><div class="menu-content"><button data-action="edit-project">編輯案件</button><button data-action="archive">'+(p.archived?'移出封存':'封存案件')+'</button></div></details></div><h2 class="detail-title">'+esc(p.title)+'</h2><div class="detail-meta"><button class="due-button" data-action="edit-project" aria-label="編輯交付日期"><strong>'+esc(dateText(p.due))+'</strong> 交付</button><label><span class="sr-only">案件進度</span><select class="stage-select" id="stage-select" aria-label="案件進度">'+stages.map(s=>'<option'+(s===p.stage?' selected':'')+'>'+s+'</option>').join('')+'</select></label>'+(p.notes?'<details class="project-notes"><summary>案件筆記</summary><p class="detail-note">'+esc(p.notes)+'</p></details>':'')+(p.sample?'<span class="muted small">範例</span>':'')+'</div>'+'<nav class="tabs" role="tablist" aria-label="案件內容">'+tabs.map(([id,label,n])=>'<button id="tab-'+id+'" role="tab" aria-controls="tab-content" aria-selected="'+(route.tab===id)+'" tabindex="'+(route.tab===id?'0':'-1')+'" data-action="tab" data-id="'+id+'">'+label+'<span class="tab-count '+(id==='feedback'&&n?'attention':'')+'">'+n+'</span></button>').join('')+'</nav><div id="tab-content" role="tabpanel" aria-labelledby="tab-'+route.tab+'">'+(route.tab==='photos'?photosView(p):route.tab==='feedback'?feedbackView(p):deliveriesView(p))+'</div>';
++ $('#detail-pane').innerHTML='<div class="detail-top"><button class="mobile-back" data-action="back" aria-label="返回案件" title="返回案件">←</button><button class="detail-client muted quiet" data-action="edit-project" title="'+esc(p.client)+'"><span>'+esc(p.client)+'</span></button><details class="menu"><summary aria-label="案件選單" title="案件選單"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="12" r="2"/></svg></summary><div class="menu-content"><button data-action="edit-project">編輯案件</button><button data-action="archive">'+(p.archived?'移出封存':'封存案件')+'</button></div></details></div><h2 class="detail-title"><button class="title-button" data-action="edit-project" title="編輯案件"><span>'+esc(p.title)+'</span></button></h2><div class="detail-meta"><button class="due-button" data-action="edit-project" aria-label="編輯交付日期"><strong>'+esc(dateText(p.due))+'</strong> 交付</button><label><span class="sr-only">案件進度</span><select class="stage-select" id="stage-select" aria-label="案件進度">'+stages.map(s=>'<option'+(s===p.stage?' selected':'')+'>'+s+'</option>').join('')+'</select></label>'+(p.notes?'<details class="project-notes"><summary>案件筆記</summary><p class="detail-note">'+esc(p.notes)+'</p></details>':'')+(p.sample?'<span class="muted small">範例</span>':'')+'</div>'+'<nav class="tabs" role="tablist" aria-label="案件內容">'+tabs.map(([id,label,n])=>'<button id="tab-'+id+'" role="tab" aria-controls="tab-content" aria-selected="'+(route.tab===id)+'" tabindex="'+(route.tab===id?'0':'-1')+'" data-action="tab" data-id="'+id+'">'+label+'<span class="tab-count '+(id==='feedback'&&n?'attention':'')+'">'+n+'</span></button>').join('')+'</nav><div id="tab-content" role="tabpanel" aria-labelledby="tab-'+route.tab+'">'+(route.tab==='photos'?photosView(p):route.tab==='feedback'?feedbackView(p):deliveriesView(p))+'</div>';
++ syncSaveControls();
+ }
+ function photosView(p){
+  const next=p.feedback.find(f=>!f.done);
+- return '<div class="section-tools"><button id="upload-photos" data-action="upload">＋ 加入照片</button><button class="primary" data-action="new-delivery">整理交付 →</button></div>'+(p.photos.length?'<div class="photo-grid">'+p.photos.map((im,i)=>{const count=p.feedback.filter(f=>f.photoId===im.id&&!f.done).length;return '<article class="photo-card"><button class="photo-open" data-action="photo" data-id="'+esc(im.id)+'" aria-label="開啟照片 '+esc(im.name)+'"><img src="'+esc(im.src)+'" alt="'+esc(im.name)+'"><span class="photo-index">'+String(i+1).padStart(2,'0')+'</span></button><div class="photo-caption"><div><p class="photo-filename">'+esc(im.name)+'</p><p class="photo-size">'+bytes(im.bytes)+'</p></div>'+(count?'<button class="photo-comment" data-action="photo" data-id="'+esc(im.id)+'">'+count+' 則回饋</button>':'')+'</div></article>';}).join('')+'</div>':empty('加入這次拍攝的照片','選擇 JPEG、PNG 或 WebP，之後可下載原檔或整理成交付頁。','<button class="primary" data-action="upload">選擇照片</button>'))+(next?'<div class="work-note"><span class="note-icon" aria-hidden="true">↳</span><div><span class="muted">'+esc(next.author)+' · '+esc(next.photoName||'整個案件')+'</span><p>'+esc(next.text)+'</p></div><button data-action="tab" data-id="feedback">處理回饋 →</button></div>':'');
++ return '<div class="section-tools"><button id="upload-photos" data-action="upload">＋ 加入照片</button><button class="primary" data-action="new-delivery">整理交付 →</button></div>'+(p.photos.length?'<div class="photo-grid">'+p.photos.map((im,i)=>{const count=p.feedback.filter(f=>f.photoId===im.id&&!f.done).length;return '<article class="photo-card"><button class="photo-open" data-action="photo" data-id="'+esc(im.id)+'" aria-label="開啟照片 '+esc(im.name)+'"><img src="'+esc(im.src)+'" alt="'+esc(im.name)+'"><span class="photo-index">'+String(i+1).padStart(2,'0')+'</span></button><div class="photo-caption"><div><p class="photo-filename">'+esc(im.name)+'</p><p class="photo-size">'+bytes(im.bytes)+'</p></div>'+(count?'<button class="photo-comment" data-action="photo" data-id="'+esc(im.id)+'">'+count+' 則回饋</button>':'')+'</div></article>';}).join('')+'</div>':empty('加入這次拍攝的照片','選擇 JPEG、PNG 或 WebP，之後可下載原檔或整理成交付頁。','<button class="primary" data-action="upload">選擇照片</button>'))+(next?'<div class="work-note">'+feedbackItem(p,next)+'</div>':'');
+ }
+ function feedbackItem(p,f){
+  const has=p.photos.some(im=>im.id===f.photoId);
+@@ -65,9 +83,9 @@
+ function deliveriesView(p){
+  return '<div class="section-tools"><span class="muted small">'+p.deliveries.length+' 次交付紀錄</span><button class="primary" data-action="new-delivery">＋ 整理交付</button></div>'+(p.deliveries.length?p.deliveries.map(d=>'<article class="delivery-card"><div class="delivery-title-line"><h3>'+esc(d.title)+'</h3><span class="badge '+(d.deliveredAt?'':'pending')+'">'+(d.deliveredAt?'✓ '+shortDate(d.deliveredAt)+' 已交付':'待交付')+'</span></div>'+(d.notes?'<p class="delivery-note">'+esc(d.notes)+'</p>':'')+(d.link?'<a class="delivery-link" href="'+esc(d.link)+'" target="_blank" rel="noopener">開啟交付連結 ↗</a>':'')+'<div class="delivery-files">'+d.photos.map(im=>'<span class="file-chip">'+esc(im.name)+'</span>').join('')+'</div><div class="delivery-actions"><button class="primary" data-action="download-delivery" data-id="'+esc(d.id)+'">↓ 下載交付頁</button><button data-action="mark-delivered" data-id="'+esc(d.id)+'">'+(d.deliveredAt?'改回待交付':'標記已交付')+'</button><button class="quiet" data-action="edit-delivery" data-id="'+esc(d.id)+'">編輯</button></div></article>').join(''):empty('把準備好的作品，整理成一次交付。','選擇照片，附上交付說明或雲端連結，下載一份可開啟的交付頁。','<button data-action="new-delivery">整理第一份交付</button>'));
+ }
+-function draftLoad(key){try{return JSON.parse(sessionStorage.getItem('lightbox-draft-'+key)||'null');}catch{return null;}}
+-function draftSave(key,form){const v=Object.fromEntries(new FormData(form));if(form.elements.photos)v.photos=new FormData(form).getAll('photos');try{sessionStorage.setItem('lightbox-draft-'+key,JSON.stringify(v));}catch{}}
+-function draftClear(key){try{sessionStorage.removeItem('lightbox-draft-'+key);}catch{}}
++function draftLoad(key){try{return JSON.parse(sessionStorage.getItem('lightbox-photo-refinement-1-draft-'+key)||'null');}catch{return null;}}
++function draftSave(key,form){const v=Object.fromEntries(new FormData(form));if(form.elements.photos)v.photos=new FormData(form).getAll('photos');try{sessionStorage.setItem('lightbox-photo-refinement-1-draft-'+key,JSON.stringify(v));}catch{}}
++function draftClear(key){try{sessionStorage.removeItem('lightbox-photo-refinement-1-draft-'+key);}catch{}}
+ function closeForm(){ $('#form-dialog').close();if(formReturn?.isConnected)formReturn.focus();else $('#new-project').focus(); }
+ function showForm(title,fields,onSave,key,saveLabel='儲存'){
+  formReturn=document.activeElement;const dialog=$('#form-dialog');
+@@ -88,7 +106,7 @@
+ function feedbackForm(id,photoId=''){
+  const p=selected();if(!p)return;const f=p.feedback.find(x=>x.id===id)||{author:p.client,text:'',photoId};const fields='<label>客戶<input name="author" required value="'+esc(f.author)+'"></label><label>對應照片<select name="photoId" aria-label="對應照片"><option value="">整個案件</option>'+p.photos.map(im=>'<option value="'+esc(im.id)+'"'+(im.id===f.photoId?' selected':'')+'>'+esc(im.name)+'</option>').join('')+'</select></label><label>回饋內容<textarea name="text" aria-label="回饋內容" required placeholder="例如：請把背景調亮，保留人物膚色。">'+esc(f.text)+'</textarea></label>';
+  if($('#photo-dialog').open)$('#photo-dialog').close();
+- showForm(id?'編輯回饋':'記錄客戶回饋',fields,async fd=>{const text=fd.get('text').trim(),author=fd.get('author').trim(),pid=fd.get('photoId');if(!text||!author)throw new Error('請填寫客戶與回饋內容');const data={text,author,photoId:pid,photoName:p.photos.find(x=>x.id===pid)?.name||''};await changeProject(p.id,x=>{if(id)Object.assign(x.feedback.find(y=>y.id===id),data);else x.feedback.push({id:uid(),...data,done:false,createdAt:iso()});});navigate({id:p.id,tab:'feedback'});},'feedback-'+p.id+'-'+(id||photoId||'new'));
++ showForm(id?'編輯回饋':'記錄客戶回饋',fields,async fd=>{const text=fd.get('text').trim(),author=fd.get('author').trim(),pid=fd.get('photoId');if(!text||!author)throw new Error('請填寫客戶與回饋內容');const data={text,author,photoId:pid,photoName:p.photos.find(x=>x.id===pid)?.name||''};await changeProject(p.id,x=>{if(id)Object.assign(x.feedback.find(y=>y.id===id),data);else x.feedback.push({id:uid(),...data,done:false,createdAt:iso()});});navigate({id:p.id,tab:'feedback'});},'feedback-'+p.id+'-'+(id||'new'));
+ }
+ function deliveryForm(id){
+  const p=selected();if(!p)return;const d=p.deliveries.find(x=>x.id===id)||{title:'照片交付 · '+(p.deliveries.length+1),notes:'',link:'',photos:p.photos};
+@@ -106,14 +124,14 @@
+ async function upload(files,id){pendingUpload={files,id};saved('正在加入照片…');try{const list=[];for(const f of files){if(!['image/jpeg','image/png','image/webp'].includes(f.type))throw new Error(f.name+' 請使用 JPEG、PNG 或 WebP');list.push({id:uid(),name:f.name,type:f.type,bytes:f.size,src:await asDataURL(f),addedAt:iso()});}await changeProject(id,p=>p.photos.push(...list));pendingUpload=null;$('#photo-input').value='';render();$('#upload-photos')?.focus();}catch(e){saved('尚未儲存');notice('照片尚未儲存：'+e.message,{error:true,retry:'retry-upload'});}}
+ function download(name,blob){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+ async function exportBackup(){await saveQueue.catch(()=>{});saved('準備備份…');const data=clone(state);for(const p of data.projects){p.photos=await Promise.all(p.photos.map(materializePhoto));for(const d of p.deliveries)d.photos=await Promise.all(d.photos.map(materializePhoto));}download('光盒備份-'+iso().slice(0,10)+'.json',new Blob([JSON.stringify({app:'lightbox',version:1,exportedAt:iso(),...data},null,2)],{type:'application/json'}));saved('備份已產生');}
+-async function exportDelivery(id){const p=selected(),d=p.deliveries.find(x=>x.id===id);saved('準備交付頁…');const photos=await Promise.all(d.photos.map(materializePhoto));const html='<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(p.title)+' — '+esc(d.title)+'</title><style>body{margin:0;background:#f4f2eb;color:#25332b;font:16px/1.65 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:40px 24px}h1{font-size:32px;line-height:1.4}h2{font-size:18px}p{white-space:pre-wrap;overflow-wrap:anywhere}.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}figure{margin:0}img{width:100%;height:300px;object-fit:contain;background:#e8e9df}figcaption{overflow-wrap:anywhere;margin:8px 0}a{display:inline-block;color:#25332b;padding:8px 12px;border:1px solid #809277;border-radius:4px}header{border-bottom:1px solid #bcc5b6;margin-bottom:28px;padding-bottom:22px}.label{font-size:13px;color:#59675a}</style><main><header><p class="label">'+esc(p.client)+'</p><h1>'+esc(p.title)+'</h1><h2>'+esc(d.title)+'</h2>'+(d.notes?'<p>'+esc(d.notes)+'</p>':'')+(d.link?'<a href="'+esc(d.link)+'" target="_blank" rel="noopener">開啟交付連結 ↗</a>':'')+'<p class="label">'+photos.length+' 張照片 · '+esc(d.deliveredAt?'交付紀錄：'+d.deliveredAt.slice(0,10):'準備交付')+'</p></header><section class="photos">'+photos.map(im=>'<figure><img src="'+esc(im.src)+'" alt="'+esc(im.name)+'"><figcaption>'+esc(im.name)+' · '+bytes(im.bytes)+'</figcaption><a href="'+esc(im.src)+'" download="'+esc(im.name)+'">下載原檔</a></figure>').join('')+'</section></main></html>';download(p.title+'-'+d.title+'.html',new Blob([html],{type:'text/html;charset=utf-8'}));saved('交付頁已產生');}
++async function exportDelivery(id){const p=selected(),d=p.deliveries.find(x=>x.id===id);saved('準備交付頁…');const photos=await Promise.all(d.photos.map(materializePhoto));const html='<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(p.title)+' — '+esc(d.title)+'</title><style>:root{--serif:"Noto Serif CJK TC","Songti TC",PMingLiU,Georgia,serif;--sans:"Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#f3f1e9;color:#25332b;font:16px/1.75 var(--sans)}main{max-width:1080px;margin:auto;padding:40px 24px}h1{font:600 32px/1.4 var(--serif);overflow-wrap:anywhere}h2{font:600 21px/1.5 var(--serif);overflow-wrap:anywhere}p{white-space:pre-wrap;overflow-wrap:anywhere}.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}figure{margin:0}img{width:100%;height:300px;object-fit:contain;background:#e8e9df}figcaption{overflow-wrap:anywhere;margin:8px 0}a{display:inline-block;color:#25332b;padding:8px 12px;border:1px solid #809277;border-radius:4px}header{border-bottom:1px solid #bcc5b6;margin-bottom:28px;padding-bottom:22px}.label{font-size:14px;color:#59675a}a{min-height:44px}header>p{max-width:52em}@media(max-width:600px){main{padding:24px 20px}h1{font-size:26px}h2{font-size:20px}.photos{gap:30px}figcaption{font-size:15px}}</style><main><header><p class="label">'+esc(p.client)+'</p><h1>'+esc(p.title)+'</h1><h2>'+esc(d.title)+'</h2>'+(d.notes?'<p>'+esc(d.notes)+'</p>':'')+(d.link?'<a href="'+esc(d.link)+'" target="_blank" rel="noopener">開啟交付連結 ↗</a>':'')+'<p class="label">'+photos.length+' 張照片 · '+esc(d.deliveredAt?'交付紀錄：'+d.deliveredAt.slice(0,10):'準備交付')+'</p></header><section class="photos">'+photos.map(im=>'<figure><img src="'+esc(im.src)+'" alt="'+esc(im.name)+'"><figcaption>'+esc(im.name)+' · '+bytes(im.bytes)+'</figcaption><a href="'+esc(im.src)+'" download="'+esc(im.name)+'">下載原檔</a></figure>').join('')+'</section></main></html>';download(p.title+'-'+d.title+'.html',new Blob([html],{type:'text/html;charset=utf-8'}));saved('交付頁已產生');}
+ async function importBackup(file){const data=JSON.parse(await file.text());if(data.app!=='lightbox'||!Array.isArray(data.projects)||data.projects.some(p=>!p.id||typeof p.title!=='string'||typeof p.client!=='string'||!Array.isArray(p.photos)||!Array.isArray(p.feedback)||!Array.isArray(p.deliveries)))throw new Error('請選擇由光盒匯出的 JSON 備份');const n=data.projects.length;showForm('匯入備份','<p>加入 '+n+' 件案件。相同案件會以這份備份更新。</p>',async()=>{await commit(s=>{for(const p of data.projects){const i=s.projects.findIndex(x=>x.id===p.id);if(i<0)s.projects.push(p);else s.projects[i]=p;}},{undo:'已匯入 '+n+' 件案件'});navigate({id:'',q:'',scope:'all'});},'import','匯入 '+n+' 件');}
+ async function action(name,id,element){
+  const p=selected();
+  if(name==='new-project')projectForm();
+  else if(name==='open-project'){listScroll=scrollY;navigate({id,tab:'photos'});window.scrollTo(0,0);}
+  else if(name==='back'){navigate({id:''});window.scrollTo(0,listScroll);$('.project-row[data-id="'+p?.id+'"]')?.focus({preventScroll:true});}
+- else if(name==='clear-search')navigate({q:''},true);
++ else if(name==='clear-search'){navigate({q:''},true);$('#search').focus();}
+  else if(name==='edit-project')projectForm(p.id);
+  else if(name==='tab'){navigate({id:p.id,tab:id});$('#tab-'+id)?.focus({preventScroll:true});}
+  else if(name==='upload'){$('#photo-input').dataset.project=p.id;$('#photo-input').click();}
+@@ -142,6 +160,7 @@
+ $('#new-project').addEventListener('click',()=>projectForm());
+ $('.brand').addEventListener('click',e=>{e.preventDefault();navigate({id:''});});
+ $('#search').addEventListener('input',e=>{route.q=e.target.value;route.id='';saveRoute(true);render();});
++$('#search').addEventListener('keydown',e=>{if(e.key==='Escape'&&route.q){e.preventDefault();navigate({q:''},true);$('#search').focus();}});
+ $('#scope').addEventListener('change',e=>navigate({scope:e.target.value,id:''}));
+ $('#sort').addEventListener('click',()=>navigate({sort:route.sort==='due'?'recent':'due'},true));
+ document.addEventListener('change',e=>{
+--- initial/app/styles.css
++++ refinement-1/app/styles.css
+@@ -16,3 +16,58 @@
+ .check-label{min-height:42px}.check-label input{width:24px;height:24px;min-height:24px}.choice input{width:24px!important;height:24px;min-height:24px}
+ 
+ #active-form{display:flex;flex-direction:column;max-height:calc(100dvh - 34px)}#active-form .form-body{min-height:0;overflow-y:auto;flex:1 1 auto}#active-form .dialog-head,#active-form .dialog-footer{flex:0 0 auto}.delivery-link{min-height:40px;padding:8px 0}
++
++/* Refinement 1: preserve the photography surface and recover the working area. */
++[hidden]{display:none!important}
++.menu>summary{width:44px;min-width:44px;letter-spacing:normal}
++.menu>summary svg{display:block;width:22px;height:22px;fill:currentColor}
++#new-project{display:inline-flex;align-items:center;justify-content:center;gap:5px}
++.detail-client{min-width:0;min-height:44px;border:0;padding:0;text-align:left;font-size:.875rem}
++.detail-client span{display:block;overflow-wrap:anywhere}
++.title-button{display:block;width:100%;min-height:0;padding:0;border:0;border-radius:0;font:inherit;line-height:inherit;text-align:left;background:none}
++.title-button:hover{background:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
++.searchline .clear-search{position:absolute;right:1px;top:1px;bottom:1px;min-height:42px;padding:7px 12px;font-size:.875rem;border-radius:0 4px 4px 0}
++.work-note{display:block;padding:24px 0;margin-top:30px}
++.work-note .feedback-item{padding:0;border:0}
++.work-note .feedback-item p,.viewer-side .feedback-item p{font-size:1rem;line-height:1.8;white-space:pre-wrap;max-width:52em}
++.work-note .feedback-head{font-size:.875rem}
++.work-note .feedback-actions button{margin:0;font-size:.875rem}
++.feedback-source{font-size:.875rem;min-height:44px;line-height:1.6}
++.feedback-actions button,.viewer-actions button{font-size:.875rem;min-height:44px}
++.feedback-head{font-size:.875rem}
++.feedback-head time,.photo-size,.resolved-label,.tab-count{font-size:.8125rem}
++@media(max-width:760px){
++ .appbar{display:flex;flex-wrap:nowrap;gap:10px}
++ #save-state{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:.875rem}
++ .appbar #new-project{width:44px;min-width:44px;flex:0 0 44px;min-height:44px;padding:6px}
++ #new-project .action-label{display:none}
++ .appbar .menu{flex:0 0 44px}
++ .appbar .menu>summary{min-height:44px}
++ .detail-top{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;min-height:44px;align-items:center}
++ .mobile-back{display:flex;justify-content:center;margin:0;padding:0;width:44px;min-height:44px;font-size:1rem}
++ .detail-client{max-width:none!important;min-height:44px;font-size:.875rem}
++ .detail-client span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;overflow-wrap:normal}
++ .detail-title{font-size:1.375rem;line-height:1.4;margin:8px 0 12px}
++ .detail-title .title-button span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
++ .detail-meta{gap:8px 12px}
++ .due-button,.stage-select{font-size:.9375rem;min-height:44px}
++ .due-button strong{font-size:1rem}
++ .stage-select{padding:7px 26px 7px 10px}
++ .project-notes{display:none}
++ .project-notes summary{min-height:44px}
++ .project-client,.project-bottom,.row-date span,.photo-filename{font-size:.875rem}
++ .tabs{margin-top:12px;gap:20px}
++ .tabs button{font-size:.9375rem;min-width:44px;min-height:48px}
++ .tab-count{font-size:.875rem}
++ .section-tools{margin:16px 0;gap:10px}
++ .section-tools button,.check-label{font-size:.9375rem;min-height:44px}
++ .photo-comment{font-size:.875rem;min-height:44px}
++ .feedback-item p,.work-note .feedback-item p,.viewer-side .feedback-item p{font-size:1rem;line-height:1.8}
++ .feedback-source{font-size:.875rem;min-height:44px}
++ .feedback-actions button,.delivery-actions button,.viewer-actions button{font-size:.9375rem;min-height:44px}
++ .delivery-note{font-size:1rem;line-height:1.75}
++ .file-chip,.delivery-link,.badge{font-size:.875rem}
++ .work-note{margin-top:24px;padding-top:20px}
++ .viewer-side h3{font-size:1rem}
++}
++@media(max-width:350px){.appbar{gap:8px}.appbar .brand{font-size:1.25rem}.detail-top{gap:6px}.detail-client{max-width:none}}
+--- initial/app/sw.js
++++ refinement-1/app/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='lightbox-photo-initial-v1';
++const CACHE='lightbox-photo-refinement-1-v1';
+ const ASSETS=['./','index.html','styles.css','app.js','assets/coffee.jpg','assets/pour.jpg','assets/cup.jpg','assets/wedding.jpg','assets/interior.jpg','assets/portrait.jpg'];
+ self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));});
+ self.addEventListener('activate',event=>{event.waitUntil(self.clients.claim());});

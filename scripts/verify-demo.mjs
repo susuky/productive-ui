@@ -533,9 +533,15 @@ try {
       await page.goto(baseURL,{waitUntil:'load'});
       const install=page.locator('#install-command');
       assert.ok((await install.boundingBox()).y<844,'Install command should be above the mobile fold');
-      await page.locator('[data-copy="install-command"]').click();
-      await textIncludes(page,'#copy-status','Copied');
-      assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npx skills add "susuky/productive-ui#skill" --skill productive-ui');
+      const headerCopy=page.getByRole('button',{name:'Copy install command',exact:true});
+      const footerCopy=page.getByRole('button',{name:'Copy installation command',exact:true});
+      const headerBox=await headerCopy.boundingBox();
+      assert.ok(headerBox.y>=0&&headerBox.y+headerBox.height<=844&&headerBox.height>=44,'Header installation action is completely reachable');
+      for(const copy of [headerCopy,footerCopy]){
+        await copy.click();
+        await textIncludes(page,'#copy-status','Copied');
+        assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npx skills add "susuky/productive-ui#skill" --skill productive-ui');
+      }
       const frame=page.frameLocator('#demo-frame');
       await page.locator('[data-scene="editor"]').click();
       await page.waitForFunction(()=>document.querySelector('[data-scene="editor"]').getAttribute('aria-pressed')==='true');
@@ -548,8 +554,8 @@ try {
       await noOverflow(page);
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
       await page.locator('[data-scene="inbox"]').click();
-      await page.locator('[data-copy="install-command"]').waitFor({state:'visible'});
-      await page.waitForFunction(()=>document.querySelector('[data-copy="install-command"]').textContent==='Copy');
+      await headerCopy.waitFor({state:'visible'});
+      await page.waitForFunction(()=>document.querySelector('.header-install').textContent==='Install'&&document.querySelector('button[aria-label="Copy installation command"]').textContent==='Copy');
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
       await page.screenshot({path:resolve(docs,'assets','site-mobile.png'),fullPage:false});
     }finally{await context.close();}

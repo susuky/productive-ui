@@ -1,0 +1,84 @@
+--- docs/studies/plain-brief-gear/refinement-2/app/app.js
++++ docs/studies/plain-brief-gear/refinement-3/app/app.js
+@@ -46,6 +46,7 @@
+   let data = fresh(), draft = null, readError = '';
+   try {const saved=localStorage.getItem(KEY);data=saved ? JSON.parse(saved) : (DEMO ? example() : fresh());draft=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');}
+   catch {readError='這部裝置的紀錄暫時無法讀取，請重新整理或匯入已下載的備份。';}
++  let retainedDraft=draft;
+   let view='loans', query='', onlyDue=false, showArchived=false, searchExpanded=false, lastUndo=null, focusReturn=null, modalMode='', selectedLoan=null, importData=null, composing=false;
+   const viewState={loans:{q:'',flag:false},gear:{q:'',flag:false},history:{q:'',flag:false}};
+   const activeItems = l => l.items.filter(i=>!i.returnedAt);
+@@ -70,7 +71,7 @@
+     searchExpanded=Boolean(query||onlyDue||showArchived);updateURL(true);render();window.scrollTo(0,0);
+   }
+   function updateMainAction() {
+-    $('#main-action').innerHTML=view==='gear'?'<span aria-hidden="true">＋</span> 新增器材':draft?'繼續填寫':'<span aria-hidden="true">＋</span> 新增借出';
++    $('#main-action').innerHTML=view==='gear'?'<span aria-hidden="true">＋</span> 新增器材':retainedDraft?'繼續填寫':'<span aria-hidden="true">＋</span> 新增借出';
+   }
+   function render() {
+     const active=activeLoans(), count=active.reduce((n,l)=>n+activeItems(l).length,0);
+@@ -158,11 +159,21 @@
+   function finish(message,{undo=true}={}) {
+     closeModal();render();showFeedback(message,undo);
+   }
++  function hasDraftChanges(value) {
++    if(!value)return false;
++    const saved=value.loanId?loanById(value.loanId):null;
++    const base=saved||{borrower:'',borrowedAt:today(),dueAt:'',note:''};
++    if(['borrower','borrowedAt','dueAt','note'].some(key=>String(value[key]??'')!==String(base[key]??'')))return true;
++    return !saved&&Boolean(value.gearIds?.length||value.newGear?.length||value.pendingName||value.pendingKind&&value.pendingKind!=='camera');
++  }
+   function saveDraft() {
+-    try {localStorage.setItem(DRAFT_KEY,JSON.stringify(draft));updateMainAction();return true;}
+-    catch {formError('草稿尚未儲存到這部裝置。請保留這個畫面，再試一次儲存。');return false;}
+-  }
+-  function clearDraft() {draft=null;try{localStorage.removeItem(DRAFT_KEY);}catch{}updateMainAction();}
++    try {
++      if(hasDraftChanges(draft)){localStorage.setItem(DRAFT_KEY,JSON.stringify(draft));retainedDraft=copy(draft);}
++      else if(!retainedDraft||retainedDraft.loanId===draft?.loanId){localStorage.removeItem(DRAFT_KEY);retainedDraft=null;}
++      updateMainAction();return true;
++    } catch {formError('草稿尚未儲存到這部裝置。請保留這個畫面，再試一次儲存。');return false;}
++  }
++  function clearDraft() {draft=null;retainedDraft=null;try{localStorage.removeItem(DRAFT_KEY);}catch{}updateMainAction();}
+   function heading(title,eyebrow='') {return '<div class="dialog-header"><div class="dialog-heading">'+(eyebrow?'<p class="dialog-eyebrow">'+esc(eyebrow)+'</p>':'')+'<h2 id="dialog-title">'+esc(title)+'</h2></div><button type="button" class="icon-button" data-action="close-dialog" aria-label="關閉">'+xIcon+'</button></div>';}
+   const messageHTML='<p id="form-error" class="dialog-message" role="alert" hidden></p>';
+   function openModal(html,mode,focus) {
+@@ -170,14 +181,16 @@
+     if(!dialog.open)focusReturn=document.activeElement;
+     modalMode=mode;dialog.dataset.mode=mode;dialog.innerHTML=html;
+     if(!dialog.open)dialog.showModal();
+-    requestAnimationFrame(()=>{(focus?$(focus):$('#dialog-title'))?.focus();});
++    const initialFocus=document.activeElement,target=focus?$(focus):$('#dialog-title');
++    requestAnimationFrame(()=>{if(dialog.open&&document.activeElement===initialFocus)target?.focus();});
+   }
+   function closeModal() {
+     const dialog=$('#editor');if(!dialog.open)return;
+     dialog.close();modalMode='';selectedLoan=null;
+-    requestAnimationFrame(()=>{if(focusReturn?.isConnected)focusReturn.focus();else $('#main-action').focus();});
+-  }
+-  function requestClose() {if(modalMode==='borrow'){captureDraft();saveDraft();}closeModal();}
++    const closedFocus=document.activeElement,returnTo=focusReturn;
++    requestAnimationFrame(()=>{if(dialog.open||document.activeElement!==closedFocus)return;if(returnTo?.isConnected)returnTo.focus();else $('#main-action').focus();});
++  }
++  function requestClose() {if(modalMode==='borrow'){captureDraft();if(!saveDraft())return;draft=retainedDraft?copy(retainedDraft):null;}closeModal();}
+   function captureDraft() {
+     if(modalMode!=='borrow'||!draft||!$('#borrower'))return;
+     draft.borrower=$('#borrower').value;draft.borrowedAt=$('#borrowed-at').value;draft.dueAt=$('#due-at').value;draft.note=$('#loan-note').value;
+@@ -346,6 +359,7 @@
+     if(action==='confirm-import'&&importData){if(saveData(copy(importData))){clearDraft();query='';onlyDue=false;showArchived=false;updateURL();finish('已匯入 '+importData.gear.length+' 件器材與 '+importData.loans.length+' 筆借用');importData=null;}}
+   });
+   window.addEventListener('popstate',()=>{parseURL();render();});
++  if(draft&&!hasDraftChanges(draft))clearDraft();
+   parseURL();render();if(readError)showFeedback(readError,false,true);
+   if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+ })();
+--- docs/studies/plain-brief-gear/refinement-2/app/styles.css
++++ docs/studies/plain-brief-gear/refinement-3/app/styles.css
+@@ -82,3 +82,7 @@
+ /* Let the heading and its actions use their content width before wrapping. */
+ .page-heading h1{flex:1 1 max-content;max-width:100%;overflow-wrap:anywhere}
+ .heading-actions{margin-left:auto;max-width:100%;flex-wrap:wrap}
++
++/* The existing record title is an action, distinct from the adjacent borrower text. */
++.object-link .gear-name{color:#355d40;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:#82977f}
++.object-link:hover .gear-name,.object-link:focus-visible .gear-name{text-decoration-thickness:2px;text-decoration-color:currentColor}

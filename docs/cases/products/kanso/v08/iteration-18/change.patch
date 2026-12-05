@@ -1,0 +1,209 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -3184,13 +3184,33 @@
+   const allLoadedSelected =
+     selecting && sorted.length > 0 && sorted.every((note) => selected.has(note.id));
+   const tutorial = tutorialLessons[tutorialIndex];
+-  const rowHeight = sourceList ? 60 : 82,
++  const [measuredRowHeight, setMeasuredRowHeight] = useState(0);
++  const rowHeight = Math.max(sourceList ? 60 : 82, measuredRowHeight),
+     start = Math.max(0, Math.floor(scrollTop / rowHeight) - 4),
+     visible = sorted.slice(
+       start,
+       start + Math.ceil(listHeight / rowHeight) + 8,
+     ),
+     currentNotebook = active ? booksById.get(active.notebook_id) : undefined;
++  useLayoutEffect(() => {
++    const list = listRef.current;
++    if (!list) return;
++    const copies = Array.from(list.querySelectorAll<HTMLElement>(".note-row-copy"));
++    const measure = () => {
++      const height = Math.ceil(Math.max(sourceList ? 60 : 82, ...copies.map(copy => {
++        const style = getComputedStyle(copy.closest(".note-open")!);
++        return copy.getBoundingClientRect().height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
++      })));
++      if (height === rowHeight) return;
++      const index = Math.floor(list.scrollTop / rowHeight);
++      if (sorted[index]) scrollAnchor.current = { id: sorted[index].id, top: list.scrollTop, inset: list.scrollTop - index * rowHeight };
++      setMeasuredRowHeight(height);
++    };
++    const observer = new ResizeObserver(measure);
++    copies.forEach(copy => observer.observe(copy));
++    measure();
++    return () => observer.disconnect();
++  }, [sourceList, visible[0]?.id, visible.length, rowHeight]);
+   const trail: TrailItem[] = [];
+   if (active) {
+     const ownFolder = booksByPage.get(active.id);
+@@ -3213,7 +3233,7 @@
+     if (!anchor || !list || list.scrollTop !== anchor.top) return;
+     const index = sorted.findIndex((note) => note.id === anchor.id);
+     if (index >= 0) list.scrollTop = index * rowHeight + anchor.inset;
+-  }, [sorted]);
++  }, [sorted, rowHeight]);
+   useEffect(() => {
+     const id = active?.id;
+     if (!id || graph) return;
+--- a/src/components/CanvasEditor.tsx
++++ b/src/components/CanvasEditor.tsx
+@@ -326,10 +326,10 @@
+   const workspaceNotes = useRef(notes);
+   workspaceNotes.current = notes;
+   const initial = useRef<any>(null);
+-  const restoredViewport = useRef(false);
+   const restoredSelection = useRef<Record<string, boolean>>({});
+   const restoredGroups = useRef<Record<string, boolean>>({});
+   const restoredViewportSize = useRef<{ width: number; height: number } | null>(null);
++  const cameraViewportSize = useRef<{ width: number; height: number } | null>(null);
+   const manualViewport = useRef(false);
+   const pointerViewport = useRef<{ scrollX: number; scrollY: number; zoom: number } | null>(null);
+   const localOrigin = useRef({});
+@@ -343,7 +343,6 @@
+       const restoredElements = readableStickyText(restoreElements(structuredClone(Array.from(elements.values())), null));
+       try {
+         const saved = localStorage.getItem("kanso-canvas-view-" + note.id);
+-        restoredViewport.current = Boolean(saved);
+         const { manual = false, viewportWidth, viewportHeight, selectedElementIds = {}, ...viewport } = JSON.parse(saved || "{}");
+         restoredSelection.current = selectedElementIds;
+         // Older saved views kept only element IDs. Recover a whole native group
+@@ -354,6 +353,7 @@
+             .map(group => [group, true]),
+         );
+         restoredViewportSize.current = viewportWidth && viewportHeight ? { width: viewportWidth, height: viewportHeight } : null;
++        cameraViewportSize.current = restoredViewportSize.current;
+         manualViewport.current = manual;
+         savedView = { ...viewport, selectedElementIds, selectedGroupIds: restoredGroups.current };
+       } catch {}
+@@ -454,6 +454,7 @@
+     const [x1, y1, x2, y2] = getCommonBounds(content);
+     const zoom = keepZoom ? drawing.getAppState().zoom.value
+       : Math.max(0.1, Math.min(1, (width - 32) / Math.max(1, x2 - x1), (height - 32) / Math.max(1, y2 - y1)));
++    cameraViewportSize.current = { width, height };
+     drawing.updateScene({ appState: {
+       zoom: { value: zoom },
+       scrollX: width / (2 * zoom) - (x1 + x2) / 2,
+@@ -484,6 +485,7 @@
+     // text at least 14 px. Taller cards retain their readable size and can pan.
+     manualViewport.current = true;
+     readViewportSize.current = { width: host.clientWidth, height: host.clientHeight };
++    cameraViewportSize.current = readViewportSize.current;
+     flushSync(() => drawing.updateScene({ appState: {
+       zoom: { value: zoom },
+       scrollX: host.clientWidth / (2 * zoom) - (x1 + x2) / 2,
+@@ -517,23 +519,49 @@
+           scrollY = nextHeight / (2 * zoom) - cy;
+         }
+       }
++      const scene = drawing.getSceneElements();
++      const intersects = (element: any, x: number, y: number, w: number, h: number) => {
++        const [left, top, right, bottom] = getCommonBounds([element]);
++        return (right + x) * zoom > 0 && (left + x) * zoom < w
++          && (bottom + y) * zoom > 0 && (top + y) * zoom < h;
++      };
++      const previouslyVisible = scene.filter((element: any) => intersects(element, state.scrollX, state.scrollY, previousWidth, previousHeight));
++      if (previouslyVisible.length && !scene.some((element: any) => intersects(element, scrollX, scrollY, nextWidth, nextHeight))) {
++        const [x1, y1, x2, y2] = getCommonBounds(previouslyVisible);
++        scrollX = nextWidth / (2 * zoom) - (x1 + x2) / 2;
++        scrollY = nextHeight / (2 * zoom) - (y1 + y2) / 2;
++      }
++      cameraViewportSize.current = { width: nextWidth, height: nextHeight };
+       drawing.updateScene({ appState: { scrollX, scrollY }, captureUpdate: CaptureUpdateAction.NEVER });
+     };
+-    let frame = requestAnimationFrame(() => {
++    let initialized = false;
++    const restoreCamera = () => {
++      const content = drawing.getSceneElements();
++      // The API can arrive before initialData. Frame the restored native scene.
++      if (!content.length) return;
++      initialized = true;
+       if (Object.keys(restoredSelection.current).length) {
+         drawing.updateScene({ appState: { selectedElementIds: restoredSelection.current, selectedGroupIds: restoredGroups.current }, captureUpdate: CaptureUpdateAction.NEVER });
+       }
+       const saved = restoredViewportSize.current;
+       const resized = saved && (Math.abs(saved.width - width) > 1 || Math.abs(saved.height - height) > 1);
+-      if (!restoredViewport.current || (!manualViewport.current && (!saved || resized))) {
+-        const content = drawing.getSceneElements(), state = drawing.getAppState();
++      if (!manualViewport.current) {
++        const state = drawing.getAppState();
+         const selected = content.filter((el: any) => state.selectedElementIds[el.id] || restoredSelection.current[el.id]);
+         fit(selected.length ? selected : content);
+       } else if (manualViewport.current && saved && resized) {
+         // Excalidraw can expose its API before applying initialData. Restore
+         // from the saved camera, not that transient zero-scroll state.
+         preserveCenter(saved.width, saved.height, width, height, initial.current.appState);
+-      }
++      } else {
++        cameraViewportSize.current = { width, height };
++      }
++    };
++    let frame = requestAnimationFrame(restoreCamera);
++    const stopInitial = drawing.onChange(() => {
++      if (initialized) return;
++      cancelAnimationFrame(frame);
++      frame = requestAnimationFrame(restoreCamera);
+     });
+     const observer = new ResizeObserver(() => {
+       const nextWidth = host.clientWidth, nextHeight = host.clientHeight;
+@@ -543,6 +571,7 @@
+       frame = requestAnimationFrame(() => {
+         width = nextWidth;
+         height = nextHeight;
++        if (!initialized) { restoreCamera(); return; }
+         const framed = readViewportSize.current;
+         readViewportSize.current = null;
+         // ReadCard has already positioned the new reading surface.
+@@ -559,7 +588,7 @@
+       });
+     });
+     observer.observe(host);
+-    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
++    return () => { stopInitial(); observer.disconnect(); cancelAnimationFrame(frame); };
+   }, [drawing]);
+   function persistViewport(state: any) {
+     setLocalPreference("kanso-canvas-view-" + note.id, JSON.stringify({
+@@ -567,7 +596,9 @@
+       currentItemStrokeColor: state.currentItemStrokeColor, currentItemStrokeWidth: state.currentItemStrokeWidth,
+       currentItemRoughness: state.currentItemRoughness,
+       selectedElementIds: state.selectedElementIds, selectedGroupIds: state.selectedGroupIds, editingGroupId: state.editingGroupId,
+-      viewportWidth: stage.current?.clientWidth || state.width, viewportHeight: stage.current?.clientHeight || state.height,
++      // Save the dimensions belonging to this camera. A pagehide between
++      // resize and its animation frame must retain the previous world center.
++      viewportWidth: cameraViewportSize.current?.width || state.width, viewportHeight: cameraViewportSize.current?.height || state.height,
+     }));
+   }
+   function finishViewportGesture() {
+--- a/src/components/active-workspace.css
++++ b/src/components/active-workspace.css
+@@ -65,8 +65,8 @@
+ }
+ 
+ .mobile-tabs-trigger > .mobile-current-title { display:none; }
+-/* The existing tab control carries identity when a short canvas needs height. */
+-@media (max-width:760px) and (max-height:450px) {
++/* The existing tab control carries canvas identity and preserves its workspace. */
++@media (max-width:760px) {
+  .content-workspace .note-primary .kind-canvas > .document-heading { display:none; }
+  .content-toolbar .tab-area.has-canvas { min-width:0; }
+  .content-toolbar .tab-area.has-canvas .mobile-tabs-trigger { width:100%; min-width:0; justify-content:flex-start; }
+--- a/src/workspace-modern.css
++++ b/src/workspace-modern.css
+@@ -463,3 +463,19 @@
+ .notes-pane .note-row>.list-icon-edit{position:absolute;inset-inline-start:9px;inset-block-start:50%;transform:translateY(-50%);z-index:2;width:30px;height:34px;display:grid;place-items:center;padding:3px;cursor:pointer;border-radius:6px}
+ .notes-pane .note-row>.list-icon-edit:hover,.notes-pane .note-row>.list-icon-edit:focus-visible{background:var(--hover)}
+ .notes-pane .note-row>.list-icon-edit .note-icon-image{width:20px;height:20px;object-fit:contain}
++
++/* Text enlargement grows controls and virtual rows instead of overlapping them. */
++.sidebar { container:sidebar / inline-size; }
++.sidebar .brand { block-size:auto; min-block-size:52px; }
++.sidebar .new-note-control { align-items:stretch; }
++.sidebar .new-note-control > .primary-button,.sidebar .new-kind-toggle { block-size:auto; min-block-size:36px; }
++.sidebar .new-note-control > .primary-button { min-inline-size:0; white-space:normal; }
++.notes-pane .list-header { block-size:auto; min-block-size:52px; }
++.notes-pane .list-search { block-size:auto; min-block-size:34px; }
++.notes-pane .note-row-meta { flex-wrap:wrap; }
++.notes-pane .note-row-meta time { white-space:nowrap; }
++@container sidebar (max-width:12em) {
++ .sidebar .workspace-search kbd { display:none; }
++ .sidebar .new-note-control > .primary-button { padding-inline:4px; gap:0; white-space:nowrap; letter-spacing:-.02em; }
++ .sidebar .new-note-control > .primary-button > svg { display:none; }
++}

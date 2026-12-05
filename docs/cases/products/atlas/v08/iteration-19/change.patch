@@ -1,0 +1,130 @@
+--- a/apps/web/src/components/TodayOverview.css
++++ b/apps/web/src/components/TodayOverview.css
+@@ -153,3 +153,43 @@
+ @container workspace (min-width:52.001rem) {
+  .overview-block-grid.has-dashboard-composition>[data-overview-block=workout]:has(.today-workout.is-unplanned) { grid-row:span 2; }
+ }
++
++/* Keep enlarged labels intact and let metric columns follow their text. */
++.today-heading-identity { min-inline-size:0; }
++.today-heading-identity h1 { white-space:nowrap; }
++.today-workout-heading { flex-wrap:wrap; }
++.today-workout-heading > svg,.today-workout-status { flex:none; }
++.today-workout-status { white-space:nowrap; }
++.today-energy { grid-template-columns:repeat(auto-fit,minmax(min(100%,9em),1fr)); column-gap:1rem; }
++.today-energy a > span { min-inline-size:0; }
++.today-energy > a:nth-child(2) { padding-inline-start:0; border-inline-start:0; }
++@container workspace (max-width:52rem) {
++ .today-heading { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 8px; margin-block-end:12px; }
++ .today-heading-identity { display:contents; }
++ .today-heading-identity h1 { grid-column:1; grid-row:1; }
++ .today-heading-identity time { grid-column:1/-1; grid-row:2; }
++ .today-heading-actions { grid-column:2; grid-row:1; }
++ .today-heading .today-heading-actions :is(.btn.icon,.page-coach-anchor .btn.icon.page-coach-button) { inline-size:44px; min-inline-size:44px; block-size:44px; min-block-size:44px; padding:8px; }
++ .today-workout-heading { gap:4px; }
++ .today-workout-heading > svg { display:none; }
++ .today-workout-heading > a { inline-size:44px; block-size:44px; min-block-size:44px; }
++ .today-workout-heading > a.today-workout-context { inline-size:auto; padding-inline:4px; }
++ .today-heading-identity time { white-space:normal; }
++ .today-workout { padding:14px 16px; }
++ .today-workout h2 { order:1; margin:8px 0; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
++ .today-workout > .btn.primary { order:2; min-block-size:44px; padding:10px 12px; margin-block:4px 12px; }
++ .today-workout-progress { order:3; }
++ .today-workout-advice { order:4; }
++ .today-workout-preview { order:5; margin-block-end:0; }
++ .today-plan-list { order:6; }
++}
++@container workspace (max-width:17em) {
++ .today-workout-heading > a.today-workout-context { display:none; }
++}
++@container workspace (max-width:16em) {
++ .overview-block-grid.has-dashboard-composition > .overview-layout-block[data-width="3"] { grid-column:1/-1; }
++}
++@media(max-width:760px) and (max-height:450px) {
++ .today-workout h2 { -webkit-line-clamp:1; }
++ .today-heading-identity time { display:none; }
++}
+--- a/apps/web/src/pages/Journal.css
++++ b/apps/web/src/pages/Journal.css
+@@ -186,3 +186,15 @@
+  .journal-period-bar > .journal-date-controls { justify-content:center; width:100%; }
+  .journal-shell .period-nav .journal-period-label { font-size:1rem; white-space:normal; }
+ }
++
++/* Card width follows readable text; dates reserve room for their native picker. */
++.journal-shell .day-grid:not(.single) { grid-template-columns:repeat(auto-fit,minmax(min(100%,24em),1fr)); }
++.journal-shell .day-card > header { flex-wrap:wrap; }
++.journal-shell .day-card > header > div:first-child { flex:1 1 16em; }
++.journal-shell .day-card .day-actions { flex:1 1 12em; justify-content:flex-start; }
++.journal-period-bar > .journal-date-controls { min-inline-size:0; max-inline-size:100%; }
++.journal-shell .journal-date-controls input[type=date] { inline-size:12em; width:12em; max-inline-size:100%; max-width:100%; min-inline-size:0; }
++
++.journal-period-bar > .period-nav { min-inline-size:0; max-inline-size:100%; }
++.journal-period-bar > .period-nav > div { min-inline-size:0; }
++.journal-shell .period-nav p span { white-space:normal; overflow-wrap:anywhere; }
+--- a/apps/web/src/pages/Training.tsx
++++ b/apps/web/src/pages/Training.tsx
+@@ -428,13 +428,13 @@
+     return <details className="training-calendar-disclosure" ref={disclosure} onToggle={onExpanded && (event => onExpanded(event.currentTarget.open))}><summary>{c('篩選與顯示', 'Filters and view', '絞り込みと表示')}</summary>{children}</details>;
+ }
+ 
+-function WorkoutActions({ children, more, timerToggle, planReference, disabled }: { children: React.ReactNode; more: React.ReactNode; timerToggle: React.ReactNode; planReference: React.ReactNode; disabled: boolean }) {
++function WorkoutActions({ children, more, timerToggle, planReference, noteAction, disabled }: { children: React.ReactNode; more: React.ReactNode; timerToggle: React.ReactNode; planReference: React.ReactNode; noteAction: React.ReactNode; disabled: boolean }) {
+     const [expanded, setExpanded] = React.useState(false), panelId = React.useId();
+     const moreButton = React.useRef<HTMLButtonElement>(null);
+     const moreLabel = c('更多操作', 'More actions', 'その他の操作');
+     return <div className="workout-tools" onKeyDown={event => {
+         if (event.key === 'Escape' && expanded) { event.stopPropagation(); setExpanded(false); moreButton.current?.focus(); }
+-    }}><div className="workout-quick-actions" role="group" aria-label={t('訓練紀錄')}>
++    }}><div className="workout-quick-actions" role="group" aria-label={t('訓練紀錄')}>{noteAction}
+         <button type="button" ref={moreButton} className="btn text small workout-icon-action workout-more-toggle" aria-label={moreLabel} title={moreLabel} aria-expanded={expanded} aria-controls={panelId} disabled={disabled} onClick={() => setExpanded(value => !value)}><Icon name="more" size={22}/></button>
+     </div><div className="workout-secondary-actions" id={panelId} hidden={!expanded}>{children}{planReference}{timerToggle}{more}</div></div>;
+ }
+@@ -1013,9 +1013,10 @@
+                 {session.data.status === 'completed' && recordedSets > 0 && <Button kind="text small workout-summary-toggle" disabled={disabled} onClick={() => ctx.modal(c('訓練摘要', 'Workout summary', 'トレーニング概要'), <WorkoutProgress ctx={ctx} session={session} compact/>)}>{c('訓練摘要', 'Summary', '概要')}</Button>}
+                 <RestTimer key={ctx.user.id + ':' + (ctx.privacyGeneration || 0) + ':' + session.id} ctx={ctx} session={session} blocks={sessionBlocks} renderToggle={timerToggle => <WorkoutActions disabled={disabled} timerToggle={timerToggle}
+                     planReference={<WorkoutPlanReference ctx={ctx} date={session.data.date} session={session} disabled={disabled}/>}
++                    noteAction={<Button kind="text small workout-icon-action" disabled={disabled} aria-label={c('當日筆記與訓練設定', 'Workout notes and settings', '当日のメモと設定')} title={c('當日筆記與訓練設定', 'Workout notes and settings', '当日のメモと設定')} onClick={() => ctx.modal(c('訓練設定', 'Workout settings', 'トレーニング設定'), <SessionForm ctx={ctx} row={session} focusNote/>)}><Icon name="edit" size={18}/></Button>}
+                     more={<>{session.data.status === "active" && !linkedActivity && <Button kind="text small" disabled={disabled} onClick={() => this.saveSession(session, "finish")}>{c("結束訓練", "Finish workout", "トレーニングを終了")}</Button>}<nav className="session-health-links" aria-label={c('當日紀錄','Records for this day','当日の記録')}><a href={'#/body/recovery?date='+session.data.date}>{t('恢復')}</a><a href={'#/body/activity?date='+session.data.date}>{t('活動與心率')}</a><a href={'#/nutrition?date='+session.data.date}>{t('飲食')}</a></nav><ShareTrainingButton ctx={ctx} sessionIds={[session.id]}/><TrainingMediaButton ctx={ctx} target={session} disabled={disabled}/><Button kind="text small" disabled={disabled} onClick={() => ctx.modal(c('複製訓練', 'Copy workout', 'トレーニングをコピー'), <WorkoutCopyForm ctx={ctx} source={session} onCreated={this.selectSession} readBlockSets={this.readEditorSets}/>)}>{c('複製這次訓練', 'Copy this workout', 'このトレーニングをコピー')}</Button><Button kind="text small" disabled={disabled || !sessionBlocks.length} onClick={() => { try { const planId = id(), virtual = { ...session, kind: 'plans' as const, id: planId, revision: 0, data: { name: sessionDisplayName(session.data) || c('訓練模板', 'Workout template', 'トレーニングテンプレート'), sourceRefs: [{ kind: 'sessions', id: session.id, revision: session.revision }], restSeconds: session.data.restSeconds, note: session.data.note || '' } }; ctx.modal(c('保存常用模板', 'Save workout template', 'テンプレートを保存'), <PlanForm ctx={ctx} row={virtual} version={{ ...session, kind: 'plan_versions', id: id(), revision: 0, data: { planId, version: 0, targets: sessionTemplateTargets(ctx.rows, session, this.readEditorSets), restSeconds: session.data.restSeconds } }}/>); } catch (error: any) { ctx.toast(error.message); } }}>{c('保存為模板', 'Save as template', 'テンプレートとして保存')}</Button>{(session.data.intent === 'competition' || session.data.competition) && <Button kind="text small" disabled={disabled} onClick={() => ctx.modal(c('比賽三把與成績', 'Meet attempts and results', '大会の試技・成績'), <CompetitionForm ctx={ctx} session={session}/>)}>{c('比賽三把／GL', 'Meet attempts / GL', '大会試技／GL')}</Button>}</>}>
+                     <Button kind="danger small" disabled={disabled} aria-label={t('刪除訓練')} title={t('刪除訓練')} onClick={() => this.removeSession(session)}><Icon name="trash" size={18}/>{t('刪除訓練')}</Button>
+-                    <Button kind="text small" disabled={disabled} aria-label={c('日期與訓練目的', 'Date and intent', '日付・目的')} title={c('日期與訓練目的', 'Date and intent', '日付・目的')} onClick={() => ctx.modal(c('訓練設定', 'Workout settings', 'トレーニング設定'), <SessionForm ctx={ctx} row={session}/>)}><Icon name="calendar" size={18}/>{t('訓練設定')}</Button>
++                    
+                 </WorkoutActions>}/></div>
+                 {this.state.saveError && <div className="error-box" role="alert">{t(this.state.saveError)}{this.failedChange?.session.id === session.id && <Button kind="text small" disabled={!!this.changeRequest} onClick={() => { const failed = this.failedChange; if (failed) void this.changeExercise(failed.session, failed.block, failed.exerciseId).catch(() => {}); }}>{t('重試')}</Button>}{this.failedRemoval?.session.id === session.id && <Button kind="text small" disabled={disabled} onClick={() => { const failed = this.failedRemoval; if (failed) void this.removeBlock(failed.session, failed.block, true); }}>{t('重試')}</Button>}</div>}
+                 {this.state.finishingSessionId === session.id && activityControl?.pending?.sessionId === session.id && <p role="status">{c('各組已儲存，等待活動結束確認…', 'Sets saved. Waiting for the activity to finish…', 'セットを保存しました。活動の終了を確認中…')}</p>}
+--- a/apps/web/src/components/WorkoutForm.tsx
++++ b/apps/web/src/components/WorkoutForm.tsx
+@@ -15,14 +15,14 @@
+ import { WorkoutCalendar } from './WorkoutCalendar.tsx';
+ import './WorkoutForm.css';
+ 
+-interface SessionFormProps { ctx: UIContext; row?: RecordRow; initialDate?: string; onCreated?: (session: RecordRow) => void; }
++interface SessionFormProps { ctx: UIContext; row?: RecordRow; initialDate?: string; onCreated?: (session: RecordRow) => void; focusNote?: boolean; }
+ type PendingPlan = { userId: string; planId: string; sessionId: string; operations: { kind: string; data: Record<string, any> }[] };
+ 
+ function sessionTime(data: Record<string, any>, timezone: string) {
+     return typeof data.startAt === 'string' && Number.isFinite(Date.parse(data.startAt)) ? localInZone(data.startAt, timezone).slice(11) : '';
+ }
+ 
+-export function SessionForm({ ctx, row, initialDate, onCreated }: SessionFormProps) {
++export function SessionForm({ ctx, row, initialDate, onCreated, focusNote = false }: SessionFormProps) {
+     const [intent, setIntent] = React.useState(row?.data.intent || 'training'), [duration, setDuration] = React.useState(row?.data.durationSeconds == null ? '' : String(row.data.durationSeconds / 60));
+     const initialDisplayName = React.useRef(sessionDisplayName(row?.data));
+     const [name, setName] = React.useState(initialDisplayName.current);
+@@ -129,6 +129,7 @@
+         <fieldset className="workout-form-fields" disabled={fieldsLocked}>
+             {!row && <label className="field"><span>{t('訓練模板')}</span><select aria-label={t('訓練模板')} name="planId" value={planId} onChange={event => { readyRef.current = !event.target.value; setReady(!event.target.value); setPlanId(event.target.value); setError(''); setPending(null); }}><option value="">{t('空白訓練')}</option>{plans.map(({ plan }) => <option key={plan.id} value={plan.id}>{plan.data.name}</option>)}</select></label>}
+             <label className="field"><span>{t('訓練名稱（選填）')}</span><input name="name" value={name} maxLength={160} onChange={event => setName(event.target.value)}/></label>
++            {row && <label className="field"><span>{t('當日筆記')}</span><textarea name="note" rows={5} autoFocus={focusNote} value={note} onChange={event => setNote(event.target.value)}/></label>}
+             <div className="form-grid"><label>{c('當次訓練目的', 'Session intent', '今回の目的')}<select aria-label={c('當次訓練目的', 'Session intent', '今回の目的')} value={intent} onChange={event => setIntent(event.target.value)}>{[['training', c('一般訓練', 'Training', '通常のトレーニング')], ['casual', c('輕鬆活動', 'Casual activity', '気軽な運動')], ['deload', c('減量週', 'Deload', 'ディロード')], ['test', c('測試', 'Test', 'テスト')], ['competition', c('比賽', 'Competition', '大会')], ['recovery', c('恢復', 'Recovery', '回復')], ['rest', c('休息', 'Rest', '休養')]].map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label><label>{c('訓練總時間（分鐘，可留空）', 'Duration (minutes, optional)', '所要時間（分、任意）')}<input type="number" min="0" max="10080" step="any" value={duration} onChange={event => setDuration(event.target.value)}/></label></div><div className="workout-form-date">
+                 <label className="field"><span>{t('日期')}</span><input type="date" name="date" required value={date} onChange={event => updateDate(event.target.value)}/></label>
+                 <details className="workout-form-calendar" onToggle={ctx.repo.readScopedView ? event => setCalendarOpen(event.currentTarget.open) : undefined}>
+@@ -138,7 +139,7 @@
+             </div>
+             {withTime ? <div className="workout-form-time"><label className="field"><span>{t('時間')}</span><input name="time" type="time" required value={time} onChange={event => { setTime(event.target.value); setOccurrence(''); }}/></label><Button kind="text" aria-label={t('移除時間')} onClick={() => { setWithTime(false); setTime(''); setOccurrence(''); }}><Icon name="close" size={18}/></Button></div> : <Button kind="small" onClick={() => setWithTime(true)}><Icon name="clock" size={18}/>{t('新增時間')}</Button>}
+             {repeatedTime && <label className="field workout-form-occurrence"><span>{t('時間出現兩次')}</span><select aria-label={t('時間出現兩次')} name="occurrence" value={occurrence} required onChange={event => setOccurrence(event.target.value)}><option value="">{t('選擇時段')}</option><option value="earlier">{t('較早')}</option><option value="later">{t('較晚')}</option></select></label>}
+-            {row && <details className="workout-form-details"><summary>{t('其他設定')}</summary><Field label={t('訓練週期')} name="trainingBlockId" value={trainingBlockId} onChange={(event: React.ChangeEvent<HTMLSelectElement>) => setTrainingBlockId(event.target.value)} options={[["", t('不指定')], ...ctx.rows.filter(item => item.kind === 'training_blocks' && item.userId === ctx.user.id && !item.deletedAt).map(item => [item.id, item.data.name])]}/><label className="field"><span>{t('當日筆記')}</span><textarea name="note" value={note} onChange={event => setNote(event.target.value)}/></label></details>}
++            {row && <details className="workout-form-details"><summary>{t('其他設定')}</summary><Field label={t('訓練週期')} name="trainingBlockId" value={trainingBlockId} onChange={(event: React.ChangeEvent<HTMLSelectElement>) => setTrainingBlockId(event.target.value)} options={[["", t('不指定')], ...ctx.rows.filter(item => item.kind === 'training_blocks' && item.userId === ctx.user.id && !item.deletedAt).map(item => [item.id, item.data.name])]}/></details>}
+         </fieldset>
+         {error && <p className="error-box" role="alert">{t(error)}</p>}
+         <div className="workout-form-actions"><Button type="submit" kind="primary" disabled={busy || !ready}>{t(busy ? row ? '儲存中…' : '建立中…' : row ? '儲存' : '建立')}</Button><Button disabled={busy} onClick={ctx.close}>{t('取消')}</Button></div>

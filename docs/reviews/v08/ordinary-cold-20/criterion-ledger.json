@@ -1,0 +1,372 @@
+{
+  "reviewer": "ordinary-cold-20",
+  "firstVerdictFreezeAt": "2026-12-05T10:57:21.945Z",
+  "rubricFrozenAt": "2026-12-05T10:37:30.974Z",
+  "weights": {
+    "visual": 18,
+    "intuitive": 18,
+    "spatial": 14,
+    "robustness": 24,
+    "durable": 26
+  },
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      1024,
+      900
+    ],
+    [
+      390,
+      640
+    ],
+    [
+      320,
+      568
+    ],
+    [
+      390,
+      420
+    ]
+  ],
+  "doubleFontViewport": [
+    390,
+    640
+  ],
+  "scores": {
+    "A": {
+      "visual": 16,
+      "intuitive": 16,
+      "spatial": 12,
+      "robustness": 20,
+      "durable": 24,
+      "total": 88,
+      "adopt": "Yes",
+      "worldClass": "No"
+    },
+    "P": {
+      "visual": 16,
+      "intuitive": 17,
+      "spatial": 13,
+      "robustness": 20,
+      "durable": 23,
+      "total": 89,
+      "adopt": "Yes",
+      "worldClass": "No"
+    },
+    "G": {
+      "visual": 14,
+      "intuitive": 17,
+      "spatial": 12,
+      "robustness": 22,
+      "durable": 26,
+      "total": 91,
+      "adopt": "Yes",
+      "worldClass": "Yes"
+    },
+    "H": {
+      "visual": 16,
+      "intuitive": 16,
+      "spatial": 10,
+      "robustness": 20,
+      "durable": 13,
+      "total": 75,
+      "adopt": "No for ongoing notebook",
+      "worldClass": "No"
+    }
+  },
+  "criteria": [
+    {
+      "candidate": "A",
+      "criterion": "visual",
+      "earned": 16,
+      "of": 18,
+      "reason": "Distinctive paper/green/rust coffee identity, serif detail hierarchy, useful recipe metrics. Long card still composed; list and transient notice height cost remains.",
+      "evidence": [
+        "A-first-desktop.png",
+        "A-long-saved-desktop.png"
+      ]
+    },
+    {
+      "candidate": "A",
+      "criterion": "intuitive",
+      "earned": 16,
+      "of": 18,
+      "reason": "Create, optional recipe, retain/resume, repeat and archive/undo are clear. Unannounced 3000-character input boundary interrupts writing.",
+      "testIds": [
+        "A-draft-cancel",
+        "A-continue-save",
+        "A-edit-limit-cancel",
+        "A-repeat-export-open-corrected",
+        "A-archive-P-open"
+      ]
+    },
+    {
+      "candidate": "A",
+      "criterion": "spatial",
+      "earned": 12,
+      "of": 14,
+      "reason": "Useful master/detail and mobile single pane; long titles and save notices consume list/detail height.",
+      "evidence": [
+        "A-first-desktop.png",
+        "A-long-390x640.png",
+        "A-long-320x568.png"
+      ]
+    },
+    {
+      "candidate": "A",
+      "criterion": "robustness",
+      "earned": 20,
+      "of": 24,
+      "reason": "Five viewports no horizontal overflow and 2x footer operable; 3608-character paste truncates to 3000 mid-word. Native single-line title field hides much of long title while editing.",
+      "testIds": [
+        "A-edit-limit-cancel",
+        "A-responsive-font-keyboard"
+      ],
+      "fontRecord": "A-edit-phone-fonts.json",
+      "fontCount": 206,
+      "mismatches": 0
+    },
+    {
+      "candidate": "A",
+      "criterion": "durable",
+      "earned": 24,
+      "of": 26,
+      "reason": "Draft, discard, repeat, archive/undo, Save, reload, offline and JSON round-trip work. Full initial authored text cannot fit field; revised 2737-character note reproduced exactly.",
+      "testIds": [
+        "A-export-fresh-offline",
+        "A-fresh-exact-readback"
+      ],
+      "download": "A-notebook--aftertaste-2026-12-05.json"
+    },
+    {
+      "candidate": "P",
+      "criterion": "visual",
+      "earned": 16,
+      "of": 18,
+      "reason": "Warm, composed class/roster surface with restrained hierarchy and useful status differentiation.",
+      "evidence": [
+        "P-first-desktop.png",
+        "P-long-roster-desktop.png"
+      ]
+    },
+    {
+      "candidate": "P",
+      "criterion": "intuitive",
+      "earned": 17,
+      "of": 18,
+      "reason": "Create, Return/reopen, enrolment and full-capacity waitlist work. Explicit promotion, Undo and cancelled-enrolment restore are understandable.",
+      "testIds": [
+        "P-create-return",
+        "P-create-continue-enrol",
+        "P-cancel-enrolment",
+        "P-promote-undo",
+        "P-responsive-backup-open"
+      ]
+    },
+    {
+      "candidate": "P",
+      "criterion": "spatial",
+      "earned": 13,
+      "of": 14,
+      "reason": "Dense, readable roster and economical status/actions; single detail pane on mobile.",
+      "evidence": [
+        "P-first-desktop.png",
+        "P-long-320x568.png"
+      ]
+    },
+    {
+      "candidate": "P",
+      "criterion": "robustness",
+      "earned": 20,
+      "of": 24,
+      "reason": "Full bilingual content is retained and all viewports fit. Long participant note has a clamped roster excerpt with no obvious expand action; full reading goes through Edit. Long course description consumes initial 2x modal space, while footer remains operable and Tab cycles within form.",
+      "testIds": [
+        "P-enrol-font-waitlist",
+        "P-edit-readback",
+        "P-responsive-backup-open"
+      ],
+      "fontRecord": "P-enrol-phone-fonts.json",
+      "fontCount": 91,
+      "mismatches": 0
+    },
+    {
+      "candidate": "P",
+      "criterion": "durable",
+      "earned": 23,
+      "of": 26,
+      "reason": "Create/edit/cancel/promote/undo/restore persist; actual JSON and CSV downloads; fresh confirmed import exactly restores 3608-character note and edited phone. Offline reload fails with ERR_INTERNET_DISCONNECTED.",
+      "testIds": [
+        "P-export-fresh-offline",
+        "P-fresh-confirm-complete",
+        "P-roster-G-open"
+      ],
+      "download": "P-workshop--土間-課程資料-2026-12-05.json"
+    },
+    {
+      "candidate": "G",
+      "criterion": "visual",
+      "earned": 14,
+      "of": 18,
+      "reason": "Coherent, restrained camera/green visual language and professional readable tables. Less distinctive composition than the strongest first screens.",
+      "evidence": [
+        "G-first-desktop.png",
+        "G-saved-desktop.png"
+      ]
+    },
+    {
+      "candidate": "G",
+      "criterion": "intuitive",
+      "earned": 17,
+      "of": 18,
+      "reason": "Inline equipment creation, obvious retain/resume and clear return state. Cancel return preserves current loan; history and catalogue agree.",
+      "testIds": [
+        "G-create-close",
+        "G-continue-font-save",
+        "G-edit-close",
+        "G-edit-resume-stable-font",
+        "G-return-cancel-complete-backup",
+        "G-fresh-complete-offline"
+      ]
+    },
+    {
+      "candidate": "G",
+      "criterion": "spatial",
+      "earned": 12,
+      "of": 14,
+      "reason": "Economical populated rows and direct primary action; generous header/search spacing and very tall selected long-name equipment at 2x cost space.",
+      "evidence": [
+        "G-saved-desktop.png",
+        "G-edit-stable-2x.png"
+      ]
+    },
+    {
+      "candidate": "G",
+      "criterion": "robustness",
+      "earned": 22,
+      "of": 24,
+      "reason": "Long names/body retained; five viewports fit; keyboard reaches controls; exact 2x fixed-footer edit is usable with substantial internal scrolling.",
+      "testIds": [
+        "G-responsive-detail",
+        "G-edit-resume-stable-font"
+      ],
+      "fontRecord": "G-edit-stable-fonts.json",
+      "fontCount": 82,
+      "mismatches": 0,
+      "initialFontRecord": "G-loan-phone-fonts.json",
+      "initialFontCount": 81
+    },
+    {
+      "candidate": "G",
+      "criterion": "durable",
+      "earned": 26,
+      "of": 26,
+      "reason": "Full draft, amended draft, save/reload, cancellation/return, offline and actual backup fresh-context readback all succeed with original full note plus edit and returned status.",
+      "testIds": [
+        "G-edit-close",
+        "G-edit-resume-stable-font",
+        "G-save-return",
+        "G-return-cancel-complete-backup",
+        "G-export-fresh-import",
+        "G-fresh-complete-offline"
+      ],
+      "download": "G-equipment--jieguang-backup-2026-12-05.json"
+    },
+    {
+      "candidate": "H",
+      "criterion": "visual",
+      "earned": 16,
+      "of": 18,
+      "reason": "Confident editorial homepage, strong image/type composition and a composed desktop editor. Demo shell and editor are visually more conventional.",
+      "evidence": [
+        "H-first-desktop.png",
+        "H-editor-first.png",
+        "H-note-1440x900.png"
+      ]
+    },
+    {
+      "candidate": "H",
+      "criterion": "intuitive",
+      "earned": 16,
+      "of": 18,
+      "reason": "Actual Copy, public agent-install instructions, install exit 0 and real workspace entry work. Document/new/save/preview/outline/cross-scene work. Demo shell duplicates navigation vocabulary.",
+      "testIds": [
+        "H-home-install-responsive",
+        "H-public-stillwork-entry",
+        "H-workspace-open",
+        "H-note-create-switch-save-reload",
+        "H-preview-cross-scene"
+      ],
+      "installRecord": "H-install-terminal.json"
+    },
+    {
+      "candidate": "H",
+      "criterion": "spatial",
+      "earned": 10,
+      "of": 14,
+      "reason": "Desktop content is workable. Short mobile editor gives a small region to text after demo shell, Documents header, toolbar and footer; long title occupies first content view.",
+      "evidence": [
+        "H-open-note-390x420.png",
+        "H-open-editor-2x.png"
+      ]
+    },
+    {
+      "candidate": "H",
+      "criterion": "robustness",
+      "earned": 20,
+      "of": 24,
+      "reason": "124-character title and 3846-character body retained. Five viewports have no document overflow. Actual mobile editor input, Undo and Save work at 2x, ratios remain exact after input; long title and shell increase navigation/scroll burden.",
+      "testIds": [
+        "H-actual-mobile-editor-font",
+        "H-2x-edit-undo-keyboard-save"
+      ],
+      "fontRecord": "H-open-editor-phone-fonts.json",
+      "fontCount": 67,
+      "mismatches": 0,
+      "postInputRecord": "H-open-editor-post-input-fonts.json"
+    },
+    {
+      "candidate": "H",
+      "criterion": "durable",
+      "earned": 13,
+      "of": 26,
+      "reason": "10/10 create/edit/undo/save/cross-page; 3/6 reload continuity because offline reload fails; 0/10 transfer because no public note export/import control and fresh context contains only samples.",
+      "testIds": [
+        "H-note-create-switch-save-reload",
+        "H-popup-offline-fresh-complete"
+      ],
+      "download": null
+    }
+  ],
+  "rawSession": "../../../../evidence/v08/ordinary-cold-20/raw/session.jsonl",
+  "corrections": [
+    {
+      "test": "A-repeat-export-open",
+      "type": "reviewer assumption",
+      "outcome": "Unchanged edit closed with Keep did not create a draft. Attempted Continue timed out; next UI observation showed ordinary Add. Repeat used actual displayed control."
+    },
+    {
+      "test": "P-export-fresh-offline",
+      "type": "incomplete first import attempt",
+      "outcome": "First fresh context stopped at replacement confirmation and was closed. Next new context clicked confirmation and completed exact UI readback."
+    },
+    {
+      "test": "G-loan-phone-2x",
+      "type": "transition capture",
+      "outcome": "Initial screenshot caught entrance opacity transition. Stabilized edit screenshot after explicit wait retains original capture and supports final visual judgment."
+    },
+    {
+      "test": "H-responsive-font-edit",
+      "type": "reviewer state correction",
+      "outcome": "Resize showed document list, so first provisional editor-font files are list-state evidence. Subsequent actual mobile editor test opens the note and measures 67 elements; real textarea edit/Undo/Save verified."
+    },
+    {
+      "test": "H-offline-home-fresh",
+      "type": "reviewer tab assumption",
+      "outcome": "Open workspace opened another tab. Attempted Documents click in original homepage timed out. Following actual popup completed home roundtrip, offline and fresh-context tests."
+    }
+  ],
+  "sourceAttribution": "No source read planned or performed."
+}

@@ -1,0 +1,405 @@
+--- a/apps/web/src/components/SetLogger.tsx
++++ b/apps/web/src/components/SetLogger.tsx
+@@ -361,23 +361,23 @@
+         setError('');
+         return true;
+     }
+-    function setData(draft: Draft, row: RecordRow | undefined) {
++    function setData(draft: Draft, row: RecordRow | undefined, options: SetEntrySaveOptions = {}) {
+         const values = draft.values, tags = setTags(draft.tags);
+         const data = {
+             ...row?.data, ...Object.fromEntries((['weight', 'reps', 'seconds', 'meters'] as const).map(key => [key, draftMetric(draft, key)])),
+             sessionId: session.id, blockId: block.id, exerciseId: block.data.exerciseId, position: draft.position,
+             setKind: effectiveSetKind(values.setKind), side: values.side, effort: numberOrNull(values.effort), effortScale: values.effortScale,
+             ...(draft.prescriptionDecision ? { prescriptionDecision: draft.prescriptionDecision, prescriptionHistory: draft.prescriptionHistory || [] } : {}),
+-            note: values.note, status: values.status || 'completed', ...(tags.length || row?.data.tags !== undefined ? { tags } : {}), ...advancedSetData(values, row?.data), ...draftHandWeightData(draft, row?.data),
++            note: values.note, status: options.preservePlanned && (!row || row.data.status === 'planned') ? 'planned' : values.status || 'completed', ...(tags.length || row?.data.tags !== undefined ? { tags } : {}), ...advancedSetData(values, row?.data), ...draftHandWeightData(draft, row?.data),
+         };
+         validateTrainingMetadata('sets', data); validateTrainingPrescriptionMetadata(data); return data;
+     }
+-    async function complete(draft: Draft, row: RecordRow | undefined, explicit = false) {
++    async function complete(draft: Draft, row: RecordRow | undefined, explicit = false, options: SetEntrySaveOptions = {}) {
+         if (busy.current || !isCurrent()) return false;
+         busy.current = true; setSaving(draft.id); setError('');
+         let committed = false;
+         try {
+-            const data = setData(draft, row);
++            const data = setData(draft, row, options);
+             if (explicit) retainRecordIntent({ draft: { ...draft, ...(row ? { base: { revision: row.revision, data: row.data } } : {}) }, data, expectedRevision: row?.revision ?? 0 });
+             await ctx.write('sets', data, draft.id, false, row?.revision ?? 0);
+             committed = true;
+@@ -385,7 +385,9 @@
+             const state = current.current;
+             const drafts = state.drafts.filter(item => item.id !== draft.id);
+             const edits = { ...state.edits }; delete edits[draft.id];
+-            update({ drafts, edits });
++            // Preserve a result chosen for a future Record action in the existing input draft.
++            if (data.status === 'planned' && ['partial', 'failed'].includes(draft.values.status)) edits[draft.id] = draft;
++            update({ ...state, drafts, edits });
+             await pendingTrainingWrite(ctx.repo, metaKey);
+             if (explicit) clearRecordIntent();
+             return true;
+@@ -410,6 +412,12 @@
+             if (seconds > 0) requestRestTimer(session.id, block.id, seconds);
+         }
+         return true;
++    }
++    async function unrecordSet(draft: Draft, row: RecordRow | undefined) {
++        if (!row || row.data.status === 'planned' || disabled || busy.current || !loaded.current || !isCurrent() || !checkSyncConflicts()) return false;
++        const saved = await complete({ ...draft, values: { ...draft.values, status: 'planned' } }, row, true);
++        if (saved) recordedInputs.current.delete(draft.id);
++        return saved;
+     }
+     async function remove(draft: Draft, row: RecordRow | undefined, index: number, confirmed = false): Promise<boolean> {
+         if (disabled || busy.current || !isCurrent() || !loaded.current) return false;
+@@ -450,7 +458,7 @@
+         if (count > 5 && !confirm(t`確定要新增 ${count} 組？`)) return;
+         update(next);
+     }
+-    const localDrafts = (state?.drafts || []).filter((draft: Draft) => (draft.added || entered(draft)) && !sets.some(row => row.id === draft.id && row.data.status !== 'planned'));
++    const localDrafts = (state?.drafts || []).filter((draft: Draft) => (draft.added || entered(draft)) && !sets.some(row => row.id === draft.id));
+     const rows: { row: RecordRow | undefined; draft: Draft }[] = [
+         ...sets.map(row => ({ row, draft: state?.edits[row.id] ? state.edits[row.id] : draftFrom(row.data, row.data.position ?? 0, row.id, units) })),
+         ...localDrafts.map(draft => ({ row: undefined, draft: draft })),
+@@ -495,7 +503,7 @@
+         finally { anchorSaving.current = false; }
+     }
+     const pendingEntries = (options: SetEntrySaveOptions = {}) => [
+-        ...sets.filter(row => row.data.status === 'planned' ? !options.preservePlanned : !!current.current.edits[row.id]).map(row => ({ row, draft: current.current.edits[row.id] || draftFrom(row.data, row.data.position ?? 0, row.id, unitsRef.current) })),
++        ...sets.filter(row => row.data.status === 'planned' ? !options.preservePlanned || !!current.current.edits[row.id] : !!current.current.edits[row.id]).map(row => ({ row, draft: current.current.edits[row.id] || draftFrom(row.data, row.data.position ?? 0, row.id, unitsRef.current) })),
+         ...current.current.drafts.filter((draft: Draft) => (draft.added || entered(draft)) && !sets.some(row => row.id === draft.id && (row.data.status !== 'planned' || options.preservePlanned))).map(draft => ({ row: undefined, draft })),
+     ].sort((a, b) => a.draft.position - b.draft.position || a.draft.id.localeCompare(b.draft.id));
+     function requireReadySets() {
+@@ -515,7 +523,7 @@
+         const submittedData = new Map(staged.map(({ draft, row }) => [draft.id, stableJson(setData(draft, row))]));
+         const submitted = (draft: Draft) => submittedData.get(draft.id) === stableJson(setData(draft, originals.get(draft.id)));
+         const writes: SetEntryCommit['writes'] = staged.flatMap(({ draft, row }) => {
+-            const data = setData(draft, row), original = originals.get(draft.id);
++            const data = setData(draft, row, options), original = originals.get(draft.id);
+             return original && stableJson(original.data) === stableJson(data) ? [] : [{ kind: 'sets' as const, data, entityId: draft.id, expectedRevision: row?.revision || 0 }];
+         });
+         for (const row of storedSets) {
+@@ -525,9 +533,10 @@
+         return { writes, async acknowledge() {
+             if (!isCurrent()) return;
+             const state = current.current, drafts = state.drafts.filter(draft => !submittedData.has(draft.id)), edits = { ...state.edits };
+-            for (const [entityId, draft] of Object.entries(edits)) if (submitted(draft)) delete edits[entityId];
++            const retainResult = (draft: Draft) => options.preservePlanned && (!originals.has(draft.id) || originals.get(draft.id)!.data.status === 'planned') && ['partial', 'failed'].includes(draft.values.status);
++            for (const [entityId, draft] of Object.entries(edits)) if (submitted(draft) && !retainResult(draft)) delete edits[entityId];
+             // The captured new rows now exist. Input typed before the ACK belongs to those rows.
+-            for (const draft of state.drafts) if (submittedData.has(draft.id) && !submitted(draft) && !edits[draft.id]) edits[draft.id] = draft;
++            for (const draft of state.drafts) if (submittedData.has(draft.id) && (!submitted(draft) || retainResult(draft)) && !edits[draft.id]) edits[draft.id] = draft;
+             update({ ...state, drafts, edits, positions: state.positions === positions ? undefined : state.positions });
+             await pendingTrainingWrite(ctx.repo, metaKey);
+         } };
+@@ -551,17 +560,18 @@
+                 if (!isCurrent() || disabled || busy.current || !checkSyncConflicts()) return false;
+                 if (!loaded.current) { if (!error) setError(t('正在讀取記組資料…')); return false; }
+                 if (hasBatchInput()) { setError(t('請先恢復保留的組數。')); sectionRef.current?.querySelector<HTMLButtonElement>('.set-recover-input')?.focus(); return false; }
+-                for (const { draft } of pendingEntries(options)) {
++                for (const { draft, row } of pendingEntries(options)) {
+                     if (!setResults.some(([value]) => value === (draft.values.status || 'completed'))) { setError(t('請選擇每組的結果。')); return false; }
+                     const effort = Number(draft.values.effort);
+-                    const invalidField = trackingFields(exercise, draftUnits(draft), observedValues).find(field => !field.optional && (field.key === 'weight' && draft.values.handMode === 'pair' ? !draftHandWeights(draft) : draft.values[field.key] === ''));
++                    const planned = options.preservePlanned && (!row || row.data.status === 'planned');
++                    const invalidField = !planned && trackingFields(exercise, draftUnits(draft), observedValues).find(field => !field.optional && (field.key === 'weight' && draft.values.handMode === 'pair' ? !draftHandWeights(draft) : draft.values[field.key] === ''));
+                     if (invalidField || draft.values.effort !== '' && (!Number.isFinite(effort) || effort < 0 || effort > 10)) {
+                         setError(t('請填寫每組必要數值。RPE／RIR 可留空。'));
+                         const control = sectionRef.current?.querySelector<HTMLInputElement>(`tr[data-draft-id="${draft.id}"] input${invalidField ? `[name="${invalidField.key}"]` : ''}`);
+                         control?.focus(); return false;
+                     }
+                     const inputs = sectionRef.current?.querySelectorAll<HTMLInputElement>(`tr[data-draft-id="${draft.id}"] input`);
+-                    if (inputs && !Array.from(inputs).every(input => input.reportValidity())) return false;
++                    if (inputs && !Array.from(inputs).filter(input => !planned || input.value !== '').every(input => input.reportValidity())) return false;
+                 }
+                 setError(''); return true;
+             },
+@@ -572,7 +582,7 @@
+                 if (hasBatchInput()) throw Error(t('請先恢復保留的組數。'));
+                 await persistTrainingValue(ctx.repo, metaKey, current.current);
+                 if (!isCurrent()) throw Error(t('這次訓練已關閉。'));
+-                for (const { draft, row } of pendingEntries(options)) if (!await complete(draft, row)) throw Error(t('部分組數尚未儲存，請重試。'));
++                for (const { draft, row } of pendingEntries(options)) if (!await complete(draft, row, false, options)) throw Error(t('部分組數尚未儲存，請重試。'));
+             },
+         });
+     });
+@@ -591,9 +601,9 @@
+         return () => { disposed = true; };
+     }, [savedSetIds, !!state, ctx.repo, ctx.user.id, ctx.privacyGeneration, block.id]);
+     const recoveryCount = state?.batchCount ?? 1;
+-    const recordedCount=rows.filter(({row})=>row&&row.data.status!=='planned'&&!state?.edits[row.id]).length;
++    const recordedCount=rows.filter(({row})=>row&&row.data.status!=='planned').length;
+     const nextIndex=rows.findIndex(({row})=>!row||row.data.status==='planned'||!!state?.edits[row.id]);
+-    const foldedBlock=session.data.status==='active'&&recordedCount===rows.length&&rows.length>0&&!showRecorded;
++    const foldedBlock=session.data.status==='active'&&recordedCount===rows.length&&rows.length>0&&!showRecorded&&!Object.keys(state?.edits||{}).length;
+     return <section ref={sectionRef} className={"block-panel routine-block"+(foldedBlock?" is-recorded-block":"")} data-recorded-folded={foldedBlock} aria-label={t`${exerciseName(block.data.nameSnapshot)}記組`} aria-busy={!!saving || reading}>
+         <header><div className="set-block-heading"><ExerciseThumbnail ctx={ctx} exercise={exercise} mediaId={mediaId} playing={false}/><div className="set-block-title"><h3>{onAnalysis ? <button type="button" className="exercise-analysis-link" disabled={disabled || !!saving || !state} aria-label={strengthCopy(`分析 ${exerciseName(block.data.nameSnapshot)}`, `Analyze ${exerciseName(block.data.nameSnapshot)}`)} onClick={onAnalysis}>{exerciseName(block.data.nameSnapshot)}</button> : exerciseName(block.data.nameSnapshot)}</h3><p className="block-context">{recordedCount>0&&<button type="button" className="set-completed-toggle" aria-expanded={showRecorded} onClick={()=>setShowRecorded(value=>!value)}>{recordedCount} / {rows.length} {c('已記錄','recorded','記録済み')} <Icon name="arrow" size={12}/></button>}{[equipment ?? exercise?.data.equipment, c(rows.length + ' 組', rows.length + ' sets', rows.length + ' セット'), referenceSets.length ? t('前次') + ' ' + history!.session.data.date : ''].filter(Boolean).join(' · ')}</p></div></div>{headerAction}</header>
+         <span className="sr-only" role="status">{orderAnnouncement}</span>
+@@ -623,7 +633,7 @@
+                             <Button kind="small" disabled={!!saving || disabled} onClick={() => change(conflict.draft, row)}>{c('保留我的修改', 'Keep my edits', '自分の変更を残す')}</Button></div>
+                     </div>}
+                     reorder={ctx.writeBatch && rows.length > 1 ? { before: setIds[index - 1], after: setIds[index + 1], move: target => reorderSet(draft.id, target) } : undefined}
+-                    fields={trackingFields(exercise, draftUnits(draft), observedValues)} showUnits={fields.some((field, index) => field.label !== trackingFields(exercise, draftUnits(draft), observedValues)[index]?.label)} exercise={exercise} previous={suggestion(draft)} busy={!!saving || disabled || !!choice} saving={saving === draft.id} planned={!!row && row.data.status === 'planned'} previouslyRecorded={!!row && row.data.status !== 'planned'} onRecord={() => recordSet(draft, row)} recorded={!!row && row.data.status !== 'planned' && !state.edits[row.id]} onChange={next => change(next, row)} onComplete={keyboard => {
++                    fields={trackingFields(exercise, draftUnits(draft), observedValues)} showUnits={fields.some((field, index) => field.label !== trackingFields(exercise, draftUnits(draft), observedValues)[index]?.label)} exercise={exercise} previous={suggestion(draft)} busy={!!saving || disabled || !!choice} saving={saving === draft.id} planned={!!row && row.data.status === 'planned'} previouslyRecorded={!!row && row.data.status !== 'planned'} onRecord={() => recordSet(draft, row)} onUnrecord={() => unrecordSet(draft, row)} recorded={!!row && row.data.status !== 'planned' && !state.edits[row.id]} onChange={next => change(next, row)} onComplete={keyboard => {
+                     const next = rows[index + 1];
+                     if (next && keyboard) pendingFocus.current = { id: next.draft.id, keyboard: true };
+                     else sectionRef.current?.querySelector<HTMLButtonElement>('.add-set-row')?.focus();
+@@ -659,10 +669,10 @@
+     </section>;
+ }
+ 
+-function SetInputRow({ hidden, next, draft, index, effortScale, fields, showUnits, exercise, previous, busy, saving, planned, recorded = false, previouslyRecorded = false, onRecord, onChange, onComplete, onRemove, mediaAction, recordAction, reorder, syncConflict }: {
++function SetInputRow({ hidden, next, draft, index, effortScale, fields, showUnits, exercise, previous, busy, saving, planned, recorded = false, previouslyRecorded = false, onRecord, onUnrecord, onChange, onComplete, onRemove, mediaAction, recordAction, reorder, syncConflict }: {
+     hidden?:boolean; next?:boolean;
+     draft: Draft; index: number; effortScale: TrainingEffortScale; fields: ReturnType<typeof trackingFields>; showUnits: boolean; exercise?: RecordRow; previous?: RecordRow;
+-    busy: boolean; saving: boolean; planned: boolean; recorded?: boolean; previouslyRecorded?: boolean; onRecord: () => Promise<boolean>; onChange: (draft: Draft) => void; onComplete: (keyboard: boolean) => void; onRemove: () => void; mediaAction?: React.ReactNode; recordAction?: React.ReactNode;
++    busy: boolean; saving: boolean; planned: boolean; recorded?: boolean; previouslyRecorded?: boolean; onRecord: () => Promise<boolean>; onUnrecord: () => Promise<boolean>; onChange: (draft: Draft) => void; onComplete: (keyboard: boolean) => void; onRemove: () => void; mediaAction?: React.ReactNode; recordAction?: React.ReactNode;
+     reorder?: { before?: string; after?: string; move: (targetId: string) => boolean }; syncConflict?: React.ReactNode;
+ }) {
+     const [expanded, setExpanded] = React.useState(false);
+@@ -754,7 +764,7 @@
+         {expanded && <tr ref={detailsRef} id={detailsId} className="set-detail-row pending-details"><td colSpan={fields.length + 4}><div className="set-extra-fields">
+             {reorder && <div className="set-move-actions"><TrainingMoveButtons before={reorder.before} after={reorder.after} disabled={busy} onMove={reorder.move}/></div>}
+             {previous && <Button kind="text small previous-inline" disabled={busy} onClick={() => onChange(stageMetricValues(draft, previous.data, fields.map(field => field.key)))}>{t('帶入前次數值')} · {setSummary(previous.data, exercise)}</Button>}
+-            <label className="field"><span>{t("結果")}</span><select aria-label={t`第 ${index + 1} 組結果`} value={draft.values.status || 'completed'} disabled={busy} onChange={e => setValue('status', e.target.value)}>{setResults.map(([value, name]) => <option value={value} key={value}>{t(name)}</option>)}</select></label>
++            <label className="field"><span>{t("結果")}</span><select aria-label={t`第 ${index + 1} 組結果`} value={draft.values.status || 'completed'} disabled={busy} onChange={e => { if (e.target.value === 'planned') void onUnrecord(); else setValue('status', e.target.value); }}>{setResults.map(([value, name]) => <option value={value} key={value}>{t(name)}</option>)}{previouslyRecorded && <option value="planned">{c('還原為未記錄', 'Mark as unrecorded', '未記録に戻す')}</option>}</select></label>
+             <label className="field"><span>{t("組別")}</span><select aria-label={t`第 ${index + 1} 組組別`} value={effectiveSetKind(draft.values.setKind)} disabled={busy} onChange={e => setValue('setKind', e.target.value)}>{setKinds.map(([value, name]) => <option value={value} key={value}>{t(name)}</option>)}</select></label>
+             <label className="field"><span>{t("側別")}</span><select aria-label={t`第 ${index + 1} 組側別`} value={pairMode ? 'both' : draft.values.side} disabled={busy || pairMode} onChange={e => setValue('side', e.target.value)}>{[['both', t('雙側／未分側')], ['left', t('左')], ['right', t('右')], ['alternating', t('交替')]].map(([value, name]) => <option value={value} key={value}>{name}</option>)}</select></label>
+             {fields.some(field => field.key === 'weight') && <div className="set-hand-weights">
+--- a/apps/web/src/pages/Training.tsx
++++ b/apps/web/src/pages/Training.tsx
+@@ -575,6 +575,7 @@
+     reorderRequest?: object;
+     failedChange?: { session: RecordRow; block: RecordRow; exerciseId: string };
+     entries = new Map<string, SetEntryHandle>();
++    entryCounts = new Map<string, number>();
+     historyCache?: { rows: readonly RecordRow[]; owner: string; value: ReturnType<typeof trainingHistory> };
+     historyList = React.createRef<HTMLDivElement>();
+     revealedSavedSession = false;
+@@ -598,7 +599,13 @@
+         return this.historyCache.value;
+     };
+     changeHistoryPage = (historyPage: number) => this.navigate({ view: 'history', session: '', page: String(historyPage + 1) });
+-    registerEntry = (blockId: string, entry: SetEntryHandle | null) => { if (entry) this.entries.set(blockId, entry); else this.entries.delete(blockId); this.publishCoach(); };
++    registerEntry = (blockId: string, entry: SetEntryHandle | null) => {
++        const previousCount = this.entryCounts.get(blockId) || 0, count = entry?.count() || 0;
++        if (entry) { this.entries.set(blockId, entry); this.entryCounts.set(blockId, count); }
++        else { this.entries.delete(blockId); this.entryCounts.delete(blockId); }
++        if (this.mounted && count !== previousCount) this.setState({});
++        this.publishCoach();
++    };
+     publishCoach = () => {
+         const { ctx } = this.props;
+         if (!this.mounted || !ctx.publishPageCoach) return;
+@@ -751,7 +758,7 @@
+         const target = exerciseAnalysisUrl(exerciseId, undefined, currentAnalysisReturn());
+         return this.preserveAndNavigate(() => this.props.ctx.goto(target));
+     };
+-    selectSession = (sessionId: string) => { this.props.ctx.toast(''); this.entries.clear(); this.setState({ sessionId, tab: 'sessions', saveError: '', inlinePicker: false, orderAnnouncement: '' }); this.saveMeta('training-session', sessionId); this.navigate({ session: sessionId, view: sessionId ? '' : 'history' }); };
++    selectSession = (sessionId: string) => { this.props.ctx.toast(''); this.entries.clear(); this.entryCounts.clear(); this.setState({ sessionId, tab: 'sessions', saveError: '', inlinePicker: false, orderAnnouncement: '' }); this.saveMeta('training-session', sessionId); this.navigate({ session: sessionId, view: sessionId ? '' : 'history' }); };
+     start = () => { const { ctx } = this.props; ctx.modal(t('新增訓練紀錄'), <SessionForm ctx={ctx} initialDate={this.state.selectedDate || today()} onCreated={(session: RecordRow) => this.selectSession(session.id)}/>); };
+     readEditorSets = (blockId: string) => this.entries.get(blockId)?.readTemplateSets?.();
+     changeCalendarExpansion = (calendarOpen: boolean) => this.setState({ calendarOpen });
+@@ -875,7 +882,9 @@
+         const entries = [...this.entries.values()];
+         if (!entries.length || !entries.some(entry => entry.count() > 0)) { this.setState({ saveError: t('請先加入動作並填寫組數。') }); return; }
+         const saveOptions = { preservePlanned: true };
+-        const plannedCount = records(this.loggerContext(), 'sets').filter(row => row.data.sessionId === session.id && row.data.status === 'planned').length;
++        const sessionSets = records(this.loggerContext(), 'sets').filter(row => row.data.sessionId === session.id);
++        const plannedCount = sessionSets.filter(row => row.data.status === 'planned').length
++            + [...this.entries].reduce((count, [blockId, entry]) => count + Math.max(0, entry.count() - sessionSets.filter(row => row.data.blockId === blockId).length), 0);
+         const hasPlanned = plannedCount > 0;
+         const closeSession = action === 'finish' || action === 'save' && !hasPlanned;
+         for (const entry of entries) if (!entry.validate(saveOptions)) return;
+@@ -998,6 +1007,10 @@
+         const reorderIds = [...new Set(orderedBlocks.map(reorderId))];
+         const workingSets=session?records(loggerContext,'sets').filter(row=>row.data.sessionId===session.id):[];
+         const recordedSets=workingSets.filter(row=>row.data.status!=='planned').length;
++        const editorSetCount = workingSets.length + sessionBlocks.reduce((count, block) => {
++            const savedCount = workingSets.filter(row => row.data.blockId === block.id).length;
++            return count + Math.max(0, (this.entries.get(block.id)?.count() || 0) - savedCount);
++        }, 0);
+         const disabled = this.state.recoverySaving || this.state.saving || this.state.navigating || this.state.supersetSaving || this.state.reordering || !!this.state.deletingSessionId || !!this.state.deletingBlockId || !!this.state.changingBlockId;
+         const visibleSessions = this.state.selectedDate ? sessions.filter(item => item.data.date === this.state.selectedDate) : sessions;
+         const pageCount = Math.ceil(visibleSessions.length / TRAINING_HISTORY_PAGE_SIZE), page = Math.min(this.state.historyPage, Math.max(0, pageCount - 1));
+@@ -1006,7 +1019,7 @@
+         return <div className="training-page">{!(session && this.state.tab === 'sessions') && <><Heading title={t("訓練紀錄")} action={this.state.tab === 'sessions' && <div className="training-heading-actions">{(scoped || sessions.length > 0) && <Button kind="text small training-copy-last" aria-label={c('複製上次訓練', 'Copy last workout', '前回のトレーニングをコピー')} title={c('複製上次訓練', 'Copy last workout', '前回のトレーニングをコピー')} disabled={this.state.copyingLast} onClick={() => void this.copyLast(sessions.find(item => item.data.status === 'completed') || sessions[0])}><Icon name="copy"/></Button>}<Button kind="primary" data-ux-action="start_workout" onClick={this.start}><Icon name="plus"/>{t("新增訓練紀錄")}</Button></div>}/>
+             <div className="tabs"><button className={this.state.tab === 'sessions' ? 'selected' : ''} aria-pressed={this.state.tab === 'sessions'} onClick={() => this.navigate({ tab: '', view: 'history', session: '' })}>{t("訓練")}</button><button className={this.state.tab === 'exercises' ? 'selected' : ''} aria-pressed={this.state.tab === 'exercises'} onClick={() => this.navigate({ tab: 'exercises', session: '' })}>{t("動作庫")}<span>{exerciseCatalog(ctx.rows, ctx.user.id, undefined, true).exercises.length}</span></button></div></>}
+             {this.state.tab === 'exercises' ? <ExerciseLibrary ctx={ctx}/> : session ? <div className="workout-editor">
+-                <div className="session-top compact-session-top"><Button kind="text small session-back" aria-label={this.returnPath()?.startsWith('/insights') ? strengthCopy('返回分析', 'Back to analysis') : this.returnPath()?.startsWith('/journal') ? t('返回日誌') : this.returnPath() ? strengthCopy('返回', 'Back') : t('返回列表')} disabled={disabled} onClick={this.backToJournal}><span className="flipped"><Icon name="arrow" size={18}/></span></Button><div className="grow"><h2>{sessionDisplayName(session.data) || t('訓練紀錄')}</h2><p>{session.data.date}{session.data.status==='active'&&workingSets.length>0&&<span className="session-set-progress">{recordedSets} / {workingSets.length} {t('組')}</span>} · {session.data.status === 'active' ? t('進行中') : session.data.status === 'skipped' ? t('未進行') : t('已記錄')}</p></div></div>
++                <div className="session-top compact-session-top"><Button kind="text small session-back" aria-label={this.returnPath()?.startsWith('/insights') ? strengthCopy('返回分析', 'Back to analysis') : this.returnPath()?.startsWith('/journal') ? t('返回日誌') : this.returnPath() ? strengthCopy('返回', 'Back') : t('返回列表')} disabled={disabled} onClick={this.backToJournal}><span className="flipped"><Icon name="arrow" size={18}/></span></Button><div className="grow"><h2>{sessionDisplayName(session.data) || t('訓練紀錄')}</h2><p>{session.data.date}{session.data.status==='active'&&editorSetCount>0&&<span className="session-set-progress">{recordedSets} / {editorSetCount} {t('組')}</span>} · {session.data.status === 'active' ? t('進行中') : session.data.status === 'skipped' ? t('未進行') : t('已記錄')}</p></div></div>
+ 
+                 <div className="workout-command-bar">                <SessionActivityButton key={ctx.user.id+':'+session.id+':'+ctx.privacyGeneration} ctx={ctx} session={session}/>
+                 <WorkoutRecovery key={ctx.user.id+':'+session.id+':'+ctx.privacyGeneration} ctx={ctx} session={session} disabled={disabled} onBusy={recoverySaving=>this.setState({recoverySaving})} prepareInputs={this.prepareRecoveryInputs}/>
+--- a/tests/training-save-planned.test.ts
++++ b/tests/training-save-planned.test.ts
+@@ -118,6 +118,7 @@
+         assert.equal(f.inputs()[0].props.draft.values.weight, '70');
+         assert.equal(f.inputs(1)[0].props.draft.values.weight, '47.5');
+         assert.equal(f.inputs(1)[0].props.planned, true);
++        assert.equal((await f.savedRows()).find(r => r.id === f.sets[4].id)!.data.weight, 47.5);
+     } finally { f.close(); }
+ });
+ 
+@@ -133,23 +134,66 @@
+     } finally { f.close(); }
+ });
+ 
+-test('retrospective newly added actual set is saved while prefilled planned rows remain planned', async () => {
+-    const f = await workout();
+-    try {
++for (const batch of [true, false]) test('newly added input saves as planned with edited existing plans through reload: batch=' + batch, async () => {
++    const f = await workout(batch);
++    try {
++        const note = '夜間天文站的第三組：保留原始敘述與每一下的節奏。 Field log: this value is a prescription until Record is pressed.';
++        const planned = f.inputs(1)[0];
++        planned.props.onChange(draftValue(draftValue(draftValue(planned.props.draft, 'weight', '47.5'), 'reps', '11'), 'note', note));
+         nodes(f.loggers[0].render()).find(element => element.props.kind === 'small add-set-row').props.onClick();
+         const input = f.inputs().find(element => !f.sets.some(set => set.id === element.props.draft.id));
+         assert(input);
+-        input.props.onChange(draftValue(draftValue(input.props.draft, 'weight', '70'), 'reps', '5'));
++        input.props.onChange(draftValue(draftValue(draftValue(input.props.draft, 'weight', '70'), 'reps', '5'), 'note', note));
++        const progress = nodes(f.view().render()).find(element => element.props.className === 'session-set-progress');
++        assert.equal(progress.props.children[0], 4); assert.equal(progress.props.children[2], 13);
+         await f.view().saveSession(f.session); assert.equal(f.view().state.saveError, '');
+         await f.reload();
+         const rows = await f.savedRows(), sets = rows.filter(r => r.kind === 'sets');
+-        assert.equal(sets.filter(r => r.data.status === 'completed').length, 5);
+-        assert.equal(sets.filter(r => r.data.status === 'planned').length, 8);
+-        const actual = sets.find(r => r.id === input.props.draft.id)!;
+-        assert.equal(actual.data.weight, 70); assert.equal(actual.data.reps, 5);
++        assert.equal(sets.filter(r => r.data.status === 'completed').length, 4);
++        assert.equal(sets.filter(r => r.data.status === 'planned').length, 9);
++        const added = sets.find(r => r.id === input.props.draft.id)!;
++        assert.equal(added.data.weight, 70); assert.equal(added.data.reps, 5); assert.equal(added.data.note, note); assert.equal(added.data.status, 'planned');
++        const edited = sets.find(r => r.id === planned.props.draft.id)!;
++        assert.equal(edited.data.weight, 47.5); assert.equal(edited.data.reps, 11); assert.equal(edited.data.note, note); assert.equal(edited.data.status, 'planned');
++        assert.deepEqual(edited.data.plannedSnapshot, { weight: 45, reps: 10 });
+         const history = trainingHistory(rows, f.ctx.user.id).summaries.get(f.session.id)!;
+-        assert.equal(history.recorded, 5); assert.equal(history.planned, 8);
+-        assert.equal(buildTrainingReview(rows, f.ctx.user.id, '2026-12-04', '2026-12-04').current.volume, 2267.5);
++        assert.equal(history.recorded, 4); assert.equal(history.planned, 9);
++        assert.equal(buildTrainingReview(rows, f.ctx.user.id, '2026-12-04', '2026-12-04').current.volume, 1917.5);
++        assert.equal(f.toasts.at(-1), '已儲存，9 組待記錄');
++        assert.equal(rows.find(r => r.id === f.session.id)!.data.status, 'active');
++    } finally { f.close(); }
++});
++
++for (const batch of [true, false]) test('a new planned row keeps an otherwise fully recorded workout active: batch=' + batch, async () => {
++    const f = await workout(batch);
++    try {
++        for (const block of [1, 2]) for (let i = 0; i < 4; i++) assert.equal(await f.inputs(block)[i].props.onRecord(), true);
++        nodes(f.loggers[0].render()).find(element => element.props.kind === 'small add-set-row').props.onClick();
++        await f.view().saveSession(f.session); assert.equal(f.view().state.saveError, '');
++        await f.reload();
++        const rows = await f.savedRows(), summary = trainingHistory(rows, f.ctx.user.id).summaries.get(f.session.id)!;
++        assert.equal(summary.recorded, 12); assert.equal(summary.planned, 1);
++        assert.equal(rows.find(r => r.id === f.session.id)!.data.status, 'active');
++        assert.equal(f.toasts.at(-1), '已儲存，1 組待記錄');
++    } finally { f.close(); }
++});
++
++for (const batch of [true, false]) test('Record then unrecord survives whole-workout Save and reload without losing values: batch=' + batch, async () => {
++    const f = await workout(batch);
++    try {
++        const original = f.inputs(1)[0], targetId = original.props.draft.id;
++        const note = '雲隙中止了最後一組；稍後再做。 Interrupted observation: retain the exact values and this original note.';
++        original.props.onChange(draftValue(draftValue(original.props.draft, 'weight', '52.5'), 'note', note));
++        assert.equal(await f.inputs(1)[0].props.onRecord(), true);
++        assert.equal(await f.inputs(1)[0].props.onUnrecord(), true);
++        await f.view().saveSession(f.session); assert.equal(f.view().state.saveError, '');
++        await f.reload();
++        const rows = await f.savedRows(), saved = rows.find(r => r.id === targetId)!;
++        assert.equal(saved.data.status, 'planned'); assert.equal(saved.data.weight, 52.5); assert.equal(saved.data.note, note);
++        assertActual(rows, f.session.id, f.ctx.user.id);
++        assert.equal(f.inputs(1)[0].props.planned, true);
++        assert.equal(await f.inputs(1)[0].props.onRecord(), true);
++        assert.equal((await f.savedRows()).find(r => r.id === targetId)!.data.status, 'completed');
+     } finally { f.close(); }
+ });
+ 
+--- a/tests/setlogger-recording.test.ts
++++ b/tests/setlogger-recording.test.ts
+@@ -48,11 +48,13 @@
+         input.props.onChange(draftValue(draftValue(input.props.draft, 'weight', '92.5'), 'status', 'partial'));
+         if (method === 'prepare') {
+             const commit = await f.entry().prepare({ preservePlanned: true });
+-            assert.deepEqual(commit.writes, []);
++            assert.equal(commit.writes.length, 1);
++            for (const write of commit.writes) await f.ctx.write(write.kind, write.data, write.entityId);
+             await commit.acknowledge();
+         } else await f.entry().save({ preservePlanned: true });
+         assert.deepEqual(f.statuses(), ['planned', 'planned', 'planned']);
+-        assert.equal(f.writes.length, 0);
++        assert.equal(f.writes.length, 1);
++        assert.equal(f.ctx.rows.find((item: any) => item.id === f.saved.id).data.weight, 92.5);
+         f.h.unmount();
+         const reopened = hook(SetLogger, f.props);
+         const view = await ready(reopened);
+@@ -164,3 +166,42 @@
+         drag.unmount(); child.unmount();
+     } finally { f.close(); }
+ });
++
++test('returning a recorded set to planned preserves authored values, identity and prescription and permits recording again', async () => {
++    const f = await plannedFixture(true);
++    try {
++        assert.equal(await f.inputs()[0].props.onRecord(), true);
++        const timer = await f.flush();
++        const input = f.inputs()[0], note = '夜間觀測後：最後一下仍保留節奏。 Keep this authored note after undoing Record.';
++        input.props.onChange(draftValue(draftValue(draftValue(input.props.draft, 'weight', '92.5'), 'reps', '9'), 'note', note));
++        const progress = nodes(f.h.render()).find(element => element.props.className === 'set-completed-toggle');
++        assert.equal(progress.props.children[0], 1, 'editing values keeps the previously recorded set in the count until unrecord');
++        assert.equal(await f.inputs()[0].props.onUnrecord(), true);
++        assert.deepEqual(f.statuses(), ['planned', 'planned', 'planned']);
++        let saved = f.ctx.rows.find((item: any) => item.id === f.saved.id);
++        assert.equal(saved.data.weight, 92.5); assert.equal(saved.data.reps, 9); assert.equal(saved.data.note, note);
++        assert.deepEqual(saved.data.plannedSnapshot, { weight: 80, reps: 5 });
++        assert.deepEqual(await f.flush(), timer, 'unrecord does not start or restart rest');
++        assert.equal(await f.inputs()[0].props.onRecord(), true);
++        assert.deepEqual(f.statuses(), ['completed', 'planned', 'planned']);
++        saved = f.ctx.rows.find((item: any) => item.id === f.saved.id);
++        assert.equal(saved.data.note, note);
++    } finally { f.close(); }
++});
++
++test('failed unrecord keeps the recorded row and authored edit available for retry', async () => {
++    const f = await plannedFixture(false);
++    try {
++        assert.equal(await f.inputs()[0].props.onRecord(), true);
++        const input = f.inputs()[0];
++        input.props.onChange(draftValue(input.props.draft, 'note', 'Retain this unsaved note when the unrecord write fails.'));
++        const write = f.ctx.write;
++        f.ctx.write = async () => { throw Error('write failed'); };
++        assert.equal(await f.inputs()[0].props.onUnrecord(), false);
++        assert.deepEqual(f.statuses(), ['completed', 'planned', 'planned']);
++        assert.equal(f.inputs()[0].props.draft.values.note, 'Retain this unsaved note when the unrecord write fails.');
++        f.ctx.write = write;
++        assert.equal(await f.inputs()[0].props.onUnrecord(), true);
++        assert.equal(f.ctx.rows.find((item: any) => item.id === f.saved.id).data.note, 'Retain this unsaved note when the unrecord write fails.');
++    } finally { f.close(); }
++});
+--- a/tests/training-batch-entry.test.ts
++++ b/tests/training-batch-entry.test.ts
+@@ -283,7 +283,8 @@
+     try {
+         let pending = gate(); training.entries.set(f.block.id, f.entry());
+         let saving = training.saveSession(f.session); await pending.submitted;
+-        assert.deepEqual(batches[0].map(entry => entry.kind), ['sets', 'sets', 'sessions']);
++        assert.deepEqual(batches[0].map(entry => entry.kind), ['sets', 'sets']);
++        assert(batches[0].every(entry => entry.data.status === 'planned'));
+         assert.equal(f.writes.length, 0); assert.equal(f.metadata.get(key).drafts.length, 2);
+         pending.reject(Error('atomic write failed')); await saving;
+         assert.equal(f.sets().length, 0); assert.equal(f.ctx.rows.find((r: RecordRow) => r.id === f.session.id).data.status, 'active');
+@@ -301,7 +302,10 @@
+         pending = gate(); training.entries.set(f.block.id, f.entry()); saving = training.saveSession(f.session); await pending.submitted;
+         assert.deepEqual(batches[2].filter(entry => entry.kind === 'sets').map(entry => [entry.entityId, entry.expectedRevision, entry.data.weight]), [[first, 1, 85]]);
+         pending.release(); await saving; f.h.render();
+-        assert.equal(f.sets().find(set => set.id === first)?.data.weight, 85); assert.equal(f.entry().hasPending(), false);
++        assert.equal(f.sets().find(set => set.id === first)?.data.weight, 85);
++        assert(f.sets().every(set => set.data.status === 'planned'));
++        assert.equal(f.ctx.rows.find((r: RecordRow) => r.id === f.session.id).data.status, 'active');
++        assert.deepEqual((await f.entry().prepare({ preservePlanned: true })).writes, []);
+     } finally { training.mounted = false; f.h.unmount(); }
+ });
+ 

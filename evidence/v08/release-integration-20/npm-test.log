@@ -1,0 +1,43 @@
+
+> productive-ui@0.8.0 test
+> node scripts/verify-demo.mjs && node scripts/verify-quality.mjs && node scripts/verify-arena.mjs && node scripts/verify-products.mjs && node scripts/verify-studies.mjs && node scripts/verify-margin-design.mjs && npm run test:queue && node scripts/verify-festival.mjs
+
+PASS desktop comparison screenshots and clipped workspace measurements
+PASS mobile screenshots at 390 × 844
+PASS public landing page loads with a working embedded demo
+PASS inbox: search → reply → reload → archive → undo → reload
+PASS inbox: empty search and restoring the full result list
+PASS editor: save → reload → undo → new note → save → reload
+PASS editor: saving B and an inbox draft leaves A unsaved
+PASS storage failure: editor remains unsaved and reply draft survives
+PASS storage failure: archive and undo show accurate in-tab feedback
+PASS editor: preview, outline, edit and keyboard save preserve the document
+PASS review regressions: narrow titles, reachable feedback and a visible mobile trend
+PASS analytics: 7/14/30 days, summary values, missing observation, CSV export
+PASS mobile: inbox and editor list → detail → back; analytics controls
+PASS inbox: search selects matching thread and clearing restores the list
+PASS archive: archived conversations are read-only; restore retains waiting status
+PASS inbox: reply in Needs reply filter preserves filter and selects a valid record
+PASS editor: keyboard undo restores saved state and narrow outline stays available
+FAIL landing: mobile copy install, scene switching, reset and layout: locator.click: Error: strict mode violation: locator('[data-copy="install-command"]') resolved to 2 elements:
+    1) <button type="button" class="header-install" data-copy-label="Install" data-copy="install-command" aria-label="Copy install command">Install</button> aka getByRole('button', { name: 'Copy install command' })
+    2) <button type="button" data-copy="install-command" aria-label="Copy installation command">Copy</button> aka getByRole('button', { name: 'Copy installation command' })
+
+Call log:
+[2m  - waiting for locator('[data-copy="install-command"]')[22m
+
+PASS portable meter: partially clipped and hidden rows are excluded
+PASS responsive: 320, 390-short, 768, 1024 and 1440 px workspaces
+PASS no application console errors
+{
+  "passed": 20,
+  "failed": 1,
+  "measurements": "docs/measurements.json",
+  "failures": [
+    {
+      "name": "landing: mobile copy install, scene switching, reset and layout",
+      "status": "failed",
+      "detail": "locator.click: Error: strict mode violation: locator('[data-copy=\"install-command\"]') resolved to 2 elements:\n    1) <button type=\"button\" class=\"header-install\" data-copy-label=\"Install\" data-copy=\"install-command\" aria-label=\"Copy install command\">Install</button> aka getByRole('button', { name: 'Copy install command' })\n    2) <button type=\"button\" data-copy=\"install-command\" aria-label=\"Copy installation command\">Copy</button> aka getByRole('button', { name: 'Copy installation command' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-copy=\"install-command\"]')\u001b[22m\n"
+    }
+  ]
+}

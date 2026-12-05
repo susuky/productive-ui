@@ -1,6 +1,44 @@
 # v0.8 review and iteration record
 
-## Latest frozen observations: ordinary, daily/mature and photography 18
+## Latest frozen observations: ordinary, daily and mature/photo 20
+
+| Product and version operated | Score /100 | Adoption | World-class in the operated task |
+|---|---:|---|---|
+| [Coffee notes refinement 9](ordinary-cold-20/first-verdict.md) | 88 | Yes | No |
+| [Pottery refinement 4](ordinary-cold-20/first-verdict.md) | 89 | Yes | No |
+| [Equipment lending refinement 3](ordinary-cold-20/first-verdict.md) | 91 | Yes | Yes |
+| [Homepage / Stillwork 20](ordinary-cold-20/first-verdict.md) | 75 | No, ongoing notes | No |
+| [Training Atlas 20](daily-cold-20/first-verdict.md) | 75, original; see correction | Original No affected | Original No |
+| [Kanso 19](daily-cold-20/first-verdict.md) | 85 | Yes | No |
+| [Squoosh 13](mature-photo-cold-20/first-verdict.md) | 100 | Yes | Yes |
+| [Architecture diagram refinement 4](mature-photo-cold-20/first-verdict.md) | 100 | Yes | Yes |
+| [Photography refinement 1](mature-photo-cold-20/first-verdict.md) | 100 | Yes | Yes |
+
+The fresh ordinary reviewer froze these observations at 2026-12-05T10:57:21.945Z before reading source or earlier scores. Coffee truncated a long note at 3,000 characters; pottery lacked offline reopening and an easy full roster-note view; equipment lost usable space to a long name at enlarged text; Stillwork lacked portable backup and offline reopening. Repairs have their own subsequent versions. The original scores remain attached to the operated releases.
+
+The daily reviewer froze at 2026-12-05T11:07:32.857312Z. Its [post-freeze Atlas correction](daily-cold-20/post-freeze-correction.md) retracts the fast-input data-loss attribution: the initial probe sent no weight/repetition events behind an open settings dialog. Real click/key input in unmodified Atlas20 retains 24 kg × 6 / RPE 9 through immediate Record/Save and a new login. The original 75 and No judgments remain historical and are affected by this corrected probe; the next independent judgment is pending. Kanso’s canvas observation continues in its separate follow-up.
+
+## Historical frozen observations: ordinary and daily 19; mature/photo 20
+
+| Product and version operated | Score /100 | Adoption | World-class in the operated task |
+|---|---:|---|---|
+| [Coffee notes refinement 8](ordinary-cold-19/first-verdict.md) | 94 | Yes | Yes |
+| [Pottery refinement 3](ordinary-cold-19/first-verdict.md) | 92 | Yes | Yes |
+| [Equipment lending refinement 2](ordinary-cold-19/first-verdict.md) | 93 | Yes | Yes |
+| [Homepage / Stillwork at review 19](ordinary-cold-19/first-verdict.md) | 89 | Yes | No |
+| [Training Atlas 19](daily-cold-19/first-verdict.md) | 83 | No | No |
+| [Kanso 18](daily-cold-19/first-verdict.md) | 98 | Yes | Yes |
+| [Squoosh 13](mature-photo-cold-20/first-verdict.md) | 100 | Yes | Yes |
+| [Architecture diagram refinement 4](mature-photo-cold-20/first-verdict.md) | 100 | Yes | Yes |
+| [Photography refinement 1](mature-photo-cold-20/first-verdict.md) | 100 | Yes | Yes |
+
+All reviewers declared their own rubric and operated the candidates before reading prior reviews or source. Each score stays attached to the actual version and task. Rubrics differ between rounds; the table is not a controlled numerical trend.
+
+The separate [package assessment 20](mature-photo-cold-20/phase2-skill-replacement.md) chooses replacement for Modern Web Guidance, Taste, Impeccable, Hallmark and Diagram Design. It retains Stitch, Jakub's build-design workflow, UI UX Pro Max's portable design-system exchange and Apple pending the ongoing native build. The original 33 attempts, 30 outputs and three Stitch unavailable outcomes remain unchanged.
+
+Subsequent frozen implementations are [coffee 9](../../studies/current-input/new-product/refinement-9/README.md), [pottery 4](../../studies/plain-brief-pottery/refinement-4/README.md), [equipment 3](../../studies/plain-brief-gear/refinement-3/README.md), [HOME20](release-checks/home-20/README.md), [Atlas20](../../cases/products/atlas/v08/iteration-20/changes.md) and [Kanso19](../../cases/products/kanso/v08/iteration-19/README.md). Their implementers assign no replacement scores.
+
+## Historical frozen observations: ordinary, daily/mature and photography 18
 
 | Product and version operated | Score /100 | Adoption | World-class in the operated task |
 |---|---:|---|---|
@@ -16,7 +54,7 @@
 
 [Ordinary 18 verdict](ordinary-cold-18/first-verdict.md) · [Daily and mature 18 verdict](daily-and-mature-cold-18/first-verdict.md) · [Photography first-delivery verdict](photo-plain-cold-18/first-verdict.md)
 
-These reviewers entered their own long titles, prose, records and native objects before reading source or prior scores. Review 18 exercised short and narrow layouts and actual enlarged text. The daily review captured every body element's font size and numeric line height before doubling them; it found new narrow journal, canvas restoration and SVG geometry issues. Its scores remain attached to those actual operated versions. Earlier scores and their different observed tasks remain below.
+These reviewers entered their own long titles, prose, records and native objects before reading source or prior scores. Review 18 exercised short and narrow layouts and actual enlarged text. The daily review captured every visible element's font size, including the root element, and numeric line height before doubling them; it found new narrow journal, canvas restoration and SVG geometry issues. Its scores remain attached to those actual operated versions. Earlier scores and their different observed tasks remain below.
 
 Subsequent frozen candidates are [coffee 8](../../studies/current-input/new-product/refinement-8/README.md), [pottery 3](../../studies/plain-brief-pottery/refinement-3/README.md), [equipment 2](../../studies/plain-brief-gear/refinement-2/README.md) and [HOME19](release-checks/home-19/README.md). They receive no replacement score from their implementers.
 
