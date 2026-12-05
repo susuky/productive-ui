@@ -48,10 +48,10 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 | 產品 | 目前實作的改善 | 證據 |
 | --- | --- | --- |
-| Training Atlas | 第25輪已部署：完整原生備份可下載、還原；全部記錄後直接完成訓練，長標題原地展開。手機兩倍文字的快捷列文字由207.97縮至41.59 px。 | [Actual transfers and matched work](docs/reviews/v08/daily-cold-24-followup/atlas-builder-result.md) |
-| Kanso | 第24輪已部署：長標題原地展開、白板原生匯入、手機控制與精確原生復原。提供40組同資料、同狀態前後對照。 | [Native work and matched captures](docs/cases/products/kanso/v08/iteration-24/README.md) |
+| Training Atlas | 第30輪已部署：訓練表列出每個動作，兩倍文字的恢復狀態維持可讀，筆記按鈕留在對話框內。原生匯出保留全部1,324筆原始紀錄與完整內容。 | [前後對照、完整欄位與部署](docs/reviews/v08/atlas-finish-30/report.md) |
+| Kanso | 第26輪視覺對照把文件、白板與資料庫放進同一份有序清單；390px手機上的同一張最新白板提早179px出現。 | [構圖、原生操作與原始問題](docs/reviews/v08/daily-visual-26/report.md) |
 | Squoosh | 透明 PNG 預設使用無損 WebP，實際下載 7,544 bytes 並完整保留 alpha；使用者明確選擇的格式優先。先前的控制項、過期下載與錯誤復原紀錄持續保留。 | [比較實際畫面](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、249 組前後對比](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、329 組前後對比](https://susuky.github.io/productive-ui/cases/) |
 
 紀錄包含程式差異、真實瀏覽器操作、失敗追查、實際下載與比較條件。Atlas、Kanso 的公開證據使用虛構帳號；正式部署保留既有使用者資料。
 

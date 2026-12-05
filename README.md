@@ -48,10 +48,10 @@ The refined queue passes the unchanged **11/11** shared task evaluator. At 390 p
 
 | Product | Current implemented gain | Inspect |
 | --- | --- | --- |
-| Training Atlas | Iteration 25 is deployed: full native archives download and restore, completed sets expose Complete workout, and long titles expand in place. The doubled-phone quick-action label shrinks from 207.97 to 41.59 px. | [Actual transfers and matched work](docs/reviews/v08/daily-cold-24-followup/atlas-builder-result.md) |
-| Kanso | Iteration 24 is deployed: in-place title disclosure, native canvas import, reachable phone controls and exact native Undo geometry. Forty same-data before/after pairs are available. | [Native work and matched captures](docs/cases/products/kanso/v08/iteration-24/README.md) |
+| Training Atlas | Iteration 30 is deployed: every exercise appears in the workout sheet, enlarged recovery text stays readable, and note actions fit the dialog. Native export retains all 1,324 original records and complete content. | [Matched views, native fields and deployment](docs/reviews/v08/atlas-finish-30/report.md) |
+| Kanso | The visual26 comparison places documents, canvases and databases in one ordered index. The same latest canvas appears 179px earlier on a 390px phone. | [Composition, native work and original findings](docs/reviews/v08/daily-visual-26/report.md) |
 | Squoosh | A transparent PNG opens as lossless WebP and downloads at 7,544 bytes with its complete alpha plane preserved. Explicit codec preferences take precedence. Earlier control, stale-download and recovery checks remain available. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 249 matched views](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 329 matched views](https://susuky.github.io/productive-ui/cases/) |
 
 The records include source changes, real browser actions, failed probes, downloads where relevant and the exact comparison conditions. Atlas and Kanso use fictional accounts for public evidence; their normal deployments retain the existing user data.
 
