@@ -1,0 +1,22 @@
+PASS desktop-first-view
+PASS author-long-project
+PASS upload-two-original-photos
+PASS record-feedback-and-retain-draft
+PASS photo-viewer-and-original-download
+{
+  "steps": 7,
+  "errors": [],
+  "closedContexts": 1,
+  "browserClosed": true
+}
+
+FAIL resolve-and-reopen-feedback locator.click: Error: strict mode violation: locator('[data-action="toggle-feedback"]') resolved to 2 elements:
+    1) <button data-id="mxa3slgw-14ewom4" data-action="toggle-feedback">✓ 標記已處理</button> aka getByRole('button', { name: '✓ 標記已處理' })
+    2) <button data-id="mxa3slgw-14ewom4" data-action="toggle-feedback">✓ 標記已處理</button> aka locator('#photo-shell').getByText('✓ 標記已處理')
+
+Call log:
+[2m  - waiting for locator('[data-action="toggle-feedback"]')[22m
+
+    at /home/nvidia/ping/productive-ui/evidence/v08/plain-brief-photo-initial/journey.mjs:34:104
+    at step (/home/nvidia/ping/productive-ui/evidence/v08/plain-brief-photo-initial/journey.mjs:19:89)
+    at /home/nvidia/ping/productive-ui/evidence/v08/plain-brief-photo-initial/journey.mjs:34:8

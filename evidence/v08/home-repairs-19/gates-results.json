@@ -1,0 +1,72 @@
+[
+  {
+    "command": [
+      "python3",
+      "scripts/check.py"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-05T08:40:39.303436+00:00",
+    "finishedAt": "2026-12-05T08:40:39.870714+00:00",
+    "log": "gate-1.log"
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "scripts/verify-demo.mjs"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-05T08:40:39.870891+00:00",
+    "finishedAt": "2026-12-05T08:40:39.887150+00:00",
+    "log": "gate-2.log"
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "skills/productive-ui/scripts/audit-page.mjs"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-05T08:40:39.893105+00:00",
+    "finishedAt": "2026-12-05T08:40:39.909432+00:00",
+    "log": "gate-3.log"
+  },
+  {
+    "command": [
+      "npm",
+      "test"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-05T08:40:39.909581+00:00",
+    "finishedAt": "2026-12-05T08:42:00.484022+00:00",
+    "log": "gate-4.log"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "test:audit"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-05T08:42:00.484186+00:00",
+    "finishedAt": "2026-12-05T08:42:02.002564+00:00",
+    "log": "gate-5.log"
+  },
+  {
+    "command": [
+      "node",
+      "skills/productive-ui/scripts/audit-page.mjs",
+      "http://127.0.0.1:5840/apps/mend/",
+      "--viewport",
+      "390x480",
+      "--text-scale",
+      "2",
+      "--out",
+      "/home/nvidia/ping/productive-ui/evidence/v08/home-repairs-19/audit-mend-text200.json"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-05T08:42:02.002766+00:00",
+    "finishedAt": "2026-12-05T08:42:02.385541+00:00",
+    "log": "gate-6.log"
+  }
+]
