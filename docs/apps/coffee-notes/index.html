@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f4f1e9">
   <title>回甘 Coffee Notes — Productive UI</title>
-  <link rel="icon" type="image/svg+xml" href="./mark.svg"><link rel="stylesheet" href="./styles.css?v=refinement-8">
+  <link rel="icon" type="image/svg+xml" href="./mark.svg"><link rel="stylesheet" href="./styles.css?v=refinement-9">
 
 <meta name="description" content="記下咖啡豆、風味、評分與沖煮配方，找回值得再喝的一杯。可搜尋、續寫草稿、照配方重沖，並實際匯入或匯出自己的筆記。">
 <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/coffee-notes/">
@@ -93,7 +93,7 @@
     <label class="field">品飲感想<textarea name="notes" rows="3" maxlength="3000" placeholder="入口的香氣、放涼後的變化，或下次想調整的地方…"></textarea></label>
    </div>
    <details class="recipe-fields" id="recipeFields"><summary><span>豆子與配方</span><span class="muted">選填</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-    <div class="form-grid"><label class="field">產地<input name="origin" maxlength="80" placeholder="例：衣索比亞"></label><label class="field">烘豆店<input name="roaster" maxlength="100" placeholder="在哪裡買的豆子？"></label></div>
+    <div class="form-grid bean-provenance"><label class="field">產地<textarea class="short-text" name="origin" maxlength="80" rows="1" placeholder="例：衣索比亞"></textarea></label><label class="field">烘豆店<textarea class="short-text" name="roaster" maxlength="100" rows="1" placeholder="在哪裡買的豆子？"></textarea></label></div>
     <div class="form-grid"><label class="field">烘焙程度<select name="roast"><option value="">未填</option><option>淺焙</option><option>中淺焙</option><option>中焙</option><option>中深焙</option><option>深焙</option></select></label><label class="field">處理法<select name="process"><option value="">未填</option><option>水洗</option><option>日曬</option><option>蜜處理</option><option>厭氧</option><option>其他</option></select></label></div>
     <div class="form-grid four"><label class="field">咖啡豆 <span class="unit">g</span><input name="dose" type="number" min="0.1" max="1000" step="0.1" inputmode="decimal" placeholder="18"></label><label class="field"><span id="liquidFieldLabel">注水量</span> <span class="unit">g</span><input name="water" type="number" min="0.1" max="10000" step="0.1" inputmode="decimal" placeholder="270"></label><label class="field">水溫 <span class="unit">°C</span><input name="temperature" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="93"></label><label class="field">時間<input name="duration" maxlength="30" placeholder="2:45"></label></div>
     <label class="field">研磨設定<input name="grind" maxlength="150" placeholder="例：Comandante 24 格，或中細研磨"></label>
@@ -105,5 +105,4 @@
 </dialog>
 <dialog id="confirmDialog" aria-labelledby="confirmTitle" class="confirm-dialog"><h2 id="confirmTitle">移除示範筆記？</h2><p>移除 6 杯示範內容，從自己的咖啡開始。</p><div><button class="secondary" id="cancelRemove">保留</button><button class="primary" id="confirmRemove">移除示範</button></div></dialog>
 <script type="module" src="./app.js"></script>
-<noscript><p>回甘保存咖啡豆、品飲筆記與可重複的沖煮配方。開啟 JavaScript 後可搜尋、編輯及匯入匯出自己的紀錄。 <a href="../../studies/current-input/">Read the original request and worked example.</a></p></noscript>
 </body></html>

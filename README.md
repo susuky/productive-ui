@@ -48,8 +48,8 @@ The refined queue passes the unchanged **11/11** shared task evaluator. At 390 p
 
 | Product | Current implemented gain | Inspect |
 | --- | --- | --- |
-| Training Atlas | Whole-session saves retire submitted row drafts; completed records reopen consistently, partial work survives offline/reload, and recovery trends stay readable at enlarged text. | [Daily workflow and actual saved results](docs/cases/products/atlas/v08/iteration-18/README.md) |
-| Kanso | Native canvas preserves manual camera and authored styles. Default sticky-note ink improves from 2.07:1 to 8.04:1; short-screen controls remain reachable at true 2× text. Eight actual export formats retain their own replay. | [Writing, canvas and actual exports](docs/cases/products/kanso/v08/iteration-17/README.md) |
+| Training Atlas | Saving new or edited planned sets retains their planned status. Record and contextual undo preserve values and notes; counts agree across the session, offline work and a fresh login. | [Daily workflow and actual saved results](docs/cases/products/atlas/v08/iteration-20/changes.md) |
+| Kanso | The current note stays visible in the existing mobile toolbar, including enlarged short-screen writing. Authored prose, native camera and actual exports retain their separate replay evidence. | [Writing and mobile navigation](docs/cases/products/kanso/v08/iteration-19/README.md) · [Native canvas and exports](docs/cases/products/kanso/v08/iteration-18/README.md) |
 | Squoosh | A transparent PNG opens as lossless WebP and downloads at 7,544 bytes with its complete alpha plane preserved. Explicit codec preferences take precedence. Earlier control, stale-download and recovery checks remain available. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
 | MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 160 matched views](https://susuky.github.io/productive-ui/cases/) |
 

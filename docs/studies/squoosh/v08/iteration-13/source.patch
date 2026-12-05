@@ -1,0 +1,245 @@
+--- a/src/sw/index.ts
++++ b/src/sw/index.ts
+@@ -55,7 +55,10 @@
+   if (url.origin !== location.origin) return;
+ 
+   if (url.pathname === '/editor') {
+-    event.respondWith(Response.redirect('/'));
++    event.respondWith((async () => {
++      const cached = await caches.match('/');
++      return cached || fetch('/');
++    })());
+     return;
+   }
+ 
+--- a/src/copy/_redirects
++++ b/src/copy/_redirects
+@@ -1 +1 @@
+-/editor / 301
++/editor / 200
+--- a/src/client/initial-app/App/index.tsx
++++ b/src/client/initial-app/App/index.tsx
+@@ -3,6 +3,8 @@
+ import type { SnackOptions } from 'shared/custom-els/snack-bar';
+ 
+ import { h, Component } from 'preact';
++import { get, set } from 'idb-keyval';
++import type { EditorSession } from 'client/lazy-app/Compress';
+ 
+ import { linkRef } from 'shared/prerendered-app/util';
+ import * as style from './style.css';
+@@ -25,6 +27,8 @@
+ 
+ interface State {
+   awaitingShareTarget: boolean;
++  awaitingRestore: boolean;
++  session?: EditorSession;
+   file?: File;
+   isEditorOpen: Boolean;
+   Compress?: typeof import('client/lazy-app/Compress').default;
+@@ -35,7 +39,8 @@
+     awaitingShareTarget: new URL(location.href).searchParams.has(
+       'share-target',
+     ),
+-    isEditorOpen: false,
++    awaitingRestore: location.pathname === ROUTE_EDITOR && !new URL(location.href).searchParams.has('share-target'),
++    isEditorOpen: location.pathname === ROUTE_EDITOR,
+     file: undefined,
+     Compress: undefined,
+   };
+@@ -72,18 +77,52 @@
+     });
+ 
+     window.addEventListener('popstate', this.onPopState);
++    this.restoreEditorSession();
+   }
++
++
++  private sessionWriteFailed = false;
++
++  private restoreEditorSession = async () => {
++    if (!this.state.awaitingRestore) return;
++    try {
++      const session = await get<EditorSession>('active-editor');
++      if (this.state.file) return;
++      if (session?.file) {
++        this.setState({ file: session.file, session, isEditorOpen: true });
++      } else {
++        history.replaceState(null, '', '/');
++        this.setState({ isEditorOpen: false });
++      }
++    } catch {
++      history.replaceState(null, '', '/');
++      this.setState({ isEditorOpen: false });
++      this.showSnack('The previous image could not be reopened.');
++    } finally {
++      this.setState({ awaitingRestore: false });
++    }
++  };
++
++  private onSessionChange = (session: EditorSession) => {
++    set('active-editor', session).then(() => {
++      this.sessionWriteFailed = false;
++    }).catch(() => {
++      if (this.sessionWriteFailed) return;
++      this.sessionWriteFailed = true;
++      this.showSnack('This edit could not be kept for reload. You can still download the result.');
++    });
++  };
+ 
+   private onFileDrop = ({ files }: FileDropEvent) => {
+     if (!files || files.length === 0) return;
+     const file = files[0];
+     this.openEditor();
+-    this.setState({ file });
++    this.setState({ file, session: undefined });
+   };
+ 
+   private onIntroPickFile = (file: File) => {
+     this.openEditor();
+-    this.setState({ file });
++    this.setState({ file, session: undefined });
+   };
+ 
+   private showSnack = (
+@@ -109,9 +148,9 @@
+ 
+   render(
+     {}: Props,
+-    { file, isEditorOpen, Compress, awaitingShareTarget }: State,
++    { file, isEditorOpen, Compress, awaitingShareTarget, awaitingRestore, session }: State,
+   ) {
+-    const showSpinner = awaitingShareTarget || (isEditorOpen && !Compress);
++    const showSpinner = awaitingShareTarget || awaitingRestore || (isEditorOpen && !Compress);
+ 
+     return (
+       <div class={style.app}>
+@@ -120,7 +159,7 @@
+             <loading-spinner class={style.appLoader} />
+           ) : isEditorOpen ? (
+             Compress && (
+-              <Compress file={file!} showSnack={this.showSnack} onBack={back} onFile={this.onIntroPickFile} />
++              <Compress file={file!} showSnack={this.showSnack} onBack={back} onFile={this.onIntroPickFile} session={session} onSessionChange={this.onSessionChange} />
+             )
+           ) : (
+             <Intro onFile={this.onIntroPickFile} showSnack={this.showSnack} />
+--- a/src/client/lazy-app/Compress/style.css
++++ b/src/client/lazy-app/Compress/style.css
+@@ -254,3 +254,10 @@
+     .multi-panel:not(:has([content-expanded])) { grid-template-rows: 0 max-content max-content; }
+   }
+ }
++
++/* Keep an inspectable image while the short-screen settings pane scrolls. */
++@media(max-width:599px) and (max-height:480px){
++ .compress{grid-template-rows:max-content minmax(112px,1fr) minmax(0,max-content)}
++}
++
++@media(max-width:379px){.back>svg{width:44px}}
+--- a/src/client/lazy-app/Compress/index.tsx
++++ b/src/client/lazy-app/Compress/index.tsx
+@@ -59,11 +59,21 @@
+   loading: boolean;
+ }
+ 
++export interface EditorSession {
++  file: File;
++  sides: [SideSettings, SideSettings];
++  preprocessorState: PreprocessorState;
++  editOpen: [boolean, boolean];
++  maintainAspect: [boolean, boolean];
++}
++
+ interface Props {
+   file: File;
+   showSnack: SnackBarElement['showSnackbar'];
+   onBack: () => void;
+   onFile: (file: File) => void;
++  session?: EditorSession;
++  onSessionChange: (session: EditorSession) => void;
+ }
+ 
+ interface State {
+@@ -327,6 +337,7 @@
+   };
+ 
+   // Saved or explicitly chosen settings take precedence over input-aware defaults.
++  private restoringSource = false;
+   private automaticRightEncoder = !localStorage.getItem('rightSideSettings');
+   private readonly encodeCache = new ResultCache();
+   // One for each side
+@@ -340,6 +351,18 @@
+ 
+   constructor(props: Props) {
+     super(props);
++    if (props.session) {
++      const session = props.session;
++      this.state = {
++        ...this.state,
++        sides: session.sides.map(latestSettings => ({ latestSettings, loading: false })) as [Side, Side],
++        preprocessorState: session.preprocessorState,
++        editOpen: session.editOpen,
++        maintainAspect: session.maintainAspect,
++      };
++      this.automaticRightEncoder = false;
++      this.restoringSource = true;
++    }
+     this.widthQuery.addListener(this.onMobileWidthChange);
+     this.sourceFile = props.file;
+     this.queueUpdateImage({ immediate: true });
+@@ -456,6 +479,23 @@
+       updateDocumentTitle({
+         loading: isLoading,
+         filename: this.state.source?.file.name,
++      });
++    }
++    if (
++      this.state.source && !this.state.loading && !this.state.sourceError &&
++      this.state.source.file === this.props.file &&
++      (sourceChanged || prevState.loading !== this.state.loading ||
++       prevState.preprocessorState !== this.state.preprocessorState ||
++       prevState.editOpen !== this.state.editOpen ||
++       prevState.maintainAspect !== this.state.maintainAspect ||
++       this.state.sides.some((side, index) => side.latestSettings !== prevState.sides[index].latestSettings))
++    ) {
++      this.props.onSessionChange({
++        file: this.props.file,
++        sides: this.state.sides.map(side => side.latestSettings) as [SideSettings, SideSettings],
++        preprocessorState: this.state.preprocessorState,
++        editOpen: this.state.editOpen,
++        maintainAspect: this.state.maintainAspect,
+       });
+     }
+     this.queueUpdateImage();
+@@ -791,10 +831,14 @@
+           sideJobStates[1].encoderState = automaticEncoder;
+         }
+ 
++        // A restored edit keeps its actual resize dimensions and enabled state.
++        const keepRestoredResize = this.restoringSource;
++        this.restoringSource = false;
+         // Set default resize values
+         this.setState((currentState) => {
+           if (mainSignal.aborted) return {};
+           const sides = currentState.sides.map((side, index) => {
++            if (keepRestoredResize) return side;
+             const resizeState: Partial<ProcessorState['resize']> = {
+               width: decoded.width,
+               height: decoded.height,
+--- a/src/client/lazy-app/Compress/Output/style.css
++++ b/src/client/lazy-app/Compress/Output/style.css
+@@ -313,3 +313,14 @@
+   input.zoom { width: max(84px, 4em); }
+   .view-options { display: flex; align-items: stretch; }
+ }
++
++/* Let the percentage use the row's remaining width instead of wrapping its unit. */
++@media(max-width:859px){
++ .controls>.button-group{flex:1;min-width:0}
++ .controls>.button-group>.button{flex:none}
++ .zoom{flex:1;min-width:0;width:auto;flex-wrap:nowrap;white-space:nowrap}
++}
++@media(max-width:379px){
++ .controls{padding-left:56px;padding-right:0;gap:0}
++ .fit-button{width:44px;min-width:44px}
++}

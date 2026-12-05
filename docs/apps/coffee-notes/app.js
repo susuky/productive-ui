@@ -145,6 +145,17 @@ function closeMenu(){$('#dataMenu').open=false;}
 document.addEventListener('click',e=>{if(!$('#dataMenu').contains(e.target))closeMenu();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#noteDialog').open&&!$('#confirmDialog').open&&$('#dataMenu').open){closeMenu();$('#dataMenu summary').focus();}});
 function blankValues(){return{bean:'',origin:'',roaster:'',roast:'',process:'',method:'V60 手沖',date:today(),rating:0,favorite:false,flavors:[],notes:'',dose:'',water:'',temperature:'',duration:'',grind:'',recipe:''};}
+function comparableValues(values){
+ const v={};
+ for(const key of ['bean','origin','roaster','roast','process','method','date','notes','duration','grind','recipe'])v[key]=String(values[key]??'').trim();
+ for(const key of ['dose','water','temperature'])v[key]=values[key]===''||values[key]==null?'':Number(values[key]);
+ v.rating=Number(values.rating)||0;v.favorite=Boolean(values.favorite);v.flavors=[...(values.flavors||[])];return v;
+}
+function hasDraftChanges(session,values){
+ const source=session.mode==='edit'?notes.find(n=>n.id===session.sourceId):null;
+ const base=comparableValues(source||blankValues()),next=comparableValues(values);
+ return Object.keys(base).some(key=>key==='flavors'?base.flavors.length!==next.flavors.length||base.flavors.some(value=>!next.flavors.includes(value)):base[key]!==next[key]);
+}
 function updateDraftButton(){const exists=drafts.last&&drafts.items[drafts.last];$('#newNote span').textContent=exists?'繼續記錄':'記一杯';}
 function writeDrafts(){localStorage.setItem(DRAFT_KEY,JSON.stringify(drafts));}
 function currentValues(){
@@ -155,7 +166,9 @@ function currentValues(){
 }
 function rememberDraft(){
  if(!formSession)return;
- drafts.last=formSession.key;drafts.items[formSession.key]={...formSession,values:currentValues()};
+ const values=currentValues();
+ if(!hasDraftChanges(formSession,values)){clearCurrentDraft();return true;}
+ drafts.last=formSession.key;drafts.items[formSession.key]={...formSession,values};
  let stored=true;
  try{writeDrafts();}catch{stored=false;$('#formStatus').hidden=false;$('#formStatus').textContent='草稿尚未寫入此裝置。先保留這個視窗，再試一次儲存。';}
  updateDraftButton();return stored;
@@ -212,7 +225,7 @@ function clearCurrentDraft(){
  updateDraftButton();
 }
 function closeForm(keep=true){
- if(keep&&formSession){const v=currentValues();if(v.bean||v.notes||v.flavors.length||formSession.mode!=='new'){if(!rememberDraft())return;}else clearCurrentDraft();}
+ if(keep&&formSession&&!rememberDraft())return;
  $('#noteDialog').close();
  if(keep&&drafts.items[formSession?.key])notify('草稿已保留，隨時繼續。');
 }
@@ -280,6 +293,10 @@ $('#confirmRemove').addEventListener('click',()=>{
   notify('已移除示範筆記。',{actionLabel:'復原',action:()=>{try{persist([...notes,...removed.filter(r=>!notes.some(n=>n.id===r.id))]);render();notify('示範筆記已復原。');$('#newNote').focus();}catch{notify('復原沒有儲存成功，請再試一次。',{error:true});}}});
  }catch{$('#confirmDialog').close();notify('示範筆記尚未移除，請再試一次。',{error:true});}
 });
+// Retire unchanged drafts retained by earlier versions; keep every authored change.
+for(const [key,saved] of Object.entries(drafts.items))if(!hasDraftChanges(saved,saved.values))delete drafts.items[key];
+if(!drafts.items[drafts.last])drafts.last=Object.keys(drafts.items).at(-1)||null;
+try{writeDrafts();}catch{}
 readLocation();render();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 

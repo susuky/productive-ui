@@ -13,7 +13,7 @@ function send(extra={}) {
 function updatePreview(transmit=true) {
   if(transmit)send();
   preview.title = 'Interactive ' + scene + ' in the ' + (mode === 'after' ? 'improved' : 'original') + ' layout';
-  document.querySelector('#open-demo').href = 'demo/?scene=' + scene + '&mode=' + mode + '&embed=1';
+  document.querySelector('#open-demo').href = 'demo/?scene=' + scene + '&mode=' + mode;
   document.querySelector('#scene-note').textContent = notes[scene];
   const proof = window.productiveEvidence?.[scene];
   if(proof){document.querySelector('#proof-value').textContent=proof.value;document.querySelector('#proof-label').textContent=proof.label;}
@@ -33,14 +33,14 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
     await navigator.clipboard.writeText(text);
     b.textContent = 'Copied';
     document.querySelector('#copy-status').textContent = 'Copied to clipboard.';
-    setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+    setTimeout(() => { b.textContent = b.dataset.copyLabel || 'Copy'; }, 1800);
   } catch {
     const selection = window.getSelection(), range = document.createRange();
     range.selectNodeContents(document.getElementById(b.dataset.copy));
     selection.removeAllRanges(); selection.addRange(range);
     b.textContent='Selected';
     document.querySelector('#copy-status').textContent = 'Text selected. Press Control or Command C to copy.';
-    setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+    setTimeout(() => { b.textContent = b.dataset.copyLabel || 'Copy'; }, 1800);
   }
 }));
 preview.addEventListener('load',()=>updatePreview());
@@ -49,7 +49,7 @@ updatePreview(false);
 const productStages = {
  margin:{image:'assets/margin-v08-feature.jpg',href:'studies/margin/',title:'A little room for a good book.',type:'A BOOKSHOP FOR CURIOUS MINDS',alt:'Three original book covers arranged in Margin’s warm peach bookshop',label:'Explore Margin, the working bookshop'},
  festival:{image:'studies/festival/assets/everyday.svg',href:'studies/festival/',title:'A different way to see.',type:'AFTERIMAGE — DESIGN ON FILM',alt:'An original geometric chair poster from Afterimage’s opening film',label:'Explore Afterimage, the working film programme'},
- stillwork:{image:'assets/stillwork-v08-feature.jpg',mobileImage:'assets/stillwork-phone-detail.png',href:'demo/?scene=inbox&mode=after&embed=1',title:'Stay with the work.',type:'STILLWORK — YOUR WORKSPACE',alt:'Stillwork inbox with a selected conversation and reply composer',label:'Explore the working Stillwork inbox'}
+ stillwork:{image:'assets/stillwork-v08-feature.jpg',mobileImage:'assets/stillwork-phone-detail.png',href:'demo/?scene=inbox&mode=after',title:'Stay with the work.',type:'STILLWORK — YOUR WORKSPACE',alt:'Stillwork inbox with a selected conversation and reply composer',label:'Explore the working Stillwork inbox'}
 };
 const productPhone = window.matchMedia('(max-width:760px)');
 function showProduct(name, remember = false) {

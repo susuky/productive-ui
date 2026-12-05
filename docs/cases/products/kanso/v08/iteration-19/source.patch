@@ -1,0 +1,41 @@
+--- a/src/components/NoteTabs.tsx
++++ b/src/components/NoteTabs.tsx
+@@ -78,9 +78,9 @@
+   }
+ 
+   return (
+-    <div className={"tab-area" + (currentTab?.kind === "canvas" ? " has-canvas" : "")}>
++    <div className={"tab-area" + (currentTab ? " has-current-note" : "")}>
+       <button type="button" className="mobile-tabs-trigger icon-button" ref={mobileTrigger} popoverTarget={mobileId}
+-        aria-label={"已開啟的筆記，" + tabs.length + " 篇" + (currentTab?.kind === "canvas" ? "，" + (currentTab.title || "未命名") : "")} title="已開啟的筆記"><PanelsTopLeft size={18}/>{currentTab?.kind === "canvas" && <span className="mobile-current-title">{currentTab.title || "未命名"}</span>}{tabs.length > 1 && <span className="mobile-tab-count">{tabs.length}</span>}</button>
++        aria-label={"已開啟的筆記，" + tabs.length + " 篇" + (currentTab ? "，" + (currentTab.title || "未命名") : "")} title="已開啟的筆記"><PanelsTopLeft size={18}/>{currentTab && <span className="mobile-current-title">{currentTab.title || "未命名"}</span>}{tabs.length > 1 && <span className="mobile-tab-count">{tabs.length}</span>}</button>
+       <div id={mobileId} ref={mobilePanel} className="mobile-tabs-panel" popover="auto" onToggle={mobilePopover.onToggle}>
+         {tabs.map(tab => <div key={tab.id} className={"mobile-tab-item" + (tab.id === current ? " selected" : "")}>
+           <button type="button" onClick={() => { mobilePanel.current?.hidePopover(); onOpen(tab.id); }} aria-current={tab.id === current ? "page" : undefined}>{tab.title || "未命名"}</button>
+--- a/src/components/active-workspace.css
++++ b/src/components/active-workspace.css
+@@ -65,14 +65,18 @@
+ }
+ 
+ .mobile-tabs-trigger > .mobile-current-title { display:none; }
+-/* The existing tab control carries canvas identity and preserves its workspace. */
++/* The existing tab control carries current note identity and preserves its workspace. */
+ @media (max-width:760px) {
+  .content-workspace .note-primary .kind-canvas > .document-heading { display:none; }
+- .content-toolbar .tab-area.has-canvas { min-width:0; }
+- .content-toolbar .tab-area.has-canvas .mobile-tabs-trigger { width:100%; min-width:0; justify-content:flex-start; }
+- .tab-area.has-canvas .mobile-tabs-trigger > svg { flex:none; }
+- .tab-area.has-canvas .mobile-tabs-trigger > .mobile-current-title { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--text); font-size:13px; font-weight:600; }
+- .tab-area.has-canvas .mobile-tabs-trigger > .mobile-tab-count { display:none; }
++ .content-toolbar .tab-area.has-current-note { min-width:76px; }
++ .content-toolbar .tab-area.has-current-note .mobile-tabs-trigger { width:100%; min-width:76px; justify-content:flex-start; }
++ .tab-area.has-current-note .mobile-tabs-trigger > svg { flex:none; }
++ .tab-area.has-current-note .mobile-tabs-trigger > .mobile-current-title { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--text); font-size:13px; font-weight:600; }
++ .tab-area.has-current-note .mobile-tabs-trigger > .mobile-tab-count { display:none; }
++ .content-toolbar.has-note .save-status .save-status-trigger { inline-size:44px; min-inline-size:44px; justify-content:center; padding-inline:0; }
++ .content-toolbar.has-note .save-status .save-status-trigger > span { display:none; }
++ .content-toolbar .outline-trigger { min-inline-size:44px; justify-content:center; }
++ .content-toolbar .outline-trigger > span { display:none; }
+ }
+ 
+ /* Group occasional document actions at their existing menu. */

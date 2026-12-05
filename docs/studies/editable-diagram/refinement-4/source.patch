@@ -1,0 +1,250 @@
+--- refinement-3/source/composition.py
++++ refinement-4/source/composition.py
+@@ -1,7 +1,7 @@
+ from pathlib import Path
+ import json, html, datetime, math
+-ROOT=Path('docs/studies/editable-diagram/refinement-3')
+-OUT=ROOT/'output'; TMP=Path('evidence/v08/editable-diagram-refinement-3/prototypes')
++ROOT=Path('docs/studies/editable-diagram/refinement-4')
++OUT=ROOT/'output'; TMP=Path('evidence/v08/editable-diagram-refinement-4/prototypes')
+ OUT.mkdir(parents=True,exist_ok=True); TMP.mkdir(parents=True,exist_ok=True)
+ W,H=1000,1180
+ metrics_path=OUT/'native-text-metrics.json'
+--- refinement-3/source/build-diagram.py
++++ refinement-4/source/build-diagram.py
+@@ -31,7 +31,10 @@
+  parts.append('</g></svg>')
+  return '\n'.join(parts)
+ svg=svg_from(primitives)
+-(OUT/'document-reader.svg').write_text(svg+'\n')
++layout_script=Path(__file__).with_name('responsive-diagram.js').read_text().replace('__MODEL__',json.dumps(model))
++(OUT/'responsive-diagram.js').write_text(layout_script)
++svg_export=svg.removesuffix('</svg>')+'<script type="application/ecmascript"><![CDATA['+layout_script+']]></script></svg>'
++(OUT/'document-reader.svg').write_text(svg_export+'\n')
+ (TMP/'composition-a.svg').write_text(svg+'\n')
+ def excalidraw(prims):
+  elements=[]
+@@ -94,21 +97,21 @@
+ *{box-sizing:border-box}html,body{margin:0;color:#183a3b;background:#f8f7f3;font-family:Arial,Helvetica,sans-serif}body{min-height:100vh;font-size:.9375rem;line-height:1.5}button,a{font:inherit}button{cursor:pointer}a{color:inherit}header{min-height:68px;display:flex;align-items:center;gap:20px;justify-content:space-between;padding:12px 24px;border-bottom:1px solid #ccd4cd;background:#fff}h1{font-size:1.125rem;line-height:1.25;margin:0;white-space:nowrap}.downloads{display:flex;align-items:center;gap:8px}.downloads a{padding:9px 13px;border:1px solid #aabbb2;border-radius:7px;text-decoration:none;white-space:nowrap}.tools{display:flex;align-items:center;gap:12px}.paths{display:flex;border:1px solid #aabbb2;border-radius:8px;padding:3px;gap:2px}.paths button{background:transparent;border:0;color:#526661;border-radius:5px;padding:7px 11px;white-space:nowrap}.paths button[aria-pressed=true]{color:#fff;background:#183a3b}.paths button[data-path=upload][aria-pressed=true]{background:#286f61}.paths button[data-path=ask][aria-pressed=true]{background:#77529b}.fit{border:1px solid #aabbb2;background:#fff;border-radius:7px;min-width:46px;padding:9px 12px;color:#183a3b}button:focus-visible,a:focus-visible{outline:3px solid #9b681d;outline-offset:3px}.canvas{height:calc(100vh - 69px);overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:16px}.canvas svg{width:min(calc((100vh - 101px)*0.847457627),100%);height:auto;flex:none}.canvas.actual{display:block}.canvas.actual svg{width:1000px;max-width:none}.canvas [data-flows]{transition:opacity .18s}.canvas .muted{opacity:.16}.mobile{display:none}#status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(prefers-reduced-motion:reduce){.canvas [data-flows]{transition:none}}@media(max-width:1100px){header{gap:10px;padding:10px 16px}h1{font-size:16px}.tools{gap:8px}.paths button{padding:7px 8px}.downloads a{padding:9px 10px}}@media(max-width:760px){header{display:flex;flex-wrap:wrap;gap:10px;padding:12px 16px}h1{font-size:1.125rem;white-space:normal;flex:1 1 auto}.downloads{gap:6px}.downloads a{font-size:.8125rem;padding:8px}.tools{order:3;width:100%;justify-content:space-between;gap:8px}.paths{flex:1;justify-content:space-between}.paths button{padding:7px 10px;flex:1;white-space:normal}.fit{display:none}.canvas{display:none}.mobile{display:block;padding:23px 20px 30px}.mobile h2{font-size:1.8125rem;line-height:1.15;letter-spacing:-.6px;margin:0 0 28px}.mobile ol{list-style:none;margin:0;padding:0}.mobile li{position:relative;border-left:2px solid #c8d6cc;padding:0 0 26px 23px;margin-left:7px}.mobile li:last-child{border-left-color:transparent}.mobile li:before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:#286f61}.mobile strong{display:block;font-size:1.125rem;line-height:1.35;margin-bottom:7px}.mobile p{font-size:1rem;line-height:1.55;color:#526661;margin:0}.mobile .open-svg{display:inline-block;min-height:44px;margin-top:6px;padding:10px 0;text-underline-offset:4px}}@media(min-width:761px) and (max-height:650px){.canvas{height:auto}.canvas svg{width:100%;max-width:1000px}}
+ @media(max-width:760px){header{display:flex;flex-wrap:wrap}.downloads{flex-wrap:wrap;max-width:100%}.tools{min-width:0}.paths{min-width:0;flex-wrap:wrap}.paths button{flex:1 1 100px}.mobile strong{overflow-wrap:break-word}}
+ .native-menu{position:relative;max-width:100%}.native-menu summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 13px;border:1px solid #183a3b;border-radius:7px;background:#183a3b;color:#fff;cursor:pointer;overflow-wrap:anywhere}.native-menu summary::-webkit-details-marker{display:none}.native-menu summary svg{flex:none}.native-menu summary:focus-visible{outline:3px solid #9b681d;outline-offset:3px}.native-menu[open] summary svg{transform:rotate(180deg)}.native-actions{position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:flex;flex-direction:column;width:max-content;min-width:180px;max-width:calc(100vw - 32px);padding:5px;background:white;border:1px solid #aabbb2;border-radius:8px;box-shadow:0 8px 24px #183a3b24}.downloads .native-actions a{display:flex;align-items:center;min-height:44px;padding:9px 12px;border:0;border-radius:4px;white-space:normal}.native-actions a:hover,.native-actions a:focus-visible{background:#e7f0e9}.downloads{min-width:0}.downloads>a{min-height:44px;display:flex;align-items:center}@media(max-width:760px){.native-menu summary{font-size:.8125rem;padding:8px}.native-actions{left:0;right:auto}.downloads .native-actions a{font-size:.9375rem}}
+-</style></head><body>
+-<header><h1>Document Reader</h1><div class="tools"><div class="paths" role="group" aria-label="Show architecture path"><button data-path="all" aria-pressed="true">Overview</button><button data-path="upload" aria-pressed="false">Upload PDF</button><button data-path="ask" aria-pressed="false">Ask a question</button></div><button class="fit" id="size" aria-label="Show diagram at actual size">100%</button></div><nav class="downloads" aria-label="Download diagram"><details class="native-menu"><summary>Excalidraw <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><div class="native-actions"><a href="document-reader.excalidraw" download aria-label="Download Excalidraw">Download file</a><a href="https://excalidraw.com/" target="_blank" rel="noopener">Open editor ↗</a></div></details><a href="document-reader.svg" download>SVG</a></nav></header>
++@media(min-width:761px){header{flex-wrap:wrap}.canvas{height:calc(100dvh - var(--header-height,69px));display:block;padding:20px 24px;overflow:auto;overflow-anchor:none}.canvas svg,.canvas.actual svg{display:block;width:auto;height:auto;max-width:none;margin:0 auto}}</style></head><body>
++<header><h1>Document Reader</h1><div class="tools"><div class="paths" role="group" aria-label="Show architecture path"><button data-path="all" aria-pressed="true">Overview</button><button data-path="upload" aria-pressed="false">Upload PDF</button><button data-path="ask" aria-pressed="false">Ask a question</button></div><button class="fit" id="size" aria-label="Use compact diagram width">Compact</button></div><nav class="downloads" aria-label="Download diagram"><details class="native-menu"><summary>Excalidraw <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><div class="native-actions"><a href="document-reader.excalidraw" download aria-label="Download Excalidraw">Download file</a><a href="https://excalidraw.com/" target="_blank" rel="noopener">Open editor ↗</a></div></details><a href="document-reader.svg" download>SVG</a></nav></header>
+ <main><section class="canvas" aria-label="Architecture diagram">__SVG__</section><section class="mobile" aria-label="Architecture reading view"><h2>From PDF to<br>cited answer</h2><ol id="walkthrough"></ol><a class="open-svg" href="document-reader.svg">Open full diagram ↗</a></section></main><div id="status" aria-live="polite"></div><script>
+ const walkthrough=__WALKTHROUGH__;
+ const buttons=[...document.querySelectorAll('[data-path]')];
+ function showPath(path){buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.path===path)));document.querySelectorAll('.canvas [data-flows]').forEach(el=>el.classList.toggle('muted',path!=='all'&&!el.dataset.flows.split(',').includes(path)));document.querySelector('#walkthrough').replaceChildren(...walkthrough[path].map(([title,copy])=>{const li=document.createElement('li');const strong=document.createElement('strong');strong.textContent=title;const p=document.createElement('p');p.textContent=copy;li.append(strong,p);return li}));document.querySelector('#status').textContent=path==='all'?'Full architecture shown':path==='upload'?'Upload and parsing path shown':'Search and answer path shown';}
+ buttons.forEach(b=>b.addEventListener('click',()=>showPath(b.dataset.path)));
+-document.querySelector('#size').addEventListener('click',()=>{const canvas=document.querySelector('.canvas');const actual=canvas.classList.toggle('actual');const btn=document.querySelector('#size');btn.textContent=actual?'Fit':'100%';btn.setAttribute('aria-label',actual?'Fit diagram to view':'Show diagram at actual size');canvas.scrollTo({top:0,left:0});});
++document.querySelector('#size').addEventListener('click',()=>{const canvas=document.querySelector('.canvas');const actual=canvas.classList.toggle('actual');const btn=document.querySelector('#size');btn.textContent=actual?'Fit width':'Compact';btn.setAttribute('aria-label',actual?'Use available diagram width':'Use compact diagram width');window.dispatchEvent(new Event('diagramlayoutchange'));canvas.scrollTo({top:0,left:0});});
+ 
+ const nativeMenu=document.querySelector('.native-menu');
+ document.addEventListener('click',event=>{if(!nativeMenu.contains(event.target))nativeMenu.open=false});
+ nativeMenu.addEventListener('keydown',event=>{if(event.key==='Escape'){nativeMenu.open=false;nativeMenu.querySelector('summary').focus()}});
+ 
+ showPath('all');
+-</script></body></html>'''
++</script><script src="responsive-diagram.js"></script></body></html>'''
+ (OUT/'index.html').write_text(body.replace('__SVG__',svg).replace('__WALKTHROUGH__',json.dumps(walkthrough)))
+ 
+ print(json.dumps({'elements':len(scene['elements']),'nodes':len(nodes),'arrows':len(edges),'bound_arrow_labels':sum(e['type']=='text' and bool(e.get('containerId')) for e in scene['elements'])}))
+--- refinement-3/source/responsive-diagram.js
++++ refinement-4/source/responsive-diagram.js
+@@ -0,0 +1,195 @@
++(() => {
++  const model = __MODEL__;
++  const canvas = document.querySelector('.canvas');
++  const svg = canvas ? canvas.querySelector('svg') : document.documentElement;
++  if (!svg || svg.localName !== 'svg') return;
++  const ns = 'http://www.w3.org/2000/svg';
++  const measureCanvas = document.createElementNS('http://www.w3.org/1999/xhtml', 'canvas');
++  const context = measureCanvas.getContext('2d');
++  const texts = new Map([...svg.querySelectorAll('text')].map(el => [el.id, {
++    el, original: [...el.querySelectorAll('tspan')].map(t => t.textContent).join('\n') || el.textContent
++  }]));
++  const byId = id => svg.querySelector('#' + id);
++  const attr = (el, values) => Object.entries(values).forEach(([key, value]) => {
++    if (el.getAttribute(key) !== String(value)) el.setAttribute(key, value);
++  });
++  function metrics(id) {
++    const entry = texts.get(id), style = getComputedStyle(entry.el);
++    const font = parseFloat(style.fontSize);
++    const line = style.lineHeight === 'normal' ? font * 1.5 : parseFloat(style.lineHeight);
++    return {entry, font, line, style};
++  }
++  function widthOf(id, value) {
++    const m = metrics(id);
++    context.font = m.style.fontStyle + ' ' + m.style.fontWeight + ' ' + m.font + 'px ' + m.style.fontFamily;
++    return context.measureText(value).width;
++  }
++  function wrapped(id, width) {
++    const m = metrics(id), lines = [];
++    for (const paragraph of m.entry.original.split('\n')) {
++      let line = '';
++      for (const word of paragraph.split(/\s+/).filter(Boolean)) {
++        const next = line ? line + ' ' + word : word;
++        if (line && widthOf(id, next) > width) { lines.push(line); line = word; }
++        else line = next;
++      }
++      lines.push(line);
++    }
++    return {...m, lines, width: Math.max(...lines.map(line => widthOf(id, line))), height: lines.length * m.line};
++  }
++  function text(id, x, y, width, center = false) {
++    const m = wrapped(id, width);
++    attr(m.entry.el, {x, y: y + m.font, 'text-anchor': center ? 'middle' : 'start', 'aria-label': m.entry.original.replace(/\n/g, ' ')});
++    const spans = m.lines.map((line, i) => {
++      const span = document.createElementNS(ns, 'tspan');
++      attr(span, {x, dy: i ? m.line : 0});
++      span.textContent = line;
++      return span;
++    });
++    m.entry.el.replaceChildren(...spans);
++    return m;
++  }
++  function longestWord(id) {
++    return Math.max(...texts.get(id).original.split(/\s+/).map(word => widthOf(id, word)));
++  }
++  const rows = [
++    ['reader', 'web', 'google'],
++    ['api', 'original', 'postgres'],
++    ['queue', 'worker', 'index'],
++    ['api-ask', null, 'llm'],
++    ['index-ask', 'web-answer', 'sources']
++  ];
++  const nodes = new Map(model.nodes.map(node => [node.id, node]));
++  let revision = 0, scheduled = false, currentLayout;
++  function layout() {
++    scheduled = false;
++    const pad = 24, inset = 18;
++    const labelGap = ids => Math.max(112, ...ids.map(id => Math.max(...texts.get(id + '-label').original.split('\n').map(line => widthOf(id + '-label', line))) + 32));
++    const gaps = [labelGap(['use', 'store', 'consume']), Math.max(112, ...['auth', 'indexing', 'open-source'].map(id => longestWord(id + '-label') + 32))];
++    const minWidths = [0, 0, 0];
++    rows.forEach(row => row.forEach((id, col) => {
++      if (!id) return;
++      if (id === 'reader') minWidths[col] = Math.max(minWidths[col], 72 + widthOf('reader-label', 'Reader') + inset);
++      else {
++        const ids = [id + '-title', ...nodes.get(id).detail.map((_, i) => id + '-detail-' + i)];
++        minWidths[col] = Math.max(minWidths[col], ...ids.map(tid => longestWord(tid) + inset * 2));
++      }
++    }));
++    const header = document.querySelector('header');
++    const available = canvas && canvas.clientWidth ? canvas.clientWidth - 48 : Math.max(1000, innerWidth - 48);
++    const minimum = pad * 2 + gaps[0] + gaps[1] + minWidths.reduce((a, b) => a + b, 0);
++    const target = canvas?.classList.contains('actual') ? 1000 : available;
++    const W = Math.ceil(Math.max(minimum, target));
++    const extra = (W - minimum) / 3;
++    const widths = minWidths.map(w => w + extra);
++    const xs = [pad, pad + widths[0] + gaps[0], pad + widths[0] + gaps[0] + widths[1] + gaps[1]];
++    function nodeHeight(id, col) {
++      if (!id) return 0;
++      if (id === 'reader') return Math.max(96, metrics('reader-label').line + inset * 2);
++      return inset * 2 + wrapped(id + '-title', widths[col] - inset * 2).height +
++        nodes.get(id).detail.reduce((height, _, i) => height + wrapped(id + '-detail-' + i, widths[col] - inset * 2).height + 3, 0);
++    }
++    const heights = rows.map(row => Math.max(...row.map((id, col) => nodeHeight(id, col))));
++    const title = text('title', pad, 20, W - pad * 2);
++    const headerY = 20 + title.height + 16;
++    attr(byId('header-line'), {points: pad + ',' + headerY + ' ' + (W - pad) + ',' + headerY});
++    const y0 = headerY + 24;
++    const requestY = y0 + heights[0] + 24 + metrics('requests-label').line / 2;
++    const ingestionY = requestY + metrics('requests-label').line / 2 + 24;
++    const ingestionHeading = text('ingest-step', pad + 12, ingestionY + 16, W - pad * 2 - 24);
++    const metadataY = ingestionY + 16 + ingestionHeading.height + 18 + metrics('metadata-label').line / 2;
++    const y1 = metadataY + metrics('metadata-label').line / 2 + 20;
++    const ingestGap = Math.max(76, metrics('enqueue-label').line + 36, metrics('read-label').line + 36);
++    const y2 = y1 + heights[1] + ingestGap;
++    const ingestionBottom = y2 + heights[2] + 22;
++    const answerY = ingestionBottom + 36;
++    const answerHeading = text('answer-step', pad + 12, answerY + 16, W - pad * 2 - 24);
++    heights[3] = Math.max(heights[3], metrics('question-label').line + metrics('answer-label').line + 48);
++    const y3 = answerY + 16 + answerHeading.height + 22;
++    const retrieveWidth = widths[0] * .64;
++    const askGap = Math.max(104, wrapped('retrieve-label', retrieveWidth).height + 48, metrics('deliver-label').line + 64);
++    const y4 = y3 + heights[3] + askGap;
++    const answerBottom = y4 + heights[4] + 22;
++    const footer = text('footer-text', pad, answerBottom + 22, W - pad * 2);
++    const H = Math.ceil(answerBottom + 22 + footer.height + 20);
++    attr(svg, {width: W, height: H, viewBox: '0 0 ' + W + ' ' + H});
++    attr(byId('canvas'), {width: W, height: H});
++    attr(byId('ingestion-panel'), {x: pad - 12, y: ingestionY, width: W - pad * 2 + 24, height: ingestionBottom - ingestionY});
++    attr(byId('answer-panel'), {x: pad - 12, y: answerY, width: W - pad * 2 + 24, height: answerBottom - answerY});
++    const positions = new Map();
++    const ys = [y0, y1, y2, y3, y4];
++    rows.forEach((row, r) => row.forEach((id, c) => {
++      if (!id) return;
++      const x = xs[c], y = ys[r], w = widths[c], h = heights[r];
++      positions.set(id, {x, y, w, h, right: x + w, bottom: y + h, cx: x + w / 2, cy: y + h / 2});
++      attr(byId(id), {x, y, width: w, height: h});
++      if (id === 'reader') {
++        attr(byId('reader-head'), {cx: x + 31, cy: y + h / 2 - 18, rx: 12.5, ry: 12.5});
++        attr(byId('reader-shoulders'), {points: [[x+7,y+h/2+20],[x+7,y+h/2+12],[x+14,y+h/2+2],[x+48,y+h/2+2],[x+55,y+h/2+12],[x+55,y+h/2+20]].map(p=>p.join(',')).join(' ')});
++        text('reader-label', x + 72, y + (h - metrics('reader-label').line) / 2, w - 72);
++      } else {
++        let top = y + inset;
++        top += text(id + '-title', x + inset, top, w - inset * 2).height + 3;
++        nodes.get(id).detail.forEach((_, i) => { top += text(id + '-detail-' + i, x + inset, top, w - inset * 2).height + 3; });
++      }
++    }));
++    const p = id => positions.get(id);
++    function edge(id, points, cx, cy, width) {
++      attr(byId(id), {points: points.map(p => p.join(',')).join(' ')});
++      const label = wrapped(id + '-label', width);
++      text(id + '-label', cx, cy - label.height / 2, width, true);
++      const mask = byId('label-mask-' + id);
++      attr(mask, {width: W, height: H});
++      attr(mask.children[0], {width: W, height: H});
++      attr(mask.children[1], {x: cx - label.width / 2 - 6, y: cy - label.height / 2 - 4, width: label.width + 12, height: label.height + 8});
++    }
++    function horizontal(id, from, to, width) {
++      edge(id, [[from.right, from.cy],[to.x,to.cy]], (from.right + to.x)/2, from.cy, width);
++    }
++    horizontal('use', p('reader'), p('web'), gaps[0] - 20);
++    horizontal('auth', p('web'), p('google'), gaps[1] - 20);
++    edge('requests', [[p('web').cx,p('web').bottom],[p('web').cx,requestY],[4,requestY],[4,p('api').cy],[p('api').x,p('api').cy]], (p('web').cx+4)/2, requestY, p('web').cx - 28);
++    edge('metadata', [[p('api').cx,p('api').y],[p('api').cx,metadataY],[p('postgres').cx,metadataY],[p('postgres').cx,p('postgres').y]], (p('api').cx+p('postgres').cx)/2, metadataY, W/2);
++    horizontal('store', p('api'), p('original'), gaps[0] - 20);
++    edge('enqueue', [[p('api').cx,p('api').bottom],[p('queue').cx,p('queue').y]], p('api').cx, (p('api').bottom+p('queue').y)/2, widths[0] - 24);
++    edge('read', [[p('original').cx,p('original').bottom],[p('worker').cx,p('worker').y]], p('original').cx, (p('original').bottom+p('worker').y)/2, widths[1] - 24);
++    horizontal('consume', p('queue'), p('worker'), gaps[0] - 20);
++    horizontal('indexing', p('worker'), p('index'), gaps[1] - 20);
++    const ask = p('api-ask'), llm = p('llm');
++    const relationWidth = llm.x - ask.right - 28;
++    edge('question', [[ask.right,ask.y+ask.h/3],[llm.x,llm.y+llm.h/3]], (ask.right+llm.x)/2, ask.y+ask.h/3, relationWidth);
++    edge('answer', [[llm.x,llm.y+llm.h*2/3],[ask.right,ask.y+ask.h*2/3]], (ask.right+llm.x)/2, ask.y+ask.h*2/3, relationWidth);
++    const retrieveX = ask.x + ask.w * .32;
++    edge('retrieve', [[retrieveX,ask.bottom],[retrieveX,p('index-ask').y]], retrieveX, (ask.bottom+p('index-ask').y)/2, retrieveWidth);
++    const deliverX = ask.x + ask.w * .84, deliverY = ask.bottom + askGap * .6;
++    edge('deliver', [[deliverX,ask.bottom],[deliverX,deliverY],[p('web-answer').cx,deliverY],[p('web-answer').cx,p('web-answer').y]], (deliverX+p('web-answer').cx)/2, deliverY, p('web-answer').cx - deliverX - 24);
++    horizontal('open-source', p('web-answer'), p('sources'), gaps[1] - 20);
++    currentLayout = {width: W, height: H, ingestionY, answerY, nodes: Object.fromEntries(positions)};
++    revision++;
++    if (canvas) {
++      canvas.dataset.layoutRevision = String(revision);
++      canvas.dataset.diagramWidth = String(W);
++      if (header) {
++        const value = header.getBoundingClientRect().height + 'px';
++        if (canvas.style.getPropertyValue('--header-height') !== value) canvas.style.setProperty('--header-height', value);
++      }
++    } else svg.dataset.layoutRevision = String(revision);
++    svg.dispatchEvent(new CustomEvent('diagramlayout', {detail: currentLayout}));
++  }
++  function schedule() { if (!scheduled) { scheduled = true; requestAnimationFrame(layout); } }
++  new MutationObserver(records => {
++    if (records.some(record => record.attributeName === 'style')) schedule();
++  }).observe(document.documentElement, {attributes:true, subtree:true, attributeFilter:['style']});
++  window.addEventListener('resize', schedule);
++  window.addEventListener('diagramlayoutchange', schedule);
++  if (canvas) {
++    new ResizeObserver(schedule).observe(canvas);
++    document.querySelectorAll('[data-path]').forEach(button => button.addEventListener('click', () => {
++      const flow = button.dataset.path;
++      const top = flow === 'ask' ? currentLayout.answerY - 12 : flow === 'upload' ? currentLayout.ingestionY - 12 : 0;
++      canvas.scrollTo({top, left:0, behavior:'instant'});
++    }));
++  }
++  layout();
++  document.fonts?.ready.then(schedule);
++})();

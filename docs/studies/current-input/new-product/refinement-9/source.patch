@@ -1,0 +1,74 @@
+--- docs/studies/current-input/new-product/refinement-8/app/app.js
++++ docs/studies/current-input/new-product/refinement-9/app/app.js
+@@ -145,6 +145,17 @@
+ document.addEventListener('click',e=>{if(!$('#dataMenu').contains(e.target))closeMenu();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#noteDialog').open&&!$('#confirmDialog').open&&$('#dataMenu').open){closeMenu();$('#dataMenu summary').focus();}});
+ function blankValues(){return{bean:'',origin:'',roaster:'',roast:'',process:'',method:'V60 手沖',date:today(),rating:0,favorite:false,flavors:[],notes:'',dose:'',water:'',temperature:'',duration:'',grind:'',recipe:''};}
++function comparableValues(values){
++ const v={};
++ for(const key of ['bean','origin','roaster','roast','process','method','date','notes','duration','grind','recipe'])v[key]=String(values[key]??'').trim();
++ for(const key of ['dose','water','temperature'])v[key]=values[key]===''||values[key]==null?'':Number(values[key]);
++ v.rating=Number(values.rating)||0;v.favorite=Boolean(values.favorite);v.flavors=[...(values.flavors||[])];return v;
++}
++function hasDraftChanges(session,values){
++ const source=session.mode==='edit'?notes.find(n=>n.id===session.sourceId):null;
++ const base=comparableValues(source||blankValues()),next=comparableValues(values);
++ return Object.keys(base).some(key=>key==='flavors'?base.flavors.length!==next.flavors.length||base.flavors.some(value=>!next.flavors.includes(value)):base[key]!==next[key]);
++}
+ function updateDraftButton(){const exists=drafts.last&&drafts.items[drafts.last];$('#newNote span').textContent=exists?'繼續記錄':'記一杯';}
+ function writeDrafts(){localStorage.setItem(DRAFT_KEY,JSON.stringify(drafts));}
+ function currentValues(){
+@@ -155,7 +166,9 @@
+ }
+ function rememberDraft(){
+  if(!formSession)return;
+- drafts.last=formSession.key;drafts.items[formSession.key]={...formSession,values:currentValues()};
++ const values=currentValues();
++ if(!hasDraftChanges(formSession,values)){clearCurrentDraft();return true;}
++ drafts.last=formSession.key;drafts.items[formSession.key]={...formSession,values};
+  let stored=true;
+  try{writeDrafts();}catch{stored=false;$('#formStatus').hidden=false;$('#formStatus').textContent='草稿尚未寫入此裝置。先保留這個視窗，再試一次儲存。';}
+  updateDraftButton();return stored;
+@@ -212,7 +225,7 @@
+  updateDraftButton();
+ }
+ function closeForm(keep=true){
+- if(keep&&formSession){const v=currentValues();if(v.bean||v.notes||v.flavors.length||formSession.mode!=='new'){if(!rememberDraft())return;}else clearCurrentDraft();}
++ if(keep&&formSession&&!rememberDraft())return;
+  $('#noteDialog').close();
+  if(keep&&drafts.items[formSession?.key])notify('草稿已保留，隨時繼續。');
+ }
+@@ -280,6 +293,10 @@
+   notify('已移除示範筆記。',{actionLabel:'復原',action:()=>{try{persist([...notes,...removed.filter(r=>!notes.some(n=>n.id===r.id))]);render();notify('示範筆記已復原。');$('#newNote').focus();}catch{notify('復原沒有儲存成功，請再試一次。',{error:true});}}});
+  }catch{$('#confirmDialog').close();notify('示範筆記尚未移除，請再試一次。',{error:true});}
+ });
++// Retire unchanged drafts retained by earlier versions; keep every authored change.
++for(const [key,saved] of Object.entries(drafts.items))if(!hasDraftChanges(saved,saved.values))delete drafts.items[key];
++if(!drafts.items[drafts.last])drafts.last=Object.keys(drafts.items).at(-1)||null;
++try{writeDrafts();}catch{}
+ readLocation();render();
+ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+ 
+--- docs/studies/current-input/new-product/refinement-8/app/index.html
++++ docs/studies/current-input/new-product/refinement-9/app/index.html
+@@ -93,7 +93,7 @@
+     <label class="field">品飲感想<textarea name="notes" rows="3" maxlength="3000" placeholder="入口的香氣、放涼後的變化，或下次想調整的地方…"></textarea></label>
+    </div>
+    <details class="recipe-fields" id="recipeFields"><summary><span>豆子與配方</span><span class="muted">選填</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+-    <div class="form-grid"><label class="field">產地<input name="origin" maxlength="80" placeholder="例：衣索比亞"></label><label class="field">烘豆店<input name="roaster" maxlength="100" placeholder="在哪裡買的豆子？"></label></div>
++    <div class="form-grid bean-provenance"><label class="field">產地<textarea class="short-text" name="origin" maxlength="80" rows="1" placeholder="例：衣索比亞"></textarea></label><label class="field">烘豆店<textarea class="short-text" name="roaster" maxlength="100" rows="1" placeholder="在哪裡買的豆子？"></textarea></label></div>
+     <div class="form-grid"><label class="field">烘焙程度<select name="roast"><option value="">未填</option><option>淺焙</option><option>中淺焙</option><option>中焙</option><option>中深焙</option><option>深焙</option></select></label><label class="field">處理法<select name="process"><option value="">未填</option><option>水洗</option><option>日曬</option><option>蜜處理</option><option>厭氧</option><option>其他</option></select></label></div>
+     <div class="form-grid four"><label class="field">咖啡豆 <span class="unit">g</span><input name="dose" type="number" min="0.1" max="1000" step="0.1" inputmode="decimal" placeholder="18"></label><label class="field"><span id="liquidFieldLabel">注水量</span> <span class="unit">g</span><input name="water" type="number" min="0.1" max="10000" step="0.1" inputmode="decimal" placeholder="270"></label><label class="field">水溫 <span class="unit">°C</span><input name="temperature" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="93"></label><label class="field">時間<input name="duration" maxlength="30" placeholder="2:45"></label></div>
+     <label class="field">研磨設定<input name="grind" maxlength="150" placeholder="例：Comandante 24 格，或中細研磨"></label>
+--- docs/studies/current-input/new-product/refinement-8/app/styles.css
++++ docs/studies/current-input/new-product/refinement-9/app/styles.css
+@@ -139,3 +139,9 @@
+  .detail-cover.long-title{grid-template-columns:minmax(0,1fr)}
+  .detail-cover.long-title>.coffee-art{display:none}
+ }
++
++/* Keep the existing flavor action horizontal and let authored bean names wrap. */
++.custom-flavor input{min-width:0;flex:1 1 0}
++.custom-flavor .text-button{flex:0 0 auto;white-space:nowrap;min-width:max-content}
++.form-grid.bean-provenance{grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr))}
++.field textarea.short-text{field-sizing:content;min-height:2.9em;resize:vertical;overflow-wrap:anywhere}

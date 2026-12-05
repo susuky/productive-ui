@@ -1,0 +1,36 @@
+page=after.page;await page.setViewportSize({width:1440,height:900});await page.reload();await page.waitForFunction(()=>Number(document.querySelector('.canvas').dataset.layoutRevision)>0);
+const audit=(await import('file://'+path.resolve('skills/productive-ui/scripts/audit-interface.mjs'))).auditInterface;
+const meter=(await import('file://'+path.resolve('skills/productive-ui/scripts/measure-workspace.mjs'))).measureWorkspace;
+const model=JSON.parse(fs.readFileSync(path.resolve('docs/studies/editable-diagram/refinement-4/output/architecture.json'),'utf8'));
+const selectors={workspace:'.canvas',records:model.nodes.map(n=>'.canvas #'+n.id).join(','),text:'.canvas #web-title'};
+const normalAudit=await page.evaluate(audit,{root:'body',minTextPx:12,targetPx:24});
+const normalMeter=await page.evaluate(meter,selectors);
+const normalGeometry=await svgMetrics(page);
+await page.locator('.native-menu summary').focus();await page.keyboard.press('Enter');await page.keyboard.press('Tab');
+const tab1=await page.evaluate(()=>document.activeElement.textContent);
+await page.keyboard.press('Tab');const tab2=await page.evaluate(()=>document.activeElement.textContent);
+await page.keyboard.press('Escape');const menuClosed=await page.locator('.native-menu').evaluate(e=>!e.open);
+const restoredFocus=await page.evaluate(()=>document.activeElement.tagName);
+const initialWidth=await page.locator('.canvas svg').getAttribute('width');
+await page.locator('#size').focus();const rev=await page.locator('.canvas').getAttribute('data-layout-revision');await page.keyboard.press('Enter');await page.waitForFunction(r=>Number(document.querySelector('.canvas').dataset.layoutRevision)>Number(r),rev);
+const compact=await svgMetrics(page);await page.keyboard.press('Enter');await page.waitForFunction(w=>document.querySelector('.canvas svg').getAttribute('width')===w,initialWidth);
+await page.getByRole('button',{name:'Upload PDF',exact:true}).focus();await page.keyboard.press('Enter');const upload=await page.getByRole('button',{name:'Upload PDF',exact:true}).getAttribute('aria-pressed');
+await page.getByRole('button',{name:'Overview',exact:true}).click();
+const doubled=await doubleText(page,'final-desktop-geometry-double');
+const enlargedGeometry=await svgMetrics(page);
+await page.getByRole('button',{name:'Ask a question',exact:true}).click();
+const activeAudit=await page.evaluate(audit,{root:'body',minTextPx:12,targetPx:24});
+const activeMeter=await page.evaluate(meter,selectors);
+await capture(page,'final-ask-active-double');
+const result={normalAudit,normalMeter,normalGeometry,keyboard:{tab1,tab2,menuClosed,restoredFocus,upload},compact:{width:compact.width,overlaps:compact.textOverlaps,font:compact.texts.find(x=>x.id==='web-title').font},enlargedGeometry,activeAudit,activeMeter};
+fs.writeFileSync(path.join(dir,'final-audit-keyboard.json'),JSON.stringify(result,null,2));
+page=before.page;await page.setViewportSize({width:1440,height:900});await page.reload();const originalSVG=await grab(page,page.getByRole('link',{name:'SVG',exact:true}),'before-document-reader.svg');
+const embeds=[];
+for(const[name,file]of[['before',originalSVG.file],['after',svgDownload.file]]){
+ const host=path.join(dir,'readme-'+name+'.html');
+ fs.writeFileSync(host,'<!doctype html><meta charset="utf-8"><style>body{margin:40px auto;width:680px;max-width:calc(100% - 32px);font:16px/1.6 Arial;color:#183a3b}img{display:block;width:100%;height:auto}</style><h1>Document Reader architecture</h1><img src="downloads/'+path.basename(file)+'" alt="Document Reader architecture">');
+ const c=await browser.newContext({viewport:{width:900,height:1100}});contexts.push(c);const p=await c.newPage();await p.goto('file://'+host);await p.locator('img').evaluate(im=>im.decode());await p.screenshot({path:path.join(dir,'readme-'+name+'-680.png'),fullPage:true});
+ embeds.push({name,host,dimensions:await p.locator('img').evaluate(im=>({naturalWidth:im.naturalWidth,naturalHeight:im.naturalHeight,width:im.getBoundingClientRect().width,height:im.getBoundingClientRect().height}))});
+}
+fs.writeFileSync(path.join(dir,'readme-embeds.json'),JSON.stringify(embeds,null,2));
+return {normalFindings:normalAudit.findings,activeFindings:activeAudit.findings,normalNodeFits:normalGeometry.nodeFits.filter(x=>x.fit).length,enlargedNodeFits:enlargedGeometry.nodeFits.filter(x=>x.fit).length,enlargedOverlaps:enlargedGeometry.textOverlaps,enlargedEdgeNodeOverlaps:enlargedGeometry.edgeNodeOverlaps,keyboard:result.keyboard,compact:result.compact,embeds};

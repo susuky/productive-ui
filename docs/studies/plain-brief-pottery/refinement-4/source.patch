@@ -1,0 +1,21 @@
+--- docs/studies/plain-brief-pottery/refinement-3/app/app.js
++++ docs/studies/plain-brief-pottery/refinement-4/app/app.js
+@@ -93,7 +93,7 @@
+ const first=waiting(c)[0]?.id;
+ return '<table class="roster '+(status==='waiting'&&free(c)>0?'has-promotion':'')+'"><colgroup><col class="number-col"><col class="name-col"><col class="phone-col"><col><col class="action-col"></colgroup><thead><tr><th scope="col"><span class="sr-only">順序</span></th><th scope="col">學員</th><th scope="col">聯絡電話</th><th scope="col">備註</th><th scope="col"><span class="sr-only">操作</span></th></tr></thead><tbody>'+rows.map((p,i)=>{
+ const match=ui.q&&[p.name,p.phone,p.note].some(v=>v.toLowerCase().includes(ui.q.toLowerCase()));
+-return '<tr data-person="'+esc(p.id)+'" class="'+(match?'match':'')+'"><td class="cell-number">'+String(i+1).padStart(2,'0')+'</td><td class="cell-name">'+esc(p.name)+'</td><td class="cell-phone">'+(p.phone?'<a href="tel:'+esc(p.phone.replace(/\s/g,''))+'" aria-label="撥打 '+esc(p.name)+' 的電話">'+esc(phoneFormat(p.phone))+'</a>':'<span aria-label="未提供電話">—</span>')+'</td><td class="cell-note">'+esc(p.note)+'</td><td class="cell-actions">'+(status==='cancelled'?'<button type="button" class="restore-button" data-action="restore" data-person="'+esc(p.id)+'">恢復報名</button>':'<div class="wait-actions">'+(status==='waiting'&&p.id===first&&free(c)>0?'<button type="button" class="promote-button" data-action="promote" data-person="'+esc(p.id)+'">遞補正取</button>':'')+'<button type="button" class="icon-button" data-action="person-menu" data-person="'+esc(p.id)+'" aria-label="管理 '+esc(p.name)+' 的報名" aria-haspopup="menu" aria-expanded="false">'+icon('more')+'</button></div>')+'</td></tr>';
++return '<tr data-person="'+esc(p.id)+'" class="'+(match?'match':'')+'"><td class="cell-number">'+String(i+1).padStart(2,'0')+'</td><td class="cell-name">'+esc(p.name)+'</td><td class="cell-phone">'+(p.phone?'<a href="tel:'+esc(p.phone.replace(/\s/g,''))+'" aria-label="撥打 '+esc(p.name)+' 的電話">'+esc(phoneFormat(p.phone))+'</a>':'<span aria-label="未提供電話">—</span>')+'</td><td class="cell-note">'+(p.note?'<span class="note-preview">'+esc(p.note)+'</span>':'')+'</td><td class="cell-actions">'+(status==='cancelled'?'<button type="button" class="restore-button" data-action="restore" data-person="'+esc(p.id)+'">恢復報名</button>':'<div class="wait-actions">'+(status==='waiting'&&p.id===first&&free(c)>0?'<button type="button" class="promote-button" data-action="promote" data-person="'+esc(p.id)+'">遞補正取</button>':'')+'<button type="button" class="icon-button" data-action="person-menu" data-person="'+esc(p.id)+'" aria-label="管理 '+esc(p.name)+' 的報名" aria-haspopup="menu" aria-expanded="false">'+icon('more')+'</button></div>')+'</td></tr>';
+ }).join('')+'</tbody></table>';
+ }
+ function selectClass(id,push=true){ui.listScroll=scrollY;ui.selected=id;ui.detailOpen=true;render();updateURL(push);if(mobile()){scrollTo(0,0);requestAnimationFrame(()=>$('#detail-title')?.focus({preventScroll:true}));}}
+--- docs/studies/plain-brief-pottery/refinement-3/app/styles.css
++++ docs/studies/plain-brief-pottery/refinement-4/app/styles.css
+@@ -61,3 +61,7 @@
+ .class-note{margin-left:4px}.class-note[open]{flex-basis:100%}.wait-jump{min-height:32px;padding:5px 8px;font:inherit;font-size:.8125rem;color:#70442c;cursor:pointer}.wait-jump:hover{background:#ddc2a7}
+ 
+ @media(max-width:540px){.field-row.three .field:last-child{grid-column:1/-1}}
++
++/* Full notes remain in the existing registration editor; the roster shows a readable preview. */
++.roster td{vertical-align:top}
++.roster .note-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:pre-wrap}

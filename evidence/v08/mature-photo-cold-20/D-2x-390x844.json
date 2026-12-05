@@ -1,0 +1,135 @@
+{
+  "url": "http://127.0.0.1:5840/studies/editable-diagram/refinement-4/output/",
+  "title": "Document Reader · Architecture",
+  "text": "Document Reader\nOverview\nUpload PDF\nAsk a question\nExcalidraw\nSVG\nFrom PDF to\ncited answer\nReader → Web app\n\nSign in with Google, upload PDFs, search the library, and ask about a selected document.\n\nWeb app ⇄ API\n\nThe API is the single entry point for document operations and results.\n\nAPI → PostgreSQL + object storage\n\nSave metadata in PostgreSQL. Keep the original PDF in object storage.\n\nJob queue → Worker → Search index\n\nQueue parsing, read the original PDF, and index extracted passages with document IDs and page numbers.\n\nAPI ⇄ Search index → API ⇄ LLM\n\nRetrieve matching passages from the selected document and send the question with those passages to the LLM.\n\nAnswer → Source pages\n\nReturn an answer with links that open the quoted pages in the original PDF.\n\nOpen full diagram ↗\nFull architecture shown",
+  "controls": [
+    {
+      "tag": "BUTTON",
+      "type": null,
+      "text": "Overview",
+      "name": null,
+      "id": "",
+      "value": "",
+      "href": null,
+      "visible": true,
+      "rect": {
+        "x": 20,
+        "y": 138,
+        "w": 174,
+        "h": 104
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "type": null,
+      "text": "Upload PDF",
+      "name": null,
+      "id": "",
+      "value": "",
+      "href": null,
+      "visible": true,
+      "rect": {
+        "x": 196,
+        "y": 138,
+        "w": 174,
+        "h": 104
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "type": null,
+      "text": "Ask a question",
+      "name": null,
+      "id": "",
+      "value": "",
+      "href": null,
+      "visible": true,
+      "rect": {
+        "x": 20,
+        "y": 244,
+        "w": 350,
+        "h": 59
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "type": null,
+      "text": "Compact",
+      "name": null,
+      "id": "size",
+      "value": "",
+      "href": null,
+      "visible": false,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "A",
+      "type": null,
+      "text": "Download Excalidraw",
+      "name": null,
+      "id": "",
+      "href": "document-reader.excalidraw",
+      "visible": true,
+      "rect": {
+        "x": 22,
+        "y": 136,
+        "w": 208.109375,
+        "h": 63
+      }
+    },
+    {
+      "tag": "A",
+      "type": null,
+      "text": "",
+      "name": null,
+      "id": "",
+      "href": "https://excalidraw.com/",
+      "visible": true,
+      "rect": {
+        "x": 22,
+        "y": 199,
+        "w": 208.109375,
+        "h": 63
+      }
+    },
+    {
+      "tag": "A",
+      "type": null,
+      "text": "SVG",
+      "name": null,
+      "id": "",
+      "href": "document-reader.svg",
+      "visible": true,
+      "rect": {
+        "x": 185.71875,
+        "y": 67,
+        "w": 72.921875,
+        "h": 57
+      }
+    },
+    {
+      "tag": "A",
+      "type": null,
+      "text": "Open full diagram ↗",
+      "name": null,
+      "id": "",
+      "href": "document-reader.svg",
+      "visible": true,
+      "rect": {
+        "x": 20,
+        "y": 2826.9375,
+        "w": 264.140625,
+        "h": 65
+      }
+    }
+  ],
+  "width": 390,
+  "height": 844,
+  "scrollWidth": 390,
+  "scrollHeight": 2923
+}

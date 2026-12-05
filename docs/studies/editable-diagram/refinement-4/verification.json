@@ -1,0 +1,248 @@
+{
+  "frozen_at": "2026-12-05T09:39:06.288266+00:00",
+  "score": "No new score; prior verdict unchanged.",
+  "matched_method": "Snapshot querySelectorAll('*').filter(e => e.getClientRects().length), including html, before mutation. Each computed fontSize and numeric lineHeight becomes twice its original absolute px value. Original daily18 method. D01 all-elements diagnostic is separate.",
+  "desktop": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "before_svg": [
+      677.109375,
+      798.984375
+    ],
+    "after_svg": [
+      1392,
+      1295
+    ],
+    "before_enlarged_overlap_pairs": 36,
+    "after_enlarged_overlap_pairs": 0,
+    "before_exact_font_samples": [
+      150,
+      150
+    ],
+    "after_exact_font_samples": [
+      151,
+      151
+    ],
+    "after_enlarged_svg": [
+      1392,
+      2455
+    ],
+    "node_text_contained": [
+      14,
+      14
+    ],
+    "edge_label_node_overlaps": 0
+  },
+  "standalone_svg": {
+    "offline_download_opened": true,
+    "normal_size": [
+      1392,
+      1295
+    ],
+    "enlarged_size": [
+      1392,
+      2455
+    ],
+    "exact_font_samples": [
+      129,
+      129
+    ],
+    "node_text_contained": [
+      14,
+      14
+    ],
+    "text_overlap_pairs": 0,
+    "edge_label_node_overlaps": 0,
+    "screenshots": "viewport top/middle/bottom; fullPage timeout preserved"
+  },
+  "phone": {
+    "viewports": [
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        568
+      ],
+      [
+        390,
+        420
+      ]
+    ],
+    "before_after_exact_font_and_numeric_line_height_samples": [
+      43,
+      43
+    ],
+    "horizontal_overflow": false,
+    "ask_flow_touch": true,
+    "svg_native_actual_downloads": true
+  },
+  "keyboard": {
+    "native_menu_open_tab_escape_and_focus_return": true,
+    "upload_focus_enter": true,
+    "compact_width": 1000,
+    "fit_width": 1392,
+    "font_size_preserved_while_switching": 26
+  },
+  "native_roundtrip": {
+    "editor": "https://excalidraw.com/",
+    "actual_file_chooser_import": true,
+    "actual_save_download": true,
+    "fresh_context_reopen_and_resave": true,
+    "original_edited_reopened_elements": [
+      79,
+      79,
+      79
+    ],
+    "arrows": [
+      14,
+      14,
+      14
+    ],
+    "bound_labels": [
+      14,
+      14,
+      14
+    ],
+    "edits": {
+      "worker": "Page extractor",
+      "requests_label": "Document requests",
+      "google_delta": [
+        80,
+        -20
+      ]
+    },
+    "binding_and_edits_retained": true,
+    "browser_mode": "Chromium --disable-blink-features=FileSystemAccessLocal; real native fallback, no API shim or state injection"
+  },
+  "readme_embedding": {
+    "before_after_natural_size": [
+      1000,
+      1180
+    ],
+    "display_width": 680,
+    "static_img_fallback_retained": true
+  },
+  "semantics": {
+    "model_nodes": 14,
+    "model_edges": 14,
+    "node_semantics_preserved": true,
+    "edge_semantics_preserved": true,
+    "groups_preserved": true,
+    "native_elements": 79,
+    "native_ids_types_groups_and_labels_preserved": true
+  },
+  "gates": [
+    {
+      "file": "docs/studies/editable-diagram/refinement-4/source/build-diagram.py",
+      "syntax": "passed"
+    },
+    {
+      "file": "docs/studies/editable-diagram/refinement-4/source/composition.py",
+      "syntax": "passed"
+    },
+    {
+      "name": "layout-js",
+      "command": [
+        "node",
+        "--check",
+        "docs/studies/editable-diagram/refinement-4/output/responsive-diagram.js"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "repository-check",
+      "command": [
+        "python3",
+        "scripts/check.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "manual_audit": {
+    "audit": "final-audit-keyboard.json",
+    "normal_findings": 8,
+    "active_findings": 12,
+    "resolution": "SVG text is painted over a sibling node rectangle, not the page background used by the general DOM auditor. Manual inspection confirms the actual painted background.",
+    "actual_background": "#183a3b",
+    "contrast": [
+      {
+        "foreground": "#ffffff",
+        "ratio": 12.3
+      },
+      {
+        "foreground": "#d4e6df",
+        "ratio": 9.48
+      }
+    ],
+    "focus_dimming": "Ask intentionally dims unrelated ingestion objects with the existing opacity 0.16. Active Ask nodes remain full opacity. Inactive context is not claimed as a contrast pass.",
+    "screenshots": [
+      "after-desktop-viewport.png",
+      "after-ask-double-viewport.png",
+      "standalone-svg-double-bottom.png"
+    ]
+  },
+  "cleanup": {
+    "driver_process": "1bffea5c38ec4909ba8be32b58ff4691",
+    "driver_exit_code": 0,
+    "final_stdout": {
+      "closed": true,
+      "contexts": 10
+    },
+    "additional_native_browser_closed": true,
+    "owned_driver_processes_remaining": [],
+    "servers_started": 0,
+    "shared_5840_http_status": 200,
+    "shared_services_stopped": false
+  },
+  "evidence": "evidence/v08/editable-diagram-refinement-4",
+  "attempt_count": 19,
+  "failure_entries": [
+    {
+      "at": "2026-12-05T09:20:29.673Z",
+      "type": "failure",
+      "id": "D05-downloads-and-native-open",
+      "error": "TimeoutError: page.waitForEvent: Timeout 15000ms exceeded while waiting for event \"filechooser\"\n=========================== logs ===========================\nwaiting for event \"filechooser\"\n============================================================",
+      "stack": "page.waitForEvent: Timeout 15000ms exceeded while waiting for event \"filechooser\"\n=========================== logs ===========================\nwaiting for event \"filechooser\"\n============================================================\n    at eval (<anonymous>:1:769)\n    at async /home/nvidia/ping/productive-ui/evidence/v08/editable-diagram-refinement-4/driver.cjs:35:122"
+    },
+    {
+      "at": "2026-12-05T09:23:45.725Z",
+      "type": "failure",
+      "id": "D07-native-edit-and-save",
+      "error": "Error: Expected Requests, received \n",
+      "stack": "Error: Expected Requests, received \n\n    at eval (eval at <anonymous> (/home/nvidia/ping/productive-ui/evidence/v08/editable-diagram-refinement-4/driver.cjs:35:128), <anonymous>:1:592)\n    at async /home/nvidia/ping/productive-ui/evidence/v08/editable-diagram-refinement-4/driver.cjs:35:122"
+    },
+    {
+      "at": "2026-12-05T09:24:34.657Z",
+      "type": "failure",
+      "id": "D08-actual-standalone-svg",
+      "error": "TimeoutError: page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n",
+      "stack": "page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\n    at eval (eval at <anonymous> (eval at <anonymous> (/home/nvidia/ping/productive-ui/evidence/v08/editable-diagram-refinement-4/driver.cjs:35:128)), <anonymous>:19:15)\n    at async eval (<anonymous>:1:19)\n    at async /home/nvidia/ping/productive-ui/evidence/v08/editable-diagram-refinement-4/driver.cjs:35:122"
+    },
+    {
+      "at": "2026-12-05T09:25:27.558Z",
+      "type": "failure",
+      "id": "D09-native-bound-label-recovery-save",
+      "error": "TimeoutError: page.waitForEvent: Timeout 15000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\nwaiting for event \"download\"\n============================================================",
+      "stack": "page.waitForEvent: Timeout 15000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\nwaiting for event \"download\"\n============================================================\n    at grab (/home/nvidia/ping/productive-ui/evidence/v08/editable-diagram-refinement-4/driver.cjs:32:68)\n    at eval (<anonymous>:1:576)\n    at async /home/nvidia/ping/productive-ui/evidence/v08/editable-diagram-refinement-4/driver.cjs:35:122"
+    },
+    {
+      "at": "2026-12-05T09:26:02.644Z",
+      "type": "failure",
+      "id": "D10-standalone-screenshot-diagnostic",
+      "error": "Error: page.evaluate: TypeError: e.getBBox(...).toJSON is not a function\n    at eval (eval at evaluate (:370:30), <anonymous>:3:245)\n    at Array.map (<anonymous>)\n    at eval (eval at evaluate (:370:30), <anonymous>:3:48)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "stack": "page.evaluate: TypeError: e.getBBox(...).toJSON is not a function\n    at eval (eval at evaluate (:370:30), <anonymous>:3:245)\n    at Array.map (<anonymous>)\n    at eval (eval at evaluate (:370:30), <anonymous>:3:48)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at globalThis.svgMetrics (eval at <anonymous> (eval at <anonymous> (/home/nvidia/ping/productive-ui/evidence/v08/editable-diagram-refinement-4/driver.cjs:35:128)), <anonymous>:1:45)\n    at eval (<anonymous>:1:391)\n    at async /home/nvidia/ping/productive-ui/evidence/v08/editable-diagram-refinement-4/driver.cjs:35:122"
+    },
+    {
+      "at": "2026-12-05T09:32:02.139Z",
+      "type": "failure",
+      "id": "D17-final-keyboard-audit-readme",
+      "error": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'getBBox')\n    at rect (eval at evaluate (:370:30), <anonymous>:2:53)\n    at eval (eval at evaluate (:370:30), <anonymous>:8:45)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "stack": "page.evaluate: TypeError: Cannot read properties of null (reading 'getBBox')\n    at rect (eval at evaluate (:370:30), <anonymous>:2:53)\n    at eval (eval at evaluate (:370:30), <anonymous>:8:45)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at eval (eval at <anonymous> (eval at <anonymous> (/home/nvidia/ping/productive-ui/evidence/v08/editable-diagram-refinement-4/driver.cjs:35:128)), <anonymous>:1:13)\n    at eval (eval at <anonymous> (eval at <anonymous> (/home/nvidia/ping/productive-ui/evidence/v08/editable-diagram-refinement-4/driver.cjs:35:128)), <anonymous>:8:28)\n    at async eval (<anonymous>:1:19)\n    at async /home/nvidia/ping/productive-ui/evidence/v08/editable-diagram-refinement-4/driver.cjs:35:122"
+    }
+  ],
+  "screenshot_count": 84
+}

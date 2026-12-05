@@ -1,0 +1,147 @@
+import * as React from 'react';
+import { DomainError, id } from '../../../../packages/domain/types.ts';
+import type { RecordRow } from '../../../../packages/domain/types.ts';
+import { validDate, validateData } from '../../../../packages/domain/validate.ts';
+import { localInZone, localTimeCandidates, parseLocalTime, validTimezone } from '../../../../packages/domain/preferences.ts';
+import type { UIContext } from '../lib/context.ts';
+import { getPreferences, today } from '../lib/preferences.ts';
+import { t } from '../lib/i18n.ts';
+import { sessionDisplayName } from '../lib/presentation.ts';
+import { coachText as c } from '../lib/coach-copy.ts';
+import { applyPlan, planApplicationKey, PlanApplicationChanged } from '../lib/plan-application.ts';
+import { pendingTrainingWrite } from '../lib/training.ts';
+import { nameWorkoutAfterFirstExercise } from '../lib/workout-actions.ts';
+import { Button, Field, Icon } from './ui.tsx';
+import { WorkoutCalendar } from './WorkoutCalendar.tsx';
+import './WorkoutForm.css';
+
+interface SessionFormProps { ctx: UIContext; row?: RecordRow; initialDate?: string; onCreated?: (session: RecordRow) => void; focusNote?: boolean; }
+type PendingPlan = { userId: string; planId: string; sessionId: string; operations: { kind: string; data: Record<string, any> }[] };
+
+function sessionTime(data: Record<string, any>, timezone: string) {
+    return typeof data.startAt === 'string' && Number.isFinite(Date.parse(data.startAt)) ? localInZone(data.startAt, timezone).slice(11) : '';
+}
+
+export function SessionForm({ ctx, row, initialDate, onCreated, focusNote = false }: SessionFormProps) {
+    const [intent, setIntent] = React.useState(row?.data.intent || 'training'), [duration, setDuration] = React.useState(row?.data.durationSeconds == null ? '' : String(row.data.durationSeconds / 60));
+    const initialDisplayName = React.useRef(sessionDisplayName(row?.data));
+    const [name, setName] = React.useState(initialDisplayName.current);
+    const [date, setDate] = React.useState(row?.data.date || (validDate(initialDate) ? initialDate : today()));
+    const [timezone, setTimezone] = React.useState(() => validTimezone(row?.data.timezone) ? row!.data.timezone : getPreferences().timezone);
+    const [time, setTime] = React.useState(() => sessionTime(row?.data || {}, timezone));
+    const [withTime, setWithTime] = React.useState(() => !!time), [occurrence, setOccurrence] = React.useState('');
+    const [calendarOpen, setCalendarOpen] = React.useState(false);
+    const [note, setNote] = React.useState(String(row?.data.note || '')), [trainingBlockId, setTrainingBlockId] = React.useState(String(row?.data.trainingBlockId || ''));
+    const [planId, setPlanId] = React.useState(''), [pending, setPending] = React.useState<PendingPlan | null>(null);
+    const [ready, setReady] = React.useState(true), [busy, setBusy] = React.useState(false), [committed, setCommitted] = React.useState(false), [error, setError] = React.useState('');
+    const entityId = React.useRef(row?.id || id()), createdSessionId = React.useRef(''), locked = React.useRef(false), readyRef = React.useRef(true);
+    const mounted = React.useRef(false), latest = React.useRef(ctx); latest.current = ctx;
+    const scope = React.useRef({ repo: ctx.repo, userId: ctx.user.id, generation: ctx.privacyGeneration ?? 0 });
+    const current = () => mounted.current && latest.current.repo === scope.current.repo && latest.current.user.id === scope.current.userId
+        && (latest.current.privacyGeneration ?? 0) === scope.current.generation && (!latest.current.api?.accountId || latest.current.api.accountId === scope.current.userId);
+    React.useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
+    const plans = ctx.rows.filter(item => item.kind === 'plans' && item.userId === ctx.user.id && !item.deletedAt).flatMap(plan => {
+        const version = ctx.rows.filter(item => {
+            if (item.kind !== 'plan_versions' || item.userId !== ctx.user.id || item.deletedAt || item.data.planId !== plan.id) return false;
+            try { validateData('plan_versions', item.data); return true; } catch { return false; }
+        })
+            .sort((a, b) => Number(b.data.version) - Number(a.data.version) || b.updatedAt.localeCompare(a.updatedAt))[0];
+        return version ? [{ plan, version }] : [];
+    });
+    const restore = (saved: PendingPlan) => {
+        const data = saved.operations.find(operation => operation.kind === 'sessions')?.data;
+        if (!data || !validDate(data.date)) throw new PlanApplicationChanged();
+        const zone = validTimezone(data.timezone) ? data.timezone : timezone, savedTime = sessionTime(data, zone);
+        setPending(saved); setName(sessionDisplayName(data)); setDate(data.date); setTimezone(zone); setTime(savedTime); setWithTime(!!savedTime); setOccurrence('');
+    };
+    async function readPending(selectedPlan: string) {
+        const key = planApplicationKey(selectedPlan);
+        await pendingTrainingWrite(ctx.repo, key).catch(() => {});
+        if (!current()) return;
+        const saved = await ctx.repo.meta<PendingPlan | null>(key);
+        if (!current()) return;
+        if (saved && (saved.userId !== ctx.user.id || saved.planId !== selectedPlan || !Array.isArray(saved.operations))) throw new PlanApplicationChanged();
+        return saved || null;
+    }
+    React.useEffect(() => {
+        let active = true;
+        if (!planId) { if (current()) { readyRef.current = true; setReady(true); } return; }
+        readyRef.current = false; setReady(false);
+        (async () => {
+            try {
+                const saved = await readPending(planId);
+                if (!active || !current()) return;
+                if (saved) restore(saved);
+                readyRef.current = true; setReady(true);
+            } catch { if (active && current()) setError(t('暫時無法讀取上次的訓練，請關閉後重新開啟。')); }
+        })();
+        return () => { active = false; };
+    }, [planId, ctx.repo, ctx.user.id]);
+
+    const originalStart = pending?.operations.find(operation => operation.kind === 'sessions')?.data.startAt || row?.data.startAt;
+    const local = `${date}T${time}`;
+    const unchangedTime = !!row && !!originalStart && date === row.data.date && time === sessionTime(row.data, timezone);
+    const repeatedTime = withTime && !!time && localTimeCandidates(local, timezone).length > 1
+        && !unchangedTime && !(originalStart && Number.isFinite(Date.parse(originalStart)) && localInZone(originalStart, timezone) === local);
+    const fieldsLocked = busy || !ready || !!pending || committed;
+    const updateDate = (value: string) => { setDate(value); setOccurrence(''); };
+    return <form className="workout-form" aria-busy={busy} onSubmit={async event => {
+        event.preventDefault(); if (locked.current || !readyRef.current || !current()) return;
+        const owner = ctx, unchangedName = !!row && name === initialDisplayName.current;
+        locked.current = true; setBusy(true); setError('');
+        try {
+            let sessionId = createdSessionId.current;
+            if (!sessionId) {
+                if (!validDate(date)) throw new DomainError('INVALID_DATE', '需要訓練日期');
+                const cleanName = name.trim(), nameMode = cleanName ? 'manual' : 'auto';
+                const startAt = withTime ? unchangedTime ? originalStart : parseLocalTime(`${date}T${time}`, timezone, occurrence, originalStart) : undefined;
+                if (!row && planId) {
+                    const selected = plans.find(item => item.plan.id === planId);
+                    if (!selected) throw new PlanApplicationChanged();
+                    sessionId = await applyPlan(owner.repo, owner.write, owner.user.id, selected.plan, selected.version, date, current, false, { name: cleanName, nameMode, timezone, intent, durationSeconds: duration === '' ? null : Math.round(Number(duration) * 60), ...(startAt ? { startAt } : {}) }, owner.writeBatch) || '';
+                    if (!sessionId || !current()) return;
+                } else {
+                    const existing = row ? await owner.repo.get('sessions', row.id) : undefined;
+                    if (!current()) return;
+                    if (row && (!existing || existing.userId !== owner.user.id || existing.deletedAt)) throw new DomainError('NOT_FOUND', '找不到這次訓練。', 404);
+                    const { startAt: previousStart, endAt: previousEnd, ...base } = existing?.data || {};
+                    const previousDurationMs = Number.isFinite(Date.parse(previousStart)) && Number.isFinite(Date.parse(previousEnd)) && Date.parse(previousEnd) >= Date.parse(previousStart) ? Date.parse(previousEnd) - Date.parse(previousStart) : null;
+                    const saved = await owner.write('sessions', { ...base, ...(!unchangedName ? { name: cleanName, nameMode } : {}), date, timezone, intent, durationSeconds: duration === '' ? null : Math.round(Number(duration) * 60), status: base.status || 'active',
+                        ...(!row ? { entryMode: 'after_training' } : { note, trainingBlockId: trainingBlockId || null }),
+                        ...(startAt ? { startAt, ...(previousDurationMs != null ? { endAt: startAt === previousStart ? previousEnd : new Date(Date.parse(startAt) + previousDurationMs).toISOString() } : {}) } : {}) }, entityId.current);
+                    if (!current()) return;
+                    sessionId = saved.id;
+                }
+                createdSessionId.current = sessionId; setCommitted(true);
+            }
+            const saved = unchangedName ? await owner.repo.get('sessions', sessionId) : await nameWorkoutAfterFirstExercise(owner, sessionId, current);
+            if (!current()) return;
+            if (!saved || saved.userId !== owner.user.id || saved.deletedAt) throw new DomainError('NOT_FOUND', '找不到這次訓練。', 404);
+            owner.close(); onCreated?.(saved);
+        } catch (reason) {
+            if (!current()) return;
+            if (planId && !createdSessionId.current) {
+                try { const saved = await readPending(planId); if (saved && current()) restore(saved); } catch {}
+            }
+            if (current()) setError(t(reason instanceof DomainError || reason instanceof PlanApplicationChanged ? reason.message : createdSessionId.current ? '訓練名稱尚未更新，請重試。' : row ? '訓練紀錄尚未儲存，請再試一次。' : '訓練紀錄尚未建立，請再試一次。'));
+        } finally { locked.current = false; if (current()) setBusy(false); }
+    }}>
+        <fieldset className="workout-form-fields" disabled={fieldsLocked}>
+            {!row && <label className="field"><span>{t('訓練模板')}</span><select aria-label={t('訓練模板')} name="planId" value={planId} onChange={event => { readyRef.current = !event.target.value; setReady(!event.target.value); setPlanId(event.target.value); setError(''); setPending(null); }}><option value="">{t('空白訓練')}</option>{plans.map(({ plan }) => <option key={plan.id} value={plan.id}>{plan.data.name}</option>)}</select></label>}
+            <label className="field"><span>{t('訓練名稱（選填）')}</span><input name="name" value={name} maxLength={160} onChange={event => setName(event.target.value)}/></label>
+            {row && <label className="field"><span>{t('當日筆記')}</span><textarea name="note" rows={5} autoFocus={focusNote} value={note} onChange={event => setNote(event.target.value)}/></label>}
+            <div className="form-grid"><label>{c('當次訓練目的', 'Session intent', '今回の目的')}<select aria-label={c('當次訓練目的', 'Session intent', '今回の目的')} value={intent} onChange={event => setIntent(event.target.value)}>{[['training', c('一般訓練', 'Training', '通常のトレーニング')], ['casual', c('輕鬆活動', 'Casual activity', '気軽な運動')], ['deload', c('減量週', 'Deload', 'ディロード')], ['test', c('測試', 'Test', 'テスト')], ['competition', c('比賽', 'Competition', '大会')], ['recovery', c('恢復', 'Recovery', '回復')], ['rest', c('休息', 'Rest', '休養')]].map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label><label>{c('訓練總時間（分鐘，可留空）', 'Duration (minutes, optional)', '所要時間（分、任意）')}<input type="number" min="0" max="10080" step="any" value={duration} onChange={event => setDuration(event.target.value)}/></label></div><div className="workout-form-date">
+                <label className="field"><span>{t('日期')}</span><input type="date" name="date" required value={date} onChange={event => updateDate(event.target.value)}/></label>
+                <details className="workout-form-calendar" onToggle={ctx.repo.readScopedView ? event => setCalendarOpen(event.currentTarget.open) : undefined}>
+                    <summary>{c('展開月曆', 'Show calendar', 'カレンダーを表示')}</summary>
+                    <WorkoutCalendar sessions={ctx.rows} userId={ctx.user.id} value={date} scope={ctx.repo.readScopedView ? ctx : undefined} expanded={calendarOpen} onChange={updateDate}/>
+                </details>
+            </div>
+            {withTime ? <div className="workout-form-time"><label className="field"><span>{t('時間')}</span><input name="time" type="time" required value={time} onChange={event => { setTime(event.target.value); setOccurrence(''); }}/></label><Button kind="text" aria-label={t('移除時間')} onClick={() => { setWithTime(false); setTime(''); setOccurrence(''); }}><Icon name="close" size={18}/></Button></div> : <Button kind="small" onClick={() => setWithTime(true)}><Icon name="clock" size={18}/>{t('新增時間')}</Button>}
+            {repeatedTime && <label className="field workout-form-occurrence"><span>{t('時間出現兩次')}</span><select aria-label={t('時間出現兩次')} name="occurrence" value={occurrence} required onChange={event => setOccurrence(event.target.value)}><option value="">{t('選擇時段')}</option><option value="earlier">{t('較早')}</option><option value="later">{t('較晚')}</option></select></label>}
+            {row && <details className="workout-form-details"><summary>{t('其他設定')}</summary><Field label={t('訓練週期')} name="trainingBlockId" value={trainingBlockId} onChange={(event: React.ChangeEvent<HTMLSelectElement>) => setTrainingBlockId(event.target.value)} options={[["", t('不指定')], ...ctx.rows.filter(item => item.kind === 'training_blocks' && item.userId === ctx.user.id && !item.deletedAt).map(item => [item.id, item.data.name])]}/></details>}
+        </fieldset>
+        {error && <p className="error-box" role="alert">{t(error)}</p>}
+        <div className="workout-form-actions"><Button type="submit" kind="primary" disabled={busy || !ready}>{t(busy ? row ? '儲存中…' : '建立中…' : row ? '儲存' : '建立')}</Button><Button disabled={busy} onClick={ctx.close}>{t('取消')}</Button></div>
+    </form>;
+}
