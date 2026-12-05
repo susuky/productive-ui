@@ -98,6 +98,28 @@ function persistActivity(kind, recordId, notes = savedNotes, working = state.not
   state.activity.pop();
   return false;
 }
+function latestActivity(kind,id) {
+  return state.activity.filter(item=>item.recordId===id&&(kind==='document'?item.kind==='document':item.kind!=='document')).reduce((latest,item)=>!latest||Date.parse(item.at)>Date.parse(latest)?item.at:latest,'');
+}
+function activityLabel(at,now=Date.now()) {
+  const date=new Date(at),age=now-date.getTime();
+  if(age>=0&&age<60000)return 'Just now';
+  if(age>=60000&&age<3600000)return Math.floor(age/60000)+'m ago';
+  if(age>=3600000&&age<86400000)return Math.floor(age/3600000)+'h ago';
+  return new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',...(date.getFullYear()!==new Date(now).getFullYear()?{year:'numeric'}:{})}).format(date);
+}
+function activityTime(kind,id) {
+  const at=latestActivity(kind,id);
+  if(!at)return '';
+  const absolute=new Intl.DateTimeFormat(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(at));
+  return '<time data-activity-time datetime="'+esc(at)+'" title="'+esc(absolute)+'">'+esc(activityLabel(at))+'</time>';
+}
+function refreshActivityTimes() {
+  $$('time[data-activity-time]').forEach(node=>{node.textContent=activityLabel(node.dateTime);});
+}
+setInterval(refreshActivityTimes,30000);
+window.addEventListener('focus',refreshActivityTimes);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshActivityTimes();});
 function hasUntouchedExamples() {
   return state.tickets.some(t=>seedTickets.some(s=>s.id===t.id&&Object.keys(s).every(k=>s[k]===t[k])&&!t.replies.length&&!t.draft)&&!state.activity.some(e=>e.recordId===t.id&&e.kind!=='document')) ||
     state.notes.some(n=>seedNotes.some(s=>s.id===n.id&&s.title===n.title&&s.body===n.body)&&!dirtyNotes.has(n.id)&&!state.activity.some(e=>e.recordId===n.id&&e.kind==='document'));
@@ -125,6 +147,7 @@ function saveConversation(event) {
     toast('Conversation remains in the form. Browser storage is unavailable.');
     return;
   }
+  if(form.id==='inbox-start-form')conversationEntry=null;
   selectedTicket=id;inboxQuery='';inboxFilter=next.status==='archived'?'archived':'active';detailOpen=true;
   $('#conversation-dialog').close();scene='inbox';render();
   toast(previous?'Conversation updated.':'Conversation saved.');
@@ -170,12 +193,13 @@ function banner(title,body) {return '<section class="intro-banner before-only"><
 function syncControls() {
   document.body.dataset.scene=scene;
   document.body.classList.toggle('compact-document',mode==='after'&&scene==='editor'&&detailOpen&&matchMedia('(max-width:760px)').matches);
+  document.body.classList.toggle('compact-conversation',mode==='after'&&scene==='inbox'&&detailOpen&&matchMedia('(max-width:760px)').matches);
   $('#current-scene').textContent=({inbox:'Inbox',editor:'Documents',analytics:'Analytics'})[scene];
   $('.current-mode').textContent=mode==='after'?'':'Before';
   $('#reset-data').hidden=!hasUntouchedExamples();
   document.body.classList.toggle('mode-before',mode==='before');
   document.body.classList.toggle('mode-after',mode==='after');
-  $$('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===scene)));
+  $$('button[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===scene)));
   $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
   setUrl();
   if(params.get('embed')==='1' && parent!==window) parent.postMessage({type:'productive-ui-state',scene,mode},location.origin==='null'?'*':location.origin);
@@ -185,7 +209,7 @@ function setMode(next) {
   const list=scene==='inbox'?$('#ticket-list'):$('.notes-panel');
   const rect=row?.getBoundingClientRect(),clip=list?.getBoundingClientRect();
   const wasVisible=rect&&clip&&rect.height>0&&rect.bottom>clip.top&&rect.top<clip.bottom;
-  mode=next;syncControls();
+  mode=next;render();
   if(scene==='analytics'&&$('.chart-area'))$('.chart-area').innerHTML=chart(activityDays().slice(-range));
   if(scene==='editor'){fitDocumentTitle();placeDocumentMeta();}
   if(wasVisible)row.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -199,7 +223,7 @@ function render() {
   }
   if(scene==='inbox'&&!visibleTickets().some(t=>t.id===selectedTicket))selectedTicket=visibleTickets()[0]?.id??null;
   syncControls();
-  $$('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===scene)));
+  $$('button[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===scene)));
   $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
   const content=scene==='inbox'?inbox():scene==='editor'?editor():analytics();
   const feedback=$('#toast');if(feedback)document.body.appendChild(feedback);
@@ -217,7 +241,10 @@ function changeScene(next){$('.scene-picker').open=false;if(next===scene)return;
 function visibleTickets() {
   return state.tickets.filter(t=>(inboxFilter==='archived'?t.status==='archived':inboxFilter==='open'?t.status==='open':inboxFilter==='waiting'?t.status==='waiting':t.status!=='archived')&&(t.name+' '+t.email+' '+t.subject+' '+t.body+' '+t.replies.join(' ')).toLowerCase().includes(inboxQuery.toLowerCase()));
 }
+let conversationEntry=null;
 function inbox() {
+  if(mode==='after'&&!state.tickets.length)return heading('Inbox','','')+
+    '<section class="inbox-start" aria-label="New conversation"><form id="inbox-start-form" class="start-conversation"><div class="conversation-fields"><label>Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label><label class="full-field">Subject<input name="subject" placeholder="What is this about?" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="full-field">Message<textarea name="body" rows="6" placeholder="Write the first message…" required>'+esc(conversationEntry?.body||'')+'</textarea></label></div><div class="start-actions"><button type="submit" class="btn primary">Save conversation</button></div></form></section>';
   const active=state.tickets.filter(t=>t.status!=='archived').length;
   return heading('Inbox','Keep conversations and reply drafts together on this device.','<button class="btn before-control" id="show-archive">'+icon('archive')+'Archived</button>',active+' conversations')+
     banner('Your conversations, all in one place','Save conversations, prepare replies, and keep a record of your work.')+
@@ -227,18 +254,21 @@ function inbox() {
 function ticketList() {
   const tickets=visibleTickets();
   if(!tickets.length)return '<div class="empty"><strong>No conversations</strong>'+(inboxQuery?'Try a different search.':inboxFilter==='archived'?'Archived messages will appear here.':'You are all caught up.')+'</div>';
-  return tickets.map(t=>'<button class="ticket '+(selectedTicket===t.id?'selected':'')+'" data-ticket="'+t.id+'" data-record aria-pressed="'+(selectedTicket===t.id)+'"><span class="ticket-top"><span class="ticket-name">'+esc(t.name)+'</span>'+(t.status==='open'?'<span class="ticket-dot" aria-label="Needs reply"></span>':'')+'<span class="ticket-time">'+esc(t.time)+'</span></span><span class="ticket-subject">'+esc(t.subject)+'</span><p class="ticket-preview">'+esc(t.preview)+'</p></button>').join('');
+  return tickets.map(t=>'<button class="ticket '+(selectedTicket===t.id?'selected':'')+'" data-ticket="'+t.id+'" data-record aria-pressed="'+(selectedTicket===t.id)+'"><span class="ticket-top"><span class="ticket-name">'+esc(t.name)+'</span>'+(t.status==='open'?'<span class="ticket-dot" aria-label="Needs reply"></span>':'')+'<span class="ticket-time">'+activityTime('conversation',t.id)+'</span></span><span class="ticket-subject">'+esc(t.subject)+'</span><p class="ticket-preview">'+esc(t.preview)+'</p></button>').join('');
 }
 function thread() {
   const t=ticketById();
   if(!t)return '<div class="empty"><strong>No conversation selected</strong></div>';
   const status=t.status==='waiting'?'Waiting':t.status==='archived'?'Archived':'Open';
-  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to inbox">'+icon('arrow')+'</button><span class="avatar '+esc(t.color)+'">'+esc(t.name.split(' ').map(p=>p[0]).join(''))+'</span><div class="thread-person"><strong>'+esc(t.name)+'</strong><small>'+esc(t.email)+'</small></div><span class="tag '+t.status+'">'+status+'</span><button class="icon-btn" id="edit-conversation" aria-label="Edit conversation" title="Edit conversation">'+icon('note')+'</button><button class="icon-btn" id="archive-ticket" aria-label="'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'" title="'+(t.status==='archived'?'Restore':'Archive')+'">'+icon(t.status==='archived'?'undo':'archive')+'</button></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="thread-meta"><span>#'+t.id+'</span><span>·</span><span>Local record</span></div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<div class="sent-message"><header><strong>Saved reply</strong><button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'">'+icon('download')+'Download</button></header><p>'+esc(r)+'</p></div>').join('')+'</div>'+(t.status==='archived'?'':'<form class="reply-box" id="reply-form"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Save reply '+icon('send')+'</button></div></form>');
+  const reply=t.status==='archived'?'':'<form class="reply-box" id="reply-form"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Save reply '+icon('send')+'</button></div></form>';
+  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to inbox">'+icon('arrow')+'</button><span class="avatar '+esc(t.color)+'">'+esc(t.name.split(' ').map(p=>p[0]).join(''))+'</span><div class="thread-person"><strong>'+esc(t.name)+'</strong><small>'+esc(t.email)+'</small></div><span class="tag '+t.status+'">'+status+'</span>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>')+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">•••</summary><div><p class="thread-contact">'+esc(t.email)+'</p><button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="thread-meta"><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<div class="sent-message"><header><strong>Saved reply</strong><button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'">'+icon('download')+'Download</button></header><p>'+esc(r)+'</p></div>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
 }
 function bindTicketList() {
   $$('[data-ticket]').forEach(b=>b.addEventListener('click',()=>{selectedTicket=Number(b.dataset.ticket);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-inbox')?.focus();else $('[data-ticket="'+selectedTicket+'"]')?.focus({preventScroll:true});}));
 }
 function bindInbox() {
+  const start=$('#inbox-start-form');
+  if(start){start.addEventListener('input',()=>{conversationEntry=Object.fromEntries(new FormData(start));});start.addEventListener('submit',saveConversation);return;}
   bindTicketList();
   $('#new-conversation').addEventListener('click',()=>openConversationForm());
   $('#inbox-search').addEventListener('input',e=>{
@@ -260,14 +290,15 @@ function fitReply(){
 }
 function bindThread() {
   fitReply();
+  $('#jump-reply')?.addEventListener('click',()=>{$('#reply-text')?.focus();});
   $('#edit-conversation')?.addEventListener('click',()=>openConversationForm(selectedTicket));
   $$('[data-download-reply]').forEach(button=>button.addEventListener('click',()=>downloadReply(Number(button.dataset.downloadReply))));
   $('#back-inbox')?.addEventListener('click',()=>{detailOpen=false;render();$('[data-ticket="'+selectedTicket+'"]')?.focus({preventScroll:true});});
   $('#archive-ticket')?.addEventListener('click',()=>{
     const t=ticketById();if(!t)return;
     if(t.status==='archived'){t.status=t.archivedFrom||'open';delete t.archivedFrom;const stored=persistActivity('restore',t.id);detailOpen=false;render();$('#inbox-filter')?.focus();toast(stored?'Conversation restored.':'Conversation restored in this tab. Browser storage is unavailable.');return;}
-    undoArchive={id:t.id,status:t.status,filter:inboxFilter,detail:detailOpen};t.archivedFrom=t.status;t.status='archived';const stored=persistActivity('archive',t.id);selectedTicket=visibleTickets()[0]?.id??null;detailOpen=false;render();
-    toast(stored?'Conversation archived.':'Conversation archived in this tab. Browser storage is unavailable.','Undo',()=>{const undo=state.tickets.find(x=>x.id===undoArchive?.id);if(undo){undo.status=undoArchive.status;delete undo.archivedFrom;selectedTicket=undo.id;inboxFilter=undoArchive.filter;detailOpen=undoArchive.detail;const restored=persistActivity('restore',undo.id);render();$('[data-ticket="'+undo.id+'"]')?.focus();toast(restored?'Conversation restored.':'Conversation restored in this tab. Browser storage is unavailable.');}undoArchive=null;});
+    undoArchive={id:t.id,status:t.status,filter:inboxFilter,detail:detailOpen};t.archivedFrom=t.status;t.status='archived';const stored=persistActivity('archive',t.id);selectedTicket=visibleTickets()[0]?.id??null;detailOpen=false;render();$('#inbox-filter')?.focus({preventScroll:true});
+    toast(stored?'Conversation archived.':'Conversation archived in this tab. Browser storage is unavailable.','Undo',()=>{const undo=state.tickets.find(x=>x.id===undoArchive?.id);if(undo){undo.status=undoArchive.status;delete undo.archivedFrom;selectedTicket=undo.id;inboxFilter=undoArchive.filter;detailOpen=undoArchive.detail;const restored=persistActivity('restore',undo.id);render();(detailOpen&&matchMedia('(max-width:760px)').matches?$('#back-inbox'):$('[data-ticket="'+undo.id+'"]'))?.focus();toast(restored?'Conversation restored.':'Conversation restored in this tab. Browser storage is unavailable.');}undoArchive=null;});
   });
   $('#reply-text')?.addEventListener('input',e=>{fitReply();const t=ticketById();t.draft=e.target.value;$('#send-reply').disabled=!t.draft.trim();if(!persist())toast('Draft kept in this tab. Browser storage is unavailable.');});
   $('#reply-form')?.addEventListener('submit',e=>{e.preventDefault();sendReply();});
@@ -283,7 +314,7 @@ function sendReply() {
 
 function editor() {
   const n=noteById();
-  const rows=state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+esc(dirtyNotes.has(note.id)?'Draft':note.time)+'</small><p>'+esc(noteExcerpt(note.body))+'</p></button>').join('');
+  const rows=state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+(dirtyNotes.has(note.id)?'Draft':activityTime('document',note.id))+'</small><p>'+esc(noteExcerpt(note.body))+'</p></button>').join('');
   return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button><button class="btn primary" id="save-note"'+(!n?' disabled':'')+'>'+icon('check')+'<span class="save-label">'+(dirtyNotes.has(n?.id)?'Save':'Saved')+'</span></button><details class="notes-data-menu"><summary aria-label="Document actions" title="Document actions">•••</summary><div><button type="button" id="export-notes">Export notes</button><button type="button" id="import-notes">Import notes</button></div></details>',state.notes.length+' notes')+
     banner('A home for your ideas','Capture your thoughts, revise your documents, and keep your work together.')+
     '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents"><div class="notes-list-head"><label class="note-search">'+icon('search')+'<span class="visually-hidden">Search notes</span><input type="search" id="notes-search" placeholder="Search notes" value="'+esc(notesQuery)+'"></label></div>'+rows+'<p class="notes-empty" hidden>No notes found.</p></section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'</summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Write':'Preview')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty"><strong>Create your first note</strong><button class="btn" id="empty-new-note">New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
@@ -420,7 +451,7 @@ function saveNote() {
   if(!dirtyNotes.has(n.id)){toast('Document is saved.',null,null,true);return;}
   const saved={...n,time:'Edited just now'};
   const nextNotes=savedNotes.some(note=>note.id===n.id)?savedNotes.map(note=>note.id===n.id?saved:note):[saved,...savedNotes];
-  if(persistActivity('document',n.id,nextNotes)){savedNotes=nextNotes;n.time=saved.time;dirtyNotes.delete(n.id);$('#save-state').textContent='Saved';$('#save-state').className='saved';$('.save-label').textContent='Saved';const row=$('[data-note="'+n.id+'"]');if(row)$('small',row).textContent=n.time;toast('Document saved.',null,null,true);}
+  if(persistActivity('document',n.id,nextNotes)){savedNotes=nextNotes;n.time=saved.time;dirtyNotes.delete(n.id);$('#save-state').textContent='Saved';$('#save-state').className='saved';$('.save-label').textContent='Saved';const row=$('[data-note="'+n.id+'"]');if(row)$('small',row).innerHTML=activityTime('document',n.id);toast('Document saved.',null,null,true);}
   else{markDirty(n);toast('Document kept in this tab. Browser storage is unavailable.');}
 }
 function undoEdit(field=$('#note-body')) {
@@ -576,7 +607,7 @@ function bindAnalytics() {
     setTimeout(()=>URL.revokeObjectURL(url),1000);toast('CSV exported.',null,null,true);
   });
 }
-$$('[data-scene]').forEach(b=>b.addEventListener('click',()=>changeScene(b.dataset.scene)));
+$$('button[data-scene]').forEach(b=>b.addEventListener('click',()=>changeScene(b.dataset.scene)));
 $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.mode);if(matchMedia('(max-width:760px)').matches)$('.demo-options').open=false;}));
 addEventListener('resize',()=>{if(scene==='analytics'&&$('.chart-area'))$('.chart-area').innerHTML=chart(activityDays().slice(-range));
   if(scene==='editor'){fitDocumentTitle();placeDocumentMeta();}

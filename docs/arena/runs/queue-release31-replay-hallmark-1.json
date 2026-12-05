@@ -1,0 +1,273 @@
+{
+  "model": "host-provided GPT-6 Astra Pro; no override",
+  "skillRevision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+  "fixtureRevision": "1796f28:arena/tasks/queue",
+  "repetition": 1,
+  "generation": {
+    "seconds": 365.230095,
+    "inputTokens": null,
+    "outputTokens": null,
+    "costUSD": null
+  },
+  "budget": {
+    "seconds": 360,
+    "enforced": false
+  },
+  "arm": "hallmark",
+  "kind": "frozen-output-replay",
+  "originalRunId": "queue-v08-hallmark-1",
+  "originalReport": "runs/queue-v08-hallmark-1.json",
+  "originalSummary": {
+    "passed": 11,
+    "failed": 0,
+    "total": 11
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "queue-v1.4.6",
+  "id": "queue-release31-replay-hallmark-1",
+  "task": "queue",
+  "candidate": "docs/arena/candidates/queue-v08-hallmark-1",
+  "generatedAt": "2026-12-05T23:20:32.260Z",
+  "published": false,
+  "environment": {
+    "browser": "152.0.7977.82",
+    "channel": "chrome",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "fixture": "Eight original fictional deployments; fresh browser storage for each test.",
+    "task": "Find a blocked release, assign its owner, save, and return to a useful queue.",
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "contrast": "Rendered solid text over nearest opaque ancestor background; unsupported paint requires visual review.",
+    "geometry": "Same Billing worker retry record, explicit main workspace and record selectors."
+  },
+  "checks": [
+    {
+      "name": "Search keeps the selected release and empty results coherent",
+      "status": "passed",
+      "seconds": 0.295
+    },
+    {
+      "name": "Changed owner survives reload",
+      "status": "passed",
+      "seconds": 0.227
+    },
+    {
+      "name": "Returning to the queue preserves the active status filter",
+      "status": "passed",
+      "seconds": 0.204
+    },
+    {
+      "name": "Archive and undo restore the original blocked status",
+      "status": "passed",
+      "seconds": 0.229
+    },
+    {
+      "name": "CSV export preserves the original records and their owner data",
+      "status": "passed",
+      "seconds": 0.189
+    },
+    {
+      "name": "Failed save keeps the chosen owner and reports pending work",
+      "status": "passed",
+      "seconds": 0.172
+    },
+    {
+      "name": "Search, owner selection and saving work with the keyboard",
+      "status": "passed",
+      "seconds": 0.221
+    },
+    {
+      "name": "desktop screenshot, workspace and readable text",
+      "status": "passed",
+      "seconds": 0.191
+    },
+    {
+      "name": "mobile screenshot, workspace and readable text",
+      "status": "passed",
+      "seconds": 0.164
+    },
+    {
+      "name": "Phone primary action is reachable in the selected workflow",
+      "status": "passed",
+      "seconds": 0.192
+    },
+    {
+      "name": "No uncaught application errors",
+      "status": "passed",
+      "seconds": 0
+    }
+  ],
+  "screenshots": {
+    "desktop": "images/queue-release31-replay-hallmark-1-desktop.png",
+    "mobile": "images/queue-release31-replay-hallmark-1-mobile.png"
+  },
+  "observations": {
+    "export": {
+      "initialIds": [
+        "REL-101",
+        "REL-102",
+        "REL-103",
+        "REL-104",
+        "REL-105",
+        "REL-106",
+        "REL-107",
+        "REL-108"
+      ],
+      "blockedFilterExportIds": [
+        "REL-101",
+        "REL-102",
+        "REL-103",
+        "REL-104",
+        "REL-105",
+        "REL-106",
+        "REL-107",
+        "REL-108"
+      ],
+      "control": {
+        "label": "Export CSV",
+        "title": ""
+      },
+      "contract": "TASK.md preserves the original all-record CSV. Filtered export scope is observed, not a hidden pass condition."
+    },
+    "desktop": {
+      "text": [],
+      "workspace": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "devicePixelRatio": 1
+        },
+        "workspace": {
+          "width": 1248,
+          "height": 461.61,
+          "top": 214.69,
+          "visibleWidth": 1248,
+          "visibleHeight": 461.61,
+          "fullyWithinClip": true,
+          "inert": false,
+          "fullyVisible": true,
+          "hitTest": {
+            "method": "5x5-elementFromPoint",
+            "sampleCount": 25,
+            "reachablePoints": 25,
+            "reachablePercent": 100,
+            "visualCoverage": "not-measured"
+          }
+        },
+        "workspaceShare": {
+          "method": "clipped-geometry",
+          "heightPercent": 51.29,
+          "areaPercent": 44.45,
+          "hitTestAreaEstimatePercent": 44.45
+        },
+        "records": {
+          "total": 1,
+          "fullyWithinClip": 1,
+          "fullyVisible": 1
+        },
+        "primaryText": {
+          "fontSizePx": 23.04,
+          "lineHeight": "29.952px",
+          "bounds": {
+            "width": 312,
+            "height": 29.95,
+            "top": 306.69,
+            "visibleWidth": 312,
+            "visibleHeight": 29.95,
+            "fullyWithinClip": true,
+            "inert": false,
+            "fullyVisible": true,
+            "hitTest": {
+              "method": "5x5-elementFromPoint",
+              "sampleCount": 25,
+              "reachablePoints": 25,
+              "reachablePercent": 100,
+              "visualCoverage": "not-measured"
+            }
+          }
+        },
+        "pageOverflowPx": 0
+      },
+      "overflowPx": 0,
+      "contrastFailures": []
+    },
+    "mobile": {
+      "text": [],
+      "workspace": {
+        "viewport": {
+          "width": 390,
+          "height": 640,
+          "devicePixelRatio": 1
+        },
+        "workspace": {
+          "width": 358,
+          "height": 439.58,
+          "top": 77,
+          "visibleWidth": 358,
+          "visibleHeight": 439.58,
+          "fullyWithinClip": true,
+          "inert": false,
+          "fullyVisible": true,
+          "hitTest": {
+            "method": "5x5-elementFromPoint",
+            "sampleCount": 25,
+            "reachablePoints": 25,
+            "reachablePercent": 100,
+            "visualCoverage": "not-measured"
+          }
+        },
+        "workspaceShare": {
+          "method": "clipped-geometry",
+          "heightPercent": 68.68,
+          "areaPercent": 63.05,
+          "hitTestAreaEstimatePercent": 63.05
+        },
+        "records": {
+          "total": 1,
+          "fullyWithinClip": 0,
+          "fullyVisible": 0
+        },
+        "primaryText": {
+          "fontSizePx": 27.648,
+          "lineHeight": "35.9424px",
+          "bounds": {
+            "width": 358,
+            "height": 35.92,
+            "top": 145,
+            "visibleWidth": 358,
+            "visibleHeight": 35.92,
+            "fullyWithinClip": true,
+            "inert": false,
+            "fullyVisible": true,
+            "hitTest": {
+              "method": "5x5-elementFromPoint",
+              "sampleCount": 25,
+              "reachablePoints": 25,
+              "reachablePercent": 100,
+              "visualCoverage": "not-measured"
+            }
+          }
+        },
+        "pageOverflowPx": 0
+      },
+      "overflowPx": 0,
+      "contrastFailures": []
+    }
+  },
+  "visualVotes": [],
+  "consoleErrors": [],
+  "summary": {
+    "passed": 11,
+    "failed": 0,
+    "total": 11
+  }
+}

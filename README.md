@@ -49,7 +49,7 @@ The refined queue passes the unchanged **11/11** shared task evaluator. At 390 p
 | Product | Current implemented gain | Inspect |
 | --- | --- | --- |
 | Training Atlas | Iteration 30 is deployed: every exercise appears in the workout sheet, enlarged recovery text stays readable, and note actions fit the dialog. Native export retains all 1,324 original records and complete content. | [Matched views, native fields and deployment](docs/reviews/v08/atlas-finish-30/report.md) |
-| Kanso | The visual26 comparison places documents, canvases and databases in one ordered index. The same latest canvas appears 179px earlier on a 390px phone. | [Composition, native work and original findings](docs/reviews/v08/daily-visual-26/report.md) |
+| Kanso | The latest frontend is deployed: notes, canvases and databases share one ordered index; connected shapes preserve their relationships through movement and Undo. Six fresh native transfers retain every document field. | [Native operations, original failures and delivery](docs/reviews/v08/kanso-native-30/report.md) |
 | Squoosh | A transparent PNG opens as lossless WebP and downloads at 7,544 bytes with its complete alpha plane preserved. Explicit codec preferences take precedence. Earlier control, stale-download and recovery checks remain available. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
 | MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 329 matched views](https://susuky.github.io/productive-ui/cases/) |
 
@@ -88,6 +88,8 @@ The original benchmark registered **11 arms × 3 attempts**: Productive UI, a no
 Fresh reviewers operate the result before reading its implementation rationale. Their original scores and deductions stay attached to the version they inspected. The review register records the three adoption questions: sole-skill replacement, world-class results from ordinary requests, and autonomous improvement.
 
 [Read the complete review register](docs/reviews/v08/README.md)
+
+The [release31 follow-up](docs/arena/release31/README.md) records new generation separately from feedback-informed repairs and replays all original outputs with the same corrected evaluator.
 
 ## Discoverability
 

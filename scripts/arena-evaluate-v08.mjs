@@ -18,7 +18,7 @@ const out=join(root,'docs/arena');
 await mkdir(join(out,'runs'),{recursive:true});
 await mkdir(join(out,'images'),{recursive:true});
 const results={
-  ...metadata,formatVersion:1,evaluatorRevision:'queue-v1.4.5',id,task:'queue',kind:option('kind',metadata.kind||'agent-evaluation'),
+  ...metadata,formatVersion:1,evaluatorRevision:'queue-v1.4.6',id,task:'queue',kind:option('kind',metadata.kind||'agent-evaluation'),
   arm:option('arm',metadata.arm||'unspecified'),model:metadata.model??null,skillRevision:metadata.skillRevision??null,
   fixtureRevision:metadata.fixtureRevision??null,repetition:metadata.repetition??1,
   generation:metadata.generation||{seconds:null,inputTokens:null,outputTokens:null,costUSD:null},
@@ -132,7 +132,7 @@ try{
 
   await check('Archive and undo restore the original blocked status',()=>isolated(async page=>{
     await status(page).selectOption('blocked');await row(page,'Image cache eviction').click();
-    await page.getByRole('button',{name:'Archive',exact:true}).click();
+    await page.getByRole('button',{name:/^Archive(?: release)?$/i}).click();
     await page.getByRole('button',{name:'Undo',exact:true}).click();
     await status(page).selectOption('blocked');
     assert.equal(await row(page,'Image cache eviction').count(),1,'Undo should restore blocked, not ready');

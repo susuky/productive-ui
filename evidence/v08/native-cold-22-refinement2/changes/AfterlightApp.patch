@@ -1,0 +1,132 @@
+--- refinement-1/source/AfterlightApp.swift
++++ refinement-2/source/AfterlightApp.swift
+@@ -231,6 +231,7 @@
+     @Environment(\.dynamicTypeSize) private var textSize
+     let edit: (WritingDraft) -> Void
+     var visits: [Visit] { store.filteredVisits }
++    var searchQuery: String { store.journal.query.trimmingCharacters(in: .whitespacesAndNewlines) }
+     var newDrafts: [WritingDraft] {
+         store.journal.drafts.filter { !$0.isWork && $0.isNew }
+     }
+@@ -265,7 +266,7 @@
+                 } else if visits.isEmpty && !store.journal.query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                     ContentUnavailableView.search(text: store.journal.query)
+                         .accessibilityIdentifier("empty-results")
+-                } else if store.journal.query.isEmpty, let first = visits.first {
++                } else if searchQuery.isEmpty, let first = visits.first {
+                     folio(first)
+                     if visits.count > 1 {
+                         ForEach(visits.dropFirst()) { visit in
+@@ -275,8 +276,14 @@
+                     }
+                 } else {
+                     ForEach(visits) { visit in
+-                        visitRow(visit)
+-                        Divider().overlay(Ink.line)
++                        if matchesQuery([visit.title, visit.venue, visit.note]) {
++                            visitRow(visit)
++                            Divider().overlay(Ink.line)
++                        }
++                        ForEach(visit.works.filter { matchesQuery([$0.title, $0.artist, $0.note]) }) { work in
++                            workSearchRow(work, in: visit)
++                            Divider().overlay(Ink.line)
++                        }
+                     }
+                 }
+             }.padding(24)
+@@ -379,23 +386,47 @@
+         .accessibilityLabel(visit.title + "，" + visit.venue)
+         .accessibilityIdentifier("visit-row-" + visit.id)
+     }
++    func matchesQuery(_ fields: [String]) -> Bool {
++        fields.contains { $0.localizedStandardContains(searchQuery) }
++    }
++    func workSearchRow(_ work: Artwork, in visit: Visit) -> some View {
++        Button {
++            store.updatePath([.visit(visit.id), .work(visit: visit.id, work: work.id)])
++        } label: {
++            VStack(alignment: .leading, spacing: 10) {
++                HStack(alignment: .top, spacing: 12) {
++                    Text(work.title).font(.system(.title3, design: .serif).weight(.medium))
++                        .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
++                    Spacer(minLength: 2)
++                    Image(systemName: "chevron.right").font(.footnote).padding(.top, 5).accessibilityHidden(true)
++                }
++                Text([work.artist, visit.title].filter { !$0.isEmpty }.joined(separator: " · "))
++                    .font(.subheadline).foregroundStyle(Ink.muted)
++                    .multilineTextAlignment(.leading).lineLimit(2)
++                if !work.note.isEmpty {
++                    Text(matchedExcerpt(work.note)).font(.subheadline).foregroundStyle(Ink.muted)
++                        .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
++                }
++            }.frame(maxWidth: .infinity, minHeight: 60, alignment: .leading).padding(.vertical, 6)
++        }
++        .buttonStyle(.plain).accessibilityElement(children: .combine)
++        .accessibilityLabel([work.title, work.artist, visit.title].filter { !$0.isEmpty }.joined(separator: "，"))
++        .accessibilityHint("開啟作品手記")
++        .accessibilityIdentifier("search-work-" + work.id)
++    }
+     func preview(_ text: String) -> String {
+         let paragraph = text.components(separatedBy: "\n\n").first ?? text
+         if paragraph.count <= 64 { return paragraph }
+         return String(paragraph.prefix(64)) + "…"
+     }
+     func matchedExcerpt(_ text: String) -> String {
+-        guard let range = text.range(of: store.journal.query, options: [.caseInsensitive, .diacriticInsensitive]) else { return preview(text) }
++        guard let range = text.range(of: searchQuery, options: [.caseInsensitive, .diacriticInsensitive]) else { return preview(text) }
+         let start = text.index(range.lowerBound, offsetBy: -22, limitedBy: text.startIndex) ?? text.startIndex
+         let end = text.index(range.upperBound, offsetBy: 42, limitedBy: text.endIndex) ?? text.endIndex
+         return (start == text.startIndex ? "" : "…") + String(text[start..<end]).replacingOccurrences(of: "\n", with: " ") + (end == text.endIndex ? "" : "…")
+     }
+     func searchExcerpt(_ visit: Visit) -> String {
+-        let q = store.journal.query
+-        if let work = visit.works.first(where: { [$0.title, $0.artist, $0.note].contains(where: { $0.localizedStandardContains(q) }) }) {
+-            return work.title + " · " + matchedExcerpt(work.note)
+-        }
+-        return matchedExcerpt(visit.note)
++        matchedExcerpt(visit.note)
+     }
+ }
+ struct VisitScreen: View {
+@@ -405,6 +436,7 @@
+     let edit: (WritingDraft) -> Void
+     var body: some View {
+         if let visit = store.visit(visitID) {
++            ScrollViewReader { scroll in
+             ScrollView {
+                 VStack(alignment: .leading, spacing: 24) {
+                     VStack(alignment: .leading, spacing: 10) {
+@@ -429,7 +461,7 @@
+                     HStack(alignment: .firstTextBaseline) {
+                         Text("作品").font(.title2.weight(.medium))
+                         Text("\(visit.works.count)").font(.subheadline.monospacedDigit()).foregroundStyle(Ink.muted)
+-                    }.padding(.top, 14).accessibilityAddTraits(.isHeader)
++                    }.padding(.top, 14).accessibilityAddTraits(.isHeader).id("visit-works")
+                     if visit.works.isEmpty {
+                         Text("把想再看一次的作品留下來。")
+                             .font(.body).foregroundStyle(Ink.muted)
+@@ -463,6 +495,16 @@
+             .toolbarBackground(Ink.paper, for: .navigationBar)
+             .toolbarBackground(.visible, for: .navigationBar)
+             .toolbar {
++                if !visit.works.isEmpty {
++                    ToolbarItem(placement: .topBarTrailing) {
++                        Button("作品") {
++                            withAnimation { scroll.scrollTo("visit-works", anchor: .top) }
++                        }
++                        .accessibilityLabel("查看作品")
++                        .accessibilityValue(String(visit.works.count))
++                        .accessibilityIdentifier("show-works")
++                    }
++                }
+                 ToolbarItem(placement: .topBarTrailing) {
+                     Button { edit(.newWork(in: visit)) } label: { Image(systemName: "plus") }
+                         .accessibilityLabel("新增作品").accessibilityIdentifier("add-work")
+@@ -472,6 +514,7 @@
+                         .accessibilityLabel(store.journal.drafts.contains(where: { $0.id == visit.id }) ? "繼續寫" : "編輯")
+                         .accessibilityIdentifier("edit-record")
+                 }
++            }
+             }
+         }
+     }

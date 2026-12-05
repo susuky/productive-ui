@@ -25,6 +25,7 @@ if destination.exists():
 destination.mkdir(parents=True)
 archives = {p.resolve(): p for p in source.rglob("*.zip") if p.is_file()}
 rewritten = []
+evidence_rewritten = []
 
 def archive_url(value, origin):
     url = urlsplit(value)
@@ -43,6 +44,29 @@ def archive_url(value, origin):
     rewritten.append({"page": str(origin.relative_to(root)), "original": value, "archive": relative})
     return f"https://github.com/susuky/productive-ui/blob/{revision}/{quote(relative)}?raw=true"
 
+
+
+def public_evidence_url(value, origin):
+    url = urlsplit(value)
+    if url.scheme or url.netloc or not url.path.startswith("../"):
+        return value
+    target = (origin.parent / unquote(url.path)).resolve()
+    try:
+        target.relative_to(root / "evidence")
+    except ValueError:
+        return value
+    if not target.exists():
+        return value
+    relative = target.relative_to(root).as_posix()
+    if url.path.endswith("/"):
+        relative += "/"
+    result = f"https://raw.githubusercontent.com/susuky/productive-ui/{revision}/{quote(relative)}"
+    if url.query:
+        result += "?" + url.query
+    if url.fragment:
+        result += "#" + url.fragment
+    evidence_rewritten.append({"page": str(origin.relative_to(root)), "original": value, "published": result})
+    return result
 
 # Maintained product and study routes own the search entry points.
 sitemap = ET.fromstring((source / "sitemap.xml").read_text())
@@ -105,9 +129,12 @@ for origin in sorted(source.rglob("*")):
     if origin.suffix.lower() in {".html", ".md"}:
         content = origin.read_text()
         content = re.sub(r"""(?P<prefix>href\s*=\s*["'])(?P<url>[^"'\n]+)(?P<suffix>["'])""",
-                         lambda m: m["prefix"] + archive_url(m["url"], origin) + m["suffix"], content)
+                         lambda m: m["prefix"] + public_evidence_url(archive_url(m["url"], origin), origin) + m["suffix"], content)
         content = re.sub(r"""(?P<prefix>\]\()(?P<url>[^\s)]+)(?P<suffix>\))""",
-                         lambda m: m["prefix"] + archive_url(m["url"], origin) + m["suffix"], content)
+                         lambda m: m["prefix"] + public_evidence_url(archive_url(m["url"], origin), origin) + m["suffix"], content)
+        # Inline comparison viewers use an evidence directory as a JS string.
+        content = re.sub(r"""(?P<q>["'])(?P<url>(?:\.\./)+evidence/[^"'\r\n]*)(?P=q)""",
+                         lambda m: m["q"] + public_evidence_url(m["url"], origin) + m["q"], content)
         content = apply_indexing_policy(content, origin)
         target.write_text(content)
     else:
@@ -120,6 +147,7 @@ report = {
     "archiveFilesKeptInRepository": len(archives),
     "archiveBytesKeptInRepository": sum(p.stat().st_size for p in archives.values()),
     "rewrittenArchiveLinks": rewritten,
+    "rewrittenEvidenceLinks": evidence_rewritten,
     "indexablePages": sorted(p.relative_to(source).as_posix() for p in indexable),
     "noindexArtifactCount": len(noindex_artifacts),
 }

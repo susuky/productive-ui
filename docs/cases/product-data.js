@@ -1685,7 +1685,7 @@ export const cases = [
         "href": "../reviews/v08/daily-cold-25/phase-1-report.md"
       },
       {
-        "label": "Current implementation and all original attempts",
+        "label": "Iteration 24 · implementation and all original attempts",
         "href": "../reviews/v08/daily-cold-24-followup/atlas-builder-result.md"
       },
       {
@@ -1693,7 +1693,7 @@ export const cases = [
         "href": "products/atlas/v08/iteration-25/matched-metrics.json"
       },
       {
-        "label": "Current frontend deployment",
+        "label": "Iteration 25 · frontend deployment",
         "href": "products/atlas/v08/iteration-25/deployment.json"
       },
       {
@@ -1705,15 +1705,15 @@ export const cases = [
         "href": "../reviews/v08/daily-cold-24/phase1-report.md"
       },
       {
-        "label": "Current implementation, original input and native readback",
+        "label": "Iteration 23 · implementation, original input and native readback",
         "href": "../reviews/v08/daily-cold-23-followup/handoff.md"
       },
       {
-        "label": "Current merged production build",
+        "label": "Iteration 24 · merged production build",
         "href": "products/atlas/v08/iteration-24/merged-build.json"
       },
       {
-        "label": "Current frontend deployment receipt",
+        "label": "Iteration 24 · frontend deployment receipt",
         "href": "products/atlas/v08/iteration-24/deployment.json"
       },
       {
@@ -1721,15 +1721,15 @@ export const cases = [
         "href": "../reviews/v08/daily-cold-23/report.md"
       },
       {
-        "label": "Current implementation, actual input and native readback",
+        "label": "Iteration 22 · implementation, actual input and native readback",
         "href": "../reviews/v08/daily-cold-22-followup/handoff.md"
       },
       {
-        "label": "Current merged production frontend",
+        "label": "Iteration 23 · merged production frontend",
         "href": "products/atlas/v08/iteration-23/merged-build.json"
       },
       {
-        "label": "Current deployment receipt",
+        "label": "Iteration 23 · deployment receipt",
         "href": "products/atlas/v08/iteration-23/deployment.json"
       },
       {
@@ -1737,15 +1737,15 @@ export const cases = [
         "href": "../reviews/v08/daily-cold-22/verdict.md"
       },
       {
-        "label": "Current implementation, real inputs and fresh readback",
+        "label": "Iteration 21 · implementation, real inputs and fresh readback",
         "href": "../reviews/v08/daily-cold-21-followup/handoff.md"
       },
       {
-        "label": "Current deployed frontend",
+        "label": "Iteration 22 · deployed frontend",
         "href": "products/atlas/v08/iteration-22/deployment.json"
       },
       {
-        "label": "Current matched implementation and source",
+        "label": "Iteration 18 · matched implementation and source",
         "href": "products/atlas/v08/iteration-18/README.md"
       },
       {
@@ -1849,10 +1849,10 @@ export const cases = [
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "../reviews/v08/daily-visual-26/report.md",
+    "report": "../reviews/v08/kanso-native-30/report.md",
     "task": "Find a useful idea. Return exactly where you left it.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "Kanso24 deployed baseline; visual26 frozen comparison candidate",
+    "afterCommit": "Kanso native30 deployed from the merged actual working tree",
     "views": [
       {
         "id": "home-visual26-1440x900-1x",
@@ -3616,6 +3616,9 @@ export const cases = [
     ],
     "capture": "The latest pairs use the same authored synthetic records, viewport and scroll start in the frozen prior and candidate builds. Earlier pairs retain their own versions and capture conditions.",
     "changes": [
+      "Connected objects retain their native relationships during keyboard and pointer translation, with exact meaningful fields restored by Undo/Redo.",
+      "Native touch resizing, Undo and Redo retain original geometry.",
+      "Tree navigation, splitter and hover text have verified keyboard and contrast behavior.",
       "One ordered index gives every document, canvas and database a stable place; continuation emphasis remains inside the list.",
       "The same latest canvas appears 179px earlier on the normal 390px phone view.",
       "Clipped titles expand in place; short titles retain their compact heading.",
@@ -3636,6 +3639,9 @@ export const cases = [
       "Research mode removes the native hint that covered annotations at doubled text."
     ],
     "checks": [
+      "Six fresh native imports/reloads/new-context downloads retain every document field; the original importer normalization is separately recorded.",
+      "Nine final axe observations have zero violations; complete true-2× measurements preserve fonts, numeric line heights and native appearance.",
+      "The actual source build matches the frozen candidate entry; the deployed origin serves the new assets.",
       "Forty strict before/after pairs preserve the same initial synthetic workspace and compare eighty actual captures.",
       "Forty complete text observations include HTML and retain exact requested font sizes and numeric line heights with unchanged native appearance.",
       "Native move, rotation, editing, keyboard and touch Undo/Redo retain eleven elements, full text, geometry, IDs and bindings.",
@@ -3654,10 +3660,18 @@ export const cases = [
       "Normal port 4310 frontend deployed; existing backend, environment and data mount retained."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "Visual26 places documents, canvases and databases in one ordered index; the separate native interaction repair is in progress.",
+    "iteration": "The current frontend combines the visual26 index with native30 canvas history and accessible navigation.",
     "method": "Earlier opening-time study: the original baseline and its compared production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
-    "review": "Independent daily25 scored Kanso24 8.03/10 and rejected combined writing/canvas adoption after keyboard movement changed bindings and Undo failed. The full original scene and verdict remain public. The visual26 candidate receives no replacement score.",
+    "review": "Independent daily25 scored Kanso24 8.03/10. Its original verdict remains attached to that build. The deployed native30 candidate is undergoing a new independent UI-only review.",
     "evidence": [
+      {
+        "label": "Native30 complete operations, original failures and frozen source",
+        "href": "../reviews/v08/kanso-native-30/report.md"
+      },
+      {
+        "label": "Actual merged source and frontend deployment",
+        "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-integration-32/kanso/deployment.json"
+      },
       {
         "label": "Visual26 composition and exact matched evidence",
         "href": "../reviews/v08/daily-visual-26/report.md"
@@ -3687,15 +3701,15 @@ export const cases = [
         "href": "../reviews/v08/daily-cold-24/phase1-report.md"
       },
       {
-        "label": "Current implementation, original input and native readback",
+        "label": "Iteration 23 · implementation, original input and native readback",
         "href": "../reviews/v08/daily-cold-23-followup/handoff.md"
       },
       {
-        "label": "Current merged production build",
+        "label": "Iteration 23 · merged production build",
         "href": "products/kanso/v08/iteration-23/merged-build.json"
       },
       {
-        "label": "Current frontend deployment receipt",
+        "label": "Iteration 23 · frontend deployment receipt",
         "href": "products/kanso/v08/iteration-23/deployment.json"
       },
       {
@@ -3703,15 +3717,15 @@ export const cases = [
         "href": "../reviews/v08/daily-cold-23/report.md"
       },
       {
-        "label": "Current implementation, actual input and native readback",
+        "label": "Iteration 22 · implementation, actual input and native readback",
         "href": "../reviews/v08/daily-cold-22-followup/handoff.md"
       },
       {
-        "label": "Current merged production frontend",
+        "label": "Iteration 22 · merged production frontend",
         "href": "products/kanso/v08/iteration-22/merged-build.json"
       },
       {
-        "label": "Current deployment receipt",
+        "label": "Iteration 22 · deployment receipt",
         "href": "products/kanso/v08/iteration-22/deployment.json"
       },
       {
@@ -3719,19 +3733,19 @@ export const cases = [
         "href": "../reviews/v08/daily-cold-22/verdict.md"
       },
       {
-        "label": "Current implementation, real inputs and fresh readback",
+        "label": "Iteration 21 · implementation, real inputs and fresh readback",
         "href": "../reviews/v08/daily-cold-21-followup/handoff.md"
       },
       {
-        "label": "Current deployed frontend",
+        "label": "Iteration 21 · deployed frontend",
         "href": "products/kanso/v08/iteration-21/deployment.json"
       },
       {
-        "label": "Current sticky contrast, authored-style continuity and enlarged-text replay",
+        "label": "Iteration 17 · sticky contrast, authored-style continuity and enlarged-text replay",
         "href": "products/kanso/v08/iteration-17/README.md"
       },
       {
-        "label": "Current normal-service deployment",
+        "label": "Iteration 17 · normal-service deployment",
         "href": "products/kanso/v08/iteration-17/deployment.json"
       },
       {

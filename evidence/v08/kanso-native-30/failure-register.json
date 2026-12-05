@@ -1,0 +1,154 @@
+{
+  "recordedAt": "2026-12-05T22:53:06.166150+00:00",
+  "sealedReviewsModified": false,
+  "items": [
+    {
+      "kind": "product",
+      "observation": "Frozen24 original025 keyboard movement changes 19 positions and 21 binding/backlink fields; Undo does not restore.",
+      "evidence": [
+        "baseline-025-before.excalidraw",
+        "baseline-025-arrow-right.excalidraw",
+        "baseline-025-undo.excalidraw"
+      ],
+      "later": "candidate04-025-*"
+    },
+    {
+      "kind": "product",
+      "observation": "New independent eight-element native scene also rebinds to overlapping annotation on frozen24 and Undo does not restore.",
+      "evidence": [
+        "new-scene-original-bound-checkpoint.excalidraw",
+        "new-scene-baseline-arrow-right.excalidraw",
+        "new-scene-baseline-undo.excalidraw"
+      ],
+      "later": "candidate04-new-*"
+    },
+    {
+      "kind": "product",
+      "observation": "Pure pointer translation rebinds on both candidate01 and frozen24; Undo/Redo then differ in geometry.",
+      "evidence": [
+        "candidate-pointer-before.excalidraw",
+        "candidate-pointer-moved.excalidraw",
+        "candidate-pointer-undo.excalidraw",
+        "baseline-pointer-before.excalidraw",
+        "baseline-pointer-moved.excalidraw",
+        "baseline-pointer-undo.excalidraw"
+      ],
+      "later": "final-030-pointer-* (candidate02 native pointer fix)"
+    },
+    {
+      "kind": "product",
+      "observation": "Touch action selected a resize handle. The real resize Undo/Redo left eight geometry fields different, then reproduced with settled fonts and unchanged original030 on frozen24.",
+      "evidence": [
+        "touch-030-corrected-before.excalidraw",
+        "touch-030-corrected-undo.excalidraw",
+        "baseline-touch-resize-before.excalidraw",
+        "baseline-touch-resize-undo.excalidraw",
+        "baseline-resize-native-history-before-first-undo.json"
+      ],
+      "later": "candidate03-touch-resize-*"
+    },
+    {
+      "kind": "product",
+      "observation": "Original supplied four ARIA findings.",
+      "evidence": [
+        "aria-original-findings.json"
+      ],
+      "later": "candidate04-axe-*.json"
+    },
+    {
+      "kind": "product",
+      "observation": "Three text nodes fail contrast on hovered button, and the focusable splitter lies outside landmarks.",
+      "evidence": [
+        "axe-desktop-normal.json",
+        "axe-desktop-normal.png"
+      ],
+      "later": "candidate04-axe-original-three-node-button-hover.json"
+    },
+    {
+      "kind": "candidate failure",
+      "observation": "Candidate03 initially wrapped main in a landmark, producing landmark-main-is-top-level.",
+      "evidence": [
+        "candidate03-axe-desktop-normal-hover.json",
+        "candidate-03-source/src/App.tsx"
+      ],
+      "later": "candidate04-axe-*.json"
+    },
+    {
+      "kind": "locator mistake",
+      "observation": "Attempt to click native Undo while drawing tools were collapsed timed out outside viewport.",
+      "evidence": [
+        "kanso-failure-004.json",
+        "kanso-failure-004.png"
+      ],
+      "later": "Existing drawing-tools toggle was opened before visible native Undo."
+    },
+    {
+      "kind": "focus mistake",
+      "observation": "Export retained focus, so Enter did not open native text editing.",
+      "evidence": [
+        "kanso-failure-021.json",
+        "kanso-failure-021.png"
+      ],
+      "later": "Native canvas was focused before Enter; final-new-text-* contains the actual operation."
+    },
+    {
+      "kind": "invalid no-op",
+      "observation": "The first touch attempt entered native text editing and changed no scene fields. It is not counted as a passing movement.",
+      "evidence": [
+        "touch-030-before.excalidraw",
+        "touch-030-moved.excalidraw",
+        "touch-initial-attempt-camera.json",
+        "touch-initial-attempt-camera.png"
+      ],
+      "later": "touch-030-translation-* is the actual continuous movement."
+    },
+    {
+      "kind": "timing mistake",
+      "observation": "An early comparison read the Undo file before its native download had completed.",
+      "evidence": [
+        "early-comparison-failure-original.json"
+      ],
+      "later": "Completed original downloads were compared under new output filenames."
+    },
+    {
+      "kind": "tool orchestration mistake",
+      "observation": "A queued read had result null; attempting to store an undefined result raised a local tool orchestration exception. The same request/job was resumed, without repeating the browser action.",
+      "requestId": "k30-shift-held-output",
+      "evidence": [
+        "browser-command-log.jsonl",
+        "browser-output.jsonl"
+      ]
+    },
+    {
+      "kind": "observation correction",
+      "observation": "Original layout comparison includes a uniform 82 px desktop record offset because one capture followed hover scrolling. Pane positions and all measured dimensions match; the full raw difference is retained.",
+      "evidence": [
+        "candidate03-landmark-layout-before.json",
+        "candidate04-landmark-layout-after.json",
+        "candidate04-landmark-layout-comparison.json"
+      ]
+    },
+    {
+      "kind": "native format observation",
+      "observation": "First native import of the newly authored original scene turns four text boundElements null values into empty arrays. Original data remains unchanged.",
+      "evidence": [
+        "new-scene-original-bound-checkpoint--candidate04-new-plain-before-full-differences.json"
+      ],
+      "later": "All six subsequent full fresh-session roundtrip comparisons are zero."
+    },
+    {
+      "kind": "typography observation",
+      "observation": "Real rerenders add nodes and change positional matches; the initial phone observation also loses seven virtualized nodes. Incomplete and mismatching observations are retained before complete recaptures.",
+      "evidence": [
+        "evidence/v08/kanso-native-30/candidate04-font-desktop-200-after-rerender.json",
+        "evidence/v08/kanso-native-30/candidate04-font-desktop-200-initial.json",
+        "evidence/v08/kanso-native-30/candidate04-font-desktop-200-recaptured.json",
+        "evidence/v08/kanso-native-30/candidate04-font-phone-200-after-close.json",
+        "evidence/v08/kanso-native-30/candidate04-font-phone-200-after-rerender.json",
+        "evidence/v08/kanso-native-30/candidate04-font-phone-200-initial.json",
+        "evidence/v08/kanso-native-30/candidate04-font-phone-200-recaptured.json",
+        "evidence/v08/kanso-native-30/candidate04-font-phone-home-200.json"
+      ]
+    }
+  ]
+}

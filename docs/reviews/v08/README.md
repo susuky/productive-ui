@@ -1,6 +1,33 @@
 # v0.8 review and iteration record
 
-## Latest frozen observations: ordinary 26; daily 25; native 22; mature/photo 20
+## Latest frozen observations: ordinary 32; daily 32; native 22; mature/photo 20
+
+| Product and version operated | Score | Adoption | World-class in the operated task |
+|---|---:|---|---|
+| [Coffee notes refinement 14](ordinary-cold-32/phase-1.md) | 98/100 | Yes | Yes |
+| [Pottery refinement 10](ordinary-cold-32/phase-1.md) | 100/100 | Yes | Yes |
+| [Equipment lending refinement 11](ordinary-cold-32/phase-1.md) | 94/100 | Yes for occasional lending | No |
+| [Stillwork 29](ordinary-cold-32/phase-1.md) | 92/100 | Yes for documents; combined workflow is not this reviewer's daily need | No |
+| [Training Atlas 30](daily-cold-32/atlas-phase1-sealed.md) | 91/100 | Yes | No |
+| [Kanso 30](daily-cold-32/kanso-phase1-sealed.md) | 94/100 | Yes | Yes |
+| [Afterlight refinement 1](native-cold-22/phase-1.md) | 97/100 | Yes | Yes |
+| [Squoosh 13](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+| [Architecture diagram refinement 4](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+| [Photography refinement 1](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+
+Both new reviewers used fresh contexts and their own content, and sealed phase one before reading the implementation, skill or earlier judgments. Their complete criteria, failures and original judgments remain attached to the version operated. Phase-two skill replacement judgments have not begun for these reviews.
+
+Ordinary32 preserves 103 complete native leaf values and 14 ID/reference occurrences across actual downloads and fresh imports; four differing values are export/import envelope timestamps. Forty main viewport/text observations, ten Inbox observations and ten entry observations include complete actual 2× HTMLElement measurement. Coffee's Save returns focus to the global creation control. Equipment's Save loses the record focus, and its short enlarged first loan falls below the initial viewport. Stillwork's mode switch loses focus; its title and visible identity differ, and singular counts use plural labels. [The sealed report](ordinary-cold-32/phase-1.md) records every deduction and original failed probe.
+
+Daily32 accepts both existing products for daily use. Atlas receives 16/20 for visual composition: the new-account entry repeats its primary action, a saved meal sits below the usable phone viewport, and a sparse session puts Save far from the work. Its confirmed set deletion has no direct Undo. Kanso receives 18/20 for visual composition and meets that reviewer's world-class gate. Its remaining deductions concern leading-row height, subtle secondary controls, the Move route, a source excerpt covering selected content, an ambiguous first short-delay Undo, and a floating zoom control covering an excerpt at 1024 × 768 with 2× text. Fresh immediate and settled Kanso Undo/Redo retain complete native geometry, IDs and relationships. The [Atlas](daily-cold-32/atlas-phase1-sealed.md) and [Kanso](daily-cold-32/kanso-phase1-sealed.md) records preserve the exact sequences.
+
+[Kanso30 is deployed from merged current sources](kanso-native-30/report.md). Nine source files were integrated while preserving concurrent work; all 15 observed entry assets are served without restarting its container. Six fresh native transfers preserve every document field. [Ordinary refinement30](ordinary-refinement-30/report.md) delivers Equipment11 and Stillwork29 with 92 matched pairs. These new-product studies remain separate from the [six-product catalogue's 329 matched views](../../cases/index.html).
+
+[Afterlight refinement2](../../studies/plain-brief-native/refinement-2/README.md) adds direct access from a work search result and a Works shortcut. Five native CI scenarios pass, and twelve complete document snapshots preserve IDs, relationships and content. The canonical study links pinned source and Simulator app downloads. Its independent score is unassigned; the 97/100 above belongs to refinement1.
+
+The [release31 benchmark](../../arena/release31/README.md) registers three new independent trials against the original task and frozen skill revision. Trial1's first output is 10/11 on the corrected evaluator; its separate feedback-informed search/detail repair is 11/11. The same corrected evaluator replays all thirty original outputs. Original 33 attempts, three unavailable Stitch dependencies and the visual fifth-of-ten judgment remain unchanged.
+
+## Historical frozen observations: ordinary 26; daily 25; native 22; mature/photo 20
 
 | Product and version operated | Score | Adoption | World-class in the operated task |
 |---|---:|---|---|
