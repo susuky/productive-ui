@@ -31,7 +31,7 @@ xcrun simctl install booted Afterlight.app
 xcrun simctl launch booted com.productiveui.afterlight
 ```
 
-The supplied app binary targets iOS Simulator. The same Xcode source is the starting point for a signed device build.
+The supplied app binary targets arm64 iOS Simulator on Apple silicon. It was built with the iOS26.5 Simulator SDK and operated on the available iPhone17/iOS26.5 runtime. Open the same Xcode source to build for another installed target or a signed device.
 
 ## Repeat the native tests
 
@@ -48,7 +48,7 @@ xcodebuild test \
   CODE_SIGNING_ALLOWED=NO
 ```
 
-Then set the Simulator's system text size to `accessibility-extra-extra-extra-large` and run `test30SystemDynamicType` on the same installed app data. The full authored-workflow commands live in `project/ci-native.sh`. The final focused replay uses `project/ci-final-reading.sh` and restores the actual run 06 journal described in `tests/retained-run06-library.md`. For the downloaded source package, use -project project/Afterlight.xcodeproj from its Afterlight folder.
+Then set the Simulator's system text size to `accessibility-extra-extra-extra-large` and run `test30SystemDynamicType` on the same installed app data. The full authored-workflow commands live in `project/ci-native.sh`. The reading/clear replay uses `project/ci-final-reading.sh`; the final editor-only replay uses `project/ci-final-editor.sh` (`--normal-only` for the last diagnostic replay) and restores the actual run 06 journal described in `tests/retained-run06-library.md`. For the downloaded source package, use -project project/Afterlight.xcodeproj from its Afterlight folder.
 
 ## What is stored
 

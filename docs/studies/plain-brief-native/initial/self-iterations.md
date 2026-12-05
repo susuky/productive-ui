@@ -105,3 +105,28 @@ No independent review was received before this work. Each change below follows t
 - Normal immediate/later images show a complete final line and caret. AX5 immediate/later images show the final line entering the keyboard-toolbar region. No native geometry files or layout-settled signal were produced.
 - The saved full note remains; the edit draft remains because save was not reached. Eight data comparisons pass, draft removal fails, and four later comparisons are not reached.
 - The next source defines DEBUG in the existing project Debug configuration. The same test42 repeats; editor layout, focus, selection, content offset and insets are unchanged.
+
+## Run 11 — native geometry identifies Form row sizing; probe identifier overwritten
+
+- Source143873362301dfa1107a471d987a1826a7b6536c; CI https://github.com/susuky/productive-ui/actions/runs/47525316444; duration15m06s, native exit65.
+- Native geometry is present at both system text sizes. First responder and collapsed selection at485 are correct. Normal caret bottom457.6667 is inside its viewport.
+- At AX5, the Form cell grows2672→2858 points. The fixed300-point TextEditor moves fromy167 toy320.3333 after layout; caret bottom552.3333 enters the toolbar beginningy496. Both actual keyboard images show this obstruction.
+- The diagnostic Other element exists in the original AX tree, but the later note-field accessibility modifiers overwrite its identifier and label. Both tests time out querying its intended identifier before save. The saved full note and draft remain; eight comparisons pass, draft removal fails and four later checks are not reached.
+- Source12 moves the same TextEditor and unchanged metadata controls into a ScrollView/VStack, removing the measured Form cell owner. It retains the body font, bounded300-point editor height and native content inset. The diagnostic background follows the note-field accessibility modifiers, preserving its own identifier.
+- The same test42 preserves immediate and actual-layout captures, saves, reopens and closes the unchanged full note, then asserts native selection and caret bounds against the actual keyboard toolbar. No new product journey or audit replay is added.
+
+## Run12: remove the measured Form cell owner
+
+Source c655691e7c93825db2e4c522d21146b5393e3cbf replaces WritingSheet's Form with a ScrollView/VStack around the same native inputs. It keeps Dynamic Type, the 300-point editor bound, native content margin and existing focus/toolbar behavior. The diagnostic modifier order retains its own AX identifier.
+
+CI 47528458923 builds successfully. AX5 test42 passes in66.627 seconds. Normal completes native replacement, Save/reopen/close and exact text comparisons, then fails the final assertion of its 5-second diagnostic waiter in95.826 seconds. All13 persisted-data comparisons pass.
+
+Both actual native viewports stay aty148,height300. Settled caret bottoms are410.6667normal and380AX5, above toolbar top496. All four immediate/later keyboard images show the whole final 一層藍。 and caret. Both reopened editor captures were also inspected.
+
+The original native geometry, query timings, failed normal test, passed AX5 test and complete original ZIP are fixed in run-12/FACTS.md and observations.json. This is the completed product correction.
+
+## Run13: target only the observed normal diagnostic query
+
+The normal log spends its 5-second observation bound querying Any and then Other. Source 7abc4c06010a85ba3bcadf8c54f7e1c8448a583f queries the actual Other element directly and applies the existing 15-second exact-value bound. Every485/485 selection, first-responder, caret/toolbar and Save/reopen judgment remains.
+
+Only normal test42 is invoked. The product App file is unchanged from c655691. CI 47530492472 succeeds. Normal test42 passes all assertions in 114.717 seconds; all 13 data comparisons pass. Immediate/later/reopened images were inspected; the final line and later caret remain visible. The original run12 normal failure is preserved.

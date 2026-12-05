@@ -45,9 +45,9 @@ Xcode's automatic screen recordings are documented in the [Xcode 15 release note
 
 ## Later focused replay inputs
 
-Runs 07, 08 and 09 restore the complete JSON actually written by run 06. The unchanged file is retained in tests/retained-run06-library.json, with its origin in tests/retained-run06-library.md and each CI artifact's input-library-provenance.txt. These runs perform actual native Select All, same-note text input and save after restoration. Run 06 remains the complete creation, draft, dismissal, relaunch and search evidence.
+Runs 07 through 13 restore the complete JSON actually written by run 06. The unchanged file is retained in tests/retained-run06-library.json, with its origin in tests/retained-run06-library.md and each CI artifact's input-library-provenance.txt. These runs perform actual native Select All, same-note text input and save after restoration. Run 06 remains the complete creation, draft, dismissal, relaunch and search evidence.
 
-source-changes-after-run06.patch records the exact app-source changes since that full lifecycle run. The later changes concern reading height, the focused note-row position and the editor's bounded height. Model, file-write and search code remain unchanged.
+source-changes-after-run06.patch records the exact app-source changes since that full lifecycle run. The later changes concern reading height, the focused note-row position, bounded height, native content margin, the read-only diagnostic probe and the measured Form cell owner. Model, file-write and search code remain unchanged.
 
 Original all-types audit findings and failed exit statuses are retained. The native clear-button measurement records four actual taps; it leaves the original system hit-area report intact. No external product review was received before the first-delivery freeze.
 
@@ -69,3 +69,19 @@ The test preserves the original immediate capture and waits on the probe's actua
 The parent coordinated engineering diagnosis of the already observed AX5 keyboard obstruction: preserve run09 facts, measure native focus/selection/caret/scroll geometry, and distinguish immediate from layout-settled capture in the same test42. This coordination is recorded as part of the author's self-iterations. The ordinary brief and frozen Productive UI folder remain the design inputs.
 
 Run10 recorded a setup error: the custom project Debug configuration had no Swift DEBUG compilation condition, so the planned probe was excluded. Its captures and failed results remain intact. The next source explicitly defines DEBUG in that existing configuration before repeating the same diagnostic operation.
+
+## Form owner correction after run11
+
+The original native geometry files show a300-point TextEditor hosted by a2672–2858-point Form cell at AX5. After native layout the editor's window origin moves downward and the caret enters the keyboard toolbar. The active AX tree and actual screenshots retain that result.
+
+Source12 uses [ScrollView](https://developer.apple.com/documentation/swiftui/scrollview) and [VStack](https://developer.apple.com/documentation/swiftui/vstack) to retain the same native input controls outside that Form cell. The existing font, editor-height bound and content inset remain. The diagnostic probe remains read-only and its modifier order preserves its own AX identifier; no diagnostic value is added to a product action.
+
+The parent requested the same affected normal/AX5 input/keyboard and adjacent Save/reopen operations. Source12 records actual caret geometry against the toolbar after the data operations; the complete authored lifecycle remains in run06 and reading/search-clear evidence in run07.
+
+## Final measurement query
+
+Run12 fixes the product's measured Form owner. Its normal and AX5 original images show the final line/caret above the keyboard toolbar, and both save/reopen/close operations preserve 485 characters. The normal5-second diagnostic query times out; its later retained probe value and native JSON already contain layout-settled geometry. The original failed test remains unchanged.
+
+The parent inspected the exact event timing and requested a normal-only replay of that measurement. Source 7abc4c06010a85ba3bcadf8c54f7e1c8448a583f targets app.otherElements at the actual diagnostic AX identifier and uses the existing 15-second exact-value bound. The App source is byte-for-byte unchanged from c655691e7c93825db2e4c522d21146b5393e3cbf. This is engineering coordination within the same authoring iteration; no independent product review preceded first delivery.
+
+Run13 completed successfully: normal test42 includes every original native geometry and data assertion. The inspected final normal captures and13 direct persisted-data comparisons accompany the result. Its original Actions ZIP was saved before extraction and uploaded unchanged to the same evidence release; the upload returned exit0.
