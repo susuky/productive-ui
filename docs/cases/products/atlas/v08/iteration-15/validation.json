@@ -1,0 +1,80 @@
+{
+  "recorded_at": "2026-12-05T01:03:15.640069+00:00",
+  "Atlas": {
+    "targeted_tests": {
+      "passed": 16,
+      "failed": 0,
+      "log": "targeted-tests-release.log"
+    },
+    "save_reopen_reload": "3 recorded + 9 planned; 65,65,67.5 recorded and 69.5 pending retained",
+    "save_keyboard": "Saved card focused below fixed header; Enter reopened",
+    "custom_range": "Apply collapses; opening/Escape retain historical point; related sleep and browser Back preserve range and point",
+    "summary": "Existing command row opens modal; Escape returns focus",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        568
+      ],
+      [
+        390,
+        420
+      ]
+    ],
+    "page_overflow_px": 0
+  },
+  "Kanso": {
+    "desktop": "Deliberate 90% zoom and pan preserved through app Back",
+    "narrow": "Read camera preserved through browser Back",
+    "short": "Pan, source edit, app Back and reload preserve scrollX/scrollY/zoom",
+    "stage_before_px": 199,
+    "stage_after_px": 264,
+    "font_size_changed": false,
+    "page_overflow_px": 0,
+    "docker_state": "running healthy"
+  },
+  "failed_probes": [
+    {
+      "probe": "Initial Atlas after navigation retained old document bundle; preview uses separate static root",
+      "classification": "setup",
+      "resolution": "Copied actual build to preview root and full reloaded; final normal+preview+public match"
+    },
+    {
+      "probe": "Wrong source pathname /pages/strength-view.ts",
+      "classification": "setup",
+      "resolution": "Read actual /lib/strength-view.ts"
+    },
+    {
+      "probe": "Read card locator name and unselected card disabled state",
+      "classification": "automation setup",
+      "resolution": "Used actual accessible name and selected source card"
+    },
+    {
+      "probe": "Escape sent before date-editor focus effect completed",
+      "classification": "automation timing",
+      "resolution": "Escape on focused From input closed editor and retained point"
+    },
+    {
+      "probe": "Five focused tests expected old plain history URL",
+      "classification": "intentional behavior contract change",
+      "resolution": "Assert saved record destination and preserve data assertions; 16/16 final pass"
+    },
+    {
+      "probe": "Narrow camera equality sampled debounced pre-Read stored pose",
+      "classification": "observation timing",
+      "resolution": "Persisted read camera compared through browser Back; exact pose retained"
+    },
+    {
+      "probe": "Source action requested after Back cleared selection",
+      "classification": "automation setup",
+      "resolution": "Re-selected the same card; source and Back completed"
+    }
+  ]
+}

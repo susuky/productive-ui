@@ -1,0 +1,280 @@
+--- a/src/client/lazy-app/Compress/index.tsx
++++ b/src/client/lazy-app/Compress/index.tsx
+@@ -69,6 +69,8 @@
+   /** Source image load */
+   loading: boolean;
+   mobileView: boolean;
++  editOpen: [boolean, boolean];
++  maintainAspect: [boolean, boolean];
+   preprocessorState: PreprocessorState;
+   encodedPreprocessorState?: PreprocessorState;
+ }
+@@ -315,6 +317,8 @@
+           },
+     ],
+     mobileView: this.widthQuery.matches,
++    editOpen: [false, false],
++    maintainAspect: [true, true],
+   };
+ 
+   private readonly encodeCache = new ResultCache();
+@@ -336,8 +340,37 @@
+     import('../sw-bridge').then(({ mainAppLoaded }) => mainAppLoaded());
+   }
+ 
++  private mobilePanelSide: 0 | 1 | null | undefined;
++
+   private onMobileWidthChange = () => {
+-    this.setState({ mobileView: this.widthQuery.matches });
++    const mobileView = this.widthQuery.matches;
++    if (!mobileView) {
++      const toggles = [...(this.base as HTMLElement).querySelectorAll('[data-panel-toggle]')];
++      const openIndex = toggles.findIndex((toggle) => toggle.getAttribute('aria-expanded') === 'true');
++      this.mobilePanelSide = openIndex < 0 ? null : openIndex as 0 | 1;
++    }
++    this.setState({ mobileView }, () => {
++      if (!mobileView) return;
++      const side = this.mobilePanelSide === undefined
++        ? (this.state.editOpen[1] ? 1 : this.state.editOpen[0] ? 0 : null)
++        : this.mobilePanelSide;
++      if (side === null) return;
++      requestAnimationFrame(() => {
++        const toggle = (this.base as HTMLElement).querySelector<HTMLButtonElement>(
++          'multi-panel > :nth-child(' + (side * 2 + 1) + ') [data-panel-toggle]',
++        );
++        if (toggle?.getAttribute('aria-expanded') === 'false') toggle.click();
++      });
++    });
++  };
++
++  private onEditOpenChange = (index: 0 | 1, open: boolean) => {
++    this.mobilePanelSide = index;
++    this.setState({ editOpen: cleanSet(this.state.editOpen, index, open) });
++  };
++
++  private onMaintainAspectChange = (index: 0 | 1, maintain: boolean) => {
++    this.setState({ maintainAspect: cleanSet(this.state.maintainAspect, index, maintain) });
+   };
+ 
+   private onEncoderTypeChange = (index: 0 | 1, newType: OutputType): void => {
+@@ -431,7 +464,8 @@
+       sides: cleanSet(this.state.sides, otherIndex, newSettings),
+     });
+ 
+-    const result = await this.props.showSnack('Settings copied across', {
++    const result = await this.props.showSnack('Settings copied', {
++      placement: 'corner',
+       timeout: 5000,
+       actions: ['undo', 'dismiss'],
+     });
+@@ -930,6 +964,10 @@
+         index={index as 0 | 1}
+         source={source}
+         mobileView={mobileView}
++        editOpen={this.state.editOpen[index]}
++        maintainAspect={this.state.maintainAspect[index]}
++        onEditOpenChange={this.onEditOpenChange}
++        onMaintainAspectChange={this.onMaintainAspectChange}
+         processorState={side.latestSettings.processorState}
+         encoderState={side.latestSettings.encoderState}
+         onEncoderTypeChange={this.onEncoderTypeChange}
+--- a/src/client/lazy-app/Compress/Options/index.tsx
++++ b/src/client/lazy-app/Compress/Options/index.tsx
+@@ -22,6 +22,10 @@
+ interface Props {
+   index: 0 | 1;
+   mobileView: boolean;
++  editOpen: boolean;
++  maintainAspect: boolean;
++  onEditOpenChange(index: 0 | 1, open: boolean): void;
++  onMaintainAspectChange(index: 0 | 1, maintain: boolean): void;
+   source?: SourceImage;
+   encoderState?: EncoderState;
+   processorState: ProcessorState;
+@@ -34,7 +38,6 @@
+ }
+ 
+ interface State {
+-  editOpen: boolean;
+   compactView: boolean;
+   supportedEncoderMap?: PartialButNotUndefined<typeof encoderMap>;
+   leftSideSettings?: string | null;
+@@ -65,7 +68,6 @@
+ 
+ export default class Options extends Component<Props, State> {
+   state: State = {
+-    editOpen: false,
+     compactView: matchMedia("(max-width: 599px) and (max-height: 480px)").matches,
+     supportedEncoderMap: undefined,
+     leftSideSettings: localStorage.getItem('leftSideSettings'),
+@@ -168,16 +170,19 @@
+   };
+ 
+   private toggleEdit = () => {
+-    this.setState({ editOpen: !this.state.editOpen }, () => {
+-      // Return to the first relevant control when the edit section changes.
+-      if (this.props.mobileView)
+-        (this.base as HTMLElement).parentElement!.scrollTop = 0;
++    this.props.onEditOpenChange(this.props.index, !this.props.editOpen);
++    if (this.props.mobileView) requestAnimationFrame(() => {
++      (this.base as HTMLElement).parentElement!.scrollTop = 0;
+     });
+   };
+ 
++  private onMaintainAspectChange = (maintain: boolean) => {
++    this.props.onMaintainAspectChange(this.props.index, maintain);
++  };
++
+   render(
+-    { source, encoderState, processorState, mobileView, index }: Props,
+-    { supportedEncoderMap, editOpen, compactView }: State,
++    { source, encoderState, processorState, mobileView, index, editOpen, maintainAspect }: Props,
++    { supportedEncoderMap, compactView }: State,
+   ) {
+     const encoder = encoderState && encoderMap[encoderState.type];
+     const EncoderOptionComponent =
+@@ -261,6 +266,8 @@
+                     inputWidth={source ? source.preprocessed.width : 1}
+                     inputHeight={source ? source.preprocessed.height : 1}
+                     options={processorState.resize}
++                    maintainAspect={maintainAspect}
++                    onMaintainAspectChange={this.onMaintainAspectChange}
+                     onChange={this.onResizeOptionsChange}
+                   />
+                 ) : null}
+--- a/src/client/lazy-app/Compress/Options/style.css
++++ b/src/client/lazy-app/Compress/Options/style.css
+@@ -286,3 +286,16 @@
+     order: -1;
+   }
+ }
++
++/* Phone targets share the existing control rows. */
++@media (max-width: 599px) {
++  .controls-title .title-button { width: 44px; min-width: 44px; }
++  .text-field { min-height: 44px; font-size: 16px; }
++  .options-scroller select { min-height: 44px; }
++  .option-toggle { min-height: 44px; box-sizing: border-box; }
++  .compact-resize { min-height: 44px; }
++}
++@media (max-width: 599px) and (max-height: 480px) {
++  .controls-title { padding-inline: 4px; }
++  .controls-title .title-and-buttons { gap: 2px; }
++}
+--- a/src/client/lazy-app/Compress/Options/Range/style.css
++++ b/src/client/lazy-app/Compress/Options/Range/style.css
+@@ -56,14 +56,14 @@
+   }
+ }
+ 
+-@media (max-width: 599px) and (max-height: 480px) {
++@media (max-width: 599px) {
+   .range {
+-    grid-template-columns: max-content minmax(0, 1fr) 54px;
++    grid-template-columns: minmax(0, max-content) minmax(44px, 1fr) 54px;
+     align-items: center;
+     gap: 8px;
+     min-height: 44px;
+   }
+-  .label-text { grid-area: 1 / 1; }
++  .label-text { grid-area: 1 / 1; max-width: 12ch; }
+   .range-wc-container { grid-area: 1 / 2; }
+   .text-input { grid-area: 1 / 3; left: 0; min-height: 44px; font-size: 16px; }
+ }
+--- a/src/client/lazy-app/Compress/Options/Range/custom-els/RangeInput/style.css
++++ b/src/client/lazy-app/Compress/Options/Range/custom-els/RangeInput/style.css
+@@ -107,3 +107,11 @@
+ .touch-active + .thumb-wrapper .thumb {
+   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+ }
++
++@media (max-width: 599px) {
++  range-input { height: 44px; margin: 0; }
++  range-input::before { top: calc(50% - 1px); }
++  .input { height: 44px; }
++  .thumb-wrapper { bottom: 50%; }
++  .thumb { width: 16px; height: 16px; bottom: -8px; margin-left: -8px; }
++}
+--- a/src/features/processors/resize/client/index.tsx
++++ b/src/features/processors/resize/client/index.tsx
+@@ -14,7 +14,6 @@
+ import type { SourceImage } from 'client/lazy-app/Compress';
+ import type WorkerBridge from 'client/lazy-app/worker-bridge';
+ import { h, Component } from 'preact';
+-import linkState from 'linkstate';
+ import {
+   inputFieldValueAsNumber,
+   inputFieldValue,
+@@ -103,19 +102,13 @@
+   inputHeight: number;
+   options: ResizeOptions;
+   onChange(newOptions: ResizeOptions): void;
+-}
+-
+-interface State {
+   maintainAspect: boolean;
++  onMaintainAspectChange(maintain: boolean): void;
+ }
+ 
+ const sizePresets = [0.25, 0.3333, 0.5, 1, 2, 3, 4];
+ 
+-export class Options extends Component<Props, State> {
+-  state: State = {
+-    maintainAspect: true,
+-  };
+-
++export class Options extends Component<Props> {
+   private form?: HTMLFormElement;
+   private presetWidths: { [idx: number]: number } = {};
+   private presetHeights: { [idx: number]: number } = {};
+@@ -156,8 +149,8 @@
+     return this.props.inputWidth / this.props.inputHeight;
+   }
+ 
+-  componentDidUpdate(prevProps: Props, prevState: State) {
+-    if (!prevState.maintainAspect && this.state.maintainAspect) {
++  componentDidUpdate(prevProps: Props) {
++    if (!prevProps.maintainAspect && this.props.maintainAspect) {
+       this.form!.height.value = Math.round(
+         Number(this.form!.width.value) / this.getAspect(),
+       );
+@@ -175,7 +168,7 @@
+   }
+ 
+   private onWidthInput = () => {
+-    if (this.state.maintainAspect) {
++    if (this.props.maintainAspect) {
+       const width = inputFieldValueAsNumber(this.form!.width);
+       this.form!.height.value = Math.round(width / this.getAspect());
+     }
+@@ -184,7 +177,7 @@
+   };
+ 
+   private onHeightInput = () => {
+-    if (this.state.maintainAspect) {
++    if (this.props.maintainAspect) {
+       const height = inputFieldValueAsNumber(this.form!.height);
+       this.form!.width.value = Math.round(height * this.getAspect());
+     }
+@@ -224,7 +217,11 @@
+     this.reportOptions();
+   };
+ 
+-  render({ options, isVector }: Props, { maintainAspect }: State) {
++  private onMaintainAspectChange = (event: Event) => {
++    this.props.onMaintainAspectChange((event.currentTarget as HTMLInputElement).checked);
++  };
++
++  render({ options, isVector, maintainAspect }: Props) {
+     const dimensions = (
+       <div class={style.resizeDimensions} key="dimensions">
+         <label class={style.optionTextFirst}>
+@@ -315,7 +312,7 @@
+           <Checkbox
+             name="maintainAspect"
+             checked={maintainAspect}
+-            onChange={linkState(this, 'maintainAspect')}
++            onChange={this.onMaintainAspectChange}
+           />
+         </label>
+         <Expander>

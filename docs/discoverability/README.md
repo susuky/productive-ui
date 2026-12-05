@@ -4,9 +4,26 @@ Observed and implemented on 5 December 2026 (Asia/Taipei).
 
 ## Result at this checkpoint
 
-The latest completed public HTTP observation is release **447ccaf**: thirteen maintained pages, sitemap, llms.txt and case-viewer data all return HTTP 200. Each maintained page exposes its matching canonical/social URL, description and structured data. The published ordinary-request study links three working products and their original evidence. [Public verification](published/release-447ccaf.json).
+The latest completed public HTTP observation is release **6ae00b2**: thirteen maintained pages, sitemap, llms.txt and case-viewer data all return HTTP 200. Each maintained page exposes its matching canonical/social URL, description and structured data. The published ordinary-request study links three working products and their frozen originals. [Public verification](published/release-6ae00b2.json).
 
-The subsequent current-refinement release is locally checked at [release-7](release-7/render-checks.json): all thirteen maintained routes, the updated product entry points and exact installation clipboard workflow pass. Current case data contains six products and 125 matched views; Atlas 14, Kanso 12, Squoosh 7 and the ordinary-product refinements have separate evidence. Public verification is recorded after deployment.
+The same release passed local [render checks](release-7/render-checks.json). Public browser checks loaded all three current refinements on desktop and phone with no runtime, HTTP or overflow failures. Current case data contains six products and 125 matched views. Atlas 14, Kanso 12, Squoosh 7 and ordinary refinement 1 have separate evidence. The first viewer replay retained a selector ambiguity in the test after the successful Atlas operation; [the focused follow-up](../reviews/v08/release-checks/current-refinements/viewer-followup/observations.json) passes the remaining controls. It also records a local fix that selects the phone capture when switching products on a phone.
+
+[Latest separate search-provider query](published/search-provider-followup-6ae00b2.json) returned nine unrelated sources for unquoted productive-ui; no owned result appeared. The Google browser results below remain the observations of organic position.
+
+The secure Search Console sign-in was canceled. No property verification, sitemap submission or URL inspection was performed. [Account-action record](published/search-console-auth-cancelled.json).
+
+## Notify participating search engines
+
+An IndexNow key is deployed under the Productive UI project path. The [configuration](indexnow.json) limits the notification scope to that project. The manual **Notify search engines** workflow accepts the actual added, changed or removed URLs, submits them once and retains the provider response as an Actions artifact. The first [13-URL notification](published/indexnow-run-47455852120/indexnow-response.json) received HTTP 202 at 2026-12-05 08:38:57 Asia/Taipei; ownership validation was pending. [Executed workflow](https://github.com/susuky/productive-ui/actions/runs/47455852120).
+
+Run the same operation locally after the key file is public:
+
+    python3 scripts/submit-indexnow.py --key-location KEY_FILE_URL --urls-file changed-urls.txt --output indexnow-response.json
+
+Use --dry-run to read the deployed key and prepare the chosen URLs without sending a notification. Use --sitemap only when every listed page has actually changed. HTTP 200 is recorded as received; HTTP 202 as received with ownership validation pending. Search position and answer citations are measured in their own provider interfaces.
+
+[Protocol](https://www.indexnow.org/documentation) · [Official setup](https://www.bing.com/indexnow/getstarted)
+
 
 Release 9ad24df's original ten-page audit, source comparison and Google observations remain retained under [published/](published/). Release 4c35565 records the subsequent eleven-page comparison-page deployment. [Eleven-page public verification](published/release-4c35565.json).
 
@@ -76,7 +93,7 @@ The llms.txt index is an explicit experiment for consumers that choose to use it
 
 The same 12-page crawl budget recorded 15 findings before and 5 after release; navigation changes mean the URL sets differ. The new AI Discoverability repo also fetched the exact original 12 URLs again: 11 now declare their intended canonical; the one frozen benchmark candidate stays unchanged. All ten maintained sitemap pages return HTTP 200 with individual metadata and matching canonical URLs. [Live audit](published/audit-published.json) · [Canonical responses](published/canonical-pages.json) · [Google post-release observation](published/google-browser-observation.json).
 
-The same unquoted Google queries still show no owned result among the eight standard organic results inspected per query. The Search Console workflow reached the Google owner-account sign-in page. Authenticated property verification, sitemap submission and URL inspection await that login.
+The same unquoted Google queries still show no owned result among the eight standard organic results inspected per query. The Search Console workflow reached the Google owner-account sign-in page; the secure sign-in was then canceled. Property verification, sitemap submission and URL inspection were not performed.
 
 ## Next indexing actions
 
@@ -86,7 +103,7 @@ The same unquoted Google queries still show no owned result among the eight stan
 4. Repeat the same ordinary Google brand query after publication and retain result order, time, locale and rendered evidence. Acceptance is the owned homepage or repository at the first standard organic position.
 5. Use Search Console impressions, clicks, queries and generative-AI performance when account data becomes available. Record query-specific AI citations from their actual engine interface separately.
 
-Provider outcomes remain recorded individually: Google target absent in the inspected results; Search Console actions awaiting the owner login; AI citations unobserved.
+Provider outcomes remain recorded individually: Google target absent in the inspected results; Search Console sign-in canceled before account actions; AI citations unobserved.
 
 ## Published repository identity
 

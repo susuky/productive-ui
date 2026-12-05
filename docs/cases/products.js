@@ -27,7 +27,7 @@ function textList(id, values) {
 function render({ updateURL = false, announce = false } = {}) {
   const { product, view, mode } = state;
   productSelect.value = product.id;
-  viewSelect.replaceChildren(...product.views.map((item) => new Option(item.label.split(' · ')[0], item.id)));
+  viewSelect.replaceChildren(...product.views.map((item) => new Option(item.label, item.id)));
   viewSelect.value = view.id;
   modeButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
   byId('product-title').textContent = product.title;
@@ -87,7 +87,9 @@ function render({ updateURL = false, announce = false } = {}) {
 productSelect.replaceChildren(...cases.map((product) => new Option(product.title, product.id)));
 productSelect.addEventListener('change', () => {
   const product = cases.find((item) => item.id === productSelect.value);
-  const view = product.views.find((item) => item.id === state.view.id) || product.views[0];
+  const size = matchMedia('(max-width:700px)').matches ? 'phone' : 'desktop';
+  const preferred = product.defaultViews?.[size] || size;
+  const view = product.views.find((item) => item.id === state.view.id) || product.views.find((item) => item.id === preferred) || product.views[0];
   state = { ...state, product, view };
   render({ updateURL: true, announce: true });
 });

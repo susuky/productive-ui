@@ -1,0 +1,133 @@
+(node:3081618) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ history summaries preserve recorded/planned counts and names while excluding deleted or foreign rows (203.713518ms)
+✔ workout history opens records without duplicate delete actions; the editor retains deletion and exact journal return (43.218438ms)
+✔ large history stays bounded, older pages remain reachable and date filtering resets the page (90.847648ms)
+✔ exercise summaries use performed sets and historical modes, excluding planned, failed and foreign values (0.502778ms)
+✔ assistance and time sets do not create external repetition volume (0.202764ms)
+✔ history details are optional and survive opening a session (24.298314ms)
+✔ legacy history retains archived exercise load meaning without putting it back in the library (0.206239ms)
+(node:3081624) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=true (241.18177ms)
+✖ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: during_training, batch=true (19.351863ms)
+✖ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=false (20.741545ms)
+✖ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: during_training, batch=false (19.170402ms)
+✔ failed whole-workout save retains a completed edit and planned input, then retry persists exactly the intended results (23.657281ms)
+✖ untouched incomplete planned prescription does not block saving the four actual sets (10.814319ms)
+✔ retrospective newly added actual set is saved while prefilled planned rows remain planned (20.753083ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 9
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 566.845757
+
+✖ failing tests:
+
+test at tests/training-save-planned.test.ts:84:5
+✖ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=true (241.18177ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '/train?view=history&saved=05b129b5-695f-47f0-b6cb-c7cab03bfb99&scroll=0'
+  -   '/train?view=history'
+    ]
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/training-atlas/tests/training-save-planned.test.ts:91:20)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/train?view=history&saved=05b129b5-695f-47f0-b6cb-c7cab03bfb99&scroll=0' ],
+    expected: [ '/train?view=history' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/training-save-planned.test.ts:84:5
+✖ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: during_training, batch=true (19.351863ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '/train?view=history&saved=5025ab29-fa29-4e31-b882-fe749bda148f&scroll=0'
+  -   '/train?view=history'
+    ]
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/training-atlas/tests/training-save-planned.test.ts:91:20)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/train?view=history&saved=5025ab29-fa29-4e31-b882-fe749bda148f&scroll=0' ],
+    expected: [ '/train?view=history' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/training-save-planned.test.ts:84:5
+✖ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=false (20.741545ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '/train?view=history&saved=f5efb32d-2365-478b-b7e4-9c2490ff25d9&scroll=0'
+  -   '/train?view=history'
+    ]
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/training-atlas/tests/training-save-planned.test.ts:91:20)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/train?view=history&saved=f5efb32d-2365-478b-b7e4-9c2490ff25d9&scroll=0' ],
+    expected: [ '/train?view=history' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/training-save-planned.test.ts:84:5
+✖ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: during_training, batch=false (19.170402ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '/train?view=history&saved=f936f0b7-6ba5-49da-b276-7fcee2e582e9&scroll=0'
+  -   '/train?view=history'
+    ]
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/training-atlas/tests/training-save-planned.test.ts:91:20)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/train?view=history&saved=f936f0b7-6ba5-49da-b276-7fcee2e582e9&scroll=0' ],
+    expected: [ '/train?view=history' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/training-save-planned.test.ts:115:1
+✖ untouched incomplete planned prescription does not block saving the four actual sets (10.814319ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '/train?view=history&saved=530924f5-8ee0-45b6-8f4b-748cbbc5875c&scroll=0'
+  -   '/train?view=history'
+    ]
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/training-atlas/tests/training-save-planned.test.ts:120:16)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/train?view=history&saved=530924f5-8ee0-45b6-8f4b-748cbbc5875c&scroll=0' ],
+    expected: [ '/train?view=history' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,6 +1,14 @@
 # Training Atlas v0.8 — delivered iterations and review
 
-## Current: iteration 14
+## Current: iteration 15
+
+[Deployed save, reopen and recovery refinement](iteration-15/README.md): saving from the bottom of a workout returns to the focused saved record below the header. At 390 × 420, that card moves from **y−1495 to y66**, and the reopened workout's first weight field moves from **y496.66 to y311.67**. The summary remains in the existing command row.
+
+Applying custom recovery dates closes the editor and retains the selected historical point. At 320 × 568 the graph moves from **y659.80 to y464.43**. The same record survives source-night navigation and return. **16/16** focused tests, typecheck/build and the normal/preview/public deployment pass. [Three exact matched pairs](iteration-15/pairs.json).
+
+The independent review of iteration 14 remains **90/100**. The next review evaluates iteration 15 separately. Earlier checkpoints follow.
+
+## Iteration 14
 
 [Deployed partial-workout and recovery refinement](iteration-14/README.md): saving four recorded sets keeps eight planned sets pending. The actual stored rows, history and same-day statistics now agree: **4 / 8**, with **1,917.5 kg·reps** rather than the reproduced incorrect 4,437.5. Actual failed-write/retry paths pass, alongside **72/72** related regressions and normal deployment.
 
@@ -11,21 +19,21 @@ Preceding current composition: [iteration 13](iteration-13/README.md) searchable
 
 ## Iteration 10: continue with the next exercise
 
-The current [delivered refinement](iteration-10/README.md) makes Today lead with the next pending exercise after bench is complete. Narrow-card editing controls shrink from 103.19 to 52 px, the active short-height set gains room above navigation, and the saved wider Sleep / Recovery arrangement closes the observed 136.83 px gap to 16 px.
+The [iteration 10 refinement](iteration-10/README.md) makes Today lead with the next pending exercise after bench is complete. Narrow-card editing controls shrink from 103.19 to 52 px, the active short-height set gains room above navigation, and the saved wider Sleep / Recovery arrangement closes the observed 136.83 px gap to 16 px.
 
 Main and preview serve the same build with unchanged processes. Twelve journey observations, three layout reload paths, three exact recording reload paths and ten recording unit checks pass. The prior independent partly clipped RPE screenshot and the controlled baseline's fully visible but cramped row are recorded separately.
 
 ## Iteration 9: save overview and reload
 
-[Current repair and actual replay](iteration-9/README.md): the real pointer Done → immediate reload failure is repaired. Width, order and hidden choices match the backend across all three tested paths; the existing three Record/reload journeys and ten recording unit tests pass. Main and preview serve the new assets without restarting their services.
+[Repair and actual replay](iteration-9/README.md): the real pointer Done → immediate reload failure is repaired. Width, order and hidden choices match the backend across all three tested paths; the existing three Record/reload journeys and ten recording unit tests pass. Main and preview serve the new assets without restarting their services.
 
 ## Iteration 8: immediate record and reload
 
-[Current repair and actual replay](iteration-8/README.md): 1/3 → 3/3 matching operations, exact server values, 17/17 unit checks; preview and main deployed.
+[Repair and actual replay](iteration-8/README.md): 1/3 → 3/3 matching operations, exact server values, 17/17 unit checks; preview and main deployed.
 
-## Current delivered evidence
+## Retained evidence from iterations 7–10
 
-The current task and composition refinement is [iteration 10](iteration-10/README.md). The layout persistence repair is [iteration 9](iteration-9/README.md). The preceding record repair is [iteration 8](iteration-8/README.md), deployed to the normal main and preview services. It retains the explicit Record intent until acknowledgement and replays it after immediate reload. Three matching scenarios improve from 1/3 to 3/3, with exact persisted values and 17 recording/retry checks passing. [Iteration 7](iteration-7/README.md) supplies the current visual composition. Quiet health dividers and routine plan advice in the existing workout status row bring Continue forward without changing its destination, entered values or saved layout choices. The phone button bottom moves from y343.27 → y301.67; desktop moves from y517.39 → y481.55. Twenty operational checks and twenty-six value/layout/navigation checks pass. Iteration 6's one-line 320 px Sleep heading and existing controls remain.
+The task and composition refinement at this checkpoint is [iteration 10](iteration-10/README.md). The layout persistence repair is [iteration 9](iteration-9/README.md). The preceding record repair is [iteration 8](iteration-8/README.md), deployed to the normal main and preview services. It retains the explicit Record intent until acknowledgement and replays it after immediate reload. Three matching scenarios improve from 1/3 to 3/3, with exact persisted values and 17 recording/retry checks passing. [Iteration 7](iteration-7/README.md) supplies the current visual composition. Quiet health dividers and routine plan advice in the existing workout status row bring Continue forward without changing its destination, entered values or saved layout choices. The phone button bottom moves from y343.27 → y301.67; desktop moves from y517.39 → y481.55. Twenty operational checks and twenty-six value/layout/navigation checks pass. Iteration 6's one-line 320 px Sleep heading and existing controls remain.
 
 | Version | Implemented improvement | Matched evidence |
 |---|---|---|

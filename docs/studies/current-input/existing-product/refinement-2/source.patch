@@ -1,0 +1,125 @@
+diff -ruN docs/studies/current-input/existing-product/refinement-1/app/app.js docs/studies/current-input/existing-product/refinement-2/app/app.js
+--- docs/studies/current-input/existing-product/refinement-1/app/app.js	2026-12-05 06:16:07.808492638 +0800
++++ docs/studies/current-input/existing-product/refinement-2/app/app.js	2026-12-05 08:22:50.798650425 +0800
+@@ -34,7 +34,9 @@
+ let undoRecord = null, retryAction = null;
+ let errors = {}, saved = {}, composing = false;
+ const mobile = () => matchMedia('(max-width:900px)').matches;
+-const visible = () => items.filter(x => (filter === 'active' ? x.status !== 'archived' : x.status === filter) && [x.id,x.title,x.service,x.owner].join(' ').toLowerCase().includes(query.toLowerCase()));
++const pending = id => Boolean(drafts[id] && drafts[id]!==items.find(x=>x.id===id)?.owner);
++const effectiveOwner = x => drafts[x.id] || x.owner;
++const visible = () => items.filter(x => (filter === 'active' ? x.status !== 'archived' : x.status === filter) && [x.id,x.title,x.service,effectiveOwner(x)].join(' ').toLowerCase().includes(query.toLowerCase()));
+ function saveContext() {
+   try {sessionStorage.setItem('release-queue-view',JSON.stringify({selected,query,filter,scroll:queueScroll,drafts}));}
+   catch {}
+@@ -69,9 +71,9 @@
+   const rows=visible();
+   $('#result-count').textContent=rows.length+' '+(rows.length===1?'release':'releases');
+   $('#queue').innerHTML=rows.length?rows.map(x=>'<li class="release-row'+(selected===x.id?' selected':'')+(errors[x.id]?' has-error':'')+'">'+
+-    '<button class="record" data-id="'+x.id+'" aria-pressed="'+(selected===x.id)+'" aria-label="'+esc(x.title)+', '+x.id+', '+esc(x.service)+', '+labels[x.status]+', assigned to '+esc(x.owner)+'">'+
++    '<button class="record" data-id="'+x.id+'" aria-pressed="'+(selected===x.id)+'" aria-label="'+esc(x.title)+', '+x.id+', '+esc(x.service)+', '+labels[x.status]+', assigned to '+esc(effectiveOwner(x))+(pending(x.id)?', unsaved assignment':'')+'">'+
+     '<span class="row-id">'+x.id+'</span><span class="release-info"><strong>'+esc(x.title)+'</strong><span class="meta"><span class="mobile-id">'+x.id+' · </span>'+esc(x.service)+'</span></span><span class="row-summary">'+esc(x.note)+'</span>'+badge(x.status,'row-status')+'</button>'+
+-    '<div class="owner-cell"><select class="inline-owner" data-owner-id="'+x.id+'" aria-label="Assign '+x.id+' to">'+ownerOptions(x)+'</select><span class="owner-feedback" role="status">'+(saved[x.id]?'Saved':'')+'</span></div>'+
++    '<div class="owner-cell"><select class="inline-owner" data-owner-id="'+x.id+'" aria-label="Assign '+x.id+' to">'+ownerOptions(x)+'</select><span class="owner-feedback'+(pending(x.id)?' pending':'')+'" role="status">'+(pending(x.id)?'Unsaved':saved[x.id]?'Saved':'')+'</span></div>'+
+     (errors[x.id]?'<div class="row-error" role="status"><span>Couldn’t save this assignment.</span><button data-retry-id="'+x.id+'">Retry</button></div>':'')+'</li>').join(''):
+     '<li class="empty"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg><h2>'+(query?'No matching releases':filter==='archived'?'No archived releases':'No '+(filter==='active'?'active':filter)+' releases')+'</h2><p>'+(query?'Try another name, service, or owner.':filter==='archived'?'Archived releases will appear here.':'Choose another status to continue.')+'</p><button id="clear">Clear filters</button></li>';
+   document.querySelectorAll('[data-id]').forEach(b=>{
+@@ -92,6 +94,8 @@
+     query='';filter='active';selected=null;queueScroll=0;$('#search').value='';saveContext();render();$('#search').focus();
+   };
+   $('#queue').scrollTop=queueScroll;
++  $('#export').title='Export '+rows.length+' visible '+(rows.length===1?'release':'releases')+' as CSV';
++  $('#export').setAttribute('aria-description',rows.length+' releases in the current view');
+ }
+ function detailState(x) {
+   if(errors[x.id])return {text:'Couldn’t save. Your assignment is kept here.',className:'status error'};
+@@ -116,7 +120,7 @@
+     delete errors[x.id];delete saved[x.id];
+     if(drafts[x.id]===x.owner)delete drafts[x.id];
+     const state=detailState(x);$('#save-state').textContent=state.text;$('#save-state').className=state.className;
+-    $('#save').textContent='Save';$('#save').setAttribute('aria-label','Save changes');saveContext();
++    $('#save').textContent='Save';$('#save').setAttribute('aria-label','Save changes');saveContext();renderQueue();
+   };
+   $('#edit').onsubmit=e=>{e.preventDefault();if(!composing)commitOwner(x.id,'detail');};
+   $('#archive').onclick=()=>archiveRelease(x.id);
+@@ -180,12 +184,35 @@
+   hideNotice();
+   (selected?$('#detail-title'):document.querySelector('[data-filter="'+filter+'"]'))?.focus({preventScroll:true});
+ };
+-$('#export').onclick=()=>{
++function downloadVisible() {
++  const rows=visible();
+   const cell=v=>'"'+String(v).replace(/"/g,'""')+'"';
+-  const csv='id,title,service,owner,status\n'+items.map(x=>[x.id,x.title,x.service,x.owner,x.status].map(cell).join(',')).join('\n');
++  const csv='id,title,service,owner,status,notes\n'+rows.map(x=>[x.id,x.title,x.service,x.owner,x.status,x.note].map(cell).join(',')).join('\n');
+   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+   const a=document.createElement('a');a.href=url;a.download='releases.csv';a.click();
+-  setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Exported '+items.length+' releases.');
++  setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Exported '+rows.length+' '+(rows.length===1?'release':'releases')+' from this view.');
++}
++$('#export').onclick=()=>{
++  const rows=visible(),unfinished=rows.filter(x=>pending(x.id));
++  if(!unfinished.length){downloadVisible();return;}
++  $('#export-summary').textContent=rows.length+' releases in this view. '+unfinished.length+' '+(unfinished.length===1?'assignment has':'assignments have')+' unsaved changes.';
++  $('#export-pending').innerHTML=unfinished.map(x=>'<li><strong>'+esc(x.id)+'</strong> '+esc(x.owner)+' → '+esc(effectiveOwner(x))+'</li>').join('');
++  $('#export-error').hidden=true;$('#confirm-export').textContent='Save & export';
++  $('#export-dialog').showModal();
++};
++$('#cancel-export').onclick=()=>$('#export-dialog').close();
++$('#export-form').onsubmit=e=>{
++  e.preventDefault();
++  const ids=visible().filter(x=>pending(x.id)).map(x=>x.id);
++  const next=items.map(x=>ids.includes(x.id)?{...x,owner:effectiveOwner(x)}:x);
++  if(!persist(next)){
++    ids.forEach(id=>{errors[id]=true;delete saved[id];});
++    saveContext();renderDetail();renderQueue();
++    $('#export-error').textContent='Couldn’t save. Your assignments are kept here.';$('#export-error').hidden=false;
++    $('#confirm-export').textContent='Retry save & export';return;
++  }
++  ids.forEach(id=>{delete drafts[id];delete errors[id];saved[id]=true;});
++  saveContext();renderDetail();renderQueue();$('#export-dialog').close();downloadVisible();
+ };
+ $('#queue').addEventListener('scroll',()=>{
+   if(!mobile()){queueScroll=$('#queue').scrollTop;saveContext();}
+diff -ruN docs/studies/current-input/existing-product/refinement-1/app/index.html docs/studies/current-input/existing-product/refinement-2/app/index.html
+--- docs/studies/current-input/existing-product/refinement-1/app/index.html	2026-12-05 06:58:21.757413164 +0800
++++ docs/studies/current-input/existing-product/refinement-2/app/index.html	2026-12-05 08:22:50.798536619 +0800
+@@ -26,6 +26,16 @@
+     </section>
+     <section class="detail" id="detail" aria-label="Release details" hidden></section>
+   </main>
++<dialog id="export-dialog" aria-labelledby="export-title">
++ <form id="export-form">
++  <h2 id="export-title">Save assignments before exporting?</h2>
++  <p id="export-summary"></p>
++  <ul id="export-pending"></ul>
++  <p id="export-error" role="status" hidden></p>
++  <div class="export-actions"><button type="button" id="cancel-export">Keep editing</button><button class="primary" type="submit" id="confirm-export">Save &amp; export</button></div>
++ </form>
++</dialog>
++
+ </div>
+ <script src="app.js"></script>
+ </body>
+diff -ruN docs/studies/current-input/existing-product/refinement-1/app/styles.css docs/studies/current-input/existing-product/refinement-2/app/styles.css
+--- docs/studies/current-input/existing-product/refinement-1/app/styles.css	2026-12-05 06:58:21.757554753 +0800
++++ docs/studies/current-input/existing-product/refinement-2/app/styles.css	2026-12-05 08:22:50.798726582 +0800
+@@ -42,3 +42,18 @@
+  #export{width:44px;height:44px;padding:10px}
+  #export span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+ }
++
++/* Pending assignments remain visible until the explicit save succeeds. */
++.owner-feedback.pending{color:#8a541d;font-weight:650}
++.selected .owner-feedback.pending{color:#ffe0aa}
++@media(min-width:901px){.meta,.row-id,.badge,.column-head,.owner-feedback{font-size:13px}.row-summary{font-size:14px}}
++#export-dialog{border:1px solid var(--line);border-radius:12px;padding:24px;color:var(--ink);width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto}
++#export-dialog::backdrop{background:#182c2466}
++#export-title{font-size:21px;line-height:1.3}
++#export-summary{margin:14px 0 12px;color:var(--muted)}
++#export-pending{padding-left:20px;margin:0 0 16px}
++#export-pending li{padding:4px 0}
++#export-error{color:#923e20;margin:10px 0}
++.export-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
++.export-actions button{min-height:44px}
++@media(max-height:500px){#export-dialog{padding:16px}#export-title{font-size:19px}#export-summary{margin-block:9px}#export-pending{margin-bottom:9px}}

@@ -5,8 +5,38 @@ export const cases = [
     "report": "products/atlas/v08/README.md",
     "task": "Continue today’s workout. Read the night behind it.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "v0.8 iterations 1–14; current public main and preview build",
+    "afterCommit": "v0.8 iterations 1–15; current public main and preview build",
     "views": [
+      {
+        "id": "saved-workout-15",
+        "label": "Reopen saved workout · 390 × 420 · 15",
+        "width": 390,
+        "height": 420,
+        "description": "Same saved partial workout: the first weight field moves from y496.66 to y311.67; summary remains in the existing command row.",
+        "before": "products/atlas/v08/iteration-15/before/matched-workout-short.png",
+        "after": "products/atlas/v08/iteration-15/after/matched-workout-short.png",
+        "note": "Same fictional fixture and origin; preserved old assets in isolated browser context versus normal current assets."
+      },
+      {
+        "id": "save-history-15",
+        "label": "Save and find the record · 390 × 420 · 15",
+        "width": 390,
+        "height": 420,
+        "description": "Same save from the bottom of a workout: its saved history card moves from y−1495 to y66 and receives focus.",
+        "before": "products/atlas/v08/iteration-15/before/matched-save-history-short.png",
+        "after": "products/atlas/v08/iteration-15/after/matched-save-history-short.png",
+        "note": "Same fictional fixture and origin; preserved old assets in isolated browser context versus normal current assets."
+      },
+      {
+        "id": "custom-recovery-15",
+        "label": "Applied custom range · 320 × 568 · 15",
+        "width": 320,
+        "height": 568,
+        "description": "Same applied custom recovery range: the date editor collapses and the graph moves from y659.80 to y464.43.",
+        "before": "products/atlas/v08/iteration-15/before/matched-recovery-custom-320.png",
+        "after": "products/atlas/v08/iteration-15/after/matched-recovery-custom-320.png",
+        "note": "Same fictional fixture and origin; preserved old assets in isolated browser context versus normal current assets."
+      },
       {
         "id": "recovery-28-1440-14",
         "label": "Recovery · 28 · day comparison · 1440",
@@ -469,6 +499,7 @@ export const cases = [
     ],
     "capture": "Each view pairs the same synthetic records, selected day, route, clock, locale and viewport. The latest views use the actual saved one-third lower HRV chart; earlier matched groups retain their own original fixture.",
     "changes": [
+      "Save returns to the focused saved record below the fixed header. Reopening a short-phone workout brings its first weight field 185 px earlier; applied custom recovery dates collapse with the historical point retained.",
       "Whole-workout Save keeps 4 actually recorded sets and 8 planned sets distinct through reload, history and statistics. Narrow recovery summaries give the chart more height, with an adjacent 28-day mean/change explanation.",
       "A searchable catalog finds the desired metric directly. At 320 px, the expanded list is 378.59 px instead of 738 px; Today retains two primary header actions and the existing device routes.",
       "Applied custom dates collapse back into the comparison. At 390 × 640, its chart moves from zero visible plot height to the full 180 px after source return and reload.",
@@ -478,6 +509,7 @@ export const cases = [
       "Today follows the next pending exercise. Completed sets, exact values, source dates, custom ranges, layout order, widths and visibility persist across return and immediate reload."
     ],
     "checks": [
+      "Iteration 15: 16/16 focused tests; matched save, reopen and custom-range replay; summary keyboard return and source-night return pass. Typecheck/build and all three deployed Atlas entries pass.",
       "Iteration 14: 72/72 related regressions; actual storage-failure/retry, partial save/reload/history/statistics, custom-range/source return and device access pass. Typecheck/build, normal deployment and public assets pass.",
       "Iteration 13: 9 actual affected flows, 2 audited states with zero findings, identical six-card rectangles in normal/editing views, and immediate selection/layout reloads. Typecheck/build and public page/assets pass.",
       "Iteration 12: 9 affected flows and 4 matched context checks pass; 7 audited states have zero findings. Period summaries match the actual 7/30-day calculation, selected raw values persist, and the public page and assets return HTTP 200.",
@@ -494,10 +526,14 @@ export const cases = [
       "Twenty iteration-5 journeys retain the exact original workout while testing focused short-height entry, completed-set reopening and preference restoration."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "Fourteen applied iterations preserve original matched evidence, independent verdicts and subsequent actual repairs.",
+    "iteration": "Fifteen applied iterations preserve original matched evidence, independent verdicts and subsequent actual repairs.",
     "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
     "review": "Independent inspection records are kept beside subsequent repair evidence. Reviewers receive the running product and tasks before implementation notes.",
     "evidence": [
+      {
+        "label": "Saved-record return, compact workout and custom recovery",
+        "href": "products/atlas/v08/iteration-15/README.md"
+      },
       {
         "label": "Partial workout truth, recovery context and deployed verification",
         "href": "products/atlas/v08/iteration-14/README.md"
@@ -577,7 +613,7 @@ export const cases = [
     ],
     "defaultViews": {
       "desktop": "recovery-28-1440-14",
-      "phone": "training-reopened-390-14"
+      "phone": "saved-workout-15"
     }
   },
   {
@@ -586,8 +622,18 @@ export const cases = [
     "report": "products/kanso/v08/README.md",
     "task": "Find a useful idea. Return exactly where you left it.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "v0.8 iterations 1–12; normal production deployment with original data mount",
+    "afterCommit": "v0.8 iterations 1–13; normal production deployment with original data mount",
     "views": [
+      {
+        "id": "short-canvas-read-13",
+        "label": "Read a source card · 390 × 420 · 13",
+        "width": 390,
+        "height": 420,
+        "description": "Same source card and Read action: drawing stage grows from 199 to 264 px, retaining card type and camera geometry.",
+        "before": "products/kanso/v08/iteration-13/before/matched-canvas-short-read.png",
+        "after": "products/kanso/v08/iteration-13/after/matched-canvas-short-read.png",
+        "note": "Same fictional notes and canvas; Fit, select second source card, Read; frozen before assets and current normal after assets."
+      },
       {
         "id": "reading-and-canvas-1-12",
         "label": "Edited chapter after breadcrumb and app Back",
@@ -1068,6 +1114,7 @@ export const cases = [
     ],
     "capture": "Every view compares the same source notes, fonts, locale, clock, state and viewport within its matched group. Latest writing views use the same 45-section note and single-device state. Earlier fourteen-note exploration comparisons remain available.",
     "changes": [
+      "At 390 × 420, the canvas gains 65 px of reading height. Its title shares the existing tab button and a 246 px source card fits in the 264 px stage.",
       "Deep edits return to the actual paragraph through breadcrumb, app/browser history and reload. Stable canvas tools stay in place; an explicit selected-card reading view provides 14.4–16 px source text on phones without changing card geometry.",
       "Related evidence renders database field names and typed values; drawing controls stay inside the available canvas from opening. Empty progress metadata uses the existing property entry and research actions lead the existing More menu.",
       "Long notes expose chapter search in one existing-toolbar activation; selecting a heading closes the overlay and puts focus on the actual text.",
@@ -1078,6 +1125,7 @@ export const cases = [
       "Search, notebook choices, long-document reading position, manual pan, source links, exact card geometry and original note content retain their context."
     ],
     "checks": [
+      "Iteration 13: matched short-canvas reading; Fit, source edit/return, deliberate camera and reload at desktop and phone pass. Typecheck/build and healthy Docker deployment retain the original data mount.",
       "Iteration 12: 21/21 current workflows, 10/10 history/viewport routes, 23/23 preservation checks and 11/11 new reading regressions. Typecheck/build, healthy normal deployment and original data mount verified.",
       "Iteration 11: 23 actual browser workflow observations and 7 graph tests pass; no runtime errors. Same card geometry, manual viewport, source edits/return, keyboard controls and saved arrow persist; build/typecheck and deployed health/login-ready pass.",
       "Iteration 10: reading/card groups 34/34, 16/16, 21/21 and 20/20; supplemental keyboard/graph/navigation groups 17/17. Normal production build, typecheck and deployment pass.",
@@ -1092,10 +1140,14 @@ export const cases = [
       "Canvas/caret iteration 7: 59/59 checks versus 45/59 on its preserved baseline, with original selected-card continuity retained."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "Twelve applied iterations preserve original captures, independent reviews, real failure probes and subsequent fixes.",
+    "iteration": "Thirteen applied iterations preserve original captures, independent reviews, real failure probes and subsequent fixes.",
     "method": "The original baseline and new production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
     "review": "Cold reviewers use a separate synthetic writing account and inspect the initial frame before reading implementation notes. Their observations and repairs remain separate.",
     "evidence": [
+      {
+        "label": "Short-phone canvas space and retained source return",
+        "href": "products/kanso/v08/iteration-13/README.md"
+      },
       {
         "label": "Semantic reading return and selected-card reading",
         "href": "products/kanso/v08/iteration-12/README.md"
@@ -1171,7 +1223,7 @@ export const cases = [
     ],
     "defaultViews": {
       "desktop": "reading-and-canvas-1-12",
-      "phone": "reading-and-canvas-6-12"
+      "phone": "short-canvas-read-13"
     }
   },
   {

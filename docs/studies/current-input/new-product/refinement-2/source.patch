@@ -1,0 +1,50 @@
+diff -ruN docs/studies/current-input/new-product/refinement-1/app/app.js docs/studies/current-input/new-product/refinement-2/app/app.js
+--- docs/studies/current-input/new-product/refinement-1/app/app.js	2026-12-05 06:51:32.935857028 +0800
++++ docs/studies/current-input/new-product/refinement-2/app/app.js	2026-12-05 08:53:14.054612086 +0800
+@@ -73,16 +73,14 @@
+  $('#allCount').textContent=notes.filter(n=>!n.archived).length;
+  $('#favoriteCount').textContent=notes.filter(n=>!n.archived&&n.favorite).length;
+  $('#archiveCount').textContent=notes.filter(n=>n.archived).length;
+- $('#totalCount').textContent=String(visible.length).padStart(2,'0');
+  $('#listTitle').textContent=state.view==='archive'?'封存筆記':'品飲手記';
+  $('#noteList').innerHTML=visible.length?visible.map(noteMarkup).join(''):emptyMarkup();
+  $('#noteList').scrollTop=previousScroll;
+  $('#clearSearch').hidden=!state.q;
+  $('#resetFilters').hidden=!(state.q||state.method)||visible.length===0;
+- const hasExamples=visible.some(n=>n.sample);
+- $('#listFoot').textContent=visible.length?visible.length+' 杯筆記'+(hasExamples?' · 含示範內容':''):'';
++ $('#listFoot').textContent=visible.length&&(state.q||state.method)?visible.length+' 杯符合條件':'';
++ $('.list-foot').hidden=!$('#listFoot').textContent&&$('#resetFilters').hidden;
+  $('#removeExamples').hidden=!notes.some(n=>n.sample);
+- $('#totalCount').hidden=!$('#removeExamples').hidden;
+  $('#journal').classList.toggle('detail-open',Boolean(state.note));
+  $('#noteDetail').innerHTML=current?detailMarkup(current):'<div class="detail-empty"><div>'+art()+'<h2>留住喜歡的味道。</h2><p>下一次買豆，或下一次沖煮，<br>讓今天這杯帶你找到方向。</p></div></div>';
+  updateDraftButton();
+diff -ruN docs/studies/current-input/new-product/refinement-1/app/index.html docs/studies/current-input/new-product/refinement-2/app/index.html
+--- docs/studies/current-input/new-product/refinement-1/app/index.html	2026-12-05 08:04:32.625954448 +0800
++++ docs/studies/current-input/new-product/refinement-2/app/index.html	2026-12-05 08:22:50.798198846 +0800
+@@ -46,7 +46,7 @@
+ 
+ <main class="workspace" id="journal">
+  <section class="list-panel" aria-label="咖啡筆記列表">
+-  <div class="list-heading"><h1 id="listTitle">品飲手記</h1><span class="total-count" id="totalCount"></span><button id="removeExamples" class="examples-control" aria-label="移除示範筆記" title="移除示範筆記">示範 <span aria-hidden="true">×</span></button><label class="sort-control"><span class="sr-only">排列順序</span><select id="sortNotes"><option value="newest">最近喝過</option><option value="rating">喜好最高</option><option value="oldest">最早喝過</option></select></label></div>
++  <div class="list-heading"><h1 id="listTitle">品飲手記</h1><button id="removeExamples" class="examples-control" aria-label="移除示範筆記" title="移除示範筆記">示範 <span aria-hidden="true">×</span></button><label class="sort-control"><span class="sr-only">排列順序</span><select id="sortNotes"><option value="newest">最近喝過</option><option value="rating">喜好最高</option><option value="oldest">最早喝過</option></select></label></div>
+   <div class="search-field"><svg aria-hidden="true"><use href="#i-search"/></svg><label for="searchNotes" class="sr-only">搜尋豆子、風味或烘豆店</label><input id="searchNotes" type="search" placeholder="搜尋豆子、風味或烘豆店" autocomplete="off"><button id="clearSearch" class="icon-button" aria-label="清除搜尋" hidden><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+   <div class="filter-row">
+    <div class="view-filters"><button id="allNotes" aria-pressed="true">全部 <span id="allCount">0</span></button><button id="favoriteNotes" aria-pressed="false"><svg aria-hidden="true"><use href="#i-heart"/></svg>值得再喝 <span id="favoriteCount">0</span></button></div>
+diff -ruN docs/studies/current-input/new-product/refinement-1/app/styles.css docs/studies/current-input/new-product/refinement-2/app/styles.css
+--- docs/studies/current-input/new-product/refinement-1/app/styles.css	2026-12-05 07:05:01.275520918 +0800
++++ docs/studies/current-input/new-product/refinement-2/app/styles.css	2026-12-05 08:53:14.054761196 +0800
+@@ -82,3 +82,12 @@
+ }
+ 
+ .app-header{flex-wrap:wrap}.header-actions{max-width:100%;margin-left:auto}
++
++/* The header grows with text; feedback follows it in document flow. */
++.app-header{height:auto;min-height:80px;padding-block:12px;row-gap:8px}
++.brand{flex-shrink:0}
++.detail-title{text-wrap:balance}
++.note-top,.note-bottom,.sort-control select,.method-filter select,.view-filters span,.list-foot{font-size:.8125rem}
++@media(min-width:921px){.view-filters button{font-size:.875rem}}
++@media(max-width:920px){.app-header{min-height:72px;padding-block:10px}}
++@media(max-width:520px){.app-header{min-height:70px;padding-block:10px}}

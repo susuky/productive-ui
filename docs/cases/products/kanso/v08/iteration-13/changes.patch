@@ -1,0 +1,49 @@
+--- a/src/components/NoteTabs.tsx
++++ b/src/components/NoteTabs.tsx
+@@ -26,6 +26,7 @@
+   onDuplicate: (id: string) => void;
+   onAdd: () => void;
+ }) {
++  const currentTab = tabs.find(tab => tab.id === current);
+   const strip = useRef<HTMLDivElement>(null);
+   const menu = useContextMenu<NoteTab>();
+   const mobileId = useId(), mobileTrigger = useRef<HTMLButtonElement>(null), mobilePanel = useRef<HTMLDivElement>(null);
+@@ -77,9 +78,9 @@
+   }
+ 
+   return (
+-    <div className="tab-area">
++    <div className={"tab-area" + (currentTab?.kind === "canvas" ? " has-canvas" : "")}>
+       <button type="button" className="mobile-tabs-trigger icon-button" ref={mobileTrigger} popoverTarget={mobileId}
+-        aria-label={"已開啟的筆記，" + tabs.length + " 篇"} title="已開啟的筆記"><PanelsTopLeft size={18}/>{tabs.length > 1 && <span>{tabs.length}</span>}</button>
++        aria-label={"已開啟的筆記，" + tabs.length + " 篇" + (currentTab?.kind === "canvas" ? "，" + (currentTab.title || "未命名") : "")} title="已開啟的筆記"><PanelsTopLeft size={18}/>{currentTab?.kind === "canvas" && <span className="mobile-current-title">{currentTab.title || "未命名"}</span>}{tabs.length > 1 && <span className="mobile-tab-count">{tabs.length}</span>}</button>
+       <div id={mobileId} ref={mobilePanel} className="mobile-tabs-panel" popover="auto" onToggle={mobilePopover.onToggle}>
+         {tabs.map(tab => <div key={tab.id} className={"mobile-tab-item" + (tab.id === current ? " selected" : "")}>
+           <button type="button" onClick={() => { mobilePanel.current?.hidePopover(); onOpen(tab.id); }} aria-current={tab.id === current ? "page" : undefined}>{tab.title || "未命名"}</button>
+--- a/src/components/active-workspace.css
++++ b/src/components/active-workspace.css
+@@ -62,3 +62,14 @@
+ @media (max-width:760px) and (max-height:450px) {
+   .workspace .note-primary .kind-document:has(.editor-region:focus-within) > :is(.document-heading,.note-page-cover) { display:none; }
+ }
++
++.mobile-tabs-trigger > .mobile-current-title { display:none; }
++/* The existing tab control carries identity when a short canvas needs height. */
++@media (max-width:760px) and (max-height:450px) {
++ .content-workspace .note-primary .kind-canvas > .document-heading { display:none; }
++ .content-toolbar .tab-area.has-canvas { min-width:0; }
++ .content-toolbar .tab-area.has-canvas .mobile-tabs-trigger { width:100%; min-width:0; justify-content:flex-start; }
++ .tab-area.has-canvas .mobile-tabs-trigger > svg { flex:none; }
++ .tab-area.has-canvas .mobile-tabs-trigger > .mobile-current-title { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--text); font-size:13px; font-weight:600; }
++ .tab-area.has-canvas .mobile-tabs-trigger > .mobile-tab-count { display:none; }
++}
+--- a/src/components/canvas-focus.css
++++ b/src/components/canvas-focus.css
+@@ -46,3 +46,7 @@
+   .canvas-editor .canvas-tools > button:first-child:not(.canvas-open-source) { width:44px; }
+   .canvas-editor .canvas-tools > button:first-child:not(.canvas-open-source) > span { display:none; }
+ }
++
++@media (max-width:760px) and (max-height:450px) {
++ .note-workspace.kind-canvas .canvas-tools { padding-block:0; }
++}

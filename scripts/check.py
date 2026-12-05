@@ -34,11 +34,14 @@ def check_link(source, target):
     path = (source.parent / unquote(parts.path)).resolve()
     if not path.exists():
         message = f"{source.relative_to(ROOT)}: broken link {target}"
-        # Benchmark submissions and raw captured response HTML are frozen evidence.
+        # Benchmark submissions, detached source snapshots and captured HTML are frozen evidence.
         # Keep reporting their broken links; maintained product/skill links remain fatal.
         relative = source.relative_to(ROOT).as_posix()
         if relative.startswith(("docs/arena/candidates/", "docs/reviews/v08/blind-queue/",
-                                "docs/reviews/v08/polish-cold-10/provenance/")):
+                                "docs/reviews/v08/polish-cold-10/provenance/",
+                                "docs/reviews/v08/ordinary-final-cold-11/source-current-",
+                                "docs/reviews/v08/ordinary-final-cold-11/competitor-",
+                                "docs/reviews/v08/daily-final-cold-11/input-skill/")):
             archived_errors.append(message)
         else:
             errors.append(message)

@@ -1,6 +1,14 @@
 # Kanso v0.8 — delivered iterations and review
 
-## Current: iteration 12
+## Current: iteration 13
+
+[Deployed short-phone canvas refinement](iteration-13/README.md): the 390 × 420 drawing stage grows from **199 to 264 px**. The existing tab button carries the canvas title, and the complete 246 px source card fits after Read card.
+
+Fit, deliberate camera position, source editing and return remain stable through app/browser navigation and reload. The new selector affects the short primary canvas; desktop, taller phones and document headings retain their layouts. Typecheck/build and the healthy normal Docker deployment pass with the original data mount. [Exact matched pair](iteration-13/pairs.json).
+
+The independent review of iteration 12 remains **97/100**, with its long-note and linked-canvas scope accepted as world-class. The next review evaluates iteration 13 separately. Earlier checkpoints follow.
+
+## Iteration 12
 
 [Deployed reading and canvas refinement](iteration-12/README.md): edit a paragraph in chapter 35, navigate through the reading-list breadcrumb and Back, then continue at the same text. A content anchor captured before route reflow survives app/browser history, reload and phone wrapping.
 
@@ -11,7 +19,7 @@ Canvas tools retain their positions. **Read selected card** in the existing tool
 
 ## Iteration 10: direct chapters and readable research work
 
-The [current deployed refinement](iteration-10/README.md) opens long-note chapters in one toolbar activation, returns to the selected heading after editing and reload, and preserves existing source-card positions and manual resizing. Cards use 23 px titles, 17 px section headings and 16 px body text with 24 px line height. An empty shortcut header no longer occupies 44 px; its pin action stays in the notebook header.
+The [iteration 10 refinement](iteration-10/README.md) opens long-note chapters in one toolbar activation, returns to the selected heading after editing and reload, and preserves existing source-card positions and manual resizing. Cards use 23 px titles, 17 px section headings and 16 px body text with 24 px line height. An empty shortcut header no longer occupies 44 px; its pin action stays in the notebook header.
 
 The two-node desktop graph grows from 685.33 to 1223 px of working width, and native canvas database radios accept Space and arrow keys and save the result. Reading/card checks complete in four groups (34, 16, 21 and 20); the final supplemental replay passes 17/17. Typecheck, production build and normal deployment pass with the existing data mount.
 

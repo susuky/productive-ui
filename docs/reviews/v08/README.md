@@ -1,16 +1,19 @@
 # v0.8 review and iteration record
 
-**The latest completed ordinary-request review scores coffee notes 92, release queue 85 and MEND continuation 93.** It chooses Productive UI as a general product-UI default, keeps specialized skills, accepts the operated coffee and planner scope as world-class, and confirms autonomous improvement in MEND. The latest completed daily-product review scores Atlas 13 at 76 and Kanso 11 at 83; its consequential findings led to the separately deployed Atlas 14 and Kanso 12 repairs. All original scores remain attached to their reviewed versions.
+**The latest completed ordinary-request review scores refinement 1 at 91 for coffee notes, 89 for the release queue and 92 for MEND.** It chooses Productive UI as a generalist default and accepts autonomous improvement within the operated scope; sole replacement of all nine alternatives and consistently world-class output receive No. The latest daily-product review scores Atlas 14 at 90 and Kanso 12 at 97, accepting Kanso as world-class within its tested workflows. All original scores remain attached to their reviewed versions.
 
 ## Most recent frozen observations and subsequent work
 
 | Independent review | Version actually operated | Original judgment | Subsequent implementation |
 |---|---|---|---|
-| [Ordinary requests 10](ordinary-current-cold-10/review.md) | First delivered coffee, queue and MEND continuation | 92 / 85 / 93; sole-skill No, consistently world-class across all three No, autonomous follow-up Yes | [Separate refinement 1](ordinary-refinement-1/README.md): filtering, text enlargement, feedback, drafts, title discovery and cover context. |
-| [Daily products 9](daily-products-cold-9/review.md) | Atlas 13 and Kanso 11 | 76 / 83; world-class verdict No in the operated scope | [Atlas 14](../../cases/products/atlas/v08/iteration-14/README.md) partial-write truth and recovery; [Kanso 12](../../cases/products/kanso/v08/iteration-12/README.md) semantic return and readable canvas selection. |
-| [Mature products 10](polish-cold-10/review.md) | MEND ninth and Squoosh sixth | 96 / 94; MEND scope Yes; Squoosh short-height scope No | [MEND refinement 1](ordinary-refinement-1/README.md) and [Squoosh 7](../../studies/squoosh/v08/iteration-7/README.md) actual matched repairs. |
+| [Ordinary requests 11](ordinary-final-cold-11/final-review.md) | Coffee, queue and MEND refinement 1 | 91 / 89 / 92; generalist default Yes, all-nine replacement No, world-class No, autonomous improvement Yes in scope | [Coffee and queue refinement 2](ordinary-refinement-2/README.md) and [MEND refinement 2](mend-refinement-2/review.md): readable enlarged headers, coherent pending exports, complete titles and visible resumable drafts. |
+| [Daily products 11](daily-final-cold-11/review.md) | Atlas 14 and Kanso 12 | 90 / 97; Kanso world-class within the operated workflow | [Atlas 15](../../cases/products/atlas/v08/iteration-15/README.md) returns to the saved record and collapses applied dates; [Kanso 13](../../cases/products/kanso/v08/iteration-13/README.md) gives short-phone cards 65 px more stage height. |
+| [Mature products 11](mature-final-cold-11/final-review.md) | Squoosh 7 and MEND refinement 1 | Visual craft 93 / 95; both daily-use Yes, world-class-reference No | [MEND refinement 2](mend-refinement-2/review.md) completes full titles, exact draft resume and enlarged time controls; [Squoosh 8](../../studies/squoosh/v08/iteration-8/README.md) preserves editing across widths and gives feedback and touch controls usable space. |
+| [Ordinary requests 10](ordinary-current-cold-10/review.md) | First delivered coffee, queue and MEND continuation | 92 / 85 / 93 | [Refinement 1](ordinary-refinement-1/README.md). |
+| [Daily products 9](daily-products-cold-9/review.md) | Atlas 13 and Kanso 11 | 76 / 83 | [Atlas 14](../../cases/products/atlas/v08/iteration-14/README.md) and [Kanso 12](../../cases/products/kanso/v08/iteration-12/README.md). |
+| [Mature products 10](polish-cold-10/review.md) | MEND ninth and Squoosh sixth | 96 / 94 | [MEND refinement 1](ordinary-refinement-1/README.md) and [Squoosh 7](../../studies/squoosh/v08/iteration-7/README.md). |
 
-Three new fresh-context reviewers operate the current products before inspecting source or earlier implementation notes. Their new verdicts will be appended when their actual tasks and first judgments are complete. The table above is the completed record, not a predicted score.
+The three reviewers froze their first judgments before reading implementation reports. Later repairs and fresh reviews are recorded separately.
 
 ## Acceptance questions
 

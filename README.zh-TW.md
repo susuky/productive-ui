@@ -34,11 +34,13 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 | 起點 | 成品 | 可以直接試的事 |
 | --- | --- | --- |
-| 一個想法 | [回甘咖啡筆記](https://susuky.github.io/productive-ui/studies/current-input/new-product/refinement-1/app/) | 記一杯、搜尋風味、沿用配方寫新紀錄、保留草稿、匯出筆記。 |
-| 日常工具 | [Release queue](https://susuky.github.io/productive-ui/studies/current-input/existing-product/refinement-1/app/) | 在列表直接指派、保留尚未儲存的工作、篩選、封存／復原與下載真實 CSV。 |
-| 已經不錯的產品 | [MEND 志工排班](https://susuky.github.io/productive-ui/studies/current-input/continuation/refinement-1/app/) | 一次處理志工重疊與另一場的接班人，一次儲存，也能一次 Undo 還原。 |
+| 一個想法 | [回甘咖啡筆記](https://susuky.github.io/productive-ui/studies/current-input/new-product/refinement-2/app/) | 記一杯、搜尋風味、沿用配方寫新紀錄、保留草稿、匯出筆記。 |
+| 日常工具 | [Release queue](https://susuky.github.io/productive-ui/studies/current-input/existing-product/refinement-2/app/) | 在列表直接指派、保留尚未儲存的工作、篩選、封存／復原與下載真實 CSV。 |
+| 已經不錯的產品 | [MEND 志工排班](https://susuky.github.io/productive-ui/studies/current-input/continuation/refinement-2/app/) | 一次處理志工重疊與另一場的接班人，一次儲存，也能一次 Undo 還原。 |
 
-[看原始需求與前後對比](https://susuky.github.io/productive-ui/studies/current-input/) · [原始執行紀錄](docs/studies/current-input/README.md) · [後續實測改善](docs/reviews/v08/ordinary-refinement-1/README.md)
+[看原始需求與前後對比](https://susuky.github.io/productive-ui/studies/current-input/) · [原始執行紀錄](docs/studies/current-input/README.md) · [後續實測改善](docs/reviews/v08/ordinary-refinement-2/README.md)
+
+技術說明也有可繼續編輯的交付：[Document Reader 架構圖](https://susuky.github.io/productive-ui/studies/editable-diagram/) 包含原生 Excalidraw、SVG 與手機預覽，並保留實際編輯、儲存、重載的證據。
 
 新版 queue 通過原本的共同任務 evaluator **11/11**。390px 視窗放大文字後，頁面由原本溢出的 **545px 收回 390px**。MEND 六場排班在桌面首屏的底部由 **y1015 提前至 y877**；尚未儲存的編輯在關閉、重新整理後仍可繼續。
 
@@ -46,10 +48,10 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 | 產品 | 目前實作的改善 | 證據 |
 | --- | --- | --- |
-| Training Atlas | 保存部分訓練時，實際完成組與計畫組維持不同狀態；重新開啟、歷史與統計一致。恢復狀態的畫面更緊湊，趨勢有更多空間。 | [12 組目前前後對比與部署驗證](docs/cases/products/atlas/v08/iteration-14/README.md) |
-| Kanso | 深層長文編輯後，導覽與手機重新排版仍回到原文字。白板工具位置穩定，所選卡片可直接進入閱讀視角，保留原生幾何與手動鏡頭。 | [閱讀、白板與正式部署驗證](docs/cases/products/kanso/v08/iteration-12/README.md) |
+| Training Atlas | 保存部分訓練時，實際完成組與計畫組維持不同狀態；重新開啟、歷史與統計一致。儲存後直接回到該筆紀錄；摘要與已套用日期更緊湊，記組與趨勢有更多空間。 | [目前儲存、重新編輯與恢復頁實測](docs/cases/products/atlas/v08/iteration-15/README.md) |
+| Kanso | 深層長文編輯後，導覽與手機重新排版仍回到原文字。白板工具位置穩定，所選卡片可直接進入閱讀視角，保留原生幾何與手動鏡頭；短手機閱讀增加 65 px。 | [閱讀、白板與正式部署驗證](docs/cases/products/kanso/v08/iteration-13/README.md) |
 | Squoosh | 320×360 開啟 Resize 時，實際圖片由 **47.8×32 放大至 203.2×136px**，兩個尺寸輸入與兩個下載仍可操作。 | [比較實際畫面](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、125 組前後對比](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、129 組前後對比](https://susuky.github.io/productive-ui/cases/) |
 
 紀錄包含程式差異、真實瀏覽器操作、失敗追查、實際下載與比較條件。Atlas、Kanso 的公開證據使用虛構帳號；正式部署保留既有使用者資料。
 
