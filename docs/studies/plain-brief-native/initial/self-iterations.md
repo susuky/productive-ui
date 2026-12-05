@@ -80,3 +80,11 @@ No independent review was received before this work. Each change below follows t
 - Both recorded TextEditor frames end at y437; the keyboard toolbar begins at y496. AX5's final typed line and insertion point are visibly inside that area. The normal screenshot still clips the final line at the TextEditor's own bottom, despite the safe outer geometry.
 - The final writer adjustment keeps this same native TextEditor at a common 300-point height before and after focus on the observed device, capped by available container height. This removes the ordinary-size 300-to-270 height transition. No model, persistence, reading or search change is made.
 - The next run selects only test42FocusedNativeEditor at normal and AX5 sizes: the existing complete note is replaced through native Select All, captured with the actual keyboard and saved unchanged. Run07 remains the reading and clear-boundary evidence; its audit results are not rerun or relabeled.
+
+## Run 08 — editor assertions pass; the actual final line still needs a native content inset
+- Commit: 19566e506adc54ecfba74cd5fbace09d008ba7dc
+- GitHub Actions: https://github.com/susuky/productive-ui/actions/runs/47518663567
+- Result: CI success in 13m26s; test42 passed at normal size in 61.375 seconds and at AX5 in 55.299 seconds. All 13 final-data comparisons passed. No accessibility audit was invoked.
+- Both TextEditor frames end at y467 above the toolbar at496. The actual normal screenshot still clips the final line and lower caret at the editor's own edge. AX5 shows only the start of the final paragraph at that edge; its ending is outside the visible area.
+- Keeping the outer height stable did not resolve this visual problem. The successful test results and obstructed images are retained unchanged.
+- The next source adds the official native TextEditor scrollContent bottom margin, scaled from 24 points relative to body text. The same test42 is repeated at normal and AX5. No reading, search, model or persistence change is made.

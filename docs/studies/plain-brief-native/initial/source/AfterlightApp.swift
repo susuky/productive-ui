@@ -486,6 +486,7 @@ struct WritingSheet: View {
     @State var draft: WritingDraft
     @State private var detailsExpanded: Bool
     @State private var showDiscard = false
+    @ScaledMetric(relativeTo: .body) private var editorBottomMargin: CGFloat = 24
     enum Field: Hashable { case title, place, note }
     init(draft: WritingDraft) {
         _draft = State(initialValue: draft)
@@ -525,6 +526,7 @@ struct WritingSheet: View {
                         Section {
                             TextEditor(text: $draft.note)
                                 .font(.body)
+                                .contentMargins(.bottom, editorBottomMargin, for: .scrollContent)
                                 .frame(height: min(300, max(120, space.size.height - 58)))
                                 .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
                                 .scrollContentBackground(.hidden)

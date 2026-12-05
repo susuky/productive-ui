@@ -42,3 +42,13 @@ The official HIG's documented Mail typography example supplies the craft standar
 - No generated device frame, screenshot fabrication, score, or preset review conclusion is used.
 
 Xcode's automatic screen recordings are documented in the [Xcode 15 release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-15-release-notes); the [test-plan configuration documentation](https://developer.apple.com/documentation/xcode/organizing-tests-to-improve-feedback) describes capture and diagnostic retention. The original capture settings and complete recordings were retained for this study.
+
+## Later focused replay inputs
+
+Runs 07 and 08 restore the complete JSON actually written by run 06. The unchanged file is retained in tests/retained-run06-library.json, with its origin in tests/retained-run06-library.md and each CI artifact's input-library-provenance.txt. These runs perform actual native Select All, same-note text input and save after restoration. Run 06 remains the complete creation, draft, dismissal, relaunch and search evidence.
+
+source-changes-after-run06.patch records the exact app-source changes since that full lifecycle run. The later changes concern reading height, the focused note-row position and the editor's bounded height. Model, file-write and search code remain unchanged.
+
+Original all-types audit findings and failed exit statuses are retained. The native clear-button measurement records four actual taps; it leaves the original system hit-area report intact. No external product review was received before the first-delivery freeze.
+
+The final-line investigation also consulted [Apple contentMargins](https://developer.apple.com/documentation/swiftui/view/contentmargins(_:_:for:)). Its documentation explicitly describes the scrollContent placement on TextEditor. Source 09 uses that native content inset, scaled with body text, after run 08's actual images still showed an obstructed last line.
