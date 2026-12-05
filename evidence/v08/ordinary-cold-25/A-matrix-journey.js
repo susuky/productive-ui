@@ -1,0 +1,21 @@
+
+await page.goto('http://127.0.0.1:5840/studies/current-input/new-product/refinement-14/app/',{waitUntil:'networkidle'});
+await page.getByRole('button',{name:'移除示範筆記',exact:true}).click();await page.getByRole('button',{name:'移除示範',exact:true}).click();
+await scale('empty');
+await page.getByRole('button',{name:'記一杯',exact:true}).click();await scale('form');
+await helpers.textInput(page.locator('[name=bean]'),inputs.A.short);
+await helpers.textInput(page.locator('[name=recipe]'),'45 g 悶蒸 40 秒 → 150 g → 240 g；保持細水流。');
+await helpers.textInput(page.locator('[name=notes]'),inputs.A.long);
+await helpers.shot(label+'-form');await helpers.geometry(label+'-form');
+await page.getByRole('button',{name:'儲存筆記',exact:true}).click();await scale('saved');
+await helpers.shot(label+'-saved');await helpers.geometry(label+'-saved');
+await page.getByRole('button',{name:'編輯這杯',exact:true}).click();await scale('edit');
+const exact=(await page.locator('[name=notes]').inputValue())===inputs.A.long;
+await helpers.textInput(page.locator('[name=notes]'),inputs.A.long+'\n'+inputs.A.revisionNote);
+await page.getByRole('button',{name:'儲存筆記',exact:true}).click();await scale('revised');
+await page.locator('summary').first().click();await scale('menu');
+await page.locator('#exportNotes').click();await page.waitForTimeout(150);
+const file=fs.readdirSync(path.join(pub,'downloads')).filter(n=>n.includes(label)).at(-1);
+const json=JSON.parse(fs.readFileSync(path.join(pub,'downloads',file),'utf8'));
+const result={label,viewport:page.viewportSize(),two,exactAfterSave:exact,exportExact:json.notes.some(n=>n.notes===inputs.A.long+'\n'+inputs.A.revisionNote),download:file,characters:inputs.A.long.length};
+fs.appendFileSync(path.join(pub,'matrix-results.jsonl'),JSON.stringify(result)+'\n');return result;

@@ -1,0 +1,11 @@
+﻿2026-12-05T17:45:49.9789850Z ##[group]Run APP="$RUNNER_TEMP/followup21-derived/Build/Products/Debug-iphonesimulator/Afterlight.app"
+2026-12-05T17:45:49.9792340Z [36;1mAPP="$RUNNER_TEMP/followup21-derived/Build/Products/Debug-iphonesimulator/Afterlight.app"[0m
+2026-12-05T17:45:49.9794000Z [36;1mditto -c -k --sequesterRsrc --keepParent "$APP" followup21-output/Afterlight-simulator.app.zip[0m
+2026-12-05T17:45:49.9795320Z [36;1mplutil -p "$APP/Info.plist" > followup21-output/built-info.txt[0m
+2026-12-05T17:45:49.9796390Z [36;1mfile "$APP/Afterlight" > followup21-output/built-architecture.txt[0m
+2026-12-05T17:45:49.9797380Z [36;1mxcrun simctl install "$UDID" "$APP"[0m
+2026-12-05T17:45:49.9798700Z [36;1mxcrun simctl get_app_container "$UDID" com.productiveui.afterlight data > followup21-output/fresh-container-path.txt[0m
+2026-12-05T17:45:50.2013300Z shell: /bin/bash -e {0}
+2026-12-05T17:45:50.2013690Z env:
+2026-12-05T17:45:50.2013910Z   UDID: 9CE29E5B-6983-4B62-9C20-3AEC97D2ACDB
+2026-12-05T17:45:50.2014250Z ##[endgroup]

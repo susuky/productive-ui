@@ -1,6 +1,31 @@
 # v0.8 review and iteration record
 
-## Latest frozen observations: ordinary 24; daily 23; native 21; mature/photo 20
+## Latest frozen observations: ordinary 25; daily 24; native 21; mature/photo 20
+
+| Product and version operated | Score | Adoption | World-class in the operated task |
+|---|---:|---|---|
+| [Coffee notes refinement 14](ordinary-cold-25/original-verdict.md) | 100/100 | Yes | Yes |
+| [Pottery refinement 9](ordinary-cold-25/original-verdict.md) | 98/100 | Conditional: original trailing newline is lost at first save | No |
+| [Equipment lending refinement 9](ordinary-cold-25/original-verdict.md) | 99/100 | Yes | Yes |
+| [Homepage / Stillwork 27](ordinary-cold-25/original-verdict.md) | 98/100 | Conditional: local documents; combined workspace contains demo behavior | No |
+| [Training Atlas 24](daily-cold-24/phase1-report.md) | 87/100 | No: full-backup download gate failed | No |
+| [Kanso 23](daily-cold-24/phase1-report.md) | 91/100 | Yes | No |
+| [Afterlight initial native app](native-cold-21/phase1-product-verdict.md) | 87/100 | Yes for personal use | No |
+| [Squoosh 13](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+| [Architecture diagram refinement 4](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+| [Photography refinement 1](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+
+Ordinary review 25 sealed phase one at 2026-12-05T18:40:52.486982Z. It operated its own original content across 40 viewport/text cases, retained 65 actual downloads and recorded 42,129 HTMLElement font measurements. Coffee and equipment met its declared world-class rule. Pottery removed an original trailing newline on first save in ten cases. Stillwork preserved its complete native transfer, while the integrated workspace retained explicit demo behavior. The [original verdict](ordinary-cold-25/original-verdict.md), first reactions, failed probes and manifests remain unchanged.
+
+Daily review 24 sealed phase one at 2026-12-05T18:35:23Z. Atlas retained its CSV data, but its ready full backup did not download in two browser profiles; the reviewer retained the failure and rejected its daily adoption gate. Its completion entry, long-title access and check-in wrapping received further deductions. Kanso retained original content, IDs and relationships through native transfers; title scrolling, enlarged canvas controls, import discovery and native Undo geometry received deductions. Read its [criterion ledger](daily-cold-24/criterion-ledger.md) and [phase-one record](daily-cold-24/phase1-report.md).
+
+The separate [ordinary package assessment](ordinary-cold-25-phase2/adoption-verdict.md) adopts Productive UI as the primary and sole default design workflow, would remove six named skill packages, and would retain Impeccable, Diagram Design and Apple Design. The [daily package assessment](daily-cold-24/phase2-report.md) also chooses Productive UI as the default, with specialist tools on demand. Both preserve their independent limits on the general novice-to-world-class claim. Ordinary phase two reproduced a generic-font export error; daily phase two identified incomplete text-enlargement measurement. Repairs receive their own source and consumer evidence.
+
+[Afterlight refinement 1](native-cold-21-followup/README.md) is now downloadable with its exact source and Simulator app. It adds direct full-note reading and editing, improved keyboard and maximum-text layouts, metadata reflow and full date editing. Nine original runs, including failed probes and a real bounded-offline save/reopen, remain attached. A fresh reviewer is operating the delivered binary with new content. The original app's 87/100 remains attached to that original build.
+
+Every earlier delivery, score, failed probe and correction remains below.
+
+## Historical frozen observations: ordinary 24; daily 23; native 21; mature/photo 20
 
 | Product and version operated | Score | Adoption | World-class in the operated task |
 |---|---:|---|---|
