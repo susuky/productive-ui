@@ -65,8 +65,15 @@ import XCTest
             actions.append("Used native keyboard toolbar to move from metadata into the note")
         } else { target.tap() }
         target.typeText(text)
-        XCTAssertEqual(target.value as? String, text)
+        expectValue(target, text)
         actions.append("Typed " + id + ": " + text)
+    }
+    func expectValue(_ target: XCUIElement, _ text: String) {
+        let valueUpdated = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == %@", text), object: target)
+        XCTAssertEqual(XCTWaiter.wait(for: [valueUpdated], timeout: 5), .completed,
+                       "The native input value must match the complete authored text")
+        XCTAssertEqual(target.value as? String, text)
     }
     func expandMetadata() {
         let toggle = app.descendants(matching: .any).matching(identifier: "details-toggle").firstMatch
@@ -83,7 +90,7 @@ import XCTest
         selectAll.tap()
         capture("native-text-selection-" + id)
         target.typeText(text)
-        XCTAssertEqual(target.value as? String, text)
+        expectValue(target, text)
         actions.append("Native Select All then typed " + id + ": " + text)
     }
     func save() {

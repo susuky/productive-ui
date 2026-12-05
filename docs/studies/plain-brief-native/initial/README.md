@@ -6,7 +6,7 @@ A native iPhone exhibition journal built with SwiftUI. Start an exhibition, conn
 
 Tap **記下第一場展覽**. Add the exhibition name, place, visit date and your thoughts, then tap the **checkmark** to save. An exhibition's **＋** adds a work; the **pencil** opens the complete record. Closing with **×** or dragging the sheet down keeps changed text as a local draft. The same pencil resumes that draft at the selected record.
 
-An existing record opens directly into its note. Expand **展覽資料** or **作品資料** to correct its name, place, artist or date. While entering those fields, the keyboard toolbar's pencil moves into the note.
+An existing record opens directly into its note. Expand **展覽資料** or **作品資料** to correct its name, place, artist or date. While entering those fields, the keyboard toolbar's pencil moves into the note. While the note has focus, its writing area fills the available space above the keyboard. Hide the keyboard to return to the record details.
 
 Search includes exhibition names, places, thoughts, work names and artists. Opening a result and returning preserves the query. Navigation resumes the last selected record when the app restarts.
 

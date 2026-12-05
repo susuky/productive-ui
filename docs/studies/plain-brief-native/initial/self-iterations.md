@@ -40,3 +40,11 @@ No independent review was received before this work. Each change below follows t
 - The actual final Simulator JSON matches every intended exhibition/work field, both appended paragraphs, the cleared query and selected work. The comparison is recorded in data-fidelity-after-download.json.
 - Normal and enlarged keyboard screenshots revealed a separate usability issue in the same tested writing state: a TextEditor extending below the keyboard left the insertion point outside the visible area. The enlarged frame showed only about one and a half lines beneath the metadata/header.
 - The writing-state repair keeps the same native TextEditor, hides the metadata/header while it has focus, and gives the editor a bounded height based on the keyboard-safe area. No new test path is introduced for this repair; the existing normal/enlarged captures will show its effect.
+## Run 04 — native input snapshot settled after the immediate assertion
+- Commit: 01b1f844fd90721b178e44c3138e07708a2bf1d0
+- GitHub Actions: https://github.com/susuky/productive-ui/actions/runs/47509531478
+- Result: sample library/editor and actual write-error editor passed. The authored journey stopped at the immediate value assertion after native Select All and venue correction; the dependent enlarged journey then reopened the saved exhibition instead of the not-yet-created work. Exit 65.
+- The assertion read only the Chinese prefix. The authentic failure screenshot, accessibility tree and extracted draft JSON show the entire intended corrected venue, including / Northbank. The full exhibition prose is also retained. The saved venue remains the original because this test stopped before tapping Save.
+- The next source keeps the actual native input and exact full-string comparison. The existing input helpers now wait up to five seconds for that same exact native field value, then assert equality. They do not enter missing suffixes, seed authored data, or skip the comparison.
+- The same next source includes the keyboard-safe writing repair identified from run 03 screenshots. Existing authored and enlarged captures exercise it; no additional test path is added.
+- The reading-title audit fix was not reached in this run. Original run 04 results remain unchanged and the complete downloaded artifact remains in the isolated worktree.

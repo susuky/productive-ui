@@ -19,10 +19,14 @@
 | [Apple Writing](https://developer.apple.com/design/human-interface-guidelines/writing) | Short object/action labels and contextual state messages. |
 | [NavigationStack](https://developer.apple.com/documentation/swiftui/navigationstack) | Stable record IDs in a persisted navigation path. |
 | [Sheet with item](https://developer.apple.com/documentation/swiftui/view/sheet(item:ondismiss:content:)) | Bounded editor with a draft as its data source. |
+| [GeometryReader](https://developer.apple.com/documentation/swiftui/geometryreader) | Size the focused note editor from its actual container. |
+| [Keyboard safe area](https://developer.apple.com/documentation/swiftui/safearearegions/keyboard) | Respect the software keyboard's occupied region. |
 | [TextEditor](https://developer.apple.com/documentation/swiftui/texteditor) | Native multiline input, selection, and scrolling. |
 | [Data.write](https://developer.apple.com/documentation/foundation/data/write(to:options:)) | Local persistence acknowledges the actual write. |
 | [Accessibility audits](https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app) | Audit each active screen. |
 | [performAccessibilityAudit](https://developer.apple.com/documentation/xcuiautomation/xcuiapplication/performaccessibilityaudit(for:_:)) | Execute native automated accessibility checks in UI tests. |
+| [XCTNSPredicateExpectation](https://developer.apple.com/documentation/xctest/xctnspredicateexpectation) | Wait for the exact native input value after the observed run 04 snapshot race. |
+| [XCTWaiter](https://developer.apple.com/documentation/xctest/xctwaiter) | Bound the existing exact-value wait to five seconds. |
 | [waitForNonExistence](https://developer.apple.com/documentation/xcuiautomation/xcuielement/waitfornonexistence(timeout:)) | Confirm actual sheet disappearance after a gesture or successful save. |
 | [Audit types](https://developer.apple.com/documentation/xcuiautomation/xcuiaccessibilityaudittype) | Keep type, clipping, description, contrast and hit-area results explicit. |
 
@@ -34,3 +38,5 @@ The official HIG's documented Mail typography example supplies the craft standar
 - System enlargement is changed with `simctl ui content_size`, outside the app.
 - Accessibility audit evidence is reported separately from VoiceOver operation.
 - No generated device frame, screenshot fabrication, score, or preset review conclusion is used.
+
+Xcode's automatic screen recordings are documented in the [Xcode 15 release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-15-release-notes); the [test-plan configuration documentation](https://developer.apple.com/documentation/xcode/organizing-tests-to-improve-feedback) describes capture and diagnostic retention. The original capture settings and complete recordings were retained for this study.
