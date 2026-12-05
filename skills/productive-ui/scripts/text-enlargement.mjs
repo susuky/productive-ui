@@ -86,7 +86,7 @@ export async function enlargeText(factor = 2) {
       nonnumericLineHeightCount: connected.filter(record => record.requested.lineHeight === null).length,
       appearanceMismatchCount: connected.filter(record => !record.appearanceMatches).length,
       measurements, added,
-      complete: originalStableFrames >= 2 && added.length === 0 && connected.every(record => record.fontMatches
+      complete: originalStableFrames >= 2 && connected.length === records.length && added.length === 0 && connected.every(record => record.fontMatches
         && record.lineHeightMatches !== false && record.appearanceMatches)
     };
   }

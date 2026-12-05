@@ -1,10 +1,23 @@
-# Import and reframe an existing draw.io diagram
+# Read and review an existing diagram
 
-Read this when the user supplies an existing multi-page diagram and wants a clearer document, presentation, or updated diagram. Keep the source file, extract its meaning, then use [diagrams.md](diagrams.md) to choose content, structure, typography, brand and output format.
+Use this entry when a user brings a draw.io, Excalidraw, Mermaid or PlantUML source. Extract its meaning, inspect its native rendering, then use [diagrams.md](diagrams.md) to choose the composition and delivery format.
 
-## Read the source
+## Choose the source and consumer
 
-The portable extractor needs Python 3 and its standard library:
+| Input | Semantic source | Geometry for review |
+| --- | --- | --- |
+| draw.io XML, compressed pages, embedded SVG/PNG | Supplied cell model: original IDs, wrappers, labels, groups, parents and endpoints | Export the selected page with draw.io, then pass its SVG with `--rendered-svg`. SVG wrappers must expose `data-cell-id`; missing mappings are reported. |
+| Excalidraw scene JSON | Every original element and document field, including groups, frames, bound text, arrow bindings, deleted elements and files | Official `exportToSvg` plus `getCommonBounds`, measured in Chromium. Text is matched by complete displayed content and position. Rendered edge-route checks remain unmeasured because the SVG has no element IDs. |
+| Mermaid flowchart | Official parser database: vertices, edges, authored edge IDs and nested subgraphs | Official Mermaid SVG, measured in Chromium through renderer IDs. |
+| PlantUML graph models | Official Java model: qualified entity names, original aliases, groups, member lines, link endpoints, endpoint decorations, ports, roles and multiplicities | Official SVG, measured through native entity/link IDs. Class diagrams have a native regression fixture. Other `CucaDiagram` graph models use the same projection; inspect their coverage. |
+
+Mermaid sequence diagrams and PlantUML models outside `CucaDiagram` produce an explicit unsupported result and retain their native SVG. Their review has `status: "unavailable"` and `findings: null`. A parser error carries its native diagnostic.
+
+Textual inputs retain complete `source_text`, including line endings and terminal whitespace. Excalidraw also retains `native_document` and each complete `source_record`. Native parser labels are labelled as interpreted output; use the retained source when literal source spelling matters.
+
+## Start with the portable reader
+
+draw.io and Excalidraw semantic reading use Python's standard library:
 
 ```sh
 python3 <skill>/scripts/read-diagram.py workshop.drawio --list
@@ -12,48 +25,106 @@ python3 <skill>/scripts/read-diagram.py workshop.drawio --page id:intake --outpu
 python3 <skill>/scripts/read-diagram.py workshop.drawio --page 0 --page 1 --output selected.json
 python3 <skill>/scripts/read-diagram.py workshop.drawio.svg --page all --output all-pages.json
 python3 <skill>/scripts/read-diagram.py workshop.drawio.png --page name:"Workshop intake"
+python3 <skill>/scripts/read-diagram.py sketch.excalidraw --output sketch.json
 ```
 
-Indexes are zero-based. Use `id:ID`, `name:NAME`, an index, or `all`; repeat `--page` for a chosen order. A multi-page file without a selection stops and lists its pages. A single-page file may omit `--page`. `--list` lists pages without decoding their cell content.
+Indexes are zero-based. Use `id:ID`, `name:NAME`, an index, or `all`; repeat `--page` for a chosen order. Multi-page draw.io files require a selection. Single-page sources may omit `--page`. draw.io `--list` reads its page catalog without decoding cell content. PlantUML page listing invokes its native parser.
 
-Accepted containers are ordinary or compressed `mxfile`, a bare `mxGraphModel`, SVG with its draw.io `content` attribute, and PNG with `mxfile` or `mxGraphModel` text metadata. PNG `tEXt`, `zTXt` and `iTXt` are read directly; Pillow is not required by the extractor. Compression follows the official URI-encoding → raw DEFLATE → Base64 page format.
+draw.io containers include ordinary or compressed `mxfile`, bare `mxGraphModel`, SVG with its `content` attribute, and PNG with `mxfile` or `mxGraphModel` text metadata. The reader supports PNG `tEXt`, `zTXt` and `iTXt` and the official URI encoding → raw DEFLATE → Base64 page format.
 
-## Use the extracted content
+Extensions select the adapter: `.drawio`/`.xml`/`.svg`/`.png`, `.excalidraw`/`.json`, `.mmd`/`.mermaid`, or `.puml`/`.plantuml`. Use `--format drawio|excalidraw|mermaid|plantuml` for another extension.
 
-| JSON field | Use |
+## Install native consumers when needed
+
+Use a tools directory for optional dependencies. The browser bridge resolves packages from `--module-root`, then the current project.
+
+```sh
+npm install --prefix /path/to/diagram-tools --no-save --package-lock=false \
+  mermaid@12.4.1 @excalidraw/excalidraw@0.18.1 esbuild@0.28.2 playwright@1.65.2
+node /path/to/diagram-tools/node_modules/playwright/cli.js install chromium
+```
+
+For PlantUML, obtain the official JAR from [PlantUML releases](https://github.com/plantuml/plantuml/releases) and use a JDK with Java source-file execution. The native regression used PlantUML 1.2026.10, Java 21 and Graphviz 2.43.0. `ReadPlantuml.java` reads the official model and renders through that JAR; unavailable runtime/API errors are retained.
+
+The measured browser run used Node 24.15.0 and Chromium 159.0.8154.6. Dependency versions appear in the result. The bridge creates its own temporary directory, local HTTP server and browser context, then closes them after the request.
+
+## Render, review and retain the result
+
+```sh
+python3 <skill>/scripts/read-diagram.py workshop.drawio --page id:intake \
+  --review --rendered-svg intake-native.svg --render-dir review/drawio \
+  --screenshot review/drawio.png --output review/drawio.json
+
+python3 <skill>/scripts/read-diagram.py sketch.excalidraw --review \
+  --module-root /path/to/diagram-tools --render-dir review/excalidraw \
+  --screenshot review/excalidraw.png --output review/excalidraw.json
+
+python3 <skill>/scripts/read-diagram.py flow.mmd --review \
+  --module-root /path/to/diagram-tools --render-dir review/mermaid \
+  --screenshot review/mermaid.png --output review/mermaid.json
+
+python3 <skill>/scripts/read-diagram.py model.puml --page all --review \
+  --plantuml-jar /path/to/plantuml.jar --module-root /path/to/diagram-tools \
+  --render-dir review/plantuml --output review/plantuml.json
+```
+
+Choose output paths distinct from the input. `--render-dir` retains SVGs as `page-INDEX.svg`. Without it, native SVG text stays in the result. `--screenshot` records the actual Chromium consumer. For multiple PlantUML pages, use separate invocations and screenshot filenames.
+
+For draw.io, export the matching selected page with the native editor. The [official embed protocol](https://www.drawio.com/docs/reference/embed-mode/) also exposes export. Use the current official self-hosted viewer/editor when a hosted consumer is unavailable; record its release and actual method. The regression used draw.io 32.8.0's official viewer `Graph.getSvg` after its native codec decoded the original XML.
+
+Read `status`, `diagnostics` and every page's `review.coverage` before interpreting findings:
+
+| Exit | Meaning |
 | --- | --- |
-| `available_pages`, `selected_pages`, page `index/id/name` | State exactly which source pages informed the deliverable. IDs are local to a page. |
-| `nodes` and `label/label_raw` | Use readable text for composition; retain the original HTML or literal label for editing and review. |
-| `edges.source/target`, `arrows`, `direction` | Preserve relationships and arrow direction. An unspecified arrow remains unspecified until inspected in the source. |
-| `groups`, `parent_id`, `children`, `ancestors`, `layers` | Preserve ownership and meaningful nesting. Do not flatten a team, phase or boundary into decoration. |
-| `geometry` | Original parent-relative bounds, relative edge geometry, explicit points and offsets for interpreting the source. |
-| `labels.owner_id` | Keep attached edge labels with their owning relationship. |
-| `properties`, `visible`, `warnings` | Keep wrapper metadata, hidden ancestry and unresolved context visible to the agent. |
+| `0` | Extraction completed. With `--review`, no findings occurred in the measured checks. |
+| `1` | Measured review found issues with complete coverage of its declared checks. |
+| `2` | Invalid input, native parser error, unavailable runtime or failed renderer. |
+| `3` | Unsupported semantic model or partial coverage. Findings may also be present; inspect the JSON. |
 
-`object` and `UserObject` wrappers keep their original IDs, labels and custom properties. HTML labels have a readable text form and an unchanged raw form. Placeholder labels remain literal and produce a warning. A loose edge can have an explicit endpoint point; a missing referenced ID produces a warning with that ID.
+A source-only draw.io review exits `3` with `native-svg-required`. Its original geometry remains available. Excalidraw review exits `3` whenever visible edges require route measurement. Failed native models have no geometry verdict.
 
-Read the actual labels, branches and group memberships. Counts help find omissions; the source's meaning comes from its relationships and context. If a source page has the same name as another page, choose its ID or index.
+## Use the records without losing meaning
 
-## Reframe for the destination
+| Field | Use |
+| --- | --- |
+| `source_text`, `native_document`, `source_record` | Recover the complete original source and native Excalidraw fields. |
+| `available_pages`, `selected_pages`, page `index/id/name` | Identify the pages used. IDs are local to a source page. |
+| `nodes`, `label`, `label_raw`, `label_lines`, `body_lines` | Compose from meaning while retaining literal labels or native interpreted lines. draw.io HTML keeps its raw form alongside readable text. |
+| `edges.source/target`, `arrows`, native link fields | Preserve relationships, direction, roles, multiplicity and ports. Unspecified endpoints remain unspecified. |
+| `id_origin`, `source_id`, `uid` | Distinguish authored IDs, native generated link IDs, qualified PlantUML names and renderer IDs. PlantUML `source_id` retains its authored alias. |
+| `groups`, `parent_id`, `children`, `ancestors`, `group_ids`, `layers` | Preserve ownership and nesting. Excalidraw selection groups retain membership without inventing visible boundaries; frames retain their native bounds. |
+| `labels.owner_id`, native bindings | Keep text attached to its object or relationship. |
+| `geometry`, `rendered_bounds`, `rendered_route`, `geometry_provenance` | Distinguish source coordinates, official native bounds and measured SVG geometry. |
+| `visible`, `warnings`, `diagnostics`, `review.coverage` | Keep hidden records, unresolved context and unmeasured elements explicit. |
 
-1. Keep the original file and choose the pages explicitly. Write a short inventory of the decisions, handoffs or relationships that the audience needs.
-2. Choose the reading order and group structure using `diagrams.md`. Explore structural alternatives when changing the story, ownership boundaries, or page format.
-3. Build destination geometry from the extracted content. Use source IDs in your rendering data or `data-source-id` attributes so labels and endpoints stay traceable. The extractor supplies content and source geometry; the agent chooses the composition.
-4. For a document, size text at the intended inline width and route branches where they can be followed. For a 16:9 presentation, reorganize the sequence and line wraps for the wider canvas. A tiny document diagram pasted onto a slide usually wastes the available reading area.
-5. Record every omitted, renamed, merged or invented item. When no semantic content changes, say so and list the presentation changes: grouping treatment, routes, coordinates, palette, line wraps and masthead.
-6. Open the actual SVG/HTML and raster output at their intended size. Inspect connector-label collisions, arrow direction, long labels, group boundaries and page edges. Correct the visible defect, then retain the final export.
-7. When native editing is part of the request, open the retained or updated `.drawio` file in the native editor, select the pages and objects, edit and undo, and save a separate native copy. Reopen that copy and read the changed or preserved content.
+draw.io `object` and `UserObject` wrappers retain custom properties. Placeholder labels remain literal and produce a warning. Missing referenced IDs are concrete findings. Duplicate IDs and cyclic draw.io parents stop extraction.
 
-Use the available official native editor for the editing replay. The [draw.io repository](https://github.com/jgraph/drawio) also documents a public test editor and local deployment options. Record the actual editor and version used with the saved file.
+Geometry checks cover node bounds overlap, text outside its owner, children outside native group boundaries, and sampled routes crossing unrelated nodes or labels. The reader also checks missing endpoints, missing bound elements and nonreciprocal text bindings. Bounds use 1 px overlap and 2 px containment tolerances. Routes normally sample at intervals up to 2 px; a 4,096-segment cap reports the actual sample spacing.
 
-Use a renderer appropriate to the deliverable. A small source-specific coordinate map is often sufficient for two or three pages. Reuse diagram libraries or native editing when they fit the task; do not build a general layout engine to reframe a single document.
+The JSON names checks not performed: perceptual readability, line-line crossings, clipping and occlusion, contrast, and exact nonrectangular silhouette intersection. Open native output to judge these. A long label can fit its box yet read poorly at publication width.
 
-## Actual format failures
+## Reframe and compare
 
-The CLI exits with status 2 and a specific message for ambiguous page selection, missing embedded diagram data, malformed compressed data, invalid XML, duplicate IDs or cyclic parents. Keep that result and request/use the original diagram file when the supplied image contains no editable diagram metadata. A screenshot can still guide a new drawing; record its labels and relationships through visible inspection.
+1. Preserve the supplied file and select its pages. Inventory decisions, handoffs and ownership boundaries the audience needs.
+2. Read actual labels, branches and memberships. Use [diagrams.md](diagrams.md) to choose reading order, grouping, typography and output size.
+3. Create a separate revised native source. Preserve authored IDs, original strings and relationships. Record intentional content edits separately from coordinate, routing, wrapping and style changes.
+4. Render both sources with the same official consumer. Read coverage, inspect at intended size, and correct visible defects.
+5. Compare original text, IDs, endpoints, memberships, bindings, member lines and properties directly. Retain native serialization changes as observations. For example, draw.io may omit explicit `x="0"` while live geometry has `x: 0`; original spelling remains in `source_text`.
+6. When native editing is requested, open the source in the official editor, perform the edit and Undo, save a separate native file and reopen it. Record the actual consumer/version and original versus intentionally changed values.
 
-## Sources
+The regression covers multilingual long notes, terminal whitespace, nested groups, bound text, explicit edge IDs, malformed input, missing bindings, unsupported native models and native before/after geometry. From a Productive UI checkout:
 
-- [Official draw.io file format](https://www.drawio.com/docs/reference/file-format/): cells, wrappers, geometry, page compression, SVG and PNG metadata.
-- [Official diagram generation reference](https://www.drawio.com/docs/reference/diagram-generation/): valid graph and multi-page structures.
-- [Official embed protocol](https://www.drawio.com/docs/reference/embed-mode/): loading editable XML and receiving native save/export results.
+```sh
+python3 scripts/read-diagram.test.py -v
+python3 scripts/read-diagram.test.py --native \
+  --module-root /path/to/diagram-tools --plantuml-jar /path/to/plantuml.jar \
+  --native-output review/native-tests -v
+```
+
+## Primary sources
+
+- [draw.io file format](https://www.drawio.com/docs/reference/file-format/) and [import/export](https://github.com/jgraph/drawio/wiki/Import-and-Export): cells, wrappers, compression, codec and SVG export.
+- [draw.io releases and versioning](https://github.com/jgraph/drawio/wiki/Releases-and-Versioning): official bundles and self-hosted consumers.
+- [Excalidraw element API](https://docs.excalidraw.com/docs/@excalidraw/excalidraw/api/excalidraw-element-skeleton) and [export utilities](https://docs.excalidraw.com/docs/@excalidraw/excalidraw/api/utils/export): native scene elements and `exportToSvg`.
+- [Mermaid usage](https://mermaid.js.org/config/usage.html) and [parser architecture](https://mermaid.js.org/community/new-diagram.html): native parsing, database and rendering.
+- [PlantUML command line](https://plantuml.com/command-line), [graph model](https://plantuml.github.io/plantuml/javadoc/net/atmp/CucaDiagram.html), [entities](https://plantuml.github.io/plantuml/javadoc/net/sourceforge/plantuml/abel/Entity.html) and [links](https://plantuml.github.io/plantuml/javadoc/net/sourceforge/plantuml/abel/Link.html): native model projection and renderer. The Java bridge was compiled against the named JAR, including APIs newer than cached Javadoc pages.

@@ -76,6 +76,7 @@ The core skill loads decision-specific chapters as needed: art direction, typogr
 | Check a preview in CI | [Rendered audit CLI](skills/productive-ui/references/measure.md) → JSON or SARIF, meaningful exit status and actual browser findings. |
 | Check after each source edit | [Independent axe engine and automatic preview monitoring](docs/reviews/v08/independent-audit-29/README.md) → actual malformed ARIA detected, source corrected, new audit triggered automatically. |
 | Review an Apple interface | [HIG and framework lookup](docs/reviews/v08/apple-guidance-29/report.md) → platform/framework-specific conditions, concrete review actions and 18 actual official-source reads. |
+| Read and review native diagrams | [Official parsers and renderers](docs/reviews/v08/diagram-adapters-29/report.md) → draw.io, Excalidraw, Mermaid and PlantUML; complete original content, native relationships and measured geometry, with explicit partial coverage. |
 | Apply current browser guidance | [Platform workflow](skills/productive-ui/references/platforms.md) → official guidance search/retrieval when the implementation needs it. |
 
 ## Comparison and independent judgment

@@ -128,7 +128,7 @@ For a substantial delivery, make a cold review of the actual interface: start wi
 | Trends, scales, units, missing data, export scope | [Charts](references/charts.md) |
 | Apple navigation, windows, keyboard, text and framework-specific rules | [Apple guidance lookup](references/apple-guidance.md) |
 | Architecture, flow, editable diagrams, export | [Diagrams](references/diagrams.md) |
-| Existing multi-page draw.io, embedded SVG/PNG, document or slide reframing | [Diagram import](references/diagram-import.md) |
+| draw.io, Excalidraw, Mermaid, PlantUML, native import and geometry review | [Diagram import](references/diagram-import.md) |
 | Point at a live element, compare variants, accept and edit source | [Live design](references/live-design.md) |
 | Focus, names, contrast, input, enlargement | [Accessibility](references/accessibility.md) |
 | Route exploration and workflow regression | [Review](references/review.md) |

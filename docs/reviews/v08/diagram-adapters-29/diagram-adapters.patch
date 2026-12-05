@@ -1,0 +1,3338 @@
+--- a/skills/productive-ui/scripts/read-diagram.py
++++ b/skills/productive-ui/scripts/read-diagram.py
+@@ -1,9 +1,10 @@
+ #!/usr/bin/env python3
+-"""Read draw.io pages into source-labelled nodes, edges and groups.
++"""Read draw.io, Excalidraw, Mermaid and PlantUML into traceable graph records.
+ 
+ Usage: read-diagram.py drawing.drawio --list
+        read-diagram.py drawing.drawio --page all --output drawing.json
+-Only Python's standard library is required. The source file is never changed.
++draw.io and Excalidraw source reading uses Python's standard library.
++Native parsing/rendering uses optional official dependencies. Sources are unchanged.
+ """
+ import argparse
+ import base64
+@@ -364,15 +365,363 @@
+     return result
+ 
+ 
++# Native adapters use the author's complete text and official parser/renderer models.
++# The original draw.io extractor remains available without optional dependencies.
++_read_drawio = read_diagram
++
++
++def source_text(path):
++    return Path(path).read_bytes().decode("utf-8")
++
++
++def empty_page():
++    return {"index": 0, "id": None, "name": None, "nodes": [], "groups": [],
++            "edges": [], "labels": [], "layers": [], "warnings": []}
++
++
++def projected_result(path, container, text, pages):
++    return {"format": "productive-ui.diagram.v1", "source": str(Path(path)),
++            "container": container, "source_text": text, "status": "complete",
++            "available_pages": [{k: p.get(k) for k in ("index", "id", "name")} for p in pages],
++            "pages": pages, "diagnostics": []}
++
++
++def selected_result(result, selectors, list_only):
++    catalog = result["available_pages"]
++    if list_only:
++        result.pop("pages", None)
++        return result
++    selected = choose_pages(catalog, selectors)
++    indexes = [p["index"] for p in selected]
++    by_index = {p["index"]: p for p in result["pages"]}
++    result["selected_pages"] = indexes
++    result["pages"] = [by_index[index] for index in indexes]
++    return result
++
++
++def read_excalidraw(path):
++    text = source_text(path)
++    data = json.loads(text)
++    if not isinstance(data, dict) or data.get("type") != "excalidraw" or not isinstance(data.get("elements"), list):
++        raise DiagramError("Expected an Excalidraw scene with type=excalidraw and elements.")
++    page, ids, virtual_groups = empty_page(), set(), {}
++    supported = {"rectangle", "diamond", "ellipse", "text", "arrow", "line", "freedraw",
++                 "image", "frame", "magicframe", "embeddable", "iframe"}
++    diagnostics = []
++    for element in data["elements"]:
++        if not isinstance(element, dict) or not isinstance(element.get("id"), str) or not element["id"]:
++            raise DiagramError("An Excalidraw element has no string id.")
++        identifier = element["id"]
++        if identifier in ids:
++            raise DiagramError("Duplicate source id: " + identifier)
++        ids.add(identifier)
++        kind = element.get("type")
++        record = {"id": identifier, "native_type": kind, "source_record": element,
++                  "label": element.get("text", element.get("name", "")),
++                  "label_raw": element.get("originalText", element.get("text", element.get("name", ""))),
++                  "visible": not element.get("isDeleted", False),
++                  "parent_id": element.get("frameId"), "group_ids": element.get("groupIds", []),
++                  "geometry": {k: element[k] for k in ("x", "y", "width", "height", "angle", "points") if k in element}}
++        for field in ("x", "y", "width", "height", "angle"):
++            value = element.get(field, 0)
++            if not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value):
++                raise DiagramError(identifier + ": invalid native geometry " + field)
++        if kind not in supported:
++            diagnostics.append({"code": "unsupported-excalidraw-element", "id": identifier,
++                                "message": "Unknown element type " + repr(kind) + "; original record retained."})
++        if kind in ("arrow", "line"):
++            record.update(source=(element.get("startBinding") or {}).get("elementId"),
++                          target=(element.get("endBinding") or {}).get("elementId"),
++                          arrows={"start": element.get("startArrowhead"), "end": element.get("endArrowhead")},
++                          start_binding=element.get("startBinding"), end_binding=element.get("endBinding"))
++            page["edges"].append(record)
++        elif kind == "text" and element.get("containerId"):
++            record["owner_id"] = element["containerId"]
++            page["labels"].append(record)
++        elif kind in ("frame", "magicframe"):
++            page["groups"].append(record)
++        else:
++            page["nodes"].append(record)
++        for group_id in element.get("groupIds", []):
++            virtual_groups.setdefault(group_id, []).append(identifier)
++    for group_id, members in virtual_groups.items():
++        page["groups"].append({"id": group_id, "native_type": "selection-group",
++                               "virtual": True, "children": members, "visible": True,
++                               "geometry_provenance": "membership only; no authored boundary"})
++    for group in page["groups"]:
++        if not group.get("virtual"):
++            group["children"] = [e["id"] for e in data["elements"] if e.get("frameId") == group["id"]]
++    result = projected_result(path, "excalidraw", text, [page])
++    result["native_document"] = data
++    result["diagnostics"] = diagnostics
++    if diagnostics:
++        result["status"] = "partial"
++    return result
++
++
++def run_native(request, module_root=None, screenshot=None):
++    import subprocess
++    import tempfile
++    request = dict(request, module_root=str(module_root) if module_root else None,
++                   screenshot=str(screenshot) if screenshot else None)
++    with tempfile.TemporaryDirectory(prefix="pui-diagram-request-") as temporary:
++        input_path, output_path = Path(temporary) / "request.json", Path(temporary) / "result.json"
++        input_path.write_text(json.dumps(request, ensure_ascii=False, allow_nan=False), encoding="utf-8")
++        helper = Path(__file__).with_name("read-diagram-native.mjs")
++        completed = subprocess.run(["node", str(helper), str(input_path), str(output_path)],
++                                   capture_output=True, text=True)
++        if not output_path.exists():
++            raise DiagramError("Native renderer did not produce a result: " + completed.stderr.strip())
++        result = json.loads(output_path.read_text(encoding="utf-8"))
++        result["process_exit_code"] = completed.returncode
++        if completed.stderr:
++            result["process_stderr"] = completed.stderr
++        return result
++
++
++def consume_native(result, native, render_dir=None):
++    result.setdefault("runtime", {}).update(native.get("runtime", {}))
++    result.setdefault("diagnostics", []).extend(native.get("diagnostics", []))
++    if native.get("status") != "complete":
++        result["status"] = native.get("status", "error")
++    for page in native.get("pages", []):
++        svg = page.pop("native_svg", None)
++        if svg and render_dir:
++            directory = Path(render_dir)
++            directory.mkdir(parents=True, exist_ok=True)
++            file = directory / ("page-" + str(page["index"]) + ".svg")
++            file.write_text(svg, encoding="utf-8")
++            page["rendered_svg"] = str(file)
++        elif svg:
++            page["native_svg"] = svg
++    return native.get("pages", [])
++
++
++def read_plantuml(path, jar, render_dir=None):
++    import subprocess
++    import tempfile
++    if not jar:
++        raise DiagramError("PlantUML requires --plantuml-jar pointing to an official PlantUML JAR.")
++    text = source_text(path)
++    with tempfile.TemporaryDirectory(prefix="pui-plantuml-") as temporary:
++        model = Path(temporary) / "model.xml"
++        rendered = Path(render_dir) if render_dir else Path(temporary) / "rendered"
++        helper = Path(__file__).with_name("ReadPlantuml.java")
++        completed = subprocess.run(["java", "--class-path", str(Path(jar).resolve()), str(helper),
++                                    str(Path(path).resolve()), str(model), str(rendered)],
++                                   capture_output=True, text=True)
++        if not model.exists():
++            raise DiagramError("Official PlantUML model bridge failed: " + completed.stderr.strip())
++        root = ET.parse(model).getroot()
++        pages, diagnostics = [], []
++        status = "complete"
++        for native_page in root.findall("page"):
++            page = empty_page()
++            page.update(index=int(native_page.get("index")), name=native_page.get("description"),
++                        native_type=native_page.get("model"), native_status=native_page.get("status"))
++            if page["native_status"] != "complete":
++                status = "error" if page["native_status"] == "error" else "unsupported"
++                diagnostics.append({"code": "plantuml-" + page["native_status"], "page": page["index"],
++                                    "message": native_page.findtext("diagnostic", "")})
++                for error in native_page.findall("error"):
++                    diagnostics.append({"code": "plantuml-syntax-error", "page": page["index"], "source_line": error.get("source_line"), "message": error.findtext("message", ""), "source_line_text": error.findtext("source_line_text", "")})
++            for item in native_page:
++                if item.tag not in ("node", "group", "edge"):
++                    continue
++                record = dict(item.attrib)
++                record["visible"] = item.get("visible") == "true"
++                record["label_lines"] = [line.text or "" for line in item.findall("label/line")]
++                record["label"] = "\n".join(record["label_lines"])
++                record["label_provenance"] = "official native model; original complete source_text retained"
++                record["body_lines"] = [line.text or "" for line in item.findall("body/line")]
++                if item.find("stereotype") is not None:
++                    record["stereotype"] = item.findtext("stereotype")
++                if item.tag != "edge":
++                    record["source_id"] = item.get("alias")
++                    record["id_origin"] = "native-qualified-name"
++                else:
++                    record["arrows"] = {"start": item.get("decor2"), "end": item.get("decor1")}
++                    record["native_code_line"] = item.findtext("native_code_line")
++                page[{"node": "nodes", "group": "groups", "edge": "edges"}[item.tag]].append(record)
++            for group in page["groups"]:
++                group["children"] = [r["id"] for r in page["nodes"] + page["groups"] if r.get("parent_id") == group["id"]]
++            svg_path = Path(native_page.get("svg"))
++            page["native_svg"] = source_text(svg_path)
++            if render_dir:
++                page["rendered_svg"] = str(svg_path)
++            pages.append(page)
++        if not pages:
++            raise DiagramError("PlantUML source contains no diagram blocks.")
++        result = projected_result(path, "plantuml", text, pages)
++        result.update(status=status, diagnostics=diagnostics,
++                      runtime={"renderer": {"name": "PlantUML", "version": root.get("version")},
++                               "process_exit_code": completed.returncode, "process_stderr": completed.stderr})
++        return result
++
++
++def overlaps(a, b, tolerance=1):
++    return (min(a["x"] + a["width"], b["x"] + b["width"]) - max(a["x"], b["x"]) > tolerance and
++            min(a["y"] + a["height"], b["y"] + b["height"]) - max(a["y"], b["y"]) > tolerance)
++
++
++def contains(outer, inner, tolerance=2):
++    return (inner["x"] >= outer["x"] - tolerance and inner["y"] >= outer["y"] - tolerance and
++            inner["x"] + inner["width"] <= outer["x"] + outer["width"] + tolerance and
++            inner["y"] + inner["height"] <= outer["y"] + outer["height"] + tolerance)
++
++
++def route_intersects(route, bounds, inset=2):
++    return any(bounds["x"] + inset < p["x"] < bounds["x"] + bounds["width"] - inset and
++               bounds["y"] + inset < p["y"] < bounds["y"] + bounds["height"] - inset
++               for p in route.get("points", []))
++
++
++def review_page(page):
++    if page.get("native_status", page.get("semantic_status", "complete")) != "complete":
++        return {"status": "unavailable", "findings": None, "coverage": {"status": "unavailable", "reason": "Native semantic model was rejected or is unsupported; no geometry verdict is issued."}}
++    findings = []
++    def finding(code, identifiers, message):
++        findings.append({"code": code, "ids": identifiers, "message": message})
++    records = [r for kind in ("nodes", "groups", "edges", "labels", "layers") for r in page.get(kind, [])]
++    by_id = {r["id"]: r for r in records}
++    known = set(by_id) | set(page.get("root_ids", []))
++    for record in records:
++        if not record.get("visible", True):
++            continue
++        for field in ("parent_id", "owner_id", "source", "target"):
++            reference = record.get(field)
++            if reference is not None and reference not in known:
++                finding("missing-reference", [record["id"], reference], field + " references an absent id.")
++        original = record.get("source_record", {})
++        for bound in original.get("boundElements") or []:
++            reference = bound.get("id")
++            if reference not in known:
++                finding("missing-binding", [record["id"], reference], "Native boundElements references an absent id.")
++        if original.get("type") == "text" and original.get("containerId") in by_id:
++            owner = by_id[original["containerId"]].get("source_record", {})
++            if not any(x.get("id") == record["id"] for x in owner.get("boundElements") or []):
++                finding("nonreciprocal-binding", [record["id"], original["containerId"]],
++                        "Text containerId is missing its reciprocal boundElements entry.")
++    visible = lambda r: r.get("visible", True)
++    nodes = [r for r in page.get("nodes", []) if visible(r)]
++    groups = [r for r in page.get("groups", []) if visible(r) and not r.get("virtual")]
++    labels = [r for r in page.get("labels", []) if visible(r)]
++    edges = [r for r in page.get("edges", []) if visible(r)]
++    measured_nodes = [r for r in nodes if r.get("rendered_bounds")]
++    measured_groups = [r for r in groups if r.get("rendered_bounds")]
++    measured_labels = [r for r in labels if r.get("rendered_bounds")]
++    measured_edges = [r for r in edges if r.get("rendered_route")]
++    for index, first in enumerate(measured_nodes):
++        for second in measured_nodes[index + 1:]:
++            if overlaps(first["rendered_bounds"], second["rendered_bounds"]):
++                finding("node-overlap", [first["id"], second["id"]], "Native axis-aligned bounds overlap by more than 1 px.")
++    for record in measured_nodes:
++        if record.get("rendered_label_bounds") and not contains(record["rendered_bounds"], record["rendered_label_bounds"]):
++            finding("label-outside-node", [record["id"]], "Rendered label extends beyond its node bounds by more than 2 px.")
++    for label in measured_labels:
++        owner = by_id.get(label.get("owner_id"))
++        if owner in nodes and owner.get("rendered_bounds") and not contains(owner["rendered_bounds"], label["rendered_bounds"]):
++            finding("bound-label-outside-node", [label["id"], owner["id"]], "Rendered bound text extends beyond the owning node.")
++    for group in measured_groups:
++        for child in nodes + groups:
++            if child.get("parent_id") == group["id"] and child.get("rendered_bounds") and not contains(group["rendered_bounds"], child["rendered_bounds"]):
++                finding("child-outside-group", [child["id"], group["id"]], "Child bounds extend beyond the native group boundary.")
++    for edge in measured_edges:
++        for node in measured_nodes:
++            if node["id"] not in (edge.get("source"), edge.get("target")) and route_intersects(edge["rendered_route"], node["rendered_bounds"]):
++                finding("edge-through-node", [edge["id"], node["id"]], "Sampled native route enters an unrelated node's interior.")
++        for label in measured_labels:
++            if label.get("owner_id") != edge["id"] and route_intersects(edge["rendered_route"], label["rendered_bounds"]):
++                finding("edge-through-label", [edge["id"], label["id"]], "Sampled native route enters another relationship's label.")
++    coverage = {
++        "node_bounds": {"measured": len(measured_nodes), "expected": len(nodes)},
++        "group_bounds": {"measured": len(measured_groups), "expected": len(groups)},
++        "bound_label_bounds": {"measured": len(measured_labels), "expected": len(labels)},
++        "edge_routes": {"measured": len(measured_edges), "expected": len(edges)},
++        "method": "Native axis-aligned bounds; 1 px overlap / 2 px containment tolerance. Native SVG routes sampled at <=2 px except explicit capped paths.",
++        "not_checked": ["perceptual readability", "line-line crossings", "occlusion and clipping masks", "contrast", "nonrectangular silhouette intersection"]
++    }
++    for name, expected in (("nodes", nodes), ("groups", groups), ("labels", labels), ("edges", edges)):
++        key = "rendered_route" if name == "edges" else "rendered_bounds"
++        coverage["unmeasured_" + name] = [r["id"] for r in expected if not r.get(key)]
++    unmeasured = any(c["measured"] != c["expected"] for c in coverage.values() if isinstance(c, dict) and "measured" in c)
++    coverage["status"] = "partial" if unmeasured else "measured"
++    return {"status": "findings" if findings else "partial" if unmeasured else "no-findings-in-measured-checks",
++            "findings": findings, "coverage": coverage, "source_warnings": page.get("warnings", [])}
++
++
++def read_diagram(path, pages=None, list_only=False, *, format="auto", review=False,
++                 render_dir=None, rendered_svg=None, module_root=None, plantuml_jar=None, screenshot=None):
++    path = Path(path)
++    if format == "auto":
++        format = {".excalidraw": "excalidraw", ".json": "excalidraw", ".mmd": "mermaid",
++                  ".mermaid": "mermaid", ".puml": "plantuml", ".plantuml": "plantuml"}.get(path.suffix.lower(), "drawio")
++    if format == "drawio":
++        result = _read_drawio(path, pages, list_only)
++        result.update(status="complete", diagnostics=[])
++        if result["container"] != "png":
++            result["source_text"] = source_text(path)
++        else:
++            result["embedded_source_text"] = png_payload(path.read_bytes())
++    elif format == "excalidraw":
++        result = selected_result(read_excalidraw(path), pages, list_only)
++    elif format == "plantuml":
++        result = selected_result(read_plantuml(path, plantuml_jar, render_dir), pages, list_only)
++    elif format == "mermaid":
++        text = source_text(path)
++        result = projected_result(path, "mermaid", text, [])
++        native = run_native({"format": format, "source_text": text}, module_root, screenshot)
++        result["pages"] = consume_native(result, native, render_dir)
++        result["available_pages"] = [{k: p.get(k) for k in ("index", "id", "name")} for p in result["pages"]]
++        if result["pages"]:
++            result = selected_result(result, pages, list_only)
++    else:
++        raise DiagramError("Unknown format " + repr(format))
++    if list_only:
++        return result
++    if rendered_svg and (format != "drawio" or len(result.get("pages", [])) != 1):
++        raise DiagramError("--rendered-svg requires exactly one selected draw.io page.")
++    if review or render_dir:
++        for index, page in enumerate(result.get("pages", [])):
++            request = None
++            if format == "excalidraw":
++                request = {"format": format, "source_text": result["source_text"], "page": page}
++            elif format == "plantuml" and review and page.get("native_status") == "complete":
++                request = {"format": format, "svg": page["native_svg"], "page": page}
++            elif format == "drawio" and rendered_svg:
++                request = {"format": format, "svg": source_text(rendered_svg), "page": page}
++            if request:
++                native = run_native(request, module_root, screenshot)
++                rendered_pages = consume_native(result, native, render_dir)
++                if rendered_pages:
++                    result["pages"][index] = rendered_pages[0]
++        if format == "drawio" and not rendered_svg:
++            result["diagnostics"].append({"code": "native-svg-required",
++                "message": "Source geometry is retained. Export the selected page with draw.io and pass --rendered-svg to measure actual geometry."})
++    if review:
++        result["review"] = {str(page["index"]): review_page(page) for page in result.get("pages", [])}
++        if result["status"] == "complete" and any(r["coverage"].get("status") == "partial" for r in result["review"].values()):
++            result["status"] = "partial"
++    return result
++
+ def main(argv=None):
+     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+     parser.add_argument("source", type=Path)
+     parser.add_argument("--list", action="store_true", help="List page indexes, names and original ids.")
+-    parser.add_argument("--page", action="append", help="Zero-based INDEX, name:NAME, id:ID, or all. Repeat to select several.")
++    parser.add_argument("--page", action="append", help="Zero-based INDEX, name:NAME, id:ID, or all; repeat to select several.")
++    parser.add_argument("--format", choices=("auto", "drawio", "excalidraw", "mermaid", "plantuml"), default="auto")
++    parser.add_argument("--review", action="store_true", help="Review references and native rendered geometry; report unmeasured checks.")
++    parser.add_argument("--render-dir", type=Path, help="Retain actual native SVG exports in this directory.")
++    parser.add_argument("--rendered-svg", type=Path, help="Native draw.io SVG for exactly one selected source page.")
++    parser.add_argument("--module-root", type=Path, help="Directory with node_modules containing official renderers, esbuild and Playwright.")
++    parser.add_argument("--plantuml-jar", type=Path, help="Official PlantUML JAR; Java source-file mode is required.")
++    parser.add_argument("--screenshot", type=Path, help="Retain the actual Chromium consumer screenshot.")
+     parser.add_argument("--output", "-o", type=Path, help="Write JSON here; otherwise print JSON.")
+     args = parser.parse_args(argv)
+     try:
+-        result = read_diagram(args.source, args.page, args.list)
++        result = read_diagram(args.source, args.page, args.list, format=args.format, review=args.review,
++                              render_dir=args.render_dir, rendered_svg=args.rendered_svg, module_root=args.module_root,
++                              plantuml_jar=args.plantuml_jar, screenshot=args.screenshot)
+         rendered = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+         if args.output:
+             args.output.parent.mkdir(parents=True, exist_ok=True)
+@@ -382,6 +731,12 @@
+     except (DiagramError, OSError, UnicodeError, ValueError) as exc:
+         print("read-diagram: " + str(exc), file=sys.stderr)
+         return 2
++    if result.get("status") == "error":
++        return 2
++    if result.get("status") in ("unsupported", "partial"):
++        return 3
++    if any(r["findings"] for r in result.get("review", {}).values()):
++        return 1
+     return 0
+ 
+ 
+--- /dev/null
++++ b/skills/productive-ui/scripts/read-diagram-native.mjs
+@@ -0,0 +1,276 @@
++#!/usr/bin/env node
++/** Official renderer bridge used by read-diagram.py. Request and result are JSON files. */
++import fs from 'node:fs/promises';
++import path from 'node:path';
++import os from 'node:os';
++import http from 'node:http';
++import {createRequire} from 'node:module';
++import {pathToFileURL} from 'node:url';
++
++const [requestFile, resultFile] = process.argv.slice(2);
++if (!requestFile || !resultFile) throw new Error('Usage: read-diagram-native.mjs request.json result.json');
++const request = JSON.parse(await fs.readFile(requestFile, 'utf8'));
++const localRequire = createRequire(path.join(path.resolve(request.module_root || process.cwd()), 'package.json'));
++const fallbackRequire = createRequire(path.join(process.cwd(), 'package.json'));
++function dependency(name) {
++  try { return localRequire.resolve(name); } catch {
++    try { return fallbackRequire.resolve(name); } catch { throw new Error('Install ' + name + ' in --module-root before native rendering.'); }
++  }
++}
++async function packageInfo(name) {
++  let directory = path.dirname(dependency(name));
++  for (;;) {
++    try {
++      const info = JSON.parse(await fs.readFile(path.join(directory, 'package.json'), 'utf8'));
++      if (info.name === name) return {name, version: info.version, directory};
++    } catch {}
++    const parent = path.dirname(directory);
++    if (parent === directory) throw new Error('Cannot locate package metadata for ' + name);
++    directory = parent;
++  }
++}
++let temporary, server, browser;
++const result = {status: 'error', diagnostics: [], runtime: {node: process.version}, pages: []};
++try {
++  temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'pui-diagram-'));
++  const playwright = await import(pathToFileURL(dependency('playwright')).href);
++  let script = '';
++  if (request.format === 'mermaid' || request.format === 'excalidraw') {
++    const name = request.format === 'mermaid' ? 'mermaid' : '@excalidraw/excalidraw';
++    const info = await packageInfo(name);
++    result.runtime.renderer = {name, version: info.version};
++    const entry = request.format === 'mermaid'
++      ? 'import mermaid from ' + JSON.stringify(dependency(name)) + ';window.NativeDiagram={mermaid};'
++      : 'import {exportToSvg,getCommonBounds} from ' + JSON.stringify(dependency(name)) + ';window.NativeDiagram={exportToSvg,getCommonBounds};';
++    const esbuild = await import(pathToFileURL(dependency('esbuild')).href);
++    await esbuild.build({stdin: {contents: entry, resolveDir: process.cwd(), loader: 'js'},
++      bundle: true, format: 'iife', platform: 'browser', outfile: path.join(temporary, 'native.js'),
++      define: {'process.env.NODE_ENV': '"production"'}, loader: {'.woff2': 'file', '.woff': 'file', '.ttf': 'file'},
++      assetNames: '[name]', logLevel: 'silent'});
++    script = '<script src="/native.js"></script>';
++    if (request.format === 'excalidraw') result.runtime.asset_directory = path.join(info.directory, 'dist', 'prod');
++  }
++  server = http.createServer(async (incoming, response) => {
++    try {
++      const pathname = new URL(incoming.url, 'http://localhost').pathname;
++      if (pathname === '/') {
++        response.setHeader('Content-Type', 'text/html; charset=utf-8');
++        response.end('<!doctype html><meta charset="utf-8"><style>html,body{margin:0;padding:0}svg{max-width:none!important}</style><script>window.EXCALIDRAW_ASSET_PATH="/assets/";</script>' + script + '<main id="diagram"></main>');
++        return;
++      }
++      const base = pathname.startsWith('/assets/') ? result.runtime.asset_directory : temporary;
++      const relative = decodeURIComponent(pathname.startsWith('/assets/') ? pathname.slice(8) : pathname.slice(1));
++      const file = path.resolve(base || temporary, relative);
++      if (!file.startsWith(path.resolve(base || temporary) + path.sep)) { response.writeHead(403).end(); return; }
++      const data = await fs.readFile(file);
++      response.setHeader('Content-Type', file.endsWith('.js') ? 'text/javascript' : file.endsWith('.woff2') ? 'font/woff2' : 'application/octet-stream');
++      response.end(data);
++    } catch { response.writeHead(404).end(); }
++  });
++  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
++  browser = await (playwright.chromium || playwright.default.chromium).launch({headless: true});
++  result.runtime.browser = browser.version();
++  const context = await browser.newContext({viewport: {width: 1440, height: 1000}});
++  const page = await context.newPage();
++  page.on('pageerror', error => result.diagnostics.push({code: 'browser-error', message: error.message}));
++  await page.goto('http://127.0.0.1:' + server.address().port, {waitUntil: 'load'});
++  if (script) await page.waitForFunction(() => window.NativeDiagram);
++  const data = await page.evaluate(async req => {
++    const output = {status: 'complete', diagnostics: [], pages: []};
++    const root = document.getElementById('diagram');
++    const blank = () => ({index: 0, id: null, name: null, nodes: [], groups: [], edges: [], labels: [], layers: [], warnings: []});
++    const bounds = element => {
++      if (!element) return null;
++      const b = element.getBoundingClientRect();
++      const svg = element.ownerSVGElement || element;
++      const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
++      const sx = vb.width && r.width ? vb.width / r.width : 1, sy = vb.height && r.height ? vb.height / r.height : 1;
++      return {x: vb.x + (b.x - r.x) * sx, y: vb.y + (b.y - r.y) * sy, width: b.width * sx, height: b.height * sy};
++    };
++    const combine = elements => {
++      const boxes = [...elements].map(bounds).filter(Boolean);
++      if (!boxes.length) return null;
++      const x = Math.min(...boxes.map(b => b.x)), y = Math.min(...boxes.map(b => b.y));
++      return {x, y, width: Math.max(...boxes.map(b => b.x + b.width)) - x, height: Math.max(...boxes.map(b => b.y + b.height)) - y};
++    };
++    const textBounds = (container, belongs) => {
++      const svg = container.ownerSVGElement, origin = svg.getBoundingClientRect(), view = svg.viewBox.baseVal;
++      const scaleX = view.width && origin.width ? view.width / origin.width : 1;
++      const scaleY = view.height && origin.height ? view.height / origin.height : 1;
++      const rectangles = [];
++      for (const text of container.querySelectorAll('text')) {
++        if (!belongs || belongs(text)) rectangles.push(text.getBoundingClientRect());
++      }
++      for (const foreign of container.querySelectorAll('foreignObject')) {
++        if (belongs && !belongs(foreign)) continue;
++        const walker = document.createTreeWalker(foreign, NodeFilter.SHOW_TEXT);
++        while (walker.nextNode()) {
++          if (!walker.currentNode.textContent.length) continue;
++          const range = document.createRange(); range.selectNodeContents(walker.currentNode);
++          rectangles.push(...range.getClientRects()); range.detach();
++        }
++      }
++      const boxes = rectangles.filter(b => b.width || b.height).map(b => ({
++        x: view.x + (b.x - origin.x) * scaleX, y: view.y + (b.y - origin.y) * scaleY,
++        width: b.width * scaleX, height: b.height * scaleY}));
++      if (!boxes.length) return null;
++      const x = Math.min(...boxes.map(b => b.x)), y = Math.min(...boxes.map(b => b.y));
++      return {x, y, width: Math.max(...boxes.map(b => b.x + b.width)) - x,
++        height: Math.max(...boxes.map(b => b.y + b.height)) - y};
++    };
++    const route = element => {
++      if (!element || typeof element.getTotalLength !== 'function') return null;
++      const length = element.getTotalLength(), matrix = element.getCTM();
++      const count = Math.min(4096, Math.max(2, Math.ceil(length / 2)));
++      const points = [];
++      for (let i = 0; i <= count; i++) {
++        const p = element.getPointAtLength(length * i / count);
++        const q = new DOMPoint(p.x, p.y).matrixTransform(matrix);
++        points.push({x: q.x, y: q.y});
++      }
++      return {points, native_length: length, maximum_sample_spacing: length / count};
++    };
++    function elementByAttribute(selector, attribute, value) {
++      return [...root.querySelectorAll(selector)].find(e => e.getAttribute(attribute) === value);
++    }
++    const installSvg = async text => {
++      root.innerHTML = text;
++      const svg = root.querySelector('svg');
++      if (!svg) throw new Error('Native renderer returned no SVG.');
++      svg.style.maxWidth = 'none';
++      if (svg.viewBox.baseVal.width) svg.setAttribute('width', svg.viewBox.baseVal.width);
++      if (svg.viewBox.baseVal.height) svg.setAttribute('height', svg.viewBox.baseVal.height);
++      await document.fonts.ready;
++      return svg;
++    };
++    let model, svg;
++    if (req.format === 'mermaid') {
++      const M = window.NativeDiagram.mermaid;
++      M.initialize({startOnLoad: false, securityLevel: 'strict', fontFamily: 'Arial'});
++      const diagram = await M.mermaidAPI.getDiagramFromText(req.source_text);
++      model = blank(); model.native_type = diagram.type;
++      const rendered = await M.render('puiNativeDiagram', req.source_text);
++      svg = await installSvg(rendered.svg);
++      if (!diagram.type.startsWith('flowchart') || !diagram.db.getVertices || !diagram.db.getEdges || !diagram.db.getSubGraphs) {
++        output.status = 'unsupported';
++        output.diagnostics.push({code: 'unsupported-mermaid-model', message: 'Native parser accepted ' + diagram.type + '; semantic projection currently supports flowcharts. Source and native SVG are retained.'});
++      } else {
++        model.nodes = [...diagram.db.getVertices().values()].map(v => ({id: v.id, label: v.text ?? v.id, label_provenance: 'native-parser', source_record: v, visible: true}));
++        model.groups = diagram.db.getSubGraphs().map(g => ({id: g.id, label: g.title, children: [...g.nodes], source_record: g, visible: true}));
++        for (const node of [...model.nodes, ...model.groups]) {
++          const parent = model.groups.find(g => g.id !== node.id && g.children.includes(node.id));
++          node.parent_id = parent?.id ?? null;
++        }
++        model.edges = diagram.db.getEdges().map(e => ({id: e.id, id_origin: e.isUserDefinedId ? 'source' : 'native-generated', source: e.start, target: e.end, label: e.text || '', source_record: e, native_type: e.type, visible: true}));
++        for (const n of model.nodes) {
++          const g = elementByAttribute('g.node', 'id', 'puiNativeDiagram-' + n.source_record.domId);
++          n.rendered_bounds = bounds(g?.querySelector('.basic, .label-container, rect, polygon, ellipse, circle, path'));
++          n.rendered_label_bounds = bounds(g?.querySelector('.label'));
++        }
++        for (const g of model.groups) {
++          const el = elementByAttribute('g.cluster', 'id', 'puiNativeDiagram-' + g.id);
++          g.rendered_bounds = bounds(el?.querySelector(':scope > rect, :scope > polygon, :scope > path'));
++        }
++        for (const e of model.edges) {
++          const el = elementByAttribute('[data-edge]', 'data-id', e.id);
++          e.rendered_route = route(el);
++          const label = elementByAttribute('g.label[data-id]', 'data-id', e.id);
++          if (e.label) model.labels.push({id: e.id + ':label', id_origin: 'projection', owner_id: e.id, label: e.label, rendered_bounds: bounds(label), visible: true});
++        }
++      }
++    } else if (req.format === 'excalidraw') {
++      model = req.page;
++      const original = JSON.parse(req.source_text);
++      const elements = original.elements.filter(e => !e.isDeleted);
++      const native = window.NativeDiagram;
++      const padding = 10;
++      svg = await native.exportToSvg({elements, files: original.files || {}, exportPadding: padding,
++        appState: {...original.appState, exportBackground: true, viewBackgroundColor: original.appState?.viewBackgroundColor || '#ffffff'}});
++      await installSvg(svg.outerHTML);
++      svg = root.querySelector('svg');
++      const common = native.getCommonBounds(elements);
++      const shift = {x: -common[0] + padding, y: -common[1] + padding};
++      const textGroups = [...svg.querySelectorAll('g')].filter(g => g.querySelector(':scope > text'));
++      const used = new Set();
++      for (const record of [...model.nodes, ...model.groups, ...model.labels]) {
++        const element = record.source_record;
++        if (!element || element.isDeleted) continue;
++        if (element.type === 'text') {
++          const candidates = textGroups.filter(g => !used.has(g) && [...g.querySelectorAll(':scope > text')].map(t => t.textContent).join('\n') === element.text);
++          const expected = {x: element.x + shift.x, y: element.y + shift.y};
++          candidates.sort((a, b) => {
++            const A = bounds(a), B = bounds(b);
++            return Math.hypot(A.x - expected.x, A.y - expected.y) - Math.hypot(B.x - expected.x, B.y - expected.y);
++          });
++          if (candidates.length) {
++            const a = bounds(candidates[0]);
++            const b = candidates.length > 1 ? bounds(candidates[1]) : null;
++            if (b && Math.abs(Math.hypot(a.x - expected.x, a.y - expected.y) - Math.hypot(b.x - expected.x, b.y - expected.y)) < .01) {
++              output.diagnostics.push({code: 'ambiguous-text-geometry', id: record.id, message: 'Identical native text and position; no renderer element ID is available.'});
++            } else {
++              used.add(candidates[0]); record.rendered_bounds = a;
++              record.geometry_provenance = 'native SVG text matched by complete displayed text and position';
++            }
++          } else output.diagnostics.push({code: 'unmapped-text-geometry', id: record.id, message: 'Native SVG text did not map to original element.'});
++        } else {
++          const b = native.getCommonBounds([element]);
++          record.rendered_bounds = {x: b[0] + shift.x, y: b[1] + shift.y, width: b[2] - b[0], height: b[3] - b[1]};
++          record.geometry_provenance = 'official getCommonBounds; native element bounds';
++        }
++      }
++      output.diagnostics.push({code: 'unmeasured-excalidraw-routes', message: 'Excalidraw SVG does not expose element IDs. Edge routes are retained from the native scene; rendered route collision checks are not measured.'});
++    } else {
++      model = req.page;
++      svg = await installSvg(req.svg);
++      const drawio = req.format === 'drawio';
++      for (const record of [...model.nodes, ...model.groups, ...model.labels, ...model.edges]) {
++        const g = drawio
++          ? elementByAttribute('[data-cell-id]', 'data-cell-id', record.id)
++          : document.getElementById(record.uid || record.id);
++        if (!g) continue;
++        const isEdge = model.edges.includes(record), isLabel = model.labels.includes(record);
++        if (isEdge) {
++          const path = g.querySelector('path');
++          record.rendered_route = route(path);
++          const labelBounds = textBounds(g, el => drawio ? el.closest('[data-cell-id]') === g : el.parentElement === g);
++          if (record.label && labelBounds) model.labels.push({id: record.id + ':label', id_origin: 'projection', owner_id: record.id, label: record.label, rendered_bounds: labelBounds, visible: record.visible});
++        } else if (isLabel) record.rendered_bounds = textBounds(g, el => drawio ? el.closest('[data-cell-id]') === g : true) || bounds(g);
++        else {
++          const belongs = el => drawio ? el.closest('[data-cell-id]') === g : el.closest('g.entity, g.cluster') === g;
++          const shapes = drawio
++            ? [...g.querySelectorAll('rect, ellipse, polygon, path')].filter(el => belongs(el) && !el.closest('foreignObject'))
++            : [...g.querySelectorAll(':scope > rect, :scope > ellipse, :scope > polygon, :scope > path')];
++          record.rendered_bounds = combine(shapes);
++          record.rendered_label_bounds = textBounds(g, belongs);
++          if (!record.rendered_bounds && drawio && record.style && Object.hasOwn(record.style, 'text')) record.rendered_bounds = record.rendered_label_bounds;
++        }
++      }
++    }
++    if (model) {
++      model.semantic_status = output.status;
++      model.native_svg = svg.outerHTML;
++      model.geometry_provenance = req.format === 'excalidraw' ? 'official native bounds plus actual Chromium SVG text' : 'actual Chromium native SVG';
++      output.pages.push(model);
++    }
++    return output;
++  }, request);
++  const browserDiagnostics = result.diagnostics;
++  Object.assign(result, data);
++  result.diagnostics.push(...browserDiagnostics);
++  result.runtime.browser = browser.version();
++  if (request.screenshot) {
++    await fs.mkdir(path.dirname(request.screenshot), {recursive: true});
++    await page.screenshot({path: request.screenshot, fullPage: true});
++  }
++  await context.close();
++} catch (error) {
++  result.status = 'error';
++  result.diagnostics.push({code: 'native-renderer-error', message: error.message, stack: error.stack});
++} finally {
++  if (browser) await browser.close();
++  if (server) await new Promise(resolve => server.close(resolve));
++  if (temporary) await fs.rm(temporary, {recursive: true, force: true});
++  await fs.mkdir(path.dirname(path.resolve(resultFile)), {recursive: true});
++  await fs.writeFile(resultFile, JSON.stringify(result, null, 2) + '\n');
++}
++process.exitCode = result.status === 'error' ? 2 : result.status === 'unsupported' ? 3 : 0;
+--- /dev/null
++++ b/skills/productive-ui/scripts/ReadPlantuml.java
+@@ -0,0 +1,88 @@
++import java.nio.file.*;
++import java.nio.charset.StandardCharsets;
++import java.io.*;
++import javax.xml.parsers.DocumentBuilderFactory;
++import javax.xml.transform.*;
++import javax.xml.transform.dom.DOMSource;
++import javax.xml.transform.stream.StreamResult;
++import org.w3c.dom.*;
++import net.sourceforge.plantuml.*;
++import net.sourceforge.plantuml.core.Diagram;
++import net.sourceforge.plantuml.abel.*;
++import net.sourceforge.plantuml.abel.Entity;
++import net.sourceforge.plantuml.klimt.creole.Display;
++import net.sourceforge.plantuml.error.PSystemError;
++import net.sourceforge.plantuml.version.Version;
++import net.atmp.CucaDiagram;
++
++/** Native PlantUML model projection. Run with Java source-file mode and the official jar. */
++class ReadPlantuml {
++  static Document doc;
++  static Element child(Element parent,String tag){Element e=doc.createElement(tag);parent.appendChild(e);return e;}
++  static void attr(Element e,String key,Object value){if(value!=null)e.setAttribute(key,value.toString());}
++  static void text(Element e,String tag,String value){if(value!=null)child(e,tag).appendChild(doc.createTextNode(value));}
++  static void lines(Element e,String tag,Iterable<? extends CharSequence> values){
++    Element list=child(e,tag);if(values!=null)for(CharSequence line:values)text(list,"line",line.toString());
++  }
++  static String id(Entity e){return e==null||e.isRoot()?null:e.getQuark().getQualifiedName();}
++  static void entity(Element parent,Entity e){
++    Element n=child(parent,e.isGroup()?"group":"node");
++    attr(n,"id",id(e));attr(n,"alias",e.getName());attr(n,"uid",e.getUid());
++    attr(n,"parent_id",id(e.getParentContainer()));
++    attr(n,"type",e.isGroup()?e.getGroupType():e.getLeafType());
++    attr(n,"visible",!e.isHidden()&&!e.isRemoved());
++    if(e.getLocation()!=null)attr(n,"source_line",e.getLocation().getPosition()+1);
++    if(!Display.isNull(e.getDisplay()))lines(n,"label",e.getDisplay());
++    if(e.getBodier()!=null)lines(n,"body",e.getBodier().getRawBody());
++    if(e.getStereotype()!=null)text(n,"stereotype",e.getStereotype().toString());
++  }
++  public static void main(String[] args)throws Exception{
++    if(args.length!=3)throw new IllegalArgumentException("source.puml model.xml render-directory");
++    String source=Files.readString(Path.of(args[0]),StandardCharsets.UTF_8);
++    Path output=Path.of(args[1]),renderDir=Path.of(args[2]);Files.createDirectories(renderDir);
++    doc=DocumentBuilderFactory.newInstance().newDocumentBuilder().newDocument();
++    Element root=doc.createElement("plantuml");doc.appendChild(root);attr(root,"version",Version.versionString());
++    SourceStringReader reader=new SourceStringReader(source);
++    int index=0,failed=0;
++    for(BlockUml block:reader.getBlocks()){
++      Diagram diagram=block.getDiagram();Element page=child(root,"page");
++      attr(page,"index",index);attr(page,"model",diagram.getClass().getName());attr(page,"description",diagram.getDescription().getDescription());
++      if(diagram instanceof PSystemError error){
++        attr(page,"status","error");text(page,"diagnostic",error.getWarningOrError());
++        for(ErrorUml detail:error.getErrorsUml()){
++          Element problem=child(page,"error");attr(problem,"source_line",detail.getPosition()+1);
++          text(problem,"message",detail.getError());if(detail.getLine()!=null)text(problem,"source_line_text",detail.getLine().getString());
++        }
++        failed=2;
++      }else if(diagram instanceof CucaDiagram graph){
++        attr(page,"status","complete");
++        for(Entity group:graph.groups())entity(page,group);
++        for(Entity node:graph.leafs())entity(page,node);
++        for(Link link:graph.getLinks()){
++          Element edge=child(page,"edge");attr(edge,"id",link.getUid());attr(edge,"id_origin","native-model");
++          attr(edge,"source",id(link.getEntity1()));attr(edge,"target",id(link.getEntity2()));
++          attr(edge,"source_port",link.getPortName1());attr(edge,"target_port",link.getPortName2());
++          attr(edge,"source_quantifier",link.getQuantifier1());attr(edge,"target_quantifier",link.getQuantifier2());
++          attr(edge,"source_role",link.getRole1());attr(edge,"target_role",link.getRole2());
++          attr(edge,"decor1",link.getType().getDecor1());attr(edge,"decor2",link.getType().getDecor2());
++          attr(edge,"link_type",link.getType().getLinkTypeName());attr(edge,"inverted",link.isInverted());
++          attr(edge,"visible",!link.isHidden()&&!link.isInvis()&&!link.isRemoved());
++          if(link.getLocation()!=null)attr(edge,"source_line",link.getLocation().getPosition()+1);
++          text(edge,"native_code_line",link.getCodeLine());
++          if(!Display.isNull(link.getLabel()))lines(edge,"label",link.getLabel());
++        }
++        text(page,"warning",diagram.getWarningOrError());
++      }else{
++        attr(page,"status","unsupported");text(page,"diagnostic","Native model "+diagram.getClass().getName()+" has no CucaDiagram graph projection.");if(failed==0)failed=3;
++      }
++      Path svg=renderDir.resolve("page-"+index+".svg");
++      try(OutputStream stream=Files.newOutputStream(svg)){diagram.exportDiagram(stream,0,new FileFormatOption(FileFormat.SVG));}
++      attr(page,"svg",svg.toString());index++;
++    }
++    if(index==0){attr(root,"status","error");text(root,"diagnostic","No PlantUML diagram blocks were parsed.");failed=2;}
++    Transformer serializer=TransformerFactory.newInstance().newTransformer();
++    serializer.setOutputProperty(OutputKeys.ENCODING,"UTF-8");
++    serializer.transform(new DOMSource(doc),new StreamResult(output.toFile()));
++    if(failed!=0)System.exit(failed);
++  }
++}
+--- a/skills/productive-ui/references/diagram-import.md
++++ b/skills/productive-ui/references/diagram-import.md
+@@ -1,10 +1,23 @@
+-# Import and reframe an existing draw.io diagram
++# Read and review an existing diagram
+ 
+-Read this when the user supplies an existing multi-page diagram and wants a clearer document, presentation, or updated diagram. Keep the source file, extract its meaning, then use [diagrams.md](diagrams.md) to choose content, structure, typography, brand and output format.
++Use this entry when a user brings a draw.io, Excalidraw, Mermaid or PlantUML source. Extract its meaning, inspect its native rendering, then use [diagrams.md](diagrams.md) to choose the composition and delivery format.
+ 
+-## Read the source
++## Choose the source and consumer
+ 
+-The portable extractor needs Python 3 and its standard library:
++| Input | Semantic source | Geometry for review |
++| --- | --- | --- |
++| draw.io XML, compressed pages, embedded SVG/PNG | Supplied cell model: original IDs, wrappers, labels, groups, parents and endpoints | Export the selected page with draw.io, then pass its SVG with `--rendered-svg`. SVG wrappers must expose `data-cell-id`; missing mappings are reported. |
++| Excalidraw scene JSON | Every original element and document field, including groups, frames, bound text, arrow bindings, deleted elements and files | Official `exportToSvg` plus `getCommonBounds`, measured in Chromium. Text is matched by complete displayed content and position. Rendered edge-route checks remain unmeasured because the SVG has no element IDs. |
++| Mermaid flowchart | Official parser database: vertices, edges, authored edge IDs and nested subgraphs | Official Mermaid SVG, measured in Chromium through renderer IDs. |
++| PlantUML graph models | Official Java model: qualified entity names, original aliases, groups, member lines, link endpoints, endpoint decorations, ports, roles and multiplicities | Official SVG, measured through native entity/link IDs. Class diagrams have a native regression fixture. Other `CucaDiagram` graph models use the same projection; inspect their coverage. |
++
++Mermaid sequence diagrams and PlantUML models outside `CucaDiagram` produce an explicit unsupported result and retain their native SVG. Their review has `status: "unavailable"` and `findings: null`. A parser error carries its native diagnostic.
++
++Textual inputs retain complete `source_text`, including line endings and terminal whitespace. Excalidraw also retains `native_document` and each complete `source_record`. Native parser labels are labelled as interpreted output; use the retained source when literal source spelling matters.
++
++## Start with the portable reader
++
++draw.io and Excalidraw semantic reading use Python's standard library:
+ 
+ ```sh
+ python3 <skill>/scripts/read-diagram.py workshop.drawio --list
+@@ -12,48 +25,106 @@
+ python3 <skill>/scripts/read-diagram.py workshop.drawio --page 0 --page 1 --output selected.json
+ python3 <skill>/scripts/read-diagram.py workshop.drawio.svg --page all --output all-pages.json
+ python3 <skill>/scripts/read-diagram.py workshop.drawio.png --page name:"Workshop intake"
++python3 <skill>/scripts/read-diagram.py sketch.excalidraw --output sketch.json
+ ```
+ 
+-Indexes are zero-based. Use `id:ID`, `name:NAME`, an index, or `all`; repeat `--page` for a chosen order. A multi-page file without a selection stops and lists its pages. A single-page file may omit `--page`. `--list` lists pages without decoding their cell content.
++Indexes are zero-based. Use `id:ID`, `name:NAME`, an index, or `all`; repeat `--page` for a chosen order. Multi-page draw.io files require a selection. Single-page sources may omit `--page`. draw.io `--list` reads its page catalog without decoding cell content. PlantUML page listing invokes its native parser.
+ 
+-Accepted containers are ordinary or compressed `mxfile`, a bare `mxGraphModel`, SVG with its draw.io `content` attribute, and PNG with `mxfile` or `mxGraphModel` text metadata. PNG `tEXt`, `zTXt` and `iTXt` are read directly; Pillow is not required by the extractor. Compression follows the official URI-encoding → raw DEFLATE → Base64 page format.
++draw.io containers include ordinary or compressed `mxfile`, bare `mxGraphModel`, SVG with its `content` attribute, and PNG with `mxfile` or `mxGraphModel` text metadata. The reader supports PNG `tEXt`, `zTXt` and `iTXt` and the official URI encoding → raw DEFLATE → Base64 page format.
+ 
+-## Use the extracted content
++Extensions select the adapter: `.drawio`/`.xml`/`.svg`/`.png`, `.excalidraw`/`.json`, `.mmd`/`.mermaid`, or `.puml`/`.plantuml`. Use `--format drawio|excalidraw|mermaid|plantuml` for another extension.
+ 
+-| JSON field | Use |
++## Install native consumers when needed
++
++Use a tools directory for optional dependencies. The browser bridge resolves packages from `--module-root`, then the current project.
++
++```sh
++npm install --prefix /path/to/diagram-tools --no-save --package-lock=false \
++  mermaid@12.4.1 @excalidraw/excalidraw@0.18.1 esbuild@0.28.2 playwright@1.65.2
++node /path/to/diagram-tools/node_modules/playwright/cli.js install chromium
++```
++
++For PlantUML, obtain the official JAR from [PlantUML releases](https://github.com/plantuml/plantuml/releases) and use a JDK with Java source-file execution. The native regression used PlantUML 1.2026.10, Java 21 and Graphviz 2.43.0. `ReadPlantuml.java` reads the official model and renders through that JAR; unavailable runtime/API errors are retained.
++
++The measured browser run used Node 24.15.0 and Chromium 159.0.8154.6. Dependency versions appear in the result. The bridge creates its own temporary directory, local HTTP server and browser context, then closes them after the request.
++
++## Render, review and retain the result
++
++```sh
++python3 <skill>/scripts/read-diagram.py workshop.drawio --page id:intake \
++  --review --rendered-svg intake-native.svg --render-dir review/drawio \
++  --screenshot review/drawio.png --output review/drawio.json
++
++python3 <skill>/scripts/read-diagram.py sketch.excalidraw --review \
++  --module-root /path/to/diagram-tools --render-dir review/excalidraw \
++  --screenshot review/excalidraw.png --output review/excalidraw.json
++
++python3 <skill>/scripts/read-diagram.py flow.mmd --review \
++  --module-root /path/to/diagram-tools --render-dir review/mermaid \
++  --screenshot review/mermaid.png --output review/mermaid.json
++
++python3 <skill>/scripts/read-diagram.py model.puml --page all --review \
++  --plantuml-jar /path/to/plantuml.jar --module-root /path/to/diagram-tools \
++  --render-dir review/plantuml --output review/plantuml.json
++```
++
++Choose output paths distinct from the input. `--render-dir` retains SVGs as `page-INDEX.svg`. Without it, native SVG text stays in the result. `--screenshot` records the actual Chromium consumer. For multiple PlantUML pages, use separate invocations and screenshot filenames.
++
++For draw.io, export the matching selected page with the native editor. The [official embed protocol](https://www.drawio.com/docs/reference/embed-mode/) also exposes export. Use the current official self-hosted viewer/editor when a hosted consumer is unavailable; record its release and actual method. The regression used draw.io 32.8.0's official viewer `Graph.getSvg` after its native codec decoded the original XML.
++
++Read `status`, `diagnostics` and every page's `review.coverage` before interpreting findings:
++
++| Exit | Meaning |
+ | --- | --- |
+-| `available_pages`, `selected_pages`, page `index/id/name` | State exactly which source pages informed the deliverable. IDs are local to a page. |
+-| `nodes` and `label/label_raw` | Use readable text for composition; retain the original HTML or literal label for editing and review. |
+-| `edges.source/target`, `arrows`, `direction` | Preserve relationships and arrow direction. An unspecified arrow remains unspecified until inspected in the source. |
+-| `groups`, `parent_id`, `children`, `ancestors`, `layers` | Preserve ownership and meaningful nesting. Do not flatten a team, phase or boundary into decoration. |
+-| `geometry` | Original parent-relative bounds, relative edge geometry, explicit points and offsets for interpreting the source. |
+-| `labels.owner_id` | Keep attached edge labels with their owning relationship. |
+-| `properties`, `visible`, `warnings` | Keep wrapper metadata, hidden ancestry and unresolved context visible to the agent. |
++| `0` | Extraction completed. With `--review`, no findings occurred in the measured checks. |
++| `1` | Measured review found issues with complete coverage of its declared checks. |
++| `2` | Invalid input, native parser error, unavailable runtime or failed renderer. |
++| `3` | Unsupported semantic model or partial coverage. Findings may also be present; inspect the JSON. |
+ 
+-`object` and `UserObject` wrappers keep their original IDs, labels and custom properties. HTML labels have a readable text form and an unchanged raw form. Placeholder labels remain literal and produce a warning. A loose edge can have an explicit endpoint point; a missing referenced ID produces a warning with that ID.
++A source-only draw.io review exits `3` with `native-svg-required`. Its original geometry remains available. Excalidraw review exits `3` whenever visible edges require route measurement. Failed native models have no geometry verdict.
+ 
+-Read the actual labels, branches and group memberships. Counts help find omissions; the source's meaning comes from its relationships and context. If a source page has the same name as another page, choose its ID or index.
++## Use the records without losing meaning
+ 
+-## Reframe for the destination
++| Field | Use |
++| --- | --- |
++| `source_text`, `native_document`, `source_record` | Recover the complete original source and native Excalidraw fields. |
++| `available_pages`, `selected_pages`, page `index/id/name` | Identify the pages used. IDs are local to a source page. |
++| `nodes`, `label`, `label_raw`, `label_lines`, `body_lines` | Compose from meaning while retaining literal labels or native interpreted lines. draw.io HTML keeps its raw form alongside readable text. |
++| `edges.source/target`, `arrows`, native link fields | Preserve relationships, direction, roles, multiplicity and ports. Unspecified endpoints remain unspecified. |
++| `id_origin`, `source_id`, `uid` | Distinguish authored IDs, native generated link IDs, qualified PlantUML names and renderer IDs. PlantUML `source_id` retains its authored alias. |
++| `groups`, `parent_id`, `children`, `ancestors`, `group_ids`, `layers` | Preserve ownership and nesting. Excalidraw selection groups retain membership without inventing visible boundaries; frames retain their native bounds. |
++| `labels.owner_id`, native bindings | Keep text attached to its object or relationship. |
++| `geometry`, `rendered_bounds`, `rendered_route`, `geometry_provenance` | Distinguish source coordinates, official native bounds and measured SVG geometry. |
++| `visible`, `warnings`, `diagnostics`, `review.coverage` | Keep hidden records, unresolved context and unmeasured elements explicit. |
+ 
+-1. Keep the original file and choose the pages explicitly. Write a short inventory of the decisions, handoffs or relationships that the audience needs.
+-2. Choose the reading order and group structure using `diagrams.md`. Explore structural alternatives when changing the story, ownership boundaries, or page format.
+-3. Build destination geometry from the extracted content. Use source IDs in your rendering data or `data-source-id` attributes so labels and endpoints stay traceable. The extractor supplies content and source geometry; the agent chooses the composition.
+-4. For a document, size text at the intended inline width and route branches where they can be followed. For a 16:9 presentation, reorganize the sequence and line wraps for the wider canvas. A tiny document diagram pasted onto a slide usually wastes the available reading area.
+-5. Record every omitted, renamed, merged or invented item. When no semantic content changes, say so and list the presentation changes: grouping treatment, routes, coordinates, palette, line wraps and masthead.
+-6. Open the actual SVG/HTML and raster output at their intended size. Inspect connector-label collisions, arrow direction, long labels, group boundaries and page edges. Correct the visible defect, then retain the final export.
+-7. When native editing is part of the request, open the retained or updated `.drawio` file in the native editor, select the pages and objects, edit and undo, and save a separate native copy. Reopen that copy and read the changed or preserved content.
++draw.io `object` and `UserObject` wrappers retain custom properties. Placeholder labels remain literal and produce a warning. Missing referenced IDs are concrete findings. Duplicate IDs and cyclic draw.io parents stop extraction.
+ 
+-Use the available official native editor for the editing replay. The [draw.io repository](https://github.com/jgraph/drawio) also documents a public test editor and local deployment options. Record the actual editor and version used with the saved file.
++Geometry checks cover node bounds overlap, text outside its owner, children outside native group boundaries, and sampled routes crossing unrelated nodes or labels. The reader also checks missing endpoints, missing bound elements and nonreciprocal text bindings. Bounds use 1 px overlap and 2 px containment tolerances. Routes normally sample at intervals up to 2 px; a 4,096-segment cap reports the actual sample spacing.
+ 
+-Use a renderer appropriate to the deliverable. A small source-specific coordinate map is often sufficient for two or three pages. Reuse diagram libraries or native editing when they fit the task; do not build a general layout engine to reframe a single document.
++The JSON names checks not performed: perceptual readability, line-line crossings, clipping and occlusion, contrast, and exact nonrectangular silhouette intersection. Open native output to judge these. A long label can fit its box yet read poorly at publication width.
+ 
+-## Actual format failures
++## Reframe and compare
+ 
+-The CLI exits with status 2 and a specific message for ambiguous page selection, missing embedded diagram data, malformed compressed data, invalid XML, duplicate IDs or cyclic parents. Keep that result and request/use the original diagram file when the supplied image contains no editable diagram metadata. A screenshot can still guide a new drawing; record its labels and relationships through visible inspection.
++1. Preserve the supplied file and select its pages. Inventory decisions, handoffs and ownership boundaries the audience needs.
++2. Read actual labels, branches and memberships. Use [diagrams.md](diagrams.md) to choose reading order, grouping, typography and output size.
++3. Create a separate revised native source. Preserve authored IDs, original strings and relationships. Record intentional content edits separately from coordinate, routing, wrapping and style changes.
++4. Render both sources with the same official consumer. Read coverage, inspect at intended size, and correct visible defects.
++5. Compare original text, IDs, endpoints, memberships, bindings, member lines and properties directly. Retain native serialization changes as observations. For example, draw.io may omit explicit `x="0"` while live geometry has `x: 0`; original spelling remains in `source_text`.
++6. When native editing is requested, open the source in the official editor, perform the edit and Undo, save a separate native file and reopen it. Record the actual consumer/version and original versus intentionally changed values.
+ 
+-## Sources
++The regression covers multilingual long notes, terminal whitespace, nested groups, bound text, explicit edge IDs, malformed input, missing bindings, unsupported native models and native before/after geometry. From a Productive UI checkout:
+ 
+-- [Official draw.io file format](https://www.drawio.com/docs/reference/file-format/): cells, wrappers, geometry, page compression, SVG and PNG metadata.
+-- [Official diagram generation reference](https://www.drawio.com/docs/reference/diagram-generation/): valid graph and multi-page structures.
+-- [Official embed protocol](https://www.drawio.com/docs/reference/embed-mode/): loading editable XML and receiving native save/export results.
++```sh
++python3 scripts/read-diagram.test.py -v
++python3 scripts/read-diagram.test.py --native \
++  --module-root /path/to/diagram-tools --plantuml-jar /path/to/plantuml.jar \
++  --native-output review/native-tests -v
++```
++
++## Primary sources
++
++- [draw.io file format](https://www.drawio.com/docs/reference/file-format/) and [import/export](https://github.com/jgraph/drawio/wiki/Import-and-Export): cells, wrappers, compression, codec and SVG export.
++- [draw.io releases and versioning](https://github.com/jgraph/drawio/wiki/Releases-and-Versioning): official bundles and self-hosted consumers.
++- [Excalidraw element API](https://docs.excalidraw.com/docs/@excalidraw/excalidraw/api/excalidraw-element-skeleton) and [export utilities](https://docs.excalidraw.com/docs/@excalidraw/excalidraw/api/utils/export): native scene elements and `exportToSvg`.
++- [Mermaid usage](https://mermaid.js.org/config/usage.html) and [parser architecture](https://mermaid.js.org/community/new-diagram.html): native parsing, database and rendering.
++- [PlantUML command line](https://plantuml.com/command-line), [graph model](https://plantuml.github.io/plantuml/javadoc/net/atmp/CucaDiagram.html), [entities](https://plantuml.github.io/plantuml/javadoc/net/sourceforge/plantuml/abel/Entity.html) and [links](https://plantuml.github.io/plantuml/javadoc/net/sourceforge/plantuml/abel/Link.html): native model projection and renderer. The Java bridge was compiled against the named JAR, including APIs newer than cached Javadoc pages.
+--- /dev/null
++++ b/scripts/read-diagram.test.py
+@@ -0,0 +1,239 @@
++#!/usr/bin/env python3
++"""Semantic regression tests; --native adds actual official renderer consumers."""
++import argparse
++import base64
++import importlib.util
++import json
++import subprocess
++import sys
++import tempfile
++import unittest
++from pathlib import Path
++from urllib.parse import quote
++import zlib
++
++ROOT = Path(__file__).resolve().parents[1]
++READER = ROOT / "skills/productive-ui/scripts/read-diagram.py"
++FIXTURES = Path(__file__).with_name("fixtures") / "diagram-adapters"
++spec = importlib.util.spec_from_file_location("diagram_reader", READER)
++reader = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(reader)
++
++OPTIONS = argparse.ArgumentParser(add_help=False)
++OPTIONS.add_argument("--native", action="store_true")
++OPTIONS.add_argument("--module-root", type=Path)
++OPTIONS.add_argument("--plantuml-jar", type=Path)
++OPTIONS.add_argument("--native-output", type=Path)
++args, remaining = OPTIONS.parse_known_args()
++if args.native and (not args.module_root or not args.plantuml_jar):
++    OPTIONS.error("--native requires --module-root and --plantuml-jar")
++
++
++class SourceSemantics(unittest.TestCase):
++    def test_drawio_original_text_ids_relations_and_groups(self):
++        result = reader.read_diagram(FIXTURES / "reading-day.drawio")
++        self.assertEqual(result["source_text"], (FIXTURES / "reading-day.drawio").read_bytes().decode("utf-8"))
++        page = result["pages"][0]
++        nodes = {n["id"]: n for n in page["nodes"]}
++        edges = {e["id"]: e for e in page["edges"]}
++        original = json.loads((FIXTURES / "original-inputs.json").read_text())
++        self.assertEqual(nodes["request"]["label_raw"], original["intake"])
++        self.assertEqual(nodes["notes"]["label_raw"], original["long"])
++        self.assertEqual(nodes["spaces"]["label_raw"], original["spaces"])
++        self.assertEqual(nodes["request"]["properties"]["owner"], "Léa Martin  ")
++        self.assertEqual(nodes["request"]["ancestors"], ["station", "team", "1", "0"])
++        self.assertEqual((edges["handoff"]["source"], edges["handoff"]["target"], edges["handoff"]["direction"]),
++                         ("request", "desk", "forward"))
++        self.assertEqual(page["labels"][0]["owner_id"], "handoff")
++
++    def test_compressed_drawio_and_explicit_page_selection(self):
++        source = '<mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="café" parent="1" vertex="1" value="  A&#10;&#10;"/></root></mxGraphModel>'
++        compressor = zlib.compressobj(wbits=-15)
++        payload = compressor.compress(quote(source, safe="").encode()) + compressor.flush()
++        encoded = base64.b64encode(payload).decode()
++        native = '<mxfile><diagram id="a" name="同名">' + encoded + '</diagram><diagram id="b" name="同名">' + encoded + '</diagram></mxfile>\r\n'
++        with tempfile.TemporaryDirectory() as directory:
++            file = Path(directory) / "pages.drawio"; file.write_bytes(native.encode())
++            with self.assertRaises(reader.DiagramError): reader.read_diagram(file)
++            with self.assertRaises(reader.DiagramError): reader.read_diagram(file, ["name:同名"])
++            result = reader.read_diagram(file, ["id:b"])
++            self.assertEqual(result["source_text"], native)
++            self.assertEqual(result["selected_pages"], [1])
++            self.assertEqual(result["pages"][0]["nodes"][0]["label_raw"], "  A\n\n")
++
++    def test_excalidraw_every_original_field_is_retained(self):
++        source = FIXTURES / "reading-day.excalidraw"
++        data = json.loads(source.read_text())
++        result = reader.read_diagram(source)
++        self.assertEqual(result["native_document"], data)
++        original = json.loads((FIXTURES / "original-inputs.json").read_text())
++        spaces = next(e for e in data["elements"] if e["id"] == "spaces")
++        self.assertEqual(spaces["text"], original["spaces"])
++        self.assertEqual(spaces["originalText"], original["spaces"])
++        self.assertEqual(result["source_text"], source.read_bytes().decode())
++        records = [r for kind in ("nodes", "groups", "edges", "labels") for r in result["pages"][0][kind] if "source_record" in r]
++        self.assertEqual({r["id"]: r["source_record"] for r in records}, {r["id"]: r for r in data["elements"]})
++        groups = {r["id"]: r for r in result["pages"][0]["groups"]}
++        self.assertTrue(groups["team"]["virtual"])
++        self.assertIn("request", groups["station"]["children"])
++
++    def test_excalidraw_duplicate_id_is_an_error(self):
++        with self.assertRaisesRegex(reader.DiagramError, "Duplicate"):
++            reader.read_diagram(FIXTURES / "reading-day-duplicate-id.excalidraw")
++
++    def test_missing_binding_is_a_finding_without_fake_geometry(self):
++        result = reader.read_diagram(FIXTURES / "reading-day-missing-binding.excalidraw")
++        report = reader.review_page(result["pages"][0])
++        self.assertIn("missing-reference", [f["code"] for f in report["findings"]])
++        self.assertEqual(report["coverage"]["status"], "partial")
++        self.assertEqual(report["coverage"]["node_bounds"]["measured"], 0)
++
++    def test_missing_drawio_target_keeps_original_reference(self):
++        result = reader.read_diagram(FIXTURES / "reading-day-missing-target.drawio", review=True)
++        self.assertEqual(result["pages"][0]["edges"][0]["target"], "absent-desk")
++        self.assertIn("missing-reference", [f["code"] for f in result["review"]["0"]["findings"]])
++        self.assertEqual(result["status"], "partial")
++
++    def test_source_geometry_never_masquerades_as_native_measurement(self):
++        result = reader.read_diagram(FIXTURES / "reading-day.drawio", review=True)
++        self.assertEqual(result["status"], "partial")
++        self.assertEqual(result["review"]["0"]["coverage"]["node_bounds"], {"measured": 0, "expected": 5})
++        self.assertIn("native-svg-required", [d["code"] for d in result["diagnostics"]])
++
++    def test_unknown_excalidraw_type_is_explicit_and_keeps_content(self):
++        data = {"type": "excalidraw", "version": 2, "elements": [{"id": "unusual", "type": "futureShape", "x": 1, "y": 2, "width": 30, "height": 40, "caption": " 原文\n"}]}
++        with tempfile.TemporaryDirectory() as directory:
++            file = Path(directory) / "new.excalidraw"; file.write_text(json.dumps(data))
++            result = reader.read_diagram(file)
++            self.assertEqual(result["status"], "partial")
++            self.assertEqual(result["pages"][0]["nodes"][0]["source_record"], data["elements"][0])
++
++    def test_failed_native_model_has_no_zero_issue_verdict(self):
++        for status in ("error", "unsupported"):
++            page = reader.empty_page(); page["native_status"] = status
++            report = reader.review_page(page)
++            self.assertEqual(report["status"], "unavailable")
++            self.assertIsNone(report["findings"])
++            self.assertEqual(report["coverage"]["status"], "unavailable")
++
++    def test_malformed_xml_is_an_error(self):
++        with self.assertRaises(reader.DiagramError):
++            reader.read_diagram(FIXTURES / "reading-day-malformed.drawio")
++
++    def test_cli_partial_exit_and_json_are_consistent(self):
++        with tempfile.TemporaryDirectory() as directory:
++            output = Path(directory) / "result.json"
++            command = [sys.executable, str(READER), str(FIXTURES / "reading-day.drawio"), "--review", "--output", str(output)]
++            completed = subprocess.run(command, capture_output=True, text=True)
++            self.assertEqual(completed.returncode, 3, completed.stderr)
++            self.assertEqual(json.loads(output.read_text())["status"], "partial")
++
++
++if args.native:
++    class NativeConsumers(unittest.TestCase):
++        @classmethod
++        def setUpClass(cls):
++            cls.temporary = tempfile.TemporaryDirectory(prefix="pui-diagram-tests-")
++            cls.output = args.native_output or Path(cls.temporary.name)
++            cls.output.mkdir(parents=True, exist_ok=True)
++            cls.runs = []
++
++        @classmethod
++        def tearDownClass(cls):
++            (cls.output / "commands.json").write_text(json.dumps(cls.runs, ensure_ascii=False, indent=2) + "\n")
++            cls.temporary.cleanup()
++
++        def consume(self, source, name, extra=()):
++            directory = self.output / name
++            output = self.output / (name + ".json")
++            command = [sys.executable, str(READER), str(FIXTURES / source), "--review", "--module-root",
++                       str(args.module_root), "--render-dir", str(directory), "--output", str(output),
++                       "--plantuml-jar", str(args.plantuml_jar), *extra]
++            completed = subprocess.run(command, capture_output=True, text=True)
++            self.runs.append({"name": name, "command": command, "exit_code": completed.returncode,
++                              "stdout": completed.stdout, "stderr": completed.stderr})
++            self.assertTrue(output.exists(), completed.stderr)
++            return completed.returncode, json.loads(output.read_text())
++
++        def test_mermaid_original_graph_and_real_geometry(self):
++            code, result = self.consume("reading-day-complete.mmd", "mermaid")
++            self.assertEqual(code, 0, result["diagnostics"])
++            self.assertEqual(result["source_text"], (FIXTURES / "reading-day-complete.mmd").read_bytes().decode())
++            page = result["pages"][0]
++            edge = next(e for e in page["edges"] if e["id"] == "handoff")
++            self.assertEqual((edge["source"], edge["target"], edge["id_origin"]), ("request", "desk", "source"))
++            self.assertEqual(len(page["groups"]), 2)
++            original = json.loads((FIXTURES / "original-inputs.json").read_text())
++            self.assertIn(original["long"], result["source_text"])
++            self.assertIn(original["spaces"], result["source_text"])
++            self.assertEqual(result["review"]["0"]["coverage"]["edge_routes"], {"measured": 2, "expected": 2})
++
++        def test_mermaid_unsupported_sequence_is_not_an_empty_clean_graph(self):
++            code, result = self.consume("unsupported-sequence.mmd", "unsupported-mermaid")
++            self.assertEqual(code, 3)
++            self.assertEqual(result["status"], "unsupported")
++            self.assertEqual(result["review"]["0"]["status"], "unavailable")
++            self.assertIsNone(result["review"]["0"]["findings"])
++            self.assertTrue((self.output / "unsupported-mermaid/page-0.svg").exists())
++
++        def test_mermaid_parser_error_is_retained(self):
++            code, result = self.consume("malformed.mmd", "malformed-mermaid")
++            self.assertEqual(code, 2)
++            self.assertEqual(result["status"], "error")
++            self.assertTrue(result["diagnostics"])
++
++        def test_excalidraw_bad_bounds_are_found_and_routes_are_explicit(self):
++            code, result = self.consume("reading-day-bad.excalidraw", "bad-excalidraw")
++            self.assertEqual(code, 3)
++            codes = {f["code"] for f in result["review"]["0"]["findings"]}
++            self.assertIn("bound-label-outside-node", codes)
++            self.assertIn("child-outside-group", codes)
++            self.assertEqual(result["review"]["0"]["coverage"]["edge_routes"], {"measured": 0, "expected": 2})
++
++        def test_plantuml_native_qualified_ids_members_and_relations(self):
++            code, result = self.consume("reading-day-multiline.puml", "plantuml")
++            self.assertEqual(code, 0, result["diagnostics"])
++            page = result["pages"][0]
++            request = next(n for n in page["nodes"] if n["source_id"] == "request")
++            self.assertEqual(request["id"], "team.station.request")
++            self.assertEqual(request["body_lines"], json.loads((FIXTURES / "original-inputs.json").read_text())["members"])
++            handoff = next(e for e in page["edges"] if e["source"] == "team.station.request")
++            self.assertEqual((handoff["target"], handoff["arrows"]), ("team.station.desk", {"start": "NONE", "end": "ARROW"}))
++            self.assertEqual(result["source_text"], (FIXTURES / "reading-day-multiline.puml").read_bytes().decode())
++            self.assertEqual(result["review"]["0"]["coverage"]["edge_routes"], {"measured": 2, "expected": 2})
++
++        def test_plantuml_stereotype_and_multiplicity_remain_native_fields(self):
++            code, result = self.consume("plantuml-details.puml", "plantuml-details")
++            self.assertEqual(code, 0, result["diagnostics"])
++            page = result["pages"][0]
++            request = next(n for n in page["nodes"] if n["source_id"] == "request")
++            self.assertIn("Coordinator", request["stereotype"])
++            edge = page["edges"][0]
++            self.assertEqual((edge["source_quantifier"], edge["target_quantifier"]), ("1", "0..*"))
++            self.assertEqual((edge["source"], edge["target"]), ("request", "desk"))
++
++        def test_plantuml_unsupported_sequence_retains_native_render(self):
++            code, result = self.consume("unsupported-sequence.puml", "unsupported-plantuml")
++            self.assertEqual(code, 3)
++            self.assertEqual(result["review"]["0"]["status"], "unavailable")
++            self.assertTrue((self.output / "unsupported-plantuml/page-0.svg").exists())
++
++        def test_plantuml_syntax_error_retains_location_and_native_error_svg(self):
++            code, result = self.consume("plantuml-probe.puml", "malformed-plantuml")
++            self.assertEqual(code, 2)
++            self.assertEqual(result["review"]["0"]["status"], "unavailable")
++            self.assertIn("plantuml-syntax-error", [d["code"] for d in result["diagnostics"]])
++            self.assertTrue((self.output / "malformed-plantuml/page-0.svg").exists())
++
++        def test_drawio_native_bad_geometry_matches_source_ids(self):
++            code, result = self.consume("reading-day-bad.drawio", "bad-drawio",
++                ["--rendered-svg", str(FIXTURES / "reading-day-bad-native.svg")])
++            self.assertEqual(code, 1)
++            findings = result["review"]["0"]["findings"]
++            self.assertTrue(any(f["code"] == "node-overlap" and f["ids"] == ["request", "desk"] for f in findings))
++            self.assertTrue(any(f["code"] == "child-outside-group" and f["ids"] == ["volunteer", "team"] for f in findings))
++            self.assertEqual(result["review"]["0"]["coverage"]["status"], "measured")
++
++
++if __name__ == "__main__":
++    unittest.main(argv=[sys.argv[0], *remaining])
+--- /dev/null
++++ b/scripts/fixtures/diagram-adapters/malformed.mmd
+@@ -0,0 +1,2 @@
++flowchart LR
++request["unterminated
+--- /dev/null
++++ b/scripts/fixtures/diagram-adapters/original-inputs.json
+@@ -0,0 +1,24 @@
++{
++  "title": "週末閱讀日 / Reading day",
++  "group": "入口工作・受付 / Entrée",
++  "intake": "報名確認 / RSVP — Café Léa",
++  "desk": "入口桌・窓際",
++  "volunteer": "林庭安 / Ting-an",
++  "edge": "核對名單 → 交接 / vérifier",
++  "long": "請保留這份原始名單的每一個字。林庭安、Léa Martin 與佐藤さん輪流在入口桌協助來賓，先核對報名，再確認無障礙動線，最後把借閱卡交給值班同學。\nThe reading circle begins at 10:30. Keep “Café Léa”, punctuation, spaces, and the handoff relation intact; a long label must remain readable when the native renderer chooses the geometry.\n受付の案内は短く、記録は完全に。🪴\n",
++  "spaces": "  原始空白 / espaces conservés\t\n\n",
++  "members": [
++    "+姓名: String",
++    "+簽到時間: DateTime",
++    "+checkIn(): void"
++  ],
++  "ids": {
++    "group": "team",
++    "nestedGroup": "station",
++    "intake": "request",
++    "desk": "desk",
++    "volunteer": "volunteer",
++    "edge": "handoff",
++    "edgeLabel": "handoff-label"
++  }
++}
+--- /dev/null
++++ b/scripts/fixtures/diagram-adapters/plantuml-details.puml
+@@ -0,0 +1,7 @@
++@startuml
++class "報名 / RSVP" as request <<Coordinator>> {
+++姓名: String
++}
++class "入口桌 / Desk" as desk
++request "1" --> "0..*" desk : 核對 / handoff
++@enduml
+--- /dev/null
++++ b/scripts/fixtures/diagram-adapters/plantuml-probe.puml
+@@ -0,0 +1,9 @@
++@startuml
++package Team as team {
++class "Café Léa / 受付" as request {
+++name: String
++}
++class Desk as desk
++}
++request --> desk : 核對
++@enduml
+--- /dev/null
++++ b/scripts/fixtures/diagram-adapters/reading-day-bad-native.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" style="background: #ffffff; background-color: light-dark(#ffffff, #121212);" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1302px" height="1031px" viewBox="0 0 1302 1031" id="ge-svg-34r_kNISl3vihAiNkJs5"><style type="text/css">@supports (color: light-dark(#000, #fff)) { #ge-svg-34r_kNISl3vihAiNkJs5 { --ge-adaptive-bg: light-dark(#ffffff, var(--ge-dark-color, #121212)); --ge-adaptive-fg: light-dark(#000000, var(--ge-light-color, #ffffff)); } }</style><defs/><rect fill="#ffffff" width="100%" height="100%" x="0" y="0" style="fill: light-dark(rgb(255, 255, 255), rgb(18, 18, 18));"/><g><g data-cell-id="0"><g data-cell-id="1"><g data-cell-id="team"><g transform="translate(0.5,0.5)"><path d="M 10 46 L 10 10 L 970 10 L 970 46" fill="#ffffff" stroke="#7a8e81" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(255, 255, 255), rgb(18, 18, 18)); stroke: light-dark(rgb(122, 142, 129), rgb(107, 124, 113));"/><path d="M 10 46 L 10 550 L 970 550 L 970 46" fill="none" stroke="#7a8e81" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(122, 142, 129), rgb(107, 124, 113));"/><path d="M 10 46 L 970 46" fill="none" stroke="#7a8e81" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(122, 142, 129), rgb(107, 124, 113));"/></g><g><g fill="#000000" font-family="Arial" font-weight="bold" text-anchor="middle" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);"><text x="490" y="36">入口工作・受付 / Entrée</text></g></g><g data-cell-id="station"><g transform="translate(0.5,0.5)"><path d="M 30 106 L 30 70 L 890 70 L 890 106" fill="#ffffff" stroke="#7a8e81" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(255, 255, 255), rgb(18, 18, 18)); stroke: light-dark(rgb(122, 142, 129), rgb(107, 124, 113));"/><path d="M 30 106 L 30 320 L 890 320 L 890 106" fill="none" stroke="#7a8e81" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(122, 142, 129), rgb(107, 124, 113));"/><path d="M 30 106 L 890 106" fill="none" stroke="#7a8e81" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(122, 142, 129), rgb(107, 124, 113));"/></g><g><g fill="#000000" font-family="Arial" font-weight="bold" text-anchor="middle" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);"><text x="460" y="96">週末閱讀日 / Reading day</text></g></g><g data-cell-id="request"><g transform="translate(0.5,0.5)"><rect x="60" y="150" width="70" height="100" rx="10.5" ry="10.5" fill="#f3f5f1" stroke="#4f695e" pointer-events="all" style="fill: light-dark(rgb(243, 245, 241), rgb(25, 27, 23)); stroke: light-dark(rgb(79, 105, 94), rgb(136, 158, 149));"/></g><g><g><switch><foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"><div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 68px; height: 1px; padding-top: 200px; margin-left: 61px;"><div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; "><div style="display: inline-block; font-size: 18px; font-family: Arial; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">報名確認 / RSVP — Café Léa</div></div></div></foreignObject><text x="95" y="161" fill="#000000" font-family="Arial" font-size="18px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);"><tspan x="95" y="161">報名確</tspan><tspan x="95" y="183">認 /</tspan><tspan x="95" y="205">RSVP</tspan><tspan x="95" y="227">— Café</tspan><tspan x="95" y="249">Léa</tspan></text></switch></g></g></g><g data-cell-id="desk"><g transform="translate(0.5,0.5)"><rect x="100" y="150" width="240" height="100" rx="15" ry="15" fill="#f3f5f1" stroke="#4f695e" pointer-events="all" style="fill: light-dark(rgb(243, 245, 241), rgb(25, 27, 23)); stroke: light-dark(rgb(79, 105, 94), rgb(136, 158, 149));"/></g><g><g><switch><foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"><div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 238px; height: 1px; padding-top: 200px; margin-left: 101px;"><div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; "><div style="display: inline-block; font-size: 18px; font-family: Arial; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">入口桌・窓際</div></div></div></foreignObject><text x="220" y="205" fill="#000000" font-family="Arial" font-size="18px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">入口桌・窓際</text></switch></g></g></g><g data-cell-id="handoff"><g transform="translate(0.5,0.5)"><path d="M 95 150 L 95 140 L 140 140 L 140 260 L 220 260 L 220 258.12" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="stroke" style="stroke: var(--ge-adaptive-fg, #000000);"/><path d="M 220 251.12 L 223.5 258.12 L 216.5 258.12 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10" pointer-events="all" style="fill: var(--ge-adaptive-fg, #000000); stroke: var(--ge-adaptive-fg, #000000);"/></g><g><g fill="#000000" font-family="Arial" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);"><rect fill="#ffffff" stroke="none" x="49" y="209" width="184" height="20" stroke-width="0" style="fill: var(--ge-adaptive-bg, #ffffff);"/><text x="140" y="225">核對名單 → 交接 / vérifier</text></g></g><g data-cell-id="handoff-label"><g><rect x="100" y="218" width="200" height="60" fill="none" stroke="none" pointer-events="all"/></g><g><g><switch><foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"><div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 198px; height: 1px; padding-top: 248px; margin-left: 101px;"><div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; "><div style="display: inline-block; font-size: 16px; font-family: Arial; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">原始空白 / espaces conservés	<div><br /></div><div><br /></div></div></div></div></foreignObject><text x="200" y="224" fill="#000000" font-family="Arial" font-size="16px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);"><tspan x="200" y="224">原始空白 / espaces</tspan><tspan x="200" y="243">conservés</tspan><tspan x="200" y="262"></tspan><tspan x="200" y="281"></tspan></text></switch></g></g></g></g></g><g data-cell-id="volunteer"><g transform="translate(0.5,0.5)"><rect x="990" y="400" width="300" height="100" rx="15" ry="15" fill="#f3f5f1" stroke="#4f695e" pointer-events="all" style="fill: light-dark(rgb(243, 245, 241), rgb(25, 27, 23)); stroke: light-dark(rgb(79, 105, 94), rgb(136, 158, 149));"/></g><g><g><switch><foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"><div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 298px; height: 1px; padding-top: 450px; margin-left: 991px;"><div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; "><div style="display: inline-block; font-size: 18px; font-family: Arial; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">林庭安 / Ting-an</div></div></div></foreignObject><text x="1140" y="455" fill="#000000" font-family="Arial" font-size="18px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">林庭安 / Ting-an</text></switch></g></g></g><g data-cell-id="checkin"><g transform="translate(0.5,0.5)"><path d="M 990 450 L 95 450 L 95 258.12" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="stroke" style="stroke: var(--ge-adaptive-fg, #000000);"/><path d="M 95 251.12 L 98.5 258.12 L 91.5 258.12 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10" pointer-events="all" style="fill: var(--ge-adaptive-fg, #000000); stroke: var(--ge-adaptive-fg, #000000);"/></g><g><g fill="#000000" font-family="Arial" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);"><rect fill="#ffffff" stroke="none" x="390" y="441" width="106" height="20" stroke-width="0" style="fill: var(--ge-adaptive-bg, #ffffff);"/><text x="442" y="457">簽到 / check in</text></g></g></g></g><g data-cell-id="notes"><g><rect x="30" y="640" width="1100" height="240" fill="none" stroke="none" pointer-events="all"/></g><g><g><switch><foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"><div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe flex-start; justify-content: unsafe flex-start; width: 1098px; height: 1px; padding-top: 647px; margin-left: 32px;"><div style="box-sizing: border-box; font-size: 0; text-align: left; color: #000000; "><div style="display: inline-block; font-size: 18px; font-family: Arial; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">請保留這份原始名單的每一個字。林庭安、Léa Martin 與佐藤さん輪流在入口桌協助來賓，先核對報名，再確認無障礙動線，最後把借閱卡交給值班同學。<br />The reading circle begins at 10:30. Keep “Café Léa”, punctuation, spaces, and the handoff relation intact; a long label must remain readable when the native renderer chooses the geometry.<br />受付の案内は短く、記録は完全に。🪴<div><br /></div></div></div></div></foreignObject><text x="32" y="665" fill="#000000" font-family="Arial" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);"><tspan x="32" y="665">請保留這份原始名單的每一個字。林庭安、Léa Martin</tspan><tspan x="32" y="687">與佐藤さん輪流在入口桌協助來賓，先核對報名，再確認無障礙動線，最後把借閱卡交給值班同學。</tspan><tspan x="32" y="709">The reading circle begins at 10:30. Keep “Café Léa”, punctuation, spaces, and the handoff relation intact; a long label must remain</tspan><tspan x="32" y="731">readable when the native renderer chooses the geometry.</tspan><tspan x="32" y="753">受付の案内は短く、記録は完全に。🪴</tspan><tspan x="32" y="775"></tspan></text></switch></g></g></g><g data-cell-id="spaces"><g><rect x="30" y="940" width="600" height="80" fill="none" stroke="none" pointer-events="all"/></g><g><g><switch><foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"><div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe flex-start; justify-content: unsafe flex-start; width: 598px; height: 1px; padding-top: 947px; margin-left: 32px;"><div style="box-sizing: border-box; font-size: 0; text-align: left; color: #000000; "><div style="display: inline-block; font-size: 18px; font-family: Arial; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">原始空白 / espaces conservés	<div><br /></div><div><br /></div></div></div></div></foreignObject><text x="32" y="965" fill="#000000" font-family="Arial" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);"><tspan x="32" y="965">原始空白 / espaces conservés</tspan><tspan x="32" y="987"></tspan><tspan x="32" y="1009"></tspan></text></switch></g></g></g></g></g></g><switch><g requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"/><a transform="translate(0,-5)" xlink:href="https://www.drawio.com/doc/faq/svg-export-text-problems" target="_blank"><text text-anchor="middle" font-size="10px" x="50%" y="100%">Text is not SVG - cannot display</text></a></switch></svg>
+\ No newline at end of file
+--- /dev/null
++++ b/scripts/fixtures/diagram-adapters/reading-day-bad.drawio
+@@ -0,0 +1 @@
++<mxfile host="app.diagrams.net" version="29"><diagram id="reading-day" name="週末閱讀日 / Reading day"><mxGraphModel pageWidth="1200" pageHeight="1100"><root><mxCell id="0" /><mxCell id="1" parent="0" /><mxCell id="team" value="入口工作・受付 / Entrée" parent="1" vertex="1" style="swimlane;html=0;startSize=36;fillColor=#ffffff;strokeColor=#7a8e81;fontFamily=Arial;fontSize=18;"><mxGeometry x="20" y="20" width="960" height="540" as="geometry" /></mxCell><mxCell id="station" value="週末閱讀日 / Reading day" parent="team" vertex="1" style="swimlane;html=0;startSize=36;fillColor=#ffffff;strokeColor=#7a8e81;fontFamily=Arial;fontSize=18;"><mxGeometry x="20" y="60" width="860" height="250" as="geometry" /></mxCell><object id="request" label="報名確認 / RSVP — Café Léa" owner="Léa Martin  "><mxCell parent="station" vertex="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f3f5f1;strokeColor=#4f695e;fontFamily=Arial;fontSize=18;"><mxGeometry x="30" y="80" width="70" height="100" as="geometry" /></mxCell></object><mxCell id="desk" value="入口桌・窓際" parent="station" vertex="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f3f5f1;strokeColor=#4f695e;fontFamily=Arial;fontSize=18;"><mxGeometry x="70" y="80" width="240" height="100" as="geometry" /></mxCell><mxCell id="volunteer" value="林庭安 / Ting-an" parent="team" vertex="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f3f5f1;strokeColor=#4f695e;fontFamily=Arial;fontSize=18;"><mxGeometry x="980" y="390" width="300" height="100" as="geometry" /></mxCell><mxCell id="notes" value="請保留這份原始名單的每一個字。林庭安、Léa Martin 與佐藤さん輪流在入口桌協助來賓，先核對報名，再確認無障礙動線，最後把借閱卡交給值班同學。&#10;The reading circle begins at 10:30. Keep “Café Léa”, punctuation, spaces, and the handoff relation intact; a long label must remain readable when the native renderer chooses the geometry.&#10;受付の案内は短く、記録は完全に。🪴&#10;" parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=18;align=left;verticalAlign=top;"><mxGeometry x="40" y="650" width="1100" height="240" as="geometry" /></mxCell><mxCell id="spaces" value="  原始空白 / espaces conservés&#09;&#10;&#10;" parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=18;align=left;verticalAlign=top;"><mxGeometry x="40" y="950" width="600" height="80" as="geometry" /></mxCell><mxCell id="handoff" value="核對名單 → 交接 / vérifier" source="request" target="desk" parent="station" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;startArrow=none;fontFamily=Arial;fontSize=16;"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="checkin" value="簽到 / check in" source="volunteer" target="request" parent="team" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;startArrow=none;fontFamily=Arial;fontSize=16;"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="handoff-label" value="  原始空白 / espaces conservés&#09;&#10;&#10;" parent="handoff" vertex="1" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=16;"><mxGeometry x="0" y="-40" width="200" height="60" as="geometry" relative="1" /></mxCell></root></mxGraphModel></diagram></mxfile>
+--- /dev/null
++++ b/scripts/fixtures/diagram-adapters/reading-day-bad.excalidraw
+@@ -0,0 +1,493 @@
++{
++  "type": "excalidraw",
++  "version": 2,
++  "source": "Original reading-day fixture authored for Productive UI adapter review",
++  "elements": [
++    {
++      "id": "request",
++      "type": "rectangle",
++      "x": 60,
++      "y": 80,
++      "width": 70,
++      "height": 120,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [
++        "team"
++      ],
++      "frameId": "station",
++      "index": "a0",
++      "roundness": null,
++      "seed": 1772907969,
++      "version": 4,
++      "versionNonce": 403782319,
++      "isDeleted": false,
++      "boundElements": [
++        {
++          "type": "text",
++          "id": "request-label"
++        },
++        {
++          "id": "handoff",
++          "type": "arrow"
++        },
++        {
++          "id": "checkin",
++          "type": "arrow"
++        }
++      ],
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false
++    },
++    {
++      "id": "desk",
++      "type": "rectangle",
++      "x": 180,
++      "y": 80,
++      "width": 240,
++      "height": 120,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [
++        "team"
++      ],
++      "frameId": "station",
++      "index": "a1",
++      "roundness": null,
++      "seed": 669715151,
++      "version": 3,
++      "versionNonce": 469486191,
++      "isDeleted": false,
++      "boundElements": [
++        {
++          "type": "text",
++          "id": "desk-label"
++        },
++        {
++          "id": "handoff",
++          "type": "arrow"
++        }
++      ],
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false
++    },
++    {
++      "id": "volunteer",
++      "type": "rectangle",
++      "x": 790,
++      "y": 210,
++      "width": 280,
++      "height": 100,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [
++        "team"
++      ],
++      "frameId": "station",
++      "index": "a2",
++      "roundness": null,
++      "seed": 1748700577,
++      "version": 3,
++      "versionNonce": 907453583,
++      "isDeleted": false,
++      "boundElements": [
++        {
++          "type": "text",
++          "id": "volunteer-label"
++        },
++        {
++          "id": "checkin",
++          "type": "arrow"
++        }
++      ],
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false
++    },
++    {
++      "id": "handoff",
++      "type": "arrow",
++      "x": 380,
++      "y": 140,
++      "width": 240,
++      "height": 0,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 0,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a3",
++      "roundness": null,
++      "seed": 385800431,
++      "version": 4,
++      "versionNonce": 1260045345,
++      "isDeleted": false,
++      "boundElements": [
++        {
++          "type": "text",
++          "id": "handoff-label"
++        }
++      ],
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "points": [
++        [
++          0.5,
++          0
++        ],
++        [
++          239.5,
++          0
++        ]
++      ],
++      "lastCommittedPoint": null,
++      "startBinding": {
++        "elementId": "request",
++        "focus": 0,
++        "gap": 1
++      },
++      "endBinding": {
++        "elementId": "desk",
++        "focus": 0,
++        "gap": 1
++      },
++      "startArrowhead": null,
++      "endArrowhead": "arrow",
++      "elbowed": false
++    },
++    {
++      "id": "checkin",
++      "type": "arrow",
++      "x": 200,
++      "y": 350,
++      "width": 100,
++      "height": 150,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 0,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a4",
++      "roundness": null,
++      "seed": 2141892993,
++      "version": 4,
++      "versionNonce": 1467936737,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "points": [
++        [
++          0.5,
++          -0.5
++        ],
++        [
++          99.5,
++          -149.5
++        ]
++      ],
++      "lastCommittedPoint": null,
++      "startBinding": {
++        "elementId": "volunteer",
++        "focus": -0.19230769230769196,
++        "gap": 1
++      },
++      "endBinding": {
++        "elementId": "request",
++        "focus": -0.5999999999999998,
++        "gap": 1
++      },
++      "startArrowhead": null,
++      "endArrowhead": "arrow",
++      "elbowed": false
++    },
++    {
++      "id": "notes",
++      "type": "text",
++      "x": 60,
++      "y": 520,
++      "width": 1501.2685546875,
++      "height": 82.8,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a5",
++      "roundness": null,
++      "seed": 716432143,
++      "version": 2,
++      "versionNonce": 793666447,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238898,
++      "link": null,
++      "locked": false,
++      "text": "請保留這份原始名單的每一個字。林庭安、Léa Martin 與佐藤さん輪流在入口桌協助來賓，先核對報名，再確認無障礙動線，最後把借閱卡交給值班同學。\nThe reading circle begins at 10:30. Keep “Café Léa”, punctuation, spaces, and the handoff relation intact; a long label must remain readable when the native renderer chooses the geometry.\n受付の案内は短く、記録は完全に。🪴\n",
++      "fontSize": 18,
++      "fontFamily": 2,
++      "textAlign": "left",
++      "verticalAlign": "top",
++      "containerId": null,
++      "originalText": "請保留這份原始名單的每一個字。林庭安、Léa Martin 與佐藤さん輪流在入口桌協助來賓，先核對報名，再確認無障礙動線，最後把借閱卡交給值班同學。\nThe reading circle begins at 10:30. Keep “Café Léa”, punctuation, spaces, and the handoff relation intact; a long label must remain readable when the native renderer chooses the geometry.\n受付の案内は短く、記録は完全に。🪴\n",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "spaces",
++      "type": "text",
++      "x": 60,
++      "y": 720,
++      "width": 291.09375,
++      "height": 62.099999999999994,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a6",
++      "roundness": null,
++      "seed": 1966791009,
++      "version": 2,
++      "versionNonce": 2112266465,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238898,
++      "link": null,
++      "locked": false,
++      "text": "  原始空白 / espaces conservés\t\n\n",
++      "fontSize": 18,
++      "fontFamily": 2,
++      "textAlign": "left",
++      "verticalAlign": "top",
++      "containerId": null,
++      "originalText": "  原始空白 / espaces conservés\t\n\n",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "station",
++      "type": "frame",
++      "x": 20,
++      "y": 20,
++      "width": 900,
++      "height": 250,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a7",
++      "roundness": null,
++      "seed": 864201007,
++      "version": 2,
++      "versionNonce": 838408623,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238898,
++      "link": null,
++      "locked": false,
++      "name": "入口工作・受付 / Entrée"
++    },
++    {
++      "id": "request-label",
++      "type": "text",
++      "x": 90,
++      "y": 128.5,
++      "width": 263.41796875,
++      "height": 23,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": "station",
++      "index": "a8",
++      "roundness": null,
++      "seed": 1493294273,
++      "version": 3,
++      "versionNonce": 414731201,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "text": "報名確認 / RSVP — Café Léa",
++      "fontSize": 20,
++      "fontFamily": 2,
++      "textAlign": "center",
++      "verticalAlign": "middle",
++      "containerId": "request",
++      "originalText": "報名確認 / RSVP — Café Léa",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "desk-label",
++      "type": "text",
++      "x": 210,
++      "y": 128.5,
++      "width": 120,
++      "height": 23,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": "station",
++      "index": "a9",
++      "roundness": null,
++      "seed": 1225432225,
++      "version": 3,
++      "versionNonce": 647236815,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "text": "入口桌・窓際",
++      "fontSize": 20,
++      "fontFamily": 2,
++      "textAlign": "center",
++      "verticalAlign": "middle",
++      "containerId": "desk",
++      "originalText": "入口桌・窓際",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "volunteer-label",
++      "type": "text",
++      "x": 128.1298828125,
++      "y": 388.5,
++      "width": 143.740234375,
++      "height": 23,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "aA",
++      "roundness": null,
++      "seed": 1571840129,
++      "version": 3,
++      "versionNonce": 1176185761,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "text": "林庭安 / Ting-an",
++      "fontSize": 20,
++      "fontFamily": 2,
++      "textAlign": "center",
++      "verticalAlign": "middle",
++      "containerId": "volunteer",
++      "originalText": "林庭安 / Ting-an",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "handoff-label",
++      "type": "text",
++      "x": 426.998046875,
++      "y": 119.3,
++      "width": 146.00390625,
++      "height": 41.4,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "aB",
++      "roundness": null,
++      "seed": 78817377,
++      "version": 3,
++      "versionNonce": 490183407,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "text": "核對名單 → 交接 /\nvérifier",
++      "fontSize": 18,
++      "fontFamily": 2,
++      "textAlign": "center",
++      "verticalAlign": "middle",
++      "containerId": "handoff",
++      "originalText": "核對名單 → 交接 / vérifier",
++      "autoResize": true,
++      "lineHeight": 1.15
++    }
++  ],
++  "appState": {
++    "viewBackgroundColor": "#ffffff",
++    "exportWithDarkMode": false
++  },
++  "files": {}
++}
+--- /dev/null
++++ b/scripts/fixtures/diagram-adapters/reading-day-complete.mmd
+@@ -0,0 +1,17 @@
++flowchart LR
++subgraph team["入口工作・受付 / Entrée"]
++subgraph station["週末閱讀日 / Reading day"]
++request["報名確認 / RSVP — Café Léa"]
++desk["入口桌・窓際"]
++end
++volunteer["林庭安 / Ting-an"]
++end
++request handoff@-->|"核對名單 → 交接 / vérifier"| desk
++volunteer checkin@--> request
++notes["請保留這份原始名單的每一個字。林庭安、Léa Martin 與佐藤さん輪流在入口桌協助來賓，先核對報名，再確認無障礙動線，最後把借閱卡交給值班同學。
++The reading circle begins at 10:30. Keep “Café Léa”, punctuation, spaces, and the handoff relation intact; a long label must remain readable when the native renderer chooses the geometry.
++受付の案内は短く、記録は完全に。🪴
++"]
++spaces["  原始空白 / espaces conservés	
++
++"]
+--- /dev/null
++++ b/scripts/fixtures/diagram-adapters/reading-day-duplicate-id.excalidraw
+@@ -0,0 +1,536 @@
++{
++  "type": "excalidraw",
++  "version": 2,
++  "source": "Original reading-day fixture authored for Productive UI adapter review",
++  "elements": [
++    {
++      "id": "request",
++      "type": "rectangle",
++      "x": 60,
++      "y": 80,
++      "width": 320,
++      "height": 120,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [
++        "team"
++      ],
++      "frameId": "station",
++      "index": "a0",
++      "roundness": null,
++      "seed": 1772907969,
++      "version": 4,
++      "versionNonce": 403782319,
++      "isDeleted": false,
++      "boundElements": [
++        {
++          "type": "text",
++          "id": "request-label"
++        },
++        {
++          "id": "handoff",
++          "type": "arrow"
++        },
++        {
++          "id": "checkin",
++          "type": "arrow"
++        }
++      ],
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false
++    },
++    {
++      "id": "desk",
++      "type": "rectangle",
++      "x": 620,
++      "y": 80,
++      "width": 240,
++      "height": 120,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [
++        "team"
++      ],
++      "frameId": "station",
++      "index": "a1",
++      "roundness": null,
++      "seed": 669715151,
++      "version": 3,
++      "versionNonce": 469486191,
++      "isDeleted": false,
++      "boundElements": [
++        {
++          "type": "text",
++          "id": "desk-label"
++        },
++        {
++          "id": "handoff",
++          "type": "arrow"
++        }
++      ],
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false
++    },
++    {
++      "id": "volunteer",
++      "type": "rectangle",
++      "x": 60,
++      "y": 350,
++      "width": 280,
++      "height": 100,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [
++        "team"
++      ],
++      "frameId": null,
++      "index": "a2",
++      "roundness": null,
++      "seed": 1748700577,
++      "version": 3,
++      "versionNonce": 907453583,
++      "isDeleted": false,
++      "boundElements": [
++        {
++          "type": "text",
++          "id": "volunteer-label"
++        },
++        {
++          "id": "checkin",
++          "type": "arrow"
++        }
++      ],
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false
++    },
++    {
++      "id": "handoff",
++      "type": "arrow",
++      "x": 380,
++      "y": 140,
++      "width": 240,
++      "height": 0,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 0,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a3",
++      "roundness": null,
++      "seed": 385800431,
++      "version": 4,
++      "versionNonce": 1260045345,
++      "isDeleted": false,
++      "boundElements": [
++        {
++          "type": "text",
++          "id": "handoff-label"
++        }
++      ],
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "points": [
++        [
++          0.5,
++          0
++        ],
++        [
++          239.5,
++          0
++        ]
++      ],
++      "lastCommittedPoint": null,
++      "startBinding": {
++        "elementId": "request",
++        "focus": 0,
++        "gap": 1
++      },
++      "endBinding": {
++        "elementId": "desk",
++        "focus": 0,
++        "gap": 1
++      },
++      "startArrowhead": null,
++      "endArrowhead": "arrow",
++      "elbowed": false
++    },
++    {
++      "id": "checkin",
++      "type": "arrow",
++      "x": 200,
++      "y": 350,
++      "width": 100,
++      "height": 150,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 0,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a4",
++      "roundness": null,
++      "seed": 2141892993,
++      "version": 4,
++      "versionNonce": 1467936737,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "points": [
++        [
++          0.5,
++          -0.5
++        ],
++        [
++          99.5,
++          -149.5
++        ]
++      ],
++      "lastCommittedPoint": null,
++      "startBinding": {
++        "elementId": "volunteer",
++        "focus": -0.19230769230769196,
++        "gap": 1
++      },
++      "endBinding": {
++        "elementId": "request",
++        "focus": -0.5999999999999998,
++        "gap": 1
++      },
++      "startArrowhead": null,
++      "endArrowhead": "arrow",
++      "elbowed": false
++    },
++    {
++      "id": "notes",
++      "type": "text",
++      "x": 60,
++      "y": 520,
++      "width": 1501.2685546875,
++      "height": 82.8,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a5",
++      "roundness": null,
++      "seed": 716432143,
++      "version": 2,
++      "versionNonce": 793666447,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238898,
++      "link": null,
++      "locked": false,
++      "text": "請保留這份原始名單的每一個字。林庭安、Léa Martin 與佐藤さん輪流在入口桌協助來賓，先核對報名，再確認無障礙動線，最後把借閱卡交給值班同學。\nThe reading circle begins at 10:30. Keep “Café Léa”, punctuation, spaces, and the handoff relation intact; a long label must remain readable when the native renderer chooses the geometry.\n受付の案内は短く、記録は完全に。🪴\n",
++      "fontSize": 18,
++      "fontFamily": 2,
++      "textAlign": "left",
++      "verticalAlign": "top",
++      "containerId": null,
++      "originalText": "請保留這份原始名單的每一個字。林庭安、Léa Martin 與佐藤さん輪流在入口桌協助來賓，先核對報名，再確認無障礙動線，最後把借閱卡交給值班同學。\nThe reading circle begins at 10:30. Keep “Café Léa”, punctuation, spaces, and the handoff relation intact; a long label must remain readable when the native renderer chooses the geometry.\n受付の案内は短く、記録は完全に。🪴\n",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "spaces",
++      "type": "text",
++      "x": 60,
++      "y": 720,
++      "width": 291.09375,
++      "height": 62.099999999999994,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a6",
++      "roundness": null,
++      "seed": 1966791009,
++      "version": 2,
++      "versionNonce": 2112266465,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238898,
++      "link": null,
++      "locked": false,
++      "text": "  原始空白 / espaces conservés        \n\n",
++      "fontSize": 18,
++      "fontFamily": 2,
++      "textAlign": "left",
++      "verticalAlign": "top",
++      "containerId": null,
++      "originalText": "  原始空白 / espaces conservés        \n\n",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "station",
++      "type": "frame",
++      "x": 20,
++      "y": 20,
++      "width": 900,
++      "height": 250,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a7",
++      "roundness": null,
++      "seed": 864201007,
++      "version": 2,
++      "versionNonce": 838408623,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238898,
++      "link": null,
++      "locked": false,
++      "name": "入口工作・受付 / Entrée"
++    },
++    {
++      "id": "request-label",
++      "type": "text",
++      "x": 88.291015625,
++      "y": 128.5,
++      "width": 263.41796875,
++      "height": 23,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": "station",
++      "index": "a8",
++      "roundness": null,
++      "seed": 1493294273,
++      "version": 3,
++      "versionNonce": 414731201,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "text": "報名確認 / RSVP — Café Léa",
++      "fontSize": 20,
++      "fontFamily": 2,
++      "textAlign": "center",
++      "verticalAlign": "middle",
++      "containerId": "request",
++      "originalText": "報名確認 / RSVP — Café Léa",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "desk-label",
++      "type": "text",
++      "x": 680,
++      "y": 128.5,
++      "width": 120,
++      "height": 23,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": "station",
++      "index": "a9",
++      "roundness": null,
++      "seed": 1225432225,
++      "version": 3,
++      "versionNonce": 647236815,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "text": "入口桌・窓際",
++      "fontSize": 20,
++      "fontFamily": 2,
++      "textAlign": "center",
++      "verticalAlign": "middle",
++      "containerId": "desk",
++      "originalText": "入口桌・窓際",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "volunteer-label",
++      "type": "text",
++      "x": 128.1298828125,
++      "y": 388.5,
++      "width": 143.740234375,
++      "height": 23,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "aA",
++      "roundness": null,
++      "seed": 1571840129,
++      "version": 3,
++      "versionNonce": 1176185761,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "text": "林庭安 / Ting-an",
++      "fontSize": 20,
++      "fontFamily": 2,
++      "textAlign": "center",
++      "verticalAlign": "middle",
++      "containerId": "volunteer",
++      "originalText": "林庭安 / Ting-an",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "handoff-label",
++      "type": "text",
++      "x": 426.998046875,
++      "y": 119.3,
++      "width": 146.00390625,
++      "height": 41.4,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "aB",
++      "roundness": null,
++      "seed": 78817377,
++      "version": 3,
++      "versionNonce": 490183407,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "text": "核對名單 → 交接 /\nvérifier",
++      "fontSize": 18,
++      "fontFamily": 2,
++      "textAlign": "center",
++      "verticalAlign": "middle",
++      "containerId": "handoff",
++      "originalText": "核對名單 → 交接 / vérifier",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "request",
++      "type": "rectangle",
++      "x": 60,
++      "y": 80,
++      "width": 320,
++      "height": 120,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [
++        "team"
++      ],
++      "frameId": "station",
++      "index": "a0",
++      "roundness": null,
++      "seed": 1772907969,
++      "version": 4,
++      "versionNonce": 403782319,
++      "isDeleted": false,
++      "boundElements": [
++        {
++          "type": "text",
++          "id": "request-label"
++        },
++        {
++          "id": "handoff",
++          "type": "arrow"
++        },
++        {
++          "id": "checkin",
++          "type": "arrow"
++        }
++      ],
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false
++    }
++  ],
++  "appState": {
++    "viewBackgroundColor": "#ffffff",
++    "exportWithDarkMode": false
++  },
++  "files": {}
++}
+--- /dev/null
++++ b/scripts/fixtures/diagram-adapters/reading-day-malformed.drawio
+@@ -0,0 +1 @@
++<mxfile><diagram><broken
+\ No newline at end of file
+--- /dev/null
++++ b/scripts/fixtures/diagram-adapters/reading-day-missing-binding.excalidraw
+@@ -0,0 +1,493 @@
++{
++  "type": "excalidraw",
++  "version": 2,
++  "source": "Original reading-day fixture authored for Productive UI adapter review",
++  "elements": [
++    {
++      "id": "request",
++      "type": "rectangle",
++      "x": 60,
++      "y": 80,
++      "width": 320,
++      "height": 120,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [
++        "team"
++      ],
++      "frameId": "station",
++      "index": "a0",
++      "roundness": null,
++      "seed": 1772907969,
++      "version": 4,
++      "versionNonce": 403782319,
++      "isDeleted": false,
++      "boundElements": [
++        {
++          "type": "text",
++          "id": "request-label"
++        },
++        {
++          "id": "handoff",
++          "type": "arrow"
++        },
++        {
++          "id": "checkin",
++          "type": "arrow"
++        }
++      ],
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false
++    },
++    {
++      "id": "desk",
++      "type": "rectangle",
++      "x": 620,
++      "y": 80,
++      "width": 240,
++      "height": 120,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [
++        "team"
++      ],
++      "frameId": "station",
++      "index": "a1",
++      "roundness": null,
++      "seed": 669715151,
++      "version": 3,
++      "versionNonce": 469486191,
++      "isDeleted": false,
++      "boundElements": [
++        {
++          "type": "text",
++          "id": "desk-label"
++        },
++        {
++          "id": "handoff",
++          "type": "arrow"
++        }
++      ],
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false
++    },
++    {
++      "id": "volunteer",
++      "type": "rectangle",
++      "x": 60,
++      "y": 350,
++      "width": 280,
++      "height": 100,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [
++        "team"
++      ],
++      "frameId": null,
++      "index": "a2",
++      "roundness": null,
++      "seed": 1748700577,
++      "version": 3,
++      "versionNonce": 907453583,
++      "isDeleted": false,
++      "boundElements": [
++        {
++          "type": "text",
++          "id": "volunteer-label"
++        },
++        {
++          "id": "checkin",
++          "type": "arrow"
++        }
++      ],
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false
++    },
++    {
++      "id": "handoff",
++      "type": "arrow",
++      "x": 380,
++      "y": 140,
++      "width": 240,
++      "height": 0,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 0,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a3",
++      "roundness": null,
++      "seed": 385800431,
++      "version": 4,
++      "versionNonce": 1260045345,
++      "isDeleted": false,
++      "boundElements": [
++        {
++          "type": "text",
++          "id": "handoff-label"
++        }
++      ],
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "points": [
++        [
++          0.5,
++          0
++        ],
++        [
++          239.5,
++          0
++        ]
++      ],
++      "lastCommittedPoint": null,
++      "startBinding": {
++        "elementId": "request",
++        "focus": 0,
++        "gap": 1
++      },
++      "endBinding": {
++        "elementId": "absent-desk",
++        "focus": 0,
++        "gap": 1
++      },
++      "startArrowhead": null,
++      "endArrowhead": "arrow",
++      "elbowed": false
++    },
++    {
++      "id": "checkin",
++      "type": "arrow",
++      "x": 200,
++      "y": 350,
++      "width": 100,
++      "height": 150,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 0,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a4",
++      "roundness": null,
++      "seed": 2141892993,
++      "version": 4,
++      "versionNonce": 1467936737,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "points": [
++        [
++          0.5,
++          -0.5
++        ],
++        [
++          99.5,
++          -149.5
++        ]
++      ],
++      "lastCommittedPoint": null,
++      "startBinding": {
++        "elementId": "volunteer",
++        "focus": -0.19230769230769196,
++        "gap": 1
++      },
++      "endBinding": {
++        "elementId": "request",
++        "focus": -0.5999999999999998,
++        "gap": 1
++      },
++      "startArrowhead": null,
++      "endArrowhead": "arrow",
++      "elbowed": false
++    },
++    {
++      "id": "notes",
++      "type": "text",
++      "x": 60,
++      "y": 520,
++      "width": 1501.2685546875,
++      "height": 82.8,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a5",
++      "roundness": null,
++      "seed": 716432143,
++      "version": 2,
++      "versionNonce": 793666447,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238898,
++      "link": null,
++      "locked": false,
++      "text": "請保留這份原始名單的每一個字。林庭安、Léa Martin 與佐藤さん輪流在入口桌協助來賓，先核對報名，再確認無障礙動線，最後把借閱卡交給值班同學。\nThe reading circle begins at 10:30. Keep “Café Léa”, punctuation, spaces, and the handoff relation intact; a long label must remain readable when the native renderer chooses the geometry.\n受付の案内は短く、記録は完全に。🪴\n",
++      "fontSize": 18,
++      "fontFamily": 2,
++      "textAlign": "left",
++      "verticalAlign": "top",
++      "containerId": null,
++      "originalText": "請保留這份原始名單的每一個字。林庭安、Léa Martin 與佐藤さん輪流在入口桌協助來賓，先核對報名，再確認無障礙動線，最後把借閱卡交給值班同學。\nThe reading circle begins at 10:30. Keep “Café Léa”, punctuation, spaces, and the handoff relation intact; a long label must remain readable when the native renderer chooses the geometry.\n受付の案内は短く、記録は完全に。🪴\n",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "spaces",
++      "type": "text",
++      "x": 60,
++      "y": 720,
++      "width": 291.09375,
++      "height": 62.099999999999994,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a6",
++      "roundness": null,
++      "seed": 1966791009,
++      "version": 2,
++      "versionNonce": 2112266465,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238898,
++      "link": null,
++      "locked": false,
++      "text": "  原始空白 / espaces conservés        \n\n",
++      "fontSize": 18,
++      "fontFamily": 2,
++      "textAlign": "left",
++      "verticalAlign": "top",
++      "containerId": null,
++      "originalText": "  原始空白 / espaces conservés        \n\n",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "station",
++      "type": "frame",
++      "x": 20,
++      "y": 20,
++      "width": 900,
++      "height": 250,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a7",
++      "roundness": null,
++      "seed": 864201007,
++      "version": 2,
++      "versionNonce": 838408623,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238898,
++      "link": null,
++      "locked": false,
++      "name": "入口工作・受付 / Entrée"
++    },
++    {
++      "id": "request-label",
++      "type": "text",
++      "x": 88.291015625,
++      "y": 128.5,
++      "width": 263.41796875,
++      "height": 23,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": "station",
++      "index": "a8",
++      "roundness": null,
++      "seed": 1493294273,
++      "version": 3,
++      "versionNonce": 414731201,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "text": "報名確認 / RSVP — Café Léa",
++      "fontSize": 20,
++      "fontFamily": 2,
++      "textAlign": "center",
++      "verticalAlign": "middle",
++      "containerId": "request",
++      "originalText": "報名確認 / RSVP — Café Léa",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "desk-label",
++      "type": "text",
++      "x": 680,
++      "y": 128.5,
++      "width": 120,
++      "height": 23,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": "station",
++      "index": "a9",
++      "roundness": null,
++      "seed": 1225432225,
++      "version": 3,
++      "versionNonce": 647236815,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "text": "入口桌・窓際",
++      "fontSize": 20,
++      "fontFamily": 2,
++      "textAlign": "center",
++      "verticalAlign": "middle",
++      "containerId": "desk",
++      "originalText": "入口桌・窓際",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "volunteer-label",
++      "type": "text",
++      "x": 128.1298828125,
++      "y": 388.5,
++      "width": 143.740234375,
++      "height": 23,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "aA",
++      "roundness": null,
++      "seed": 1571840129,
++      "version": 3,
++      "versionNonce": 1176185761,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "text": "林庭安 / Ting-an",
++      "fontSize": 20,
++      "fontFamily": 2,
++      "textAlign": "center",
++      "verticalAlign": "middle",
++      "containerId": "volunteer",
++      "originalText": "林庭安 / Ting-an",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "handoff-label",
++      "type": "text",
++      "x": 426.998046875,
++      "y": 119.3,
++      "width": 146.00390625,
++      "height": 41.4,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "aB",
++      "roundness": null,
++      "seed": 78817377,
++      "version": 3,
++      "versionNonce": 490183407,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "text": "核對名單 → 交接 /\nvérifier",
++      "fontSize": 18,
++      "fontFamily": 2,
++      "textAlign": "center",
++      "verticalAlign": "middle",
++      "containerId": "handoff",
++      "originalText": "核對名單 → 交接 / vérifier",
++      "autoResize": true,
++      "lineHeight": 1.15
++    }
++  ],
++  "appState": {
++    "viewBackgroundColor": "#ffffff",
++    "exportWithDarkMode": false
++  },
++  "files": {}
++}
+--- /dev/null
++++ b/scripts/fixtures/diagram-adapters/reading-day-missing-target.drawio
+@@ -0,0 +1 @@
++<mxfile host="app.diagrams.net" version="29"><diagram id="reading-day" name="週末閱讀日 / Reading day"><mxGraphModel pageWidth="1200" pageHeight="1100"><root><mxCell id="0" /><mxCell id="1" parent="0" /><mxCell id="team" value="入口工作・受付 / Entrée" parent="1" vertex="1" style="swimlane;html=0;startSize=36;fillColor=#ffffff;strokeColor=#7a8e81;fontFamily=Arial;fontSize=18;"><mxGeometry x="20" y="20" width="960" height="540" as="geometry" /></mxCell><mxCell id="station" value="週末閱讀日 / Reading day" parent="team" vertex="1" style="swimlane;html=0;startSize=36;fillColor=#ffffff;strokeColor=#7a8e81;fontFamily=Arial;fontSize=18;"><mxGeometry x="20" y="60" width="860" height="250" as="geometry" /></mxCell><object id="request" label="報名確認 / RSVP — Café Léa" owner="Léa Martin  "><mxCell parent="station" vertex="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f3f5f1;strokeColor=#4f695e;fontFamily=Arial;fontSize=18;"><mxGeometry x="30" y="80" width="280" height="100" as="geometry" /></mxCell></object><mxCell id="desk" value="入口桌・窓際" parent="station" vertex="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f3f5f1;strokeColor=#4f695e;fontFamily=Arial;fontSize=18;"><mxGeometry x="540" y="80" width="240" height="100" as="geometry" /></mxCell><mxCell id="volunteer" value="林庭安 / Ting-an" parent="team" vertex="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f3f5f1;strokeColor=#4f695e;fontFamily=Arial;fontSize=18;"><mxGeometry x="80" y="390" width="300" height="100" as="geometry" /></mxCell><mxCell id="notes" value="請保留這份原始名單的每一個字。林庭安、Léa Martin 與佐藤さん輪流在入口桌協助來賓，先核對報名，再確認無障礙動線，最後把借閱卡交給值班同學。&#10;The reading circle begins at 10:30. Keep “Café Léa”, punctuation, spaces, and the handoff relation intact; a long label must remain readable when the native renderer chooses the geometry.&#10;受付の案内は短く、記録は完全に。🪴&#10;" parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=18;align=left;verticalAlign=top;"><mxGeometry x="40" y="650" width="1100" height="240" as="geometry" /></mxCell><mxCell id="spaces" value="  原始空白 / espaces conservés&#09;&#10;&#10;" parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=18;align=left;verticalAlign=top;"><mxGeometry x="40" y="950" width="600" height="80" as="geometry" /></mxCell><mxCell id="handoff" value="核對名單 → 交接 / vérifier" source="request" target="absent-desk" parent="station" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;startArrow=none;fontFamily=Arial;fontSize=16;"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="checkin" value="簽到 / check in" source="volunteer" target="request" parent="team" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;startArrow=none;fontFamily=Arial;fontSize=16;"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="handoff-label" value="  原始空白 / espaces conservés&#09;&#10;&#10;" parent="handoff" vertex="1" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=16;"><mxGeometry x="0" y="-40" width="200" height="60" as="geometry" relative="1" /></mxCell></root></mxGraphModel></diagram></mxfile>
+--- /dev/null
++++ b/scripts/fixtures/diagram-adapters/reading-day-multiline.puml
+@@ -0,0 +1,25 @@
++@startuml
++skinparam defaultFontName Arial
++package "入口工作・受付 / Entrée" as team {
++package "週末閱讀日 / Reading day" as station {
++class "報名確認 / RSVP — Café Léa" as request {
+++姓名: String
+++簽到時間: DateTime
+++checkIn(): void
++}
++class "入口桌・窓際" as desk
++}
++class "林庭安 / Ting-an" as volunteer
++}
++team.station.request --> team.station.desk : 核對名單 → 交接 / vérifier
++team.volunteer --> team.station.request : 簽到 / check in
++note as notes
++請保留這份原始名單的每一個字。林庭安、Léa Martin 與佐藤さん輪流在入口桌協助來賓，先核對報名，再確認無障礙動線，最後把借閱卡交給值班同學。
++The reading circle begins at 10:30. Keep “Café Léa”, punctuation, spaces, and the handoff relation intact; a long label must remain readable when the native renderer chooses the geometry.
++受付の案内は短く、記録は完全に。🪴
++end note
++note as spaces
++  原始空白 / espaces conservés	
++
++end note
++@enduml
+--- /dev/null
++++ b/scripts/fixtures/diagram-adapters/reading-day.drawio
+@@ -0,0 +1 @@
++<mxfile host="app.diagrams.net" version="29"><diagram id="reading-day" name="週末閱讀日 / Reading day"><mxGraphModel pageWidth="1200" pageHeight="1100"><root><mxCell id="0" /><mxCell id="1" parent="0" /><mxCell id="team" value="入口工作・受付 / Entrée" parent="1" vertex="1" style="swimlane;html=0;startSize=36;fillColor=#ffffff;strokeColor=#7a8e81;fontFamily=Arial;fontSize=18;"><mxGeometry x="20" y="20" width="960" height="540" as="geometry" /></mxCell><mxCell id="station" value="週末閱讀日 / Reading day" parent="team" vertex="1" style="swimlane;html=0;startSize=36;fillColor=#ffffff;strokeColor=#7a8e81;fontFamily=Arial;fontSize=18;"><mxGeometry x="20" y="60" width="860" height="250" as="geometry" /></mxCell><object id="request" label="報名確認 / RSVP — Café Léa" owner="Léa Martin  "><mxCell parent="station" vertex="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f3f5f1;strokeColor=#4f695e;fontFamily=Arial;fontSize=18;"><mxGeometry x="30" y="80" width="280" height="100" as="geometry" /></mxCell></object><mxCell id="desk" value="入口桌・窓際" parent="station" vertex="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f3f5f1;strokeColor=#4f695e;fontFamily=Arial;fontSize=18;"><mxGeometry x="540" y="80" width="240" height="100" as="geometry" /></mxCell><mxCell id="volunteer" value="林庭安 / Ting-an" parent="team" vertex="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f3f5f1;strokeColor=#4f695e;fontFamily=Arial;fontSize=18;"><mxGeometry x="80" y="390" width="300" height="100" as="geometry" /></mxCell><mxCell id="notes" value="請保留這份原始名單的每一個字。林庭安、Léa Martin 與佐藤さん輪流在入口桌協助來賓，先核對報名，再確認無障礙動線，最後把借閱卡交給值班同學。&#10;The reading circle begins at 10:30. Keep “Café Léa”, punctuation, spaces, and the handoff relation intact; a long label must remain readable when the native renderer chooses the geometry.&#10;受付の案内は短く、記録は完全に。🪴&#10;" parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=18;align=left;verticalAlign=top;"><mxGeometry x="40" y="650" width="1100" height="240" as="geometry" /></mxCell><mxCell id="spaces" value="  原始空白 / espaces conservés&#09;&#10;&#10;" parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=18;align=left;verticalAlign=top;"><mxGeometry x="40" y="950" width="600" height="80" as="geometry" /></mxCell><mxCell id="handoff" value="核對名單 → 交接 / vérifier" source="request" target="desk" parent="station" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;startArrow=none;fontFamily=Arial;fontSize=16;"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="checkin" value="簽到 / check in" source="volunteer" target="request" parent="team" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;startArrow=none;fontFamily=Arial;fontSize=16;"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="handoff-label" value="  原始空白 / espaces conservés&#09;&#10;&#10;" parent="handoff" vertex="1" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=16;"><mxGeometry x="0" y="-40" width="200" height="60" as="geometry" relative="1" /></mxCell></root></mxGraphModel></diagram></mxfile>
+--- /dev/null
++++ b/scripts/fixtures/diagram-adapters/reading-day.excalidraw
+@@ -0,0 +1,493 @@
++{
++  "type": "excalidraw",
++  "version": 2,
++  "source": "Original reading-day fixture authored for Productive UI adapter review",
++  "elements": [
++    {
++      "id": "request",
++      "type": "rectangle",
++      "x": 60,
++      "y": 80,
++      "width": 320,
++      "height": 120,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [
++        "team"
++      ],
++      "frameId": "station",
++      "index": "a0",
++      "roundness": null,
++      "seed": 1772907969,
++      "version": 4,
++      "versionNonce": 403782319,
++      "isDeleted": false,
++      "boundElements": [
++        {
++          "type": "text",
++          "id": "request-label"
++        },
++        {
++          "id": "handoff",
++          "type": "arrow"
++        },
++        {
++          "id": "checkin",
++          "type": "arrow"
++        }
++      ],
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false
++    },
++    {
++      "id": "desk",
++      "type": "rectangle",
++      "x": 620,
++      "y": 80,
++      "width": 240,
++      "height": 120,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [
++        "team"
++      ],
++      "frameId": "station",
++      "index": "a1",
++      "roundness": null,
++      "seed": 669715151,
++      "version": 3,
++      "versionNonce": 469486191,
++      "isDeleted": false,
++      "boundElements": [
++        {
++          "type": "text",
++          "id": "desk-label"
++        },
++        {
++          "id": "handoff",
++          "type": "arrow"
++        }
++      ],
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false
++    },
++    {
++      "id": "volunteer",
++      "type": "rectangle",
++      "x": 60,
++      "y": 350,
++      "width": 280,
++      "height": 100,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [
++        "team"
++      ],
++      "frameId": null,
++      "index": "a2",
++      "roundness": null,
++      "seed": 1748700577,
++      "version": 3,
++      "versionNonce": 907453583,
++      "isDeleted": false,
++      "boundElements": [
++        {
++          "type": "text",
++          "id": "volunteer-label"
++        },
++        {
++          "id": "checkin",
++          "type": "arrow"
++        }
++      ],
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false
++    },
++    {
++      "id": "handoff",
++      "type": "arrow",
++      "x": 380,
++      "y": 140,
++      "width": 240,
++      "height": 0,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 0,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a3",
++      "roundness": null,
++      "seed": 385800431,
++      "version": 4,
++      "versionNonce": 1260045345,
++      "isDeleted": false,
++      "boundElements": [
++        {
++          "type": "text",
++          "id": "handoff-label"
++        }
++      ],
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "points": [
++        [
++          0.5,
++          0
++        ],
++        [
++          239.5,
++          0
++        ]
++      ],
++      "lastCommittedPoint": null,
++      "startBinding": {
++        "elementId": "request",
++        "focus": 0,
++        "gap": 1
++      },
++      "endBinding": {
++        "elementId": "desk",
++        "focus": 0,
++        "gap": 1
++      },
++      "startArrowhead": null,
++      "endArrowhead": "arrow",
++      "elbowed": false
++    },
++    {
++      "id": "checkin",
++      "type": "arrow",
++      "x": 200,
++      "y": 350,
++      "width": 100,
++      "height": 150,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 0,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a4",
++      "roundness": null,
++      "seed": 2141892993,
++      "version": 4,
++      "versionNonce": 1467936737,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "points": [
++        [
++          0.5,
++          -0.5
++        ],
++        [
++          99.5,
++          -149.5
++        ]
++      ],
++      "lastCommittedPoint": null,
++      "startBinding": {
++        "elementId": "volunteer",
++        "focus": -0.19230769230769196,
++        "gap": 1
++      },
++      "endBinding": {
++        "elementId": "request",
++        "focus": -0.5999999999999998,
++        "gap": 1
++      },
++      "startArrowhead": null,
++      "endArrowhead": "arrow",
++      "elbowed": false
++    },
++    {
++      "id": "notes",
++      "type": "text",
++      "x": 60,
++      "y": 520,
++      "width": 1501.2685546875,
++      "height": 82.8,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a5",
++      "roundness": null,
++      "seed": 716432143,
++      "version": 2,
++      "versionNonce": 793666447,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238898,
++      "link": null,
++      "locked": false,
++      "text": "請保留這份原始名單的每一個字。林庭安、Léa Martin 與佐藤さん輪流在入口桌協助來賓，先核對報名，再確認無障礙動線，最後把借閱卡交給值班同學。\nThe reading circle begins at 10:30. Keep “Café Léa”, punctuation, spaces, and the handoff relation intact; a long label must remain readable when the native renderer chooses the geometry.\n受付の案内は短く、記録は完全に。🪴\n",
++      "fontSize": 18,
++      "fontFamily": 2,
++      "textAlign": "left",
++      "verticalAlign": "top",
++      "containerId": null,
++      "originalText": "請保留這份原始名單的每一個字。林庭安、Léa Martin 與佐藤さん輪流在入口桌協助來賓，先核對報名，再確認無障礙動線，最後把借閱卡交給值班同學。\nThe reading circle begins at 10:30. Keep “Café Léa”, punctuation, spaces, and the handoff relation intact; a long label must remain readable when the native renderer chooses the geometry.\n受付の案内は短く、記録は完全に。🪴\n",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "spaces",
++      "type": "text",
++      "x": 60,
++      "y": 720,
++      "width": 291.09375,
++      "height": 62.099999999999994,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a6",
++      "roundness": null,
++      "seed": 1966791009,
++      "version": 2,
++      "versionNonce": 2112266465,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238898,
++      "link": null,
++      "locked": false,
++      "text": "  原始空白 / espaces conservés\t\n\n",
++      "fontSize": 18,
++      "fontFamily": 2,
++      "textAlign": "left",
++      "verticalAlign": "top",
++      "containerId": null,
++      "originalText": "  原始空白 / espaces conservés\t\n\n",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "station",
++      "type": "frame",
++      "x": 20,
++      "y": 20,
++      "width": 900,
++      "height": 250,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a7",
++      "roundness": null,
++      "seed": 864201007,
++      "version": 2,
++      "versionNonce": 838408623,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238898,
++      "link": null,
++      "locked": false,
++      "name": "入口工作・受付 / Entrée"
++    },
++    {
++      "id": "request-label",
++      "type": "text",
++      "x": 88.291015625,
++      "y": 128.5,
++      "width": 263.41796875,
++      "height": 23,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": "station",
++      "index": "a8",
++      "roundness": null,
++      "seed": 1493294273,
++      "version": 3,
++      "versionNonce": 414731201,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "text": "報名確認 / RSVP — Café Léa",
++      "fontSize": 20,
++      "fontFamily": 2,
++      "textAlign": "center",
++      "verticalAlign": "middle",
++      "containerId": "request",
++      "originalText": "報名確認 / RSVP — Café Léa",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "desk-label",
++      "type": "text",
++      "x": 680,
++      "y": 128.5,
++      "width": 120,
++      "height": 23,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": "station",
++      "index": "a9",
++      "roundness": null,
++      "seed": 1225432225,
++      "version": 3,
++      "versionNonce": 647236815,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "text": "入口桌・窓際",
++      "fontSize": 20,
++      "fontFamily": 2,
++      "textAlign": "center",
++      "verticalAlign": "middle",
++      "containerId": "desk",
++      "originalText": "入口桌・窓際",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "volunteer-label",
++      "type": "text",
++      "x": 128.1298828125,
++      "y": 388.5,
++      "width": 143.740234375,
++      "height": 23,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "aA",
++      "roundness": null,
++      "seed": 1571840129,
++      "version": 3,
++      "versionNonce": 1176185761,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "text": "林庭安 / Ting-an",
++      "fontSize": 20,
++      "fontFamily": 2,
++      "textAlign": "center",
++      "verticalAlign": "middle",
++      "containerId": "volunteer",
++      "originalText": "林庭安 / Ting-an",
++      "autoResize": true,
++      "lineHeight": 1.15
++    },
++    {
++      "id": "handoff-label",
++      "type": "text",
++      "x": 426.998046875,
++      "y": 119.3,
++      "width": 146.00390625,
++      "height": 41.4,
++      "angle": 0,
++      "strokeColor": "#1e1e1e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 2,
++      "strokeStyle": "solid",
++      "roughness": 1,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "aB",
++      "roundness": null,
++      "seed": 78817377,
++      "version": 3,
++      "versionNonce": 490183407,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796503238904,
++      "link": null,
++      "locked": false,
++      "text": "核對名單 → 交接 /\nvérifier",
++      "fontSize": 18,
++      "fontFamily": 2,
++      "textAlign": "center",
++      "verticalAlign": "middle",
++      "containerId": "handoff",
++      "originalText": "核對名單 → 交接 / vérifier",
++      "autoResize": true,
++      "lineHeight": 1.15
++    }
++  ],
++  "appState": {
++    "viewBackgroundColor": "#ffffff",
++    "exportWithDarkMode": false
++  },
++  "files": {}
++}
+--- /dev/null
++++ b/scripts/fixtures/diagram-adapters/unsupported-sequence.mmd
+@@ -0,0 +1,4 @@
++sequenceDiagram
++participant request as 報名確認 / RSVP — Café Léa
++participant desk as 入口桌・窓際
++request->>desk: 核對名單 → 交接 / vérifier
+--- /dev/null
++++ b/scripts/fixtures/diagram-adapters/unsupported-sequence.puml
+@@ -0,0 +1,5 @@
++@startuml
++participant "報名確認 / RSVP — Café Léa" as request
++participant "入口桌・窓際" as desk
++request -> desk : 核對名單 → 交接 / vérifier
++@enduml

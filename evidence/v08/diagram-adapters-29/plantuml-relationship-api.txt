@@ -1,0 +1,88 @@
+Compiled from "Quark.java"
+public class net.sourceforge.plantuml.plasma.Quark<DATA> {
+  net.sourceforge.plantuml.plasma.Quark(net.sourceforge.plantuml.plasma.Plasma<DATA>, net.sourceforge.plantuml.plasma.Quark<DATA>, java.lang.String);
+  public net.sourceforge.plantuml.plasma.Quark<DATA> getParent();
+  public java.lang.String toString();
+  public java.lang.String toStringPoint();
+  public java.lang.String getName();
+  public java.lang.String getQualifiedName();
+  public boolean isRoot();
+  public final net.sourceforge.plantuml.plasma.Plasma<DATA> getPlasma();
+  public final DATA getData();
+  public final void setData(DATA);
+  public net.sourceforge.plantuml.plasma.Quark<DATA> childIfExists(java.lang.String);
+  public net.sourceforge.plantuml.plasma.Quark<DATA> child(java.lang.String);
+  public java.util.Collection<net.sourceforge.plantuml.plasma.Quark<DATA>> getChildren();
+  public int countChildren();
+}
+Compiled from "LinkType.java"
+public class net.sourceforge.plantuml.decoration.LinkType {
+  public boolean isDoubleDecorated();
+  public boolean looksLikeRevertedForSvg();
+  public boolean looksLikeNoDecorAtAllSvg();
+  public net.sourceforge.plantuml.decoration.LinkType(net.sourceforge.plantuml.decoration.LinkDecor, net.sourceforge.plantuml.decoration.LinkDecor);
+  public net.sourceforge.plantuml.decoration.LinkType withoutDecors1();
+  public net.sourceforge.plantuml.decoration.LinkType withoutDecors2();
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+  public boolean isInvisible();
+  public net.sourceforge.plantuml.decoration.LinkType goDashed();
+  public net.sourceforge.plantuml.decoration.LinkType goDotted();
+  public net.sourceforge.plantuml.decoration.LinkType goThickness(double);
+  public net.sourceforge.plantuml.decoration.LinkType goBold();
+  public net.sourceforge.plantuml.decoration.LinkType getInversed();
+  public net.sourceforge.plantuml.decoration.LinkType withMiddleCircle();
+  public net.sourceforge.plantuml.decoration.LinkType withMiddleCircleCircled();
+  public net.sourceforge.plantuml.decoration.LinkType withMiddleCircleCircled1();
+  public net.sourceforge.plantuml.decoration.LinkType withMiddleCircleCircled2();
+  public net.sourceforge.plantuml.decoration.LinkType withMiddleSubset();
+  public net.sourceforge.plantuml.decoration.LinkType withMiddleSuperset();
+  public net.sourceforge.plantuml.decoration.LinkType getInvisible();
+  public java.lang.String getSpecificDecorationSvek(net.sourceforge.plantuml.abel.LinkStrategy);
+  public final net.sourceforge.plantuml.decoration.LinkDecor getDecor1();
+  public final net.sourceforge.plantuml.decoration.LinkStyle getStyle();
+  public final net.sourceforge.plantuml.decoration.LinkDecor getDecor2();
+  public boolean isExtends();
+  public net.sourceforge.plantuml.decoration.LinkType getPart1();
+  public net.sourceforge.plantuml.decoration.LinkType getPart2();
+  public net.sourceforge.plantuml.klimt.UStroke getStroke3(net.sourceforge.plantuml.klimt.UStroke);
+  public net.sourceforge.plantuml.decoration.LinkMiddleDecor getMiddleDecor();
+  public net.sourceforge.plantuml.decoration.LinkType withLollipopInterfaceEye2();
+  public net.sourceforge.plantuml.decoration.LinkType withLollipopInterfaceEye1();
+  public java.lang.String getLinkTypeName();
+}
+Compiled from "LineLocation.java"
+public interface net.sourceforge.plantuml.utils.LineLocation extends java.lang.Comparable<net.sourceforge.plantuml.utils.LineLocation> {
+  public abstract int getPosition();
+  public abstract java.lang.String getDescription();
+  public abstract net.sourceforge.plantuml.utils.LineLocation getParent();
+}
+Compiled from "Diagram.java"
+public interface net.sourceforge.plantuml.core.Diagram extends net.sourceforge.plantuml.warning.WarningHandler {
+  public abstract net.sourceforge.plantuml.core.ImageData exportDiagram(java.io.OutputStream, int, net.sourceforge.plantuml.FileFormatOption) throws java.io.IOException;
+  public abstract int getNbImages();
+  public abstract net.sourceforge.plantuml.core.DiagramDescription getDescription();
+  public abstract net.sourceforge.plantuml.core.UmlSource getSource();
+  public abstract java.lang.String getMetadata();
+  public abstract java.lang.String getWarningOrError();
+  public abstract boolean hasUrl();
+  public abstract net.sourceforge.plantuml.klimt.creole.Display getTitleDisplay();
+  public abstract net.sourceforge.plantuml.core.InstallationRequirement getInstallationRequirement();
+  public abstract java.lang.String checkFinalError();
+  public abstract java.util.Set<net.sourceforge.plantuml.command.ParserPass> getRequiredPass();
+  public abstract java.lang.Throwable getRootCause();
+}
+Compiled from "Version.java"
+public class net.sourceforge.plantuml.version.Version {
+  public net.sourceforge.plantuml.version.Version();
+  public static java.lang.String versionString();
+  public static java.lang.String fullDescription();
+  public static java.lang.String versionString(int);
+  public static int beta();
+  public static java.lang.String etag();
+  public static java.lang.String turningId();
+  public static long compileTime();
+  public static java.lang.String compileTimeString();
+  public static java.lang.String getJarPath();
+}
