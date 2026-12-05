@@ -88,7 +88,6 @@ final class Cold21UITests: XCTestCase {
         app.launch()
         capture("15-saved-after-relaunch")
         openSavedVisit()
-        readToEnd("16-normal-reading")
         let edit = app.buttons.matching(NSPredicate(format:"label CONTAINS %@", "編輯")).firstMatch
         XCTAssertTrue(edit.exists, "Saved record must offer editing")
         edit.tap()
@@ -131,13 +130,21 @@ final class Cold21UITests: XCTestCase {
         enter(app.searchFields.firstMatch, "作品碼21Z")
         capture("25-work-body-search")
         XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 10), "A work note query must retrieve its exhibition")
+        let remainingSearch = app.searchFields.firstMatch
+        if let query = remainingSearch.value as? String {
+            remainingSearch.tap()
+            remainingSearch.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: query.count))
+        }
+        if app.buttons["取消"].exists { app.buttons["取消"].tap() }
+        openSavedVisit()
+        readToEnd("26-normal-reading")
     }
 
     func test20LargeReading() throws {
         app.launch()
         capture("30-large-library")
         let search = app.searchFields.firstMatch
-        if let value = search.value as? String, !value.isEmpty, value != "搜尋手記" {
+        if search.exists, let value = search.value as? String, !value.isEmpty, value != "搜尋手記" {
             search.tap()
             search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: value.count))
             if app.buttons["取消"].exists { app.buttons["取消"].tap() }
