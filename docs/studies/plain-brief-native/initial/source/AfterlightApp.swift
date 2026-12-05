@@ -1,109 +1,560 @@
 import SwiftUI
+import Foundation
+
+struct Artwork: Identifiable, Codable, Equatable {
+    var id = UUID().uuidString
+    var title: String
+    var artist: String
+    var note: String
+}
+struct Visit: Identifiable, Codable, Equatable {
+    var id = UUID().uuidString
+    var title: String
+    var venue: String
+    var date: Date
+    var note: String
+    var works: [Artwork] = []
+}
+enum JournalRoute: Hashable, Codable {
+    case visit(String)
+    case work(visit: String, work: String)
+}
+struct WritingDraft: Identifiable, Codable, Equatable {
+    var id: String
+    var visitID: String?
+    var isWork: Bool
+    var isNew: Bool
+    var title: String
+    var place: String
+    var date: Date
+    var note: String
+    var hasContent: Bool { !title.isEmpty || !place.isEmpty || !note.isEmpty }
+    static func newVisit() -> WritingDraft {
+        WritingDraft(id: UUID().uuidString, visitID: nil, isWork: false, isNew: true, title: "", place: "", date: Date(), note: "")
+    }
+    static func newWork(in visit: Visit) -> WritingDraft {
+        WritingDraft(id: UUID().uuidString, visitID: visit.id, isWork: true, isNew: true, title: "", place: "", date: visit.date, note: "")
+    }
+}
+struct JournalData: Codable {
+    var visits: [Visit] = []
+    var drafts: [WritingDraft] = []
+    var path: [JournalRoute] = []
+    var query = ""
+}
+@MainActor final class JournalStore: ObservableObject {
+    @Published var journal = JournalData()
+    @Published var writeError: String?
+    private let fileURL: URL
+    private var writeURL: URL
+    init() {
+        let arguments = ProcessInfo.processInfo.arguments
+        let folder = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let testing = arguments.contains("--uitest")
+        fileURL = folder.appendingPathComponent(arguments.contains("--uitest-failure-case") ? "afterlight-failure.json" : (testing ? "afterlight-testing.json" : "afterlight.json"))
+        writeURL = fileURL
+        if arguments.contains("--uitest-reset") {
+            try? FileManager.default.removeItem(at: fileURL)
+        }
+        if let data = try? Data(contentsOf: fileURL) {
+            do { journal = try JSONDecoder().decode(JournalData.self, from: data) }
+            catch { writeError = "手記未能開啟，請重新開啟 app。" }
+        }
+        if arguments.contains("--sample-content") && journal.visits.isEmpty {
+            journal.visits = Self.samples
+            try? write(journal)
+        }
+        if arguments.contains("--uitest-write-failure") && testing {
+            let blocked = folder.appendingPathComponent("blocked-write", isDirectory: true)
+            try? FileManager.default.createDirectory(at: blocked, withIntermediateDirectories: true)
+            writeURL = blocked
+        }
+    }
+    private func write(_ value: JournalData) throws {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        try encoder.encode(value).write(to: writeURL, options: .atomic)
+    }
+    private func keep(_ value: JournalData) -> Bool {
+        do {
+            try write(value)
+            journal = value
+            writeError = nil
+            return true
+        } catch {
+            writeError = "未能儲存。文字仍在這裡，請重試。"
+            return false
+        }
+    }
+    func updatePath(_ path: [JournalRoute]) {
+        journal.path = path
+        do { try write(journal) } catch { }
+    }
+    func updateQuery(_ query: String) {
+        journal.query = query
+        do { try write(journal) } catch { }
+    }
+    func visit(_ id: String) -> Visit? { journal.visits.first { $0.id == id } }
+    func work(_ id: String, in visitID: String) -> Artwork? {
+        visit(visitID)?.works.first { $0.id == id }
+    }
+    func draft(for visit: Visit) -> WritingDraft {
+        journal.drafts.first { $0.id == visit.id } ??
+        WritingDraft(id: visit.id, visitID: nil, isWork: false, isNew: false, title: visit.title, place: visit.venue, date: visit.date, note: visit.note)
+    }
+    func draft(for work: Artwork, in visit: Visit) -> WritingDraft {
+        journal.drafts.first { $0.id == work.id } ??
+        WritingDraft(id: work.id, visitID: visit.id, isWork: true, isNew: false, title: work.title, place: work.artist, date: visit.date, note: work.note)
+    }
+    func remember(_ draft: WritingDraft) {
+        journal.drafts.removeAll { $0.id == draft.id }
+        if draft.hasContent || !draft.isNew { journal.drafts.append(draft) }
+        do {
+            try write(journal)
+            writeError = nil
+        } catch {
+            writeError = "草稿未能儲存。請留在此頁並重試。"
+        }
+    }
+    func discard(_ draft: WritingDraft) -> Bool {
+        var next = journal
+        next.drafts.removeAll { $0.id == draft.id }
+        return keep(next)
+    }
+    func save(_ draft: WritingDraft) -> Bool {
+        guard !draft.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            writeError = draft.isWork ? "請填寫作品名稱。" : "請填寫展覽名稱。"
+            return false
+        }
+        var next = journal
+        if draft.isWork {
+            guard let parent = draft.visitID, let index = next.visits.firstIndex(where: { $0.id == parent }) else { return false }
+            let work = Artwork(id: draft.id, title: draft.title, artist: draft.place, note: draft.note)
+            if let wi = next.visits[index].works.firstIndex(where: { $0.id == draft.id }) {
+                next.visits[index].works[wi] = work
+            } else {
+                next.visits[index].works.append(work)
+            }
+            next.path = [.visit(parent), .work(visit: parent, work: work.id)]
+        } else {
+            let existing = next.visits.first { $0.id == draft.id }
+            let visit = Visit(id: draft.id, title: draft.title, venue: draft.place, date: draft.date, note: draft.note, works: existing?.works ?? [])
+            if let index = next.visits.firstIndex(where: { $0.id == draft.id }) {
+                next.visits[index] = visit
+            } else {
+                next.visits.insert(visit, at: 0)
+            }
+            next.path = [.visit(visit.id)]
+        }
+        next.drafts.removeAll { $0.id == draft.id }
+        return keep(next)
+    }
+    var filteredVisits: [Visit] {
+        let query = journal.query.trimmingCharacters(in: .whitespacesAndNewlines)
+        if query.isEmpty { return journal.visits }
+        return journal.visits.filter { visit in
+            ([visit.title, visit.venue, visit.note] + visit.works.flatMap { [$0.title, $0.artist, $0.note] })
+                .contains { $0.localizedStandardContains(query) }
+        }
+    }
+    static var samples: [Visit] {
+        let date = Calendar(identifier: .gregorian).date(from: DateComponents(year: 2026, month: 11, day: 29))!
+        return [
+            Visit(id: "sample-light", title: "光的另一面", venue: "河岸美術館", date: date,
+                  note: "最先記得的，是離開展間後眼睛裡留下的藍。\n\n走近那張半透明的紙，才看見顏料並沒有停在表面。背面的光把筆觸推向自己，像一段不必急著說完的話。",
+                  works: [Artwork(id: "sample-paper", title: "日光練習 No. 3", artist: "許見青", note: "紙緣的藍色比正面更深。換一個角度，就會看見另一層時間。")]),
+            Visit(id: "sample-city", title: "在城市邊緣，慢慢走", venue: "南室計畫", date: date.addingTimeInterval(-13 * 86400), note: "一張車票、一段拆掉的階梯，還有那些地圖上不會標註的小路。"),
+            Visit(id: "sample-soft", title: "Soft Structures", venue: "未央空間", date: date.addingTimeInterval(-36 * 86400), note: "柔軟的布料承受了重量，也記下了時間。")
+        ]
+    }
+}
 
 enum Ink {
     static let paper = Color(red: 0.965, green: 0.953, blue: 0.918)
     static let dark = Color(red: 0.12, green: 0.20, blue: 0.18)
-    static let muted = Color(red: 0.38, green: 0.42, blue: 0.38)
+    static let muted = Color(red: 0.36, green: 0.40, blue: 0.36)
     static let line = Color(red: 0.77, green: 0.79, blue: 0.73)
+    static let surface = Color(red: 0.995, green: 0.988, blue: 0.966)
 }
-struct Specimen: Identifiable {
-    let id: Int
-    let title: String
-    let venue: String
-    let date: String
-    let note: String
-}
-let specimens = [
-    Specimen(id: 1, title: "光的另一面", venue: "河岸美術館", date: "11.29", note: "最先記得的，是離開展間後眼睛裡留下的藍。\n\n走近那張半透明的紙，才看見顏料並沒有停在表面。背面的光把筆觸推向自己，像一段不必急著說完的話。"),
-    Specimen(id: 2, title: "在城市邊緣，慢慢走", venue: "南室計畫", date: "11.16", note: "一張車票、一段拆掉的階梯，還有那些地圖上不會標註的小路。"),
-    Specimen(id: 3, title: "Soft Structures", venue: "未央空間", date: "10.24", note: "柔軟的布料承受了重量，也記下了時間。")
-]
 @main struct AfterlightApp: App {
+    @StateObject private var store = JournalStore()
     var body: some Scene {
         WindowGroup {
-            NavigationStack { CompositionView() }
+            JournalRoot()
+                .environmentObject(store)
                 .tint(Ink.dark)
                 .preferredColorScheme(.light)
         }
     }
 }
-struct CompositionView: View {
-    var folio: Bool { !ProcessInfo.processInfo.arguments.contains("--ledger") }
+struct JournalRoot: View {
+    @EnvironmentObject private var store: JournalStore
+    @State private var editing: WritingDraft?
+    var body: some View {
+        NavigationStack(path: Binding(get: { store.journal.path }, set: { store.updatePath($0) })) {
+            LibraryScreen { editing = $0 }
+                .navigationDestination(for: JournalRoute.self) { route in
+                    switch route {
+                    case .visit(let id):
+                        VisitScreen(visitID: id) { editing = $0 }
+                    case .work(let visitID, let workID):
+                        WorkScreen(visitID: visitID, workID: workID) { editing = $0 }
+                    }
+                }
+        }
+        .sheet(item: $editing) { draft in
+            WritingSheet(draft: draft)
+                .environmentObject(store)
+        }
+    }
+}
+struct LibraryScreen: View {
+    @EnvironmentObject private var store: JournalStore
+    @Environment(\.dynamicTypeSize) private var textSize
+    let edit: (WritingDraft) -> Void
+    var visits: [Visit] { store.filteredVisits }
+    var newDrafts: [WritingDraft] {
+        store.journal.drafts.filter { !$0.isWork && $0.isNew }
+    }
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 28) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text("餘光").font(.system(.largeTitle, design: .serif).weight(.medium))
-                    Spacer()
-                    Text("2026").font(.subheadline.monospacedDigit()).foregroundStyle(Ink.muted)
+            VStack(alignment: .leading, spacing: 26) {
+                ForEach(newDrafts) { draft in
+                    Button { edit(draft) } label: {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Label("繼續寫", systemImage: "pencil.line").font(.subheadline.weight(.medium))
+                            Text(draft.title.isEmpty ? "未命名展覽" : draft.title)
+                                .font(.system(.title3, design: .serif)).multilineTextAlignment(.leading)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading).padding(18)
+                        .background(Ink.surface).overlay(Rectangle().stroke(Ink.line, lineWidth: 1))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("resume-new-visit")
                 }
-                if folio {
-                    NavigationLink { SpecimenDetail(item: specimens[0]) } label: {
-                        VStack(alignment: .leading, spacing: 24) {
-                            HStack {
-                                Text("11 / 29").font(.subheadline.monospacedDigit())
-                                Spacer()
-                                Image(systemName: "arrow.up.right")
-                            }
-                            Text("光的\n另一面").font(.system(.largeTitle, design: .serif).weight(.medium)).lineSpacing(6)
-                                .padding(.vertical, 12)
-                            Text("河岸美術館").font(.subheadline)
-                            Divider().overlay(Color.white.opacity(0.5))
-                            Text(specimens[0].note.components(separatedBy: "\n")[0])
-                                .font(.body).lineSpacing(4)
+                if store.journal.visits.isEmpty && newDrafts.isEmpty {
+                    emptyState
+                } else if visits.isEmpty {
+                    ContentUnavailableView.search(text: store.journal.query)
+                        .accessibilityIdentifier("empty-results")
+                } else if store.journal.query.isEmpty, let first = visits.first {
+                    folio(first)
+                    if visits.count > 1 {
+                        ForEach(visits.dropFirst()) { visit in
+                            visitRow(visit)
+                            Divider().overlay(Ink.line)
                         }
-                        .padding(26).frame(maxWidth: .infinity, alignment: .leading)
-                        .foregroundStyle(Ink.paper).background(Ink.dark)
-                    }.accessibilityIdentifier("visit-1")
-                    Text("展覽手記").font(.headline)
-                    ForEach(specimens.dropFirst()) { item in row(item) }
+                    }
                 } else {
-                    Text("看過的展，\n留下的想法。").font(.system(.largeTitle, design: .serif)).lineSpacing(4)
-                    Divider()
-                    ForEach(specimens) { item in
-                        HStack(alignment: .top, spacing: 20) {
-                            Text(item.date).font(.subheadline.monospacedDigit()).foregroundStyle(Ink.muted).frame(width: 52, alignment: .leading)
-                            VStack(alignment: .leading, spacing: 12) {
-                                row(item)
-                                Text(item.note.components(separatedBy: "\n")[0]).font(.body).foregroundStyle(Ink.muted).lineSpacing(4)
-                            }
-                        }
-                        Divider()
+                    ForEach(visits) { visit in
+                        visitRow(visit)
+                        Divider().overlay(Ink.line)
                     }
                 }
             }.padding(24)
         }
         .background(Ink.paper).foregroundStyle(Ink.dark)
+        .navigationTitle("餘光")
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {} label: { Image(systemName: "plus") }.accessibilityLabel("新增展覽")
+            ToolbarItem(placement: .principal) {
+                Text("餘光").font(.system(.title2, design: .serif).weight(.semibold))
+            }
+            if !store.journal.visits.isEmpty || !newDrafts.isEmpty {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { edit(.newVisit()) } label: { Image(systemName: "plus") }
+                        .accessibilityLabel("新增展覽").accessibilityIdentifier("add-visit")
+                }
             }
         }
-        .toolbarBackground(Ink.paper, for: .navigationBar)
+        .searchable(text: Binding(get: { store.journal.query }, set: { store.updateQuery($0) }),
+                    placement: .navigationBarDrawer(displayMode: .always),
+                    prompt: "搜尋展覽、作品、心得")
     }
-    func row(_ item: Specimen) -> some View {
-        NavigationLink { SpecimenDetail(item: item) } label: {
-            HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(item.title).font(.system(.title3, design: .serif).weight(.medium)).multilineTextAlignment(.leading)
-                    Text(item.venue).font(.subheadline).foregroundStyle(Ink.muted)
+    var emptyState: some View {
+        VStack(alignment: .leading, spacing: 30) {
+            Text("把看展的餘韻，\n留在這裡。")
+                .font(.system(.largeTitle, design: .serif).weight(.medium))
+                .lineSpacing(6).fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 40)
+            Rectangle().fill(Ink.dark).frame(width: 54, height: 2)
+            Text("展覽、作品，還有當下的想法。")
+                .font(.body).foregroundStyle(Ink.muted)
+                .fixedSize(horizontal: false, vertical: true)
+            Button { edit(.newVisit()) } label: {
+                Label("記下第一場展覽", systemImage: "plus")
+                    .font(.headline).padding(.vertical, 17)
+                    .frame(maxWidth: .infinity)
+                    .foregroundStyle(Ink.paper).background(Ink.dark)
+            }.accessibilityIdentifier("add-visit")
+        }.frame(maxWidth: .infinity, alignment: .leading)
+    }
+    func folio(_ visit: Visit) -> some View {
+        NavigationLink(value: JournalRoute.visit(visit.id)) {
+            VStack(alignment: .leading, spacing: 22) {
+                HStack(alignment: .top) {
+                    Text(visit.date.formatted(.dateTime.month(.twoDigits).day(.twoDigits)))
+                        .font(.subheadline.monospacedDigit())
+                    Spacer()
+                    Image(systemName: "arrow.up.right").accessibilityHidden(true)
                 }
-                Spacer()
-                Image(systemName: "chevron.right").font(.footnote)
-            }.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-        }.accessibilityIdentifier("visit-\(item.id)")
+                Text(visit.title)
+                    .font(.system(.largeTitle, design: .serif).weight(.medium))
+                    .lineLimit(4).multilineTextAlignment(.leading)
+                    .padding(.vertical, 10)
+                if !visit.venue.isEmpty {
+                    Text(visit.venue).font(.subheadline).multilineTextAlignment(.leading)
+                }
+                if !visit.note.isEmpty {
+                    Divider().overlay(Ink.paper.opacity(0.5))
+                    Text(visit.note).font(.body).lineSpacing(5).lineLimit(3)
+                        .multilineTextAlignment(.leading)
+                }
+                if store.journal.drafts.contains(where: { $0.id == visit.id }) {
+                    Label("有未完成草稿", systemImage: "pencil.line").font(.subheadline)
+                }
+            }
+            .padding(26).frame(maxWidth: .infinity, alignment: .leading)
+            .foregroundStyle(Ink.paper).background(Ink.dark)
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(visit.title + "，" + visit.venue)
+        .accessibilityHint("開啟展覽手記")
+        .accessibilityIdentifier("visit-row-" + visit.id)
+    }
+    func visitRow(_ visit: Visit) -> some View {
+        NavigationLink(value: JournalRoute.visit(visit.id)) {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .top, spacing: 12) {
+                    Text(visit.title).font(.system(.title3, design: .serif).weight(.medium))
+                        .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 2)
+                    Image(systemName: "chevron.right").font(.footnote).padding(.top, 5).accessibilityHidden(true)
+                }
+                ViewThatFits(in: .horizontal) {
+                    HStack {
+                        Text(visit.venue)
+                        Spacer()
+                        Text(visit.date.formatted(.dateTime.month(.twoDigits).day(.twoDigits))).monospacedDigit()
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(visit.venue)
+                        Text(visit.date.formatted(.dateTime.year().month().day()))
+                    }
+                }.font(.subheadline).foregroundStyle(Ink.muted)
+                if !store.journal.query.isEmpty {
+                    Text(searchExcerpt(visit)).font(.subheadline).foregroundStyle(Ink.muted).lineLimit(3)
+                        .multilineTextAlignment(.leading)
+                }
+            }.frame(maxWidth: .infinity, minHeight: 60, alignment: .leading).padding(.vertical, 6)
+        }
+        .buttonStyle(.plain).accessibilityElement(children: .combine)
+        .accessibilityLabel(visit.title + "，" + visit.venue)
+        .accessibilityIdentifier("visit-row-" + visit.id)
+    }
+    func searchExcerpt(_ visit: Visit) -> String {
+        let q = store.journal.query
+        if let work = visit.works.first(where: { [$0.title, $0.artist, $0.note].contains(where: { $0.localizedStandardContains(q) }) }) {
+            return work.title + " · " + work.note
+        }
+        return visit.note
     }
 }
-struct SpecimenDetail: View {
-    let item: Specimen
+struct VisitScreen: View {
+    @EnvironmentObject private var store: JournalStore
+    let visitID: String
+    let edit: (WritingDraft) -> Void
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                Text(item.date + " · " + item.venue).font(.subheadline).foregroundStyle(Ink.muted)
-                Text(item.title).font(.system(.largeTitle, design: .serif).weight(.medium))
-                Divider()
-                Text(item.note).font(.body).lineSpacing(7)
-            }.frame(maxWidth: .infinity, alignment: .leading).padding(24)
-        }.background(Ink.paper).foregroundStyle(Ink.dark).navigationTitle("展覽").navigationBarTitleDisplayMode(.inline)
+        if let visit = store.visit(visitID) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    Text(visit.date.formatted(.dateTime.year().month().day()))
+                        .font(.subheadline.monospacedDigit()).foregroundStyle(Ink.muted)
+                    Text(visit.title).font(.system(.largeTitle, design: .serif).weight(.medium))
+                        .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("record-title")
+                    if !visit.venue.isEmpty {
+                        Text(visit.venue).font(.subheadline).foregroundStyle(Ink.muted)
+                            .accessibilityIdentifier("record-place")
+                    }
+                    Divider().overlay(Ink.line)
+                    if visit.note.isEmpty {
+                        Button("寫下這次看展的心得") { edit(store.draft(for: visit)) }
+                            .font(.body).frame(minHeight: 44)
+                    } else {
+                        Text(visit.note).font(.body).lineSpacing(7).textSelection(.enabled)
+                            .accessibilityIdentifier("record-note")
+                    }
+                    HStack(alignment: .firstTextBaseline) {
+                        Text("作品").font(.title2.weight(.medium))
+                        Text("\(visit.works.count)").font(.subheadline.monospacedDigit()).foregroundStyle(Ink.muted)
+                    }.padding(.top, 14).accessibilityAddTraits(.isHeader)
+                    if visit.works.isEmpty {
+                        Text("把想再看一次的作品留下來。")
+                            .font(.body).foregroundStyle(Ink.muted)
+                    }
+                    ForEach(visit.works) { work in
+                        NavigationLink(value: JournalRoute.work(visit: visit.id, work: work.id)) {
+                            VStack(alignment: .leading, spacing: 9) {
+                                Text(work.title).font(.system(.title3, design: .serif).weight(.medium))
+                                if !work.artist.isEmpty { Text(work.artist).font(.subheadline).foregroundStyle(Ink.muted) }
+                                if store.journal.drafts.contains(where: { $0.id == work.id }) {
+                                    Label("有未完成草稿", systemImage: "pencil.line").font(.subheadline)
+                                }
+                            }
+                            .frame(maxWidth: .infinity, minHeight: 60, alignment: .leading)
+                            .padding(18).background(Ink.surface)
+                        }
+                        .buttonStyle(.plain).accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("work-row-" + work.id)
+                    }
+                    ForEach(store.journal.drafts.filter { $0.isWork && $0.isNew && $0.visitID == visit.id }) { draft in
+                        Button { edit(draft) } label: {
+                            Label(draft.title.isEmpty ? "繼續作品草稿" : draft.title, systemImage: "pencil.line")
+                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        }.accessibilityIdentifier("resume-new-work")
+                    }
+                    Text("已存於此 iPhone").font(.footnote).foregroundStyle(Ink.muted).padding(.top, 8)
+                }.frame(maxWidth: .infinity, alignment: .leading).padding(24)
+            }
+            .background(Ink.paper).foregroundStyle(Ink.dark)
+            .navigationTitle("展覽").navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { edit(.newWork(in: visit)) } label: { Image(systemName: "plus") }
+                        .accessibilityLabel("新增作品").accessibilityIdentifier("add-work")
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(store.journal.drafts.contains(where: { $0.id == visit.id }) ? "繼續寫" : "編輯") {
+                        edit(store.draft(for: visit))
+                    }.accessibilityIdentifier("edit-record")
+                }
+            }
+        }
+    }
+}
+struct WorkScreen: View {
+    @EnvironmentObject private var store: JournalStore
+    let visitID: String
+    let workID: String
+    let edit: (WritingDraft) -> Void
+    var body: some View {
+        if let visit = store.visit(visitID), let work = store.work(workID, in: visitID) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    if !work.artist.isEmpty {
+                        Text(work.artist).font(.subheadline).foregroundStyle(Ink.muted)
+                            .accessibilityIdentifier("record-place")
+                    }
+                    Text(work.title).font(.system(.largeTitle, design: .serif).weight(.medium))
+                        .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("record-title")
+                    Divider().overlay(Ink.line)
+                    Text(work.note.isEmpty ? "還沒有心得。" : work.note)
+                        .font(.body).lineSpacing(7).textSelection(.enabled).accessibilityIdentifier("record-note")
+                    Text("已存於此 iPhone").font(.footnote).foregroundStyle(Ink.muted)
+                }.frame(maxWidth: .infinity, alignment: .leading).padding(24)
+            }
+            .background(Ink.paper).foregroundStyle(Ink.dark)
+            .navigationTitle("作品").navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(store.journal.drafts.contains(where: { $0.id == work.id }) ? "繼續寫" : "編輯") {
+                        edit(store.draft(for: work, in: visit))
+                    }.accessibilityIdentifier("edit-record")
+                }
+            }
+        }
+    }
+}
+struct WritingSheet: View {
+    @EnvironmentObject private var store: JournalStore
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var textSize
+    @FocusState private var focused: Field?
+    @State var draft: WritingDraft
+    @State private var showDiscard = false
+    enum Field: Hashable { case title, place, note }
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(draft.isWork ? "作品名稱" : "展覽名稱").font(.subheadline).foregroundStyle(Ink.muted)
+                        TextField(draft.isWork ? "作品名稱" : "展覽名稱", text: $draft.title, axis: .vertical)
+                            .font(.system(.title2, design: .serif).weight(.medium))
+                            .lineLimit(1...6).focused($focused, equals: .title)
+                            .accessibilityIdentifier("title-field")
+                    }.padding(.vertical, 7)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(draft.isWork ? "藝術家" : "地點").font(.subheadline).foregroundStyle(Ink.muted)
+                        TextField(draft.isWork ? "藝術家" : "地點", text: $draft.place, axis: .vertical)
+                            .lineLimit(1...4).focused($focused, equals: .place)
+                            .accessibilityIdentifier("place-field")
+                    }.padding(.vertical, 4)
+                    if !draft.isWork {
+                        DatePicker("看展日期", selection: $draft.date, displayedComponents: .date)
+                            .accessibilityIdentifier("visit-date")
+                    }
+                }.listRowBackground(Ink.surface)
+                Section {
+                    TextEditor(text: $draft.note)
+                        .font(.body).lineSpacing(6)
+                        .frame(minHeight: textSize.isAccessibilitySize ? 380 : 260)
+                        .scrollContentBackground(.hidden)
+                        .focused($focused, equals: .note)
+                        .accessibilityLabel("心得").accessibilityIdentifier("note-field")
+                } header: {
+                    Text("心得").foregroundStyle(Ink.muted)
+                } footer: {
+                    if let error = store.writeError {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text(error).foregroundStyle(Color(red: 0.65, green: 0.19, blue: 0.14))
+                                .accessibilityIdentifier("save-error")
+                            Button("重試儲存") { save() }.frame(minHeight: 44)
+                                .accessibilityIdentifier("retry-save")
+                        }
+                    } else if store.journal.drafts.contains(where: { $0.id == draft.id }) {
+                        Text("草稿已存於此 iPhone").foregroundStyle(Ink.muted)
+                    }
+                }
+                .listRowBackground(Ink.surface)
+            }
+            .scrollContentBackground(.hidden).background(Ink.paper).foregroundStyle(Ink.dark)
+            .scrollDismissesKeyboard(.interactively)
+            .navigationTitle(draft.isWork ? "作品手記" : "展覽手記")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("稍後") {
+                        if store.writeError != nil { store.remember(draft) }
+                        if store.writeError == nil { dismiss() }
+                    }.accessibilityIdentifier("close-editor")
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("儲存") { save() }
+                        .fontWeight(.semibold).accessibilityIdentifier("save-record")
+                }
+                ToolbarItemGroup(placement: .keyboard) {
+                    Menu {
+                        Button("捨棄草稿", role: .destructive) { showDiscard = true }
+                    } label: { Image(systemName: "ellipsis") }
+                        .accessibilityLabel("草稿選項")
+                    Spacer()
+                    Button("完成輸入") { focused = nil }.accessibilityIdentifier("hide-keyboard")
+                }
+            }
+            .confirmationDialog("捨棄這份草稿？", isPresented: $showDiscard, titleVisibility: .visible) {
+                Button("捨棄草稿", role: .destructive) {
+                    if store.discard(draft) { dismiss() }
+                }
+                Button("繼續編輯", role: .cancel) { }
+            }
+            .interactiveDismissDisabled(store.writeError != nil)
+            .onChange(of: draft) { _, value in store.remember(value) }
+        }
+    }
+    func save() {
+        if store.save(draft) { focused = nil; dismiss() }
+        else if draft.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { focused = .title }
     }
 }

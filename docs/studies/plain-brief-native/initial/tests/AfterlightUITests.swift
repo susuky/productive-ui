@@ -1,26 +1,238 @@
 import XCTest
 
 @MainActor final class AfterlightUITests: XCTestCase {
+    let app = XCUIApplication()
+    var actions: [String] = []
+    var auditIssues: [String] = []
+    let visitTitle = "當河流記得城市的名字：光、紙與潮汐的漫長對話 / The River Remembers Our Unfinished City"
+    let venue = "北岸當代藝術館・二樓長廊 / Northbank"
+    let visitBody = "入場時雨剛停，鞋底還帶著一點濕氣。第一個展間把窗戶遮到只剩窄窄的一道光，紙上的摺痕因此像地圖上的河流。我原本只想記下作品名稱，後來卻在那裡站了很久：原來同一張紙可以同時讓人想到港口、皮膚，以及一封沒有寄出的信。\n\n最喜歡的安排，是兩件作品之間留出的空白。轉身時，遠處的水聲會先到，畫面才慢慢跟上。我試著沿著牆面走了兩次；第一次注意到顏色，第二次才看見每一層顏料的邊緣。那些不整齊的地方，反而讓作品留下了呼吸。\n\nThe room changed when I stopped trying to identify every material. A pale line became a shoreline; the sound behind the wall became a memory of waiting. I want to return in the late afternoon and see whether the paper holds a different kind of light.\n\n離開前記下這一句：讓眼睛慢一點，城市才會把沒有說完的故事交出來。"
+    let workTitle = "給尚未抵達的人：第三扇窗與一百零八次呼吸 / A Window for Those Still on Their Way"
+    let artist = "林以澄 / Yi-Cheng Lin"
+    let workBody = "作品把三張不同厚度的紙懸在同一個框裡，沒有完全貼齊。走動時，紙影會先重疊，又在下一步分開。我想到候車月台上那些短暫同行的人：彼此沒有說話，卻一起等過某一段時間。\n\n第三扇窗的邊緣留著一道沒有修補的裂口。這個細節讓整件作品從漂亮的表面，變成可以停留的地方。館內的標籤說材料是紙、線與現場光線；我更願意把最後一項讀成觀看者留下的耐心。\n\nThis is the work I would choose to revisit. Its quietness is precise, not empty. The loose threads make every change of position visible, and the shadows keep a record that the paper itself cannot hold.\n\n今天的關鍵詞是潮汐記憶。我想把這段感受帶回工作桌，看看自己能否也替尚未成形的想法留一點空間。"
+    let draftContinuation = "\n\n回程補記：不是所有裂縫都需要被補上。有些地方留白，才能讓下一次觀看真正進來。"
+    let correction = "北岸當代藝術館・三樓長廊 / Northbank"
+    var baseArguments: [String] { ["--uitest", "-AppleLanguages", "(zh-Hant)", "-AppleLocale", "zh_TW"] }
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+    }
+    override func tearDownWithError() throws {
+        capture("end-" + name.components(separatedBy: " ").last!.replacingOccurrences(of: "]", with: ""))
+        let log = XCTAttachment(string: actions.joined(separator: "\n"))
+        log.name = "authored-actions"
+        log.lifetime = .keepAlways
+        add(log)
+        let audits = XCTAttachment(string: actions.contains(where: { $0.hasPrefix("Native accessibility audit:") }) ? (auditIssues.isEmpty ? "No issues reported by the audits invoked in this test." : auditIssues.joined(separator: "\n\n")) : "No accessibility audit invoked in this test.")
+        audits.name = "accessibility-audit-results"
+        audits.lifetime = .keepAlways
+        add(audits)
+        app.terminate()
+    }
     func capture(_ name: String) {
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
+        let tree = XCTAttachment(string: app.debugDescription)
+        tree.name = name + "-accessibility-tree"
+        tree.lifetime = .keepAlways
+        add(tree)
     }
-    func testCompositions() throws {
-        let app = XCUIApplication()
-        app.launchArguments = ["--folio"]
+    func audit(_ state: String) throws {
+        actions.append("Native accessibility audit: " + state)
+        try app.performAccessibilityAudit(for: .all) { issue in
+            self.auditIssues.append(state + " | " + String(issue.auditType.rawValue) + " | " + issue.compactDescription + "\n" + issue.detailedDescription + "\n" + (issue.element?.debugDescription ?? "No element supplied"))
+            return true
+        }
+    }
+    func launch(_ extra: [String] = []) {
+        app.launchArguments = baseArguments + extra
         app.launch()
-        XCTAssertTrue(app.buttons["visit-1"].waitForExistence(timeout: 10))
-        capture("alternative-A-folio")
-        app.buttons["visit-1"].tap()
-        capture("alternative-A-reading")
+        actions.append("Launch " + extra.joined(separator: " "))
+    }
+    func field(_ id: String) -> XCUIElement {
+        if app.textViews[id].exists { return app.textViews[id] }
+        if app.textFields[id].exists { return app.textFields[id] }
+        let target = app.descendants(matching: .any).matching(identifier: id).firstMatch
+        XCTAssertTrue(target.waitForExistence(timeout: 5), id)
+        return target
+    }
+    func enter(_ id: String, _ text: String) {
+        let target = field(id)
+        target.tap()
+        target.typeText(text)
+        XCTAssertEqual(target.value as? String, text)
+        actions.append("Typed " + id + ": " + text)
+    }
+    func replaceThroughSelection(_ id: String, _ text: String) {
+        let target = field(id)
+        target.tap()
+        target.press(forDuration: 1.2)
+        let selectAll = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ OR label == %@", "全選", "Select All")).firstMatch
+        XCTAssertTrue(selectAll.waitForExistence(timeout: 4), "Native Select All")
+        selectAll.tap()
+        capture("native-text-selection-" + id)
+        target.typeText(text)
+        XCTAssertEqual(target.value as? String, text)
+        actions.append("Native Select All then typed " + id + ": " + text)
+    }
+    func save() {
+        XCTAssertTrue(app.buttons["save-record"].isHittable)
+        app.buttons["save-record"].tap()
+        XCTAssertTrue(app.buttons["edit-record"].waitForExistence(timeout: 5))
+        actions.append("Save completed and returned to the selected record")
+    }
+    func goBack() {
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+    }
+    func scrollTo(_ element: XCUIElement) {
+        for _ in 0..<12 {
+            if element.isHittable { return }
+            app.swipeUp()
+        }
+        XCTAssertTrue(element.isHittable)
+    }
+    func assertTitle(_ title: String) {
+        XCTAssertTrue(app.staticTexts["record-title"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["record-title"].label, title)
+    }
+    func test00NativeSampleComposition() throws {
+        launch(["--uitest-reset", "--sample-content"])
+        XCTAssertTrue(app.buttons["visit-row-sample-light"].waitForExistence(timeout: 10))
+        capture("normal-library")
+        try audit("normal library")
+        app.buttons["visit-row-sample-light"].tap()
+        capture("normal-reading")
+        app.buttons["edit-record"].tap()
+        capture("normal-editor")
+        try audit("normal editor")
+        app.buttons["close-editor"].tap()
+        XCTAssertEqual(app.staticTexts["record-title"].label, "光的另一面")
+        XCTAssertTrue(auditIssues.isEmpty, auditIssues.joined(separator: "\n"))
+    }
+    func test10AuthoredOfflineJourney() throws {
+        launch(["--uitest-reset"])
+        XCTAssertTrue(app.buttons["add-visit"].waitForExistence(timeout: 10))
+        capture("actual-first-launch")
+        app.buttons["add-visit"].tap()
+        enter("title-field", visitTitle)
+        enter("place-field", venue)
+        enter("note-field", visitBody)
+        capture("authored-visit-keyboard")
+        save()
+        assertTitle(visitTitle)
+        XCTAssertEqual(app.staticTexts["record-note"].label, visitBody)
+        capture("authored-visit-saved")
+        app.buttons["edit-record"].tap()
+        replaceThroughSelection("place-field", correction)
+        save()
+        XCTAssertEqual(app.staticTexts["record-place"].label, correction)
+        app.buttons["add-work"].tap()
+        enter("title-field", workTitle)
+        enter("place-field", artist)
+        enter("note-field", workBody)
+        capture("authored-work-keyboard")
+        save()
+        assertTitle(workTitle)
+        XCTAssertEqual(app.staticTexts["record-note"].label, workBody)
+        app.buttons["edit-record"].tap()
+        replaceThroughSelection("note-field", workBody + draftContinuation)
+        if app.buttons["hide-keyboard"].exists { app.buttons["hide-keyboard"].tap() }
+        capture("draft-before-dismissal")
+        app.buttons["close-editor"].tap()
+        XCTAssertEqual(app.buttons["edit-record"].label, "繼續寫")
+        capture("draft-at-record")
         app.terminate()
-        app.launchArguments = ["--ledger"]
-        app.launch()
-        XCTAssertTrue(app.buttons["visit-1"].waitForExistence(timeout: 10))
-        capture("alternative-B-ledger")
-        app.buttons["visit-1"].tap()
-        capture("alternative-B-reading")
+        launch()
+        assertTitle(workTitle)
+        XCTAssertEqual(app.buttons["edit-record"].label, "繼續寫")
+        app.buttons["edit-record"].tap()
+        XCTAssertEqual(field("note-field").value as? String, workBody + draftContinuation)
+        capture("draft-resumed-after-relaunch")
+        save()
+        app.terminate()
+        launch()
+        assertTitle(workTitle)
+        XCTAssertEqual(app.staticTexts["record-note"].label, workBody + draftContinuation)
+        capture("authored-work-after-relaunch")
+        app.swipeUp()
+        capture("authored-work-prose")
+        try audit("authored work reading")
+        goBack()
+        assertTitle(visitTitle)
+        goBack()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("潮汐記憶")
+        let result = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "visit-row-")).firstMatch
+        XCTAssertTrue(result.waitForExistence(timeout: 5))
+        capture("find-by-work-prose")
+        result.tap()
+        assertTitle(visitTitle)
+        goBack()
+        XCTAssertEqual(search.value as? String, "潮汐記憶")
+        search.tap()
+        search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "不存在的展覽")
+        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "visit-row-")).firstMatch.exists)
+        capture("search-empty-results")
+        search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 6))
+        if app.buttons["取消"].exists { app.buttons["取消"].tap() }
+        else if app.buttons["Cancel"].exists { app.buttons["Cancel"].tap() }
+        let visit = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "visit-row-")).firstMatch
+        XCTAssertTrue(visit.waitForExistence(timeout: 5))
+        visit.tap()
+        let work = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "work-row-")).firstMatch
+        scrollTo(work)
+        work.tap()
+        assertTitle(workTitle)
+        XCTAssertEqual(app.staticTexts["record-note"].label, workBody + draftContinuation)
+        actions.append("Full authored exhibition, corrected venue, linked work, draft and selected work survived relaunch and search")
+        XCTAssertTrue(auditIssues.isEmpty, auditIssues.joined(separator: "\n"))
+    }
+    func test20ActualWriteFailureRetainsInput() throws {
+        launch(["--uitest-failure-case", "--uitest-reset", "--uitest-write-failure"])
+        app.buttons["add-visit"].tap()
+        enter("title-field", "雨後仍然開著的展間")
+        enter("note-field", "這段文字在實際檔案寫入失敗後，仍應留在原生編輯器裡。")
+        app.buttons["save-record"].tap()
+        XCTAssertTrue(app.buttons["save-record"].exists)
+        XCTAssertEqual(field("note-field").value as? String, "這段文字在實際檔案寫入失敗後，仍應留在原生編輯器裡。")
+        if app.buttons["hide-keyboard"].exists { app.buttons["hide-keyboard"].tap() }
+        let retry = app.buttons["retry-save"]
+        scrollTo(retry)
+        capture("actual-write-error")
+        retry.tap()
+        XCTAssertTrue(app.staticTexts["save-error"].exists)
+        XCTAssertTrue(app.buttons["close-editor"].isHittable)
+        XCTAssertTrue(app.buttons["save-record"].isHittable)
+        actions.append("Data.write attempted an existing directory and failed; input remained; retry attempted the actual write again")
+    }
+    func test30SystemDynamicType() throws {
+        launch()
+        assertTitle(workTitle)
+        capture("large-selected-work")
+        app.swipeUp()
+        capture("large-reading-prose")
+        try audit("large work reading")
+        app.buttons["edit-record"].tap()
+        capture("large-editor")
+        XCTAssertEqual(field("title-field").value as? String, workTitle)
+        let note = field("note-field")
+        scrollTo(note)
+        note.tap()
+        capture("large-editor-keyboard")
+        XCTAssertTrue(app.buttons["save-record"].isHittable)
+        XCTAssertTrue(app.buttons["close-editor"].isHittable)
+        if app.buttons["hide-keyboard"].exists { app.buttons["hide-keyboard"].tap() }
+        try audit("large active editor")
+        app.buttons["close-editor"].tap()
+        assertTitle(workTitle)
+        app.terminate()
+        launch()
+        assertTitle(workTitle)
+        XCTAssertEqual(app.staticTexts["record-note"].label, workBody + draftContinuation)
+        actions.append("System accessibility-extra-extra-extra-large text; selected work, editor controls, keyboard, dismissal and relaunch exercised")
+        XCTAssertTrue(auditIssues.isEmpty, auditIssues.joined(separator: "\n"))
     }
 }

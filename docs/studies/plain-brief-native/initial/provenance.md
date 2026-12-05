@@ -1,0 +1,35 @@
+# Provenance
+
+## Input
+- Ordinary brief: verbatim in TASK.md.
+- Sole design method: complete Productive UI folder frozen from repository commit `18d5e7fb7522b8753acd992fb49bfa1558ef92d1` before implementation.
+- Execution skill: WebCodex tasks (`c4/webcodex-tasks`), for task/process continuity only.
+- Repository root AGENTS.md read; no nested applicable AGENTS.md was present under the new study paths.
+- All exhibition names and personal prose in this study are original fictional examples.
+- No existing product, prior review content, case study or review feedback was consulted.
+- Repository check output reported pre-existing frozen-link paths; no linked content was opened.
+
+## Official references consulted on 2026-12-05
+
+| Source | Decision it informs |
+| --- | --- |
+| [GitHub-hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) | Use the normal macOS runner label for the public repository and record the actual runner identity. |
+| [macOS 26 arm64 image inventory](https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md) | Inspect available Xcode and Simulator runtimes at execution; select from simctl output. |
+| [Apple Typography](https://developer.apple.com/design/human-interface-guidelines/typography) | System text roles, serif display and familiar controls; stacked layouts at accessibility sizes. |
+| [Apple Writing](https://developer.apple.com/design/human-interface-guidelines/writing) | Short object/action labels and contextual state messages. |
+| [NavigationStack](https://developer.apple.com/documentation/swiftui/navigationstack) | Stable record IDs in a persisted navigation path. |
+| [Sheet with item](https://developer.apple.com/documentation/swiftui/view/sheet(item:ondismiss:content:)) | Bounded editor with a draft as its data source. |
+| [TextEditor](https://developer.apple.com/documentation/swiftui/texteditor) | Native multiline input, selection, and scrolling. |
+| [Data.write](https://developer.apple.com/documentation/foundation/data/write(to:options:)) | Local persistence acknowledges the actual write. |
+| [Accessibility audits](https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app) | Audit each active screen. |
+| [performAccessibilityAudit](https://developer.apple.com/documentation/xcuiautomation/xcuiapplication/performaccessibilityaudit(for:_:)) | Execute native automated accessibility checks in UI tests. |
+| [Audit types](https://developer.apple.com/documentation/xcuiautomation/xcuiaccessibilityaudittype) | Keep type, clipping, description, contrast and hit-area results explicit. |
+
+The official HIG's documented Mail typography example supplies the craft standard: content leads, metadata remains identifiable, and reading structure survives system text enlargement. Its image asset endpoints returned HTTP 404 in this environment, so no screenshot comparison against that reference is claimed. The two competing native app compositions are inspected from actual Simulator captures.
+
+## Evidence semantics
+- XCTest screenshots and simctl screenshots are native runtime captures.
+- XCUITest uses actual tappable controls and `typeText`.
+- System enlargement is changed with `simctl ui content_size`, outside the app.
+- Accessibility audit evidence is reported separately from VoiceOver operation.
+- No generated device frame, screenshot fabrication, score, or preset review conclusion is used.
