@@ -522,6 +522,7 @@ struct WritingSheet: View {
     @State private var detailsExpanded: Bool
     @State private var metadataHeight: CGFloat = 260
     @State private var showDiscard = false
+    @State private var showDatePicker = false
     @State private var closing = false
     @ScaledMetric(relativeTo: .body) private var editorBottomMargin: CGFloat = 24
     enum Field: String, Hashable { case title, place, note }
@@ -629,6 +630,25 @@ struct WritingSheet: View {
                     }
                 }
             }
+            .sheet(isPresented: $showDatePicker) {
+                NavigationStack {
+                    DatePicker("看展日期", selection: $draft.date, displayedComponents: .date)
+                        .datePickerStyle(.wheel).labelsHidden()
+                        .accessibilityIdentifier("date-picker")
+                        .padding(16)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(Ink.paper)
+                        .navigationTitle("看展日期")
+                        .navigationBarTitleDisplayMode(.inline)
+                        .toolbar {
+                            ToolbarItem(placement: .confirmationAction) {
+                                Button("完成") { showDatePicker = false }
+                                    .accessibilityIdentifier("finish-date")
+                            }
+                        }
+                }
+                .presentationDetents([.medium])
+            }
             .confirmationDialog("捨棄這份草稿？", isPresented: $showDiscard, titleVisibility: .visible) {
                 Button("捨棄草稿", role: .destructive) {
                     closing = true
@@ -682,9 +702,15 @@ struct WritingSheet: View {
             if !draft.isWork {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("看展日期").font(.subheadline).foregroundStyle(Ink.muted)
-                    DatePicker("看展日期", selection: $draft.date, displayedComponents: .date)
-                        .datePickerStyle(.compact).labelsHidden()
-                        .accessibilityIdentifier("visit-date")
+                    Button { showDatePicker = true } label: {
+                        Text(draft.date, format: .dateTime.year().month(.wide).day())
+                            .font(.body).multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.vertical, 8).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityHint("更改看展日期")
+                    .accessibilityIdentifier("visit-date")
                 }
             }
         }

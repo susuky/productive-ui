@@ -16,7 +16,7 @@ A home with only new drafts shows Continue writing and the existing add action. 
 
 ## Native writing
 
-SwiftUI owns the screen, metadata fields, navigation and actions. A UITextView owns the long note's native text input, selection, scrolling and keyboard. UIFont.preferredFont and adjustsFontForContentSizeCategory retain Dynamic Type. The view fills the space left by the bounded metadata region and keyboard safe area. The date label sits above its compact native control.
+SwiftUI owns the screen, metadata fields, navigation and actions. A UITextView owns the long note's native text input, selection, scrolling and keyboard. UIFont.preferredFont and adjustsFontForContentSizeCategory retain Dynamic Type. The view fills the space left by the bounded metadata region and keyboard safe area. The full date wraps within the metadata width. Its existing tap target opens a native wheel picker in a sheet, keeping the picker intrinsic width out of the metadata layout.
 
 The selection reveal runs before restoring keyboard focus, when the viewport size changes, and after UIKit completes a keyboard-frame transition. Ordinary manual scrolling does not trigger it. A native keyboard accessory offers the existing draft menu and keyboard dismissal. The system keyboard and text interactions remain in use.
 

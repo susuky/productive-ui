@@ -7,8 +7,8 @@ base = ["xcodebuild", "test-without-building",
         "-derivedDataPath", os.environ["RUNNER_TEMP"] + "/followup21-derived",
         "-parallel-testing-enabled", "NO", "CODE_SIGNING_ALLOWED=NO"]
 results = {}
-for mode, test, size in [("Normal", "test10NormalContinuation", "large"),
-                         ("Large", "test20LargeContinuation", "accessibility-extra-extra-extra-large")]:
+for mode, test, size in [("Normal", "test15NormalMetadataCheckpoint", "large"),
+                         ("Large", "test25LargeRemainingCheckpoint", "accessibility-extra-extra-extra-large")]:
     setting = subprocess.run(["xcrun", "simctl", "ui", os.environ["UDID"], "content_size", size],
                              capture_output=True, text=True)
     (out / (mode + "-text-size.txt")).write_text(size + "\n" + setting.stdout + setting.stderr)
@@ -26,7 +26,7 @@ for mode, test, size in [("Normal", "test10NormalContinuation", "large"),
         if documents.exists(): shutil.copytree(documents, out / (mode + "-documents"))
     print(mode, "test exit", results[mode], flush=True)
     if results[mode] != 0:
-        (out / "remaining-mode-not-run.txt").write_text("Normal journey prerequisite failed; AX5 continuation depends on its saved original input.")
+        (out / "remaining-mode-not-run.txt").write_text("The current mode failed; remaining native actions were not run. See the exact preceding mode and original logs.")
         break
 (out / "test-exit-codes.txt").write_text(str(results))
 sys.exit(0 if all(x == 0 for x in results.values()) else 1)

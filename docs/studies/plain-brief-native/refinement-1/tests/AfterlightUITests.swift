@@ -23,9 +23,10 @@ final class Followup21UITests: XCTestCase {
     func capture(_ name: String) {
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = name; shot.lifetime = .keepAlways; add(shot)
-        let tree = XCTAttachment(string: app.debugDescription)
+        let hierarchy = app.debugDescription
+        let tree = XCTAttachment(string: hierarchy)
         tree.name = name + "-accessibility"; tree.lifetime = .keepAlways; add(tree)
-        print("FOLLOWUP21_SNAPSHOT \(name)\n\(app.debugDescription)")
+        print("FOLLOWUP21_SNAPSHOT \(name)\n\(hierarchy)")
     }
     func enter(_ element: XCUIElement, _ value: String) {
         XCTAssertTrue(element.waitForExistence(timeout: 10))
@@ -131,7 +132,7 @@ final class Followup21UITests: XCTestCase {
         XCTAssertEqual(app.textFields["place-field"].value as? String, "雨港記憶館 / Rain Museum")
         checkHorizontalBounds(app.textFields["title-field"], "normal-title")
         checkHorizontalBounds(app.textFields["place-field"], "normal-venue")
-        checkHorizontalBounds(app.datePickers["visit-date"], "normal-date")
+        checkHorizontalBounds(app.buttons["visit-date"], "normal-date")
         capture("16-normal-complete-metadata")
         app.buttons["save-record"].tap()
         XCTAssertEqual(app.staticTexts["record-note"].label, body + normalSuffix)
@@ -167,6 +168,51 @@ final class Followup21UITests: XCTestCase {
         readToEnd("21-normal-reading", expected: body + normalSuffix)
     }
 
+    // Uses the unmodified actual saved JSON from online-03, not generated records.
+    func test15NormalMetadataCheckpoint() throws {
+        app.launch()
+        openVisit()
+        XCTAssertEqual(app.staticTexts["record-note"].label, body + normalSuffix)
+        app.buttons["edit-record"].tap()
+        XCTAssertEqual(note.value as? String, body + normalSuffix)
+        app.buttons["details-toggle"].tap()
+        XCTAssertEqual(app.textFields["title-field"].value as? String, title)
+        XCTAssertEqual(app.textFields["place-field"].value as? String, "雨港記憶館 / Rain Museum")
+        checkHorizontalBounds(app.textFields["title-field"], "normal-title")
+        checkHorizontalBounds(app.textFields["place-field"], "normal-venue")
+        let date = app.buttons["visit-date"]
+        checkHorizontalBounds(date, "normal-date")
+        capture("22-normal-metadata-from-real-checkpoint")
+        let before = date.label
+        date.tap()
+        let picker = app.datePickers["date-picker"]
+        XCTAssertTrue(picker.waitForExistence(timeout: 10))
+        checkHorizontalBounds(picker, "normal-date-picker")
+        capture("23-normal-native-date-picker")
+        let wheels = app.pickerWheels
+        XCTAssertGreaterThan(wheels.count, 0)
+        let wheel = wheels.element(boundBy: wheels.count - 1)
+        print("FOLLOWUP21_DATE_WHEEL_BEFORE \(wheel.value ?? "")")
+        wheel.swipeUp()
+        print("FOLLOWUP21_DATE_WHEEL_AFTER \(wheel.value ?? "")")
+        app.buttons["finish-date"].tap()
+        let after = date.label
+        XCTAssertNotEqual(after, before)
+        capture("24-normal-date-changed")
+        app.buttons["save-record"].tap()
+        XCTAssertEqual(app.staticTexts["record-note"].label, body + normalSuffix)
+        app.terminate()
+        app.launch()
+        openVisit()
+        app.buttons["edit-record"].tap()
+        XCTAssertEqual(note.value as? String, body + normalSuffix)
+        app.buttons["details-toggle"].tap()
+        XCTAssertEqual(app.buttons["visit-date"].label, after)
+        capture("25-normal-date-reopened")
+        app.buttons["close-editor"].tap()
+        XCTAssertEqual(app.buttons["edit-record"].label, "編輯")
+    }
+
     func test20LargeContinuation() throws {
         let saved = body + normalSuffix
         app.launchEnvironment["AFTERLIGHT_PROBE_UTF16_LENGTH"] = String(saved.utf16.count)
@@ -175,6 +221,22 @@ final class Followup21UITests: XCTestCase {
         capture("30-AX5-library")
         openVisit()
         readToEnd("31-AX5-reading", expected: saved)
+        try completeLargeContinuation(saved: saved)
+    }
+
+    // Continues actual Normal-documents/afterlight.json from online-03.
+    // Full normal creation, search, artwork and AX5 reading already completed there.
+    func test25LargeRemainingCheckpoint() throws {
+        let saved = body + normalSuffix
+        app.launchEnvironment["AFTERLIGHT_PROBE_UTF16_LENGTH"] = String(saved.utf16.count)
+        app.launch()
+        home()
+        capture("30r-AX5-library-from-real-checkpoint")
+        openVisit()
+        try completeLargeContinuation(saved: saved)
+    }
+
+    func completeLargeContinuation(saved: String) throws {
         app.buttons["edit-record"].tap()
         XCTAssertEqual(note.value as? String, saved)
         capture("32-AX5-working-space")
@@ -185,19 +247,36 @@ final class Followup21UITests: XCTestCase {
         XCTAssertEqual(titleField.value as? String, title)
         checkHorizontalBounds(titleField, "AX5-title")
         capture("33-AX5-metadata-title")
-        let metadata = app.scrollViews.firstMatch
+        let metadata = app.scrollViews.containing(.textField, identifier: "title-field").firstMatch
+        var titleSteps = 0
+        while titleField.frame.maxY > metadata.frame.maxY && titleSteps < 8 {
+            metadata.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8))
+                .press(forDuration: 0.05, thenDragTo: metadata.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)))
+            titleSteps += 1
+        }
+        XCTAssertLessThanOrEqual(titleField.frame.maxY, metadata.frame.maxY + 1)
+        capture("33b-AX5-metadata-title-end")
         let place = app.textFields["place-field"]
         var swipes = 0
         while !place.isHittable && swipes < 8 { metadata.swipeUp(); swipes += 1 }
         XCTAssertEqual(place.value as? String, "雨港記憶館 / Rain Museum")
         checkHorizontalBounds(place, "AX5-venue")
         capture("34-AX5-metadata-venue")
-        let date = app.datePickers["visit-date"]
+        let date = app.buttons["visit-date"]
         swipes = 0
         while !date.isHittable && swipes < 8 { metadata.swipeUp(); swipes += 1 }
         XCTAssertTrue(date.isHittable)
         checkHorizontalBounds(date, "AX5-date")
         capture("35-AX5-metadata-date")
+        date.tap()
+        let picker = app.datePickers["date-picker"]
+        XCTAssertTrue(picker.waitForExistence(timeout: 10))
+        checkHorizontalBounds(picker, "AX5-date-picker")
+        capture("35b-AX5-native-date-picker")
+        app.buttons["finish-date"].tap()
+        swipes = 0
+        while !place.isHittable && swipes < 8 { metadata.swipeDown(); swipes += 1 }
+        XCTAssertTrue(place.isHittable)
         place.tap()
         app.buttons["write-note"].tap()
         capture("36-AX5-focused-before-continuation")
