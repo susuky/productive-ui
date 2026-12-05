@@ -6,11 +6,12 @@ for item in json.loads((raw/'attachments/manifest.json').read_text()):
     method=item['testIdentifier'].split('/')[-1].replace('()','')
     folder=dest/'attachments'/method;folder.mkdir(parents=True,exist_ok=True)
     for a in item['attachments']:
+        if a['suggestedHumanReadableName'].startswith(('UI Snapshot', 'Synthesized Event', 'Screen Recording')): continue
         name=re.sub(r'_[0-9A-Fa-f-]{36}(\.[^.]+)$',r'\1',a['suggestedHumanReadableName'])
         name=re.sub(r'[^a-zA-Z0-9._-]','_',name)
         source=raw/'attachments'/a['exportedFileName'];target=folder/name
         shutil.copyfile(source,target)
-        manifest.append({'path':str(target),'original_exported_filename':a['exportedFileName'],'test':item['testIdentifier'],'timestamp':a.get('timestamp'),'size_bytes':target.stat().st_size,'associated_with_failure':a['isAssociatedWithFailure']})
+        manifest.append({'path':str(target).split('/worktree/',1)[-1],'original_exported_filename':a['exportedFileName'],'test':item['testIdentifier'],'timestamp':a.get('timestamp'),'size_bytes':target.stat().st_size,'associated_with_failure':a['isAssociatedWithFailure']})
 for name in ['test.log','stage.log','test-exit-code.txt','host-events.jsonl','host.log','host-health.json','cleanup-network.json','cleanup-snapshot.json','start.txt','end.txt']:
     if (raw/name).exists():shutil.copyfile(raw/name,dest/name)
 (dest/'attachment-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
