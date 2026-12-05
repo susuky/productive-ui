@@ -21,10 +21,10 @@ jobs:
             evidence/v08/native-cold-22
       - name: Set up one fresh narrow simulator
         run: bash evidence/v08/native-cold-22/harness/setup-narrow.sh
-      - name: Native narrow and largest-text journeys
+      - name: Native narrow largest writing through visible toolbar
         continue-on-error: true
         run: |
-          cp evidence/v08/native-cold-22/harness/NativeCold22NarrowTests.swift evidence/v08/native-cold-22/harness/NativeCold22FollowupTests.swift
+          cp evidence/v08/native-cold-22/harness/NativeCold22NarrowWritingTests.swift evidence/v08/native-cold-22/harness/NativeCold22FollowupTests.swift
           bash evidence/v08/native-cold-22/harness/test-stage.sh followup
       - name: Retain narrow evidence
         if: always()
