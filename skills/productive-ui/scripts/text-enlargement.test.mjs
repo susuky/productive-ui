@@ -47,6 +47,11 @@ try {
   const recaptured = await page.evaluate(enlargeText, 2); observations.push(recaptured);
   assert.equal(recaptured.complete, true); assert.equal(recaptured.addedCount, 0);
   assert.equal(recaptured.appearanceMismatchCount, 0);
+  await page.locator('.normal').evaluate(element => element.remove());
+  const removed = await page.evaluate(observeEnlargedText, 'actual-node-removal'); observations.push(removed);
+  assert.equal(removed.addedCount, 0); assert.equal(removed.disconnectedCount, 1);
+  if (process.argv[2]) await writeFile(process.argv[2], JSON.stringify({stage: 'removed-node-observation', observations}, null, 2) + '\n');
+  assert.equal(removed.complete, false);
   await page.evaluate(restoreText);
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize), '16px');
   assert.equal(await page.evaluate(() => window.editorStyleMutations), 0);

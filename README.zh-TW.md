@@ -76,6 +76,7 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 | 在 CI 檢查預覽 | [畫面 audit CLI](skills/productive-ui/references/measure.md) → JSON／SARIF、明確 exit status 與實際瀏覽器發現。 |
 | 編輯後自動檢查 | [獨立axe引擎與預覽監看](docs/reviews/v08/independent-audit-29/README.md) → 抓到原檢查漏掉的ARIA值，修改實際原始檔後自動重跑。 |
 | 審查Apple介面 | [HIG與框架規則查詢](docs/reviews/v08/apple-guidance-29/report.md) → 平台／框架適用條件、具體操作與18個官方來源實際讀取。 |
+| 讀取與檢查原生圖表 | [官方parser與renderer實測](docs/reviews/v08/diagram-adapters-29/report.md) → draw.io、Excalidraw、Mermaid、PlantUML，保留完整原文、原生關聯與量測幾何，逐項列出尚未量測的範圍。 |
 | 採用目前的瀏覽器做法 | [平台工作流](skills/productive-ui/references/platforms.md) → 依實作需要搜尋並讀取官方指引。 |
 
 ## 競品比較與獨立判斷

@@ -445,3 +445,9 @@ The same reviewer scores Squoosh iteration 4 at 72/100 across the complete reque
 ## Completed Kanso iteration 11
 
 [Typed relation evidence and contained drawing controls](../../cases/products/kanso/v08/iteration-11/README.md) repairs the frozen daily-review findings. Six matched pairs retain the same synthetic records and tasks. Twenty-three actual browser observations, seven graph tests and production health/login readiness pass; original data, card geometry, chosen viewport and saved work remain intact. The public smoke initially expected an authenticated workspace from the sign-in URL; its failed observation and corrected authentication-ready scope are retained.
+
+## Native diagram adapters and measurement follow-up
+
+The [diagram adapters](diagram-adapters-29/report.md) now execute official draw.io, Excalidraw, Mermaid and PlantUML consumers. Their sealed gate passed 20 tests: 11 portable semantic cases and 9 native-consumer cases, including expected partial, unsupported and parser-error results. The [source and publication manifest](diagram-adapters-29/public-manifest.md) preserves the original strings, relationships, geometry results and failed attempts.
+
+The [text measurement correction](text-enlargement-30/README.md) records a real failing case in which a removed element still left a complete result. The same native browser test now reports the missing element as incomplete.
