@@ -50,6 +50,7 @@ final class Followup21OfflineUITests: XCTestCase {
         app.launch()
         capture("offline-00-empty")
         app.buttons["add-visit"].tap()
+        capture("offline-00-form")
         let field = app.textFields["title-field"]
         XCTAssertTrue(field.waitForExistence(timeout: 8))
         field.tap(); field.typeText(title)

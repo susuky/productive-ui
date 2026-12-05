@@ -514,6 +514,7 @@ struct WritingSheet: View {
     @EnvironmentObject private var store: JournalStore
     @Environment(\.dismiss) private var dismiss
     @FocusState private var focused: Field?
+    @State private var noteFocused = false
     @State var draft: WritingDraft
     @State private var detailsExpanded: Bool
     @State private var metadataHeight: CGFloat = 260
@@ -531,7 +532,7 @@ struct WritingSheet: View {
         NavigationStack {
             GeometryReader { space in
                 VStack(alignment: .leading, spacing: 12) {
-                    if focused != .note {
+                    if !noteFocused {
                         DisclosureGroup(isExpanded: $detailsExpanded) {
                             ScrollView {
                                 metadata
@@ -551,14 +552,9 @@ struct WritingSheet: View {
                     NativeNoteEditor(
                         text: $draft.note,
                         selection: $draft.selection,
-                        isFocused: Binding(
-                            get: { focused == .note },
-                            set: { value in
-                                if value { focused = .note }
-                                else if focused == .note { focused = nil }
-                            }),
+                        isFocused: $noteFocused,
                         bottomInset: editorBottomMargin,
-                        onHide: { focused = nil },
+                        onHide: { noteFocused = false },
                         onDiscard: { showDiscard = true })
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background {
@@ -581,7 +577,9 @@ struct WritingSheet: View {
                     }
                 }
                 .padding(16)
-                .onPreferenceChange(MetadataHeight.self) { metadataHeight = $0 }
+                .onPreferenceChange(MetadataHeight.self) { value in
+                    if value > 0 { metadataHeight = value }
+                }
             }
             .background(Ink.paper).foregroundStyle(Ink.dark)
             .navigationTitle(draft.isWork ? "作品手記" : "展覽手記")
@@ -604,14 +602,15 @@ struct WritingSheet: View {
                         .accessibilityLabel("儲存").accessibilityIdentifier("save-record")
                 }
                 ToolbarItemGroup(placement: .keyboard) {
-                    if focused != .note {
+                    if !noteFocused {
                         Menu {
                             Button("捨棄草稿", role: .destructive) { showDiscard = true }
                         } label: { Image(systemName: "ellipsis") }
                             .accessibilityLabel("草稿選項")
                         Button {
                             detailsExpanded = false
-                            focused = .note
+                            focused = nil
+                            noteFocused = true
                         } label: {
                             Label("寫心得", systemImage: "pencil.line").labelStyle(.iconOnly)
                         }.accessibilityIdentifier("write-note")
@@ -635,13 +634,22 @@ struct WritingSheet: View {
             }
             .onChange(of: detailsExpanded) { _, value in draft.detailsExpanded = value }
             .onChange(of: focused) { _, value in
-                if let value { draft.focusedField = value.rawValue }
-                if value == .note { detailsExpanded = false }
+                if let value {
+                    draft.focusedField = value.rawValue
+                    noteFocused = false
+                }
+            }
+            .onChange(of: noteFocused) { _, value in
+                if value {
+                    focused = nil
+                    draft.focusedField = Field.note.rawValue
+                    detailsExpanded = false
+                }
             }
             .onAppear {
                 if draft.focusedField == Field.note.rawValue,
                    store.journal.drafts.contains(where: { $0.id == draft.id }) {
-                    focused = .note
+                    noteFocused = true
                 }
             }
         }
@@ -677,7 +685,7 @@ struct WritingSheet: View {
 
     func save() {
         closing = true
-        if store.save(draft) { focused = nil; dismiss() }
+        if store.save(draft) { focused = nil; noteFocused = false; dismiss() }
         else {
             closing = false
             if draft.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -690,7 +698,7 @@ struct WritingSheet: View {
 
 private struct MetadataHeight: PreferenceKey {
     static var defaultValue: CGFloat = 0
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
 }
 
 struct NativeNoteEditor: UIViewRepresentable {

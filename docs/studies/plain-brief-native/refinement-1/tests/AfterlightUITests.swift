@@ -96,6 +96,7 @@ final class Followup21UITests: XCTestCase {
         XCTAssertFalse(app.searchFields.firstMatch.exists)
         XCTAssertFalse(app.otherElements["empty-results"].exists)
         app.buttons["add-visit"].tap()
+        capture("10a-new-exhibition")
         enter(app.textFields["title-field"], title)
         enter(app.textFields["place-field"], "雨港記憶館 / Rain Museum")
         let write = app.buttons["write-note"]
