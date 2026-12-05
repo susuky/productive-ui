@@ -22,6 +22,8 @@ For a modal dialog, move focus inside, contain the Tab sequence, make the backgr
 
 Check selected and hovered surfaces as well as the default state. Keep target hit areas distinct. Measure the full clickable region.
 
+Open a disclosure, menu or editor through its normal visible control before measuring actions inside it. Keep its closed and opened states explicit in the record. For text enlargement, record the actual computed title, body and control font sizes after the page settles and after a rerender. Use the browser or platform setting when available; when a temporary CSS test is needed, preserve native control appearance and verify that the intended text actually reached 200%. Keep ordinary zoom, viewport changes and text-only enlargement as separate observations.
+
 Sources: [contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), [target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), [resize text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html), [reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow).
 
 ## Browser audit recipe
