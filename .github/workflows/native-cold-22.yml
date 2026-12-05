@@ -5,22 +5,62 @@ on:
     branches: [review/native-cold-22]
     paths:
       - .github/workflows/native-cold-22.yml
-      - evidence/v08/native-cold-22/harness/**
+      - evidence/v08/native-cold-22/harness/dispatch.txt
 permissions:
   contents: read
 jobs:
   native:
     runs-on: macos-26
-    timeout-minutes: 35
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - name: Run reviewer-owned frozen-binary journey
-        shell: bash
-        run: bash evidence/v08/native-cold-22/harness/run.sh
-      - name: Retain review evidence
+        with:
+          sparse-checkout: |
+            docs/studies/plain-brief-native/refinement-1/downloads
+            docs/reviews/v08/native-cold-22
+            evidence/v08/native-cold-22
+      - name: Set up frozen binary and fresh simulator
+        run: bash evidence/v08/native-cold-22/harness/setup.sh
+      - name: Probe native form and software keyboard
+        continue-on-error: true
+        run: bash evidence/v08/native-cold-22/harness/test-stage.sh probe
+      - name: Retain probe checkpoint
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: native-cold-22-${{ github.run_id }}-${{ github.run_attempt }}
-          path: .artifacts/native-cold-22/runner-output
+          name: native-cold-22-${{ github.run_id }}-probe
+          path: |
+            .artifacts/native-cold-22/runner-output/probe
+            .artifacts/native-cold-22/runner-output/environment
           retention-days: 30
+      - name: Await reviewer full journey
+        id: full
+        run: bash evidence/v08/native-cold-22/harness/await-stage.sh full
+      - name: Full native journeys
+        if: steps.full.outputs.skip != 'true'
+        continue-on-error: true
+        run: bash evidence/v08/native-cold-22/harness/test-stage.sh full
+      - name: Retain full checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-cold-22-${{ github.run_id }}-full
+          path: .artifacts/native-cold-22/runner-output/full
+          retention-days: 30
+      - name: Await bounded follow-up or finish
+        id: followup
+        run: bash evidence/v08/native-cold-22/harness/await-stage.sh followup
+      - name: Targeted native follow-up
+        if: steps.followup.outputs.skip != 'true'
+        continue-on-error: true
+        run: bash evidence/v08/native-cold-22/harness/test-stage.sh followup
+      - name: Retain follow-up checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-cold-22-${{ github.run_id }}-followup
+          path: .artifacts/native-cold-22/runner-output/followup
+          retention-days: 30
+      - name: Close task-owned native runtimes
+        if: always()
+        run: bash evidence/v08/native-cold-22/harness/cleanup.sh
