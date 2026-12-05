@@ -1,0 +1,111 @@
+--- a/src/client/lazy-app/Compress/index.tsx
++++ b/src/client/lazy-app/Compress/index.tsx
+@@ -326,6 +326,8 @@
+     maintainAspect: [true, true],
+   };
+ 
++  // Saved or explicitly chosen settings take precedence over input-aware defaults.
++  private automaticRightEncoder = !localStorage.getItem('rightSideSettings');
+   private readonly encodeCache = new ResultCache();
+   // One for each side
+   private readonly workerBridges = [new WorkerBridge(), new WorkerBridge()];
+@@ -379,6 +381,7 @@
+   };
+ 
+   private onEncoderTypeChange = (index: 0 | 1, newType: OutputType): void => {
++    if (index === 1) this.automaticRightEncoder = false;
+     this.setState({
+       sides: cleanSet(
+         this.state.sides,
+@@ -410,6 +413,7 @@
+     index: 0 | 1,
+     options: EncoderOptions,
+   ): void => {
++    if (index === 1) this.automaticRightEncoder = false;
+     this.setState({
+       sides: cleanSet(
+         this.state.sides,
+@@ -482,6 +486,8 @@
+ 
+   private onCopyToOtherClick = async (index: 0 | 1) => {
+     const otherIndex = index ? 0 : 1;
++    const previousAutomaticEncoder = this.automaticRightEncoder;
++    if (otherIndex === 1) this.automaticRightEncoder = false;
+     const oldSettings = this.state.sides[otherIndex];
+     const newSettings = { ...this.state.sides[index] };
+ 
+@@ -502,7 +508,7 @@
+     });
+ 
+     if (result !== 'undo') return;
+-
++    if (otherIndex === 1) this.automaticRightEncoder = previousAutomaticEncoder;
+     this.setState({
+       sides: cleanSet(this.state.sides, otherIndex, oldSettings),
+     });
+@@ -514,6 +520,7 @@
+    * @returns
+    */
+   private onSaveSideSettingsClick = async (index: 0 | 1) => {
++    if (index === 1) this.automaticRightEncoder = false;
+     if (index === 0) {
+       const leftSideSettings = JSON.stringify({
+         encodedSettings: this.state.sides[index].encodedSettings,
+@@ -577,6 +584,8 @@
+     }
+ 
+     if (index === 1 && rightSideSettingsString) {
++      const previousAutomaticEncoder = this.automaticRightEncoder;
++      this.automaticRightEncoder = false;
+       const oldRightSideSettings = this.state.sides[index];
+       const newRightSideSettings = {
+         ...this.state.sides[index],
+@@ -593,6 +602,7 @@
+         },
+       );
+       if (result === 'undo') {
++        this.automaticRightEncoder = previousAutomaticEncoder;
+         this.setState({
+           sides: cleanSet(this.state.sides, index, oldRightSideSettings),
+         });
+@@ -768,10 +778,23 @@
+           );
+         }
+ 
++        // Inspect actual pixels: transparent graphics keep alpha and fine detail.
++        let automaticEncoder: EncoderState | undefined;
++        if (this.automaticRightEncoder) {
++          let transparent = false;
++          for (let i = 3; i < decoded.data.length; i += 4) {
++            if (decoded.data[i] < 255) { transparent = true; break; }
++          }
++          automaticEncoder = transparent
++            ? { type: 'webP', options: { ...encoderMap.webP.meta.defaultOptions, lossless: 1 } }
++            : { type: 'mozJPEG', options: encoderMap.mozJPEG.meta.defaultOptions };
++          sideJobStates[1].encoderState = automaticEncoder;
++        }
++
+         // Set default resize values
+         this.setState((currentState) => {
+           if (mainSignal.aborted) return {};
+-          const sides = currentState.sides.map((side) => {
++          const sides = currentState.sides.map((side, index) => {
+             const resizeState: Partial<ProcessorState['resize']> = {
+               width: decoded.width,
+               height: decoded.height,
+@@ -779,11 +802,14 @@
+               // Disable resizing, to make it clearer to the user that something changed here
+               enabled: false,
+             };
+-            return cleanMerge(
++            const resized = cleanMerge(
+               side,
+               'latestSettings.processorState.resize',
+               resizeState,
+             );
++            return index === 1 && automaticEncoder
++              ? cleanSet(resized, 'latestSettings.encoderState', automaticEncoder)
++              : resized;
+           }) as [Side, Side];
+           return { sides };
+         });

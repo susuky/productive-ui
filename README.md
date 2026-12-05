@@ -49,9 +49,9 @@ The refined queue passes the unchanged **11/11** shared task evaluator. At 390 p
 | Product | Current implemented gain | Inspect |
 | --- | --- | --- |
 | Training Atlas | Whole-session saves retire submitted row drafts; completed records reopen consistently, partial work survives offline/reload, and recovery trends stay readable at enlarged text. | [Daily workflow and actual saved results](docs/cases/products/atlas/v08/iteration-18/README.md) |
-| Kanso | Source reading and native canvas preserve manual camera and authored styles. Eight actual exports include a real PDF, standalone HTML, readable Markdown and native editable geometry. | [Writing, canvas and actual exports](docs/cases/products/kanso/v08/iteration-16/README.md) |
-| Squoosh | Changing quality immediately retires the previous download; five rapid setting edits expose no stale file. The resulting 640×428 WebP is a real 46,888-byte download. Corrupt-input recovery keeps the last valid image and its camera. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 156 matched views](https://susuky.github.io/productive-ui/cases/) |
+| Kanso | Native canvas preserves manual camera and authored styles. Default sticky-note ink improves from 2.07:1 to 8.04:1; short-screen controls remain reachable at true 2× text. Eight actual export formats retain their own replay. | [Writing, canvas and actual exports](docs/cases/products/kanso/v08/iteration-17/README.md) |
+| Squoosh | A transparent PNG opens as lossless WebP and downloads at 7,544 bytes with its complete alpha plane preserved. Explicit codec preferences take precedence. Earlier control, stale-download and recovery checks remain available. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
+| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 160 matched views](https://susuky.github.io/productive-ui/cases/) |
 
 The records include source changes, real browser actions, failed probes, downloads where relevant and the exact comparison conditions. Atlas and Kanso use fictional accounts for public evidence; their normal deployments retain the existing user data.
 

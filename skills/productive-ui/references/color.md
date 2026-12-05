@@ -83,6 +83,8 @@ For photographs or gradients, inspect the least favorable background under the t
 
 Sources: [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [WCAG non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).
 
+For editable diagrams and canvases, measure text against its actual object fill; a shape stroke token may be unsuitable as text ink. Give newly created labels a readable text role. When repairing stored defaults, match the specific default style and preserve authored colors, backgrounds, fonts, object geometry and bindings. Reopen the saved native scene and compare those authored properties after the change.
+
 ## Refine a mature palette
 
 A polished product already has a recognizable blue action color, but selected rows, hover, and focus share the same pale blue fill. Keep the brand. Give hover a low-emphasis surface, selection a stronger fill plus edge marker, and focus a visible outline that survives selection. Change the shared state tokens and inspect every affected component.
