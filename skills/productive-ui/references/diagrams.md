@@ -75,7 +75,7 @@ Preserve relevant entities and relationships. If groups are collapsed, show thei
 
 Put fit, reset, and zoom in the existing canvas toolbar. Support keyboard selection, readable names, a visible focus state, and a route to node details. Distinguish selecting a node, dragging it, panning, and editing its label. On touch, use handles or explicit modes where these gestures conflict. Keep essential actions available without hover.
 
-For editable graphs, change an edge, rename a long node, save, and reload. Verify the resulting model and positions. Export to the requested format and inspect the actual file: labels, arrowheads, clipping, background, and page dimensions. Keep labels selectable in SVG where possible.
+For editable graphs, change an edge, rename a long node, move a connected node far enough to change its edge routing, save, and reload. Use the format’s native bindings for attached arrow labels and node text; verify that labels follow their owning edge or node and remain clear of the new route. Verify the resulting model and positions. Export to the requested format and inspect the actual file: labels, arrowheads, clipping, background, and page dimensions. Keep labels selectable in SVG where possible.
 
 Trace the main path and a branch against the source, then read the delivered diagram at its intended size. Reject overlapping labels, ambiguous arrows, unexplained line meanings, or an overview that requires tiny text. Compare before and after with the same graph and viewport.
 
