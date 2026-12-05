@@ -32,3 +32,7 @@ Actual normal and AX5 Simulator interaction must demonstrate: complete metadata 
 ## First-view composition follow-up
 
 The actual online-01 empty screenshot places the action at y=367.7 on an 874-point screen after removing search. A second native composition places that same first action near the bottom of the available viewport, retaining the headline, paper/ink identity and a scrollable large-text layout. The blank note receives an in-field prompt with no extra label row. The first composition remains preserved as an actual rendered alternative; the second will be judged after its actual native capture.
+
+## Selected native composition and final date presentation
+
+After actual native capture, the bottom-anchored first action is selected. Current first-launch evidence is offline-05 at fb80feae. Online-04 resolves the remaining compact-picker width by displaying a wrapping date value and presenting the native wheel sheet on tap. The final AX5 metadata/caret observations and exact frozen delivery are recorded in README.md and before-after.md.

@@ -1,0 +1,51 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/_temp/followup21-project/Afterlight.xcodeproj -scheme Afterlight -destination "platform=iOS Simulator,id=A176BDE1-4BB0-4F23-8E36-9B43CB127192" -derivedDataPath /Users/runner/work/_temp/followup21-derived -parallel-testing-enabled NO -resultBundlePath followup21-output/Offline.xcresult CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Writing result bundle at path:
+	/Users/runner/work/productive-ui/productive-ui/followup21-output/Offline.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:A176BDE1-4BB0-4F23-8E36-9B43CB127192, OS:26.5, name:Followup21Offline }
+{ platform:iOS Simulator, arch:x86_64, id:A176BDE1-4BB0-4F23-8E36-9B43CB127192, OS:26.5, name:Followup21Offline }
+2026-12-05 17:47:34.300532+0000 AfterlightUITests-Runner[9832:33706] [Default] Running tests...
+objc[9832]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108e78310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108f20398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-05 17:47:51.437.
+Test Suite 'AfterlightUITests.xctest' started at 2026-12-05 17:47:51.438.
+Test Suite 'Followup21OfflineUITests' started at 2026-12-05 17:47:51.439.
+Test Case '-[AfterlightUITests.Followup21OfflineUITests testShortOfflineSaveReopen]' started.
+    t =     0.00s Start Test at 2026-12-05 17:47:51.440
+    t =     2.20s Set Up
+2026-12-05 17:48:00.029973+0000 AfterlightUITests-Runner[9832:34192] [Default] Task <D3BB22DF-94D7-445D-9A3B-F9162287FAF8>.<1> finished with error [-1001] Error Domain=NSURLErrorDomain Code=-1001 "The request timed out." UserInfo={_kCFStreamErrorCodeKey=-2103, _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <D3BB22DF-94D7-445D-9A3B-F9162287FAF8>.<1>, _NSURLErrorRelatedURLSessionTaskErrorKey=(
+    "LocalDataTask <D3BB22DF-94D7-445D-9A3B-F9162287FAF8>.<1>"
+), NSLocalizedDescription=The request timed out., NSErrorFailingURLStringKey=https://www.apple.com/, NSErrorFailingURLKey=https://www.apple.com/, _kCFStreamErrorDomainKey=4}
+COLD21_OFFLINE_PROBE online-baseline 2026-12-05 17:48:00 +0000 response=nil error=Optional(Error Domain=NSURLErrorDomain Code=-1001 "The request timed out." UserInfo={_kCFStreamErrorCodeKey=-2103, _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <D3BB22DF-94D7-445D-9A3B-F9162287FAF8>.<1>, _NSURLErrorRelatedURLSessionTaskErrorKey=(
+    "LocalDataTask <D3BB22DF-94D7-445D-9A3B-F9162287FAF8>.<1>"
+), NSLocalizedDescription=The request timed out., NSErrorFailingURLStringKey=https://www.apple.com/, NSErrorFailingURLKey=https://www.apple.com/, _kCFStreamErrorDomainKey=4})
+/Users/runner/work/productive-ui/productive-ui/docs/reviews/v08/native-cold-21-followup/offline-tests/Followup21OfflineUITests.swift:37: error: -[AfterlightUITests.Followup21OfflineUITests testShortOfflineSaveReopen] : XCTAssertNil failed: "Error Domain=NSURLErrorDomain Code=-1001 "The request timed out." UserInfo={_kCFStreamErrorCodeKey=-2103, _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <D3BB22DF-94D7-445D-9A3B-F9162287FAF8>.<1>, _NSURLErrorRelatedURLSessionTaskErrorKey=(
+    "LocalDataTask <D3BB22DF-94D7-445D-9A3B-F9162287FAF8>.<1>"
+), NSLocalizedDescription=The request timed out., NSErrorFailingURLStringKey=https://www.apple.com/, NSErrorFailingURLKey=https://www.apple.com/, _kCFStreamErrorDomainKey=4}" - The same external endpoint must be reachable before the offline window
+    t =    10.04s Tear Down
+Test Case '-[AfterlightUITests.Followup21OfflineUITests testShortOfflineSaveReopen]' failed (10.490 seconds).
+Test Suite 'Followup21OfflineUITests' failed at 2026-12-05 17:48:01.930.
+	 Executed 1 test, with 1 failure (0 unexpected) in 10.490 (10.491) seconds
+Test Suite 'AfterlightUITests.xctest' failed at 2026-12-05 17:48:01.930.
+	 Executed 1 test, with 1 failure (0 unexpected) in 10.490 (10.492) seconds
+Test Suite 'All tests' failed at 2026-12-05 17:48:01.930.
+	 Executed 1 test, with 1 failure (0 unexpected) in 10.490 (10.493) seconds
+2026-12-05 17:48:53.499 xcodebuild[8262:29619] [MT] IDETestOperationsObserverDebug: 115.251 elapsed -- Testing started completed.
+2026-12-05 17:48:53.499 xcodebuild[8262:29619] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-05 17:48:53.499 xcodebuild[8262:29619] [MT] IDETestOperationsObserverDebug: 115.251 sec, +115.251 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/productive-ui/productive-ui/followup21-output/Offline.xcresult
+
+Failing tests:
+	Followup21OfflineUITests.testShortOfflineSaveReopen()
+
+** TEST EXECUTE FAILED **
+
+Testing started

@@ -43,3 +43,21 @@ The subsequent AX5 title-bound assertion failed: maxX 436.7 on a 402-point-wide 
 The next run copies the unchanged actual Normal-documents/afterlight.json into a new simulator. It checks changed normal metadata, performs a real date-wheel change and save/relaunch/readback, and continues the remaining AX5 metadata/caret/continuation assertions. The already completed creation/search/artwork/long-reading journey stays in the original run. Original test functions remain available. The same text and caret/bounds assertions remain; the scroll locator now identifies the metadata ScrollView by its title field, and an additional small-drag capture records the full title end.
 
 The original online_run.py wrote remaining-mode-not-run.txt with a normal-prerequisite message even after the Large mode failed. The mode-specific logs and test-exit-codes.txt show Normal=0 and Large=65. The runner message is corrected for future attempts; the original raw file stays unchanged.
+
+## Offline 04 — actual disconnected write and readback completed
+
+Run 47550295023 at 17b1fa6dfe32d7aec24d95b7b3ed1be644448b12 used the unchanged 8fbda880 App with the explicit HEAD baseline control. The actual baseline returned HTTP 200. An independently scheduled restore process acknowledged before host route removal. Native URLSession returned NSURLError -1009 with No network route before the write and after reopen. The app typed the original offline body, saved, terminated, relaunched and read the exact same body. The native test passed in 49.513 seconds. The control window was approximately 18:01:18–18:01:33 UTC; original host timestamps give the exact interval. Direct restoration completed and the host probe returned HTTP 200.
+
+The complete 56,655,288-byte original artifact, native app JSON, screenshots, original probe responses and host route/restore records remain under offline-04. The next run observes the date-layout candidate using the same offline test.
+
+## Offline 05 — current date-layout candidate completed
+
+Run 47551483594 at fb80feae04e2946e4426e25ffc0b042e3e6dfaa8 repeated the bounded actual offline write/relaunch/readback with the current candidate. The native test passed in 46.780 seconds. The baseline was HTTP 200; both disconnected native probes returned -1009 / No network route. Automatic restoration acknowledged at 18:09:59.353489 UTC. The actual disconnected window was 18:10:02.026881–18:10:17.321572 UTC (15.295 seconds), followed by a successful direct route restore and HTTP 200 host probe. Exact original offline content is retained in the actual Documents/afterlight.json. The complete original artifact is 57,166,461 bytes; all original images, probes, route records and logs remain under offline-05.
+
+## Online 04 — changed metadata, remaining AX5 and portable build completed
+
+Run 47551483606 at fb80feae04e2946e4426e25ffc0b042e3e6dfaa8 restored the unchanged actual online-03 saved checkpoint. The normal metadata/date test passed in 83.390 seconds, including a real day-wheel change from 5 to 27 and exact date readback after save and relaunch. The remaining AX5 journey passed in 104.064 seconds. Title, venue and date all measured x=32, width=338 on the 402-point screen. The full title was read through its end by small native drags; the final metadata-date image shows the complete bilingual venue and wrapping date.
+
+The AX5 native font was 53 points. Before continuation and after relaunch, the actual caret was y=406, height=64, within the y=148, height=330 clipped viewport. Selection ends were 1,675 and 1,691 UTF-16 units; the text view was first responder after the real keyboard-did-show event. Direct continuation, save, reader readback, editor reopen and unchanged-record draft truth all passed. The final actual JSON retains 1,699 UTF-16 units (the complete original plus all three named suffixes), the original artwork, and zero drafts.
+
+The relative portable project then built Release successfully using project/build-simulator.sh. The original 66,385,233-byte archive, exact pre-interaction Debug Simulator executable, native geometry, saved JSON, screenshots and complete logs remain under online-04. App source is frozen at this revision.
