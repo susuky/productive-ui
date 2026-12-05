@@ -54,6 +54,10 @@ jobs:
           xcrun simctl get_app_container "$UDID" com.productiveui.afterlight data > followup21-output/fresh-container-path.txt
       - name: Execute normal and AX5 continuation journeys
         run: python3 docs/reviews/v08/native-cold-21-followup/native-tests/online_run.py
+      - name: Build the portable relative source project
+        run: |
+          set -o pipefail
+          bash docs/studies/plain-brief-native/refinement-1/project/build-simulator.sh 2>&1 | tee followup21-output/portable-build.log
       - name: Preserve native evidence
         if: always()
         run: |

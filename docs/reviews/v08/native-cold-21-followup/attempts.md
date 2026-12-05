@@ -11,3 +11,19 @@ The raw accessibility hierarchy reports the metadata ScrollView at x=32, y=192.3
 The same original long input, caret-end, exact continuation, save/reopen, horizontal-bound and draft-truth assertions remain in the next attempt. A new-form screenshot is added before the first field tap.
 
 Original archive: online-01/originals/native-cold-21-followup-47546348250.zip (64,188,132 bytes). Every raw export and complete workflow log remains under evidence/v08/native-cold-21-followup/online-01. No failed original is replaced.
+
+## Offline 01 — same candidate regression before disconnection
+
+Run 47546874415 at 1a95ef49f249086d6cf4c86566ff842afccd54c4 compiled and installed successfully. The external baseline returned HTTP 200. The title field was not hittable because of the same zero-height metadata region; test duration 26.253 seconds. The offline window never began. The complete 65,728,605-byte original artifact and raw output remain under offline-01.
+
+## Online 02 — restored insertion point below the viewport
+
+Run 47547847671 at fa36b2b9d29e58a76124d899b6e4c47a9e719ac6 fixed the metadata entry failure and reached exact original long-text input and draft relaunch. The draft-only home passed its no-search/no-empty-result checks. The original 1,659 UTF-16 units survived; the restored selection end remained 1,659.
+
+The native caret assertion then failed: the text viewport was y=148, height=330; the restored caret was y=490, height=24. The native toolbar began at y=494. Initial typing had placed the caret at y=446; the restored content offset differed by the toolbar's 44 points. The original screenshot, all earlier and settled native geometry records, and the 119,850,022-byte original artifact are retained under online-02. Test duration: 139.273 seconds. Saving, search and AX5 were not reached in this attempt.
+
+The correction reveals the actual selected caret before becoming first responder and after UIKit's completed keyboard-frame notifications. The read-only observer also records those real keyboard events, keeping earlier begin-editing events. The same visibility, selection-end and exact continuation assertions remain.
+
+### Online 02 screenshot timing observation
+
+Direct inspection of 13-normal-resumed-caret (5B4BDC67-C1CD-4AA3-AFE4-A1F91CBCD090.png) shows the final line and caret at the panel bottom in the later screenshot. The failed geometry is specifically the begin-editing sample followed by two main-loop turns; it did not include a completed-keyboard event. Both the early failed sample and later native image remain. The next version adds real keyboard-completion observations and the product's selection reveal at that transition. The visibility assertion remains unchanged.

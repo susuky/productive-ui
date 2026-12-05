@@ -28,3 +28,7 @@ API sources: https://developer.apple.com/documentation/uikit/uitextview and http
 ## Native acceptance observations
 
 Actual normal and AX5 Simulator interaction must demonstrate: complete metadata reachable without horizontal clipping; the same original long text fully retained; a larger working viewport; visible insertion caret during writing and after relaunch; exact continuation at the original insertion point; save, reopen and search; truthful draft-only home; unchanged record inspection creates no draft. A bounded, independently restored host outage must include a real new write and relaunch readback. Preserve every failed CI attempt and raw attachment. Freeze the resulting source and executable for a fresh reviewer; record remaining limitations without assigning a new score.
+
+## First-view composition follow-up
+
+The actual online-01 empty screenshot places the action at y=367.7 on an 874-point screen after removing search. A second native composition places that same first action near the bottom of the available viewport, retaining the headline, paper/ink identity and a scrollable large-text layout. The blank note receives an in-field prompt with no extra label row. The first composition remains preserved as an actual rendered alternative; the second will be judged after its actual native capture.

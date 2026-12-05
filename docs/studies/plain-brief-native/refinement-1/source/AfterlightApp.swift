@@ -244,6 +244,7 @@ struct LibraryScreen: View {
         }
     }
     var library: some View {
+        GeometryReader { space in
         ScrollView {
             VStack(alignment: .leading, spacing: 26) {
                 ForEach(newDrafts) { draft in
@@ -260,7 +261,7 @@ struct LibraryScreen: View {
                     .accessibilityIdentifier("resume-new-visit")
                 }
                 if store.journal.visits.isEmpty && newDrafts.isEmpty {
-                    emptyState
+                    emptyState(minimumHeight: max(0, space.size.height - 48))
                 } else if visits.isEmpty && !store.journal.query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     ContentUnavailableView.search(text: store.journal.query)
                         .accessibilityIdentifier("empty-results")
@@ -280,6 +281,7 @@ struct LibraryScreen: View {
                 }
             }.padding(24)
         }
+        }
         .background(Ink.paper).foregroundStyle(Ink.dark)
         .navigationTitle("餘光")
         .navigationBarTitleDisplayMode(.inline)
@@ -294,7 +296,7 @@ struct LibraryScreen: View {
             }
         }
     }
-    var emptyState: some View {
+    func emptyState(minimumHeight: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 30) {
             Text("把看展的餘韻，\n留在這裡。")
                 .font(.system(.largeTitle, design: .serif).weight(.medium))
@@ -304,13 +306,14 @@ struct LibraryScreen: View {
             Text("展覽、作品，還有當下的想法。")
                 .font(.body).foregroundStyle(Ink.muted)
                 .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 36)
             Button { edit(.newVisit()) } label: {
                 Label("記下第一場展覽", systemImage: "plus")
                     .font(.headline).padding(.vertical, 17)
                     .frame(maxWidth: .infinity)
                     .foregroundStyle(Ink.paper).background(Ink.dark)
             }.accessibilityIdentifier("add-visit")
-        }.frame(maxWidth: .infinity, alignment: .leading)
+        }.frame(maxWidth: .infinity, minHeight: minimumHeight, alignment: .topLeading)
     }
     func folio(_ visit: Visit) -> some View {
         NavigationLink(value: JournalRoute.visit(visit.id)) {
@@ -557,6 +560,12 @@ struct WritingSheet: View {
                         onHide: { noteFocused = false },
                         onDiscard: { showDiscard = true })
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .overlay(alignment: .topLeading) {
+                        if draft.note.isEmpty {
+                            Text("寫下此刻的想法…").font(.body).foregroundStyle(Ink.muted)
+                                .padding(16).allowsHitTesting(false).accessibilityHidden(true)
+                        }
+                    }
                     .background {
                         #if DEBUG
                         if ProcessInfo.processInfo.arguments.contains("--native-editor-probe") {
@@ -712,7 +721,7 @@ struct NativeNoteEditor: UIViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
     func makeUIView(context: Context) -> ContinuationTextView {
-        let view = ContinuationTextView()
+        let view = ContinuationTextView(frame: .zero, textContainer: nil)
         view.delegate = context.coordinator
         view.backgroundColor = .clear
         view.textColor = UIColor(Ink.dark)
@@ -770,6 +779,8 @@ struct NativeNoteEditor: UIViewRepresentable {
         if isFocused && !view.isFirstResponder {
             DispatchQueue.main.async { [weak view, weak coordinator] in
                 guard let view, view.window != nil, coordinator?.parent.isFocused == true else { return }
+                view.layoutIfNeeded()
+                view.revealCaret()
                 view.becomeFirstResponder()
                 view.revealSelection = true
                 view.setNeedsLayout()
@@ -816,15 +827,37 @@ final class ContinuationTextView: UITextView {
     var revealSelection = false
     private var previousSize = CGSize.zero
 
+    override init(frame: CGRect, textContainer: NSTextContainer?) {
+        super.init(frame: frame, textContainer: textContainer)
+        for event in [UIResponder.keyboardDidShowNotification, UIResponder.keyboardDidChangeFrameNotification] {
+            NotificationCenter.default.addObserver(self, selector: #selector(keyboardFinished(_:)),
+                                                   name: event, object: nil)
+        }
+    }
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+    deinit { NotificationCenter.default.removeObserver(self) }
+
+    func revealCaret() {
+        guard let range = selectedTextRange else { return }
+        scrollRectToVisible(caretRect(for: range.end).insetBy(dx: 0, dy: -8), animated: false)
+    }
+
+    @objc private func keyboardFinished(_ notification: Notification) {
+        guard isFirstResponder else { return }
+        revealSelection = true
+        setNeedsLayout()
+        layoutIfNeeded()
+    }
+
     override func layoutSubviews() {
         super.layoutSubviews()
         if bounds.size != previousSize {
             previousSize = bounds.size
             revealSelection = true
         }
-        if revealSelection, isFirstResponder, let range = selectedTextRange {
+        if revealSelection, isFirstResponder {
             revealSelection = false
-            scrollRectToVisible(caretRect(for: range.end).insetBy(dx: 0, dy: -8), animated: false)
+            revealCaret()
         }
     }
 }
@@ -846,6 +879,7 @@ struct NativeEditorGeometryProbe: UIViewRepresentable {
 
 final class NativeEditorGeometryView: UIView {
     private let expectedUTF16Count: Int
+    private weak var observedText: UITextView?
     private var observing = false
     private var sequence = 0
     private static var records: [[String: Any]] = []
@@ -879,6 +913,10 @@ final class NativeEditorGeometryView: UIView {
                 NotificationCenter.default.addObserver(self, selector: #selector(observe(_:)),
                                                        name: name, object: nil)
             }
+            for name in [UIResponder.keyboardDidShowNotification, UIResponder.keyboardDidChangeFrameNotification] {
+                NotificationCenter.default.addObserver(self, selector: #selector(observeKeyboard(_:)),
+                                                       name: name, object: nil)
+            }
         } else if window == nil { stopObserving() }
     }
     func stopObserving() {
@@ -889,8 +927,18 @@ final class NativeEditorGeometryView: UIView {
         guard let text = notification.object as? UITextView,
               text.window === window,
               text.text.utf16.count == expectedUTF16Count else { return }
+        observedText = text
         let event = notification.name == UITextView.textDidChangeNotification ? "text-change"
             : notification.name == UITextView.textDidBeginEditingNotification ? "begin-editing" : "end-editing"
+        observe(text, event: event)
+    }
+    @objc private func observeKeyboard(_ notification: Notification) {
+        guard let text = observedText, text.window === window, text.isFirstResponder,
+              text.text.utf16.count == expectedUTF16Count else { return }
+        observe(text, event: notification.name == UIResponder.keyboardDidShowNotification
+                ? "keyboard-did-show" : "keyboard-did-change-frame")
+    }
+    private func observe(_ text: UITextView, event: String) {
         sequence += 1
         let current = sequence
         record(text, event: event, phase: "notification", sequence: current)
