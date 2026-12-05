@@ -29,4 +29,4 @@ The first render is a representative composition study. The complete app follows
 Create a long mixed CJK/English visit; write substantial original prose; add a work; edit and save; dismiss and resume a draft; terminate and relaunch; find by body text; correct a mistaken entry; enlarge system Dynamic Type; inspect active screens; run native accessibility audits and keep their actual results.
 
 ## Timing
-See `setup.json` and `FREEZE.md`. Setup is the first successful environment/ref inspection at 2026-12-05T09:19:31.352218Z. Tool task creation occurred at 09:19:07.816051Z. Failed absolute-cwd invocation preceded the successful inspection and is retained in task history.
+See `setup.json` and `FREEZE.md`. Total setup-to-freeze starts at durable task creation, 2026-12-05T09:19:07.816051Z. The first successful environment/ref inspection occurred at 09:19:31.352218Z. The failed absolute-cwd invocation between those events is included in elapsed time and retained in task history.

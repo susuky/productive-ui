@@ -20,23 +20,28 @@ xcrun simctl status_bar "$DEVICE" override --time "9:41" --dataNetwork wifi --wi
 xcrun simctl ui "$DEVICE" content_size large
 xcrun simctl ui "$DEVICE" content_size > "$OUT/normal-system-text-size.txt"
 set -o pipefail
-xcodebuild test -project "$BASE/project/Afterlight.xcodeproj" -scheme Afterlight -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath "$RUNNER_TEMP/native20-build" -resultBundlePath "$OUT/normal-tests.xcresult" -parallel-testing-enabled NO -skip-testing:AfterlightUITests/AfterlightUITests/test30SystemDynamicType CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$OUT/normal-xcodebuild.log"
+xcodebuild test -project "$BASE/project/Afterlight.xcodeproj" -scheme Afterlight -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE,arch=arm64" -derivedDataPath "$RUNNER_TEMP/native20-build" -resultBundlePath "$OUT/normal-tests.xcresult" -parallel-testing-enabled NO -skip-testing:AfterlightUITests/AfterlightUITests/test30SystemDynamicType CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$OUT/normal-xcodebuild.log"
 NORMAL=${PIPESTATUS[0]}
 printf '%s\n' "$NORMAL" > "$OUT/normal-exit.txt"
 xcrun xcresulttool export attachments --path "$OUT/normal-tests.xcresult" --output-path "$OUT/normal-attachments" > "$OUT/normal-attachment-export.log" 2>&1 || true
 xcrun xcresulttool get test-results summary --path "$OUT/normal-tests.xcresult" > "$OUT/normal-test-summary.json" 2>&1 || true
-CONTAINER=$(xcrun simctl get_app_container "$DEVICE" com.productiveui.afterlight data 2>/dev/null || true)
+xcrun simctl list devices booted --json > "$OUT/booted-after-normal.json"
+xcrun simctl get_app_container "$DEVICE" com.productiveui.afterlight data > "$OUT/container-after-normal.txt" 2>&1 || true
+CONTAINER=$(cat "$OUT/container-after-normal.txt")
 if [ -f "$CONTAINER/Documents/afterlight-testing.json" ]; then cp "$CONTAINER/Documents/afterlight-testing.json" "$OUT/authored-library-normal.json"; fi
 LARGE=0
 if [ -d "$RUNNER_TEMP/native20-build/Build/Products/Debug-iphonesimulator/Afterlight.app" ]; then
  xcrun simctl ui "$DEVICE" content_size accessibility-extra-extra-extra-large
  xcrun simctl ui "$DEVICE" content_size > "$OUT/large-system-text-size.txt"
- xcodebuild test-without-building -project "$BASE/project/Afterlight.xcodeproj" -scheme Afterlight -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath "$RUNNER_TEMP/native20-build" -resultBundlePath "$OUT/large-tests.xcresult" -parallel-testing-enabled NO -only-testing:AfterlightUITests/AfterlightUITests/test30SystemDynamicType CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$OUT/large-xcodebuild.log"
+ xcodebuild test-without-building -project "$BASE/project/Afterlight.xcodeproj" -scheme Afterlight -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE,arch=arm64" -derivedDataPath "$RUNNER_TEMP/native20-build" -resultBundlePath "$OUT/large-tests.xcresult" -parallel-testing-enabled NO -only-testing:AfterlightUITests/AfterlightUITests/test30SystemDynamicType CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$OUT/large-xcodebuild.log"
  LARGE=${PIPESTATUS[0]}
  printf '%s\n' "$LARGE" > "$OUT/large-exit.txt"
  xcrun xcresulttool export attachments --path "$OUT/large-tests.xcresult" --output-path "$OUT/large-attachments" > "$OUT/large-attachment-export.log" 2>&1 || true
  xcrun xcresulttool get test-results summary --path "$OUT/large-tests.xcresult" > "$OUT/large-test-summary.json" 2>&1 || true
  ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/native20-build/Build/Products/Debug-iphonesimulator/Afterlight.app" "$OUT/Afterlight-simulator.app.zip"
+ xcrun simctl list devices booted --json > "$OUT/booted-after-large.json"
+ xcrun simctl get_app_container "$DEVICE" com.productiveui.afterlight data > "$OUT/container-after-large.txt" 2>&1 || true
+ CONTAINER=$(cat "$OUT/container-after-large.txt")
  if [ -f "$CONTAINER/Documents/afterlight-testing.json" ]; then cp "$CONTAINER/Documents/afterlight-testing.json" "$OUT/authored-library-final.json"; fi
 fi
 date -u +"%Y-%m-%dT%H:%M:%SZ" > "$OUT/finished-utc.txt"

@@ -11,6 +11,7 @@ import XCTest
     let artist = "林以澄 / Yi-Cheng Lin"
     let workBody = "作品把三張不同厚度的紙懸在同一個框裡，沒有完全貼齊。走動時，紙影會先重疊，又在下一步分開。我想到候車月台上那些短暫同行的人：彼此沒有說話，卻一起等過某一段時間。\n\n第三扇窗的邊緣留著一道沒有修補的裂口。這個細節讓整件作品從漂亮的表面，變成可以停留的地方。館內的標籤說材料是紙、線與現場光線；我更願意把最後一項讀成觀看者留下的耐心。\n\nThis is the work I would choose to revisit. Its quietness is precise, not empty. The loose threads make every change of position visible, and the shadows keep a record that the paper itself cannot hold.\n\n今天的關鍵詞是潮汐記憶。我想把這段感受帶回工作桌，看看自己能否也替尚未成形的想法留一點空間。"
     let draftContinuation = "\n\n回程補記：不是所有裂縫都需要被補上。有些地方留白，才能讓下一次觀看真正進來。"
+    let largeContinuation = "\n\n放大字體補記：走近之後，我看見紙纖維裡還藏著一層藍。"
     let correction = "北岸當代藝術館・三樓長廊 / Northbank"
     var baseArguments: [String] { ["--uitest", "-AppleLanguages", "(zh-Hant)", "-AppleLocale", "zh_TW"] }
     override func setUpWithError() throws {
@@ -59,10 +60,19 @@ import XCTest
     }
     func enter(_ id: String, _ text: String) {
         let target = field(id)
-        target.tap()
+        if id == "note-field", app.buttons["write-note"].exists {
+            app.buttons["write-note"].tap()
+            actions.append("Used native keyboard toolbar to move from metadata into the note")
+        } else { target.tap() }
         target.typeText(text)
         XCTAssertEqual(target.value as? String, text)
         actions.append("Typed " + id + ": " + text)
+    }
+    func expandMetadata() {
+        let toggle = app.descendants(matching: .any).matching(identifier: "details-toggle").firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        toggle.tap()
+        actions.append("Expanded the record metadata")
     }
     func replaceThroughSelection(_ id: String, _ text: String) {
         let target = field(id)
@@ -124,6 +134,7 @@ import XCTest
         XCTAssertEqual(app.staticTexts["record-note"].label, visitBody)
         capture("authored-visit-saved")
         app.buttons["edit-record"].tap()
+        expandMetadata()
         replaceThroughSelection("place-field", correction)
         save()
         XCTAssertEqual(app.staticTexts["record-place"].label, correction)
@@ -138,17 +149,24 @@ import XCTest
         app.buttons["edit-record"].tap()
         replaceThroughSelection("note-field", workBody + draftContinuation)
         if app.buttons["hide-keyboard"].exists { app.buttons["hide-keyboard"].tap() }
-        capture("draft-before-dismissal")
-        app.buttons["close-editor"].tap()
-        XCTAssertEqual(app.buttons["edit-record"].label, "繼續寫")
-        capture("draft-at-record")
+        capture("draft-before-termination")
         app.terminate()
+        actions.append("Terminated with the unsaved draft still open")
         launch()
         assertTitle(workTitle)
         XCTAssertEqual(app.buttons["edit-record"].label, "繼續寫")
         app.buttons["edit-record"].tap()
         XCTAssertEqual(field("note-field").value as? String, workBody + draftContinuation)
         capture("draft-resumed-after-relaunch")
+        let sheetBar = app.navigationBars.firstMatch
+        sheetBar.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            .press(forDuration: 0.2, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.88)))
+        XCTAssertTrue(app.buttons["edit-record"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons["edit-record"].label, "繼續寫")
+        actions.append("Dismissed the resumed native sheet with a downward drag")
+        capture("draft-after-swipe-dismissal")
+        app.buttons["edit-record"].tap()
+        XCTAssertEqual(field("note-field").value as? String, workBody + draftContinuation)
         save()
         app.terminate()
         launch()
@@ -217,22 +235,23 @@ import XCTest
         try audit("large work reading")
         app.buttons["edit-record"].tap()
         capture("large-editor")
-        XCTAssertEqual(field("title-field").value as? String, workTitle)
+        XCTAssertEqual(field("note-field").value as? String, workBody + draftContinuation)
         let note = field("note-field")
         scrollTo(note)
         note.tap()
+        replaceThroughSelection("note-field", workBody + draftContinuation + largeContinuation)
         capture("large-editor-keyboard")
         XCTAssertTrue(app.buttons["save-record"].isHittable)
         XCTAssertTrue(app.buttons["close-editor"].isHittable)
         if app.buttons["hide-keyboard"].exists { app.buttons["hide-keyboard"].tap() }
         try audit("large active editor")
-        app.buttons["close-editor"].tap()
+        save()
         assertTitle(workTitle)
         app.terminate()
         launch()
         assertTitle(workTitle)
-        XCTAssertEqual(app.staticTexts["record-note"].label, workBody + draftContinuation)
-        actions.append("System accessibility-extra-extra-extra-large text; selected work, editor controls, keyboard, dismissal and relaunch exercised")
+        XCTAssertEqual(app.staticTexts["record-note"].label, workBody + draftContinuation + largeContinuation)
+        actions.append("System accessibility-extra-extra-extra-large text; selected work, actual note correction, editor controls, keyboard, save and relaunch exercised")
         XCTAssertTrue(auditIssues.isEmpty, auditIssues.joined(separator: "\n"))
     }
 }

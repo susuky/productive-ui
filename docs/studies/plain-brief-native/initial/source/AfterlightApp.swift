@@ -257,9 +257,6 @@ struct LibraryScreen: View {
         .navigationTitle("餘光")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text("餘光").font(.system(.title2, design: .serif).weight(.semibold))
-            }
             if !store.journal.visits.isEmpty || !newDrafts.isEmpty {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { edit(.newVisit()) } label: { Image(systemName: "plus") }
@@ -269,7 +266,7 @@ struct LibraryScreen: View {
         }
         .searchable(text: Binding(get: { store.journal.query }, set: { store.updateQuery($0) }),
                     placement: .navigationBarDrawer(displayMode: .always),
-                    prompt: "搜尋展覽、作品、心得")
+                    prompt: "搜尋手記")
     }
     var emptyState: some View {
         VStack(alignment: .leading, spacing: 30) {
@@ -300,14 +297,14 @@ struct LibraryScreen: View {
                 }
                 Text(visit.title)
                     .font(.system(.largeTitle, design: .serif).weight(.medium))
-                    .lineLimit(4).multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.leading)
                     .padding(.vertical, 10)
                 if !visit.venue.isEmpty {
                     Text(visit.venue).font(.subheadline).multilineTextAlignment(.leading)
                 }
                 if !visit.note.isEmpty {
                     Divider().overlay(Ink.paper.opacity(0.5))
-                    Text(visit.note).font(.body).lineSpacing(5).lineLimit(3)
+                    Text(preview(visit.note)).font(.body).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
                         .multilineTextAlignment(.leading)
                 }
                 if store.journal.drafts.contains(where: { $0.id == visit.id }) {
@@ -344,7 +341,7 @@ struct LibraryScreen: View {
                     }
                 }.font(.subheadline).foregroundStyle(Ink.muted)
                 if !store.journal.query.isEmpty {
-                    Text(searchExcerpt(visit)).font(.subheadline).foregroundStyle(Ink.muted).lineLimit(3)
+                    Text(searchExcerpt(visit)).font(.subheadline).foregroundStyle(Ink.muted).fixedSize(horizontal: false, vertical: true)
                         .multilineTextAlignment(.leading)
                 }
             }.frame(maxWidth: .infinity, minHeight: 60, alignment: .leading).padding(.vertical, 6)
@@ -353,16 +350,28 @@ struct LibraryScreen: View {
         .accessibilityLabel(visit.title + "，" + visit.venue)
         .accessibilityIdentifier("visit-row-" + visit.id)
     }
+    func preview(_ text: String) -> String {
+        let paragraph = text.components(separatedBy: "\n\n").first ?? text
+        if paragraph.count <= 64 { return paragraph }
+        return String(paragraph.prefix(64)) + "…"
+    }
+    func matchedExcerpt(_ text: String) -> String {
+        guard let range = text.range(of: store.journal.query, options: [.caseInsensitive, .diacriticInsensitive]) else { return preview(text) }
+        let start = text.index(range.lowerBound, offsetBy: -22, limitedBy: text.startIndex) ?? text.startIndex
+        let end = text.index(range.upperBound, offsetBy: 42, limitedBy: text.endIndex) ?? text.endIndex
+        return (start == text.startIndex ? "" : "…") + String(text[start..<end]).replacingOccurrences(of: "\n", with: " ") + (end == text.endIndex ? "" : "…")
+    }
     func searchExcerpt(_ visit: Visit) -> String {
         let q = store.journal.query
         if let work = visit.works.first(where: { [$0.title, $0.artist, $0.note].contains(where: { $0.localizedStandardContains(q) }) }) {
-            return work.title + " · " + work.note
+            return work.title + " · " + matchedExcerpt(work.note)
         }
-        return visit.note
+        return matchedExcerpt(visit.note)
     }
 }
 struct VisitScreen: View {
     @EnvironmentObject private var store: JournalStore
+    @Environment(\.dynamicTypeSize) private var textSize
     let visitID: String
     let edit: (WritingDraft) -> Void
     var body: some View {
@@ -371,7 +380,7 @@ struct VisitScreen: View {
                 VStack(alignment: .leading, spacing: 24) {
                     Text(visit.date.formatted(.dateTime.year().month().day()))
                         .font(.subheadline.monospacedDigit()).foregroundStyle(Ink.muted)
-                    Text(visit.title).font(.system(.largeTitle, design: .serif).weight(.medium))
+                    Text(visit.title).font(.system(textSize.isAccessibilitySize ? .title3 : .largeTitle, design: .serif).weight(.medium))
                         .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("record-title")
                     if !visit.venue.isEmpty {
                         Text(visit.venue).font(.subheadline).foregroundStyle(Ink.muted)
@@ -425,9 +434,9 @@ struct VisitScreen: View {
                         .accessibilityLabel("新增作品").accessibilityIdentifier("add-work")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(store.journal.drafts.contains(where: { $0.id == visit.id }) ? "繼續寫" : "編輯") {
-                        edit(store.draft(for: visit))
-                    }.accessibilityIdentifier("edit-record")
+                    Button { edit(store.draft(for: visit)) } label: { Image(systemName: "pencil") }
+                        .accessibilityLabel(store.journal.drafts.contains(where: { $0.id == visit.id }) ? "繼續寫" : "編輯")
+                        .accessibilityIdentifier("edit-record")
                 }
             }
         }
@@ -435,6 +444,7 @@ struct VisitScreen: View {
 }
 struct WorkScreen: View {
     @EnvironmentObject private var store: JournalStore
+    @Environment(\.dynamicTypeSize) private var textSize
     let visitID: String
     let workID: String
     let edit: (WritingDraft) -> Void
@@ -446,7 +456,7 @@ struct WorkScreen: View {
                         Text(work.artist).font(.subheadline).foregroundStyle(Ink.muted)
                             .accessibilityIdentifier("record-place")
                     }
-                    Text(work.title).font(.system(.largeTitle, design: .serif).weight(.medium))
+                    Text(work.title).font(.system(textSize.isAccessibilitySize ? .title3 : .largeTitle, design: .serif).weight(.medium))
                         .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("record-title")
                     Divider().overlay(Ink.line)
                     Text(work.note.isEmpty ? "還沒有心得。" : work.note)
@@ -458,9 +468,9 @@ struct WorkScreen: View {
             .navigationTitle("作品").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(store.journal.drafts.contains(where: { $0.id == work.id }) ? "繼續寫" : "編輯") {
-                        edit(store.draft(for: work, in: visit))
-                    }.accessibilityIdentifier("edit-record")
+                    Button { edit(store.draft(for: work, in: visit)) } label: { Image(systemName: "pencil") }
+                        .accessibilityLabel(store.journal.drafts.contains(where: { $0.id == work.id }) ? "繼續寫" : "編輯")
+                        .accessibilityIdentifier("edit-record")
                 }
             }
         }
@@ -472,34 +482,44 @@ struct WritingSheet: View {
     @Environment(\.dynamicTypeSize) private var textSize
     @FocusState private var focused: Field?
     @State var draft: WritingDraft
+    @State private var detailsExpanded: Bool
     @State private var showDiscard = false
     enum Field: Hashable { case title, place, note }
+    init(draft: WritingDraft) {
+        _draft = State(initialValue: draft)
+        _detailsExpanded = State(initialValue: draft.isNew)
+    }
     var body: some View {
         NavigationStack {
             Form {
                 Section {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text(draft.isWork ? "作品名稱" : "展覽名稱").font(.subheadline).foregroundStyle(Ink.muted)
-                        TextField(draft.isWork ? "作品名稱" : "展覽名稱", text: $draft.title, axis: .vertical)
-                            .font(.system(.title2, design: .serif).weight(.medium))
-                            .lineLimit(1...6).focused($focused, equals: .title)
-                            .accessibilityIdentifier("title-field")
-                    }.padding(.vertical, 7)
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(draft.isWork ? "藝術家" : "地點").font(.subheadline).foregroundStyle(Ink.muted)
-                        TextField(draft.isWork ? "藝術家" : "地點", text: $draft.place, axis: .vertical)
-                            .lineLimit(1...4).focused($focused, equals: .place)
-                            .accessibilityIdentifier("place-field")
-                    }.padding(.vertical, 4)
-                    if !draft.isWork {
-                        DatePicker("看展日期", selection: $draft.date, displayedComponents: .date)
-                            .accessibilityIdentifier("visit-date")
+                    DisclosureGroup(isExpanded: $detailsExpanded) {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text(draft.isWork ? "作品名稱" : "展覽名稱").font(.subheadline).foregroundStyle(Ink.muted)
+                            TextField(draft.isWork ? "作品名稱" : "展覽名稱", text: $draft.title, axis: .vertical)
+                                .font(.body.weight(.medium))
+                                .lineLimit(1...6).focused($focused, equals: .title)
+                                .accessibilityIdentifier("title-field")
+                        }.padding(.vertical, 7)
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(draft.isWork ? "藝術家" : "地點").font(.subheadline).foregroundStyle(Ink.muted)
+                            TextField(draft.isWork ? "藝術家" : "地點", text: $draft.place, axis: .vertical)
+                                .lineLimit(1...4).focused($focused, equals: .place)
+                                .accessibilityIdentifier("place-field")
+                        }.padding(.vertical, 4)
+                        if !draft.isWork {
+                            DatePicker("看展日期", selection: $draft.date, displayedComponents: .date)
+                                .accessibilityIdentifier("visit-date")
+                        }
+                    } label: {
+                        Text(draft.isWork ? "作品資料" : "展覽資料")
+                            .accessibilityIdentifier("details-toggle")
                     }
                 }.listRowBackground(Ink.surface)
                 Section {
                     TextEditor(text: $draft.note)
                         .font(.body).lineSpacing(6)
-                        .frame(minHeight: textSize.isAccessibilitySize ? 380 : 260)
+                        .frame(minHeight: textSize.isAccessibilitySize ? 380 : 300)
                         .scrollContentBackground(.hidden)
                         .focused($focused, equals: .note)
                         .accessibilityLabel("心得").accessibilityIdentifier("note-field")
@@ -525,22 +545,34 @@ struct WritingSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("稍後") {
+                    Button {
                         if store.writeError != nil { store.remember(draft) }
                         if store.writeError == nil { dismiss() }
-                    }.accessibilityIdentifier("close-editor")
+                    } label: { Image(systemName: "xmark") }
+                        .accessibilityLabel("稍後").accessibilityHint("保留草稿並關閉")
+                        .accessibilityIdentifier("close-editor")
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("儲存") { save() }
-                        .fontWeight(.semibold).accessibilityIdentifier("save-record")
+                    Button { save() } label: { Image(systemName: "checkmark") }
+                        .accessibilityLabel("儲存").accessibilityIdentifier("save-record")
                 }
                 ToolbarItemGroup(placement: .keyboard) {
                     Menu {
                         Button("捨棄草稿", role: .destructive) { showDiscard = true }
                     } label: { Image(systemName: "ellipsis") }
                         .accessibilityLabel("草稿選項")
+                    if focused != .note {
+                        Button {
+                            detailsExpanded = false
+                            focused = .note
+                        } label: {
+                            Label("寫心得", systemImage: "pencil.line")
+                                .labelStyle(.iconOnly)
+                        }.accessibilityIdentifier("write-note")
+                    }
                     Spacer()
-                    Button("完成輸入") { focused = nil }.accessibilityIdentifier("hide-keyboard")
+                    Button { focused = nil } label: { Image(systemName: "keyboard.chevron.compact.down") }
+                        .accessibilityLabel("收起鍵盤").accessibilityIdentifier("hide-keyboard")
                 }
             }
             .confirmationDialog("捨棄這份草稿？", isPresented: $showDiscard, titleVisibility: .visible) {
@@ -555,6 +587,9 @@ struct WritingSheet: View {
     }
     func save() {
         if store.save(draft) { focused = nil; dismiss() }
-        else if draft.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { focused = .title }
+        else if draft.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            detailsExpanded = true
+            focused = .title
+        }
     }
 }
