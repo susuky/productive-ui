@@ -39,6 +39,7 @@ xcrun simctl list devices booted --json > "$OUT/booted-after-normal.json"
 xcrun simctl get_app_container "$DEVICE" com.productiveui.afterlight data > "$OUT/container-after-normal.txt" 2>&1 || true
 CONTAINER=$(cat "$OUT/container-after-normal.txt")
 if [ -f "$CONTAINER/Documents/afterlight-testing.json" ]; then cp "$CONTAINER/Documents/afterlight-testing.json" "$OUT/authored-library-normal.json"; fi
+if [ -f "$CONTAINER/Documents/native-editor-geometry.json" ]; then cp "$CONTAINER/Documents/native-editor-geometry.json" "$OUT/normal-editor-geometry.json"; fi
 LARGE=0
 if [ -d "$RUNNER_TEMP/native20-build/Build/Products/Debug-iphonesimulator/Afterlight.app" ]; then
  xcrun simctl ui "$DEVICE" content_size accessibility-extra-extra-extra-large
@@ -53,6 +54,7 @@ if [ -d "$RUNNER_TEMP/native20-build/Build/Products/Debug-iphonesimulator/Afterl
  xcrun simctl get_app_container "$DEVICE" com.productiveui.afterlight data > "$OUT/container-after-large.txt" 2>&1 || true
  CONTAINER=$(cat "$OUT/container-after-large.txt")
  if [ -f "$CONTAINER/Documents/afterlight-testing.json" ]; then cp "$CONTAINER/Documents/afterlight-testing.json" "$OUT/authored-library-final.json"; fi
+ if [ -f "$CONTAINER/Documents/native-editor-geometry.json" ]; then cp "$CONTAINER/Documents/native-editor-geometry.json" "$OUT/large-editor-geometry.json"; fi
 fi
 python3 "$BASE/tests/assert-library.py" "$OUT/authored-library-final.json" "$BASE/tests/authored-input.json" > "$OUT/data-fidelity.json" 2>&1
 DATA=$?

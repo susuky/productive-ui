@@ -1,5 +1,8 @@
 import SwiftUI
 import Foundation
+#if DEBUG
+import UIKit
+#endif
 
 struct Artwork: Identifiable, Codable, Equatable {
     var id = UUID().uuidString
@@ -528,6 +531,13 @@ struct WritingSheet: View {
                                 .font(.body)
                                 .contentMargins(.bottom, editorBottomMargin, for: .scrollContent)
                                 .frame(height: min(300, max(120, space.size.height - 58)))
+                                .background {
+                                    #if DEBUG
+                                    if ProcessInfo.processInfo.arguments.contains("--native-editor-probe") {
+                                        NativeEditorGeometryProbe().frame(width: 1, height: 1)
+                                    }
+                                    #endif
+                                }
                                 .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
                                 .scrollContentBackground(.hidden)
                                 .focused($focused, equals: .note)
@@ -611,3 +621,135 @@ struct WritingSheet: View {
         }
     }
 }
+
+
+#if DEBUG
+// Diagnostic only. Observes the existing TextEditor's UITextView; never changes
+// its text, selection, content offset, insets or focus.
+struct NativeEditorGeometryProbe: UIViewRepresentable {
+    func makeUIView(context: Context) -> NativeEditorGeometryView {
+        NativeEditorGeometryView(expectedUTF16Count:
+            Int(ProcessInfo.processInfo.environment["AFTERLIGHT_PROBE_UTF16_LENGTH"] ?? "") ?? 0)
+    }
+    func updateUIView(_ uiView: NativeEditorGeometryView, context: Context) { }
+    static func dismantleUIView(_ uiView: NativeEditorGeometryView, coordinator: ()) {
+        uiView.stopObserving()
+    }
+}
+
+final class NativeEditorGeometryView: UIView {
+    private let expectedUTF16Count: Int
+    private var observing = false
+    private var sequence = 0
+    private static var records: [[String: Any]] = []
+    init(expectedUTF16Count: Int) {
+        self.expectedUTF16Count = expectedUTF16Count
+        super.init(frame: .zero)
+        isUserInteractionEnabled = false
+        isAccessibilityElement = true
+        accessibilityIdentifier = "native-editor-geometry-probe"
+        accessibilityLabel = "Native editor geometry diagnostic"
+        accessibilityValue = "waiting for native text event"
+    }
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window != nil && !observing {
+            observing = true
+            for name in [UITextView.textDidBeginEditingNotification,
+                         UITextView.textDidChangeNotification,
+                         UITextView.textDidEndEditingNotification] {
+                NotificationCenter.default.addObserver(self, selector: #selector(observe(_:)),
+                                                       name: name, object: nil)
+            }
+        } else if window == nil { stopObserving() }
+    }
+    func stopObserving() {
+        NotificationCenter.default.removeObserver(self)
+        observing = false
+    }
+    @objc private func observe(_ notification: Notification) {
+        guard let text = notification.object as? UITextView,
+              text.window === window,
+              text.text.utf16.count == expectedUTF16Count else { return }
+        let event = notification.name == UITextView.textDidChangeNotification ? "text-change"
+            : notification.name == UITextView.textDidBeginEditingNotification ? "begin-editing" : "end-editing"
+        sequence += 1
+        let current = sequence
+        record(text, event: event, phase: "notification", sequence: current)
+        DispatchQueue.main.async { [weak self, weak text] in
+            guard let self, let text, self.sequence == current else { return }
+            text.window?.layoutIfNeeded()
+            DispatchQueue.main.async { [weak self, weak text] in
+                guard let self, let text, self.sequence == current else { return }
+                self.record(text, event: event, phase: "layout-settled", sequence: current)
+            }
+        }
+    }
+    private func rect(_ value: CGRect) -> [String: Any] {
+        if value.isNull || value.isInfinite { return ["empty": true] }
+        return ["x": Double(value.minX), "y": Double(value.minY),
+                "width": Double(value.width), "height": Double(value.height)]
+    }
+    private func inset(_ value: UIEdgeInsets) -> [String: Double] {
+        ["top": Double(value.top), "left": Double(value.left),
+         "bottom": Double(value.bottom), "right": Double(value.right)]
+    }
+    private func record(_ text: UITextView, event: String, phase: String, sequence: Int) {
+        guard let window = text.window else { return }
+        let viewport = text.convert(text.bounds, to: window)
+        var clippedViewport = viewport
+        var ancestors: [[String: Any]] = []
+        var ancestor = text.superview
+        while let view = ancestor {
+            let area = view.convert(view.bounds, to: window)
+            if view.clipsToBounds { clippedViewport = clippedViewport.intersection(area) }
+            var item: [String: Any] = ["class": String(describing: type(of: view)),
+                                     "windowFrame": rect(area), "clipsToBounds": view.clipsToBounds]
+            if let scroll = view as? UIScrollView {
+                item["contentOffset"] = ["x": Double(scroll.contentOffset.x), "y": Double(scroll.contentOffset.y)]
+            }
+            ancestors.append(item)
+            ancestor = view.superview
+        }
+        var item: [String: Any] = [
+            "sequence": sequence, "event": event, "phase": phase,
+            "uptimeSeconds": ProcessInfo.processInfo.systemUptime,
+            "ownerClass": String(describing: type(of: text)),
+            "firstResponder": text.isFirstResponder,
+            "utf16Count": text.text.utf16.count,
+            "documentEndOffset": text.offset(from: text.beginningOfDocument, to: text.endOfDocument),
+            "selectedRange": ["location": text.selectedRange.location, "length": text.selectedRange.length],
+            "bounds": rect(text.bounds), "viewportWindow": rect(viewport),
+            "clippedViewportWindow": rect(clippedViewport),
+            "contentOffset": ["x": Double(text.contentOffset.x), "y": Double(text.contentOffset.y)],
+            "contentSize": ["width": Double(text.contentSize.width), "height": Double(text.contentSize.height)],
+            "contentInset": inset(text.contentInset), "adjustedContentInset": inset(text.adjustedContentInset),
+            "textContainerInset": inset(text.textContainerInset),
+            "fontPointSize": Double(text.font?.pointSize ?? 0),
+            "systemTextSize": text.traitCollection.preferredContentSizeCategory.rawValue,
+            "ancestors": ancestors
+        ]
+        if let selection = text.selectedTextRange {
+            let caret = text.caretRect(for: selection.end)
+            let caretWindow = text.convert(caret, to: window)
+            item["selectionStartOffset"] = text.offset(from: text.beginningOfDocument, to: selection.start)
+            item["selectionEndOffset"] = text.offset(from: text.beginningOfDocument, to: selection.end)
+            item["caretLocal"] = rect(caret)
+            item["caretWindow"] = rect(caretWindow)
+            item["caretWithinClippedViewport"] = clippedViewport.contains(caretWindow)
+        }
+        Self.records.append(item)
+        let url = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("native-editor-geometry.json")
+        do {
+            let data = try JSONSerialization.data(withJSONObject: Self.records, options: [.prettyPrinted, .sortedKeys])
+            try data.write(to: url, options: .atomic)
+            let current = try JSONSerialization.data(withJSONObject: item, options: [.sortedKeys])
+            accessibilityValue = String(data: current, encoding: .utf8)
+        } catch {
+            accessibilityValue = "native geometry write failed: \(error)"
+        }
+    }
+}
+#endif

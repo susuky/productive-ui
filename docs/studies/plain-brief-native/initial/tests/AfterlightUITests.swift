@@ -385,14 +385,28 @@ import XCTest
         actions.append("Boundary measurements recorded as observed; original run06 native hit-area audit finding retained")
     }
     func test42FocusedNativeEditor() throws {
-        launch()
         let expected = workBody + draftContinuation + largeContinuation
+        app.launchEnvironment["AFTERLIGHT_PROBE_UTF16_LENGTH"] = String(expected.utf16.count)
+        launch(["--native-editor-probe"])
         assertTitle(workTitle)
         XCTAssertEqual(app.staticTexts["record-note"].label, expected)
         app.buttons["edit-record"].tap()
         XCTAssertEqual(field("note-field").value as? String, expected)
         replaceThroughSelection("note-field", expected)
         capture("final-editor-keyboard")
+        let probe = app.descendants(matching: .any).matching(identifier: "native-editor-geometry-probe").firstMatch
+        let settled = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value CONTAINS %@ AND value CONTAINS %@ AND value CONTAINS %@",
+                                   "\"phase\":\"layout-settled\"", "\"event\":\"text-change\"",
+                                   "\"utf16Count\":" + String(expected.utf16.count)), object: probe)
+        let layoutResult = XCTWaiter.wait(for: [settled], timeout: 5)
+        capture("final-editor-after-native-layout")
+        let geometry = XCTAttachment(string: probe.value as? String ?? "<probe not exposed>")
+        geometry.name = "native-editor-layout-settled-geometry"
+        geometry.lifetime = .keepAlways
+        add(geometry)
+        actions.append("Waited for native text-change observation followed by main-runloop layoutIfNeeded and a second main-runloop turn: \(layoutResult.rawValue)")
+        XCTAssertEqual(layoutResult, .completed, "Observe actual native layout completion")
         let noteBottom = field("note-field").frame.maxY
         let toolbarTop = app.buttons["hide-keyboard"].frame.minY
         actions.append("Keyboard geometry: note bottom \(noteBottom), toolbar top \(toolbarTop)")

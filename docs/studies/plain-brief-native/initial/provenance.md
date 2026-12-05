@@ -45,10 +45,23 @@ Xcode's automatic screen recordings are documented in the [Xcode 15 release note
 
 ## Later focused replay inputs
 
-Runs 07 and 08 restore the complete JSON actually written by run 06. The unchanged file is retained in tests/retained-run06-library.json, with its origin in tests/retained-run06-library.md and each CI artifact's input-library-provenance.txt. These runs perform actual native Select All, same-note text input and save after restoration. Run 06 remains the complete creation, draft, dismissal, relaunch and search evidence.
+Runs 07, 08 and 09 restore the complete JSON actually written by run 06. The unchanged file is retained in tests/retained-run06-library.json, with its origin in tests/retained-run06-library.md and each CI artifact's input-library-provenance.txt. These runs perform actual native Select All, same-note text input and save after restoration. Run 06 remains the complete creation, draft, dismissal, relaunch and search evidence.
 
 source-changes-after-run06.patch records the exact app-source changes since that full lifecycle run. The later changes concern reading height, the focused note-row position and the editor's bounded height. Model, file-write and search code remain unchanged.
 
 Original all-types audit findings and failed exit statuses are retained. The native clear-button measurement records four actual taps; it leaves the original system hit-area report intact. No external product review was received before the first-delivery freeze.
 
 The final-line investigation also consulted [Apple contentMargins](https://developer.apple.com/documentation/swiftui/view/contentmargins(_:_:for:)). Its documentation explicitly describes the scrollContent placement on TextEditor. Source 09 uses that native content inset, scaled with body text, after run 08's actual images still showed an obstructed last line.
+
+[Apple ScaledMetric](https://developer.apple.com/documentation/swiftui/scaledmetric) supplies the text-style-relative numeric scaling for the native editor content margin.
+
+## Existing native editor diagnostic
+
+The run 10 probe uses official UIKit APIs on the existing TextEditor's UITextView. It is compiled in DEBUG and instantiated only by the test42-specific launch argument. It does not write text, selection, content offset or insets.
+
+- https://developer.apple.com/documentation/swiftui/uiviewrepresentable — attach the diagnostic view without changing the editor owner.
+- https://developer.apple.com/documentation/uikit/uitextview/textdidchangenotification — observe the actual native text-change sender.
+- https://developer.apple.com/documentation/uikit/uitextinput/caretrect(for:) — measure the selected end caret.
+- https://developer.apple.com/documentation/uikit/uiview/layoutifneeded() — complete pending layout between main-runloop turns.
+
+The test preserves the original immediate capture and waits on the probe's actual layout-settled accessibility value before a second capture. It never scrolls the note to its end.
