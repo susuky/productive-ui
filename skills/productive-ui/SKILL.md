@@ -55,6 +55,8 @@ For creation or a broad visual improvement, state a concrete visual thesis in de
 
 Choose the representative composition before expanding the implementation. Set a small visual grammar: type roles, spacing rhythm, semantic colors, surface hierarchy, control geometry, and motion behavior. When choosing new type roles, read [Typography](references/typography.md); for a new palette, read [Color](references/color.md). For a new app or changes spanning screens, use [Design systems](references/design-systems.md) to carry these decisions into shared code. A local refinement inherits the existing rules. Use one or two distinctive decisions with a reason specific to the product. Give details the same care as the hero: selected rows, menus, inline errors, empty results, and long names.
 
+When the user wants to point at a running interface and compare alternatives together, use [Live design](references/live-design.md) for temporary selection and real CSS variants, then write the accepted result into the existing source and reload it. Ordinary autonomous work keeps the design decision with the agent.
+
 ## Challenge the solution before polishing it
 
 For substantial work, name the user's next decision and the information or action they currently have to reconstruct. Compare a focused refinement with a different way of doing that work. Examples: align two records instead of making the user remember them; show daily totals as a rhythm of bars instead of a decorative curve; connect a note to its source instead of adding another navigation panel.
@@ -125,6 +127,8 @@ For a substantial delivery, make a cold review of the actual interface: start wi
 | Web, desktop, Apple, Android, Wear OS | [Platforms](references/platforms.md) |
 | Trends, scales, units, missing data, export scope | [Charts](references/charts.md) |
 | Architecture, flow, editable diagrams, export | [Diagrams](references/diagrams.md) |
+| Existing multi-page draw.io, embedded SVG/PNG, document or slide reframing | [Diagram import](references/diagram-import.md) |
+| Point at a live element, compare variants, accept and edit source | [Live design](references/live-design.md) |
 | Focus, names, contrast, input, enlargement | [Accessibility](references/accessibility.md) |
 | Route exploration and workflow regression | [Review](references/review.md) |
 | Workspace geometry and action sequences | [Measurement](references/measure.md) |
