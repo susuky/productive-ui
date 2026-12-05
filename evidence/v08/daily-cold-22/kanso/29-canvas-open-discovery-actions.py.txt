@@ -1,0 +1,5 @@
+page.locator('summary[aria-label="新增白板物件"]').click()
+page.get_by_role('button',name='說明',exact=True).click()
+page.wait_for_timeout(300)
+save('29-native-help')
+emit(page.locator('body').aria_snapshot())

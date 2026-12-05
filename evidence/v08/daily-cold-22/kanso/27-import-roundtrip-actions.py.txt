@@ -1,0 +1,17 @@
+if page.get_by_role('button',name='關閉檔案處理結果',exact=True).count():page.get_by_role('button',name='關閉檔案處理結果',exact=True).click()
+noteImportUrl=page.url
+page.locator('summary[aria-label="更多操作"]').click()
+page.get_by_text('匯出',exact=True).click()
+with page.expect_download() as d:page.get_by_role('link',name='JSON',exact=True).click()
+d.value.save_as(str(OUT/'note-imported-roundtrip.json'))
+a=json.loads((OUT/'note-native-original.json').read_text());b=json.loads((OUT/'note-imported-roundtrip.json').read_text())
+r={'importedUrl':noteImportUrl,'originalId':a['id'],'importedId':b['id'],'titleExact':a['title']==b['title'],'contentExact':a['content']==b['content'],'originalContent':a['content'],'importedContent':b['content']}
+(OUT/'27-note-import-comparison.json').write_text(json.dumps(r,ensure_ascii=False,indent=2));emit(r)
+page.get_by_role('textbox',name='筆記標題',exact=True).click()
+page.get_by_role('button',name='設定',exact=True).click()
+with page.expect_file_chooser() as fc:page.get_by_role('dialog',name='設定',exact=True).get_by_role('button',name='匯入檔案',exact=True).click()
+fc.value.set_files(str(OUT/'board-native-final.excalidraw'))
+page.wait_for_timeout(1400)
+save('27-board-native-import-result')
+emit(page.locator('main').aria_snapshot())
+emit(page.get_by_role('complementary',name='檔案處理結果').aria_snapshot())
