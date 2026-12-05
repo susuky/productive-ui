@@ -40,6 +40,8 @@ Trace the actual write used by the product: server response, IndexedDB transacti
 
 When autosave permits more edits during a request, keep a submitted snapshot: an acknowledgment applies to that snapshot, and newer text remains unsaved. Use the existing sequencing mechanism for overlapping writes. Let a mutation finish in an owner that survives an intentionally closing panel.
 
+When a whole-record Save includes row-level drafts, apply the acknowledgment to both state owners. Match the submitted business values; a refreshed server revision or other bookkeeping change should leave those acknowledged values saved. Consume the submitted draft while retaining edits made after submission. Reopen the record from its summary and its inline editor, then reload: values, completion counts and pending labels should agree. Exercise both the whole-record and row-level save paths.
+
 Browser storage can throw; keep the write inside the error handling that controls the saved indicator. Optional filter or scroll writes should leave navigation operable when they fail. See [Storage.setItem exceptions](https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem#exceptions).
 
 Verify a successful edit by leaving, returning, and reloading. Exercise the actual write failure once; confirm input remains and no saved message appears.
@@ -48,6 +50,12 @@ Verify what the write means, including untouched values. Prefilled plans, defaul
 
 Place feedback in the layout that owns the action. A dialog's save/error message belongs beside its footer controls, with room for both the message and retry. A fixed toast can cover those controls even when every element passes a contrast and target-size audit. This occurred during the Margin, Queue and fresh festival reviews. At the shortest supported viewport, trigger success, failure and Undo, then click the actual Save, Retry, navigation and Close controls while the message is present. Inspect their rendered bounds and pointer hit targets; confirm the intended control receives the action. Keep live announcements concise and avoid stealing focus after a routine save.
 
+
+## Remove examples without removing personal work
+
+When a product starts with sample records, keep sample cleanup scoped to unchanged examples. A global demo-mode flag must not turn that action into a reset after someone creates a record, edits an example, or registers a real participant inside an example. Preserve the changed record and its real children; remove only the untouched sample content. Use the model's existing IDs and fields, with a clear preview of what the action removes.
+
+Replay three ordinary transitions: create personal work beside examples; edit an example and add a real child record; import a backup containing both. Run sample cleanup, download the actual result, Undo, reload, and import the downloaded result into a fresh context. Compare the authored fields and relationships directly. The action's label, confirmation and stored effect must agree.
 
 ## Build controls with their behavior
 
@@ -85,3 +93,7 @@ Run existing build and relevant checks, then operate the rendered task through i
 For an image, canvas, diagram, or zoomable document, replay the main action with inputs that differ in intrinsic size and aspect ratio. A small fixture can conceal a bad transform: the Squoosh study's technical image fitted correctly while its large photograph moved completely outside the phone. Keep the layout origin separate from scale and translation, and measure the transformed content inside the actual unobstructed area. Replay Fit, numeric zoom, pan, resize, and the original export after the repair.
 
 For a locally opened or offline deliverable, exercise that exact delivery path. A font that loads over HTTP may be rejected from a file URL. Keep licensed assets with the deliverable and choose a loading form that preserves the intended typography in its supported environment. Use the observed failed path to choose the fix.
+
+## Export the actual content kind
+
+Choose an exporter for the object being exported. A text document, native canvas and image may share a menu while requiring different renderers. Keep editable formats attached to the original model; use the actual scene for image, SVG or PDF and its readable source text for Markdown. A successful download must contain the intended object, scope and current saved state. Open each offered output in its reader: inspect PDF pages, standalone HTML assets, readable text, archive entries and the native model after import. Replay the same existing data so a shared document serializer cannot silently print a canvas scene as JSON.
