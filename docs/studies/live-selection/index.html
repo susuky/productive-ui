@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Choose a live layout — Productive UI study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#233244;background:#f3f5f7;font:18px/1.55 Arial,sans-serif}
+main{max-width:1184px;margin:auto;padding:48px 32px}h1{font-size:46px;line-height:1.1;letter-spacing:-.04em;max-width:800px;margin:20px 0}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.025em}p{max-width:850px;margin:0 0 20px}a{color:#264d7f;text-underline-offset:4px}
+nav{display:flex;gap:24px;flex-wrap:wrap;margin:24px 0 40px}.primary{background:#264d7f;color:white;padding:10px 18px;border-radius:7px;text-decoration:none;font-weight:600}
+section{margin:46px 0}figure{margin:24px 0 36px}img{display:block;width:100%;height:auto;border:1px solid #ccd6e0;border-radius:9px;background:white}
+figcaption{font-size:16px;color:#506175;margin-top:10px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:24px}.compare figure{margin:12px 0}
+table{border-collapse:collapse;font-size:16px;width:100%}th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #ccd6e0;vertical-align:top}th{background:#e9eff6}
+code{font-size:.9em;background:#e5ebf2;padding:2px 4px;border-radius:3px}.kicker{font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#506175}
+@media(max-width:700px){main{padding:28px 18px}h1{font-size:36px}.compare{grid-template-columns:1fr}nav{gap:18px}table{font-size:15px}th,td{padding:10px 8px}}
+</style></head>
+<body><main>
+<a href="../../">Productive UI</a>
+<p class="kicker" style="margin-top:32px">Live design selection</p>
+<h1>Choose a live layout.<br>Keep the work inside it.</h1>
+<p>A running handoff queue, two structural alternatives, and a decision written back to its real source. Three records and a 1,057-character draft survive the change and reload.</p>
+<nav><a class="primary" href="app/">Use the resulting app</a><a href="README.md">Operation record</a><a href="README.zh-TW.md">繁體中文</a></nav>
+<section><h2>One workspace, two working alternatives</h2>
+<p>The operator selects the actual workspace. The temporary picker changes its CSS while the same controls, records and draft remain in place.</p>
+<div class="compare"><figure><img src="images/list-editor.png" alt="Live layout variant with queue at left and handoff editor at right."><figcaption>List + editor — scan the queue, then work on the selected handoff.</figcaption></figure>
+<figure><img src="images/focus-first.png" alt="Live layout variant with a large handoff editor at left and the queue at right."><figcaption>Focus first — give the current handoff the primary position and more writing width.</figcaption></figure></div></section>
+<section><h2>Accepted, written, reloaded</h2>
+<figure><img src="images/source-after-reload.png" alt="The accepted focus-first layout loaded from source without the comparison overlay; the long draft is restored."><figcaption>The page now uses <code>app/style.css</code>. The draft, saved records and ordinary actions remain.</figcaption></figure>
+<table><thead><tr><th>Operation</th><th>Observed result</th></tr></thead><tbody>
+<tr><td>Select</td><td>Pointer selection returns <code>#workspace</code>, bounds and computed styles.</td></tr>
+<tr><td>Compare</td><td>Both live layouts work; Original restores the existing page without losing input.</td></tr>
+<tr><td>Accept and edit</td><td>The agent maps the DOM selection to the known stylesheet and writes the accepted CSS.</td></tr>
+<tr><td>Reload and continue</td><td>The overlay is removed. Three records and the 1,057-character draft survive; search, switch, return and Save still work.</td></tr>
+<tr><td>Phone and keyboard</td><td>Seven controls are reachable at 320×480. Row order changes and restores. Enter selects; Escape cleans up.</td></tr>
+</tbody></table></section>
+<section><h2>What the real run changed</h2><p>Visual inspection caught an ID-selector conflict that kept a later preview from taking effect. The helper now scopes preview rules with the actual selected selector, and the replay checks the resulting geometry. A stale static CSS cache was resolved with a hard reload, followed by an ordinary reload check.</p><p>The operation record retains both failures, the initial width-probe correction, source mapping and final browser results.</p></section>
+</main></body></html>

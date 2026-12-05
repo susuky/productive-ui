@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="intake" name="Workshop intake">
+    <mxGraphModel pageWidth="850" pageHeight="1100" pageScale="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" value="Workflow" parent="0"/>
+        <mxCell id="front" value="Front desk" style="swimlane;html=1;startSize=36;" vertex="1" parent="1"><mxGeometry x="40" y="40" width="720" height="310" as="geometry"/></mxCell>
+        <mxCell id="workshop" value="Workshop" style="swimlane;html=1;startSize=36;" vertex="1" parent="1"><mxGeometry x="40" y="380" width="720" height="530" as="geometry"/></mxCell>
+        <object id="request" label="Request received" owner="Reception">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="front"><mxGeometry x="40" y="60" width="220" height="64" as="geometry"/></mxCell>
+        </object>
+        <mxCell id="check" value="Check item &amp; contact" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="front"><mxGeometry x="40" y="200" width="220" height="64" as="geometry"/></mxCell>
+        <mxCell id="clarify" value="Ask for details" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="front"><mxGeometry x="450" y="200" width="220" height="64" as="geometry"/></mxCell>
+        <mxCell id="booked" value="Book repair slot" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="workshop"><mxGeometry x="40" y="80" width="220" height="64" as="geometry"/></mxCell>
+        <mxCell id="repair" value="Repair &amp; record" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="workshop"><mxGeometry x="40" y="250" width="220" height="64" as="geometry"/></mxCell>
+        <mxCell id="ready" value="Ready for collection" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="workshop"><mxGeometry x="40" y="420" width="220" height="64" as="geometry"/></mxCell>
+        <mxCell id="i1" value="Read request" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=block;" edge="1" parent="1" source="request" target="check"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="i2" value="Missing information" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=block;" edge="1" parent="1" source="check" target="clarify"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="i3" value="Details received" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=block;" edge="1" parent="1" source="clarify" target="check"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="i4" value="Complete" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=block;" edge="1" parent="1" source="check" target="booked"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="i5" value="Assigned slot" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=block;" edge="1" parent="1" source="booked" target="repair"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="i6" value="Finished" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=block;" edge="1" parent="1" source="repair" target="ready"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="collection" name="Collection &amp; recovery">
+    <mxGraphModel pageWidth="850" pageHeight="1100" pageScale="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" value="Workflow" parent="0"/>
+        <mxCell id="desk" value="Collection desk" style="swimlane;html=1;startSize=36;" vertex="1" parent="1"><mxGeometry x="40" y="40" width="400" height="850" as="geometry"/></mxCell>
+        <mxCell id="bench" value="Workshop" style="swimlane;html=1;startSize=36;" vertex="1" parent="1"><mxGeometry x="480" y="300" width="290" height="270" as="geometry"/></mxCell>
+        <mxCell id="ready-item" value="Ready item" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="desk"><mxGeometry x="60" y="80" width="230" height="64" as="geometry"/></mxCell>
+        <mxCell id="confirm" value="Confirm collection" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="desk"><mxGeometry x="60" y="280" width="230" height="64" as="geometry"/></mxCell>
+        <mxCell id="handover" value="Hand over item" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="desk"><mxGeometry x="60" y="480" width="230" height="64" as="geometry"/></mxCell>
+        <mxCell id="closed" value="Close record" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="desk"><mxGeometry x="60" y="680" width="230" height="64" as="geometry"/></mxCell>
+        <mxCell id="reopen" value="Reopen repair" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="bench"><mxGeometry x="30" y="100" width="230" height="64" as="geometry"/></mxCell>
+        <mxCell id="c1" value="Customer arrives" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=block;" edge="1" parent="1" source="ready-item" target="confirm"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="c2" value="Accepted" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=block;" edge="1" parent="1" source="confirm" target="handover"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="c3" value="Collected" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=block;" edge="1" parent="1" source="handover" target="closed"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="c4" value="Issue found" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=block;" edge="1" parent="1" source="confirm" target="reopen"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="c5" value="Repair completed" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=block;" edge="1" parent="1" source="reopen" target="ready-item"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

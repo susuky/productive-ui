@@ -48,10 +48,10 @@ The refined queue passes the unchanged **11/11** shared task evaluator. At 390 p
 
 | Product | Current implemented gain | Inspect |
 | --- | --- | --- |
-| Training Atlas | At actual 200% text, set-entry width falls from 522 to 375 px with 36 px inputs retained. Daily actions share one row; first offline recording, partial save and continued work survive reload. | [Recording and daily-flow evidence](docs/cases/products/atlas/v08/iteration-17/README.md) |
-| Kanso | Native group selection and the manual camera survive reload. Editable, PNG and SVG downloads use the existing menu; 11 original objects keep their geometry, text and bindings. | [Writing, canvas and deployment replay](docs/cases/products/kanso/v08/iteration-15/README.md) |
+| Training Atlas | Whole-session saves retire submitted row drafts; completed records reopen consistently, partial work survives offline/reload, and recovery trends stay readable at enlarged text. | [Daily workflow and actual saved results](docs/cases/products/atlas/v08/iteration-18/README.md) |
+| Kanso | Source reading and native canvas preserve manual camera and authored styles. Eight actual exports include a real PDF, standalone HTML, readable Markdown and native editable geometry. | [Writing, canvas and actual exports](docs/cases/products/kanso/v08/iteration-16/README.md) |
 | Squoosh | Changing quality immediately retires the previous download; five rapid setting edits expose no stale file. The resulting 640×428 WebP is a real 46,888-byte download. Corrupt-input recovery keeps the last valid image and its camera. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 136 matched views](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 156 matched views](https://susuky.github.io/productive-ui/cases/) |
 
 The records include source changes, real browser actions, failed probes, downloads where relevant and the exact comparison conditions. Atlas and Kanso use fictional accounts for public evidence; their normal deployments retain the existing user data.
 
@@ -66,6 +66,15 @@ The records include source changes, real browser actions, failed probes, downloa
 The core skill loads decision-specific chapters as needed: art direction, typography, color, layout, interaction, motion, design systems, platform conventions, charts, diagrams, accessibility, frontend engineering, refinement and evaluation. Rendered audit and workspace measurement helpers support the actual browser review.
 
 [Read the shipping skill](skills/productive-ui/SKILL.md)
+
+## Work on existing sources
+
+| Task | Installed workflow and operated evidence |
+| --- | --- |
+| Reframe an existing diagram | [Multi-page draw.io, embedded SVG and PNG](docs/studies/source-import/README.md) → readable documents and 16:9 SVG/PNG slides; [native edit, Undo, Save and fresh reopen](docs/reviews/v08/release-checks/native-import-18/README.md). |
+| Point at a running interface | [Live selection and real layout alternatives](docs/studies/live-selection/README.md) → accepted source edit and reload, retaining three records and a 1,057-character draft. |
+| Check a preview in CI | [Rendered audit CLI](skills/productive-ui/references/measure.md) → JSON or SARIF, meaningful exit status and actual browser findings. |
+| Apply current browser guidance | [Platform workflow](skills/productive-ui/references/platforms.md) → official guidance search/retrieval when the implementation needs it. |
 
 ## Comparison and independent judgment
 

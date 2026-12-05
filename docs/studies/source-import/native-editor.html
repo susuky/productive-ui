@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open the retained draw.io source</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Arial,sans-serif;color:#193343}
+header{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid #ccc}
+a{color:#244e68}select,button{font:inherit;padding:8px;min-height:40px}output{font-size:14px}
+iframe{display:block;width:100%;height:calc(100vh - 70px);border:0}
+</style>
+<header><a href="./">Source-import study</a>
+<label>Source <select id="source"><option value="source/workshop.drawio">Original two-page draw.io</option><option value="source/workshop.drawio.svg">Embedded SVG</option><option value="source/workshop.drawio.png">Embedded PNG</option></select></label>
+<button id="open" type="button">Open source</button><output id="status" aria-live="polite">Loading official draw.io editor</output></header>
+<iframe id="editor" title="draw.io native diagram editor" src="https://embed.diagrams.net/?embed=1&amp;proto=json&amp;spin=1&amp;libraries=0&amp;ui=kennedy&amp;lang=en"></iframe>
+<script>
+const frame=document.querySelector("#editor"), status=document.querySelector("#status");
+const editorOrigin="https://embed.diagrams.net";
+window.__nativeEvidence={events:[],loaded:false,lastSaved:null,lastAutosave:null};
+let ready=false;
+async function loadSource(){
+  if(!ready)return;
+  const source=document.querySelector("#source").value;
+  const response=await fetch(source);
+  let xml;
+  if(source.endsWith(".png")){
+    const blob=await response.blob();
+    xml=await new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.readAsDataURL(blob);});
+  }else xml=await response.text();
+  window.__nativeEvidence.loaded=false;
+  frame.contentWindow.postMessage(JSON.stringify({action:"load",xml,title:"workshop-editor-copy.drawio",autosave:1}),editorOrigin);
+  status.textContent="Opening "+source;
+}
+window.addEventListener("message",event=>{
+  if(event.origin!==editorOrigin || event.source!==frame.contentWindow || typeof event.data!=="string")return;
+  let message;try{message=JSON.parse(event.data);}catch{return;}
+  window.__nativeEvidence.events.push({event:message.event,at:new Date().toISOString()});
+  if(message.event==="init"){ready=true;loadSource();}
+  if(message.event==="load"){window.__nativeEvidence.loaded=true;status.textContent="Two-page source open; Save downloads a separate native copy.";}
+  if(message.event==="autosave")window.__nativeEvidence.lastAutosave=message.xml;
+  if(message.event==="save"){
+    window.__nativeEvidence.lastSaved=message.xml;
+    const url=URL.createObjectURL(new Blob([message.xml],{type:"application/xml"}));
+    const link=document.createElement("a");link.href=url;link.download="workshop-editor-copy.drawio";link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent="Native copy downloaded.";
+  }
+});
+document.querySelector("#open").addEventListener("click",loadSource);
+</script>
+</html>
