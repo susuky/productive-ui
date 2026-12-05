@@ -34,3 +34,9 @@ No independent review was received before this work. Each change below follows t
 - The gesture in this run did dismiss the sheet in the captured flow. The following test makes the foreground navigation bar explicit and verifies that the editor disappears, strengthening the same action proof.
 - Native simulator cold boot/data migration and test setup accounted for about seven minutes before the first test. The workflow keeps a 20-minute job cap, a 19-minute native step, and an always-run evidence upload.
 - Additional active search, failed-write and expanded large metadata audit checks are prepared for the final run; all reports remain unfiltered.
+
+### Run 03 screenshot inspection after download
+- The downward sheet dismissal is visible in normal-attachments/05138E47-A447-40E1-A55B-4CB94814D975.png: the reading screen is active and the sheet is gone.
+- The actual final Simulator JSON matches every intended exhibition/work field, both appended paragraphs, the cleared query and selected work. The comparison is recorded in data-fidelity-after-download.json.
+- Normal and enlarged keyboard screenshots revealed a separate usability issue in the same tested writing state: a TextEditor extending below the keyboard left the insertion point outside the visible area. The enlarged frame showed only about one and a half lines beneath the metadata/header.
+- The writing-state repair keeps the same native TextEditor, hides the metadata/header while it has focus, and gives the editor a bounded height based on the keyboard-safe area. No new test path is introduced for this repair; the existing normal/enlarged captures will show its effect.
