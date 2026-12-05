@@ -307,10 +307,14 @@ try {
       assert.equal(await page.locator('#document-preview h2').first().textContent(),'The goal');
       assert.equal(await page.locator('#note-body').inputValue(),original);
       await page.getByRole('button',{name:'Write',exact:true}).click();
-      const revised=original+'\n\n# A deliberate edit\n\nA **clear** preview keeps the source intact.';
+      const revised=original+'\n\n# A deliberate edit\nA **clear** preview keeps the source intact.\n- Camera\n- Notebook\n## Next step\nKeep the handoff readable.';
       await page.locator('#note-body').fill(revised);
       await page.getByRole('button',{name:'Preview',exact:true}).click();
       assert.equal(await page.locator('#document-preview strong').textContent(),'clear');
+      assert.equal(await page.locator('#document-preview h2').filter({hasText:'A deliberate edit'}).textContent(),'A deliberate edit');
+      assert.equal(await page.locator('#document-preview p').filter({hasText:'A clear preview'}).textContent(),'A clear preview keeps the source intact.');
+      assert.deepEqual(await page.locator('#document-preview ul').last().locator('li').allTextContents(),['Camera','Notebook']);
+      assert.equal(await page.locator('#document-preview h2').last().textContent(),'Next step');
       await page.locator('#outline-links').getByRole('button',{name:'A deliberate edit',exact:true}).click();
       assert.equal(await page.evaluate(()=>document.activeElement.textContent),'A deliberate edit');
       await page.locator('[data-mode="before"]').click();

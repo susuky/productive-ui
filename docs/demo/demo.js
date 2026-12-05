@@ -204,13 +204,27 @@ function noteExcerpt(body) {
 }
 function renderMarkdown(body) {
   const inline=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
+  const output=[], paragraph=[], items=[];
   let offset=0;
-  return body.split(/\n\n+/).map(block=>{
-    const at=body.indexOf(block,offset);offset=at+block.length;
-    if(/^#{1,3} /.test(block)){const level=block.startsWith('### ')?'h3':'h2';return '<'+level+' tabindex="-1" data-preview-offset="'+at+'">'+inline(block.replace(/^#+ /,''))+'</'+level+'>';}
-    if(block.split('\n').every(line=>/^- /.test(line)))return '<ul>'+block.split('\n').map(line=>'<li>'+inline(line.slice(2))+'</li>').join('')+'</ul>';
-    return '<p>'+inline(block).replace(/\n/g,'<br>')+'</p>';
-  }).join('');
+  const flushParagraph=()=>{if(paragraph.length)output.push('<p>'+paragraph.splice(0).map(inline).join('<br>')+'</p>');};
+  const flushList=()=>{if(items.length)output.push('<ul>'+items.splice(0).map(line=>'<li>'+inline(line)+'</li>').join('')+'</ul>');};
+  for(const raw of body.split('\n')) {
+    const line=raw.replace(/\r$/,''), heading=/^(#{1,3}) (.*)$/.exec(line);
+    if(heading){
+      flushParagraph();flushList();
+      const level=heading[1].length===3?'h3':'h2';
+      output.push('<'+level+' tabindex="-1" data-preview-offset="'+offset+'">'+inline(heading[2])+'</'+level+'>');
+    } else if(/^- /.test(line)) {
+      flushParagraph();items.push(line.slice(2));
+    } else if(!line.trim()) {
+      flushParagraph();flushList();
+    } else {
+      flushList();paragraph.push(line);
+    }
+    offset+=raw.length+1;
+  }
+  flushParagraph();flushList();
+  return output.join('');
 }
 function syncEditorPreview() {
   const area=$('#note-body'),preview=$('#document-preview'),button=$('#preview-note');

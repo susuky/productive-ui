@@ -469,3 +469,15 @@ dialog{max-width:calc(100% - 24px)}
 #day-time{white-space:nowrap}
 @media(max-width:720px){.save-full{display:none}.save-short{display:inline}}
 @container mend-header (max-width:720px){.save-full{display:none}.save-short{display:inline}}
+
+/* Shared intrinsic time tracks prevent enlarged clocks crossing session titles. */
+@media screen and (min-width:721px){
+ .workspace{container:session-list / inline-size;display:grid;grid-template-columns:minmax(128px,max-content) minmax(0,1.3fr) minmax(0,1fr) max-content;column-gap:24px}
+ .workspace-bar,#empty{grid-column:1/-1}
+ .table-head,#sessions,.session{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
+ #sessions{container:normal;row-gap:0}
+}
+
+/* Initials grow with their glyphs when text is enlarged. */
+.avatar{width:2.6em;height:2.6em;line-height:1}
+@media(max-width:720px){.avatar{width:2.4em;height:2.4em}}

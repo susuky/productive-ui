@@ -1,6 +1,29 @@
 # v0.8 review and iteration record
 
-## Latest frozen observations: ordinary 17 and daily/mature 17
+## Latest frozen observations: ordinary, daily/mature and photography 18
+
+| Product and version operated | Score /100 | Adoption | World-class in the operated task |
+|---|---:|---|---|
+| Coffee notes refinement 7 | 98 | Yes | Yes |
+| Pottery refinement 2 | 94 | Yes | No |
+| Equipment lending refinement 1 | 95 | Yes | No |
+| Homepage and linked working products at review 18 | 87 | Yes | No |
+| Training Atlas 18 | 88 | Yes | No |
+| Kanso 17 | 80 | Yes | No |
+| Squoosh 12 | 94 | Yes | Yes, compression/resize/export |
+| Architecture diagram refinement 3 | 84 | Yes | No |
+| Photography first delivery | 88 | Yes | No |
+
+[Ordinary 18 verdict](ordinary-cold-18/first-verdict.md) · [Daily and mature 18 verdict](daily-and-mature-cold-18/first-verdict.md) · [Photography first-delivery verdict](photo-plain-cold-18/first-verdict.md)
+
+These reviewers entered their own long titles, prose, records and native objects before reading source or prior scores. Review 18 exercised short and narrow layouts and actual enlarged text. The daily review captured every body element's font size and numeric line height before doubling them; it found new narrow journal, canvas restoration and SVG geometry issues. Its scores remain attached to those actual operated versions. Earlier scores and their different observed tasks remain below.
+
+Subsequent frozen candidates are [coffee 8](../../studies/current-input/new-product/refinement-8/README.md), [pottery 3](../../studies/plain-brief-pottery/refinement-3/README.md), [equipment 2](../../studies/plain-brief-gear/refinement-2/README.md) and [HOME19](release-checks/home-19/README.md). They receive no replacement score from their implementers.
+
+The [completed package assessment 17](daily-and-mature-cold-17/source-assessment.md) answers Yes to adoption for its working web-product and diagram scope, No to removing all nine specialists, and Yes to demonstrated autonomous improvement preserving the original work. It assessed the installed a91f package; later repairs and photography evidence were not in that snapshot.
+
+## Historical frozen observations: ordinary 17 and daily/mature 17
+
 
 | Product and version operated | Score /100 | Adoption | World-class in the operated task |
 |---|---:|---|---|

@@ -41,8 +41,14 @@ try {
   if (!response || !response.ok()) throw new Error('Preview response: ' + (response?.status() ?? 'none'));
   await page.evaluate(async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); await new Promise(requestAnimationFrame); });
   if (scale !== 1) await page.evaluate(factor => {
-    const sizes = [...document.querySelectorAll('*')].map(el => [el, parseFloat(getComputedStyle(el).fontSize)]);
-    for (const [el, size] of sizes) if (Number.isFinite(size)) el.style.setProperty('font-size', size * factor + 'px', 'important');
+    const sizes = [...document.querySelectorAll('body, body *')].map(el => {
+      const style = getComputedStyle(el);
+      return [el, parseFloat(style.fontSize), parseFloat(style.lineHeight)];
+    });
+    for (const [el, size, lineHeight] of sizes) {
+      if (Number.isFinite(size)) el.style.setProperty('font-size', size * factor + 'px', 'important');
+      if (Number.isFinite(lineHeight)) el.style.setProperty('line-height', lineHeight * factor + 'px', 'important');
+    }
   }, scale);
   const result = await page.evaluate(auditInterface, {root: options.root});
   result.findings.push(...pageErrors.map(message => ({rule: 'page-error', message})));
