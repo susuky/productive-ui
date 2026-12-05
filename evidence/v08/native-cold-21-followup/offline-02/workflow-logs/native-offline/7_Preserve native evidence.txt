@@ -1,0 +1,19 @@
+﻿2026-12-05T17:39:50.2980520Z ##[group]Run xcrun xcresulttool export attachments --path followup21-output/Offline.xcresult --output-path followup21-output/attachments || true
+2026-12-05T17:39:50.2981970Z [36;1mxcrun xcresulttool export attachments --path followup21-output/Offline.xcresult --output-path followup21-output/attachments || true[0m
+2026-12-05T17:39:50.2983710Z [36;1mxcrun xcresulttool get test-results summary --path followup21-output/Offline.xcresult > followup21-output/test-summary.json || true[0m
+2026-12-05T17:39:50.2985320Z [36;1mxcrun simctl io "$UDID" screenshot followup21-output/final-screen.png || true[0m
+2026-12-05T17:39:50.2987360Z [36;1mCONTAINER=$(xcrun simctl get_app_container "$UDID" com.productiveui.afterlight data)[0m
+2026-12-05T17:39:50.2988980Z [36;1mif [ -d "$CONTAINER/Documents" ]; then ditto "$CONTAINER/Documents" followup21-output/Documents; fi[0m
+2026-12-05T17:39:50.2989880Z [36;1mgit diff -- docs/studies/plain-brief-native/refinement-1/source/ > followup21-output/candidate-source-diff.txt[0m
+2026-12-05T17:39:50.3476690Z shell: /bin/bash -e {0}
+2026-12-05T17:39:50.3477400Z env:
+2026-12-05T17:39:50.3478440Z   UDID: 3749FC18-AF7B-42ED-8AF9-FB0C692FFF20
+2026-12-05T17:39:50.3478950Z ##[endgroup]
+2026-12-05T17:39:53.9429690Z Exported 2 attachments for: Followup21OfflineUITests/testShortOfflineSaveReopen():
+2026-12-05T17:39:53.9471220Z File: B9724618-0CF4-4EC3-A038-BC0C3984075D.mp4, suggested name: "Screen Recording 2026-12-05 at 05.37.56 PM.mp4"
+2026-12-05T17:39:53.9479910Z File: 998A13C1-7197-4728-A861-0DC492052A53.txt, suggested name: "Complete Issue Description.txt"
+2026-12-05T17:39:53.9529010Z 
+2026-12-05T17:39:53.9558200Z Generated manifest file with attachment details: /Users/runner/work/productive-ui/productive-ui/followup21-output/attachments/manifest.json
+2026-12-05T17:39:57.7735420Z Detected file type from extension: PNG
+2026-12-05T17:39:57.7881680Z Note: No display specified. Defaulting to display: 88D941DB-5A1F-468F-A266-BE95F778E0BC (screenID: 1, name: LCD)
+2026-12-05T17:39:58.4329920Z Wrote screenshot to: /Users/runner/work/productive-ui/productive-ui/followup21-output/final-screen.png

@@ -1,0 +1,755 @@
+--- a3fa2a8bf3a135096426839f6047ebd6ad3c5177/initial/source/AfterlightApp.swift
++++ fb80feae04e2946e4426e25ffc0b042e3e6dfaa8/refinement-1/source/AfterlightApp.swift
+@@ -1,8 +1,6 @@
+ import SwiftUI
+ import Foundation
+-#if DEBUG
+ import UIKit
+-#endif
+ 
+ struct Artwork: Identifiable, Codable, Equatable {
+     var id = UUID().uuidString
+@@ -21,6 +19,10 @@
+ enum JournalRoute: Hashable, Codable {
+     case visit(String)
+     case work(visit: String, work: String)
++}
++struct WritingSelection: Codable, Equatable {
++    var location: Int
++    var length: Int
+ }
+ struct WritingDraft: Identifiable, Codable, Equatable {
+     var id: String
+@@ -31,6 +33,9 @@
+     var place: String
+     var date: Date
+     var note: String
++    var selection: WritingSelection?
++    var detailsExpanded: Bool?
++    var focusedField: String?
+     var hasContent: Bool { !title.isEmpty || !place.isEmpty || !note.isEmpty }
+     static func newVisit() -> WritingDraft {
+         WritingDraft(id: UUID().uuidString, visitID: nil, isWork: false, isNew: true, title: "", place: "", date: Date(), note: "")
+@@ -109,9 +114,19 @@
+         journal.drafts.first { $0.id == work.id } ??
+         WritingDraft(id: work.id, visitID: visit.id, isWork: true, isNew: false, title: work.title, place: work.artist, date: visit.date, note: work.note)
+     }
++    private func hasChanges(_ draft: WritingDraft) -> Bool {
++        if draft.isWork, let parent = draft.visitID, let saved = work(draft.id, in: parent) {
++            return draft.title != saved.title || draft.place != saved.artist || draft.note != saved.note
++        }
++        if !draft.isWork, let saved = visit(draft.id) {
++            return draft.title != saved.title || draft.place != saved.venue ||
++                draft.date != saved.date || draft.note != saved.note
++        }
++        return draft.hasContent
++    }
+     func remember(_ draft: WritingDraft) {
+         journal.drafts.removeAll { $0.id == draft.id }
+-        if draft.hasContent || !draft.isNew { journal.drafts.append(draft) }
++        if hasChanges(draft) { journal.drafts.append(draft) }
+         do {
+             try write(journal)
+             writeError = nil
+@@ -219,7 +234,17 @@
+     var newDrafts: [WritingDraft] {
+         store.journal.drafts.filter { !$0.isWork && $0.isNew }
+     }
+-    var body: some View {
++    @ViewBuilder var body: some View {
++        if store.journal.visits.isEmpty {
++            library
++        } else {
++            library.searchable(
++                text: Binding(get: { store.journal.query }, set: { store.updateQuery($0) }),
++                placement: .navigationBarDrawer(displayMode: .always), prompt: "搜尋手記")
++        }
++    }
++    var library: some View {
++        GeometryReader { space in
+         ScrollView {
+             VStack(alignment: .leading, spacing: 26) {
+                 ForEach(newDrafts) { draft in
+@@ -236,8 +261,8 @@
+                     .accessibilityIdentifier("resume-new-visit")
+                 }
+                 if store.journal.visits.isEmpty && newDrafts.isEmpty {
+-                    emptyState
+-                } else if visits.isEmpty {
++                    emptyState(minimumHeight: max(0, space.size.height - 48))
++                } else if visits.isEmpty && !store.journal.query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                     ContentUnavailableView.search(text: store.journal.query)
+                         .accessibilityIdentifier("empty-results")
+                 } else if store.journal.query.isEmpty, let first = visits.first {
+@@ -256,9 +281,12 @@
+                 }
+             }.padding(24)
+         }
++        }
+         .background(Ink.paper).foregroundStyle(Ink.dark)
+         .navigationTitle("餘光")
+         .navigationBarTitleDisplayMode(.inline)
++            .toolbarBackground(Ink.paper, for: .navigationBar)
++            .toolbarBackground(.visible, for: .navigationBar)
+         .toolbar {
+             if !store.journal.visits.isEmpty || !newDrafts.isEmpty {
+                 ToolbarItem(placement: .topBarTrailing) {
+@@ -267,31 +295,29 @@
+                 }
+             }
+         }
+-        .searchable(text: Binding(get: { store.journal.query }, set: { store.updateQuery($0) }),
+-                    placement: .navigationBarDrawer(displayMode: .always),
+-                    prompt: "搜尋手記")
+-    }
+-    var emptyState: some View {
++    }
++    func emptyState(minimumHeight: CGFloat) -> some View {
+         VStack(alignment: .leading, spacing: 30) {
+             Text("把看展的餘韻，\n留在這裡。")
+                 .font(.system(.largeTitle, design: .serif).weight(.medium))
+                 .lineSpacing(6).fixedSize(horizontal: false, vertical: true)
+-                .padding(.top, 40)
++                .padding(.top, 28)
+             Rectangle().fill(Ink.dark).frame(width: 54, height: 2)
+             Text("展覽、作品，還有當下的想法。")
+                 .font(.body).foregroundStyle(Ink.muted)
+                 .fixedSize(horizontal: false, vertical: true)
++            Spacer(minLength: 36)
+             Button { edit(.newVisit()) } label: {
+                 Label("記下第一場展覽", systemImage: "plus")
+                     .font(.headline).padding(.vertical, 17)
+                     .frame(maxWidth: .infinity)
+                     .foregroundStyle(Ink.paper).background(Ink.dark)
+             }.accessibilityIdentifier("add-visit")
+-        }.frame(maxWidth: .infinity, alignment: .leading)
++        }.frame(maxWidth: .infinity, minHeight: minimumHeight, alignment: .topLeading)
+     }
+     func folio(_ visit: Visit) -> some View {
+         NavigationLink(value: JournalRoute.visit(visit.id)) {
+-            VStack(alignment: .leading, spacing: 22) {
++            VStack(alignment: .leading, spacing: 16) {
+                 HStack(alignment: .top) {
+                     Text(visit.date.formatted(.dateTime.month(.twoDigits).day(.twoDigits)))
+                         .font(.subheadline.monospacedDigit())
+@@ -299,22 +325,22 @@
+                     Image(systemName: "arrow.up.right").accessibilityHidden(true)
+                 }
+                 Text(visit.title)
+-                    .font(.system(.largeTitle, design: .serif).weight(.medium))
++                    .font(.system(.title, design: .serif).weight(.medium))
+                     .fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.leading)
+-                    .padding(.vertical, 10)
++                    .padding(.vertical, 6)
+                 if !visit.venue.isEmpty {
+                     Text(visit.venue).font(.subheadline).multilineTextAlignment(.leading)
+                 }
+                 if !visit.note.isEmpty {
+                     Divider().overlay(Ink.paper.opacity(0.5))
+                     Text(preview(visit.note)).font(.body).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
+-                        .multilineTextAlignment(.leading)
++                        .multilineTextAlignment(.leading).lineLimit(textSize.isAccessibilitySize ? 2 : 3)
+                 }
+                 if store.journal.drafts.contains(where: { $0.id == visit.id }) {
+                     Label("有未完成草稿", systemImage: "pencil.line").font(.subheadline)
+                 }
+             }
+-            .padding(26).frame(maxWidth: .infinity, alignment: .leading)
++            .padding(22).frame(maxWidth: .infinity, alignment: .leading)
+             .foregroundStyle(Ink.paper).background(Ink.dark)
+         }
+         .buttonStyle(.plain)
+@@ -381,6 +407,7 @@
+         if let visit = store.visit(visitID) {
+             ScrollView {
+                 VStack(alignment: .leading, spacing: 24) {
++                    VStack(alignment: .leading, spacing: 10) {
+                     Text(visit.date.formatted(.dateTime.year().month().day()))
+                         .font(.subheadline.monospacedDigit()).foregroundStyle(Ink.muted)
+                     Text(visit.title).font(.system(.title, design: .serif).weight(.medium))
+@@ -388,6 +415,7 @@
+                     if !visit.venue.isEmpty {
+                         Text(visit.venue).font(.subheadline).foregroundStyle(Ink.muted)
+                             .accessibilityIdentifier("record-place")
++                    }
+                     }
+                     Divider().overlay(Ink.line)
+                     if visit.note.isEmpty {
+@@ -432,6 +460,8 @@
+             }
+             .background(Ink.paper).foregroundStyle(Ink.dark)
+             .navigationTitle("展覽").navigationBarTitleDisplayMode(.inline)
++            .toolbarBackground(Ink.paper, for: .navigationBar)
++            .toolbarBackground(.visible, for: .navigationBar)
+             .toolbar {
+                 ToolbarItem(placement: .topBarTrailing) {
+                     Button { edit(.newWork(in: visit)) } label: { Image(systemName: "plus") }
+@@ -471,6 +501,8 @@
+             }
+             .background(Ink.paper).foregroundStyle(Ink.dark)
+             .navigationTitle("作品").navigationBarTitleDisplayMode(.inline)
++            .toolbarBackground(Ink.paper, for: .navigationBar)
++            .toolbarBackground(.visible, for: .navigationBar)
+             .toolbar {
+                 ToolbarItem(placement: .topBarTrailing) {
+                     Button { edit(store.draft(for: work, in: visit)) } label: { Image(systemName: "pencil") }
+@@ -484,150 +516,381 @@
+ struct WritingSheet: View {
+     @EnvironmentObject private var store: JournalStore
+     @Environment(\.dismiss) private var dismiss
+-    @Environment(\.dynamicTypeSize) private var textSize
+     @FocusState private var focused: Field?
++    @State private var noteFocused = false
+     @State var draft: WritingDraft
+     @State private var detailsExpanded: Bool
++    @State private var metadataHeight: CGFloat = 260
+     @State private var showDiscard = false
++    @State private var showDatePicker = false
++    @State private var closing = false
+     @ScaledMetric(relativeTo: .body) private var editorBottomMargin: CGFloat = 24
+-    enum Field: Hashable { case title, place, note }
++    enum Field: String, Hashable { case title, place, note }
++
+     init(draft: WritingDraft) {
+         _draft = State(initialValue: draft)
+-        _detailsExpanded = State(initialValue: draft.isNew)
+-    }
++        _detailsExpanded = State(initialValue: draft.detailsExpanded ?? (draft.isNew && draft.note.isEmpty))
++    }
++
+     var body: some View {
+         NavigationStack {
+             GeometryReader { space in
+-                ScrollViewReader { position in
+-                    ScrollView {
+-                        VStack(alignment: .leading, spacing: 16) {
+-                            if focused != .note {
+-                                DisclosureGroup(isExpanded: $detailsExpanded) {
+-                                    VStack(alignment: .leading, spacing: 10) {
+-                                        Text(draft.isWork ? "作品名稱" : "展覽名稱").font(.subheadline).foregroundStyle(Ink.muted)
+-                                        TextField(draft.isWork ? "作品名稱" : "展覽名稱", text: $draft.title, axis: .vertical)
+-                                            .font(.body.weight(.medium))
+-                                            .focused($focused, equals: .title)
+-                                            .accessibilityIdentifier("title-field")
+-                                    }.padding(.vertical, 7)
+-                                    VStack(alignment: .leading, spacing: 8) {
+-                                        Text(draft.isWork ? "藝術家" : "地點").font(.subheadline).foregroundStyle(Ink.muted)
+-                                        TextField(draft.isWork ? "藝術家" : "地點", text: $draft.place, axis: .vertical)
+-                                            .focused($focused, equals: .place)
+-                                            .accessibilityIdentifier("place-field")
+-                                    }.padding(.vertical, 4)
+-                                    if !draft.isWork {
+-                                        DatePicker("看展日期", selection: $draft.date, displayedComponents: .date)
+-                                            .accessibilityIdentifier("visit-date")
+-                                    }
+-                                } label: {
+-                                    Text(draft.isWork ? "作品資料" : "展覽資料")
+-                                        .accessibilityIdentifier("details-toggle")
+-                                }
+-                                .padding(16)
+-                                .background(Ink.surface, in: RoundedRectangle(cornerRadius: 20))
++                VStack(alignment: .leading, spacing: 12) {
++                    if !noteFocused {
++                        DisclosureGroup(isExpanded: $detailsExpanded) {
++                            ScrollView {
++                                metadata
++                                    .background(GeometryReader { geometry in
++                                        Color.clear.preference(key: MetadataHeight.self, value: geometry.size.height)
++                                    })
+                             }
+-                            VStack(alignment: .leading, spacing: 8) {
+-                                if focused != .note {
+-                                    Text("心得").font(.subheadline).foregroundStyle(Ink.muted).padding(.horizontal, 16)
+-                                }
+-                                TextEditor(text: $draft.note)
+-                                    .font(.body)
+-                                    .contentMargins(.bottom, editorBottomMargin, for: .scrollContent)
+-                                    .frame(height: min(300, max(120, space.size.height - 58)))
+-                                    .scrollContentBackground(.hidden)
+-                                    .focused($focused, equals: .note)
+-                                    .accessibilityLabel("心得").accessibilityIdentifier("note-field")
+-                                    .background {
+-                                        #if DEBUG
+-                                        if ProcessInfo.processInfo.arguments.contains("--native-editor-probe") {
+-                                            NativeEditorGeometryProbe().frame(width: 1, height: 1)
+-                                        }
+-                                        #endif
+-                                    }
+-                                    .padding(.horizontal, 16)
+-                                    .background(Ink.surface, in: RoundedRectangle(cornerRadius: 20))
+-                                    .id("note-editor")
+-                                if let error = store.writeError {
+-                                    VStack(alignment: .leading, spacing: 10) {
+-                                        Text(error).foregroundStyle(Color(red: 0.65, green: 0.19, blue: 0.14))
+-                                            .accessibilityIdentifier("save-error")
+-                                        Button("重試儲存") { save() }.frame(minHeight: 44)
+-                                            .accessibilityIdentifier("retry-save")
+-                                    }.font(.footnote).padding(.horizontal, 16)
+-                                } else if focused != .note && store.journal.drafts.contains(where: { $0.id == draft.id }) {
+-                                    Text("草稿已存於此 iPhone").font(.footnote).foregroundStyle(Ink.muted)
+-                                        .padding(.horizontal, 16)
+-                                }
++                            .frame(height: min(metadataHeight, max(100, space.size.height * 0.52)))
++                            .scrollDismissesKeyboard(.interactively)
++                        } label: {
++                            Text(draft.isWork ? "作品資料" : "展覽資料")
++                                .accessibilityIdentifier("details-toggle")
++                        }
++                        .padding(16)
++                        .background(Ink.surface, in: RoundedRectangle(cornerRadius: 20))
++                    }
++                    NativeNoteEditor(
++                        text: $draft.note,
++                        selection: $draft.selection,
++                        isFocused: $noteFocused,
++                        bottomInset: editorBottomMargin,
++                        onHide: { noteFocused = false },
++                        onDiscard: { showDiscard = true })
++                    .frame(maxWidth: .infinity, maxHeight: .infinity)
++                    .overlay(alignment: .topLeading) {
++                        if draft.note.isEmpty {
++                            Text("寫下此刻的想法…").font(.body).foregroundStyle(Ink.muted)
++                                .padding(16).allowsHitTesting(false).accessibilityHidden(true)
++                        }
++                    }
++                    .background {
++                        #if DEBUG
++                        if ProcessInfo.processInfo.arguments.contains("--native-editor-probe") {
++                            NativeEditorGeometryProbe().frame(width: 1, height: 1)
++                        }
++                        #endif
++                    }
++                    .background(Ink.surface, in: RoundedRectangle(cornerRadius: 20))
++                    .clipShape(RoundedRectangle(cornerRadius: 20))
++
++                    if let error = store.writeError {
++                        VStack(alignment: .leading, spacing: 8) {
++                            Text(error).foregroundStyle(Color(red: 0.65, green: 0.19, blue: 0.14))
++                                .accessibilityIdentifier("save-error")
++                            Button("重試儲存") { save() }.frame(minHeight: 44)
++                                .accessibilityIdentifier("retry-save")
++                        }.font(.footnote)
++                    }
++                }
++                .padding(16)
++                .onPreferenceChange(MetadataHeight.self) { value in
++                    if value > 0 { metadataHeight = value }
++                }
++            }
++            .background(Ink.paper).foregroundStyle(Ink.dark)
++            .navigationTitle(draft.isWork ? "作品手記" : "展覽手記")
++            .navigationBarTitleDisplayMode(.inline)
++            .toolbarBackground(Ink.paper, for: .navigationBar)
++            .toolbarBackground(.visible, for: .navigationBar)
++            .toolbar {
++                ToolbarItem(placement: .cancellationAction) {
++                    Button {
++                        closing = true
++                        store.remember(draft)
++                        if store.writeError == nil { dismiss() }
++                        else { closing = false }
++                    } label: { Image(systemName: "xmark") }
++                        .accessibilityLabel("稍後").accessibilityHint("保留草稿並關閉")
++                        .accessibilityIdentifier("close-editor")
++                }
++                ToolbarItem(placement: .confirmationAction) {
++                    Button { save() } label: { Image(systemName: "checkmark") }
++                        .accessibilityLabel("儲存").accessibilityIdentifier("save-record")
++                }
++                ToolbarItemGroup(placement: .keyboard) {
++                    if !noteFocused {
++                        Menu {
++                            Button("捨棄草稿", role: .destructive) { showDiscard = true }
++                        } label: { Image(systemName: "ellipsis") }
++                            .accessibilityLabel("草稿選項")
++                        Button {
++                            detailsExpanded = false
++                            focused = nil
++                            noteFocused = true
++                        } label: {
++                            Label("寫心得", systemImage: "pencil.line").labelStyle(.iconOnly)
++                        }.accessibilityIdentifier("write-note")
++                        Spacer()
++                        Button { focused = nil } label: { Image(systemName: "keyboard.chevron.compact.down") }
++                            .accessibilityLabel("收起鍵盤").accessibilityIdentifier("hide-keyboard")
++                    }
++                }
++            }
++            .sheet(isPresented: $showDatePicker) {
++                NavigationStack {
++                    DatePicker("看展日期", selection: $draft.date, displayedComponents: .date)
++                        .datePickerStyle(.wheel).labelsHidden()
++                        .accessibilityIdentifier("date-picker")
++                        .padding(16)
++                        .frame(maxWidth: .infinity, maxHeight: .infinity)
++                        .background(Ink.paper)
++                        .navigationTitle("看展日期")
++                        .navigationBarTitleDisplayMode(.inline)
++                        .toolbar {
++                            ToolbarItem(placement: .confirmationAction) {
++                                Button("完成") { showDatePicker = false }
++                                    .accessibilityIdentifier("finish-date")
+                             }
+-                        }.padding(16)
+-                    }
+-                    .background(Ink.paper).foregroundStyle(Ink.dark)
+-                    .scrollDismissesKeyboard(.interactively)
+-                    .navigationTitle(draft.isWork ? "作品手記" : "展覽手記")
+-                    .navigationBarTitleDisplayMode(.inline)
+-                    .toolbar {
+-                        ToolbarItem(placement: .cancellationAction) {
+-                            Button {
+-                                if store.writeError != nil { store.remember(draft) }
+-                                if store.writeError == nil { dismiss() }
+-                            } label: { Image(systemName: "xmark") }
+-                                .accessibilityLabel("稍後").accessibilityHint("保留草稿並關閉")
+-                                .accessibilityIdentifier("close-editor")
+                         }
+-                        ToolbarItem(placement: .confirmationAction) {
+-                            Button { save() } label: { Image(systemName: "checkmark") }
+-                                .accessibilityLabel("儲存").accessibilityIdentifier("save-record")
+-                        }
+-                        ToolbarItemGroup(placement: .keyboard) {
+-                            Menu {
+-                                Button("捨棄草稿", role: .destructive) { showDiscard = true }
+-                            } label: { Image(systemName: "ellipsis") }
+-                                .accessibilityLabel("草稿選項")
+-                            if focused != .note {
+-                                Button {
+-                                    detailsExpanded = false
+-                                    focused = .note
+-                                } label: {
+-                                    Label("寫心得", systemImage: "pencil.line")
+-                                        .labelStyle(.iconOnly)
+-                                }.accessibilityIdentifier("write-note")
+-                            }
+-                            Spacer()
+-                            Button { focused = nil } label: { Image(systemName: "keyboard.chevron.compact.down") }
+-                                .accessibilityLabel("收起鍵盤").accessibilityIdentifier("hide-keyboard")
+-                        }
+-                    }
+-                    .confirmationDialog("捨棄這份草稿？", isPresented: $showDiscard, titleVisibility: .visible) {
+-                        Button("捨棄草稿", role: .destructive) {
+-                            if store.discard(draft) { dismiss() }
+-                        }
+-                        Button("繼續編輯", role: .cancel) { }
+-                    }
+-                    .interactiveDismissDisabled(store.writeError != nil)
+-                    .onChange(of: draft) { _, value in store.remember(value) }
+-                    .onChange(of: focused) { _, value in
+-                        if value == .note { position.scrollTo("note-editor", anchor: .top) }
+-                    }
+-                    .onChange(of: space.size.height) { _, _ in
+-                        if focused == .note { position.scrollTo("note-editor", anchor: .top) }
+-                    }
+-                }
+-            }
+-        }
+-    }
++                }
++                .presentationDetents([.medium])
++            }
++            .confirmationDialog("捨棄這份草稿？", isPresented: $showDiscard, titleVisibility: .visible) {
++                Button("捨棄草稿", role: .destructive) {
++                    closing = true
++                    if store.discard(draft) { dismiss() }
++                    else { closing = false }
++                }
++                Button("繼續編輯", role: .cancel) { }
++            }
++            .interactiveDismissDisabled(store.writeError != nil)
++            .onChange(of: draft) { _, value in
++                if !closing { store.remember(value) }
++            }
++            .onChange(of: detailsExpanded) { _, value in draft.detailsExpanded = value }
++            .onChange(of: focused) { _, value in
++                if let value {
++                    draft.focusedField = value.rawValue
++                    noteFocused = false
++                }
++            }
++            .onChange(of: noteFocused) { _, value in
++                if value {
++                    focused = nil
++                    draft.focusedField = Field.note.rawValue
++                    detailsExpanded = false
++                }
++            }
++            .onAppear {
++                if draft.focusedField == Field.note.rawValue,
++                   store.journal.drafts.contains(where: { $0.id == draft.id }) {
++                    noteFocused = true
++                }
++            }
++        }
++    }
++
++    var metadata: some View {
++        VStack(alignment: .leading, spacing: 18) {
++            VStack(alignment: .leading, spacing: 8) {
++                Text(draft.isWork ? "作品名稱" : "展覽名稱").font(.subheadline).foregroundStyle(Ink.muted)
++                TextField(draft.isWork ? "作品名稱" : "展覽名稱", text: $draft.title, axis: .vertical)
++                    .font(.body.weight(.medium))
++                    .focused($focused, equals: .title)
++                    .accessibilityIdentifier("title-field")
++            }
++            VStack(alignment: .leading, spacing: 8) {
++                Text(draft.isWork ? "藝術家" : "地點").font(.subheadline).foregroundStyle(Ink.muted)
++                TextField(draft.isWork ? "藝術家" : "地點", text: $draft.place, axis: .vertical)
++                    .focused($focused, equals: .place)
++                    .accessibilityIdentifier("place-field")
++            }
++            if !draft.isWork {
++                VStack(alignment: .leading, spacing: 8) {
++                    Text("看展日期").font(.subheadline).foregroundStyle(Ink.muted)
++                    Button { showDatePicker = true } label: {
++                        Text(draft.date, format: .dateTime.year().month(.wide).day())
++                            .font(.body).multilineTextAlignment(.leading)
++                            .frame(maxWidth: .infinity, alignment: .leading)
++                            .padding(.vertical, 8).contentShape(Rectangle())
++                    }
++                    .buttonStyle(.plain)
++                    .accessibilityHint("更改看展日期")
++                    .accessibilityIdentifier("visit-date")
++                }
++            }
++        }
++        .frame(maxWidth: .infinity, alignment: .leading)
++        .padding(.top, 12).padding(.bottom, 6)
++    }
++
+     func save() {
+-        if store.save(draft) { focused = nil; dismiss() }
+-        else if draft.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+-            detailsExpanded = true
+-            focused = .title
++        closing = true
++        if store.save(draft) { focused = nil; noteFocused = false; dismiss() }
++        else {
++            closing = false
++            if draft.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
++                detailsExpanded = true
++                focused = .title
++            }
++        }
++    }
++}
++
++private struct MetadataHeight: PreferenceKey {
++    static var defaultValue: CGFloat = 0
++    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
++}
++
++struct NativeNoteEditor: UIViewRepresentable {
++    @Binding var text: String
++    @Binding var selection: WritingSelection?
++    @Binding var isFocused: Bool
++    let bottomInset: CGFloat
++    let onHide: () -> Void
++    let onDiscard: () -> Void
++
++    func makeCoordinator() -> Coordinator { Coordinator(self) }
++
++    func makeUIView(context: Context) -> ContinuationTextView {
++        let view = ContinuationTextView(frame: .zero, textContainer: nil)
++        view.delegate = context.coordinator
++        view.backgroundColor = .clear
++        view.textColor = UIColor(Ink.dark)
++        view.tintColor = UIColor(Ink.dark)
++        view.adjustsFontForContentSizeCategory = true
++        view.isScrollEnabled = true
++        view.alwaysBounceVertical = true
++        view.keyboardDismissMode = .interactive
++        view.contentInsetAdjustmentBehavior = .never
++        view.accessibilityLabel = "心得"
++        view.accessibilityIdentifier = "note-field"
++        view.textContainer.lineFragmentPadding = 0
++        let toolbar = UIToolbar(frame: CGRect(x: 0, y: 0, width: 0, height: 44))
++        let appearance = UIToolbarAppearance()
++        appearance.configureWithOpaqueBackground()
++        appearance.backgroundColor = UIColor(Ink.paper)
++        toolbar.standardAppearance = appearance
++        toolbar.scrollEdgeAppearance = appearance
++        toolbar.tintColor = UIColor(Ink.dark)
++        let coordinator = context.coordinator
++        let more = UIBarButtonItem(image: UIImage(systemName: "ellipsis"),
++            menu: UIMenu(children: [UIAction(title: "捨棄草稿", attributes: .destructive) { [weak coordinator] _ in
++                coordinator?.parent.onDiscard()
++            }]))
++        more.accessibilityLabel = "草稿選項"
++        let hide = UIBarButtonItem(image: UIImage(systemName: "keyboard.chevron.compact.down"),
++            style: .plain, target: coordinator, action: #selector(Coordinator.hideKeyboard))
++        hide.accessibilityLabel = "收起鍵盤"
++        hide.accessibilityIdentifier = "hide-keyboard"
++        toolbar.items = [more, UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil), hide]
++        view.inputAccessoryView = toolbar
++        return view
++    }
++
++    func updateUIView(_ view: ContinuationTextView, context: Context) {
++        let coordinator = context.coordinator
++        coordinator.parent = self
++        coordinator.applying = true
++        let font = UIFont.preferredFont(forTextStyle: .body, compatibleWith: view.traitCollection)
++        if view.font != font { view.font = font; view.revealSelection = true }
++        view.textContainerInset = UIEdgeInsets(top: 16, left: 16, bottom: bottomInset, right: 16)
++        if view.text != text { view.text = text; view.revealSelection = true }
++        let desired = selection ?? WritingSelection(location: text.utf16.count, length: 0)
++        let count = view.text.utf16.count
++        let start = min(max(0, desired.location), count)
++        let end = min(start + max(0, desired.length), count)
++        if coordinator.currentSelection(view) != WritingSelection(location: start, length: end - start),
++           let first = view.position(from: view.beginningOfDocument, offset: start),
++           let last = view.position(from: view.beginningOfDocument, offset: end) {
++            view.selectedTextRange = view.textRange(from: first, to: last)
++            view.revealSelection = true
++        }
++        coordinator.applying = false
++        view.setNeedsLayout()
++        if isFocused && !view.isFirstResponder {
++            DispatchQueue.main.async { [weak view, weak coordinator] in
++                guard let view, view.window != nil, coordinator?.parent.isFocused == true else { return }
++                view.layoutIfNeeded()
++                view.revealCaret()
++                view.becomeFirstResponder()
++                view.revealSelection = true
++                view.setNeedsLayout()
++            }
++        } else if !isFocused && view.isFirstResponder {
++            view.resignFirstResponder()
++        }
++    }
++
++    final class Coordinator: NSObject, UITextViewDelegate {
++        var parent: NativeNoteEditor
++        var applying = false
++        init(_ parent: NativeNoteEditor) { self.parent = parent }
++
++        func currentSelection(_ view: UITextView) -> WritingSelection? {
++            guard let range = view.selectedTextRange else { return nil }
++            let start = view.offset(from: view.beginningOfDocument, to: range.start)
++            let end = view.offset(from: view.beginningOfDocument, to: range.end)
++            return WritingSelection(location: start, length: end - start)
++        }
++        func textViewDidBeginEditing(_ textView: UITextView) {
++            parent.isFocused = true
++        }
++        func textViewDidEndEditing(_ textView: UITextView) {
++            if parent.isFocused { parent.isFocused = false }
++        }
++        func textViewDidChange(_ textView: UITextView) {
++            guard !applying else { return }
++            parent.text = textView.text
++            parent.selection = currentSelection(textView)
++            (textView as? ContinuationTextView)?.revealSelection = true
++            textView.setNeedsLayout()
++        }
++        func textViewDidChangeSelection(_ textView: UITextView) {
++            guard !applying else { return }
++            let value = currentSelection(textView)
++            if parent.selection != value { parent.selection = value }
++        }
++        @objc func hideKeyboard() { parent.onHide() }
++    }
++}
++
++final class ContinuationTextView: UITextView {
++    var revealSelection = false
++    private var previousSize = CGSize.zero
++
++    override init(frame: CGRect, textContainer: NSTextContainer?) {
++        super.init(frame: frame, textContainer: textContainer)
++        for event in [UIResponder.keyboardDidShowNotification, UIResponder.keyboardDidChangeFrameNotification] {
++            NotificationCenter.default.addObserver(self, selector: #selector(keyboardFinished(_:)),
++                                                   name: event, object: nil)
++        }
++    }
++    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
++    deinit { NotificationCenter.default.removeObserver(self) }
++
++    func revealCaret() {
++        guard let range = selectedTextRange else { return }
++        scrollRectToVisible(caretRect(for: range.end).insetBy(dx: 0, dy: -8), animated: false)
++    }
++
++    @objc private func keyboardFinished(_ notification: Notification) {
++        guard isFirstResponder else { return }
++        revealSelection = true
++        setNeedsLayout()
++        layoutIfNeeded()
++    }
++
++    override func layoutSubviews() {
++        super.layoutSubviews()
++        if bounds.size != previousSize {
++            previousSize = bounds.size
++            revealSelection = true
++        }
++        if revealSelection, isFirstResponder {
++            revealSelection = false
++            revealCaret()
+         }
+     }
+ }
+ 
+ 
+ #if DEBUG
+-// Diagnostic only. Observes the existing TextEditor's UITextView; never changes
++// Diagnostic only. Observes the native editor's UITextView; never changes
+ // its text, selection, content offset, insets or focus.
+ struct NativeEditorGeometryProbe: UIViewRepresentable {
+     func makeUIView(context: Context) -> NativeEditorGeometryView {
+@@ -642,12 +905,23 @@
+ 
+ final class NativeEditorGeometryView: UIView {
+     private let expectedUTF16Count: Int
++    private weak var observedText: UITextView?
+     private var observing = false
+     private var sequence = 0
+     private static var records: [[String: Any]] = []
++    private static var recordsLoaded = false
+     init(expectedUTF16Count: Int) {
+         self.expectedUTF16Count = expectedUTF16Count
+         super.init(frame: .zero)
++        if !Self.recordsLoaded {
++            Self.recordsLoaded = true
++            let file = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
++                .appendingPathComponent("native-editor-geometry.json")
++            if let data = try? Data(contentsOf: file),
++               let records = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] {
++                Self.records = records
++            }
++        }
+         isUserInteractionEnabled = false
+         isAccessibilityElement = true
+         accessibilityIdentifier = "native-editor-geometry-probe"
+@@ -665,6 +939,10 @@
+                 NotificationCenter.default.addObserver(self, selector: #selector(observe(_:)),
+                                                        name: name, object: nil)
+             }
++            for name in [UIResponder.keyboardDidShowNotification, UIResponder.keyboardDidChangeFrameNotification] {
++                NotificationCenter.default.addObserver(self, selector: #selector(observeKeyboard(_:)),
++                                                       name: name, object: nil)
++            }
+         } else if window == nil { stopObserving() }
+     }
+     func stopObserving() {
+@@ -675,8 +953,18 @@
+         guard let text = notification.object as? UITextView,
+               text.window === window,
+               text.text.utf16.count == expectedUTF16Count else { return }
++        observedText = text
+         let event = notification.name == UITextView.textDidChangeNotification ? "text-change"
+             : notification.name == UITextView.textDidBeginEditingNotification ? "begin-editing" : "end-editing"
++        observe(text, event: event)
++    }
++    @objc private func observeKeyboard(_ notification: Notification) {
++        guard let text = observedText, text.window === window, text.isFirstResponder,
++              text.text.utf16.count == expectedUTF16Count else { return }
++        observe(text, event: notification.name == UIResponder.keyboardDidShowNotification
++                ? "keyboard-did-show" : "keyboard-did-change-frame")
++    }
++    private func observe(_ text: UITextView, event: String) {
+         sequence += 1
+         let current = sequence
+         record(text, event: event, phase: "notification", sequence: current)

@@ -1,0 +1,48 @@
+{
+  "created": "2026-12-05T18:36:09.137Z",
+  "toolFailures": [
+    {
+      "job_id": "7e807c34c0d544239389e61a3abe2a50",
+      "tool": "write_stdin",
+      "request_id": "unused",
+      "created": 1796495005.0723312,
+      "result": {
+        "error": "Process not found in this task",
+        "error_type": "ValueError"
+      },
+      "outcome": "failed"
+    },
+    {
+      "job_id": "17724d632e904797b2f1bbe4145bef1a",
+      "tool": "exec_command",
+      "request_id": "oc25-G-draft",
+      "created": 1796493667.602348,
+      "result": {
+        "error": "Too many running processes; cancel or wait for one first",
+        "error_type": "ValueError"
+      },
+      "outcome": "failed"
+    },
+    {
+      "job_id": "2f22ffee51954b48b90ddfa9742a792c",
+      "tool": "exec_command",
+      "request_id": "oc25-preregister",
+      "created": 1796492889.1022968,
+      "result": {
+        "error": "Path is outside the permitted workspace or targets private metadata",
+        "error_type": "ValueError"
+      },
+      "outcome": "failed"
+    }
+  ],
+  "additionalSchemaRejections": [
+    {
+      "description": "An A batch exceeded command argument length; moved repeated code to an own harness file. The rejected payload did not execute."
+    },
+    {
+      "description": "An H matrix request exceeded the write_stdin character limit; wrote an own harness file and submitted a short command. The rejected payload did not execute."
+    }
+  ],
+  "recovery": "Used the same owned worker and task. Continued queued job IDs. No other user's process was stopped.",
+  "productDeductions": 0
+}

@@ -1,0 +1,656 @@
+﻿2026-12-05T17:58:52.3858910Z ##[group]Run python3 docs/reviews/v08/native-cold-21-followup/offline-tests/bounded_offline.py
+2026-12-05T17:58:52.3860890Z [36;1mpython3 docs/reviews/v08/native-cold-21-followup/offline-tests/bounded_offline.py[0m
+2026-12-05T17:58:52.9413350Z shell: /bin/bash -e {0}
+2026-12-05T17:58:52.9413840Z env:
+2026-12-05T17:58:52.9414340Z   UDID: F72A1C33-722F-4032-A003-D12F78D105EF
+2026-12-05T17:58:52.9414910Z ##[endgroup]
+2026-12-05T18:01:18.0787310Z LOCAL_CONTROL 2026-12-05 18:01:18.070589+00:00 "GET /begin HTTP/1.1" 200 -
+2026-12-05T18:01:33.3016860Z LOCAL_CONTROL 2026-12-05 18:01:33.289030+00:00 "GET /end HTTP/1.1" 200 -
+2026-12-05T18:03:12.0957980Z Command line invocation:
+2026-12-05T18:03:12.0985430Z     /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/_temp/followup21-project/Afterlight.xcodeproj -scheme Afterlight -destination "platform=iOS Simulator,id=F72A1C33-722F-4032-A003-D12F78D105EF" -derivedDataPath /Users/runner/work/_temp/followup21-derived -parallel-testing-enabled NO -resultBundlePath followup21-output/Offline.xcresult CODE_SIGNING_ALLOWED=NO
+2026-12-05T18:03:12.1006000Z 
+2026-12-05T18:03:12.1006180Z Build settings from command line:
+2026-12-05T18:03:12.1007050Z     CODE_SIGNING_ALLOWED = NO
+2026-12-05T18:03:12.1007260Z 
+2026-12-05T18:03:12.1007400Z Writing result bundle at path:
+2026-12-05T18:03:12.1007870Z 	/Users/runner/work/productive-ui/productive-ui/followup21-output/Offline.xcresult
+2026-12-05T18:03:12.1008400Z 
+2026-12-05T18:03:12.1008830Z --- xcodebuild: WARNING: Using the first of multiple matching destinations:
+2026-12-05T18:03:12.1009750Z { platform:iOS Simulator, arch:arm64, id:F72A1C33-722F-4032-A003-D12F78D105EF, OS:26.5, name:Followup21Offline }
+2026-12-05T18:03:12.1010430Z { platform:iOS Simulator, arch:x86_64, id:F72A1C33-722F-4032-A003-D12F78D105EF, OS:26.5, name:Followup21Offline }
+2026-12-05T18:03:12.1011340Z 2026-12-05 18:00:35.789791+0000 AfterlightUITests-Runner[8412:31648] [Default] Running tests...
+2026-12-05T18:03:12.1013590Z objc[8412]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109074310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108048398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-05T18:03:12.1016170Z     t =      nans Interface orientation changed to Portrait
+2026-12-05T18:03:12.1016950Z Test Suite 'All tests' started at 2026-12-05 18:00:46.798.
+2026-12-05T18:03:12.1017440Z Test Suite 'AfterlightUITests.xctest' started at 2026-12-05 18:00:46.799.
+2026-12-05T18:03:12.1029340Z Test Suite 'Followup21OfflineUITests' started at 2026-12-05 18:00:46.800.
+2026-12-05T18:03:12.1030080Z Test Case '-[AfterlightUITests.Followup21OfflineUITests testShortOfflineSaveReopen]' started.
+2026-12-05T18:03:12.1040470Z     t =     0.00s Start Test at 2026-12-05 18:00:46.803
+2026-12-05T18:03:12.1063480Z     t =     1.30s Set Up
+2026-12-05T18:03:12.1064160Z COLD21_OFFLINE_REQUEST method=HEAD unavailable=false timeout=15.0
+2026-12-05T18:03:12.1073970Z COLD21_OFFLINE_PROBE online-baseline 2026-12-05 18:00:48 +0000 response=Optional(<NSHTTPURLResponse: 0x107ec2820> { URL: https://www.apple.com/ } { Status Code: 200, Headers {
+2026-12-05T18:03:12.1074750Z     "Accept-Ranges" =     (
+2026-12-05T18:03:12.1078760Z         bytes
+2026-12-05T18:03:12.1079220Z     );
+2026-12-05T18:03:12.1079710Z     "Cache-Control" =     (
+2026-12-05T18:03:12.1082810Z         "max-age=320"
+2026-12-05T18:03:12.1083480Z     );
+2026-12-05T18:03:12.1083770Z     "Content-Encoding" =     (
+2026-12-05T18:03:12.1084470Z         gzip
+2026-12-05T18:03:12.1084780Z     );
+2026-12-05T18:03:12.1093130Z     "Content-Length" =     (
+2026-12-05T18:03:12.1094000Z         42628
+2026-12-05T18:03:12.1097930Z     );
+2026-12-05T18:03:12.1098440Z     "Content-Type" =     (
+2026-12-05T18:03:12.1098870Z         "text/html; charset=utf-8"
+2026-12-05T18:03:12.1099580Z     );
+2026-12-05T18:03:12.1099860Z     Date =     (
+2026-12-05T18:03:12.1100230Z         "Sat, 05 Dec 2026 18:00:49 GMT"
+2026-12-05T18:03:12.1100600Z     );
+2026-12-05T18:03:12.1103580Z     Expires =     (
+2026-12-05T18:03:12.1103940Z         "Sat, 05 Dec 2026 18:06:09 GMT"
+2026-12-05T18:03:12.1104440Z     );
+2026-12-05T18:03:12.1105180Z     Server =     (
+2026-12-05T18:03:12.1105460Z         Apple
+2026-12-05T18:03:12.1105960Z     );
+2026-12-05T18:03:12.1106120Z     "Set-Cookie" =     (
+2026-12-05T18:03:12.1106590Z         "geo=US; path=/; domain=.apple.com"
+2026-12-05T18:03:12.1106890Z     );
+2026-12-05T18:03:12.1107520Z     "Strict-Transport-Security" =     (
+2026-12-05T18:03:12.1107870Z         "max-age=31536000; includeSubdomains; preload"
+2026-12-05T18:03:12.1108500Z     );
+2026-12-05T18:03:12.1108760Z     Vary =     (
+2026-12-05T18:03:12.1109180Z         "Accept-Encoding"
+2026-12-05T18:03:12.1109440Z     );
+2026-12-05T18:03:12.1109860Z     "content-security-policy" =     (
+2026-12-05T18:03:12.1117070Z         "default-src 'self' blob: data: *.akamaized.net *.apple.com *.apple-mapkit.com *.cdn-apple.com *.organicfruitapps.com; child-src blob: mailto: embed.music.apple.com embed.podcasts.apple.com https://recyclingprogram.apple.com https://smb.apple.com https://nova.apple.com swdlp.apple.com www.apple.com www.instagram.com platform.twitter.com www.youtube-nocookie.com; img-src 'unsafe-inline' blob: data: *.apple.com *.apple-mapkit.com *.cdn-apple.com *.mzstatic.com; script-src 'unsafe-inline' 'unsafe-eval' blob: *.apple.com *.apple-mapkit.com www.instagram.com platform.twitter.com; style-src 'unsafe-inline' *.apple.com"
+2026-12-05T18:03:12.1119140Z     );
+2026-12-05T18:03:12.1119560Z     "referrer-policy" =     (
+2026-12-05T18:03:12.1119960Z         "no-referrer-when-downgrade"
+2026-12-05T18:03:12.1120390Z     );
+2026-12-05T18:03:12.1120690Z     "x-content-type-options" =     (
+2026-12-05T18:03:12.1121400Z         nosniff
+2026-12-05T18:03:12.1121720Z     );
+2026-12-05T18:03:12.1121980Z     "x-frame-options" =     (
+2026-12-05T18:03:12.1125120Z         SAMEORIGIN
+2026-12-05T18:03:12.1132680Z     );
+2026-12-05T18:03:12.1133250Z     "x-xss-protection" =     (
+2026-12-05T18:03:12.1133670Z         "1; mode=block"
+2026-12-05T18:03:12.1134120Z     );
+2026-12-05T18:03:12.1134450Z } }) error=nil
+2026-12-05T18:03:12.1134750Z     t =     1.68s Open com.productiveui.afterlight
+2026-12-05T18:03:12.1135310Z     t =     1.68s     Launch com.productiveui.afterlight
+2026-12-05T18:03:12.1216190Z 2026-12-05 18:00:50.754 xcodebuild[6405:25380] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-05T18:03:12.1217330Z 2026-12-05 18:00:50.755 xcodebuild[6405:25380] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-05T18:03:12.1218010Z     t =     9.92s         Setting up automation session
+2026-12-05T18:03:12.1218380Z     t =    10.52s         Wait for com.productiveui.afterlight to idle
+2026-12-05T18:03:12.1219550Z     t =    13.05s Find the Target Application 'com.productiveui.afterlight'
+2026-12-05T18:03:12.1220010Z     t =    13.62s Added attachment named 'offline-00-empty'
+2026-12-05T18:03:12.1220870Z     t =    13.62s Requesting snapshot of accessibility hierarchy for app with pid 9013
+2026-12-05T18:03:12.1221510Z     t =    13.90s Requesting snapshot of accessibility hierarchy for app with pid 9013
+2026-12-05T18:03:12.1222210Z     t =    13.98s Added attachment named 'offline-00-empty-accessibility'
+2026-12-05T18:03:12.1222830Z     t =    13.98s Requesting snapshot of accessibility hierarchy for app with pid 9013
+2026-12-05T18:03:12.1223770Z     t =    14.12s Requesting snapshot of accessibility hierarchy for app with pid 9013
+2026-12-05T18:03:12.1224420Z COLD21_OFFLINE_SNAPSHOT offline-00-empty 2026-12-05 18:01:00 +0000
+2026-12-05T18:03:12.1239380Z Attributes: Application, 0x115adfe80, pid: 9013, label: '餘光'
+2026-12-05T18:03:12.1240150Z Element subtree:
+2026-12-05T18:03:12.1241040Z  →Application, 0x115adfe80, pid: 9013, label: '餘光'
+2026-12-05T18:03:12.1652360Z     Window (Main), 0x104dff340, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1661580Z       Other, 0x10842c000, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1662390Z         Other, 0x10842c140, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1662840Z           Other, 0x10842c280, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1666050Z             Other, 0x10842c3c0, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1666630Z               Other, 0x10842c500, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1667370Z                 NavigationBar, 0x10842c640, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '餘光'
+2026-12-05T18:03:12.1667910Z                   StaticText, 0x10842c780, {{184.0, 73.7}, {34.0, 20.7}}, label: '餘光'
+2026-12-05T18:03:12.1669060Z                 Other, 0x10842c8c0, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1669790Z                   Other, 0x10842ca00, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1670120Z                     Other, 0x10842cb40, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1670420Z                       Other, 0x10842cc80, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1670760Z                         ScrollView, 0x10842cdc0, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1671270Z                           Other, 0x10842cf00, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1671600Z                             Other, 0x10842d040, {{0.0, 0.0}, {402.0, 170.8}}
+2026-12-05T18:03:12.1671950Z                           Other, 0x10842d180, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1672600Z                           Other, 0x10842d2c0, {{0.0, 116.0}, {402.0, 724.0}}
+2026-12-05T18:03:12.1688460Z                             StaticText, 0x10842d400, {{24.0, 168.0}, {235.0, 87.3}}, label: '把看展的餘韻，
+2026-12-05T18:03:12.1690980Z 留在這裡。'
+2026-12-05T18:03:12.1691660Z                             StaticText, 0x10842d540, {{24.0, 317.3}, {232.7, 20.3}}, label: '展覽、作品，還有當下的想法。'
+2026-12-05T18:03:12.1696250Z                             Button, 0x10842d680, {{24.0, 761.7}, {354.0, 54.3}}, identifier: 'add-visit', label: '記下第一場展覽'
+2026-12-05T18:03:12.1697920Z                               Image, 0x10842d7c0, {{130.7, 781.7}, {14.3, 14.3}}, identifier: 'plus', label: '加號'
+2026-12-05T18:03:12.1698730Z                               StaticText, 0x10842d900, {{24.0, 761.7}, {354.0, 54.3}}, label: '記下第一場展覽'
+2026-12-05T18:03:12.1699670Z                           Other, 0x10842da40, {{369.0, 116.0}, {30.0, 696.0}}, label: '垂直捲軸, 1頁', value: 0%
+2026-12-05T18:03:12.1700080Z                             Other, 0x10842db80, {{396.0, 119.0}, {3.0, 690.0}}
+2026-12-05T18:03:12.1700650Z                           Other, 0x10842dcc0, {{369.0, 116.0}, {30.0, 696.0}}, label: '垂直捲軸, 1頁', value: 0%
+2026-12-05T18:03:12.1701200Z                             Other, 0x10842de00, {{396.0, 119.0}, {3.0, 690.0}}
+2026-12-05T18:03:12.1701840Z                 Other, 0x10842df40, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1702840Z                   Other, 0x10842e080, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1707080Z Path to element:
+2026-12-05T18:03:12.1707720Z  →Application, 0x115adfe80, pid: 9013, label: '餘光'
+2026-12-05T18:03:12.1708180Z Query chain:
+2026-12-05T18:03:12.1708700Z  →Find: Target Application 'com.productiveui.afterlight'
+2026-12-05T18:03:12.1709090Z   Output: {
+2026-12-05T18:03:12.1709590Z     Application, 0x10842e1c0, pid: 9013, label: '餘光'
+2026-12-05T18:03:12.1709820Z   }
+2026-12-05T18:03:12.1709900Z 
+2026-12-05T18:03:12.1709980Z     t =    14.17s Tap "add-visit" Button
+2026-12-05T18:03:12.1710540Z     t =    14.17s     Wait for com.productiveui.afterlight to idle
+2026-12-05T18:03:12.1711110Z     t =    14.18s     Find the "add-visit" Button
+2026-12-05T18:03:12.1711410Z     t =    14.23s     Check for interrupting elements affecting "add-visit" Button
+2026-12-05T18:03:12.1712090Z     t =    14.29s     Synthesize event
+2026-12-05T18:03:12.1712330Z     t =    14.75s     Wait for com.productiveui.afterlight to idle
+2026-12-05T18:03:12.1712930Z     t =    15.40s Find the Target Application 'com.productiveui.afterlight'
+2026-12-05T18:03:12.1713500Z     t =    15.97s Added attachment named 'offline-00-form'
+2026-12-05T18:03:12.1713960Z     t =    15.97s Requesting snapshot of accessibility hierarchy for app with pid 9013
+2026-12-05T18:03:12.1714780Z     t =    16.30s Requesting snapshot of accessibility hierarchy for app with pid 9013
+2026-12-05T18:03:12.1715470Z     t =    16.42s Added attachment named 'offline-00-form-accessibility'
+2026-12-05T18:03:12.1716250Z     t =    16.42s Requesting snapshot of accessibility hierarchy for app with pid 9013
+2026-12-05T18:03:12.1716800Z     t =    16.76s Requesting snapshot of accessibility hierarchy for app with pid 9013
+2026-12-05T18:03:12.1717180Z COLD21_OFFLINE_SNAPSHOT offline-00-form 2026-12-05 18:01:03 +0000
+2026-12-05T18:03:12.1717820Z Attributes: Application, 0x1087b3ac0, pid: 9013, label: '餘光'
+2026-12-05T18:03:12.1718120Z Element subtree:
+2026-12-05T18:03:12.1718370Z  →Application, 0x1087b3ac0, pid: 9013, label: '餘光'
+2026-12-05T18:03:12.1718640Z     Window (Main), 0x1087b3c00, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1718910Z       Other, 0x1087b3d40, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1719150Z         Other, 0x1087b3e80, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1719460Z           Other, 0x1087b8000, {{-402.0, -874.0}, {1206.0, 2622.0}}
+2026-12-05T18:03:12.1719750Z           Other, 0x1087b8140, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1720040Z             Other, 0x1087b8280, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1720460Z               Other, 0x1087b83c0, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1720880Z                 NavigationBar, 0x1087b8500, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '餘光'
+2026-12-05T18:03:12.1721390Z                   StaticText, 0x1087b8640, {{184.0, 73.7}, {34.0, 20.7}}, label: '餘光'
+2026-12-05T18:03:12.1721780Z                 Other, 0x1087b8780, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1722090Z                   Other, 0x1087b88c0, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1722580Z                     Other, 0x1087b8a00, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1722870Z                       Other, 0x1087b8b40, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1723190Z                         ScrollView, 0x1087b8c80, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1723480Z                           Other, 0x1087b8dc0, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1723790Z                             Other, 0x1087b8f00, {{0.0, 0.0}, {402.0, 170.8}}
+2026-12-05T18:03:12.1724080Z                           Other, 0x1087b9040, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1724800Z                           Other, 0x1087b9180, {{0.0, 116.0}, {402.0, 724.0}}
+2026-12-05T18:03:12.1725720Z                             StaticText, 0x1087b92c0, {{24.0, 168.0}, {235.0, 87.3}}, label: '把看展的餘韻，
+2026-12-05T18:03:12.1726420Z 留在這裡。'
+2026-12-05T18:03:12.1726890Z                             StaticText, 0x1087b9400, {{24.0, 317.3}, {232.7, 20.3}}, label: '展覽、作品，還有當下的想法。'
+2026-12-05T18:03:12.1731480Z                             Button, 0x1087b9540, {{24.0, 761.7}, {354.0, 54.3}}, identifier: 'add-visit', label: '記下第一場展覽'
+2026-12-05T18:03:12.1732390Z                               Image, 0x1087b9680, {{130.7, 781.7}, {14.3, 14.3}}, identifier: 'plus', label: '加號'
+2026-12-05T18:03:12.1733640Z                               StaticText, 0x1087b97c0, {{24.0, 761.7}, {354.0, 54.3}}, label: '記下第一場展覽'
+2026-12-05T18:03:12.1734350Z                           Other, 0x1087b9900, {{369.0, 116.0}, {30.0, 696.0}}, label: '垂直捲軸, 1頁', value: 0%
+2026-12-05T18:03:12.1734910Z                             Other, 0x1087b9a40, {{396.0, 119.0}, {3.0, 690.0}}
+2026-12-05T18:03:12.1735620Z                           Other, 0x1087b9b80, {{369.0, 116.0}, {30.0, 696.0}}, label: '垂直捲軸, 1頁', value: 0%
+2026-12-05T18:03:12.1736800Z                             Other, 0x1087b9cc0, {{396.0, 119.0}, {3.0, 690.0}}
+2026-12-05T18:03:12.1737460Z                 Other, 0x1087b9e00, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1737870Z                   Other, 0x1087b9f40, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1738250Z       Other, 0x1087ba080, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1738740Z         Other, 0x1087ba1c0, {{-402.0, -874.0}, {1206.0, 2622.0}}
+2026-12-05T18:03:12.1739220Z         Other, 0x1087ba300, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1739510Z           Other, 0x1087ba440, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1739940Z             Other, 0x1087ba580, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1740380Z               Other, 0x1087ba6c0, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1740790Z                 Other, 0x1087ba800, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1741490Z                   Other, 0x1087ba940, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1742170Z                     NavigationBar, 0x1087baa80, {{0.0, 78.0}, {402.0, 54.0}}, identifier: '展覽手記'
+2026-12-05T18:03:12.1743080Z                       Other, 0x1087babc0, {{20.0, 82.0}, {36.0, 36.0}}, identifier: 'close-editor', label: '稍後'
+2026-12-05T18:03:12.1743600Z                         Other, 0x1087bad00, {{20.0, 82.0}, {36.0, 36.0}}
+2026-12-05T18:03:12.1744370Z                           Button, 0x1087bae40, {{24.7, 82.0}, {26.7, 36.0}}, identifier: 'close-editor', label: '稍後'
+2026-12-05T18:03:12.1744940Z                       StaticText, 0x1087baf80, {{167.0, 89.7}, {67.7, 20.7}}, label: '展覽手記'
+2026-12-05T18:03:12.1745870Z                       Other, 0x1087bb0c0, {{346.0, 82.0}, {36.0, 36.0}}, identifier: 'save-record', label: '儲存'
+2026-12-05T18:03:12.1746450Z                         Other, 0x1087bb200, {{346.0, 82.0}, {36.0, 36.0}}
+2026-12-05T18:03:12.1747160Z                           Button, 0x1087bb340, {{350.0, 82.0}, {28.0, 36.0}}, identifier: 'save-record', label: '儲存', Selected
+2026-12-05T18:03:12.1747680Z                     Other, 0x1087bb480, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1748270Z                       Other, 0x1087bb5c0, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1748850Z                         Other, 0x1087bb700, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1749680Z                           Other, 0x1087bb840, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1750510Z                             Button, 0x1087bb980, {{32.0, 164.0}, {338.0, 28.3}}, identifier: 'details-toggle', label: '展覽資料'
+2026-12-05T18:03:12.1751240Z                               StaticText, 0x1087bbac0, {{32.0, 164.0}, {338.0, 28.3}}, identifier: 'details-toggle', label: '展覽資料'
+2026-12-05T18:03:12.1751800Z                               Image, 0x1087bbc00, {{358.8, 175.8}, {12.0, 7.0}}, identifier: 'expanded'
+2026-12-05T18:03:12.1752370Z                             ScrollView, 0x1087bbd40, {{32.0, 192.3}, {338.0, 212.3}}
+2026-12-05T18:03:12.1753100Z                               Other, 0x1087bbe80, {{32.0, 192.3}, {338.0, 212.3}}
+2026-12-05T18:03:12.1753540Z                                 StaticText, 0x1087bc000, {{32.0, 204.3}, {59.7, 18.0}}, label: '展覽名稱'
+2026-12-05T18:03:12.1754780Z                                 TextField, 0x1087bc140, {{32.0, 230.3}, {338.0, 23.0}}, identifier: 'title-field', placeholderValue: '展覽名稱'
+2026-12-05T18:03:12.1755720Z                                   Other, 0x1087bc280, {{32.0, 238.8}, {338.0, 11.5}}, label: '水平捲軸, 1頁', value: 0%
+2026-12-05T18:03:12.1756230Z                                     Other, 0x1087bc3c0, {{35.0, 247.3}, {332.0, 3.0}}
+2026-12-05T18:03:12.1756760Z                                 StaticText, 0x1087bc500, {{32.0, 271.3}, {30.0, 18.0}}, label: '地點'
+2026-12-05T18:03:12.1757430Z                                 TextField, 0x1087bc640, {{32.0, 297.3}, {338.0, 23.0}}, identifier: 'place-field', placeholderValue: '地點'
+2026-12-05T18:03:12.1758900Z                                   Other, 0x1087bc780, {{32.0, 305.8}, {338.0, 11.5}}, label: '水平捲軸, 1頁', value: 0%
+2026-12-05T18:03:12.1759280Z                                     Other, 0x1087bc8c0, {{35.0, 314.3}, {332.0, 3.0}}
+2026-12-05T18:03:12.1759900Z                                 StaticText, 0x1087bca00, {{32.0, 338.3}, {59.7, 18.0}}, label: '看展日期'
+2026-12-05T18:03:12.1760830Z                                 DatePicker, 0x1087bcb40, {{32.0, 364.3}, {148.7, 34.3}}, identifier: 'visit-date', label: '看展日期'
+2026-12-05T18:03:12.1761460Z                                   Button, 0x1087bcc80, {{32.0, 364.3}, {148.7, 34.3}}, label: '日期選擇器', value: 2026年12月5日
+2026-12-05T18:03:12.1762150Z                               Other, 0x1087bcdc0, {{337.0, 192.3}, {30.0, 212.3}}, label: '垂直捲軸, 1頁', value: 0%
+2026-12-05T18:03:12.1762660Z                                 Other, 0x1087bcf00, {{364.0, 394.7}, {3.0, 7.0}}
+2026-12-05T18:03:12.1763320Z                               Other, 0x1087bd040, {{337.0, 192.3}, {30.0, 212.3}}, label: '垂直捲軸, 1頁', value: 0%
+2026-12-05T18:03:12.1763700Z                                 Other, 0x1087bd180, {{364.0, 394.7}, {3.0, 7.0}}
+2026-12-05T18:03:12.1764430Z                             TextView, 0x1087bd2c0, {{16.0, 432.7}, {370.0, 391.3}}, identifier: 'note-field', label: '心得'
+2026-12-05T18:03:12.1771470Z                               Other, 0x1087bd400, {{353.0, 432.7}, {30.0, 379.3}}, label: '垂直捲軸, 1頁', value: 0%
+2026-12-05T18:03:12.1771840Z                                 Other, 0x1087bd540, {{380.0, 764.0}, {3.0, 57.0}}
+2026-12-05T18:03:12.1772790Z                               Other, 0x1087bd680, {{28.0, 791.0}, {346.0, 30.0}}, label: '水平捲軸, 1頁', value: 0%
+2026-12-05T18:03:12.1773280Z                                 Other, 0x1087bd7c0, {{19.0, 818.0}, {364.0, 3.0}}
+2026-12-05T18:03:12.1774120Z                             StaticText, 0x1087bd900, {{32.0, 448.7}, {131.3, 20.3}}, label: '寫下此刻的想法…'
+2026-12-05T18:03:12.1774580Z                     Other, 0x1087bda40, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1775000Z                       Other, 0x1087bdb80, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1775460Z Path to element:
+2026-12-05T18:03:12.1775770Z  →Application, 0x1087b3ac0, pid: 9013, label: '餘光'
+2026-12-05T18:03:12.1776060Z Query chain:
+2026-12-05T18:03:12.1776510Z  →Find: Target Application 'com.productiveui.afterlight'
+2026-12-05T18:03:12.1777050Z   Output: {
+2026-12-05T18:03:12.1777350Z     Application, 0x1087bdcc0, pid: 9013, label: '餘光'
+2026-12-05T18:03:12.1777660Z   }
+2026-12-05T18:03:12.1777730Z 
+2026-12-05T18:03:12.1777920Z     t =    16.85s Waiting 8.0s for "title-field" TextField to exist
+2026-12-05T18:03:12.1778430Z     t =    17.89s     Checking `Expect predicate `existsNoRetry == 1` for object "title-field" TextField`
+2026-12-05T18:03:12.1778920Z     t =    17.89s         Checking existence of `"title-field" TextField`
+2026-12-05T18:03:12.1779200Z     t =    17.96s Tap "title-field" TextField
+2026-12-05T18:03:12.1779470Z     t =    17.96s     Wait for com.productiveui.afterlight to idle
+2026-12-05T18:03:12.1779750Z     t =    17.96s     Find the "title-field" TextField
+2026-12-05T18:03:12.1780070Z     t =    18.02s     Check for interrupting elements affecting "title-field" TextField
+2026-12-05T18:03:12.1780730Z     t =    18.08s     Synthesize event
+2026-12-05T18:03:12.1780980Z     t =    18.39s     Wait for com.productiveui.afterlight to idle
+2026-12-05T18:03:12.1781360Z     t =    21.86s Type '離線雨記21' into "title-field" TextField
+2026-12-05T18:03:12.1781650Z     t =    21.86s     Wait for com.productiveui.afterlight to idle
+2026-12-05T18:03:12.1781930Z     t =    21.87s     Find the "title-field" TextField
+2026-12-05T18:03:12.1782240Z     t =    22.23s     Check for interrupting elements affecting "title-field" TextField
+2026-12-05T18:03:12.1782550Z     t =    22.34s     Synthesize event
+2026-12-05T18:03:12.1782790Z     t =    22.66s     Wait for com.productiveui.afterlight to idle
+2026-12-05T18:03:12.1783050Z     t =    22.88s Tap "write-note" Button
+2026-12-05T18:03:12.1783560Z     t =    22.88s     Wait for com.productiveui.afterlight to idle
+2026-12-05T18:03:12.1783840Z     t =    22.92s     Find the "write-note" Button
+2026-12-05T18:03:12.1784150Z     t =    23.12s     Check for interrupting elements affecting "write-note" Button
+2026-12-05T18:03:12.1784440Z     t =    23.27s     Synthesize event
+2026-12-05T18:03:12.1785750Z     t =    23.61s     Wait for com.productiveui.afterlight to idle
+2026-12-05T18:03:12.1786050Z     t =    24.47s Waiting 8.0s for "note-field" TextView to exist
+2026-12-05T18:03:12.1786450Z     t =    25.50s     Checking `Expect predicate `existsNoRetry == 1` for object "note-field" TextView`
+2026-12-05T18:03:12.1786850Z     t =    25.51s         Checking existence of `"note-field" TextView`
+2026-12-05T18:03:12.1787510Z 2026-12-05 18:01:12.540516+0000 AfterlightUITests-Runner[8412:32153] [connection] nw_socket_handle_socket_event [C2.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-05T18:03:12.1821390Z 2026-12-05 18:01:12.541030+0000 AfterlightUITests-Runner[8412:32153] [connection] nw_endpoint_flow_failed_with_error [C2.1.1 ::1.49731 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-05T18:03:12.1822250Z COLD21_OFFLINE_CONTROL begin 2026-12-05 18:01:18 +0000 error=nil
+2026-12-05T18:03:12.1822590Z COLD21_OFFLINE_REQUEST method=HEAD unavailable=true timeout=3.0
+2026-12-05T18:03:12.1823070Z 2026-12-05 18:01:18.079776+0000 AfterlightUITests-Runner[8412:33467] [Default] Connection 3: received failure notification
+2026-12-05T18:03:12.1823710Z 2026-12-05 18:01:18.079953+0000 AfterlightUITests-Runner[8412:33467] [Default] Connection 3: failed to connect 1:50, reason -1
+2026-12-05T18:03:12.1824320Z 2026-12-05 18:01:18.080030+0000 AfterlightUITests-Runner[8412:33467] [Default] Connection 3: encountered error(1:50)
+2026-12-05T18:03:12.1825080Z 2026-12-05 18:01:18.080789+0000 AfterlightUITests-Runner[8412:33467] [Default] Task <18FF8EDA-8AEE-492A-9AB1-7AB0C338AD43>.<1> HTTP load failed, 0/0 bytes (error code: -1009 [1:50])
+2026-12-05T18:03:12.1827560Z 2026-12-05 18:01:18.245237+0000 AfterlightUITests-Runner[8412:33468] [Default] Task <18FF8EDA-8AEE-492A-9AB1-7AB0C338AD43>.<1> finished with error [-1009] Error Domain=NSURLErrorDomain Code=-1009 "The Internet connection appears to be offline." UserInfo={_kCFStreamErrorCodeKey=50, NSUnderlyingError=0x10855e4c0 {Error Domain=kCFErrorDomainCFNetwork Code=-1009 "(null)" UserInfo={_kCFStreamErrorDomainKey=1, _kCFStreamErrorCodeKey=50, _NSURLErrorNWResolutionReportKey=Resolved 0 endpoints in 1ms using unknown from cache, _NSURLErrorNWPathKey=unsatisfied (No network route)}}, _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <18FF8EDA-8AEE-492A-9AB1-7AB0C338AD43>.<1>, _NSURLErrorRelatedURLSessionTaskErrorKey=(
+2026-12-05T18:03:12.1829700Z     "LocalDataTask <18FF8EDA-8AEE-492A-9AB1-7AB0C338AD43>.<1>"
+2026-12-05T18:03:12.1830450Z ), NSLocalizedDescription=The Internet connection appears to be offline., NSErrorFailingURLStringKey=https://www.apple.com/, NSErrorFailingURLKey=https://www.apple.com/, _kCFStreamErrorDomainKey=1}
+2026-12-05T18:03:12.1832810Z COLD21_OFFLINE_PROBE before-write 2026-12-05 18:01:18 +0000 response=nil error=Optional(Error Domain=NSURLErrorDomain Code=-1009 "The Internet connection appears to be offline." UserInfo={_kCFStreamErrorCodeKey=50, NSUnderlyingError=0x10855e4c0 {Error Domain=kCFErrorDomainCFNetwork Code=-1009 "(null)" UserInfo={_kCFStreamErrorDomainKey=1, _kCFStreamErrorCodeKey=50, _NSURLErrorNWResolutionReportKey=Resolved 0 endpoints in 1ms using unknown from cache, _NSURLErrorNWPathKey=unsatisfied (No network route)}}, _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <18FF8EDA-8AEE-492A-9AB1-7AB0C338AD43>.<1>, _NSURLErrorRelatedURLSessionTaskErrorKey=(
+2026-12-05T18:03:12.1835320Z     "LocalDataTask <18FF8EDA-8AEE-492A-9AB1-7AB0C338AD43>.<1>"
+2026-12-05T18:03:12.1836030Z ), NSLocalizedDescription=The Internet connection appears to be offline., NSErrorFailingURLStringKey=https://www.apple.com/, NSErrorFailingURLKey=https://www.apple.com/, _kCFStreamErrorDomainKey=1})
+2026-12-05T18:03:12.1838060Z     t =    31.48s Type 'OFFLINE21。斷線時記下的雨，...' into "note-field" TextView
+2026-12-05T18:03:12.1838400Z     t =    31.48s     Wait for com.productiveui.afterlight to idle
+2026-12-05T18:03:12.1838690Z     t =    31.49s     Find the "note-field" TextView
+2026-12-05T18:03:12.1839000Z     t =    31.76s     Check for interrupting elements affecting "note-field" TextView
+2026-12-05T18:03:12.1839310Z     t =    31.90s     Synthesize event
+2026-12-05T18:03:12.1839560Z     t =    32.56s     Wait for com.productiveui.afterlight to idle
+2026-12-05T18:03:12.1839840Z     t =    32.56s Find the "note-field" TextView
+2026-12-05T18:03:12.1840130Z     t =    32.66s Find the Target Application 'com.productiveui.afterlight'
+2026-12-05T18:03:12.1840470Z     t =    32.94s Added attachment named 'offline-01-entered'
+2026-12-05T18:03:12.1840820Z     t =    32.94s Requesting snapshot of accessibility hierarchy for app with pid 9013
+2026-12-05T18:03:12.1841250Z     t =    33.60s Requesting snapshot of accessibility hierarchy for app with pid 9013
+2026-12-05T18:03:12.1841630Z     t =    33.78s Added attachment named 'offline-01-entered-accessibility'
+2026-12-05T18:03:12.1842020Z     t =    33.78s Requesting snapshot of accessibility hierarchy for app with pid 9013
+2026-12-05T18:03:12.1842430Z     t =    34.42s Requesting snapshot of accessibility hierarchy for app with pid 9013
+2026-12-05T18:03:12.1842820Z COLD21_OFFLINE_SNAPSHOT offline-01-entered 2026-12-05 18:01:20 +0000
+2026-12-05T18:03:12.1843230Z Attributes: Application, 0x116fb8640, pid: 9013, label: '餘光'
+2026-12-05T18:03:12.1843480Z Element subtree:
+2026-12-05T18:03:12.1843690Z  →Application, 0x116fb8640, pid: 9013, label: '餘光'
+2026-12-05T18:03:12.1843960Z     Window (Main), 0x116fb8780, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1844230Z       Other, 0x116fb88c0, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1844480Z         Other, 0x116fb8a00, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1844740Z           Other, 0x116fb8b40, {{-402.0, -874.0}, {1206.0, 2622.0}}
+2026-12-05T18:03:12.1845020Z           Other, 0x116fb8c80, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1845280Z             Other, 0x116fb8dc0, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1845530Z               Other, 0x116fb8f00, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1845920Z                 NavigationBar, 0x116fb9040, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '餘光'
+2026-12-05T18:03:12.1846350Z                   StaticText, 0x116fb9180, {{184.0, 73.7}, {34.0, 20.7}}, label: '餘光'
+2026-12-05T18:03:12.1846830Z                   Other, 0x116fb92c0, {{346.0, 66.0}, {36.0, 36.0}}, identifier: 'add-visit', label: '新增展覽'
+2026-12-05T18:03:12.1847200Z                     Other, 0x116fb9400, {{346.0, 66.0}, {36.0, 36.0}}
+2026-12-05T18:03:12.1847640Z                       Button, 0x116fb9540, {{350.3, 66.0}, {27.3, 36.0}}, identifier: 'add-visit', label: '新增展覽'
+2026-12-05T18:03:12.1848000Z                 Other, 0x116fb9680, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1848280Z                   Other, 0x116fb97c0, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1848540Z                     Other, 0x116fb9900, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1849700Z                       Other, 0x116fb9a40, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1850000Z                         ScrollView, 0x116fb9b80, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1850290Z                           Other, 0x116fb9cc0, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1850570Z                             Other, 0x116fb9e00, {{0.0, 0.0}, {402.0, 170.8}}
+2026-12-05T18:03:12.1850850Z                           Other, 0x116fb9f40, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1851120Z                           Other, 0x116fba080, {{0.0, 116.0}, {402.0, 134.0}}
+2026-12-05T18:03:12.1851640Z                             Button, 0x116fba1c0, {{23.5, 139.5}, {355.0, 87.0}}, identifier: 'resume-new-visit', label: '繼續寫、離線雨記21'
+2026-12-05T18:03:12.1852340Z                               Image, 0x116fba300, {{42.3, 159.7}, {16.0, 15.0}}, identifier: 'pencil.line', label: 'pencil.line'
+2026-12-05T18:03:12.1852850Z                               StaticText, 0x116fba440, {{42.3, 158.0}, {70.3, 18.0}}, label: '繼續寫'
+2026-12-05T18:03:12.1853300Z                               StaticText, 0x116fba580, {{42.0, 184.0}, {96.7, 24.0}}, label: '離線雨記21'
+2026-12-05T18:03:12.1853780Z                           Other, 0x116fba6c0, {{369.0, 116.0}, {30.0, 378.0}}, label: '垂直捲軸, 1頁', value: 0%
+2026-12-05T18:03:12.1854150Z                             Other, 0x116fba800, {{396.0, 363.0}, {3.0, 128.0}}
+2026-12-05T18:03:12.1854560Z                           Other, 0x116fba940, {{369.0, 116.0}, {30.0, 378.0}}, label: '垂直捲軸, 1頁', value: 0%
+2026-12-05T18:03:12.1854920Z                             Other, 0x116fbaa80, {{396.0, 363.0}, {3.0, 128.0}}
+2026-12-05T18:03:12.1855190Z                 Other, 0x116fbabc0, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1855460Z                   Other, 0x116fbad00, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1855720Z       Other, 0x116fbae40, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1855980Z         Other, 0x116fbaf80, {{-402.0, -874.0}, {1206.0, 2622.0}}
+2026-12-05T18:03:12.1856260Z         Other, 0x116fbb0c0, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1856510Z           Other, 0x116fbb200, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1856770Z             Other, 0x116fbb340, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1857030Z               Other, 0x116fbb480, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1857290Z                 Other, 0x116fbb5c0, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1857550Z                   Other, 0x116fbb700, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1857940Z                     NavigationBar, 0x116fbb840, {{0.0, 78.0}, {402.0, 54.0}}, identifier: '展覽手記'
+2026-12-05T18:03:12.1858720Z                       Other, 0x116fbb980, {{20.0, 82.0}, {36.0, 36.0}}, identifier: 'close-editor', label: '稍後'
+2026-12-05T18:03:12.1859670Z                         Other, 0x116fbbac0, {{20.0, 82.0}, {36.0, 36.0}}
+2026-12-05T18:03:12.1860260Z                           Button, 0x116fbbc00, {{24.7, 82.0}, {26.7, 36.0}}, identifier: 'close-editor', label: '稍後'
+2026-12-05T18:03:12.1861010Z                       StaticText, 0x116fbbd40, {{167.0, 89.7}, {67.7, 20.7}}, label: '展覽手記'
+2026-12-05T18:03:12.1861960Z                       Other, 0x116fbbe80, {{346.0, 82.0}, {36.0, 36.0}}, identifier: 'save-record', label: '儲存'
+2026-12-05T18:03:12.1868820Z                         Other, 0x116fc4000, {{346.0, 82.0}, {36.0, 36.0}}
+2026-12-05T18:03:12.1869380Z                           Button, 0x116fc4140, {{350.0, 82.0}, {28.0, 36.0}}, identifier: 'save-record', label: '儲存', Selected
+2026-12-05T18:03:12.1869770Z                     Other, 0x116fc4280, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1870050Z                       Other, 0x116fc43c0, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1870340Z                         Other, 0x116fc4500, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1870620Z                           Other, 0x116fc4640, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1871850Z                             TextView, 0x116fc4780, {{16.0, 148.0}, {370.0, 330.0}}, identifier: 'note-field', label: '心得', value: OFFLINE21。斷線時記下的雨，..., Keyboard Focused
+2026-12-05T18:03:12.1872610Z                               Other, 0x116fc48c0, {{16.0, 148.0}, {0.0, 0.0}}, identifier: '_UITextSelectionRangeAdjustmentContainerView'
+2026-12-05T18:03:12.1873180Z                                 Other, 0x116fc4a00, {{16.0, 148.0}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+2026-12-05T18:03:12.1873700Z                                   Other, 0x116fc4b40, {{8.8, 134.5}, {16.5, 16.5}}
+2026-12-05T18:03:12.1874020Z                                   Other, 0x116fc4c80, {{16.0, 148.0}, {2.0, 0.0}}
+2026-12-05T18:03:12.1874430Z                                 Other, 0x116fc4dc0, {{16.0, 148.0}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+2026-12-05T18:03:12.1875410Z                                   Other, 0x116fc4f00, {{8.8, 134.5}, {16.5, 16.5}}
+2026-12-05T18:03:12.1875760Z                                   Other, 0x116fc5040, {{16.0, 148.0}, {2.0, 0.0}}
+2026-12-05T18:03:12.1876260Z                               Other, 0x116fc5180, {{353.0, 148.0}, {30.0, 330.0}}, label: '垂直捲軸, 1頁', value: 0%
+2026-12-05T18:03:12.1876650Z                                 Other, 0x116fc52c0, {{380.0, 479.3}, {3.0, 57.0}}
+2026-12-05T18:03:12.1877200Z                               Other, 0x116fc5400, {{16.0, 445.0}, {370.0, 30.0}}, label: '水平捲軸, 1頁', value: 0%
+2026-12-05T18:03:12.1877620Z                                 Other, 0x116fc5540, {{19.0, 472.0}, {364.0, 3.0}}
+2026-12-05T18:03:12.1877920Z                     Other, 0x116fc5680, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1878230Z                       Other, 0x116fc57c0, {{0.0, 62.0}, {402.0, 812.0}}
+2026-12-05T18:03:12.1878570Z     Window, 0x116fc5900, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1878900Z       Other, 0x116fc5a40, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1879170Z         Other, 0x116fc5b80, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1879460Z         Other, 0x116fc5cc0, {{0.0, 494.0}, {402.0, 380.0}}
+2026-12-05T18:03:12.1879910Z           Toolbar, 0x116fc5e00, {{0.0, 494.0}, {402.0, 44.0}}, identifier: 'Toolbar', label: '工具列'
+2026-12-05T18:03:12.1880300Z             Other, 0x116fc5f40, {{0.0, 494.0}, {402.0, 44.0}}
+2026-12-05T18:03:12.1880650Z               Other, 0x116fc6080, {{16.0, 492.0}, {370.0, 48.0}}
+2026-12-05T18:03:12.1880950Z                 Other, 0x116fc61c0, {{16.0, 492.0}, {370.0, 48.0}}
+2026-12-05T18:03:12.1881240Z                   Other, 0x116fc6300, {{16.0, 492.0}, {0.0, 0.0}}
+2026-12-05T18:03:12.1881530Z                     Other, 0x116fc6440, {{16.0, 492.0}, {48.0, 48.0}}
+2026-12-05T18:03:12.1881830Z                       Other, 0x116fc6580, {{16.0, 492.0}, {48.0, 48.0}}
+2026-12-05T18:03:12.1882120Z                         Other, 0x116fc66c0, {{21.0, 497.0}, {38.0, 38.0}}
+2026-12-05T18:03:12.1882430Z                           Other, 0x116fc6800, {{21.0, 497.0}, {38.0, 38.0}}
+2026-12-05T18:03:12.1884610Z                             Button, 0x116fc6940, {{21.0, 497.0}, {38.0, 38.0}}, label: '草稿選項'
+2026-12-05T18:03:12.1885030Z                     Other, 0x116fc6a80, {{338.0, 492.0}, {48.0, 48.0}}
+2026-12-05T18:03:12.1885420Z                       Other, 0x116fc6bc0, {{338.0, 492.0}, {48.0, 48.0}}
+2026-12-05T18:03:12.1885750Z                         Other, 0x116fc6d00, {{343.0, 497.0}, {38.0, 38.0}}
+2026-12-05T18:03:12.1886120Z                           Other, 0x116fc6e40, {{343.0, 497.0}, {38.0, 38.0}}
+2026-12-05T18:03:12.1886630Z                             Button, 0x116fc6f80, {{343.0, 497.0}, {38.0, 38.0}}, identifier: 'hide-keyboard', label: '收起鍵盤'
+2026-12-05T18:03:12.1887090Z           Other, 0x116fc70c0, {{0.0, 538.0}, {402.0, 336.0}}, identifier: 'inputView'
+2026-12-05T18:03:12.1887460Z     Window, 0x116fc7200, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1887710Z       Other, 0x116fc7340, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1888010Z         Other, 0x116fc7480, {{0.0, 494.0}, {402.0, 380.0}}
+2026-12-05T18:03:12.1888580Z           Other, 0x116fc75c0, {{0.0, 494.0}, {402.0, 44.0}}
+2026-12-05T18:03:12.1888940Z           Other, 0x116fc7700, {{0.0, 538.0}, {402.0, 45.0}}, identifier: 'SystemInputAssistantView'
+2026-12-05T18:03:12.1889380Z             Other, 0x116fc7840, {{0.0, 538.0}, {402.0, 45.0}}
+2026-12-05T18:03:12.1889730Z               Other, 0x116fc7980, {{0.0, 538.0}, {402.0, 45.0}}, identifier: 'CenterPageView'
+2026-12-05T18:03:12.1890140Z                 Other, 0x116fc7ac0, {{0.0, -62.0}, {402.0, 1245.0}}
+2026-12-05T18:03:12.1890700Z                   ScrollView, 0x116fc7c00, {{0.0, 538.0}, {402.0, 45.0}}
+2026-12-05T18:03:12.1891050Z                 Other, 0x116fc7d40, {{0.0, 538.0}, {402.0, 45.0}}
+2026-12-05T18:03:12.1891380Z                   Other, 0x116fc7e80, {{0.0, 538.0}, {402.0, 45.0}}
+2026-12-05T18:03:12.1891890Z                     Other, 0x116fcc000, {{0.0, 538.0}, {402.0, 55.0}}
+2026-12-05T18:03:12.1892160Z                       Other, 0x116fcc140, {{0.0, 538.0}, {402.0, 55.0}}
+2026-12-05T18:03:12.1892490Z                         Other, 0x116fcc280, {{0.0, 538.0}, {357.0, 55.0}}
+2026-12-05T18:03:12.1892860Z                           CollectionView, 0x116fcc3c0, {{0.0, 538.0}, {357.0, 55.0}}
+2026-12-05T18:03:12.1893330Z                             Cell, 0x116fcc500, {{1.0, 538.0}, {41.0, 45.0}}, identifier: '我', label: '我, 我們的我'
+2026-12-05T18:03:12.1893690Z                               Other, 0x116fcc640, {{1.0, 538.0}, {41.0, 45.0}}
+2026-12-05T18:03:12.1894090Z                                 StaticText, 0x116fcc780, {{11.0, 542.0}, {21.0, 45.0}}, label: '我'
+2026-12-05T18:03:12.1894560Z                             Cell, 0x116fcc8c0, {{42.0, 538.0}, {41.0, 45.0}}, identifier: '你', label: '你, 你們的你'
+2026-12-05T18:03:12.1894930Z                               Other, 0x116fcca00, {{42.0, 538.0}, {41.0, 45.0}}
+2026-12-05T18:03:12.1895430Z                                 StaticText, 0x116fccb40, {{52.0, 542.0}, {21.0, 45.0}}, label: '你'
+2026-12-05T18:03:12.1896010Z                             Cell, 0x116fccc80, {{83.0, 538.0}, {41.0, 45.0}}, identifier: '這', label: '這, 這個的這'
+2026-12-05T18:03:12.1896460Z                               Other, 0x116fccdc0, {{83.0, 538.0}, {41.0, 45.0}}
+2026-12-05T18:03:12.1896840Z                                 StaticText, 0x116fccf00, {{93.0, 542.0}, {21.0, 45.0}}, label: '這'
+2026-12-05T18:03:12.1897320Z                             Cell, 0x116fcd040, {{124.0, 538.0}, {41.0, 45.0}}, identifier: '那', label: '那, 那麼的那'
+2026-12-05T18:03:12.1897680Z                               Other, 0x116fcd180, {{124.0, 538.0}, {41.0, 45.0}}
+2026-12-05T18:03:12.1898060Z                                 StaticText, 0x116fcd2c0, {{134.0, 542.0}, {21.0, 45.0}}, label: '那'
+2026-12-05T18:03:12.1898550Z                             Cell, 0x116fcd400, {{165.0, 538.0}, {41.0, 45.0}}, identifier: '他', label: '他, 男性的他'
+2026-12-05T18:03:12.1898920Z                               Other, 0x116fcd540, {{165.0, 538.0}, {41.0, 45.0}}
+2026-12-05T18:03:12.1899300Z                                 StaticText, 0x116fcd680, {{175.0, 542.0}, {21.0, 45.0}}, label: '他'
+2026-12-05T18:03:12.1899790Z                             Cell, 0x116fcd7c0, {{206.0, 538.0}, {41.0, 45.0}}, identifier: '有', label: '有, 沒有的有'
+2026-12-05T18:03:12.1900160Z                               Other, 0x116fcd900, {{206.0, 538.0}, {41.0, 45.0}}
+2026-12-05T18:03:12.1900540Z                                 StaticText, 0x116fcda40, {{216.0, 542.0}, {21.0, 45.0}}, label: '有'
+2026-12-05T18:03:12.1901030Z                             Cell, 0x116fcdb80, {{247.0, 538.0}, {59.0, 45.0}}, identifier: '因為', label: '因為, 因為的因，因為的為'
+2026-12-05T18:03:12.1901410Z                               Other, 0x116fcdcc0, {{247.0, 538.0}, {59.0, 45.0}}
+2026-12-05T18:03:12.1901810Z                                 StaticText, 0x116fcde00, {{257.0, 542.0}, {39.0, 45.0}}, label: '因為'
+2026-12-05T18:03:12.1902300Z                             Cell, 0x116fcdf40, {{306.0, 538.0}, {59.0, 45.0}}, identifier: '我們', label: '我們, 我們的我，我們的們'
+2026-12-05T18:03:12.1902800Z                               Other, 0x116fce080, {{306.0, 538.0}, {59.0, 45.0}}
+2026-12-05T18:03:12.1903200Z                                 StaticText, 0x116fce1c0, {{316.0, 542.0}, {39.0, 45.0}}, label: '我們'
+2026-12-05T18:03:12.1903630Z                         Button, 0x116fce300, {{357.0, 542.0}, {45.0, 45.0}}, label: '更多建議'
+2026-12-05T18:03:12.1903950Z           Other, 0x116fce440, {{0.0, 538.0}, {402.0, 336.0}}
+2026-12-05T18:03:12.1904210Z             Other, 0x116fce580, {{0.0, 538.0}, {402.0, 336.0}}
+2026-12-05T18:03:12.1904470Z               Other, 0x116fce6c0, {{0.0, 538.0}, {402.0, 336.0}}
+2026-12-05T18:03:12.1904730Z           Other, 0x116fce800, {{0.0, 583.0}, {402.0, 233.0}}
+2026-12-05T18:03:12.1904990Z             Keyboard, 0x116fce940, {{0.0, 583.0}, {402.0, 233.0}}
+2026-12-05T18:03:12.1905450Z               Other, 0x116fcea80, {{0.0, 583.0}, {402.0, 233.0}}
+2026-12-05T18:03:12.1905820Z                 Other, 0x116fcebc0, {{0.0, 583.0}, {402.0, 233.0}}, identifier: 'UIKeyboardLayoutStar Preview'
+2026-12-05T18:03:12.1906250Z                   Key, 0x116fced00, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Left'
+2026-12-05T18:03:12.1906710Z                   Key, 0x116fcee40, {{4.7, 590.0}, {35.7, 43.3}}, label: 'ㄅ'
+2026-12-05T18:03:12.1907060Z                   Key, 0x116fcef80, {{40.3, 590.0}, {36.0, 43.3}}, label: 'ㄉ'
+2026-12-05T18:03:12.1907420Z                   Key, 0x116fcf0c0, {{76.3, 590.0}, {36.0, 43.3}}, label: '三聲、'
+2026-12-05T18:03:12.1907770Z                   Key, 0x116fcf200, {{112.3, 590.0}, {35.7, 43.3}}, label: 'ˋ'
+2026-12-05T18:03:12.1908120Z                   Key, 0x116fcf340, {{148.0, 590.0}, {36.0, 43.3}}, label: 'ㄓ'
+2026-12-05T18:03:12.1908480Z                   Key, 0x116fcf480, {{184.0, 590.0}, {36.0, 43.3}}, label: 'ˊ'
+2026-12-05T18:03:12.1908820Z                   Key, 0x116fcf5c0, {{220.0, 590.0}, {36.0, 43.3}}, label: '˙'
+2026-12-05T18:03:12.1909170Z                   Key, 0x116fcf700, {{256.0, 590.0}, {35.7, 43.3}}, label: 'ㄚ'
+2026-12-05T18:03:12.1909520Z                   Key, 0x116fcf840, {{291.7, 590.0}, {36.0, 43.3}}, label: 'ㄞ'
+2026-12-05T18:03:12.1909900Z                   Key, 0x116fcf980, {{327.7, 590.0}, {36.0, 43.3}}, label: 'ㄢ'
+2026-12-05T18:03:12.1910250Z                   Key, 0x116fcfac0, {{363.7, 590.0}, {36.0, 43.3}}, label: 'ㄦ'
+2026-12-05T18:03:12.1910590Z                   Key, 0x116fcfc00, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Right'
+2026-12-05T18:03:12.1910950Z                   Key, 0x116fcfd40, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Left'
+2026-12-05T18:03:12.1911330Z                   Key, 0x116fcfe80, {{17.0, 633.3}, {36.0, 43.0}}, label: 'ㄆ'
+2026-12-05T18:03:12.1911680Z                   Key, 0x116fd0000, {{53.0, 633.3}, {36.0, 43.0}}, label: 'ㄊ'
+2026-12-05T18:03:12.1912020Z                   Key, 0x116fd0140, {{89.0, 633.3}, {35.7, 43.0}}, label: 'ㄍ'
+2026-12-05T18:03:12.1912370Z                   Key, 0x116fd0280, {{124.7, 633.3}, {36.0, 43.0}}, label: 'ㄐ'
+2026-12-05T18:03:12.1912720Z                   Key, 0x116fd03c0, {{160.7, 633.3}, {36.0, 43.0}}, label: 'ㄔ'
+2026-12-05T18:03:12.1913070Z                   Key, 0x116fd0500, {{196.7, 633.3}, {36.0, 43.0}}, label: 'ㄗ'
+2026-12-05T18:03:12.1913460Z                   Key, 0x116fd0640, {{232.7, 633.3}, {35.7, 43.0}}, label: 'ㄧ'
+2026-12-05T18:03:12.1913820Z                   Key, 0x116fd0780, {{268.3, 633.3}, {36.0, 43.0}}, label: 'ㄛ'
+2026-12-05T18:03:12.1914170Z                   Key, 0x116fd08c0, {{304.3, 633.3}, {36.0, 43.0}}, label: 'ㄟ'
+2026-12-05T18:03:12.1914520Z                   Key, 0x116fd0a00, {{340.3, 633.3}, {35.7, 43.0}}, label: 'ㄣ'
+2026-12-05T18:03:12.1914850Z                   Key, 0x116fd0b40, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Right'
+2026-12-05T18:03:12.1915210Z                   Key, 0x116fd0c80, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Left'
+2026-12-05T18:03:12.1915600Z                   Key, 0x116fd0dc0, {{28.0, 676.3}, {35.7, 43.3}}, label: 'ㄇ'
+2026-12-05T18:03:12.1915950Z                   Key, 0x116fd0f00, {{63.7, 676.3}, {36.0, 43.3}}, label: 'ㄋ'
+2026-12-05T18:03:12.1916740Z                   Key, 0x116fd1040, {{99.7, 676.3}, {36.0, 43.3}}, label: 'ㄎ'
+2026-12-05T18:03:12.1917090Z                   Key, 0x116fd1180, {{135.7, 676.3}, {35.7, 43.3}}, label: 'ㄑ'
+2026-12-05T18:03:12.1917440Z                   Key, 0x116fd12c0, {{171.3, 676.3}, {36.0, 43.3}}, label: 'ㄕ'
+2026-12-05T18:03:12.1917790Z                   Key, 0x116fd1400, {{207.3, 676.3}, {36.0, 43.3}}, label: 'ㄘ'
+2026-12-05T18:03:12.1918140Z                   Key, 0x116fd1540, {{243.3, 676.3}, {36.0, 43.3}}, label: 'ㄨ'
+2026-12-05T18:03:12.1918490Z                   Key, 0x116fd1680, {{279.3, 676.3}, {35.7, 43.3}}, label: 'ㄜ'
+2026-12-05T18:03:12.1918830Z                   Key, 0x116fd17c0, {{315.0, 676.3}, {36.0, 43.3}}, label: 'ㄠ'
+2026-12-05T18:03:12.1919180Z                   Key, 0x116fd1900, {{351.0, 676.3}, {36.0, 43.3}}, label: 'ㄤ'
+2026-12-05T18:03:12.1919680Z                   Key, 0x116fd1a40, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Right'
+2026-12-05T18:03:12.1920030Z                   Key, 0x116fd1b80, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Left'
+2026-12-05T18:03:12.1920420Z                   Key, 0x116fd1cc0, {{4.7, 719.7}, {35.7, 43.0}}, label: 'ㄈ'
+2026-12-05T18:03:12.1920800Z                   Key, 0x116fd1e00, {{40.3, 719.7}, {36.0, 43.0}}, label: 'ㄌ'
+2026-12-05T18:03:12.1921220Z                   Key, 0x116fd1f40, {{76.3, 719.7}, {36.0, 43.0}}, label: 'ㄏ'
+2026-12-05T18:03:12.1921650Z                   Key, 0x116fd2080, {{112.3, 719.7}, {35.7, 43.0}}, label: 'ㄒ'
+2026-12-05T18:03:12.1922000Z                   Key, 0x116fd21c0, {{148.0, 719.7}, {36.0, 43.0}}, label: 'ㄖ'
+2026-12-05T18:03:12.1922350Z                   Key, 0x116fd2300, {{184.0, 719.7}, {36.0, 43.0}}, label: 'ㄙ'
+2026-12-05T18:03:12.1922690Z                   Key, 0x116fd2440, {{220.0, 719.7}, {36.0, 43.0}}, label: 'ㄩ'
+2026-12-05T18:03:12.1923040Z                   Key, 0x116fd2580, {{256.0, 719.7}, {35.7, 43.0}}, label: 'ㄝ'
+2026-12-05T18:03:12.1923390Z                   Key, 0x116fd26c0, {{291.7, 719.7}, {36.0, 43.0}}, label: 'ㄡ'
+2026-12-05T18:03:12.1923730Z                   Key, 0x116fd2800, {{327.7, 719.7}, {36.0, 43.0}}, label: 'ㄥ'
+2026-12-05T18:03:12.1924160Z                   Key, 0x116fd2940, {{363.7, 719.7}, {36.0, 43.0}}, identifier: 'delete', label: '刪除'
+2026-12-05T18:03:12.1924620Z                   Key, 0x116fd2a80, {{4.7, 762.7}, {49.3, 43.3}}, identifier: 'more', label: '數字'
+2026-12-05T18:03:12.1925100Z                   Button, 0x116fd2bc0, {{54.0, 762.7}, {49.3, 43.3}}, identifier: 'emoji', label: '表情符號'
+2026-12-05T18:03:12.1925530Z                   Key, 0x116fd2d00, {{103.3, 762.7}, {197.3, 43.3}}, identifier: 'space', label: ' '
+2026-12-05T18:03:12.1926010Z                   Button, 0x116fd2e40, {{300.7, 762.7}, {99.0, 43.3}}, identifier: 'Return', label: '換行'
+2026-12-05T18:03:12.1926360Z           Other, 0x116fd2f80, {{0.0, 583.0}, {402.0, 291.0}}
+2026-12-05T18:03:12.1926790Z             Button, 0x116fd30c0, {{8.5, 805.7}, {68.1, 68.7}}, label: '下一個鍵盤', value: 繁體手寫
+2026-12-05T18:03:12.1927130Z               StaticText, 0x116fd3200, {{8.5, 805.7}, {0.0, 0.0}}
+2026-12-05T18:03:12.1927540Z             Button, 0x116fd3340, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: '聽寫'
+2026-12-05T18:03:12.1927900Z               StaticText, 0x116fd3480, {{325.4, 805.4}, {0.0, 0.0}}
+2026-12-05T18:03:12.1928310Z             Button, 0x116fd35c0, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: '聽寫'
+2026-12-05T18:03:12.1928680Z               StaticText, 0x116fd3700, {{325.4, 805.4}, {0.0, 0.0}}
+2026-12-05T18:03:12.1929400Z Path to element:
+2026-12-05T18:03:12.1929690Z  →Application, 0x116fb8640, pid: 9013, label: '餘光'
+2026-12-05T18:03:12.1929910Z Query chain:
+2026-12-05T18:03:12.1930140Z  →Find: Target Application 'com.productiveui.afterlight'
+2026-12-05T18:03:12.1930380Z   Output: {
+2026-12-05T18:03:12.1930730Z     Application, 0x116fd3840, pid: 9013, label: '餘光'
+2026-12-05T18:03:12.1930990Z   }
+2026-12-05T18:03:12.1931070Z 
+2026-12-05T18:03:12.1931140Z     t =    34.85s Tap "save-record" Button
+2026-12-05T18:03:12.1931620Z     t =    34.85s     Wait for com.productiveui.afterlight to idle
+2026-12-05T18:03:12.1931910Z     t =    34.86s     Find the "save-record" Button
+2026-12-05T18:03:12.1932220Z     t =    35.20s     Check for interrupting elements affecting "save-record" Button
+2026-12-05T18:03:12.1932520Z     t =    35.56s     Synthesize event
+2026-12-05T18:03:12.1932770Z     t =    35.91s     Wait for com.productiveui.afterlight to idle
+2026-12-05T18:03:12.1933070Z     t =    37.72s Terminate com.productiveui.afterlight:9013
+2026-12-05T18:03:12.1933340Z     t =    38.74s Open com.productiveui.afterlight
+2026-12-05T18:03:12.1933610Z     t =    38.74s     Launch com.productiveui.afterlight
+2026-12-05T18:03:12.1934360Z 2026-12-05 18:01:25.570 xcodebuild[6405:25380] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-05T18:03:12.1935450Z 2026-12-05 18:01:25.576 xcodebuild[6405:25380] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-05T18:03:12.1935840Z     t =    39.48s         Setting up automation session
+2026-12-05T18:03:12.1936130Z     t =    41.21s         Wait for com.productiveui.afterlight to idle
+2026-12-05T18:03:12.1936470Z     t =    43.23s Find the Target Application 'com.productiveui.afterlight'
+2026-12-05T18:03:12.1936810Z     t =    43.57s Added attachment named 'offline-02-after-relaunch'
+2026-12-05T18:03:12.1937190Z     t =    43.58s Requesting snapshot of accessibility hierarchy for app with pid 9639
+2026-12-05T18:03:12.1937610Z     t =    43.79s Requesting snapshot of accessibility hierarchy for app with pid 9639
+2026-12-05T18:03:12.1938020Z     t =    43.87s Added attachment named 'offline-02-after-relaunch-accessibility'
+2026-12-05T18:03:12.1938430Z     t =    43.87s Requesting snapshot of accessibility hierarchy for app with pid 9639
+2026-12-05T18:03:12.1938850Z     t =    44.04s Requesting snapshot of accessibility hierarchy for app with pid 9639
+2026-12-05T18:03:12.1939260Z COLD21_OFFLINE_SNAPSHOT offline-02-after-relaunch 2026-12-05 18:01:30 +0000
+2026-12-05T18:03:12.1939700Z Attributes: Application, 0x116fd0280, pid: 9639, label: '餘光'
+2026-12-05T18:03:12.1939950Z Element subtree:
+2026-12-05T18:03:12.1940160Z  →Application, 0x116fd0280, pid: 9639, label: '餘光'
+2026-12-05T18:03:12.1940430Z     Window (Main), 0x116fd03c0, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1940690Z       Other, 0x116fd0500, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1940940Z         Other, 0x116fd0640, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1941180Z           Other, 0x116fd0780, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1941430Z             Other, 0x116fd08c0, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1941690Z               Other, 0x116fd0a00, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1942080Z                 NavigationBar, 0x116fd0b40, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '展覽'
+2026-12-05T18:03:12.1942570Z                   Button, 0x116fd0c80, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: '餘光'
+2026-12-05T18:03:12.1943040Z                   StaticText, 0x116fd0dc0, {{184.0, 73.7}, {34.0, 20.7}}, label: '展覽'
+2026-12-05T18:03:12.1943500Z                   Other, 0x116fd0f00, {{291.7, 66.0}, {37.7, 36.0}}, identifier: 'add-work', label: '新增作品'
+2026-12-05T18:03:12.1943860Z                     Other, 0x116fd1040, {{291.7, 66.0}, {37.7, 36.0}}
+2026-12-05T18:03:12.1944290Z                       Button, 0x116fd1180, {{291.7, 66.0}, {37.7, 36.0}}, identifier: 'add-work', label: '新增作品'
+2026-12-05T18:03:12.1944800Z                   Other, 0x116fd12c0, {{345.3, 66.0}, {36.7, 36.0}}, identifier: 'edit-record', label: '編輯'
+2026-12-05T18:03:12.1945160Z                     Other, 0x116fd1400, {{345.3, 66.0}, {36.7, 36.0}}
+2026-12-05T18:03:12.1945580Z                       Button, 0x116fd1540, {{345.3, 66.0}, {36.7, 36.0}}, identifier: 'edit-record', label: '編輯'
+2026-12-05T18:03:12.1945960Z                 Other, 0x116fd1680, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1946360Z                   Other, 0x116fd17c0, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1946620Z                     Other, 0x116fd1900, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1946900Z                       Other, 0x116fd1a40, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1947190Z                         ScrollView, 0x116fd1b80, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1947470Z                           Other, 0x116fd1cc0, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1947760Z                             Other, 0x116fd1e00, {{0.0, 0.0}, {402.0, 170.8}}
+2026-12-05T18:03:12.1948040Z                           Other, 0x116fd1f40, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1948320Z                           Other, 0x116fd2080, {{0.0, 116.0}, {402.0, 362.0}}
+2026-12-05T18:03:12.1948920Z                             StaticText, 0x116fd21c0, {{24.0, 140.0}, {115.0, 18.0}}, label: '2026年12月5日'
+2026-12-05T18:03:12.1949470Z                             StaticText, 0x116fd2300, {{24.0, 168.0}, {135.3, 33.7}}, identifier: 'record-title', label: '離線雨記21'
+2026-12-05T18:03:12.1950140Z                             StaticText, 0x116fd2440, {{24.0, 250.0}, {320.3, 47.7}}, identifier: 'record-note', label: 'OFFLINE21。斷線時記下的雨，重新開啟後仍在。'
+2026-12-05T18:03:12.1950690Z                             StaticText, 0x116fd2580, {{24.0, 335.7}, {42.0, 26.3}}, label: '作品'
+2026-12-05T18:03:12.1951060Z                             StaticText, 0x116fd26c0, {{74.0, 342.3}, {9.3, 18.0}}, label: '0'
+2026-12-05T18:03:12.1951530Z                             StaticText, 0x116fd2800, {{24.0, 386.0}, {215.3, 20.3}}, label: '把想再看一次的作品留下來。'
+2026-12-05T18:03:12.1952010Z                             StaticText, 0x116fd2940, {{24.0, 438.3}, {96.7, 15.7}}, label: '已存於此 iPhone'
+2026-12-05T18:03:12.1952500Z                           Other, 0x116fd2a80, {{369.0, 116.0}, {30.0, 696.0}}, label: '垂直捲軸, 1頁', value: 0%
+2026-12-05T18:03:12.1952870Z                             Other, 0x116fd2bc0, {{396.0, 481.0}, {3.0, 328.0}}
+2026-12-05T18:03:12.1953300Z                           Other, 0x116fd2d00, {{369.0, 116.0}, {30.0, 696.0}}, label: '垂直捲軸, 1頁', value: 0%
+2026-12-05T18:03:12.1953720Z                             Other, 0x116fd2e40, {{396.0, 481.0}, {3.0, 328.0}}
+2026-12-05T18:03:12.1954000Z                 Other, 0x116fd2f80, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1954260Z                   Other, 0x116fd30c0, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1954480Z Path to element:
+2026-12-05T18:03:12.1954700Z  →Application, 0x116fd0280, pid: 9639, label: '餘光'
+2026-12-05T18:03:12.1954920Z Query chain:
+2026-12-05T18:03:12.1955140Z  →Find: Target Application 'com.productiveui.afterlight'
+2026-12-05T18:03:12.1955380Z   Output: {
+2026-12-05T18:03:12.1955580Z     Application, 0x116fd0000, pid: 9639, label: '餘光'
+2026-12-05T18:03:12.1955800Z   }
+2026-12-05T18:03:12.1955870Z 
+2026-12-05T18:03:12.1956020Z     t =    44.12s Waiting 8.0s for "離線雨記21" StaticText to exist
+2026-12-05T18:03:12.1956460Z     t =    45.15s     Checking `Expect predicate `existsNoRetry == 1` for object "離線雨記21" StaticText`
+2026-12-05T18:03:12.1956990Z     t =    45.16s         Checking existence of `"離線雨記21" StaticText`
+2026-12-05T18:03:12.1957300Z     t =    45.27s Checking existence of `"record-note" StaticText`
+2026-12-05T18:03:12.1957640Z     t =    45.33s Find the Target Application 'com.productiveui.afterlight'
+2026-12-05T18:03:12.1957980Z     t =    45.57s Added attachment named 'offline-03-reopened'
+2026-12-05T18:03:12.1958330Z     t =    45.58s Requesting snapshot of accessibility hierarchy for app with pid 9639
+2026-12-05T18:03:12.1958760Z     t =    45.75s Requesting snapshot of accessibility hierarchy for app with pid 9639
+2026-12-05T18:03:12.1959150Z     t =    45.83s Added attachment named 'offline-03-reopened-accessibility'
+2026-12-05T18:03:12.1959720Z     t =    45.83s Requesting snapshot of accessibility hierarchy for app with pid 9639
+2026-12-05T18:03:12.1960130Z     t =    46.19s Requesting snapshot of accessibility hierarchy for app with pid 9639
+2026-12-05T18:03:12.1960520Z COLD21_OFFLINE_SNAPSHOT offline-03-reopened 2026-12-05 18:01:32 +0000
+2026-12-05T18:03:12.1960940Z Attributes: Application, 0x116fd1400, pid: 9639, label: '餘光'
+2026-12-05T18:03:12.1961190Z Element subtree:
+2026-12-05T18:03:12.1961400Z  →Application, 0x116fd1400, pid: 9639, label: '餘光'
+2026-12-05T18:03:12.1961670Z     Window (Main), 0x116fd1540, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1961930Z       Other, 0x116fd1680, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1962180Z         Other, 0x116fd17c0, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1962440Z           Other, 0x116fd1900, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1962680Z             Other, 0x116fd1a40, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1962950Z               Other, 0x116fd1b80, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1963460Z                 NavigationBar, 0x116fd1cc0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '展覽'
+2026-12-05T18:03:12.1964000Z                   Button, 0x116fd1e00, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: '餘光'
+2026-12-05T18:03:12.1971010Z                   StaticText, 0x116fd1f40, {{184.0, 73.7}, {34.0, 20.7}}, label: '展覽'
+2026-12-05T18:03:12.1971660Z                   Other, 0x116fd2080, {{291.7, 66.0}, {37.7, 36.0}}, identifier: 'add-work', label: '新增作品'
+2026-12-05T18:03:12.1972070Z                     Other, 0x116fd21c0, {{291.7, 66.0}, {37.7, 36.0}}
+2026-12-05T18:03:12.1972500Z                       Button, 0x116fd2300, {{291.7, 66.0}, {37.7, 36.0}}, identifier: 'add-work', label: '新增作品'
+2026-12-05T18:03:12.1981750Z                   Other, 0x116fd2440, {{345.3, 66.0}, {36.7, 36.0}}, identifier: 'edit-record', label: '編輯'
+2026-12-05T18:03:12.1982600Z                     Other, 0x116fd2580, {{345.3, 66.0}, {36.7, 36.0}}
+2026-12-05T18:03:12.1983360Z                       Button, 0x116fd26c0, {{345.3, 66.0}, {36.7, 36.0}}, identifier: 'edit-record', label: '編輯'
+2026-12-05T18:03:12.1983950Z                 Other, 0x116fd2800, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1984240Z                   Other, 0x116fd2940, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1984500Z                     Other, 0x116fd2a80, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1984770Z                       Other, 0x116fd2bc0, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1985080Z                         ScrollView, 0x116fd2d00, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1985450Z                           Other, 0x116fd2e40, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1985770Z                             Other, 0x116fd2f80, {{0.0, 0.0}, {402.0, 170.8}}
+2026-12-05T18:03:12.1986110Z                           Other, 0x116fd30c0, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1986390Z                           Other, 0x116fd3200, {{0.0, 116.0}, {402.0, 362.0}}
+2026-12-05T18:03:12.1986880Z                             StaticText, 0x116fd3340, {{24.0, 140.0}, {115.0, 18.0}}, label: '2026年12月5日'
+2026-12-05T18:03:12.1987490Z                             StaticText, 0x116fd3480, {{24.0, 168.0}, {135.3, 33.7}}, identifier: 'record-title', label: '離線雨記21'
+2026-12-05T18:03:12.1988690Z                             StaticText, 0x116fd35c0, {{24.0, 250.0}, {320.3, 47.7}}, identifier: 'record-note', label: 'OFFLINE21。斷線時記下的雨，重新開啟後仍在。'
+2026-12-05T18:03:12.1989230Z                             StaticText, 0x116fd3700, {{24.0, 335.7}, {42.0, 26.3}}, label: '作品'
+2026-12-05T18:03:12.1989610Z                             StaticText, 0x116fd3840, {{74.0, 342.3}, {9.3, 18.0}}, label: '0'
+2026-12-05T18:03:12.1990080Z                             StaticText, 0x116fd3980, {{24.0, 386.0}, {215.3, 20.3}}, label: '把想再看一次的作品留下來。'
+2026-12-05T18:03:12.1990560Z                             StaticText, 0x116fd3ac0, {{24.0, 438.3}, {96.7, 15.7}}, label: '已存於此 iPhone'
+2026-12-05T18:03:12.1991340Z                           Other, 0x116fd3c00, {{369.0, 116.0}, {30.0, 696.0}}, label: '垂直捲軸, 1頁', value: 0%
+2026-12-05T18:03:12.1991700Z                             Other, 0x116fd3d40, {{396.0, 481.0}, {3.0, 328.0}}
+2026-12-05T18:03:12.1992130Z                           Other, 0x116fd3e80, {{369.0, 116.0}, {30.0, 696.0}}, label: '垂直捲軸, 1頁', value: 0%
+2026-12-05T18:03:12.1992490Z                             Other, 0x116fb8000, {{396.0, 481.0}, {3.0, 328.0}}
+2026-12-05T18:03:12.1992760Z                 Other, 0x116fb8140, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1993030Z                   Other, 0x116fb8280, {{0.0, 0.0}, {402.0, 874.0}}
+2026-12-05T18:03:12.1993260Z Path to element:
+2026-12-05T18:03:12.1993500Z  →Application, 0x116fd1400, pid: 9639, label: '餘光'
+2026-12-05T18:03:12.1993750Z Query chain:
+2026-12-05T18:03:12.1993990Z  →Find: Target Application 'com.productiveui.afterlight'
+2026-12-05T18:03:12.1994220Z   Output: {
+2026-12-05T18:03:12.1994430Z     Application, 0x116fb83c0, pid: 9639, label: '餘光'
+2026-12-05T18:03:12.1994650Z   }
+2026-12-05T18:03:12.1994720Z 
+2026-12-05T18:03:12.1994840Z     t =    46.27s Checking existence of `StaticText (First Match)`
+2026-12-05T18:03:12.1995170Z COLD21_OFFLINE_REQUEST method=HEAD unavailable=true timeout=3.0
+2026-12-05T18:03:12.1995660Z 2026-12-05 18:01:33.141625+0000 AfterlightUITests-Runner[8412:33468] [Default] Connection 4: received failure notification
+2026-12-05T18:03:12.1996300Z 2026-12-05 18:01:33.141869+0000 AfterlightUITests-Runner[8412:33468] [Default] Connection 4: failed to connect 1:50, reason -1
+2026-12-05T18:03:12.1996920Z 2026-12-05 18:01:33.142128+0000 AfterlightUITests-Runner[8412:33468] [Default] Connection 4: encountered error(1:50)
+2026-12-05T18:03:12.1997690Z 2026-12-05 18:01:33.142817+0000 AfterlightUITests-Runner[8412:33468] [Default] Task <B9EA5DB7-AB71-48BA-9038-F712BFC9FFDE>.<1> HTTP load failed, 0/0 bytes (error code: -1009 [1:50])
+2026-12-05T18:03:12.2000130Z 2026-12-05 18:01:33.143244+0000 AfterlightUITests-Runner[8412:33468] [Default] Task <B9EA5DB7-AB71-48BA-9038-F712BFC9FFDE>.<1> finished with error [-1009] Error Domain=NSURLErrorDomain Code=-1009 "The Internet connection appears to be offline." UserInfo={_kCFStreamErrorCodeKey=50, NSUnderlyingError=0x108757060 {Error Domain=kCFErrorDomainCFNetwork Code=-1009 "(null)" UserInfo={_kCFStreamErrorDomainKey=1, _kCFStreamErrorCodeKey=50, _NSURLErrorNWResolutionReportKey=Resolved 0 endpoints in 1ms using unknown from cache, _NSURLErrorNWPathKey=unsatisfied (No network route)}}, _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <B9EA5DB7-AB71-48BA-9038-F712BFC9FFDE>.<1>, _NSURLErrorRelatedURLSessionTaskErrorKey=(
+2026-12-05T18:03:12.2002310Z     "LocalDataTask <B9EA5DB7-AB71-48BA-9038-F712BFC9FFDE>.<1>"
+2026-12-05T18:03:12.2003050Z ), NSLocalizedDescription=The Internet connection appears to be offline., NSErrorFailingURLStringKey=https://www.apple.com/, NSErrorFailingURLKey=https://www.apple.com/, _kCFStreamErrorDomainKey=1}
+2026-12-05T18:03:12.2005390Z COLD21_OFFLINE_PROBE after-reopen 2026-12-05 18:01:33 +0000 response=nil error=Optional(Error Domain=NSURLErrorDomain Code=-1009 "The Internet connection appears to be offline." UserInfo={_kCFStreamErrorCodeKey=50, NSUnderlyingError=0x108757060 {Error Domain=kCFErrorDomainCFNetwork Code=-1009 "(null)" UserInfo={_kCFStreamErrorDomainKey=1, _kCFStreamErrorCodeKey=50, _NSURLErrorNWResolutionReportKey=Resolved 0 endpoints in 1ms using unknown from cache, _NSURLErrorNWPathKey=unsatisfied (No network route)}}, _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <B9EA5DB7-AB71-48BA-9038-F712BFC9FFDE>.<1>, _NSURLErrorRelatedURLSessionTaskErrorKey=(
+2026-12-05T18:03:12.2007540Z     "LocalDataTask <B9EA5DB7-AB71-48BA-9038-F712BFC9FFDE>.<1>"
+2026-12-05T18:03:12.2008260Z ), NSLocalizedDescription=The Internet connection appears to be offline., NSErrorFailingURLStringKey=https://www.apple.com/, NSErrorFailingURLKey=https://www.apple.com/, _kCFStreamErrorDomainKey=1})
+2026-12-05T18:03:12.2009230Z 2026-12-05 18:01:33.151782+0000 AfterlightUITests-Runner[8412:33468] [connection] nw_socket_handle_socket_event [C5.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-05T18:03:12.2011670Z 2026-12-05 18:01:33.152210+0000 AfterlightUITests-Runner[8412:33468] [connection] nw_endpoint_flow_failed_with_error [C5.1.1 ::1.49731 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-05T18:03:12.2012450Z COLD21_OFFLINE_CONTROL end 2026-12-05 18:01:33 +0000 error=nil
+2026-12-05T18:03:12.2012710Z     t =    46.50s Tear Down
+2026-12-05T18:03:12.2013110Z Test Case '-[AfterlightUITests.Followup21OfflineUITests testShortOfflineSaveReopen]' passed (49.513 seconds).
+2026-12-05T18:03:12.2013610Z Test Suite 'Followup21OfflineUITests' passed at 2026-12-05 18:01:36.317.
+2026-12-05T18:03:12.2013980Z 	 Executed 1 test, with 0 failures (0 unexpected) in 49.513 (49.518) seconds
+2026-12-05T18:03:12.2014360Z Test Suite 'AfterlightUITests.xctest' passed at 2026-12-05 18:01:36.318.
+2026-12-05T18:03:12.2014730Z 	 Executed 1 test, with 0 failures (0 unexpected) in 49.513 (49.519) seconds
+2026-12-05T18:03:12.2015060Z Test Suite 'All tests' passed at 2026-12-05 18:01:36.319.
+2026-12-05T18:03:12.2015380Z 	 Executed 1 test, with 0 failures (0 unexpected) in 49.513 (49.520) seconds
+2026-12-05T18:03:12.2015910Z 2026-12-05 18:03:03.061 xcodebuild[6405:25380] [MT] IDETestOperationsObserverDebug: 212.530 elapsed -- Testing started completed.
+2026-12-05T18:03:12.2016520Z 2026-12-05 18:03:03.063 xcodebuild[6405:25380] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-05T18:03:12.2017100Z 2026-12-05 18:03:03.063 xcodebuild[6405:25380] [MT] IDETestOperationsObserverDebug: 212.530 sec, +212.530 sec -- end
+2026-12-05T18:03:12.2017430Z 
+2026-12-05T18:03:12.2017520Z Test session results, code coverage, and logs:
+2026-12-05T18:03:12.2017860Z 	/Users/runner/work/productive-ui/productive-ui/followup21-output/Offline.xcresult
+2026-12-05T18:03:12.2018130Z 
+2026-12-05T18:03:12.2018200Z ** TEST EXECUTE SUCCEEDED **
+2026-12-05T18:03:12.2018320Z 
+2026-12-05T18:03:12.2018370Z Testing started
+2026-12-05T18:03:12.2018460Z 

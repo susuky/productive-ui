@@ -1,0 +1,59 @@
+[
+  {
+    "startedAt": "2026-12-05T18:57:02.232811+00:00",
+    "command": [
+      "python3",
+      "evidence/v08/ordinary-cold-25-phase2/sources/productive-ui/skills/productive-ui/scripts/read-diagram.py",
+      "evidence/v08/ordinary-cold-25-phase2/helper-probes/ordinary-two-page.drawio",
+      "--list"
+    ],
+    "exitCode": 0,
+    "stdout": "{\n  \"format\": \"productive-ui.diagram.v1\",\n  \"source\": \"evidence/v08/ordinary-cold-25-phase2/helper-probes/ordinary-two-page.drawio\",\n  \"container\": \"xml\",\n  \"available_pages\": [\n    {\n      \"index\": 0,\n      \"id\": \"welcome-page\",\n      \"name\": \"閱讀日・入口 / Accueil\"\n    },\n    {\n      \"index\": 1,\n      \"id\": \"loan-page\",\n      \"name\": \"借物 — Café Léa\"\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "startedAt": "2026-12-05T18:57:02.262137+00:00",
+    "command": [
+      "python3",
+      "evidence/v08/ordinary-cold-25-phase2/sources/productive-ui/skills/productive-ui/scripts/read-diagram.py",
+      "evidence/v08/ordinary-cold-25-phase2/helper-probes/ordinary-two-page.drawio",
+      "--page",
+      "all",
+      "--output",
+      "evidence/v08/ordinary-cold-25-phase2/helper-probes/ordinary-two-page-extracted.json"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "startedAt": "2026-12-05T18:57:02.296296+00:00",
+    "command": [
+      "python3",
+      "evidence/v08/ordinary-cold-25-phase2/sources/productive-ui/skills/productive-ui/scripts/export-design-system.py",
+      "evidence/v08/ordinary-cold-25-phase2/helper-probes/master.tokens.json",
+      "--out",
+      "evidence/v08/ordinary-cold-25-phase2/helper-probes/generated-master"
+    ],
+    "exitCode": 0,
+    "stdout": "{\"tokens\": 6, \"source\": \"evidence/v08/ordinary-cold-25-phase2/helper-probes/master.tokens.json\", \"page\": null, \"css\": \"evidence/v08/ordinary-cold-25-phase2/helper-probes/generated-master/design-system.css\", \"dtcg\": \"evidence/v08/ordinary-cold-25-phase2/helper-probes/generated-master/design-system.tokens.json\"}\n",
+    "stderr": ""
+  },
+  {
+    "startedAt": "2026-12-05T18:57:02.320943+00:00",
+    "command": [
+      "python3",
+      "evidence/v08/ordinary-cold-25-phase2/sources/productive-ui/skills/productive-ui/scripts/export-design-system.py",
+      "evidence/v08/ordinary-cold-25-phase2/helper-probes/master.tokens.json",
+      "--page",
+      "evidence/v08/ordinary-cold-25-phase2/helper-probes/page.tokens.json",
+      "--selector",
+      ":root[data-design-page=\"reading\"]",
+      "--out",
+      "evidence/v08/ordinary-cold-25-phase2/helper-probes/generated-page"
+    ],
+    "exitCode": 0,
+    "stdout": "{\"tokens\": 6, \"source\": \"evidence/v08/ordinary-cold-25-phase2/helper-probes/master.tokens.json\", \"page\": \"evidence/v08/ordinary-cold-25-phase2/helper-probes/page.tokens.json\", \"css\": \"evidence/v08/ordinary-cold-25-phase2/helper-probes/generated-page/design-system.css\", \"dtcg\": \"evidence/v08/ordinary-cold-25-phase2/helper-probes/generated-page/design-system.tokens.json\"}\n",
+    "stderr": ""
+  }
+]

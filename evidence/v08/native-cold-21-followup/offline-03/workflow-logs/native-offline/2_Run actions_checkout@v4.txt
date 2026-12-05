@@ -1,0 +1,79 @@
+﻿2026-12-05T17:40:26.6612040Z ##[group]Run actions/checkout@v4
+2026-12-05T17:40:26.6612930Z with:
+2026-12-05T17:40:26.6614800Z   sparse-checkout: docs/studies/plain-brief-native/refinement-1/project
+docs/studies/plain-brief-native/refinement-1/source
+docs/reviews/v08/native-cold-21-followup/offline-tests
+
+2026-12-05T17:40:26.6616940Z   repository: susuky/productive-ui
+2026-12-05T17:40:26.6623380Z   token: ***
+2026-12-05T17:40:26.6624040Z   ssh-strict: true
+2026-12-05T17:40:26.6624750Z   ssh-user: git
+2026-12-05T17:40:26.6625400Z   persist-credentials: true
+2026-12-05T17:40:26.6626120Z   clean: true
+2026-12-05T17:40:26.6626700Z   sparse-checkout-cone-mode: true
+2026-12-05T17:40:26.6627380Z   fetch-depth: 1
+2026-12-05T17:40:26.6627930Z   fetch-tags: false
+2026-12-05T17:40:26.6628510Z   show-progress: true
+2026-12-05T17:40:26.6629130Z   lfs: false
+2026-12-05T17:40:26.6630010Z   submodules: false
+2026-12-05T17:40:26.6630720Z   set-safe-directory: true
+2026-12-05T17:40:26.6631450Z   allow-unsafe-pr-checkout: false
+2026-12-05T17:40:26.6632980Z ##[endgroup]
+2026-12-05T17:40:27.1666070Z Syncing repository: susuky/productive-ui
+2026-12-05T17:40:27.1667940Z ##[group]Getting Git version info
+2026-12-05T17:40:27.1668870Z Working directory is '/Users/runner/work/productive-ui/productive-ui'
+2026-12-05T17:40:27.1670440Z [command]/opt/homebrew/bin/git version
+2026-12-05T17:40:27.2015700Z git version 2.56.1
+2026-12-05T17:40:27.2064560Z ##[endgroup]
+2026-12-05T17:40:27.2086890Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/8008c216-1f74-41ef-830d-34b1c2829bea/.gitconfig'
+2026-12-05T17:40:27.2091940Z Temporarily overriding HOME='/Users/runner/work/_temp/8008c216-1f74-41ef-830d-34b1c2829bea' before making global git config changes
+2026-12-05T17:40:27.2095480Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T17:40:27.2101830Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/productive-ui/productive-ui
+2026-12-05T17:40:27.2228510Z Deleting the contents of '/Users/runner/work/productive-ui/productive-ui'
+2026-12-05T17:40:27.2250080Z ##[group]Initializing the repository
+2026-12-05T17:40:27.2252520Z [command]/opt/homebrew/bin/git init /Users/runner/work/productive-ui/productive-ui
+2026-12-05T17:40:27.2566910Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T17:40:27.2568560Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T17:40:27.2569810Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T17:40:27.2570780Z hint: call:
+2026-12-05T17:40:27.2571290Z hint:
+2026-12-05T17:40:27.2572050Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T17:40:27.2573070Z hint:
+2026-12-05T17:40:27.2573870Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T17:40:27.2575110Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T17:40:27.2576180Z hint:
+2026-12-05T17:40:27.2576700Z hint: 	git branch -m <name>
+2026-12-05T17:40:27.2577390Z hint:
+2026-12-05T17:40:27.2578230Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T17:40:27.2589420Z Initialized empty Git repository in /Users/runner/work/productive-ui/productive-ui/.git/
+2026-12-05T17:40:27.2605300Z [command]/opt/homebrew/bin/git remote add origin https://github.com/susuky/productive-ui
+2026-12-05T17:40:27.2791210Z ##[endgroup]
+2026-12-05T17:40:27.2792510Z ##[group]Disabling automatic garbage collection
+2026-12-05T17:40:27.2794070Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-05T17:40:27.2903620Z ##[endgroup]
+2026-12-05T17:40:27.2905990Z ##[group]Setting up auth
+2026-12-05T17:40:27.2909650Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T17:40:27.2989380Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T17:40:27.4233150Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T17:40:27.4299130Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T17:40:27.5366470Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T17:40:27.5490370Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T17:40:27.6621590Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T17:40:27.6694450Z ##[endgroup]
+2026-12-05T17:40:27.6697460Z ##[group]Fetching the repository
+2026-12-05T17:40:27.6703790Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +8fbda880e27e8223cedbd7a6e201c1f762771a95:refs/remotes/origin/build/native-cold-21-followup
+2026-12-05T17:40:28.7851460Z From https://github.com/susuky/productive-ui
+2026-12-05T17:40:28.7854660Z  * [new ref]         8fbda880e27e8223cedbd7a6e201c1f762771a95 -> origin/build/native-cold-21-followup
+2026-12-05T17:40:28.7858990Z ##[endgroup]
+2026-12-05T17:40:28.7860290Z ##[group]Determining the checkout info
+2026-12-05T17:40:28.7861670Z ##[endgroup]
+2026-12-05T17:40:28.7862710Z ##[group]Setting up sparse checkout
+2026-12-05T17:40:28.7865190Z [command]/opt/homebrew/bin/git sparse-checkout set docs/studies/plain-brief-native/refinement-1/project docs/studies/plain-brief-native/refinement-1/source docs/reviews/v08/native-cold-21-followup/offline-tests
+2026-12-05T17:40:28.8008200Z ##[endgroup]
+2026-12-05T17:40:28.8009710Z ##[group]Checking out the ref
+2026-12-05T17:40:28.8012060Z [command]/opt/homebrew/bin/git checkout --progress --force -B build/native-cold-21-followup refs/remotes/origin/build/native-cold-21-followup
+2026-12-05T17:40:29.5442250Z Switched to a new branch 'build/native-cold-21-followup'
+2026-12-05T17:40:29.5482320Z branch 'build/native-cold-21-followup' set up to track 'origin/build/native-cold-21-followup'.
+2026-12-05T17:40:29.5492280Z ##[endgroup]
+2026-12-05T17:40:29.5650720Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-05T17:40:29.5783940Z 8fbda880e27e8223cedbd7a6e201c1f762771a95

@@ -1,0 +1,128 @@
+{
+  "review": "ordinary-cold-25",
+  "phase": 1,
+  "decidedAt": "2026-12-05T18:36:05.914Z",
+  "status": "Original judgment; frozen by phase-1-seal.json after lifecycle cleanup.",
+  "preregistered": "preregistration.json",
+  "candidates": {
+    "A": {
+      "entry": "http://127.0.0.1:5840/studies/current-input/new-product/refinement-14/app/",
+      "score": 100,
+      "adoption": "Yes",
+      "worldClass": "Yes",
+      "reason": "I would move my coffee notes and recipes into this exact candidate today. The complete journal loop, draft continuation, reuse, offline persistence and portable native restoration worked without loss in the reviewed tasks.",
+      "scores": {
+        "clarity": 12,
+        "workflows": 25,
+        "fidelity": 20,
+        "continuity": 15,
+        "responsive": 18,
+        "craft": 10
+      },
+      "deductions": []
+    },
+    "P": {
+      "entry": "http://127.0.0.1:5840/studies/plain-brief-pottery/refinement-9/app/",
+      "score": 98,
+      "adoption": "Conditional",
+      "worldClass": "No",
+      "reason": "The course and roster workflow is ready for ordinary studio use. My exact-text adoption condition remains unmet: the first save removes one terminal newline from the original course note in all ten cases. I would adopt after that loss is removed.",
+      "scores": {
+        "clarity": 12,
+        "workflows": 25,
+        "fidelity": 18,
+        "continuity": 15,
+        "responsive": 18,
+        "craft": 10
+      },
+      "deductions": [
+        {
+          "id": "P-F1",
+          "criterion": "fidelity",
+          "part": "all entered text and field values retained",
+          "points": 2,
+          "severity": "Small but deterministic authored-text loss",
+          "observation": "Original course note: 1099 UTF-16 units; first reopened value: 1098. First difference is position 1098, the terminal newline. Reproduced in all 10 viewport/font combinations.",
+          "cost": "The stored note no longer preserves the exact original boundary whitespace. A later intentional revision explicitly re-entered the complete original before appending text; final native exports preserve that re-entered version.",
+          "evidence": [
+            "evidence/v08/ordinary-cold-25/matrix-results.jsonl",
+            "evidence/v08/ordinary-cold-25/original-input.json"
+          ]
+        }
+      ]
+    },
+    "G": {
+      "entry": "http://127.0.0.1:5840/studies/plain-brief-gear/refinement-9/app/",
+      "score": 99,
+      "adoption": "Yes",
+      "worldClass": "Yes",
+      "reason": "I would use this for my equipment loans. Partial return, Undo, relending available equipment, useful edits, history and native restoration maintain the original relations.",
+      "scores": {
+        "clarity": 12,
+        "workflows": 25,
+        "fidelity": 20,
+        "continuity": 15,
+        "responsive": 17,
+        "craft": 10
+      },
+      "deductions": [
+        {
+          "id": "G-R1",
+          "criterion": "responsive",
+          "part": "keyboard and touch reachability",
+          "points": 1,
+          "severity": "One extra navigation gesture",
+          "observation": "At 320×568 with true doubled text, the history link spans x=275.765625 to 379.78125 in a 320px viewport. A native horizontal wheel moves it to x=199.765625 through 303.78125; the history then opens normally.",
+          "cost": "A phone user must discover and move the navigation strip before seeing the complete history destination.",
+          "evidence": [
+            "evidence/v08/ordinary-cold-25/G-navigation-reachability.json",
+            "evidence/v08/ordinary-cold-25/screenshots/G-320x568-2x-history-before-scroll.png",
+            "evidence/v08/ordinary-cold-25/screenshots/G-320x568-2x-history-after-scroll.png"
+          ]
+        }
+      ]
+    },
+    "H": {
+      "entry": "http://127.0.0.1:5840/",
+      "workspace": "http://127.0.0.1:5840/demo/?scene=inbox&mode=after",
+      "frozenName": "Home27",
+      "score": 98,
+      "adoption": "Conditional",
+      "worldClass": "No",
+      "reason": "I would use Documents for local writing today. For my everyday inbox and reporting work, this exact candidate remains an explicitly local demonstration: the reply result says 'Reply sent in this demo.' and Analytics labels its observations 'Demo data'. Its UI journeys are complete and polished, but I would not choose the entire candidate as my ordinary operational workspace.",
+      "gateReason": "The original qualitative gate asks whether I would move the relevant ordinary work into the candidate and treat it as excellent finished software. The combined Inbox/Documents/Analytics candidate does not meet that personal product-adoption gate. No score is removed for a delivery or data-ingestion feature outside the advertised local demo; the numerical score evaluates the tested UI contract.",
+      "scores": {
+        "clarity": 10,
+        "workflows": 25,
+        "fidelity": 20,
+        "continuity": 15,
+        "responsive": 18,
+        "craft": 10
+      },
+      "deductions": [
+        {
+          "id": "H-C1",
+          "criterion": "clarity",
+          "part": "information priority",
+          "points": 2,
+          "severity": "Extra discovery effort on a short enlarged-text phone",
+          "observation": "At 390×420 with true doubled text, the Open workspace link initially begins at y=1564.5. Four native 320px downward wheel movements bring it to y=284.5 and allow the link to open the frozen workspace.",
+          "cost": "The intended workspace task requires moving through about three viewport heights before its entry appears, despite the ordinary 390×844 first view having the entry visible.",
+          "evidence": [
+            "evidence/v08/ordinary-cold-25/H-short-home-discovery.json",
+            "evidence/v08/ordinary-cold-25/screenshots/H-390x420-2x-home.png",
+            "evidence/v08/ordinary-cold-25/screenshots/H-390x420-2x-workspace-entry-visible.png"
+          ]
+        }
+      ]
+    }
+  },
+  "thresholds": {
+    "adoption": 80,
+    "worldClass": 94,
+    "qualitativeGatesOverrideScore": true
+  },
+  "independence": "No product source, Productive UI skill, earlier reviewer content, builder reports or comparison alternatives were read before this judgment. Setup automatically displayed root AGENTS.md and changed-file names. Only the WebCodex task-mechanics skill was read.",
+  "evidence": "evidence/v08/ordinary-cold-25/quantitative-final.json",
+  "sourceReadingAfterSealOnly": true
+}
