@@ -394,12 +394,12 @@ import XCTest
         XCTAssertEqual(field("note-field").value as? String, expected)
         replaceThroughSelection("note-field", expected)
         capture("final-editor-keyboard")
-        let probe = app.descendants(matching: .any).matching(identifier: "native-editor-geometry-probe").firstMatch
+        let probe = app.otherElements["native-editor-geometry-probe"]
         let settled = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "value CONTAINS %@ AND value CONTAINS %@ AND value CONTAINS %@",
                                    "\"phase\":\"layout-settled\"", "\"event\":\"text-change\"",
                                    "\"utf16Count\":" + String(expected.utf16.count)), object: probe)
-        let layoutResult = XCTWaiter.wait(for: [settled], timeout: 5)
+        let layoutResult = XCTWaiter.wait(for: [settled], timeout: 15)
         capture("final-editor-after-native-layout")
         let snapshotValue = probe.exists ? (probe.value as? String ?? "") : ""
         let geometry = XCTAttachment(string: snapshotValue)

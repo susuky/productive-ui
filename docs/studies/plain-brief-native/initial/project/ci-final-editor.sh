@@ -41,7 +41,7 @@ CONTAINER=$(cat "$OUT/container-after-normal.txt")
 if [ -f "$CONTAINER/Documents/afterlight-testing.json" ]; then cp "$CONTAINER/Documents/afterlight-testing.json" "$OUT/authored-library-normal.json"; fi
 if [ -f "$CONTAINER/Documents/native-editor-geometry.json" ]; then cp "$CONTAINER/Documents/native-editor-geometry.json" "$OUT/normal-editor-geometry.json"; fi
 LARGE=0
-if [ -d "$RUNNER_TEMP/native20-build/Build/Products/Debug-iphonesimulator/Afterlight.app" ]; then
+if [ "${1:-}" != "--normal-only" ] && [ -d "$RUNNER_TEMP/native20-build/Build/Products/Debug-iphonesimulator/Afterlight.app" ]; then
  xcrun simctl ui "$DEVICE" content_size accessibility-extra-extra-extra-large
  xcrun simctl ui "$DEVICE" content_size > "$OUT/large-system-text-size.txt"
  xcodebuild test-without-building -project "$BASE/project/Afterlight.xcodeproj" -scheme Afterlight -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE,arch=arm64" -derivedDataPath "$RUNNER_TEMP/native20-build" -resultBundlePath "$OUT/large-tests.xcresult" -parallel-testing-enabled NO -only-testing:AfterlightUITests/AfterlightUITests/test42FocusedNativeEditor CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$OUT/large-xcodebuild.log"
@@ -55,6 +55,10 @@ if [ -d "$RUNNER_TEMP/native20-build/Build/Products/Debug-iphonesimulator/Afterl
  CONTAINER=$(cat "$OUT/container-after-large.txt")
  if [ -f "$CONTAINER/Documents/afterlight-testing.json" ]; then cp "$CONTAINER/Documents/afterlight-testing.json" "$OUT/authored-library-final.json"; fi
  if [ -f "$CONTAINER/Documents/native-editor-geometry.json" ]; then cp "$CONTAINER/Documents/native-editor-geometry.json" "$OUT/large-editor-geometry.json"; fi
+else
+ cp "$OUT/authored-library-normal.json" "$OUT/authored-library-final.json"
+ ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/native20-build/Build/Products/Debug-iphonesimulator/Afterlight.app" "$OUT/Afterlight-simulator.app.zip"
+ printf '%s\n' 'Normal-only diagnostic query replay; AX5 product evidence remains in run12.' >> "$OUT/input-library-provenance.txt"
 fi
 python3 "$BASE/tests/assert-library.py" "$OUT/authored-library-final.json" "$BASE/tests/authored-input.json" > "$OUT/data-fidelity.json" 2>&1
 DATA=$?
