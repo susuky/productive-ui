@@ -10,7 +10,7 @@ for item in json.loads((raw/'attachments/manifest.json').read_text()):
         name=re.sub(r'[^a-zA-Z0-9._-]','_',name)
         source=raw/'attachments'/a['exportedFileName'];target=folder/name
         shutil.copyfile(source,target)
-        manifest.append({'path':str(target),'original_exported_filename':a['exportedFileName'],'test':item['testIdentifier'],'timestamp':a['timestamp'],'size_bytes':target.stat().st_size,'associated_with_failure':a['isAssociatedWithFailure']})
+        manifest.append({'path':str(target),'original_exported_filename':a['exportedFileName'],'test':item['testIdentifier'],'timestamp':a.get('timestamp'),'size_bytes':target.stat().st_size,'associated_with_failure':a['isAssociatedWithFailure']})
 for name in ['test.log','stage.log','test-exit-code.txt','host-events.jsonl','host.log','host-health.json','cleanup-network.json','cleanup-snapshot.json','start.txt','end.txt']:
     if (raw/name).exists():shutil.copyfile(raw/name,dest/name)
 (dest/'attachment-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')

@@ -59,9 +59,23 @@ class NativeCold22Base: XCTestCase {
         for prefix in prefixKeys { route += "&prefix=" + prefix }
         let original = try host(route)["value"] as! String
         element.tap()
+
         if clear {
             let prior = (element.value as? String) ?? ""
-            if !prior.isEmpty { element.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: prior.count + 2)) }
+            if !prior.isEmpty {
+                if element.buttons.firstMatch.exists { element.buttons.firstMatch.tap(); element.tap() }
+                else if let action = button(["clear-search", "clear-query"], labels: ["清除搜尋", "清除搜尋文字", "清除文字", "Clear text"]) { action.tap(); element.tap() }
+                else {
+                    element.press(forDuration: 1.1)
+                    var selected = false
+                    for label in ["全選", "Select All", "選取全部"] {
+                        if app.menuItems[label].exists { app.menuItems[label].tap(); selected = true; break }
+                        if app.buttons[label].exists { app.buttons[label].tap(); selected = true; break }
+                    }
+                    if selected { element.typeText(XCUIKeyboardKey.delete.rawValue) }
+                    else { element.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: prior.count + 2)) }
+                }
+            }
         }
         element.press(forDuration: 1.1)
         var pasteControl: XCUIElement?
@@ -115,9 +129,37 @@ class NativeCold22Base: XCTestCase {
         return titleValue
     }
 
-    func reopenHome() { app.terminate(); launch() }
+
+    func clearSearchAtHome() {
+        let candidates = [app.searchFields.firstMatch, app.textFields["search-field"], app.textFields["search"], app.textFields["search-visits"]]
+        guard let field = candidates.first(where: { $0.exists }) else { return }
+        let labels = ["清除搜尋", "清除搜尋文字", "清除文字", "Clear text"]
+        if let action = button(["clear-search", "clear-query"], labels: labels) { action.tap() }
+        else if field.buttons.firstMatch.exists { field.buttons.firstMatch.tap() }
+        if app.buttons["取消"].exists { app.buttons["取消"].tap() }
+    }
+
+    func goHome() {
+        if let close = button(["close-editor"], labels: ["稍後"]) { close.tap() }
+        for _ in 0..<5 {
+            let back = app.buttons["BackButton"]
+            if !back.exists { break }
+            back.tap()
+        }
+        clearSearchAtHome()
+    }
+
+    func reopenHome() { app.terminate(); launch(); goHome() }
 
     func openVisit(_ title: String) throws {
+        if app.staticTexts["record-title"].exists && app.staticTexts["record-title"].label == title && app.navigationBars["展覽"].exists { return }
+        for _ in 0..<5 {
+            let back = app.buttons["BackButton"]
+            if !back.exists { break }
+            back.tap()
+            if app.staticTexts["record-title"].exists && app.staticTexts["record-title"].label == title && app.navigationBars["展覽"].exists { return }
+        }
+        clearSearchAtHome()
         let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", title)).firstMatch
         if row.exists { row.tap(); return }
         let text = app.staticTexts[title]

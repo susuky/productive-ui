@@ -18,5 +18,18 @@
       "error_code": "INVALID_ARGUMENT"
     },
     "resolution": "Same exact git show succeeded with project-relative cwd dot; product artifact unchanged."
+  },
+  {
+    "classification": "Operational log availability probe; no product UI effect or deduction",
+    "request_id": "native-cold-22-live-log-probe-1",
+    "command": [
+      "gh",
+      "api",
+      "repos/susuky/productive-ui/actions/jobs/145784363604/logs"
+    ],
+    "exit_code": 1,
+    "stdout": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:088e039c-801e-0001-21e9-84b3ac000000\nTime:2026-12-05T18:50:48.6280756Z</Message></Error>",
+    "stderr": "gh: HTTP 404\n",
+    "resolution": "Observed the existing run to natural completion and retained its full artifact; no replacement run or cancellation was issued."
   }
 ]

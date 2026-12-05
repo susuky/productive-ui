@@ -119,6 +119,23 @@ def prepare_narrow():
     threading.Thread(target=work, daemon=True).start()
     return STATE["narrow"]
 
+
+def release_extra_simulator():
+    if STATE.get("release"):
+        return STATE["release"]
+    target = "B5F76A68-5418-4E56-ADF2-6618D5152D49"
+    STATE["release"] = {"status": "running", "simulator": target}
+    def work():
+        try:
+            result = command(["xcrun", "simctl", "shutdown", target], timeout=180)
+            event("release-task-owned-extra-simulator", **result)
+            STATE["release"] = {"status": "done", "result": result}
+        except Exception as error:
+            STATE["release"] = {"status": "failed", "error": repr(error)}
+            event("release-extra-failed", error=repr(error))
+    threading.Thread(target=work, daemon=True).start()
+    return STATE["release"]
+
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         route = urllib.parse.urlparse(self.path)
@@ -145,6 +162,10 @@ class Handler(BaseHTTPRequestHandler):
                     raise RuntimeError(result["stderr"])
                 event("clipboard-original", key=key, characters=len(value))
                 data = {"key": key, "value": value}
+            elif route.path == "/release-extra":
+                data = release_extra_simulator()
+            elif route.path == "/release-state":
+                data = STATE.get("release", {"status": "not-started"})
             elif route.path == "/prepare-narrow":
                 data = prepare_narrow()
             elif route.path == "/narrow-state":
