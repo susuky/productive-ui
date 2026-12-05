@@ -61,6 +61,32 @@ Inspect default, selected, focused, pending, error, and narrow states of the cha
 
 A useful handoff names the design decision, shows its rendered effect, and points to its code owner. Keep design context small enough that the next agent can apply it before making a change.
 
+
+## Exchange a design system across pages and tools
+
+When a reusable handoff is needed, keep a short MASTER.md for the direction and code owners, master.tokens.json for actual values, and a page token file containing only justified overrides. Use the project's existing documentation and stylesheet conventions. Leave unrelated pages on the master values.
+
+Use the [DTCG 2025.10 format](https://www.designtokens.org/tr/2025.10/format/): colors carry colorSpace and components; dimensions carry value and px/rem unit; aliases retain the original token path. Optional org.productive-ui metadata maps a token to an existing CSS property through cssName. The token value remains standard DTCG data.
+
+The bundled exporter writes merged DTCG JSON and CSS:
+
+```bash
+python scripts/export-design-system.py design-system/master.tokens.json --out design-system/generated/master
+python scripts/export-design-system.py design-system/master.tokens.json --page design-system/pages/archive.tokens.json --selector ':root[data-design-page="archive"]' --out design-system/generated/archive
+```
+
+It supports sRGB color, dimension, fontFamily, fontWeight, number and duration, including aliases and inherited group types. Use the project's established compiler when other types are needed. CSS names default to the token path joined by hyphens; cssName preserves an existing name. Inspect the generated files before applying them.
+
+Export the actual files, load them in a fresh environment or a second page, and compare computed colors, spacing, text roles and representative components. Verify that the overridden page changes while the ordinary page retains master values. Operate the associated action through Save, Undo and reload; read the original authored content after the change.
+
+## Carry editable Figma decisions into existing code
+
+Read the actual file, frame, variable aliases, styles and component properties with the available Figma tools. Retain their identifiers with the handoff. Reuse an appropriate library component and its supported variants; create a local component for a product-specific row. Bind semantic variables to actual fills, borders, spacing and radii. Use instances for repeated rows.
+
+Map the changed component to its current code owner and event/data flow before editing. An archive action can reuse archiveNote(id) and its existing Undo callback. Keep note-opening and restore controls as sibling buttons. Use Code Connect mappings when the file has them; otherwise name the actual source component or function reused.
+
+Compare the same component region at desktop and phone widths with the actual frame. Record platform font mappings and measured geometry, and inspect saved screenshots. Include long authored content and enlarged text, then exercise a real download and fresh-context readback. Keep the editable design, token files and source patch so the next agent can change the design and repeat the exchange.
+
 ## Related approaches
 
 [Stitch Skills](https://github.com/google-labs-code/stitch-skills), [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), and [Impeccable](https://github.com/pbakaus/impeccable) offer additional design-system and refinement workflows.

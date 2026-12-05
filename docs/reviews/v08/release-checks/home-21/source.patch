@@ -1,0 +1,198 @@
+--- a/docs/demo/demo.js
++++ b/docs/demo/demo.js
+@@ -70,7 +70,7 @@
+   try { localStorage.setItem(storageKey,JSON.stringify({tickets:state.tickets,notes})); return true; }
+   catch (_) { return false; }
+ }
+-function placeToast(){const box=$('#toast'),heading=$('.workspace-heading');if(box&&!box.hidden&&heading){box.classList.add('inline-feedback');heading.insertAdjacentElement('afterend',box);}}
++function placeToast(){const box=$('#toast');if(box){box.classList.remove('inline-feedback');if(box.parentElement!==document.body)document.body.append(box);}}
+ function toast(message,action,callback) {
+   clearTimeout(toastTimer);const box=$('#toast');box.replaceChildren();
+   const text=document.createElement('span');text.textContent=message;box.append(text);
+@@ -191,7 +191,7 @@
+ }
+ function editor() {
+   const n=noteById();
+-  return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button><button class="btn primary" id="save-note"'+(!n?' disabled':'')+'>'+icon('check')+'Save</button>',state.notes.length+' notes')+
++  return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button><button class="btn primary" id="save-note"'+(!n?' disabled':'')+'>'+icon('check')+'Save</button><details class="notes-data-menu"><summary aria-label="Notes data" title="Notes data">•••</summary><div><button type="button" id="export-notes">Export notes</button><button type="button" id="import-notes">Import notes</button></div></details>',state.notes.length+' notes')+
+     banner('A home for your ideas','Capture your thoughts, bring your notes together, and keep your team on the same page.')+
+     '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents">'+state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+esc(note.time)+'</small><p>'+esc(noteExcerpt(note.body))+'</p></button>').join('')+'</section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'</summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Write':'Preview')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty"><strong>Create your first note</strong><button class="btn" id="empty-new-note">New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
+ }
+@@ -285,14 +285,42 @@
+   const previous=h.pop();n.title=previous.title;n.body=previous.body;
+   $('#note-title').value=n.title;$('#note-body').value=n.body;markDirty(n);field?.focus();
+ }
++function exportNotes(){
++  const payload={app:'stillwork-notes',version:1,exportedAt:new Date().toISOString(),notes:state.notes.map(n=>({...n}))};
++  const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}));
++  const a=document.createElement('a');a.href=url;a.download='stillwork-notes-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
++  $('.notes-data-menu').open=false;toast('Notes exported.');
++}
++let pendingNotes=null;
++async function readNotesImport(file){
++  if(!file)return;
++  try{
++    const p=JSON.parse(await file.text());
++    if(p?.app!=='stillwork-notes'||p.version!==1||!Array.isArray(p.notes)||!p.notes.every(n=>Number.isSafeInteger(n.id)&&typeof n.title==='string'&&typeof n.body==='string'&&typeof n.time==='string')||new Set(p.notes.map(n=>n.id)).size!==p.notes.length)throw new Error('format');
++    pendingNotes=p.notes.map(n=>({id:n.id,title:n.title,body:n.body,time:n.time}));
++    $('#notes-import-description').textContent=pendingNotes.length+' notes from '+file.name;
++    $('#notes-import-dialog').showModal();
++  }catch{pendingNotes=null;toast('Choose a Stillwork notes JSON export.');}
++  finally{$('#notes-import-file').value='';}
++}
++$('#notes-import-file').addEventListener('change',e=>readNotesImport(e.target.files[0]));
++$('#notes-import-dialog').addEventListener('close',()=>{
++  const dialog=$('#notes-import-dialog');
++  if(dialog.returnValue!=='import'||!pendingNotes){pendingNotes=null;return;}
++  const next=pendingNotes;pendingNotes=null;
++  if(!persist(next)){toast('Notes were not imported. Browser storage is unavailable.');return;}
++  state.notes=next;savedNotes=next.map(n=>({...n}));selectedNote=next[0]?.id??null;histories.clear();dirtyNotes.clear();positions.clear();editorPreview=false;detailOpen=false;scene='editor';render();toast('Imported '+next.length+' notes.');
++});
+ function bindEditor() {
+   syncEditorPreview();
+   fitDocumentTitle();
+   $('#preview-note')?.addEventListener('click',()=>{editorPreview=!editorPreview;syncEditorPreview();});
++  $('#export-notes').addEventListener('click',exportNotes);$('#import-notes').addEventListener('click',()=>{$('.notes-data-menu').open=false;$('#notes-import-file').click();});
+   $('#new-note').addEventListener('click',newNote);$('#save-note').addEventListener('click',saveNote);$('#empty-new-note')?.addEventListener('click',newNote);
+   $$('[data-note]').forEach(b=>b.addEventListener('click',()=>{selectedNote=Number(b.dataset.note);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-notes')?.focus();else $('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});}));
+   $('#back-notes')?.addEventListener('click',()=>{detailOpen=false;render();$('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});});
+   $('#note-title')?.addEventListener('input',e=>{const n=noteById();if(n.title===e.target.value)return;pushHistory(n);n.title=e.target.value;markDirty(n);});
++  $('#note-title')?.addEventListener('blur',e=>{if(mode==='after')e.target.scrollTop=0;});
+   $('#note-body')?.addEventListener('input',e=>{const n=noteById();if(n.body===e.target.value)return;pushHistory(n);n.body=e.target.value;markDirty(n);});
+   $('#undo-edit')?.addEventListener('click',()=>undoEdit());
+   for(const field of [$('#note-title'),$('#note-body')]) field?.addEventListener('keydown',e=>{
+@@ -338,11 +366,15 @@
+   $('#export-data')?.addEventListener('click',()=>{const csv='date,incoming,resolved,first_reply_minutes\n'+daily.slice(-range).map(d=>'2026-11-'+String(d.day).padStart(2,'0')+','+d.incoming+','+(d.resolved??'')+','+(d.reply??'')).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='stillwork-demo-'+range+'-days.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('CSV exported.');});
+ }
+ $$('[data-scene]').forEach(b=>b.addEventListener('click',()=>changeScene(b.dataset.scene)));
+-$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
++$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.mode);if(matchMedia('(max-width:760px)').matches)$('.demo-options').open=false;}));
+ addEventListener('resize',()=>{if(scene==='analytics'&&$('.chart-area'))$('.chart-area').innerHTML=chart(daily.slice(-range));
+   if(scene==='editor')fitDocumentTitle();});
+ function resetDemo(){editorPreview=false;state=fresh();const nextNotes=state.notes.map(n=>({...n}));const stored=persist(nextNotes);if(stored)savedNotes=nextNotes;selectedTicket=state.tickets[0].id;selectedNote=state.notes[0].id;inboxQuery='';inboxFilter='active';detailOpen=false;histories.clear();dirtyNotes.clear();if(!stored)state.notes.forEach(n=>dirtyNotes.add(n.id));undoArchive=null;range=14;analyticsView='chart';positions.clear();renderedScene=null;render();toast(stored?'Demo reset.':'Demo reset in this tab. Browser storage is unavailable.');}
+-$('#reset-data').addEventListener('click',resetDemo);
++$('#reset-data').addEventListener('click',()=>{resetDemo();if(matchMedia('(max-width:760px)').matches)$('.demo-options').open=false;});
++const compactOptions=matchMedia('(max-width:760px)');
++function syncOptions(){ $('.demo-options').open=!compactOptions.matches; }
++compactOptions.addEventListener('change',syncOptions);syncOptions();
++document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=document.activeElement?.closest('details');if(menu?.open){menu.open=false;$('summary',menu)?.focus();}}});
+ document.addEventListener('keydown',e=>{if(scene==='editor'&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&!e.isComposing&&e.keyCode!==229&&$('.editor-panel')?.getClientRects().length){e.preventDefault();saveNote();}});
+ window.addEventListener('message',event=>{
+   if(event.source!==parent||event.origin!==location.origin||event.data?.type!=='productive-ui-demo')return;
+@@ -352,4 +384,5 @@
+   if(['inbox','editor','analytics'].includes(next.scene)&&next.scene!==scene)changeScene(next.scene);
+ });
+ render();
++if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+ })();
+--- a/docs/demo/index.html
++++ b/docs/demo/index.html
+@@ -8,9 +8,9 @@
+ 
+ <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="demo.css">
+-<link rel="stylesheet" href="finish.css?v=20">
+-<link rel="stylesheet" href="v08.css?v=19">
+-<script src="demo.js?v=20" defer></script>
++<link rel="stylesheet" href="finish.css?v=21">
++<link rel="stylesheet" href="v08.css?v=21">
++<script src="demo.js?v=21" defer></script>
+ <title>Stillwork — Productive UI Interactive Workspace Demo</title>
+ <meta name="description" content="Try the Productive UI workspace demo: search, reply, archive and undo in an inbox, edit documents, and explore analytics in before-and-after layouts.">
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/demo/">
+@@ -31,20 +31,22 @@
+ <body class="mode-after">
+ <a class="skip-link" href="#workspace">Skip to workspace</a>
+ <header class="demo-bar">
+-<a class="wordmark" href="../"><span class="brand-mark" aria-hidden="true">p<span>.</span></span>productive<span class="wordmark-light">ui</span></a>
++<a class="wordmark" href="../"><span class="brand-mark" aria-hidden="true">p<span>.</span></span><span class="wordmark-label">productive<span class="wordmark-light">ui</span></span></a>
+ <nav class="scenes" aria-label="Demo scene">
+ <button data-scene="inbox" aria-pressed="true">Inbox</button>
+ <button data-scene="editor" aria-pressed="false">Editor</button>
+ <button data-scene="analytics" aria-pressed="false">Analytics</button>
+ </nav>
+-<div class="mode-switch" aria-label="Interface version">
++<details class="demo-options"><summary aria-label="Workspace options" title="Workspace options">•••</summary><div class="demo-options-panel"><div class="mode-switch" aria-label="Interface version">
+ <button data-mode="before" aria-pressed="false">Before</button>
+ <button data-mode="after" aria-pressed="true">After</button>
+ </div>
+-<a class="source-link" href="https://github.com/susuky/productive-ui" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
++<a class="source-link" href="https://github.com/susuky/productive-ui" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a><button id="reset-data" type="button">Reset demo</button><span class="options-storage">Saved in this browser</span></div></details>
+ </header>
+ <main id="workspace" tabindex="-1"></main>
+-<footer class="demo-foot"><span>Interactive example · Synthetic data · Saved in this browser</span><button id="reset-data">Reset demo</button></footer>
++<footer class="demo-foot"><span>Interactive example · Synthetic data · Saved in this browser</span></footer>
+ <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
++<input type="file" id="notes-import-file" accept=".json,application/json" hidden>
++<dialog id="notes-import-dialog" aria-labelledby="notes-import-title"><form method="dialog"><h2 id="notes-import-title">Import notes?</h2><p id="notes-import-description"></p><p>This will replace the notes saved in this browser.</p><div class="import-actions"><button class="btn" value="cancel">Cancel</button><button class="btn primary" id="confirm-notes-import" value="import">Import notes</button></div></form></dialog>
+ </body>
+ </html>--- /dev/null
++++ b/docs/demo/sw.js
+@@ -0,0 +1,11 @@
++const CACHE='stillwork-offline-home-21';
++const ASSETS=['./','./index.html','./demo.css','./finish.css?v=21','./v08.css?v=21','./demo.js?v=21','../assets/mark.svg','../assets/fonts/manrope-latin.woff2'];
++self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
++self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
++self.addEventListener('fetch',event=>{
++  if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;
++  event.respondWith(fetch(event.request).then(response=>{
++    if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}
++    return response;
++  }).catch(async()=>{const cache=await caches.open(CACHE);return await cache.match(event.request)||event.request.mode==='navigate'&&await cache.match('./index.html');}));
++});
+--- a/docs/demo/v08.css
++++ b/docs/demo/v08.css
+@@ -113,3 +113,53 @@
+ .mode-after .heading-actions{flex-wrap:wrap;max-width:100%}
+ .mode-after .heading-actions .btn{flex:none}
+ @media(max-width:760px){.mode-after .workspace-heading{min-height:54px;padding-block:5px}}
++
++/* Home 21: document work and secondary actions share the existing control rows. */
++.wordmark-label{display:inline-flex;align-items:baseline;gap:7px}
++.demo-bar .brand-mark{display:flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;line-height:1}
++.demo-options{position:relative;flex:none;margin-left:auto}
++.demo-options>summary{display:none;list-style:none;cursor:pointer;width:44px;min-height:44px;align-items:center;justify-content:center;font-size:16px;letter-spacing:1px;color:#3b506b}
++.demo-options>summary::-webkit-details-marker,.notes-data-menu>summary::-webkit-details-marker{display:none}
++.demo-options-panel{display:flex;align-items:center;gap:20px}
++.demo-options-panel #reset-data{border:0;background:none;color:#526246;font:inherit;font-size:11px;min-height:36px;cursor:pointer}
++.options-storage{display:none}
++.notes-data-menu{position:relative}
++.notes-data-menu>summary{list-style:none;display:flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;border:1px solid #bfcdb7;border-radius:5px;color:#3b506b;cursor:pointer;font-size:15px;line-height:1.4;letter-spacing:1px}
++.notes-data-menu>div{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:11em;max-width:calc(100vw - 32px);padding:6px;background:#fcfcfa;border:1px solid #bcc8d8;border-radius:6px;box-shadow:0 8px 24px #23395820}
++.notes-data-menu button{display:block;width:100%;border:0;background:none;text-align:left;padding:10px 12px;font:inherit;line-height:1.5;color:#304968;cursor:pointer}
++.notes-data-menu button:hover{background:#e6edf6}
++#notes-import-dialog{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:24px;border:1px solid #b6c2d1;border-radius:10px;background:#fcfcfa;color:#25324a;overflow:auto}
++#notes-import-dialog::backdrop{background:#182d4860}
++#notes-import-dialog h2{font-size:1.25rem;line-height:1.4;margin:0 0 12px}
++#notes-import-dialog p{font-size:.9375rem;line-height:1.6;overflow-wrap:anywhere}
++.import-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:24px}
++.mode-after .document-title{max-height:2lh;overflow-y:auto;margin-bottom:18px;scrollbar-width:thin}
++.mode-after .document-title:focus{max-height:min(6lh,38svh)}
++@media(max-width:760px){
++  .demo-bar{min-height:52px;height:auto;flex-wrap:nowrap;padding:4px 8px;gap:6px}
++  .demo-bar .wordmark{flex:none;margin:0;gap:0}
++  .demo-bar .wordmark-label{display:none}
++  .demo-bar .brand-mark{width:1.25em;height:1.25em;font-size:23px;line-height:1}
++  .mode-after .demo-bar .scenes,.demo-bar .scenes{order:0;flex:1 1 0;min-width:0;width:auto;flex-wrap:nowrap;overflow:auto;justify-content:flex-start;scrollbar-width:none;margin:0}
++  .demo-bar .scenes button{flex:1 0 auto;padding-inline:8px;min-width:0;min-height:44px}
++  .demo-options{margin:0}
++  .demo-options>summary{display:flex}
++  .demo-options-panel{position:absolute;top:calc(100% + 5px);right:0;z-index:40;display:flex;flex-direction:column;align-items:stretch;gap:8px;width:max-content;max-width:calc(100vw - 24px);padding:12px;background:#fcfcfa;border:1px solid #bcc8d8;border-radius:7px;box-shadow:0 8px 24px #23395820}
++  .demo-options .mode-switch{order:0;margin:0;flex-wrap:wrap}
++  .demo-options .source-link{display:block;padding:10px 8px}
++  .demo-options-panel #reset-data{text-align:left;font-size:12px;padding:8px;min-height:44px}
++  .options-storage{display:block;font-size:11px;color:#61708a;padding:0 8px}
++  .mode-after:not(.embed){height:100svh;display:flex;flex-direction:column;overflow:hidden}
++  .mode-after:not(.embed) #workspace{flex:1;min-height:0;height:auto;width:100%;padding:0;overflow:hidden}
++  .mode-after:not(.embed) .demo-foot{display:none}
++  .mode-after .workspace-heading .heading-count{display:none}
++  .mode-after .workspace-heading .heading-actions{gap:6px}
++  .notes-data-menu>summary{min-width:40px;min-height:40px}
++  .mode-after .document-content{padding:16px 20px 14px}
++  .mode-after .document-title{margin-bottom:14px}
++}
++@media(max-width:760px) and (max-height:480px){
++  .mode-after .app-main:has(.editor-workspace.mobile-detail) .workspace-heading>div:first-child{display:none}
++  .mode-after .app-main:has(.editor-workspace.mobile-detail) .workspace-heading{min-height:48px;padding-block:4px}
++  .mode-after .document-content{padding-top:12px}
++}

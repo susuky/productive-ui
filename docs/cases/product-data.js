@@ -2,11 +2,35 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "products/atlas/v08/iteration-18/README.md",
+    "report": "../reviews/v08/daily-cold-21-followup/handoff.md",
     "task": "Continue today’s workout. Read the night behind it.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "v0.8 iterations 1–18; normal deployed service and frozen comparison builds",
+    "afterCommit": "v0.8 iterations 1–22; normal deployed service and frozen comparison builds",
     "views": [
+      {
+        "id": "workout-22-desktop",
+        "label": "Next set · 1440 × 900 · 22",
+        "width": 1440,
+        "height": 900,
+        "description": "Completed exercises use a compact summary; the next set stays above phone navigation.",
+        "before": "../assets/daily-22-21/pair-atlas-before-1440x900.png",
+        "after": "../assets/daily-22-21/pair-atlas-after-1440x900.png",
+        "beforeRevision": "Iteration 21 · frozen build",
+        "afterRevision": "Iteration 22 · deployed build",
+        "note": "Same authored synthetic records, viewport, normal text and initial scroll. Enlarged-text actions, actual downloads and fresh readback are linked in the implementation report."
+      },
+      {
+        "id": "workout-22-phone",
+        "label": "Next set · 320 × 568 · 22",
+        "width": 320,
+        "height": 568,
+        "description": "Completed exercises use a compact summary; the next set stays above phone navigation.",
+        "before": "../assets/daily-22-21/pair-atlas-before-320x568.png",
+        "after": "../assets/daily-22-21/pair-atlas-after-320x568.png",
+        "beforeRevision": "Iteration 21 · frozen build",
+        "afterRevision": "Iteration 22 · deployed build",
+        "note": "Same authored synthetic records, viewport, normal text and initial scroll. Enlarged-text actions, actual downloads and fresh readback are linked in the implementation report."
+      },
       {
         "id": "journal-18",
         "label": "Journal · 1440 × 900 · 18",
@@ -653,24 +677,35 @@ export const cases = [
         "after": "products/atlas/v08/iteration-9/after/after-1.png"
       }
     ],
-    "capture": "Each group pairs the same synthetic records, selected day, route, clock, locale and viewport. Iteration 17 compares frozen 16 with frozen and normally deployed 17.",
+    "capture": "The latest pairs use the same authored synthetic records, viewport and scroll start in the frozen prior and candidate builds. Earlier pairs retain their own versions and capture conditions.",
     "changes": [
+      "The next weight input moves from y493 to y397 at 320 × 568, above the bottom navigation.",
+      "Completed exercises use an expandable summary; activity timing and ordering use the existing actions.",
       "Journal tabs, search and filters share the existing toolbar; date controls share the period row and day cards keep their natural height.",
       "Whole-session Save acknowledges submitted child-set values while preserving genuinely later edits. Reopen and reload retain all three recorded sets.",
       "Opening a new session clears the previous success feedback. Recovery charts allocate room for readable 14 px axes and actual doubled text.",
       "The seated-row alias resolves the existing exercise image. Existing stored workouts and the normal service database remain in place."
     ],
     "checks": [
+      "The same 52.5 × 12 set, a new 20.5 × 9 set, and an unsaved 22.5 × 7 set survive the recorded real-input, Undo, offline and fresh-login paths.",
       "The same completed record changes to 115 kg × 4 @8.5; the journal, reopened editor and reload agree on 3/3 and 1,560 kg·reps.",
       "Offline whole-session Save retains an unfinished 70 kg × 6 row as pending; explicit completion moves the session from 4/12 to 5/12 and survives offline/online reload.",
       "Daily check-in values 8/3/2 and its note persist. Search, filters and recovery work through desktop, narrow, short and actual doubled-text states.",
       "Product TypeScript and production build pass; the existing 3001 backend/database and 3015 preview remain."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "Iteration18 repairs review15 with matched journal, completed-record, feedback and recovery states; the original86-point verdict remains attached to iteration17.",
+    "iteration": "Iteration 22 compacts the next-set flow. The source patch and normal service deployment are recorded separately.",
     "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
-    "review": "Independent review17 operated iteration18 and scored100/100, with own partial sets, health diary, reload and actual CSV export.",
+    "review": "Review 21 froze an original 78/100 for iteration 21. Its event-by-event correction retracts the input-loss attribution; that historical score remains affected. Iteration 22 is awaiting its own independent verdict.",
     "evidence": [
+      {
+        "label": "Current implementation, real inputs and fresh readback",
+        "href": "../reviews/v08/daily-cold-21-followup/handoff.md"
+      },
+      {
+        "label": "Current deployed frontend",
+        "href": "products/atlas/v08/iteration-22/deployment.json"
+      },
       {
         "label": "Current matched implementation and source",
         "href": "products/atlas/v08/iteration-18/README.md"
@@ -769,18 +804,42 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "journal-18",
-      "phone": "completed-record-18"
+      "desktop": "workout-22-desktop",
+      "phone": "workout-22-phone"
     }
   },
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "products/kanso/v08/iteration-17/README.md",
+    "report": "../reviews/v08/daily-cold-21-followup/handoff.md",
     "task": "Find a useful idea. Return exactly where you left it.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "v0.8 iterations 1–17; normal deployed service and frozen comparison builds",
+    "afterCommit": "v0.8 iterations 1–21; normal deployed service and frozen comparison builds",
     "views": [
+      {
+        "id": "canvas-21-desktop",
+        "label": "Native canvas · 1440 × 900 · 21",
+        "width": 1440,
+        "height": 900,
+        "description": "The same authored native scene remains in place while drawing tools own their scrolling.",
+        "before": "../assets/daily-22-21/pair-kanso-before-1440x900.png",
+        "after": "../assets/daily-22-21/pair-kanso-after-1440x900.png",
+        "beforeRevision": "Iteration 20 · frozen build",
+        "afterRevision": "Iteration 21 · deployed build",
+        "note": "Same authored synthetic records, viewport, normal text and initial scroll. Enlarged-text actions, actual downloads and fresh readback are linked in the implementation report."
+      },
+      {
+        "id": "canvas-21-phone",
+        "label": "Native canvas · 320 × 568 · 21",
+        "width": 320,
+        "height": 568,
+        "description": "The same authored native scene remains in place while drawing tools own their scrolling.",
+        "before": "../assets/daily-22-21/pair-kanso-before-320x568.png",
+        "after": "../assets/daily-22-21/pair-kanso-after-320x568.png",
+        "beforeRevision": "Iteration 20 · frozen build",
+        "afterRevision": "Iteration 21 · deployed build",
+        "note": "Same authored synthetic records, viewport, normal text and initial scroll. Enlarged-text actions, actual downloads and fresh readback are linked in the implementation report."
+      },
       {
         "id": "sticky-17",
         "label": "Sticky text · iteration17",
@@ -1485,23 +1544,34 @@ export const cases = [
         "after": "products/kanso/v08/iteration-8/evidence/replay-after-heading-390.png"
       }
     ],
-    "capture": "Each group pairs the same source notes, native scene, locale and viewport. Iteration 17 compares the same 24 native objects and deliberate 110% camera in separate private workspaces.",
+    "capture": "The latest pairs use the same authored synthetic records, viewport and scroll start in the frozen prior and candidate builds. Earlier pairs retain their own versions and capture conditions.",
     "changes": [
+      "The drawing toolbar owns horizontal scrolling; the native canvas remains at x0.",
+      "At 390 × 420 and doubled text, the tool band shrinks from 82 to 58 px.",
       "Default sticky text uses readable ink: light-theme contrast 2.07:1 → 8.04:1.",
       "Existing authored colors, fonts, backgrounds and native geometry remain unchanged.",
       "Research mode removes the native hint that covered annotations at doubled text."
     ],
     "checks": [
+      "Actual enlarged-text entry, native object movement, download, fresh native import and a 680 × 290 PNG are retained. A short-screen edit reopens with seven native objects.",
       "Actual 24-element native comparison: only the legacy default text color changes.",
       "Native creation, Undo, save/reload and the 110% camera verified.",
       "390 × 640, 320 × 568 and 390 × 420 with independently doubled text.",
       "Normal port 4310 frontend deployed; existing backend, environment and data mount retained."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "Iteration 17: readable native stickies and unobstructed enlarged canvas text.",
-    "method": "The original baseline and new production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
-    "review": "Independent review 17 scored iteration 16 at 96/100. This subsequent implementation repairs its two observed findings; its independent review is recorded separately.",
+    "iteration": "Iteration 21 preserves the native canvas position while reaching enlarged drawing tools.",
+    "method": "Earlier opening-time study: the original baseline and its compared production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
+    "review": "Review 21 scored isolated iteration 20 at 86/100, with daily notes adoption Yes and world-class No. Iteration 21 is awaiting its own independent verdict.",
     "evidence": [
+      {
+        "label": "Current implementation, real inputs and fresh readback",
+        "href": "../reviews/v08/daily-cold-21-followup/handoff.md"
+      },
+      {
+        "label": "Current deployed frontend",
+        "href": "products/kanso/v08/iteration-21/deployment.json"
+      },
       {
         "label": "Current sticky contrast, authored-style continuity and enlarged-text replay",
         "href": "products/kanso/v08/iteration-17/README.md"
@@ -1604,8 +1674,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "sticky-17",
-      "phone": "menu-17"
+      "desktop": "canvas-21-desktop",
+      "phone": "canvas-21-phone"
     }
   },
   {

@@ -1,0 +1,47 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toBeVisible() failed
+
+Locator: getByText('已儲存', { exact: true })
+Expected: visible
+Error: strict mode violation: getByText('已儲存', { exact: true }) resolved to 2 elements:
+    1) <span>已儲存</span> aka getByRole('button', { name: '已儲存' })
+    2) <strong>已儲存</strong> aka locator('[id="_r_1_"]').getByText('已儲存')
+
+Call log:
+  - Expect "toBeVisible" getByText('已儲存', { exact: true }) with timeout 5000ms
+  - waiting for getByText('已儲存', { exact: true })
+
+    at captureRawStack (/home/nvidia/ping/kanso/node_modules/playwright-core/lib/coreBundle.js:9551:17)
+    at callMatcherAsStep (/home/nvidia/ping/kanso/node_modules/playwright/lib/matchers/expect.js:13342:57)
+    at Object.toBeVisible (/home/nvidia/ping/kanso/node_modules/playwright/lib/matchers/expect.js:13334:23)
+    at runCanvasAutoText (/home/nvidia/ping/kanso/tests/canvas-auto-text.browser.mjs:82:60)
+    at async file:///home/nvidia/ping/kanso/tests/canvas-auto-text.browser.mjs:100:85 {
+  matcherResult: {
+    message: 'expect(locator).toBeVisible() failed\n' +
+      '\n' +
+      "Locator: getByText('已儲存', { exact: true })\n" +
+      'Expected: visible\n' +
+      "Error: strict mode violation: getByText('已儲存', { exact: true }) resolved to 2 elements:\n" +
+      "    1) <span>已儲存</span> aka getByRole('button', { name: '已儲存' })\n" +
+      `    2) <strong>已儲存</strong> aka locator('[id="_r_1_"]').getByText('已儲存')\n` +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toBeVisible" getByText('已儲存', { exact: true }) with timeout 5000ms\n` +
+      "  - waiting for getByText('已儲存', { exact: true })\n",
+    pass: false,
+    actual: undefined,
+    name: 'toBeVisible',
+    expected: 'visible',
+    log: [
+      `  - Expect "toBeVisible" getByText('已儲存', { exact: true }) with timeout 5000ms`,
+      "  - waiting for getByText('已儲存', { exact: true })"
+    ],
+    timeout: undefined,
+    ariaSnapshot: undefined
+  }
+}
+
+Node.js v24.15.0

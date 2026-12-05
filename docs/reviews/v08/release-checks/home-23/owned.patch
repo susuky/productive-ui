@@ -1,0 +1,1597 @@
+--- a/docs/demo/demo.js
++++ b/docs/demo/demo.js
+@@ -100,6 +100,8 @@
+ function banner(title,body) {return '<section class="intro-banner before-only"><h2>'+title+'</h2><p>'+body+'</p></section>';}
+ function syncControls() {
+   document.body.dataset.scene=scene;
++  $('#current-scene').textContent=({inbox:'Inbox',editor:'Documents',analytics:'Analytics'})[scene];
++  $('.current-mode').textContent=mode==='after'?'After':'Before';
+   document.body.classList.toggle('mode-before',mode==='before');
+   document.body.classList.toggle('mode-after',mode==='after');
+   $$('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===scene)));
+@@ -114,7 +116,7 @@
+   const wasVisible=rect&&clip&&rect.height>0&&rect.bottom>clip.top&&rect.top<clip.bottom;
+   mode=next;syncControls();
+   if(scene==='analytics'&&$('.chart-area'))$('.chart-area').innerHTML=chart(daily.slice(-range));
+-  if(scene==='editor')fitDocumentTitle();
++  if(scene==='editor'){fitDocumentTitle();placeDocumentMeta();}
+   if(wasVisible)row.scrollIntoView({block:'nearest',inline:'nearest'});
+ }
+ function render() {
+@@ -140,7 +142,7 @@
+   if(region) region.scrollTop=positions.get(scene+'-'+renderedRecord)||0;
+   placeToast();
+ }
+-function changeScene(next){if(next===scene)return;const fromSidebar=document.activeElement?.matches('[data-nav]');scene=next;detailOpen=false;render();if(fromSidebar)$('[data-nav="'+scene+'"]')?.focus();}
++function changeScene(next){$('.scene-picker').open=false;if(next===scene)return;const fromSidebar=document.activeElement?.matches('[data-nav]');scene=next;detailOpen=false;render();if(fromSidebar)$('[data-nav="'+scene+'"]')?.focus();}
+ function visibleTickets() {
+   return state.tickets.filter(t=>(inboxFilter==='archived'?t.status==='archived':inboxFilter==='open'?t.status==='open':inboxFilter==='waiting'?t.status==='waiting':t.status!=='archived')&&(t.name+' '+t.subject+' '+t.preview).toLowerCase().includes(inboxQuery.toLowerCase()));
+ }
+@@ -200,7 +202,7 @@
+ }
+ function editor() {
+   const n=noteById();
+-  return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button><button class="btn primary" id="save-note"'+(!n?' disabled':'')+'>'+icon('check')+'Save</button><details class="notes-data-menu"><summary aria-label="Notes data" title="Notes data">•••</summary><div><button type="button" id="export-notes">Export notes</button><button type="button" id="import-notes">Import notes</button></div></details>',state.notes.length+' notes')+
++  return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button><button class="btn primary" id="save-note"'+(!n?' disabled':'')+'>'+icon('check')+'<span class="save-label">'+(dirtyNotes.has(n?.id)?'Save':'Saved')+'</span></button><details class="notes-data-menu"><summary aria-label="Document actions" title="Document actions">•••</summary><div><button type="button" id="export-notes">Export notes</button><button type="button" id="import-notes">Import notes</button></div></details>',state.notes.length+' notes')+
+     banner('A home for your ideas','Capture your thoughts, bring your notes together, and keep your team on the same page.')+
+     '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents">'+state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+esc(note.time)+'</small><p>'+esc(noteExcerpt(note.body))+'</p></button>').join('')+'</section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'</summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Write':'Preview')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty"><strong>Create your first note</strong><button class="btn" id="empty-new-note">New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
+ }
+@@ -245,6 +247,12 @@
+   $$('[data-format]').forEach(b=>{b.disabled=editorPreview;});
+ }
+ 
++function placeDocumentMeta(){
++  const status=$('.document-status'),menu=$('.notes-data-menu>div');if(!status||!menu)return;
++  const preview=$('#preview-note'),words=$('#word-count'),saved=$('#save-state');
++  if(mode==='after'){menu.prepend(preview);menu.append(words,saved);status.hidden=true;}
++  else{status.append(words,preview,saved);status.hidden=false;}
++}
+ function fitDocumentTitle(){
+   const title=$('#note-title');if(!title)return;
+   if(mode==='after'){title.style.removeProperty('height');return;}
+@@ -271,6 +279,7 @@
+   const dirty=!saved||saved.title!==n.title||saved.body!==n.body;
+   if(dirty)dirtyNotes.add(n.id);else dirtyNotes.delete(n.id);
+   $('#save-state').textContent=dirty?'Unsaved changes':'Saved';$('#save-state').className=dirty?'':'saved';
++  $('.save-label').textContent=dirty?'Save':'Saved';
+   $('#word-count').textContent=words(n.body)+' words · Markdown';$('#outline-links').innerHTML=outline(n.body);$('.outline-menu-items').innerHTML=outline(n.body);bindOutline();
+   if(editorPreview)$('#document-preview').innerHTML=renderMarkdown(n.body);
+   const row=$('[data-note="'+n.id+'"]');if(row){$('strong',row).textContent=n.title||'Untitled';$('p',row).textContent=noteExcerpt(n.body);}
+@@ -285,7 +294,7 @@
+   const n=noteById();if(!n)return;
+   const saved={...n,time:'Edited just now'};
+   const nextNotes=savedNotes.some(note=>note.id===n.id)?savedNotes.map(note=>note.id===n.id?saved:note):[saved,...savedNotes];
+-  if(persist(nextNotes)){savedNotes=nextNotes;n.time=saved.time;dirtyNotes.delete(n.id);$('#save-state').textContent='Saved';$('#save-state').className='saved';const row=$('[data-note="'+n.id+'"]');if(row)$('small',row).textContent=n.time;toast('Document saved.');}
++  if(persist(nextNotes)){savedNotes=nextNotes;n.time=saved.time;dirtyNotes.delete(n.id);$('#save-state').textContent='Saved';$('#save-state').className='saved';$('.save-label').textContent='Saved';const row=$('[data-note="'+n.id+'"]');if(row)$('small',row).textContent=n.time;toast('Document saved.');}
+   else{markDirty(n);toast('Document kept in this tab. Browser storage is unavailable.');}
+ }
+ function undoEdit(field=$('#note-body')) {
+@@ -322,8 +331,9 @@
+ });
+ function bindEditor() {
+   syncEditorPreview();
++  placeDocumentMeta();
+   fitDocumentTitle();
+-  $('#preview-note')?.addEventListener('click',()=>{editorPreview=!editorPreview;syncEditorPreview();});
++  $('#preview-note')?.addEventListener('click',()=>{editorPreview=!editorPreview;syncEditorPreview();$('.notes-data-menu').open=false;});
+   $('#export-notes').addEventListener('click',exportNotes);$('#import-notes').addEventListener('click',()=>{$('.notes-data-menu').open=false;$('#notes-import-file').click();});
+   $('#new-note').addEventListener('click',newNote);$('#save-note').addEventListener('click',saveNote);$('#empty-new-note')?.addEventListener('click',newNote);
+   $$('[data-note]').forEach(b=>b.addEventListener('click',()=>{selectedNote=Number(b.dataset.note);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-notes')?.focus();else $('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});}));
+@@ -350,7 +360,7 @@
+ function chart(data) {
+   const mobile=matchMedia('(max-width:760px)').matches, workspaceStyle=getComputedStyle($('#workspace'));
+   const usable=$('#workspace').clientWidth-parseFloat(workspaceStyle.paddingLeft)-parseFloat(workspaceStyle.paddingRight);
+-  const sidebar=mobile?0:parseFloat(getComputedStyle(document.body).getPropertyValue('--sidebar'));
++  const sidebar=mobile||mode==='after'?0:parseFloat(getComputedStyle(document.body).getPropertyValue('--sidebar'));
+   const w=mobile?Math.max(260,innerWidth-84):Math.max(480,usable-sidebar-96),h=215,left=37,right=20,top=18,bottom=34,max=160;
+   const step=(w-left-right)/data.length;
+   const x=i=>mode==='after'?left+(i+.5)*step:left+i*(w-left-right)/(data.length-1),y=v=>top+(max-v)*(h-top-bottom)/max;
+@@ -380,9 +390,7 @@
+   if(scene==='editor')fitDocumentTitle();});
+ function resetDemo(){editorPreview=false;state=fresh();const nextNotes=state.notes.map(n=>({...n}));const stored=persist(nextNotes);if(stored)savedNotes=nextNotes;selectedTicket=state.tickets[0].id;selectedNote=state.notes[0].id;inboxQuery='';inboxFilter='active';detailOpen=false;histories.clear();dirtyNotes.clear();if(!stored)state.notes.forEach(n=>dirtyNotes.add(n.id));undoArchive=null;range=14;analyticsView='chart';positions.clear();renderedScene=null;render();toast(stored?'Demo reset.':'Demo reset in this tab. Browser storage is unavailable.');}
+ $('#reset-data').addEventListener('click',()=>{resetDemo();if(matchMedia('(max-width:760px)').matches)$('.demo-options').open=false;});
+-const compactOptions=matchMedia('(max-width:760px)');
+-function syncOptions(){ $('.demo-options').open=!compactOptions.matches; }
+-compactOptions.addEventListener('change',syncOptions);syncOptions();
++$('.demo-options').open=false;
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=document.activeElement?.closest('details');if(menu?.open){menu.open=false;$('summary',menu)?.focus();}}});
+ document.addEventListener('keydown',e=>{if(scene==='editor'&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&!e.isComposing&&e.keyCode!==229&&$('.editor-panel')?.getClientRects().length){e.preventDefault();saveNote();}});
+ window.addEventListener('message',event=>{
+--- a/docs/demo/index.html
++++ b/docs/demo/index.html
+@@ -8,9 +8,9 @@
+ 
+ <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="demo.css">
+-<link rel="stylesheet" href="finish.css?v=22">
+-<link rel="stylesheet" href="v08.css?v=22">
+-<script src="demo.js?v=22" defer></script>
++<link rel="stylesheet" href="finish.css?v=23">
++<link rel="stylesheet" href="v08.css?v=23">
++<script src="demo.js?v=23" defer></script>
+ <title>Stillwork — Productive UI Interactive Workspace Demo</title>
+ <meta name="description" content="Try the Productive UI workspace demo: search, reply, archive and undo in an inbox, edit documents, and explore analytics in before-and-after layouts.">
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/demo/">
+@@ -31,13 +31,14 @@
+ <body class="mode-after">
+ <a class="skip-link" href="#workspace">Skip to workspace</a>
+ <header class="demo-bar">
+-<a class="wordmark" href="../"><span class="brand-mark" aria-hidden="true">p<span>.</span></span><span class="wordmark-label">productive<span class="wordmark-light">ui</span></span></a>
++<a aria-label="Productive UI homepage" class="wordmark" href="../"><span class="brand-mark" aria-hidden="true">p<span>.</span></span><span class="wordmark-label">productive<span class="wordmark-light">ui</span></span></a>
+ <nav class="scenes" aria-label="Demo scene">
+ <button data-scene="inbox" aria-pressed="true">Inbox</button>
+-<button data-scene="editor" aria-pressed="false">Editor</button>
++<button data-scene="editor" aria-pressed="false">Documents</button>
+ <button data-scene="analytics" aria-pressed="false">Analytics</button>
+ </nav>
+-<details class="demo-options"><summary aria-label="Workspace options" title="Workspace options">•••</summary><div class="demo-options-panel"><div class="mode-switch" aria-label="Interface version">
++<details class="scene-picker"><summary aria-label="Choose workspace"><span id="current-scene">Inbox</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><nav aria-label="Workspace"><button data-scene="inbox" aria-pressed="true">Inbox</button><button data-scene="editor" aria-pressed="false">Documents</button><button data-scene="analytics" aria-pressed="false">Analytics</button></nav></details>
++<details class="demo-options"><summary aria-label="Workspace options" title="Workspace options"><span class="current-mode">After</span><span aria-hidden="true">•••</span></summary><div class="demo-options-panel"><div class="mode-switch" aria-label="Interface version">
+ <button data-mode="before" aria-pressed="false">Before</button>
+ <button data-mode="after" aria-pressed="true">After</button>
+ </div>
+--- a/docs/demo/sw.js
++++ b/docs/demo/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='stillwork-offline-home-22';
+-const ASSETS=['./','./index.html','./demo.css','./finish.css?v=22','./v08.css?v=22','./demo.js?v=22','../assets/mark.svg','../assets/fonts/manrope-latin.woff2'];
++const CACHE='stillwork-offline-home-23';
++const ASSETS=['./','./index.html','./demo.css','./finish.css?v=23','./v08.css?v=23','./demo.js?v=23','../assets/mark.svg','../assets/fonts/manrope-latin.woff2'];
+ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',event=>{
+--- a/docs/demo/v08.css
++++ b/docs/demo/v08.css
+@@ -166,3 +166,78 @@
+ 
+ /* Keep the reply action visible when a short viewport has enlarged text. */
+ @media (max-height:480px) and (max-width:760px){.mode-after .thread-person small{display:none}}
++
++/* Home 23: one scene navigator; the authored document owns the working surface. */
++.mode-after{--sidebar:0px}
++.mode-after .app-shell{grid-template-columns:minmax(0,1fr)}
++.mode-after .app-sidebar{display:none}
++.mode-after:not(.embed){height:100svh;display:flex;flex-direction:column;overflow:hidden}
++.mode-after:not(.embed) #workspace{flex:1;min-height:0;height:auto;width:100%;padding:16px 24px 22px;overflow:hidden}
++.mode-after:not(.embed) .demo-foot{display:none}
++.demo-bar{height:auto;min-height:64px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;padding:8px 24px}
++.demo-bar .wordmark,.demo-bar .scenes{min-width:0;margin:0}
++.demo-bar .scenes{justify-content:flex-start;flex-wrap:nowrap;overflow:visible;gap:4px}
++.demo-bar .scenes button{white-space:nowrap;font-size:14px;line-height:1.4;min-height:44px}
++.demo-options{margin:0}
++.demo-options>summary{display:flex;width:auto;gap:10px;min-height:44px;padding:0 8px;font-size:14px;line-height:1.4}
++.current-mode{letter-spacing:0}
++.demo-options-panel{position:absolute;top:calc(100% + 8px);right:0;z-index:40;display:flex;flex-direction:column;align-items:stretch;gap:8px;width:max-content;max-width:calc(100vw - 24px);padding:12px;background:#fcfcfa;border:1px solid #bcc8d8;border-radius:7px;box-shadow:0 8px 24px #23395820}
++.demo-options:not([open]) .demo-options-panel{display:none}
++.demo-options .mode-switch{order:0;margin:0;flex-wrap:wrap}
++.demo-options .source-link{display:block;padding:10px 8px}
++.demo-options-panel #reset-data{text-align:left;font-size:13px;padding:8px;min-height:44px}
++.options-storage{display:block;font-size:12px;color:#526581;padding:0 8px}
++.scene-picker{display:none;position:relative;min-width:0}
++.scene-picker>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;min-height:44px;padding:5px 8px;color:#253a59;font-size:16px;line-height:1.35;font-weight:650;cursor:pointer}
++.scene-picker>summary::-webkit-details-marker{display:none}
++.scene-picker>summary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
++.scene-picker nav{position:absolute;left:0;top:calc(100% + 5px);z-index:42;min-width:100%;width:max-content;max-width:calc(100vw - 80px);padding:6px;background:#fcfcfa;border:1px solid #bcc8d8;border-radius:6px;box-shadow:0 8px 24px #23395820}
++.scene-picker:not([open]) nav{display:none}
++.scene-picker button{display:block;width:100%;min-height:44px;text-align:left;padding:10px 12px;border:0;background:none;font:inherit;font-size:16px;line-height:1.35;color:#304968}
++.scene-picker button[aria-pressed=true]{background:#e1eaf8;color:#243e65;font-weight:650}
++.mode-after .document-title,.mode-after .document-title:focus{max-height:none;overflow:hidden;font-size:30px;line-height:1.35;letter-spacing:-.7px;margin-bottom:20px}
++.mode-after .document-content{padding:28px 36px 24px;max-width:940px}
++.mode-after .document-status[hidden]{display:none}
++.mode-after .notes-data-menu #word-count,.mode-after .notes-data-menu #save-state{display:block;padding:7px 12px;font-size:13px;line-height:1.5;color:#526581}
++.mode-after .notes-data-menu #word-count{border-top:1px solid #d8e1ed;margin-top:5px}
++.mode-after .notes-data-menu #save-state{padding-top:0}
++.mode-after .notes-data-menu #save-state.saved{color:#315e50}
++.mode-after .notes-data-menu .preview-toggle{margin:0;border:0;background:none;border-radius:3px;font:inherit;text-align:left}
++.mode-after .notes-data-menu .preview-toggle[aria-pressed=true]{background:#e1eaf8;color:#243e65}
++.mode-after .note-row strong{font-size:15px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
++.mode-after .note-row small{font-size:12px;line-height:1.5}
++.mode-after .note-row p{font-size:13px;line-height:1.6}
++.mode-after .document-tools{height:auto;min-height:48px;flex-wrap:wrap}
++.mode-after .workspace-heading{min-height:56px;padding:6px 22px}
++.mode-after .inbox-workspace{grid-template-columns:355px minmax(0,1fr)}
++.mode-after .editor-workspace{grid-template-columns:255px minmax(0,1fr) 160px}
++@media(max-width:1180px){
++ .demo-bar .wordmark-label{display:none}
++ .mode-after .editor-workspace{grid-template-columns:225px minmax(0,1fr)}
++ .mode-after .inbox-workspace{grid-template-columns:310px minmax(0,1fr)}
++ .mode-after .document-content{padding-inline:28px}
++}
++@media(max-width:760px){
++ .demo-bar{min-height:52px;padding:4px 8px;gap:8px;grid-template-columns:36px minmax(0,1fr) 44px}
++ .demo-bar .wordmark{justify-content:center}
++ .demo-bar .scenes{display:none}
++ .scene-picker{display:block}
++ .demo-options>summary{width:44px;padding:0;justify-content:center}
++ .demo-options .current-mode{display:none}
++ .mode-after:not(.embed) #workspace{padding:0}
++ .mode-after .inbox-workspace,.mode-after .editor-workspace{display:flex}
++ .mode-after .workspace-heading{min-height:48px;padding:4px 16px}
++ .mode-after .app-main:has(.editor-workspace.mobile-detail) .workspace-heading>div:first-child{display:none}
++ .mode-after .app-main:has(.editor-workspace.mobile-detail) .heading-actions{margin-left:auto}
++ .mode-after .document-content{padding:18px 20px 24px}
++ .mode-after .document-title,.mode-after .document-title:focus{font-size:24px;line-height:1.45;letter-spacing:-.3px;margin-bottom:18px}
++ .mode-after .document-tools{flex-wrap:nowrap;min-height:46px}
++ .mode-after .notes-data-menu>div{max-height:calc(100svh - 130px);overflow:auto}
++}
++
++/* Final visible control audit. */
++.demo-bar .scenes button{color:#526581}
++.demo-bar .scenes button[aria-pressed=true]{color:#243e65}
++.mode-after .outline>strong{font-size:12px;line-height:1.5}
++
++@media(max-width:760px){.mode-after .app-main:has(.inbox-workspace)>.workspace-heading{display:none}}
+--- a/docs/evidence.js
++++ b/docs/evidence.js
+@@ -1,14 +1,14 @@
+ window.productiveEvidence = {
+   "inbox": {
+-    "value": "4 → 8",
++    "value": "3 → 7",
+     "label": "complete conversations visible"
+   },
+   "editor": {
+-    "value": "+34.4%",
+-    "label": "document text area"
++    "value": "+132.3%",
++    "label": "visible document text area"
+   },
+   "analytics": {
+-    "value": "0 → 4",
++    "value": "0 → 1",
+     "label": "complete daily result rows visible"
+   }
+ };
+--- a/docs/index.html
++++ b/docs/index.html
+@@ -12,7 +12,7 @@
+ <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+ <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="site.css"><link rel="stylesheet" href="home.css?v=20">
+-<script src="evidence.js" defer></script><script src="site.js?v=20" defer></script>
++<script src="evidence.js?v=23" defer></script><script src="site.js?v=20" defer></script>
+ <title>Productive UI — UI/UX Design Engineer Skill</title>
+ <meta name="description" content="An open-source UI/UX design engineering skill for Codex, Claude Code and Cursor. Build distinctive interfaces, improve real workflows, and inspect browser-tested results.">
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/">
+@@ -38,7 +38,7 @@
+ </header>
+ <main id="main">
+ <section class="hero wrap" aria-labelledby="hero-title">
+-<div class="hero-copy"><p class="hero-kicker"><span aria-hidden="true">✳</span> One skill to design and build your UI.</p><h1 id="hero-title">Make it<br><em>feel right.</em></h1><p class="hero-description"><a class="hero-proof" href="#compare-title"><strong>4 → 8</strong><span>complete conversations visible<small>1440 × 900 inbox · See the change ↘</small></span></a></p></div>
++<div class="hero-copy"><p class="hero-kicker"><span aria-hidden="true">✳</span> One skill to design and build your UI.</p><h1 id="hero-title">Make it<br><em>feel right.</em></h1><p class="hero-description"><a class="hero-proof" href="#compare-title"><strong>3 → 7</strong><span>complete conversations visible<small>1440 × 900 inbox · See the change ↘</small></span></a></p></div>
+ <div class="product-stage" id="work" data-product="margin">
+ <div class="product-tabs" role="group" aria-label="Explore a working product"><button type="button" data-product="margin" aria-pressed="true">01 Margin</button><button type="button" data-product="festival" aria-pressed="false">02 Afterimage</button><button type="button" data-product="stillwork" aria-pressed="false">03 Stillwork</button></div>
+ <a class="stage-link" id="stage-link" href="studies/margin/" aria-label="Explore Margin, the working bookshop"><img id="stage-image" src="assets/margin-v08-feature.jpg" width="726" height="512" alt="Three original book covers arranged in Margin’s warm peach bookshop" fetchpriority="high"><div class="stage-caption"><div><span id="stage-type">A BOOKSHOP FOR CURIOUS MINDS</span><h2 id="stage-title">A little room for a good book.</h2></div><span class="stage-go" aria-hidden="true"><svg class="link-arrow" viewBox="0 0 16 16" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+@@ -52,10 +52,10 @@
+ </section>
+ <section class="showcase wrap" aria-labelledby="compare-title">
+ <div class="showcase-heading"><div><span class="section-index">BUILT TO BE USED</span><h2 id="compare-title">Beautiful is just<br>the beginning.</h2></div><a href="demo/?scene=inbox&amp;mode=after" id="open-demo" target="_blank" rel="noopener">Open the workspace <span aria-hidden="true"><svg class="link-arrow" viewBox="0 0 16 16" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+-<div class="proof"><strong id="proof-value">4 → 8</strong><span id="proof-label">complete conversations visible</span><a href="https://github.com/susuky/productive-ui/blob/main/docs/results.md">1440 × 900 workspace · measured results <svg class="link-arrow" viewBox="0 0 16 16" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
++<div class="proof"><strong id="proof-value">3 → 7</strong><span id="proof-label">complete conversations visible</span><a href="reviews/v08/release-checks/home-23/measurement/">1440 × 900 workspace · measured results <svg class="link-arrow" viewBox="0 0 16 16" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+ <div class="compare-bar"><div class="scene-tabs" role="group" aria-label="Example"><button type="button" data-scene="inbox" aria-pressed="true">Inbox</button><button type="button" data-scene="editor" aria-pressed="false">Editor</button><button type="button" data-scene="analytics" aria-pressed="false">Analytics</button></div><div class="comparison-actions"><div class="mode-switch" role="group" aria-label="Layout"><button type="button" data-mode="before" aria-pressed="false">Before</button><button type="button" data-mode="after" aria-pressed="true">After</button></div><button type="button" id="reset-preview" aria-label="Reset demo data" title="Reset demo data">Reset</button></div></div>
+ <div class="preview-frame"><iframe id="demo-frame" title="Interactive inbox in the improved layout" src="demo/?scene=inbox&amp;mode=after&amp;embed=1" loading="lazy"></iframe></div>
+-<div class="preview-note"><p id="scene-note">Try: search for Maya, reply, then archive and undo.</p><a href="https://github.com/susuky/productive-ui/blob/main/docs/results.md">Reproduce the test <svg class="link-arrow" viewBox="0 0 16 16" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
++<div class="preview-note"><p id="scene-note">Try: search for Maya, reply, then archive and undo.</p><a href="reviews/v08/release-checks/home-23/measurement/">Reproduce the test <svg class="link-arrow" viewBox="0 0 16 16" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+ </section>
+ <section class="mature-study" aria-labelledby="mature-title"><div class="wrap mature-grid"><div class="mature-copy"><span class="section-index">KEEP GOING</span><h2 id="mature-title">Keep the image.<br><em>Stay in control.</em></h2><p>Adjust compression while the photograph stays in view. Built on GoogleChromeLabs’ Squoosh.</p><a class="mature-action" href="studies/squoosh/">See the Squoosh study <span aria-hidden="true"><svg class="link-arrow" viewBox="0 0 16 16" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div><a class="squoosh-composition" href="studies/squoosh/" aria-label="Explore the Squoosh refinement"><div class="squoosh-frame"><img src="studies/squoosh/v08/iteration-10/14-final-settings-390x400.jpg" alt="The photograph and comparison stay visible above open compression settings" width="390" height="400" loading="lazy"></div><span class="squoosh-stamp">Squoosh<br><em>+ one good idea.</em></span></a></div></section>
+ <section class="real-products wrap" aria-labelledby="real-products-title">
+--- a/docs/reviews/v08/release-checks/home-23/measurement/index.html
++++ b/docs/reviews/v08/release-checks/home-23/measurement/index.html
+@@ -0,0 +1 @@
++<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home 23 workspace measurements · Productive UI</title><style>body{max-width:1100px;margin:0 auto;padding:40px 24px;font:17px/1.65 system-ui,sans-serif;color:#20372c;background:#f8f8f1}a{color:#315e50}h1{font:600 clamp(30px,5vw,52px)/1.15 Georgia,serif;max-width:900px}h2{margin-top:44px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #c5d1c5;padding:12px 10px;text-align:left;vertical-align:top}figure{margin:20px 0}img{display:block;width:100%;height:auto;border:1px solid #c5d1c5}code{font-size:.9em;overflow-wrap:anywhere}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}figcaption{font-size:14px}p,li{max-width:85ch}@media(max-width:700px){.pair{grid-template-columns:1fr}body{padding:28px 18px}table{font-size:14px}th,td{padding:8px 5px}}</style><a href="../../../../../">Productive UI</a><h1>Home 23: the visible workspace</h1><p>Measured at 1440 × 900 CSS pixels, device pixel ratio 1, in a new Chromium context with empty browser storage. The default demonstration data and initial scroll positions were used in both modes. Each mode was opened through the visible controls. Captured 2026-12-05T12:53:27.495Z.</p><table><thead><tr><th>Scene / measure</th><th>Before</th><th>After</th><th>Homepage value</th></tr></thead><tbody><tr><th>Inbox: complete conversation rows</th><td>3 / 12</td><td>7 / 12</td><td>3 → 7</td></tr><tr><th>Visible document text rectangle</th><td>691 × 323.61 px</td><td>868 × 598.50 px</td><td>+132.3% area</td></tr><tr><th>Analytics: complete daily result rows in Overview</th><td>0 / 14</td><td>1 / 14</td><td>0 → 1</td></tr></tbody></table><p>A complete row has its entire border box inside the viewport and every clipping ancestor, with all 25 sampled hit-test points reaching that row or a descendant. Partially visible rows are excluded. Document area uses the clipped, visible text textarea rectangle; its font increased from 15px / 29.25px line-height to 17px / 30.6px. The area calculation is (868 × 598.5) ÷ (691 × 323.61) − 1.</p><p><a href="measurements.json">Raw rectangles and meter output (JSON)</a> · <a href="https://github.com/susuky/productive-ui/blob/main/evidence/v08/ordinary-cold-21-followup/events.jsonl">Original browser operations</a> · <a href="https://github.com/susuky/productive-ui/blob/main/docs/results.md">Historical benchmark</a></p><h2>Inbox</h2><p>Before list: y 428.39, height 422.61px. After list: y 186, height 691px. The eighth After row extends beyond the list boundary.</p><div class="pair"><figure><img src="inbox-before.jpg" width="1440" height="900" alt="Before inbox at 1440 by 900"><figcaption>Before: 3 complete conversations.</figcaption></figure><figure><img src="inbox-after.jpg" width="1440" height="900" alt="After inbox at 1440 by 900"><figcaption>After: 7 complete conversations.</figcaption></figure></div><h2>Document editor</h2><div class="pair"><figure><img src="editor-before.jpg" width="1440" height="900" alt="Before document editor"><figcaption>Before: 223,614.51 visible square pixels in the body field.</figcaption></figure><figure><img src="editor-after.jpg" width="1440" height="900" alt="After document editor"><figcaption>After: 519,498 visible square pixels in the body field.</figcaption></figure></div><h2>Analytics Overview</h2><div class="pair"><figure><img src="analytics-before.jpg" width="1440" height="900" alt="Before analytics overview"><figcaption>Before: no complete daily result row.</figcaption></figure><figure><img src="analytics-after.jpg" width="1440" height="900" alt="After analytics overview"><figcaption>After: one complete daily result row.</figcaption></figure></div><h2>Reproduce</h2><ol><li>Open <a href="../../../../../demo/?scene=inbox&amp;mode=before">the workspace</a> in an empty browser context at 1440 × 900, DPR 1. Wait for the layout and fonts to settle.</li><li>Measure Inbox with <code>workspace: #ticket-list; records: .ticket; text: .ticket-subject</code>, using <code>skills/productive-ui/scripts/measure-workspace.mjs</code>.</li><li>Open the top-right options and choose After. Close the options and repeat at the unchanged viewport.</li><li>Repeat Documents with <code>workspace: .document-content; text: #note-body</code>. Calculate the visible width × visible height of the text field in each mode.</li><li>Repeat Analytics in its default Overview with <code>workspace: .analytics-workspace; records: tbody tr; text: .metric-value</code>. Keep the default 14-day range and initial scroll.</li></ol><p>The historical benchmark remains available with its original data. The homepage now links to this measured Home 23 layout.</p></html>
+\ No newline at end of file
+--- a/docs/reviews/v08/release-checks/home-23/measurement/measurements.json
++++ b/docs/reviews/v08/release-checks/home-23/measurement/measurements.json
+@@ -0,0 +1,1311 @@
++{
++  "at": "2026-12-05T12:53:27.495Z",
++  "measurements": {
++    "inbox": {
++      "before": {
++        "meter": {
++          "viewport": {
++            "width": 1440,
++            "height": 900,
++            "devicePixelRatio": 1
++          },
++          "workspace": {
++            "width": 331,
++            "height": 422.61,
++            "top": 428.39,
++            "visibleWidth": 331,
++            "visibleHeight": 422.61,
++            "fullyWithinClip": true,
++            "inert": false,
++            "fullyVisible": true,
++            "hitTest": {
++              "method": "5x5-elementFromPoint",
++              "sampleCount": 25,
++              "reachablePoints": 25,
++              "reachablePercent": 100,
++              "visualCoverage": "not-measured"
++            }
++          },
++          "workspaceShare": {
++            "method": "clipped-geometry",
++            "heightPercent": 46.96,
++            "areaPercent": 10.79,
++            "hitTestAreaEstimatePercent": 10.79
++          },
++          "records": {
++            "total": 12,
++            "fullyWithinClip": 3,
++            "fullyVisible": 3
++          },
++          "primaryText": {
++            "fontSizePx": 13,
++            "lineHeight": "19.5px",
++            "bounds": {
++              "width": 287,
++              "height": 19.5,
++              "top": 484.89,
++              "visibleWidth": 287,
++              "visibleHeight": 19.5,
++              "fullyWithinClip": true,
++              "inert": false,
++              "fullyVisible": true,
++              "hitTest": {
++                "method": "5x5-elementFromPoint",
++                "sampleCount": 25,
++                "reachablePoints": 25,
++                "reachablePercent": 100,
++                "visualCoverage": "not-measured"
++              }
++            }
++          },
++          "pageOverflowPx": 0
++        },
++        "raw": {
++          "viewport": {
++            "width": 1440,
++            "height": 900,
++            "dpr": 1
++          },
++          "url": "http://127.0.0.1:5984/demo/?scene=inbox&mode=before",
++          "workspace": {
++            "rect": {
++              "x": 219,
++              "y": 428.390625,
++              "width": 331,
++              "height": 422.609375,
++              "right": 550,
++              "bottom": 851
++            },
++            "text": "Maya Chen\n3m\nCan we move the launch date?\n\nThe team would love a few extra days to review.\n\nLeo Martin\n12m\nA quick question about exports\n\nDoes the CSV include archived records too?\n\nPriya Shah\n24m\nThe new workspace is r",
++            "scrollTop": 0,
++            "clientHeight": 423,
++            "scrollHeight": 1512
++          },
++          "primary": {
++            "rect": {
++              "x": 241,
++              "y": 484.890625,
++              "width": 287,
++              "height": 19.5,
++              "right": 528,
++              "bottom": 504.390625
++            },
++            "text": "Can we move the launch date?",
++            "scrollTop": 0,
++            "clientHeight": 20,
++            "scrollHeight": 20
++          },
++          "rows": [
++            {
++              "rect": {
++                "x": 219,
++                "y": 428.390625,
++                "width": 331,
++                "height": 126,
++                "right": 550,
++                "bottom": 554.390625
++              },
++              "text": "Maya Chen\n3m\nCan we move the launch date?\n\nThe team would love a few extra days to review.",
++              "scrollTop": 0,
++              "clientHeight": 125,
++              "scrollHeight": 125
++            },
++            {
++              "rect": {
++                "x": 219,
++                "y": 554.390625,
++                "width": 331,
++                "height": 126,
++                "right": 550,
++                "bottom": 680.390625
++              },
++              "text": "Leo Martin\n12m\nA quick question about exports\n\nDoes the CSV include archived records too?",
++              "scrollTop": 0,
++              "clientHeight": 125,
++              "scrollHeight": 125
++            },
++            {
++              "rect": {
++                "x": 219,
++                "y": 680.390625,
++                "width": 331,
++                "height": 126,
++                "right": 550,
++                "bottom": 806.390625
++              },
++              "text": "Priya Shah\n24m\nThe new workspace is ready\n\nEverything is set up for our Monday onboarding.",
++              "scrollTop": 0,
++              "clientHeight": 125,
++              "scrollHeight": 125
++            },
++            {
++              "rect": {
++                "x": 219,
++                "y": 806.390625,
++                "width": 331,
++                "height": 126,
++                "right": 550,
++                "bottom": 932.390625
++              },
++              "text": "Noah Wilson\n38m\nKeyboard shortcut for search\n\nIs there a way to jump directly to search?",
++              "scrollTop": 0,
++              "clientHeight": 125,
++              "scrollHeight": 125
++            },
++            {
++              "rect": {
++                "x": 219,
++                "y": 932.390625,
++                "width": 331,
++                "height": 126,
++                "right": 550,
++                "bottom": 1058.390625
++              },
++              "text": "Sofia Rossi\n51m\nInvoice details for November\n\nCould you update the billing contact?",
++              "scrollTop": 0,
++              "clientHeight": 125,
++              "scrollHeight": 125
++            },
++            {
++              "rect": {
++                "x": 219,
++                "y": 1058.390625,
++                "width": 331,
++                "height": 126,
++                "right": 550,
++                "bottom": 1184.390625
++              },
++              "text": "Ethan Park\n1h\nImport finished successfully\n\nAll 240 records came through. Thank you!",
++              "scrollTop": 0,
++              "clientHeight": 125,
++              "scrollHeight": 125
++            },
++            {
++              "rect": {
++                "x": 219,
++                "y": 1184.390625,
++                "width": 331,
++                "height": 126,
++                "right": 550,
++                "bottom": 1310.390625
++              },
++              "text": "Amara Okafor\n1h\nFeedback on the mobile view\n\nThe message composer is much easier to find.",
++              "scrollTop": 0,
++              "clientHeight": 125,
++              "scrollHeight": 125
++            },
++            {
++              "rect": {
++                "x": 219,
++                "y": 1310.390625,
++                "width": 331,
++                "height": 126,
++                "right": 550,
++                "bottom": 1436.390625
++              },
++              "text": "Oliver Lee\n2h\nSharing a saved report\n\nCan I send the same view to the whole team?",
++              "scrollTop": 0,
++              "clientHeight": 125,
++              "scrollHeight": 125
++            },
++            {
++              "rect": {
++                "x": 219,
++                "y": 1436.390625,
++                "width": 331,
++                "height": 126,
++                "right": 550,
++                "bottom": 1562.390625
++              },
++              "text": "Isabella Garcia\n2h\nA small change to our plan\n\nWe would like to add two more seats.",
++              "scrollTop": 0,
++              "clientHeight": 125,
++              "scrollHeight": 125
++            },
++            {
++              "rect": {
++                "x": 219,
++                "y": 1562.390625,
++                "width": 331,
++                "height": 126,
++                "right": 550,
++                "bottom": 1688.390625
++              },
++              "text": "Lucas Brown\n3h\nThanks for sorting that out\n\nThe data looks right after the refresh.",
++              "scrollTop": 0,
++              "clientHeight": 125,
++              "scrollHeight": 125
++            },
++            {
++              "rect": {
++                "x": 219,
++                "y": 1688.390625,
++                "width": 331,
++                "height": 126,
++                "right": 550,
++                "bottom": 1814.390625
++              },
++              "text": "Ava Thompson\n3h\nSetting up our first project\n\nWe have a few questions about the workflow.",
++              "scrollTop": 0,
++              "clientHeight": 125,
++              "scrollHeight": 125
++            },
++            {
++              "rect": {
++                "x": 219,
++                "y": 1814.390625,
++                "width": 331,
++                "height": 126,
++                "right": 550,
++                "bottom": 1940.390625
++              },
++              "text": "James Kim\n4h\nKeeping our notes in sync\n\nOur team switches between desktop and mobile.",
++              "scrollTop": 0,
++              "clientHeight": 125,
++              "scrollHeight": 125
++            }
++          ]
++        }
++      },
++      "after": {
++        "meter": {
++          "viewport": {
++            "width": 1440,
++            "height": 900,
++            "devicePixelRatio": 1
++          },
++          "workspace": {
++            "width": 354,
++            "height": 691,
++            "top": 186,
++            "visibleWidth": 354,
++            "visibleHeight": 691,
++            "fullyWithinClip": true,
++            "inert": false,
++            "fullyVisible": true,
++            "hitTest": {
++              "method": "5x5-elementFromPoint",
++              "sampleCount": 25,
++              "reachablePoints": 25,
++              "reachablePercent": 100,
++              "visualCoverage": "not-measured"
++            }
++          },
++          "workspaceShare": {
++            "method": "clipped-geometry",
++            "heightPercent": 76.78,
++            "areaPercent": 18.87,
++            "hitTestAreaEstimatePercent": 18.87
++          },
++          "records": {
++            "total": 12,
++            "fullyWithinClip": 7,
++            "fullyVisible": 7
++          },
++          "primaryText": {
++            "fontSizePx": 13,
++            "lineHeight": "19.5px",
++            "bounds": {
++              "width": 314,
++              "height": 19.5,
++              "top": 227,
++              "visibleWidth": 314,
++              "visibleHeight": 19.5,
++              "fullyWithinClip": true,
++              "inert": false,
++              "fullyVisible": true,
++              "hitTest": {
++                "method": "5x5-elementFromPoint",
++                "sampleCount": 25,
++                "reachablePoints": 25,
++                "reachablePercent": 100,
++                "visualCoverage": "not-measured"
++              }
++            }
++          },
++          "pageOverflowPx": 0
++        },
++        "raw": {
++          "viewport": {
++            "width": 1440,
++            "height": 900,
++            "dpr": 1
++          },
++          "url": "http://127.0.0.1:5984/demo/?scene=inbox&mode=after",
++          "workspace": {
++            "rect": {
++              "x": 25,
++              "y": 186,
++              "width": 354,
++              "height": 691,
++              "right": 379,
++              "bottom": 877
++            },
++            "text": "Maya Chen\n3m\nCan we move the launch date?\n\nThe team would love a few extra days to review.\n\nLeo Martin\n12m\nA quick question about exports\n\nDoes the CSV include archived records too?\n\nPriya Shah\n24m\nThe new workspace is r",
++            "scrollTop": 0,
++            "clientHeight": 691,
++            "scrollHeight": 1158
++          },
++          "primary": {
++            "rect": {
++              "x": 45,
++              "y": 227,
++              "width": 314,
++              "height": 19.5,
++              "right": 359,
++              "bottom": 246.5
++            },
++            "text": "Can we move the launch date?",
++            "scrollTop": 0,
++            "clientHeight": 20,
++            "scrollHeight": 20
++          },
++          "rows": [
++            {
++              "rect": {
++                "x": 25,
++                "y": 186,
++                "width": 354,
++                "height": 96.5,
++                "right": 379,
++                "bottom": 282.5
++              },
++              "text": "Maya Chen\n3m\nCan we move the launch date?\n\nThe team would love a few extra days to review.",
++              "scrollTop": 0,
++              "clientHeight": 96,
++              "scrollHeight": 96
++            },
++            {
++              "rect": {
++                "x": 25,
++                "y": 282.5,
++                "width": 354,
++                "height": 96.5,
++                "right": 379,
++                "bottom": 379
++              },
++              "text": "Leo Martin\n12m\nA quick question about exports\n\nDoes the CSV include archived records too?",
++              "scrollTop": 0,
++              "clientHeight": 96,
++              "scrollHeight": 96
++            },
++            {
++              "rect": {
++                "x": 25,
++                "y": 379,
++                "width": 354,
++                "height": 96.5,
++                "right": 379,
++                "bottom": 475.5
++              },
++              "text": "Priya Shah\n24m\nThe new workspace is ready\n\nEverything is set up for our Monday onboarding.",
++              "scrollTop": 0,
++              "clientHeight": 96,
++              "scrollHeight": 96
++            },
++            {
++              "rect": {
++                "x": 25,
++                "y": 475.5,
++                "width": 354,
++                "height": 96.5,
++                "right": 379,
++                "bottom": 572
++              },
++              "text": "Noah Wilson\n38m\nKeyboard shortcut for search\n\nIs there a way to jump directly to search?",
++              "scrollTop": 0,
++              "clientHeight": 96,
++              "scrollHeight": 96
++            },
++            {
++              "rect": {
++                "x": 25,
++                "y": 572,
++                "width": 354,
++                "height": 96.5,
++                "right": 379,
++                "bottom": 668.5
++              },
++              "text": "Sofia Rossi\n51m\nInvoice details for November\n\nCould you update the billing contact?",
++              "scrollTop": 0,
++              "clientHeight": 96,
++              "scrollHeight": 96
++            },
++            {
++              "rect": {
++                "x": 25,
++                "y": 668.5,
++                "width": 354,
++                "height": 96.5,
++                "right": 379,
++                "bottom": 765
++              },
++              "text": "Ethan Park\n1h\nImport finished successfully\n\nAll 240 records came through. Thank you!",
++              "scrollTop": 0,
++              "clientHeight": 96,
++              "scrollHeight": 96
++            },
++            {
++              "rect": {
++                "x": 25,
++                "y": 765,
++                "width": 354,
++                "height": 96.5,
++                "right": 379,
++                "bottom": 861.5
++              },
++              "text": "Amara Okafor\n1h\nFeedback on the mobile view\n\nThe message composer is much easier to find.",
++              "scrollTop": 0,
++              "clientHeight": 96,
++              "scrollHeight": 96
++            },
++            {
++              "rect": {
++                "x": 25,
++                "y": 861.5,
++                "width": 354,
++                "height": 96.5,
++                "right": 379,
++                "bottom": 958
++              },
++              "text": "Oliver Lee\n2h\nSharing a saved report\n\nCan I send the same view to the whole team?",
++              "scrollTop": 0,
++              "clientHeight": 96,
++              "scrollHeight": 96
++            },
++            {
++              "rect": {
++                "x": 25,
++                "y": 958,
++                "width": 354,
++                "height": 96.5,
++                "right": 379,
++                "bottom": 1054.5
++              },
++              "text": "Isabella Garcia\n2h\nA small change to our plan\n\nWe would like to add two more seats.",
++              "scrollTop": 0,
++              "clientHeight": 96,
++              "scrollHeight": 96
++            },
++            {
++              "rect": {
++                "x": 25,
++                "y": 1054.5,
++                "width": 354,
++                "height": 96.5,
++                "right": 379,
++                "bottom": 1151
++              },
++              "text": "Lucas Brown\n3h\nThanks for sorting that out\n\nThe data looks right after the refresh.",
++              "scrollTop": 0,
++              "clientHeight": 96,
++              "scrollHeight": 96
++            },
++            {
++              "rect": {
++                "x": 25,
++                "y": 1151,
++                "width": 354,
++                "height": 96.5,
++                "right": 379,
++                "bottom": 1247.5
++              },
++              "text": "Ava Thompson\n3h\nSetting up our first project\n\nWe have a few questions about the workflow.",
++              "scrollTop": 0,
++              "clientHeight": 96,
++              "scrollHeight": 96
++            },
++            {
++              "rect": {
++                "x": 25,
++                "y": 1247.5,
++                "width": 354,
++                "height": 96.5,
++                "right": 379,
++                "bottom": 1344
++              },
++              "text": "James Kim\n4h\nKeeping our notes in sync\n\nOur team switches between desktop and mobile.",
++              "scrollTop": 0,
++              "clientHeight": 96,
++              "scrollHeight": 96
++            }
++          ]
++        }
++      }
++    },
++    "editor": {
++      "before": {
++        "meter": {
++          "viewport": {
++            "width": 1440,
++            "height": 900,
++            "devicePixelRatio": 1
++          },
++          "workspace": {
++            "width": 767,
++            "height": 437.61,
++            "top": 366.39,
++            "visibleWidth": 767,
++            "visibleHeight": 437.61,
++            "fullyWithinClip": true,
++            "inert": false,
++            "fullyVisible": true,
++            "hitTest": {
++              "method": "5x5-elementFromPoint",
++              "sampleCount": 25,
++              "reachablePoints": 25,
++              "reachablePercent": 100,
++              "visualCoverage": "not-measured"
++            }
++          },
++          "workspaceShare": {
++            "method": "clipped-geometry",
++            "heightPercent": 48.62,
++            "areaPercent": 25.9,
++            "hitTestAreaEstimatePercent": 25.9
++          },
++          "records": null,
++          "primaryText": {
++            "fontSizePx": 15,
++            "lineHeight": "29.25px",
++            "bounds": {
++              "width": 691,
++              "height": 323.61,
++              "top": 462.39,
++              "visibleWidth": 691,
++              "visibleHeight": 323.61,
++              "fullyWithinClip": true,
++              "inert": false,
++              "fullyVisible": true,
++              "hitTest": {
++                "method": "5x5-elementFromPoint",
++                "sampleCount": 25,
++                "reachablePoints": 25,
++                "reachablePercent": 100,
++                "visualCoverage": "not-measured"
++              }
++            }
++          },
++          "pageOverflowPx": 0
++        },
++        "raw": {
++          "viewport": {
++            "width": 1440,
++            "height": 900,
++            "dpr": 1
++          },
++          "url": "http://127.0.0.1:5984/demo/?scene=editor&mode=before",
++          "workspace": {
++            "rect": {
++              "x": 464,
++              "y": 366.390625,
++              "width": 767,
++              "height": 437.609375,
++              "right": 1231,
++              "bottom": 804
++            },
++            "text": "Document title\nDocument text",
++            "scrollTop": 0,
++            "clientHeight": 438,
++            "scrollHeight": 438
++          },
++          "primary": {
++            "rect": {
++              "x": 502,
++              "y": 462.390625,
++              "width": 691,
++              "height": 323.609375,
++              "right": 1193,
++              "bottom": 786
++            },
++            "text": "# The goal\n\nHelp people finish the work they opened the app to do. Give their content the clearest space on the screen.\n\n# What changes\n\nKeep the page title, search, and primary action together. Move occasional actions i",
++            "scrollTop": 0,
++            "clientHeight": 324,
++            "scrollHeight": 735
++          },
++          "rows": []
++        }
++      },
++      "after": {
++        "meter": {
++          "viewport": {
++            "width": 1440,
++            "height": 900,
++            "devicePixelRatio": 1
++          },
++          "workspace": {
++            "width": 940,
++            "height": 692,
++            "top": 185,
++            "visibleWidth": 940,
++            "visibleHeight": 692,
++            "fullyWithinClip": true,
++            "inert": false,
++            "fullyVisible": true,
++            "hitTest": {
++              "method": "5x5-elementFromPoint",
++              "sampleCount": 25,
++              "reachablePoints": 25,
++              "reachablePercent": 100,
++              "visualCoverage": "not-measured"
++            }
++          },
++          "workspaceShare": {
++            "method": "clipped-geometry",
++            "heightPercent": 76.89,
++            "areaPercent": 50.19,
++            "hitTestAreaEstimatePercent": 50.19
++          },
++          "records": null,
++          "primaryText": {
++            "fontSizePx": 17,
++            "lineHeight": "30.6px",
++            "bounds": {
++              "width": 868,
++              "height": 646.47,
++              "top": 278.5,
++              "visibleWidth": 868,
++              "visibleHeight": 598.5,
++              "fullyWithinClip": false,
++              "inert": false,
++              "fullyVisible": false,
++              "hitTest": {
++                "method": "5x5-elementFromPoint",
++                "sampleCount": 25,
++                "reachablePoints": 25,
++                "reachablePercent": 100,
++                "visualCoverage": "not-measured"
++              }
++            }
++          },
++          "pageOverflowPx": 0
++        },
++        "raw": {
++          "viewport": {
++            "width": 1440,
++            "height": 900,
++            "dpr": 1
++          },
++          "url": "http://127.0.0.1:5984/demo/?scene=editor&mode=after",
++          "workspace": {
++            "rect": {
++              "x": 297.5,
++              "y": 185,
++              "width": 940,
++              "height": 692,
++              "right": 1237.5,
++              "bottom": 877
++            },
++            "text": "Document title\nDocument text",
++            "scrollTop": 0,
++            "clientHeight": 692,
++            "scrollHeight": 769
++          },
++          "primary": {
++            "rect": {
++              "x": 333.5,
++              "y": 278.5,
++              "width": 868,
++              "height": 646.46875,
++              "right": 1201.5,
++              "bottom": 924.96875
++            },
++            "text": "# The goal\n\nHelp people finish the work they opened the app to do. Give their content the clearest space on the screen.\n\n# What changes\n\nKeep the page title, search, and primary action together. Move occasional actions i",
++            "scrollTop": 0,
++            "clientHeight": 646,
++            "scrollHeight": 646
++          },
++          "rows": []
++        }
++      }
++    },
++    "analytics": {
++      "before": {
++        "meter": {
++          "viewport": {
++            "width": 1440,
++            "height": 900,
++            "devicePixelRatio": 1
++          },
++          "workspace": {
++            "width": 1192,
++            "height": 480.61,
++            "top": 370.39,
++            "visibleWidth": 1192,
++            "visibleHeight": 480.61,
++            "fullyWithinClip": true,
++            "inert": false,
++            "fullyVisible": true,
++            "hitTest": {
++              "method": "5x5-elementFromPoint",
++              "sampleCount": 25,
++              "reachablePoints": 25,
++              "reachablePercent": 100,
++              "visualCoverage": "not-measured"
++            }
++          },
++          "workspaceShare": {
++            "method": "clipped-geometry",
++            "heightPercent": 53.4,
++            "areaPercent": 44.2,
++            "hitTestAreaEstimatePercent": 44.2
++          },
++          "records": {
++            "total": 14,
++            "fullyWithinClip": 0,
++            "fullyVisible": 0
++          },
++          "primaryText": {
++            "fontSizePx": 33,
++            "lineHeight": "39.6px",
++            "bounds": {
++              "width": 316,
++              "height": 39.59,
++              "top": 444.39,
++              "visibleWidth": 316,
++              "visibleHeight": 39.59,
++              "fullyWithinClip": true,
++              "inert": false,
++              "fullyVisible": true,
++              "hitTest": {
++                "method": "5x5-elementFromPoint",
++                "sampleCount": 25,
++                "reachablePoints": 25,
++                "reachablePercent": 100,
++                "visualCoverage": "not-measured"
++              }
++            }
++          },
++          "pageOverflowPx": 0
++        },
++        "raw": {
++          "viewport": {
++            "width": 1440,
++            "height": 900,
++            "dpr": 1
++          },
++          "url": "http://127.0.0.1:5984/demo/?scene=analytics&mode=before",
++          "workspace": {
++            "rect": {
++              "x": 219,
++              "y": 370.390625,
++              "width": 1192,
++              "height": 480.609375,
++              "right": 1411,
++              "bottom": 851
++            },
++            "text": "Resolved conversations\n\n1,197\n13 reporting days\n\nAvg. first reply\n\n20minutes\nAcross reporting days\n\nReporting coverage\n\n13of 14 days\nNov 25: missing observation\nResolved conversations\nConversations / day\nDaily total\n0\n40",
++            "scrollTop": 0,
++            "clientHeight": 481,
++            "scrollHeight": 1416
++          },
++          "primary": {
++            "rect": {
++              "x": 274,
++              "y": 444.390625,
++              "width": 316,
++              "height": 39.59375,
++              "right": 590,
++              "bottom": 483.984375
++            },
++            "text": "1,197",
++            "scrollTop": 0,
++            "clientHeight": 40,
++            "scrollHeight": 40
++          },
++          "rows": [
++            {
++              "rect": {
++                "x": 251,
++                "y": 996.484375,
++                "width": 1128,
++                "height": 54.5,
++                "right": 1379,
++                "bottom": 1050.984375
++              },
++              "text": "Nov 30\t124\t92\t20",
++              "scrollTop": 0,
++              "clientHeight": 55,
++              "scrollHeight": 55
++            },
++            {
++              "rect": {
++                "x": 251,
++                "y": 1050.984375,
++                "width": 1128,
++                "height": 54.5,
++                "right": 1379,
++                "bottom": 1105.484375
++              },
++              "text": "Nov 29\t106\t124\t13",
++              "scrollTop": 0,
++              "clientHeight": 55,
++              "scrollHeight": 55
++            },
++            {
++              "rect": {
++                "x": 251,
++                "y": 1105.484375,
++                "width": 1128,
++                "height": 54.5,
++                "right": 1379,
++                "bottom": 1159.984375
++              },
++              "text": "Nov 28\t84\t105\t21",
++              "scrollTop": 0,
++              "clientHeight": 55,
++              "scrollHeight": 55
++            },
++            {
++              "rect": {
++                "x": 251,
++                "y": 1159.984375,
++                "width": 1128,
++                "height": 54.5,
++                "right": 1379,
++                "bottom": 1214.484375
++              },
++              "text": "Nov 27\t117\t83\t14",
++              "scrollTop": 0,
++              "clientHeight": 55,
++              "scrollHeight": 55
++            },
++            {
++              "rect": {
++                "x": 251,
++                "y": 1214.484375,
++                "width": 1128,
++                "height": 54.5,
++                "right": 1379,
++                "bottom": 1268.984375
++              },
++              "text": "Nov 26\t92\t108\t22",
++              "scrollTop": 0,
++              "clientHeight": 55,
++              "scrollHeight": 55
++            },
++            {
++              "rect": {
++                "x": 251,
++                "y": 1268.984375,
++                "width": 1128,
++                "height": 54.5,
++                "right": 1379,
++                "bottom": 1323.484375
++              },
++              "text": "Nov 25\t67\t—\t—",
++              "scrollTop": 0,
++              "clientHeight": 55,
++              "scrollHeight": 55
++            },
++            {
++              "rect": {
++                "x": 251,
++                "y": 1323.484375,
++                "width": 1128,
++                "height": 54.5,
++                "right": 1379,
++                "bottom": 1377.984375
++              },
++              "text": "Nov 24\t101\t64\t23",
++              "scrollTop": 0,
++              "clientHeight": 55,
++              "scrollHeight": 55
++            },
++            {
++              "rect": {
++                "x": 251,
++                "y": 1377.984375,
++                "width": 1128,
++                "height": 54.5,
++                "right": 1379,
++                "bottom": 1432.484375
++              },
++              "text": "Nov 23\t80\t94\t16",
++              "scrollTop": 0,
++              "clientHeight": 55,
++              "scrollHeight": 55
++            },
++            {
++              "rect": {
++                "x": 251,
++                "y": 1432.484375,
++                "width": 1128,
++                "height": 54.5,
++                "right": 1379,
++                "bottom": 1486.984375
++              },
++              "text": "Nov 22\t63\t78\t24",
++              "scrollTop": 0,
++              "clientHeight": 55,
++              "scrollHeight": 55
++            },
++            {
++              "rect": {
++                "x": 251,
++                "y": 1486.984375,
++                "width": 1128,
++                "height": 54.5,
++                "right": 1379,
++                "bottom": 1541.484375
++              },
++              "text": "Nov 21\t105\t65\t17",
++              "scrollTop": 0,
++              "clientHeight": 55,
++              "scrollHeight": 55
++            },
++            {
++              "rect": {
++                "x": 251,
++                "y": 1541.484375,
++                "width": 1128,
++                "height": 54.5,
++                "right": 1379,
++                "bottom": 1595.984375
++              },
++              "text": "Nov 20\t92\t102\t25",
++              "scrollTop": 0,
++              "clientHeight": 55,
++              "scrollHeight": 55
++            },
++            {
++              "rect": {
++                "x": 251,
++                "y": 1595.984375,
++                "width": 1128,
++                "height": 54.5,
++                "right": 1379,
++                "bottom": 1650.484375
++              },
++              "text": "Nov 19\t79\t91\t18",
++              "scrollTop": 0,
++              "clientHeight": 55,
++              "scrollHeight": 55
++            },
++            {
++              "rect": {
++                "x": 251,
++                "y": 1650.484375,
++                "width": 1128,
++                "height": 54.5,
++                "right": 1379,
++                "bottom": 1704.984375
++              },
++              "text": "Nov 18\t122\t79\t26",
++              "scrollTop": 0,
++              "clientHeight": 55,
++              "scrollHeight": 55
++            },
++            {
++              "rect": {
++                "x": 251,
++                "y": 1704.984375,
++                "width": 1128,
++                "height": 54.5,
++                "right": 1379,
++                "bottom": 1759.484375
++              },
++              "text": "Nov 17\t106\t112\t19",
++              "scrollTop": 0,
++              "clientHeight": 55,
++              "scrollHeight": 55
++            }
++          ]
++        }
++      },
++      "after": {
++        "meter": {
++          "viewport": {
++            "width": 1440,
++            "height": 900,
++            "devicePixelRatio": 1
++          },
++          "workspace": {
++            "width": 1390,
++            "height": 691,
++            "top": 186,
++            "visibleWidth": 1390,
++            "visibleHeight": 691,
++            "fullyWithinClip": true,
++            "inert": false,
++            "fullyVisible": true,
++            "hitTest": {
++              "method": "5x5-elementFromPoint",
++              "sampleCount": 25,
++              "reachablePoints": 25,
++              "reachablePercent": 100,
++              "visualCoverage": "not-measured"
++            }
++          },
++          "workspaceShare": {
++            "method": "clipped-geometry",
++            "heightPercent": 76.78,
++            "areaPercent": 74.11,
++            "hitTestAreaEstimatePercent": 74.11
++          },
++          "records": {
++            "total": 14,
++            "fullyWithinClip": 1,
++            "fullyVisible": 1
++          },
++          "primaryText": {
++            "fontSizePx": 52,
++            "lineHeight": "57.2px",
++            "bounds": {
++              "width": 396,
++              "height": 57.19,
++              "top": 242,
++              "visibleWidth": 396,
++              "visibleHeight": 57.19,
++              "fullyWithinClip": true,
++              "inert": false,
++              "fullyVisible": true,
++              "hitTest": {
++                "method": "5x5-elementFromPoint",
++                "sampleCount": 25,
++                "reachablePoints": 25,
++                "reachablePercent": 100,
++                "visualCoverage": "not-measured"
++              }
++            }
++          },
++          "pageOverflowPx": 0
++        },
++        "raw": {
++          "viewport": {
++            "width": 1440,
++            "height": 900,
++            "dpr": 1
++          },
++          "url": "http://127.0.0.1:5984/demo/?scene=analytics&mode=after",
++          "workspace": {
++            "rect": {
++              "x": 25,
++              "y": 186,
++              "width": 1390,
++              "height": 691,
++              "right": 1415,
++              "bottom": 877
++            },
++            "text": "Resolved conversations\n\n1,197\n13 reporting days\n\nAvg. first reply\n\n20minutes\nAcross reporting days\n\nReporting coverage\n\n13of 14 days\nNov 25: missing observation\nResolved conversations\nConversations / day\nDaily total\n0\n40",
++            "scrollTop": 0,
++            "clientHeight": 691,
++            "scrollHeight": 1239
++          },
++          "primary": {
++            "rect": {
++              "x": 55,
++              "y": 242,
++              "width": 396,
++              "height": 57.1875,
++              "right": 451,
++              "bottom": 299.1875
++            },
++            "text": "1,197",
++            "scrollTop": 0,
++            "clientHeight": 57,
++            "scrollHeight": 64
++          },
++          "rows": [
++            {
++              "rect": {
++                "x": 55,
++                "y": 802.6875,
++                "width": 1330,
++                "height": 42.5,
++                "right": 1385,
++                "bottom": 845.1875
++              },
++              "text": "Nov 30\t124\t92\t20",
++              "scrollTop": 0,
++              "clientHeight": 43,
++              "scrollHeight": 43
++            },
++            {
++              "rect": {
++                "x": 55,
++                "y": 845.1875,
++                "width": 1330,
++                "height": 42.5,
++                "right": 1385,
++                "bottom": 887.6875
++              },
++              "text": "Nov 29\t106\t124\t13",
++              "scrollTop": 0,
++              "clientHeight": 43,
++              "scrollHeight": 43
++            },
++            {
++              "rect": {
++                "x": 55,
++                "y": 887.6875,
++                "width": 1330,
++                "height": 42.5,
++                "right": 1385,
++                "bottom": 930.1875
++              },
++              "text": "Nov 28\t84\t105\t21",
++              "scrollTop": 0,
++              "clientHeight": 43,
++              "scrollHeight": 43
++            },
++            {
++              "rect": {
++                "x": 55,
++                "y": 930.1875,
++                "width": 1330,
++                "height": 42.5,
++                "right": 1385,
++                "bottom": 972.6875
++              },
++              "text": "Nov 27\t117\t83\t14",
++              "scrollTop": 0,
++              "clientHeight": 43,
++              "scrollHeight": 43
++            },
++            {
++              "rect": {
++                "x": 55,
++                "y": 972.6875,
++                "width": 1330,
++                "height": 42.5,
++                "right": 1385,
++                "bottom": 1015.1875
++              },
++              "text": "Nov 26\t92\t108\t22",
++              "scrollTop": 0,
++              "clientHeight": 43,
++              "scrollHeight": 43
++            },
++            {
++              "rect": {
++                "x": 55,
++                "y": 1015.1875,
++                "width": 1330,
++                "height": 42.5,
++                "right": 1385,
++                "bottom": 1057.6875
++              },
++              "text": "Nov 25\t67\t—\t—",
++              "scrollTop": 0,
++              "clientHeight": 43,
++              "scrollHeight": 43
++            },
++            {
++              "rect": {
++                "x": 55,
++                "y": 1057.6875,
++                "width": 1330,
++                "height": 42.5,
++                "right": 1385,
++                "bottom": 1100.1875
++              },
++              "text": "Nov 24\t101\t64\t23",
++              "scrollTop": 0,
++              "clientHeight": 43,
++              "scrollHeight": 43
++            },
++            {
++              "rect": {
++                "x": 55,
++                "y": 1100.1875,
++                "width": 1330,
++                "height": 42.5,
++                "right": 1385,
++                "bottom": 1142.6875
++              },
++              "text": "Nov 23\t80\t94\t16",
++              "scrollTop": 0,
++              "clientHeight": 43,
++              "scrollHeight": 43
++            },
++            {
++              "rect": {
++                "x": 55,
++                "y": 1142.6875,
++                "width": 1330,
++                "height": 42.5,
++                "right": 1385,
++                "bottom": 1185.1875
++              },
++              "text": "Nov 22\t63\t78\t24",
++              "scrollTop": 0,
++              "clientHeight": 43,
++              "scrollHeight": 43
++            },
++            {
++              "rect": {
++                "x": 55,
++                "y": 1185.1875,
++                "width": 1330,
++                "height": 42.5,
++                "right": 1385,
++                "bottom": 1227.6875
++              },
++              "text": "Nov 21\t105\t65\t17",
++              "scrollTop": 0,
++              "clientHeight": 43,
++              "scrollHeight": 43
++            },
++            {
++              "rect": {
++                "x": 55,
++                "y": 1227.6875,
++                "width": 1330,
++                "height": 42.5,
++                "right": 1385,
++                "bottom": 1270.1875
++              },
++              "text": "Nov 20\t92\t102\t25",
++              "scrollTop": 0,
++              "clientHeight": 43,
++              "scrollHeight": 43
++            },
++            {
++              "rect": {
++                "x": 55,
++                "y": 1270.1875,
++                "width": 1330,
++                "height": 42.5,
++                "right": 1385,
++                "bottom": 1312.6875
++              },
++              "text": "Nov 19\t79\t91\t18",
++              "scrollTop": 0,
++              "clientHeight": 43,
++              "scrollHeight": 43
++            },
++            {
++              "rect": {
++                "x": 55,
++                "y": 1312.6875,
++                "width": 1330,
++                "height": 42.5,
++                "right": 1385,
++                "bottom": 1355.1875
++              },
++              "text": "Nov 18\t122\t79\t26",
++              "scrollTop": 0,
++              "clientHeight": 43,
++              "scrollHeight": 43
++            },
++            {
++              "rect": {
++                "x": 55,
++                "y": 1355.1875,
++                "width": 1330,
++                "height": 42.5,
++                "right": 1385,
++                "bottom": 1397.6875
++              },
++              "text": "Nov 17\t106\t112\t19",
++              "scrollTop": 0,
++              "clientHeight": 43,
++              "scrollHeight": 43
++            }
++          ]
++        }
++      }
++    }
++  }
++}
+\ No newline at end of file

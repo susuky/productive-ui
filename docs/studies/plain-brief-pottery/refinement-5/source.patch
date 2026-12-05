@@ -1,0 +1,106 @@
+--- a/app/app.js
++++ b/app/app.js
+@@ -73,7 +73,7 @@
+ const list=filteredClasses();
+ if(!ui.selected||!cls(ui.selected)||!list.some(c=>c.id===ui.selected)){ui.selected=!mobile()&&list.length?list[0].id:null;if(!ui.selected)ui.detailOpen=false;}
+ if(!mobile()&&ui.selected)ui.detailOpen=true;
+-$('#demo-label').hidden=!data.demo;
++$('#demo-label').hidden=!data.demo;updateDraftActions();
+ const [year,month]=ui.month.split('-');$('#month-label').textContent=Number(month)+' 月';$('#year-label').textContent=year;
+ if($('#search').value!==ui.q)$('#search').value=ui.q;$('#course-filter').value=ui.filter;
+ $('#course-list').innerHTML=list.length?list.map(c=>{
+@@ -93,7 +93,7 @@
+ const first=waiting(c)[0]?.id;
+ return '<table class="roster '+(status==='waiting'&&free(c)>0?'has-promotion':'')+'"><colgroup><col class="number-col"><col class="name-col"><col class="phone-col"><col><col class="action-col"></colgroup><thead><tr><th scope="col"><span class="sr-only">順序</span></th><th scope="col">學員</th><th scope="col">聯絡電話</th><th scope="col">備註</th><th scope="col"><span class="sr-only">操作</span></th></tr></thead><tbody>'+rows.map((p,i)=>{
+ const match=ui.q&&[p.name,p.phone,p.note].some(v=>v.toLowerCase().includes(ui.q.toLowerCase()));
+-return '<tr data-person="'+esc(p.id)+'" class="'+(match?'match':'')+'"><td class="cell-number">'+String(i+1).padStart(2,'0')+'</td><td class="cell-name">'+esc(p.name)+'</td><td class="cell-phone">'+(p.phone?'<a href="tel:'+esc(p.phone.replace(/\s/g,''))+'" aria-label="撥打 '+esc(p.name)+' 的電話">'+esc(phoneFormat(p.phone))+'</a>':'<span aria-label="未提供電話">—</span>')+'</td><td class="cell-note">'+(p.note?'<span class="note-preview">'+esc(p.note)+'</span>':'')+'</td><td class="cell-actions">'+(status==='cancelled'?'<button type="button" class="restore-button" data-action="restore" data-person="'+esc(p.id)+'">恢復報名</button>':'<div class="wait-actions">'+(status==='waiting'&&p.id===first&&free(c)>0?'<button type="button" class="promote-button" data-action="promote" data-person="'+esc(p.id)+'">遞補正取</button>':'')+'<button type="button" class="icon-button" data-action="person-menu" data-person="'+esc(p.id)+'" aria-label="管理 '+esc(p.name)+' 的報名" aria-haspopup="menu" aria-expanded="false">'+icon('more')+'</button></div>')+'</td></tr>';
++return '<tr data-person="'+esc(p.id)+'" class="'+(match?'match':'')+'"><td class="cell-number">'+String(i+1).padStart(2,'0')+'</td><td class="cell-name">'+esc(p.name)+'</td><td class="cell-phone">'+(p.phone?'<a href="tel:'+esc(p.phone.replace(/\s/g,''))+'" aria-label="撥打 '+esc(p.name)+' 的電話">'+esc(phoneFormat(p.phone))+'</a>':'<span aria-label="未提供電話">—</span>')+'</td><td class="cell-note">'+(p.note?'<details class="person-note"><summary aria-label="'+esc(p.name)+'的備註"><span class="note-preview">'+esc(p.note)+'</span></summary></details>':'')+'</td><td class="cell-actions">'+(status==='cancelled'?'<button type="button" class="restore-button" data-action="restore" data-person="'+esc(p.id)+'">恢復報名</button>':'<div class="wait-actions">'+(status==='waiting'&&p.id===first&&free(c)>0?'<button type="button" class="promote-button" data-action="promote" data-person="'+esc(p.id)+'">遞補正取</button>':'')+'<button type="button" class="icon-button" data-action="person-menu" data-person="'+esc(p.id)+'" aria-label="管理 '+esc(p.name)+' 的報名" aria-haspopup="menu" aria-expanded="false">'+icon('more')+'</button></div>')+'</td></tr>';
+ }).join('')+'</tbody></table>';
+ }
+ function selectClass(id,push=true){ui.listScroll=scrollY;ui.selected=id;ui.detailOpen=true;render();updateURL(push);if(mobile()){scrollTo(0,0);requestAnimationFrame(()=>$('#detail-title')?.focus({preventScroll:true}));}}
+@@ -119,8 +119,9 @@
+ modal.showModal();$('input:not([type=hidden]),textarea,select',modal)?.focus();
+ }
+ function formError(message){$('#form-error').textContent=message;$('#form-error').hidden=false;$('#form-error').focus();}
+-function persistDrafts(){try{if(drafts.size)localStorage.setItem(DRAFT_STORE,JSON.stringify([...drafts]));else localStorage.removeItem(DRAFT_STORE);}catch(error){showFeedback('草稿尚未儲存在此裝置，請確認瀏覽器允許儲存資料。',{error:true});}}
+-function rememberDraft(){if(!modalMode?.key)return;const form=$('#active-form');if(!form)return;const values=Object.fromEntries(new FormData(form));if(Object.values(values).some(v=>String(v).trim()))drafts.set(modalMode.key,values);else drafts.delete(modalMode.key);persistDrafts();}
++function updateDraftActions(){$('#new-class-label').textContent=drafts.has('new-class')?'繼續課程':'新增課程';}
++function persistDrafts(){try{if(drafts.size)localStorage.setItem(DRAFT_STORE,JSON.stringify([...drafts]));else localStorage.removeItem(DRAFT_STORE);}catch(error){showFeedback('草稿尚未儲存在此裝置，請確認瀏覽器允許儲存資料。',{error:true});}updateDraftActions();}
++function rememberDraft(){if(!modalMode?.key)return;const form=$('#active-form');if(!form)return;const values=Object.fromEntries(new FormData(form));if(Object.entries(values).some(([key,value])=>String(value)!==String(modalMode.baseValues?.[key]??'')))drafts.set(modalMode.key,values);else drafts.delete(modalMode.key);persistDrafts();}
+ modal.addEventListener('input',rememberDraft);modal.addEventListener('change',rememberDraft);
+ function closeModal({saved=false}={}){
+ if(!saved)rememberDraft();else if(modalMode?.key){drafts.delete(modalMode.key);persistDrafts();}
+@@ -142,15 +143,15 @@
+ function openPerson(personId=null){
+ const c=selected();if(!c)return;const p=c.people.find(p=>p.id===personId),key=personId?'edit-person:'+personId:'person:'+c.id,v=drafts.get(key)||p||{name:'',phone:'',note:''},status=p?.status||(free(c)>0?'enrolled':'waiting');
+ const dest=status==='waiting'?'候補第 '+(p?waiting(c).findIndex(x=>x.id===p.id)+1:waiting(c).length+1)+' 位':status==='cancelled'?'已取消的報名':'正取 · '+(p?'已報名':'剩 '+free(c)+' 個名額');
+-modalShell(p?'編輯報名':'新增報名',c.title+' · '+prettyDate(c.date)+' '+c.start,
+-'<div class="registration-destination '+(status==='enrolled'?'regular':'')+'">'+icon(status==='enrolled'?'check':'clock')+dest+'</div>'+field('學員姓名','name',v.name,'text','required autocomplete="name"')+field('聯絡電話 <small>選填</small>','phone',v.phone,'tel','autocomplete="tel"')+
++modalShell(p?'編輯報名':'新增報名','',
++'<details class="registration-context"><summary><span>'+prettyDate(c.date)+' '+esc(c.start)+'</span><span class="registration-place '+(status==='enrolled'?'regular':'')+'">'+dest+'</span></summary><p>'+esc(c.title)+'</p></details>'+field('學員姓名','name',v.name,'text','required autocomplete="name"')+field('聯絡電話 <small>選填</small>','phone',v.phone,'tel','autocomplete="tel"')+
+ '<label class="field"><span>備註 <small>選填</small></span><textarea name="note" rows="3" placeholder="例如：與朋友同行、想製作的器皿">'+esc(v.note)+'</textarea></label>',p?'儲存修改':status==='waiting'?'加入候補':'確認報名',{kind:'person',key});
+-modalMode.classId=c.id;modalMode.personId=personId;
++modalMode.classId=c.id;modalMode.personId=personId;modalMode.baseValues={name:p?.name||'',phone:p?.phone||'',note:p?.note||''};
+ }
+ function openClass(id=null){
+ const c=id?cls(id):null,key=c?'edit-class:'+c.id:'new-class',date=ui.month===today().slice(0,7)?today():ui.month+'-01',v=drafts.get(key)||c||{title:'',date,start:'10:00',end:'12:00',capacity:6,note:''};
+ modalShell(c?'編輯課程':'新增課程','',field('課程名稱','title',v.title,'text','required autocomplete="off"')+field('日期','date',v.date,'date','required')+
+-'<div class="field-row three">'+field('開始時間','start',v.start,'time','required')+field('結束時間','end',v.end,'time','required')+field('名額','capacity',v.capacity,'number','min="1" step="1" required')+'</div><label class="field"><span>課程備註 <small>選填</small></span><textarea name="note" rows="3" placeholder="備料、教學安排或其他提醒">'+esc(v.note)+'</textarea></label>',c?'儲存修改':'建立課程',{kind:'class',key});modalMode.classId=id;
++'<div class="field-row three">'+field('開始時間','start',v.start,'time','required')+field('結束時間','end',v.end,'time','required')+field('名額','capacity',v.capacity,'number','min="1" step="1" required')+'</div><label class="field"><span>課程備註 <small>選填</small></span><textarea name="note" rows="3" placeholder="備料、教學安排或其他提醒">'+esc(v.note)+'</textarea></label>',c?'儲存修改':'建立課程',{kind:'class',key});modalMode.classId=id;modalMode.baseValues=c?{title:c.title,date:c.date,start:c.start,end:c.end,capacity:String(c.capacity),note:c.note}:{title:'',date,start:'10:00',end:'12:00',capacity:'6',note:''};
+ }
+ function removeUnusedDemo(next){
+ const original=seed().classes,classFields=['title','date','start','end','capacity','note'],personFields=['name','phone','note','status','joinedAt','previousStatus','cancelledAt'];
+@@ -252,4 +253,5 @@
+ window.addEventListener('popstate',()=>{const p=new URLSearchParams(location.search);ui.month=p.get('month')||today().slice(0,7);ui.q=p.get('q')||'';ui.filter=p.get('filter')||'all';ui.selected=p.get('class');ui.detailOpen=!!ui.selected;render();});
+ matchMedia('(max-width:900px)').addEventListener('change',()=>{render();updateURL();});
+ render();updateURL();if(readError)showFeedback(readError,{error:true});
++if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+ })();
+--- a/app/index.html
++++ b/app/index.html
+@@ -10,7 +10,7 @@
+ <body><div id="app">
+ <header class="app-header">
+ <div class="brand"><svg class="brand-mark" viewBox="0 0 42 34" fill="none" aria-hidden="true"><path d="M4 10h34c0 17-7 21-17 21S4 27 4 10Z" stroke="currentColor" stroke-width="1.7"/><ellipse cx="21" cy="10" rx="17" ry="4" stroke="currentColor" stroke-width="1.7"/></svg><span class="brand-name">土間</span><span class="brand-purpose">陶藝課程</span><span id="demo-label" class="demo-label">示範</span></div>
+-<div class="header-actions"><button type="button" id="new-class" class="button secondary"><span data-icon="plus"></span>新增課程</button><button type="button" id="data-menu-button" class="icon-button" aria-label="資料管理" aria-haspopup="menu" aria-expanded="false"><span data-icon="more"></span></button></div>
++<div class="header-actions"><button type="button" id="new-class" class="button secondary"><span data-icon="plus"></span><span id="new-class-label">新增課程</span></button><button type="button" id="data-menu-button" class="icon-button" aria-label="資料管理" aria-haspopup="menu" aria-expanded="false"><span data-icon="more"></span></button></div>
+ </header>
+ <div id="feedback" class="feedback" hidden><span id="feedback-message" role="status"></span><button type="button" id="undo-button" class="text-button">撤銷</button><button type="button" id="dismiss-feedback" class="icon-button" aria-label="關閉提示"><span data-icon="close"></span></button></div>
+ <main id="workspace" class="workspace">
+--- a/app/styles.css
++++ b/app/styles.css
+@@ -65,3 +65,20 @@
+ /* Full notes remain in the existing registration editor; the roster shows a readable preview. */
+ .roster td{vertical-align:top}
+ .roster .note-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:pre-wrap}
++
++/* Refinement 5: read the full note in its original roster cell. */
++.person-note summary{display:flex;align-items:flex-start;gap:6px;cursor:pointer;list-style:none;border-radius:3px}
++.person-note summary::-webkit-details-marker{display:none}
++.person-note summary::after{content:'＋';flex:none;color:var(--accent);font-size:1em;line-height:1.5}
++.person-note[open] summary::after{content:'−'}
++.person-note .note-preview{flex:1;min-width:0}
++.person-note[open] .note-preview{display:block;-webkit-line-clamp:unset;white-space:pre-wrap;overflow:visible;max-height:none}
++.person-note summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
++.registration-context{margin:0 0 18px;color:var(--muted);font-size:.875rem}
++.registration-context summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;cursor:pointer;list-style:none;padding:0 0 10px;border-bottom:1px solid var(--line)}
++.registration-context summary::-webkit-details-marker{display:none}
++.registration-context summary::after{content:'⌄';margin-left:auto}
++.registration-context[open] summary::after{content:'⌃'}
++.registration-context p{margin:10px 0 0;overflow-wrap:anywhere;line-height:1.55}
++.registration-place{color:var(--accent)}
++.registration-place.regular{color:var(--green)}
+--- /dev/null
++++ b/app/sw.js
+@@ -0,0 +1,11 @@
++const CACHE='tujian-offline-refinement-5';
++const ASSETS=['./','./index.html','./styles.css','./app.js'];
++self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
++self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
++self.addEventListener('fetch',event=>{
++ if(event.request.method!=='GET'||!event.request.url.startsWith(self.registration.scope))return;
++ event.respondWith(fetch(event.request).then(response=>{
++  if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}
++  return response;
++ }).catch(async()=>await caches.match(event.request)||event.request.mode==='navigate'&&await caches.match('./index.html')));
++});

@@ -1,6 +1,29 @@
 # v0.8 review and iteration record
 
-## Latest frozen observations: ordinary, daily and mature/photo 20
+## Latest frozen observations: ordinary and daily 21; mature/photo 20
+
+| Product and version operated | Score | Adoption | World-class in the operated task |
+|---|---:|---|---|
+| [Coffee notes refinement 10](ordinary-cold-21/verdict.md) | 93/100 | Yes | Yes |
+| [Pottery refinement 5](ordinary-cold-21/verdict.md) | 89/100 | Yes | No |
+| [Equipment lending refinement 4](ordinary-cold-21/verdict.md) | 92/100 | Yes | Yes |
+| [Homepage / Stillwork 21](ordinary-cold-21/verdict.md) | 82/100 | No | No |
+| [Training Atlas 21](daily-cold-21/review.md) | 78, original; corrected input probe | Original No affected | Original No |
+| [Kanso 20 isolated](daily-cold-21/review.md) | 86/100 | Yes, notes and occasional boards | No |
+| [Squoosh 13](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+| [Architecture diagram refinement 4](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+| [Photography refinement 1](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+
+The ordinary reviewer froze its verdict at 2026-12-05T12:14:32Z before reading source or earlier scores. All four products retained its authored long content through offline writing, actual downloads and imports in empty browser contexts. Remaining findings concerned compact long-name reading, note and detail discovery, clipped month controls, roster numbering, duplicate workspace navigation and enlarged workspace overflow. Its 149 screenshots and original criterion ledger remain attached to the operated versions.
+
+The daily reviewer froze at 2026-12-05T12:26:25.522684Z. Its subsequent [event-by-event input-probe correction](daily-cold-21-followup/probe-correction.md) retracts the settings-to-weight data-loss attribution: the dialog was still open and the weight field received no input events. A real click/key sequence after the visible dialog closed saved 52.5 × 12 and retained it after a fresh form login. The original 78 and No judgments remain affected historical observations. Kanso's actual canvas displacement and short-screen tool crowding remain documented findings.
+
+[Coffee refinement 11](ordinary-cold-21-followup/implementation.md), [pottery refinement 6](../../studies/plain-brief-pottery/refinement-6/README.md), [equipment refinement 5](ordinary-cold-21-followup/implementation.md) and [HOME23](ordinary-cold-21-followup/implementation.md) have separate source snapshots and matched operated evidence. The [Figma and portable design-system study](../../studies/figma-handoff/README.md) adds a real bound component, typed variables, an independent Style Dictionary consumer and exact retained records. [Atlas 22 and Kanso 21](daily-cold-21-followup/handoff.md) add matched daily-use repairs, actual source patches, fresh readback and normal-service deployment. Implementations receive no replacement reviewer score.
+
+Every earlier first delivery, original score, failed probe and correction remains below. Each judgment belongs to its own version and declared task.
+
+
+## Historical frozen observations: ordinary, daily and mature/photo 20
 
 | Product and version operated | Score /100 | Adoption | World-class in the operated task |
 |---|---:|---|---|

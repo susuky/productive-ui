@@ -1,0 +1,448 @@
+--- a/app/app.js
++++ b/app/app.js
+@@ -54,6 +54,8 @@
+  return '<svg class="coffee-art" viewBox="0 0 200 220" aria-hidden="true"><circle class="accent" cx="102" cy="120" r="81"/><circle cx="102" cy="120" r="91" fill="none" stroke="#c5c0af" stroke-width=".7" stroke-dasharray="2 5"/>'+shape+'<path class="steam" d="M85 42q-8-12 3-24m24 21q10-13 3-25"/><path d="m160 36 0 8m-4-4h8" stroke="#a6412b" stroke-width="1.4"/></svg>';
+ }
+ function noteMarkup(n){
++ if(n.archived)return '<article class="archive-note" data-record="'+esc(n.id)+'"><button class="note archive-open" data-open="'+esc(n.id)+'" aria-label="查看'+esc(n.bean)+'的完整筆記"><span class="archive-origin">'+esc([n.origin,n.roaster].filter(Boolean).join(' · ')||'我的咖啡筆記')+'</span><h2 class="note-title">'+esc(n.bean)+'</h2><span class="note-taste">'+esc(n.flavors?.length?n.flavors.join(' · '):n.notes||'尚未記下風味')+'</span></button><button class="primary archive-restore" data-archive="'+esc(n.id)+'" aria-label="還原'+esc(n.bean)+'">還原</button></article>';
++
+  const active=n.id===selectedId&&(Boolean(state.note)||!matchMedia('(max-width:920px)').matches);
+  return '<button class="note'+(active?' active':'')+'" data-open="'+esc(n.id)+'"'+(active?' aria-current="true"':'')+'><div class="note-top"><time datetime="'+esc(n.date)+'">'+esc(dateLabel(n.date))+'</time><span class="divider">/</span><span>'+esc(n.method)+'</span>'+(n.favorite?icon('heart','note-heart'):'')+'</div><h2 class="note-title">'+esc(n.bean)+'</h2><p class="note-taste">'+esc(n.flavors?.length?n.flavors.join(' · '):n.notes||'尚未記下風味')+'</p><div class="note-bottom"><span class="note-roaster">'+esc([n.origin,n.roaster,n.roast].filter(Boolean).join(' · ')||'我的咖啡筆記')+'</span><span class="note-score">'+(n.rating?icon('star')+n.rating+'.0':'未評分')+'</span></div></button>';
+ }
+@@ -65,6 +67,7 @@
+  return '<div class="empty-list">'+icon('cup')+'<h2>從這一杯開始</h2><p>記下豆子和喝到的味道，留給下次的自己。</p><button class="primary" data-new>記下第一杯 '+icon('plus')+'</button></div>';
+ }
+ function render(){
++ document.documentElement.dataset.designPage=state.view==='archive'?'archive':'journal';
+  const visible=visibleNotes();
+  const current=(state.note&&notes.find(n=>n.id===state.note))||visible[0]||null;
+  selectedId=current?.id||null;
+@@ -100,6 +103,7 @@
+ }
+ function focusDetail(){if(matchMedia('(max-width:920px)').matches){window.scrollTo(0,0);$('.detail-title')?.focus({preventScroll:true});}}
+ $('#noteList').addEventListener('click',e=>{
++ const restore=e.target.closest('[data-archive]');if(restore){archiveNote(restore.dataset.archive);return;}
+  const b=e.target.closest('[data-open]');
+  if(b){lastOpenedId=b.dataset.open;listScroll=$('#noteList').scrollTop;windowListScroll=scrollY;navigate({note:b.dataset.open},{push:true,focus:true});if(!matchMedia('(max-width:920px)').matches)$('#noteList [data-open="'+CSS.escape(lastOpenedId||selectedId||'')+'"]')?.focus({preventScroll:true});}
+  if(e.target.closest('[data-reset]'))resetFilters();
+--- a/app/archive-tokens.css
++++ b/app/archive-tokens.css
+@@ -0,0 +1,23 @@
++:root[data-design-page="archive"] {
++  --palette-canvas: rgb(244 241 233 / 1);
++  --palette-surface: rgb(255 253 247 / 1);
++  --palette-ink: rgb(45.000001 48.000001 41.000001 / 1);
++  --palette-muted: rgb(105 106 94.000002 / 1);
++  --palette-line: rgb(209 204 191 / 1);
++  --palette-control: rgb(156.00001 155.00001 140.00001 / 1);
++  --palette-forest: rgb(52.000001 77.000003 65.000004 / 1);
++  --palette-terra: rgb(166.00001 65.000004 43.000001 / 1);
++  --palette-onAction: rgb(255 250 242 / 1);
++  --canvas: var(--palette-canvas);
++  --surface: var(--palette-surface);
++  --ink: var(--palette-ink);
++  --muted: var(--palette-muted);
++  --line: var(--palette-line);
++  --control: var(--palette-control);
++  --forest: var(--palette-forest);
++  --terra: var(--palette-terra);
++  --on-action: var(--palette-onAction);
++  --space-row: 24px;
++  --space-section: 20px;
++  --radius-control: 5px;
++}
+--- a/app/design-system.css
++++ b/app/design-system.css
+@@ -0,0 +1,23 @@
++:root {
++  --palette-canvas: rgb(244 241 233 / 1);
++  --palette-surface: rgb(255 253 247 / 1);
++  --palette-ink: rgb(45.000001 48.000001 41.000001 / 1);
++  --palette-muted: rgb(105 106 94.000002 / 1);
++  --palette-line: rgb(209 204 191 / 1);
++  --palette-control: rgb(156.00001 155.00001 140.00001 / 1);
++  --palette-forest: rgb(52.000001 77.000003 65.000004 / 1);
++  --palette-terra: rgb(166.00001 65.000004 43.000001 / 1);
++  --palette-onAction: rgb(255 250 242 / 1);
++  --canvas: var(--palette-canvas);
++  --surface: var(--palette-surface);
++  --ink: var(--palette-ink);
++  --muted: var(--palette-muted);
++  --line: var(--palette-line);
++  --control: var(--palette-control);
++  --forest: var(--palette-forest);
++  --terra: var(--palette-terra);
++  --on-action: var(--palette-onAction);
++  --space-row: 20px;
++  --space-section: 20px;
++  --radius-control: 5px;
++}
+--- a/app/design-system.tokens.json
++++ b/app/design-system.tokens.json
+@@ -0,0 +1,312 @@
++{
++  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
++  "$description": "Archive page: 24px row padding; the journal keeps its 20px master value.",
++  "palette": {
++    "canvas": {
++      "$type": "color",
++      "$value": {
++        "colorSpace": "srgb",
++        "components": [
++          0.95686274766922,
++          0.9450980424880981,
++          0.9137254953384399
++        ],
++        "alpha": 1,
++        "hex": "#f4f1e9"
++      },
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--palette-canvas",
++          "figmaVariableId": "VariableID:4:3"
++        }
++      }
++    },
++    "surface": {
++      "$type": "color",
++      "$value": {
++        "colorSpace": "srgb",
++        "components": [
++          1,
++          0.9921568632125854,
++          0.9686274528503418
++        ],
++        "alpha": 1,
++        "hex": "#fffdf7"
++      },
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--palette-surface",
++          "figmaVariableId": "VariableID:4:4"
++        }
++      }
++    },
++    "ink": {
++      "$type": "color",
++      "$value": {
++        "colorSpace": "srgb",
++        "components": [
++          0.1764705926179886,
++          0.1882352977991104,
++          0.16078431904315948
++        ],
++        "alpha": 1,
++        "hex": "#2d3029"
++      },
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--palette-ink",
++          "figmaVariableId": "VariableID:4:5"
++        }
++      }
++    },
++    "muted": {
++      "$type": "color",
++      "$value": {
++        "colorSpace": "srgb",
++        "components": [
++          0.4117647111415863,
++          0.4156862795352936,
++          0.3686274588108063
++        ],
++        "alpha": 1,
++        "hex": "#696a5e"
++      },
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--palette-muted",
++          "figmaVariableId": "VariableID:4:6"
++        }
++      }
++    },
++    "line": {
++      "$type": "color",
++      "$value": {
++        "colorSpace": "srgb",
++        "components": [
++          0.8196078538894653,
++          0.800000011920929,
++          0.7490196228027344
++        ],
++        "alpha": 1,
++        "hex": "#d1ccbf"
++      },
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--palette-line",
++          "figmaVariableId": "VariableID:4:7"
++        }
++      }
++    },
++    "control": {
++      "$type": "color",
++      "$value": {
++        "colorSpace": "srgb",
++        "components": [
++          0.6117647290229797,
++          0.6078431606292725,
++          0.5490196347236633
++        ],
++        "alpha": 1,
++        "hex": "#9c9b8c"
++      },
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--palette-control",
++          "figmaVariableId": "VariableID:4:8"
++        }
++      }
++    },
++    "forest": {
++      "$type": "color",
++      "$value": {
++        "colorSpace": "srgb",
++        "components": [
++          0.20392157137393951,
++          0.3019607961177826,
++          0.2549019753932953
++        ],
++        "alpha": 1,
++        "hex": "#344d41"
++      },
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--palette-forest",
++          "figmaVariableId": "VariableID:4:9"
++        }
++      }
++    },
++    "terra": {
++      "$type": "color",
++      "$value": {
++        "colorSpace": "srgb",
++        "components": [
++          0.6509804129600525,
++          0.2549019753932953,
++          0.16862745583057404
++        ],
++        "alpha": 1,
++        "hex": "#a6412b"
++      },
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--palette-terra",
++          "figmaVariableId": "VariableID:4:10"
++        }
++      }
++    },
++    "onAction": {
++      "$type": "color",
++      "$value": {
++        "colorSpace": "srgb",
++        "components": [
++          1,
++          0.9803921580314636,
++          0.9490196108818054
++        ],
++        "alpha": 1,
++        "hex": "#fffaf2"
++      },
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--palette-onAction",
++          "figmaVariableId": "VariableID:4:11"
++        }
++      }
++    }
++  },
++  "color": {
++    "canvas": {
++      "$type": "color",
++      "$value": "{palette.canvas}",
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--canvas",
++          "figmaVariableId": "VariableID:4:13"
++        }
++      }
++    },
++    "surface": {
++      "$type": "color",
++      "$value": "{palette.surface}",
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--surface",
++          "figmaVariableId": "VariableID:4:14"
++        }
++      }
++    },
++    "ink": {
++      "$type": "color",
++      "$value": "{palette.ink}",
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--ink",
++          "figmaVariableId": "VariableID:4:15"
++        }
++      }
++    },
++    "muted": {
++      "$type": "color",
++      "$value": "{palette.muted}",
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--muted",
++          "figmaVariableId": "VariableID:4:16"
++        }
++      }
++    },
++    "line": {
++      "$type": "color",
++      "$value": "{palette.line}",
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--line",
++          "figmaVariableId": "VariableID:4:17"
++        }
++      }
++    },
++    "control": {
++      "$type": "color",
++      "$value": "{palette.control}",
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--control",
++          "figmaVariableId": "VariableID:4:18"
++        }
++      }
++    },
++    "forest": {
++      "$type": "color",
++      "$value": "{palette.forest}",
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--forest",
++          "figmaVariableId": "VariableID:4:19"
++        }
++      }
++    },
++    "terra": {
++      "$type": "color",
++      "$value": "{palette.terra}",
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--terra",
++          "figmaVariableId": "VariableID:4:20"
++        }
++      }
++    },
++    "onAction": {
++      "$type": "color",
++      "$value": "{palette.onAction}",
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--on-action",
++          "figmaVariableId": "VariableID:4:21"
++        }
++      }
++    }
++  },
++  "space": {
++    "row": {
++      "$type": "dimension",
++      "$value": {
++        "value": 24,
++        "unit": "px"
++      },
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--space-row",
++          "figmaVariableId": "VariableID:6:3"
++        }
++      }
++    },
++    "section": {
++      "$type": "dimension",
++      "$value": {
++        "value": 20,
++        "unit": "px"
++      },
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--space-section",
++          "figmaVariableId": "VariableID:4:23"
++        }
++      }
++    }
++  },
++  "radius": {
++    "control": {
++      "$type": "dimension",
++      "$value": {
++        "value": 5,
++        "unit": "px"
++      },
++      "$extensions": {
++        "org.productive-ui": {
++          "cssName": "--radius-control",
++          "figmaVariableId": "VariableID:4:24"
++        }
++      }
++    }
++  }
++}
+--- a/app/index.html
++++ b/app/index.html
+@@ -7,20 +7,21 @@
+   <link rel="icon" type="image/svg+xml" href="./mark.svg"><link rel="stylesheet" href="./styles.css">
+ 
+ <meta name="description" content="記下咖啡豆、風味、評分與沖煮配方，找回值得再喝的一杯。可搜尋、續寫草稿、照配方重沖，並實際匯入或匯出自己的筆記。">
+-<link rel="canonical" href="https://susuky.github.io/productive-ui/apps/coffee-notes/">
+-<meta name="robots" content="index,follow,max-image-preview:large">
++<link rel="canonical" href="https://susuky.github.io/productive-ui/studies/figma-handoff/app/">
++<meta name="robots" content="noindex,follow">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="Productive UI">
+ <meta property="og:title" content="回甘 Coffee Notes — Productive UI">
+ <meta property="og:description" content="記下咖啡豆、風味、評分與沖煮配方，找回值得再喝的一杯。可搜尋、續寫草稿、照配方重沖，並實際匯入或匯出自己的筆記。">
+-<meta property="og:url" content="https://susuky.github.io/productive-ui/apps/coffee-notes/">
++<meta property="og:url" content="https://susuky.github.io/productive-ui/studies/figma-handoff/app/">
+ <meta property="og:image" content="https://susuky.github.io/productive-ui/reviews/v08/release-checks/refinement-5/current-entries/coffee-1440.png">
+ <meta property="og:image:alt" content="回甘 Coffee Notes — Productive UI working interface">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="回甘 Coffee Notes — Productive UI">
+ <meta name="twitter:description" content="記下咖啡豆、風味、評分與沖煮配方，找回值得再喝的一杯。可搜尋、續寫草稿、照配方重沖，並實際匯入或匯出自己的筆記。">
+ <meta name="twitter:image" content="https://susuky.github.io/productive-ui/reviews/v08/release-checks/refinement-5/current-entries/coffee-1440.png">
+-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://susuky.github.io/productive-ui/apps/coffee-notes/#page", "name": "回甘 Coffee Notes — Productive UI", "description": "記下咖啡豆、風味、評分與沖煮配方，找回值得再喝的一杯。可搜尋、續寫草稿、照配方重沖，並實際匯入或匯出自己的筆記。", "url": "https://susuky.github.io/productive-ui/apps/coffee-notes/", "inLanguage": "zh-Hant", "about": {"@id": "https://susuky.github.io/productive-ui/#software", "@type": "SoftwareSourceCode", "name": "Productive UI", "url": "https://susuky.github.io/productive-ui/"}}</script>
++<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://susuky.github.io/productive-ui/studies/figma-handoff/app/#page", "name": "回甘 Coffee Notes — Productive UI", "description": "記下咖啡豆、風味、評分與沖煮配方，找回值得再喝的一杯。可搜尋、續寫草稿、照配方重沖，並實際匯入或匯出自己的筆記。", "url": "https://susuky.github.io/productive-ui/studies/figma-handoff/app/", "inLanguage": "zh-Hant", "about": {"@id": "https://susuky.github.io/productive-ui/#software", "@type": "SoftwareSourceCode", "name": "Productive UI", "url": "https://susuky.github.io/productive-ui/"}}</script>
++<link rel="stylesheet" href="./design-system.css"><link rel="stylesheet" href="./archive-tokens.css">
+ </head>
+ <body>
+ <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+--- a/app/styles.css
++++ b/app/styles.css
+@@ -155,3 +155,13 @@
+ .note-roaster{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.5}
+ .note-bottom{align-items:baseline;margin-top:7px}
+ @media(max-width:520px){.app-status{inset:auto 16px max(16px,env(safe-area-inset-bottom)) 16px;width:auto;max-width:none;font-size:.8125rem;flex-wrap:nowrap}.note{padding-block:14px}}
++
++/* Figma archive component 6:131. Values come from the shared token source. */
++.archive-note{display:flex;align-items:center;gap:16px;padding:var(--space-row) 20px;background:var(--surface);border-bottom:1px solid var(--line);min-width:0}
++.archive-note .archive-open{flex:1;min-width:0;width:auto;display:flex;flex-direction:column;gap:6px;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink)}
++.archive-note .archive-origin{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;font-weight:500;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
++.archive-note .note-title{font-size:23px;line-height:1.5;margin:0;-webkit-line-clamp:2}
++.archive-note .note-taste{font-size:16px;line-height:1.5;white-space:normal;text-align:left;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
++.archive-note .archive-restore{flex:none;min-width:64px;min-height:44px;padding:9px 15px;border:1px solid var(--forest);border-radius:var(--radius-control);background:var(--forest);color:var(--on-action);font-size:16px;font-weight:500;line-height:1.5}
++.archive-note .archive-restore:hover{filter:brightness(.92)}
++.archive-note:focus-within{outline:2px solid var(--forest);outline-offset:-2px}
+--- a/app/sw.js
++++ b/app/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='aftertaste-offline-refinement-10';
+-const ASSETS=['./','./index.html','./styles.css','./app.js','./mark.svg'];
++const CACHE='aftertaste-figma-handoff-20';
++const ASSETS=['./','./index.html','./styles.css','./app.js','./mark.svg','./design-system.css','./archive-tokens.css','./design-system.tokens.json'];
+ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',event=>{

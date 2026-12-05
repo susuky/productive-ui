@@ -1,0 +1,298 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1331,3 +1331,3 @@
+     const restoringList = (mode === "initial" || mode === "history" || retry) && previousAddress.get("view") === "list";
+-    if (meta?.kind === "canvas" && !restoringList) setDeskReading(true);
++    if ((meta?.kind === "canvas" || meta?.kind === "document") && !restoringList) setDeskReading(true);
+     tabs.address(restoringList ? location.pathname + location.search : "/?" + params, mode);
+--- a/src/components/CanvasEditor.tsx
++++ b/src/components/CanvasEditor.tsx
+@@ -380,6 +380,40 @@
+   }, [session, elements, files, libraryKey]);
+   useEffect(() => {
+     if (!drawing) return;
++    let live = true, pending = true, frame = 0;
++    const fitText = () => {
++      frame = 0;
++      if (!live || !pending || drawing.getAppState().editingTextElement) return;
++      const scene = drawing.getSceneElementsIncludingDeleted();
++      const automatic = scene.filter((el: any) => el.type === "text" && !el.isDeleted
++        && el.autoResize !== false && !el.containerId && !el.customData?.noteCardId);
++      if (!automatic.length) return;
++      pending = false;
++      const fitted = restoreElements(structuredClone(automatic), null, { repairBindings: true, refreshDimensions: true });
++      const replacements = new Map();
++      for (const measured of fitted) {
++        const original = automatic.find((el: any) => el.id === measured.id);
++        if (original && (Math.abs(original.width - measured.width) > 0.01 || Math.abs(original.height - measured.height) > 0.01))
++          replacements.set(original.id, newElementWith(original, { width: measured.width, height: measured.height }));
++      }
++      if (replacements.size) drawing.updateScene({
++        elements: scene.map((el: any) => replacements.get(el.id) || el),
++        captureUpdate: CaptureUpdateAction.NEVER,
++      });
++    };
++    const schedule = () => {
++      if (!pending || frame) return;
++      frame = requestAnimationFrame(fitText);
++    };
++    const fontsLoaded = () => { pending = true; schedule(); };
++    const stop = drawing.onChange(schedule);
++    document.fonts.addEventListener("loadingdone", fontsLoaded);
++    void document.fonts.ready.then(() => { if (live) fontsLoaded(); });
++    schedule();
++    return () => { live = false; cancelAnimationFrame(frame); stop(); document.fonts.removeEventListener("loadingdone", fontsLoaded); };
++  }, [drawing]);
++  useEffect(() => {
++    if (!drawing) return;
+     drawing.updateScene({
+       appState: { viewBackgroundColor: theme === "dark" ? "#1c1c1e" : "#ffffff" },
+       captureUpdate: CaptureUpdateAction.NEVER,
+@@ -1051,6 +1085,7 @@
+         <details className="canvas-add-menu canvas-actions-menu">
+           <summary className="icon-button" aria-label="白板選單" title="白板選單"><MoreHorizontal size={17}/></summary>
+           <div className="popover-menu">
++            <NoteExportMenu note={note} onCanvasExport={exportCanvas} busy={!drawing || exporting} inline/>
+             {readingMode && <>
+               <button disabled={!drawing} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); manualViewport.current = false; frameContent(drawing.getSceneElements()); }}><Scan size={16}/>顯示全部內容</button>
+               <button disabled={!drawing} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); onLeaveReadFocus?.(); setDrawingTools(true); }}><PencilRuler size={16}/>繪圖工具</button>
+@@ -1059,7 +1094,7 @@
+               <button disabled={!drawing} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); void addGraph(); }}><Network size={16}/>{source ? "插入關聯圖" : "插入圖譜"}</button>
+             </>}
+             <button disabled={!drawing} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); openCanvasMenu(); }}>物件操作</button>
+-            <NoteExportMenu note={note} onCanvasExport={exportCanvas} busy={!drawing || exporting}/>
++
+           </div>
+         </details>
+         {sourceAction && <button className="canvas-open-source" onClick={() => onOpenNote(sourceAction.noteId, sourceAction.blockId)}
+--- a/src/components/NoteSurface.tsx
++++ b/src/components/NoteSurface.tsx
+@@ -350,9 +350,10 @@
+       readOnly={readOnly}
+       className="document-title"
+       aria-label="筆記標題"
++      title={value}
+       value={value}
+       onChange={(e) => onChange(e.target.value.replace(/[\r\n]+/g, " "))}
+-      onBlur={() => { pendingFocus.current?.disconnect(); onBlur(); }}
++      onBlur={(event) => { event.currentTarget.scrollTop = 0; pendingFocus.current?.disconnect(); onBlur(); }}
+       placeholder="未命名"
+       onKeyDown={(e) => {
+         if (e.key === "Enter" && !isComposingKey(e.nativeEvent)) {
+--- a/src/components/NoteExportMenu.tsx
++++ b/src/components/NoteExportMenu.tsx
+@@ -3,27 +3,31 @@
+ 
+ export type CanvasExportFormat = "excalidraw" | "png" | "svg" | "pdf" | "html";
+ 
+-export default function NoteExportMenu({ note, onCanvasExport, busy = false }: {
++export default function NoteExportMenu({ note, onCanvasExport, busy = false, inline = false }: {
+   note: Note;
+   onCanvasExport?: (format: CanvasExportFormat) => void | Promise<void>;
+   busy?: boolean;
++  inline?: boolean;
+ }) {
+-  return <details className="export-submenu">
+-    <summary><Download size={15}/><span>匯出</span><ChevronRight size={14}/></summary>
+-    <div className="export-formats">
++  const formats = <div className="export-formats">
+       {note.kind === "canvas" && ([
+         ["excalidraw", "白板 .excalidraw"], ["png", "PNG 圖片"], ["svg", "SVG 圖片"], ["pdf", "PDF"], ["html", "HTML"],
+       ] as const).map(([format, label]) => <button key={format} type="button" disabled={busy}
+         onClick={event => {
++          event.currentTarget.closest("details.export-submenu")?.removeAttribute("open");
+           event.currentTarget.closest("details.document-menu,details.canvas-actions-menu")?.removeAttribute("open");
+           if (onCanvasExport) void onCanvasExport(format);
+           else window.dispatchEvent(new CustomEvent("kanso:canvas-export", { detail: { noteId: note.id, format } }));
+         }}>{label}</button>)}
+       {[...(note.kind === "canvas" ? [] : ["pdf"]), "markdown", ...(note.kind === "database" ? ["csv"] : []), ...(note.kind === "canvas" ? [] : ["html"]), "zip", "json"].map(format =>
+         <a key={format} href={"/api/export/notes/" + note.id + "?format=" + format} download
+-          onClick={event => event.currentTarget.closest("details.document-menu,details.canvas-actions-menu")?.removeAttribute("open")}>
++          onClick={event => { event.currentTarget.closest("details.export-submenu")?.removeAttribute("open"); event.currentTarget.closest("details.document-menu,details.canvas-actions-menu")?.removeAttribute("open"); }}>
+           {format === "zip" ? "ZIP（含附件）" : format.toUpperCase()}
+         </a>)}
+-    </div>
++    </div>;
++  if (inline) return formats;
++  return <details className="export-submenu">
++    <summary><Download size={15}/><span>匯出</span><ChevronRight size={14}/></summary>
++    {formats}
+   </details>;
+ }
+--- a/src/components/canvas-focus.css
++++ b/src/components/canvas-focus.css
+@@ -88,3 +88,6 @@
+ @media (max-width:760px) {
+   .canvas-editor .excalidraw .HintViewer { display:none; }
+ }
++
++/* Export formats open inside the existing board menu without another level. */
++.canvas-actions-menu > .popover-menu > .export-formats button { white-space:normal; overflow-wrap:anywhere; }
+--- a/src/workspace-modern.css
++++ b/src/workspace-modern.css
+@@ -479,3 +479,10 @@
+  .sidebar .new-note-control > .primary-button { padding-inline:4px; gap:0; white-space:nowrap; letter-spacing:-.02em; }
+  .sidebar .new-note-control > .primary-button > svg { display:none; }
+ }
++
++/* The phone keeps the opening paragraph in view; focusing the existing title
++   field reveals its complete editable text. */
++@media (max-width: 760px) {
++  .kind-document .document-title:not(:focus) { max-block-size: 2.5em; overflow: hidden; }
++  .kind-document .document-title:focus { max-block-size: none; }
++}
+--- /dev/null
++++ b/tests/canvas-auto-text.browser.mjs
+@@ -0,0 +1,101 @@
++import assert from "node:assert/strict";
++import { mkdir, readFile, writeFile } from "node:fs/promises";
++import { join, resolve } from "node:path";
++import { fileURLToPath } from "node:url";
++import { chromium, expect } from "@playwright/test";
++
++export async function runCanvasAutoText({
++  baseUrl = process.env.KANSO_TEST_APP || "http://127.0.0.1:5175",
++  artifactDir = process.env.KANSO_SCREENSHOTS || "/tmp/kanso-auto-text-results",
++  fixturePath = fileURLToPath(new URL("./fixtures/native-text-font-fallback.excalidraw", import.meta.url)),
++} = {}) {
++  await mkdir(artifactDir, { recursive: true });
++  const native = JSON.parse(await readFile(fixturePath, "utf8"));
++  const expected = native.elements[0];
++  const browser = await chromium.launch({ channel: "chrome" });
++  const contexts = [];
++  let noteId;
++  const errors = [];
++  async function newPage() {
++    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
++    contexts.push(context);
++    assert.deepEqual(await context.storageState(), { cookies: [], origins: [] });
++    const page = await context.newPage();
++    page.on("pageerror", error => errors.push(error.message));
++    return page;
++  }
++  async function download(page, format, file) {
++    if (await page.getByTitle("匯出白板", { exact: true }).count()) {
++      await page.getByTitle("匯出白板", { exact: true }).click();
++    } else {
++      await page.getByTitle("白板選單", { exact: true }).click();
++      const submenu = page.locator(".canvas-actions-menu .export-submenu > summary");
++      if (await submenu.count()) await submenu.click();
++    }
++    const pending = page.waitForEvent("download");
++    await page.getByRole("button", { name: format, exact: true }).click();
++    const result = await pending;
++    await result.saveAs(join(artifactDir, file));
++    return join(artifactDir, file);
++  }
++  async function settledFonts(page) {
++    await page.waitForFunction(() => [...document.fonts].some(font => font.family === "Excalifont" && font.status === "loaded"));
++    await page.evaluate(() => document.fonts.ready);
++    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
++  }
++  async function inspect(page, label) {
++    await settledFonts(page);
++    await page.getByRole("button", { name: "顯示全部內容", exact: true }).click();
++    const file = await download(page, "白板 .excalidraw", label + ".excalidraw");
++    const exported = JSON.parse(await readFile(file, "utf8"));
++    const actual = exported.elements.find(element => element.id === expected.id);
++    assert(actual, "native text object remains present");
++    assert.equal(actual.text, expected.text);
++    assert.equal(actual.originalText, expected.originalText);
++    const measured = await page.evaluate(text => {
++      const ctx = document.createElement("canvas").getContext("2d");
++      ctx.font = "20px Excalifont";
++      return ctx.measureText(text).width;
++    }, "Rain break / 22:41");
++    assert.ok(actual.width >= measured - 0.1, "native text bounds contain the loaded-font line");
++    assert.ok(actual.width > expected.width + 20, "fallback-font bounds were recomputed");
++    assert.equal(actual.height, expected.height);
++    assert.equal(actual.x, expected.x);
++    assert.equal(actual.y, expected.y);
++    await page.screenshot({ path: join(artifactDir, label + ".png") });
++    return { width: actual.width, height: actual.height, measured, text: actual.text };
++  }
++  try {
++    const author = await newPage();
++    await author.goto(baseUrl);
++    await author.getByRole("button", { name: "白板", exact: true }).click();
++    await author.getByRole("button", { name: "新增白板", exact: true }).click();
++    await author.getByLabel("筆記標題", { exact: true }).fill("原生字型載入回歸 / Native font metrics " + Date.now());
++    await expect(author.locator("canvas.interactive")).toBeVisible();
++    noteId = new URL(author.url()).searchParams.get("note");
++    assert(noteId);
++    await author.locator("canvas.interactive").evaluate((canvas, text) => {
++      const data = new DataTransfer();
++      data.items.add(new File([text], "native-text-font-fallback.excalidraw", { type: "application/json" }));
++      canvas.dispatchEvent(new DragEvent("drop", { dataTransfer: data, bubbles: true, cancelable: true }));
++    }, JSON.stringify(native));
++    const authored = await inspect(author, "auto-text-author");
++    await expect(author.getByRole("button", { name: "已儲存", exact: true })).toBeVisible();
++
++    const reader = await newPage();
++    await reader.goto(baseUrl + "/?note=" + noteId);
++    await expect(reader.locator("canvas.static")).toBeVisible();
++    const reopened = await inspect(reader, "auto-text-fresh-reader");
++    await download(reader, "PNG 圖片", "auto-text.png");
++    assert.deepEqual(errors, []);
++    const result = { verifiedAt: new Date().toISOString(), inputWidth: expected.width, authored, reopened, freshStorage: { cookies: [], origins: [] }, runtimeErrors: errors };
++    await writeFile(join(artifactDir, "canvas-auto-text.json"), JSON.stringify(result, null, 2) + "\n");
++    console.log("PASS native file import, font-bound repair, actual export and fresh-context backend readback", JSON.stringify(result));
++    return result;
++  } finally {
++    await Promise.all(contexts.map(context => context.close()));
++    await browser.close();
++    if (noteId) await fetch(baseUrl + "/api/notes/" + noteId, { method: "DELETE" });
++  }
++}
++if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) await runCanvasAutoText();
+--- /dev/null
++++ b/tests/fixtures/native-text-font-fallback.excalidraw
+@@ -0,0 +1,48 @@
++{
++  "type": "excalidraw",
++  "version": 2,
++  "source": "http://127.0.0.1:52173",
++  "elements": [
++    {
++      "id": "4eZSQGNQxId6Amcog-r3U",
++      "type": "text",
++      "x": 833,
++      "y": 292,
++      "width": 148.30078125,
++      "height": 50,
++      "angle": 0,
++      "strokeColor": "#526b5e",
++      "backgroundColor": "transparent",
++      "fillStyle": "solid",
++      "strokeWidth": 1,
++      "strokeStyle": "solid",
++      "roughness": 0,
++      "opacity": 100,
++      "groupIds": [],
++      "frameId": null,
++      "index": "a3",
++      "roundness": null,
++      "seed": 784197220,
++      "version": 3,
++      "versionNonce": 272276836,
++      "isDeleted": false,
++      "boundElements": null,
++      "updated": 1796467962778,
++      "link": null,
++      "locked": false,
++      "text": "風聲採樣 B-07\nRain break / 22:41",
++      "fontSize": 20,
++      "fontFamily": 5,
++      "textAlign": "left",
++      "verticalAlign": "top",
++      "containerId": null,
++      "originalText": "風聲採樣 B-07\nRain break / 22:41",
++      "autoResize": true,
++      "lineHeight": 1.25
++    }
++  ],
++  "appState": {
++    "viewBackgroundColor": "#ffffff"
++  },
++  "files": {}
++}

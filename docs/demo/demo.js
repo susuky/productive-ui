@@ -70,7 +70,16 @@ function persist(notes = savedNotes) {
   try { localStorage.setItem(storageKey,JSON.stringify({tickets:state.tickets,notes})); return true; }
   catch (_) { return false; }
 }
-function placeToast(){const box=$('#toast'),heading=$('.workspace-heading');if(box&&!box.hidden&&heading){box.classList.add('inline-feedback');heading.insertAdjacentElement('afterend',box);}}
+function placeToast(){
+ const box=$('#toast');if(!box)return;
+ box.classList.remove('inline-feedback');if(box.parentElement!==document.body)document.body.append(box);
+ box.style.bottom='';
+ if(box.hidden)return;
+ const action=scene==='inbox'?$('#send-reply'):scene==='editor'?$('#save-note'):null;
+ if(!action||!action.getClientRects().length)return;
+ const notice=box.getBoundingClientRect(),button=action.getBoundingClientRect();
+ if(notice.bottom>button.top&&notice.top<button.bottom)box.style.bottom=Math.max(12,innerHeight-button.top+8)+'px';
+}
 function toast(message,action,callback) {
   clearTimeout(toastTimer);const box=$('#toast');box.replaceChildren();
   const text=document.createElement('span');text.textContent=message;box.append(text);
@@ -91,6 +100,8 @@ function heading(title,subtitle,actions,count='') {
 function banner(title,body) {return '<section class="intro-banner before-only"><h2>'+title+'</h2><p>'+body+'</p></section>';}
 function syncControls() {
   document.body.dataset.scene=scene;
+  $('#current-scene').textContent=({inbox:'Inbox',editor:'Documents',analytics:'Analytics'})[scene];
+  $('.current-mode').textContent=mode==='after'?'After':'Before';
   document.body.classList.toggle('mode-before',mode==='before');
   document.body.classList.toggle('mode-after',mode==='after');
   $$('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===scene)));
@@ -105,7 +116,7 @@ function setMode(next) {
   const wasVisible=rect&&clip&&rect.height>0&&rect.bottom>clip.top&&rect.top<clip.bottom;
   mode=next;syncControls();
   if(scene==='analytics'&&$('.chart-area'))$('.chart-area').innerHTML=chart(daily.slice(-range));
-  if(scene==='editor')fitDocumentTitle();
+  if(scene==='editor'){fitDocumentTitle();placeDocumentMeta();}
   if(wasVisible)row.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function render() {
@@ -131,7 +142,7 @@ function render() {
   if(region) region.scrollTop=positions.get(scene+'-'+renderedRecord)||0;
   placeToast();
 }
-function changeScene(next){if(next===scene)return;const fromSidebar=document.activeElement?.matches('[data-nav]');scene=next;detailOpen=false;render();if(fromSidebar)$('[data-nav="'+scene+'"]')?.focus();}
+function changeScene(next){$('.scene-picker').open=false;if(next===scene)return;const fromSidebar=document.activeElement?.matches('[data-nav]');scene=next;detailOpen=false;render();if(fromSidebar)$('[data-nav="'+scene+'"]')?.focus();}
 function visibleTickets() {
   return state.tickets.filter(t=>(inboxFilter==='archived'?t.status==='archived':inboxFilter==='open'?t.status==='open':inboxFilter==='waiting'?t.status==='waiting':t.status!=='archived')&&(t.name+' '+t.subject+' '+t.preview).toLowerCase().includes(inboxQuery.toLowerCase()));
 }
@@ -191,7 +202,7 @@ function sendReply() {
 }
 function editor() {
   const n=noteById();
-  return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button><button class="btn primary" id="save-note"'+(!n?' disabled':'')+'>'+icon('check')+'Save</button>',state.notes.length+' notes')+
+  return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button><button class="btn primary" id="save-note"'+(!n?' disabled':'')+'>'+icon('check')+'<span class="save-label">'+(dirtyNotes.has(n?.id)?'Save':'Saved')+'</span></button><details class="notes-data-menu"><summary aria-label="Document actions" title="Document actions">•••</summary><div><button type="button" id="export-notes">Export notes</button><button type="button" id="import-notes">Import notes</button></div></details>',state.notes.length+' notes')+
     banner('A home for your ideas','Capture your thoughts, bring your notes together, and keep your team on the same page.')+
     '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents">'+state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+esc(note.time)+'</small><p>'+esc(noteExcerpt(note.body))+'</p></button>').join('')+'</section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'</summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Write':'Preview')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty"><strong>Create your first note</strong><button class="btn" id="empty-new-note">New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
 }
@@ -236,6 +247,12 @@ function syncEditorPreview() {
   $$('[data-format]').forEach(b=>{b.disabled=editorPreview;});
 }
 
+function placeDocumentMeta(){
+  const status=$('.document-status'),menu=$('.notes-data-menu>div');if(!status||!menu)return;
+  const preview=$('#preview-note'),words=$('#word-count'),saved=$('#save-state');
+  if(mode==='after'){menu.prepend(preview);menu.append(words,saved);status.hidden=true;}
+  else{status.append(words,preview,saved);status.hidden=false;}
+}
 function fitDocumentTitle(){
   const title=$('#note-title');if(!title)return;
   if(mode==='after'){title.style.removeProperty('height');return;}
@@ -262,6 +279,7 @@ function markDirty(n) {
   const dirty=!saved||saved.title!==n.title||saved.body!==n.body;
   if(dirty)dirtyNotes.add(n.id);else dirtyNotes.delete(n.id);
   $('#save-state').textContent=dirty?'Unsaved changes':'Saved';$('#save-state').className=dirty?'':'saved';
+  $('.save-label').textContent=dirty?'Save':'Saved';
   $('#word-count').textContent=words(n.body)+' words · Markdown';$('#outline-links').innerHTML=outline(n.body);$('.outline-menu-items').innerHTML=outline(n.body);bindOutline();
   if(editorPreview)$('#document-preview').innerHTML=renderMarkdown(n.body);
   const row=$('[data-note="'+n.id+'"]');if(row){$('strong',row).textContent=n.title||'Untitled';$('p',row).textContent=noteExcerpt(n.body);}
@@ -276,7 +294,7 @@ function saveNote() {
   const n=noteById();if(!n)return;
   const saved={...n,time:'Edited just now'};
   const nextNotes=savedNotes.some(note=>note.id===n.id)?savedNotes.map(note=>note.id===n.id?saved:note):[saved,...savedNotes];
-  if(persist(nextNotes)){savedNotes=nextNotes;n.time=saved.time;dirtyNotes.delete(n.id);$('#save-state').textContent='Saved';$('#save-state').className='saved';const row=$('[data-note="'+n.id+'"]');if(row)$('small',row).textContent=n.time;toast('Document saved.');}
+  if(persist(nextNotes)){savedNotes=nextNotes;n.time=saved.time;dirtyNotes.delete(n.id);$('#save-state').textContent='Saved';$('#save-state').className='saved';$('.save-label').textContent='Saved';const row=$('[data-note="'+n.id+'"]');if(row)$('small',row).textContent=n.time;toast('Document saved.');}
   else{markDirty(n);toast('Document kept in this tab. Browser storage is unavailable.');}
 }
 function undoEdit(field=$('#note-body')) {
@@ -285,14 +303,43 @@ function undoEdit(field=$('#note-body')) {
   const previous=h.pop();n.title=previous.title;n.body=previous.body;
   $('#note-title').value=n.title;$('#note-body').value=n.body;markDirty(n);field?.focus();
 }
+function exportNotes(){
+  const payload={app:'stillwork-notes',version:1,exportedAt:new Date().toISOString(),notes:state.notes.map(n=>({...n}))};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='stillwork-notes-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $('.notes-data-menu').open=false;toast('Notes exported.');
+}
+let pendingNotes=null;
+async function readNotesImport(file){
+  if(!file)return;
+  try{
+    const p=JSON.parse(await file.text());
+    if(p?.app!=='stillwork-notes'||p.version!==1||!Array.isArray(p.notes)||!p.notes.every(n=>Number.isSafeInteger(n.id)&&typeof n.title==='string'&&typeof n.body==='string'&&typeof n.time==='string')||new Set(p.notes.map(n=>n.id)).size!==p.notes.length)throw new Error('format');
+    pendingNotes=p.notes.map(n=>({id:n.id,title:n.title,body:n.body,time:n.time}));
+    $('#notes-import-description').textContent=pendingNotes.length+' notes from '+file.name;
+    $('#notes-import-dialog').showModal();
+  }catch{pendingNotes=null;toast('Choose a Stillwork notes JSON export.');}
+  finally{$('#notes-import-file').value='';}
+}
+$('#notes-import-file').addEventListener('change',e=>readNotesImport(e.target.files[0]));
+$('#notes-import-dialog').addEventListener('close',()=>{
+  const dialog=$('#notes-import-dialog');
+  if(dialog.returnValue!=='import'||!pendingNotes){pendingNotes=null;return;}
+  const next=pendingNotes;pendingNotes=null;
+  if(!persist(next)){toast('Notes were not imported. Browser storage is unavailable.');return;}
+  state.notes=next;savedNotes=next.map(n=>({...n}));selectedNote=next[0]?.id??null;histories.clear();dirtyNotes.clear();positions.clear();editorPreview=false;detailOpen=false;scene='editor';render();toast('Imported '+next.length+' notes.');
+});
 function bindEditor() {
   syncEditorPreview();
+  placeDocumentMeta();
   fitDocumentTitle();
-  $('#preview-note')?.addEventListener('click',()=>{editorPreview=!editorPreview;syncEditorPreview();});
+  $('#preview-note')?.addEventListener('click',()=>{editorPreview=!editorPreview;syncEditorPreview();$('.notes-data-menu').open=false;});
+  $('#export-notes').addEventListener('click',exportNotes);$('#import-notes').addEventListener('click',()=>{$('.notes-data-menu').open=false;$('#notes-import-file').click();});
   $('#new-note').addEventListener('click',newNote);$('#save-note').addEventListener('click',saveNote);$('#empty-new-note')?.addEventListener('click',newNote);
   $$('[data-note]').forEach(b=>b.addEventListener('click',()=>{selectedNote=Number(b.dataset.note);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-notes')?.focus();else $('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});}));
   $('#back-notes')?.addEventListener('click',()=>{detailOpen=false;render();$('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});});
   $('#note-title')?.addEventListener('input',e=>{const n=noteById();if(n.title===e.target.value)return;pushHistory(n);n.title=e.target.value;markDirty(n);});
+  $('#note-title')?.addEventListener('blur',e=>{if(mode==='after')e.target.scrollTop=0;});
   $('#note-body')?.addEventListener('input',e=>{const n=noteById();if(n.body===e.target.value)return;pushHistory(n);n.body=e.target.value;markDirty(n);});
   $('#undo-edit')?.addEventListener('click',()=>undoEdit());
   for(const field of [$('#note-title'),$('#note-body')]) field?.addEventListener('keydown',e=>{
@@ -313,7 +360,7 @@ function analytics() {
 function chart(data) {
   const mobile=matchMedia('(max-width:760px)').matches, workspaceStyle=getComputedStyle($('#workspace'));
   const usable=$('#workspace').clientWidth-parseFloat(workspaceStyle.paddingLeft)-parseFloat(workspaceStyle.paddingRight);
-  const sidebar=mobile?0:parseFloat(getComputedStyle(document.body).getPropertyValue('--sidebar'));
+  const sidebar=mobile||mode==='after'?0:parseFloat(getComputedStyle(document.body).getPropertyValue('--sidebar'));
   const w=mobile?Math.max(260,innerWidth-84):Math.max(480,usable-sidebar-96),h=215,left=37,right=20,top=18,bottom=34,max=160;
   const step=(w-left-right)/data.length;
   const x=i=>mode==='after'?left+(i+.5)*step:left+i*(w-left-right)/(data.length-1),y=v=>top+(max-v)*(h-top-bottom)/max;
@@ -338,11 +385,13 @@ function bindAnalytics() {
   $('#export-data')?.addEventListener('click',()=>{const csv='date,incoming,resolved,first_reply_minutes\n'+daily.slice(-range).map(d=>'2026-11-'+String(d.day).padStart(2,'0')+','+d.incoming+','+(d.resolved??'')+','+(d.reply??'')).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='stillwork-demo-'+range+'-days.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('CSV exported.');});
 }
 $$('[data-scene]').forEach(b=>b.addEventListener('click',()=>changeScene(b.dataset.scene)));
-$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.mode);if(matchMedia('(max-width:760px)').matches)$('.demo-options').open=false;}));
 addEventListener('resize',()=>{if(scene==='analytics'&&$('.chart-area'))$('.chart-area').innerHTML=chart(daily.slice(-range));
   if(scene==='editor')fitDocumentTitle();});
 function resetDemo(){editorPreview=false;state=fresh();const nextNotes=state.notes.map(n=>({...n}));const stored=persist(nextNotes);if(stored)savedNotes=nextNotes;selectedTicket=state.tickets[0].id;selectedNote=state.notes[0].id;inboxQuery='';inboxFilter='active';detailOpen=false;histories.clear();dirtyNotes.clear();if(!stored)state.notes.forEach(n=>dirtyNotes.add(n.id));undoArchive=null;range=14;analyticsView='chart';positions.clear();renderedScene=null;render();toast(stored?'Demo reset.':'Demo reset in this tab. Browser storage is unavailable.');}
-$('#reset-data').addEventListener('click',resetDemo);
+$('#reset-data').addEventListener('click',()=>{resetDemo();if(matchMedia('(max-width:760px)').matches)$('.demo-options').open=false;});
+$('.demo-options').open=false;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=document.activeElement?.closest('details');if(menu?.open){menu.open=false;$('summary',menu)?.focus();}}});
 document.addEventListener('keydown',e=>{if(scene==='editor'&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&!e.isComposing&&e.keyCode!==229&&$('.editor-panel')?.getClientRects().length){e.preventDefault();saveNote();}});
 window.addEventListener('message',event=>{
   if(event.source!==parent||event.origin!==location.origin||event.data?.type!=='productive-ui-demo')return;
@@ -352,4 +401,5 @@ window.addEventListener('message',event=>{
   if(['inbox','editor','analytics'].includes(next.scene)&&next.scene!==scene)changeScene(next.scene);
 });
 render();
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 })();

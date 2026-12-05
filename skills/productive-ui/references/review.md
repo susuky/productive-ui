@@ -48,6 +48,9 @@ For forms, test field errors and input retention.
 For drag operations, verify both visual position and stored order.
 For charts, inspect values as well as appearance.
 
+
+When a preceding action closes a dialog asynchronously, use a real click to focus the next field after it accepts pointer input, then type normally. Do not fill a background field through an open modal or force its value. If a saved value appears wrong, first confirm that input events reached the actual field; preserve the event trace and correct a mistaken test attribution before changing product logic.
+
 ## Inspect the actual rendering
 
 Check the main desktop size, a short desktop viewport, and the supported mobile layout.
