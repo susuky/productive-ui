@@ -48,10 +48,10 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 | 產品 | 目前實作的改善 | 證據 |
 | --- | --- | --- |
-| Training Atlas | 實際文字 200% 下，記組畫面寬度由 522 降至 375 px，保留 36 px 輸入字級。日常入口共用一列；首次離線記組、部分儲存與繼續訓練經重載仍保留。 | [記組與日常流程實測](docs/cases/products/atlas/v08/iteration-17/README.md) |
-| Kanso | 原生群組選取與手動鏡頭經重載保留；既有選單直接下載可編輯檔、PNG、SVG。11 個原有物件的幾何、文字與箭頭綁定完整保留。 | [書寫、白板與部署實測](docs/cases/products/kanso/v08/iteration-15/README.md) |
+| Training Atlas | 整堂儲存會同步結束已提交的單組草稿；完成紀錄重開一致，部分工作經離線與重載保留，恢復趨勢在放大字體下仍可讀。 | [日常流程與實際保存結果](docs/cases/products/atlas/v08/iteration-18/README.md) |
+| Kanso | 來源閱讀與原生白板保留手動鏡頭及自訂樣式；八種實際匯出包含真正 PDF、獨立 HTML、可讀 Markdown 與原生可編輯物件。 | [書寫、白板與實際匯出](docs/cases/products/kanso/v08/iteration-16/README.md) |
 | Squoosh | 修改品質後立即停用舊檔下載；連續五次調整期間沒有下載到過期檔案，完成後取得真正的 640×428、46,888 bytes WebP。損毀圖片可直接重選，並保留上一張有效圖片及鏡頭。 | [比較實際畫面](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、136 組前後對比](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、156 組前後對比](https://susuky.github.io/productive-ui/cases/) |
 
 紀錄包含程式差異、真實瀏覽器操作、失敗追查、實際下載與比較條件。Atlas、Kanso 的公開證據使用虛構帳號；正式部署保留既有使用者資料。
 
@@ -66,6 +66,15 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 核心保持精簡，依決策讀取視覺方向、字體、色彩、版面、互動、動態、設計系統、平台慣例、圖表、圖解、無障礙、前端工程、精修與評估章節。附帶的畫面稽核與空間測量工具支援實際瀏覽器檢查。
 
 [閱讀正式 Skill](skills/productive-ui/SKILL.md)
+
+## 處理現有圖與正在使用的介面
+
+| 任務 | 安裝內含的工作流與實測 |
+| --- | --- |
+| 重新整理既有圖解 | [多頁 draw.io、embedded SVG／PNG](docs/studies/source-import/README.md) → 可讀文件與16:9 SVG／PNG投影片；[原生編輯、Undo、儲存與全新重開](docs/reviews/v08/release-checks/native-import-18/README.md)。 |
+| 指向正在使用的介面 | [畫面選取與實際版面比較](docs/studies/live-selection/README.md) → 接受後修改原始碼、重載，保留三筆紀錄與1,057字元草稿。 |
+| 在 CI 檢查預覽 | [畫面 audit CLI](skills/productive-ui/references/measure.md) → JSON／SARIF、明確 exit status 與實際瀏覽器發現。 |
+| 採用目前的瀏覽器做法 | [平台工作流](skills/productive-ui/references/platforms.md) → 依實作需要搜尋並讀取官方指引。 |
 
 ## 競品比較與獨立判斷
 

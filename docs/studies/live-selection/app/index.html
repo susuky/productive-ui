@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Studio Dispatch — live design study</title>
+  <link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><a class="brand" href="../">Studio Dispatch</a><h1>Workshop handoffs</h1></div>
+      <span class="edition">Saturday studio · 3 handoffs</span>
+    </header>
+    <section id="workspace" class="workspace" aria-label="Handoff workspace">
+      <aside class="records" aria-labelledby="queue-title">
+        <div class="records-top"><h2 id="queue-title">Queue</h2><span id="record-count"></span></div>
+        <label class="search-label"><span class="sr-only">Search handoffs</span><input id="search" type="search" placeholder="Search handoffs" autocomplete="off"></label>
+        <div id="record-list" class="record-list"></div>
+      </aside>
+      <form id="handoff-form" class="editor">
+        <header class="editor-top"><div><p class="eyebrow">Handoff</p><h2 id="editor-title"></h2></div><span id="status-badge" class="badge"></span></header>
+        <div class="fields">
+          <label class="title-field">Title<input name="title" required></label>
+          <label>Owner<input name="owner" required></label>
+          <label>Status<select name="status"><option>Review</option><option>Ready</option><option>Blocked</option></select></label>
+        </div>
+        <label class="notes-field">Notes<textarea name="notes" rows="8"></textarea></label>
+        <footer class="editor-footer"><output id="save-status" aria-live="polite"></output><button class="save" type="submit">Save handoff</button></footer>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+[
+  {
+    "probe": "The replay expected Focus first's outer editor box to be wider than List + editor.",
+    "finding": "List + editor has 28px of internal divider padding; Focus first provides more writing width even though the outer editor is slightly narrower.",
+    "correction": "Compare the actual textarea width, and retain the independent left/right ordering assertions. No product or picker change was required.",
+    "retained": [
+      "failed-1-run.json",
+      "failed-1-replay.png"
+    ]
+  },
+  {
+    "probe": "Immediate soft reload after the real source edit still showed the cached baseline CSS.",
+    "finding": "Fresh browser and direct HTTP response served the accepted stylesheet. The same-session static-server CSS cache was stale.",
+    "correction": "Use a browser hard reload after the source edit, restore normal cache behavior, then exercise ordinary reload again. Source mapping and accepted CSS were unchanged.",
+    "retained": [
+      "failed-2-run.json",
+      "failed-2-replay.png",
+      "reload-diagnostic.json"
+    ]
+  },
+  {
+    "probe": "Visual inspection after the first successful reload showed that the phone preview did not change row order.",
+    "finding": "The accepted source uses #workspace, which outranked the helper's attribute-only preview selector.",
+    "correction": "Scope preview CSS with the actual unique selected selector plus its temporary marker, and assert the real phone row order before and after Cancel. All seven controls had been reachable; that alone did not test the variant result.",
+    "retained": [
+      "phone-before-specificity-correction.png",
+      "operation-log-before-specificity-correction.json"
+    ]
+  }
+]

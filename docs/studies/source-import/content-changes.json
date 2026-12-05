@@ -1,0 +1,218 @@
+{
+  "source": "source/workshop.drawio",
+  "selected_pages": [
+    0,
+    1
+  ],
+  "selection": [
+    "id:intake",
+    "id:collection"
+  ],
+  "content": {
+    "renamed_labels": [],
+    "omitted_nodes": [],
+    "omitted_edges": [],
+    "merged_nodes": [],
+    "invented_relationships": [],
+    "changed_ownership": []
+  },
+  "presentation": [
+    "Parent-relative source coordinates were replaced with explicit document and slide positions.",
+    "All source node, edge and group labels are unchanged; line wraps vary by destination.",
+    "Front desk / Collection desk and Workshop ownership is preserved as labelled regions.",
+    "Both pages remain separate in the document and on one 1600×900 slide each.",
+    "Repair Room is an original presentation masthead, not an inferred source node.",
+    "Cream, navy, blue and warm branch colours replace the source's editor-default styling.",
+    "Arrow routing is redrawn; each SVG edge retains the original source and target ids.",
+    "Embedded SVG/PNG fixtures show the reflowed intake page and retain both source pages in metadata."
+  ],
+  "inventories": [
+    {
+      "page_id": "intake",
+      "page_name": "Workshop intake",
+      "nodes": [
+        {
+          "id": "request",
+          "label": "Request received",
+          "parent_id": "front"
+        },
+        {
+          "id": "check",
+          "label": "Check item & contact",
+          "parent_id": "front"
+        },
+        {
+          "id": "clarify",
+          "label": "Ask for details",
+          "parent_id": "front"
+        },
+        {
+          "id": "booked",
+          "label": "Book repair slot",
+          "parent_id": "workshop"
+        },
+        {
+          "id": "repair",
+          "label": "Repair & record",
+          "parent_id": "workshop"
+        },
+        {
+          "id": "ready",
+          "label": "Ready for collection",
+          "parent_id": "workshop"
+        }
+      ],
+      "groups": [
+        {
+          "id": "front",
+          "label": "Front desk",
+          "children": [
+            "request",
+            "check",
+            "clarify"
+          ]
+        },
+        {
+          "id": "workshop",
+          "label": "Workshop",
+          "children": [
+            "booked",
+            "repair",
+            "ready"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "i1",
+          "label": "Read request",
+          "source": "request",
+          "target": "check",
+          "direction": "forward"
+        },
+        {
+          "id": "i2",
+          "label": "Missing information",
+          "source": "check",
+          "target": "clarify",
+          "direction": "forward"
+        },
+        {
+          "id": "i3",
+          "label": "Details received",
+          "source": "clarify",
+          "target": "check",
+          "direction": "forward"
+        },
+        {
+          "id": "i4",
+          "label": "Complete",
+          "source": "check",
+          "target": "booked",
+          "direction": "forward"
+        },
+        {
+          "id": "i5",
+          "label": "Assigned slot",
+          "source": "booked",
+          "target": "repair",
+          "direction": "forward"
+        },
+        {
+          "id": "i6",
+          "label": "Finished",
+          "source": "repair",
+          "target": "ready",
+          "direction": "forward"
+        }
+      ]
+    },
+    {
+      "page_id": "collection",
+      "page_name": "Collection & recovery",
+      "nodes": [
+        {
+          "id": "ready-item",
+          "label": "Ready item",
+          "parent_id": "desk"
+        },
+        {
+          "id": "confirm",
+          "label": "Confirm collection",
+          "parent_id": "desk"
+        },
+        {
+          "id": "handover",
+          "label": "Hand over item",
+          "parent_id": "desk"
+        },
+        {
+          "id": "closed",
+          "label": "Close record",
+          "parent_id": "desk"
+        },
+        {
+          "id": "reopen",
+          "label": "Reopen repair",
+          "parent_id": "bench"
+        }
+      ],
+      "groups": [
+        {
+          "id": "desk",
+          "label": "Collection desk",
+          "children": [
+            "ready-item",
+            "confirm",
+            "handover",
+            "closed"
+          ]
+        },
+        {
+          "id": "bench",
+          "label": "Workshop",
+          "children": [
+            "reopen"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "c1",
+          "label": "Customer arrives",
+          "source": "ready-item",
+          "target": "confirm",
+          "direction": "forward"
+        },
+        {
+          "id": "c2",
+          "label": "Accepted",
+          "source": "confirm",
+          "target": "handover",
+          "direction": "forward"
+        },
+        {
+          "id": "c3",
+          "label": "Collected",
+          "source": "handover",
+          "target": "closed",
+          "direction": "forward"
+        },
+        {
+          "id": "c4",
+          "label": "Issue found",
+          "source": "confirm",
+          "target": "reopen",
+          "direction": "forward"
+        },
+        {
+          "id": "c5",
+          "label": "Repair completed",
+          "source": "reopen",
+          "target": "ready-item",
+          "direction": "forward"
+        }
+      ]
+    }
+  ]
+}
