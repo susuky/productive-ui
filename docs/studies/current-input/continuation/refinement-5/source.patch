@@ -1,0 +1,48 @@
+--- a/app/assets/app.js
++++ b/app/assets/app.js
+@@ -133,7 +133,11 @@
+ function draftIds(){return new Set([...sessionDrafts.keys(),...noteDrafts.keys()])}
+ function updateSaveStatus(){
+   const count=draftIds().size,status=$('#save-status');
+-  status.textContent=storageError?'Changes not saved':count?count+' '+(count===1?'draft':'drafts')+' to finish':'Saved on this device';
++  const full=document.createElement('span'),short=document.createElement('span');
++  full.className='save-full';short.className='save-short';
++  full.textContent=storageError?'Changes not saved':count?count+' '+(count===1?'draft':'drafts')+' to finish':'Saved on this device';
++  short.textContent=storageError?'Not saved':count?count+' '+(count===1?'draft':'drafts'):'Saved';
++  status.replaceChildren(full,short);
+   status.dataset.short=storageError?'Not saved':count?count+' '+(count===1?'draft':'drafts'):'Saved';
+   status.dataset.state=storageError?'error':count?'draft':'saved';
+ }
+--- a/app/assets/style.css
++++ b/app/assets/style.css
+@@ -459,3 +459,13 @@
+  #editor .dialog-head h2{font-size:18px}
+ }
+ @media print{.session.has-long-note .notes-peek{display:block!important}.note-toggle{display:none!important}}
++
++/* Operational status is real inheritable text, including the compact phone label. */
++.header-actions #save-status{font-size:14px}
++.header-actions #save-status::before{content:none}
++.save-short{display:none}
++.context-strip p,.overview,.time .end{font-size:14px}
++.context-strip p{flex-wrap:wrap}
++#day-time{white-space:nowrap}
++@media(max-width:720px){.save-full{display:none}.save-short{display:inline}}
++@container mend-header (max-width:720px){.save-full{display:none}.save-short{display:inline}}
+--- a/app/index.html
++++ b/app/index.html
+@@ -15,12 +15,12 @@
+ <meta property="og:title" content="MEND Repair Café Planner — Productive UI">
+ <meta property="og:description" content="Plan a six-session repair café, resolve volunteer overlaps, arrange cover, retain handover notes, and export a printable schedule.">
+ <meta property="og:url" content="https://susuky.github.io/productive-ui/apps/mend/">
+-<meta property="og:image" content="https://susuky.github.io/productive-ui/reviews/v08/release-checks/refinement-4/current-entries/mend-1440.png">
++<meta property="og:image" content="https://susuky.github.io/productive-ui/reviews/v08/release-checks/refinement-5/current-entries/mend-1440.png">
+ <meta property="og:image:alt" content="MEND Repair Café Planner — Productive UI working interface">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="MEND Repair Café Planner — Productive UI">
+ <meta name="twitter:description" content="Plan a six-session repair café, resolve volunteer overlaps, arrange cover, retain handover notes, and export a printable schedule.">
+-<meta name="twitter:image" content="https://susuky.github.io/productive-ui/reviews/v08/release-checks/refinement-4/current-entries/mend-1440.png">
++<meta name="twitter:image" content="https://susuky.github.io/productive-ui/reviews/v08/release-checks/refinement-5/current-entries/mend-1440.png">
+ <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://susuky.github.io/productive-ui/apps/mend/#page", "name": "MEND Repair Café Planner — Productive UI", "description": "Plan a six-session repair café, resolve volunteer overlaps, arrange cover, retain handover notes, and export a printable schedule.", "url": "https://susuky.github.io/productive-ui/apps/mend/", "inLanguage": "en", "about": {"@id": "https://susuky.github.io/productive-ui/#software", "@type": "SoftwareSourceCode", "name": "Productive UI", "url": "https://susuky.github.io/productive-ui/"}}</script>
+ </head>
+ <body>

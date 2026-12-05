@@ -1,0 +1,632 @@
+{
+  "title": "From PDF to cited answer",
+  "description": "Architecture of a small document-reading app. Original PDFs remain in object storage. Extracted passages retain source page numbers, so answers link to the original pages.",
+  "nodes": [
+    {
+      "id": "reader",
+      "label": "Reader",
+      "kind": "person",
+      "detail": [],
+      "flows": [
+        "upload",
+        "ask"
+      ],
+      "x": 45,
+      "y": 220,
+      "w": 220,
+      "h": 76
+    },
+    {
+      "id": "web",
+      "label": "Web app",
+      "kind": "app",
+      "detail": [
+        "Upload \u00b7 search \u00b7 ask"
+      ],
+      "flows": [
+        "upload",
+        "ask"
+      ],
+      "x": 45,
+      "y": 390,
+      "w": 220,
+      "h": 130
+    },
+    {
+      "id": "google",
+      "label": "Google",
+      "kind": "external",
+      "detail": [
+        "Identity provider"
+      ],
+      "flows": [
+        "upload",
+        "ask"
+      ],
+      "x": 45,
+      "y": 650,
+      "w": 220,
+      "h": 90
+    },
+    {
+      "id": "api",
+      "label": "API",
+      "kind": "app",
+      "detail": [
+        "Document operations"
+      ],
+      "flows": [
+        "upload",
+        "ask"
+      ],
+      "x": 370,
+      "y": 390,
+      "w": 220,
+      "h": 130
+    },
+    {
+      "id": "postgres",
+      "label": "PostgreSQL",
+      "kind": "store",
+      "detail": [
+        "Document metadata"
+      ],
+      "flows": [
+        "upload"
+      ],
+      "x": 370,
+      "y": 210,
+      "w": 220,
+      "h": 100
+    },
+    {
+      "id": "original",
+      "label": "Object storage",
+      "kind": "document",
+      "detail": [
+        "Original PDF",
+        "Pages kept intact"
+      ],
+      "flows": [
+        "upload",
+        "ask"
+      ],
+      "x": 680,
+      "y": 210,
+      "w": 240,
+      "h": 130
+    },
+    {
+      "id": "queue",
+      "label": "Job queue",
+      "kind": "service",
+      "detail": [
+        "Parsing jobs"
+      ],
+      "flows": [
+        "upload"
+      ],
+      "x": 680,
+      "y": 390,
+      "w": 210,
+      "h": 100
+    },
+    {
+      "id": "worker",
+      "label": "Worker",
+      "kind": "service",
+      "detail": [
+        "Extract PDF text"
+      ],
+      "flows": [
+        "upload"
+      ],
+      "x": 1010,
+      "y": 390,
+      "w": 210,
+      "h": 100
+    },
+    {
+      "id": "index",
+      "label": "Search index",
+      "kind": "store",
+      "detail": [
+        "PDF passages",
+        "Page numbers"
+      ],
+      "flows": [
+        "upload",
+        "ask"
+      ],
+      "x": 1010,
+      "y": 640,
+      "w": 210,
+      "h": 120
+    },
+    {
+      "id": "llm",
+      "label": "LLM",
+      "kind": "external",
+      "detail": [
+        "Grounded answer",
+        "with source citations"
+      ],
+      "flows": [
+        "ask"
+      ],
+      "x": 1010,
+      "y": 865,
+      "w": 210,
+      "h": 110
+    },
+    {
+      "id": "sources",
+      "label": "Source pages",
+      "kind": "artifact",
+      "detail": [
+        "Quoted passages",
+        "Original PDF \u00b7 page n"
+      ],
+      "flows": [
+        "ask"
+      ],
+      "x": 680,
+      "y": 865,
+      "w": 240,
+      "h": 110
+    }
+  ],
+  "edges": [
+    {
+      "id": "use",
+      "from": "reader",
+      "to": "web",
+      "label": [
+        "Read / manage"
+      ],
+      "xy": [
+        170,
+        348
+      ],
+      "points": [
+        [
+          155,
+          296
+        ],
+        [
+          155,
+          390
+        ]
+      ],
+      "flows": [
+        "upload",
+        "ask"
+      ],
+      "role": "neutral"
+    },
+    {
+      "id": "auth",
+      "from": "web",
+      "to": "google",
+      "label": [
+        "Sign in"
+      ],
+      "xy": [
+        169,
+        590
+      ],
+      "points": [
+        [
+          155,
+          520
+        ],
+        [
+          155,
+          650
+        ]
+      ],
+      "flows": [
+        "upload",
+        "ask"
+      ],
+      "role": "neutral",
+      "both": true
+    },
+    {
+      "id": "requests",
+      "from": "web",
+      "to": "api",
+      "label": [
+        "Requests"
+      ],
+      "xy": [
+        281,
+        440
+      ],
+      "points": [
+        [
+          265,
+          455
+        ],
+        [
+          370,
+          455
+        ]
+      ],
+      "flows": [
+        "upload",
+        "ask"
+      ],
+      "role": "neutral",
+      "both": true
+    },
+    {
+      "id": "metadata",
+      "from": "api",
+      "to": "postgres",
+      "label": [
+        "Metadata"
+      ],
+      "xy": [
+        492,
+        354
+      ],
+      "points": [
+        [
+          480,
+          390
+        ],
+        [
+          480,
+          310
+        ]
+      ],
+      "flows": [
+        "upload"
+      ],
+      "role": "upload"
+    },
+    {
+      "id": "store",
+      "from": "api",
+      "to": "original",
+      "label": [
+        "Save PDF"
+      ],
+      "xy": [
+        643,
+        362
+      ],
+      "points": [
+        [
+          590,
+          422
+        ],
+        [
+          635,
+          422
+        ],
+        [
+          635,
+          275
+        ],
+        [
+          680,
+          275
+        ]
+      ],
+      "flows": [
+        "upload"
+      ],
+      "role": "upload"
+    },
+    {
+      "id": "enqueue",
+      "from": "api",
+      "to": "queue",
+      "label": [
+        "Enqueue"
+      ],
+      "xy": [
+        599,
+        442
+      ],
+      "points": [
+        [
+          590,
+          462
+        ],
+        [
+          680,
+          462
+        ]
+      ],
+      "flows": [
+        "upload"
+      ],
+      "role": "upload"
+    },
+    {
+      "id": "consume",
+      "from": "queue",
+      "to": "worker",
+      "label": [
+        "Consume"
+      ],
+      "xy": [
+        912,
+        426
+      ],
+      "points": [
+        [
+          890,
+          440
+        ],
+        [
+          1010,
+          440
+        ]
+      ],
+      "flows": [
+        "upload"
+      ],
+      "role": "upload"
+    },
+    {
+      "id": "read",
+      "from": "original",
+      "to": "worker",
+      "label": [
+        "Read PDF"
+      ],
+      "xy": [
+        964,
+        259
+      ],
+      "points": [
+        [
+          920,
+          275
+        ],
+        [
+          1115,
+          275
+        ],
+        [
+          1115,
+          390
+        ]
+      ],
+      "flows": [
+        "upload"
+      ],
+      "role": "upload"
+    },
+    {
+      "id": "indexing",
+      "from": "worker",
+      "to": "index",
+      "label": [
+        "Index text",
+        "by page"
+      ],
+      "xy": [
+        1130,
+        556
+      ],
+      "points": [
+        [
+          1115,
+          490
+        ],
+        [
+          1115,
+          640
+        ]
+      ],
+      "flows": [
+        "upload"
+      ],
+      "role": "upload"
+    },
+    {
+      "id": "retrieve",
+      "from": "api",
+      "to": "index",
+      "label": [
+        "Retrieve passages",
+        "Selected document"
+      ],
+      "xy": [
+        680,
+        663
+      ],
+      "points": [
+        [
+          590,
+          500
+        ],
+        [
+          635,
+          500
+        ],
+        [
+          635,
+          700
+        ],
+        [
+          1010,
+          700
+        ]
+      ],
+      "flows": [
+        "ask"
+      ],
+      "role": "ask",
+      "both": true
+    },
+    {
+      "id": "answer",
+      "from": "api",
+      "to": "llm",
+      "label": [
+        "Question + passages",
+        "Answer + citations"
+      ],
+      "xy": [
+        805,
+        1040
+      ],
+      "points": [
+        [
+          480,
+          520
+        ],
+        [
+          480,
+          1040
+        ],
+        [
+          1115,
+          1040
+        ],
+        [
+          1115,
+          975
+        ]
+      ],
+      "flows": [
+        "ask"
+      ],
+      "role": "ask",
+      "both": true
+    },
+    {
+      "id": "citations",
+      "from": "llm",
+      "to": "sources",
+      "label": [
+        "Citations"
+      ],
+      "xy": [
+        965,
+        920
+      ],
+      "points": [
+        [
+          1010,
+          920
+        ],
+        [
+          920,
+          920
+        ]
+      ],
+      "flows": [
+        "ask"
+      ],
+      "role": "ask"
+    },
+    {
+      "id": "open-source",
+      "from": "sources",
+      "to": "web",
+      "label": [
+        "Open",
+        "page"
+      ],
+      "xy": [
+        300,
+        710
+      ],
+      "points": [
+        [
+          680,
+          920
+        ],
+        [
+          300,
+          920
+        ],
+        [
+          300,
+          500
+        ],
+        [
+          265,
+          500
+        ]
+      ],
+      "flows": [
+        "ask"
+      ],
+      "role": "ask"
+    },
+    {
+      "id": "original-page",
+      "from": "sources",
+      "to": "original",
+      "label": [
+        "Original PDF",
+        "at cited page"
+      ],
+      "xy": [
+        1150,
+        830
+      ],
+      "points": [
+        [
+          920,
+          890
+        ],
+        [
+          960,
+          890
+        ],
+        [
+          960,
+          830
+        ],
+        [
+          1340,
+          830
+        ],
+        [
+          1340,
+          300
+        ],
+        [
+          920,
+          300
+        ]
+      ],
+      "flows": [
+        "ask"
+      ],
+      "role": "ask"
+    }
+  ],
+  "groups": [
+    {
+      "id": "backend",
+      "label": "Document service",
+      "members": [
+        "api",
+        "postgres",
+        "original",
+        "queue",
+        "worker",
+        "index"
+      ]
+    }
+  ],
+  "canvas": {
+    "width": 1440,
+    "height": 1140
+  },
+  "legend": {
+    "upload": "Upload & parse",
+    "ask": "Search & answer",
+    "neutral": "Reader / identity / API traffic"
+  }
+}

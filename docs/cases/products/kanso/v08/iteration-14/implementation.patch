@@ -1,0 +1,465 @@
+--- a/src/components/NoteSurface.tsx
++++ b/src/components/NoteSurface.tsx
+@@ -2,7 +2,7 @@
+ import { isComposingKey } from "../lib/keyboard";
+ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+ import type { Note } from "../lib/api";
+-import { documentHeadingEvent, scrollDocumentBlockIntoView } from "../lib/documentOutline";
++import { documentHeadingEvent, documentReadingTop, scrollDocumentBlockIntoView } from "../lib/documentOutline";
+ import { NoteAppearanceProvider, NoteCover } from "./NoteAppearance";
+ 
+ import NoteTasks from "./NoteTasks";
+@@ -32,7 +32,7 @@
+   const surface = useRef<HTMLDivElement>(null);
+   // BlockNote creates its React node views just after the editor DOM. Keep the
+   // opening surface together until the first visible embedded databases mount.
+-  const [pageOpening, setPageOpening] = useState(() => note.kind === "document");
++  const [pageOpening, setPageOpening] = useState(() => note.kind === "document" && !(note.expenseLedger || note.content?.expenseLedger));
+   useLayoutEffect(() => {
+     if (!pageOpening || !surface.current) return;
+     const node = surface.current;
+@@ -146,8 +146,10 @@
+           }
+           // Keep the same text position visible when the available height is
+           // shorter than the viewport in which it was captured.
+-          const inset = lineHeight ? Math.min(anchor.offset, node.clientHeight - lineHeight - 16) : anchor.offset;
+-          const offset = top - node.getBoundingClientRect().top - inset;
++          const readingTop = documentReadingTop(node);
++          const availableHeight = node.getBoundingClientRect().bottom - readingTop;
++          const inset = lineHeight ? Math.min(anchor.offset, availableHeight - lineHeight - 16) : anchor.offset;
++          const offset = top - readingTop - inset;
+           if (Math.abs(offset) > 0.75) node.scrollTop += offset;
+           position = node.scrollTop;
+           return;
+@@ -169,20 +171,20 @@
+       if (!capturedBeforeLeave && !restoring && node?.isConnected && blocks?.length) {
+         position = node.scrollTop;
+         anchor = null;
+-        const viewport = node.getBoundingClientRect(), line = viewport.top + 20;
++        const viewport = node.getBoundingClientRect(), readingTop = documentReadingTop(node), line = readingTop + 20;
+         const selection = window.getSelection();
+         const selected = selection?.anchorNode?.parentElement?.closest<HTMLElement>(".bn-block-outer");
+         if (position && selected?.dataset.id && editor?.contains(selected) && !selected.querySelector(".database-embed")) {
+           const point = document.createRange();
+           point.setStart(selection!.anchorNode!, selection!.anchorOffset); point.collapse(true);
+           const box = point.getBoundingClientRect();
+-          if (box.height && box.top >= viewport.top && box.bottom <= viewport.bottom) {
++          if (box.height && box.top >= readingTop && box.bottom <= viewport.bottom) {
+             const prefix = point.cloneRange();
+             prefix.selectNodeContents(selected);
+             prefix.setEnd(selection!.anchorNode!, selection!.anchorOffset);
+             // A text position survives wrapping when the source is opened on
+             // another viewport; retaining the previous block's pixel offset does not.
+-            anchor = { id: selected.dataset.id, textOffset: prefix.toString().length, offset: box.top - viewport.top };
++            anchor = { id: selected.dataset.id, textOffset: prefix.toString().length, offset: box.top - readingTop };
+           }
+         }
+         if (!anchor) {
+@@ -196,7 +198,7 @@
+           const block = blocks[low] as HTMLElement | undefined;
+           if (position && block?.dataset.id && !block.querySelector(".database-embed")) {
+             const blockTop = block.getBoundingClientRect().top;
+-            if (blockTop <= line) anchor = { id: block.dataset.id, offset: blockTop - viewport.top };
++            if (blockTop <= line) anchor = { id: block.dataset.id, offset: blockTop - readingTop };
+           }
+         }
+       }
+@@ -213,6 +215,9 @@
+     }
+     if (captureBeforeLeave) captureBeforeLeave.current = capture;
+     if (editor) sizes.observe(editor);
++    sizes.observe(node);
++    const formatting = node.querySelector(".block-formatting");
++    if (formatting) sizes.observe(formatting);
+     if (heading) sizes.observe(heading);
+     if (block || saved > 0) mutations.observe(node, { childList: true, subtree: true });
+     restore();
+@@ -239,7 +244,7 @@
+     <NoteAppearanceProvider note={note} disabled={appearanceDisabled} onChange={onAppearanceChange}>
+     <div
+       ref={surface}
+-      className={"note-workspace kind-" + note.kind + (note.content?.fullWidth || wideBlocks(note.content?.blocks || []) ? " source-wide" : "")}
++      className={"note-workspace kind-" + note.kind + ((note.expenseLedger || note.content?.expenseLedger) ? " is-expense-ledger" : "") + (note.content?.fullWidth || wideBlocks(note.content?.blocks || []) ? " source-wide" : "")}
+       data-page-opening={pageOpening ? "true" : undefined}
+       aria-busy={pageOpening || undefined}
+       role={label ? "region" : "tabpanel"}
+@@ -248,7 +253,7 @@
+     >
+       <NoteCover/>
+       {children}
+-      {!appearanceDisabled && !note.trashed && ["document","markdown"].includes(note.kind) && <NoteTasks note={note} host={surface} beforeCapture={beforeTaskCapture}/>}
++      {!appearanceDisabled && !note.trashed && !(note.expenseLedger || note.content?.expenseLedger) && ["document","markdown"].includes(note.kind) && <NoteTasks note={note} host={surface} beforeCapture={beforeTaskCapture}/>}
+     </div>
+     </NoteAppearanceProvider>
+   );
+--- a/src/components/CanvasEditor.tsx
++++ b/src/components/CanvasEditor.tsx
+@@ -1,5 +1,6 @@
+ import { setLocalPreference } from "../lib/localPreference";
+ import { uuidv4 } from "lib0/random";
++import { flushSync } from "react-dom";
+ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+ import {
+   Excalidraw,
+@@ -14,7 +15,7 @@
+ } from "@excalidraw/excalidraw";
+ import "@excalidraw/excalidraw/index.css";
+ import HtmlPreview from "./HtmlPreview";
+-import { FilePlus2, ArrowUpRight, Network, StickyNote, MoreHorizontal, PencilRuler, Plus, Scan, BookOpen } from "lucide-react";
++import { FilePlus2, ArrowUpRight, Network, StickyNote, MoreHorizontal, PencilRuler, Plus, Scan, BookOpen, ArrowLeft } from "lucide-react";
+ import CanvasNotePicker from "./CanvasNotePicker";
+ import "./structured-workspace.css";
+ import "./canvas-focus.css";
+@@ -122,6 +123,9 @@
+   note: Note;
+   notes: Note[];
+   onOpenNote: (id: string, block?: string) => void;
++  onReadFocus?: () => void;
++  readingMode?: boolean;
++  onLeaveReadFocus?: () => void;
+   theme?: "light" | "dark";
+   previewOrigin?: string;
+ };
+@@ -129,6 +133,9 @@
+   note,
+   notes,
+   onOpenNote,
++  onReadFocus,
++  readingMode = false,
++  onLeaveReadFocus,
+   theme = "light",
+   previewOrigin = "",
+ }: Props) {
+@@ -154,6 +161,7 @@
+   const sourceAction = source || singleSource;
+   const lastSelected = useRef("");
+   const stage = useRef<HTMLDivElement>(null);
++  const readViewportSize = useRef<{ width: number; height: number } | null>(null);
+   const focusAfterPicker = useRef(false);
+   function openCanvasMenu() {
+     if (!drawing) return;
+@@ -162,9 +170,10 @@
+     const canvas = stage.current?.querySelector<HTMLCanvasElement>("canvas.interactive");
+     if (!canvas) return;
+     const box = canvas.getBoundingClientRect();
+-    const point = selected.length ? sceneCoordsToViewportCoords({
+-      sceneX: selected[0].x + selected[0].width / 2,
+-      sceneY: selected[0].y + selected[0].height / 2,
++    const bounds = selected.length ? getCommonBounds([selected[0]]) : null;
++    const point = bounds ? sceneCoordsToViewportCoords({
++      sceneX: (bounds[0] + bounds[2]) / 2,
++      sceneY: (bounds[1] + bounds[3]) / 2,
+     }, state) : { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+     canvas.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: point.x, clientY: point.y, button: 2 }));
+   }
+@@ -178,7 +187,7 @@
+       cleanup?.(); cleanup = undefined; menu = next;
+       if (!menu) return;
+       const activeMenu = menu, popover = menu.closest<HTMLElement>(".popover") || menu;
+-      activeMenu.setAttribute("role", "menu"); activeMenu.setAttribute("aria-label", "白板操作");
++      activeMenu.setAttribute("role", "menu"); activeMenu.setAttribute("aria-label", "物件操作");
+       const viewport = window.visualViewport;
+       const fitMenu = () => {
+         const bounds = host.getBoundingClientRect();
+@@ -263,7 +272,7 @@
+         restoredSelection.current = selectedElementIds;
+         restoredViewportSize.current = viewportWidth && viewportHeight ? { width: viewportWidth, height: viewportHeight } : null;
+         manualViewport.current = manual;
+-        savedView = viewport;
++        savedView = { ...viewport, selectedElementIds };
+       } catch {}
+       try {
+         savedLibrary = JSON.parse(localStorage.getItem(libraryKey) || "[]");
+@@ -368,7 +377,9 @@
+       scrollY: height / (2 * zoom) - (y1 + y2) / 2,
+     }, captureUpdate: CaptureUpdateAction.NEVER });
+   }
+-  function readSourceCard() {
++  async function readSourceCard() {
++    flushSync(() => { setDrawingTools(false); onReadFocus?.(); });
++    await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+     const host = stage.current;
+     if (!drawing || !host || !sourceAction) return;
+     const scene = drawing.getSceneElements(), state = drawing.getAppState();
+@@ -380,16 +391,22 @@
+     if (!card) return;
+     const content = scene.filter((element: any) => element.id === card.id || element.customData?.noteCardId === card.id || element.containerId === card.id);
+     const [x1, y1, x2, y2] = getCommonBounds(content);
+-    const zoom = Math.max(0.1, Math.min(1, (host.clientWidth - 32) / Math.max(1, x2 - x1)));
+-    // Reading is an explicit camera choice. Short viewports retain legible
+-    // type and start at the card's title; the native canvas can still be panned.
++    const widthZoom = Math.min(1, (host.clientWidth - 32) / Math.max(1, x2 - x1));
++    const textSizes = content.filter((element: any) => element.type === "text" && element.fontSize > 0)
++      .map((element: any) => element.fontSize);
++    const readableZoom = textSizes.length ? 14 / Math.min(...textSizes) : widthZoom;
++    const heightZoom = (host.clientHeight - 16) / Math.max(1, y2 - y1);
++    const zoom = Math.max(0.1, Math.min(widthZoom, Math.max(readableZoom, heightZoom)));
++    // Fit a complete source card into the reading surface while keeping body
++    // text at least 14 px. Taller cards retain their readable size and can pan.
+     manualViewport.current = true;
+-    drawing.updateScene({ appState: {
++    readViewportSize.current = { width: host.clientWidth, height: host.clientHeight };
++    flushSync(() => drawing.updateScene({ appState: {
+       zoom: { value: zoom },
+       scrollX: host.clientWidth / (2 * zoom) - (x1 + x2) / 2,
+-      scrollY: (y2 - y1) * zoom + 32 > host.clientHeight
+-        ? 16 / zoom - y1 : host.clientHeight / (2 * zoom) - (y1 + y2) / 2,
+-    }, captureUpdate: CaptureUpdateAction.NEVER });
++      scrollY: (y2 - y1) * zoom + 16 > host.clientHeight
++        ? 8 / zoom - y1 : host.clientHeight / (2 * zoom) - (y1 + y2) / 2,
++    }, captureUpdate: CaptureUpdateAction.NEVER }));
+     focusCanvas();
+   }
+   useEffect(() => {
+@@ -404,6 +421,9 @@
+       }, captureUpdate: CaptureUpdateAction.NEVER });
+     };
+     let frame = requestAnimationFrame(() => {
++      if (readingMode && Object.keys(restoredSelection.current).length) {
++        drawing.updateScene({ appState: { selectedElementIds: restoredSelection.current }, captureUpdate: CaptureUpdateAction.NEVER });
++      }
+       const saved = restoredViewportSize.current;
+       const resized = saved && (Math.abs(saved.width - width) > 1 || Math.abs(saved.height - height) > 1);
+       if (!restoredViewport.current || (!manualViewport.current && (!saved || resized))) {
+@@ -424,6 +444,10 @@
+       frame = requestAnimationFrame(() => {
+         width = nextWidth;
+         height = nextHeight;
++        const framed = readViewportSize.current;
++        readViewportSize.current = null;
++        // ReadCard has already positioned the new reading surface.
++        if (framed?.width === width && framed.height === height) return;
+         const state = drawing.getAppState();
+         if (manualViewport.current) {
+           // Keep the user's world center and zoom when the available surface changes.
+@@ -865,9 +889,10 @@
+     }
+   }
+   return (
+-    <section className={"canvas-editor" + (drawingTools ? " drawing-tools-open" : "") + (sourceAction ? " has-source" : "")}>
++    <section className={"canvas-editor" + (readingMode ? " canvas-reading" : "") + (drawingTools ? " drawing-tools-open" : "") + (sourceAction ? " has-source" : "")}>
+       <div className="canvas-tools">
+-        <button onClick={() => setPicker(true)} disabled={!drawing} title="插入筆記" aria-label="插入筆記">
++        {readingMode && <button className="canvas-exit-reading" type="button" aria-label="返回白板" title="返回白板" onClick={onLeaveReadFocus}><ArrowLeft size={17}/><span>白板</span></button>}
++        <button className="canvas-insert-note" onClick={() => setPicker(true)} disabled={!drawing} title="插入筆記" aria-label="插入筆記">
+           <FilePlus2 size={16}/><span>插入筆記</span>
+         </button>
+         <details className="canvas-add-menu">
+@@ -877,14 +902,31 @@
+             <button onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); void addGraph(); }} disabled={!drawing}><Network size={16}/>{source ? "插入關聯圖" : "插入圖譜"}</button>
+           </div>
+         </details>
+-        <button type="button" aria-label="顯示全部內容" title="顯示全部內容" disabled={!drawing} onClick={() => {
++        <button className="canvas-fit-all" type="button" aria-label="顯示全部內容" title="顯示全部內容" disabled={!drawing} onClick={() => {
+           manualViewport.current = false;
+           if (drawing) frameContent(drawing.getSceneElements());
+         }}><Scan size={17}/></button>
+         <button className="canvas-read-source" type="button" aria-label="閱讀所選卡片" title="閱讀所選卡片" disabled={!drawing || !sourceAction} onClick={readSourceCard}><BookOpen size={17}/><span>閱讀卡片</span></button>
+         <button className="canvas-drawing-toggle" type="button" aria-label={drawingTools ? "收合繪圖工具" : "展開繪圖工具"} title="繪圖工具" aria-pressed={drawingTools}
+           onClick={() => { setDrawingTools(value => !value); if (drawingTools) drawing?.setActiveTool({type:"selection"}); }}><PencilRuler size={17}/><span>繪圖</span></button>
+-        <button type="button" aria-label="白板操作" title="白板操作" aria-haspopup="menu" disabled={!drawing} onClick={openCanvasMenu}><MoreHorizontal size={17}/></button>
++        <details className="canvas-add-menu canvas-actions-menu">
++          <summary className="icon-button" aria-label="白板選單" title="白板選單"><MoreHorizontal size={17}/></summary>
++          <div className="popover-menu">
++            {readingMode && <>
++              <button disabled={!drawing} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); manualViewport.current = false; frameContent(drawing.getSceneElements()); }}><Scan size={16}/>顯示全部內容</button>
++              <button disabled={!drawing} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); onLeaveReadFocus?.(); setDrawingTools(true); }}><PencilRuler size={16}/>繪圖工具</button>
++              <button disabled={!drawing} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); setPicker(true); }}><FilePlus2 size={16}/>插入筆記</button>
++              <button disabled={!drawing} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); addStickyNote(); }}><StickyNote size={16}/>便條貼</button>
++              <button disabled={!drawing} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); void addGraph(); }}><Network size={16}/>{source ? "插入關聯圖" : "插入圖譜"}</button>
++            </>}
++            <button disabled={!drawing} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); openCanvasMenu(); }}>物件操作</button>
++            <button disabled={!drawing} onClick={event => {
++              event.currentTarget.closest("details")?.removeAttribute("open");
++              flushSync(() => setDrawingTools(true));
++              drawing.updateScene({ appState: { openMenu: "canvas" }, captureUpdate: CaptureUpdateAction.NEVER });
++            }}>儲存與匯出白板</button>
++          </div>
++        </details>
+         {sourceAction && <button className="canvas-open-source" onClick={() => onOpenNote(sourceAction.noteId, sourceAction.blockId)}
+           title={notes.find(n => n.id === sourceAction.noteId)?.title} aria-label="開啟原筆記"><ArrowUpRight size={16}/><span>原筆記</span></button>}
+       </div>
+--- a/src/components/canvas-focus.css
++++ b/src/components/canvas-focus.css
+@@ -18,9 +18,7 @@
+   .canvas-editor .canvas-tools > .canvas-open-source { flex:none; min-width:44px; width:44px; padding-inline:6px; }
+   .canvas-editor .canvas-tools > .canvas-open-source > span { display:none; }
+   .canvas-add-menu .popover-menu { position:fixed; inset: auto 12px auto auto; max-width:calc(100vw - 24px); }
+-  .canvas-editor:not(.drawing-tools-open) .excalidraw .App-bottom-bar,
+-  .canvas-editor:not(.drawing-tools-open) .excalidraw .App-menu_top__left,
+-  .canvas-editor:not(.drawing-tools-open) .excalidraw .App-menu_top__right { display:none; }
++  .canvas-editor:not(.drawing-tools-open) .excalidraw .App-bottom-bar { display:none; }
+ }
+ 
+ .canvas-editor:not(.drawing-tools-open) .excalidraw .mobile-misc-tools-container { display:none; }
+@@ -50,3 +48,31 @@
+ @media (max-width:760px) and (max-height:450px) {
+  .note-workspace.kind-canvas .canvas-tools { padding-block:0; }
+ }
++
++/* Keep scene tools in the app's existing toolbar and use the same UI palette. */
++.canvas-actions-menu .popover-menu { inset-inline: auto 0; }
++.canvas-editor .excalidraw .main-menu-trigger { display: none; }
++.canvas-editor:not(.drawing-tools-open) .excalidraw .App-menu_top__left,
++.canvas-editor:not(.drawing-tools-open) .excalidraw .App-menu_top__right { visibility: hidden; pointer-events: none; }
++.canvas-editor .canvas-stage .excalidraw {
++  --ui-font: inherit;
++  font-family: var(--ui-font);
++  --font-family: var(--ui-font);
++  --island-bg-color: var(--surface);
++  --text-primary-color: var(--text);
++  --color-on-surface: var(--text);
++  --color-surface-low: var(--hover);
++  --color-surface-high: var(--selected);
++  --shadow-island: var(--shadow);
++}
++.canvas-editor .excalidraw :is(.context-menu, .dropdown-menu, .App-toolbar, .App-menu__left) :is(button, label, select, input, legend, h3) { font-family: var(--ui-font); }
++
++@media (max-width: 760px) {
++  .workspace.focus-mode:has(.canvas-editor.canvas-reading) .content-toolbar { display: none; }
++  .canvas-editor.canvas-reading .canvas-tools > :is(.canvas-insert-note, .canvas-fit-all, .canvas-drawing-toggle),
++  .canvas-editor.canvas-reading .canvas-tools > .canvas-add-menu:not(.canvas-actions-menu) { display: none; }
++  .canvas-editor.canvas-reading .canvas-tools { gap: 6px; }
++  .canvas-editor.canvas-reading .canvas-tools > :is(.canvas-exit-reading, .canvas-open-source) { width: auto; padding-inline: 10px; gap: 5px; }
++  .canvas-editor.canvas-reading .canvas-tools > :is(.canvas-exit-reading, .canvas-open-source) > span { display: inline; }
++  .canvas-editor.canvas-reading .canvas-actions-menu .popover-menu { max-height: calc(100dvh - 60px); overflow-y: auto; }
++}
+--- a/src/lib/documentOutline.ts
++++ b/src/lib/documentOutline.ts
+@@ -48,6 +48,12 @@
+ 
+ let stopDocumentReveal: (() => void) | undefined;
+ 
++export function documentReadingTop(scroller: HTMLElement) {
++  const top = scroller.getBoundingClientRect().top;
++  const toolbar = scroller.querySelector<HTMLElement>(".block-formatting")?.getBoundingClientRect();
++  return toolbar && toolbar.top <= top + 1 && toolbar.bottom > top ? toolbar.bottom : top;
++}
++
+ export function scrollDocumentBlockIntoView(block: HTMLElement) {
+   stopDocumentReveal?.();
+   const scroller = block.closest<HTMLElement>(".note-workspace");
+@@ -62,7 +68,7 @@
+   const align = () => {
+     frame = 0;
+     if (!block.isConnected) { stop(); return; }
+-    const offset = block.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 30;
++    const offset = block.getBoundingClientRect().top - documentReadingTop(scroller) - 30;
+     if (Math.abs(offset) > 0.75) scroller.scrollTop += offset;
+   };
+   const schedule = () => {
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -139,6 +139,7 @@
+ } from "./lib/api";
+ const VersionContent = lazy(() => import("./components/VersionContent"));
+ const RecordProperties = lazy(() => import("./components/RecordProperties"));
++const ExpenseLedger = lazy(() => import("./components/ExpenseLedger"));
+ const editorModules = {
+   document: () => import("./components/BlockEditor"),
+   markdown: () => import("./components/MarkdownEditor"),
+@@ -453,6 +454,7 @@
+     [includeArchive, setIncludeArchive] = useState(false),
+     [browseOnly,setBrowseOnly]=useState(false),
+     [knowledgeDesk, setKnowledgeDesk] = useState(false),
++    [expenseRawId, setExpenseRawId] = useState(""),
+     [deskReading, setDeskReading] = useState(() => Boolean(history.state?.fromDesk)),
+     [graph, setGraph] = useState(false),
+     [graphLocation, setGraphLocation] = useState<GraphRange & { entry: number }>({ depth: 0, entry: 0 }),
+@@ -838,6 +840,8 @@
+   const courseSource = active?.source || active?.content?.source;
+   const hasCourseMaterial = courseSource?.provider === "coursehub" && Boolean(courseSource.file);
+   const readingCourse = hasCourseMaterial && !courseNotes;
++  const hasExpenseLedger = Boolean((active?.expenseLedger || active?.content?.expenseLedger)?.databaseId);
++  const readingExpense = hasExpenseLedger && expenseRawId !== active?.id;
+   const report = (e: any) => {
+     if (e.status === 401) setRequiresAuth(true);
+     else setError(e.message || String(e));
+@@ -4286,6 +4290,7 @@
+               <div id="document-heading" className={"document-heading" + (hasCourseMaterial ? " has-course-switch" : "")} hidden={headerCollapsed && !active.trashed}>
+                 <NoteAppearanceControls compact/>
+                 <DocumentTitle readOnly={opening} value={active.title} onChange={updateTitle} onBlur={flushTitle} />
++                {hasExpenseLedger && !readingExpense && <button className="expense-return" onClick={async () => { await flushEditors(); await flushTitle(); setExpenseRawId(""); }}>返回記帳</button>}
+                 {hasCourseMaterial && <div className="segmented course-view-switch" aria-label="教材檢視">
+                   <button aria-pressed={!courseNotes} onClick={async () => { await flushEditors(); setCourseNotes(false); }}>教材</button>
+                   <button aria-pressed={courseNotes} onClick={() => setCourseNotes(true)}>筆記</button>
+@@ -4335,7 +4340,9 @@
+                 <CourseLearningBar key={active.id} sourceId={courseSource.id} noteId={active.id} onOpenNote={openEditorNote} jump={jump?.id === active.id ? jump.block : undefined} toolbarRef={!readingCourse && active.kind === "markdown" ? setMaterialToolbarHost : undefined} />}
+               <div className={active.kind === "document" && active.content?.blocks?.length >= 128 ? "editor-region long-document" : "editor-region"}>
+                 <FeatureBoundary key={readingCourse ? "course" : active.kind} label={readingCourse ? "課程教材" : "編輯器"} fallback={<Loading excerpt={listExcerpt(active)} />}>
+-                  {readingCourse ? (
++                  {readingExpense ? (
++                    <ExpenseLedger key={active.id} note={active} onOpenNote={openEditorNote} onRawView={() => setExpenseRawId(active.id)}/>
++                  ) : readingCourse ? (
+                     <CourseMaterials
+                       onOpenNote={openEditorNote}
+                       key={active.id + ":" + coursePreviewRevision}
+@@ -4380,6 +4387,9 @@
+                     onOpenNote={openEditorNote}
+                     theme={theme}
+                     previewOrigin={boot?.previewOrigin || ""}
++                    onReadFocus={() => { if (compact && !focusMode) toggleFocus(); }}
++                    readingMode={compact && focusMode}
++                    onLeaveReadFocus={toggleFocus}
+                   />
+                 ) : (
+                   <DatabaseEditor
+@@ -4553,7 +4563,7 @@
+           <ListChecks size={21} /><span>任務</span></button>
+       </nav>}
+       {secondary && secondary.mode !== "split" && renderSecondary()}
+-      <FeatureBoundary label="連結預覽" fallback={null}><LinkHoverPreview notes={allNotes} onOpen={openEditorNote} onSplit={(id,block) => { void openSecondary({id,block,mode:"split"}); }}/></FeatureBoundary>
++      <FeatureBoundary label="連結預覽" fallback={null}><LinkHoverPreview navigationKey={`${active?.id || ""}:${secondary?.id || ""}`} notes={allNotes} onOpen={openEditorNote} onSplit={(id,block) => { void openSecondary({id,block,mode:"split"}); }}/></FeatureBoundary>
+       {agent && (
+         <aside className={"agent-drawer" + (agentStandalone ? " standalone" : "")}>
+           <FeatureBoundary
+@@ -5074,7 +5084,7 @@
+         </aside>
+       )}
+       <DocumentEditors host={documentHost}
+-        note={!opening && !readingCourse && active?.kind === "document" ? active : null}
++        note={!opening && !readingCourse && !readingExpense && active?.kind === "document" ? active : null}
+         notes={allNotes} theme={theme} previewOrigin={boot?.previewOrigin || ""}
+         blockId={jump?.id === active?.id ? jump?.block : undefined}
+         onOpenNote={openEditorNote}
+--- a/src/components/MarkdownEditor.css
++++ b/src/components/MarkdownEditor.css
+@@ -99,3 +99,7 @@
+   .formatting-extra button::after { content: attr(aria-label); font-size: 12px; line-height: 1.2; text-align: center; }
+   .formatting-extra button[data-format-label]::after { content: attr(data-format-label); }
+ }
++
++@media (max-width: 760px) {
++  .note-workspace.kind-document .editor-region:not(:focus-within) .block-formatting { display: none; }
++}
+--- a/scripts/excalidraw-locale.mjs
++++ b/scripts/excalidraw-locale.mjs
+@@ -18,6 +18,8 @@
+       autoResize: "文字自動調整大小", imageCropping: "裁切圖片", unCroppedDimension: "原始尺寸",
+       copyElementLink: "複製物件連結", linkToElement: "連結至物件", wrapSelectionInFrame: "加入框架",
+     },
++    "labels.lineEditor": { edit: "編輯線條", editArrow: "編輯箭頭" },
++    headings: { canvasActions: "白板選單", selectedShapeActions: "所選物件", shapes: "繪圖工具" },
+     stats: { shapes: "物件", fullTitle: "白板與物件屬性", title: "屬性", generalStats: "一般", elementProperties: "物件屬性" },
+     buttons: { copyLink: "複製連結", systemMode: "跟隨系統", clearReset: "清空白板", resetLibrary: "重設圖形庫" },
+     toolBar: { library: "圖形庫" },
+@@ -67,15 +69,16 @@
+         // Excalidraw's onUnload only resets held keys. pagehide also covers
+         // back/forward caching and works with the app's unload policy.
+         const next = code.replace(/"unload"(\s*(?:\/\*\s*UNLOAD\s*\*\/)?\s*,\s*this\.onUnload\b)/g, '"pagehide"$1');
+-        if (next !== code) return { code: next, map: null };
++        const localized = next.replace('"Excalidraw links"', '"Excalidraw 連結"');
++        if (localized !== code) return { code: localized, map: null };
+         return;
+       }
+       if (!/@excalidraw\/excalidraw\/dist\/(?:dev|prod)\/locales\/zh-TW-[^/]+\.js$/.test(id.split("?")[0])) return;
+       const dictionary = /([\w$]+)\s+as\s+default\b/.exec(code)?.[1];
+       if (!dictionary) return;
+       const patch = Object.entries(additions).map(([section, values]) =>
+-        "Object.assign(" + dictionary + "." + section + "," + JSON.stringify(values) + ");").join("\n");
+-      return { code: code + "\n" + patch, map: null };
++        "Object.assign(" + dictionary + "." + section + " ||= {}," + JSON.stringify(values) + ");").join("\n");
++      return { code: code + "\n" + patch + '\nexport const search = { title: "搜尋白板", noMatch: "沒有符合的文字", singleResult: "筆結果", multipleResults: "筆結果", placeholder: "搜尋白板文字" };', map: null };
+     },
+   };
+ }

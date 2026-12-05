@@ -27,7 +27,7 @@ Generated imagery suits atmosphere and illustration. Draw exact labels, arrows, 
 
 Start with the relationship the reader needs to understand. Align its nodes along a consistent reading direction. Place rare branches to the side and return them clearly to the correct point. Group entities only when a boundary communicates ownership, location, or scope.
 
-For a precise SVG starting layout, try 160 × 56 unit nodes, 24–40 unit gaps, 16 unit labels, and 1.5–2 unit strokes. Inspect their final displayed size: shrinking a large viewBox also shrinks its text. Wrap longer labels into measured lines and expand nodes before squeezing type.
+For a precise SVG starting layout, try 160 × 56 unit nodes, 24–40 unit gaps, 16 unit labels, and 1.5–2 unit strokes. Inspect their final displayed size: shrinking a large viewBox also shrinks its text. For a README or article, render the export at the actual host column width and inspect its smallest labels there. Choose the diagram width, type and routing together so that embedded view is the finished reading experience. Wrap longer labels into measured lines and expand nodes before squeezing type.
 
 Route edges between explicit boundary ports. Keep arrowheads outside the target label, leave space for the marker, and route around neighboring nodes. Give edge labels a clear segment with a few units of breathing room. Resolve crossings by moving layers, routing through reserved channels, or separating overview and detail.
 
@@ -75,7 +75,7 @@ Preserve relevant entities and relationships. If groups are collapsed, show thei
 
 Put fit, reset, and zoom in the existing canvas toolbar. Support keyboard selection, readable names, a visible focus state, and a route to node details. Distinguish selecting a node, dragging it, panning, and editing its label. On touch, use handles or explicit modes where these gestures conflict. Keep essential actions available without hover.
 
-For editable graphs, change an edge, rename a long node, move a connected node far enough to change its edge routing, save, and reload. Use the format’s native bindings for attached arrow labels and node text; verify that labels follow their owning edge or node and remain clear of the new route. Verify the resulting model and positions. Export to the requested format and inspect the actual file: labels, arrowheads, clipping, background, and page dimensions. Keep labels selectable in SVG where possible.
+For editable graphs, change an edge, rename a long node, move a connected node far enough to change its edge routing, save, and reload. Use the format’s native bindings for attached arrow labels and node text; verify that labels follow their owning edge or node and remain clear of the new route. Verify the resulting model and positions. Open the delivered file in a fresh native editor as well as its browser preview; its initial camera should frame useful content. Exercise the format’s supported view state through real import and reopen. Export to the requested format and inspect the actual file: labels, arrowheads, clipping, background, and page dimensions. Keep labels selectable in SVG where possible.
 
 Trace the main path and a branch against the source, then read the delivered diagram at its intended size. Reject overlapping labels, ambiguous arrows, unexplained line meanings, or an overview that requires tiny text. Compare before and after with the same graph and viewport.
 

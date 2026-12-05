@@ -161,3 +161,36 @@
 .home .real-products-more>a:last-child{white-space:nowrap;margin-left:8px}
 @media(max-width:760px){.home .real-products .showcase-heading{display:block}.home .real-products .showcase-heading h2{font-size:35px}.home .showcase{margin-top:42px}.home .real-products{padding-top:40px}.home .real-products-more{line-height:1.8}.home .real-products-more>a:last-child{margin-left:0}.product-stage[data-product=stillwork] .stage-link>img{object-position:center top}}
 @media(max-width:360px){.home .real-products .showcase-heading h2{font-size:31px;letter-spacing:-1.5px}}
+
+
+/* Let enlarged text reflow through the same content and controls. */
+.home .site-header{height:auto;min-height:84px;flex-wrap:wrap;padding-block:14px}
+.home .hero{grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr)}
+.home .hero-copy,.home .stage-caption>div,.home .strip-product>div,.home .showcase-heading>div{min-width:0}
+.home h1,.home h2,.home .strip-product p{overflow-wrap:anywhere;hyphens:auto}
+.home .command-token{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.home .command-line button{flex:none}
+.home .install-foot,.home footer>div{flex-wrap:wrap}
+.home .showcase-heading{flex-wrap:wrap}
+.home .showcase-heading>a{max-width:100%;gap:5px;white-space:normal}
+.home .scene-tabs,.home .comparison-actions{flex-wrap:wrap;min-width:0;max-width:100%}
+.home .stage-go svg{width:22px;height:22px}
+@media(max-width:760px){
+ .home .site-header{min-height:66px;padding-block:12px}
+ .home .hero{grid-template-columns:minmax(0,1fr)}
+ .home .hero-description{display:none}
+ .home .hero-description br{display:none}
+ .home .product-stage{height:auto}
+ .home .stage-link>img{height:199px;min-height:199px;flex:none}
+ .home .stage-caption{flex-shrink:0}
+ .home .product-tabs{right:10px;max-width:100%;display:flex;flex-wrap:wrap}
+ .home .product-tabs button{min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+ .home .install-foot{flex-wrap:wrap}
+ .home .strip-arrow{flex:none}
+ .home .showcase-heading>div{flex:1 1 60%}
+ .home .showcase-heading>a{flex:0 1 auto}
+}
+@media(max-width:360px){
+ .home .site-header{min-height:59px}
+ .home .stage-link>img{height:137px;min-height:137px}
+}

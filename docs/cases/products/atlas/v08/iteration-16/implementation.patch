@@ -1,0 +1,246 @@
+--- a/packages/storage/repository.ts
++++ b/packages/storage/repository.ts
+@@ -4,21 +4,10 @@
+ import { withBlockSnapshots } from '../domain/exercise-performance.ts';
+ import { erasureRevision, obsoletePrivacyEpoch, obsoletePrivacyOperation, privacyKind, privacySeenKey, PRIVACY_ERASURE_KINDS } from '../domain/privacy-erasure.ts';
+ 
+-let validatorsPromise: Promise<{
+-    validateData: typeof import('../domain/validate.ts').validateData;
+-    validateTrainingWorkflowWrite: typeof import('../domain/training-workflow.ts').validateTrainingWorkflowWrite;
+-    trainingWorkflowKind: typeof import('../domain/training-workflow.ts').trainingWorkflowKind;
+-}> | undefined;
+-function loadWriteValidators() {
+-    return validatorsPromise ||= Promise.all([
+-        import('../domain/validate.ts'),
+-        import('../domain/training-workflow.ts'),
+-    ]).then(([validateModule, workflowModule]) => ({
+-        validateData: validateModule.validateData,
+-        validateTrainingWorkflowWrite: workflowModule.validateTrainingWorkflowWrite,
+-        trainingWorkflowKind: workflowModule.trainingWorkflowKind,
+-    }));
+-}
++// Local writes must remain available when the first edit happens offline.
++import { validateData } from '../domain/validate.ts';
++import { validateTrainingWorkflowWrite, trainingWorkflowKind } from '../domain/training-workflow.ts';
++
+ export interface Pending extends Operation {
+     order: number;
+     blocked?: string;
+@@ -376,7 +365,6 @@
+     async writeBatch(entries: BatchWrite[]): Promise<RecordRow[]> {
+         if (!Array.isArray(entries) || entries.length < 1 || entries.length > 500) throw Object.assign(Error('一次需儲存 1 至 500 筆變更'), { code: 'BATCH_TOO_LARGE' });
+         if (jsonArrayBytes(entries) > SYNC_AGGREGATE_LIMIT) throw batchTooLarge();
+-        const { validateData, validateTrainingWorkflowWrite } = await loadWriteValidators();
+         const prepared = entries.map(entry => ({ ...entry, entityId: entry.entityId || id(), data: entry.remove ? {} : validateData(entry.kind, entry.data) }));
+         const result = await this.transaction(['records', 'outbox', 'meta', 'conflicts'], 'readwrite', async tx => {
+             this.queued.set(tx, []);
+@@ -388,7 +376,6 @@
+         this.dirty(); return result;
+     }
+     private async writeOperation(kind: Kind, raw: any, entityId: string, action: Operation['action'], expectedRevision?: number) {
+-        const { validateData, validateTrainingWorkflowWrite } = await loadWriteValidators();
+         const data = action === 'delete' ? {} : validateData(kind, raw);
+         const result = await this.transaction(['records', 'outbox', 'meta', 'conflicts'], 'readwrite', async tx => {
+             this.queued.set(tx, []);
+@@ -651,7 +638,6 @@
+         return this.transaction(['records', 'outbox', 'conflicts', 'meta'], 'readonly', tx => this.recoveryInTransaction(tx, conflictId));
+     }
+     async recoverGroup(preview: RecoverySnapshot, servers: (RecordRow | null)[], current = () => true) {
+-        const { validateData } = await loadWriteValidators();
+         await this.transaction(['records', 'outbox', 'conflicts', 'meta'], 'readwrite', async tx => {
+             const observed = await this.recoveryInTransaction(tx, preview.conflictId);
+             if (!current() || JSON.stringify(observed) !== JSON.stringify(preview)) throw Error('編輯或隱私狀態已更新，請重新檢查。');
+@@ -820,7 +806,6 @@
+     get(kind: Kind, id: string) { return this.call('get', { kind, id }); }
+     async write(kind: Kind, data: any, entityId = id(), remove = false, expectedRevision?: number) {
+         if (expectedRevision !== undefined && (!Number.isSafeInteger(expectedRevision) || expectedRevision < 0)) throw Error('記憶版本無效');
+-        const { validateData, validateTrainingWorkflowWrite, trainingWorkflowKind } = await loadWriteValidators();
+         const canonical = remove ? {} : validateData(kind, data);
+         if (!remove && trainingWorkflowKind(kind, canonical)) await validateTrainingWorkflowWrite(kind, canonical, entityId, this.userId, await this.get(kind, entityId), (target, recordId) => this.get(target, recordId));
+         const row = await this.call('write', { kind, data: canonical, id: entityId, remove, ...(expectedRevision === undefined ? {} : { expectedRevision }) }); this.dirty(); return row;
+@@ -828,7 +813,6 @@
+     async writeBatch(entries: BatchWrite[]): Promise<RecordRow[]> {
+         if (!Array.isArray(entries) || entries.length < 1 || entries.length > 500) throw Object.assign(Error('一次需儲存 1 至 500 筆變更'), { code: 'BATCH_TOO_LARGE' });
+         if (jsonArrayBytes(entries) > SYNC_AGGREGATE_LIMIT) throw batchTooLarge();
+-        const { validateData, validateTrainingWorkflowWrite, trainingWorkflowKind } = await loadWriteValidators();
+         const prepared = entries.map(entry => ({ kind: entry.kind, id: entry.entityId || id(), data: entry.remove ? {} : validateData(entry.kind, entry.data), remove: !!entry.remove, ...(entry.expectedRevision === undefined ? {} : { expectedRevision: entry.expectedRevision }) }));
+         for (const entry of prepared) if (entry.expectedRevision !== undefined && (!Number.isSafeInteger(entry.expectedRevision) || entry.expectedRevision < 0)) throw Error('記憶版本無效');
+         const referenced = new Set(prepared.flatMap(entry => [...(entry.data.sourceRefs || []), ...(entry.data.provenance?.sourceRefs || [])].map((ref: { kind: Kind; id: string }) => key(ref.kind, ref.id))));
+@@ -843,7 +827,6 @@
+     }
+     async restoreMemory(entityId: string, data: any, expectedRevision: number) {
+         if (!Number.isSafeInteger(expectedRevision) || expectedRevision < 1) throw Error('記憶版本無效');
+-        const { validateData } = await loadWriteValidators();
+         const row = await this.call('restoreMemory', { id: entityId, data: validateData('memories', data), expectedRevision }); this.dirty(); return row;
+     }
+     pending() { return this.call('pending'); }
+@@ -858,7 +841,6 @@
+     async recoverGroup(preview: RecoverySnapshot, servers: (RecordRow | null)[], current = () => true) {
+         if (!current() || preview.userId !== this.userId) throw Error('帳號已切換，請重新檢查。');
+         for (const row of servers) assertOwner(this.userId, row);
+-        const { validateData } = await loadWriteValidators();
+         // Canonical validation also runs before the native atomic write.
+         for (const op of preview.operations) if (op.action !== 'delete') validateData(op.kind, op.data);
+         for (const row of preview.rows) if (!row.deletedAt) validateData(row.kind, row.data);
+--- a/apps/web/src/pages/Training.tsx
++++ b/apps/web/src/pages/Training.tsx
+@@ -868,13 +868,15 @@
+             this.navigate({ session: '', view: 'history', saved: this.state.sessionId, scroll: '' });
+         }
+     };
+-    saveSession = async (session: RecordRow, action: 'save' | 'progress' | 'complete' = 'save') => {
++    saveSession = async (session: RecordRow, action: 'save' | 'progress' | 'complete' | 'finish' = 'save') => {
+         if (this.state.recoverySaving || this.saving || this.supersetRequest || this.deleting || this.changeRequest || this.navigationRequest || this.reorderRequest || this.state.changingBlockId) return;
+         const owner = this.props.ctx;
+         const current = () => this.mounted && this.props.ctx.repo === owner.repo && this.props.ctx.user.id === owner.user.id && this.props.ctx.privacyGeneration === owner.privacyGeneration;
+         const entries = [...this.entries.values()];
+         if (!entries.length || !entries.some(entry => entry.count() > 0)) { this.setState({ saveError: t('請先加入動作並填寫組數。') }); return; }
+         const saveOptions = { preservePlanned: true };
++        const hasPlanned = records(this.loggerContext(), 'sets').some(row => row.data.sessionId === session.id && row.data.status === 'planned');
++        const closeSession = action === 'finish' || action === 'save' && !hasPlanned;
+         for (const entry of entries) if (!entry.validate(saveOptions)) return;
+         this.saving = true; this.setState({ saving: true, saveError: '' });
+         try {
+@@ -886,7 +888,7 @@
+                 if (!current()) return;
+                 if (!latest || latest.deletedAt) throw Error(t('找不到這次訓練紀錄。'));
+                 const writes: BatchWrite[] = commits.flatMap(commit => commit.writes);
+-                if (action === 'save' && latest.data.status !== 'completed') writes.push({ kind: 'sessions', data: { ...latest.data, status: 'completed', recordedAt: new Date().toISOString() }, entityId: session.id, expectedRevision: latest.revision });
++                if (closeSession && latest.data.status !== 'completed') writes.push({ kind: 'sessions', data: { ...latest.data, status: 'completed', recordedAt: new Date().toISOString() }, entityId: session.id, expectedRevision: latest.revision });
+                 if (writes.length) await owner.writeBatch(writes);
+                 for (const commit of commits) { if (!current()) return; await commit.acknowledge(); }
+             } else {
+@@ -895,7 +897,7 @@
+                 const latest = await owner.repo.get('sessions', session.id);
+                 if (!current()) return;
+                 if (!latest || latest.deletedAt) throw Error(t('找不到這次訓練紀錄。'));
+-                if (action === 'save' && latest.data.status !== 'completed') await owner.write('sessions', { ...latest.data, status: 'completed', recordedAt: new Date().toISOString() }, session.id, false, latest.revision);
++                if (closeSession && latest.data.status !== 'completed') await owner.write('sessions', { ...latest.data, status: 'completed', recordedAt: new Date().toISOString() }, session.id, false, latest.revision);
+             }
+             if (!current()) return;
+             if (action === 'progress') {
+@@ -910,7 +912,7 @@
+                 if (result.status === 'pending') return;
+                 this.setState({ finishingSessionId: '' });
+             }
+-            this.leaveAfterSave(owner, action === 'complete' ? c('訓練已完成', 'Workout completed', 'トレーニングを完了しました') : t('整次訓練已儲存'));
++            this.leaveAfterSave(owner, action === 'complete' || action === 'finish' ? c('訓練已完成', 'Workout completed', 'トレーニングを完了しました') : t('整次訓練已儲存'));
+         } catch (e: any) { if (current()) this.setState({ saveError: e.message || t('部分組數尚未儲存，請重試。') }); }
+         finally { this.saving = false; if (current()) this.setState({ saving: false }); }
+     };
+@@ -1010,7 +1012,7 @@
+                 {session.data.status === 'completed' && recordedSets > 0 && <Button kind="text small workout-summary-toggle" disabled={disabled} onClick={() => ctx.modal(c('訓練摘要', 'Workout summary', 'トレーニング概要'), <WorkoutProgress ctx={ctx} session={session} compact/>)}>{c('訓練摘要', 'Summary', '概要')}</Button>}
+                 <RestTimer key={ctx.user.id + ':' + (ctx.privacyGeneration || 0) + ':' + session.id} ctx={ctx} session={session} blocks={sessionBlocks} renderToggle={timerToggle => <WorkoutActions disabled={disabled} timerToggle={timerToggle}
+                     planReference={<WorkoutPlanReference ctx={ctx} date={session.data.date} session={session} disabled={disabled}/>}
+-                    more={<><nav className="session-health-links" aria-label={c('當日紀錄','Records for this day','当日の記録')}><a href={'#/body/recovery?date='+session.data.date}>{t('恢復')}</a><a href={'#/body/activity?date='+session.data.date}>{t('活動與心率')}</a><a href={'#/nutrition?date='+session.data.date}>{t('飲食')}</a></nav><ShareTrainingButton ctx={ctx} sessionIds={[session.id]}/><TrainingMediaButton ctx={ctx} target={session} disabled={disabled}/><Button kind="text small" disabled={disabled} onClick={() => ctx.modal(c('複製訓練', 'Copy workout', 'トレーニングをコピー'), <WorkoutCopyForm ctx={ctx} source={session} onCreated={this.selectSession} readBlockSets={this.readEditorSets}/>)}>{c('複製這次訓練', 'Copy this workout', 'このトレーニングをコピー')}</Button><Button kind="text small" disabled={disabled || !sessionBlocks.length} onClick={() => { try { const planId = id(), virtual = { ...session, kind: 'plans' as const, id: planId, revision: 0, data: { name: sessionDisplayName(session.data) || c('訓練模板', 'Workout template', 'トレーニングテンプレート'), sourceRefs: [{ kind: 'sessions', id: session.id, revision: session.revision }], restSeconds: session.data.restSeconds, note: session.data.note || '' } }; ctx.modal(c('保存常用模板', 'Save workout template', 'テンプレートを保存'), <PlanForm ctx={ctx} row={virtual} version={{ ...session, kind: 'plan_versions', id: id(), revision: 0, data: { planId, version: 0, targets: sessionTemplateTargets(ctx.rows, session, this.readEditorSets), restSeconds: session.data.restSeconds } }}/>); } catch (error: any) { ctx.toast(error.message); } }}>{c('保存為模板', 'Save as template', 'テンプレートとして保存')}</Button>{(session.data.intent === 'competition' || session.data.competition) && <Button kind="text small" disabled={disabled} onClick={() => ctx.modal(c('比賽三把與成績', 'Meet attempts and results', '大会の試技・成績'), <CompetitionForm ctx={ctx} session={session}/>)}>{c('比賽三把／GL', 'Meet attempts / GL', '大会試技／GL')}</Button>}</>}>
++                    more={<>{session.data.status === "active" && !linkedActivity && <Button kind="text small" disabled={disabled} onClick={() => this.saveSession(session, "finish")}>{c("結束訓練", "Finish workout", "トレーニングを終了")}</Button>}<nav className="session-health-links" aria-label={c('當日紀錄','Records for this day','当日の記録')}><a href={'#/body/recovery?date='+session.data.date}>{t('恢復')}</a><a href={'#/body/activity?date='+session.data.date}>{t('活動與心率')}</a><a href={'#/nutrition?date='+session.data.date}>{t('飲食')}</a></nav><ShareTrainingButton ctx={ctx} sessionIds={[session.id]}/><TrainingMediaButton ctx={ctx} target={session} disabled={disabled}/><Button kind="text small" disabled={disabled} onClick={() => ctx.modal(c('複製訓練', 'Copy workout', 'トレーニングをコピー'), <WorkoutCopyForm ctx={ctx} source={session} onCreated={this.selectSession} readBlockSets={this.readEditorSets}/>)}>{c('複製這次訓練', 'Copy this workout', 'このトレーニングをコピー')}</Button><Button kind="text small" disabled={disabled || !sessionBlocks.length} onClick={() => { try { const planId = id(), virtual = { ...session, kind: 'plans' as const, id: planId, revision: 0, data: { name: sessionDisplayName(session.data) || c('訓練模板', 'Workout template', 'トレーニングテンプレート'), sourceRefs: [{ kind: 'sessions', id: session.id, revision: session.revision }], restSeconds: session.data.restSeconds, note: session.data.note || '' } }; ctx.modal(c('保存常用模板', 'Save workout template', 'テンプレートを保存'), <PlanForm ctx={ctx} row={virtual} version={{ ...session, kind: 'plan_versions', id: id(), revision: 0, data: { planId, version: 0, targets: sessionTemplateTargets(ctx.rows, session, this.readEditorSets), restSeconds: session.data.restSeconds } }}/>); } catch (error: any) { ctx.toast(error.message); } }}>{c('保存為模板', 'Save as template', 'テンプレートとして保存')}</Button>{(session.data.intent === 'competition' || session.data.competition) && <Button kind="text small" disabled={disabled} onClick={() => ctx.modal(c('比賽三把與成績', 'Meet attempts and results', '大会の試技・成績'), <CompetitionForm ctx={ctx} session={session}/>)}>{c('比賽三把／GL', 'Meet attempts / GL', '大会試技／GL')}</Button>}</>}>
+                     <Button kind="danger small" disabled={disabled} aria-label={t('刪除訓練')} title={t('刪除訓練')} onClick={() => this.removeSession(session)}><Icon name="trash" size={18}/>{t('刪除訓練')}</Button>
+                     <Button kind="text small" disabled={disabled} aria-label={c('日期與訓練目的', 'Date and intent', '日付・目的')} title={c('日期與訓練目的', 'Date and intent', '日付・目的')} onClick={() => ctx.modal(c('訓練設定', 'Workout settings', 'トレーニング設定'), <SessionForm ctx={ctx} row={session}/>)}><Icon name="calendar" size={18}/>{t('訓練設定')}</Button>
+                 </WorkoutActions>}/></div>
+--- a/apps/web/src/components/SetLogger.tsx
++++ b/apps/web/src/components/SetLogger.tsx
+@@ -722,7 +722,7 @@
+                 if (!recorded) { void record(event.detail === 0); return; }
+                 flushSync(() => { setEditingNote(false); setExpanded(!expanded); });
+                 if (!expanded && event.detail === 0) detailsRef.current?.querySelector<HTMLButtonElement>('.set-move-actions button')?.focus();
+-            }}>{badge}{!recorded&&<small className="set-complete-label">{c('完成','Done','完了')}</small>}<span className="set-record-mark" aria-hidden="true"><Icon name="check" size={13}/></span></TrainingReorderHandle> : <Button kind="text small set-record-button" disabled={busy || recorded} aria-label={recordLabel} onClick={(event: React.MouseEvent<HTMLButtonElement>) => void record(event.detail === 0)}>{badge}{!recorded&&<small className="set-complete-label">{c('完成','Done','完了')}</small>}<span className="set-record-mark" aria-hidden="true"><Icon name="check" size={13}/></span></Button>}</span>{draft.values.status && draft.values.status !== 'completed' && <small>{displayValue(draft.values.status)}</small>}</td>
++            }}>{badge}{!recorded&&<small className="set-complete-label">{previouslyRecorded ? c('儲存','Save','保存') : c('完成','Done','完了')}</small>}<span className="set-record-mark" aria-hidden="true"><Icon name="check" size={13}/></span></TrainingReorderHandle> : <Button kind="text small set-record-button" disabled={busy || recorded} aria-label={recordLabel} onClick={(event: React.MouseEvent<HTMLButtonElement>) => void record(event.detail === 0)}>{badge}{!recorded&&<small className="set-complete-label">{previouslyRecorded ? c('儲存','Save','保存') : c('完成','Done','完了')}</small>}<span className="set-record-mark" aria-hidden="true"><Icon name="check" size={13}/></span></Button>}</span>{draft.values.status && draft.values.status !== 'completed' && <small>{displayValue(draft.values.status)}</small>}</td>
+             <td className="previous-cell">{previous ? <Button kind="text small previous-value" onClick={() => onChange(stageMetricValues(draft, previous.data, fields.map(field => field.key)))} disabled={busy} aria-label={t`帶入第 ${index + 1} 組前次紀錄`} title={t("帶入這組的前次數值")}>{setSummary(previous.data, exercise)}<Icon name="download" size={13}/></Button> : <span className="muted">—</span>}</td>
+             {fields.map((field, fieldIndex) => <td className={'metric-cell metric-' + field.key} key={field.key}><label><span className={showUnits ? "small metric-label" : "mobile-label metric-label"}>{field.label}</span>{field.key === 'weight' && pairMode ? <Button kind="text small paired-weight" disabled={busy} aria-label={c('編輯雙手重量', 'Edit hand weights', '両手の重量を編集')} onClick={() => setExpanded(true)}>{draft.values.handA || '—'} + {draft.values.handB || '—'}</Button> : <input aria-label={t`第 ${index + 1} 組${field.label}`} name={field.key} type={field.key === 'weight' ? 'text' : 'number'} pattern={field.key === 'weight' ? '(?:\\+|-)?(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)' : undefined} inputMode={field.key === 'reps' ? 'numeric' : 'decimal'} enterKeyHint={fieldIndex < fields.length - 1 ? 'next' : 'done'} required={!field.optional} min={field.min} max={field.key === 'weight' ? Number(convertUnit(5000, 'kg', unit).toFixed(9)) : field.key === 'reps' ? 100000 : field.key === 'seconds' ? convertUnit(604800, 's', units.timeUnit) : convertUnit(10000000, 'm', units.distanceUnit)} step={field.step} value={draft.values[field.key]} placeholder={field.optional ? t('選填') : '—'} disabled={busy} onFocus={e => e.currentTarget.select()} onChange={e => {
+                 const value = e.target.value;
+--- a/apps/web/src/components/BodyJournalForm.tsx
++++ b/apps/web/src/components/BodyJournalForm.tsx
+@@ -9,6 +9,7 @@
+ import { bodyQuestions, bodyQuestionInputs, bodyQuestionInputAnswers, readBodyJournalDraft, writeBodyJournal } from '../lib/body-questions.ts';
+ import type { BodyJournalDraft } from '../lib/body-questions.ts';
+ import { Button } from './ui.tsx';
++import './BodyJournalForm.css';
+ 
+ type Props = { ctx: UIContext; row?: RecordRow; defaultDate?: string };
+ export class BodyJournalForm extends React.Component<Props, { draft: BodyJournalDraft | null; busy: boolean; error: string }> {
+@@ -74,7 +75,7 @@
+             {field('date', '日期', 'date', { required: true })}
+             {draft.answers.length > 0 && <fieldset style={{ border: 0, padding: 0, minWidth: 0 }}><legend>{t('習慣')}</legend><div className="form-grid">{draft.answers.map((input, index) => {
+                 const q = input.definition, change = (value: string) => this.change({ ...draft, answers: draft.answers.map((item, i) => i === index ? { ...item, value } : item) });
+-                return <div className="field" key={input.questionId} style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{q.type==='boolean'?<span id={'question:'+q.id}>{q.label}</span>:<label htmlFor={'answer:' + q.id}>{q.label}{q.unit ? `（${q.unit}）` : ''}</label>}{q.type === 'boolean' ? <span className="journal-answer-buttons" role="group" aria-labelledby={'question:'+q.id}>{[['true','是'],['false','否'],['','未回答']].map(([value,label])=><button key={value} type="button" aria-pressed={input.value===value} disabled={busy} onClick={()=>change(value)}>{t(label)}</button>)}</span> : <><input id={'answer:' + q.id} name={'answer:' + q.id} type="number" inputMode="decimal" min={q.min ?? -1e12} max={q.max ?? 1e12} step={q.step ?? 'any'} value={input.value} disabled={busy} placeholder={t('未回答')} onChange={event => change(event.target.value)}/>{(q.min !== undefined || q.max !== undefined) && <small>{t('範圍')}：{q.min ?? '—'}–{q.max ?? '—'}{q.step !== undefined ? ` · ${t('間隔')} ${q.step}` : ''}</small>}</>}</div>;
++                return <div className="field" key={input.questionId} style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{q.type==='boolean'?<span id={'question:'+q.id}>{q.label}</span>:<label htmlFor={'answer:' + q.id}>{q.label}{q.unit ? `（${q.unit}）` : ''}</label>}{q.type === 'boolean' ? <span className="journal-answer-buttons" role="group" aria-labelledby={'question:'+q.id}>{[['true','是'],['false','否'],['','未回答']].map(([value,label])=><Button key={value} kind={input.value===value?'small primary':'small'} aria-pressed={input.value===value} disabled={busy} onClick={()=>change(value)}>{t(label)}</Button>)}</span> : <><input id={'answer:' + q.id} name={'answer:' + q.id} type="number" inputMode="decimal" min={q.min ?? -1e12} max={q.max ?? 1e12} step={q.step ?? 'any'} value={input.value} disabled={busy} placeholder={t('未回答')} onChange={event => change(event.target.value)}/>{(q.min !== undefined || q.max !== undefined) && <small>{t('範圍')}：{q.min ?? '—'}–{q.max ?? '—'}{q.step !== undefined ? ` · ${t('間隔')} ${q.step}` : ''}</small>}</>}</div>;
+             })}</div></fieldset>}
+             <div className="form-grid">{field('energy', '精神 0–10', 'number', { min: 0, max: 10, step: 'any' })}{field('fatigue', '疲勞 0–10', 'number', { min: 0, max: 10, step: 'any' })}{field('stress', '壓力 0–10', 'number', { min: 0, max: 10, step: 'any' })}{field('discomfort', '痠痛／不適部位', 'text', { maxLength: 20000 })}</div>
+             <details className="journal-event-times"><summary>行為時間</summary>{draft.answers.map((input,index)=><label className="field" key={input.questionId}><span>{input.definition.label}</span><input type="datetime-local" value={input.at?localInZone(input.at,getPreferences().timezone):''} disabled={busy} onChange={event=>{try{const at=event.target.value?parseLocalTime(event.target.value,getPreferences().timezone):undefined;this.change({...draft,answers:draft.answers.map((a,i)=>i===index?{...a,at}:a)});}catch(error:any){this.setState({error:error.message});}}}/></label>)}</details>
+--- a/apps/web/src/components/BodyJournalForm.css
++++ b/apps/web/src/components/BodyJournalForm.css
+@@ -0,0 +1,2 @@
++.journal-answer-buttons { display:flex; flex-wrap:wrap; gap:.375rem; }
++.journal-answer-buttons>.btn { min-block-size:2.75rem; padding-inline:1rem; }
+--- a/apps/web/src/pages/Body.tsx
++++ b/apps/web/src/pages/Body.tsx
+@@ -587,7 +587,7 @@
+                     const side = row?.data.side && row.data.side !== 'both' ? ' · ' + displayValue(row.data.side, 'side') : '';
+                     return <button key={key} className={metric === code ? 'selected' : ''} aria-pressed={metric === code} aria-label={t('查看趨勢') + ' ' + label + side} onClick={() => this.change({ metric: code })}><span>{label}{side}</span><strong>{row ? formatMeasurement(row.data.value, row.data.unit) : '—'}</strong><small>{row?.data.date || t('尚未記錄')}</small>{row && measurementLabel(row.data) && <small>{measurementLabel(row.data)}</small>}</button>;
+                 })}</div></details>}
+-            </> : tab === 'sleep' ? <><section className="sleep-history" aria-label="近期睡眠">{sleeps.slice(0, historyCount).map((row, index) => <SleepTimeline key={row.id} row={row} rows={data.displayRows} loadSignals={this.loadSleepSignals} day={sleepDay(row)} expanded={!!focusedSleep||index===0} onDetails={selected => this.showSleepEpisode(selected || row)}/>)}</section>{sleeps.length > historyCount && <Button kind="text small" onClick={() => this.setState({ historyCount: historyCount + 7 })}>{t('顯示更多')}</Button>}{!sleeps.length && <section className="body-empty"><h3>{t('這個期間沒有睡眠紀錄')}</h3><Button kind="text" onClick={() => ctx.goto('/settings/connections')}>{t('查看連線狀態')}<Icon name="arrow" size={16}/></Button></section>}</> : <><div className="body-journal-grid">{diary.map(row => <section className="panel body-journal-card" key={row.id} data-body-record-id={row.id}><div className="section-heading"><h3>{row.data.date}</h3><Button kind="small" onClick={() => this.showRecord(row.id)}>{t('編輯')}</Button></div><div className="inline-metrics"><span>{t('精神')}<b>{fmt(row.data.energy)}</b></span><span>{t('疲勞')}<b>{fmt(row.data.fatigue)}</b></span><span>{t('壓力')}<b>{fmt(row.data.stress)}</b></span></div><BodyQuestionAnswers answers={row.data.answers}/>{row.data.discomfort && <p className="body-journal-discomfort">{t`不適：${row.data.discomfort}`}</p>}{row.data.note && <p className="preserve body-journal-note">{row.data.note}</p>}</section>)}</div>{!diary.length && <section className="body-empty"><h3>{t('這個期間沒有身體日記')}</h3><Button kind="text" onClick={add}>{t('寫日記')}<Icon name="plus" size={16}/></Button></section>}</>}
++            </> : tab === 'sleep' ? <><section className="sleep-history" aria-label="近期睡眠">{sleeps.slice(0, historyCount).map((row, index) => <SleepTimeline key={row.id} row={row} rows={data.displayRows} loadSignals={this.loadSleepSignals} day={sleepDay(row)} expanded={!!focusedSleep||index===0} onDetails={selected => this.showSleepEpisode(selected || row)}/>)}</section>{sleeps.length > historyCount && <Button kind="text small" onClick={() => this.setState({ historyCount: historyCount + 7 })}>{t('顯示更多')}</Button>}{!sleeps.length && <section className="body-empty"><h3>{t('這個期間沒有睡眠紀錄')}</h3><Button kind="text" onClick={() => ctx.goto('/settings/connections')}>{t('查看連線狀態')}<Icon name="arrow" size={16}/></Button></section>}</> : <><div className="body-journal-grid">{diary.map(row => <section className="panel body-journal-card" key={row.id} data-body-record-id={row.id}><div className="section-heading"><h3>{row.data.date}</h3><Button kind="small" onClick={() => this.showRecord(row.id)}>{t('編輯')}</Button></div><div className="body-journal-values"><div className="inline-metrics"><span>{t('精神')}<b>{fmt(row.data.energy)}</b></span><span>{t('疲勞')}<b>{fmt(row.data.fatigue)}</b></span><span>{t('壓力')}<b>{fmt(row.data.stress)}</b></span></div><BodyQuestionAnswers answers={row.data.answers} compact/></div>{row.data.discomfort && <p className="body-journal-discomfort">{t`不適：${row.data.discomfort}`}</p>}{row.data.note && <p className="preserve body-journal-note">{row.data.note}</p>}</section>)}</div>{!diary.length && <section className="body-empty"><h3>{t('這個期間沒有身體日記')}</h3><Button kind="text" onClick={add}>{t('寫日記')}<Icon name="plus" size={16}/></Button></section>}</>}
+         </div>;
+     }
+ }
+--- a/apps/web/src/pages/Body.css
++++ b/apps/web/src/pages/Body.css
+@@ -133,9 +133,10 @@
+ }
+ .body-journal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 16px; align-items: start; }
+ .body-journal-card { margin: 0; }
+-.body-journal-card .inline-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0 4px; }
+-.body-journal-card .inline-metrics > span { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font-size: 0.8125rem; }
+-.body-journal-card .inline-metrics > span > b { margin: 0; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
++.body-journal-values { display:flex; flex-wrap:wrap; align-items:baseline; gap:.35rem 1rem; margin:1rem 0 .25rem; color:var(--muted); font-size:.8125rem; }
++.body-journal-values .inline-metrics, .body-journal-values .journal-context-values { display:contents; }
++.body-journal-values .inline-metrics>span, .body-journal-values .journal-context-values>span { display:inline-flex; align-items:baseline; gap:.4rem; }
++.body-journal-values b { color:var(--ink); margin:0; font-size:1rem; font-variant-numeric:tabular-nums; }
+ .body-journal-discomfort { margin: 10px 0 0; font-size: 0.875rem; color: var(--warning); }
+ .body-journal-note { margin: 8px 0 0; color: var(--muted); font-size: 0.9375rem; }
+ .body-page :is(select, input, textarea), .measurements-form :is(select, input, textarea) { font-size: 1rem; }
+--- a/apps/web/src/lib/chart-options.ts
++++ b/apps/web/src/lib/chart-options.ts
+@@ -48,7 +48,8 @@
+ /** Tick labels are spaced by the actual plot width, not the number of observations. */
+ export function chartTickIndexes(length: number, plotWidth: number, labelWidth = 70) {
+     if (length < 1) return [];
+-    const count = Math.min(length, Math.max(2, Math.floor(plotWidth / labelWidth) + 1));
++    let count = Math.min(length, Math.max(2, Math.floor(plotWidth / labelWidth) + 1));
++    while (count > 2 && Math.floor((length - 1) / (count - 1)) * plotWidth / (length - 1) < labelWidth) count--;
+     return Array.from(new Set(Array.from({ length: count }, (_, i) => Math.round(i * (length - 1) / Math.max(1, count - 1)))));
+ }
+ 
+--- a/apps/web/src/components/TodayOverview.tsx
++++ b/apps/web/src/components/TodayOverview.tsx
+@@ -102,7 +102,7 @@
+     const heading=(action:React.ReactNode)=><header className="page-heading today-heading"><div className="today-heading-identity"><h1>{c('今日','Today','今日')}</h1><time dateTime={date}>{new Intl.DateTimeFormat(locale,{month:'long',day:'numeric',weekday:'short',timeZone:'UTC'}).format(new Date(date+'T12:00Z'))}</time></div><div className="today-heading-actions"><Button kind="text icon" className="today-device-action" aria-label={c('裝置與同步','Devices & sync','デバイスと同期')} title={c('裝置與同步','Devices & sync','デバイスと同期')+' · '+ctx.syncStatus} onClick={()=>ctx.modal(c('裝置與同步','Devices & sync','デバイスと同期'),<HealthDeviceStatus ctx={ctx}/>)}><Icon name="watch" size={20}/>{(ctx.pending>0||ctx.syncStatus!=='已同步')&&<span className="today-sync-pending" aria-hidden="true"/>}</Button>{action}<span className="page-coach-anchor" id="page-coach-anchor"/></div></header>;
+     return <div className="today-overview"><OverviewBlocks ctx={ctx} heading={heading} settings={settings}>
+         {firstDay&&<OverviewBlock blockId="setup" title={c("開始使用","Get started","はじめる")} width={12}><FirstDaySetup ctx={ctx}/></OverviewBlock>}
+-        <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={6}><section className="today-workout" data-overview-workout><div className="today-workout-heading"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):c('今日課表','Today’s plan','今日のプラン')}</span>{inlinePlan&&<a className="today-workout-context" href={'#/train?session='+encodeURIComponent(active!.id)}>{recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>}<a href={'#/plans?view=schedule&date='+date} aria-label={c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a></div>
++        <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={6}><section className={'today-workout'+(!active&&!plan?' is-unplanned':'')} data-overview-workout><div className="today-workout-heading"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):c('今日課表','Today’s plan','今日のプラン')}</span>{inlinePlan&&<a className="today-workout-context" href={'#/train?session='+encodeURIComponent(active!.id)}>{recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>}<a href={'#/plans?view=schedule&date='+date} aria-label={c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a></div>
+             <h2>{sessionDisplayName(active?.data)||plan?.sourcePlan?.data.name||plan?.plan.data.name||c('開始今天的訓練','Start today’s workout','今日のトレーニング')}</h2>
+             {!inlinePlan&&(!active||active.data.date===date)&&<div className="today-workout-advice" data-overview-recovery-choice={workoutAdvice.suggestedChoice}><a href={active?'#/train?session='+encodeURIComponent(active.id):'#/body/recovery?date='+date}>{!active&&!plan&&workoutAdvice.suggestedChoice==='plan'?c('依原定強度訓練','Train at intended intensity','予定の強度でトレーニング'):recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>{active?.data.recoveryDecision&&<p>{c('已選擇：','Selected: ','選択：')}{recoveryChoiceLabel(active.data.recoveryDecision.choice)}</p>}</div>}
+             {active&&<div className="today-workout-progress"><span><strong>{loggedSets}</strong> / {activeSets.length} {c('組','sets','セット')}</span>{activeSets.length>0&&<><span className="today-set-progress" aria-hidden="true">{activeSets.map(set=><i key={set.id} className={set.data.status!=='planned'?'is-complete':undefined}/>)}</span><progress className="sr-only" value={loggedSets} max={activeSets.length} aria-label={c('訓練進度','Workout progress','トレーニング進捗')}/></>}</div>}
+--- a/apps/web/src/components/TodayOverview.css
++++ b/apps/web/src/components/TodayOverview.css
+@@ -148,3 +148,8 @@
+ 
+ /* Devices remain in Health and More; keep the narrow Today header on its daily work. */
+ @media(max-width:350px) { .today-heading-actions>.today-device-action { display:none; } }
++
++/* A day without a scheduled workout needs a compact starting point. */
++@container workspace (min-width:52.001rem) {
++ .overview-block-grid.has-dashboard-composition>[data-overview-block=workout]:has(.today-workout.is-unplanned) { grid-row:span 2; }
++}
+--- a/tests/training-save-planned.test.ts
++++ b/tests/training-save-planned.test.ts
+@@ -96,7 +96,7 @@
+             await f.view().saveSession(f.session);
+             assert.equal(f.view().state.saveError, '');
+             await f.reload(); assertActual(await f.savedRows(), f.session.id, f.ctx.user.id);
+-            assert.equal(f.ctx.rows.find((r: RecordRow) => r.id === f.session.id).data.status, 'completed');
++            assert.equal(f.ctx.rows.find((r: RecordRow) => r.id === f.session.id).data.status, 'active');
+             assertSavedHistoryRoute(f.routes, f.session.id);
+         } finally { f.close(); }
+     });

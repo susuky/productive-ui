@@ -1,0 +1,217 @@
+--- a/src/components/CanvasEditor.tsx
++++ b/src/components/CanvasEditor.tsx
+@@ -12,6 +12,9 @@
+   newElementWith,
+   restoreElements,
+   reconcileElements,
++  serializeAsJSON,
++  exportToBlob,
++  exportToSvg,
+ } from "@excalidraw/excalidraw";
+ import "@excalidraw/excalidraw/index.css";
+ import HtmlPreview from "./HtmlPreview";
+@@ -39,6 +42,22 @@
+   const characters = Array.from(content.trim());
+   const excerpt = characters.length > 180 ? characters.slice(0, 179).join("").trimEnd() + "…" : characters.join("");
+   return excerpt ? excerpt.split("\n\n").map((text, index) => ({ text, heading: Boolean(paragraphs[index]?.heading) })) : [];
++}
++
++function referenceHeadingRules(card: any, parts: any[], previous: any[]) {
++  return parts.filter(part => part.customData?.noteCardHeading).map(part => {
++    const ruleId = part.id + "-rule", old = previous.find(el => el.id === ruleId);
++    const offset = part.height / 2 + 2, angle = part.angle || 0;
++    const [rule] = convertToExcalidrawElements([{
++      ...old, id: ruleId, type: "line",
++      x: part.x - Math.sin(angle) * offset,
++      y: part.y + part.height / 2 + Math.cos(angle) * offset,
++      width: part.width, height: 0, points: [[0, 0], [part.width, 0]], angle,
++      strokeColor: part.strokeColor, strokeWidth: 1, roughness: 0, groupIds: part.groupIds,
++      customData: { noteCardId: card.id, noteCardPart: "heading-rule" },
++    }] as any, { regenerateIds: false });
++    return rule;
++  });
+ }
+ 
+ function referenceCard(note: Partial<Note>, theme: "light" | "dark", x: number, y: number, width: number, previous: any[] = []) {
+@@ -116,7 +135,8 @@
+     return { ...part, angle, x: cx + dx * Math.cos(angle) - dy * Math.sin(angle) - part.width / 2,
+       y: cy + dx * Math.sin(angle) + dy * Math.cos(angle) - part.height / 2 };
+   });
+-  return [card, ...parts];
++  const headingRules = referenceHeadingRules(card, parts, previous);
++  return [card, ...parts, ...headingRules];
+ }
+ 
+ type Props = {
+@@ -152,6 +172,7 @@
+   const [ready, setReady] = useState(false),
+     [drawing, setDrawing] = useState<any>(null),
+     [drawingTools, setDrawingTools] = useState(false),
++    [exporting, setExporting] = useState(false),
+     [picker, setPicker] = useState(false),
+     [source, setSource] = useState<{ noteId: string; blockId?: string } | null>(
+       null,
+@@ -163,6 +184,24 @@
+   const stage = useRef<HTMLDivElement>(null);
+   const readViewportSize = useRef<{ width: number; height: number } | null>(null);
+   const focusAfterPicker = useRef(false);
++  async function exportCanvas(format: "excalidraw" | "png" | "svg") {
++    if (!drawing || exporting) return;
++    setExporting(true); setError("");
++    try {
++      const scene = drawing.getSceneElements(), state = drawing.getAppState(), assets = drawing.getFiles();
++      const options = { elements: scene, appState: { ...state, exportEmbedScene: true }, files: assets };
++      const blob = format === "excalidraw"
++        ? new Blob([serializeAsJSON(scene, state, assets, "local")], { type: "application/vnd.excalidraw+json" })
++        : format === "svg"
++          ? new Blob([(await exportToSvg(options)).outerHTML], { type: "image/svg+xml" })
++          : await exportToBlob({ ...options, mimeType: "image/png" });
++      const url = URL.createObjectURL(blob), link = document.createElement("a");
++      link.href = url; link.download = (note.title || "白板") + "." + format;
++      document.body.append(link); link.click(); link.remove();
++      setTimeout(() => URL.revokeObjectURL(url), 1000);
++    } catch (reason) { setError(reason instanceof Error ? reason.message : "匯出失敗，請再試一次"); }
++    finally { setExporting(false); }
++  }
+   function openCanvasMenu() {
+     if (!drawing) return;
+     const state = drawing.getAppState();
+@@ -254,6 +293,7 @@
+   const initial = useRef<any>(null);
+   const restoredViewport = useRef(false);
+   const restoredSelection = useRef<Record<string, boolean>>({});
++  const restoredGroups = useRef<Record<string, boolean>>({});
+   const restoredViewportSize = useRef<{ width: number; height: number } | null>(null);
+   const manualViewport = useRef(false);
+   const pointerViewport = useRef<{ scrollX: number; scrollY: number; zoom: number } | null>(null);
+@@ -265,24 +305,29 @@
+       if (!live) return;
+       let savedView = {};
+       let savedLibrary = [];
++      const restoredElements = restoreElements(structuredClone(Array.from(elements.values())), null);
+       try {
+         const saved = localStorage.getItem("kanso-canvas-view-" + note.id);
+         restoredViewport.current = Boolean(saved);
+         const { manual = false, viewportWidth, viewportHeight, selectedElementIds = {}, ...viewport } = JSON.parse(saved || "{}");
+         restoredSelection.current = selectedElementIds;
++        // Older saved views kept only element IDs. Recover a whole native group
++        // only when all of its existing members were selected.
++        restoredGroups.current = viewport.selectedGroupIds ?? Object.fromEntries(
++          [...new Set(restoredElements.filter(el => selectedElementIds[el.id]).map(el => el.groupIds.at(-1)).filter(Boolean))]
++            .filter(group => restoredElements.filter(el => !el.isDeleted && el.customData?.noteCardPart !== "heading-rule" && el.groupIds.includes(group!)).every(el => selectedElementIds[el.id]))
++            .map(group => [group, true]),
++        );
+         restoredViewportSize.current = viewportWidth && viewportHeight ? { width: viewportWidth, height: viewportHeight } : null;
+         manualViewport.current = manual;
+-        savedView = { ...viewport, selectedElementIds };
++        savedView = { ...viewport, selectedElementIds, selectedGroupIds: restoredGroups.current };
+       } catch {}
+       try {
+         savedLibrary = JSON.parse(localStorage.getItem(libraryKey) || "[]");
+       } catch {}
+       initial.current = {
+         libraryItems: savedLibrary,
+-        elements: restoreElements(
+-          structuredClone(Array.from(elements.values())),
+-          null,
+-        ),
++        elements: restoredElements,
+         files: Object.fromEntries(files.entries()),
+         appState: {
+           ...savedView,
+@@ -421,8 +466,8 @@
+       }, captureUpdate: CaptureUpdateAction.NEVER });
+     };
+     let frame = requestAnimationFrame(() => {
+-      if (readingMode && Object.keys(restoredSelection.current).length) {
+-        drawing.updateScene({ appState: { selectedElementIds: restoredSelection.current }, captureUpdate: CaptureUpdateAction.NEVER });
++      if (Object.keys(restoredSelection.current).length) {
++        drawing.updateScene({ appState: { selectedElementIds: restoredSelection.current, selectedGroupIds: restoredGroups.current }, captureUpdate: CaptureUpdateAction.NEVER });
+       }
+       const saved = restoredViewportSize.current;
+       const resized = saved && (Math.abs(saved.width - width) > 1 || Math.abs(saved.height - height) > 1);
+@@ -465,7 +510,7 @@
+   function persistViewport(state: any) {
+     setLocalPreference("kanso-canvas-view-" + note.id, JSON.stringify({
+       scrollX: state.scrollX, scrollY: state.scrollY, zoom: state.zoom, manual: manualViewport.current,
+-      selectedElementIds: state.selectedElementIds,
++      selectedElementIds: state.selectedElementIds, selectedGroupIds: state.selectedGroupIds, editingGroupId: state.editingGroupId,
+       viewportWidth: stage.current?.clientWidth || state.width, viewportHeight: stage.current?.clientHeight || state.height,
+     }));
+   }
+@@ -566,7 +611,7 @@
+         if (!card.customData.graph && !card.customData.blockId && card.type === "rectangle") {
+           const parts = existing.filter((el: any) => el.containerId === card.id || el.customData?.noteCardId === card.id);
+           const title = cardText(current.title || "未命名", 64), paragraphs = referenceParagraphs(current);
+-          const visibleParts = parts.filter((el: any) => !el.isDeleted);
++          const visibleParts = parts.filter((el: any) => !el.isDeleted && el.type === "text");
+           const same = card.customData.noteCardLayout === "summary"
+             && visibleParts.length === paragraphs.length + 1
+             && visibleParts.find((el: any) => el.customData?.noteCardPart === "title")?.originalText === title
+@@ -574,7 +619,11 @@
+               const part = visibleParts.find((el: any) => el.customData?.noteCardPart === (index ? "excerpt-" + index : "excerpt"));
+               return part?.originalText === paragraph.text && part.customData.noteCardHeading === paragraph.heading;
+             });
+-          if (same) continue;
++          if (same) {
++            for (const rule of referenceHeadingRules(card, visibleParts, parts))
++              if (!parts.some((part: any) => part.id === rule.id && !part.isDeleted)) replacements.set(rule.id, rule);
++            continue;
++          }
+           const next = referenceCard(current, theme, card.x, card.y, card.width, [card, ...parts]);
+           for (const el of next) {
+             const old = existing.find((item: any) => item.id === el.id);
+@@ -906,7 +955,7 @@
+           manualViewport.current = false;
+           if (drawing) frameContent(drawing.getSceneElements());
+         }}><Scan size={17}/></button>
+-        <button className="canvas-read-source" type="button" aria-label="閱讀所選卡片" title="閱讀所選卡片" disabled={!drawing || !sourceAction} onClick={readSourceCard}><BookOpen size={17}/><span>閱讀卡片</span></button>
++        <button className="canvas-read-source" type="button" aria-label="聚焦所選卡片" title="聚焦所選卡片" disabled={!drawing || !sourceAction} onClick={readSourceCard}><BookOpen size={17}/><span>聚焦卡片</span></button>
+         <button className="canvas-drawing-toggle" type="button" aria-label={drawingTools ? "收合繪圖工具" : "展開繪圖工具"} title="繪圖工具" aria-pressed={drawingTools}
+           onClick={() => { setDrawingTools(value => !value); if (drawingTools) drawing?.setActiveTool({type:"selection"}); }}><PencilRuler size={17}/><span>繪圖</span></button>
+         <details className="canvas-add-menu canvas-actions-menu">
+@@ -920,11 +969,9 @@
+               <button disabled={!drawing} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); void addGraph(); }}><Network size={16}/>{source ? "插入關聯圖" : "插入圖譜"}</button>
+             </>}
+             <button disabled={!drawing} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); openCanvasMenu(); }}>物件操作</button>
+-            <button disabled={!drawing} onClick={event => {
+-              event.currentTarget.closest("details")?.removeAttribute("open");
+-              flushSync(() => setDrawingTools(true));
+-              drawing.updateScene({ appState: { openMenu: "canvas" }, captureUpdate: CaptureUpdateAction.NEVER });
+-            }}>儲存與匯出白板</button>
++            <button disabled={!drawing || exporting} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); void exportCanvas("excalidraw"); }}>下載白板 .excalidraw</button>
++            <button disabled={!drawing || exporting} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); void exportCanvas("png"); }}>匯出 PNG 圖片</button>
++            <button disabled={!drawing || exporting} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); void exportCanvas("svg"); }}>匯出 SVG 圖片</button>
+           </div>
+         </details>
+         {sourceAction && <button className="canvas-open-source" onClick={() => onOpenNote(sourceAction.noteId, sourceAction.blockId)}
+--- a/src/components/active-workspace.css
++++ b/src/components/active-workspace.css
+@@ -1,4 +1,5 @@
+ .mobile-tabs-trigger { display:none; }
++.document-properties.with-tags[data-empty]:not([data-editing]):not(:focus-within) { display:none; }
+ .mobile-tabs-panel { position:fixed; inset:auto; margin:0; box-sizing:border-box; overflow:auto; padding:6px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text); box-shadow:0 8px 28px #0002; }
+ .mobile-tab-item { display:flex; align-items:center; border-radius:6px; }
+ .mobile-tab-item.selected { background:var(--selected); }
+--- a/src/components/KnowledgeDesk.tsx
++++ b/src/components/KnowledgeDesk.tsx
+@@ -1,5 +1,5 @@
+ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Compass, Folder, MoreHorizontal, Network, Plus, Search, Star, X } from "lucide-react";
++import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Folder, MoreHorizontal, Network, Plus, Search, Star, X } from "lucide-react";
+ import { api, type Note, type Notebook } from "../lib/api";
+ import { isComposingKey } from "../lib/keyboard";
+ import { kindIcons, kindLabels, listExcerpt, noteDate, type NoteTab } from "../lib/workspaceNotes";
+@@ -141,10 +141,10 @@
+   return <div className="knowledge-desk" hidden={!visible} ref={viewport} onScroll={event => { scroll.current = event.currentTarget.scrollTop; }} aria-label="探索工作區">
+     <div className="desk-inner">
+       <header className="desk-heading">
+-        <div className="desk-wordmark"><Compass size={20}/><h1>探索</h1></div>
++        <h1 className="sr-only">探索</h1>
+         <div className="desk-search" role="search">
+           <Search size={19}/>
+-          <input ref={search} value={query} aria-label="搜尋全部知識" placeholder="搜尋筆記、概念、線索…" aria-controls="desk-results"
++          <input ref={search} value={query} aria-label="搜尋全部知識" placeholder="篩選筆記、概念、線索…" aria-controls="desk-results"
+             onChange={event => update({ query: event.target.value })}
+             onKeyDown={event => {
+               if (isComposingKey(event.nativeEvent)) return;

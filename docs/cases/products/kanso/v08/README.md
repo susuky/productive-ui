@@ -1,12 +1,24 @@
 # Kanso v0.8 — delivered iterations and review
 
-## Current: iteration 13
+## Current completed iteration 15
+
+[Native selection, useful exports and quiet note framing](iteration-15/README.md) contains the matched before/after views, actual operated flows, precise source patch and normal deployment record. Earlier independent verdicts stay attached to their reviewed versions.
+
+## Current: iteration 14
+
+[Deployed reading and native-canvas refinement](iteration-14/README.md): Read card uses one **45 px toolbar** at 390 × 420, increasing the reading surface from **264 to 375 px**. The original card keeps **16 px text**, zoom 1 and its native geometry. Return, the source note and secondary tools stay in the same toolbar.
+
+Deep-document reading reclaims the mobile formatting row. Selection, source access and deliberate camera position survive reload and return; native object and board-export actions have distinct scopes. **11/11** deep-reading checks and the production build pass. The healthy normal Docker deployment retains the original data mount.
+
+[Independent cold review 12](../../../../reviews/v08/daily-final-cold-12/) scored the previous iteration 13 at **93/100**, with its original arithmetic correction preserved. The new implementation has separate matched captures, real native exports and operated continuity evidence.
+
+## Iteration 13
 
 [Deployed short-phone canvas refinement](iteration-13/README.md): the 390 × 420 drawing stage grows from **199 to 264 px**. The existing tab button carries the canvas title, and the complete 246 px source card fits after Read card.
 
 Fit, deliberate camera position, source editing and return remain stable through app/browser navigation and reload. The new selector affects the short primary canvas; desktop, taller phones and document headings retain their layouts. Typecheck/build and the healthy normal Docker deployment pass with the original data mount. [Exact matched pair](iteration-13/pairs.json).
 
-The independent review of iteration 12 remains **97/100**, with its long-note and linked-canvas scope accepted as world-class. The next review evaluates iteration 13 separately. Earlier checkpoints follow.
+The independent review of iteration 12 remains **97/100**, with its long-note and linked-canvas scope accepted as world-class. Subsequent version-specific reviews are retained in the review register. Earlier checkpoints follow.
 
 ## Iteration 12
 
@@ -86,7 +98,7 @@ For this original implementation, TypeScript, the production build and all three
 
 Replay URLs, exact commands, source decisions, raw checks and maintained fixture services are documented in handoff.md. All write tests use isolated synthetic data. Cold review observations and subsequent repairs are retained as separate records.
 
-## Latest independent daily review
+## Earlier independent daily review 7
 
 [Cold review 7](../../../../reviews/v08/daily-products-cold-7/criterion-ledger.md) operated iteration 9 in a fresh fictional workspace and awarded **86/100**. It would use the product daily and identifies further research-workspace craft refinements. Its first judgment preceded the rubric and author-run build records; its complete operations, screenshots and remaining costs are retained.
 

@@ -59,7 +59,7 @@ function render({ updateURL = false, announce = false } = {}) {
   byId('method').textContent = product.method;
   const revisions = byId('revisions');
   revisions.replaceChildren();
-  for (const [label, revision] of [['Before revision', product.beforeCommit], ['After revision', product.afterCommit]]) {
+  for (const [label, revision] of [[view.beforeRevision ? 'Before revision' : 'Original project baseline', view.beforeRevision || product.beforeCommit], [view.afterRevision ? 'After revision' : 'Iteration record', view.afterRevision || product.afterCommit]]) {
     const term = document.createElement('dt');
     term.textContent = label;
     const value = document.createElement('dd');

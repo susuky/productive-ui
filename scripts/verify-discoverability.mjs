@@ -25,17 +25,19 @@ try{
   await page.locator('.hero-install').screenshot({path:resolve(out,'install-'+width+'.png')});
   await page.getByRole('button',{name:'Copy installation command',exact:true}).click();item.clipboard=await page.evaluate(()=>navigator.clipboard.readText());item.copyStatus=await page.locator('#copy-status').textContent();
   check(item.clipboard===expected,'Home '+width+': exact install clipboard');
-  if(phase!=='before'){check(!item.overflow,'Home '+width+': document overflow');check(!item.commandOverflow,'Home '+width+': command overflow');check(item.tokens.length===6&&item.tokens.every(t=>t.rects===1),'Home '+width+': unbroken command tokens');check(item.mend==='studies/current-input/continuation/refinement-1/app/','Home '+width+': latest completed MEND link');}
+  if(phase!=='before'){check(!item.overflow,'Home '+width+': document overflow');check(!item.commandOverflow,'Home '+width+': command overflow');check(item.tokens.length===6&&item.tokens.every(t=>t.rects===1),'Home '+width+': unbroken command tokens');check(item.mend==='apps/mend/','Home '+width+': latest completed MEND link');}
   result.home.push(item);await context.close();
  }
  if(phase!=='before'){
-  const paths=['/','/about/','/install/','/evidence/','/compare/','/arena/','/cases/','/demo/','/studies/margin/','/studies/festival/','/studies/squoosh/','/studies/repair-cafe/ninth/','/studies/current-input/'];
+  const sitemap=await readFile(resolve(root,'sitemap.xml'),'utf8');
+  const paths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([,url])=>new URL(url).pathname.replace(/^\/productive-ui(?=\/)/,''));
+  check(paths.length>0,'Sitemap: maintained pages available for inspection');
   const context=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});
   for(const path of paths){
    const page=await context.newPage();const response=await page.goto(origin+path,{waitUntil:'networkidle'});
    const entry=await page.evaluate(()=>({title:document.title,description:document.querySelector('meta[name=description]')?.content,canonical:document.querySelector('link[rel=canonical]')?.getAttribute('href'),og:document.querySelector('meta[property="og:url"]')?.content,schemas:[...document.querySelectorAll('script[type="application/ld+json"]')].map(s=>JSON.parse(s.textContent)),textLength:document.body.innerText.length,overflow:document.documentElement.scrollWidth>innerWidth,links:[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))}));entry.path=path;entry.status=response.status();
    check(entry.status===200,path+': HTTP200');check(entry.canonical==='https://susuky.github.io/productive-ui'+path,path+': canonical URL');check(Boolean(entry.description),path+': description');check(entry.og===entry.canonical,path+': social canonical');
-   if(['/about/','/install/','/evidence/','/compare/','/studies/current-input/'].includes(path)){check(entry.textLength>500,path+': server-readable content');check(!entry.overflow,path+': mobile overflow');await page.screenshot({path:resolve(out,path.split('/').filter(Boolean).join('-')+'-390.jpg'),type:'jpeg',quality:85,fullPage:true});}
+   if(['/about/','/install/','/evidence/','/compare/','/studies/current-input/','/studies/editable-diagram/'].includes(path)){check(entry.textLength>500,path+': server-readable content');check(!entry.overflow,path+': mobile overflow');await page.screenshot({path:resolve(out,path.split('/').filter(Boolean).join('-')+'-390.jpg'),type:'jpeg',quality:85,fullPage:true});}
    result.pages.push(entry);await page.close();
   }await context.close();
   const context2=await browser.newContext({viewport:{width:320,height:780},permissions:['clipboard-read','clipboard-write']});const page=await context2.newPage();await page.goto(origin+'/install/',{waitUntil:'networkidle'});await page.getByRole('button',{name:'Copy installation command',exact:true}).click();result.installClipboard=await page.evaluate(()=>navigator.clipboard.readText());check(result.installClipboard===expected,'Install page: exact clipboard');check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Install page320: no overflow');await page.screenshot({path:resolve(out,'install-page-320.jpg'),type:'jpeg',quality:85});await context2.close();

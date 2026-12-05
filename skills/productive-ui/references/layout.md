@@ -90,11 +90,11 @@ For tables, pin identity only when it helps comparison and does not consume the 
 ## Adapt to short screens and phones
 
 Test a short desktop viewport as well as a wide one.
-Remove ornamental height before reducing the working region.
+Remove ornamental height before reducing the working region. In an editor, identify the object once: a repeated large title, subtitle and editable name field can consume the first phone frame. Keep a compact accessible heading and show the useful fields immediately.
 Allow controls to wrap or move into a meaningful menu.
 Keep the main action reachable when the software keyboard is open.
 
-On phones, choose which pane is active.
+On phones, choose which pane is active. Make the selected-row treatment agree with that state; a fresh list should not imply an opened detail that the person has never selected.
 Make returning to the list preserve filters and location.
 Use touch targets and spacing appropriate to the expected input.
 Keep all primary actions usable without hover.

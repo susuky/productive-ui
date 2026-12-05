@@ -16,6 +16,9 @@ export function measureWorkspace({workspace, records, text}) {
         const summary = [...p.children].find(child => child.tagName === 'SUMMARY');
         if (!summary?.contains(el)) return null;
       }
+      // Inline HTML and display:contents do not establish an overflow clip.
+      // Their zero clientWidth/clientHeight must not erase visible descendants.
+      if (p instanceof HTMLElement && (c.display === 'inline' || c.display === 'contents')) continue;
       const b = p.getBoundingClientRect();
       if (clip.has(c.overflowX)) {
         l = Math.max(l, b.left + p.clientLeft);

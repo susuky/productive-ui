@@ -1,12 +1,24 @@
 # Training Atlas v0.8 — delivered iterations and review
 
-## Current: iteration 15
+## Current completed iteration 17
+
+[Enlarged set recording and direct daily entry](iteration-17/README.md) contains the matched before/after views, actual operated flows, precise source patch and normal deployment record. Earlier independent verdicts stay attached to their reviewed versions.
+
+## Current: iteration 16
+
+[Deployed offline, workout and daily-view refinement](iteration-16/README.md): the first offline set save succeeds from a cold editor. Saving three recorded sets preserves nine planned sets and Today’s Continue entry after reconnect and reload. Explicit Finish stays in the existing More menu.
+
+The unplanned Today card is **121 px shorter** at 1440 × 900; daily journal values share a compact line; recovery date labels remain separated at 390 px. **23/23** related tests, typecheck, production build and normal deployment pass. Exact values, an unrecorded draft and recorded-set corrections survive the operated save/reload flow.
+
+[Independent cold review 12](../../../../reviews/v08/daily-final-cold-12/) scored the previous iteration 15 at **87/100**. Its frozen findings and this implementation’s evidence remain separate.
+
+## Iteration 15
 
 [Deployed save, reopen and recovery refinement](iteration-15/README.md): saving from the bottom of a workout returns to the focused saved record below the header. At 390 × 420, that card moves from **y−1495 to y66**, and the reopened workout's first weight field moves from **y496.66 to y311.67**. The summary remains in the existing command row.
 
 Applying custom recovery dates closes the editor and retains the selected historical point. At 320 × 568 the graph moves from **y659.80 to y464.43**. The same record survives source-night navigation and return. **16/16** focused tests, typecheck/build and the normal/preview/public deployment pass. [Three exact matched pairs](iteration-15/pairs.json).
 
-The independent review of iteration 14 remains **90/100**. The next review evaluates iteration 15 separately. Earlier checkpoints follow.
+The independent review of iteration 14 remains **90/100**. Subsequent version-specific reviews are retained in the review register. Earlier checkpoints follow.
 
 ## Iteration 14
 
@@ -124,11 +136,11 @@ before-benchmark.json and after-solo-benchmark.json retain all five timing sampl
 
 The original checkpoint remains preserved alongside the completed cold reviews and later source repairs listed above.
 
-## Latest independent daily review
+## Earlier independent daily review 7
 
 [Cold review 7](../../../../reviews/v08/daily-products-cold-7/criterion-ledger.md) operated iteration 10 in a fresh fictional workspace and awarded **94/100**. It would use the product daily and affirms world-class quality for the operated training/recovery loop. Its first judgment preceded the rubric and author-run build records; its complete operations, screenshots and remaining costs are retained.
 
-## Iteration 11: current deployed result
+## Iteration 11: deployed checkpoint
 
 [Actual before/after, source and replay](iteration-11/README.md). Recovery score and three readings share the first phone frame; overview editing retains the exact saved module arrangement; short focused set entry releases 65.19 px and restores navigation afterward. Final context 22/22, layout reload 3/3, exact record reload 3/3 and daily regression 12/12 pass. The public app serves the same build as the validated main and preview.
 

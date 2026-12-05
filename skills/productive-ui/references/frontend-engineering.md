@@ -30,6 +30,8 @@ For a handwritten read, key it by every input that determines the result. Start 
 
 Keep useful previous content during refresh when its identity remains clear. On a change of identity, label retained content or replace it with a stable placeholder. Never display A's detail under B's heading.
 
+Tie generated output to the current input and settings. Mark the existing output action pending as soon as the person changes a parameter, including the debounce interval before computation begins. Re-enable Download or Apply when the accepted result belongs to those visible settings. Keep a previous preview useful while identifying its updating state. Replay a parameter edit followed immediately by Download, then another edit during computation; inspect the actual resulting file. A successful replacement should clear the transient error from the failed input it supersedes.
+
 ## Tie saving to the storage boundary
 
 For an offline-capable flow, exercise the first write after a fresh online entry, before any earlier save has warmed its dependencies. The local write path and its required validation must be available offline. If a cached first-use dependency fails to load, clear that rejected attempt so reconnecting and Retry can recover through the normal path. Confirm the locally saved record survives reload and later synchronization.
@@ -63,7 +65,7 @@ A new image or canvas should enter a useful initial view. Fit frames content in 
 
 ## Preserve the flow across available space
 
-Capture a reading or editing anchor before navigation changes the outgoing layout. Restore a stable content block and, for an active caret, its text position; allow wrapping and viewport height to change its pixel offset. Recheck after late content settles. A subsequent explicit chapter or item command takes priority over restoration. Keep frequently used canvas tools in the same positions when selection adds context; put selection-specific actions in the space reserved for them.
+Capture a reading or editing anchor before navigation changes the outgoing layout. Restore a stable content block and, for an active caret, its text position; allow wrapping and viewport height to change its pixel offset. Place that anchor inside the unobstructed reading area, below any active sticky toolbar and above fixed navigation. Keep the content anchor when those tools fold or return. Recheck after late content settles. A subsequent explicit chapter or item command takes priority over restoration. Keep frequently used canvas tools in the same positions when selection adds context; put selection-specific actions in the space reserved for them.
 
 Switch list/detail to a single-pane route when both panes lose useful width. Preserve the selected ID and return position across that switch. Use flexible tracks and `min-width: 0` where long content would force overflow. Exercise long CJK titles, enlarged text, a short viewport, and the active software keyboard. Keep completion actions reachable in each layout. Test text enlargement separately from viewport resizing and whole-page zoom: a fixed-width select or fixed-height heading may fail only when its text grows. Preserve its full choice and action through intrinsic width, wrapping or an appropriate alternate layout.
 

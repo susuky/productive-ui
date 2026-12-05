@@ -1,0 +1,1 @@
+()=>{const f=document.querySelector('#session-form'),head=f.querySelector('.dialog-head'),body=f.querySelector('.form-body'),scroll=document.createElement('div');scroll.className='editor-scroll';f.insertBefore(scroll,head);scroll.append(head,body)}
