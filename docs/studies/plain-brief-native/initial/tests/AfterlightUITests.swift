@@ -71,9 +71,17 @@ import XCTest
     func expectValue(_ target: XCUIElement, _ text: String) {
         let valueUpdated = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "value == %@", text), object: target)
-        XCTAssertEqual(XCTWaiter.wait(for: [valueUpdated], timeout: 5), .completed,
+        let result = XCTWaiter.wait(for: [valueUpdated], timeout: 15)
+        let actual = target.value as? String
+        if result != .completed {
+            let observation = XCTAttachment(string: "Expected:\n" + text + "\nActual native value:\n" + (actual ?? "<nil>"))
+            observation.name = "native-value-at-timeout"
+            observation.lifetime = .keepAlways
+            add(observation)
+        }
+        XCTAssertEqual(actual, text)
+        XCTAssertEqual(result, .completed,
                        "The native input value must match the complete authored text")
-        XCTAssertEqual(target.value as? String, text)
     }
     func expandMetadata() {
         let toggle = app.descendants(matching: .any).matching(identifier: "details-toggle").firstMatch

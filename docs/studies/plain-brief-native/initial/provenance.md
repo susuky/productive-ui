@@ -26,7 +26,7 @@
 | [Accessibility audits](https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app) | Audit each active screen. |
 | [performAccessibilityAudit](https://developer.apple.com/documentation/xcuiautomation/xcuiapplication/performaccessibilityaudit(for:_:)) | Execute native automated accessibility checks in UI tests. |
 | [XCTNSPredicateExpectation](https://developer.apple.com/documentation/xctest/xctnspredicateexpectation) | Wait for the exact native input value after the observed run 04 snapshot race. |
-| [XCTWaiter](https://developer.apple.com/documentation/xctest/xctwaiter) | Bound the existing exact-value wait to five seconds. |
+| [XCTWaiter](https://developer.apple.com/documentation/xctest/xctwaiter) | Bound the existing exact-value wait; run 05 native snapshot latency motivated a 15-second limit. |
 | [waitForNonExistence](https://developer.apple.com/documentation/xcuiautomation/xcuielement/waitfornonexistence(timeout:)) | Confirm actual sheet disappearance after a gesture or successful save. |
 | [Audit types](https://developer.apple.com/documentation/xcuiautomation/xcuiaccessibilityaudittype) | Keep type, clipping, description, contrast and hit-area results explicit. |
 

@@ -521,8 +521,9 @@ struct WritingSheet: View {
                     }
                     Section {
                         TextEditor(text: $draft.note)
-                            .font(.body).lineSpacing(6)
-                            .frame(height: focused == .note ? max(120, space.size.height - 72) : (textSize.isAccessibilitySize ? 380 : 300))
+                            .font(.body)
+                            .frame(height: focused == .note ? max(120, space.size.height - 88) : (textSize.isAccessibilitySize ? 380 : 300))
+                            .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
                             .scrollContentBackground(.hidden)
                             .focused($focused, equals: .note)
                             .accessibilityLabel("心得").accessibilityIdentifier("note-field")

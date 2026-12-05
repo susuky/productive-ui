@@ -48,3 +48,14 @@ No independent review was received before this work. Each change below follows t
 - The next source keeps the actual native input and exact full-string comparison. The existing input helpers now wait up to five seconds for that same exact native field value, then assert equality. They do not enter missing suffixes, seed authored data, or skip the comparison.
 - The same next source includes the keyboard-safe writing repair identified from run 03 screenshots. Existing authored and enlarged captures exercise it; no additional test path is added.
 - The reading-title audit fix was not reached in this run. Original run 04 results remain unchanged and the complete downloaded artifact remains in the isolated worktree.
+
+
+## Run 05 — enlarged journey passed; replacement input and caret need one more correction
+- Commit: f982790d16d4c695025dc22132bae09e294fbe30
+- GitHub Actions: https://github.com/susuky/productive-ui/actions/runs/47511613810
+- Result: native sample/editor and actual failed-write tests passed. The complete largest-system-text test passed in 114.103 seconds, including reading, expanded metadata and active-editor accessibility audits. The normal authored test stopped at the five-second exact-value wait after native Select All and replacement of the existing work note.
+- The extracted normal JSON contains the complete 457-character draft. Final JSON contains the complete 485-character work note, including both appended paragraphs; all 13 direct data comparisons pass. Normal search and the explicit draft gesture sequence were not reached in this run.
+- The trace shows one native value query taking about four seconds. The next test version allows 15 seconds for the same exact-value predicate and retains the full equality assertion. If it times out, it also attaches the actual native value before failing.
+- Screenshot inspection confirms the new note-writing frame shows the insertion point in ordinary new-entry writing. In replacement editing, the normal Form placed the note frame lower (y=225.7 instead of y=182), allowing its bottom to overlap the keyboard toolbar. The enlarged replacement screenshot still left the final insertion point outside view despite the functional and audit pass.
+- The next source keeps the same native TextEditor, uses native body paragraph metrics, removes its Form row's extra vertical inset, and leaves additional space above the keyboard toolbar. Reading typography is unchanged. The existing captures exercise this repair.
+- Original run 05 logs, screenshots, automatic recordings, result bundles and data remain unchanged.
