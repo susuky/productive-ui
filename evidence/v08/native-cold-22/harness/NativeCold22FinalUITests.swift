@@ -221,7 +221,7 @@ final class NativeCold22FollowupTests: NativeCold22Base {
     }
 
     func testSavedEditingAndWorkSearchDestination() throws {
-        _ = try host("/content-size?category=large")
+        // Normal text was set successfully by setup.sh before installing the frozen App.
         launch()
         let shortTitle = try newVisit("short")
         try saveVisit()

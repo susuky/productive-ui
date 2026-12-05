@@ -33,3 +33,9 @@ Fresh draft run 47561731931 passed background continuation, cold relaunch via �
 Fresh offline run 47562766361 passed the whole exhibition and linked-work journeys while the actual default network interface was down for 149.861714 seconds. The restoration process was scheduled 240 seconds ahead before disconnect; HTTPS observations returned exit 0 before, exit 6 during and after complete UI readback, and exit 0 after restoration. All saved values and exhibition/work IDs were exact and stable. The earlier short aborted network probes remain in the original stages.
 
 The collector now preserves repeated diagnostic attachment names with ordinal suffixes. Synchronous localhost-HTTP warnings concern this reviewer test controller; they are not product warnings.
+
+## Final focused case, first runtime attempt
+
+Run 47563547594 failed before app.launch at the reviewer controller request http://127.0.0.1:8766/content-size?category=large, with NSCocoaErrorDomain code 256. The host health probe had returned ready, and the installer had already set normal text successfully. No product UI or app data was created by this case. The original archive, test log, host outputs, and original reviewer source remain retained. The same planned saved-edit/artist-search/work-result journey is repeated after removing only this redundant pre-launch content-size request; it uses the established normal setup. This is a reviewer runtime recovery, with no product deduction.
+
+Run 47563251593 completed the narrow maximum-text writing route through the visible native 寫心得 toolbar button. The note area became 225 pt high, Save was hittable with the software keyboard visible, and whole original draft text saved and reopened exactly with stable ID. The earlier direct-tap-to-zero-height probe remains retained.
