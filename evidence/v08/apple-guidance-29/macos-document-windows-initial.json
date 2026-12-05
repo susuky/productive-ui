@@ -1,0 +1,280 @@
+{
+  "query": "document windows close restore key",
+  "platform": "macos",
+  "framework": "appkit",
+  "topic": null,
+  "index_reviewed_at": "2026-12-05T20:22:49.520394+00:00",
+  "result_count": 5,
+  "results": [
+    {
+      "id": "nswindow",
+      "title": "AppKit NSWindow",
+      "platforms": [
+        "macos"
+      ],
+      "framework": "appkit",
+      "topics": [
+        "windows"
+      ],
+      "keywords": [
+        "window",
+        "windows",
+        "nswindow",
+        "frame",
+        "key",
+        "main",
+        "restore",
+        "restoration",
+        "macos",
+        "視窗",
+        "恢復"
+      ],
+      "applies_when": "Use for AppKit window frame, focus and restoration behavior; inspect the existing NSWindow configuration.",
+      "review_actions": [
+        "Resize, minimize and reactivate the actual window; check frame/content behavior.",
+        "Switch the key window and verify typing and commands target it.",
+        "If frame autosave or restoration is configured, relaunch and compare the intended window placement."
+      ],
+      "source_url": "https://developer.apple.com/documentation/appkit/nswindow",
+      "reading_url": "https://developer.apple.com/documentation/appkit/nswindow.md",
+      "verified_at": "2026-12-05T20:22:48.206246+00:00",
+      "source_availability": [
+        "macOS: -"
+      ],
+      "matched_terms": [
+        "key",
+        "restore",
+        "windows"
+      ],
+      "source_read": {
+        "read_at": "2026-12-05T20:23:30.181531+00:00",
+        "url": "https://developer.apple.com/documentation/appkit/nswindow.md",
+        "http_status": 200,
+        "bytes_read": 66160,
+        "article_characters": 65560,
+        "title": "NSWindow",
+        "framework": "AppKit",
+        "availability": [
+          "macOS: -"
+        ],
+        "document_type": "symbol"
+      }
+    },
+    {
+      "id": "nsdocument",
+      "title": "AppKit NSDocument lifecycle",
+      "platforms": [
+        "macos"
+      ],
+      "framework": "appkit",
+      "topics": [
+        "system",
+        "windows"
+      ],
+      "keywords": [
+        "document",
+        "documents",
+        "nsdocument",
+        "save",
+        "autosave",
+        "close",
+        "undo",
+        "restoration",
+        "檔案",
+        "文件",
+        "儲存",
+        "復原"
+      ],
+      "applies_when": "Use for an AppKit document-based app whose document object manages editing, saving and window lifecycle.",
+      "review_actions": [
+        "Inspect the current document class and its save/change-count behavior.",
+        "Make an edit, Undo/Redo it, save and reopen the actual document.",
+        "Close a changed document through the app's normal workflow and verify its established preservation or cancellation behavior."
+      ],
+      "source_url": "https://developer.apple.com/documentation/appkit/nsdocument",
+      "reading_url": "https://developer.apple.com/documentation/appkit/nsdocument.md",
+      "verified_at": "2026-12-05T20:22:49.519770+00:00",
+      "source_availability": [
+        "macOS: -"
+      ],
+      "matched_terms": [
+        "close",
+        "document"
+      ],
+      "source_read": {
+        "read_at": "2026-12-05T20:23:30.217308+00:00",
+        "url": "https://developer.apple.com/documentation/appkit/nsdocument.md",
+        "http_status": 200,
+        "bytes_read": 38863,
+        "article_characters": 38403,
+        "title": "NSDocument",
+        "framework": "AppKit",
+        "availability": [
+          "macOS: -"
+        ],
+        "document_type": "symbol"
+      }
+    },
+    {
+      "id": "file-management",
+      "title": "System document and file experience",
+      "platforms": [
+        "ios",
+        "ipados",
+        "macos"
+      ],
+      "framework": "design",
+      "topics": [
+        "system",
+        "windows"
+      ],
+      "keywords": [
+        "file",
+        "document",
+        "documents",
+        "save",
+        "open",
+        "close",
+        "autosave",
+        "finder",
+        "files",
+        "檔案",
+        "文件",
+        "儲存"
+      ],
+      "applies_when": "Use when the app creates, opens or edits files people also manage in Finder or Files.",
+      "review_actions": [
+        "Create/open a real document through the existing platform commands.",
+        "Edit, switch apps and close/reopen; verify the app's actual preservation behavior.",
+        "Use the standard file interaction where it serves the task and verify the destination file can be opened again."
+      ],
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/file-management",
+      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/file-management.md",
+      "verified_at": "2026-12-05T20:22:49.254657+00:00",
+      "source_availability": [],
+      "matched_terms": [
+        "close",
+        "document"
+      ],
+      "source_read": {
+        "read_at": "2026-12-05T20:23:30.232656+00:00",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/file-management.md",
+        "http_status": 200,
+        "bytes_read": 12611,
+        "article_characters": 12277,
+        "title": "File management",
+        "framework": "Human Interface Guidelines",
+        "availability": [],
+        "document_type": "article"
+      }
+    },
+    {
+      "id": "appkit-restoration",
+      "title": "AppKit state and multiple-window restoration",
+      "platforms": [
+        "macos"
+      ],
+      "framework": "appkit",
+      "topics": [
+        "windows",
+        "system"
+      ],
+      "keywords": [
+        "restore",
+        "restoration",
+        "relaunch",
+        "window",
+        "windows",
+        "selection",
+        "editor",
+        "macos",
+        "恢復",
+        "重啟",
+        "多視窗"
+      ],
+      "applies_when": "Use when an AppKit app restores selection, editor state, tabs or multiple windows between launches.",
+      "review_actions": [
+        "Record two windows with distinct selected content and editor state.",
+        "Close/relaunch using the app's normal lifecycle and compare the restored windows.",
+        "Check the restoration implementation against the official sample and record which state is intentionally preserved."
+      ],
+      "source_url": "https://developer.apple.com/documentation/appkit/restoring-your-app-s-state-with-appkit",
+      "reading_url": "https://developer.apple.com/documentation/appkit/restoring-your-app-s-state-with-appkit.md",
+      "verified_at": "2026-12-05T20:22:48.092144+00:00",
+      "source_availability": [
+        "macOS: 12.5.0 -",
+        "Xcode: 14.2.0 -"
+      ],
+      "matched_terms": [
+        "close",
+        "restore",
+        "windows"
+      ],
+      "source_read": {
+        "read_at": "2026-12-05T20:23:30.248173+00:00",
+        "url": "https://developer.apple.com/documentation/appkit/restoring-your-app-s-state-with-appkit.md",
+        "http_status": 200,
+        "bytes_read": 10016,
+        "article_characters": 9667,
+        "title": "Restoring your app’s state with AppKit",
+        "framework": "AppKit",
+        "availability": [
+          "macOS: 12.5.0 -",
+          "Xcode: 14.2.0 -"
+        ],
+        "document_type": "article"
+      }
+    },
+    {
+      "id": "windows",
+      "title": "Window behavior and system controls",
+      "platforms": [
+        "ipados",
+        "macos"
+      ],
+      "framework": "design",
+      "topics": [
+        "windows",
+        "system"
+      ],
+      "keywords": [
+        "window",
+        "windows",
+        "resize",
+        "main",
+        "key",
+        "inactive",
+        "toolbar",
+        "macos",
+        "視窗",
+        "縮放",
+        "主視窗"
+      ],
+      "applies_when": "Use for iPad/Mac windows, their standard controls and multitasking. Opening another window should serve a concrete task or preserve context.",
+      "review_actions": [
+        "Resize and move windows while checking essential content and standard controls remain usable.",
+        "On iPad, show window controls and inspect leading toolbar overlap.",
+        "On Mac, switch main/key/inactive windows and verify input goes to the intended window."
+      ],
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/windows",
+      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/windows.md",
+      "verified_at": "2026-12-05T20:22:47.547483+00:00",
+      "source_availability": [],
+      "matched_terms": [
+        "key",
+        "windows"
+      ],
+      "source_read": {
+        "read_at": "2026-12-05T20:23:30.265461+00:00",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/windows.md",
+        "http_status": 200,
+        "bytes_read": 19840,
+        "article_characters": 19490,
+        "title": "Windows",
+        "framework": "Human Interface Guidelines",
+        "availability": [],
+        "document_type": "article"
+      }
+    }
+  ]
+}

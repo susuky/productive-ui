@@ -45,6 +45,8 @@ Keep resize handles, text selection, and window dragging distinct. Preserve the 
 
 ## Apple: use native hierarchy and sizing
 
+For platform-, framework- and question-specific official rules, use [Apple guidance lookup and review](apple-guidance.md). Its CLI returns applicable conditions, concrete review actions and current Apple source reads for SwiftUI, UIKit and AppKit.
+
 Use familiar top-level navigation and detail transitions. A sidebar can organize leading navigation in a wide layout; preserve its hierarchy when space becomes compact. Follow Apple's [sidebars guidance](https://developer.apple.com/design/human-interface-guidelines/sidebars).
 
 Use system text roles and accommodate Dynamic Type through flexible layouts. Check long titles, wrapped field labels, and action reachability with larger text. See [Apple typography](https://developer.apple.com/design/human-interface-guidelines/typography).

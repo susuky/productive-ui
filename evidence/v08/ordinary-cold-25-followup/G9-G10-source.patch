@@ -1,0 +1,31 @@
+--- docs/studies/plain-brief-gear/refinement-9/app/styles.css
++++ docs/studies/plain-brief-gear/refinement-10/app/styles.css
+@@ -251,3 +251,7 @@
+  .main:has(.first-loan) .first-loan-entry{flex-direction:column}
+  .main:has(.first-loan) .first-loan button{align-self:flex-start}
+ }
++
++/* Refinement 10: every destination stays directly reachable with enlarged text. */
++.main-nav{flex-wrap:wrap;overflow:visible;gap:clamp(12px,4vw,24px);row-gap:0}
++@media(max-width:720px){.main-nav{flex-wrap:wrap;overflow:visible;gap:clamp(12px,4vw,24px);row-gap:0}}
+--- docs/studies/plain-brief-gear/refinement-9/app/index.html
++++ docs/studies/plain-brief-gear/refinement-10/app/index.html
+@@ -18,8 +18,8 @@
+   <a class="brand" href="./" aria-label="借光首頁"><img src="icon.svg" width="36" height="36" alt=""><span>借光</span><span class="brand-caption">器材借用簿</span></a>
+   <nav class="main-nav" aria-label="主要導覽">
+     <a href="?view=loans" data-view="loans">借出中 <span id="loan-count" class="nav-count">0</span></a>
+-    <a href="?view=gear" data-view="gear">我的器材</a>
+-    <a href="?view=history" data-view="history">借用紀錄</a>
++    <a href="?view=gear" data-view="gear" aria-label="我的器材">器材</a>
++    <a href="?view=history" data-view="history" aria-label="借用紀錄">紀錄</a>
+   </nav>
+   <div class="header-tools">
+     <a id="demo-exit" class="demo-tag" href="./" hidden>範例 · 開始使用</a>
+--- docs/studies/plain-brief-gear/refinement-9/app/sw.js
++++ docs/studies/plain-brief-gear/refinement-10/app/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='jieguang-gear-refinement-9';
++const CACHE='jieguang-gear-refinement-10';
+ const ASSETS=['./','index.html','styles.css','app.js','icon.svg','manifest.webmanifest'];
+ self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));});
+ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));

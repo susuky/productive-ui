@@ -1,0 +1,379 @@
+Exact installed @excalidraw/excalidraw 0.18.1 source /home/nvidia/ping/kanso/node_modules/@excalidraw/excalidraw/dist/dev/chunk-4FTI6OG3.js
+15693: var Delta = class _Delta {
+15694:   constructor(deleted, inserted) {
+15695:     this.deleted = deleted;
+15696:     this.inserted = inserted;
+15697:   }
+15698:   static create(deleted, inserted, modifier, modifierOptions) {
+15699:     const modifiedDeleted = modifier && modifierOptions !== "inserted" ? modifier(deleted) : deleted;
+15700:     const modifiedInserted = modifier && modifierOptions !== "deleted" ? modifier(inserted) : inserted;
+15701:     return new _Delta(modifiedDeleted, modifiedInserted);
+15702:   }
+15703:   /**
+15704:    * Calculates the delta between two objects.
+15705:    *
+15706:    * @param prevObject - The previous state of the object.
+15707:    * @param nextObject - The next state of the object.
+15708:    *
+15709:    * @returns new delta instance.
+15710:    */
+15711:   static calculate(prevObject, nextObject, modifier, postProcess) {
+15712:     if (prevObject === nextObject) {
+15713:       return _Delta.empty();
+15714:     }
+15715:     const deleted = {};
+15716:     const inserted = {};
+15717:     for (const key of this.distinctKeysIterator(
+15718:       "full",
+15719:       prevObject,
+15720:       nextObject
+15721:     )) {
+15722:       deleted[key] = prevObject[key];
+15723:       inserted[key] = nextObject[key];
+15724:     }
+15725:     const [processedDeleted, processedInserted] = postProcess ? postProcess(deleted, inserted) : [deleted, inserted];
+15726:     return _Delta.create(processedDeleted, processedInserted, modifier);
+15727:   }
+15728:   static empty() {
+15729:     return new _Delta({}, {});
+15730:   }
+15731:   static isEmpty(delta) {
+15732:     return !Object.keys(delta.deleted).length && !Object.keys(delta.inserted).length;
+15733:   }
+15734:   /**
+15735:    * Merges deleted and inserted object partials.
+15736:    */
+15737:   static mergeObjects(prev, added, removed) {
+15738:     const cloned = { ...prev };
+15739:     for (const key of Object.keys(removed)) {
+15740:       delete cloned[key];
+15741:     }
+15742:     return { ...cloned, ...added };
+15743:   }
+15744:   /**
+15745:    * Merges deleted and inserted array partials.
+15746:    */
+15747:   static mergeArrays(prev, added, removed, predicate) {
+15748:     return Object.values(
+15749:       _Delta.mergeObjects(
+15750:         arrayToObject(prev ?? [], predicate),
+15751:         arrayToObject(added ?? [], predicate),
+15752:         arrayToObject(removed ?? [], predicate)
+15753:       )
+15754:     );
+15755:   }
+15756:   /**
+15757:    * Diff object partials as part of the `postProcess`.
+15758:    */
+15759:   static diffObjects(deleted, inserted, property, setValue) {
+15760:     if (!deleted[property] && !inserted[property]) {
+15761:       return;
+15762:     }
+15763:     if (typeof deleted[property] === "object" || typeof inserted[property] === "object") {
+15764:       const deletedObject = deleted[property] ?? {};
+15765:       const insertedObject = inserted[property] ?? {};
+15766:       const deletedDifferences = _Delta.getLeftDifferences(
+15767:         deletedObject,
+15768:         insertedObject
+15769:       ).reduce((acc, curr) => {
+15770:         acc[curr] = setValue(deletedObject[curr]);
+15771:         return acc;
+15772:       }, {});
+15773:       const insertedDifferences = _Delta.getRightDifferences(
+15774:         deletedObject,
+15775:         insertedObject
+15776:       ).reduce((acc, curr) => {
+15777:         acc[curr] = setValue(insertedObject[curr]);
+15778:         return acc;
+15779:       }, {});
+15780:       if (Object.keys(deletedDifferences).length || Object.keys(insertedDifferences).length) {
+15781:         Reflect.set(deleted, property, deletedDifferences);
+15782:         Reflect.set(inserted, property, insertedDifferences);
+15783:       } else {
+15784:         Reflect.deleteProperty(deleted, property);
+15785:         Reflect.deleteProperty(inserted, property);
+15786:       }
+15787:     }
+15788:   }
+15789:   /**
+15790:    * Diff array partials as part of the `postProcess`.
+15791:    */
+15792:   static diffArrays(deleted, inserted, property, groupBy) {
+15793:     if (!deleted[property] && !inserted[property]) {
+15794:       return;
+15795:     }
+15796:     if (Array.isArray(deleted[property]) || Array.isArray(inserted[property])) {
+15797:       const deletedArray = Array.isArray(deleted[property]) ? deleted[property] : [];
+15798:       const insertedArray = Array.isArray(inserted[property]) ? inserted[property] : [];
+15799:       const deletedDifferences = arrayToObject(
+15800:         _Delta.getLeftDifferences(
+15801:           arrayToObject(deletedArray, groupBy),
+15802:           arrayToObject(insertedArray, groupBy)
+15803:         )
+15804:       );
+15805:       const insertedDifferences = arrayToObject(
+15806:         _Delta.getRightDifferences(
+15807:           arrayToObject(deletedArray, groupBy),
+15808:           arrayToObject(insertedArray, groupBy)
+15809:         )
+15810:       );
+15811:       if (Object.keys(deletedDifferences).length || Object.keys(insertedDifferences).length) {
+15812:         const deletedValue = deletedArray.filter(
+15813:           (x) => deletedDifferences[groupBy ? groupBy(x) : String(x)]
+15814:         );
+15815:         const insertedValue = insertedArray.filter(
+16210:    * Calculates the `Delta`s between the previous and next set of elements.
+16211:    *
+16212:    * @param prevElements - Map representing the previous state of elements.
+16213:    * @param nextElements - Map representing the next state of elements.
+16214:    *
+16215:    * @returns `ElementsChange` instance representing the `Delta` changes between the two sets of elements.
+16216:    */
+16217:   static calculate(prevElements, nextElements) {
+16218:     if (prevElements === nextElements) {
+16219:       return _ElementsChange.empty();
+16220:     }
+16221:     const added = /* @__PURE__ */ new Map();
+16222:     const removed = /* @__PURE__ */ new Map();
+16223:     const updated = /* @__PURE__ */ new Map();
+16224:     for (const prevElement of prevElements.values()) {
+16225:       const nextElement = nextElements.get(prevElement.id);
+16226:       if (!nextElement) {
+16227:         const deleted = { ...prevElement, isDeleted: false };
+16228:         const inserted = { isDeleted: true };
+16229:         const delta = Delta.create(
+16230:           deleted,
+16231:           inserted,
+16232:           _ElementsChange.stripIrrelevantProps
+16233:         );
+16234:         removed.set(prevElement.id, delta);
+16235:       }
+16236:     }
+16237:     for (const nextElement of nextElements.values()) {
+16238:       const prevElement = prevElements.get(nextElement.id);
+16239:       if (!prevElement) {
+16240:         const deleted = { isDeleted: true };
+16241:         const inserted = {
+16242:           ...nextElement,
+16243:           isDeleted: false
+16244:         };
+16245:         const delta = Delta.create(
+16246:           deleted,
+16247:           inserted,
+16248:           _ElementsChange.stripIrrelevantProps
+16249:         );
+16250:         added.set(nextElement.id, delta);
+16251:         continue;
+16252:       }
+16253:       if (prevElement.versionNonce !== nextElement.versionNonce) {
+16254:         const delta = Delta.calculate(
+16255:           prevElement,
+16256:           nextElement,
+16257:           _ElementsChange.stripIrrelevantProps,
+16258:           _ElementsChange.postProcess
+16259:         );
+16260:         if (
+16261:           // making sure we don't get here some non-boolean values (i.e. undefined, null, etc.)
+16262:           typeof prevElement.isDeleted === "boolean" && typeof nextElement.isDeleted === "boolean" && prevElement.isDeleted !== nextElement.isDeleted
+16263:         ) {
+16264:           if (prevElement.isDeleted && !nextElement.isDeleted) {
+16265:             added.set(nextElement.id, delta);
+16266:           } else {
+16267:             removed.set(nextElement.id, delta);
+16268:           }
+16269:           continue;
+16270:         }
+16271:         if (!Delta.isEmpty(delta)) {
+16272:           updated.set(nextElement.id, delta);
+16273:         }
+16274:       }
+16275:     }
+16276:     return _ElementsChange.create(added, removed, updated);
+16277:   }
+16340:       shouldRedistribute: true
+16341:       // redistribute the deltas as `isDeleted` could have been updated
+16342:     });
+16343:   }
+16344:   applyTo(elements, snapshot) {
+16345:     let nextElements = toBrandedType(new Map(elements));
+16346:     let changedElements;
+16347:     const flags = {
+16348:       containsVisibleDifference: false,
+16349:       containsZindexDifference: false
+16350:     };
+16351:     try {
+16352:       const applyDeltas = _ElementsChange.createApplier(
+16353:         nextElements,
+16354:         snapshot,
+16355:         flags
+16356:       );
+16357:       const addedElements = applyDeltas(this.added);
+16358:       const removedElements = applyDeltas(this.removed);
+16359:       const updatedElements = applyDeltas(this.updated);
+16360:       const affectedElements = this.resolveConflicts(elements, nextElements);
+16361:       changedElements = new Map([
+16362:         ...addedElements,
+16363:         ...removedElements,
+16364:         ...updatedElements,
+16365:         ...affectedElements
+16366:       ]);
+16367:     } catch (e) {
+16368:       console.error(`Couldn't apply elements change`, e);
+16369:       if (define_import_meta_env_default.DEV || define_import_meta_env_default.MODE === ENV.TEST) {
+16370:         throw e;
+16371:       }
+16372:       return [elements, true];
+16373:     }
+16374:     try {
+16375:       _ElementsChange.redrawTextBoundingBoxes(nextElements, changedElements);
+16376:       nextElements = _ElementsChange.reorderElements(
+16377:         nextElements,
+16378:         changedElements,
+16379:         flags
+16380:       );
+16381:       _ElementsChange.redrawBoundArrows(nextElements, changedElements);
+16382:     } catch (e) {
+16383:       console.error(
+16384:         `Couldn't mutate elements after applying elements change`,
+16385:         e
+16386:       );
+16387:       if (define_import_meta_env_default.DEV || define_import_meta_env_default.MODE === ENV.TEST) {
+16388:         throw e;
+16389:       }
+16390:     } finally {
+16391:       return [nextElements, flags.containsVisibleDifference];
+16392:     }
+16393:   }
+16394:   static applyDelta(element, delta, flags = {
+16395:     // by default we don't care about about the flags
+16396:     containsVisibleDifference: true,
+16397:     containsZindexDifference: true
+16398:   }) {
+16399:     const { boundElements, ...directlyApplicablePartial } = delta.inserted;
+16400:     if (delta.deleted.boundElements?.length || delta.inserted.boundElements?.length) {
+16401:       const mergedBoundElements = Delta.mergeArrays(
+16402:         element.boundElements,
+16403:         delta.inserted.boundElements,
+16404:         delta.deleted.boundElements,
+16405:         (x) => x.id
+16406:       );
+16407:       Object.assign(directlyApplicablePartial, {
+16408:         boundElements: mergedBoundElements
+16409:       });
+16410:     }
+16411:     if (isImageElement(element)) {
+16412:       const _delta = delta;
+16413:       if (_delta.deleted.crop || _delta.inserted.crop) {
+16414:         Object.assign(directlyApplicablePartial, {
+16415:           // apply change verbatim
+16416:           crop: _delta.inserted.crop ?? null
+16417:         });
+16418:       }
+16419:     }
+16420:     if (!flags.containsVisibleDifference) {
+16421:       const { index, ...rest } = directlyApplicablePartial;
+16422:       const containsVisibleDifference = _ElementsChange.checkForVisibleDifference(element, rest);
+16423:       flags.containsVisibleDifference = containsVisibleDifference;
+16424:     }
+16425:     if (!flags.containsZindexDifference) {
+16426:       flags.containsZindexDifference = delta.deleted.index !== delta.inserted.index;
+16427:     }
+16428:     return newElementWith(element, directlyApplicablePartial);
+16429:   }
+16430:   /**
+16431:    * Check for visible changes regardless of whether they were removed, added or updated.
+16432:    */
+16433:   static checkForVisibleDifference(element, partial) {
+16434:     if (element.isDeleted && partial.isDeleted !== false) {
+16435:       return false;
+16436:     }
+16437:     if (element.isDeleted && partial.isDeleted === false) {
+16438:       return true;
+16439:     }
+16440:     if (element.isDeleted === false && partial.isDeleted) {
+16441:       return true;
+16442:     }
+16443:     return Delta.isRightDifferent(element, partial);
+16444:   }
+16445:   /**
+16535:         }
+16536:       }
+16537:     );
+16538:     BindableElement.rebindAffected(nextElements, nextElement(), updater);
+16539:   }
+16540:   static redrawTextBoundingBoxes(elements, changed) {
+16541:     const boxesToRedraw = /* @__PURE__ */ new Map();
+16542:     for (const element of changed.values()) {
+16543:       if (isBoundToContainer(element)) {
+16544:         const { containerId } = element;
+16545:         const container = containerId ? elements.get(containerId) : void 0;
+16546:         if (container) {
+16547:           boxesToRedraw.set(container.id, {
+16548:             container,
+16549:             boundText: element
+16550:           });
+16551:         }
+16552:       }
+16553:       if (hasBoundTextElement(element)) {
+16554:         const boundTextElementId = getBoundTextElementId(element);
+16555:         const boundText = boundTextElementId ? elements.get(boundTextElementId) : void 0;
+16556:         if (boundText) {
+16557:           boxesToRedraw.set(element.id, {
+16558:             container: element,
+16559:             boundText
+16560:           });
+16561:         }
+16562:       }
+16563:     }
+16564:     for (const { container, boundText } of boxesToRedraw.values()) {
+16565:       if (container.isDeleted || boundText.isDeleted) {
+16566:         continue;
+16567:       }
+16568:       redrawTextBoundingBox(boundText, container, elements, false);
+16569:     }
+16570:   }
+16571:   static redrawBoundArrows(elements, changed) {
+16572:     for (const element of changed.values()) {
+16573:       if (!element.isDeleted && isBindableElement(element)) {
+16574:         updateBoundElements(element, elements, {
+16575:           changedElements: changed
+16576:         });
+16577:       }
+16578:     }
+16579:   }
+16580:   static reorderElements(elements, changed, flags) {
+16581:     if (!flags.containsZindexDifference) {
+16582:       return elements;
+16583:     }
+16584:     const unordered = Array.from(elements.values());
+16585:     const ordered = orderByFractionalIndex([...unordered]);
+16586:     const moved = Delta.getRightDifferences(unordered, ordered, true).reduce(
+16587:       (acc, arrayIndex) => {
+16588:         const candidate = unordered[Number(arrayIndex)];
+16589:         if (candidate && changed.has(candidate.id)) {
+16590:           acc.set(candidate.id, candidate);
+16591:         }
+16592:         return acc;
+16593:       },
+16594:       /* @__PURE__ */ new Map()
+16595:     );
+16596:     if (!flags.containsVisibleDifference && moved.size) {
+16597:       flags.containsVisibleDifference = true;
+16598:     }
+16599:     return arrayToMap(syncMovedIndices(ordered, moved));
+16600:   }
+16601:   /**
+16602:    * It is necessary to post process the partials in case of reference values,
+16603:    * for which we need to calculate the real diff between `deleted` and `inserted`.
+16604:    */
+16605:   static postProcess(deleted, inserted) {
+16606:     try {
+16607:       Delta.diffArrays(deleted, inserted, "boundElements", (x) => x.id);
+16608:     } catch (e) {
+16609:       console.error(`Couldn't postprocess elements change deltas.`);
+16610:       if (define_import_meta_env_default.DEV || define_import_meta_env_default.MODE === ENV.TEST) {
+16611:         throw e;
+16612:       }
+16613:     } finally {
+16614:       return [deleted, inserted];
+16615:     }

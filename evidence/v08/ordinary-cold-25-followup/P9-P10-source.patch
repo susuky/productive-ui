@@ -1,0 +1,28 @@
+--- docs/studies/plain-brief-pottery/refinement-9/app/app.js
++++ docs/studies/plain-brief-pottery/refinement-10/app/app.js
+@@ -185,7 +185,7 @@
+ if(mode.kind==='person'){
+ const c=cls(mode.classId);if(!v.name.trim()){formError('請填寫學員姓名。');form.elements.name.focus();return;}
+ const id=mode.personId||uid('p'),status=mode.personId?c.people.find(p=>p.id===id).status:(free(c)>0?'enrolled':'waiting');
+-const ok=commit(next=>{const course=next.classes.find(x=>x.id===c.id);if(mode.personId)Object.assign(course.people.find(x=>x.id===id),{name:v.name.trim(),phone:v.phone.trim(),note:v.note.trim()});else course.people.push({id,name:v.name.trim(),phone:v.phone.trim(),note:v.note.trim(),status,joinedAt:new Date().toISOString()});},
++const ok=commit(next=>{const course=next.classes.find(x=>x.id===c.id);if(mode.personId)Object.assign(course.people.find(x=>x.id===id),{name:v.name,phone:v.phone,note:v.note});else course.people.push({id,name:v.name,phone:v.phone,note:v.note,status,joinedAt:new Date().toISOString()});},
+ mode.personId?'已更新 '+v.name.trim():v.name.trim()+(status==='waiting'?' 已加入候補第 '+(waiting(c).length+1)+' 位':' 已完成報名'));
+ if(ok){closeModal({saved:true});requestAnimationFrame(()=>$('[data-person="'+CSS.escape(id)+'"]')?.scrollIntoView({block:'nearest'}));}
+ }
+@@ -195,7 +195,7 @@
+ if(v.end<=v.start){formError('結束時間需晚於開始時間。');form.elements.end.focus();return;}
+ const capacity=Number(v.capacity);if(!Number.isInteger(capacity)||capacity<1){formError('名額請填寫至少 1 位的整數。');return;}
+ if(c&&capacity<enrolled(c).length){formError('目前已有 '+enrolled(c).length+' 位正取，名額至少需設為 '+enrolled(c).length+'。');return;}
+-const id=c?.id||uid('c'),ok=commit(next=>{const val={title:v.title.trim(),date:v.date,start:v.start,end:v.end,capacity,note:v.note.trim()};if(c)Object.assign(next.classes.find(x=>x.id===id),val);else next.classes.push({id,...val,people:[]});},c?'課程已更新':'已建立「'+v.title.trim()+'」');
++const id=c?.id||uid('c'),ok=commit(next=>{const val={title:v.title,date:v.date,start:v.start,end:v.end,capacity,note:v.note};if(c)Object.assign(next.classes.find(x=>x.id===id),val);else next.classes.push({id,...val,people:[]});},c?'課程已更新':'已建立「'+v.title.trim()+'」');
+ if(ok){ui.month=v.date.slice(0,7);ui.q='';ui.filter='all';ui.selected=id;ui.detailOpen=true;closeModal({saved:true});render();updateURL(true);if(mobile())scrollTo(0,0);}
+ }
+ if(mode.kind==='delete-class'){
+--- docs/studies/plain-brief-pottery/refinement-9/app/sw.js
++++ docs/studies/plain-brief-pottery/refinement-10/app/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='tujian-offline-refinement-9-note-preview';
++const CACHE='tujian-offline-refinement-10-original-whitespace';
+ const ASSETS=['./','./index.html','./styles.css','./app.js'];
+ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f3ed">
+<meta name="description" content="記下相機與鏡頭借給誰，歸還時收回紀錄。">
+<title>借光 — 器材借用簿</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#workspace">跳到借用紀錄</a>
+<div id="app">
+<header class="app-header">
+  <a class="brand" href="./" aria-label="借光首頁"><img src="icon.svg" width="36" height="36" alt=""><span>借光</span><span class="brand-caption">器材借用簿</span></a>
+  <nav class="main-nav" aria-label="主要導覽">
+    <a href="?view=loans" data-view="loans">借出中 <span id="loan-count" class="nav-count">0</span></a>
+    <a href="?view=gear" data-view="gear" aria-label="我的器材">器材</a>
+    <a href="?view=history" data-view="history" aria-label="借用紀錄">紀錄</a>
+  </nav>
+  <div class="header-tools">
+    <a id="demo-exit" class="demo-tag" href="./" hidden>範例 · 開始使用</a>
+    <button id="menu-button" class="icon-button" aria-label="資料與備份" aria-expanded="false" aria-controls="data-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
+    <div id="data-menu" class="data-menu" hidden>
+      <p class="menu-caption">紀錄儲存在這部裝置</p>
+      <button id="export-button">下載備份 <span aria-hidden="true">↓</span></button>
+      <button id="import-button">匯入備份 <span aria-hidden="true">↑</span></button>
+      <a id="demo-link" href="?demo=1">看看範例 <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</header>
+<main class="main">
+  <div class="page-heading">
+    <h1 id="page-title">器材在誰手上？</h1>
+    <div class="heading-actions"><button id="search-toggle" class="icon-button search-toggle" aria-label="搜尋與篩選" aria-expanded="false" aria-controls="toolbar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button id="main-action" class="button primary"><span aria-hidden="true">＋</span> 新增借出</button></div>
+  </div>
+  <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+  <div id="toolbar" class="toolbar">
+    <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">搜尋器材或朋友</span><input type="search" id="search" placeholder="搜尋器材或朋友" autocomplete="off"></label>
+    <button class="filter-button" id="due-filter" aria-pressed="false" hidden>已到期 <span id="due-count">0</span></button>
+    <span id="scope-count" class="scope-count"></span>
+  </div>
+  <section id="workspace" tabindex="-1" aria-labelledby="page-title"></section>
+</main>
+<dialog id="editor" aria-labelledby="dialog-title"></dialog>
+<input id="import-file" type="file" accept=".json,application/json" hidden>
+</div>
+</body>
+</html>

@@ -1,0 +1,633 @@
+--- a/scripts/verify-demo.mjs
++++ b/scripts/verify-demo.mjs
+@@ -7,7 +7,10 @@
+ import { measureWorkspace } from '../skills/productive-ui/scripts/measure-workspace.mjs';
+ 
+ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+-const docs = resolve(root, 'docs');
++const docs = resolve(process.env.DEMO_DOCS_ROOT || resolve(root, 'docs'));
++const output = resolve(process.env.VERIFY_OUTPUT_DIR || docs);
++const initializedPages = new WeakSet(), storageFailurePages = new WeakSet();
++const fixturePath = resolve(root, 'scripts/fixtures/stillwork-workspace.json');
+ const channel = process.env.BROWSER_CHANNEL || 'chrome';
+ let server;
+ let baseURL = process.env.BASE_URL;
+@@ -27,7 +30,7 @@
+   baseURL = 'http://127.0.0.1:' + server.address().port + '/';
+ }
+ baseURL = baseURL.replace(/\/?$/, '/');
+-await mkdir(resolve(docs, 'assets'), {recursive:true});
++await mkdir(resolve(output, 'assets'), {recursive:true});
+ 
+ const consoleErrors = [];
+ const checks = [];
+@@ -35,13 +38,13 @@
+   generatedAt: new Date().toISOString(),
+   environment: {browser:'', channel, deviceScaleFactor:1, reducedMotion:'reduce'},
+   method: {
+-    dataset:'Built-in synthetic data, fresh browser context for each screenshot.',
++    dataset:'Explicit native workspace backup imported through the product file chooser in each fresh context; separate tests cover the empty first launch.',
+     desktop:'1440 × 900 CSS pixels, embed=1, initial selection, initial scroll, no edits.',
+     mobile:'390 × 844 CSS pixels, touch context, embed=1; first item opened in inbox and editor.',
+     workspace:'Bounding box of [data-workspace], with visible height clipped to viewport and scrolling/hidden ancestors.',
+     records:'Fully visible [data-record] rows only, clipped independently on each axis by viewport and scrolling/hidden ancestors. Initial scroll position.',
+     editor:'Rendered #note-body height; the initial editor content is identical; the release records each rendered font size separately.',
+-    scope:'Rendered geometry and completed demo interactions.'
++    scope:'Rendered geometry and completed local workspace interactions, native downloads, loading and storage failures.'
+   },
+   desktop:{},
+   mobile:{},
+@@ -55,21 +58,38 @@
+ }
+ async function session(viewport = {width:1440,height:900}, storageFailure = false, touch = false) {
+   const context = await browser.newContext({viewport,deviceScaleFactor:1,reducedMotion:'reduce',isMobile:touch,hasTouch:touch,acceptDownloads:true});
+-  if (storageFailure) {
+-    await context.addInitScript(() => {
+-      Storage.prototype.setItem = function () { throw new DOMException('Storage disabled for this isolated test', 'QuotaExceededError'); };
+-    });
+-  }
+   const page = await context.newPage();
++  if(storageFailure)storageFailurePages.add(page);
+   page.setDefaultTimeout(8000);
+   page.on('pageerror', error => consoleErrors.push({url:page.url(),type:'pageerror',message:error.message}));
+   page.on('console', message => { if (message.type() === 'error') consoleErrors.push({url:page.url(),type:'console',source:message.location().url,message:message.text()}); });
+   return {context,page};
+ }
+ async function open(page, url) {
+-  await page.goto(url, {waitUntil:'load'});
++  if(!initializedPages.has(page)){
++    await page.goto(demoURL('inbox'),{waitUntil:'load'});
++    await importFixture(page,page);initializedPages.add(page);
++  }
++  await page.goto(url,{waitUntil:'load'});
+   await page.locator('.app-shell').waitFor({state:'visible'});
+-  await page.evaluate(async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); });
++  await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);});
++  if(storageFailurePages.has(page))await page.evaluate(()=>{Storage.prototype.setItem=function(){throw new DOMException('Storage disabled for this isolated test','QuotaExceededError');};});
++}
++async function importForEmbeddedPage(page){
++  const source=await page.context().newPage();
++  source.on('pageerror',error=>consoleErrors.push({url:source.url(),type:'pageerror',message:error.message}));
++  try{await source.goto(demoURL('inbox'),{waitUntil:'load'});await importFixture(source,source);}
++  finally{await source.close();}
++  await page.reload({waitUntil:'load'});
++}
++async function importFixture(target, ownerPage){
++  await target.locator('.app-shell').waitFor({state:'visible'});
++  await target.locator('.demo-options>summary').click();
++  const chooser=ownerPage.waitForEvent('filechooser');
++  await target.locator('#import-workspace').click();
++  await(await chooser).setFiles(fixturePath);
++  await target.locator('#confirm-notes-import').click();
++  await target.locator('#notes-import-dialog').waitFor({state:'hidden'});
+ }
+ async function chooseScene(page, scene) {
+   const selector = '[data-scene="' + scene + '"]:visible';
+@@ -122,7 +142,7 @@
+   };
+ }
+ async function saveReport() {
+-  await writeFile(resolve(docs,'measurements.json'), JSON.stringify(measurements,null,2)+'\n');
++  await writeFile(resolve(output,'measurements.json'), JSON.stringify(measurements,null,2)+'\n');
+ }
+ async function test(name, task) {
+   try { await task(); checks.push({name,status:'passed'}); console.log('PASS ' + name); }
+@@ -140,6 +160,48 @@
+ try {
+   browser = await chromium.launch({channel,headless:true,args:['--disable-dev-shm-usage']});
+   measurements.environment.browser = browser.version();
++
++
++  await test('loading: workspace announces opening and replaces it with usable controls',async()=>{
++    const {context,page}=await session();
++    let release;const ready=new Promise(resolve=>release=resolve);
++    try{
++      await page.route('**/demo.js?*',async route=>{await ready;await route.continue();});
++      await page.goto(demoURL('inbox'),{waitUntil:'commit'});
++      await page.locator('.workspace-loading').waitFor({state:'visible'});
++      assert.equal(await page.locator('.workspace-loading').textContent(),'Opening workspace…');
++      release();await page.locator('.app-shell').waitFor({state:'visible'});
++      assert.equal(await page.locator('.workspace-loading').count(),0);await visible(page,'#new-conversation');
++    }finally{release();await context.close();}
++  });
++  await test('empty first launch: native original fields, reply file, backup and fresh restore',async()=>{
++    const {context,page}=await session();
++    const original='  閱讀日 / Reading day / 読書会\nCafé Léa — keep the spaces.  \n\n';
++    const subject='週日・Reading day',name='Léa Martin';
++    let second;
++    try{
++      await page.goto(demoURL('inbox'),{waitUntil:'load'});await visible(page,'.app-shell');
++      assert.equal(await page.locator('[data-ticket]').count(),0);
++      await page.locator('#new-conversation').click();
++      for(const [key,value] of Object.entries({name,email:'lea@example.test',subject,body:original}))await page.locator('#conversation-form [name='+key+']').fill(value);
++      await page.getByRole('button',{name:'Save conversation',exact:true}).click();
++      await page.getByRole('button',{name:'Edit conversation',exact:true}).click();
++      assert.equal(await page.locator('#conversation-form [name=body]').inputValue(),original);
++      await page.getByRole('button',{name:'Cancel',exact:true}).click();
++      await page.locator('#reply-text').fill(original);await page.locator('#send-reply').click();
++      const replyEvent=page.waitForEvent('download');await page.getByRole('button',{name:'Download reply 1',exact:true}).click();
++      assert.equal(await readDownload(await replyEvent),original);
++      await page.locator('.demo-options>summary').click();const backupEvent=page.waitForEvent('download');await page.locator('#export-workspace').click();
++      const backup=await backupEvent,payload=JSON.parse(await readDownload(backup)),file=resolve(output,'assets','workspace-native.json');await backup.saveAs(file);
++      assert.equal(payload.workspace.tickets.length,1);assert.equal(payload.workspace.tickets[0].body,original);assert.equal(payload.workspace.tickets[0].replies[0],original);
++      second=await session();await second.page.goto(demoURL('inbox'),{waitUntil:'load'});await visible(second.page,'.app-shell');
++      assert.equal(await second.page.locator('[data-ticket]').count(),0);
++      await second.page.locator('.demo-options>summary').click();const chooser=second.page.waitForEvent('filechooser');await second.page.locator('#import-workspace').click();await(await chooser).setFiles(file);await second.page.locator('#confirm-notes-import').click();
++      await second.page.reload({waitUntil:'load'});await visible(second.page,'[data-ticket]');
++      await second.page.locator('.demo-options>summary').click();const roundtripEvent=second.page.waitForEvent('download');await second.page.locator('#export-workspace').click();
++      assert.deepEqual(JSON.parse(await readDownload(await roundtripEvent)).workspace,payload.workspace);
++    }finally{if(second)await second.context.close();await context.close();}
++  });
+ 
+   await test('desktop comparison screenshots and clipped workspace measurements', async () => {
+     for (const scene of ['inbox','editor','analytics']) {
+@@ -151,7 +213,7 @@
+           await noOverflow(page);
+           measurements.desktop[scene][mode] = await measure(page);
+           measurements.desktop[scene][mode].screenshot = 'assets/' + scene + '-' + mode + '.png';
+-          await page.screenshot({path:resolve(docs,'assets',scene+'-'+mode+'.png'),fullPage:false});
++          await page.screenshot({path:resolve(output,'assets',scene+'-'+mode+'.png'),fullPage:false});
+         } finally { await context.close(); }
+       }
+     }
+@@ -166,7 +228,7 @@
+         await noOverflow(page);
+         measurements.mobile[scene] = await measure(page);
+         measurements.mobile[scene].screenshot = 'assets/' + scene + '-mobile.png';
+-        await page.screenshot({path:resolve(docs,'assets',scene+'-mobile.png'),fullPage:false});
++        await page.screenshot({path:resolve(output,'assets',scene+'-mobile.png'),fullPage:false});
+       } finally { await context.close(); }
+     }
+   });
+@@ -177,7 +239,9 @@
+       assert.match(await page.title(),/Productive UI/);
+       await page.locator('h1').waitFor({state:'visible'});
+       const frame = page.frameLocator('#demo-frame');
+-      await frame.locator('[data-ticket]').first().waitFor({state:'visible'});
++      await frame.locator('.app-shell').waitFor({state:'visible'});
++      assert.equal(await frame.locator('[data-ticket]').count(),0);
++      await importForEmbeddedPage(page);
+       await chooseScene(page,'editor');
+       await frame.locator('#note-body').waitFor({state:'visible'});
+       const unsaved = 'An unsaved draft must survive a layout comparison.';
+@@ -203,7 +267,7 @@
+       await noOverflow(page);
+       await page.evaluate(() => window.scrollTo({top:0,left:0,behavior:'instant'}));
+       await page.evaluate(() => new Promise(requestAnimationFrame));
+-      await page.screenshot({path:resolve(docs,'assets','site.png'),fullPage:true});
++      await page.screenshot({path:resolve(output,'assets','site.png'),fullPage:true});
+     } finally { await context.close(); }
+   });
+   await test('inbox: search → reply → reload → archive → undo → reload', async () => {
+@@ -407,49 +471,45 @@
+     }
+   });
+ 
+-  await test('analytics: 7/14/30 days, summary values, missing observation, CSV export', async () => {
+-    const {context,page} = await session();
+-    try {
+-      await open(page,demoURL('analytics'));
+-      for (const range of [7,14,30]) {
++
++  await test('analytics: actual saved work drives 7/14/30 days, summaries, zero days and native CSV', async () => {
++    const {context,page}=await session();
++    try{
++      await open(page,demoURL('inbox'));
++      await page.locator('#reply-text').fill('A saved reply.\n');await page.locator('#send-reply').click();
++      await page.locator('#archive-ticket').click();await page.locator('#toast button').click();
++      await page.locator('#new-conversation').click();
++      for(const [name,value] of Object.entries({name:'Léa Martin',email:'lea@example.test',subject:'Reading day',body:'原始訊息 / Original message\n'}))await page.locator('#conversation-form [name='+name+']').fill(value);
++      await page.getByRole('button',{name:'Save conversation',exact:true}).click();
++      await chooseScene(page,'editor');
++      await page.locator('#note-body').fill('# Actual work\nSaved during this verification.\n');await page.locator('#save-note').click();
++      await chooseScene(page,'analytics');
++      const today=new Date().toISOString().slice(0,10);
++      for(const range of [7,14,30]){
+         await page.locator('#date-range').selectOption(String(range));
++        const rows=await page.locator('tbody tr').evaluateAll(es=>es.map(e=>[...e.querySelectorAll('td')].map(td=>td.textContent.trim())));
++        assert.equal(rows.length,range);assert.deepEqual(rows[0],[today,'1','1','1','2','5']);
++        assert.ok(rows.slice(1).every(row=>row.slice(1).every(value=>value==='0')));
++        const oldest=new Date(Date.parse(today+'T00:00:00Z')-(range-1)*86400000).toISOString().slice(0,10);
++        assert.equal(rows.at(-1)[0],oldest);
++        assert.deepEqual(await page.locator('.metric-value').allTextContents(),['1','1','1']);
++        const plot=await page.locator('.chart-area svg').evaluate(svg=>({
++          lines:[...svg.querySelectorAll('line')].map(e=>Number(e.getAttribute('y1'))),
++          ticks:[...svg.querySelectorAll('text')].map(e=>Number(e.textContent)).filter(Number.isFinite),
++          bars:[...svg.querySelectorAll('.chart-bar')].map(e=>({date:e.dataset.date,total:Number(e.dataset.total),y:Number(e.getAttribute('y')),height:Number(e.getAttribute('height')),title:e.textContent}))
++        }));
++        assert.equal(plot.bars.length,range);const zero=Math.max(...plot.lines),top=Math.min(...plot.lines),max=Math.max(...plot.ticks);
++        for(const bar of plot.bars){const row=rows.find(r=>r[0]===bar.date);assert.equal(bar.total,Number(row[5]));assert.ok(Math.abs(bar.y+bar.height-zero)<.01);assert.ok(Math.abs(bar.height-bar.total*(zero-top)/max)<.01);assert.ok(bar.title.includes(bar.total+' saved changes'));}
++        const event=page.waitForEvent('download');await page.getByRole('button',{name:'Export CSV',exact:true}).click();const download=await event;
++        assert.equal(download.suggestedFilename(),'stillwork-activity-'+range+'-days.csv');
++        const lines=(await readDownload(download)).trim().split('\n');
++        assert.equal(lines.length,range+1);assert.equal(lines[0],'date,conversations_created,replies_saved,documents_saved,other_changes,total_changes');
++        for(const row of rows)assert.ok(lines.includes(row.join(',')));
++        await page.locator('[data-view="table"]').click();assert.equal(await page.locator('.chart-card').isVisible(),false);
+         assert.equal(await page.locator('tbody tr').count(),range);
+-        const rows = await page.locator('tbody tr').evaluateAll(elements=>elements.map(el=>[...el.querySelectorAll('td')].map(td=>td.textContent.trim())));
+-        assert.deepEqual(rows[0],['Nov 30','124','92','20']);
+-        assert.equal(rows.at(-1)[0],'Nov '+(31-range));
+-        assert.deepEqual(rows.find(r=>r[0]==='Nov 25'),['Nov 25','67','—','—']);
+-        const sum = rows.reduce((total,row)=>total+(row[2]==='—'?0:Number(row[2])),0);
+-        assert.equal((await page.locator('.metric-value').first().innerText()).replaceAll(',',''),String(sum));
+-        await textIncludes(page,'.metric-grid',String(range-1)+' reporting days');
+-        assert.equal(await page.locator('.chart-area .chart-bar').count(),range-1);
+-        assert.equal(await page.locator('.chart-area .chart-missing').count(),1);
+-        assert.equal(await page.locator('.chart-area .chart-missing').getAttribute('data-day'),'25');
+-        assert.equal(await page.locator('.chart-area svg path').count(),0);
+-        const bars=await page.locator('.chart-bar').evaluateAll(nodes=>nodes.map(n=>({day:Number(n.dataset.day),y:Number(n.getAttribute('y')),height:Number(n.getAttribute('height')),title:n.textContent})));
+-        const zero=bars[0].y+bars[0].height,scale=bars.find(b=>b.day===30).height/92;
+-        for(const bar of bars){const value=Number(rows.find(row=>row[0]==='Nov '+bar.day)[2]);assert.ok(Math.abs(bar.y+bar.height-zero)<.01);assert.ok(Math.abs(bar.height-value*scale)<.01);assert.ok(bar.title.includes(String(value)+' resolved conversations'))}
+-        const downloadPromise = page.waitForEvent('download',{timeout:12000});
+-        await page.locator('#export-data').click();
+-        const download = await downloadPromise;
+-        assert.equal(download.suggestedFilename(),'stillwork-demo-'+range+'-days.csv');
+-        const csv = await readDownload(download);
+-        const lines = csv.trimEnd().split('\n');
+-        assert.equal(lines.length,range+1);
+-        assert.equal(lines[0],'date,incoming,resolved,first_reply_minutes');
+-        assert.equal(lines.at(-1),'2026-11-30,124,92,20');
+-        assert.equal(lines.find(line=>line.startsWith('2026-11-25,')),'2026-11-25,67,,');
+-        for (const row of rows) {
+-          const day = row[0].replace('Nov ','').padStart(2,'0');
+-          assert.ok(lines.includes(['2026-11-'+day,...row.slice(1).map(value=>value==='—'?'':value)].join(',')));
+-        }
+-        await page.locator('[data-view="table"]').click();
+-        assert.equal(await page.locator('.chart-card').isVisible(),false);
+-        assert.equal(await page.locator('tbody tr').count(),range);
+-        await page.locator('[data-view="chart"]').click();
+-        await visible(page,'.chart-card');
+-        await noOverflow(page);
++        await page.locator('[data-view="chart"]').click();await visible(page,'.chart-card');await noOverflow(page);
+       }
+-    } finally { await context.close(); }
++    }finally{await context.close();}
+   });
+   await test('mobile: inbox and editor list → detail → back; analytics controls', async () => {
+     const {context,page} = await session({width:390,height:844},false,true);
+@@ -529,7 +589,7 @@
+       await page.locator('#reply-text').evaluate(el=>el.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',ctrlKey:true,isComposing:true,bubbles:true,cancelable:true})));
+       assert.equal(await page.locator('.sent-message').count(),0);
+       await page.locator('#reply-text').press('Control+Enter');
+-      await textIncludes(page,'#toast','Reply sent');
++      await textIncludes(page,'#toast','Reply saved');
+       assert.equal(await page.locator('#inbox-filter').inputValue(),'open');
+       assert.equal(await page.locator('[data-ticket="1042"]').count(),0);
+       await textIncludes(page,'.thread-person','Leo Martin');
+@@ -563,7 +623,7 @@
+       assert.equal(await page.locator('#note-title').inputValue(),'Renamed through the keyboard');
+     }finally{await context.close();}
+   });
+-  await test('landing: mobile copy install, scene switching, reset and layout',async()=>{
++  await test('landing: mobile copy install, scene switching, example cleanup and layout',async()=>{
+     const {context,page}=await session({width:390,height:844},false,true);
+     try{
+       await context.grantPermissions(['clipboard-read','clipboard-write']);
+@@ -580,21 +640,32 @@
+         assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npx skills add "susuky/productive-ui#skill" --skill productive-ui');
+       }
+       const frame=page.frameLocator('#demo-frame');
++      await importForEmbeddedPage(page);
+       await chooseScene(page,'editor');
+       await page.waitForFunction(()=>document.querySelector('[data-scene="editor"]').getAttribute('aria-pressed')==='true');
+       assert.match(await page.locator('#open-demo').getAttribute('href'),/scene=editor/);
+       await frame.locator('[data-note="1"]').click();
+-      await frame.locator('#note-body').fill('Reset this test note.');
+-      await page.locator('#reset-preview').click();
+-      await frame.locator('[data-note="1"]').click();
+-      assert.notEqual(await frame.locator('#note-body').inputValue(),'Reset this test note.');
++      await frame.locator('#note-body').fill('Keep this original test draft.');
++      await frame.locator('#back-notes').click();
++      const workspace=await context.newPage();
++      await workspace.goto(new URL(await page.locator('#open-demo').getAttribute('href'),baseURL).href,{waitUntil:'load'});
++      await workspace.locator('.app-shell').waitFor();
++      await workspace.locator('.demo-options>summary').click();
++      await workspace.locator('#reset-data').click();
++      assert.equal(await workspace.locator('[data-note]').count(),1);
++      await workspace.locator('[data-note="1"]').click();
++      assert.equal(await workspace.locator('#note-body').inputValue(),'Keep this original test draft.');
++      await workspace.locator('#toast button').click();
++      await workspace.locator('#back-notes').click();
++      assert.equal(await workspace.locator('[data-note]').count(),6);
++      await workspace.close();
+       await noOverflow(page);
+       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+       await chooseScene(page,'inbox');
+       await headerCopy.waitFor({state:'visible'});
+       await page.waitForFunction(()=>document.querySelector('.header-install').textContent==='Install'&&document.querySelector('button[aria-label="Copy installation command"]').textContent==='Copy');
+       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+-      await page.screenshot({path:resolve(docs,'assets','site-mobile.png'),fullPage:false});
++      await page.screenshot({path:resolve(output,'assets','site-mobile.png'),fullPage:false});
+     }finally{await context.close();}
+   });
+   await test('portable meter: partially clipped and hidden rows are excluded',async()=>{
+--- a/scripts/verify-quality.mjs
++++ b/scripts/verify-quality.mjs
+@@ -6,7 +6,9 @@
+ import {auditInterface} from '../skills/productive-ui/scripts/audit-interface.mjs';
+ import {measureWorkspace} from '../skills/productive-ui/scripts/measure-workspace.mjs';
+ import {verifyMeasurementRegressions} from './verify-measurements.mjs';
+-const roots={current:resolve('docs'),baseline:resolve('.artifacts/v03-before/docs')};
++const roots={current:resolve(process.env.DEMO_DOCS_ROOT||'docs'),baseline:resolve('.artifacts/v03-before/docs')};
++const output=resolve(process.env.VERIFY_OUTPUT_DIR||'docs');
++const fixturePath=resolve('scripts/fixtures/stillwork-workspace.json');
+ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png'};
+ const server=createServer(async(req,res)=>{
+   try{
+@@ -23,6 +25,17 @@
+ const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true,args:['--disable-dev-shm-usage']});
+ const result={generatedAt:new Date().toISOString(),browser:browser.version(),checks:[],observations:[]};
+ async function check(name,task){try{await task();result.checks.push({name,status:'passed'});console.log('PASS '+name);}catch(e){result.checks.push({name,status:'failed',detail:e.message});console.log('FAIL '+name+': '+e.message);}}
++
++async function openWorkspace(page,scene,embed=true){
++  await page.goto(base+'/current/demo/index.html?scene=inbox&mode=after');
++  await page.locator('.app-shell').waitFor();
++  await page.locator('.demo-options>summary').click();
++  const chooser=page.waitForEvent('filechooser');await page.locator('#import-workspace').click();
++  await(await chooser).setFiles(fixturePath);await page.locator('#confirm-notes-import').click();
++  await page.goto(base+'/current/demo/index.html?scene='+scene+'&mode=after'+(embed?'&embed=1':''));
++  await page.locator('.app-shell').waitFor();
++}
++
+ try{
+   await verifyMeasurementRegressions(browser,check);
+   await check('auditor finds known failures and accepts readable text',async()=>{
+@@ -66,6 +79,12 @@
+         const page=await browser.newPage({viewport});
+         await page.goto(base+'/current/demo/index.html?scene='+scene+'&mode=after&embed=1');
+         await page.locator('.app-shell').waitFor();
++        const empty=await page.evaluate(auditInterface,{root:'.app-shell',minTextPx:12,targetPx:24});
++        result.observations.push({scene,viewport,state:'empty',...empty});
++        const emptyCore=empty.findings.filter(x=>['text-contrast','control-name','page-overflow'].includes(x.rule));
++        if(emptyCore.length)failures.push({scene,viewport,state:'empty',findings:emptyCore});
++        await openWorkspace(page,scene);
++        await page.locator('.app-shell').waitFor();
+         const report=await page.evaluate(auditInterface,{root:'.app-shell',minTextPx:12,targetPx:24});
+         result.observations.push({scene,viewport,...report});
+         const core = report.findings.filter(x=>['text-contrast','control-name','page-overflow'].includes(x.rule));
+@@ -79,19 +98,30 @@
+     }
+     assert.deepEqual(failures,[]);
+   });
+-  await check('Reset shares a toolbar line with the layout controls on phones',async()=>{
+-    for(const width of [320,390]){
+-      const page=await browser.newPage({viewport:{width,height:640}});
++
++  await check('workspace and install share the phone header and remain in the first frame at true 2x text',async()=>{
++    for(const width of [320,390])for(const two of [false,true]){
++      const page=await browser.newPage({viewport:{width,height:420}});
+       await page.goto(base+'/current/index.html');
+-      const mode=await page.locator('.mode-switch').boundingBox(),reset=await page.locator('#reset-preview').boundingBox();
+-      assert.ok(Math.abs((mode.y+mode.height/2)-(reset.y+reset.height/2))<8);
+-      assert.ok(reset.x+reset.width<=width);
++      let fonts=[];
++      if(two)fonts=await page.evaluate(()=>{
++        const all=[...document.querySelectorAll('*')].filter(e=>e instanceof HTMLElement);
++        const rows=all.map(e=>({e,tag:e.tagName,font:parseFloat(getComputedStyle(e).fontSize),line:getComputedStyle(e).lineHeight,appearance:getComputedStyle(e).appearance}));
++        for(const r of rows){r.e.style.setProperty('font-size',r.font*2+'px','important');if(r.line!=='normal')r.e.style.setProperty('line-height',parseFloat(r.line)*2+'px','important');}
++        return rows.map(({e,...r})=>({...r,actualFont:getComputedStyle(e).fontSize,actualLine:getComputedStyle(e).lineHeight,actualAppearance:getComputedStyle(e).appearance}));
++      });
++      const entry=await page.getByRole('link',{name:'Open workspace',exact:true}).boundingBox();
++      const install=await page.getByRole('button',{name:'Copy install command',exact:true}).boundingBox();
++      for(const box of [entry,install])assert.ok(box&&box.x>=0&&box.x+box.width<=width+1&&box.y>=0&&box.y+box.height<=420&&box.height>=44);
++      assert.ok(Math.abs((entry.y+entry.height/2)-(install.y+install.height/2))<8);
++      if(two){assert.ok(fonts.some(r=>r.tag==='HTML'));assert.ok(fonts.every(r=>Math.abs(parseFloat(r.actualFont)-r.font*2)<.02));assert.ok(fonts.every(r=>r.actualAppearance===r.appearance));}
++      result.observations.push({fixture:'first-frame-workspace-entry',viewport:{width,height:420},two,entry,install,fonts});
+       await page.close();
+     }
+   });
+   await check('mobile formatting controls keep 44px hit areas without overflow',async()=>{
+     const page=await browser.newPage({viewport:{width:320,height:568}});
+-    await page.goto(base+'/current/demo/index.html?scene=editor&mode=after&embed=1');
++    await openWorkspace(page,'editor');
+     await page.locator('[data-note]').first().click();
+     await page.locator('.notes-data-menu > summary').click();
+     const controls=[];
+@@ -105,8 +135,8 @@
+     await page.close();
+   });
+ }finally{
+-  await mkdir('docs/assets',{recursive:true});
+-  await writeFile('docs/quality-checks.json',JSON.stringify(result,null,2)+'\n');
++  await mkdir(output,{recursive:true});
++  await writeFile(resolve(output,'quality-checks.json'),JSON.stringify(result,null,2)+'\n');
+   await browser.close();await new Promise(ok=>server.close(ok));
+ }
+ console.log(JSON.stringify({passed:result.checks.filter(x=>x.status==='passed').length,failed:result.checks.filter(x=>x.status==='failed').length}));
+--- /dev/null
++++ b/scripts/fixtures/stillwork-workspace.json
+@@ -0,0 +1,213 @@
++{
++  "app": "stillwork-workspace",
++  "version": 1,
++  "exportedAt": "2026-12-05T19:44:07.545Z",
++  "workspace": {
++    "tickets": [
++      {
++        "id": 1042,
++        "name": "Maya Chen",
++        "email": "maya@example.com",
++        "time": "3m",
++        "subject": "Can we move the launch date?",
++        "preview": "The team would love a few extra days to review.",
++        "body": "Hi Alex,\n\nWe finished the first round of testing. The workspace feels great, and the team would love a few extra days to review the import flow.\n\nCould we move the launch from Thursday to Monday? That would give us time to check the last few edge cases together.\n\nThanks,\nMaya",
++        "status": "open",
++        "color": "purple",
++        "replies": [],
++        "draft": ""
++      },
++      {
++        "id": 1041,
++        "name": "Leo Martin",
++        "email": "leo@example.com",
++        "time": "12m",
++        "subject": "A quick question about exports",
++        "preview": "Does the CSV include archived records too?",
++        "body": "Hi Alex,\n\nI am putting together our monthly report. Does the CSV export include archived records, or just the items in the current view?\n\nI need both for the finance team.\n\nThanks,\nLeo",
++        "status": "open",
++        "color": "orange",
++        "replies": [],
++        "draft": ""
++      },
++      {
++        "id": 1040,
++        "name": "Priya Shah",
++        "email": "priya@example.com",
++        "time": "24m",
++        "subject": "The new workspace is ready",
++        "preview": "Everything is set up for our Monday onboarding.",
++        "body": "Hi Alex,\n\nThe new workspace is ready and everyone has accepted their invitation. We are looking forward to the onboarding session on Monday.\n\nIs there anything you would like us to prepare?\n\nPriya",
++        "status": "waiting",
++        "color": "green",
++        "replies": [],
++        "draft": ""
++      },
++      {
++        "id": 1039,
++        "name": "Noah Wilson",
++        "email": "noah@example.com",
++        "time": "38m",
++        "subject": "Keyboard shortcut for search",
++        "preview": "Is there a way to jump directly to search?",
++        "body": "Hi,\n\nI spend a lot of time moving between projects. Is there a keyboard shortcut to focus search from anywhere in the app?\n\nNoah",
++        "status": "open",
++        "color": "blue",
++        "replies": [],
++        "draft": ""
++      },
++      {
++        "id": 1038,
++        "name": "Sofia Rossi",
++        "email": "sofia@example.com",
++        "time": "51m",
++        "subject": "Invoice details for November",
++        "preview": "Could you update the billing contact?",
++        "body": "Hi Alex,\n\nCould you update the billing contact for the November invoice? We now use accounts@example.com for all invoices.\n\nThank you,\nSofia",
++        "status": "waiting",
++        "color": "purple",
++        "replies": [],
++        "draft": ""
++      },
++      {
++        "id": 1037,
++        "name": "Ethan Park",
++        "email": "ethan@example.com",
++        "time": "1h",
++        "subject": "Import finished successfully",
++        "preview": "All 240 records came through. Thank you!",
++        "body": "Hi Alex,\n\nThe import finished and all 240 records came through with their attachments. Thank you for the quick help yesterday.\n\nEthan",
++        "status": "open",
++        "color": "green",
++        "replies": [],
++        "draft": ""
++      },
++      {
++        "id": 1036,
++        "name": "Amara Okafor",
++        "email": "amara@example.com",
++        "time": "1h",
++        "subject": "Feedback on the mobile view",
++        "preview": "The message composer is much easier to find.",
++        "body": "Hi,\n\nI tried the new mobile layout this morning. The message composer is much easier to find now. It would be useful to keep my draft when I switch tickets.\n\nAmara",
++        "status": "open",
++        "color": "orange",
++        "replies": [],
++        "draft": ""
++      },
++      {
++        "id": 1035,
++        "name": "Oliver Lee",
++        "email": "oliver@example.com",
++        "time": "2h",
++        "subject": "Sharing a saved report",
++        "preview": "Can I send the same view to the whole team?",
++        "body": "Hi Alex,\n\nI have a saved report with a few custom filters. Can I share that exact view with the rest of the team?\n\nOliver",
++        "status": "waiting",
++        "color": "blue",
++        "replies": [],
++        "draft": ""
++      },
++      {
++        "id": 1034,
++        "name": "Isabella Garcia",
++        "email": "isabella@example.com",
++        "time": "2h",
++        "subject": "A small change to our plan",
++        "preview": "We would like to add two more seats.",
++        "body": "Hello,\n\nWe have two new teammates joining next week and would like to add two seats to our current plan. What is the easiest way to do that?\n\nIsabella",
++        "status": "open",
++        "color": "purple",
++        "replies": [],
++        "draft": ""
++      },
++      {
++        "id": 1033,
++        "name": "Lucas Brown",
++        "email": "lucas@example.com",
++        "time": "3h",
++        "subject": "Thanks for sorting that out",
++        "preview": "The data looks right after the refresh.",
++        "body": "Hi Alex,\n\nThe dashboard data looks right after the refresh. Everything matches the numbers in our export now.\n\nThanks again,\nLucas",
++        "status": "open",
++        "color": "green",
++        "replies": [],
++        "draft": ""
++      },
++      {
++        "id": 1032,
++        "name": "Ava Thompson",
++        "email": "ava@example.com",
++        "time": "3h",
++        "subject": "Setting up our first project",
++        "preview": "We have a few questions about the workflow.",
++        "body": "Hi Alex,\n\nWe are setting up our first project and have a few questions about how statuses work across the team. Could we walk through an example together?\n\nAva",
++        "status": "waiting",
++        "color": "orange",
++        "replies": [],
++        "draft": ""
++      },
++      {
++        "id": 1031,
++        "name": "James Kim",
++        "email": "james@example.com",
++        "time": "4h",
++        "subject": "Keeping our notes in sync",
++        "preview": "Our team switches between desktop and mobile.",
++        "body": "Hi Alex,\n\nOur team switches between desktop and mobile during the day. How do we know when a note has finished syncing?\n\nJames",
++        "status": "open",
++        "color": "blue",
++        "replies": [],
++        "draft": ""
++      }
++    ],
++    "notes": [
++      {
++        "id": 1,
++        "title": "A quieter workspace",
++        "body": "# The goal\n\nHelp people finish the work they opened the app to do. Give their content the clearest space on the screen.\n\n# What changes\n\nKeep the page title, search, and primary action together. Move occasional actions into the places where they belong.\n\nRemove the subtitle that repeats the title. Let alignment and spacing show what belongs together.\n\n# Everyday interactions\n\nMake common actions feel immediate. Keep drafts when people switch views. Let them undo an accidental archive.\n\nUse a visible label for an unfamiliar action. Keep keyboard focus easy to follow.\n\n# Ready to ship\n\nOpen the app at a narrow width. Create something, edit it, save it, and reopen it. Try the same task with the keyboard.\n\nThe finished screen should feel calm because every element has a job.",
++        "time": "Edited just now"
++      },
++      {
++        "id": 2,
++        "title": "Customer interview notes",
++        "body": "# What we heard\n\nPeople switch between the inbox and their notes several times an hour. They want the selected conversation to stay in place when they return.\n\n# Useful details\n\nShow the sender and subject together. Keep the latest reply readable without opening another panel.\n\n# Next session\n\nAsk someone to find an old conversation and send a reply on their phone.",
++        "time": "Edited 20 min ago"
++      },
++      {
++        "id": 3,
++        "title": "Release checklist",
++        "body": "# Before release\n\n- Open every navigation destination.\n- Complete the main task with a keyboard.\n- Save an edit and reload the page.\n- Check empty results and a long title.\n- Keep the composer visible on a small screen.\n\n# Screenshots\n\nUse the same viewport and data for the comparison.\n\n# Publish\n\nExplain the useful change in one sentence. Include a working example.",
++        "time": "Edited 1 hour ago"
++      },
++      {
++        "id": 4,
++        "title": "Inbox improvements",
++        "body": "# Find the next reply\n\nShow open conversations first, with a short subject and preview. Keep the filter next to search.\n\n# Keep the flow\n\nAfter archiving, move to the next conversation. Offer Undo in the confirmation.\n\n# Drafts\n\nKeep a separate draft for each conversation.",
++        "time": "Edited yesterday"
++      },
++      {
++        "id": 5,
++        "title": "Chart decisions",
++        "body": "# Meaning first\n\nGive the chart a clear unit and date range. Leave a gap where data is missing.\n\n# Table view\n\nKeep the same date range in the table. Show missing observations as a dash.\n\n# Readable on mobile\n\nReduce tick labels while keeping the data points.",
++        "time": "Edited yesterday"
++      },
++      {
++        "id": 6,
++        "title": "Design tokens",
++        "body": "# Color\n\nUse one accent for the selected item and primary action.\n\n# Type\n\nUse a familiar system font. Reserve the largest type for the document itself.\n\n# Spacing\n\nUse tighter spacing for related controls and larger gaps between separate tasks.",
++        "time": "Edited 2 days ago"
++      }
++    ],
++    "noteDrafts": [],
++    "noteOrder": [
++      1,
++      2,
++      3,
++      4,
++      5,
++      6
++    ],
++    "selectedNote": 1
++  }
++}
+\ No newline at end of file
