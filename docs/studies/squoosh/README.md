@@ -1,5 +1,14 @@
 # Squoosh: make image comparison easier without replacing the design
 
+## Current: iteration 7
+
+[The current refinement](v08/iteration-7/README.md) keeps a useful photograph visible while editing on a short phone. At **320 × 360**, the actual image grows from **47.8 × 32.0** to **203.2 × 136.0 px** with both 44 px size inputs and both downloads reachable. At **390 × 400**, it grows from **83.7 × 56.0** to **262.9 × 176.0 px**.
+
+The first-install offline notice overlaps no sample labels. **13 behavior checks**, **12 audited states with zero findings**, actual decoded WebP downloads, manual camera preservation and unlocked-aspect resize transitions pass. [Twelve matched pairs](v08/iteration-7/comparison.json) and failed candidates remain available.
+
+Earlier iteration records follow; their original measurements and judgments remain unchanged.
+
+
 [Upstream application](https://squoosh.app/) · [Upstream source](https://github.com/GoogleChromeLabs/squoosh) · [Applied patch](refinement.patch) · [Browser results](evidence/results.json) · [Repeatable test](verify.mjs)
 
 An applied external-product study for Productive UI v0.6.0. The working brief was to make comparison of an original and compressed image easy on a phone while keeping Squoosh's successful design. This is a direct implementation and evaluation, not a fresh-agent Arena run. The upstream source is fixed at revision `e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3` (Apache-2.0; [license](UPSTREAM-LICENSE.txt)).

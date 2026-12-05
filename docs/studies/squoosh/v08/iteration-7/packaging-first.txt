@@ -1,0 +1,4 @@
+Product replay passed: 13 checks, 12 audits, 3 decoded downloads.
+Packaging failed in package.py line 32: old=a.read_text() if a.exists() else ''.
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte.
+Corrected by comparing bytes first; unchanged image assets are skipped before decoding.

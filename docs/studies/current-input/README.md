@@ -1,5 +1,10 @@
 # Current shipping input: three ordinary briefs
 
+## Current refinements
+
+[Operate the current versions](https://susuky.github.io/productive-ui/studies/current-input/). The initial cold review scored coffee **92**, queue **85**, and MEND **93**. Their original apps and judgments stay frozen. The later [matched refinement report](../../reviews/v08/ordinary-refinement-1/README.md) records the actual filter, enlarged-text, partial-draft, title-discovery and cover-context repairs, including retained failed probes. The refined queue also passes the unchanged evaluator **11/11**.
+
+
 [Open the three working products](https://susuky.github.io/productive-ui/studies/current-input/).
 
 Three separate fresh builder contexts received the frozen shipping skill and a plain-language task: new product, existing product, and continuation. Each retained its original task, complete input, source, elapsed time, rendered alternatives, intervention history and exercised outcomes. Independent reviewers operate the products before reading the author reports.

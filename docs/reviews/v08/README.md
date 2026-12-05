@@ -1,6 +1,16 @@
 # v0.8 review and iteration record
 
-**The latest adoption review chooses Productive UI as the default for its operated web workflows and retains specialized skills.** Four earlier complete broad reviews answer No / No / Yes: retain other UI/UX skills, ordinary-brief quality remains uneven, and consequential autonomous follow-ups preserve entered work. Review 5 ranks Productive UI visual/task queue continuation 1 first for visual craft and task clarity among thirteen anonymous candidates, and scores its actual workflow 90/100. Review 4 remains partial. The latest fresh daily-product review scores Atlas iteration 11 at 82 and Kanso iteration 10 at 78 in its broader HRV/research scope; it would use both daily. The earlier review retains Atlas 10 at 94 and Kanso 9 at 86 in its recorded scope. Every score below names the artifact actually inspected.
+**The latest completed ordinary-request review scores coffee notes 92, release queue 85 and MEND continuation 93.** It chooses Productive UI as a general product-UI default, keeps specialized skills, accepts the operated coffee and planner scope as world-class, and confirms autonomous improvement in MEND. The latest completed daily-product review scores Atlas 13 at 76 and Kanso 11 at 83; its consequential findings led to the separately deployed Atlas 14 and Kanso 12 repairs. All original scores remain attached to their reviewed versions.
+
+## Most recent frozen observations and subsequent work
+
+| Independent review | Version actually operated | Original judgment | Subsequent implementation |
+|---|---|---|---|
+| [Ordinary requests 10](ordinary-current-cold-10/review.md) | First delivered coffee, queue and MEND continuation | 92 / 85 / 93; sole-skill No, consistently world-class across all three No, autonomous follow-up Yes | [Separate refinement 1](ordinary-refinement-1/README.md): filtering, text enlargement, feedback, drafts, title discovery and cover context. |
+| [Daily products 9](daily-products-cold-9/review.md) | Atlas 13 and Kanso 11 | 76 / 83; world-class verdict No in the operated scope | [Atlas 14](../../cases/products/atlas/v08/iteration-14/README.md) partial-write truth and recovery; [Kanso 12](../../cases/products/kanso/v08/iteration-12/README.md) semantic return and readable canvas selection. |
+| [Mature products 10](polish-cold-10/review.md) | MEND ninth and Squoosh sixth | 96 / 94; MEND scope Yes; Squoosh short-height scope No | [MEND refinement 1](ordinary-refinement-1/README.md) and [Squoosh 7](../../studies/squoosh/v08/iteration-7/README.md) actual matched repairs. |
+
+Three new fresh-context reviewers operate the current products before inspecting source or earlier implementation notes. Their new verdicts will be appended when their actual tasks and first judgments are complete. The table above is the completed record, not a predicted score.
 
 ## Acceptance questions
 

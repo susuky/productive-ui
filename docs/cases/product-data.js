@@ -5,8 +5,116 @@ export const cases = [
     "report": "products/atlas/v08/README.md",
     "task": "Continue today’s workout. Read the night behind it.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "v0.8 iterations 1–13; current public main and preview build",
+    "afterCommit": "v0.8 iterations 1–14; current public main and preview build",
     "views": [
+      {
+        "id": "recovery-28-1440-14",
+        "label": "Recovery · 28 · day comparison · 1440",
+        "width": 1440,
+        "height": 900,
+        "description": "Iteration 14: same synthetic workout, date, readings, viewport and visible actions; independent fresh accounts. Save preserves 4 recorded and 8 planned sets. History/statistics derive from the recorded rows.",
+        "before": "products/atlas/v08/iteration-14/before/recovery-28-1440.png",
+        "after": "products/atlas/v08/iteration-14/after/recovery-28-1440.png"
+      },
+      {
+        "id": "recovery-28-320-14",
+        "label": "Recovery · 28 · day comparison · 320",
+        "width": 320,
+        "height": 568,
+        "description": "Iteration 14: same synthetic workout, date, readings, viewport and visible actions; independent fresh accounts. Save preserves 4 recorded and 8 planned sets. History/statistics derive from the recorded rows.",
+        "before": "products/atlas/v08/iteration-14/before/recovery-28-320.png",
+        "after": "products/atlas/v08/iteration-14/after/recovery-28-320.png"
+      },
+      {
+        "id": "recovery-28-390-14",
+        "label": "Recovery · 28 · day comparison · 390",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 14: same synthetic workout, date, readings, viewport and visible actions; independent fresh accounts. Save preserves 4 recorded and 8 planned sets. History/statistics derive from the recorded rows.",
+        "before": "products/atlas/v08/iteration-14/before/recovery-28-390.png",
+        "after": "products/atlas/v08/iteration-14/after/recovery-28-390.png"
+      },
+      {
+        "id": "recovery-7-1440-14",
+        "label": "Recovery · 7 · day comparison · 1440",
+        "width": 1440,
+        "height": 900,
+        "description": "Iteration 14: same synthetic workout, date, readings, viewport and visible actions; independent fresh accounts. Save preserves 4 recorded and 8 planned sets. History/statistics derive from the recorded rows.",
+        "before": "products/atlas/v08/iteration-14/before/recovery-7-1440.png",
+        "after": "products/atlas/v08/iteration-14/after/recovery-7-1440.png"
+      },
+      {
+        "id": "recovery-7-320-14",
+        "label": "Recovery · 7 · day comparison · 320",
+        "width": 320,
+        "height": 568,
+        "description": "Iteration 14: same synthetic workout, date, readings, viewport and visible actions; independent fresh accounts. Save preserves 4 recorded and 8 planned sets. History/statistics derive from the recorded rows.",
+        "before": "products/atlas/v08/iteration-14/before/recovery-7-320.png",
+        "after": "products/atlas/v08/iteration-14/after/recovery-7-320.png"
+      },
+      {
+        "id": "recovery-7-390-14",
+        "label": "Recovery · 7 · day comparison · 390",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 14: same synthetic workout, date, readings, viewport and visible actions; independent fresh accounts. Save preserves 4 recorded and 8 planned sets. History/statistics derive from the recorded rows.",
+        "before": "products/atlas/v08/iteration-14/before/recovery-7-390.png",
+        "after": "products/atlas/v08/iteration-14/after/recovery-7-390.png"
+      },
+      {
+        "id": "training-four-recorded-390-14",
+        "label": "Four recorded sets · 390",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 14: same synthetic workout, date, readings, viewport and visible actions; independent fresh accounts. Save preserves 4 recorded and 8 planned sets. History/statistics derive from the recorded rows.",
+        "before": "products/atlas/v08/iteration-14/before/training-four-recorded-390.png",
+        "after": "products/atlas/v08/iteration-14/after/training-four-recorded-390.png"
+      },
+      {
+        "id": "training-history-390-14",
+        "label": "Saved history · 390",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 14: same synthetic workout, date, readings, viewport and visible actions; independent fresh accounts. Save preserves 4 recorded and 8 planned sets. History/statistics derive from the recorded rows.",
+        "before": "products/atlas/v08/iteration-14/before/training-history-390.png",
+        "after": "products/atlas/v08/iteration-14/after/training-history-390.png"
+      },
+      {
+        "id": "training-reopened-1440-14",
+        "label": "Reopened workout · 1440",
+        "width": 1440,
+        "height": 900,
+        "description": "Iteration 14: same synthetic workout, date, readings, viewport and visible actions; independent fresh accounts. Save preserves 4 recorded and 8 planned sets. History/statistics derive from the recorded rows.",
+        "before": "products/atlas/v08/iteration-14/before/training-reopened-1440.png",
+        "after": "products/atlas/v08/iteration-14/after/training-reopened-1440.png"
+      },
+      {
+        "id": "training-reopened-320-14",
+        "label": "Reopened workout · 320",
+        "width": 320,
+        "height": 568,
+        "description": "Iteration 14: same synthetic workout, date, readings, viewport and visible actions; independent fresh accounts. Save preserves 4 recorded and 8 planned sets. History/statistics derive from the recorded rows.",
+        "before": "products/atlas/v08/iteration-14/before/training-reopened-320.png",
+        "after": "products/atlas/v08/iteration-14/after/training-reopened-320.png"
+      },
+      {
+        "id": "training-reopened-390-14",
+        "label": "Reopened workout · 390",
+        "width": 390,
+        "height": 640,
+        "description": "Iteration 14: same synthetic workout, date, readings, viewport and visible actions; independent fresh accounts. Save preserves 4 recorded and 8 planned sets. History/statistics derive from the recorded rows.",
+        "before": "products/atlas/v08/iteration-14/before/training-reopened-390.png",
+        "after": "products/atlas/v08/iteration-14/after/training-reopened-390.png"
+      },
+      {
+        "id": "training-statistics-1440-14",
+        "label": "Same · day totals · 1440",
+        "width": 1440,
+        "height": 900,
+        "description": "Iteration 14: same synthetic workout, date, readings, viewport and visible actions; independent fresh accounts. Save preserves 4 recorded and 8 planned sets. History/statistics derive from the recorded rows.",
+        "before": "products/atlas/v08/iteration-14/before/training-statistics-1440.png",
+        "after": "products/atlas/v08/iteration-14/after/training-statistics-1440.png"
+      },
       {
         "id": "today-narrow-13",
         "label": "Quiet Today header · 320 px",
@@ -361,6 +469,7 @@ export const cases = [
     ],
     "capture": "Each view pairs the same synthetic records, selected day, route, clock, locale and viewport. The latest views use the actual saved one-third lower HRV chart; earlier matched groups retain their own original fixture.",
     "changes": [
+      "Whole-workout Save keeps 4 actually recorded sets and 8 planned sets distinct through reload, history and statistics. Narrow recovery summaries give the chart more height, with an adjacent 28-day mean/change explanation.",
       "A searchable catalog finds the desired metric directly. At 320 px, the expanded list is 378.59 px instead of 738 px; Today retains two primary header actions and the existing device routes.",
       "Applied custom dates collapse back into the comparison. At 390 × 640, its chart moves from zero visible plot height to the full 180 px after source return and reload.",
       "Recovery score, HRV, resting heart rate and sleep share the first frame; the same readings need no extra scrolling at 390 or 320 px.",
@@ -369,6 +478,7 @@ export const cases = [
       "Today follows the next pending exercise. Completed sets, exact values, source dates, custom ranges, layout order, widths and visibility persist across return and immediate reload."
     ],
     "checks": [
+      "Iteration 14: 72/72 related regressions; actual storage-failure/retry, partial save/reload/history/statistics, custom-range/source return and device access pass. Typecheck/build, normal deployment and public assets pass.",
       "Iteration 13: 9 actual affected flows, 2 audited states with zero findings, identical six-card rectangles in normal/editing views, and immediate selection/layout reloads. Typecheck/build and public page/assets pass.",
       "Iteration 12: 9 affected flows and 4 matched context checks pass; 7 audited states have zero findings. Period summaries match the actual 7/30-day calculation, selected raw values persist, and the public page and assets return HTTP 200.",
       "Iteration 11: 22 context checks, 3/3 immediate layout reloads, 3/3 exact record reloads, 12/12 daily observations and 10 recording unit tests pass. Public origin serves the final asset; typecheck/build pass.",
@@ -384,10 +494,14 @@ export const cases = [
       "Twenty iteration-5 journeys retain the exact original workout while testing focused short-height entry, completed-set reopening and preference restoration."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "Thirteen applied iterations preserve original matched evidence, independent verdicts and subsequent actual repairs.",
+    "iteration": "Fourteen applied iterations preserve original matched evidence, independent verdicts and subsequent actual repairs.",
     "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
     "review": "Independent inspection records are kept beside subsequent repair evidence. Reviewers receive the running product and tasks before implementation notes.",
     "evidence": [
+      {
+        "label": "Partial workout truth, recovery context and deployed verification",
+        "href": "products/atlas/v08/iteration-14/README.md"
+      },
       {
         "label": "Searchable metrics, recognizable adjustment and narrow header",
         "href": "products/atlas/v08/iteration-13/README.md"
@@ -462,8 +576,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "phone": "custom-range-12",
-      "desktop": "layout-edit-13"
+      "desktop": "recovery-28-1440-14",
+      "phone": "training-reopened-390-14"
     }
   },
   {
@@ -472,8 +586,71 @@ export const cases = [
     "report": "products/kanso/v08/README.md",
     "task": "Find a useful idea. Return exactly where you left it.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "v0.8 iterations 1–11; normal production deployment with original data mount",
+    "afterCommit": "v0.8 iterations 1–12; normal production deployment with original data mount",
     "views": [
+      {
+        "id": "reading-and-canvas-1-12",
+        "label": "Edited chapter after breadcrumb and app Back",
+        "width": 1440,
+        "height": 900,
+        "description": "iteration-12/fixture.mjs; independent fresh private data and the same fictional source content and actions. Generated element IDs differ between independent runs; each run checks preservation of its original IDs and geometry.",
+        "before": "products/kanso/v08/iteration-12/evidence/before-history-deep-edit-app-back-1440x900.png",
+        "after": "products/kanso/v08/iteration-12/evidence/release-history-deep-edit-app-back-1440x900.png"
+      },
+      {
+        "id": "reading-and-canvas-2-12",
+        "label": "Semantic reading return at 320 px",
+        "width": 320,
+        "height": 568,
+        "description": "iteration-12/fixture.mjs; independent fresh private data and the same fictional source content and actions. Generated element IDs differ between independent runs; each run checks preservation of its original IDs and geometry.",
+        "before": "products/kanso/v08/iteration-12/evidence/before-history-cross-width-return-320x568.png",
+        "after": "products/kanso/v08/iteration-12/evidence/release-history-cross-width-return-320x568.png"
+      },
+      {
+        "id": "reading-and-canvas-3-12",
+        "label": "Semantic reading return in a short viewport",
+        "width": 390,
+        "height": 360,
+        "description": "iteration-12/fixture.mjs; independent fresh private data and the same fictional source content and actions. Generated element IDs differ between independent runs; each run checks preservation of its original IDs and geometry.",
+        "before": "products/kanso/v08/iteration-12/evidence/before-history-cross-width-return-390x360.png",
+        "after": "products/kanso/v08/iteration-12/evidence/release-history-cross-width-return-390x360.png"
+      },
+      {
+        "id": "reading-and-canvas-4-12",
+        "label": "Stable canvas toolbar after selecting a source",
+        "width": 1440,
+        "height": 900,
+        "description": "iteration-12/fixture.mjs; independent fresh private data and the same fictional source content and actions. Generated element IDs differ between independent runs; each run checks preservation of its original IDs and geometry.",
+        "before": "products/kanso/v08/iteration-12/evidence/before-canvas-toolbar-selected-1440x900.png",
+        "after": "products/kanso/v08/iteration-12/evidence/release-canvas-toolbar-selected-1440x900.png"
+      },
+      {
+        "id": "reading-and-canvas-5-12",
+        "label": "Two-source overview at 390 px",
+        "width": 390,
+        "height": 640,
+        "description": "iteration-12/fixture.mjs; independent fresh private data and the same fictional source content and actions. Generated element IDs differ between independent runs; each run checks preservation of its original IDs and geometry.",
+        "before": "products/kanso/v08/iteration-12/evidence/before-canvas-fit-390x640.png",
+        "after": "products/kanso/v08/iteration-12/evidence/release-canvas-fit-390x640.png"
+      },
+      {
+        "id": "reading-and-canvas-6-12",
+        "label": "Selected source reading at 320 px",
+        "width": 320,
+        "height": 568,
+        "description": "iteration-12/fixture.mjs; independent fresh private data and the same fictional source content and actions. Generated element IDs differ between independent runs; each run checks preservation of its original IDs and geometry. The after view applies the explicit selected-card reading action.",
+        "before": "products/kanso/v08/iteration-12/evidence/before-canvas-selected-320x568.png",
+        "after": "products/kanso/v08/iteration-12/evidence/release-canvas-reading-320x568.png"
+      },
+      {
+        "id": "reading-and-canvas-7-12",
+        "label": "Selected source reading in a short viewport",
+        "width": 390,
+        "height": 360,
+        "description": "iteration-12/fixture.mjs; independent fresh private data and the same fictional source content and actions. Generated element IDs differ between independent runs; each run checks preservation of its original IDs and geometry. The after view applies the explicit selected-card reading action.",
+        "before": "products/kanso/v08/iteration-12/evidence/before-canvas-selected-390x360.png",
+        "after": "products/kanso/v08/iteration-12/evidence/release-canvas-reading-390x360.png"
+      },
       {
         "id": "typed-evidence-11",
         "label": "Structured database evidence",
@@ -891,6 +1068,7 @@ export const cases = [
     ],
     "capture": "Every view compares the same source notes, fonts, locale, clock, state and viewport within its matched group. Latest writing views use the same 45-section note and single-device state. Earlier fourteen-note exploration comparisons remain available.",
     "changes": [
+      "Deep edits return to the actual paragraph through breadcrumb, app/browser history and reload. Stable canvas tools stay in place; an explicit selected-card reading view provides 14.4–16 px source text on phones without changing card geometry.",
       "Related evidence renders database field names and typed values; drawing controls stay inside the available canvas from opening. Empty progress metadata uses the existing property entry and research actions lead the existing More menu.",
       "Long notes expose chapter search in one existing-toolbar activation; selecting a heading closes the overlay and puts focus on the actual text.",
       "Source cards retain their original positions and manual resizing, with 23 px titles, 17 px section headings and 16 px body text at 24 px line height.",
@@ -900,6 +1078,7 @@ export const cases = [
       "Search, notebook choices, long-document reading position, manual pan, source links, exact card geometry and original note content retain their context."
     ],
     "checks": [
+      "Iteration 12: 21/21 current workflows, 10/10 history/viewport routes, 23/23 preservation checks and 11/11 new reading regressions. Typecheck/build, healthy normal deployment and original data mount verified.",
       "Iteration 11: 23 actual browser workflow observations and 7 graph tests pass; no runtime errors. Same card geometry, manual viewport, source edits/return, keyboard controls and saved arrow persist; build/typecheck and deployed health/login-ready pass.",
       "Iteration 10: reading/card groups 34/34, 16/16, 21/21 and 20/20; supplemental keyboard/graph/navigation groups 17/17. Normal production build, typecheck and deployment pass.",
       "Iteration 9: matched daily replay 14/21 → 21/21; caret, selection, reading, camera and source-return preservation 20/20. Production API/container healthy with the existing data mount.",
@@ -913,10 +1092,14 @@ export const cases = [
       "Canvas/caret iteration 7: 59/59 checks versus 45/59 on its preserved baseline, with original selected-card continuity retained."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "Eleven applied iterations preserve original captures, independent reviews, real failure probes and subsequent fixes.",
+    "iteration": "Twelve applied iterations preserve original captures, independent reviews, real failure probes and subsequent fixes.",
     "method": "The original baseline and new production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
     "review": "Cold reviewers use a separate synthetic writing account and inspect the initial frame before reading implementation notes. Their observations and repairs remain separate.",
     "evidence": [
+      {
+        "label": "Semantic reading return and selected-card reading",
+        "href": "products/kanso/v08/iteration-12/README.md"
+      },
       {
         "label": "Typed evidence, contained drawing controls and research polish",
         "href": "products/kanso/v08/iteration-11/README.md"
@@ -987,8 +1170,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "reading-meta-11",
-      "phone": "home-narrow-11"
+      "desktop": "reading-and-canvas-1-12",
+      "phone": "reading-and-canvas-6-12"
     }
   },
   {

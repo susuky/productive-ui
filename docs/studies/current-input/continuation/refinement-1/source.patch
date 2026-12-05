@@ -1,0 +1,156 @@
+diff --git a/docs/studies/current-input/continuation/app/assets/app.js b/docs/studies/current-input/continuation/refinement-1/app/assets/app.js
+index 161ad0e..89fef76 100644
+--- a/docs/studies/current-input/continuation/app/assets/app.js
++++ b/docs/studies/current-input/continuation/refinement-1/app/assets/app.js
+@@ -97,7 +97,7 @@ function availability(){
+ function choices(){
+   const checked=[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value);
+   const orig=sessions.find(s=>s.id===selected);
+-  const ids=$('#volunteer-options').children.length?checked:orig.volunteers;
++  const ids=$('#volunteer-options').children.length?checked:(sessionDrafts.get(selected)?.volunteers||orig.volunteers);
+   const draft={...orig,start:$('#start').value,end:$('#end').value},issue=timeIssue(draft);
+   $('#volunteer-options').innerHTML=PEOPLE.map(p=>{
+     const busy=issue?[]:sessions.filter(s=>s.id!==selected&&s.volunteers.includes(p.id)&&draft.start<s.end&&s.start<draft.end);
+@@ -105,10 +105,24 @@ function choices(){
+   }).join('');
+   availability();
+ }
++const sessionDrafts=new Map();
++try{for(const [id,draft] of JSON.parse(sessionStorage.getItem('mend-session-drafts-v1')||'[]'))sessionDrafts.set(id,draft)}catch{}
++function storeSessionDrafts(){
++  try{sessionStorage.setItem('mend-session-drafts-v1',JSON.stringify([...sessionDrafts]));return true}
++  catch{return false}
++}
++function rememberEditorDraft(){
++  if(!selected)return;
++  const draft=Object.fromEntries(['title','station','start','end','notes'].map(name=>[name,$('#'+name).value]));
++  draft.volunteers=[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value);
++  sessionDrafts.set(selected,draft);
++  if(!storeSessionDrafts())$('#form-message').textContent='Draft kept here. This device could not store it for a reload.';
++}
+ function openEditor(id){
+-  selected=id;const s=sessions.find(s=>s.id===id);
++  selected=id;const saved=sessions.find(s=>s.id===id),s={...saved,...sessionDrafts.get(id)};
++  if(noteDrafts.has(id))s.notes=noteDrafts.get(id);
+   for(const name of ['title','station','start','end','notes'])$('#'+name).value=s[name];
+-  $('#editor-heading').textContent=s.title;$('#editor-heading').tabIndex=-1;
++  $('#edit-session-name span').textContent=s.title;$('#editor-heading').tabIndex=-1;
+   $('#editor-kicker').textContent=s.station;
+   $('#session-details').open=false;
+   const titleField=$('#title').closest('label');
+@@ -119,17 +133,24 @@ function openEditor(id){
+   const titleHeight=$('#editor-heading').getBoundingClientRect().height;
+   const titleLine=parseFloat(getComputedStyle($('#editor-heading')).lineHeight);
+   if(titleHeight>titleLine*2.1){
+-    $('#editor-heading').textContent='Edit session';
++    $('#edit-session-name span').textContent='Edit session';
+     $('.form-body').prepend(titleField);
+     $('#title').style.height='auto';
+     $('#title').style.height=$('#title').scrollHeight+'px';
+   }
+   $('.form-body').scrollTop=0;$('#editor-heading').focus();
+ }
++$('#session-form').addEventListener('input',rememberEditorDraft);
++$('#session-form').addEventListener('change',rememberEditorDraft);
++$('#edit-session-name').onclick=()=>{
++  const field=$('#title');
++  if(field.closest('#session-details'))$('#session-details').open=true;
++  field.focus();field.select();field.scrollIntoView({block:'center'});
++};
+ $('#use-slot').addEventListener('click',e=>{
+   const button=e.target.closest('#use-slot');if(!button)return;
+   $('#start').value=button.dataset.start;$('#end').value=button.dataset.end;
+-  choices();$('#start').focus();
++  choices();rememberEditorDraft();$('#start').focus();
+ });
+ $('#volunteer-options').addEventListener('change',availability);
+ $('#session-form').addEventListener('invalid',e=>{
+@@ -140,7 +161,7 @@ function focusSessionAction(id){
+   const target=document.querySelector('[data-edit="'+id+'"]')||document.querySelector('#sessions [data-edit]')||(!$('#empty').hidden?$('#clear-filter'):$('#filter'));
+   target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});
+ }
+-function closeEditor(){$('#editor').close();focusSessionAction(selected)}
++function closeEditor(keepDraft=true){if(keepDraft)rememberEditorDraft();$('#editor').close();focusSessionAction(selected)}
+ $('#filter').insertAdjacentHTML('beforeend',PEOPLE.map(p=>`<option value="${p.id}">${p.name}</option>`).join(''));if(PEOPLE.some(p=>p.id===viewParams.get('volunteer')))$('#filter').value=viewParams.get('volunteer');
+ $('#filter').addEventListener('change',()=>{rememberView();render()});
+ $('#conflict-filter').onclick=()=>{overlapsOnly=!overlapsOnly;rememberView();render()};
+@@ -160,8 +181,8 @@ $('#sessions').addEventListener('click',e=>{
+   }
+   const b=e.target.closest('[data-edit]');
+   if(b)openEditor(b.dataset.edit);
+-});$('#close-editor').onclick=closeEditor;$('#cancel-edit').onclick=closeEditor;$('#editor').addEventListener('cancel',()=>setTimeout(()=>focusSessionAction(selected),0));for(const input of [$('#start'),$('#end')])input.addEventListener('input',choices);
+-$('#session-form').addEventListener('submit',e=>{e.preventDefault();if(e.isComposing)return;const data=Object.fromEntries(new FormData(e.target));const issue=showTimeState(editorDraft());if(issue){$('#'+issue.fields[0]).focus();return}const before=structuredClone(sessions),beforeHistory=structuredClone(history);const updated={...sessions.find(s=>s.id===selected),...Object.fromEntries(['title','start','end','station','notes'].map(k=>[k,data[k].trim()])),volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};sessions=sessions.map(s=>s.id===selected?updated:s);history.push(before);if(history.length>20)history.shift();if(!save()){sessions=before;history=beforeHistory;$('#form-message').textContent='Could not save on this device. Your changes are still here. Try Save changes again.';return}noteDrafts.delete(selected);lastChange={ids:[selected],message:'Saved '+updated.title};render();closeEditor()});
++});$('#close-editor').onclick=()=>closeEditor();$('#cancel-edit').onclick=()=>closeEditor();$('#editor').addEventListener('cancel',()=>{rememberEditorDraft();setTimeout(()=>focusSessionAction(selected),0)});for(const input of [$('#start'),$('#end')])input.addEventListener('input',choices);
++$('#session-form').addEventListener('submit',e=>{e.preventDefault();if(e.isComposing)return;const data=Object.fromEntries(new FormData(e.target));const issue=showTimeState(editorDraft());if(issue){$('#'+issue.fields[0]).focus();return}const before=structuredClone(sessions),beforeHistory=structuredClone(history);const updated={...sessions.find(s=>s.id===selected),...Object.fromEntries(['title','start','end','station','notes'].map(k=>[k,data[k].trim()])),volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};sessions=sessions.map(s=>s.id===selected?updated:s);history.push(before);if(history.length>20)history.shift();if(!save()){sessions=before;history=beforeHistory;$('#form-message').textContent='Could not save on this device. Your changes are still here. Try Save changes again.';return}noteDrafts.delete(selected);sessionDrafts.delete(selected);storeSessionDrafts();lastChange={ids:[selected],message:'Saved '+updated.title};render();closeEditor(false)});
+ $('#undo').onclick=()=>{
+   if(!history.length)return;
+   const current=structuredClone(sessions),previous=history.pop();
+@@ -217,7 +238,7 @@ $('#note-form').addEventListener('submit',e=>{
+     $('#note-message').textContent='Could not save on this device. Your note is still here. Try Save note again.';
+     return;
+   }
+-  noteDrafts.delete(noteSelected);lastChange={ids:[noteSelected],message:'Saved note for '+current.title};render();closeNoteEditor();
++  noteDrafts.delete(noteSelected);if(sessionDrafts.has(noteSelected)){sessionDrafts.get(noteSelected).notes=value;storeSessionDrafts()}lastChange={ids:[noteSelected],message:'Saved note for '+current.title};render();closeNoteEditor();
+ });
+ $('#note-form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.isComposing)e.preventDefault()});
+ document.addEventListener('click',e=>{if(!e.target.closest('.export'))$('.export').open=false});
+@@ -241,6 +262,8 @@ function overlapCoverCandidates(session) {
+       session.start < other.end && other.start < session.end));
+ }
+ function overlapFeedback() {
++  const kept=sessions.find(s=>s.id===overlapKeepId());
++  $('#overlap-context').textContent=kept.title+' · '+kept.start+'–'+kept.end;
+   const released = sessions.find(s => overlapPair.includes(s.id) && s.id !== overlapKeepId());
+   const needsCover = released.volunteers.length === 1 && !overlapCover.get(released.id);
+   $('#overlap-message').textContent = needsCover ? released.title+' will need a volunteer.' : '';
+@@ -265,7 +288,7 @@ function overlapCards() {
+       '<label for="cover-'+session.id+'" class="cover-label">Available cover</label>'+
+       '<select id="cover-'+session.id+'" data-cover-session="'+session.id+'" aria-label="Cover for '+esc(session.title)+'">'+
+       '<option value="">Leave unassigned</option>'+
+-      candidates.map(person => '<option value="'+person.id+'" '+(person.id === cover ? 'selected' : '')+'>'+esc(person.name)+'</option>').join('')+
++      candidates.map(person => '<option value="'+person.id+'" '+(person.id === cover ? 'selected' : '')+'>'+esc(person.name)+' · '+esc(person.skill)+'</option>').join('')+
+       '</select><p class="cover-skill">'+esc(PEOPLE.find(person => person.id === cover)?.skill || '')+'</p>' :
+       '<span class="no-cover">No one else is free '+session.start+'–'+session.end+'.</span>';
+   });
+diff --git a/docs/studies/current-input/continuation/app/assets/style.css b/docs/studies/current-input/continuation/refinement-1/app/assets/style.css
+index edb90f1..f0642b7 100644
+--- a/docs/studies/current-input/continuation/app/assets/style.css
++++ b/docs/studies/current-input/continuation/refinement-1/app/assets/style.css
+@@ -364,3 +364,16 @@ input[aria-invalid=true] { border-color:var(--amber); background:#fff7f0; }
+ .brand { min-height:44px; }
+ @media(max-width:720px) { #save-status::before { font-size:12px; } }
+ @container mend-header (max-width:720px) { #save-status::before { font-size:12px; } }
++
++
++/* Edit the title from its visible heading without another permanent row. */
++.title-edit{display:flex;align-items:center;gap:10px;max-width:100%;padding:0;border:0;font:inherit;color:inherit;text-align:left;background:transparent}
++.title-edit>span{min-width:0;overflow-wrap:anywhere}
++.title-edit svg{width:18px;height:18px;flex:none;color:var(--green)}
++.title-edit:hover{background:transparent;text-decoration:underline;text-underline-offset:4px}
++#overlap-context{color:var(--green);font-weight:600;overflow-wrap:anywhere}
++@media(min-width:1001px){
++ .session{min-height:100px;padding-block:10px}
++ .notes-peek{margin-top:2px}
++ .notes-peek .note-content{min-height:32px;padding-block:2px;font-size:13px}
++}
+diff --git a/docs/studies/current-input/continuation/app/index.html b/docs/studies/current-input/continuation/refinement-1/app/index.html
+index 7a2bc5a..491300c 100644
+--- a/docs/studies/current-input/continuation/app/index.html
++++ b/docs/studies/current-input/continuation/refinement-1/app/index.html
+@@ -49,14 +49,14 @@
+   </main>
+   <dialog id="editor" aria-labelledby="editor-heading">
+     <form id="session-form">
+-      <div class="dialog-head"><div><p class="eyebrow" id="editor-kicker">REPAIR SESSION</p><h2 id="editor-heading" tabindex="-1">Edit session</h2></div><button type="button" id="close-editor" class="icon-button" aria-label="Close editor">×</button></div>
++      <div class="dialog-head"><div><p class="eyebrow" id="editor-kicker">REPAIR SESSION</p><h2 id="editor-heading" tabindex="-1"><button type="button" id="edit-session-name" class="title-edit" aria-label="Edit session name"><span>Edit session</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L20 8a2.8 2.8 0 0 0-4-4L5 15 4 20Z"/></svg></button></h2></div><button type="button" id="close-editor" class="icon-button" aria-label="Close editor and keep draft">×</button></div>
+       <div class="form-body">
+         <div class="time-fields"><div class="form-row"><div class="time-field"><div class="time-label"><label for="start">Starts</label><button type="button" id="use-slot" hidden></button></div><input id="start" name="start" type="time" min="08:00" max="20:00" aria-describedby="time-message" required></div><div class="time-field"><div class="time-label"><label for="end">Ends</label></div><input id="end" name="end" type="time" min="08:00" max="20:00" aria-describedby="time-message" required></div></div><p id="time-message" role="status"></p></div>
+         <fieldset><legend>Volunteers</legend><div id="volunteer-options"></div></fieldset>
+         <section id="availability" aria-live="polite" aria-atomic="true"></section>
+         <details id="session-details"><summary>Session details &amp; notes</summary><div class="details-fields"><label>Session name<textarea id="title" name="title" rows="1" required maxlength="100"></textarea></label><label>Workbench<input id="station" name="station" required maxlength="70"></label><label>Session notes<textarea id="notes" name="notes" rows="3" placeholder="Parts to bring, handover details…"></textarea></label></div></details>
+       </div>
+-      <div class="dialog-foot"><p id="form-message" role="status"></p><div><button type="button" id="cancel-edit">Cancel</button><button type="submit" class="primary">Save changes</button></div></div>
++      <div class="dialog-foot"><p id="form-message" role="status"></p><div><button type="button" id="cancel-edit">Close</button><button type="submit" class="primary">Save changes</button></div></div>
+     </form>
+   </dialog>
+   <dialog id="note-editor" aria-labelledby="note-heading">

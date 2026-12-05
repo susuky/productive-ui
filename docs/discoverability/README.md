@@ -4,9 +4,9 @@ Observed and implemented on 5 December 2026 (Asia/Taipei).
 
 ## Result at this checkpoint
 
-The latest completed public HTTP observation is release **66b42c0**: twelve maintained pages, sitemap, llms.txt and case-viewer data all return HTTP 200. Each maintained page exposes the matching canonical/social URL, a description and structured data. The live homepage uses MEND ninth and Squoosh sixth; the viewer contains six products and 106 matched views. [Public verification](published/release-66b42c0.json).
+The latest completed public HTTP observation is release **447ccaf**: thirteen maintained pages, sitemap, llms.txt and case-viewer data all return HTTP 200. Each maintained page exposes its matching canonical/social URL, description and structured data. The published ordinary-request study links three working products and their original evidence. [Public verification](published/release-447ccaf.json).
 
-The subsequent current-input study adds a thirteenth canonical page linking three ordinary-request products. [Rendered release-6 checks](release-6/render-checks.json) pass for all thirteen local routes, including readable initial HTML and the existing exact installation clipboard workflow.
+The subsequent current-refinement release is locally checked at [release-7](release-7/render-checks.json): all thirteen maintained routes, the updated product entry points and exact installation clipboard workflow pass. Current case data contains six products and 125 matched views; Atlas 14, Kanso 12, Squoosh 7 and the ordinary-product refinements have separate evidence. Public verification is recorded after deployment.
 
 Release 9ad24df's original ten-page audit, source comparison and Google observations remain retained under [published/](published/). Release 4c35565 records the subsequent eleven-page comparison-page deployment. [Eleven-page public verification](published/release-4c35565.json).
 
@@ -141,3 +141,7 @@ The completed eighth MEND app is now the twelfth maintained sitemap page, with i
 The next current release keeps twelve maintained routes, with MEND ninth replacing eighth in the sitemap. [Rendered release check](release-5/render-checks.json) observes HTTP 200, indexable initial HTML, canonical/description/social metadata and no page overflow for all twelve pages. The homepage at 1440, 390 and 320 px copies the exact installation command and opens the current completed MEND app. Squoosh uses the sixth refinement’s current captures. Public response verification is recorded separately after publication.
 
 [Published twelve-page verification](published/release-66b42c0.json) confirms the current HTTPS responses after release: all twelve pages, sitemap, llms.txt and case-viewer data return 200. The live homepage points to MEND ninth and the sixth Squoosh refinement; the live viewer contains six products and 106 matched views. GitHub Check run 47435626228 passed for release 66b42c0.
+
+## Search Console authentication attempt
+
+The secure owner sign-in request was cancelled by the user before a completed authentication result. No property verification, sitemap submission or URL inspection was performed. The latest fixed Google query remains the retained challenge observation; no new rank is inferred. [Recorded account-action state](published/search-console-auth-cancelled.json).

@@ -40,6 +40,8 @@ Browser storage can throw; keep the write inside the error handling that control
 
 Verify a successful edit by leaving, returning, and reloading. Exercise the actual write failure once; confirm input remains and no saved message appears.
 
+Verify what the write means, including untouched values. Prefilled plans, defaults and suggestions remain pending until the person explicitly records them as actual results. Replay a partly completed task, inspect its stored rows after reload, then inspect the history and aggregate totals derived from those rows. Apply the same semantics through validation, batched writes and sequential writes.
+
 Place feedback in the layout that owns the action. A dialog's save/error message belongs beside its footer controls, with room for both the message and retry. A fixed toast can cover those controls even when every element passes a contrast and target-size audit. This occurred during the Margin, Queue and fresh festival reviews. At the shortest supported viewport, trigger success, failure and Undo, then click the actual Save, Retry, navigation and Close controls while the message is present. Inspect their rendered bounds and pointer hit targets; confirm the intended control receives the action. Keep live announcements concise and avoid stealing focus after a routine save.
 
 
@@ -59,7 +61,9 @@ A new image or canvas should enter a useful initial view. Fit frames content in 
 
 ## Preserve the flow across available space
 
-Switch list/detail to a single-pane route when both panes lose useful width. Preserve the selected ID and return position across that switch. Use flexible tracks and `min-width: 0` where long content would force overflow. Exercise long CJK titles, enlarged text, a short viewport, and the active software keyboard. Keep completion actions reachable in each layout.
+Capture a reading or editing anchor before navigation changes the outgoing layout. Restore a stable content block and, for an active caret, its text position; allow wrapping and viewport height to change its pixel offset. Recheck after late content settles. A subsequent explicit chapter or item command takes priority over restoration. Keep frequently used canvas tools in the same positions when selection adds context; put selection-specific actions in the space reserved for them.
+
+Switch list/detail to a single-pane route when both panes lose useful width. Preserve the selected ID and return position across that switch. Use flexible tracks and `min-width: 0` where long content would force overflow. Exercise long CJK titles, enlarged text, a short viewport, and the active software keyboard. Keep completion actions reachable in each layout. Test text enlargement separately from viewport resizing and whole-page zoom: a fixed-width select or fixed-height heading may fail only when its text grows. Preserve its full choice and action through intrinsic width, wrapping or an appropriate alternate layout.
 
 ## Optimize the delay the trace reveals
 
