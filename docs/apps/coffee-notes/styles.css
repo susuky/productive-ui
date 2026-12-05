@@ -39,7 +39,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .tasting-note{font-family:var(--display);font-size:1.1875rem;line-height:1.95;margin:19px 0 26px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:40em}.tasting-note .quote-mark{color:var(--terra);font-size:1.6rem;line-height:1;display:inline;margin-right:5px}
 .recipe-block{border-top:1px solid var(--line);padding-top:20px}.recipe-heading{display:flex;align-items:center;gap:9px;margin-bottom:16px}.recipe-heading>svg{width:23px;height:23px;fill:none;stroke:var(--forest);stroke-width:1.5}.recipe-heading h2{font-family:var(--ui);font-weight:500;font-size:.875rem}.ratio{margin-left:auto;font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .recipe-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding-bottom:20px;border-bottom:1px solid var(--line)}.recipe-stats dt{font-size:.75rem;color:var(--muted);margin-bottom:7px}.recipe-stats dd{margin:0;white-space:nowrap;font:1.8rem/1.2 Georgia,var(--ui);font-variant-numeric:tabular-nums}.recipe-stats dd small{font-family:var(--ui);font-size:.75rem;margin-left:3px;color:var(--muted)}
-.recipe-grind{font-size:.8125rem;line-height:1.8;margin-top:15px}.recipe-grind>span{font-size:.75rem;color:var(--muted);margin-right:12px}.recipe-copy{font-size:.8125rem;line-height:1.9;color:var(--muted);margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.recipe-grind{font-size:.8125rem;line-height:1.8;margin-top:15px}.recipe-grind>span{font-size:.75rem;color:var(--muted);margin-right:12px}.recipe-copy{font-size:1rem;line-height:1.8;color:var(--ink);max-width:58ch;margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere}
 .detail-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px;padding-bottom:8px}.detail-bottom .primary{background:var(--forest);border-color:var(--forest)}.detail-bottom .primary:hover{background:#263d32}.record-label{color:var(--muted);font:italic .8125rem Georgia,serif}.detail-empty{display:flex;align-items:center;justify-content:center;text-align:center;min-height:500px;padding:30px}.detail-empty h2{font-size:2rem;margin-bottom:14px}.detail-empty p{font-size:.875rem;color:var(--muted);line-height:1.8}.detail-empty .coffee-art{margin:0 auto 30px}
 dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 100px #17271d4d;padding:0;width:min(720px,calc(100% - 48px));max-width:none;max-height:calc(100dvh - 48px);overflow:hidden}
 dialog::backdrop{background:#26352be0;opacity:.48}dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 50px)}.dialog-head{display:flex;justify-content:space-between;align-items:center;padding:22px 30px 18px;border-bottom:1px solid var(--line);flex-shrink:0}.dialog-head h2{font-size:1.75rem;margin-top:4px}.dialog-head .small-caption{font-size:.75rem}.form-body{overflow:auto;padding:22px 30px;scrollbar-width:thin;overscroll-behavior:contain}.form-section+.form-section{border-top:1px solid var(--line);margin-top:24px;padding-top:21px}
@@ -128,3 +128,14 @@ dialog{width:100%;max-height:calc(100dvh - 12px);margin:auto 0 0;border-radius:1
 
 /* Recipe numbers keep their units; columns follow the enlarged text width. */
 .recipe-stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,4em),1fr))}
+
+/* Keep the source readable in the list and give long phone titles the full width. */
+.note-bottom{font-size:.875rem;line-height:1.65;align-items:flex-start}
+.note-roaster{min-width:0;overflow:visible;white-space:normal;overflow-wrap:anywhere}
+.note-score{flex-shrink:0}
+.detail-meta>span{display:inline-flex;gap:6px;align-items:baseline;max-width:100%;min-width:0}
+.detail-meta>span+span::before{margin-right:0;flex-shrink:0}
+@media(max-width:520px){
+ .detail-cover.long-title{grid-template-columns:minmax(0,1fr)}
+ .detail-cover.long-title>.coffee-art{display:none}
+}

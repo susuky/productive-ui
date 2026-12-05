@@ -2,11 +2,59 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "products/atlas/v08/README.md",
+    "report": "products/atlas/v08/iteration-18/README.md",
     "task": "Continue today’s workout. Read the night behind it.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "v0.8 iterations 1–17; normal deployed service and frozen comparison builds",
+    "afterCommit": "v0.8 iterations 1–18; normal deployed service and frozen comparison builds",
     "views": [
+      {
+        "id": "journal-18",
+        "label": "Journal · 1440 × 900 · 18",
+        "width": 1440,
+        "height": 900,
+        "description": "Journal controls share the existing toolbar; day cards keep their content height.",
+        "before": "../assets/daily-18-16/atlas-journal-before.png",
+        "after": "../assets/daily-18-16/atlas-journal-after.png",
+        "beforeRevision": "Iteration 17 · frozen build",
+        "afterRevision": "Iteration 18 · deployed build",
+        "note": "Same private synthetic baseline, task and viewport; routing transitions settled. Actual saved-state and export checks are recorded separately."
+      },
+      {
+        "id": "completed-record-18",
+        "label": "Completed record after reload · 18",
+        "width": 390,
+        "height": 420,
+        "description": "The same whole-session save now reopens and reloads with all three recorded sets.",
+        "before": "../assets/daily-18-16/atlas-completed-record-before.png",
+        "after": "../assets/daily-18-16/atlas-completed-record-after.png",
+        "beforeRevision": "Iteration 17 · frozen build",
+        "afterRevision": "Iteration 18 · deployed build",
+        "note": "Same private synthetic baseline, task and viewport; routing transitions settled. Actual saved-state and export checks are recorded separately."
+      },
+      {
+        "id": "next-editor-18",
+        "label": "Next editor · short phone · 18",
+        "width": 390,
+        "height": 420,
+        "description": "The preceding save feedback clears when the next session editor opens.",
+        "before": "../assets/daily-18-16/atlas-next-editor-before.png",
+        "after": "../assets/daily-18-16/atlas-next-editor-after.png",
+        "beforeRevision": "Iteration 17 · frozen build",
+        "afterRevision": "Iteration 18 · deployed build",
+        "note": "Same private synthetic baseline, task and viewport; routing transitions settled. Actual saved-state and export checks are recorded separately."
+      },
+      {
+        "id": "recovery-18",
+        "label": "Recovery · 1440 × 900 · 18",
+        "width": 1440,
+        "height": 900,
+        "description": "The same observations and period means use readable chart axes.",
+        "before": "../assets/daily-18-16/atlas-recovery-before.png",
+        "after": "../assets/daily-18-16/atlas-recovery-after.png",
+        "beforeRevision": "Iteration 17 · frozen build",
+        "afterRevision": "Iteration 18 · deployed build",
+        "note": "Same private synthetic baseline, task and viewport; routing transitions settled. Actual saved-state and export checks are recorded separately."
+      },
       {
         "id": "today-17",
         "label": "Today · 1440 × 900 · 17",
@@ -607,21 +655,30 @@ export const cases = [
     ],
     "capture": "Each group pairs the same synthetic records, selected day, route, clock, locale and viewport. Iteration 17 compares frozen 16 with frozen and normally deployed 17.",
     "changes": [
-      "The set logger reflows around actual enlarged text. At 390 px, the same 36 px inputs now fit a 375 px document instead of 522 px.",
-      "Food, check-in and grip share the existing daily-action row. Check-in opens today’s editor directly; progress fills cumulatively from the start.",
-      "Partial saving states the remaining set count. First offline recording, planned sets, recorded-set corrections and recoverable drafts keep their distinct meanings.",
-      "Today’s primary workout, recovery readings and consistent value-unit spacing stay legible at desktop and phone sizes."
+      "Journal tabs, search and filters share the existing toolbar; date controls share the period row and day cards keep their natural height.",
+      "Whole-session Save acknowledges submitted child-set values while preserving genuinely later edits. Reopen and reload retain all three recorded sets.",
+      "Opening a new session clears the previous success feedback. Recovery charts allocate room for readable 14 px axes and actual doubled text.",
+      "The seated-row alias resolves the existing exercise image. Existing stored workouts and the normal service database remain in place."
     ],
     "checks": [
-      "Iteration 17: TypeScript, production build and three actual recording regression groups pass. The normal service serves the completed build.",
-      "First offline record, partial save, Continue, reconnect/reload and completed-set correction at 200% text were operated with a fresh synthetic account.",
-      "Same 2 recorded / 10 planned fixture: 522 → 375 px document with unchanged 36 px inputs. All three quick actions share one row at 320 px."
+      "The same completed record changes to 115 kg × 4 @8.5; the journal, reopened editor and reload agree on 3/3 and 1,560 kg·reps.",
+      "Offline whole-session Save retains an unfinished 70 kg × 6 row as pending; explicit completion moves the session from 4/12 to 5/12 and survives offline/online reload.",
+      "Daily check-in values 8/3/2 and its note persist. Search, filters and recovery work through desktop, narrow, short and actual doubled-text states.",
+      "Product TypeScript and production build pass; the existing 3001 backend/database and 3015 preview remain."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "Seventeen applied iterations retain matched evidence, independent verdicts and subsequent repairs as separate records.",
+    "iteration": "Iteration18 repairs review15 with matched journal, completed-record, feedback and recovery states; the original86-point verdict remains attached to iteration17.",
     "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
     "review": "Independent inspection records are kept beside subsequent repair evidence. Reviewers receive the running product and tasks before implementation notes.",
     "evidence": [
+      {
+        "label": "Current matched implementation and source",
+        "href": "products/atlas/v08/iteration-18/README.md"
+      },
+      {
+        "label": "Every review-15 deduction and operated repair",
+        "href": "products/atlas/v08/iteration-18/finding-closure.json"
+      },
       {
         "label": "Enlarged set recording, direct daily entry and offline continuity",
         "href": "products/atlas/v08/iteration-17/README.md"
@@ -712,18 +769,66 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "today-17",
-      "phone": "today-phone-17"
+      "desktop": "journal-18",
+      "phone": "completed-record-18"
     }
   },
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "products/kanso/v08/README.md",
+    "report": "products/kanso/v08/iteration-16/README.md",
     "task": "Find a useful idea. Return exactly where you left it.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "v0.8 iterations 1–15; normal Docker deployment with original data mount",
+    "afterCommit": "v0.8 iterations 1–16; normal deployed service and frozen comparison builds",
     "views": [
+      {
+        "id": "desk-16",
+        "label": "Knowledge desk · 1440 × 900 · 16",
+        "width": 1440,
+        "height": 900,
+        "description": "One home search and the existing grouped More menu keep the workspace clear.",
+        "before": "../assets/daily-18-16/kanso-desk-before.png",
+        "after": "../assets/daily-18-16/kanso-desk-after.png",
+        "beforeRevision": "Iteration 15 · frozen build",
+        "afterRevision": "Iteration 16 · deployed build",
+        "note": "Same private synthetic baseline, task and viewport; routing transitions settled. Actual saved-state and export checks are recorded separately."
+      },
+      {
+        "id": "board-16",
+        "label": "Native board · 1440 × 900 · 16",
+        "width": 1440,
+        "height": 900,
+        "description": "The same saved native objects retain their geometry and personal styles.",
+        "before": "../assets/daily-18-16/kanso-board-before.png",
+        "after": "../assets/daily-18-16/kanso-board-after.png",
+        "beforeRevision": "Iteration 15 · frozen build",
+        "afterRevision": "Iteration 16 · deployed build",
+        "note": "Same private synthetic baseline, task and viewport; routing transitions settled. Actual saved-state and export checks are recorded separately."
+      },
+      {
+        "id": "manual-camera-16",
+        "label": "Manual camera · desktop · 16",
+        "width": 1440,
+        "height": 900,
+        "description": "The same selected card and deliberately chosen 110% zoom.",
+        "before": "../assets/daily-18-16/kanso-manual-camera-before.png",
+        "after": "../assets/daily-18-16/kanso-manual-camera-after.png",
+        "beforeRevision": "Iteration 15 · frozen build",
+        "afterRevision": "Iteration 16 · deployed build",
+        "note": "Same private synthetic baseline, task and viewport; routing transitions settled. Actual saved-state and export checks are recorded separately."
+      },
+      {
+        "id": "selected-phone-16",
+        "label": "Selected card · phone · 16",
+        "width": 390,
+        "height": 640,
+        "description": "The complete selected card remains in view after resizing; manual zoom stays at 110%.",
+        "before": "../assets/daily-18-16/kanso-selected-phone-before.png",
+        "after": "../assets/daily-18-16/kanso-selected-phone-after.png",
+        "beforeRevision": "Iteration 15 · frozen build",
+        "afterRevision": "Iteration 16 · deployed build",
+        "note": "Same private synthetic baseline, task and viewport; routing transitions settled. Actual saved-state and export checks are recorded separately."
+      },
       {
         "id": "home-15",
         "label": "Explore · 1440 × 900 · 15",
@@ -1334,21 +1439,30 @@ export const cases = [
     ],
     "capture": "Each group pairs the same source notes, native scene, locale and viewport. Iteration 15 compares frozen 14 and 15 in separate private workspaces.",
     "changes": [
-      "Native group selection and deliberate camera survive reload. The original scene remains editable with its geometry, text and arrow bindings intact.",
-      "Editable .excalidraw, PNG and SVG downloads complete inside the existing canvas menu, with the drawing tools still collapsed.",
-      "Focus card names its actual excerpt-framing behavior. Source headings get native rules, and the complete note remains an adjacent action away.",
-      "Empty tags use the existing menu entry, and Explore removes repeated framing. Long-note reading and source return retain the current chapter."
+      "Home has one primary search. Existing More menus group occasional actions and offer eight formats at the correct note/board scope.",
+      "Shrinking a viewport keeps a previously visible selected card in view through scroll compensation, preserving deliberate 110% zoom.",
+      "System-generated heading underlines are removed; source glyphs use the product palette. Existing manual native drawing styles and geometry remain.",
+      "Board PDF renders the actual scene, HTML contains standalone SVG, and Markdown carries readable unwrapped text."
     ],
     "checks": [
-      "Iteration 15: production and Docker builds pass, three canvas regression groups complete, and the normal service retains its original data mount.",
-      "All 11 original native objects preserve geometry, text and bindings. Two heading rules are added; 90% zoom and the same pan survive two reloads and actual exports.",
-      "11,972 original source characters remain after adding 36 characters. Chapter 35 returns at y110.65625; phone keyboard SVG export and source return complete."
+      "Desktop→phone→reload preserves selection and 110% zoom; deselected 390→320 retains world center (561.5,318.0).",
+      "Actual Excalidraw, PNG, SVG, PDF, HTML, Markdown, ZIP and JSON downloads were opened or parsed. The PDF is one landscape A4 page.",
+      "All 11 original active native elements retain geometry, text and manual style. A changed red, width 4, roughness 2 arrow survives reload.",
+      "TypeScript, production frontend and container builds pass; the existing 4310 data mount and runtime environment remain."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "Fifteen applied iterations retain matched captures, independent verdicts, real failure probes and subsequent repairs.",
+    "iteration": "Iteration16 repairs review15 and the actual board document-export defect. Its original88-point verdict remains attached to iteration15.",
     "method": "The original baseline and new production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
     "review": "Cold reviewers use a separate synthetic writing account and inspect the initial frame before reading implementation notes. Their observations and repairs remain separate.",
     "evidence": [
+      {
+        "label": "Current matched implementation and source",
+        "href": "products/kanso/v08/iteration-16/README.md"
+      },
+      {
+        "label": "Every review-15 deduction and operated repair",
+        "href": "products/kanso/v08/iteration-16/finding-closure.json"
+      },
       {
         "label": "Native group continuity, exports in place and quiet note framing",
         "href": "products/kanso/v08/iteration-15/README.md"
@@ -1435,8 +1549,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "home-15",
-      "phone": "focus-phone-15"
+      "desktop": "desk-16",
+      "phone": "selected-phone-16"
     }
   },
   {

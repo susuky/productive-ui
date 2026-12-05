@@ -1,13 +1,57 @@
-# Squoosh: make image comparison easier without replacing the design
+# Squoosh: keep the picture and every control in reach
 
-## Current: iteration 7
+## Current: iteration 11
 
-[The current refinement](v08/iteration-7/README.md) keeps a useful photograph visible while editing on a short phone. At **320 × 360**, the actual image grows from **47.8 × 32.0** to **203.2 × 136.0 px** with both 44 px size inputs and both downloads reachable. At **390 × 400**, it grows from **83.7 × 56.0** to **262.9 × 176.0 px**.
+[Iteration 11 source and replay](v08/iteration-11/README.md) keeps intrinsic controls complete at **true independent 2× text**, and makes Close visible on the Light background. Six CSS files change. Its compression, current-output readiness and camera behavior continue from the preceding build.
+
+[Rebuild iteration 11 from the pinned upstream](reproduce-11/README.md) with the [single cumulative patch](reproduce-11/from-upstream.patch). A clean upstream worktree accepted that patch and built successfully; [the reproduction record](reproduce-11/verification.json) preserves the result.
+
+### Same viewport, real text enlargement
+
+Every current element's computed font size, including html, is snapshotted before applying its original absolute px value times two. Page zoom stays unchanged. The same graphic, settings and **390 × 844** viewport give this comparison:
+
+| Control width | Iteration 10: full / visible | Iteration 11: full / visible |
+| --- | ---: | ---: |
+| Download | 44 / 23 px | 44 / 44 px |
+| View options | 44 / 10 px | 44 / 44 px |
+
+| Iteration 10 | Iteration 11 |
+| --- | --- |
+| ![Iteration 10 at true 2× text](../../assets/squoosh-11-before-2x.png) | ![Iteration 11 at true 2× text](../../assets/squoosh-11-after-2x.png) |
+
+At **390 × 844, 320 × 568 and 390 × 480**, required candidate controls and open-menu actions reached **25/25** sampled points at their operated positions. The actual format select focused and changed, both files downloaded, and Close returned to upload. Full/clipped bounds and pointer reachability are recorded separately in the frozen iteration 11 report.
+
+### Actual iteration 11 output and view continuity
+
+| Exercised output | Actual file |
+| --- | --- |
+| Personal 1800 × 1200 skyline → 900 × 600 WebP, quality 65, effort 4 | 48,004 bytes; decoded 900 × 600 WebP |
+| Transparent graphic → 360 × 270 WebP, quality 65 | 3,862 bytes; RGBA, corner alpha 0 |
+| Same graphic → Browser PNG | 17,648 bytes; 360 × 270 RGBA, corner alpha 0 |
+
+Manual **100% zoom, pan, 35% divider, Pixelated and Light** were retained through collapsing and reopening Edit. Controls and both camera records were exactly equal before and after. The [iteration 11 report](v08/iteration-11/README.md) links the actual downloads, control matrix and matched screenshots.
+
+## Iteration 10: current-result download and image recovery
+
+The [iteration 10 replay](v08/iteration-10/README.md) changed WebP quality from 65 to 35 and clicked after **24.8 ms**: zero old files downloaded. The completed **1280 × 857 WebP was 66,646 bytes**; the previous 102,186-byte result was unavailable while updating. Five rapid size/quality edits produced zero pending downloads. Failed input and replacement recovery retain their [own proof](v08/iteration-10/final-recovery-proof.json) and [download record](v08/iteration-10/final-download-proof.json).
+
+## Iteration 9: enlarged controls on short phones
+
+[Iteration 9](v08/iteration-9/README.md) retains its matched iteration 8 → 9 control-layout comparison. At **320 × 360 with actual 200% text**, both 44 px downloads stay visible and AVIF remains readable. The actual output is **800 × 536, 35,484 bytes**. Ten matched states across five viewports retain their original conditions.
+
+## Iteration 8: feedback and state continuity
+
+[Iteration 8](v08/iteration-8/README.md) keeps copy feedback clear of Fit and the downloads on a **390 × 400** phone. Quality targets grow to 44 px within their existing row. Edit, Resize, unlocked dimensions and the chosen zoom survive viewport transitions. Its own checks, downloads and offline evidence remain in that version's report.
+
+## Iteration 7: more photograph while editing
+
+[Iteration 7](v08/iteration-7/README.md) keeps a useful photograph visible while editing on a short phone. At **320 × 360**, the actual image grows from **47.8 × 32.0** to **203.2 × 136.0 px** with both 44 px size inputs and both downloads reachable. At **390 × 400**, it grows from **83.7 × 56.0** to **262.9 × 176.0 px**.
 
 The first-install offline notice overlaps no sample labels. **13 behavior checks**, **12 audited states with zero findings**, actual decoded WebP downloads, manual camera preservation and unlocked-aspect resize transitions pass. [Twelve matched pairs](v08/iteration-7/comparison.json) and failed candidates remain available.
 
-Earlier iteration records follow; their original measurements and judgments remain unchanged.
+Each iteration retains its own inputs, measurements and judgments. Iteration 11 adds no new review score.
 
+## Original comparison study · Productive UI v0.6.0
 
 [Upstream application](https://squoosh.app/) · [Upstream source](https://github.com/GoogleChromeLabs/squoosh) · [Applied patch](refinement.patch) · [Browser results](evidence/results.json) · [Repeatable test](verify.mjs)
 

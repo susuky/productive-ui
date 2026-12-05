@@ -1,0 +1,38 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import { auditInterface } from '../run-input/skill/scripts/audit-interface.mjs';
+import { measureWorkspace } from '../run-input/skill/scripts/measure-workspace.mjs';
+const base=new URL('../',import.meta.url).pathname;
+const url='http://127.0.0.1:5840/studies/plain-brief-pottery/initial/app/?month=2026-12';
+const browser=await chromium.launch();
+const report={at:new Date().toISOString(),console:[],states:[]};
+const context=await browser.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1});
+const page=await context.newPage();page.on('pageerror',e=>report.console.push(e.message));
+async function state(name,root='#app'){
+ await page.screenshot({path:base+'evidence/'+name+'.png'});
+ const audit=await page.evaluate(auditInterface,{root,minTextPx:12,targetPx:24});
+ report.states.push({name,viewport:page.viewportSize(),audit});
+}
+await page.goto(url);await page.evaluate(()=>document.fonts.ready);
+await state('desktop-first');
+report.font=await page.locator('body').evaluate(el=>getComputedStyle(el).fontFamily);
+report.desktopWorkspace=await page.evaluate(measureWorkspace,{workspace:'#detail-pane',records:'.roster tbody tr',text:'.detail-title'});
+await page.getByRole('button',{name:'新增報名',exact:true}).click();
+await state('desktop-registration','#modal');
+await page.getByLabel('學員姓名',{exact:true}).fill('戴若庭');
+await page.getByLabel('聯絡電話',{exact:false}).fill('0918306724');
+await page.getByRole('button',{name:'加入候補',exact:true}).click();
+report.waitingName=await page.locator('#waiting-roster').innerText();
+await page.reload();
+report.reloadHasStudent=await page.locator('#waiting-roster').innerText().then(x=>x.includes('戴若庭'));
+const mobileContext=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+const m=await mobileContext.newPage();m.on('pageerror',e=>report.console.push(e.message));
+await m.goto(url);await m.evaluate(()=>document.fonts.ready);await m.screenshot({path:base+'evidence/mobile-first.png'});
+report.states.push({name:'mobile-first',viewport:m.viewportSize(),audit:await m.evaluate(auditInterface,{root:'#app',minTextPx:12,targetPx:24})});
+await m.locator('[data-action="select-class"]').first().click();await m.screenshot({path:base+'evidence/mobile-detail.png'});
+report.mobileWorkspace=await m.evaluate(measureWorkspace,{workspace:'#detail-pane',records:'.roster tbody tr',text:'.detail-title'});
+await m.getByRole('button',{name:'新增報名',exact:true}).click();await m.screenshot({path:base+'evidence/mobile-registration.png'});
+report.states.push({name:'mobile-registration',viewport:m.viewportSize(),audit:await m.evaluate(auditInterface,{root:'#modal',minTextPx:12,targetPx:24})});
+fs.writeFileSync(base+'run-log/first-browser-inspection.json',JSON.stringify(report,null,2));
+console.log(JSON.stringify({states:report.states.map(s=>({name:s.name,findings:s.audit.findings,manual:s.audit.manual})),font:report.font,reload:report.reloadHasStudent,console:report.console}));
+await browser.close();

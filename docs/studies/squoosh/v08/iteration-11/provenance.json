@@ -1,0 +1,108 @@
+{
+  "candidate": "Squoosh iteration11",
+  "status": "ready for independent review",
+  "written_at_utc": "2026-12-05T05:43:34.900177+00:00",
+  "base": ".artifacts/v08/squoosh-iteration-10-after",
+  "base_preview": "http://127.0.0.1:5934/",
+  "candidate_preview": "http://127.0.0.1:5944/",
+  "frozen_base_score": 94,
+  "new_score": null,
+  "origin": "Parent-authorized feedback refinement after Phase1 and Phase2 judgments froze.",
+  "implementation": "Six CSS overlays; source.patch against frozen iteration10. No codec, readiness or state-logic change.",
+  "source_files": [
+    "src/client/lazy-app/Compress/style.css",
+    "src/client/lazy-app/Compress/Results/style.css",
+    "src/client/lazy-app/Compress/Options/style.css",
+    "src/client/lazy-app/Compress/Output/style.css",
+    "src/client/lazy-app/Compress/Options/Range/style.css",
+    "src/client/lazy-app/Compress/Options/Select/style.css"
+  ],
+  "fixtures": [
+    "evidence/v08/mature-and-diagram-cold-15/taipei-evening-original.png",
+    "evidence/v08/mature-and-diagram-cold-15/graphic-alpha.png"
+  ],
+  "fixture_origin": "Reviewer-owned/generated personal inputs uploaded through the normal UI.",
+  "text_method": "All computed font sizes snapshotted before any mutation; each existing element including html receives its original computed px size multiplied by 2, absolute important. No page zoom.",
+  "dynamic_text_method": "After format change, restore stored original inline font styles, snapshot every current computed size, then reapply absolute 2x to the new state.",
+  "measurement": "Full and clipped bounds; 5x5 elementFromPoint samples inside the visible rectangle. Inputs/select measured before and after scroll_into_view_if_needed, followed by actual taps and downloads.",
+  "precision": "Raw heights retain 0.14–0.31 px edge clipping; helper geometry tolerance is 0.5 px.",
+  "actual_operations": [
+    "Desktop format, quality, resize and download",
+    "100 percent zoom, pan, 35 percent divider, Pixelated and Light",
+    "Edit collapse/reopen",
+    "390x844, 320x568 and 390x480 normal and true 2x text",
+    "Actual WebP and PNG downloads decoded with Pillow"
+  ],
+  "not_replayed": [
+    "Rapid stale-download race",
+    "Corrupt-file recovery"
+  ],
+  "failures_preserved": [
+    {
+      "type": "prototype",
+      "issue": "Short sticky title covered format select: 5/25 hit samples",
+      "evidence": "evidence/v08/squoosh-iteration-11/prototypes/short-sticky-header/",
+      "fix": "Non-sticky title in short expanded-text layout; final select tapped and changed, 25/25."
+    },
+    {
+      "type": "prototype",
+      "issue": "Desktop enlarged 100% and Lanczos3 clipped",
+      "evidence": "evidence/v08/squoosh-iteration-11/prototypes/desktop-text/",
+      "fix": "Intrinsic zoom size and expanded method row."
+    },
+    {
+      "type": "probe",
+      "issue": "Expected Download PNG; actual label was Download Browser PNG",
+      "evidence": "evidence/v08/squoosh-iteration-11/probe-png-label-timeout.png",
+      "correction": "Use observed accessible name and repeat actual download."
+    },
+    {
+      "type": "probe",
+      "issue": "Short layout exposed one active format select",
+      "evidence": "evidence/v08/squoosh-iteration-11/probe-short-select-index-timeout.png",
+      "correction": "Use observed last active select."
+    },
+    {
+      "type": "development state",
+      "issue": "Older context displayed service-worker update toast during rebuild",
+      "evidence": "evidence/v08/squoosh-iteration-11/probe-serviceworker-upgrade-toast.png",
+      "correction": "Preserve state; final fixed-version replays use fresh contexts."
+    },
+    {
+      "type": "probe",
+      "issue": "Zoom input stayed an input after Enter/blur",
+      "correction": "Inspect resting 100% button using a small image whose initial fit is 100%."
+    },
+    {
+      "type": "harness",
+      "issue": "Original worker timed out",
+      "process_id": "a710ef1bb5784c1982fb9bcde09edd88",
+      "exit_code": -9,
+      "final_cursor": 441781
+    },
+    {
+      "type": "harness",
+      "issue": "Delivery script reused global logger variable for a binary server log",
+      "process_id": "faac07a811fe48fc966e76dc30f70cfd",
+      "exit_code": 1,
+      "final_cursor": 43967,
+      "evidence": "evidence/v08/mature-and-diagram-cold-15/delivery-worker-error.json"
+    }
+  ],
+  "server": {
+    "previous_pid": 3492822,
+    "pid": 3548834,
+    "url": "http://127.0.0.1:5944/",
+    "directory": "/home/nvidia/ping/productive-ui/evidence/v08/squoosh-iteration-11/runtime/build",
+    "frozen_request_log": "evidence/v08/squoosh-iteration-11/server.log",
+    "ongoing_request_log": "evidence/v08/squoosh-iteration-11/runtime/server-live.log",
+    "health": {
+      "status": 200,
+      "coop": "same-origin",
+      "coep": "require-corp"
+    },
+    "reason": "Keep subsequent independent review requests out of the frozen evidence log."
+  },
+  "frozen_judgments_unchanged": true,
+  "scope": "Original iteration10 files and server untouched by this implementation. Parent handles repo-wide gate and git."
+}

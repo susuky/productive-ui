@@ -1,0 +1,12 @@
+print('P_PRESERVATION',json.dumps(p_preserve))
+print('P_VISIBLE_BUTTONS',p_page.locator('button:visible').evaluate_all("(es)=>es.map(e=>({text:e.textContent.trim(),aria:e.getAttribute('aria-label')}))"))
+p_page.get_by_role('button',name='管理 '+p_person['name']+' 的報名',exact=True).click();p_page.get_by_text('編輯報名',exact=True).click()
+assert p_page.locator('#modal textarea[name=note]').input_value()==p_changed
+p_page.screenshot(path=str(repair_out/'P-refinement-1-reopened.png'))
+p_page.get_by_role('button',name='關閉',exact=True).click();p_ctx.close()
+(repair_out/'pottery-results.json').write_text(json.dumps(p_results,ensure_ascii=False,indent=2))
+(repair_out/'pottery-reopen-correction.json').write_text(json.dumps({'probeError':'Tried to fill hidden course-list search after reload restored the selected course on phone','correction':'Reopen the same visible saved enrolment directly from the preserved course detail','notePersisted':True},indent=2))
+(repair_out/'pottery-reopen-probe.py').write_text(pui_job['code'])
+home17=repo/'docs/reviews/v08/release-checks/home-17';home17.mkdir(parents=True,exist_ok=True)
+home_source=repo/'docs/index.html';(home17/'before.html.txt').write_text(home_source.read_text())
+print('READY_HOME')

@@ -1,0 +1,3224 @@
+diff --git a/src/client/initial-app/App/index.tsx b/src/client/initial-app/App/index.tsx
+index 36d92a8..de67c4c 100644
+--- a/src/client/initial-app/App/index.tsx
++++ b/src/client/initial-app/App/index.tsx
+@@ -120,7 +120,7 @@ export default class App extends Component<Props, State> {
+             <loading-spinner class={style.appLoader} />
+           ) : isEditorOpen ? (
+             Compress && (
+-              <Compress file={file!} showSnack={this.showSnack} onBack={back} />
++              <Compress file={file!} showSnack={this.showSnack} onBack={back} onFile={this.onIntroPickFile} />
+             )
+           ) : (
+             <Intro onFile={this.onIntroPickFile} showSnack={this.showSnack} />
+diff --git a/src/client/lazy-app/Compress/Options/Range/custom-els/RangeInput/style.css b/src/client/lazy-app/Compress/Options/Range/custom-els/RangeInput/style.css
+index 501a4e9..1a83ea5 100644
+--- a/src/client/lazy-app/Compress/Options/Range/custom-els/RangeInput/style.css
++++ b/src/client/lazy-app/Compress/Options/Range/custom-els/RangeInput/style.css
+@@ -107,3 +107,11 @@ range-input:focus-within .thumb {
+ .touch-active + .thumb-wrapper .thumb {
+   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+ }
++
++@media (max-width: 599px) {
++  range-input { height: 44px; margin: 0; }
++  range-input::before { top: calc(50% - 1px); }
++  .input { height: 44px; }
++  .thumb-wrapper { bottom: 50%; }
++  .thumb { width: 16px; height: 16px; bottom: -8px; margin-left: -8px; }
++}
+diff --git a/src/client/lazy-app/Compress/Options/Range/index.tsx b/src/client/lazy-app/Compress/Options/Range/index.tsx
+index 8b1150e..9390d58 100644
+--- a/src/client/lazy-app/Compress/Options/Range/index.tsx
++++ b/src/client/lazy-app/Compress/Options/Range/index.tsx
+@@ -10,7 +10,10 @@ interface State {
+   textFocused: boolean;
+ }
+ 
++let nextLabelId = 0;
++
+ export default class Range extends Component<Props, State> {
++  private readonly labelId = 'range-label-' + nextLabelId++;
+   rangeWc?: RangeInputElement;
+   inputEl?: HTMLInputElement;
+ 
+@@ -42,7 +45,9 @@ export default class Range extends Component<Props, State> {
+ 
+     return (
+       <label class={style.range}>
+-        <span class={style.labelText}>{children}</span>
++        <span id={this.labelId} class={style.labelText}>
++          {children}
++        </span>
+         {/* On interaction, Safari gives focus to the first element in the label, so the
+         <range-input> is deliberately first. */}
+         <div class={style.rangeWcContainer}>
+@@ -55,6 +60,7 @@ export default class Range extends Component<Props, State> {
+         <input
+           ref={linkRef(this, 'inputEl')}
+           type="number"
++          aria-labelledby={this.labelId}
+           class={style.textInput}
+           value={textValue}
+           min={min}
+diff --git a/src/client/lazy-app/Compress/Options/Range/style.css b/src/client/lazy-app/Compress/Options/Range/style.css
+index 63b2e67..44c4d03 100644
+--- a/src/client/lazy-app/Compress/Options/Range/style.css
++++ b/src/client/lazy-app/Compress/Options/Range/style.css
+@@ -36,6 +36,7 @@
+   text-decoration-color: var(--main-theme-color);
+   text-underline-position: under;
+   width: 54px;
++  min-height: 24px;
+   position: relative;
+   left: 5px;
+ 
+@@ -54,3 +55,21 @@
+     margin: 0;
+   }
+ }
++
++@media (max-width: 599px) {
++  .range {
++    grid-template-columns: minmax(0, max-content) minmax(44px, 1fr) 54px;
++    align-items: center;
++    gap: 8px;
++    min-height: 44px;
++  }
++  .label-text { grid-area: 1 / 1; max-width: 12ch; }
++  .range-wc-container { grid-area: 1 / 2; }
++  .text-input { grid-area: 1 / 3; left: 0; min-height: 44px; font-size: 16px; }
++}
++
++.text-input { width: max(54px, calc(4ch + 12px)); }
++@media (max-width: 599px) {
++  .range { grid-template-columns: minmax(0, max-content) minmax(44px, 1fr) max-content; min-width: 0; }
++  .label-text { min-width: 0; overflow-wrap: break-word; }
++}
+diff --git a/src/client/lazy-app/Compress/Options/Select/style.css b/src/client/lazy-app/Compress/Options/Select/style.css
+index fc6514b..7f10c67 100644
+--- a/src/client/lazy-app/Compress/Options/Select/style.css
++++ b/src/client/lazy-app/Compress/Options/Select/style.css
+@@ -34,3 +34,5 @@
+     right: 13px;
+   }
+ }
++
++.select, .builtin-select { min-width: 0; max-width: 100%; box-sizing: border-box; }
+diff --git a/src/client/lazy-app/Compress/Options/index.tsx b/src/client/lazy-app/Compress/Options/index.tsx
+index 9dcdc93..de813b6 100644
+--- a/src/client/lazy-app/Compress/Options/index.tsx
++++ b/src/client/lazy-app/Compress/Options/index.tsx
+@@ -1,4 +1,4 @@
+-import { h, Component } from 'preact';
++import { h, Component, Fragment } from 'preact';
+ 
+ import * as style from './style.css';
+ import 'add-css:./style.css';
+@@ -17,11 +17,15 @@ import Toggle from './Toggle';
+ import Select from './Select';
+ import { Options as QuantOptionsComponent } from 'features/processors/quantize/client';
+ import { Options as ResizeOptionsComponent } from 'features/processors/resize/client';
+-import { ImportIcon, SaveIcon, SwapIcon } from 'client/lazy-app/icons';
++import { ImportIcon, SaveIcon, SwapIcon, Arrow } from 'client/lazy-app/icons';
+ 
+ interface Props {
+   index: 0 | 1;
+   mobileView: boolean;
++  editOpen: boolean;
++  maintainAspect: boolean;
++  onEditOpenChange(index: 0 | 1, open: boolean): void;
++  onMaintainAspectChange(index: 0 | 1, maintain: boolean): void;
+   source?: SourceImage;
+   encoderState?: EncoderState;
+   processorState: ProcessorState;
+@@ -34,6 +38,7 @@ interface Props {
+ }
+ 
+ interface State {
++  compactView: boolean;
+   supportedEncoderMap?: PartialButNotUndefined<typeof encoderMap>;
+   leftSideSettings?: string | null;
+   rightSideSettings?: string | null;
+@@ -63,11 +68,15 @@ const supportedEncoderMapP: Promise<PartialButNotUndefined<typeof encoderMap>> =
+ 
+ export default class Options extends Component<Props, State> {
+   state: State = {
++    compactView: matchMedia("(max-width: 599px) and (max-height: 480px)").matches,
+     supportedEncoderMap: undefined,
+     leftSideSettings: localStorage.getItem('leftSideSettings'),
+     rightSideSettings: localStorage.getItem('rightSideSettings'),
+   };
+ 
++  private compactQuery = matchMedia("(max-width: 599px) and (max-height: 480px)");
++  private onCompactChange = () => this.setState({ compactView: this.compactQuery.matches });
++
+   constructor() {
+     super();
+     supportedEncoderMapP.then((supportedEncoderMap) =>
+@@ -88,12 +97,14 @@ export default class Options extends Component<Props, State> {
+   };
+ 
+   componentDidMount(): void {
++    this.compactQuery.addEventListener("change", this.onCompactChange);
+     // Changing the state when side setting is stored in localstorage
+     window.addEventListener('leftSideSettings', this.setLeftSideSettings);
+     window.addEventListener('rightSideSettings', this.setRightSideSettings);
+   }
+ 
+   componentWillUnmount(): void {
++    this.compactQuery.removeEventListener("change", this.onCompactChange);
+     window.removeEventListener('leftSideSettings', this.setLeftSideSettings);
+     window.removeEventListener('removeSideSettings', this.setRightSideSettings);
+   }
+@@ -115,6 +126,17 @@ export default class Options extends Component<Props, State> {
+       this.props.index,
+       cleanSet(this.props.processorState, `${processor}.enabled`, el.checked),
+     );
++    if (this.state.compactView && processor === 'resize') {
++      const enabled = el.checked;
++      requestAnimationFrame(() => {
++        const root = this.base as HTMLElement;
++        const next = root.querySelector<HTMLInputElement>(
++          enabled ? 'input[name="width"]' : 'input[name="resize.enable"]',
++        );
++        next?.focus();
++        if (root.parentElement) root.parentElement.scrollTop = 0;
++      });
++    }
+   };
+ 
+   private onQuantizerOptionsChange = (opts: ProcessorOptions['quantize']) => {
+@@ -147,14 +169,111 @@ export default class Options extends Component<Props, State> {
+     this.props.onImportSideSettingsClick(this.props.index);
+   };
+ 
++  private toggleEdit = () => {
++    this.props.onEditOpenChange(this.props.index, !this.props.editOpen);
++    if (this.props.mobileView) requestAnimationFrame(() => {
++      (this.base as HTMLElement).parentElement!.scrollTop = 0;
++    });
++  };
++
++  private onMaintainAspectChange = (maintain: boolean) => {
++    this.props.onMaintainAspectChange(this.props.index, maintain);
++  };
++
+   render(
+-    { source, encoderState, processorState }: Props,
+-    { supportedEncoderMap }: State,
++    { source, encoderState, processorState, mobileView, index, editOpen, maintainAspect }: Props,
++    { supportedEncoderMap, compactView }: State,
+   ) {
+     const encoder = encoderState && encoderMap[encoderState.type];
+     const EncoderOptionComponent =
+       encoder && 'Options' in encoder ? encoder.Options : undefined;
+ 
++    const editId = 'image-edits-' + index;
++    const edits = [
++      processorState.resize.enabled ? 'Resize' : '',
++      processorState.quantize.enabled ? 'Palette' : '',
++    ]
++      .filter(Boolean)
++      .join(', ');
++    const editTools = (
++      <Fragment>
++        <button
++          class={style.copyOverButton}
++          title="Copy settings to other side"
++          onClick={this.onCopyToOtherSideClick}
++        >
++          <SwapIcon />
++        </button>
++        <button
++          class={style.saveButton}
++          title="Save side settings"
++          onClick={this.onSaveSideSettingClick}
++        >
++          <SaveIcon />
++        </button>
++        <button
++          class={
++            style.importButton +
++            ' ' +
++            (!this.state.leftSideSettings && this.props.index === 0
++              ? style.buttonOpacity
++              : '') +
++            ' ' +
++            (!this.state.rightSideSettings && this.props.index === 1
++              ? style.buttonOpacity
++              : '')
++          }
++          title="Import saved side settings"
++          onClick={this.onImportSideSettingsClick}
++          disabled={
++            // Disabled if this side's settings haven't been saved
++            (!this.state.leftSideSettings && this.props.index === 0) ||
++            (!this.state.rightSideSettings && this.props.index === 1)
++          }
++        >
++          <ImportIcon />
++        </button>
++      </Fragment>
++    );
++
++    const formatControl = (<Fragment>
++          {supportedEncoderMap ? (
++            <Select
++              aria-label="Compression format"
++              value={encoderState ? encoderState.type : 'identity'}
++              onChange={this.onEncoderTypeChange}
++              large
++            >
++              <option value="identity">{`Original Image ${
++                this.props.source ? `(${this.props.source.file.name})` : ''
++              }`}</option>
++              {Object.entries(supportedEncoderMap).map(([type, encoder]) => (
++                <option value={type}>{encoder.meta.label}</option>
++              ))}
++            </Select>
++          ) : (
++            <Select large>
++              <option>Loading…</option>
++            </Select>
++          )}
++    </Fragment>);
++
++    const resizeControls = (
++              <Expander key="resize-controls">
++                {processorState.resize.enabled ? (
++                  <ResizeOptionsComponent
++                    isVector={Boolean(source && source.vectorImage)}
++                    inputWidth={source ? source.preprocessed.width : 1}
++                    inputHeight={source ? source.preprocessed.height : 1}
++                    options={processorState.resize}
++                    maintainAspect={maintainAspect}
++                    onMaintainAspectChange={this.onMaintainAspectChange}
++                    onChange={this.onResizeOptionsChange}
++                  />
++                ) : null}
++              </Expander>
++    );
++
+     return (
+       <div
+         class={
+@@ -163,79 +282,65 @@ export default class Options extends Component<Props, State> {
+           (encoderState ? '' : style.originalImage)
+         }
+       >
++        <h3 class={style.optionsTitle + ' ' + style.controlsTitle}>
++            <div class={style.titleAndButtons}>
++              {compactView && !editOpen
++                ? <div class={style.compactFormat}>{formatControl}</div>
++                : (!editOpen || !encoderState) && <span>Compress</span>}
++              {encoderState && (
++                <button
++                  type="button"
++                  class={style.editDisclosure}
++                  aria-label={
++                    edits ? 'Edit image, ' + edits + ' enabled' : 'Edit image'
++                  }
++                  aria-controls={editId}
++                  aria-expanded={editOpen}
++                  onClick={this.toggleEdit}
++                >
++                  Edit
++                  {edits && (
++                    <span class={style.editsApplied} aria-hidden="true" />
++                  )}
++                  <Arrow />
++                </button>
++              )}
++              {compactView && encoderState && editOpen && processorState.resize.enabled && (
++                <label class={style.compactResize}>
++                  Resize
++                  <Toggle
++                    name="resize.enable"
++                    checked={true}
++                    onChange={this.onProcessorEnabledChange}
++                  />
++                </label>
++              )}
++              {encoderState && editOpen && editTools}
++            </div>
++          </h3>
+         <Expander>
+           {!encoderState ? null : (
+-            <div>
+-              <h3 class={style.optionsTitle}>
+-                <div class={style.titleAndButtons}>
+-                  Edit
+-                  <button
+-                    class={style.copyOverButton}
+-                    title="Copy settings to other side"
+-                    onClick={this.onCopyToOtherSideClick}
+-                  >
+-                    <SwapIcon />
+-                  </button>
+-                  <button
+-                    class={style.saveButton}
+-                    title="Save side settings"
+-                    onClick={this.onSaveSideSettingClick}
+-                  >
+-                    <SaveIcon />
+-                  </button>
+-                  <button
+-                    class={
+-                      style.importButton +
+-                      ' ' +
+-                      (!this.state.leftSideSettings && this.props.index === 0
+-                        ? style.buttonOpacity
+-                        : '') +
+-                      ' ' +
+-                      (!this.state.rightSideSettings && this.props.index === 1
+-                        ? style.buttonOpacity
+-                        : '')
+-                    }
+-                    title="Import saved side settings"
+-                    onClick={this.onImportSideSettingsClick}
+-                    disabled={
+-                      // Disabled if this side's settings haven't been saved
+-                      (!this.state.leftSideSettings &&
+-                        this.props.index === 0) ||
+-                      (!this.state.rightSideSettings && this.props.index === 1)
+-                    }
+-                  >
+-                    <ImportIcon />
+-                  </button>
+-                </div>
+-              </h3>
+-              <label class={style.sectionEnabler}>
+-                Resize
+-                <Toggle
+-                  name="resize.enable"
+-                  checked={!!processorState.resize.enabled}
+-                  onChange={this.onProcessorEnabledChange}
+-                />
+-              </label>
+-              <Expander>
+-                {processorState.resize.enabled ? (
+-                  <ResizeOptionsComponent
+-                    isVector={Boolean(source && source.vectorImage)}
+-                    inputWidth={source ? source.preprocessed.width : 1}
+-                    inputHeight={source ? source.preprocessed.height : 1}
+-                    options={processorState.resize}
+-                    onChange={this.onResizeOptionsChange}
++            <div id={editId} class={style.imageEdits} hidden={!editOpen}>
++              <div class={style.editToggles}>
++                {!(compactView && processorState.resize.enabled) && <label class={style.sectionEnabler}>
++                  Resize
++                  <Toggle
++                    name="resize.enable"
++                    checked={!!processorState.resize.enabled}
++                    onChange={this.onProcessorEnabledChange}
+                   />
+-                ) : null}
+-              </Expander>
++                </label>}
++                <label class={style.sectionEnabler}>
++                  Reduce palette
++                  <Toggle
++                    name="quantize.enable"
++                    checked={!!processorState.quantize.enabled}
++                    onChange={this.onProcessorEnabledChange}
++                  />
++                </label>
++              </div>
++              <div class={style.resizeControls}>{resizeControls}</div>
+ 
+-              <label class={style.sectionEnabler}>
+-                Reduce palette
+-                <Toggle
+-                  name="quantize.enable"
+-                  checked={!!processorState.quantize.enabled}
+-                  onChange={this.onProcessorEnabledChange}
+-                />
+-              </label>
+               <Expander>
+                 {processorState.quantize.enabled ? (
+                   <QuantOptionsComponent
+@@ -248,28 +353,11 @@ export default class Options extends Component<Props, State> {
+           )}
+         </Expander>
+ 
+-        <h3 class={style.optionsTitle}>Compress</h3>
+-
+-        <section class={`${style.optionOneCell} ${style.optionsSection}`}>
+-          {supportedEncoderMap ? (
+-            <Select
+-              value={encoderState ? encoderState.type : 'identity'}
+-              onChange={this.onEncoderTypeChange}
+-              large
+-            >
+-              <option value="identity">{`Original Image ${
+-                this.props.source ? `(${this.props.source.file.name})` : ''
+-              }`}</option>
+-              {Object.entries(supportedEncoderMap).map(([type, encoder]) => (
+-                <option value={type}>{encoder.meta.label}</option>
+-              ))}
+-            </Select>
+-          ) : (
+-            <Select large>
+-              <option>Loading…</option>
+-            </Select>
+-          )}
+-        </section>
++        {(!compactView || editOpen) && (
++          <section class={style.optionOneCell + ' ' + style.optionsSection}>
++            {formatControl}
++          </section>
++        )}
+ 
+         <Expander>
+           {EncoderOptionComponent && (
+diff --git a/src/client/lazy-app/Compress/Options/style.css b/src/client/lazy-app/Compress/Options/style.css
+index ff59916..2bb9faa 100644
+--- a/src/client/lazy-app/Compress/Options/style.css
++++ b/src/client/lazy-app/Compress/Options/style.css
+@@ -1,7 +1,7 @@
+ .options-scroller {
+   --horizontal-padding: 15px;
+   border-radius: var(--scroller-radius);
+-  overflow: hidden;
++  overflow: clip;
+ 
+   /* At smaller widths, the multi-panel handles the scrolling */
+   @media (min-width: 600px) {
+@@ -103,6 +103,10 @@
+ 
+ .title-button {
+   composes: unbutton from global;
++  min-width: 24px;
++  min-height: 24px;
++  display: grid;
++  place-items: center;
+   svg {
+     --size: 20px;
+     display: block;
+@@ -156,3 +160,178 @@
+     opacity: 0.5;
+   }
+ }
++
++/* Compression and occasional edits share the same header on every viewport. */
++.controls-title {
++  padding: 0 10px 0 var(--horizontal-padding);
++
++  .title-and-buttons {
++    min-height: 44px;
++    align-items: center;
++    gap: 4px;
++  }
++
++  .title-button {
++    width: 36px;
++    height: 44px;
++    display: grid;
++    place-items: center;
++  }
++}
++
++.edit-disclosure {
++  composes: unbutton from global;
++  display: flex;
++  align-items: center;
++  justify-self: start;
++  min-width: 64px;
++  min-height: 44px;
++  gap: 8px;
++  padding: 0 8px;
++  color: inherit;
++  font: inherit;
++  border-radius: 4px;
++
++  svg {
++    width: 10px;
++    height: 10px;
++    fill: currentColor;
++    transform: none;
++  }
++
++  &[aria-expanded='true'] svg {
++    transform: rotate(180deg);
++  }
++
++  &:focus-visible {
++    outline: 2px solid currentColor;
++    outline-offset: -3px;
++  }
++
++  &:hover {
++    background: #0001;
++  }
++}
++
++.edits-applied {
++  width: 5px;
++  height: 5px;
++  border-radius: 50%;
++  background: currentColor;
++}
++
++/* The occasional edit toggles share one row; their forms retain their full width. */
++.edit-toggles {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
++
++  .section-enabler {
++    box-sizing: border-box;
++    min-height: 52px;
++    padding: 8px 10px;
++    gap: 8px;
++    line-height: 1.25;
++  }
++
++  .section-enabler + .section-enabler {
++    border-left: 1px solid var(--off-black);
++  }
++}
++
++.resize-dimensions { display: contents; }
++.compact-format { min-width: 0; display: grid; }
++.compact-resize {
++  display: flex;
++  align-items: center;
++  gap: 4px;
++  font-size: 13px;
++  font-weight: 500;
++  cursor: pointer;
++}
++@media (max-width: 599px) and (max-height: 480px) {
++  .controls-title { padding: 0 8px; }
++  .controls-title .title-and-buttons { gap: 4px; }
++  .edit-disclosure { min-width: 52px; gap: 4px; padding: 0 4px; }
++  .compact-format select {
++    display: block;
++    height: auto;
++    min-height: 44px;
++    padding-block: 0;
++    background: transparent;
++    color: inherit;
++    font: inherit;
++    font-weight: 600;
++  }
++  .compact-format svg { fill: currentColor; }
++  .resize-dimensions {
++    display: grid;
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++  .resize-dimensions .option-text-first {
++    grid-template-columns: auto minmax(0, 1fr);
++    gap: 4px;
++    padding: 4px;
++    font-size: 13px;
++  }
++  .resize-dimensions .text-field { min-height: 44px; font-size: 16px; }
++  .option-one-cell { padding: 4px 8px; }
++}
++
++/* Reorder the existing form visually without replacing local control state. */
++@media (max-width: 599px) and (max-height: 480px) {
++  .image-edits:not([hidden]),
++  .resize-options {
++    display: flex;
++    flex-direction: column;
++  }
++  .resize-controls,
++  .resize-dimensions {
++    order: -1;
++  }
++}
++
++/* Phone targets share the existing control rows. */
++@media (max-width: 599px) {
++  .controls-title .title-button { width: 44px; min-width: 44px; }
++  .text-field { min-height: 44px; font-size: 16px; }
++  .options-scroller select { min-height: 44px; }
++  .option-toggle { min-height: 44px; box-sizing: border-box; }
++  .compact-resize { min-height: 44px; }
++}
++@media (max-width: 599px) and (max-height: 480px) {
++  .controls-title { padding-inline: 4px; }
++  .controls-title .title-and-buttons { gap: 2px; }
++}
++
++/* Flexible fields keep their full value and label inside the existing disclosure. */
++.option-text-first { grid-template-columns: minmax(87px, max-content) minmax(0, 1fr); }
++.option-toggle { grid-template-columns: minmax(0, 1fr) auto; }
++.option-reveal { grid-template-columns: auto minmax(0, 1fr); }
++.option-one-cell { grid-template-columns: minmax(0, 1fr); }
++.text-field, .options-scroller, .compact-format { min-width: 0; }
++.title-and-buttons { grid-template-columns: minmax(0, 1fr); }
++@media (max-width: 599px) {
++  .option-text-first { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
++  .edit-toggles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
++  .controls-title .title-and-buttons { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
++  .controls-title .edit-disclosure { margin-right: auto; }
++  .controls-title .compact-format { flex: 1 1 100px; }
++}
++@media (max-width: 599px) and (max-height: 480px) {
++  .resize-dimensions { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
++  .resize-dimensions .option-text-first { grid-template-columns: auto minmax(0, 1fr); }
++}
++
++/* A wrapped sticky header would cover the active field in a short text-enlarged pane. */
++@media (max-width: 599px) and (max-height: 480px) {
++  @container compression-options (max-width: 18em) {
++    .options-title { position: static; }
++  }
++}
++
++/* Desktop sidebars also reflow when the type occupies their available width. */
++@media (min-width: 600px) {
++  @container compression-options (max-width: 18em) {
++    .option-text-first, .edit-toggles { grid-template-columns: minmax(0, 1fr); }
++  }
++}
+diff --git a/src/client/lazy-app/Compress/Output/custom-els/PinchZoom/index.ts b/src/client/lazy-app/Compress/Output/custom-els/PinchZoom/index.ts
+index e0d5863..bca602e 100644
+--- a/src/client/lazy-app/Compress/Output/custom-els/PinchZoom/index.ts
++++ b/src/client/lazy-app/Compress/Output/custom-els/PinchZoom/index.ts
+@@ -1,3 +1,4 @@
++// Productive UI v07: constrain transformed bounds in the centered layout coordinates.
+ import PointerTracker, { Pointer } from 'pointer-tracker';
+ import 'add-css:./styles.css';
+ import { isSafari } from 'client/lazy-app/util';
+@@ -77,10 +78,6 @@ function createMatrix(): SVGMatrix {
+   return getSVG().createSVGMatrix();
+ }
+ 
+-function createPoint(): SVGPoint {
+-  return getSVG().createSVGPoint();
+-}
+-
+ const MIN_SCALE = 0.01;
+ const MAX_SCALE = 100000;
+ 
+@@ -207,23 +204,16 @@ export default class PinchZoom extends HTMLElement {
+       return;
+     }
+ 
+-    // Create points for _positioningEl.
+-    let topLeft = createPoint();
+-    topLeft.x = positioningElBounds.left - thisBounds.left;
+-    topLeft.y = positioningElBounds.top - thisBounds.top;
+-    let bottomRight = createPoint();
+-    bottomRight.x = positioningElBounds.width + topLeft.x;
+-    bottomRight.y = positioningElBounds.height + topLeft.y;
+-
+-    // Calculate the intended position of _positioningEl.
+-    const matrix = createMatrix()
+-      .translate(x, y)
+-      .scale(scale)
+-      // Undo current transform
+-      .multiply(this._transform.inverse());
+-
+-    topLeft = topLeft.matrixTransform(matrix);
+-    bottomRight = bottomRight.matrixTransform(matrix);
++    // CSS transforms start at the child's layout origin. Flex centering is
++    // already part of its layout offset and must not be scaled a second time.
++    // Otherwise fitting a large photo can be clamped completely offscreen.
++    const layoutX = positioningElBounds.left - thisBounds.left - this.x;
++    const layoutY = positioningElBounds.top - thisBounds.top - this.y;
++    const topLeft = { x: layoutX + x, y: layoutY + y };
++    const bottomRight = {
++      x: topLeft.x + (positioningElBounds.width / this.scale) * scale,
++      y: topLeft.y + (positioningElBounds.height / this.scale) * scale,
++    };
+ 
+     // Ensure _positioningEl can't move beyond out-of-bounds.
+     // Correct for x
+diff --git a/src/client/lazy-app/Compress/Output/custom-els/TwoUp/index.ts b/src/client/lazy-app/Compress/Output/custom-els/TwoUp/index.ts
+index 2404191..7f94e26 100644
+--- a/src/client/lazy-app/Compress/Output/custom-els/TwoUp/index.ts
++++ b/src/client/lazy-app/Compress/Output/custom-els/TwoUp/index.ts
+@@ -39,6 +39,14 @@ export default class TwoUp extends HTMLElement {
+   constructor() {
+     super();
+     this._handle.className = styles.twoUpHandle;
++    this._handle.tabIndex = 0;
++    this._handle.setAttribute('role', 'slider');
++    this._handle.setAttribute('aria-label', 'Comparison divider');
++    this._handle.setAttribute('aria-valuemin', '0');
++    this._handle.setAttribute('aria-valuemax', '100');
++    this._handle.title =
++      'Drag to compare. Use arrow keys to adjust, 1/2/3 for preset views.';
++    this._handle.addEventListener('keydown', this._onHandleKeyDown);
+ 
+     // Watch for children changes.
+     // Note this won't fire for initial contents,
+@@ -100,31 +108,46 @@ export default class TwoUp extends HTMLElement {
+     }
+   }
+ 
+-  // KeyDown event handler
++  private _setRelativePosition(value: number) {
++    const axis = this.orientation === 'vertical' ? 'height' : 'width';
++    this._relativePosition = Math.max(0, Math.min(1, value));
++    this._position =
++      this.getBoundingClientRect()[axis] * this._relativePosition;
++    this._setPosition();
++  }
++
++  private _onHandleKeyDown = (event: KeyboardEvent) => {
++    if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing)
++      return;
++    const step = event.shiftKey ? 0.1 : 0.01;
++    const key = event.key;
++    let value = this._relativePosition;
++    if (key === 'ArrowLeft' || key === 'ArrowUp') value -= step;
++    else if (key === 'ArrowRight' || key === 'ArrowDown') value += step;
++    else if (key === 'Home') value = 0;
++    else if (key === 'End') value = 1;
++    else return;
++    event.preventDefault();
++    this._setRelativePosition(value);
++  };
++
++  // Preserve the existing shortcut mapping outside editable controls.
+   private _onKeyDown = (event: KeyboardEvent) => {
++    if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing)
++      return;
+     const target = event.target;
+-    if (target instanceof HTMLElement && target.closest('input')) return;
++    if (
++      target instanceof HTMLElement &&
++      (target.isContentEditable || target.closest('input, textarea, select'))
++    )
++      return;
+ 
+     if (event.code === 'Digit1' || event.code === 'Numpad1') {
+-      this._position = 0;
+-      this._relativePosition = 0;
+-      this._setPosition();
++      this._setRelativePosition(0);
+     } else if (event.code === 'Digit2' || event.code === 'Numpad2') {
+-      const dimensionAxis =
+-        this.orientation === 'vertical' ? 'height' : 'width';
+-      const bounds = this.getBoundingClientRect();
+-
+-      this._position = bounds[dimensionAxis] / 2;
+-      this._relativePosition = this._position / bounds[dimensionAxis] / 2;
+-      this._setPosition();
++      this._setRelativePosition(0.5);
+     } else if (event.code === 'Digit3' || event.code === 'Numpad3') {
+-      const dimensionAxis =
+-        this.orientation === 'vertical' ? 'height' : 'width';
+-      const bounds = this.getBoundingClientRect();
+-
+-      this._position = bounds[dimensionAxis];
+-      this._relativePosition = this._position / bounds[dimensionAxis];
+-      this._setPosition();
++      this._setRelativePosition(1);
+     }
+   };
+ 
+@@ -205,6 +228,15 @@ export default class TwoUp extends HTMLElement {
+ 
+   private _setPosition() {
+     this.style.setProperty('--split-point', `${this._position}px`);
++    const percent = Math.round(this._relativePosition * 100);
++    const first = this.orientation === 'vertical' ? 'Top' : 'Left';
++    const second = this.orientation === 'vertical' ? 'Bottom' : 'Right';
++    this._handle.setAttribute('aria-orientation', this.orientation);
++    this._handle.setAttribute('aria-valuenow', String(percent));
++    this._handle.setAttribute(
++      'aria-valuetext',
++      `${first} ${percent}%, ${second} ${100 - percent}%`,
++    );
+   }
+ }
+ 
+diff --git a/src/client/lazy-app/Compress/Output/custom-els/TwoUp/styles.css b/src/client/lazy-app/Compress/Output/custom-els/TwoUp/styles.css
+index 20ac669..dc234e8 100644
+--- a/src/client/lazy-app/Compress/Output/custom-els/TwoUp/styles.css
++++ b/src/client/lazy-app/Compress/Output/custom-els/TwoUp/styles.css
+@@ -1,3 +1,4 @@
++/* Productive UI v07: smaller phone thumb, wider invisible drag target. */
+ two-up {
+   display: grid;
+   position: relative;
+@@ -128,3 +129,16 @@ two-up[orientation='vertical'] > :nth-child(2):not(.two-up-handle) {
+     clip: rect(var(--split-point) auto auto auto);
+   }
+ }
++
++.two-up-handle:focus-visible {
++  outline: none;
++  & .scrubber {
++    box-shadow: inset 0 0 0 3px #fff, 0 0 0 2px #111;
++  }
++}
++
++two-up[orientation='vertical'] {
++  --thumb-size: 36px;
++  --bar-size: 2px;
++  --bar-touch-size: 44px;
++}
+diff --git a/src/client/lazy-app/Compress/Output/index.tsx b/src/client/lazy-app/Compress/Output/index.tsx
+index 511ecfe..7c7b612 100644
+--- a/src/client/lazy-app/Compress/Output/index.tsx
++++ b/src/client/lazy-app/Compress/Output/index.tsx
+@@ -1,5 +1,7 @@
++// Productive UI v08: keep fitted images framed across viewport and image changes.
+ import { h, Component, Fragment } from 'preact';
+ import type PinchZoom from './custom-els/PinchZoom';
++import type MultiPanel from '../custom-els/MultiPanel';
+ import type { ScaleToOpts } from './custom-els/PinchZoom';
+ import './custom-els/PinchZoom';
+ import './custom-els/TwoUp';
+@@ -37,6 +39,9 @@ interface State {
+   editingScale: boolean;
+   altBackground: boolean;
+   aliasing: boolean;
++  fitFeedback: string;
++  fitted: boolean;
++  viewOptionsOpen: boolean;
+ }
+ 
+ const scaleToOpts: ScaleToOpts = {
+@@ -52,15 +57,28 @@ export default class Output extends Component<Props, State> {
+     editingScale: false,
+     altBackground: false,
+     aliasing: false,
++    fitFeedback: '',
++    fitted: false,
++    viewOptionsOpen: false,
+   };
+   canvasLeft?: HTMLCanvasElement;
+   canvasRight?: HTMLCanvasElement;
+   pinchZoomLeft?: PinchZoom;
+   pinchZoomRight?: PinchZoom;
+   scaleInput?: HTMLInputElement;
++  controls?: HTMLDivElement;
++  viewOptions?: HTMLDivElement;
++  viewOptionsToggle?: HTMLButtonElement;
++  private fitFeedbackTimer = 0;
++  private fitFrame = 0;
++  private fitObserver?: ResizeObserver;
+   retargetedEvents = new WeakSet<Event>();
+ 
+   componentDidMount() {
++    document.addEventListener("pointerdown", this.onOutsideViewOptions);
++    document.addEventListener("keydown", this.onViewOptionsKeyDown);
++    this.fitObserver = new ResizeObserver(this.queueFit);
++    this.observeFitArea();
+     const leftDraw = this.leftDrawable();
+     const rightDraw = this.rightDrawable();
+ 
+@@ -81,6 +99,14 @@ export default class Output extends Component<Props, State> {
+     }
+   }
+ 
++  componentWillUnmount() {
++    document.removeEventListener("pointerdown", this.onOutsideViewOptions);
++    document.removeEventListener("keydown", this.onViewOptionsKeyDown);
++    window.clearTimeout(this.fitFeedbackTimer);
++    cancelAnimationFrame(this.fitFrame);
++    this.fitObserver?.disconnect();
++  }
++
+   componentDidUpdate(prevProps: Props, prevState: State) {
+     const prevLeftDraw = this.leftDrawable(prevProps);
+     const prevRightDraw = this.rightDrawable(prevProps);
+@@ -99,13 +125,8 @@ export default class Output extends Component<Props, State> {
+     const pinchZoom = this.pinchZoomLeft!;
+ 
+     if (sourceFileChanged) {
+-      // New image? Reset the pinch-zoom.
+-      pinchZoom.setTransform({
+-        allowChangeEvent: true,
+-        x: 0,
+-        y: 0,
+-        scale: 1,
+-      });
++      // A new image begins framed; later manual zoom/pan remains the user's choice.
++      this.setState({ fitted: true, fitFeedback: '' }, this.queueFit);
+     } else if (
+       oldSourceData &&
+       newSourceData &&
+@@ -131,6 +152,8 @@ export default class Output extends Component<Props, State> {
+     if (rightDraw && rightDraw !== prevRightDraw && this.canvasRight) {
+       drawDataToCanvas(this.canvasRight, rightDraw);
+     }
++    if (this.props.mobileView !== prevProps.mobileView) this.observeFitArea();
++    if (!sourceFileChanged && (oldSourceData !== newSourceData || this.props.mobileView !== prevProps.mobileView)) this.queueFit();
+   }
+ 
+   shouldComponentUpdate(nextProps: Props, nextState: State) {
+@@ -148,6 +171,22 @@ export default class Output extends Component<Props, State> {
+     return props.rightCompressed || (props.source && props.source.preprocessed);
+   }
+ 
++  private toggleViewOptions = () => {
++    this.setState({ viewOptionsOpen: !this.state.viewOptionsOpen });
++  };
++
++  private onOutsideViewOptions = (event: PointerEvent) => {
++    if (this.state.viewOptionsOpen && !this.viewOptions?.contains(event.target as Node)) {
++      this.setState({ viewOptionsOpen: false });
++    }
++  };
++
++  private onViewOptionsKeyDown = (event: KeyboardEvent) => {
++    if (event.key !== 'Escape' || !this.state.viewOptionsOpen) return;
++    event.preventDefault();
++    this.setState({ viewOptionsOpen: false }, () => this.viewOptionsToggle?.focus());
++  };
++
+   private toggleAliasing = () => {
+     this.setState((state) => ({
+       aliasing: !state.aliasing,
+@@ -160,16 +199,149 @@ export default class Output extends Component<Props, State> {
+     });
+   };
+ 
++  private manualZoom = () => {
++    cancelAnimationFrame(this.fitFrame);
++    if (this.state.fitted) this.setState({ fitted: false, fitFeedback: '' });
++  };
++
++  private observeFitArea = () => {
++    this.fitObserver?.disconnect();
++    if (this.pinchZoomLeft) this.fitObserver?.observe(this.pinchZoomLeft);
++    if (this.controls) this.fitObserver?.observe(this.controls);
++    this.controls?.parentElement?.querySelectorAll('[data-fit-panel]').forEach((panel) => {
++      this.fitObserver?.observe(panel);
++    });
++  };
++
++  private queueFit = () => {
++    if (!this.state.fitted) return;
++    cancelAnimationFrame(this.fitFrame);
++    this.fitFrame = requestAnimationFrame(() => {
++      if (this.state.fitted) void this.applyFit(false);
++    });
++  };
++
+   private zoomIn = () => {
++    this.manualZoom();
+     if (!this.pinchZoomLeft) throw Error('Missing pinch-zoom element');
+     this.pinchZoomLeft.scaleTo(this.state.scale * 1.25, scaleToOpts);
+   };
+ 
+   private zoomOut = () => {
++    this.manualZoom();
+     if (!this.pinchZoomLeft) throw Error('Missing pinch-zoom element');
+     this.pinchZoomLeft.scaleTo(this.state.scale / 1.25, scaleToOpts);
+   };
+ 
++  // Fit into the actual unobscured work area, not the canvas behind the tools.
++  private fitImage = () => this.applyFit(true);
++
++  private applyFit = async (announce: boolean): Promise<void> => {
++    const zoom = this.pinchZoomLeft;
++    const canvas = this.canvasLeft;
++    const controls = this.controls;
++    if (
++      !zoom ||
++      !canvas ||
++      !controls ||
++      !canvas.offsetWidth ||
++      !canvas.offsetHeight
++    )
++      return;
++
++    const stage = zoom.getBoundingClientRect();
++    const toolbar = controls.getBoundingClientRect();
++    const panels = Array.from(
++      controls.parentElement!.querySelectorAll('[data-fit-panel]'),
++    ).map((panel) => panel.getBoundingClientRect());
++    const back = controls
++      .parentElement!.querySelector('[data-fit-back]')!
++      .getBoundingClientRect();
++    const toolbarAtTop = toolbar.top < stage.top + stage.height / 2;
++    const margin = 12;
++    const imageW = canvas.offsetWidth;
++    const imageH = canvas.offsetHeight;
++    const regions = this.props.mobileView
++      ? [
++          {
++            left: stage.left,
++            right: stage.right,
++            top: Math.max(toolbar.bottom, back.bottom),
++            bottom: Math.min(stage.bottom, ...panels.map((panel) => panel.top)),
++          },
++        ]
++      : [
++          {
++            left: stage.left,
++            right: stage.right,
++            top: Math.max(back.bottom, toolbarAtTop ? toolbar.bottom : stage.top),
++            bottom: Math.min(
++              stage.bottom,
++              toolbarAtTop ? stage.bottom : toolbar.top,
++              ...panels.map((panel) => panel.top),
++            ),
++          },
++          {
++            left: Math.max(stage.left, panels[0]?.right || stage.left),
++            right: Math.min(stage.right, panels[1]?.left || stage.right),
++            top: toolbarAtTop ? toolbar.bottom : stage.top,
++            bottom: toolbarAtTop ? stage.bottom : toolbar.top,
++          },
++        ];
++    const fits = regions
++      .map((region) => ({
++        ...region,
++        scale: Math.min(
++          1,
++          (region.right - region.left - margin * 2) / imageW,
++          (region.bottom - region.top - margin * 2) / imageH,
++        ),
++      }))
++      .filter((region) => region.scale > 0);
++    const fit = fits.sort((a, b) => b.scale - a.scale)[0];
++
++    // On a phone the settings can cover the canvas. An explicit Fit request
++    // closes the existing panel only when it would limit the image framing.
++    const panel = controls.parentElement!.querySelector(
++      'multi-panel',
++    ) as MultiPanel | null;
++    const preferredScale = Math.min(
++      1,
++      (stage.width - margin * 2) / imageW,
++      (stage.bottom - toolbar.bottom - margin * 2) / imageH,
++    );
++    if (
++      announce &&
++      this.props.mobileView &&
++      panel?.querySelector('[content-expanded]') &&
++      (!fit || fit.scale < preferredScale)
++    ) {
++      await panel.closeAll();
++      return this.applyFit(announce);
++    }
++    if (!fit || fit.scale < 0.01) return;
++
++    const scale = fit.scale;
++    // Canvas is centered by flex layout before its translate/scale transform.
++    const baseX = stage.left + (stage.width - imageW) / 2;
++    const baseY = stage.top + (stage.height - imageH) / 2;
++    zoom.setTransform({
++      scale,
++      x: (fit.left + fit.right - imageW * scale) / 2 - baseX,
++      y: (fit.top + fit.bottom - imageH * scale) / 2 - baseY,
++      allowChangeEvent: true,
++    });
++    window.clearTimeout(this.fitFeedbackTimer);
++    this.setState({
++      fitted: true,
++      fitFeedback: announce ? 'Image fitted at ' + Math.round(scale * 100) + '% zoom.' : '',
++    });
++    this.fitFeedbackTimer = window.setTimeout(
++      () => this.setState({ fitFeedback: '' }),
++      1600,
++    );
++  };
++
+   private onRotateClick = () => {
+     const { preprocessorState: inputProcessorState } = this.props;
+     if (!inputProcessorState) return;
+@@ -203,6 +375,7 @@ export default class Output extends Component<Props, State> {
+     const target = event.target as HTMLInputElement;
+     const percent = parseFloat(target.value);
+     if (isNaN(percent)) return;
++    this.manualZoom();
+     if (!this.pinchZoomLeft) throw Error('Missing pinch-zoom element');
+ 
+     this.pinchZoomLeft.scaleTo(percent / 100, scaleToOpts);
+@@ -214,6 +387,7 @@ export default class Output extends Component<Props, State> {
+     }
+     this.setState({
+       scale: this.pinchZoomLeft.scale,
++      fitFeedback: '',
+     });
+     this.pinchZoomRight.setTransform({
+       scale: this.pinchZoomLeft.scale,
+@@ -238,6 +412,7 @@ export default class Output extends Component<Props, State> {
+     if (event.type !== 'wheel' && targetEl.closest(`.${twoUpHandle}`)) return;
+     // If we've already retargeted this event, let it through.
+     if (this.retargetedEvents.has(event)) return;
++    if (event.type === 'wheel' || event.type === 'touchstart' || event.type === 'mousedown' || event.type === 'pointerdown') this.manualZoom();
+     // Stop the event in its tracks.
+     event.stopImmediatePropagation();
+     event.preventDefault();
+@@ -264,7 +439,7 @@ export default class Output extends Component<Props, State> {
+ 
+   render(
+     { mobileView, leftImgContain, rightImgContain, source }: Props,
+-    { scale, editingScale, altBackground, aliasing }: State,
++    { scale, editingScale, altBackground, aliasing, fitFeedback, fitted, viewOptionsOpen }: State,
+   ) {
+     const leftDraw = this.leftDrawable();
+     const rightDraw = this.rightDrawable();
+@@ -331,14 +506,32 @@ export default class Output extends Component<Props, State> {
+             </pinch-zoom>
+           </two-up>
+         </div>
+-        <div class={style.controls}>
+-          <div class={style.buttonGroup}>
+-            <button class={style.firstButton} onClick={this.zoomOut}>
++        <div class={style.controls} ref={linkRef(this, 'controls')}>
++          <div class={style.buttonGroup} role="group" aria-label="Zoom">
++            <button
++              class={style.fitButton + (fitted ? ' ' + style.fitConfirmed : '')}
++              onClick={this.fitImage}
++              title={fitFeedback || 'Fit image'}
++              aria-label="Fit image"
++              aria-pressed={fitted}
++            >
++              Fit
++            </button>
++            <span class={style.fitStatus} role="status">
++              {fitFeedback}
++            </span>
++            <button
++              class={style.button}
++              onClick={this.zoomOut}
++              aria-label="Zoom out"
++              title="Zoom out"
++            >
+               <RemoveIcon />
+             </button>
+             {editingScale ? (
+               <input
+                 type="number"
++                aria-label="Zoom percentage"
+                 step="1"
+                 min="1"
+                 max="1000000"
+@@ -349,50 +542,87 @@ export default class Output extends Component<Props, State> {
+                 onBlur={this.onScaleInputBlur}
+               />
+             ) : (
+-              <span
++              <button
++                type="button"
+                 class={style.zoom}
+-                tabIndex={0}
+-                onFocus={this.onScaleValueFocus}
++                aria-label={`Zoom ${Math.round(
++                  scale * 100,
++                )} percent, edit zoom`}
++                onClick={this.onScaleValueFocus}
+               >
+                 <span class={style.zoomValue}>{Math.round(scale * 100)}</span>%
+-              </span>
++              </button>
+             )}
+-            <button class={style.lastButton} onClick={this.zoomIn}>
++            <button
++              class={style.lastButton}
++              onClick={this.zoomIn}
++              aria-label="Zoom in"
++              title="Zoom in"
++            >
+               <AddIcon />
+             </button>
+           </div>
+-          <div class={style.buttonGroup}>
++          <div
++            class={style.viewOptions + (viewOptionsOpen ? ' ' + style.viewOptionsOpen : '')}
++            ref={linkRef(this, 'viewOptions')}
++          >
++            <button
++              type="button"
++              class={style.viewOptionsToggle}
++              ref={linkRef(this, 'viewOptionsToggle')}
++              aria-label="View options"
++              aria-expanded={viewOptionsOpen}
++              aria-controls="image-view-options"
++              title="View options"
++              onClick={this.toggleViewOptions}
++            >
++              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
++                <circle cx="5" cy="12" r="2" />
++                <circle cx="12" cy="12" r="2" />
++                <circle cx="19" cy="12" r="2" />
++              </svg>
++            </button>
++            <div id="image-view-options" class={style.buttonGroup} role="group" aria-label="Image view">
+             <button
+               class={style.firstButton}
+               onClick={this.onRotateClick}
+-              title="Rotate"
++              title="Rotate image clockwise"
++              aria-label="Rotate image clockwise"
+             >
+               <RotateIcon />
++              <span class={style.viewLabel}>Rotate clockwise</span>
+             </button>
+             {!isSafari && (
+               <button
+                 class={style.button}
+                 onClick={this.toggleAliasing}
+-                title="Toggle smoothing"
++                title="Pixelated preview"
++                aria-label="Pixelated preview"
++                aria-pressed={aliasing}
+               >
+                 {aliasing ? (
+                   <ToggleAliasingActiveIcon />
+                 ) : (
+                   <ToggleAliasingIcon />
+                 )}
++                <span class={style.viewLabel}>Pixelated preview</span>
+               </button>
+             )}
+             <button
+               class={style.lastButton}
+               onClick={this.toggleBackground}
+-              title="Toggle background"
++              title="Light background"
++              aria-label="Light background"
++              aria-pressed={altBackground}
+             >
+               {altBackground ? (
+                 <ToggleBackgroundActiveIcon />
+               ) : (
+                 <ToggleBackgroundIcon />
+               )}
++              <span class={style.viewLabel}>Light background</span>
+             </button>
++            </div>
+           </div>
+         </div>
+       </Fragment>
+diff --git a/src/client/lazy-app/Compress/Output/style.css b/src/client/lazy-app/Compress/Output/style.css
+index eae602f..490db04 100644
+--- a/src/client/lazy-app/Compress/Output/style.css
++++ b/src/client/lazy-app/Compress/Output/style.css
+@@ -1,3 +1,4 @@
++/* Productive UI v07: Fit feedback and 44px phone controls in the existing rows. */
+ .output {
+   display: contents;
+ 
+@@ -47,9 +48,13 @@
+   contain: content;
+   grid-area: header;
+   align-self: center;
+-  padding: 9px 66px;
++  padding: 5px 66px;
++
++  @media (max-width: 379px) {
++    padding: 5px 56px;
++  }
+   position: relative;
+-  gap: 6px;
++  gap: 4px;
+ 
+   /* Allow clicks to fall through to the pinch zoom area */
+   pointer-events: none;
+@@ -59,6 +64,7 @@
+ 
+   @media (min-width: 860px) {
+     padding: 9px;
++    gap: 12px;
+     flex-wrap: wrap-reverse;
+     grid-area: viewportOpts;
+     align-self: end;
+@@ -87,8 +93,9 @@
+   cursor: pointer;
+ 
+   &:focus-visible {
+-    box-shadow: 0 0 0 2px #fff;
+-    outline: none;
++    box-shadow: 0 0 0 2px var(--blue);
++    outline: 1px solid #101010;
++    outline-offset: -1px;
+     z-index: 1;
+   }
+ }
+@@ -121,6 +128,9 @@
+ .zoom {
+   cursor: text;
+   width: 7rem;
++  @media (max-width: 379px) {
++    width: 5rem;
++  }
+   font: inherit;
+   text-align: center;
+   justify-content: center;
+@@ -129,15 +139,15 @@
+     box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.2), 0 0 0 2px #fff;
+   }
+ }
+-span.zoom {
++button.zoom {
+   color: #939393;
+-  font-size: 0.8rem;
++  font-size: 13px;
+   line-height: 1.2;
+-  font-weight: 100;
++  font-weight: 500;
+ }
+ input.zoom {
+-  font-size: 1.2rem;
+-  letter-spacing: 0.05rem;
++  font-size: 16px;
++  letter-spacing: 0;
+   font-weight: 700;
+   text-indent: 3px;
+   color: #fff;
+@@ -146,11 +156,11 @@ input.zoom {
+ .zoom-value {
+   margin: 0 3px 0 0;
+   padding: 0 2px;
+-  font-size: 1.2rem;
+-  letter-spacing: 0.05rem;
++  font-size: 16px;
++  letter-spacing: 0;
+   font-weight: 700;
+   color: #fff;
+-  border-bottom: 1px dashed #999;
++  border-bottom: 1px dotted #aaa;
+ }
+ 
+ .buttons-no-wrap {
+@@ -166,3 +176,140 @@ input.zoom {
+   image-rendering: crisp-edges;
+   image-rendering: pixelated;
+ }
++
++.fit-button {
++  composes: first-button;
++  width: 56px;
++  justify-content: center;
++  padding: 0;
++  font-size: 1.2rem;
++  font-weight: 600;
++}
++
++.fit-confirmed,
++.fit-confirmed:hover {
++  background: var(--blue);
++  color: var(--dark-text);
++}
++
++.fit-status {
++  position: absolute;
++  width: 1px;
++  height: 1px;
++  padding: 0;
++  overflow: hidden;
++  clip: rect(0, 0, 0, 0);
++  white-space: nowrap;
++}
++
++@media (max-width: 859px) {
++  .button,
++  .zoom {
++    height: 44px;
++    min-width: 44px;
++  }
++}
++
++/* Keep the comparison divider inside the visible phone preview. */
++@media (max-width: 599px) {
++  .two-up {
++    position: relative;
++    inset: auto;
++    grid-area: preview;
++    min-height: 0;
++  }
++}
++
++.button[aria-pressed='true']:not(.fit-button) {
++  background: #474b4e;
++  box-shadow: inset 0 -3px var(--blue);
++}
++
++
++/* Keep frequent zoom actions in one row; occasional view actions open in place. */
++.controls { overflow: visible; contain: none; z-index: 10; }
++.view-options { position: relative; }
++.view-options-toggle { display: none; }
++.view-label { display: none; }
++@media (max-width: 859px) {
++  .controls { padding: 5px 8px 5px 64px; flex-wrap: nowrap; }
++  .view-options-toggle {
++    display: grid;
++    place-items: center;
++    width: 44px;
++    height: 44px;
++    padding: 0;
++    border: 1px solid #111;
++    border-radius: 6px;
++    background: rgba(29, 29, 29, .96);
++    color: white;
++    cursor: pointer;
++  }
++  .view-options-toggle svg { fill: currentColor; }
++  .view-options-toggle:hover,
++  .view-options-toggle[aria-expanded='true'] { background: #474b4e; }
++  .view-options-toggle:focus-visible {
++    outline: 2px solid var(--blue);
++    outline-offset: 2px;
++  }
++  .view-options .button-group {
++    display: none;
++    position: absolute;
++    right: 0;
++    top: calc(100% + 6px);
++    width: 206px;
++    padding: 4px;
++    border: 1px solid #5c6165;
++    border-radius: 8px;
++    background: #202225;
++    box-shadow: 0 8px 24px #0008;
++  }
++  .view-options-open .button-group { display: flex; flex-direction: column; }
++  .view-options .button {
++    border: 0;
++    border-radius: 4px;
++    gap: 12px;
++    justify-content: start;
++    font-size: 14px;
++    padding: 0 10px;
++  }
++  .view-options .button svg { width: 22px; height: 22px; flex: none; }
++  .view-label { display: inline; }
++}
++@media (min-width: 600px) and (max-width: 859px) {
++  .controls { padding-left: 86px; }
++}
++
++@media (max-width: 379px) {
++  .fit-button { width: 48px; }
++}
++
++/* Keep precision controls readable when text grows independently of the viewport. */
++.zoom { width: 84px; padding-inline: 4px; flex-wrap: wrap; white-space: normal; }
++.zoom-value { margin-right: 2px; padding-inline: 0; }
++@media (max-width: 859px) {
++  .controls { padding-left: 60px; padding-right: 4px; align-items: stretch; min-width: 0; }
++  .button-group { align-items: stretch; }
++  .button, .zoom { height: auto; min-height: 44px; }
++  .view-options { display: flex; align-items: stretch; }
++  .view-options-toggle { height: auto; min-height: 44px; }
++  .view-options .button-group {
++    box-sizing: border-box;
++    width: max-content;
++    min-width: 206px;
++    max-width: calc(100vw - 24px);
++    max-height: calc(100vh - 100px);
++    overflow-y: auto;
++  }
++  .view-options .button { white-space: normal; padding-block: 8px; }
++  .view-label { min-width: 0; overflow-wrap: break-word; }
++}
++@media (max-width: 379px) { .zoom { width: 68px; } }
++
++@media (min-width: 860px) {
++  .button, .zoom { height: auto; min-height: 39px; }
++  .zoom { flex-wrap: nowrap; white-space: nowrap; }
++  button.zoom { width: max(84px, 6em); }
++  input.zoom { width: max(84px, 4em); }
++  .view-options { display: flex; align-items: stretch; }
++}
+diff --git a/src/client/lazy-app/Compress/Results/index.tsx b/src/client/lazy-app/Compress/Results/index.tsx
+index f7015c0..83d8020 100644
+--- a/src/client/lazy-app/Compress/Results/index.tsx
++++ b/src/client/lazy-app/Compress/Results/index.tsx
+@@ -1,3 +1,4 @@
++// Modified by Productive UI v0.7: native settings disclosure separate from Download.
+ import { h, Component, Fragment } from 'preact';
+ 
+ import * as style from './style.css';
+@@ -16,35 +17,12 @@ interface Props {
+   typeLabel: string;
+ }
+ 
+-interface State {
+-  showLoadingState: boolean;
+-}
+-
+-const loadingReactionDelay = 500;
+-
+-export default class Results extends Component<Props, State> {
+-  state: State = {
+-    showLoadingState: this.props.loading,
+-  };
+-
+-  /** The timeout ID between entering the loading state, and changing UI */
+-  private loadingTimeoutId: number = 0;
+-
+-  componentDidUpdate(prevProps: Props, prevState: State) {
+-    if (prevProps.loading && !this.props.loading) {
+-      // Just stopped loading
+-      clearTimeout(this.loadingTimeoutId);
+-      this.setState({ showLoadingState: false });
+-    } else if (!prevProps.loading && this.props.loading) {
+-      // Just started loading
+-      this.loadingTimeoutId = self.setTimeout(
+-        () => this.setState({ showLoadingState: true }),
+-        loadingReactionDelay,
+-      );
++export default class Results extends Component<Props> {
++  private onDownload = (event: MouseEvent) => {
++    if (this.props.loading || !this.props.downloadUrl || !this.props.imageFile || !this.props.source) {
++      event.preventDefault();
++      return;
+     }
+-  }
+-
+-  private onDownload = () => {
+     // GA can’t do floats. So we round to ints. We're deliberately rounding to nearest kilobyte to
+     // avoid cases where exact image sizes leak something interesting about the user.
+     const before = Math.round(this.props.source!.file.size / 1024);
+@@ -59,8 +37,7 @@ export default class Results extends Component<Props, State> {
+   };
+ 
+   render(
+-    { source, imageFile, downloadUrl, flipSide, typeLabel }: Props,
+-    { showLoadingState }: State,
++    { source, imageFile, downloadUrl, flipSide, typeLabel, loading }: Props,
+   ) {
+     const prettySize = imageFile && prettyBytes(imageFile.size);
+     const isOriginal = !source || !imageFile || source.file === imageFile;
+@@ -81,33 +58,39 @@ export default class Results extends Component<Props, State> {
+           (isOriginal ? style.isOriginal : '')
+         }
+       >
++        <button
++          type="button"
++          class={style.panelToggle}
++          data-panel-toggle=""
++          aria-label={`${typeLabel} settings`}
++        />
+         <div class={style.expandArrow}>
+           <Arrow />
+         </div>
+-        <div class={style.bubble}>
++        <div class={style.bubble} aria-live="polite" aria-busy={loading}>
+           <div class={style.bubbleInner}>
+             <div class={style.sizeInfo}>
+               <div class={style.fileSize}>
+-                {prettySize ? (
++                {loading ? (
++                  <span class={style.pending}>Updating…</span>
++                ) : prettySize ? (
+                   <Fragment>
+-                    {prettySize.value}{' '}
++                    <span class={style.byteValue}>{prettySize.value}</span>{' '}
+                     <span class={style.unit}>{prettySize.unit}</span>
+-                    <span class={style.typeLabel}> {typeLabel}</span>
++                    <span class={style.typeLabel} title={typeLabel}>
++                      {isOriginal ? 'Input' : typeLabel}
++                    </span>
+                   </Fragment>
+                 ) : (
+                   '…'
+                 )}
+               </div>
+             </div>
+-            <div class={style.percentInfo}>
+-              <svg
+-                viewBox="0 0 1 2"
+-                class={style.bigArrow}
+-                preserveAspectRatio="none"
++            {!loading && <div class={style.percentInfo}>
++              <div
++                class={style.percentOutput}
++                aria-label={(percent || 0) + (diff && diff > 1 ? '% larger' : '% smaller')}
+               >
+-                <path d="M1 0v2L0 1z" />
+-              </svg>
+-              <div class={style.percentOutput}>
+                 {diff && diff !== 1 && (
+                   <span class={style.sizeDirection}>
+                     {diff < 1 ? '↓' : '↑'}
+@@ -116,25 +99,25 @@ export default class Results extends Component<Props, State> {
+                 <span class={style.sizeValue}>{percent || 0}</span>
+                 <span class={style.percentChar}>%</span>
+               </div>
+-            </div>
++            </div>}
+           </div>
+         </div>
+         <a
+-          class={showLoadingState ? style.downloadDisable : style.download}
+-          href={downloadUrl}
++          class={loading || !downloadUrl ? style.downloadDisable : style.download}
++          href={loading ? undefined : downloadUrl}
++          role="link"
++          tabIndex={0}
++          aria-disabled={loading || !downloadUrl}
++          aria-busy={loading}
+           download={imageFile ? imageFile.name : ''}
+-          title="Download"
++          title={loading ? "Updating " + typeLabel : "Download"}
++          aria-label={"Download " + typeLabel}
+           onClick={this.onDownload}
+         >
+-          <svg class={style.downloadBlobs} viewBox="0 0 89.6 86.9">
+-            <title>Download</title>
+-            <path d="M27.3 72c-8-4-15.6-12.3-16.9-21-1.2-8.7 4-17.8 10.5-26s14.4-15.6 24-16 21.2 6 28.6 16.5c7.4 10.5 10.8 25 6.6 34S64.1 71.8 54 73.6c-10.2 2-18.7 2.3-26.7-1.6z" />
+-            <path d="M19.8 24.8c4.3-7.8 13-15 21.8-15.7 8.7-.8 17.5 4.8 25.4 11.8 7.8 6.9 14.8 15.2 14.7 24.9s-7.1 20.7-18 27.6c-10.8 6.8-25.5 9.5-34.2 4.8S18.1 61.6 16.7 51.4c-1.3-10.3-1.3-18.8 3-26.6z" />
+-          </svg>
+           <div class={style.downloadIcon}>
+             <DownloadIcon />
+           </div>
+-          {showLoadingState && <loading-spinner />}
++          {loading && <loading-spinner />}
+         </a>
+       </div>
+     );
+diff --git a/src/client/lazy-app/Compress/Results/style.css b/src/client/lazy-app/Compress/Results/style.css
+index 82971b3..e61ebcc 100644
+--- a/src/client/lazy-app/Compress/Results/style.css
++++ b/src/client/lazy-app/Compress/Results/style.css
+@@ -1,359 +1,132 @@
+-@font-face {
+-  font-family: 'Roboto Mono Numbers';
+-  font-style: normal;
+-  font-weight: 700;
+-  /* Just 0132456789. https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@700&text=0123456789 */
+-  src: url('data:font/woff;base64,d09GRgABAAAAAAkEAA0AAAAACygAAQABAAAAAAAAAAAAAAAAAAAAAAAAAABHU1VCAAABMAAAADYAAAA2kxWCFk9TLzIAAAFoAAAAYAAAAGCY9cGQU1RBVAAAAcgAAABEAAAAROXczCxjbWFwAAACDAAAADwAAAA8AFsAbWdhc3AAAAJIAAAACAAAAAgAAAAQZ2x5ZgAAAlAAAASiAAAF7GtBYvxoZWFkAAAG9AAAADYAAAA2ATacDmhoZWEAAAcsAAAAJAAAACQKsQEqaG10eAAAB1AAAAAaAAAAGgb1AeRsb2NhAAAHbAAAABoAAAAaCBgG1W1heHAAAAeIAAAAIAAAACAAKwE6bmFtZQAAB6gAAAE7AAACbDvbXDhwb3N0AAAI5AAAACAAAAAg/20AZQABAAAACgAyADQABERGTFQAGmN5cmwAJGdyZWsAJGxhdG4AJAAEAAAAAP//AAAAAAAAAAAAAAAAAAQEzQK8AAUAAAWaBTMAAAEfBZoFMwAAA9EAZgIAAAAAAAAJAAAAAAAA4AAC/xAAIFsAAAAgAAAAAEdPT0cAIAAgADkIYv3VAAAIYgIrIAABn08BAAAEOgWwAAAAIAABAAEAAQAIAAIAAAAUAAIAAAAkAAJ3Z2h0AQAAAGl0YWwBCwABAAQAEAABAAAAAAEQArwAAAADAAEAAgERAAAAAAABAAAAAAACAAAAAwAAABQAAwABAAAAFAAEACgAAAAGAAQAAQACACAAOf//AAAAIAAw////4f/SAAEAAAAAAAAAAQAB//8AD3icjZRLbBtVFIbv9SsihTROMh7P056M37FrJ54ZO/Y4sT12/IidOCl9JU3bxGneSaPS0CLBolC6i5AAKYukCEQrqFBaQ0ok1AqEVCQ2bGCRAgKEKpAogQVigdTYYSZeYBEhMaure4/u/P93/nOBGizv/qqJaT8DGHCBMAAxPWez22xsq65Op0P0LQbUYPB3CAFBgBzH85yy8ncou6i+RalhW5V6O2xpQTSxeKSrtDB/O9IVl7oipfmFUiQSK49juDHldUkobVJhmDHt9WeNCKqCV1QueHJ5K5POZtOZreXK9eWtdCabzaS3oNZk9r018KyVZQmSXRqsRAYu2iysw9k6EYdmysQACNYBUAvaEtABMKpntYhVrxYOlq/CRW3ppz+uPH4byDU9AGiS2vuyMzDKM1BQxPO1/pgaP8ienTqIaJLly7ApdcHl9IidoffOXfhESmQhSlPkkWBbCsdIBDXmAhXnD7A183I0+lL69LVgsKs3FlsfDZ800SYSJ3LtTI/DOSZWdB8rOs7sbmvSso6czBep/VsVHs/UYK7qs/8frSy8sdI5zJhbKZI6KvgKFG2uPDqcTL4/Mnc3kegjKepEhCsQBJmKRu/Mja9HoxloMJNExuXPY8pHHBPVgw9wgng67M3hFE3hWMo1s+bn/J0B4c2J0JS7LWHAkk7nsHdilef4EMe/esIRRQ1GEsNTbe5enGYAUCm50YzJvagHDUqCGIgyekbvl5EH9OqPKj+X1w6oRqDh5s4jKBIqSv3aTuhW5T4Uf4S/+coPFUJLMqEe+QYfAIdRYZ9RGRNj+DcjhUszwzOr3zdaUFR0RoZomkKNWH9weKm+8rv6SCJx+9Tzm6IYEoOdN6az502sStp5oPoi0EgdONBgY9nRUHjCanVNnT57TRCCfZJUGntms7tbsjXB6Lbsa1pWldXeA3YQlX2xrZo6nQpB9jWr2qC6qmw/3N9ffu9Ifc76YWV7ZORUKh67t7R4p7s74ee41Sn/catNRJ9IiuGbC42VbW6AJGmaJAvtvkGaZhqcGNWjvffc7Fzl6/XZF77K54/lJWlzpriRkPqNzS3t2PDrPB+qoE6LdTwcLlosTofDfqkwSHc0I6jCNil3J1GdlBjPIAxkNIkdqPq2/Dm0apHVh4/98iiBedlrl5xRL0iB03JlbfT2HKO6f9b7o6qu9VuT1P/a15iSka53i8V3xEiCIrCMhz8im+2NxzemJj+Ix3oFHx63OiXMzP5lIsjcIW+OoMw0QeR9vjxJ0BSGonGX/KYYjShqiLe5JCOKazzFlb1HilspCmNOexTFUm7PrDi5xvGK2rXJvisdpKcJ6WTc0+VSRz9JUgRODHIdBUpBThVUeXcGxykKxzMed0YeEDnnaSXho7t/arwyHQeIAXCWlYfYEhCaeH4fpSqZALIHq3mfbaR6AHPNyKfQMDR0VOqObp5f3JBDFxD4N6baBxkTh9RHhOD1V4QCTuAkjufbPX0UxTxpx4nYd79cnJ2BlltnXvymv//4QE/P3ZnJjXg8pz/4lAXRFS67D/nglx6bbSIYnHTYvQ6H41KhaOKbWwzgbxq6UxkAAAABAAAAAwAA+7NEP18PPPUACwgAAAAAAMTwES4AAAAA2tg/q/wF/dUGRwhiAAEACQACAAAAAAAAAAEAAAhi/dUAAATN/AX+hgZHAAEAAAAAAAAAAAAAAAAAAAABBM0AAAAAAI0ArQBGAGAAOwB1AGkARQBtAGEAAAAAAAAAAABcAG4AsgEiAUMBjgHxAgQCkwL2AAAAAQAAAAwAsQAWAIcABQABAAAAAAAAAAAAAAAAAAMAAXicfZG9TgJBFIW/ESQajdHGwsJsZbRgwb9GG39iCImiUaKdyYq4YFjWwBLji/ggxtoHoPSJPDs7qzSYmztz5s6cc+bOAIu8U8AU54FPZYYNq1pleIY5xg4X2OPb4SKeKTk8y5rZcLjEujlyeImmuc+wkZf5cHhB+Mvh5T99s6L6mFNiXnhjQJeQDgkeO1TZZl+oqUpb87VOPSgTpceFxr5FV+LFPOtMyzKPGWnuqDZgqPWmVUzkMOSAiiKUT3piJD1frJjIVmNFSE9KT1Y9EaNi1XPfyLluTbnNibLHI7vSrdo4pMaloiY0yckZ5V/OtP7y/VvdK+2oa3e8CY//dfPus95fbfgEqgTqPX1b375VqN2e1Fuq9OXTtt2fU9f/nNHgRmNZ/5K63mk3/6u6MnDMhlWK0vUPUDBdTwAAAwAAAAAAAP9qAGQAAAABAAAAAAAAAAAAAAAAAAAAAA==')
+-    format('woff');
+-}
+-
+-@keyframes action-enter {
+-  from {
+-    transform: rotate(-90deg);
+-    opacity: 0;
+-    animation-timing-function: ease-out;
+-  }
+-}
+-
+-@keyframes action-leave {
+-  from {
+-    transform: rotate(0deg);
+-    opacity: 1;
+-    animation-timing-function: ease-out;
+-  }
+-}
+-
++/* Keep output bytes prominent and Download stable across compression states. */
+ .results {
+-  --download-overflow-size: 9px;
+-  background: rgba(0, 0, 0, 0.67);
+-  border-radius: 5px;
++  position: relative;
+   display: grid;
+-  grid-template-columns: max-content [bubble] 1fr [download] max-content;
+-
+-  @media (min-width: 600px) {
+-    --download-overflow-size: 30px;
+-    background: none;
+-    border-radius: none;
+-    grid-template-columns: [download] auto [bubble] 1fr;
+-    align-items: center;
+-    margin-bottom: calc(var(--download-overflow-size) / 2);
+-  }
++  grid-template-columns: 32px [bubble] minmax(0, 1fr) [download] 44px;
++  gap: 4px;
++  align-items: center;
++  min-height: 56px;
++  padding: 0 4px 0 0;
++  border: 1px solid #3d4144;
++  border-radius: 7px;
++  background: #1c1f21;
+ }
++.results-left { composes: results; }
++.results-right { composes: results; }
+ 
++.panel-toggle {
++  position: absolute;
++  inset: 0;
++  z-index: 1;
++  border: 0;
++  border-radius: 6px;
++  padding: 0;
++  background: transparent;
++  cursor: pointer;
++}
++.panel-toggle:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+ .expand-arrow {
+-  fill: var(--white);
++  fill: white;
+   transform: rotate(180deg);
+-  margin: 0 1rem;
+-  align-self: center;
+-
+-  @media (min-width: 600px) {
+-    display: none;
+-  }
+-
+-  :focus & {
+-    fill: var(--main-theme-color);
+-  }
+-
+-  [content-expanded] & {
+-    transform: none;
+-  }
+-
+-  svg {
+-    display: block;
+-    --size: 15px;
+-    width: var(--size);
+-    height: var(--size);
+-  }
+-}
+-
+-.file-size {
+-}
+-
+-.bubble {
++  margin: 0 9px;
+   align-self: center;
+-
+-  @media (min-width: 600px) {
+-    position: relative;
+-    width: max-content;
+-    grid-row: 1;
+-    grid-column: bubble;
+-
+-    &::before {
+-      content: '';
+-      position: absolute;
+-      top: 0;
+-      left: 0;
+-      right: 0;
+-      bottom: 0;
+-      border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='186.5' height='280.3' viewBox='0 0 186.5 280.3'%3E%3Cpath fill='rgba(30,31,29,0.69)' d='M181.5 0H16.4a5 5 0 00-5 5v134L0 146.5h11.4v128.8a5 5 0 005 5h165.1a5 5 0 005-5V5a5 5 0 00-5-5z'/%3E%3Cpath fill='rgba(0,0,0,0.23)' d='M16.4 1a4 4 0 00-4 4v134.5l-.5.3-8.6 5.7h9v129.8a4 4 0 004 4h165.2a4 4 0 004-4V5a4 4 0 00-4-4H16.4m0-1h165.1a5 5 0 015 5v270.3a5 5 0 01-5 5H16.4a5 5 0 01-5-5V146.5H0l11.4-7.5V5a5 5 0 015-5z'/%3E%3C/svg%3E");
+-      border-image-slice: 12 12 12 17 fill;
+-      border-image-width: 12px 12px 12px 17px;
+-      border-image-repeat: repeat;
+-    }
+-  }
+ }
++[content-expanded] .expand-arrow { transform: none; }
++.expand-arrow svg { display: block; width: 15px; height: 15px; }
+ 
++.bubble { min-width: 0; grid-row: 1; grid-column: bubble; }
+ .bubble-inner {
+-  display: grid;
+-  grid-template-columns: [size-info] 1fr [percent-info] auto;
+-
+-  @media (min-width: 600px) {
+-    position: relative;
+-    --main-padding: 1px;
+-    --speech-padding: 2.1rem;
+-    padding: var(--main-padding) var(--main-padding) var(--main-padding)
+-      var(--speech-padding);
+-    gap: 0.9rem;
+-  }
+-}
+-
+-.unit {
+-  color: var(--main-theme-color);
+-}
+-
+-.type-label {
+-  @media (min-width: 600px) {
+-    display: none;
+-  }
+-}
+-
+-.size-info {
+-  background: var(--dark-gray);
+-  border-radius: 19px;
+-  align-self: center;
+-  justify-self: start;
+-  grid-column: size-info;
+-  grid-row: 1;
+-  justify-self: start;
+-  padding: 0.6rem 1.2rem;
+-  margin: 0.4rem 0;
+-
+-  @media (min-width: 600px) {
+-    border-radius: none;
+-    background: none;
+-    padding: 0;
+-    margin: 0;
+-  }
+-}
+-
+-.percent-info {
+-  align-self: center;
+-  margin-left: 1rem;
+-  margin-right: 0.3rem;
+-
+-  @media (min-width: 600px) {
+-    margin: 0;
+-    display: grid;
+-    --arrow-width: 16px;
+-    grid-template-columns: [arrow] var(--arrow-width) [data] auto;
+-    grid-column: percent-info;
+-    grid-row: 1;
+-    --shadow-direction: -1px;
+-    filter: drop-shadow(var(--shadow-direction) 0 0 rgba(0, 0, 0, 0.67));
+-  }
+-}
+-
+-.big-arrow {
+-  display: none;
+-
+-  @media (min-width: 600px) {
+-    display: block;
+-    width: 100%;
+-    fill: var(--main-theme-color);
+-    grid-column: arrow;
+-    grid-row: 1;
+-    align-self: stretch;
+-  }
+-}
+-
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: 8px;
++}
++.size-info { min-width: 0; }
++.file-size { line-height: 1.25; }
++.byte-value { font-size: 22px; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; }
++.unit { color: var(--main-theme-color); font-size: 13px; font-weight: 600; }
++.type-label { display: block; color: #c2c5c7; font-size: 12px; line-height: 1.2; }
++.percent-info { flex: none; }
+ .percent-output {
+-  grid-column: data;
+-  grid-row: 1;
+-  display: grid;
+-  grid-template-columns: auto auto auto;
+-  line-height: 1;
+-
+-  @media (min-width: 600px) {
+-    background: var(--main-theme-color);
+-    --radius: 4px;
+-    border-radius: 0 var(--radius) var(--radius) 0;
+-    --padding-arrow-side: 0.6rem;
+-    --padding-other-side: 1.1rem;
+-    padding: 0.7rem var(--padding-other-side);
+-    padding-left: var(--padding-arrow-side);
+-  }
+-}
+-
+-.size-direction {
+-  font-weight: 700;
+-  align-self: center;
+-  font-family: sans-serif;
+-  opacity: 0.76;
+-  text-shadow: 0 2px rgba(0, 0, 0, 0.3);
+-  font-size: 1.5rem;
+-  position: relative;
+-  top: 3px;
+-}
+-
+-.size-value {
+-  font-family: 'Roboto Mono Numbers';
+-  font-size: 2.6rem;
+-  text-shadow: 0 2px rgba(0, 0, 0, 0.3);
+-}
+-
+-.percent-char {
+-  align-self: start;
+-  position: relative;
+-  top: 4px;
+-  opacity: 0.76;
+-  margin-left: 0.2rem;
++  display: flex;
++  align-items: baseline;
++  color: #c7ccd0;
++  white-space: nowrap;
+ }
++.size-value { font-size: 14px; line-height: 1.2; font-weight: 500; font-variant-numeric: tabular-nums; }
++.size-direction { font-size: 14px; }
++.percent-char { font-size: 12px; margin-left: 1px; }
+ 
+ .download {
+-  --size: 59px;
+-  width: calc(var(--size) + var(--download-overflow-size));
+-  height: calc(var(--size) + var(--download-overflow-size));
+   position: relative;
++  z-index: 2;
+   grid-row: 1;
+   grid-column: download;
+-  margin: calc(var(--download-overflow-size) / -2) 0;
+-  margin-right: calc(var(--download-overflow-size) / -3);
+   display: grid;
+-  align-items: center;
+-  justify-items: center;
+-  align-self: center;
+-
+-  @media (min-width: 600px) {
+-    --size: 63px;
+-  }
+-
+-  loading-spinner {
+-    grid-area: 1 / 1;
+-    position: relative;
+-    --color: var(--white);
+-    --size: 21px;
+-    top: 0px;
+-    left: 1px;
+-
+-    @media (min-width: 600px) {
+-      top: -1px;
+-      left: 2px;
+-      --size: 28px;
+-    }
+-  }
+-}
+-
+-.download-blobs {
+-  position: absolute;
+-  top: 0;
+-  left: 0;
+-  width: 100%;
+-  height: 100%;
+-  path {
+-    fill: var(--hot-theme-color);
+-    opacity: 0.7;
+-  }
+-}
+-
+-.download-icon {
++  place-items: center;
++  justify-self: end;
++  width: 44px;
++  height: 44px;
++  border-radius: 6px;
++  background: var(--main-theme-color);
++}
++.download:hover { filter: brightness(1.1); }
++.download:focus-visible { outline: 2px solid white; outline-offset: 2px; }
++.download-icon { grid-area: 1 / 1; display: grid; place-items: center; }
++.download-icon svg { width: 23px; height: 23px; fill: #152329; }
++.download loading-spinner {
+   grid-area: 1 / 1;
+-
+-  svg {
+-    --size: 19px;
+-    width: var(--size);
+-    height: var(--size);
+-    fill: var(--white);
+-    position: relative;
+-    top: 3px;
+-    left: 1px;
+-    animation: action-enter 0.2s;
+-
+-    @media (min-width: 600px) {
+-      --size: 27px;
+-      top: 2px;
+-      left: 2px;
+-    }
+-  }
+-}
+-
+-.download-disable {
+-  composes: download;
+-
+-  pointer-events: none;
+-
+-  .download-icon svg {
+-    opacity: 0;
+-    transform: rotate(90deg);
+-    animation: action-leave 0.2s;
++  position: relative;
++  --color: #152329;
++  --size: 23px;
++  --delay: 0ms;
++}
++.download-disable { composes: download; cursor: progress; }
++.download-disable .download-icon { visibility: hidden; }
++
++.is-original .download { background: #41474c; }
++.is-original .download-icon svg { fill: white; }
++.is-original .unit { color: #c2c5c7; }
++.is-original .percent-info { display: none; }
++
++@media (min-width: 600px) {
++  .results { grid-template-columns: [bubble] minmax(0, 1fr) [download] 44px; padding: 5px 5px 5px 12px; }
++  .panel-toggle, .expand-arrow, .type-label { display: none; }
++}
++@media (max-width: 599px) {
++  multi-panel:has([content-expanded]) > :not([content-expanded]) .results { min-height: 44px; }
++  multi-panel:has([content-expanded]) > :not([content-expanded]) .byte-value { font-size: 16px; }
++  multi-panel:has([content-expanded]) > :not([content-expanded]) .type-label { display: inline; margin-left: 5px; }
++}
++
++@media (max-width: 599px) and (max-height: 480px) {
++  multi-panel > :nth-child(odd) .results,
++  multi-panel:has([content-expanded]) > :not([content-expanded]) .results {
++    box-sizing: border-box;
++    min-height: 50px;
++    grid-template-columns: 18px [bubble] minmax(0, 1fr) [download] 44px;
++    gap: 2px;
++    padding: 0;
++    border-radius: 0;
++    border-top: 2px solid var(--main-theme-color);
++  }
++  .expand-arrow { margin: 0 2px; }
++  .byte-value,
++  multi-panel:has([content-expanded]) > :not([content-expanded]) .byte-value { font-size: 18px; }
++  .type-label,
++  multi-panel:has([content-expanded]) > :not([content-expanded]) .type-label {
++    display: block;
++    margin: 0;
++    font-size: 13px;
++    line-height: 1.25;
++    overflow-wrap: anywhere;
+   }
++  .percent-info { display: none; }
++  .download { border-radius: 4px; }
+ }
+ 
+-.results-left {
+-  composes: results;
+-}
+-
+-.results-right {
+-  composes: results;
+-
+-  @media (min-width: 600px) {
+-    grid-template-columns: [bubble] 1fr [download] auto;
+-  }
+-
+-  .bubble {
+-    @media (min-width: 600px) {
+-      justify-self: end;
+-
+-      &::before {
+-        transform: scaleX(-1);
+-      }
+-    }
+-  }
+-
+-  .download {
+-    margin-left: calc(var(--download-overflow-size) / -3);
+-    margin-right: 0;
+-  }
+-
+-  .bubble-inner {
+-    @media (min-width: 600px) {
+-      padding: var(--main-padding) var(--speech-padding) var(--main-padding)
+-        var(--main-padding);
+-      grid-template-columns: [percent-info] auto [size-info] 1fr;
+-    }
+-  }
+-
+-  .percent-info {
+-    @media (min-width: 600px) {
+-      grid-template-columns: [data] auto [arrow] var(--arrow-width);
+-      --shadow-direction: 1px;
+-    }
+-  }
+-
+-  .percent-output {
+-    @media (min-width: 600px) {
+-      border-radius: var(--radius) 0 0 var(--radius);
+-      padding-left: var(--padding-other-side);
+-      padding-right: var(--padding-arrow-side);
+-    }
+-  }
++.pending { font-size: 14px; line-height: 1.25; color: #e7edef; overflow-wrap: anywhere; }
+ 
+-  .big-arrow {
+-    transform: scaleX(-1);
+-  }
+-}
+-
+-.is-original {
+-  .big-arrow {
+-    fill: transparent;
+-  }
+-  .percent-output {
+-    background: none;
+-  }
+-  .download-blobs path {
+-    fill: var(--black);
+-  }
+-  .unit {
+-    color: var(--white);
+-    opacity: 0.76;
+-  }
+-}
++.bubble-inner { flex-wrap: wrap; }
++.file-size { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 3px; }
++.type-label { overflow-wrap: anywhere; }
+diff --git a/src/client/lazy-app/Compress/custom-els/MultiPanel/index.ts b/src/client/lazy-app/Compress/custom-els/MultiPanel/index.ts
+index d8ddfd7..194b102 100644
+--- a/src/client/lazy-app/Compress/custom-els/MultiPanel/index.ts
++++ b/src/client/lazy-app/Compress/custom-els/MultiPanel/index.ts
+@@ -1,3 +1,4 @@
++// Modified by Productive UI v0.7: native disclosure state and collapsed keyboard focus.
+ import * as style from './styles.css';
+ import 'add-css:./styles.css';
+ import { transitionHeight } from 'client/lazy-app/util';
+@@ -9,6 +10,9 @@ interface CloseAllOptions {
+ const openOneOnlyAttr = 'open-one-only';
+ 
+ function getClosestHeading(el: Element): HTMLElement | undefined {
++  const toggle = el.closest('[data-panel-toggle]');
++  if (toggle) return toggle.closest('multi-panel > *') as HTMLElement || undefined;
++
+   // Look for the child of multi-panel, but stop at interactive elements like links & buttons
+   const closestEl = el.closest('multi-panel > *, a, button');
+   if (closestEl && closestEl.classList.contains(style.panelHeading)) {
+@@ -17,6 +21,10 @@ function getClosestHeading(el: Element): HTMLElement | undefined {
+   return undefined;
+ }
+ 
++function getToggle(heading: Element): HTMLElement {
++  return heading.querySelector<HTMLElement>('[data-panel-toggle]') || heading as HTMLElement;
++}
++
+ async function close(heading: HTMLElement) {
+   const content = heading.nextElementSibling as HTMLElement;
+ 
+@@ -26,6 +34,9 @@ async function close(heading: HTMLElement) {
+   const from = content.getBoundingClientRect().height;
+ 
+   heading.removeAttribute('content-expanded');
++  getToggle(heading).setAttribute('aria-expanded', 'false');
++  if (content.contains(document.activeElement)) getToggle(heading).focus();
++  content.setAttribute('inert', '');
+   content.setAttribute('aria-expanded', 'false');
+ 
+   // Wait a microtask so other calls to open/close can get the final sizes.
+@@ -49,6 +60,8 @@ async function open(heading: HTMLElement) {
+   const from = content.getBoundingClientRect().height;
+ 
+   heading.setAttribute('content-expanded', '');
++  getToggle(heading).setAttribute('aria-expanded', 'true');
++  content.removeAttribute('inert');
+   content.setAttribute('aria-expanded', 'true');
+ 
+   const to = content.getBoundingClientRect().height;
+@@ -98,7 +111,7 @@ export default class MultiPanel extends HTMLElement {
+     newValue: string | null,
+   ) {
+     if (name === openOneOnlyAttr && newValue === null) {
+-      this._closeAll({ exceptFirst: true });
++      this.closeAll({ exceptFirst: true });
+     }
+   }
+ 
+@@ -119,7 +132,7 @@ export default class MultiPanel extends HTMLElement {
+     if (!heading) return;
+ 
+     // if something inside of heading has focus, ignore
+-    if (selectedEl !== heading) return;
++    if (selectedEl !== getToggle(heading)) return;
+ 
+     // don’t handle modifier shortcuts used by assistive technology.
+     if (event.altKey) return;
+@@ -159,9 +172,7 @@ export default class MultiPanel extends HTMLElement {
+ 
+     event.preventDefault();
+     if (newHeading) {
+-      selectedEl.setAttribute('tabindex', '-1');
+-      newHeading.setAttribute('tabindex', '0');
+-      newHeading.focus();
++      getToggle(newHeading).focus();
+     }
+   }
+ 
+@@ -172,12 +183,12 @@ export default class MultiPanel extends HTMLElement {
+     if (heading.hasAttribute('content-expanded')) {
+       close(heading);
+     } else {
+-      if (this.openOneOnly) this._closeAll();
++      if (this.openOneOnly) this.closeAll();
+       open(heading);
+     }
+   }
+ 
+-  private _closeAll(options: CloseAllOptions = {}): void {
++  async closeAll(options: CloseAllOptions = {}): Promise<void> {
+     const { exceptFirst = false } = options;
+     let els = [...this.children].filter((el) =>
+       el.matches('[content-expanded]'),
+@@ -187,12 +198,11 @@ export default class MultiPanel extends HTMLElement {
+       els = els.slice(1);
+     }
+ 
+-    for (const el of els) close(el);
++    await Promise.all(els.map(close));
+   }
+ 
+   // children of multi-panel should always be even number (heading/content pair)
+   private _childrenChange() {
+-    let preserveTabIndex = false;
+     let heading = this.firstElementChild;
+ 
+     while (heading) {
+@@ -225,17 +235,14 @@ export default class MultiPanel extends HTMLElement {
+ 
+       // Assign ids and aria-X for heading/content pair.
+       heading.id = `panel-heading-${randomId}`;
+-      heading.setAttribute('aria-controls', `panel-content-${randomId}`);
++      heading.removeAttribute('tabindex');
++      const toggle = getToggle(heading);
++      toggle.id = `panel-toggle-${randomId}`;
++      toggle.setAttribute('aria-controls', `panel-content-${randomId}`);
++      toggle.setAttribute('aria-expanded', 'false');
+       content.id = `panel-content-${randomId}`;
+-      content.setAttribute('aria-labelledby', `panel-heading-${randomId}`);
+-
+-      // If tabindex 0 is assigned to a heading, flag to preserve tab index position.
+-      // Otherwise, make sure tabindex -1 is set to heading elements.
+-      if (heading.getAttribute('tabindex') === '0') {
+-        preserveTabIndex = true;
+-      } else {
+-        heading.setAttribute('tabindex', '-1');
+-      }
++      content.setAttribute('aria-labelledby', toggle.id);
++      content.setAttribute('inert', '');
+ 
+       // It's possible that the heading & content expanded attributes are now out of sync. Resync
+       // them using the heading as the source of truth.
+@@ -248,25 +255,21 @@ export default class MultiPanel extends HTMLElement {
+       heading = content.nextElementSibling;
+     }
+ 
+-    // if no flag, make 1st heading as tabindex 0 (otherwise keep previous tab index position).
+-    if (!preserveTabIndex && this.firstElementChild) {
+-      this.firstElementChild.setAttribute('tabindex', '0');
+-    }
+-
+     // In case we're openOneOnly, and an additional open item has been added:
+-    if (this.openOneOnly) this._closeAll({ exceptFirst: true });
++    if (this.openOneOnly) this.closeAll({ exceptFirst: true });
+   }
+ 
+   // returns heading that is before currently selected one.
+   private _prevHeading() {
+     // activeElement would be the currently selected heading
+     // 2 elements before that would be the previous heading unless it is the first element.
+-    if (this.firstElementChild === document.activeElement) {
++    const current = getClosestHeading(document.activeElement!);
++    if (this.firstElementChild === current) {
+       return this.firstElementChild as HTMLElement;
+     }
+     // previous Element of active Element is previous Content,
+     // previous Element of previous Content is previousHeading
+-    const previousContent = document.activeElement!.previousElementSibling;
++    const previousContent = current?.previousElementSibling;
+     if (previousContent) {
+       return previousContent.previousElementSibling as HTMLElement;
+     }
+@@ -276,7 +279,7 @@ export default class MultiPanel extends HTMLElement {
+   private _nextHeading() {
+     // activeElement would be the currently selected heading
+     // 2 elemements after that would be the next heading.
+-    const nextContent = document.activeElement!.nextElementSibling;
++    const nextContent = getClosestHeading(document.activeElement!)?.nextElementSibling;
+     if (nextContent) {
+       return nextContent.nextElementSibling as HTMLElement;
+     }
+diff --git a/src/client/lazy-app/Compress/index.tsx b/src/client/lazy-app/Compress/index.tsx
+index 104a4c5..d829ff8 100644
+--- a/src/client/lazy-app/Compress/index.tsx
++++ b/src/client/lazy-app/Compress/index.tsx
+@@ -54,6 +54,8 @@ interface Side {
+   data?: ImageData;
+   latestSettings: SideSettings;
+   encodedSettings?: SideSettings;
++  // Settings for the downloadable file; intermediate preview settings may differ.
++  fileSettings?: SideSettings;
+   loading: boolean;
+ }
+ 
+@@ -61,14 +63,18 @@ interface Props {
+   file: File;
+   showSnack: SnackBarElement['showSnackbar'];
+   onBack: () => void;
++  onFile: (file: File) => void;
+ }
+ 
+ interface State {
+   source?: SourceImage;
++  sourceError?: string;
+   sides: [Side, Side];
+   /** Source image load */
+   loading: boolean;
+   mobileView: boolean;
++  editOpen: [boolean, boolean];
++  maintainAspect: [boolean, boolean];
+   preprocessorState: PreprocessorState;
+   encodedPreprocessorState?: PreprocessorState;
+ }
+@@ -202,12 +208,13 @@ function stateForNewSourceData(state: State): State {
+     const downloadUrl = state.sides[i].downloadUrl;
+     if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+ 
+-    newState = cleanMerge(state, `sides.${i}`, {
++    newState = cleanMerge(newState, `sides.${i}`, {
+       preprocessed: undefined,
+       file: undefined,
+       downloadUrl: undefined,
+       data: undefined,
+       encodedSettings: undefined,
++      fileSettings: undefined,
+     });
+   }
+ 
+@@ -315,6 +322,8 @@ export default class Compress extends Component<Props, State> {
+           },
+     ],
+     mobileView: this.widthQuery.matches,
++    editOpen: [false, false],
++    maintainAspect: [true, true],
+   };
+ 
+   private readonly encodeCache = new ResultCache();
+@@ -336,8 +345,37 @@ export default class Compress extends Component<Props, State> {
+     import('../sw-bridge').then(({ mainAppLoaded }) => mainAppLoaded());
+   }
+ 
++  private mobilePanelSide: 0 | 1 | null | undefined;
++
+   private onMobileWidthChange = () => {
+-    this.setState({ mobileView: this.widthQuery.matches });
++    const mobileView = this.widthQuery.matches;
++    if (!mobileView) {
++      const toggles = [...(this.base as HTMLElement).querySelectorAll('[data-panel-toggle]')];
++      const openIndex = toggles.findIndex((toggle) => toggle.getAttribute('aria-expanded') === 'true');
++      this.mobilePanelSide = openIndex < 0 ? null : openIndex as 0 | 1;
++    }
++    this.setState({ mobileView }, () => {
++      if (!mobileView) return;
++      const side = this.mobilePanelSide === undefined
++        ? (this.state.editOpen[1] ? 1 : this.state.editOpen[0] ? 0 : null)
++        : this.mobilePanelSide;
++      if (side === null) return;
++      requestAnimationFrame(() => {
++        const toggle = (this.base as HTMLElement).querySelector<HTMLButtonElement>(
++          'multi-panel > :nth-child(' + (side * 2 + 1) + ') [data-panel-toggle]',
++        );
++        if (toggle?.getAttribute('aria-expanded') === 'false') toggle.click();
++      });
++    });
++  };
++
++  private onEditOpenChange = (index: 0 | 1, open: boolean) => {
++    this.mobilePanelSide = index;
++    this.setState({ editOpen: cleanSet(this.state.editOpen, index, open) });
++  };
++
++  private onMaintainAspectChange = (index: 0 | 1, maintain: boolean) => {
++    this.setState({ maintainAspect: cleanSet(this.state.maintainAspect, index, maintain) });
+   };
+ 
+   private onEncoderTypeChange = (index: 0 | 1, newType: OutputType): void => {
+@@ -384,13 +422,16 @@ export default class Compress extends Component<Props, State> {
+   componentWillReceiveProps(nextProps: Props): void {
+     if (nextProps.file !== this.props.file) {
+       this.sourceFile = nextProps.file;
+-      this.queueUpdateImage({ immediate: true });
++      this.setState({ sourceError: undefined, loading: true }, () => {
++        this.queueUpdateImage({ immediate: true });
++      });
+     }
+   }
+ 
+   componentWillUnmount(): void {
+     updateDocumentTitle({ loading: false });
+     this.widthQuery.removeListener(this.onMobileWidthChange);
++    clearTimeout(this.updateImageTimeout);
+     this.mainAbortController.abort();
+     for (const controller of this.sideAbortControllers) {
+       controller.abort();
+@@ -398,14 +439,14 @@ export default class Compress extends Component<Props, State> {
+   }
+ 
+   componentDidUpdate(prevProps: Props, prevState: State): void {
+-    const wasLoading =
++    const wasLoading = !prevState.sourceError && (
+       prevState.loading ||
+-      prevState.sides[0].loading ||
+-      prevState.sides[1].loading;
+-    const isLoading =
++      prevState.sides.some((side) => !this.isResultCurrent(side, prevState))
++    );
++    const isLoading = !this.state.sourceError && (
+       this.state.loading ||
+-      this.state.sides[0].loading ||
+-      this.state.sides[1].loading;
++      this.state.sides.some((side) => !this.isResultCurrent(side))
++    );
+     const sourceChanged = prevState.source !== this.state.source;
+     if (wasLoading !== isLoading || sourceChanged) {
+       updateDocumentTitle({
+@@ -416,6 +457,29 @@ export default class Compress extends Component<Props, State> {
+     this.queueUpdateImage();
+   }
+ 
++  private isResultCurrent(side: Side, state: State = this.state): boolean {
++    const settings = side.fileSettings;
++    const latest = side.latestSettings;
++    return !!(
++      side.file && side.downloadUrl && settings && state.source &&
++      state.source.file === this.sourceFile &&
++      !state.loading &&
++      state.encodedPreprocessorState === state.preprocessorState &&
++      settings.encoderState === latest.encoderState &&
++      processorStateEquivalent(
++        settings.processorState,
++        latest.encoderState ? latest.processorState : defaultProcessorState,
++      )
++    );
++  }
++
++  private onReplacementFile = (event: Event) => {
++    const input = event.currentTarget as HTMLInputElement;
++    const file = input.files?.[0];
++    if (file) this.props.onFile(file);
++    input.value = '';
++  };
++
+   private onCopyToOtherClick = async (index: 0 | 1) => {
+     const otherIndex = index ? 0 : 1;
+     const oldSettings = this.state.sides[otherIndex];
+@@ -431,7 +495,8 @@ export default class Compress extends Component<Props, State> {
+       sides: cleanSet(this.state.sides, otherIndex, newSettings),
+     });
+ 
+-    const result = await this.props.showSnack('Settings copied across', {
++    const result = await this.props.showSnack('Settings copied', {
++      placement: 'corner',
+       timeout: 5000,
+       actions: ['undo', 'dismiss'],
+     });
+@@ -600,6 +665,7 @@ export default class Compress extends Component<Props, State> {
+    */
+   private async updateImage() {
+     const currentState = this.state;
++    if (currentState.sourceError && !currentState.source) return;
+ 
+     // State of the last completed job, or ongoing job
+     const latestMainJobState: Partial<MainJob> = this.activeMainJob || {
+@@ -684,7 +750,6 @@ export default class Compress extends Component<Props, State> {
+       try {
+         assertSignal(mainSignal);
+         this.setState({
+-          source: undefined,
+           loading: true,
+         });
+ 
+@@ -724,8 +789,18 @@ export default class Compress extends Component<Props, State> {
+         });
+       } catch (err) {
+         if (err instanceof Error && err.name === 'AbortError') return;
+-        this.props.showSnack(`Source decoding error: ${err}`);
+-        throw err;
++        this.mainAbortController.abort();
++        this.sideAbortControllers.forEach((controller) => controller.abort());
++        this.activeMainJob = undefined;
++        this.activeSideJobs = [undefined, undefined];
++        // A failed replacement leaves the last valid photograph and view intact.
++        this.sourceFile = currentState.source?.file || mainJobState.file;
++        this.setState((state) => ({
++          loading: false,
++          sourceError: `Couldn’t open “${mainJobState.file.name}”.`,
++          sides: state.sides.map((side) => ({ ...side, loading: false })) as [Side, Side],
++        }));
++        return;
+       }
+     } else {
+       ({ decoded, vectorImage } = currentState.source!);
+@@ -898,6 +973,10 @@ export default class Compress extends Component<Props, State> {
+               processorState: jobState.processorState,
+               encoderState: jobState.encoderState,
+             },
++            fileSettings: {
++              processorState: jobState.processorState,
++              encoderState: jobState.encoderState,
++            },
+           };
+           const sides = cleanSet(currentState.sides, sideIndex, side);
+           return { sides };
+@@ -920,7 +999,7 @@ export default class Compress extends Component<Props, State> {
+ 
+   render(
+     { onBack }: Props,
+-    { loading, sides, source, mobileView, preprocessorState }: State,
++    { loading, sides, source, sourceError, mobileView, preprocessorState }: State,
+   ) {
+     const [leftSide, rightSide] = sides;
+     const [leftImageData, rightImageData] = sides.map((i) => i.data);
+@@ -930,6 +1009,10 @@ export default class Compress extends Component<Props, State> {
+         index={index as 0 | 1}
+         source={source}
+         mobileView={mobileView}
++        editOpen={this.state.editOpen[index]}
++        maintainAspect={this.state.maintainAspect[index]}
++        onEditOpenChange={this.onEditOpenChange}
++        onMaintainAspectChange={this.onMaintainAspectChange}
+         processorState={side.latestSettings.processorState}
+         encoderState={side.latestSettings.encoderState}
+         onEncoderTypeChange={this.onEncoderTypeChange}
+@@ -943,10 +1026,10 @@ export default class Compress extends Component<Props, State> {
+ 
+     const results = sides.map((side, index) => (
+       <Results
+-        downloadUrl={side.downloadUrl}
++        downloadUrl={this.isResultCurrent(side) ? side.downloadUrl : undefined}
+         imageFile={side.file}
+         source={source}
+-        loading={loading || side.loading}
++        loading={loading || !this.isResultCurrent(side)}
+         flipSide={mobileView || index === 1}
+         typeLabel={
+           side.latestSettings.encoderState
+@@ -971,7 +1054,7 @@ export default class Compress extends Component<Props, State> {
+ 
+     return (
+       <div class={style.compress}>
+-        <Output
++        {(!sourceError || source) && <Output
+           source={source}
+           mobileView={mobileView}
+           leftCompressed={leftImageData}
+@@ -980,9 +1063,9 @@ export default class Compress extends Component<Props, State> {
+           rightImgContain={rightImgContain}
+           preprocessorState={preprocessorState}
+           onPreprocessorChange={this.onPreprocessorChange}
+-        />
+-        <button class={style.back} onClick={onBack}>
+-          <svg viewBox="0 0 61 53.3">
++        />}
++        <button class={style.back} onClick={onBack} data-fit-back="" aria-label="Close image" title="Close image">
++          <svg viewBox="0 0 61 53.3" aria-hidden="true">
+             <title>Back</title>
+             <path
+               class={style.backBlob}
+@@ -994,8 +1077,17 @@ export default class Compress extends Component<Props, State> {
+             />
+           </svg>
+         </button>
+-        {mobileView ? (
+-          <div class={style.options}>
++        {sourceError && (
++          <div class={style.sourceError + (!source ? ' ' + style.emptyError : '')} role="alert">
++            <span>{sourceError}</span>
++            <label class={style.pickImage}>
++              Choose image
++              <input type="file" accept="image/*" onChange={this.onReplacementFile} />
++            </label>
++          </div>
++        )}
++        {(!sourceError || source) && (mobileView ? (
++          <div class={style.options} data-fit-panel="">
+             <multi-panel class={style.multiPanel} open-one-only>
+               <div class={style.options1Theme}>{results[0]}</div>
+               <div class={style.options1Theme}>{options[0]}</div>
+@@ -1005,16 +1097,16 @@ export default class Compress extends Component<Props, State> {
+           </div>
+         ) : (
+           [
+-            <div class={style.options1} key="options1">
++            <div class={style.options1} key="options1" data-fit-panel="">
+               {options[0]}
+               {results[0]}
+             </div>,
+-            <div class={style.options2} key="options2">
++            <div class={style.options2} key="options2" data-fit-panel="">
+               {options[1]}
+               {results[1]}
+             </div>,
+           ]
+-        )}
++        ))}
+       </div>
+     );
+   }
+diff --git a/src/client/lazy-app/Compress/style.css b/src/client/lazy-app/Compress/style.css
+index fa40761..b3f9183 100644
+--- a/src/client/lazy-app/Compress/style.css
++++ b/src/client/lazy-app/Compress/style.css
+@@ -3,11 +3,18 @@
+   height: 100%;
+   contain: strict;
+   display: grid;
+-  grid-template-rows: max-content 1fr;
++  grid-template-rows: max-content minmax(clamp(160px, 27.5vh, 184px), 1fr) minmax(0, max-content);
+   grid-template-areas:
+     'header'
++    'preview'
+     'opts';
+ 
++  /* Short phone windows need a usable scrolling settings region above the
++     existing output rows. The preview expands when settings are collapsed. */
++  @media (max-width: 599px) and (max-height: 480px) {
++    grid-template-rows: max-content minmax(0, 1fr) minmax(0, max-content);
++  }
++
+   --options-radius: 7px;
+ 
+   @media (min-width: 600px) {
+@@ -25,7 +32,8 @@
+   font-size: 1.2rem;
+   max-width: 400px;
+   margin: 0 auto;
+-  width: calc(100% - 60px);
++  width: calc(100% - 24px);
++  min-height: 0;
+   max-height: 100%;
+   overflow: hidden;
+   grid-area: opts;
+@@ -87,11 +95,12 @@
+   /* Reorder so headings appear after content: */
+   & > :nth-child(1) {
+     order: 2;
+-    margin-bottom: 10px;
++    margin-bottom: 8px;
+   }
+ 
+   & > :nth-child(2) {
+     order: 1;
++    scroll-padding-top: 44px;
+   }
+ 
+   & > :nth-child(3) {
+@@ -100,6 +109,7 @@
+ 
+   & > :nth-child(4) {
+     order: 3;
++    scroll-padding-top: 44px;
+   }
+ }
+ 
+@@ -110,13 +120,17 @@
+   margin: 9px;
+   justify-self: start;
+   align-self: start;
++  min-width: 44px;
++  min-height: 44px;
++  display: grid;
++  place-items: center;
+ 
+   & > svg {
+     width: 47px;
+     overflow: visible;
+   }
+ 
+-  &:focus .back-blob {
++  &:focus-visible .back-blob {
+     stroke: var(--deep-blue);
+     stroke-width: 5px;
+     animation: strokePulse 500ms ease forwards;
+@@ -141,10 +155,102 @@
+ }
+ 
+ .back-blob {
++  fill: #ffffff12;
++  stroke: #ffffff55;
++  stroke-width: 1px;
++}
++
++.back:hover .back-blob,
++.back:focus-visible .back-blob {
+   fill: var(--hot-pink);
+-  opacity: 0.77;
++  stroke: var(--pink);
+ }
+ 
+ .back-x {
+   fill: var(--white);
+ }
++
++
++@media (max-width: 599px) {
++  .back { margin: 5px 8px; }
++  .multi-panel > :nth-child(1) { margin-bottom: 4px; }
++}
++
++/* Short windows keep the photograph above the current parameter and both outputs. */
++@media (max-width: 599px) and (max-height: 480px) {
++  .multi-panel {
++    display: grid;
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++    grid-template-rows: minmax(0, max(96px, calc(100vh - 304px))) max-content;
++    gap: 0;
++  }
++  .multi-panel > :nth-child(1) { grid-area: 2 / 1 / 3 / 2; margin: 0; }
++  .multi-panel > :nth-child(3) { grid-area: 2 / 2 / 3 / 3; margin: 0; }
++  .multi-panel > :nth-child(2),
++  .multi-panel > :nth-child(4) {
++    grid-area: 1 / 1 / 2 / 3;
++    min-height: 0;
++    max-height: 100%;
++  }
++  .multi-panel > [aria-expanded='false'] { display: none; }
++  .multi-panel:not(:has([content-expanded])) { grid-template-rows: 0 max-content; }
++}
++
++/* Source failures stay with the input and clear on the next selection. */
++.source-error {
++  position: absolute;
++  z-index: 5;
++  top: 74px;
++  left: 50%;
++  transform: translateX(-50%);
++  box-sizing: border-box;
++  width: max-content;
++  max-width: calc(100% - 32px);
++  display: flex;
++  align-items: center;
++  flex-wrap: wrap;
++  gap: 8px 16px;
++  padding: 12px 16px;
++  border: 1px solid #686d72;
++  border-radius: 8px;
++  color: #fff;
++  background: #25282b;
++  font-size: 16px;
++  line-height: 1.45;
++}
++.source-error > span { flex: 1 1 240px; overflow-wrap: anywhere; }
++.empty-error { top: 50%; transform: translate(-50%, -50%); max-width: min(440px, calc(100% - 32px)); }
++.pick-image {
++  position: relative;
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  min-height: 44px;
++  padding: 0 14px;
++  border-radius: 5px;
++  background: var(--blue);
++  color: #152329;
++  font-weight: 600;
++  cursor: pointer;
++}
++.pick-image:focus-within { outline: 2px solid white; outline-offset: 3px; }
++.pick-image input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
++
++/* Intrinsic content stays inside the workspace instead of widening its hidden grid. */
++.compress { grid-template-columns: minmax(0, 1fr); }
++.options { min-width: 0; box-sizing: border-box; container: compression-options / inline-size; }
++.multi-panel { min-width: 0; }
++.back-blob { fill: #24282b; stroke: #8b9398; }
++@media (min-width: 600px) {
++  .compress { grid-template-columns: max-content minmax(0, 1fr) max-content; }
++}
++@media (max-width: 599px) and (max-height: 480px) {
++  .multi-panel { grid-template-rows: minmax(0, max(8rem, calc(100vh - 304px))) max-content; }
++  @container compression-options (max-width: 18em) {
++    .multi-panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, max(8rem, calc(100vh - 304px))) max-content max-content; }
++    .multi-panel > :nth-child(1) { grid-area: 2 / 1 / 3 / 2; }
++    .multi-panel > :nth-child(3) { grid-area: 3 / 1 / 4 / 2; }
++    .multi-panel > :nth-child(2), .multi-panel > :nth-child(4) { grid-area: 1 / 1 / 2 / 2; }
++    .multi-panel:not(:has([content-expanded])) { grid-template-rows: 0 max-content max-content; }
++  }
++}
+diff --git a/src/client/lazy-app/sw-bridge/index.ts b/src/client/lazy-app/sw-bridge/index.ts
+index d500955..23b5f54 100644
+--- a/src/client/lazy-app/sw-bridge/index.ts
++++ b/src/client/lazy-app/sw-bridge/index.ts
+@@ -68,7 +68,7 @@ export async function offliner(showSnack: SnackBarElement['showSnackbar']) {
+   navigator.serviceWorker.addEventListener('controllerchange', async () => {
+     // Is it the first install?
+     if (!hasController) {
+-      showSnack('Ready to work offline', { timeout: 5000 });
++      showSnack('Ready to work offline', { timeout: 5000, placement: 'corner' });
+       return;
+     }
+ 
+diff --git a/src/features/encoders/avif/client/index.tsx b/src/features/encoders/avif/client/index.tsx
+index 3380664..37c197d 100644
+--- a/src/features/encoders/avif/client/index.tsx
++++ b/src/features/encoders/avif/client/index.tsx
+@@ -175,13 +175,6 @@ export class Options extends Component<Props, State> {
+   ) {
+     return (
+       <form class={style.optionsSection} onSubmit={preventDefault}>
+-        <label class={style.optionToggle}>
+-          Lossless
+-          <Checkbox
+-            checked={lossless}
+-            onChange={this._inputChange('lossless', 'boolean')}
+-          />
+-        </label>
+         <Expander>
+           {!lossless && (
+             <div class={style.optionOneCell}>
+@@ -196,6 +189,13 @@ export class Options extends Component<Props, State> {
+             </div>
+           )}
+         </Expander>
++        <label class={style.optionToggle}>
++          Lossless
++          <Checkbox
++            checked={lossless}
++            onChange={this._inputChange('lossless', 'boolean')}
++          />
++        </label>
+         <label class={style.optionReveal}>
+           <Revealer
+             checked={showAdvanced}
+diff --git a/src/features/encoders/webP/client/index.tsx b/src/features/encoders/webP/client/index.tsx
+index daa5dc0..6807a7b 100644
+--- a/src/features/encoders/webP/client/index.tsx
++++ b/src/features/encoders/webP/client/index.tsx
+@@ -213,18 +213,7 @@ export class Options extends Component<Props, State> {
+             Effort:
+           </Range>
+         </div>
+-        <div class={style.optionOneCell}>
+-          <Range
+-            name="quality"
+-            min="0"
+-            max="100"
+-            step="0.1"
+-            value={options.quality}
+-            onInput={this.onChange}
+-          >
+-            Quality:
+-          </Range>
+-        </div>
++
+         <label class={style.optionReveal}>
+           <Revealer
+             checked={showAdvanced}
+@@ -383,6 +372,20 @@ export class Options extends Component<Props, State> {
+     // gathering the data.
+     return (
+       <form class={style.optionsSection} onSubmit={preventDefault}>
++        {!options.lossless && (
++        <div class={style.optionOneCell}>
++          <Range
++            name="quality"
++            min="0"
++            max="100"
++            step="0.1"
++            value={options.quality}
++            onInput={this.onChange}
++          >
++            Quality:
++          </Range>
++        </div>
++        )}
+         <label class={style.optionToggle}>
+           Lossless
+           <Checkbox
+diff --git a/src/features/processors/resize/client/index.tsx b/src/features/processors/resize/client/index.tsx
+index 4203fe1..831da9a 100644
+--- a/src/features/processors/resize/client/index.tsx
++++ b/src/features/processors/resize/client/index.tsx
+@@ -14,7 +14,6 @@ import { getContainOffsets } from '../shared/util';
+ import type { SourceImage } from 'client/lazy-app/Compress';
+ import type WorkerBridge from 'client/lazy-app/worker-bridge';
+ import { h, Component } from 'preact';
+-import linkState from 'linkstate';
+ import {
+   inputFieldValueAsNumber,
+   inputFieldValue,
+@@ -103,19 +102,13 @@ interface Props {
+   inputHeight: number;
+   options: ResizeOptions;
+   onChange(newOptions: ResizeOptions): void;
+-}
+-
+-interface State {
+   maintainAspect: boolean;
++  onMaintainAspectChange(maintain: boolean): void;
+ }
+ 
+ const sizePresets = [0.25, 0.3333, 0.5, 1, 2, 3, 4];
+ 
+-export class Options extends Component<Props, State> {
+-  state: State = {
+-    maintainAspect: true,
+-  };
+-
++export class Options extends Component<Props> {
+   private form?: HTMLFormElement;
+   private presetWidths: { [idx: number]: number } = {};
+   private presetHeights: { [idx: number]: number } = {};
+@@ -156,8 +149,8 @@ export class Options extends Component<Props, State> {
+     return this.props.inputWidth / this.props.inputHeight;
+   }
+ 
+-  componentDidUpdate(prevProps: Props, prevState: State) {
+-    if (!prevState.maintainAspect && this.state.maintainAspect) {
++  componentDidUpdate(prevProps: Props) {
++    if (!prevProps.maintainAspect && this.props.maintainAspect) {
+       this.form!.height.value = Math.round(
+         Number(this.form!.width.value) / this.getAspect(),
+       );
+@@ -175,7 +168,7 @@ export class Options extends Component<Props, State> {
+   }
+ 
+   private onWidthInput = () => {
+-    if (this.state.maintainAspect) {
++    if (this.props.maintainAspect) {
+       const width = inputFieldValueAsNumber(this.form!.width);
+       this.form!.height.value = Math.round(width / this.getAspect());
+     }
+@@ -184,7 +177,7 @@ export class Options extends Component<Props, State> {
+   };
+ 
+   private onHeightInput = () => {
+-    if (this.state.maintainAspect) {
++    if (this.props.maintainAspect) {
+       const height = inputFieldValueAsNumber(this.form!.height);
+       this.form!.width.value = Math.round(height * this.getAspect());
+     }
+@@ -224,11 +217,43 @@ export class Options extends Component<Props, State> {
+     this.reportOptions();
+   };
+ 
+-  render({ options, isVector }: Props, { maintainAspect }: State) {
++  private onMaintainAspectChange = (event: Event) => {
++    this.props.onMaintainAspectChange((event.currentTarget as HTMLInputElement).checked);
++  };
++
++  render({ options, isVector, maintainAspect }: Props) {
++    const dimensions = (
++      <div class={style.resizeDimensions} key="dimensions">
++        <label class={style.optionTextFirst}>
++          Width:
++          <input
++            required
++            class={style.textField}
++            name="width"
++            type="number"
++            min="1"
++            value={'' + options.width}
++            onInput={this.onWidthInput}
++          />
++        </label>
++        <label class={style.optionTextFirst}>
++          Height:
++          <input
++            required
++            class={style.textField}
++            name="height"
++            type="number"
++            min="1"
++            value={'' + options.height}
++            onInput={this.onHeightInput}
++          />
++        </label>
++      </div>
++    );
+     return (
+       <form
+         ref={linkRef(this, 'form')}
+-        class={style.optionsSection}
++        class={style.optionsSection + " " + style.resizeOptions}
+         onSubmit={preventDefault}
+       >
+         <label class={style.optionTextFirst}>
+@@ -259,30 +284,7 @@ export class Options extends Component<Props, State> {
+             <option value="custom">Custom</option>
+           </Select>
+         </label>
+-        <label class={style.optionTextFirst}>
+-          Width:
+-          <input
+-            required
+-            class={style.textField}
+-            name="width"
+-            type="number"
+-            min="1"
+-            value={'' + options.width}
+-            onInput={this.onWidthInput}
+-          />
+-        </label>
+-        <label class={style.optionTextFirst}>
+-          Height:
+-          <input
+-            required
+-            class={style.textField}
+-            name="height"
+-            type="number"
+-            min="1"
+-            value={'' + options.height}
+-            onInput={this.onHeightInput}
+-          />
+-        </label>
++        {dimensions}
+         <Expander>
+           {isWorkerOptions(options) ? (
+             <label class={style.optionToggle}>
+@@ -310,7 +312,7 @@ export class Options extends Component<Props, State> {
+           <Checkbox
+             name="maintainAspect"
+             checked={maintainAspect}
+-            onChange={linkState(this, 'maintainAspect')}
++            onChange={this.onMaintainAspectChange}
+           />
+         </label>
+         <Expander>
+diff --git a/src/shared/custom-els/snack-bar/index.ts b/src/shared/custom-els/snack-bar/index.ts
+index c844f35..9b3d00c 100644
+--- a/src/shared/custom-els/snack-bar/index.ts
++++ b/src/shared/custom-els/snack-bar/index.ts
+@@ -8,6 +8,7 @@ const HTMLEl = (__PRERENDER__
+ 
+ export interface SnackOptions {
+   timeout?: number;
++  placement?: "corner";
+   actions?: string[];
+ }
+ 
+@@ -19,6 +20,7 @@ function createSnack(
+ 
+   const el = document.createElement('div');
+   el.className = style.snackbar;
++  if (options.placement) el.setAttribute("data-placement", options.placement);
+   el.setAttribute('aria-live', 'assertive');
+   el.setAttribute('aria-atomic', 'true');
+   el.setAttribute('aria-hidden', 'false');
+diff --git a/src/shared/custom-els/snack-bar/styles.css b/src/shared/custom-els/snack-bar/styles.css
+index 2bfae72..dc80c3a 100644
+--- a/src/shared/custom-els/snack-bar/styles.css
++++ b/src/shared/custom-els/snack-bar/styles.css
+@@ -104,3 +104,22 @@ snack-bar {
+     transform: scale(0.01);
+   }
+ }
++
++.snackbar[data-placement='corner'] {
++  top: 24px;
++  right: 24px;
++  bottom: auto;
++  left: auto;
++  margin-left: 0;
++  border-radius: 6px;
++}
++.snackbar[data-placement='corner'] .button { min-height: 44px; }
++@media (max-width: 599px) {
++  .snackbar[data-placement='corner'] {
++    top: 58px;
++    left: 12px;
++    right: 12px;
++    width: calc(100% - 24px);
++  }
++  body:has([data-squoosh-intro]) .snackbar[data-placement='corner'] { top: 90px; }
++}
+diff --git a/src/shared/prerendered-app/Intro/index.tsx b/src/shared/prerendered-app/Intro/index.tsx
+index 462837e..cd36002 100644
+--- a/src/shared/prerendered-app/Intro/index.tsx
++++ b/src/shared/prerendered-app/Intro/index.tsx
+@@ -226,7 +226,7 @@ export default class Intro extends Component<Props, State> {
+     { fetchingDemoIndex, beforeInstallEvent, showBlobSVG }: State,
+   ) {
+     return (
+-      <div class={style.intro}>
++      <div class={style.intro} data-squoosh-intro="">
+         <input
+           class={style.hide}
+           ref={linkRef(this, 'fileInput')}
+@@ -279,8 +279,8 @@ export default class Intro extends Component<Props, State> {
+               class={style.loadImgContent}
+               style={{ visibility: __PRERENDER__ ? 'hidden' : '' }}
+             >
+-              <button class={style.loadBtn} onClick={this.onOpenClick}>
+-                <svg viewBox="0 0 24 24" class={style.loadIcon}>
++              <button class={style.loadBtn} onClick={this.onOpenClick} aria-label="Choose an image">
++                <svg viewBox="0 0 24 24" class={style.loadIcon} aria-hidden="true">
+                   <path d="M19 7v3h-2V7h-3V5h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5a2 2 0 00-2 2v12c0 1.1.9 2 2 2h12a2 2 0 002-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z" />
+                 </svg>
+               </button>
+@@ -317,6 +317,7 @@ export default class Intro extends Component<Props, State> {
+                 <li>
+                   <button
+                     class="unbutton"
++                    aria-label={demo.description + ", " + demo.size}
+                     onClick={(event) => this.onDemoClick(i, event)}
+                   >
+                     <div class={style.demoContainer}>
+@@ -324,7 +325,7 @@ export default class Intro extends Component<Props, State> {
+                         <img
+                           class={style.demoIcon}
+                           src={demo.iconUrl}
+-                          alt={demo.description}
++                          alt=""
+                         />
+                         {fetchingDemoIndex === i && (
+                           <div class={style.demoLoader}>
+@@ -332,7 +333,10 @@ export default class Intro extends Component<Props, State> {
+                           </div>
+                         )}
+                       </div>
+-                      <div class={style.demoSize}>{demo.size}</div>
++                      <div class={style.demoSize}>
++                        <span class={style.demoName}>{demo.description}</span>
++                        <span>{demo.size}</span>
++                      </div>
+                     </div>
+                   </button>
+                 </li>
+diff --git a/src/shared/prerendered-app/Intro/style.css b/src/shared/prerendered-app/Intro/style.css
+index eda2b3b..5a390cb 100644
+--- a/src/shared/prerendered-app/Intro/style.css
++++ b/src/shared/prerendered-app/Intro/style.css
+@@ -365,3 +365,45 @@
+     display: none;
+   }
+ }
++
++/* Keep a real sample available in the first phone frame. */
++@media (max-width:599px){
++ .main{min-height:310px}
++ .logo-container{margin:2rem 0 .5rem}
++ .load-img-content{--size:18.5rem}
++ .demos-container .content-padding{padding:1.5em 0}
++ .demos{margin:2rem auto}
++}
++@media (min-width:600px){.main{min-height:min(688px,70vh)}}
++
++
++/* The existing sample caption identifies both the subject and file size. */
++.demos {
++  grid-template-columns: repeat(auto-fit, 140px);
++  gap: 24px;
++}
++.demo-icon-container { width: var(--demo-size); margin: 0 auto; }
++.demo-size {
++  display: flex;
++  gap: 7px;
++  align-items: baseline;
++  padding: 6px 9px;
++  font-size: 12px;
++  white-space: nowrap;
++}
++.demo-name { font-size: 12px; font-weight: 600; }
++@media (min-width: 740px) {
++  .demos { gap: 40px; }
++}
++@media (max-width: 349px) {
++  .demos { grid-template-columns: repeat(2, 140px); gap: 22px 10px; }
++}
++
++
++.demo-size { background: #244e73; }
++.paste-btn { min-width: 44px; min-height: 44px; }
++.footer-link, .footer-link-with-logo { min-height: 44px; align-items: center; }
++.footer-link { display: inline-flex; }
++.footer-link-with-logo { display: grid; }
++
++@media (max-width: 599px) { .demos { row-gap: 20px; } }
+diff --git a/src/static-build/pages/index/index.tsx b/src/static-build/pages/index/index.tsx
+index 8bca0ae..cf64cae 100644
+--- a/src/static-build/pages/index/index.tsx
++++ b/src/static-build/pages/index/index.tsx
+@@ -1,3 +1,4 @@
++// Modified by Productive UI v0.7: explicit UTF-8 encoding and browser zoom.
+ /**
+  * Copyright 2020 Google Inc. All Rights Reserved.
+  * Licensed under the Apache License, Version 2.0 (the "License");
+@@ -27,6 +28,7 @@ interface Props {}
+ const Index: FunctionalComponent<Props> = () => (
+   <html lang="en">
+     <head>
++      <meta charSet="utf-8" />
+       <title>Squoosh</title>
+       <meta
+         name="description"
+@@ -54,7 +56,7 @@ const Index: FunctionalComponent<Props> = () => (
+       />
+       <meta
+         name="viewport"
+-        content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
++        content="width=device-width, initial-scale=1"
+       />
+       <meta name="mobile-web-app-capable" content="yes" />
+       <meta name="apple-mobile-web-app-capable" content="yes" />

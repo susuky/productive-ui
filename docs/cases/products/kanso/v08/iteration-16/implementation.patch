@@ -1,0 +1,489 @@
+diff --git a/scripts/excalidraw-locale.mjs b/scripts/excalidraw-locale.mjs
+--- a/scripts/excalidraw-locale.mjs
++++ b/scripts/excalidraw-locale.mjs
+@@ -65,15 +65,20 @@
+     enforce: "pre",
+     transform(code, id) {
+       const filename = id.split("?")[0];
++      const original = code;
++      if (/@excalidraw\/excalidraw\/dist\/(?:dev|prod)\/(?:index|chunk-[^/]+)\.js$/.test(filename)) {
++        // Palette for native link affordances; saved scene strokes remain untouched.
++        code = code.replaceAll('stroke="#1971c2"', 'stroke="#2f6b58"');
++      }
+       if (/@excalidraw\/excalidraw\/dist\/(?:dev|prod)\/index\.js$/.test(filename)) {
+         // Excalidraw's onUnload only resets held keys. pagehide also covers
+         // back/forward caching and works with the app's unload policy.
+         const next = code.replace(/"unload"(\s*(?:\/\*\s*UNLOAD\s*\*\/)?\s*,\s*this\.onUnload\b)/g, '"pagehide"$1');
+         const localized = next.replace('"Excalidraw links"', '"Excalidraw 連結"');
+-        if (localized !== code) return { code: localized, map: null };
++        if (localized !== original) return { code: localized, map: null };
+         return;
+       }
+-      if (!/@excalidraw\/excalidraw\/dist\/(?:dev|prod)\/locales\/zh-TW-[^/]+\.js$/.test(id.split("?")[0])) return;
++      if (!/@excalidraw\/excalidraw\/dist\/(?:dev|prod)\/locales\/zh-TW-[^/]+\.js$/.test(filename)) return code !== original ? { code, map: null } : undefined;
+       const dictionary = /([\w$]+)\s+as\s+default\b/.exec(code)?.[1];
+       if (!dictionary) return;
+       const patch = Object.entries(additions).map(([section, values]) =>
+diff --git a/server/transfer.mjs b/server/transfer.mjs
+--- a/server/transfer.mjs
++++ b/server/transfer.mjs
+@@ -1695,6 +1695,10 @@
+     if (note.kind === "markdown") return note.content.markdown || "";
+     if (note.kind === "document") return blockMarkdown(note.content.blocks);
+     if (note.kind === "database") return databasePortable(note).markdown;
++    if (note.kind === "canvas") {
++      const text = (note.content.elements || []).filter(element => !element.isDeleted && element.type === "text");
++      return "# " + note.title + "\n\n" + text.map(element => (element.customData?.noteCardPart === "title" ? "## " : "") + (element.originalText || element.text || "")).join("\n\n") + "\n";
++    }
+     if (note.kind === "html")
+       return note.content.files?.[note.content.entry || "index.html"] || "";
+     return "~~~json\n" + JSON.stringify(note.content, null, 2) + "\n~~~";
+@@ -1732,7 +1736,7 @@
+       "</body></html>"
+     );
+   }
+-  router.get("/export/notes/:id", async (req, res) => {
++  async function exportNote(req, res) {
+     const doc = await ctx.getDoc(req.params.id);
+     await ctx.persistDocument(req.params.id, doc);
+     const note = ctx.getNote(req.params.id),
+@@ -1751,6 +1755,9 @@
+         .type("html")
+         .send(await noteHtml(note, origin));
+     if (format === "pdf") {
++      const canvasImage = req.method === "POST" && note.kind === "canvas" ? req.body?.canvasImage : "";
++      if (req.method === "POST" && (typeof canvasImage !== "string" || !/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(canvasImage)))
++        return res.status(400).json({ error: "需要白板 PNG 圖片" });
+       const { chromium } = await import("@playwright/test");
+       const browser = await chromium.launch({
+         headless: true,
+@@ -1818,12 +1825,16 @@
+             return route.abort();
+           });
+           await page.goto(internal + "/api/health");
+-          await page.setContent(await noteHtml(note, internal), {
++          const html = canvasImage
++            ? '<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><style>body{font:16px/1.4 system-ui,sans-serif;margin:0}h1{font-size:20px;margin:0 0 12px}img{display:block;max-width:100%;max-height:150mm;object-fit:contain;object-position:left top}</style><h1>' + esc(note.title) + '</h1><img alt="' + esc(note.title) + '" src="' + canvasImage + '"></html>'
++            : await noteHtml(note, internal);
++          await page.setContent(html, {
+             waitUntil: "networkidle",
+           });
+         }
+         const pdf = await page.pdf({
+           format: "A4",
++          landscape: Boolean(canvasImage),
+           printBackground: true,
+           margin: { top: "18mm", bottom: "18mm", left: "16mm", right: "16mm" },
+         });
+@@ -1865,7 +1876,9 @@
+       .attachment(filename(note.title) + ".md")
+       .type("text/markdown")
+       .send(markdown);
+-  });
++  }
++  router.get("/export/notes/:id", exportNote);
++  router.post("/export/notes/:id", exportNote);
+   async function backupArchive(notes, scope, origin, { signal, progress = () => {} } = {}) {
+     const checkpoint = async () => { await yieldToEventLoop(); signal?.throwIfAborted(); };
+     signal?.throwIfAborted();
+diff --git a/src/App.tsx b/src/App.tsx
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,6 @@
+ import "./components/note-list-order.css";
+ import KnowledgeDesk from "./components/KnowledgeDesk";
++import NoteExportMenu from "./components/NoteExportMenu";
+ import "./components/active-workspace.css";
+ import { Compass } from "lucide-react";
+ import { useWorkspaceLayout, type EditorPane, type WorkspaceMode } from "./lib/useWorkspaceLayout";
+@@ -2652,7 +2653,7 @@
+         return;
+       }
+       if (e.key === "Escape") {
+-        const expanded = document.querySelector<HTMLDetailsElement>(".export-submenu[open]") ||
++        const expanded = document.querySelector<HTMLDetailsElement>(".export-submenu[open],.document-submenu[open]") ||
+           document.querySelector<HTMLDetailsElement>(".document-menu[open],.sort-menu[open],.transfer-menu[open],.trail-menu[open],.markdown-mode-menu[open],.workspace-mode-menu[open]");
+         if (expanded) {
+           expanded.open = false;
+@@ -2676,7 +2677,7 @@
+       const element = event.target as Element;
+       if (!element.closest(".new-note-control")) setNewMenu(false);
+       for (const d of document.querySelectorAll<HTMLDetailsElement>(
+-        ".export-submenu[open],.document-menu[open],.sort-menu[open],.transfer-menu[open],.trail-menu[open],.markdown-mode-menu[open],.workspace-mode-menu[open]",
++        ".export-submenu[open],.document-submenu[open],.document-menu[open],.sort-menu[open],.transfer-menu[open],.trail-menu[open],.markdown-mode-menu[open],.workspace-mode-menu[open]",
+       ))
+         if (!d.contains(element)) d.open = false;
+     };
+@@ -2850,7 +2851,7 @@
+           <X size={17} />
+         </button>
+       </div>
+-      <button
++      {!knowledgeDesk && <button
+         className="workspace-search"
+         aria-label="命令面板"
+         title="搜尋工作區"
+@@ -2859,7 +2860,7 @@
+         <Search size={16} />
+         <span>搜尋工作區</span>
+         <kbd>{shortcutLabel(shortcuts.command)}</kbd>
+-      </button>
++      </button>}
+       <div className="new-note-control">
+         <button className="primary-button" onClick={() => createNote()}>
+           <Plus size={18} />
+@@ -4150,30 +4151,7 @@
+                     <button aria-pressed={active.favorite} onClick={() => void patchNote(active.id, { favorite: !active.favorite })}>
+                       <Star size={15} fill={active.favorite ? "currentColor" : "none"} />{active.favorite ? "取消收藏" : "收藏筆記"}
+                     </button>
+-                    <button className="mobile-tab-action" onClick={() => showCommands(true)}><Plus size={15} />在新分頁開啟</button>
+-                    <button aria-expanded={!headerCollapsed} aria-controls="document-heading" onClick={() => setHeaderCollapsed(value => !value)}>{headerCollapsed ? <ChevronDown size={15}/> : <ChevronUp size={15}/>} {headerCollapsed ? "展開頂部" : "收合頂部"}</button>
+-                    <button className="mobile-agent-action" aria-pressed={agent} onClick={() => { setAgent(!agent); if (!agent) setPanel(""); }}><Sparkles size={15}/>AI 助理</button>
+-                    <button onClick={() => setAppearanceTarget({ note: active, field: "icon" })}><FileText size={15}/>更換圖示</button>
+-                    <button onClick={()=>addShortcutForNote(active)}><Pin size={15}/>加入捷徑</button>
+-                    <button onClick={() => setAppearanceTarget({ note: active, field: "cover" })}><Upload size={15}/>更換封面</button>
+-                    {noteCover(active)&&<button onClick={()=>{setHeaderCollapsed(false);openNoteAppearance(active.id,"position");}}><Maximize2 size={15}/>調整封面位置</button>}
+-                    <button onClick={()=>void createChildPage(active.id)}><Plus size={15}/>{active.kind==="database"?"新增資料列":"新增子頁面"}</button>
+-                    {active.parentPageId&&!active.record&&<button onClick={()=>void createChildPage(active.parentPageId!)}><Plus size={15}/>新增同層頁面</button>}
+-                    {editorPanes.length > 0 && <button onClick={() => setSplitDirection(value => value === "horizontal" ? "vertical" : "horizontal")}><Columns2 size={15}/>切換分割方向</button>}
+-                    <WorkspaceModeMenu embedded mode={workspaceMode} onSelect={mode => void applyWorkspaceMode(mode)}
+-                      navHidden={navHidden} listHidden={effectiveListHidden} onNav={() => setNavHidden(value => !value)}
+-                      onList={() => { setDeskReading(false); setListHidden(!effectiveListHidden); }} onSave={() => setWorkspacesPanel(true)}/>
+-                    <button onClick={() => setWorkspacesPanel(true)}><Columns2 size={15}/>工作區排列</button>
+-                    <button onClick={() => setTemplatesPanel(true)}><FileText size={15}/>範本</button>
+-                    <button onClick={() => setOfflineManager(true)}><Download size={15}/>離線下載</button>
+-                    <button onClick={toggleFocus}>
+-                      {focusMode ? (
+-                        <Minimize2 size={15} />
+-                      ) : (
+-                        <Maximize2 size={15} />
+-                      )}
+-                      {focusMode ? "結束專注模式" : "專注模式"}
+-                    </button>
++<NoteExportMenu note={active}/>
+                     <button
+                       aria-pressed={panel === "history"}
+                       onClick={() => togglePanel("history")}
+@@ -4181,6 +4159,12 @@
+                       <History size={15} />
+                       版本歷史
+                     </button>
++<details className="document-submenu"><summary><span>整理</span><ChevronRight size={14}/></summary><div className="document-submenu-items">                    <button onClick={() => setAppearanceTarget({ note: active, field: "icon" })}><FileText size={15}/>更換圖示</button>
++                    <button onClick={()=>addShortcutForNote(active)}><Pin size={15}/>加入捷徑</button>
++                    <button onClick={() => setAppearanceTarget({ note: active, field: "cover" })}><Upload size={15}/>更換封面</button>
++                    {noteCover(active)&&<button onClick={()=>{setHeaderCollapsed(false);openNoteAppearance(active.id,"position");}}><Maximize2 size={15}/>調整封面位置</button>}
++                    <button onClick={()=>void createChildPage(active.id)}><Plus size={15}/>{active.kind==="database"?"新增資料列":"新增子頁面"}</button>
++                    {active.parentPageId&&!active.record&&<button onClick={()=>void createChildPage(active.parentPageId!)}><Plus size={15}/>新增同層頁面</button>}
+                     <button onClick={() => {
+                       closeDocumentMenu(); setHeaderCollapsed(false); setEditingTags(active.id);
+                     }}><Tag size={15} />編輯標籤</button>
+@@ -4200,16 +4184,26 @@
+                       <Link2 size={15} />
+                       {copiedNote === active.id ? "已複製連結" : "複製連結"}
+                     </button>
+-                    <details className="export-submenu">
+-                      <summary><Download size={15} /><span>匯出</span><ChevronRight size={14} /></summary>
+-                      <div className="export-formats">
+-                        {["pdf", "markdown", ...(active.kind === "database" ? ["csv"] : []), "html", "zip", "json"].map((f) => (
+-                          <a key={f} href={"/api/export/notes/" + active.id + "?format=" + f} download>
+-                            {f === "zip" ? "ZIP（含附件）" : f.toUpperCase()}
+-                          </a>
+-                        ))}
+-                      </div>
+-                    </details>
++</div></details>
++<details className="document-submenu"><summary><span>顯示與工作區</span><ChevronRight size={14}/></summary><div className="document-submenu-items">                    <button className="mobile-tab-action" onClick={() => showCommands(true)}><Plus size={15} />在新分頁開啟</button>
++                    <button aria-expanded={!headerCollapsed} aria-controls="document-heading" onClick={() => setHeaderCollapsed(value => !value)}>{headerCollapsed ? <ChevronDown size={15}/> : <ChevronUp size={15}/>} {headerCollapsed ? "展開頂部" : "收合頂部"}</button>
++                    <button className="mobile-agent-action" aria-pressed={agent} onClick={() => { setAgent(!agent); if (!agent) setPanel(""); }}><Sparkles size={15}/>AI 助理</button>
++                    {editorPanes.length > 0 && <button onClick={() => setSplitDirection(value => value === "horizontal" ? "vertical" : "horizontal")}><Columns2 size={15}/>切換分割方向</button>}
++                    <WorkspaceModeMenu embedded mode={workspaceMode} onSelect={mode => void applyWorkspaceMode(mode)}
++                      navHidden={navHidden} listHidden={effectiveListHidden} onNav={() => setNavHidden(value => !value)}
++                      onList={() => { setDeskReading(false); setListHidden(!effectiveListHidden); }} onSave={() => setWorkspacesPanel(true)}/>
++                    <button onClick={() => setWorkspacesPanel(true)}><Columns2 size={15}/>工作區排列</button>
++                    <button onClick={() => setTemplatesPanel(true)}><FileText size={15}/>範本</button>
++                    <button onClick={() => setOfflineManager(true)}><Download size={15}/>離線下載</button>
++                    <button onClick={toggleFocus}>
++                      {focusMode ? (
++                        <Minimize2 size={15} />
++                      ) : (
++                        <Maximize2 size={15} />
++                      )}
++                      {focusMode ? "結束專注模式" : "專注模式"}
++                    </button>
++</div></details>
+                     <button
+                       className={active.trashed ? "" : "danger-text"}
+                       onClick={async (e) => {
+diff --git a/src/components/CanvasEditor.tsx b/src/components/CanvasEditor.tsx
+--- a/src/components/CanvasEditor.tsx
++++ b/src/components/CanvasEditor.tsx
+@@ -20,6 +20,7 @@
+ import HtmlPreview from "./HtmlPreview";
+ import { FilePlus2, ArrowUpRight, Network, StickyNote, MoreHorizontal, PencilRuler, Plus, Scan, BookOpen, ArrowLeft } from "lucide-react";
+ import CanvasNotePicker from "./CanvasNotePicker";
++import NoteExportMenu, { type CanvasExportFormat } from "./NoteExportMenu";
+ import "./structured-workspace.css";
+ import "./canvas-focus.css";
+ import "./editor-context-menus.css";
+@@ -44,22 +45,6 @@
+   return excerpt ? excerpt.split("\n\n").map((text, index) => ({ text, heading: Boolean(paragraphs[index]?.heading) })) : [];
+ }
+ 
+-function referenceHeadingRules(card: any, parts: any[], previous: any[]) {
+-  return parts.filter(part => part.customData?.noteCardHeading).map(part => {
+-    const ruleId = part.id + "-rule", old = previous.find(el => el.id === ruleId);
+-    const offset = part.height / 2 + 2, angle = part.angle || 0;
+-    const [rule] = convertToExcalidrawElements([{
+-      ...old, id: ruleId, type: "line",
+-      x: part.x - Math.sin(angle) * offset,
+-      y: part.y + part.height / 2 + Math.cos(angle) * offset,
+-      width: part.width, height: 0, points: [[0, 0], [part.width, 0]], angle,
+-      strokeColor: part.strokeColor, strokeWidth: 1, roughness: 0, groupIds: part.groupIds,
+-      customData: { noteCardId: card.id, noteCardPart: "heading-rule" },
+-    }] as any, { regenerateIds: false });
+-    return rule;
+-  });
+-}
+-
+ function referenceCard(note: Partial<Note>, theme: "light" | "dark", x: number, y: number, width: number, previous: any[] = []) {
+   const oldCard = previous[0], id = oldCard?.id || uuidv4();
+   const layout = oldCard?.customData?.noteCardLayout;
+@@ -74,13 +59,13 @@
+     // displayed line count belongs to the card's available reading space.
+     const [, measured] = convertToExcalidrawElements([{
+       type: "rectangle", x: 0, y: 0, width: Math.max(40, width - padding * 2) + 10,
+-      label: { text: value, fontSize: size, fontFamily: 2, textAlign: "left", verticalAlign: "top" },
++      label: { text: value, fontSize: size, fontFamily: old?.fontFamily ?? 2, textAlign: "left", verticalAlign: "top" },
+     }] as any) as any[];
+     const lineHeight = part === "title" ? 1.3 : heading ? 1.4 : 1.5;
+     return { ...old, ...measured, id: old?.id || id + "-" + part, x: x + padding, y: 0,
+       lineHeight, height: measured.text.split("\n").length * size * lineHeight,
+-      strokeColor: part === "title" ? (theme === "dark" ? "#e6f1eb" : "#203c2f") : heading
+-        ? (theme === "dark" ? "#cbded3" : "#365342") : (theme === "dark" ? "#bfd0c6" : "#4a6154"),
++      strokeColor: old?.strokeColor ?? (part === "title" ? (theme === "dark" ? "#e6f1eb" : "#203c2f") : heading
++        ? (theme === "dark" ? "#cbded3" : "#365342") : (theme === "dark" ? "#bfd0c6" : "#4a6154")),
+       groupIds, containerId: null, angle: 0, isDeleted: false, autoResize: false,
+       customData: { ...old?.customData, noteCardId: id, noteCardPart: part, noteCardHeading: heading },
+     };
+@@ -122,9 +107,9 @@
+   const height = oldCard?.height ?? Math.max(padding * 5, top - y + padding);
+   const [card] = convertToExcalidrawElements([{
+     ...oldCard, id, type: "rectangle", x, y, width, height,
+-    roughness: 0, strokeWidth: 1,
+-    backgroundColor: theme === "dark" ? "#21322a" : "#fffef9",
+-    strokeColor: theme === "dark" ? "#5b7868" : "#b4c3b9", roundness: null,
++    roughness: oldCard?.roughness ?? 0, strokeWidth: oldCard?.strokeWidth ?? 1,
++    backgroundColor: oldCard?.backgroundColor ?? (theme === "dark" ? "#21322a" : "#fffef9"),
++    strokeColor: oldCard?.strokeColor ?? (theme === "dark" ? "#5b7868" : "#b4c3b9"), roundness: oldCard?.roundness ?? null,
+     link: "/?note=" + note.id, groupIds,
+     boundElements: oldCard?.boundElements?.filter((binding: any) => binding.type !== "text") || [],
+     customData: { ...oldCard?.customData, noteId: note.id, kind: note.kind, noteCardLayout: "summary" },
+@@ -135,8 +120,7 @@
+     return { ...part, angle, x: cx + dx * Math.cos(angle) - dy * Math.sin(angle) - part.width / 2,
+       y: cy + dx * Math.sin(angle) + dy * Math.cos(angle) - part.height / 2 };
+   });
+-  const headingRules = referenceHeadingRules(card, parts, previous);
+-  return [card, ...parts, ...headingRules];
++  return [card, ...parts];
+ }
+ 
+ type Props = {
+@@ -184,17 +168,39 @@
+   const stage = useRef<HTMLDivElement>(null);
+   const readViewportSize = useRef<{ width: number; height: number } | null>(null);
+   const focusAfterPicker = useRef(false);
+-  async function exportCanvas(format: "excalidraw" | "png" | "svg") {
++  async function exportCanvas(format: CanvasExportFormat) {
+     if (!drawing || exporting) return;
+     setExporting(true); setError("");
+     try {
+       const scene = drawing.getSceneElements(), state = drawing.getAppState(), assets = drawing.getFiles();
+       const options = { elements: scene, appState: { ...state, exportEmbedScene: true }, files: assets };
+-      const blob = format === "excalidraw"
+-        ? new Blob([serializeAsJSON(scene, state, assets, "local")], { type: "application/vnd.excalidraw+json" })
+-        : format === "svg"
+-          ? new Blob([(await exportToSvg(options)).outerHTML], { type: "image/svg+xml" })
+-          : await exportToBlob({ ...options, mimeType: "image/png" });
++      let blob: Blob;
++      if (format === "excalidraw") {
++        blob = new Blob([serializeAsJSON(scene, state, assets, "local")], { type: "application/vnd.excalidraw+json" });
++      } else if (format === "svg" || format === "html") {
++        const svg = await exportToSvg(options);
++        if (format === "svg") blob = new Blob([svg.outerHTML], { type: "image/svg+xml" });
++        else {
++          const html = document.implementation.createHTMLDocument(note.title || "白板");
++          html.documentElement.lang = "zh-Hant";
++          const meta = html.createElement("meta"); meta.setAttribute("charset", "utf-8");
++          const style = html.createElement("style");
++          style.textContent = "body{font:16px/1.6 system-ui,sans-serif;margin:32px;color:#233d32}h1{font-size:24px}svg{display:block;max-width:100%;height:auto}@media print{body{margin:0}}";
++          const heading = html.createElement("h1"); heading.textContent = note.title || "白板";
++          html.head.prepend(meta); html.head.append(style); html.body.append(heading, svg);
++          blob = new Blob(["<!doctype html>" + html.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
++        }
++      } else {
++        blob = await exportToBlob({ ...options, mimeType: "image/png", getDimensions: (width: number, height: number) => ({ width: width * (format === "pdf" ? 2 : 1), height: height * (format === "pdf" ? 2 : 1), scale: format === "pdf" ? 2 : 1 }) });
++        if (format === "pdf") {
++          const canvasImage = await new Promise<string>((resolve, reject) => {
++            const reader = new FileReader(); reader.onload = () => resolve(String(reader.result)); reader.onerror = () => reject(reader.error); reader.readAsDataURL(blob);
++          });
++          const response = await fetch("/api/export/notes/" + note.id + "?format=pdf", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ canvasImage }) });
++          if (!response.ok) throw new Error("PDF 匯出失敗，請再試一次");
++          blob = await response.blob();
++        }
++      }
+       const url = URL.createObjectURL(blob), link = document.createElement("a");
+       link.href = url; link.download = (note.title || "白板") + "." + format;
+       document.body.append(link); link.click(); link.remove();
+@@ -202,6 +208,14 @@
+     } catch (reason) { setError(reason instanceof Error ? reason.message : "匯出失敗，請再試一次"); }
+     finally { setExporting(false); }
+   }
++  useEffect(() => {
++    const requestExport = (event: Event) => {
++      const request = (event as CustomEvent<{ noteId: string; format: CanvasExportFormat }>).detail;
++      if (request.noteId === note.id) void exportCanvas(request.format);
++    };
++    window.addEventListener("kanso:canvas-export", requestExport);
++    return () => window.removeEventListener("kanso:canvas-export", requestExport);
++  }, [drawing, exporting, note.id]);
+   function openCanvasMenu() {
+     if (!drawing) return;
+     const state = drawing.getAppState();
+@@ -330,6 +344,9 @@
+         elements: restoredElements,
+         files: Object.fromEntries(files.entries()),
+         appState: {
++          currentItemStrokeColor: theme === "dark" ? "#a6c4b4" : "#526b5e",
++          currentItemStrokeWidth: 1,
++          currentItemRoughness: 0,
+           ...savedView,
+           viewBackgroundColor: theme === "dark" ? "#1c1c1e" : "#ffffff",
+         },
+@@ -460,10 +477,26 @@
+     let width = host.clientWidth, height = host.clientHeight;
+     const fit = (content: any[]) => frameContent(content);
+     const preserveCenter = (previousWidth: number, previousHeight: number, nextWidth: number, nextHeight: number, state = drawing.getAppState()) => {
+-      drawing.updateScene({ appState: {
+-        scrollX: state.scrollX + (nextWidth - previousWidth) / (2 * state.zoom.value),
+-        scrollY: state.scrollY + (nextHeight - previousHeight) / (2 * state.zoom.value),
+-      }, captureUpdate: CaptureUpdateAction.NEVER });
++      const zoom = state.zoom.value;
++      let scrollX = state.scrollX + (nextWidth - previousWidth) / (2 * zoom);
++      let scrollY = state.scrollY + (nextHeight - previousHeight) / (2 * zoom);
++      const selected = drawing.getSceneElements().filter((element: any) =>
++        state.selectedElementIds?.[element.id]);
++      if (selected.length && (nextWidth < previousWidth || nextHeight < previousHeight)) {
++        const [x1, y1, x2, y2] = getCommonBounds(selected);
++        const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
++        const wasVisible = (cx + state.scrollX) * zoom >= 0 && (cx + state.scrollX) * zoom <= previousWidth
++          && (cy + state.scrollY) * zoom >= 0 && (cy + state.scrollY) * zoom <= previousHeight;
++        const clipped = (x1 + scrollX) * zoom < 16 || (x2 + scrollX) * zoom > nextWidth - 16
++          || (y1 + scrollY) * zoom < 16 || (y2 + scrollY) * zoom > nextHeight - 16;
++        // A viewport change keeps the working selection visible at the user's
++        // exact zoom. An unselected or intentionally offscreen view keeps its center.
++        if (wasVisible && clipped) {
++          scrollX = nextWidth / (2 * zoom) - cx;
++          scrollY = nextHeight / (2 * zoom) - cy;
++        }
++      }
++      drawing.updateScene({ appState: { scrollX, scrollY }, captureUpdate: CaptureUpdateAction.NEVER });
+     };
+     let frame = requestAnimationFrame(() => {
+       if (Object.keys(restoredSelection.current).length) {
+@@ -510,6 +543,8 @@
+   function persistViewport(state: any) {
+     setLocalPreference("kanso-canvas-view-" + note.id, JSON.stringify({
+       scrollX: state.scrollX, scrollY: state.scrollY, zoom: state.zoom, manual: manualViewport.current,
++      currentItemStrokeColor: state.currentItemStrokeColor, currentItemStrokeWidth: state.currentItemStrokeWidth,
++      currentItemRoughness: state.currentItemRoughness,
+       selectedElementIds: state.selectedElementIds, selectedGroupIds: state.selectedGroupIds, editingGroupId: state.editingGroupId,
+       viewportWidth: stage.current?.clientWidth || state.width, viewportHeight: stage.current?.clientHeight || state.height,
+     }));
+@@ -620,8 +655,9 @@
+               return part?.originalText === paragraph.text && part.customData.noteCardHeading === paragraph.heading;
+             });
+           if (same) {
+-            for (const rule of referenceHeadingRules(card, visibleParts, parts))
+-              if (!parts.some((part: any) => part.id === rule.id && !part.isDeleted)) replacements.set(rule.id, rule);
++            // Section headings are text hierarchy, not another source link.
++            for (const part of parts) if (!part.isDeleted && part.customData?.noteCardPart === "heading-rule")
++              replacements.set(part.id, newElementWith(part, { isDeleted: true }));
+             continue;
+           }
+           const next = referenceCard(current, theme, card.x, card.y, card.width, [card, ...parts]);
+@@ -969,9 +1005,7 @@
+               <button disabled={!drawing} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); void addGraph(); }}><Network size={16}/>{source ? "插入關聯圖" : "插入圖譜"}</button>
+             </>}
+             <button disabled={!drawing} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); openCanvasMenu(); }}>物件操作</button>
+-            <button disabled={!drawing || exporting} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); void exportCanvas("excalidraw"); }}>下載白板 .excalidraw</button>
+-            <button disabled={!drawing || exporting} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); void exportCanvas("png"); }}>匯出 PNG 圖片</button>
+-            <button disabled={!drawing || exporting} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); void exportCanvas("svg"); }}>匯出 SVG 圖片</button>
++            <NoteExportMenu note={note} onCanvasExport={exportCanvas} busy={!drawing || exporting}/>
+           </div>
+         </details>
+         {sourceAction && <button className="canvas-open-source" onClick={() => onOpenNote(sourceAction.noteId, sourceAction.blockId)}
+diff --git a/src/components/NoteExportMenu.tsx b/src/components/NoteExportMenu.tsx
+--- /dev/null
++++ b/src/components/NoteExportMenu.tsx
+@@ -0,0 +1,29 @@
++import { ChevronRight, Download } from "lucide-react";
++import type { Note } from "../lib/api";
++
++export type CanvasExportFormat = "excalidraw" | "png" | "svg" | "pdf" | "html";
++
++export default function NoteExportMenu({ note, onCanvasExport, busy = false }: {
++  note: Note;
++  onCanvasExport?: (format: CanvasExportFormat) => void | Promise<void>;
++  busy?: boolean;
++}) {
++  return <details className="export-submenu">
++    <summary><Download size={15}/><span>匯出</span><ChevronRight size={14}/></summary>
++    <div className="export-formats">
++      {note.kind === "canvas" && ([
++        ["excalidraw", "白板 .excalidraw"], ["png", "PNG 圖片"], ["svg", "SVG 圖片"], ["pdf", "PDF"], ["html", "HTML"],
++      ] as const).map(([format, label]) => <button key={format} type="button" disabled={busy}
++        onClick={event => {
++          event.currentTarget.closest("details.document-menu,details.canvas-actions-menu")?.removeAttribute("open");
++          if (onCanvasExport) void onCanvasExport(format);
++          else window.dispatchEvent(new CustomEvent("kanso:canvas-export", { detail: { noteId: note.id, format } }));
++        }}>{label}</button>)}
++      {[...(note.kind === "canvas" ? [] : ["pdf"]), "markdown", ...(note.kind === "database" ? ["csv"] : []), ...(note.kind === "canvas" ? [] : ["html"]), "zip", "json"].map(format =>
++        <a key={format} href={"/api/export/notes/" + note.id + "?format=" + format} download
++          onClick={event => event.currentTarget.closest("details.document-menu,details.canvas-actions-menu")?.removeAttribute("open")}>
++          {format === "zip" ? "ZIP（含附件）" : format.toUpperCase()}
++        </a>)}
++    </div>
++  </details>;
++}
+diff --git a/src/components/active-workspace.css b/src/components/active-workspace.css
+--- a/src/components/active-workspace.css
++++ b/src/components/active-workspace.css
+@@ -74,3 +74,16 @@
+  .tab-area.has-canvas .mobile-tabs-trigger > .mobile-current-title { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--text); font-size:13px; font-weight:600; }
+  .tab-area.has-canvas .mobile-tabs-trigger > .mobile-tab-count { display:none; }
+ }
++
++/* Group occasional document actions at their existing menu. */
++.document-submenu > summary { display:flex; align-items:center; gap:8px; min-height:34px; padding:7px 10px; border-radius:5px; font-size:13px; list-style:none; cursor:pointer; }
++.document-submenu > summary::-webkit-details-marker { display:none; }
++.document-submenu > summary > span { flex:1; }
++.document-submenu[open] > summary > svg { transform:rotate(90deg); }
++.document-submenu > summary:hover { background:var(--hover); }
++.document-submenu > summary:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
++.document-submenu-items { margin-inline-start:12px; padding-inline-start:4px; border-inline-start:1px solid var(--border); }
++.export-formats :is(button,a) { display:flex; align-items:center; width:100%; min-height:34px; text-align:start; }
++@media(max-width:760px) {
++ .document-submenu > summary,.document-submenu-items button,.export-formats :is(button,a) { min-height:44px; }
++}
+diff --git a/src/components/canvas-focus.css b/src/components/canvas-focus.css
+--- a/src/components/canvas-focus.css
++++ b/src/components/canvas-focus.css
+@@ -76,3 +76,8 @@
+   .canvas-editor.canvas-reading .canvas-tools > :is(.canvas-exit-reading, .canvas-open-source) > span { display: inline; }
+   .canvas-editor.canvas-reading .canvas-actions-menu .popover-menu { max-height: calc(100dvh - 60px); overflow-y: auto; }
+ }
++
++.canvas-actions-menu .popover-menu { max-block-size:min(28rem,calc(100dvh - 210px)); overflow-y:auto; }
++.canvas-actions-menu .export-submenu > summary { width:100%; }
++.canvas-editor.canvas-reading .canvas-actions-menu .popover-menu { max-block-size:calc(100dvh - 70px); }
++.canvas-editor .canvas-stage .excalidraw { --link-color:var(--accent); --select-highlight-color:var(--accent); }
