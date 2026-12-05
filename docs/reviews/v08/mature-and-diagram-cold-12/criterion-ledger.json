@@ -1,0 +1,183 @@
+{
+  "review": "mature-and-diagram-cold-12",
+  "frozen_at": "2026-12-05 01:44:06 UTC",
+  "scores_frozen": true,
+  "scale": 100,
+  "criteria_weights": {
+    "craft": 20,
+    "hierarchy_readability": 20,
+    "task_completion": 20,
+    "interaction_editability": 15,
+    "adaptation": 15,
+    "preservation": 10
+  },
+  "artifacts": [
+    {
+      "id": "squoosh",
+      "score": 92,
+      "willing_for_real_work": true,
+      "world_class": false,
+      "criteria": [
+        {
+          "name": "craft",
+          "score": 18,
+          "max": 20,
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "Narrow result bars have uneven microtypographic hierarchy among file/format, size figures and units.",
+              "type": "review judgment",
+              "evidence": "screens/squoosh-08-mobile-pan-preserved.png"
+            }
+          ]
+        },
+        {
+          "name": "hierarchy_readability",
+          "score": 18,
+          "max": 20,
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "At 320x360 expanded AVIF settings, Lossless is first visible while Quality is below the internal visible area.",
+              "type": "operated layout observation",
+              "evidence": "screens/squoosh-13-short-settings-settled.png"
+            }
+          ]
+        },
+        {
+          "name": "task_completion",
+          "score": 20,
+          "max": 20,
+          "deductions": [],
+          "evidence": [
+            "downloads/photo-resized-q64.jpg",
+            "downloads/photo-resized.webp",
+            "downloads/photo-resized.avif",
+            "offline-decodes.json"
+          ]
+        },
+        {
+          "name": "interaction_editability",
+          "score": 15,
+          "max": 15,
+          "deductions": [],
+          "evidence": "raw-actions.ndjson"
+        },
+        {
+          "name": "adaptation",
+          "score": 11,
+          "max": 15,
+          "deductions": [
+            {
+              "points": 4,
+              "reason": "At 320x360 and independent 200% text, AVIF download y344.84375 height44 extends below viewport360 with no vertical page scroll; actual download still succeeds from visible strip. Result labels clip. At390x640 the transient Fitted label outgrows its fixed button.",
+              "type": "operated geometry and actual download",
+              "evidence": [
+                "screens/squoosh-17-text200-320x360.png",
+                "screens/squoosh-16-text200-390x640.png",
+                "downloads/photo-text200-download.avif"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "preservation",
+          "score": 10,
+          "max": 10,
+          "deductions": [],
+          "evidence": [
+            "screens/squoosh-07-deliberate-zoom-pan.png",
+            "screens/squoosh-08-mobile-pan-preserved.png",
+            "raw-actions.ndjson"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "editable_diagram",
+      "score": 91,
+      "willing_for_real_work": true,
+      "world_class": false,
+      "criteria": [
+        {
+          "name": "craft",
+          "score": 18,
+          "max": 20,
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "Polished restrained cards and paper symbols, but limited distinctive visual development of the file/page idea.",
+              "type": "review judgment",
+              "evidence": "screens/diagram-01-desktop-preview.png"
+            }
+          ]
+        },
+        {
+          "name": "hierarchy_readability",
+          "score": 17,
+          "max": 20,
+          "deductions": [
+            {
+              "points": 3,
+              "reason": "Dense annotations around the API and the long query/answer boundary crossing need close reading at900px README width.",
+              "type": "review judgment from actual artifact",
+              "evidence": "screens/diagram-19-actual-svg-readme-width.png"
+            }
+          ]
+        },
+        {
+          "name": "task_completion",
+          "score": 19,
+          "max": 20,
+          "deductions": [
+            {
+              "points": 1,
+              "reason": "LLM-to-source-pages overview relationship has no direct visual return to reader/original storage; prose clarifies intended behavior.",
+              "type": "semantic clarity judgment",
+              "evidence": "screens/diagram-01-desktop-preview.png"
+            }
+          ]
+        },
+        {
+          "name": "interaction_editability",
+          "score": 13,
+          "max": 15,
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "Native +80,+30 group move keeps arrow endpoints attached but independent indexing annotation stays behind and meets the rerouted connector.",
+              "type": "native operated edit",
+              "evidence": [
+                "screens/diagram-12-native-actual-file-reopened-fit.png",
+                "downloads/document-reader-native-edited.excalidraw"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "adaptation",
+          "score": 15,
+          "max": 15,
+          "deductions": [],
+          "evidence": [
+            "screens/diagram-15-mobile.png",
+            "screens/diagram-18-text200-320x360.png"
+          ]
+        },
+        {
+          "name": "preservation",
+          "score": 9,
+          "max": 10,
+          "deductions": [
+            {
+              "points": 1,
+              "reason": "Actual native roundtrip retains data and bindings, but annotation layout requires manual repair after the move.",
+              "type": "roundtrip layout preservation",
+              "evidence": "downloads/document-reader-native-edited.excalidraw"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -4,17 +4,19 @@ Observed and implemented on 5 December 2026 (Asia/Taipei).
 
 ## Result at this checkpoint
 
-The latest completed public HTTP observation is release **6ae00b2**: thirteen maintained pages, sitemap, llms.txt and case-viewer data all return HTTP 200. Each maintained page exposes its matching canonical/social URL, description and structured data. The published ordinary-request study links three working products and their frozen originals. [Public verification](published/release-6ae00b2.json).
+The latest completed public HTTP observation is release **9747e96**: all **fourteen** maintained pages return HTTP 200 with unique titles, matching canonical/social URLs, descriptions and structured data. The public sitemap lists those fourteen URLs. The ordinary-product page opens refinement 2, and the new editable-architecture study links the native Excalidraw file, SVG and original run. [Public verification](published/release-9747e96.json).
 
-The same release passed local [render checks](release-7/render-checks.json). Public browser checks loaded all three current refinements on desktop and phone with no runtime, HTTP or overflow failures. Current case data contains six products and 125 matched views. Atlas 14, Kanso 12, Squoosh 7 and ordinary refinement 1 have separate evidence. The first viewer replay retained a selector ambiguity in the test after the successful Atlas operation; [the focused follow-up](../reviews/v08/release-checks/current-refinements/viewer-followup/observations.json) passes the remaining controls. It also records a local fix that selects the phone capture when switching products on a phone.
+The public case catalogue contains six products and **129 matched views**. Atlas 15 and Kanso 13 are deployed; Squoosh 8 and MEND refinement 2 have current public captures. The case selector uses each product's phone view and retains full task/viewport option names. Desktop/phone render observations and the retained selector corrections are in the [integration record](../reviews/v08/release-checks/refinement-2/README.md). The preceding [6ae00b2 public record](published/release-6ae00b2.json) retains its thirteen pages and 125 views.
 
-[Latest separate search-provider query](published/search-provider-followup-6ae00b2.json) returned nine unrelated sources for unquoted productive-ui; no owned result appeared. The Google browser results below remain the observations of organic position.
+The latest actual Google attempt repeated the unquoted productive-ui query with hl=en, gl=tw and pws=0 at **2026-12-05 09:40:03 Asia/Taipei**. Google returned its traffic challenge, yielding no new organic rank. [Actual query observation](published/google-followup-9747e96.json). The earlier eight-result Google observations below remain the measured organic positions. The separate [search-provider retrieval](published/search-provider-followup-6ae00b2.json) retains its nine unrelated sources.
 
 The secure Search Console sign-in was canceled. No property verification, sitemap submission or URL inspection was performed. [Account-action record](published/search-console-auth-cancelled.json).
 
 ## Notify participating search engines
 
 An IndexNow key is deployed under the Productive UI project path. The [configuration](indexnow.json) limits the notification scope to that project. The manual **Notify search engines** workflow accepts the actual added, changed or removed URLs, submits them once and retains the provider response as an Actions artifact. The first [13-URL notification](published/indexnow-run-47455852120/indexnow-response.json) received HTTP 202 at 2026-12-05 08:38:57 Asia/Taipei; ownership validation was pending. [Executed workflow](https://github.com/susuky/productive-ui/actions/runs/47455852120).
+
+After release 9747e96, the six actually changed canonical pages were submitted once. That [six-URL response](published/indexnow-run-47463214854/indexnow-response.json) received **HTTP 200** at **2026-12-05 09:44:18 Asia/Taipei**. The unchanged pages were omitted. [Executed workflow](https://github.com/susuky/productive-ui/actions/runs/47463214854) · [Exact dispatch](published/indexnow-dispatch-9747e96.json).
 
 Run the same operation locally after the key file is public:
 
