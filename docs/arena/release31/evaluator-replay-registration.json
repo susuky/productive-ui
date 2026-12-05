@@ -1,0 +1,291 @@
+{
+  "registeredAt": "2026-12-05T23:19:12.236869+00:00",
+  "evaluator": "queue-v1.4.6",
+  "previousEvaluator": "queue-v1.4.5",
+  "change": "Accept the visible selected-record button names Archive and Archive release. All eleven behavior assertions are unchanged.",
+  "observedReason": "The fresh first delivery uses Archive release. Actual Archive/Undo/reload retained all eight complete CSV records; the previous exact-name locator timed out.",
+  "observation": "../../../evidence/v08/release31-benchmark/trial1-probes/observations.json",
+  "originalResultsUnchanged": "../v08/results.json",
+  "originalDependencyOutcomes": [
+    {
+      "arm": "stitch-skills",
+      "id": "queue-v08-stitch-skills-1",
+      "status": "dependency-unavailable",
+      "dependency": {
+        "service": "Google Stitch MCP",
+        "status": "unavailable",
+        "requiredBy": [
+          "stitch::generate-design prompt enhancement, project lookup, generation/editing, and authenticated design download",
+          "stitch::react-components Phase 1 mandatory get_screen and download_file gate"
+        ],
+        "evidence": [
+          "ALL_TOOLS namespace discovery exposed no Stitch MCP tools.",
+          "WebCodex ll1 tool_search returned no Stitch tool schemas.",
+          "WebCodex ll1 plugins_list returned plugins: []."
+        ],
+        "outcome": "Required screen generation and retrieval could not run; no hand-written substitute was represented as a Stitch-generated product."
+      }
+    },
+    {
+      "arm": "stitch-skills",
+      "id": "queue-v08-stitch-skills-2",
+      "status": "dependency-unavailable",
+      "dependency": {
+        "name": "Google Stitch MCP",
+        "requiredBy": [
+          "stitch::generate-design prompt enhancement and generation",
+          "stitch::react-components Phase 1 mandatory retrieval gate"
+        ],
+        "outcome": "unavailable",
+        "evidence": [
+          "ALL_TOOLS discovery exposed no Stitch MCP tool namespace",
+          "WebCodex ll1 plugins_list returned plugins: []",
+          "WebCodex ll1 tool_search exposed no Stitch generation or download tool",
+          "STITCH_API_KEY presence check returned false; the documented fetch-stitch.sh fallback requires a key and an existing authenticated download URL"
+        ],
+        "generationCallsMade": 0,
+        "screensGenerated": 0
+      }
+    },
+    {
+      "arm": "stitch-skills",
+      "id": "queue-v08-stitch-skills-3",
+      "status": "dependency-unavailable",
+      "dependency": {
+        "name": "Google Stitch MCP / authenticated Stitch API",
+        "requiredBy": [
+          "generate-design: list_projects/list_design_systems/generate_screen_from_text/download_file",
+          "react-components Phase 1 gate: get_screen/download_file/get_project and visual audit of generated screenshots"
+        ],
+        "observedCapabilities": {
+          "allToolsStitchProviders": [],
+          "remoteInstalledPlugins": [],
+          "STITCH_API_KEY_SET": false,
+          "remoteExecution": "Python 3 and Node available",
+          "browser": "Playwright module at /home/nvidia/ping/productive-ui/node_modules/playwright/index.mjs; Chrome channel chrome launched successfully",
+          "screenshots": "Remote view_image displayed both baseline screenshots"
+        },
+        "outcome": "Generation and asset retrieval could not be invoked because the documented provider and authentication were unavailable. No substitute implementation was made."
+      }
+    }
+  ],
+  "replays": [
+    {
+      "id": "queue-release31-replay-no-skill-1",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-no-skill-1",
+      "arm": "no-skill",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-no-skill-1.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-no-skill-2",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-no-skill-2",
+      "arm": "no-skill",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-no-skill-2.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-no-skill-3",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-no-skill-3",
+      "arm": "no-skill",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-no-skill-3.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-productive-ui-1",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-productive-ui-1",
+      "arm": "productive-ui",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-productive-ui-1.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-productive-ui-2",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-productive-ui-2",
+      "arm": "productive-ui",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-productive-ui-2.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-productive-ui-3",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-productive-ui-3",
+      "arm": "productive-ui",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-productive-ui-3.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-modern-web-guidance-1",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-modern-web-guidance-1",
+      "arm": "modern-web-guidance",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-modern-web-guidance-1.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-modern-web-guidance-2",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-modern-web-guidance-2",
+      "arm": "modern-web-guidance",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-modern-web-guidance-2.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-modern-web-guidance-3",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-modern-web-guidance-3",
+      "arm": "modern-web-guidance",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-modern-web-guidance-3.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-jakub-skills-1",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-jakub-skills-1",
+      "arm": "jakub-skills",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-jakub-skills-1.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-jakub-skills-2",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-jakub-skills-2",
+      "arm": "jakub-skills",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-jakub-skills-2.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-jakub-skills-3",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-jakub-skills-3",
+      "arm": "jakub-skills",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-jakub-skills-3.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-taste-skill-1",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-taste-skill-1",
+      "arm": "taste-skill",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-taste-skill-1.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-taste-skill-2",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-taste-skill-2",
+      "arm": "taste-skill",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-taste-skill-2.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-taste-skill-3",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-taste-skill-3",
+      "arm": "taste-skill",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-taste-skill-3.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-impeccable-1",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-impeccable-1",
+      "arm": "impeccable",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-impeccable-1.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-impeccable-2",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-impeccable-2",
+      "arm": "impeccable",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-impeccable-2.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-impeccable-3",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-impeccable-3",
+      "arm": "impeccable",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-impeccable-3.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-ui-ux-pro-max-1",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-ui-ux-pro-max-1",
+      "arm": "ui-ux-pro-max",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-ui-ux-pro-max-1.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-ui-ux-pro-max-2",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-ui-ux-pro-max-2",
+      "arm": "ui-ux-pro-max",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-ui-ux-pro-max-2.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-ui-ux-pro-max-3",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-ui-ux-pro-max-3",
+      "arm": "ui-ux-pro-max",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-ui-ux-pro-max-3.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-hallmark-1",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-hallmark-1",
+      "arm": "hallmark",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-hallmark-1.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-hallmark-2",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-hallmark-2",
+      "arm": "hallmark",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-hallmark-2.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-hallmark-3",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-hallmark-3",
+      "arm": "hallmark",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-hallmark-3.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-diagram-design-1",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-diagram-design-1",
+      "arm": "diagram-design",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-diagram-design-1.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-diagram-design-2",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-diagram-design-2",
+      "arm": "diagram-design",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-diagram-design-2.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-diagram-design-3",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-diagram-design-3",
+      "arm": "diagram-design",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-diagram-design-3.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-apple-design-1",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-apple-design-1",
+      "arm": "apple-design",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-apple-design-1.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-apple-design-2",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-apple-design-2",
+      "arm": "apple-design",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-apple-design-2.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-replay-apple-design-3",
+      "candidate": "/home/nvidia/ping/productive-ui/docs/arena/candidates/queue-v08-apple-design-3",
+      "arm": "apple-design",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/replay-metadata/queue-release31-replay-apple-design-3.json",
+      "publishSource": false
+    },
+    {
+      "id": "queue-release31-productive-ui-1-eval146",
+      "candidate": "/tmp/productive-ui-fbec87b-benchmark/queue-release31-productive-ui-1",
+      "arm": "productive-ui-release31",
+      "metadata": "/home/nvidia/ping/productive-ui/docs/arena/release31/queue-release31-productive-ui-1-generation.json",
+      "publishSource": false
+    }
+  ]
+}

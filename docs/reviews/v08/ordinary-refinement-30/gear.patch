@@ -1,0 +1,110 @@
+--- a/app.js
++++ b/app.js
+@@ -70,14 +70,19 @@
+     viewState[view]={q:query,flag:onlyDue||showArchived};view=next;query=viewState[next].q;onlyDue=next==='loans'&&viewState[next].flag;showArchived=next==='gear'&&viewState[next].flag;
+     searchExpanded=Boolean(query||onlyDue||showArchived);updateURL(true);render();window.scrollTo(0,0);
+   }
++  function focusMainAction() {
++    const action=$('#main-action');
++    (action.hidden?$('.main-nav a[aria-current="page"]'):action)?.focus();
++  }
+   function updateMainAction() {
+     $('#main-action').innerHTML=view==='gear'?'<span aria-hidden="true">＋</span> 新增器材':retainedDraft?'繼續填寫':'<span aria-hidden="true">＋</span> 新增借出';
+     const starter=$('#first-loan-form');
+-    $('#main-action').hidden=Boolean(starter);
++    $('#main-action').hidden=Boolean(starter)||view==='history';
+     if(starter){
+       const input=$('#first-borrower');
+       if(document.activeElement!==input)input.value=retainedDraft?.borrower||'';
+-      starter.querySelector('button').textContent=retainedDraft?.gearIds?.length?'繼續填寫':'選擇器材 →';
++      const gearInput=$('#first-gear');
++      if(gearInput&&document.activeElement!==gearInput)gearInput.value=retainedDraft?.pendingName||'';
+     }
+   }
+   function render() {
+@@ -116,19 +121,20 @@
+     const all=isHistory?data.loans:data.loans.filter(l=>activeItems(l).length);
+     records=all.filter(l=>(!onlyDue||overdue(l))&&(l.borrower+' '+itemText(l,true).join(' ')+' '+l.note).toLocaleLowerCase().includes(search));
+     records.sort((a,b)=>isHistory ? (lastReturn(b)||b.borrowedAt).localeCompare(lastReturn(a)||a.borrowedAt) : (a.dueAt||'9999').localeCompare(b.dueAt||'9999')||a.borrowedAt.localeCompare(b.borrowedAt));
+-    const itemCount=records.reduce((n,l)=>n+(isHistory?l.items.length:activeItems(l).length),0);
++    const itemCount=new Set(records.flatMap(l=>(isHistory?l.items:activeItems(l)).map(item=>item.gearId))).size;
+     $('#scope-count').textContent=itemCount+' 件器材 · '+records.length+' 筆借用';
+     $('#toolbar').hidden=!all.length&&!query&&!onlyDue;
+     host.innerHTML=records.length?'<div class="ledger-head" aria-hidden="true"><span>借出器材</span><span>借用人</span><span>'+(isHistory?'歸還進度':'預計歸還')+'</span><span></span></div><div class="ledger">'+records.map(l=>isHistory?historyRow(l):loanRow(l,false)).join('')+'</div>':emptyState(search||onlyDue?'filtered':isHistory?'history':'loans');
+   }
+   function emptyState(type) {
+     if(type==='filtered')return '<div class="empty filtered"><h2>沒有符合的紀錄</h2><p>'+(query?'「'+esc(query)+'」沒有搜尋結果。':view==='gear'?'目前沒有封存的器材。':'目前沒有已到期的借用。')+'</p><button class="link-button" data-action="clear-filter">顯示全部</button></div>';
+-    if(type==='loans'&&!data.loans.length)return '<form id="first-loan-form" class="first-loan"><label for="first-borrower">借給誰</label><div class="first-loan-entry"><input id="first-borrower" name="borrower" required autocomplete="off" placeholder="姓名或團隊名稱" value="'+esc(retainedDraft?.borrower||'')+'"><button class="button primary" type="submit">'+(retainedDraft?.gearIds?.length?'繼續填寫':'選擇器材 →')+'</button></div></form>';
++    if(type==='loans'&&!data.loans.length)return '<form id="first-loan-form" class="first-loan"><div class="first-loan-entry"><div class="first-field"><label for="first-borrower">借給誰</label><input id="first-borrower" name="borrower" required autocomplete="off" placeholder="姓名或團隊名稱" value="'+esc(retainedDraft?.borrower||'')+'"></div>'+(!data.gear.length&&!retainedDraft?.gearIds?.length?'<div class="first-field"><label for="first-gear">借出什麼</label><input id="first-gear" name="gear" autocomplete="off" placeholder="例如 Sony α7 IV" value="'+esc(retainedDraft?.pendingName||'')+'"></div>':'')+'<button class="button primary first-submit" type="submit">繼續 →</button></div></form>';
+     return '<div class="empty compact-empty"><h2>'+(type==='loans'?'器材都回來了':type==='gear'?'還沒有器材':'還沒有借用紀錄')+'</h2></div>';
+   }
+   function captureFirstBorrower() {
+     if(!draft)draft={loanId:null,borrower:'',borrowedAt:today(),dueAt:'',note:'',gearIds:[],newGear:[],pendingName:'',pendingKind:'camera'};
+     draft.borrower=$('#first-borrower').value;
++    if($('#first-gear'))draft.pendingName=$('#first-gear').value;
+     return saveDraft();
+   }
+   function lastReturn(l) {return l.items.map(i=>i.returnedAt||'').sort().at(-1)||'';}
+@@ -201,7 +207,7 @@
+     const dialog=$('#editor');if(!dialog.open)return;
+     dialog.close();modalMode='';selectedLoan=null;
+     const closedFocus=document.activeElement,returnTo=focusReturn;
+-    requestAnimationFrame(()=>{if(dialog.open||document.activeElement!==closedFocus)return;if(returnTo?.isConnected)returnTo.focus();else $('#main-action').focus();});
++    requestAnimationFrame(()=>{if(dialog.open||document.activeElement!==closedFocus)return;if(returnTo?.isConnected)returnTo.focus();else focusMainAction();});
+   }
+   function requestClose() {if(modalMode==='borrow'){captureDraft();if(!saveDraft())return;draft=retainedDraft?copy(retainedDraft):null;}closeModal();}
+   function captureDraft() {
+@@ -338,14 +344,14 @@
+   $('#due-filter').addEventListener('click',()=>{if(view==='gear')showArchived=!showArchived;else onlyDue=!onlyDue;updateURL();render();$('#due-filter').focus();});
+   $$('.main-nav a').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();goView(a.dataset.view);}));
+   $('#main-action').addEventListener('click',()=>view==='gear'?openGear():openBorrow());
+-  $('#workspace').addEventListener('input',e=>{if(e.target.id==='first-borrower')captureFirstBorrower();});
++  $('#workspace').addEventListener('input',e=>{if(e.target.id==='first-borrower'||e.target.id==='first-gear')captureFirstBorrower();});
+   $('#workspace').addEventListener('compositionstart',()=>{composing=true;});
+   $('#workspace').addEventListener('compositionend',()=>{composing=false;});
+   $('#workspace').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.isComposing||composing))e.preventDefault();});
+   $('#workspace').addEventListener('submit',e=>{
+     if(e.target.id!=='first-loan-form')return;
+     e.preventDefault();if(composing||!captureFirstBorrower())return;
+-    openBorrow();requestAnimationFrame(()=>{const next=$('#new-gear-name')||$('input[name="loan-gear"]:not(:disabled)');if(next?.getClientRects().length)next.focus();});
++    openBorrow();requestAnimationFrame(()=>{const next=draft.pendingName?$('#borrowed-at'):$('#new-gear-name')||$('input[name="loan-gear"]:not(:disabled)');if(next?.getClientRects().length)next.focus();});
+   });
+   $('#editor').addEventListener('cancel',e=>{e.preventDefault();requestClose();});
+   $('#editor').addEventListener('compositionstart',()=>{composing=true;});
+@@ -379,9 +385,9 @@
+     if(action==='show-add-gear'){captureDraft();draft.addOpen=true;saveDraft();renderBorrow();requestAnimationFrame(()=>$('#new-gear-name')?.focus());}
+     if(action==='add-draft-gear')addDraftGear();
+     if(action==='discard-draft'){clearDraft();closeModal();render();showFeedback('已放棄這份草稿');}
+-    if(action==='dismiss-feedback'){$('#feedback').hidden=true;$('#main-action').focus();}
++    if(action==='dismiss-feedback'){$('#feedback').hidden=true;focusMainAction();}
+     if(action==='clear-filter'){query='';onlyDue=false;showArchived=false;updateURL();render();$('#search').focus();}
+-    if(action==='undo'&&lastUndo){const restored=copy(lastUndo);if(saveData(restored,{undo:false})){lastUndo=null;render();showFeedback('已復原上一個變更');$('#main-action').focus();}}
++    if(action==='undo'&&lastUndo){const restored=copy(lastUndo);if(saveData(restored,{undo:false})){lastUndo=null;render();showFeedback('已復原上一個變更');focusMainAction();}}
+     if(action==='confirm-import'&&importData){if(saveData(copy(importData))){clearDraft();query='';onlyDue=false;showArchived=false;updateURL();finish('已匯入 '+importData.gear.length+' 件器材與 '+importData.loans.length+' 筆借用');importData=null;}}
+   });
+   window.addEventListener('popstate',()=>{parseURL();render();});
+--- a/styles.css
++++ b/styles.css
+@@ -255,3 +255,22 @@
+ /* Refinement 10: every destination stays directly reachable with enlarged text. */
+ .main-nav{flex-wrap:wrap;overflow:visible;gap:clamp(12px,4vw,24px);row-gap:0}
+ @media(max-width:720px){.main-nav{flex-wrap:wrap;overflow:visible;gap:clamp(12px,4vw,24px);row-gap:0}}
++
++/* Refinement 11: the first loan is one working sheet. */
++.main:has(.first-loan){display:block;max-width:940px;padding-top:52px}
++.main:has(.first-loan) .page-heading{margin:0;padding:26px 32px 24px;background:var(--surface);border:1px solid var(--line);border-bottom:0}
++.main:has(.first-loan) h1{font-size:2rem;max-width:none}
++.main:has(.first-loan) .first-loan{border:1px solid var(--line);border-top:0;border-bottom:3px solid var(--accent);padding:8px 32px 32px;background:var(--surface)}
++.main:has(.first-loan) .first-loan-entry{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:24px}
++.first-field{min-width:0}
++.first-loan .first-field label{font-family:inherit;font-size:1rem;line-height:1.5;margin:0 0 9px}
++.first-field input{width:100%;font-size:1rem;padding:14px;min-height:52px}
++.first-loan .first-submit{grid-column:1/-1;justify-self:start;margin-top:8px}
++@media(max-width:720px){
++ .main:has(.first-loan){padding:28px 16px}
++ .main:has(.first-loan) .page-heading{padding:24px 20px 20px}
++ .main:has(.first-loan) h1{font-size:1.625rem}
++ .main:has(.first-loan) .first-loan{padding:0 20px 24px}
++ .main:has(.first-loan) .first-loan-entry{grid-template-columns:minmax(0,1fr);gap:20px}
++ .first-loan .first-submit{width:100%;min-height:48px;margin-top:4px}
++}

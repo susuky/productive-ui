@@ -28,6 +28,8 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 Agent 會選視覺方向、完成主要流程、實際操作，再修正最影響體驗的地方。使用者交代產品目的；設計與工程決策由 Skill 引導完成。
 
+[Release31 續測](docs/arena/release31/README.md) 分開記錄全新生成與依回饋修正，並以同一版修正後的測試器重跑全部原始作品。
+
 ## 三個普通需求，三個可操作成品
 
 三位獨立 fresh-context builder 收到同一份凍結 Skill 與日常需求。原始輸入、候選構圖、第一份成品、失敗紀錄與實際時間全部保留；後續依冷審改善的版本另有原始碼與測量。
@@ -49,7 +51,7 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 | 產品 | 目前實作的改善 | 證據 |
 | --- | --- | --- |
 | Training Atlas | 第30輪已部署：訓練表列出每個動作，兩倍文字的恢復狀態維持可讀，筆記按鈕留在對話框內。原生匯出保留全部1,324筆原始紀錄與完整內容。 | [前後對照、完整欄位與部署](docs/reviews/v08/atlas-finish-30/report.md) |
-| Kanso | 第26輪視覺對照把文件、白板與資料庫放進同一份有序清單；390px手機上的同一張最新白板提早179px出現。 | [構圖、原生操作與原始問題](docs/reviews/v08/daily-visual-26/report.md) |
+| Kanso | 最新前端已部署：文件、白板與資料庫共用有序清單；連接圖形在移動與 Undo 後保留原有關係。六次全新情境的原生往返保留完整文件欄位。 | [原生操作、原始失敗與交付](docs/reviews/v08/kanso-native-30/report.md) |
 | Squoosh | 透明 PNG 預設使用無損 WebP，實際下載 7,544 bytes 並完整保留 alpha；使用者明確選擇的格式優先。先前的控制項、過期下載與錯誤復原紀錄持續保留。 | [比較實際畫面](https://susuky.github.io/productive-ui/studies/squoosh/) |
 | MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、329 組前後對比](https://susuky.github.io/productive-ui/cases/) |
 

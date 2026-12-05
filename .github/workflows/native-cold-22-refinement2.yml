@@ -1,0 +1,49 @@
+name: native-cold-22-refinement2
+on:
+  workflow_dispatch:
+  push:
+    branches: [build/native-cold-22-refinement2]
+    paths:
+      - .github/workflows/native-cold-22-refinement2.yml
+      - evidence/v08/native-cold-22-refinement2/harness/**
+      - evidence/v08/native-cold-22-refinement2/source/**
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docs/studies/plain-brief-native/refinement-1/downloads
+            docs/studies/plain-brief-native/refinement-2
+            evidence/v08/native-cold-22-refinement2
+      - name: Build isolated refinement 2 and fresh native comparison
+        run: bash evidence/v08/native-cold-22-refinement2/harness/setup-build.sh
+      - name: Observe delivered refinement 1 with new original records
+        id: before
+        run: bash evidence/v08/native-cold-22-refinement2/harness/test-stage.sh before
+      - name: Upgrade same native data and verify direct work retrieval
+        id: after
+        if: steps.before.outcome == 'success'
+        run: bash evidence/v08/native-cold-22-refinement2/harness/test-stage.sh after
+      - name: Verify existing-work shortcut at largest accessibility text
+        if: steps.after.outcome == 'success'
+        run: bash evidence/v08/native-cold-22-refinement2/harness/test-stage.sh after-largest
+      - name: Close task-owned refinement 2 runtime
+        if: always()
+        run: bash evidence/v08/native-cold-22-refinement2/harness/cleanup.sh
+      - name: Retain original native comparison and downloadable builds
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-cold-22-refinement2-${{ github.run_id }}
+          path: |
+            .artifacts/native-cold-22-refinement2/runner-output/before
+            .artifacts/native-cold-22-refinement2/runner-output/after
+            .artifacts/native-cold-22-refinement2/runner-output/after-largest
+            .artifacts/native-cold-22-refinement2/runner-output/environment
+            .artifacts/native-cold-22-refinement2/runner-output/downloads
+          retention-days: 30
