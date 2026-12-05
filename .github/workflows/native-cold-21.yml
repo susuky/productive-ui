@@ -14,6 +14,12 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docs/studies/plain-brief-native/initial/project
+            docs/studies/plain-brief-native/initial/source
+            docs/studies/plain-brief-native/initial/downloads
+            docs/reviews/v08/native-cold-21/native-tests
       - name: Record native environment and prepare independent test harness
         run: |
           mkdir -p cold21-output
@@ -47,15 +53,15 @@ jobs:
           file "$APP/Afterlight" > cold21-output/delivered-architecture.txt
           xcrun simctl install "$UDID" "$APP"
           xcrun simctl get_app_container "$UDID" com.productiveui.afterlight data > cold21-output/fresh-container-path.txt
-      - name: Execute independent UI discovery
-        run: |
-          set -o pipefail
-          xcodebuild test-without-building -project "$RUNNER_TEMP/cold21-project/Afterlight.xcodeproj" -scheme Afterlight -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath "$RUNNER_TEMP/cold21-derived" -resultBundlePath cold21-output/Results.xcresult -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO 2>&1 | tee cold21-output/test.log
+      - name: Execute independent normal and large-text journeys offline
+        run: python3 docs/reviews/v08/native-cold-21/native-tests/offline_run.py
       - name: Preserve native evidence
         if: always()
         run: |
-          xcrun xcresulttool export attachments --path cold21-output/Results.xcresult --output-path cold21-output/attachments || true
-          xcrun xcresulttool get test-results summary --path cold21-output/Results.xcresult > cold21-output/test-summary.json || true
+          for MODE in Normal Large; do
+            xcrun xcresulttool export attachments --path "cold21-output/$MODE.xcresult" --output-path "cold21-output/$MODE-attachments" || true
+            xcrun xcresulttool get test-results summary --path "cold21-output/$MODE.xcresult" > "cold21-output/$MODE-test-summary.json" || true
+          done
           xcrun simctl io "$UDID" screenshot cold21-output/final-screen.png || true
           git diff -- docs/studies/plain-brief-native/initial/source/ > cold21-output/candidate-source-diff.txt
       - uses: actions/upload-artifact@v4
