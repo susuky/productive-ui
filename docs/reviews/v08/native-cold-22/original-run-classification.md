@@ -15,3 +15,9 @@ Original test log, attachments, failed assertions and host events remain preserv
 ## Collector probe
 
 The first attachment collection attempt expected every exported XCTest attachment to have a timestamp. Automatic failure attachments omit that key. The collection command raised KeyError('timestamp'); the collector now retains a null timestamp for that case. The native run and its original archive were unchanged.
+
+## Primary follow-up checkpoint
+
+Run 47556991605 follow-up passed long exhibition/work save and reopen, all six original query probes, and largest-text reading/input. Two reviewer harness errors remain recorded. The search UI exposes a native top-right close button labelled 關閉; the helper handled 取消, cleared the query, and left search mode active. The offline method therefore could not find the home add button and aborted before input. A focused fresh-data offline run performs the whole offline journey. The interrupted draft retained its complete body while focus mode hid title/venue fields; the helper queried those hidden fields without tapping 收起鍵盤. A focused fresh-data draft run uses the actual native hide-keyboard and 繼續寫 controls. Neither failure is scored as product text loss.
+
+Two read-only artifact observers were cancelled and drained after a third observer request was rejected by the runner process limit. The native macOS jobs continued. Observation moved to the direct GitHub jobs API.
