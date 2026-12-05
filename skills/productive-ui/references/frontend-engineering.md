@@ -32,6 +32,8 @@ Keep useful previous content during refresh when its identity remains clear. On 
 
 ## Tie saving to the storage boundary
 
+For an offline-capable flow, exercise the first write after a fresh online entry, before any earlier save has warmed its dependencies. The local write path and its required validation must be available offline. If a cached first-use dependency fails to load, clear that rejected attempt so reconnecting and Retry can recover through the normal path. Confirm the locally saved record survives reload and later synchronization.
+
 Trace the actual write used by the product: server response, IndexedDB transaction completion, or successful synchronous storage call. Move through editing, saving, saved, and failed states at that boundary. Disable duplicate submission while that mutation is pending. Keep input and place a retry action near a failed save.
 
 When autosave permits more edits during a request, keep a submitted snapshot: an acknowledgment applies to that snapshot, and newer text remains unsaved. Use the existing sequencing mechanism for overlapping writes. Let a mutation finish in an owner that survives an intentionally closing panel.

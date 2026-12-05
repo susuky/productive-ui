@@ -1,0 +1,225 @@
+{
+  "reviewer": "mature-and-diagram-cold-12",
+  "task_id": "1214cc40ec59459d9398ea927fad13c1",
+  "review_root": "docs/reviews/v08/mature-and-diagram-cold-12",
+  "first_verdict_frozen_at": "2026-12-05 01:44:06 UTC",
+  "first_verdict_scores": {
+    "squoosh": 92,
+    "editable_diagram": 91
+  },
+  "scores_revised": false,
+  "first_stage_inputs": [
+    "Parent's ordinary operational goals and setup",
+    "docs/studies/editable-diagram/current-input/TASK.md",
+    "http://127.0.0.1:5914/ rendered UI",
+    "http://127.0.0.1:5840/studies/editable-diagram/current-input/output/ rendered UI",
+    "Two actual files downloaded from diagram preview",
+    "Live Squoosh upstream sample and editor",
+    "Live native Excalidraw UI"
+  ],
+  "not_read_before_freeze": [
+    "App source",
+    "Productive UI skill or references",
+    "Builder reports or verification",
+    "Previous reviewers' directories",
+    "Study evidence"
+  ],
+  "prior_reviewer_directories_read": [],
+  "source_mutations_during_review": [],
+  "git_stage_or_commit": false,
+  "global_checker_run": false,
+  "runtime": {
+    "python": "/home/nvidia/miniforge3/bin/python",
+    "browser": "Playwright Chromium headless",
+    "initial_viewport": [
+      1440,
+      900
+    ],
+    "phone_viewports": [
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        568
+      ],
+      [
+        390,
+        400
+      ],
+      [
+        320,
+        360
+      ]
+    ],
+    "worker_process_id": "8ec22c90565844cf800621a4b1255ea6",
+    "servers_touched": false,
+    "existing_servers_preserved": [
+      5840,
+      5914
+    ]
+  },
+  "text_enlargement": {
+    "factor": 2,
+    "method": "Snapshot computed font sizes and numeric line heights of text-bearing HTML/SVG elements and input/select controls, set them to2x with inline important declarations; viewport dimensions unchanged. Restore original inline style attributes afterward. Raw code in raw-actions.ndjson.",
+    "actual_samples": [
+      {
+        "control": "Fit",
+        "before_px": 14.4,
+        "after_px": 28.8
+      },
+      {
+        "control": "Edit",
+        "before_px": 16.8,
+        "after_px": 33.6
+      },
+      {
+        "control": "Diagram path buttons",
+        "before_px": 15,
+        "after_px": 30
+      }
+    ],
+    "squoosh_short_download_box": {
+      "x": 263,
+      "y": 344.84375,
+      "width": 44,
+      "height": 44,
+      "viewport_height": 360,
+      "document_scroll_height": 360,
+      "download_succeeded": true
+    }
+  },
+  "native_edit": {
+    "site": "https://excalidraw.com/",
+    "navigation_status": 200,
+    "initial_context_fresh": true,
+    "signin": false,
+    "downloaded_input": "downloads/document-reader.excalidraw",
+    "edit_label": {
+      "from": "Worker",
+      "to": "Parse worker"
+    },
+    "move": {
+      "dx": 80,
+      "dy": 30,
+      "original": {
+        "x": 1010,
+        "y": 390
+      },
+      "saved": {
+        "x": 1090,
+        "y": 420
+      }
+    },
+    "arrows_checked": [
+      "consume",
+      "read",
+      "indexing"
+    ],
+    "saved_actual_file": "downloads/document-reader-native-edited.excalidraw",
+    "actual_saved_file_reopened_in_fresh_context": true,
+    "scene_state_injection": false,
+    "artifact_json_manually_modified": false,
+    "environment_adaptation": "Standard headless File System Access picker emitted no chooser/download. After retaining these failures, a fresh context deletes only window.showOpenFilePicker and window.showSaveFilePicker before page load, using Excalidraw's normal file-input/download fallback. Import, rename, move, save and another fresh-context reopen all repeated through native UI.",
+    "additional_attempt": "A separate browser with disable-features/disable-blink-features FileSystemAccessAPI left the picker function available and did not produce a download; retained.",
+    "observed_limitation": "Bound arrows reroute with Worker, but free-text annotation placement remains at original coordinates."
+  },
+  "offline": {
+    "readiness": {
+      "service_worker_controller": true,
+      "active_state": "activated"
+    },
+    "browser_context_set_offline": true,
+    "fresh_reload": true,
+    "new_own_import": "downloads/review-grid.png",
+    "own_image_dimensions": [
+      960,
+      640
+    ],
+    "codecs": [
+      "JPEG",
+      "WebP",
+      "AVIF"
+    ],
+    "actual_downloads_decoded": true,
+    "records": "offline-decodes.json"
+  },
+  "references": [
+    {
+      "url": "https://squoosh.app/",
+      "kind": "runtime",
+      "before_score_freeze": true,
+      "actions": "Loaded built-in Large photo; observed desktop and390x640 editor, original100% framing and output controls.",
+      "evidence": [
+        "screens/reference-squoosh-desktop-editor-loaded.jpg",
+        "screens/reference-squoosh-mobile-editor-loaded.png"
+      ],
+      "limit": "No full upstream offline/codec comparison claimed."
+    },
+    {
+      "url": "https://excalidraw.com/",
+      "kind": "runtime native editor",
+      "before_score_freeze": true,
+      "actions": "Actual native import, rename, group move, download and reopen.",
+      "evidence": "screens/diagram-12-native-actual-file-reopened-fit.png"
+    },
+    {
+      "url": "https://c4model.com/diagrams/container",
+      "image_url": "https://c4model.com/images/examples/Containers.png",
+      "kind": "visual documentation inspected in browser",
+      "before_score_freeze": false,
+      "http_status": 200,
+      "evidence": "screens/reference-c4-container-post-freeze.png",
+      "effect": "Post-freeze calibration; no score revision."
+    }
+  ],
+  "post_freeze_reads": [
+    "skills/productive-ui/SKILL.md",
+    "skills/productive-ui/references/diagrams.md",
+    "skills/productive-ui/references/refinement.md",
+    "skills/productive-ui/references/quality-frontier.md",
+    "docs/studies/squoosh/v08/README.md",
+    "docs/studies/squoosh/v08/iteration-8/TASK.md",
+    "docs/studies/squoosh/v08/iteration-8/README.md",
+    "docs/studies/editable-diagram/current-input/registration.json",
+    "docs/studies/editable-diagram/current-input/output/implementation-notes.md",
+    "docs/studies/editable-diagram/current-input/output/README.md",
+    "docs/studies/editable-diagram/current-input/input/productive-ui/SKILL.md",
+    "docs/studies/editable-diagram/current-input/input/productive-ui/references/diagrams.md",
+    "docs/studies/editable-diagram/current-input/input/productive-ui/references/refinement.md",
+    "docs/studies/editable-diagram/current-input/input/productive-ui/references/quality-frontier.md"
+  ],
+  "skill_snapshot_comparison": {
+    "method": "Direct text equality",
+    "current_matches_frozen_diagram_input_for": [
+      "SKILL.md",
+      "references/diagrams.md",
+      "references/refinement.md",
+      "references/quality-frontier.md"
+    ]
+  },
+  "process_inference": {
+    "diagram": "Registration labels an ordinary-request forward task with no prior implementation/review input. Builder chose composition, alternatives, reference and phone narrative; reported first complete file set9m36s, inspected usable output24m58s. Our native displacement was materially larger than builder's recorded1px displacement.",
+    "squoosh": "Iteration8 TASK explicitly repairs findings from an earlier independent review. Current result combines previous Fit work and repeated feedback-informed refinement. Current skill includes a Squoosh/Fit worked example.",
+    "transferability": "Good support for autonomous plain-language architecture composition and for feedback-informed mature-product refinement. Evidence for unrelated unseen categories is indirect; no matched skill-off run was performed in this review."
+  },
+  "evidence": {
+    "first_verdict": "first-verdict.md",
+    "final_review": "final-review.md",
+    "criterion_ledger": "criterion-ledger.json",
+    "raw_actions": "raw-actions.ndjson",
+    "worker_script": "raw-worker.py",
+    "errors": "runtime-errors.json",
+    "failures": "failed-attempts.json",
+    "screens": "screens/",
+    "downloads": "downloads/",
+    "traces": [
+      "main-browser-trace.zip",
+      "native-standard-trace.zip",
+      "native-feature-flags-trace.zip",
+      "native-fallback-trace.zip",
+      "native-reopen-trace.zip"
+    ]
+  }
+}
