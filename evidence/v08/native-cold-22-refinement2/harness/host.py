@@ -51,7 +51,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if route.path == "/health":
                 data = {"ready": True, "utc": now()}
-            elif route.path == "/clipboard":
+            elif route.path in ["/clipboard", "/original"]:
                 key = q["key"][0]
                 def original(path):
                     value = INPUTS
@@ -61,10 +61,17 @@ class Handler(BaseHTTPRequestHandler):
                         raise ValueError("Clipboard request must select an original string")
                     return value
                 value = "\n\n".join([original(key) for key in q.get("prefix", [])] + [original(key)])
-                result = command(["xcrun", "simctl", "pbcopy", SIM], data=value.encode())
-                if result["exit_code"] != 0:
-                    raise RuntimeError(result["stderr"])
-                event("clipboard-original", key=key, characters=len(value))
+                if route.path == "/clipboard":
+                    result = command(["xcrun", "simctl", "pbcopy", SIM], data=value.encode())
+                    event("clipboard-command", attempt=1, **result)
+                    if result["exit_code"] != 0 and "code=60" in result["stderr"]:
+                        result = command(["xcrun", "simctl", "pbcopy", SIM], data=value.encode())
+                        event("clipboard-command", attempt=2, **result)
+                    if result["exit_code"] != 0:
+                        raise RuntimeError(result["stderr"])
+                    event("clipboard-original", key=key, characters=len(value))
+                else:
+                    event("original-read", key=key, characters=len(value))
                 data = {"key": key, "value": value}
             elif route.path == "/snapshot":
                 data = snapshot(q["name"][0])

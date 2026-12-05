@@ -63,7 +63,23 @@ class NativeCold22Base: XCTestCase {
         if clear {
             let prior = (element.value as? String) ?? ""
             if !prior.isEmpty {
-                if element.buttons.firstMatch.exists { element.buttons.firstMatch.tap(); element.tap() }
+                if element.elementType == .textView {
+                    XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 8))
+                    sleep(1)
+                    capture("before-native-clear-" + key)
+                    // The complete current note fits in this normal-text editing viewport.
+                    // Tap the blank trailing area to put the caret after its final character.
+                    element.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.90)).tap()
+                    element.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: prior.count + 2))
+                    let empty = NSPredicate { _, _ in (element.value as? String) == "" }
+                    let cleared = XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: empty, object: element)], timeout: 5)
+                    record("native-clear-" + key, ["before": prior, "actual_after_clear": (element.value as? String) ?? "", "empty": cleared == .completed])
+                    guard cleared == .completed else {
+                        capture("native-clear-incomplete-" + key)
+                        throw NativeCold22Error.mismatch("Native clear before paste: " + key)
+                    }
+                }
+                else if element.buttons.firstMatch.exists { element.buttons.firstMatch.tap(); element.tap() }
                 else if let action = button(["clear-search", "clear-query"], labels: ["清除搜尋", "清除搜尋文字", "清除文字", "Clear text"]) { action.tap(); element.tap() }
                 else {
                     element.press(forDuration: 1.1)
@@ -212,7 +228,7 @@ class NativeCold22Base: XCTestCase {
 
 class NativeCold22Refinement2Base: NativeCold22Base {
     func original(_ key: String, prefixes: [String] = []) throws -> String {
-        var route = "/clipboard?key=" + key
+        var route = "/original?key=" + key
         for prefix in prefixes { route += "&prefix=" + prefix }
         return try host(route)["value"] as! String
     }
@@ -370,6 +386,9 @@ final class NativeCold22Refinement2AfterTests: NativeCold22Refinement2Base {
         capture("after-work-edit-metadata")
         _ = try paste("edited.work.title", into: field(["title-field"]), clear: true)
         _ = try paste("edited.work.artist", into: field(["place-field"]), clear: true)
+        if let write = button(["write-note"], labels: ["寫心得"]) { write.tap() }
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 8))
+        sleep(1)
         _ = try paste("edited.work.body", into: textView(["note-field"]), prefixKeys: ["edited.work.medium"], clear: true)
         capture("after-work-edit-whole-input")
         try saveVisit()
