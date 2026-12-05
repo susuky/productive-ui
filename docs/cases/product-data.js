@@ -669,7 +669,7 @@ export const cases = [
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
     "iteration": "Iteration18 repairs review15 with matched journal, completed-record, feedback and recovery states; the original86-point verdict remains attached to iteration17.",
     "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
-    "review": "Independent inspection records are kept beside subsequent repair evidence. Reviewers receive the running product and tasks before implementation notes.",
+    "review": "Independent review17 operated iteration18 and scored100/100, with own partial sets, health diary, reload and actual CSV export.",
     "evidence": [
       {
         "label": "Current matched implementation and source",
@@ -776,11 +776,59 @@ export const cases = [
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "products/kanso/v08/iteration-16/README.md",
+    "report": "products/kanso/v08/iteration-17/README.md",
     "task": "Find a useful idea. Return exactly where you left it.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "v0.8 iterations 1–16; normal deployed service and frozen comparison builds",
+    "afterCommit": "v0.8 iterations 1–17; normal deployed service and frozen comparison builds",
     "views": [
+      {
+        "id": "sticky-17",
+        "label": "Sticky text · iteration17",
+        "width": 1440,
+        "height": 900,
+        "before": "../assets/kanso-17/sticky-17-before.png",
+        "after": "../assets/kanso-17/sticky-17-after.png",
+        "description": "Matched native research scene, manual styles and110% camera; readable default annotation and unobstructed enlarged text.",
+        "beforeRevision": "Kanso iteration16",
+        "afterRevision": "Kanso iteration17",
+        "note": "Same 24elements and authored controls. Default sticky contrast 2.07:1→8.04:1; manual styles, text, geometry and camera retained."
+      },
+      {
+        "id": "menu-17",
+        "label": "Phone menu · iteration17 · 2× text",
+        "width": 390,
+        "height": 640,
+        "before": "../assets/kanso-17/menu-17-before.png",
+        "after": "../assets/kanso-17/menu-17-after.png",
+        "description": "Matched native research scene, manual styles and110% camera; readable default annotation and unobstructed enlarged text.",
+        "beforeRevision": "Kanso iteration16",
+        "afterRevision": "Kanso iteration17",
+        "note": "Same 24elements and authored controls. Default sticky contrast 2.07:1→8.04:1; manual styles, text, geometry and camera retained."
+      },
+      {
+        "id": "narrow-17",
+        "label": "320 px · iteration17 · 2× text",
+        "width": 320,
+        "height": 568,
+        "before": "../assets/kanso-17/narrow-17-before.png",
+        "after": "../assets/kanso-17/narrow-17-after.png",
+        "description": "Matched native research scene, manual styles and110% camera; readable default annotation and unobstructed enlarged text.",
+        "beforeRevision": "Kanso iteration16",
+        "afterRevision": "Kanso iteration17",
+        "note": "Same 24elements and authored controls. Default sticky contrast 2.07:1→8.04:1; manual styles, text, geometry and camera retained."
+      },
+      {
+        "id": "short-17",
+        "label": "Short phone · iteration17 · 2× text",
+        "width": 390,
+        "height": 420,
+        "before": "../assets/kanso-17/short-17-before.png",
+        "after": "../assets/kanso-17/short-17-after.png",
+        "description": "Matched native research scene, manual styles and110% camera; readable default annotation and unobstructed enlarged text.",
+        "beforeRevision": "Kanso iteration16",
+        "afterRevision": "Kanso iteration17",
+        "note": "Same 24elements and authored controls. Default sticky contrast 2.07:1→8.04:1; manual styles, text, geometry and camera retained."
+      },
       {
         "id": "desk-16",
         "label": "Knowledge desk · 1440 × 900 · 16",
@@ -1437,26 +1485,33 @@ export const cases = [
         "after": "products/kanso/v08/iteration-8/evidence/replay-after-heading-390.png"
       }
     ],
-    "capture": "Each group pairs the same source notes, native scene, locale and viewport. Iteration 15 compares frozen 14 and 15 in separate private workspaces.",
+    "capture": "Each group pairs the same source notes, native scene, locale and viewport. Iteration 17 compares the same 24 native objects and deliberate 110% camera in separate private workspaces.",
     "changes": [
-      "Home has one primary search. Existing More menus group occasional actions and offer eight formats at the correct note/board scope.",
-      "Shrinking a viewport keeps a previously visible selected card in view through scroll compensation, preserving deliberate 110% zoom.",
-      "System-generated heading underlines are removed; source glyphs use the product palette. Existing manual native drawing styles and geometry remain.",
-      "Board PDF renders the actual scene, HTML contains standalone SVG, and Markdown carries readable unwrapped text."
+      "Default sticky text uses readable ink: light-theme contrast 2.07:1 → 8.04:1.",
+      "Existing authored colors, fonts, backgrounds and native geometry remain unchanged.",
+      "Research mode removes the native hint that covered annotations at doubled text."
     ],
     "checks": [
-      "Desktop→phone→reload preserves selection and 110% zoom; deselected 390→320 retains world center (561.5,318.0).",
-      "Actual Excalidraw, PNG, SVG, PDF, HTML, Markdown, ZIP and JSON downloads were opened or parsed. The PDF is one landscape A4 page.",
-      "All 11 original active native elements retain geometry, text and manual style. A changed red, width 4, roughness 2 arrow survives reload.",
-      "TypeScript, production frontend and container builds pass; the existing 4310 data mount and runtime environment remain."
+      "Actual 24-element native comparison: only the legacy default text color changes.",
+      "Native creation, Undo, save/reload and the 110% camera verified.",
+      "390 × 640, 320 × 568 and 390 × 420 with independently doubled text.",
+      "Normal port 4310 frontend deployed; existing backend, environment and data mount retained."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "Iteration16 repairs review15 and the actual board document-export defect. Its original88-point verdict remains attached to iteration15.",
+    "iteration": "Iteration 17: readable native stickies and unobstructed enlarged canvas text.",
     "method": "The original baseline and new production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
-    "review": "Cold reviewers use a separate synthetic writing account and inspect the initial frame before reading implementation notes. Their observations and repairs remain separate.",
+    "review": "Independent review 17 scored iteration 16 at 96/100. This subsequent implementation repairs its two observed findings; its independent review is recorded separately.",
     "evidence": [
       {
-        "label": "Current matched implementation and source",
+        "label": "Current sticky contrast, authored-style continuity and enlarged-text replay",
+        "href": "products/kanso/v08/iteration-17/README.md"
+      },
+      {
+        "label": "Current normal-service deployment",
+        "href": "products/kanso/v08/iteration-17/deployment.json"
+      },
+      {
+        "label": "Iteration 16: source reading and export continuity",
         "href": "products/kanso/v08/iteration-16/README.md"
       },
       {
@@ -1549,8 +1604,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "desk-16",
-      "phone": "selected-phone-16"
+      "desktop": "sticky-17",
+      "phone": "menu-17"
     }
   },
   {

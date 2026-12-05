@@ -1,0 +1,63 @@
+--- a/src/components/CanvasEditor.tsx
++++ b/src/components/CanvasEditor.tsx
+@@ -28,6 +28,27 @@
+ import { useCollabSession } from "../lib/collab";
+ import { blockText, documentBlocks } from "../lib/documentOutline";
+ import { listExcerpt } from "../lib/workspaceNotes";
++
++// Earlier app stickies inherited their border colour as text. Upgrade only
++// the untouched default style; authored colours, fonts and shapes stay authored.
++function readableStickyText(scene: readonly any[]) {
++  const containers = new Map(scene.filter(el => el.type === "rectangle" && !el.isDeleted).map(el => [el.id, el]));
++  return scene.map(el => {
++    if (el.type !== "text" || el.isDeleted || !el.containerId) return el;
++    const card = containers.get(el.containerId);
++    if (!card || card.customData?.noteId) return el;
++    const light = card.backgroundColor === "#fef5d4" && card.strokeColor === "#d4a62a";
++    const dark = card.backgroundColor === "#3b341e" && card.strokeColor === "#d9b752";
++    const appSticky = card.customData?.kansoSticky === true || !Object.keys(card.customData || {}).length;
++    if (!appSticky || (!light && !dark) || card.roundness?.type !== 3
++      || card.fillStyle !== "solid" || card.strokeStyle !== "solid"
++      || card.strokeWidth !== 1 || card.roughness !== 0 || card.opacity !== 100
++      || el.strokeColor !== card.strokeColor || el.fontSize !== 18 || el.fontFamily !== 2
++      || el.textAlign !== "center" || el.verticalAlign !== "middle"
++      || el.opacity !== 100 || el.strokeWidth !== 2 || el.roughness !== 1 || el.strokeStyle !== "solid") return el;
++    return newElementWith(el, { strokeColor: light ? "#5c4813" : "#f2de9b" });
++  });
++}
+ 
+ function cardText(value: string, limit: number) {
+   const characters = Array.from(value.replace(/\s+/g, " ").trim());
+@@ -319,7 +340,7 @@
+       if (!live) return;
+       let savedView = {};
+       let savedLibrary = [];
+-      const restoredElements = restoreElements(structuredClone(Array.from(elements.values())), null);
++      const restoredElements = readableStickyText(restoreElements(structuredClone(Array.from(elements.values())), null));
+       try {
+         const saved = localStorage.getItem("kanso-canvas-view-" + note.id);
+         restoredViewport.current = Boolean(saved);
+@@ -867,7 +888,9 @@
+         backgroundColor: theme === "dark" ? "#3b341e" : "#fef5d4",
+         strokeColor: theme === "dark" ? "#d9b752" : "#d4a62a",
+         roundness: { type: 3 },
+-        label: { text: "便條貼", fontSize: 18, fontFamily: 2 },
++        customData: { kansoSticky: true },
++        label: { text: "便條貼", fontSize: 18, fontFamily: 2,
++          strokeColor: theme === "dark" ? "#f2de9b" : "#5c4813" },
+       },
+     ] as any);
+     drawing.setActiveTool({ type: "selection" });
+--- a/src/components/canvas-focus.css
++++ b/src/components/canvas-focus.css
+@@ -81,3 +81,10 @@
+ .canvas-actions-menu .export-submenu > summary { width:100%; }
+ .canvas-editor.canvas-reading .canvas-actions-menu .popover-menu { max-block-size:calc(100dvh - 70px); }
+ .canvas-editor .canvas-stage .excalidraw { --link-color:var(--accent); --select-highlight-color:var(--accent); }
++
++/* Keep reading and note arrangement clear; drawing help is contextual.
++   Phones use the existing tool labels instead of a canvas-covering hint. */
++.canvas-editor:not(.drawing-tools-open) .excalidraw .HintViewer { display:none; }
++@media (max-width:760px) {
++  .canvas-editor .excalidraw .HintViewer { display:none; }
++}

@@ -49,9 +49,9 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 | 產品 | 目前實作的改善 | 證據 |
 | --- | --- | --- |
 | Training Atlas | 整堂儲存會同步結束已提交的單組草稿；完成紀錄重開一致，部分工作經離線與重載保留，恢復趨勢在放大字體下仍可讀。 | [日常流程與實際保存結果](docs/cases/products/atlas/v08/iteration-18/README.md) |
-| Kanso | 來源閱讀與原生白板保留手動鏡頭及自訂樣式；八種實際匯出包含真正 PDF、獨立 HTML、可讀 Markdown 與原生可編輯物件。 | [書寫、白板與實際匯出](docs/cases/products/kanso/v08/iteration-16/README.md) |
-| Squoosh | 修改品質後立即停用舊檔下載；連續五次調整期間沒有下載到過期檔案，完成後取得真正的 640×428、46,888 bytes WebP。損毀圖片可直接重選，並保留上一張有效圖片及鏡頭。 | [比較實際畫面](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、156 組前後對比](https://susuky.github.io/productive-ui/cases/) |
+| Kanso | 原生白板保留手動鏡頭與自訂樣式；預設便條文字對比由 2.07:1 提升到 8.04:1，短視窗放大文字後仍可操作。八種實際匯出保留各自的重播紀錄。 | [書寫、白板與實際匯出](docs/cases/products/kanso/v08/iteration-17/README.md) |
+| Squoosh | 透明 PNG 預設使用無損 WebP，實際下載 7,544 bytes 並完整保留 alpha；使用者明確選擇的格式優先。先前的控制項、過期下載與錯誤復原紀錄持續保留。 | [比較實際畫面](https://susuky.github.io/productive-ui/studies/squoosh/) |
+| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、160 組前後對比](https://susuky.github.io/productive-ui/cases/) |
 
 紀錄包含程式差異、真實瀏覽器操作、失敗追查、實際下載與比較條件。Atlas、Kanso 的公開證據使用虛構帳號；正式部署保留既有使用者資料。
 
