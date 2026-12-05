@@ -40,6 +40,8 @@ Trace the actual write used by the product: server response, IndexedDB transacti
 
 For sustained writing, keep recoverable working copies in the existing durable store, with a separate saved baseline when an explicit Save has meaning. Reload an unsaved new record and an unsaved existing record; save another record and a neighboring draft; verify every value and pending label remains attached to its own item. Restored Undo should return to a meaningful prior checkpoint.
 
+A whole-workspace transfer includes the work in every participating view: records and relationships, replies, pending values, saved baselines and meaningful ordering. Export the actual current workspace, import that file into an empty context, then resume a draft, Undo to its saved baseline and reload. Retain a narrower existing export with its scope named; a notes-only import should preserve unrelated conversation work.
+
 When autosave permits more edits during a request, keep a submitted snapshot: an acknowledgment applies to that snapshot, and newer text remains unsaved. Use the existing sequencing mechanism for overlapping writes. Let a mutation finish in an owner that survives an intentionally closing panel.
 
 When a whole-record Save includes row-level drafts, apply the acknowledgment to both state owners. Match the submitted business values; a refreshed server revision or other bookkeeping change should leave those acknowledged values saved. Consume the submitted draft while retaining edits made after submission. Reopen the record from its summary and its inline editor, then reload: values, completion counts and pending labels should agree. Exercise both the whole-record and row-level save paths.

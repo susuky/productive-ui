@@ -1,6 +1,31 @@
 # v0.8 review and iteration record
 
-## Latest frozen observations: ordinary 23; daily 22; mature/photo 20
+## Latest frozen observations: ordinary 24; daily 23; native 21; mature/photo 20
+
+| Product and version operated | Score | Adoption | World-class in the operated task |
+|---|---:|---|---|
+| [Coffee notes refinement 13](ordinary-cold-24/phase1-review.md) | 94/100 | Yes | Yes |
+| [Pottery refinement 8](ordinary-cold-24/phase1-review.md) | 79/100 | Conditional: short notes | No |
+| [Equipment lending refinement 7](ordinary-cold-24/phase1-review.md) | 74/100 | No for the main ledger | No |
+| [Homepage / Stillwork 25](ordinary-cold-24/phase1-review.md) | 85/100 | Yes for local documents and portable demo work | No |
+| [Training Atlas 23](daily-cold-23/report.md) | 92/100 | Yes | No |
+| [Kanso 22](daily-cold-23/report.md) | 91/100 | Yes | No |
+| [Afterlight initial native app](native-cold-21/phase1-product-verdict.md) | 87/100 | Yes for personal use | No |
+| [Squoosh 13](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+| [Architecture diagram refinement 4](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+| [Photography refinement 1](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+
+The ordinary reviewer sealed its result at 2026-12-05T16:43:55.071Z using its own rubric and original content. Coffee met its declared world-class rule. Pottery's 419-character note occupied a 1,210.25 px row at 1024 px. Equipment blocked an old loan's note edit after a partial return and a new loan. Stillwork retained the complete workspace, including unsaved writing, through actual downloads and fresh imports; its composition and narrow enlarged range control received deductions. The review preserves 204 screenshots, 18 actual downloads, failed probes and its exposure disclosure.
+
+Daily review 23 independently adopted Atlas 23 and Kanso 22 at 92 and 91. Its original inputs, native downloads, offline work and canvas operations remain attached to those builds. [Atlas 24 and Kanso 23](daily-cold-23-followup/handoff.md) now run from merged production sources. Atlas keeps Add set available, reduces the long-title card and shows the last actual recovery reading with its date. Kanso bounds its long title while retaining complete native reading and editing, preserves whole-document selection and makes recent writing easier to resume. A fresh reviewer is operating the exact deployed builds with its own input.
+
+[Home 26](release-checks/home-26/README.md) adds an ink selection and warm reading surface, a direct existing workspace entry and a complete native range control. At 320 px with individually doubled text the range label fits and controls recover 51 px vertically. Ten viewport/text cases and the 21 existing demo checks pass; complete workspace and actual CSV contents are retained. [Equipment 8](gear-8-followup/README.md) repairs the old-loan note edit while preserving completed returns and the new loan. These separate implementations receive no replacement reviewer score.
+
+The [native first-use review](native-cold-21/phase1-product-verdict.md) gives the original Afterlight app 87/100 and adopts it for personal use. It preserves every original run, including normal, AX5 and bounded-offline evidence. Its independent [package assessment](native-cold-21/phase2-adoption-verdict.md) chooses Productive UI as the default and would remove three of the nine named skills for its workflow, while retaining six specialist workflows. The actual read-only Figma handoff, two token-consumer replays and three catalogue queries are linked there. Earlier assessments retain their own scope and judgments.
+
+Every earlier delivery, score, failed probe and correction remains below.
+
+## Historical frozen observations: ordinary 23; daily 22; mature/photo 20
 
 | Product and version operated | Score | Adoption | World-class in the operated task |
 |---|---:|---|---|

@@ -35,7 +35,7 @@ Remove standalone rows for duplicate buttons, repeated navigation, and decorativ
 
 Preserve the primary content's scrolling.
 Use independent pane scrolling only when the panes support different simultaneous tasks.
-Keep a visible relationship between a selected list item and its detail pane.
+Keep a visible relationship between a selected list item and its detail pane. A contextual outline earns a pane when it contains destinations. Release that space for plain content, and restore the outline when headings return; keep creation and the true empty state reachable.
 
 ## Build hierarchy with fewer containers
 

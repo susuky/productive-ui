@@ -1,0 +1,61 @@
+{
+  "product": "atlas",
+  "iteration": 24,
+  "status": "frozen-candidate",
+  "frozenAt": 1796490306.1082485,
+  "frontend": "/tmp/atlas-v08/dist-iteration24-candidate-final",
+  "source": "/tmp/atlas-v08/daily-cold-23-followup-source",
+  "baseline": "/tmp/atlas-v08/daily-cold-23-followup-baseline",
+  "patch": "evidence/v08/daily-cold-23-followup/patches/atlas.patch",
+  "changedFiles": [
+    "apps/web/src/App.tsx",
+    "apps/web/src/components/ProactiveOverview.tsx",
+    "apps/web/src/components/SetLogger.css",
+    "apps/web/src/components/TodayOverview.tsx",
+    "apps/web/src/components/TodayOverview.css",
+    "apps/web/src/styles/shell.css"
+  ],
+  "build": {
+    "command": "npm run build -- --outDir /tmp/atlas-v08/dist-iteration24-candidate-final",
+    "packageScript": "vite build --config apps/web/vite.config.ts",
+    "exitCode": 0
+  },
+  "typecheck": {
+    "command": "npm run typecheck",
+    "expanded": "tsc --noEmit",
+    "config": "/tmp/atlas-v08/daily-cold-23-followup-source/tsconfig.json",
+    "exitCode": 0
+  },
+  "readOnlyApplyCheckAtFreeze": {
+    "argv": [
+      "git",
+      "apply",
+      "--check",
+      "/home/nvidia/ping/productive-ui/evidence/v08/daily-cold-23-followup/patches/atlas.patch"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "report": "docs/reviews/v08/daily-cold-23-followup/index.html",
+  "publicManifest": "docs/reviews/v08/daily-cold-23-followup/public-manifest.json",
+  "validation": "evidence/v08/daily-cold-23-followup/final-atlas-home-validation.json",
+  "taskId": "6e979b27cfd145da9afcf462ac4650bf",
+  "workerProcessId": "324acebaedb1410ab9a9bb4a05d393e1",
+  "actualSourceIntegrationOwner": "root",
+  "matchedMeasurements": {
+    "longTitleDesktopCard": {
+      "before": 611.171875,
+      "matchedCandidateAfter": 405.703125
+    },
+    "longTitleDesktopHeading": {
+      "before": 299.03125,
+      "matchedCandidateAfter": 93.5625
+    },
+    "shortEmptyDraftCard": {
+      "beforeApproximatePx": 361,
+      "finalAfterPx": 287.09375
+    }
+  },
+  "comparisonData": "evidence/v08/daily-cold-23-followup/matched-before.json and matched-after.json"
+}

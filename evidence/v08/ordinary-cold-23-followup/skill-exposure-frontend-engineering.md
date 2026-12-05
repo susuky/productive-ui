@@ -1,0 +1,103 @@
+# Frontend engineering: make the design hold during use
+
+## Enter through the existing runtime
+
+Inspect the package manifest, lockfile, start/build commands, route tree, shared controls, style entry points, and data client. Trace one representative action from URL to component to request to stored result. Use the project's framework, router, forms, cache, and test runner. Read the installed version's official documentation when its API changes the implementation.
+
+For a new app, choose the simplest supported runtime that serves its actual interactions. Establish one complete path with realistic content, working navigation, and persistence before multiplying screens. For an existing app, extend a functioning neighboring flow. Change a library or architecture when the observed failure requires it.
+
+## Give each value one owner
+
+| Value | Default owner | Implementation decision |
+|---|---|---|
+| Saved record | Existing data service or durable local store | Render acknowledged values; refresh affected consumers after mutation |
+| Shareable location, filter, selected record | Router and URL | Initialize from the URL; derive views from stable IDs |
+| Unsaved field values | Feature draft state | Retain through the product's expected navigation and failed saves |
+| Open menu, hover, temporary focus | Local component | Clear when its owning interaction ends |
+| Density, pane width, preference | Existing preference store | Use its intended lifetime and failure behavior |
+
+Compute filtered lists, totals, and selected records from their source. Keep a selected ID stable when sorting or refreshing. For browser history, push a meaningful destination; replace repeated edits within the same location, such as typing a query. Exercise entry URL, Back, Forward, and reload. Use the router's API so its state stays synchronized. See [History API behavior](https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API).
+
+Keep a component boundary around a meaningful behavior: a form owns its draft and field errors; a record pane owns selection-dependent content; a reusable control owns focus behavior. Extract repeated behavior or independently changing regions. Keep a one-off arrangement local.
+
+## Make async work follow current intent
+
+Prefer the framework's loader or existing query client; use its request keys, cancellation, and mutation handling. React's [data-fetching guidance](https://react.dev/learn/synchronizing-with-effects#fetching-data) explains cleanup and framework integration.
+
+For a handwritten read, key it by every input that determines the result. Start a request-specific `AbortController`, pass its signal, and abort the previous read when its identity changes or the view ends. Check `response.ok`; HTTP error responses can resolve `fetch`. Gate result, error, and loading updates against the current request identity. Treat intentional cancellation as an ended read. See [Fetch cancellation and response handling](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch).
+
+**Worked case:** select record A, then B while A is slow. Show B's pending state; a late A response must leave B's title, values, actions, and loading state intact. Delay A deliberately in the existing test tools, finish B first, then release A.
+
+Keep useful previous content during refresh when its identity remains clear. On a change of identity, label retained content or replace it with a stable placeholder. Never display A's detail under B's heading.
+
+Tie generated output to the current input and settings. Mark the existing output action pending as soon as the person changes a parameter, including the debounce interval before computation begins. Re-enable Download or Apply when the accepted result belongs to those visible settings. Keep a previous preview useful while identifying its updating state. Replay a parameter edit followed immediately by Download, then another edit during computation; inspect the actual resulting file. A successful replacement should clear the transient error from the failed input it supersedes.
+
+## Tie saving to the storage boundary
+
+For an offline-capable flow, exercise the first write after a fresh online entry, before any earlier save has warmed its dependencies. The local write path and its required validation must be available offline. If a cached first-use dependency fails to load, clear that rejected attempt so reconnecting and Retry can recover through the normal path. Confirm the locally saved record survives reload and later synchronization.
+
+Trace the actual write used by the product: server response, IndexedDB transaction completion, or successful synchronous storage call. Move through editing, saving, saved, and failed states at that boundary. Disable duplicate submission while that mutation is pending. Keep input and place a retry action near a failed save.
+
+For sustained writing, keep recoverable working copies in the existing durable store, with a separate saved baseline when an explicit Save has meaning. Reload an unsaved new record and an unsaved existing record; save another record and a neighboring draft; verify every value and pending label remains attached to its own item. Restored Undo should return to a meaningful prior checkpoint.
+
+When autosave permits more edits during a request, keep a submitted snapshot: an acknowledgment applies to that snapshot, and newer text remains unsaved. Use the existing sequencing mechanism for overlapping writes. Let a mutation finish in an owner that survives an intentionally closing panel.
+
+When a whole-record Save includes row-level drafts, apply the acknowledgment to both state owners. Match the submitted business values; a refreshed server revision or other bookkeeping change should leave those acknowledged values saved. Consume the submitted draft while retaining edits made after submission. Reopen the record from its summary and its inline editor, then reload: values, completion counts and pending labels should agree. Exercise both the whole-record and row-level save paths.
+
+Browser storage can throw; keep the write inside the error handling that controls the saved indicator. Optional filter or scroll writes should leave navigation operable when they fail. See [Storage.setItem exceptions](https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem#exceptions).
+
+Verify a successful edit by leaving, returning, and reloading. Exercise the actual write failure once; confirm input remains and no saved message appears.
+
+Verify what the write means, including untouched values. Prefilled plans, defaults and suggestions remain pending until the person explicitly records them as actual results. Replay a partly completed task, inspect its stored rows after reload, then inspect the history and aggregate totals derived from those rows. Apply the same semantics through validation, batched writes and sequential writes.
+
+Place feedback in the layout that owns the action. A dialog's save/error message belongs beside its footer controls, with room for both the message and retry. A fixed toast can cover those controls even when every element passes a contrast and target-size audit. This occurred during the Margin, Queue and fresh festival reviews. At the shortest supported viewport, trigger success, failure and Undo, then click the actual Save, Retry, navigation and Close controls while the message is present. Inspect their rendered bounds and pointer hit targets; confirm the intended control receives the action. Keep live announcements concise and avoid stealing focus after a routine save.
+
+
+## Remove examples without removing personal work
+
+When a product starts with sample records, keep sample cleanup scoped to unchanged examples. A global demo-mode flag must not turn that action into a reset after someone creates a record, edits an example, or registers a real participant inside an example. Preserve the changed record and its real children; remove only the untouched sample content. Use the model's existing IDs and fields, with a clear preview of what the action removes.
+
+Replay three ordinary transitions: create personal work beside examples; edit an example and add a real child record; import a backup containing both. Run sample cleanup, download the actual result, Undo, reload, and import the downloaded result into a fresh context. Compare the authored fields and relationships directly. The action's label, confirmation and stored effect must agree.
+
+## Build controls with their behavior
+
+Start with links, buttons, labels, inputs, selects, and forms. Use the project's accessible primitives for dialogs, tabs, menus, and comboboxes. Style their supplied states. A form should submit from its normal keyboard route; a field error should identify its field and preserve entered text.
+
+For a modal, provide a name, useful initial focus, contained Tab navigation, Escape handling, and return focus to a meaningful control after closing. Follow the [WAI modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/). Keep a persistent selection visibly different from keyboard focus. When rendering disables or replaces the focused control, choose a useful successor and restore focus after the update. Exercise end-of-list navigation and remove/undo; see [Keyboard and text input](interaction.md#keyboard-and-text-input).
+
+Route app shortcuts around text editing. Guard submission during composition using the target browser's composition events and [isComposing](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing). Test accepting a Chinese, Japanese, or Korean candidate, continuing the sentence, then submitting deliberately.
+
+## Make precision and responsive behavior real
+
+For continuous controls (comparison sliders, timeline scrubbers, chart brushes), use one source of truth for the semantic value. Derive the pixel position from it after a resize or orientation change; avoid storing a pixel offset and a competing normalized value. Test exact endpoints and a center value with pointer and keyboard. Use existing semantics or a named slider, exposed value, logical increments and visible focus. A visual control can be retained while making its operation precise.
+
+A new image or canvas should enter a useful initial view. Fit frames content in the actual visible working area, accounting for controls at either edge. Track whether the person is still using automatic Fit: manual zoom or pan becomes deliberate view state and survives ordinary panel or viewport changes; an explicit Fit returns to automatic framing. Verify that both compared views share the same transform. Inspect initial loading, intentional zoom and pan, portrait and landscape, short viewports, and an explicit Fit after manipulation.
+
+## Preserve the flow across available space
+
+Capture a reading or editing anchor before navigation changes the outgoing layout. Restore a stable content block and, for an active caret, its text position; allow wrapping and viewport height to change its pixel offset. Place that anchor inside the unobstructed reading area, below any active sticky toolbar and above fixed navigation. Keep the content anchor when those tools fold or return. Recheck after late content settles. A subsequent explicit chapter or item command takes priority over restoration. Keep frequently used canvas tools in the same positions when selection adds context; put selection-specific actions in the space reserved for them.
+
+Switch list/detail to a single-pane route when both panes lose useful width. Preserve the selected ID and return position across that switch. Use flexible tracks and `min-width: 0` where long content would force overflow. Exercise long CJK titles, enlarged text, a short viewport, and the active software keyboard. Keep completion actions reachable in each layout. Test text enlargement separately from viewport resizing and whole-page zoom: a fixed-width select or fixed-height heading may fail only when its text grows. Preserve its full choice and action through intrinsic width, wrapping or an appropriate alternate layout.
+
+## Optimize the delay the trace reveals
+
+Record the slow interaction with realistic data. Separate input delay, handler work, rendering, and network wait using the browser performance tools. [INP guidance](https://web.dev/articles/optimize-inp) explains these phases. Remove or defer measured nonessential work; batch layout reads and writes when the trace shows forced layout. Add virtualization only for an observed list bottleneck, preserving selection, keyboard access, and search behavior.
+
+Acknowledge selection and typing promptly. Reserve media and placeholder geometry to keep work stationary. Repeat the same trace after the change and report the observed interval and environment.
+
+## Finish one coherent flow
+
+Run existing build and relevant checks, then operate the rendered task through its saved result. Inspect default, selected, focused, pending, and failed states. Repair clipping, shifting alignment, weak contrast, and unfinished assets in the actual view. The handoff should show a working path, the important checks, and the code locations that own it.
+
+
+## Exercise the content's real geometry
+
+For an image, canvas, diagram, or zoomable document, replay the main action with inputs that differ in intrinsic size and aspect ratio. A small fixture can conceal a bad transform: the Squoosh study's technical image fitted correctly while its large photograph moved completely outside the phone. Keep the layout origin separate from scale and translation, and measure the transformed content inside the actual unobstructed area. Replay Fit, numeric zoom, pan, resize, and the original export after the repair.
+
+For a locally opened or offline deliverable, exercise that exact delivery path. A font that loads over HTTP may be rejected from a file URL. Keep licensed assets with the deliverable and choose a loading form that preserves the intended typography in its supported environment. Use the observed failed path to choose the fix.
+
+## Export the actual content kind
+
+Choose an exporter for the object being exported. A text document, native canvas and image may share a menu while requiring different renderers. Keep editable formats attached to the original model; use the actual scene for image, SVG or PDF and its readable source text for Markdown. A successful download must contain the intended object, scope and current saved state. Open each offered output in its reader: inspect PDF pages, standalone HTML assets, readable text, archive entries and the native model after import. Replay the same existing data so a shared document serializer cannot silently print a canvas scene as JSON.
+
+Choose media defaults from the decoded content when the initial choice determines what survives export. For a transparent image, inspect actual alpha values and select a compatible output before its first download; keep an explicit codec choice or saved preference authoritative. Decode the actual file and compare its dimensions and alpha against the source. Replay an opaque input and an explicit preference as well.

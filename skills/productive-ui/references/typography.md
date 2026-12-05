@@ -65,6 +65,8 @@ Right-align comparable magnitudes and use consistent decimal precision. Keep the
 
 Set the correct language, such as `lang="zh-Hant"`. Check the intended regional glyphs, opening and closing punctuation, Latin names, and full-width marks. Preserve the user's terminology. Avoid manually inserting spaces between CJK characters or applying Latin display tracking to whole CJK paragraphs. [W3C Chinese Layout Requirements](https://www.w3.org/TR/clreq/) provides the underlying composition guidance.
 
+Use language-aware segmentation for a word count that includes scripts without spaces. [Intl.Segmenter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter) provides word boundaries and meaningful word segments. Exercise the displayed count with complete original CJK and mixed-script paragraphs.
+
 ## Worked transformation and acceptance
 
 A research screen has a 36 px “Library” heading, 18 px card titles, faint 12 px authors, and a 16 px reading pane. The visual priority sits on navigation.

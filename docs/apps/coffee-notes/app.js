@@ -62,7 +62,7 @@ function emptyMarkup(){
  if(filtered)return '<div class="empty-list">'+icon('search')+'<h2>沒有符合的咖啡</h2><p>'+esc(state.q?'試試其他豆子或風味，或清除篩選。':'換個沖法，看看其他筆記。')+'</p><button class="secondary" data-reset>清除篩選</button></div>';
  if(state.view==='favorites')return '<div class="empty-list">'+icon('heart')+'<h2>下一杯，可能就是最愛</h2><p>把喜歡的咖啡標為「值得再喝」，下次就能在這裡找到。</p><button class="secondary" data-show-all>看看所有筆記</button></div>';
  if(state.view==='archive')return '<div class="empty-list">'+icon('archive')+'<h2>沒有封存的筆記</h2><button class="secondary" data-show-all>回到品飲手記</button></div>';
- return '<div class="empty-list">'+icon('cup')+'<h2>從這一杯開始</h2><p>記下豆子和喝到的味道，留給下次的自己。</p><button class="primary" data-new>記下第一杯 '+icon('plus')+'</button></div>';
+ return '<div class="empty-list">'+art()+'<h2>從這一杯開始</h2><p>記下豆子和喝到的味道，留給下次的自己。</p><button class="primary" data-new>記下第一杯 '+icon('plus')+'</button></div>';
 }
 function render(){
  const visible=visibleNotes();
@@ -84,10 +84,10 @@ function render(){
  $('.list-foot').hidden=!$('#listFoot').textContent&&$('#resetFilters').hidden;
  $('#removeExamples').hidden=!notes.some(n=>n.sample);
  $('#journal').classList.toggle('detail-open',Boolean(state.note));
- $('#noteDetail').innerHTML=current?detailMarkup(current):'<div class="detail-empty"><div>'+art()+'<h2>留住喜歡的味道。</h2><p>下一次買豆，或下一次沖煮，<br>讓今天這杯帶你找到方向。</p></div></div>';
+ $('#noteDetail').innerHTML=current?detailMarkup(current):'';
  const cover=$('#noteDetail .detail-cover');cover?.classList.toggle('long-title',(current?.bean||'').length>12);
  const repeat=$('#noteDetail [data-repeat]');if(repeat){$('#noteDetail .recipe-heading').append(repeat);$('#noteDetail .detail-bottom').remove();}
- if((current?.notes||'').length>100){const tasting=$('#noteDetail .tasting-note');if(tasting)$('#noteDetail .recipe-block').after(tasting);}
+ $('#journal').classList.toggle('journal-empty',notes.length===0);
  updateDraftButton();
 }
 function detailMarkup(n){
@@ -188,7 +188,7 @@ function openForm(mode='new',sourceId=null){
  $('#formTitle').textContent=mode==='edit'?'編輯這杯':mode==='repeat'?'再沖一杯':'記一杯';
  $('#formKicker').textContent=mode==='edit'?'調整這杯的紀錄':mode==='repeat'?'沿用豆子與配方':'新的品飲記憶';
  $('#formStatus').hidden=true;$('#saveNote').innerHTML='儲存 '+icon('check');$('#saveNote').setAttribute('aria-label','儲存筆記');
- $('#recipeFields').open=mode==='repeat'||mode==='edit'&&Boolean(values.origin||values.roaster||values.roast||values.process||values.dose||values.grind||values.recipe);
+ $('#recipeFields').open=mode==='edit'&&Boolean(values.origin||values.roaster||values.roast||values.process);
  renderRating();renderFlavors();updateLiquidLabel();
  $('#noteDialog').showModal();$('#noteForm [name="bean"]').focus({preventScroll:true});$('.form-body').scrollTop=0;
 }
@@ -232,7 +232,6 @@ function closeForm(keep=true){
 }
 $('#newNote').addEventListener('click',()=>openForm('new'));
 $('#closeForm').addEventListener('click',()=>closeForm());
-$('#keepDraft').addEventListener('click',()=>closeForm());
 $('#discardDraft').addEventListener('click',()=>{clearCurrentDraft();closeForm(false);notify('已捨棄這份草稿。');});
 $('#noteDialog').addEventListener('cancel',e=>{e.preventDefault();closeForm();});
 $('#noteDialog').addEventListener('close',()=>{if(opener?.isConnected)opener.focus({preventScroll:true});else $('#newNote').focus({preventScroll:true});});

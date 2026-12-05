@@ -1,0 +1,110 @@
+--- docs/studies/current-input/new-product/refinement-12/app/app.js
++++ docs/studies/current-input/new-product/refinement-13/app/app.js
+@@ -62,7 +62,7 @@
+  if(filtered)return '<div class="empty-list">'+icon('search')+'<h2>沒有符合的咖啡</h2><p>'+esc(state.q?'試試其他豆子或風味，或清除篩選。':'換個沖法，看看其他筆記。')+'</p><button class="secondary" data-reset>清除篩選</button></div>';
+  if(state.view==='favorites')return '<div class="empty-list">'+icon('heart')+'<h2>下一杯，可能就是最愛</h2><p>把喜歡的咖啡標為「值得再喝」，下次就能在這裡找到。</p><button class="secondary" data-show-all>看看所有筆記</button></div>';
+  if(state.view==='archive')return '<div class="empty-list">'+icon('archive')+'<h2>沒有封存的筆記</h2><button class="secondary" data-show-all>回到品飲手記</button></div>';
+- return '<div class="empty-list">'+icon('cup')+'<h2>從這一杯開始</h2><p>記下豆子和喝到的味道，留給下次的自己。</p><button class="primary" data-new>記下第一杯 '+icon('plus')+'</button></div>';
++ return '<div class="empty-list">'+art()+'<h2>從這一杯開始</h2><p>記下豆子和喝到的味道，留給下次的自己。</p><button class="primary" data-new>記下第一杯 '+icon('plus')+'</button></div>';
+ }
+ function render(){
+  const visible=visibleNotes();
+@@ -84,10 +84,10 @@
+  $('.list-foot').hidden=!$('#listFoot').textContent&&$('#resetFilters').hidden;
+  $('#removeExamples').hidden=!notes.some(n=>n.sample);
+  $('#journal').classList.toggle('detail-open',Boolean(state.note));
+- $('#noteDetail').innerHTML=current?detailMarkup(current):'<div class="detail-empty"><div>'+art()+'<h2>留住喜歡的味道。</h2><p>下一次買豆，或下一次沖煮，<br>讓今天這杯帶你找到方向。</p></div></div>';
++ $('#noteDetail').innerHTML=current?detailMarkup(current):'';
+  const cover=$('#noteDetail .detail-cover');cover?.classList.toggle('long-title',(current?.bean||'').length>12);
+  const repeat=$('#noteDetail [data-repeat]');if(repeat){$('#noteDetail .recipe-heading').append(repeat);$('#noteDetail .detail-bottom').remove();}
+- if((current?.notes||'').length>100){const tasting=$('#noteDetail .tasting-note');if(tasting)$('#noteDetail .recipe-block').after(tasting);}
++ $('#journal').classList.toggle('journal-empty',notes.length===0);
+  updateDraftButton();
+ }
+ function detailMarkup(n){
+@@ -188,7 +188,7 @@
+  $('#formTitle').textContent=mode==='edit'?'編輯這杯':mode==='repeat'?'再沖一杯':'記一杯';
+  $('#formKicker').textContent=mode==='edit'?'調整這杯的紀錄':mode==='repeat'?'沿用豆子與配方':'新的品飲記憶';
+  $('#formStatus').hidden=true;$('#saveNote').innerHTML='儲存 '+icon('check');$('#saveNote').setAttribute('aria-label','儲存筆記');
+- $('#recipeFields').open=mode==='repeat'||mode==='edit'&&Boolean(values.origin||values.roaster||values.roast||values.process||values.dose||values.grind||values.recipe);
++ $('#recipeFields').open=mode==='edit'&&Boolean(values.origin||values.roaster||values.roast||values.process);
+  renderRating();renderFlavors();updateLiquidLabel();
+  $('#noteDialog').showModal();$('#noteForm [name="bean"]').focus({preventScroll:true});$('.form-body').scrollTop=0;
+ }
+--- docs/studies/current-input/new-product/refinement-12/app/index.html
++++ docs/studies/current-input/new-product/refinement-13/app/index.html
+@@ -77,14 +77,18 @@
+ <dialog id="noteDialog" aria-labelledby="formTitle">
+  <form id="noteForm">
+   <header class="dialog-head"><div><span class="small-caption" id="formKicker">新的品飲記憶</span><h2 id="formTitle">記一杯</h2></div><button type="button" id="closeForm" class="pause-draft" aria-label="先放著並保留草稿">先放著</button></header>
+-  <div class="form-body">
+-   <div class="form-section">
++  <div class="form-body"><div class="brew-column">   <div class="form-section">
+     <div class="section-heading"><h3>這次的豆子</h3><label class="date-field"><span>品飲日期</span><input type="date" name="date" aria-label="品飲日期" required></label></div>
+     <label class="field">豆子名稱 <span class="required-note">必填</span><textarea class="short-text bean-title" name="bean" required maxlength="100" rows="1" placeholder="例：果丁丁、日常配方" autocomplete="off"></textarea></label>
+     
+     <label class="field">沖煮方式<select name="method"><option>V60 手沖</option><option>義式濃縮</option><option>愛樂壓</option><option>法式濾壓</option><option>冷萃</option><option>其他</option></select></label>
+    </div>
+-   <div class="form-section tasting-section">
++<section class="brew-fields" aria-label="沖煮配方">    <div class="form-grid four"><label class="field">咖啡豆 <span class="unit">g</span><input name="dose" type="number" min="0.1" max="1000" step="0.1" inputmode="decimal" placeholder="18"></label><label class="field"><span id="liquidFieldLabel">注水量</span> <span class="unit">g</span><input name="water" type="number" min="0.1" max="10000" step="0.1" inputmode="decimal" placeholder="270"></label><label class="field">水溫 <span class="unit">°C</span><input name="temperature" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="93"></label><label class="field">時間<input name="duration" maxlength="30" placeholder="2:45"></label></div>
++    <label class="field">研磨設定<input name="grind" maxlength="150" placeholder="例：Comandante 24 格，或中細研磨"></label>
++    <label class="field">沖煮步驟<textarea name="recipe" rows="2" placeholder="例：悶蒸 30 秒，分三次注水至 270 g"></textarea></label>
++</section><details class="recipe-fields" id="recipeFields"><summary><span>豆子資料</span><span class="muted">選填</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>    <div class="form-grid bean-provenance"><label class="field">產地<textarea class="short-text" name="origin" maxlength="80" rows="1" placeholder="例：衣索比亞"></textarea></label><label class="field">烘豆店<textarea class="short-text" name="roaster" maxlength="100" rows="1" placeholder="在哪裡買的豆子？"></textarea></label></div>
++    <div class="form-grid"><label class="field">烘焙程度<select name="roast"><option value="">未填</option><option>淺焙</option><option>中淺焙</option><option>中焙</option><option>中深焙</option><option>深焙</option></select></label><label class="field">處理法<select name="process"><option value="">未填</option><option>水洗</option><option>日曬</option><option>蜜處理</option><option>厭氧</option><option>其他</option></select></label></div>
++</details></div>   <div class="form-section tasting-section">
+     <div class="section-heading"><h3>喜歡這一杯嗎？</h3><label class="favorite-check"><input type="checkbox" name="favorite"><svg aria-hidden="true"><use href="#i-heart"/></svg><span>值得再喝</span></label></div>
+     <fieldset class="rating-field"><legend class="sr-only">喜好評分</legend><div id="ratingStars"></div><output id="ratingCaption">還沒評分</output><button type="button" id="clearRating" class="text-button" hidden>清除</button></fieldset>
+     <label class="field-label" id="flavorLabel">喝到的風味</label>
+@@ -92,13 +96,6 @@
+     <div class="custom-flavor"><label class="sr-only" for="customFlavor">加入其他風味</label><input id="customFlavor" maxlength="24" placeholder="其他風味，例如：烏龍茶"><button type="button" id="addFlavor" class="text-button">加入</button></div>
+     <label class="field">品飲感想<textarea name="notes" rows="3" placeholder="入口的香氣、放涼後的變化，或下次想調整的地方…"></textarea></label>
+    </div>
+-   <details class="recipe-fields" id="recipeFields"><summary><span>豆子與配方</span><span class="muted">選填</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+-    <div class="form-grid bean-provenance"><label class="field">產地<textarea class="short-text" name="origin" maxlength="80" rows="1" placeholder="例：衣索比亞"></textarea></label><label class="field">烘豆店<textarea class="short-text" name="roaster" maxlength="100" rows="1" placeholder="在哪裡買的豆子？"></textarea></label></div>
+-    <div class="form-grid"><label class="field">烘焙程度<select name="roast"><option value="">未填</option><option>淺焙</option><option>中淺焙</option><option>中焙</option><option>中深焙</option><option>深焙</option></select></label><label class="field">處理法<select name="process"><option value="">未填</option><option>水洗</option><option>日曬</option><option>蜜處理</option><option>厭氧</option><option>其他</option></select></label></div>
+-    <div class="form-grid four"><label class="field">咖啡豆 <span class="unit">g</span><input name="dose" type="number" min="0.1" max="1000" step="0.1" inputmode="decimal" placeholder="18"></label><label class="field"><span id="liquidFieldLabel">注水量</span> <span class="unit">g</span><input name="water" type="number" min="0.1" max="10000" step="0.1" inputmode="decimal" placeholder="270"></label><label class="field">水溫 <span class="unit">°C</span><input name="temperature" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="93"></label><label class="field">時間<input name="duration" maxlength="30" placeholder="2:45"></label></div>
+-    <label class="field">研磨設定<input name="grind" maxlength="150" placeholder="例：Comandante 24 格，或中細研磨"></label>
+-    <label class="field">沖煮步驟<textarea name="recipe" rows="2" placeholder="例：悶蒸 30 秒，分三次注水至 270 g"></textarea></label>
+-   </details>
+   </div>
+   <footer class="dialog-footer"><p id="formStatus" role="status" hidden></p><div class="form-actions"><button type="button" id="discardDraft" class="text-button" aria-label="捨棄草稿">捨棄</button><div><button type="submit" class="primary" id="saveNote" aria-label="儲存筆記">儲存 <svg aria-hidden="true"><use href="#i-check"/></svg></button></div></div></footer>
+  </form>
+--- docs/studies/current-input/new-product/refinement-12/app/styles.css
++++ docs/studies/current-input/new-product/refinement-13/app/styles.css
+@@ -181,3 +181,28 @@
+ #noteDialog .dialog-head{gap:12px}
+ #noteDialog .pause-draft{flex:none;min-height:44px;padding:2px 6px;border:0;background:transparent;color:var(--forest);font:inherit;font-size:.875rem;line-height:1.4;white-space:nowrap;border-radius:5px;cursor:pointer}
+ #noteDialog .pause-draft:hover{text-decoration:underline;text-underline-offset:.2em}
++
++/* Refinement 13: an open journal for tasting, with the recipe ready to write. */
++.workspace.journal-empty{display:block}
++.journal-empty .list-heading,.journal-empty .search-field,.journal-empty .filter-row,.journal-empty .detail-panel{display:none}
++.journal-empty .note-list{max-height:none}
++.journal-empty .empty-list{max-width:38rem;margin:0 auto;padding-block:24px}
++.journal-empty .empty-list>.coffee-art{width:180px;height:198px;margin:0 auto 12px;display:block}
++.note-title{display:block;-webkit-line-clamp:unset;overflow:visible}
++.note-roaster{white-space:normal;overflow:visible}
++#noteDialog{width:min(1040px,calc(100% - 48px))}
++#noteDialog .form-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
++.brew-column,.tasting-section{min-width:0}
++#noteDialog .tasting-section{border-top:0;margin-top:0;padding-top:0;border-left:1px solid var(--line);padding-left:32px}
++#noteDialog .section-heading h3{font-family:var(--display);font-size:1.125rem;color:var(--forest)}
++.brew-fields{border-top:1px solid var(--line);padding-top:16px}
++#noteDialog .form-grid.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr))}
++#noteDialog .tasting-section textarea{min-height:11em}
++#noteDialog .recipe-fields{margin-top:0}
++@media(max-width:760px){
++ #noteDialog{width:min(640px,calc(100% - 24px))}
++ #noteDialog .form-body{display:block}
++ #noteDialog .tasting-section{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
++ #noteDialog .tasting-section textarea{min-height:8em}
++}
++@media(max-width:520px){#noteDialog{width:100%}}
+--- docs/studies/current-input/new-product/refinement-12/app/sw.js
++++ docs/studies/current-input/new-product/refinement-13/app/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='aftertaste-offline-refinement-12';
++const CACHE='aftertaste-offline-refinement-13';
+ const ASSETS=['./','./index.html','./styles.css','./app.js','./mark.svg'];
+ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));

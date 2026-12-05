@@ -2,11 +2,59 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "../reviews/v08/daily-cold-22-followup/handoff.md",
+    "report": "../reviews/v08/daily-cold-23-followup/handoff.md",
     "task": "Continue today’s workout. Read the night behind it.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "v0.8 iterations 1–23; merged production frontend and frozen comparison builds",
+    "afterCommit": "v0.8 iterations 1–24; frozen candidate and merged production frontend",
     "views": [
+      {
+        "id": "long-home-24-1440x900",
+        "label": "Long workout title · 1440 × 900 · 24",
+        "width": 1440,
+        "height": 900,
+        "description": "Long workout title. Complete original content retained.",
+        "before": "../assets/daily-24-23/atlas-long-home-before-1440x900.png",
+        "after": "../assets/daily-24-23/atlas-long-home-after-1440x900.png",
+        "beforeRevision": "Iteration 23 · frozen build",
+        "afterRevision": "Iteration 24 · Initial title repair",
+        "note": "Matched original 109-character session title. This compares the initial iteration 24 title repair before the final dated-recovery refinement. Normal text."
+      },
+      {
+        "id": "long-home-24-390x844",
+        "label": "Long workout title · 390 × 844 · 24",
+        "width": 390,
+        "height": 844,
+        "description": "Long workout title. Complete original content retained.",
+        "before": "../assets/daily-24-23/atlas-long-home-before-390x844.png",
+        "after": "../assets/daily-24-23/atlas-long-home-after-390x844.png",
+        "beforeRevision": "Iteration 23 · frozen build",
+        "afterRevision": "Iteration 24 · Initial title repair",
+        "note": "Matched original 109-character session title. This compares the initial iteration 24 title repair before the final dated-recovery refinement. Normal text."
+      },
+      {
+        "id": "short-home-final-24-1440x900",
+        "label": "Daily overview · 1440 × 900 · 24",
+        "width": 1440,
+        "height": 900,
+        "description": "Daily overview. Complete original content retained.",
+        "before": "../assets/daily-24-23/atlas-short-home-final-before-1440x900.png",
+        "after": "../assets/daily-24-23/atlas-short-home-final-after-1440x900.png",
+        "beforeRevision": "Iteration 24 · before final daily refinement",
+        "afterRevision": "Iteration 24 · Final frozen candidate",
+        "note": "Same short-title draft. This compares the earlier iteration 24 composition with its final dated-recovery and daily-card refinement. Normal text."
+      },
+      {
+        "id": "short-home-final-24-390x844",
+        "label": "Daily overview · 390 × 844 · 24",
+        "width": 390,
+        "height": 844,
+        "description": "Daily overview. Complete original content retained.",
+        "before": "../assets/daily-24-23/atlas-short-home-final-before-390x844.png",
+        "after": "../assets/daily-24-23/atlas-short-home-final-after-390x844.png",
+        "beforeRevision": "Iteration 24 · before final daily refinement",
+        "afterRevision": "Iteration 24 · Final frozen candidate",
+        "note": "Same short-title draft. This compares the earlier iteration 24 composition with its final dated-recovery and daily-card refinement. Normal text."
+      },
       {
         "id": "overview-23-1440x900",
         "label": "Overview · 1440 × 900 · 23",
@@ -739,6 +787,9 @@ export const cases = [
     ],
     "capture": "The latest pairs use the same authored synthetic records, viewport and scroll start in the frozen prior and candidate builds. Earlier pairs retain their own versions and capture conditions.",
     "changes": [
+      "The original 109-character workout-title card shrinks from 611 to 406 px in the matched desktop comparison.",
+      "A short-title daily draft receives a more compact final composition, with the last actual recovery reading and its date kept together.",
+      "Recording the only current set leaves Add set available; login readiness, offline copy and exercise naming stay consistent.",
       "The enlarged lesson heading scrolls with the form; usable form height grows from 64 to 289 px at 390 × 420.",
       "Sleep and recovery information share paired columns while retaining custom order, widths and reset.",
       "The existing export action names its Strength Level CSV format before download.",
@@ -750,6 +801,9 @@ export const cases = [
       "The seated-row alias resolves the existing exercise image. Existing stored workouts and the normal service database remain in place."
     ],
     "checks": [
+      "Twenty normal and individually doubled-text home checks retain short and long original titles.",
+      "Eight dated/current/absent recovery states use actual records and a controlled client date.",
+      "Production build and typecheck pass; frontend deployment preserves the running API process and existing user data.",
       "Actual 67.5 kg × 6 lesson entry, Save new version and fresh login preserve original prescriptions.",
       "The complete authored session title, three paragraphs, duration and both sets survive offline work and a fresh visible login.",
       "The actual CSV retains all 64 original rows; paired-card drag, width changes, Save/reload and reset preserve all 14 blocks.",
@@ -760,10 +814,26 @@ export const cases = [
       "Product TypeScript and production build pass; the existing 3001 backend/database and 3015 preview remain."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "Iteration 23 improves daily working space and preserves the existing data and service.",
+    "iteration": "Iteration 24 improves continued set entry, long-title hierarchy and dated recovery context.",
     "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
-    "review": "Independent daily review 22 scored the prior iteration 22 84/100. Its original verdict remains public. A fresh reviewer is operating the exact merged and deployed frontend for this iteration; that result is pending.",
+    "review": "Independent daily review 23 scored the previous iteration 23 92/100 and adopted it for daily use. That original verdict is retained. A fresh reviewer is operating the exact merged and deployed frontend for this iteration.",
     "evidence": [
+      {
+        "label": "Current implementation, original input and native readback",
+        "href": "../reviews/v08/daily-cold-23-followup/handoff.md"
+      },
+      {
+        "label": "Current merged production build",
+        "href": "products/atlas/v08/iteration-24/merged-build.json"
+      },
+      {
+        "label": "Current frontend deployment receipt",
+        "href": "products/atlas/v08/iteration-24/deployment.json"
+      },
+      {
+        "label": "Independent prior-build review 23",
+        "href": "../reviews/v08/daily-cold-23/report.md"
+      },
       {
         "label": "Current implementation, actual input and native readback",
         "href": "../reviews/v08/daily-cold-22-followup/handoff.md"
@@ -886,18 +956,150 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "overview-23-1440x900",
-      "phone": "overview-23-320x568"
+      "desktop": "short-home-final-24-1440x900",
+      "phone": "short-home-final-24-390x844"
     }
   },
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "../reviews/v08/daily-cold-22-followup/handoff.md",
+    "report": "../reviews/v08/daily-cold-23-followup/handoff.md",
     "task": "Find a useful idea. Return exactly where you left it.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "v0.8 iterations 1–22; merged production frontend and frozen comparison builds",
+    "afterCommit": "v0.8 iterations 1–23; frozen candidate and merged production frontend",
     "views": [
+      {
+        "id": "long-title-23-1440x900",
+        "label": "Long document title · 1440 × 900 · 23",
+        "width": 1440,
+        "height": 900,
+        "description": "Long document title. Complete original content retained.",
+        "before": "../assets/daily-24-23/kanso-long-title-before-1440x900.png",
+        "after": "../assets/daily-24-23/kanso-long-title-after-1440x900.png",
+        "beforeRevision": "Iteration 22 · frozen build",
+        "afterRevision": "Iteration 23 · Initial title repair",
+        "note": "Same original 110-character title, document and viewport. Complete native title reading, editing, saved content and later navigation refinements appear in the linked report. Normal text."
+      },
+      {
+        "id": "long-title-23-1440x900-font2",
+        "label": "Long document title · 1440 × 900 · 2× text · 23",
+        "width": 1440,
+        "height": 900,
+        "description": "Long document title. Complete original content retained.",
+        "before": "../assets/daily-24-23/kanso-long-title-before-1440x900-font2.png",
+        "after": "../assets/daily-24-23/kanso-long-title-after-1440x900-font2.png",
+        "beforeRevision": "Iteration 22 · frozen build",
+        "afterRevision": "Iteration 23 · Initial title repair",
+        "note": "Same original 110-character title, document and viewport. Complete native title reading, editing, saved content and later navigation refinements appear in the linked report. Every HTMLElement font and numeric line height, including html, was doubled."
+      },
+      {
+        "id": "long-title-23-1024x768",
+        "label": "Long document title · 1024 × 768 · 23",
+        "width": 1024,
+        "height": 768,
+        "description": "Long document title. Complete original content retained.",
+        "before": "../assets/daily-24-23/kanso-long-title-before-1024x768.png",
+        "after": "../assets/daily-24-23/kanso-long-title-after-1024x768.png",
+        "beforeRevision": "Iteration 22 · frozen build",
+        "afterRevision": "Iteration 23 · Initial title repair",
+        "note": "Same original 110-character title, document and viewport. Complete native title reading, editing, saved content and later navigation refinements appear in the linked report. Normal text."
+      },
+      {
+        "id": "long-title-23-1024x768-font2",
+        "label": "Long document title · 1024 × 768 · 2× text · 23",
+        "width": 1024,
+        "height": 768,
+        "description": "Long document title. Complete original content retained.",
+        "before": "../assets/daily-24-23/kanso-long-title-before-1024x768-font2.png",
+        "after": "../assets/daily-24-23/kanso-long-title-after-1024x768-font2.png",
+        "beforeRevision": "Iteration 22 · frozen build",
+        "afterRevision": "Iteration 23 · Initial title repair",
+        "note": "Same original 110-character title, document and viewport. Complete native title reading, editing, saved content and later navigation refinements appear in the linked report. Every HTMLElement font and numeric line height, including html, was doubled."
+      },
+      {
+        "id": "long-title-23-390x844",
+        "label": "Long document title · 390 × 844 · 23",
+        "width": 390,
+        "height": 844,
+        "description": "Long document title. Complete original content retained.",
+        "before": "../assets/daily-24-23/kanso-long-title-before-390x844.png",
+        "after": "../assets/daily-24-23/kanso-long-title-after-390x844.png",
+        "beforeRevision": "Iteration 22 · frozen build",
+        "afterRevision": "Iteration 23 · Initial title repair",
+        "note": "Same original 110-character title, document and viewport. Complete native title reading, editing, saved content and later navigation refinements appear in the linked report. Normal text."
+      },
+      {
+        "id": "long-title-23-390x844-font2",
+        "label": "Long document title · 390 × 844 · 2× text · 23",
+        "width": 390,
+        "height": 844,
+        "description": "Long document title. Complete original content retained.",
+        "before": "../assets/daily-24-23/kanso-long-title-before-390x844-font2.png",
+        "after": "../assets/daily-24-23/kanso-long-title-after-390x844-font2.png",
+        "beforeRevision": "Iteration 22 · frozen build",
+        "afterRevision": "Iteration 23 · Initial title repair",
+        "note": "Same original 110-character title, document and viewport. Complete native title reading, editing, saved content and later navigation refinements appear in the linked report. Every HTMLElement font and numeric line height, including html, was doubled."
+      },
+      {
+        "id": "long-title-23-320x568",
+        "label": "Long document title · 320 × 568 · 23",
+        "width": 320,
+        "height": 568,
+        "description": "Long document title. Complete original content retained.",
+        "before": "../assets/daily-24-23/kanso-long-title-before-320x568.png",
+        "after": "../assets/daily-24-23/kanso-long-title-after-320x568.png",
+        "beforeRevision": "Iteration 22 · frozen build",
+        "afterRevision": "Iteration 23 · Initial title repair",
+        "note": "Same original 110-character title, document and viewport. Complete native title reading, editing, saved content and later navigation refinements appear in the linked report. Normal text."
+      },
+      {
+        "id": "long-title-23-320x568-font2",
+        "label": "Long document title · 320 × 568 · 2× text · 23",
+        "width": 320,
+        "height": 568,
+        "description": "Long document title. Complete original content retained.",
+        "before": "../assets/daily-24-23/kanso-long-title-before-320x568-font2.png",
+        "after": "../assets/daily-24-23/kanso-long-title-after-320x568-font2.png",
+        "beforeRevision": "Iteration 22 · frozen build",
+        "afterRevision": "Iteration 23 · Initial title repair",
+        "note": "Same original 110-character title, document and viewport. Complete native title reading, editing, saved content and later navigation refinements appear in the linked report. Every HTMLElement font and numeric line height, including html, was doubled."
+      },
+      {
+        "id": "long-title-23-390x420",
+        "label": "Long document title · 390 × 420 · 23",
+        "width": 390,
+        "height": 420,
+        "description": "Long document title. Complete original content retained.",
+        "before": "../assets/daily-24-23/kanso-long-title-before-390x420.png",
+        "after": "../assets/daily-24-23/kanso-long-title-after-390x420.png",
+        "beforeRevision": "Iteration 22 · frozen build",
+        "afterRevision": "Iteration 23 · Initial title repair",
+        "note": "Same original 110-character title, document and viewport. Complete native title reading, editing, saved content and later navigation refinements appear in the linked report. Normal text."
+      },
+      {
+        "id": "long-title-23-390x420-font2",
+        "label": "Long document title · 390 × 420 · 2× text · 23",
+        "width": 390,
+        "height": 420,
+        "description": "Long document title. Complete original content retained.",
+        "before": "../assets/daily-24-23/kanso-long-title-before-390x420-font2.png",
+        "after": "../assets/daily-24-23/kanso-long-title-after-390x420-font2.png",
+        "beforeRevision": "Iteration 22 · frozen build",
+        "afterRevision": "Iteration 23 · Initial title repair",
+        "note": "Same original 110-character title, document and viewport. Complete native title reading, editing, saved content and later navigation refinements appear in the linked report. Every HTMLElement font and numeric line height, including html, was doubled."
+      },
+      {
+        "id": "ordinary-title-23-1440x900",
+        "label": "Everyday writing · 1440 × 900 · 23",
+        "width": 1440,
+        "height": 900,
+        "description": "Everyday writing. Complete original content retained.",
+        "before": "../assets/daily-24-23/kanso-ordinary-title-before-1440x900.png",
+        "after": "../assets/daily-24-23/kanso-ordinary-title-after-1440x900.png",
+        "beforeRevision": "Iteration 22 · frozen build",
+        "afterRevision": "Iteration 23 · Initial title repair",
+        "note": "Same ordinary title and authored document. This compares the initial iteration 23 title composition; later navigation changes have separate frozen captures. Normal text."
+      },
       {
         "id": "canvas-22-1440x900",
         "label": "Canvas · 1440 × 900 · 22",
@@ -1688,6 +1890,9 @@ export const cases = [
     ],
     "capture": "The latest pairs use the same authored synthetic records, viewport and scroll start in the frozen prior and candidate builds. Earlier pairs retain their own versions and capture conditions.",
     "changes": [
+      "At 320 px the original 110-character title shrinks from 350 to 59 px; at doubled text it shrinks from 1,400 to 119 px.",
+      "Complete title reading uses the native field; whole-document Select All and continued title visibility keep writing coherent.",
+      "Recent work, clearer excerpts and larger tree rows make returning to the working note more direct.",
       "The first unprimed rectangle on a fresh blank board retains its intended 270 × 150 geometry.",
       "An actual .excalidraw file imports as an editable canvas with original object IDs, geometry and bindings.",
       "Collapsing the palette retains the selected hand tool; panning and Undo preserve native objects.",
@@ -1699,6 +1904,9 @@ export const cases = [
       "Research mode removes the native hint that covered annotations at doubled text."
     ],
     "checks": [
+      "Twenty native title-reading traces preserve the full original title and document content.",
+      "Actual native files and fresh imports preserve note text, canvas objects, geometry, IDs and bindings.",
+      "Mobile two-contact canvas operations retain native interaction; merged production build passes and frontend deployment keeps the existing container and data mounts.",
       "Fresh direct-first drawing is exercised with both paced and ordinary real pointer input.",
       "Five-object native scene import retains original text and bindings; native movement and Undo preserve meaningful geometry.",
       "At 390 × 420 with doubled text, native zoom and pan expose both complete text objects and preserve the native download.",
@@ -1709,10 +1917,26 @@ export const cases = [
       "Normal port 4310 frontend deployed; existing backend, environment and data mount retained."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "Iteration 22 improves daily working space and preserves the existing data and service.",
+    "iteration": "Iteration 23 gives long titles bounded space and makes continued writing easier to find.",
     "method": "Earlier opening-time study: the original baseline and its compared production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
-    "review": "Independent daily review 22 scored the prior iteration 21 86/100. Its original verdict remains public. A fresh reviewer is operating the exact merged and deployed frontend for this iteration; that result is pending.",
+    "review": "Independent daily review 23 scored the previous iteration 22 91/100 and adopted it for daily use. That original verdict is retained. A fresh reviewer is operating the exact merged and deployed frontend for this iteration.",
     "evidence": [
+      {
+        "label": "Current implementation, original input and native readback",
+        "href": "../reviews/v08/daily-cold-23-followup/handoff.md"
+      },
+      {
+        "label": "Current merged production build",
+        "href": "products/kanso/v08/iteration-23/merged-build.json"
+      },
+      {
+        "label": "Current frontend deployment receipt",
+        "href": "products/kanso/v08/iteration-23/deployment.json"
+      },
+      {
+        "label": "Independent prior-build review 23",
+        "href": "../reviews/v08/daily-cold-23/report.md"
+      },
       {
         "label": "Current implementation, actual input and native readback",
         "href": "../reviews/v08/daily-cold-22-followup/handoff.md"
@@ -1839,8 +2063,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "canvas-22-1440x900",
-      "phone": "canvas-22-320x568"
+      "desktop": "ordinary-title-23-1440x900",
+      "phone": "long-title-23-320x568"
     }
   },
   {
