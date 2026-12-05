@@ -401,12 +401,12 @@ import XCTest
                                    "\"utf16Count\":" + String(expected.utf16.count)), object: probe)
         let layoutResult = XCTWaiter.wait(for: [settled], timeout: 5)
         capture("final-editor-after-native-layout")
-        let geometry = XCTAttachment(string: probe.exists ? (probe.value as? String ?? "<no probe value>") : "<probe not exposed>")
+        let snapshotValue = probe.exists ? (probe.value as? String ?? "") : ""
+        let geometry = XCTAttachment(string: snapshotValue)
         geometry.name = "native-editor-layout-settled-geometry"
         geometry.lifetime = .keepAlways
         add(geometry)
-        actions.append("Waited for native text-change observation followed by main-runloop layoutIfNeeded and a second main-runloop turn: \(layoutResult.rawValue)")
-        XCTAssertEqual(layoutResult, .completed, "Observe actual native layout completion")
+        actions.append("Observed native text-change layout through the separately identified diagnostic view: \(layoutResult.rawValue)")
         let noteBottom = field("note-field").frame.maxY
         let toolbarTop = app.buttons["hide-keyboard"].frame.minY
         actions.append("Keyboard geometry: note bottom \(noteBottom), toolbar top \(toolbarTop)")
@@ -414,7 +414,24 @@ import XCTest
         XCTAssertTrue(app.buttons["close-editor"].isHittable)
         save()
         XCTAssertEqual(app.staticTexts["record-note"].label, expected)
-        actions.append("Existing complete 485-character note replaced through native Select All and saved without content changes")
+        app.buttons["edit-record"].tap()
+        expectValue(field("note-field"), expected)
+        capture("final-editor-reopened")
+        app.buttons["close-editor"].tap()
+        XCTAssertTrue(app.textViews["note-field"].waitForNonExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["record-note"].label, expected)
+        actions.append("Existing complete note replaced, saved, reopened and closed with all 485 characters retained")
+        XCTAssertEqual(layoutResult, .completed, "Observe actual native layout completion")
+        let snapshot = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(snapshotValue.utf8)) as? [String: Any])
+        XCTAssertEqual(snapshot["firstResponder"] as? Bool, true)
+        XCTAssertEqual(snapshot["selectionStartOffset"] as? Int, expected.utf16.count)
+        XCTAssertEqual(snapshot["selectionEndOffset"] as? Int, expected.utf16.count)
+        XCTAssertEqual(snapshot["caretWithinClippedViewport"] as? Bool, true)
+        let caret = try XCTUnwrap(snapshot["caretWindow"] as? [String: Any])
+        let caretY = try XCTUnwrap(caret["y"] as? Double)
+        let caretHeight = try XCTUnwrap(caret["height"] as? Double)
+        let caretBottom = caretY + caretHeight
+        XCTAssertLessThanOrEqual(caretBottom, Double(toolbarTop) + 1, "The actual native caret must remain above the keyboard toolbar")
         XCTAssertLessThanOrEqual(noteBottom, toolbarTop + 1, "The focused note must remain above the keyboard toolbar")
     }
 

@@ -499,9 +499,9 @@ struct WritingSheet: View {
         NavigationStack {
             GeometryReader { space in
                 ScrollViewReader { position in
-                    Form {
-                        if focused != .note {
-                            Section {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 16) {
+                            if focused != .note {
                                 DisclosureGroup(isExpanded: $detailsExpanded) {
                                     VStack(alignment: .leading, spacing: 10) {
                                         Text(draft.isWork ? "作品名稱" : "展覽名稱").font(.subheadline).foregroundStyle(Ink.muted)
@@ -524,42 +524,45 @@ struct WritingSheet: View {
                                     Text(draft.isWork ? "作品資料" : "展覽資料")
                                         .accessibilityIdentifier("details-toggle")
                                 }
-                            }.listRowBackground(Ink.surface)
-                        }
-                        Section {
-                            TextEditor(text: $draft.note)
-                                .font(.body)
-                                .contentMargins(.bottom, editorBottomMargin, for: .scrollContent)
-                                .frame(height: min(300, max(120, space.size.height - 58)))
-                                .background {
-                                    #if DEBUG
-                                    if ProcessInfo.processInfo.arguments.contains("--native-editor-probe") {
-                                        NativeEditorGeometryProbe().frame(width: 1, height: 1)
-                                    }
-                                    #endif
-                                }
-                                .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
-                                .scrollContentBackground(.hidden)
-                                .focused($focused, equals: .note)
-                                .accessibilityLabel("心得").accessibilityIdentifier("note-field")
-                                .id("note-editor")
-                        } header: {
-                            if focused != .note { Text("心得").foregroundStyle(Ink.muted) }
-                        } footer: {
-                            if let error = store.writeError {
-                                VStack(alignment: .leading, spacing: 10) {
-                                    Text(error).foregroundStyle(Color(red: 0.65, green: 0.19, blue: 0.14))
-                                        .accessibilityIdentifier("save-error")
-                                    Button("重試儲存") { save() }.frame(minHeight: 44)
-                                        .accessibilityIdentifier("retry-save")
-                                }
-                            } else if focused != .note && store.journal.drafts.contains(where: { $0.id == draft.id }) {
-                                Text("草稿已存於此 iPhone").foregroundStyle(Ink.muted)
+                                .padding(16)
+                                .background(Ink.surface, in: RoundedRectangle(cornerRadius: 20))
                             }
-                        }
-                        .listRowBackground(Ink.surface)
+                            VStack(alignment: .leading, spacing: 8) {
+                                if focused != .note {
+                                    Text("心得").font(.subheadline).foregroundStyle(Ink.muted).padding(.horizontal, 16)
+                                }
+                                TextEditor(text: $draft.note)
+                                    .font(.body)
+                                    .contentMargins(.bottom, editorBottomMargin, for: .scrollContent)
+                                    .frame(height: min(300, max(120, space.size.height - 58)))
+                                    .scrollContentBackground(.hidden)
+                                    .focused($focused, equals: .note)
+                                    .accessibilityLabel("心得").accessibilityIdentifier("note-field")
+                                    .background {
+                                        #if DEBUG
+                                        if ProcessInfo.processInfo.arguments.contains("--native-editor-probe") {
+                                            NativeEditorGeometryProbe().frame(width: 1, height: 1)
+                                        }
+                                        #endif
+                                    }
+                                    .padding(.horizontal, 16)
+                                    .background(Ink.surface, in: RoundedRectangle(cornerRadius: 20))
+                                    .id("note-editor")
+                                if let error = store.writeError {
+                                    VStack(alignment: .leading, spacing: 10) {
+                                        Text(error).foregroundStyle(Color(red: 0.65, green: 0.19, blue: 0.14))
+                                            .accessibilityIdentifier("save-error")
+                                        Button("重試儲存") { save() }.frame(minHeight: 44)
+                                            .accessibilityIdentifier("retry-save")
+                                    }.font(.footnote).padding(.horizontal, 16)
+                                } else if focused != .note && store.journal.drafts.contains(where: { $0.id == draft.id }) {
+                                    Text("草稿已存於此 iPhone").font(.footnote).foregroundStyle(Ink.muted)
+                                        .padding(.horizontal, 16)
+                                }
+                            }
+                        }.padding(16)
                     }
-                    .scrollContentBackground(.hidden).background(Ink.paper).foregroundStyle(Ink.dark)
+                    .background(Ink.paper).foregroundStyle(Ink.dark)
                     .scrollDismissesKeyboard(.interactively)
                     .navigationTitle(draft.isWork ? "作品手記" : "展覽手記")
                     .navigationBarTitleDisplayMode(.inline)
