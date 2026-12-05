@@ -35,6 +35,26 @@ An opaque, pointer-intercepting overlay covering an 800 × 600 workspace in an 8
 
 `hitTest.visualCoverage: "not-measured"` is explicit in every bounds result. Use screenshots to assess painted coverage, including pointer-transparent overlays, transparent pointer blockers, thin overlaps between grid points, irregular shapes, and transforms. A hit on any descendant counts as part of the selected region, so select the list, editor or canvas rather than a whole app containing its own dialogs. Publish geometric share and estimated reachable share with their method labels; reserve pixel-area claims for a pixel measurement.
 
+## Measure required controls inside the active surface
+
+A toolbar, menu or settings panel can crop its children while the document still fits the viewport. After opening the state needed for the task, measure each required input, selector and action at its actual enlarged text size. Use the control as the workspace selector so the clipping ancestors and pointer samples apply to that control.
+
+```js
+const required = ['#quality', '#resize-width', '#resize-height', '#download'];
+const controls = [];
+for (const selector of required) {
+  controls.push({
+    selector,
+    fontSize: await page.locator(selector).evaluate(el => getComputedStyle(el).fontSize),
+    bounds: await page.evaluate(measureWorkspace, { workspace: selector })
+  });
+}
+```
+
+Choose the selectors from the actual task. Observe the initial state before scrolling it. When a panel intentionally scrolls, perform that visible scroll and verify the next action in the reached state; keep both observations. Open the view menu and exercise the required options, then change the settings and obtain the actual result. Record page overflow alongside each required control’s clipping and reachability.
+
+Inspect the screenshots for painted labels, focus and icons against each supported surface. Geometry and pointer reachability can both pass for a nearly invisible close icon. Record the computed font sizes, relevant clipping bounds, actual action outcome and visible state together.
+
 ## Workflow recipe
 
 Record the shortest discoverable route to the same result before and after. Count deliberate input actions; one typing sequence into a field counts as one action. Include navigation and confirmation. Report the sequence and any retained state. Example:

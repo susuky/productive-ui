@@ -2,13 +2,13 @@
 
 Observed and implemented on 5 December 2026 (Asia/Taipei).
 
-## Prepared current release
+## Current public release
 
-The completed local release contains **16 canonical routes** and **148 matched case views**. Stable app entries open refinement 5; Atlas 17 and Kanso 15 have normally deployed product builds and matched source evidence. The Squoosh study presents iteration 10, and the native diagram presents refinement 2.
+Published release **668ee86** contains **16 canonical routes** and **148 matched case views**. Stable app entries open refinement 5; Atlas 17 and Kanso 15 have normally deployed product builds and matched source evidence. The Squoosh study presents iteration 10, and the native diagram presents refinement 2.
 
 The [16-route browser check](current-15/render-checks.json) records successful responses, matching canonical/social URLs, static page content and exact mobile clipboard behavior. [Static case publication](../reviews/v08/release-checks/current-15/static-case-render.json) retains the current change, check and report link without JavaScript. [Static arena publication](../reviews/v08/release-checks/current-15/static-arena-render.json) increases readable main content from 120 to 1,815 characters, exposes all 11 trial rows and retains interactive run selection and blind pairs. The underlying trial results are unchanged.
 
-The new Pages build publishes the readable site and keeps original browser ZIP archives in their repository locations. The original archive bytes and frozen results remain intact. Public deployment and actual search observations are recorded after publication below.
+The new Pages build publishes the readable site and keeps original browser ZIP archives in their repository locations. The original archive bytes and frozen results remain intact. [Public verification](published/release-668ee86.json) confirms all sixteen live responses and all three successful GitHub workflows. At **2026-12-05 12:44:50 Asia/Taipei**, the [actual unquoted Google query](published/google-followup-668ee86.json) returned a traffic challenge; no new rank was observed. The eleven changed canonical URLs received [HTTP 200 from IndexNow](published/indexnow-run-47480344976/indexnow-response.json) at **12:46:24**. [Workflow](https://github.com/susuky/productive-ui/actions/runs/47480344976).
 
 ## Earlier public checkpoints
 
