@@ -1,14 +1,16 @@
-# Afterlight — operational handoff
+# Afterlight — native operational handoff
 
-## Frozen files
+## Delivered files
 
-- Simulator App ZIP: `downloads/Afterlight-simulator.app.zip`
-- Portable source ZIP: `downloads/Afterlight-source.zip`
-- Application/project source revision: `fb80feae04e2946e4426e25ffc0b042e3e6dfaa8`
+Repository paths, resolved at the delivery revision:
+
+- Simulator App ZIP: `evidence/v08/native-cold-22-refinement2/downloads/Afterlight-simulator.app.zip`
+- Portable source ZIP: `evidence/v08/native-cold-22-refinement2/downloads/Afterlight-source.zip`
+- Application and project build revision: `6381df470528043050962150be770a3fd299763a`
 - Bundle identifier: `com.productiveui.afterlight`
 - Xcode project and scheme: `project/Afterlight.xcodeproj` / `Afterlight`
 
-The files are under `docs/studies/plain-brief-native/refinement-1/` in the repository. The source ZIP extracts into `Afterlight-source/`.
+The source ZIP extracts into `Afterlight-source/`. The Simulator ZIP extracts into `Afterlight.app/`. Place both archives in a working directory for the commands below.
 
 ## Native environment
 
@@ -16,11 +18,9 @@ Use an Apple Silicon Mac or an arm64 GitHub Actions `macos-26` runner with Xcode
 
 ## Create and install
 
-Run from the refinement-1 directory:
-
 ```sh
 AFTERLIGHT_FROZEN_ROOT="$(mktemp -d /tmp/afterlight-app.XXXXXX)"
-ditto -x -k downloads/Afterlight-simulator.app.zip "$AFTERLIGHT_FROZEN_ROOT"
+ditto -x -k Afterlight-simulator.app.zip "$AFTERLIGHT_FROZEN_ROOT"
 
 AFTERLIGHT_SIMULATOR_ID="$(xcrun simctl create AfterlightReview \
   com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro \
@@ -41,19 +41,21 @@ Largest accessibility text setting:
 xcrun simctl ui "$AFTERLIGHT_SIMULATOR_ID" content_size accessibility-extra-extra-extra-large
 ```
 
-## Build the source
+## Build the portable source
 
-From the extracted source directory:
+Extract the source archive and run from its `Afterlight-source/` directory:
 
 ```sh
+AFTERLIGHT_BUILD_DIR="$(mktemp -d /tmp/afterlight-build.XXXXXX)"
+export AFTERLIGHT_BUILD_DIR
 bash project/build-simulator.sh
 ```
 
-Output: `/tmp/afterlight-refinement-1-build/Build/Products/Release-iphonesimulator/Afterlight.app`. Set `AFTERLIGHT_BUILD_DIR` to select another output directory.
+The app is written below the selected build directory at `Build/Products/Release-iphonesimulator/Afterlight.app`.
 
 ## Run reviewer-owned native tests against the delivered App
 
-Work in a separate source copy. Put the reviewer's own XCTest source at `tests/AfterlightUITests.swift`, leaving `source/AfterlightApp.swift` unchanged. The example selector below uses class `ReviewerUITests` and method `testJourney`.
+Use a separate copy of the portable project. Replace `tests/AfterlightUITests.swift` with the reviewer's own XCTest source, leaving application source unchanged. The example selector below uses class `ReviewerUITests` and method `testJourney`.
 
 ```sh
 AFTERLIGHT_TEST_BUILD="$(mktemp -d /tmp/afterlight-tests.XXXXXX)"
@@ -78,4 +80,10 @@ xcodebuild test-without-building \
 xcrun xcresulttool export attachments \
   --path "$AFTERLIGHT_TEST_BUILD/Review.xcresult" \
   --output-path "$AFTERLIGHT_TEST_BUILD/attachments"
+```
+
+Close the task-owned Simulator after the review:
+
+```sh
+xcrun simctl shutdown "$AFTERLIGHT_SIMULATOR_ID"
 ```

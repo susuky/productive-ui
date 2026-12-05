@@ -19,3 +19,10 @@ The edit case successfully opened the matching work, used the exhibition toolbar
 The recovery uses the visible native Write Note action, waits for the software keyboard, places the caret in the blank trailing area of this fully visible current note, and requires the field to be empty before pasting the complete new original. Full-value and ID/relation assertions remain in place. Product source is unchanged by these harness repairs.
 
 Original test logs, all exported attachments, snapshots and full raw archives are retained. Original archives are listed only by path and size in the final manifest.
+## 47575166172 — completed native comparison
+
+At source revision 6381df470528043050962150be770a3fd299763a, all five native cases passed: two before, two after, and one at the largest supported accessibility text. Each native stage returned exit code 0. The complete original/saved comparison covers twelve read-only Documents snapshots; all saved values, original IDs and parent relations match, and no drafts remain after saving. Cleanup records the task-owned Simulator shutdown with exit code 0 at 2026-12-05T22:23:45Z.
+
+## Packaging orchestration
+
+The evidence retains three JavaScript template/argument parse failures that occurred before any nested command executed: the initial setup probe and two final packaging probes. Each was corrected before its intended operation ran. None started a native test or changed product source.
