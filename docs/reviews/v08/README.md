@@ -1,6 +1,31 @@
 # v0.8 review and iteration record
 
-## Latest frozen observations: ordinary and daily 21; mature/photo 20
+## Latest frozen observations: ordinary and daily 22; mature/photo 20
+
+| Product and version operated | Score | Adoption | World-class in the operated task |
+|---|---:|---|---|
+| [Coffee notes refinement 11](ordinary-cold-22/first-verdict.md) | 94/100 | Yes | Yes |
+| [Pottery refinement 6](ordinary-cold-22/first-verdict.md) | 92/100 | Yes | Yes |
+| [Equipment lending refinement 5](ordinary-cold-22/first-verdict.md) | 86/100 | Yes | No |
+| [Homepage / Stillwork 23](ordinary-cold-22/first-verdict.md) | 78/100 | No | No |
+| [Training Atlas 22](daily-cold-22/verdict.md) | 84/100 | Yes; short-screen program editing needs repair | No |
+| [Kanso 21](daily-cold-22/verdict.md) | 86/100 | Yes for writing; first-stroke canvas repair required | No |
+| [Squoosh 13](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+| [Architecture diagram refinement 4](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+| [Photography refinement 1](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+
+The ordinary reviewer froze its first verdict at 2026-12-05T13:30:13.526Z before reading product source or earlier reviews. Coffee and pottery met its declared world-class rule. Equipment retained the actual partial-return, Undo and portable records but lost points for its first-use composition and long-name return layout. The workspace lost an unsaved new document on reload and devoted three control bands to a short phone editor. Its 202 screenshots, original inputs, downloaded files and exact text-enlargement observations remain public.
+
+The daily reviewer froze at 2026-12-05T13:58:47.816180Z without frontend source, earlier scores or repair narratives. Both products retained authored content through fresh contexts. Atlas's enlarged lesson editor had a 208 px sticky heading over a 64 px form viewport. Kanso's first rectangle on a new blank board stored a distorted shape after a paced real pointer sequence; the second stroke matched the requested geometry. Native Kanso JSON restored editable objects, IDs, geometry and bindings; the tested .excalidraw route created an attachment. These observed failures remain attached to their exact builds.
+
+[Home 24](release-checks/home-24/README.md) now has recoverable unsaved notes and one phone writing-action row, with actual same-content comparisons and readback. Its independent review is pending. Ordinary and daily follow-up implementations are kept in separate candidate versions.
+
+The [Figma and portable design-system study](../../studies/figma-handoff/README.md) and [original native build archives](https://github.com/susuky/productive-ui/releases/tag/native-first-20-evidence) provide additional concrete handoff evidence. The native ordinary-request product is still being built and verified. The [package assessment 20](mature-photo-cold-20/phase2-skill-replacement.md) retains its original five-of-nine workflow adoption result until a fresh package assessment is frozen.
+
+Every earlier delivery, score, failed probe and correction remains below.
+
+
+## Historical frozen observations: ordinary and daily 21; mature/photo 20
 
 | Product and version operated | Score | Adoption | World-class in the operated task |
 |---|---:|---|---|

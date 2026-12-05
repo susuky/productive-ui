@@ -696,8 +696,12 @@ export const cases = [
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
     "iteration": "Iteration 22 compacts the next-set flow. The source patch and normal service deployment are recorded separately.",
     "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
-    "review": "Review 21 froze an original 78/100 for iteration 21. Its event-by-event correction retracts the input-loss attribution; that historical score remains affected. Iteration 22 is awaiting its own independent verdict.",
+    "review": "Independent daily review 22 scored this iteration 84/100. Daily logging adoption is conditional Yes; world-class No. The short-screen enlarged-text lesson editor is blocked by its sticky heading. Original actions and geometry are preserved in the verdict.",
     "evidence": [
+      {
+        "label": "Independent first-use review 22 and original actions",
+        "href": "../reviews/v08/daily-cold-22/verdict.md"
+      },
       {
         "label": "Current implementation, real inputs and fresh readback",
         "href": "../reviews/v08/daily-cold-21-followup/handoff.md"
@@ -1555,15 +1559,19 @@ export const cases = [
     "checks": [
       "Actual enlarged-text entry, native object movement, download, fresh native import and a 680 × 290 PNG are retained. A short-screen edit reopens with seven native objects.",
       "Actual 24-element native comparison: only the legacy default text color changes.",
-      "Native creation, Undo, save/reload and the 110% camera verified.",
+      "Earlier recorded creation, Undo, save/reload and 110% camera replay remain attached to their original fixture; review 22 records the new-blank-board first-stroke defect.",
       "390 × 640, 320 × 568 and 390 × 420 with independently doubled text.",
       "Normal port 4310 frontend deployed; existing backend, environment and data mount retained."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
     "iteration": "Iteration 21 preserves the native canvas position while reaching enlarged drawing tools.",
     "method": "Earlier opening-time study: the original baseline and its compared production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
-    "review": "Review 21 scored isolated iteration 20 at 86/100, with daily notes adoption Yes and world-class No. Iteration 21 is awaiting its own independent verdict.",
+    "review": "Independent daily review 22 scored this iteration 86/100. Daily writing adoption is Yes; world-class No. The first stroke on a new blank canvas distorts, and the tested .excalidraw import route produces an attachment. Actual pointer events and native files are preserved.",
     "evidence": [
+      {
+        "label": "Independent first-use review 22 and original actions",
+        "href": "../reviews/v08/daily-cold-22/verdict.md"
+      },
       {
         "label": "Current implementation, real inputs and fresh readback",
         "href": "../reviews/v08/daily-cold-21-followup/handoff.md"

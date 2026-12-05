@@ -1,0 +1,6 @@
+page.get_by_role('button',name='展開繪圖工具',exact=True).click()
+page.wait_for_timeout(250)
+page.evaluate('(()=>{window.dailySheetRestore();return window.dailySheetApply()})()');page.wait_for_timeout(400)
+measure=page.evaluate('window.dailySheetMeasure()');(OUT/'21-native-tools-2x-current-baseline.json').write_text(json.dumps(measure,ensure_ascii=False,indent=2));emit({'count':measure['nodeCount'],'failureCount':len(measure['failures']),'replacements':len(measure['replacements'])})
+save('21-mobile-canvas-tools-2x')
+emit(page.locator('main').aria_snapshot())

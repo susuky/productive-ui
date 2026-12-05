@@ -1,0 +1,18 @@
+page.evaluate((BASE/'text-resize-stylesheet.js').read_text())
+summary=[]
+for w,h in [(1440,900),(1024,768),(390,640),(320,568),(390,420)]:
+ page.evaluate('window.dailySheetPrepare()');page.wait_for_timeout(300)
+ page.set_viewport_size({'width':w,'height':h});page.wait_for_timeout(250)
+ page.get_by_role('button',name='顯示全部內容',exact=True).click();page.wait_for_timeout(250)
+ save(f'20-board-normal-{w}x{h}')
+ normal=page.locator('canvas.interactive').bounding_box()
+ page.evaluate('window.dailySheetApply()');page.wait_for_timeout(400)
+ page.get_by_role('button',name='顯示全部內容',exact=True).click();page.wait_for_timeout(250)
+ measure=page.evaluate('window.dailySheetMeasure()')
+ if measure['replacements']:
+  page.evaluate('window.dailySheetPrepare()');page.wait_for_timeout(300);page.evaluate('window.dailySheetApply()');page.wait_for_timeout(400);page.get_by_role('button',name='顯示全部內容',exact=True).click();page.wait_for_timeout(250);measure=page.evaluate('window.dailySheetMeasure()')
+ (OUT/f'20-board-2x-{w}x{h}-measure.json').write_text(json.dumps(measure,ensure_ascii=False,indent=2))
+ save(f'20-board-2x-{w}x{h}')
+ geometry={'viewport':[w,h],'normalCanvas':normal,'doubleCanvas':page.locator('canvas.interactive').bounding_box(),'fitButton':page.get_by_role('button',name='顯示全部內容',exact=True).bounding_box(),'drawingButton':page.get_by_role('button',name='展開繪圖工具',exact=True).bounding_box(),'nodeCount':measure['nodeCount'],'fontFailures':measure['failures'],'replacements':measure['replacements']}
+ summary.append(geometry);emit(geometry)
+(OUT/'20-canvas-geometry-matrix.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))

@@ -1,0 +1,4 @@
+page.get_by_text('匯出',exact=True).click()
+page.wait_for_timeout(200)
+save('09-note-export-menu')
+emit(page.locator('main').aria_snapshot())

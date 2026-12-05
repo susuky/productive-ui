@@ -74,6 +74,7 @@ async function open(page, url) {
 async function chooseScene(page, scene) {
   const selector = '[data-scene="' + scene + '"]:visible';
   if (!(await page.locator(selector).count())) {
+    if (await page.locator('#back-notes').isVisible()) await page.locator('#back-notes').click();
     await page.getByLabel('Choose workspace', {exact:true}).click();
   }
   await page.locator(selector).click();
@@ -259,13 +260,17 @@ try {
       await page.locator('#new-note').click();
       await page.locator('#note-title').fill('A new saved note');
       await page.locator('#note-body').fill('A fresh document with readable content.');
+      await page.reload({waitUntil:'load'});
+      assert.equal(await page.locator('#note-title').inputValue(),'A new saved note');
+      assert.equal(await page.locator('#note-body').inputValue(),'A fresh document with readable content.');
+      await textIncludes(page,'#save-state','Unsaved changes');
       await page.locator('#save-note').click();
       await page.reload({waitUntil:'load'});
       assert.equal(await page.locator('#note-title').inputValue(),'A new saved note');
       assert.equal(await page.locator('#note-body').inputValue(),'A fresh document with readable content.');
     } finally { await context.close(); }
   });
-  await test('editor: saving B and an inbox draft leaves A unsaved', async () => {
+  await test('editor: saving B and an inbox draft preserves A across reload', async () => {
     const {context,page} = await session();
     try {
       await open(page,demoURL('editor'));
@@ -282,7 +287,11 @@ try {
       assert.equal(await page.locator('#note-body').inputValue(),'Draft A has not been saved.');
       await textIncludes(page,'#save-state','Unsaved changes');
       await page.reload({waitUntil:'load'});
+      assert.equal(await page.locator('#note-body').inputValue(),'Draft A has not been saved.');
+      await textIncludes(page,'#save-state','Unsaved changes');
+      await page.locator('#undo-edit').click();
       assert.equal(await page.locator('#note-body').inputValue(),originalA);
+      await textIncludes(page,'#save-state','Saved');
       await page.locator('[data-note="2"]').click();
       assert.equal(await page.locator('#note-body').inputValue(),'Document B has been saved explicitly.');
       await chooseScene(page,'inbox');
@@ -363,8 +372,10 @@ try {
         await page.locator('#note-title').fill(title);
         const box=await page.locator('#note-title').evaluate(e=>({height:e.clientHeight,scroll:e.scrollHeight}));
         assert.ok(box.height>=60 && box.scroll<=box.height+1,'Long title wraps without clipped text');
+        await page.getByLabel('Document actions', {exact:true}).click();
         const outline=await page.locator('.outline-menu summary').boundingBox();
         assert.ok(outline.x>=0 && outline.x+outline.width<=320 && outline.width>=44);
+        await page.getByLabel('Document actions', {exact:true}).click();
         await page.locator('#save-note').click();
         await page.reload();
         await page.locator('[data-note="1"]').click();
@@ -538,9 +549,11 @@ try {
       await page.locator('#note-body').press('Control+z');
       assert.equal(await page.locator('#note-body').inputValue(),original);
       await textIncludes(page,'#save-state','Saved');
+      await page.getByLabel('Document actions', {exact:true}).click();
       await page.locator('.outline-menu summary').click();
       await page.locator('.outline-menu-items button').filter({hasText:'Ready to ship'}).click();
       assert.equal(await page.locator('.outline-menu').getAttribute('open'),null);
+      assert.equal(await page.locator('.notes-data-menu').getAttribute('open'),null);
       assert.ok(await page.locator('#note-body').evaluate(el=>el.selectionStart)>0);
       await page.locator('#note-title').fill('Renamed through the keyboard');
       await page.locator('#note-title').press('Control+s');

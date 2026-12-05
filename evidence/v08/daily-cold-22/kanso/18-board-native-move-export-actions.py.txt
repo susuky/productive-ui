@@ -1,0 +1,18 @@
+with page.expect_download() as d:
+ page.get_by_role('button',name='白板 .excalidraw',exact=True).click()
+download=d.value;path=OUT/'board-before-move.excalidraw';download.save_as(str(path))
+content=json.loads(path.read_text());emit({'file':download.suggested_filename,'elements':[{k:e.get(k) for k in ['id','type','x','y','width','height','text','originalText','angle','points','startBinding','endBinding']} for e in content['elements']]})
+if page.get_by_role('button',name='白板 .excalidraw',exact=True).is_visible():page.locator('summary[aria-label="白板選單"]').click()
+page.mouse.move(1105,420);page.wait_for_timeout(120);page.mouse.down();page.wait_for_timeout(100)
+for i in range(1,11):
+ page.mouse.move(1105-4*i,420+3*i);page.wait_for_timeout(30)
+page.mouse.up();page.wait_for_timeout(350)
+page.mouse.click(1240,690)
+save('18-board-moved-native-ellipse')
+page.locator('summary[aria-label="白板選單"]').click()
+with page.expect_download() as d:
+ page.get_by_role('button',name='白板 .excalidraw',exact=True).click()
+d=d.value;path=OUT/'board-after-move.excalidraw';d.save_as(str(path))
+a=json.loads((OUT/'board-before-move.excalidraw').read_text())['elements'];b=json.loads(path.read_text())['elements'];am={e['id']:e for e in a};fields=['type','x','y','width','height','text','originalText','angle','points','startBinding','endBinding']
+changes=[{'id':e['id'],'changes':{k:{'before':am[e['id']].get(k),'after':e.get(k)} for k in fields if am[e['id']].get(k)!=e.get(k)}} for e in b if e['id'] in am and any(am[e['id']].get(k)!=e.get(k) for k in fields)]
+(OUT/'18-native-move-comparison.json').write_text(json.dumps(changes,ensure_ascii=False,indent=2));emit({'nativeMoveComparison':changes})

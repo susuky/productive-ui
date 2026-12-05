@@ -1,0 +1,94 @@
+{"error": "TimeoutError('Locator.check: Timeout 12000ms exceeded.\\nCall log:\\n  - waiting for get_by_role(\"radio\", name=\"長方形\", exact=True)\\n    - locator resolved to <input type=\"radio\" aria-label=\"長方形\" aria-keyshortcuts=\"R 或 2\" name=\"editor-current-shape\" data-testid=\"toolbar-rectangle\" id=\"mJRSvsVhPPbWDJdAGxjKb-undefined\" class=\"ToolIcon_type_radio ToolIcon_size_medium\"/>\\n  - attempting click action\\n    2 × waiting for element to be visible, enabled and stable\\n      - element is visible, enabled and stable\\n      - scrolling into view if needed\\n      - done scrolling\\n      - <path fill=\"none\" stroke=\"none\" d=\"M0 0h24v24H0z\"></path> from <div class=\"ToolIcon__icon\">…</div> subtree intercepts pointer events\\n    - retrying click action\\n    - waiting 20ms\\n    2 × waiting for element to be visible, enabled and stable\\n      - element is visible, enabled and stable\\n      - scrolling into view if needed\\n      - done scrolling\\n      - <path fill=\"none\" stroke=\"none\" d=\"M0 0h24v24H0z\"></path> from <div class=\"ToolIcon__icon\">…</div> subtree intercepts pointer events\\n    - retrying click action\\n      - waiting 100ms\\n    23 × waiting for element to be visible, enabled and stable\\n       - element is visible, enabled and stable\\n       - scrolling into view if needed\\n       - done scrolling\\n       - <path fill=\"none\" stroke=\"none\" d=\"M0 0h24v24H0z\"></path> from <div class=\"ToolIcon__icon\">…</div> subtree intercepts pointer events\\n     - retrying click action\\n       - waiting 500ms\\n')"}
+Traceback (most recent call last):
+  File "/home/nvidia/ping/productive-ui/evidence/v08/daily-cold-22/review_browser.py", line 39, in <module>
+    exec(code)
+  File "<string>", line 1, in <module>
+  File "/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 15541, in check
+    self._sync(
+  File "/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 146, in check
+    return await self._frame.check(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 847, in check
+    await self._channel.send("check", self._timeout, locals_to_params(locals()))
+  File "/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.check: Timeout 12000ms exceeded.
+Call log:
+  - waiting for get_by_role("radio", name="長方形", exact=True)
+    - locator resolved to <input type="radio" aria-label="長方形" aria-keyshortcuts="R 或 2" name="editor-current-shape" data-testid="toolbar-rectangle" id="mJRSvsVhPPbWDJdAGxjKb-undefined" class="ToolIcon_type_radio ToolIcon_size_medium"/>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <path fill="none" stroke="none" d="M0 0h24v24H0z"></path> from <div class="ToolIcon__icon">…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <path fill="none" stroke="none" d="M0 0h24v24H0z"></path> from <div class="ToolIcon__icon">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    23 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <path fill="none" stroke="none" d="M0 0h24v24H0z"></path> from <div class="ToolIcon__icon">…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+{"saved": "16-native-draw-raw-error", "url": "http://127.0.0.1:6352/?note=b1e584c7-20bb-47a5-886a-52621fbcd2c5"}
+Traceback (most recent call last):
+  File "/home/nvidia/ping/productive-ui/evidence/v08/daily-cold-22/review_browser.py", line 39, in <module>
+    exec(code)
+  File "<string>", line 1, in <module>
+  File "/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 15541, in check
+    self._sync(
+  File "/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 146, in check
+    return await self._frame.check(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 847, in check
+    await self._channel.send("check", self._timeout, locals_to_params(locals()))
+  File "/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.check: Timeout 12000ms exceeded.
+Call log:
+  - waiting for get_by_role("radio", name="長方形", exact=True)
+    - locator resolved to <input type="radio" aria-label="長方形" aria-keyshortcuts="R 或 2" name="editor-current-shape" data-testid="toolbar-rectangle" id="mJRSvsVhPPbWDJdAGxjKb-undefined" class="ToolIcon_type_radio ToolIcon_size_medium"/>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <path fill="none" stroke="none" d="M0 0h24v24H0z"></path> from <div class="ToolIcon__icon">…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <path fill="none" stroke="none" d="M0 0h24v24H0z"></path> from <div class="ToolIcon__icon">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    23 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <path fill="none" stroke="none" d="M0 0h24v24H0z"></path> from <div class="ToolIcon__icon">…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
