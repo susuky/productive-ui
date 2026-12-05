@@ -188,7 +188,7 @@ function openForm(mode='new',sourceId=null){
  $('#formTitle').textContent=mode==='edit'?'編輯這杯':mode==='repeat'?'再沖一杯':'記一杯';
  $('#formKicker').textContent=mode==='edit'?'調整這杯的紀錄':mode==='repeat'?'沿用豆子與配方':'新的品飲記憶';
  $('#formStatus').hidden=true;$('#saveNote').innerHTML='儲存 '+icon('check');$('#saveNote').setAttribute('aria-label','儲存筆記');
- $('#recipeFields').open=mode==='edit'&&Boolean(values.origin||values.roaster||values.roast||values.process);
+ $('#recipeFields').open=false;
  renderRating();renderFlavors();updateLiquidLabel();
  $('#noteDialog').showModal();$('#noteForm [name="bean"]').focus({preventScroll:true});$('.form-body').scrollTop=0;
 }
