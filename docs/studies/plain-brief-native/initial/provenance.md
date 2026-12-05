@@ -21,6 +21,8 @@
 | [Sheet with item](https://developer.apple.com/documentation/swiftui/view/sheet(item:ondismiss:content:)) | Bounded editor with a draft as its data source. |
 | [GeometryReader](https://developer.apple.com/documentation/swiftui/geometryreader) | Size the focused note editor from its actual container. |
 | [Keyboard safe area](https://developer.apple.com/documentation/swiftui/safearearegions/keyboard) | Respect the software keyboard's occupied region. |
+| [fixedSize](https://developer.apple.com/documentation/swiftui/view/fixedsize(horizontal:vertical:)) | Give reading prose its full ideal vertical height after the run 06 clipping finding. |
+| [ScrollViewReader](https://developer.apple.com/documentation/swiftui/scrollviewreader) | Align the focused note row after metadata collapse and keyboard-height changes. |
 | [TextEditor](https://developer.apple.com/documentation/swiftui/texteditor) | Native multiline input, selection, and scrolling. |
 | [Data.write](https://developer.apple.com/documentation/foundation/data/write(to:options:)) | Local persistence acknowledges the actual write. |
 | [Accessibility audits](https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app) | Audit each active screen. |

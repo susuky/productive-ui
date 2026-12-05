@@ -20,7 +20,7 @@ xcrun simctl status_bar "$DEVICE" override --time "9:41" --dataNetwork wifi --wi
 xcrun simctl ui "$DEVICE" content_size large
 xcrun simctl ui "$DEVICE" content_size > "$OUT/normal-system-text-size.txt"
 set -o pipefail
-xcodebuild test -project "$BASE/project/Afterlight.xcodeproj" -scheme Afterlight -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE,arch=arm64" -derivedDataPath "$RUNNER_TEMP/native20-build" -resultBundlePath "$OUT/normal-tests.xcresult" -parallel-testing-enabled NO -skip-testing:AfterlightUITests/AfterlightUITests/test30SystemDynamicType CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$OUT/normal-xcodebuild.log"
+xcodebuild test -project "$BASE/project/Afterlight.xcodeproj" -scheme Afterlight -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE,arch=arm64" -derivedDataPath "$RUNNER_TEMP/native20-build" -resultBundlePath "$OUT/normal-tests.xcresult" -parallel-testing-enabled NO -only-testing:AfterlightUITests/AfterlightUITests/test00NativeSampleComposition -only-testing:AfterlightUITests/AfterlightUITests/test10AuthoredOfflineJourney -only-testing:AfterlightUITests/AfterlightUITests/test20ActualWriteFailureRetainsInput CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$OUT/normal-xcodebuild.log"
 NORMAL=${PIPESTATUS[0]}
 printf '%s\n' "$NORMAL" > "$OUT/normal-exit.txt"
 xcrun xcresulttool export attachments --path "$OUT/normal-tests.xcresult" --output-path "$OUT/normal-attachments" > "$OUT/normal-attachment-export.log" 2>&1 || true

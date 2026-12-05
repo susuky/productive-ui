@@ -290,4 +290,98 @@ import XCTest
         actions.append("System accessibility-extra-extra-extra-large text; selected work, actual note correction, editor controls, keyboard, save and relaunch exercised")
         XCTAssertTrue(auditIssues.isEmpty, auditIssues.joined(separator: "\n"))
     }
+
+    func test40FinalReadingAndKeyboard() throws {
+        launch()
+        let expected = workBody + draftContinuation + largeContinuation
+        assertTitle(workTitle)
+        XCTAssertEqual(app.staticTexts["record-note"].label, expected)
+        capture("final-reading-selected")
+        app.swipeUp()
+        capture("final-reading-prose")
+        let prose = app.staticTexts["record-note"]
+        for _ in 0..<12 {
+            if prose.frame.maxY <= app.frame.maxY - 40 { break }
+            app.swipeUp()
+        }
+        capture("final-reading-end")
+        try audit("focused final reading")
+        app.buttons["edit-record"].tap()
+        XCTAssertEqual(field("note-field").value as? String, expected)
+        replaceThroughSelection("note-field", expected)
+        capture("final-editor-keyboard")
+        let noteBottom = field("note-field").frame.maxY
+        let toolbarTop = app.buttons["hide-keyboard"].frame.minY
+        actions.append("Keyboard geometry: note bottom \(noteBottom), toolbar top \(toolbarTop)")
+        XCTAssertTrue(app.buttons["save-record"].isHittable)
+        XCTAssertTrue(app.buttons["close-editor"].isHittable)
+        save()
+        XCTAssertEqual(app.staticTexts["record-note"].label, expected)
+        actions.append("Reused the actual run06 journal; replaced the same existing note through native Select All; complete text retained")
+        XCTAssertLessThanOrEqual(noteBottom, toolbarTop + 1, "The focused note must remain above the keyboard toolbar")
+        XCTAssertTrue(auditIssues.isEmpty, auditIssues.joined(separator: "\n"))
+    }
+    func test41NativeSearchClearBoundary() throws {
+        launch()
+        assertTitle(workTitle)
+        goBack()
+        goBack()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        let placeholder = search.placeholderValue ?? "搜尋手記"
+        var observations: [[String: Any]] = []
+        let points: [(String, CGFloat, CGFloat)] = [
+            ("left", -21, 0), ("right", 21, 0),
+            ("top", 0, -21), ("bottom", 0, 21)
+        ]
+        for (name, dx, dy) in points {
+            search.tap()
+            search.typeText("潮汐記憶")
+            expectValue(search, "潮汐記憶")
+            let clear = search.buttons.firstMatch
+            XCTAssertTrue(clear.waitForExistence(timeout: 5))
+            let frame = clear.frame
+            let tapPoint = clear.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                .withOffset(CGVector(dx: dx, dy: dy))
+            tapPoint.tap()
+            let empty = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "value == %@ OR value == %@", "", placeholder), object: search)
+            let waited = XCTWaiter.wait(for: [empty], timeout: 5)
+            let actual = search.value as? String ?? ""
+            let cleared = actual.isEmpty || actual == placeholder
+            observations.append([
+                "point": name, "offsetX": Double(dx), "offsetY": Double(dy),
+                "iconFrameX": Double(frame.minX), "iconFrameY": Double(frame.minY),
+                "iconFrameWidth": Double(frame.width), "iconFrameHeight": Double(frame.height),
+                "tapX": Double(frame.midX + dx), "tapY": Double(frame.midY + dy),
+                "queryAfterTap": actual, "cleared": cleared,
+                "waitCompleted": waited == .completed
+            ])
+            actions.append("Native search clear \(name) point at (\(frame.midX + dx), \(frame.midY + dy)); cleared=\(cleared); value=\(actual)")
+            capture("search-clear-boundary-" + name)
+            if !cleared {
+                clear.tap()
+                let centerClear = XCTNSPredicateExpectation(
+                    predicate: NSPredicate(format: "value == %@ OR value == %@", "", placeholder), object: search)
+                XCTAssertEqual(XCTWaiter.wait(for: [centerClear], timeout: 5), .completed)
+                actions.append("Cleared the remaining query by tapping the native clear icon center")
+            }
+        }
+        let data = try JSONSerialization.data(withJSONObject: observations, options: [.prettyPrinted, .sortedKeys])
+        let attachment = XCTAttachment(data: data, uniformTypeIdentifier: "public.json")
+        attachment.name = "native-search-clear-boundary-observations"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        if app.buttons["取消"].exists { app.buttons["取消"].tap() }
+        else if app.buttons["Cancel"].exists { app.buttons["Cancel"].tap() }
+        let visit = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "visit-row-")).firstMatch
+        XCTAssertTrue(visit.waitForExistence(timeout: 5))
+        visit.tap()
+        let work = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "work-row-")).firstMatch
+        scrollTo(work)
+        work.tap()
+        assertTitle(workTitle)
+        XCTAssertEqual(app.staticTexts["record-note"].label, workBody + draftContinuation + largeContinuation)
+        actions.append("Boundary measurements recorded as observed; original run06 native hit-area audit finding retained")
+    }
 }

@@ -59,3 +59,14 @@ No independent review was received before this work. Each change below follows t
 - Screenshot inspection confirms the new note-writing frame shows the insertion point in ordinary new-entry writing. In replacement editing, the normal Form placed the note frame lower (y=225.7 instead of y=182), allowing its bottom to overlap the keyboard toolbar. The enlarged replacement screenshot still left the final insertion point outside view despite the functional and audit pass.
 - The next source keeps the same native TextEditor, uses native body paragraph metrics, removes its Form row's extra vertical inset, and leaves additional space above the keyboard toolbar. Reading typography is unchanged. The existing captures exercise this repair.
 - Original run 05 logs, screenshots, automatic recordings, result bundles and data remain unchanged.
+
+
+## Run 06 — complete functional replay and two retained audit findings
+- Commit: 92500f44a15ec04e4386ced1f55ad928d7bffc03
+- GitHub Actions: https://github.com/susuky/productive-ui/actions/runs/47513746594
+- The complete authored journey reached every input, correction, draft interruption/resumption, sheet gesture, save/relaunch, search and return assertion. The normal sample and failed-write tests passed; the largest-system-text journey passed in 120.204 seconds. All 13 final-data comparisons passed.
+- The normal journey failed only its final unfiltered audit assertion. Findings: record-note may be clipped at larger text sizes, and the native searchable field's _UITextFieldClearButton has a reported 20-by-20 hit area.
+- The app-owned reading Text now receives its ideal vertical height. The original native clear-button finding remains intact; final verification records actual boundary-coordinate taps and whether each clears the query.
+- The actual AX5 keyboard screenshot still showed the Form preserving a lower row position after focus/metadata collapse: note y272.7, bottom538; keyboard toolbar begins at496. Normal new-entry note y167, bottom437. The same native TextEditor row now aligns to the Form's top on note focus and keyboard-safe-height changes.
+- Latest verification is limited to the remaining reading/keyboard risk and native clear-boundary measurement. It restores the actual run06 JSON, reads and scrolls to the end, repeats only the existing note's identical replacement to exercise the observed keyboard state, saves the unchanged complete text, and records native search-clear boundary outcomes.
+- Run06 remains the completed authored data-flow evidence. The final focused run does not recreate the exhibition/work or repeat the full draft and search lifecycle. Every original result and screenshot remains unchanged.

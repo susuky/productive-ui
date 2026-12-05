@@ -43,12 +43,12 @@ xcodebuild test \
   -project docs/studies/plain-brief-native/initial/project/Afterlight.xcodeproj \
   -scheme Afterlight \
   -destination 'platform=iOS Simulator,id=YOUR_AVAILABLE_UDID' \
-  -skip-testing:AfterlightUITests/AfterlightUITests/test30SystemDynamicType \
+  -only-testing:AfterlightUITests/AfterlightUITests/test00NativeSampleComposition -only-testing:AfterlightUITests/AfterlightUITests/test10AuthoredOfflineJourney -only-testing:AfterlightUITests/AfterlightUITests/test20ActualWriteFailureRetainsInput \
   -parallel-testing-enabled NO \
   CODE_SIGNING_ALLOWED=NO
 ```
 
-Then set the Simulator's system text size to `accessibility-extra-extra-extra-large` and run `test30SystemDynamicType` on the same installed app data. The complete recorded commands live in `project/ci-native.sh`. For the downloaded source package, use -project project/Afterlight.xcodeproj from its Afterlight folder.
+Then set the Simulator's system text size to `accessibility-extra-extra-extra-large` and run `test30SystemDynamicType` on the same installed app data. The full authored-workflow commands live in `project/ci-native.sh`. The final focused replay uses `project/ci-final-reading.sh` and restores the actual run 06 journal described in `tests/retained-run06-library.md`. For the downloaded source package, use -project project/Afterlight.xcodeproj from its Afterlight folder.
 
 ## What is stored
 
@@ -65,4 +65,5 @@ The tests use a separate `afterlight-testing.json` file. Their write-failure cas
 - `provenance.md`: sources and evidence methods.
 - `validation.md`: actual run outcomes and screenshot observations.
 - `FREEZE.md`: the first-delivery boundary and elapsed time.
-- `evidence/v08/plain-brief-native-initial/` at repository root: original native run artifacts, with large result bundles packaged as ZIP files.
+- `evidence/v08/plain-brief-native-initial/` at repository root: original native screenshots, action/audit attachments, logs, data, run history and artifact download records.
+- `integration-files.txt`: exact narrow file list for integration; large xcresult bundles and automatic recordings remain at the raw evidence locations.

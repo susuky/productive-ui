@@ -392,6 +392,7 @@ struct VisitScreen: View {
                             .font(.body).frame(minHeight: 44)
                     } else {
                         Text(visit.note).font(.body).lineSpacing(7).textSelection(.enabled)
+                            .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("record-note")
                     }
                     HStack(alignment: .firstTextBaseline) {
@@ -460,7 +461,8 @@ struct WorkScreen: View {
                         .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("record-title")
                     Divider().overlay(Ink.line)
                     Text(work.note.isEmpty ? "還沒有心得。" : work.note)
-                        .font(.body).lineSpacing(7).textSelection(.enabled).accessibilityIdentifier("record-note")
+                        .font(.body).lineSpacing(7).textSelection(.enabled)
+                        .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("record-note")
                     Text("已存於此 iPhone").font(.footnote).foregroundStyle(Ink.muted)
                 }.frame(maxWidth: .infinity, alignment: .leading).padding(24)
             }
@@ -492,101 +494,110 @@ struct WritingSheet: View {
     var body: some View {
         NavigationStack {
             GeometryReader { space in
-                Form {
-                    if focused != .note {
-                        Section {
-                            DisclosureGroup(isExpanded: $detailsExpanded) {
-                                VStack(alignment: .leading, spacing: 10) {
-                                    Text(draft.isWork ? "作品名稱" : "展覽名稱").font(.subheadline).foregroundStyle(Ink.muted)
-                                    TextField(draft.isWork ? "作品名稱" : "展覽名稱", text: $draft.title, axis: .vertical)
-                                        .font(.body.weight(.medium))
-                                        .focused($focused, equals: .title)
-                                        .accessibilityIdentifier("title-field")
-                                }.padding(.vertical, 7)
-                                VStack(alignment: .leading, spacing: 8) {
-                                    Text(draft.isWork ? "藝術家" : "地點").font(.subheadline).foregroundStyle(Ink.muted)
-                                    TextField(draft.isWork ? "藝術家" : "地點", text: $draft.place, axis: .vertical)
-                                        .focused($focused, equals: .place)
-                                        .accessibilityIdentifier("place-field")
-                                }.padding(.vertical, 4)
-                                if !draft.isWork {
-                                    DatePicker("看展日期", selection: $draft.date, displayedComponents: .date)
-                                        .accessibilityIdentifier("visit-date")
-                                }
-                            } label: {
-                                Text(draft.isWork ? "作品資料" : "展覽資料")
-                                    .accessibilityIdentifier("details-toggle")
-                            }
-                        }.listRowBackground(Ink.surface)
-                    }
-                    Section {
-                        TextEditor(text: $draft.note)
-                            .font(.body)
-                            .frame(height: focused == .note ? max(120, space.size.height - 88) : (textSize.isAccessibilitySize ? 380 : 300))
-                            .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
-                            .scrollContentBackground(.hidden)
-                            .focused($focused, equals: .note)
-                            .accessibilityLabel("心得").accessibilityIdentifier("note-field")
-                    } header: {
-                        if focused != .note { Text("心得").foregroundStyle(Ink.muted) }
-                    } footer: {
-                        if let error = store.writeError {
-                            VStack(alignment: .leading, spacing: 10) {
-                                Text(error).foregroundStyle(Color(red: 0.65, green: 0.19, blue: 0.14))
-                                    .accessibilityIdentifier("save-error")
-                                Button("重試儲存") { save() }.frame(minHeight: 44)
-                                    .accessibilityIdentifier("retry-save")
-                            }
-                        } else if focused != .note && store.journal.drafts.contains(where: { $0.id == draft.id }) {
-                            Text("草稿已存於此 iPhone").foregroundStyle(Ink.muted)
-                        }
-                    }
-                    .listRowBackground(Ink.surface)
-                }
-                .scrollContentBackground(.hidden).background(Ink.paper).foregroundStyle(Ink.dark)
-                .scrollDismissesKeyboard(.interactively)
-                .navigationTitle(draft.isWork ? "作品手記" : "展覽手記")
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button {
-                            if store.writeError != nil { store.remember(draft) }
-                            if store.writeError == nil { dismiss() }
-                        } label: { Image(systemName: "xmark") }
-                            .accessibilityLabel("稍後").accessibilityHint("保留草稿並關閉")
-                            .accessibilityIdentifier("close-editor")
-                    }
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button { save() } label: { Image(systemName: "checkmark") }
-                            .accessibilityLabel("儲存").accessibilityIdentifier("save-record")
-                    }
-                    ToolbarItemGroup(placement: .keyboard) {
-                        Menu {
-                            Button("捨棄草稿", role: .destructive) { showDiscard = true }
-                        } label: { Image(systemName: "ellipsis") }
-                            .accessibilityLabel("草稿選項")
+                ScrollViewReader { position in
+                    Form {
                         if focused != .note {
-                            Button {
-                                detailsExpanded = false
-                                focused = .note
-                            } label: {
-                                Label("寫心得", systemImage: "pencil.line")
-                                    .labelStyle(.iconOnly)
-                            }.accessibilityIdentifier("write-note")
+                            Section {
+                                DisclosureGroup(isExpanded: $detailsExpanded) {
+                                    VStack(alignment: .leading, spacing: 10) {
+                                        Text(draft.isWork ? "作品名稱" : "展覽名稱").font(.subheadline).foregroundStyle(Ink.muted)
+                                        TextField(draft.isWork ? "作品名稱" : "展覽名稱", text: $draft.title, axis: .vertical)
+                                            .font(.body.weight(.medium))
+                                            .focused($focused, equals: .title)
+                                            .accessibilityIdentifier("title-field")
+                                    }.padding(.vertical, 7)
+                                    VStack(alignment: .leading, spacing: 8) {
+                                        Text(draft.isWork ? "藝術家" : "地點").font(.subheadline).foregroundStyle(Ink.muted)
+                                        TextField(draft.isWork ? "藝術家" : "地點", text: $draft.place, axis: .vertical)
+                                            .focused($focused, equals: .place)
+                                            .accessibilityIdentifier("place-field")
+                                    }.padding(.vertical, 4)
+                                    if !draft.isWork {
+                                        DatePicker("看展日期", selection: $draft.date, displayedComponents: .date)
+                                            .accessibilityIdentifier("visit-date")
+                                    }
+                                } label: {
+                                    Text(draft.isWork ? "作品資料" : "展覽資料")
+                                        .accessibilityIdentifier("details-toggle")
+                                }
+                            }.listRowBackground(Ink.surface)
                         }
-                        Spacer()
-                        Button { focused = nil } label: { Image(systemName: "keyboard.chevron.compact.down") }
-                            .accessibilityLabel("收起鍵盤").accessibilityIdentifier("hide-keyboard")
+                        Section {
+                            TextEditor(text: $draft.note)
+                                .font(.body)
+                                .frame(height: focused == .note ? max(120, space.size.height - 88) : (textSize.isAccessibilitySize ? 380 : 300))
+                                .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
+                                .scrollContentBackground(.hidden)
+                                .focused($focused, equals: .note)
+                                .accessibilityLabel("心得").accessibilityIdentifier("note-field")
+                                .id("note-editor")
+                        } header: {
+                            if focused != .note { Text("心得").foregroundStyle(Ink.muted) }
+                        } footer: {
+                            if let error = store.writeError {
+                                VStack(alignment: .leading, spacing: 10) {
+                                    Text(error).foregroundStyle(Color(red: 0.65, green: 0.19, blue: 0.14))
+                                        .accessibilityIdentifier("save-error")
+                                    Button("重試儲存") { save() }.frame(minHeight: 44)
+                                        .accessibilityIdentifier("retry-save")
+                                }
+                            } else if focused != .note && store.journal.drafts.contains(where: { $0.id == draft.id }) {
+                                Text("草稿已存於此 iPhone").foregroundStyle(Ink.muted)
+                            }
+                        }
+                        .listRowBackground(Ink.surface)
+                    }
+                    .scrollContentBackground(.hidden).background(Ink.paper).foregroundStyle(Ink.dark)
+                    .scrollDismissesKeyboard(.interactively)
+                    .navigationTitle(draft.isWork ? "作品手記" : "展覽手記")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button {
+                                if store.writeError != nil { store.remember(draft) }
+                                if store.writeError == nil { dismiss() }
+                            } label: { Image(systemName: "xmark") }
+                                .accessibilityLabel("稍後").accessibilityHint("保留草稿並關閉")
+                                .accessibilityIdentifier("close-editor")
+                        }
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button { save() } label: { Image(systemName: "checkmark") }
+                                .accessibilityLabel("儲存").accessibilityIdentifier("save-record")
+                        }
+                        ToolbarItemGroup(placement: .keyboard) {
+                            Menu {
+                                Button("捨棄草稿", role: .destructive) { showDiscard = true }
+                            } label: { Image(systemName: "ellipsis") }
+                                .accessibilityLabel("草稿選項")
+                            if focused != .note {
+                                Button {
+                                    detailsExpanded = false
+                                    focused = .note
+                                } label: {
+                                    Label("寫心得", systemImage: "pencil.line")
+                                        .labelStyle(.iconOnly)
+                                }.accessibilityIdentifier("write-note")
+                            }
+                            Spacer()
+                            Button { focused = nil } label: { Image(systemName: "keyboard.chevron.compact.down") }
+                                .accessibilityLabel("收起鍵盤").accessibilityIdentifier("hide-keyboard")
+                        }
+                    }
+                    .confirmationDialog("捨棄這份草稿？", isPresented: $showDiscard, titleVisibility: .visible) {
+                        Button("捨棄草稿", role: .destructive) {
+                            if store.discard(draft) { dismiss() }
+                        }
+                        Button("繼續編輯", role: .cancel) { }
+                    }
+                    .interactiveDismissDisabled(store.writeError != nil)
+                    .onChange(of: draft) { _, value in store.remember(value) }
+                    .onChange(of: focused) { _, value in
+                        if value == .note { position.scrollTo("note-editor", anchor: .top) }
+                    }
+                    .onChange(of: space.size.height) { _, _ in
+                        if focused == .note { position.scrollTo("note-editor", anchor: .top) }
                     }
                 }
-                .confirmationDialog("捨棄這份草稿？", isPresented: $showDiscard, titleVisibility: .visible) {
-                    Button("捨棄草稿", role: .destructive) {
-                        if store.discard(draft) { dismiss() }
-                    }
-                    Button("繼續編輯", role: .cancel) { }
-                }
-                .interactiveDismissDisabled(store.writeError != nil)
-                .onChange(of: draft) { _, value in store.remember(value) }
             }
         }
     }
