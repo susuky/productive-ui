@@ -22,16 +22,13 @@ jobs:
         run: bash evidence/v08/native-cold-22-refinement2/harness/setup-build.sh
       - name: Observe delivered refinement 1 with new original records
         id: before
-        continue-on-error: true
         run: bash evidence/v08/native-cold-22-refinement2/harness/test-stage.sh before
       - name: Upgrade same native data and verify direct work retrieval
         id: after
         if: steps.before.outcome == 'success'
-        continue-on-error: true
         run: bash evidence/v08/native-cold-22-refinement2/harness/test-stage.sh after
       - name: Verify existing-work shortcut at largest accessibility text
         if: steps.after.outcome == 'success'
-        continue-on-error: true
         run: bash evidence/v08/native-cold-22-refinement2/harness/test-stage.sh after-largest
       - name: Close task-owned refinement 2 runtime
         if: always()

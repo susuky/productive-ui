@@ -40,8 +40,7 @@ stop_host() {
   rm -f "$OUT/host-pid.txt"
 }
 trap stop_host EXIT
-sleep 1
-curl -fsS http://127.0.0.1:8766/health > "$OUT/host-health.json"
+curl --retry 15 --retry-connrefused --retry-delay 1 --max-time 2 --retry-max-time 20 -fsS http://127.0.0.1:8766/health > "$OUT/host-health.json"
 set +e
 xcodebuild test-without-building -project "$SOURCE/project/Afterlight.xcodeproj" -scheme Afterlight -destination "platform=iOS Simulator,id=$SIM" -derivedDataPath "$BUILD" -parallel-testing-enabled NO "${SELECTORS[@]}" -test-timeouts-enabled YES -default-test-execution-time-allowance 360 -maximum-test-execution-time-allowance 600 -resultBundlePath "$OUT/Review.xcresult" CODE_SIGNING_ALLOWED=NO > "$OUT/test.log" 2>&1
 RESULT=$?
