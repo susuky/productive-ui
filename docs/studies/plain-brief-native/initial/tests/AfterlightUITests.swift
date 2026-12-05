@@ -89,7 +89,8 @@ import XCTest
     func save() {
         XCTAssertTrue(app.buttons["save-record"].isHittable)
         app.buttons["save-record"].tap()
-        XCTAssertTrue(app.buttons["edit-record"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.textViews["note-field"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["edit-record"].isHittable)
         actions.append("Save completed and returned to the selected record")
     }
     func goBack() {
@@ -97,7 +98,7 @@ import XCTest
     }
     func scrollTo(_ element: XCUIElement) {
         for _ in 0..<12 {
-            if element.isHittable { return }
+            if element.exists && element.isHittable { return }
             app.swipeUp()
         }
         XCTAssertTrue(element.isHittable)
@@ -158,12 +159,14 @@ import XCTest
         app.buttons["edit-record"].tap()
         XCTAssertEqual(field("note-field").value as? String, workBody + draftContinuation)
         capture("draft-resumed-after-relaunch")
-        let sheetBar = app.navigationBars.firstMatch
+        let sheetBar = app.navigationBars["作品手記"]
+        XCTAssertTrue(sheetBar.exists)
         sheetBar.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
             .press(forDuration: 0.2, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.88)))
-        XCTAssertTrue(app.buttons["edit-record"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.textViews["note-field"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["edit-record"].isHittable)
         XCTAssertEqual(app.buttons["edit-record"].label, "繼續寫")
-        actions.append("Dismissed the resumed native sheet with a downward drag")
+        actions.append("Dismissed the resumed native sheet with a downward drag; verified the editor no longer exists")
         capture("draft-after-swipe-dismissal")
         app.buttons["edit-record"].tap()
         XCTAssertEqual(field("note-field").value as? String, workBody + draftContinuation)
@@ -186,6 +189,7 @@ import XCTest
         let result = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "visit-row-")).firstMatch
         XCTAssertTrue(result.waitForExistence(timeout: 5))
         capture("find-by-work-prose")
+        try audit("active search results")
         result.tap()
         assertTitle(visitTitle)
         goBack()
@@ -220,11 +224,13 @@ import XCTest
         let retry = app.buttons["retry-save"]
         scrollTo(retry)
         capture("actual-write-error")
+        try audit("actual write-error editor")
         retry.tap()
         XCTAssertTrue(app.staticTexts["save-error"].exists)
         XCTAssertTrue(app.buttons["close-editor"].isHittable)
         XCTAssertTrue(app.buttons["save-record"].isHittable)
         actions.append("Data.write attempted an existing directory and failed; input remained; retry attempted the actual write again")
+        XCTAssertTrue(auditIssues.isEmpty, auditIssues.joined(separator: "\n"))
     }
     func test30SystemDynamicType() throws {
         launch()
@@ -236,6 +242,21 @@ import XCTest
         app.buttons["edit-record"].tap()
         capture("large-editor")
         XCTAssertEqual(field("note-field").value as? String, workBody + draftContinuation)
+        expandMetadata()
+        XCTAssertEqual(field("title-field").value as? String, workTitle)
+        capture("large-expanded-metadata")
+        let artistField = app.textFields["place-field"]
+        scrollTo(artistField)
+        XCTAssertEqual(field("place-field").value as? String, artist)
+        capture("large-metadata-artist")
+        try audit("large expanded work metadata")
+        let details = app.descendants(matching: .any).matching(identifier: "details-toggle").firstMatch
+        for _ in 0..<12 {
+            if details.exists && details.isHittable { break }
+            app.swipeDown()
+        }
+        XCTAssertTrue(details.isHittable)
+        details.tap()
         let note = field("note-field")
         scrollTo(note)
         note.tap()

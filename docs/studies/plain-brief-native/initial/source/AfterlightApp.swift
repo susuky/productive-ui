@@ -380,7 +380,7 @@ struct VisitScreen: View {
                 VStack(alignment: .leading, spacing: 24) {
                     Text(visit.date.formatted(.dateTime.year().month().day()))
                         .font(.subheadline.monospacedDigit()).foregroundStyle(Ink.muted)
-                    Text(visit.title).font(.system(textSize.isAccessibilitySize ? .title3 : .largeTitle, design: .serif).weight(.medium))
+                    Text(visit.title).font(.system(.title, design: .serif).weight(.medium))
                         .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("record-title")
                     if !visit.venue.isEmpty {
                         Text(visit.venue).font(.subheadline).foregroundStyle(Ink.muted)
@@ -456,7 +456,7 @@ struct WorkScreen: View {
                         Text(work.artist).font(.subheadline).foregroundStyle(Ink.muted)
                             .accessibilityIdentifier("record-place")
                     }
-                    Text(work.title).font(.system(textSize.isAccessibilitySize ? .title3 : .largeTitle, design: .serif).weight(.medium))
+                    Text(work.title).font(.system(.title, design: .serif).weight(.medium))
                         .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("record-title")
                     Divider().overlay(Ink.line)
                     Text(work.note.isEmpty ? "還沒有心得。" : work.note)
@@ -498,13 +498,13 @@ struct WritingSheet: View {
                             Text(draft.isWork ? "作品名稱" : "展覽名稱").font(.subheadline).foregroundStyle(Ink.muted)
                             TextField(draft.isWork ? "作品名稱" : "展覽名稱", text: $draft.title, axis: .vertical)
                                 .font(.body.weight(.medium))
-                                .lineLimit(1...6).focused($focused, equals: .title)
+                                .focused($focused, equals: .title)
                                 .accessibilityIdentifier("title-field")
                         }.padding(.vertical, 7)
                         VStack(alignment: .leading, spacing: 8) {
                             Text(draft.isWork ? "藝術家" : "地點").font(.subheadline).foregroundStyle(Ink.muted)
                             TextField(draft.isWork ? "藝術家" : "地點", text: $draft.place, axis: .vertical)
-                                .lineLimit(1...4).focused($focused, equals: .place)
+                                .focused($focused, equals: .place)
                                 .accessibilityIdentifier("place-field")
                         }.padding(.vertical, 4)
                         if !draft.isWork {

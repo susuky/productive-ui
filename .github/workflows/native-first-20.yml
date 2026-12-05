@@ -23,6 +23,7 @@ jobs:
             docs/studies/plain-brief-native/initial
           fetch-depth: 1
       - name: Build and operate native iPhone Simulator
+        timeout-minutes: 19
         run: bash docs/studies/plain-brief-native/initial/project/ci-native.sh
       - name: Preserve native evidence and simulator app
         if: always()

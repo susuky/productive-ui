@@ -4,7 +4,9 @@ A native iPhone exhibition journal built with SwiftUI. Start an exhibition, conn
 
 ## Use
 
-Tap **記下第一場展覽**. Add the exhibition name, place, visit date and your thoughts, then tap **儲存**. An exhibition's **＋** adds a work; **編輯** opens the complete record. **稍後** keeps changed text as a local draft, and **繼續寫** resumes it at the same record.
+Tap **記下第一場展覽**. Add the exhibition name, place, visit date and your thoughts, then tap the **checkmark** to save. An exhibition's **＋** adds a work; the **pencil** opens the complete record. Closing with **×** or dragging the sheet down keeps changed text as a local draft. The same pencil resumes that draft at the selected record.
+
+An existing record opens directly into its note. Expand **展覽資料** or **作品資料** to correct its name, place, artist or date. While entering those fields, the keyboard toolbar's pencil moves into the note.
 
 Search includes exhibition names, places, thoughts, work names and artists. Opening a result and returning preserves the query. Navigation resumes the last selected record when the app restarts.
 
@@ -46,7 +48,7 @@ xcodebuild test \
   CODE_SIGNING_ALLOWED=NO
 ```
 
-Then set the Simulator's system text size to `accessibility-extra-extra-extra-large` and run `test30SystemDynamicType` on the same installed app data. The complete recorded commands live in `project/ci-native.sh`.
+Then set the Simulator's system text size to `accessibility-extra-extra-extra-large` and run `test30SystemDynamicType` on the same installed app data. The complete recorded commands live in `project/ci-native.sh`. For the downloaded source package, use -project project/Afterlight.xcodeproj from its Afterlight folder.
 
 ## What is stored
 
@@ -63,4 +65,4 @@ The tests use a separate `afterlight-testing.json` file. Their write-failure cas
 - `provenance.md`: sources and evidence methods.
 - `validation.md`: actual run outcomes and screenshot observations.
 - `FREEZE.md`: the first-delivery boundary and elapsed time.
-- `evidence/v08/plain-brief-native-initial/` at repository root: untouched native run artifacts.
+- `evidence/v08/plain-brief-native-initial/` at repository root: original native run artifacts, with large result bundles packaged as ZIP files.

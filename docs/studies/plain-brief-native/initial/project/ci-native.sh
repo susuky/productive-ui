@@ -44,6 +44,9 @@ if [ -d "$RUNNER_TEMP/native20-build/Build/Products/Debug-iphonesimulator/Afterl
  CONTAINER=$(cat "$OUT/container-after-large.txt")
  if [ -f "$CONTAINER/Documents/afterlight-testing.json" ]; then cp "$CONTAINER/Documents/afterlight-testing.json" "$OUT/authored-library-final.json"; fi
 fi
+python3 "$BASE/tests/assert-library.py" "$OUT/authored-library-final.json" "$BASE/tests/authored-input.json" > "$OUT/data-fidelity.json" 2>&1
+DATA=$?
 date -u +"%Y-%m-%dT%H:%M:%SZ" > "$OUT/finished-utc.txt"
 if [ "$NORMAL" -ne 0 ]; then exit "$NORMAL"; fi
-exit "$LARGE"
+if [ "$LARGE" -ne 0 ]; then exit "$LARGE"; fi
+exit "$DATA"

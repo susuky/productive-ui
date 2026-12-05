@@ -24,3 +24,13 @@ No independent review was received before this work. Each change below follows t
 - Tests now terminate with the draft still open, resume it, dismiss the sheet by downward drag, reopen and save. The largest system text test authors an additional paragraph, saves and relaunches.
 - The second xcodebuild invocation reinstalls the app and may change its data-container URL. Evidence extraction now requests the current container after each invocation; it does not reuse the earlier path.
 - Simulator destination now explicitly uses the detected runner's arm64 architecture, avoiding an unnecessary x86_64 build.
+
+## Run 03 — full workflow completed, title scaling finding
+- Commit: 3e098b49554431c7a74a226ea6011c34e675f26c
+- GitHub Actions: https://github.com/susuky/productive-ui/actions/runs/47507503613
+- Result: native library/editor test passed; actual failed-write test passed. The authored journey and system-enlarged journey completed their functional assertions, then failed their final audit assertions.
+- Both remaining findings identify the reading screen's record-title Dynamic Type. Switching text roles at the accessibility-size boundary made the size progression discontinuous. The next source uses one native .title role across the entire system range.
+- Normal authored workflow ran 218.870 seconds. The largest system-text workflow ran 127.944 seconds. Original screenshots, data and actions are retained, including the completed search, draft recovery and enlarged note edit.
+- The gesture in this run did dismiss the sheet in the captured flow. The following test makes the foreground navigation bar explicit and verifies that the editor disappears, strengthening the same action proof.
+- Native simulator cold boot/data migration and test setup accounted for about seven minutes before the first test. The workflow keeps a 20-minute job cap, a 19-minute native step, and an always-run evidence upload.
+- Additional active search, failed-write and expanded large metadata audit checks are prepared for the final run; all reports remain unfiltered.

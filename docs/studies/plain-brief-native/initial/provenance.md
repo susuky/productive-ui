@@ -23,6 +23,7 @@
 | [Data.write](https://developer.apple.com/documentation/foundation/data/write(to:options:)) | Local persistence acknowledges the actual write. |
 | [Accessibility audits](https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app) | Audit each active screen. |
 | [performAccessibilityAudit](https://developer.apple.com/documentation/xcuiautomation/xcuiapplication/performaccessibilityaudit(for:_:)) | Execute native automated accessibility checks in UI tests. |
+| [waitForNonExistence](https://developer.apple.com/documentation/xcuiautomation/xcuielement/waitfornonexistence(timeout:)) | Confirm actual sheet disappearance after a gesture or successful save. |
 | [Audit types](https://developer.apple.com/documentation/xcuiautomation/xcuiaccessibilityaudittype) | Keep type, clipping, description, contrast and hit-area results explicit. |
 
 The official HIG's documented Mail typography example supplies the craft standard: content leads, metadata remains identifiable, and reading structure survives system text enlargement. Its image asset endpoints returned HTTP 404 in this environment, so no screenshot comparison against that reference is claimed. The two competing native app compositions are inspected from actual Simulator captures.
