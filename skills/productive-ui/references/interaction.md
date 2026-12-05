@@ -5,12 +5,14 @@
 For each important action, inspect the complete sequence:
 find the action, activate it, understand the response, see the result, and continue working.
 
-Keep the result next to the action when practical. A routine success can use the existing control or status and clear after acknowledgment; reserve persistent space for an unresolved error, recoverable draft or available Undo.
+Keep the result next to the action when practical. A routine success can use the existing control or status and clear after acknowledgment; reserve persistent space for an unresolved error, recoverable draft or available Undo. Clear a completed-operation notice when the person resumes input, so it cannot cover the new work. A later routine success must retain an available Undo.
 Use clear labels for state changes.
 Disable an action only when the reason is understandable and the next step is available.
 Avoid silently accepting input that will later be discarded.
 
 ## Editing in decision order
+
+When editing an existing record’s metadata, validate its active resource allocations and retain completed historical relationships. Exercise return, reassignment and a later note edit using the actual native records; unrelated historical associations should remain intact.
 
 Put the frequent choice before optional suggestions derived from it. Keep that choice and its completion control reachable on a small phone. Exercise an unfinished selection and an invalid value: availability and recommendations should describe the valid current state, without inviting a large secondary change while the primary decision is incomplete.
 
