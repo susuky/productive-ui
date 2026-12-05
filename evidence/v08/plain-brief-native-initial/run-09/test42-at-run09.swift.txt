@@ -1,0 +1,60 @@
+    func expectValue(_ target: XCUIElement, _ text: String) {
+        let valueUpdated = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == %@", text), object: target)
+        let result = XCTWaiter.wait(for: [valueUpdated], timeout: 15)
+        let actual = target.value as? String
+        if result != .completed {
+            let observation = XCTAttachment(string: "Expected:\n" + text + "\nActual native value:\n" + (actual ?? "<nil>"))
+            observation.name = "native-value-at-timeout"
+            observation.lifetime = .keepAlways
+            add(observation)
+        }
+        XCTAssertEqual(actual, text)
+        XCTAssertEqual(result, .completed,
+                       "The native input value must match the complete authored text")
+    }
+
+
+    func replaceThroughSelection(_ id: String, _ text: String) {
+        let target = field(id)
+        target.tap()
+        target.press(forDuration: 1.2)
+        let selectAll = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ OR label == %@", "全選", "Select All")).firstMatch
+        XCTAssertTrue(selectAll.waitForExistence(timeout: 4), "Native Select All")
+        selectAll.tap()
+        capture("native-text-selection-" + id)
+        target.typeText(text)
+        expectValue(target, text)
+        actions.append("Native Select All then typed " + id + ": " + text)
+    }
+
+
+    func save() {
+        XCTAssertTrue(app.buttons["save-record"].isHittable)
+        app.buttons["save-record"].tap()
+        XCTAssertTrue(app.textViews["note-field"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["edit-record"].isHittable)
+        actions.append("Save completed and returned to the selected record")
+    }
+
+
+    func test42FocusedNativeEditor() throws {
+        launch()
+        let expected = workBody + draftContinuation + largeContinuation
+        assertTitle(workTitle)
+        XCTAssertEqual(app.staticTexts["record-note"].label, expected)
+        app.buttons["edit-record"].tap()
+        XCTAssertEqual(field("note-field").value as? String, expected)
+        replaceThroughSelection("note-field", expected)
+        capture("final-editor-keyboard")
+        let noteBottom = field("note-field").frame.maxY
+        let toolbarTop = app.buttons["hide-keyboard"].frame.minY
+        actions.append("Keyboard geometry: note bottom \(noteBottom), toolbar top \(toolbarTop)")
+        XCTAssertTrue(app.buttons["save-record"].isHittable)
+        XCTAssertTrue(app.buttons["close-editor"].isHittable)
+        save()
+        XCTAssertEqual(app.staticTexts["record-note"].label, expected)
+        actions.append("Existing complete 485-character note replaced through native Select All and saved without content changes")
+        XCTAssertLessThanOrEqual(noteBottom, toolbarTop + 1, "The focused note must remain above the keyboard toolbar")
+    }
+

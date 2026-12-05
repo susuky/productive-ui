@@ -57,6 +57,12 @@ For a SwiftUI library, model selection by the record's stable ID. Use [Navigatio
 
 Render the same selected record in a wide iPad or Mac window and compact iPhone layout. Enlarge text until title and field labels wrap. Open the keyboard, edit, fail the actual save, retry, dismiss and return. The record, draft, current selection and meaningful focus must remain consistent. For icon-only actions, provide a content/action name with [accessibilityLabel](https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:)-1d7jv); use the control's existing trait for its role. Inspect the native rendering and VoiceOver route in the target runtime.
 
+### Keep native writing visible
+
+Type a long original note with the software keyboard open at the normal and largest supported accessibility text sizes. Capture immediately after typing and after the layout settles. The complete last line, native insertion point, selection and Save action should remain usable. Save, reopen and compare the stored note, then resume an unfinished draft after relaunch.
+
+When an editor moves under the keyboard, inspect the actual scrolling owner and its container height. In the operated [Afterlight case](https://susuky.github.io/productive-ui/studies/plain-brief-native/), a Form cell expanded around the editor at the largest text size; replacing that owner with a bounded ScrollView and VStack kept the native editor above the keyboard. Preserve system text roles and the user's selection while correcting the container. A temporary read-only native geometry probe can resolve a screenshot's ambiguous clipping; keep diagnostics outside the normal product flow.
+
 ## Android: respond to the current window
 
 Use the existing Material components and semantics. Android's [Compose defaults](https://developer.android.com/develop/ui/compose/accessibility/api-defaults) recommend 48 dp touch targets. Reserve layout space for expanded hit areas so neighboring controls remain distinct.

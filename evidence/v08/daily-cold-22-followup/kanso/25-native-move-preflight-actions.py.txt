@@ -1,0 +1,7 @@
+page.get_by_role('button',name='顯示全部內容',exact=True).click();page.wait_for_timeout(350)
+page.locator('summary[aria-label="白板檔案與操作"]').click()
+with page.expect_download() as d:page.get_by_role('button',name='白板 .excalidraw',exact=True).click()
+d.value.save_as(str(OUT/'25-before-native-move.excalidraw'))
+page.get_by_role('button',name='展開繪圖工具',exact=True).click();page.wait_for_timeout(350)
+emit(page.get_by_role('radio').evaluate_all('(els)=>els.map(e=>({label:e.getAttribute("aria-label"),title:e.getAttribute("title"),checked:e.checked,rect:e.getBoundingClientRect().toJSON()}))'))
+save('25-drawing-selection-before-move')

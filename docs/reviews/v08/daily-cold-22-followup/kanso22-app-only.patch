@@ -1,0 +1,35 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,3 +1,4 @@
++import { importableCanvasFile } from "./lib/nativeCanvasImport";
+ import "./components/note-list-order.css";
+ import KnowledgeDesk from "./components/KnowledgeDesk";
+ import NoteExportMenu from "./components/NoteExportMenu";
+@@ -1690,7 +1691,6 @@
+     if (!selectedFiles.length) return;
+     const targetNotebook = confirmation?.notebookId || (scope === "notebook" ? notebookId : defaultNotebook);
+     const form = new FormData();
+-    for (const file of selectedFiles) form.append("files", file, file.name);
+     form.append("notebook_id", targetNotebook);
+     if (confirmation) {
+       form.append("decisions", JSON.stringify(confirmation.decisions));
+@@ -1698,6 +1698,10 @@
+     }
+     setTransferFeedback({ title: confirmation ? "正在套用匯入選擇…" : "正在匯入 " + selectedFiles.length + " 個檔案…", pending: true });
+     try {
++      for (const file of selectedFiles) {
++        const upload = await importableCanvasFile(file);
++        form.append("files", upload, upload.name);
++      }
+       const response = await fetch("/api/import?metadata=1", { method: "POST", body: form });
+       const result: {
+         notes?: Note[];
+@@ -2881,7 +2885,7 @@
+           <ChevronDown size={15} />
+         </button>
+         <button className="nav-capture icon-button" title="快速記錄" aria-label="快速記錄" onClick={() => void openCapture()}>
+-          <SquarePen size={16} />
++          速記
+         </button>
+         {newMenu && (
+           <div className="new-note-menu" aria-label="新增文件" onKeyDown={(event) => {

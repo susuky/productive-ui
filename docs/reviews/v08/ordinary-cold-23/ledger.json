@@ -1,0 +1,267 @@
+{
+  "reviewer": "ordinary-cold-23",
+  "sealed_utc": "2026-12-05T15:09:42.342Z",
+  "phase": "UI-only",
+  "base": "http://127.0.0.1:5840",
+  "task_id": "579766e9a8504bb18264a85e25e4faff",
+  "cases": [
+    {
+      "product": "A",
+      "journey": "Empty → coffee draft → close/reload → offline short-height save → search → archive/Undo",
+      "result": "Passed",
+      "evidence": [
+        "a-empty",
+        "a-draft-restored",
+        "a-short-last-note",
+        "a-short-offline-saved",
+        "a-short-reloaded",
+        "a-search-found",
+        "a-archived",
+        "a-undo"
+      ]
+    },
+    {
+      "product": "A",
+      "journey": "Actual download → fresh context visible import → actual re-export",
+      "result": "All note fields and ID identical",
+      "evidence": [
+        "a-import-fresh-before",
+        "a-import-dialog",
+        "a-roundtrip-data.json",
+        "continuity-checks.json"
+      ]
+    },
+    {
+      "product": "P",
+      "journey": "Empty → course draft → reload → offline short-height creation → 2 confirmed + 1 waiting → cancel → Undo → cancel → promote",
+      "result": "Passed; full names, course note, enrolment notes and cancellation relation retained",
+      "evidence": [
+        "p-empty",
+        "p-draft-restored",
+        "p-short-course-last-input",
+        "p-short-offline-created",
+        "p-full-with-waitlist",
+        "p-cancel-confirm",
+        "p-cancel-undone",
+        "p-waitlist-promoted"
+      ]
+    },
+    {
+      "product": "P",
+      "journey": "Search student, navigate course list/detail, actual backup → fresh UI import → re-export",
+      "result": "Course and all 3 enrolment records identical, including IDs/status and cancellation metadata",
+      "evidence": [
+        "p-search-student",
+        "p-import-fresh-before",
+        "p-import-confirm",
+        "p-import-restored",
+        "p-roundtrip-data.json"
+      ]
+    },
+    {
+      "product": "G",
+      "journey": "Empty → borrower → inline create 3 equipment items → draft navigation/reload → offline short-height loan creation",
+      "result": "Passed; all original names and 3-paragraph loan note retained",
+      "evidence": [
+        "g-first-desktop",
+        "g-draft-navigation",
+        "g-draft-restored",
+        "g-short-last-input",
+        "g-short-offline-saved",
+        "g-loan-detail-visible"
+      ]
+    },
+    {
+      "product": "G",
+      "journey": "Return tripod only → Undo → return tripod → return other 2",
+      "result": "Passed; active count changed 3→2→3→2→0, history showed per-item return dates",
+      "evidence": [
+        "g-partial-return-before",
+        "g-partial-return-after",
+        "g-partial-undone",
+        "g-text2x-short-full-return",
+        "g-backup-menu",
+        "g-controlled-return-reloaded"
+      ]
+    },
+    {
+      "product": "G",
+      "journey": "Actual partial-state backup → fresh visible import → re-export",
+      "result": "Exact equipment IDs, loan ID, gearId relationships, returnedAt values and complete authored note retained",
+      "evidence": [
+        "g-import-fresh-before",
+        "g-import-confirm",
+        "g-import-restored",
+        "g-import-full-authored-detail",
+        "g-roundtrip-data.json"
+      ]
+    },
+    {
+      "product": "G",
+      "journey": "Controlled close/reopen after completed all-item return",
+      "result": "Passed; all 3 returned persisted. Earlier abnormal test-worker exit observation retained separately.",
+      "evidence": [
+        "controlled-close.json",
+        "g-controlled-reopen-history",
+        "controlled-reopen-results.json"
+      ]
+    },
+    {
+      "product": "H",
+      "journey": "Landing desktop/phone → actual workspace initial desktop/phone → empty new document → author 3 paragraphs → leave/return/reload → offline short save",
+      "result": "Passed; title and full body exact after controlled browser reopen",
+      "evidence": [
+        "h-first-desktop",
+        "h-first-phone",
+        "h-workspace-first-desktop",
+        "h-workspace-first-phone",
+        "h-new-document",
+        "h-document-draft-reload",
+        "h-short-last-paragraph",
+        "h-short-offline-saved",
+        "h-controlled-reopen-document"
+      ]
+    },
+    {
+      "product": "H",
+      "journey": "Reply draft → switch conversation → return/reload → 2× text short-height offline send → reload → search → archive/Undo",
+      "result": "Passed in original context; complete authored reply persisted through normal browser close/reopen",
+      "evidence": [
+        "h-reply-draft-reload",
+        "h-text2x-short-reply-last-input",
+        "h-text2x-short-reply-sent",
+        "h-reply-sent-reloaded",
+        "h-search-maya",
+        "h-archived",
+        "h-archive-undone",
+        "h-controlled-reopen-inbox"
+      ]
+    },
+    {
+      "product": "H",
+      "journey": "Analytics range/table → actual CSV download → 320 px horizontal scrolling",
+      "result": "7 CSV rows match visible 7-day table, Nov 25 missing metrics stay empty. Last column usable by horizontal scroll; date is clipped when scrolled right.",
+      "evidence": [
+        "h-analytics-seven-days",
+        "h-analytics-table",
+        "h-analytics-narrow",
+        "h-analytics-narrow-scrolled-right",
+        "downloads/h-analytics-seven-days-stillwork-demo-7-days.csv"
+      ]
+    },
+    {
+      "product": "H",
+      "journey": "Analytics 7-day Table → Documents → Analytics",
+      "result": "In-app return retained 7-day selection and Table view",
+      "evidence": [
+        "h-analytics-seven-before-switch",
+        "h-analytics-return-after-switch"
+      ]
+    },
+    {
+      "product": "H",
+      "journey": "Notes actual download → fresh visible import → re-export → Inbox inspection",
+      "result": "All 7 note records exactly equal, including authored id 7. Imported context has no authored reply and Maya remains Open. No inbox export/import appears in observed workspace options.",
+      "evidence": [
+        "h-import-fresh-before",
+        "h-import-confirm",
+        "h-import-restored",
+        "h-import-inbox-state",
+        "h-roundtrip-data.json",
+        "h-workspace-options"
+      ]
+    },
+    {
+      "product": "All",
+      "journey": "Desktop1440×900, tablet1024×768, phone390×844, phone320×568, short390×420",
+      "result": "All target sizes captured. Primary final inputs and completion actions operated in short height.",
+      "evidence": [
+        "a-active-desktop",
+        "a-active-tablet",
+        "a-active-phone",
+        "a-active-narrow-menu-closed",
+        "a-short-last-note",
+        "p-active-desktop",
+        "p-active-tablet",
+        "p-active-phone",
+        "p-active-narrow",
+        "p-short-course-last-input",
+        "g-active-desktop",
+        "g-active-tablet",
+        "g-active-phone",
+        "g-active-narrow",
+        "g-short-last-input",
+        "h-active-desktop",
+        "h-document-tablet",
+        "h-document-phone",
+        "h-document-narrow",
+        "h-short-last-paragraph"
+      ]
+    },
+    {
+      "product": "All",
+      "journey": "True 2× per-HTMLElement text, including HTML; numeric line-height 2×; re-snapshot new rendered states",
+      "result": "10 metric snapshots; every maximum measured font-size and numeric line-height error is 0. Short final input/completion operated for A/P/G/H.",
+      "evidence": [
+        "text-enlargement-summary.json",
+        "a-text2x-short-last-input",
+        "a-text2x-short-completed",
+        "p-text2x-short-last-input",
+        "p-text2x-short-completed",
+        "g-text2x-short-last-input",
+        "g-text2x-short-full-return",
+        "h-text2x-short-reply-last-input",
+        "h-text2x-short-reply-sent",
+        "h-text2x-short-document-saved"
+      ]
+    }
+  ],
+  "testObservationErrors": [
+    {
+      "command": "a-author-draft",
+      "error": "Visible 先放著 did not equal its accessible name; exact-role locator timed out.",
+      "resolution": "Used the actual visible text and confirmed form closure before reload; draft survived.",
+      "productDefect": false
+    },
+    {
+      "command": "a-short-offline-save",
+      "error": "Visible 儲存 had a longer accessible name; exact-role locator timed out.",
+      "resolution": "Clicked visible text, confirmed modal hidden, then reloaded.",
+      "productDefect": false
+    },
+    {
+      "command": "a-roundtrip-matrix",
+      "error": "Reviewer reopened the data menu and then tried to click an underlying edit action; menu intercepted pointer.",
+      "resolution": "Closed the menu visibly and waited for menu text hidden before clicking Edit.",
+      "productDefect": false
+    },
+    {
+      "command": "p-enrol-three",
+      "error": "Third enrolment button correctly changed from 確認報名 to 加入候補; stale locator timed out.",
+      "resolution": "Inspected current UI and clicked 加入候補.",
+      "productDefect": false
+    },
+    {
+      "command": "g-loan-detail",
+      "error": "Borrower button accessible name included context around the visible borrower name.",
+      "resolution": "Clicked the actual visible borrower text.",
+      "productDefect": false
+    },
+    {
+      "command": "g-download-import",
+      "error": "Exact visible-label assumption omitted the arrow. The reviewer helper had an unhandled pending download wait, causing Node exit 1.",
+      "resolution": "Original worker/results preserved. Corrected own helper to await event/action together, resumed same task/profile. Partial state after abnormal process exit recorded; normal reload and controlled browser-close/reopen all passed.",
+      "productDefect": false
+    },
+    {
+      "command": "h-analytics-range-export",
+      "error": "Export control accessible name was Export CSV. No pointer/key event reached the control in the failed attempt.",
+      "resolution": "Read rendered accessible name, clicked Export CSV, captured actual download.",
+      "productDefect": false
+    }
+  ],
+  "noProductSourceRead": true,
+  "noStorageWrites": true,
+  "noProductModifications": true,
+  "noStagingOrCommit": true
+}
