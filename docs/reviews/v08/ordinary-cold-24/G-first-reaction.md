@@ -1,0 +1,3 @@
+# G: immediate desktop reaction
+
+The camera-aperture mark, deep green and small yellow accent fit a practical lending ledger. The empty state asks one useful question, 借給誰, then offers 選擇器材; that is unusually clear for a first-time user. Three navigation choices expose current loans, owned equipment and history. The large empty canvas is calm but gives little sense of the finished daily workspace; visual refinement is plainer than the coffee notebook. This reaction precedes entry.

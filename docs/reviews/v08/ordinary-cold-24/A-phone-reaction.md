@@ -1,0 +1,1 @@
+The phone keeps the notebook identity and starts on a straightforward list. The primary record action stays visible; list entries are large enough to scan. The two filtering controls share one compact line.

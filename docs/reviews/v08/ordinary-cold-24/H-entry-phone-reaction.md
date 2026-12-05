@@ -1,0 +1,1 @@
+The phone hero preserves the bold editorial type, the proof-oriented link and the working preview. The installation command appears inside the first 844px view and an Install shortcut sits in the header. The actual workspace entry is lower on the page; I identified its native link without opening any measurement, review or source link.

@@ -1,0 +1,93 @@
+--- docs/studies/plain-brief-gear/refinement-6/app/app.js
++++ docs/studies/plain-brief-gear/refinement-7/app/app.js
+@@ -268,15 +268,15 @@
+   function openReturn(id) {
+     const l=loanById(id);if(!l)return;selectedLoan=id;
+     const waiting=activeItems(l), completed=l.items.filter(i=>i.returnedAt);
+-    const choices=waiting.map(i=>{const g=gearById(i.gearId);return '<div class="gear-choice"><input type="checkbox" id="return-'+esc(i.gearId)+'" name="return-gear" value="'+esc(i.gearId)+'" checked><label for="return-'+esc(i.gearId)+'">'+'<span class="choice-name">'+esc(g?.name||'器材')+'</span>'+(g?.note?'<small>'+esc(g.note)+'</small>':'')+'</label><span class="choice-kind">'+kindName(g?.kind)+'</span>'+((g?.name||'').length>28?'<button type="button" class="choice-expand" data-action="expand-choice" aria-expanded="false" aria-label="展開器材名稱">⌄</button>':'')+'</div>';}).join('');
++    const choices=waiting.map(i=>{const g=gearById(i.gearId);return '<div class="gear-choice"><input type="checkbox" id="return-'+esc(i.gearId)+'" name="return-gear" value="'+esc(i.gearId)+'"'+(waiting.length===1?' checked':'')+'><label for="return-'+esc(i.gearId)+'">'+'<span class="choice-name">'+esc(g?.name||'器材')+'</span>'+(g?.note?'<small>'+esc(g.note)+'</small>':'')+'</label><span class="choice-kind">'+kindName(g?.kind)+'</span>'+((g?.name||'').length>28?'<button type="button" class="choice-expand" data-action="expand-choice" aria-expanded="false" aria-label="展開器材名稱">⌄</button>':'')+'</div>';}).join('');
+     const already=completed.length?'<section class="received-history" aria-labelledby="received-title"><h3 id="received-title">先前已歸還</h3>'+completed.map(i=>'<p><span>'+checkIcon+esc(gearById(i.gearId)?.name||'器材')+'</span><time datetime="'+esc(i.returnedAt)+'">'+esc(fullDate(i.returnedAt))+'</time></p>').join('')+'</section>':'';
+     const note=l.note?'<section class="handoff-note" aria-labelledby="return-note-title"><h3 id="return-note-title">借用備註</h3><p>'+esc(l.note)+'</p></section>':'';
+-    const html=heading('記錄歸還')+'<form id="return-form" class="dialog-form"><div class="dialog-body return-body"><details class="return-borrower"><summary aria-label="展開或收起完整借用人"><span class="return-borrower-label">借用人</span><span class="return-borrower-name">'+esc(l.borrower)+'</span></summary></details><div class="return-work"><fieldset class="gear-choices"><legend>這次收到的器材</legend><div class="choice-list">'+choices+'</div></fieldset><div class="field"><label for="returned-at">歸還日期</label><input id="returned-at" type="date" value="'+today()+'" min="'+esc(l.borrowedAt)+'" max="'+today()+'" required></div>'+already+'</div>'+note+'</div><div class="dialog-footer">'+messageHTML+'<div class="dialog-actions"><button id="confirm-return" type="submit" class="button primary">確認歸還 '+waiting.length+' 件</button></div></div></form>';
++    const html=heading('記錄歸還')+'<form id="return-form" class="dialog-form"><div class="dialog-body return-body"><p class="return-borrower"><span class="return-borrower-name">'+esc(l.borrower)+'</span></p><div class="return-work"><fieldset class="gear-choices"><legend class="return-selection"><span>這次收到的器材</span>'+(waiting.length>1?'<button type="button" class="link-button" data-action="select-return-all">全選</button>':'')+'</legend><div class="choice-list">'+choices+'</div></fieldset><div class="field"><label for="returned-at">歸還日期</label><input id="returned-at" type="date" value="'+today()+'" min="'+esc(l.borrowedAt)+'" max="'+today()+'" required></div>'+already+'</div>'+note+'</div><div class="dialog-footer">'+messageHTML+'<div class="dialog-actions"><button id="confirm-return" type="submit" class="button primary">'+(waiting.length===1?'確認歸還 1 件':'確認歸還')+'</button></div></div></form>';
+     openModal(html,'return','input[name="return-gear"]');
+   }
+   function updateReturnCount() {
+     const button=$('#confirm-return');
+-    if(button){const n=$$('input[name="return-gear"]:checked').length;button.textContent=n?'確認歸還 '+n+' 件':'確認歸還';}
++    if(button){const n=$$('input[name="return-gear"]:checked').length;button.textContent=n?'確認歸還 '+n+' 件':'確認歸還';const all=$('[data-action="select-return-all"]');if(all)all.textContent=n===$$('input[name="return-gear"]').length?'清除':'全選';}
+   }
+   function submitReturn() {
+     const ids=$$('input[name="return-gear"]:checked').map(x=>x.value), date=$('#returned-at').value, l=loanById(selectedLoan);
+@@ -286,7 +286,7 @@
+     target.items.forEach(i=>{if(ids.includes(i.gearId))i.returnedAt=date;});
+     if(!saveData(next))return;
+     const remaining=activeItems(target).length;
+-    finish(remaining?'已記錄 '+l.borrower+' 歸還 '+ids.length+' 件，還有 '+remaining+' 件借出中':l.borrower+' 的 '+target.items.length+' 件器材已全數歸還');
++    finish(remaining?'已歸還 '+ids.length+' 件':'已全數歸還');
+   }
+   function openGear(id=null) {
+     const g=id?gearById(id):{name:'',kind:'camera',note:''}, holder=id?gearHolder(id):null;
+@@ -309,7 +309,7 @@
+     const payload={app:'jieguang',version:1,exportedAt:new Date().toISOString(),data};
+     const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}));
+     const a=document.createElement('a');a.href=url;a.download='jieguang-backup-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+-    showFeedback('備份已產生 · '+data.gear.length+' 件器材，'+data.loans.length+' 筆借用');
++    showFeedback('備份已產生 · '+data.gear.length+' 件器材，'+data.loans.length+' 筆借用',Boolean(lastUndo));
+   }
+   function validImport(p) {
+     const d=p?.data;
+@@ -369,6 +369,7 @@
+     if(action==='close-dialog')requestClose();
+     if(action==='detail')openDetail(id);
+     if(action==='return')openReturn(id);
++    if(action==='select-return-all'){const choices=$$('input[name="return-gear"]'),select=choices.some(x=>!x.checked);choices.forEach(x=>x.checked=select);updateReturnCount();}
+     if(action==='edit-loan')openBorrow({loanId:id});
+     if(action==='edit-gear')openGear(id);
+     if(action==='lend-gear')openBorrow({gearId:id});
+--- docs/studies/plain-brief-gear/refinement-6/app/styles.css
++++ docs/studies/plain-brief-gear/refinement-7/app/styles.css
+@@ -177,3 +177,35 @@
+  dialog[data-mode="return"] .dialog-footer{padding-top:12px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+  .return-borrower summary{gap:8px}
+ }
++
++/* Refinement 7: a handoff ledger with a clear object, person and next action. */
++.ledger-head{background:transparent;color:var(--muted);border-radius:0;border-bottom:1px solid var(--line);font-size:.875rem}
++.loan-row{border-left:3px solid #d5b253;padding-left:20px}
++.loan-row:not(:has([data-action="return"])){border-left-color:var(--line)}
++.object-link .gear-name{font-weight:650;font-size:1.125rem;line-height:1.55;color:#294d36}
++.object-link .gear-name+.gear-name{font-size:1rem;font-weight:500}
++.borrower-link{font-weight:450;font-size:1rem}
++.borrower-link::after{content:'詳情 ›';font-size:.875rem;font-weight:450;white-space:nowrap;text-decoration:underline;text-underline-offset:.2em}
++.gear-art{background:#f3e9c8;border-radius:4px}
++.feedback{flex-wrap:nowrap;align-items:center;gap:8px}
++.feedback>span{min-width:0;overflow-wrap:anywhere}
++.feedback .undo,.feedback .close-feedback{flex:none}
++.return-selection{width:100%;display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
++.return-selection .link-button{min-height:44px;padding:6px 4px;font-size:.875rem;text-decoration:underline;text-underline-offset:.2em}
++.return-work .choice-name{display:block;-webkit-line-clamp:unset;overflow:visible}
++.return-work .choice-expand{display:none}
++.return-borrower-name{white-space:normal;overflow:visible;overflow-wrap:anywhere}
++.return-borrower summary{align-items:flex-start}
++.return-borrower summary::after{display:none}
++@media(max-width:720px){
++ .loan-row{padding-left:12px}
++ .ledger{border-top:1px solid var(--line);border-radius:0}
++ .borrower-cell,.due-cell{padding-left:0}
++ .object-link .gear-name{font-size:1.0625rem}
++ .gear-info{gap:10px}
++ .feedback{padding-block:6px;margin-bottom:14px}
++}
++
++/* The full borrower name occupies the existing context line without a redundant label. */
++p.return-borrower{padding:8px 0;border-bottom:1px solid var(--line);line-height:1.5}
++p.return-borrower .return-borrower-name{display:block}
+--- docs/studies/plain-brief-gear/refinement-6/app/sw.js
++++ docs/studies/plain-brief-gear/refinement-7/app/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='jieguang-gear-refinement-6';
++const CACHE='jieguang-gear-refinement-7';
+ const ASSETS=['./','index.html','styles.css','app.js','icon.svg','manifest.webmanifest'];
+ self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));});
+ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));

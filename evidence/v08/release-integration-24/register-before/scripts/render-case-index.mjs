@@ -1,0 +1,42 @@
+import { chromium } from 'playwright';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { cases } from '../docs/cases/product-data.js';
+
+const origin=process.argv[2]||'http://127.0.0.1:5840';
+const path='docs/cases/index.html';
+const reportDir=process.argv[3]||'docs/reviews/v08/release-checks/current-15';
+const source=await readFile(path,'utf8');
+const head=source.match(/<head>[\s\S]*?<\/head>/)[0];
+const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const report={observedAt:new Date().toISOString(),origin};
+try {
+ const before=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:640}});
+ const beforePage=await before.newPage();await beforePage.goto(origin+'/cases/');
+ report.before={mainTextLength:(await beforePage.locator('main').innerText()).length,hasCurrentChange:await beforePage.locator('main').innerText().then(t=>t.includes(cases[0].changes[0]))};
+ await before.close();
+ const context=await browser.newContext({viewport:{width:1440,height:900}});
+ const page=await context.newPage();await page.goto(origin+'/cases/',{waitUntil:'networkidle'});
+ await page.locator('#after-image').evaluate(el=>el.decode());
+ let document=await page.content();
+ document=document.replace(/<head>[\s\S]*?<\/head>/,()=>head);
+ const fallback='<noscript><style>.product-controls{display:none}@media(max-width:700px){.product-heading,.product-heading h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none}.product-heading{padding:12px 0}}</style><h2>All case studies</h2><ul>'+cases.map(c=>'<li><a href="https://github.com/susuky/productive-ui/blob/main/docs/cases/'+c.report+'">'+escape(c.title)+'</a> — '+escape(c.task)+'</li>').join('')+'</ul><p>Enable JavaScript for the before-and-after controls. Every case report links its matching screenshots and actual replay.</p></noscript>';
+ document=document.replace(/<noscript>[\s\S]*?<\/noscript>/,()=>fallback);
+ await writeFile(path,document+'\n');
+ await context.close();
+ const after=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:640}});
+ const afterPage=await after.newPage();await afterPage.goto(origin+'/cases/');
+ const text=await afterPage.locator('main').innerText();
+ report.after={mainTextLength:text.length,hasCurrentChange:text.includes(cases[0].changes[0]),hasCurrentCheck:text.includes(cases[0].checks[0]),reportLink:await afterPage.locator('#report-link').getAttribute('href'),overflow:await afterPage.evaluate(()=>document.documentElement.scrollWidth>innerWidth)};
+ await after.close();
+ const interactive=await browser.newContext({viewport:{width:390,height:640}});
+ const live=await interactive.newPage();await live.goto(origin+'/cases/',{waitUntil:'networkidle'});
+ await live.locator('#product-select').selectOption('kanso');
+ await live.locator('#after-image').evaluate(el=>el.decode());
+ report.interactive={selected:await live.locator('#product-select').inputValue(),view:await live.locator('#view-select').inputValue(),image:await live.locator('#after-image').getAttribute('src')};
+ await interactive.close();
+ if(!report.after.hasCurrentChange||!report.after.hasCurrentCheck||report.after.overflow||report.interactive.selected!=='kanso')throw new Error('Static or interactive case publication failed.');
+} finally {await browser.close();}
+await mkdir(reportDir,{recursive:true});
+await writeFile(reportDir+'/static-case-render.json',JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify(report,null,2));

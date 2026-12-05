@@ -48,10 +48,10 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 | 產品 | 目前實作的改善 | 證據 |
 | --- | --- | --- |
-| Training Atlas | 儲存新增或已編輯的計畫組會保留未記錄狀態；Record 與行內還原保留數值與筆記，整堂、離線同步與全新登入讀回的計數一致。 | [日常流程與實際保存結果](docs/cases/products/atlas/v08/iteration-20/changes.md) |
-| Kanso | 目前筆記名稱留在原有手機工具列，放大文字與短螢幕寫作仍可辨識。長文、原生白板鏡頭及實際匯出各有操作紀錄。 | [書寫與手機導覽](docs/cases/products/kanso/v08/iteration-19/README.md) · [白板與匯出](docs/cases/products/kanso/v08/iteration-18/README.md) |
+| Training Atlas | 第 24 輪已部署：長標題卡片 611→406 px；最後一筆恢復讀值標示日期，記錄一組後仍可直接加組。 | [日常流程、前後對照與保存結果](docs/cases/products/atlas/v08/iteration-24/changes.md) |
+| Kanso | 第 23 輪已部署：320 px 長標題由 350→59 px，文字放大時 1,400→119 px；完整標題、文件選取與原生白板資料保留。 | [寫作、導覽與原生檔案實測](docs/cases/products/kanso/v08/iteration-23/README.md) |
 | Squoosh | 透明 PNG 預設使用無損 WebP，實際下載 7,544 bytes 並完整保留 alpha；使用者明確選擇的格式優先。先前的控制項、過期下載與錯誤復原紀錄持續保留。 | [比較實際畫面](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、160 組前後對比](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、189 組前後對比](https://susuky.github.io/productive-ui/cases/) |
 
 紀錄包含程式差異、真實瀏覽器操作、失敗追查、實際下載與比較條件。Atlas、Kanso 的公開證據使用虛構帳號；正式部署保留既有使用者資料。
 

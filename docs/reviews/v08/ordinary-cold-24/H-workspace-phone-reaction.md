@@ -1,0 +1,1 @@
+The phone starts with the conversation list and a compact section switcher. Search and status filter share one line. Seven-plus items fit without reducing text to tiny sizes; selecting a message is the obvious next step. Documents and Analytics move behind the Inbox section control, a reasonable tradeoff at this width.

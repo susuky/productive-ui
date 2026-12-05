@@ -18,6 +18,7 @@ try {
  const context=await browser.newContext({viewport:{width:1440,height:900}});
  const page=await context.newPage();await page.goto(origin+'/cases/',{waitUntil:'networkidle'});
  await page.locator('#after-image').evaluate(el=>el.decode());
+ await page.locator('#full-size-link').evaluate(el=>el.setAttribute('href',document.querySelector('#after-image').getAttribute('src')));
  let document=await page.content();
  document=document.replace(/<head>[\s\S]*?<\/head>/,()=>head);
  const fallback='<noscript><style>.product-controls{display:none}@media(max-width:700px){.product-heading,.product-heading h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none}.product-heading{padding:12px 0}}</style><h2>All case studies</h2><ul>'+cases.map(c=>'<li><a href="https://github.com/susuky/productive-ui/blob/main/docs/cases/'+c.report+'">'+escape(c.title)+'</a> — '+escape(c.task)+'</li>').join('')+'</ul><p>Enable JavaScript for the before-and-after controls. Every case report links its matching screenshots and actual replay.</p></noscript>';

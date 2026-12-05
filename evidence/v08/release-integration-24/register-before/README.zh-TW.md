@@ -1,0 +1,101 @@
+# Productive UI
+
+**能夠自主進化產品體驗的設計工程師 Skill。用日常語言描述需求，直接做出有辨識度、能完成真實任務的介面，再透過實際使用持續改進。**
+
+適用 Codex、Claude Code、Cursor，以及支援 Skills 的 coding agents。
+
+[直接操作作品](https://susuky.github.io/productive-ui/) · [English](README.md) · [安裝](https://susuky.github.io/productive-ui/install/) · [前後對比](https://susuky.github.io/productive-ui/cases/) · [獨立評審紀錄](docs/reviews/v08/README.md)
+
+[![Margin：Productive UI 製作的原創書封與可操作書店](docs/assets/margin-v08-feature.jpg)](https://susuky.github.io/productive-ui/studies/margin/)
+
+## 安裝
+
+使用 Node.js **22.20 以上**及 [Skills CLI](https://github.com/vercel-labs/skills)：
+
+~~~bash
+npx skills add "susuky/productive-ui#skill" --skill productive-ui
+~~~
+
+安裝分支只包含正式 Skill 與授權。作品、benchmark 與歷次評審保留在本 repo。
+
+接著用自己的話交代需求：
+
+> 用 $productive-ui 做一個咖啡品飲筆記。我想記住豆子、風味與配方，找回值得再喝的那杯，手機上也要好用。設計由妳決定。
+
+> 用 $productive-ui 把這個每天使用的工具做得更好看、更順手。原本資料與操作都要保留。
+
+> 這個產品已經很好。用 $productive-ui 找下一個值得改善的地方，實作並確認原本的工作都還在。
+
+Agent 會選視覺方向、完成主要流程、實際操作，再修正最影響體驗的地方。使用者交代產品目的；設計與工程決策由 Skill 引導完成。
+
+## 三個普通需求，三個可操作成品
+
+三位獨立 fresh-context builder 收到同一份凍結 Skill 與日常需求。原始輸入、候選構圖、第一份成品、失敗紀錄與實際時間全部保留；後續依冷審改善的版本另有原始碼與測量。
+
+| 起點 | 成品 | 可以直接試的事 |
+| --- | --- | --- |
+| 一個想法 | [回甘咖啡筆記](https://susuky.github.io/productive-ui/apps/coffee-notes/) | 記一杯、搜尋風味、沿用配方寫新紀錄、保留草稿、匯出筆記。 |
+| 日常工具 | [Release queue](https://susuky.github.io/productive-ui/apps/release-queue/) | 在列表直接指派、保留尚未儲存的工作、篩選、封存／復原與下載真實 CSV。 |
+| 已經不錯的產品 | [MEND 志工排班](https://susuky.github.io/productive-ui/apps/mend/) | 一次處理志工重疊與另一場的接班人，一次儲存，也能一次 Undo 還原。 |
+
+[看原始需求與前後對比](https://susuky.github.io/productive-ui/studies/current-input/) · [原始執行紀錄](docs/studies/current-input/README.md) · [後續實測改善](docs/studies/current-input/refinement-5-evidence/README.md)
+
+技術說明也有可繼續編輯的交付：[Document Reader 架構圖](https://susuky.github.io/productive-ui/studies/editable-diagram/) 包含原生 Excalidraw、SVG 與手機預覽，並保留實際編輯、儲存、重載的證據。
+
+新版 queue 通過原本的共同任務 evaluator **11/11**。390px 視窗放大文字後，頁面由原本溢出的 **545px 收回 390px**。MEND 六場排班在桌面首屏的底部由 **y1015 提前至 y877**；尚未儲存的編輯在關閉、重新整理後仍可繼續。
+
+## 真實產品，持續改進
+
+| 產品 | 目前實作的改善 | 證據 |
+| --- | --- | --- |
+| Training Atlas | 儲存新增或已編輯的計畫組會保留未記錄狀態；Record 與行內還原保留數值與筆記，整堂、離線同步與全新登入讀回的計數一致。 | [日常流程與實際保存結果](docs/cases/products/atlas/v08/iteration-20/changes.md) |
+| Kanso | 目前筆記名稱留在原有手機工具列，放大文字與短螢幕寫作仍可辨識。長文、原生白板鏡頭及實際匯出各有操作紀錄。 | [書寫與手機導覽](docs/cases/products/kanso/v08/iteration-19/README.md) · [白板與匯出](docs/cases/products/kanso/v08/iteration-18/README.md) |
+| Squoosh | 透明 PNG 預設使用無損 WebP，實際下載 7,544 bytes 並完整保留 alpha；使用者明確選擇的格式優先。先前的控制項、過期下載與錯誤復原紀錄持續保留。 | [比較實際畫面](https://susuky.github.io/productive-ui/studies/squoosh/) |
+| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、160 組前後對比](https://susuky.github.io/productive-ui/cases/) |
+
+紀錄包含程式差異、真實瀏覽器操作、失敗追查、實際下載與比較條件。Atlas、Kanso 的公開證據使用虛構帳號；正式部署保留既有使用者資料。
+
+## 工作方式
+
+1. **先使用產品。**確認誰要完成什麼、第一個有效動作、完成結果、裝置與必須留下的工作。
+2. **決定視覺方向。**用相同內容比較實質不同的構圖，建立相關的高品質參照。
+3. **完成整段流程。**接好資料、控制、保存、失敗恢復與返回路徑。
+4. **檢查實際畫面。**同時看桌面、手機與正在工作的狀態，測文字放大、部分完成與中途離開。
+5. **依證據繼續改善。**留下能改善任務與構圖、也保住原有優點的修改。
+
+核心保持精簡，依決策讀取視覺方向、字體、色彩、版面、互動、動態、設計系統、平台慣例、圖表、圖解、無障礙、前端工程、精修與評估章節。附帶的畫面稽核與空間測量工具支援實際瀏覽器檢查。
+
+[閱讀正式 Skill](skills/productive-ui/SKILL.md)
+
+## 處理現有圖與正在使用的介面
+
+| 任務 | 安裝內含的工作流與實測 |
+| --- | --- |
+| 重新整理既有圖解 | [多頁 draw.io、embedded SVG／PNG](docs/studies/source-import/README.md) → 可讀文件與16:9 SVG／PNG投影片；[原生編輯、Undo、儲存與全新重開](docs/reviews/v08/release-checks/native-import-18/README.md)。 |
+| 指向正在使用的介面 | [畫面選取與實際版面比較](docs/studies/live-selection/README.md) → 接受後修改原始碼、重載，保留三筆紀錄與1,057字元草稿。 |
+| 在 CI 檢查預覽 | [畫面 audit CLI](skills/productive-ui/references/measure.md) → JSON／SARIF、明確 exit status 與實際瀏覽器發現。 |
+| 採用目前的瀏覽器做法 | [平台工作流](skills/productive-ui/references/platforms.md) → 依實作需要搜尋並讀取官方指引。 |
+
+## 競品比較與獨立判斷
+
+原始 benchmark 登錄 **11 組 × 3 次**：Productive UI、無 Skill 基線，以及使用者列出的九個替代方案。保留 30 份成品與 3 次 Stitch 相依服務不可用的嘗試。所有組別使用相同任務與 evaluator；後續重試與優化分開記錄。
+
+[操作 benchmark](https://susuky.github.io/productive-ui/arena/) · [比較方法與結果](https://susuky.github.io/productive-ui/compare/)
+
+Fresh-context reviewer 先操作成品，再讀實作說明。原始分數與扣分原因始終對應當時的版本。評審紀錄直接回答三個驗收問題：是否只保留這個 Skill、普通需求能否做出世界級 UIUX，以及能否自主改進產品體驗。
+
+[完整獨立評審紀錄](docs/reviews/v08/README.md)
+
+## 搜尋與 AI 發現性
+
+公開網站提供初始 HTML、明確產品身分、安裝方法、原始證據、各頁 canonical／社群 metadata、結構化資料與 sitemap。正式 HTTP 回應和實際搜尋觀察分開記錄。
+
+這次實作也產出獨立的 [AI Discoverability repo](https://github.com/susuky/ai-discoverability)，把傳統 SEO、GEO、LLMO 的檢查、實作、正式網站驗證與搜尋重測做成可重用 Skill。
+
+[Productive UI 正式網站驗證](docs/discoverability/README.md)
+
+## 參與改善
+
+提供具體任務、目前產品或最小重現案例，以及可觀察的改善。前後使用相同條件比較，保留真實結果、原始失敗與獨立評分。
+
+[MIT](LICENSE) · [susuky](https://github.com/susuky)

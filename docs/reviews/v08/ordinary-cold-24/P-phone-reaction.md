@@ -1,0 +1,1 @@
+At phone size the selected roster stays foregrounded with a compact 課程 back action, and the table becomes individual student rows. The line of status chips remains readable. I can see why the roster is the main workspace.
