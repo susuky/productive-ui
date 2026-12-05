@@ -3,10 +3,11 @@ import {createRequire} from 'node:module';
 import {mkdir, writeFile} from 'node:fs/promises';
 import {resolve, dirname} from 'node:path';
 import {auditInterface} from './audit-interface.mjs';
+import {enlargeText, observeEnlargedText} from './text-enlargement.mjs';
 
 const options = {viewport: '1440x900', 'text-scale': '1', format: 'json', root: 'body'};
 let browser, report, exitCode = 1;
-const usage = 'node audit-page.mjs URL [--viewport 390x480] [--text-scale 2] [--root SELECTOR] [--format json|sarif] [--out FILE]';
+const usage = 'node audit-page.mjs URL [--viewport 390x480] [--text-scale 2] [--root SELECTOR] [--ready SELECTOR] [--after-click SELECTOR] [--format json|sarif] [--out FILE]';
 try {
   const args = process.argv.slice(2);
   if (args.includes('--help')) { console.log(usage); process.exit(0); }
@@ -17,7 +18,7 @@ try {
       options.url = arg;
     } else {
       const [key, inline] = arg.slice(2).split(/=(.*)/s);
-      if (!['viewport','text-scale','format','root','out'].includes(key)) throw new Error('Unknown option: --' + key);
+      if (!['viewport','text-scale','format','root','ready','after-click','out'].includes(key)) throw new Error('Unknown option: --' + key);
       const value = inline ?? args[++i];
       if (!value || value.startsWith('--')) throw new Error('Missing value: --' + key);
       options[key] = value;
@@ -39,20 +40,27 @@ try {
   page.on('pageerror', error => pageErrors.push(error.message));
   const response = await page.goto(options.url, {waitUntil: 'load'});
   if (!response || !response.ok()) throw new Error('Preview response: ' + (response?.status() ?? 'none'));
+  if (options.ready) await page.locator(options.ready).waitFor({state: 'visible'});
   await page.evaluate(async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); await new Promise(requestAnimationFrame); });
-  if (scale !== 1) await page.evaluate(factor => {
-    const sizes = [...document.querySelectorAll('body, body *')].map(el => {
-      const style = getComputedStyle(el);
-      return [el, parseFloat(style.fontSize), parseFloat(style.lineHeight)];
-    });
-    for (const [el, size, lineHeight] of sizes) {
-      if (Number.isFinite(size)) el.style.setProperty('font-size', size * factor + 'px', 'important');
-      if (Number.isFinite(lineHeight)) el.style.setProperty('line-height', lineHeight * factor + 'px', 'important');
-    }
-  }, scale);
+  const textMeasurements = [];
+  if (scale !== 1) textMeasurements.push(await page.evaluate(enlargeText, scale));
+  if (options['after-click']) {
+    await page.locator(options['after-click']).click();
+    if (scale !== 1) textMeasurements.push(await page.evaluate(observeEnlargedText, 'after-click'));
+  }
   const result = await page.evaluate(auditInterface, {root: options.root});
   result.findings.push(...pageErrors.map(message => ({rule: 'page-error', message})));
-  report = {executionSuccessful: true, url: page.url(), textScale: scale, ...result};
+  for (const observed of textMeasurements) {
+    if (observed.fontMismatchCount || observed.numericLineHeightMismatchCount)
+      result.findings.push({rule: 'text-scale-mismatch', observation: observed.label,
+        fontMismatches: observed.fontMismatchCount, lineHeightMismatches: observed.numericLineHeightMismatchCount});
+    if (observed.addedCount) result.findings.push({rule: 'text-scale-unmeasured', observation: observed.label,
+      addedElements: observed.addedCount, message: 'New elements appeared after the original snapshot. Their original/requested values are unknown; inspect this observation before taking a fresh snapshot.'});
+    if (observed.appearanceMismatchCount) result.findings.push({rule: 'text-scale-appearance-change',
+      observation: observed.label, elements: observed.appearanceMismatchCount});
+    if (!observed.settled || !observed.originalSettled) result.findings.push({rule: 'text-scale-unsettled', observation: observed.label});
+  }
+  report = {executionSuccessful: true, url: page.url(), textScale: scale, textMeasurements, afterClick: options['after-click'] ?? null, ...result};
   exitCode = result.findings.length ? 2 : 0;
 } catch (error) {
   report = {executionSuccessful: false, url: options.url ?? null, error: error.message};
@@ -79,7 +87,7 @@ function sarif(value) {
         locations: value.url ? [{physicalLocation: {artifactLocation: {uri: value.url}}}] : [],
         properties: finding
       })),
-      properties: {viewport: value.viewport, textScale: value.textScale, observed: value.observed, manual: value.manual ?? []}
+      properties: {viewport: value.viewport, textScale: value.textScale, textMeasurements: value.textMeasurements, afterClick: value.afterClick, observed: value.observed, manual: value.manual ?? []}
     }]
   };
 }

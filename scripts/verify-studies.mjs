@@ -121,7 +121,10 @@ try {
       } finally { await context.close(); }
     };
     const audit = async (page, state, root = 'body') => {
-      result.audits.push({ state, root, ...await page.evaluate(auditInterface, { root }) });
+      await page.locator(root).evaluateAll(elements => Promise.all(elements.flatMap(element => element.getAnimations()).map(animation => animation.finished)));
+      const observed = await page.evaluate(auditInterface, { root });
+      assert(observed.observed.textNodes > 0 && observed.observed.controls > 0, `${state}: rendered audit must observe actual text and controls`);
+      result.audits.push({ state, root, ...observed });
     };
     const shot = (page, state, fullPage = false) => page.screenshot({ path: resolve(repo, evidence, prefix + '-' + state + '.png'), fullPage });
     const check = async (id, name, fn) => {
@@ -284,6 +287,34 @@ try {
 
 
     if (candidate.name === 'refined' || candidate.path === 'docs/studies/margin') {
+      await check('dialog-reopen-feedback', 'Deferred native close keeps feedback in a reopened dialog', async () => {
+        await withPage(desktop, async page => {
+          const title = books[0][0];
+          await cardAction(page, 'Save', title).click();
+          await titleButton(page, title).click();
+          await page.getByRole('dialog').getByRole('button', { name: 'Remove from reading list', exact: true }).click();
+          await listCount(page, 0);
+          const observation = await page.evaluate(async () => {
+            const dialog = document.getElementById('book-dialog');
+            let reopenedWhenCloseArrived = false;
+            await new Promise(resolve => {
+              dialog.addEventListener('close', () => {
+                reopenedWhenCloseArrived = dialog.open;
+                setTimeout(resolve, 0);
+              }, { once: true });
+              dialog.close();
+              dialog.showModal();
+            });
+            return { reopenedWhenCloseArrived, open: dialog.open, feedbackInside: dialog.contains(document.getElementById('toast')) };
+          });
+          assert.deepEqual(observation, { reopenedWhenCloseArrived: true, open: true, feedbackInside: true });
+          await page.getByRole('button', { name: 'Undo', exact: true }).focus();
+          await page.keyboard.press('Enter');
+          await listCount(page, 1);
+          await page.reload();
+          await listCount(page, 1);
+        });
+      });
       await check('revisit-review', 'Restore a filtered visit and review saved books without closing', async () => {
         for (const viewport of [desktop, narrow]) await withPage(viewport, async (page, context) => {
           const saved = [books[0][0], books[1][0], lighthouse, books[5][0]];

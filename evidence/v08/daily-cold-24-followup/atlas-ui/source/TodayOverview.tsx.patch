@@ -1,0 +1,13 @@
+--- apps/web/src/components/TodayOverview.tsx
++++ apps/web/src/components/TodayOverview.tsx
+@@ -129,8 +129,8 @@
+                 </a></div></section></OverviewBlock>;
+             })}
+         <OverviewBlock blockId="quick" title={c("快速記錄","Quick actions","クイック操作")} width={6}><nav className="today-quick" aria-label={c('快速記錄','Quick actions','クイック操作')}>
+-            <a href={'#/nutrition?date='+date}><Icon name="nutrition" size={20}/><strong>{c('記飲食','Log food','食事を記録')}</strong></a>
+-            <button type="button" onClick={()=>ctx.modal(c('身體狀態','Check-in','体調'),<BodyJournalForm ctx={ctx} row={journal||undefined} defaultDate={date}/>)}><Icon name="journal" size={20}/><strong>{journal?c('更新身體狀態','Update check-in','体調を更新'):c('記身體狀態','Log how you feel','体調を記録')}</strong></button>
++            <a href={'#/nutrition?date='+date}><Icon name="nutrition" size={20}/><strong>{c('飲食','Food','食事')}</strong></a>
++            <button type="button" onClick={()=>ctx.modal(c('身體狀態','Check-in','体調'),<BodyJournalForm ctx={ctx} row={journal||undefined} defaultDate={date}/>)}><Icon name="journal" size={20}/><strong>{c('體感','Check-in','体調')}</strong></button>
+             <div className="today-quick-grip"><a href={'#/body/grip?date='+date} aria-label={c('握力趨勢與紀錄','Grip history and trends','握力の推移と記録')}><strong title={selected.includes('grip_strength')&&dailyGrip?gripValue(dailyGrip.leftKg)+' / '+gripValue(dailyGrip.rightKg)+' '+gripUnit:undefined}>{c('握力','Grip','握力')}</strong></a><Button kind="text" icon disabled={gripBusy} aria-label={c('記錄握力','Record grip','握力を記録')} onClick={()=>void openGrip()}><Icon name="plus" size={18}/></Button></div>
+         </nav></OverviewBlock>
+         <OverviewBlock blockId="energy" title={c("活動與飲食","Activity and food","活動と食事")} width={6}><section className="today-energy" aria-label={c('每日活動與飲食','Daily activity & food','毎日の活動と食事')}>

@@ -1,0 +1,15 @@
+--- existing-training-completion.browser.py
++++ private-copy-training-completion.browser.py
+@@ -228,10 +228,10 @@
+         sync(page)
+         page.reload()
+         expect(page.get_by_role("button", name="查看活動", exact=True)).to_be_visible()
+-        expect(page.get_by_role("button", name="儲存訓練", exact=True)).to_be_enabled()
++        expect(page.locator('[data-ux-action="save_workout"]')).to_be_enabled()
+         before = next(row for row in records(page, "activities") if row["id"] == activity)
+         fill_set(page, 75, 8)
+-        page.get_by_role("button", name="儲存訓練", exact=True).click()
++        page.locator('[data-ux-action="save_workout"]').click()
+         expect(page.locator(".workout-editor")).to_have_count(0)
+         sync(page)
+         stored = snapshot(page, session)

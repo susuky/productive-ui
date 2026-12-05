@@ -24,6 +24,19 @@ Check selected and hovered surfaces as well as the default state. Keep target hi
 
 Open a disclosure, menu or editor through its normal visible control before measuring actions inside it. Keep its closed and opened states explicit in the record. For text enlargement, record the actual computed title, body and control font sizes after the page settles and after a rerender. Use the browser or platform setting when available; when a temporary CSS test is needed, preserve native control appearance and verify that the intended text actually reached 200%. Keep ordinary zoom, viewport changes and text-only enlargement as separate observations.
 
+Use [text-enlargement.mjs](../scripts/text-enlargement.mjs) for controlled browser measurements. It captures every HTMLElement, including HTML and HEAD, and records original/requested/actual font size, numeric line height and native appearance. Nonnumeric line heights remain explicit. Its constructed stylesheet avoids turning a measurement into authored formatting in rich-text editors.
+
+```js
+const initial = await page.evaluate(enlargeText, 2);
+await page.getByRole('button', { name: 'Outline' }).click();
+const rerendered = await page.evaluate(observeEnlargedText, 'outline-open');
+// Save rerendered before measuring the newly rendered state.
+const current = await page.evaluate(enlargeText, 2);
+await page.evaluate(restoreText);
+```
+
+Import these functions from the linked helper. Treat newly added nodes as unmeasured until their original state is captured; keep the first incomplete observation. The CLI provides the same measurement through `--text-scale 2 --ready SELECTOR --after-click SELECTOR` and emits `text-scale-unmeasured` for newly rendered elements.
+
 Sources: [contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), [target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), [resize text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html), [reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow).
 
 ## Browser audit recipe

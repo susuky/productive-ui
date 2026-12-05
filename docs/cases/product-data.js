@@ -2,11 +2,251 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "../reviews/v08/daily-cold-23-followup/handoff.md",
+    "report": "../reviews/v08/daily-cold-24-followup/atlas-builder-result.md",
     "task": "Continue today’s workout. Read the night behind it.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "v0.8 iterations 1–24; frozen candidate and merged production frontend",
+    "afterCommit": "v0.8 iterations 1–25; verified frozen build deployed to the existing frontend",
     "views": [
+      {
+        "id": "title-collapsed-25-1440x900-1x",
+        "label": "Workout title and set entry · 1440 × 900 · 25",
+        "width": 1440,
+        "height": 900,
+        "description": "Workout title and set entry. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-1440x900-1x-title-collapsed.png",
+        "after": "../assets/daily-25-24/atlas-after-1440x900-1x-title-collapsed.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. Normal text. Both title captures start collapsed; the new disclosure opens the full original title in place, with separate expanded captures in the report."
+      },
+      {
+        "id": "home-25-1440x900-1x",
+        "label": "Daily overview quick actions · 1440 × 900 · 25",
+        "width": 1440,
+        "height": 900,
+        "description": "Daily overview quick actions. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-1440x900-1x-home.png",
+        "after": "../assets/daily-25-24/atlas-after-1440x900-1x-home.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. Normal text. Each capture follows the same quick-action inspection. The row retains the existing food, check-in and grip operations."
+      },
+      {
+        "id": "title-collapsed-25-1440x900-2x",
+        "label": "Workout title and set entry · 1440 × 900 · 2× text · 25",
+        "width": 1440,
+        "height": 900,
+        "description": "Workout title and set entry. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-1440x900-2x-title-collapsed.png",
+        "after": "../assets/daily-25-24/atlas-after-1440x900-2x-title-collapsed.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. All HTMLElement fonts, including html, and numeric line heights are measured at 2×. Both title captures start collapsed; the new disclosure opens the full original title in place, with separate expanded captures in the report."
+      },
+      {
+        "id": "home-25-1440x900-2x",
+        "label": "Daily overview quick actions · 1440 × 900 · 2× text · 25",
+        "width": 1440,
+        "height": 900,
+        "description": "Daily overview quick actions. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-1440x900-2x-home.png",
+        "after": "../assets/daily-25-24/atlas-after-1440x900-2x-home.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. All HTMLElement fonts, including html, and numeric line heights are measured at 2×. Each capture follows the same quick-action inspection. The row retains the existing food, check-in and grip operations."
+      },
+      {
+        "id": "title-collapsed-25-1024x768-1x",
+        "label": "Workout title and set entry · 1024 × 768 · 25",
+        "width": 1024,
+        "height": 768,
+        "description": "Workout title and set entry. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-1024x768-1x-title-collapsed.png",
+        "after": "../assets/daily-25-24/atlas-after-1024x768-1x-title-collapsed.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. Normal text. Both title captures start collapsed; the new disclosure opens the full original title in place, with separate expanded captures in the report."
+      },
+      {
+        "id": "home-25-1024x768-1x",
+        "label": "Daily overview quick actions · 1024 × 768 · 25",
+        "width": 1024,
+        "height": 768,
+        "description": "Daily overview quick actions. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-1024x768-1x-home.png",
+        "after": "../assets/daily-25-24/atlas-after-1024x768-1x-home.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. Normal text. Each capture follows the same quick-action inspection. The row retains the existing food, check-in and grip operations."
+      },
+      {
+        "id": "title-collapsed-25-1024x768-2x",
+        "label": "Workout title and set entry · 1024 × 768 · 2× text · 25",
+        "width": 1024,
+        "height": 768,
+        "description": "Workout title and set entry. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-1024x768-2x-title-collapsed.png",
+        "after": "../assets/daily-25-24/atlas-after-1024x768-2x-title-collapsed.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. All HTMLElement fonts, including html, and numeric line heights are measured at 2×. Both title captures start collapsed; the new disclosure opens the full original title in place, with separate expanded captures in the report."
+      },
+      {
+        "id": "home-25-1024x768-2x",
+        "label": "Daily overview quick actions · 1024 × 768 · 2× text · 25",
+        "width": 1024,
+        "height": 768,
+        "description": "Daily overview quick actions. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-1024x768-2x-home.png",
+        "after": "../assets/daily-25-24/atlas-after-1024x768-2x-home.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. All HTMLElement fonts, including html, and numeric line heights are measured at 2×. Each capture follows the same quick-action inspection. The row retains the existing food, check-in and grip operations."
+      },
+      {
+        "id": "title-collapsed-25-390x844-1x",
+        "label": "Workout title and set entry · 390 × 844 · 25",
+        "width": 390,
+        "height": 844,
+        "description": "Workout title and set entry. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-390x844-1x-title-collapsed.png",
+        "after": "../assets/daily-25-24/atlas-after-390x844-1x-title-collapsed.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. Normal text. Both title captures start collapsed; the new disclosure opens the full original title in place, with separate expanded captures in the report."
+      },
+      {
+        "id": "home-25-390x844-1x",
+        "label": "Daily overview quick actions · 390 × 844 · 25",
+        "width": 390,
+        "height": 844,
+        "description": "Daily overview quick actions. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-390x844-1x-home.png",
+        "after": "../assets/daily-25-24/atlas-after-390x844-1x-home.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. Normal text. Each capture follows the same quick-action inspection. The row retains the existing food, check-in and grip operations."
+      },
+      {
+        "id": "title-collapsed-25-390x844-2x",
+        "label": "Workout title and set entry · 390 × 844 · 2× text · 25",
+        "width": 390,
+        "height": 844,
+        "description": "Workout title and set entry. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-390x844-2x-title-collapsed.png",
+        "after": "../assets/daily-25-24/atlas-after-390x844-2x-title-collapsed.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. All HTMLElement fonts, including html, and numeric line heights are measured at 2×. Both title captures start collapsed; the new disclosure opens the full original title in place, with separate expanded captures in the report."
+      },
+      {
+        "id": "home-25-390x844-2x",
+        "label": "Daily overview quick actions · 390 × 844 · 2× text · 25",
+        "width": 390,
+        "height": 844,
+        "description": "Daily overview quick actions. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-390x844-2x-home.png",
+        "after": "../assets/daily-25-24/atlas-after-390x844-2x-home.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. All HTMLElement fonts, including html, and numeric line heights are measured at 2×. Each capture follows the same quick-action inspection. The row retains the existing food, check-in and grip operations."
+      },
+      {
+        "id": "title-collapsed-25-320x568-1x",
+        "label": "Workout title and set entry · 320 × 568 · 25",
+        "width": 320,
+        "height": 568,
+        "description": "Workout title and set entry. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-320x568-1x-title-collapsed.png",
+        "after": "../assets/daily-25-24/atlas-after-320x568-1x-title-collapsed.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. Normal text. Both title captures start collapsed; the new disclosure opens the full original title in place, with separate expanded captures in the report."
+      },
+      {
+        "id": "home-25-320x568-1x",
+        "label": "Daily overview quick actions · 320 × 568 · 25",
+        "width": 320,
+        "height": 568,
+        "description": "Daily overview quick actions. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-320x568-1x-home.png",
+        "after": "../assets/daily-25-24/atlas-after-320x568-1x-home.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. Normal text. Each capture follows the same quick-action inspection. The row retains the existing food, check-in and grip operations."
+      },
+      {
+        "id": "title-collapsed-25-320x568-2x",
+        "label": "Workout title and set entry · 320 × 568 · 2× text · 25",
+        "width": 320,
+        "height": 568,
+        "description": "Workout title and set entry. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-320x568-2x-title-collapsed.png",
+        "after": "../assets/daily-25-24/atlas-after-320x568-2x-title-collapsed.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. All HTMLElement fonts, including html, and numeric line heights are measured at 2×. Both title captures start collapsed; the new disclosure opens the full original title in place, with separate expanded captures in the report."
+      },
+      {
+        "id": "home-25-320x568-2x",
+        "label": "Daily overview quick actions · 320 × 568 · 2× text · 25",
+        "width": 320,
+        "height": 568,
+        "description": "Daily overview quick actions. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-320x568-2x-home.png",
+        "after": "../assets/daily-25-24/atlas-after-320x568-2x-home.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. All HTMLElement fonts, including html, and numeric line heights are measured at 2×. Each capture follows the same quick-action inspection. The row retains the existing food, check-in and grip operations."
+      },
+      {
+        "id": "title-collapsed-25-390x420-1x",
+        "label": "Workout title and set entry · 390 × 420 · 25",
+        "width": 390,
+        "height": 420,
+        "description": "Workout title and set entry. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-390x420-1x-title-collapsed.png",
+        "after": "../assets/daily-25-24/atlas-after-390x420-1x-title-collapsed.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. Normal text. Both title captures start collapsed; the new disclosure opens the full original title in place, with separate expanded captures in the report."
+      },
+      {
+        "id": "home-25-390x420-1x",
+        "label": "Daily overview quick actions · 390 × 420 · 25",
+        "width": 390,
+        "height": 420,
+        "description": "Daily overview quick actions. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-390x420-1x-home.png",
+        "after": "../assets/daily-25-24/atlas-after-390x420-1x-home.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. Normal text. Each capture follows the same quick-action inspection. The row retains the existing food, check-in and grip operations."
+      },
+      {
+        "id": "title-collapsed-25-390x420-2x",
+        "label": "Workout title and set entry · 390 × 420 · 2× text · 25",
+        "width": 390,
+        "height": 420,
+        "description": "Workout title and set entry. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-390x420-2x-title-collapsed.png",
+        "after": "../assets/daily-25-24/atlas-after-390x420-2x-title-collapsed.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. All HTMLElement fonts, including html, and numeric line heights are measured at 2×. Both title captures start collapsed; the new disclosure opens the full original title in place, with separate expanded captures in the report."
+      },
+      {
+        "id": "home-25-390x420-2x",
+        "label": "Daily overview quick actions · 390 × 420 · 2× text · 25",
+        "width": 390,
+        "height": 420,
+        "description": "Daily overview quick actions. Complete original data retained.",
+        "before": "../assets/daily-25-24/atlas-before-390x420-2x-home.png",
+        "after": "../assets/daily-25-24/atlas-after-390x420-2x-home.png",
+        "beforeRevision": "Frozen candidate before iteration 25 interface changes",
+        "afterRevision": "Iteration 25 · deployed candidate",
+        "note": "Same original session/account and viewport. The baseline is the frozen pre-UI-change candidate; the final candidate is deployed. All HTMLElement fonts, including html, and numeric line heights are measured at 2×. Each capture follows the same quick-action inspection. The row retains the existing food, check-in and grip operations."
+      },
       {
         "id": "long-home-24-1440x900",
         "label": "Long workout title · 1440 × 900 · 24",
@@ -787,6 +1027,10 @@ export const cases = [
     ],
     "capture": "The latest pairs use the same authored synthetic records, viewport and scroll start in the frozen prior and candidate builds. Earlier pairs retain their own versions and capture conditions.",
     "changes": [
+      "A ready full native backup now downloads through the existing streamed browser path; an actual fresh-account restore retains all 1,321 records.",
+      "Fully recorded workouts expose Complete workout as the primary action; partial progress remains explicit.",
+      "Long titles expand in place, while the 44 px icon control retains reading width at enlarged text sizes.",
+      "The compact quick-action row keeps each doubled phone label on one line; starting activity closes its menu.",
       "The original 109-character workout-title card shrinks from 611 to 406 px in the matched desktop comparison.",
       "A short-title daily draft receives a more compact final composition, with the last actual recovery reading and its date kept together.",
       "Recording the only current set leaves Add set available; login readiness, offline copy and exercise naming stay consistent.",
@@ -801,6 +1045,10 @@ export const cases = [
       "The seated-row alias resolves the existing exercise image. Existing stored workouts and the normal service database remain in place."
     ],
     "checks": [
+      "Full native source and restored re-export retain all 1,321 IDs, complete data and references; only the new account owner changes.",
+      "Eleven distinct completion, pause, retry, unrelated-activity, watch and planned-set scenarios pass across retained scoped runs.",
+      "Ten final viewport/text cases and 15 full font observations retain all controls; 4,065 HTMLElement measurements have zero font, numeric-line-height or appearance mismatches.",
+      "Final build and typecheck exit0. Actual Chrome receives200 for the deployed app/assets; production backendPID3395932 remains unchanged.",
       "Twenty normal and individually doubled-text home checks retain short and long original titles.",
       "Eight dated/current/absent recovery states use actual records and a controlled client date.",
       "Production build and typecheck pass; frontend deployment preserves the running API process and existing user data.",
@@ -814,10 +1062,30 @@ export const cases = [
       "Product TypeScript and production build pass; the existing 3001 backend/database and 3015 preview remain."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "Iteration 24 improves continued set entry, long-title hierarchy and dated recovery context.",
+    "iteration": "Iteration 25 restores complete native downloads, makes workout completion explicit and improves full-title reading and enlarged quick actions.",
     "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
-    "review": "Independent daily review 23 scored the previous iteration 23 92/100 and adopted it for daily use. That original verdict is retained. A fresh reviewer is operating the exact merged and deployed frontend for this iteration.",
+    "review": "Independent daily review 24 scored Atlas24 87/100 and rejected its full-backup download gate. Its original verdict is retained. The deployed Atlas25 candidate has separate native-transfer, action and viewport evidence and awaits a fresh independent score.",
     "evidence": [
+      {
+        "label": "Current implementation and all original attempts",
+        "href": "../reviews/v08/daily-cold-24-followup/atlas-builder-result.md"
+      },
+      {
+        "label": "Matched normal and enlarged measurements",
+        "href": "products/atlas/v08/iteration-25/matched-metrics.json"
+      },
+      {
+        "label": "Current frontend deployment",
+        "href": "products/atlas/v08/iteration-25/deployment.json"
+      },
+      {
+        "label": "Actual public Chrome asset observations",
+        "href": "products/atlas/v08/iteration-25/public-deployment.json"
+      },
+      {
+        "label": "Original independent review24",
+        "href": "../reviews/v08/daily-cold-24/phase1-report.md"
+      },
       {
         "label": "Current implementation, original input and native readback",
         "href": "../reviews/v08/daily-cold-23-followup/handoff.md"
@@ -956,8 +1224,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "short-home-final-24-1440x900",
-      "phone": "short-home-final-24-390x844"
+      "desktop": "title-collapsed-25-1440x900-1x",
+      "phone": "title-collapsed-25-390x844-1x"
     }
   },
   {

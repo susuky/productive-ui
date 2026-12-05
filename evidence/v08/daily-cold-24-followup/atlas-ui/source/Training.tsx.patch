@@ -1,0 +1,65 @@
+--- apps/web/src/pages/Training.tsx
++++ apps/web/src/pages/Training.tsx
+@@ -416,6 +416,27 @@
+     </div>;
+ }
+ 
++function SessionTitle({ title }: { title: string }) {
++    const heading = React.useRef<HTMLHeadingElement>(null);
++    const [expanded, setExpanded] = React.useState(false);
++    const [overflows, setOverflows] = React.useState(false);
++    const titleId = React.useId();
++    React.useLayoutEffect(() => {
++        const element = heading.current!;
++        const measure = () => setOverflows(element.scrollHeight > 2 * parseFloat(getComputedStyle(element).lineHeight) + 1);
++        const observer = new ResizeObserver(measure);
++        observer.observe(element);
++        measure();
++        return () => observer.disconnect();
++    }, [title]);
++    return <div className="session-title" data-expanded={expanded}>
++        <h2 ref={heading} id={titleId} title={title}>{title}</h2>
++        <button type="button" className="session-title-toggle" hidden={!overflows} aria-controls={titleId} aria-expanded={expanded}
++            aria-label={expanded ? c('收合訓練名稱', 'Collapse workout title', 'トレーニング名を折りたたむ') : c('展開完整訓練名稱', 'Show full workout title', 'トレーニング名をすべて表示')}
++            onClick={() => setExpanded(value => !value)}><Icon name="arrow" size={18}/></button>
++    </div>;
++}
++
+ function TrainingCalendarDisclosure({ children, onExpanded }: { children: React.ReactNode; onExpanded?: (expanded: boolean) => void }) {
+     const disclosure = React.useRef<HTMLDetailsElement>(null);
+     React.useEffect(() => {
+@@ -436,7 +457,7 @@
+         if (event.key === 'Escape' && expanded) { event.stopPropagation(); setExpanded(false); moreButton.current?.focus(); }
+     }}><div className="workout-quick-actions" role="group" aria-label={t('訓練紀錄')}>{noteAction}
+         <button type="button" ref={moreButton} className="btn text small workout-icon-action workout-more-toggle" aria-label={moreLabel} title={moreLabel} aria-expanded={expanded} aria-controls={panelId} disabled={disabled} onClick={() => setExpanded(value => !value)}><Icon name="more" size={22}/></button>
+-    </div><div className="workout-secondary-actions" id={panelId} hidden={!expanded}>{children}{planReference}{timerToggle}{more}</div></div>;
++    </div><div className="workout-secondary-actions" id={panelId} hidden={!expanded} onClick={event => { if ((event.target as Element).closest('.session-activity-control button')) setExpanded(false); }}>{children}{planReference}{timerToggle}{more}</div></div>;
+ }
+ 
+ function historyBlockMetrics(summary?: TrainingHistoryBlockSummary) {
+@@ -1012,6 +1033,7 @@
+             const savedCount = workingSets.filter(row => row.data.blockId === block.id).length;
+             return count + Math.max(0, (this.entries.get(block.id)?.count() || 0) - savedCount);
+         }, 0);
++        const readyToFinish = session?.data.status === 'active' && editorSetCount > 0 && recordedSets === editorSetCount;
+         const disabled = this.state.recoverySaving || this.state.saving || this.state.navigating || this.state.supersetSaving || this.state.reordering || !!this.state.deletingSessionId || !!this.state.deletingBlockId || !!this.state.changingBlockId;
+         const visibleSessions = this.state.selectedDate ? sessions.filter(item => item.data.date === this.state.selectedDate) : sessions;
+         const pageCount = Math.ceil(visibleSessions.length / TRAINING_HISTORY_PAGE_SIZE), page = Math.min(this.state.historyPage, Math.max(0, pageCount - 1));
+@@ -1020,7 +1042,7 @@
+         return <div className="training-page">{!(session && this.state.tab === 'sessions') && <><Heading title={t("訓練紀錄")} action={this.state.tab === 'sessions' && <div className="training-heading-actions">{(scoped || sessions.length > 0) && <Button kind="text small training-copy-last" aria-label={c('複製上次訓練', 'Copy last workout', '前回のトレーニングをコピー')} title={c('複製上次訓練', 'Copy last workout', '前回のトレーニングをコピー')} disabled={this.state.copyingLast} onClick={() => void this.copyLast(sessions.find(item => item.data.status === 'completed') || sessions[0])}><Icon name="copy"/></Button>}<Button kind="primary" data-ux-action="start_workout" onClick={this.start}><Icon name="plus"/>{t("新增訓練紀錄")}</Button></div>}/>
+             <div className="tabs"><button className={this.state.tab === 'sessions' ? 'selected' : ''} aria-pressed={this.state.tab === 'sessions'} onClick={() => this.navigate({ tab: '', view: 'history', session: '' })}>{t("訓練")}</button><button className={this.state.tab === 'exercises' ? 'selected' : ''} aria-pressed={this.state.tab === 'exercises'} onClick={() => this.navigate({ tab: 'exercises', session: '' })}>{t("動作庫")}<span>{exerciseCatalog(ctx.rows, ctx.user.id, undefined, true).exercises.length}</span></button></div></>}
+             {this.state.tab === 'exercises' ? <ExerciseLibrary ctx={ctx}/> : session ? <div className="workout-editor">
+-                <div className="session-top compact-session-top"><Button kind="text small session-back" aria-label={this.returnPath()?.startsWith('/insights') ? strengthCopy('返回分析', 'Back to analysis') : this.returnPath()?.startsWith('/journal') ? t('返回日誌') : this.returnPath() ? strengthCopy('返回', 'Back') : t('返回列表')} disabled={disabled} onClick={this.backToJournal}><span className="flipped"><Icon name="arrow" size={18}/></span></Button><div className="grow"><h2 title={sessionDisplayName(session.data) || t('訓練紀錄')}>{sessionDisplayName(session.data) || t('訓練紀錄')}</h2><p>{session.data.date}{session.data.status==='active'&&editorSetCount>0&&<span className="session-set-progress">{recordedSets} / {editorSetCount} {t('組')}</span>} · {session.data.status === 'active' ? t('進行中') : session.data.status === 'skipped' ? t('未進行') : t('已記錄')}</p></div></div>
++                <div className="session-top compact-session-top"><Button kind="text small session-back" aria-label={this.returnPath()?.startsWith('/insights') ? strengthCopy('返回分析', 'Back to analysis') : this.returnPath()?.startsWith('/journal') ? t('返回日誌') : this.returnPath() ? strengthCopy('返回', 'Back') : t('返回列表')} disabled={disabled} onClick={this.backToJournal}><span className="flipped"><Icon name="arrow" size={18}/></span></Button><div className="grow"><SessionTitle key={session.id} title={sessionDisplayName(session.data) || t('訓練紀錄')}/><p>{session.data.date}{session.data.status==='active'&&editorSetCount>0&&<span className="session-set-progress">{recordedSets} / {editorSetCount} {t('組')}</span>} · {session.data.status === 'active' ? t('進行中') : session.data.status === 'skipped' ? t('未進行') : t('已記錄')}</p></div></div>
+ 
+                 <div className="workout-command-bar">
+                 <WorkoutRecovery key={ctx.user.id+':'+session.id+':'+ctx.privacyGeneration} ctx={ctx} session={session} disabled={disabled} onBusy={recoverySaving=>this.setState({recoverySaving})} prepareInputs={this.prepareRecoveryInputs}/>
+@@ -1084,7 +1106,7 @@
+                 <div className={'training-save-bar' + (linkedActivity ? ' training-completion-actions' : '')}>{linkedActivity ? <>
+                     <Button disabled={disabled || activityBusy} data-ux-action="save_workout_progress" onClick={() => this.saveSession(session, 'progress')}>{c('儲存進度', 'Save progress', '進捗を保存')}</Button>
+                     <Button kind="primary" disabled={disabled || activityBusy} data-ux-action="complete_workout" onClick={() => this.saveSession(session, 'complete')}>{this.state.saving ? t('儲存中') : c('完成訓練', 'Complete workout', 'トレーニングを完了')}</Button>
+-                </> : <Button kind="primary" disabled={disabled} data-ux-action="save_workout" onClick={() => this.saveSession(session)}>{this.state.saving ? t('儲存中') : t('儲存訓練')}</Button>}</div>
++                </> : <Button kind="primary" disabled={disabled} data-ux-action="save_workout" onClick={() => this.saveSession(session, readyToFinish ? 'finish' : 'save')}>{this.state.saving ? t('儲存中') : readyToFinish ? c('完成訓練', 'Complete workout', 'トレーニングを完了') : session.data.status === 'active' ? c('儲存進度', 'Save progress', '進捗を保存') : t('儲存訓練')}</Button>}</div>
+             </div> : scoped && this.state.sessionId ? params.get('session') === this.state.sessionId
+                 ? <Empty icon="train" title={c('找不到這次訓練', 'Workout not found', 'トレーニングが見つかりません')} action={<Button onClick={this.leaveSession}>{t('返回列表')}</Button>}/>
+                 : <p role="status">{t('載入中…')}</p>

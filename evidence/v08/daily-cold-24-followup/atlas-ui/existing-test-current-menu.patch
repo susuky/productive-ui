@@ -1,0 +1,41 @@
+--- existing-training-completion.browser.py
++++ private-current-menu-training-completion.browser.py
+@@ -37,6 +37,7 @@
+     page.get_by_label("密碼", exact=True).fill(os.environ["ATLAS_TEST_DEV_SECRET"])
+     page.get_by_role("button", name="登入", exact=True).click()
+     expect(page.get_by_role("heading", name="今日", exact=True)).to_be_visible()
++    page.get_by_role("link", name="訓練", exact=True).click()
+     expect(page.get_by_role("button", name="已同步", exact=True)).to_be_visible()
+     return context, page
+ 
+@@ -150,6 +151,7 @@
+     try:
+         session, set_id = seed(page)
+         layout = recovery_layout(page, width, label)
++        page.get_by_role("button", name="更多操作", exact=True).click()
+         page.get_by_role("button", name="開始活動計時", exact=True).click()
+         expect(page.get_by_role("button", name="完成訓練", exact=True)).to_be_enabled()
+         dock = page.locator(".activity-dock")
+@@ -227,11 +229,12 @@
+                                             "pauses": [], "sessionId": other})
+         sync(page)
+         page.reload()
++        page.get_by_role("button", name="更多操作", exact=True).click()
+         expect(page.get_by_role("button", name="查看活動", exact=True)).to_be_visible()
+-        expect(page.get_by_role("button", name="儲存訓練", exact=True)).to_be_enabled()
++        expect(page.locator('[data-ux-action="save_workout"]')).to_be_enabled()
+         before = next(row for row in records(page, "activities") if row["id"] == activity)
+         fill_set(page, 75, 8)
+-        page.get_by_role("button", name="儲存訓練", exact=True).click()
++        page.locator('[data-ux-action="save_workout"]').click()
+         expect(page.locator(".workout-editor")).to_have_count(0)
+         sync(page)
+         stored = snapshot(page, session)
+@@ -312,6 +315,7 @@
+     context, page = login(browser, label, 390)
+     try:
+         session, first_id = seed(page, 3)
++        page.get_by_role("button", name="更多操作", exact=True).click()
+         page.get_by_role("button", name="開始活動計時", exact=True).click()
+         expect(page.get_by_role("button", name="儲存進度", exact=True)).to_be_enabled()
+         page.get_by_role("button", name="儲存進度", exact=True).click()
