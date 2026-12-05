@@ -1,0 +1,166 @@
+(node:2977830) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=true (151.747983ms)
+✖ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: realtime, batch=true (5.204716ms)
+✖ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=false (4.239271ms)
+✖ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: realtime, batch=false (3.536904ms)
+✖ failed whole-workout save retains a completed edit and planned input, then retry persists exactly the intended results (4.973768ms)
+✖ untouched incomplete planned prescription does not block saving the four actual sets (3.675269ms)
+✖ retrospective newly added actual set is saved while prefilled planned rows remain planned (4.648194ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 386.252534
+
+✖ failing tests:
+
+test at tests/training-save-planned.test.ts:82:5
+✖ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=true (151.747983ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'active'
+  - 'completed'
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/training-atlas/tests/training-save-planned.test.ts:88:20)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'active',
+    expected: 'completed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/training-save-planned.test.ts:82:5
+✖ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: realtime, batch=true (5.204716ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'active'
+  - 'completed'
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/training-atlas/tests/training-save-planned.test.ts:88:20)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'active',
+    expected: 'completed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/training-save-planned.test.ts:82:5
+✖ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=false (4.239271ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'active'
+  - 'completed'
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/training-atlas/tests/training-save-planned.test.ts:88:20)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'active',
+    expected: 'completed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/training-save-planned.test.ts:82:5
+✖ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: realtime, batch=false (3.536904ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'active'
+  - 'completed'
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/training-atlas/tests/training-save-planned.test.ts:88:20)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'active',
+    expected: 'completed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/training-save-planned.test.ts:94:1
+✖ failed whole-workout save retains a completed edit and planned input, then retry persists exactly the intended results (4.973768ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - 'Storage write failed'
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/training-atlas/tests/training-save-planned.test.ts:100:16)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'Storage write failed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/training-save-planned.test.ts:113:1
+✖ untouched incomplete planned prescription does not block saving the four actual sets (3.675269ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   '/train?view=history'
+  - ]
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/training-atlas/tests/training-save-planned.test.ts:118:16)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ '/train?view=history' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/training-save-planned.test.ts:125:1
+✖ retrospective newly added actual set is saved while prefilled planned rows remain planned (4.648194ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  4 !== 5
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/training-atlas/tests/training-save-planned.test.ts:135:16)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

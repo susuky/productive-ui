@@ -1,0 +1,90 @@
+{
+  "fixture": [
+    {
+      "argv": [
+        "/home/nvidia/miniforge3/bin/python",
+        "/home/nvidia/ping/productive-ui/docs/cases/products/atlas/v08/iteration-13/fresh-fixture.py",
+        "/home/nvidia/ping/training-atlas/.artifacts/v08/iteration-14/before-fixture"
+      ],
+      "result": "completed"
+    },
+    {
+      "argv": [
+        "/home/nvidia/miniforge3/bin/python",
+        "/home/nvidia/ping/productive-ui/docs/cases/products/atlas/v08/iteration-13/fresh-fixture.py",
+        "/home/nvidia/ping/training-atlas/.artifacts/v08/iteration-14/after-fixture"
+      ],
+      "result": "completed"
+    }
+  ],
+  "captures": [
+    {
+      "argv": [
+        "/home/nvidia/miniforge3/bin/python",
+        "/home/nvidia/ping/productive-ui/docs/cases/products/atlas/v08/iteration-14/capture.py",
+        "before",
+        "/home/nvidia/ping/training-atlas/.artifacts/v08/iteration-14/baseline-dist"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/nvidia/miniforge3/bin/python",
+        "/home/nvidia/ping/productive-ui/docs/cases/products/atlas/v08/iteration-14/capture.py",
+        "after",
+        "/home/nvidia/ping/training-atlas/.artifacts/v08/iteration-14/after-dist"
+      ],
+      "exit": 0
+    }
+  ],
+  "regression": {
+    "argv": [
+      "node",
+      "--experimental-transform-types",
+      "--test",
+      "tests/training-save-planned.test.ts",
+      "tests/setlogger-recording.test.ts",
+      "tests/training-race.test.ts",
+      "tests/training-batch-entry.test.ts",
+      "tests/training-history.test.ts"
+    ],
+    "exit": 0
+  },
+  "typecheck": {
+    "argv": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "exit": 0
+  },
+  "build": {
+    "argv": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "env": {
+      "ATLAS_WEB_OUT_DIR": ".artifacts/v08/iteration-14/after-dist"
+    },
+    "exit": 0
+  },
+  "affected_replay": {
+    "argv": [
+      "/home/nvidia/miniforge3/bin/python",
+      "/home/nvidia/ping/productive-ui/docs/cases/products/atlas/v08/iteration-14/affected-replay.py"
+    ],
+    "exit": 0
+  },
+  "deployment": {
+    "first_script": "/home/nvidia/ping/productive-ui/docs/cases/products/atlas/v08/iteration-14/deployment-first-probe.py",
+    "mutation": "assets first, other static files, then index; completed before direct public HTTP probe 403",
+    "successful_verification_argv": [
+      "/home/nvidia/miniforge3/bin/python",
+      "/home/nvidia/ping/productive-ui/docs/cases/products/atlas/v08/iteration-14/deploy.py",
+      "--verify-only"
+    ],
+    "exit": 0
+  },
+  "public_observation": "WebCodex fetch_url, receipts in public-verification.json"
+}

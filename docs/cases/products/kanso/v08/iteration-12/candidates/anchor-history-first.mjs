@@ -1,0 +1,98 @@
+import {spawn} from "node:child_process";
+import {mkdtemp, mkdir, readFile, writeFile} from "node:fs/promises";
+import {join, dirname} from "node:path";
+import {fileURLToPath} from "node:url";
+import {createRequire} from "node:module";
+import {measureWorkspace} from "./skill-input/scripts/measure-workspace.mjs";
+import {auditInterface} from "./skill-input/scripts/audit-interface.mjs";
+const require=createRequire("/home/nvidia/ping/kanso/package.json");
+const {chromium,expect}=require("@playwright/test");
+const out=dirname(fileURLToPath(import.meta.url)),phase=process.argv[2]||"before",dist=process.argv[3]||"/tmp/kanso-v08/dist-iteration12-before";
+const data=await mkdtemp("/tmp/kanso-v08/iteration12-"+phase+"-"),base="http://127.0.0.1:4396";
+const child=spawn(process.execPath,[join(out,"fixture.mjs")],{env:{...process.env,KANSO_V08_DIST:dist,KANSO_V08_DATA:data,KANSO_V08_PORT:"4396",KANSO_V08_PREVIEW:"4397"},stdio:["ignore","pipe","pipe"]});
+let log="",browser,page;child.stdout.on("data",b=>log+=b);child.stderr.on("data",b=>log+=b);
+const checks=[],observations=[],errors=[];
+const check=(name,passed,detail)=>checks.push({name,passed,...(detail===undefined?{}:{detail})});
+const near=(a,b,eps=1)=>Math.abs(a-b)<=eps;
+const settle=async()=>{await page.waitForTimeout(500);await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));};
+const snap=async name=>{await settle();await page.screenshot({path:join(out,"evidence",phase+"-"+name+".png")});};
+const editor=()=>page.getByRole("textbox",{name:"筆記內容",exact:true});
+const canvas=async()=>page.locator(".excalidraw").evaluate(el=>{
+ let fiber=el[Object.keys(el).find(k=>k.startsWith("__reactFiber$"))];
+ while(fiber){const app=fiber.stateNode;if(app?.state?.zoom&&app.scene?.getNonDeletedElements){
+ const s=app.state,z=s.zoom.value,r=el.getBoundingClientRect(),items=app.scene.getNonDeletedElements();
+ return{stage:{x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom},zoom:z,center:{x:r.width/(2*z)-s.scrollX,y:r.height/(2*z)-s.scrollY},selected:Object.keys(s.selectedElementIds),
+ cards:items.filter(c=>c.customData?.noteId&&!c.customData?.noteCardPart).map(c=>({id:c.id,noteId:c.customData.noteId,x:c.x,y:c.y,width:c.width,height:c.height,angle:c.angle,
+ box:{x:(c.x+s.scrollX)*z+s.offsetLeft,y:(c.y+s.scrollY)*z+s.offsetTop,width:c.width*z,height:c.height*z},
+ parts:items.filter(p=>p.customData?.noteCardId===c.id).map(p=>({id:p.id,part:p.customData.noteCardPart,text:p.text,originalText:p.originalText,fontSize:p.fontSize,lineHeight:p.lineHeight,height:p.height,width:p.width,x:p.x,y:p.y,paintedSize:p.fontSize*z,heading:p.customData.noteCardHeading}))})),
+ scene:items,visibleProperties:[...el.querySelectorAll(".selected-shape-actions")].filter(x=>x.getBoundingClientRect().height>0&&getComputedStyle(x).visibility!=="hidden").map(x=>x.className)};
+ }fiber=fiber.return;}return null;
+});
+const sectionMetrics=async id=>page.evaluate(id=>{
+ const e=document.querySelector('.bn-editor [data-id="'+id+'"]'),w=document.querySelector(".note-workspace.kind-document"),r=e?.getBoundingClientRect(),s=getSelection(),c=s?.rangeCount?s.getRangeAt(0).getBoundingClientRect():null;
+ return{block:{top:r?.top,bottom:r?.bottom},workspace:{top:w?.getBoundingClientRect().top,bottom:w?.getBoundingClientRect().bottom},scroll:w?.scrollTop,focus:document.activeElement?.getAttribute("contenteditable"),selectionId:s?.anchorNode?.parentElement?.closest("[data-id]")?.getAttribute("data-id"),caret:c?{top:c.top,bottom:c.bottom}:null,overflow:document.documentElement.scrollWidth-innerWidth};
+},id);
+const openOutline=async()=>{
+ const direct=page.getByRole("button",{name:"章節",exact:true}),visible=await direct.isVisible();
+ if(visible)await direct.click();else{await page.getByLabel("更多操作",{exact:true}).click();await page.getByRole("button",{name:"文件大綱",exact:true}).click();}
+ await expect(page.getByRole("navigation",{name:"文件章節"})).toBeVisible();return visible?1:2;
+};
+const goSection=async title=>{
+ const actions=await openOutline(),filter=page.getByRole("searchbox",{name:"尋找章節",exact:true});
+ if(await filter.isVisible())await filter.fill(title);
+ if(page.viewportSize().width<=760)await snap("outline-filter-"+page.viewportSize().width+"x"+page.viewportSize().height);
+ await page.getByRole("button",{name:title,exact:true}).click();await settle();
+ const panelRemains=await page.getByRole("complementary",{name:"文件大綱",exact:true}).isVisible();
+ if(panelRemains&&page.viewportSize().width<=760){await page.getByRole("button",{name:"關閉面板",exact:true}).click();await settle();}
+ return{actions:actions+1,panelRemains,filter:await filter.count()>0};
+};
+const insert=async title=>{await page.getByRole("button",{name:"插入筆記",exact:true}).click();const p=page.getByRole("combobox",{name:"搜尋要插入的筆記",exact:true});await p.fill(title);await p.press("Enter");await expect(page.getByRole("button",{name:"開啟原筆記",exact:true})).toBeVisible();await settle();};
+const openCanvas=async()=>{await page.goto(base+"/?view=home");await page.locator('[data-desk-note="v12-canvas"]').click();await expect(page.locator(".excalidraw canvas.interactive")).toBeVisible();await settle();};
+const bounds=async selector=>page.locator(selector).first().evaluate(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom,fontSize:s.fontSize,lineHeight:s.lineHeight,color:s.color,background:s.backgroundColor,position:s.position,transform:s.transform,whiteSpace:s.whiteSpace};});
+const startedAt=new Date().toISOString(),started=performance.now();
+const reading=async()=>page.evaluate(()=>{
+ const w=document.querySelector(".note-workspace.kind-document"),r=w?.getBoundingClientRect();
+ if(!w||!r)return null;
+ const samples=[30,80,140,220,330].filter(y=>y<r.height).map(y=>{
+  const el=document.elementFromPoint(r.x+r.width/2,r.y+y)?.closest(".bn-block-outer");
+  return {y:r.y+y,id:el?.getAttribute("data-id"),text:el?.textContent?.slice(0,110)};
+ });
+ const h=w.querySelector('[data-id="long-heading-35"]'),edit=[...w.querySelectorAll(".bn-block-outer")].find(e=>e.textContent?.startsWith("潮汐補記 12："));
+ const box=e=>{if(!e)return null;const b=e.getBoundingClientRect();return {top:b.top,bottom:b.bottom,height:b.height,id:e.getAttribute("data-id")};};
+ return {scroll:w.scrollTop,viewport:{top:r.top,bottom:r.bottom,width:r.width,height:r.height},samples,heading35:box(h),edit:box(edit),savedScroll:localStorage.getItem("kanso-scroll-v12-attention"),savedAnchor:localStorage.getItem("kanso-scroll-v12-attention-block"),panelOpen:!!document.querySelector('[aria-label="文件大綱"]'),active:document.activeElement?.getAttribute("aria-label"),selectionId:getSelection()?.anchorNode?.parentElement?.closest("[data-id]")?.getAttribute("data-id")};
+});
+const toolbar=async()=>page.locator(".canvas-tools").evaluate(el=>[...el.querySelectorAll("button,summary")].filter(x=>x.getBoundingClientRect().height).map(x=>{const r=x.getBoundingClientRect();return {label:x.getAttribute("aria-label")||x.textContent.trim(),x:r.x,y:r.y,width:r.width,height:r.height,right:r.right};}));
+const inside=(r,v)=>r&&r.top>=v.top-1&&r.bottom<=v.bottom+1;
+try{
+ await mkdir(join(out,"evidence"),{recursive:true});
+ for(let i=0;i<120;i++){try{if(log.includes("KANSO_V12_FIXTURE")&&(await fetch(base+"/api/health")).ok)break;}catch{}if(child.exitCode!==null)throw Error("Fixture exited: "+log);await new Promise(r=>setTimeout(r,100));}
+ browser=await chromium.launch();const context=await browser.newContext({viewport:{width:1440,height:900},locale:"zh-TW",serviceWorkers:"block"});page=await context.newPage();page.setDefaultTimeout(12000);page.on("pageerror",e=>errors.push(e.message));
+ await page.goto(base+"/?view=home");await expect(page.locator(".desk-records")).toHaveAttribute("aria-busy","false");
+ await page.locator('[data-desk-note="v12-attention"]').click();await expect(editor()).toContainText("觀測 45");
+ await openOutline();await page.getByRole("button",{name:"觀測 35：校正季節偏差",exact:true}).click();await settle();
+ await page.getByRole("heading",{name:"觀測 35：校正季節偏差",exact:true}).click();await page.keyboard.press("End");await page.keyboard.press("Enter");await page.keyboard.type("潮汐補記 12：先比較相同時間窗，再比較測站差異。");
+ await page.waitForTimeout(1000);
+ const before=await reading();observations.push({name:"deep-edit-before-breadcrumb",...before});await snap("deep-edit-before-breadcrumb-1440x900");
+ await page.getByRole("button",{name:"閱讀清單",exact:true}).click();await expect(page.locator(".database-editor").first()).toBeVisible();await snap("breadcrumb-reading-list-1440x900");
+ observations.push({name:"saved-anchor-away",value:await page.evaluate(()=>({scroll:localStorage.getItem("kanso-scroll-v12-attention"),anchor:localStorage.getItem("kanso-scroll-v12-attention-block")}))});
+ await page.getByRole("button",{name:"上一頁",exact:true}).click();await expect(editor()).toContainText("潮汐補記 12：");await page.waitForTimeout(700);
+ const back=await reading();observations.push({name:"deep-edit-app-back",...back});await snap("deep-edit-app-back-1440x900");
+ check("breadcrumb and app Back restore the edited chapter 35",inside(back.edit,back.viewport)&&inside(back.heading35,back.viewport),{before,back});
+ await page.reload();await expect(editor()).toContainText("潮汐補記 12：");await settle();
+ const reloaded=await reading();observations.push({name:"deep-edit-reload",...reloaded});await snap("deep-edit-reload-1440x900");check("reloaded note retains the edited chapter",inside(reloaded.edit,reloaded.viewport));
+ await page.goForward();await expect(page.locator(".database-editor").first()).toBeVisible();await page.goBack();await expect(editor()).toContainText("潮汐補記 12：");await settle();
+ const browserBack=await reading();observations.push({name:"browser-forward-back",...browserBack});check("browser Forward and Back retain the edited paragraph",inside(browserBack.edit,browserBack.viewport));
+ for(const viewport of [{width:390,height:640},{width:320,height:568},{width:390,height:360}]){
+  await page.getByRole("button",{name:"閱讀清單",exact:true}).click();await expect(page.locator(".database-editor").first()).toBeVisible();await page.setViewportSize(viewport);await page.goBack();await expect(editor()).toContainText("潮汐補記 12：");await settle();
+  const value=await reading();observations.push({name:"cross-width-return-"+viewport.width+"x"+viewport.height,...value});await snap("cross-width-return-"+viewport.width+"x"+viewport.height);
+  check("cross-width return retains edited paragraph "+viewport.width+"x"+viewport.height,inside(value.edit,value.viewport),value);
+  await page.reload();await expect(editor()).toContainText("潮汐補記 12：");await settle();const fresh=await reading();observations.push({name:"cross-width-reload-"+viewport.width+"x"+viewport.height,...fresh});check("narrow reload retains edited paragraph "+viewport.width+"x"+viewport.height,inside(fresh.edit,fresh.viewport));
+ }
+ check("no browser runtime errors",errors.length===0,errors);
+}catch(e){errors.push(String(e.stack||e));await page?.screenshot({path:join(out,"evidence",phase+"-failure.png")}).catch(()=>{});}
+finally{
+ await writeFile(join(out,phase+"-results.json"),JSON.stringify({phase,dist,data,startedAt,elapsedMs:performance.now()-started,passed:checks.filter(c=>c.passed).length,total:checks.length,checks,observations,errors},null,2)+"\n");
+ await writeFile(join(out,phase+"-fixture.log"),log);
+ await browser?.close();child.kill("SIGTERM");if(child.exitCode===null)await new Promise(resolve=>child.once("exit",resolve));
+ console.log(JSON.stringify({phase,passed:checks.filter(c=>c.passed).length,total:checks.length,failed:checks.filter(c=>!c.passed).map(c=>c.name),errors},null,2));if(errors.length||checks.some(c=>!c.passed))process.exitCode=1;
+}

@@ -1,5 +1,14 @@
 # Training Atlas v0.8 — delivered iterations and review
 
+## Current: iteration 14
+
+[Deployed partial-workout and recovery refinement](iteration-14/README.md): saving four recorded sets keeps eight planned sets pending. The actual stored rows, history and same-day statistics now agree: **4 / 8**, with **1,917.5 kg·reps** rather than the reproduced incorrect 4,437.5. Actual failed-write/retry paths pass, alongside **72/72** related regressions and normal deployment.
+
+The 320 px recovery heading is one line; selected values use less height and the 28-day chart has a nearby period-mean/change explanation. [Twelve matched views](iteration-14/pairs.json) retain the same fictional task and values.
+
+Preceding current composition: [iteration 13](iteration-13/README.md) searchable metrics and recognizable controls; [iteration 12](iteration-12/README.md) date-range and HRV context; [iteration 11](iteration-11/README.md) recovery and short active work. Earlier checkpoints follow.
+
+
 ## Iteration 10: continue with the next exercise
 
 The current [delivered refinement](iteration-10/README.md) makes Today lead with the next pending exercise after bench is complete. Narrow-card editing controls shrink from 103.19 to 52 px, the active short-height set gains room above navigation, and the saved wider Sleep / Recovery arrangement closes the observed 136.83 px gap to 16 px.

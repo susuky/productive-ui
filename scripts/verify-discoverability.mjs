@@ -25,7 +25,7 @@ try{
   await page.locator('.hero-install').screenshot({path:resolve(out,'install-'+width+'.png')});
   await page.getByRole('button',{name:'Copy installation command',exact:true}).click();item.clipboard=await page.evaluate(()=>navigator.clipboard.readText());item.copyStatus=await page.locator('#copy-status').textContent();
   check(item.clipboard===expected,'Home '+width+': exact install clipboard');
-  if(phase!=='before'){check(!item.overflow,'Home '+width+': document overflow');check(!item.commandOverflow,'Home '+width+': command overflow');check(item.tokens.length===6&&item.tokens.every(t=>t.rects===1),'Home '+width+': unbroken command tokens');check(item.mend==='studies/repair-cafe/ninth/','Home '+width+': latest completed MEND link');}
+  if(phase!=='before'){check(!item.overflow,'Home '+width+': document overflow');check(!item.commandOverflow,'Home '+width+': command overflow');check(item.tokens.length===6&&item.tokens.every(t=>t.rects===1),'Home '+width+': unbroken command tokens');check(item.mend==='studies/current-input/continuation/refinement-1/app/','Home '+width+': latest completed MEND link');}
   result.home.push(item);await context.close();
  }
  if(phase!=='before'){

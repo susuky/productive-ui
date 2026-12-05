@@ -1,0 +1,595 @@
+--- a/src/client/lazy-app/Compress/Options/Range/style.css
++++ b/src/client/lazy-app/Compress/Options/Range/style.css
+@@ -55,3 +55,15 @@
+     margin: 0;
+   }
+ }
++
++@media (max-width: 599px) and (max-height: 480px) {
++  .range {
++    grid-template-columns: max-content minmax(0, 1fr) 54px;
++    align-items: center;
++    gap: 8px;
++    min-height: 44px;
++  }
++  .label-text { grid-area: 1 / 1; }
++  .range-wc-container { grid-area: 1 / 2; }
++  .text-input { grid-area: 1 / 3; left: 0; min-height: 44px; font-size: 16px; }
++}
+--- a/src/client/lazy-app/Compress/Options/index.tsx
++++ b/src/client/lazy-app/Compress/Options/index.tsx
+@@ -35,6 +35,7 @@
+ 
+ interface State {
+   editOpen: boolean;
++  compactView: boolean;
+   supportedEncoderMap?: PartialButNotUndefined<typeof encoderMap>;
+   leftSideSettings?: string | null;
+   rightSideSettings?: string | null;
+@@ -65,10 +66,14 @@
+ export default class Options extends Component<Props, State> {
+   state: State = {
+     editOpen: false,
++    compactView: matchMedia("(max-width: 599px) and (max-height: 480px)").matches,
+     supportedEncoderMap: undefined,
+     leftSideSettings: localStorage.getItem('leftSideSettings'),
+     rightSideSettings: localStorage.getItem('rightSideSettings'),
+   };
++
++  private compactQuery = matchMedia("(max-width: 599px) and (max-height: 480px)");
++  private onCompactChange = () => this.setState({ compactView: this.compactQuery.matches });
+ 
+   constructor() {
+     super();
+@@ -90,12 +95,14 @@
+   };
+ 
+   componentDidMount(): void {
++    this.compactQuery.addEventListener("change", this.onCompactChange);
+     // Changing the state when side setting is stored in localstorage
+     window.addEventListener('leftSideSettings', this.setLeftSideSettings);
+     window.addEventListener('rightSideSettings', this.setRightSideSettings);
+   }
+ 
+   componentWillUnmount(): void {
++    this.compactQuery.removeEventListener("change", this.onCompactChange);
+     window.removeEventListener('leftSideSettings', this.setLeftSideSettings);
+     window.removeEventListener('removeSideSettings', this.setRightSideSettings);
+   }
+@@ -117,6 +124,17 @@
+       this.props.index,
+       cleanSet(this.props.processorState, `${processor}.enabled`, el.checked),
+     );
++    if (this.state.compactView && processor === 'resize') {
++      const enabled = el.checked;
++      requestAnimationFrame(() => {
++        const root = this.base as HTMLElement;
++        const next = root.querySelector<HTMLInputElement>(
++          enabled ? 'input[name="width"]' : 'input[name="resize.enable"]',
++        );
++        next?.focus();
++        if (root.parentElement) root.parentElement.scrollTop = 0;
++      });
++    }
+   };
+ 
+   private onQuantizerOptionsChange = (opts: ProcessorOptions['quantize']) => {
+@@ -159,7 +177,7 @@
+ 
+   render(
+     { source, encoderState, processorState, mobileView, index }: Props,
+-    { supportedEncoderMap, editOpen }: State,
++    { supportedEncoderMap, editOpen, compactView }: State,
+   ) {
+     const encoder = encoderState && encoderMap[encoderState.type];
+     const EncoderOptionComponent =
+@@ -213,84 +231,7 @@
+       </Fragment>
+     );
+ 
+-    return (
+-      <div
+-        class={
+-          style.optionsScroller +
+-          ' ' +
+-          (encoderState ? '' : style.originalImage)
+-        }
+-      >
+-        <h3 class={style.optionsTitle + ' ' + style.controlsTitle}>
+-            <div class={style.titleAndButtons}>
+-              {(!editOpen || !encoderState) && <span>Compress</span>}
+-              {encoderState && (
+-                <button
+-                  type="button"
+-                  class={style.editDisclosure}
+-                  aria-label={
+-                    edits ? 'Edit image, ' + edits + ' enabled' : 'Edit image'
+-                  }
+-                  aria-controls={editId}
+-                  aria-expanded={editOpen}
+-                  onClick={this.toggleEdit}
+-                >
+-                  Edit
+-                  {edits && (
+-                    <span class={style.editsApplied} aria-hidden="true" />
+-                  )}
+-                  <Arrow />
+-                </button>
+-              )}
+-              {encoderState && editOpen && editTools}
+-            </div>
+-          </h3>
+-        <Expander>
+-          {!encoderState ? null : (
+-            <div id={editId} hidden={!editOpen}>
+-              <div class={style.editToggles}>
+-                <label class={style.sectionEnabler}>
+-                  Resize
+-                  <Toggle
+-                    name="resize.enable"
+-                    checked={!!processorState.resize.enabled}
+-                    onChange={this.onProcessorEnabledChange}
+-                  />
+-                </label>
+-                <label class={style.sectionEnabler}>
+-                  Reduce palette
+-                  <Toggle
+-                    name="quantize.enable"
+-                    checked={!!processorState.quantize.enabled}
+-                    onChange={this.onProcessorEnabledChange}
+-                  />
+-                </label>
+-              </div>
+-              <Expander>
+-                {processorState.resize.enabled ? (
+-                  <ResizeOptionsComponent
+-                    isVector={Boolean(source && source.vectorImage)}
+-                    inputWidth={source ? source.preprocessed.width : 1}
+-                    inputHeight={source ? source.preprocessed.height : 1}
+-                    options={processorState.resize}
+-                    onChange={this.onResizeOptionsChange}
+-                  />
+-                ) : null}
+-              </Expander>
+-
+-              <Expander>
+-                {processorState.quantize.enabled ? (
+-                  <QuantOptionsComponent
+-                    options={processorState.quantize}
+-                    onChange={this.onQuantizerOptionsChange}
+-                  />
+-                ) : null}
+-              </Expander>
+-            </div>
+-          )}
+-        </Expander>
+-
+-        <section class={`${style.optionOneCell} ${style.optionsSection}`}>
++    const formatControl = (<Fragment>
+           {supportedEncoderMap ? (
+             <Select
+               aria-label="Compression format"
+@@ -310,7 +251,106 @@
+               <option>Loading…</option>
+             </Select>
+           )}
+-        </section>
++    </Fragment>);
++
++    const resizeControls = (
++              <Expander key="resize-controls">
++                {processorState.resize.enabled ? (
++                  <ResizeOptionsComponent
++                    isVector={Boolean(source && source.vectorImage)}
++                    inputWidth={source ? source.preprocessed.width : 1}
++                    inputHeight={source ? source.preprocessed.height : 1}
++                    options={processorState.resize}
++                    onChange={this.onResizeOptionsChange}
++                  />
++                ) : null}
++              </Expander>
++    );
++
++    return (
++      <div
++        class={
++          style.optionsScroller +
++          ' ' +
++          (encoderState ? '' : style.originalImage)
++        }
++      >
++        <h3 class={style.optionsTitle + ' ' + style.controlsTitle}>
++            <div class={style.titleAndButtons}>
++              {compactView && !editOpen
++                ? <div class={style.compactFormat}>{formatControl}</div>
++                : (!editOpen || !encoderState) && <span>Compress</span>}
++              {encoderState && (
++                <button
++                  type="button"
++                  class={style.editDisclosure}
++                  aria-label={
++                    edits ? 'Edit image, ' + edits + ' enabled' : 'Edit image'
++                  }
++                  aria-controls={editId}
++                  aria-expanded={editOpen}
++                  onClick={this.toggleEdit}
++                >
++                  Edit
++                  {edits && (
++                    <span class={style.editsApplied} aria-hidden="true" />
++                  )}
++                  <Arrow />
++                </button>
++              )}
++              {compactView && encoderState && editOpen && processorState.resize.enabled && (
++                <label class={style.compactResize}>
++                  Resize
++                  <Toggle
++                    name="resize.enable"
++                    checked={true}
++                    onChange={this.onProcessorEnabledChange}
++                  />
++                </label>
++              )}
++              {encoderState && editOpen && editTools}
++            </div>
++          </h3>
++        <Expander>
++          {!encoderState ? null : (
++            <div id={editId} class={style.imageEdits} hidden={!editOpen}>
++              <div class={style.editToggles}>
++                {!(compactView && processorState.resize.enabled) && <label class={style.sectionEnabler}>
++                  Resize
++                  <Toggle
++                    name="resize.enable"
++                    checked={!!processorState.resize.enabled}
++                    onChange={this.onProcessorEnabledChange}
++                  />
++                </label>}
++                <label class={style.sectionEnabler}>
++                  Reduce palette
++                  <Toggle
++                    name="quantize.enable"
++                    checked={!!processorState.quantize.enabled}
++                    onChange={this.onProcessorEnabledChange}
++                  />
++                </label>
++              </div>
++              <div class={style.resizeControls}>{resizeControls}</div>
++
++              <Expander>
++                {processorState.quantize.enabled ? (
++                  <QuantOptionsComponent
++                    options={processorState.quantize}
++                    onChange={this.onQuantizerOptionsChange}
++                  />
++                ) : null}
++              </Expander>
++            </div>
++          )}
++        </Expander>
++
++        {(!compactView || editOpen) && (
++          <section class={style.optionOneCell + ' ' + style.optionsSection}>
++            {formatControl}
++          </section>
++        )}
+ 
+         <Expander>
+           {EncoderOptionComponent && (
+--- a/src/client/lazy-app/Compress/Options/style.css
++++ b/src/client/lazy-app/Compress/Options/style.css
+@@ -237,3 +237,52 @@
+     border-left: 1px solid var(--off-black);
+   }
+ }
++
++.resize-dimensions { display: contents; }
++.compact-format { min-width: 0; }
++.compact-resize {
++  display: flex;
++  align-items: center;
++  gap: 4px;
++  font-size: 13px;
++  font-weight: 500;
++  cursor: pointer;
++}
++@media (max-width: 599px) and (max-height: 480px) {
++  .controls-title { padding: 0 8px; }
++  .controls-title .title-and-buttons { gap: 4px; }
++  .edit-disclosure { min-width: 52px; gap: 4px; padding: 0 4px; }
++  .compact-format select {
++    height: 44px;
++    background: transparent;
++    color: inherit;
++    font: inherit;
++    font-weight: 600;
++  }
++  .compact-format svg { fill: currentColor; }
++  .resize-dimensions {
++    display: grid;
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++  .resize-dimensions .option-text-first {
++    grid-template-columns: auto minmax(0, 1fr);
++    gap: 4px;
++    padding: 4px;
++    font-size: 13px;
++  }
++  .resize-dimensions .text-field { min-height: 44px; font-size: 16px; }
++  .option-one-cell { padding: 4px 8px; }
++}
++
++/* Reorder the existing form visually without replacing local control state. */
++@media (max-width: 599px) and (max-height: 480px) {
++  .image-edits:not([hidden]),
++  .resize-options {
++    display: flex;
++    flex-direction: column;
++  }
++  .resize-controls,
++  .resize-dimensions {
++    order: -1;
++  }
++}
+--- a/src/client/lazy-app/Compress/Options/style.css.d.ts
++++ b/src/client/lazy-app/Compress/Options/style.css.d.ts
+@@ -19,4 +19,10 @@
+ export const controlsTitle: string;
+ export const editDisclosure: string;
+ export const editsApplied: string;
+-export const editToggles: string;+export const editToggles: string;
++export const resizeDimensions: string;
++export const compactFormat: string;
++export const compactResize: string;
++export const imageEdits: string;
++export const resizeOptions: string;
++export const resizeControls: string;--- a/src/client/lazy-app/Compress/Results/style.css
++++ b/src/client/lazy-app/Compress/Results/style.css
+@@ -97,3 +97,30 @@
+   multi-panel:has([content-expanded]) > :not([content-expanded]) .byte-value { font-size: 16px; }
+   multi-panel:has([content-expanded]) > :not([content-expanded]) .type-label { display: inline; margin-left: 5px; }
+ }
++
++@media (max-width: 599px) and (max-height: 480px) {
++  multi-panel > :nth-child(odd) .results,
++  multi-panel:has([content-expanded]) > :not([content-expanded]) .results {
++    box-sizing: border-box;
++    min-height: 50px;
++    grid-template-columns: 18px [bubble] minmax(0, 1fr) [download] 44px;
++    gap: 2px;
++    padding: 0;
++    border-radius: 0;
++    border-top: 2px solid var(--main-theme-color);
++  }
++  .expand-arrow { margin: 0 2px; }
++  .byte-value,
++  multi-panel:has([content-expanded]) > :not([content-expanded]) .byte-value { font-size: 18px; }
++  .type-label,
++  multi-panel:has([content-expanded]) > :not([content-expanded]) .type-label {
++    display: block;
++    margin: 0;
++    font-size: 12px;
++    overflow: hidden;
++    text-overflow: ellipsis;
++    white-space: nowrap;
++  }
++  .percent-info { display: none; }
++  .download { border-radius: 4px; }
++}
+--- a/src/client/lazy-app/Compress/style.css
++++ b/src/client/lazy-app/Compress/style.css
+@@ -12,7 +12,7 @@
+   /* Short phone windows need a usable scrolling settings region above the
+      existing output rows. The preview expands when settings are collapsed. */
+   @media (max-width: 599px) and (max-height: 480px) {
+-    grid-template-rows: max-content minmax(clamp(40px, calc(100vh - 320px), 80px), 1fr) minmax(0, max-content);
++    grid-template-rows: max-content minmax(clamp(160px, calc(100vh - 200px), 200px), 1fr) minmax(0, max-content);
+   }
+ 
+   --options-radius: 7px;
+@@ -175,3 +175,22 @@
+   .back { margin: 5px 8px; }
+   .multi-panel > :nth-child(1) { margin-bottom: 4px; }
+ }
++
++/* Short windows keep the photograph above the current parameter and both outputs. */
++@media (max-width: 599px) and (max-height: 480px) {
++  .multi-panel {
++    display: grid;
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++    grid-template-rows: minmax(0, 1fr) 50px;
++    gap: 0;
++  }
++  .multi-panel > :nth-child(1) { grid-area: 2 / 1 / 3 / 2; margin: 0; }
++  .multi-panel > :nth-child(3) { grid-area: 2 / 2 / 3 / 3; margin: 0; }
++  .multi-panel > :nth-child(2),
++  .multi-panel > :nth-child(4) {
++    grid-area: 1 / 1 / 2 / 3;
++    min-height: 0;
++    max-height: 100%;
++  }
++  .multi-panel > [aria-expanded='false'] { display: none; }
++}
+--- a/src/client/lazy-app/sw-bridge/index.ts
++++ b/src/client/lazy-app/sw-bridge/index.ts
+@@ -68,7 +68,7 @@
+   navigator.serviceWorker.addEventListener('controllerchange', async () => {
+     // Is it the first install?
+     if (!hasController) {
+-      showSnack('Ready to work offline', { timeout: 5000 });
++      showSnack('Ready to work offline', { timeout: 5000, placement: 'corner' });
+       return;
+     }
+ 
+--- a/src/features/encoders/webP/client/index.tsx
++++ b/src/features/encoders/webP/client/index.tsx
+@@ -213,18 +213,7 @@
+             Effort:
+           </Range>
+         </div>
+-        <div class={style.optionOneCell}>
+-          <Range
+-            name="quality"
+-            min="0"
+-            max="100"
+-            step="0.1"
+-            value={options.quality}
+-            onInput={this.onChange}
+-          >
+-            Quality:
+-          </Range>
+-        </div>
++
+         <label class={style.optionReveal}>
+           <Revealer
+             checked={showAdvanced}
+@@ -383,6 +372,20 @@
+     // gathering the data.
+     return (
+       <form class={style.optionsSection} onSubmit={preventDefault}>
++        {!options.lossless && (
++        <div class={style.optionOneCell}>
++          <Range
++            name="quality"
++            min="0"
++            max="100"
++            step="0.1"
++            value={options.quality}
++            onInput={this.onChange}
++          >
++            Quality:
++          </Range>
++        </div>
++        )}
+         <label class={style.optionToggle}>
+           Lossless
+           <Checkbox
+--- a/src/features/processors/resize/client/index.tsx
++++ b/src/features/processors/resize/client/index.tsx
+@@ -225,10 +225,38 @@
+   };
+ 
+   render({ options, isVector }: Props, { maintainAspect }: State) {
++    const dimensions = (
++      <div class={style.resizeDimensions} key="dimensions">
++        <label class={style.optionTextFirst}>
++          Width:
++          <input
++            required
++            class={style.textField}
++            name="width"
++            type="number"
++            min="1"
++            value={'' + options.width}
++            onInput={this.onWidthInput}
++          />
++        </label>
++        <label class={style.optionTextFirst}>
++          Height:
++          <input
++            required
++            class={style.textField}
++            name="height"
++            type="number"
++            min="1"
++            value={'' + options.height}
++            onInput={this.onHeightInput}
++          />
++        </label>
++      </div>
++    );
+     return (
+       <form
+         ref={linkRef(this, 'form')}
+-        class={style.optionsSection}
++        class={style.optionsSection + " " + style.resizeOptions}
+         onSubmit={preventDefault}
+       >
+         <label class={style.optionTextFirst}>
+@@ -259,30 +287,7 @@
+             <option value="custom">Custom</option>
+           </Select>
+         </label>
+-        <label class={style.optionTextFirst}>
+-          Width:
+-          <input
+-            required
+-            class={style.textField}
+-            name="width"
+-            type="number"
+-            min="1"
+-            value={'' + options.width}
+-            onInput={this.onWidthInput}
+-          />
+-        </label>
+-        <label class={style.optionTextFirst}>
+-          Height:
+-          <input
+-            required
+-            class={style.textField}
+-            name="height"
+-            type="number"
+-            min="1"
+-            value={'' + options.height}
+-            onInput={this.onHeightInput}
+-          />
+-        </label>
++        {dimensions}
+         <Expander>
+           {isWorkerOptions(options) ? (
+             <label class={style.optionToggle}>
+--- a/src/shared/custom-els/snack-bar/index.ts
++++ b/src/shared/custom-els/snack-bar/index.ts
+@@ -8,6 +8,7 @@
+ 
+ export interface SnackOptions {
+   timeout?: number;
++  placement?: "corner";
+   actions?: string[];
+ }
+ 
+@@ -19,6 +20,7 @@
+ 
+   const el = document.createElement('div');
+   el.className = style.snackbar;
++  if (options.placement) el.setAttribute("data-placement", options.placement);
+   el.setAttribute('aria-live', 'assertive');
+   el.setAttribute('aria-atomic', 'true');
+   el.setAttribute('aria-hidden', 'false');
+--- a/src/shared/custom-els/snack-bar/styles.css
++++ b/src/shared/custom-els/snack-bar/styles.css
+@@ -104,3 +104,22 @@
+     transform: scale(0.01);
+   }
+ }
++
++.snackbar[data-placement='corner'] {
++  top: 24px;
++  right: 24px;
++  bottom: auto;
++  left: auto;
++  margin-left: 0;
++  border-radius: 6px;
++}
++.snackbar[data-placement='corner'] .button { min-height: 44px; }
++@media (max-width: 599px) {
++  .snackbar[data-placement='corner'] {
++    top: 58px;
++    left: 12px;
++    right: 12px;
++    width: calc(100% - 24px);
++  }
++  body:has([data-squoosh-intro]) .snackbar[data-placement='corner'] { top: 90px; }
++}
+--- a/src/shared/prerendered-app/Intro/index.tsx
++++ b/src/shared/prerendered-app/Intro/index.tsx
+@@ -226,7 +226,7 @@
+     { fetchingDemoIndex, beforeInstallEvent, showBlobSVG }: State,
+   ) {
+     return (
+-      <div class={style.intro}>
++      <div class={style.intro} data-squoosh-intro="">
+         <input
+           class={style.hide}
+           ref={linkRef(this, 'fileInput')}

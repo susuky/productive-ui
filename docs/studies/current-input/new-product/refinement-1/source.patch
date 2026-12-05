@@ -1,0 +1,87 @@
+diff --git a/docs/studies/current-input/new-product/app/app.js b/docs/studies/current-input/new-product/refinement-1/app/app.js
+index 3abd3bc..13a63b0 100644
+--- a/docs/studies/current-input/new-product/app/app.js
++++ b/docs/studies/current-input/new-product/refinement-1/app/app.js
+@@ -78,10 +78,11 @@ function render(){
+  $('#noteList').innerHTML=visible.length?visible.map(noteMarkup).join(''):emptyMarkup();
+  $('#noteList').scrollTop=previousScroll;
+  $('#clearSearch').hidden=!state.q;
+- $('#resetFilters').hidden=!(state.q||state.method);
++ $('#resetFilters').hidden=!(state.q||state.method)||visible.length===0;
+  const hasExamples=visible.some(n=>n.sample);
+  $('#listFoot').textContent=visible.length?visible.length+' 杯筆記'+(hasExamples?' · 含示範內容':''):'';
+  $('#removeExamples').hidden=!notes.some(n=>n.sample);
++ $('#totalCount').hidden=!$('#removeExamples').hidden;
+  $('#journal').classList.toggle('detail-open',Boolean(state.note));
+  $('#noteDetail').innerHTML=current?detailMarkup(current):'<div class="detail-empty"><div>'+art()+'<h2>留住喜歡的味道。</h2><p>下一次買豆，或下一次沖煮，<br>讓今天這杯帶你找到方向。</p></div></div>';
+  updateDraftButton();
+@@ -129,7 +130,7 @@ function archiveNote(id){
+   }});
+  }catch{notify('封存狀態沒有儲存成功，請再試一次。',{error:true});}
+ }
+-function resetFilters(){navigate({q:'',method:'',note:null});$('#searchNotes').focus();}
++function resetFilters(){navigate({view:state.view==='archive'?'archive':'all',q:'',method:'',note:null});$('#searchNotes').focus();}
+ $('#searchNotes').addEventListener('input',e=>navigate({q:e.target.value,note:null}));
+ $('#clearSearch').addEventListener('click',()=>{navigate({q:'',note:null});$('#searchNotes').focus();});
+ $('#methodFilter').addEventListener('change',e=>navigate({method:e.target.value,note:null}));
+diff --git a/docs/studies/current-input/new-product/app/index.html b/docs/studies/current-input/new-product/refinement-1/app/index.html
+index b4927db..921a0fe 100644
+--- a/docs/studies/current-input/new-product/app/index.html
++++ b/docs/studies/current-input/new-product/refinement-1/app/index.html
+@@ -36,7 +36,6 @@
+     <button id="archiveView"><svg aria-hidden="true"><use href="#i-archive"/></svg>封存筆記 <span id="archiveCount">0</span></button>
+     <button id="exportNotes"><svg aria-hidden="true"><use href="#i-download"/></svg>匯出筆記</button>
+     <button id="importNotes"><svg aria-hidden="true"><use href="#i-upload"/></svg>匯入筆記</button>
+-    <button id="removeExamples"><svg aria-hidden="true"><use href="#i-close"/></svg>移除示範筆記</button>
+    </div>
+   </details>
+   <input id="importFile" type="file" accept=".json,application/json" hidden>
+@@ -47,7 +46,7 @@
+ 
+ <main class="workspace" id="journal">
+  <section class="list-panel" aria-label="咖啡筆記列表">
+-  <div class="list-heading"><h1 id="listTitle">品飲手記</h1><span class="total-count" id="totalCount"></span><label class="sort-control"><span class="sr-only">排列順序</span><select id="sortNotes"><option value="newest">最近喝過</option><option value="rating">喜好最高</option><option value="oldest">最早喝過</option></select></label></div>
++  <div class="list-heading"><h1 id="listTitle">品飲手記</h1><span class="total-count" id="totalCount"></span><button id="removeExamples" class="examples-control" aria-label="移除示範筆記" title="移除示範筆記">示範 <span aria-hidden="true">×</span></button><label class="sort-control"><span class="sr-only">排列順序</span><select id="sortNotes"><option value="newest">最近喝過</option><option value="rating">喜好最高</option><option value="oldest">最早喝過</option></select></label></div>
+   <div class="search-field"><svg aria-hidden="true"><use href="#i-search"/></svg><label for="searchNotes" class="sr-only">搜尋豆子、風味或烘豆店</label><input id="searchNotes" type="search" placeholder="搜尋豆子、風味或烘豆店" autocomplete="off"><button id="clearSearch" class="icon-button" aria-label="清除搜尋" hidden><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+   <div class="filter-row">
+    <div class="view-filters"><button id="allNotes" aria-pressed="true">全部 <span id="allCount">0</span></button><button id="favoriteNotes" aria-pressed="false"><svg aria-hidden="true"><use href="#i-heart"/></svg>值得再喝 <span id="favoriteCount">0</span></button></div>
+@@ -64,7 +63,7 @@
+   <header class="dialog-head"><div><span class="small-caption" id="formKicker">新的品飲記憶</span><h2 id="formTitle">記一杯</h2></div><button type="button" id="closeForm" class="icon-button" aria-label="關閉並保留草稿"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+   <div class="form-body">
+    <div class="form-section">
+-    <div class="section-heading"><h3>這次的豆子</h3><label class="date-field"><span>品飲日期</span><input type="date" name="date" required></label></div>
++    <div class="section-heading"><h3>這次的豆子</h3><label class="date-field"><span>品飲日期</span><input type="date" name="date" aria-label="品飲日期" required></label></div>
+     <label class="field">豆子名稱 <span class="required-note">必填</span><input name="bean" required maxlength="100" placeholder="例：果丁丁、日常配方" autocomplete="off"></label>
+     <div class="form-grid"><label class="field">產地<input name="origin" maxlength="80" placeholder="例：衣索比亞"></label><label class="field">烘豆店<input name="roaster" maxlength="100" placeholder="在哪裡買的豆子？"></label></div>
+     <div class="form-grid three"><label class="field">烘焙程度<select name="roast"><option value="">未填</option><option>淺焙</option><option>中淺焙</option><option>中焙</option><option>中深焙</option><option>深焙</option></select></label><label class="field">處理法<select name="process"><option value="">未填</option><option>水洗</option><option>日曬</option><option>蜜處理</option><option>厭氧</option><option>其他</option></select></label><label class="field">沖煮方式<select name="method"><option>V60 手沖</option><option>義式濃縮</option><option>愛樂壓</option><option>法式濾壓</option><option>冷萃</option><option>其他</option></select></label></div>
+diff --git a/docs/studies/current-input/new-product/app/styles.css b/docs/studies/current-input/new-product/refinement-1/app/styles.css
+index 9ced10b..c9d854c 100644
+--- a/docs/studies/current-input/new-product/app/styles.css
++++ b/docs/studies/current-input/new-product/refinement-1/app/styles.css
+@@ -59,3 +59,26 @@ dialog{width:100%;max-height:calc(100dvh - 12px);margin:auto 0 0;border-radius:1
+ @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+ 
+ .filter-row{flex-wrap:wrap}.method-filter{margin-left:auto}.detail-bottom{justify-content:flex-end}.detail-cover .origin-line{display:none}
++
++.examples-control{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:4px 0;color:var(--terra);font-size:.75rem;white-space:nowrap}.examples-control span{font-size:1rem;line-height:1}.examples-control:hover{text-decoration:underline}
++
++/* Let current choices grow with text, and give the recipe more of the phone. */
++.list-heading{flex-wrap:wrap}
++.sort-control select,.method-filter select{width:auto;max-width:none;min-width:7em}
++@media(max-width:520px){
++ .detail-cover{grid-template-columns:minmax(0,1fr) 80px;margin-top:14px;margin-bottom:13px}
++ .detail-cover .coffee-art{width:80px;height:104px}
++ .detail-title{font-size:1.8rem}
++ .detail-meta,.detail-date,.recipe-stats dt{font-size:.8125rem}
++ .list-heading .sort-control{max-width:100%}
++ .sort-control select,.method-filter select{max-width:100%;width:auto;min-width:7em}
++}
++@media(max-height:500px){
++ #noteDialog .dialog-head{padding:8px 16px}
++ #noteDialog .dialog-head .small-caption{display:none}
++ #noteDialog .dialog-head h2{margin-top:0}
++ #noteDialog .dialog-footer{padding:8px 16px max(8px,env(safe-area-inset-bottom))}
++ #noteDialog .form-body{padding-top:14px}
++}
++
++.app-header{flex-wrap:wrap}.header-actions{max-width:100%;margin-left:auto}

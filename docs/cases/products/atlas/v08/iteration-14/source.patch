@@ -1,0 +1,317 @@
+--- a/apps/web/src/pages/Training.tsx
++++ b/apps/web/src/pages/Training.tsx
+@@ -859,12 +859,13 @@
+         const current = () => this.mounted && this.props.ctx.repo === owner.repo && this.props.ctx.user.id === owner.user.id && this.props.ctx.privacyGeneration === owner.privacyGeneration;
+         const entries = [...this.entries.values()];
+         if (!entries.length || !entries.some(entry => entry.count() > 0)) { this.setState({ saveError: t('請先加入動作並填寫組數。') }); return; }
+-        for (const entry of entries) if (!entry.validate()) return;
++        const saveOptions = { preservePlanned: true };
++        for (const entry of entries) if (!entry.validate(saveOptions)) return;
+         this.saving = true; this.setState({ saving: true, saveError: '' });
+         try {
+             if (owner.writeBatch && entries.every(entry => entry.prepare)) {
+                 const commits = [];
+-                for (const entry of entries) { if (!current()) return; commits.push(await (action !== 'save' ? entry.prepare!({ preservePlanned: true }) : entry.prepare!())); }
++                for (const entry of entries) { if (!current()) return; commits.push(await entry.prepare!(saveOptions)); }
+                 if (!current()) return;
+                 const latest = await owner.repo.get('sessions', session.id);
+                 if (!current()) return;
+@@ -874,7 +875,7 @@
+                 if (writes.length) await owner.writeBatch(writes);
+                 for (const commit of commits) { if (!current()) return; await commit.acknowledge(); }
+             } else {
+-                for (const entry of entries) { if (!current()) return; await (action !== 'save' ? entry.save({ preservePlanned: true }) : entry.save()); }
++                for (const entry of entries) { if (!current()) return; await entry.save(saveOptions); }
+                 if (!current()) return;
+                 const latest = await owner.repo.get('sessions', session.id);
+                 if (!current()) return;
+--- a/apps/web/src/components/SetLogger.tsx
++++ b/apps/web/src/components/SetLogger.tsx
+@@ -37,7 +37,7 @@
+ 
+ export interface SetEntryCommit { writes: { kind: 'sets'; data: Record<string, any>; entityId: string; expectedRevision: number }[]; acknowledge(): Promise<void>; }
+ export interface SetEntrySaveOptions { preservePlanned?: boolean; }
+-export interface SetEntryHandle { validate(): boolean; save(options?: SetEntrySaveOptions): Promise<void>; count(): number; ready?(): boolean; hasPending?(): boolean; pendingSetIds?(): string[]; preserve?(): Promise<void>; prepare?(options?: SetEntrySaveOptions): Promise<SetEntryCommit>; readTemplateSets?(): RecordRow['data'][]; }
++export interface SetEntryHandle { validate(options?: SetEntrySaveOptions): boolean; save(options?: SetEntrySaveOptions): Promise<void>; count(): number; ready?(): boolean; hasPending?(): boolean; pendingSetIds?(): string[]; preserve?(): Promise<void>; prepare?(options?: SetEntrySaveOptions): Promise<SetEntryCommit>; readTemplateSets?(): RecordRow['data'][]; }
+ type RecordIntent = { draft: Draft; data: Record<string, any>; expectedRevision: number };
+ type DraftState = { drafts: Draft[]; edits: Record<string, Draft>; positions?: Record<string, number>; batch?: Draft; batchCount?: number; batchQueued?: boolean; batchQueuedInput?: { draft: Draft; count: number } };
+ 
+@@ -543,11 +543,11 @@
+             hasPending: () => !!pendingEntries().length || !!Object.keys(current.current.edits).length || !!current.current.positions || hasBatchInput(),
+             prepare,
+             count: () => sets.length + current.current.drafts.filter((draft: Draft) => (draft.added || entered(draft)) && !sets.some(row => row.id === draft.id)).length + removedEdits.length + (hasBatchInput() ? Math.max(1, current.current.batchCount ?? 1) : 0),
+-            validate() {
++            validate(options: SetEntrySaveOptions = {}) {
+                 if (!isCurrent() || disabled || busy.current || !checkSyncConflicts()) return false;
+                 if (!loaded.current) { if (!error) setError(t('正在讀取記組資料…')); return false; }
+                 if (hasBatchInput()) { setError(t('請先恢復保留的組數。')); sectionRef.current?.querySelector<HTMLButtonElement>('.set-recover-input')?.focus(); return false; }
+-                for (const { draft } of pendingEntries()) {
++                for (const { draft } of pendingEntries(options)) {
+                     if (!setResults.some(([value]) => value === (draft.values.status || 'completed'))) { setError(t('請選擇每組的結果。')); return false; }
+                     const effort = Number(draft.values.effort);
+                     const invalidField = trackingFields(exercise, draftUnits(draft), observedValues).find(field => !field.optional && (field.key === 'weight' && draft.values.handMode === 'pair' ? !draftHandWeights(draft) : draft.values[field.key] === ''));
+--- a/apps/web/src/pages/DailyHealthDetail.tsx
++++ b/apps/web/src/pages/DailyHealthDetail.tsx
+@@ -81,7 +81,7 @@
+     const readingMetric=metric==='hrv'&&!morningDetail?(view.night?.hrvMetric||'hrv'):metric;
+     const readingRecord=morningReading?.id||(metric==='hrv'&&!morningDetail?view.night?.hrvRecordId:metric==='rhr'?view.night?.rhrRecordId:undefined);
+     const individualReadings='#/body/vitals?metric='+readingMetric+'&date='+readingDay+dayContextQuery+(readingRecord?'&record='+encodeURIComponent(readingRecord):'');
+-    return <div className={'wellness daily-health-detail'+(metric==='hrv'?' daily-health-detail--hrv':'')}>
++    return <div className={'wellness daily-health-detail'+(metric==='hrv'?' daily-health-detail--hrv':recovery?' daily-health-detail--recovery':'')}>
+         <HealthNavigation title={label} backHref={backHref} active={recovery?'recovery':'night'} day={day} onDevice={()=>ctx.modal(c('裝置與同步','Devices & sync','デバイスと同期'),<HealthDeviceStatus ctx={ctx}/>)} actions={<div className="wellness-date-row"><div className="wellness-date"><button aria-label={c('前一天','Previous day','前日')} onClick={()=>change(dayMove(day,-1))}><Icon name="arrow" size={16}/></button><span className="wellness-date-picker"><span aria-hidden="true">{from.slice(0,4)===day.slice(0,4)?from.slice(5).replace('-','/')+' – '+day.slice(5).replace('-','/'):from.replaceAll('-','/')+' – '+day.replaceAll('-','/')}</span><Icon name="calendar" size={16}/><input aria-label={c('期間結束日期','Range end date','期間の終了日')} type="date" value={day} max={today()} onChange={e=>{if(e.target.value)change(e.target.value);}}/></span><button aria-label={c('後一天','Next day','翌日')} disabled={day>=today()} onClick={()=>change(dayMove(day,1))}><Icon name="arrow" size={16}/></button></div>{day!==today()&&<Button kind="text small" onClick={()=>change(today())}>{c('今天','Today','今日')}</Button>}</div>}/>
+         {scoped.failed?<div className="error-box" role="alert">{c('健康資料讀取失敗','Could not load health data','健康データを読み込めません')}<Button onClick={scoped.retry}>{c('重試','Retry','再試行')}</Button></div>:ctx.repo.readScopedView&&!scoped.rows?<progress aria-label={c('讀取健康資料','Loading health data','健康データを読み込み中')}/>:<>
+         <section className="daily-detail-chart">
+@@ -95,7 +95,7 @@
+         {recovery&&value==null&&(view.recoveryFreshness.state==='pending'?<RecoveryFreshness freshness={view.recoveryFreshness} previousRecovery={view.previousRecovery} sourceLabel={samsungEnergy?'Atlas':undefined}/>:<RecoveryQuality recovery={view.recovery} sourceLabel={samsungEnergy?'Atlas':undefined}/>)}
+         {value==null&&!recovery&&<p className="daily-detail-pending" role="status">{pending}</p>}
+         {((metric==='hrv'&&!morningDetail)||recovery&&view.hrvReading.value==null)&&view.night?.hrv==null&&view.sleep&&<NightHrvStatus ctx={ctx} sleep={view.sleep} rows={view.rows}/>}
+-        <DailyTrend height={220} narrowHeight={metric==='hrv'?180:undefined} periodLegend={metric==='hrv'} percentDomain={recovery} points={points} from={from} to={day} unit={recovery?'':metric==='hrv'?'ms':'bpm'} label={label} baseline={baseline} selectedDate={pickedDate} onSelectDate={selectDate}/>
++        <DailyTrend height={220} narrowHeight={metric==='hrv'||recovery?180:undefined} periodLegend={metric==='hrv'||recovery} percentDomain={recovery} points={points} from={from} to={day} unit={recovery?'':metric==='hrv'?'ms':'bpm'} label={label} baseline={baseline} selectedDate={pickedDate} onSelectDate={selectDate}/>
+         </section>
+         <nav className="daily-detail-links">
+             {recovery&&otherScoreAvailable&&<a href={'#'+detailUrl(day,days,from,samsungEnergy?'atlas':'samsung')+(pickedDate?'&selected='+readingDay:'')}>{samsungEnergy?c('查看 Atlas 恢復','View Atlas Recovery','Atlas回復を見る'):c('查看 Samsung 活力分數','View Samsung Energy Score','Samsungエナジースコアを見る')}<Icon name="arrow" size={16}/></a>}
+--- a/apps/web/src/pages/DailyHealthDetail.css
++++ b/apps/web/src/pages/DailyHealthDetail.css
+@@ -76,8 +76,16 @@
+ 
+ /* Keep the HRV reading and its timestamp compact enough to compare the trend. */
+ @container wellness (max-width:42rem) {
+- .daily-health-detail--hrv .daily-detail-summary .daily-detail-reading { display:grid; grid-template-columns:max-content minmax(0,1fr); column-gap:1rem; flex:1; }
+- .daily-health-detail--hrv .daily-detail-reading>strong { grid-column:1; grid-row:1 / span 2; }
+- .daily-health-detail--hrv .daily-detail-reading>time { grid-column:2; grid-row:1; align-self:end; text-align:right; margin:0; }
+- .daily-health-detail--hrv .daily-detail-reading>p { grid-column:2; grid-row:2; align-self:start; text-align:right; margin:0; font-size:.8125rem; }
++ :is(.daily-health-detail--hrv,.daily-health-detail--recovery) .daily-detail-summary .daily-detail-reading { display:grid; grid-template-columns:max-content minmax(0,1fr); column-gap:1rem; flex:1; }
++ :is(.daily-health-detail--hrv,.daily-health-detail--recovery) .daily-detail-reading>strong { grid-column:1; grid-row:1 / span 2; }
++ :is(.daily-health-detail--hrv,.daily-health-detail--recovery) .daily-detail-reading>time { grid-column:2; grid-row:1; align-self:end; text-align:right; margin:0; }
++ :is(.daily-health-detail--hrv,.daily-health-detail--recovery) .daily-detail-reading>p { grid-column:2; grid-row:2; align-self:start; text-align:right; margin:0; font-size:.8125rem; }
+ }
++
++/* Keep the recovery score, its date and the three source readings in the first frame. */
++@container wellness (max-width:42rem) {
++ .daily-health-detail--recovery .daily-detail-summary { display:grid; gap:.625rem; }
++ .daily-health-detail--recovery .daily-detail-summary .daily-recovery-context { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; }
++ .daily-health-detail--recovery .daily-recovery-context>a { min-height:44px; justify-content:center; }
++ .daily-health-detail--recovery .daily-recovery-context strong { font-size:.875rem; }
++}
+--- a/apps/web/src/components/HealthNavigation.tsx
++++ b/apps/web/src/components/HealthNavigation.tsx
+@@ -16,7 +16,7 @@
+             <details ref={menu} className="health-more" onKeyDown={e=>{if(e.key==='Escape'){close();menu.current?.querySelector('summary')?.focus();}}}><summary aria-label={c('健康功能','Health menu','健康メニュー')}><Icon name="more" size={20}/></summary>
+                 <nav aria-label={c('健康功能','Health menu','健康メニュー')} onClick={close}>
+                     {Object.entries(labels).filter(([key])=>key!=='night').map(([key,label])=><a key={key} href={'#/body/'+key+'?date='+day} aria-current={active===key?'page':undefined}>{label}</a>)}
+-                    {(active==='sleep'||active==='night')&&(onDevice?<button className="health-tool health-device-menu" type="button" onClick={onDevice} aria-label={c('裝置與同步','Devices & sync','デバイスと同期')}><Icon name="watch" size={20}/></button>:<a className="health-tool health-device-menu" href="#/settings/galaxy-watch" aria-label={c('裝置與同步','Devices & sync','デバイスと同期')}><Icon name="watch" size={20}/></a>)}
++                    {(active==='sleep'||active==='night'||active==='recovery')&&(onDevice?<button className="health-tool health-device-menu" type="button" onClick={onDevice} aria-label={c('裝置與同步','Devices & sync','デバイスと同期')}><Icon name="watch" size={20}/></button>:<a className="health-tool health-device-menu" href="#/settings/galaxy-watch" aria-label={c('裝置與同步','Devices & sync','デバイスと同期')}><Icon name="watch" size={20}/></a>)}
+                     {onProfile&&<button type="button" onClick={onProfile}>{c('個人資料','Profile','プロフィール')}</button>}
+                     <a href="#/settings/preferences">{c('資料來源','Data sources','データソース')}</a>{children}
+                 </nav>
+--- a/apps/web/src/components/HealthNavigation.css
++++ b/apps/web/src/components/HealthNavigation.css
+@@ -7,8 +7,13 @@
+ /* Keep the sleep title and its existing controls on one narrow-screen row. */
+ @media(max-width:350px){.body-page-sleep .health-navigation{column-gap:0}.body-page-sleep .health-navigation .health-heading h1{font-size:22px;white-space:nowrap}.body-page-sleep .health-period-trigger{width:40px}}
+ 
+-.health-navigation[data-health-section=night] .health-device-menu { display:none; }
++.health-navigation:is([data-health-section=night],[data-health-section=recovery]) .health-device-menu { display:none; }
+ @media(max-width:350px) {
+- .health-navigation[data-health-section=night] .health-device-standalone { display:none; }
+- .health-navigation[data-health-section=night] .health-device-menu { display:flex; }
++ .health-navigation:is([data-health-section=night],[data-health-section=recovery]) .health-device-standalone { display:none; }
++ .health-navigation:is([data-health-section=night],[data-health-section=recovery]) .health-device-menu { display:flex; }
+ }
++
++@media(max-width:350px) {
++ .health-navigation[data-health-section=recovery] { column-gap:0; }
++ .health-navigation[data-health-section=recovery] .health-heading h1 { font-size:1.375rem; }
++}
+--- a/tests/setlogger-recording.test.ts
++++ b/tests/setlogger-recording.test.ts
+@@ -64,7 +64,7 @@
+     } finally { f.close(); }
+ });
+ 
+-test('the existing whole-workout save still records all planned sets when no preservation option is supplied', async () => {
++test('explicit entry save can record all planned sets when no preservation option is supplied', async () => {
+     const f = await plannedFixture();
+     try { await f.entry().save(); assert.deepEqual(f.statuses(), ['completed', 'completed', 'completed']); assert.equal(f.writes.length, 3); }
+     finally { f.close(); }
+--- a/tests/training-batch-entry.test.ts
++++ b/tests/training-batch-entry.test.ts
+@@ -306,7 +306,7 @@
+ });
+ 
+ 
+-test('normal recording keeps effort and two controls inline, and opens an existing note in place', async () => {
++test('normal recording keeps effort and the row edit control inline, with recording at the set index', async () => {
+     const f = fixture(); f.h.render(); await settle();
+     assert(!nodes(f.h.render()).some(element => element.props.className === 'set-batch-disclosure' || element.type === 'footer'));
+     assert.equal(f.recover(), undefined); f.add();
+@@ -317,7 +317,8 @@
+     assert(!nodes(main).some(element => element.props['aria-label'] === '第 1 組 RPE／RIR'));
+     assert(!nodes(main).some(element => element.type === 'textarea'));
+     const controls = nodes(main).find(element => element.props.className === 'set-row-controls');
+-    assert.equal(React.Children.toArray(controls.props.children).length, 2);
++    assert.equal(React.Children.toArray(controls.props.children).length, 1);
++    assert(nodes(main).some(element => (element.props.label || element.props['aria-label']) === '記錄第 1 組'));
+     assert(!nodes(main).some(element => element.props['aria-label'] === '刪除第 1 組'));
+     const cells = nodes(main).filter(element => element.type === 'td').map(element => element.props.className);
+     assert(cells.indexOf('set-effort-cell') > cells.indexOf('metric-cell metric-reps'));
+--- a/tests/training-history.test.ts
++++ b/tests/training-history.test.ts
+@@ -40,7 +40,8 @@
+     const editor = new Training({ ctx, route: '/train?session=' + session.id + '&returnTo=' + encodeURIComponent(returnTo) });
+     const tools = nodes(editor.render()).find(node => node.type?.name === 'RestTimer').props.renderToggle(null);
+     const editorDeletion = nodes(tools).find(node => node.props['aria-label'] === '刪除訓練');
+-    assert(editorDeletion); assert.equal(editorDeletion.props.children.props.name, 'trash');
++    assert(editorDeletion); assert(nodes(editorDeletion).some(node => node.props.name === 'trash'));
++    assert(nodes(editorDeletion).some(node => Array.isArray(node.props.children) && node.props.children.includes('刪除訓練')));
+     editor.mounted = true; editor.setState = (value: any) => Object.assign(editor.state, value);
+     await editor.backToJournal(); assert.equal(calls.at(-1), returnTo);
+ });
+--- /dev/null
++++ b/tests/training-save-planned.test.ts
+@@ -0,0 +1,145 @@
++import test, { before, after } from 'node:test';
++import assert from 'node:assert/strict';
++import 'fake-indexeddb/auto';
++import { IndexedRepository } from '../packages/storage/repository.ts';
++import { id, type RecordRow } from '../packages/domain/types.ts';
++import { buildTrainingReview } from '../packages/domain/training-review.ts';
++import { trainingHistory } from '../apps/web/src/lib/training-history.ts';
++import { draftValue } from '../apps/web/src/lib/training.ts';
++import { loadUi } from './fixtures/load-ui.ts';
++import { hook, nodes, row, ready } from './fixtures/set-logger.ts';
++
++let Training: any, SetLogger: any;
++const globals = new Map(['window', 'document', 'location', 'navigator', 'requestAnimationFrame'].map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
++before(async () => {
++    for (const [key, value] of Object.entries({
++        window: Object.assign(new EventTarget(), { setInterval, clearInterval }),
++        document: Object.assign(new EventTarget(), { documentElement: { lang: 'zh-Hant' }, visibilityState: 'visible' }),
++        location: { hash: '#/train' }, navigator: { onLine: false },
++        requestAnimationFrame: (callback: FrameRequestCallback) => setTimeout(() => callback(performance.now()), 0),
++    })) Object.defineProperty(globalThis, key, { configurable: true, value });
++    ({ Training, SetLogger } = await loadUi("export { Training } from './apps/web/src/pages/Training.tsx'; export { SetLogger } from './apps/web/src/components/SetLogger.tsx';"));
++});
++after(() => { for (const [key, descriptor] of globals) if (descriptor) Object.defineProperty(globalThis, key, descriptor); else delete (globalThis as any)[key]; });
++
++async function workout(batch = true, entryMode = 'after_training') {
++    const owner = id(), session = row('sessions', { name: 'Upper A', date: '2026-12-04', status: 'active', entryMode });
++    const exercises = ['Bench', 'Row', 'Press'].map(name => row('exercises', { name, trackingMode: 'weight_reps', weightMode: 'total' }));
++    const blocks = exercises.map((exercise, position) => row('blocks', { exerciseId: exercise.id, sessionId: session.id, nameSnapshot: exercise.data.name, position }));
++    const sets = blocks.flatMap((block, b) => Array.from({ length: 4 }, (_, position) => row('sets', {
++        sessionId: session.id, exerciseId: block.data.exerciseId, blockId: block.id, position,
++        weight: b === 0 ? position < 2 ? 65 : 67.5 : b === 1 ? 45 : 18,
++        reps: b === 0 ? [8, 8, 7, 6][position] : 10,
++        status: b === 0 ? 'completed' : 'planned', setKind: 'work', side: 'both',
++        plannedSnapshot: { weight: b === 0 ? 65 : b === 1 ? 45 : 18, reps: b === 0 ? 8 : 10 },
++    })));
++    const initial = [session, ...exercises, ...blocks, ...sets].map(value => Object.assign(value, { userId: owner }));
++    let repo = await IndexedRepository.open(owner, id());
++    await repo.snapshot(initial, 'fixture');
++    const routes: string[] = [], toasts: string[] = [], loggers: ReturnType<typeof hook>[] = [];
++    let view: any, fail = false;
++    const ctx: any = {
++        user: { id: owner }, privacyGeneration: 0, rows: await repo.list(),
++        repo: { meta: (...args: any[]) => (repo.meta as any)(...args), get: (...args: any[]) => (repo.get as any)(...args), list: (...args: any[]) => (repo.list as any)(...args) },
++        goto: (route: string) => routes.push(route), toast: (message: string) => toasts.push(message),
++        write: async (...args: any[]) => { if (fail) throw Error('Storage write failed'); const saved = await (repo.write as any)(...args); await refresh(); return saved; },
++    };
++    async function refresh() { ctx.rows = await repo.list(); for (const h of loggers) h.render(); }
++    if (batch) ctx.writeBatch = async (writes: any[]) => { if (fail) throw Error('Storage write failed'); const saved = await repo.writeBatch(writes); await refresh(); return saved; };
++    async function mount() {
++        view = new Training({ ctx, route: '/train?session=' + session.id });
++        view.mounted = true; view.setState = (update: any) => Object.assign(view.state, typeof update === 'function' ? update(view.state, view.props) : update);
++        for (const block of blocks) {
++            const h = hook(SetLogger, { ctx, session: ctx.rows.find((r: RecordRow) => r.id === session.id), block, exercise: exercises.find(r => r.id === block.data.exerciseId), disabled: false, register: view.registerEntry, onEdit() {} });
++            loggers.push(h); await ready(h);
++            for (let i = 0; i < 100 && !view.entries.get(block.id)?.ready(); i++) { await new Promise(done => setTimeout(done, 2)); h.render(); }
++            assert.equal(view.entries.get(block.id)?.ready(), true);
++        }
++    }
++    await mount();
++    return {
++        ctx, session, blocks, sets, loggers, routes, toasts, view: () => view,
++        fail: (value: boolean) => { fail = value; },
++        inputs: (block = 0) => nodes(loggers[block].render()).filter(element => element.props.draft),
++        async reload() {
++            for (const h of loggers) h.unmount(); loggers.length = 0; view.mounted = false;
++            repo.close(); repo = await IndexedRepository.open(owner, id()); ctx.rows = await repo.list(); await mount();
++        },
++        async savedRows() { return repo.list(); },
++        close() { for (const h of loggers) h.unmount(); repo.close(); },
++    };
++}
++function assertActual(rows: RecordRow[], sessionId: string, owner: string, expectedVolume = 1917.5) {
++    const sets = rows.filter(r => r.kind === 'sets' && r.data.sessionId === sessionId);
++    assert.equal(sets.filter(r => r.data.status === 'completed').length, 4);
++    assert.equal(sets.filter(r => r.data.status === 'planned').length, 8);
++    const history = trainingHistory(rows, owner), summary = history.summaries.get(sessionId)!;
++    assert.equal(summary.recorded, 4); assert.equal(summary.planned, 8);
++    assert.equal([...history.blockSummaries.values()].reduce((n, b) => n + b.volumeKg, 0), expectedVolume);
++    const stats = buildTrainingReview(rows, owner, '2026-12-04', '2026-12-04');
++    assert.equal(stats.current.sets, 4); assert.equal(stats.current.volume, expectedVolume);
++}
++
++for (const batch of [true, false]) for (const entryMode of ['after_training', 'during_training']) {
++    test('whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: ' + entryMode + ', batch=' + batch, async () => {
++        const f = await workout(batch, entryMode);
++        try {
++            await f.view().saveSession(f.session);
++            assert.equal(f.view().state.saveError, '');
++            await f.reload(); assertActual(await f.savedRows(), f.session.id, f.ctx.user.id);
++            assert.equal(f.ctx.rows.find((r: RecordRow) => r.id === f.session.id).data.status, 'completed');
++            assert.deepEqual(f.routes, ['/train?view=history']);
++        } finally { f.close(); }
++    });
++}
++
++test('failed whole-workout save retains a completed edit and planned input, then retry persists exactly the intended results', async () => {
++    const f = await workout();
++    try {
++        let input = f.inputs()[0]; input.props.onChange(draftValue(input.props.draft, 'weight', '70'));
++        input = f.inputs(1)[0]; input.props.onChange(draftValue(input.props.draft, 'weight', '47.5'));
++        f.fail(true); await f.view().saveSession(f.session);
++        assert.equal(f.view().state.saveError, 'Storage write failed');
++        assert.deepEqual(f.routes, []); assert.deepEqual(f.toasts, []);
++        assertActual(await f.savedRows(), f.session.id, f.ctx.user.id);
++        assert.equal(f.inputs()[0].props.draft.values.weight, '70');
++        assert.equal(f.inputs(1)[0].props.draft.values.weight, '47.5');
++        f.fail(false); await f.view().saveSession(f.session); await f.reload();
++        assertActual(await f.savedRows(), f.session.id, f.ctx.user.id, 1957.5);
++        assert.equal(f.inputs()[0].props.draft.values.weight, '70');
++        assert.equal(f.inputs(1)[0].props.draft.values.weight, '47.5');
++        assert.equal(f.inputs(1)[0].props.planned, true);
++    } finally { f.close(); }
++});
++
++test('untouched incomplete planned prescription does not block saving the four actual sets', async () => {
++    const f = await workout();
++    try {
++        const input = f.inputs(1)[0]; input.props.onChange(draftValue(input.props.draft, 'weight', ''));
++        await f.view().saveSession(f.session); assert.equal(f.view().state.saveError, '');
++        assert.deepEqual(f.routes, ['/train?view=history']);
++        await f.reload(); assertActual(await f.savedRows(), f.session.id, f.ctx.user.id);
++        assert.equal(f.inputs(1)[0].props.draft.values.weight, '');
++        assert.equal(f.inputs(1)[0].props.planned, true);
++    } finally { f.close(); }
++});
++
++test('retrospective newly added actual set is saved while prefilled planned rows remain planned', async () => {
++    const f = await workout();
++    try {
++        nodes(f.loggers[0].render()).find(element => element.props.kind === 'small add-set-row').props.onClick();
++        const input = f.inputs().find(element => !f.sets.some(set => set.id === element.props.draft.id));
++        assert(input);
++        input.props.onChange(draftValue(draftValue(input.props.draft, 'weight', '70'), 'reps', '5'));
++        await f.view().saveSession(f.session); assert.equal(f.view().state.saveError, '');
++        await f.reload();
++        const rows = await f.savedRows(), sets = rows.filter(r => r.kind === 'sets');
++        assert.equal(sets.filter(r => r.data.status === 'completed').length, 5);
++        assert.equal(sets.filter(r => r.data.status === 'planned').length, 8);
++        const actual = sets.find(r => r.id === input.props.draft.id)!;
++        assert.equal(actual.data.weight, 70); assert.equal(actual.data.reps, 5);
++        const history = trainingHistory(rows, f.ctx.user.id).summaries.get(f.session.id)!;
++        assert.equal(history.recorded, 5); assert.equal(history.planned, 8);
++        assert.equal(buildTrainingReview(rows, f.ctx.user.id, '2026-12-04', '2026-12-04').current.volume, 2267.5);
++    } finally { f.close(); }
++});

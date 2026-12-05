@@ -1,0 +1,323 @@
+import { setLocalPreference } from "../lib/localPreference";
+import { isComposingKey } from "../lib/keyboard";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import type { Note } from "../lib/api";
+import { scrollDocumentBlockIntoView } from "../lib/documentOutline";
+import { NoteAppearanceProvider, NoteCover } from "./NoteAppearance";
+
+import NoteTasks from "./NoteTasks";
+function wideBlocks(blocks: any[]): boolean {
+  return (blocks || []).some(block => ["columns","databaseView","referenceColumns"].includes(block.type) || wideBlocks(block.children || []));
+}
+
+export function NoteSurface({
+  note,
+  jump,
+  children,
+  onAppearanceChange,
+  appearanceDisabled = false,
+  beforeTaskCapture,
+  captureBeforeLeave,
+  label,
+}: {
+  note: Note;
+  jump: { id: string; block: string } | null;
+  children: ReactNode;
+  onAppearanceChange?: (patch: Partial<Note>) => void | Promise<unknown>;
+  appearanceDisabled?: boolean;
+  beforeTaskCapture?: () => Promise<void>;
+  captureBeforeLeave?: { current: (() => void) | null };
+  label?: string;
+}) {
+  const surface = useRef<HTMLDivElement>(null);
+  // BlockNote creates its React node views just after the editor DOM. Keep the
+  // opening surface together until the first visible embedded databases mount.
+  const [pageOpening, setPageOpening] = useState(() => note.kind === "document");
+  useLayoutEffect(() => {
+    if (!pageOpening || !surface.current) return;
+    const node = surface.current;
+    let frame = 0, consecutive = 0;
+    const check = () => {
+      const editor = node.querySelector(".bn-editor");
+      const viewport = node.getBoundingClientRect();
+      const databaseBlocks = Array.from(node.querySelectorAll<HTMLElement>('[data-content-type="databaseView"]'));
+      const pending = databaseBlocks.some(block => {
+        const box = block.getBoundingClientRect();
+        return box.top < viewport.bottom + 60 && box.bottom >= viewport.top && !block.querySelector(".database-editor .db-bar, [role=alert], .database-create-inline");
+      });
+      const hasContent = !!editor?.querySelector(".bn-block-outer");
+      const awaitingNodeViews = hasContent && !!editor?.querySelector('[data-content-type="databaseView"]:empty');
+      if (hasContent && !pending && !awaitingNodeViews && ++consecutive >= 2) setPageOpening(false);
+      else {
+        if (!editor || pending) consecutive = 0;
+        frame = requestAnimationFrame(check);
+      }
+    };
+    frame = requestAnimationFrame(check);
+    // If a dependency fails or the network disappears, reveal its real error /
+    // offline state rather than keep the entire page covered indefinitely.
+    const timer = setTimeout(() => setPageOpening(false), 2500);
+    return () => { cancelAnimationFrame(frame); clearTimeout(timer); };
+  }, [pageOpening, note.id]);
+  useLayoutEffect(() => {
+    const node = surface.current;
+    if (!node || note.kind !== "document") return;
+    const key = "kanso-scroll-" + note.id;
+    const block = jump?.id === note.id ? jump.block : undefined;
+    let saved = Number(localStorage.getItem(key)) || 0;
+    const anchorKey = key + "-block";
+    type PageAnchor = { id: string; offset: number };
+    let anchor: PageAnchor | null = JSON.parse(localStorage.getItem(anchorKey) || "null");
+    let position = saved;
+    let anchorFrame = 0, holdingAnchor = false;
+    let restoring = true, capturedBeforeLeave = false;
+    let stopJump: (() => void) | undefined;
+    const mutations = new MutationObserver(restore);
+    const sizes = new ResizeObserver(restore);
+    const editor = node.querySelector(".editor-region");
+    const heading = node.querySelector(".document-heading");
+    const title = heading?.querySelector(".document-title");
+    // Metadata focus can scroll a few pixels into the title. Reopen at the
+    // complete heading; positions further into the document stay untouched.
+    if (saved > 0 && title && saved < title.getBoundingClientRect().bottom - node.getBoundingClientRect().top + node.scrollTop) {
+      saved = 0;
+      position = 0;
+      anchor = null;
+    }
+    function stop() {
+      capturedBeforeLeave = false;
+      restoring = false;
+      mutations.disconnect();
+      sizes.disconnect();
+      cancelAnimationFrame(anchorFrame);
+      node?.removeEventListener("contentvisibilityautostatechange", scheduleAnchor, true);
+    }
+    function scheduleAnchor() {
+      if (!restoring || !holdingAnchor || anchorFrame) return;
+      anchorFrame = requestAnimationFrame(() => { anchorFrame = 0; restore(); });
+    }
+    function restore() {
+      if (!node || !restoring) return;
+      if (block) {
+        const target = node.querySelector<HTMLElement>(
+          '[data-id="' + CSS.escape(block) + '"]',
+        );
+        if (!target) return;
+        stopJump = scrollDocumentBlockIntoView(target);
+      } else {
+        if (saved > 0) {
+          if (!node.querySelector(".bn-editor")) return;
+          const disclosure = history.state?.recordDisclosure;
+          if (disclosure?.noteId === note.id && disclosure.fields.length && !node.querySelector(".record-properties")) return;
+          const origin = node.getBoundingClientRect().top - node.scrollTop;
+          const pending = Array.from(node.querySelectorAll<HTMLElement>(
+            ".database-embed-loading, .database-embed-editor .loading-surface",
+          )).find((embed) => embed.getBoundingClientRect().top - origin <= saved);
+          // Bring earlier lazy embeds into range before measuring the destination.
+          if (pending) {
+            const top = pending.getBoundingClientRect().top - origin;
+            node.scrollTop = Math.min(saved, Math.max(0, top - node.clientHeight / 2));
+            return;
+          }
+        }
+        const target = anchor && editor
+          ? editor.querySelector<HTMLElement>('.bn-block-outer[data-id="' + CSS.escape(anchor.id) + '"]') : null;
+        if (target && anchor) {
+          if (!holdingAnchor) {
+            holdingAnchor = true;
+            mutations.disconnect();
+            node.addEventListener("contentvisibilityautostatechange", scheduleAnchor, true);
+          }
+          const offset = target.getBoundingClientRect().top - node.getBoundingClientRect().top - anchor.offset;
+          if (Math.abs(offset) > 0.75) node.scrollTop += offset;
+          position = node.scrollTop;
+          return;
+        } else {
+          node.scrollTop = saved;
+          if (saved > node.scrollHeight - node.clientHeight + 1) return;
+        }
+      }
+      position = node.scrollTop;
+      stop();
+    }
+    function remember() {
+      if (!node) return;
+      if (restoring) { scheduleAnchor(); return; }
+      position = node.scrollTop;
+    }
+    function persist() {
+      const blocks = editor?.querySelector(".bn-editor > .bn-block-group")?.children;
+      if (!capturedBeforeLeave && !restoring && node?.isConnected && blocks?.length) {
+        position = node.scrollTop;
+        anchor = null;
+        const top = node.getBoundingClientRect().top;
+        const line = top + 20;
+        // Read the settled layout when leaving, including while a dialog covers the page.
+        let low = 0, high = blocks.length;
+        while (low < high) {
+          const middle = (low + high) >>> 1;
+          if (blocks[middle].getBoundingClientRect().bottom < line) low = middle + 1;
+          else high = middle;
+        }
+        const block = blocks[low] as HTMLElement | undefined;
+        if (position && block?.dataset.id && !block.querySelector(".database-embed")) {
+          const blockTop = block.getBoundingClientRect().top;
+          if (blockTop <= line) anchor = { id: block.dataset.id, offset: blockTop - top };
+        }
+      }
+      setLocalPreference(key, String(position));
+      if (anchor) setLocalPreference(anchorKey, JSON.stringify(anchor));
+      else localStorage.removeItem(anchorKey);
+    }
+    function capture() {
+      // The app can reflow its columns before this surface unmounts. Save the
+      // current block while its reading layout is still on screen.
+      persist();
+      stop();
+      capturedBeforeLeave = true;
+    }
+    if (captureBeforeLeave) captureBeforeLeave.current = capture;
+    if (editor) sizes.observe(editor);
+    if (heading) sizes.observe(heading);
+    if (block || saved > 0) mutations.observe(node, { childList: true, subtree: true });
+    restore();
+    node.addEventListener("scroll", remember, { passive: true });
+    node.addEventListener("wheel", stop, { passive: true });
+    node.addEventListener("pointerdown", stop);
+    node.addEventListener("keydown", stop);
+    window.addEventListener("pagehide", persist);
+    return () => {
+      persist();
+      stop();
+      stopJump?.();
+      node.removeEventListener("scroll", remember);
+      node.removeEventListener("wheel", stop);
+      node.removeEventListener("pointerdown", stop);
+      node.removeEventListener("keydown", stop);
+      window.removeEventListener("pagehide", persist);
+      if (captureBeforeLeave?.current === capture) captureBeforeLeave.current = null;
+    };
+  }, [note.id, note.kind, jump, captureBeforeLeave]);
+  return (
+    <NoteAppearanceProvider note={note} disabled={appearanceDisabled} onChange={onAppearanceChange}>
+    <div
+      ref={surface}
+      className={"note-workspace kind-" + note.kind + (note.content?.fullWidth || wideBlocks(note.content?.blocks || []) ? " source-wide" : "")}
+      data-page-opening={pageOpening ? "true" : undefined}
+      aria-busy={pageOpening || undefined}
+      role={label ? "region" : "tabpanel"}
+      aria-label={label}
+      aria-labelledby={label ? undefined : "note-tab-" + note.id}
+    >
+      <NoteCover/>
+      {children}
+      {!appearanceDisabled && !note.trashed && ["document","markdown"].includes(note.kind) && <NoteTasks note={note} host={surface} beforeCapture={beforeTaskCapture}/>}
+    </div>
+    </NoteAppearanceProvider>
+  );
+}
+
+export function useDatabaseScroll(noteId: string, viewId: string, ready: boolean) {
+  const host = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const section = host.current;
+    if (!ready || !section || section.closest(".database-embed")) return;
+    const scroller = section.querySelector<HTMLElement>(
+      ".database-table-wrap, .db-mobile-records, .db-gallery-wrap, .db-list-wrap, .kanban-board, .db-schedule",
+    );
+    if (!scroller) return;
+    const key = "kanso:db-scroll:" + noteId + ":" + viewId;
+    let [left, top] = JSON.parse(sessionStorage.getItem(key) || "[0,0]") as [number, number];
+    scroller.scrollTo(left, top);
+    function remember() {
+      left = scroller!.scrollLeft;
+      top = scroller!.scrollTop;
+    }
+    function persist() {
+      if (left || top) sessionStorage.setItem(key, JSON.stringify([left, top]));
+      else sessionStorage.removeItem(key);
+    }
+    scroller.addEventListener("scroll", remember, { passive: true });
+    window.addEventListener("pagehide", persist);
+    return () => {
+      persist();
+      scroller.removeEventListener("scroll", remember);
+      window.removeEventListener("pagehide", persist);
+    };
+  }, [noteId, viewId, ready]);
+  return host;
+}
+
+export function DocumentTitle({
+  value,
+  onChange,
+  onBlur,
+  readOnly = false,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  onBlur: () => void;
+  readOnly?: boolean;
+}) {
+  const field = useRef<HTMLTextAreaElement>(null);
+  const pendingFocus = useRef<MutationObserver | null>(null);
+  useLayoutEffect(() => () => pendingFocus.current?.disconnect(), []);
+  function focusBody() {
+    const region = field.current?.closest(".note-workspace")?.querySelector(".editor-region");
+    if (!region) return;
+    const focus = () => {
+      // The formatting toolbar mounts before the writing surface.
+      const writing = region.querySelector(":scope > .document-editor-host, .block-context-surface, .markdown-editor:not(.mode-preview)");
+      const target = writing
+        ? writing.querySelector<HTMLElement>(".bn-editor[contenteditable=true], .cm-content[contenteditable=true]")
+        : region.querySelector<HTMLElement>("[contenteditable=true], textarea, input:not([type=hidden]), button:not(:disabled)");
+      target?.focus();
+      return Boolean(target);
+    };
+    pendingFocus.current?.disconnect();
+    if (!focus()) {
+      pendingFocus.current = new MutationObserver(focus);
+      pendingFocus.current.observe(region, { childList: true, subtree: true });
+    }
+  }
+  useLayoutEffect(() => {
+    const el = field.current;
+    if (!el || CSS.supports("field-sizing", "content")) return;
+    function fit() {
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = el.scrollHeight + "px";
+    }
+    fit();
+    const container = el.parentElement;
+    if (!container) return;
+    let width = container.clientWidth;
+    const observer = new ResizeObserver(() => {
+      if (container.clientWidth !== width) {
+        width = container.clientWidth;
+        fit();
+      }
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [value]);
+  return (
+    <textarea
+      ref={field}
+      rows={1}
+      readOnly={readOnly}
+      className="document-title"
+      aria-label="筆記標題"
+      value={value}
+      onChange={(e) => onChange(e.target.value.replace(/[\r\n]+/g, " "))}
+      onBlur={() => { pendingFocus.current?.disconnect(); onBlur(); }}
+      placeholder="未命名"
+      onKeyDown={(e) => {
+        if (e.key === "Enter" && !isComposingKey(e.nativeEvent)) {
+          e.preventDefault();
+          focusBody();
+        }
+      }}
+    />
+  );
+}

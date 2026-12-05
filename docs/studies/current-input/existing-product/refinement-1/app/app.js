@@ -1,0 +1,208 @@
+'use strict';
+/* Original records and storage keys stay compatible with the existing queue. */
+const original = [
+{id:'REL-108',title:'Search index rebuild',service:'Search',owner:'Nora',status:'ready',note:'Refresh the public product index.'},
+{id:'REL-107',title:'Billing worker retry',service:'Billing',owner:'Alex',status:'blocked',note:'Retry queue stalls after an expired lease.'},
+{id:'REL-106',title:'Mobile session refresh',service:'Identity',owner:'Mina',status:'ready',note:'Refresh credentials before the next request.'},
+{id:'REL-105',title:'Image cache eviction',service:'Media',owner:'Nora',status:'blocked',note:'Old image variants remain in the cache.'},
+{id:'REL-104',title:'Audit event export',service:'Admin',owner:'Alex',status:'ready',note:'Export the selected reporting period.'},
+{id:'REL-103',title:'Warehouse reconciliation',service:'Inventory',owner:'Mina',status:'blocked',note:'Reconcile returned orders and available stock.'},
+{id:'REL-102',title:'Notification batching',service:'Messaging',owner:'Nora',status:'ready',note:'Batch repeated delivery updates.'},
+{id:'REL-101',title:'Checkout validation',service:'Checkout',owner:'Alex',status:'ready',note:'Keep field errors close to each input.'}];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const labels = {active:'All active', blocked:'Blocked', ready:'Ready', archived:'Archived'};
+const icons = {
+  ready:'<circle cx="12" cy="12" r="8"/><path d="m8 12 3 3 5-6"/>',
+  blocked:'<circle cx="12" cy="12" r="8"/><path d="M8 12h8"/>',
+  archived:'<path d="M4 7h16v14H4zM3 3h18v4H3zM9 12h6"/>',
+  left:'<path d="m14 6-6 6 6 6"/>',
+  right:'<path d="m10 6 6 6-6 6"/>',
+  archive:'<path d="M4 7h16v14H4zM3 3h18v4H3zM9 12h6"/>'
+};
+const svg = name => '<svg aria-hidden="true" viewBox="0 0 24 24">'+icons[name]+'</svg>';
+let items, context;
+try {items = JSON.parse(localStorage.getItem('release-queue')) || structuredClone(original);}
+catch {items = structuredClone(original);}
+try {context = JSON.parse(sessionStorage.getItem('release-queue-view')) || {};}
+catch {context = {};}
+let selected = context.selected || null;
+let query = context.query || '';
+let filter = context.filter || 'active';
+let queueScroll = context.scroll || 0;
+let drafts = context.drafts || {};
+let undoRecord = null, retryAction = null;
+let errors = {}, saved = {}, composing = false;
+const mobile = () => matchMedia('(max-width:900px)').matches;
+const visible = () => items.filter(x => (filter === 'active' ? x.status !== 'archived' : x.status === filter) && [x.id,x.title,x.service,x.owner].join(' ').toLowerCase().includes(query.toLowerCase()));
+function saveContext() {
+  try {sessionStorage.setItem('release-queue-view',JSON.stringify({selected,query,filter,scroll:queueScroll,drafts}));}
+  catch {}
+}
+function persist(next) {
+  try {localStorage.setItem('release-queue',JSON.stringify(next));items = next;return true;}
+  catch {return false;}
+}
+function badge(status, cls='') {
+  return '<span class="badge '+status+' '+cls+'">'+svg(status)+(labels[status]||status)+'</span>';
+}
+function notify(message, options={}) {
+  $('#notification span').textContent=message;
+  $('#notification').hidden=false;
+  $('#notification').classList.toggle('error',!!options.error);
+  $('#undo').hidden=!options.undo;
+  $('#retry').hidden=!options.retry;
+  retryAction=options.retry||null;
+}
+function hideNotice(){ $('#notification').hidden=true; retryAction=null; }
+function renderFilters() {
+  $('#status-filter').innerHTML=Object.entries(labels).map(([key,label]) => '<button type="button" class="filter" data-filter="'+key+'" aria-pressed="'+(filter===key)+'">'+label+'<span class="count">'+items.filter(x=>key==='active'?x.status!=='archived':x.status===key).length+'</span></button>').join('');
+  document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
+    filter=b.dataset.filter;selected=null;queueScroll=0;saveContext();render();
+    document.querySelector('[data-filter="'+filter+'"]').focus();
+  });
+}
+function ownerOptions(x) {
+  return ['Nora','Alex','Mina'].map(n=>'<option'+(n===(drafts[x.id]||x.owner)?' selected':'')+'>'+n+'</option>').join('');
+}
+function renderQueue() {
+  const rows=visible();
+  $('#result-count').textContent=rows.length+' '+(rows.length===1?'release':'releases');
+  $('#queue').innerHTML=rows.length?rows.map(x=>'<li class="release-row'+(selected===x.id?' selected':'')+(errors[x.id]?' has-error':'')+'">'+
+    '<button class="record" data-id="'+x.id+'" aria-pressed="'+(selected===x.id)+'" aria-label="'+esc(x.title)+', '+x.id+', '+esc(x.service)+', '+labels[x.status]+', assigned to '+esc(x.owner)+'">'+
+    '<span class="row-id">'+x.id+'</span><span class="release-info"><strong>'+esc(x.title)+'</strong><span class="meta"><span class="mobile-id">'+x.id+' · </span>'+esc(x.service)+'</span></span><span class="row-summary">'+esc(x.note)+'</span>'+badge(x.status,'row-status')+'</button>'+
+    '<div class="owner-cell"><select class="inline-owner" data-owner-id="'+x.id+'" aria-label="Assign '+x.id+' to">'+ownerOptions(x)+'</select><span class="owner-feedback" role="status">'+(saved[x.id]?'Saved':'')+'</span></div>'+
+    (errors[x.id]?'<div class="row-error" role="status"><span>Couldn’t save this assignment.</span><button data-retry-id="'+x.id+'">Retry</button></div>':'')+'</li>').join(''):
+    '<li class="empty"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg><h2>'+(query?'No matching releases':filter==='archived'?'No archived releases':'No '+(filter==='active'?'active':filter)+' releases')+'</h2><p>'+(query?'Try another name, service, or owner.':filter==='archived'?'Archived releases will appear here.':'Choose another status to continue.')+'</p><button id="clear">Clear filters</button></li>';
+  document.querySelectorAll('[data-id]').forEach(b=>{
+    b.onclick=()=>openRelease(b.dataset.id);
+    b.onkeydown=e=>{
+      if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+      e.preventDefault();
+      const buttons=[...document.querySelectorAll('[data-id]')],at=buttons.indexOf(b);
+      const idx=e.key==='Home'?0:e.key==='End'?buttons.length-1:Math.max(0,Math.min(buttons.length-1,at+(e.key==='ArrowDown'?1:-1)));
+      buttons[idx].focus();
+    };
+  });
+  document.querySelectorAll('[data-owner-id]').forEach(el=>el.onchange=()=>{
+    drafts[el.dataset.ownerId]=el.value;saveContext();commitOwner(el.dataset.ownerId,'inline');
+  });
+  document.querySelectorAll('[data-retry-id]').forEach(b=>b.onclick=()=>commitOwner(b.dataset.retryId,'inline'));
+  if($('#clear'))$('#clear').onclick=()=>{
+    query='';filter='active';selected=null;queueScroll=0;$('#search').value='';saveContext();render();$('#search').focus();
+  };
+  $('#queue').scrollTop=queueScroll;
+}
+function detailState(x) {
+  if(errors[x.id])return {text:'Couldn’t save. Your assignment is kept here.',className:'status error'};
+  if(drafts[x.id] && drafts[x.id]!==x.owner)return {text:'Unsaved changes',className:'status'};
+  if(saved[x.id])return {text:'Saved locally · Assigned to '+x.owner,className:'status saved'};
+  return {text:'Saved locally',className:'status'};
+}
+function renderDetail() {
+  const x=items.find(x=>x.id===selected),rows=visible(),index=rows.findIndex(x=>x.id===selected);
+  $('#detail').hidden=!x;
+  $('#workspace').classList.toggle('has-detail',!!x);
+  document.body.classList.toggle('detail-open',!!x);
+  if(!x){$('#detail').innerHTML='';return;}
+  const state=detailState(x);
+  $('#detail').innerHTML='<div class="detail-nav"><button class="back" id="back" title="Back to queue (Escape)">'+svg('left')+'Queue</button><span class="detail-position">'+(index>=0?(index+1)+' of '+rows.length:'')+'</span><button class="nav-arrow" id="previous" aria-label="Previous release" title="Previous release (Alt + ↑)"'+(index<=0?' disabled':'')+'>'+svg('left')+'</button><button class="nav-arrow" id="next" aria-label="Next release" title="Next release (Alt + ↓)"'+(index<0||index===rows.length-1?' disabled':'')+'>'+svg('right')+'</button></div>'+
+    '<div class="detail-content"><div class="detail-meta"><span class="row-id">'+x.id+'</span>'+badge(x.status)+'<button class="archive-button" id="archive">'+svg('archive')+(x.status==='archived'?'Restore':'Archive')+'</button></div><h2 id="detail-title" tabindex="-1">'+esc(x.title)+'</h2><p class="service">'+esc(x.service)+'</p><p class="note">'+esc(x.note)+'</p><form id="edit"><label for="owner" class="owner-label">Assigned to</label><div class="assignment"><select id="owner" name="owner">'+ownerOptions(x)+'</select><button class="primary" type="submit" id="save" aria-label="'+(errors[x.id]?'Retry save':'Save changes')+'">'+(errors[x.id]?'Retry':'Save')+'</button></div><span id="save-state" class="'+state.className+'" role="status">'+state.text+'</span></form></div>';
+  $('#back').onclick=closeDetail;
+  $('#previous').onclick=()=>navigate(-1,'previous');
+  $('#next').onclick=()=>navigate(1,'next');
+  $('#owner').onchange=()=>{
+    drafts[x.id]=$('#owner').value;
+    delete errors[x.id];delete saved[x.id];
+    if(drafts[x.id]===x.owner)delete drafts[x.id];
+    const state=detailState(x);$('#save-state').textContent=state.text;$('#save-state').className=state.className;
+    $('#save').textContent='Save';$('#save').setAttribute('aria-label','Save changes');saveContext();
+  };
+  $('#edit').onsubmit=e=>{e.preventDefault();if(!composing)commitOwner(x.id,'detail');};
+  $('#archive').onclick=()=>archiveRelease(x.id);
+}
+function render(){renderFilters();renderDetail();renderQueue();}
+function openRelease(id, focusTarget='heading') {
+  if(!mobile()||!selected)queueScroll=mobile()?window.scrollY:$('#queue').scrollTop;
+  selected=id;saveContext();renderDetail();renderQueue();
+  if(mobile())window.scrollTo(0,0);
+  if(focusTarget==='heading')$('#detail-title')?.focus({preventScroll:true});
+  else {
+    const target=$('#'+focusTarget),other=$('#'+(focusTarget==='next'?'previous':'next'));
+    if(target && !target.disabled)target.focus();else if(other && !other.disabled)other.focus();else $('#detail-title')?.focus();
+  }
+}
+function closeDetail() {
+  const id=selected,returnScroll=queueScroll;selected=null;saveContext();render();
+  document.querySelector('[data-id="'+id+'"]')?.focus({preventScroll:true});
+  if(mobile())window.scrollTo(0,returnScroll);else $('#queue').scrollTop=returnScroll;
+}
+function navigate(direction,focusTarget) {
+  const rows=visible(),i=rows.findIndex(x=>x.id===selected),target=rows[i+direction];
+  if(target)openRelease(target.id,focusTarget);
+}
+function commitOwner(id,origin) {
+  const x=items.find(x=>x.id===id),value=drafts[id]||x.owner;
+  const next=items.map(item=>item.id===id?{...item,owner:value}:item);
+  if(persist(next)){delete drafts[id];delete errors[id];saved[id]=true;}
+  else {drafts[id]=value;errors[id]=true;delete saved[id];}
+  saveContext();renderDetail();renderQueue();
+  const target=(origin==='detail'?$('#save'):document.querySelector('[data-owner-id="'+id+'"]'))||$('#search');
+  target.focus({preventScroll:true});
+}
+function archiveRelease(id) {
+  const x=items.find(x=>x.id===id),previous={...x},updated={...x};
+  const nextId=visible().find(item=>item.id!==id)?.id;
+  if(x.status==='archived'){updated.status=x.previousStatus||'ready';delete updated.previousStatus;}
+  else {updated.previousStatus=x.status;updated.status='archived';}
+  if(!persist(items.map(item=>item.id===id?updated:item))){
+    notify('Couldn’t '+(x.status==='archived'?'restore':'archive')+' '+id+'. Try again.',{error:true,retry:()=>archiveRelease(id)});return;
+  }
+  undoRecord=previous;selected=null;saveContext();render();
+  notify(id+' '+(updated.status==='archived'?'archived':'restored')+'.',{undo:true});
+  (document.querySelector('[data-id="'+nextId+'"]')||document.querySelector('[data-filter="'+filter+'"]'))?.focus({preventScroll:true});
+}
+$('#search').value=query;
+$('#search').oninput=e=>{query=e.target.value;selected=null;queueScroll=0;saveContext();renderDetail();renderQueue();};
+$('#search').oncompositionstart=()=>composing=true;
+$('#search').oncompositionend=()=>composing=false;
+$('#undo').onclick=()=>{
+  if(!undoRecord)return;
+  const record={...undoRecord};
+  if(!persist(items.map(x=>x.id===record.id?record:x))){
+    notify('Couldn’t undo. Try again.',{error:true,undo:true});return;
+  }
+  undoRecord=null;render();notify(record.id+' restored to '+record.status+'.');
+  (document.querySelector('[data-id="'+record.id+'"]')||document.querySelector('[data-filter="'+filter+'"]'))?.focus({preventScroll:true});
+};
+$('#retry').onclick=()=>retryAction?.();
+$('#dismiss').onclick=()=>{
+  hideNotice();
+  (selected?$('#detail-title'):document.querySelector('[data-filter="'+filter+'"]'))?.focus({preventScroll:true});
+};
+$('#export').onclick=()=>{
+  const cell=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const csv='id,title,service,owner,status\n'+items.map(x=>[x.id,x.title,x.service,x.owner,x.status].map(cell).join(',')).join('\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='releases.csv';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Exported '+items.length+' releases.');
+};
+$('#queue').addEventListener('scroll',()=>{
+  if(!mobile()){queueScroll=$('#queue').scrollTop;saveContext();}
+},{passive:true});
+window.addEventListener('scroll',()=>{
+  if(mobile()&&!selected){queueScroll=window.scrollY;saveContext();}
+},{passive:true});
+document.addEventListener('keydown',e=>{
+  if(e.isComposing||composing)return;
+  if(e.key==='Escape'&&selected){e.preventDefault();closeDetail();return;}
+  const editing=e.target.matches('input,select,textarea,[contenteditable="true"]');
+  if(e.key==='/'&&!editing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    e.preventDefault();if(selected&&mobile())closeDetail();$('#search').focus();return;
+  }
+  if(e.altKey && selected && !editing && ['ArrowDown','ArrowUp'].includes(e.key)){
+    e.preventDefault();navigate(e.key==='ArrowDown'?1:-1,e.key==='ArrowDown'?'next':'previous');
+  }
+});
+render();
+if(mobile()&&!selected)requestAnimationFrame(()=>window.scrollTo(0,queueScroll));

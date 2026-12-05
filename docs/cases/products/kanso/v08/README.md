@@ -1,5 +1,14 @@
 # Kanso v0.8 — delivered iterations and review
 
+## Current: iteration 12
+
+[Deployed reading and canvas refinement](iteration-12/README.md): edit a paragraph in chapter 35, navigate through the reading-list breadcrumb and Back, then continue at the same text. A content anchor captured before route reflow survives app/browser history, reload and phone wrapping.
+
+Canvas tools retain their positions. **Read selected card** in the existing toolbar presents source text at **14.4–16 px** on phones while preserving all card geometry, arrows and deliberate camera state. **21/21** workflows, **10/10** history routes, **23/23** preservation checks and **11/11** new regressions pass. Normal Docker deployment preserves the original data mount.
+
+[Seven matched views](iteration-12/caseviewer-pairs.json) retain exact comparison conditions. [Iteration 11](iteration-11/README.md) supplies typed source evidence and contained drawing controls. Earlier checkpoints follow.
+
+
 ## Iteration 10: direct chapters and readable research work
 
 The [current deployed refinement](iteration-10/README.md) opens long-note chapters in one toolbar activation, returns to the selected heading after editing and reload, and preserves existing source-card positions and manual resizing. Cards use 23 px titles, 17 px section headings and 16 px body text with 24 px line height. An empty shortcut header no longer occupies 44 px; its pin action stays in the notebook header.

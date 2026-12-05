@@ -34,10 +34,11 @@ def check_link(source, target):
     path = (source.parent / unquote(parts.path)).resolve()
     if not path.exists():
         message = f"{source.relative_to(ROOT)}: broken link {target}"
-        # Benchmark submissions are frozen evidence, including incomplete unused demos.
+        # Benchmark submissions and raw captured response HTML are frozen evidence.
         # Keep reporting their broken links; maintained product/skill links remain fatal.
         relative = source.relative_to(ROOT).as_posix()
-        if relative.startswith(("docs/arena/candidates/", "docs/reviews/v08/blind-queue/")):
+        if relative.startswith(("docs/arena/candidates/", "docs/reviews/v08/blind-queue/",
+                                "docs/reviews/v08/polish-cold-10/provenance/")):
             archived_errors.append(message)
         else:
             errors.append(message)
@@ -63,5 +64,5 @@ if errors:
     sys.exit(1)
 print("Skill structure and maintained local links passed.")
 if archived_errors:
-    print(f"Retained {len(archived_errors)} broken links in frozen benchmark submissions:")
+    print(f"Retained {len(archived_errors)} broken links in frozen submissions and captured responses:")
     print("\n".join(archived_errors))
