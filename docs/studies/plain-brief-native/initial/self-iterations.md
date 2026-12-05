@@ -97,3 +97,11 @@ No independent review was received before this work. Each change below follows t
 - The actual normal keyboard screenshot shows the complete final sentence and insertion caret. The AX5 screenshot still stops at the beginning of the final paragraph; the final line and caret remain outside the visible area.
 - The complete run facts, source-owner excerpt and test42 operation are fixed under evidence/v08/plain-brief-native-initial/run-09/. This run does not complete first delivery.
 - Next step measures the existing native UITextView focus, selection, caret/window geometry and internal scroll state at text change and after actual layout completion. The same test42 captures both moments; neither the probe nor test scrolls to the end.
+
+## Run 10 — diagnostic code excluded by missing Debug compilation condition
+
+- Source: 698b70c6a5210180a7d994d87a530ee83871d964; CI https://github.com/susuky/productive-ui/actions/runs/47523339530.
+- The native build succeeded. Both test42 invocations stopped when reading the missing probe, before save. The custom Debug build settings omitted the Swift DEBUG condition, so the planned #if DEBUG probe was not compiled. This was an author configuration error.
+- Normal immediate/later images show a complete final line and caret. AX5 immediate/later images show the final line entering the keyboard-toolbar region. No native geometry files or layout-settled signal were produced.
+- The saved full note remains; the edit draft remains because save was not reached. Eight data comparisons pass, draft removal fails, and four later comparisons are not reached.
+- The next source defines DEBUG in the existing project Debug configuration. The same test42 repeats; editor layout, focus, selection, content offset and insets are unchanged.

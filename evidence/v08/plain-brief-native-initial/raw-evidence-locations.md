@@ -15,6 +15,7 @@ The narrow integration file list retains native PNG screenshots, action/audit te
 | [run-07](https://github.com/susuky/productive-ui/actions/runs/47516523478) | [15931517586](https://api.github.com/repos/susuky/productive-ui/actions/artifacts/15931517586/zip) | 322,723,804 | 2026-12-08T12:05:12Z | evidence/v08/plain-brief-native-initial/run-07/native-first-20-47516523478/ |
 | [run-08](https://github.com/susuky/productive-ui/actions/runs/47518663567) | [15931734749](https://api.github.com/repos/susuky/productive-ui/actions/artifacts/15931734749/zip) | 106,941,820 | 2026-12-08T12:28:06Z | evidence/v08/plain-brief-native-initial/run-08/native-first-20-47518663567/ |
 | [run-09](https://github.com/susuky/productive-ui/actions/runs/47520709455) | [15933926296](https://api.github.com/repos/susuky/productive-ui/actions/artifacts/15933926296/zip) | 108,522,477 | 2026-12-08T12:51:17Z | evidence/v08/plain-brief-native-initial/run-09/native-first-20-47520709455/ |
+| [run-10](https://github.com/susuky/productive-ui/actions/runs/47523339530) | [15934337863](https://api.github.com/repos/susuky/productive-ui/actions/artifacts/15934337863/zip) | 196,989,554 | 2026-12-08T13:22:40Z | evidence/v08/plain-brief-native-initial/run-10/native-first-20-47523339530/ |
 
 Run 02 normal-tests.xcresult.zip is 98,189,470 bytes. It contains the complete original normal-size result bundle, including all three tests and their failures. Run 02 large-tests.xcresult.zip is 47,833,106 bytes. The unpacked originals also remain in .artifacts/native20-run02-unpacked/ beneath this isolated worktree. Run 03 and later result bundles remain expanded in their downloaded artifact directories.
 
@@ -26,12 +27,4 @@ Re-download one still-retained original artifact into a new directory with:
 
 Open an expanded .xcresult on macOS with Xcode. The saved export manifests map native screenshots, audit attachments and action text to each test and capture time.
 
-## Original archive container status
-
-All nine artifacts were downloaded with gh run download, which extracted the complete artifact contents into the listed directories. The outer GitHub artifact ZIP containers were not retained as local files. The recorded archive_download_url retrieves each original GitHub ZIP while retained.
-
-The only complete result ZIPs retained as original files are:
-- /home/nvidia/ping/productive-ui/.artifacts/native-build-20/first/evidence/v08/plain-brief-native-initial/run-02/native-first-20-47505353167/normal-tests.xcresult.zip — 98,189,470 bytes.
-- /home/nvidia/ping/productive-ui/.artifacts/native-build-20/first/evidence/v08/plain-brief-native-initial/run-02/native-first-20-47505353167/large-tests.xcresult.zip — 47,833,106 bytes.
-
-All other complete original result bundles remain as downloaded directories, including their automatic recordings. No result bundle was recompressed for this handoff.
+All outer GitHub artifact ZIP containers were extracted by gh run download and are not retained as local outer ZIP files. original-artifact-locations.json records the exact complete local directories and the original result ZIP files that exist. Original result bundles were not recompressed.

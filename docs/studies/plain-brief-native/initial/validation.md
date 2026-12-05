@@ -143,3 +143,11 @@ The 9:41 status bar, battery and Wi-Fi glyph were standardized with simctl. No d
 The full authored workflow script is project/ci-native.sh. Run 07 uses project/ci-final-reading.sh. The final editor-only replay uses project/ci-final-editor.sh. All select the actual available Simulator from simctl output.
 
 The original downloaded xcresult bundles and recordings remain in the isolated worktree. raw-evidence-locations.md records their exact directories, artifact IDs, original archive sizes, download URLs and three-day CI expiry. integration-files.txt identifies the exact narrow integration files: source/project/tests, frozen skill, native screenshots, logs, JSON, action/audit text, downloads and freeze records. Large xcresult bundles and recordings stay at their recorded original locations.
+
+## Run 10 diagnostic setup result
+
+Run10 (47523339530), source698b70c6a5210180a7d994d87a530ee83871d964, built successfully but both test42 invocations failed reading the missing probe. The custom Debug configuration omitted the Swift DEBUG condition; the planned probe was excluded. Native geometry files and a layout-settled signal were not produced.
+
+Normal immediate/later images show the complete final line/caret. AX5 immediate/later images place the final line and caret at the keyboard-toolbar height. Original capture names remain unchanged; the after-native-layout image followed the failed observation wait.
+
+The test stopped before save. Eight actual-data comparisons pass, draft removal fails, and four later comparisons are not reached. The complete saved note and edit draft remain. The next replay enables the planned diagnostic compilation condition, using the same test42 and unchanged editor behavior.

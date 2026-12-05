@@ -6,7 +6,7 @@
 - Execution skill: WebCodex tasks (`c4/webcodex-tasks`), for task/process continuity only.
 - Repository root AGENTS.md read; no nested applicable AGENTS.md was present under the new study paths.
 - All exhibition names and personal prose in this study are original fictional examples.
-- No existing product, prior review content, case study or review feedback was consulted.
+- No existing product, prior product review or case study was consulted. No independent product review was received before first delivery.
 - Repository check output reported pre-existing frozen-link paths; no linked content was opened.
 
 ## Official references consulted on 2026-12-05
@@ -57,7 +57,7 @@ The final-line investigation also consulted [Apple contentMargins](https://devel
 
 ## Existing native editor diagnostic
 
-The run 10 probe uses official UIKit APIs on the existing TextEditor's UITextView. It is compiled in DEBUG and instantiated only by the test42-specific launch argument. It does not write text, selection, content offset or insets.
+The editor diagnostic probe uses official UIKit APIs on the existing TextEditor's UITextView. It is compiled in DEBUG and instantiated only by the test42-specific launch argument. It does not write text, selection, content offset or insets.
 
 - https://developer.apple.com/documentation/swiftui/uiviewrepresentable — attach the diagnostic view without changing the editor owner.
 - https://developer.apple.com/documentation/uikit/uitextview/textdidchangenotification — observe the actual native text-change sender.
@@ -65,3 +65,7 @@ The run 10 probe uses official UIKit APIs on the existing TextEditor's UITextVie
 - https://developer.apple.com/documentation/uikit/uiview/layoutifneeded() — complete pending layout between main-runloop turns.
 
 The test preserves the original immediate capture and waits on the probe's actual layout-settled accessibility value before a second capture. It never scrolls the note to its end.
+
+The parent coordinated engineering diagnosis of the already observed AX5 keyboard obstruction: preserve run09 facts, measure native focus/selection/caret/scroll geometry, and distinguish immediate from layout-settled capture in the same test42. This coordination is recorded as part of the author's self-iterations. The ordinary brief and frozen Productive UI folder remain the design inputs.
+
+Run10 recorded a setup error: the custom project Debug configuration had no Swift DEBUG compilation condition, so the planned probe was excluded. Its captures and failed results remain intact. The next source explicitly defines DEBUG in that existing configuration before repeating the same diagnostic operation.

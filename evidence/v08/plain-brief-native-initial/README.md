@@ -20,6 +20,7 @@ Application: Afterlight / 餘光. Study material: docs/studies/plain-brief-nativ
 | [run-07](https://github.com/susuky/productive-ui/actions/runs/47516523478) | b393af3cfd2c204ef43ab9267cd39c01574e0e73 | failure | 906 | 322,723,804 |
 | [run-08](https://github.com/susuky/productive-ui/actions/runs/47518663567) | 19566e506adc54ecfba74cd5fbace09d008ba7dc | success | 806 | 106,941,820 |
 | [run-09](https://github.com/susuky/productive-ui/actions/runs/47520709455) | c587b9745f9f004b3834fd29ec28bab86d53cda5 | success | 827 | 108,522,477 |
+| [run-10](https://github.com/susuky/productive-ui/actions/runs/47523339530) | 698b70c6a5210180a7d994d87a530ee83871d964 | failure | 918 | 196,989,554 |
 
 Run 06 completed the full authored exhibition/work lifecycle and all 13 actual-data comparisons. Its final normal audit assertion failed. Run 07 completed reading/editor/save assertions and all 13 data comparisons; the four native-clear boundary taps succeeded. Its final reading audit assertions failed. Run 08 completed both editor tests and all 13 data comparisons; actual image inspection still found the final-line obstruction. All these outcomes remain unchanged.
 
@@ -28,3 +29,5 @@ Run 09 (47520709455), source c587b9745f9f004b3834fd29ec28bab86d53cda5, repeats o
 The integration manifest includes the small original evidence and native screenshots. Full xcresult bundles, automatic recordings and binary event snapshots remain at the raw locations. The run 02 normal-tests.xcresult.zip is 98,189,470 bytes and is excluded from the narrow integration list.
 
 Automated accessibility audits and active accessibility trees are recorded. Actual VoiceOver operation was not performed.
+
+Run10 built successfully, but the planned DEBUG-only geometry probe was excluded by a missing Swift Debug compilation condition. Both tests stopped reading the missing probe before save. Original immediate/later images, failed results and retained draft remain. run-10/FACTS.md records this author setup error and exact scope.

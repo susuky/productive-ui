@@ -401,7 +401,7 @@ import XCTest
                                    "\"utf16Count\":" + String(expected.utf16.count)), object: probe)
         let layoutResult = XCTWaiter.wait(for: [settled], timeout: 5)
         capture("final-editor-after-native-layout")
-        let geometry = XCTAttachment(string: probe.value as? String ?? "<probe not exposed>")
+        let geometry = XCTAttachment(string: probe.exists ? (probe.value as? String ?? "<no probe value>") : "<probe not exposed>")
         geometry.name = "native-editor-layout-settled-geometry"
         geometry.lifetime = .keepAlways
         add(geometry)
