@@ -60,6 +60,29 @@ Inspect rendered screenshots for manual background cases, including gradients, i
 
 Keep the exact selector, viewport, thresholds, and findings with the comparison. Resolve findings against the control's role and applicable exceptions. Report observations and remaining failed checks directly.
 
+## Independent checks during editing
+
+For web work with Playwright, run the bundled rendered checks and axe-core together. Add the project's development dependency using its package manager when needed; the audit command loads it from the project:
+
+~~~sh
+npm install --save-dev @axe-core/playwright
+node path/to/productive-ui/scripts/audit-page.mjs http://localhost:5173 --axe --ready main --format sarif --out .artifacts/interface.sarif
+~~~
+
+The --axe result includes axe's original violations, passes, incomplete checks and rule documentation. Each violated node also enters the normal JSON/SARIF findings as axe:<rule-id>. Both engines must finish before the command reports success. Exit 0 means no reported findings, 2 means actual findings, and 1 means execution failed. Inspect incomplete checks and the actual task before deciding the interface is finished.
+
+Keep checks running while editing a live development preview:
+
+~~~sh
+node path/to/productive-ui/scripts/watch-interface.mjs http://localhost:5173 --watch src --axe --ready main --out .artifacts/interface.json
+~~~
+
+Watch the actual source directories; keep the output outside them. The watcher audits immediately and after source changes, queues changes made during an active audit, and records each run's exit code. Stop it when the work is finished. In CI, run the ordinary audit command after the project's build and preview are ready. Use --after-click for a directly reachable menu or state.
+
+For an authenticated or stateful test, use the project's existing browser context and the official AxeBuilder({page}).analyze() API after each meaningful state is exposed. Create the page with browser.newContext() and context.newPage(). Keep the rendered checks and original axe result beside the task's interaction evidence.
+
+Sources: [axe-core API](https://github.com/dequelabs/axe-core/blob/develop/doc/API.md), [official Playwright integration](https://github.com/dequelabs/axe-core-npm/tree/develop/packages/playwright).
+
 ## Forms and live updates
 
 Associate errors with their fields. Explain what must change and preserve input. On a failed submission, focus an appropriate error summary or field according to the form's size and existing pattern.

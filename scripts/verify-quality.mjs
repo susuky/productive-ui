@@ -6,7 +6,9 @@ import {chromium} from 'playwright';
 import {auditInterface} from '../skills/productive-ui/scripts/audit-interface.mjs';
 import {measureWorkspace} from '../skills/productive-ui/scripts/measure-workspace.mjs';
 import {verifyMeasurementRegressions} from './verify-measurements.mjs';
-const roots={current:resolve('docs'),baseline:resolve('.artifacts/v03-before/docs')};
+const roots={current:resolve(process.env.DEMO_DOCS_ROOT||'docs'),baseline:resolve('.artifacts/v03-before/docs')};
+const output=resolve(process.env.VERIFY_OUTPUT_DIR||'docs');
+const fixturePath=resolve('scripts/fixtures/stillwork-workspace.json');
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png'};
 const server=createServer(async(req,res)=>{
   try{
@@ -23,6 +25,17 @@ const base='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true,args:['--disable-dev-shm-usage']});
 const result={generatedAt:new Date().toISOString(),browser:browser.version(),checks:[],observations:[]};
 async function check(name,task){try{await task();result.checks.push({name,status:'passed'});console.log('PASS '+name);}catch(e){result.checks.push({name,status:'failed',detail:e.message});console.log('FAIL '+name+': '+e.message);}}
+
+async function openWorkspace(page,scene,embed=true){
+  await page.goto(base+'/current/demo/index.html?scene=inbox&mode=after');
+  await page.locator('.app-shell').waitFor();
+  await page.locator('.demo-options>summary').click();
+  const chooser=page.waitForEvent('filechooser');await page.locator('#import-workspace').click();
+  await(await chooser).setFiles(fixturePath);await page.locator('#confirm-notes-import').click();
+  await page.goto(base+'/current/demo/index.html?scene='+scene+'&mode=after'+(embed?'&embed=1':''));
+  await page.locator('.app-shell').waitFor();
+}
+
 try{
   await verifyMeasurementRegressions(browser,check);
   await check('auditor finds known failures and accepts readable text',async()=>{
@@ -66,6 +79,12 @@ try{
         const page=await browser.newPage({viewport});
         await page.goto(base+'/current/demo/index.html?scene='+scene+'&mode=after&embed=1');
         await page.locator('.app-shell').waitFor();
+        const empty=await page.evaluate(auditInterface,{root:'.app-shell',minTextPx:12,targetPx:24});
+        result.observations.push({scene,viewport,state:'empty',...empty});
+        const emptyCore=empty.findings.filter(x=>['text-contrast','control-name','page-overflow'].includes(x.rule));
+        if(emptyCore.length)failures.push({scene,viewport,state:'empty',findings:emptyCore});
+        await openWorkspace(page,scene);
+        await page.locator('.app-shell').waitFor();
         const report=await page.evaluate(auditInterface,{root:'.app-shell',minTextPx:12,targetPx:24});
         result.observations.push({scene,viewport,...report});
         const core = report.findings.filter(x=>['text-contrast','control-name','page-overflow'].includes(x.rule));
@@ -79,19 +98,30 @@ try{
     }
     assert.deepEqual(failures,[]);
   });
-  await check('Reset shares a toolbar line with the layout controls on phones',async()=>{
-    for(const width of [320,390]){
-      const page=await browser.newPage({viewport:{width,height:640}});
+
+  await check('workspace and install share the phone header and remain in the first frame at true 2x text',async()=>{
+    for(const width of [320,390])for(const two of [false,true]){
+      const page=await browser.newPage({viewport:{width,height:420}});
       await page.goto(base+'/current/index.html');
-      const mode=await page.locator('.mode-switch').boundingBox(),reset=await page.locator('#reset-preview').boundingBox();
-      assert.ok(Math.abs((mode.y+mode.height/2)-(reset.y+reset.height/2))<8);
-      assert.ok(reset.x+reset.width<=width);
+      let fonts=[];
+      if(two)fonts=await page.evaluate(()=>{
+        const all=[...document.querySelectorAll('*')].filter(e=>e instanceof HTMLElement);
+        const rows=all.map(e=>({e,tag:e.tagName,font:parseFloat(getComputedStyle(e).fontSize),line:getComputedStyle(e).lineHeight,appearance:getComputedStyle(e).appearance}));
+        for(const r of rows){r.e.style.setProperty('font-size',r.font*2+'px','important');if(r.line!=='normal')r.e.style.setProperty('line-height',parseFloat(r.line)*2+'px','important');}
+        return rows.map(({e,...r})=>({...r,actualFont:getComputedStyle(e).fontSize,actualLine:getComputedStyle(e).lineHeight,actualAppearance:getComputedStyle(e).appearance}));
+      });
+      const entry=await page.getByRole('link',{name:'Open workspace',exact:true}).boundingBox();
+      const install=await page.getByRole('button',{name:'Copy install command',exact:true}).boundingBox();
+      for(const box of [entry,install])assert.ok(box&&box.x>=0&&box.x+box.width<=width+1&&box.y>=0&&box.y+box.height<=420&&box.height>=44);
+      assert.ok(Math.abs((entry.y+entry.height/2)-(install.y+install.height/2))<8);
+      if(two){assert.ok(fonts.some(r=>r.tag==='HTML'));assert.ok(fonts.every(r=>Math.abs(parseFloat(r.actualFont)-r.font*2)<.02));assert.ok(fonts.every(r=>r.actualAppearance===r.appearance));}
+      result.observations.push({fixture:'first-frame-workspace-entry',viewport:{width,height:420},two,entry,install,fonts});
       await page.close();
     }
   });
   await check('mobile formatting controls keep 44px hit areas without overflow',async()=>{
     const page=await browser.newPage({viewport:{width:320,height:568}});
-    await page.goto(base+'/current/demo/index.html?scene=editor&mode=after&embed=1');
+    await openWorkspace(page,'editor');
     await page.locator('[data-note]').first().click();
     await page.locator('.notes-data-menu > summary').click();
     const controls=[];
@@ -105,8 +135,8 @@ try{
     await page.close();
   });
 }finally{
-  await mkdir('docs/assets',{recursive:true});
-  await writeFile('docs/quality-checks.json',JSON.stringify(result,null,2)+'\n');
+  await mkdir(output,{recursive:true});
+  await writeFile(resolve(output,'quality-checks.json'),JSON.stringify(result,null,2)+'\n');
   await browser.close();await new Promise(ok=>server.close(ok));
 }
 console.log(JSON.stringify({passed:result.checks.filter(x=>x.status==='passed').length,failed:result.checks.filter(x=>x.status==='failed').length}));

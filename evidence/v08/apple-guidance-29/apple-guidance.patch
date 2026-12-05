@@ -1,0 +1,901 @@
+diff --git a/skills/productive-ui/scripts/apple-guidance.py b/skills/productive-ui/scripts/apple-guidance.py
+new file mode 100755
+--- /dev/null
++++ b/skills/productive-ui/scripts/apple-guidance.py
+@@ -0,0 +1,143 @@
++#!/usr/bin/env python3
++"""Find focused Apple guidance and read the current official source. Stdlib only."""
++import argparse
++import json
++import re
++import sys
++import urllib.error
++import urllib.request
++from datetime import datetime, timezone
++from pathlib import Path
++
++INDEX = Path(__file__).resolve().parents[1] / "data" / "apple-guidance.json"
++PLATFORMS = {"iphone": "ios", "ios": "ios", "ipad": "ipados",
++             "ipados": "ipados", "mac": "macos", "macos": "macos"}
++FRAMEWORKS = {"swiftui", "uikit", "appkit"}
++STOP = {"a", "an", "the", "and", "or", "for", "of", "to", "in", "on",
++        "with", "our", "app", "should", "when", "at", "is", "it"}
++
++
++def platform(value):
++    result = PLATFORMS.get(value.casefold())
++    if not result:
++        raise argparse.ArgumentTypeError("Choose iPhone/iOS, iPad/iPadOS, or Mac/macOS.")
++    return result
++
++
++def framework(value):
++    result = value.casefold()
++    if result not in FRAMEWORKS:
++        raise argparse.ArgumentTypeError("Choose SwiftUI, UIKit, or AppKit.")
++    return result
++
++
++def words(value):
++    return set(re.findall(r"[a-z0-9]+|[\u3400-\u9fff]+", value.casefold())) - STOP
++
++
++def lookup(entries, query, selected_platform, selected_framework, topic, entry_id, limit):
++    terms = words(query)
++    matches = []
++    for entry in entries:
++        if selected_platform and selected_platform not in entry["platforms"]:
++            continue
++        if selected_framework and entry["framework"] not in ("design", selected_framework):
++            continue
++        if topic and topic not in entry["topics"]:
++            continue
++        if entry_id and entry["id"] != entry_id:
++            continue
++        keywords = " ".join(entry["keywords"]).casefold()
++        title = entry["title"].casefold()
++        detail = (entry["applies_when"] + " " + " ".join(entry["review_actions"])).casefold()
++        found = sorted(t for t in terms if t in keywords or t in title or t in detail)
++        if terms and not found and not entry_id:
++            continue
++        rank = sum(5 * (t in keywords) + 3 * (t in title) + (t in detail) for t in found)
++        rank += 1 if selected_framework == entry["framework"] else 0
++        matches.append((rank, entry["id"], {**entry, "matched_terms": found}))
++    matches.sort(key=lambda item: (-item[0], item[1]))
++    return [item[2] for item in matches[:limit]]
++
++
++def read_source(entry, timeout):
++    request = urllib.request.Request(entry["reading_url"],
++                                    headers={"Accept": "text/markdown"})
++    with urllib.request.urlopen(request, timeout=timeout) as response:
++        raw = response.read()
++        status, resolved = response.status, response.url
++    text = raw.decode("utf-8")
++    header = re.match(r"\s*<!--\s*(\{.*?\})\s*-->", text, re.S)
++    metadata = json.loads(header.group(1)) if header else {}
++    body = text[header.end():] if header else text
++    if not body.lstrip().startswith("#"):
++        raise ValueError("The source did not return its Markdown article.")
++    return {
++        "read_at": datetime.now(timezone.utc).isoformat(),
++        "url": resolved,
++        "http_status": status,
++        "bytes_read": len(raw),
++        "article_characters": len(body),
++        "title": metadata.get("title"),
++        "framework": metadata.get("framework"),
++        "availability": metadata.get("availability", []),
++        "document_type": metadata.get("documentType"),
++    }
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("query", nargs="*", help="Problem terms, English or Traditional Chinese.")
++    parser.add_argument("--platform", type=platform)
++    parser.add_argument("--framework", type=framework)
++    parser.add_argument("--topic", choices=["navigation", "windows", "input", "system"])
++    parser.add_argument("--id", dest="entry_id", help="Retrieve one stable index entry.")
++    parser.add_argument("--limit", type=int, default=5)
++    parser.add_argument("--read", action="store_true", help="Read each current official Markdown page.")
++    parser.add_argument("--timeout", type=float, default=20)
++    parser.add_argument("--format", choices=["text", "json"], default="text")
++    args = parser.parse_args()
++    if args.limit < 1:
++        parser.error("--limit must be positive")
++    data = json.loads(INDEX.read_text(encoding="utf-8"))
++    query = " ".join(args.query)
++    results = lookup(data["entries"], query, args.platform, args.framework,
++                     args.topic, args.entry_id, args.limit)
++    failed = False
++    if args.read:
++        for entry in results:
++            try:
++                entry["source_read"] = read_source(entry, args.timeout)
++            except (OSError, ValueError, urllib.error.URLError) as error:
++                entry["source_read"] = {"error": str(error), "url": entry["reading_url"]}
++                failed = True
++    output = {"query": query, "platform": args.platform, "framework": args.framework,
++              "topic": args.topic, "index_reviewed_at": data["reviewed_at"],
++              "result_count": len(results), "results": results}
++    if args.format == "json":
++        print(json.dumps(output, ensure_ascii=False, indent=2))
++    elif not results:
++        print("No indexed match. Broaden the terms or use --topic navigation/windows/input/system.")
++    else:
++        for entry in results:
++            print(f'\n{entry["id"]}: {entry["title"]}')
++            print("Applies: " + entry["applies_when"])
++            print("Review actions (operate and record each outcome):")
++            for action in entry["review_actions"]:
++                print("  - " + action)
++            print("Apple source: " + entry["source_url"])
++            print("Readable source: " + entry["reading_url"])
++            print("Source last inspected: " + entry.get("verified_at", data["reviewed_at"]))
++            if "source_read" in entry:
++                read = entry["source_read"]
++                if "error" in read:
++                    print("Source read failed: " + read["error"])
++                else:
++                    print(f'Live source: HTTP {read["http_status"]}; {read["bytes_read"]} bytes; {read["read_at"]}')
++                    if read["availability"]:
++                        print("API availability: " + "; ".join(read["availability"]))
++    return 1 if failed else (0 if results else 2)
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/skills/productive-ui/data/apple-guidance.json b/skills/productive-ui/data/apple-guidance.json
+new file mode 100644
+--- /dev/null
++++ b/skills/productive-ui/data/apple-guidance.json
+@@ -0,0 +1,676 @@
++{
++  "reviewed_at": "2026-12-05T20:22:49.520394+00:00",
++  "scope": "Focused self-authored lookup/review index for iPhone, iPad and Mac; actions are prompts for observed review, not automatic conformance findings.",
++  "entries": [
++    {
++      "id": "search-fields",
++      "title": "Search field placement and scope",
++      "platforms": [
++        "ios",
++        "ipados",
++        "macos"
++      ],
++      "framework": "design",
++      "topics": [
++        "navigation",
++        "input"
++      ],
++      "keywords": [
++        "search",
++        "searching",
++        "scope",
++        "sidebar",
++        "toolbar",
++        "compact",
++        "discovery",
++        "ipad",
++        "搜尋",
++        "範圍",
++        "側欄"
++      ],
++      "applies_when": "Use for deciding where search belongs. On iPad/Mac, distinguish cross-column search from filtering the sidebar; on iPhone, inspect the current platform-specific placement options.",
++      "review_actions": [
++        "Identify the collection searched and show that scope in the existing search control.",
++        "Resize an iPad window from multiple columns to compact; keep search associated with its content.",
++        "Enter a discovery area with only a software keyboard connected; check whether automatic focus covers the content."
++      ],
++      "source_url": "https://developer.apple.com/design/human-interface-guidelines/search-fields",
++      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/search-fields.md",
++      "verified_at": "2026-12-05T20:22:47.267741+00:00",
++      "source_availability": []
++    },
++    {
++      "id": "swiftui-search",
++      "title": "SwiftUI searchable placement",
++      "platforms": [
++        "ios",
++        "ipados",
++        "macos"
++      ],
++      "framework": "swiftui",
++      "topics": [
++        "navigation",
++        "input"
++      ],
++      "keywords": [
++        "search",
++        "searchable",
++        "navigationstack",
++        "navigationsplitview",
++        "placement",
++        "binding",
++        "搜尋",
++        "搜尋欄"
++      ],
++      "applies_when": "Use when a SwiftUI view adds searchable to a navigation container or column. Actual placement follows the modifier's position, configuration and target runtime.",
++      "review_actions": [
++        "Inspect which view owns searchable and its query binding.",
++        "Search the intended collection, select a result and navigate back without losing the intended query.",
++        "Compare actual regular/compact placement with the current HIG search-fields page on the supported OS."
++      ],
++      "source_url": "https://developer.apple.com/documentation/swiftui/adding-a-search-interface-to-your-app",
++      "reading_url": "https://developer.apple.com/documentation/swiftui/adding-a-search-interface-to-your-app.md",
++      "verified_at": "2026-12-05T20:22:46.965508+00:00",
++      "source_availability": []
++    },
++    {
++      "id": "uikit-search",
++      "title": "UIKit search controller",
++      "platforms": [
++        "ios",
++        "ipados"
++      ],
++      "framework": "uikit",
++      "topics": [
++        "navigation",
++        "input"
++      ],
++      "keywords": [
++        "search",
++        "uisearchcontroller",
++        "searchbar",
++        "results",
++        "搜尋",
++        "搜尋結果"
++      ],
++      "applies_when": "Use when a UIKit app presents search and manages a separate results controller or updates.",
++      "review_actions": [
++        "Trace the search controller and results updater used by the existing navigation hierarchy.",
++        "Type, clear, cancel and reopen search; verify the results and query state follow the chosen scope.",
++        "Inspect presentation and keyboard behavior on the actual supported iPhone/iPad size."
++      ],
++      "source_url": "https://developer.apple.com/documentation/uikit/uisearchcontroller",
++      "reading_url": "https://developer.apple.com/documentation/uikit/uisearchcontroller.md",
++      "verified_at": "2026-12-05T20:22:46.961292+00:00",
++      "source_availability": [
++        "iOS: 8.0.0 -",
++        "iPadOS: 8.0.0 -",
++        "macCatalyst: 13.1.0 -",
++        "tvOS: -",
++        "visionOS: 1.0.0 -"
++      ]
++    },
++    {
++      "id": "sidebars",
++      "title": "Sidebar navigation",
++      "platforms": [
++        "ios",
++        "ipados",
++        "macos"
++      ],
++      "framework": "design",
++      "topics": [
++        "navigation"
++      ],
++      "keywords": [
++        "sidebar",
++        "navigation",
++        "hierarchy",
++        "selection",
++        "compact",
++        "側欄",
++        "導覽",
++        "階層"
++      ],
++      "applies_when": "Use for top-level destinations or collections when the available window can support a sidebar.",
++      "review_actions": [
++        "Expand a real hierarchy and verify its disclosure labels remain concise.",
++        "Hide/show the sidebar using the platform's existing controls and check the selected detail remains clear.",
++        "Narrow the window and verify navigation still has a usable route to the same content."
++      ],
++      "source_url": "https://developer.apple.com/design/human-interface-guidelines/sidebars",
++      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/sidebars.md",
++      "verified_at": "2026-12-05T20:22:46.968440+00:00",
++      "source_availability": []
++    },
++    {
++      "id": "navigation-split-view",
++      "title": "SwiftUI NavigationSplitView",
++      "platforms": [
++        "ios",
++        "ipados",
++        "macos"
++      ],
++      "framework": "swiftui",
++      "topics": [
++        "navigation"
++      ],
++      "keywords": [
++        "navigation",
++        "navigationsplitview",
++        "sidebar",
++        "columns",
++        "selection",
++        "compact",
++        "導覽",
++        "欄",
++        "選取"
++      ],
++      "applies_when": "Use for SwiftUI two- or three-column navigation whose presentation adapts to available space.",
++      "review_actions": [
++        "Inspect selection identity and the sidebar/content/detail structure.",
++        "Select an actual record, collapse to compact, navigate back and expand again.",
++        "Verify column visibility and the selected destination on the supported OS, including larger text."
++      ],
++      "source_url": "https://developer.apple.com/documentation/swiftui/navigationsplitview",
++      "reading_url": "https://developer.apple.com/documentation/swiftui/navigationsplitview.md",
++      "verified_at": "2026-12-05T20:22:47.516541+00:00",
++      "source_availability": [
++        "iOS: 16.0.0 -",
++        "iPadOS: 16.0.0 -",
++        "macCatalyst: 16.0.0 -",
++        "macOS: 13.0.0 -",
++        "tvOS: 16.0.0 -",
++        "visionOS: 1.0.0 -",
++        "watchOS: 9.0.0 -"
++      ]
++    },
++    {
++      "id": "windows",
++      "title": "Window behavior and system controls",
++      "platforms": [
++        "ipados",
++        "macos"
++      ],
++      "framework": "design",
++      "topics": [
++        "windows",
++        "system"
++      ],
++      "keywords": [
++        "window",
++        "windows",
++        "resize",
++        "main",
++        "key",
++        "inactive",
++        "toolbar",
++        "macos",
++        "視窗",
++        "縮放",
++        "主視窗"
++      ],
++      "applies_when": "Use for iPad/Mac windows, their standard controls and multitasking. Opening another window should serve a concrete task or preserve context.",
++      "review_actions": [
++        "Resize and move windows while checking essential content and standard controls remain usable.",
++        "On iPad, show window controls and inspect leading toolbar overlap.",
++        "On Mac, switch main/key/inactive windows and verify input goes to the intended window."
++      ],
++      "source_url": "https://developer.apple.com/design/human-interface-guidelines/windows",
++      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/windows.md",
++      "verified_at": "2026-12-05T20:22:47.547483+00:00",
++      "source_availability": []
++    },
++    {
++      "id": "window-group",
++      "title": "SwiftUI WindowGroup",
++      "platforms": [
++        "ipados",
++        "macos"
++      ],
++      "framework": "swiftui",
++      "topics": [
++        "windows",
++        "system"
++      ],
++      "keywords": [
++        "window",
++        "windows",
++        "windowgroup",
++        "scene",
++        "openwindow",
++        "state",
++        "視窗",
++        "多視窗"
++      ],
++      "applies_when": "Use for multiple SwiftUI windows with the same structure. Document-based windows have a separate DocumentGroup route in the source.",
++      "review_actions": [
++        "Open two windows through the actual command and edit independent state in each.",
++        "Verify values used to identify/open a window select the intended content.",
++        "On iPad, inspect multiple-scene support in the existing target configuration before testing multiple windows."
++      ],
++      "source_url": "https://developer.apple.com/documentation/swiftui/windowgroup",
++      "reading_url": "https://developer.apple.com/documentation/swiftui/windowgroup.md",
++      "verified_at": "2026-12-05T20:22:47.541764+00:00",
++      "source_availability": [
++        "iOS: 14.0.0 -",
++        "iPadOS: 14.0.0 -",
++        "macCatalyst: 14.0.0 -",
++        "macOS: 11.0.0 -",
++        "tvOS: 14.0.0 -",
++        "visionOS: 1.0.0 -",
++        "watchOS: 7.0.0 -"
++      ]
++    },
++    {
++      "id": "nswindow",
++      "title": "AppKit NSWindow",
++      "platforms": [
++        "macos"
++      ],
++      "framework": "appkit",
++      "topics": [
++        "windows"
++      ],
++      "keywords": [
++        "window",
++        "windows",
++        "nswindow",
++        "frame",
++        "key",
++        "main",
++        "restore",
++        "restoration",
++        "macos",
++        "視窗",
++        "恢復"
++      ],
++      "applies_when": "Use for AppKit window frame, focus and restoration behavior; inspect the existing NSWindow configuration.",
++      "review_actions": [
++        "Resize, minimize and reactivate the actual window; check frame/content behavior.",
++        "Switch the key window and verify typing and commands target it.",
++        "If frame autosave or restoration is configured, relaunch and compare the intended window placement."
++      ],
++      "source_url": "https://developer.apple.com/documentation/appkit/nswindow",
++      "reading_url": "https://developer.apple.com/documentation/appkit/nswindow.md",
++      "verified_at": "2026-12-05T20:22:48.206246+00:00",
++      "source_availability": [
++        "macOS: -"
++      ]
++    },
++    {
++      "id": "appkit-restoration",
++      "title": "AppKit state and multiple-window restoration",
++      "platforms": [
++        "macos"
++      ],
++      "framework": "appkit",
++      "topics": [
++        "windows",
++        "system"
++      ],
++      "keywords": [
++        "restore",
++        "restoration",
++        "relaunch",
++        "window",
++        "windows",
++        "selection",
++        "editor",
++        "macos",
++        "恢復",
++        "重啟",
++        "多視窗"
++      ],
++      "applies_when": "Use when an AppKit app restores selection, editor state, tabs or multiple windows between launches.",
++      "review_actions": [
++        "Record two windows with distinct selected content and editor state.",
++        "Close/relaunch using the app's normal lifecycle and compare the restored windows.",
++        "Check the restoration implementation against the official sample and record which state is intentionally preserved."
++      ],
++      "source_url": "https://developer.apple.com/documentation/appkit/restoring-your-app-s-state-with-appkit",
++      "reading_url": "https://developer.apple.com/documentation/appkit/restoring-your-app-s-state-with-appkit.md",
++      "verified_at": "2026-12-05T20:22:48.092144+00:00",
++      "source_availability": [
++        "macOS: 12.5.0 -",
++        "Xcode: 14.2.0 -"
++      ]
++    },
++    {
++      "id": "virtual-keyboards",
++      "title": "Software keyboard and input semantics",
++      "platforms": [
++        "ios",
++        "ipados"
++      ],
++      "framework": "design",
++      "topics": [
++        "input"
++      ],
++      "keywords": [
++        "keyboard",
++        "software",
++        "virtual",
++        "input",
++        "editor",
++        "numeric",
++        "email",
++        "鍵盤",
++        "軟體鍵盤",
++        "輸入"
++      ],
++      "applies_when": "Use for text or data entry with the on-screen keyboard; choose input semantics that match the content being edited.",
++      "review_actions": [
++        "Enter realistic multilingual text and the actual field's numeric/email values.",
++        "Open and dismiss the software keyboard while retaining a usable editing route.",
++        "Inspect return/action keys and input semantics rather than substituting a keyboard shortcut for a visible action."
++      ],
++      "source_url": "https://developer.apple.com/design/human-interface-guidelines/virtual-keyboards",
++      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/virtual-keyboards.md",
++      "verified_at": "2026-12-05T20:22:48.295841+00:00",
++      "source_availability": []
++    },
++    {
++      "id": "keyboard-layout-guide",
++      "title": "UIKit UIKeyboardLayoutGuide",
++      "platforms": [
++        "ios",
++        "ipados"
++      ],
++      "framework": "uikit",
++      "topics": [
++        "input"
++      ],
++      "keywords": [
++        "keyboard",
++        "keyboardlayoutguide",
++        "floating",
++        "undocked",
++        "safearea",
++        "editor",
++        "鍵盤",
++        "浮動",
++        "遮擋"
++      ],
++      "applies_when": "Use for UIKit constraints that respond to keyboard presentation, dismissal or movement. Check the API availability in the current source and target SDK.",
++      "review_actions": [
++        "Inspect the constraints using keyboardLayoutGuide in the actual editing container.",
++        "Type to the last visible line with the keyboard present; check insertion point and the completion action.",
++        "On iPad, inspect followsUndockedKeyboard and test the supported floating/docked keyboard states."
++      ],
++      "source_url": "https://developer.apple.com/documentation/uikit/uikeyboardlayoutguide",
++      "reading_url": "https://developer.apple.com/documentation/uikit/uikeyboardlayoutguide.md",
++      "verified_at": "2026-12-05T20:22:48.121202+00:00",
++      "source_availability": [
++        "iOS: 15.0.0 -",
++        "iPadOS: 15.0.0 -",
++        "macCatalyst: 15.0.0 -",
++        "visionOS: 1.0.0 -"
++      ]
++    },
++    {
++      "id": "physical-keyboards",
++      "title": "Physical keyboard commands and access",
++      "platforms": [
++        "ios",
++        "ipados",
++        "macos"
++      ],
++      "framework": "design",
++      "topics": [
++        "input",
++        "system"
++      ],
++      "keywords": [
++        "keyboard",
++        "hardware",
++        "shortcut",
++        "command",
++        "focus",
++        "full keyboard access",
++        "快捷鍵",
++        "實體鍵盤",
++        "焦點"
++      ],
++      "applies_when": "Use when a hardware keyboard is connected. Full Keyboard Access and the platform's text/navigation behavior have distinct roles.",
++      "review_actions": [
++        "Enable Full Keyboard Access and operate the main workflow using the keyboard.",
++        "Exercise standard editing and window shortcuts without changing their expected meanings.",
++        "On iPad, inspect focus in text views and sidebars and the actual system access route for other controls."
++      ],
++      "source_url": "https://developer.apple.com/design/human-interface-guidelines/keyboards",
++      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/keyboards.md",
++      "verified_at": "2026-12-05T20:22:48.529840+00:00",
++      "source_availability": []
++    },
++    {
++      "id": "typography",
++      "title": "Dynamic Type layout and largest text",
++      "platforms": [
++        "ios",
++        "ipados"
++      ],
++      "framework": "design",
++      "topics": [
++        "input",
++        "system"
++      ],
++      "keywords": [
++        "typography",
++        "dynamic",
++        "type",
++        "text",
++        "largest",
++        "maximum",
++        "accessibility",
++        "multiline",
++        "字級",
++        "最大字級",
++        "大字",
++        "文字"
++      ],
++      "applies_when": "Use when supporting system text sizes on iPhone/iPad, including the largest accessibility sizes.",
++      "review_actions": [
++        "Turn on Larger Accessibility Text Sizes and replay the real reading/editing workflow at the largest setting.",
++        "Inspect complete useful text, meaningful icons and action reachability after wrapping.",
++        "Change crowded horizontal arrangements or column counts while keeping the information hierarchy clear."
++      ],
++      "source_url": "https://developer.apple.com/design/human-interface-guidelines/typography",
++      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/typography.md",
++      "verified_at": "2026-12-05T20:22:48.698645+00:00",
++      "source_availability": []
++    },
++    {
++      "id": "dynamic-type-size",
++      "title": "SwiftUI DynamicTypeSize",
++      "platforms": [
++        "ios",
++        "ipados"
++      ],
++      "framework": "swiftui",
++      "topics": [
++        "input",
++        "system"
++      ],
++      "keywords": [
++        "dynamic",
++        "type",
++        "text",
++        "largest",
++        "maximum",
++        "accessibility5",
++        "dynamictypesize",
++        "字級",
++        "最大字級"
++      ],
++      "applies_when": "Use when SwiftUI layout reacts to the environment's Dynamic Type size or accessibility category.",
++      "review_actions": [
++        "Inspect the existing dynamicTypeSize environment use and any supported-range restriction.",
++        "Replay the same content at standard and accessibility5 sizes.",
++        "Observe the actual layout transition and retained controls instead of relying on a preview's label."
++      ],
++      "source_url": "https://developer.apple.com/documentation/swiftui/dynamictypesize",
++      "reading_url": "https://developer.apple.com/documentation/swiftui/dynamictypesize.md",
++      "verified_at": "2026-12-05T20:22:48.772185+00:00",
++      "source_availability": [
++        "iOS: 15.0.0 -",
++        "iPadOS: 15.0.0 -",
++        "macCatalyst: 15.0.0 -",
++        "macOS: 12.0.0 -",
++        "tvOS: 15.0.0 -",
++        "visionOS: 1.0.0 -",
++        "watchOS: 8.0.0 -"
++      ]
++    },
++    {
++      "id": "uikit-font-scaling",
++      "title": "UIKit automatic Dynamic Type updates",
++      "platforms": [
++        "ios",
++        "ipados"
++      ],
++      "framework": "uikit",
++      "topics": [
++        "input",
++        "system"
++      ],
++      "keywords": [
++        "dynamic",
++        "type",
++        "text",
++        "largest",
++        "maximum",
++        "font",
++        "preferredfont",
++        "adjustsfontforcontentsizecategory",
++        "字級",
++        "最大字級"
++      ],
++      "applies_when": "Use for UIKit labels and text controls that follow Dynamic Type text styles and live size changes.",
++      "review_actions": [
++        "Inspect text-style font selection and automatic content-size adjustment in the actual controls.",
++        "Change the system text size while the screen is open, then reopen it.",
++        "At the largest accessibility size, type a complete paragraph with the software keyboard present and inspect wrapping/action reachability."
++      ],
++      "source_url": "https://developer.apple.com/documentation/uikit/scaling-fonts-automatically",
++      "reading_url": "https://developer.apple.com/documentation/uikit/scaling-fonts-automatically.md",
++      "verified_at": "2026-12-05T20:22:48.871090+00:00",
++      "source_availability": []
++    },
++    {
++      "id": "font-metrics",
++      "title": "UIKit UIFontMetrics for custom fonts",
++      "platforms": [
++        "ios",
++        "ipados"
++      ],
++      "framework": "uikit",
++      "topics": [
++        "input"
++      ],
++      "keywords": [
++        "font",
++        "custom",
++        "uifontmetrics",
++        "dynamic",
++        "type",
++        "scale",
++        "字型",
++        "自訂字型"
++      ],
++      "applies_when": "Use when a UIKit app retains a custom font and needs it to scale for its intended text role.",
++      "review_actions": [
++        "Identify the custom font's text style and the UIFontMetrics scaling path.",
++        "Inspect any maximumPointSize limit against the actual supported accessibility sizes.",
++        "Compare the real custom-font control at normal and largest text settings."
++      ],
++      "source_url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
++      "reading_url": "https://developer.apple.com/documentation/uikit/uifontmetrics.md",
++      "verified_at": "2026-12-05T20:22:49.102721+00:00",
++      "source_availability": [
++        "iOS: 11.0.0 -",
++        "iPadOS: 11.0.0 -",
++        "macCatalyst: 13.1.0 -",
++        "tvOS: 11.0.0 -",
++        "visionOS: 1.0.0 -",
++        "watchOS: 4.0.0 -"
++      ]
++    },
++    {
++      "id": "file-management",
++      "title": "System document and file experience",
++      "platforms": [
++        "ios",
++        "ipados",
++        "macos"
++      ],
++      "framework": "design",
++      "topics": [
++        "system",
++        "windows"
++      ],
++      "keywords": [
++        "file",
++        "document",
++        "documents",
++        "save",
++        "open",
++        "close",
++        "autosave",
++        "finder",
++        "files",
++        "檔案",
++        "文件",
++        "儲存"
++      ],
++      "applies_when": "Use when the app creates, opens or edits files people also manage in Finder or Files.",
++      "review_actions": [
++        "Create/open a real document through the existing platform commands.",
++        "Edit, switch apps and close/reopen; verify the app's actual preservation behavior.",
++        "Use the standard file interaction where it serves the task and verify the destination file can be opened again."
++      ],
++      "source_url": "https://developer.apple.com/design/human-interface-guidelines/file-management",
++      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/file-management.md",
++      "verified_at": "2026-12-05T20:22:49.254657+00:00",
++      "source_availability": []
++    },
++    {
++      "id": "nsdocument",
++      "title": "AppKit NSDocument lifecycle",
++      "platforms": [
++        "macos"
++      ],
++      "framework": "appkit",
++      "topics": [
++        "system",
++        "windows"
++      ],
++      "keywords": [
++        "document",
++        "documents",
++        "nsdocument",
++        "save",
++        "autosave",
++        "close",
++        "undo",
++        "restoration",
++        "檔案",
++        "文件",
++        "儲存",
++        "復原"
++      ],
++      "applies_when": "Use for an AppKit document-based app whose document object manages editing, saving and window lifecycle.",
++      "review_actions": [
++        "Inspect the current document class and its save/change-count behavior.",
++        "Make an edit, Undo/Redo it, save and reopen the actual document.",
++        "Close a changed document through the app's normal workflow and verify its established preservation or cancellation behavior."
++      ],
++      "source_url": "https://developer.apple.com/documentation/appkit/nsdocument",
++      "reading_url": "https://developer.apple.com/documentation/appkit/nsdocument.md",
++      "verified_at": "2026-12-05T20:22:49.519770+00:00",
++      "source_availability": [
++        "macOS: -"
++      ]
++    }
++  ]
++}
+diff --git a/skills/productive-ui/references/apple-guidance.md b/skills/productive-ui/references/apple-guidance.md
+new file mode 100644
+--- /dev/null
++++ b/skills/productive-ui/references/apple-guidance.md
+@@ -0,0 +1,55 @@
++# Apple guidance lookup and source-cited review
++
++Use this route for a concrete iPhone, iPad or Mac question about navigation, windows, input or system document behavior. Start with the project's actual framework and supported OS/SDK.
++
++## Find the applicable rule
++
++The executable Python CLI uses a small self-authored index of official Apple HIG and framework pages. It needs Python 3 and its standard library.
++
++~~~sh
++python3 scripts/apple-guidance.py search sidebar compact --platform iPad --framework SwiftUI --read
++python3 scripts/apple-guidance.py keyboard maximum "Dynamic Type" editor --platform iPhone --framework UIKit --read
++python3 scripts/apple-guidance.py document windows close restore key --platform Mac --framework AppKit --read
++~~~
++
++Run these commands from this skill directory, or use the script's full path from any directory. Platform aliases include iPhone/iOS, iPad/iPadOS and Mac/macOS. Framework names are case-insensitive.
++
++Each result contains its applicability condition, concrete review actions and original Apple URL. The optional **--read** retrieves the current official Markdown page and reports the read time, HTTP outcome, title, framework and source-provided API availability. **--format json** exposes the same fields for a review record.
++
++For a narrower route:
++
++~~~sh
++python3 scripts/apple-guidance.py --topic windows --platform Mac --framework AppKit
++python3 scripts/apple-guidance.py --id keyboard-layout-guide --read --format json
++python3 scripts/apple-guidance.py 鍵盤 最大字級 --platform iPhone --framework UIKit
++~~~
++
++Topics are navigation, windows, input and system. Exit 0 means matches were returned and requested live reads succeeded; 1 reports a live-source read failure; 2 means no indexed match. A no-match result calls for broader terms or a direct official-source lookup.
++
++## Read and apply the current source
++
++Open the result's **reading_url** for the complete official Markdown document. Apple exposes these readable pages from its documentation UI. Use **source_url** when citing the rule in a product review.
++
++Check the current page's platform subsection and the project's actual deployment range. The CLI retains API availability exactly as Apple publishes it. An article without availability metadata does not supply an invented minimum OS version. Match implementation APIs to the installed SDK before changing code.
++
++The HIG and framework article can describe different layers of a decision. For example, the [current search-fields guidance](https://developer.apple.com/design/human-interface-guidelines/search-fields) distinguishes cross-column toolbar search, local sidebar filtering and dedicated discovery. [SwiftUI's search article](https://developer.apple.com/documentation/swiftui/adding-a-search-interface-to-your-app) explains how modifier placement affects the actual field. Inspect the supported runtime's result and the intended search scope together.
++
++## Operate the review actions
++
++Use the returned actions against the actual app and record the observed result beside the Apple URL:
++
++| Review question | Operate | Record |
++|---|---|---|
++| iPad search | Search a real collection, select a result, narrow the window and enter discovery with the software keyboard available. | Search scope, selected content, compact placement and keyboard/focus behavior. |
++| iPhone editing at largest text | Use the largest accessibility text setting, open the software keyboard, type a full paragraph, save and reopen. | Text setting, scrolling container, final line/caret visibility, reachable action and stored text. |
++| Mac windows | Open two windows with different content, switch the key window, resize, close and relaunch. | Window identity, command target, independent draft/document state and restored context. |
++
++These are review actions to perform. A lookup result records inspected guidance; a product finding records an actual observation with its platform/runtime and evidence.
++
++For each finding, write: applicability condition → Apple source → observed behavior → specific correction or accepted behavior. Keep the user's workflow and current implementation in view. Use existing native controls and menus where they already serve the action.
++
++## Index ownership and maintenance
++
++The index is **data/apple-guidance.json**: 18 focused entries covering HIG, SwiftUI, UIKit and AppKit. Each has an original URL, readable URL, inspection time, platform/framework tags, applicability conditions and self-authored review actions. All current entries were read from official Apple sources on 2026-12-05.
++
++Update the relevant entry after reading its current primary page. Store concise original guidance and source metadata. Current source reads happen on demand; the skill does not bundle a third-party corpus or Apple article archive.
+diff --git a/skills/productive-ui/references/platforms.md b/skills/productive-ui/references/platforms.md
+--- a/skills/productive-ui/references/platforms.md
++++ b/skills/productive-ui/references/platforms.md
+@@ -45,6 +45,8 @@
+ 
+ ## Apple: use native hierarchy and sizing
+ 
++For platform-, framework- and question-specific official rules, use [Apple guidance lookup and review](apple-guidance.md). Its CLI returns applicable conditions, concrete review actions and current Apple source reads for SwiftUI, UIKit and AppKit.
++
+ Use familiar top-level navigation and detail transitions. A sidebar can organize leading navigation in a wide layout; preserve its hierarchy when space becomes compact. Follow Apple's [sidebars guidance](https://developer.apple.com/design/human-interface-guidelines/sidebars).
+ 
+ Use system text roles and accommodate Dynamic Type through flexible layouts. Check long titles, wrapped field labels, and action reachability with larger text. See [Apple typography](https://developer.apple.com/design/human-interface-guidelines/typography).

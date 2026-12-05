@@ -1,0 +1,43 @@
+--- a/skills/productive-ui/scripts/export-design-system.py
++++ b/skills/productive-ui/scripts/export-design-system.py
+@@ -41,6 +41,31 @@
+     target = alias(token["$value"])
+     return resolved(target, index, (*trail, path)) if target else token
+ 
++# CSS Fonts generic families are keywords; named families remain CSS strings.
++GENERIC_FONT_FAMILIES = {
++    "serif", "sans-serif", "monospace", "cursive", "fantasy", "system-ui",
++    "ui-serif", "ui-sans-serif", "ui-monospace", "ui-rounded", "math",
++    "fangsong", "generic(fangsong)", "generic(kai)", "generic(khmer-mul)",
++    "generic(nastaliq)",
++}
++
++def font_family_to_css(name):
++    if name.lower() in GENERIC_FONT_FAMILIES:
++        return name.lower()
++    # CSSOM string serialization; JSON escapes have different CSS semantics.
++    escaped = []
++    for character in name:
++        code = ord(character)
++        if code == 0:
++            escaped.append("\ufffd")
++        elif code < 32 or code == 127:
++            escaped.append("\\" + format(code, "x") + " ")
++        elif character in ('"', "\\"):
++            escaped.append("\\" + character)
++        else:
++            escaped.append(character)
++    return '"' + "".join(escaped) + '"'
++
+ def value_to_css(kind, value):
+     if kind == "color":
+         if value["colorSpace"] != "srgb":
+@@ -52,7 +77,7 @@
+             raise ValueError("DTCG dimension units are px or rem.")
+         return format(value["value"], ".8g") + value["unit"]
+     if kind == "fontFamily":
+-        return ", ".join(json.dumps(v, ensure_ascii=False) for v in (value if isinstance(value, list) else [value]))
++        return ", ".join(font_family_to_css(v) for v in (value if isinstance(value, list) else [value]))
+     if kind in ("fontWeight", "number"):
+         return str(value)
+     if kind == "duration":

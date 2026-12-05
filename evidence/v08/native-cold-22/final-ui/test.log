@@ -1,0 +1,44 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/productive-ui/productive-ui/.artifacts/native-cold-22/runner-output/package/Afterlight-source/project/Afterlight.xcodeproj -scheme Afterlight -destination "platform=iOS Simulator,id=2267D9D0-D6CF-41BE-AF43-12EE1B85C197" -derivedDataPath /Users/runner/work/productive-ui/productive-ui/.artifacts/native-cold-22/runner-output/build -parallel-testing-enabled NO "-only-testing:AfterlightUITests/NativeCold22FollowupTests" -test-timeouts-enabled YES -default-test-execution-time-allowance 360 -maximum-test-execution-time-allowance 600 -resultBundlePath /Users/runner/work/productive-ui/productive-ui/.artifacts/native-cold-22/runner-output/followup/Review.xcresult CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Writing result bundle at path:
+	/Users/runner/work/productive-ui/productive-ui/.artifacts/native-cold-22/runner-output/followup/Review.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2267D9D0-D6CF-41BE-AF43-12EE1B85C197, OS:26.5, name:NativeCold22Journey }
+{ platform:iOS Simulator, arch:x86_64, id:2267D9D0-D6CF-41BE-AF43-12EE1B85C197, OS:26.5, name:NativeCold22Journey }
+2026-12-05 20:15:33.436116+0000 AfterlightUITests-Runner[7788:28682] [Default] Running tests...
+objc[7788]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105d64310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x105cc8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-05 20:15:48.304.
+Test Suite 'AfterlightUITests.xctest' started at 2026-12-05 20:15:48.305.
+Test Suite 'NativeCold22FollowupTests' started at 2026-12-05 20:15:48.305.
+Test Case '-[AfterlightUITests.NativeCold22FollowupTests testSavedEditingAndWorkSearchDestination]' started.
+    t =     0.00s Start Test at 2026-12-05 20:15:48.310
+    t =     1.23s Set Up
+2026-12-05 20:15:49.540852+0000 AfterlightUITests-Runner[7788:28682] [CFNetwork Performance Diagnostic] __delegate_identifier__:Performance Diagnostics__:::____message__:Synchronous URL loading of http://127.0.0.1:8766/content-size?category=large should not occur on this application's main thread as it may lead to UI unresponsiveness. Please switch to an asynchronous networking API such as URLSession.
+/Users/runner/work/productive-ui/productive-ui/.artifacts/native-cold-22/runner-output/package/Afterlight-source/tests/AfterlightUITests.swift:16: error: -[AfterlightUITests.NativeCold22FollowupTests testSavedEditingAndWorkSearchDestination] : failed: caught error: "Error Domain=NSCocoaErrorDomain Code=256 "The file “content-size” couldn’t be opened." UserInfo={NSURL=http://127.0.0.1:8766/content-size?category=large}"
+    t =    24.03s Tear Down
+Test Case '-[AfterlightUITests.NativeCold22FollowupTests testSavedEditingAndWorkSearchDestination]' failed (24.902 seconds).
+Test Suite 'NativeCold22FollowupTests' failed at 2026-12-05 20:16:13.212.
+	 Executed 1 test, with 1 failure (1 unexpected) in 24.902 (24.908) seconds
+Test Suite 'AfterlightUITests.xctest' failed at 2026-12-05 20:16:13.213.
+	 Executed 1 test, with 1 failure (1 unexpected) in 24.902 (24.908) seconds
+Test Suite 'Selected tests' failed at 2026-12-05 20:16:13.214.
+	 Executed 1 test, with 1 failure (1 unexpected) in 24.902 (24.910) seconds
+2026-12-05 20:17:17.622 xcodebuild[6144:22958] [MT] IDETestOperationsObserverDebug: 188.023 elapsed -- Testing started completed.
+2026-12-05 20:17:17.626 xcodebuild[6144:22958] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-05 20:17:17.626 xcodebuild[6144:22958] [MT] IDETestOperationsObserverDebug: 188.023 sec, +188.023 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/productive-ui/productive-ui/.artifacts/native-cold-22/runner-output/followup/Review.xcresult
+
+Failing tests:
+	NativeCold22FollowupTests.testSavedEditingAndWorkSearchDestination()
+
+** TEST EXECUTE FAILED **
+
+Testing started

@@ -1,0 +1,73 @@
+--- before/audit-page.mjs
++++ after/audit-page.mjs
+@@ -7,12 +7,13 @@
+ 
+ const options = {viewport: '1440x900', 'text-scale': '1', format: 'json', root: 'body'};
+ let browser, report, exitCode = 1;
+-const usage = 'node audit-page.mjs URL [--viewport 390x480] [--text-scale 2] [--root SELECTOR] [--ready SELECTOR] [--after-click SELECTOR] [--format json|sarif] [--out FILE]';
++const usage = 'node audit-page.mjs URL [--viewport 390x480] [--text-scale 2] [--root SELECTOR] [--ready SELECTOR] [--after-click SELECTOR] [--axe] [--format json|sarif] [--out FILE]';
+ try {
+   const args = process.argv.slice(2);
+   if (args.includes('--help')) { console.log(usage); process.exit(0); }
+   for (let i = 0; i < args.length; i++) {
+     const arg = args[i];
++    if (arg === '--axe') { options.axe = true; continue; }
+     if (!arg.startsWith('--')) {
+       if (options.url) throw new Error('Only one URL is accepted.');
+       options.url = arg;
+@@ -34,8 +35,18 @@
+   let playwright;
+   try { playwright = requireProject('playwright'); }
+   catch { throw new Error('Playwright is required in the current project. Run this command from the project that provides your browser tests.'); }
++  let AxeBuilder;
++  if (options.axe) {
++    try {
++      const module = requireProject('@axe-core/playwright');
++      AxeBuilder = module.default ?? module.AxeBuilder;
++    } catch {
++      throw new Error('Independent audit requires @axe-core/playwright in the current project. Install it as a development dependency, then run --axe again.');
++    }
++  }
+   browser = await playwright.chromium.launch({headless: true});
+-  const page = await browser.newPage({viewport: {width: Number(size[1]), height: Number(size[2])}});
++  const context = await browser.newContext({viewport: {width: Number(size[1]), height: Number(size[2])}});
++  const page = await context.newPage();
+   const pageErrors = [];
+   page.on('pageerror', error => pageErrors.push(error.message));
+   const response = await page.goto(options.url, {waitUntil: 'load'});
+@@ -50,6 +61,17 @@
+   }
+   const result = await page.evaluate(auditInterface, {root: options.root});
+   result.findings.push(...pageErrors.map(message => ({rule: 'page-error', message})));
++  const independentAudit = options.axe ? await new AxeBuilder({page}).include(options.root).analyze() : null;
++  if (independentAudit) {
++    for (const violation of independentAudit.violations) {
++      for (const node of violation.nodes) result.findings.push({
++        rule: 'axe:' + violation.id, engine: independentAudit.testEngine,
++        impact: violation.impact, message: violation.help, helpUrl: violation.helpUrl,
++        target: node.target, failureSummary: node.failureSummary
++      });
++    }
++  }
++
+   for (const observed of textMeasurements) {
+     if (observed.fontMismatchCount || observed.numericLineHeightMismatchCount)
+       result.findings.push({rule: 'text-scale-mismatch', observation: observed.label,
+@@ -60,7 +82,7 @@
+       observation: observed.label, elements: observed.appearanceMismatchCount});
+     if (!observed.settled || !observed.originalSettled) result.findings.push({rule: 'text-scale-unsettled', observation: observed.label});
+   }
+-  report = {executionSuccessful: true, url: page.url(), textScale: scale, textMeasurements, afterClick: options['after-click'] ?? null, ...result};
++  report = {executionSuccessful: true, url: page.url(), textScale: scale, textMeasurements, afterClick: options['after-click'] ?? null, independentAudit, ...result};
+   exitCode = result.findings.length ? 2 : 0;
+ } catch (error) {
+   report = {executionSuccessful: false, url: options.url ?? null, error: error.message};
+@@ -87,7 +109,7 @@
+         locations: value.url ? [{physicalLocation: {artifactLocation: {uri: value.url}}}] : [],
+         properties: finding
+       })),
+-      properties: {viewport: value.viewport, textScale: value.textScale, textMeasurements: value.textMeasurements, afterClick: value.afterClick, observed: value.observed, manual: value.manual ?? []}
++      properties: {viewport: value.viewport, textScale: value.textScale, textMeasurements: value.textMeasurements, afterClick: value.afterClick, independentAudit: value.independentAudit, observed: value.observed, manual: value.manual ?? []}
+     }]
+   };
+ }

@@ -7,7 +7,10 @@ import { chromium } from 'playwright';
 import { measureWorkspace } from '../skills/productive-ui/scripts/measure-workspace.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const docs = resolve(root, 'docs');
+const docs = resolve(process.env.DEMO_DOCS_ROOT || resolve(root, 'docs'));
+const output = resolve(process.env.VERIFY_OUTPUT_DIR || docs);
+const initializedPages = new WeakSet(), storageFailurePages = new WeakSet();
+const fixturePath = resolve(root, 'scripts/fixtures/stillwork-workspace.json');
 const channel = process.env.BROWSER_CHANNEL || 'chrome';
 let server;
 let baseURL = process.env.BASE_URL;
@@ -27,7 +30,7 @@ if (!baseURL) {
   baseURL = 'http://127.0.0.1:' + server.address().port + '/';
 }
 baseURL = baseURL.replace(/\/?$/, '/');
-await mkdir(resolve(docs, 'assets'), {recursive:true});
+await mkdir(resolve(output, 'assets'), {recursive:true});
 
 const consoleErrors = [];
 const checks = [];
@@ -35,13 +38,13 @@ const measurements = {
   generatedAt: new Date().toISOString(),
   environment: {browser:'', channel, deviceScaleFactor:1, reducedMotion:'reduce'},
   method: {
-    dataset:'Built-in synthetic data, fresh browser context for each screenshot.',
+    dataset:'Explicit native workspace backup imported through the product file chooser in each fresh context; separate tests cover the empty first launch.',
     desktop:'1440 × 900 CSS pixels, embed=1, initial selection, initial scroll, no edits.',
     mobile:'390 × 844 CSS pixels, touch context, embed=1; first item opened in inbox and editor.',
     workspace:'Bounding box of [data-workspace], with visible height clipped to viewport and scrolling/hidden ancestors.',
     records:'Fully visible [data-record] rows only, clipped independently on each axis by viewport and scrolling/hidden ancestors. Initial scroll position.',
     editor:'Rendered #note-body height; the initial editor content is identical; the release records each rendered font size separately.',
-    scope:'Rendered geometry and completed demo interactions.'
+    scope:'Rendered geometry and completed local workspace interactions, native downloads, loading and storage failures.'
   },
   desktop:{},
   mobile:{},
@@ -55,21 +58,38 @@ function demoURL(scene, mode = 'after', embed = false) {
 }
 async function session(viewport = {width:1440,height:900}, storageFailure = false, touch = false) {
   const context = await browser.newContext({viewport,deviceScaleFactor:1,reducedMotion:'reduce',isMobile:touch,hasTouch:touch,acceptDownloads:true});
-  if (storageFailure) {
-    await context.addInitScript(() => {
-      Storage.prototype.setItem = function () { throw new DOMException('Storage disabled for this isolated test', 'QuotaExceededError'); };
-    });
-  }
   const page = await context.newPage();
+  if(storageFailure)storageFailurePages.add(page);
   page.setDefaultTimeout(8000);
   page.on('pageerror', error => consoleErrors.push({url:page.url(),type:'pageerror',message:error.message}));
   page.on('console', message => { if (message.type() === 'error') consoleErrors.push({url:page.url(),type:'console',source:message.location().url,message:message.text()}); });
   return {context,page};
 }
 async function open(page, url) {
-  await page.goto(url, {waitUntil:'load'});
+  if(!initializedPages.has(page)){
+    await page.goto(demoURL('inbox'),{waitUntil:'load'});
+    await importFixture(page,page);initializedPages.add(page);
+  }
+  await page.goto(url,{waitUntil:'load'});
   await page.locator('.app-shell').waitFor({state:'visible'});
-  await page.evaluate(async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); });
+  await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);});
+  if(storageFailurePages.has(page))await page.evaluate(()=>{Storage.prototype.setItem=function(){throw new DOMException('Storage disabled for this isolated test','QuotaExceededError');};});
+}
+async function importForEmbeddedPage(page){
+  const source=await page.context().newPage();
+  source.on('pageerror',error=>consoleErrors.push({url:source.url(),type:'pageerror',message:error.message}));
+  try{await source.goto(demoURL('inbox'),{waitUntil:'load'});await importFixture(source,source);}
+  finally{await source.close();}
+  await page.reload({waitUntil:'load'});
+}
+async function importFixture(target, ownerPage){
+  await target.locator('.app-shell').waitFor({state:'visible'});
+  await target.locator('.demo-options>summary').click();
+  const chooser=ownerPage.waitForEvent('filechooser');
+  await target.locator('#import-workspace').click();
+  await(await chooser).setFiles(fixturePath);
+  await target.locator('#confirm-notes-import').click();
+  await target.locator('#notes-import-dialog').waitFor({state:'hidden'});
 }
 async function chooseScene(page, scene) {
   const selector = '[data-scene="' + scene + '"]:visible';
@@ -122,7 +142,7 @@ async function measure(page) {
   };
 }
 async function saveReport() {
-  await writeFile(resolve(docs,'measurements.json'), JSON.stringify(measurements,null,2)+'\n');
+  await writeFile(resolve(output,'measurements.json'), JSON.stringify(measurements,null,2)+'\n');
 }
 async function test(name, task) {
   try { await task(); checks.push({name,status:'passed'}); console.log('PASS ' + name); }
@@ -141,6 +161,48 @@ try {
   browser = await chromium.launch({channel,headless:true,args:['--disable-dev-shm-usage']});
   measurements.environment.browser = browser.version();
 
+
+  await test('loading: workspace announces opening and replaces it with usable controls',async()=>{
+    const {context,page}=await session();
+    let release;const ready=new Promise(resolve=>release=resolve);
+    try{
+      await page.route('**/demo.js?*',async route=>{await ready;await route.continue();});
+      await page.goto(demoURL('inbox'),{waitUntil:'commit'});
+      await page.locator('.workspace-loading').waitFor({state:'visible'});
+      assert.equal(await page.locator('.workspace-loading').textContent(),'Opening workspace…');
+      release();await page.locator('.app-shell').waitFor({state:'visible'});
+      assert.equal(await page.locator('.workspace-loading').count(),0);await visible(page,'#new-conversation');
+    }finally{release();await context.close();}
+  });
+  await test('empty first launch: native original fields, reply file, backup and fresh restore',async()=>{
+    const {context,page}=await session();
+    const original='  閱讀日 / Reading day / 読書会\nCafé Léa — keep the spaces.  \n\n';
+    const subject='週日・Reading day',name='Léa Martin';
+    let second;
+    try{
+      await page.goto(demoURL('inbox'),{waitUntil:'load'});await visible(page,'.app-shell');
+      assert.equal(await page.locator('[data-ticket]').count(),0);
+      await page.locator('#new-conversation').click();
+      for(const [key,value] of Object.entries({name,email:'lea@example.test',subject,body:original}))await page.locator('#conversation-form [name='+key+']').fill(value);
+      await page.getByRole('button',{name:'Save conversation',exact:true}).click();
+      await page.getByRole('button',{name:'Edit conversation',exact:true}).click();
+      assert.equal(await page.locator('#conversation-form [name=body]').inputValue(),original);
+      await page.getByRole('button',{name:'Cancel',exact:true}).click();
+      await page.locator('#reply-text').fill(original);await page.locator('#send-reply').click();
+      const replyEvent=page.waitForEvent('download');await page.getByRole('button',{name:'Download reply 1',exact:true}).click();
+      assert.equal(await readDownload(await replyEvent),original);
+      await page.locator('.demo-options>summary').click();const backupEvent=page.waitForEvent('download');await page.locator('#export-workspace').click();
+      const backup=await backupEvent,payload=JSON.parse(await readDownload(backup)),file=resolve(output,'assets','workspace-native.json');await backup.saveAs(file);
+      assert.equal(payload.workspace.tickets.length,1);assert.equal(payload.workspace.tickets[0].body,original);assert.equal(payload.workspace.tickets[0].replies[0],original);
+      second=await session();await second.page.goto(demoURL('inbox'),{waitUntil:'load'});await visible(second.page,'.app-shell');
+      assert.equal(await second.page.locator('[data-ticket]').count(),0);
+      await second.page.locator('.demo-options>summary').click();const chooser=second.page.waitForEvent('filechooser');await second.page.locator('#import-workspace').click();await(await chooser).setFiles(file);await second.page.locator('#confirm-notes-import').click();
+      await second.page.reload({waitUntil:'load'});await visible(second.page,'[data-ticket]');
+      await second.page.locator('.demo-options>summary').click();const roundtripEvent=second.page.waitForEvent('download');await second.page.locator('#export-workspace').click();
+      assert.deepEqual(JSON.parse(await readDownload(await roundtripEvent)).workspace,payload.workspace);
+    }finally{if(second)await second.context.close();await context.close();}
+  });
+
   await test('desktop comparison screenshots and clipped workspace measurements', async () => {
     for (const scene of ['inbox','editor','analytics']) {
       measurements.desktop[scene] = {};
@@ -151,7 +213,7 @@ try {
           await noOverflow(page);
           measurements.desktop[scene][mode] = await measure(page);
           measurements.desktop[scene][mode].screenshot = 'assets/' + scene + '-' + mode + '.png';
-          await page.screenshot({path:resolve(docs,'assets',scene+'-'+mode+'.png'),fullPage:false});
+          await page.screenshot({path:resolve(output,'assets',scene+'-'+mode+'.png'),fullPage:false});
         } finally { await context.close(); }
       }
     }
@@ -166,7 +228,7 @@ try {
         await noOverflow(page);
         measurements.mobile[scene] = await measure(page);
         measurements.mobile[scene].screenshot = 'assets/' + scene + '-mobile.png';
-        await page.screenshot({path:resolve(docs,'assets',scene+'-mobile.png'),fullPage:false});
+        await page.screenshot({path:resolve(output,'assets',scene+'-mobile.png'),fullPage:false});
       } finally { await context.close(); }
     }
   });
@@ -177,7 +239,9 @@ try {
       assert.match(await page.title(),/Productive UI/);
       await page.locator('h1').waitFor({state:'visible'});
       const frame = page.frameLocator('#demo-frame');
-      await frame.locator('[data-ticket]').first().waitFor({state:'visible'});
+      await frame.locator('.app-shell').waitFor({state:'visible'});
+      assert.equal(await frame.locator('[data-ticket]').count(),0);
+      await importForEmbeddedPage(page);
       await chooseScene(page,'editor');
       await frame.locator('#note-body').waitFor({state:'visible'});
       const unsaved = 'An unsaved draft must survive a layout comparison.';
@@ -203,7 +267,7 @@ try {
       await noOverflow(page);
       await page.evaluate(() => window.scrollTo({top:0,left:0,behavior:'instant'}));
       await page.evaluate(() => new Promise(requestAnimationFrame));
-      await page.screenshot({path:resolve(docs,'assets','site.png'),fullPage:true});
+      await page.screenshot({path:resolve(output,'assets','site.png'),fullPage:true});
     } finally { await context.close(); }
   });
   await test('inbox: search → reply → reload → archive → undo → reload', async () => {
@@ -407,49 +471,45 @@ try {
     }
   });
 
-  await test('analytics: 7/14/30 days, summary values, missing observation, CSV export', async () => {
-    const {context,page} = await session();
-    try {
-      await open(page,demoURL('analytics'));
-      for (const range of [7,14,30]) {
+
+  await test('analytics: actual saved work drives 7/14/30 days, summaries, zero days and native CSV', async () => {
+    const {context,page}=await session();
+    try{
+      await open(page,demoURL('inbox'));
+      await page.locator('#reply-text').fill('A saved reply.\n');await page.locator('#send-reply').click();
+      await page.locator('#archive-ticket').click();await page.locator('#toast button').click();
+      await page.locator('#new-conversation').click();
+      for(const [name,value] of Object.entries({name:'Léa Martin',email:'lea@example.test',subject:'Reading day',body:'原始訊息 / Original message\n'}))await page.locator('#conversation-form [name='+name+']').fill(value);
+      await page.getByRole('button',{name:'Save conversation',exact:true}).click();
+      await chooseScene(page,'editor');
+      await page.locator('#note-body').fill('# Actual work\nSaved during this verification.\n');await page.locator('#save-note').click();
+      await chooseScene(page,'analytics');
+      const today=new Date().toISOString().slice(0,10);
+      for(const range of [7,14,30]){
         await page.locator('#date-range').selectOption(String(range));
+        const rows=await page.locator('tbody tr').evaluateAll(es=>es.map(e=>[...e.querySelectorAll('td')].map(td=>td.textContent.trim())));
+        assert.equal(rows.length,range);assert.deepEqual(rows[0],[today,'1','1','1','2','5']);
+        assert.ok(rows.slice(1).every(row=>row.slice(1).every(value=>value==='0')));
+        const oldest=new Date(Date.parse(today+'T00:00:00Z')-(range-1)*86400000).toISOString().slice(0,10);
+        assert.equal(rows.at(-1)[0],oldest);
+        assert.deepEqual(await page.locator('.metric-value').allTextContents(),['1','1','1']);
+        const plot=await page.locator('.chart-area svg').evaluate(svg=>({
+          lines:[...svg.querySelectorAll('line')].map(e=>Number(e.getAttribute('y1'))),
+          ticks:[...svg.querySelectorAll('text')].map(e=>Number(e.textContent)).filter(Number.isFinite),
+          bars:[...svg.querySelectorAll('.chart-bar')].map(e=>({date:e.dataset.date,total:Number(e.dataset.total),y:Number(e.getAttribute('y')),height:Number(e.getAttribute('height')),title:e.textContent}))
+        }));
+        assert.equal(plot.bars.length,range);const zero=Math.max(...plot.lines),top=Math.min(...plot.lines),max=Math.max(...plot.ticks);
+        for(const bar of plot.bars){const row=rows.find(r=>r[0]===bar.date);assert.equal(bar.total,Number(row[5]));assert.ok(Math.abs(bar.y+bar.height-zero)<.01);assert.ok(Math.abs(bar.height-bar.total*(zero-top)/max)<.01);assert.ok(bar.title.includes(bar.total+' saved changes'));}
+        const event=page.waitForEvent('download');await page.getByRole('button',{name:'Export CSV',exact:true}).click();const download=await event;
+        assert.equal(download.suggestedFilename(),'stillwork-activity-'+range+'-days.csv');
+        const lines=(await readDownload(download)).trim().split('\n');
+        assert.equal(lines.length,range+1);assert.equal(lines[0],'date,conversations_created,replies_saved,documents_saved,other_changes,total_changes');
+        for(const row of rows)assert.ok(lines.includes(row.join(',')));
+        await page.locator('[data-view="table"]').click();assert.equal(await page.locator('.chart-card').isVisible(),false);
         assert.equal(await page.locator('tbody tr').count(),range);
-        const rows = await page.locator('tbody tr').evaluateAll(elements=>elements.map(el=>[...el.querySelectorAll('td')].map(td=>td.textContent.trim())));
-        assert.deepEqual(rows[0],['Nov 30','124','92','20']);
-        assert.equal(rows.at(-1)[0],'Nov '+(31-range));
-        assert.deepEqual(rows.find(r=>r[0]==='Nov 25'),['Nov 25','67','—','—']);
-        const sum = rows.reduce((total,row)=>total+(row[2]==='—'?0:Number(row[2])),0);
-        assert.equal((await page.locator('.metric-value').first().innerText()).replaceAll(',',''),String(sum));
-        await textIncludes(page,'.metric-grid',String(range-1)+' reporting days');
-        assert.equal(await page.locator('.chart-area .chart-bar').count(),range-1);
-        assert.equal(await page.locator('.chart-area .chart-missing').count(),1);
-        assert.equal(await page.locator('.chart-area .chart-missing').getAttribute('data-day'),'25');
-        assert.equal(await page.locator('.chart-area svg path').count(),0);
-        const bars=await page.locator('.chart-bar').evaluateAll(nodes=>nodes.map(n=>({day:Number(n.dataset.day),y:Number(n.getAttribute('y')),height:Number(n.getAttribute('height')),title:n.textContent})));
-        const zero=bars[0].y+bars[0].height,scale=bars.find(b=>b.day===30).height/92;
-        for(const bar of bars){const value=Number(rows.find(row=>row[0]==='Nov '+bar.day)[2]);assert.ok(Math.abs(bar.y+bar.height-zero)<.01);assert.ok(Math.abs(bar.height-value*scale)<.01);assert.ok(bar.title.includes(String(value)+' resolved conversations'))}
-        const downloadPromise = page.waitForEvent('download',{timeout:12000});
-        await page.locator('#export-data').click();
-        const download = await downloadPromise;
-        assert.equal(download.suggestedFilename(),'stillwork-demo-'+range+'-days.csv');
-        const csv = await readDownload(download);
-        const lines = csv.trimEnd().split('\n');
-        assert.equal(lines.length,range+1);
-        assert.equal(lines[0],'date,incoming,resolved,first_reply_minutes');
-        assert.equal(lines.at(-1),'2026-11-30,124,92,20');
-        assert.equal(lines.find(line=>line.startsWith('2026-11-25,')),'2026-11-25,67,,');
-        for (const row of rows) {
-          const day = row[0].replace('Nov ','').padStart(2,'0');
-          assert.ok(lines.includes(['2026-11-'+day,...row.slice(1).map(value=>value==='—'?'':value)].join(',')));
-        }
-        await page.locator('[data-view="table"]').click();
-        assert.equal(await page.locator('.chart-card').isVisible(),false);
-        assert.equal(await page.locator('tbody tr').count(),range);
-        await page.locator('[data-view="chart"]').click();
-        await visible(page,'.chart-card');
-        await noOverflow(page);
+        await page.locator('[data-view="chart"]').click();await visible(page,'.chart-card');await noOverflow(page);
       }
-    } finally { await context.close(); }
+    }finally{await context.close();}
   });
   await test('mobile: inbox and editor list → detail → back; analytics controls', async () => {
     const {context,page} = await session({width:390,height:844},false,true);
@@ -529,7 +589,7 @@ try {
       await page.locator('#reply-text').evaluate(el=>el.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',ctrlKey:true,isComposing:true,bubbles:true,cancelable:true})));
       assert.equal(await page.locator('.sent-message').count(),0);
       await page.locator('#reply-text').press('Control+Enter');
-      await textIncludes(page,'#toast','Reply sent');
+      await textIncludes(page,'#toast','Reply saved');
       assert.equal(await page.locator('#inbox-filter').inputValue(),'open');
       assert.equal(await page.locator('[data-ticket="1042"]').count(),0);
       await textIncludes(page,'.thread-person','Leo Martin');
@@ -563,7 +623,7 @@ try {
       assert.equal(await page.locator('#note-title').inputValue(),'Renamed through the keyboard');
     }finally{await context.close();}
   });
-  await test('landing: mobile copy install, scene switching, reset and layout',async()=>{
+  await test('landing: mobile copy install, scene switching, example cleanup and layout',async()=>{
     const {context,page}=await session({width:390,height:844},false,true);
     try{
       await context.grantPermissions(['clipboard-read','clipboard-write']);
@@ -580,21 +640,32 @@ try {
         assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npx skills add "susuky/productive-ui#skill" --skill productive-ui');
       }
       const frame=page.frameLocator('#demo-frame');
+      await importForEmbeddedPage(page);
       await chooseScene(page,'editor');
       await page.waitForFunction(()=>document.querySelector('[data-scene="editor"]').getAttribute('aria-pressed')==='true');
       assert.match(await page.locator('#open-demo').getAttribute('href'),/scene=editor/);
       await frame.locator('[data-note="1"]').click();
-      await frame.locator('#note-body').fill('Reset this test note.');
-      await page.locator('#reset-preview').click();
-      await frame.locator('[data-note="1"]').click();
-      assert.notEqual(await frame.locator('#note-body').inputValue(),'Reset this test note.');
+      await frame.locator('#note-body').fill('Keep this original test draft.');
+      await frame.locator('#back-notes').click();
+      const workspace=await context.newPage();
+      await workspace.goto(new URL(await page.locator('#open-demo').getAttribute('href'),baseURL).href,{waitUntil:'load'});
+      await workspace.locator('.app-shell').waitFor();
+      await workspace.locator('.demo-options>summary').click();
+      await workspace.locator('#reset-data').click();
+      assert.equal(await workspace.locator('[data-note]').count(),1);
+      await workspace.locator('[data-note="1"]').click();
+      assert.equal(await workspace.locator('#note-body').inputValue(),'Keep this original test draft.');
+      await workspace.locator('#toast button').click();
+      await workspace.locator('#back-notes').click();
+      assert.equal(await workspace.locator('[data-note]').count(),6);
+      await workspace.close();
       await noOverflow(page);
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
       await chooseScene(page,'inbox');
       await headerCopy.waitFor({state:'visible'});
       await page.waitForFunction(()=>document.querySelector('.header-install').textContent==='Install'&&document.querySelector('button[aria-label="Copy installation command"]').textContent==='Copy');
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-      await page.screenshot({path:resolve(docs,'assets','site-mobile.png'),fullPage:false});
+      await page.screenshot({path:resolve(output,'assets','site-mobile.png'),fullPage:false});
     }finally{await context.close();}
   });
   await test('portable meter: partially clipped and hidden rows are excluded',async()=>{

@@ -1,0 +1,39 @@
+name: native-cold-22-final-ui
+on:
+  workflow_dispatch:
+  push:
+    branches: [review/native-cold-22]
+    paths:
+      - .github/workflows/native-cold-22-final-ui.yml
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: macos-26
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docs/studies/plain-brief-native/refinement-1/downloads
+            docs/reviews/v08/native-cold-22
+            evidence/v08/native-cold-22
+      - name: Set up fresh frozen-binary saved-edit review
+        run: bash evidence/v08/native-cold-22/harness/setup.sh
+      - name: Native saved editing and work-search destination with established normal setup
+        continue-on-error: true
+        run: |
+          cp evidence/v08/native-cold-22/harness/NativeCold22FinalUITests.swift evidence/v08/native-cold-22/harness/NativeCold22FollowupTests.swift
+          bash evidence/v08/native-cold-22/harness/test-stage.sh followup
+      - name: Retain saved-edit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-cold-22-final-ui-${{ github.run_id }}
+          path: |
+            .artifacts/native-cold-22/runner-output/followup
+            .artifacts/native-cold-22/runner-output/environment
+          retention-days: 30
+      - name: Close task-owned saved-edit runtime
+        if: always()
+        run: bash evidence/v08/native-cold-22/harness/cleanup.sh

@@ -1,6 +1,6 @@
 # v0.8 review and iteration record
 
-## Latest frozen observations: ordinary 25; daily 24; native 21; mature/photo 20
+## Latest frozen observations: ordinary 25; daily 24; native 22; mature/photo 20
 
 | Product and version operated | Score | Adoption | World-class in the operated task |
 |---|---:|---|---|
@@ -10,7 +10,7 @@
 | [Homepage / Stillwork 27](ordinary-cold-25/original-verdict.md) | 98/100 | Conditional: local documents; combined workspace contains demo behavior | No |
 | [Training Atlas 24](daily-cold-24/phase1-report.md) | 87/100 | No: full-backup download gate failed | No |
 | [Kanso 23](daily-cold-24/phase1-report.md) | 91/100 | Yes | No |
-| [Afterlight initial native app](native-cold-21/phase1-product-verdict.md) | 87/100 | Yes for personal use | No |
+| [Afterlight refinement 1](native-cold-22/phase-1.md) | 97/100 | Yes | Yes |
 | [Squoosh 13](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
 | [Architecture diagram refinement 4](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
 | [Photography refinement 1](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
@@ -21,11 +21,17 @@ Daily review 24 sealed phase one at 2026-12-05T18:35:23Z. Atlas retained its CSV
 
 The separate [ordinary package assessment](ordinary-cold-25-phase2/adoption-verdict.md) adopts Productive UI as the primary and sole default design workflow, would remove six named skill packages, and would retain Impeccable, Diagram Design and Apple Design. The [daily package assessment](daily-cold-24/phase2-report.md) also chooses Productive UI as the default, with specialist tools on demand. Both preserve their independent limits on the general novice-to-world-class claim. Ordinary phase two reproduced a generic-font export error; daily phase two identified incomplete text-enlargement measurement. Repairs receive their own source and consumer evidence.
 
-[Afterlight refinement 1](native-cold-21-followup/README.md) is now downloadable with its exact source and Simulator app. It adds direct full-note reading and editing, improved keyboard and maximum-text layouts, metadata reflow and full date editing. Nine original runs, including failed probes and a real bounded-offline save/reopen, remain attached. A fresh reviewer is operating the delivered binary with new content. The original app's 87/100 remains attached to that original build.
+[Afterlight refinement 1](native-cold-21-followup/README.md) is now downloadable with its exact source and Simulator app. It adds direct full-note reading and editing, improved keyboard and maximum-text layouts, metadata reflow and full date editing. Nine original runs, including failed probes and a real bounded-offline save/reopen, remain attached. Independent native review 22 rates this delivery 97/100 and accepts daily adoption and its declared world-class gate. Its sole deduction is the extra route from a work search result through the exhibition page. Actual saved editing, author search, offline writes and largest-text input are preserved in the sealed report. The original app's 87/100 remains attached to that original build.
 
 [Training Atlas 25](daily-cold-24-followup/atlas-builder-result.md) is deployed. Its ready archive downloads through the existing streamed browser path; a fresh account restores and re-exports all 1,321 original records without data or relationship changes. Fully recorded workouts expose Complete workout, long titles expand in place and the check-in row stays compact at doubled text. Twenty matched case pairs and eleven successfully operated completion scenarios are attached. The original Atlas 24 score remains unchanged until a fresh review operates this delivery.
 
 The [integration record](release-checks/integration-28.md) also includes the repaired native Margin Undo lifecycle and complete text-enlargement observations, with original failures retained.
+
+[Pottery 10, equipment 10 and Home/Stillwork 28](ordinary-cold-25-followup/repair-report.md) are the current delivered candidates. They preserve the complete original inputs, native restore fields and relationships across thirty viewport/text cases. Home 28 creates and persists actual conversations, documents and activity, retains native workspace import, and passes 23 functional and 12 quality checks. The generic-font exporter has eight permanent semantic tests and an actual Chrome consumer comparison.
+
+[Kanso 24](daily-cold-24-followup/kanso-builder-report.md) is deployed from merged source. Native title, history, touch and fresh-import evidence remain beside its original failures. [Forty strict pairs](../../cases/products/kanso/v08/iteration-24/README.md) compare identical initial data and state with the same enlargement method. The original 91/100 belongs to Kanso 23.
+
+The installed workflow now includes [independent axe detection and automatic source-change checks](independent-audit-29/README.md), plus an [Apple platform/framework guidance lookup](apple-guidance-29/report.md) verified against 18 official sources. These are operated capability changes; the earlier package verdicts remain unchanged.
 
 Every earlier delivery, score, failed probe and correction remains below.
 

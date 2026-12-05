@@ -4,7 +4,9 @@ Implementation began on 5 December 2026 (Asia/Taipei). Each public response, sea
 
 ## Current frontend and measurement update
 
-Training Atlas 25 is deployed, and the maintained case catalogue now contains 209 views. Its [twenty new matched pairs and complete native restore](../reviews/v08/daily-cold-24-followup/atlas-builder-result.md) retain original input and original failures. The [integration record](../reviews/v08/release-checks/integration-28.md) also documents the native Margin Undo repair and the text-enlargement measurement correction.
+Training Atlas 25 and Kanso 24 are deployed. This release expands the maintained case catalogue from 209 to **249 matched views**. Atlas retains its [twenty matched pairs and complete native restore](../reviews/v08/daily-cold-24-followup/atlas-builder-result.md); Kanso adds [forty matched pairs](../cases/products/kanso/v08/iteration-24/README.md) across five viewports, normal and doubled text, home, title, focused title and native canvas. The [integration record](../reviews/v08/release-checks/integration-28.md) retains the earlier Margin Undo repair and text-enlargement measurement correction.
+
+The preceding published revision **254c08e** passed its [eighteen-page public response check](published/release-254c08e.json). Its four changed canonical URLs received [HTTP 200 from IndexNow](published/indexnow-response-254c08e.json) at **2026-12-05 20:14:21 UTC**; [the dispatch](published/indexnow-dispatch-254c08e.json) records their exact URLs. The new native cold review is sealed at [97/100, daily Yes, world-class Yes](../reviews/v08/native-cold-22/phase-1.md). The remaining work-search landing defect has a separately versioned refinement in progress.
 
 The latest [actual unquoted Google query](published/google-ui-followup-20261205-27.json), at **2026-12-05 19:26:02 UTC**, returned Google's traffic-verification page. No organic position was observed; the first-organic-result acceptance criterion remains unmet. The original eight-query result order remains attached below.
 

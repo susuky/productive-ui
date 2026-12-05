@@ -48,10 +48,10 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 | 產品 | 目前實作的改善 | 證據 |
 | --- | --- | --- |
-| Training Atlas | 第 24 輪已部署：長標題卡片 611→406 px；最後一筆恢復讀值標示日期，記錄一組後仍可直接加組。 | [日常流程、前後對照與保存結果](docs/cases/products/atlas/v08/iteration-24/changes.md) |
-| Kanso | 第 23 輪已部署：320 px 長標題由 350→59 px，文字放大時 1,400→119 px；完整標題、文件選取與原生白板資料保留。 | [寫作、導覽與原生檔案實測](docs/cases/products/kanso/v08/iteration-23/README.md) |
+| Training Atlas | 第25輪已部署：完整原生備份可下載、還原；全部記錄後直接完成訓練，長標題原地展開。手機兩倍文字的快捷列文字由207.97縮至41.59 px。 | [Actual transfers and matched work](docs/reviews/v08/daily-cold-24-followup/atlas-builder-result.md) |
+| Kanso | 第24輪已部署：長標題原地展開、白板原生匯入、手機控制與精確原生復原。提供40組同資料、同狀態前後對照。 | [Native work and matched captures](docs/cases/products/kanso/v08/iteration-24/README.md) |
 | Squoosh | 透明 PNG 預設使用無損 WebP，實際下載 7,544 bytes 並完整保留 alpha；使用者明確選擇的格式優先。先前的控制項、過期下載與錯誤復原紀錄持續保留。 | [比較實際畫面](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、189 組前後對比](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、249 組前後對比](https://susuky.github.io/productive-ui/cases/) |
 
 紀錄包含程式差異、真實瀏覽器操作、失敗追查、實際下載與比較條件。Atlas、Kanso 的公開證據使用虛構帳號；正式部署保留既有使用者資料。
 
@@ -74,6 +74,8 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 | 重新整理既有圖解 | [多頁 draw.io、embedded SVG／PNG](docs/studies/source-import/README.md) → 可讀文件與16:9 SVG／PNG投影片；[原生編輯、Undo、儲存與全新重開](docs/reviews/v08/release-checks/native-import-18/README.md)。 |
 | 指向正在使用的介面 | [畫面選取與實際版面比較](docs/studies/live-selection/README.md) → 接受後修改原始碼、重載，保留三筆紀錄與1,057字元草稿。 |
 | 在 CI 檢查預覽 | [畫面 audit CLI](skills/productive-ui/references/measure.md) → JSON／SARIF、明確 exit status 與實際瀏覽器發現。 |
+| 編輯後自動檢查 | [獨立axe引擎與預覽監看](docs/reviews/v08/independent-audit-29/README.md) → 抓到原檢查漏掉的ARIA值，修改實際原始檔後自動重跑。 |
+| 審查Apple介面 | [HIG與框架規則查詢](docs/reviews/v08/apple-guidance-29/report.md) → 平台／框架適用條件、具體操作與18個官方來源實際讀取。 |
 | 採用目前的瀏覽器做法 | [平台工作流](skills/productive-ui/references/platforms.md) → 依實作需要搜尋並讀取官方指引。 |
 
 ## 競品比較與獨立判斷

@@ -1,0 +1,59 @@
+[
+  {
+    "classification": "harness invocation mistake; no product UI operated",
+    "request_id": "native-cold-22-read-operations-1",
+    "tool": "exec_command",
+    "arguments": {
+      "argv": [
+        "git",
+        "show",
+        "f89bfce1a586ad13461b51cdc29d7928a6c8df9c:docs/studies/plain-brief-native/refinement-1/OPERATIONS.md"
+      ],
+      "cwd": "/home/nvidia/ping/productive-ui"
+    },
+    "raw_result": {
+      "error": "Path is outside the permitted workspace or targets private metadata",
+      "error_type": "ValueError",
+      "outcome": "failed",
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "resolution": "Same exact git show succeeded with project-relative cwd dot; product artifact unchanged."
+  },
+  {
+    "classification": "Operational log availability probe; no product UI effect or deduction",
+    "request_id": "native-cold-22-live-log-probe-1",
+    "command": [
+      "gh",
+      "api",
+      "repos/susuky/productive-ui/actions/jobs/145784363604/logs"
+    ],
+    "exit_code": 1,
+    "stdout": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:088e039c-801e-0001-21e9-84b3ac000000\nTime:2026-12-05T18:50:48.6280756Z</Message></Error>",
+    "stderr": "gh: HTTP 404\n",
+    "resolution": "Observed the existing run to natural completion and retained its full artifact; no replacement run or cancellation was issued."
+  },
+  {
+    "classification": "review collection mistake; no product UI effect",
+    "operation": "initial attachment collection",
+    "raw_error": "KeyError: 'timestamp'",
+    "resolution": "Automatic failure attachments may have no timestamp; preserve null and retain the raw archive."
+  },
+  {
+    "classification": "read-only observer process capacity; no native job stopped",
+    "job_id": "eafcb22d20364671b27c12f025442bab",
+    "raw_error": "Too many running processes; cancel or wait for one first",
+    "resolution": "Cancelled and drained only two zero-output read-only artifact observers. Used direct GitHub job API and one-shot downloads."
+  },
+  {
+    "classification": "review collection name collision; original attachments intact in raw archives",
+    "operation": "two Complete Issue Description attachments in one test",
+    "resolution": "Collector keeps both names with ordinal suffixes; collected all original stages again."
+  },
+  {
+    "classification": "Publication manifest bookkeeping; no native product or verdict change",
+    "process_id": "b372d39e05ce4d60925650fb80bede4d",
+    "exit_code": 1,
+    "original_output": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\nAssertionError: evidence/v08/native-cold-22/harness/__pycache__/host.cpython-312.pyc\n",
+    "resolution": "The git-ignored generated Python cache was moved to the task private collector-cache directory and excluded from the public path inventory before staging."
+  }
+]

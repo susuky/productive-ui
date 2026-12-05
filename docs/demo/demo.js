@@ -47,9 +47,10 @@ const seedNotes = [
 {id:6,title:'Design tokens',body:'# Color\n\nUse one accent for the selected item and primary action.\n\n# Type\n\nUse a familiar system font. Reserve the largest type for the document itself.\n\n# Spacing\n\nUse tighter spacing for related controls and larger gaps between separate tasks.',time:'Edited 2 days ago'}
 ];
 const storageKey = 'productive-ui-demo-v1';
-const fresh = () => ({tickets:seedTickets.map(t=>({...t,replies:[],draft:''})),notes:seedNotes.map(n=>({...n}))});
+const fresh = () => ({tickets:[],notes:[],activity:[]});
 let state = fresh();
 try { const saved = localStorage.getItem(storageKey); if (saved) { const parsed=JSON.parse(saved); if (Array.isArray(parsed.tickets)&&Array.isArray(parsed.notes)) state=parsed; }} catch (_) {}
+state.activity = Array.isArray(state.activity) ? state.activity : [];
 let savedNotes = state.notes.map(n=>({...n}));
 const recoveredDrafts = Array.isArray(state.noteDrafts) ? state.noteDrafts : [];
 const recoveredSelection = state.selectedNote;
@@ -81,11 +82,61 @@ const noteById = () => state.notes.find(n=>n.id===selectedNote);
 
 function workspaceSnapshot(notes = savedNotes, working = state.notes, selection = selectedNote) {
   const noteDrafts=working.filter(n=>{const saved=notes.find(item=>item.id===n.id);return !saved||saved.title!==n.title||saved.body!==n.body;}).map(n=>({...n}));
-  return {tickets:state.tickets,notes,noteDrafts,noteOrder:working.map(n=>n.id),selectedNote:selection};
+  return {tickets:state.tickets,notes,noteDrafts,noteOrder:working.map(n=>n.id),selectedNote:selection,activity:state.activity};
 }
 function persist(notes = savedNotes, working = state.notes, selection = selectedNote) {
   try { localStorage.setItem(storageKey,JSON.stringify(workspaceSnapshot(notes,working,selection))); return true; }
   catch (_) { return false; }
+}
+
+
+const activityKinds = ['conversation','reply','document','archive','restore','edit'];
+function persistActivity(kind, recordId, notes = savedNotes, working = state.notes, selection = selectedNote) {
+  const id = state.activity.reduce((latest, item) => Math.max(latest, item.id + 1), Date.now());
+  state.activity.push({id, kind, recordId, at:new Date().toISOString()});
+  if (persist(notes,working,selection)) return true;
+  state.activity.pop();
+  return false;
+}
+function hasUntouchedExamples() {
+  return state.tickets.some(t=>seedTickets.some(s=>s.id===t.id&&Object.keys(s).every(k=>s[k]===t[k])&&!t.replies.length&&!t.draft)&&!state.activity.some(e=>e.recordId===t.id&&e.kind!=='document')) ||
+    state.notes.some(n=>seedNotes.some(s=>s.id===n.id&&s.title===n.title&&s.body===n.body)&&!dirtyNotes.has(n.id)&&!state.activity.some(e=>e.recordId===n.id&&e.kind==='document'));
+}
+function openConversationForm(id = null) {
+  const t = state.tickets.find(item=>item.id===id);
+  const form = $('#conversation-form');
+  form.dataset.record = t ? String(t.id) : '';
+  $('#conversation-form-title').textContent = t ? 'Edit conversation' : 'New conversation';
+  for (const key of ['name','email','subject','body']) form.elements[key].value = t?.[key] ?? '';
+  $('#conversation-dialog').showModal();
+  form.elements[t ? 'subject' : 'name'].focus();
+}
+function saveConversation(event) {
+  event.preventDefault();
+  const form = event.currentTarget, values = Object.fromEntries(new FormData(form));
+  if (!values.name.trim() || !values.subject.trim() || !values.body.trim()) return;
+  const id = form.dataset.record ? Number(form.dataset.record) : state.tickets.reduce((latest,t)=>Math.max(latest,t.id+1),1);
+  const previous = state.tickets.find(t=>t.id===id);
+  const next = {...(previous || {id,time:'Now',status:'open',color:'blue',replies:[],draft:''}), ...values, preview:values.body};
+  if(previous) state.tickets[state.tickets.indexOf(previous)] = next;
+  else state.tickets.unshift(next);
+  if (!persistActivity(previous ? 'edit' : 'conversation',id)) {
+    if(previous) state.tickets[state.tickets.indexOf(next)] = previous; else state.tickets.shift();
+    toast('Conversation remains in the form. Browser storage is unavailable.');
+    return;
+  }
+  selectedTicket=id;inboxQuery='';inboxFilter=next.status==='archived'?'archived':'active';detailOpen=true;
+  $('#conversation-dialog').close();scene='inbox';render();
+  toast(previous?'Conversation updated.':'Conversation saved.');
+  $('#reply-text')?.focus({preventScroll:true});
+}
+$('#conversation-form').addEventListener('submit',saveConversation);
+$('#cancel-conversation').addEventListener('click',()=>$('#conversation-dialog').close());
+function downloadReply(index) {
+  const t=ticketById(),reply=t?.replies[index];if(typeof reply!=='string')return;
+  const url=URL.createObjectURL(new Blob([reply],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');
+  a.href=url;a.download='stillwork-reply-'+t.id+'-'+(index+1)+'.txt';document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Reply downloaded.',null,null,true);
 }
 
 function placeToast(){
@@ -110,7 +161,7 @@ function setUrl() {
   try {history.replaceState(null,'',u);} catch (_) {}
 }
 function nav() {
-  return '<aside class="app-sidebar"><div class="app-logo"><span class="logo-icon">'+icon('bolt')+'</span><span class="app-name">Stillwork</span></div><div class="sidebar-label">Workspace</div><nav class="side-nav" aria-label="Workspace"><button data-nav="inbox"'+(scene==='inbox'?' aria-current="page"':'')+'>'+icon('inbox')+'Inbox<span class="count">'+state.tickets.filter(t=>t.status!=='archived').length+'</span></button><button data-nav="editor"'+(scene==='editor'?' aria-current="page"':'')+'>'+icon('note')+'Documents</button><button data-nav="analytics"'+(scene==='analytics'?' aria-current="page"':'')+'>'+icon('chart')+'Analytics</button></nav><div class="side-spacer"></div><div class="user-block"><div class="avatar blue">AL</div><div>Alex Lee<small>Personal workspace</small></div></div></aside>';
+  return '<aside class="app-sidebar"><div class="app-logo"><span class="logo-icon">'+icon('bolt')+'</span><span class="app-name">Stillwork</span></div><div class="sidebar-label">Workspace</div><nav class="side-nav" aria-label="Workspace"><button data-nav="inbox"'+(scene==='inbox'?' aria-current="page"':'')+'>'+icon('inbox')+'Inbox<span class="count">'+state.tickets.filter(t=>t.status!=='archived').length+'</span></button><button data-nav="editor"'+(scene==='editor'?' aria-current="page"':'')+'>'+icon('note')+'Documents</button><button data-nav="analytics"'+(scene==='analytics'?' aria-current="page"':'')+'>'+icon('chart')+'Analytics</button></nav></aside>';
 }
 function heading(title,subtitle,actions,count='') {
   return '<header class="workspace-heading"><div><h1>'+title+'</h1><p class="heading-subtitle before-only">'+subtitle+'</p></div>'+(count?'<span class="heading-count">'+count+'</span>':'')+'<div class="heading-actions">'+actions+'</div></header>';
@@ -120,7 +171,8 @@ function syncControls() {
   document.body.dataset.scene=scene;
   document.body.classList.toggle('compact-document',mode==='after'&&scene==='editor'&&detailOpen&&matchMedia('(max-width:760px)').matches);
   $('#current-scene').textContent=({inbox:'Inbox',editor:'Documents',analytics:'Analytics'})[scene];
-  $('.current-mode').textContent=mode==='after'?'After':'Before';
+  $('.current-mode').textContent=mode==='after'?'':'Before';
+  $('#reset-data').hidden=!hasUntouchedExamples();
   document.body.classList.toggle('mode-before',mode==='before');
   document.body.classList.toggle('mode-after',mode==='after');
   $$('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===scene)));
@@ -134,7 +186,7 @@ function setMode(next) {
   const rect=row?.getBoundingClientRect(),clip=list?.getBoundingClientRect();
   const wasVisible=rect&&clip&&rect.height>0&&rect.bottom>clip.top&&rect.top<clip.bottom;
   mode=next;syncControls();
-  if(scene==='analytics'&&$('.chart-area'))$('.chart-area').innerHTML=chart(daily.slice(-range));
+  if(scene==='analytics'&&$('.chart-area'))$('.chart-area').innerHTML=chart(activityDays().slice(-range));
   if(scene==='editor'){fitDocumentTitle();placeDocumentMeta();}
   if(wasVisible)row.scrollIntoView({block:'nearest',inline:'nearest'});
 }
@@ -163,14 +215,14 @@ function render() {
 }
 function changeScene(next){$('.scene-picker').open=false;if(next===scene)return;const fromSidebar=document.activeElement?.matches('[data-nav]');scene=next;detailOpen=false;render();if(fromSidebar)$('[data-nav="'+scene+'"]')?.focus();}
 function visibleTickets() {
-  return state.tickets.filter(t=>(inboxFilter==='archived'?t.status==='archived':inboxFilter==='open'?t.status==='open':inboxFilter==='waiting'?t.status==='waiting':t.status!=='archived')&&(t.name+' '+t.subject+' '+t.preview).toLowerCase().includes(inboxQuery.toLowerCase()));
+  return state.tickets.filter(t=>(inboxFilter==='archived'?t.status==='archived':inboxFilter==='open'?t.status==='open':inboxFilter==='waiting'?t.status==='waiting':t.status!=='archived')&&(t.name+' '+t.email+' '+t.subject+' '+t.body+' '+t.replies.join(' ')).toLowerCase().includes(inboxQuery.toLowerCase()));
 }
 function inbox() {
   const active=state.tickets.filter(t=>t.status!=='archived').length;
-  return heading('Inbox','Manage your customer conversations and stay connected with your team.','<button class="btn before-control" id="show-archive">'+icon('archive')+'Archived</button>',active+' conversations')+
-    banner('Your conversations, all in one place','Search, organize, and reply to customer conversations from your shared inbox.')+
+  return heading('Inbox','Keep conversations and reply drafts together on this device.','<button class="btn before-control" id="show-archive">'+icon('archive')+'Archived</button>',active+' conversations')+
+    banner('Your conversations, all in one place','Save conversations, prepare replies, and keep a record of your work.')+
     '<div class="workspace-toolbar inbox-filters before-control"><button aria-pressed="'+(inboxFilter==='active')+'" class="filter-chip '+(inboxFilter==='active'?'active':'')+'" data-filter="active">All messages</button><button aria-pressed="'+(inboxFilter==='open')+'" class="filter-chip '+(inboxFilter==='open'?'active':'')+'" data-filter="open">Needs reply</button><button aria-pressed="'+(inboxFilter==='waiting')+'" class="filter-chip '+(inboxFilter==='waiting'?'active':'')+'" data-filter="waiting">Waiting</button></div>'+
-    '<div class="inbox-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="inbox-list-panel" aria-label="Conversations"><div class="list-top"><label class="search">'+icon('search')+'<span class="visually-hidden">Search conversations</span><input id="inbox-search" type="search" placeholder="Search" value="'+esc(inboxQuery)+'"></label><label class="visually-hidden" for="inbox-filter">Conversation status</label><select id="inbox-filter"><option value="active"'+(inboxFilter==='active'?' selected':'')+'>All active</option><option value="open"'+(inboxFilter==='open'?' selected':'')+'>Needs reply</option><option value="waiting"'+(inboxFilter==='waiting'?' selected':'')+'>Waiting</option><option value="archived"'+(inboxFilter==='archived'?' selected':'')+'>Archived</option></select></div><div class="ticket-list" id="ticket-list">'+ticketList()+'</div></section><section class="thread" id="thread" aria-label="Conversation">'+thread()+'</section></div>';
+    '<div class="inbox-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="inbox-list-panel" aria-label="Conversations"><div class="list-top"><label class="search">'+icon('search')+'<span class="visually-hidden">Search conversations</span><input id="inbox-search" type="search" placeholder="Search" value="'+esc(inboxQuery)+'"></label><label class="visually-hidden" for="inbox-filter">Conversation status</label><select id="inbox-filter"><option value="active"'+(inboxFilter==='active'?' selected':'')+'>All active</option><option value="open"'+(inboxFilter==='open'?' selected':'')+'>Needs reply</option><option value="waiting"'+(inboxFilter==='waiting'?' selected':'')+'>Waiting</option><option value="archived"'+(inboxFilter==='archived'?' selected':'')+'>Archived</option></select><button class="btn" id="new-conversation" aria-label="New conversation" title="New conversation">'+icon('plus')+'</button></div><div class="ticket-list" id="ticket-list">'+ticketList()+'</div></section><section class="thread" id="thread" aria-label="Conversation">'+thread()+'</section></div>';
 }
 function ticketList() {
   const tickets=visibleTickets();
@@ -181,13 +233,14 @@ function thread() {
   const t=ticketById();
   if(!t)return '<div class="empty"><strong>No conversation selected</strong></div>';
   const status=t.status==='waiting'?'Waiting':t.status==='archived'?'Archived':'Open';
-  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to inbox">'+icon('arrow')+'</button><span class="avatar '+esc(t.color)+'">'+esc(t.name.split(' ').map(p=>p[0]).join(''))+'</span><div class="thread-person"><strong>'+esc(t.name)+'</strong><small>'+esc(t.email)+'</small></div><span class="tag '+t.status+'">'+status+'</span><button class="icon-btn" id="archive-ticket" aria-label="'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'" title="'+(t.status==='archived'?'Restore':'Archive')+'">'+icon(t.status==='archived'?'undo':'archive')+'</button></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="thread-meta"><span>#'+t.id+'</span><span>·</span><span>Email</span><span>·</span><span>'+esc(t.time)+' ago</span></div><div class="message">'+t.body.split('\n\n').map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('')+'</div>'+t.replies.map(r=>'<div class="sent-message"><strong>You · just now</strong><p>'+esc(r)+'</p></div>').join('')+'</div>'+(t.status==='archived'?'':'<form class="reply-box" id="reply-form"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Send reply '+icon('send')+'</button></div></form>');
+  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to inbox">'+icon('arrow')+'</button><span class="avatar '+esc(t.color)+'">'+esc(t.name.split(' ').map(p=>p[0]).join(''))+'</span><div class="thread-person"><strong>'+esc(t.name)+'</strong><small>'+esc(t.email)+'</small></div><span class="tag '+t.status+'">'+status+'</span><button class="icon-btn" id="edit-conversation" aria-label="Edit conversation" title="Edit conversation">'+icon('note')+'</button><button class="icon-btn" id="archive-ticket" aria-label="'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'" title="'+(t.status==='archived'?'Restore':'Archive')+'">'+icon(t.status==='archived'?'undo':'archive')+'</button></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="thread-meta"><span>#'+t.id+'</span><span>·</span><span>Local record</span></div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<div class="sent-message"><header><strong>Saved reply</strong><button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'">'+icon('download')+'Download</button></header><p>'+esc(r)+'</p></div>').join('')+'</div>'+(t.status==='archived'?'':'<form class="reply-box" id="reply-form"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Save reply '+icon('send')+'</button></div></form>');
 }
 function bindTicketList() {
   $$('[data-ticket]').forEach(b=>b.addEventListener('click',()=>{selectedTicket=Number(b.dataset.ticket);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-inbox')?.focus();else $('[data-ticket="'+selectedTicket+'"]')?.focus({preventScroll:true});}));
 }
 function bindInbox() {
   bindTicketList();
+  $('#new-conversation').addEventListener('click',()=>openConversationForm());
   $('#inbox-search').addEventListener('input',e=>{
     inboxQuery=e.target.value;
     const previous=selectedTicket;
@@ -207,12 +260,14 @@ function fitReply(){
 }
 function bindThread() {
   fitReply();
+  $('#edit-conversation')?.addEventListener('click',()=>openConversationForm(selectedTicket));
+  $$('[data-download-reply]').forEach(button=>button.addEventListener('click',()=>downloadReply(Number(button.dataset.downloadReply))));
   $('#back-inbox')?.addEventListener('click',()=>{detailOpen=false;render();$('[data-ticket="'+selectedTicket+'"]')?.focus({preventScroll:true});});
   $('#archive-ticket')?.addEventListener('click',()=>{
     const t=ticketById();if(!t)return;
-    if(t.status==='archived'){t.status=t.archivedFrom||'open';delete t.archivedFrom;const stored=persist();detailOpen=false;render();$('#inbox-filter')?.focus();toast(stored?'Conversation restored.':'Conversation restored in this tab. Browser storage is unavailable.');return;}
-    undoArchive={id:t.id,status:t.status,filter:inboxFilter,detail:detailOpen};t.archivedFrom=t.status;t.status='archived';const stored=persist();selectedTicket=visibleTickets()[0]?.id??null;detailOpen=false;render();
-    toast(stored?'Conversation archived.':'Conversation archived in this tab. Browser storage is unavailable.','Undo',()=>{const undo=state.tickets.find(x=>x.id===undoArchive?.id);if(undo){undo.status=undoArchive.status;delete undo.archivedFrom;selectedTicket=undo.id;inboxFilter=undoArchive.filter;detailOpen=undoArchive.detail;const restored=persist();render();$('[data-ticket="'+undo.id+'"]')?.focus();toast(restored?'Conversation restored.':'Conversation restored in this tab. Browser storage is unavailable.');}undoArchive=null;});
+    if(t.status==='archived'){t.status=t.archivedFrom||'open';delete t.archivedFrom;const stored=persistActivity('restore',t.id);detailOpen=false;render();$('#inbox-filter')?.focus();toast(stored?'Conversation restored.':'Conversation restored in this tab. Browser storage is unavailable.');return;}
+    undoArchive={id:t.id,status:t.status,filter:inboxFilter,detail:detailOpen};t.archivedFrom=t.status;t.status='archived';const stored=persistActivity('archive',t.id);selectedTicket=visibleTickets()[0]?.id??null;detailOpen=false;render();
+    toast(stored?'Conversation archived.':'Conversation archived in this tab. Browser storage is unavailable.','Undo',()=>{const undo=state.tickets.find(x=>x.id===undoArchive?.id);if(undo){undo.status=undoArchive.status;delete undo.archivedFrom;selectedTicket=undo.id;inboxFilter=undoArchive.filter;detailOpen=undoArchive.detail;const restored=persistActivity('restore',undo.id);render();$('[data-ticket="'+undo.id+'"]')?.focus();toast(restored?'Conversation restored.':'Conversation restored in this tab. Browser storage is unavailable.');}undoArchive=null;});
   });
   $('#reply-text')?.addEventListener('input',e=>{fitReply();const t=ticketById();t.draft=e.target.value;$('#send-reply').disabled=!t.draft.trim();if(!persist())toast('Draft kept in this tab. Browser storage is unavailable.');});
   $('#reply-form')?.addEventListener('submit',e=>{e.preventDefault();sendReply();});
@@ -220,17 +275,17 @@ function bindThread() {
 }
 function sendReply() {
   const t=ticketById();if(!t?.draft.trim()||t.status==='archived')return;
-  const draft=t.draft,previousStatus=t.status;t.replies.push(draft.trim());t.draft='';t.status='waiting';
-  const stored=persist();if(!stored){t.replies.pop();t.draft=draft;t.status=previousStatus;}
+  const draft=t.draft,previousStatus=t.status;t.replies.push(draft);t.draft='';t.status='waiting';
+  const stored=persistActivity('reply',t.id);if(!stored){t.replies.pop();t.draft=draft;t.status=previousStatus;}
   if(stored&&!visibleTickets().some(x=>x.id===t.id)){selectedTicket=visibleTickets()[0]?.id??null;detailOpen=false;}
-  render();toast(stored?'Reply sent in this demo.':'Reply draft kept in this tab. Browser storage is unavailable.');if(detailOpen||!matchMedia('(max-width:760px)').matches)$('#reply-text')?.focus();else $('#inbox-search')?.focus();const area=$('.thread-content');if(area)area.scrollTop=area.scrollHeight;
+  render();toast(stored?'Reply saved.':'Reply draft kept in this tab. Browser storage is unavailable.');if(detailOpen||!matchMedia('(max-width:760px)').matches)$('#reply-text')?.focus();else $('#inbox-search')?.focus();const area=$('.thread-content');if(area)area.scrollTop=area.scrollHeight;
 }
 
 function editor() {
   const n=noteById();
   const rows=state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+esc(dirtyNotes.has(note.id)?'Draft':note.time)+'</small><p>'+esc(noteExcerpt(note.body))+'</p></button>').join('');
   return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button><button class="btn primary" id="save-note"'+(!n?' disabled':'')+'>'+icon('check')+'<span class="save-label">'+(dirtyNotes.has(n?.id)?'Save':'Saved')+'</span></button><details class="notes-data-menu"><summary aria-label="Document actions" title="Document actions">•••</summary><div><button type="button" id="export-notes">Export notes</button><button type="button" id="import-notes">Import notes</button></div></details>',state.notes.length+' notes')+
-    banner('A home for your ideas','Capture your thoughts, bring your notes together, and keep your team on the same page.')+
+    banner('A home for your ideas','Capture your thoughts, revise your documents, and keep your work together.')+
     '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents"><div class="notes-list-head"><label class="note-search">'+icon('search')+'<span class="visually-hidden">Search notes</span><input type="search" id="notes-search" placeholder="Search notes" value="'+esc(notesQuery)+'"></label></div>'+rows+'<p class="notes-empty" hidden>No notes found.</p></section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'</summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Write':'Preview')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty"><strong>Create your first note</strong><button class="btn" id="empty-new-note">New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
 }
 function filterNotes() {
@@ -362,9 +417,10 @@ function newNote() {
 }
 function saveNote() {
   const n=noteById();if(!n)return;
+  if(!dirtyNotes.has(n.id)){toast('Document is saved.',null,null,true);return;}
   const saved={...n,time:'Edited just now'};
   const nextNotes=savedNotes.some(note=>note.id===n.id)?savedNotes.map(note=>note.id===n.id?saved:note):[saved,...savedNotes];
-  if(persist(nextNotes)){savedNotes=nextNotes;n.time=saved.time;dirtyNotes.delete(n.id);$('#save-state').textContent='Saved';$('#save-state').className='saved';$('.save-label').textContent='Saved';const row=$('[data-note="'+n.id+'"]');if(row)$('small',row).textContent=n.time;toast('Document saved.',null,null,true);}
+  if(persistActivity('document',n.id,nextNotes)){savedNotes=nextNotes;n.time=saved.time;dirtyNotes.delete(n.id);$('#save-state').textContent='Saved';$('#save-state').className='saved';$('.save-label').textContent='Saved';const row=$('[data-note="'+n.id+'"]');if(row)$('small',row).textContent=n.time;toast('Document saved.',null,null,true);}
   else{markDirty(n);toast('Document kept in this tab. Browser storage is unavailable.');}
 }
 function undoEdit(field=$('#note-body')) {
@@ -391,6 +447,7 @@ function validNotes(notes){
   return Array.isArray(notes)&&notes.every(n=>Number.isSafeInteger(n.id)&&typeof n.title==='string'&&typeof n.body==='string'&&typeof n.time==='string')&&new Set(notes.map(n=>n.id)).size===notes.length;
 }
 function validWorkspace(w){
+  if(w?.activity!==undefined&&(!Array.isArray(w.activity)||!w.activity.every(e=>Number.isSafeInteger(e.id)&&Number.isSafeInteger(e.recordId)&&activityKinds.includes(e.kind)&&typeof e.at==='string'&&Number.isFinite(Date.parse(e.at)))))return false;
   if(!w||!validNotes(w.notes)||!validNotes(w.noteDrafts)||!Array.isArray(w.noteOrder)||!w.noteOrder.every(Number.isSafeInteger)||new Set(w.noteOrder).size!==w.noteOrder.length||!Array.isArray(w.tickets))return false;
   const ids=new Set([...w.notes,...w.noteDrafts].map(n=>n.id));
   if(w.noteOrder.length!==ids.size||!w.noteOrder.every(id=>ids.has(id))||(w.selectedNote!==null&&!ids.has(w.selectedNote)))return false;
@@ -420,9 +477,8 @@ async function readNotesImport(file){
   finally{$('#notes-import-file').value='';}
 }
 $('#notes-import-file').addEventListener('change',e=>readNotesImport(e.target.files[0]));
-$('#notes-import-dialog').addEventListener('close',()=>{
-  const dialog=$('#notes-import-dialog');
-  if(dialog.returnValue!=='import'||!pendingBackup){pendingBackup=null;return;}
+$('#notes-import-dialog form').addEventListener('submit',event=>{
+  if(event.submitter?.value!=='import'||!pendingBackup){pendingBackup=null;return;}
   const next=pendingBackup;pendingBackup=null;
   if(next.kind==='notes'){
     if(!persist(next.notes,next.notes,next.notes[0]?.id??null)){toast('Notes were not imported. Browser storage is unavailable.');return;}
@@ -430,7 +486,7 @@ $('#notes-import-dialog').addEventListener('close',()=>{
   }else{
     const w=next.workspace;
     try{localStorage.setItem(storageKey,JSON.stringify(w));}catch{toast('Workspace was not imported. Browser storage is unavailable.');return;}
-    state={...w,tickets:w.tickets.map(t=>({...t,replies:[...t.replies]}))};
+    state={...w,activity:Array.isArray(w.activity)?w.activity:[],tickets:w.tickets.map(t=>({...t,replies:[...t.replies]}))};
     savedNotes=w.notes.map(n=>({...n}));
     const recovered=new Map([...savedNotes,...w.noteDrafts].map(n=>[n.id,{...n}]));
     state.notes=w.noteOrder.map(id=>recovered.get(id));
@@ -446,6 +502,7 @@ $('#notes-import-dialog').addEventListener('close',()=>{
   notesQuery='';positions.clear();renderedScene=null;editorPreview=false;detailOpen=false;render();
   toast(next.kind==='notes'?'Imported '+next.notes.length+' notes.':'Workspace imported.',null,null,true);
 });
+$('#notes-import-dialog').addEventListener('close',()=>{pendingBackup=null;});
 function bindEditor() {
   syncEditorPreview();
   filterNotes();
@@ -468,51 +525,85 @@ function bindEditor() {
   $$('[data-format]').forEach(b=>b.addEventListener('click',()=>{const n=noteById(),area=$('#note-body');pushHistory(n);const a=area.selectionStart,z=area.selectionEnd,selected=area.value.slice(a,z),kind=b.dataset.format;const insert=kind==='bold'?'**'+(selected||'bold text')+'**':kind==='italic'?'*'+(selected||'italic text')+'*':kind==='heading'?'\n# '+(selected||'Heading')+'\n':'\n- '+(selected||'List item');area.setRangeText(insert,a,z,'end');n.body=area.value;markDirty(n);if(document.body.classList.contains('compact-document'))$('.notes-data-menu').open=false;area.focus();}));
   bindOutline();
 }
-const daily = Array.from({length:30},(_,i)=>({day:i+1,incoming:74+(i*19%57)+Math.round(Math.sin(i/2)*13),resolved:i===24?null:68+(i*17%48)+Math.round(Math.sin(i/2)*12),reply:i===24?null:12+(i*7%15)}));
+
+function activityDays() {
+  const today=new Date();today.setUTCHours(0,0,0,0);
+  const days=Array.from({length:30},(_,i)=>{
+    const date=new Date(today.getTime()-(29-i)*86400000).toISOString().slice(0,10);
+    return {date,conversations:0,replies:0,documents:0,other:0,total:0};
+  });
+  const byDate=new Map(days.map(d=>[d.date,d]));
+  for(const event of state.activity){
+    const day=byDate.get(event.at.slice(0,10));if(!day)continue;
+    day.total++;
+    if(event.kind==='conversation')day.conversations++;
+    else if(event.kind==='reply')day.replies++;
+    else if(event.kind==='document')day.documents++;
+    else day.other++;
+  }
+  return days;
+}
+function shortDate(iso) {
+  return new Date(iso+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+}
 function analytics() {
-  const data=daily.slice(-range),observed=data.filter(d=>d.resolved!==null);
-  const total=observed.reduce((s,d)=>s+d.resolved,0),first=observed.length?Math.round(observed.reduce((s,d)=>s+d.reply,0)/observed.length):0;
-  return heading('Analytics','Understand your support performance with detailed insights and reporting.','<label class="visually-hidden" for="date-range">Date range</label><select class="select-control" id="date-range"><option value="7"'+(range===7?' selected':'')+'>'+(mode==='after'?'7 days':'Last 7 days')+'</option><option value="14"'+(range===14?' selected':'')+'>'+(mode==='after'?'14 days':'Last 14 days')+'</option><option value="30"'+(range===30?' selected':'')+'>'+(mode==='after'?'30 days':'Last 30 days')+'</option></select><button class="btn secondary-action" id="export-data" aria-label="Export CSV" title="Export CSV">'+icon('download')+'<span class="export-label">Export</span></button>')+
-    banner('Turn insights into action','Explore your team performance, track key metrics, and discover opportunities to improve.')+
-    '<div class="workspace-toolbar"><span style="font-size:12px;color:#526074">Nov '+data[0].day+'–30, 2026 · UTC</span><div class="view-tabs" style="margin-left:auto"><button data-view="chart" aria-pressed="'+(analyticsView==='chart')+'">Overview</button><button data-view="table" aria-pressed="'+(analyticsView==='table')+'">Table</button></div></div>'+
-    '<div class="analytics-workspace '+(analyticsView==='table'?'table-only':'')+'" data-workspace data-role="workspace-content"><section class="metric-grid" aria-label="Summary"><div class="metric"><p class="metric-label">Resolved conversations</p><div class="metric-value">'+total.toLocaleString('en-US')+'</div><div class="metric-note">'+observed.length+' reporting days</div></div><div class="metric"><p class="metric-label">Avg. first reply</p><div class="metric-value">'+first+'<small>minutes</small></div><div class="metric-note">Across reporting days</div></div><div class="metric"><p class="metric-label">Reporting coverage</p><div class="metric-value">'+observed.length+'<small>of '+range+' days</small></div><div class="metric-note">Nov 25: missing observation</div></div></section><section class="chart-card"><header class="chart-head"><div><h2>Resolved conversations</h2><small>Conversations / day</small></div><span class="chart-legend"><i></i>Daily total</span></header><div class="chart-area">'+chart(data)+'</div><div class="chart-foot"><strong>Nov 25</strong> is missing. '+(mode==='after'?'An open marker keeps that day distinct from zero.':'The line pauses at the gap.')+'</div></section><section aria-label="Daily results"><div class="data-head"><h2>Daily results</h2><small>Demo data · UTC</small></div><div class="table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Incoming</th><th scope="col">Resolved</th><th scope="col">First reply (min)</th></tr></thead><tbody>'+[...data].reverse().map(d=>'<tr data-record><td>Nov '+d.day+'</td><td>'+d.incoming+'</td><td>'+(d.resolved===null?'<span title="Missing observation">—</span>':d.resolved)+'</td><td>'+(d.reply===null?'<span title="Missing observation">—</span>':d.reply)+'</td></tr>').join('')+'</tbody></table></div></section></div>';
+  const data=activityDays().slice(-range),sum=key=>data.reduce((total,d)=>total+d[key],0);
+  return heading('Analytics','Saved activity in your local workspace.','<label class="visually-hidden" for="date-range">Date range</label><select class="select-control" id="date-range"><option value="7"'+(range===7?' selected':'')+'>7 days</option><option value="14"'+(range===14?' selected':'')+'>14 days</option><option value="30"'+(range===30?' selected':'')+'>30 days</option></select><button class="btn secondary-action" id="export-data" aria-label="Export CSV" title="Export CSV">'+icon('download')+'<span class="export-label">Export</span></button>')+
+    '<div class="workspace-toolbar"><span class="activity-range">'+shortDate(data[0].date)+'–'+shortDate(data.at(-1).date)+', '+data.at(-1).date.slice(0,4)+' · UTC</span><div class="view-tabs"><button data-view="chart" aria-pressed="'+(analyticsView==='chart')+'">Overview</button><button data-view="table" aria-pressed="'+(analyticsView==='table')+'">Table</button></div></div>'+
+    '<div class="analytics-workspace '+(analyticsView==='table'?'table-only':'')+'" data-workspace data-role="workspace-content"><section class="metric-grid" aria-label="Summary"><div class="metric"><p class="metric-label">Conversations added</p><div class="metric-value">'+sum('conversations')+'</div></div><div class="metric"><p class="metric-label">Replies saved</p><div class="metric-value">'+sum('replies')+'</div></div><div class="metric"><p class="metric-label">Documents saved</p><div class="metric-value">'+sum('documents')+'</div></div></section><section class="chart-card"><header class="chart-head"><div><h2>Saved changes</h2><small>Changes / day</small></div><span class="chart-legend"><i></i>Daily total</span></header><div class="chart-area">'+chart(data)+'</div><div class="chart-foot">'+(sum('total')?sum('total')+' saved changes in this period.':'Save a conversation, reply or document to begin tracking activity.')+'</div></section><section aria-label="Daily results"><div class="data-head"><h2>Daily activity</h2><small>Saved in this browser · UTC</small></div><div class="table-wrap" tabindex="0" aria-label="Daily activity table"><table><thead><tr><th scope="col">Date</th><th scope="col">Conversations</th><th scope="col">Replies</th><th scope="col">Documents</th><th scope="col">Other changes</th><th scope="col">Total</th></tr></thead><tbody>'+[...data].reverse().map(d=>'<tr data-record><td>'+d.date+'</td><td>'+d.conversations+'</td><td>'+d.replies+'</td><td>'+d.documents+'</td><td>'+d.other+'</td><td>'+d.total+'</td></tr>').join('')+'</tbody></table></div></section></div>';
 }
 function chart(data) {
-  const mobile=matchMedia('(max-width:760px)').matches, workspaceStyle=getComputedStyle($('#workspace'));
+  const mobile=matchMedia('(max-width:760px)').matches,workspaceStyle=getComputedStyle($('#workspace'));
   const usable=$('#workspace').clientWidth-parseFloat(workspaceStyle.paddingLeft)-parseFloat(workspaceStyle.paddingRight);
   const sidebar=mobile||mode==='after'?0:parseFloat(getComputedStyle(document.body).getPropertyValue('--sidebar'));
-  const w=mobile?Math.max(260,innerWidth-84):Math.max(480,usable-sidebar-96),h=215,left=37,right=20,top=18,bottom=34,max=160;
-  const step=(w-left-right)/data.length;
-  const x=i=>mode==='after'?left+(i+.5)*step:left+i*(w-left-right)/(data.length-1),y=v=>top+(max-v)*(h-top-bottom)/max;
-  const ticks=[0,40,80,120,160].map(v=>'<line x1="'+left+'" x2="'+(w-right)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#edf0f6"/><text x="'+(left-12)+'" y="'+(y(v)+3)+'" text-anchor="end" fill="#526074" font-size="12">'+v+'</text>').join('');
-  const indexes=new Set((w<450?[0,.5,1]:[0,.25,.5,.75,1]).map(f=>Math.round(f*(data.length-1)))),labels=data.map((d,i)=>indexes.has(i)?'<text x="'+x(i)+'" y="'+(h-10)+'" text-anchor="middle" fill="#526074" font-size="12">Nov '+d.day+'</text>':'').join('');
-  let marks='';
-  if(mode==='after'){
-    const width=Math.min(32,step*.62),zero=y(0);
-    marks=data.map((d,i)=>d.resolved===null?'<rect class="chart-missing" data-day="'+d.day+'" x="'+(x(i)-width/2)+'" y="'+(zero-5)+'" width="'+width+'" height="5" rx="1" fill="none" stroke="#61748e" stroke-dasharray="2 2"><title>Nov '+d.day+': missing observation</title></rect>':'<rect class="chart-bar" data-day="'+d.day+'" x="'+(x(i)-width/2)+'" y="'+y(d.resolved)+'" width="'+width+'" height="'+(zero-y(d.resolved))+'" rx="2" fill="#5479af"><title>Nov '+d.day+': '+d.resolved+' resolved conversations</title></rect>').join('');
-  }else{
-    let segments=[],segment=[];
-    data.forEach((d,i)=>{if(d.resolved===null){if(segment.length)segments.push(segment);segment=[];}else segment.push([x(i),y(d.resolved)]);});if(segment.length)segments.push(segment);
-    const paths=segments.map(s=>'<path d="'+s.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" stroke="#5276e6" stroke-width="2.5" fill="none"/>').join('');
-    const points=data.map((d,i)=>d.resolved===null?'':'<circle cx="'+x(i)+'" cy="'+y(d.resolved)+'" r="3" fill="#fff" stroke="#5276e6" stroke-width="1.7"><title>Nov '+d.day+': '+d.resolved+' resolved conversations</title></circle>').join('');
-    marks=paths+points;
-  }
-  return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-labelledby="chart-title chart-description"><title id="chart-title">Resolved conversations per day</title><desc id="chart-description">Daily resolved conversations from November '+data[0].day+' to 30. November 25 is missing. Exact values are available in the table below.</desc>'+ticks+marks+labels+'</svg>';
+  const w=mobile?Math.max(230,innerWidth-84):Math.max(480,usable-sidebar-96),h=215,left=37,right=20,top=18,bottom=34;
+  const max=Math.max(4,Math.ceil(Math.max(...data.map(d=>d.total))/4)*4),step=(w-left-right)/data.length;
+  const x=i=>left+(i+.5)*step,y=v=>top+(max-v)*(h-top-bottom)/max;
+  const ticks=Array.from({length:5},(_,i)=>i*max/4).map(v=>'<line x1="'+left+'" x2="'+(w-right)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#edf0f6"/><text x="'+(left-12)+'" y="'+(y(v)+3)+'" text-anchor="end" fill="#526074" font-size="12">'+v+'</text>').join('');
+  const indexes=new Set((w<450?[0,.5,1]:[0,.25,.5,.75,1]).map(f=>Math.round(f*(data.length-1))));
+  const labels=data.map((d,i)=>indexes.has(i)?'<text x="'+x(i)+'" y="'+(h-10)+'" text-anchor="middle" fill="#526074" font-size="12">'+shortDate(d.date)+'</text>':'').join('');
+  const width=Math.min(32,step*.62),zero=y(0);
+  const marks=data.map((d,i)=>'<rect class="chart-bar" data-date="'+d.date+'" data-total="'+d.total+'" x="'+(x(i)-width/2)+'" y="'+y(d.total)+'" width="'+width+'" height="'+(zero-y(d.total))+'" rx="2" fill="#5479af"><title>'+d.date+': '+d.total+' saved changes</title></rect>').join('');
+  return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-labelledby="chart-title chart-description"><title id="chart-title">Saved changes per day</title><desc id="chart-description">Local workspace activity from '+data[0].date+' to '+data.at(-1).date+'. Exact counts appear in the daily activity table.</desc>'+ticks+marks+labels+'</svg>';
 }
 function bindAnalytics() {
   $('#date-range').addEventListener('change',e=>{range=Number(e.target.value);render();$('#date-range').focus();});
   $$('[data-view]').forEach(b=>b.addEventListener('click',()=>{analyticsView=b.dataset.view;render();$('[data-view="'+analyticsView+'"]').focus();}));
-  $('#export-data')?.addEventListener('click',()=>{const csv='date,incoming,resolved,first_reply_minutes\n'+daily.slice(-range).map(d=>'2026-11-'+String(d.day).padStart(2,'0')+','+d.incoming+','+(d.resolved??'')+','+(d.reply??'')).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='stillwork-demo-'+range+'-days.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('CSV exported.',null,null,true);});
+  $('#export-data').addEventListener('click',()=>{
+    const csv='date,conversations_created,replies_saved,documents_saved,other_changes,total_changes\n'+activityDays().slice(-range).map(d=>[d.date,d.conversations,d.replies,d.documents,d.other,d.total].join(',')).join('\n');
+    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');
+    a.href=url;a.download='stillwork-activity-'+range+'-days.csv';document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);toast('CSV exported.',null,null,true);
+  });
 }
 $$('[data-scene]').forEach(b=>b.addEventListener('click',()=>changeScene(b.dataset.scene)));
 $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.mode);if(matchMedia('(max-width:760px)').matches)$('.demo-options').open=false;}));
-addEventListener('resize',()=>{if(scene==='analytics'&&$('.chart-area'))$('.chart-area').innerHTML=chart(daily.slice(-range));
+addEventListener('resize',()=>{if(scene==='analytics'&&$('.chart-area'))$('.chart-area').innerHTML=chart(activityDays().slice(-range));
   if(scene==='editor'){fitDocumentTitle();placeDocumentMeta();}
   if(scene==='inbox')fitReply();});
-function resetDemo(){editorPreview=false;state=fresh();const nextNotes=state.notes.map(n=>({...n}));const stored=persist(nextNotes,nextNotes,nextNotes[0]?.id??null);if(stored)savedNotes=nextNotes;selectedTicket=state.tickets[0].id;selectedNote=state.notes[0].id;inboxQuery='';inboxFilter='active';notesQuery='';detailOpen=false;histories.clear();dirtyNotes.clear();if(!stored)state.notes.forEach(n=>dirtyNotes.add(n.id));undoArchive=null;range=14;analyticsView='chart';positions.clear();renderedScene=null;render();toast(stored?'Demo reset.':'Demo reset in this tab. Browser storage is unavailable.');}
+
+function removeExamples(){
+  const previous=JSON.parse(JSON.stringify(workspaceSnapshot())),working=state.notes.map(n=>({...n})),previousScene=scene;
+  const untouchedTicket=t=>seedTickets.some(s=>s.id===t.id&&Object.keys(s).every(k=>s[k]===t[k])&&!t.replies.length&&!t.draft)&&!state.activity.some(e=>e.recordId===t.id&&e.kind!=='document');
+  const untouchedNote=n=>seedNotes.some(s=>s.id===n.id&&s.title===n.title&&s.body===n.body)&&!dirtyNotes.has(n.id)&&!state.activity.some(e=>e.recordId===n.id&&e.kind==='document');
+  const removeNoteIds=new Set(state.notes.filter(untouchedNote).map(n=>n.id));
+  const tickets=state.tickets.filter(t=>!untouchedTicket(t)),notes=state.notes.filter(n=>!removeNoteIds.has(n.id));
+  const count=state.tickets.length-tickets.length+state.notes.length-notes.length;
+  if(!count){toast('There are no untouched examples to remove.');return;}
+  state.tickets=tickets;state.notes=notes;
+  const nextSaved=savedNotes.filter(n=>!removeNoteIds.has(n.id)),nextSelection=notes.some(n=>n.id===selectedNote)?selectedNote:notes[0]?.id??null;
+  if(!persist(nextSaved,notes,nextSelection)){state.tickets=previous.tickets;state.notes=working;toast('Examples were kept. Browser storage is unavailable.');return;}
+  savedNotes=nextSaved;selectedNote=nextSelection;selectedTicket=tickets.find(t=>t.status!=='archived')?.id??null;
+  detailOpen=false;render();
+  toast(count+' untouched examples removed.','Undo',()=>{
+    state.tickets=previous.tickets;state.notes=working;state.activity=previous.activity;savedNotes=previous.notes;selectedNote=previous.selectedNote;scene=previousScene;
+    persist();render();toast('Examples restored.');
+  });
+}
+
 $('#export-workspace').addEventListener('click',exportWorkspace);
 $('#import-workspace').addEventListener('click',()=>{$('.demo-options').open=false;$('#notes-import-file').click();});
-$('#reset-data').addEventListener('click',()=>{resetDemo();if(matchMedia('(max-width:760px)').matches)$('.demo-options').open=false;});
+$('#reset-data').addEventListener('click',()=>{removeExamples();if(matchMedia('(max-width:760px)').matches)$('.demo-options').open=false;});
 $('.demo-options').open=false;
 document.addEventListener('input',()=>{const notice=$('#toast');if(notice.dataset.completed==='true')notice.hidden=true;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=document.activeElement?.closest('details');if(menu?.open){menu.open=false;$('summary',menu)?.focus();}}});
@@ -520,7 +611,7 @@ document.addEventListener('keydown',e=>{if(scene==='editor'&&(e.ctrlKey||e.metaK
 window.addEventListener('message',event=>{
   if(event.source!==parent||event.origin!==location.origin||event.data?.type!=='productive-ui-demo')return;
   const next=event.data;
-  if(next.reset===true){resetDemo();return;}
+  if(next.reset===true){removeExamples();return;}
   if(['before','after'].includes(next.mode)&&next.mode!==mode)setMode(next.mode);
   if(['inbox','editor','analytics'].includes(next.scene)&&next.scene!==scene)changeScene(next.scene);
 });

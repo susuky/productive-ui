@@ -48,10 +48,10 @@ The refined queue passes the unchanged **11/11** shared task evaluator. At 390 p
 
 | Product | Current implemented gain | Inspect |
 | --- | --- | --- |
-| Training Atlas | Iteration 24 is deployed: the matched long-title card shrinks from 611 to 406 px, the last recovery reading has a date, and Add set remains available after recording. | [Daily workflow, matched changes and saved results](docs/cases/products/atlas/v08/iteration-24/changes.md) |
-| Kanso | Iteration 23 is deployed: the 320 px long-title area shrinks from 350 to 59 px, or 1,400 to 119 px with doubled text. Full native title reading, document selection and canvas data remain intact. | [Writing, navigation and native-file operations](docs/cases/products/kanso/v08/iteration-23/README.md) |
+| Training Atlas | Iteration 25 is deployed: full native archives download and restore, completed sets expose Complete workout, and long titles expand in place. The doubled-phone quick-action label shrinks from 207.97 to 41.59 px. | [Actual transfers and matched work](docs/reviews/v08/daily-cold-24-followup/atlas-builder-result.md) |
+| Kanso | Iteration 24 is deployed: in-place title disclosure, native canvas import, reachable phone controls and exact native Undo geometry. Forty same-data before/after pairs are available. | [Native work and matched captures](docs/cases/products/kanso/v08/iteration-24/README.md) |
 | Squoosh | A transparent PNG opens as lossless WebP and downloads at 7,544 bytes with its complete alpha plane preserved. Explicit codec preferences take precedence. Earlier control, stale-download and recovery checks remain available. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 189 matched views](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 249 matched views](https://susuky.github.io/productive-ui/cases/) |
 
 The records include source changes, real browser actions, failed probes, downloads where relevant and the exact comparison conditions. Atlas and Kanso use fictional accounts for public evidence; their normal deployments retain the existing user data.
 
@@ -74,6 +74,8 @@ The core skill loads decision-specific chapters as needed: art direction, typogr
 | Reframe an existing diagram | [Multi-page draw.io, embedded SVG and PNG](docs/studies/source-import/README.md) → readable documents and 16:9 SVG/PNG slides; [native edit, Undo, Save and fresh reopen](docs/reviews/v08/release-checks/native-import-18/README.md). |
 | Point at a running interface | [Live selection and real layout alternatives](docs/studies/live-selection/README.md) → accepted source edit and reload, retaining three records and a 1,057-character draft. |
 | Check a preview in CI | [Rendered audit CLI](skills/productive-ui/references/measure.md) → JSON or SARIF, meaningful exit status and actual browser findings. |
+| Check after each source edit | [Independent axe engine and automatic preview monitoring](docs/reviews/v08/independent-audit-29/README.md) → actual malformed ARIA detected, source corrected, new audit triggered automatically. |
+| Review an Apple interface | [HIG and framework lookup](docs/reviews/v08/apple-guidance-29/report.md) → platform/framework-specific conditions, concrete review actions and 18 actual official-source reads. |
 | Apply current browser guidance | [Platform workflow](skills/productive-ui/references/platforms.md) → official guidance search/retrieval when the implementation needs it. |
 
 ## Comparison and independent judgment

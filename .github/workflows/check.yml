@@ -27,12 +27,14 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: BROWSER_CHANNEL=chromium npm test
       - run: npm run test:audit
+      - run: npm run test:export
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: browser-results
           include-hidden-files: true
           path: |
+            .artifacts/independent-audit/
             docs/measurements.json
             docs/quality-checks.json
             docs/arena/report-checks.json
