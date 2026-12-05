@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import datetime, json, os, pathlib, re, shutil, subprocess, sys, threading, time, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from socketserver import TCPServer
 
 ROOT = pathlib.Path(os.environ["NC22_ROOT"])
 OUT = pathlib.Path(os.environ["NC22_OUT"])
@@ -83,5 +84,15 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         pass
 
+class LoopbackHTTPServer(ThreadingHTTPServer):
+    def server_bind(self):
+        # This controller serves only loopback. Avoid HTTPServer's unused
+        # reverse DNS lookup before its listening socket becomes ready.
+        TCPServer.server_bind(self)
+        self.server_name = "localhost"
+        self.server_port = self.server_address[1]
+
 event("host-start", simulator=SIM, port=8766)
-ThreadingHTTPServer(("127.0.0.1", 8766), Handler).serve_forever()
+server = LoopbackHTTPServer(("127.0.0.1", 8766), Handler)
+event("host-ready", simulator=SIM, port=8766)
+server.serve_forever()
