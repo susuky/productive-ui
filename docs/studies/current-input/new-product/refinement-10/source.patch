@@ -1,0 +1,72 @@
+--- a/app/app.js
++++ b/app/app.js
+@@ -17,14 +17,15 @@
+ const ratingWords=['還沒評分','不太喜歡','普通','還不錯','很喜歡','超喜歡'];
+ const originEnglish={'衣索比亞':'ETHIOPIA','哥倫比亞':'COLOMBIA','瓜地馬拉':'GUATEMALA','肯亞':'KENYA','巴西':'BRAZIL','巴拿馬':'PANAMA','哥斯大黎加':'COSTA RICA','台灣':'TAIWAN'};
+ let notes=[], drafts={last:null,items:{}}, state={view:'all',q:'',method:'',sort:'newest',note:null};
+-let selectedId=null, formSession=null, formFlavors=[], formRating=0, composing=false, opener=null, statusAction=null, listScroll=0, windowListScroll=0, lastOpenedId=null, exportFeedbackTimer;
++let selectedId=null, formSession=null, formFlavors=[], formRating=0, composing=false, opener=null, statusAction=null, listScroll=0, windowListScroll=0, lastOpenedId=null, exportFeedbackTimer, statusTimer;
+ try { const raw=localStorage.getItem(KEY); notes=raw?JSON.parse(raw):samples.map(x=>({...x})); if(!Array.isArray(notes)) throw Error('notes'); }
+ catch { notes=samples.map(x=>({...x})); }
+ try { const value=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null'); if(value?.items) drafts=value; } catch {}
+ function persist(next){localStorage.setItem(KEY,JSON.stringify(next));notes=next;}
+ function notify(message,{action,actionLabel,error=false}={}) {
+- const el=$('#appStatus'); statusAction=action;
++ const el=$('#appStatus'); statusAction=action; clearTimeout(statusTimer);
+  el.classList.toggle('error',error); el.innerHTML='<span>'+esc(message)+'</span>'+(action?'<button data-status-action>'+esc(actionLabel)+'</button>':'')+'<button class="status-close" aria-label="關閉訊息" data-dismiss>×</button>';el.hidden=false;
++ if(!action&&!error)statusTimer=setTimeout(()=>{el.hidden=true;},4000);
+ }
+ $('#appStatus').addEventListener('click',e=>{if(e.target.closest('[data-dismiss]'))$('#appStatus').hidden=true;if(e.target.closest('[data-status-action]'))statusAction?.();});
+ function readLocation(){const p=new URLSearchParams(location.search);state={view:['all','favorites','archive'].includes(p.get('view'))?p.get('view'):'all',q:p.get('q')||'',method:p.get('method')||'',sort:['newest','rating','oldest'].includes(p.get('sort'))?p.get('sort'):'newest',note:p.get('note')||null};}
+@@ -160,7 +161,7 @@
+ function writeDrafts(){localStorage.setItem(DRAFT_KEY,JSON.stringify(drafts));}
+ function currentValues(){
+  const fd=new FormData($('#noteForm')),v={};
+- for(const key of ['bean','origin','roaster','roast','process','method','date','notes','duration','grind','recipe'])v[key]=String(fd.get(key)||'').trim();
++ for(const key of ['bean','origin','roaster','roast','process','method','date','notes','duration','grind','recipe'])v[key]=['notes','recipe'].includes(key)?String(fd.get(key)||''):String(fd.get(key)||'').trim();
+  for(const key of ['dose','water','temperature'])v[key]=fd.get(key)===''?'':Number(fd.get(key));
+  v.rating=formRating;v.flavors=[...formFlavors];v.favorite=fd.get('favorite')==='on';return v;
+ }
+--- a/app/index.html
++++ b/app/index.html
+@@ -90,14 +90,14 @@
+     <label class="field-label" id="flavorLabel">喝到的風味</label>
+     <div class="flavor-options" id="flavorOptions" role="group" aria-labelledby="flavorLabel"></div>
+     <div class="custom-flavor"><label class="sr-only" for="customFlavor">加入其他風味</label><input id="customFlavor" maxlength="24" placeholder="其他風味，例如：烏龍茶"><button type="button" id="addFlavor" class="text-button">加入</button></div>
+-    <label class="field">品飲感想<textarea name="notes" rows="3" maxlength="3000" placeholder="入口的香氣、放涼後的變化，或下次想調整的地方…"></textarea></label>
++    <label class="field">品飲感想<textarea name="notes" rows="3" placeholder="入口的香氣、放涼後的變化，或下次想調整的地方…"></textarea></label>
+    </div>
+    <details class="recipe-fields" id="recipeFields"><summary><span>豆子與配方</span><span class="muted">選填</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+     <div class="form-grid bean-provenance"><label class="field">產地<textarea class="short-text" name="origin" maxlength="80" rows="1" placeholder="例：衣索比亞"></textarea></label><label class="field">烘豆店<textarea class="short-text" name="roaster" maxlength="100" rows="1" placeholder="在哪裡買的豆子？"></textarea></label></div>
+     <div class="form-grid"><label class="field">烘焙程度<select name="roast"><option value="">未填</option><option>淺焙</option><option>中淺焙</option><option>中焙</option><option>中深焙</option><option>深焙</option></select></label><label class="field">處理法<select name="process"><option value="">未填</option><option>水洗</option><option>日曬</option><option>蜜處理</option><option>厭氧</option><option>其他</option></select></label></div>
+     <div class="form-grid four"><label class="field">咖啡豆 <span class="unit">g</span><input name="dose" type="number" min="0.1" max="1000" step="0.1" inputmode="decimal" placeholder="18"></label><label class="field"><span id="liquidFieldLabel">注水量</span> <span class="unit">g</span><input name="water" type="number" min="0.1" max="10000" step="0.1" inputmode="decimal" placeholder="270"></label><label class="field">水溫 <span class="unit">°C</span><input name="temperature" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="93"></label><label class="field">時間<input name="duration" maxlength="30" placeholder="2:45"></label></div>
+     <label class="field">研磨設定<input name="grind" maxlength="150" placeholder="例：Comandante 24 格，或中細研磨"></label>
+-    <label class="field">沖煮步驟<textarea name="recipe" rows="2" maxlength="3000" placeholder="例：悶蒸 30 秒，分三次注水至 270 g"></textarea></label>
++    <label class="field">沖煮步驟<textarea name="recipe" rows="2" placeholder="例：悶蒸 30 秒，分三次注水至 270 g"></textarea></label>
+    </details>
+   </div>
+   <footer class="dialog-footer"><p id="formStatus" role="status" hidden></p><div class="form-actions"><button type="button" id="discardDraft" class="text-button" aria-label="捨棄草稿">捨棄</button><div><button type="button" id="keepDraft" class="secondary">先放著</button><button type="submit" class="primary" id="saveNote" aria-label="儲存筆記">儲存 <svg aria-hidden="true"><use href="#i-check"/></svg></button></div></div></footer>
+--- a/app/styles.css
++++ b/app/styles.css
+@@ -145,3 +145,13 @@
+ .custom-flavor .text-button{flex:0 0 auto;white-space:nowrap;min-width:max-content}
+ .form-grid.bean-provenance{grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr))}
+ .field textarea.short-text{field-sizing:content;min-height:2.9em;resize:vertical;overflow-wrap:anywhere}
++
++/* Refinement 10: the notebook keeps the workspace when reporting a saved action. */
++.app-status{position:fixed;inset:auto 24px 24px auto;z-index:30;width:max-content;max-width:min(32rem,calc(100vw - 32px));max-height:30dvh;margin:0;overflow:auto;border:1px solid var(--line);border-left:3px solid var(--forest);border-radius:6px;box-shadow:0 6px 24px #263d3220;background:var(--surface);padding:10px 12px;align-items:flex-start}
++.app-status>span{min-width:0;overflow-wrap:anywhere}
++.app-status button{flex:none;white-space:nowrap}
++.note{padding-block:15px}
++.note-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-block:6px}
++.note-roaster{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.5}
++.note-bottom{align-items:baseline;margin-top:7px}
++@media(max-width:520px){.app-status{inset:auto 16px max(16px,env(safe-area-inset-bottom)) 16px;width:auto;max-width:none;font-size:.8125rem;flex-wrap:nowrap}.note{padding-block:14px}}
+--- a/app/sw.js
++++ b/app/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='aftertaste-offline-v1';
++const CACHE='aftertaste-offline-refinement-10';
+ const ASSETS=['./','./index.html','./styles.css','./app.js','./mark.svg'];
+ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));

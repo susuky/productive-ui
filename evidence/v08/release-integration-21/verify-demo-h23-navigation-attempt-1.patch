@@ -1,0 +1,180 @@
+--- before/scripts/verify-demo.mjs
++++ after/scripts/verify-demo.mjs
+@@ -71,6 +71,27 @@
+   await page.locator('.app-shell').waitFor({state:'visible'});
+   await page.evaluate(async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); });
+ }
++async function chooseScene(page, scene) {
++  const selector = '[data-scene="' + scene + '"]:visible';
++  if (!(await page.locator(selector).count())) {
++    await page.getByLabel('Choose workspace', {exact:true}).click();
++  }
++  await page.locator(selector).click();
++}
++async function chooseMode(page, mode) {
++  const control = page.locator('[data-mode="' + mode + '"]');
++  if (!(await control.isVisible())) {
++    await page.getByLabel('Workspace options', {exact:true}).click();
++  }
++  await control.click();
++}
++async function togglePreview(page) {
++  const control = page.locator('#preview-note');
++  if (!(await control.isVisible())) {
++    await page.getByLabel('Document actions', {exact:true}).click();
++  }
++  await control.click();
++}
+ async function textIncludes(page, selector, text) {
+   await page.waitForFunction(({selector,text}) => document.querySelector(selector)?.textContent.includes(text), {selector,text});
+ }
+@@ -156,24 +177,27 @@
+       await page.locator('h1').waitFor({state:'visible'});
+       const frame = page.frameLocator('#demo-frame');
+       await frame.locator('[data-ticket]').first().waitFor({state:'visible'});
+-      await page.locator('[data-scene="editor"]').click();
++      await chooseScene(page,'editor');
+       await frame.locator('#note-body').waitFor({state:'visible'});
+       const unsaved = 'An unsaved draft must survive a layout comparison.';
+       await frame.locator('#note-body').fill(unsaved);
+-      await page.locator('[data-mode="before"]').click();
++      await chooseMode(page,'before');
+       await frame.locator('body.mode-before').waitFor({state:'visible'});
+       assert.equal(await frame.locator('#note-body').inputValue(),unsaved);
+-      await page.locator('[data-mode="after"]').click();
++      await chooseMode(page,'after');
+       await frame.locator('body.mode-after').waitFor({state:'visible'});
+       assert.equal(await frame.locator('#note-body').inputValue(),unsaved);
+-      await page.locator('[data-scene="analytics"]').click();
++      await chooseScene(page,'analytics');
+       await frame.locator('#date-range').waitFor({state:'visible'});
+-      await page.locator('[data-scene="inbox"]').click();
++      await chooseScene(page,'inbox');
+       await frame.locator('#inbox-search').waitFor({state:'visible'});
+-      await frame.locator('[data-nav="editor"]').click();
++      await chooseScene(page,'editor');
++      assert.equal(await frame.locator('#note-body').inputValue(),unsaved);
+       await page.waitForFunction(()=>document.querySelector('[data-scene="editor"]').getAttribute('aria-pressed')==='true');
+       assert.match(await page.locator('#open-demo').getAttribute('href'),/scene=editor/);
+-      await frame.locator('[data-nav="inbox"]').click();
++      await chooseScene(page,'inbox');
++      await frame.locator('[data-ticket="1041"]').click();
++      assert.equal(await frame.locator('[data-ticket="1041"]').getAttribute('aria-pressed'),'true');
+       await page.waitForFunction(()=>document.querySelector('[data-scene="inbox"]').getAttribute('aria-pressed')==='true');
+       await noOverflow(page);
+       await page.evaluate(() => window.scrollTo({top:0,left:0,behavior:'instant'}));
+@@ -252,16 +276,16 @@
+       await page.locator('#save-note').click();
+       await page.locator('[data-note="1"]').click();
+       await textIncludes(page,'#save-state','Unsaved changes');
+-      await page.locator('[data-nav="inbox"]').click();
++      await chooseScene(page,'inbox');
+       await page.locator('#reply-text').fill('An independent inbox draft.');
+-      await page.locator('[data-nav="editor"]').click();
++      await chooseScene(page,'editor');
+       assert.equal(await page.locator('#note-body').inputValue(),'Draft A has not been saved.');
+       await textIncludes(page,'#save-state','Unsaved changes');
+       await page.reload({waitUntil:'load'});
+       assert.equal(await page.locator('#note-body').inputValue(),originalA);
+       await page.locator('[data-note="2"]').click();
+       assert.equal(await page.locator('#note-body').inputValue(),'Document B has been saved explicitly.');
+-      await page.locator('[data-nav="inbox"]').click();
++      await chooseScene(page,'inbox');
+       assert.equal(await page.locator('#reply-text').inputValue(),'An independent inbox draft.');
+     } finally { await context.close(); }
+   });
+@@ -275,7 +299,7 @@
+       await textIncludes(page,'#toast','Browser storage is unavailable');
+       await visible(page,'#toast');
+       assert.equal(await page.locator('#note-body').inputValue(),'Keep this draft when storage fails.');
+-      await page.locator('[data-nav="inbox"]').click();
++      await chooseScene(page,'inbox');
+       await page.locator('#reply-text').fill('Do not lose this reply draft.');
+       await page.locator('#send-reply').click();
+       await textIncludes(page,'#toast','Browser storage is unavailable');
+@@ -303,24 +327,25 @@
+     try {
+       await open(page,demoURL('editor'));
+       const original=await page.locator('#note-body').inputValue();
+-      await page.getByRole('button',{name:'Preview',exact:true}).click();
++      await togglePreview(page);
+       assert.equal(await page.locator('#document-preview h2').first().textContent(),'The goal');
+       assert.equal(await page.locator('#note-body').inputValue(),original);
+-      await page.getByRole('button',{name:'Write',exact:true}).click();
++      await togglePreview(page);
+       const revised=original+'\n\n# A deliberate edit\nA **clear** preview keeps the source intact.\n- Camera\n- Notebook\n## Next step\nKeep the handoff readable.';
+       await page.locator('#note-body').fill(revised);
+-      await page.getByRole('button',{name:'Preview',exact:true}).click();
++      await togglePreview(page);
+       assert.equal(await page.locator('#document-preview strong').textContent(),'clear');
+       assert.equal(await page.locator('#document-preview h2').filter({hasText:'A deliberate edit'}).textContent(),'A deliberate edit');
+       assert.equal(await page.locator('#document-preview p').filter({hasText:'A clear preview'}).textContent(),'A clear preview keeps the source intact.');
+       assert.deepEqual(await page.locator('#document-preview ul').last().locator('li').allTextContents(),['Camera','Notebook']);
+       assert.equal(await page.locator('#document-preview h2').last().textContent(),'Next step');
+-      await page.locator('#outline-links').getByRole('button',{name:'A deliberate edit',exact:true}).click();
++      await page.getByLabel('Document outline',{exact:true}).click();
++      await page.locator('.outline-menu').getByRole('button',{name:'A deliberate edit',exact:true}).click();
+       assert.equal(await page.evaluate(()=>document.activeElement.textContent),'A deliberate edit');
+-      await page.locator('[data-mode="before"]').click();
++      await chooseMode(page,'before');
+       assert.equal(await page.locator('#document-preview').isVisible(),true);
+       assert.equal(await page.locator('#note-body').inputValue(),revised);
+-      await page.locator('[data-mode="after"]').click();
++      await chooseMode(page,'after');
+       await page.keyboard.press('Control+s');
+       await textIncludes(page,'#save-state','Saved');
+       await page.reload();
+@@ -366,7 +391,7 @@
+         const notice=await page.locator('#toast').boundingBox(),button=await page.locator(action).boundingBox();
+         assert.ok(notice.y+notice.height<=button.y || button.y+button.height<=notice.y,'Feedback leaves the primary action clear');
+         await page.locator(action).click();
+-        if(scene==='editor')await page.getByRole('button',{name:'Preview',exact:true}).click();
++        if(scene==='editor')await togglePreview(page);
+         else assert.equal(await page.locator('#reply-text').inputValue(),'Keep this draft after a failed write.');
+       } finally { await context.close(); }
+     }
+@@ -430,7 +455,7 @@
+       await page.locator('#back-inbox').click();
+       await visible(page,'.inbox-list-panel');
+       await noOverflow(page);
+-      await page.locator('[data-scene="editor"]').click();
++      await chooseScene(page,'editor');
+       await visible(page,'.notes-panel');
+       await page.locator('[data-note="1"]').click();
+       await visible(page,'#note-body');
+@@ -440,7 +465,7 @@
+       await page.locator('#back-notes').click();
+       await visible(page,'.notes-panel');
+       await noOverflow(page);
+-      await page.locator('[data-scene="analytics"]').click();
++      await chooseScene(page,'analytics');
+       await page.locator('#date-range').selectOption('7');
+       await page.locator('[data-view="table"]').click();
+       assert.equal(await page.locator('tbody tr').count(),7);
+@@ -462,7 +487,7 @@
+       assert.equal(await page.locator('[data-ticket]').count(),12);
+       await visible(page,'#reply-text');
+       assert.equal(await page.locator('.inbox-filters').isVisible(),false);
+-      await page.locator('[data-mode="before"]').click();
++      await chooseMode(page,'before');
+       await visible(page,'.inbox-filters');
+     } finally {await context.close();}
+   });
+@@ -543,7 +568,7 @@
+         assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npx skills add "susuky/productive-ui#skill" --skill productive-ui');
+       }
+       const frame=page.frameLocator('#demo-frame');
+-      await page.locator('[data-scene="editor"]').click();
++      await chooseScene(page,'editor');
+       await page.waitForFunction(()=>document.querySelector('[data-scene="editor"]').getAttribute('aria-pressed')==='true');
+       assert.match(await page.locator('#open-demo').getAttribute('href'),/scene=editor/);
+       await frame.locator('[data-note="1"]').click();
+@@ -553,7 +578,7 @@
+       assert.notEqual(await frame.locator('#note-body').inputValue(),'Reset this test note.');
+       await noOverflow(page);
+       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+-      await page.locator('[data-scene="inbox"]').click();
++      await chooseScene(page,'inbox');
+       await headerCopy.waitFor({state:'visible'});
+       await page.waitForFunction(()=>document.querySelector('.header-install').textContent==='Install'&&document.querySelector('button[aria-label="Copy installation command"]').textContent==='Copy');
+       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));

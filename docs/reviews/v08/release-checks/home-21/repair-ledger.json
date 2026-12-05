@@ -1,0 +1,108 @@
+{
+  "recordedAt": "2026-12-05T11:38:43.574225+00:00",
+  "sourceFreezeAt": "2026-12-05T11:33:54.369749+00:00",
+  "candidates": {
+    "A10": {
+      "title": "Coffee Notes · refinement 10",
+      "changes": [
+        "Removed the two 3,000-character HTML limits. Notes and recipe preserve original whitespace.",
+        "Save feedback is floating and dismissible, outside document flow. Ordinary success feedback expires; actionable feedback remains.",
+        "Long list titles use a two-line preview and source names use one line. The detail and editor retain full values."
+      ],
+      "results": [
+        "Same input: A9 stored 3,000 of 3,608 characters; A10 stored all 3,608. After editing, 3,671-character notes and a 3,663-character recipe survived save, reload, real JSON download and fresh-context UI import.",
+        "Draft continuation, edit cancellation, repeat-brew values and actual offline reload passed. Fresh UI values include dose 18, water 288, temperature 91 and duration 3:15.",
+        "Long card height at 1440: 249.14 to 174.27px; at 1024: 279.58 to 174.27px. Working list content starts 59px higher after removing the flow status strip.",
+        "All five normal viewport document widths matched their viewport. The 2x form captured 188 rendered elements including HTML, with no ratio mismatches."
+      ],
+      "evidence": [
+        "raw/A-final-authored-values.json",
+        "raw/A-fresh-ui-values.json",
+        "raw/session.jsonl",
+        "screenshots/before-A-*",
+        "screenshots/after-A-*",
+        "downloads/"
+      ]
+    },
+    "P5": {
+      "title": "Pottery registrations · refinement 5",
+      "changes": [
+        "Added a scoped service worker for offline reload.",
+        "Full notes expand and collapse in the existing roster cell.",
+        "Date/time and place status share a disclosure at the registration opening; the long course title remains available.",
+        "The original new-course button becomes 繼續課程 when a real draft exists. Unchanged defaults do not create a draft."
+      ],
+      "results": [
+        "The original candidate reproduced ERR_INTERNET_DISCONNECTED. P5 reloaded offline with the authored course present.",
+        "The 3,608-character note was expanded, read exactly and collapsed with Enter.",
+        "At 390x640 and true 2x, the name input moved from y497.17 to y280.91px; course context height moved 241.78 to 103.81px.",
+        "The full course and registration drafts continued after reload. Actual work included a waiting student, phone edit to 0912 882 602, cancellation, promotion, Undo and restoration. JSON and CSV were downloaded. Fresh UI readback matched course note, name, phone, full student note and waiting student. CSV parsing found the complete note as one field.",
+        "The earlier promoted:false result checked an assumed feedback substring. Its result remains. A subsequent actual roster/action observation showed one promotion action before, none after promotion and one after Undo.",
+        "All five normal viewport widths matched. The 2x form captured 93 rendered elements including HTML, with no ratio mismatches."
+      ],
+      "evidence": [
+        "raw/P-fresh-ui-values.json",
+        "raw/csv-readback.json",
+        "raw/P-promotion-ui.txt",
+        "raw/session.jsonl",
+        "screenshots/before-P-*",
+        "screenshots/after-P-*",
+        "downloads/"
+      ]
+    },
+    "G4": {
+      "title": "Equipment loans · refinement 4",
+      "changes": [
+        "Long equipment names have two-line previews and an expand/collapse control in the existing selection row.",
+        "Tab and Shift+Tab advance between date/form controls; native arrow-key date editing remains available.",
+        "Existing equipment illustrations gained framed backgrounds, and focused date fields gained clearer visual treatment."
+      ],
+      "results": [
+        "At 390x640 the selection row moved 93.5 to 67px; at true 2x it moved 341 to 112px. Expanding it displayed the exact full name.",
+        "Old Tab stayed within borrowed-at for three events. New Tab moved borrowed-at to due-at to loan-note. Arrow keys changed 2026-12-12 to 2026-12-13 and restored it.",
+        "The original long name, borrower and 3,608-character body were entered through the UI. Draft close/reload/continue, edit/continue, cancelled return and completed return passed.",
+        "Actual JSON download and fresh UI import retained full edited note, borrower, long gear name, due date 2026-12-12 and returned state. Offline reload passed.",
+        "All five normal viewport widths matched. The 2x form captured 83 rendered elements including HTML, with no ratio mismatches."
+      ],
+      "evidence": [
+        "raw/G-fresh-ui-values.json",
+        "raw/original-edit-command-failure.json",
+        "raw/session.jsonl",
+        "screenshots/before-G-*",
+        "screenshots/after-G-*",
+        "downloads/"
+      ]
+    },
+    "H21": {
+      "title": "Home and Stillwork · repair 21",
+      "changes": [
+        "Notes data in the existing Documents action row exports JSON and opens a confirmation dialog for import.",
+        "A scoped service worker caches the workspace shell, scripts, styles, mark and local font.",
+        "The original top row contains mobile comparison, GitHub and reset actions in a menu. Long titles remain complete in a scrollable field, grow on focus and return to their beginning on blur.",
+        "Save feedback stays outside document flow. The mark uses one flex line and scales with text."
+      ],
+      "results": [
+        "A real seven-note download was imported into a new context. Every title, body and time was read through the UI and matched exported values. Cancelling first kept the six sample notes.",
+        "The authored note has a 124-character title and a 3,846-character body. Save, reload, unsaved document switching, Preview/outline, Inbox/Documents navigation and public homepage popup roundtrip retained it.",
+        "The original candidate reproduced ERR_INTERNET_DISCONNECTED; H21 and the fresh-import context reloaded offline with the authored body intact.",
+        "At 390x420 the body start moved y522.31 to y254.38px; the content region grew 159 to 211px. The top bar moved 115 to 53px.",
+        "The original controls were used from the 2x menu. Tab reached Export notes and Enter produced a second real download.",
+        "Five normal viewport sizes were captured for homepage and the open document. The final editor snapshot includes 74 rendered elements and HTML; initial and post-input 2x mismatch arrays are empty.",
+        "Intermediate mark-clipping screenshots and baseline structural-selector mismatches remain. Saving in the old candidate inserted an inline-feedback div and shifted selector paths. The new floating feedback preserves the tested paths."
+      ],
+      "evidence": [
+        "raw/H-fresh-ui-values.json",
+        "raw/after-H-editor-ready-fonts.json",
+        "raw/after-H-editor-ready-post-input-fonts.json",
+        "raw/before-H-editor-post-input-fonts.json",
+        "raw/original-public-install-terminal.json",
+        "raw/implementation-failures.json",
+        "raw/validation.json",
+        "raw/session.jsonl",
+        "screenshots/after-H-editor-390x420-ready.png",
+        "screenshots/after-H-editor-2x-ready.png",
+        "downloads/"
+      ]
+    }
+  }
+}

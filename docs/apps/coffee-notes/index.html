@@ -80,7 +80,7 @@
   <div class="form-body">
    <div class="form-section">
     <div class="section-heading"><h3>這次的豆子</h3><label class="date-field"><span>品飲日期</span><input type="date" name="date" aria-label="品飲日期" required></label></div>
-    <label class="field">豆子名稱 <span class="required-note">必填</span><input name="bean" required maxlength="100" placeholder="例：果丁丁、日常配方" autocomplete="off"></label>
+    <label class="field">豆子名稱 <span class="required-note">必填</span><textarea class="short-text bean-title" name="bean" required maxlength="100" rows="1" placeholder="例：果丁丁、日常配方" autocomplete="off"></textarea></label>
     
     <label class="field">沖煮方式<select name="method"><option>V60 手沖</option><option>義式濃縮</option><option>愛樂壓</option><option>法式濾壓</option><option>冷萃</option><option>其他</option></select></label>
    </div>
@@ -90,19 +90,19 @@
     <label class="field-label" id="flavorLabel">喝到的風味</label>
     <div class="flavor-options" id="flavorOptions" role="group" aria-labelledby="flavorLabel"></div>
     <div class="custom-flavor"><label class="sr-only" for="customFlavor">加入其他風味</label><input id="customFlavor" maxlength="24" placeholder="其他風味，例如：烏龍茶"><button type="button" id="addFlavor" class="text-button">加入</button></div>
-    <label class="field">品飲感想<textarea name="notes" rows="3" maxlength="3000" placeholder="入口的香氣、放涼後的變化，或下次想調整的地方…"></textarea></label>
+    <label class="field">品飲感想<textarea name="notes" rows="3" placeholder="入口的香氣、放涼後的變化，或下次想調整的地方…"></textarea></label>
    </div>
    <details class="recipe-fields" id="recipeFields"><summary><span>豆子與配方</span><span class="muted">選填</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
     <div class="form-grid bean-provenance"><label class="field">產地<textarea class="short-text" name="origin" maxlength="80" rows="1" placeholder="例：衣索比亞"></textarea></label><label class="field">烘豆店<textarea class="short-text" name="roaster" maxlength="100" rows="1" placeholder="在哪裡買的豆子？"></textarea></label></div>
     <div class="form-grid"><label class="field">烘焙程度<select name="roast"><option value="">未填</option><option>淺焙</option><option>中淺焙</option><option>中焙</option><option>中深焙</option><option>深焙</option></select></label><label class="field">處理法<select name="process"><option value="">未填</option><option>水洗</option><option>日曬</option><option>蜜處理</option><option>厭氧</option><option>其他</option></select></label></div>
     <div class="form-grid four"><label class="field">咖啡豆 <span class="unit">g</span><input name="dose" type="number" min="0.1" max="1000" step="0.1" inputmode="decimal" placeholder="18"></label><label class="field"><span id="liquidFieldLabel">注水量</span> <span class="unit">g</span><input name="water" type="number" min="0.1" max="10000" step="0.1" inputmode="decimal" placeholder="270"></label><label class="field">水溫 <span class="unit">°C</span><input name="temperature" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="93"></label><label class="field">時間<input name="duration" maxlength="30" placeholder="2:45"></label></div>
     <label class="field">研磨設定<input name="grind" maxlength="150" placeholder="例：Comandante 24 格，或中細研磨"></label>
-    <label class="field">沖煮步驟<textarea name="recipe" rows="2" maxlength="3000" placeholder="例：悶蒸 30 秒，分三次注水至 270 g"></textarea></label>
+    <label class="field">沖煮步驟<textarea name="recipe" rows="2" placeholder="例：悶蒸 30 秒，分三次注水至 270 g"></textarea></label>
    </details>
   </div>
   <footer class="dialog-footer"><p id="formStatus" role="status" hidden></p><div class="form-actions"><button type="button" id="discardDraft" class="text-button" aria-label="捨棄草稿">捨棄</button><div><button type="button" id="keepDraft" class="secondary">先放著</button><button type="submit" class="primary" id="saveNote" aria-label="儲存筆記">儲存 <svg aria-hidden="true"><use href="#i-check"/></svg></button></div></div></footer>
  </form>
 </dialog>
 <dialog id="confirmDialog" aria-labelledby="confirmTitle" class="confirm-dialog"><h2 id="confirmTitle">移除示範筆記？</h2><p>移除 6 杯示範內容，從自己的咖啡開始。</p><div><button class="secondary" id="cancelRemove">保留</button><button class="primary" id="confirmRemove">移除示範</button></div></dialog>
-<script type="module" src="./app.js"></script>
+<script type="module" src="./app.js?v=refinement11"></script>
 </body></html>

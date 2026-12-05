@@ -1,14 +1,14 @@
 window.productiveEvidence = {
   "inbox": {
-    "value": "4 → 8",
+    "value": "3 → 7",
     "label": "complete conversations visible"
   },
   "editor": {
-    "value": "+34.4%",
-    "label": "document text area"
+    "value": "+132.3%",
+    "label": "visible document text area"
   },
   "analytics": {
-    "value": "0 → 4",
+    "value": "0 → 1",
     "label": "complete daily result rows visible"
   }
 };

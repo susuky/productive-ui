@@ -37,12 +37,13 @@ def check_link(source, target):
         # Benchmark submissions, detached source snapshots and captured HTML are frozen evidence.
         # Keep reporting their broken links; maintained product/skill links remain fatal.
         relative = source.relative_to(ROOT).as_posix()
+        frozen_home_source = bool(re.match(r"docs/reviews/v08/release-checks/home-\d+/source-(?:before|after)/", relative))
         if relative.startswith(("docs/arena/candidates/", "docs/reviews/v08/blind-queue/",
                                 "docs/reviews/v08/polish-cold-10/provenance/",
                                 "docs/reviews/v08/ordinary-final-cold-11/source-current-",
                                 "docs/reviews/v08/ordinary-final-cold-11/competitor-",
                                 "docs/reviews/v08/daily-final-cold-11/input-skill/",
-                                "docs/reviews/v08/ordinary-final-cold-13/references/alternatives/")):
+                                "docs/reviews/v08/ordinary-final-cold-13/references/alternatives/")) or frozen_home_source:
             archived_errors.append(message)
         else:
             errors.append(message)
