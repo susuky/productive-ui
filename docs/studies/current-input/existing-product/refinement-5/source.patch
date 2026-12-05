@@ -1,0 +1,82 @@
+--- a/app/app.js
++++ b/app/app.js
+@@ -37,7 +37,7 @@
+ const mobile = () => matchMedia('(max-width:900px)').matches;
+ const pending = id => Boolean(drafts[id] && drafts[id]!==items.find(x=>x.id===id)?.owner);
+ const effectiveOwner = x => drafts[x.id] || x.owner;
+-const visible = () => items.filter(x => (filter === 'active' ? x.status !== 'archived' : x.status === filter) && [x.id,x.title,x.service,effectiveOwner(x)].join(' ').toLowerCase().includes(query.toLowerCase()));
++const visible = () => items.filter(x => (filter === 'active' ? x.status !== 'archived' : x.status === filter) && [x.id,x.title,x.service,effectiveOwner(x)].join(' ').toLowerCase().includes(query.toLowerCase())).sort((a,b)=>Number(b.status==='blocked')-Number(a.status==='blocked'));
+ function saveContext() {
+   try {sessionStorage.setItem('release-queue-view',JSON.stringify({selected,query,filter,scroll:queueScroll,drafts}));}
+   catch {}
+@@ -49,13 +49,16 @@
+ function badge(status, cls='') {
+   return '<span class="badge '+status+' '+cls+'">'+svg(status)+(labels[status]||status)+'</span>';
+ }
++let noticeTimer;
+ function notify(message, options={}) {
++  clearTimeout(noticeTimer);
+   $('#notification span').textContent=message;
+   $('#notification').hidden=false;
+   $('#notification').classList.toggle('error',!!options.error);
+   $('#undo').hidden=!options.undo;
+   $('#retry').hidden=!options.retry;
+   retryAction=options.retry||null;
++  if(!options.error&&!options.undo&&!options.retry)noticeTimer=setTimeout(hideNotice,4500);
+ }
+ function hideNotice(){ $('#notification').hidden=true; retryAction=null; }
+ function renderFilters() {
+@@ -70,6 +73,7 @@
+ }
+ function renderQueue() {
+   const rows=visible();
++  $('.workspace').classList.toggle('single-result',rows.length===1);
+   $('#result-count').textContent=rows.length+' '+(rows.length===1?'release':'releases');
+   $('#queue').innerHTML=rows.length?rows.map(x=>'<li class="release-row'+(selected===x.id?' selected':'')+(errors[x.id]?' has-error':'')+'">'+
+     '<button class="record" data-id="'+x.id+'" aria-pressed="'+(selected===x.id)+'" aria-label="'+esc(x.title)+', '+x.id+', '+esc(x.service)+', '+labels[x.status]+', assigned to '+esc(effectiveOwner(x))+(pending(x.id)?', unsaved assignment':'')+'">'+
+@@ -187,7 +191,7 @@
+   const csv=(exportScope==='all'?'id,title,service,owner,status':'id,title,service,owner,status,notes')+'\n'+rows.map(x=>(exportScope==='all'?[x.id,x.title,x.service,x.owner,x.status]:[x.id,x.title,x.service,x.owner,x.status,x.note]).map(cell).join(',')).join('\n');
+   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+   const a=document.createElement('a');a.href=url;a.download='releases.csv';a.click();
+-  setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Exported '+rows.length+' '+(rows.length===1?'release':'releases')+(exportScope==='all'?' in the original format.':' from this view.'));
++  setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Exported '+rows.length+' '+(rows.length===1?'release.':'releases.'));
+ }
+ function requestExport(scope='view'){
+   exportScope=scope;$('#export-options').open=false;
+--- a/app/index.html
++++ b/app/index.html
+@@ -15,12 +15,12 @@
+ <meta property="og:title" content="Release Queue — Productive UI">
+ <meta property="og:description" content="An interactive release queue: find blocked work, assign owners, archive and undo, keep drafts, and export the current results or the original all-record CSV.">
+ <meta property="og:url" content="https://susuky.github.io/productive-ui/apps/release-queue/">
+-<meta property="og:image" content="https://susuky.github.io/productive-ui/reviews/v08/release-checks/refinement-4/current-entries/queue-1440.png">
++<meta property="og:image" content="https://susuky.github.io/productive-ui/reviews/v08/release-checks/refinement-5/current-entries/queue-1440.png">
+ <meta property="og:image:alt" content="Release Queue — Productive UI working interface">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="Release Queue — Productive UI">
+ <meta name="twitter:description" content="An interactive release queue: find blocked work, assign owners, archive and undo, keep drafts, and export the current results or the original all-record CSV.">
+-<meta name="twitter:image" content="https://susuky.github.io/productive-ui/reviews/v08/release-checks/refinement-4/current-entries/queue-1440.png">
++<meta name="twitter:image" content="https://susuky.github.io/productive-ui/reviews/v08/release-checks/refinement-5/current-entries/queue-1440.png">
+ <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://susuky.github.io/productive-ui/apps/release-queue/#page", "name": "Release Queue — Productive UI", "description": "An interactive release queue: find blocked work, assign owners, archive and undo, keep drafts, and export the current results or the original all-record CSV.", "url": "https://susuky.github.io/productive-ui/apps/release-queue/", "inLanguage": "en", "about": {"@id": "https://susuky.github.io/productive-ui/#software", "@type": "SoftwareSourceCode", "name": "Productive UI", "url": "https://susuky.github.io/productive-ui/"}}</script>
+ </head>
+ <body>
+--- a/app/styles.css
++++ b/app/styles.css
+@@ -102,3 +102,17 @@
+ .detail-content .owner-label{padding-top:12px}
+ .detail-content .assignment{flex-wrap:wrap}
+ .detail-content .assignment select{flex:1 1 7em}
++
++/* Attention follows reading order; selected one-result work needs one surface. */
++.release-row:has(.badge.blocked):not(.selected){background:#fff8ed}
++.row-status.blocked{font-weight:700;color:#85401d}
++.selected .row-status.blocked{color:#ffdbac}
++#notification{display:flex;flex-wrap:nowrap;align-items:center}
++#notification>span{flex:1 1 auto}
++@media(min-width:901px){
++ .meta,.row-id,.badge,.column-head,.owner-feedback,.inline-owner{font-size:14px}
++ .row-summary{font-size:15px}
++ .workspace.has-detail{grid-template-columns:minmax(0,1fr) 420px}
++ .workspace.has-detail.single-result{grid-template-columns:minmax(0,1fr);max-width:660px;margin-inline:auto}
++ .has-detail.single-result .queue-pane{display:none}
++}

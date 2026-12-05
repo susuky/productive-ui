@@ -5,7 +5,7 @@
 For each important action, inspect the complete sequence:
 find the action, activate it, understand the response, see the result, and continue working.
 
-Keep the result next to the action when practical.
+Keep the result next to the action when practical. A routine success can use the existing control or status and clear after acknowledgment; reserve persistent space for an unresolved error, recoverable draft or available Undo.
 Use clear labels for state changes.
 Disable an action only when the reason is understandable and the next step is available.
 Avoid silently accepting input that will later be discarded.
@@ -74,14 +74,14 @@ Show pending work at the affected item.
 Only label an operation saved after the data layer confirms it.
 Use an explicit "Saved locally" or equivalent when that is the actual persistence model.
 
-When edits remain pending after leaving a detail view, show that state at the original item and make resuming immediate. Derive list previews, summaries and downloads from the same explicit saved-or-pending state. Before exporting, resolve the affected pending values or clearly present which values will be exported; include the user's relevant notes and current filter scope. Replay: edit without Save, close, reload, find the draft, then export and inspect the actual file.
+When edits remain pending after leaving a detail view, show that state at the original item and make resuming immediate. Derive list previews, summaries and downloads from the same explicit saved-or-pending state. Before exporting, resolve the affected pending values or clearly present which values will be exported. Inspect the existing export contract: field names, order and all-record versus filtered scope. Keep that established operation available. Put a newly requested filtered or richer export in the same existing action area with its scope named; inspect the actual downloaded rows and columns. Replay: edit without Save, close, reload, find the draft, then export and inspect the actual file.
 
 Keep user-authored text complete. Use a length limit only when a real storage or product constraint requires it, and expose that constraint before input is lost. Name an editor for the object and full task it changes; a title-edit entry can open the same full session editor without renaming the dialog to the entry control.
 
 When the app uses browser storage, keep durable saves and optional session-state writes inside their appropriate error boundaries. A failed filter or scroll-state write should leave navigation usable. Exercise the existing storage failure path and inspect page errors as well as the on-screen message. Verify every visible saved indicator agrees with the actual write result.
 
 Retain input after a failed submission.
-Offer retry close to the failure.
+Offer retry close to the failure. Keep the failed field, its status and Retry in one visual group, including when that field autosaves.
 Avoid duplicate sends when a user activates the same action again during a request.
 Reuse the app's existing request-state handling.
 

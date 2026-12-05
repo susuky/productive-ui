@@ -1,0 +1,133 @@
+{
+  "started": "2026-12-05T02:19:08.216190+00:00",
+  "checks": [
+    {
+      "name": "A r2 1440 has no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "A r2 390 has no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "A r2 320 has no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "B r2 preserves 8 complete desktop rows",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "B r2 preserves 5 complete phone rows",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C r2 #cancel-edit remains reachable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C r2 #session-form button[type=submit] remains reachable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "A r3 1440 has no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "A r3 390 has no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "A r3 320 has no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "B r3 preserves 8 complete desktop rows",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "B r3 preserves 5 complete phone rows",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C r3 #cancel-edit remains reachable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C r3 #session-form button[type=submit] remains reachable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C enlarged short editor saves",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "A optional bean and recipe fields start collapsed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "A tasting note precedes optional fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "A quick capture persists notes and count",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "measurements": {
+    "A-r2-date": {
+      "width": 132,
+      "font": "24px",
+      "value": "2026-12-05"
+    },
+    "B-r2-desktop": {
+      "fully_visible_rows": 8,
+      "columns": "1012px 370px"
+    },
+    "B-r2-phone": {
+      "fully_visible_rows": 5
+    },
+    "C-r2-editor": {
+      "height": 175,
+      "scrollHeight": 861
+    },
+    "A-r3-date": {
+      "width": 205.1875,
+      "font": "24px",
+      "value": "2026-12-05"
+    },
+    "B-r3-desktop": {
+      "fully_visible_rows": 8,
+      "columns": "801.312px 580.672px"
+    },
+    "B-r3-phone": {
+      "fully_visible_rows": 5
+    },
+    "C-r3-editor": {
+      "height": 296,
+      "scrollHeight": 983
+    }
+  },
+  "page_errors": [],
+  "outcome": "failed",
+  "exception": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/docs/studies/current-input/refinement-3-evidence/replay.py\", line 91, in run\n    a.locator(\"#allNotes\").click();a.locator(\"[data-open='\"+original[0][\"id\"]+\"']\").click()\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 15637, in click\n    self._sync(\n  File \"/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/_impl/_locator.py\", line 162, in click\n    return await self._frame._click(self._selector, strict=True, **params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/_impl/_frame.py\", line 566, in _click\n    await self._channel.send(\"click\", self._timeout, locals_to_params(locals()))\n  File \"/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 69, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/miniforge3/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 559, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.TimeoutError: Locator.click: Timeout 6000ms exceeded.\nCall log:\n  - waiting for locator(\"#allNotes\")\n    - locator resolved to <button id=\"allNotes\" aria-pressed=\"true\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    11 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n    - waiting for element to be visible, enabled and stable\n\n",
+  "finished": "2026-12-05T02:19:22.942621+00:00"
+}

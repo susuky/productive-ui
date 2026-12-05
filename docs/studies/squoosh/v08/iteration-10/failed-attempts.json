@@ -1,0 +1,32 @@
+[
+  {
+    "id": "source-location",
+    "observation": "Frozen9 after contains src/build, not package.json; the first package read failed.",
+    "correction": "Copied the complete frozen9-replay source, overlaid frozen9-after/src and reused matching dependencies. The failed read remains in raw actions."
+  },
+  {
+    "id": "server-start",
+    "observation": "First navigation reached port 5934 before the new server was listening and returned connection refused.",
+    "correction": "Observed the same process and navigated after its listening message; no duplicate worker/server."
+  },
+  {
+    "id": "spinner-delay",
+    "observation": "The first fixed build blocked downloads immediately, but the spinner itself still waited 300 ms, leaving a briefly blank icon position in screenshot 04.",
+    "correction": "Set --delay:0ms on the existing download spinner. Final screenshot 19 and final-download-proof.json cover the final build."
+  },
+  {
+    "id": "workspace-meter",
+    "observation": "The original meter threw Workspace is not visible under an inline file-drop whose rendered box was full-sized but whose client dimensions were zero.",
+    "correction": "Preserved the original function, minimal fixture, DOM geometry and error. No shared tool or skill edits; root owns that correction."
+  },
+  {
+    "id": "fit-probe-assumption",
+    "observation": "A QA loop unconditionally clicked settings after Fit, closing a panel that Fit had retained. Quality focus then timed out.",
+    "correction": "Retained before9 and corrected state-aware four-viewport checks. Settings stayed open and manual 100% zoom remained. No Output source changes. The screenshot filename proposing an overwrite is a preserved hypothesis, disproved by the observed scales."
+  },
+  {
+    "id": "tool-payload-limit",
+    "observation": "A final long write_stdin payload was rejected by input validation before execution.",
+    "correction": "Used shorter sequential commands and dedicated file writes. No worker restart or duplicate effect."
+  }
+]

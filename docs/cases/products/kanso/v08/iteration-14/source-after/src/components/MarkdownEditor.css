@@ -1,0 +1,105 @@
+.markdown-editor.mode-edit .markdown-body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.markdown-editor.mode-edit .markdown-preview{display:none}
+.markdown-editor.mode-edit .markdown-source{border:0;overflow:hidden}
+.markdown-editor.mode-edit .cm-scroller{font-family:var(--font-sans,system-ui,-apple-system,sans-serif)!important;font-size:var(--reading-size,17px)!important;line-height:1.8}
+.markdown-editor.mode-edit .cm-gutters{display:none}
+.markdown-editor.mode-edit .cm-content{max-width:78ch;min-height:100%;margin-inline:auto;padding:24px 30px 80px!important}
+.markdown-editor.mode-edit .cm-line{padding:0!important}
+.markdown-editor.mode-edit .cm-activeLine{background:transparent!important}
+.markdown-editor.mode-edit .md-heading{font-weight:650;line-height:1.45;letter-spacing:-.018em;padding-block:12px 5px!important}
+.markdown-editor.mode-edit .md-h1{font-size:1.65em}
+.markdown-editor.mode-edit .md-h2{font-size:1.4em}
+.markdown-editor.mode-edit .md-h3{font-size:1.2em}
+.markdown-editor.mode-edit .md-h4,.markdown-editor.mode-edit .md-h5,.markdown-editor.mode-edit .md-h6{font-size:1.05em}
+.md-strong{font-weight:700}.md-emphasis{font-style:italic}.md-strike{text-decoration:line-through}
+.md-inline-code{font-family:var(--font-mono,monospace);font-size:.88em;background:var(--sidebar);border-radius:4px;padding:1px 3px}
+.markdown-editor.mode-edit .md-code-block{font:14px/1.65 var(--font-mono,monospace);background:var(--sidebar);padding-inline:14px!important}
+.markdown-editor.mode-edit .md-quote{border-inline-start:3px solid var(--border);padding-inline-start:16px!important;color:var(--muted)}
+.md-list-marker{display:inline-block;min-width:1em;color:var(--muted)}
+.md-task-checkbox{inline-size:17px;block-size:17px;vertical-align:middle;accent-color:var(--accent);cursor:pointer}
+.md-live-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.md-live-link[href]{cursor:pointer}
+.markdown-upload-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none;padding:6px 16px;color:var(--muted);font-size:13px;border-block-end:1px solid var(--border)}
+.markdown-upload-status span{overflow-wrap:anywhere}
+.markdown-upload-status button{min-block-size:32px;color:var(--accent)}
+@media(pointer:coarse){.markdown-editor>.feature-toolbar .markdown-attach,.markdown-upload-status button{min-width:44px;min-height:44px}}
+.md-live-image{display:inline-block;max-width:100%;max-height:480px;object-fit:contain;border-radius:6px}
+.md-live-block{padding:16px 0;overflow-x:auto}
+.md-live-diagram svg{max-width:100%;height:auto}
+.md-live-formula{font-size:1.06em}
+.markdown-editor.mode-edit .md-rule{border-bottom:1px solid var(--border);color:transparent;font-size:0;margin-block:1em}
+.markdown-formatting{display:flex;align-items:center;flex-shrink:0;gap:2px;padding:4px 12px;border-block-end:1px solid var(--border);overflow-x:auto;scrollbar-width:thin}
+.markdown-formatting button{display:grid;place-items:center;inline-size:34px;block-size:34px;flex:none;padding:0;border:0;background:transparent;border-radius:6px}
+.markdown-formatting button:hover:not(:disabled){background:var(--hover)}
+.markdown-formatting button[aria-pressed=true]{color:var(--accent);background:var(--selected)}
+.markdown-formatting select{flex:none;inline-size:94px;font:inherit;font-size:13px;min-height:32px;max-width:104px;border:0;background:var(--surface);color:var(--text);padding:4px 8px;border-radius:6px}
+.markdown-tool-separator{height:18px;inline-size:1px;flex:none;background:var(--border);margin-inline:4px}
+.markdown-link-dialog{width:min(420px,calc(100vw - 32px));border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);padding:20px;box-shadow:0 16px 64px #0003}
+.markdown-link-dialog::backdrop{background:#0005}
+.markdown-link-dialog header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.markdown-link-dialog h2{font-size:18px;margin:0}
+.markdown-link-dialog label{display:grid;gap:6px;font-size:14px;margin-block:14px}
+.markdown-link-dialog input{width:100%;box-sizing:border-box;font:inherit;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:9px 10px}
+.markdown-link-dialog footer{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.markdown-link-dialog footer button{min-height:36px;padding:7px 14px}
+@media(max-width:700px){
+ .markdown-editor.mode-edit .cm-content{padding:18px 20px 72px!important}
+ .markdown-formatting{padding-inline:6px;flex-wrap:wrap;overflow:visible}
+ .markdown-tool-separator{display:none}
+ .markdown-formatting button{inline-size:44px;block-size:44px}
+ .markdown-formatting select{min-height:44px}
+ .markdown-editor>.feature-toolbar{min-height:48px}
+ .markdown-editor>.feature-toolbar .segmented button{min-height:40px}
+ .markdown-link-dialog input{font-size:16px}
+}
+
+.block-formatting { position: relative; z-index: 41; background: var(--surface); padding-inline: 0; margin-block-end: 10px; overflow-x: auto; max-inline-size: 100%; }
+.block-formatting button:focus-visible, .markdown-formatting button:focus-visible, .markdown-mode-menu summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.markdown-mode-menu { position: relative; flex: none; margin-inline-start: 2px; }
+.markdown-mode-menu > summary { list-style: none; display: flex; align-items: center; gap: 6px; cursor: pointer; border-radius: 6px; min-height: 32px; padding: 4px 8px; color: var(--muted); }
+.markdown-mode-menu > summary::-webkit-details-marker { display: none; }
+.markdown-mode-menu > summary:hover, .markdown-mode-menu[open] > summary { background: var(--hover); }
+.markdown-mode-menu .popover-menu { position: absolute; inset-block-start: 100%; inset-inline-start: 0; z-index: 50; min-inline-size: 120px; }
+.markdown-mode-menu .popover-menu button[aria-pressed=true] { color: var(--accent); background: var(--selected); }
+@media (max-width: 760px) {
+ .block-formatting { position: sticky; inset-block-start: 0; padding-inline: 0; }
+ .bn-mantine .bn-formatting-toolbar { display: none; }
+ .markdown-mode-menu > summary { min-height: 44px; min-width: 44px; justify-content: center; }
+}
+
+.course-mobile-reader > .course-mobile-toolbar { min-height:44px; padding:2px 12px; gap:6px; }
+.course-mobile-reader.mode-preview > .course-mobile-toolbar { justify-content:flex-end; }
+.course-reader-edit { display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:7px 10px; color:var(--accent); border-radius:6px; }
+.course-reader-edit:hover { background:var(--hover); }
+
+/* Keep the everyday tools on one row. All other actions have an explicit entry. */
+.formatting-more, .formatting-extra { display: contents; }
+.markdown-formatting .formatting-more-trigger { display: none; }
+@media (max-width: 760px) {
+  .markdown-formatting:has(.formatting-more) { position: relative; flex-wrap: nowrap; overflow: visible; }
+  .block-formatting:has(.formatting-more) { position: sticky; inset-block-start: 0; }
+  .markdown-formatting:has(.formatting-more) > select { inline-size: 72px; min-height: 44px; padding-inline: 4px; }
+  .markdown-formatting:has(.formatting-more) > button,
+  .markdown-formatting .formatting-more-trigger { inline-size: 44px; block-size: 44px; flex: none; }
+  .markdown-formatting .formatting-more-trigger { display: grid; margin-inline-start: auto; }
+  .markdown-formatting .markdown-tool-separator { display: none; }
+  .formatting-more .formatting-extra { display: none; }
+  .formatting-more[data-open="true"] .formatting-extra {
+    position: absolute; inset: 100% 0 auto; z-index: 55; display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; padding: 8px;
+    overflow-y: auto; overscroll-behavior: contain;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+    box-shadow: var(--shadow-sm);
+  }
+  .formatting-more[data-open="true"] .formatting-extra[data-placement="above"] { inset: auto 0 100%; }
+  .markdown-formatting .formatting-extra button {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    inline-size: 100%; block-size: auto; min-block-size: 52px; gap: 4px; padding: 6px 2px;
+  }
+  .formatting-extra button::after { content: attr(aria-label); font-size: 12px; line-height: 1.2; text-align: center; }
+  .formatting-extra button[data-format-label]::after { content: attr(data-format-label); }
+}
+
+@media (max-width: 760px) {
+  .note-workspace.kind-document .editor-region:not(:focus-within) .block-formatting { display: none; }
+}

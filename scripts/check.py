@@ -41,7 +41,8 @@ def check_link(source, target):
                                 "docs/reviews/v08/polish-cold-10/provenance/",
                                 "docs/reviews/v08/ordinary-final-cold-11/source-current-",
                                 "docs/reviews/v08/ordinary-final-cold-11/competitor-",
-                                "docs/reviews/v08/daily-final-cold-11/input-skill/")):
+                                "docs/reviews/v08/daily-final-cold-11/input-skill/",
+                                "docs/reviews/v08/ordinary-final-cold-13/references/alternatives/")):
             archived_errors.append(message)
         else:
             errors.append(message)

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "native-camera-hint",
+    "observation": "The first native candidate included appState zoom/scroll hints. Official Excalidraw still opened at 100%, offset and clipped.",
+    "evidence": [
+      "04-native-first-import.jpg",
+      "downloads/first-candidate-viewport-hint.excalidraw"
+    ],
+    "correction": "Removed hints; scaled native positions, dimensions, fonts, strokes and points to 0.65. Final native first import shows all 650×767 at 100%."
+  },
+  {
+    "id": "first-composition",
+    "observation": "Requests crossed the ingestion heading; Index pages was too wide for its short gap.",
+    "evidence": [
+      "01-first-composition.jpg"
+    ],
+    "correction": "Routed Requests to the API side, used Index/pages as a two-line bound label, measured Arial text widths in the browser and regenerated before final native import."
+  },
+  {
+    "id": "svg-painted-background",
+    "observation": "Generic audit produced eight contrast findings by comparing SVG light text with the page background.",
+    "correction": "Read actual node and text fills. Contrast is 12.30:1 and 9.48:1 on #183a3b. Raw findings and manual resolution are retained."
+  }
+]

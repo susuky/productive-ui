@@ -2,9 +2,20 @@
 
 Observed and implemented on 5 December 2026 (Asia/Taipei).
 
-## Result at this checkpoint
+## Prepared current release
 
-The latest completed public HTTP observation is release **9747e96**: all **fourteen** maintained pages return HTTP 200 with unique titles, matching canonical/social URLs, descriptions and structured data. The public sitemap lists those fourteen URLs. The ordinary-product page opens refinement 2, and the new editable-architecture study links the native Excalidraw file, SVG and original run. [Public verification](published/release-9747e96.json).
+The completed local release contains **16 canonical routes** and **148 matched case views**. Stable app entries open refinement 5; Atlas 17 and Kanso 15 have normally deployed product builds and matched source evidence. The Squoosh study presents iteration 10, and the native diagram presents refinement 2.
+
+The [16-route browser check](current-15/render-checks.json) records successful responses, matching canonical/social URLs, static page content and exact mobile clipboard behavior. [Static case publication](../reviews/v08/release-checks/current-15/static-case-render.json) retains the current change, check and report link without JavaScript. [Static arena publication](../reviews/v08/release-checks/current-15/static-arena-render.json) increases readable main content from 120 to 1,815 characters, exposes all 11 trial rows and retains interactive run selection and blind pairs. The underlying trial results are unchanged.
+
+The new Pages build publishes the readable site and keeps original browser ZIP archives in their repository locations. The original archive bytes and frozen results remain intact. Public deployment and actual search observations are recorded after publication below.
+
+## Earlier public checkpoints
+
+
+The latest completed full public HTTP audit is release **9747e96**: all **fourteen** maintained pages return HTTP 200 with unique titles, matching canonical/social URLs, descriptions and structured data. The public sitemap lists those fourteen URLs. The ordinary-product page opens refinement 2, and the new editable-architecture study links the native Excalidraw file, SVG and original run. [Public verification](published/release-9747e96.json).
+
+The subsequent **6ed8946** checkpoint keeps the same fourteen canonical routes. Its updated Compare, Evidence and ordinary-request pages were all fetched from the public site with HTTP 200 and their expected current text. The Check workflow, install-branch publication and Pages build succeeded. [Three-page public observation](published/review12-checkpoint-6ed8946.json).
 
 The public case catalogue contains six products and **129 matched views**. Atlas 15 and Kanso 13 are deployed; Squoosh 8 and MEND refinement 2 have current public captures. The case selector uses each product's phone view and retains full task/viewport option names. Desktop/phone render observations and the retained selector corrections are in the [integration record](../reviews/v08/release-checks/refinement-2/README.md). The preceding [6ae00b2 public record](published/release-6ae00b2.json) retains its thirteen pages and 125 views.
 
@@ -99,7 +110,7 @@ The same unquoted Google queries still show no owned result among the eight stan
 
 ## Next indexing actions
 
-1. Completed: public source, Pages deployment, eleven live canonical responses and social image. Release 4c35565 also synchronizes the lightweight install branch; the old installer-pattern CI assertion was corrected to require the complete new command.
+1. Completed: public source, Pages deployment, fourteen live canonical responses, social metadata and the lightweight install branch. The latest full audit and subsequent three-page observation are linked above.
 2. In an owned Search Console property for URL prefix https://susuky.github.io/productive-ui/, submit https://susuky.github.io/productive-ui/sitemap.xml. Inspect the homepage, About, Install, Evidence and Compare URLs, Google's selected canonical and indexed-page state. Request indexing for new or changed URLs through the normal interface.
 3. Inspect **Settings → Search generative AI**. Record the actual Include, Exclude or Inherit state and effective parent setting. The [official control documentation](https://support.google.com/webmasters/answer/16908024) describes it. This session did not access an owned Search Console account.
 4. Repeat the same ordinary Google brand query after publication and retain result order, time, locale and rendered evidence. Acceptance is the owned homepage or repository at the first standard organic position.
@@ -151,13 +162,13 @@ README, installable skill source, frozen candidates and independent review score
 
 ## Extracted installable workflow
 
-[AI Discoverability](https://github.com/susuky/ai-discoverability) contains the reusable SEO/GEO/LLMO skill, a standard-library HTTP audit, twelve tested cases, a fresh-context implementation experiment and this live Productive UI case. Its public install completed in 3.151 seconds using an existing npm cache and a fresh target directory.
+[AI Discoverability](https://github.com/susuky/ai-discoverability) contains the reusable SEO/GEO/LLMO skill, a standard-library HTTP audit, fourteen passing tests, a fresh-context implementation experiment and this live Productive UI case. Its public install completed in 3.151 seconds using an existing npm cache and a fresh target directory.
 
-## Current demonstrated app route
+## Earlier twelve-page app releases
 
-The completed eighth MEND app is now the twelfth maintained sitemap page, with its own truthful title, description, canonical URL, social metadata and WebPage identity linked to Productive UI. The main website and llms.txt point to the same current app; the ordinary-generation and prior-review records retain their original URLs. The rendered discovery check now requires this exact current entry.
+The completed eighth MEND app became the twelfth maintained sitemap page, with its own truthful title, description, canonical URL, social metadata and WebPage identity linked to Productive UI. At that release, the main website and llms.txt pointed to the same app; the ordinary-generation and prior-review records retain their original URLs. That rendered discovery check required the corresponding app entry.
 
-The next current release keeps twelve maintained routes, with MEND ninth replacing eighth in the sitemap. [Rendered release check](release-5/render-checks.json) observes HTTP 200, indexable initial HTML, canonical/description/social metadata and no page overflow for all twelve pages. The homepage at 1440, 390 and 320 px copies the exact installation command and opens the current completed MEND app. Squoosh uses the sixth refinement’s current captures. Public response verification is recorded separately after publication.
+The subsequent twelve-page release replaced MEND eighth with ninth in the sitemap. [Rendered release check](release-5/render-checks.json) observes HTTP 200, indexable initial HTML, canonical/description/social metadata and no page overflow for all twelve pages. The homepage at 1440, 390 and 320 px copies the exact installation command and opens the current completed MEND app. Squoosh uses the sixth refinement’s current captures. Public response verification is recorded separately after publication.
 
 [Published twelve-page verification](published/release-66b42c0.json) confirms the current HTTPS responses after release: all twelve pages, sitemap, llms.txt and case-viewer data return 200. The live homepage points to MEND ninth and the sixth Squoosh refinement; the live viewer contains six products and 106 matched views. GitHub Check run 47435626228 passed for release 66b42c0.
 

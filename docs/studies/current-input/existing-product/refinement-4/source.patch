@@ -1,0 +1,140 @@
+--- docs/studies/current-input/existing-product/refinement-3/app/app.js
++++ docs/studies/current-input/existing-product/refinement-4/app/app.js
+@@ -14,7 +14,7 @@
+ const labels = {active:'All active', blocked:'Blocked', ready:'Ready', archived:'Archived'};
+ const icons = {
+   ready:'<circle cx="12" cy="12" r="8"/><path d="m8 12 3 3 5-6"/>',
+-  blocked:'<circle cx="12" cy="12" r="8"/><path d="M8 12h8"/>',
++  blocked:'<path d="m12 3 10 18H2L12 3Z"/><path d="M12 8v6m0 3v.5"/>',
+   archived:'<path d="M4 7h16v14H4zM3 3h18v4H3zM9 12h6"/>',
+   left:'<path d="m14 6-6 6 6 6"/>',
+   right:'<path d="m10 6 6 6-6 6"/>',
+@@ -32,7 +32,8 @@
+ let queueScroll = context.scroll || 0;
+ let drafts = context.drafts || {};
+ let undoRecord = null, retryAction = null;
+-let errors = {}, saved = {}, composing = false;
++let errors = {}, saved = {}, composing = false, exportScope = 'view';
++const exportRows = () => exportScope==='all' ? items : visible();
+ const mobile = () => matchMedia('(max-width:900px)').matches;
+ const pending = id => Boolean(drafts[id] && drafts[id]!==items.find(x=>x.id===id)?.owner);
+ const effectiveOwner = x => drafts[x.id] || x.owner;
+@@ -180,26 +181,29 @@
+   hideNotice();
+   (selected?$('#detail-title'):document.querySelector('[data-filter="'+filter+'"]'))?.focus({preventScroll:true});
+ };
+-function downloadVisible() {
+-  const rows=visible();
++function downloadExport() {
++  const rows=exportRows();
+   const cell=v=>'"'+String(v).replace(/"/g,'""')+'"';
+-  const csv='id,title,service,owner,status,notes\n'+rows.map(x=>[x.id,x.title,x.service,x.owner,x.status,x.note].map(cell).join(',')).join('\n');
++  const csv=(exportScope==='all'?'id,title,service,owner,status':'id,title,service,owner,status,notes')+'\n'+rows.map(x=>(exportScope==='all'?[x.id,x.title,x.service,x.owner,x.status]:[x.id,x.title,x.service,x.owner,x.status,x.note]).map(cell).join(',')).join('\n');
+   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+   const a=document.createElement('a');a.href=url;a.download='releases.csv';a.click();
+-  setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Exported '+rows.length+' '+(rows.length===1?'release':'releases')+' from this view.');
+-}
+-$('#export').onclick=()=>{
+-  const rows=visible(),unfinished=rows.filter(x=>pending(x.id));
+-  if(!unfinished.length){downloadVisible();return;}
+-  $('#export-summary').textContent=rows.length+' '+(rows.length===1?'release':'releases')+' in this view. '+unfinished.length+' '+(unfinished.length===1?'assignment has':'assignments have')+' unsaved changes.';
++  setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Exported '+rows.length+' '+(rows.length===1?'release':'releases')+(exportScope==='all'?' in the original format.':' from this view.'));
++}
++function requestExport(scope='view'){
++  exportScope=scope;$('#export-options').open=false;
++  const rows=exportRows(),unfinished=rows.filter(x=>pending(x.id));
++  if(!unfinished.length){downloadExport();return;}
++  $('#export-summary').textContent=rows.length+' '+(rows.length===1?'release':'releases')+(exportScope==='all'?' in the full queue. ':' in this view. ')+unfinished.length+' '+(unfinished.length===1?'assignment has':'assignments have')+' unsaved changes.';
+   $('#export-pending').innerHTML=unfinished.map(x=>'<li><strong>'+esc(x.id)+'</strong> '+esc(x.owner)+' → '+esc(effectiveOwner(x))+'</li>').join('');
+   $('#export-error').hidden=true;$('#confirm-export').textContent='Save & export';
+   $('#export-dialog').showModal();
+-};
++}
++$('#export').onclick=()=>requestExport('view');
++$('#export-original').onclick=()=>requestExport('all');
+ $('#cancel-export').onclick=()=>$('#export-dialog').close();
+ $('#export-form').onsubmit=e=>{
+   e.preventDefault();
+-  const ids=visible().filter(x=>pending(x.id)).map(x=>x.id);
++  const ids=exportRows().filter(x=>pending(x.id)).map(x=>x.id);
+   const next=items.map(x=>ids.includes(x.id)?{...x,owner:effectiveOwner(x)}:x);
+   if(!persist(next)){
+     ids.forEach(id=>{errors[id]=true;delete saved[id];});
+@@ -208,7 +212,7 @@
+     $('#confirm-export').textContent='Retry save & export';return;
+   }
+   ids.forEach(id=>{delete drafts[id];delete errors[id];saved[id]=true;});
+-  saveContext();renderDetail();renderQueue();$('#export-dialog').close();downloadVisible();
++  saveContext();renderDetail();renderQueue();$('#export-dialog').close();downloadExport();
+ };
+ $('#queue').addEventListener('scroll',()=>{
+   if(!mobile()){queueScroll=$('#queue').scrollTop;saveContext();}
+@@ -218,6 +222,7 @@
+ },{passive:true});
+ document.addEventListener('keydown',e=>{
+   if(e.isComposing||composing)return;
++  if(e.key==='Escape'&&$('#export-options').open){e.preventDefault();$('#export-options').open=false;$('#export-options summary').focus();return;}
+   if(e.key==='Escape'&&selected){e.preventDefault();closeDetail();return;}
+   const editing=e.target.matches('input,select,textarea,[contenteditable="true"]');
+   if(e.key==='/'&&!editing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+@@ -229,3 +234,5 @@
+ });
+ render();
+ if(mobile()&&!selected)requestAnimationFrame(()=>window.scrollTo(0,queueScroll));
++
++document.addEventListener('click',e=>{if(!e.target.closest('#export-options'))$('#export-options').open=false;});
+--- docs/studies/current-input/existing-product/refinement-3/app/index.html
++++ docs/studies/current-input/existing-product/refinement-4/app/index.html
+@@ -11,7 +11,7 @@
+ <header class="app-header">
+   <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></div>
+   <div class="header-copy"><h1>Release queue</h1><div id="notification" role="status" hidden><span></span><button id="undo" hidden>Undo</button><button id="retry" hidden>Retry</button><button id="dismiss" aria-label="Dismiss notification"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div></div>
+-  <button id="export" class="quiet-button" title="Export CSV" aria-label="Export CSV"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg><span>Export CSV</span></button>
++  <div class="export-group"><button id="export" class="quiet-button" title="Export CSV" aria-label="Export CSV"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg><span><span class="export-word">Export </span>CSV</span></button><details id="export-options"><summary aria-label="More CSV export options"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="export-options-menu"><button id="export-original">All releases · original 5-column CSV</button></div></details></div>
+ </header>
+ <div class="app">
+   <div class="toolbar">
+--- docs/studies/current-input/existing-product/refinement-3/app/styles.css
++++ docs/studies/current-input/existing-product/refinement-4/app/styles.css
+@@ -64,3 +64,41 @@
+ .detail-content .note{margin:0}
+ .detail-content .service{margin-bottom:22px}
+ .assignment #save[hidden]{display:none}
++
++/* Refinement 4: content-sized panes and local assignment recovery. */
++.row-error{justify-content:flex-end;padding-left:0}
++.badge svg{width:16px;height:16px}
++.row-id,.mobile-id{white-space:nowrap}
++.detail-meta{flex-wrap:wrap}
++.detail h2{font-size:1.6rem;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
++.detail-content #edit{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:12px;align-items:center;margin-bottom:20px}
++.detail-content .owner-label{margin:0}
++.detail-content .assignment{min-width:0;max-width:260px}
++.detail-content .assignment select{width:auto;min-width:0}
++.detail-content .status{grid-column:2;margin-top:6px;min-height:0}
++.detail-content .service{margin-bottom:18px}
++.export-group{display:flex;align-items:center;gap:0;flex:none;margin-left:auto}
++.export-group #export{margin-left:0}
++#export-options{position:relative}
++#export-options summary{list-style:none;cursor:pointer;display:grid;place-items:center;min-height:44px;width:32px;border-radius:6px;color:var(--muted)}
++#export-options summary::-webkit-details-marker{display:none}
++#export-options summary:hover,#export-options[open] summary{background:#eef3e9}
++#export-options summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
++.export-options-menu{position:absolute;z-index:10;right:0;top:48px;width:280px;max-width:calc(100vw - 24px);padding:7px;background:var(--surface);border:1px solid var(--line);border-radius:9px;box-shadow:0 12px 30px #173b2c20}
++.export-options-menu button{border:0;text-align:left;width:100%;font-size:13px;line-height:1.5}
++@media(min-width:901px){
++ .workspace.has-detail{align-items:start;background:transparent;border:0;border-radius:0;overflow:visible;gap:18px}
++ .has-detail .queue-pane,.has-detail .detail{border:1px solid #cbd8c8;border-radius:10px;background:var(--surface);overflow:hidden}
++ .has-detail .detail{background:#fcfdf8;overflow-y:auto}
++}
++@media(max-width:600px){
++ #export{width:auto;min-width:64px;padding:8px;gap:6px}
++ #export>span{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:nowrap}
++ #export .export-word{display:none}
++}
++
++/* Pending recovery must leave the chosen owner readable at enlarged text. */
++.detail-content #edit{align-items:start}
++.detail-content .owner-label{padding-top:12px}
++.detail-content .assignment{flex-wrap:wrap}
++.detail-content .assignment select{flex:1 1 7em}

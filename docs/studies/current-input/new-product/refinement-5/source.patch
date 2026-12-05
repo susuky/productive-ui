@@ -1,0 +1,51 @@
+--- a/app/app.js
++++ b/app/app.js
+@@ -84,7 +84,7 @@
+  $('#removeExamples').hidden=!notes.some(n=>n.sample);
+  $('#journal').classList.toggle('detail-open',Boolean(state.note));
+  $('#noteDetail').innerHTML=current?detailMarkup(current):'<div class="detail-empty"><div>'+art()+'<h2>留住喜歡的味道。</h2><p>下一次買豆，或下一次沖煮，<br>讓今天這杯帶你找到方向。</p></div></div>';
+- const cover=$('#noteDetail .detail-cover');cover?.classList.toggle('long-title',(current?.bean||'').length>18);
++ const cover=$('#noteDetail .detail-cover');cover?.classList.toggle('long-title',(current?.bean||'').length>12);
+  const repeat=$('#noteDetail [data-repeat]');if(repeat){$('#noteDetail .recipe-heading').append(repeat);$('#noteDetail .detail-bottom').remove();}
+  if((current?.notes||'').length>100){const tasting=$('#noteDetail .tasting-note');if(tasting)$('#noteDetail .recipe-block').after(tasting);}
+  updateDraftButton();
+@@ -250,6 +250,7 @@
+ }
+ $('#importFile').addEventListener('change',async e=>{
+  const file=e.target.files[0];if(!file)return;
++ closeMenu();
+  try{
+   const data=JSON.parse(await file.text());
+   if(!Array.isArray(data.notes)||data.notes.some(n=>!n||typeof n.bean!=='string'||!n.bean.trim()||typeof n.date!=='string'))throw Error('format');
+--- a/app/index.html
++++ b/app/index.html
+@@ -14,12 +14,12 @@
+ <meta property="og:title" content="回甘 Coffee Notes — Productive UI">
+ <meta property="og:description" content="記下咖啡豆、風味、評分與沖煮配方，找回值得再喝的一杯。可搜尋、續寫草稿、照配方重沖，並實際匯入或匯出自己的筆記。">
+ <meta property="og:url" content="https://susuky.github.io/productive-ui/apps/coffee-notes/">
+-<meta property="og:image" content="https://susuky.github.io/productive-ui/reviews/v08/release-checks/refinement-4/current-entries/coffee-1440.png">
++<meta property="og:image" content="https://susuky.github.io/productive-ui/reviews/v08/release-checks/refinement-5/current-entries/coffee-1440.png">
+ <meta property="og:image:alt" content="回甘 Coffee Notes — Productive UI working interface">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="回甘 Coffee Notes — Productive UI">
+ <meta name="twitter:description" content="記下咖啡豆、風味、評分與沖煮配方，找回值得再喝的一杯。可搜尋、續寫草稿、照配方重沖，並實際匯入或匯出自己的筆記。">
+-<meta name="twitter:image" content="https://susuky.github.io/productive-ui/reviews/v08/release-checks/refinement-4/current-entries/coffee-1440.png">
++<meta name="twitter:image" content="https://susuky.github.io/productive-ui/reviews/v08/release-checks/refinement-5/current-entries/coffee-1440.png">
+ <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://susuky.github.io/productive-ui/apps/coffee-notes/#page", "name": "回甘 Coffee Notes — Productive UI", "description": "記下咖啡豆、風味、評分與沖煮配方，找回值得再喝的一杯。可搜尋、續寫草稿、照配方重沖，並實際匯入或匯出自己的筆記。", "url": "https://susuky.github.io/productive-ui/apps/coffee-notes/", "inLanguage": "zh-Hant", "about": {"@id": "https://susuky.github.io/productive-ui/#software", "@type": "SoftwareSourceCode", "name": "Productive UI", "url": "https://susuky.github.io/productive-ui/"}}</script>
+ </head>
+ <body>
+--- a/app/styles.css
++++ b/app/styles.css
+@@ -119,3 +119,12 @@
+  #noteDialog .form-actions .primary,#noteDialog .form-actions .secondary{padding-inline:10px}
+ }
+ @media(max-height:500px){#noteDialog .dialog-head{padding-block:8px}}
++
++/* Longer names lead the cover; origin and roaster remain easy to read. */
++.detail-title{word-break:keep-all;overflow-wrap:anywhere}
++.detail-meta{font-size:.875rem}
++.detail-cover.long-title{align-items:start}
++.detail-cover.long-title .coffee-art{margin-top:3px}
++
++/* Recipe numbers keep their units; columns follow the enlarged text width. */
++.recipe-stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,4em),1fr))}

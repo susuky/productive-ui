@@ -1,0 +1,408 @@
+--- a/src/client/lazy-app/Compress/index.tsx
++++ b/src/client/lazy-app/Compress/index.tsx
+@@ -54,6 +54,8 @@
+   data?: ImageData;
+   latestSettings: SideSettings;
+   encodedSettings?: SideSettings;
++  // Settings for the downloadable file; intermediate preview settings may differ.
++  fileSettings?: SideSettings;
+   loading: boolean;
+ }
+ 
+@@ -61,10 +63,12 @@
+   file: File;
+   showSnack: SnackBarElement['showSnackbar'];
+   onBack: () => void;
++  onFile: (file: File) => void;
+ }
+ 
+ interface State {
+   source?: SourceImage;
++  sourceError?: string;
+   sides: [Side, Side];
+   /** Source image load */
+   loading: boolean;
+@@ -204,12 +208,13 @@
+     const downloadUrl = state.sides[i].downloadUrl;
+     if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+ 
+-    newState = cleanMerge(state, `sides.${i}`, {
++    newState = cleanMerge(newState, `sides.${i}`, {
+       preprocessed: undefined,
+       file: undefined,
+       downloadUrl: undefined,
+       data: undefined,
+       encodedSettings: undefined,
++      fileSettings: undefined,
+     });
+   }
+ 
+@@ -417,13 +422,16 @@
+   componentWillReceiveProps(nextProps: Props): void {
+     if (nextProps.file !== this.props.file) {
+       this.sourceFile = nextProps.file;
+-      this.queueUpdateImage({ immediate: true });
++      this.setState({ sourceError: undefined, loading: true }, () => {
++        this.queueUpdateImage({ immediate: true });
++      });
+     }
+   }
+ 
+   componentWillUnmount(): void {
+     updateDocumentTitle({ loading: false });
+     this.widthQuery.removeListener(this.onMobileWidthChange);
++    clearTimeout(this.updateImageTimeout);
+     this.mainAbortController.abort();
+     for (const controller of this.sideAbortControllers) {
+       controller.abort();
+@@ -431,14 +439,14 @@
+   }
+ 
+   componentDidUpdate(prevProps: Props, prevState: State): void {
+-    const wasLoading =
++    const wasLoading = !prevState.sourceError && (
+       prevState.loading ||
+-      prevState.sides[0].loading ||
+-      prevState.sides[1].loading;
+-    const isLoading =
++      prevState.sides.some((side) => !this.isResultCurrent(side, prevState))
++    );
++    const isLoading = !this.state.sourceError && (
+       this.state.loading ||
+-      this.state.sides[0].loading ||
+-      this.state.sides[1].loading;
++      this.state.sides.some((side) => !this.isResultCurrent(side))
++    );
+     const sourceChanged = prevState.source !== this.state.source;
+     if (wasLoading !== isLoading || sourceChanged) {
+       updateDocumentTitle({
+@@ -448,6 +456,29 @@
+     }
+     this.queueUpdateImage();
+   }
++
++  private isResultCurrent(side: Side, state: State = this.state): boolean {
++    const settings = side.fileSettings;
++    const latest = side.latestSettings;
++    return !!(
++      side.file && side.downloadUrl && settings && state.source &&
++      state.source.file === this.sourceFile &&
++      !state.loading &&
++      state.encodedPreprocessorState === state.preprocessorState &&
++      settings.encoderState === latest.encoderState &&
++      processorStateEquivalent(
++        settings.processorState,
++        latest.encoderState ? latest.processorState : defaultProcessorState,
++      )
++    );
++  }
++
++  private onReplacementFile = (event: Event) => {
++    const input = event.currentTarget as HTMLInputElement;
++    const file = input.files?.[0];
++    if (file) this.props.onFile(file);
++    input.value = '';
++  };
+ 
+   private onCopyToOtherClick = async (index: 0 | 1) => {
+     const otherIndex = index ? 0 : 1;
+@@ -634,6 +665,7 @@
+    */
+   private async updateImage() {
+     const currentState = this.state;
++    if (currentState.sourceError && !currentState.source) return;
+ 
+     // State of the last completed job, or ongoing job
+     const latestMainJobState: Partial<MainJob> = this.activeMainJob || {
+@@ -718,7 +750,6 @@
+       try {
+         assertSignal(mainSignal);
+         this.setState({
+-          source: undefined,
+           loading: true,
+         });
+ 
+@@ -758,8 +789,18 @@
+         });
+       } catch (err) {
+         if (err instanceof Error && err.name === 'AbortError') return;
+-        this.props.showSnack(`Source decoding error: ${err}`);
+-        throw err;
++        this.mainAbortController.abort();
++        this.sideAbortControllers.forEach((controller) => controller.abort());
++        this.activeMainJob = undefined;
++        this.activeSideJobs = [undefined, undefined];
++        // A failed replacement leaves the last valid photograph and view intact.
++        this.sourceFile = currentState.source?.file || mainJobState.file;
++        this.setState((state) => ({
++          loading: false,
++          sourceError: `Couldn’t open “${mainJobState.file.name}”.`,
++          sides: state.sides.map((side) => ({ ...side, loading: false })) as [Side, Side],
++        }));
++        return;
+       }
+     } else {
+       ({ decoded, vectorImage } = currentState.source!);
+@@ -932,6 +973,10 @@
+               processorState: jobState.processorState,
+               encoderState: jobState.encoderState,
+             },
++            fileSettings: {
++              processorState: jobState.processorState,
++              encoderState: jobState.encoderState,
++            },
+           };
+           const sides = cleanSet(currentState.sides, sideIndex, side);
+           return { sides };
+@@ -954,7 +999,7 @@
+ 
+   render(
+     { onBack }: Props,
+-    { loading, sides, source, mobileView, preprocessorState }: State,
++    { loading, sides, source, sourceError, mobileView, preprocessorState }: State,
+   ) {
+     const [leftSide, rightSide] = sides;
+     const [leftImageData, rightImageData] = sides.map((i) => i.data);
+@@ -981,10 +1026,10 @@
+ 
+     const results = sides.map((side, index) => (
+       <Results
+-        downloadUrl={side.downloadUrl}
++        downloadUrl={this.isResultCurrent(side) ? side.downloadUrl : undefined}
+         imageFile={side.file}
+         source={source}
+-        loading={loading || side.loading}
++        loading={loading || !this.isResultCurrent(side)}
+         flipSide={mobileView || index === 1}
+         typeLabel={
+           side.latestSettings.encoderState
+@@ -1009,7 +1054,7 @@
+ 
+     return (
+       <div class={style.compress}>
+-        <Output
++        {(!sourceError || source) && <Output
+           source={source}
+           mobileView={mobileView}
+           leftCompressed={leftImageData}
+@@ -1018,7 +1063,7 @@
+           rightImgContain={rightImgContain}
+           preprocessorState={preprocessorState}
+           onPreprocessorChange={this.onPreprocessorChange}
+-        />
++        />}
+         <button class={style.back} onClick={onBack} data-fit-back="" aria-label="Close image" title="Close image">
+           <svg viewBox="0 0 61 53.3" aria-hidden="true">
+             <title>Back</title>
+@@ -1032,7 +1077,16 @@
+             />
+           </svg>
+         </button>
+-        {mobileView ? (
++        {sourceError && (
++          <div class={style.sourceError + (!source ? ' ' + style.emptyError : '')} role="alert">
++            <span>{sourceError}</span>
++            <label class={style.pickImage}>
++              Choose image
++              <input type="file" accept="image/*" onChange={this.onReplacementFile} />
++            </label>
++          </div>
++        )}
++        {(!sourceError || source) && (mobileView ? (
+           <div class={style.options} data-fit-panel="">
+             <multi-panel class={style.multiPanel} open-one-only>
+               <div class={style.options1Theme}>{results[0]}</div>
+@@ -1052,7 +1106,7 @@
+               {results[1]}
+             </div>,
+           ]
+-        )}
++        ))}
+       </div>
+     );
+   }
+--- a/src/client/initial-app/App/index.tsx
++++ b/src/client/initial-app/App/index.tsx
+@@ -120,7 +120,7 @@
+             <loading-spinner class={style.appLoader} />
+           ) : isEditorOpen ? (
+             Compress && (
+-              <Compress file={file!} showSnack={this.showSnack} onBack={back} />
++              <Compress file={file!} showSnack={this.showSnack} onBack={back} onFile={this.onIntroPickFile} />
+             )
+           ) : (
+             <Intro onFile={this.onIntroPickFile} showSnack={this.showSnack} />
+--- a/src/client/lazy-app/Compress/Results/index.tsx
++++ b/src/client/lazy-app/Compress/Results/index.tsx
+@@ -17,35 +17,12 @@
+   typeLabel: string;
+ }
+ 
+-interface State {
+-  showLoadingState: boolean;
+-}
+-
+-const loadingReactionDelay = 500;
+-
+-export default class Results extends Component<Props, State> {
+-  state: State = {
+-    showLoadingState: this.props.loading,
+-  };
+-
+-  /** The timeout ID between entering the loading state, and changing UI */
+-  private loadingTimeoutId: number = 0;
+-
+-  componentDidUpdate(prevProps: Props, prevState: State) {
+-    if (prevProps.loading && !this.props.loading) {
+-      // Just stopped loading
+-      clearTimeout(this.loadingTimeoutId);
+-      this.setState({ showLoadingState: false });
+-    } else if (!prevProps.loading && this.props.loading) {
+-      // Just started loading
+-      this.loadingTimeoutId = self.setTimeout(
+-        () => this.setState({ showLoadingState: true }),
+-        loadingReactionDelay,
+-      );
++export default class Results extends Component<Props> {
++  private onDownload = (event: MouseEvent) => {
++    if (this.props.loading || !this.props.downloadUrl || !this.props.imageFile || !this.props.source) {
++      event.preventDefault();
++      return;
+     }
+-  }
+-
+-  private onDownload = () => {
+     // GA can’t do floats. So we round to ints. We're deliberately rounding to nearest kilobyte to
+     // avoid cases where exact image sizes leak something interesting about the user.
+     const before = Math.round(this.props.source!.file.size / 1024);
+@@ -60,8 +37,7 @@
+   };
+ 
+   render(
+-    { source, imageFile, downloadUrl, flipSide, typeLabel }: Props,
+-    { showLoadingState }: State,
++    { source, imageFile, downloadUrl, flipSide, typeLabel, loading }: Props,
+   ) {
+     const prettySize = imageFile && prettyBytes(imageFile.size);
+     const isOriginal = !source || !imageFile || source.file === imageFile;
+@@ -91,11 +67,13 @@
+         <div class={style.expandArrow}>
+           <Arrow />
+         </div>
+-        <div class={style.bubble}>
++        <div class={style.bubble} aria-live="polite" aria-busy={loading}>
+           <div class={style.bubbleInner}>
+             <div class={style.sizeInfo}>
+               <div class={style.fileSize}>
+-                {prettySize ? (
++                {loading ? (
++                  <span class={style.pending}>Updating…</span>
++                ) : prettySize ? (
+                   <Fragment>
+                     <span class={style.byteValue}>{prettySize.value}</span>{' '}
+                     <span class={style.unit}>{prettySize.unit}</span>
+@@ -108,7 +86,7 @@
+                 )}
+               </div>
+             </div>
+-            <div class={style.percentInfo}>
++            {!loading && <div class={style.percentInfo}>
+               <div
+                 class={style.percentOutput}
+                 aria-label={(percent || 0) + (diff && diff > 1 ? '% larger' : '% smaller')}
+@@ -121,21 +99,25 @@
+                 <span class={style.sizeValue}>{percent || 0}</span>
+                 <span class={style.percentChar}>%</span>
+               </div>
+-            </div>
++            </div>}
+           </div>
+         </div>
+         <a
+-          class={showLoadingState ? style.downloadDisable : style.download}
+-          href={downloadUrl}
++          class={loading || !downloadUrl ? style.downloadDisable : style.download}
++          href={loading ? undefined : downloadUrl}
++          role="link"
++          tabIndex={0}
++          aria-disabled={loading || !downloadUrl}
++          aria-busy={loading}
+           download={imageFile ? imageFile.name : ''}
+-          title="Download"
++          title={loading ? "Updating " + typeLabel : "Download"}
+           aria-label={"Download " + typeLabel}
+           onClick={this.onDownload}
+         >
+           <div class={style.downloadIcon}>
+             <DownloadIcon />
+           </div>
+-          {showLoadingState && <loading-spinner />}
++          {loading && <loading-spinner />}
+         </a>
+       </div>
+     );
+--- a/src/client/lazy-app/Compress/Results/style.css
++++ b/src/client/lazy-app/Compress/Results/style.css
+@@ -79,8 +79,9 @@
+   position: relative;
+   --color: #152329;
+   --size: 23px;
++  --delay: 0ms;
+ }
+-.download-disable { composes: download; pointer-events: none; }
++.download-disable { composes: download; cursor: progress; }
+ .download-disable .download-icon { visibility: hidden; }
+ 
+ .is-original .download { background: #41474c; }
+@@ -123,3 +124,5 @@
+   .percent-info { display: none; }
+   .download { border-radius: 4px; }
+ }
++
++.pending { font-size: 14px; line-height: 1.25; color: #e7edef; overflow-wrap: anywhere; }
+--- a/src/client/lazy-app/Compress/style.css
++++ b/src/client/lazy-app/Compress/style.css
+@@ -195,3 +195,43 @@
+   .multi-panel > [aria-expanded='false'] { display: none; }
+   .multi-panel:not(:has([content-expanded])) { grid-template-rows: 0 max-content; }
+ }
++
++/* Source failures stay with the input and clear on the next selection. */
++.source-error {
++  position: absolute;
++  z-index: 5;
++  top: 74px;
++  left: 50%;
++  transform: translateX(-50%);
++  box-sizing: border-box;
++  width: max-content;
++  max-width: calc(100% - 32px);
++  display: flex;
++  align-items: center;
++  flex-wrap: wrap;
++  gap: 8px 16px;
++  padding: 12px 16px;
++  border: 1px solid #686d72;
++  border-radius: 8px;
++  color: #fff;
++  background: #25282b;
++  font-size: 16px;
++  line-height: 1.45;
++}
++.source-error > span { flex: 1 1 240px; overflow-wrap: anywhere; }
++.empty-error { top: 50%; transform: translate(-50%, -50%); max-width: min(440px, calc(100% - 32px)); }
++.pick-image {
++  position: relative;
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  min-height: 44px;
++  padding: 0 14px;
++  border-radius: 5px;
++  background: var(--blue);
++  color: #152329;
++  font-weight: 600;
++  cursor: pointer;
++}
++.pick-image:focus-within { outline: 2px solid white; outline-offset: 3px; }
++.pick-image input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }

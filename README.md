@@ -34,11 +34,11 @@ Three separate fresh builder contexts received the same frozen shipping input an
 
 | Start with | Working result | What to try |
 | --- | --- | --- |
-| An idea | [回甘 coffee notes](https://susuky.github.io/productive-ui/studies/current-input/new-product/refinement-2/app/) | Record a cup, find a flavor, repeat its recipe with a fresh tasting, keep a draft and export your notes. |
-| An everyday tool | [Release queue](https://susuky.github.io/productive-ui/studies/current-input/existing-product/refinement-2/app/) | Assign in place, keep unfinished work, filter records, archive/undo and download the real CSV. |
-| A good product | [MEND volunteer planner](https://susuky.github.io/productive-ui/studies/current-input/continuation/refinement-2/app/) | Resolve an overlap and fill the resulting staffing gap in one saved change; restore both with one Undo. |
+| An idea | [回甘 coffee notes](https://susuky.github.io/productive-ui/apps/coffee-notes/) | Record a cup, find a flavor, repeat its recipe with a fresh tasting, keep a draft and export your notes. |
+| An everyday tool | [Release queue](https://susuky.github.io/productive-ui/apps/release-queue/) | Assign in place, keep unfinished work, filter records, archive/undo and download the real CSV. |
+| A good product | [MEND volunteer planner](https://susuky.github.io/productive-ui/apps/mend/) | Resolve an overlap and fill the resulting staffing gap in one saved change; restore both with one Undo. |
 
-[See the exact requests and comparisons](https://susuky.github.io/productive-ui/studies/current-input/) · [Original run records](docs/studies/current-input/README.md) · [Later measured refinements](docs/reviews/v08/ordinary-refinement-2/README.md)
+[See the exact requests and comparisons](https://susuky.github.io/productive-ui/studies/current-input/) · [Original run records](docs/studies/current-input/README.md) · [Later measured refinements](docs/studies/current-input/refinement-5-evidence/README.md)
 
 A technical explanation also becomes a working deliverable: [Document Reader architecture](https://susuky.github.io/productive-ui/studies/editable-diagram/) includes an editable Excalidraw file, SVG and phone preview, with actual native edit/save/reload evidence.
 
@@ -48,10 +48,10 @@ The refined queue passes the unchanged **11/11** shared task evaluator. At 390 p
 
 | Product | Current implemented gain | Inspect |
 | --- | --- | --- |
-| Training Atlas | Saving partial work preserves recorded versus planned sets through reload, history and statistics. Save returns directly to the recorded workout; compact summaries and applied dates give editing and trends more room. | [Current save, reopen and recovery evidence](docs/cases/products/atlas/v08/iteration-15/README.md) |
-| Kanso | Deep edits return to the same text through navigation and phone reflow. Stable canvas tools and a selected-card reading view preserve source geometry and deliberate camera state; short-phone reading gains 65 px. | [Reading, canvas and production replay](docs/cases/products/kanso/v08/iteration-13/README.md) |
-| Squoosh | With Resize open at 320×360, the actual image grows from **47.8×32** to **203.2×136 px** while size inputs and both downloads remain reachable. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 129 matched views](https://susuky.github.io/productive-ui/cases/) |
+| Training Atlas | At actual 200% text, set-entry width falls from 522 to 375 px with 36 px inputs retained. Daily actions share one row; first offline recording, partial save and continued work survive reload. | [Recording and daily-flow evidence](docs/cases/products/atlas/v08/iteration-17/README.md) |
+| Kanso | Native group selection and the manual camera survive reload. Editable, PNG and SVG downloads use the existing menu; 11 original objects keep their geometry, text and bindings. | [Writing, canvas and deployment replay](docs/cases/products/kanso/v08/iteration-15/README.md) |
+| Squoosh | Changing quality immediately retires the previous download; five rapid setting edits expose no stale file. The resulting 640×428 WebP is a real 46,888-byte download. Corrupt-input recovery keeps the last valid image and its camera. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
+| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 136 matched views](https://susuky.github.io/productive-ui/cases/) |
 
 The records include source changes, real browser actions, failed probes, downloads where relevant and the exact comparison conditions. Atlas and Kanso use fictional accounts for public evidence; their normal deployments retain the existing user data.
 
