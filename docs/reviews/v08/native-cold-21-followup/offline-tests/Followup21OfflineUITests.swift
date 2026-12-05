@@ -26,10 +26,13 @@ final class Followup21OfflineUITests: XCTestCase {
     func probeExternalNetwork(_ name: String, unavailable: Bool) {
         let expectation = expectation(description: name)
         let config = URLSessionConfiguration.ephemeral
-        config.timeoutIntervalForRequest = 3
-        config.timeoutIntervalForResource = 3
+        config.timeoutIntervalForRequest = unavailable ? 3 : 15
+        config.timeoutIntervalForResource = unavailable ? 3 : 15
         let session = URLSession(configuration: config)
-        let task = session.dataTask(with: URL(string:"https://www.apple.com/")!) { _, response, error in
+        var request = URLRequest(url: URL(string:"https://www.apple.com/")!)
+        request.httpMethod = "HEAD"
+        print("COLD21_OFFLINE_REQUEST method=HEAD unavailable=\(unavailable) timeout=\(config.timeoutIntervalForRequest)")
+        let task = session.dataTask(with: request) { _, response, error in
             print("COLD21_OFFLINE_PROBE \(name) \(Date()) response=\(String(describing: response)) error=\(String(describing: error))")
             if unavailable {
                 XCTAssertNotNil(error, "The actual external connection must fail during this offline action")
@@ -40,7 +43,7 @@ final class Followup21OfflineUITests: XCTestCase {
             expectation.fulfill()
         }
         task.resume()
-        wait(for: [expectation], timeout: 5)
+        wait(for: [expectation], timeout: unavailable ? 5 : 20)
         session.invalidateAndCancel()
     }
     func testShortOfflineSaveReopen() throws {

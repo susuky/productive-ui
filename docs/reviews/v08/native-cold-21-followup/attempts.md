@@ -27,3 +27,9 @@ The correction reveals the actual selected caret before becoming first responder
 ### Online 02 screenshot timing observation
 
 Direct inspection of 13-normal-resumed-caret (5B4BDC67-C1CD-4AA3-AFE4-A1F91CBCD090.png) shows the final line and caret at the panel bottom in the later screenshot. The failed geometry is specifically the begin-editing sample followed by two main-loop turns; it did not include a completed-keyboard event. Both the early failed sample and later native image remain. The next version adds real keyboard-completion observations and the product's selection reveal at that transition. The visibility assertion remains unchanged.
+
+## Offline 02 and 03 — online baseline timeout
+
+Runs 47547847712 (fa36b2b9) and 47549190541 (8fbda880) compiled and installed. Their real HTTPS baseline to https://www.apple.com/ timed out with NSURLError -1001 before the app launched or any route was removed. Native test durations were 21.947 and 10.490 seconds. These attempts establish an infrastructure failure at the online precondition. All original artifacts and logs remain in offline-02 and offline-03.
+
+The next control uses HEAD at the same Apple endpoint and allows 15 seconds for the online baseline. It keeps the positive HTTP success assertion, the three-second disconnected probes, the actual route removal, independent 90-second restoration schedule, original offline input and all write/relaunch/read assertions. No retry or synthetic response is introduced.
