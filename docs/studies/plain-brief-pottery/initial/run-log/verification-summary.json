@@ -1,0 +1,81 @@
+{
+  "at": "2026-12-05T05:21:48.745478+00:00",
+  "outcome": "passed",
+  "first_complete_at": "2026-12-05T05:19:01.587Z",
+  "end_to_end": {
+    "report": "browser-verification.json",
+    "passed": 20,
+    "failures": [],
+    "console_errors": []
+  },
+  "focused": {
+    "report": "follow-up-verification.json",
+    "passed": 5,
+    "note": "Phone time geometry in this earlier focused report predates the final visual repair; final-render-verification.json is the final geometry evidence."
+  },
+  "rendered": {
+    "report": "final-render-verification.json",
+    "states": 9,
+    "outcome": "passed",
+    "normal_time_widths": [
+      156,
+      156
+    ],
+    "enlarged_time_widths": [
+      322,
+      322
+    ]
+  },
+  "desktop_first_frame": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "fully_visible_enrolled": 6,
+    "fully_visible_waiting": 2,
+    "horizontal_overflow_px": 0
+  },
+  "phone_first_frame": {
+    "viewport": [
+      390,
+      844
+    ],
+    "fully_visible_courses": 5,
+    "horizontal_overflow_px": 0
+  },
+  "additional_viewports": [
+    "320px wide",
+    "360x480 short registration",
+    "1024x640 short desktop",
+    "390x844 with 200% root text"
+  ],
+  "actual_downloads": {
+    "csv": {
+      "path": "../evidence/downloads/class-roster.csv",
+      "columns": [
+        "課程",
+        "日期",
+        "開始",
+        "結束",
+        "狀態",
+        "候補順位",
+        "姓名",
+        "電話",
+        "備註"
+      ],
+      "records": 9
+    },
+    "json": {
+      "path": "../evidence/downloads/all-data.json",
+      "round_trip": "Imported via visible file control and confirmation, then Undo verified"
+    }
+  },
+  "historical_failures": [
+    "browser-verification-run1.json",
+    "browser-verification-run2.json",
+    "first-browser-inspection.json",
+    "focus-diagnosis.json"
+  ],
+  "manual_inspection": "First frame, active registration, cancellation/promotion, long content, 320px, short viewport, storage failure and 200% text images inspected. Final corrected normal/200% native time fields inspected as actual images.",
+  "cleanup": "Isolated contexts with no user profile; browser.close in test completion/finally; all captured workers observed completed and drained."
+}

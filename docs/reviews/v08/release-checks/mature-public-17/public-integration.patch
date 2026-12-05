@@ -1,0 +1,255 @@
+--- before/docs/studies/squoosh/index.html
++++ after/docs/studies/squoosh/index.html
+@@ -1,50 +1,79 @@
+ <!doctype html>
+ <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5ef"><link rel="icon" href="../../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../site.css"><link rel="stylesheet" href="study.css"><script src="study.js" defer></script><title>Squoosh Refinement — A Productive UI Design Study</title>
+-<meta name="description" content="A Productive UI study of GoogleChromeLabs Squoosh: preserve the photograph and chosen view, download the current compression result, and recover from an invalid image.">
++<meta name="description" content="Squoosh iteration 11 keeps controls complete at true 2× text while preserving actual compression and the chosen view. Earlier download, feedback and workspace refinements retain their own evidence.">
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/studies/squoosh/">
+ <meta name="robots" content="index,follow,max-image-preview:large">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="Productive UI">
+ <meta property="og:title" content="Squoosh Refinement — A Productive UI Design Study">
+-<meta property="og:description" content="A Productive UI study of GoogleChromeLabs Squoosh: preserve the photograph and chosen view, download the current compression result, and recover from an invalid image.">
++<meta property="og:description" content="Squoosh iteration 11 keeps controls complete at true 2× text while preserving actual compression and the chosen view. Earlier download, feedback and workspace refinements retain their own evidence.">
+ <meta property="og:url" content="https://susuky.github.io/productive-ui/studies/squoosh/">
+ <meta property="og:image" content="https://susuky.github.io/productive-ui/assets/social.png">
+ <meta property="og:image:alt" content="Productive UI: distinctive working interfaces and a UI/UX design engineer skill">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="Squoosh Refinement — A Productive UI Design Study">
+-<meta name="twitter:description" content="A Productive UI study of GoogleChromeLabs Squoosh: preserve the photograph and chosen view, download the current compression result, and recover from an invalid image.">
++<meta name="twitter:description" content="Squoosh iteration 11 keeps controls complete at true 2× text while preserving actual compression and the chosen view. Earlier download, feedback and workspace refinements retain their own evidence.">
+ <meta name="twitter:image" content="https://susuky.github.io/productive-ui/assets/social.png">
+-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://susuky.github.io/productive-ui/studies/squoosh/#page","name":"Squoosh Refinement — A Productive UI Design Study","description":"A Productive UI study of GoogleChromeLabs Squoosh: preserve the photograph and chosen view, download the current compression result, and recover from an invalid image.","url":"https://susuky.github.io/productive-ui/studies/squoosh/","inLanguage":"en","about":{"@id":"https://susuky.github.io/productive-ui/#software","@type":"SoftwareSourceCode","name":"Productive UI","url":"https://susuky.github.io/productive-ui/"}}</script>
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://susuky.github.io/productive-ui/studies/squoosh/#page","name":"Squoosh Refinement — A Productive UI Design Study","description":"Squoosh iteration 11 keeps controls complete at true 2× text while preserving actual compression and the chosen view. Earlier download, feedback and workspace refinements retain their own evidence.","url":"https://susuky.github.io/productive-ui/studies/squoosh/","inLanguage":"en","about":{"@id":"https://susuky.github.io/productive-ui/#software","@type":"SoftwareSourceCode","name":"Productive UI","url":"https://susuky.github.io/productive-ui/"}}</script>
++<style>
++.study-hero>*,.source-content>*,.decisions>*,.study-bar>*{min-width:0}
++.study-hero h1,.source-content h2,.decisions h2{overflow-wrap:anywhere}
++.study-bar{flex-wrap:wrap}.continuity-study .study-bar h2{display:block}
++.study-bar>a,.source-links a{overflow-wrap:anywhere}
++.study-controls .device-select{width:auto;max-width:100%;min-width:0}
++.proof-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:28px 0;font-size:14px;line-height:1.6}
++.proof-table caption{text-align:left;font-weight:650;margin-bottom:12px}
++.proof-table th,.proof-table td{text-align:left;vertical-align:top;border-bottom:1px solid #cfd9c7;padding:12px 14px;overflow-wrap:anywhere}
++.proof-table th{font-weight:600}.proof-table td{font-variant-numeric:tabular-nums}
++.output-proof th:first-child{width:44%}
++@media(max-width:760px){
++.site-header{height:auto;min-height:62px;flex-wrap:wrap;padding-block:12px;gap:12px}
++.site-header nav{flex-wrap:wrap}.continuity-study .study-bar{display:block}
++.continuity-study .study-bar h2{margin-bottom:12px}
++.study-controls .device-select{width:auto;max-width:100%;min-width:0;flex:1 1 10rem}
++.study-controls .device-switch{flex-wrap:wrap;max-width:100%}
++.proof-table{font-size:13px}.proof-table th,.proof-table td{padding:10px 5px}
++}
++@media(max-width:600px){.continuity-pair{grid-template-columns:minmax(0,1fr)}}
++</style>
+ </head>
+ <body><a class="skip" href="#main">Skip to content</a>
+-<header class="site-header wrap"><a class="brand" href="../../" aria-label="Productive UI home"><img src="../../assets/mark.svg" width="28" height="28" alt="">productive<span>ui</span></a><nav aria-label="Main navigation"><a href="../../#work">The work</a><a href="https://github.com/susuky/productive-ui/tree/main/docs/studies/squoosh/v08/iteration-10">Source ↗</a></nav></header>
++<header class="site-header wrap"><a class="brand" href="../../" aria-label="Productive UI home"><img src="../../assets/mark.svg" width="28" height="28" alt="">productive<span>ui</span></a><nav aria-label="Main navigation"><a href="../../#work">The work</a><a href="https://github.com/susuky/productive-ui/tree/main/docs/studies/squoosh/v08/iteration-11">Source ↗</a></nav></header>
+ <main id="main">
+-<section class="study-hero wrap"><div><a class="back" href="../../#work">← Back to the work</a><p class="kicker">SQUOOSH / KEEP REFINING</p><h1>Room for the<br>whole <em>picture.</em></h1><p class="lead">Keep the photograph.<br>Download the edit you made.</p></div><div class="hero-proof"><div class="big-number">0</div><p>Old files downloaded during five rapid edits.<br>The current result becomes available when ready.</p><a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v08/iteration-10/README.md">Read the current study ↗</a></div></section>
++<section class="study-hero wrap"><div><a class="back" href="../../#work">← Back to the work</a><p class="kicker">SQUOOSH / ITERATION 11</p><h1>Room for the<br>whole <em>picture.</em></h1><p class="lead">Keep the photograph.<br>Reach every control at twice the text.</p></div><div class="hero-proof"><div class="big-number">44</div><p>Pixels of visible width for each Download and View target at true 2× text.<br>390 × 844 · iteration 11.</p><a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v08/iteration-11/README.md">Read the current study ↗</a></div></section>
++<section class="wrap continuity-study current-refinement" aria-labelledby="current-text-title">
++<div class="study-bar"><h2 id="current-text-title">Iteration 11 · Complete controls at twice the text.</h2><a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v08/iteration-11/README.md">Current source and replay ↗</a></div>
++<div class="continuity-pair"><figure><a href="../../assets/squoosh-11-before-2x.png"><img src="../../assets/squoosh-11-before-2x.png" width="390" height="844" alt="Iteration 10 at 390 by 844 with true double-sized text: only 23 of the Download target's 44 pixels and 10 of the View target's 44 pixels remain visible in width"></a><figcaption>Iteration 10 · Download and View extend past the viewport.</figcaption></figure><figure><a href="../../assets/squoosh-11-after-2x.png"><img src="../../assets/squoosh-11-after-2x.png" width="390" height="844" alt="Iteration 11 at the same 390 by 844 viewport and true double-sized text: Download and View retain their full 44 pixel width"></a><figcaption>Iteration 11 · Both complete 44 px targets stay in reach.</figcaption></figure></div>
++<table class="proof-table"><caption>390 × 844 · same graphic, settings and independent 2× text</caption><thead><tr><th>Control width</th><th>Iteration 10<br>full / visible</th><th>Iteration 11<br>full / visible</th></tr></thead><tbody><tr><th>Download</th><td>44 / 23 px</td><td>44 / 44 px</td></tr><tr><th>View options</th><td>44 / 10 px</td><td>44 / 44 px</td></tr></tbody></table>
++<p>Every current computed font size was snapshotted before being doubled in absolute pixels; page zoom stayed unchanged. At <strong>390 × 844, 320 × 568 and 390 × 480</strong>, all required candidate controls and open-menu actions reached <strong>25/25</strong> pointer samples at their operated positions. The format select was focused and changed, actual files downloaded, and Close returned to upload. Full and visible bounds are recorded separately from reachability.</p>
++<table class="proof-table output-proof"><caption>Iteration 11 · actual compression results</caption><thead><tr><th>Input and output</th><th>Actual download</th><th>Decoded result</th></tr></thead><tbody><tr><th>Personal skyline → WebP<br>quality 65 · effort 4</th><td>48,004 bytes</td><td>900 × 600</td></tr><tr><th>Transparent graphic → WebP<br>quality 65</th><td>3,862 bytes</td><td>360 × 270 RGBA<br>corner alpha 0</td></tr><tr><th>Same graphic → Browser PNG</th><td>17,648 bytes</td><td>360 × 270 RGBA<br>corner alpha 0</td></tr></tbody></table>
++<p>Manual 100% zoom, pan, the 35% divider, Pixelated and Light stayed unchanged after collapsing and reopening Edit; both camera records were exactly equal. The Light background now keeps Close visible. <a href="v08/iteration-11/verification.json">Inspect the iteration 11 verification index</a> or <a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/reproduce-11/README.md">rebuild it from the pinned upstream with one cumulative patch</a>.</p>
++</section>
+ <section class="wrap continuity-study" aria-labelledby="current-download-title">
+-<div class="study-bar"><h2 id="current-download-title">The file follows your settings.</h2><a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v08/iteration-10/README.md">Current source and replay ↗</a></div>
++<div class="study-bar"><h2 id="current-download-title">Iteration 10 · The file follows your settings.</h2><a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v08/iteration-10/README.md">Iteration 10 source and replay ↗</a></div>
+ <div class="continuity-pair"><figure><a href="v08/iteration-10/19-final-immediate-q35-updating.jpg"><img src="v08/iteration-10/19-final-immediate-q35-updating.jpg" width="1440" height="900" alt="Quality 35 is selected and the existing download row immediately shows Updating"></a><figcaption>While encoding · the previous file is unavailable.</figcaption></figure><figure><a href="v08/iteration-10/20-final-q35-ready.jpg"><img src="v08/iteration-10/20-final-q35-ready.jpg" width="1440" height="900" alt="The completed quality 35 WebP is available in the same download row"></a><figcaption>Ready · the actual 66,646-byte WebP.</figcaption></figure></div>
+-<p>Changing WebP quality from 65 to 35 previously left the old 102,186-byte file available. The current replay clicked after 24.8 ms: no old download occurred. The completed 1280 × 857 result was 66,646 bytes. Five rapid size and quality edits also produced zero pending downloads.</p>
++<p>Changing WebP quality from 65 to 35 previously left the old 102,186-byte file available. The iteration 10 replay clicked after 24.8 ms: no old download occurred. The completed 1280 × 857 result was 66,646 bytes. Five rapid size and quality edits also produced zero pending downloads.</p>
+ <p>A failed image offers Choose image in place. A failed replacement keeps the existing photograph and its chosen zoom; a valid selection clears the error. <a href="v08/iteration-10/final-recovery-proof.json">Inspect the actual recovery and downloaded file.</a></p>
+ </section>
+ <section class="visual-study wrap" aria-labelledby="comparison-title">
+-<div class="study-bar"><h2 id="comparison-title">Earlier control layout, across screen sizes.</h2><div class="study-controls"><select id="study-viewport" class="device-select" aria-label="Viewport and text size"><option value="desktop-100">1440×900 ·100%</option><option value="desktop-200">1440×900 ·200%</option><option value="phone-100">390×640 ·100%</option><option value="phone-200">390×640 ·200%</option><option value="narrow-100">320×568 ·100%</option><option value="narrow-200">320×568 ·200%</option><option value="shortWide-100">390×400 ·100%</option><option value="shortWide-200">390×400 ·200%</option><option value="short-100">320×360 ·100%</option><option value="short-200">320×360 ·200%</option></select><div class="device-switch" role="group" aria-label="Version"><button type="button" data-phase="before" aria-pressed="false">Before</button><button type="button" data-phase="refined" aria-pressed="true">After</button></div></div></div>
+-<figure class="single-comparison" id="comparison-grid" data-device="short"><a id="study-image-link" href="v08/iteration-9/screens/matched-after-320x360-text100.png" target="_blank" rel="noopener" aria-label="Open full-size Squoosh capture"><img id="study-image" src="v08/iteration-9/screens/matched-after-320x360-text100.png" width="320" height="360" alt="Refined Squoosh keeps the photograph visible with enlarged quality controls and both downloads on a short phone"></a></figure>
++<div class="study-bar"><h2 id="comparison-title">Iterations 8 → 9 · The earlier control layout.</h2><div class="study-controls"><select id="study-viewport" class="device-select" aria-label="Viewport and text size"><option value="desktop-100">1440×900 ·100%</option><option value="desktop-200">1440×900 ·200%</option><option value="phone-100">390×640 ·100%</option><option value="phone-200">390×640 ·200%</option><option value="narrow-100">320×568 ·100%</option><option value="narrow-200">320×568 ·200%</option><option value="shortWide-100">390×400 ·100%</option><option value="shortWide-200">390×400 ·200%</option><option value="short-100">320×360 ·100%</option><option value="short-200">320×360 ·200%</option></select><div class="device-switch" role="group" aria-label="Version"><button type="button" data-phase="before" aria-pressed="false">Before</button><button type="button" data-phase="refined" aria-pressed="true">After</button></div></div></div>
++<figure class="single-comparison" id="comparison-grid" data-device="short"><a id="study-image-link" href="v08/iteration-9/screens/matched-after-320x360-text100.png" target="_blank" rel="noopener" aria-label="Open full-size Squoosh capture"><img id="study-image" aria-describedby="capture" src="v08/iteration-9/screens/matched-after-320x360-text100.png" width="320" height="360" alt="Refined Squoosh keeps the photograph visible with enlarged quality controls and both downloads on a short phone"></a></figure>
+ <p class="capture" id="capture">320 × 360 · 100% text · Iteration 9 · Same Large photo, AVIF quality 50, Resize 800 × 536 and automatic Fit.</p>
+ </section>
+ <section class="wrap continuity-study" aria-labelledby="enlarged-title">
+-<div class="study-bar"><h2 id="enlarged-title">Twice the text. Both downloads in reach.</h2><a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v08/iteration-9/README.md">Earlier control refinement ↗</a></div>
++<div class="study-bar"><h2 id="enlarged-title">Iteration 9 · Both downloads in reach.</h2><a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v08/iteration-9/README.md">Earlier control refinement ↗</a></div>
+ <div class="continuity-pair"><figure><img src="v08/iteration-9/screens/matched-before-320x360-text200.png" width="320" height="360" alt="Before: enlarged controls push the bottom of both download targets outside the short viewport"><figcaption>Iteration 8 · downloads extend below the window</figcaption></figure><figure><img src="v08/iteration-9/screens/matched-after-320x360-text200.png" width="320" height="360" alt="After: the same enlarged text leaves both 44 pixel download targets fully visible and AVIF readable"><figcaption>Iteration 9 · both complete targets remain visible</figcaption></figure></div>
+ <p>The same 320 × 360 viewport and actual 200% text. AVIF Quality leads the form; the codec label fits its native control. The real output remains 800 × 536 at 35,484 bytes.</p>
+ </section>
+ <section class="wrap continuity-study" aria-labelledby="feedback-title">
+-<div class="study-bar"><h2 id="feedback-title">Feedback keeps the controls in reach.</h2><a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v08/iteration-8/README.md">Earlier feedback refinement ↗</a></div>
+-<div class="continuity-pair"><figure><img src="../../reviews/v08/squoosh-iteration-8/screens/before-390x400-copy-toast.png" width="390" height="400" alt="Before: copy feedback overlaps an output download on the short phone"><figcaption>Before · feedback covers a download</figcaption></figure><figure><img src="../../reviews/v08/squoosh-iteration-8/screens/after-390x400-copy-toast.png" width="390" height="400" alt="After: copy feedback clears Fit and both downloads while Undo remains available"><figcaption>After · Fit, Undo and both downloads remain usable</figcaption></figure></div>
++<div class="study-bar"><h2 id="feedback-title">Iteration 8 · Feedback clears the controls.</h2><a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v08/iteration-8/README.md">Earlier feedback refinement ↗</a></div>
++<div class="continuity-pair"><figure><img src="../../reviews/v08/squoosh-iteration-8/screens/before-390x400-copy-toast.png" width="390" height="400" alt="Before: copy feedback overlaps an output download on the short phone"><figcaption>Iteration 8 baseline · feedback covers a download</figcaption></figure><figure><img src="../../reviews/v08/squoosh-iteration-8/screens/after-390x400-copy-toast.png" width="390" height="400" alt="After: copy feedback clears Fit and both downloads while Undo remains available"><figcaption>Iteration 8 result · Fit, Undo and both downloads remain usable</figcaption></figure></div>
+ <p>The same copy action and image at 390 × 400. Phone quality targets grow to 44 px within their existing row. Edit, Resize, unlocked dimensions and the chosen zoom survive desktop and phone transitions.</p>
+ </section>
+ <section class="wrap continuity-study" aria-labelledby="short-edit-title">
+-<div class="study-bar"><h2 id="short-edit-title">More image in the same short window.</h2><a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v08/iteration-7/README.md">Earlier workspace refinement ↗</a></div>
++<div class="study-bar"><h2 id="short-edit-title">Iteration 7 · More image in a short window.</h2><a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v08/iteration-7/README.md">Earlier workspace refinement ↗</a></div>
+ <p class="lead">A shorter window.<br>Room to finish the edit.</p>
+-<div class="continuity-pair"><figure><img src="v08/iteration-7/before-390x400-resize.jpg" width="390" height="400" alt="Before: the open settings leave an 83.7 by 56 pixel photograph"><figcaption>Before · 83.7 × 56 px photograph</figcaption></figure><figure><img src="v08/iteration-7/after-390x400-resize.jpg" width="390" height="400" alt="After: a 262.9 by 176 pixel photograph remains above the size inputs and paired output bars"><figcaption>After · 262.9 × 176 px photograph</figcaption></figure></div>
++<div class="continuity-pair"><figure><img src="v08/iteration-7/before-390x400-resize.jpg" width="390" height="400" alt="Before: the open settings leave an 83.7 by 56 pixel photograph"><figcaption>Iteration 6 · 83.7 × 56 px photograph</figcaption></figure><figure><img src="v08/iteration-7/after-390x400-resize.jpg" width="390" height="400" alt="After: a 262.9 by 176 pixel photograph remains above the size inputs and paired output bars"><figcaption>Iteration 7 · 262.9 × 176 px photograph</figcaption></figure></div>
+ <p>Both Width and Height are 44 px inputs. WebP Quality stays editable; both output sizes and downloads share the existing footer. The actual 1280 × 857 WebP downloads and decodes correctly.</p>
+ </section>
+ <section class="decisions wrap"><h2>Keep the picture<br>in the decision.</h2><div>
+@@ -55,16 +84,18 @@
+ </div></section>
+ <section class="source-band"><div class="wrap source-content"><div><p class="kicker">AN EXCELLENT TOOL, REFINED AGAIN</p><h2>Its familiar canvas.<br><em>More room to inspect.</em></h2><p>The same photograph, viewport, format and quality show the gain. Original builds, earlier failed attempts, source changes and real downloaded files remain available.</p></div><div class="source-links">
+ <a href="https://squoosh.app/">Open upstream Squoosh <span>↗</span></a>
+-<a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v08/iteration-9/upstream-to-iteration-9.patch">Apply the base through iteration 9 <span>↗</span></a>
+-<a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v08/iteration-10/README.md">Build the current download and recovery refinement <span>↗</span></a>
+-<a href="v08/iteration-10/final-download-proof.json">Read the actual download replay <span>↗</span></a>
+-<a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v08/iteration-10/serve.py">Serve the current build <span>↗</span></a>
++<a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/reproduce-11/README.md">Rebuild iteration 11 from upstream <span>↗</span></a>
++<a href="reproduce-11/from-upstream.patch" download>Download the cumulative iteration 11 patch <span>↓</span></a>
++<a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v08/iteration-11/README.md">Read the current source and replay <span>↗</span></a>
++<a href="v08/iteration-11/verification.json">Inspect iteration 11 verification <span>↗</span></a>
++<a href="v08/iteration-10/final-download-proof.json">Revisit iteration 10's rapid-download replay <span>↗</span></a>
+ <a href="https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/README.md">Read the independent reviews <span>↗</span></a>
+ </div></div></section>
+ <section class="method wrap"><details><summary>Source, comparison conditions and licence</summary>
++<p>Iteration 11 adds six CSS refinements to keep intrinsic controls complete at true 2× text and make Close visible on Light. Codec, readiness and state logic stay unchanged from iteration 10. The <a href="reproduce-11/verification.json">cumulative patch accepted a clean upstream worktree and built successfully</a>; its build entry is <a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/reproduce-11/README.md">reproduce-11</a>.</p>
+ <p>Actual builds of GoogleChromeLabs/Squoosh at upstream revision <code>e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3</code>, with the preceding refinements applied. The retained control-layout comparison is iteration 8 → 9: the same Large photo, AVIF quality 50, Resize 800 × 536 and automatic Fit. Ten matched pairs cover five viewports at normal and actual 200% text.</p>
+ <p>In those ten recorded layout states, both 44 px downloads are fully visible and their centers are clickable. The real JPEG, WebP and AVIF outputs match the preceding build at 800 × 536. Deliberate pan/zoom survives five viewport changes; keyboard Fit restores automatic framing. The preceding iteration 8 retains its own 59 checks, six downloads and portrait/offline evidence in its linked report.</p>
+-<p>The earlier workspace comparison below remains iteration 6 → 7. At 320 × 360 its fitted photo grows from 47.8 × 32.0 to 203.2 × 136.0 px; its original twelve pairs and thirteen behavior checks remain available in the <a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v08/iteration-7/README.md">iteration 7 record</a>.</p>
++<p>The earlier workspace comparison remains iteration 6 → 7. At 320 × 360 its fitted photo grows from 47.8 × 32.0 to 203.2 × 136.0 px; its original twelve pairs and thirteen behavior checks remain available in the <a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v08/iteration-7/README.md">iteration 7 record</a>.</p>
+ <p>Earlier automatic-fit study: <a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v08/iteration-4/README.md">1 → 0 Fit actions after loading</a>. Previous studies: <a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v07/README.md">Fit, comparison and keyboard settings</a> · <a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/squoosh/v08/README.md">Fit through viewport changes</a>.</p>
+ <p><a href="https://github.com/GoogleChromeLabs/squoosh">Upstream source</a> · <a href="v07/UPSTREAM-LICENSE.txt">Apache-2.0 licence</a> · <a href="v07/ATTRIBUTION.txt">Photo and codec attribution</a> · <a href="specimen.png">Technical fixture</a></p>
+ </details></section><section class="wrap continuity-study" aria-labelledby="continuity-title">
+--- before/docs/studies/squoosh/README.md
++++ after/docs/studies/squoosh/README.md
+@@ -1,13 +1,57 @@
+-# Squoosh: make image comparison easier without replacing the design
++# Squoosh: keep the picture and every control in reach
+ 
+-## Current: iteration 7
++## Current: iteration 11
+ 
+-[The current refinement](v08/iteration-7/README.md) keeps a useful photograph visible while editing on a short phone. At **320 × 360**, the actual image grows from **47.8 × 32.0** to **203.2 × 136.0 px** with both 44 px size inputs and both downloads reachable. At **390 × 400**, it grows from **83.7 × 56.0** to **262.9 × 176.0 px**.
++[Iteration 11 source and replay](v08/iteration-11/README.md) keeps intrinsic controls complete at **true independent 2× text**, and makes Close visible on the Light background. Six CSS files change. Its compression, current-output readiness and camera behavior continue from the preceding build.
++
++[Rebuild iteration 11 from the pinned upstream](reproduce-11/README.md) with the [single cumulative patch](reproduce-11/from-upstream.patch). A clean upstream worktree accepted that patch and built successfully; [the reproduction record](reproduce-11/verification.json) preserves the result.
++
++### Same viewport, real text enlargement
++
++Every current element's computed font size, including html, is snapshotted before applying its original absolute px value times two. Page zoom stays unchanged. The same graphic, settings and **390 × 844** viewport give this comparison:
++
++| Control width | Iteration 10: full / visible | Iteration 11: full / visible |
++| --- | ---: | ---: |
++| Download | 44 / 23 px | 44 / 44 px |
++| View options | 44 / 10 px | 44 / 44 px |
++
++| Iteration 10 | Iteration 11 |
++| --- | --- |
++| ![Iteration 10 at true 2× text](../../assets/squoosh-11-before-2x.png) | ![Iteration 11 at true 2× text](../../assets/squoosh-11-after-2x.png) |
++
++At **390 × 844, 320 × 568 and 390 × 480**, required candidate controls and open-menu actions reached **25/25** sampled points at their operated positions. The actual format select focused and changed, both files downloaded, and Close returned to upload. Full/clipped bounds and pointer reachability are recorded separately in the frozen iteration 11 report.
++
++### Actual iteration 11 output and view continuity
++
++| Exercised output | Actual file |
++| --- | --- |
++| Personal 1800 × 1200 skyline → 900 × 600 WebP, quality 65, effort 4 | 48,004 bytes; decoded 900 × 600 WebP |
++| Transparent graphic → 360 × 270 WebP, quality 65 | 3,862 bytes; RGBA, corner alpha 0 |
++| Same graphic → Browser PNG | 17,648 bytes; 360 × 270 RGBA, corner alpha 0 |
++
++Manual **100% zoom, pan, 35% divider, Pixelated and Light** were retained through collapsing and reopening Edit. Controls and both camera records were exactly equal before and after. The [iteration 11 report](v08/iteration-11/README.md) links the actual downloads, control matrix and matched screenshots.
++
++## Iteration 10: current-result download and image recovery
++
++The [iteration 10 replay](v08/iteration-10/README.md) changed WebP quality from 65 to 35 and clicked after **24.8 ms**: zero old files downloaded. The completed **1280 × 857 WebP was 66,646 bytes**; the previous 102,186-byte result was unavailable while updating. Five rapid size/quality edits produced zero pending downloads. Failed input and replacement recovery retain their [own proof](v08/iteration-10/final-recovery-proof.json) and [download record](v08/iteration-10/final-download-proof.json).
++
++## Iteration 9: enlarged controls on short phones
++
++[Iteration 9](v08/iteration-9/README.md) retains its matched iteration 8 → 9 control-layout comparison. At **320 × 360 with actual 200% text**, both 44 px downloads stay visible and AVIF remains readable. The actual output is **800 × 536, 35,484 bytes**. Ten matched states across five viewports retain their original conditions.
++
++## Iteration 8: feedback and state continuity
++
++[Iteration 8](v08/iteration-8/README.md) keeps copy feedback clear of Fit and the downloads on a **390 × 400** phone. Quality targets grow to 44 px within their existing row. Edit, Resize, unlocked dimensions and the chosen zoom survive viewport transitions. Its own checks, downloads and offline evidence remain in that version's report.
++
++## Iteration 7: more photograph while editing
++
++[Iteration 7](v08/iteration-7/README.md) keeps a useful photograph visible while editing on a short phone. At **320 × 360**, the actual image grows from **47.8 × 32.0** to **203.2 × 136.0 px** with both 44 px size inputs and both downloads reachable. At **390 × 400**, it grows from **83.7 × 56.0** to **262.9 × 176.0 px**.
+ 
+ The first-install offline notice overlaps no sample labels. **13 behavior checks**, **12 audited states with zero findings**, actual decoded WebP downloads, manual camera preservation and unlocked-aspect resize transitions pass. [Twelve matched pairs](v08/iteration-7/comparison.json) and failed candidates remain available.
+ 
+-Earlier iteration records follow; their original measurements and judgments remain unchanged.
++Each iteration retains its own inputs, measurements and judgments. Iteration 11 adds no new review score.
+ 
++## Original comparison study · Productive UI v0.6.0
+ 
+ [Upstream application](https://squoosh.app/) · [Upstream source](https://github.com/GoogleChromeLabs/squoosh) · [Applied patch](refinement.patch) · [Browser results](evidence/results.json) · [Repeatable test](verify.mjs)
+ 
+--- before/docs/studies/editable-diagram/index.html
++++ after/docs/studies/editable-diagram/index.html
+@@ -13,35 +13,55 @@
+ <meta property="og:title" content="Editable Architecture Diagrams with Productive UI">
+ <meta property="og:description" content="A document-reader architecture with two readable flows, 14 bound arrows, an editable Excalidraw file and an SVG for a README.">
+ <meta property="og:url" content="https://susuky.github.io/productive-ui/studies/editable-diagram/">
+-<meta property="og:image" content="https://susuky.github.io/productive-ui/studies/editable-diagram/refinement-2/output/diagram.png">
++<meta property="og:image" content="https://susuky.github.io/productive-ui/assets/diagram-3/diagram.png">
+ <meta property="og:image:alt" content="Document Reader architecture with separate PDF ingestion and question-answer paths">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="Editable Architecture Diagrams with Productive UI">
+ <meta name="twitter:description" content="An ordinary request, a native editable diagram and actual import-edit-save-reload evidence.">
+-<meta name="twitter:image" content="https://susuky.github.io/productive-ui/studies/editable-diagram/refinement-2/output/diagram.png">
++<meta name="twitter:image" content="https://susuky.github.io/productive-ui/assets/diagram-3/diagram.png">
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://susuky.github.io/productive-ui/studies/editable-diagram/#page","name":"Editable Architecture Diagrams with Productive UI","url":"https://susuky.github.io/productive-ui/studies/editable-diagram/","description":"A fresh-context ordinary-request study with editable Excalidraw, SVG, browser preview and native editing evidence.","inLanguage":"en","about":{"@id":"https://susuky.github.io/productive-ui/#software","@type":"SoftwareSourceCode","name":"Productive UI","url":"https://susuky.github.io/productive-ui/"}}</script>
+ <style>
+ .diagram-figure{margin:28px 0}.diagram-figure img{display:block;width:100%;height:auto;border:1px solid #c7cebf}.diagram-figure figcaption{font-size:13px;color:#526448;margin-top:10px}.diagram-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin:20px 0}.diagram-links a{display:inline-flex;align-items:center;min-height:44px}.diagram-brief{margin:24px 0;padding:18px 22px;background:#eeede4;border-left:3px solid #a74630}.diagram-brief p{margin:0}.native-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}.native-pair figure{margin:0}.native-pair img{width:100%;height:auto;border:1px solid #c7cebf}.native-pair figcaption{font-size:13px;color:#526448;margin-top:8px}@media(max-width:600px){.reference h1{font-size:42px}.diagram-brief{padding:14px}.native-pair{grid-template-columns:1fr}.diagram-links{gap:4px 18px}}
++.ref-header{flex-wrap:wrap}.ref-header nav{flex-wrap:wrap;white-space:normal}
++.ref-main,.native-pair>figure{min-width:0}.reference h1,.reference h2{overflow-wrap:anywhere}
++.ref-actions>a,.diagram-links>a{max-width:100%;overflow-wrap:anywhere}
++.native-proof,.ref-main section>table{width:100%;table-layout:fixed;border-collapse:collapse;margin:24px 0;font-size:14px}
++.native-proof caption{text-align:left;font-weight:650;margin-bottom:10px}
++.native-proof th,.native-proof td,.ref-main section>table th,.ref-main section>table td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #c7cebf;overflow-wrap:anywhere}
++.previous-native summary{min-height:44px;padding-block:10px;cursor:pointer}.previous-native .native-pair{margin-top:16px}
++@media(max-width:600px){.ref-header{padding-block:12px}.ref-actions{gap:12px 18px}.native-proof,.ref-main section>table{font-size:13px}.native-proof th,.native-proof td,.ref-main section>table th,.ref-main section>table td{padding:10px 6px}}
++
+ </style></head>
+ <body class="reference"><a class="skip" href="#main">Skip to content</a>
+ <header class="ref-header wrap"><a class="brand" href="../../" aria-label="Productive UI home"><img src="../../assets/mark.svg" width="27" height="27" alt="">productive<span>ui</span></a><nav aria-label="Main navigation"><a href="../../evidence/">Evidence</a><a href="../../install/">Install</a></nav></header>
+ <main class="ref-main wrap" id="main">
+-<p class="ref-kicker">Editable architecture · original request and refinement</p>
++<p class="ref-kicker">Editable architecture · refinement 3</p>
+ <h1>From PDF<br>to <em>cited answer.</em></h1>
+-<p class="ref-lead">An ordinary request led to the composition and first files. The current refinement reads clearly at README width and stays editable when connected components move.</p>
+-<div class="ref-actions"><a class="primary" href="refinement-2/output/">Explore the diagram</a><a href="refinement-2/output/document-reader.excalidraw" download>Excalidraw</a><a href="refinement-2/output/document-reader.svg" download>SVG</a></div>
+-<figure class="diagram-figure"><a href="refinement-2/output/" aria-label="Open the interactive Document Reader architecture"><img src="refinement-2/output/document-reader.svg" width="1000" height="1180" alt="Google sign-in and the web app connect to one API. A teal route stores metadata and PDFs, queues parsing and builds a search index. A violet route retrieves passages, requests an LLM answer and links to original source pages."></a><figcaption>Two flow views share the same components. At 680 px wide, relationship text is 14.96 px and component titles are 17.68 px.</figcaption></figure>
++<p class="ref-lead">An ordinary request led to the composition and first files. The current refinement names the shared services and puts native download beside the official editor.</p>
++<div class="ref-actions"><a class="primary" href="refinement-3/output/">Explore the diagram</a><a href="refinement-3/output/document-reader.excalidraw" download>Excalidraw</a><a href="refinement-3/output/document-reader.svg" download>SVG</a></div>
++<figure class="diagram-figure"><a href="refinement-3/output/" aria-label="Open the interactive Document Reader architecture"><img src="refinement-3/output/document-reader.svg" width="1000" height="1180" alt="Google sign-in and the web app connect to one API. A teal route stores metadata and PDFs, queues parsing and builds a search index. A violet route retrieves passages, requests an LLM answer and links to original source pages."></a><figcaption>Refinement 3 · “Ask &amp; cite · same API, web app &amp; index” identifies the shared services inside the exported diagram.</figcaption></figure>
+ <section><h2>The request chose the task. The agent chose the design.</h2>
+ <blockquote class="diagram-brief"><p>Use Productive UI to create a clear, polished architecture diagram for a small document-reading app. Readers sign in with Google, upload PDFs, search their library and ask questions about a selected document. The web app calls an API. The API stores document metadata in PostgreSQL and the original PDF in object storage, then queues a parsing job. A worker reads the PDF, extracts text and updates the search index. Questions retrieve matching passages and ask an LLM for an answer with links back to the source pages. Keep the original file and quoted source pages recognizable in the diagram. I have no design background; choose the composition and visual style. Deliver an editable Excalidraw file, an SVG suitable for the README, and a browser preview.</p></blockquote>
+ <p>The builder compared two rendered compositions, then chose the shared-API layout. The browser preview highlights Upload PDF and Ask a question. Phones use a readable sequence of the same services and relationships.</p>
+ <div class="diagram-links"><a href="current-input/temporary/composition-thumbnails.png">Compare the compositions</a><a href="current-input/TASK.md">Exact task</a><a href="https://github.com/susuky/productive-ui/tree/main/docs/studies/editable-diagram/current-input/input/productive-ui">Frozen input skill</a></div>
+ </section>
+-<section><h2>Read it in a README. Edit it next month.</h2>
+-<p>The current composition uses <strong>14 drawn instances for 11 components, with 14 bound arrows</strong>. Separate ingestion and question flows keep the return paths short. The original PDF and its cited source pages remain recognizable.</p>
+-<p>The native scene opens fully at 100% in Excalidraw. Worker was renamed <strong>PDF worker</strong>, moved <strong>35 right and 30 up</strong>, saved and reopened in a fresh browser context. Its connected arrows and labels followed. The edited file was also exported through the editor's normal SVG action.</p>
+-<div class="native-pair"><figure><a href="refinement-2/evidence/05-native-final-first-import.jpg"><img src="refinement-2/evidence/05-native-final-first-import.jpg" alt="The complete current drawing on its first native import at 100 percent" loading="lazy"></a><figcaption>Complete on the first native import.</figcaption></figure><figure><a href="refinement-2/evidence/07-native-edited-reopened.jpg"><img src="refinement-2/evidence/07-native-edited-reopened.jpg" alt="PDF worker edited, moved, saved and reopened in a fresh Excalidraw context" loading="lazy"></a><figcaption>Edited, moved, saved and reopened.</figcaption></figure></div>
+-<div class="diagram-links"><a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/editable-diagram/refinement-2/README.md">Current source and matched views</a><a href="refinement-2/evidence/native-edit-proof.json">Actual native edit</a><a href="refinement-2/evidence/downloads/native-reopened-saved.excalidraw" download>Reopened saved file</a><a href="refinement-2/evidence/downloads/document-reader-edited.svg" download>Native SVG export</a></div>
+-<p>The original ordinary delivery contains 87 elements and 12 arrows. Its first native check used a one-pixel move; later independent operation exposed detached labels during a larger move. The first refinement added native bindings. This second refinement makes the final diagram legible at its actual README size and complete on first import. <a href="current-input/output/">Open the original delivery</a> or <a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/editable-diagram/refinement-1/README.md">the first binding refinement</a>.</p>
++<section><h2>Shared services. An editable next session.</h2>
++<p>The current composition uses <strong>14 drawn instances for 11 components, with 14 arrows and 14 bound arrow labels</strong>. Its <strong>79 native elements</strong> retain the two-flow layout. The second heading, <strong>“Ask &amp; cite · same API, web app &amp; index”</strong>, explains the repeated instances in both the preview and the exported SVG. Selecting Ask fades the Upload Requests edge with the ingestion API.</p>
++<p>Open the preview’s <strong>Excalidraw</strong> menu, choose <strong>Download file</strong>, then <strong>Open editor ↗</strong> to reach the <a href="https://excalidraw.com/" target="_blank" rel="noopener">official Excalidraw editor</a>. Open the downloaded file there, edit it, and use Save to file for the next session. Both actions share the existing header entry.</p>
++<p>Refinement 3 used that actual download and the official file-picker workflow. <strong>Worker → PDF extractor</strong> was edited through the native text UI. <strong>Google moved 80 px right and 20 px up</strong>, with its grouped labels and attached authentication connection. The saved file reopened in a fresh browser context with the new text, moved group and connections preserved.</p>
++<div class="native-pair"><figure><a href="../../assets/diagram-3/native-imported.png"><img src="../../assets/diagram-3/native-imported.png" alt="Refinement 3 actual native download imported into the official Excalidraw editor" loading="lazy"></a><figcaption>Refinement 3 · actual downloaded file, imported.</figcaption></figure><figure><a href="../../assets/diagram-3/native-reopened.png"><img src="../../assets/diagram-3/native-reopened.png" alt="PDF extractor text and the moved Google group preserved after saving and reopening refinement 3 in a fresh official editor context" loading="lazy"></a><figcaption>Refinement 3 · saved and reopened with 79 elements.</figcaption></figure></div>
++<table class="native-proof"><caption>Refinement 3 · actual downloaded files</caption><thead><tr><th>File</th><th>Actual result</th></tr></thead><tbody><tr><th>SVG</th><td>19,336 bytes · 1000 × 1180</td></tr><tr><th>Native download</th><td>77,682 bytes · 79 elements</td></tr><tr><th>Edited Save to file</th><td>85,054 bytes · 79 elements</td></tr></tbody></table>
++<div class="diagram-links"><a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/editable-diagram/refinement-3/README.md">Current source and matched views</a><a href="../../assets/diagram-3/native-roundtrip-changes.json">Actual native changes</a><a href="../../assets/diagram-3/native-edited.excalidraw" download>Saved editable file</a><a href="refinement-3/output/document-reader.svg" download>Current SVG</a></div>
++<p>The official editor normalized legacy binding fields during import and save; the linked native-change record retains those element-level changes. The current preview was operated at 390 × 844, 320 × 568 and 390 × 480 with normal and independent 2× text. The native menu’s summary and both links reached 25/25 sampled points at their operated positions, and each mobile case downloaded SVG and native files.</p>
++</section>
++<section><h2>Earlier deliveries, retained.</h2>
++<p><strong>Original delivery:</strong> 87 elements and 12 arrows. Its first native check used a one-pixel move; later independent operation exposed detached labels during a larger move. <a href="current-input/output/">Open the original delivery.</a></p>
++<p><strong>Refinement 1:</strong> native bindings keep labels attached during a component move. <a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/editable-diagram/refinement-1/README.md">Read the binding refinement.</a></p>
++<p><strong>Refinement 2:</strong> README-scale typography and complete first import. At 680 px wide, relationship text is 14.96 px and component titles are 17.68 px. Its own native check renamed Worker to <strong>PDF worker</strong>, moved it <strong>35 right and 30 up</strong>, then saved and reopened it. Its connected arrows and labels followed, and the edited file was exported through the editor’s normal SVG action.</p>
++<details class="previous-native"><summary>Refinement 2 native editing evidence</summary>
++<div class="native-pair"><figure><a href="refinement-2/evidence/05-native-final-first-import.jpg"><img src="refinement-2/evidence/05-native-final-first-import.jpg" alt="Refinement 2 complete drawing on its first native import at 100 percent" loading="lazy"></a><figcaption>Refinement 2 · complete on first import.</figcaption></figure><figure><a href="refinement-2/evidence/07-native-edited-reopened.jpg"><img src="refinement-2/evidence/07-native-edited-reopened.jpg" alt="Refinement 2 PDF worker edited, moved, saved and reopened" loading="lazy"></a><figcaption>Refinement 2 · its original saved and reopened result.</figcaption></figure></div>
++<div class="diagram-links"><a href="https://github.com/susuky/productive-ui/blob/main/docs/studies/editable-diagram/refinement-2/README.md">Refinement 2 source and README views</a><a href="refinement-2/evidence/native-edit-proof.json">Refinement 2 native edit</a><a href="refinement-2/evidence/downloads/native-reopened-saved.excalidraw" download>Refinement 2 saved file</a><a href="refinement-2/evidence/downloads/document-reader-edited.svg" download>Refinement 2 native SVG export</a></div>
++</details>
+ </section>
+ <section><h2>Original ordinary-request run.</h2>
+ <table><thead><tr><th>Observed milestone</th><th>Elapsed from start</th></tr></thead><tbody><tr><td>First complete file set generated</td><td>9 min 36 s</td></tr><tr><td>Rendered, usable output frozen</td><td>24 min 58 s</td></tr><tr><td>Native edit, save and reload completed</td><td>27 min 5 s</td></tr></tbody></table>

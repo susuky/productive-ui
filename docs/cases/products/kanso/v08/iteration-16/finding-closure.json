@@ -1,0 +1,88 @@
+{
+  "firstVerdict": "docs/reviews/v08/daily-final-cold-15/criterion-ledger.json",
+  "firstVerdictFrozenAt": "2026-12-05T05:06:29.318307+00:00",
+  "newScoreAssigned": false,
+  "evidenceRoot": "evidence/v08/kanso-iteration-16",
+  "closures": [
+    {
+      "criteria": [
+        "First impression"
+      ],
+      "status": "implemented and replayed",
+      "repair": "The desk retains one visible primary search; the existing workspace shortcut remains. The N2 query found the existing synthetic note.",
+      "evidence": [
+        "before-desk-desktop.png",
+        "after-desk-desktop.png",
+        "after-find-idea.png"
+      ]
+    },
+    {
+      "criteria": [
+        "Composition"
+      ],
+      "status": "implemented and replayed",
+      "repair": "Primary note actions remain visible; organization and display/workspace actions are grouped within the existing More menu.",
+      "evidence": [
+        "before-board-global-exports.png",
+        "after-global-export-phone.png",
+        "after-global-exports-text200.png"
+      ]
+    },
+    {
+      "criteria": [
+        "Typography"
+      ],
+      "status": "implemented and replayed",
+      "repair": "Removed system-generated heading underlines while preserving native 23/17/16 px title/section/body hierarchy and its distinct colors. Native text and manual styles remain editable.",
+      "evidence": [
+        "before-board-desktop.png",
+        "after-board-desktop.png",
+        "after-board.png",
+        "preserved-native-elements.json"
+      ]
+    },
+    {
+      "criteria": [
+        "Assets and character"
+      ],
+      "status": "implemented and replayed with existing manual styles retained",
+      "repair": "Native source glyphs use the product palette. New arrows default to muted green, width 1 and roughness 0. Existing user-drawn black width-2/roughness-1 arrow remains intact; explicit red width-4/roughness-2 preference survives reload.",
+      "evidence": [
+        "before-board-desktop.png",
+        "after-board-desktop.png",
+        "after-new-native-arrow.png",
+        "after-new-native-style.excalidraw",
+        "after-manual-style-reload.excalidraw"
+      ]
+    },
+    {
+      "criteria": [
+        "Finish across states"
+      ],
+      "status": "implemented and replayed",
+      "repair": "When a smaller viewport would clip a previously visible selected object, preserve its visible center by changing scroll only. Keep 110% manual zoom and selected native group across reload. With explicit deselection, preserve the existing world-space center.",
+      "evidence": [
+        "before-board-selected-phone.png",
+        "after-board-selected-phone.png",
+        "after-board-selected-phone-reload.png",
+        "after-deselected-manual-camera-narrow.png",
+        "camera-continuity.json"
+      ]
+    },
+    {
+      "criteria": [
+        "Discovery and completion"
+      ],
+      "status": "implemented and replayed",
+      "repair": "Both existing scoped More menus share all eight board export formats. Short/narrow/200% text menus scroll to the last action. Actual PDF, HTML and Markdown were repaired after file inspection revealed scene JSON being printed.",
+      "evidence": [
+        "after-native-exports-short-bottom.png",
+        "after-global-exports-narrow-bottom.png",
+        "after-global-exports-text200.png",
+        "downloads.json",
+        "verification.json",
+        "after-board-pdf-page1.png"
+      ]
+    }
+  ]
+}

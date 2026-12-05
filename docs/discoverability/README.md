@@ -175,3 +175,9 @@ The subsequent twelve-page release replaced MEND eighth with ninth in the sitema
 ## Search Console authentication attempt
 
 The secure owner sign-in request was cancelled by the user before a completed authentication result. No property verification, sitemap submission or URL inspection was performed. The latest fixed Google query remains the retained challenge observation; no new rank is inferred. [Recorded account-action state](published/search-console-auth-cancelled.json).
+
+## Google observation through the visible homepage search
+
+At 2026-12-05 05:37:39 UTC, a fresh unsigned browser with zh-TW locale entered the exact unquoted query productive-ui through Google's homepage search field and pressed Enter. Google returned a traffic challenge; there were no result headings or organic rank to record. [Corrected actual observation](published/google-ui-followup-20261205-16-corrected.json).
+
+The preceding probe called Playwright Python's URL property as a function and stopped before classifying the result. Its [original failure](published/google-ui-followup-20261205-16-failed-probe.json) is retained. The replay corrected that instrumentation error. The first-organic-result acceptance condition remains open.

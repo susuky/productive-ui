@@ -55,6 +55,19 @@ Choose the selectors from the actual task. Observe the initial state before scro
 
 Inspect the screenshots for painted labels, focus and icons against each supported surface. Geometry and pointer reachability can both pass for a nearly invisible close icon. Record the computed font sizes, relevant clipping bounds, actual action outcome and visible state together.
 
+## Repeat rendered checks in CI
+
+The packaged [audit-page.mjs](../scripts/audit-page.mjs) runs the same rendered audit against an HTTP preview using the current project's installed Playwright. Run it from that project:
+
+```sh
+node path/to/productive-ui/scripts/audit-page.mjs http://127.0.0.1:5173 --viewport 390x480 --text-scale 2 --out artifacts/ui.json
+node path/to/productive-ui/scripts/audit-page.mjs http://127.0.0.1:5173 --format sarif --out artifacts/ui.sarif
+```
+
+JSON records the viewport, actual text scale, observed text and controls, findings, and paint cases requiring inspection. SARIF identifies each finding by preview URL and DOM selector. Exit 0 means the rendered checks returned no findings; 2 means findings were recorded; 1 means execution failed, with `executionSuccessful: false`. Keep the produced report as a CI artifact even when the command fails. A failed navigation or missing preview is recorded as a failed run.
+
+Use this command for reproducible default or deep-linked states. Use `page.evaluate(auditInterface, options)` inside the project's existing browser journey for menus, drafts, failures and other operated states. Select the relevant surface with `--root` when auditing a focused preview. Read the visual result and resolve manual paint cases alongside these measurements.
+
 ## Workflow recipe
 
 Record the shortest discoverable route to the same result before and after. Count deliberate input actions; one typing sequence into a field counts as one action. Include navigation and confirmation. Report the sequence and any retained state. Example:

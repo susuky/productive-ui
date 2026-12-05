@@ -22,6 +22,21 @@ Prefer the project's accessible overlay primitives. If starting without one, ins
 
 Choose layout changes where content stops fitting comfortably. A source list and editor can share a wide window; a narrow window gets one useful pane with a visible return route. Test the selected item through the transition, including an open keyboard and enlarged text.
 
+## Retrieve current web-platform guidance
+
+When choosing a browser API, replacing a legacy implementation, or answering a compatibility question, inspect the project's supported browsers and retrieve current official guidance for that exact capability. The [Modern Web Guidance standalone CLI](https://github.com/GoogleChrome/modern-web-guidance#quickstart) supplies on-demand search and retrieval:
+
+    npx --yes --ignore-scripts modern-web-guidance@latest search "dialog backdrop animation"
+    npx --yes --ignore-scripts modern-web-guidance@latest retrieve animate-to-from-top-layer
+
+For an explicit modernization scan:
+
+    npx --yes --ignore-scripts modern-web-guidance@latest legacy-scan path/to/source
+
+Read the reported rule coverage and each matched implementation before choosing a change. Use current MDN, browser documentation and the installed runtime for capabilities outside the returned guides. Record the source, supported browser range and the observed behavior relevant to the decision.
+
+Apply the smallest implementation that serves that support range. Replay the original interaction, keyboard dismissal, focus return and relevant reduced-motion behavior. Keep runtime guidance in this on-demand route so compatibility advice can change without installing another design method.
+
 ## Desktop: keep commands attached to the task
 
 Use the runtime's normal menu and shortcut facilities. In Electron, [menu accelerators](https://www.electronjs.org/docs/latest/tutorial/keyboard-shortcuts) support local commands and `CommandOrControl` across operating systems. Put a shortcut beside its visible menu action. Scope application commands around focused editors so typing, copying, and undo remain predictable.

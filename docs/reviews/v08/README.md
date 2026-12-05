@@ -1,24 +1,39 @@
 # v0.8 review and iteration record
 
-## Latest completed ordinary review: cold 14
+## Latest frozen observations: ordinary 17 and daily/mature 17
 
-A **94**, B **90**, C **98**, homepage **86**. The reviewer would adopt all three apps and judged C world-class in the operated six-session local-planner scope. Generalist default: yes; uninstall all nine: no; broad world-class first-delivery claim: no; original C useful autonomous continuation with retained work: yes.
+| Product and version operated | Score /100 | Adoption | World-class in the operated task |
+|---|---:|---|---|
+| Coffee notes refinement 6 | 96 | Yes | Yes |
+| Release queue refinement 5 | 100 | Yes | Yes |
+| MEND refinement 5 | 100 | Yes | Yes |
+| Pottery refinement 1 | 80 | No: sample cleanup removes personal work | No |
+| Homepage at review 17 | 94 | Yes | Yes |
+| Equipment lending initial delivery | 90 | Yes | No |
+| Equipment lending clean continuation | 98 | Yes | Yes |
+| Training Atlas 18 | 100 | Yes | Yes |
+| Kanso 16 | 96 | Yes | No |
+| Squoosh 11 | 98 | Yes | Yes |
+| Architecture diagram refinement 3 | 100 | Yes | Yes, native maintenance |
 
-[Final review](ordinary-final-cold-14/phase2-verdict.md) · [Final ledger](ordinary-final-cold-14/final-criterion-ledger.json) · [Print probe correction](ordinary-final-cold-14/print-probe-correction.md) · [Import-path addendum](ordinary-final-cold-14/import-path-addendum.md)
+[Ordinary 17 ledger](ordinary-and-gear-cold-17/criterion-ledger.json) · [Queue and MEND review 16](ordinary-and-pottery-cold-16/criterion-ledger.json) · [Daily and mature 17 ledger](daily-and-mature-cold-17/criterion-ledger.json)
 
-The original freeze is retained. The print count included an invocation during instrumentation; corrected before/after measurement is 0 → 1. The real import picker also closes R4's menu. Later evidence found a 320 px enlarged recipe layout issue, attributed to the root replay.
+Review 17 independently entered personal data before reading source or prior scores. It reproduced a pottery adoption blocker: the sample-cleanup action removed the authored course and enrolments. [Pottery refinement 2](../../studies/plain-brief-pottery/refinement-2/README.md) subsequently preserves authored courses, edits inside examples and real participants, with actual cleanup, Undo, reload and import/export evidence. Its repair has no replacement reviewer score.
 
-Ordinary refinement 5 now addresses long-title composition, numeric reflow, queue attention order, single-result composition, export feedback and real enlarged save-state text. Squoosh 10 and diagram refinement 2 are also completed feedback-informed candidates. Their implementation checks do not replace the frozen independent judgments below.
+The clean equipment continuation scores 98 after preserving the originally entered work and improving partial returns and history. Its initial delivery remains 90. Review 17 scores belong to the versions named above; queue and MEND retain their separate review 16 observations.
 
+The last completed package comparisons, ordinary 16 and daily/mature 15, choose Productive UI for their operated general product work and answer No to uninstalling all nine specialist skills. New package capabilities and later source comparisons have their own records.
 
-**The latest frozen ordinary-request review scores refinement 3 at 88 for coffee notes, 90 for the release queue and 90 for MEND.** It chooses Productive UI as a generalist primary skill, confirms the original ordinary builder’s useful cover-selection improvement with entered work preserved, and retains specialist skills. Its world-class and all-nine replacement judgments are No. A post-freeze replay also identifies the release queue’s changed export scope and columns. [Complete review 13](ordinary-final-cold-13/final-review.md) preserves the original scores and subsequent compatibility finding separately.
-
-The latest frozen daily review 13 scores Atlas 16 at 82 and Kanso 14 at 88. Both earn daily adoption; Atlas’s enlarged recording layout and Kanso’s native selection/export finish remain observed repair targets. Mature/diagram review 13 scores Squoosh 9 and diagram refinement 1 at 90 each, identifying immediate edited-output consistency and embedded diagram legibility. The original scores and later implementation evidence remain separate.
+Review 17 independently operated Atlas 18, Kanso 16, Squoosh 11 and diagram refinement 3. Atlas and the native diagram receive 100; Kanso receives 96 for faint sticky text and a doubled-text hint overlap; Squoosh receives 98 for the initial transparent-PNG format choice. Those remaining repairs have separate versions. Review 16 retains its [homepage correction](ordinary-and-pottery-cold-16/post-freeze-addendum.md); review 14 retains its [print-probe correction](ordinary-final-cold-14/print-probe-correction.md) and [import addendum](ordinary-final-cold-14/import-path-addendum.md).
 
 ## Most recent frozen observations and subsequent work
 
 | Independent review | Version actually operated | Original judgment | Subsequent implementation |
 |---|---|---|---|
+| [Ordinary products 16](ordinary-and-pottery-cold-16/first-verdict.md) · [Source assessment](ordinary-and-pottery-cold-16/phase-two-assessment.md) | Coffee, queue and MEND refinement 5; pottery initial; homepage | 98 / 100 / 100 / 96; HOME 96 corrected to 98 after actual bookshop operation. Adoption Yes; coffee, queue and MEND world-class in scope. | Recipe reading measure, short-phone note space and visible homepage purpose have separate matched repairs. |
+| [Daily products 15](daily-final-cold-15/first-verdict.md) · [Source assessment](daily-final-cold-15/source-review.md) | Atlas 17 and Kanso 15 | 86 / 88; adoption Yes, world-class No; actual saved work, offline recording and exports operated. | Whole-session save/draft state, journal hierarchy, recovery text, export scope and selected-object framing. |
+| [Mature product and diagram 15](mature-and-diagram-cold-15/final-review.md) | Squoosh 10 and diagram refinement 2 | 94 / 96; adoption Yes; diagram world-class in operated scope. | Enlarged control clipping, Light-mode close contrast, shared-service identification and native editor handoff. |
+| [Ordinary requests 14](ordinary-final-cold-14/phase2-verdict.md) | Coffee, queue and MEND refinement 4; homepage | 94 / 90 / 98 / 86; apps adopted; MEND world-class in operated scope. | [Refinement 5](../../studies/current-input/refinement-5-evidence/README.md): long titles, enlarged fields, attention order, compact feedback and readable operational text. |
 | [Daily products 13](daily-final-cold-13/first-verdict.md) | Atlas 16 and Kanso 14 | 82 / 88; daily adoption Yes, world-class No. Actual offline, drafts, dates, source return and exports completed. | Enlarged recording layout, contextual entry, native group selection and direct export are the next observed repair targets. |
 | [Mature product and diagram 13](mature-and-diagram-cold-13/final-review.md) | Squoosh 9 and diagram refinement 1 | 90 / 90; world-class No. Stable output and native editing complete; immediate changed-parameter download can return the prior result. | Current-input output consistency, failed-file recovery, embedded reading size and native first-open framing are the next observed repair targets. |
 | [Ordinary requests 13](ordinary-final-cold-13/final-review.md) | Coffee, queue and MEND refinement 3 | 88 / 90 / 90; generalist primary skill Yes, all-nine replacement No, world-class No; original MEND autonomous improvement Yes | [Refinement 4](../../studies/current-input/refinement-4-evidence/README.md): long-content composition, compact enlarged editors, nearby Retry and explicit legacy/current CSV choices; 95/95 operated checks. |
@@ -36,7 +51,7 @@ The reviewers froze their first judgments before reading implementation reports.
 
 ## Acceptance questions
 
-1. Would you choose Productive UI as your only default UI/UX skill over the inspected alternatives?
+1. Would you uninstall all nine named alternative skills and install only Productive UI? Record daily generalist adoption separately.
 2. Can a person without design training obtain world-class UI/UX through the demonstrated ordinary-language workflow?
 3. Does a subsequent ordinary request produce a consequential, coherent improvement while preserving entered work, without the user supplying the diagnosis?
 

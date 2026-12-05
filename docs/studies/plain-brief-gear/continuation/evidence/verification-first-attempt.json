@@ -1,0 +1,254 @@
+{
+  "started_at": "2026-12-05T05:58:55.686467+00:00",
+  "checks": [
+    {
+      "name": "Imported user work and unchanged actual download",
+      "passed": true,
+      "detail": {
+        "gear": 2,
+        "loans": 1,
+        "note_characters": 106
+      }
+    },
+    {
+      "name": "Audit desktop-current-loans",
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observed": {
+          "textNodes": 17,
+          "controls": 9
+        },
+        "targets": {
+          "minTextPx": 12,
+          "targetPx": 24
+        },
+        "findings": [],
+        "manual": []
+      }
+    },
+    {
+      "name": "Partially returned loan appears in History",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "History pairs both item states",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Audit desktop-history",
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observed": {
+          "textNodes": 21,
+          "controls": 9
+        },
+        "targets": {
+          "minTextPx": 12,
+          "targetPx": 24
+        },
+        "findings": [],
+        "manual": []
+      }
+    },
+    {
+      "name": "Return contains exact original handoff note",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Return shows prior received camera and only outstanding lens selectable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Audit desktop-return",
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observed": {
+          "textNodes": 14,
+          "controls": 5
+        },
+        "targets": {
+          "minTextPx": 12,
+          "targetPx": 24
+        },
+        "findings": [],
+        "manual": []
+      }
+    },
+    {
+      "name": "Empty receipt keeps dialog and explains selection",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Failed storage write retains receipt choices and date",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Failed receipt leaves persisted records unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Retry completes full return",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Undo restores exact user records",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual completed download changes only outstanding returnedAt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Completed loan survives reload in History",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Fully received loan leaves current loans",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Reimported original work survives immediate reload",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "First complete core flow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Search finds original note",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Filtered empty state remains recoverable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Neighbor navigation retains History search",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Cancel returns to same filtered list",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Archive undo preserves long named gear",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Archived gear restores and persists",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "IME composition does not submit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Interrupted long draft survives reload",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "New return includes long note and item identification",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "New partial receipt remains one complete historical loan",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Neighbor export preserves original loan and substantive new content",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "audits": {
+    "desktop-current-loans": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": {
+        "textNodes": 17,
+        "controls": 9
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    },
+    "desktop-history": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": {
+        "textNodes": 21,
+        "controls": 9
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    },
+    "desktop-return": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": {
+        "textNodes": 14,
+        "controls": 5
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    }
+  },
+  "geometry": {},
+  "page_errors": [],
+  "status": "failed",
+  "failure": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/docs/studies/plain-brief-gear/continuation/verify.py\", line 236, in <module>\n    run()\n  File \"/home/nvidia/ping/productive-ui/docs/studies/plain-brief-gear/continuation/verify.py\", line 176, in run\n    check('Keyboard opens receipt at checkbox',page.evaluate(\"document.activeElement.name==='return-gear'\"))\n  File \"/home/nvidia/ping/productive-ui/docs/studies/plain-brief-gear/continuation/verify.py\", line 19, in check\n    if not condition: raise AssertionError(name)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Keyboard opens receipt at checkbox\n",
+  "finished_at": "2026-12-05T05:59:01.045331+00:00"
+}

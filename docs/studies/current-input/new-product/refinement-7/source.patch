@@ -1,0 +1,17 @@
+--- docs/studies/current-input/new-product/refinement-6/app/styles.css
++++ docs/studies/current-input/new-product/refinement-7/app/styles.css
+@@ -128,3 +128,14 @@
+ 
+ /* Recipe numbers keep their units; columns follow the enlarged text width. */
+ .recipe-stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,4em),1fr))}
++
++/* Keep the source readable in the list and give long phone titles the full width. */
++.note-bottom{font-size:.875rem;line-height:1.65;align-items:flex-start}
++.note-roaster{min-width:0;overflow:visible;white-space:normal;overflow-wrap:anywhere}
++.note-score{flex-shrink:0}
++.detail-meta>span{display:inline-flex;gap:6px;align-items:baseline;max-width:100%;min-width:0}
++.detail-meta>span+span::before{margin-right:0;flex-shrink:0}
++@media(max-width:520px){
++ .detail-cover.long-title{grid-template-columns:minmax(0,1fr)}
++ .detail-cover.long-title>.coffee-art{display:none}
++}

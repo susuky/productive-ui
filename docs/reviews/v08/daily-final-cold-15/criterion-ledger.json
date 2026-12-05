@@ -1,0 +1,378 @@
+{
+  "review_id": "daily-final-cold-15",
+  "phase": "Phase 1 frozen first verdict",
+  "frozen_at": "2026-12-05T05:06:29.318307+00:00",
+  "rubric": "docs/design-quality-rubric.md",
+  "formula": "sum of ten integer scores (0–5) × 2",
+  "products": {
+    "Atlas": {
+      "revision": "/tmp/atlas-v08/dist-iteration17-final",
+      "entry": "http://127.0.0.1:45069/",
+      "score": 86,
+      "adoption": true,
+      "world_class_in_operated_scope": false,
+      "adoption_reason": "今日訓練、恢復、日誌與離線保存有實用整合，值得作為日常使用產品。",
+      "world_class_reason": "整次儲存後，已完成組在journal與editor仍呈現不同確認狀態；日誌構圖與細部資料閱讀亦有明確修整空間。",
+      "criteria": [
+        {
+          "criterion": "First impression",
+          "score": 5,
+          "operated_state": "正常入口，1440×900 與 390×640；已有 2/12 組進行中訓練。",
+          "observation": "淺色的當日訓練主卡、深色底與單一「繼續訓練」構成非常清楚的起點；恢復、睡眠、HRV 和心率在同一閱讀序列。",
+          "visible_consequence": "第一眼就知道主體是今天的訓練，並能直接開始本次操作。",
+          "repair": null,
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/atlas-01-desktop-entry.png",
+            "evidence/v08/daily-final-cold-15/atlas-02-phone-entry.png",
+            "evidence/v08/daily-final-cold-15/atlas-03-phone-workout.png"
+          ],
+          "demonstrated_advantage": "在本次『訓練＋恢復』任務中，把進行中組數、下一步與恢復脈絡同時放進手機首屏，比參照的 Hevy 單次 logging 畫面提供更完整的當日決策起點。這是對已檢視畫面的判斷。",
+          "external_calibration": [
+            "https://www.hevyapp.com/features/workout-log/",
+            "evidence/v08/daily-final-cold-15/reference-hevy-workout.jpg"
+          ]
+        },
+        {
+          "criterion": "Composition",
+          "score": 4,
+          "operated_state": "1440×900 訓練日誌週檢視，包含一天 3 組與一天 4 組＋8 待記錄。",
+          "observation": "日誌使用外框、工具列、日期控制區與內層日期卡；較短的左側卡跟右側長卡一起拉高。",
+          "visible_consequence": "工作內容的起點被多層工具區推低；左卡下半形成大塊空白。",
+          "repair": "合併週期與日期控制的垂直層級，讓日期卡依內容高度排列，保留摘要與組別的閱讀順序。",
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/atlas-17-journal.png"
+          ],
+          "demonstrated_advantage": null,
+          "external_calibration": null
+        },
+        {
+          "criterion": "Typography",
+          "score": 4,
+          "operated_state": "恢復頁 1440×900，讀取 74 分與 28 天趨勢。",
+          "observation": "74 分和 HRV 等主數字清楚；下方圖軸日期與刻度明顯更細、更淡。",
+          "visible_consequence": "由總分轉向逐日趨勢時，閱讀重心落差大，細部日期辨識需要更集中注意。",
+          "repair": "提高圖軸日期與刻度的字級及對比，讓趨勢細節接近其他次要資料文字的可讀性。",
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/atlas-16-recovery.png"
+          ],
+          "demonstrated_advantage": null,
+          "external_calibration": null
+        },
+        {
+          "criterion": "Assets and character",
+          "score": 4,
+          "operated_state": "當次臥推、划船與肩推，以及日誌中的深蹲。",
+          "observation": "深色與淡綠形成穩定身份；動作縮圖混用人物示意圖與通用槓鈴線條圖示。",
+          "visible_consequence": "划船在掃讀時缺少和其他動作同等的視覺辨識力，人物縮圖在小尺寸亦偏暗。",
+          "repair": "用相同清晰度與裁切方式處理動作示意；划船補上相符示意，或統一為容易辨識的動作線圖。",
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/atlas-03-phone-workout.png",
+            "evidence/v08/daily-final-cold-15/atlas-09-offline-recorded.png",
+            "evidence/v08/daily-final-cold-15/atlas-17-journal.png"
+          ],
+          "demonstrated_advantage": null,
+          "external_calibration": null
+        },
+        {
+          "criterion": "Finish across states",
+          "score": 4,
+          "operated_state": "390×420 修改既有已完成深蹲後，整次儲存並重開。",
+          "observation": "成功 toast 會覆蓋相鄰的組別資料；已修改的第一組同時仍以淺色待儲存樣式出現。",
+          "visible_consequence": "儲存後最需要核對的活動畫面，成功訊息與未完成視覺彼此拉扯。",
+          "repair": "儲存完成後讓行內狀態與整次狀態一起收斂；成功訊息避免覆蓋目前需核對的組別。",
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/atlas-15-completed-corrected.png",
+            "evidence/v08/daily-final-cold-15/atlas-26-completed-before-confirm.png"
+          ],
+          "demonstrated_advantage": null,
+          "external_calibration": null
+        },
+        {
+          "criterion": "Discovery and completion",
+          "score": 4,
+          "operated_state": "已完成深蹲第一組由 110×5@8 改為 112.5×4@8.5；按底部「儲存訓練」。",
+          "observation": "整次儲存後還需要點第一組上的「儲存」才能讓完成計數回到 3/3；其 accessible name 是「儲存第 1 組修改」。",
+          "visible_consequence": "一般人以整次儲存完成修改的預期，會遇到第二個確認點。",
+          "repair": "將整次儲存設為提交所有已完成組的欄位修改；行內儲存仍可保留為即時單組提交。",
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/atlas-15-completed-corrected.png",
+            "evidence/v08/daily-final-cold-15/atlas-26-completed-before-confirm.png",
+            "evidence/v08/daily-final-cold-15/atlas-27-completed-row-confirmed.png"
+          ],
+          "demonstrated_advantage": null,
+          "external_calibration": null
+        },
+        {
+          "criterion": "Continuity and control",
+          "score": 4,
+          "operated_state": "整次儲存後，檢視 journal、回到同一已完成訓練，再完整 reload。",
+          "observation": "journal 列 3 組並呈現新值；editor 在重開與 reload 後仍列 2/3，第一組仍顯示儲存。點行內儲存後才回到 3/3。",
+          "visible_consequence": "不同入口對同一已完成記錄的確認狀態不一致，使用者回來後需再次判斷是否尚有未完成工作。",
+          "repair": "對已提交修改使用一致的持久化狀態，清除已消化的本機草稿／待確認標記；讓 journal 與 editor 讀同一完成語義。",
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/atlas-17-journal.png",
+            "evidence/v08/daily-final-cold-15/atlas-23-completed-revisit.png",
+            "evidence/v08/daily-final-cold-15/atlas-24-completed-reload.png",
+            "evidence/v08/daily-final-cold-15/atlas-27-completed-row-confirmed.png"
+          ],
+          "demonstrated_advantage": null,
+          "external_calibration": null
+        },
+        {
+          "criterion": "Responsive and accessible interaction",
+          "score": 5,
+          "operated_state": "390×640、320×568、390×420；computed font/line-height 200%，HTML 根字級仍 16px、DPR=1。",
+          "observation": "窄寬仍能儲存待完成訓練；短高身體狀態表單可捲動並儲存。字體加倍後可填表保存，訓練欄位重排，Tab 由重量進到次數並帶到可見位置。",
+          "visible_consequence": "大字、短高與窄寬下，核心記錄操作皆完成。",
+          "repair": null,
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/atlas-12-narrow-workout.png",
+            "evidence/v08/daily-final-cold-15/atlas-19-short-checkin.png",
+            "evidence/v08/daily-final-cold-15/atlas-25-text200-checkin-corrected.png",
+            "evidence/v08/daily-final-cold-15/atlas-29-text200-keyboard-focus.png",
+            "evidence/v08/daily-final-cold-15/atlas-text200-corrected-metrics.json",
+            "evidence/v08/daily-final-cold-15/atlas-workout-text200-corrected-metrics.json"
+          ],
+          "demonstrated_advantage": "在真實加倍字體下仍完成表單儲存與鍵盤欄位導航；大字訓練卡把 RPE 換到下一行並保留重量、次數的操作順序。",
+          "external_calibration": null
+        },
+        {
+          "criterion": "Frontend behavior",
+          "score": 4,
+          "operated_state": "新增一組在線記錄、一組離線記錄；離線 reload、回線同步；已完成組修改。",
+          "observation": "離線新增的 47.5×9@8 保留，journal 當天完成量為 1,940 kg·次且明列 8 組待記錄。既有組的數值更新也持久化，但其 editor 提交狀態與 journal 不一致。",
+          "visible_consequence": "主要數值正確；儲存回饋與完成狀態仍有可重現的矛盾。",
+          "repair": "修正已完成組更新時的持久化／草稿語義與成功回饋，不只修改計數文字。重演整次 Save→journal→重開→reload 路徑。",
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/atlas-09-offline-recorded.png",
+            "evidence/v08/daily-final-cold-15/atlas-10-offline-reloaded.png",
+            "evidence/v08/daily-final-cold-15/atlas-11-back-online.png",
+            "evidence/v08/daily-final-cold-15/atlas-17-journal.png",
+            "evidence/v08/daily-final-cold-15/atlas-24-completed-reload.png"
+          ],
+          "demonstrated_advantage": null,
+          "external_calibration": null
+        },
+        {
+          "criterion": "Fit to the brief",
+          "score": 5,
+          "operated_state": "當日記錄、未完成工作、中斷／離線返回、恢復、日誌、歷史修正與 check-in。",
+          "observation": "已完成本次全部日常任務。歷史修改經行內確認後為 3/3；今日保留 4 已記錄＋8 待記錄；check-in 的精神7、疲勞4、壓力3與備註在 reload 後保留。",
+          "visible_consequence": "訓練者能在同一產品中完成記錄與回顧，所填資料沒有遺失。",
+          "repair": null,
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/atlas-17-journal.png",
+            "evidence/v08/daily-final-cold-15/atlas-20-checkin-reloaded.png",
+            "evidence/v08/daily-final-cold-15/atlas-27-completed-row-confirmed.png"
+          ],
+          "demonstrated_advantage": "同一入口連接實際組數、未完成計畫、恢復狀態與主觀日記，並在離線中保留當天新增記錄。",
+          "external_calibration": null
+        }
+      ]
+    },
+    "Kanso": {
+      "revision": "/tmp/kanso-v08/dist-iteration15-final",
+      "entry": "http://127.0.0.1:37449/",
+      "score": 88,
+      "adoption": true,
+      "world_class_in_operated_scope": false,
+      "adoption_reason": "長文定位、來源卡片、手機聚焦、續用與實檔交付完整，會選作本次日常研究筆記工作區。",
+      "world_class_reason": "兩個匯出入口分裂格式，長選單與跨viewport第一幀仍要求使用者尋找正確操作；核心文字角色與原生白板細節也還有一致性缺口。",
+      "criteria": [
+        {
+          "criterion": "First impression",
+          "score": 4,
+          "operated_state": "正常首頁 1440×900 與 390×640；14 篇合成內容。",
+          "observation": "收藏主文的襯線標題與淡綠線條有辨識度，筆記清單清楚。桌面同時有左欄「搜尋工作區」與大型中央搜尋欄。",
+          "visible_consequence": "第一次要找一個觀念時，兩個接近的搜尋入口分散起點。",
+          "repair": "首頁保留一個主要搜尋入口，將另一個收斂為既有 Ctrl+K／導覽中的簡潔入口。",
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/kanso-01-desktop-entry.png",
+            "evidence/v08/daily-final-cold-15/kanso-02-phone-entry.png"
+          ],
+          "demonstrated_advantage": null,
+          "external_calibration": null
+        },
+        {
+          "criterion": "Composition",
+          "score": 4,
+          "operated_state": "開啟短筆記的更多選單；1440×900 及 390×420。",
+          "observation": "大量文件、外觀、工作區、離線、歷史與匯出操作排成單一長選單。",
+          "visible_consequence": "桌面選單幾乎吃滿高度；短視窗需要先捲動找到匯出，再捲動找格式。",
+          "repair": "以任務分組收斂常用操作，將工作區與外觀設定放回其既有 scope，讓內容、分享／匯出操作更靠近目前工作。",
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/kanso-12-note-menu.png",
+            "evidence/v08/daily-final-cold-15/kanso-16-short-height-menu.png",
+            "evidence/v08/daily-final-cold-15/kanso-17-short-height-export.png"
+          ],
+          "demonstrated_advantage": null,
+          "external_calibration": null
+        },
+        {
+          "criterion": "Typography",
+          "score": 4,
+          "operated_state": "長文 editor、原生白板來源卡與下載的 PNG。",
+          "observation": "正文與大標題在中文長文、手機及 200% 字體下保持可讀。白板把來源章節標題畫成帶底線的普通字重，與 editor 的粗體標題角色不同。",
+          "visible_consequence": "同一個章節標題在白板看起來更像連結，跨閱讀、白板與匯出的文字角色不完全一致。",
+          "repair": "在來源卡保留清楚的 heading 字重與層級；讓底線專用於可點擊連結。",
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/kanso-04-desktop-long-note.png",
+            "evidence/v08/daily-final-cold-15/kanso-22-source-opened.png",
+            "evidence/v08/daily-final-cold-15/kanso-board.png",
+            "evidence/v08/daily-final-cold-15/kanso-31-text200-note.png"
+          ],
+          "demonstrated_advantage": null,
+          "external_calibration": null
+        },
+        {
+          "criterion": "Assets and character",
+          "score": 4,
+          "operated_state": "白板卡片選取與來源連結，並檢視 PNG 匯出。",
+          "observation": "綠色主題、淡色卡片與選取框連貫；原生來源 glyph 是亮藍色，連線則是偏重的黑線。",
+          "visible_consequence": "白板同時出現產品綠色與原生元件另一套連結／線條視覺，連線比卡片邊框更搶眼。",
+          "repair": "統一來源連結 glyph 與連線的色彩、粗細到產品使用的綠色與中性色階，保留選取與外連的清楚差異。",
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/kanso-20-board-desktop.png",
+            "evidence/v08/daily-final-cold-15/kanso-21-native-selection.png",
+            "evidence/v08/daily-final-cold-15/kanso-board.png"
+          ],
+          "demonstrated_advantage": null,
+          "external_calibration": null
+        },
+        {
+          "criterion": "Finish across states",
+          "score": 4,
+          "operated_state": "同一白板從 1440×900、110% 視角切到 390×640。",
+          "observation": "第一個手機畫面保留桌面 camera，左卡僅剩部分，右卡在視野外；按顯示全部與聚焦後能得到清楚視圖。",
+          "visible_consequence": "跨窄寬轉換的第一幀需要一次相機修正，才恢復與桌面相同的內容辨識。",
+          "repair": "跨主要 breakpoint 時保留選取物件的可見中心，或依目前選取提供合適視角；仍保留使用者手動相機控制。",
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/kanso-27-phone-board.png",
+            "evidence/v08/daily-final-cold-15/kanso-28-phone-board-fit.png",
+            "evidence/v08/daily-final-cold-15/kanso-29-phone-board-focused.png"
+          ],
+          "demonstrated_advantage": null,
+          "external_calibration": null
+        },
+        {
+          "criterion": "Discovery and completion",
+          "score": 4,
+          "operated_state": "白板頂部「更多操作→匯出」，以及白板工具列的另一個選單。",
+          "observation": "主頁匯出列 PDF、MARKDOWN、HTML、ZIP、JSON；.excalidraw 與 PNG/SVG 位於白板選單。",
+          "visible_consequence": "要交付可編輯與圖片版本時，需要找到兩個 scope 接近但格式不同的入口。",
+          "repair": "在既有正確 scope 的匯出選單中整合該內容種類的格式，保留可捲動短視窗；不新增獨立一列入口。",
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/kanso-26-board-menu.png",
+            "evidence/v08/daily-final-cold-15/kanso-37-board-general-export-menu.png",
+            "evidence/v08/daily-final-cold-15/kanso-17-short-height-export.png"
+          ],
+          "demonstrated_advantage": null,
+          "external_calibration": null
+        },
+        {
+          "criterion": "Continuity and control",
+          "score": 5,
+          "operated_state": "第35節補寫、來源往返、原生選取／移動、pan、110% zoom、reload、文字 undo/redo。",
+          "observation": "來源筆記返回到已讀的第35節。卡片新位置、選取框與110%視角在reload後保留。Ctrl+Z 移除新行，Ctrl+Shift+Z 還原，reload後仍存在。",
+          "visible_consequence": "重複使用時能接回閱讀、編輯和空間整理的上下文。",
+          "repair": null,
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/kanso-08-long-note-edited.png",
+            "evidence/v08/daily-final-cold-15/kanso-22-source-opened.png",
+            "evidence/v08/daily-final-cold-15/kanso-23-card-moved.png",
+            "evidence/v08/daily-final-cold-15/kanso-24-camera-adjusted.png",
+            "evidence/v08/daily-final-cold-15/kanso-25-board-reloaded.png",
+            "evidence/v08/daily-final-cold-15/kanso-33-undo-redo-restored.png"
+          ],
+          "demonstrated_advantage": "同一任務跨長文深處與白板，仍保留讀者位置、選取與 camera；原生 undo/redo 的結果亦持久化。",
+          "external_calibration": null
+        },
+        {
+          "criterion": "Responsive and accessible interaction",
+          "score": 5,
+          "operated_state": "320×568、390×420、390×640；原生卡片聚焦；真實字級與行高200%。",
+          "observation": "手機卡片聚焦收起多餘 chrome，留下可讀卡片與原筆記入口。筆記標題28→56px/35→70px，正文17→34px/29.75→59.5px；大字下仍能補寫並保存，頁面寬度390=client390。",
+          "visible_consequence": "小螢幕與大字仍能完成閱讀、寫作、查找和來源導航。",
+          "repair": null,
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/kanso-14-narrow-short-note.png",
+            "evidence/v08/daily-final-cold-15/kanso-15-short-height-note.png",
+            "evidence/v08/daily-final-cold-15/kanso-29-phone-board-focused.png",
+            "evidence/v08/daily-final-cold-15/kanso-31-text200-note.png",
+            "evidence/v08/daily-final-cold-15/kanso-32-text200-edited.png",
+            "evidence/v08/daily-final-cold-15/kanso-visible-text200.json"
+          ],
+          "demonstrated_advantage": "為手機白板提供可見的聚焦操作；大字模式實際編輯後重新載入仍保留，沒有依靠像素倍率偽裝文字放大。",
+          "external_calibration": null
+        },
+        {
+          "criterion": "Frontend behavior",
+          "score": 5,
+          "operated_state": "離線補寫→回線→reload；native clipboard 多行；MD/PDF/原生白板/PNG下載後開檔。",
+          "observation": "離線顯示「離線・待同步」，回線變已儲存，新行在reload後仍在。原生貼上的三行完整保留。MD含標題與正文，PDF可抽取中文並渲染，.excalidraw含13個原生元素，PNG為914×422且卡片、連線完整。",
+          "visible_consequence": "儲存狀態與持久化結果吻合，下載檔可直接使用。",
+          "repair": null,
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/kanso-30-native-multiline-paste.png",
+            "evidence/v08/daily-final-cold-15/kanso-34-offline-draft.png",
+            "evidence/v08/daily-final-cold-15/kanso-35-reconnected.png",
+            "evidence/v08/daily-final-cold-15/kanso-36-offline-edit-reloaded.png",
+            "evidence/v08/daily-final-cold-15/kanso-short-note.md",
+            "evidence/v08/daily-final-cold-15/kanso-short-note.pdf",
+            "evidence/v08/daily-final-cold-15/kanso-short-note-pdf-page.png",
+            "evidence/v08/daily-final-cold-15/kanso-board.excalidraw",
+            "evidence/v08/daily-final-cold-15/kanso-board.png"
+          ],
+          "demonstrated_advantage": "同時完成編輯器斷線保存與內容跨格式交付的困難狀態，實際下載內容與操作結果一致。",
+          "external_calibration": null
+        },
+        {
+          "criterion": "Fit to the brief",
+          "score": 5,
+          "operated_state": "長短筆記、觀念查找、來源與白板、原生空間操作、持久化、可編輯與影像／文件交付。",
+          "observation": "全部指定日常任務完成：查到校正季節偏差、補寫長文、新短筆記保存、來源與卡片連接、白板調整及四種實際檔案交付。",
+          "visible_consequence": "使用者可在同一工作區把想法發展成可閱讀、可整理、可分享的內容。",
+          "repair": null,
+          "evidence": [
+            "evidence/v08/daily-final-cold-15/kanso-19-found-idea.png",
+            "evidence/v08/daily-final-cold-15/kanso-22-source-opened.png",
+            "evidence/v08/daily-final-cold-15/kanso-25-board-reloaded.png",
+            "evidence/v08/daily-final-cold-15/kanso-short-note.pdf",
+            "evidence/v08/daily-final-cold-15/kanso-board.excalidraw",
+            "evidence/v08/daily-final-cold-15/kanso-board.png"
+          ],
+          "demonstrated_advantage": "文字研究與空間整理連成一條可完成的工作流，交付包含內容型與視覺型檔案。",
+          "external_calibration": null
+        }
+      ]
+    }
+  },
+  "score_basis": "Scores follow operated states and viewed artifacts. No count of tests or files was converted into a quality score.",
+  "repaired_during_phase1": "No application code was changed. Reviewer corrected probe selectors and measurement method; user-facing row confirmation completed the actual Atlas editing workflow.",
+  "calibration": [
+    {
+      "product": "Hevy",
+      "url": "https://www.hevyapp.com/features/workout-log/",
+      "image": "evidence/v08/daily-final-cold-15/reference-hevy-workout.jpg"
+    },
+    {
+      "product": "Bear",
+      "url": "https://bear.app/?lang=en",
+      "image": "evidence/v08/daily-final-cold-15/reference-bear-editor.jpg"
+    },
+    {
+      "product": "Bear export",
+      "url": "https://bear.app/faq/export-your-notes/",
+      "image": "evidence/v08/daily-final-cold-15/reference-bear-export.jpg"
+    },
+    {
+      "product": "Obsidian Canvas",
+      "url": "https://obsidian.md/canvas",
+      "image": "evidence/v08/daily-final-cold-15/reference-obsidian-canvas.jpg"
+    },
+    {
+      "product": "Obsidian Canvas interaction",
+      "url": "https://obsidian.md/help/plugins/canvas"
+    }
+  ]
+}

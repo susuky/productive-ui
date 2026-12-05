@@ -1,0 +1,309 @@
+
+FILE references/frontend-engineering.md
+# Frontend engineering: make the design hold during use
+
+## Enter through the existing runtime
+
+Inspect the package manifest, lockfile, start/build commands, route tree, shared controls, style entry points, and data client. Trace one representative action from URL to component to request to stored result. Use the project's framework, router, forms, cache, and test runner. Read the installed version's official documentation when its API changes the implementation.
+
+For a new app, choose the simplest supported runtime that serves its actual interactions. Establish one complete path with realistic content, working navigation, and persistence before multiplying screens. For an existing app, extend a functioning neighboring flow. Change a library or architecture when the observed failure requires it.
+
+## Give each value one owner
+
+| Value | Default owner | Implementation decision |
+|---|---|---|
+| Saved record | Existing data service or durable local store | Render acknowledged values; refresh affected consumers after mutation |
+| Shareable location, filter, selected record | Router and URL | Initialize from the URL; derive views from stable IDs |
+| Unsaved field values | Feature draft state | Retain through the product's expected navigation and failed saves |
+| Open menu, hover, temporary focus | Local component | Clear when its owning interaction ends |
+| Density, pane width, preference | Existing preference store | Use its intended lifetime and failure behavior |
+
+Compute filtered lists, totals, and selected records from their source. Keep a selected ID stable when sorting or refreshing. For browser history, push a meaningful destination; replace repeated edits within the same location, such as typing a query. Exercise entry URL, Back, Forward, and reload. Use the router's API so its state stays synchronized. See [History API behavior](https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API).
+
+Keep a component boundary around a meaningful behavior: a form owns its draft and field errors; a record pane owns selection-dependent content; a reusable control owns focus behavior. Extract repeated behavior or independently changing regions. Keep a one-off arrangement local.
+
+## Make async work follow current intent
+
+Prefer the framework's loader or existing query client; use its request keys, cancellation, and mutation handling. React's [data-fetching guidance](https://react.dev/learn/synchronizing-with-effects#fetching-data) explains cleanup and framework integration.
+
+For a handwritten read, key it by every input that determines the result. Start a request-specific `AbortController`, pass its signal, and abort the previous read when its identity changes or the view ends. Check `response.ok`; HTTP error responses can resolve `fetch`. Gate result, error, and loading updates against the current request identity. Treat intentional cancellation as an ended read. See [Fetch cancellation and response handling](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch).
+
+**Worked case:** select record A, then B while A is slow. Show B's pending state; a late A response must leave B's title, values, actions, and loading state intact. Delay A deliberately in the existing test tools, finish B first, then release A.
+
+Keep useful previous content during refresh when its identity remains clear. On a change of identity, label retained content or replace it with a stable placeholder. Never display A's detail under B's heading.
+
+Tie generated output to the current input and settings. Mark the existing output action pending as soon as the person changes a parameter, including the debounce interval before computation begins. Re-enable Download or Apply when the accepted result belongs to those visible settings. Keep a previous preview useful while identifying its updating state. Replay a parameter edit followed immediately by Download, then another edit during computation; inspect the actual resulting file. A successful replacement should clear the transient error from the failed input it supersedes.
+
+## Tie saving to the storage boundary
+
+For an offline-capable flow, exercise the first write after a fresh online entry, before any earlier save has warmed its dependencies. The local write path and its required validation must be available offline. If a cached first-use dependency fails to load, clear that rejected attempt so reconnecting and Retry can recover through the normal path. Confirm the locally saved record survives reload and later synchronization.
+
+Trace the actual write used by the product: server response, IndexedDB transaction completion, or successful synchronous storage call. Move through editing, saving, saved, and failed states at that boundary. Disable duplicate submission while that mutation is pending. Keep input and place a retry action near a failed save.
+
+When autosave permits more edits during a request, keep a submitted snapshot: an acknowledgment applies to that snapshot, and newer text remains unsaved. Use the existing sequencing mechanism for overlapping writes. Let a mutation finish in an owner that survives an intentionally closing panel.
+
+When a whole-record Save includes row-level drafts, apply the acknowledgment to both state owners. Match the submitted business values; a refreshed server revision or other bookkeeping change should leave those acknowledged values saved. Consume the submitted draft while retaining edits made after submission. Reopen the record from its summary and its inline editor, then reload: values, completion counts and pending labels should agree. Exercise both the whole-record and row-level save paths.
+
+Browser storage can throw; keep the write inside the error handling that controls the saved indicator. Optional filter or scroll writes should leave navigation operable when they fail. See [Storage.setItem exceptions](https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem#exceptions).
+
+Verify a successful edit by leaving, returning, and reloading. Exercise the actual write failure once; confirm input remains and no saved message appears.
+
+Verify what the write means, including untouched values. Prefilled plans, defaults and suggestions remain pending until the person explicitly records them as actual results. Replay a partly completed task, inspect its stored rows after reload, then inspect the history and aggregate totals derived from those rows. Apply the same semantics through validation, batched writes and sequential writes.
+
+Place feedback in the layout that owns the action. A dialog's save/error message belongs beside its footer controls, with room for both the message and retry. A fixed toast can cover those controls even when every element passes a contrast and target-size audit. This occurred during the Margin, Queue and fresh festival reviews. At the shortest supported viewport, trigger success, failure and Undo, then click the actual Save, Retry, navigation and Close controls while the message is present. Inspect their rendered bounds and pointer hit targets; confirm the intended control receives the action. Keep live announcements concise and avoid stealing focus after a routine save.
+
+
+## Build controls with their behavior
+
+Start with links, buttons, labels, inputs, selects, and forms. Use the project's accessible primitives for dialogs, tabs, menus, and comboboxes. Style their supplied states. A form should submit from its normal keyboard route; a field error should identify its field and preserve entered text.
+
+For a modal, provide a name, useful initial focus, contained Tab navigation, Escape handling, and return focus to a meaningful control after closing. Follow the [WAI modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/). Keep a persistent selection visibly different from keyboard focus. When rendering disables or replaces the focused control, choose a useful successor and restore focus after the update. Exercise end-of-list navigation and remove/undo; see [Keyboard and text input](interaction.md#keyboard-and-text-input).
+
+Route app shortcuts around text editing. Guard submission during composition using the target browser's composition events and [isComposing](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing). Test accepting a Chinese, Japanese, or Korean candidate, continuing the sentence, then submitting deliberately.
+
+## Make precision and responsive behavior real
+
+For continuous controls (comparison sliders, timeline scrubbers, chart brushes), use one source of truth for the semantic value. Derive the pixel position from it after a resize or orientation change; avoid storing a pixel offset and a competing normalized value. Test exact endpoints and a center value with pointer and keyboard. Use existing semantics or a named slider, exposed value, logical increments and visible focus. A visual control can be retained while making its operation precise.
+
+A new image or canvas should enter a useful initial view. Fit frames content in the actual visible working area, accounting for controls at either edge. Track whether the person is still using automatic Fit: manual zoom or pan becomes deliberate view state and survives ordinary panel or viewport changes; an explicit Fit returns to automatic framing. Verify that both compared views share the same transform. Inspect initial loading, intentional zoom and pan, portrait and landscape, short viewports, and an explicit Fit after manipulation.
+
+## Preserve the flow across available space
+
+Capture a reading or editing anchor before navigation changes the outgoing layout. Restore a stable content block and, for an active caret, its text position; allow wrapping and viewport height to change its pixel offset. Place that anchor inside the unobstructed reading area, below any active sticky toolbar and above fixed navigation. Keep the content anchor when those tools fold or return. Recheck after late content settles. A subsequent explicit chapter or item command takes priority over restoration. Keep frequently used canvas tools in the same positions when selection adds context; put selection-specific actions in the space reserved for them.
+
+Switch list/detail to a single-pane route when both panes lose useful width. Preserve the selected ID and return position across that switch. Use flexible tracks and `min-width: 0` where long content would force overflow. Exercise long CJK titles, enlarged text, a short viewport, and the active software keyboard. Keep completion actions reachable in each layout. Test text enlargement separately from viewport resizing and whole-page zoom: a fixed-width select or fixed-height heading may fail only when its text grows. Preserve its full choice and action through intrinsic width, wrapping or an appropriate alternate layout.
+
+## Optimize the delay the trace reveals
+
+Record the slow interaction with realistic data. Separate input delay, handler work, rendering, and network wait using the browser performance tools. [INP guidance](https://web.dev/articles/optimize-inp) explains these phases. Remove or defer measured nonessential work; batch layout reads and writes when the trace shows forced layout. Add virtualization only for an observed list bottleneck, preserving selection, keyboard access, and search behavior.
+
+Acknowledge selection and typing promptly. Reserve media and placeholder geometry to keep work stationary. Repeat the same trace after the change and report the observed interval and environment.
+
+## Finish one coherent flow
+
+Run existing build and relevant checks, then operate the rendered task through its saved result. Inspect default, selected, focused, pending, and failed states. Repair clipping, shifting alignment, weak contrast, and unfinished assets in the actual view. The handoff should show a working path, the important checks, and the code locations that own it.
+
+
+## Exercise the content's real geometry
+
+For an image, canvas, diagram, or zoomable document, replay the main action with inputs that differ in intrinsic size and aspect ratio. A small fixture can conceal a bad transform: the Squoosh study's technical image fitted correctly while its large photograph moved completely outside the phone. Keep the layout origin separate from scale and translation, and measure the transformed content inside the actual unobstructed area. Replay Fit, numeric zoom, pan, resize, and the original export after the repair.
+
+For a locally opened or offline deliverable, exercise that exact delivery path. A font that loads over HTTP may be rejected from a file URL. Keep licensed assets with the deliverable and choose a loading form that preserves the intended typography in its supported environment. Use the observed failed path to choose the fix.
+
+## Export the actual content kind
+
+Choose an exporter for the object being exported. A text document, native canvas and image may share a menu while requiring different renderers. Keep editable formats attached to the original model; use the actual scene for image, SVG or PDF and its readable source text for Markdown. A successful download must contain the intended object, scope and current saved state. Open each offered output in its reader: inspect PDF pages, standalone HTML assets, readable text, archive entries and the native model after import. Replay the same existing data so a shared document serializer cannot silently print a canvas scene as JSON.
+
+FILE references/interaction.md
+# Interaction: finish the task and keep the work
+
+## Start with the action loop
+
+For each important action, inspect the complete sequence:
+find the action, activate it, understand the response, see the result, and continue working.
+
+Keep the result next to the action when practical. A routine success can use the existing control or status and clear after acknowledgment; reserve persistent space for an unresolved error, recoverable draft or available Undo.
+Use clear labels for state changes.
+Disable an action only when the reason is understandable and the next step is available.
+Avoid silently accepting input that will later be discarded.
+
+## Editing in decision order
+
+Put the frequent choice before optional suggestions derived from it. Keep that choice and its completion control reachable on a small phone. Exercise an unfinished selection and an invalid value: availability and recommendations should describe the valid current state, without inviting a large secondary change while the primary decision is incomplete.
+
+Measure completion through returning to useful work. A successful save should leave the user able to continue without an extra acknowledgement unless the result requires a new decision. Put Undo beside the resulting work or in the existing recovery control. Count every activation through that return, including closing a success panel.
+
+## Keyboard and text input
+
+Use native elements for buttons, links, inputs, and selection controls.
+Preserve the expected Tab order and a visible focus indicator.
+Return focus to the opener when a dialog closes.
+Make Escape close dismissible overlays without discarding a draft unexpectedly.
+
+Treat focus as part of the state transition. When the activated control becomes disabled, hidden, or removed, place focus on a useful surviving control or the updated content after rendering. Keep it inside an open modal. After Undo recreates an item, resolve its current control by the item's identity rather than retaining a detached DOM node.
+
+For example, advancing to the last saved book can disable Next: move focus to Previous or the current book heading. Removing and undoing the book should leave a useful saved-book action focused. Exercise both endpoints and remove/undo with the keyboard; inspect focus after rendering and native dialog close events have settled.
+
+Protect native editing shortcuts.
+Support undo and redo where the product's editor supports them.
+Keep copy, paste, text selection, and multiline entry predictable.
+Route application shortcuts around focused editable fields.
+
+For composition input, exercise the actual candidate-selection flow.
+Use composition state to prevent an Enter key used to accept a candidate from sending a message.
+Check the target browser's event behavior.
+A useful test is: type a Chinese phrase, accept a candidate, continue typing, then send deliberately.
+Source: [MDN KeyboardEvent.isComposing](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing).
+
+Make shortcuts discoverable through visible controls or menus.
+Ensure the core workflow can also be completed without knowing a shortcut.
+
+## Pointer, touch, and dragging
+
+Make the whole intended target clickable.
+Keep hit areas clear of overlapping controls.
+Provide accessible names for icon buttons.
+
+Separate selecting text from dragging a container.
+Use a handle when a whole-row drag conflicts with editing or selection.
+Support a button, menu, or keyboard route for a drag operation when practical.
+Verify the stored order after dropping, navigating away, and returning.
+
+On touch, expose the same essential actions without hover.
+Keep the active field and completion action visible above the software keyboard.
+Check a real touch surface when behavior depends on gestures or the keyboard.
+
+## Selection and contextual actions
+
+Bind the selected object to every dependent value and destination. Selecting a day in a chart should update the readout, its date, and the links to that day's details. Selecting a record should preserve its identity through editing, completion, and returning to the list.
+
+Keep a persistent visual selection after hover ends. Distinguish a range's end date from the selected observation when both controls exist. Test a nonfinal item and a missing observation, then navigate away and return.
+
+When a selection should survive navigation or reload, synchronize it with the product's existing route or session state. Make the selection through the actual UI, then exercise browser Back, Forward, reload, and the app's own return controls. Use replacement for in-page state changes when scrubbing or repeated selection should keep one history entry.
+
+Give editable properties the same visible field treatment as their peers. A colored value inside a selection field needs a recognizable control boundary and a usable hit area. Check the actual rendered component and its matched styles.
+
+When a successful action closes or replaces a panel, verify any needed view-state updates survive that unmount. Test reopening the panel and reloading the app.
+
+For a canvas or spatial editor, preserve the chosen zoom and the useful view of the selected object when the viewport changes. If a previously visible selection would be clipped by a narrower frame, compensate the scroll or pan around that object after the new frame settles. Keep a view that still fits in place, and respect the next deliberate pan. Exercise desktop → phone → desktop with an actual selection and manual zoom, then reload. Keep automatic Fit as an explicit mode with its existing return action.
+
+## Saving and failure
+
+Show pending work at the affected item.
+Only label an operation saved after the data layer confirms it.
+Use an explicit "Saved locally" or equivalent when that is the actual persistence model.
+
+When edits remain pending after leaving a detail view, show that state at the original item and make resuming immediate. Derive list previews, summaries and downloads from the same explicit saved-or-pending state. Before exporting, resolve the affected pending values or clearly present which values will be exported. Inspect the existing export contract: field names, order and all-record versus filtered scope. Keep that established operation available. Put a newly requested filtered or richer export in the same existing action area with its scope named; inspect the actual downloaded rows and columns. Replay: edit without Save, close, reload, find the draft, then export and inspect the actual file.
+
+Keep user-authored text complete. Use a length limit only when a real storage or product constraint requires it, and expose that constraint before input is lost. Name an editor for the object and full task it changes; a title-edit entry can open the same full session editor without renaming the dialog to the entry control.
+
+When the app uses browser storage, keep durable saves and optional session-state writes inside their appropriate error boundaries. A failed filter or scroll-state write should leave navigation usable. Exercise the existing storage failure path and inspect page errors as well as the on-screen message. Verify every visible saved indicator agrees with the actual write result.
+
+Retain input after a failed submission.
+Offer retry close to the failure. Keep the failed field, its status and Retry in one visual group, including when that field autosaves.
+Avoid duplicate sends when a user activates the same action again during a request.
+Reuse the app's existing request-state handling.
+
+When navigation can lose unsaved work, use the product's normal draft or confirmation behavior.
+Restore drafts, filters, and selection at the scope users expect.
+Keep multiple tabs or devices consistent when the product supports that workflow.
+
+## Motion and perceived speed
+
+Acknowledge frequent actions immediately.
+Make focus, selection, typing, and repeated navigation responsive before adding animation.
+Use short transitions to explain spatial changes.
+Honor reduced-motion preferences for nonessential movement.
+
+Keep loading placeholders the size of the content they replace.
+Avoid shifting the working area as panels, fonts, or data arrive.
+Retain useful previous content while an update is pending.
+Measure actual delay when performance is part of the request.
+
+## Platform capabilities
+
+Inspect the current framework, accessibility primitives, and supported browsers.
+Use native dialog, popover, CSS layout, and other platform features when they meet the task.
+Consult current primary documentation for newer features.
+Use feature detection where support affects behavior.
+Keep established project components when they already solve the interaction.
+
+## State checks
+
+| State | Required behavior |
+|---|---|
+| Empty | Offer the action that creates or imports the first useful item |
+| Filtered empty | Preserve the query and offer a clear way to adjust it |
+| Loading | Identify what is pending while keeping usable controls active |
+| Error | Explain what failed, retain input, and expose the next action |
+| Saved | Show the resulting value and allow the user to continue |
+| Permission denied | Explain the unavailable action and the permitted route |
+| Offline | Show useful available content and the actual save or sync state |
+
+Exercise only states that the product supports or that the change introduces.
+
+FILE references/platforms.md
+# Platforms: route the task to the actual device
+
+## Identify the implementation target
+
+Read the project manifest, runtime, supported browser or OS range, and available input surfaces. Start from the platform already in use. For a new product, infer the device from the requested routine and deployment environment. Choose a native capability when the task depends on it; use the project's supported web runtime for browser-delivered work.
+
+Share task language and brand roles across platforms. Adapt navigation, layout, target geometry, and feedback to the available window and input.
+
+| Target | Start with | Decisive replay |
+|---|---|---|
+| Browser | Semantic controls, existing router, responsive CSS | Deep link, Back, reload, keyboard, zoom |
+| Desktop app | Existing window framework, menus, shortcuts, stable panes | Resize, activate, switch windows, edit and save |
+| iOS/iPadOS | System controls, navigation, safe areas, text styles | Back, modal dismissal, keyboard, larger text, multitasking |
+| Android | Existing Material components, system Back, insets, adaptive layout | Back, rotation, font scale, keyboard, window resizing |
+| Wear OS | Wear components, glanceable content, short actions | Round edges, rotary input, font size, recording or sync state |
+
+## Web: preserve browser behavior
+
+Use links with real destinations for navigation, including open-in-new-tab behavior; use buttons for actions and forms for submission. Keep shareable task state in the existing router. Push a destination that should be reached with Back; replace a repeated adjustment within the same location. Read [History API behavior](https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API) for a custom router.
+
+Prefer the project's accessible overlay primitives. If starting without one, inspect the native [dialog element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog) and supported browser range. Exercise actual focus, dismissal, and scroll behavior. Use [frontend-engineering.md](frontend-engineering.md) for state, requests, saving, and performance.
+
+Choose layout changes where content stops fitting comfortably. A source list and editor can share a wide window; a narrow window gets one useful pane with a visible return route. Test the selected item through the transition, including an open keyboard and enlarged text.
+
+## Retrieve current web-platform guidance
+
+When choosing a browser API, replacing a legacy implementation, or answering a compatibility question, inspect the project's supported browsers and retrieve current official guidance for that exact capability. The [Modern Web Guidance standalone CLI](https://github.com/GoogleChrome/modern-web-guidance#quickstart) supplies on-demand search and retrieval:
+
+    npx --yes --ignore-scripts modern-web-guidance@latest search "dialog backdrop animation"
+    npx --yes --ignore-scripts modern-web-guidance@latest retrieve animate-to-from-top-layer
+
+For an explicit modernization scan:
+
+    npx --yes --ignore-scripts modern-web-guidance@latest legacy-scan path/to/source
+
+Read the reported rule coverage and each matched implementation before choosing a change. Use current MDN, browser documentation and the installed runtime for capabilities outside the returned guides. Record the source, supported browser range and the observed behavior relevant to the decision.
+
+Apply the smallest implementation that serves that support range. Replay the original interaction, keyboard dismissal, focus return and relevant reduced-motion behavior. Keep runtime guidance in this on-demand route so compatibility advice can change without installing another design method.
+
+## Desktop: keep commands attached to the task
+
+Use the runtime's normal menu and shortcut facilities. In Electron, [menu accelerators](https://www.electronjs.org/docs/latest/tutorial/keyboard-shortcuts) support local commands and `CommandOrControl` across operating systems. Put a shortcut beside its visible menu action. Scope application commands around focused editors so typing, copying, and undo remain predictable.
+
+Keep resize handles, text selection, and window dragging distinct. Preserve the active document, useful pane sizes, and focus when another window becomes active. Test close behavior with an unsaved draft and an in-progress save using the product's established rules. Inspect menus and file interactions in the desktop runtime.
+
+## Apple: use native hierarchy and sizing
+
+Use familiar top-level navigation and detail transitions. A sidebar can organize leading navigation in a wide layout; preserve its hierarchy when space becomes compact. Follow Apple's [sidebars guidance](https://developer.apple.com/design/human-interface-guidelines/sidebars).
+
+Use system text roles and accommodate Dynamic Type through flexible layouts. Check long titles, wrapped field labels, and action reachability with larger text. See [Apple typography](https://developer.apple.com/design/human-interface-guidelines/typography).
+
+Apple's current [accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility) lists 44 × 44 pt as the default iOS/iPadOS control size. Start with that comfortable target for important touch actions and inspect spacing between neighbors. Check safe areas, software keyboard overlap, VoiceOver names, and focus after modal dismissal.
+
+### Worked native flow: library → detail → edit
+
+For a SwiftUI library, model selection by the record's stable ID. Use [NavigationSplitView](https://developer.apple.com/documentation/swiftui/navigationsplitview) with a selection-aware list and detail; it coordinates columns and collapses navigation for narrow sizes. Keep the draft with its record, separate from navigation selection. Put creation and occasional commands in the existing toolbar, and record-specific commands beside the record. Use a sheet for a bounded edit with the project's established save/cancel behavior; keep the reading journey in navigation.
+
+Render the same selected record in a wide iPad or Mac window and compact iPhone layout. Enlarge text until title and field labels wrap. Open the keyboard, edit, fail the actual save, retry, dismiss and return. The record, draft, current selection and meaningful focus must remain consistent. For icon-only actions, provide a content/action name with [accessibilityLabel](https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:)-1d7jv); use the control's existing trait for its role. Inspect the native rendering and VoiceOver route in the target runtime.
+
+## Android: respond to the current window
+
+Use the existing Material components and semantics. Android's [Compose defaults](https://developer.android.com/develop/ui/compose/accessibility/api-defaults) recommend 48 dp touch targets. Reserve layout space for expanded hit areas so neighboring controls remain distinct.
+
+Derive pane structure from available width and height using the project's adaptive APIs. Android's [window size classes](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes) describe available app space; resizing, split screen, or folding can change that space during use. A short landscape window may need a different composition from a tall window of the same width.
+
+Apply insets to the actual scroll and action regions. Use system Back consistently with the current hierarchy. Preserve selected objects and drafts across configuration changes through the existing state mechanism. Exercise rotation or resizing while editing, then save and return.
+
+### Worked adaptive flow: list → selected record
+
+Use the project's supported [NavigableListDetailPaneScaffold](https://developer.android.com/develop/ui/compose/layouts/adaptive/list-detail) when it already uses Material adaptive navigation. Keep selected identity in its navigator, and draft content in the established state owner. Use a saveable content key as the documented API requires. The scaffold adapts list/detail presentation and provides navigation; retain the user's working state as the available window changes.
+
+Choose Back behavior deliberately: returning to the list fits a selection task; stepping through prior records fits a history task. Exercise two record selections, a window resize, system Back, editing and recreation. Inspect the current installed library's API before changing dependencies. Test font scale, TalkBack order, and a keyboard-covered form in the native runtime.
+
+## Wear OS: finish one short action
+
+Choose a single glance or brief decision. Put its value and completion action where the screen shape leaves usable space. Use Wear components, short labels, and rotary scrolling for relevant lists. Keep recording, connection, and sync state faithful to the underlying service.
+
+[Wear OS accessibility guidance](https://developer.android.com/training/wearables/accessibility) recommends 48 dp touch targets, with 40 dp allowed in some watch situations. Check both touch and TalkBack, larger fonts, first/last list items, and curved edges. Use the target watch or emulator for rotary behavior and lifecycle.
+
+## Worked route and device evidence
+
+For a reading app that already ships on web, improve its browser flow first: preserve the source URL, selection, note draft, and return position. Build a two-pane reading view only at widths that support its reading measure; use source → reader navigation on narrow screens. Replay citation lookup and note saving on both.
+
+Attach evidence to the surface exercised: browser viewport for layout, mobile browser for touch interaction, emulator for platform navigation, and physical device for hardware-dependent behavior. Report the exact device and task for those claims.

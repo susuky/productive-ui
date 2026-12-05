@@ -1,0 +1,279 @@
+diff --git a/apps/web/src/components/Chart.css b/apps/web/src/components/Chart.css
+--- a/apps/web/src/components/Chart.css
++++ b/apps/web/src/components/Chart.css
+@@ -108,8 +108,8 @@
+ .chart-average-period[data-direction=up], .trend-comparison[data-direction=up] { --period-color: #20cfa2; }
+ .chart-average-period[data-direction=down], .trend-comparison[data-direction=down] { --period-color: #eda950; }
+ .chart-average-period .chart-period-trend { stroke: var(--period-color); stroke-width: 2.6; }
+-.chart-period-value { font-size: 11.5px; font-weight: 750; }
+-.chart-period-change { fill: var(--period-color); font-size: 11px; font-weight: 700; paint-order: stroke; stroke: var(--surface); stroke-width: 2.5px; stroke-linejoin: round; }
++.chart-period-value { font-size: .875rem; font-weight: 750; }
++.chart-period-change { fill: var(--period-color); font-size: .75rem; font-weight: 700; paint-order: stroke; stroke: var(--surface); stroke-width: 2.5px; stroke-linejoin: round; }
+ .trend-comparison { display: inline-block; color: var(--period-color,var(--muted)); font-size: .8125rem; font-weight: 650; font-variant-numeric:tabular-nums; }
+ .has-average-periods .chart-bar { fill: #328db5; opacity: .5; }
+ .has-average-periods .chart-bar.is-selected { opacity:.85; }
+diff --git a/apps/web/src/components/ExerciseThumbnail.css b/apps/web/src/components/ExerciseThumbnail.css
+--- a/apps/web/src/components/ExerciseThumbnail.css
++++ b/apps/web/src/components/ExerciseThumbnail.css
+@@ -3,3 +3,6 @@
+ .exercise-thumbnail.is-unavailable{padding:0;border-color:var(--line);background:#111a19;color:#a6b8ae;box-shadow:none}
+ 
+ .exercise-thumbnail.is-generated{padding:0;background:#111a19;border-color:var(--line);box-shadow:none}
++
++/* Lift the generated demonstrations at their compact 56 px display size. */
++.exercise-thumbnail.is-generated>img{filter:brightness(1.16) contrast(1.04)}
+diff --git a/apps/web/src/components/SetLogger.tsx b/apps/web/src/components/SetLogger.tsx
+--- a/apps/web/src/components/SetLogger.tsx
++++ b/apps/web/src/components/SetLogger.tsx
+@@ -508,22 +508,26 @@
+         await persistTrainingValue(ctx.repo, metaKey, current.current);
+         if (!isCurrent()) throw Error(t('這次訓練已關閉。'));
+         const positions = current.current.positions;
+-        const staged = pendingEntries(options), signatures = new Map(staged.map(({ draft }) => [draft.id, stableJson(draft)]));
++        const staged = pendingEntries(options);
+         const originals = new Map(storedSets.map(row => [row.id, row]));
++        // A local write can rebase the draft before its acknowledgment. Compare
++        // the submitted field values, so a revision-only rebase is not a new edit.
++        const submittedData = new Map(staged.map(({ draft, row }) => [draft.id, stableJson(setData(draft, row))]));
++        const submitted = (draft: Draft) => submittedData.get(draft.id) === stableJson(setData(draft, originals.get(draft.id)));
+         const writes: SetEntryCommit['writes'] = staged.flatMap(({ draft, row }) => {
+             const data = setData(draft, row), original = originals.get(draft.id);
+             return original && stableJson(original.data) === stableJson(data) ? [] : [{ kind: 'sets' as const, data, entityId: draft.id, expectedRevision: row?.revision || 0 }];
+         });
+         for (const row of storedSets) {
+             const position = positions?.[row.id];
+-            if (position !== undefined && position !== row.data.position && !signatures.has(row.id)) writes.push({ kind: 'sets', data: { ...row.data, position }, entityId: row.id, expectedRevision: row.revision });
++            if (position !== undefined && position !== row.data.position && !submittedData.has(row.id)) writes.push({ kind: 'sets', data: { ...row.data, position }, entityId: row.id, expectedRevision: row.revision });
+         }
+         return { writes, async acknowledge() {
+             if (!isCurrent()) return;
+-            const state = current.current, drafts = state.drafts.filter(draft => !signatures.has(draft.id)), edits = { ...state.edits };
+-            for (const [entityId, draft] of Object.entries(edits)) if (signatures.get(entityId) === stableJson(draft)) delete edits[entityId];
++            const state = current.current, drafts = state.drafts.filter(draft => !submittedData.has(draft.id)), edits = { ...state.edits };
++            for (const [entityId, draft] of Object.entries(edits)) if (submitted(draft)) delete edits[entityId];
+             // The captured new rows now exist. Input typed before the ACK belongs to those rows.
+-            for (const draft of state.drafts) if (signatures.has(draft.id) && signatures.get(draft.id) !== stableJson(draft) && !edits[draft.id]) edits[draft.id] = draft;
++            for (const draft of state.drafts) if (submittedData.has(draft.id) && !submitted(draft) && !edits[draft.id]) edits[draft.id] = draft;
+             update({ ...state, drafts, edits, positions: state.positions === positions ? undefined : state.positions });
+             await pendingTrainingWrite(ctx.repo, metaKey);
+         } };
+diff --git a/apps/web/src/components/TrendPeriodMarks.tsx b/apps/web/src/components/TrendPeriodMarks.tsx
+--- a/apps/web/src/components/TrendPeriodMarks.tsx
++++ b/apps/web/src/components/TrendPeriodMarks.tsx
+@@ -1,9 +1,9 @@
+ import * as React from 'react';
+ import { trendBlockChange, type HealthAveragePeriod } from '../lib/health-trends.ts';
+ 
+-export function TrendPeriodMarks({periods, bounds, y, format, top, bottom}:{
++export function TrendPeriodMarks({periods, bounds, y, format, top, bottom, labelScale=1}:{
+     periods:readonly HealthAveragePeriod[];
+-    bounds:(period:HealthAveragePeriod)=>[number,number]; y:(value:number)=>number; format:(value:number)=>string; top:number; bottom:number;
++    bounds:(period:HealthAveragePeriod)=>[number,number]; y:(value:number)=>number; format:(value:number)=>string; top:number; bottom:number; labelScale?:number;
+ }) {
+     return <>{periods.map((period,index)=>{
+         const [left,right]=bounds(period),width=right-left;
+@@ -12,13 +12,13 @@
+         const change=trendBlockChange(periods,index),direction=change==null||change===0?'flat':change>0?'up':'down';
+         const value=format(period.value),delta=change==null||change===0?'':(change>0?'+':'−')+Math.abs(change)+'%';
+         // Keep the labels inside the chart; use the opposite side near the plot edge.
+-        const valueY=level-9>=top?level-9:level+15;
+-        const deltaY=level+17<=bottom&&valueY<level?level+17:valueY>level?valueY+14:level-23;
++        const valueY=level-9*labelScale>=top?level-9*labelScale:level+15*labelScale;
++        const deltaY=level+17*labelScale<=bottom&&valueY<level?level+17*labelScale:valueY>level?valueY+14*labelScale:level-23*labelScale;
+         return <g key={period.from} className="chart-average-period" data-direction={direction} data-from={period.from} data-to={period.to}>
+             <title>{period.from+' – '+period.to+' · '+value+(delta?' · '+delta:'')}</title>
+             <line x1={left+inset} x2={right-inset} y1={level} y2={level} className="chart-period-trend"/>
+-            {width>=Math.max(18,value.length*6.3+3)&&<text x={center} y={valueY} textAnchor="middle" className="chart-period-value">{value}</text>}
+-            {delta&&width>=delta.length*6+3&&deltaY>=top&&deltaY<=bottom+2&&<text x={center} y={deltaY} textAnchor="middle" className="chart-period-change">{delta}</text>}
++            {width>=Math.max(18,value.length*6.3*labelScale+3)&&<text x={center} y={valueY} textAnchor="middle" className="chart-period-value">{value}</text>}
++            {delta&&width>=delta.length*6*labelScale+3&&deltaY>=top&&deltaY<=bottom+2&&<text x={center} y={deltaY} textAnchor="middle" className="chart-period-change">{delta}</text>}
+         </g>;
+     })}</>;
+ }
+diff --git a/apps/web/src/components/WellnessCharts.css b/apps/web/src/components/WellnessCharts.css
+--- a/apps/web/src/components/WellnessCharts.css
++++ b/apps/web/src/components/WellnessCharts.css
+@@ -1,4 +1,4 @@
+-.daily-trend{margin:.75rem 0}.trend-readout{display:flex;justify-content:space-between;gap:.6rem;font-size:.7rem;color:var(--muted);min-height:20px}.daily-trend-plot{color:var(--accent);touch-action:pan-y;user-select:none}.daily-trend-plot svg{width:100%;height:100%;display:block;overflow:visible}.chart-axis-label{fill:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}.trend-line{fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.trend-grid{stroke:var(--line);stroke-width:1;opacity:.75;vector-effect:non-scaling-stroke}.trend-reference{stroke:var(--muted);stroke-dasharray:3 4;stroke-width:1;vector-effect:non-scaling-stroke}.trend-cursor{stroke:var(--muted);opacity:.85;stroke-width:1;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}.trend-empty{height:64px;display:flex;align-items:center;font-size:.8125rem;color:var(--muted);border-bottom:1px dashed var(--line)}
++.daily-trend{margin:.75rem 0}.trend-readout{display:flex;justify-content:space-between;gap:.6rem;font-size:.7rem;color:var(--muted);min-height:20px}.daily-trend-plot{color:var(--accent);touch-action:pan-y;user-select:none}.daily-trend-plot svg{width:100%;height:100%;display:block;overflow:visible}.chart-axis-label{fill:color-mix(in srgb,var(--ink) 75%,var(--muted));font-size:.875rem;font-variant-numeric:tabular-nums}.trend-line{fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.trend-grid{stroke:var(--line);stroke-width:1;opacity:.75;vector-effect:non-scaling-stroke}.trend-reference{stroke:var(--muted);stroke-dasharray:3 4;stroke-width:1;vector-effect:non-scaling-stroke}.trend-cursor{stroke:var(--muted);opacity:.85;stroke-width:1;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}.trend-empty{height:64px;display:flex;align-items:center;font-size:.8125rem;color:var(--muted);border-bottom:1px dashed var(--line)}
+ 
+ .stress-distribution{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.6rem 0 .7rem}
+ .stress-chart .stress-band{display:grid;gap:.5rem;min-width:0;min-height:72px;padding:.65rem .7rem;background:var(--raised);border:1px solid transparent;border-radius:10px;text-align:left;color:var(--ink);cursor:pointer}
+@@ -33,7 +33,7 @@
+ .trend-selected{fill:currentColor;stroke:var(--surface);stroke-width:2.5;vector-effect:non-scaling-stroke}
+ .trend-readout{font-size:.8125rem;align-items:baseline;min-height:22px;font-variant-numeric:tabular-nums}
+ 
+-.daily-trend-periods .trend-line{stroke:var(--trend-series,#358db4);stroke-width:1.65;opacity:.48}
++.daily-trend-periods .trend-line{stroke:var(--trend-series,#358db4);stroke-width:1.65;opacity:.78}
+ .daily-trend-periods .trend-observation{stroke:var(--trend-series,#358db4);opacity:.65}
+ .daily-trend-periods .trend-selected{fill:var(--trend-series,#358db4)}
+ .daily-trend-weekly .trend-week-bar{fill:var(--trend-series,#358db4);opacity:.65}
+diff --git a/apps/web/src/components/WellnessCharts.tsx b/apps/web/src/components/WellnessCharts.tsx
+--- a/apps/web/src/components/WellnessCharts.tsx
++++ b/apps/web/src/components/WellnessCharts.tsx
+@@ -10,16 +10,16 @@
+ 
+ const fmt = (n: number, digits = 1) => new Intl.NumberFormat(getPreferences().locale, { maximumFractionDigits: digits }).format(n);
+ function usePlotWidth(){
+-    const ref=React.useRef<HTMLDivElement>(null),[width,setWidth]=React.useState(300);
+-    React.useLayoutEffect(()=>{const node=ref.current;if(!node)return;const measure=()=>{if(node.clientWidth>0)setWidth(node.clientWidth);};measure();const observer=new ResizeObserver(measure);observer.observe(node);return()=>observer.disconnect();},[]);
+-    return {ref,width};
++    const ref=React.useRef<HTMLDivElement>(null),[width,setWidth]=React.useState(300),[axisFont,setAxisFont]=React.useState(14);
++    React.useLayoutEffect(()=>{const node=ref.current;if(!node)return;const measure=()=>{if(node.clientWidth>0)setWidth(node.clientWidth);const label=node.querySelector(".chart-axis-label");if(label)setAxisFont(parseFloat(getComputedStyle(label).fontSize)||14);};measure();const observer=new ResizeObserver(measure);observer.observe(node);return()=>observer.disconnect();},[]);
++    return {ref,width,axisFont};
+ }
+ export type DailyPoint = { date: string; value: number | null; sourceKey?:string; source?:string };
+ export function DailyTrend({ points, from, to, unit, label, baseline,baselineLabel=c('基準','Baseline','基準'),height=124,selectedDate,onSelectDate,percentDomain=false,weeklyTotal=false,periodMarks=true,seriesColor,chartType,onOpenDate,narrowHeight,periodLegend=false }: {
+     points: DailyPoint[]; from: string; to: string; unit: string; label: string; baseline?: number | null;baselineLabel?:string;height?:number;selectedDate?:string|null;onSelectDate?:(date:string|null)=>void;percentDomain?:boolean;weeklyTotal?:boolean;periodMarks?:boolean;seriesColor?:string;chartType?:'line'|'bar';onOpenDate?:(date:string)=>void;narrowHeight?:number;periodLegend?:boolean;
+ }) {
+-    const {ref,width}=usePlotWidth();
+-    const plotHeight=width<420?narrowHeight??height:height;
++    const {ref,width,axisFont}=usePlotWidth();
++    const plotHeight=Math.max(width<420?narrowHeight??height:height,axisFont*8.5);
+     const fillId = React.useId().replace(/:/g, '');
+     const touch = React.useRef<{ x: number; y: number; moving: boolean; cancelled: boolean } | null>(null);
+     const byDate = new Map(points.map(p => [p.date, p]));
+@@ -45,8 +45,8 @@
+     const hasBaseline = baseline != null && Number.isFinite(baseline);
+     const domain = percentDomain ? { min: 0, max: 100, step: 25, ticks: [0,25,50,75,100] } :
+         chartDomain(values.concat(barChart?[0]:[],periodValues,hasBaseline ? [baseline!] : []), false, plotHeight < 150 ? 2 : 4, chartMinimumSpan(unit, values));
+-    const left = Math.max(44, ...domain.ticks.map(v => (weeklyTotal?timeText(v):chartAxisNumber(v, domain.step)).length * 7 + 12)), right=8, plotWidth=Math.max(1,width-left-right);
+-    const top = periods.length?27:12, bottom = plotHeight - 25;
++    const left = Math.max(44, ...domain.ticks.map(v => (weeklyTotal?timeText(v):chartAxisNumber(v, domain.step)).length * axisFont * .62 + 12)), right=8, plotWidth=Math.max(1,width-left-right);
++    const top = periods.length?Math.max(27,axisFont*2):Math.max(12,axisFont), bottom = plotHeight - axisFont - 14;
+     const x = (i: number) => left + (barChart ? (i+.5)/Math.max(1,data.length) : data.length === 1 ? .5 : i / Math.max(1, data.length - 1)) * plotWidth;
+     const y = (v: number) => bottom - (v - domain.min) / (domain.max - domain.min) * (bottom - top);
+     const trace = chartTrace(data, (p,i) => p.value != null && Number.isFinite(p.value) ? {x:x(i),y:y(p.value)} : null, i => i > 0 && data[i-1].sourceKey === data[i].sourceKey, bottom);
+@@ -58,7 +58,7 @@
+         const ratio=Math.max(0, Math.min(1, (e.clientX - rect.left - left) / Math.max(1,rect.width-left-right)));
+         return barChart?Math.min(data.length-1,Math.floor(ratio*data.length)):Math.round(ratio*(data.length-1));
+     };
+-    const ticks = chartTickIndexes(data.length, plotWidth, width < 420 ? 56 : 90);
++    const ticks = chartTickIndexes(data.length, plotWidth, Math.max(width < 420 ? 68 : 90,axisFont*4.5));
+     const current = picked ?? data.length - 1;
+     const activePoint = data[current];
+     const showDots = !periods.length && data.length <= 30;
+@@ -97,7 +97,7 @@
+                 {!barChart&&(showDots ? data.map((p, i) => p.value != null && Number.isFinite(p.value) && <circle key={p.date} cx={x(i)} cy={y(p.value)} r={current===i?(picked===null?4:5):data.length<=14?2.8:1.8} className={current===i?'trend-selected':'trend-observation'}/>) : trace.isolated.filter(p=>p.x!==x(current)).map((p,i)=><circle key={i} cx={p.x} cy={p.y} r="2.5" className="trend-observation"/>))}
+                 {picked !== null && <line x1={x(picked)} x2={x(picked)} y1={top} y2={bottom} className="trend-cursor"/>}
+                 {!barChart && !showDots && activePoint?.value != null && Number.isFinite(activePoint.value) && <circle cx={x(current)} cy={y(activePoint.value)} r={picked===null?4:5} className="trend-selected"/>}
+-                {periods.length>0&&<TrendPeriodMarks periods={periods} bounds={boundsFor} y={y} format={chartValue} top={top} bottom={bottom}/>}
++                {periods.length>0&&<TrendPeriodMarks periods={periods} bounds={boundsFor} y={y} format={chartValue} top={top} bottom={bottom} labelScale={axisFont/14}/>}
+                 {ticks.map(i => <text key={i} className="chart-axis-label trend-date-label" x={x(i)} y={plotHeight-5} textAnchor={data.length===1?'middle':i===0?'start':i===data.length-1?'end':'middle'}>{data[i].date.slice(5).replace('-','/')}</text>)}
+             </svg>
+         </div> : <div className="trend-empty">{c('這段期間沒有紀錄','No records in this period','この期間の記録はありません')}</div>}
+diff --git a/apps/web/src/pages/DailyHealthDetail.css b/apps/web/src/pages/DailyHealthDetail.css
+--- a/apps/web/src/pages/DailyHealthDetail.css
++++ b/apps/web/src/pages/DailyHealthDetail.css
+@@ -55,7 +55,7 @@
+  .daily-detail-links { column-gap: 1.25rem; }
+ }
+ 
+-.daily-detail-chart .chart-axis-label { font-size: 12px; }
++.daily-detail-chart .chart-axis-label { font-size: .875rem; }
+ 
+ /* Read the selected score and the same day's component values together. */
+ .daily-detail-summary { display:flex; align-items:center; gap:2rem; min-width:0; flex:1; }
+@@ -85,7 +85,7 @@
+ /* Keep the recovery score, its date and the three source readings in the first frame. */
+ @container wellness (max-width:42rem) {
+  .daily-health-detail--recovery .daily-detail-summary { display:grid; gap:.625rem; }
+- .daily-health-detail--recovery .daily-detail-summary .daily-recovery-context { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; }
++ .daily-health-detail--recovery .daily-detail-summary .daily-recovery-context { grid-template-columns:repeat(auto-fit,minmax(min(100%,6em),1fr)); gap:.5rem; }
+  .daily-health-detail--recovery .daily-recovery-context>a { min-height:44px; justify-content:center; }
+  .daily-health-detail--recovery .daily-recovery-context strong { font-size:.875rem; }
+ }
+diff --git a/apps/web/src/pages/Journal.css b/apps/web/src/pages/Journal.css
+--- a/apps/web/src/pages/Journal.css
++++ b/apps/web/src/pages/Journal.css
+@@ -165,3 +165,24 @@
+ .journal-shell .journal-saved-periods:empty{display:none}
+ .journal-date-controls .journal-bookmark-action{flex:0 0 44px;margin-left:.25rem}
+ .journal-shell .journal-saved-periods{padding-top:.75rem;margin-bottom:1rem}
++
++/* Journal controls share the reading frame; cards keep their natural height. */
++.journal-shell { background:transparent; border:0; box-shadow:none; overflow:visible; }
++.journal-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:12px 20px; padding-block-end:12px; border-block-end:1px solid var(--line); margin-block-end:20px; }
++.journal-toolbar > .tabs { flex:1 1 32rem; margin:0; border:0; padding:0; background:transparent; }
++.journal-toolbar > .journal-controls { display:flex; align-items:center; gap:8px; flex:1 1 18rem; min-width:0; padding:0; }
++.journal-shell .journal-period-bar { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; margin-block-end:20px; }
++.journal-period-bar > .period-nav { flex:1 1 25rem; padding:0; gap:12px; }
++.journal-period-bar > .journal-date-controls { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:0; padding:0; }
++.journal-shell > .day-grid { padding:0; align-items:start; }
++.journal-shell .day-card { align-self:start; }
++.journal-shell .journal-saved-periods { margin:0 0 20px; }
++@container journal (inline-size < 44rem) {
++ .journal-toolbar { gap:10px; margin-block-end:14px; }
++ .journal-toolbar > .tabs { flex-basis:100%; }
++ .journal-toolbar > .journal-controls { flex-basis:100%; flex-wrap:nowrap; }
++ .journal-shell .journal-period-bar { gap:10px; margin-block-end:16px; }
++ .journal-period-bar > .period-nav { flex-basis:100%; }
++ .journal-period-bar > .journal-date-controls { justify-content:center; width:100%; }
++ .journal-shell .period-nav .journal-period-label { font-size:1rem; white-space:normal; }
++}
+diff --git a/apps/web/src/pages/Journal.tsx b/apps/web/src/pages/Journal.tsx
+--- a/apps/web/src/pages/Journal.tsx
++++ b/apps/web/src/pages/Journal.tsx
+@@ -337,6 +337,7 @@
+     resetFilters = () => this.setState({ query: '', exercise: '', equipment: '', family: '', selectedBookmark: '', limit: 30 }, () => this.searchInput.current?.focus({ preventScroll: true }));
+     returnUrl = () => journalViewUrl(this.state).slice(1) + '&scroll=' + window.scrollY + '&limit=' + this.state.limit;
+     openSession = (sessionId: string) => {
++        this.props.ctx.toast('');
+         const back = this.returnUrl();
+         history.replaceState(history.state, '', '#' + back);
+         this.props.ctx.goto('/train?' + new URLSearchParams({ session: sessionId, returnTo: back }));
+@@ -459,12 +460,12 @@
+             const noMatches = locale === 'en' ? 'No matching training records' : locale === 'ja' ? '条件に一致するトレーニング記録がありません' : '沒有符合條件的訓練紀錄';
+             return <Empty title={filtered ? noMatches : t('這段期間還沒有訓練紀錄')} action={filtered ? <Button onClick={this.resetFilters}>{t('清除篩選')}</Button> : undefined}/>;
+         };
+-        return <>{this.returnTo && <Button kind="text small" onClick={() => ctx.goto(this.returnTo)}>{t("返回列表")}</Button>}<Heading title={t("訓練日誌")}/><div className="journal-shell"><div className="tabs">{[['week', t("週檢視")], ['day', t("日")], ['month', t("月")], ['year', t("年")], ['range', c("自訂區間", "Custom range", "日付範囲")], ['cycle', t("訓練週期")], ['exercise', t("動作")], ['compare', t("對照")]].map(([v, l]) => <button key={v} className={s.view === v ? 'selected' : ''} aria-pressed={s.view === v} onClick={() => this.setState({ view: v, filtersOpen: v === 'exercise' || s.filtersOpen })}>{l}</button>)}</div>
++        return <>{this.returnTo && <Button kind="text small" onClick={() => ctx.goto(this.returnTo)}>{t("返回列表")}</Button>}<Heading title={t("訓練日誌")}/><div className="journal-shell"><div className="journal-toolbar"><div className="tabs">{[['week', t("週檢視")], ['day', t("日")], ['month', t("月")], ['year', t("年")], ['range', c("自訂區間", "Custom range", "日付範囲")], ['cycle', t("訓練週期")], ['exercise', t("動作")], ['compare', t("對照")]].map(([v, l]) => <button key={v} className={s.view === v ? 'selected' : ''} aria-pressed={s.view === v} onClick={() => this.setState({ view: v, filtersOpen: v === 'exercise' || s.filtersOpen })}>{l}</button>)}</div>
+         <div className="journal-controls">
+             <label className="search-wrap"><Icon name="search" size={17}/><input ref={this.searchInput} type="search" aria-label={t("搜尋動作、日期或筆記")} placeholder={t("搜尋動作、日期或筆記")} value={s.query} onChange={e => this.setState({ query: e.target.value, limit: 30, selectedBookmark: '' })}/></label>
+             <Button kind={'journal-filter-toggle' + (filterCount ? ' active' : '')} aria-label={filterCount ? t`篩選訓練，已套用 ${filterCount} 項` : t('篩選訓練')} aria-expanded={s.filtersOpen} aria-controls="journal-filter-panel" onClick={() => this.setState(state => ({ filtersOpen: !state.filtersOpen }))}><Icon name="settings" size={18}/>{t('篩選')}{filterCount > 0 && <span className="journal-filter-count">{filterCount}</span>}</Button>
+             
+-        </div>
++        </div></div>
+         {searching && <div className="journal-search-summary"><div className="journal-search-scope" role="group" aria-label={t("搜尋範圍")}><button className={s.searchScope !== 'period' ? 'selected' : ''} aria-pressed={s.searchScope !== 'period'} onClick={() => this.setState({ searchScope: 'all', limit: 30 })}>{t("全部紀錄")}</button><button className={s.searchScope === 'period' ? 'selected' : ''} aria-pressed={s.searchScope === 'period'} onClick={() => this.setState({ searchScope: 'period', limit: 30 })}>{t("目前期間")}</button></div>{!loading && <span role="status">{t`${results.length} 筆搜尋結果 · ${totals.recorded} 組已記錄`}{totals.planned > 0 && t` · ${totals.planned} 組待記錄`}{volume > 0 && <> · {formatMeasurement(volume, 'kg')}·{t('次')}</>}</span>}{s.searchScope === 'period' && <time>{from} — {to}</time>}<Button kind="text small" onClick={() => this.setState({ query: '', limit: 30 }, () => this.searchInput.current?.focus())}>{t("清除搜尋")}</Button></div>}
+         <div id="journal-filter-panel" className="journal-filter-panel" hidden={!s.filtersOpen}>
+             <div className="journal-filter-fields">
+@@ -475,12 +476,12 @@
+             <div className="journal-filter-actions"><label className="checkbox journal-health-toggle"><input type="checkbox" checked={s.health} onChange={e => this.setState({ health: e.target.checked })}/>{t("同期身體資訊")}</label>{filterCount > 0 && <Button kind="text" onClick={this.clearFilters}>{t('清除篩選')}</Button>}</div>
+         </div>
+         {(s.notice || missingExercise || missingCycle) && <p className="small" role="status" style={{ padding: '0 16px', overflowWrap: 'anywhere' }}>{t(s.notice || (missingExercise ? '動作已刪除或無法取得，請重新選擇動作。' : '原週期已刪除，顯示收藏時的日期範圍。'))}</p>}
+-        {!searching && <>        <div className="period-nav"><Button kind="icon" onClick={() => this.move(-1)} disabled={!datesReady || !!cycle && cycleIndex === 0} aria-label={t("上一個期間")}><span className="flipped"><Icon name="arrow"/></span></Button><div><p className="journal-period-label">{from === to ? from : `${from} — ${to}`}</p>{!loading && <p>{t`${totals.days} 天 · ${totals.sessions} 場訓練 · ${totals.recorded} 組`}{totals.planned > 0 && t` · ${totals.planned} 組待記錄`}{volume > 0 && <> · <span aria-label={t("訓練量")}>{formatMeasurement(volume, "kg")}·{t("次")}</span></>}</p>}</div><Button kind="icon" onClick={() => this.move(1)} disabled={!datesReady || !!cycle && cycleIndex === cycles.length - 1} aria-label={t("下一個期間")}><Icon name="arrow"/></Button></div><div className="range-controls journal-date-controls">{s.view !== 'compare' && (['range', 'exercise', 'cycle'].includes(s.view) ? <><input aria-label={t("起始日期")} type="date" value={cycle?.data.from || s.from} disabled={!!cycle} onChange={e => this.setState({ from: e.target.value })}/><span>{t("至")}</span><input aria-label={t("結束日期")} type="date" value={cycle?.data.to || s.to} disabled={!!cycle} onChange={e => this.setState({ to: e.target.value })}/></> : <input ref={this.dateInput} aria-label={t("跳到日期")} type="date" value={s.anchor || ''} onChange={e => this.setAnchor(e.target.value)}/>)}<button className="link" onClick={() => void this.recent(all.at(-1)?.data.date)}>{t("最近紀錄")}</button><Button kind="icon journal-bookmark-action" aria-label={t("收藏目前期間")} title={t("收藏目前期間")} disabled={!datesReady || s.bookmarkBusy} onClick={this.beginBookmark}><Icon name="bookmark" size={18}/></Button>{s.view === 'cycle' && <select aria-label={c("選擇訓練週期", "Choose a training cycle", "トレーニング期間を選択")} value={cycle?.id || ''} onChange={e => this.selectCycle(e.target.value)}><option value="">{c("選擇訓練週期", "Choose a training cycle", "トレーニング期間を選択")}</option>{cycles.map(c => <option value={c.id} key={c.id}>{c.data.name}</option>)}</select>}</div>
+-        <div className="journal-saved-periods">
++        {!searching && <><div className="journal-period-bar"><div className="period-nav"><Button kind="icon" onClick={() => this.move(-1)} disabled={!datesReady || !!cycle && cycleIndex === 0} aria-label={t("上一個期間")}><span className="flipped"><Icon name="arrow"/></span></Button><div><p className="journal-period-label">{from === to ? from : `${from} — ${to}`}</p>{!loading && <p>{t`${totals.days} 天 · ${totals.sessions} 場訓練 · ${totals.recorded} 組`}{totals.planned > 0 && t` · ${totals.planned} 組待記錄`}{volume > 0 && <> · <span aria-label={t("訓練量")}>{formatMeasurement(volume, "kg")}·{t("次")}</span></>}</p>}</div><Button kind="icon" onClick={() => this.move(1)} disabled={!datesReady || !!cycle && cycleIndex === cycles.length - 1} aria-label={t("下一個期間")}><Icon name="arrow"/></Button></div><div className="range-controls journal-date-controls">{s.view !== 'compare' && (['range', 'exercise', 'cycle'].includes(s.view) ? <><input aria-label={t("起始日期")} type="date" value={cycle?.data.from || s.from} disabled={!!cycle} onChange={e => this.setState({ from: e.target.value })}/><span>{t("至")}</span><input aria-label={t("結束日期")} type="date" value={cycle?.data.to || s.to} disabled={!!cycle} onChange={e => this.setState({ to: e.target.value })}/></> : <input ref={this.dateInput} aria-label={t("跳到日期")} type="date" value={s.anchor || ''} onChange={e => this.setAnchor(e.target.value)}/>)}<button className="link" onClick={() => void this.recent(all.at(-1)?.data.date)}>{t("最近紀錄")}</button><Button kind="icon journal-bookmark-action" aria-label={t("收藏目前期間")} title={t("收藏目前期間")} disabled={!datesReady || s.bookmarkBusy} onClick={this.beginBookmark}><Icon name="bookmark" size={18}/></Button>{s.view === 'cycle' && <select aria-label={c("選擇訓練週期", "Choose a training cycle", "トレーニング期間を選択")} value={cycle?.id || ''} onChange={e => this.selectCycle(e.target.value)}><option value="">{c("選擇訓練週期", "Choose a training cycle", "トレーニング期間を選択")}</option>{cycles.map(c => <option value={c.id} key={c.id}>{c.data.name}</option>)}</select>}</div></div>
++        {bookmarks.length > 0 && <div className="journal-saved-periods">
+             {bookmarks.length > 0 && <label className="journal-bookmark-picker"><select aria-label={t('收藏閱讀期間')} value={s.selectedBookmark} disabled={s.bookmarkBusy || !bookmarks.length} onChange={e => this.selectBookmark(e.target.value)}><option value="">{t(bookmarks.length ? '選擇收藏期間' : '尚無收藏期間')}</option>{bookmarks.map(bookmark => <option key={bookmark.id} value={bookmark.id}>{bookmark.name}</option>)}</select></label>}
+             
+             {s.selectedBookmark && <Button kind="text" disabled={s.bookmarkBusy} onClick={() => this.saveBookmark(true)}>{t('移除收藏')}</Button>}
+-        </div>
++        </div>}
+         {s.bookmarkForm && <form className="journal-bookmark-form" onSubmit={e => { e.preventDefault(); void this.saveBookmark(); }}><label>{t('收藏名稱')}<input aria-label={t('收藏名稱')} value={s.bookmarkName} maxLength={120} required onChange={e => this.setState({ bookmarkName: e.target.value })}/></label><div className="journal-bookmark-actions"><Button kind="small" type="submit" disabled={s.bookmarkBusy || !s.bookmarkName.trim()}>{s.bookmarkBusy ? t('儲存中') : t('儲存收藏')}</Button><Button kind="text" disabled={s.bookmarkBusy} onClick={() => this.setState({ bookmarkForm: false, bookmarkError: '' })}>{t('取消')}</Button></div></form>}
+         {s.bookmarkError && <p className="journal-bookmark-error" role="alert">{t(s.bookmarkError)}</p>}</>}
+  {!searching && !loading && s.view === 'month' && <div className="calendar"><div className="calendar-grid">{Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(getPreferences().locale, { weekday: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2023, 0, 1 + (getPreferences().weekStartsOn + i) % 7)))).map(x => <strong key={x}>{x}</strong>)}{Array.from({ length: 42 }, (_, i) => dayMove(weekStart(from, getPreferences().weekStartsOn), i)).map(d => <button key={d} aria-label={new Intl.DateTimeFormat(getPreferences().locale, { dateStyle: 'full' }).format(new Date(d + 'T12:00:00'))} aria-pressed={s.anchor === d} className={(d.slice(0, 7) !== from.slice(0, 7) ? 'outside ' : '') + (all.some(x => x.data.date === d) ? 'has-training' : '')} onClick={() => this.openCalendarDay(d)}><span>{Number(d.slice(8))}</span><small>{all.filter(x => x.data.date === d).length || ''}</small></button>)}</div></div>}
+diff --git a/apps/web/src/pages/Training.tsx b/apps/web/src/pages/Training.tsx
+--- a/apps/web/src/pages/Training.tsx
++++ b/apps/web/src/pages/Training.tsx
+@@ -751,7 +751,7 @@
+         const target = exerciseAnalysisUrl(exerciseId, undefined, currentAnalysisReturn());
+         return this.preserveAndNavigate(() => this.props.ctx.goto(target));
+     };
+-    selectSession = (sessionId: string) => { this.entries.clear(); this.setState({ sessionId, tab: 'sessions', saveError: '', inlinePicker: false, orderAnnouncement: '' }); this.saveMeta('training-session', sessionId); this.navigate({ session: sessionId, view: sessionId ? '' : 'history' }); };
++    selectSession = (sessionId: string) => { this.props.ctx.toast(''); this.entries.clear(); this.setState({ sessionId, tab: 'sessions', saveError: '', inlinePicker: false, orderAnnouncement: '' }); this.saveMeta('training-session', sessionId); this.navigate({ session: sessionId, view: sessionId ? '' : 'history' }); };
+     start = () => { const { ctx } = this.props; ctx.modal(t('新增訓練紀錄'), <SessionForm ctx={ctx} initialDate={this.state.selectedDate || today()} onCreated={(session: RecordRow) => this.selectSession(session.id)}/>); };
+     readEditorSets = (blockId: string) => this.entries.get(blockId)?.readTemplateSets?.();
+     changeCalendarExpansion = (calendarOpen: boolean) => this.setState({ calendarOpen });
+diff --git a/packages/domain/exercise-catalog.ts b/packages/domain/exercise-catalog.ts
+--- a/packages/domain/exercise-catalog.ts
++++ b/packages/domain/exercise-catalog.ts
+@@ -25,7 +25,7 @@
+     ['good-morning', 'Good Morning', ['早安式'], 'weight_reps', 'total', '槓鈴', ['腿臀']],
+     ['hip-thrust', 'Hip Thrust', ['臀推'], 'weight_reps', 'total', '槓鈴', ['腿臀']],
+     ['bent-over-row', 'Bent Over Row', ['槓鈴划船'], 'weight_reps', 'total', '槓鈴', ['背']],
+-    ['seated-cable-row', 'Seated Cable Row', ['坐姿滑輪划船'], 'weight_reps', 'machine', '滑輪', ['背']],
++    ['seated-cable-row', 'Seated Cable Row', ['坐姿滑輪划船', '坐姿划船'], 'weight_reps', 'machine', '滑輪', ['背']],
+     ['standing-cable-row', 'Standing Cable Row', ['站姿滑輪划船'], 'weight_reps', 'machine', '滑輪', ['背']],
+     ['lat-pulldown', 'Lat Pulldown', ['滑輪下拉'], 'weight_reps', 'machine', '滑輪', ['背']],
+     ['shoulder-press', 'Shoulder Press', ['槓鈴肩推'], 'weight_reps', 'total', '槓鈴', ['肩']],
