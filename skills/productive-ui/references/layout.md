@@ -100,6 +100,8 @@ Use touch targets and spacing appropriate to the expected input.
 Keep all primary actions usable without hover.
 Test text enlargement and long translated labels.
 
+Inspect how much width each sibling actually retains after text enlargement. A status should wrap as readable words, while a secondary action moves into its existing menu before it compresses that status into a one-character column. Let form actions share the available width with flexible columns and wrapping labels; a minimum button width must fit the smallest supported dialog. Keep icon hit areas usable without making every decorative dimension grow with the root font. Reopen expired-session, completed-work and open-dialog states as well as the default screen.
+
 WCAG 2.2's target-size minimum uses 24 × 24 CSS pixels with defined exceptions.
 For important touch controls, aim for the larger 44 × 44 target.
 Use actual hit areas, not just icon dimensions.

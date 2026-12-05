@@ -2,7 +2,13 @@
 
 Implementation began on 5 December 2026 (Asia/Taipei). Each public response, search attempt and provider receipt retains its observation timestamp.
 
-## Current frontend and measurement update
+## Current case and product update
+
+The maintained catalogue now contains **329 matched views**, including 50 visual26 pairs and 30 Atlas30 pairs. [Atlas30](../reviews/v08/atlas-finish-30/report.md) is deployed in the existing frontend; actual Chromium responses include the new app entry and stylesheet with HTTP200. The [latest frozen review register](../reviews/v08/README.md) includes ordinary26 and daily25, preserving their original scores and failures.
+
+Published checkpoint **91df80e** passed Check, Pages and install-branch publication and its [eighteen-page live response observation](published/release-91df80e.json). Its changed canonical page received [HTTP200 from IndexNow](published/indexnow-response-91df80e.json) at 2026-12-05T21:54:07.533837+00:00; the [dispatch](published/indexnow-dispatch-91df80e.json) records the actual submitted URL. The [latest search-provider query](published/search-provider-followup-91df80e.json) returns a GitHub topic page listing the project. Google rank retains its separately observed result below.
+
+## Published checkpoint bda7cca
 
 Published revision **bda7cca** serves **249 matched views** and passed Check, Pages and install-branch publication. Its [eighteen-page live response record](published/release-bda7cca.json) retains the actual successful canonical, Open Graph and structured-data responses. The five changed canonical URLs received [HTTP 200 from IndexNow](published/indexnow-response-bda7cca.json) at **2026-12-05 21:12:22 UTC**; [the dispatch](published/indexnow-dispatch-bda7cca.json) retains the exact URLs. A [new search-provider query](published/search-provider-followup-bda7cca.json) retrieved a GitHub topic page that lists the project. Google interface observations retain their separate query results below.
 

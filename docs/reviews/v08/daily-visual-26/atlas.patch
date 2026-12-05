@@ -1,0 +1,119 @@
+--- a/apps/web/src/components/TodayOverview.tsx
++++ b/apps/web/src/components/TodayOverview.tsx
+@@ -49,16 +49,16 @@
+         if(!active)return [];
+         const items=owned.filter(r=>r.kind==='blocks'&&r.data.sessionId===active.id).sort((a,b)=>(a.data.position??0)-(b.data.position??0)).map(block=>{
+         const sets=activeSets.filter(r=>r.data.blockId===block.id).sort((a,b)=>(a.data.position??0)-(b.data.position??0));
+-        const next=sets.find(r=>r.data.status==='planned');
++        const pending=sets.find(r=>r.data.status==='planned');
++        const next=pending||sets[sets.length-1];
+         const exercise=owned.find(r=>r.kind==='exercises'&&r.id===block.data.exerciseId);
+         const units=exerciseUnits(exercise,weightUnit);
+         const weight=next&&typeof next.data.weight==='number'?{value:exerciseDisplay(next.data.weight,'weight',units),unit:units.weightUnit}:null;
+         const mode=next?.data.weightMode||block.data.weightMode||exercise?.data.weightMode;
+         const weightContext=weight&&['per_hand','per_side','added','assistance'].includes(mode)?displayValue(mode,'weightMode'):'';
+-        return {id:block.id,name:exerciseName(block.data.nameSnapshot||exercise?.data.name)||c('動作','Exercise','種目'),sets:sets.length,weight,weightContext,reps:next?.data.reps,pending:!!next};
++        return {id:block.id,name:exerciseName(block.data.nameSnapshot||exercise?.data.name)||c('動作','Exercise','種目'),sets:sets.length,recorded:sets.filter(r=>r.data.status!=='planned').length,weight,weightContext,reps:next?.data.reps,pending:!!pending};
+         });
+-        const pending=items.filter(item=>item.pending);
+-        return (pending.length?pending:items).slice(0,3);
++        return items;
+     },[owned,active?.id,activeSets,weightUnit]);
+ 
+     const mounted=React.useRef(true),latest=React.useRef(ctx);latest.current=ctx;
+@@ -109,18 +109,18 @@
+     const heading=(action:React.ReactNode)=><header className="page-heading today-heading"><div className="today-heading-identity"><h1>{c('今日','Today','今日')}</h1><time dateTime={date}>{new Intl.DateTimeFormat(locale,{month:'long',day:'numeric',weekday:'short',timeZone:'UTC'}).format(new Date(date+'T12:00Z'))}</time></div><div className="today-heading-actions"><Button kind="text icon" className="today-device-action" aria-label={c('裝置與同步','Devices & sync','デバイスと同期')} title={c('裝置與同步','Devices & sync','デバイスと同期')+' · '+ctx.syncStatus} onClick={()=>ctx.modal(c('裝置與同步','Devices & sync','デバイスと同期'),<HealthDeviceStatus ctx={ctx}/>)}><Icon name="watch" size={20}/>{(ctx.pending>0||ctx.syncStatus!=='已同步')&&<span className="today-sync-pending" aria-hidden="true"/>}</Button>{action}<span className="page-coach-anchor" id="page-coach-anchor"/></div></header>;
+     return <div className="today-overview"><OverviewBlocks ctx={ctx} heading={heading} settings={settings}>
+         {firstDay&&<OverviewBlock blockId="setup" title={c("開始使用","Get started","はじめる")} width={12}><FirstDaySetup ctx={ctx}/></OverviewBlock>}
+-        <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={6}><section className={'today-workout'+(!active&&!plan?' is-unplanned':'')} data-overview-workout data-compact={workoutName.length<=48&&!workoutPreview.length||undefined}><div className="today-workout-heading"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):c('今日課表','Today’s plan','今日のプラン')}</span>{inlinePlan&&<a className="today-workout-context" href={'#/train?session='+encodeURIComponent(active!.id)}>{recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>}<a href={'#/plans?view=schedule&date='+date} aria-label={c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a></div>
++        <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={6}><section className={'today-workout'+(!active&&!plan?' is-unplanned':'')} data-overview-workout data-compact={workoutName.length<=48&&!workoutPreview.length||undefined}><div className="today-workout-heading"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):c('今日課表','Today’s plan','今日のプラン')}</span>{active&&<span className="today-workout-scope">{workoutPreview.length} {c('個動作','exercises','種目')}</span>}{inlinePlan&&<a className="today-workout-context" href={'#/train?session='+encodeURIComponent(active!.id)}>{recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>}<a href={'#/plans?view=schedule&date='+date} aria-label={c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a></div>
+             <h2 data-long-title={workoutName.length>48||undefined}><a href={active?'#/train?session='+encodeURIComponent(active.id):'#/plans?view=schedule&date='+date} title={workoutName}>{workoutName}</a></h2>
+             {!inlinePlan&&(!active||active.data.date===date)&&<div className="today-workout-advice" data-overview-recovery-choice={workoutAdvice.suggestedChoice}><a href={active?'#/train?session='+encodeURIComponent(active.id):'#/body/recovery?date='+date}>{!active&&!plan&&workoutAdvice.suggestedChoice==='plan'?c('依原定強度訓練','Train at intended intensity','予定の強度でトレーニング'):recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>{active?.data.recoveryDecision&&<p>{c('已選擇：','Selected: ','選択：')}{recoveryChoiceLabel(active.data.recoveryDecision.choice)}</p>}</div>}
+             {active&&<div className="today-workout-progress"><span><strong>{loggedSets}</strong> / {activeSets.length} {c('組','sets','セット')}</span>{activeSets.length>0&&<><span className="today-set-progress" aria-hidden="true">{activeSets.map((set,index)=><i key={set.id} className={index<loggedSets?'is-complete':undefined}/>)}</span><progress className="sr-only" value={loggedSets} max={activeSets.length} aria-label={c('訓練進度','Workout progress','トレーニング進捗')}/></>}</div>}
+-            {workoutPreview.length>0&&<ul className="today-workout-preview">{workoutPreview.map(item=><li key={item.id}><strong>{item.name}</strong><span>{item.weight&&item.reps!=null?<>{number(item.weight.value)} <small>{item.weight.unit}{item.weightContext?' · '+item.weightContext:''}</small> × {item.reps}</>:<>{item.sets} {c('組','sets','セット')}</>}</span></li>)}</ul>}
++            {workoutPreview.length>0&&<ul className="today-workout-preview">{workoutPreview.map(item=><li key={item.id} data-pending={item.pending||undefined}><strong>{item.name}</strong><small className="today-exercise-count">{item.recorded}/{item.sets} {c('組','sets','セット')}</small><span>{item.weight&&item.reps!=null?<>{number(item.weight.value)} <small>{item.weight.unit}{item.weightContext?' · '+item.weightContext:''}</small> × {item.reps}</>:<>{item.sets} {c('組','sets','セット')}</>}</span></li>)}</ul>}
+             <Button kind="primary" onClick={()=>void start(plan)}><Icon name="train" size={19}/>{active?c('繼續訓練','Continue workout','トレーニングを続ける'):c('開始訓練','Start workout','トレーニングを開始')}</Button>
+             {remainingPlans.length>0&&<nav className="today-plan-list">{remainingPlans.map(item=><button key={item.entry.id} onClick={()=>active?ctx.goto('/plans?view=schedule&date='+date):void start(item)}>{item.sourcePlan?.data.name||item.plan.data.name}<Icon name="arrow" size={16}/></button>)}</nav>}
+         </section></OverviewBlock>
+         {core.map(m=>{
+                 const note=readingStamp(m.date,date);
+                 return <OverviewBlock key={m.key} blockId={m.key} title={m.label} width={3}><section className="today-health"><div className="today-health-values"><a data-overview-metric={m.key} data-recovery-state={m.key==='recovery'?(previousRecovery?'previous':summary.recovery?.mode):undefined} data-score-band={m.key==='recovery'&&!previousRecovery?scoreBand:undefined} href={'#'+m.route+(m.route.includes('?')?'&':'?')+'date='+m.date}>
+-                    <span className="today-metric-label"><Icon name={m.key==='sleep'?'moon':m.key==='rhr'?'heart':'body'} size={17}/>{m.label}</span>
++                    <span className="today-metric-label"><Icon name={m.key==='sleep'?'moon':m.key==='rhr'?'heart':'body'} size={17}/>{m.label}{m.key==='recovery'&&recoveryScore!=null&&<span className="today-recovery-band">{previousRecovery?'':recoveryBandText(scoreBand)||summary.recoveryDisplay.source}</span>}</span>
+                     <strong className={m.key==='recovery'&&recoveryScore==null?'recovery-unscored':undefined}>{m.value}<small>{m.key==='recovery'&&recoveryScore==null?'':'unit'in m?m.unit:''}</small></strong>
+                     {m.key==='recovery'&&recoveryScore==null&&(summary.recoveryFreshness.state==='pending'?<RecoveryFreshness freshness={summary.recoveryFreshness} previousRecovery={summary.previousRecovery} sourceLabel={summary.recoveryDisplay.kind==='samsung'?'Atlas':undefined}/>:<RecoveryQuality recovery={summary.recovery} compact sourceLabel={summary.recoveryDisplay.kind==='samsung'?'Atlas':undefined}/>)}
+                     {m.key==='sleep'&&summary.sleep&&<SleepRibbon row={summary.sleep}/>}
+--- a/apps/web/src/components/TodayOverview.css
++++ b/apps/web/src/components/TodayOverview.css
+@@ -109,7 +109,7 @@
+  .today-workout-advice { margin-block-end:.65rem; }
+  .today-workout-progress { margin-block-end:.5rem; }
+  .today-workout-preview { margin-block-end:.85rem; }
+- .today-workout-preview li:nth-child(n+2) { display:none; }
++ .today-workout-preview li:nth-child(n+2) { display:flex; }
+  .today-workout-preview li { min-block-size:2.5rem; padding-block:.5rem; }
+  .today-workout>.btn.primary { min-block-size:2.875rem; }
+  .today-quick { padding:.2rem .85rem; gap:0 .75rem; }
+@@ -150,7 +150,7 @@
+ .today-workout-context+a{margin-inline-start:0}
+ 
+ /* Devices remain in Health and More; keep the narrow Today header on its daily work. */
+-@media(max-width:350px) { .today-heading-actions>.today-device-action { display:none; } }
++@media(max-width:760px) { .today-heading-actions>.today-device-action { display:none; } }
+ 
+ /* A day without a scheduled workout needs a compact starting point. */
+ @container workspace (min-width:52.001rem) {
+@@ -205,3 +205,42 @@
+ .today-quick-grip { gap:4px; min-block-size:44px; }
+ .today-quick-grip>a { min-block-size:44px; }
+ .today-quick-grip>button { min-inline-size:44px; min-block-size:44px; padding:8px; }
++
++/* The workout is a running sheet: full scope, recorded sets and the next dose. */
++.today-workout-scope { font-size:.8125rem; color:var(--workout-muted); }
++.today-workout-preview li { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(6.5em,auto); gap:.5rem .75rem; align-items:baseline; padding-block:.7rem; }
++.today-workout-preview li>span { max-inline-size:none; font-variant-numeric:tabular-nums; }
++.today-workout-preview .today-exercise-count { white-space:nowrap; font-size:.75rem; font-variant-numeric:tabular-nums; }
++.today-workout-preview li[data-pending]:first-child>strong { font-weight:650; }
++.today-workout-preview li[data-pending]:first-child>strong::before { content:'•'; color:#536e32; margin-inline-end:.35em; }
++.today-workout-progress { margin-block-end:.5rem; }
++.today-recovery-band { font-size:.75rem; margin-inline-start:auto; color:var(--muted); }
++.today-metric-label { flex-wrap:wrap; }
++.today-workout h2[data-long-title] { display:block; overflow:visible; -webkit-line-clamp:unset; }
++@container workspace (max-width:52rem) {
++ .today-workout h2 { display:block; overflow:visible; -webkit-line-clamp:unset; }
++ .today-workout-heading { gap:.35rem .5rem; }
++ .today-workout-heading>a.today-workout-context { margin-inline-start:auto; }
++ .today-workout-preview li:nth-child(n+2) { display:grid; }
++ .today-workout-preview li { grid-template-columns:minmax(0,1fr) auto; padding-block:.55rem; gap:2px 12px; }
++ .today-workout-preview li>strong { grid-column:1; grid-row:1; }
++ .today-workout-preview .today-exercise-count { grid-column:1; grid-row:2; }
++ .today-workout-preview li>span { grid-column:2; grid-row:1/3; align-self:center; max-inline-size:9em; }
++ .today-workout-preview li:last-child { border-block-end:0; padding-block-end:0; }
++ .today-workout>.btn.primary { margin-block-end:10px; }
++ .today-workout-scope { font-size:.75rem; }
++ .today-recovery-band { margin-inline-start:0; flex-basis:100%; }
++}
++@media(max-width:760px) { :root { scrollbar-gutter:auto; } }
++
++@container workspace (min-width:20rem) and (max-width:52rem) {
++ .today-workout-preview li,.today-workout-preview li:nth-child(n+2) { grid-template-columns:minmax(0,1fr) auto auto; gap:.5rem; min-block-size:2.75rem; }
++ .today-workout-preview li>strong { grid-column:1; grid-row:1; }
++ .today-workout-preview .today-exercise-count { grid-column:2; grid-row:1; }
++ .today-workout-preview li>span { grid-column:3; grid-row:1; max-inline-size:12em; }
++ .today-workout-preview li:last-child { padding-block-end:.55rem; }
++ .today-recovery-band { margin-inline-start:auto; flex-basis:auto; }
++}
++
++.today-heading-actions .overview-layout-trigger { display:inline-flex; align-items:center; gap:6px; min-block-size:44px; padding:8px; font-size:.8125rem; white-space:nowrap; }
++.today-heading-actions .overview-layout-trigger>svg { flex:none; }
+--- a/apps/web/src/components/OverviewBlocks.tsx
++++ b/apps/web/src/components/OverviewBlocks.tsx
+@@ -127,7 +127,7 @@
+ 
+     };
+     return <>
+-        {heading(editing?<><Button kind="text" disabled={busy} onClick={()=>{clearIntent();setDraft(null);setError('');}}>{c('取消','Cancel','キャンセル')}</Button><Button kind="primary" disabled={busy} aria-busy={busy} onClick={()=>void save()}>{busy?c('儲存中…','Saving…','保存中…'):c('完成','Done','完了')}</Button></>:<Button kind="text icon" aria-label={c('編輯總覽','Edit overview','概要を編集')} title={c('編輯總覽','Edit overview','概要を編集')} onClick={()=>{setDraft(layout);setError('');}}><Icon name="edit" size={20}/></Button>)}
++        {heading(editing?<><Button kind="text" disabled={busy} onClick={()=>{clearIntent();setDraft(null);setError('');}}>{c('取消','Cancel','キャンセル')}</Button><Button kind="primary" disabled={busy} aria-busy={busy} onClick={()=>void save()}>{busy?c('儲存中…','Saving…','保存中…'):c('完成','Done','完了')}</Button></>:<Button kind="text" className="overview-layout-trigger" aria-label={c('編輯總覽版面','Edit overview layout','概要の配置を編集')} title={c('編輯總覽版面','Edit overview layout','概要の配置を編集')} onClick={()=>{setDraft(layout);setError('');}}><Icon name="edit" size={20}/><span>{c('版面','Layout','配置')}</span></Button>)}
+         {editing&&<div className="overview-layout-settings">{settings}<Button kind="text" disabled={busy} onClick={()=>setDraft(defaults)}>{c('重設版面','Reset layout','レイアウトをリセット')}</Button>{error&&<span role="alert">{error}</span>}</div>}
+         <div ref={gridRef} className={'overview-block-grid'+(composed?' has-dashboard-composition':'')+(wideSleepComposition?' has-wide-sleep-composition':'')+(editing?' is-editing':'')+(!composed?' has-flow-layout':'')} data-overview-block-grid>
+             {pairedDetails ? <>

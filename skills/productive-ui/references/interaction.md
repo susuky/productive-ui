@@ -43,6 +43,10 @@ Source: [MDN KeyboardEvent.isComposing](https://developer.mozilla.org/en-US/docs
 Make shortcuts discoverable through visible controls or menus.
 Ensure the core workflow can also be completed without knowing a shortcut.
 
+## Keep summaries tied to saved facts
+
+Derive each count from the noun it names: unique equipment, borrowing events and borrowed units have different scopes. Preserve that scope through history, filters and import previews. Derive relative-time copy from the actual saved timestamp and current time, and refresh it when the person returns or keeps the view open. Use an explicit date when that communicates the history more clearly. A persisted phrase such as “just now” ages with the data it describes.
+
 ## Pointer, touch, and dragging
 
 Make the whole intended target clickable.

@@ -1,6 +1,31 @@
 # v0.8 review and iteration record
 
-## Latest frozen observations: ordinary 25; daily 24; native 22; mature/photo 20
+## Latest frozen observations: ordinary 26; daily 25; native 22; mature/photo 20
+
+| Product and version operated | Score | Adoption | World-class in the operated task |
+|---|---:|---|---|
+| [Coffee notes refinement 14](ordinary-cold-26/phase1.md) | 93/100 | Yes | Yes |
+| [Pottery refinement 10](ordinary-cold-26/phase1.md) | 94/100 | Yes | Yes |
+| [Equipment lending refinement 10](ordinary-cold-26/phase1.md) | 90/100 | Yes | No |
+| [Homepage / Stillwork 28](ordinary-cold-26/phase1.md) | 88/100 | Yes | No |
+| [Training Atlas 25](daily-cold-25/phase-1-report.md) | 8.64/10 | Yes | No |
+| [Kanso 24](daily-cold-25/phase-1-report.md) | 8.03/10 | No for combined writing/canvas use | No |
+| [Afterlight refinement 1](native-cold-22/phase-1.md) | 97/100 | Yes | Yes |
+| [Squoosh 13](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+| [Architecture diagram refinement 4](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+| [Photography refinement 1](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+
+Ordinary review26 sealed its first phase at 2026-12-05T21:59:34.256116Z before reading product implementation, the skill or other reviews. Its four complete native journeys retain 448/448 fields on cold reopen; import retains 447/448, with pottery's global updatedAt changed by import. All IDs, relationships and authored content remain. The 52 original entered fields match at all five stages: 260/260 comparisons. Its 140 viewport/text captures include 70 genuine 2× observations and 13,890 HTMLElement snapshots. Coffee and pottery meet its declared world-class gate. Equipment's history counts two borrowings as two pieces of equipment. Stillwork retains stale relative-time labels and only 84.5px of reader height on a short enlarged phone. The [complete original verdict and its own rubric](ordinary-cold-26/phase1.md) remain frozen.
+
+Daily review25 sealed its first phase at 2026-12-05T21:46:45Z. Atlas's actual native restore retains all 1,324 records and complete fields except the new account owner; it is accepted for daily use. Its narrow enlarged recovery status and clipped notes footer prevent its world-class gate. Kanso preserves its complete authored writing and native scene transfer, but keyboard nudging changes three arrow relationships and Undo does not recover them. Its original 19-element scene, all downloads, failure sequences, successful pointer/touch paths and recovery are retained in the [sealed report](daily-cold-25/phase-1-report.md).
+
+[Atlas30 is deployed](atlas-finish-30/report.md). It combines [visual26's running sheet and one-index compositions](daily-visual-26/report.md) with readable recovery controls, fitting note actions and an expired-session header without horizontal overflow. Its 60 matched captures include 20,500 element measurements; native export retains 1,324 records and all content/relations, with only the actual Save's revision and timestamp changed. Desktop axe moves from one finding to zero. The new implementation receives no replacement reviewer score. Kanso's visual26 candidate and separate native keyboard/pointer repair remain distinct from the operated Kanso24 score.
+
+The catalogue contains [329 matched views](../../cases/index.html), including the 50 new visual26 pairs and 30 Atlas30 pairs. Every original first delivery, previous independent judgment and failed probe remains attached to its own version.
+
+The installed workflow also includes [four native diagram adapters](diagram-adapters-29/report.md), [Apple guidance from 18 official sources](apple-guidance-29/report.md), [independent axe and source-change checks](independent-audit-29/README.md), and [text-enlargement completeness for removed DOM nodes](text-enlargement-30/README.md). Earlier specialist-replacement verdicts retain their original assessed revision. The new ordinary and daily phase-two package assessments have not begun.
+
+## Historical frozen observations: ordinary 25; daily 24; native 22; mature/photo 20
 
 | Product and version operated | Score | Adoption | World-class in the operated task |
 |---|---:|---|---|

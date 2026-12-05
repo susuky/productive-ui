@@ -1,0 +1,66 @@
+[
+  {
+    "id": "G-01",
+    "product": "gear",
+    "severity": "minor",
+    "title": "History equipment count counts repeated appearances without qualification",
+    "steps": [
+      "Create one item",
+      "Lend and return it",
+      "Lend the same item again",
+      "Open history"
+    ],
+    "actual": "2 件器材 · 2 筆借用",
+    "expected": "Count unique gear as 1, or label 2 as item-loan appearances",
+    "evidence": [
+      "gear-backup-menu.json",
+      "gear-backup-menu.png",
+      "gear-native-import-result.png",
+      "gear-native-jieguang-backup-2026-12-06.json"
+    ]
+  },
+  {
+    "id": "S-01",
+    "product": "stillwork",
+    "severity": "minor",
+    "title": "Relative time remains Now / Edited just now after 25–27 minutes and cold reopen",
+    "steps": [
+      "Create conversation and document",
+      "Continue working for 25 minutes",
+      "Cold reopen",
+      "Inspect list time labels"
+    ],
+    "observedAt": "2026-12-05T21:54:45.246Z",
+    "conversationAgeMinutes": 26.9545833333,
+    "documentAgeMinutes": 25.1550166667,
+    "evidence": [
+      "stillwork-relative-time-evidence.json",
+      "stillwork-relative-time-document.png",
+      "stillwork-relative-time-conversation.png"
+    ]
+  },
+  {
+    "id": "S-02",
+    "product": "stillwork",
+    "severity": "minor",
+    "title": "84.5 px conversation reader at 390×420 with true 2× text",
+    "steps": [
+      "Open full saved conversation",
+      "Set viewport 390×420",
+      "Apply exact per-HTMLElement 2× stylesheet",
+      "Read and scroll"
+    ],
+    "actual": {
+      "readerHeight": 84.5,
+      "readerScrollHeight": 3312,
+      "pageBarHeight": 66.5,
+      "threadHeaderHeight": 93,
+      "replyFormHeight": 174
+    },
+    "evidence": [
+      "stillwork-short2x-reader-measured.json",
+      "stillwork-short2x-reader-measured.png",
+      "viewport-text-scale-summary.json"
+    ]
+  }
+]
