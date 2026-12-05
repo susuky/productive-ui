@@ -1,8 +1,24 @@
 # Productive UI discoverability
 
-Observed and implemented on 5 December 2026 (Asia/Taipei).
+Implementation began on 5 December 2026 (Asia/Taipei). Each public response, search attempt and provider receipt retains its observation timestamp.
 
 ## Current public release
+
+Published release **98576a6** serves **18 canonical routes** and **189 matched case views**. The canonical coffee app opens refinement 14, and the ordinary-product page links pottery 9 and gear 9. Training Atlas 24 and Kanso 23 are deployed in the user's actual frontends. The latest independent scores remain in the [review register](../reviews/v08/README.md); a repaired candidate receives a new score after its independent review.
+
+The [current public response record](published/release-98576.json) verifies HTTP 200, matching canonical and Open Graph URLs, descriptions and parsed JSON-LD on all eighteen maintained pages. The revision's [Check](https://github.com/susuky/productive-ui/actions/runs/47551977763), [install branch publication](https://github.com/susuky/productive-ui/actions/runs/47551977811) and [Pages publication](https://github.com/susuky/productive-ui/actions/runs/47551977844) all passed. The [install branch observation](../../evidence/v08/release-integration-25/install-branch-current.json) records no difference in the shipped skill files.
+
+The previous release's CI exposed a real search-placeholder contrast defect. [Home 27](../reviews/v08/release-checks/home-27/README.md) records its repair from 4.165:1 to 6.076:1, the original failure, the normal menu-entry correction in the existing formatting test, and the unchanged acceptance assertions. The original 9ac805 public observation remains in [its dated record](published/release-9ac805.json).
+
+Static case publication now preserves the full-size image's relative URL. The [actual before/after audit](https://github.com/susuky/ai-discoverability/tree/ef40964dbd280677360c316c21675844ea577ec8/examples/productive-ui/publication-24) records a public link pointing to localhost falling from one to zero. That same case retains the eighteen-page live audit and sixteen passing tests.
+
+The four canonical pages changed by 98576a6 received [HTTP 200 from IndexNow](published/indexnow-response-98576.json) at **2026-12-05 18:16:44 UTC**. [Exact submitted URLs](published/indexnow-dispatch-98576.json) · [Executed workflow](https://github.com/susuky/productive-ui/actions/runs/47552658883).
+
+The latest [actual unquoted Google query](published/google-ui-followup-20261205-25.json), at **2026-12-05 18:00:26 UTC**, returned Google's traffic-verification page. Its organic rank is unobserved and the first-organic-result acceptance criterion remains unmet. The original successful eight-result inspections below retain their original result order.
+
+## Earlier public checkpoints
+
+### Release 668ee86
 
 Published release **668ee86** contains **16 canonical routes** and **148 matched case views**. Stable app entries open refinement 5; Atlas 17 and Kanso 15 have normally deployed product builds and matched source evidence. The Squoosh study presents iteration 10, and the native diagram presents refinement 2.
 
@@ -10,16 +26,16 @@ The [16-route browser check](current-15/render-checks.json) records successful r
 
 The new Pages build publishes the readable site and keeps original browser ZIP archives in their repository locations. The original archive bytes and frozen results remain intact. [Public verification](published/release-668ee86.json) confirms all sixteen live responses and all three successful GitHub workflows. At **2026-12-05 12:44:50 Asia/Taipei**, the [actual unquoted Google query](published/google-followup-668ee86.json) returned a traffic challenge; no new rank was observed. The eleven changed canonical URLs received [HTTP 200 from IndexNow](published/indexnow-run-47480344976/indexnow-response.json) at **12:46:24**. [Workflow](https://github.com/susuky/productive-ui/actions/runs/47480344976).
 
-## Earlier public checkpoints
+### Earlier route and app checkpoints
 
 
-The latest completed full public HTTP audit is release **9747e96**: all **fourteen** maintained pages return HTTP 200 with unique titles, matching canonical/social URLs, descriptions and structured data. The public sitemap lists those fourteen URLs. The ordinary-product page opens refinement 2, and the new editable-architecture study links the native Excalidraw file, SVG and original run. [Public verification](published/release-9747e96.json).
+The **9747e96** checkpoint completed a full public HTTP audit: all **fourteen** maintained pages return HTTP 200 with unique titles, matching canonical/social URLs, descriptions and structured data. The public sitemap lists those fourteen URLs. The ordinary-product page opens refinement 2, and the new editable-architecture study links the native Excalidraw file, SVG and original run. [Public verification](published/release-9747e96.json).
 
 The subsequent **6ed8946** checkpoint keeps the same fourteen canonical routes. Its updated Compare, Evidence and ordinary-request pages were all fetched from the public site with HTTP 200 and their expected current text. The Check workflow, install-branch publication and Pages build succeeded. [Three-page public observation](published/review12-checkpoint-6ed8946.json).
 
 The public case catalogue contains six products and **129 matched views**. Atlas 15 and Kanso 13 are deployed; Squoosh 8 and MEND refinement 2 have current public captures. The case selector uses each product's phone view and retains full task/viewport option names. Desktop/phone render observations and the retained selector corrections are in the [integration record](../reviews/v08/release-checks/refinement-2/README.md). The preceding [6ae00b2 public record](published/release-6ae00b2.json) retains its thirteen pages and 125 views.
 
-The latest actual Google attempt repeated the unquoted productive-ui query with hl=en, gl=tw and pws=0 at **2026-12-05 09:40:03 Asia/Taipei**. Google returned its traffic challenge, yielding no new organic rank. [Actual query observation](published/google-followup-9747e96.json). The earlier eight-result Google observations below remain the measured organic positions. The separate [search-provider retrieval](published/search-provider-followup-6ae00b2.json) retains its nine unrelated sources.
+At the 9747e96 checkpoint, an actual Google attempt repeated the unquoted productive-ui query with hl=en, gl=tw and pws=0 at **2026-12-05 09:40:03 Asia/Taipei**. Google returned its traffic challenge, yielding no new organic rank. [Actual query observation](published/google-followup-9747e96.json). The earlier eight-result Google observations below remain the measured organic positions. The separate [search-provider retrieval](published/search-provider-followup-6ae00b2.json) retains its nine unrelated sources.
 
 The secure Search Console sign-in was canceled. No property verification, sitemap submission or URL inspection was performed. [Account-action record](published/search-console-auth-cancelled.json).
 
@@ -110,13 +126,13 @@ The same unquoted Google queries still show no owned result among the eight stan
 
 ## Next indexing actions
 
-1. Completed: public source, Pages deployment, fourteen live canonical responses, social metadata and the lightweight install branch. The latest full audit and subsequent three-page observation are linked above.
+1. Completed: public source, Pages deployment, eighteen live canonical responses, social metadata and the lightweight install branch. The current public response record and all three successful workflows are linked above.
 2. In an owned Search Console property for URL prefix https://susuky.github.io/productive-ui/, submit https://susuky.github.io/productive-ui/sitemap.xml. Inspect the homepage, About, Install, Evidence and Compare URLs, Google's selected canonical and indexed-page state. Request indexing for new or changed URLs through the normal interface.
 3. Inspect **Settings → Search generative AI**. Record the actual Include, Exclude or Inherit state and effective parent setting. The [official control documentation](https://support.google.com/webmasters/answer/16908024) describes it. This session did not access an owned Search Console account.
 4. Repeat the same ordinary Google brand query after publication and retain result order, time, locale and rendered evidence. Acceptance is the owned homepage or repository at the first standard organic position.
 5. Use Search Console impressions, clicks, queries and generative-AI performance when account data becomes available. Record query-specific AI citations from their actual engine interface separately.
 
-Provider outcomes remain recorded individually: Google target absent in the inspected results; Search Console sign-in canceled before account actions; AI citations unobserved.
+Provider outcomes: the original Google inspections found no owned result in their eight standard organic entries; the latest Google browser attempt returned a traffic challenge; Search Console sign-in was canceled before account actions; AI citations remain unobserved.
 
 ## Published repository identity
 
@@ -162,7 +178,7 @@ README, installable skill source, frozen candidates and independent review score
 
 ## Extracted installable workflow
 
-[AI Discoverability](https://github.com/susuky/ai-discoverability) contains the reusable SEO/GEO/LLMO skill, a standard-library HTTP audit, fourteen passing tests, a fresh-context implementation experiment and this live Productive UI case. Its public install completed in 3.151 seconds using an existing npm cache and a fresh target directory.
+[AI Discoverability](https://github.com/susuky/ai-discoverability) contains the reusable SEO/GEO/LLMO skill, a standard-library HTTP audit, sixteen passing tests, a fresh-context implementation experiment and the measured live Productive UI case. [Current repository CI](https://github.com/susuky/ai-discoverability/actions/runs/47552010045) also passed the original fixture benchmark. Its public install completed in 3.151 seconds using an existing npm cache and a fresh target directory.
 
 ## Earlier twelve-page app releases
 

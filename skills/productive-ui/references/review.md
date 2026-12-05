@@ -5,6 +5,7 @@
 ## Define coverage from the request
 
 For a local change, inspect the changed flow and the adjacent behavior it affects.
+For a change review, establish the actual base and head revisions, read their diff, and follow the changed component into its routes and consumers. Replay the same task against the base when needed to distinguish an introduced defect, a regression and a pre-existing issue. Give each finding its observed user consequence and source location; preserve unrelated working changes.
 For a full product review, enumerate the visible navigation and the features revealed within it.
 Include dialogs, settings, contextual menus, charts, editors, and alternate app surfaces the user named.
 
