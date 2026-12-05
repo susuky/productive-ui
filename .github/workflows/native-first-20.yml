@@ -1,0 +1,35 @@
+name: Native first delivery 20
+on:
+  push:
+    branches: [study/native-first-20]
+    paths:
+      - 'docs/studies/plain-brief-native/initial/source/**'
+      - 'docs/studies/plain-brief-native/initial/project/**'
+      - 'docs/studies/plain-brief-native/initial/tests/**'
+      - '.github/workflows/native-first-20.yml'
+permissions:
+  contents: read
+concurrency:
+  group: native-first-20-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docs/studies/plain-brief-native/initial
+          fetch-depth: 1
+      - name: Build and operate native iPhone Simulator
+        run: bash docs/studies/plain-brief-native/initial/project/ci-native.sh
+      - name: Preserve native evidence and simulator app
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-first-20-${{ github.run_id }}
+          path: ${{ runner.temp }}/native20-evidence
+          retention-days: 3
+          compression-level: 6
+          if-no-files-found: error
