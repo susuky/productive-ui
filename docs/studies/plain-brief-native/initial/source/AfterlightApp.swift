@@ -525,7 +525,7 @@ struct WritingSheet: View {
                         Section {
                             TextEditor(text: $draft.note)
                                 .font(.body)
-                                .frame(height: focused == .note ? max(120, space.size.height - 88) : (textSize.isAccessibilitySize ? 380 : 300))
+                                .frame(height: min(300, max(120, space.size.height - 58)))
                                 .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
                                 .scrollContentBackground(.hidden)
                                 .focused($focused, equals: .note)

@@ -384,4 +384,24 @@ import XCTest
         XCTAssertEqual(app.staticTexts["record-note"].label, workBody + draftContinuation + largeContinuation)
         actions.append("Boundary measurements recorded as observed; original run06 native hit-area audit finding retained")
     }
+    func test42FocusedNativeEditor() throws {
+        launch()
+        let expected = workBody + draftContinuation + largeContinuation
+        assertTitle(workTitle)
+        XCTAssertEqual(app.staticTexts["record-note"].label, expected)
+        app.buttons["edit-record"].tap()
+        XCTAssertEqual(field("note-field").value as? String, expected)
+        replaceThroughSelection("note-field", expected)
+        capture("final-editor-keyboard")
+        let noteBottom = field("note-field").frame.maxY
+        let toolbarTop = app.buttons["hide-keyboard"].frame.minY
+        actions.append("Keyboard geometry: note bottom \(noteBottom), toolbar top \(toolbarTop)")
+        XCTAssertTrue(app.buttons["save-record"].isHittable)
+        XCTAssertTrue(app.buttons["close-editor"].isHittable)
+        save()
+        XCTAssertEqual(app.staticTexts["record-note"].label, expected)
+        actions.append("Existing complete 485-character note replaced through native Select All and saved without content changes")
+        XCTAssertLessThanOrEqual(noteBottom, toolbarTop + 1, "The focused note must remain above the keyboard toolbar")
+    }
+
 }

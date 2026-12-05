@@ -22,9 +22,9 @@ jobs:
           sparse-checkout: |
             docs/studies/plain-brief-native/initial
           fetch-depth: 1
-      - name: Build and replay focused native checks
+      - name: Build and replay final native editor
         timeout-minutes: 19
-        run: bash docs/studies/plain-brief-native/initial/project/ci-final-reading.sh
+        run: bash docs/studies/plain-brief-native/initial/project/ci-final-editor.sh
       - name: Preserve native evidence and simulator app
         if: always()
         uses: actions/upload-artifact@v4

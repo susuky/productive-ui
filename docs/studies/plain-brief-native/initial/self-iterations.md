@@ -70,3 +70,13 @@ No independent review was received before this work. Each change below follows t
 - The actual AX5 keyboard screenshot still showed the Form preserving a lower row position after focus/metadata collapse: note y272.7, bottom538; keyboard toolbar begins at496. Normal new-entry note y167, bottom437. The same native TextEditor row now aligns to the Form's top on note focus and keyboard-safe-height changes.
 - Latest verification is limited to the remaining reading/keyboard risk and native clear-boundary measurement. It restores the actual run06 JSON, reads and scrolls to the end, repeats only the existing note's identical replacement to exercise the observed keyboard state, saves the unchanged complete text, and records native search-clear boundary outcomes.
 - Run06 remains the completed authored data-flow evidence. The final focused run does not recreate the exhibition/work or repeat the full draft and search lifecycle. Every original result and screenshot remains unchanged.
+
+## Run 07 — complete reading tail and enlarged caret; normal replacement still clips its last line
+- Commit: b393af3cfd2c204ef43ab9267cd39c01574e0e73
+- GitHub Actions: https://github.com/susuky/productive-ui/actions/runs/47516523478
+- Result: 15m06s, exit 65. Normal focused reading/editor test and AX5 focused reading/editor test reached their save and geometry assertions, then failed their final audit assertions. The native clear-boundary measurement test passed.
+- The complete normal and AX5 reading-tail screenshots show the final paragraph through 一層藍。 and the local saved footer. The normal audit still reports record-note text clipping; AX5 reports contrast on the native navigation UILabel 作品. Both findings remain open in the record.
+- All four actual native-clear taps succeeded at offsets left/right/top/bottom 21 points from the icon center. The original run06 hit-area audit remains preserved.
+- Both recorded TextEditor frames end at y437; the keyboard toolbar begins at y496. AX5's final typed line and insertion point are visibly inside that area. The normal screenshot still clips the final line at the TextEditor's own bottom, despite the safe outer geometry.
+- The final writer adjustment keeps this same native TextEditor at a common 300-point height before and after focus on the observed device, capped by available container height. This removes the ordinary-size 300-to-270 height transition. No model, persistence, reading or search change is made.
+- The next run selects only test42FocusedNativeEditor at normal and AX5 sizes: the existing complete note is replaced through native Select All, captured with the actual keyboard and saved unchanged. Run07 remains the reading and clear-boundary evidence; its audit results are not rerun or relabeled.
