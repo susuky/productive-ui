@@ -64,9 +64,9 @@ final class Cold21OfflineUITests: XCTestCase {
         app.buttons["save-record"].tap()
         app.terminate(); app.launch()
         capture("offline-02-after-relaunch")
-        let entry = app.buttons.matching(NSPredicate(format:"label CONTAINS %@", title)).firstMatch
-        XCTAssertTrue(entry.waitForExistence(timeout: 8))
-        entry.tap()
+        let entry = app.staticTexts[title].firstMatch
+        XCTAssertTrue(entry.waitForExistence(timeout: 8), "Saved original title must be present after relaunch")
+        if !app.staticTexts["record-note"].exists { entry.tap() }
         capture("offline-03-reopened")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS %@", body)).firstMatch.exists)
         probeExternalNetwork("after-reopen", unavailable: true)
