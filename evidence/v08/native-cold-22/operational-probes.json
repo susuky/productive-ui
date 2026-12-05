@@ -31,5 +31,22 @@
     "stdout": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:088e039c-801e-0001-21e9-84b3ac000000\nTime:2026-12-05T18:50:48.6280756Z</Message></Error>",
     "stderr": "gh: HTTP 404\n",
     "resolution": "Observed the existing run to natural completion and retained its full artifact; no replacement run or cancellation was issued."
+  },
+  {
+    "classification": "review collection mistake; no product UI effect",
+    "operation": "initial attachment collection",
+    "raw_error": "KeyError: 'timestamp'",
+    "resolution": "Automatic failure attachments may have no timestamp; preserve null and retain the raw archive."
+  },
+  {
+    "classification": "read-only observer process capacity; no native job stopped",
+    "job_id": "eafcb22d20364671b27c12f025442bab",
+    "raw_error": "Too many running processes; cancel or wait for one first",
+    "resolution": "Cancelled and drained only two zero-output read-only artifact observers. Used direct GitHub job API and one-shot downloads."
+  },
+  {
+    "classification": "review collection name collision; original attachments intact in raw archives",
+    "operation": "two Complete Issue Description attachments in one test",
+    "resolution": "Collector keeps both names with ordinal suffixes; collected all original stages again."
   }
 ]

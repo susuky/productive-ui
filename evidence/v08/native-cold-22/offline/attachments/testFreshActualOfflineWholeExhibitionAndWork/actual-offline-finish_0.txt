@@ -1,0 +1,84 @@
+{
+  "final_offline_observation" : {
+    "https" : {
+      "argv" : [
+        "/usr/bin/curl",
+        "--noproxy",
+        "*",
+        "--connect-timeout",
+        "4",
+        "--max-time",
+        "7",
+        "-fsS",
+        "https://www.apple.com/library/test/success.html"
+      ],
+      "exit_code" : 6,
+      "stderr" : "curl: (6) Could not resolve host: www.apple.com\n",
+      "stdout" : ""
+    },
+    "kind" : "network-observation",
+    "name" : "after-ui-readback-before-restoration",
+    "network" : {
+      "argv" : [
+        "/sbin/ifconfig",
+        "en0"
+      ],
+      "exit_code" : 0,
+      "stderr" : "",
+      "stdout" : "en0: flags=8822<BROADCAST,SMART,SIMPLEX,MULTICAST> mtu 1500\n\toptions=400<CHANNEL_IO>\n\tether a6:18:ba:31:19:b4\n\tnd6 options=201<PERFORMNUD,DAD>\n\tmedia: autoselect <full-duplex,flow-control>\n\tstatus: inactive\n"
+    },
+    "route" : {
+      "argv" : [
+        "/sbin/route",
+        "-n",
+        "get",
+        "default"
+      ],
+      "exit_code" : 0,
+      "stderr" : "route: writing to routing socket: not in table\n",
+      "stdout" : ""
+    },
+    "utc" : "2026-12-05T20:09:24.083195+00:00"
+  },
+  "restoration" : {
+    "https" : {
+      "argv" : [
+        "/usr/bin/curl",
+        "--noproxy",
+        "*",
+        "--connect-timeout",
+        "4",
+        "--max-time",
+        "7",
+        "-fsS",
+        "https://www.apple.com/library/test/success.html"
+      ],
+      "exit_code" : 0,
+      "stderr" : "",
+      "stdout" : "<HTML><HEAD><TITLE>Success</TITLE></HEAD><BODY>Success</BODY></HTML>"
+    },
+    "kind" : "network-observation",
+    "name" : "after-restoration",
+    "network" : {
+      "argv" : [
+        "/sbin/ifconfig",
+        "en0"
+      ],
+      "exit_code" : 0,
+      "stderr" : "",
+      "stdout" : "en0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500\n\toptions=400<CHANNEL_IO>\n\tether a6:18:ba:31:19:b4\n\tinet6 fe80::1c47:1196:4da4:98fc%en0 prefixlen 64 secured scopeid 0x7 \n\tinet 192.168.64.7 netmask 0xffffff00 broadcast 192.168.64.255\n\tnd6 options=201<PERFORMNUD,DAD>\n\tmedia: autoselect <full-duplex,flow-control>\n\tstatus: active\n"
+    },
+    "route" : {
+      "argv" : [
+        "/sbin/route",
+        "-n",
+        "get",
+        "default"
+      ],
+      "exit_code" : 0,
+      "stderr" : "",
+      "stdout" : "   route to: default\ndestination: default\n       mask: default\n    gateway: 192.168.64.1\n  interface: en0\n      flags: <UP,GATEWAY,DONE,STATIC,PRCLONING,GLOBAL>\n recvpipe  sendpipe  ssthresh  rtt,msec    rttvar  hopcount      mtu     expire\n       0         0         0         0         0         0      1500         0 \n"
+    },
+    "utc" : "2026-12-05T20:09:28.825218+00:00"
+  }
+}

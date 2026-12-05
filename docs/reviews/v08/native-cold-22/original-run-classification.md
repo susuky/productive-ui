@@ -25,3 +25,11 @@ Two read-only artifact observers were cancelled and drained after a third observ
 ## Narrow largest-text writing probe
 
 Run 47561161583 passed complete long exhibition/work save and reopen at normal text and complete reading at the maximum accessibility size. At maximum size with the venue keyboard open, the note view has zero height. The original helper tried to tap that view and stopped. The original failure hierarchy and recording show a visible keyboard-toolbar pen button, accessibility label 寫心得 and identifier write-note, plus 收起鍵盤. A focused repeat uses that native pen action to establish the actual complete writing path. The unentered body in the original partial draft is recorded as incomplete entry, not saved-text loss.
+
+## Completed focused confirmations
+
+Fresh draft run 47561731931 passed background continuation, cold relaunch via 繼續寫, explicit save, and reopened full body. The same original ID persisted from unsaved draft to saved exhibition. All title, venue, and complete body comparisons were exact.
+
+Fresh offline run 47562766361 passed the whole exhibition and linked-work journeys while the actual default network interface was down for 149.861714 seconds. The restoration process was scheduled 240 seconds ahead before disconnect; HTTPS observations returned exit 0 before, exit 6 during and after complete UI readback, and exit 0 after restoration. All saved values and exhibition/work IDs were exact and stable. The earlier short aborted network probes remain in the original stages.
+
+The collector now preserves repeated diagnostic attachment names with ordinal suffixes. Synchronous localhost-HTTP warnings concern this reviewer test controller; they are not product warnings.
