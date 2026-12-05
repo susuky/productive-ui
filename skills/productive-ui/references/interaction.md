@@ -74,6 +74,10 @@ Show pending work at the affected item.
 Only label an operation saved after the data layer confirms it.
 Use an explicit "Saved locally" or equivalent when that is the actual persistence model.
 
+When edits remain pending after leaving a detail view, show that state at the original item and make resuming immediate. Derive list previews, summaries and downloads from the same explicit saved-or-pending state. Before exporting, resolve the affected pending values or clearly present which values will be exported; include the user's relevant notes and current filter scope. Replay: edit without Save, close, reload, find the draft, then export and inspect the actual file.
+
+Keep user-authored text complete. Use a length limit only when a real storage or product constraint requires it, and expose that constraint before input is lost. Name an editor for the object and full task it changes; a title-edit entry can open the same full session editor without renaming the dialog to the entry control.
+
 When the app uses browser storage, keep durable saves and optional session-state writes inside their appropriate error boundaries. A failed filter or scroll-state write should leave navigation usable. Exercise the existing storage failure path and inspect page errors as well as the on-screen message. Verify every visible saved indicator agrees with the actual write result.
 
 Retain input after a failed submission.

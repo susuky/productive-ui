@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1050" viewBox="0 0 1320 1050" role="img" aria-labelledby="diagram-title diagram-description">
+<title id="diagram-title">From PDF to cited answer</title><desc id="diagram-description">Architecture of a small document-reading app. Original PDFs remain in object storage. Extracted passages retain source page numbers, so answers link to the original pages.</desc>
+<defs>
+<marker id="arrow-neutral" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L8.5 5 L1 9" fill="none" stroke="#536964" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></marker>
+<marker id="arrow-upload" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L8.5 5 L1 9" fill="none" stroke="#286f61" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></marker>
+<marker id="arrow-ask" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L8.5 5 L1 9" fill="none" stroke="#77529b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></marker>
+</defs><g font-family="Arial, Helvetica, sans-serif">
+<rect id="b-bg" x="0" y="0" width="1320" height="1050" rx="0" fill="#f8f7f3" stroke="transparent" stroke-width="1.3"/>
+<text id="b-eyebrow" x="45" y="48" font-size="14" fill="#526661" letter-spacing="0">DOCUMENT READER  /  ARCHITECTURE</text>
+<text id="b-title" x="45" y="98" font-size="38" fill="#183a3b" letter-spacing="0">From PDF to cited answer</text>
+<polyline id="b-use" points="280,210 350,210" fill="none" stroke="#536964" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-neutral)"/>
+<polyline id="b-auth" points="560,210 970,210" fill="none" stroke="#536964" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-neutral)" marker-start="url(#arrow-neutral)"/>
+<polyline id="b-requests" points="455,260 455,295.0 770,295.0 770,330" fill="none" stroke="#536964" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-neutral)" marker-start="url(#arrow-neutral)"/>
+<polyline id="b-metadata" points="770,430 770,470.0 175,470.0 175,510" fill="none" stroke="#286f61" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-upload)"/>
+<polyline id="b-store" points="770,430 770,470.0 455,470.0 455,510" fill="none" stroke="#286f61" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-upload)"/>
+<polyline id="b-enqueue" points="770,430 770,470.0 770,470.0 770,510" fill="none" stroke="#286f61" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-upload)"/>
+<polyline id="b-consume" points="875,560 970,560" fill="none" stroke="#286f61" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-upload)"/>
+<polyline id="b-read" points="560,560 970,560" fill="none" stroke="#286f61" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-upload)"/>
+<polyline id="b-indexing" points="1075,610 1075,675.0 1075,675.0 1075,740" fill="none" stroke="#286f61" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-upload)"/>
+<polyline id="b-retrieve" points="770,430 770,585.0 1075,585.0 1075,740" fill="none" stroke="#77529b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-ask)" marker-start="url(#arrow-ask)"/>
+<polyline id="b-answer" points="770,430 770,645.0 770,645.0 770,860" fill="none" stroke="#77529b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-ask)" marker-start="url(#arrow-ask)"/>
+<polyline id="b-citations" points="665,925 560,925" fill="none" stroke="#77529b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-ask)"/>
+<rect id="b-reader" x="70" y="160" width="210" height="100" rx="12" fill="#ffffff" stroke="#ccd4cd" stroke-width="1.3"/>
+<text id="b-reader-t" x="88" y="192" font-size="22" fill="#183a3b" letter-spacing="0">Reader</text>
+<rect id="b-web" x="350" y="160" width="210" height="100" rx="12" fill="#183a3b" stroke="#ccd4cd" stroke-width="1.3"/>
+<text id="b-web-t" x="368" y="192" font-size="22" fill="#ffffff" letter-spacing="0">Web app</text>
+<text id="b-web0" x="368" y="218" font-size="15" fill="#d4e6df" letter-spacing="0">Upload · search · ask</text>
+<rect id="b-google" x="970" y="160" width="210" height="100" rx="12" fill="#ffffff" stroke="#ccd4cd" stroke-width="1.3"/>
+<text id="b-google-t" x="988" y="192" font-size="22" fill="#183a3b" letter-spacing="0">Google</text>
+<text id="b-google0" x="988" y="218" font-size="15" fill="#526661" letter-spacing="0">Identity provider</text>
+<rect id="b-api" x="665" y="330" width="210" height="100" rx="12" fill="#183a3b" stroke="#ccd4cd" stroke-width="1.3"/>
+<text id="b-api-t" x="683" y="362" font-size="22" fill="#ffffff" letter-spacing="0">API</text>
+<text id="b-api0" x="683" y="388" font-size="15" fill="#d4e6df" letter-spacing="0">Document operations</text>
+<rect id="b-postgres" x="70" y="510" width="210" height="100" rx="12" fill="#ffffff" stroke="#ccd4cd" stroke-width="1.3"/>
+<text id="b-postgres-t" x="88" y="542" font-size="22" fill="#183a3b" letter-spacing="0">PostgreSQL</text>
+<text id="b-postgres0" x="88" y="568" font-size="15" fill="#526661" letter-spacing="0">Document metadata</text>
+<rect id="b-original" x="350" y="510" width="210" height="100" rx="12" fill="#ffffff" stroke="#ccd4cd" stroke-width="1.3"/>
+<text id="b-original-t" x="368" y="542" font-size="22" fill="#183a3b" letter-spacing="0">Object storage</text>
+<text id="b-original0" x="368" y="568" font-size="15" fill="#526661" letter-spacing="0">Original PDF</text>
+<text id="b-original1" x="368" y="588" font-size="15" fill="#526661" letter-spacing="0">Pages kept intact</text>
+<rect id="b-queue" x="665" y="510" width="210" height="100" rx="12" fill="#ffffff" stroke="#ccd4cd" stroke-width="1.3"/>
+<text id="b-queue-t" x="683" y="542" font-size="22" fill="#183a3b" letter-spacing="0">Job queue</text>
+<text id="b-queue0" x="683" y="568" font-size="15" fill="#526661" letter-spacing="0">Parsing jobs</text>
+<rect id="b-worker" x="970" y="510" width="210" height="100" rx="12" fill="#ffffff" stroke="#ccd4cd" stroke-width="1.3"/>
+<text id="b-worker-t" x="988" y="542" font-size="22" fill="#183a3b" letter-spacing="0">Worker</text>
+<text id="b-worker0" x="988" y="568" font-size="15" fill="#526661" letter-spacing="0">Extract PDF text</text>
+<rect id="b-index" x="970" y="740" width="210" height="100" rx="12" fill="#ffffff" stroke="#ccd4cd" stroke-width="1.3"/>
+<text id="b-index-t" x="988" y="772" font-size="22" fill="#183a3b" letter-spacing="0">Search index</text>
+<text id="b-index0" x="988" y="798" font-size="15" fill="#526661" letter-spacing="0">Passages by document</text>
+<text id="b-index1" x="988" y="818" font-size="15" fill="#526661" letter-spacing="0">with source page numbers</text>
+<rect id="b-llm" x="665" y="860" width="210" height="100" rx="12" fill="#ffffff" stroke="#ccd4cd" stroke-width="1.3"/>
+<text id="b-llm-t" x="683" y="892" font-size="22" fill="#183a3b" letter-spacing="0">LLM</text>
+<text id="b-llm0" x="683" y="918" font-size="15" fill="#526661" letter-spacing="0">Grounded answer</text>
+<text id="b-llm1" x="683" y="938" font-size="15" fill="#526661" letter-spacing="0">with source citations</text>
+<rect id="b-sources" x="350" y="860" width="210" height="100" rx="12" fill="#ffffff" stroke="#ccd4cd" stroke-width="1.3"/>
+<text id="b-sources-t" x="368" y="892" font-size="22" fill="#183a3b" letter-spacing="0">Source pages</text>
+<text id="b-sources0" x="368" y="918" font-size="15" fill="#526661" letter-spacing="0">Quoted passages</text>
+<text id="b-sources1" x="368" y="938" font-size="15" fill="#526661" letter-spacing="0">from original PDF</text>
+</g></svg>
