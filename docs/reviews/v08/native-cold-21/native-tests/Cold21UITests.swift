@@ -72,7 +72,7 @@ final class Cold21UITests: XCTestCase {
         app.launch()
         capture("12-after-draft-termination-relaunch")
         if !app.textViews["note-field"].exists {
-            let draft = app.buttons.matching(NSPredicate(format:"label CONTAINS %@", "草稿")).firstMatch
+            let draft = app.buttons["resume-new-visit"]
             XCTAssertTrue(draft.waitForExistence(timeout: 10), "Draft recovery must have a discoverable visible entry")
             draft.tap()
         }
