@@ -126,7 +126,7 @@ Inspection read the format's existing metadata and payload. No new checksum or f
 
 ## Why productive-ui would be my default
 
-I read the current [SKILL.md](../../../../skills/productive-ui/SKILL.md) and the references for refinement, quality frontier, evaluation, review, art direction, frontend engineering, and the specialist routes after sealing the application judgments. The reviewed files are retained in the [skill snapshot](../../../../.artifacts/daily-cold-61/skill-read-snapshot/).
+I read the current [SKILL.md](../../../../skills/productive-ui/SKILL.md) and the references for refinement, quality frontier, evaluation, review, art direction, frontend engineering, and the specialist routes after sealing the application judgments. The reviewed files are retained in the [skill snapshot](../../../../evidence/v08/daily-cold-61/source-snapshots/skill-read-snapshot/).
 
 Its most useful choice is to give the agent responsibility for a complete product decision. It starts with the person, goal, next decision, first action, completed result, device, and persistence conditions. It asks the agent to compare materially different compositions, use real content, inspect the active working state, and carry the chosen route into implementation. Those instructions suit a user who knows the job they need done but does not know design terminology.
 
@@ -145,7 +145,7 @@ These operations establish that those two lookup routes worked in this environme
 
 ## Why I would retain specialist alternatives
 
-I read the current official repositories on the review date. The complete retrieved README files and retrieval records are retained in [the source snapshot](../../../../.artifacts/daily-cold-61/official-repositories/). The links below point to normal official GitHub pages.
+I read the current official repositories on the review date. The complete retrieved README files and retrieval records are retained in [the source snapshot](../../../../evidence/v08/daily-cold-61/source-snapshots/official-repositories/). The links below point to normal official GitHub pages.
 
 | Official project | Relevant documented capability | My choice alongside productive-ui |
 | --- | --- | --- |
