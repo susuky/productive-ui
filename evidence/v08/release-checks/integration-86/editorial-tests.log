@@ -1,0 +1,26 @@
+test_html_without_relationship_model_reports_partial (__main__.EditorialBrowserReview.test_html_without_relationship_model_reports_partial) ... ok
+test_svg_complete_authored_graph_and_actual_geometry (__main__.EditorialBrowserReview.test_svg_complete_authored_graph_and_actual_geometry) ... FAIL
+test_svg_real_defects_reach_existing_checks (__main__.EditorialBrowserReview.test_svg_real_defects_reach_existing_checks) ... FAIL
+test_unannotated_html_mapping_and_transformed_routes (__main__.EditorialBrowserReview.test_unannotated_html_mapping_and_transformed_routes) ... ok
+test_unmatched_node_selector_is_unmeasured (__main__.EditorialBrowserReview.test_unmatched_node_selector_is_unmeasured) ... ok
+
+======================================================================
+FAIL: test_svg_complete_authored_graph_and_actual_geometry (__main__.EditorialBrowserReview.test_svg_complete_authored_graph_and_actual_geometry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/nvidia/ping/productive-ui/scripts/read-editorial-diagram.test.py", line 48, in test_svg_complete_authored_graph_and_actual_geometry
+    self.assertEqual(code, 0, result.get("diagnostics"))
+AssertionError: 2 != 0 : [{'code': 'native-renderer-error', 'message': 'page.screenshot: Timeout 30000ms exceeded.\nCall log:\n\x1b[2m  - taking page screenshot\x1b[22m\n\x1b[2m  - waiting for fonts to load...\x1b[22m\n\x1b[2m  - fonts loaded\x1b[22m\n', 'stack': 'page.screenshot: Timeout 30000ms exceeded.\nCall log:\n\x1b[2m  - taking page screenshot\x1b[22m\n\x1b[2m  - waiting for fonts to load...\x1b[22m\n\x1b[2m  - fonts loaded\x1b[22m\n\n    at /home/nvidia/ping/productive-ui/skills/productive-ui/scripts/read-diagram-native.mjs:316:16'}]
+
+======================================================================
+FAIL: test_svg_real_defects_reach_existing_checks (__main__.EditorialBrowserReview.test_svg_real_defects_reach_existing_checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/nvidia/ping/productive-ui/scripts/read-editorial-diagram.test.py", line 59, in test_svg_real_defects_reach_existing_checks
+    self.assertEqual(code, 1)
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 5 tests in 62.611s
+
+FAILED (failures=2)

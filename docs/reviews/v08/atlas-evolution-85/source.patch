@@ -1,0 +1,202 @@
+--- a/apps/web/src/pages/Training.tsx
++++ b/apps/web/src/pages/Training.tsx
+@@ -1051,10 +1051,11 @@
+         return <div className="training-page">{!(session && this.state.tab === 'sessions') && <><Heading title={t("訓練紀錄")} action={this.state.tab === 'sessions' && <div className="training-heading-actions">{(scoped || sessions.length > 0) && <Button kind="text small training-copy-last" aria-label={c('複製上次訓練', 'Copy last workout', '前回のトレーニングをコピー')} title={c('複製上次訓練', 'Copy last workout', '前回のトレーニングをコピー')} disabled={this.state.copyingLast} onClick={() => void this.copyLast(sessions.find(item => item.data.status === 'completed') || sessions[0])}><Icon name="copy"/></Button>}<Button kind="primary" data-ux-action="start_workout" onClick={this.start}><Icon name="plus"/>{t("新增訓練紀錄")}</Button></div>}/>
+             <div className="tabs"><button className={this.state.tab === 'sessions' ? 'selected' : ''} aria-pressed={this.state.tab === 'sessions'} onClick={() => this.navigate({ tab: '', view: 'history', session: '' })}>{t("訓練")}</button><button className={this.state.tab === 'exercises' ? 'selected' : ''} aria-pressed={this.state.tab === 'exercises'} onClick={() => this.navigate({ tab: 'exercises', session: '' })}>{t("動作庫")}<span>{exerciseCatalog(ctx.rows, ctx.user.id, undefined, true).exercises.length}</span></button></div></>}
+             {this.state.tab === 'exercises' ? <ExerciseLibrary ctx={ctx}/> : session ? <div className="workout-editor">
+-                <div className="session-top compact-session-top"><Button kind="text small session-back" aria-label={this.returnPath()?.startsWith('/insights') ? strengthCopy('返回分析', 'Back to analysis') : this.returnPath()?.startsWith('/journal') ? t('返回日誌') : this.returnPath() ? strengthCopy('返回', 'Back') : t('返回列表')} disabled={disabled} onClick={this.backToJournal}><span className="flipped"><Icon name="arrow" size={18}/></span></Button><div className="grow"><SessionTitle key={session.id} title={sessionDisplayName(session.data) || t('訓練紀錄')}/><p><span className="session-date-status">{session.data.date} · {session.data.status === 'active' ? t('進行中') : session.data.status === 'skipped' ? t('未進行') : t('已記錄')}</span>{entriesReady && <span ref={this.savedState} className="session-save-state" role="status" tabIndex={-1}>{hasPending ? <Button className="session-save-inline" kind="primary small" disabled={disabled || activityBusy} aria-label={c('儲存修改', 'Save changes', '変更を保存')} data-ux-action="save_workout" onClick={()=>this.saveSession(session)}>{this.state.saving?t('儲存中'):t('儲存')}</Button> : c('已存本機', 'Saved locally', '端末に保存済み')}</span>}{session.data.status==='active'&&editorSetCount>0&&<span className="session-set-progress">{recordedSets} / {editorSetCount} {t('組')}</span>}</p></div></div>
++                <div className="session-top compact-session-top"><Button kind="text small session-back" aria-label={this.returnPath()?.startsWith('/insights') ? strengthCopy('返回分析', 'Back to analysis') : this.returnPath()?.startsWith('/journal') ? t('返回日誌') : this.returnPath() ? strengthCopy('返回', 'Back') : t('返回列表')} disabled={disabled} onClick={this.backToJournal}><span className="flipped"><Icon name="arrow" size={18}/></span></Button><div className="grow"><SessionTitle key={session.id} title={sessionDisplayName(session.data) || t('訓練紀錄')}/></div></div>
+ 
+                 <div className="workout-command-bar">
+-                <WorkoutRecovery key={ctx.user.id+':'+session.id+':'+ctx.privacyGeneration} ctx={ctx} session={session} disabled={disabled} onBusy={recoverySaving=>this.setState({recoverySaving})} prepareInputs={this.prepareRecoveryInputs}/>
++                <p className="session-context"><span className="session-date-status">{session.data.date}<span className="session-status-label"> · {session.data.status === 'active' ? t('進行中') : session.data.status === 'skipped' ? t('未進行') : t('已記錄')}</span></span>{entriesReady && <span ref={this.savedState} className="session-save-state" role="status" tabIndex={-1} title={!hasPending ? c('已存本機', 'Saved locally', '端末に保存済み') : undefined}>{hasPending ? <Button className="session-save-inline" kind="primary small" disabled={disabled || activityBusy} aria-label={c('儲存修改', 'Save changes', '変更を保存')} data-ux-action="save_workout" onClick={()=>this.saveSession(session)}>{this.state.saving?t('儲存中'):t('儲存')}</Button> : <span className="session-local-confirmation"><Icon name="check" size={16}/><span className="sr-only">{c('已存本機', 'Saved locally', '端末に保存済み')}</span></span>}</span>}{session.data.status==='active'&&editorSetCount>0&&<span className="session-set-progress">{recordedSets} / {editorSetCount} {t('組')}</span>}</p>
++                <WorkoutRecovery compact key={ctx.user.id+':'+session.id+':'+ctx.privacyGeneration} ctx={ctx} session={session} disabled={disabled} onBusy={recoverySaving=>this.setState({recoverySaving})} prepareInputs={this.prepareRecoveryInputs}/>
+                 <RestTimer key={ctx.user.id + ':' + (ctx.privacyGeneration || 0) + ':' + session.id} ctx={ctx} session={session} blocks={sessionBlocks} renderToggle={timerToggle => <WorkoutActions disabled={disabled} timerToggle={timerToggle}
+                     planReference={<WorkoutPlanReference ctx={ctx} date={session.data.date} session={session} disabled={disabled}/>}
+                     noteAction={<Button kind="text small workout-settings-action" disabled={disabled} aria-label={c('當日筆記', 'Workout notes', '当日のメモ')} title={c('當日筆記', 'Workout notes', '当日のメモ')} onClick={() => ctx.modal(c('當日筆記', 'Workout notes', '当日のメモ'), <SessionForm ctx={ctx} row={session} focusNote/>)}><Icon name="edit" size={18}/><span>{c('筆記', 'Notes', 'メモ')}</span></Button>}
+--- a/apps/web/src/pages/Training.css
++++ b/apps/web/src/pages/Training.css
+@@ -327,3 +327,33 @@
+ .session-save-state { display:inline-flex; align-items:center; min-inline-size:0; }
+ .session-save-state:focus { outline:2px solid var(--accent); outline-offset:3px; border-radius:.25rem; }
+ .session-save-inline { min-block-size:44px; padding:.35rem .75rem; }
++
++/* Date, local save and recovery share the existing workout commands. */
++.workout-command-bar { align-items:center; }
++.workout-command-bar .session-context { display:flex; align-items:center; flex-wrap:wrap; flex:1 1 auto; min-inline-size:0; gap:0 .5rem; margin:0; font-size:.75rem; color:var(--muted); }
++.session-context .session-date-status { white-space:normal; }
++.session-context .session-save-state { margin-inline-start:0; flex:none; }
++.session-context .session-save-state > svg { color:var(--accent); flex:none; }
++.workout-command-bar > .workout-recovery.workout-recovery-compact:not([open]) { flex:0 0 44px; padding:0; }
++.workout-command-bar > .workout-tools { margin-inline-start:0; }
++@media (max-width:600px) {
++ .workout-command-bar { gap:4px; }
++ .workout-command-bar .session-context { flex:1 1 0; }
++ .workout-command-bar .workout-settings-action { inline-size:44px; min-inline-size:44px; padding:0; gap:0; }
++ .workout-command-bar .workout-settings-action > span { display:none; }
++}
++
++/* The shell already names sync state; keep the phone context focused on the date.
++   Pending Save remains a visible action, and the complete state remains accessible. */
++@media (max-width: 600px) {
++ .session-context .session-status-label,
++ .session-context .session-local-confirmation {
++  position:absolute;inline-size:1px;block-size:1px;padding:0;margin:-1px;
++  overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;
++ }
++}
++@media (max-width: 600px) and (max-height: 600px) {
++ .main-content:has(.workout-editor) { padding-block-start:12px; }
++ .workout-command-bar { margin-block-end:4px; }
++ .workout-editor .routine-block:not(.is-recorded-block) > header { padding-block:4px; }
++}
+--- a/apps/web/src/components/WorkoutRecovery.tsx
++++ b/apps/web/src/components/WorkoutRecovery.tsx
+@@ -9,11 +9,11 @@
+ import {recoveryAdviceFromRows,recoveryChoiceLabel,recoveryReasonText,workoutAdviceTitle,workoutRecoveryPrompt} from '../lib/workout-recovery.ts';
+ import {RecoveryFreshness} from './RecoveryFreshness.tsx';
+ import {HealthDeviceStatus} from './HealthDeviceStatus.tsx';
+-import {Button} from './ui.tsx';
++import {Button,Icon} from './ui.tsx';
+ import {coachText as c} from '../lib/coach-copy.ts';
+ import './WorkoutRecovery.css';
+ 
+-export function WorkoutRecovery({ctx,session,disabled,onBusy,prepareInputs}:{ctx:UIContext;session:RecordRow;disabled:boolean;
++export function WorkoutRecovery({ctx,session,disabled,onBusy,prepareInputs,compact=false}:{ctx:UIContext;session:RecordRow;disabled:boolean;compact?:boolean;
+     onBusy:(busy:boolean)=>void;prepareInputs:()=>Promise<ReadonlySet<string>>}){
+     const scoped=useScopedRows(ctx,dailyHealthQueries(session.data.date)),rows=ctx.repo.readScopedView?scoped.rows:ctx.rows;
+     const {timezone}=getPreferences();
+@@ -44,8 +44,8 @@
+     if(!view)return <p className="workout-recovery" role="status">{c('讀取恢復資料…','Loading recovery…','回復データを読み込み中…')}</p>;
+     const {summary,advice}=view;
+     const active=session.data.status==='active';
+-    return <details className="workout-recovery" data-workout-recovery data-recovery-state={advice.mode} data-recovery-freshness={advice.freshness} aria-label={c('恢復與訓練選擇','Recovery and workout choice','回復とトレーニングの選択')}>
+-        <summary aria-label={c('恢復','Recovery','回復')+': '+workoutAdviceTitle(advice)+(selected?' · '+recoveryChoiceLabel(selected):'')}><strong className="workout-recovery-title">{workoutAdviceTitle(advice)}</strong><strong className="workout-recovery-short" aria-hidden="true">{c('恢復','Recovery','回復')}</strong>{selected&&<span className="workout-recovery-current"> · {recoveryChoiceLabel(selected)}</span>}</summary>
++    return <details className={'workout-recovery'+(compact?' workout-recovery-compact':'')} data-workout-recovery data-recovery-state={advice.mode} data-recovery-freshness={advice.freshness} aria-label={c('恢復與訓練選擇','Recovery and workout choice','回復とトレーニングの選択')}>
++        <summary title={c('恢復','Recovery','回復')+': '+workoutAdviceTitle(advice)} aria-label={c('恢復','Recovery','回復')+': '+workoutAdviceTitle(advice)+(selected?' · '+recoveryChoiceLabel(selected):'')}>{compact&&<span className="workout-recovery-icon" aria-hidden="true"><Icon name="heart" size={20}/></span>}<strong className="workout-recovery-title">{workoutAdviceTitle(advice)}</strong><strong className="workout-recovery-short" aria-hidden="true">{c('恢復','Recovery','回復')}</strong>{selected&&<span className="workout-recovery-current"> · {recoveryChoiceLabel(selected)}</span>}</summary>
+         <header><a href={'#/body/recovery?date='+session.data.date+'&score=atlas'}>{advice.freshness==='pending'?<RecoveryFreshness freshness={summary.recoveryFreshness} previousRecovery={summary.previousRecovery}/>:<strong>{workoutAdviceTitle(advice)}</strong>}</a><span>{session.data.date.slice(5).replace('-','/')}</span></header>
+         <ul className="workout-recovery-reasons">{advice.reasons.filter(reason=>reason.kind!=='pending').map((reason,index)=><li key={index}>{recoveryReasonText(reason)}</li>)}</ul>
+         {active&&<><p className="workout-recovery-suggestion">{c('建議：','Suggested: ','提案：')}{recoveryChoiceLabel(advice.suggestedChoice)}</p>
+--- a/apps/web/src/components/WorkoutRecovery.css
++++ b/apps/web/src/components/WorkoutRecovery.css
+@@ -19,3 +19,13 @@
+ .workout-recovery-current{color:var(--muted)}
+ .workout-recovery[open]{padding-block-end:.65rem}
+ .workout-recovery[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.65rem}
++
++.workout-recovery-compact:not([open]) > summary { display:flex; align-items:center; justify-content:center; inline-size:44px; min-block-size:44px; padding:0; color:var(--accent); }
++.workout-recovery-compact:not([open]) > summary::after,
++.workout-recovery-compact:not([open]) > summary::-webkit-details-marker,
++.workout-recovery-compact:not([open]) > summary > :is(.workout-recovery-title,.workout-recovery-short,.workout-recovery-current) { display:none; }
++.workout-recovery-icon { display:inline-flex; align-items:center; }
++.workout-recovery-compact[open] > summary > .workout-recovery-icon { display:none; }
++.workout-command-bar .workout-recovery-compact[open] > summary > .workout-recovery-title,
++.workout-command-bar .workout-recovery-compact[open] > summary > .workout-recovery-current { display:inline; }
++.workout-command-bar .workout-recovery-compact[open] > summary > .workout-recovery-short { display:none; }
+--- a/apps/web/src/App.tsx
++++ b/apps/web/src/App.tsx
+@@ -999,6 +999,6 @@
+         const moreActive = moreGroups.some(group => group.items.some(([url]) => activeRoute(path, url)));
+         const secondaryNav = [...recordingNav.slice(4), ...analysisNav];
+         const selectedSecondary = secondaryNav.find(([url]) => activeRoute(path, url));
+-        return <ActivityProvider key={ctx.user.id+':'+(ctx.privacyGeneration||0)} ctx={ctx}><div className="app-shell"><UxTraceCapture repo={ctx.repo} route={path}/><a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>{t("跳至主要內容")}</a><aside className="sidebar"><a className="brand" href="#/overview"><div className="brand-mark"><img src="/icon.svg" alt="" aria-hidden="true"/></div><strong>Training Atlas</strong></a><nav aria-label={t('主要導航')}><section className="nav-group daily-nav" aria-label={groups[0].label}>{recordingNav.slice(0, 4).map(navigationLink)}</section>{selectedSecondary && <section className="nav-group selected-secondary">{navigationLink(selectedSecondary)}</section>}<details className="sidebar-secondary"><summary>{coachText('規劃與回顧', 'Plan & review', '計画と振り返り')}</summary><section className="nav-group">{secondaryNav.filter(item => item !== selectedSecondary).map(navigationLink)}</section></details></nav><div className="sidebar-bottom"><div className="sidebar-settings-row"><a href="#/settings/data" className={activeRoute(path,'/settings/data') ? 'active' : ''} aria-current={activeRoute(path,'/settings/data') ? 'page' : undefined}><Icon name="settings"/>{t("資料與設定")}</a><div id="desktop-sync-slot" className="sidebar-sync-slot"/></div><AccountMenu key={this.state.user.id} name={this.state.user.name} logout={this.logout} route={path}/></div></aside><div className="main-shell"><header className={'topbar' + (this.state.reauthRequired ? ' requires-reauth' : '')}><MobileHeader route={path} onBack={() => { this.navigation?.back(); }}/><div className="topbar-actions">{this.state.reauthRequired && <Button onClick={this.reauthenticate}>{t("重新登入")}</Button>}<ShellSyncStatus><button className={'sync-indicator ' + (this.state.status === '已同步' ? 'synced' : '')} onClick={() => this.state.reauthRequired ? this.reauthenticate() : this.state.status === '有衝突' ? this.goto('/settings/sync') : this.sync()} aria-label={t(this.state.status === '有衝突' ? '有衝突，開啟同步詳情' : this.state.status)} title={t(this.state.status === '有衝突' ? '查看待處理紀錄' : this.state.reauthRequired ? '重新登入並同步本機紀錄' : this.state.status === '已同步' ? '紀錄與附件皆已同步' : '立即同步')}><span className="status-dot"/>{t(syncLabel[this.state.status]||this.state.status)}{this.state.pending > 0 ? ` (${this.state.pending})` : ''}</button></ShellSyncStatus><a href="#/settings/data" className="mobile-settings" aria-label={t("設定")} aria-current={path.startsWith('/settings') ? 'page' : undefined}><Icon name="settings"/></a></div></header><ActivityDock ctx={ctx}/><main id="main-content" tabIndex={-1} className="main-content" key={this.state.user.id + ':' + path.split('/')[1]}><PageErrorBoundary route={path}><React.Suspense fallback={<div className="loading-state" role="status">{t("載入中…")}</div>}>{page}</React.Suspense></PageErrorBoundary></main></div><nav className="mobile-nav" aria-label={t("主要導航")}>{mobileNav.map(([url, icon, label]) => <a key={url} href={'#' + url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined}><Icon name={icon} size={20}/><span>{t(label)}</span></a>)}<button className={'mobile-more' + (moreActive ? ' active' : '')} aria-label={t('更多功能')} aria-haspopup="dialog" data-ux-action="open_more" onClick={()=>ctx.modal(t('更多功能'),<nav className="more-navigation" aria-label={t('更多功能')}>{moreGroups.map(group => <section className="nav-group" key={group.label} aria-label={group.label}><h2>{group.label}</h2>{group.items.map(([url,icon,label])=><a key={url} href={'#'+url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined} onClick={ctx.close}><Icon name={icon}/>{t(label)}</a>)}</section>)}</nav>)}><Icon name="more"/><span>{t('更多')}</span></button></nav>{pageReady && !path.startsWith('/coach') && <PageCoach key={ctx.user.id + ':' + (ctx.privacyGeneration || 0)} ctx={ctx} route={path} page={coachPage} request={coachRequest} blocked={!!this.state.modal}/>}{this.state.modal && <Modal title={this.state.modal.title} onClose={() => this.setState({ modal: null })}>{this.state.modal.content}</Modal>}{this.state.toast && <div className="toast" role="status"><span>{t(this.state.toast)}</span><button onClick={() => this.setState({ toast: '' })} aria-label={t("關閉提示")}><Icon name="close" size={16}/></button></div>}</div></ActivityProvider>;
++        return <ActivityProvider key={ctx.user.id+':'+(ctx.privacyGeneration||0)} ctx={ctx}><div className="app-shell"><UxTraceCapture repo={ctx.repo} route={path}/><a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>{t("跳至主要內容")}</a><aside className="sidebar"><a className="brand" href="#/overview"><div className="brand-mark"><img src="/icon.svg" alt="" aria-hidden="true"/></div><strong>Training Atlas</strong></a><nav aria-label={t('主要導航')}><section className="nav-group daily-nav" aria-label={groups[0].label}>{recordingNav.slice(0, 4).map(navigationLink)}</section>{selectedSecondary && <section className="nav-group selected-secondary">{navigationLink(selectedSecondary)}</section>}<details className="sidebar-secondary"><summary>{coachText('規劃與回顧', 'Plan & review', '計画と振り返り')}</summary><section className="nav-group">{secondaryNav.filter(item => item !== selectedSecondary).map(navigationLink)}</section></details></nav><div className="sidebar-bottom"><div className="sidebar-settings-row"><a href="#/settings/data" className={activeRoute(path,'/settings/data') ? 'active' : ''} aria-current={activeRoute(path,'/settings/data') ? 'page' : undefined}><Icon name="settings"/>{t("資料與設定")}</a><div id="desktop-sync-slot" className="sidebar-sync-slot"/></div><AccountMenu key={this.state.user.id} name={this.state.user.name} logout={this.logout} route={path}/></div></aside><div className="main-shell"><header className={'topbar' + (this.state.reauthRequired ? ' requires-reauth' : '')}><MobileHeader route={path} onBack={() => { this.navigation?.back(); }}/><div className="topbar-actions">{this.state.reauthRequired && <Button onClick={this.reauthenticate}>{t("重新登入")}</Button>}<ShellSyncStatus><button className={'sync-indicator ' + (this.state.status === '已同步' ? 'synced' : '')} onClick={() => this.state.reauthRequired ? this.reauthenticate() : this.state.status === '有衝突' ? this.goto('/settings/sync') : this.sync()} aria-label={t(this.state.status === '有衝突' ? '有衝突，開啟同步詳情' : this.state.status)} title={t(this.state.status === '有衝突' ? '查看待處理紀錄' : this.state.reauthRequired ? '重新登入並同步本機紀錄' : this.state.status === '已同步' ? '紀錄與附件皆已同步' : '立即同步')}><span className="status-dot"/>{t(syncLabel[this.state.status]||this.state.status)}{this.state.pending > 0 ? ` (${this.state.pending})` : ''}</button></ShellSyncStatus>{path.startsWith('/nutrition') && <span id="nutrition-shell-coach-anchor" className="page-coach-anchor"/>}<a href="#/settings/data" className="mobile-settings" aria-label={t("設定")} aria-current={path.startsWith('/settings') ? 'page' : undefined}><Icon name="settings"/></a></div></header><ActivityDock ctx={ctx}/><main id="main-content" tabIndex={-1} className="main-content" key={this.state.user.id + ':' + path.split('/')[1]}><PageErrorBoundary route={path}><React.Suspense fallback={<div className="loading-state" role="status">{t("載入中…")}</div>}>{page}</React.Suspense></PageErrorBoundary></main></div><nav className="mobile-nav" aria-label={t("主要導航")}>{mobileNav.map(([url, icon, label]) => <a key={url} href={'#' + url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined}><Icon name={icon} size={20}/><span>{t(label)}</span></a>)}<button className={'mobile-more' + (moreActive ? ' active' : '')} aria-label={t('更多功能')} aria-haspopup="dialog" data-ux-action="open_more" onClick={()=>ctx.modal(t('更多功能'),<nav className="more-navigation" aria-label={t('更多功能')}>{moreGroups.map(group => <section className="nav-group" key={group.label} aria-label={group.label}><h2>{group.label}</h2>{group.items.map(([url,icon,label])=><a key={url} href={'#'+url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined} onClick={ctx.close}><Icon name={icon}/>{t(label)}</a>)}</section>)}</nav>)}><Icon name="more"/><span>{t('更多')}</span></button></nav>{pageReady && !path.startsWith('/coach') && <PageCoach key={ctx.user.id + ':' + (ctx.privacyGeneration || 0)} ctx={ctx} route={path} page={coachPage} request={coachRequest} blocked={!!this.state.modal}/>}{this.state.modal && <Modal title={this.state.modal.title} onClose={() => this.setState({ modal: null })}>{this.state.modal.content}</Modal>}{this.state.toast && <div className="toast" role="status"><span>{t(this.state.toast)}</span><button onClick={() => this.setState({ toast: '' })} aria-label={t("關閉提示")}><Icon name="close" size={16}/></button></div>}</div></ActivityProvider>;
+     }
+ }
+--- a/apps/web/src/components/PageCoach.tsx
++++ b/apps/web/src/components/PageCoach.tsx
+@@ -12,7 +12,7 @@
+ import './PageCoach.css';
+ 
+ interface SummaryRun { conversationId: string; jobId: string; status: string; scopeKey: string }
+-const pageTitle = (route: string) => ({ overview: '總覽', train: '訓練紀錄', exercises: '動作庫', journal: '日誌', body: '身體', insights: '分析', plans: '課表與目標', settings: '設定' }[route.split('/')[1]] || '目前頁面');
++const pageTitle = (route: string) => ({ overview: '總覽', train: '訓練紀錄', exercises: '動作庫', journal: '日誌', body: '身體', insights: '分析', plans: '課表與目標', settings: '設定', nutrition: '營養與飲食' }[route.split('/')[1]] || '目前頁面');
+ 
+ export function PageCoach({ ctx, route, page, request, blocked = false }: { ctx: UIContext; route: string; page?: PageCoachView; request?: PageCoachRequest; blocked?: boolean }) {
+     const view = page || { key: route, title: t(pageTitle(route)), hint: { route } };
+@@ -20,8 +20,10 @@
+     const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
+     React.useLayoutEffect(() => {
+         const main = document.getElementById('main-content');
++        const phone = window.matchMedia('(max-width: 760px)');
+         const locate = () => setAnchor(previous => {
+-            const target = main?.querySelector<HTMLElement>('#page-coach-anchor') ?? null;
++            const pageAnchor = main?.querySelector<HTMLElement>('#page-coach-anchor') ?? null;
++            const target = route.startsWith('/nutrition') && phone.matches ? document.getElementById('nutrition-shell-coach-anchor') || pageAnchor : pageAnchor;
+             return previous === target ? previous : target;
+         });
+         locate();
+@@ -29,7 +31,8 @@
+         // Lazy route content can mount its header after the shell has rendered.
+         const observer = new MutationObserver(locate);
+         observer.observe(main, { childList: true, subtree: true });
+-        return () => observer.disconnect();
++        phone.addEventListener('change', locate);
++        return () => { observer.disconnect(); phone.removeEventListener('change', locate); };
+     }, [route]);
+     const openedScope = React.useRef<string>();
+     const [invocation, setInvocation] = React.useState<PageCoachRequest>();
+--- a/apps/web/src/components/PageCoach.css
++++ b/apps/web/src/components/PageCoach.css
+@@ -52,3 +52,6 @@
+ }
+ .page-coach-preview { line-height: 1.6; border-radius: var(--radius); }
+ .coach-embedded .composer :is(input, select, textarea) { font-size: 1rem; }
++
++.page-coach-anchor:empty { display:none; }
++.topbar .page-coach-anchor { flex:none; }
+--- a/apps/web/src/pages/Nutrition.tsx
++++ b/apps/web/src/pages/Nutrition.tsx
+@@ -573,7 +573,7 @@
+         } catch (error: any) { if (active()) setError(error.message); }
+         finally { confirmationBusy.current = false; if (active()) setConfirming(false); }
+     };
+-    return <div className="nutrition-page"><div className="nutrition-page-tools"><Heading title={t('營養與飲食')} action={<div className="nutrition-actions">
++    return <div className="nutrition-page"><div className="nutrition-page-tools"><Heading title={t('營養與飲食')} action={<div className="nutrition-actions"><span id="page-coach-anchor" className="page-coach-anchor"/>
+             {tab === 'daily' && <><Button kind="icon" aria-label={t('拍照記錄')} title={t('拍照記錄')} onClick={() => ctx.modal(t('拍照記錄餐點'), <MealPhotoForm ctx={ctx} initialDate={date}/>)}><Icon name="camera" size={20}/></Button><Button kind="primary nutrition-add-meal" aria-label={t('新增餐點')} title={t('新增餐點')} onClick={() => openMeal()}><Icon name="plus" size={18}/><span>{t('新增餐點')}</span></Button></>}
+             {tab === 'foods' && <><Button onClick={() => ctx.modal(t('營養標示辨識'), <MealPhotoForm ctx={ctx} mode="label"/>)}>{t('掃描營養標示')}</Button><Button kind="primary" onClick={() => ctx.modal(t('建立私人食品'), <FoodForm ctx={ctx}/>)}><Icon name="plus" size={18}/>{t('新增食品')}</Button></>}
+             {tab === 'recipes' && <><Button onClick={() => openMeal('batch')}>{t('一次料理分配多餐')}</Button><Button kind="primary" onClick={() => openMeal('recipe')}><Icon name="plus" size={18}/>{t('建立食譜')}</Button></>}
+--- a/apps/web/src/components/BackupBundles.tsx
++++ b/apps/web/src/components/BackupBundles.tsx
+@@ -8,6 +8,7 @@
+ import { uploadPendingMedia } from '../lib/media.ts';
+ import { getPreferences, dateTime } from '../lib/preferences.ts';
+ import { t } from '../lib/i18n.ts';
++import { coachText as c } from '../lib/coach-copy.ts';
+ import './BackupBundles.css';
+ 
+ const bytesLabel = (size: number) => new Intl.NumberFormat(getPreferences().locale, { maximumFractionDigits: 1 }).format(size / (size >= 1024 ** 3 ? 1024 ** 3 : 1024 ** 2)) + (size >= 1024 ** 3 ? ' GiB' : ' MiB');
+@@ -71,14 +72,18 @@
+         if (!current()) return; state = await ctx.api.request(path + '/complete', 'POST', {}, { signal }); if (!current()) return; setRestoreState(state);
+         while (['queued', 'running'].includes(state.status)) { await new Promise<void>(resolve => setTimeout(resolve, 1500)); if (!current() || signal.aborted) return; state = await ctx.api.request(path, 'GET', undefined, { signal }); if (current()) setRestoreState(state); }
+         if (state.status !== 'completed') throw Error(state.error || t('還原尚未完成，重新選取同一檔案即可接續。'));
+-        await ctx.sync(); if (current()) { setNotice(t('紀錄與媒體附件已完整還原。')); setSelection(null); }
++        await ctx.sync(); if (current()) {
++            const recordCount = selection.manifest.recordCount, mediaCount = selection.manifest.entries.filter(entry => entry.type === 'media').length;
++            setRestoreState({ ...state, recordCount, mediaCount, backupCreatedAt: selection.manifest.createdAt });
++            setSelection(null);
++        }
+     });
+     const changePolicy = (patch: Partial<BackupPolicy>) => { if (policy) setPolicy({ ...policy, ...patch }); };
+     return <section className="panel backup-bundles"><h2>{t('完整備份')}</h2>
+         <div className="button-row"><Button kind="primary" disabled={!!busy} onClick={create}>{t('建立備份')}</Button><Button disabled={!!busy} onClick={() => run('refresh', async current => load(current))}>{t('更新備份清單')}</Button></div>
+         {error && <p role="alert" className="error-box">{t(error)}</p>}{notice && <p role="status">{notice}</p>}{busy && <p role="status">{t('處理中')} {progress > 0 && `${Math.round(progress * 100)}%`}</p>}{busy && progress > 0 && <progress value={progress} max="1" aria-label={t('備份處理進度')}/>}
+-        <div className="backup-bundles-list">{backups.slice(0, 20).map(backup => <article key={backup.id}><div><strong>{dateTime(backup.createdAt)}</strong><span>{t(statusLabel(backup.status))}</span>{backup.summary && <small>{backup.summary.recordCount} {t('筆紀錄')} · {backup.summary.mediaCount} {t('個附件')} · {bytesLabel(backup.summary.totalBytes)}</small>}{backup.error && <p className="error-box">{t(backup.error)}</p>}</div><div className="button-row">{backup.status === 'ready' && <Button disabled={!!busy} onClick={() => { void run('download', (current, signal) => downloadBundle(ctx, backup, current, signal, setProgress)); }}>{t('下載')}</Button>}{['queued', 'running'].includes(backup.status) && <Button disabled={!!busy} onClick={() => run('cancel', async current => { await ctx.api.request(`/v1/backups/${backup.id}/cancel`, 'POST', {}); if (current()) await load(current); })}>{t('取消備份')}</Button>}</div></article>)}</div>
++        <div className="backup-bundles-list">{backups.slice(0, 20).map(backup => <article key={backup.id}><div><strong>{dateTime(backup.createdAt)}</strong><span>{t(statusLabel(backup.status))}</span>{backup.summary && <small>{backup.summary.recordCount} {t('筆紀錄')}{backup.summary.mediaCount > 0 && <> · {backup.summary.mediaCount} {t('個附件')}</>} · {bytesLabel(backup.summary.totalBytes)}</small>}{backup.error && <p className="error-box">{t(backup.error)}</p>}</div><div className="button-row">{backup.status === 'ready' && <Button disabled={!!busy} onClick={() => { void run('download', (current, signal) => downloadBundle(ctx, backup, current, signal, setProgress)); }}>{t('下載')}</Button>}{['queued', 'running'].includes(backup.status) && <Button disabled={!!busy} onClick={() => run('cancel', async current => { await ctx.api.request(`/v1/backups/${backup.id}/cancel`, 'POST', {}); if (current()) await load(current); })}>{t('取消備份')}</Button>}</div></article>)}</div>
+         {policy && <details><summary>{t('自動備份與保留策略')}</summary><form onSubmit={event => { event.preventDefault(); void run('settings', async current => { const saved = await ctx.api.request('/v1/backups/settings', 'PUT', validateBackupPolicy(policy)); if (current()) { setPolicy(saved); setNotice(t('備份排程已儲存。')); } }); }}><fieldset disabled={!!busy}><label className="backup-check"><input type="checkbox" checked={policy.enabled} onChange={event => changePolicy({ enabled: event.target.checked })}/>{t('啟用自動備份')}</label><div className="backup-grid"><label>{t('頻率')}<select aria-label={t('頻率')} value={policy.frequency} onChange={event => changePolicy({ frequency: event.target.value as 'daily' | 'weekly' })}><option value="daily">{t('每天')}</option><option value="weekly">{t('每週')}</option></select></label>{policy.frequency === 'weekly' && <label>{t('星期')}<select aria-label={t('星期')} value={policy.weekday} onChange={event => changePolicy({ weekday: Number(event.target.value) })}>{['星期日','星期一','星期二','星期三','星期四','星期五','星期六'].map((label, index) => <option key={index} value={index}>{t(label)}</option>)}</select></label>}<label>{t('時間')}<input type="time" required value={policy.localTime} onChange={event => changePolicy({ localTime: event.target.value })}/></label><label>{t('時區')}<input required value={policy.timezone} onChange={event => changePolicy({ timezone: event.target.value })}/></label><label>{t('備份模式')}<select aria-label={t('備份模式')} value={policy.mode} onChange={event => changePolicy({ mode: event.target.value as 'full' | 'incremental' })}><option value="incremental">{t('增量儲存')}</option><option value="full">{t('完整快照')}</option></select></label><label>{t('最多保留份數')}<input type="number" min="1" max="365" required value={policy.keepCount} onChange={event => changePolicy({ keepCount: Number(event.target.value) })}/></label><label>{t('保留天數')}<input type="number" min="1" max="3650" required value={policy.keepDays} onChange={event => changePolicy({ keepDays: Number(event.target.value) })}/></label></div><p className="small">{t('自動備份保存伺服器已同步資料；最新一份會保留，較舊備份依份數與天數清理。')}</p><Button type="submit" kind="primary">{t('儲存備份排程')}</Button></fieldset></form></details>}
+-        <details><summary>{t('從完整備份還原')}</summary><p>{t('選擇備份檔案並確認內容，還原到空白帳號。中斷後可選取相同檔案接續。')}</p><label className="field"><span>{t('選擇完整備份')}</span><input type="file" accept=".atlas,application/octet-stream" disabled={!!busy} onChange={event => { const file = event.target.files?.[0]; if (file) void choose(file); event.target.value = ''; }}/></label>{selection && <div><p>{selection.file.name} · {dateTime(selection.manifest.createdAt)} · {selection.manifest.recordCount} {t('筆紀錄')} · {selection.manifest.entries.filter(entry => entry.type === 'media').length} {t('個附件')}</p><Button kind="primary" disabled={!!busy} onClick={restore}>{t('確認還原或接續')}</Button></div>}{restoreState && <p role="status">{t(statusLabel(restoreState.status))} · {restoreState.received?.length || 0}/{restoreState.totalChunks || 0} {t('已驗證區塊')} · {restoreState.completedMedia?.length || 0}/{restoreState.mediaCount || 0} {t('已還原附件')}</p>}</details>
++        <details><summary>{t('從完整備份還原')}</summary><p>{t('選擇備份檔案並確認內容，還原到空白帳號。中斷後可選取相同檔案接續。')}</p><label className="field"><span>{t('選擇完整備份')}</span><input type="file" accept=".atlas,application/octet-stream" disabled={!!busy} onChange={event => { const file = event.target.files?.[0]; if (file) void choose(file); event.target.value = ''; }}/></label>{selection && <div><p>{selection.file.name} · {dateTime(selection.manifest.createdAt)} · {selection.manifest.recordCount} {t('筆紀錄')} · {selection.manifest.entries.filter(entry => entry.type === 'media').length} {t('個附件')}</p><Button kind="primary" disabled={!!busy} onClick={restore}>{t('確認還原或接續')}</Button></div>}{restoreState && (restoreState.status === 'completed' && restoreState.recordCount != null ? <div className="backup-restore-result"><p role="status">{c('已還原 ' + restoreState.recordCount + ' 筆紀錄', 'Restored ' + restoreState.recordCount + (restoreState.recordCount === 1 ? ' record' : ' records'), restoreState.recordCount + ' 件の記録を復元しました')}{restoreState.mediaCount > 0 && c('與 ' + restoreState.mediaCount + ' 個附件', ' and ' + restoreState.mediaCount + (restoreState.mediaCount === 1 ? ' attachment' : ' attachments'), '・添付 ' + restoreState.mediaCount + ' 件')}{c('。', '.', '。')}</p><details className="backup-restore-details"><summary>{c('還原詳情', 'Restore details', '復元の詳細')}</summary>{restoreState.backupCreatedAt && <p><time dateTime={restoreState.backupCreatedAt}>{dateTime(restoreState.backupCreatedAt)}</time></p>}<p>{restoreState.received?.length || 0}/{restoreState.totalChunks || 0} {t('已驗證區塊')}{restoreState.mediaCount > 0 && <> · {restoreState.completedMedia?.length || 0}/{restoreState.mediaCount} {t('已還原附件')}</>}</p></details></div> : <p role="status">{t(statusLabel(restoreState.status))} · {restoreState.received?.length || 0}/{restoreState.totalChunks || 0} {t('已驗證區塊')}{restoreState.mediaCount > 0 && <> · {restoreState.completedMedia?.length || 0}/{restoreState.mediaCount} {t('已還原附件')}</>}</p>)}</details>
+     </section>;
+ }
+--- a/apps/web/src/pages/Settings.css
++++ b/apps/web/src/pages/Settings.css
+@@ -18,3 +18,9 @@
+  .settings-page > .tabs { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: thin; }
+  .settings-page > .tabs > button { flex: none; white-space: nowrap; }
+ }
++
++/* Keep complete import/export labels inside their existing button groups. */
++.settings-data-grid .button-row > .btn {
++ min-inline-size:0;max-inline-size:100%;white-space:normal;
++ overflow-wrap:anywhere;text-align:start;
++}

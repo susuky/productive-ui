@@ -4,9 +4,9 @@
 
 適用 Codex、Claude Code、Cursor，以及支援 Skills 的 coding agents。
 
-[直接操作作品](https://susuky.github.io/productive-ui/) · [English](README.md) · [安裝](https://susuky.github.io/productive-ui/install/) · [前後對比](https://susuky.github.io/productive-ui/cases/) · [獨立評審紀錄](docs/reviews/v08/README.md)
+[十個可操作作品](https://susuky.github.io/productive-ui/work/) · [English](README.md) · [安裝](https://susuky.github.io/productive-ui/install/) · [前後對比](https://susuky.github.io/productive-ui/cases/) · [獨立評審紀錄](docs/reviews/v08/README.md)
 
-[![Margin：Productive UI 製作的原創書封與可操作書店](docs/assets/margin-v08-feature.jpg)](https://susuky.github.io/productive-ui/studies/margin/)
+[![Productive UI 的十個可操作產品：品牌網站、書店、工作區與日常工具](docs/work/preview.jpg)](https://susuky.github.io/productive-ui/work/)
 
 ## 安裝
 
@@ -57,7 +57,7 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 | Training Atlas | Evolution67 已上線：四個日常入口、完整訓練與餐點備註、可直接按到的儲存、放大後仍完整的日期，以及符合實際紀錄的儲存狀態。整合後 90 項受影響測試通過。 | [前後對比、完整原始資料與部署](docs/cases/products/atlas/v08/iteration-67/README.md) |
 | Kanso | Evolution68 已上線：正文提早出現、筆記本索引更清楚、標籤可直接編輯。短手機兩倍字體下，可見編輯區增加 62%；完整內容通過離線重開與原生移轉。 | [前後對比、原始失敗與部署](docs/cases/products/kanso/v08/iteration-68/README.md) |
 | Squoosh | 透明 PNG 預設使用無損 WebP，實際下載 7,544 bytes 並完整保留 alpha；使用者明確選擇的格式優先。先前的控制項、過期下載與錯誤復原紀錄持續保留。 | [比較實際畫面](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、414 組前後對比](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、419 組前後對比](https://susuky.github.io/productive-ui/cases/) |
 
 紀錄包含程式差異、真實瀏覽器操作、失敗追查、實際下載與比較條件。Atlas、Kanso 的公開證據使用虛構帳號；正式部署保留既有使用者資料。
 
@@ -87,7 +87,7 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 ## 競品比較與獨立判斷
 
-最新封存產品評分為 **Stillwork38：96、書店2：99、MANRI5：93、Kanso68：93、Atlas67：84**。五個產品都得到日常採用；書店2得到世界級 Yes。三位無前文評審都選擇 Productive UI 作為預設工作流，對卸載全部九個替代方案回答 No。完整扣分項已進入下一版實作，分數保持對應當時受測的版本。
+最新封存評分為 **Atlas78：95、Kanso77：89、Stillwork41：86、書店4：92.5、MANRI7：92**。五個產品都獲得日常採用；Atlas78達到其評審預先宣告的世界級門檻。評審選擇 Productive UI 作為日常產品工作的預設入口，仍保留部分專用技能。全部具體扣分、完整原始資料與各輪實作分開保存；舊評分不覆寫。
 
 原始 benchmark 登錄 **11 組 × 3 次**：Productive UI、無 Skill 基線，以及使用者列出的九個替代方案。保留 30 份成品與 3 次 Stitch 相依服務不可用的嘗試。所有組別使用相同任務與 evaluator；後續重試與優化分開記錄。
 
@@ -114,3 +114,7 @@ Fresh-context reviewer 先操作成品，再讀實作說明。原始分數與扣
 提供具體任務、目前產品或最小重現案例，以及可觀察的改善。前後使用相同條件比較，保留真實結果、原始失敗與獨立評分。
 
 [MIT](LICENSE) · [susuky](https://github.com/susuky)
+
+## 可直接交付的不同形式
+
+[十個可操作範例](https://susuky.github.io/productive-ui/work/) 可搜尋及分類；[React Native 元件與操作影片](https://susuky.github.io/productive-ui/reviews/v08/screen-handoff-86/) 包含完整資料、可離線開啟的預覽、原生編輯與移轉證據、16秒 Remotion 成片。出版用 HTML／SVG 圖稿也可保留原始檔並檢查節點、標籤與連線幾何。

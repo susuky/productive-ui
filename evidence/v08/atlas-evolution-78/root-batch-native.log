@@ -1,0 +1,7 @@
+Selected B refinement prepared; full values and original font sizes retained.
+Save keeps the editor, retains explicit analysis returns, and focuses its own acknowledgement.
+Traceback (most recent call last):
+  File "/home/nvidia/ping/productive-ui/docs/reviews/v08/atlas-evolution-78/batch-native.py", line 41, in <module>
+    results=[json.loads(x) for x in stdout.splitlines() if x.startswith('{')];failed=[x for x in results if x.get('ok') is False];commands=[x for x in results if x.get('result',{}).get('code',0)!=0];report={'exit':p.returncode,'actions':len(actions),'completed':len([x for x in results if 'id'in x]),'failures':failed,'commandFailures':commands,'closed':results[-1] if results else None,'comparisons':[]}
+                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'

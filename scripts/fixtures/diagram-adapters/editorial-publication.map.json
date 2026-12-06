@@ -1,0 +1,55 @@
+{
+  "id": "publication",
+  "viewport": {
+    "width": 1000,
+    "height": 650
+  },
+  "nodes": [
+    {
+      "id": "draft",
+      "selector": "#draft",
+      "labelSelector": "#draft h2"
+    },
+    {
+      "id": "review",
+      "selector": "#review",
+      "labelSelector": "#review h2"
+    },
+    {
+      "id": "published",
+      "selector": "#published",
+      "labelSelector": "#published h2"
+    },
+    {
+      "id": "changes",
+      "selector": "#changes",
+      "labelSelector": "#changes h2"
+    }
+  ],
+  "edges": [
+    {
+      "id": "submit",
+      "selector": "#submit",
+      "source": "draft",
+      "target": "review"
+    },
+    {
+      "id": "approve",
+      "selector": "#approve",
+      "source": "review",
+      "target": "published"
+    },
+    {
+      "id": "request",
+      "selector": "#request",
+      "source": "review",
+      "target": "changes"
+    },
+    {
+      "id": "resubmit",
+      "selector": "#resubmit",
+      "source": "changes",
+      "target": "review"
+    }
+  ]
+}

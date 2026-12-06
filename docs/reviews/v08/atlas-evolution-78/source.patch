@@ -1,0 +1,320 @@
+--- a/apps/web/src/components/FirstDaySetup.tsx
++++ b/apps/web/src/components/FirstDaySetup.tsx
+@@ -8,14 +8,14 @@
+     return <section className="first-day" aria-label={c('開始使用', 'Get started', '始める')}>
+         <div className="first-day-start"><div className="first-day-workout">
+             <Icon name="train" size={32}/>
+-            <h2>{c('開始你的', 'Your first', '最初の')}<br/>{c('第一堂訓練。', 'workout.', 'トレーニング。')}</h2>
++            <h2>{c('第一堂訓練', 'Your first workout', '最初のトレーニング')}</h2>
+             <Button kind="primary" onClick={() => ctx.goto('/train?new=1')}>
+                 {c('開始訓練', 'Start workout', 'トレーニングを開始')}<Icon name="arrow" size={20}/>
+             </Button>
+         </div>{children}</div>
+         <nav className="first-day-options" aria-label={c('其他開始方式', 'Other ways to begin', 'ほかの始め方')}>
++            <a href="#/settings/data"><Icon name="download" size={23}/><strong>{c('匯入既有紀錄', 'Bring your history', '過去の記録を取り込む')}</strong><Icon name="arrow" size={17}/></a>
+             <a href="#/settings/connections"><Icon name="moon" size={23}/><strong>{c('連接手機與手錶', 'Connect phone & watch', 'スマホと時計を連携')}</strong><Icon name="arrow" size={17}/></a>
+-            <a href="#/settings/data"><Icon name="download" size={23}/><strong>{c('匯入既有紀錄', 'Bring your history', '過去の記録を取り込む')}</strong><Icon name="arrow" size={17}/></a>
+         </nav>
+     </section>;
+ }
+--- a/apps/web/src/components/OverviewBlocks.tsx
++++ b/apps/web/src/components/OverviewBlocks.tsx
+@@ -26,8 +26,10 @@
+     if(a<0||b<0||a===b)return items;
+     const next=items.slice(),[item]=next.splice(a,1);next.splice(b,0,item);return next;
+ }
+-export function OverviewBlocks({ctx,children,heading,settings}:{ctx:UIContext;children:React.ReactNode;heading:(action:React.ReactNode)=>React.ReactNode;settings?:React.ReactNode}){
++export function OverviewBlocks({ctx,children,heading,settings,dayLogFirst=false}:{ctx:UIContext;dayLogFirst?:boolean;children:React.ReactNode;heading:(action:React.ReactNode)=>React.ReactNode;settings?:React.ReactNode}){
+     const blocks=React.Children.toArray(children).filter((child):child is React.ReactElement<BlockProps>=>React.isValidElement<BlockProps>(child)&&typeof child.props.blockId==='string');
++    // Keep the day's recorded objects close to the completed workout. Saved custom order still wins.
++    if(dayLogFirst){const order=['workout','timeline','quick','energy','recovery','sleep','hrv','rhr','strength','hrv-trend'];blocks.sort((a,b)=>{const x=order.indexOf(a.props.blockId),y=order.indexOf(b.props.blockId);return (x<0?order.length:x)-(y<0?order.length:y);});}
+     const byId=new Map(blocks.map(b=>[b.props.blockId,b])),defaults=blocks.map(b=>({id:b.props.blockId,width:b.props.width}));
+     const preference=latestPreference(ctx.rows.filter(r=>r.userId===ctx.user.id),'overview_layout');
+     const [draft,setDraft]=React.useState<Entry[]|null>(null),[busy,setBusy]=React.useState(false),[error,setError]=React.useState('');
+--- a/apps/web/src/components/SetLogger.css
++++ b/apps/web/src/components/SetLogger.css
+@@ -137,3 +137,12 @@
+ 
+ .routine-block .routine-set-table tbody[data-next-set=true] .set-record-control .set-badge{color:inherit;border-color:currentColor;background:transparent}
+ .routine-block .exercise-analysis-link{min-block-size:1.5rem}
++
++/* Native values own their measure, including text-only enlargement. */
++.routine-block .set-effort-controls select { appearance:auto; background-image:none; min-inline-size:calc(3ch + 1.75em); }
++.routine-block .routine-set-table .metric-cell input { min-inline-size:calc(4ch + .5em); }
++.routine-block .routine-set-table .metric-reps input { min-inline-size:calc(3ch + .5em); }
++@container set-log (inline-size < 54rem) {
++ .routine-block .routine-table-wrap .routine-set-table .metric-cell,
++ .routine-block .routine-table-wrap .routine-set-table .set-effort-cell { flex:1 1 min-content; min-inline-size:min-content; }
++}
+--- a/apps/web/src/components/TodayOverview.css
++++ b/apps/web/src/components/TodayOverview.css
+@@ -249,3 +249,40 @@
+ .today-workout.is-recorded .today-workout-progress { order:2; }
+ .today-workout.is-recorded .today-workout-preview { order:3; margin-block-end:12px; }
+ .today-workout.is-recorded > .btn.primary { order:4; margin-block:0; }
++
++/* The full authored title opens in its own footprint; the useful action stays in view. */
++.today-workout-name { order:1; min-inline-size:0; margin:8px 0; }
++.today-workout .today-workout-name summary { align-items:flex-start; gap:.5rem; }
++.today-workout .today-workout-name summary::after { margin-block-start:.7em; color:currentColor; border-color:currentColor; }
++.today-workout .today-workout-name h2 { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; margin:0; min-inline-size:0; flex:1; font-size:clamp(1.4rem,2.1cqi,1.9rem); line-height:1.28; letter-spacing:normal; }
++.today-workout .today-workout-name[open] h2 { display:block; overflow:visible; -webkit-line-clamp:unset; }
++.today-workout.is-recorded > .btn.primary { order:2; margin-block:4px 12px; }
++.today-workout.is-recorded .today-workout-progress { order:3; }
++.today-workout.is-recorded .today-workout-preview { order:4; }
++
++/* A completed session leaves room for the rest of the day. */
++.today-workout .today-workout-name summary { color:var(--workout-ink); }
++.today-workout.is-recorded { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:2rem; row-gap:.25rem; align-items:start; }
++.today-workout.is-recorded .today-workout-heading { grid-column:1/-1; }
++.today-workout.is-recorded .today-workout-name,.today-workout.is-recorded>h2 { grid-column:1; grid-row:2; margin:0; }
++.today-workout.is-recorded>.btn.primary { grid-column:2; grid-row:2; inline-size:auto; min-inline-size:12em; margin:0; align-self:center; }
++.today-recorded-sets { grid-column:1/-1; order:3; min-inline-size:0; margin:0; }
++.today-recorded-sets>summary { min-block-size:44px; color:var(--workout-muted); font-size:.8125rem; justify-content:flex-start; gap:.5rem; }
++.today-recorded-sets>summary strong { color:var(--workout-ink); }
++.today-recorded-sets>summary::after { color:var(--workout-muted); margin-inline-start:0; }
++.today-recorded-sets .today-workout-preview { margin-block:.25rem 0; }
++@container workspace (max-width:52rem) {
++ .today-workout.is-recorded { display:flex; gap:0; }
++ .today-workout.is-recorded .today-workout-name,.today-workout.is-recorded>h2 { margin-block:4px 12px; }
++ .today-workout.is-recorded>.btn.primary { inline-size:100%; min-inline-size:0; margin:0; }
++ .today-recorded-sets>summary { padding-block:.5rem; }
++}
++
++@container workspace (max-width:52rem) {
++ .today-workout.is-recorded { align-items:stretch; }
++ .today-timeline>a { display:grid; grid-template-columns:20px minmax(0,1fr) 14px; gap:.25rem .75rem; align-items:start; }
++ .today-timeline>a>svg:first-child { grid-column:1; grid-row:1/3; align-self:center; }
++ .today-timeline>a>strong { grid-column:2; grid-row:1; }
++ .today-timeline>a>time { grid-column:2; grid-row:2; margin:0; }
++ .today-timeline>a>svg:last-child { grid-column:3; grid-row:1/3; align-self:center; }
++}
+--- a/apps/web/src/components/TodayOverview.tsx
++++ b/apps/web/src/components/TodayOverview.tsx
+@@ -115,16 +115,16 @@
+             <div className="today-quick-grip"><a href={'#/body/grip?date='+date} aria-label={c('握力趨勢與紀錄','Grip history and trends','握力の推移と記録')}><strong title={selected.includes('grip_strength')&&dailyGrip?gripValue(dailyGrip.leftKg)+' / '+gripValue(dailyGrip.rightKg)+' '+gripUnit:undefined}>{c('握力','Grip','握力')}</strong></a><Button kind="text" icon disabled={gripBusy} aria-label={c('記錄握力','Record grip','握力を記録')} onClick={()=>void openGrip()}><Icon name="plus" size={18}/></Button></div>
+         </nav>;
+     if (firstDay) return <div className="today-overview is-first-day">{heading(null)}<FirstDaySetup ctx={ctx}>{quickActions}</FirstDaySetup></div>;
+-    return <div className="today-overview"><OverviewBlocks ctx={ctx} heading={heading} settings={settings}>
+-        <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={6}><section className={'today-workout'+(completed?' is-recorded':!active&&!plan?' is-unplanned':'')} data-overview-workout data-compact={workoutName.length<=48&&!workoutPreview.length||undefined}><div className="today-workout-heading"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):completed?c('已完成','Completed','完了'):c('今日課表','Today’s plan','今日のプラン')}</span>{workout&&<span className="today-workout-scope">{workoutPreview.length} {c('個動作','exercises','種目')}</span>}{inlinePlan&&<a className="today-workout-context" href={'#/train?session='+encodeURIComponent(active!.id)}>{recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>}<a href={workout?'#/train?session='+encodeURIComponent(workout.id):'#/plans?view=schedule&date='+date} aria-label={workout?c('查看訓練','View workout','トレーニングを見る'):c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a></div>
+-            <h2 data-long-title={workoutName.length>48||undefined}><a href={workout?'#/train?session='+encodeURIComponent(workout.id):'#/plans?view=schedule&date='+date} title={workoutName}>{workoutName}</a></h2>
++    return <div className="today-overview"><OverviewBlocks ctx={ctx} heading={heading} settings={settings} dayLogFirst={Boolean(completed)}>
++        <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={completed?12:6}><section className={'today-workout'+(completed?' is-recorded':!active&&!plan?' is-unplanned':'')} data-overview-workout data-compact={workoutName.length<=48&&!workoutPreview.length||undefined}><div className="today-workout-heading"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):completed?c('已完成','Completed','完了'):c('今日課表','Today’s plan','今日のプラン')}</span>{workout&&<span className="today-workout-scope">{workoutPreview.length} {c('個動作','exercises','種目')}</span>}{inlinePlan&&<a className="today-workout-context" href={'#/train?session='+encodeURIComponent(active!.id)}>{recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>}<a href={workout?'#/train?session='+encodeURIComponent(workout.id):'#/plans?view=schedule&date='+date} aria-label={workout?c('查看訓練','View workout','トレーニングを見る'):c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a></div>
++            {workoutName.length>48?<details className="today-workout-name"><summary><h2>{workoutName}</h2></summary></details>:<h2><a href={workout?'#/train?session='+encodeURIComponent(workout.id):'#/plans?view=schedule&date='+date}>{workoutName}</a></h2>}
+             {!completed&&!inlinePlan&&(!active||active.data.date===date)&&<div className="today-workout-advice" data-overview-recovery-choice={workoutAdvice.suggestedChoice}><a href={active?'#/train?session='+encodeURIComponent(active.id):'#/body/recovery?date='+date}>{!active&&!plan&&workoutAdvice.suggestedChoice==='plan'?c('依原定強度訓練','Train at intended intensity','予定の強度でトレーニング'):recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>{active?.data.recoveryDecision&&<p>{c('已選擇：','Selected: ','選択：')}{recoveryChoiceLabel(active.data.recoveryDecision.choice)}</p>}</div>}
+-            {completed?<div className="today-workout-progress"><span><strong>{loggedSets}</strong> {c('組已記錄','sets recorded','セット記録済み')}</span></div>:active&&<div className="today-workout-progress"><span><strong>{loggedSets}</strong> / {workoutSets.length} {c('組','sets','セット')}</span>{workoutSets.length>0&&<><span className="today-set-progress" aria-hidden="true">{workoutSets.map((set,index)=><i key={set.id} className={index<loggedSets?'is-complete':undefined}/>)}</span><progress className="sr-only" value={loggedSets} max={workoutSets.length} aria-label={c('訓練進度','Workout progress','トレーニング進捗')}/></>}</div>}
+-            {workoutPreview.length>0&&<ul className="today-workout-preview">{workoutPreview.map(item=><li key={item.id} data-pending={item.pending||undefined}><strong>{item.name}</strong><small className="today-exercise-count">{item.recorded}/{item.sets} {c('組','sets','セット')}</small><span>{item.weight&&item.reps!=null?<>{number(item.weight.value)} <small>{item.weight.unit}{item.weightContext?' · '+item.weightContext:''}</small> × {item.reps}</>:<>{item.sets} {c('組','sets','セット')}</>}</span></li>)}</ul>}
++            {!completed&&active&&<div className="today-workout-progress"><span><strong>{loggedSets}</strong> / {workoutSets.length} {c('組','sets','セット')}</span>{workoutSets.length>0&&<><span className="today-set-progress" aria-hidden="true">{workoutSets.map((set,index)=><i key={set.id} className={index<loggedSets?'is-complete':undefined}/>)}</span><progress className="sr-only" value={loggedSets} max={workoutSets.length} aria-label={c('訓練進度','Workout progress','トレーニング進捗')}/></>}</div>}
++            {workoutPreview.length>0&&(completed?<details className="today-recorded-sets"><summary><span><strong>{loggedSets}</strong> {c('組已記錄','sets recorded','セット記録済み')}</span></summary><ul className="today-workout-preview">{workoutPreview.map(item=><li key={item.id} data-pending={item.pending||undefined}><strong>{item.name}</strong><small className="today-exercise-count">{item.recorded}/{item.sets} {c('組','sets','セット')}</small><span>{item.weight&&item.reps!=null?<>{number(item.weight.value)} <small>{item.weight.unit}{item.weightContext?' · '+item.weightContext:''}</small> × {item.reps}</>:<>{item.sets} {c('組','sets','セット')}</>}</span></li>)}</ul></details>:<ul className="today-workout-preview">{workoutPreview.map(item=><li key={item.id} data-pending={item.pending||undefined}><strong>{item.name}</strong><small className="today-exercise-count">{item.recorded}/{item.sets} {c('組','sets','セット')}</small><span>{item.weight&&item.reps!=null?<>{number(item.weight.value)} <small>{item.weight.unit}{item.weightContext?' · '+item.weightContext:''}</small> × {item.reps}</>:<>{item.sets} {c('組','sets','セット')}</>}</span></li>)}</ul>)}
+             <Button kind="primary" onClick={()=>completed?ctx.goto('/train?session='+encodeURIComponent(recorded.id)):void start(plan)}><Icon name="train" size={19}/>{active?c('繼續訓練','Continue workout','トレーニングを続ける'):completed?c('查看訓練','View workout','トレーニングを見る'):c('開始訓練','Start workout','トレーニングを開始')}</Button>
+             {remainingPlans.length>0&&<nav className="today-plan-list">{remainingPlans.map(item=><button key={item.entry.id} onClick={()=>active?ctx.goto('/plans?view=schedule&date='+date):void start(item)}>{item.sourcePlan?.data.name||item.plan.data.name}<Icon name="arrow" size={16}/></button>)}</nav>}
+         </section></OverviewBlock>
+-        {core.map(m=>{
++        {core.filter(m=>m.value!=='—').map(m=>{
+                 const note=readingStamp(m.date,date);
+                 return <OverviewBlock key={m.key} blockId={m.key} title={m.label} width={3}><section className="today-health"><div className="today-health-values"><a data-overview-metric={m.key} data-recovery-state={m.key==='recovery'?(previousRecovery?'previous':summary.recovery?.mode):undefined} data-score-band={m.key==='recovery'&&!previousRecovery?scoreBand:undefined} href={'#'+m.route+(m.route.includes('?')?'&':'?')+'date='+m.date}>
+                     <span className="today-metric-label"><Icon name={m.key==='sleep'?'moon':m.key==='rhr'?'heart':'body'} size={17}/>{m.label}{m.key==='recovery'&&recoveryScore!=null&&<span className="today-recovery-band">{previousRecovery?'':recoveryBandText(scoreBand)||summary.recoveryDisplay.source}</span>}</span>
+@@ -136,15 +136,15 @@
+                 </a></div></section></OverviewBlock>;
+             })}
+         <OverviewBlock blockId="quick" title={c("快速記錄","Quick actions","クイック操作")} width={6}>{quickActions}</OverviewBlock>
+-        <OverviewBlock blockId="energy" title={c("活動與飲食","Activity and food","活動と食事")} width={6}><section className="today-energy" aria-label={c('每日活動與飲食','Daily activity & food','毎日の活動と食事')}>
+-            <a href={'#/body/today?date='+date}><Icon name="walk" size={20}/><span>{c('步數','Steps','歩数')}{''}<strong>{value(summary.steps.steps)}<small>{c('步','steps','歩')}</small></strong></span></a>
++        {(summary.steps.steps!=null||summary.intake.kcal!=null||events.some(row=>row.kind==='nutrition_records')||(summary.energy??summary.energyKnown)!=null)&&<OverviewBlock blockId="energy" title={c("活動與飲食","Activity and food","活動と食事")} width={6}><section className="today-energy" aria-label={c('每日活動與飲食','Daily activity & food','毎日の活動と食事')}>
++            {summary.steps.steps!=null&&<a href={'#/body/today?date='+date}><Icon name="walk" size={20}/><span>{c('步數','Steps','歩数')}{''}<strong>{value(summary.steps.steps)}<small>{c('步','steps','歩')}</small></strong></span></a>}
+             <a href={'#/nutrition?date='+date}><Icon name="nutrition" size={20}/><span>{summary.intake.kcal!=null&&!summary.intake.kcalComplete?c('已知攝取','Known intake','記録済み摂取量'):c('攝取','Intake','摂取')}<strong>{value(summary.intake.kcal)}<small>kcal</small></strong></span></a>
+             {(summary.energy??summary.energyKnown)!=null&&<a className="today-energy-balance" href={'#/body/today?date='+date}>{summary.energyCycle?c('週期消耗','Cycle expenditure','サイクル消費量'):summary.energy==null?c('部分消耗估計','Partial expenditure estimate','一部の消費量の推定'):c('消耗','Expenditure','消費量')} {value(summary.energy??summary.energyKnown)} kcal{!summary.energyCycle&&summary.energy!=null&&summary.intake.kcal!=null&&summary.intake.kcalComplete&&<span>{c('差額','Balance','差分')} {value(summary.intake.kcal-summary.energy)}</span>}</a>}
+-        </section></OverviewBlock>
+-        <OverviewBlock blockId="hrv-trend" title={trendTitle} width={6}><section className="today-week">
++        </section></OverviewBlock>}
++        {trend.points.some(point=>point.value!=null)&&<OverviewBlock blockId="hrv-trend" title={trendTitle} width={6}><section className="today-week">
+             <header><h2>{trendTitle}</h2><a href={'#/body/night?metric=hrv&days=7&date='+date+(trend.morning?'&point=morning':'')}>{c('詳情','Details','詳細')}</a></header>
+             <DailyTrend height={112} points={trend.points} from={weekStart} to={date} unit="ms" label={trendTitle} baseline={trend.baseline}/>
+-        </section></OverviewBlock>
++        </section></OverviewBlock>}
+         <OverviewBlock blockId="timeline" title={c("今日紀錄","Today’s log","今日の記録")} width={6}><section className="today-timeline"><header><h2>{c('今日紀錄','Today’s log','今日の記録')}</h2><a href={'#/journal?view=day&anchor='+date}>{c('日誌','Journal','日誌')}<Icon name="arrow" size={14}/></a></header>
+             {events.length?events.map(row=>{
+                 const type=row.kind,icon=type==='sessions'?'train':type==='nutrition_records'?'nutrition':type==='activities'?'walk':'journal';
+--- a/apps/web/src/lib/meal-totals.ts
++++ b/apps/web/src/lib/meal-totals.ts
+@@ -7,6 +7,9 @@
+ 
+ /** A one-off meal uses the existing embedded food snapshot and one-serving calculation. */
+ export function mealTotalItem(mealId: string, version: string, name: string, nutrients: NutrientMeasurement[], previous?: MealIngredientInput): MealIngredientInput {
++    // A note, date or status edit reuses the authored food snapshot unchanged.
++    if (previous && isMealTotalItem(previous) && previous.food.name === name
++        && JSON.stringify(previous.food.nutrients) === JSON.stringify(nutrients)) return previous;
+     return {
+         ...(previous || {}), id: previous?.id || mealId + ':totals',
+         food: {
+--- a/apps/web/src/pages/Nutrition.css
++++ b/apps/web/src/pages/Nutrition.css
+@@ -342,3 +342,13 @@
+  .modal:has(> .modal-content > .meal-editor.is-note-focused) > header { padding:8px 12px; }
+  .modal-content:has(> .meal-editor.is-note-focused) { padding:12px; padding-block-end:max(8px,env(safe-area-inset-bottom)); }
+ }
++
++/* Native date and its adjacent controls wrap as two complete intrinsic groups. */
++.nutrition-page .nutrition-date-navigation { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
++.nutrition-page .nutrition-date-navigation>input[type=date] { appearance:auto; field-sizing:content; flex:1 0 auto; inline-size:auto; min-inline-size:min(100%,calc(10ch + 2em)); max-inline-size:100%; }
++.nutrition-date-actions { display:flex; flex:none; align-items:center; gap:4px; margin-inline-start:auto; }
++.nutrition-date-actions>.btn.icon { min-inline-size:44px; inline-size:44px; min-block-size:44px; padding:8px; }
++.nutrition-date-actions>.nutrition-period-options { margin:0; position:relative; }
++.nutrition-date-actions>.nutrition-period-options>summary { display:flex; align-items:center; justify-content:center; inline-size:44px; min-block-size:44px; margin:0; padding:8px; border:1px solid var(--line); border-radius:.65rem; list-style:none; }
++.nutrition-date-actions>.nutrition-period-options>summary::-webkit-details-marker,.nutrition-date-actions>.nutrition-period-options>summary::after { display:none; }
++.nutrition-date-actions>.nutrition-period-options[open]>summary { background:var(--accent-bg); color:var(--accent); }
+--- a/apps/web/src/pages/Nutrition.tsx
++++ b/apps/web/src/pages/Nutrition.tsx
+@@ -581,10 +581,11 @@
+         </div>}/>
+         <nav className="nutrition-tabs" aria-label={t('營養頁面')}>{[['daily', '飲食紀錄', '紀錄'], ['foods', '食品', '食品'], ['recipes', '食譜與分餐', '食譜'], ['targets', '目標', '目標']].map(([key, label, short]) => <Button key={key} kind={tab === key ? 'selected' : ''} aria-label={t(label)} aria-pressed={tab === key} onClick={() => { navigate({ tab: key }); setLimit(50); }}><span className="nutrition-tab-full">{t(label)}</span><span className="nutrition-tab-short" aria-hidden="true">{t(short)}</span></Button>)}</nav></div>
+         {tab === 'daily' && <><div className="nutrition-date-navigation">
++            {from === date ? <input type="date" aria-label={t('日期')} value={date} onChange={event => { if (event.target.value) navigate({ from: event.target.value, date: event.target.value }); }}/> : <time>{from} — {date}</time>}
++            <div className="nutrition-date-actions">
+             <Button kind="icon" aria-label={c('前一天', 'Previous day', '前日')} onClick={() => navigate({ from: dayMove(from, -1), date: dayMove(date, -1) })}><span className="flipped"><Icon name="arrow" size={18}/></span></Button>
+-            {from === date ? <input type="date" aria-label={t('日期')} value={date} onChange={event => { if (event.target.value) navigate({ from: event.target.value, date: event.target.value }); }}/> : <time>{from} — {date}</time>}
+             <Button kind="icon" aria-label={c('後一天', 'Next day', '翌日')} onClick={() => navigate({ from: dayMove(from, 1), date: dayMove(date, 1) })}><Icon name="arrow" size={18}/></Button>
+-        <details className="nutrition-period-options"><summary aria-label={c('日期與選項', 'Date options', '日付のオプション')} title={c('日期與選項', 'Date options', '日付のオプション')}><Icon name="settings" size={18}/></summary><div className="nutrition-toolbar nutrition-range-toolbar"><NutritionLabel label="開始日期"><input type="date" value={from} max={date} onChange={event => navigate({ from: event.target.value })}/></NutritionLabel><NutritionLabel label="結束日期"><input type="date" value={date} min={from} onChange={event => { navigate({ date: event.target.value, ...(from === date ? { from: event.target.value } : {}) }); }}/></NutritionLabel><NutritionLabel label="攝取內容"><select value={view} onChange={event => navigate({ view: event.target.value as typeof view })}><option value="food">{c('僅飲食', 'Food-only', '食事のみ')}</option><option value="supplement">{c('僅保健食品', 'Supplement-only', 'サプリメントのみ')}</option><option value="combined">{c('飲食與保健食品合計', 'Combined', '食事とサプリメントの合計')}</option></select></NutritionLabel><Button onClick={() => navigate({ date: today(), from: today() })}>{t('今天')}</Button><Button onClick={() => navigate({ from: dayMove(date, -6) })}>{t('最近七天')}</Button>{from === date && <div className="nutrition-day-options"><NutritionDayComplete ctx={ctx} day={date}/><NutritionEnergy ctx={ctx} day={date}/>{records(ctx, 'nutrition_records').some(row => row.data.date === dayMove(date, -1) && row.data.status === 'consumed') && <Button onClick={() => ctx.modal(t('複製昨天餐點'), <div><p>{t('複製的餐點會保存為待確認，吃完後再標記已攝取。')}</p><Button kind="primary" onClick={async () => { try { if (!ctx.writeBatch) throw Error(t('批次寫入尚未就緒，請重新開啟。')); const previous = records(ctx, 'nutrition_records').filter(row => row.data.date === dayMove(date, -1) && row.data.status === 'consumed'); const entries = previous.map(row => { const data: Record<string, any> = { ...row.data, date, status: 'planned', timezone: getPreferences().timezone }; delete data.occurredAt; delete data.batchId; delete data.allocationId; delete data.recognitionId; return { kind: 'nutrition_records' as const, entityId: stableId('nutrition-copy-day', JSON.stringify([ctx.user.id, row.id, date])), data }; }).filter(entry => !ctx.rows.some(row => row.id === entry.entityId)); if (!entries.length) { ctx.toast(t`沒有可複製的餐點，或 ${date} 已建立複本。`); ctx.close(); return; } await ctx.writeBatch(entries); ctx.close(); ctx.toast(t('餐點已保存於本機，待確認攝取')); } catch (error: any) { setError(error.message); ctx.close(); } }}>{t`複製到 ${date}`}</Button></div> )}>{t('複製昨天')}</Button>}</div>}</div></details></div>
++        <details className="nutrition-period-options"><summary aria-label={c('日期與選項', 'Date options', '日付のオプション')} title={c('日期與選項', 'Date options', '日付のオプション')}><Icon name="settings" size={18}/></summary><div className="nutrition-toolbar nutrition-range-toolbar"><NutritionLabel label="開始日期"><input type="date" value={from} max={date} onChange={event => navigate({ from: event.target.value })}/></NutritionLabel><NutritionLabel label="結束日期"><input type="date" value={date} min={from} onChange={event => { navigate({ date: event.target.value, ...(from === date ? { from: event.target.value } : {}) }); }}/></NutritionLabel><NutritionLabel label="攝取內容"><select value={view} onChange={event => navigate({ view: event.target.value as typeof view })}><option value="food">{c('僅飲食', 'Food-only', '食事のみ')}</option><option value="supplement">{c('僅保健食品', 'Supplement-only', 'サプリメントのみ')}</option><option value="combined">{c('飲食與保健食品合計', 'Combined', '食事とサプリメントの合計')}</option></select></NutritionLabel><Button onClick={() => navigate({ date: today(), from: today() })}>{t('今天')}</Button><Button onClick={() => navigate({ from: dayMove(date, -6) })}>{t('最近七天')}</Button>{from === date && <div className="nutrition-day-options"><NutritionDayComplete ctx={ctx} day={date}/><NutritionEnergy ctx={ctx} day={date}/>{records(ctx, 'nutrition_records').some(row => row.data.date === dayMove(date, -1) && row.data.status === 'consumed') && <Button onClick={() => ctx.modal(t('複製昨天餐點'), <div><p>{t('複製的餐點會保存為待確認，吃完後再標記已攝取。')}</p><Button kind="primary" onClick={async () => { try { if (!ctx.writeBatch) throw Error(t('批次寫入尚未就緒，請重新開啟。')); const previous = records(ctx, 'nutrition_records').filter(row => row.data.date === dayMove(date, -1) && row.data.status === 'consumed'); const entries = previous.map(row => { const data: Record<string, any> = { ...row.data, date, status: 'planned', timezone: getPreferences().timezone }; delete data.occurredAt; delete data.batchId; delete data.allocationId; delete data.recognitionId; return { kind: 'nutrition_records' as const, entityId: stableId('nutrition-copy-day', JSON.stringify([ctx.user.id, row.id, date])), data }; }).filter(entry => !ctx.rows.some(row => row.id === entry.entityId)); if (!entries.length) { ctx.toast(t`沒有可複製的餐點，或 ${date} 已建立複本。`); ctx.close(); return; } await ctx.writeBatch(entries); ctx.close(); ctx.toast(t('餐點已保存於本機，待確認攝取')); } catch (error: any) { setError(error.message); ctx.close(); } }}>{t`複製到 ${date}`}</Button></div> )}>{t('複製昨天')}</Button>}</div>}</div></details></div></div>
+             {targets.length > 1 && <NutritionLabel label="比較目標版本"><select value={targetId} onChange={event => setTargetId(event.target.value)}><option value="">{t('此日期有多份目標，請選擇要比較的版本')}</option>{targets.map(row => <option key={row.id} value={row.id}>{row.data.name}</option>)}</select></NutritionLabel>}
+             {summary.data && (summary.data.recordedDates.length > 0 || targetValues) && <><div className="nutrition-stat-grid">{['energy', 'protein', 'carbohydrate', 'fat'].map(key => { const nutrient = NUTRIENTS.find(row => row.id === key)!, total = summary.data!.totals[key], goal = targetValues?.[key], comparison = goal ? compareNutritionTarget(total, goal) : null; return <div className="nutrition-stat" key={key}><span>{t(nutrient.name)}</span><strong><span className="nutrition-stat-value">{summaryNutrientNumber(total?.amount, key)}</span><small>{nutrient.unit}</small></strong>{goal && <small className="nutrition-stat-target">{t('目標')} {summaryNutrientNumber(goal.amount, key)} {goal.unit}</small>}{comparison?.progress != null && <progress max={1} value={comparison.progress} aria-label={t(nutrient.name) + ' ' + t('目標')}/>}<span className="nutrition-stat-detail">{summary.data!.recordedDates.length > 0 && !total?.complete && <small>{t('營養資料不完整')}</small>}</span></div>; })}</div></>}
+             <div className="nutrition-section-title"><h2>{t('餐點')}</h2></div>
+--- a/apps/web/src/pages/Overview.tsx
++++ b/apps/web/src/pages/Overview.tsx
+@@ -118,7 +118,7 @@
+         const customized = own.some(row => row.kind === 'preferences' && row.data.key === 'overview_metrics');
+         const showTrainingActivity = sessions.length > 0 && selected.includes('training');
+         const healthView=this.readHealth(own,to,timezone,selected),{details,daily:dailySummary}=healthView, pinned = pinnedAnalysisCharts(own, ctx.user.id).filter(chart => chart.run.data.workflow !== 'A12' && !(showTrainingActivity && setCount > 0 && chart.run.data.workflow === 'A01' && chart.series.name === '記錄組數'));
+-        const metricCards=details.map(code=>{
++        const metricCards=details.filter(code=>customized||overviewCardReading(healthView,code,to)!=null).map(code=>{
+             const reading=overviewCardReading(healthView,code,to),label=code==='respiratory_rate_estimated'?(reading?.row?.data.metric==='respiratory_rate'?'呼吸率':'呼吸率估計'):options.get(code)||code;
+             const shown=reading?measurement(reading.value,reading.unit):null;
+             const title=code==='vo2max'&&reading?.estimated?label+'（估計）':label;
+--- a/apps/web/src/pages/Training.css
++++ b/apps/web/src/pages/Training.css
+@@ -322,4 +322,8 @@
+  .workout-editor .set-completed-unit { display:inline; }
+ }
+ 
+-.session-save-state { color:var(--muted); font-size:inherit; margin-inline-start:.625em; }+.session-save-state { color:var(--muted); font-size:inherit; margin-inline-start:.625em; }
++/* Replace the existing pending label with its action; saving preserves the open record. */
++.session-save-state { display:inline-flex; align-items:center; min-inline-size:0; }
++.session-save-state:focus { outline:2px solid var(--accent); outline-offset:3px; border-radius:.25rem; }
++.session-save-inline { min-block-size:44px; padding:.35rem .75rem; }
+--- a/apps/web/src/pages/Training.tsx
++++ b/apps/web/src/pages/Training.tsx
+@@ -601,6 +601,7 @@
+     entryReady = new Map<string, boolean>();
+     historyCache?: { rows: readonly RecordRow[]; owner: string; value: ReturnType<typeof trainingHistory> };
+     historyList = React.createRef<HTMLDivElement>();
++    savedState = React.createRef<HTMLSpanElement>();
+     revealedSavedSession = false;
+     revealSavedSession = (node: HTMLButtonElement | null, sessionId: string) => {
+         const saved = new URLSearchParams((this.props.route || "").split("?")[1] || "").get("saved");
+@@ -935,9 +936,11 @@
+                 if (closeSession && latest.data.status !== 'completed') await owner.write('sessions', { ...latest.data, status: 'completed', recordedAt: new Date().toISOString() }, session.id, false, latest.revision);
+             }
+             if (!current()) return;
+-            if (action === 'progress' || action === 'save' && hasPlanned && !this.returnPath()) {
+-                owner.toast(action === 'progress' ? c('訓練進度已儲存', 'Workout progress saved', 'トレーニングの進捗を保存しました')
+-                    : c('已儲存，' + plannedCount + ' 組待記錄', 'Saved, ' + plannedCount + ' sets remaining', '保存済み・残り ' + plannedCount + ' セット'));
++            if (action === 'progress' || action === 'save' && !this.returnPath()) {
++                owner.toast(hasPlanned ? c('已儲存，' + plannedCount + ' 組待記錄', 'Saved, ' + plannedCount + ' sets remaining', '保存済み・残り ' + plannedCount + ' セット') : t('整次訓練已儲存'));
++                requestAnimationFrame(() => {
++                    if (current()) this.savedState.current?.focus({ preventScroll:true });
++                });
+                 return;
+             }
+             if (action === 'complete') {
+@@ -1048,7 +1051,7 @@
+         return <div className="training-page">{!(session && this.state.tab === 'sessions') && <><Heading title={t("訓練紀錄")} action={this.state.tab === 'sessions' && <div className="training-heading-actions">{(scoped || sessions.length > 0) && <Button kind="text small training-copy-last" aria-label={c('複製上次訓練', 'Copy last workout', '前回のトレーニングをコピー')} title={c('複製上次訓練', 'Copy last workout', '前回のトレーニングをコピー')} disabled={this.state.copyingLast} onClick={() => void this.copyLast(sessions.find(item => item.data.status === 'completed') || sessions[0])}><Icon name="copy"/></Button>}<Button kind="primary" data-ux-action="start_workout" onClick={this.start}><Icon name="plus"/>{t("新增訓練紀錄")}</Button></div>}/>
+             <div className="tabs"><button className={this.state.tab === 'sessions' ? 'selected' : ''} aria-pressed={this.state.tab === 'sessions'} onClick={() => this.navigate({ tab: '', view: 'history', session: '' })}>{t("訓練")}</button><button className={this.state.tab === 'exercises' ? 'selected' : ''} aria-pressed={this.state.tab === 'exercises'} onClick={() => this.navigate({ tab: 'exercises', session: '' })}>{t("動作庫")}<span>{exerciseCatalog(ctx.rows, ctx.user.id, undefined, true).exercises.length}</span></button></div></>}
+             {this.state.tab === 'exercises' ? <ExerciseLibrary ctx={ctx}/> : session ? <div className="workout-editor">
+-                <div className="session-top compact-session-top"><Button kind="text small session-back" aria-label={this.returnPath()?.startsWith('/insights') ? strengthCopy('返回分析', 'Back to analysis') : this.returnPath()?.startsWith('/journal') ? t('返回日誌') : this.returnPath() ? strengthCopy('返回', 'Back') : t('返回列表')} disabled={disabled} onClick={this.backToJournal}><span className="flipped"><Icon name="arrow" size={18}/></span></Button><div className="grow"><SessionTitle key={session.id} title={sessionDisplayName(session.data) || t('訓練紀錄')}/><p><span className="session-date-status">{session.data.date} · {session.data.status === 'active' ? t('進行中') : session.data.status === 'skipped' ? t('未進行') : t('已記錄')}</span>{entriesReady && <span className="session-save-state" role="status">{hasPending ? c('待儲存', 'Unsaved changes', '未保存') : c('已存本機', 'Saved locally', '端末に保存済み')}</span>}{session.data.status==='active'&&editorSetCount>0&&<span className="session-set-progress">{recordedSets} / {editorSetCount} {t('組')}</span>}</p></div></div>
++                <div className="session-top compact-session-top"><Button kind="text small session-back" aria-label={this.returnPath()?.startsWith('/insights') ? strengthCopy('返回分析', 'Back to analysis') : this.returnPath()?.startsWith('/journal') ? t('返回日誌') : this.returnPath() ? strengthCopy('返回', 'Back') : t('返回列表')} disabled={disabled} onClick={this.backToJournal}><span className="flipped"><Icon name="arrow" size={18}/></span></Button><div className="grow"><SessionTitle key={session.id} title={sessionDisplayName(session.data) || t('訓練紀錄')}/><p><span className="session-date-status">{session.data.date} · {session.data.status === 'active' ? t('進行中') : session.data.status === 'skipped' ? t('未進行') : t('已記錄')}</span>{entriesReady && <span ref={this.savedState} className="session-save-state" role="status" tabIndex={-1}>{hasPending ? <Button className="session-save-inline" kind="primary small" disabled={disabled || activityBusy} aria-label={c('儲存修改', 'Save changes', '変更を保存')} data-ux-action="save_workout" onClick={()=>this.saveSession(session)}>{this.state.saving?t('儲存中'):t('儲存')}</Button> : c('已存本機', 'Saved locally', '端末に保存済み')}</span>}{session.data.status==='active'&&editorSetCount>0&&<span className="session-set-progress">{recordedSets} / {editorSetCount} {t('組')}</span>}</p></div></div>
+ 
+                 <div className="workout-command-bar">
+                 <WorkoutRecovery key={ctx.user.id+':'+session.id+':'+ctx.privacyGeneration} ctx={ctx} session={session} disabled={disabled} onBusy={recoverySaving=>this.setState({recoverySaving})} prepareInputs={this.prepareRecoveryInputs}/>
+@@ -1108,8 +1111,7 @@
+                     </div>;
+                 })}</div>
+                 <div className="workout-add-exercise"><Button disabled={disabled} data-ux-action="add_exercise" onClick={() => this.addBlock(session)}><Icon name="plus" size={20}/>{t("新增動作")}</Button></div>
+-                {(hasPending || linkedActivity || readyToFinish) && <div className={'training-save-bar' + (linkedActivity ? ' training-completion-actions' : '')}>{linkedActivity ? <>
+-                    {hasPending && <Button disabled={disabled || activityBusy} data-ux-action="save_workout_progress" onClick={() => this.saveSession(session, 'progress')}>{c('儲存修改', 'Save changes', '変更を保存')}</Button>}
++                {(linkedActivity || readyToFinish) && <div className={'training-save-bar' + (linkedActivity ? ' training-completion-actions' : '')}>{linkedActivity ? <>
+                     <Button kind="primary" disabled={disabled || activityBusy} data-ux-action="complete_workout" onClick={() => this.saveSession(session, 'complete')}>{this.state.saving ? t('儲存中') : c('完成訓練', 'Complete workout', 'トレーニングを完了')}</Button>
+                 </> : <Button kind="primary" disabled={disabled} data-ux-action={readyToFinish ? 'complete_workout' : 'save_workout'} onClick={() => this.saveSession(session, readyToFinish ? 'finish' : session.data.status === 'active' ? 'progress' : 'save')}>{this.state.saving ? t('儲存中') : hasPending ? c('儲存修改', 'Save changes', '変更を保存') : recordedSets === editorSetCount ? c('完成訓練', 'Complete workout', 'トレーニングを完了') : c('結束訓練', 'Finish workout', 'トレーニングを終了')}</Button>}</div>}
+             </div> : scoped && this.state.sessionId ? params.get('session') === this.state.sessionId
+--- a/apps/web/src/styles/shell.css
++++ b/apps/web/src/styles/shell.css
+@@ -1,7 +1,7 @@
+ .app-shell { display: flex; min-block-size: 100dvh; }
+ .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 20; display: flex; flex-direction: column; inline-size: var(--sidebar-width); padding: 1.25rem .75rem .75rem; background: var(--sidebar); border-inline-end: 1px solid var(--line); }
+-.brand { display: flex; align-items: center; gap: .625rem; padding-inline: .5rem; color: var(--ink); letter-spacing: -.025em; }
+-.brand strong { font-size: 1rem; font-weight: 700; white-space: nowrap; }
++.brand { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; padding-inline: .5rem; color: var(--ink); letter-spacing: -.025em; }
++.brand strong { flex: 1 1 min-content; min-inline-size: 0; font-size: 1rem; font-weight: 700; white-space: normal; overflow-wrap: normal; }
+ .brand-mark { display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; flex-shrink: 0; }
+ .brand-mark img { display: block; inline-size: 2rem; block-size: 2rem; }
+ .sidebar nav { display: flex; flex-direction: column; gap: .75rem; margin-block-start: 1.5rem; overflow-y: auto; min-block-size: 0; scrollbar-width: thin; }
+@@ -141,3 +141,9 @@
+ .sidebar-secondary > .nav-group { padding:0; border:0; }
+ .sidebar .selected-secondary { border:0; padding:0; }
+ .sidebar-secondary a { font-weight:450; }
++
++/* The settings entry and live sync status wrap at their own intrinsic widths. */
++.sidebar-settings-row { flex-wrap:wrap; }
++.sidebar .sidebar-settings-row>a { flex:0 1 auto; min-inline-size:0; white-space:normal; }
++.sidebar-sync-slot { flex:1 0 max-content; max-inline-size:100%; }
++.sidebar-sync-slot .sync-indicator { white-space:normal; }
+--- a/tests/meal-totals.test.ts
++++ b/tests/meal-totals.test.ts
+@@ -35,3 +35,17 @@
+     assert.equal(calculation.totals.fiber?.amount ?? null, null);
+     assert.equal(original.food.nutrients.find(row => row.nutrientId === 'fat')?.value, '22.8');
+ });
++
++test('Saving a meal note retains the complete unchanged embedded food reference and versions', () => {
++    const original = mealTotalItem('meal-1', 'food-v1', '完整午餐', nutrients);
++    original.food.source.reference = 'https://example.test/original-food';
++    const reused = mealTotalItem('meal-1', 'note-draft-v2', '完整午餐', structuredClone(nutrients), original);
++    assert.strictEqual(reused, original);
++    assert.deepEqual(calculateMealNutrition({ items: [reused] }), calculateMealNutrition({ items: [original] }));
++    const changed = mealTotalItem('meal-1', 'food-v3', '完整午餐', nutrients.map(row =>
++        row.nutrientId === 'protein' ? { ...row, value: '49.1' } : row), original);
++    assert.equal(changed.food.version, 'food-v3');
++    assert.equal(changed.food.source.version, 'food-v3');
++    assert.equal(changed.food.source.reference, original.food.source.reference);
++    assert.equal(original.food.version, 'food-v1');
++});
+--- a/tests/overview-reading.test.ts
++++ b/tests/overview-reading.test.ts
+@@ -260,7 +260,7 @@
+     const empty = renderOverview({...ctx,repo:{}});
+     assert(!empty.includes('記錄今天的訓練，也可以補登或匯入過去的紀錄。'));
+     assert(empty.includes('開始訓練'));
+-    assert.match(empty, /開始你的<br\/>第一堂訓練。/);
++    assert.match(empty, /第一堂訓練/);
+     assert.match(empty, /aria-label="記錄握力"/);
+     for (const route of ['#/settings/connections', '#/settings/data', '#/nutrition?date=']) assert(empty.includes(`href="${route}`));
+     assert(!empty.includes('今天尚無睡眠資料'));
+--- a/tests/training-save-planned.test.ts
++++ b/tests/training-save-planned.test.ts
+@@ -281,6 +281,7 @@
+         await f.view().saveSession(f.session, 'save');
+         await f.reload();
+         assert.deepEqual(await f.savedRows(), original);
++        assert.deepEqual(f.routes, [], 'ordinary Save keeps the current editor open for the next correction');
+         assert.equal((await f.savedRows()).find(row => row.id === f.session.id)!.data.status, 'active');
+     } finally { f.close(); }
+ });
+@@ -326,7 +327,8 @@
+         input.props.onChange(draftValue(input.props.draft, 'weight', '47.5'));
+         f.loggers[1].render();
+         assert.equal(handle().hasPending({ preservePlanned: true }), true);
+-        assert.equal(action().props.children, '儲存修改');
++        assert.equal(action().props['aria-label'], '儲存修改');
++        assert.equal(action().props.children, '儲存');
+         await action().props.onClick();
+         assert.equal(f.view().state.saveError, '');
+         assert.equal(handle().hasPending({ preservePlanned: true }), false);

@@ -4,9 +4,9 @@
 
 For Codex, Claude Code, Cursor and other agents that support Skills.
 
-[Use the working products](https://susuky.github.io/productive-ui/) · [繁體中文](README.zh-TW.md) · [Install](https://susuky.github.io/productive-ui/install/) · [Before / after](https://susuky.github.io/productive-ui/cases/) · [Independent reviews](docs/reviews/v08/README.md)
+[Explore ten working examples](https://susuky.github.io/productive-ui/work/) · [繁體中文](README.zh-TW.md) · [Install](https://susuky.github.io/productive-ui/install/) · [Before / after](https://susuky.github.io/productive-ui/cases/) · [Independent reviews](docs/reviews/v08/README.md)
 
-[![Margin: original book covers and a working bookshop, built with Productive UI](docs/assets/margin-v08-feature.jpg)](https://susuky.github.io/productive-ui/studies/margin/)
+[![Ten working interfaces built and refined with Productive UI](docs/work/preview.jpg)](https://susuky.github.io/productive-ui/work/)
 
 ## Install
 
@@ -27,6 +27,8 @@ Then describe the product in your own words:
 > This product is already good. Use $productive-ui to find the next worthwhile improvement, implement it, and verify that my work survives.
 
 The agent chooses the visual direction, implements the main journey, operates the interface, and refines the weakest consequential part. You supply the product intent; it handles the design and engineering decisions.
+
+[Latest sealed UI observations and exact inputs](docs/reviews/v08/README.md) include Atlas78 at95, Kanso77 at89, and Stillwork41 / 頁邊4 / MANRI7 at86 /92.5 /92. Their specific deductions are retained with the completed workflows and subsequent implementations.
 
 ## Three ordinary requests, three working products
 
@@ -49,6 +51,14 @@ A fresh evaluator built the [SPOKE repair workspace](https://susuky.github.io/pr
 
 A separate fresh builder created [MANRI, a photography studio](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) from an ordinary brief: two real compositions, six licensed images, service comparison and a complete portable inquiry. Before its first handoff, it reduced the photograph-to-inquiry path from five actions to two. [Original stages, exact frozen skill and replay package](docs/reviews/v08/brand-first-40/README.md).
 
+## More forms of working output
+
+The [work gallery](https://susuky.github.io/productive-ui/work/) opens ten distinct products: bookshops, a photography studio, writing and team workspaces, daily training, a volunteer planner and image tools. Search or filter the gallery, then operate the product.
+
+The same skill also handles [authored HTML/SVG diagrams](skills/productive-ui/references/editorial-diagram.md) with source-preserving geometry checks, and a [native screen plus rendered walkthrough](https://susuky.github.io/productive-ui/reviews/v08/screen-handoff-86/). The latter includes complete inputs, React Native source, an offline browser preview, actual transfer evidence and a16-second Remotion video.
+
+[Operated Oil UI reference study](docs/reviews/v08/release-checks/integration-80/reference-study.md) records the visual and interaction decisions reused in the gallery and daily products.
+
 ## Real products, continued improvement
 
 | Product | Current implemented gain | Inspect |
@@ -56,7 +66,7 @@ A separate fresh builder created [MANRI, a photography studio](https://susuky.gi
 | Training Atlas | Evolution67 is deployed: four daily destinations, full session/meal writing with Save in reach, complete enlarged dates and truthful pending state. Actual integration passes 90 affected tests. | [Matched views, complete native data and deployment](docs/cases/products/atlas/v08/iteration-67/README.md) |
 | Kanso | Evolution68 is deployed: earlier prose, a readable notebook index and direct tag editing. On a short phone with 2× text, visible editor height grows 62%; complete native work survives offline restart and transfer. | [Matched views, failures and deployment](docs/cases/products/kanso/v08/iteration-68/README.md) |
 | Squoosh | A transparent PNG opens as lossless WebP and downloads at 7,544 bytes with its complete alpha plane preserved. Explicit codec preferences take precedence. Earlier control, stale-download and recovery checks remain available. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 414 paired views](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 419 paired views](https://susuky.github.io/productive-ui/cases/) |
 
 The records include source changes, real browser actions, failed probes, downloads where relevant and the exact comparison conditions. Atlas and Kanso use fictional accounts for public evidence; their normal deployments retain the existing user data.
 

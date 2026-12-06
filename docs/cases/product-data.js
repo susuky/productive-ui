@@ -2,11 +2,39 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "products/atlas/v08/iteration-67/README.md",
+    "report": "products/atlas/v08/iteration-78/README.md",
     "task": "Record the day. Write a complete note. Finish the workout.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "Precisely integrated actual frontend; deployed, original backend retained",
+    "afterCommit": "Actual frontend integrated; typecheck, 99 affected tests and build pass",
     "views": [
+      {
+        "id": "atlas-evolution78-01",
+        "label": "Daily records · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Daily records · 1440 × 960",
+        "beforeRevision": "Integrated Atlas67",
+        "afterRevision": "Atlas78 selected B",
+        "note": "Same complete native input. The finished workout becomes a compact work area, with recorded food and daily entries retained.",
+        "originalBefore": "evidence/v08/atlas-evolution-78/composition-before-1440-viewport.png",
+        "originalAfter": "evidence/v08/atlas-evolution-78/composition-b-1440-viewport.png",
+        "before": "products/atlas/v08/iteration-78/01-before.png",
+        "after": "products/atlas/v08/iteration-78/01-after.png"
+      },
+      {
+        "id": "atlas-evolution78-02",
+        "label": "Daily records · 390 × 844",
+        "width": 390,
+        "height": 844,
+        "description": "Daily records · 390 × 844",
+        "beforeRevision": "Integrated Atlas67",
+        "afterRevision": "Atlas78 selected B",
+        "note": "Same complete native input at ordinary phone text. The selected composition makes the completed workout and four daily records readable together.",
+        "originalBefore": "evidence/v08/atlas-evolution-78/composition-before-390-viewport.png",
+        "originalAfter": "evidence/v08/atlas-evolution-78/composition-b-390-viewport.png",
+        "before": "products/atlas/v08/iteration-78/02-before.png",
+        "after": "products/atlas/v08/iteration-78/02-after.png"
+      },
       {
         "id": "atlas-evolution67-01",
         "label": "Daily navigation · 1440 × 960",
@@ -2267,20 +2295,32 @@ export const cases = [
     ],
     "capture": "The latest pairs use the same authored synthetic records, viewport and scroll start in the frozen prior and candidate builds. Earlier pairs retain their own versions and capture conditions.",
     "changes": [
-      "Keep four daily destinations visible and occasional routes in their existing rail.",
-      "Write full session and meal notes with Save in reach on a short phone.",
-      "Wrap the native meal date with enlarged text; show Save only for real pending changes."
+      "Make completed workouts compact and keep the actual daily records visible.",
+      "Retain complete native dates, RPE values and long notes with enlarged text.",
+      "Preserve original food versions when only note, date or status changes."
     ],
     "checks": [
-      "Actual integrated source: 90 affected tests pass, TypeScript passes and the production build passes.",
-      "Both original presentation imports retain all 16 native records and 24 relationships; transfer changes only owner fields.",
-      "At 390 × 480 with 2× text, the session note gains 136.6px of visible writing height and Save moves into the viewport."
+      "Actual integrated source: typecheck and production build pass; 99 affected tests pass.",
+      "Builder replay completes33/33 actions and complete16-record/24-relationship comparisons.",
+      "Fresh cold82:95/100, daily adoption Yes and world-class Yes under its frozen rubric;12 original records and all substantive fields retained."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "Focused daily navigation, usable long-note writing and truthful save state.",
+    "iteration": "Compact finished workouts, intact native controls and exact food-record semantics.",
     "method": "Same complete native original in isolated accounts; matched viewport and actual text enlargement. Native middle edits, Undo, full-browser offline restart and empty-account transfer retain complete records.",
-    "review": "Independent cold73 operated actual integrated67:84/100; daily adoption Yes; world-class No. Complete native transfer and offline continuity pass; localized enlarged controls and daily hierarchy remain in its sealed deductions.",
+    "review": "Independent cold82 operated actual integrated78:95/100; daily adoption Yes; world-class Yes. Its three deductions concern enlarged short-screen header density, a floating nutrition coach and technical restore copy.",
     "evidence": [
+      {
+        "label": "Atlas78 implementation and complete native ledger",
+        "href": "../reviews/v08/atlas-evolution-78/README.md"
+      },
+      {
+        "label": "Fresh cold82 sealed UI verdict",
+        "href": "../reviews/v08/atlas-cold-82/ui-verdict.frozen.md"
+      },
+      {
+        "label": "Actual source integration and tests",
+        "href": "../reviews/v08/release-checks/integration-80/integrate-atlas78.py"
+      },
       {
         "label": "Atlas67 measured decisions, complete originals and replay",
         "href": "../reviews/v08/atlas-evolution-67/candidate-report.md"
@@ -2519,18 +2559,60 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "atlas-evolution67-01",
-      "phone": "atlas-evolution67-03"
+      "desktop": "atlas-evolution78-01",
+      "phone": "atlas-evolution78-02"
     }
   },
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "products/kanso/v08/iteration-68/README.md",
+    "report": "products/kanso/v08/iteration-77/README.md",
     "task": "Open the right note. Start reading. Keep writing.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "Precisely integrated actual frontend; deployed, original backend retained",
+    "afterCommit": "Actual eleven-path frontend integrated; concurrent course/mobile work preserved; build and typecheck pass",
     "views": [
+      {
+        "id": "kanso-evolution77-01",
+        "label": "First use · 1440 × 1000",
+        "width": 1440,
+        "height": 1000,
+        "description": "First use · 1440 × 1000",
+        "beforeRevision": "Integrated Kanso68",
+        "afterRevision": "Kanso77 build8",
+        "note": "Matched empty workspaces in the prior and candidate builds. The first-use work area keeps creating a note as the primary action.",
+        "originalBefore": "evidence/v08/kanso-evolution-77/before-first-use.png",
+        "originalAfter": "evidence/v08/kanso-evolution-77/final-empty-desktop.png",
+        "before": "products/kanso/v08/iteration-77/01-before.png",
+        "after": "products/kanso/v08/iteration-77/01-after.png"
+      },
+      {
+        "id": "kanso-evolution77-02",
+        "label": "Two real compositions · 1440 × 1000",
+        "width": 1440,
+        "height": 1000,
+        "description": "Two real compositions · 1440 × 1000",
+        "beforeRevision": "Kanso77 alternative B",
+        "afterRevision": "Kanso77 selected A",
+        "note": "Alternative B to selected A, using the same complete four-note input and query. Writing viewport height increases592→952px. This pair compares actual design alternatives.",
+        "originalBefore": "evidence/v08/kanso-evolution-77/composition-b-desktop.png",
+        "originalAfter": "evidence/v08/kanso-evolution-77/composition-a-desktop.png",
+        "before": "products/kanso/v08/iteration-77/02-before.png",
+        "after": "products/kanso/v08/iteration-77/02-after.png"
+      },
+      {
+        "id": "kanso-evolution77-03",
+        "label": "Two real compositions · 390 × 844",
+        "width": 390,
+        "height": 844,
+        "description": "Two real compositions · 390 × 844",
+        "beforeRevision": "Kanso77 alternative B",
+        "afterRevision": "Kanso77 selected A",
+        "note": "Same note, complete body and search query. Selected A preserves733px of writing viewport; the alternative tray leaves433px.",
+        "originalBefore": "evidence/v08/kanso-evolution-77/composition-b-phone.png",
+        "originalAfter": "evidence/v08/kanso-evolution-77/composition-a-phone.png",
+        "before": "products/kanso/v08/iteration-77/03-before.png",
+        "after": "products/kanso/v08/iteration-77/03-after.png"
+      },
       {
         "id": "kanso-evolution68-01",
         "label": "Writing · 1440 × 960",
@@ -4773,22 +4855,34 @@ export const cases = [
         "after": "products/kanso/v08/iteration-8/evidence/replay-after-heading-390.png"
       }
     ],
-    "capture": "The latest pairs use the same authored synthetic records, viewport and scroll start in the frozen prior and candidate builds. Earlier pairs retain their own versions and capture conditions.",
+    "capture": "The first pair compares matched empty workspaces. The next two compare actual A/B compositions with the same complete native notes and query. Earlier pairs retain their own versions and capture conditions.",
     "changes": [
-      "Bring the first paragraph earlier while retaining the notebook index.",
-      "Keep notebook context and full titles in their existing controls.",
-      "Edit tags as removable chips; Enter adds a tag and Done commits the draft."
+      "Keep search context beside the selected note and quieter notebook selection.",
+      "Use the existing header for confirmed save state, tags and note actions.",
+      "Retain native editing, versions, links and offline continuation through complete transfer."
     ],
     "checks": [
-      "Actual five-path frontend integration builds and is deployed in the existing container. Concurrent database toolbar updates remain included.",
-      "Complete native notes, versions, tags, links and other ZIP entries survive offline continuation and fresh transfer.",
-      "At 390 × 480 with 2× text, visible editor height grows from 174.2px to 282.2px (+62%) and prose starts 108px earlier."
+      "Actual eleven-path frontend integration builds and typechecks; concurrent course and mobile changes remain included.",
+      "Builder native comparison preserves4 complete notes,3 notebooks,12 versions,1 relationship and21 ZIP entries.",
+      "Fresh cold83 preserves7 complete notes/13902 final characters through offline browser restart and fresh native transfer; its frozen UI score is89/100."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "Earlier prose, readable context and direct tag editing.",
+    "iteration": "Persistent retrieval context and complete native continuity.",
     "method": "Both arms import the same native original into empty accounts. Complete record comparisons, native middle editing, text enlargement, whole-browser restart and fresh transfer are retained with the original failed attempts.",
-    "review": "Independent cold72 operated actual integrated68:93/100; daily adoption Yes; world-class Conditional. Complete native records and offline continuity pass; search continuity and competing control hierarchy remain in its sealed deductions.",
+    "review": "Independent cold83 operated actual integrated77:89/100; daily adoption Yes; world-class No under its frozen90-point threshold. Deductions include mobile overview height, missing active identity mid-note, excerpt boundaries and enlarged search clipping.",
     "evidence": [
+      {
+        "label": "Kanso77 implementation, alternatives and complete native ledger",
+        "href": "../reviews/v08/kanso-evolution-77/README.md"
+      },
+      {
+        "label": "Fresh cold83 sealed UI verdict",
+        "href": "../reviews/v08/kanso-cold-83/phase1-frozen-verdict.md"
+      },
+      {
+        "label": "Actual integration preserving concurrent work",
+        "href": "../reviews/v08/release-checks/integration-86/kanso77-actual-integration.patch"
+      },
       {
         "label": "Kanso68 measured decisions, complete originals and replay",
         "href": "../reviews/v08/kanso-evolution-68/REPORT.md"
@@ -5019,8 +5113,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "kanso-evolution68-01",
-      "phone": "kanso-evolution68-03"
+      "desktop": "kanso-evolution77-01",
+      "phone": "kanso-evolution77-03"
     }
   },
   {

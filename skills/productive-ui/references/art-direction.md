@@ -2,6 +2,9 @@
 
 [Thesis](#choose-a-visual-thesis) · [Composition](#make-alternatives-differ-in-structure) · [Craft](#build-character-through-connected-decisions) · [Assets](#make-the-dominant-asset-worth-its-space) · [Repairs](#repair-the-specific-visual-failure) · [Finish](#accept-the-first-frame-and-the-working-states)
 
+
+Use [Reference examples](reference-examples.md) to start from an operated example that matches the product’s task, then turn its useful relationship into an original composition.
+
 ## Choose a visual thesis
 
 Read the brief as a person choosing whether to stay. Identify the object they came for and the reason it deserves attention. Put that value in the first view. A product page can show the product; a research tool can reveal an illuminating source; a monitoring tool can make the important change unusually clear. A beautiful operations screen earns attention through precision and control.

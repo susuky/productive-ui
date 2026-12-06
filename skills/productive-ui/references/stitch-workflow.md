@@ -56,3 +56,7 @@ Open the actual returned screens. Compare first impression and the main task at 
 Reload the app from source and operate the completed journey, including a short phone and relevant failure/recovery states. Record the accepted screen/project identifiers, changed files and actual service operations alongside before/after views.
 
 If Stitch is not connected in the active environment, complete the local screen, design-system capture and source implementation. Record the remote operation as unexecuted and retain the concrete files ready for the connected service. A local capture is recorded as a local capture.
+
+## Deliver native screens and product movies
+
+Use [Screen outputs](screen-outputs.md) for a controlled React Native component, complete data/asset handoff and an actually rendered Remotion walkthrough. The worked example includes source capture, native component code, portable browser execution, complete transfer and playback evidence.
