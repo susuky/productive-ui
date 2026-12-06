@@ -2,11 +2,123 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "products/atlas/v08/iteration-36/README.md",
+    "report": "products/atlas/v08/iteration-40/README.md",
     "task": "Start a workout. Recover a deleted set. See today’s meal.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "v0.8 iterations 1–36; exact integrated actual frontend deployed",
+    "afterCommit": "v0.8 iterations 1–40; precise actual frontend changes deployed",
     "views": [
+      {
+        "id": "atlas-refinement40-01",
+        "label": "Active workout · 390 × 420 · genuine 2× text",
+        "width": 390,
+        "height": 420,
+        "description": "Active workout · 390 × 420 · genuine 2× text",
+        "before": "products/atlas/v08/iteration-40/01-before.jpg",
+        "after": "products/atlas/v08/iteration-40/01-after.jpg",
+        "beforeRevision": "Deployed Atlas36; original independent daily38 records",
+        "afterRevision": "Frozen Atlas40; precise actual-source integration deployed",
+        "note": "Header 203.672→81.188 px; first exercise y344.672→206.188. Full original title expands from the existing control.",
+        "originalBefore": "evidence/v08/atlas-refinement-40/before-12-workout-short-2x.jpg",
+        "originalAfter": "evidence/v08/atlas-refinement-40/after-12-workout-short-2x.jpg"
+      },
+      {
+        "id": "atlas-refinement40-02",
+        "label": "Original 0.75 serving · short phone · genuine 2× text",
+        "width": 390,
+        "height": 420,
+        "description": "Original 0.75 serving · short phone · genuine 2× text",
+        "before": "products/atlas/v08/iteration-40/02-before.jpg",
+        "after": "products/atlas/v08/iteration-40/02-after.jpg",
+        "beforeRevision": "Deployed Atlas36; original independent daily38 records",
+        "afterRevision": "Frozen Atlas40; precise actual-source integration deployed",
+        "note": "The original 0.75 glyph needs63.488 px. Available content width54→280 px; the complete value remains unchanged.",
+        "originalBefore": "evidence/v08/atlas-refinement-40/before-06c-quantity-visible.jpg",
+        "originalAfter": "evidence/v08/atlas-refinement-40/after-06b-quantity-visible.jpg"
+      },
+      {
+        "id": "atlas-refinement40-03",
+        "label": "Return to the original changed meal draft",
+        "width": 390,
+        "height": 844,
+        "description": "Return to the original changed meal draft",
+        "before": "products/atlas/v08/iteration-40/03-before.jpg",
+        "after": "products/atlas/v08/iteration-40/03-after.jpg",
+        "beforeRevision": "Deployed Atlas36; original independent daily38 records",
+        "afterRevision": "Frozen Atlas40; precise actual-source integration deployed",
+        "note": "The existing date/meal summary identifies the recovered draft; complete original saved and draft notes survive.",
+        "originalBefore": "evidence/v08/atlas-refinement-40/before-08-restored-meal.jpg",
+        "originalAfter": "evidence/v08/atlas-refinement-40/after-08-restored-meal.jpg"
+      },
+      {
+        "id": "atlas-refinement40-04",
+        "label": "Original full workout · desktop",
+        "width": 1440,
+        "height": 900,
+        "description": "Original full workout · desktop",
+        "before": "products/atlas/v08/iteration-40/04-before.jpg",
+        "after": "products/atlas/v08/iteration-40/04-after.jpg",
+        "beforeRevision": "Deployed Atlas36; original independent daily38 records",
+        "afterRevision": "Frozen Atlas40; precise actual-source integration deployed",
+        "note": "Same original workout, five sets, full title and notes; date/status remain grouped.",
+        "originalBefore": "evidence/v08/atlas-refinement-40/before-09-workout-desktop.jpg",
+        "originalAfter": "evidence/v08/atlas-refinement-40/after-09-workout-desktop.jpg"
+      },
+      {
+        "id": "atlas-refinement40-05",
+        "label": "Original full workout · phone",
+        "width": 390,
+        "height": 844,
+        "description": "Original full workout · phone",
+        "before": "products/atlas/v08/iteration-40/05-before.jpg",
+        "after": "products/atlas/v08/iteration-40/05-after.jpg",
+        "beforeRevision": "Deployed Atlas36; original independent daily38 records",
+        "afterRevision": "Frozen Atlas40; precise actual-source integration deployed",
+        "note": "Same original workout and native set identities at ordinary text size.",
+        "originalBefore": "evidence/v08/atlas-refinement-40/before-10-workout-phone.jpg",
+        "originalAfter": "evidence/v08/atlas-refinement-40/after-10-workout-phone.jpg"
+      },
+      {
+        "id": "atlas-refinement40-06",
+        "label": "Active workout · short phone",
+        "width": 390,
+        "height": 420,
+        "description": "Active workout · short phone",
+        "before": "products/atlas/v08/iteration-40/06-before.jpg",
+        "after": "products/atlas/v08/iteration-40/06-after.jpg",
+        "beforeRevision": "Deployed Atlas36; original independent daily38 records",
+        "afterRevision": "Frozen Atlas40; precise actual-source integration deployed",
+        "note": "Existing title and metadata adapt to the available height while the next exercise stays in view.",
+        "originalBefore": "evidence/v08/atlas-refinement-40/before-11-workout-short.jpg",
+        "originalAfter": "evidence/v08/atlas-refinement-40/after-11-workout-short.jpg"
+      },
+      {
+        "id": "atlas-refinement40-07",
+        "label": "Original meal · desktop",
+        "width": 1440,
+        "height": 900,
+        "description": "Original meal · desktop",
+        "before": "products/atlas/v08/iteration-40/07-before.jpg",
+        "after": "products/atlas/v08/iteration-40/07-after.jpg",
+        "beforeRevision": "Deployed Atlas36; original independent daily38 records",
+        "afterRevision": "Frozen Atlas40; precise actual-source integration deployed",
+        "note": "Original meal, serving, nutrition calculation and complete note remain intact.",
+        "originalBefore": "evidence/v08/atlas-refinement-40/before-02-meal-desktop.jpg",
+        "originalAfter": "evidence/v08/atlas-refinement-40/after-02-meal-desktop.jpg"
+      },
+      {
+        "id": "atlas-refinement40-08",
+        "label": "Original meal · phone",
+        "width": 390,
+        "height": 844,
+        "description": "Original meal · phone",
+        "before": "products/atlas/v08/iteration-40/08-before.jpg",
+        "after": "products/atlas/v08/iteration-40/08-after.jpg",
+        "beforeRevision": "Deployed Atlas36; original independent daily38 records",
+        "afterRevision": "Frozen Atlas40; precise actual-source integration deployed",
+        "note": "Same original meal and native data; the affected form remains usable at ordinary text size.",
+        "originalBefore": "evidence/v08/atlas-refinement-40/before-03-meal-phone.jpg",
+        "originalAfter": "evidence/v08/atlas-refinement-40/after-03-meal-phone.jpg"
+      },
       {
         "id": "atlas-refinement36-01",
         "label": "Today completed original five-set session",
@@ -1860,10 +1972,18 @@ export const cases = [
       "Product TypeScript and production build pass; the existing 3001 backend/database and 3015 preview remain."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "Today follows the actual workout; Save preserves progress; full exercise aliases and a compact meal action row support daily use.",
+    "iteration": "The short-height workout leads with the next exercise; enlarged meal quantities fit; the existing summary identifies a recovered draft.",
     "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
-    "review": "Sealed daily35 operated the integrated34 frontend: 86/100, daily adoption Yes and world-class No. Fresh daily38 independently operates the integrated36 frontend.",
+    "review": "Sealed daily38 judged the original integrated36 version: 8.865/10, daily adoption Yes, world-class No. Its original full records drive refinement40; a fresh independent daily41 review is operating the frozen40 candidates.",
     "evidence": [
+      {
+        "label": "Atlas40 full native records, original failures and precise changes",
+        "href": "../reviews/v08/atlas-refinement-40/REPORT.md"
+      },
+      {
+        "label": "Actual integrated40 deployment",
+        "href": "products/atlas/v08/iteration-40/deployment.json"
+      },
       {
         "label": "Atlas36 complete native records, original failures and matched views",
         "href": "../reviews/v08/atlas-refinement-36/REPORT.md"
@@ -2066,18 +2186,88 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "atlas-refinement36-02",
-      "phone": "atlas-refinement36-01"
+      "desktop": "atlas-refinement40-04",
+      "phone": "atlas-refinement40-05"
     }
   },
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "products/kanso/v08/iteration-36/README.md",
+    "report": "products/kanso/v08/iteration-40/README.md",
     "task": "Find a useful idea. Return exactly where you left it.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "v0.8 iterations 1–36; exact integrated actual frontend deployed",
+    "afterCommit": "v0.8 iterations 1–40; precise actual frontend changes deployed",
     "views": [
+      {
+        "id": "kanso-refinement40-01",
+        "label": "First native canvas export after workspace import",
+        "width": 1440,
+        "height": 900,
+        "description": "First native canvas export after workspace import",
+        "before": "products/kanso/v08/iteration-40/01-before.jpg",
+        "after": "products/kanso/v08/iteration-40/01-after.jpg",
+        "beforeRevision": "Deployed Kanso36; original independent daily38 records",
+        "afterRevision": "Frozen Kanso40; precise actual-source integration deployed",
+        "note": "Original long text width608: baseline first505.37109375, final first608. Complete imported element fields remain original.",
+        "originalBefore": "evidence/v08/kanso-refinement-40/before/03-first-immediate.jpg",
+        "originalAfter": "evidence/v08/kanso-refinement-40/final/03-first-immediate.jpg"
+      },
+      {
+        "id": "kanso-refinement40-02",
+        "label": "Import into the prepared empty canvas",
+        "width": 1440,
+        "height": 900,
+        "description": "Import into the prepared empty canvas",
+        "before": "products/kanso/v08/iteration-40/02-before.jpg",
+        "after": "products/kanso/v08/iteration-40/02-after.jpg",
+        "beforeRevision": "Deployed Kanso36; original independent daily38 records",
+        "afterRevision": "Frozen Kanso40; precise actual-source integration deployed",
+        "note": "The prepared note retains its ID, title and position. Native scene data fills that note without leaving a blank duplicate.",
+        "originalBefore": "evidence/v08/kanso-refinement-40/before/11-native-import-creates-note.jpg",
+        "originalAfter": "evidence/v08/kanso-refinement-40/final/11-empty-import-used-current.jpg"
+      },
+      {
+        "id": "kanso-refinement40-03",
+        "label": "Select original Station B · short phone · genuine 2× text",
+        "width": 390,
+        "height": 420,
+        "description": "Select original Station B · short phone · genuine 2× text",
+        "before": "products/kanso/v08/iteration-40/03-before.jpg",
+        "after": "products/kanso/v08/iteration-40/03-after.jpg",
+        "beforeRevision": "Deployed Kanso36; original independent daily38 records",
+        "afterRevision": "Frozen Kanso40; precise actual-source integration deployed",
+        "note": "The existing Focus action accepts selected native content. Actual focused views, native pan and unchanged scene fields are retained in the full report.",
+        "originalBefore": "evidence/v08/kanso-refinement-40/before/08-station-selected-short-2x.jpg",
+        "originalAfter": "evidence/v08/kanso-refinement-40/final/08-station-selected-short-2x.jpg"
+      },
+      {
+        "id": "kanso-refinement40-04",
+        "label": "Original imported canvas · short phone · genuine 2× text",
+        "width": 390,
+        "height": 420,
+        "description": "Original imported canvas · short phone · genuine 2× text",
+        "before": "products/kanso/v08/iteration-40/04-before.jpg",
+        "after": "products/kanso/v08/iteration-40/04-after.jpg",
+        "beforeRevision": "Deployed Kanso36; original independent daily38 records",
+        "afterRevision": "Frozen Kanso40; precise actual-source integration deployed",
+        "note": "Same original scene and native controls. Original transient feedback is preserved in both operated captures; later clean captures remain in the evidence.",
+        "originalBefore": "evidence/v08/kanso-refinement-40/before/07-short-2x-fit.jpg",
+        "originalAfter": "evidence/v08/kanso-refinement-40/final/07-short-2x-fit.jpg"
+      },
+      {
+        "id": "kanso-refinement40-05",
+        "label": "Original imported canvas · phone Fit",
+        "width": 390,
+        "height": 844,
+        "description": "Original imported canvas · phone Fit",
+        "before": "products/kanso/v08/iteration-40/05-before.jpg",
+        "after": "products/kanso/v08/iteration-40/05-after.jpg",
+        "beforeRevision": "Deployed Kanso36; original independent daily38 records",
+        "afterRevision": "Frozen Kanso40; precise actual-source integration deployed",
+        "note": "Original native elements, relationships and text remain complete at the phone viewport.",
+        "originalBefore": "evidence/v08/kanso-refinement-40/before/05-phone-fit.jpg",
+        "originalAfter": "evidence/v08/kanso-refinement-40/final/05-phone-fit.jpg"
+      },
       {
         "id": "kanso-refinement36-01",
         "label": "1440x900 / tools and properties open",
@@ -4100,10 +4290,18 @@ export const cases = [
       "Normal port 4310 frontend deployed; existing backend, environment and data mount retained."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "Fit accounts for visible native tools; Move opens the destination; one consistent index rhythm keeps every note readable.",
+    "iteration": "Restored canvas text preserves its original geometry immediately; empty import fills the prepared note; Focus handles selected native content.",
     "method": "Earlier opening-time study: the original baseline and its compared production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
-    "review": "Sealed daily35 operated the integrated34 frontend: 89/100, daily adoption Yes and world-class No. Fresh daily38 independently operates the integrated36 frontend.",
+    "review": "Sealed daily38 judged the original integrated36 version: 8.93/10, daily adoption Yes, world-class No. Its original full records drive refinement40; a fresh independent daily41 review is operating the frozen40 candidates.",
     "evidence": [
+      {
+        "label": "Kanso40 full native records, original failures and precise changes",
+        "href": "../reviews/v08/kanso-refinement-40/REPORT.md"
+      },
+      {
+        "label": "Actual integrated40 deployment",
+        "href": "products/kanso/v08/iteration-40/deployment.json"
+      },
       {
         "label": "Kanso36 complete native records, original failures and matched views",
         "href": "../reviews/v08/kanso-refinement-36/REPORT.md"
@@ -4298,8 +4496,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "kanso-refinement36-06",
-      "phone": "kanso-refinement36-07"
+      "desktop": "kanso-refinement40-01",
+      "phone": "kanso-refinement40-05"
     }
   },
   {

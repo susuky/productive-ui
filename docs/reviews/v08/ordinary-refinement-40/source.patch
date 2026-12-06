@@ -1,0 +1,413 @@
+--- a/coffee/styles.css
++++ b/coffee/styles.css
+@@ -227,3 +227,35 @@
+ .data-menu>summary{width:auto;min-width:52px;padding:8px 10px}
+ .detail-tools .recipe-jump{font-size:.8125rem;min-height:40px;white-space:nowrap;padding-inline:8px}
+ .recipe-block{scroll-margin-top:12px}
++
++
++/* Revision 18: retain direct filters while giving the first record more space. */
++@media(min-width:921px){
++ .detail-cover{grid-template-columns:minmax(0,1fr) 112px;margin-top:16px;margin-bottom:12px}
++ .coffee-art{width:112px;height:124px}
++}
++@media(max-width:520px){
++ #journal .list-heading{flex-wrap:nowrap;gap:10px;margin-bottom:12px}
++ #journal .list-heading h1{font-size:1.125rem;line-height:1.3;flex:0 1 auto}
++ #journal .sort-control{flex:0 0 auto;margin-left:auto}
++ #journal .sort-control select{width:5.2em;min-width:0;max-width:none;padding-inline:4px 18px}
++ #journal .view-filters{gap:10px;min-width:0}
++ #journal .view-filters button{gap:4px}
++ #journal .method-filter{flex:0 0 auto}
++ #journal .method-filter select{width:4.3em;min-width:0;max-width:none;padding-inline:3px 18px}
++ #journal .filter-row{flex-wrap:nowrap;gap:6px}
++}
++
++.data-menu-icon{display:none}
++@media(max-width:520px){
++ .app-header{column-gap:10px}
++ .brand{font-size:1.125rem;gap:6px}
++ .header-actions{gap:8px}
++ .new-note{font-size:.875rem;padding-inline:10px;gap:5px}
++ .data-menu>summary{width:44px;min-width:44px;min-height:44px;padding:8px}
++ .data-menu>summary .data-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
++ .data-menu-icon{display:block;width:20px;height:20px}
++ #journal .view-filters svg{display:none}
++ #journal .view-filters{flex:0 0 auto}
++ .data-menu.exported>summary{width:auto}
++}
+--- a/coffee/index.html
++++ b/coffee/index.html
+@@ -4,7 +4,7 @@
+   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+   <meta name="theme-color" content="#f4f1e9">
+   <title>回甘 Coffee Notes — Productive UI</title>
+-  <link rel="icon" type="image/svg+xml" href="./mark.svg"><link rel="stylesheet" href="./styles.css?v=refinement17">
++  <link rel="icon" type="image/svg+xml" href="./mark.svg"><link rel="stylesheet" href="./styles.css?v=refinement18">
+ 
+ <meta name="description" content="記下咖啡豆、風味、評分與沖煮配方，找回值得再喝的一杯。可搜尋、續寫草稿、照配方重沖，並實際匯入或匯出自己的筆記。">
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/coffee-notes/">
+@@ -46,12 +46,13 @@
+  <div class="header-actions">
+   <button class="primary new-note" id="newNote"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>記一杯</span></button>
+   <details class="data-menu" id="dataMenu">
+-   <summary class="icon-button" aria-label="筆記與資料選單"><span>資料</span><span id="exportFeedback" role="status" hidden></span></summary>
++   <summary class="icon-button" aria-label="筆記與資料選單"><span class="data-label">資料</span><svg class="data-menu-icon" aria-hidden="true"><use href="#i-more"/></svg><span id="exportFeedback" role="status" hidden></span></summary>
+    <div class="menu-panel">
+     <p>筆記儲存在此裝置</p>
+     <button id="archiveView"><svg aria-hidden="true"><use href="#i-archive"/></svg>封存筆記 <span id="archiveCount">0</span></button>
+     <button id="exportNotes"><svg aria-hidden="true"><use href="#i-download"/></svg>匯出筆記</button>
+     <button id="importNotes"><svg aria-hidden="true"><use href="#i-upload"/></svg>匯入筆記</button>
++    <button id="removeExamples" class="menu-example-action">移除示範筆記</button>
+    </div>
+   </details>
+   <input id="importFile" type="file" accept=".json,application/json" hidden>
+@@ -62,11 +63,11 @@
+ 
+ <main class="workspace" id="journal">
+  <section class="list-panel" aria-label="咖啡筆記列表">
+-  <div class="list-heading"><h1 id="listTitle">品飲手記</h1><button id="removeExamples" class="examples-control" aria-label="移除示範筆記" title="移除示範筆記">示範 <span aria-hidden="true">×</span></button><label class="sort-control"><span class="sr-only">排列順序</span><select id="sortNotes"><option value="newest">最近喝過</option><option value="rating">喜好最高</option><option value="oldest">最早喝過</option></select></label></div>
++  <div class="list-heading"><h1 id="listTitle">品飲手記</h1><label class="sort-control"><span class="sr-only">排列順序</span><select id="sortNotes"><option value="newest">最近喝過</option><option value="rating">喜好最高</option><option value="oldest">最早喝過</option></select></label></div>
+   <div class="search-field"><svg aria-hidden="true"><use href="#i-search"/></svg><label for="searchNotes" class="sr-only">搜尋豆子、風味或烘豆店</label><input id="searchNotes" type="search" placeholder="搜尋豆子、風味或烘豆店" autocomplete="off"><button id="clearSearch" class="icon-button" aria-label="清除搜尋" hidden><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+   <div class="filter-row">
+-   <div class="view-filters"><button id="allNotes" aria-pressed="true">全部 <span id="allCount">0</span></button><button id="favoriteNotes" aria-pressed="false"><svg aria-hidden="true"><use href="#i-heart"/></svg>值得再喝 <span id="favoriteCount">0</span></button></div>
+-   <label class="method-filter"><span class="sr-only">沖煮方式篩選</span><select id="methodFilter"><option value="">所有沖法</option><option>V60 手沖</option><option>義式濃縮</option><option>愛樂壓</option><option>法式濾壓</option><option>冷萃</option><option>其他</option></select></label>
++   <div class="view-filters"><button id="allNotes" aria-pressed="true">全部 <span id="allCount">0</span></button><button id="favoriteNotes" aria-pressed="false"><svg aria-hidden="true"><use href="#i-heart"/></svg><span class="sr-only">值得</span>再喝 <span id="favoriteCount">0</span></button></div>
++   <label class="method-filter"><span class="sr-only">沖煮方式篩選</span><select id="methodFilter"><option value="">沖法</option><option value="V60 手沖">V60</option><option value="義式濃縮">義式</option><option>愛樂壓</option><option value="法式濾壓">法壓</option><option>冷萃</option><option>其他</option></select></label>
+   </div>
+   <div class="note-list" id="noteList"></div>
+   <div class="list-foot"><span id="listFoot"></span><button id="resetFilters" class="text-button" hidden>清除篩選</button></div>
+@@ -102,5 +103,5 @@
+  </form>
+ </dialog>
+ <dialog id="confirmDialog" aria-labelledby="confirmTitle" class="confirm-dialog"><h2 id="confirmTitle">移除示範筆記？</h2><p>移除 6 杯示範內容，從自己的咖啡開始。</p><div><button class="secondary" id="cancelRemove">保留</button><button class="primary" id="confirmRemove">移除示範</button></div></dialog>
+-<script type="module" src="./app.js?v=refinement17"></script>
++<script type="module" src="./app.js?v=refinement18"></script>
+ </body></html>--- a/coffee/sw.js
++++ b/coffee/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='aftertaste-offline-refinement-17';
+-const ASSETS=['./','./index.html','./styles.css?v=refinement17','./app.js?v=refinement17','./mark.svg'];
++const CACHE='aftertaste-offline-refinement-18';
++const ASSETS=['./','./index.html','./styles.css?v=refinement18','./app.js?v=refinement18','./mark.svg'];
+ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',event=>{
+--- a/pottery/styles.css
++++ b/pottery/styles.css
+@@ -281,3 +281,36 @@
+  .roster .cell-actions{padding-block:8px}
+  .roster .wait-actions{align-items:center}
+ }
++
++
++/* Refinement 13: the roster owns the working space. */
++.course-title-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
++.roster .person-menu{min-width:44px;min-height:44px;padding:8px;color:var(--muted)}
++.roster .wait-actions{align-items:center;gap:4px}
++.attendance-button svg{transform:none}
++.attendance-button:not(.present) svg{opacity:.35}
++@container(min-width:42em){
++ .roster .action-col{width:calc(6em + 52px)}
++}
++@media(min-width:901px){
++ .detail-heading{display:block}
++ .detail-topline{display:flex;align-items:center;gap:12px}
++ .detail-topline .detail-date{margin:0}
++ .detail-topline .detail-actions{margin-left:auto;flex:none}
++ .detail-title,.long-course-title .detail-title{margin-top:12px}
++ .detail-time{margin-top:12px}
++}
++@media(max-width:540px){
++ .app-header{gap:10px}
++ .header-actions{gap:4px}
++ #new-class{padding-inline:10px}
++ .month-toolbar{margin-bottom:12px;align-items:center}
++ .month-toolbar h1{flex-direction:row;align-items:baseline;gap:8px}
++ #month-label{font-size:1.25rem;line-height:1.3}
++ #year-label{font-size:.75rem}
++ .month-actions .text-button{padding-inline:4px}
++ .course-tools{gap:6px}
++ .filter-box select{width:4.5em}
++ .search-box{padding-inline:8px}
++ .roster .wait-actions{flex-direction:row;flex-wrap:wrap;gap:4px;align-items:center}
++}
+--- a/pottery/app.js
++++ b/pottery/app.js
+@@ -108,12 +108,20 @@
+ if(reading.cancelled&&host.querySelector('.cancelled-section'))host.querySelector('.cancelled-section').open=true;
+ for(const id of reading.people){const note=host.querySelector('[data-person="'+CSS.escape(id)+'"] .note-disclosure');if(note)note.open=true;}
+ }
++const query=ui.q.trim().toLocaleLowerCase();
++if(query){
++ const matches=p=>[p.name,p.phone,p.note].some(value=>value.toLocaleLowerCase().includes(query));
++ if(cancelled(c).some(matches)&&host.querySelector('.cancelled-section'))host.querySelector('.cancelled-section').open=true;
++ for(const person of c.people.filter(p=>p.note.toLocaleLowerCase().includes(query))){
++  const disclosure=host.querySelector('[data-person="'+CSS.escape(person.id)+'"] .note-disclosure');if(disclosure)disclosure.open=true;
++ }
++}
+ }
+ function roster(c,rows,status){
+ const first=waiting(c)[0]?.id,hasPhone=rows.some(p=>p.phone.trim());
+ return '<table class="roster '+(hasPhone?'has-phone':'no-phone')+' '+(status==='waiting'&&free(c)>0?'has-promotion':'')+'"><colgroup><col class="number-col"><col class="name-col">'+(hasPhone?'<col class="phone-col">':'')+'<col><col class="action-col"></colgroup><thead><tr><th scope="col"><span class="sr-only">順序</span></th><th scope="col">學員</th>'+(hasPhone?'<th scope="col">聯絡電話</th>':'')+'<th scope="col">備註</th><th scope="col"><span class="sr-only">操作</span></th></tr></thead><tbody>'+rows.map((p,i)=>{
+ const match=ui.q&&[p.name,p.phone,p.note].some(v=>v.toLowerCase().includes(ui.q.toLowerCase()));
+-return '<tr data-person="'+esc(p.id)+'" class="'+(match?'match':'')+'"><td class="cell-number">'+String(i+1).padStart(2,'0')+'</td><td class="cell-name">'+esc(p.name)+'</td>'+(hasPhone?'<td class="cell-phone">'+(p.phone?'<a href="tel:'+esc(p.phone.replace(/\s/g,''))+'" aria-label="撥打 '+esc(p.name)+' 的電話 '+esc(phoneFormat(p.phone))+'">'+esc(phoneFormat(p.phone))+'</a>':'<span aria-label="未提供電話">—</span>')+'</td>':'')+'<td class="cell-note">'+(p.note?(p.note.length>160?'<details class="note-disclosure"><summary aria-label="'+esc(p.name)+' 的完整備註"><span class="note-preview">'+esc(p.note)+'</span></summary><p class="roster-note">'+esc(p.note)+'</p></details>':'<p class="roster-note">'+esc(p.note)+'</p>'):'')+'</td><td class="cell-actions">'+(status==='cancelled'?'<button type="button" class="restore-button" data-action="restore" data-person="'+esc(p.id)+'">恢復報名</button>':'<div class="wait-actions">'+(status==='enrolled'?'<button type="button" class="attendance-button '+(p.attendance||'unmarked')+'" data-action="attendance" data-person="'+esc(p.id)+'" aria-haspopup="menu" aria-expanded="false" aria-label="'+esc(p.name)+'：'+attendanceLabel(p.attendance)+'，設定出席">'+attendanceLabel(p.attendance)+icon('right')+'</button>':'')+(status==='waiting'&&p.id===first&&free(c)>0?'<button type="button" class="promote-button" data-action="promote" data-person="'+esc(p.id)+'">遞補正取</button>':'')+'<button type="button" class="row-edit" data-action="edit-person" data-person="'+esc(p.id)+'" aria-label="編輯 '+esc(p.name)+' 的報名">編輯</button><button type="button" class="row-cancel" data-action="cancel-person" data-person="'+esc(p.id)+'" aria-label="取消 '+esc(p.name)+(status==='waiting'?' 的候補':' 的報名')+'">取消</button></div>')+'</td></tr>';
++return '<tr data-person="'+esc(p.id)+'" class="'+(match?'match':'')+'"><td class="cell-number">'+String(i+1).padStart(2,'0')+'</td><td class="cell-name">'+esc(p.name)+'</td>'+(hasPhone?'<td class="cell-phone">'+(p.phone?'<a href="tel:'+esc(p.phone.replace(/\s/g,''))+'" aria-label="撥打 '+esc(p.name)+' 的電話 '+esc(phoneFormat(p.phone))+'">'+esc(phoneFormat(p.phone))+'</a>':'<span aria-label="未提供電話">—</span>')+'</td>':'')+'<td class="cell-note">'+(p.note?(p.note.length>160?'<details class="note-disclosure"><summary aria-label="'+esc(p.name)+' 的完整備註"><span class="note-preview">'+esc(p.note)+'</span></summary><p class="roster-note">'+esc(p.note)+'</p></details>':'<p class="roster-note">'+esc(p.note)+'</p>'):'')+'</td><td class="cell-actions">'+(status==='cancelled'?'<button type="button" class="restore-button" data-action="restore" data-person="'+esc(p.id)+'">恢復報名</button>':'<div class="wait-actions">'+(status==='enrolled'?'<button type="button" class="attendance-button '+(p.attendance||'unmarked')+'" data-action="attendance" data-person="'+esc(p.id)+'" aria-pressed="'+(p.attendance==='present')+'" aria-label="'+esc(p.name)+'：'+attendanceLabel(p.attendance)+(p.attendance==='present'?'，清除出席標記':'，標記出席')+'">'+icon('check')+(p.attendance==='present'?'已出席':p.attendance==='absent'?'缺席':'出席')+'</button>':'')+(status==='waiting'&&p.id===first&&free(c)>0?'<button type="button" class="promote-button" data-action="promote" data-person="'+esc(p.id)+'">遞補正取</button>':'')+'<button type="button" class="icon-button person-menu" data-action="person-menu" data-person="'+esc(p.id)+'" aria-haspopup="menu" aria-expanded="false" aria-label="'+esc(p.name)+' 的報名選項">'+icon('more')+'</button></div>')+'</td></tr>';
+ }).join('')+'</tbody></table>';
+ }
+ function selectClass(id,push=true){ui.listScroll=scrollY;ui.selected=id;ui.detailOpen=true;render();updateURL(push);if(mobile()){scrollTo(0,0);requestAnimationFrame(()=>$('#detail-title')?.focus({preventScroll:true}));}}
+@@ -145,7 +153,7 @@
+ modal.showModal();$('input:not([type=hidden]),textarea,select',modal)?.focus();
+ }
+ function formError(message){$('#form-error').textContent=message;$('#form-error').hidden=false;$('#form-error').focus();}
+-function updateDraftActions(){$('#new-class-label').textContent=drafts.has('new-class')?'繼續課程':'新增課程';}
++function updateDraftActions(){const draft=drafts.has('new-class');$('#new-class-label').textContent=draft?(mobile()?'續寫':'繼續課程'):(mobile()?'課程':'新增課程');$('#new-class').setAttribute('aria-label',draft?'繼續課程':'新增課程');}
+ function persistDrafts(){try{if(drafts.size)localStorage.setItem(DRAFT_STORE,JSON.stringify([...drafts]));else localStorage.removeItem(DRAFT_STORE);}catch(error){showFeedback('草稿尚未儲存在此裝置，請確認瀏覽器允許儲存資料。',{error:true});}updateDraftActions();}
+ function rememberDraft(){if(!modalMode?.key)return;const form=$('#active-form');if(!form)return;const values=Object.fromEntries(new FormData(form));if(Object.entries(values).some(([key,value])=>String(value)!==String(modalMode.baseValues?.[key]??'')))drafts.set(modalMode.key,values);else drafts.delete(modalMode.key);persistDrafts();}
+ modal.addEventListener('input',rememberDraft);modal.addEventListener('change',rememberDraft);
+@@ -266,9 +274,9 @@
+ if(action==='clear-filter'){ui.q='';ui.filter='all';render();updateURL();$('#search').focus();}
+ if(action==='jump-waiting'){$('#wait-heading').scrollIntoView({block:'start'});$('#wait-heading').focus({preventScroll:true});}
+ if(action==='add-registration')openPerson();if(action==='course-name')openCourseName();if(action==='close-dialog')closeModal();
+-if(action==='attendance'){const p=selected().people.find(p=>p.id===b.dataset.person);openMenu(b,[{label:'出席',icon:'check',checked:p.attendance==='present',run:()=>setAttendance(p.id,'present')},{label:'缺席',icon:'close',checked:p.attendance==='absent',run:()=>setAttendance(p.id,'absent')},{label:'未點名',icon:'more',checked:!p.attendance,run:()=>setAttendance(p.id,'unmarked')}],p.name);}
++if(action==='attendance'){const p=selected().people.find(p=>p.id===b.dataset.person);setAttendance(p.id,p.attendance==='present'?'unmarked':'present');}
+ if(action==='edit-person')openPerson(b.dataset.person);if(action==='cancel-person')cancelPerson(b.dataset.person);
+-if(action==='person-menu'){const c=selected(),p=c.people.find(p=>p.id===b.dataset.person);openMenu(b,[{label:'編輯報名',icon:'edit',run:()=>openPerson(p.id)},{label:p.status==='waiting'?'取消候補':'取消報名',icon:'close',danger:true,run:()=>cancelPerson(p.id)}],p.name);}
++if(action==='person-menu'){const c=selected(),p=c.people.find(p=>p.id===b.dataset.person);openMenu(b,[...(p.status==='enrolled'?[{label:'標記缺席',icon:'close',checked:p.attendance==='absent',run:()=>setAttendance(p.id,'absent')},{label:'清除點名',icon:'more',checked:!p.attendance,run:()=>setAttendance(p.id,'unmarked')}]:[]),{label:'編輯報名',icon:'edit',run:()=>openPerson(p.id)},{label:p.status==='waiting'?'取消候補':'取消報名',icon:'close',danger:true,run:()=>cancelPerson(p.id)}],p.name);}
+ if(action==='promote')promotePerson(b.dataset.person);if(action==='restore')restorePerson(b.dataset.person);
+ if(action==='class-menu'){const c=selected();openMenu(b,[
+ {label:'編輯課程',icon:'edit',run:()=>openClass(c.id)},{label:'匯出本堂名單',icon:'download',run:exportRoster},
+--- a/pottery/sw.js
++++ b/pottery/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='tujian-offline-refinement-12-reading';
++const CACHE='tujian-offline-refinement-13-attendance';
+ const ASSETS=['./','./index.html','./styles.css','./app.js'];
+ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+--- a/workspace/demo.js
++++ b/workspace/demo.js
+@@ -190,7 +190,7 @@
+   try {history.replaceState(null,'',u);} catch (_) {}
+ }
+ function nav() {
+-  return '<aside class="app-sidebar"><div class="app-logo"><span class="logo-icon">'+icon('bolt')+'</span><span class="app-name">Stillwork</span></div><div class="sidebar-label">Workspace</div><nav class="side-nav" aria-label="Workspace"><button data-nav="inbox"'+(scene==='inbox'?' aria-current="page"':'')+'>'+icon('inbox')+'Inbox<span class="count">'+state.tickets.filter(t=>t.status!=='archived').length+'</span></button><button data-nav="editor"'+(scene==='editor'?' aria-current="page"':'')+'>'+icon('note')+'Documents</button><button data-nav="analytics"'+(scene==='analytics'?' aria-current="page"':'')+'>'+icon('chart')+'Analytics</button></nav></aside>';
++  return '<aside class="app-sidebar"><div class="app-logo"><span class="logo-icon">'+icon('bolt')+'</span><span class="app-name">Stillwork</span></div><div class="sidebar-label">Workspace</div><nav class="side-nav" aria-label="Workspace"><button data-nav="inbox"'+(scene==='inbox'?' aria-current="page"':'')+'>'+icon('inbox')+'Conversations<span class="count">'+state.tickets.filter(t=>t.status!=='archived').length+'</span></button><button data-nav="editor"'+(scene==='editor'?' aria-current="page"':'')+'>'+icon('note')+'Documents</button><button data-nav="analytics"'+(scene==='analytics'?' aria-current="page"':'')+'>'+icon('chart')+'Analytics</button></nav></aside>';
+ }
+ function heading(title,subtitle,actions,count='') {
+   return '<header class="workspace-heading"><div><h1>'+title+'</h1><p class="heading-subtitle before-only">'+subtitle+'</p></div>'+(count?'<span class="heading-count">'+count+'</span>':'')+'<div class="heading-actions">'+actions+'</div></header>';
+@@ -200,8 +200,9 @@
+   document.body.dataset.scene=scene;
+   document.body.classList.toggle('compact-document',mode==='after'&&scene==='editor'&&detailOpen&&matchMedia('(max-width:760px)').matches);
+   document.body.classList.toggle('compact-conversation',mode==='after'&&scene==='inbox'&&detailOpen&&matchMedia('(max-width:760px)').matches);
+-  $('#current-scene').textContent=({inbox:'Inbox',editor:'Documents',analytics:'Analytics'})[scene];
++  $('#current-scene').textContent=({inbox:'Conversations',editor:'Documents',analytics:'Analytics'})[scene];
+   $('.current-mode').textContent=mode==='after'?'':'Before';
++  $$('[data-comparison]').forEach(el=>el.hidden=params.get('compare')!=='1');
+   $('#reset-data').hidden=!hasUntouchedExamples();
+   document.body.classList.toggle('mode-before',mode==='before');
+   document.body.classList.toggle('mode-after',mode==='after');
+@@ -257,10 +258,10 @@
+ }
+ let conversationEntry=null;
+ function inbox() {
+-  if(mode==='after'&&!state.tickets.length)return heading('Inbox','','')+
+-    '<section class="inbox-start" aria-label="New conversation"><form id="inbox-start-form" class="start-conversation"><div class="conversation-fields"><label>Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label><label class="full-field">Subject<input name="subject" placeholder="What is this about?" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="full-field">Message<textarea name="body" rows="6" placeholder="Write the first message…" required>'+esc(conversationEntry?.body||'')+'</textarea></label></div><div class="start-actions"><button type="submit" class="btn primary">Save conversation</button></div></form></section>';
++  if(mode==='after'&&!state.tickets.length)return heading('Start a client conversation','','')+
++    '<section class="inbox-start" aria-label="New conversation"><form id="inbox-start-form" class="start-conversation"><div class="conversation-fields"><label>Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label><label class="full-field">Subject<input name="subject" placeholder="What is this about?" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="full-field">Message or call note<textarea name="body" rows="6" placeholder="Keep the client’s request and the next reply together…" required>'+esc(conversationEntry?.body||'')+'</textarea></label></div><div class="start-actions"><button type="submit" class="btn primary">Save conversation</button></div></form></section>';
+   const active=state.tickets.filter(t=>t.status!=='archived').length;
+-  return heading('Inbox','Keep conversations and reply drafts together on this device.','<button class="btn before-control" id="show-archive">'+icon('archive')+'Archived</button>',active+(active===1?' conversation':' conversations'))+
++  return heading('Conversations','Keep conversations and reply drafts together on this device.','<button class="btn before-control" id="show-archive">'+icon('archive')+'Archived</button>',active+(active===1?' conversation':' conversations'))+
+     banner('Your conversations, all in one place','Save conversations, prepare replies, and keep a record of your work.')+
+     '<div class="workspace-toolbar inbox-filters before-control"><button aria-pressed="'+(inboxFilter==='active')+'" class="filter-chip '+(inboxFilter==='active'?'active':'')+'" data-filter="active">All messages</button><button aria-pressed="'+(inboxFilter==='open')+'" class="filter-chip '+(inboxFilter==='open'?'active':'')+'" data-filter="open">Needs reply</button><button aria-pressed="'+(inboxFilter==='waiting')+'" class="filter-chip '+(inboxFilter==='waiting'?'active':'')+'" data-filter="waiting">Waiting</button></div>'+
+     '<div class="inbox-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="inbox-list-panel" aria-label="Conversations"><div class="list-top"><label class="search">'+icon('search')+'<span class="visually-hidden">Search conversations</span><input id="inbox-search" type="search" placeholder="Search" value="'+esc(inboxQuery)+'"></label><label class="visually-hidden" for="inbox-filter">Conversation status</label><select id="inbox-filter"><option value="active"'+(inboxFilter==='active'?' selected':'')+'>All active</option><option value="open"'+(inboxFilter==='open'?' selected':'')+'>Needs reply</option><option value="waiting"'+(inboxFilter==='waiting'?' selected':'')+'>Waiting</option><option value="archived"'+(inboxFilter==='archived'?' selected':'')+'>Archived</option></select><button class="btn" id="new-conversation" aria-label="New conversation" title="New conversation">'+icon('plus')+'</button></div><div class="ticket-list" id="ticket-list">'+ticketList()+'</div></section><section class="thread" id="thread" aria-label="Conversation">'+thread()+'</section></div>';
+@@ -275,7 +276,7 @@
+   if(!t)return '<div class="empty"><strong>No conversation selected</strong></div>';
+   const status=t.status==='waiting'?'Waiting':t.status==='archived'?'Archived':'Open';
+   const reply=t.status==='archived'?'':'<form class="reply-box" id="reply-form"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Save reply '+icon('send')+'</button></div></form>';
+-  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to inbox">'+icon('arrow')+'</button><span class="avatar '+esc(t.color)+'">'+esc(t.name.split(' ').map(p=>p[0]).join(''))+'</span><div class="thread-person"><strong>'+esc(t.name)+'</strong><small>'+esc(t.email)+'</small></div><span class="tag '+t.status+'">'+status+'</span>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>')+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">•••</summary><div><p class="thread-contact">'+esc(t.email)+'</p><button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="thread-meta"><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<div class="sent-message"><header><strong>Saved reply</strong><button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'">'+icon('download')+'Download</button></header><p>'+esc(r)+'</p></div>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
++  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to conversations">'+icon('arrow')+'</button><div class="thread-person"><strong>'+esc(t.name)+'</strong><small>'+esc(t.email)+'</small></div><span class="tag '+t.status+'">'+status+'</span>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>')+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">•••</summary><div><p class="thread-contact">'+esc(t.email)+'</p><button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="thread-meta"><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<div class="sent-message"><header><strong>Saved reply</strong><button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'">'+icon('download')+'Download</button></header><p>'+esc(r)+'</p></div>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
+ }
+ function bindTicketList() {
+   $$('[data-ticket]').forEach(b=>b.addEventListener('click',()=>{selectedTicket=Number(b.dataset.ticket);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-inbox')?.focus();else $('[data-ticket="'+selectedTicket+'"]')?.focus({preventScroll:true});}));
+@@ -347,6 +348,18 @@
+     row.hidden=!matches;if(matches)count++;
+   }
+   $('.notes-empty').hidden=!query||count>0;
++  const selected=$('[data-note="'+selectedNote+'"]');
++  const showSelection=!query||!!(selected&&!selected.hidden);
++  const panel=$('.editor-panel');
++  if(panel)panel.hidden=!showSelection;
++  let empty=$('.editor-search-empty');
++  if(!empty){
++    empty=document.createElement('div');empty.className='editor-search-empty empty';empty.setAttribute('role','status');
++    $('.editor-workspace').append(empty);
++  }
++  empty.hidden=showSelection;
++  empty.textContent=count?'Choose a document from the results.':'No documents match this search.';
++  syncDocumentOutline();
+ }
+ 
+ function noteExcerpt(body) {
+@@ -449,19 +462,21 @@
+   const preview=$('#preview-note'),words=$('#word-count'),saved=$('#save-state');
+   if(mode==='after'){preview.classList.add('btn');actions.insertBefore(preview,$('#save-note'));menu.append(words,saved);status.hidden=true;}
+   else{preview.classList.remove('btn');status.append(words,preview,saved);status.hidden=false;}
+-  const tools=$('.document-tools'),back=$('#back-notes'),undo=$('#undo-edit');
++  const tools=$('.document-tools'),back=$('#back-notes'),undo=$('#undo-edit'),outline=$('.outline-menu');
+   if(compact){
+     $('.workspace-heading').prepend(back);
+-    tools.insertBefore(undo,$('.outline-menu'));
++    tools.append(undo);
++    actions.insertBefore(outline,details);
+     menu.prepend(create,tools);
+   }else{
+     tools.prepend(back);
+-    tools.insertBefore(undo,$('.outline-menu'));
++    tools.append(undo,outline);
+     $('.editor-panel').prepend(tools);
+   }
+ }
+ function syncDocumentOutline(){
+-  const show=mode==='before'||/^#{1,3} /m.test(noteById()?.body||'');
++  const selected=$('[data-note="'+selectedNote+'"]');
++  const show=(mode==='before'||/^#{1,3} /m.test(noteById()?.body||''))&&(!notesQuery.trim()||!!(selected&&!selected.hidden));
+   $('.editor-workspace')?.classList.toggle('without-outline',!show);
+   const outline=$('.outline'),menu=$('.outline-menu');
+   if(outline)outline.hidden=!show;
+@@ -605,7 +620,8 @@
+   placeDocumentMeta();
+   fitDocumentTitle();
+   $('#preview-note')?.addEventListener('click',toggleEditorPreview);
+-  $('.notes-data-menu').addEventListener('toggle',e=>{if(e.target.open&&$('#toast').textContent==='Document saved.')$('#toast').hidden=true;});
++  $('.notes-data-menu').addEventListener('toggle',e=>{if(e.target.open){$('.outline-menu').open=false;if($('#toast').textContent==='Document saved.')$('#toast').hidden=true;}});
++  $('.outline-menu').addEventListener('toggle',e=>{if(e.target.open)$('.notes-data-menu').open=false;});
+   $('#export-notes').addEventListener('click',exportNotes);$('#import-notes').addEventListener('click',()=>{$('.notes-data-menu').open=false;$('#notes-import-file').click();});
+   $('#new-note').addEventListener('click',newNote);$('#save-note').addEventListener('click',saveNote);$('#empty-new-note')?.addEventListener('click',newNote);
+   $$('[data-note]').forEach(b=>b.addEventListener('click',()=>{selectedNote=Number(b.dataset.note);detailOpen=true;persist();render();if(matchMedia('(max-width:760px)').matches)$('#back-notes')?.focus();else $('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});}));
+@@ -643,9 +659,10 @@
+ }
+ function analytics() {
+   const data=activityDays().slice(-range),sum=key=>data.reduce((total,d)=>total+d[key],0);
+-  return heading('Analytics','Saved activity in your local workspace.','<label class="visually-hidden" for="date-range">Date range</label><select class="select-control" id="date-range"><option value="7"'+(range===7?' selected':'')+'>7 days</option><option value="14"'+(range===14?' selected':'')+'>14 days</option><option value="30"'+(range===30?' selected':'')+'>30 days</option></select><button class="btn secondary-action" id="export-data" aria-label="Export CSV" title="Export CSV">'+icon('download')+'<span class="export-label">Export</span></button>')+
+-    '<div class="workspace-toolbar"><span class="activity-range">'+shortDate(data[0].date)+'–'+shortDate(data.at(-1).date)+', '+data.at(-1).date.slice(0,4)+' · UTC</span><div class="view-tabs"><button data-view="chart" aria-pressed="'+(analyticsView==='chart')+'">Overview</button><button data-view="table" aria-pressed="'+(analyticsView==='table')+'">Table</button></div></div>'+
+-    '<div class="analytics-workspace '+(analyticsView==='table'?'table-only':'')+'" data-workspace data-role="workspace-content"><section class="metric-grid" aria-label="Summary"><div class="metric"><p class="metric-label">Conversations added</p><div class="metric-value">'+sum('conversations')+'</div></div><div class="metric"><p class="metric-label">Replies saved</p><div class="metric-value">'+sum('replies')+'</div></div><div class="metric"><p class="metric-label">Documents saved</p><div class="metric-value">'+sum('documents')+'</div></div></section><section class="chart-card"><header class="chart-head"><div><h2>Saved changes</h2><small>Changes / day</small></div><span class="chart-legend"><i></i>Daily total</span></header><div class="chart-area">'+chart(data)+'</div><div class="chart-foot">'+(sum('total')?sum('total')+' saved changes in this period.':'Save a conversation, reply or document to begin tracking activity.')+'</div></section><section aria-label="Daily results"><div class="data-head"><h2>Daily activity</h2><small>Saved in this browser · UTC</small></div><div class="table-wrap" tabindex="0" aria-label="Daily activity table"><table><thead><tr><th scope="col">Date</th><th scope="col">Conversations</th><th scope="col">Replies</th><th scope="col">Documents</th><th scope="col">Other changes</th><th scope="col">Total</th></tr></thead><tbody>'+[...data].reverse().map(d=>'<tr data-record><td>'+d.date+'</td><td>'+d.conversations+'</td><td>'+d.replies+'</td><td>'+d.documents+'</td><td>'+d.other+'</td><td>'+d.total+'</td></tr>').join('')+'</tbody></table></div></section></div>';
++  const dates=shortDate(data[0].date)+'–'+shortDate(data.at(-1).date)+', '+data.at(-1).date.slice(0,4)+' · UTC';
++  return heading('Analytics','Saved activity in your local workspace.','')+
++    '<div class="workspace-toolbar"><div class="range-controls"><label class="visually-hidden" for="date-range">Date range</label><select class="select-control" id="date-range"><option value="7"'+(range===7?' selected':'')+'>7 days</option><option value="14"'+(range===14?' selected':'')+'>14 days</option><option value="30"'+(range===30?' selected':'')+'>30 days</option></select><button class="btn secondary-action" id="export-data" aria-label="Export CSV" title="Export CSV">'+icon('download')+'<span class="export-label">Export</span></button></div><div class="view-tabs"><button data-view="chart" aria-pressed="'+(analyticsView==='chart')+'" title="Overview">'+icon('chart')+'<span class="view-label">Overview</span></button><button data-view="table" aria-pressed="'+(analyticsView==='table')+'" title="Table">'+icon('list')+'<span class="view-label">Table</span></button></div></div>'+
++    '<div class="analytics-workspace '+(analyticsView==='table'?'table-only':'')+'" data-workspace data-role="workspace-content"><section class="metric-grid" aria-label="Summary"><div class="metric"><p class="metric-label">Conversations added</p><div class="metric-value">'+sum('conversations')+'</div></div><div class="metric"><p class="metric-label">Replies saved</p><div class="metric-value">'+sum('replies')+'</div></div><div class="metric"><p class="metric-label">Documents saved</p><div class="metric-value">'+sum('documents')+'</div></div></section><section class="chart-card"><header class="chart-head"><div><h2>Saved changes</h2><small class="activity-range">'+dates+'</small></div><span class="chart-legend"><i></i>Daily total</span></header><div class="chart-area">'+chart(data)+'</div><div class="chart-foot">'+(sum('total')?sum('total')+' saved changes in this period.':'Save a conversation, reply or document to begin tracking activity.')+'</div></section><section aria-label="Daily results"><div class="data-head"><h2>Daily activity</h2><small class="activity-range">'+dates+'</small></div><div class="table-wrap" tabindex="0" aria-label="Daily activity table"><table><thead><tr><th scope="col">Date</th><th scope="col">Conversations</th><th scope="col">Replies</th><th scope="col">Documents</th><th scope="col">Other changes</th><th scope="col">Total</th></tr></thead><tbody>'+[...data].reverse().map(d=>'<tr data-record><td>'+d.date+'</td><td>'+d.conversations+'</td><td>'+d.replies+'</td><td>'+d.documents+'</td><td>'+d.other+'</td><td>'+d.total+'</td></tr>').join('')+'</tbody></table></div></section></div>';
+ }
+ function chart(data) {
+   const mobile=matchMedia('(max-width:760px)').matches,workspaceStyle=getComputedStyle($('#workspace'));
+--- a/workspace/index.html
++++ b/workspace/index.html
+@@ -8,9 +8,9 @@
+ 
+ <link rel="icon" href="./stillwork-mark.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="demo.css">
+-<link rel="stylesheet" href="finish.css?v=33">
+-<link rel="stylesheet" href="v08.css?v=33">
+-<script src="demo.js?v=33" defer></script>
++<link rel="stylesheet" href="finish.css?v=34">
++<link rel="stylesheet" href="v08.css?v=34">
++<script src="demo.js?v=34" defer></script>
+ <title>Stillwork — Local Conversations and Documents</title>
+ <meta name="description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/demo/">
+@@ -30,16 +30,16 @@
+ <header class="demo-bar">
+ <a aria-label="Stillwork workspace" class="wordmark" href="./"><span class="brand-mark" aria-hidden="true">S</span><span class="wordmark-label">Stillwork</span></a>
+ <nav class="scenes" aria-label="Workspace">
+-<button data-scene="inbox" aria-pressed="true">Inbox</button>
++<button data-scene="inbox" aria-pressed="true">Conversations</button>
+ <button data-scene="editor" aria-pressed="false">Documents</button>
+ <button data-scene="analytics" aria-pressed="false">Analytics</button>
+ </nav>
+-<details class="scene-picker"><summary aria-label="Choose workspace"><span id="current-scene">Inbox</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><nav aria-label="Workspace"><button data-scene="inbox" aria-pressed="true">Inbox</button><button data-scene="editor" aria-pressed="false">Documents</button><button data-scene="analytics" aria-pressed="false">Analytics</button></nav></details>
+-<details class="demo-options"><summary aria-label="Workspace options" title="Workspace options"><span class="current-mode">After</span><span aria-hidden="true">•••</span></summary><div class="demo-options-panel"><div class="mode-switch" aria-label="Interface version">
++<details class="scene-picker"><summary aria-label="Choose workspace"><span id="current-scene">Conversations</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><nav aria-label="Workspace"><button data-scene="inbox" aria-pressed="true">Conversations</button><button data-scene="editor" aria-pressed="false">Documents</button><button data-scene="analytics" aria-pressed="false">Analytics</button></nav></details>
++<details class="demo-options"><summary aria-label="Workspace options" title="Workspace options"><span class="current-mode">After</span><span aria-hidden="true">•••</span></summary><div class="demo-options-panel"><div class="mode-switch" aria-label="Interface version" data-comparison hidden>
+ <button data-mode="before" aria-pressed="false">Before</button>
+ <button data-mode="after" aria-pressed="true">After</button>
+ </div>
+-<a class="source-link" href="https://github.com/susuky/productive-ui" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a><button id="export-workspace" type="button">Export workspace</button><button id="import-workspace" type="button">Import backup</button><button id="reset-data" type="button">Remove untouched examples</button><span class="options-storage">Saved in this browser</span></div></details>
++<a class="source-link" data-comparison hidden href="https://github.com/susuky/productive-ui" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a><button id="export-workspace" type="button">Export workspace</button><button id="import-workspace" type="button">Import backup</button><button id="reset-data" type="button">Remove untouched examples</button><span class="options-storage">Saved in this browser</span></div></details>
+ </header>
+ <main id="workspace" tabindex="-1"><p class="workspace-loading" role="status">Opening workspace…</p></main>
+ <footer class="demo-foot"><span>Saved in this browser</span></footer>
+--- a/workspace/v08.css
++++ b/workspace/v08.css
+@@ -451,3 +451,63 @@
+ 
+ .notes-data-menu>summary>.icon{width:20px;height:20px;stroke-width:3}
+ @media(max-width:760px){.mode-after.compact-document .notes-data-menu>summary{width:44px;min-width:44px;padding:0}}
++
++
++/* Stillwork 34: conversation work begins with a clear object and readable body. */
++[data-comparison][hidden],.editor-panel[hidden],.editor-search-empty[hidden]{display:none!important}
++.mode-after .app-shell:has(.inbox-start){background:transparent;border:0;box-shadow:none}
++.mode-after .app-main:has(.inbox-start){background:transparent}
++.mode-after .app-main:has(.inbox-start) .workspace-heading{padding-top:24px;padding-bottom:18px}
++.mode-after .app-main:has(.inbox-start) .workspace-heading h1{font-size:30px;line-height:1.25}
++.mode-after .inbox-start{background:transparent}
++.mode-after .start-conversation{padding:24px 28px;background:#fffef9;border:1px solid #cbd5c8;border-top:3px solid #375a45;border-radius:5px;box-shadow:0 8px 24px #23352a08}
++.mode-after .start-conversation .conversation-fields{gap:18px}
++.mode-after .start-conversation textarea{min-height:144px}
++.mode-after .start-actions{margin-top:18px}
++.mode-after .thread-content h2{font-size:26px;line-height:1.3;letter-spacing:-.35px;max-width:46rem;margin-bottom:12px;overflow-wrap:anywhere}
++.mode-after .thread-meta{margin-bottom:20px}
++.editor-search-empty{display:grid;align-content:center;justify-content:center;min-width:0;padding:24px;color:#526554}
++.mode-after[data-scene="analytics"] .workspace-heading{height:auto;min-height:52px;flex:none}
++.mode-after[data-scene="analytics"] .workspace-toolbar{height:auto;min-height:48px;flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
++.mode-after[data-scene="analytics"] .activity-range{position:static;flex:1 1 14em;white-space:normal;min-width:0;overflow-wrap:anywhere}
++.mode-after[data-scene="analytics"] .workspace-toolbar .view-tabs{position:static;flex:0 0 auto;margin-left:auto}
++@media(max-width:760px){
++ .mode-after .app-main:has(.inbox-start) .workspace-heading{display:flex;padding:18px 20px 12px}
++ .mode-after .app-main:has(.inbox-start) .workspace-heading h1{font-size:23px;line-height:1.3}
++ .mode-after .inbox-start{padding:0 16px 24px}
++ .mode-after .start-conversation{padding:18px 16px}
++ .mode-after .start-conversation .conversation-fields{gap:14px}
++ .mode-after .start-conversation textarea{min-height:8em}
++ .mode-after .thread-content{padding:18px 20px 16px}
++ .mode-after .thread-content h2{font-size:20px;line-height:1.3;letter-spacing:0}
++ .mode-after .thread-meta{margin-bottom:16px}
++ .editor-search-empty{display:none!important}
++ .mode-after.compact-document .workspace-heading{padding-inline:8px}
++ .mode-after.compact-document .heading-actions{gap:4px}
++ .mode-after.compact-document .heading-actions>.outline-menu{display:block;position:relative;margin:0;flex:none}
++ .mode-after.compact-document .heading-actions>.outline-menu>summary{width:44px;min-height:44px}
++ .mode-after.compact-document .heading-actions>.outline-menu>.outline-menu-items{position:absolute;right:0;top:100%;width:min(290px,calc(100vw - 24px));max-height:60svh;overflow:auto}
++ .mode-after.compact-document #save-note{padding-inline:10px;width:44px;min-width:44px}
++ .mode-after.compact-document #save-note .save-label{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
++ .mode-after[data-scene="analytics"] .workspace-heading{padding:6px 12px}
++ .mode-after[data-scene="analytics"] .workspace-toolbar{padding:8px 12px}
++}
++
++/* The range, export and view controls share one existing toolbar. */
++.mode-after[data-scene="analytics"] .range-controls{display:flex;align-items:center;gap:6px;min-width:0}
++.mode-after[data-scene="analytics"] .view-tabs button{display:inline-flex;align-items:center;gap:6px}
++.mode-after[data-scene="analytics"] .view-tabs svg{width:16px;height:16px;flex:none}
++.mode-after[data-scene="analytics"] .chart-head .activity-range{display:block;font-size:12px;line-height:1.5;margin-top:6px;overflow-wrap:anywhere}
++.mode-after[data-scene="analytics"] .chart-head{align-items:start}
++.mode-after[data-scene="analytics"] .data-head{height:auto;align-items:baseline;flex-wrap:wrap}
++@media(max-width:760px){
++ .mode-after.compact-document #save-note svg{display:inline-block;width:18px;height:18px;flex:none}
++ .mode-after .document-title,.mode-after .document-title:focus{font-size:20px;line-height:1.35;letter-spacing:0;margin-bottom:16px}
++ .mode-after[data-scene="analytics"] .workspace-heading{display:none}
++ .mode-after[data-scene="analytics"] .workspace-toolbar{flex-wrap:nowrap;gap:8px}
++ .mode-after[data-scene="analytics"] #date-range{inline-size:max(6.25em,100px);max-inline-size:100%;min-inline-size:0}
++ .mode-after[data-scene="analytics"] .range-controls{flex:1 1 auto}
++ .mode-after[data-scene="analytics"] #export-data{width:44px;min-width:44px;padding:8px;flex:none}
++ .mode-after[data-scene="analytics"] .view-tabs button{width:44px;min-width:44px;padding:8px;justify-content:center}
++ .mode-after[data-scene="analytics"] .view-tabs .view-label{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
++}
+--- a/workspace/sw.js
++++ b/workspace/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='stillwork-offline-home-33';
+-const ASSETS=['./','./index.html','./demo.css','./finish.css?v=33','./v08.css?v=33','./demo.js?v=33','./stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
++const CACHE='stillwork-offline-home-34';
++const ASSETS=['./','./index.html','./demo.css','./finish.css?v=34','./v08.css?v=34','./demo.js?v=34','./stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
+ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',event=>{

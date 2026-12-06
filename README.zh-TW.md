@@ -46,14 +46,16 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 新版 queue 通過原本的共同任務 evaluator **11/11**。390px 視窗放大文字後，頁面由原本溢出的 **545px 收回 390px**。MEND 六場排班在桌面首屏的底部由 **y1015 提前至 y877**；尚未儲存的編輯在關閉、重新整理後仍可繼續。
 
+無前文評估者用普通需求做出 [SPOKE維修工作台](https://susuky.github.io/productive-ui/studies/plain-brief-repair/)，再自行選擇改善。其事前準則評分由90提升至94，一次到貨處理由4個操作降至2個，6筆完整原生紀錄與ID保留；同一位agent建置並評估這兩次交付。[完整封存評估](docs/reviews/v08/ordinary-cold-36/phase2-report.md)選擇本skill為日常唯一安裝，90/100；九個專用流程各有獨立判斷。
+
 ## 真實產品，持續改進
 
 | 產品 | 目前實作的改善 | 證據 |
 | --- | --- | --- |
-| Training Atlas | 新版36已部署：首頁呈現實際訓練，儲存進度保持進行中；短手機放大字體時，餐點操作列由205px縮至90px。43項既有回歸測試通過。 | [前後對比、原生資料與部署](docs/cases/products/atlas/v08/iteration-36/README.md) |
-| Kanso | 新版36已部署：Fit避開實際工具面板，五個桌面／手機狀態均零遮擋；Move展開目的地，完整原圖與既有記帳功能保留。 | [原生操作、配對與交付](docs/reviews/v08/kanso-refinement-36/REPORT.md) |
+| Training Atlas | 新版40已部署：短手機真正2×文字下，訓練標題區203.7→81.2px；原始0.75完整顯示，恢復草稿在既有summary標明。實際整合67/67項focused checks通過。 | [配對畫面、完整原生資料與部署](docs/cases/products/atlas/v08/iteration-40/README.md) |
+| Kanso | 新版40已部署：首次、稍候與重開後的原生文字均保留608×75；空白匯入沿用準備頁，所選原生內容可直接聚焦。完整原文、關聯與既有記帳修改保留。 | [原生操作、第一候選失敗與正式交付](docs/reviews/v08/kanso-refinement-40/REPORT.md) |
 | Squoosh | 透明 PNG 預設使用無損 WebP，實際下載 7,544 bytes 並完整保留 alpha；使用者明確選擇的格式優先。先前的控制項、過期下載與錯誤復原紀錄持續保留。 | [比較實際畫面](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、363 組前後對比](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、376 組前後對比](https://susuky.github.io/productive-ui/cases/) |
 
 紀錄包含程式差異、真實瀏覽器操作、失敗追查、實際下載與比較條件。Atlas、Kanso 的公開證據使用虛構帳號；正式部署保留既有使用者資料。
 
@@ -108,6 +110,3 @@ Fresh-context reviewer 先操作成品，再讀實作說明。原始分數與扣
 提供具體任務、目前產品或最小重現案例，以及可觀察的改善。前後使用相同條件比較，保留真實結果、原始失敗與獨立評分。
 
 [MIT](LICENSE) · [susuky](https://github.com/susuky)
-
-
-無前文評估者用普通需求做出 [SPOKE維修工作台](https://susuky.github.io/productive-ui/studies/plain-brief-repair/)，再自行選擇改善。其事前準則評分由90提升至94，一次到貨處理由4個操作降至2個，6筆完整原生紀錄與ID保留；同一位agent建置並評估這兩次交付。[完整封存評估](docs/reviews/v08/ordinary-cold-36/phase2-report.md)選擇本skill為日常唯一安裝，90/100；九個專用流程各有獨立判斷。
