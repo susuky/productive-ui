@@ -1,0 +1,329 @@
+{
+  "review": "atlas-cold-107",
+  "phase": 1,
+  "status": "frozen",
+  "task_id": "fc88bc4d59774f0fbddcd10591b5dae7",
+  "started_at_utc": "2026-12-06T19:31:26.468Z",
+  "rubric_registered_at_utc": "2026-12-06T19:32:07.973Z",
+  "frozen_at_utc": "2026-12-06T19:58:49.375Z",
+  "preregistered_rubric": {
+    "review": "atlas-cold-107",
+    "phase": 1,
+    "registered_at_utc": "2026-12-06T19:32:07.973Z",
+    "evaluator": "independent cold product review",
+    "access_boundary": "Only original UI and native export payloads. No frontend source, bundle implementation, prior reviews, builder reports, scores, or product skill before Phase 1 freeze.",
+    "rubric": [
+      {
+        "id": "visual",
+        "weight": 15,
+        "standard": "Cohesive first screen, intentional typography and spacing, purposeful imagery, readable controls and balanced composition."
+      },
+      {
+        "id": "hierarchy",
+        "weight": 15,
+        "standard": "Training decisions and primary action are immediately legible; density supports repeated use without redundant labels or wasted rows."
+      },
+      {
+        "id": "workflow",
+        "weight": 20,
+        "standard": "Create linked training records, enter exercises and sets, complete next training, revise middle of old long notes, Undo/Redo, save and reload with predictable state."
+      },
+      {
+        "id": "responsive_access",
+        "weight": 20,
+        "standard": "1440x960,390x844,320x568,390x480 normal and actual text 2x retain readable full strings and usable controls; keyboard focus is visible and logical. Computed font-size and line-height must be measured, root16/browserzoom1."
+      },
+      {
+        "id": "novice",
+        "weight": 10,
+        "standard": "A user without design background can discover purpose, navigation, state and data-management actions from visible UI without instructions."
+      },
+      {
+        "id": "native_data",
+        "weight": 20,
+        "standard": "Full multilingual multi-paragraph data survives native export/import and true browser/runtime shutdown followed by offline startup; values, IDs, ordering and native relationships are preserved or actual remaps explicitly reported."
+      }
+    ],
+    "scoring": "Each dimension uses earned points out of its fixed weight. Deductions must identify observed defect, practical consequence, reproducible UI route and evidence. Untested required gates remain incomplete and do not count as passed.",
+    "world_class": {
+      "minimum_total": 92,
+      "minimum_each_dimension_fraction": 0.8,
+      "required": "All critical gates complete and passing; no blocker."
+    },
+    "critical_gates": [
+      "At least two substantial native workouts with exercises, ordered sets, weights, reps, RPE and full long bilingual notes.",
+      "Actual next workout completed through native UI.",
+      "Middle of older long note edited, Undo/Redo, saved and reloaded with full correct value.",
+      "Native exported file imported through native UI into separate blank runtime/profile; all payload values, IDs, ordering and relationships compared, with timestamp/owner remaps listed.",
+      "Entire browser and runtime stopped, then same profile opened offline; full native notes and data remain readable.",
+      "All representative dimensions and actual text 2x checked, with measured font-size/line-height and native SELECT normal line-height disclosed.",
+      "Essential action controls usable without clipping or obstruction; keyboard focus and long-string reachability checked."
+    ],
+    "blockers": [
+      "Any silent loss, truncation or misattachment of user-authored data.",
+      "Inability to complete a primary training operation through native UI.",
+      "Native export/import corrupts required values, IDs, order or relationships without an explicit documented mapping.",
+      "Required persisted training content cannot be read after full offline restart.",
+      "At a required size/text setting an essential action is unreachable, clipped or obscured with no operable native path."
+    ],
+    "evidence_policy": "Save a small set of meaningful screenshots, original native exports, exact field/order/relationship comparisons and replayable UI scripts; retain failures and record all incomplete checks. No checksums or hashes.",
+    "runtime": {
+      "dist": "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-104/dist-integrated-actual",
+      "workspace": ".artifacts/atlas-cold-107/runtime",
+      "port": 24210,
+      "blank_port": 24211
+    },
+    "storage_start": {
+      "root": "76%",
+      "hdd": "31%"
+    }
+  },
+  "scores": [
+    {
+      "id": "visual",
+      "earned": 14,
+      "weight": 15,
+      "deductions": [
+        {
+          "points": 1,
+          "observation": "桌面記組表頭「總重量 kg／次數／RPE」為 12px、19.2px 行高；深色畫面下，標籤與主要 16px 數值的視覺強度落差偏大，連續掃讀欄位較吃力。",
+          "reproduce": "1440×960，開啟含多組資料的訓練，觀察記組表頭。",
+          "evidence": [
+            "12-filled-sets-desktop.png",
+            "display-matrix.jsonl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hierarchy",
+      "earned": 13.5,
+      "weight": 15,
+      "deductions": [
+        {
+          "points": 1.5,
+          "observation": "首頁預設「三項力量」持續給未使用的臥推、硬舉空格；本次已記錄的肩推進展沒有相應摘要位置。既有資料與預設摘要的相關性尚可提高。",
+          "reproduce": "只記錄深蹲與肩推兩次訓練，返回今日首頁，觀察三項力量區域。",
+          "evidence": [
+            "30-home-1440x960-text1.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "earned": 18,
+      "weight": 20,
+      "deductions": [
+        {
+          "points": 2,
+          "observation": "按下筆記「儲存」後立即 reload，已關閉編輯器的中段修改退回前版，完成保存的操作結果不可靠。",
+          "reproduce": "開啟舊訓練筆記，原生鍵盤修改中段，按儲存後立即 reload；再打開筆記。步驟 26、29 均重現。",
+          "evidence": [
+            "raw-results.txt",
+            "note-reload-differences.json",
+            "immediate-reload-isolation.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "responsive_access",
+      "earned": 20,
+      "weight": 20,
+      "deductions": []
+    },
+    {
+      "id": "novice",
+      "earned": 9,
+      "weight": 10,
+      "deductions": [
+        {
+          "points": 1,
+          "observation": "第一次使用「保存為模板」後，新建表單主按鈕為「儲存新版本」；首次建立模板也使用版本語言，使用者須推斷這會建立什麼。",
+          "reproduce": "完成第一堂訓練 → 更多操作 → 保存為模板；查看新表單主按鈕。",
+          "evidence": [
+            "raw-results.txt:18-template-native"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "native_data",
+      "earned": 14,
+      "weight": 20,
+      "deductions": [
+        {
+          "points": 6,
+          "observation": "保存確認後的立即 reload 可使剛輸入的筆記變更遺失，已在獨立最短操作重現兩次；符合事先登記的 silent loss blocker。",
+          "reproduce": "同 workflow 扣分步驟；第二次省略所有尺寸測試與 Undo/Redo，直接替換中段後儲存並 reload，仍回到前版。",
+          "evidence": [
+            "immediate-reload-isolation.json",
+            "observed-note-after-reload.txt",
+            "raw-results.txt:29-immediate-reload-isolation"
+          ]
+        }
+      ]
+    }
+  ],
+  "total": 88.5,
+  "out_of": 100,
+  "world_class": "No",
+  "world_class_reasons": [
+    "88.5 < preregistered 92 threshold",
+    "native_data 14/20 = 70%, below preregistered 80% per-dimension threshold",
+    "Reproducible silent loss blocker in note save followed by immediate reload"
+  ],
+  "blockers": [
+    {
+      "id": "P1-SAVE-RELOAD-LOSS",
+      "severity": "blocker",
+      "title": "筆記儲存後立即重新載入，修改會回退",
+      "reproduced": 2,
+      "observed_before": "Visible edited content matches complete expected value and save closes editor.",
+      "observed_after": "Reopened note equals the previous saved text, not the just-saved edit.",
+      "minimal_reproduction": [
+        "Open an old workout's 當日筆記.",
+        "Replace the middle line using native keyboard input.",
+        "Click 儲存.",
+        "Immediately reload the page and reopen notes.",
+        "The inserted middle line is gone; previous text is restored."
+      ],
+      "control_result": "The same edit survives when 700ms is allowed after saving. No product code was inspected to infer cause.",
+      "evidence": [
+        "evidence/v08/atlas-cold-107/immediate-reload-isolation.json",
+        "evidence/v08/atlas-cold-107/note-reload-differences.json",
+        "evidence/v08/atlas-cold-107/raw-results.txt"
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "native_fixtures",
+      "status": "passed",
+      "evidence": "2 sessions, 2 exercises, 4 blocks, 10 completed sets, 1 plan, 1 plan_version; full multilingual notes 7574 and 4189 Unicode codepoints; template retains original 7572-codepoint note."
+    },
+    {
+      "id": "next_workout",
+      "status": "passed",
+      "evidence": "Started second workout from the UI-created native template; filled and completed all five sets on a 390×844 UI."
+    },
+    {
+      "id": "old_note_edit_undo_redo_save_reload",
+      "status": "failed",
+      "evidence": "Middle edit, native Ctrl+Z/Ctrl+Shift+Z, save plus delayed reload passed exactly; save plus immediate reload reverted twice."
+    },
+    {
+      "id": "native_export_import",
+      "status": "passed",
+      "evidence": "Native .atlas exported and imported into a separately initialized blank runtime and browser profile; re-exported 20 records. All data payloads, IDs, export sequence, block/set/target order and 48 references identical. 20 userId values remapped; record timestamps unchanged."
+    },
+    {
+      "id": "full_offline_restart",
+      "status": "passed",
+      "evidence": "Entire primary browser closed, 24210 runtime cancelled and port proven closed, same persistent profile relaunched with offline=True; both complete notes and second workout's values readable through UI."
+    },
+    {
+      "id": "dimensions_and_text2x",
+      "status": "completed_with_native_measurement_exception",
+      "evidence": "4 states × 4 sizes × normal/2x = 32 core cases; all measured text font-size ratios 2, all numeric line-height ratios 2, root 16px and zoom 1. Native SELECT line-height stays normal, appearance auto; exact numeric line-height ratio remains unobservable.",
+      "exact_all_text_line_height_2x": false,
+      "native_select_exact_line_height_ratio": null
+    },
+    {
+      "id": "controls_keyboard_long_strings",
+      "status": "passed",
+      "evidence": "72 essential-control measurements: all in view after native scroll and all center hit-tests true. Actual 320×568/2x RPE open/Escape and note opening passed. Full title expansion and full note tail reachable. Keyboard focus has 2px visible outline; Escape closes notes."
+    }
+  ],
+  "unfinished_or_unobservable": [
+    {
+      "item": "Native SELECT exact numeric line-height doubling",
+      "reason": "Computed line-height remains normal with appearance auto. Fonts are measured as 16→32px or 18→36px. No numeric 2× line-height claim is made."
+    }
+  ],
+  "data_preservation": {
+    "record_counts": {
+      "exercises": 2,
+      "sessions": 2,
+      "blocks": 4,
+      "sets": 10,
+      "plans": 1,
+      "plan_versions": 1
+    },
+    "all_ids_equal": true,
+    "all_payloads_equal": true,
+    "all_records_equal": false,
+    "export_sequence_equal": true,
+    "order_equal": true,
+    "relationships_equal": true,
+    "relationship_count": 48,
+    "record_timestamp_differences": [],
+    "owner_remap": {
+      "field": "userId",
+      "records": 20,
+      "from": "ed40ff14-1b52-41de-969a-f7c4965961dd",
+      "to": "4e5e258d-8eb8-4742-ae75-36c73b1b3312"
+    },
+    "backup_envelope_differences": {
+      "createdAt": {
+        "from": "2026-12-06T19:45:53.956Z",
+        "to": "2026-12-06T19:49:44.226Z"
+      },
+      "id": {
+        "from": "44c3230b-0909-48d8-9509-cf374fdf115b",
+        "to": "f80e330c-f1e0-4a42-a74e-519986214048"
+      },
+      "snapshotRevision": {
+        "from": 33,
+        "to": 20
+      }
+    },
+    "comparison": "evidence/v08/atlas-cold-107/native-value-order-relationship-comparison.json"
+  },
+  "resolved_observations": [
+    "Initial exact locator 筆記 did not match accessible name 當日筆記; no product failure assigned.",
+    "Save-modification button disappeared during autosave; the failed locator action was retained, not counted as a separate data loss.",
+    "Exercise picker defaults to recently used after the first exercise; native search located the second exercise.",
+    "Raw display probe includes geometry from closed details. Flagged 1RM table cells had checkVisibility=false and detailsOpen=false; these were not reported as visible clipping.",
+    "After typography changes, Ctrl+End without moving from the already-final caret could leave an intermediate visual scroll position. Ctrl+Home then Ctrl+End and native wheel reached the exact tail; both initial and resolved screenshots retained.",
+    "LL1 empty-runtime start failed explicitly with process-capacity limit. The existing worker subsequently launched and stopped its owned child runtime; no unknown execution was duplicated.",
+    "Cleanup command 47 removed owned rebuildable files then hit a local missing import while recording df. Command 48 confirmed all paths absent, both ports closed and root below 80%."
+  ],
+  "access": {
+    "product_source_read": false,
+    "bundle_implementation_read": false,
+    "other_reviews_read": false,
+    "product_skill_read": false,
+    "other_agent_product_questions": false,
+    "only_setup_file_read": "docs/reviews/v08/atlas-evolution-78/start-thin-runtime.py"
+  },
+  "cleanup": {
+    "all_owned_browsers_closed": true,
+    "primary_runtime_stopped": true,
+    "blank_runtime_stopped": true,
+    "worker_exit_code": 0,
+    "ports_closed": [
+      24210,
+      24211
+    ],
+    "removed_own_rebuildable": [
+      ".artifacts/atlas-cold-107/runtime",
+      ".artifacts/atlas-cold-107/runtime-empty",
+      ".artifacts/atlas-cold-107/profile",
+      ".artifacts/atlas-cold-107/profile-empty"
+    ],
+    "root_disk_start": "76%",
+    "root_disk_end": "76%",
+    "hdd_disk_end": "31%",
+    "evidence": "evidence/v08/atlas-cold-107/cleanup.json"
+  },
+  "evidence_directory": "evidence/v08/atlas-cold-107",
+  "scripts": [
+    "docs/reviews/v08/atlas-cold-107/ui-worker.py",
+    "docs/reviews/v08/atlas-cold-107/ui-probes.py",
+    "docs/reviews/v08/atlas-cold-107/compare-native.py",
+    "evidence/v08/atlas-cold-107/ui-replay.jsonl"
+  ],
+  "phase2": "Not started. Awaiting root authorization after freeze."
+}

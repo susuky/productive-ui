@@ -1,0 +1,665 @@
+{
+  "builder": "atlas-evolution-104",
+  "finalizedAt": "2026-12-06T19:19:22.854279+00:00",
+  "status": "ready_for_root_integration",
+  "candidate": "candidate-3",
+  "review100FrozenReportsUnchanged": true,
+  "review100OriginalScore": 92.75,
+  "review100Rescored": false,
+  "source": {
+    "preimageRoot": "/home/nvidia/ping/training-atlas",
+    "changedFiles": [
+      "apps/web/src/components/TodayOverview.tsx",
+      "apps/web/src/components/TodayOverview.css",
+      "apps/web/src/pages/Overview.tsx",
+      "apps/web/src/components/SetLogger.tsx",
+      "apps/web/src/components/SetLogger.css",
+      "apps/web/src/pages/Training.css"
+    ],
+    "fullPreimages": "docs/reviews/v08/atlas-evolution-104/preimages",
+    "patch": "docs/reviews/v08/atlas-evolution-104/source.patch",
+    "frozenDist": "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-104/dist-frozen",
+    "baselineFrozenDist": "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-96/dist-frozen",
+    "nativeFixture": "evidence/v08/atlas-cold-100/native-final-source.atlas",
+    "actualApplicationWrites": false,
+    "backendChanges": false,
+    "gitOperations": false
+  },
+  "build": {
+    "command": "node node_modules/vite/bin/vite.js build --config apps/web/vite.config.ts",
+    "cwd": "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-104/source",
+    "outputDirectory": "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-104/dist-frozen",
+    "exitCode": 0,
+    "durationSeconds": 7.53,
+    "log": "evidence/v08/atlas-evolution-104/build-candidate3.log"
+  },
+  "sixFixes": [
+    {
+      "id": "today-event-time",
+      "result": "verified",
+      "impact": "Editing a note preserves the event time and chronological position.",
+      "minimalReproduction": "Import native100 fixture; open completed session; move caret to position 2016, insert the same 27-character text, Undo/Redo, save, reload, return Today.",
+      "baselineDisplayedTime": [
+        "02:03",
+        "02:46"
+      ],
+      "candidateDisplayedTime": [
+        "01:55",
+        "01:55"
+      ],
+      "recordedAt": "2026-12-06T17:55:00.237Z",
+      "evidence": [
+        "baseline-note-flow.json",
+        "candidate-final-note-flow.json",
+        "candidate-final-chronology-after-second-session.json"
+      ]
+    },
+    {
+      "id": "next-workout",
+      "result": "verified",
+      "impact": "The completed card directly starts the next native workout.",
+      "minimalReproduction": "Today completed card: click 新增訓練, create recovery session, add existing custom exercise, record 2 sets, save note, finish, reload history and reopen.",
+      "evidence": [
+        "candidate-final-next-session.json",
+        "native-new-session-comparison.json"
+      ]
+    },
+    {
+      "id": "completed-hierarchy",
+      "result": "verified",
+      "impact": "One fewer repeated full title and a shorter completed card, with next/view actions sharing its existing action area.",
+      "minimalReproduction": "Import identical fixture; open Today at each declared dimension and scale; expand the native title summary to read full text.",
+      "evidence": [
+        "baseline-home-matrix.json",
+        "candidate-final-home-matrix.json",
+        "candidate-final-offline-title-and-records.json"
+      ]
+    },
+    {
+      "id": "metric-label-alignment",
+      "result": "verified",
+      "impact": "Wrapped weight labels no longer vertically displace weight values relative to reps.",
+      "minimalReproduction": "Open original completed session at 320x568; scale all non-root text to 2x; compare each weight/reps input bounding-box Y.",
+      "baselineDeltas": [
+        33.59375,
+        33.59375,
+        33.59375,
+        33.59375,
+        33.59375
+      ],
+      "candidateDeltas": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        "baseline-training-320-2x.json",
+        "candidate-final-training-320-2x.json"
+      ]
+    },
+    {
+      "id": "note-affordance",
+      "result": "verified",
+      "impact": "The existing phone command bar visibly names 筆記.",
+      "minimalReproduction": "Open completed session on phone, click the visible note action, edit, Undo/Redo, save and reload.",
+      "flowCases": 8,
+      "allUndoRedoReloadExact": true,
+      "evidence": [
+        "candidate-final-note-matrix.json"
+      ]
+    },
+    {
+      "id": "recorded-set-affordance",
+      "result": "verified",
+      "impact": "The count states 查看/收合 and actually collapses recorded completed-session rows.",
+      "minimalReproduction": "Open original completed session; click 收合已記錄 3 / 3 組, then 查看已記錄 3 / 3 組.",
+      "baseline": {
+        "before": {
+          "expanded": "true",
+          "visibleRows": 3,
+          "visibleText": "3 / 3\n組"
+        },
+        "after": {
+          "expanded": "false",
+          "visibleRows": 3,
+          "visibleText": "3 / 3\n組"
+        }
+      },
+      "candidate": {
+        "before": {
+          "expanded": "true",
+          "visibleRows": 3,
+          "visibleText": "收合\n3 / 3\n組",
+          "aria": "收合已記錄 3 / 3 組"
+        },
+        "after": {
+          "expanded": "false",
+          "visibleRows": 0,
+          "visibleText": "查看\n3 / 3\n組",
+          "aria": "查看已記錄 3 / 3 組"
+        },
+        "reopened": {
+          "expanded": "true",
+          "visibleRows": 3,
+          "visibleText": "收合\n3 / 3\n組",
+          "aria": "收合已記錄 3 / 3 組"
+        }
+      },
+      "evidence": [
+        "baseline-completed-toggle.json",
+        "candidate-final-completed-toggle.json"
+      ]
+    }
+  ],
+  "homeComparisons": [
+    {
+      "case": "1440x960-normal",
+      "baselineHeight": 195.59375,
+      "candidateHeight": 156.390625,
+      "heightReduction": 39.203125,
+      "baselineNameOccurrences": 3,
+      "candidateNameOccurrences": 2,
+      "baselineNextActionCount": 0,
+      "candidateNextActionCount": 1,
+      "candidateActions": [
+        {
+          "text": "新增訓練",
+          "label": null,
+          "x": 1202,
+          "y": 133.81361389160156,
+          "w": 116,
+          "h": 49.59375
+        },
+        {
+          "text": "查看",
+          "label": "查看訓練",
+          "x": 1326,
+          "y": 136.61048889160156,
+          "w": 46,
+          "h": 44
+        }
+      ],
+      "baselineScrollHeight": 1032,
+      "candidateScrollHeight": 993,
+      "candidateHorizontalTextIssues": 0,
+      "rootFont": "16px",
+      "rootZoom": "1"
+    },
+    {
+      "case": "1440x960-2x",
+      "baselineHeight": 332.5,
+      "candidateHeight": 286,
+      "heightReduction": 46.5,
+      "baselineNameOccurrences": 3,
+      "candidateNameOccurrences": 2,
+      "baselineNextActionCount": 0,
+      "candidateNextActionCount": 1,
+      "candidateActions": [
+        {
+          "text": "新增訓練",
+          "label": null,
+          "x": 1117.96875,
+          "y": 237.796875,
+          "w": 172.015625,
+          "h": 61.203125
+        },
+        {
+          "text": "查看",
+          "label": "查看訓練",
+          "x": 1297.984375,
+          "y": 237.796875,
+          "w": 74.015625,
+          "h": 61.203125
+        }
+      ],
+      "baselineScrollHeight": 1379,
+      "candidateScrollHeight": 1317,
+      "candidateHorizontalTextIssues": 0,
+      "rootFont": "16px",
+      "rootZoom": "1"
+    },
+    {
+      "case": "390x844-normal",
+      "baselineHeight": 235.03125,
+      "candidateHeight": 213.390625,
+      "heightReduction": 21.640625,
+      "baselineNameOccurrences": 3,
+      "candidateNameOccurrences": 2,
+      "baselineNextActionCount": 0,
+      "candidateNextActionCount": 1,
+      "candidateActions": [
+        {
+          "text": "新增訓練",
+          "label": null,
+          "x": 33,
+          "y": 200.1875,
+          "w": 270,
+          "h": 44
+        },
+        {
+          "text": "查看",
+          "label": "查看訓練",
+          "x": 311,
+          "y": 200.1875,
+          "w": 46,
+          "h": 44
+        }
+      ],
+      "baselineScrollHeight": 1652,
+      "candidateScrollHeight": 1447,
+      "candidateHorizontalTextIssues": 0,
+      "rootFont": "16px",
+      "rootZoom": "1"
+    },
+    {
+      "case": "390x844-2x",
+      "baselineHeight": 436.984375,
+      "candidateHeight": 313.578125,
+      "heightReduction": 123.40625,
+      "baselineNameOccurrences": 3,
+      "candidateNameOccurrences": 2,
+      "baselineNextActionCount": 0,
+      "candidateNextActionCount": 1,
+      "candidateActions": [
+        {
+          "text": "新增訓練",
+          "label": null,
+          "x": 33,
+          "y": 299.96875,
+          "w": 241.984375,
+          "h": 61.203125
+        },
+        {
+          "text": "查看",
+          "label": "查看訓練",
+          "x": 282.984375,
+          "y": 299.96875,
+          "w": 74.015625,
+          "h": 61.203125
+        }
+      ],
+      "baselineScrollHeight": 2584,
+      "candidateScrollHeight": 2122,
+      "candidateHorizontalTextIssues": 0,
+      "rootFont": "16px",
+      "rootZoom": "1"
+    },
+    {
+      "case": "320x568-normal",
+      "baselineHeight": 235.03125,
+      "candidateHeight": 213.390625,
+      "heightReduction": 21.640625,
+      "baselineNameOccurrences": 3,
+      "candidateNameOccurrences": 2,
+      "baselineNextActionCount": 0,
+      "candidateNextActionCount": 1,
+      "candidateActions": [
+        {
+          "text": "新增訓練",
+          "label": null,
+          "x": 33,
+          "y": 200.1875,
+          "w": 200,
+          "h": 44
+        },
+        {
+          "text": "查看",
+          "label": "查看訓練",
+          "x": 241,
+          "y": 200.1875,
+          "w": 46,
+          "h": 44
+        }
+      ],
+      "baselineScrollHeight": 1695,
+      "candidateScrollHeight": 1490,
+      "candidateHorizontalTextIssues": 0,
+      "rootFont": "16px",
+      "rootZoom": "1"
+    },
+    {
+      "case": "320x568-2x",
+      "baselineHeight": 436.984375,
+      "candidateHeight": 313.578125,
+      "heightReduction": 123.40625,
+      "baselineNameOccurrences": 3,
+      "candidateNameOccurrences": 2,
+      "baselineNextActionCount": 0,
+      "candidateNextActionCount": 1,
+      "candidateActions": [
+        {
+          "text": "新增訓練",
+          "label": null,
+          "x": 33,
+          "y": 299.96875,
+          "w": 171.984375,
+          "h": 61.203125
+        },
+        {
+          "text": "查看",
+          "label": "查看訓練",
+          "x": 212.984375,
+          "y": 299.96875,
+          "w": 74.015625,
+          "h": 61.203125
+        }
+      ],
+      "baselineScrollHeight": 3012,
+      "candidateScrollHeight": 2392,
+      "candidateHorizontalTextIssues": 0,
+      "rootFont": "16px",
+      "rootZoom": "1"
+    },
+    {
+      "case": "390x480-normal",
+      "baselineHeight": 235.03125,
+      "candidateHeight": 213.390625,
+      "heightReduction": 21.640625,
+      "baselineNameOccurrences": 3,
+      "candidateNameOccurrences": 2,
+      "baselineNextActionCount": 0,
+      "candidateNextActionCount": 1,
+      "candidateActions": [
+        {
+          "text": "新增訓練",
+          "label": null,
+          "x": 33,
+          "y": 200.1875,
+          "w": 270,
+          "h": 44
+        },
+        {
+          "text": "查看",
+          "label": "查看訓練",
+          "x": 311,
+          "y": 200.1875,
+          "w": 46,
+          "h": 44
+        }
+      ],
+      "baselineScrollHeight": 1652,
+      "candidateScrollHeight": 1447,
+      "candidateHorizontalTextIssues": 0,
+      "rootFont": "16px",
+      "rootZoom": "1"
+    },
+    {
+      "case": "390x480-2x",
+      "baselineHeight": 436.984375,
+      "candidateHeight": 313.578125,
+      "heightReduction": 123.40625,
+      "baselineNameOccurrences": 3,
+      "candidateNameOccurrences": 2,
+      "baselineNextActionCount": 0,
+      "candidateNextActionCount": 1,
+      "candidateActions": [
+        {
+          "text": "新增訓練",
+          "label": null,
+          "x": 33,
+          "y": 299.96875,
+          "w": 241.984375,
+          "h": 61.203125
+        },
+        {
+          "text": "查看",
+          "label": "查看訓練",
+          "x": 282.984375,
+          "y": 299.96875,
+          "w": 74.015625,
+          "h": 61.203125
+        }
+      ],
+      "baselineScrollHeight": 2584,
+      "candidateScrollHeight": 2122,
+      "candidateHorizontalTextIssues": 0,
+      "rootFont": "16px",
+      "rootZoom": "1"
+    }
+  ],
+  "nativeData": {
+    "baseline": {
+      "sourceRecordCount": 12,
+      "exportRecordCount": 12,
+      "uniqueIDs": true,
+      "sourceIDsPreserved": true,
+      "sourceRelativeExportOrderPreserved": true,
+      "sourceOrder": [
+        "7764d17c-7d53-4aca-8bbf-e430db72a433",
+        "cb697d1a-b9cd-4054-ba3d-eb40593191e8",
+        "50f6598a-fbf0-4092-b39b-781f30a5ef58",
+        "709b60c1-33f2-41df-a383-2790d934b10a",
+        "85e97db7-d5b4-499e-b3ee-2d299fe47854",
+        "09ceec21-0f44-4577-97bf-90faa468148c",
+        "5473a3af-76ad-4727-9fcb-572f14716b12",
+        "8f75408f-b837-42c1-aa24-a02888edad33",
+        "a76c587a-aac2-4c76-8ea4-11a62fdc4a64",
+        "e7804fdf-2cc6-4707-b84e-211555f93b7e",
+        "92783627-2541-4716-9a1c-16c517bb3620",
+        "fd40371c-0a2f-442f-8685-c5d29aa1249b"
+      ],
+      "exportSourceOrder": [
+        "7764d17c-7d53-4aca-8bbf-e430db72a433",
+        "cb697d1a-b9cd-4054-ba3d-eb40593191e8",
+        "50f6598a-fbf0-4092-b39b-781f30a5ef58",
+        "709b60c1-33f2-41df-a383-2790d934b10a",
+        "85e97db7-d5b4-499e-b3ee-2d299fe47854",
+        "09ceec21-0f44-4577-97bf-90faa468148c",
+        "5473a3af-76ad-4727-9fcb-572f14716b12",
+        "8f75408f-b837-42c1-aa24-a02888edad33",
+        "a76c587a-aac2-4c76-8ea4-11a62fdc4a64",
+        "e7804fdf-2cc6-4707-b84e-211555f93b7e",
+        "92783627-2541-4716-9a1c-16c517bb3620",
+        "fd40371c-0a2f-442f-8685-c5d29aa1249b"
+      ],
+      "allOriginalPayloadsExactWithIntentionalNote": true,
+      "allStableMetadataExact": true,
+      "allSourceOrderAndRelationshipsExact": true,
+      "sourcePayloadLeafCount": 987,
+      "nativeEnvelope": {
+        "schemaVersion": 2,
+        "ownerId": "f1a9143d-aa25-4347-a3b0-e0d3e6043b5d",
+        "recordCount": 12,
+        "mode": "full",
+        "selfContained": true,
+        "createdAt": "2026-12-06T18:47:34.923Z",
+        "snapshotRevision": 13
+      },
+      "originalSessionRecordedAt": "2026-12-06T17:55:00.237Z",
+      "originalSessionNoteLength": 4052
+    },
+    "candidate": {
+      "sourceRecordCount": 12,
+      "exportRecordCount": 16,
+      "uniqueIDs": true,
+      "sourceIDsPreserved": true,
+      "sourceRelativeExportOrderPreserved": true,
+      "sourceOrder": [
+        "7764d17c-7d53-4aca-8bbf-e430db72a433",
+        "cb697d1a-b9cd-4054-ba3d-eb40593191e8",
+        "50f6598a-fbf0-4092-b39b-781f30a5ef58",
+        "709b60c1-33f2-41df-a383-2790d934b10a",
+        "85e97db7-d5b4-499e-b3ee-2d299fe47854",
+        "09ceec21-0f44-4577-97bf-90faa468148c",
+        "5473a3af-76ad-4727-9fcb-572f14716b12",
+        "8f75408f-b837-42c1-aa24-a02888edad33",
+        "a76c587a-aac2-4c76-8ea4-11a62fdc4a64",
+        "e7804fdf-2cc6-4707-b84e-211555f93b7e",
+        "92783627-2541-4716-9a1c-16c517bb3620",
+        "fd40371c-0a2f-442f-8685-c5d29aa1249b"
+      ],
+      "exportSourceOrder": [
+        "7764d17c-7d53-4aca-8bbf-e430db72a433",
+        "cb697d1a-b9cd-4054-ba3d-eb40593191e8",
+        "50f6598a-fbf0-4092-b39b-781f30a5ef58",
+        "709b60c1-33f2-41df-a383-2790d934b10a",
+        "85e97db7-d5b4-499e-b3ee-2d299fe47854",
+        "09ceec21-0f44-4577-97bf-90faa468148c",
+        "5473a3af-76ad-4727-9fcb-572f14716b12",
+        "8f75408f-b837-42c1-aa24-a02888edad33",
+        "a76c587a-aac2-4c76-8ea4-11a62fdc4a64",
+        "e7804fdf-2cc6-4707-b84e-211555f93b7e",
+        "92783627-2541-4716-9a1c-16c517bb3620",
+        "fd40371c-0a2f-442f-8685-c5d29aa1249b"
+      ],
+      "allOriginalPayloadsExactWithIntentionalNote": true,
+      "allStableMetadataExact": true,
+      "allSourceOrderAndRelationshipsExact": true,
+      "sourcePayloadLeafCount": 987,
+      "nativeEnvelope": {
+        "schemaVersion": 2,
+        "ownerId": "36c690bc-6419-4688-8245-9b5d4c0cdebe",
+        "recordCount": 16,
+        "mode": "full",
+        "selfContained": true,
+        "createdAt": "2026-12-06T19:07:20.728Z",
+        "snapshotRevision": 37
+      },
+      "originalSessionRecordedAt": "2026-12-06T17:55:00.237Z",
+      "originalSessionNoteLength": 4052
+    },
+    "comparisonEvidence": "native-payload-comparison.json",
+    "fullCandidateRecords": "candidate-final-export-records.json",
+    "newSessionChecks": {
+      "exactAddedKinds": true,
+      "sessionID": true,
+      "title": true,
+      "intent": true,
+      "completed": true,
+      "note": true,
+      "blockSession": true,
+      "blockExercise": true,
+      "blockPosition": true,
+      "weightMode": true,
+      "setIDsInUIOrder": true,
+      "setValues": true,
+      "setPositions": true,
+      "setRelations": true,
+      "setStatuses": true
+    },
+    "newSessionChecksAllPassed": true,
+    "newSessionFullNativeRecords": "native-new-session-comparison.json",
+    "nativeArchive": "candidate-final.atlas",
+    "nativeArchiveBytes": 39124
+  },
+  "text2x": {
+    "method": "constructed CSSStyleSheet/adoptedStyleSheets; every non-root Element including SVG; root 16px and zoom 1; no DOM observer triggering style-node insertion",
+    "candidateHomeElementObservations": 1517,
+    "candidateHomeNumericalFontAndLineHeightPass": true,
+    "allObservedFontSizesDoubled": true,
+    "allObservedNativeAppearancePreserved": true,
+    "literalAllElementsLineHeightGatePassed": false,
+    "strictFailureObservationCount": 25,
+    "strictFailureExplanation": "The same five native RPE SELECT elements retain computed line-height=normal in the training state and each enlarged note context. Font 16->32px, appearance auto retained, numerical line-height ratio unavailable. Original rows remain failures.",
+    "fullMeasurements": "evidence/v08/atlas-evolution-104/*-home.json, *-note.json, *-training-320-2x.json"
+  },
+  "offline": {
+    "fullBrowserClosedBeforeOfflineFirstNavigation": true,
+    "serverClosed": true,
+    "offlineBeforeGoto": true,
+    "onlineReported": false,
+    "collapsed": {
+      "open": false,
+      "text": "夜間補強・技術與肩胛 / Evening technique",
+      "titleBox": 97.18748474121094,
+      "titleScrollHeight": 194
+    },
+    "expanded": {
+      "open": true,
+      "text": "夜間補強・技術與肩胛 / Evening technique",
+      "titleBox": 194.375,
+      "titleScrollHeight": 194
+    },
+    "expandedTitleExact": true,
+    "originalNoteExact": true,
+    "originalNoteLength": 4052,
+    "originalSetRows": [
+      {
+        "id": "a76c587a-aac2-4c76-8ea4-11a62fdc4a64",
+        "weight": "60",
+        "reps": "8",
+        "rpe": "7"
+      },
+      {
+        "id": "09ceec21-0f44-4577-97bf-90faa468148c",
+        "weight": "62.5",
+        "reps": "6",
+        "rpe": "8"
+      },
+      {
+        "id": "8f75408f-b837-42c1-aa24-a02888edad33",
+        "weight": "65",
+        "reps": "5",
+        "rpe": "8.5"
+      },
+      {
+        "id": "e7804fdf-2cc6-4707-b84e-211555f93b7e",
+        "weight": "17.5",
+        "reps": "10",
+        "rpe": "6.5"
+      },
+      {
+        "id": "5473a3af-76ad-4727-9fcb-572f14716b12",
+        "weight": "20",
+        "reps": "8",
+        "rpe": "7.5"
+      }
+    ],
+    "newNoteExact": true
+  },
+  "retainedIntermediateEvidence": {
+    "firstCandidateDesktopRegression": "candidate-1440x960-normal-home.json",
+    "firstCandidateRegressionHeight": 247.59375,
+    "originalRouteRace": "candidate-final-chronology-initial-route-race.json",
+    "settledChronology": "candidate-final-chronology-after-second-session.json",
+    "harnessFailures": "original-harness-failures.json",
+    "rawBrowserEvents": "browser-events.jsonl"
+  },
+  "gates": {
+    "productionBuild": true,
+    "sixRequestedFixesVerified": true,
+    "sameFixtureBaselineCandidateComparison": true,
+    "allEightNoteFlows": true,
+    "originalIDsOrderRelationshipsAndPayload": true,
+    "nativeNextSession": true,
+    "literalEveryElementLineHeight2x": false,
+    "allObservedNativeAppearancePreserved": true,
+    "fullBrowserClosedOfflineRead": true,
+    "ownedRuntimeProfilesRemoved": true,
+    "ownedPortsFree": true
+  },
+  "cleanup": {
+    "time": "2026-12-06T19:14:07.475243+00:00",
+    "ownedPortsFree": {
+      "24204": true,
+      "24205": true
+    },
+    "removed": [
+      "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-104/profile-baseline",
+      "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-104/profile-candidate",
+      "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-104/profile-candidate-final",
+      "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-104/runtime-baseline",
+      "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-104/runtime-candidate",
+      "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-104/runtime-candidate-final"
+    ],
+    "runtimeAndProfilePathsRemaining": [],
+    "diskPercentAfter": 71.94303722339706,
+    "scope": "Only 104 owned profiles and runtimes. No operation on shared port 19544."
+  },
+  "browserDriverExitCode": 0,
+  "representativeScreenshots": [
+    "baseline-1440x960-normal-home.png",
+    "candidate-final-1440x960-normal-home.png",
+    "baseline-390x844-normal-home.png",
+    "candidate-final-390x844-normal-home.png",
+    "baseline-390x480-2x-home.png",
+    "candidate-final-390x480-2x-home.png",
+    "baseline-training-320-2x-values.png",
+    "candidate-final-training-320-2x-values.png",
+    "candidate-final-note-save-390x480-2x.png",
+    "candidate-final-next-session-completed-390x844.png",
+    "candidate-final-offline-expanded-title-320x568-2x.png"
+  ]
+}

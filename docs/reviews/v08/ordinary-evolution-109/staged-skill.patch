@@ -1,0 +1,60 @@
+--- a/skills/productive-ui/SKILL.md
++++ b/skills/productive-ui/SKILL.md
+@@ -79,7 +79,7 @@
+ 
+ Make the main journey work before expanding it across screens. Preserve the framework's routing, data model, accessible primitives, and successful components. Use actual project data where authorized and original realistic fixtures where needed.
+ 
+-Connect visible actions to their real outcomes. Put choices next to the object they affect and use the product’s nouns and verbs. Derive eligibility, prices and summaries from current inputs; keep the same meaning in the UI, clipboard and export. Name creation scope clearly, including through shortcuts. Show saved or sent state when the relevant storage or service confirms it. Preserve plans and unfinished values until explicit completion, and keep correction or Undo beside the result. Retain the existing export contract. Show recoverable drafts at their object; exporting pending work must make its scope clear. Finish preference writes before reload. Keep failure, cause and recovery beside the affected action, inside the active dialog or sheet when present. Follow [Interaction](references/interaction.md) for editing, drafts, clipboard, persistence and state transitions.
++Connect visible actions to their real outcomes. Resolve pickup location and hours, inquiry recipients and similar operating facts from the brief or owner configuration; keep owner setup outside visitor tasks and label fictional demo settings. Put choices next to the object they affect and use the product’s nouns and verbs. Derive eligibility, prices and summaries from current inputs; keep the same meaning in the UI, clipboard and export. Name creation scope clearly, including through shortcuts. Show saved or sent state when the relevant storage or service confirms it. Preserve plans and unfinished values until explicit completion, and keep correction or Undo beside the result. Retain the existing export contract. Show recoverable drafts at their object; exporting pending work must make its scope clear. Finish preference writes before reload. Keep failure, cause and recovery beside the affected action, inside the active dialog or sheet when present. Follow [Interaction](references/interaction.md) for editing, drafts, clipboard, persistence and state transitions.
+ 
+ Keep the user's place through navigation: selection, filters, drafts, focus, and scroll at the scope the task needs. After Save, deletion recovery or a reading/editing switch, continue the task with the keyboard from the affected item. Preserve its caret or reading position; give the rendered successor focus when its old control disappears. Derive visible detail from the active result set, and retain excluded drafts for when their query is cleared. Opening and closing unchanged content creates no new draft; reverting to the saved value clears that item's draft while preserving other work. Give new work a useful initial view, then respect deliberate zoom, pan, layout and reading position. Recompute an automatic view only while that mode remains active; keep an explicit way to return to it. Provide a visible route for occasional actions and a fast path for repeated work. Keyboard shortcuts accompany discoverable controls. Accepting a Chinese, Japanese, or Korean composition must not submit the form.
+ 
+--- a/skills/productive-ui/scripts/design-catalog.py
++++ b/skills/productive-ui/scripts/design-catalog.py
+@@ -20,9 +20,14 @@
+ 
+ def search(args):
+     query = " ".join(args.query)
+-    terms = words(query)
++    catalog = entries()
++    aliases = sorted({term for entry in catalog for term in entry.get("keywords", [])
++                      if re.search(r"[\u3400-\u9fff]", term)}, key=lambda term: (-len(term), term))
++    searchable = re.sub("(" + "|".join(map(re.escape, aliases)) + ")",
++                        r" \1 ", query) if aliases else query
++    terms = words(searchable)
+     results = []
+-    for entry in entries():
++    for entry in catalog:
+         if args.kind and entry["kind"] != args.kind:
+             continue
+         if args.density and entry.get("density") != args.density:
+--- a/skills/productive-ui/data/design-catalog.json
++++ b/skills/productive-ui/data/design-catalog.json
+@@ -14,7 +14,17 @@
+         "retreat",
+         "calm",
+         "bookshop",
+-        "bookstore"
++        "bookstore",
++        "books",
++        "pickup",
++        "獨立書店",
++        "書店",
++        "選書",
++        "預留",
++        "取書",
++        "書籍",
++        "閱讀",
++        "獨立出版"
+       ],
+       "density": "airy",
+       "rtl": true,
+@@ -28,7 +38,7 @@
+       "body_font": "system-ui, sans-serif",
+       "material": "paper",
+       "composition": "A generous reading column beside one richly cropped image; a small marginal index carries date and location.",
+-      "use_when": "Use long-form articles, a retreat or an independent press; keep the booking or reading action in the first composition. For a bookshop or bookstore, lead with a featured book and align its title, author, price and availability beside the reading or reservation action.",
++      "use_when": "Use long-form articles, a retreat or an independent press; keep the booking or reading action in the first composition. For a bookshop or bookstore, lead with a featured book and align its title, author, price and availability beside the reading or reservation action. Show the shop-configured pickup location and hours before reservation and on its receipt.",
+       "avoid": "Keep ornament outside text and data. Preserve the product's main task, real content and native states."
+     },
+     {

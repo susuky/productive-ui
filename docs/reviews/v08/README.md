@@ -1,6 +1,30 @@
 # v0.8 review and iteration record
 
-## Latest sealed UI observations: Kanso99, Atlas100 and ordinary95
+## Latest sealed UI observations: Kanso106, Atlas107 and ordinary103
+
+| Frozen input actually operated | Score | World-class under its declared rubric |
+| --- | ---: | --- |
+| [Kanso actual integrated105](kanso-cold-106/phase1.md) | 93/100 | Yes |
+| [Training Atlas actual integrated104](atlas-cold-107/phase1.md) | 88.5/100 | No |
+| [Stillwork43](ordinary-cold-103/phase1.md) | 98/100 | Yes |
+| [頁邊 bookshop6](ordinary-cold-103/phase1.md) | 91/100 | No |
+| [MANRI9](ordinary-cold-103/phase1.md) | 91/100 | No |
+
+[Kanso106](kanso-cold-106/phase1.md) preserves four notes, including 22 paragraphs in five languages, three notebooks, four tags, two links, seven aliases, eight versions and two attachments through fresh native transfer and whole-browser offline use. Its five original deductions and 93/100 judgment remain frozen.
+
+[Atlas107](atlas-cold-107/phase1.md) records two immediate-reload note reversals, including a shorter reproduction without Undo/Redo or viewport changes. Its700ms confirmed-save control retains the full edit. All20 native record payloads, IDs, ordering and48 relationships survive fresh native transfer; both full notes and training data survive a whole-browser offline restart. Its original88.5 score and blocker remain frozen while a subsequent implementation addresses the observed interruption.
+
+Ordinary103 froze its UI scores before reading the skill or competitors. Its 24 representative viewport/text observations preserve complete authored data, native TXT/EML downloads, fresh import and whole-browser offline continuation. Stillwork's enlarged sidebar clips two labels; the bookshop lacks pickup location/hours and has enlarged title/cover deductions; MANRI asks the visitor for the studio recipient and opens credit JSON instead of downloading it. Every original finding stays in its [frozen Phase1 report](ordinary-cold-103/phase1.md).
+
+Its [Phase2 answer](ordinary-cold-103/phase2.md) is **No / Conditional / Conditional** for sole-skill replacement, ordinary-brief world-class output and autonomous improvement. It read all nine official alternatives, ran catalog and Apple guidance probes and operated the rendered audit. Its zero-result Chinese query and incomplete dynamic-text enlargement observation remain recorded. Kanso99 and Atlas100 separately answer Yes to all three questions under their own operated evidence scopes.
+
+[Atlas104](atlas-evolution-104/INTEGRATION.md) and [Kanso105](kanso-evolution-105/INTEGRATION.md) are now integrated and deployed to the existing real products. Their matched before/after checks, complete native comparison and actual publication receipts have separate records. The Atlas107 judgment above belongs to integrated104; Kanso106 independently operates integrated105.
+
+The six-product catalogue contains **436 paired views**. The latest eight preserve actual Atlas104 and Kanso105 input and capture conditions; every historical pair remains attached to its own revision. [Operate the catalogue](../../cases/).
+
+[Ordinary evolution109](ordinary-evolution-109/report.md) addresses the frozen103 findings with Stillwork44, bookshop7 and MANRI10. The formal Skill now recognizes the tested Chinese bookshop requests and resolves operating facts through owner configuration. Complete native109 fixtures also pass the integrated canonical routes, fresh native transfer and whole-browser offline replay.
+
+## Earlier sealed UI observations: Kanso99, Atlas100 and ordinary95
 
 | Frozen input actually operated | Score | Daily adoption | World-class under its declared rubric |
 | --- | ---: | --- | --- |
@@ -14,13 +38,13 @@ Each reviewer began without conversation history, fixed its rubric and operated 
 
 Kanso99 preserves four complete notes, their IDs, ordering, native relationship, four document binaries, five version binaries and the original attachment through a fresh workspace and whole-browser offline restart. Atlas100 preserves12 complete records and1004 payload leaves through native transfer, with destination-owner remapping; its4025-character note survives whole-browser offline restart and restore. Ordinary95 preserves all original multilingual content, relationships, exports and photography references across fresh import and whole-browser offline use.
 
-The latest [Kanso99 package review](kanso-cold-99/phase2.md) and [Atlas100 package review](atlas-cold-100/phase2.md) both accept sole-skill adoption, ordinary-brief world-class output and autonomous improvement. Each read all nine official alternatives after freezing its UI judgment and retained its actual CLI results. These are independent adoption judgments; their complete evidence scope is in each report.
+The [Kanso99 package review](kanso-cold-99/phase2.md) and [Atlas100 package review](atlas-cold-100/phase2.md) both accept sole-skill adoption, ordinary-brief world-class output and autonomous improvement. Each read all nine official alternatives after freezing its UI judgment and retained its actual CLI results. These are independent adoption judgments; their complete evidence scope is in each report.
 
 The preceding [Kanso92 review](kanso-cold-92/phase1.md) scores build89 at97 and its [package judgment](kanso-cold-92/phase2.md) chooses Productive UI as the sole daily UI/UX skill, accepting ordinary-brief world-class results and autonomous improvement. [Atlas87](atlas-cold-87/phase1-score.md) scores build85 at93 and also accepts daily sole-skill adoption. [Atlas94](atlas-cold-94/phase2-review.md) and [ordinary95](ordinary-cold-95/phase2.md) choose it as their default daily workflow while retaining selected specialist installations. Their exact reasons and evidence scopes remain in their reports.
 
 [Atlas96](atlas-evolution-96/README.md) fixes the two layout deductions from94 and is deployed. [Kanso98](kanso-evolution-98/README.md) fixes the two deductions from92 and is deployed. [Ordinary90](ordinary-evolution-90/README.md) retains the complete source and matched checks for the three inputs operated by95. [Atlas100](atlas-cold-100/phase1.md) freezes build96 at92.75/100 and records concrete timestamp, next-session and small-screen improvements. [Ordinary101](ordinary-evolution-101/report.md) delivers Stillwork43, bookshop6 and MANRI9 with matched before/after evidence: a selected new Stillwork composition, reachable enlarged bookshop management and in-frame inquiry actions. [Canonical integration](release-checks/integration-91/README.md) retains metadata and passes complete native replay.
 
-The current six-product catalogue contains **428 paired views**, including matched native controls, normal desktop composition, enlarged-text states and the original alternatives. [Operate the catalogue](../../cases/).
+The current six-product catalogue contains **436 paired views**, including matched native controls, normal desktop composition, enlarged-text states and the original alternatives. [Operate the catalogue](../../cases/).
 
 ## Earlier sealed UI observations: Atlas82, Kanso83 and ordinary88
 

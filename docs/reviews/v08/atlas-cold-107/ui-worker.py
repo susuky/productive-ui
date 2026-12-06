@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Replayable UI-only Playwright worker for atlas-cold-107.
+Run with markword venv Python. Commands are newline JSON objects with id/code.
+Only DOM, keyboard, pointer, browser settings and native downloads are used.
+"""
+import asyncio, json, sys, traceback, textwrap
+from pathlib import Path
+from datetime import datetime, timezone
+from playwright.async_api import async_playwright
+ROOT=Path('/home/nvidia/ping/productive-ui')
+OWN=ROOT/'.artifacts/atlas-cold-107'
+EVID=ROOT/'evidence/v08/atlas-cold-107'
+EVID.mkdir(parents=True,exist_ok=True)
+s={}
+async def snap():
+    print(json.dumps({"url":page.url,"text":await page.locator('body').inner_text(),
+      "inputs":await page.locator('input,textarea,select,[contenteditable=true]').evaluate_all("(es)=>es.map(e=>({tag:e.tagName,type:e.type,placeholder:e.getAttribute('placeholder'),name:e.getAttribute('name'),aria:e.getAttribute('aria-label'),value:e.value,role:e.getAttribute('role')}))")},ensure_ascii=False))
+async def shot(name):
+    await page.screenshot(path=str(EVID/name),full_page=False)
+    print("SCREENSHOT "+str(EVID/name))
+async def main():
+    global pw,context,page
+    pw=await async_playwright().start()
+    context=await pw.chromium.launch_persistent_context(str(OWN/'profile'),executable_path='/home/nvidia/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome',headless=True,viewport={"width":1440,"height":960},device_scale_factor=1,args=['--disable-dev-shm-usage','--no-sandbox'])
+    page=context.pages[0] if context.pages else await context.new_page()
+    print(json.dumps({"event":"ready","time":datetime.now(timezone.utc).isoformat()}),flush=True)
+    while True:
+        line=await asyncio.to_thread(sys.stdin.readline)
+        if not line:break
+        try:
+            cmd=json.loads(line)
+            if cmd.get('op')=='quit':break
+            with (EVID/'ui-replay.jsonl').open('a') as f:f.write(json.dumps(cmd,ensure_ascii=False)+'\n')
+            print("BEGIN "+str(cmd.get('id')),flush=True)
+            exec('async def _action():\n    global page,context,pw,s\n'+textwrap.indent(cmd['code'],'    '),globals())
+            await _action()
+            print("END "+str(cmd.get('id')),flush=True)
+        except Exception:
+            traceback.print_exc()
+            print("FAILED "+str(cmd.get('id')),flush=True)
+    await context.close()
+    await pw.stop()
+    print("WORKER_CLOSED",flush=True)
+asyncio.run(main())

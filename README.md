@@ -28,7 +28,7 @@ Then describe the product in your own words:
 
 The agent chooses the visual direction, implements the main journey, operates the interface, and refines the weakest consequential part. You supply the product intent; it handles the design and engineering decisions.
 
-[Latest sealed UI observations and exact inputs](docs/reviews/v08/README.md) record Kanso98 at96.4, Atlas96 at92.75, and Stillwork42 / 頁邊5 / MANRI8 at89.65 /89.70 /88.40. All completed workflows, original deductions and subsequent implementations remain available.
+[Latest sealed UI observations and exact inputs](docs/reviews/v08/README.md) connect each independent judgment to the exact product operated, complete native data and subsequent improvements.
 
 ## Three ordinary requests, three working products
 
@@ -63,10 +63,10 @@ The same skill also handles [authored HTML/SVG diagrams](skills/productive-ui/re
 
 | Product | Current implemented gain | Inspect |
 | --- | --- | --- |
-| Training Atlas | Evolution96 is deployed: a clear daily training action, readable journal entry and native RPE selector, complete strength values and a training heading that stays readable at2× text. The narrow heading is224→56px high. | [Matched views, native actions and deployment](docs/cases/products/atlas/v08/iteration-96/README.md) |
-| Kanso | Evolution98 is deployed: a continuous note index, complete document identity at2× text, top-level creation from the Notebook section, reliable editing and native data continuity. Fresh cold99 preserves all four complete notes, relationships, versions and the attachment through offline restart and transfer. | [Matched views, native records and deployment](docs/cases/products/kanso/v08/iteration-98/README.md) |
+| Training Atlas | Evolution104 is deployed: actual workout time, a compact daily summary, aligned weight and repetitions, and a visible note entry. Cold107’s88.5 judgment and interrupted-save finding remain public. | [Matched views, native actions and deployment](docs/cases/products/atlas/v08/iteration-104/README.md) |
+| Kanso | Evolution105 is deployed: complete titles and captions, two-action native copy, a compact overview and reachable dismissal. Cold106 scores it 93 after four complete notes, native relationships and two attachments survive transfer and a whole-browser offline restart. | [Matched views, native actions and deployment](docs/cases/products/kanso/v08/iteration-105/README.md) |
 | Squoosh | A transparent PNG opens as lossless WebP and downloads at 7,544 bytes with its complete alpha plane preserved. Explicit codec preferences take precedence. Earlier control, stale-download and recovery checks remain available. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 428 paired views](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 436 paired views](https://susuky.github.io/productive-ui/cases/) |
 
 The records include source changes, real browser actions, failed probes, downloads where relevant and the exact comparison conditions. Atlas and Kanso use fictional accounts for public evidence; their normal deployments retain the existing user data.
 
@@ -96,9 +96,15 @@ The core skill loads decision-specific chapters as needed: art direction, typogr
 
 ## Comparison and independent judgment
 
-Latest sealed product judgments: **Kanso98 96.4, Atlas96 92.75, Stillwork42 89.65, bookshop5 89.70 and MANRI8 88.40**. Kanso99 passes all five preregistered operational gates and receives full marks for first impression, daily workflow, preservation and novice autonomy. Every score stays attached to the frozen input and its own rubric. The remaining deductions direct the separately versioned improvements.
+Latest sealed product judgments: **Kanso105 93, Atlas104 88.5, Stillwork43 98, bookshop6 91 and MANRI9 91**. Stillwork43 passes ordinary103’s preregistered world-class rule; the bookshop and photography deductions and failed gates remain public. Every score stays attached to its frozen input and rubric.
 
-The latest [Kanso99](docs/reviews/v08/kanso-cold-99/phase2.md) and [Atlas100](docs/reviews/v08/atlas-cold-100/phase2.md) package reviews both choose Productive UI as their sole UI/UX skill and accept ordinary-brief world-class results and autonomous improvement. Each decision follows its own frozen UI review, nine official-source comparisons and recorded CLI operations. Their precise evidence scope and original deductions remain in the reports.
+[Kanso106](docs/reviews/v08/kanso-cold-106/phase1.md) accepts daily use and its preregistered world-class threshold. Five deductions concern title input, child-note orientation, mobile tag access, metadata width and prompt contrast; original failures and complete native comparisons remain available.
+
+[Atlas107](docs/reviews/v08/atlas-cold-107/phase1.md) fails its immediate-reload note-edit replay twice and does not pass its world-class rule. Confirmed-save control runs, transfer of20 complete native records and 48 relationships, and whole-browser offline continuation pass. The subsequent repair has its own record.
+
+The [Kanso99](docs/reviews/v08/kanso-cold-99/phase2.md) and [Atlas100](docs/reviews/v08/atlas-cold-100/phase2.md) package reviews both choose Productive UI as their sole UI/UX skill and accept ordinary-brief world-class results and autonomous improvement. Each decision follows its own frozen UI review, nine official-source comparisons and recorded CLI operations. Their precise evidence scope and original deductions remain in the reports.
+
+The newer [ordinary103 package review](docs/reviews/v08/ordinary-cold-103/phase2.md) answers **No / Conditional / Conditional** to sole-skill replacement, ordinary-brief world-class output and autonomous improvement. It would use Productive UI as its main web-product workflow and retain selected specialists. Its operated product scores are **Stillwork43 98, bookshop6 91 and MANRI9 91**. Pickup logistics and the studio inquiry destination drive the next implementation.
 
 The original benchmark registered **11 arms × 3 attempts**: Productive UI, a no-skill baseline and all nine listed alternatives. It retains 30 outputs and three Stitch dependency-unavailable attempts. Every arm uses the same task and evaluator; later retries and refinements have separate records.
 
