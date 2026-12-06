@@ -1,0 +1,7 @@
+{
+  "run_id": 47602995351,
+  "head_revision": "7eafa8be77be8a0432c4418b4dc09561a2eb6715",
+  "classification": "Operational controller startup did not become ready; no UI test began",
+  "observed": "Native build completed; health curl returned exit 7 after its original 20-second retry window. controller.log was empty and host-events.jsonl was never created. Owned Simulator shutdown exit 0.",
+  "correction": "Start the same owned controller before expensive simulator boot/build, use /usr/bin/python3, and observe that single process for up to 120 seconds. Do not launch replacement controllers. Add recovered-draft native snapshot and let absent search results be retained without preventing the independent accessibility journey."
+}
