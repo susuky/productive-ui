@@ -1,10 +1,10 @@
 'use strict';
 
-const CACHE = 'manri-refinement-4-shell-v2';
+const CACHE = 'manri-refinement-5-shell-v1';
 const SCOPE = new URL(self.registration.scope);
 const FILES = [
   './', 'index.html', 'credits.html',
-  'style.css?v=refinement4', 'app.js?v=refinement4', 'offline.js',
+  'style.css?v=refinement5', 'app.js?v=refinement5', 'offline.js',
   'assets/favicon.svg',
   'assets/portrait-sun.jpg', 'assets/portrait-smile.jpg',
   'assets/family-breakfast.jpg', 'assets/family-kitchen.jpg',

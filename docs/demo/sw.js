@@ -1,5 +1,5 @@
-const CACHE='stillwork-evolution-65';
-const ASSETS=['./','./index.html','./demo.css','./finish.css?v=35','./v08.css?v=35','./demo.js?v=65','./experience.css?v=65','./stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
+const CACHE='stillwork-layout-75';
+const ASSETS=['./','./index.html','./demo.css','./finish.css?v=35','./v08.css?v=35','./demo.js?v=74','./experience.css?v=75','./stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{

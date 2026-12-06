@@ -1,0 +1,13 @@
+() => {
+ const box=e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom,right:r.right}};
+ const h=document.querySelector('#hero-title'),g=[];
+ const walker=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);let node;
+ while(node=walker.nextNode()) for(let i=0;i<node.length;i++){if(!node.textContent[i].trim())continue;const r=document.createRange();r.setStart(node,i);r.setEnd(node,i+1);const b=r.getBoundingClientRect();g.push({glyph:node.textContent[i],x:b.x,y:b.y,width:b.width,height:b.height})}
+ const lines=[];for(const v of g){let l=lines.find(l=>Math.abs(l.y-v.y)<1);if(!l){l={y:v.y,text:'',glyphs:[]};lines.push(l)}l.text+=v.glyph;l.glyphs.push(v)}
+ const a=document.querySelector('.hero .button'),im=document.querySelector('.hero-photo img'),b=box(a);
+ const intersection=(r,s)=>Math.max(0,Math.min(r.x+r.width,s.x+s.width)-Math.max(r.x,s.x))*Math.max(0,Math.min(r.y+r.height,s.y+s.height)-Math.max(r.y,s.y));
+ const foot=document.querySelector('.site-footer'),fb=box(foot);
+ const overlays=[...document.querySelectorAll('body *')].filter(e=>e instanceof HTMLElement&&['fixed','sticky'].includes(getComputedStyle(e).position)).map(e=>({selector:e.id?'#'+e.id:e.tagName+'.'+e.className,position:getComputedStyle(e).position,rect:box(e),intersectionArea:intersection(b,box(e))}));
+ const hitPoints=[[b.x+b.width/2,b.y+b.height/2],[b.x+5,b.y+5],[b.right-5,b.y+5],[b.x+5,b.bottom-5],[b.right-5,b.bottom-5]].map(([x,y])=>{const hit=document.elementFromPoint(x,y);return{x,y,clear:!!hit&&(hit===a||a.contains(hit)),hit:hit?.id||hit?.tagName||null}});
+ return{occlusion:{footerPosition:getComputedStyle(foot).position,footer:fb,footerIntersectionArea:intersection(b,fb),fixedOrSticky:overlays,intersectingOverlays:overlays.filter(e=>e.intersectionArea>0),hitPoints,allPointsClear:hitPoints.every(p=>p.clear)},viewport:{width:innerWidth,height:innerHeight},pageWidth:document.documentElement.scrollWidth,header:box(document.querySelector('.site-header')),hero:box(document.querySelector('.hero')),title:box(h),titleFont:getComputedStyle(h).fontSize,titleLineHeight:getComputedStyle(h).lineHeight,lines,action:{...b,inViewport:b.y>=0&&b.bottom<=innerHeight&&b.right<=innerWidth},image:{...box(im),naturalWidth:im.naturalWidth,naturalHeight:im.naturalHeight},htmlFont:getComputedStyle(document.documentElement).fontSize,zoom:getComputedStyle(document.documentElement).zoom};
+}

@@ -32,7 +32,7 @@ For example, advancing to the last saved book can disable Next: move focus to Pr
 For a reading/editing switch, preserve the document draft, caret and useful reading anchor. Transfer focus to the visible destination and stop an unfinished scroll animation from the previous mode. Replay several switches, type immediately, and test the beginning and end of a long document. Keep a frequent mode switch in the existing document controls.
 
 Protect native editing shortcuts.
-Support undo and redo where the product's editor supports them.
+Preserve both Undo and Redo when an editor manages its own history. Exercise a middle edit, Undo, Redo, and a new edit after Undo; the new branch must discard the abandoned redo state while retaining the full surrounding content.
 Keep copy, paste, text selection, and multiline entry predictable. Use the clipboard format to distinguish literal text from native rich content. Plain text keeps its punctuation, indentation and blank lines. Exercise a middle insertion, a selected-range replacement, and copy into an external plain-text field against the full original input. Preserve meaningful native rich structure and the product’s explicit Markdown import/export actions.
 For a rich editor, replay both its native clipboard format and ordinary text/html. Copy a complete existing document into a genuinely empty document and compare the full text, paragraph boundaries and meaningful block properties. Follow pasted internal links to the actual destination, then repeat after a native export/import into a fresh workspace. A correct label can conceal a wrong destination; retain the failed paste and its original clipboard payload when correcting it.
 Route application shortcuts around focused editable fields.

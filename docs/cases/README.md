@@ -4,8 +4,8 @@
 
 | Product | Case |
 |---|---|
-| Training Atlas | [Selected-day detail and browser history](training-atlas.md) |
-| Kanso | [Mobile database editing and return context](kanso.md) |
+| Training Atlas | [Daily navigation and complete note writing](products/atlas/v08/iteration-67/README.md) |
+| Kanso | [Earlier prose and direct tag authoring](products/kanso/v08/iteration-68/README.md) |
 | Markword | [Document discovery and concise export](markword.md) |
 | Course Hub | [A usable home and working lesson entry](coursehub.md) |
 | System Design | [Readable controls and diagram playback](system-design.md) |

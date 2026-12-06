@@ -1,6 +1,27 @@
 # v0.8 review and iteration record
 
-## Latest independent UI observations: daily61 and ordinary62
+## Latest independent UI observations: ordinary71, Kanso72 and Atlas73
+
+| Frozen input actually operated | Score | Daily adoption | World-class |
+| --- | ---: | --- | --- |
+| [Kanso actual integrated68](kanso-cold-72/sealed-ui-verdict.md) |93/100|Yes|Conditional|
+| [Training Atlas actual integrated67](atlas-cold-73/ui-verdict.frozen.md) |84/100|Yes|No|
+| [Stillwork38](ordinary-cold-71/REVIEW.md) |96/100|Yes|Conditional|
+| [頁邊 bookshop2](ordinary-cold-71/REVIEW.md) |99/100|Yes|Yes|
+| [MANRI5](ordinary-cold-71/REVIEW.md) |93/100|Yes|Conditional|
+
+Three separate reviewers began without conversation history. Each operated the frozen interface with complete native records, normal and enlarged desktop/phone views, offline reopening and fresh native transfer. UI judgments were sealed before reading the shipping skill, prior reports or nine competitors.
+
+All three choose Productive UI as their default design-engineer workflow for working products. All answer No to uninstalling all nine alternatives. Ordinary71 accepts the bookshop as world-class and treats reliable novice success as conditional on product scope and a complete improvement loop. Kanso72 judges autonomous improvement executable and novice world-class output Conditional. Atlas73 finds the autonomous workflow executable, with the current operated Atlas result below its world-class threshold.
+
+[Ordinary71 complete assessment](ordinary-cold-71/REVIEW.md) · [Kanso72 complete assessment](kanso-cold-72/phase2-assessment.md) · [Atlas73 skill assessment](atlas-cold-73/skill-verdict.md)
+
+The exact remaining deductions are attached to their observations. Stillwork38 lacks document Redo and its narrow enlarged header collides. Bookshop2 places the collection date after a long enlarged customer name. MANRI5 retains delivery, gallery and short-screen composition friction. Kanso68 loses search-list context and gives competing controls equal weight. Atlas67 retains localized enlarged brand/date/RPE collisions, an oversized empty wearable area and four nested food-version changes on a note-only save.
+
+Stillwork39/40 repairs document Redo and the narrow header; bookshop3 reorders the complete collection identity on phones. [The implemented changes and81 matched checks](ordinary-layout-75/README.md) and [26 document-history checks](stillwork-redo-74/README.md) have separate evidence. These changed inputs receive no substituted independent score.
+
+## Earlier independent observations: daily61 and ordinary62
+
 
 | Frozen input actually operated | Score | Daily adoption | World-class |
 | --- | ---: | --- | --- |

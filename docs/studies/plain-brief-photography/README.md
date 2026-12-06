@@ -2,9 +2,13 @@
 
 A complete static website for a fictional independent studio in Tainan. The site serves portrait, family and personal-brand photography clients. Open [index.html](index.html) to use it.
 
-## Current refinement 4
+## Current refinement 5
 
-The current canonical site includes participant-aware package quotes, import feedback beside its action and a complete mobile inquiry summary. The matched replay passes74 groups; the subsequent independent review gives94/100, daily adoption Yes and world-class Conditional. [Exact refinement and replay](../../reviews/v08/manri-refinement-60/README.md) · [Sealed independent judgment](../../reviews/v08/ordinary-cold-62/photography-ui-verdict-sealed.md).
+The current site uses a family-led photographic sequence, a naturally wrapping enlarged-text hero and retained service row headings. The complete same-data replay passes 146 comparisons and eight affected-surface audits. [Refinement and original comparison](../../reviews/v08/manri-evolution-69/README.md). The frozen refinement-4 judgment below retains its original score.
+
+## Earlier refinement 4
+
+Refinement 4 introduced participant-aware package quotes, import feedback beside its action and a complete mobile inquiry summary. The matched replay passes74 groups; the subsequent independent review gives94/100, daily adoption Yes and world-class Conditional. [Exact refinement and replay](../../reviews/v08/manri-refinement-60/README.md) · [Sealed independent judgment](../../reviews/v08/ordinary-cold-62/photography-ui-verdict-sealed.md).
 
 ## Use the site
 

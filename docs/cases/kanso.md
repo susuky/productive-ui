@@ -1,5 +1,11 @@
 # Kanso: edit a record and keep your place
 
+## Current deployed evolution 68
+
+Earlier prose, readable notebook context and direct tag authoring; 62% more visible editor height on a short phone at 2× text. [Current matched views and deployment](products/kanso/v08/iteration-68/README.md).
+
+## Earlier study
+
 [Open the matched comparison](index.html?case=kanso&view=phone&mode=compare)
 
 ## The existing product

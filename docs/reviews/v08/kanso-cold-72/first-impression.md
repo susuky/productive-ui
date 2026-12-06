@@ -1,0 +1,3 @@
+First impressions sealed before importing into the final build.
+
+Distribution: .artifacts/kanso-evolution-68/dist-integrated-actual. Observed at 1440x1000 and 390x844. Quiet white canvas, restrained dark-green accent, precise left navigation, obvious primary writing action. One attractive welcome heading and spacious composition make starting approachable. Filters are visible before content exists; All notes, Explore, All notebooks, and Organize introduce vocabulary early. Mobile retains an obvious writing action and shifts navigation to a compact bottom bar. Settings is visible at bottom left on desktop. No score yet.

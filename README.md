@@ -53,10 +53,10 @@ A separate fresh builder created [MANRI, a photography studio](https://susuky.gi
 
 | Product | Current implemented gain | Inspect |
 | --- | --- | --- |
-| Training Atlas | Final11 is deployed: direct meal totals, complete notes, and the first full meal 132px earlier on a short phone. Enlarged training inputs move up 153px without shrinking. All 25 native records remain intact. | [Matched views, complete native data and deployment](docs/cases/products/atlas/v08/iteration-51/README.md) |
-| Kanso | Integrated59 is deployed: continuous reading, exact literal/native/HTML clipboard, matching search excerpts and explicit creation scope. Complete native note records and child-page links survive transfer. | [Matched views, failures and deployment](docs/cases/products/kanso/v08/iteration-59/README.md) |
+| Training Atlas | Evolution67 is deployed: four daily destinations, full session/meal writing with Save in reach, complete enlarged dates and truthful pending state. Actual integration passes 90 affected tests. | [Matched views, complete native data and deployment](docs/cases/products/atlas/v08/iteration-67/README.md) |
+| Kanso | Evolution68 is deployed: earlier prose, a readable notebook index and direct tag editing. On a short phone with 2× text, visible editor height grows 62%; complete native work survives offline restart and transfer. | [Matched views, failures and deployment](docs/cases/products/kanso/v08/iteration-68/README.md) |
 | Squoosh | A transparent PNG opens as lossless WebP and downloads at 7,544 bytes with its complete alpha plane preserved. Explicit codec preferences take precedence. Earlier control, stale-download and recovery checks remain available. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 399 paired views](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 414 paired views](https://susuky.github.io/productive-ui/cases/) |
 
 The records include source changes, real browser actions, failed probes, downloads where relevant and the exact comparison conditions. Atlas and Kanso use fictional accounts for public evidence; their normal deployments retain the existing user data.
 
@@ -85,6 +85,8 @@ The core skill loads decision-specific chapters as needed: art direction, typogr
 | Apply current browser guidance | [Platform workflow](skills/productive-ui/references/platforms.md) → official guidance search/retrieval when the implementation needs it. |
 
 ## Comparison and independent judgment
+
+Latest sealed product judgments: **Stillwork38 96, bookshop2 99, MANRI5 93, Kanso68 93, Atlas67 84**. All five receive daily adoption; bookshop2 receives Yes for world-class. The three fresh reviewers choose Productive UI as a default workflow and answer No to uninstalling all nine alternatives. Their complete deductions drive the subsequent implementation; scores stay with the frozen inputs.
 
 The original benchmark registered **11 arms × 3 attempts**: Productive UI, a no-skill baseline and all nine listed alternatives. It retains 30 outputs and three Stitch dependency-unavailable attempts. Every arm uses the same task and evaluator; later retries and refinements have separate records.
 
