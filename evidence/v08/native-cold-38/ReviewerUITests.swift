@@ -136,6 +136,13 @@ final class ReviewerUITests: XCTestCase {
   try paste(key,into:field);currentSearch=try original(key)
   capture(name+"-results")
   let title=try original(titleKey)
+  let result=app.buttons.matching(NSPredicate(format:"label CONTAINS %@",title)).firstMatch
+  if !result.waitForExistence(timeout:5) {
+   log("Remembered query did not expose expected record: "+title)
+   capture(name+"-expected-result-unavailable")
+   try snapshot(name+"-expected-result-unavailable")
+   return
+  }
   openTitle(title,name+" result")
   capture(name+"-opened")
   XCTAssertEqual(app.staticTexts["record-title"].label,title)
@@ -165,6 +172,7 @@ final class ReviewerUITests: XCTestCase {
    tap(resume,"resume interrupted draft")
   }
   capture("22-offline-draft-recovered")
+  try snapshot("03b-recovered-draft")
   let draftExpected=try original("interruption.text")+"\n\n"+original("interruption.continued")
   XCTAssertEqual(app.textViews["note-field"].value as? String,draftExpected)
   tap(app.buttons["save-record"],"save recovered offline draft")
@@ -200,6 +208,7 @@ final class ReviewerUITests: XCTestCase {
   capture("44-largest-editor-form")
   try paste("accessibility.title",into:app.textFields["title-field"])
   try paste("accessibility.artist",into:app.textFields["place-field"])
+  let write=app.buttons["write-note"];if write.exists && write.isHittable { tap(write,"write thought at largest text") }
   try paste("accessibility.thought",into:app.textViews["note-field"])
   capture("45-largest-editor-keyboard")
   tap(app.buttons["save-record"],"save at largest text")

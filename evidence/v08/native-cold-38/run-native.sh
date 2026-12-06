@@ -38,6 +38,11 @@ cp "$ORIGINALS" "$RUNTIME/docs/studies/plain-brief-native/refinement-2/inputs.js
 cp "$ORIGINALS" "$OUT/inputs.json"
 SIM="$(xcrun simctl create AfterlightIndependentReview com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro com.apple.CoreSimulator.SimRuntime.iOS-26-5)"
 printf '%s\n' "$SIM" > "$OUT/simulator-id.txt"
+/usr/bin/python3 -V > "$OUT/controller-runtime.log" 2>&1
+export NC22_ROOT="$RUNTIME" NC22_OUT="$OUT" NC22_SIM="$SIM"
+/usr/bin/python3 -u "$KIT/controller.py" > "$OUT/controller.log" 2>&1 &
+HOST_PID=$!
+curl --retry 120 --retry-connrefused --retry-delay 1 --max-time 2 --retry-max-time 120 -fsS http://127.0.0.1:8766/health > "$OUT/controller-health.json"
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool NO
 xcrun simctl boot "$SIM"
 xcrun simctl bootstatus "$SIM" -b > "$OUT/boot.log" 2>&1
@@ -48,10 +53,6 @@ PRODUCTS="$BUILD/Build/Products/Debug-iphonesimulator"
 mv "$PRODUCTS/Afterlight.app" "$PRODUCTS/Afterlight.source-build.app"
 ditto "$RUNTIME/frozen/Afterlight.app" "$PRODUCTS/Afterlight.app"
 xcrun simctl install "$SIM" "$PRODUCTS/Afterlight.app"
-export NC22_ROOT="$RUNTIME" NC22_OUT="$OUT" NC22_SIM="$SIM"
-python3 -u "$KIT/controller.py" > "$OUT/controller.log" 2>&1 &
-HOST_PID=$!
-curl --retry 15 --retry-connrefused --retry-delay 1 --max-time 2 --retry-max-time 20 -fsS http://127.0.0.1:8766/health > "$OUT/controller-health.json"
 set +e
 xcodebuild test-without-building -project "$SOURCE/project/Afterlight.xcodeproj" -scheme Afterlight -destination "platform=iOS Simulator,id=$SIM" -derivedDataPath "$BUILD" -parallel-testing-enabled NO "-only-testing:${AFTERLIGHT_REVIEW_TEST_SELECTOR:-AfterlightUITests/ReviewerUITests}" -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 1200 -resultBundlePath "$OUT/Review.xcresult" CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=YES > "$OUT/test.log" 2>&1
 RESULT=$?
