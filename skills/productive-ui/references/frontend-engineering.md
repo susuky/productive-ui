@@ -6,6 +6,8 @@ Inspect the package manifest, lockfile, start/build commands, route tree, shared
 
 For a new app, choose the simplest supported runtime that serves its actual interactions. Establish one complete path with realistic content, working navigation, and persistence before multiplying screens. For an existing app, extend a functioning neighboring flow. Change a library or architecture when the observed failure requires it.
 
+Reuse the existing preview and installed dependencies. Isolate mutable test data; keep a small source preimage for the files you change. Share unchanged media and dependency directories instead of copying whole repositories, uploads or build trees into every run. Keep one useful build per active direction. When a run finishes, close its browser and temporary services, retain the original native data, decisive before/after views, source changes and results, then remove its disposable profiles, caches and intermediate runtime copies. Check available disk space against the project’s stated budget before a large build or capture.
+
 ## Give each value one owner
 
 | Value | Default owner | Implementation decision |
