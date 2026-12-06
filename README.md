@@ -89,9 +89,9 @@ Fresh reviewers operate the result before reading its implementation rationale. 
 
 [Read the complete review register](docs/reviews/v08/README.md)
 
-The [three release31 independent generations](docs/arena/release31/README.md) score10/11,11/11 and11/11 on their first outputs. Trial1’s feedback-informed repair is recorded separately at11/11. Every original completed output was replayed with the same evaluator; original scores and visual judgments remain.
+The [three release31 independent generations](docs/arena/release31/README.md) score 10/11, 11/11 and 11/11 on their first outputs. Trial1’s feedback-informed repair is recorded separately at 11/11. Every original completed output was replayed with the same evaluator; original scores and visual judgments remain.
 
-The subsequent [anonymous visual review36](docs/reviews/v08/visual-cold-36/README.md) ranks the three new Productive UI first outputs **first of11 groups at81.75/100**; the next group scores76.47. The reviewer inspected all66 desktop/phone images and sealed its judgment before identities were revealed. All original outputs, scores and the separate first-output behavior failures remain visible.
+The subsequent [anonymous visual review36](docs/reviews/v08/visual-cold-36/README.md) ranks the three new Productive UI first outputs **first of 11 groups at 81.75/100**; the next group scores 76.47. The reviewer inspected all 66 desktop/phone images and sealed its judgment before identities were revealed. All original outputs, scores and the separate first-output behavior failures remain visible.
 
 [New installed capabilities and operated evidence](docs/reviews/v08/skill-breadth-35/HANDOFF.md) cover source-backed visual acceptance, edit hooks, brand/media production, searchable stack guidance, additional native diagram models and broader Apple guidance.
 
