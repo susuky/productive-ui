@@ -95,7 +95,7 @@ async function chooseScene(page, scene) {
   const selector = '[data-scene="' + scene + '"]:visible';
   if (!(await page.locator(selector).count())) {
     if (await page.locator('#back-notes').isVisible()) await page.locator('#back-notes').click();
-    await page.getByLabel('Choose workspace', {exact:true}).click();
+    await page.locator('.scene-picker > summary').click();
   }
   await page.locator(selector).click();
 }
@@ -191,7 +191,7 @@ try {
       assert.equal(await page.locator('[data-ticket]').count(),0);
       await visible(page,'#inbox-start-form [name=name]');
       for(const [key,value] of Object.entries({name,email:'lea@example.test',subject,body:original}))await page.locator('#inbox-start-form [name='+key+']').fill(value);
-      await page.getByRole('button',{name:'Save conversation',exact:true}).click();
+      await page.locator('#inbox-start-form').getByRole('button',{name:'Save',exact:true}).click();
       await conversationAction(page, '#edit-conversation');
       assert.equal(await page.locator('#conversation-form [name=body]').inputValue(),original);
       await page.getByRole('button',{name:'Cancel',exact:true}).click();
@@ -210,9 +210,9 @@ try {
     }finally{if(second)await second.context.close();await context.close();}
   });
 
-  await test('empty documents: default entry, both create controls and native reload',async()=>{
+  await test('documents: empty entry, subsequent creation and native reload',async()=>{
     const original={title:'First document / 初次記錄 / 最初の記録',body:'  港邊 field_2026-12-12_notes\n\nCafé Léa — 62.5 kg / 1.75 L.\n\nこの空白段落も、そのまま保存する。  \n'};
-    for(const [width,height,control] of [[1440,900,'#new-note'],[1440,900,'#empty-new-note'],[390,844,'#new-note']]){
+    for(const [width,height,control] of [[1440,900,'#empty-new-note'],[390,844,'#empty-new-note']]){
       const {context,page}=await session({width,height},false,width<=760);
       try{
         await page.goto(new URL('demo/?scene=editor&mode=after',baseURL).href,{waitUntil:'load'});
@@ -232,6 +232,20 @@ try {
         const secondDownload=await secondEvent,second=JSON.parse(await readDownload(secondDownload));
         await secondDownload.saveAs(resolve(output,'assets','first-document-'+width+'-'+control.slice(1)+'-reopened.json'));
         assert.deepEqual(second.notes,first.notes);await noOverflow(page);
+        if(await page.locator('#back-notes').isVisible())await page.locator('#back-notes').click();
+        await page.locator('#new-note').click();await visible(page,'#note-body');
+        const next={title:'Second document / Continuation',body:original.body+'\nA separate saved record.'};
+        await page.locator('#note-title').fill(next.title);await page.locator('#note-body').fill(next.body);await page.locator('#save-note').click();
+        await page.reload({waitUntil:'load'});await visible(page,'#note-body');
+        assert.equal(await page.locator('#note-title').inputValue(),next.title);assert.equal(await page.locator('#note-body').inputValue(),next.body);
+        await page.getByLabel('Document actions',{exact:true}).click();
+        const nextEvent=page.waitForEvent('download');await page.locator('#export-notes').click();
+        const nextDownload=await nextEvent,nextPayload=JSON.parse(await readDownload(nextDownload));
+        await nextDownload.saveAs(resolve(output,'assets','two-documents-'+width+'.json'));
+        assert.equal(nextPayload.notes.length,2);
+        assert.deepEqual(nextPayload.notes.find(n=>n.id===first.notes[0].id),first.notes[0]);
+        const added=nextPayload.notes.find(n=>n.id!==first.notes[0].id);
+        assert.equal(added.title,next.title);assert.equal(added.body,next.body);await noOverflow(page);
       }finally{await context.close();}
     }
   });
