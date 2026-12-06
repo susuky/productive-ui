@@ -26,7 +26,7 @@ export function selectDesign(options = {}) {
   const marker = "data-pui-design-selected";
   const markerValue = "active";
   let selected = null, hovered = null, oldMarker = null, previewStyle = null;
-  let phase = "picking", selection = null, previewId = null, decision = null, disposed = false;
+  let phase = "picking", selection = null, previewId = null, decision = null, disposed = false, applyError = null;
   const host = document.createElement("div");
   host.dataset.puiDesignOverlay = "";
   host.style.cssText = "all:initial!important;position:fixed!important;right:12px!important;bottom:12px!important;z-index:2147483647!important;max-width:calc(100vw - 24px)!important;";
@@ -68,7 +68,7 @@ export function selectDesign(options = {}) {
   for (const variant of variants) buttons.set(variant.id, button(variant.label, () => preview(variant.id), choices));
   const parentButton = button("Parent", () => selectParent(), actions);
   const pickButton = button("Pick again", () => pickAgain(), actions);
-  button("Cancel", () => cancel(), actions, "cancel");
+  const closeButton = button("Cancel", () => phase === "applied" ? dispose() : cancel(), actions, "cancel");
   const acceptButton = button("Accept", () => accept(), actions, "accept");
 
   function localSelector(element) {
@@ -122,7 +122,12 @@ export function selectDesign(options = {}) {
                                   width: box.width + "px", height: box.height + "px" });
   }
   function refresh() {
+    for (const b of shadow.querySelectorAll("button")) b.disabled = false;
+    closeButton.textContent = phase === "applied" ? "Close" : "Cancel";
     status.textContent = phase === "picking" ? "Click an element. Tab + Enter also selects." :
+      phase === "applying" ? "Applying source…" :
+      phase === "applied" ? "Applied to source · " + decision.source.files.join(", ") :
+      applyError ? applyError :
       phase === "accepted" ? "Accepted: " + variants.find(v => v.id === previewId).label + " · " + selection.selector :
       selection.selector;
     status.title = selection?.selector || "";
@@ -131,7 +136,9 @@ export function selectDesign(options = {}) {
     for (const [id, b] of buttons) { b.disabled = !selected; b.setAttribute("aria-pressed", String(id === previewId)); }
     parentButton.disabled = !selected || !(selected.parentElement || selected.getRootNode().host);
     pickButton.disabled = !selected;
-    acceptButton.disabled = !previewId;
+    acceptButton.disabled = !previewId || phase === "applying" || phase === "applied";
+    if (phase === "applying") for (const b of shadow.querySelectorAll("button")) b.disabled = true;
+    if (phase === "applied") { for (const b of shadow.querySelectorAll("button")) b.disabled = true; closeButton.disabled = false; }
     draw(selected || hovered);
   }
   function removePreview() {
@@ -166,7 +173,7 @@ export function selectDesign(options = {}) {
     previewStyle.textContent = variant.css.replaceAll("$target", previewSelector);
     const root = selected.getRootNode();
     (root instanceof ShadowRoot ? root : document.head || document.documentElement).append(previewStyle);
-    previewId = id; decision = null; phase = "preview";
+    previewId = id; decision = null; applyError = null; phase = "preview";
     refresh(); requestAnimationFrame(() => draw(selected));
     return getState();
   }
@@ -190,7 +197,18 @@ export function selectDesign(options = {}) {
     const variant = variants.find(v => v.id === previewId);
     decision = { action: "accepted", at: new Date().toISOString(), selection, variant: { ...variant },
                  previewBounds: describe(selected).bounds };
-    phase = "accepted"; refresh(); return JSON.parse(JSON.stringify(decision));
+    phase = "accepted"; applyError = null;
+    if (options.sourceBinding) {
+      phase = "applying"; refresh();
+      return window[options.sourceBinding](decision).then(result => {
+        decision.source = result; phase = "applied"; refresh();
+        return JSON.parse(JSON.stringify(decision));
+      }).catch(error => {
+        applyError = error.message; phase = "preview"; refresh();
+        return {action: "source-error", error: applyError};
+      });
+    }
+    refresh(); return JSON.parse(JSON.stringify(decision));
   }
   function getState() {
     return JSON.parse(JSON.stringify({ phase, selection, previewId, decision,
