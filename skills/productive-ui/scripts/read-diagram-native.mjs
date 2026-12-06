@@ -151,7 +151,58 @@ try {
       model = blank(); model.native_type = diagram.type;
       const rendered = await M.render('puiNativeDiagram', req.source_text);
       svg = await installSvg(rendered.svg);
-      if (!diagram.type.startsWith('flowchart') || !diagram.db.getVertices || !diagram.db.getEdges || !diagram.db.getSubGraphs) {
+      if (diagram.type === 'sequence' && diagram.db.getActors && diagram.db.getMessages) {
+        const db = diagram.db;
+        const clone = value => JSON.parse(JSON.stringify(value, (key, item) => item instanceof Map ? Object.fromEntries(item) : item));
+        const types = Object.fromEntries(Object.entries(db.LINETYPE).map(([key, value]) => [value, key]));
+        model.sequence = {
+          participants: [...db.getActors()].map(([id, actor]) => ({id, native_record: clone(actor)})),
+          events: db.getMessages().map((event, index) => ({index, kind: types[event.type] || String(event.type), native_record: clone(event)})),
+          boxes: clone(db.getBoxes()), created: clone(db.getCreatedActors()), destroyed: clone(db.getDestroyedActors()),
+          sequence_numbers: db.showSequenceNumbers(), title: db.getDiagramTitle(), description: db.getAccDescription()
+        };
+        model.nodes = model.sequence.participants.map(({id, native_record}) => ({
+          id, id_origin: 'source', label: native_record.description || native_record.name || id,
+          label_provenance: 'native-parser', source_record: native_record, visible: true
+        }));
+        model.edges = model.sequence.events.filter(e => typeof e.native_record.from === 'string' && typeof e.native_record.to === 'string' && e.kind !== 'NOTE')
+          .map(e => ({id: 'event:' + e.index, id_origin: 'sequence-order', source: e.native_record.from,
+            target: e.native_record.to, label: e.native_record.message || '', native_type: e.kind,
+            source_record: e.native_record, visible: true}));
+        output.diagnostics.push({code:'sequence-geometry-manual', message:'Official ordered participants/events are extracted. Actor/lifeline/message geometry needs visual inspection of the native SVG.'});
+      } else if ((diagram.type === 'er' || diagram.type.startsWith('state')) && diagram.db.getData) {
+        const db = diagram.db;
+        const clone = value => JSON.parse(JSON.stringify(value, (key, item) => item instanceof Map ? Object.fromEntries(item) : item));
+        const native = db.getData();
+        if (diagram.type === 'er') model.entity_relationship = {
+          entities: clone(db.getEntities()), relationships: clone(db.getRelationships()), groups: clone(db.getSubGraphs()), direction: db.getDirection()
+        };
+        else model.state_machine = {document: clone(db.getRootDocV2()), states: clone(db.getStates()), relations: clone(db.getRelations()), links: clone(db.getLinks())};
+        model.native_layout_model = clone(native);
+        for (const value of native.nodes) {
+          const record = {id:value.id, id_origin:'native-model', label:Array.isArray(value.label) ? value.label.join('\n') : (value.label || value.id),
+            parent_id:value.parentId || null, source_record:clone(value), visible:true, label_provenance:'native-parser'};
+          (value.isGroup ? model.groups : model.nodes).push(record);
+        }
+        for (const value of native.edges) model.edges.push({id:value.id, id_origin:'native-model', source:value.start, target:value.end,
+          label:value.label || '', source_record:clone(value), visible:true});
+        for (const group of model.groups) group.children = [...model.groups, ...model.nodes].filter(n => n.parent_id === group.id).map(n => n.id);
+        for (const n of [...model.nodes, ...model.groups]) {
+          const element = document.getElementById(n.source_record.domId) || document.getElementById('puiNativeDiagram-' + n.source_record.domId) || document.getElementById(n.id) || document.getElementById('puiNativeDiagram-' + n.id);
+          n.rendered_bounds = bounds(element?.querySelector('.basic, .label-container, rect, polygon, ellipse, circle, path'));
+          n.rendered_label_bounds = bounds(element?.querySelector('.label'));
+        }
+        for (const e of model.edges) {
+          const element = elementByAttribute('[data-edge]', 'data-id', e.id) || document.getElementById(e.id);
+          e.rendered_route = route(element);
+          const label = elementByAttribute('g.label[data-id]', 'data-id', e.id);
+          if (e.label) model.labels.push({id:e.id+':label',id_origin:'projection',owner_id:e.id,label:e.label,rendered_bounds:bounds(label),visible:true});
+        }
+      } else if (diagram.db.getQuadrantData) {
+        model.quadrant = JSON.parse(JSON.stringify(diagram.db.getQuadrantData()));
+        model.semantic_coverage = {status:'native-render-model', note:'Includes native point positions, axis labels, quadrant labels and title. Literal normalized coordinates remain in source_text.'};
+        output.diagnostics.push({code:'quadrant-geometry-manual',message:'Native quadrant rendering model is retained. Inspect labels and points at publication size.'});
+      } else if (!diagram.type.startsWith('flowchart') || !diagram.db.getVertices || !diagram.db.getEdges || !diagram.db.getSubGraphs) {
         output.status = 'unsupported';
         output.diagnostics.push({code: 'unsupported-mermaid-model', message: 'Native parser accepted ' + diagram.type + '; semantic projection currently supports flowcharts. Source and native SVG are retained.'});
       } else {
@@ -248,7 +299,8 @@ try {
     }
     if (model) {
       model.semantic_status = output.status;
-      model.native_svg = svg.outerHTML;
+      model.native_svg = new XMLSerializer().serializeToString(svg);
+      model.native_svg_serialization = "XMLSerializer applied to the rendered native SVG DOM";
       model.geometry_provenance = req.format === 'excalidraw' ? 'official native bounds plus actual Chromium SVG text' : 'actual Chromium native SVG';
       output.pages.push(model);
     }

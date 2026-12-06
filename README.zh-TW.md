@@ -91,6 +91,10 @@ Fresh-context reviewer 先操作成品，再讀實作說明。原始分數與扣
 
 [完整獨立評審紀錄](docs/reviews/v08/README.md)
 
+[第36輪匿名視覺評審](docs/reviews/v08/visual-cold-36/README.md) 將新版 Productive UI 的三份首次輸出評為 **11組第一名，81.75/100**；第二名76.47。評審看完66張桌面／手機原圖，封存判斷後才揭露身分。首次行為測試32/33與另列的修正結果、歷史評分完整保留。
+
+[新版能力與實際操作紀錄](docs/reviews/v08/skill-breadth-35/HANDOFF.md) 包含選擇後寫回原始碼、自動編輯檢查、品牌素材製作、樣式與框架檢索、更多原生圖表，以及更完整的Apple指引。
+
 ## 搜尋與 AI 發現性
 
 公開網站提供初始 HTML、明確產品身分、安裝方法、原始證據、各頁 canonical／社群 metadata、結構化資料與 sitemap。正式 HTTP 回應和實際搜尋觀察分開記錄。

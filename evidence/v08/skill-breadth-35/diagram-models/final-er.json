@@ -1,0 +1,2396 @@
+{
+  "format": "productive-ui.diagram.v1",
+  "source": "/home/nvidia/ping/productive-ui/evidence/v08/skill-breadth-35/diagram-models/er.mmd",
+  "container": "mermaid",
+  "source_text": "erDiagram\n    READER ||--o{ RESERVATION : makes\n    EDITION ||--o{ RESERVATION : contains\n    READER {\n      string reader_id PK \"Original reader ID\"\n      string name \"Élodie / 讀者\"\n    }\n    RESERVATION {\n      string id PK\n      string reader_id FK\n      int copies \"24 copies\"\n    }\n    EDITION {\n      string edition_id PK\n      string title\n    }\n",
+  "status": "complete",
+  "available_pages": [
+    {
+      "index": 0,
+      "id": null,
+      "name": null
+    }
+  ],
+  "pages": [
+    {
+      "index": 0,
+      "id": null,
+      "name": null,
+      "nodes": [
+        {
+          "id": "entity-READER-0",
+          "id_origin": "native-model",
+          "label": "READER",
+          "parent_id": null,
+          "source_record": {
+            "id": "entity-READER-0",
+            "placementId": "READER",
+            "label": "READER",
+            "attributes": [
+              {
+                "type": "string",
+                "name": "reader_id",
+                "keys": [
+                  "PK"
+                ],
+                "comment": "Original reader ID"
+              },
+              {
+                "type": "string",
+                "name": "name",
+                "comment": "Élodie / 讀者",
+                "keys": []
+              }
+            ],
+            "alias": "",
+            "shape": "erBox",
+            "look": "classic",
+            "cssClasses": "default",
+            "cssStyles": [],
+            "labelType": "markdown",
+            "cssCompiledStyles": [],
+            "colorIndex": 0,
+            "isGroup": false
+          },
+          "visible": true,
+          "label_provenance": "native-parser",
+          "rendered_bounds": {
+            "x": 12,
+            "y": 12,
+            "width": 322.578125,
+            "height": 119.25
+          },
+          "rendered_label_bounds": {
+            "x": 144.109375,
+            "y": 21.375,
+            "width": 58.359375,
+            "height": 21
+          }
+        },
+        {
+          "id": "entity-RESERVATION-1",
+          "id_origin": "native-model",
+          "label": "RESERVATION",
+          "parent_id": null,
+          "source_record": {
+            "id": "entity-RESERVATION-1",
+            "placementId": "RESERVATION",
+            "label": "RESERVATION",
+            "attributes": [
+              {
+                "type": "string",
+                "name": "id",
+                "keys": [
+                  "PK"
+                ],
+                "comment": ""
+              },
+              {
+                "type": "string",
+                "name": "reader_id",
+                "keys": [
+                  "FK"
+                ],
+                "comment": ""
+              },
+              {
+                "type": "int",
+                "name": "copies",
+                "comment": "24 copies",
+                "keys": []
+              }
+            ],
+            "alias": "",
+            "shape": "erBox",
+            "look": "classic",
+            "cssClasses": "default",
+            "cssStyles": [],
+            "labelType": "markdown",
+            "cssCompiledStyles": [],
+            "colorIndex": 1,
+            "isGroup": false
+          },
+          "visible": true,
+          "label_provenance": "native-parser",
+          "rendered_bounds": {
+            "x": 184.890625,
+            "y": 232.25,
+            "width": 272.015625,
+            "height": 159
+          },
+          "rendered_label_bounds": {
+            "x": 271.8828125,
+            "y": 241.625,
+            "width": 98.03125,
+            "height": 21
+          }
+        },
+        {
+          "id": "entity-EDITION-2",
+          "id_origin": "native-model",
+          "label": "EDITION",
+          "parent_id": null,
+          "source_record": {
+            "id": "entity-EDITION-2",
+            "placementId": "EDITION",
+            "label": "EDITION",
+            "attributes": [
+              {
+                "type": "string",
+                "name": "edition_id",
+                "keys": [
+                  "PK"
+                ],
+                "comment": ""
+              },
+              {
+                "type": "string",
+                "name": "title",
+                "keys": [],
+                "comment": ""
+              }
+            ],
+            "alias": "",
+            "shape": "erBox",
+            "look": "classic",
+            "cssClasses": "default",
+            "cssStyles": [],
+            "labelType": "markdown",
+            "cssCompiledStyles": [],
+            "colorIndex": 2,
+            "isGroup": false
+          },
+          "visible": true,
+          "label_provenance": "native-parser",
+          "rendered_bounds": {
+            "x": 374.578125,
+            "y": 12,
+            "width": 187.859375,
+            "height": 119.25
+          },
+          "rendered_label_bounds": {
+            "x": 440.1171875,
+            "y": 21.375,
+            "width": 56.78125,
+            "height": 21
+          }
+        }
+      ],
+      "groups": [],
+      "edges": [
+        {
+          "id": "id_entity-READER-0_entity-RESERVATION-1_0",
+          "id_origin": "native-model",
+          "source": "entity-READER-0",
+          "target": "entity-RESERVATION-1",
+          "label": "makes",
+          "source_record": {
+            "id": "id_entity-READER-0_entity-RESERVATION-1_0",
+            "type": "normal",
+            "curve": "basis",
+            "start": "entity-READER-0",
+            "end": "entity-RESERVATION-1",
+            "label": "makes",
+            "labelpos": "c",
+            "thickness": "normal",
+            "classes": "relationshipLine",
+            "arrowTypeStart": "only_one",
+            "arrowTypeEnd": "zero_or_more",
+            "pattern": "solid",
+            "look": "classic",
+            "labelType": "markdown"
+          },
+          "visible": true,
+          "rendered_route": {
+            "points": [
+              {
+                "x": 169.2890625,
+                "y": 127.25
+              },
+              {
+                "x": 169.2890625,
+                "y": 129.24285888671875
+              },
+              {
+                "x": 169.2890625,
+                "y": 131.2357177734375
+              },
+              {
+                "x": 169.2890625,
+                "y": 133.22857666015625
+              },
+              {
+                "x": 169.2890625,
+                "y": 135.221435546875
+              },
+              {
+                "x": 169.2890625,
+                "y": 137.2142791748047
+              },
+              {
+                "x": 169.2890625,
+                "y": 139.20713806152344
+              },
+              {
+                "x": 169.2890625,
+                "y": 141.1999969482422
+              },
+              {
+                "x": 169.2890625,
+                "y": 143.19284057617188
+              },
+              {
+                "x": 169.2890625,
+                "y": 145.18569946289062
+              },
+              {
+                "x": 169.2890625,
+                "y": 147.17855834960938
+              },
+              {
+                "x": 169.2890625,
+                "y": 149.17141723632812
+              },
+              {
+                "x": 169.2890625,
+                "y": 151.16427612304688
+              },
+              {
+                "x": 169.2890625,
+                "y": 153.15713500976562
+              },
+              {
+                "x": 169.2890625,
+                "y": 155.14999389648438
+              },
+              {
+                "x": 169.2890625,
+                "y": 157.14285278320312
+              },
+              {
+                "x": 169.2890625,
+                "y": 159.1356964111328
+              },
+              {
+                "x": 169.2890625,
+                "y": 161.12855529785156
+              },
+              {
+                "x": 169.2890625,
+                "y": 163.1214141845703
+              },
+              {
+                "x": 169.2890625,
+                "y": 165.11427307128906
+              },
+              {
+                "x": 169.2890625,
+                "y": 167.1071319580078
+              },
+              {
+                "x": 169.2890625,
+                "y": 169.0999755859375
+              },
+              {
+                "x": 169.2890625,
+                "y": 171.09283447265625
+              },
+              {
+                "x": 169.2890625,
+                "y": 173.085693359375
+              },
+              {
+                "x": 169.2890625,
+                "y": 175.07855224609375
+              },
+              {
+                "x": 169.2890625,
+                "y": 177.0714111328125
+              },
+              {
+                "x": 169.2890625,
+                "y": 179.06427001953125
+              },
+              {
+                "x": 169.2890625,
+                "y": 181.05712890625
+              },
+              {
+                "x": 169.2890625,
+                "y": 183.0499725341797
+              },
+              {
+                "x": 169.2890625,
+                "y": 185.04283142089844
+              },
+              {
+                "x": 169.2890625,
+                "y": 187.0356903076172
+              },
+              {
+                "x": 169.2890625,
+                "y": 189.02854919433594
+              },
+              {
+                "x": 169.2890625,
+                "y": 191.02139282226562
+              },
+              {
+                "x": 169.2890625,
+                "y": 193.01425170898438
+              },
+              {
+                "x": 169.2890625,
+                "y": 195.00711059570312
+              },
+              {
+                "x": 169.2890625,
+                "y": 196.99996948242188
+              },
+              {
+                "x": 169.2890625,
+                "y": 198.99282836914062
+              },
+              {
+                "x": 169.2890625,
+                "y": 200.98568725585938
+              },
+              {
+                "x": 169.4200439453125,
+                "y": 202.971923828125
+              },
+              {
+                "x": 169.96800231933594,
+                "y": 204.88182067871094
+              },
+              {
+                "x": 171.08975219726562,
+                "y": 206.51483154296875
+              },
+              {
+                "x": 172.7419891357422,
+                "y": 207.60848999023438
+              },
+              {
+                "x": 174.6587371826172,
+                "y": 208.1329803466797
+              },
+              {
+                "x": 176.6460418701172,
+                "y": 208.25
+              },
+              {
+                "x": 178.63888549804688,
+                "y": 208.25
+              },
+              {
+                "x": 180.63174438476562,
+                "y": 208.25
+              },
+              {
+                "x": 182.62460327148438,
+                "y": 208.25
+              },
+              {
+                "x": 184.61746215820312,
+                "y": 208.25
+              },
+              {
+                "x": 186.61032104492188,
+                "y": 208.25
+              },
+              {
+                "x": 188.60317993164062,
+                "y": 208.25
+              },
+              {
+                "x": 190.59603881835938,
+                "y": 208.25
+              },
+              {
+                "x": 192.58889770507812,
+                "y": 208.25
+              },
+              {
+                "x": 194.5817413330078,
+                "y": 208.25
+              },
+              {
+                "x": 196.57460021972656,
+                "y": 208.25
+              },
+              {
+                "x": 198.5674591064453,
+                "y": 208.25
+              },
+              {
+                "x": 200.560302734375,
+                "y": 208.25
+              },
+              {
+                "x": 202.55316162109375,
+                "y": 208.25
+              },
+              {
+                "x": 204.5460205078125,
+                "y": 208.25
+              },
+              {
+                "x": 206.53887939453125,
+                "y": 208.25
+              },
+              {
+                "x": 208.53173828125,
+                "y": 208.25
+              },
+              {
+                "x": 210.52459716796875,
+                "y": 208.25
+              },
+              {
+                "x": 212.5174560546875,
+                "y": 208.25
+              },
+              {
+                "x": 214.51031494140625,
+                "y": 208.25
+              },
+              {
+                "x": 216.503173828125,
+                "y": 208.25
+              },
+              {
+                "x": 218.4960174560547,
+                "y": 208.25
+              },
+              {
+                "x": 220.48887634277344,
+                "y": 208.25
+              },
+              {
+                "x": 222.4817352294922,
+                "y": 208.25
+              },
+              {
+                "x": 224.47459411621094,
+                "y": 208.25
+              },
+              {
+                "x": 226.4674530029297,
+                "y": 208.25
+              },
+              {
+                "x": 228.46029663085938,
+                "y": 208.25
+              },
+              {
+                "x": 230.45315551757812,
+                "y": 208.25
+              },
+              {
+                "x": 232.44601440429688,
+                "y": 208.25
+              },
+              {
+                "x": 234.43887329101562,
+                "y": 208.25
+              },
+              {
+                "x": 236.43173217773438,
+                "y": 208.25
+              },
+              {
+                "x": 238.42459106445312,
+                "y": 208.25
+              },
+              {
+                "x": 240.4174346923828,
+                "y": 208.25
+              },
+              {
+                "x": 242.41029357910156,
+                "y": 208.25
+              },
+              {
+                "x": 244.4031524658203,
+                "y": 208.25
+              },
+              {
+                "x": 246.39601135253906,
+                "y": 208.25
+              },
+              {
+                "x": 248.3888702392578,
+                "y": 208.25
+              },
+              {
+                "x": 250.38172912597656,
+                "y": 208.25
+              },
+              {
+                "x": 252.37457275390625,
+                "y": 208.25
+              },
+              {
+                "x": 254.367431640625,
+                "y": 208.25
+              },
+              {
+                "x": 256.36029052734375,
+                "y": 208.25
+              },
+              {
+                "x": 258.3531494140625,
+                "y": 208.25
+              },
+              {
+                "x": 260.34600830078125,
+                "y": 208.25
+              },
+              {
+                "x": 262.3388671875,
+                "y": 208.25
+              },
+              {
+                "x": 264.33172607421875,
+                "y": 208.25
+              },
+              {
+                "x": 266.3245849609375,
+                "y": 208.25
+              },
+              {
+                "x": 268.31732177734375,
+                "y": 208.25901794433594
+              },
+              {
+                "x": 270.29058837890625,
+                "y": 208.51344299316406
+              },
+              {
+                "x": 272.1356506347656,
+                "y": 209.24557495117188
+              },
+              {
+                "x": 273.60626220703125,
+                "y": 210.57142639160156
+              },
+              {
+                "x": 274.49212646484375,
+                "y": 212.34593200683594
+              },
+              {
+                "x": 274.8560485839844,
+                "y": 214.3010711669922
+              },
+              {
+                "x": 274.8958435058594,
+                "y": 216.29286193847656
+              },
+              {
+                "x": 274.8958435058594,
+                "y": 218.2857208251953
+              },
+              {
+                "x": 274.8958435058594,
+                "y": 220.27857971191406
+              },
+              {
+                "x": 274.8958435058594,
+                "y": 222.2714385986328
+              },
+              {
+                "x": 274.8958435058594,
+                "y": 224.2642822265625
+              },
+              {
+                "x": 274.8958435058594,
+                "y": 226.25714111328125
+              },
+              {
+                "x": 274.8958435058594,
+                "y": 228.25
+              }
+            ],
+            "native_length": 201.2784881591797,
+            "maximum_sample_spacing": 1.9928563184077197
+          }
+        },
+        {
+          "id": "id_entity-EDITION-2_entity-RESERVATION-1_1",
+          "id_origin": "native-model",
+          "source": "entity-EDITION-2",
+          "target": "entity-RESERVATION-1",
+          "label": "contains",
+          "source_record": {
+            "id": "id_entity-EDITION-2_entity-RESERVATION-1_1",
+            "type": "normal",
+            "curve": "basis",
+            "start": "entity-EDITION-2",
+            "end": "entity-RESERVATION-1",
+            "label": "contains",
+            "labelpos": "c",
+            "thickness": "normal",
+            "classes": "relationshipLine",
+            "arrowTypeStart": "only_one",
+            "arrowTypeEnd": "zero_or_more",
+            "pattern": "solid",
+            "look": "classic",
+            "labelType": "markdown"
+          },
+          "visible": true,
+          "rendered_route": {
+            "points": [
+              {
+                "x": 464.5078125,
+                "y": 127.25
+              },
+              {
+                "x": 464.5078125,
+                "y": 129.24285888671875
+              },
+              {
+                "x": 464.5078125,
+                "y": 131.2357177734375
+              },
+              {
+                "x": 464.5078125,
+                "y": 133.22857666015625
+              },
+              {
+                "x": 464.5078125,
+                "y": 135.221435546875
+              },
+              {
+                "x": 464.5078125,
+                "y": 137.2142791748047
+              },
+              {
+                "x": 464.5078125,
+                "y": 139.20713806152344
+              },
+              {
+                "x": 464.5078125,
+                "y": 141.1999969482422
+              },
+              {
+                "x": 464.5078125,
+                "y": 143.19284057617188
+              },
+              {
+                "x": 464.5078125,
+                "y": 145.18569946289062
+              },
+              {
+                "x": 464.5078125,
+                "y": 147.17855834960938
+              },
+              {
+                "x": 464.5078125,
+                "y": 149.17141723632812
+              },
+              {
+                "x": 464.5078125,
+                "y": 151.16427612304688
+              },
+              {
+                "x": 464.5078125,
+                "y": 153.15713500976562
+              },
+              {
+                "x": 464.5078125,
+                "y": 155.14999389648438
+              },
+              {
+                "x": 464.5078125,
+                "y": 157.14285278320312
+              },
+              {
+                "x": 464.5078125,
+                "y": 159.1356964111328
+              },
+              {
+                "x": 464.5078125,
+                "y": 161.12855529785156
+              },
+              {
+                "x": 464.5078125,
+                "y": 163.1214141845703
+              },
+              {
+                "x": 464.5078125,
+                "y": 165.11427307128906
+              },
+              {
+                "x": 464.5078125,
+                "y": 167.1071319580078
+              },
+              {
+                "x": 464.5078125,
+                "y": 169.0999755859375
+              },
+              {
+                "x": 464.5078125,
+                "y": 171.09283447265625
+              },
+              {
+                "x": 464.5078125,
+                "y": 173.085693359375
+              },
+              {
+                "x": 464.5078125,
+                "y": 175.07855224609375
+              },
+              {
+                "x": 464.5078125,
+                "y": 177.0714111328125
+              },
+              {
+                "x": 464.5078125,
+                "y": 179.06427001953125
+              },
+              {
+                "x": 464.5078125,
+                "y": 181.05712890625
+              },
+              {
+                "x": 464.5078125,
+                "y": 183.0499725341797
+              },
+              {
+                "x": 464.5078125,
+                "y": 185.04283142089844
+              },
+              {
+                "x": 464.5078125,
+                "y": 187.0356903076172
+              },
+              {
+                "x": 464.5078125,
+                "y": 189.02854919433594
+              },
+              {
+                "x": 464.5078125,
+                "y": 191.02139282226562
+              },
+              {
+                "x": 464.5078125,
+                "y": 193.01425170898438
+              },
+              {
+                "x": 464.5078125,
+                "y": 195.00711059570312
+              },
+              {
+                "x": 464.5078125,
+                "y": 196.99996948242188
+              },
+              {
+                "x": 464.5078125,
+                "y": 198.99282836914062
+              },
+              {
+                "x": 464.5078125,
+                "y": 200.98568725585938
+              },
+              {
+                "x": 464.3768615722656,
+                "y": 202.971923828125
+              },
+              {
+                "x": 463.8288879394531,
+                "y": 204.8818359375
+              },
+              {
+                "x": 462.70703125,
+                "y": 206.51473999023438
+              },
+              {
+                "x": 461.0548400878906,
+                "y": 207.6083526611328
+              },
+              {
+                "x": 459.1381530761719,
+                "y": 208.1329803466797
+              },
+              {
+                "x": 457.15087890625,
+                "y": 208.25001525878906
+              },
+              {
+                "x": 455.15802001953125,
+                "y": 208.25001525878906
+              },
+              {
+                "x": 453.1651611328125,
+                "y": 208.25
+              },
+              {
+                "x": 451.17230224609375,
+                "y": 208.25
+              },
+              {
+                "x": 449.179443359375,
+                "y": 208.25
+              },
+              {
+                "x": 447.18658447265625,
+                "y": 208.25
+              },
+              {
+                "x": 445.1937255859375,
+                "y": 208.25
+              },
+              {
+                "x": 443.20086669921875,
+                "y": 208.25
+              },
+              {
+                "x": 441.2080078125,
+                "y": 208.25
+              },
+              {
+                "x": 439.21514892578125,
+                "y": 208.25
+              },
+              {
+                "x": 437.2222900390625,
+                "y": 208.25
+              },
+              {
+                "x": 435.22943115234375,
+                "y": 208.25
+              },
+              {
+                "x": 433.2366027832031,
+                "y": 208.25
+              },
+              {
+                "x": 431.2437438964844,
+                "y": 208.25
+              },
+              {
+                "x": 429.2508850097656,
+                "y": 208.25
+              },
+              {
+                "x": 427.2580261230469,
+                "y": 208.25
+              },
+              {
+                "x": 425.2651672363281,
+                "y": 208.25
+              },
+              {
+                "x": 423.2723083496094,
+                "y": 208.25
+              },
+              {
+                "x": 421.2794494628906,
+                "y": 208.25
+              },
+              {
+                "x": 419.2865905761719,
+                "y": 208.25
+              },
+              {
+                "x": 417.2937316894531,
+                "y": 208.25
+              },
+              {
+                "x": 415.3009033203125,
+                "y": 208.25
+              },
+              {
+                "x": 413.30804443359375,
+                "y": 208.25
+              },
+              {
+                "x": 411.315185546875,
+                "y": 208.25
+              },
+              {
+                "x": 409.32232666015625,
+                "y": 208.25
+              },
+              {
+                "x": 407.3294677734375,
+                "y": 208.25
+              },
+              {
+                "x": 405.33660888671875,
+                "y": 208.25
+              },
+              {
+                "x": 403.34375,
+                "y": 208.25
+              },
+              {
+                "x": 401.35089111328125,
+                "y": 208.25
+              },
+              {
+                "x": 399.3580322265625,
+                "y": 208.25
+              },
+              {
+                "x": 397.36517333984375,
+                "y": 208.25
+              },
+              {
+                "x": 395.372314453125,
+                "y": 208.25
+              },
+              {
+                "x": 393.37945556640625,
+                "y": 208.25
+              },
+              {
+                "x": 391.3865966796875,
+                "y": 208.25
+              },
+              {
+                "x": 389.39373779296875,
+                "y": 208.25
+              },
+              {
+                "x": 387.40087890625,
+                "y": 208.25
+              },
+              {
+                "x": 385.40802001953125,
+                "y": 208.25
+              },
+              {
+                "x": 383.4151611328125,
+                "y": 208.25
+              },
+              {
+                "x": 381.4223327636719,
+                "y": 208.25
+              },
+              {
+                "x": 379.4294738769531,
+                "y": 208.25
+              },
+              {
+                "x": 377.4366149902344,
+                "y": 208.25
+              },
+              {
+                "x": 375.4437561035156,
+                "y": 208.25
+              },
+              {
+                "x": 373.4508972167969,
+                "y": 208.25
+              },
+              {
+                "x": 371.4580383300781,
+                "y": 208.25
+              },
+              {
+                "x": 369.4652099609375,
+                "y": 208.25
+              },
+              {
+                "x": 367.47235107421875,
+                "y": 208.25
+              },
+              {
+                "x": 365.4795837402344,
+                "y": 208.25901794433594
+              },
+              {
+                "x": 363.5063171386719,
+                "y": 208.51344299316406
+              },
+              {
+                "x": 361.6612548828125,
+                "y": 209.2455596923828
+              },
+              {
+                "x": 360.190673828125,
+                "y": 210.57144165039062
+              },
+              {
+                "x": 359.3048095703125,
+                "y": 212.34593200683594
+              },
+              {
+                "x": 358.9408874511719,
+                "y": 214.3010711669922
+              },
+              {
+                "x": 358.9010314941406,
+                "y": 216.29286193847656
+              },
+              {
+                "x": 358.9010314941406,
+                "y": 218.2857208251953
+              },
+              {
+                "x": 358.9010314941406,
+                "y": 220.27857971191406
+              },
+              {
+                "x": 358.9010314941406,
+                "y": 222.2714385986328
+              },
+              {
+                "x": 358.9010314941406,
+                "y": 224.2642822265625
+              },
+              {
+                "x": 358.9010314941406,
+                "y": 226.25714111328125
+              },
+              {
+                "x": 358.9010314941406,
+                "y": 228.25
+              }
+            ],
+            "native_length": 201.2784881591797,
+            "maximum_sample_spacing": 1.9928563184077197
+          }
+        }
+      ],
+      "labels": [
+        {
+          "id": "id_entity-READER-0_entity-RESERVATION-1_0:label",
+          "id_origin": "projection",
+          "owner_id": "id_entity-READER-0_entity-RESERVATION-1_0",
+          "label": "makes",
+          "rendered_bounds": {
+            "x": 152.2890625,
+            "y": 171.25,
+            "width": 41.234375,
+            "height": 21
+          },
+          "visible": true
+        },
+        {
+          "id": "id_entity-EDITION-2_entity-RESERVATION-1_1:label",
+          "id_origin": "projection",
+          "owner_id": "id_entity-EDITION-2_entity-RESERVATION-1_1",
+          "label": "contains",
+          "rendered_bounds": {
+            "x": 442.0078125,
+            "y": 171.25,
+            "width": 52.15625,
+            "height": 21
+          },
+          "visible": true
+        }
+      ],
+      "layers": [],
+      "warnings": [],
+      "native_type": "er",
+      "entity_relationship": {
+        "entities": {
+          "READER": {
+            "id": "entity-READER-0",
+            "placementId": "READER",
+            "label": "READER",
+            "attributes": [
+              {
+                "type": "string",
+                "name": "reader_id",
+                "keys": [
+                  "PK"
+                ],
+                "comment": "Original reader ID"
+              },
+              {
+                "type": "string",
+                "name": "name",
+                "comment": "Élodie / 讀者",
+                "keys": []
+              }
+            ],
+            "alias": "",
+            "shape": "erBox",
+            "look": "classic",
+            "cssClasses": "default",
+            "cssStyles": [],
+            "labelType": "markdown",
+            "cssCompiledStyles": [],
+            "colorIndex": 0
+          },
+          "RESERVATION": {
+            "id": "entity-RESERVATION-1",
+            "placementId": "RESERVATION",
+            "label": "RESERVATION",
+            "attributes": [
+              {
+                "type": "string",
+                "name": "id",
+                "keys": [
+                  "PK"
+                ],
+                "comment": ""
+              },
+              {
+                "type": "string",
+                "name": "reader_id",
+                "keys": [
+                  "FK"
+                ],
+                "comment": ""
+              },
+              {
+                "type": "int",
+                "name": "copies",
+                "comment": "24 copies",
+                "keys": []
+              }
+            ],
+            "alias": "",
+            "shape": "erBox",
+            "look": "classic",
+            "cssClasses": "default",
+            "cssStyles": [],
+            "labelType": "markdown",
+            "cssCompiledStyles": [],
+            "colorIndex": 1
+          },
+          "EDITION": {
+            "id": "entity-EDITION-2",
+            "placementId": "EDITION",
+            "label": "EDITION",
+            "attributes": [
+              {
+                "type": "string",
+                "name": "edition_id",
+                "keys": [
+                  "PK"
+                ],
+                "comment": ""
+              },
+              {
+                "type": "string",
+                "name": "title",
+                "keys": [],
+                "comment": ""
+              }
+            ],
+            "alias": "",
+            "shape": "erBox",
+            "look": "classic",
+            "cssClasses": "default",
+            "cssStyles": [],
+            "labelType": "markdown",
+            "cssCompiledStyles": [],
+            "colorIndex": 2
+          }
+        },
+        "relationships": [
+          {
+            "entityA": "entity-READER-0",
+            "roleA": "makes",
+            "entityB": "entity-RESERVATION-1",
+            "relSpec": {
+              "cardA": "ZERO_OR_MORE",
+              "relType": "IDENTIFYING",
+              "cardB": "ONLY_ONE"
+            }
+          },
+          {
+            "entityA": "entity-EDITION-2",
+            "roleA": "contains",
+            "entityB": "entity-RESERVATION-1",
+            "relSpec": {
+              "cardA": "ZERO_OR_MORE",
+              "relType": "IDENTIFYING",
+              "cardB": "ONLY_ONE"
+            }
+          }
+        ],
+        "groups": [],
+        "direction": "TB"
+      },
+      "native_layout_model": {
+        "nodes": [
+          {
+            "id": "entity-READER-0",
+            "placementId": "READER",
+            "label": "READER",
+            "attributes": [
+              {
+                "type": "string",
+                "name": "reader_id",
+                "keys": [
+                  "PK"
+                ],
+                "comment": "Original reader ID"
+              },
+              {
+                "type": "string",
+                "name": "name",
+                "comment": "Élodie / 讀者",
+                "keys": []
+              }
+            ],
+            "alias": "",
+            "shape": "erBox",
+            "look": "classic",
+            "cssClasses": "default",
+            "cssStyles": [],
+            "labelType": "markdown",
+            "cssCompiledStyles": [],
+            "colorIndex": 0,
+            "isGroup": false
+          },
+          {
+            "id": "entity-RESERVATION-1",
+            "placementId": "RESERVATION",
+            "label": "RESERVATION",
+            "attributes": [
+              {
+                "type": "string",
+                "name": "id",
+                "keys": [
+                  "PK"
+                ],
+                "comment": ""
+              },
+              {
+                "type": "string",
+                "name": "reader_id",
+                "keys": [
+                  "FK"
+                ],
+                "comment": ""
+              },
+              {
+                "type": "int",
+                "name": "copies",
+                "comment": "24 copies",
+                "keys": []
+              }
+            ],
+            "alias": "",
+            "shape": "erBox",
+            "look": "classic",
+            "cssClasses": "default",
+            "cssStyles": [],
+            "labelType": "markdown",
+            "cssCompiledStyles": [],
+            "colorIndex": 1,
+            "isGroup": false
+          },
+          {
+            "id": "entity-EDITION-2",
+            "placementId": "EDITION",
+            "label": "EDITION",
+            "attributes": [
+              {
+                "type": "string",
+                "name": "edition_id",
+                "keys": [
+                  "PK"
+                ],
+                "comment": ""
+              },
+              {
+                "type": "string",
+                "name": "title",
+                "keys": [],
+                "comment": ""
+              }
+            ],
+            "alias": "",
+            "shape": "erBox",
+            "look": "classic",
+            "cssClasses": "default",
+            "cssStyles": [],
+            "labelType": "markdown",
+            "cssCompiledStyles": [],
+            "colorIndex": 2,
+            "isGroup": false
+          }
+        ],
+        "edges": [
+          {
+            "id": "id_entity-READER-0_entity-RESERVATION-1_0",
+            "type": "normal",
+            "curve": "basis",
+            "start": "entity-READER-0",
+            "end": "entity-RESERVATION-1",
+            "label": "makes",
+            "labelpos": "c",
+            "thickness": "normal",
+            "classes": "relationshipLine",
+            "arrowTypeStart": "only_one",
+            "arrowTypeEnd": "zero_or_more",
+            "pattern": "solid",
+            "look": "classic",
+            "labelType": "markdown"
+          },
+          {
+            "id": "id_entity-EDITION-2_entity-RESERVATION-1_1",
+            "type": "normal",
+            "curve": "basis",
+            "start": "entity-EDITION-2",
+            "end": "entity-RESERVATION-1",
+            "label": "contains",
+            "labelpos": "c",
+            "thickness": "normal",
+            "classes": "relationshipLine",
+            "arrowTypeStart": "only_one",
+            "arrowTypeEnd": "zero_or_more",
+            "pattern": "solid",
+            "look": "classic",
+            "labelType": "markdown"
+          }
+        ],
+        "other": {},
+        "config": {
+          "flowchart": {
+            "useMaxWidth": true,
+            "theme": "redux-color",
+            "look": "neo",
+            "titleTopMargin": 25,
+            "subGraphTitleMargin": {
+              "top": 0,
+              "bottom": 0
+            },
+            "diagramPadding": 8,
+            "nodeSpacing": 50,
+            "rankSpacing": 50,
+            "curve": "basis",
+            "padding": 15,
+            "wrappingWidth": 120,
+            "minNodeWidth": 120,
+            "stepDuration": 1,
+            "stepNumbers": false,
+            "inheritDir": false
+          },
+          "swimlane": {
+            "useMaxWidth": true,
+            "theme": "redux-color",
+            "look": "neo",
+            "layout": "swimlane",
+            "lineHops": "arc",
+            "ignoreCrossLaneEdges": true,
+            "optimizeRanksByCrossings": true,
+            "automaticLaneOrdering": false
+          },
+          "agentflow": {
+            "useMaxWidth": true,
+            "theme": "redux-color",
+            "look": "neo",
+            "titleTopMargin": 25,
+            "diagramPadding": 8,
+            "nodeSpacing": 50,
+            "rankSpacing": 50,
+            "wrappingWidth": 120,
+            "minNodeWidth": 120
+          },
+          "sequence": {
+            "useMaxWidth": true,
+            "theme": "redux-color",
+            "look": "neo",
+            "hideUnusedParticipants": false,
+            "activationWidth": 10,
+            "diagramMarginX": 50,
+            "diagramMarginY": 10,
+            "actorMargin": 50,
+            "width": 150,
+            "height": 65,
+            "boxMargin": 10,
+            "boxTextMargin": 5,
+            "noteMargin": 10,
+            "messageMargin": 35,
+            "messageAlign": "center",
+            "mirrorActors": true,
+            "forceMenus": false,
+            "bottomMarginAdj": 1,
+            "rightAngles": false,
+            "showSequenceNumbers": false,
+            "actorFontSize": 14,
+            "actorFontFamily": "\"Open Sans\", sans-serif",
+            "actorFontWeight": 400,
+            "noteFontSize": 14,
+            "noteFontFamily": "\"trebuchet ms\", verdana, arial, sans-serif",
+            "noteFontWeight": 400,
+            "noteAlign": "center",
+            "messageFontSize": 16,
+            "messageFontFamily": "\"trebuchet ms\", verdana, arial, sans-serif",
+            "messageFontWeight": 400,
+            "wrap": false,
+            "wrapPadding": 10,
+            "labelBoxWidth": 50,
+            "labelBoxHeight": 20
+          },
+          "gantt": {
+            "useMaxWidth": true,
+            "titleTopMargin": 25,
+            "barHeight": 20,
+            "barGap": 4,
+            "topPadding": 50,
+            "rightPadding": 75,
+            "leftPadding": 75,
+            "gridLineStartPadding": 35,
+            "fontSize": 11,
+            "sectionFontSize": 11,
+            "numberSectionStyles": 4,
+            "axisFormat": "%Y-%m-%d",
+            "topAxis": false,
+            "displayMode": "",
+            "weekday": "sunday"
+          },
+          "journey": {
+            "useMaxWidth": true,
+            "diagramMarginX": 50,
+            "diagramMarginY": 10,
+            "leftMargin": 150,
+            "maxLabelWidth": 360,
+            "width": 150,
+            "height": 50,
+            "boxMargin": 10,
+            "boxTextMargin": 5,
+            "noteMargin": 10,
+            "messageMargin": 35,
+            "messageAlign": "center",
+            "bottomMarginAdj": 1,
+            "rightAngles": false,
+            "taskFontSize": 14,
+            "taskFontFamily": "\"Open Sans\", sans-serif",
+            "taskMargin": 50,
+            "activationWidth": 10,
+            "textPlacement": "fo",
+            "actorColours": [
+              "#8FBC8F",
+              "#7CFC00",
+              "#00FFFF",
+              "#20B2AA",
+              "#B0E0E6",
+              "#FFFFE0"
+            ],
+            "sectionFills": [
+              "#191970",
+              "#8B008B",
+              "#4B0082",
+              "#2F4F4F",
+              "#800000",
+              "#8B4513",
+              "#00008B"
+            ],
+            "sectionColours": [
+              "#fff"
+            ],
+            "titleColor": "",
+            "titleFontFamily": "\"trebuchet ms\", verdana, arial, sans-serif",
+            "titleFontSize": "4ex"
+          },
+          "class": {
+            "theme": "redux-color",
+            "look": "neo",
+            "hideEmptyMembersBox": false,
+            "hierarchicalNamespaces": true
+          },
+          "state": {
+            "useMaxWidth": true,
+            "theme": "redux-color",
+            "look": "neo",
+            "layout": "elk",
+            "wrappingWidth": 120,
+            "minNodeWidth": 120,
+            "titleTopMargin": 25,
+            "dividerMargin": 10,
+            "sizeUnit": 5,
+            "padding": 8,
+            "textHeight": 10,
+            "titleShift": -15,
+            "noteMargin": 10,
+            "forkWidth": 70,
+            "forkHeight": 7,
+            "miniPadding": 2,
+            "fontSizeFactor": 5.02,
+            "fontSize": 24,
+            "labelHeight": 16,
+            "edgeLengthFactor": "20",
+            "compositTitleSize": 35,
+            "radius": 5
+          },
+          "er": {
+            "useMaxWidth": true,
+            "theme": "redux-color",
+            "look": "neo",
+            "titleTopMargin": 25,
+            "diagramPadding": 20,
+            "layoutDirection": "TB",
+            "minEntityWidth": 100,
+            "minEntityHeight": 75,
+            "entityPadding": 15,
+            "nodeSpacing": 140,
+            "rankSpacing": 80,
+            "stroke": "gray",
+            "fill": "honeydew",
+            "fontSize": 12
+          },
+          "pie": {
+            "useMaxWidth": true,
+            "textPosition": 0.75,
+            "donutHole": 0,
+            "legendPosition": "right",
+            "highlightSlice": "",
+            "useWidth": 984
+          },
+          "quadrantChart": {
+            "useMaxWidth": true,
+            "chartWidth": 500,
+            "chartHeight": 500,
+            "titleFontSize": 20,
+            "titlePadding": 10,
+            "quadrantPadding": 5,
+            "xAxisLabelPadding": 5,
+            "yAxisLabelPadding": 5,
+            "xAxisLabelFontSize": 16,
+            "yAxisLabelFontSize": 16,
+            "quadrantLabelFontSize": 16,
+            "quadrantTextTopPadding": 5,
+            "pointTextPadding": 5,
+            "pointLabelFontSize": 12,
+            "pointRadius": 5,
+            "xAxisPosition": "top",
+            "yAxisPosition": "left",
+            "quadrantInternalBorderStrokeWidth": 1,
+            "quadrantExternalBorderStrokeWidth": 2
+          },
+          "xyChart": {
+            "useMaxWidth": true,
+            "width": 700,
+            "height": 500,
+            "titleFontSize": 20,
+            "titlePadding": 10,
+            "showDataLabel": false,
+            "showDataLabelOutsideBar": false,
+            "showTitle": true,
+            "showLegend": true,
+            "legendFontSize": 14,
+            "legendPadding": 10,
+            "xAxis": {
+              "$ref": "#/$defs/XYChartAxisConfig",
+              "showLabel": true,
+              "labelFontSize": 14,
+              "labelPadding": 5,
+              "showTitle": true,
+              "titleFontSize": 16,
+              "titlePadding": 5,
+              "showTick": true,
+              "tickLength": 5,
+              "tickWidth": 2,
+              "showAxisLine": true,
+              "axisLineWidth": 2,
+              "labelRotation": 0
+            },
+            "yAxis": {
+              "$ref": "#/$defs/XYChartAxisConfig",
+              "showLabel": true,
+              "labelFontSize": 14,
+              "labelPadding": 5,
+              "showTitle": true,
+              "titleFontSize": 16,
+              "titlePadding": 5,
+              "showTick": true,
+              "tickLength": 5,
+              "tickWidth": 2,
+              "showAxisLine": true,
+              "axisLineWidth": 2,
+              "labelRotation": 0
+            },
+            "chartOrientation": "vertical",
+            "plotReservedSpacePercent": 50
+          },
+          "requirement": {
+            "useMaxWidth": true,
+            "theme": "redux-color",
+            "look": "neo",
+            "rect_fill": "#f9f9f9",
+            "text_color": "#333",
+            "rect_border_size": "0.5px",
+            "rect_border_color": "#bbb",
+            "rect_min_width": 200,
+            "rect_min_height": 200,
+            "fontSize": 14,
+            "rect_padding": 10,
+            "line_height": 20
+          },
+          "mindmap": {
+            "useMaxWidth": true,
+            "colorBy": "branch",
+            "padding": 10,
+            "maxNodeWidth": 200,
+            "layoutAlgorithm": "cose-bilkent"
+          },
+          "ishikawa": {
+            "useMaxWidth": true,
+            "diagramPadding": 20
+          },
+          "kanban": {
+            "useMaxWidth": true,
+            "padding": 8,
+            "sectionWidth": 200,
+            "ticketBaseUrl": ""
+          },
+          "timeline": {
+            "useMaxWidth": true,
+            "diagramMarginX": 50,
+            "diagramMarginY": 10,
+            "leftMargin": 150,
+            "width": 150,
+            "height": 50,
+            "boxMargin": 10,
+            "boxTextMargin": 5,
+            "noteMargin": 10,
+            "messageMargin": 35,
+            "messageAlign": "center",
+            "bottomMarginAdj": 1,
+            "rightAngles": false,
+            "taskFontSize": 14,
+            "taskFontFamily": "\"Open Sans\", sans-serif",
+            "taskMargin": 50,
+            "activationWidth": 10,
+            "textPlacement": "fo",
+            "actorColours": [
+              "#8FBC8F",
+              "#7CFC00",
+              "#00FFFF",
+              "#20B2AA",
+              "#B0E0E6",
+              "#FFFFE0"
+            ],
+            "sectionFills": [
+              "#191970",
+              "#8B008B",
+              "#4B0082",
+              "#2F4F4F",
+              "#800000",
+              "#8B4513",
+              "#00008B"
+            ],
+            "sectionColours": [
+              "#fff"
+            ],
+            "disableMulticolor": false
+          },
+          "gitGraph": {
+            "useMaxWidth": true,
+            "titleTopMargin": 25,
+            "diagramPadding": 8,
+            "nodeLabel": {
+              "width": 75,
+              "height": 100,
+              "x": -25,
+              "y": 0
+            },
+            "mainBranchName": "main",
+            "mainBranchOrder": 0,
+            "showCommitLabel": true,
+            "showBranches": true,
+            "rotateCommitLabel": true,
+            "parallelCommits": false,
+            "arrowMarkerAbsolute": false
+          },
+          "c4": {
+            "useMaxWidth": true,
+            "diagramMarginX": 50,
+            "diagramMarginY": 10,
+            "c4ShapeMargin": 50,
+            "c4ShapePadding": 20,
+            "width": 216,
+            "height": 60,
+            "boxMargin": 10,
+            "c4ShapeInRow": 4,
+            "nextLinePaddingX": 0,
+            "c4BoundaryInRow": 2,
+            "personFontSize": 14,
+            "personFontFamily": "\"Open Sans\", sans-serif",
+            "personFontWeight": "normal",
+            "external_personFontSize": 14,
+            "external_personFontFamily": "\"Open Sans\", sans-serif",
+            "external_personFontWeight": "normal",
+            "systemFontSize": 14,
+            "systemFontFamily": "\"Open Sans\", sans-serif",
+            "systemFontWeight": "normal",
+            "external_systemFontSize": 14,
+            "external_systemFontFamily": "\"Open Sans\", sans-serif",
+            "external_systemFontWeight": "normal",
+            "system_dbFontSize": 14,
+            "system_dbFontFamily": "\"Open Sans\", sans-serif",
+            "system_dbFontWeight": "normal",
+            "external_system_dbFontSize": 14,
+            "external_system_dbFontFamily": "\"Open Sans\", sans-serif",
+            "external_system_dbFontWeight": "normal",
+            "system_queueFontSize": 14,
+            "system_queueFontFamily": "\"Open Sans\", sans-serif",
+            "system_queueFontWeight": "normal",
+            "external_system_queueFontSize": 14,
+            "external_system_queueFontFamily": "\"Open Sans\", sans-serif",
+            "external_system_queueFontWeight": "normal",
+            "boundaryFontSize": 14,
+            "boundaryFontFamily": "\"Open Sans\", sans-serif",
+            "boundaryFontWeight": "normal",
+            "messageFontSize": 12,
+            "messageFontFamily": "\"Open Sans\", sans-serif",
+            "messageFontWeight": "normal",
+            "containerFontSize": 14,
+            "containerFontFamily": "\"Open Sans\", sans-serif",
+            "containerFontWeight": "normal",
+            "external_containerFontSize": 14,
+            "external_containerFontFamily": "\"Open Sans\", sans-serif",
+            "external_containerFontWeight": "normal",
+            "container_dbFontSize": 14,
+            "container_dbFontFamily": "\"Open Sans\", sans-serif",
+            "container_dbFontWeight": "normal",
+            "external_container_dbFontSize": 14,
+            "external_container_dbFontFamily": "\"Open Sans\", sans-serif",
+            "external_container_dbFontWeight": "normal",
+            "container_queueFontSize": 14,
+            "container_queueFontFamily": "\"Open Sans\", sans-serif",
+            "container_queueFontWeight": "normal",
+            "external_container_queueFontSize": 14,
+            "external_container_queueFontFamily": "\"Open Sans\", sans-serif",
+            "external_container_queueFontWeight": "normal",
+            "componentFontSize": 14,
+            "componentFontFamily": "\"Open Sans\", sans-serif",
+            "componentFontWeight": "normal",
+            "external_componentFontSize": 14,
+            "external_componentFontFamily": "\"Open Sans\", sans-serif",
+            "external_componentFontWeight": "normal",
+            "component_dbFontSize": 14,
+            "component_dbFontFamily": "\"Open Sans\", sans-serif",
+            "component_dbFontWeight": "normal",
+            "external_component_dbFontSize": 14,
+            "external_component_dbFontFamily": "\"Open Sans\", sans-serif",
+            "external_component_dbFontWeight": "normal",
+            "component_queueFontSize": 14,
+            "component_queueFontFamily": "\"Open Sans\", sans-serif",
+            "component_queueFontWeight": "normal",
+            "external_component_queueFontSize": 14,
+            "external_component_queueFontFamily": "\"Open Sans\", sans-serif",
+            "external_component_queueFontWeight": "normal",
+            "wrap": true,
+            "wrapPadding": 10,
+            "person_bg_color": "#08427B",
+            "person_border_color": "#073B6F",
+            "external_person_bg_color": "#686868",
+            "external_person_border_color": "#8A8A8A",
+            "system_bg_color": "#1168BD",
+            "system_border_color": "#3C7FC0",
+            "system_db_bg_color": "#1168BD",
+            "system_db_border_color": "#3C7FC0",
+            "system_queue_bg_color": "#1168BD",
+            "system_queue_border_color": "#3C7FC0",
+            "external_system_bg_color": "#999999",
+            "external_system_border_color": "#8A8A8A",
+            "external_system_db_bg_color": "#999999",
+            "external_system_db_border_color": "#8A8A8A",
+            "external_system_queue_bg_color": "#999999",
+            "external_system_queue_border_color": "#8A8A8A",
+            "container_bg_color": "#438DD5",
+            "container_border_color": "#3C7FC0",
+            "container_db_bg_color": "#438DD5",
+            "container_db_border_color": "#3C7FC0",
+            "container_queue_bg_color": "#438DD5",
+            "container_queue_border_color": "#3C7FC0",
+            "external_container_bg_color": "#B3B3B3",
+            "external_container_border_color": "#A6A6A6",
+            "external_container_db_bg_color": "#B3B3B3",
+            "external_container_db_border_color": "#A6A6A6",
+            "external_container_queue_bg_color": "#B3B3B3",
+            "external_container_queue_border_color": "#A6A6A6",
+            "component_bg_color": "#85BBF0",
+            "component_border_color": "#78A8D8",
+            "component_db_bg_color": "#85BBF0",
+            "component_db_border_color": "#78A8D8",
+            "component_queue_bg_color": "#85BBF0",
+            "component_queue_border_color": "#78A8D8",
+            "external_component_bg_color": "#CCCCCC",
+            "external_component_border_color": "#BFBFBF",
+            "external_component_db_bg_color": "#CCCCCC",
+            "external_component_db_border_color": "#BFBFBF",
+            "external_component_queue_bg_color": "#CCCCCC",
+            "external_component_queue_border_color": "#BFBFBF",
+            "flowchart": {
+              "useMaxWidth": true,
+              "theme": "redux-color",
+              "look": "neo",
+              "titleTopMargin": 25,
+              "subGraphTitleMargin": {
+                "top": 0,
+                "bottom": 0
+              },
+              "diagramPadding": 8,
+              "htmlLabels": null,
+              "nodeSpacing": 50,
+              "rankSpacing": 50,
+              "curve": "basis",
+              "padding": 15,
+              "wrappingWidth": 120,
+              "minNodeWidth": 120,
+              "stepDuration": 1,
+              "stepNumbers": false,
+              "inheritDir": false
+            }
+          },
+          "sankey": {
+            "useMaxWidth": true,
+            "width": 600,
+            "height": 400,
+            "linkColor": "gradient",
+            "nodeAlignment": "justify",
+            "showValues": true,
+            "prefix": "",
+            "suffix": "",
+            "nodeWidth": 10,
+            "nodePadding": 12,
+            "labelStyle": "legacy"
+          },
+          "block": {
+            "useMaxWidth": true,
+            "padding": 8
+          },
+          "packet": {
+            "useMaxWidth": true,
+            "rowHeight": 32,
+            "bitWidth": 32,
+            "bitsPerRow": 32,
+            "showBits": true,
+            "bitOrder": "ascending",
+            "paddingX": 5,
+            "paddingY": 5
+          },
+          "treeView": {
+            "useMaxWidth": true,
+            "rowIndent": 10,
+            "paddingX": 5,
+            "paddingY": 5,
+            "lineThickness": 1,
+            "showIcons": false,
+            "defaultIconPack": "",
+            "filenameIcons": {},
+            "extensionIcons": {}
+          },
+          "architecture": {
+            "useMaxWidth": true,
+            "padding": 40,
+            "iconSize": 80,
+            "fontSize": 16,
+            "randomize": false,
+            "nodeSeparation": 75,
+            "idealEdgeLengthMultiplier": 1.5,
+            "edgeElasticity": 0.45,
+            "numIter": 2500,
+            "seed": 1
+          },
+          "eventmodeling": {
+            "useMaxWidth": true,
+            "padding": 30,
+            "rowHeight": 32
+          },
+          "radar": {
+            "useMaxWidth": true,
+            "width": 600,
+            "height": 600,
+            "marginTop": 50,
+            "marginRight": 50,
+            "marginBottom": 50,
+            "marginLeft": 50,
+            "axisScaleFactor": 1,
+            "axisLabelFactor": 1.05,
+            "curveTension": 0.17
+          },
+          "usecase": {
+            "useMaxWidth": true,
+            "theme": "redux-color",
+            "look": "neo",
+            "wrappingWidth": 120,
+            "minNodeWidth": 120,
+            "actorFontSize": 14,
+            "actorFontFamily": "\"Open Sans\", sans-serif",
+            "actorFontWeight": "normal",
+            "usecaseFontSize": 12,
+            "usecaseFontFamily": "\"Open Sans\", sans-serif",
+            "usecaseFontWeight": "normal",
+            "nodeSpacing": 50,
+            "rankSpacing": 50,
+            "diagramPadding": 20,
+            "colorScheme": "role"
+          },
+          "venn": {
+            "useMaxWidth": true,
+            "theme": "redux-color",
+            "look": "neo",
+            "width": 800,
+            "height": 450,
+            "padding": 8,
+            "useDebugLayout": false
+          },
+          "cynefin": {
+            "useMaxWidth": true,
+            "width": 800,
+            "height": 600,
+            "padding": 40,
+            "showDomainDescriptions": true,
+            "boundaryAmplitude": 8,
+            "seed": 0
+          },
+          "theme": "default",
+          "look": "classic",
+          "handDrawnSeed": 0,
+          "layout": "elk",
+          "maxTextSize": 50000,
+          "maxEdges": 500,
+          "grid": {
+            "lineHops": "arc",
+            "placements": {},
+            "columns": 0,
+            "rowGap": 50,
+            "columnGap": 50,
+            "cellGap": 20,
+            "containerPadding": 20,
+            "titleGap": 8,
+            "horizontalAlign": "center",
+            "verticalAlign": "center",
+            "curve": "rounded",
+            "edgeCornerRadius": 5
+          },
+          "darkMode": false,
+          "fontFamily": "Arial",
+          "logLevel": 5,
+          "securityLevel": "strict",
+          "startOnLoad": false,
+          "arrowMarkerAbsolute": false,
+          "secure": [
+            "secure",
+            "securityLevel",
+            "startOnLoad",
+            "maxTextSize",
+            "suppressErrorRendering",
+            "maxEdges"
+          ],
+          "legacyMathML": false,
+          "forceLegacyMathML": false,
+          "deterministicIds": false,
+          "fontSize": 16,
+          "markdownAutoWrap": true,
+          "suppressErrorRendering": false,
+          "elk": {
+            "mergeEdges": false,
+            "straightenEdges": true,
+            "lineHops": true,
+            "preset": "default",
+            "layeringLayerBound": 4,
+            "forceNodeModelOrder": false,
+            "considerModelOrder": "NODES_AND_EDGES",
+            "keepEntryNodeOnTop": false,
+            "orientFeedbackEdges": true
+          },
+          "layered": {
+            "edgeRouting": "rounded",
+            "lineHops": true
+          },
+          "themeVariables": {
+            "background": "white",
+            "primaryColor": "#ECECFF",
+            "secondaryColor": "#ffffde",
+            "tertiaryColor": "hsl(80, 100%, 96.2745098039%)",
+            "primaryBorderColor": "hsl(240, 60%, 86.2745098039%)",
+            "secondaryBorderColor": "hsl(60, 60%, 83.5294117647%)",
+            "tertiaryBorderColor": "hsl(80, 60%, 86.2745098039%)",
+            "primaryTextColor": "#131300",
+            "secondaryTextColor": "#000021",
+            "tertiaryTextColor": "rgb(6.3333333334, 0, 19.0000000001)",
+            "lineColor": "#333333",
+            "textColor": "#333",
+            "mainBkg": "#ECECFF",
+            "secondBkg": "#ffffde",
+            "border1": "#9370DB",
+            "border2": "#aaaa33",
+            "arrowheadColor": "#333333",
+            "fontFamily": "Arial",
+            "fontSize": "16px",
+            "labelBackground": "rgba(232,232,232, 0.8)",
+            "THEME_COLOR_LIMIT": 12,
+            "radius": 5,
+            "strokeWidth": 1,
+            "nodeBkg": "#ECECFF",
+            "nodeBorder": "#9370DB",
+            "clusterBkg": "#ffffde",
+            "clusterBorder": "#aaaa33",
+            "defaultLinkColor": "#333333",
+            "titleColor": "#333",
+            "edgeLabelBackground": "rgba(232,232,232, 0.8)",
+            "actorBorder": "#9370DB",
+            "actorBkg": "#ECECFF",
+            "actorTextColor": "black",
+            "actorLineColor": "#9370DB",
+            "signalColor": "#333",
+            "signalTextColor": "#333",
+            "labelBoxBkgColor": "#ECECFF",
+            "labelBoxBorderColor": "#9370DB",
+            "labelTextColor": "black",
+            "loopTextColor": "black",
+            "noteBorderColor": "#aaaa33",
+            "noteBkgColor": "#fff5ad",
+            "noteTextColor": "black",
+            "activationBorderColor": "#666",
+            "activationBkgColor": "#f4f4f4",
+            "sequenceNumberColor": "white",
+            "sectionBkgColor": "rgba(102, 102, 255, 0.49)",
+            "altSectionBkgColor": "white",
+            "sectionBkgColor2": "#fff400",
+            "excludeBkgColor": "#eeeeee",
+            "taskBorderColor": "#534fbc",
+            "taskBkgColor": "#8a90dd",
+            "taskTextLightColor": "white",
+            "taskTextColor": "white",
+            "taskTextDarkColor": "black",
+            "taskTextOutsideColor": "black",
+            "taskTextClickableColor": "#003163",
+            "activeTaskBorderColor": "#534fbc",
+            "activeTaskBkgColor": "#bfc7ff",
+            "gridColor": "lightgrey",
+            "doneTaskBkgColor": "lightgrey",
+            "doneTaskBorderColor": "grey",
+            "critBorderColor": "#ff8888",
+            "critBkgColor": "red",
+            "todayLineColor": "red",
+            "vertLineColor": "navy",
+            "noteFontWeight": "normal",
+            "fontWeight": "normal",
+            "personBorder": "hsl(240, 60%, 86.2745098039%)",
+            "personBkg": "#ECECFF",
+            "archEdgeColor": "#333333",
+            "archEdgeArrowColor": "#333333",
+            "archEdgeWidth": "3",
+            "archGroupBorderColor": "hsl(240, 60%, 86.2745098039%)",
+            "archGroupBorderWidth": "2px",
+            "rowOdd": "hsl(240, 100%, 100%)",
+            "rowEven": "hsl(240, 100%, 97.2745098039%)",
+            "labelColor": "black",
+            "errorBkgColor": "#552222",
+            "errorTextColor": "#552222",
+            "useGradient": false,
+            "gradientStart": "hsl(240, 60%, 86.2745098039%)",
+            "gradientStop": "hsl(60, 60%, 83.5294117647%)",
+            "dropShadow": "drop-shadow(1px 2px 2px rgba(185, 185, 185, 1))",
+            "cScale0": "hsl(240, 100%, 76.2745098039%)",
+            "cScale1": "hsl(60, 100%, 73.5294117647%)",
+            "cScale2": "hsl(80, 100%, 76.2745098039%)",
+            "cScale3": "hsl(270, 100%, 76.2745098039%)",
+            "cScale4": "hsl(300, 100%, 76.2745098039%)",
+            "cScale5": "hsl(330, 100%, 76.2745098039%)",
+            "cScale6": "hsl(0, 100%, 76.2745098039%)",
+            "cScale7": "hsl(30, 100%, 76.2745098039%)",
+            "cScale8": "hsl(90, 100%, 76.2745098039%)",
+            "cScale9": "hsl(150, 100%, 76.2745098039%)",
+            "cScale10": "hsl(180, 100%, 76.2745098039%)",
+            "cScale11": "hsl(210, 100%, 76.2745098039%)",
+            "cScalePeer1": "hsl(60, 100%, 48.5294117647%)",
+            "cScalePeer2": "hsl(80, 100%, 56.2745098039%)",
+            "cScalePeer0": "hsl(240, 100%, 61.2745098039%)",
+            "cScalePeer3": "hsl(270, 100%, 61.2745098039%)",
+            "cScalePeer4": "hsl(300, 100%, 61.2745098039%)",
+            "cScalePeer5": "hsl(330, 100%, 61.2745098039%)",
+            "cScalePeer6": "hsl(0, 100%, 61.2745098039%)",
+            "cScalePeer7": "hsl(30, 100%, 61.2745098039%)",
+            "cScalePeer8": "hsl(90, 100%, 61.2745098039%)",
+            "cScalePeer9": "hsl(150, 100%, 61.2745098039%)",
+            "cScalePeer10": "hsl(180, 100%, 61.2745098039%)",
+            "cScalePeer11": "hsl(210, 100%, 61.2745098039%)",
+            "cScaleInv0": "hsl(60, 100%, 86.2745098039%)",
+            "cScaleInv1": "hsl(240, 100%, 83.5294117647%)",
+            "cScaleInv2": "hsl(260, 100%, 86.2745098039%)",
+            "cScaleInv3": "hsl(90, 100%, 86.2745098039%)",
+            "cScaleInv4": "hsl(120, 100%, 86.2745098039%)",
+            "cScaleInv5": "hsl(150, 100%, 86.2745098039%)",
+            "cScaleInv6": "hsl(180, 100%, 86.2745098039%)",
+            "cScaleInv7": "hsl(210, 100%, 86.2745098039%)",
+            "cScaleInv8": "hsl(270, 100%, 86.2745098039%)",
+            "cScaleInv9": "hsl(330, 100%, 86.2745098039%)",
+            "cScaleInv10": "hsl(0, 100%, 86.2745098039%)",
+            "cScaleInv11": "hsl(30, 100%, 86.2745098039%)",
+            "surface0": "hsl(270, 100%, 91.2745098039%)",
+            "surfacePeer0": "hsl(270, 100%, 89.2745098039%)",
+            "surface1": "hsl(270, 100%, 86.2745098039%)",
+            "surfacePeer1": "hsl(270, 100%, 84.2745098039%)",
+            "surface2": "hsl(270, 100%, 81.2745098039%)",
+            "surfacePeer2": "hsl(270, 100%, 79.2745098039%)",
+            "surface3": "hsl(270, 100%, 76.2745098039%)",
+            "surfacePeer3": "hsl(270, 100%, 74.2745098039%)",
+            "surface4": "hsl(270, 100%, 71.2745098039%)",
+            "surfacePeer4": "hsl(270, 100%, 69.2745098039%)",
+            "scaleLabelColor": "black",
+            "flowContainerStroke": "hsl(60, 60%, 83.5294117647%)",
+            "rectBkgColor": "hsl(80, 100%, 96.2745098039%)",
+            "transitionColor": "#333333",
+            "transitionLabelColor": "#333",
+            "stateLabelColor": "#131300",
+            "stateBkg": "#ECECFF",
+            "labelBackgroundColor": "#ECECFF",
+            "compositeBackground": "white",
+            "altBackground": "#f0f0f0",
+            "compositeTitleBackground": "#ECECFF",
+            "compositeBorder": "#9370DB",
+            "innerEndBackground": "#9370DB",
+            "specialStateColor": "#333333",
+            "classText": "#131300",
+            "fillType0": "#ECECFF",
+            "fillType1": "#ffffde",
+            "fillType2": "hsl(304, 100%, 96.2745098039%)",
+            "fillType3": "hsl(124, 100%, 93.5294117647%)",
+            "fillType4": "hsl(176, 100%, 96.2745098039%)",
+            "fillType5": "hsl(-4, 100%, 93.5294117647%)",
+            "fillType6": "hsl(8, 100%, 96.2745098039%)",
+            "fillType7": "hsl(188, 100%, 93.5294117647%)",
+            "pie1": "#ECECFF",
+            "pie2": "#ffffde",
+            "pie3": "hsl(80, 100%, 56.2745098039%)",
+            "pie4": "hsl(240, 100%, 86.2745098039%)",
+            "pie5": "hsl(60, 100%, 63.5294117647%)",
+            "pie6": "hsl(80, 100%, 76.2745098039%)",
+            "pie7": "hsl(300, 100%, 76.2745098039%)",
+            "pie8": "hsl(180, 100%, 56.2745098039%)",
+            "pie9": "hsl(0, 100%, 56.2745098039%)",
+            "pie10": "hsl(300, 100%, 56.2745098039%)",
+            "pie11": "hsl(150, 100%, 56.2745098039%)",
+            "pie12": "hsl(0, 100%, 66.2745098039%)",
+            "pieTitleTextSize": "25px",
+            "pieTitleTextColor": "black",
+            "pieSectionTextSize": "17px",
+            "pieSectionTextColor": "#333",
+            "pieLegendTextSize": "17px",
+            "pieLegendTextColor": "black",
+            "pieStrokeColor": "black",
+            "pieStrokeWidth": "2px",
+            "pieOuterStrokeWidth": "2px",
+            "pieOuterStrokeColor": "black",
+            "pieOpacity": "0.7",
+            "venn1": "hsl(240, 100%, 66.2745098039%)",
+            "venn2": "hsl(60, 100%, 63.5294117647%)",
+            "venn3": "hsl(80, 100%, 56.2745098039%)",
+            "venn4": "hsl(300, 100%, 66.2745098039%)",
+            "venn5": "hsl(180, 100%, 66.2745098039%)",
+            "venn6": "hsl(120, 100%, 63.5294117647%)",
+            "venn7": "hsl(0, 100%, 66.2745098039%)",
+            "venn8": "hsl(180, 100%, 63.5294117647%)",
+            "vennTitleTextColor": "#333",
+            "vennSetTextColor": "#333",
+            "cynefin": {
+              "domainFontSize": 16,
+              "itemFontSize": 12,
+              "boundaryColor": "#333333",
+              "boundaryWidth": 2,
+              "cliffColor": "#8B0000",
+              "cliffWidth": 4,
+              "arrowColor": "#333333",
+              "arrowWidth": 2,
+              "complexBg": "#E8F5E9",
+              "complicatedBg": "#E3F2FD",
+              "chaoticBg": "#FBE9E7",
+              "clearBg": "#FFF8E1",
+              "confusionBg": "#F3E5F5",
+              "textColor": "#333",
+              "labelColor": "#131300"
+            },
+            "quadrant1Fill": "#ECECFF",
+            "quadrant2Fill": "#f1f1ff",
+            "quadrant3Fill": "#f6f6ff",
+            "quadrant4Fill": "#fbfbff",
+            "quadrant1TextFill": "#131300",
+            "quadrant2TextFill": "#0e0e00",
+            "quadrant3TextFill": "#090900",
+            "quadrant4TextFill": "#040400",
+            "quadrantPointFill": "hsl(240, 100%, NaN%)",
+            "quadrantPointTextFill": "#131300",
+            "quadrantXAxisTextFill": "#131300",
+            "quadrantYAxisTextFill": "#131300",
+            "quadrantInternalBorderStrokeFill": "hsl(240, 60%, 86.2745098039%)",
+            "quadrantExternalBorderStrokeFill": "hsl(240, 60%, 86.2745098039%)",
+            "quadrantTitleFill": "#131300",
+            "radar": {
+              "axisColor": "#333333",
+              "axisStrokeWidth": 2,
+              "axisLabelFontSize": 12,
+              "curveOpacity": 0.5,
+              "curveStrokeWidth": 2,
+              "graticuleColor": "#DEDEDE",
+              "graticuleStrokeWidth": 1,
+              "graticuleOpacity": 0.3,
+              "legendBoxSize": 12,
+              "legendFontSize": 12
+            },
+            "wardleyEvolutionColor": "#dc3545",
+            "wardley": {
+              "backgroundColor": "white",
+              "axisColor": "#333333",
+              "axisTextColor": "#131300",
+              "gridColor": "lightgrey",
+              "componentFill": "white",
+              "componentStroke": "#333333",
+              "componentLabelColor": "#131300",
+              "linkStroke": "#333333",
+              "evolutionStroke": "#dc3545",
+              "annotationStroke": "#333333",
+              "annotationTextColor": "#131300",
+              "annotationFill": "white"
+            },
+            "xyChart": {
+              "backgroundColor": "white",
+              "titleColor": "#131300",
+              "dataLabelColor": "#131300",
+              "legendTextColor": "#131300",
+              "xAxisTitleColor": "#131300",
+              "xAxisLabelColor": "#131300",
+              "xAxisTickColor": "#131300",
+              "xAxisLineColor": "#131300",
+              "yAxisTitleColor": "#131300",
+              "yAxisLabelColor": "#131300",
+              "yAxisTickColor": "#131300",
+              "yAxisLineColor": "#131300",
+              "plotColorPalette": "#ECECFF,#8493A6,#FFC3A0,#DCDDE1,#B8E994,#D1A36F,#C3CDE6,#FFB6C1,#496078,#F8F3E3"
+            },
+            "requirementBackground": "#ECECFF",
+            "requirementBorderColor": "hsl(240, 60%, 86.2745098039%)",
+            "requirementBorderSize": "1",
+            "requirementTextColor": "#131300",
+            "relationColor": "#333333",
+            "relationLabelBackground": "rgba(232,232,232, 0.8)",
+            "relationLabelColor": "black",
+            "git0": "hsl(240, 100%, 46.2745098039%)",
+            "git1": "hsl(60, 100%, 43.5294117647%)",
+            "git2": "hsl(80, 100%, 46.2745098039%)",
+            "git3": "hsl(210, 100%, 46.2745098039%)",
+            "git4": "hsl(180, 100%, 46.2745098039%)",
+            "git5": "hsl(150, 100%, 46.2745098039%)",
+            "git6": "hsl(300, 100%, 46.2745098039%)",
+            "git7": "hsl(0, 100%, 46.2745098039%)",
+            "gitInv0": "hsl(60, 100%, 3.7254901961%)",
+            "gitInv1": "rgb(0, 0, 160.5)",
+            "gitInv2": "rgb(48.8333333334, 0, 146.5000000001)",
+            "gitInv3": "rgb(146.5000000001, 73.2500000001, 0)",
+            "gitInv4": "rgb(146.5000000001, 0, 0)",
+            "gitInv5": "rgb(146.5000000001, 0, 73.2500000001)",
+            "gitInv6": "rgb(0, 146.5000000001, 0)",
+            "gitInv7": "rgb(0, 146.5000000001, 146.5000000001)",
+            "gitBranchLabel0": "#ffffff",
+            "gitBranchLabel1": "black",
+            "gitBranchLabel2": "black",
+            "gitBranchLabel3": "#ffffff",
+            "gitBranchLabel4": "black",
+            "gitBranchLabel5": "black",
+            "gitBranchLabel6": "black",
+            "gitBranchLabel7": "black",
+            "tagLabelColor": "#131300",
+            "tagLabelBackground": "#ECECFF",
+            "tagLabelBorder": "hsl(240, 60%, 86.2745098039%)",
+            "tagLabelFontSize": "10px",
+            "commitLabelColor": "#000021",
+            "commitLabelBackground": "#ffffde",
+            "commitLabelFontSize": "10px",
+            "emUiFill": "white",
+            "emUiStroke": "#dbdada",
+            "emProcessorFill": "#edb3f6",
+            "emProcessorStroke": "#b88cbf",
+            "emReadModelFill": "#d3f1a2",
+            "emReadModelStroke": "#a3b732",
+            "emCommandFill": "#bcd6fe",
+            "emCommandStroke": "#679ac3",
+            "emEventFill": "#ffb778",
+            "emEventStroke": "#c19a0f",
+            "emSwimlaneBackgroundOdd": "rgb(250,250,250)",
+            "emSwimlaneBackgroundStroke": "rgb(240,240,240)",
+            "emArrowhead": "#333333",
+            "emRelationStroke": "#333333",
+            "attributeBackgroundColorOdd": "#ffffff",
+            "attributeBackgroundColorEven": "#f2f2f2",
+            "cScaleLabel0": "#ffffff",
+            "cScaleLabel3": "#ffffff",
+            "cScaleLabel1": "black",
+            "cScaleLabel2": "black",
+            "cScaleLabel4": "black",
+            "cScaleLabel5": "black",
+            "cScaleLabel6": "black",
+            "cScaleLabel7": "black",
+            "cScaleLabel8": "black",
+            "cScaleLabel9": "black",
+            "cScaleLabel10": "black",
+            "cScaleLabel11": "black"
+          },
+          "railroad": {},
+          "treemap": {
+            "useMaxWidth": true,
+            "padding": 10,
+            "diagramPadding": 8,
+            "showValues": true,
+            "nodeWidth": 100,
+            "nodeHeight": 40,
+            "borderWidth": 1,
+            "valueFontSize": 12,
+            "labelFontSize": 14,
+            "valueFormat": ","
+          }
+        },
+        "direction": "TB"
+      },
+      "semantic_status": "complete",
+      "native_svg_serialization": "XMLSerializer applied to the rendered native SVG DOM",
+      "geometry_provenance": "actual Chromium native SVG",
+      "rendered_svg": "/home/nvidia/ping/productive-ui/evidence/v08/skill-breadth-35/diagram-models/final-er/page-0.svg"
+    }
+  ],
+  "diagnostics": [],
+  "runtime": {
+    "node": "v24.15.0",
+    "renderer": {
+      "name": "mermaid",
+      "version": "12.4.1"
+    },
+    "browser": "159.0.8154.6"
+  },
+  "selected_pages": [
+    0
+  ],
+  "review": {
+    "0": {
+      "status": "no-findings-in-measured-checks",
+      "findings": [],
+      "coverage": {
+        "node_bounds": {
+          "measured": 3,
+          "expected": 3
+        },
+        "group_bounds": {
+          "measured": 0,
+          "expected": 0
+        },
+        "bound_label_bounds": {
+          "measured": 2,
+          "expected": 2
+        },
+        "edge_routes": {
+          "measured": 2,
+          "expected": 2
+        },
+        "method": "Native axis-aligned bounds; 1 px overlap / 2 px containment tolerance. Native SVG routes sampled at <=2 px except explicit capped paths.",
+        "not_checked": [
+          "perceptual readability",
+          "line-line crossings",
+          "occlusion and clipping masks",
+          "contrast",
+          "nonrectangular silhouette intersection"
+        ],
+        "unmeasured_nodes": [],
+        "unmeasured_groups": [],
+        "unmeasured_labels": [],
+        "unmeasured_edges": [],
+        "status": "measured"
+      },
+      "source_warnings": []
+    }
+  }
+}

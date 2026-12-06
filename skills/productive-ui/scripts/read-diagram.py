@@ -525,6 +525,22 @@ def read_plantuml(path, jar, render_dir=None):
                                     "message": native_page.findtext("diagnostic", "")})
                 for error in native_page.findall("error"):
                     diagnostics.append({"code": "plantuml-syntax-error", "page": page["index"], "source_line": error.get("source_line"), "message": error.findtext("message", ""), "source_line_text": error.findtext("source_line_text", "")})
+            if native_page.get("semantic_model") == "sequence":
+                def event_record(item):
+                    value = dict(item.attrib)
+                    for child in item:
+                        if child.tag == "label":
+                            value["label_lines"] = [line.text or "" for line in child.findall("line")]
+                            value["label"] = "\n".join(value["label_lines"])
+                        elif child.tag == "note":
+                            value.setdefault("notes", []).append(event_record(child))
+                        elif child.tag == "participant":
+                            value.setdefault("participants", []).append(child.text)
+                        else:
+                            value[child.tag] = child.text
+                    return value
+                page["sequence"] = {"events": [event_record(item) for item in native_page.findall("event")]}
+                page["warnings"].extend(item.text for item in native_page.findall("warning") if item.text)
             for item in native_page:
                 if item.tag not in ("node", "group", "edge"):
                     continue
@@ -538,11 +554,26 @@ def read_plantuml(path, jar, render_dir=None):
                     record["stereotype"] = item.findtext("stereotype")
                 if item.tag != "edge":
                     record["source_id"] = item.get("alias")
-                    record["id_origin"] = "native-qualified-name"
+                    record["id_origin"] = "source-alias" if "sequence" in page else "native-qualified-name"
                 else:
                     record["arrows"] = {"start": item.get("decor2"), "end": item.get("decor1")}
                     record["native_code_line"] = item.findtext("native_code_line")
                 page[{"node": "nodes", "group": "groups", "edge": "edges"}[item.tag]].append(record)
+            if "sequence" in page:
+                page["sequence"]["participants"] = page["nodes"]
+                events = page["sequence"]["events"]
+                page["sequence"]["coverage"] = {"status": "partial" if any(e.get("projection") == "unavailable" for e in events) else "complete",
+                                                "events": len(events), "projected": sum(e.get("projection") != "unavailable" for e in events)}
+                if page["sequence"]["coverage"]["status"] == "partial":
+                    page["native_status"] = "partial"
+                    status = "partial"
+                for event in page["sequence"]["events"]:
+                    if event.get("kind") in ("Message", "MessageExo"):
+                        page["edges"].append({
+                            "id": "event:" + event["index"], "id_origin": "sequence-order",
+                            "source": event.get("source"), "target": event.get("target"),
+                            "label": event.get("label", ""), "visible": True, "source_record": event
+                        })
             for group in page["groups"]:
                 group["children"] = [r["id"] for r in page["nodes"] + page["groups"] if r.get("parent_id") == group["id"]]
             svg_path = Path(native_page.get("svg"))
@@ -577,6 +608,8 @@ def route_intersects(route, bounds, inset=2):
 
 
 def review_page(page):
+    if page.get("quadrant"):
+        return {"status": "partial", "findings": [], "coverage": {"status": "partial", "method": "Official quadrant render model; inspect at intended publication size.", "not_checked": ["point and label overlap", "axis readability", "contrast", "clipping", "source-normalized coordinate interpretation"]}}
     if page.get("native_status", page.get("semantic_status", "complete")) != "complete":
         return {"status": "unavailable", "findings": None, "coverage": {"status": "unavailable", "reason": "Native semantic model was rejected or is unsupported; no geometry verdict is issued."}}
     findings = []

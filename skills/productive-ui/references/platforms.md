@@ -90,3 +90,8 @@ Choose a single glance or brief decision. Put its value and completion action wh
 For a reading app that already ships on web, improve its browser flow first: preserve the source URL, selection, note draft, and return position. Build a two-pane reading view only at widths that support its reading measure; use source → reader navigation on narrow screens. Replay citation lookup and note saving on both.
 
 Attach evidence to the surface exercised: browser viewport for layout, mobile browser for touch interaction, emulator for platform navigation, and physical device for hardware-dependent behavior. Report the exact device and task for those claims.
+
+
+## Query the implementation stack
+
+When a platform-specific implementation detail changes the design, use `scripts/design-catalog.py search STACK TASK --kind stack`. The small catalog includes JavaFX, WPF, WinUI and Avalonia alongside web, native Apple and cross-platform stacks. Each result states the installed-version constraint and primary documentation route. Pass `--version` for a versioned JavaFX or React Native source. Read that route, inspect the project's actual SDK/runtime and operate its native controls; keep the existing platform workflow above.

@@ -1,0 +1,58 @@
+{
+  "format": "productive-ui.diagram.v1",
+  "source": "/home/nvidia/ping/productive-ui/evidence/v08/skill-breadth-35/diagram-models/er.mmd",
+  "container": "mermaid",
+  "source_text": "erDiagram\n    READER ||--o{ RESERVATION : makes\n    EDITION ||--o{ RESERVATION : contains\n    READER {\n      string reader_id PK \"Original reader ID\"\n      string name \"Élodie / 讀者\"\n    }\n    RESERVATION {\n      string id PK\n      string reader_id FK\n      int copies \"24 copies\"\n    }\n    EDITION {\n      string edition_id PK\n      string title\n    }\n",
+  "status": "unsupported",
+  "available_pages": [
+    {
+      "index": 0,
+      "id": null,
+      "name": null
+    }
+  ],
+  "pages": [
+    {
+      "index": 0,
+      "id": null,
+      "name": null,
+      "nodes": [],
+      "groups": [],
+      "edges": [],
+      "labels": [],
+      "layers": [],
+      "warnings": [],
+      "native_type": "er",
+      "semantic_status": "unsupported",
+      "geometry_provenance": "actual Chromium native SVG",
+      "rendered_svg": "/home/nvidia/ping/productive-ui/evidence/v08/skill-breadth-35/diagram-models/baseline-er/page-0.svg"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "unsupported-mermaid-model",
+      "message": "Native parser accepted er; semantic projection currently supports flowcharts. Source and native SVG are retained."
+    }
+  ],
+  "runtime": {
+    "node": "v24.15.0",
+    "renderer": {
+      "name": "mermaid",
+      "version": "12.4.1"
+    },
+    "browser": "159.0.8154.6"
+  },
+  "selected_pages": [
+    0
+  ],
+  "review": {
+    "0": {
+      "status": "unavailable",
+      "findings": null,
+      "coverage": {
+        "status": "unavailable",
+        "reason": "Native semantic model was rejected or is unsupported; no geometry verdict is issued."
+      }
+    }
+  }
+}

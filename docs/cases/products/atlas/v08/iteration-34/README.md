@@ -12,4 +12,4 @@ The single Nutrition.css change is integrated into the actual repository and the
 - [Complete builder report, alternatives and original probes](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-refinement-34/report.md)
 - [Previous native set restore and fresh-login proof](../iteration-33/README.md)
 
-The latest sealed independent Atlas judgment applies to Atlas30:91/100, daily adoption Yes and world-class No. The fresh review of the exact integrated34 frontend is in progress.
+The independent daily35 reviewer operated this exact integrated34 frontend and scored it86/100:daily adoption Yes,world-class No. [Complete sealed judgment, original inputs and deductions](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/daily-cold-35/PHASE1-SEALED.md).

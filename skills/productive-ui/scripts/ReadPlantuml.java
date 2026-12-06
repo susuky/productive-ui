@@ -14,6 +14,7 @@ import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.error.PSystemError;
 import net.sourceforge.plantuml.version.Version;
 import net.atmp.CucaDiagram;
+import net.sourceforge.plantuml.sequencediagram.*;
 
 /** Native PlantUML model projection. Run with Java source-file mode and the official jar. */
 class ReadPlantuml {
@@ -35,6 +36,11 @@ class ReadPlantuml {
     if(!Display.isNull(e.getDisplay()))lines(n,"label",e.getDisplay());
     if(e.getBodier()!=null)lines(n,"body",e.getBodier().getRawBody());
     if(e.getStereotype()!=null)text(n,"stereotype",e.getStereotype().toString());
+  }
+  static void sequenceNote(Element item,Note note){
+    attr(item,"participant",note.getParticipant()==null?null:note.getParticipant().getCode());
+    attr(item,"participant2",note.getParticipant2()==null?null:note.getParticipant2().getCode());
+    attr(item,"position",note.getPosition());attr(item,"note_style",note.getNoteStyle());lines(item,"label",note.getDisplay());
   }
   public static void main(String[] args)throws Exception{
     if(args.length!=3)throw new IllegalArgumentException("source.puml model.xml render-directory");
@@ -72,6 +78,49 @@ class ReadPlantuml {
           if(!Display.isNull(link.getLabel()))lines(edge,"label",link.getLabel());
         }
         text(page,"warning",diagram.getWarningOrError());
+      }else if(diagram instanceof SequenceDiagram sequence){
+        attr(page,"status","complete");attr(page,"semantic_model","sequence");
+        for(Participant participant:sequence.participants()){
+          Element n=child(page,"node");attr(n,"id",participant.getCode());attr(n,"alias",participant.getCode());
+          attr(n,"uid",participant.getUid());attr(n,"type",participant.getType());attr(n,"visible",true);
+          attr(n,"order",participant.getOrder());attr(n,"initial_life",participant.getInitialLife());
+          lines(n,"label",participant.getDisplay(false));
+          if(participant.getLocation()!=null)attr(n,"source_line",participant.getLocation().getPosition()+1);
+          if(participant.getStereotype()!=null)text(n,"stereotype",participant.getStereotype().toString());
+          if(sequence.getEnglober(participant)!=null)text(n,"box",sequence.getEnglober(participant).toString());
+        }
+        int eventIndex=0;
+        for(Event event:sequence.events()){
+          Element item=child(page,"event");attr(item,"index",eventIndex++);attr(item,"kind",event.getClass().getSimpleName());
+          attr(item,"parallel",event.isParallel());
+          if(event instanceof AbstractMessage message){
+            attr(item,"source",message.getParticipant1()==null?null:message.getParticipant1().getCode());
+            attr(item,"target",message.getParticipant2()==null?null:message.getParticipant2().getCode());
+            attr(item,"uid",message.getUid());attr(item,"number",message.getMessageNumber());
+            attr(item,"arrow",message.getArrowConfiguration());attr(item,"activate",message.isActivate());
+            attr(item,"deactivate",message.isDeactivate());attr(item,"create",message.isCreate());attr(item,"destroy",message.isDestroy());
+            if(message.getLineLocation()!=null)attr(item,"source_line",message.getLineLocation().getPosition()+1);
+            lines(item,"label",message.getLabel());
+            for(Note note:message.getNoteOnMessages())sequenceNote(child(item,"note"),note);
+            if(message instanceof MessageExo exo)attr(item,"external_type",exo.getType());
+          }else if(event instanceof Note note){sequenceNote(item,note);
+          }else if(event instanceof LifeEvent life){
+            attr(item,"participant",life.getParticipant().getCode());attr(item,"life_type",life.getType());
+            attr(item,"message_uid",life.getMessage()==null?null:life.getMessage().getUid());
+          }else if(event instanceof Grouping group){
+            attr(item,"group_type",group.getType());attr(item,"level",group.getLevel());
+            text(item,"title",group.getTitle());text(item,"comment",group.getComment());
+          }else if(event instanceof Reference reference){
+            for(Participant participant:reference.getParticipant())text(item,"participant",participant.getCode());
+            lines(item,"label",reference.getStrings());
+            for(Note note:reference.getNoteOnMessages())sequenceNote(child(item,"note"),note);
+          }else if(event instanceof Delay delay){lines(item,"label",delay.getText());
+          }else if(event instanceof Divider divider){lines(item,"label",divider.getText());
+          }else{
+            attr(item,"projection","unavailable");text(item,"native_description",event.toString());
+            text(page,"warning","Unprojected sequence event: "+event.getClass().getName());
+          }
+        }
       }else{
         attr(page,"status","unsupported");text(page,"diagnostic","Native model "+diagram.getClass().getName()+" has no CucaDiagram graph projection.");if(failed==0)failed=3;
       }

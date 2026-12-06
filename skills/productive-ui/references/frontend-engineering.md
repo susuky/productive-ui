@@ -106,3 +106,8 @@ For a locally opened or offline deliverable, exercise that exact delivery path. 
 Choose an exporter for the object being exported. A text document, native canvas and image may share a menu while requiring different renderers. Keep editable formats attached to the original model; use the actual scene for image, SVG or PDF and its readable source text for Markdown. A successful download must contain the intended object, scope and current saved state. Open each offered output in its reader: inspect PDF pages, standalone HTML assets, readable text, archive entries and the native model after import. Replay the same existing data so a shared document serializer cannot silently print a canvas scene as JSON.
 
 Choose media defaults from the decoded content when the initial choice determines what survives export. For a transparent image, inspect actual alpha values and select a compatible output before its first download; keep an explicit codec choice or saved preference authoritative. Decode the actual file and compare its dimensions and alpha against the source. Replay an opaque input and an explicit preference as well.
+
+
+## Verify the installed offline entry
+
+When a service worker supports offline use, test the exact published entry and asset URLs, including query parameters. Install in a fresh browser profile, wait for service-worker control, clear only the ordinary HTTP cache, then disconnect and reopen the same route. Inspect the actual stylesheet, module execution and complete saved content. Precache the URLs the entry requests; the Coffee study's first offline reopen lost its typography and list because its HTML used versioned URLs while its precache listed unversioned files. Replay the installed route after the precise repair.

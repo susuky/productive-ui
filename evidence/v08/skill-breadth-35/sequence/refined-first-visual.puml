@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FAF8F2
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 15
+skinparam sequence {
+  ActorBackgroundColor #173C35
+  ActorFontColor white
+  ParticipantBackgroundColor #173C35
+  ParticipantFontColor white
+  ParticipantBorderColor #173C35
+  ArrowColor #345C50
+  LifeLineBorderColor #A5B4AA
+  GroupBackgroundColor #F1EEE5
+  GroupBorderColor #A5B4AA
+  NoteBackgroundColor #F5ECD6
+}
+hide footbox
+actor "讀者 — Élodie" as R
+participant "Edition desk" as E
+participant "印刷機" as P
+autonumber
+R -> E: Reserve 24 copies — café edition
+activate E
+note over R,E
+Keep the handwritten margin note
+繁體中文 / 日本語 / Élodie
+end note
+alt stock available
+  loop one proof per paper
+    E -> P: Print a colour proof
+    P --> E: Proof ready
+  end
+  E --> R: Confirm Thursday 14:30
+else awaiting paper
+  E ->> P: Request paper delivery
+  E --> R: Keep the reservation
+end
+deactivate E
+@enduml

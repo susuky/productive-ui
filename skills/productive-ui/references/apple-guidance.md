@@ -1,10 +1,10 @@
 # Apple guidance lookup and source-cited review
 
-Use this route for a concrete iPhone, iPad or Mac question about navigation, windows, input or system document behavior. Start with the project's actual framework and supported OS/SDK.
+Use this route for a concrete Apple HIG question, a native framework decision, or an Apple-platform review of a Flutter, React Native, Tauri or Electron app. Start with the project's actual framework and supported OS/SDK.
 
 ## Find the applicable rule
 
-The executable Python CLI uses a small self-authored index of official Apple HIG and framework pages. It needs Python 3 and its standard library.
+The executable Python CLI combines focused self-authored review actions with an index of 166 official HIG topic URLs and native/cross-platform framework routes. It needs Python 3 and its standard library.
 
 ~~~sh
 python3 scripts/apple-guidance.py search sidebar compact --platform iPad --framework SwiftUI --read
@@ -12,7 +12,7 @@ python3 scripts/apple-guidance.py keyboard maximum "Dynamic Type" editor --platf
 python3 scripts/apple-guidance.py document windows close restore key --platform Mac --framework AppKit --read
 ~~~
 
-Run these commands from this skill directory, or use the script's full path from any directory. Platform aliases include iPhone/iOS, iPad/iPadOS and Mac/macOS. Framework names are case-insensitive.
+Run these commands from this skill directory, or use the script's full path from any directory. Platform aliases include iPhone/iOS, iPad/iPadOS and Mac/macOS. Framework names are case-insensitive. The lookup also accepts Flutter, React-Native, Tauri, Electron, WidgetKit and ActivityKit. Catalog entries require reading the actual platform subsection; their index timestamps describe topic discovery.
 
 Each result contains its applicability condition, concrete review actions and original Apple URL. The optional **--read** retrieves the current official Markdown page and reports the read time, HTTP outcome, title, framework and source-provided API availability. **--format json** exposes the same fields for a review record.
 
@@ -24,7 +24,32 @@ python3 scripts/apple-guidance.py --id keyboard-layout-guide --read --format jso
 python3 scripts/apple-guidance.py 鍵盤 最大字級 --platform iPhone --framework UIKit
 ~~~
 
-Topics are navigation, windows, input and system. Exit 0 means matches were returned and requested live reads succeeded; 1 reports a live-source read failure; 2 means no indexed match. A no-match result calls for broader terms or a direct official-source lookup.
+Focused topics include navigation, windows, input and system. The broader catalog adds foundations, patterns, components, inputs, technologies and their individual topics. Exit 0 means matches were returned and requested live reads succeeded; 1 reports a live-source read failure; 2 means no indexed match. A no-match result calls for broader terms or a direct official-source lookup.
+
+## Broader topics and framework boundaries
+
+~~~sh
+python3 scripts/apple-guidance.py widgets --framework Flutter --limit 1 --read --format json
+python3 scripts/apple-guidance.py "live activities" --framework ActivityKit --limit 1 --article
+python3 scripts/apple-guidance.py materials --platform Mac --limit 1 --article
+python3 scripts/apple-guidance.py menus --framework Tauri --limit 2 --read
+python3 scripts/apple-guidance.py buttons --framework React-Native --limit 1 --read
+~~~
+
+`--read` adds actual HTTP metadata and the article outline. `--article` includes the current official Markdown so the agent can inspect its rules directly; use one result when reading deeply. The returned `implementation_route` names the framework/native boundary, concrete replay actions and primary implementation sources. Match the project's installed versions before editing APIs.
+
+The topic catalog contains titles and URLs discovered from Apple's own category pages. It does not label an unvisited topic as reviewed. Focused entries retain their own source inspection dates; actual reads carry a separate current timestamp.
+
+| Surface | Review the actual experience |
+|---|---|
+| Widgets | Use the actual timeline data; inspect supported family sizes, rendering/tint modes, long content and a tap/action returning to the corresponding app object. |
+| Live Activities | Operate start, update, stale, end and dismissal; inspect compact, minimal, expanded and lock-screen presentations for supported devices. |
+| Materials | Identify the functional navigation/control layer and the content layer. Inspect the supported system material in light/dark and reduced-transparency/high-contrast settings. |
+| Menus | Use concise action labels, meaningful grouping and state marks; operate commands against the current selection and focused window. |
+| Flutter / React Native | Verify adaptive navigation, text editing, keyboard avoidance, Dynamic Type and VoiceOver in the target runtime. Native extension targets own WidgetKit/ActivityKit surfaces. |
+| Tauri / Electron | Separate webview content from native menu, window and document behavior. Verify two-window command targeting, draft close/reopen and native file dialogs. |
+
+For widgets, Live Activities, materials and menus, start with their current HIG topic through this lookup. A source inspection supplies the applicable rule; the product replay supplies the observed finding.
 
 ## Read and apply the current source
 
@@ -50,6 +75,6 @@ For each finding, write: applicability condition → Apple source → observed b
 
 ## Index ownership and maintenance
 
-The index is **data/apple-guidance.json**: 18 focused entries covering HIG, SwiftUI, UIKit and AppKit. Each has an original URL, readable URL, inspection time, platform/framework tags, applicability conditions and self-authored review actions. All current entries were read from official Apple sources on 2026-12-05.
+The focused index is **data/apple-guidance.json**: 18 reviewed entries covering HIG, SwiftUI, UIKit and AppKit. **data/apple-topics.json** contains 166 official topic links; **data/apple-frameworks.json** carries implementation boundaries and primary routes. Each has an original URL, readable URL, inspection time, platform/framework tags, applicability conditions and self-authored review actions. All current entries were read from official Apple sources on 2026-12-05.
 
 Update the relevant entry after reading its current primary page. Store concise original guidance and source metadata. Current source reads happen on demand; the skill does not bundle a third-party corpus or Apple article archive.

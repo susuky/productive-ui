@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Search original directions and official stack routes; materialize a small licensed brand kit."""
+import argparse
+import importlib.util
+import json
+import re
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+INDEX = ROOT / "data" / "design-catalog.json"
+
+def entries():
+    return json.loads(INDEX.read_text())["entries"]
+
+def search(args):
+    terms = set(re.findall(r"[\w-]+", " ".join(args.query).casefold()))
+    results = []
+    for entry in entries():
+        if args.kind and entry["kind"] != args.kind:
+            continue
+        if args.density and entry.get("density") != args.density:
+            continue
+        title = (entry["id"] + " " + entry["title"]).casefold()
+        keywords = " ".join(entry.get("keywords", [])).casefold()
+        body = json.dumps(entry, ensure_ascii=False).casefold()
+        found = [term for term in terms if term in body]
+        if terms and not found:
+            continue
+        score = sum(8 * (term in title) + 4 * (term in keywords) + (term in body) for term in found)
+        item = {**entry, "matched_terms": found}
+        if args.version and entry["kind"] == "stack":
+            item["project_version"] = args.version
+            if entry["id"] == "javafx":
+                item["sources"] = [url.replace("/25/", "/" + args.version.split(".")[0] + "/") for url in entry["sources"]]
+            if entry["id"] == "react-native":
+                version = ".".join(args.version.split(".")[:2])
+                item["sources"] = [url.replace("/docs/", "/docs/" + version + "/") for url in entry["sources"]]
+            item["version_action"] = "Read these sources for the project's installed version before using an API."
+        results.append((score, entry["id"], item))
+    results.sort(key=lambda row: (-row[0], row[1]))
+    print(json.dumps({"query": " ".join(args.query), "results": [row[2] for row in results[:args.limit]]}, ensure_ascii=False, indent=2))
+
+def rgb(value):
+    return {"colorSpace": "srgb", "components": [int(value[i:i+2], 16) / 255 for i in (1, 3, 5)], "alpha": 1}
+
+def kit_tokens(style):
+    result = {"color": {name: {"$type": "color", "$value": rgb(value)} for name, value in style["colors"].items()}}
+    result["type"] = {
+        "display": {"$type": "fontFamily", "$value": [v.strip() for v in style["display_font"].split(",")]},
+        "body": {"$type": "fontFamily", "$value": [v.strip() for v in style["body_font"].split(",")]}}
+    result["space"] = {name: {"$type": "dimension", "$value": {"value": value, "unit": "rem"}} for name, value in {"small":.5, "medium":1, "large":2, "section":4}.items()}
+    result["control"] = {"radius":{"$type":"dimension","$value":{"value":4,"unit":"px"}}}
+    return result
+
+def material(style):
+    ink = style["colors"]["text"]
+    kind = style["material"]
+    shapes = {
+        "paper": '<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/></filter><rect width="160" height="160" filter="url(#paper)" opacity=".09"/>',
+        "grain": '<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".24 .66" numOctaves="2" stitchTiles="stitch"/></filter><rect width="160" height="160" filter="url(#grain)" opacity=".1"/>',
+        "grid": f'<path d="M0 0H160V160M0 40H160M0 80H160M0 120H160M40 0V160M80 0V160M120 0V160" fill="none" stroke="{ink}" stroke-opacity=".07"/>',
+        "stars": f'<g fill="{ink}" opacity=".16"><circle cx="17" cy="26" r="1"/><circle cx="113" cy="51" r="1.3"/><circle cx="57" cy="132" r=".8"/><circle cx="142" cy="117" r="1"/></g>',
+        "rules": f'<path d="M0 39.5H160M0 79.5H160M0 119.5H160M0 159.5H160" stroke="{ink}" stroke-opacity=".06"/>',
+        "waves": f'<path d="M-40 40Q0 0 40 40T120 40T200 40M-40 100Q0 60 40 100T120 100T200 100M-40 160Q0 120 40 160T120 160T200 160" fill="none" stroke="{ink}" stroke-opacity=".07"/>',
+        "hatch": f'<path d="M0 160L160 0M-40 160L120 0M40 160L200 0M-80 160L80 0M80 160L240 0" stroke="{ink}" stroke-opacity=".06"/>',
+        "leaves": f'<g fill="none" stroke="{ink}" stroke-opacity=".08"><path d="M30 130Q20 30 110 20Q120 110 30 130ZM30 130L110 20M50 100L92 91M68 75L67 40"/></g>',
+        "orbit": f'<g fill="none" stroke="{ink}" stroke-opacity=".07"><ellipse cx="80" cy="80" rx="70" ry="24" transform="rotate(-35 80 80)"/><circle cx="80" cy="80" r="52"/></g>'
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">' + shapes[kind] + '</svg>'
+
+def download_asset(asset, output):
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", asset["id"]):
+        raise ValueError("Use a lowercase asset ID with optional hyphens.")
+    with urllib.request.urlopen(asset["asset_url"], timeout=45) as response:
+        content = response.read()
+        content_type = response.headers.get_content_type()
+        resolved_url = response.geturl()
+    extension = {"image/jpeg":".jpg", "image/png":".png", "image/webp":".webp", "image/svg+xml":".svg"}.get(content_type)
+    if not extension:
+        raise ValueError("Asset provider returned an unsupported image format: " + content_type)
+    filename = asset["id"] + extension
+    (output / filename).write_bytes(content)
+    return {**asset, "local_file":filename, "downloaded_at":datetime.now(timezone.utc).isoformat(),
+            "resolved_url":resolved_url, "content_type":content_type, "bytes":len(content)}
+
+def acquire(args):
+    asset = json.loads(Path(args.record).read_text())
+    for key in ["id", "title", "creator", "source", "license", "license_url", "asset_url"]:
+        if not asset.get(key):
+            raise ValueError("Asset record needs " + key)
+    output = Path(args.out)
+    output.mkdir(parents=True, exist_ok=True)
+    downloaded = download_asset(asset, output)
+    attribution_path = output / "ATTRIBUTION.json"
+    attribution = json.loads(attribution_path.read_text()) if attribution_path.exists() else {"assets":[]}
+    attribution["assets"] = [a for a in attribution.get("assets",[]) if a["id"] != asset["id"]] + [downloaded]
+    attribution_path.write_text(json.dumps(attribution, ensure_ascii=False, indent=2) + "\n")
+    print(json.dumps({"status":"acquired","out":str(output),"asset":downloaded}, ensure_ascii=False, indent=2))
+
+def materialize(args):
+    by_id = {entry["id"]: entry for entry in entries()}
+    style = by_id[args.style]
+    if style["kind"] != "style":
+        raise ValueError("Choose a style ID.")
+    output = Path(args.out)
+    output.mkdir(parents=True, exist_ok=True)
+    spec = importlib.util.spec_from_file_location("pui_tokens", ROOT / "scripts" / "export-design-system.py")
+    exporter = importlib.util.module_from_spec(spec); spec.loader.exec_module(exporter)
+    tokens, css = exporter.export(kit_tokens(style))
+    (output / "design-system.tokens.json").write_text(json.dumps(tokens, indent=2) + "\n")
+    (output / "design-system.css").write_text(css)
+    (output / "material.svg").write_text(material(style))
+    (output / "brand.css").write_text("""@import url("./design-system.css");
+.pui-material{background-color:var(--color-background);background-image:url("./material.svg")}
+.pui-display{font-family:var(--type-display);font-weight:400;text-wrap:balance}
+.pui-body{font-family:var(--type-body);color:var(--color-text)}
+.pui-action{font:inherit;background:var(--color-accent);color:var(--color-background);border:0;min-height:44px;padding:.75rem 1.25rem;border-radius:var(--control-radius)}
+.pui-action:focus-visible{outline:3px solid var(--color-text);outline-offset:4px}
+.pui-rule{border:0;border-block-start:1px solid var(--color-border)}
+@media(prefers-reduced-motion:reduce){.pui-action{transition:none}}
+""")
+    attribution = {"style": args.style, "material": {"creator":"Productive UI", "license":"MIT", "source":"Original procedural SVG in this package"}, "assets":[]}
+    if args.asset:
+        asset = by_id[args.asset]
+        if asset["kind"] != "asset":
+            raise ValueError("Choose an asset ID.")
+        attribution["assets"].append(download_asset(asset, output))
+    (output / "ATTRIBUTION.json").write_text(json.dumps(attribution, ensure_ascii=False, indent=2) + "\n")
+    (output / "DESIGN.md").write_text("# " + style["title"] + "\n\n" + style["use_when"] + "\n\n## Composition\n\n" + style["composition"] + "\n\n## Material and typography\n\n" + style["material"] + " material, " + style["display_font"] + " display type, " + style["body_font"] + " body type.\n\nUse logical padding, margin and alignment for RTL. Place texture outside dense reading regions. Operate the real next action, focus, errors, long content and the phone layout.\n\n## Assets\n\nSee ATTRIBUTION.json for each actual asset's creator, origin and license. Use supplied brand photography when it is central to the product.\n")
+    print(json.dumps({"status":"materialized","style":args.style,"files":[p.name for p in output.iterdir() if p.is_file()],"out":str(output),"assets":attribution["assets"]},ensure_ascii=False,indent=2))
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    query = commands.add_parser("search")
+    query.add_argument("query", nargs="*")
+    query.add_argument("--kind", choices=["style","stack","asset"])
+    query.add_argument("--density", choices=["compact","comfortable","airy"])
+    query.add_argument("--version")
+    query.add_argument("--limit", type=int, default=3)
+    build = commands.add_parser("materialize")
+    build.add_argument("--style", required=True)
+    build.add_argument("--asset")
+    build.add_argument("--out", required=True)
+    acquire_parser = commands.add_parser("acquire")
+    acquire_parser.add_argument("--record", required=True)
+    acquire_parser.add_argument("--out", required=True)
+    args = parser.parse_args()
+    {"search":search, "materialize":materialize, "acquire":acquire}[args.command](args)
+
+if __name__ == "__main__":
+    main()

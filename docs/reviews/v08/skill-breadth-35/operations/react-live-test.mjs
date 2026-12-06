@@ -1,0 +1,37 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import http from 'node:http';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {attachSourceDesign} from './productive-ui/scripts/live-source.mjs';
+const root='/home/nvidia/ping/productive-ui',work=root+'/.artifacts/skill-breadth-35';
+const require=createRequire(root+'/.artifacts/diagram-adapters-29/tools/package.json');
+const {chromium}=require('playwright'),esbuild=require('esbuild');
+const fixture=work+'/react-fixture',evidence=root+'/evidence/v08/skill-breadth-35/react-live';
+await fs.mkdir(fixture+'/src',{recursive:true});await fs.mkdir(evidence,{recursive:true});
+const source=`import React from ${JSON.stringify(require.resolve('react'))};
+import {createRoot} from ${JSON.stringify(require.resolve('react-dom/client'))};
+function App(){const [note,setNote]=React.useState(localStorage.getItem('source-note')||'');const[saved,setSaved]=React.useState('');return <main id="workspace" className="workspace stack"><section><h1>Proof desk</h1><label>Note<textarea value={note} onChange={e=>setNote(e.target.value)} /></label><button onClick={()=>{localStorage.setItem('source-note',note);setSaved('Saved')}}>Save</button><p role="status">{saved}</p></section><section><h2>Next edition</h2><p>Élodie · 繁體中文 · 24 copies</p><p>Keep the quiet margin.</p></section></main>}createRoot(document.getElementById('root')).render(<App/>);\n`;
+await fs.writeFile(fixture+'/src/App.jsx',source);
+await fs.writeFile(fixture+'/index.html','<!doctype html><html lang="en"><meta charset="utf-8"><title>React proof desk</title><style>body{margin:36px;font:18px system-ui;background:#f2efe7;color:#173c35}.workspace{display:grid;gap:32px}.stack{grid-template-columns:1fr}.split{grid-template-columns:1.4fr 1fr}section{padding:24px;background:white}textarea{display:block;width:90%;min-height:100px;font:inherit}button{font:inherit;padding:12px;margin-top:14px}</style><div id="root"></div><script src="/app.js"></script></html>');
+const server=http.createServer(async(req,res)=>{try{if(req.url==='/app.js'){const result=await esbuild.build({entryPoints:[fixture+'/src/App.jsx'],bundle:true,write:false,format:'iife',jsx:'transform',define:{'process.env.NODE_ENV':'"production"'}});res.setHeader('Content-Type','text/javascript');res.end(result.outputFiles[0].contents);}else{res.setHeader('Content-Type','text/html');res.end(await fs.readFile(fixture+'/index.html'));}}catch(e){res.writeHead(500).end(e.message);}});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const browser=await chromium.launch({headless:true}),page=await browser.newPage({viewport:{width:1200,height:760}});
+const record={framework:'React '+require('react/package.json').version,browser:browser.version(),failures:[]};
+try{
+ await page.goto('http://127.0.0.1:'+server.address().port);await page.getByLabel('Note').fill('Fresh React note · Élodie 的繁體中文排版 · retain complete authored content');await page.getByRole('button',{name:'Save',exact:true}).click();
+ record.note=await page.getByLabel('Note').inputValue();await page.screenshot({path:evidence+'/before.png'});
+ await attachSourceDesign(page,{root:fixture,variants:[{id:'split',label:'Parallel proof',selector:'#workspace',css:'$target{grid-template-columns:1.4fr 1fr}',edits:[{path:'src/App.jsx',before:'className="workspace stack"',after:'className="workspace split"'}]}]});
+ await page.locator('#workspace').click({position:{x:3,y:3}});await page.getByRole('button',{name:'Parent',exact:true}).click();await page.getByRole('button',{name:'Parallel proof',exact:true}).click();
+ record.preview=await page.locator('#workspace').evaluate(e=>getComputedStyle(e).gridTemplateColumns);
+ await fs.appendFile(fixture+'/src/App.jsx','// another collaborator preserved this comment\n');
+ await page.getByRole('button',{name:'Accept',exact:true}).click();await page.waitForFunction(()=>window.__puiDesign?.getState().phase==='applied');
+ record.applied=await page.evaluate(()=>window.__puiDesign.getState().decision);
+ await page.getByRole('button',{name:'Close',exact:true}).click();assert.equal(await page.locator('[data-pui-design-overlay]').count(),0);
+ await page.reload();await page.getByLabel('Note').waitFor();
+ record.after={class:await page.locator('#workspace').getAttribute('class'),columns:await page.locator('#workspace').evaluate(e=>getComputedStyle(e).gridTemplateColumns),note:await page.getByLabel('Note').inputValue()};
+ assert.equal(record.after.columns,record.preview);assert.equal(record.after.note,record.note);assert.equal(record.after.class,'workspace split');assert.match(await fs.readFile(fixture+'/src/App.jsx','utf8'),/another collaborator/);
+ await page.screenshot({path:evidence+'/after.png'});await fs.copyFile(fixture+'/src/App.jsx',evidence+'/accepted-App.jsx');await fs.writeFile(evidence+'/original-App.jsx',source);
+ record.result='passed';
+}finally{await browser.close();await new Promise(resolve=>server.close(resolve));await fs.writeFile(evidence+'/actual-operation.json',JSON.stringify(record,null,2));}
+console.log(JSON.stringify(record,null,2));
