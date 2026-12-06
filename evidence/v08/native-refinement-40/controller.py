@@ -65,11 +65,13 @@ class Handler(BaseHTTPRequestHandler):
                     return value
                 value = "\n\n".join([original(key) for key in q.get("prefix", [])] + [original(key)])
                 if route.path == "/clipboard":
-                    result = command(["xcrun", "simctl", "pbcopy", SIM], data=value.encode())
-                    event("clipboard-command", attempt=1, **result)
-                    if result["exit_code"] != 0 and "code=60" in result["stderr"]:
+                    for attempt in range(1, 6):
                         result = command(["xcrun", "simctl", "pbcopy", SIM], data=value.encode())
-                        event("clipboard-command", attempt=2, **result)
+                        event("clipboard-command", attempt=attempt, **result)
+                        if result["exit_code"] == 0 or "code=60" not in result["stderr"]:
+                            break
+                        if attempt < 5:
+                            time.sleep(1)
                     if result["exit_code"] != 0:
                         raise RuntimeError(result["stderr"])
                     event("clipboard-original", key=key, characters=len(value))
