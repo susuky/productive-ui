@@ -1,5 +1,5 @@
-const CACHE='aftertaste-offline-refinement-18';
-const ASSETS=['./','./index.html','./styles.css?v=refinement18','./app.js?v=refinement18','./mark.svg'];
+const CACHE='aftertaste-offline-refinement-20';
+const ASSETS=['./','./index.html','./styles.css?v=refinement20','./app.js?v=refinement20','./mark.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{

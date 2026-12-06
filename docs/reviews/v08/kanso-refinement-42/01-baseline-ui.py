@@ -1,0 +1,26 @@
+import shutil,zipfile
+(EV/'native').mkdir(exist_ok=True);(EV/'inputs').mkdir(exist_ok=True)
+shutil.copy2(ROOT/'evidence/v08/daily-cold-41/original-inputs.json',EV/'inputs/original-inputs.json')
+shutil.copy2(ROOT/'evidence/v08/daily-cold-41/native/kanso-before.zip',EV/'inputs/original-workspace.zip')
+data=json.loads((EV/'inputs/original-inputs.json').read_text())
+bp=new('baseline','http://127.0.0.1:21560')
+snap(bp,'before-01-empty')
+bp.get_by_role('button',name='設定',exact=True).click()
+with bp.expect_file_chooser() as fc:bp.get_by_role('button',name='匯入檔案',exact=True).click()
+fc.value.set_files(str(EV/'inputs/original-workspace.zip'));bp.wait_for_timeout(1000);bp.keyboard.press('Escape')
+canvas_id='17a39832-a059-4ffc-b875-30a62081bd43'
+bp.goto('http://127.0.0.1:21560/?note='+canvas_id);bp.wait_for_timeout(600);bp.set_viewport_size({'width':320,'height':640});bp.get_by_role('button',name='顯示全部內容',exact=True).click();snap(bp,'before-02-phone-canvas')
+bp.set_viewport_size({'width':390,'height':480});bp.get_by_role('button',name='顯示全部內容',exact=True).click();snap(bp,'before-03-short-canvas');bp.get_by_role('button',name='展開繪圖工具',exact=True).click();snap(bp,'before-04-short-tools')
+bp.set_viewport_size({'width':1440,'height':1000});bp.get_by_role('button',name='新增筆記',exact=True).click();bp.get_by_role('textbox',name='筆記標題',exact=True).fill('原始貼上重播｜Baseline plain text')
+bp.get_by_role('textbox',name='筆記內容',exact=True).click();bp.context.grant_permissions(['clipboard-read','clipboard-write'])
+def paste_plain(page,text,name):
+ payload=page.evaluate('async text=>{await navigator.clipboard.writeText(text);const items=await navigator.clipboard.read();const results=[];for(const item of items){const values={};for(const type of item.types)values[type]=await(await item.getType(type)).text();results.push({types:item.types,values});}return results}',text)
+ (EV/(name+'-clipboard.json')).write_text(json.dumps(payload,ensure_ascii=False,indent=2));page.keyboard.press('Control+v');page.wait_for_timeout(800)
+ actual=page.get_by_role('textbox',name='筆記內容',exact=True).inner_text();(EV/(name+'-actual.txt')).write_text(actual);(EV/(name+'-input.txt')).write_text(text)
+ log({'assertion':name,'expectedCharacters':len(text),'actualCharacters':len(actual),'equal':text==actual});return actual
+before_text=paste_plain(bp,data['body'],'before-original-long')
+bp.get_by_text('照片依地點、拍攝時間與主題排序，例如',exact=False).scroll_into_view_if_needed();snap(bp,'before-05-filename')
+bp.get_by_role('button',name='設定',exact=True).click()
+with bp.expect_download() as dl:bp.get_by_role('button',name='匯出工作空間',exact=True).click()
+dl.value.save_as(EV/'native/baseline-workspace.zip')
+print('BASELINE_PASTE_EQUAL',before_text==data['body'],len(before_text),len(data['body']))

@@ -1,0 +1,39 @@
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/App.tsx:4887:            onPaste={(e) => {
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/App.tsx:4888:              if (e.clipboardData.files.length) {
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/App.tsx:4889:                if (!e.clipboardData.getData("text/plain")) e.preventDefault();
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/App.tsx:4890:                addCaptureFiles(e.clipboardData.files);
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/NoteAppearance.tsx:198:    onPaste={event => {
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/NoteAppearance.tsx:199:      const candidate = Array.from(event.clipboardData.files).find(item => item.type.startsWith("image/"));
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/HtmlExerciseEditor.tsx:110:        onPaste={(event) => { event.preventDefault(); document.execCommand("insertText", false, event.clipboardData.getData("text/plain")); publish(); }}/>
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/BlockEditor.tsx:752:      pasteHandler: ({ editor, event, defaultPasteHandler }) => pasteEditorFiles(editor, event) || pasteMath(editor, event) || defaultPasteHandler(),
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/BlockEditor.tsx:1287:      const clipboardData = new DataTransfer();
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/BlockEditor.tsx:1288:      files.forEach(file => clipboardData.items.add(file));
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/BlockEditor.tsx:1290:      editor.prosemirrorView.dom.dispatchEvent(new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }));
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/CourseStructuredSection.tsx:14:    onInput={event => onChange(event.currentTarget.innerHTML)} onPaste={event => { event.preventDefault(); document.execCommand("insertText", false, event.clipboardData.getData("text/plain")); }} />;
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/HtmlEditor.tsx:1843:      onPaste={event => {
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/HtmlEditor.tsx:1845:        const image = [...event.clipboardData.files].find(file => file.type.startsWith("image/"));
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/lib/editorParity.ts:63:  const text = event.clipboardData?.getData("text/plain");
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/lib/editorParity.ts:64:  if (!text || event.clipboardData?.getData("text/html") || event.clipboardData?.getData("blocknote/html") || view.state.selection.$from.parent.type.spec.code) return false;
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/MarkdownEditor.tsx:749:        <div ref={host} className="markdown-source" onPasteCapture={event => {
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/MarkdownEditor.tsx:750:          if (!view.current || !event.clipboardData.files.length) return;
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/MarkdownEditor.tsx:752:          attachments.queue.attach(event.clipboardData.files, view.current);
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/TextPasteDialog.tsx:5:type PasteTarget = { onPaste: (text: string) => void; onFiles?: (files: File[]) => void; onHtml?: (html: string) => void };
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/TextPasteDialog.tsx:7:function TextPasteDialog({ onPaste, onFiles, onHtml, onClose }: PasteTarget & { onClose: () => void }) {
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/TextPasteDialog.tsx:17:    <form onSubmit={event => { event.preventDefault(); if (!text && !html) return; onClose(); if (html && onHtml) onHtml(html); else onPaste(text); }}>
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/TextPasteDialog.tsx:20:        onPaste={event => {
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/TextPasteDialog.tsx:21:          if (onFiles && event.clipboardData.files.length) {
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/TextPasteDialog.tsx:23:            const files = Array.from(event.clipboardData.files);
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/TextPasteDialog.tsx:27:          const rich = onHtml && event.clipboardData.getData("text/html");
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/TextPasteDialog.tsx:32:            setText(event.clipboardData.getData("text/plain"));
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/TextPasteDialog.tsx:43:  async function request(onPaste: PasteTarget["onPaste"], onFiles?: PasteTarget["onFiles"], onHtml?: PasteTarget["onHtml"]) {
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/TextPasteDialog.tsx:57:          if (text) onPaste(text);
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/TextPasteDialog.tsx:61:      setPending({ onPaste, onFiles, onHtml });
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/TextPasteDialog.tsx:67:      catch { setPending({ onPaste, onFiles, onHtml }); return; }
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/TextPasteDialog.tsx:68:      if (text) onPaste(text);
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/TextPasteDialog.tsx:69:      else if (onFiles) setPending({ onPaste, onFiles, onHtml });
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/TextPasteDialog.tsx:72:    setPending({ onPaste, onFiles, onHtml });
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/components/HtmlAuthoring.tsx:234:  return <dialog ref={dialog} className="html-author-dialog html-image-dialog" aria-labelledby={title} onCancel={event => event.stopPropagation()} onClose={event => { event.stopPropagation(); onClose(); }} onPaste={(event) => { const image = Array.from(event.clipboardData.files).find((item) => item.type.startsWith("image/")); if (image) { event.preventDefault(); event.stopPropagation(); void upload(image); } }}>
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/lib/editorClipboard.ts:27:  const data = event.clipboardData;
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/lib/editorClipboard.ts:34:  const clipboardData = new DataTransfer();
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/lib/editorClipboard.ts:35:  Array.from(data.files).forEach(file => clipboardData.items.add(file));
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/src/lib/editorClipboard.ts:36:  editor.prosemirrorView.dom.dispatchEvent(new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }));

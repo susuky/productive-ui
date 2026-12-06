@@ -47,14 +47,16 @@ The refined queue passes the unchanged **11/11** shared task evaluator. At 390 p
 
 A fresh evaluator built the [SPOKE repair workspace](https://susuky.github.io/productive-ui/studies/plain-brief-repair/) from ordinary intent, then chose its next improvement. Under its fixed rubric, the same agent built and assessed the first and improved outputs at 90 and 94; parts receipt takes two visible actions instead of four, with all six complete native records and IDs retained. Its [sealed package judgment](docs/reviews/v08/ordinary-cold-36/phase2-report.md) selects this as the daily sole UI/UX skill, 90/100, and states nine separate specialist replacement judgments.
 
+A separate fresh builder created [MANRI, a photography studio](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) from an ordinary brief: two real compositions, six licensed images, service comparison and a complete portable inquiry. Before its first handoff, it reduced the photograph-to-inquiry path from five actions to two. [Original stages, exact frozen skill and replay package](docs/reviews/v08/brand-first-40/README.md).
+
 ## Real products, continued improvement
 
 | Product | Current implemented gain | Inspect |
 | --- | --- | --- |
-| Training Atlas | Refinement40 is deployed: the short-phone workout header203.7→81.2px at genuine2× text; original0.75 fits; restored meal drafts are identified in the existing summary. Actual integration passes67/67 focused checks. | [Matched views, full native data and deployment](docs/cases/products/atlas/v08/iteration-40/README.md) |
-| Kanso | Refinement40 is deployed: first, settled and reopened native text geometry stays608×75; empty import uses the prepared note; Focus handles selected native content. Existing expense work and original records are retained. | [Native operations, rejected candidate and delivery](docs/reviews/v08/kanso-refinement-40/REPORT.md) |
+| Training Atlas | Refinement44 is deployed: meal identity and four macros are directly editable; short enlarged forms gain about123px; the just-recorded set stays open for correction. Actual integration passes73/73 focused tests. | [Matched views, complete native data and deployment](docs/cases/products/atlas/v08/iteration-44/README.md) |
+| Kanso | Refinement42 is deployed: complete2,921/2,927/2,928-character inputs copy out exactly; original24 notes retain all native fields; mobile zoom and drawing share the existing toolbar. Concurrent checklist and database work is retained. | [Original failures, full native comparisons and delivery](docs/reviews/v08/kanso-refinement-42/implementation-report.md) |
 | Squoosh | A transparent PNG opens as lossless WebP and downloads at 7,544 bytes with its complete alpha plane preserved. Explicit codec preferences take precedence. Earlier control, stale-download and recovery checks remain available. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 376 paired views](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 385 paired views](https://susuky.github.io/productive-ui/cases/) |
 
 The records include source changes, real browser actions, failed probes, downloads where relevant and the exact comparison conditions. Atlas and Kanso use fictional accounts for public evidence; their normal deployments retain the existing user data.
 

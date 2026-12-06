@@ -1,0 +1,30 @@
+(node:2845871) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ a queued backup becoming ready preserves an active download; leaving the component aborts it (89.808688ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 186.130419
+
+✖ failing tests:
+
+test at tests/backup-polling-ui.test.ts:6:1
+✖ a queued backup becoming ready preserves an active download; leaving the component aborts it (89.808688ms)
+  AssertionError [ERR_ASSERTION]: queue status must not abort another download
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-refinement-44/source/tests/backup-polling-ui.test.ts:39:16)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

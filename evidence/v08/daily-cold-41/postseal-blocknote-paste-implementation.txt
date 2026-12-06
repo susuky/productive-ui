@@ -1,0 +1,106 @@
+/home/nvidia/ping/productive-ui/.artifacts/kanso-refinement-40/source-final/node_modules/@blocknote/core/dist/src-DksfoQmN.js
+ f = /^(?:[0-9]+[.)]|\([0-9]+\))$/.test(u);
+		if (!f && u && !/^[·•o▪●○■□‣⁃\-\uF0B7]$/u.test(u)) {
+			t.length = 0;
+			continue;
+		}
+		let p = f ? "ol" : "ul";
+		for (let e of d) e.remove();
+		t[t.length - 1]?.level === s && t[t.length - 1].element.tagName.toLowerCase() !== p && t.pop();
+		let m = e.ownerDocument.createElement("li");
+		m.setAttribute("style", r.getAttribute("style"));
+		let h = t[t.length - 1];
+		if (!h || h.level !== s) {
+			let n = e.ownerDocument.createElement(p);
+			h ? h.lastItem.append(n) : r.before(n), h = {
+				element: n,
+				level: s,
+				lastItem: m
+			}, t.push(h);
+		}
+		h.element.append(m), h.lastItem = m, m.append(r);
+	}
+}
+function xi(e) {
+	let t = mi.test(e);
+	if (!t && !e.includes("docs-internal-guid-")) return e;
+	let n = globalThis.document.implementation.createHTMLDocument(""), r = n.createElement("div");
+	if (r.innerHTML = e, t) {
+		for (let e of Array.from(r.getElementsByTagName("o:p"))) {
+			let t = e.closest("p");
+			e.remove(), t && !t.textContent?.trim() && !t.querySelector("br, img, svg, video, audio, iframe, object, input") && t.append("￼");
+		}
+		bi(r);
+	}
+	for (let e of r.querySelectorAll(hi)) if (e.matches("b, div") && !e.parentElement?.closest("p, h1, h2, h3, h4, h5, h6, pre") && !Array.from(e.childNodes).some((e) => e.nodeType === 3 && !!e.textContent?.trim() || e.nodeType === 1 && !/^(BR|P|DIV|H[1-6]|UL|OL|TABLE|BLOCKQUOTE|PRE|HR|FIGURE)$/.test(e.nodeName))) for (let t of e.querySelectorAll(":scope > br")) {
+		let e = n.createElement("p");
+		e.textContent = "￼", t.replaceWith(e);
+	}
+	return r.innerHTML;
+}
+// src/api/clipboard/fromClipboard/pasteExtension.ts
+function Si({ event: e, editor: t, prioritizeMarkdownOverHTML: n, plainTextAsMarkdown: r }) {
+	if (t.transact((e) => e.selection.$from.parent.type.spec.code && e.selection.$to.parent.type.spec.code)) {
+		let n = e.clipboardData?.getData("text/plain");
+		if (n) return t.pasteText(n), !0;
+	}
+	let i;
+	for (let t of $) if (e.clipboardData.types.includes(t)) {
+		i = t;
+		break;
+	}
+	if (!i) return !0;
+	if (i === "vscode-editor-data") {
+		if (pi(e, t.prosemirrorView)) return !0;
+		i = "text/plain";
+	}
+	if (i === "Files") return Zr(e, t), !0;
+	let a = e.clipboardData.getData(i);
+	if (i === "blocknote/html") return t.pasteHTML(a, !0), !0;
+	if (i === "text/markdown") return t.pasteMarkdown(a), !0;
+	if (n) {
+		let n = e.clipboardData.getData("text/plain");
+		if (fi(n)) return t.pasteMarkdown(n), !0;
+	}
+	return i === "text/html" ? (t.pasteHTML(xi(a)), !0) : r ? (t.pasteMarkdown(a), !0) : (t.pasteText(a), !0);
+}
+var Ci = (e, t) => H.create({
+	name: "pasteFromClipboard",
+	addProseMirrorPlugins() {
+		return [new L({ props: { handleDOMEvents: { paste(n, r) {
+			if (r.preventDefault(), e.isEditable) return t({
+				event: r,
+				editor: e,
+				defaultPasteHandler: ({ prioritizeMarkdownOverHTML: t = !0, plainTextAsMarkdown: n = !0 } = {}) => Si({
+					event: r,
+					editor: e,
+					prioritizeMarkdownOverHTML: t,
+					plainTextAsMarkdown: n
+				})
+			});
+		} } } })];
+	}
+});
+// src/api/clipboard/toClipboard/copyExtension.ts
+function wi(e, t, n) {
+	let r = !1, i = e.state.selection instanceof K;
+	if (!i) {
+		let n = e.state.doc.slice(e.state.selection.from, e.state.selection.to, !1).content, i = [];
+		for (let e = 0; e < n.childCount; e++) i.push(n.child(e));
+		r = i.find((e) => e.type.isInGroup("bnBlock") || e.type.name === "blockGroup" || e.type.spec.group === "blockContent") === void 0, r && (t = n);
+	}
+	let a, s = Le(e.state.schema, n);
+	if (i) {
+		t.firstChild?.type.name === "table" && (t = t.firstChild.content);
+		let e = o(t, n.schema.inlineContentSchema, n.schema.styleSchema);
+		a = `<table>${s.exportInlineContent(e, {})}</table>`;
+	} else if (r) {
+		let e = pe(t, n.schema.inlineContentSchema, n.schema.styleSchema);
+		a = s.exportInlineContent(e, {});
+	} else {
+		let e = ke(t);
+		a = s.exportBlocks(e, {});
+	}
+	return a;
+}
+function Ti(e, t) 

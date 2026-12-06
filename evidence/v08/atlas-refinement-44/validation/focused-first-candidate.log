@@ -1,0 +1,121 @@
+(node:2776520) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ empty daily page keeps meal actions visible and omits unavailable macro and copy controls (169.409628ms)
+✔ consumed values and planned meal controls precede expandable full nutrition table (13.812916ms)
+✔ empty supplements opens daily recording with one add action (2.115458ms)
+✔ unscheduled intakes are visible on the daily page immediately (4.772236ms)
+✔ unnamed diary meals show their food and quantity directly (16.728157ms)
+✔ custom diary meal names retain their ingredients and portions in the row (4.601111ms)
+✔ diary quantities apply the saved meal fraction and display named portions (4.64605ms)
+(node:2776526) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ new meal and batch drafts isolate dates, owners, modes and recipe revisions (115.643891ms)
+✔ edit, recognition and recipe draft identities remain stable across dates (0.233102ms)
+✔ hash restores selection on reload and validates dates, range, tab and source (10.511115ms)
+✔ two date drafts survive restart without changing legacy draft or creating duplicate intake operations (40.375578ms)
+✔ existing target cleanup on latest row preserves committed version and none guard (9.222944ms)
+✔ existing target cleanup on latest row preserves committed version and privacy guard (6.588239ms)
+✔ existing target cleanup on latest row preserves committed version and owner guard (4.064777ms)
+✔ meal item conversion shows one ingredient error, blocks submit and saves the corrected amount (38.083935ms)
+✔ meal serving conversion shows one ingredient error, blocks submit and saves the corrected amount (22.88809ms)
+✔ meal ml conversion shows one ingredient error, blocks submit and saves the corrected amount (17.602195ms)
+✔ camera recognition stays in the same meal draft through edits, reopen and one atomic confirmation (40.023761ms)
+✔ an existing meal retains its revision guard after camera recognition and draft reopen (37.561483ms)
+✔ automatic photo request resumes without a new job, including lost response=false (6.137108ms)
+✔ automatic photo request resumes without a new job, including lost response=true (5.918158ms)
+✔ camera completion keeps saving blocked until its final local refresh finishes (6.956391ms)
+✔ terminal recognition failed unlocks replacement photos and creates one new request (5.792882ms)
+✔ terminal recognition cancelled unlocks replacement photos and creates one new request (4.949382ms)
+✔ terminal recognition 404 unlocks replacement photos and creates one new request (5.342673ms)
+✔ terminal recognition 410 unlocks replacement photos and creates one new request (4.695688ms)
+✔ a provider timeout retains the original photo and edits across reopen and one-click retry (9.746387ms)
+✔ stopping a running recognition waits for server confirmation, retains its draft and retries once (14.537082ms)
+✔ a recognition completing during cancellation opens its saved result and confirms a single meal (30.868482ms)
+✔ a target can be corrected on its first day and later updates keep the previous dated amounts (10.81053ms)
+✔ manual per-kilogram targets accept imported pound measurements and save the converted bodyweight (11.59547ms)
+✖ new meals begin with adding food and entering quantity while retaining the selected historical date (2.076887ms)
+✖ meal settings keep a planned meal date and custom slot when editing quantity (9.537242ms)
+✖ meal settings keep a planned meal date and custom slot when editing quantity and confirming consumption (9.20791ms)
+✔ one-click consumption preserves the saved snapshot and original date (25.896295ms)
+✔ one-click consumption preserves the saved snapshot and original date with an atomic parent allocation update (47.663914ms)
+✔ one-click consumption resumes an existing meal edit without overwriting its saved draft (12.906007ms)
+✔ quick consumption reports invalid meals and missing or stale parent batches without changing the meal (38.938194ms)
+✔ copy confirmation and already-copied notice name the selected destination date in each locale (23.870367ms)
+✔ reopening a changed meal announces the restored draft in its existing summary and discard restores the saved record (12.915652ms)
+(node:2776527) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ calendar disclosure keeps date navigation and isolates owner/privacy state (414.78239ms)
+✔ server rendering starts collapsed without reading the viewport (17.301308ms)
+✔ scoped sets keep the active editor available and ignore a previous workout read after a newer view (20.857464ms)
+✖ icon controls keep the original handlers and secondary tools stay collapsed (9.183742ms)
+✔ save button still invokes durable batch save and acknowledges after persistence (11.146793ms)
+✔ mobile CSS puts save and Coach in flow without hiding the focused-input launcher (3.161413ms)
+✔ property TRAINREF-01: generated previous-workout arrival orders cannot cross view owner repository privacy or unmount boundaries (22.506157ms)
+✔ property TRAINREF-02: generated calendar selections reset pagination and isolate disclosure identity by owner and privacy (3588.747606ms)
+(node:2776528) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=true (214.990374ms)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: during_training, batch=true (22.737196ms)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=false (20.180342ms)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: during_training, batch=false (20.758991ms)
+✔ failed whole-workout save retains a completed edit and planned input, then retry persists exactly the intended results (38.658379ms)
+✔ untouched incomplete planned prescription does not block saving the four actual sets (28.665249ms)
+✔ newly added input saves as planned with edited existing plans through reload: batch=true (56.591017ms)
+✔ newly added input saves as planned with edited existing plans through reload: batch=false (49.288439ms)
+✔ a new planned row keeps an otherwise fully recorded workout active: batch=true (40.712692ms)
+✔ a new planned row keeps an otherwise fully recorded workout active: batch=false (42.464464ms)
+✔ Record then unrecord survives whole-workout Save and reload without losing values: batch=true (29.516622ms)
+✔ Record then unrecord survives whole-workout Save and reload without losing values: batch=false (27.48213ms)
+✔ Finish reveals its workout while retaining the history date, page and detail mode (14.706816ms)
+✔ save retains an explicit analysis return with its selection and scroll (12.435997ms)
+✔ Undo delete restores a new set with its exact edited fields and Save keeps it through reload (23.86593ms)
+✔ all recorded sets keep Save progress active until explicit Finish: batch=true (54.782617ms)
+✔ all recorded sets keep Save progress active until explicit Finish: batch=false (44.201142ms)
+✔ all recorded sets do not implicitly finish through ordinary Save: batch=true (23.970061ms)
+✔ all recorded sets do not implicitly finish through ordinary Save: batch=false (24.851141ms)
+ℹ tests 67
+ℹ suites 0
+ℹ pass 63
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4253.150479
+
+✖ failing tests:
+
+test at tests/nutrition-ux-drafts.test.ts:523:1
+✖ new meals begin with adding food and entering quantity while retaining the selected historical date (2.076887ms)
+  TypeError: nodes(...).find(...).props.children.join is not a function
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-refinement-44/source/tests/nutrition-ux-drafts.test.ts:531:91)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/nutrition-ux-drafts.test.ts:555:5
+✖ meal settings keep a planned meal date and custom slot when editing quantity (9.537242ms)
+  TypeError: nodes(...).find(...).props.children.join is not a function
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-refinement-44/source/tests/nutrition-ux-drafts.test.ts:562:98)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/nutrition-ux-drafts.test.ts:555:5
+✖ meal settings keep a planned meal date and custom slot when editing quantity and confirming consumption (9.20791ms)
+  TypeError: nodes(...).find(...).props.children.join is not a function
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-refinement-44/source/tests/nutrition-ux-drafts.test.ts:562:98)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/training-mobile-hierarchy.test.ts:82:1
+✖ icon controls keep the original handlers and secondary tools stay collapsed (9.183742ms)
+  TypeError: Cannot read properties of undefined (reading 'name')
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-refinement-44/source/tests/training-mobile-hierarchy.test.ts:89:46)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)

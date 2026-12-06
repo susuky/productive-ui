@@ -1,0 +1,136 @@
+# Interaction: finish the task and keep the work
+
+## Start with the action loop
+
+For each important action, inspect the complete sequence:
+find the action, activate it, understand the response, see the result, and continue working.
+
+Keep the result next to the action when practical. A routine success can use the existing control or status and clear after acknowledgment; reserve persistent space for an unresolved error, recoverable draft or available Undo. Clear a completed-operation notice when the person resumes input, so it cannot cover the new work. A later routine success must retain an available Undo.
+Use clear labels for state changes.
+Disable an action only when the reason is understandable and the next step is available.
+Avoid silently accepting input that will later be discarded.
+
+## Editing in decision order
+
+When editing an existing record’s metadata, validate its active resource allocations and retain completed historical relationships. Exercise return, reassignment and a later note edit using the actual native records; unrelated historical associations should remain intact.
+
+Put the frequent choice before optional suggestions derived from it. Keep that choice and its completion control reachable on a small phone. Exercise an unfinished selection and an invalid value: availability and recommendations should describe the valid current state, without inviting a large secondary change while the primary decision is incomplete.
+
+Measure completion through returning to useful work. A successful save should leave the user able to continue without an extra acknowledgement unless the result requires a new decision. Put Undo beside the resulting work or in the existing recovery control. Count every activation through that return, including closing a success panel.
+
+## Keyboard and text input
+
+Use native elements for buttons, links, inputs, and selection controls.
+Preserve the expected Tab order and a visible focus indicator.
+Return focus to the opener when a dialog closes. After editing and saving a record, return to that record's current control; resolve it after rendering by its stable identity.
+Make Escape close dismissible overlays without discarding a draft unexpectedly.
+
+Treat focus as part of the state transition. When the activated control becomes disabled, hidden, or removed, place focus on a useful surviving control or the updated content after rendering. Keep it inside an open modal. After Undo recreates an item, resolve its current control by the item's identity rather than retaining a detached DOM node.
+
+For example, advancing to the last saved book can disable Next: move focus to Previous or the current book heading. Removing and undoing the book should leave a useful saved-book action focused. Exercise both endpoints and remove/undo with the keyboard; inspect focus after rendering and native dialog close events have settled.
+
+For a reading/editing switch, preserve the document draft, caret and useful reading anchor. Transfer focus to the visible destination and stop an unfinished scroll animation from the previous mode. Replay several switches, type immediately, and test the beginning and end of a long document. Keep a frequent mode switch in the existing document controls.
+
+Protect native editing shortcuts.
+Support undo and redo where the product's editor supports them.
+Keep copy, paste, text selection, and multiline entry predictable. Use the clipboard format to distinguish literal text from native rich content. Plain text keeps its punctuation, indentation and blank lines. Exercise a middle insertion, a selected-range replacement, and copy into an external plain-text field against the full original input. Preserve meaningful native rich structure and the product’s explicit Markdown import/export actions.
+Route application shortcuts around focused editable fields.
+
+For composition input, exercise the actual candidate-selection flow.
+Use composition state to prevent an Enter key used to accept a candidate from sending a message.
+Check the target browser's event behavior.
+A useful test is: type a Chinese phrase, accept a candidate, continue typing, then send deliberately.
+Source: [MDN KeyboardEvent.isComposing](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing).
+
+Make shortcuts discoverable through visible controls or menus.
+Ensure the core workflow can also be completed without knowing a shortcut.
+
+## Keep summaries tied to saved facts
+
+Derive each count from the noun it names: unique equipment, borrowing events and borrowed units have different scopes. Preserve that scope through history, filters and import previews. Derive relative-time copy from the actual saved timestamp and current time, and refresh it when the person returns or keeps the view open. Use an explicit date when that communicates the history more clearly. A persisted phrase such as “just now” ages with the data it describes.
+
+## Pointer, touch, and dragging
+
+Make the whole intended target clickable.
+Keep hit areas clear of overlapping controls.
+Provide accessible names for icon buttons.
+
+Separate selecting text from dragging a container.
+Use a handle when a whole-row drag conflicts with editing or selection.
+Support a button, menu, or keyboard route for a drag operation when practical.
+Verify the stored order after dropping, navigating away, and returning.
+
+On touch, expose the same essential actions without hover.
+Keep the active field and completion action visible above the software keyboard.
+Check a real touch surface when behavior depends on gestures or the keyboard.
+
+## Selection and contextual actions
+
+Bind the selected object to every dependent value and destination. Selecting a day in a chart should update the readout, its date, and the links to that day's details. Selecting a record should preserve its identity through editing, completion, and returning to the list.
+
+Keep a persistent visual selection after hover ends. Distinguish a range's end date from the selected observation when both controls exist. Test a nonfinal item and a missing observation, then navigate away and return.
+
+When a selection should survive navigation or reload, synchronize it with the product's existing route or session state. Make the selection through the actual UI, then exercise browser Back, Forward, reload, and the app's own return controls. Use replacement for in-page state changes when scrubbing or repeated selection should keep one history entry.
+
+Give editable properties the same visible field treatment as their peers. A colored value inside a selection field needs a recognizable control boundary and a usable hit area. Check the actual rendered component and its matched styles.
+
+When a successful action closes or replaces a panel, verify any needed view-state updates survive that unmount. Test reopening the panel and reloading the app.
+
+In a shared toolbar, opening one utility menu should close the previous utility. After moving an action out of a submenu, exercise the old-menu → new-control path; the old panel must release the new control and its click target. Keep the action in the existing toolbar. Exercise each view's first-create action in an empty browser profile before importing existing work. Attach control handlers to the controls that the current empty or populated state actually renders; a populated replay can conceal a broken first-use path.
+
+For a canvas or spatial editor, preserve the chosen zoom and the useful view of the selected object when the viewport changes. If a previously visible selection would be clipped by a narrower frame, compensate the scroll or pan around that object after the new frame settles. Keep a view that still fits in place, and respect the next deliberate pan. Exercise desktop → phone → desktop with an actual selection and manual zoom, then reload. Keep automatic Fit as an explicit mode with its existing return action.
+
+## Saving and failure
+
+Show pending work at the affected item.
+Only label an operation saved after the data layer confirms it.
+Use an explicit "Saved locally" or equivalent when that is the actual persistence model.
+
+When edits remain pending after leaving a detail view, show that state at the original item and make resuming immediate. Derive list previews, summaries and downloads from the same explicit saved-or-pending state. Before exporting, resolve the affected pending values or clearly present which values will be exported. Inspect the existing export contract: field names, order and all-record versus filtered scope. Keep that established operation available. Put a newly requested filtered or richer export in the same existing action area with its scope named; inspect the actual downloaded rows and columns. Replay: edit without Save, close, reload, find the draft, then export and inspect the actual file.
+
+Keep user-authored text complete. Use a length limit only when a real storage or product constraint requires it, and expose that constraint before input is lost. Name an editor for the object and full task it changes; a title-edit entry can open the same full session editor without renaming the dialog to the entry control.
+
+When the app uses browser storage, keep durable saves and optional session-state writes inside their appropriate error boundaries. A failed filter or scroll-state write should leave navigation usable. Exercise the existing storage failure path and inspect page errors as well as the on-screen message. Verify every visible saved indicator agrees with the actual write result.
+
+Retain input after a failed submission.
+Offer retry close to the failure. Keep the failed field, its status and Retry in one visual group, including when that field autosaves.
+Avoid duplicate sends when a user activates the same action again during a request.
+Reuse the app's existing request-state handling.
+
+When navigation can lose unsaved work, use the product's normal draft or confirmation behavior.
+Restore drafts, filters, and selection at the scope users expect.
+Keep multiple tabs or devices consistent when the product supports that workflow.
+
+## Motion and perceived speed
+
+Acknowledge frequent actions immediately.
+Make focus, selection, typing, and repeated navigation responsive before adding animation.
+Use short transitions to explain spatial changes.
+Honor reduced-motion preferences for nonessential movement.
+
+Keep loading placeholders the size of the content they replace.
+Avoid shifting the working area as panels, fonts, or data arrive.
+Retain useful previous content while an update is pending.
+Measure actual delay when performance is part of the request.
+
+## Platform capabilities
+
+Inspect the current framework, accessibility primitives, and supported browsers.
+Use native dialog, popover, CSS layout, and other platform features when they meet the task.
+Consult current primary documentation for newer features.
+Use feature detection where support affects behavior.
+Keep established project components when they already solve the interaction.
+
+## State checks
+
+| State | Required behavior |
+|---|---|
+| Empty | Offer the action that creates or imports the first useful item |
+| Filtered empty | Preserve the query and offer a clear way to adjust it |
+| Loading | Identify what is pending while keeping usable controls active |
+| Error | Explain what failed, retain input, and expose the next action |
+| Saved | Show the resulting value and allow the user to continue |
+| Permission denied | Explain the unavailable action and the permitted route |
+| Offline | Show useful available content and the actual save or sync state |
+
+Exercise only states that the product supports or that the change introduces.
