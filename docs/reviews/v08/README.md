@@ -1,5 +1,11 @@
 # v0.8 review and iteration record
 
+## Latest package judgment and integrated catalog correction
+
+[Kanso106 Phase2](kanso-cold-106/phase2.md) froze its package judgment at2026-12-06T20:48:56.332596Z: **Conditional / Yes / Conditional** for sole-skill adoption, autonomous product evolution, and novice world-class output. Its ordinary Chinese community-repair experiment preserves three complete records and independently selects a further product improvement. The report states each of the nine specialist replacement decisions and its actual execution scope.
+
+[Skill evolution114](skill-evolution-114/README.md) fixes the observed React19 version leaking into React Native's URL and recognizes the observed Chinese community-repair intake vocabulary. Eleven matched CLI requests, eleven installed requests and the repository check pass. The original404, original zero-result request, failed source-table parser and bounded follow-up are retained.
+
 ## Latest sealed UI observations: Kanso106, Atlas107 and ordinary103
 
 | Frozen input actually operated | Score | World-class under its declared rubric |

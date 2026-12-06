@@ -26,6 +26,13 @@ def search(args):
     searchable = re.sub("(" + "|".join(map(re.escape, aliases)) + ")",
                         r" \1 ", query) if aliases else query
     terms = words(searchable)
+    named_stacks = [(len(name), entry["id"])
+                    for entry in catalog if entry["kind"] == "stack"
+                    for name in (words(entry["id"]), words(entry["title"]))
+                    if name and name <= terms]
+    specificity = max((size for size, _ in named_stacks), default=0)
+    version_targets = {name for size, name in named_stacks if size == specificity}
+    version_target = next(iter(version_targets)) if len(version_targets) == 1 else None
     results = []
     for entry in catalog:
         if args.kind and entry["kind"] != args.kind:
@@ -44,14 +51,16 @@ def search(args):
                     (term in description) for term in found)
         item = {**entry, "matched_terms": sorted(found),
                 "unmatched_terms": sorted(terms - found)}
-        if args.version and entry["kind"] == "stack":
+        if args.version and entry["kind"] == "stack" and entry["id"] == version_target:
             item["project_version"] = args.version
             if entry["id"] == "javafx":
                 item["sources"] = [url.replace("/25/", "/" + args.version.split(".")[0] + "/") for url in entry["sources"]]
-            if entry["id"] == "react-native":
-                version = ".".join(args.version.split(".")[:2])
-                item["sources"] = [url.replace("/docs/", "/docs/" + version + "/") for url in entry["sources"]]
             item["version_action"] = "Read these sources for the project's installed version before using an API."
+            if entry["id"] == "react-native":
+                item["sources"] = ["https://reactnative.dev/versions"]
+                item["version_action"] = ("Open " + args.version +
+                    " from the official version index, then its Accessibility guide. "
+                    "Use the published links for current and archived releases.")
         results.append((len(found), score, entry["id"], item))
     results.sort(key=lambda row: (-row[0], -row[1], row[2]))
     # Prefer the best coverage of the request; a weaker one-word title match
@@ -60,8 +69,12 @@ def search(args):
         results = [row for row in results if row[0] == results[0][0]]
     selected = [row[3] for row in results[:args.limit]]
     matched = set().union(*(set(row["matched_terms"]) for row in selected)) if selected else set()
-    print(json.dumps({"query": query, "unmatched_terms": sorted(terms - matched),
-                      "results": selected}, ensure_ascii=False, indent=2))
+    result = {"query": query, "unmatched_terms": sorted(terms - matched), "results": selected}
+    if args.version:
+        result["requested_version"] = {"value": args.version, "stack": version_target}
+        if version_target is None:
+            result["version_action"] = "Name one stack in the query to apply its installed version."
+    print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
 def rgb(value):
@@ -160,7 +173,7 @@ def main():
     query.add_argument("query", nargs="*")
     query.add_argument("--kind", choices=["style","stack","asset"])
     query.add_argument("--density", choices=["compact","comfortable","airy"])
-    query.add_argument("--version")
+    query.add_argument("--version", help="Installed version of the stack explicitly named in the query.")
     query.add_argument("--limit", type=int, default=3)
     build = commands.add_parser("materialize")
     build.add_argument("--style", required=True)
