@@ -1,0 +1,53 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /tmp/afterlight-native-review.114D8j/package/Afterlight-source/project/Afterlight.xcodeproj -scheme Afterlight -destination "platform=iOS Simulator,id=AFE36524-C330-4E59-8A70-7C3A5D3921BF" -derivedDataPath /tmp/afterlight-native-review.114D8j/build -parallel-testing-enabled NO "-only-testing:AfterlightUITests/ReviewerUITests" -test-timeouts-enabled YES -default-test-execution-time-allowance 360 -maximum-test-execution-time-allowance 600 -resultBundlePath /Users/runner/work/productive-ui/productive-ui/.artifacts/native-cold-38/output/Review.xcresult CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Writing result bundle at path:
+	/Users/runner/work/productive-ui/productive-ui/.artifacts/native-cold-38/output/Review.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:AFE36524-C330-4E59-8A70-7C3A5D3921BF, OS:26.5, name:AfterlightIndependentReview }
+{ platform:iOS Simulator, arch:x86_64, id:AFE36524-C330-4E59-8A70-7C3A5D3921BF, OS:26.5, name:AfterlightIndependentReview }
+2026-12-06 02:38:05.659192+0000 AfterlightUITests-Runner[12783:42425] [Default] Running tests...
+2026-12-06 02:38:05.776665+0000 AfterlightUITests-Runner[12783:42864] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-06 02:38:05.817808+0000 AfterlightUITests-Runner[12783:42864] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[12783]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107ab4310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x107a18398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-06 02:38:43.981.
+Test Suite 'AfterlightUITests.xctest' started at 2026-12-06 02:38:43.982.
+Test Suite 'ReviewerUITests' started at 2026-12-06 02:38:43.982.
+Test Case '-[AfterlightUITests.ReviewerUITests testInitial]' started.
+    t =     0.00s Start Test at 2026-12-06 02:38:43.984
+    t =     1.13s Set Up
+    t =     1.14s Open com.productiveui.afterlight
+    t =     1.14s     Launch com.productiveui.afterlight
+2026-12-06 02:38:48.147 xcodebuild[11901:40191] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-06 02:38:48.165 xcodebuild[11901:40191] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    11.57s         Setting up automation session
+    t =    56.01s         Wait for com.productiveui.afterlight to idle
+    t =    59.57s Find the Target Application 'com.productiveui.afterlight'
+    t =    61.08s Added attachment named '01-initial'
+    t =    61.08s Requesting snapshot of accessibility hierarchy for app with pid 15003
+    t =    61.28s Requesting snapshot of accessibility hierarchy for app with pid 15003
+    t =    61.36s Added attachment named '01-initial-hierarchy'
+    t =    61.36s Get number of matches for: Elements matching predicate 'label CONTAINS "新增" OR label CONTAINS "Add" OR label CONTAINS "記錄"'
+    t =    61.61s Tear Down
+Test Case '-[AfterlightUITests.ReviewerUITests testInitial]' passed (62.451 seconds).
+Test Suite 'ReviewerUITests' passed at 2026-12-06 02:39:46.435.
+	 Executed 1 test, with 0 failures (0 unexpected) in 62.451 (62.453) seconds
+Test Suite 'AfterlightUITests.xctest' passed at 2026-12-06 02:39:46.437.
+	 Executed 1 test, with 0 failures (0 unexpected) in 62.451 (62.455) seconds
+Test Suite 'Selected tests' passed at 2026-12-06 02:39:46.437.
+	 Executed 1 test, with 0 failures (0 unexpected) in 62.451 (62.456) seconds
+2026-12-06 02:39:47.480 xcodebuild[11901:40191] [MT] IDETestOperationsObserverDebug: 111.178 elapsed -- Testing started completed.
+2026-12-06 02:39:47.481 xcodebuild[11901:40191] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-06 02:39:47.481 xcodebuild[11901:40191] [MT] IDETestOperationsObserverDebug: 111.178 sec, +111.178 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/productive-ui/productive-ui/.artifacts/native-cold-38/output/Review.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
