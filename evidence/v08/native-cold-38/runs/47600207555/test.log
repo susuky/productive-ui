@@ -1,0 +1,431 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /tmp/afterlight-native-review.KGsC29/package/Afterlight-source/project/Afterlight.xcodeproj -scheme Afterlight -destination "platform=iOS Simulator,id=936E3B88-6029-4EC3-85A0-67AE39CFFD83" -derivedDataPath /tmp/afterlight-native-review.KGsC29/build -parallel-testing-enabled NO "-only-testing:AfterlightUITests/ReviewerUITests" -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 1200 -resultBundlePath /Users/runner/work/productive-ui/productive-ui/.artifacts/native-cold-38/output/Review.xcresult CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=YES
+
+Build settings from command line:
+    ARCHS = arm64
+    CODE_SIGNING_ALLOWED = NO
+    ONLY_ACTIVE_ARCH = YES
+
+Writing result bundle at path:
+	/Users/runner/work/productive-ui/productive-ui/.artifacts/native-cold-38/output/Review.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:936E3B88-6029-4EC3-85A0-67AE39CFFD83, OS:26.5, name:AfterlightIndependentReview }
+{ platform:iOS Simulator, arch:x86_64, id:936E3B88-6029-4EC3-85A0-67AE39CFFD83, OS:26.5, name:AfterlightIndependentReview }
+2026-12-06 02:54:49.872991+0000 AfterlightUITests-Runner[8996:33427] [Default] Running tests...
+objc[8996]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108fbc310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x109064398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-06 02:54:56.566.
+Test Suite 'AfterlightUITests.xctest' started at 2026-12-06 02:54:56.569.
+Test Suite 'ReviewerUITests' started at 2026-12-06 02:54:56.569.
+Test Case '-[AfterlightUITests.ReviewerUITests testJourney]' started.
+    t =     0.00s Start Test at 2026-12-06 02:54:56.571
+    t =     0.94s Set Up
+    t =     0.94s Open com.productiveui.afterlight
+    t =     0.94s     Launch com.productiveui.afterlight
+2026-12-06 02:54:58.865 xcodebuild[7765:29765] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-06 02:54:58.865 xcodebuild[7765:29765] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     9.85s         Setting up automation session
+    t =    10.97s         Wait for com.productiveui.afterlight to idle
+NC38_ACTION: Capture 01-initial
+    t =    13.05s Find the Target Application 'com.productiveui.afterlight'
+    t =    13.38s Added attachment named '01-initial'
+    t =    13.38s Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =    13.50s Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =    13.56s Added attachment named '01-initial-hierarchy'
+    t =    13.56s Waiting 5.0s for "add-visit" Button to exist
+    t =    14.60s     Checking `Expect predicate `existsNoRetry == 1` for object "add-visit" Button`
+    t =    14.60s         Checking existence of `"add-visit" Button`
+NC38_ACTION: Tap 記下第一場展覽
+    t =    14.69s Tap "add-visit" Button
+    t =    14.69s     Wait for com.productiveui.afterlight to idle
+    t =    14.69s     Find the "add-visit" Button
+    t =    14.82s     Check for interrupting elements affecting "add-visit" Button
+    t =    14.94s     Synthesize event
+    t =    15.39s     Wait for com.productiveui.afterlight to idle
+NC38_ACTION: Capture 02-exhibition-form
+    t =    16.05s Find the Target Application 'com.productiveui.afterlight'
+    t =    16.53s Added attachment named '02-exhibition-form'
+    t =    16.53s Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =    16.82s Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =    16.91s Added attachment named '02-exhibition-form-hierarchy'
+    t =    16.91s Get all elements bound by index for: Descendants matching type TextField
+    t =    16.97s Find the TextField (Element at index 0)
+    t =    17.03s Find the "title-field" TextField
+    t =    17.14s Find the "title-field" TextField
+    t =    17.18s Find the TextField (Element at index 1)
+    t =    17.25s Find the "place-field" TextField
+    t =    17.32s Find the "place-field" TextField
+NC38_ACTION: Exhibition fields: title-field |  | Optional(展覽名稱); place-field |  | Optional(地點)
+    t =    17.36s Get number of matches for: Descendants matching type TextField
+2026-12-06 02:55:13.988345+0000 AfterlightUITests-Runner[8996:33427] [CFNetwork Performance Diagnostic] __delegate_identifier__:Performance Diagnostics__:::____message__:Synchronous URL loading of http://127.0.0.1:8766/clipboard?key=exhibitions.0.title should not occur on this application's main thread as it may lead to UI unresponsiveness. Please switch to an asynchronous networking API such as URLSession.
+NC38_ACTION: Controller /clipboard?key=exhibitions.0.title -> {"key": "exhibitions.0.title", "value": "潮汐之間 — Between the Tides｜岸線未完成"}
+    t =    21.33s Waiting 5.0s for TextField (Element at index 0) to exist
+    t =    22.34s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (Element at index 0)`
+    t =    22.34s         Checking existence of `TextField (Element at index 0)`
+NC38_ACTION: Focus input for exhibitions.0.title
+    t =    22.39s Tap TextField (Element at index 0)
+    t =    22.39s     Wait for com.productiveui.afterlight to idle
+    t =    22.39s     Find the TextField (Element at index 0)
+    t =    22.44s     Check for interrupting elements affecting "title-field" TextField
+    t =    22.51s     Synthesize event
+    t =    22.81s     Wait for com.productiveui.afterlight to idle
+    t =    25.03s Press "title-field" TextField for 1.2 seconds
+    t =    25.03s     Wait for com.productiveui.afterlight to idle
+    t =    25.48s     Find the "title-field" TextField
+    t =    25.82s     Check for interrupting elements affecting "title-field" TextField
+    t =    26.13s     Synthesize event
+    t =    27.69s     Wait for com.productiveui.afterlight to idle
+    t =    28.46s Waiting 2.0s for Button (First Match) to exist
+    t =    29.50s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    29.50s         Checking existence of `Button (First Match)`
+    t =    30.52s         Capturing element debug description
+    t =    30.52s     Checking existence of `Button (First Match)`
+    t =    32.71s Collecting debug information to assist test failure triage
+    t =    32.71s     Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =    32.90s Waiting 2.0s for MenuItem (First Match) to exist
+    t =    33.95s     Checking `Expect predicate `existsNoRetry == 1` for object MenuItem (First Match)`
+    t =    33.95s         Checking existence of `MenuItem (First Match)`
+    t =    34.11s Tap MenuItem (First Match)
+    t =    34.11s     Wait for com.productiveui.afterlight to idle
+    t =    34.11s     Find the MenuItem (First Match)
+    t =    34.48s     Check for interrupting elements affecting "貼上" MenuItem
+    t =    34.66s     Synthesize event
+    t =    35.00s     Wait for com.productiveui.afterlight to idle
+    t =    35.45s Waiting 1.0s for Button (First Match) to exist
+    t =    36.46s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    36.46s         Checking existence of `Button (First Match)`
+    t =    36.74s         Capturing element debug description
+    t =    36.74s     Checking existence of `Button (First Match)`
+    t =    38.49s Collecting debug information to assist test failure triage
+    t =    38.49s     Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =    38.72s Find the "title-field" TextField
+NC38_ACTION: Native paste exhibitions.0.title = 潮汐之間 — Between the Tides｜岸線未完成; observed field value = Optional(潮汐之間 — Between the Tides｜岸線未完成)
+    t =    38.90s Get number of matches for: Descendants matching type TextField
+2026-12-06 02:55:35.600214+0000 AfterlightUITests-Runner[8996:33427] [CFNetwork Performance Diagnostic] __delegate_identifier__:Performance Diagnostics__:::____message__:Synchronous URL loading of http://127.0.0.1:8766/clipboard?key=exhibitions.0.venue should not occur on this application's main thread as it may lead to UI unresponsiveness. Please switch to an asynchronous networking API such as URLSession.
+NC38_ACTION: Controller /clipboard?key=exhibitions.0.venue -> {"key": "exhibitions.0.venue", "value": "南港光盒 Gallery B · 臺北"}
+    t =    40.79s Waiting 5.0s for TextField (Element at index 1) to exist
+    t =    41.83s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (Element at index 1)`
+    t =    41.83s         Checking existence of `TextField (Element at index 1)`
+NC38_ACTION: Focus input for exhibitions.0.venue
+    t =    42.12s Tap TextField (Element at index 1)
+    t =    42.12s     Wait for com.productiveui.afterlight to idle
+    t =    42.12s     Find the TextField (Element at index 1)
+    t =    42.45s     Check for interrupting elements affecting "place-field" TextField
+    t =    42.56s     Synthesize event
+    t =    42.91s     Wait for com.productiveui.afterlight to idle
+    t =    43.01s Press "place-field" TextField for 1.2 seconds
+    t =    43.01s     Wait for com.productiveui.afterlight to idle
+    t =    43.06s     Find the "place-field" TextField
+    t =    43.34s     Check for interrupting elements affecting "place-field" TextField
+    t =    43.47s     Synthesize event
+    t =    44.94s     Wait for com.productiveui.afterlight to idle
+    t =    45.54s Waiting 2.0s for Button (First Match) to exist
+    t =    46.57s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    46.57s         Checking existence of `Button (First Match)`
+    t =    47.14s         Capturing element debug description
+    t =    47.55s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    47.55s         Checking existence of `Button (First Match)`
+    t =    47.85s         Capturing element debug description
+    t =    47.85s     Checking existence of `Button (First Match)`
+    t =    48.47s Collecting debug information to assist test failure triage
+    t =    48.47s     Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =    48.73s Waiting 2.0s for MenuItem (First Match) to exist
+    t =    49.81s     Checking `Expect predicate `existsNoRetry == 1` for object MenuItem (First Match)`
+    t =    49.81s         Checking existence of `MenuItem (First Match)`
+    t =    49.94s Tap MenuItem (First Match)
+    t =    49.94s     Wait for com.productiveui.afterlight to idle
+    t =    49.95s     Find the MenuItem (First Match)
+    t =    50.07s     Check for interrupting elements affecting "貼上" MenuItem
+    t =    50.18s     Synthesize event
+    t =    50.51s     Wait for com.productiveui.afterlight to idle
+    t =    78.61s Waiting 1.0s for Button (First Match) to exist
+    t =    79.62s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    79.62s         Checking existence of `Button (First Match)`
+    t =    79.91s         Capturing element debug description
+    t =    79.91s     Checking existence of `Button (First Match)`
+    t =    80.40s Collecting debug information to assist test failure triage
+    t =    80.40s     Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =    80.71s Find the "place-field" TextField
+NC38_ACTION: Native paste exhibitions.0.venue = 南港光盒 Gallery B · 臺北; observed field value = Optional(南港光盒 Gallery B · 臺北)
+NC38_ACTION: Capture 03-exhibition-filled
+    t =    80.81s Find the Target Application 'com.productiveui.afterlight'
+    t =    81.13s Added attachment named '03-exhibition-filled'
+    t =    81.13s Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =    81.61s Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =    81.74s Added attachment named '03-exhibition-filled-hierarchy'
+    t =    81.74s Checking existence of `Button (First Match)`
+    t =    81.95s Find the Button (First Match)
+    t =    82.16s Waiting 5.0s for "save-record" Button to exist
+    t =    83.22s     Checking `Expect predicate `existsNoRetry == 1` for object "save-record" Button`
+    t =    83.22s         Checking existence of `"save-record" Button`
+NC38_ACTION: Tap save exhibition
+    t =    83.38s Tap "save-record" Button
+    t =    83.38s     Wait for com.productiveui.afterlight to idle
+    t =    83.38s     Find the "save-record" Button
+    t =    83.53s     Check for interrupting elements affecting "save-record" Button
+    t =    83.64s     Synthesize event
+    t =    84.20s     Wait for com.productiveui.afterlight to idle
+NC38_ACTION: Capture 04-exhibition-saved
+    t =    85.81s Find the Target Application 'com.productiveui.afterlight'
+    t =    86.19s Added attachment named '04-exhibition-saved'
+    t =    86.19s Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =    86.43s Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =    86.53s Added attachment named '04-exhibition-saved-hierarchy'
+2026-12-06 02:56:23.097672+0000 AfterlightUITests-Runner[8996:33427] [CFNetwork Performance Diagnostic] __delegate_identifier__:Performance Diagnostics__:::____message__:Synchronous URL loading of http://127.0.0.1:8766/snapshot?name=01-exhibition-saved should not occur on this application's main thread as it may lead to UI unresponsiveness. Please switch to an asynchronous networking API such as URLSession.
+NC38_ACTION: Controller /snapshot?name=01-exhibition-saved -> {"name": "01-exhibition-saved", "files": [{"path": "Documents/afterlight.json", "size_bytes": 437}]}
+    t =    90.26s Get all elements bound by index for: Descendants matching type Button
+    t =    90.34s Find the Button (Element at index 0)
+    t =    90.39s Find the "BackButton" Button
+    t =    90.43s Find the Button (Element at index 1)
+    t =    90.49s Find the "add-work" Button
+    t =    90.53s Find the Button (Element at index 2)
+    t =    90.57s Find the "edit-record" Button
+    t =    90.63s Find the Button (Element at index 3)
+    t =    90.70s Find the "寫下這次看展的心得" Button
+NC38_ACTION: Working buttons: BackButton | 餘光; add-work | 新增作品; edit-record | 編輯;  | 寫下這次看展的心得
+2026-12-06 02:56:27.300147+0000 AfterlightUITests-Runner[8996:33427] [CFNetwork Performance Diagnostic] __delegate_identifier__:Performance Diagnostics__:::____message__:Synchronous URL loading of http://127.0.0.1:8766/original?key=exhibitions.0.title should not occur on this application's main thread as it may lead to UI unresponsiveness. Please switch to an asynchronous networking API such as URLSession.
+NC38_ACTION: Controller /original?key=exhibitions.0.title -> {"key": "exhibitions.0.title", "value": "潮汐之間 — Between the Tides｜岸線未完成"}
+    t =    90.74s Checking existence of `Button (First Match)`
+    t =    90.86s Checking existence of `Button (First Match)`
+    t =    90.90s Find the Button (First Match)
+    t =    90.99s Waiting 5.0s for "add-work" Button to exist
+    t =    92.02s     Checking `Expect predicate `existsNoRetry == 1` for object "add-work" Button`
+    t =    92.02s         Checking existence of `"add-work" Button`
+NC38_ACTION: Tap add artwork/thought
+    t =    92.11s Tap "add-work" Button
+    t =    92.11s     Wait for com.productiveui.afterlight to idle
+    t =    92.11s     Find the "add-work" Button
+    t =    92.18s     Check for interrupting elements affecting "add-work" Button
+    t =    92.23s     Synthesize event
+    t =    92.56s     Wait for com.productiveui.afterlight to idle
+NC38_ACTION: Capture 05-artwork-form
+    t =    93.39s Find the Target Application 'com.productiveui.afterlight'
+    t =    93.71s Added attachment named '05-artwork-form'
+    t =    93.72s Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =    94.00s Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =    94.11s Added attachment named '05-artwork-form-hierarchy'
+    t =    94.11s Get all elements bound by index for: Descendants matching type TextField
+    t =    94.18s Find the TextField (Element at index 0)
+    t =    94.26s Find the "title-field" TextField
+    t =    94.34s Find the "title-field" TextField
+    t =    94.43s Find the TextField (Element at index 1)
+    t =    94.50s Find the "place-field" TextField
+    t =    94.57s Find the "place-field" TextField
+NC38_ACTION: Artwork fields: title-field |  | Optional(作品名稱); place-field |  | Optional(藝術家)
+    t =    94.64s Get number of matches for: Descendants matching type TextField
+2026-12-06 02:56:31.285147+0000 AfterlightUITests-Runner[8996:33427] [CFNetwork Performance Diagnostic] __delegate_identifier__:Performance Diagnostics__:::____message__:Synchronous URL loading of http://127.0.0.1:8766/clipboard?key=artworks.0.title should not occur on this application's main thread as it may lead to UI unresponsiveness. Please switch to an asynchronous networking API such as URLSession.
+NC38_ACTION: Controller /clipboard?key=artworks.0.title -> {"key": "artworks.0.title", "value": "退潮之後 After the Water, No. 7"}
+    t =    96.39s Waiting 5.0s for TextField (Element at index 0) to exist
+    t =    97.40s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (Element at index 0)`
+    t =    97.40s         Checking existence of `TextField (Element at index 0)`
+NC38_ACTION: Focus input for artworks.0.title
+    t =    97.50s Tap TextField (Element at index 0)
+    t =    97.50s     Wait for com.productiveui.afterlight to idle
+    t =    97.50s     Find the TextField (Element at index 0)
+    t =    97.57s     Check for interrupting elements affecting "title-field" TextField
+    t =    97.66s     Synthesize event
+    t =    97.99s     Wait for com.productiveui.afterlight to idle
+    t =    98.63s Press "title-field" TextField for 1.2 seconds
+    t =    98.63s     Wait for com.productiveui.afterlight to idle
+    t =    98.95s     Find the "title-field" TextField
+    t =    99.14s     Check for interrupting elements affecting "title-field" TextField
+    t =    99.25s     Synthesize event
+    t =   100.71s     Wait for com.productiveui.afterlight to idle
+    t =   101.56s Waiting 2.0s for Button (First Match) to exist
+    t =   102.67s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   102.68s         Checking existence of `Button (First Match)`
+    t =   103.83s         Capturing element debug description
+    t =   103.83s     Checking existence of `Button (First Match)`
+    t =   114.18s Collecting debug information to assist test failure triage
+    t =   114.18s     Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =   114.41s Waiting 2.0s for MenuItem (First Match) to exist
+    t =   115.43s     Checking `Expect predicate `existsNoRetry == 1` for object MenuItem (First Match)`
+    t =   115.43s         Checking existence of `MenuItem (First Match)`
+    t =   115.73s Tap MenuItem (First Match)
+    t =   115.74s     Wait for com.productiveui.afterlight to idle
+    t =   115.74s     Find the MenuItem (First Match)
+    t =   116.07s     Check for interrupting elements affecting "貼上" MenuItem
+    t =   116.22s     Synthesize event
+    t =   116.56s     Wait for com.productiveui.afterlight to idle
+    t =   116.87s Waiting 1.0s for Button (First Match) to exist
+    t =   117.88s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   117.88s         Checking existence of `Button (First Match)`
+    t =   118.18s         Capturing element debug description
+    t =   118.19s     Checking existence of `Button (First Match)`
+    t =   120.82s Collecting debug information to assist test failure triage
+    t =   120.82s     Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =   120.99s Find the "title-field" TextField
+NC38_ACTION: Native paste artworks.0.title = 退潮之後 After the Water, No. 7; observed field value = Optional(退潮之後 After the Water, No. 7)
+    t =   121.11s Get number of matches for: Descendants matching type TextField
+2026-12-06 02:56:57.767322+0000 AfterlightUITests-Runner[8996:33427] [CFNetwork Performance Diagnostic] __delegate_identifier__:Performance Diagnostics__:::____message__:Synchronous URL loading of http://127.0.0.1:8766/clipboard?key=artworks.0.artist should not occur on this application's main thread as it may lead to UI unresponsiveness. Please switch to an asynchronous networking API such as URLSession.
+NC38_ACTION: Controller /clipboard?key=artworks.0.artist -> {"key": "artworks.0.artist", "value": "林沐青 / Mu-Ching Lin"}
+    t =   123.10s Waiting 5.0s for TextField (Element at index 1) to exist
+    t =   124.15s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (Element at index 1)`
+    t =   124.15s         Checking existence of `TextField (Element at index 1)`
+NC38_ACTION: Focus input for artworks.0.artist
+    t =   124.29s Tap TextField (Element at index 1)
+    t =   124.29s     Wait for com.productiveui.afterlight to idle
+    t =   124.30s     Find the TextField (Element at index 1)
+    t =   124.43s     Check for interrupting elements affecting "place-field" TextField
+    t =   124.54s     Synthesize event
+    t =   124.88s     Wait for com.productiveui.afterlight to idle
+    t =   125.04s Press "place-field" TextField for 1.2 seconds
+    t =   125.04s     Wait for com.productiveui.afterlight to idle
+    t =   125.09s     Find the "place-field" TextField
+    t =   125.23s     Check for interrupting elements affecting "place-field" TextField
+    t =   125.36s     Synthesize event
+    t =   126.84s     Wait for com.productiveui.afterlight to idle
+    t =   127.50s Waiting 2.0s for Button (First Match) to exist
+    t =   128.52s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   128.52s         Checking existence of `Button (First Match)`
+    t =   129.24s         Capturing element debug description
+    t =   129.50s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   129.50s         Checking existence of `Button (First Match)`
+    t =   129.80s         Capturing element debug description
+    t =   129.80s     Checking existence of `Button (First Match)`
+    t =   130.90s Collecting debug information to assist test failure triage
+    t =   130.90s     Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =   131.21s Waiting 2.0s for MenuItem (First Match) to exist
+    t =   132.27s     Checking `Expect predicate `existsNoRetry == 1` for object MenuItem (First Match)`
+    t =   132.27s         Checking existence of `MenuItem (First Match)`
+    t =   132.37s Tap MenuItem (First Match)
+    t =   132.37s     Wait for com.productiveui.afterlight to idle
+    t =   132.37s     Find the MenuItem (First Match)
+    t =   132.49s     Check for interrupting elements affecting "貼上" MenuItem
+    t =   132.60s     Synthesize event
+    t =   132.95s     Wait for com.productiveui.afterlight to idle
+    t =   133.24s Waiting 1.0s for Button (First Match) to exist
+    t =   134.24s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   134.24s         Checking existence of `Button (First Match)`
+    t =   134.54s         Capturing element debug description
+    t =   134.54s     Checking existence of `Button (First Match)`
+    t =   134.98s Collecting debug information to assist test failure triage
+    t =   134.98s     Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =   135.17s Find the "place-field" TextField
+NC38_ACTION: Native paste artworks.0.artist = 林沐青 / Mu-Ching Lin; observed field value = Optional(林沐青 / Mu-Ching Lin)
+    t =   135.27s Get number of matches for: Descendants matching type TextView
+2026-12-06 02:57:11.971973+0000 AfterlightUITests-Runner[8996:33427] [CFNetwork Performance Diagnostic] __delegate_identifier__:Performance Diagnostics__:::____message__:Synchronous URL loading of http://127.0.0.1:8766/clipboard?key=artworks.0.thought&prefix=exhibitions.0.thought should not occur on this application's main thread as it may lead to UI unresponsiveness. Please switch to an asynchronous networking API such as URLSession.
+NC38_ACTION: Controller /clipboard?key=artworks.0.thought&prefix=exhibitions.0.thought -> {"key": "artworks.0.thought", "value": "進門時先聽到低頻，再看見牆上的潮位線。\n我把『空白』讀成等待，而不是缺席。The room felt like a held breath.\n下次想比較 17:40 的自然光；記住展間左轉第二面牆 🪨。\n\n第一眼像一張地圖，靠近才發現每條線都是手縫。\nThe red seam stops 3 cm before the edge; that unfinished distance is the work.\n我想起阿嬤留下的藍布袋。不是懷舊，是正在變薄的日常。\n色彩備忘：海霧灰、鹽白、氧化紅 #7。"}
+    t =   136.40s Waiting 5.0s for TextView (First Match) to exist
+    t =   137.43s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =   137.43s         Checking existence of `TextView (First Match)`
+NC38_ACTION: Focus input for artworks.0.thought&prefix=exhibitions.0.thought
+    t =   137.79s Tap TextView (First Match)
+    t =   137.80s     Wait for com.productiveui.afterlight to idle
+    t =   137.80s     Find the TextView (First Match)
+    t =   138.18s     Check for interrupting elements affecting "note-field" TextView
+    t =   138.42s     Synthesize event
+    t =   138.80s     Wait for com.productiveui.afterlight to idle
+    t =   139.89s Press "note-field" TextView for 1.2 seconds
+    t =   139.89s     Wait for com.productiveui.afterlight to idle
+    t =   140.16s     Find the "note-field" TextView
+    t =   140.38s     Check for interrupting elements affecting "note-field" TextView
+    t =   140.52s     Synthesize event
+    t =   142.10s     Wait for com.productiveui.afterlight to idle
+    t =   143.10s Waiting 2.0s for Button (First Match) to exist
+    t =   144.13s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   144.14s         Checking existence of `Button (First Match)`
+    t =   144.47s         Capturing element debug description
+    t =   145.10s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   145.10s         Checking existence of `Button (First Match)`
+    t =   145.34s         Capturing element debug description
+    t =   145.34s     Checking existence of `Button (First Match)`
+    t =   145.61s Collecting debug information to assist test failure triage
+    t =   145.61s     Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =   145.99s Waiting 2.0s for MenuItem (First Match) to exist
+    t =   147.02s     Checking `Expect predicate `existsNoRetry == 1` for object MenuItem (First Match)`
+    t =   147.02s         Checking existence of `MenuItem (First Match)`
+    t =   147.09s Tap MenuItem (First Match)
+    t =   147.09s     Wait for com.productiveui.afterlight to idle
+    t =   147.09s     Find the MenuItem (First Match)
+    t =   147.18s     Check for interrupting elements affecting "貼上" MenuItem
+    t =   147.30s     Synthesize event
+    t =   147.62s     Wait for com.productiveui.afterlight to idle
+    t =   148.86s Waiting 1.0s for Button (First Match) to exist
+    t =   149.87s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   149.87s         Checking existence of `Button (First Match)`
+    t =   150.07s         Capturing element debug description
+    t =   150.07s     Checking existence of `Button (First Match)`
+    t =   150.26s Collecting debug information to assist test failure triage
+    t =   150.26s     Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =   150.42s Find the "note-field" TextView
+NC38_ACTION: Native paste artworks.0.thought&prefix=exhibitions.0.thought = 進門時先聽到低頻，再看見牆上的潮位線。
+我把『空白』讀成等待，而不是缺席。The room felt like a held breath.
+下次想比較 17:40 的自然光；記住展間左轉第二面牆 🪨。
+
+第一眼像一張地圖，靠近才發現每條線都是手縫。
+The red seam stops 3 cm before the edge; that unfinished distance is the work.
+我想起阿嬤留下的藍布袋。不是懷舊，是正在變薄的日常。
+色彩備忘：海霧灰、鹽白、氧化紅 #7。; observed field value = Optional(進門時先聽到低頻，再看見牆上的潮位線。
+我把『空白』讀成等待，而不是缺席。The room felt like a held breath.
+下次想比較 17:40 的自然光；記住展間左轉第二面牆 🪨。
+
+第一眼像一張地圖，靠近才發現每條線都是手縫。
+The red seam stops 3 cm before the edge; that unfinished distance is the work.
+我想起阿嬤留下的藍布袋。不是懷舊，是正在變薄的日常。
+色彩備忘：海霧灰、鹽白、氧化紅 #7。)
+NC38_ACTION: Capture 06-artwork-filled
+    t =   150.56s Find the Target Application 'com.productiveui.afterlight'
+    t =   150.78s Added attachment named '06-artwork-filled'
+    t =   150.78s Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =   151.18s Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =   151.32s Added attachment named '06-artwork-filled-hierarchy'
+    t =   151.32s Checking existence of `Button (First Match)`
+    t =   151.44s Find the Button (First Match)
+    t =   151.61s Waiting 5.0s for "save-record" Button to exist
+    t =   152.62s     Checking `Expect predicate `existsNoRetry == 1` for object "save-record" Button`
+    t =   152.62s         Checking existence of `"save-record" Button`
+NC38_ACTION: Tap save artwork
+    t =   152.77s Tap "save-record" Button
+    t =   152.77s     Wait for com.productiveui.afterlight to idle
+    t =   152.77s     Find the "save-record" Button
+    t =   152.93s     Check for interrupting elements affecting "save-record" Button
+    t =   153.03s     Synthesize event
+    t =   153.35s     Wait for com.productiveui.afterlight to idle
+NC38_ACTION: Capture 07-artwork-saved
+    t =   155.17s Find the Target Application 'com.productiveui.afterlight'
+    t =   155.44s Added attachment named '07-artwork-saved'
+    t =   155.44s Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =   155.64s Requesting snapshot of accessibility hierarchy for app with pid 9387
+    t =   155.70s Added attachment named '07-artwork-saved-hierarchy'
+2026-12-06 02:57:32.273703+0000 AfterlightUITests-Runner[8996:33427] [CFNetwork Performance Diagnostic] __delegate_identifier__:Performance Diagnostics__:::____message__:Synchronous URL loading of http://127.0.0.1:8766/snapshot?name=02-artwork-saved should not occur on this application's main thread as it may lead to UI unresponsiveness. Please switch to an asynchronous networking API such as URLSession.
+NC38_ACTION: Controller /snapshot?name=02-artwork-saved -> {"name": "02-artwork-saved", "files": [{"path": "Documents/afterlight.json", "size_bytes": 1299}]}
+2026-12-06 02:57:33.240623+0000 AfterlightUITests-Runner[8996:33427] [CFNetwork Performance Diagnostic] __delegate_identifier__:Performance Diagnostics__:::____message__:Synchronous URL loading of http://127.0.0.1:8766/text-size?value=accessibility-extra-extra-extra-large should not occur on this application's main thread as it may lead to UI unresponsiveness. Please switch to an asynchronous networking API such as URLSession.
+NC38_ACTION: Controller /text-size?value=accessibility-extra-extra-extra-large -> {"argv": ["xcrun", "simctl", "ui", "936E3B88-6029-4EC3-85A0-67AE39CFFD83", "content_size", "accessibility-extra-extra-extra-large"], "exit_code": 0, "stdout": "", "stderr": ""}
+    t =   156.87s Terminate com.productiveui.afterlight:9387
+    t =   161.87s Open com.productiveui.afterlight
+    t =   161.87s     Launch com.productiveui.afterlight
+2026-12-06 02:57:39.012 xcodebuild[7765:29765] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-06 02:57:39.013 xcodebuild[7765:29765] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   166.40s         Setting up automation session
+    t =   169.06s         Wait for com.productiveui.afterlight to idle
+NC38_ACTION: Capture 08-accessibility-largest
+    t =   172.83s Find the Target Application 'com.productiveui.afterlight'
+    t =   174.15s Added attachment named '08-accessibility-largest'
+    t =   174.15s Requesting snapshot of accessibility hierarchy for app with pid 15341
+    t =   174.38s Requesting snapshot of accessibility hierarchy for app with pid 15341
+    t =   174.46s Added attachment named '08-accessibility-largest-hierarchy'
+2026-12-06 02:57:51.031138+0000 AfterlightUITests-Runner[8996:33427] [CFNetwork Performance Diagnostic] __delegate_identifier__:Performance Diagnostics__:::____message__:Synchronous URL loading of http://127.0.0.1:8766/text-size should not occur on this application's main thread as it may lead to UI unresponsiveness. Please switch to an asynchronous networking API such as URLSession.
+NC38_ACTION: Controller /text-size -> {"argv": ["xcrun", "simctl", "ui", "936E3B88-6029-4EC3-85A0-67AE39CFFD83", "content_size"], "exit_code": 0, "stdout": "accessibility-extra-extra-extra-large\n", "stderr": ""}
+2026-12-06 02:57:56.560531+0000 AfterlightUITests-Runner[8996:33427] [CFNetwork Performance Diagnostic] __delegate_identifier__:Performance Diagnostics__:::____message__:Synchronous URL loading of http://127.0.0.1:8766/snapshot?name=03-largest-relaunch should not occur on this application's main thread as it may lead to UI unresponsiveness. Please switch to an asynchronous networking API such as URLSession.
+NC38_ACTION: Controller /snapshot?name=03-largest-relaunch -> {"name": "03-largest-relaunch", "files": [{"path": "Documents/afterlight.json", "size_bytes": 1299}]}
+    t =   180.97s Tear Down
+    t =   180.97s     Added attachment named 'complete-actions'
+Test Case '-[AfterlightUITests.ReviewerUITests testJourney]' passed (181.589 seconds).
+Test Suite 'ReviewerUITests' passed at 2026-12-06 02:57:58.172.
+	 Executed 1 test, with 0 failures (0 unexpected) in 181.589 (181.602) seconds
+Test Suite 'AfterlightUITests.xctest' passed at 2026-12-06 02:57:58.175.
+	 Executed 1 test, with 0 failures (0 unexpected) in 181.589 (181.606) seconds
+Test Suite 'Selected tests' passed at 2026-12-06 02:57:58.176.
+	 Executed 1 test, with 0 failures (0 unexpected) in 181.589 (181.610) seconds
+2026-12-06 02:58:45.502 xcodebuild[7765:29765] [MT] IDETestOperationsObserverDebug: 246.216 elapsed -- Testing started completed.
+2026-12-06 02:58:45.505 xcodebuild[7765:29765] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-06 02:58:45.505 xcodebuild[7765:29765] [MT] IDETestOperationsObserverDebug: 246.216 sec, +246.216 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/productive-ui/productive-ui/.artifacts/native-cold-38/output/Review.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
