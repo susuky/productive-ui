@@ -1,8 +1,8 @@
 # Anonymous visual review36 — identity reveal
 
-**Productive UI's three release31 first outputs rank first of11 groups,81.75/100.** The next group scores76.47. All three new Productive UI samples exceed80. The original Productive UI outputs score74.73,rank9 in this same review.
+**Productive UI's three release31 first outputs rank first of 11 groups, 81.75/100.** The next group scores 76.47. All three new Productive UI samples exceed 80. The original Productive UI outputs score74.73,rank 9 in this same review.
 
-The reviewer fixed its rubric before viewing all66 original desktop/phone images. It sealed scores and observations before the identity mapping, behavior scores or other reviews were revealed. This document is the subsequent identity reveal; the [sealed original review](review-sealed.md), [rubric](rubric-original.md), [complete scores](scores-sealed.json), [CSV](scores-sealed.csv) and [per-group observations](observations/) remain unchanged.
+The reviewer fixed its rubric before viewing all 66 original desktop/phone images. It sealed scores and observations before the identity mapping, behavior scores or other reviews were revealed. This document is the subsequent identity reveal; the [sealed original review](review-sealed.md), [rubric](rubric-original.md), [complete scores](scores-sealed.json), [CSV](scores-sealed.csv) and [per-group observations](observations/) remain unchanged.
 
 ## Complete ranking
 
@@ -20,11 +20,11 @@ The reviewer fixed its rubric before viewing all66 original desktop/phone images
 | 10 | F | Impeccable | 71.98 | 69.75 | 75.33 |
 | 11 | H | Hallmark | 69.87 | 67.17 | 73.92 |
 
-The evaluator1.4.6 captured the same selected Billing worker retry task at1440×900 and390×640. Each condition contributes all three completed first outputs. The original and release31 generation cohorts differ in date. These are visual judgments of the captured working state; the reviewer did not operate behavior during this phase.
+The evaluator1.4.6 captured the same selected Billing worker retry task at 1440×900 and 390×640. Each condition contributes all three completed first outputs. The original and release31 generation cohorts differ in date. These are visual judgments of the captured working state; the reviewer did not operate behavior during this phase.
 
-The original benchmark remains33 attempts,30 outputs and three Stitch dependency-unavailable attempts. Those30 outputs plus the three new release31 outputs form this review's33-output pool. Stitch has no rendered output to score. The earlier independent fifth-of-ten Productive UI visual judgment remains attached to its original review.
+The original benchmark remains 33 attempts, 30 outputs and three Stitch dependency-unavailable attempts. Those 30 outputs plus the three new release31 outputs form this review's 33-output pool. Stitch has no rendered output to score. The earlier independent fifth-of-ten Productive UI visual judgment remains attached to its original review.
 
-The new release31 first outputs pass10/11,11/11 and11/11 behaviors,or32/33 checks. Trial1's feedback-informed repair passes11/11 in a separate record. The visual pool includes its original first output. [Generation inputs, timings and behavior reports](../../../arena/release31/README.md).
+The new release31 first outputs pass 10/11, 11/11 and 11/11 behaviors, or 32/33 checks. Trial1's feedback-informed repair passes 11/11 in a separate record. The visual pool includes its original first output. [Generation inputs, timings and behavior reports](../../../arena/release31/README.md).
 
 ## Original images and identities
 
