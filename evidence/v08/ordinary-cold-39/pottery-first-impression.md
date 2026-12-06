@@ -1,0 +1,2 @@
+# First impression, before interaction
+The date-led course rail and wide registration sheet communicate a practical studio register immediately. Capacity, waitlist and attendance sit together near the title. Warm neutral color and one rust accent are restrained; table rows are easy to track. It feels more like an attractive paper register than a scheduling dashboard, which suits a small studio. Small metadata and a dense row of per-person controls need testing on a phone.

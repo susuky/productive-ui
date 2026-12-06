@@ -1,0 +1,211 @@
+--- a/src/components/CanvasEditor.tsx
++++ b/src/components/CanvasEditor.tsx
+@@ -1,3 +1,4 @@
++import { importableCanvasFile } from "../lib/nativeCanvasImport";
+ import { setLocalPreference } from "../lib/localPreference";
+ import { uuidv4 } from "lib0/random";
+ import { flushSync } from "react-dom";
+@@ -180,6 +181,7 @@
+     [drawingTools, setDrawingTools] = useState(false),
+     [exporting, setExporting] = useState(false),
+     [picker, setPicker] = useState(false),
++    [hasSelection, setHasSelection] = useState(false),
+     [source, setSource] = useState<{ noteId: string; blockId?: string } | null>(
+       null,
+     ),
+@@ -190,10 +192,56 @@
+   const stage = useRef<HTMLDivElement>(null);
+   const readViewportSize = useRef<{ width: number; height: number } | null>(null);
+   const focusAfterPicker = useRef(false);
++  const nativeImport = useRef<HTMLInputElement>(null);
++  const editedText = useRef(new Set<string>());
++  function fitEditedText() {
++    if (!drawing || !editedText.current.size || document.fonts.status !== "loaded"
++      || drawing.getAppState().editingTextElement) return;
++    const scene = drawing.getSceneElementsIncludingDeleted();
++    const automatic = scene.filter((element: any) => editedText.current.has(element.id)
++      && element.type === "text" && !element.isDeleted && element.autoResize !== false
++      && !element.containerId && !element.customData?.noteCardId);
++    editedText.current.clear();
++    const fitted = restoreElements(structuredClone(automatic), null, { repairBindings: true, refreshDimensions: true });
++    const replacements = new Map();
++    for (const measured of fitted) {
++      const original = automatic.find((element: any) => element.id === measured.id);
++      if (original && (Math.abs(original.width - measured.width) > 0.01 || Math.abs(original.height - measured.height) > 0.01))
++        replacements.set(original.id, newElementWith(original, { width: measured.width, height: measured.height }));
++    }
++    if (replacements.size) drawing.updateScene({
++      elements: scene.map((element: any) => replacements.get(element.id) || element),
++      captureUpdate: CaptureUpdateAction.NEVER,
++    });
++  }
++  async function importEmptyCanvas(file: File) {
++    if (!drawing) return;
++    setError("");
++    try {
++      const imported = JSON.parse(await (await importableCanvasFile(file)).text());
++      if (imported.kind !== "canvas" || !Array.isArray(imported.content?.elements))
++        throw new Error("白板檔案格式不正確");
++      const content = restoreElements(imported.content.elements, null);
++      drawing.addFiles(Object.values(imported.content.files || {}));
++      drawing.updateScene({
++        elements: [...drawing.getSceneElementsIncludingDeleted(), ...content],
++        captureUpdate: CaptureUpdateAction.IMMEDIATELY,
++      });
++      manualViewport.current = false;
++      frameContent(content.filter(element => !element.isDeleted));
++      focusCanvas();
++    } catch (reason) {
++      setError(reason instanceof Error ? reason.message : "匯入失敗，請再試一次");
++    }
++  }
+   async function exportCanvas(format: CanvasExportFormat) {
+     if (!drawing || exporting) return;
+     setExporting(true); setError("");
+     try {
++      if (editedText.current.size) {
++        await document.fonts.ready;
++        fitEditedText();
++      }
+       const scene = drawing.getSceneElements(), state = drawing.getAppState(), assets = drawing.getFiles();
+       const options = { elements: scene, appState: { ...state, exportEmbedScene: true }, files: assets };
+       let blob: Blob;
+@@ -379,39 +427,18 @@
+       live = false;
+     };
+   }, [session, elements, files, libraryKey]);
++  // Excalidraw redraws restored text after fonts load. Only text edited in this
++  // session needs its new dimensions completed with the loaded font metrics.
+   useEffect(() => {
+     if (!drawing) return;
+-    let live = true, pending = true, frame = 0;
+-    const fitText = () => {
+-      frame = 0;
+-      if (!live || !pending || drawing.getAppState().editingTextElement) return;
+-      const scene = drawing.getSceneElementsIncludingDeleted();
+-      const automatic = scene.filter((el: any) => el.type === "text" && !el.isDeleted
+-        && el.autoResize !== false && !el.containerId && !el.customData?.noteCardId);
+-      if (!automatic.length) return;
+-      pending = false;
+-      const fitted = restoreElements(structuredClone(automatic), null, { repairBindings: true, refreshDimensions: true });
+-      const replacements = new Map();
+-      for (const measured of fitted) {
+-        const original = automatic.find((el: any) => el.id === measured.id);
+-        if (original && (Math.abs(original.width - measured.width) > 0.01 || Math.abs(original.height - measured.height) > 0.01))
+-          replacements.set(original.id, newElementWith(original, { width: measured.width, height: measured.height }));
+-      }
+-      if (replacements.size) drawing.updateScene({
+-        elements: scene.map((el: any) => replacements.get(el.id) || el),
+-        captureUpdate: CaptureUpdateAction.NEVER,
+-      });
+-    };
++    let frame = 0;
+     const schedule = () => {
+-      if (!pending || frame) return;
+-      frame = requestAnimationFrame(fitText);
+-    };
+-    const fontsLoaded = () => { pending = true; schedule(); };
++      cancelAnimationFrame(frame);
++      frame = requestAnimationFrame(fitEditedText);
++    };
+     const stop = drawing.onChange(schedule);
+-    document.fonts.addEventListener("loadingdone", fontsLoaded);
+-    void document.fonts.ready.then(() => { if (live) fontsLoaded(); });
+-    schedule();
+-    return () => { live = false; cancelAnimationFrame(frame); stop(); document.fonts.removeEventListener("loadingdone", fontsLoaded); };
++    document.fonts.addEventListener("loadingdone", schedule);
++    return () => { stop(); cancelAnimationFrame(frame); document.fonts.removeEventListener("loadingdone", schedule); };
+   }, [drawing]);
+   useEffect(() => {
+     if (!drawing) return;
+@@ -564,34 +591,37 @@
+       window.removeEventListener("pointercancel", afterPointer);
+     };
+   }, [drawing, drawingTools]);
+-  async function readSourceCard() {
++  async function readSelectedContent() {
+     flushSync(() => { setDrawingTools(false); onReadFocus?.(); });
+     await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+     const host = stage.current;
+-    if (!drawing || !host || !sourceAction) return;
++    if (!drawing || !host) return;
+     const scene = drawing.getSceneElements(), state = drawing.getAppState();
+     const selected = scene.filter((element: any) => state.selectedElementIds[element.id]);
+-    const cardId = selected.map((element: any) => element.customData?.noteCardId || element.containerId || element.id)
+-      .find((id: string) => scene.some((element: any) => element.id === id && element.customData?.noteId === sourceAction.noteId));
+-    const card = scene.find((element: any) => element.id === cardId)
+-      || scene.find((element: any) => element.customData?.noteId === sourceAction.noteId && !element.customData?.noteCardPart);
+-    if (!card) return;
+-    const content = scene.filter((element: any) => element.id === card.id || element.customData?.noteCardId === card.id || element.containerId === card.id);
++    const selectedIds = new Set(selected.map((element: any) => element.id));
++    let content = scene.filter((element: any) => selectedIds.has(element.id)
++      || selectedIds.has(element.containerId) || selectedIds.has(element.customData?.noteCardId));
++    if (!content.length && sourceAction) {
++      const card = scene.find((element: any) => element.customData?.noteId === sourceAction.noteId && !element.customData?.noteCardPart);
++      if (card) content = scene.filter((element: any) => element.id === card.id || element.customData?.noteCardId === card.id || element.containerId === card.id);
++    }
++    if (!content.length) return;
+     const [x1, y1, x2, y2] = getCommonBounds(content);
+     const widthZoom = Math.min(1, (host.clientWidth - 32) / Math.max(1, x2 - x1));
+     const textSizes = content.filter((element: any) => element.type === "text" && element.fontSize > 0)
+       .map((element: any) => element.fontSize);
+     const readableZoom = textSizes.length ? 14 / Math.min(...textSizes) : widthZoom;
+     const heightZoom = (host.clientHeight - 16) / Math.max(1, y2 - y1);
+-    const zoom = Math.max(0.1, Math.min(widthZoom, Math.max(readableZoom, heightZoom)));
+-    // Fit a complete source card into the reading surface while keeping body
+-    // text at least 14 px. Taller cards retain their readable size and can pan.
++    const zoom = Math.max(0.1, Math.min(1, Math.max(readableZoom, Math.min(widthZoom, heightZoom))));
++    // Frame the selected native content at a readable size. Long text and tall
++    // cards keep that size and start at their leading edge for panning.
+     manualViewport.current = true;
+     readViewportSize.current = { width: host.clientWidth, height: host.clientHeight };
+     cameraViewportSize.current = readViewportSize.current;
+     flushSync(() => drawing.updateScene({ appState: {
+       zoom: { value: zoom },
+-      scrollX: host.clientWidth / (2 * zoom) - (x1 + x2) / 2,
++      scrollX: (x2 - x1) * zoom + 16 > host.clientWidth
++        ? 8 / zoom - x1 : host.clientWidth / (2 * zoom) - (x1 + x2) / 2,
+       scrollY: (y2 - y1) * zoom + 16 > host.clientHeight
+         ? 8 / zoom - y1 : host.clientHeight / (2 * zoom) - (y1 + y2) / 2,
+     }, captureUpdate: CaptureUpdateAction.NEVER }));
+@@ -735,7 +765,9 @@
+   }, [drawing, note.id]);
+   function changed(next: readonly any[], state: any, assets: any) {
+     if (!ready) return;
++    if (state.editingTextElement) editedText.current.add(state.editingTextElement.id);
+     const selectedIds = Object.keys(state.selectedElementIds);
++    setHasSelection(selectedIds.some(id => next.some(element => element.id === id && !element.isDeleted)));
+     const cards = selectedIds.length ? [] : next.filter(el => !el.isDeleted && el.customData?.noteId);
+     const only = cards.length === 1 ? { noteId: cards[0].customData.noteId, blockId: cards[0].customData.blockId } : null;
+     setSingleSource(previous => previous?.noteId === only?.noteId && previous?.blockId === only?.blockId ? previous : only);
+@@ -1163,7 +1195,7 @@
+           manualViewport.current = false;
+           if (drawing) frameContent(drawing.getSceneElements());
+         }}><Scan size={17}/></button>
+-        <button className="canvas-read-source" type="button" aria-label="聚焦所選卡片" title="聚焦所選卡片" disabled={!drawing || !sourceAction} onClick={readSourceCard}><BookOpen size={17}/><span>聚焦卡片</span></button>
++        <button className="canvas-read-source" type="button" aria-label={hasSelection ? "聚焦所選內容" : "聚焦所選卡片"} title={hasSelection ? "聚焦所選內容" : "聚焦所選卡片"} disabled={!drawing || (!hasSelection && !sourceAction)} onClick={readSelectedContent}><BookOpen size={17}/><span>聚焦</span></button>
+         <button className="canvas-drawing-toggle" type="button" aria-label={drawingTools ? "收合繪圖工具" : "展開繪圖工具"} title="繪圖工具" aria-pressed={drawingTools}
+           onClick={() => setDrawingTools(value => !value)}><PencilRuler size={17}/><span>繪圖</span></button>
+         <details className="canvas-add-menu canvas-actions-menu">
+@@ -1171,7 +1203,8 @@
+           <div className="popover-menu">
+             <button type="button" onClick={event => {
+               event.currentTarget.closest("details")?.removeAttribute("open");
+-              document.getElementById("workspace-import-files")?.click();
++              if (drawing && !drawing.getSceneElementsIncludingDeleted().length) nativeImport.current?.click();
++              else document.getElementById("workspace-import-files")?.click();
+             }}><Upload size={16}/>匯入白板檔案</button>
+             <NoteExportMenu note={note} onCanvasExport={exportCanvas} busy={!drawing || exporting} inline/>
+             {readingMode && <>
+@@ -1188,6 +1221,11 @@
+         {sourceAction && <button className="canvas-open-source" onClick={() => onOpenNote(sourceAction.noteId, sourceAction.blockId)}
+           title={notes.find(n => n.id === sourceAction.noteId)?.title} aria-label="開啟原筆記"><ArrowUpRight size={16}/><span>原筆記</span></button>}
+       </div>
++      <input ref={nativeImport} type="file" hidden accept=".excalidraw,application/vnd.excalidraw+json" onChange={event => {
++        const file = event.currentTarget.files?.[0];
++        event.currentTarget.value = "";
++        if (file) void importEmptyCanvas(file);
++      }}/>
+       {picker && (
+         <CanvasNotePicker
+           notes={notes}

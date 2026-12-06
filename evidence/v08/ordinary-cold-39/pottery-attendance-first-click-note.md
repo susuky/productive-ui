@@ -1,0 +1,1 @@
+The 未點名 button opens a status menu; the first click was not a completed attendance change. Subsequent cancellation closed that menu. This is an incomplete evaluator action, not evidence of a failed save.

@@ -1,0 +1,2 @@
+# First impression, before interaction
+Stillwork opens as a very spare Inbox form with Name, Email, Subject and Message. The navigation is simple and the typography is orderly, but the product purpose is less self-evident than the two studio-specific apps: I infer a local conversation log, yet the Inbox heading does not explain whether this is receiving correspondence or manually recording it. The wide empty frame gives the small form a somewhat unfinished first-use feel. Save conversation is clearly labeled. No data or state behavior has been assessed yet.

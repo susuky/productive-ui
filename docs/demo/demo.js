@@ -190,7 +190,7 @@ function setUrl() {
   try {history.replaceState(null,'',u);} catch (_) {}
 }
 function nav() {
-  return '<aside class="app-sidebar"><div class="app-logo"><span class="logo-icon">'+icon('bolt')+'</span><span class="app-name">Stillwork</span></div><div class="sidebar-label">Workspace</div><nav class="side-nav" aria-label="Workspace"><button data-nav="inbox"'+(scene==='inbox'?' aria-current="page"':'')+'>'+icon('inbox')+'Inbox<span class="count">'+state.tickets.filter(t=>t.status!=='archived').length+'</span></button><button data-nav="editor"'+(scene==='editor'?' aria-current="page"':'')+'>'+icon('note')+'Documents</button><button data-nav="analytics"'+(scene==='analytics'?' aria-current="page"':'')+'>'+icon('chart')+'Analytics</button></nav></aside>';
+  return '<aside class="app-sidebar"><div class="app-logo"><span class="logo-icon">'+icon('bolt')+'</span><span class="app-name">Stillwork</span></div><div class="sidebar-label">Workspace</div><nav class="side-nav" aria-label="Workspace"><button data-nav="inbox"'+(scene==='inbox'?' aria-current="page"':'')+'>'+icon('inbox')+'Conversations<span class="count">'+state.tickets.filter(t=>t.status!=='archived').length+'</span></button><button data-nav="editor"'+(scene==='editor'?' aria-current="page"':'')+'>'+icon('note')+'Documents</button><button data-nav="analytics"'+(scene==='analytics'?' aria-current="page"':'')+'>'+icon('chart')+'Analytics</button></nav></aside>';
 }
 function heading(title,subtitle,actions,count='') {
   return '<header class="workspace-heading"><div><h1>'+title+'</h1><p class="heading-subtitle before-only">'+subtitle+'</p></div>'+(count?'<span class="heading-count">'+count+'</span>':'')+'<div class="heading-actions">'+actions+'</div></header>';
@@ -200,8 +200,9 @@ function syncControls() {
   document.body.dataset.scene=scene;
   document.body.classList.toggle('compact-document',mode==='after'&&scene==='editor'&&detailOpen&&matchMedia('(max-width:760px)').matches);
   document.body.classList.toggle('compact-conversation',mode==='after'&&scene==='inbox'&&detailOpen&&matchMedia('(max-width:760px)').matches);
-  $('#current-scene').textContent=({inbox:'Inbox',editor:'Documents',analytics:'Analytics'})[scene];
+  $('#current-scene').textContent=({inbox:'Conversations',editor:'Documents',analytics:'Analytics'})[scene];
   $('.current-mode').textContent=mode==='after'?'':'Before';
+  $$('[data-comparison]').forEach(el=>el.hidden=params.get('compare')!=='1');
   $('#reset-data').hidden=!hasUntouchedExamples();
   document.body.classList.toggle('mode-before',mode==='before');
   document.body.classList.toggle('mode-after',mode==='after');
@@ -257,10 +258,10 @@ function visibleTickets() {
 }
 let conversationEntry=null;
 function inbox() {
-  if(mode==='after'&&!state.tickets.length)return heading('Inbox','','')+
-    '<section class="inbox-start" aria-label="New conversation"><form id="inbox-start-form" class="start-conversation"><div class="conversation-fields"><label>Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label><label class="full-field">Subject<input name="subject" placeholder="What is this about?" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="full-field">Message<textarea name="body" rows="6" placeholder="Write the first message…" required>'+esc(conversationEntry?.body||'')+'</textarea></label></div><div class="start-actions"><button type="submit" class="btn primary">Save conversation</button></div></form></section>';
+  if(mode==='after'&&!state.tickets.length)return heading('Start a client conversation','','')+
+    '<section class="inbox-start" aria-label="New conversation"><form id="inbox-start-form" class="start-conversation"><div class="conversation-fields"><label>Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label><label class="full-field">Subject<input name="subject" placeholder="What is this about?" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="full-field">Message or call note<textarea name="body" rows="6" placeholder="Keep the client’s request and the next reply together…" required>'+esc(conversationEntry?.body||'')+'</textarea></label></div><div class="start-actions"><button type="submit" class="btn primary">Save conversation</button></div></form></section>';
   const active=state.tickets.filter(t=>t.status!=='archived').length;
-  return heading('Inbox','Keep conversations and reply drafts together on this device.','<button class="btn before-control" id="show-archive">'+icon('archive')+'Archived</button>',active+(active===1?' conversation':' conversations'))+
+  return heading('Conversations','Keep conversations and reply drafts together on this device.','<button class="btn before-control" id="show-archive">'+icon('archive')+'Archived</button>',active+(active===1?' conversation':' conversations'))+
     banner('Your conversations, all in one place','Save conversations, prepare replies, and keep a record of your work.')+
     '<div class="workspace-toolbar inbox-filters before-control"><button aria-pressed="'+(inboxFilter==='active')+'" class="filter-chip '+(inboxFilter==='active'?'active':'')+'" data-filter="active">All messages</button><button aria-pressed="'+(inboxFilter==='open')+'" class="filter-chip '+(inboxFilter==='open'?'active':'')+'" data-filter="open">Needs reply</button><button aria-pressed="'+(inboxFilter==='waiting')+'" class="filter-chip '+(inboxFilter==='waiting'?'active':'')+'" data-filter="waiting">Waiting</button></div>'+
     '<div class="inbox-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="inbox-list-panel" aria-label="Conversations"><div class="list-top"><label class="search">'+icon('search')+'<span class="visually-hidden">Search conversations</span><input id="inbox-search" type="search" placeholder="Search" value="'+esc(inboxQuery)+'"></label><label class="visually-hidden" for="inbox-filter">Conversation status</label><select id="inbox-filter"><option value="active"'+(inboxFilter==='active'?' selected':'')+'>All active</option><option value="open"'+(inboxFilter==='open'?' selected':'')+'>Needs reply</option><option value="waiting"'+(inboxFilter==='waiting'?' selected':'')+'>Waiting</option><option value="archived"'+(inboxFilter==='archived'?' selected':'')+'>Archived</option></select><button class="btn" id="new-conversation" aria-label="New conversation" title="New conversation">'+icon('plus')+'</button></div><div class="ticket-list" id="ticket-list">'+ticketList()+'</div></section><section class="thread" id="thread" aria-label="Conversation">'+thread()+'</section></div>';
@@ -275,7 +276,7 @@ function thread() {
   if(!t)return '<div class="empty"><strong>No conversation selected</strong></div>';
   const status=t.status==='waiting'?'Waiting':t.status==='archived'?'Archived':'Open';
   const reply=t.status==='archived'?'':'<form class="reply-box" id="reply-form"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Save reply '+icon('send')+'</button></div></form>';
-  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to inbox">'+icon('arrow')+'</button><span class="avatar '+esc(t.color)+'">'+esc(t.name.split(' ').map(p=>p[0]).join(''))+'</span><div class="thread-person"><strong>'+esc(t.name)+'</strong><small>'+esc(t.email)+'</small></div><span class="tag '+t.status+'">'+status+'</span>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>')+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">•••</summary><div><p class="thread-contact">'+esc(t.email)+'</p><button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="thread-meta"><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<div class="sent-message"><header><strong>Saved reply</strong><button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'">'+icon('download')+'Download</button></header><p>'+esc(r)+'</p></div>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
+  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to conversations">'+icon('arrow')+'</button><div class="thread-person"><strong>'+esc(t.name)+'</strong><small>'+esc(t.email)+'</small></div><span class="tag '+t.status+'">'+status+'</span>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>')+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">•••</summary><div><p class="thread-contact">'+esc(t.email)+'</p><button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="thread-meta"><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<div class="sent-message"><header><strong>Saved reply</strong><button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'">'+icon('download')+'Download</button></header><p>'+esc(r)+'</p></div>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
 }
 function bindTicketList() {
   $$('[data-ticket]').forEach(b=>b.addEventListener('click',()=>{selectedTicket=Number(b.dataset.ticket);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-inbox')?.focus();else $('[data-ticket="'+selectedTicket+'"]')?.focus({preventScroll:true});}));
@@ -347,6 +348,18 @@ function filterNotes() {
     row.hidden=!matches;if(matches)count++;
   }
   $('.notes-empty').hidden=!query||count>0;
+  const selected=$('[data-note="'+selectedNote+'"]');
+  const showSelection=!query||!!(selected&&!selected.hidden);
+  const panel=$('.editor-panel');
+  if(panel)panel.hidden=!showSelection;
+  let empty=$('.editor-search-empty');
+  if(!empty){
+    empty=document.createElement('div');empty.className='editor-search-empty empty';empty.setAttribute('role','status');
+    $('.editor-workspace').append(empty);
+  }
+  empty.hidden=showSelection;
+  empty.textContent=count?'Choose a document from the results.':'No documents match this search.';
+  syncDocumentOutline();
 }
 
 function noteExcerpt(body) {
@@ -449,19 +462,21 @@ function placeDocumentMeta(){
   const preview=$('#preview-note'),words=$('#word-count'),saved=$('#save-state');
   if(mode==='after'){preview.classList.add('btn');actions.insertBefore(preview,$('#save-note'));menu.append(words,saved);status.hidden=true;}
   else{preview.classList.remove('btn');status.append(words,preview,saved);status.hidden=false;}
-  const tools=$('.document-tools'),back=$('#back-notes'),undo=$('#undo-edit');
+  const tools=$('.document-tools'),back=$('#back-notes'),undo=$('#undo-edit'),outline=$('.outline-menu');
   if(compact){
     $('.workspace-heading').prepend(back);
-    tools.insertBefore(undo,$('.outline-menu'));
+    tools.append(undo);
+    actions.insertBefore(outline,details);
     menu.prepend(create,tools);
   }else{
     tools.prepend(back);
-    tools.insertBefore(undo,$('.outline-menu'));
+    tools.append(undo,outline);
     $('.editor-panel').prepend(tools);
   }
 }
 function syncDocumentOutline(){
-  const show=mode==='before'||/^#{1,3} /m.test(noteById()?.body||'');
+  const selected=$('[data-note="'+selectedNote+'"]');
+  const show=(mode==='before'||/^#{1,3} /m.test(noteById()?.body||''))&&(!notesQuery.trim()||!!(selected&&!selected.hidden));
   $('.editor-workspace')?.classList.toggle('without-outline',!show);
   const outline=$('.outline'),menu=$('.outline-menu');
   if(outline)outline.hidden=!show;
@@ -605,7 +620,8 @@ function bindEditor() {
   placeDocumentMeta();
   fitDocumentTitle();
   $('#preview-note')?.addEventListener('click',toggleEditorPreview);
-  $('.notes-data-menu').addEventListener('toggle',e=>{if(e.target.open&&$('#toast').textContent==='Document saved.')$('#toast').hidden=true;});
+  $('.notes-data-menu').addEventListener('toggle',e=>{if(e.target.open){$('.outline-menu').open=false;if($('#toast').textContent==='Document saved.')$('#toast').hidden=true;}});
+  $('.outline-menu').addEventListener('toggle',e=>{if(e.target.open)$('.notes-data-menu').open=false;});
   $('#export-notes').addEventListener('click',exportNotes);$('#import-notes').addEventListener('click',()=>{$('.notes-data-menu').open=false;$('#notes-import-file').click();});
   $('#new-note').addEventListener('click',newNote);$('#save-note').addEventListener('click',saveNote);$('#empty-new-note')?.addEventListener('click',newNote);
   $$('[data-note]').forEach(b=>b.addEventListener('click',()=>{selectedNote=Number(b.dataset.note);detailOpen=true;persist();render();if(matchMedia('(max-width:760px)').matches)$('#back-notes')?.focus();else $('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});}));
@@ -643,9 +659,10 @@ function shortDate(iso) {
 }
 function analytics() {
   const data=activityDays().slice(-range),sum=key=>data.reduce((total,d)=>total+d[key],0);
-  return heading('Analytics','Saved activity in your local workspace.','<label class="visually-hidden" for="date-range">Date range</label><select class="select-control" id="date-range"><option value="7"'+(range===7?' selected':'')+'>7 days</option><option value="14"'+(range===14?' selected':'')+'>14 days</option><option value="30"'+(range===30?' selected':'')+'>30 days</option></select><button class="btn secondary-action" id="export-data" aria-label="Export CSV" title="Export CSV">'+icon('download')+'<span class="export-label">Export</span></button>')+
-    '<div class="workspace-toolbar"><span class="activity-range">'+shortDate(data[0].date)+'–'+shortDate(data.at(-1).date)+', '+data.at(-1).date.slice(0,4)+' · UTC</span><div class="view-tabs"><button data-view="chart" aria-pressed="'+(analyticsView==='chart')+'">Overview</button><button data-view="table" aria-pressed="'+(analyticsView==='table')+'">Table</button></div></div>'+
-    '<div class="analytics-workspace '+(analyticsView==='table'?'table-only':'')+'" data-workspace data-role="workspace-content"><section class="metric-grid" aria-label="Summary"><div class="metric"><p class="metric-label">Conversations added</p><div class="metric-value">'+sum('conversations')+'</div></div><div class="metric"><p class="metric-label">Replies saved</p><div class="metric-value">'+sum('replies')+'</div></div><div class="metric"><p class="metric-label">Documents saved</p><div class="metric-value">'+sum('documents')+'</div></div></section><section class="chart-card"><header class="chart-head"><div><h2>Saved changes</h2><small>Changes / day</small></div><span class="chart-legend"><i></i>Daily total</span></header><div class="chart-area">'+chart(data)+'</div><div class="chart-foot">'+(sum('total')?sum('total')+' saved changes in this period.':'Save a conversation, reply or document to begin tracking activity.')+'</div></section><section aria-label="Daily results"><div class="data-head"><h2>Daily activity</h2><small>Saved in this browser · UTC</small></div><div class="table-wrap" tabindex="0" aria-label="Daily activity table"><table><thead><tr><th scope="col">Date</th><th scope="col">Conversations</th><th scope="col">Replies</th><th scope="col">Documents</th><th scope="col">Other changes</th><th scope="col">Total</th></tr></thead><tbody>'+[...data].reverse().map(d=>'<tr data-record><td>'+d.date+'</td><td>'+d.conversations+'</td><td>'+d.replies+'</td><td>'+d.documents+'</td><td>'+d.other+'</td><td>'+d.total+'</td></tr>').join('')+'</tbody></table></div></section></div>';
+  const dates=shortDate(data[0].date)+'–'+shortDate(data.at(-1).date)+', '+data.at(-1).date.slice(0,4)+' · UTC';
+  return heading('Analytics','Saved activity in your local workspace.','')+
+    '<div class="workspace-toolbar"><div class="range-controls"><label class="visually-hidden" for="date-range">Date range</label><select class="select-control" id="date-range"><option value="7"'+(range===7?' selected':'')+'>7 days</option><option value="14"'+(range===14?' selected':'')+'>14 days</option><option value="30"'+(range===30?' selected':'')+'>30 days</option></select><button class="btn secondary-action" id="export-data" aria-label="Export CSV" title="Export CSV">'+icon('download')+'<span class="export-label">Export</span></button></div><div class="view-tabs"><button data-view="chart" aria-pressed="'+(analyticsView==='chart')+'" title="Overview">'+icon('chart')+'<span class="view-label">Overview</span></button><button data-view="table" aria-pressed="'+(analyticsView==='table')+'" title="Table">'+icon('list')+'<span class="view-label">Table</span></button></div></div>'+
+    '<div class="analytics-workspace '+(analyticsView==='table'?'table-only':'')+'" data-workspace data-role="workspace-content"><section class="metric-grid" aria-label="Summary"><div class="metric"><p class="metric-label">Conversations added</p><div class="metric-value">'+sum('conversations')+'</div></div><div class="metric"><p class="metric-label">Replies saved</p><div class="metric-value">'+sum('replies')+'</div></div><div class="metric"><p class="metric-label">Documents saved</p><div class="metric-value">'+sum('documents')+'</div></div></section><section class="chart-card"><header class="chart-head"><div><h2>Saved changes</h2><small class="activity-range">'+dates+'</small></div><span class="chart-legend"><i></i>Daily total</span></header><div class="chart-area">'+chart(data)+'</div><div class="chart-foot">'+(sum('total')?sum('total')+' saved changes in this period.':'Save a conversation, reply or document to begin tracking activity.')+'</div></section><section aria-label="Daily results"><div class="data-head"><h2>Daily activity</h2><small class="activity-range">'+dates+'</small></div><div class="table-wrap" tabindex="0" aria-label="Daily activity table"><table><thead><tr><th scope="col">Date</th><th scope="col">Conversations</th><th scope="col">Replies</th><th scope="col">Documents</th><th scope="col">Other changes</th><th scope="col">Total</th></tr></thead><tbody>'+[...data].reverse().map(d=>'<tr data-record><td>'+d.date+'</td><td>'+d.conversations+'</td><td>'+d.replies+'</td><td>'+d.documents+'</td><td>'+d.other+'</td><td>'+d.total+'</td></tr>').join('')+'</tbody></table></div></section></div>';
 }
 function chart(data) {
   const mobile=matchMedia('(max-width:760px)').matches,workspaceStyle=getComputedStyle($('#workspace'));

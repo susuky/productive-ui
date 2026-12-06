@@ -54,7 +54,7 @@ const measurements = {
 let browser;
 
 function demoURL(scene, mode = 'after', embed = false) {
-  return new URL('demo/?scene=' + scene + '&mode=' + mode + (embed ? '&embed=1' : ''), baseURL).href;
+  return new URL('demo/?scene=' + scene + '&mode=' + mode + '&compare=1' + (embed ? '&embed=1' : ''), baseURL).href;
 }
 async function session(viewport = {width:1440,height:900}, storageFailure = false, touch = false) {
   const context = await browser.newContext({viewport,deviceScaleFactor:1,reducedMotion:'reduce',isMobile:touch,hasTouch:touch,acceptDownloads:true});
@@ -441,8 +441,8 @@ try {
         await page.locator('[data-note="1"]').click();
         const title='Research notes for the next product planning session';
         await page.locator('#note-title').fill(title);
-        const box=await page.locator('#note-title').evaluate(e=>({height:e.clientHeight,scroll:e.scrollHeight}));
-        assert.ok(box.height>=60 && box.scroll<=box.height+1,'Long title wraps without clipped text');
+        const box=await page.locator('#note-title').evaluate(e=>({height:e.clientHeight,scroll:e.scrollHeight,lineHeight:parseFloat(getComputedStyle(e).lineHeight)}));
+        assert.ok(box.height>=2*box.lineHeight-1 && box.scroll<=box.height+1,'Long title wraps to at least two complete lines without clipped text: '+JSON.stringify(box));
         await page.getByLabel('Document actions', {exact:true}).click();
         const outline=await page.locator('.outline-menu summary').boundingBox();
         assert.ok(outline.x>=0 && outline.x+outline.width<=320 && outline.width>=44);

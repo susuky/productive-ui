@@ -1,0 +1,146 @@
+--- a/apps/web/src/lib/nutrition.ts
++++ b/apps/web/src/lib/nutrition.ts
+@@ -48,16 +48,16 @@
+     // writing the previous form's state into the next form's draft.
+     const scope = React.useMemo(() => ({ repo: ctx.repo, key, generation: ctx.privacyGeneration || 0, initial: initial(), queue: Promise.resolve() as Promise<void>, cleared: false, writing: false, pending: null as { value: T } | null, commit: null as Commit | null, records: null as RecordRow[] | null, submitting: null as Promise<RecordRow[]> | null }), [ctx.repo, key, ctx.privacyGeneration, ctx.user.id]);
+     const [retry, setRetry] = React.useState(0);
+-    const [state, setState] = React.useState(() => ({ scope, value: scope.initial, ready: false, error: '', saved: false }));
++    const [state, setState] = React.useState(() => ({ scope, value: scope.initial, ready: false, error: '', saved: false, restored: false }));
+     const value = state.scope === scope ? state.value : scope.initial, ready = state.scope === scope && state.ready;
+-    const setValue: React.Dispatch<React.SetStateAction<T>> = next => { if (scope.records) return; setState(previous => { const current = previous.scope === scope ? previous : { scope, value: scope.initial, ready: false, error: '', saved: false }; return { ...current, value: typeof next === 'function' ? (next as (value: T) => T)(current.value) : next }; }); };
++    const setValue: React.Dispatch<React.SetStateAction<T>> = next => { if (scope.records) return; setState(previous => { const current = previous.scope === scope ? previous : { scope, value: scope.initial, ready: false, error: '', saved: false, restored: false }; return { ...current, value: typeof next === 'function' ? (next as (value: T) => T)(current.value) : next }; }); };
+     const patch = (next: Partial<Pick<typeof state, 'ready' | 'error' | 'saved'>>) => setState(previous => previous.scope === scope ? { ...previous, ...next } : previous);
+     const committedRows = async (commit: Commit): Promise<RecordRow[] | null> => {
+         const rows = await Promise.all(commit.entries.map(entry => scope.repo.get(entry.kind, entry.entityId!)));
+         return rows.every((row, i) => row && row.revision === (commit.entries[i].expectedRevision || 0) + 1 && !!row.deletedAt === !!commit.entries[i].remove && (commit.entries[i].remove || stableJson(row.data) === stableJson(commit.entries[i].data))) ? rows as RecordRow[] : null;
+     };
+     React.useEffect(() => {
+-        let alive = true; setState({ scope, value: scope.initial, ready: false, error: '', saved: false });
++        let alive = true; setState({ scope, value: scope.initial, ready: false, error: '', saved: false, restored: false });
+         Promise.resolve(nutritionDraftWrites.get(scope.repo)?.get(scope.key)).then(() => Promise.all([scope.repo.meta<T | null>(scope.key), scope.repo.meta<Commit | null>(scope.key + ':commit')])).then(async ([saved, commit]) => {
+             if (!alive || !active(ctx)) return;
+             if (commit && commit.generation === scope.generation && commit.owner === ctx.user.id) {
+@@ -65,7 +65,7 @@
+                 if (!alive || !active(ctx)) return;
+                 if (rows) { scope.commit = commit; scope.records = rows; }
+             }
+-            if (alive && active(ctx)) setState({ scope, value: scope.records ? scope.commit!.value : saved || scope.initial, ready: true, error: scope.records ? cleanupMessage() : '', saved: true });
++            if (alive && active(ctx)) setState({ scope, value: scope.records ? scope.commit!.value : saved || scope.initial, ready: true, error: scope.records ? cleanupMessage() : '', saved: true, restored: !!saved && !scope.records });
+         }).catch(() => { if (alive) patch({ error: '無法讀取本機草稿，請重新開啟。' }); });
+         return () => { alive = false; };
+     }, [scope]);
+@@ -128,7 +128,7 @@
+     const write: UIContext['write'] = async (kind, data, entityId, remove, expectedRevision) => (await writeEntries([{ kind, data, entityId, remove, expectedRevision }], false))[0];
+     const writeBatch: NonNullable<UIContext['writeBatch']> = entries => writeEntries(entries, true);
+     const persist = async (next: T) => { checkOwner(); if (scope.records) return; setValue(next); await scope.queue; checkOwner(); await scope.repo.meta(scope.key, next, scope.generation); };
+-    return { value, setValue, ready, committed: !!scope.records, write, writeBatch, saved: state.scope === scope && state.saved, error: state.scope === scope ? state.error : '', clear, persist };
++    return { value, setValue, ready, restored: state.scope === scope && state.restored, committed: !!scope.records, write, writeBatch, saved: state.scope === scope && state.saved, error: state.scope === scope ? state.error : '', clear, persist };
+ }
+ /** Persist the edit's original revision together with its fixed entity identity. */
+ export function useNutritionRecordDraft<T>(ctx: UIContext, key: string, row: RecordRow | undefined, initial: () => T, entityId = row?.id || id(), extra: Record<string, string | number | boolean> = {}) {
+--- a/apps/web/src/pages/Nutrition.css
++++ b/apps/web/src/pages/Nutrition.css
+@@ -16,7 +16,7 @@
+ .nutrition-section-title { justify-content: space-between; }
+ .nutrition-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 12px; align-items: start; }
+ .nutrition-grid .field { margin: 8px 0; }
+-.nutrition-grid.nutrition-quantity { grid-template-columns: minmax(0, 1fr) minmax(6rem, .65fr); }
++.nutrition-grid.nutrition-quantity { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr)); }
+ .nutrition-quantity > .field:nth-child(n + 3) { grid-column: 1 / -1; }
+ .nutrition-form { display: flex; flex-direction: column; gap: 18px; }
+ .nutrition-form > fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+@@ -213,3 +213,5 @@
+ .meal-save-menu { position:absolute; inset-block-end:calc(100% + 8px); inset-inline-end:0; z-index:3; display:grid; gap:4px; min-inline-size:11em; max-inline-size:calc(100vw - 58px); padding:8px; border:1px solid var(--line); border-radius:12px; background:var(--surface); box-shadow:0 12px 36px #0005; }
+ .meal-save-menu > .btn { justify-content:flex-start; padding:10px 12px; text-align:start; white-space:normal; }
+ .modal-content:has(> .meal-editor) { scroll-padding-block-end:calc(1.4em + 50px); }
++
++.meal-editor .nutrition-quantity :is(input, select) { min-block-size: 44px; padding: 8px 12px; }
+--- a/apps/web/src/pages/Nutrition.tsx
++++ b/apps/web/src/pages/Nutrition.tsx
+@@ -273,7 +273,7 @@
+             onCandidate={chooseIdentityCandidate} onSearch={itemId => { setSearchQuery(''); setSearch(itemId); }}/>
+         {recognition && calculation.value && <NutrientSummary compact totals={calculation.value.totals} custom={data.customNutrients}/>}
+         <fieldset disabled={saving || draft.committed}>
+-        {mode === 'meal' ? <details data-meal-settings onInvalidCapture={event => { event.currentTarget.open = true; }}><summary>{data.date} · {data.slot === 'custom' ? data.customSlot : t(mealSlotLabel(data.slot))} · {t(statusLabel(status))}</summary>{mealFields}</details> : mealFields}
++        {mode === 'meal' ? <details data-meal-settings onInvalidCapture={event => { event.currentTarget.open = true; }}><summary>{data.date} · {data.slot === 'custom' ? data.customSlot : t(mealSlotLabel(data.slot))} · {draft.restored ? <span role="status">{c('已恢復草稿', 'Draft restored', '下書きを復元しました')}</span> : t(statusLabel(status))}</summary>{mealFields}</details> : mealFields}
+         <Button kind={data.items.length ? '' : 'primary'} onClick={() => setSearch('new')} disabled={data.items.length >= 100}>{t('新增食材')}</Button>
+         {data.portion && <div className="nutrition-info"><div className="nutrition-grid"><NutritionLabel label="比例分子"><input inputMode="decimal" value={data.portion.numerator} onChange={event => change({ portion: { ...data.portion!, numerator: event.target.value } })}/></NutritionLabel><NutritionLabel label="比例分母"><input inputMode="decimal" value={data.portion.denominator} onChange={event => change({ portion: { ...data.portion!, denominator: event.target.value } })}/></NutritionLabel></div></div>}
+         {unmatched.map(item => <section className="nutrition-item" key={item.id}><strong>{item.name}</strong><p>{item.quantityEstimate?.best} {item.quantityEstimate?.unit} · {t('待選擇食品')}</p><div className="nutrition-actions"><Button onClick={() => setSearch(item.id)}>{t('選擇食品')}</Button><Button onClick={() => change({ unmatched: data.unmatched.filter(row => row.id !== item.id) })}>{t('移除')}</Button></div></section>)}
+--- a/apps/web/src/pages/Training.css
++++ b/apps/web/src/pages/Training.css
+@@ -231,7 +231,7 @@
+ .training-page .session-item { scroll-margin-block-start:4.5rem; }
+ 
+ /* Expand a long title in place while keeping the current set close by. */
+-.workout-editor .compact-session-top h2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
++.workout-editor .compact-session-top h2 { --session-title-lines: 2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--session-title-lines); overflow: hidden; }
+ .session-title { display:flex; align-items:flex-start; gap:4px; min-inline-size:0; }
+ .session-title h2 { flex:1; min-inline-size:0; }
+ .workout-editor .session-title[data-expanded="true"] h2 { display:block; overflow:visible; -webkit-line-clamp:unset; }
+@@ -285,3 +285,13 @@
+   .workout-editor .routine-block.is-recorded-block .set-completed-toggle { min-block-size: 44px; }
+   .workout-exercises > .training-exercise-block:has(.is-recorded-block) { margin-block-end: 8px; }
+ }
++
++/* Keep the exercise entry visible when the keyboard or a short screen limits height. */
++@media (max-width: 760px) and (max-height: 500px) {
++  .workout-editor .compact-session-top h2 { --session-title-lines: 1; font-size: 1rem; line-height: 1.3; }
++  .workout-editor .compact-session-top p { font-size: .6875rem; line-height: 1.4; gap: .25rem; }
++  .session-date-status { white-space: nowrap; }
++  .workout-command-bar { padding-block: 0; margin-block-end: .25rem; }
++  .workout-command-bar > .workout-recovery > summary { padding-block: 0; }
++  .workout-editor .routine-block.is-recorded-block > .set-add-actions > .btn { min-block-size: 44px; padding: 8px 12px; gap: 4px; }
++}
+--- a/apps/web/src/pages/Training.tsx
++++ b/apps/web/src/pages/Training.tsx
+@@ -423,7 +423,7 @@
+     const titleId = React.useId();
+     React.useLayoutEffect(() => {
+         const element = heading.current!;
+-        const measure = () => setOverflows(element.scrollHeight > 2 * parseFloat(getComputedStyle(element).lineHeight) + 1);
++        const measure = () => { const style = getComputedStyle(element); setOverflows(element.scrollHeight > Number(style.getPropertyValue('--session-title-lines') || 2) * parseFloat(style.lineHeight) + 1); };
+         const observer = new ResizeObserver(measure);
+         observer.observe(element);
+         measure();
+@@ -1041,7 +1041,7 @@
+         return <div className="training-page">{!(session && this.state.tab === 'sessions') && <><Heading title={t("訓練紀錄")} action={this.state.tab === 'sessions' && <div className="training-heading-actions">{(scoped || sessions.length > 0) && <Button kind="text small training-copy-last" aria-label={c('複製上次訓練', 'Copy last workout', '前回のトレーニングをコピー')} title={c('複製上次訓練', 'Copy last workout', '前回のトレーニングをコピー')} disabled={this.state.copyingLast} onClick={() => void this.copyLast(sessions.find(item => item.data.status === 'completed') || sessions[0])}><Icon name="copy"/></Button>}<Button kind="primary" data-ux-action="start_workout" onClick={this.start}><Icon name="plus"/>{t("新增訓練紀錄")}</Button></div>}/>
+             <div className="tabs"><button className={this.state.tab === 'sessions' ? 'selected' : ''} aria-pressed={this.state.tab === 'sessions'} onClick={() => this.navigate({ tab: '', view: 'history', session: '' })}>{t("訓練")}</button><button className={this.state.tab === 'exercises' ? 'selected' : ''} aria-pressed={this.state.tab === 'exercises'} onClick={() => this.navigate({ tab: 'exercises', session: '' })}>{t("動作庫")}<span>{exerciseCatalog(ctx.rows, ctx.user.id, undefined, true).exercises.length}</span></button></div></>}
+             {this.state.tab === 'exercises' ? <ExerciseLibrary ctx={ctx}/> : session ? <div className="workout-editor">
+-                <div className="session-top compact-session-top"><Button kind="text small session-back" aria-label={this.returnPath()?.startsWith('/insights') ? strengthCopy('返回分析', 'Back to analysis') : this.returnPath()?.startsWith('/journal') ? t('返回日誌') : this.returnPath() ? strengthCopy('返回', 'Back') : t('返回列表')} disabled={disabled} onClick={this.backToJournal}><span className="flipped"><Icon name="arrow" size={18}/></span></Button><div className="grow"><SessionTitle key={session.id} title={sessionDisplayName(session.data) || t('訓練紀錄')}/><p>{session.data.date}{session.data.status==='active'&&editorSetCount>0&&<span className="session-set-progress">{recordedSets} / {editorSetCount} {t('組')}</span>} · {session.data.status === 'active' ? t('進行中') : session.data.status === 'skipped' ? t('未進行') : t('已記錄')}</p></div></div>
++                <div className="session-top compact-session-top"><Button kind="text small session-back" aria-label={this.returnPath()?.startsWith('/insights') ? strengthCopy('返回分析', 'Back to analysis') : this.returnPath()?.startsWith('/journal') ? t('返回日誌') : this.returnPath() ? strengthCopy('返回', 'Back') : t('返回列表')} disabled={disabled} onClick={this.backToJournal}><span className="flipped"><Icon name="arrow" size={18}/></span></Button><div className="grow"><SessionTitle key={session.id} title={sessionDisplayName(session.data) || t('訓練紀錄')}/><p><span className="session-date-status">{session.data.date} · {session.data.status === 'active' ? t('進行中') : session.data.status === 'skipped' ? t('未進行') : t('已記錄')}</span>{session.data.status==='active'&&editorSetCount>0&&<span className="session-set-progress">{recordedSets} / {editorSetCount} {t('組')}</span>}</p></div></div>
+ 
+                 <div className="workout-command-bar">
+                 <WorkoutRecovery key={ctx.user.id+':'+session.id+':'+ctx.privacyGeneration} ctx={ctx} session={session} disabled={disabled} onBusy={recoverySaving=>this.setState({recoverySaving})} prepareInputs={this.prepareRecoveryInputs}/>
+--- a/tests/nutrition-ux-drafts.test.ts
++++ b/tests/nutrition-ux-drafts.test.ts
+@@ -698,3 +698,30 @@
+         } finally { page.unmount(); f.repo.close(); ui.setPresentationPreferences({ locale: 'zh-TW', timezone: 'Asia/Taipei' }); }
+     }
+ });
++
++test('reopening a changed meal announces the restored draft in its existing summary and discard restores the saved record', async () => {
++    const f = await fixture();
++    const originalNote = '原來的餐點備註。Original saved meal. 保存済みの食事。';
++    const changedNote = '取消本次輸入。Cancel this draft. この下書きを取り消す。';
++    const row = await f.ctx.write('nutrition_records', { schemaVersion: 1, name: 'Meal draft', date: '2026-12-06', timezone: 'UTC', status: 'consumed', mealSlot: 'lunch', note: originalNote, calculation: photoCalculation() });
++    let form = mount(ui.MealForm, { ctx: f.ctx, row });
++    const restored = () => nodes(nodes(form.render()).find(node => node.props['data-meal-settings'])).find(node => node.props.role === 'status' && node.props.children === '已恢復草稿');
++    try {
++        await form.ready();
++        assert.equal(restored(), undefined);
++        form.change('備註', changedNote);
++        form.unmount();
++        form = mount(ui.MealForm, { ctx: f.ctx, row });
++        await form.ready();
++        assert.equal(form.field('備註').props.value, changedNote);
++        assert(restored(), 'reopening identifies the restored draft inside the existing meal summary');
++        assert.deepEqual(await f.repo.get('nutrition_records', row.id), row);
++        await nodes(form.render()).find(node => node.type.name === 'DiscardNutritionDraft').props.clear();
++        form.unmount();
++        form = mount(ui.MealForm, { ctx: f.ctx, row });
++        await form.ready();
++        assert.equal(form.field('備註').props.value, originalNote);
++        assert.equal(restored(), undefined);
++        assert.deepEqual(await f.repo.get('nutrition_records', row.id), row);
++    } finally { form.unmount(); f.repo.close(); }
++});

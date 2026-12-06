@@ -1,6 +1,29 @@
 # v0.8 review and iteration record
 
-## Latest frozen observations: ordinary36; daily35; visual36; native22; mature/photo20
+## Latest frozen observations: ordinary39; daily38; native38
+
+| Product and version operated | Original score | Daily adoption | World-class in the operated task |
+| --- | ---: | --- | --- |
+| [Coffee17](ordinary-cold-39/REPORT.md) | 97/100 | Yes | Yes |
+| [Pottery12](ordinary-cold-39/REPORT.md) | 94/100 | Yes | Yes |
+| [Stillwork33](ordinary-cold-39/REPORT.md) | 86/100 | Yes | No |
+| [Training Atlas36](daily-cold-38/REPORT.md) | 8.865/10 | Yes | No |
+| [Kanso36](daily-cold-38/REPORT.md) | 8.93/10 | Yes | No |
+| [Afterlight, app7448ec2](https://github.com/susuky/productive-ui/blob/f0bac20985dd36b1994e7db45f9a5cafca05e3ea/docs/reviews/v08/native-cold-38/SEALED-VERDICT.md) | 92/100 | Yes | Yes |
+
+These judgments were sealed after direct UI operation with complete original records and before implementation reports or earlier scores were read. Each original rubric, attempt, failure, native download and full-field comparison remains attached to its exact input. Different reviews retain their own scales and criteria.
+
+Ordinary39 preserves every authored field through fresh native transfer. Daily38 preserves all12 Atlas record identities and complete Kanso documents, child records and native drawings. Its original first canvas export changes a608px annotation to505.37109375px before it settles. Native38 operates a real iPhone simulator, complete interruption/offline/search/relaunch journeys and the maximum actual accessibility size;62 full-record field comparisons pass. [Native38 complete original evidence](https://github.com/susuky/productive-ui/blob/f0bac20985dd36b1994e7db45f9a5cafca05e3ea/docs/reviews/v08/native-cold-38/README.md) includes all six runs and its original deductions.
+
+### Integrated after those frozen judgments
+
+- [Ordinary40](ordinary-refinement-40/REPORT.md): Coffee18, Pottery13 and Stillwork34. Coffee's first record moves y496→296 at360px/genuine2×. Pottery attendance takes one action, and canceled search results open visibly. Stillwork clears irrelevant editors and gives direct, mutually exclusive utility menus. Complete records survive fresh import/reload/offline with zero field changes. The integrated required gate is23/23; its initial21/23 is retained.
+- [Atlas40](atlas-refinement-40/REPORT.md): original0.75 fits, the short-height workout header203.672→81.188px, and the existing summary identifies a restored draft. Precise actual-source integration passes67/67 focused tests, type checking and production build.
+- [Kanso40](kanso-refinement-40/REPORT.md): first, settled and reloaded native geometry is identical; cold new-text authoring also passes. Empty import uses the prepared note, and Focus accepts selected native content. The actual deployment retains existing expense-source changes and independently repeats the full original native export.
+- [Current real-product catalogue](../../cases/index.html):376 paired views, including13 matched original Atlas40/Kanso40 views. Their exact source, native changes and public deployment are linked from each case.
+- Fresh daily41 and ordinary photography first-delivery tasks have separate fixed inputs. Their judgments are recorded after they are sealed.
+
+## Earlier frozen observations: ordinary36; daily35; visual36; native22; mature/photo20
 
 | Product and version operated | Score | Adoption | World-class in the operated task |
 |---|---:|---|---|
@@ -30,7 +53,7 @@ Daily35 used fresh original records and the exact integrated34 frontends. It acc
 
 - [Atlas34](atlas-refinement-34/report.md) is deployed from the actual integrated source: four full nutrient names and inline units share one phone summary;112.797→82.797px. The complete eight native rows and desktop result remain unchanged.
 - [Kanso34](kanso-refinement-34/report.md) is deployed with the existing expense module preserved: desktop lead row129→97px, direct notebook movement, zero-overlap source insertion and reliable immediate Undo. Frozen candidate pairs state their precise scope. The sealed daily35 review operates the exact merged actual frontend in its own runtime.
-- The [current six-product catalogue](../../cases/index.html) contains 348 paired views. The independent daily35 scores above apply to the exact integrated34 frontends.
+- The corresponding [six-product catalogue checkpoint](../../cases/index.html) contained 348 paired views. The independent daily35 scores above apply to the exact integrated34 frontends.
 
 
 - [Atlas33 is deployed](../../cases/products/atlas/v08/iteration-33/README.md): one empty-account start, first-frame meal visibility, Save adjacent to sparse working content, and durable native set Undo. The builder's eight complete native records and root's independently authored four-record integrated-source replay retain all IDs, content and relationships after sync and fresh sign-in. The same integrated frontend is observed on the actual public service.

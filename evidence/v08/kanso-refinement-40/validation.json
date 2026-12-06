@@ -1,0 +1,52 @@
+{
+  "completedAt": "2026-12-06T04:03:30.779057+00:00",
+  "status": "failed",
+  "candidate01BuildExit": 0,
+  "finalBuildExit": 0,
+  "actualSourcePatchCheckExit": 0,
+  "fullNativeComparisonExit": 0,
+  "checks": [
+    {
+      "name": "fixture-syntax",
+      "argv": [
+        "node",
+        "--check",
+        "docs/reviews/v08/kanso-refinement-40/empty-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "log": "evidence/v08/kanso-refinement-40/fixture-syntax.log",
+      "summary": []
+    },
+    {
+      "name": "text-helper-syntax",
+      "argv": [
+        "node",
+        "--check",
+        "docs/reviews/v08/kanso-refinement-40/text-enlargement.mjs"
+      ],
+      "exitCode": 0,
+      "log": "evidence/v08/kanso-refinement-40/text-helper-syntax.log",
+      "summary": []
+    },
+    {
+      "name": "repository-documentation",
+      "argv": [
+        "python3",
+        "scripts/check.py"
+      ],
+      "exitCode": 1,
+      "log": "evidence/v08/kanso-refinement-40/repository-documentation.log",
+      "summary": [
+        "docs/reviews/v08/atlas-refinement-40/original-REPORT.md: broken link rubric.md",
+        "docs/reviews/v08/atlas-refinement-40/original-REPORT.md: broken link sealed.json"
+      ]
+    },
+    {
+      "name": "python-harness-and-comparison-syntax",
+      "exitCode": 0
+    }
+  ],
+  "actualTargetStillEqualsBefore": true,
+  "kansoScopeDocumentationErrors": [],
+  "parentOwnsRepositoryWideRerun": true
+}

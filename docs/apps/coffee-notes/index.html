@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f4f1e9">
   <title>回甘 Coffee Notes — Productive UI</title>
-  <link rel="icon" type="image/svg+xml" href="./mark.svg"><link rel="stylesheet" href="./styles.css?v=refinement17">
+  <link rel="icon" type="image/svg+xml" href="./mark.svg"><link rel="stylesheet" href="./styles.css?v=refinement18">
 
 <meta name="description" content="記下咖啡豆、風味、評分與沖煮配方，找回值得再喝的一杯。可搜尋、續寫草稿、照配方重沖，並實際匯入或匯出自己的筆記。">
 <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/coffee-notes/">
@@ -46,12 +46,13 @@
  <div class="header-actions">
   <button class="primary new-note" id="newNote"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>記一杯</span></button>
   <details class="data-menu" id="dataMenu">
-   <summary class="icon-button" aria-label="筆記與資料選單"><span>資料</span><span id="exportFeedback" role="status" hidden></span></summary>
+   <summary class="icon-button" aria-label="筆記與資料選單"><span class="data-label">資料</span><svg class="data-menu-icon" aria-hidden="true"><use href="#i-more"/></svg><span id="exportFeedback" role="status" hidden></span></summary>
    <div class="menu-panel">
     <p>筆記儲存在此裝置</p>
     <button id="archiveView"><svg aria-hidden="true"><use href="#i-archive"/></svg>封存筆記 <span id="archiveCount">0</span></button>
     <button id="exportNotes"><svg aria-hidden="true"><use href="#i-download"/></svg>匯出筆記</button>
     <button id="importNotes"><svg aria-hidden="true"><use href="#i-upload"/></svg>匯入筆記</button>
+    <button id="removeExamples" class="menu-example-action">移除示範筆記</button>
    </div>
   </details>
   <input id="importFile" type="file" accept=".json,application/json" hidden>
@@ -62,11 +63,11 @@
 
 <main class="workspace" id="journal">
  <section class="list-panel" aria-label="咖啡筆記列表">
-  <div class="list-heading"><h1 id="listTitle">品飲手記</h1><button id="removeExamples" class="examples-control" aria-label="移除示範筆記" title="移除示範筆記">示範 <span aria-hidden="true">×</span></button><label class="sort-control"><span class="sr-only">排列順序</span><select id="sortNotes"><option value="newest">最近喝過</option><option value="rating">喜好最高</option><option value="oldest">最早喝過</option></select></label></div>
+  <div class="list-heading"><h1 id="listTitle">品飲手記</h1><label class="sort-control"><span class="sr-only">排列順序</span><select id="sortNotes"><option value="newest">最近喝過</option><option value="rating">喜好最高</option><option value="oldest">最早喝過</option></select></label></div>
   <div class="search-field"><svg aria-hidden="true"><use href="#i-search"/></svg><label for="searchNotes" class="sr-only">搜尋豆子、風味或烘豆店</label><input id="searchNotes" type="search" placeholder="搜尋豆子、風味或烘豆店" autocomplete="off"><button id="clearSearch" class="icon-button" aria-label="清除搜尋" hidden><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <div class="filter-row">
-   <div class="view-filters"><button id="allNotes" aria-pressed="true">全部 <span id="allCount">0</span></button><button id="favoriteNotes" aria-pressed="false"><svg aria-hidden="true"><use href="#i-heart"/></svg>值得再喝 <span id="favoriteCount">0</span></button></div>
-   <label class="method-filter"><span class="sr-only">沖煮方式篩選</span><select id="methodFilter"><option value="">所有沖法</option><option>V60 手沖</option><option>義式濃縮</option><option>愛樂壓</option><option>法式濾壓</option><option>冷萃</option><option>其他</option></select></label>
+   <div class="view-filters"><button id="allNotes" aria-pressed="true">全部 <span id="allCount">0</span></button><button id="favoriteNotes" aria-pressed="false"><svg aria-hidden="true"><use href="#i-heart"/></svg><span class="sr-only">值得</span>再喝 <span id="favoriteCount">0</span></button></div>
+   <label class="method-filter"><span class="sr-only">沖煮方式篩選</span><select id="methodFilter"><option value="">沖法</option><option value="V60 手沖">V60</option><option value="義式濃縮">義式</option><option>愛樂壓</option><option value="法式濾壓">法壓</option><option>冷萃</option><option>其他</option></select></label>
   </div>
   <div class="note-list" id="noteList"></div>
   <div class="list-foot"><span id="listFoot"></span><button id="resetFilters" class="text-button" hidden>清除篩選</button></div>
@@ -102,5 +103,5 @@
  </form>
 </dialog>
 <dialog id="confirmDialog" aria-labelledby="confirmTitle" class="confirm-dialog"><h2 id="confirmTitle">移除示範筆記？</h2><p>移除 6 杯示範內容，從自己的咖啡開始。</p><div><button class="secondary" id="cancelRemove">保留</button><button class="primary" id="confirmRemove">移除示範</button></div></dialog>
-<script type="module" src="./app.js?v=refinement17"></script>
+<script type="module" src="./app.js?v=refinement18"></script>
 </body></html>
