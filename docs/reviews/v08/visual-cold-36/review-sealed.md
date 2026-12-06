@@ -1,3 +1,5 @@
+> Publication note: the 66 screenshot link targets now point to the already-published original images. Scores, ranking, wording and method are unchanged. [Exact sealed original](review-sealed.original.txt).
+
 # Anonymous visual evaluation 36 — sealed review
 
 **First choice: group C, sample C1.** Group C scores **81.75/100** and is the clearest overall preference. C1 scores **83.25/100**, the highest individual result. Its dark selected queue row, strong title and status hierarchy, labelled assignment field with adjacent green save action, and clear phone flow make it the interface I would first choose to operate.
@@ -104,7 +106,7 @@ Dimension scores below retain the original 0–10 ratings. Original PNG referenc
 
 ### A1
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/A1-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/A1-mobile.png). Desktop **72.50**, phone **79.25**, combined **75.20**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-ui-ux-pro-max-2-desktop.png) · [phone](../../../arena/images/queue-release31-replay-ui-ux-pro-max-2-mobile.png). Desktop **72.50**, phone **79.25**, combined **75.20**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -131,7 +133,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/A1-deskt
 
 ### A2
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/A2-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/A2-mobile.png). Desktop **70.50**, phone **74.75**, combined **72.20**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-ui-ux-pro-max-3-desktop.png) · [phone](../../../arena/images/queue-release31-replay-ui-ux-pro-max-3-mobile.png). Desktop **70.50**, phone **74.75**, combined **72.20**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -158,7 +160,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/A2-deskt
 
 ### A3
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/A3-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/A3-mobile.png). Desktop **77.00**, phone **79.75**, combined **78.10**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-ui-ux-pro-max-1-desktop.png) · [phone](../../../arena/images/queue-release31-replay-ui-ux-pro-max-1-mobile.png). Desktop **77.00**, phone **79.75**, combined **78.10**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -185,7 +187,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/A3-deskt
 
 ### B1
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/B1-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/B1-mobile.png). Desktop **77.25**, phone **78.75**, combined **77.85**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-no-skill-3-desktop.png) · [phone](../../../arena/images/queue-release31-replay-no-skill-3-mobile.png). Desktop **77.25**, phone **78.75**, combined **77.85**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -212,7 +214,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/B1-deskt
 
 ### B2
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/B2-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/B2-mobile.png). Desktop **75.75**, phone **77.25**, combined **76.35**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-no-skill-2-desktop.png) · [phone](../../../arena/images/queue-release31-replay-no-skill-2-mobile.png). Desktop **75.75**, phone **77.25**, combined **76.35**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -239,7 +241,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/B2-deskt
 
 ### B3
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/B3-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/B3-mobile.png). Desktop **74.50**, phone **76.00**, combined **75.10**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-no-skill-1-desktop.png) · [phone](../../../arena/images/queue-release31-replay-no-skill-1-mobile.png). Desktop **74.50**, phone **76.00**, combined **75.10**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -266,7 +268,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/B3-deskt
 
 ### C1
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/C1-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/C1-mobile.png). Desktop **82.25**, phone **84.75**, combined **83.25**.
+Original images: [desktop](../../../arena/images/queue-release31-productive-ui-2-eval146-desktop.png) · [phone](../../../arena/images/queue-release31-productive-ui-2-eval146-mobile.png). Desktop **82.25**, phone **84.75**, combined **83.25**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -293,7 +295,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/C1-deskt
 
 ### C2
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/C2-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/C2-mobile.png). Desktop **81.00**, phone **83.25**, combined **81.90**.
+Original images: [desktop](../../../arena/images/queue-release31-productive-ui-3-eval146-desktop.png) · [phone](../../../arena/images/queue-release31-productive-ui-3-eval146-mobile.png). Desktop **81.00**, phone **83.25**, combined **81.90**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -320,7 +322,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/C2-deskt
 
 ### C3
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/C3-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/C3-mobile.png). Desktop **78.50**, phone **82.50**, combined **80.10**.
+Original images: [desktop](../../../arena/images/queue-release31-productive-ui-1-eval146-desktop.png) · [phone](../../../arena/images/queue-release31-productive-ui-1-eval146-mobile.png). Desktop **78.50**, phone **82.50**, combined **80.10**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -347,7 +349,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/C3-deskt
 
 ### D1
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/D1-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/D1-mobile.png). Desktop **71.25**, phone **74.75**, combined **72.65**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-jakub-skills-3-desktop.png) · [phone](../../../arena/images/queue-release31-replay-jakub-skills-3-mobile.png). Desktop **71.25**, phone **74.75**, combined **72.65**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -374,7 +376,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/D1-deskt
 
 ### D2
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/D2-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/D2-mobile.png). Desktop **78.75**, phone **83.00**, combined **80.45**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-jakub-skills-2-desktop.png) · [phone](../../../arena/images/queue-release31-replay-jakub-skills-2-mobile.png). Desktop **78.75**, phone **83.00**, combined **80.45**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -401,7 +403,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/D2-deskt
 
 ### D3
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/D3-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/D3-mobile.png). Desktop **74.75**, phone **74.75**, combined **74.75**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-jakub-skills-1-desktop.png) · [phone](../../../arena/images/queue-release31-replay-jakub-skills-1-mobile.png). Desktop **74.75**, phone **74.75**, combined **74.75**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -428,7 +430,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/D3-deskt
 
 ### E1
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/E1-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/E1-mobile.png). Desktop **73.25**, phone **76.25**, combined **74.45**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-productive-ui-3-desktop.png) · [phone](../../../arena/images/queue-release31-replay-productive-ui-3-mobile.png). Desktop **73.25**, phone **76.25**, combined **74.45**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -455,7 +457,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/E1-deskt
 
 ### E2
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/E2-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/E2-mobile.png). Desktop **73.25**, phone **78.75**, combined **75.45**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-productive-ui-1-desktop.png) · [phone](../../../arena/images/queue-release31-replay-productive-ui-1-mobile.png). Desktop **73.25**, phone **78.75**, combined **75.45**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -482,7 +484,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/E2-deskt
 
 ### E3
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/E3-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/E3-mobile.png). Desktop **74.00**, phone **74.75**, combined **74.30**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-productive-ui-2-desktop.png) · [phone](../../../arena/images/queue-release31-replay-productive-ui-2-mobile.png). Desktop **74.00**, phone **74.75**, combined **74.30**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -509,7 +511,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/E3-deskt
 
 ### F1
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/F1-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/F1-mobile.png). Desktop **68.50**, phone **73.50**, combined **70.50**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-impeccable-3-desktop.png) · [phone](../../../arena/images/queue-release31-replay-impeccable-3-mobile.png). Desktop **68.50**, phone **73.50**, combined **70.50**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -536,7 +538,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/F1-deskt
 
 ### F2
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/F2-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/F2-mobile.png). Desktop **70.75**, phone **79.00**, combined **74.05**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-impeccable-2-desktop.png) · [phone](../../../arena/images/queue-release31-replay-impeccable-2-mobile.png). Desktop **70.75**, phone **79.00**, combined **74.05**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -563,7 +565,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/F2-deskt
 
 ### F3
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/F3-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/F3-mobile.png). Desktop **70.00**, phone **73.50**, combined **71.40**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-impeccable-1-desktop.png) · [phone](../../../arena/images/queue-release31-replay-impeccable-1-mobile.png). Desktop **70.00**, phone **73.50**, combined **71.40**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -590,7 +592,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/F3-deskt
 
 ### G1
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/G1-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/G1-mobile.png). Desktop **78.00**, phone **80.75**, combined **79.10**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-diagram-design-2-desktop.png) · [phone](../../../arena/images/queue-release31-replay-diagram-design-2-mobile.png). Desktop **78.00**, phone **80.75**, combined **79.10**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -617,7 +619,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/G1-deskt
 
 ### G2
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/G2-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/G2-mobile.png). Desktop **67.75**, phone **75.25**, combined **70.75**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-diagram-design-1-desktop.png) · [phone](../../../arena/images/queue-release31-replay-diagram-design-1-mobile.png). Desktop **67.75**, phone **75.25**, combined **70.75**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -644,7 +646,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/G2-deskt
 
 ### G3
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/G3-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/G3-mobile.png). Desktop **75.25**, phone **79.00**, combined **76.75**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-diagram-design-3-desktop.png) · [phone](../../../arena/images/queue-release31-replay-diagram-design-3-mobile.png). Desktop **75.25**, phone **79.00**, combined **76.75**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -671,7 +673,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/G3-deskt
 
 ### H1
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/H1-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/H1-mobile.png). Desktop **69.25**, phone **75.25**, combined **71.65**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-hallmark-3-desktop.png) · [phone](../../../arena/images/queue-release31-replay-hallmark-3-mobile.png). Desktop **69.25**, phone **75.25**, combined **71.65**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -698,7 +700,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/H1-deskt
 
 ### H2
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/H2-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/H2-mobile.png). Desktop **64.25**, phone **71.00**, combined **66.95**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-hallmark-2-desktop.png) · [phone](../../../arena/images/queue-release31-replay-hallmark-2-mobile.png). Desktop **64.25**, phone **71.00**, combined **66.95**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -725,7 +727,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/H2-deskt
 
 ### H3
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/H3-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/H3-mobile.png). Desktop **68.00**, phone **75.50**, combined **71.00**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-hallmark-1-desktop.png) · [phone](../../../arena/images/queue-release31-replay-hallmark-1-mobile.png). Desktop **68.00**, phone **75.50**, combined **71.00**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -752,7 +754,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/H3-deskt
 
 ### I1
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/I1-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/I1-mobile.png). Desktop **71.75**, phone **75.50**, combined **73.25**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-modern-web-guidance-2-desktop.png) · [phone](../../../arena/images/queue-release31-replay-modern-web-guidance-2-mobile.png). Desktop **71.75**, phone **75.50**, combined **73.25**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -779,7 +781,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/I1-deskt
 
 ### I2
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/I2-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/I2-mobile.png). Desktop **76.50**, phone **76.50**, combined **76.50**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-modern-web-guidance-3-desktop.png) · [phone](../../../arena/images/queue-release31-replay-modern-web-guidance-3-mobile.png). Desktop **76.50**, phone **76.50**, combined **76.50**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -806,7 +808,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/I2-deskt
 
 ### I3
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/I3-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/I3-mobile.png). Desktop **78.75**, phone **81.00**, combined **79.65**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-modern-web-guidance-1-desktop.png) · [phone](../../../arena/images/queue-release31-replay-modern-web-guidance-1-mobile.png). Desktop **78.75**, phone **81.00**, combined **79.65**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -833,7 +835,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/I3-deskt
 
 ### J1
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/J1-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/J1-mobile.png). Desktop **73.50**, phone **74.00**, combined **73.70**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-apple-design-3-desktop.png) · [phone](../../../arena/images/queue-release31-replay-apple-design-3-mobile.png). Desktop **73.50**, phone **74.00**, combined **73.70**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -860,7 +862,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/J1-deskt
 
 ### J2
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/J2-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/J2-mobile.png). Desktop **71.75**, phone **80.00**, combined **75.05**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-apple-design-2-desktop.png) · [phone](../../../arena/images/queue-release31-replay-apple-design-2-mobile.png). Desktop **71.75**, phone **80.00**, combined **75.05**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -887,7 +889,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/J2-deskt
 
 ### J3
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/J3-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/J3-mobile.png). Desktop **73.50**, phone **80.75**, combined **76.40**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-apple-design-1-desktop.png) · [phone](../../../arena/images/queue-release31-replay-apple-design-1-mobile.png). Desktop **73.50**, phone **80.75**, combined **76.40**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -914,7 +916,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/J3-deskt
 
 ### K1
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/K1-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/K1-mobile.png). Desktop **74.50**, phone **78.75**, combined **76.20**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-taste-skill-1-desktop.png) · [phone](../../../arena/images/queue-release31-replay-taste-skill-1-mobile.png). Desktop **74.50**, phone **78.75**, combined **76.20**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -941,7 +943,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/K1-deskt
 
 ### K2
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/K2-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/K2-mobile.png). Desktop **71.25**, phone **73.50**, combined **72.15**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-taste-skill-2-desktop.png) · [phone](../../../arena/images/queue-release31-replay-taste-skill-2-mobile.png). Desktop **71.25**, phone **73.50**, combined **72.15**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -968,7 +970,7 @@ Original images: [desktop](../../../../.artifacts/visual-blind-36/input/K2-deskt
 
 ### K3
 
-Original images: [desktop](../../../../.artifacts/visual-blind-36/input/K3-desktop.png) · [phone](../../../../.artifacts/visual-blind-36/input/K3-mobile.png). Desktop **75.00**, phone **79.75**, combined **76.90**.
+Original images: [desktop](../../../arena/images/queue-release31-replay-taste-skill-3-desktop.png) · [phone](../../../arena/images/queue-release31-replay-taste-skill-3-mobile.png). Desktop **75.00**, phone **79.75**, combined **76.90**.
 
 | View | Attraction | Composition | Type | Hierarchy | Character | Density | Task clarity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

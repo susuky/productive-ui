@@ -1,13 +1,13 @@
 # v0.8 review and iteration record
 
-## Latest frozen observations: ordinary34; daily35; visual36; native22; mature/photo20
+## Latest frozen observations: ordinary36; daily35; visual36; native22; mature/photo20
 
 | Product and version operated | Score | Adoption | World-class in the operated task |
 |---|---:|---|---|
-| [Coffee15](ordinary-cold-34/phase1-sealed.md) | 98/100 | Yes | Yes |
+| [Coffee16](ordinary-cold-36/phase1-report.md) | 94/100 | Yes | Yes |
 | [Gear12](ordinary-cold-34/phase1-sealed.md) | 100/100 | Yes | Yes |
-| [Pottery10](ordinary-cold-34/phase1-sealed.md) | 88/100 | Conditional | No |
-| [Stillwork30](ordinary-cold-34/phase1-sealed.md) | 88/100 | Conditional | No |
+| [Pottery11](ordinary-cold-36/phase1-report.md) | 91/100 | Yes | No |
+| [Workspace32](ordinary-cold-36/phase1-report.md) | 89/100 | Yes | No |
 | [Training Atlas34](daily-cold-35/PHASE1-SEALED.md) | 86/100 | Yes | No |
 | [Kanso34](daily-cold-35/PHASE1-SEALED.md) | 89/100 | Yes | No |
 | [Afterlight refinement1](native-cold-22/phase-1.md) | 97/100 | Yes | Yes |
@@ -15,9 +15,9 @@
 | [Architecture diagram4](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
 | [Photography1](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
 
-Ordinary34 saved its own rubric before operating the four frozen products, authored its own complete multilingual records, performed native exports/imports and sealed phase1 before reading the skill or implementation. Its declared world-class threshold is92. [Original rubric](ordinary-cold-34/rubric.md), [sealed scores](ordinary-cold-34/phase1-scores.json), original attempts and full native comparisons remain available.
+Ordinary36 fixed its [rubric](ordinary-cold-36/phase1-rubric.md) before using the frozen Coffee16, Pottery11 and Workspace32. It authored full multilingual records and sealed its [original decisions](ordinary-cold-36/phase1-sealed.json) before reading the skill. All eight coffee records, seven pottery classes with25 learners, and Workspace's two conversations, three replies, two notes and eight activity relationships remain exact through fresh-context native transfer. The only Pottery difference is its import envelope timestamp. Seven actual doubled-text observations have complete element coverage and no font, line-height or native-appearance mismatch.
 
-The assigned Pottery task explicitly includes recording attendance. In this build, attendance remains prose in notes. Its other deduction concerns title dominance on a short phone at true2× text. Coffee's two-point deduction also concerns that enlarged hierarchy. Stillwork loses its reading position on an area switch and independent reload. Every operated product retains complete native values, IDs and relationships through export and fresh import. Gear12 meets every criterion in this review.
+Coffee passes this reviewer's world-class gate; its deductions concern mixed-script punctuation, recipe access after long prose and utility discovery. Pottery's expanded notes lose their open state after actions/return and its desktop roster uses excessive row height. Workspace's New inherits Preview, and some reading entries crop the title. All three are adopted. Gear12's100/100 remains the separate ordinary34 judgment. [Full phase1 report and original failures](ordinary-cold-36/phase1-report.md).
 
 Daily35 used fresh original records and the exact integrated34 frontends. It accepts both products for daily use and gives neither its world-class verdict. Its [sealed rubric and complete scores](daily-cold-35/SEALED-SCORES.json) set a 92-point world-class threshold. Atlas retains all 13 native records and 23 relations through fresh sign-in; Kanso retains all authored native fields and its 18-element scene through transfer. Deductions concern exercise-name retrieval, Save-versus-complete state, today's next action, short enlarged meal controls, canvas Fit with expanded tools and moved-note tree context. Their original traces and failed probes are preserved.
 
@@ -25,7 +25,7 @@ Daily35 used fresh original records and the exact integrated34 frontends. It acc
 
 ### Implemented after the frozen observations
 
-- [Ordinary35](ordinary-refinement-35/implementation.md) is integrated: Coffee16 and Pottery11 keep complete titles while bringing tasting/roster content into the short phone's first useful view at true2×. Pottery adds explicit present/absent/unmarked attendance through the existing native store, Undo and transfer. [Canonical integration](ordinary-integration-35/README.md) also fixes the reproduced first-install offline asset mismatch. Original independent scores remain attached to Coffee15/Pottery10 until a fresh review.
+- [Ordinary35](ordinary-refinement-35/implementation.md) is integrated: Coffee16 and Pottery11 keep complete titles while bringing tasting/roster content into the short phone's first useful view at true2×. Pottery adds explicit present/absent/unmarked attendance through the existing native store, Undo and transfer. [Canonical integration](ordinary-integration-35/README.md) also fixes the reproduced first-install offline asset mismatch. The independent ordinary36 judgments above now apply to Coffee16/Pottery11.
 
 
 - [Atlas34](atlas-refinement-34/report.md) is deployed from the actual integrated source: four full nutrient names and inline units share one phone summary;112.797→82.797px. The complete eight native rows and desktop result remain unchanged.
@@ -35,7 +35,7 @@ Daily35 used fresh original records and the exact integrated34 frontends. It acc
 
 - [Atlas33 is deployed](../../cases/products/atlas/v08/iteration-33/README.md): one empty-account start, first-frame meal visibility, Save adjacent to sparse working content, and durable native set Undo. The builder's eight complete native records and root's independently authored four-record integrated-source replay retain all IDs, content and relationships after sync and fresh sign-in. The same integrated frontend is observed on the actual public service.
 - [Ordinary refinement33](ordinary-refinement-33/implementation.md) delivers Coffee15, Gear12 and Stillwork30. The exact768×768 reply composer is exercised with Send visible; full native comparisons and genuine doubled-text records are retained.
-- [Stillwork31](stillwork-refinement-31/implementation.md) repairs the newly observed reading and editing continuity. Reading2100→2100, caret ranges, writing scroll and complete drafts survive both area switches and reload on desktop and a short phone with true2× text. The integrated required gate exposed a multi-tab page-exit overwrite; [Stillwork32](stillwork-refinement-32/report.md) fixes it. Complete native fields survive an older-tab reload and fresh third-page read, preview2100→2100 survives reload, and the current23/23 gate passes. Canonical Workspace now uses32. These implementations have no new independent score at this checkpoint.
+- [Stillwork31](stillwork-refinement-31/implementation.md) repairs the newly observed reading and editing continuity. Reading2100→2100, caret ranges, writing scroll and complete drafts survive both area switches and reload on desktop and a short phone with true2× text. The integrated required gate exposed a multi-tab page-exit overwrite; [Stillwork32](stillwork-refinement-32/report.md) fixes it. Complete native fields survive an older-tab reload and fresh third-page read, preview2100→2100 survives reload, and the current23/23 gate passes. Canonical Workspace now uses32. Ordinary36 subsequently operates Workspace32; its89/100 decision above records new mode/reading-entry deductions.
 - [Three new independent release31 outputs](../../arena/release31/README.md) score 10/11, 11/11 and 11/11. Trial1's feedback-informed repair remains separate at 11/11. The original33 attempts,30 outputs,3 unavailable Stitch dependencies and original visual fifth-of-ten judgment remain unchanged.
 - The earlier catalogue checkpoint contains 336 paired views, including seven Atlas33 pairs. The current catalogue above contains 348; original captures and judgments remain attached to their versions.
 
