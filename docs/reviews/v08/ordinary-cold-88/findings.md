@@ -8,7 +8,7 @@ This catalog expands the deductions already frozen in [Phase 1](phase1-report.md
 
 Use the exact fixed routes in the Phase 1 report and the complete reviewer-authored input files. The native workspace/catalog/draft exports can restore the reviewed data into a new, isolated profile. Use the app's own import entry and confirmation. Every capture starts from fresh navigation.
 
-For doubled text, capture every nonroot Element's original computed font-size and numeric line-height together, then assign each exactly twice once. Include native field text. Keep root 16 px and zoom 1; retain native appearance, field-sizing, min-width and content. The [review helper](../../../../.artifacts/ordinary-cold-88/scaling-verified.cjs) records both original and resulting values. Read the active screenshot with its matching `-layout.json` and `-2x-metrics.json`.
+For doubled text, capture every nonroot Element's original computed font-size and numeric line-height together, then assign each exactly twice once. Include native field text. Keep root 16 px and zoom 1; retain native appearance, field-sizing, min-width and content. The [review helper](../../../../evidence/v08/ordinary-cold-88/replay-source/scaling-verified.cjs) records both original and resulting values. Read the active screenshot with its matching `-layout.json` and `-2x-metrics.json`.
 
 Severity describes the observed consequence: **High** is clipped required content/control, **Medium** is repeated task or comprehension friction, and **Low** is polish or first-impression preference. Target-size observations below concern touch comfort; the measured dimensions are the evidence.
 
