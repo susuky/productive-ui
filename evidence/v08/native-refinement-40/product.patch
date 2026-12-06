@@ -1,0 +1,109 @@
+--- a/source/AfterlightApp.swift
++++ b/source/AfterlightApp.swift
+@@ -167,10 +167,20 @@
+         next.drafts.removeAll { $0.id == draft.id }
+         return keep(next)
+     }
++    var chronologicalVisits: [Visit] {
++        let calendar = Calendar.current
++        return journal.visits.enumerated().sorted { left, right in
++            let leftDay = calendar.startOfDay(for: left.element.date)
++            let rightDay = calendar.startOfDay(for: right.element.date)
++            if leftDay == rightDay { return left.offset < right.offset }
++            return leftDay > rightDay
++        }.map(\.element)
++    }
+     var filteredVisits: [Visit] {
+         let query = journal.query.trimmingCharacters(in: .whitespacesAndNewlines)
+-        if query.isEmpty { return journal.visits }
+-        return journal.visits.filter { visit in
++        let visits = chronologicalVisits
++        if query.isEmpty { return visits }
++        return visits.filter { visit in
+             ([visit.title, visit.venue, visit.note] + visit.works.flatMap { [$0.title, $0.artist, $0.note] })
+                 .contains { $0.localizedStandardContains(query) }
+         }
+@@ -579,20 +589,15 @@
+         NavigationStack {
+             GeometryReader { space in
+                 VStack(alignment: .leading, spacing: 12) {
+-                    if !noteFocused {
+-                        DisclosureGroup(isExpanded: $detailsExpanded) {
+-                            ScrollView {
+-                                metadata
+-                                    .background(GeometryReader { geometry in
+-                                        Color.clear.preference(key: MetadataHeight.self, value: geometry.size.height)
+-                                    })
+-                            }
+-                            .frame(height: min(metadataHeight, max(100, space.size.height * 0.52)))
+-                            .scrollDismissesKeyboard(.interactively)
+-                        } label: {
+-                            Text(draft.isWork ? "作品資料" : "展覽資料")
+-                                .accessibilityIdentifier("details-toggle")
++                    if !noteFocused && detailsExpanded {
++                        ScrollView {
++                            metadata
++                                .background(GeometryReader { geometry in
++                                    Color.clear.preference(key: MetadataHeight.self, value: geometry.size.height)
++                                })
+                         }
++                        .frame(height: min(metadataHeight, max(100, space.size.height * 0.52)))
++                        .scrollDismissesKeyboard(.interactively)
+                         .padding(16)
+                         .background(Ink.surface, in: RoundedRectangle(cornerRadius: 20))
+                     }
+@@ -649,6 +654,22 @@
+                     } label: { Image(systemName: "xmark") }
+                         .accessibilityLabel("稍後").accessibilityHint("保留草稿並關閉")
+                         .accessibilityIdentifier("close-editor")
++                }
++                ToolbarItem(placement: .topBarTrailing) {
++                    Button {
++                        focused = nil
++                        if noteFocused {
++                            noteFocused = false
++                            detailsExpanded = true
++                        } else {
++                            detailsExpanded.toggle()
++                        }
++                    } label: {
++                        Image(systemName: "list.bullet.rectangle")
++                    }
++                    .accessibilityLabel(draft.isWork ? "作品資料" : "展覽資料")
++                    .accessibilityValue(detailsExpanded && !noteFocused ? "已展開" : "已收起")
++                    .accessibilityIdentifier("details-toggle")
+                 }
+                 ToolbarItem(placement: .confirmationAction) {
+                     Button { save() } label: { Image(systemName: "checkmark") }
+@@ -729,19 +750,18 @@
+ 
+     var metadata: some View {
+         VStack(alignment: .leading, spacing: 18) {
+-            VStack(alignment: .leading, spacing: 8) {
+-                Text(draft.isWork ? "作品名稱" : "展覽名稱").font(.subheadline).foregroundStyle(Ink.muted)
+-                TextField(draft.isWork ? "作品名稱" : "展覽名稱", text: $draft.title, axis: .vertical)
+-                    .font(.body.weight(.medium))
+-                    .focused($focused, equals: .title)
+-                    .accessibilityIdentifier("title-field")
+-            }
+-            VStack(alignment: .leading, spacing: 8) {
+-                Text(draft.isWork ? "藝術家" : "地點").font(.subheadline).foregroundStyle(Ink.muted)
+-                TextField(draft.isWork ? "藝術家" : "地點", text: $draft.place, axis: .vertical)
+-                    .focused($focused, equals: .place)
+-                    .accessibilityIdentifier("place-field")
+-            }
++            TextField(draft.isWork ? "作品名稱" : "展覽名稱", text: $draft.title, axis: .vertical)
++                .font(.body.weight(.medium))
++                .frame(minHeight: 44, alignment: .leading)
++                .focused($focused, equals: .title)
++                .accessibilityLabel(draft.isWork ? "作品名稱" : "展覽名稱")
++                .accessibilityIdentifier("title-field")
++            Divider().overlay(Ink.line)
++            TextField(draft.isWork ? "藝術家" : "地點", text: $draft.place, axis: .vertical)
++                .frame(minHeight: 44, alignment: .leading)
++                .focused($focused, equals: .place)
++                .accessibilityLabel(draft.isWork ? "藝術家" : "地點")
++                .accessibilityIdentifier("place-field")
+             if !draft.isWork {
+                 VStack(alignment: .leading, spacing: 8) {
+                     Text("看展日期").font(.subheadline).foregroundStyle(Ink.muted)
