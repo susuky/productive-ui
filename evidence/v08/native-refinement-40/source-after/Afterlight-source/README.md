@@ -2,7 +2,7 @@
 
 A native iPhone journal for exhibitions, artworks and personal reflections. Entries and drafts are stored in the app's Documents directory.
 
-This package is the first refinement candidate based on application source revision 6381df470528043050962150be770a3fd299763a.
+This package refines application source revision 6381df470528043050962150be770a3fd299763a.
 
 ## Changes
 

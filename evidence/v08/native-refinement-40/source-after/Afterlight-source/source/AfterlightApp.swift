@@ -750,14 +750,16 @@ struct WritingSheet: View {
 
     var metadata: some View {
         VStack(alignment: .leading, spacing: 18) {
-            TextField(draft.isWork ? "作品名稱" : "展覽名稱", text: $draft.title, axis: .vertical)
+            TextField(draft.isWork ? "作品名稱" : "展覽名稱", text: $draft.title,
+                      prompt: Text(draft.isWork ? "作品名稱" : "展覽名稱").foregroundColor(Ink.muted), axis: .vertical)
                 .font(.body.weight(.medium))
                 .frame(minHeight: 44, alignment: .leading)
                 .focused($focused, equals: .title)
                 .accessibilityLabel(draft.isWork ? "作品名稱" : "展覽名稱")
                 .accessibilityIdentifier("title-field")
             Divider().overlay(Ink.line)
-            TextField(draft.isWork ? "藝術家" : "地點", text: $draft.place, axis: .vertical)
+            TextField(draft.isWork ? "藝術家" : "地點", text: $draft.place,
+                      prompt: Text(draft.isWork ? "藝術家" : "地點").foregroundColor(Ink.muted), axis: .vertical)
                 .frame(minHeight: 44, alignment: .leading)
                 .focused($focused, equals: .place)
                 .accessibilityLabel(draft.isWork ? "藝術家" : "地點")
