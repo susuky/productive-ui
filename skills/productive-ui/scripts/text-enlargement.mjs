@@ -2,12 +2,16 @@
  * Temporary text-only enlargement for a live page. Pass these functions directly
  * to Playwright page.evaluate; they have no dependencies in the page.
  */
-export async function enlargeText(factor = 2) {
+export async function enlargeText(options = 2) {
+  const factor = typeof options === "number" ? options : (options.factor ?? 2);
+  const includeRoot = typeof options === "number" || options.includeRoot !== false;
   if (!Number.isFinite(factor) || factor <= 0) throw new Error('Text scale must be positive.');
   window.__puiTextEnlargement?.restore();
+  const originalRootFontSize = getComputedStyle(document.documentElement).fontSize;
+  const eligible = el => el instanceof HTMLElement && (includeRoot || el !== document.documentElement);
   // Use a constructed stylesheet so editors do not parse injected inline styles
   // as authored formatting or replace their DOM in response to those mutations.
-  const readFonts = () => [...document.querySelectorAll('*')].filter(el => el instanceof HTMLElement)
+  const readFonts = () => [...document.querySelectorAll('*')].filter(eligible)
     .map(el => { const style = getComputedStyle(el); return [el, style.fontSize, style.lineHeight]; });
   await document.fonts.ready;
   let previousFonts = readFonts(), originalStableFrames = 0;
@@ -29,7 +33,7 @@ export async function enlargeText(factor = 2) {
     }
     return 'html > ' + parts.join(' > ');
   };
-  const elements = [...document.querySelectorAll('*')].filter(el => el instanceof HTMLElement);
+  const elements = [...document.querySelectorAll('*')].filter(eligible);
   const numeric = value => /^-?(?:\d+\.?\d*|\.\d+)px$/.test(value) ? Number.parseFloat(value) : null;
   const identity = (el, index) => ({
     index, tag: el.tagName.toLowerCase(), id: el.id || null, selector: pathFor(el),
@@ -69,7 +73,7 @@ export async function enlargeText(factor = 2) {
       return {...record.identity, connected, original: record.original, requested: record.requested,
         actual, fontMatches, lineHeightMatches, appearanceMatches};
     });
-    const added = [...document.querySelectorAll('*')].filter(el => el instanceof HTMLElement && !known.has(el))
+    const added = [...document.querySelectorAll('*')].filter(el => eligible(el) && !known.has(el))
       .map((el, index) => {
         const style = getComputedStyle(el);
         return {...identity(el, index), original: null, requested: null,
@@ -78,7 +82,7 @@ export async function enlargeText(factor = 2) {
       });
     const connected = measurements.filter(record => record.connected);
     return {
-      label, factor, originalSettled: originalStableFrames >= 2, method: 'constructed stylesheet; all HTMLElement originals captured together', roundingTolerancePx: 0.001, includesHTML: records.some(record => record.el === document.documentElement),
+      label, factor, rootFontSize: {original: originalRootFontSize, actual: getComputedStyle(document.documentElement).fontSize}, originalSettled: originalStableFrames >= 2, method: 'constructed stylesheet; all HTMLElement originals captured together', roundingTolerancePx: 0.001, includesHTML: records.some(record => record.el === document.documentElement),
       elementCount: records.length, connectedCount: connected.length,
       disconnectedCount: measurements.length - connected.length, addedCount: added.length,
       fontMismatchCount: connected.filter(record => !record.fontMatches).length,

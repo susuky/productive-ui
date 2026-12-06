@@ -1,0 +1,26 @@
+--- a/refinement.css
++++ b/refinement.css
+@@ -23,3 +23,15 @@
+ }
+ 
+ .book-dialog>.dialog-body:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
++
++/* Completed reservations keep their status and each action readable at enlarged text. */
++.record-heading>div{min-width:0}
++.record-heading .status-label{flex-shrink:0;white-space:nowrap}
++dialog.sheet:not(.book-dialog)>.dialog-footer>.button{flex:1 1 auto;white-space:nowrap}
++.record-secondary{flex-wrap:wrap}
++.record-secondary>.text-button{flex:1 1 max-content}
++/* The active navigation already names the mobile shelf; give its first frame to books. */
++@media(max-width:760px){
++ .masthead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
++ .catalog-toolbar{padding-top:0}
++}
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE="yebian-refinement-1-v2";
++const CACHE="yebian-refinement-2-v1";
+ const CORE=["./","./index.html","./styles.css","./refinement.css","./catalog.js","./app.js"];
+ self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));});
+ self.addEventListener("activate",event=>{event.waitUntil(self.clients.claim());});

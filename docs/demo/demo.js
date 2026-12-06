@@ -70,6 +70,7 @@ const positions = new Map(state.documentView?.positions);
 let renderedScene = null;
 let renderedRecord = null;
 const histories = new Map(), dirtyNotes = new Set();
+let lastNoteId = Math.max(0,...state.notes.map(n=>n.id));
 for(const n of recoveredDrafts){
   const saved=savedNotes.find(item=>item.id===n.id);
   if(!saved||saved.title!==n.title||saved.body!==n.body){
@@ -127,8 +128,8 @@ setInterval(refreshActivityTimes,30000);
 window.addEventListener('focus',refreshActivityTimes);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshActivityTimes();});
 function hasUntouchedExamples() {
-  return state.tickets.some(t=>seedTickets.some(s=>s.id===t.id&&Object.keys(s).every(k=>s[k]===t[k])&&!t.replies.length&&!t.draft)&&!state.activity.some(e=>e.recordId===t.id&&e.kind!=='document')) ||
-    state.notes.some(n=>seedNotes.some(s=>s.id===n.id&&s.title===n.title&&s.body===n.body)&&!dirtyNotes.has(n.id)&&!state.activity.some(e=>e.recordId===n.id&&e.kind==='document'));
+  return state.tickets.some(t=>seedTickets.some(s=>s.id===t.id&&Object.keys(s).every(k=>s[k]===t[k])&&!t.replies.length&&!t.draft)&&!state.notes.some(n=>n.conversationId===t.id)&&!state.activity.some(e=>e.recordId===t.id&&e.kind!=='document')) ||
+    state.notes.some(n=>seedNotes.some(s=>s.id===n.id&&s.title===n.title&&s.body===n.body)&&n.conversationId===undefined&&!dirtyNotes.has(n.id)&&!state.activity.some(e=>e.recordId===n.id&&e.kind==='document'));
 }
 function openConversationForm(id = null) {
   const t = state.tickets.find(item=>item.id===id);
@@ -137,7 +138,8 @@ function openConversationForm(id = null) {
   $('#conversation-form-title').textContent = t ? 'Edit conversation' : 'New conversation';
   for (const key of ['name','email','subject','body']) form.elements[key].value = t?.[key] ?? '';
   $('#conversation-dialog').showModal();
-  form.elements[t ? 'subject' : 'name'].focus();
+  form.elements[t ? 'body' : 'subject'].focus({preventScroll:true});
+  $('#conversation-dialog').scrollTop=0;
 }
 function saveConversation(event) {
   event.preventDefault();
@@ -179,7 +181,8 @@ function placeToast(){
  if(notice.bottom>button.top&&notice.top<button.bottom)box.style.bottom=Math.max(12,innerHeight-button.top+8)+'px';
 }
 function toast(message,action,callback,completed=false) {
-  clearTimeout(toastTimer);const box=$('#toast');box.replaceChildren();box.dataset.completed=String(completed);
+  const box=$('#toast');if(completed&&!action&&!box.hidden&&$('button',box))return;
+  clearTimeout(toastTimer);box.replaceChildren();box.dataset.completed=String(completed);
   const text=document.createElement('span');text.textContent=message;box.append(text);
   if(action){const b=document.createElement('button');b.textContent=action;b.addEventListener('click',()=>{box.hidden=true;callback();});box.append(b);}
   box.hidden=false;placeToast();
@@ -258,8 +261,8 @@ function visibleTickets() {
 }
 let conversationEntry=null;
 function inbox() {
-  if(mode==='after'&&!state.tickets.length)return heading('Start a client conversation','','')+
-    '<section class="inbox-start" aria-label="New conversation"><form id="inbox-start-form" class="start-conversation"><div class="conversation-fields"><label>Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label><label class="full-field">Subject<input name="subject" placeholder="What is this about?" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="full-field">Message or call note<textarea name="body" rows="6" placeholder="Keep the client’s request and the next reply together…" required>'+esc(conversationEntry?.body||'')+'</textarea></label></div><div class="start-actions"><button type="submit" class="btn primary">Save conversation</button></div></form></section>';
+  if(mode==='after'&&!state.tickets.length)return heading('New conversation','','')+
+    '<section class="inbox-start" aria-label="New conversation"><form id="inbox-start-form" class="start-conversation"><div class="conversation-fields"><label class="entry-name">Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label class="entry-email">Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label><label class="entry-subject">Subject<input name="subject" placeholder="Conversation subject" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="entry-message">Message or call note<textarea name="body" rows="8" placeholder="Write the message…" required>'+esc(conversationEntry?.body||'')+'</textarea></label></div><div class="entry-submit"><button class="btn primary" type="submit">Save</button></div></form></section>';
   const active=state.tickets.filter(t=>t.status!=='archived').length;
   return heading('Conversations','Keep conversations and reply drafts together on this device.','<button class="btn before-control" id="show-archive">'+icon('archive')+'Archived</button>',active+(active===1?' conversation':' conversations'))+
     banner('Your conversations, all in one place','Save conversations, prepare replies, and keep a record of your work.')+
@@ -276,7 +279,7 @@ function thread() {
   if(!t)return '<div class="empty"><strong>No conversation selected</strong></div>';
   const status=t.status==='waiting'?'Waiting':t.status==='archived'?'Archived':'Open';
   const reply=t.status==='archived'?'':'<form class="reply-box" id="reply-form"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Save reply '+icon('send')+'</button></div></form>';
-  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to conversations">'+icon('arrow')+'</button><div class="thread-person"><strong>'+esc(t.name)+'</strong><small>'+esc(t.email)+'</small></div><span class="tag '+t.status+'">'+status+'</span>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>')+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">•••</summary><div><p class="thread-contact">'+esc(t.email)+'</p><button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="thread-meta"><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<div class="sent-message"><header><strong>Saved reply</strong><button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'">'+icon('download')+'Download</button></header><p>'+esc(r)+'</p></div>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
+  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to conversations">'+icon('arrow')+'</button><button class="thread-person" id="view-contact" type="button" aria-haspopup="dialog" aria-label="View contact: '+esc(t.name)+'"><span><strong>'+esc(t.name)+'</strong><small>'+esc(t.email)+'</small></span>'+icon('chevron')+'</button><span class="tag '+t.status+'">'+status+'</span>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>')+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">•••</summary><div>'+linkedDocumentActions(t.id)+'<button id="new-linked-note" type="button">New linked document</button>'+(state.notes.length?'<button id="link-existing-note" type="button">Link existing document…</button>':'')+'<button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="thread-meta"><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<div class="sent-message"><header><strong>Saved reply</strong><button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'">'+icon('download')+'Download</button></header><p>'+esc(r)+'</p></div>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
 }
 function bindTicketList() {
   $$('[data-ticket]').forEach(b=>b.addEventListener('click',()=>{selectedTicket=Number(b.dataset.ticket);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-inbox')?.focus();else $('[data-ticket="'+selectedTicket+'"]')?.focus({preventScroll:true});}));
@@ -310,6 +313,16 @@ function fitReply(){
 }
 function bindThread() {
   fitReply();
+  $('#view-contact')?.addEventListener('click',()=>{
+    const t=ticketById();if(!t)return;
+    const actions=$('.thread-actions');if(actions)actions.open=false;
+    $('#contact-name').textContent=t.name;$('#contact-email').textContent=t.email;
+    $('#contact-dialog').showModal();
+  });
+  $$('[data-open-linked-note]').forEach(button=>button.addEventListener('click',()=>openDocument(Number(button.dataset.openLinkedNote))));
+  $('#new-linked-note')?.addEventListener('click',()=>newNote(selectedTicket));
+  $('#link-existing-note')?.addEventListener('click',openDocumentLink);
+
   $('#jump-reply')?.addEventListener('click',()=>{$('#reply-text')?.focus();fitReply();});
   $('#edit-conversation')?.addEventListener('click',()=>openConversationForm(selectedTicket));
   $$('[data-download-reply]').forEach(button=>button.addEventListener('click',()=>downloadReply(Number(button.dataset.downloadReply))));
@@ -334,10 +347,11 @@ function sendReply() {
 
 function editor() {
   const n=noteById();
+  const linkedConversation=n&&state.tickets.find(t=>t.id===n.conversationId);
   const rows=state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+(dirtyNotes.has(note.id)?'Draft':activityTime('document',note.id))+'</small><p>'+esc(noteExcerpt(note.body))+'</p></button>').join('');
-  return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button><button class="btn primary" id="save-note"'+(!n?' disabled':'')+'>'+icon('check')+'<span class="save-label">'+(dirtyNotes.has(n?.id)?'Save':'Saved')+'</span></button><details class="notes-data-menu"><summary aria-label="Document actions" title="Document actions">'+icon('more')+'</summary><div><button type="button" id="export-notes">Export notes</button><button type="button" id="import-notes">Import notes</button></div></details>',state.notes.length+(state.notes.length===1?' note':' notes'))+
+  return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button><button class="btn primary" id="save-note"'+(!n||!dirtyNotes.has(n.id)?' disabled':'')+'>'+icon('check')+'<span class="save-label">'+(dirtyNotes.has(n?.id)?'Save':'Saved')+'</span></button><details class="notes-data-menu"><summary aria-label="Document actions" title="Document actions">'+icon('more')+'</summary><div>'+(linkedConversation?'<button type="button" id="open-linked-conversation">Open conversation</button><button type="button" id="unlink-conversation">Unlink conversation</button>':'')+(n?'<button type="button" id="delete-note">Delete document</button>':'')+'<button type="button" id="export-notes">Export notes</button><button type="button" id="import-notes">Import notes</button></div></details>',state.notes.length+(state.notes.length===1?' note':' notes'))+
     banner('A home for your ideas','Capture your thoughts, revise your documents, and keep your work together.')+
-    '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents"><div class="notes-list-head"><label class="note-search">'+icon('search')+'<span class="visually-hidden">Search notes</span><input type="search" id="notes-search" placeholder="Search notes" value="'+esc(notesQuery)+'"></label></div>'+rows+'<p class="notes-empty" hidden>No notes found.</p></section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'</summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview" tabindex="-1"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Write':'Preview')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty"><strong>Create your first note</strong><button class="btn" id="empty-new-note">New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
+    '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents"><div class="notes-list-head"><label class="note-search">'+icon('search')+'<span class="visually-hidden">Search notes</span><input type="search" id="notes-search" placeholder="Search notes" value="'+esc(notesQuery)+'"></label></div>'+rows+'<p class="notes-empty" hidden>No notes found.</p></section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'</summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview" tabindex="-1"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Edit':'Preview')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty document-start"><button class="btn" id="empty-new-note"><span class="start-document-plus" aria-hidden="true">+</span>New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
 }
 function filterNotes() {
   const query=notesQuery.trim().toLocaleLowerCase();
@@ -396,8 +410,9 @@ function syncEditorPreview() {
   const area=$('#note-body'),preview=$('#document-preview'),button=$('#preview-note');
   if(!area||!preview||!button)return;
   area.hidden=editorPreview;preview.hidden=!editorPreview;
+  $('#note-title').readOnly=editorPreview;
   preview.innerHTML=renderMarkdown(noteById()?.body||'');
-  button.textContent=editorPreview?'Write':'Preview';
+  button.textContent=editorPreview?'Edit':'Preview';
   button.setAttribute('aria-pressed',String(editorPreview));
   $$('[data-format]').forEach(b=>{b.disabled=editorPreview;});
 }
@@ -451,6 +466,14 @@ function toggleEditorPreview() {
 function placeDocumentMeta(){
   const status=$('.document-status'),details=$('.notes-data-menu'),menu=$('.notes-data-menu>div');
   if(!menu)return;
+  const documentHeading=$('.workspace-heading h1')||$('.editor-workspace>.mobile-document-heading');
+  const headingHost=$('.workspace-heading>div:not(.heading-actions)');
+  if(documentHeading&&headingHost){
+    const phone=mode==='after'&&matchMedia('(max-width:760px)').matches;
+    documentHeading.classList.toggle('visually-hidden',phone);
+    documentHeading.classList.toggle('mobile-document-heading',phone);
+    (phone?$('.editor-workspace'):headingHost).prepend(documentHeading);
+  }
   const compact=mode==='after'&&detailOpen&&matchMedia('(max-width:760px)').matches;
   const phoneList=mode==='after'&&!detailOpen&&matchMedia('(max-width:760px)').matches;
   document.body.classList.toggle('compact-document',compact);
@@ -512,7 +535,7 @@ function markDirty(n) {
   const kept=persist();
   $('#save-state').title=kept?'Draft kept on this device':'Changes are only in this tab';
   $('#save-state').textContent=dirty?'Unsaved changes':'Saved';$('#save-state').className=dirty?'':'saved';
-  $('.save-label').textContent=dirty?'Save':'Saved';
+  $('.save-label').textContent=dirty?'Save':'Saved';$('#save-note').disabled=!dirty;
   $('#word-count').textContent=words(n.body)+' words · Markdown';$('#outline-links').innerHTML=outline(n.body);$('.outline-menu-items').innerHTML=outline(n.body);syncDocumentOutline();bindOutline();
   if(editorPreview)$('#document-preview').innerHTML=renderMarkdown(n.body);
   const row=$('[data-note="'+n.id+'"]');if(row){$('strong',row).textContent=n.title||'Untitled';$('p',row).textContent=noteExcerpt(n.body);$('small',row).textContent=dirty?'Draft':n.time;}
@@ -520,17 +543,93 @@ function markDirty(n) {
 function bindOutline() {
   $$('[data-offset]').forEach(b=>b.onclick=()=>{const area=$('#note-body');const offset=Number(b.dataset.offset);const menu=b.closest('details');if(menu)menu.open=false;const actions=b.closest('.notes-data-menu');if(actions)actions.open=false;if(editorPreview){const target=$('[data-preview-offset="'+offset+'"]');target?.scrollIntoView({block:'start'});target?.focus({preventScroll:true});return;}area.focus({preventScroll:true});area.setSelectionRange(offset,offset);if(mode==='after')scrollDocumentPosition(area,offset);else{const lines=area.value.slice(0,offset).split('\n').length-1;area.scrollTop=lines*parseFloat(getComputedStyle(area).lineHeight);}});
 }
-function newNote() {
+function newNote(conversationId = null) {
   rememberWorkspacePosition();
   notesQuery='';editorPreview=false;
-  const id=Math.max(0,...state.notes.map(n=>n.id),...savedNotes.map(n=>n.id))+1;state.notes.unshift({id,title:'Untitled',body:'',time:'Created just now'});selectedNote=id;detailOpen=true;dirtyNotes.add(id);persist();render();$('#note-title').focus();$('#note-title').select();
+  const conversation=state.tickets.find(t=>t.id===conversationId);
+  const id=Math.max(lastNoteId,...state.notes.map(n=>n.id),...savedNotes.map(n=>n.id),...state.activity.filter(e=>e.kind==='document').map(e=>e.recordId))+1;lastNoteId=id;
+  state.notes.unshift({id,title:conversation?.subject||'Untitled',body:'',time:'Created just now',...(conversation?{conversationId:conversation.id}:{})});
+  selectedNote=id;detailOpen=true;scene='editor';dirtyNotes.add(id);persist();render();$('#note-title').focus();$('#note-title').select();
 }
+
+function linkedDocumentActions(conversationId) {
+  return state.notes.filter(n=>n.conversationId===conversationId).map(n=>'<button type="button" data-open-linked-note="'+n.id+'" aria-label="Open document: '+esc(n.title||'Untitled')+'">'+icon('note')+'<span>'+esc(n.title||'Untitled')+'</span></button>').join('');
+}
+function openDocument(id) {
+  if(!state.notes.some(n=>n.id===id))return;
+  selectedNote=id;notesQuery='';scene='editor';detailOpen=true;
+  render();persist();
+  (editorPreview?$('#document-preview'):$('#note-body'))?.focus({preventScroll:true});
+}
+function openLinkedConversation() {
+  const t=state.tickets.find(item=>item.id===noteById()?.conversationId);if(!t)return;
+  selectedTicket=t.id;inboxQuery='';inboxFilter=t.status==='archived'?'archived':'active';scene='inbox';detailOpen=true;
+  render();$('#view-contact')?.focus({preventScroll:true});
+}
+function setNoteConversation(id,conversationId) {
+  const n=state.notes.find(note=>note.id===id);if(!n)return false;
+  const previous=n.conversationId;
+  const assign=note=>{const result={...note};if(conversationId===undefined)delete result.conversationId;else result.conversationId=conversationId;return result;};
+  const nextSaved=savedNotes.map(note=>note.id===id?assign(note):note);
+  if(conversationId===undefined)delete n.conversationId;else n.conversationId=conversationId;
+  if(!persist(nextSaved)){if(previous===undefined)delete n.conversationId;else n.conversationId=previous;return false;}
+  savedNotes=nextSaved;return true;
+}
+function relationUndo(id,previous) {
+  if(!setNoteConversation(id,previous)){toast('The document link was kept. Browser storage is unavailable.','Retry',()=>relationUndo(id,previous));return;}
+  render();($('.notes-data-menu>summary')||$('#view-contact'))?.focus({preventScroll:true});
+  toast('Document link restored.');
+}
+function openDocumentLink() {
+  const t=ticketById();if(!t)return;
+  $('.thread-actions').open=false;
+  const form=$('#document-link-form');form.dataset.conversation=String(t.id);
+  $('#link-document-title').textContent='Link document';
+  $('#link-note').innerHTML=state.notes.map(n=>'<option value="'+n.id+'">'+esc(n.title||'Untitled')+(n.conversationId&&n.conversationId!==t.id?' — '+esc(state.tickets.find(x=>x.id===n.conversationId)?.name||''):'')+'</option>').join('');
+  $('#document-link-error').hidden=true;
+  $('#document-link-dialog').showModal();
+}
+$('#document-link-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  const id=Number($('#link-note').value),conversationId=Number(event.currentTarget.dataset.conversation),n=state.notes.find(note=>note.id===id);
+  if(!n)return;const previous=n.conversationId;
+  if(!setNoteConversation(id,conversationId)){$('#document-link-error').hidden=false;return;}
+  $('#document-link-dialog').close();openDocument(id);
+  toast('Document linked.','Undo',()=>relationUndo(id,previous));
+});
+$('#cancel-document-link').addEventListener('click',()=>$('#document-link-dialog').close());
+function unlinkConversation() {
+  const n=noteById();if(!n||n.conversationId===undefined)return;
+  const id=n.id,previous=n.conversationId;
+  if(!setNoteConversation(id,undefined)){toast('The document link was kept. Browser storage is unavailable.');return;}
+  render();$('.notes-data-menu>summary')?.focus({preventScroll:true});
+  toast('Document unlinked.','Undo',()=>relationUndo(id,previous));
+}
+function deleteNote() {
+  const n=noteById();if(!n)return;
+  const id=n.id,index=state.notes.indexOf(n),savedIndex=savedNotes.findIndex(note=>note.id===id),saved=savedNotes[savedIndex],wasDirty=dirtyNotes.has(id),history=histories.get(id);
+  const oldNotes=state.notes;
+  state.notes=state.notes.filter(note=>note.id!==id);
+  const nextSaved=savedNotes.filter(note=>note.id!==id),nextSelection=state.notes[Math.min(index,state.notes.length-1)]?.id??null;
+  if(!persist(nextSaved,state.notes,nextSelection)){state.notes=oldNotes;toast('Document kept. Browser storage is unavailable.');return;}
+  savedNotes=nextSaved;selectedNote=nextSelection;dirtyNotes.delete(id);histories.delete(id);detailOpen=selectedNote!==null;render();
+  ($('#note-title')||$('#empty-new-note'))?.focus({preventScroll:true});
+  const restoreDeleted=()=>{
+    state.notes.splice(Math.min(index,state.notes.length),0,n);
+    const restoredSaved=[...savedNotes];if(saved)restoredSaved.splice(Math.min(savedIndex,restoredSaved.length),0,saved);
+    if(!persist(restoredSaved,state.notes,id)){state.notes=state.notes.filter(note=>note.id!==id);toast('Document could not be restored. Browser storage is unavailable.','Retry',restoreDeleted);return;}
+    savedNotes=restoredSaved;selectedNote=id;if(wasDirty)dirtyNotes.add(id);if(history)histories.set(id,history);
+    scene='editor';detailOpen=true;render();$('#note-title')?.focus({preventScroll:true});toast('Document restored.');
+  };
+  toast('Document deleted.','Undo',restoreDeleted);
+}
+
 function saveNote() {
   const n=noteById();if(!n)return;
   if(!dirtyNotes.has(n.id)){toast('Document is saved.',null,null,true);return;}
   const saved={...n,time:'Edited just now'};
   const nextNotes=savedNotes.some(note=>note.id===n.id)?savedNotes.map(note=>note.id===n.id?saved:note):[saved,...savedNotes];
-  if(persistActivity('document',n.id,nextNotes)){savedNotes=nextNotes;n.time=saved.time;dirtyNotes.delete(n.id);$('#save-state').textContent='Saved';$('#save-state').className='saved';$('.save-label').textContent='Saved';const row=$('[data-note="'+n.id+'"]');if(row)$('small',row).innerHTML=activityTime('document',n.id);toast('Document saved.',null,null,true);}
+  if(persistActivity('document',n.id,nextNotes)){savedNotes=nextNotes;n.time=saved.time;dirtyNotes.delete(n.id);$('#save-state').textContent='Saved';$('#save-state').className='saved';$('.save-label').textContent='Saved';$('#save-note').disabled=true;const row=$('[data-note="'+n.id+'"]');if(row)$('small',row).innerHTML=activityTime('document',n.id);toast('Document saved.',null,null,true);}
   else{markDirty(n);toast('Document kept in this tab. Browser storage is unavailable.');}
 }
 function undoEdit(field=$('#note-body')) {
@@ -546,7 +645,7 @@ function downloadBackup(payload,prefix,message){
   toast(message,null,null,true);
 }
 function exportNotes(){
-  downloadBackup({app:'stillwork-notes',version:1,exportedAt:new Date().toISOString(),notes:state.notes.map(n=>({...n}))},'stillwork-notes','Notes exported.');
+  downloadBackup({app:'stillwork-notes',version:1,exportedAt:new Date().toISOString(),notes:state.notes.map(n=>({...n})),conversations:state.tickets.filter(t=>state.notes.some(n=>n.conversationId===t.id)).map(t=>({...t,replies:[...t.replies]}))},'stillwork-notes','Notes exported.');
   $('.notes-data-menu').open=false;
 }
 function exportWorkspace(){
@@ -554,14 +653,20 @@ function exportWorkspace(){
   $('.demo-options').open=false;
 }
 function validNotes(notes){
-  return Array.isArray(notes)&&notes.every(n=>Number.isSafeInteger(n.id)&&typeof n.title==='string'&&typeof n.body==='string'&&typeof n.time==='string')&&new Set(notes.map(n=>n.id)).size===notes.length;
+  return Array.isArray(notes)&&notes.every(n=>Number.isSafeInteger(n.id)&&typeof n.title==='string'&&typeof n.body==='string'&&typeof n.time==='string'&&(n.conversationId===undefined||Number.isSafeInteger(n.conversationId)))&&new Set(notes.map(n=>n.id)).size===notes.length;
+}
+function validTickets(tickets){
+  return Array.isArray(tickets)&&new Set(tickets.map(t=>t.id)).size===tickets.length&&tickets.every(t=>Number.isSafeInteger(t.id)&&['name','email','time','subject','preview','body','color','draft'].every(k=>typeof t[k]==='string')&&['open','waiting','archived'].includes(t.status)&&Array.isArray(t.replies)&&t.replies.every(r=>typeof r==='string')&&(t.archivedFrom===undefined||['open','waiting'].includes(t.archivedFrom)));
+}
+function validNoteLinks(notes,tickets){
+  return notes.every(n=>n.conversationId===undefined||tickets.some(t=>t.id===n.conversationId));
 }
 function validWorkspace(w){
   if(w?.activity!==undefined&&(!Array.isArray(w.activity)||!w.activity.every(e=>Number.isSafeInteger(e.id)&&Number.isSafeInteger(e.recordId)&&activityKinds.includes(e.kind)&&typeof e.at==='string'&&Number.isFinite(Date.parse(e.at)))))return false;
   if(!w||!validNotes(w.notes)||!validNotes(w.noteDrafts)||!Array.isArray(w.noteOrder)||!w.noteOrder.every(Number.isSafeInteger)||new Set(w.noteOrder).size!==w.noteOrder.length||!Array.isArray(w.tickets))return false;
   const ids=new Set([...w.notes,...w.noteDrafts].map(n=>n.id));
   if(w.noteOrder.length!==ids.size||!w.noteOrder.every(id=>ids.has(id))||(w.selectedNote!==null&&!ids.has(w.selectedNote)))return false;
-  return new Set(w.tickets.map(t=>t.id)).size===w.tickets.length&&w.tickets.every(t=>Number.isSafeInteger(t.id)&&['name','email','time','subject','preview','body','color','draft'].every(k=>typeof t[k]==='string')&&['open','waiting','archived'].includes(t.status)&&Array.isArray(t.replies)&&t.replies.every(r=>typeof r==='string')&&(t.archivedFrom===undefined||['open','waiting'].includes(t.archivedFrom)));
+  return validTickets(w.tickets)&&validNoteLinks([...w.notes,...w.noteDrafts],w.tickets);
 }
 let pendingBackup=null;
 async function readNotesImport(file){
@@ -569,11 +674,11 @@ async function readNotesImport(file){
   try{
     const p=JSON.parse(await file.text());
     if(p?.version!==1)throw new Error('format');
-    if(p.app==='stillwork-notes'&&validNotes(p.notes)){
-      pendingBackup={kind:'notes',notes:p.notes.map(n=>({id:n.id,title:n.title,body:n.body,time:n.time}))};
+    if(p.app==='stillwork-notes'&&validNotes(p.notes)&&validTickets(p.conversations||[])&&validNoteLinks(p.notes,p.conversations||[])){
+      pendingBackup={kind:'notes',notes:p.notes.map(n=>({...n})),conversations:(p.conversations||[]).map(t=>({...t,replies:[...t.replies]}))};
       $('#notes-import-title').textContent='Import notes?';
       $('#notes-import-description').textContent=p.notes.length+' notes from '+file.name;
-      $('#notes-import-scope').textContent='This will replace the notes saved in this browser.';
+      $('#notes-import-scope').textContent=p.conversations?.length?'This will replace the notes and their '+p.conversations.length+' linked conversations. Other conversations are kept.':'This will replace the notes saved in this browser.';
       $('#confirm-notes-import').textContent='Import notes';
     }else if(p.app==='stillwork-workspace'&&validWorkspace(p.workspace)){
       pendingBackup={kind:'workspace',workspace:p.workspace};
@@ -591,7 +696,9 @@ $('#notes-import-dialog form').addEventListener('submit',event=>{
   if(event.submitter?.value!=='import'||!pendingBackup){pendingBackup=null;return;}
   const next=pendingBackup;pendingBackup=null;
   if(next.kind==='notes'){
-    if(!persist(next.notes,next.notes,next.notes[0]?.id??null)){toast('Notes were not imported. Browser storage is unavailable.');return;}
+    const previousTickets=state.tickets;
+    state.tickets=[...state.tickets.filter(t=>!next.conversations.some(c=>c.id===t.id)),...next.conversations];
+    if(!persist(next.notes,next.notes,next.notes[0]?.id??null)){state.tickets=previousTickets;toast('Notes were not imported. Browser storage is unavailable.');return;}
     state.notes=next.notes;savedNotes=next.notes.map(n=>({...n}));selectedNote=next.notes[0]?.id??null;histories.clear();dirtyNotes.clear();scene='editor';
   }else{
     const w=next.workspace;
@@ -615,6 +722,9 @@ $('#notes-import-dialog form').addEventListener('submit',event=>{
 $('#notes-import-dialog').addEventListener('close',()=>{pendingBackup=null;});
 function bindEditor() {
   syncEditorPreview();
+  $('#open-linked-conversation')?.addEventListener('click',openLinkedConversation);
+  $('#unlink-conversation')?.addEventListener('click',unlinkConversation);
+  $('#delete-note')?.addEventListener('click',deleteNote);
   filterNotes();
   $('#notes-search').addEventListener('input',e=>{notesQuery=e.target.value;filterNotes();});
   placeDocumentMeta();
@@ -697,8 +807,8 @@ addEventListener('resize',()=>{if(scene==='analytics'&&$('.chart-area'))$('.char
 
 function removeExamples(){
   const previous=JSON.parse(JSON.stringify(workspaceSnapshot())),working=state.notes.map(n=>({...n})),previousScene=scene;
-  const untouchedTicket=t=>seedTickets.some(s=>s.id===t.id&&Object.keys(s).every(k=>s[k]===t[k])&&!t.replies.length&&!t.draft)&&!state.activity.some(e=>e.recordId===t.id&&e.kind!=='document');
-  const untouchedNote=n=>seedNotes.some(s=>s.id===n.id&&s.title===n.title&&s.body===n.body)&&!dirtyNotes.has(n.id)&&!state.activity.some(e=>e.recordId===n.id&&e.kind==='document');
+  const untouchedTicket=t=>seedTickets.some(s=>s.id===t.id&&Object.keys(s).every(k=>s[k]===t[k])&&!t.replies.length&&!t.draft)&&!state.notes.some(n=>n.conversationId===t.id)&&!state.activity.some(e=>e.recordId===t.id&&e.kind!=='document');
+  const untouchedNote=n=>seedNotes.some(s=>s.id===n.id&&s.title===n.title&&s.body===n.body)&&n.conversationId===undefined&&!dirtyNotes.has(n.id)&&!state.activity.some(e=>e.recordId===n.id&&e.kind==='document');
   const removeNoteIds=new Set(state.notes.filter(untouchedNote).map(n=>n.id));
   const tickets=state.tickets.filter(t=>!untouchedTicket(t)),notes=state.notes.filter(n=>!removeNoteIds.has(n.id));
   const count=state.tickets.length-tickets.length+state.notes.length-notes.length;

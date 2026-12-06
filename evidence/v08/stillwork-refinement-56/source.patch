@@ -1,0 +1,82 @@
+--- before/index.html
++++ after/index.html
+@@ -10,8 +10,8 @@
+ <link rel="stylesheet" href="demo.css">
+ <link rel="stylesheet" href="finish.css?v=35">
+ <link rel="stylesheet" href="v08.css?v=35">
+-<link rel="stylesheet" href="experience.css?v=52">
+-<script src="demo.js?v=52" defer></script>
++<link rel="stylesheet" href="experience.css?v=56">
++<script src="demo.js?v=56" defer></script>
+ <title>Stillwork — Local Conversations and Documents</title>
+ <meta name="description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/demo/">
+@@ -49,7 +49,7 @@
+ <dialog id="notes-import-dialog" aria-labelledby="notes-import-title"><form method="dialog"><h2 id="notes-import-title">Import notes?</h2><p id="notes-import-description"></p><p id="notes-import-scope">This will replace the notes saved in this browser.</p><div class="import-actions"><button class="btn" value="cancel">Cancel</button><button class="btn primary" id="confirm-notes-import" value="import">Import notes</button></div></form></dialog>
+ <dialog id="conversation-dialog" aria-labelledby="conversation-form-title"><form id="conversation-form">
+ <h2 id="conversation-form-title">New conversation</h2>
+-<div class="conversation-fields"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email"></label><label class="full-field">Subject<input name="subject" required></label><label class="full-field">Message<textarea name="body" rows="6" required></textarea></label></div>
++<div class="conversation-fields"><label class="full-field">Subject<input name="subject" required></label><label class="full-field">Message<textarea name="body" rows="6" required></textarea></label><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email"></label></div>
+ <div class="conversation-actions"><button class="btn" type="button" id="cancel-conversation">Cancel</button><button class="btn primary" type="submit" aria-label="Save conversation">Save</button></div></form></dialog>
+ </body>
+ </html>--- before/demo.js
++++ after/demo.js
+@@ -137,7 +137,8 @@
+   $('#conversation-form-title').textContent = t ? 'Edit conversation' : 'New conversation';
+   for (const key of ['name','email','subject','body']) form.elements[key].value = t?.[key] ?? '';
+   $('#conversation-dialog').showModal();
+-  form.elements[t ? 'subject' : 'name'].focus();
++  form.elements[t ? 'body' : 'subject'].focus({preventScroll:true});
++  $('#conversation-dialog').scrollTop=0;
+ }
+ function saveConversation(event) {
+   event.preventDefault();
+@@ -276,7 +277,7 @@
+   if(!t)return '<div class="empty"><strong>No conversation selected</strong></div>';
+   const status=t.status==='waiting'?'Waiting':t.status==='archived'?'Archived':'Open';
+   const reply=t.status==='archived'?'':'<form class="reply-box" id="reply-form"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Save reply '+icon('send')+'</button></div></form>';
+-  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to conversations">'+icon('arrow')+'</button><div class="thread-person"><strong>'+esc(t.name)+'</strong><small>'+esc(t.email)+'</small></div><span class="tag '+t.status+'">'+status+'</span>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>')+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">•••</summary><div><p class="thread-contact">'+esc(t.email)+'</p><button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="thread-meta"><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<div class="sent-message"><header><strong>Saved reply</strong><button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'">'+icon('download')+'Download</button></header><p>'+esc(r)+'</p></div>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
++  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to conversations">'+icon('arrow')+'</button><div class="thread-person"><strong>'+esc(t.name)+'</strong><small>'+esc(t.email)+'</small></div><span class="tag '+t.status+'">'+status+'</span>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>')+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">•••</summary><div><p class="thread-contact"><strong class="thread-contact-name">'+esc(t.name)+'</strong>'+esc(t.email)+'</p><button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="thread-meta"><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<div class="sent-message"><header><strong>Saved reply</strong><button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'">'+icon('download')+'Download</button></header><p>'+esc(r)+'</p></div>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
+ }
+ function bindTicketList() {
+   $$('[data-ticket]').forEach(b=>b.addEventListener('click',()=>{selectedTicket=Number(b.dataset.ticket);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-inbox')?.focus();else $('[data-ticket="'+selectedTicket+'"]')?.focus({preventScroll:true});}));
+--- before/experience.css
++++ after/experience.css
+@@ -136,3 +136,27 @@
+ .mode-after .editor-panel:has(#document-preview:not([hidden]))>.document-tools{display:none}
+ .mode-after #save-note:disabled{background:transparent;border-color:transparent;color:#596d60;opacity:1;cursor:default}
+ .mode-after .heading-actions>#preview-note[aria-pressed="true"]{background:#284f45;border-color:#284f45;color:#fffef9}
++
++/* Layout follows the rendered labels when text is enlarged. */
++.mode-after .list-top{height:auto;flex-wrap:wrap}
++.mode-after .list-top .search{flex:1 1 7em;min-width:min(100%,7em)}
++.mode-after .list-top select{flex:0 1 auto;max-width:calc(100% - 54px)}
++.mode-after .list-top #new-conversation{flex:none}
++.mode-after .brand-mark{flex:none;width:1em;height:1.15em}
++.mode-after #conversation-dialog .conversation-fields textarea{field-sizing:content;min-height:12em;max-inline-size:100%}
++.mode-after #conversation-dialog .conversation-fields{align-items:start}
++.mode-after .thread-contact-name{display:block;white-space:normal;overflow-wrap:anywhere;color:#243e32;font-weight:600}
++@media(min-width:761px){
++ .mode-after.direction-a{display:grid;grid-template-columns:fit-content(25vw) minmax(0,1fr)}
++ .mode-after.direction-a .demo-bar{position:relative;inset:auto;grid-column:1;grid-row:1;min-width:204px;width:max-content;max-width:25vw}
++ .mode-after.direction-a #workspace{grid-column:2;grid-row:1;margin-left:0;width:100%}
++ .mode-after.direction-a .wordmark{max-width:100%;overflow-wrap:anywhere}
++ .mode-after.direction-a .wordmark-label{min-width:0}
++ .mode-after.direction-a .scenes button{white-space:normal;overflow-wrap:anywhere}
++}
++@media(max-width:760px){
++ .mode-after .thread-person strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++ .mode-after #conversation-dialog{width:100vw;max-width:100vw;max-height:100dvh;margin:auto 0;border-radius:0;padding:16px}
++ .mode-after #conversation-dialog .conversation-fields{gap:14px}
++ .mode-after #conversation-dialog .conversation-fields textarea{min-height:10em}
++}
+--- before/sw.js
++++ after/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='stillwork-experience-52-candidate';
+-const ASSETS=['./','./index.html','./demo.css','./finish.css?v=35','./v08.css?v=35','./demo.js?v=52','./experience.css?v=52','./stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
++const CACHE='stillwork-experience-56-candidate';
++const ASSETS=['./','./index.html','./demo.css','./finish.css?v=35','./v08.css?v=35','./demo.js?v=56','./experience.css?v=56','./stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
+ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',event=>{

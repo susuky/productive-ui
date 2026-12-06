@@ -1,0 +1,115 @@
+--- before/src/App.tsx
++++ after/src/App.tsx
+@@ -809,7 +809,8 @@
+   const defaultNotebook = booksById.has(preferredNotebook) ? preferredNotebook : "inbox";
+   const listId = scope === "notebook" ? notebookId : scope === "tag" ? tag : "";
+   const defaultCreateKind: NoteKind = scope === "canvas" && !wideWorkspace && (!mobileDetail || active?.kind === "canvas") ? "canvas" : "document";
+-  const createLabel = defaultCreateKind === "canvas" ? "新增白板" : "新增筆記";
++  const createDestination = knowledgeDesk ? defaultNotebook : scope === "notebook" ? notebookId : scope === "inbox" ? "inbox" : defaultNotebook;
++  const createLabel = defaultCreateKind === "canvas" ? "新增白板" : booksById.get(createDestination)?.page ? "新增子頁" : "新增筆記";
+   const captureNotebook = booksById.has(captureDraft.notebookId) ? captureDraft.notebookId : defaultNotebook;
+   const { text: captureText, files: captureFiles, url: captureUrl, title: captureTitle } = captureDraft;
+   const captureWebPage = !captureFiles.length && !captureUrl && /^https?:\/\/\S+$/i.test(captureText.trim());
+@@ -879,7 +880,7 @@
+       presentation: "pages",
+       scope: ["notebook", "tag", "canvas"].includes(scope) ? "all" : scope,
+       q: query,
+-      ...(query.trim() ? { search_expenses: "1" } : {}),
++      ...(query.trim() ? { search_expenses: "1", context: "blocks" } : {}),
+       sort,
+       ...(includeArchive && query.trim() ? {include_archived:"true"} : {}),
+     });
+@@ -1533,9 +1534,9 @@
+     content?: any,
+     mode: OpenMode = "current",
+     graphLink?: GraphNoteLink,
++    destination = createDestination,
+   ) {
+     try {
+-      const destination = scope === "notebook" ? notebookId : scope === "inbox" ? "inbox" : defaultNotebook;
+       if(kind === "database" && !content) {
+         const parentPageId = booksById.get(destination)?.page?.id;
+         setNewMenu(false);setDatabaseCreate({parentPageId,notebookId:parentPageId ? (allNotes.find(n=>n.id===parentPageId)?.notebook_id||defaultNotebook) : destination});
+@@ -1547,8 +1548,8 @@
+       const n = newLocalNote(kind, title, physicalBook, content);
+       if (kind === "html") sessionStorage.setItem(`kanso:html:${n.id}`, JSON.stringify({ mode: "preview", editing: true }));
+       if (parent) { n.parentPageId = parent.id; n.attachToParent = true; }
+-      if (scope === "favorites") n.favorite = true;
+-      if (scope === "tag") n.tags = [tag];
++      if (!knowledgeDesk && scope === "favorites") n.favorite = true;
++      if (!knowledgeDesk && scope === "tag") n.tags = [tag];
+       if (graphLink) n.graphLink = { id: uuidv4(), source: graphLink.sourceId, type: graphLink.type || "related" };
+       await addLocalNote(n, mode, Boolean(graphLink));
+       if (title === "未命名")
+@@ -4457,9 +4458,9 @@
+           </div>
+         </header>
+         {!inListWorkspace && errorMessage}
+-        <KnowledgeDesk visible={knowledgeDesk} notes={allNotes} notebooks={notebooks} recent={tabs.recent} archived={boot?.settings.archivedNotebookIds || []}
++        <KnowledgeDesk visible={knowledgeDesk} notes={allNotes} notebooks={notebooks} defaultNotebook={defaultNotebook} recent={tabs.recent} archived={boot?.settings.archivedNotebookIds || []}
+           onOpen={note => { void openNote(note.id, note.match_block, "current", note); }}
+-          onCreate={() => { void createNote(); }}
++          onCreate={destination => { void createNote("document", "未命名", undefined, "current", undefined, destination); }}
+           onBrowse={book => navigate(book ? "notebook" : "all", book)}
+           onGraph={id => { void showGraph("current", id ? {root:id,depth:1} : {depth:0}, id); }}
+           onMenu={(note,trigger) => { const box=trigger.getBoundingClientRect(); showRowMenu(note,box.right-200,box.bottom+3,trigger); }}
+--- before/src/components/KnowledgeDesk.tsx
++++ after/src/components/KnowledgeDesk.tsx
+@@ -23,16 +23,17 @@
+   visible: boolean;
+   notes: Note[];
+   notebooks: Notebook[];
++  defaultNotebook: string;
+   archived: string[];
+   recent: NoteTab[];
+   onOpen: (note: Note) => void;
+-  onCreate: () => void;
++  onCreate: (destination: string) => void;
+   onBrowse: (book?: string) => void;
+   onGraph: (id?: string) => void;
+   onMenu: (note: Note, trigger: HTMLButtonElement) => void;
+   onWarm: (id: string) => void;
+ };
+-export default function KnowledgeDesk({ visible, notes, notebooks, archived, recent, onOpen, onCreate, onBrowse, onGraph, onMenu, onWarm }: Props) {
++export default function KnowledgeDesk({ visible, notes, notebooks, defaultNotebook, archived, recent, onOpen, onCreate, onBrowse, onGraph, onMenu, onWarm }: Props) {
+   const [state, setState] = useState(restoreDesk);
+   const { query, book, filter } = state;
+   const [rows, setRows] = useState<Note[]>([]);
+@@ -96,7 +97,7 @@
+     const timer = window.setTimeout(async () => {
+       setPending(true);
+       const params = new URLSearchParams({ scope: filter === "favorites" ? "favorites" : "all", presentation: "pages", sort: "updated", limit: String(limit), q: query.trim() });
+-      if (query.trim()) params.set("search_expenses", "1");
++      if (query.trim()) { params.set("search_expenses", "1"); params.set("context", "blocks"); }
+       if (book) params.set("notebook_id", book);
+       if (!["all", "favorites"].includes(filter)) params.set("kind", filter);
+       try {
+@@ -136,6 +137,10 @@
+     event.preventDefault(); buttons[next]?.focus();
+   }
+   const selectedBook = books.get(book);
++  const createDestination = book || defaultNotebook;
++  const createBook = books.get(createDestination);
++  const createLabel = createBook?.page ? "新增子頁" : "新增筆記";
++  const createTitle = createLabel + " · " + (createBook?.page?.title || createBook?.name || "收件匣");
+   const label = query.trim() ? "搜尋結果" : selectedBook?.page?.title || selectedBook?.name || (filter === "favorites" ? "收藏" : "全部筆記");
+   const filterControls = <>
+     <select className="desk-mobile-collection" aria-label="探索筆記本" value={book} onChange={event => { update({book:event.target.value}); event.currentTarget.closest("details")?.removeAttribute("open"); }}><option value="">全部筆記本</option>{activeCollections.map(item => <option key={item.id} value={item.id}>{item.page?.title || item.name}</option>)}{archivedCollections.length > 0 && <optgroup label="封存">{archivedCollections.map(item => <option key={item.id} value={item.id}>{item.page?.title || item.name}</option>)}</optgroup>}</select>
+@@ -163,7 +168,7 @@
+             }}/>
+           {query && <button type="button" className="icon-button" aria-label="清除探索搜尋" onClick={() => { update({query:""}); search.current?.focus(); }}><X size={16}/></button>}
+         </div>
+-        <button type="button" className="desk-create" aria-label="新增筆記" title="新增筆記" onClick={onCreate}><Plus size={17}/><span>新增筆記</span></button>
++        <button type="button" className="desk-create" aria-label={createLabel} title={createTitle} onClick={() => onCreate(createDestination)}><Plus size={17}/><span>{createLabel}</span></button>
+       </header>
+             <div className="desk-index-actions">
+               <div className="desk-desktop-filters">{filterControls}</div>
+@@ -205,7 +210,7 @@
+           {!resultRows.length && !pending && currentRows && !error && <div className="desk-empty" data-first-use={!filtered || undefined}>
+             <BookOpen size={30}/>
+             <h3>{filtered ? "沒有符合的筆記" : "第一個想法，從這裡開始"}</h3>
+-            {filtered ? <button type="button" onClick={() => update({query:"",book:"",filter:"all"})}>清除篩選</button> : <button type="button" onClick={onCreate}><Plus size={16}/>寫下第一篇筆記</button>}
++            {filtered ? <button type="button" onClick={() => update({query:"",book:"",filter:"all"})}>清除篩選</button> : <button type="button" onClick={() => onCreate(createDestination)}><Plus size={16}/>寫下第一篇筆記</button>}
+           </div>}
+           {pending && !resultRows.length && <div className="desk-loading" role="status">正在讀取筆記…</div>}
+           {currentRows && resultRows.length < total && <button type="button" className="desk-load-more" disabled={pending} onClick={() => setLimit(value => value + 60)}>{pending ? "載入中…" : "載入更多"}<ArrowDown size={15}/></button>}

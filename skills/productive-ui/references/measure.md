@@ -2,6 +2,22 @@
 
 Use geometry to compare two implementations of the same screen. Pick the actual region where the task happens (the list, editor, canvas, or chart). Choose repeated rows only when the task uses repeated comparable records.
 
+## Measure two text-enlargement states
+
+A rem-sized navigation rail can grow with the HTML font and conceal cramped labels. Inspect both modes on the same complete authored task: all text enlarged together with the root, then descendants enlarged while the root retains its original size. Neither mode uses page zoom.
+
+~~~js
+import {enlargeText, observeEnlargedText, restoreText} from './path/to/productive-ui/scripts/text-enlargement.mjs';
+const withRoot = await page.evaluate(enlargeText, 2);
+// Inspect the actual frame and operate its required controls.
+await page.evaluate(restoreText);
+const fixedRoot = await page.evaluate(enlargeText, {factor: 2, includeRoot: false});
+// Inspect reflow again; rootFontSize records the unchanged root.
+const afterInteraction = await page.evaluate(observeEnlargedText, 'after-interaction');
+~~~
+
+The helper captures original computed fonts and numeric line heights together, preserves native appearance, and applies a temporary constructed stylesheet so editor formatting is unchanged. Keep the measurement records, including nonnumeric line heights and new or disconnected elements. After an actual rerender, retain the observation before taking a fresh snapshot. Inspect visible composition, full labels, input bounds and useful content; document width alone can miss an empty first frame or a clipped internal control.
+
 ## Browser recipe
 
 The bundled `scripts/measure-workspace.mjs` exports a read-only function that can run inside a browser. No package installation is needed to read it. With an existing Playwright test setup:

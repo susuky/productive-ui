@@ -1,0 +1,48 @@
+/* Stillwork 65: contact recognition and linked work stay in the existing action surfaces. */
+.mode-after .thread-person{display:flex;align-items:center;gap:8px;min-height:44px;min-width:0;padding:5px 2px;border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;border-radius:2px}
+.mode-after .thread-person>span{display:block;min-width:0;flex:1}
+.mode-after .thread-person>.icon{width:14px;height:14px;flex:none;color:#607864}
+.mode-after .thread-person:hover{background:#edf0e9}
+.mode-after .thread-person:focus-visible{outline:2px solid #284f45;outline-offset:2px}
+.mode-after .thread-actions>div{width:min(30rem,calc(100vw - 24px));max-height:calc(100dvh - 100px);overflow:auto}
+.mode-after .thread-actions button{overflow-wrap:anywhere}
+.mode-after .thread-actions [data-open-linked-note]{display:flex;align-items:flex-start;gap:10px;background:#edf0e9}
+.mode-after .thread-actions [data-open-linked-note] .icon{flex:none;margin-top:3px}
+.mode-after .thread-actions [data-open-linked-note] span{min-width:0}
+.mode-after .notes-data-menu button{overflow-wrap:anywhere}
+.mode-after .work-dialog{width:min(560px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:24px;overflow:auto;border:1px solid #b8c5b6;border-radius:3px;background:#fffef9;color:#243e32}
+.mode-after .work-dialog::backdrop{background:#17382b66}
+.mode-after .work-dialog h2{font:600 1.5rem/1.5 Manrope,system-ui,sans-serif;margin:0 0 20px;overflow-wrap:anywhere;letter-spacing:-.025em}
+.mode-after .work-dialog p{font-size:1rem;line-height:1.7;overflow-wrap:anywhere}
+.mode-after .work-dialog label{display:block;font-size:1rem;line-height:1.5;margin-bottom:8px}
+.mode-after .work-dialog select{font:inherit;line-height:1.5;color:inherit;background:#fffef9;border:1px solid #adbdad;border-radius:3px;padding:10px;max-width:100%;width:100%;min-width:0}
+.mode-after .dialog-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:24px}
+.mode-after .entry-submit{display:flex}
+.mode-after .entry-submit .btn{min-height:44px}
+@media(max-width:760px){
+ .mode-after .app-main:has(.inbox-start){background:#edf0e9}
+ .mode-after .app-main:has(.inbox-start) .workspace-heading{background:transparent;border:0;min-height:52px;padding:12px 20px}
+ .mode-after .inbox-start{padding:0 12px 24px;background:transparent}
+ .mode-after .start-conversation{padding:20px;background:#fffef9;border-top:3px solid #284f45}
+ .mode-after .start-conversation .conversation-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+ .mode-after .start-conversation .entry-name,.mode-after .start-conversation .entry-email{min-width:0}
+ .mode-after .start-conversation .entry-subject{grid-column:1/-1}
+ .mode-after .start-conversation .entry-message textarea{min-height:180px}
+ .mode-after .entry-submit{padding-top:12px}
+ .mode-after .thread-person{min-width:0}
+ .mode-after .thread-person strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mode-after .thread-person>.icon{width:12px;height:12px}
+ .mode-after .work-dialog{padding:20px}
+}
+@media(max-width:360px){
+ .mode-after .start-conversation .conversation-fields{grid-template-columns:minmax(0,1fr)}
+ .mode-after .start-conversation .entry-name,.mode-after .start-conversation .entry-email{grid-column:1}
+ .mode-after .start-conversation{padding:16px}
+}
+
+/* The identity and Close share the same modal heading on a short phone. */
+.mode-after .contact-title{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:start}
+.mode-after #contact-dialog h2{font-size:1.25rem;line-height:1.45;margin:0 0 16px}
+.mode-after #contact-dialog #contact-email{margin:0}
+.mode-after .contact-close{padding:0;width:44px;min-width:44px;min-height:44px}
+.mode-after .contact-close .icon{width:20px;height:20px}

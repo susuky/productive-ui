@@ -1,0 +1,47 @@
+{
+  "task": "MANRI refinement 50 — offline reopening",
+  "frozenBefore": "docs/studies/plain-brief-photography/refinement-2",
+  "candidate": "docs/studies/plain-brief-photography/refinement-3",
+  "originalReview": "docs/reviews/v08/ordinary-cold-46/phase1-verdict-sealed.json",
+  "originalScore": 91,
+  "implementation": [
+    "Add directory-scoped service worker registration to index.html and credits.html.",
+    "Cache existing local pages, images, fonts and linked attribution files.",
+    "Preserve app.js, style.css and native storage schema."
+  ],
+  "replaySource": ".artifacts/manri-refinement-50/replay.py",
+  "expectedSequence": [
+    "Fresh profile and complete original text",
+    "Offline middle edit and manual save",
+    "Offline reload",
+    "Offline gallery and credits navigation",
+    "Close entire browser",
+    "Reopen same profile with offline set before navigation",
+    "Return online",
+    "Actual native download",
+    "New empty persistent profile and filechooser import",
+    "Reload and actual native re-export"
+  ],
+  "originalNativeKeyCount": 14,
+  "originalNativeKeys": [
+    "schema",
+    "service",
+    "people",
+    "month",
+    "date",
+    "timing",
+    "location",
+    "purpose",
+    "notes",
+    "name",
+    "contact",
+    "references",
+    "updatedAt",
+    "savedAt"
+  ],
+  "metadataMapping": {
+    "updatedAt": "Existing save/import/download timestamp",
+    "savedAt": "Existing manual save/import/download timestamp"
+  },
+  "scoreChanges": "None; separate implementation follow-up"
+}

@@ -1,0 +1,10 @@
+--- a/skills/productive-ui/references/interaction.md
++++ b/skills/productive-ui/references/interaction.md
+@@ -90,6 +90,7 @@
+ Show pending work at the affected item.
+ Only label an operation saved after the data layer confirms it.
+ Use an explicit "Saved locally" or equivalent when that is the actual persistence model.
++When an item action or settings dialog already writes its changes, show another Save only for actual remaining edits. Keep completion separate from persistence, and reopen the record after each action to verify its state.
+ 
+ When edits remain pending after leaving a detail view, show that state at the original item and make resuming immediate. Derive list previews, summaries and downloads from the same explicit saved-or-pending state. Before exporting, resolve the affected pending values or clearly present which values will be exported. Inspect the existing export contract: field names, order and all-record versus filtered scope. Keep that established operation available. Put a newly requested filtered or richer export in the same existing action area with its scope named; inspect the actual downloaded rows and columns. Replay: edit without Save, close, reload, find the draft, then export and inspect the actual file.
+ 

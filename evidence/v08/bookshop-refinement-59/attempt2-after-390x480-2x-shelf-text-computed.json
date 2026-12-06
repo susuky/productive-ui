@@ -1,0 +1,2022 @@
+{
+  "factor": 2,
+  "method": "Snapshot each non-root HTMLElement font size and line height, set both to twice their original pixels; leave HTML unchanged.",
+  "rootBefore": "16px",
+  "rootAfter": "16px",
+  "viewport": {
+    "width": 390,
+    "height": 480
+  },
+  "elements": [
+    {
+      "selector": "html > head:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "normal",
+      "requestedLineHeight": null,
+      "actualLineHeight": "normal"
+    },
+    {
+      "selector": "html > head:nth-of-type(1) > meta:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "normal",
+      "requestedLineHeight": null,
+      "actualLineHeight": "normal"
+    },
+    {
+      "selector": "html > head:nth-of-type(1) > meta:nth-of-type(2)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "normal",
+      "requestedLineHeight": null,
+      "actualLineHeight": "normal"
+    },
+    {
+      "selector": "html > head:nth-of-type(1) > meta:nth-of-type(3)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "normal",
+      "requestedLineHeight": null,
+      "actualLineHeight": "normal"
+    },
+    {
+      "selector": "html > head:nth-of-type(1) > meta:nth-of-type(4)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "normal",
+      "requestedLineHeight": null,
+      "actualLineHeight": "normal"
+    },
+    {
+      "selector": "html > head:nth-of-type(1) > title:nth-of-type(1)",
+      "text": "頁邊｜街區裡的獨立書店",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "normal",
+      "requestedLineHeight": null,
+      "actualLineHeight": "normal"
+    },
+    {
+      "selector": "html > head:nth-of-type(1) > link:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "normal",
+      "requestedLineHeight": null,
+      "actualLineHeight": "normal"
+    },
+    {
+      "selector": "html > head:nth-of-type(1) > link:nth-of-type(2)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "normal",
+      "requestedLineHeight": null,
+      "actualLineHeight": "normal"
+    },
+    {
+      "selector": "html > head:nth-of-type(1) > script:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "normal",
+      "requestedLineHeight": null,
+      "actualLineHeight": "normal"
+    },
+    {
+      "selector": "html > head:nth-of-type(1) > script:nth-of-type(2)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "normal",
+      "requestedLineHeight": null,
+      "actualLineHeight": "normal"
+    },
+    {
+      "selector": "html > head:nth-of-type(1) > link:nth-of-type(3)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "normal",
+      "requestedLineHeight": null,
+      "actualLineHeight": "normal"
+    },
+    {
+      "selector": "html > head:nth-of-type(1) > script:nth-of-type(3)",
+      "text": "(() => {\n  let saved=[];\n  const pathOf=el=>{\n    if(el.id)return '#'+el.id;\n    const parts=[];\n    for(let n=el;n&&n!==document.documentElement;n=n.parentElement){\n      const siblings=n.parentElement?[...n.parentElement.children].filter(x=>x.tagName===n.tagName):[n];\n      parts.unshift(n.tagName.toLowerCase()+':nth-of-type('+(siblings.indexOf(n)+1)+')');\n    }\n    return 'html > '+parts.join(' > ');\n  };\n  window.restoreActualText=()=>{\n    for(const x of saved){\n      if(x.font)x.el.style.setProperty('font-size',x.font,x.fontPriority);else x.el.style.removeProperty('font-size');\n      if(x.line)x.el.style.setProperty('line-height',x.line,x.linePriority);else x.el.style.removeProperty('line-height');\n    }\n    saved=[];\n  };\n  window.enlargeActualText=(factor=2)=>{\n    window.restoreActualText();\n    const rootBefore=getComputedStyle(document.documentElement).fontSize;\n    const nodes=[...document.querySelectorAll('*')].filter(el=>el instanceof HTMLElement&&el!==document.documentElement);\n    const snapshot=nodes.map(el=>{\n      const cs=getComputedStyle(el);\n      return {el,selector:pathOf(el),fontPx:parseFloat(cs.fontSize),linePx:parseFloat(cs.lineHeight),lineComputed:cs.lineHeight,\n        font:el.style.getPropertyValue('font-size'),fontPriority:el.style.getPropertyPriority('font-size'),\n        line:el.style.getPropertyValue('line-height'),linePriority:el.style.getPropertyPriority('line-height')};\n    });\n    saved=snapshot;\n    for(const x of snapshot){\n      if(Number.isFinite(x.fontPx))x.el.style.setProperty('font-size',(x.fontPx*factor)+'px','important');\n      if(Number.isFinite(x.linePx))x.el.style.setProperty('line-height',(x.linePx*factor)+'px','important');\n    }\n    return {factor,method:'Snapshot each non-root HTMLElement font size and line height, set both to twice their original pixels; leave HTML unchanged.',\n      rootBefore,rootAfter:getComputedStyle(document.documentElement).fontSize,\n      viewport:{width:innerWidth,height:innerHeight},\n      elements:snapshot.map(x=>({selector:x.selector,text:x.el.children.length?'':(x.el.textContent||'').trim(),\n        originalFontPx:x.fontPx,requestedFontPx:x.fontPx*factor,actualFontPx:parseFloat(getComputedStyle(x.el).fontSize),\n        originalLineHeight:x.lineComputed,requestedLineHeight:Number.isFinite(x.linePx)?x.linePx*factor:null,\n        actualLineHeight:getComputedStyle(x.el).lineHeight}))};\n  };\n})();",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "normal",
+      "requestedLineHeight": null,
+      "actualLineHeight": "normal"
+    },
+    {
+      "selector": "html > head:nth-of-type(1) > script:nth-of-type(4)",
+      "text": "// Use with page.evaluate(measureWorkspace, { workspace, records, text }).\n// Geometry and sampled pointer reachability are reported separately.\nfunction measureWorkspace({workspace, records, text}) {\n  const clip = new Set(['auto', 'scroll', 'hidden', 'clip']);\n  const round = n => Math.round(n * 100) / 100;\n  function bounds(el) {\n    if (!el || !el.getClientRects().length) return null;\n    const r = el.getBoundingClientRect(), s = getComputedStyle(el);\n    if (!r.width || !r.height || s.visibility !== 'visible') return null;\n    let l = 0, t = 0, right = innerWidth, bottom = innerHeight;\n    for (let p = el; p; p = p.parentElement) {\n      const c = getComputedStyle(p);\n      if (c.display === 'none' || Number(c.opacity) === 0 || c.contentVisibility === 'hidden') return null;\n      if (p === el) continue;\n      if (p.tagName === 'DETAILS' && !p.open) {\n        const summary = [...p.children].find(child => child.tagName === 'SUMMARY');\n        if (!summary?.contains(el)) return null;\n      }\n      // Inline HTML and display:contents do not establish an overflow clip.\n      // Their zero clientWidth/clientHeight must not erase visible descendants.\n      if (p instanceof HTMLElement && (c.display === 'inline' || c.display === 'contents')) continue;\n      const b = p.getBoundingClientRect();\n      if (clip.has(c.overflowX)) {\n        l = Math.max(l, b.left + p.clientLeft);\n        right = Math.min(right, b.left + p.clientLeft + p.clientWidth);\n      }\n      if (clip.has(c.overflowY)) {\n        t = Math.max(t, b.top + p.clientTop);\n        bottom = Math.min(bottom, b.top + p.clientTop + p.clientHeight);\n      }\n    }\n    const left = Math.max(r.left, l), top = Math.max(r.top, t);\n    const width = Math.max(0, Math.min(r.right, right) - left);\n    const height = Math.max(0, Math.min(r.bottom, bottom) - top);\n    const fullyWithinClip = r.left >= l - .5 && r.top >= t - .5 && r.right <= right + .5 && r.bottom <= bottom + .5;\n    const inert = Boolean(el.closest('[inert]'));\n    let sampleCount = 0, reachablePoints = 0;\n    if (width > 0 && height > 0) {\n      // Equal-area cell centres provide an estimate, not a painted-pixel area.\n      for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {\n        const hit = document.elementFromPoint(left + width * (x + .5) / 5, top + height * (y + .5) / 5);\n        sampleCount++;\n        if (!inert && hit && (hit === el || el.contains(hit))) reachablePoints++;\n      }\n    }\n    return {\n      width: round(r.width), height: round(r.height), top: round(r.top),\n      visibleWidth: round(width), visibleHeight: round(height),\n      fullyWithinClip, inert,\n      fullyVisible: fullyWithinClip && sampleCount > 0 && reachablePoints === sampleCount,\n      hitTest: {method:'5x5-elementFromPoint', sampleCount, reachablePoints,\n        reachablePercent: sampleCount ? round(100 * reachablePoints / sampleCount) : 0,\n        visualCoverage:'not-measured'}\n    };\n  }\n  const region = document.querySelector(workspace);\n  if (!region) throw new Error('Workspace selector did not match: ' + workspace);\n  const work = bounds(region);\n  if (!work || work.visibleHeight === 0 || work.visibleWidth === 0) throw new Error('Workspace is not visible');\n  const rows = records ? [...region.querySelectorAll(records)].map(bounds) : [];\n  const primary = text ? document.querySelector(text) : null;\n  if (text && !primary) throw new Error('Primary text selector did not match: ' + text);\n  const typography = primary ? getComputedStyle(primary) : null;\n  const areaPercent = 100 * work.visibleWidth * work.visibleHeight / (innerWidth * innerHeight);\n  return {\n    viewport: {width: innerWidth, height: innerHeight, devicePixelRatio},\n    workspace: work,\n    workspaceShare: {method:'clipped-geometry',\n      heightPercent: round(100 * work.visibleHeight / innerHeight),\n      areaPercent: round(areaPercent),\n      hitTestAreaEstimatePercent: round(areaPercent * work.hitTest.reachablePoints / work.hitTest.sampleCount)},\n    records: records ? {total: rows.length, fullyWithinClip: rows.filter(row => row?.fullyWithinClip).length,\n      fullyVisible: rows.filter(row => row?.fullyVisible).length} : null,\n    primaryText: typography ? {fontSizePx: parseFloat(typography.fontSize), lineHeight: typography.lineHeight, bounds: bounds(primary)} : null,\n    pageOverflowPx: Math.max(document.documentElement.scrollWidth - document.documentElement.clientWidth, 0)\n  };\n}",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "normal",
+      "requestedLineHeight": null,
+      "actualLineHeight": "normal"
+    },
+    {
+      "selector": "html > body:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > a:nth-of-type(1)",
+      "text": "跳到主要內容",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > header:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 24.8,
+      "requestedFontPx": 49.6,
+      "actualFontPx": 49.6,
+      "originalLineHeight": "27.28px",
+      "requestedLineHeight": 54.56,
+      "actualLineHeight": "54.56px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 24.8,
+      "requestedFontPx": 49.6,
+      "actualFontPx": 49.6,
+      "originalLineHeight": "27.28px",
+      "requestedLineHeight": 54.56,
+      "actualLineHeight": "54.56px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(2)",
+      "text": "A NEIGHBOURHOOD BOOKSHOP",
+      "originalFontPx": 10,
+      "requestedFontPx": 20,
+      "actualFontPx": 20,
+      "originalLineHeight": "16px",
+      "requestedLineHeight": 32,
+      "actualLineHeight": "32px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "#navShelf",
+      "text": "逛書",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "#navDesk",
+      "text": "店內預留",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "#cartButton",
+      "text": "",
+      "originalFontPx": 14,
+      "requestedFontPx": 28,
+      "actualFontPx": 28,
+      "originalLineHeight": "22.4px",
+      "requestedLineHeight": 44.8,
+      "actualLineHeight": "44.8px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "預留清單",
+      "originalFontPx": 14,
+      "requestedFontPx": 28,
+      "actualFontPx": 28,
+      "originalLineHeight": "22.4px",
+      "requestedLineHeight": 44.8,
+      "actualLineHeight": "44.8px"
+    },
+    {
+      "selector": "#cartCount",
+      "text": "0",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "#storageNotice",
+      "text": "",
+      "originalFontPx": 14,
+      "requestedFontPx": 28,
+      "actualFontPx": 28,
+      "originalLineHeight": "22.4px",
+      "requestedLineHeight": 44.8,
+      "actualLineHeight": "44.8px"
+    },
+    {
+      "selector": "#main",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "text": "頁邊選書 / DECEMBER",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "18px",
+      "requestedLineHeight": 36,
+      "actualLineHeight": "36px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+      "text": "今天，想讀哪一頁？",
+      "originalFontPx": 26.4,
+      "requestedFontPx": 52.8,
+      "actualFontPx": 52.8,
+      "originalLineHeight": "39.6px",
+      "requestedLineHeight": 79.2,
+      "actualLineHeight": "79.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > p:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 15,
+      "requestedFontPx": 30,
+      "actualFontPx": 30,
+      "originalLineHeight": "24px",
+      "requestedLineHeight": 48,
+      "actualLineHeight": "48px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > p:nth-of-type(1) > br:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 15,
+      "requestedFontPx": 30,
+      "actualFontPx": 30,
+      "originalLineHeight": "24px",
+      "requestedLineHeight": 48,
+      "actualLineHeight": "48px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "text": "全部選書",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+      "text": "地方",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(3)",
+      "text": "文學",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(4)",
+      "text": "生活",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(5)",
+      "text": "設計",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "搜尋書名、作者",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "#bookSearch",
+      "text": "",
+      "originalFontPx": 14,
+      "requestedFontPx": 28,
+      "actualFontPx": 28,
+      "originalLineHeight": "22.4px",
+      "requestedLineHeight": 44.8,
+      "actualLineHeight": "44.8px"
+    },
+    {
+      "selector": "#resultCount",
+      "text": "8 本",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "#bookGrid",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(1) > button:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(1) > button:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(1) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "頁邊選書",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(1) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+      "text": "沿著河，慢慢走",
+      "originalFontPx": 16.8,
+      "requestedFontPx": 33.6,
+      "actualFontPx": 33.6,
+      "originalLineHeight": "25.2px",
+      "requestedLineHeight": 50.4,
+      "actualLineHeight": "50.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(1) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(3)",
+      "text": "方舟 著",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(1) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(4)",
+      "text": "MARGIN PRESS",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "12px",
+      "requestedLineHeight": 24,
+      "actualLineHeight": "24px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "text": "地方 · 頁邊推薦",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "text": "沿著河，慢慢走",
+      "originalFontPx": 18.4,
+      "requestedFontPx": 36.8,
+      "actualFontPx": 36.8,
+      "originalLineHeight": "28.52px",
+      "requestedLineHeight": 57.04,
+      "actualLineHeight": "57.04px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "text": "方舟",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "text": "把趕路的日常，走成自己的風景。",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "24.05px",
+      "requestedLineHeight": 48.1,
+      "actualLineHeight": "48.1px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "NT$ 360",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "text": "＋ 預留",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(2)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(2) > button:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(2) > button:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(2) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "頁邊選書",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(2) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+      "text": "把日子摺成一頁",
+      "originalFontPx": 18.4,
+      "requestedFontPx": 36.8,
+      "actualFontPx": 36.8,
+      "originalLineHeight": "27.6px",
+      "requestedLineHeight": 55.2,
+      "actualLineHeight": "55.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(2) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(3)",
+      "text": "林予安 著",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(2) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(4)",
+      "text": "MARGIN PRESS",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "12px",
+      "requestedLineHeight": 24,
+      "actualLineHeight": "24px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "text": "文學",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "text": "把日子摺成一頁",
+      "originalFontPx": 16.8,
+      "requestedFontPx": 33.6,
+      "actualFontPx": 33.6,
+      "originalLineHeight": "26.88px",
+      "requestedLineHeight": 53.76,
+      "actualLineHeight": "53.76px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "text": "林予安",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "text": "關於日常、記憶，還有沒說出口的溫柔。",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "NT$ 380",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "text": "＋ 預留",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(3)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(3) > button:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(3) > button:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(3) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "頁邊選書",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(3) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+      "text": "巷子裡的植物課",
+      "originalFontPx": 18.4,
+      "requestedFontPx": 36.8,
+      "actualFontPx": 36.8,
+      "originalLineHeight": "27.6px",
+      "requestedLineHeight": 55.2,
+      "actualLineHeight": "55.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(3) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(3)",
+      "text": "蔡青 著",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(3) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(4)",
+      "text": "MARGIN PRESS",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "12px",
+      "requestedLineHeight": 24,
+      "actualLineHeight": "24px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(3) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "text": "生活",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(3) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "text": "巷子裡的植物課",
+      "originalFontPx": 16.8,
+      "requestedFontPx": 33.6,
+      "actualFontPx": 33.6,
+      "originalLineHeight": "26.88px",
+      "requestedLineHeight": 53.76,
+      "actualLineHeight": "53.76px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "text": "蔡青",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "text": "從一片葉子開始，認識住的地方。",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "NT$ 420",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "text": "＋ 預留",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(4)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(4) > button:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(4) > button:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(4) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "頁邊選書",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(4) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+      "text": "一張餐桌的旅行",
+      "originalFontPx": 18.4,
+      "requestedFontPx": 36.8,
+      "actualFontPx": 36.8,
+      "originalLineHeight": "27.6px",
+      "requestedLineHeight": 55.2,
+      "actualLineHeight": "55.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(4) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(3)",
+      "text": "許小嶼 著",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(4) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(4)",
+      "text": "MARGIN PRESS",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "12px",
+      "requestedLineHeight": 24,
+      "actualLineHeight": "24px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(4) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "text": "生活",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(4) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "text": "一張餐桌的旅行",
+      "originalFontPx": 16.8,
+      "requestedFontPx": 33.6,
+      "actualFontPx": 33.6,
+      "originalLineHeight": "26.88px",
+      "requestedLineHeight": 53.76,
+      "actualLineHeight": "53.76px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "text": "許小嶼",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "text": "坐下來，一起吃一頓有故事的飯。",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "NT$ 460",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "text": "＋ 預留",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(5)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(5) > button:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(5) > button:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(5) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "頁邊選書",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(5) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+      "text": "夜裡還亮著的窗",
+      "originalFontPx": 18.4,
+      "requestedFontPx": 36.8,
+      "actualFontPx": 36.8,
+      "originalLineHeight": "27.6px",
+      "requestedLineHeight": 55.2,
+      "actualLineHeight": "55.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(5) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(3)",
+      "text": "陳安 著",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(5) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(4)",
+      "text": "MARGIN PRESS",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "12px",
+      "requestedLineHeight": 24,
+      "actualLineHeight": "24px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(5) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "text": "文學",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(5) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "text": "夜裡還亮著的窗",
+      "originalFontPx": 16.8,
+      "requestedFontPx": 33.6,
+      "actualFontPx": 33.6,
+      "originalLineHeight": "26.88px",
+      "requestedLineHeight": 53.76,
+      "actualLineHeight": "53.76px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "text": "陳安",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "text": "九個短篇，照亮城市安靜的時刻。",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "NT$ 340",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "text": "＋ 預留",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(6)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(6) > button:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(6) > button:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(6) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "頁邊選書",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(6) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+      "text": "字裡，有風景",
+      "originalFontPx": 18.4,
+      "requestedFontPx": 36.8,
+      "actualFontPx": 36.8,
+      "originalLineHeight": "27.6px",
+      "requestedLineHeight": 55.2,
+      "actualLineHeight": "55.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(6) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(3)",
+      "text": "李禾 著",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(6) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(4)",
+      "text": "MARGIN PRESS",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "12px",
+      "requestedLineHeight": 24,
+      "actualLineHeight": "24px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(6) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "text": "設計",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(6) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "text": "字裡，有風景",
+      "originalFontPx": 16.8,
+      "requestedFontPx": 33.6,
+      "actualFontPx": 33.6,
+      "originalLineHeight": "26.88px",
+      "requestedLineHeight": 53.76,
+      "actualLineHeight": "53.76px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "text": "李禾",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "text": "一趟從街頭招牌出發的設計散步。",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(6) > div:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(6) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "NT$ 520",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(6) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "text": "＋ 預留",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(7)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(7) > button:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(7) > button:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(7) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "頁邊選書",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(7) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+      "text": "島的另一種藍",
+      "originalFontPx": 18.4,
+      "requestedFontPx": 36.8,
+      "actualFontPx": 36.8,
+      "originalLineHeight": "27.6px",
+      "requestedLineHeight": 55.2,
+      "actualLineHeight": "55.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(7) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(3)",
+      "text": "周以南 著",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(7) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(4)",
+      "text": "MARGIN PRESS",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "12px",
+      "requestedLineHeight": 24,
+      "actualLineHeight": "24px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(7) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "text": "地方",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(7) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "text": "島的另一種藍",
+      "originalFontPx": 16.8,
+      "requestedFontPx": 33.6,
+      "actualFontPx": 33.6,
+      "originalLineHeight": "26.88px",
+      "requestedLineHeight": 53.76,
+      "actualLineHeight": "53.76px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "text": "周以南",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "text": "把一個下午，留給海風。",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "NT$ 450",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "text": "＋ 預留",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(8)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(8) > button:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(8) > button:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(8) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "頁邊選書",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(8) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+      "text": "小事練習",
+      "originalFontPx": 18.4,
+      "requestedFontPx": 36.8,
+      "actualFontPx": 36.8,
+      "originalLineHeight": "27.6px",
+      "requestedLineHeight": 55.2,
+      "actualLineHeight": "55.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(8) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(3)",
+      "text": "吳若水 著",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(8) > button:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(4)",
+      "text": "MARGIN PRESS",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "12px",
+      "requestedLineHeight": 24,
+      "actualLineHeight": "24px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(8) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "text": "文學",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(8) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "text": "小事練習",
+      "originalFontPx": 16.8,
+      "requestedFontPx": 33.6,
+      "actualFontPx": 33.6,
+      "originalLineHeight": "26.88px",
+      "requestedLineHeight": 53.76,
+      "actualLineHeight": "53.76px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "text": "吳若水",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "text": "四十首短詩，給普通但珍貴的日子。",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(8) > div:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(8) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "NT$ 320",
+      "originalFontPx": 13,
+      "requestedFontPx": 26,
+      "actualFontPx": 26,
+      "originalLineHeight": "20.8px",
+      "requestedLineHeight": 41.6,
+      "actualLineHeight": "41.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2) > article:nth-of-type(8) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+      "text": "暫停預留",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > footer:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > footer:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "頁邊 · 一家街區裡的獨立書店",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > footer:nth-of-type(1) > span:nth-of-type(2)",
+      "text": "留一頁，給自己。",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "#modal",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "#dialogTitle",
+      "text": "書目與資料",
+      "originalFontPx": 21.6,
+      "requestedFontPx": 43.2,
+      "actualFontPx": 43.2,
+      "originalLineHeight": "32.4px",
+      "requestedLineHeight": 64.8,
+      "actualLineHeight": "64.8px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(2)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
+      "text": "資料保存在這個瀏覽器。換電腦時，先匯出，再到另一台電腦匯入。",
+      "originalFontPx": 15,
+      "requestedFontPx": 30,
+      "actualFontPx": 30,
+      "originalLineHeight": "24px",
+      "requestedLineHeight": 48,
+      "actualLineHeight": "48px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > b:nth-of-type(1)",
+      "text": "8",
+      "originalFontPx": 22.4,
+      "requestedFontPx": 44.8,
+      "actualFontPx": 44.8,
+      "originalLineHeight": "normal",
+      "requestedLineHeight": null,
+      "actualLineHeight": "normal"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "text": "本書目",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > b:nth-of-type(1)",
+      "text": "1",
+      "originalFontPx": 22.4,
+      "requestedFontPx": 44.8,
+      "actualFontPx": 44.8,
+      "originalLineHeight": "normal",
+      "requestedLineHeight": null,
+      "actualLineHeight": "normal"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+      "text": "筆預留",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > b:nth-of-type(1)",
+      "text": "0",
+      "originalFontPx": 22.4,
+      "requestedFontPx": 44.8,
+      "actualFontPx": 44.8,
+      "originalLineHeight": "normal",
+      "requestedLineHeight": null,
+      "actualLineHeight": "normal"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > span:nth-of-type(1)",
+      "text": "本未送出",
+      "originalFontPx": 12,
+      "requestedFontPx": 24,
+      "actualFontPx": 24,
+      "originalLineHeight": "19.2px",
+      "requestedLineHeight": 38.4,
+      "actualLineHeight": "38.4px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1)",
+      "text": "管理書目",
+      "originalFontPx": 15,
+      "requestedFontPx": 30,
+      "actualFontPx": 30,
+      "originalLineHeight": "24px",
+      "requestedLineHeight": 48,
+      "actualLineHeight": "48px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(2)",
+      "text": "匯出全部資料",
+      "originalFontPx": 15,
+      "requestedFontPx": 30,
+      "actualFontPx": 30,
+      "originalLineHeight": "24px",
+      "requestedLineHeight": 48,
+      "actualLineHeight": "48px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > h3:nth-of-type(1)",
+      "text": "匯入另一份資料",
+      "originalFontPx": 20.8,
+      "requestedFontPx": 41.6,
+      "actualFontPx": 41.6,
+      "originalLineHeight": "33.28px",
+      "requestedLineHeight": 66.56,
+      "actualLineHeight": "66.56px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > label:nth-of-type(1)",
+      "text": "選擇頁邊資料檔（JSON）",
+      "originalFontPx": 14,
+      "requestedFontPx": 28,
+      "actualFontPx": 28,
+      "originalLineHeight": "22.4px",
+      "requestedLineHeight": 44.8,
+      "actualLineHeight": "44.8px"
+    },
+    {
+      "selector": "#backupFile",
+      "text": "",
+      "originalFontPx": 14,
+      "requestedFontPx": 28,
+      "actualFontPx": 28,
+      "originalLineHeight": "22.4px",
+      "requestedLineHeight": 44.8,
+      "actualLineHeight": "44.8px"
+    },
+    {
+      "selector": "#importPreview",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(3)",
+      "text": "",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "#dialogFeedback",
+      "text": "資料已匯入。書目、預留與草稿都已接續。",
+      "originalFontPx": 14,
+      "requestedFontPx": 28,
+      "actualFontPx": 28,
+      "originalLineHeight": "23.8px",
+      "requestedLineHeight": 47.6,
+      "actualLineHeight": "47.6px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1)",
+      "text": "完成",
+      "originalFontPx": 14,
+      "requestedFontPx": 28,
+      "actualFontPx": 28,
+      "originalLineHeight": "22.4px",
+      "requestedLineHeight": 44.8,
+      "actualLineHeight": "44.8px"
+    },
+    {
+      "selector": "#announcer",
+      "text": "資料已匯入",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    },
+    {
+      "selector": "html > body:nth-of-type(1) > noscript:nth-of-type(1)",
+      "text": "<p>請在瀏覽器啟用 JavaScript，開始逛書與預留。</p>",
+      "originalFontPx": 16,
+      "requestedFontPx": 32,
+      "actualFontPx": 32,
+      "originalLineHeight": "25.6px",
+      "requestedLineHeight": 51.2,
+      "actualLineHeight": "51.2px"
+    }
+  ]
+}

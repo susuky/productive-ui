@@ -1,6 +1,46 @@
 # v0.8 review and iteration record
 
-## Latest independent UI observations
+## Latest independent UI observations: daily61 and ordinary62
+
+| Frozen input actually operated | Score | Daily adoption | World-class |
+| --- | ---: | --- | --- |
+| [Kanso integrated59](daily-cold-61/kanso-ui-verdict-sealed.md) |88/100|Yes|No|
+| [Training Atlas51 final11, integrated](daily-cold-61/atlas-ui-verdict-sealed.md) |86/100|Yes|No|
+| [Stillwork37](ordinary-cold-62/stillwork-ui-verdict-sealed.md) |91/100|Yes|Conditional|
+| [頁邊 bookshop refinement1](ordinary-cold-62/bookshop-ui-verdict-sealed.md) |92/100|Yes|Conditional|
+| [MANRI refinement4](ordinary-cold-62/photography-ui-verdict-sealed.md) |94/100|Yes|Conditional|
+
+Both reviewers began without the prior conversation, used fresh profiles and authored complete multilingual originals. They sealed all UI judgments before reading the shipping skill, earlier reports or competitors. Their own rubrics and every original score remain attached to the exact operated inputs; these are independent judgments, not one repeated scoring scale.
+
+Daily61's native Kanso transfer preserves all original note/notebook IDs, tags, full text, internal links and fields; only export time and origin change. Atlas preserves all16 records and24 resolved relationships; only destination ownership changes in the record payloads. Both complete browser processes were restarted. Ordinary62 completes native transfer and whole-browser offline continuity in all three products.
+
+The remaining daily deductions concern broad navigation, Kanso tag authoring and enlarged long-title context, Atlas commit scopes, note-editor context and the enlarged meal date. Ordinary deductions concern Stillwork's first-use identity and direct document relationship, the bookshop's enlarged completed-state controls, and MANRI's image direction and enlarged service comparison.
+
+[Daily61's completed package review](daily-cold-61/report.md) and [ordinary62's complete report](ordinary-cold-62/REPORT.md) both choose Productive UI as the default workflow and answer No to uninstalling all nine alternatives and to accepting the current delivered set as reliable novice world-class output. Autonomous improvement receives Conditional Yes from daily61 and Conditional from ordinary62. Both reports distinguish actual product operation from official-source inspection.
+
+## Implemented and deployed work
+
+- [Atlas51 final11](atlas-experience-51/REPORT.md) is deployed from the actual source. The first short-screen meal moves up132px; the first320px enlarged set moves up152.640625px. All25 original native records remain exact in the matched candidate replay. Actual typecheck/build pass;52 affected tests pass, zero fail and two are skipped. [Integration, baseline test comparison and public deployment](release-checks/integration-58/README.md).
+- [Kanso49](kanso-clipboard-49/REPORT.md) restores complete native and ordinary rich clipboard fidelity, preserves actual child-page targets and improves the reading surface. [Kanso59](kanso-refinement-59/REPORT.md) adds the actual deep-match excerpt and creates a note in the visible destination. It is deployed from the exact integrated source.
+- [Stillwork37](stillwork-refinement-56/README.md) corrects root-fixed enlarged navigation, search and editing space. [Stillwork38](stillwork-evolution-65/REPORT.md) then adds a composed empty work surface, direct complete identity and native conversation/document relations. The exact four-file canonical integration preserves all fields through real import and a full offline browser restart. [MANRI4](manri-refinement-60/README.md) respects package eligibility, places import feedback beside its action and keeps complete inquiry content clear of the footer;74 matched groups pass.
+- [Bookshop refinement1](bookshop-refinement-59/REPORT.md) makes the enlarged featured cover readable and keeps reservation reachable. [Refinement2](bookshop-refinement-66/README.md) then repairs the independent92-point version's completed-state wrapping and moves the enlarged short-screen book up185.40625px;48 matched checks pass. The92 score remains attached to refinement1.
+- [Coffee20 continuity](coffee-refinement-63/README.md) preserves the complete20-field note through a full offline browser restart. [Catalog64](catalog-refinement-64/README.md) makes bookshop/bookstore discover the existing Field Notes direction; other catalogue behavior is preserved.
+- The shipping skill adds root-fixed text enlargement, complete clipboard/destination checks and explicit package-eligibility behavior. Its text-enlargement test passes; the12-style catalog passes its six matched query comparisons.
+- [Current case catalogue](../../cases/): **399 paired views**, preserving the older captures and their exact source/evidence.
+
+## Preceding sealed observations: daily55 and ordinary54
+
+| Frozen input | Score | Daily adoption | World-class |
+| --- | ---: | --- | --- |
+| [Kanso integrated49](daily-cold-55/kanso-ui-verdict-sealed.md) |90/100|Yes|Conditional|
+| [Atlas51 phase9, integrated](daily-cold-55/atlas-ui-verdict-sealed.md) |88/100|Yes|Conditional|
+| [Stillwork36](ordinary-cold-54/stillwork-ui-verdict-sealed.md) |82/100|Yes|No|
+| [MANRI refinement3](ordinary-cold-54/manri-ui-verdict-sealed.md) |85/100|Conditional|No|
+| [頁邊 first handoff](ordinary-cold-54/yebian-ui-verdict-sealed.md) |88/100|Conditional|No|
+
+[Daily55's package assessment](daily-cold-55/phase2-adoption-matrix.md) chooses Productive UI as the default for ordinary working interfaces, retains specialist tools, and gives Conditional for novice world-class output and autonomous improvement. It inspected all nine official sources after its UI seals. [Ordinary54's post-seal assessment](ordinary-cold-54/phase2-adoption-verdict.md) also retains the exact first-handoff scope, including the bookshop's local-workstation brief and the matched2→1 collection action.
+
+## Earlier independent observations: ordinary46 and daily45
 
 | Frozen input | Score | Daily adoption | World-class |
 | --- | ---: | --- | --- |
@@ -9,8 +49,9 @@
 | [Stillwork35](ordinary-cold-46/phase1-verdict-sealed.json) | 87/100 | Yes | No |
 | [MANRI refinement2](ordinary-cold-46/phase1-verdict-sealed.json) | 91/100 | Conditional | Conditional |
 | [Kanso integrated42](daily-cold-45/kanso-ui-verdict-sealed.md) | 86/100 | Yes | No |
+| [Training Atlas44](daily-cold-45/atlas-ui-verdict-sealed.md) | 88/100 | Yes | No |
 
-These UI judgments were sealed before the reviewers read the skill or earlier reviews. Ordinary46's later independent Coffee20 replay preserves all19 native fields, middle-text editing, complete browser restart and fresh native transfer; only the export timestamp changes. Its original Coffee19 score remains89. Atlas's daily45 task and the reviewers' package-level comparisons are recorded separately after completion.
+These UI judgments were sealed before the reviewers read the skill or earlier reviews. Ordinary46's later independent Coffee20 replay preserves all19 native fields, middle-text editing, complete browser restart and fresh native transfer; only the export timestamp changes. Its original Coffee19 score remains89. Atlas daily45 is sealed at88/100 with daily adoption Yes. [Daily45 package assessment](daily-cold-45/skill-adoption-verdict.md) and [ordinary46's completed assessment](ordinary-cold-46/REVIEW.md) preserve their later source comparisons.
 
 The current deductions direct the next work: Kanso's rich-paste leading empty paragraph, literal clipboard representation, enlarged sidebar and native-card reading; MANRI's offline reload; and Stillwork's first-look composition. Their frozen inputs and original judgments stay unchanged.
 

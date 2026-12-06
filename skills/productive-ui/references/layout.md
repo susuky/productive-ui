@@ -74,6 +74,8 @@ Choose a visual change from the task: an editable property should resemble the o
 
 ## Size panes from the content
 
+Size navigation from its rendered labels, with a bounded intrinsic track and wrapping where needed. Check enlarged text with the root layout dimensions unchanged as well as with browser zoom: a rem-based rail can pass a root-font check while individual enlarged labels still overflow. Measure the search field and long-contact header at that actual state; preserve the full identity through its existing details entry.
+
 Use the minimum readable list and detail widths to choose a breakpoint. If a 280 px list, a 520 px detail pane, and surrounding navigation no longer fit, switch to a list/detail route. Preserve the selected item and return location.
 
 In a flex or grid shell, give shrinking content `min-width: 0` and scrollable children `min-height: 0`. Keep scrolling on the intended region. A useful two-pane starting point is:
