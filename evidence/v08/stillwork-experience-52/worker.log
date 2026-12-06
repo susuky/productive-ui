@@ -1,0 +1,643 @@
+STILLWORK52 WORKER READY
+31:{id:1040,name:'Priya Shah',email:'priya@example.com',time:'24m',subject:'The new workspace is ready',preview:'Everything is set up for our Monday onboarding.',body:'Hi Alex,\n\nThe new workspace is ready and everyone has accepted their invitation. We are looking forward to the onboarding session on Monday.\n\nIs there anything you would like us to prepare?\n\nPriya',status:'waiting',color:'green'},
+32:{id:1039,name:'Noah Wilson',email:'noah@example.com',time:'38m',subject:'Keyboard shortcut for search',preview:'Is there a way to jump directly to search?',body:'Hi,\n\nI spend a lot of time moving between projects. Is there a keyboard shortcut to focus search from anywhere in the app?\n\nNoah',status:'open',color:'blue'},
+38:{id:1033,name:'Lucas Brown',email:'lucas@example.com',time:'3h',subject:'Thanks for sorting that out',preview:'The data looks right after the refresh.',body:'Hi Alex,\n\nThe dashboard data looks right after the refresh. Everything matches the numbers in our export now.\n\nThanks again,\nLucas',status:'open',color:'green'},
+43:{id:1,title:'A quieter workspace',body:'# The goal\n\nHelp people finish the work they opened the app to do. Give their content the clearest space on the screen.\n\n# What changes\n\nKeep the page title, search, and primary action together. Move occasional actions into the places where they belong.\n\nRemove the subtitle that repeats the title. Let alignment and spacing show what belongs together.\n\n# Everyday interactions\n\nMake common actions feel immediate. Keep drafts when people switch views. Let them undo an accidental archive.\n\nUse a visible label for an unfamiliar action. Keep keyboard focus easy to follow.\n\n# Ready to ship\n\nOpen the app at a narrow width. Create something, edit it, save it, and reopen it. Try the same task with the keyboard.\n\nThe finished screen should feel calm because every element has a job.',time:'Edited just now'},
+45:{id:3,title:'Release checklist',body:'# Before release\n\n- Open every navigation destination.\n- Complete the main task with a keyboard.\n- Save an edit and reload the page.\n- Check empty results and a long title.\n- Keep the composer visible on a small screen.\n\n# Screenshots\n\nUse the same viewport and data for the comparison.\n\n# Publish\n\nExplain the useful change in one sentence. Include a working example.',time:'Edited 1 hour ago'},
+50:const storageKey = 'productive-ui-demo-v1';
+53:try { const saved = localStorage.getItem(storageKey); if (saved) { const parsed=JSON.parse(saved); if (Array.isArray(parsed.tickets)&&Array.isArray(parsed.notes)) state=parsed; }} catch (_) {}
+84:function workspaceSnapshot(notes = savedNotes, working = state.notes, selection = selectedNote) {
+94:  try { localStorage.setItem(storageKey,JSON.stringify({...workspaceSnapshot(notes,working,selection),documentView})); return true; }
+153:    toast('Conversation remains in the form. Browser storage is unavailable.');
+156:  if(form.id==='inbox-start-form')conversationEntry=null;
+232:function render() {
+249:    const area=$('#note-body'),saved=positions.get('editor-write-'+selectedNote),reading=positions.get('editor-read-'+selectedNote);
+260:function inbox() {
+262:    '<section class="inbox-start" aria-label="New conversation"><form id="inbox-start-form" class="start-conversation"><div class="conversation-fields"><label>Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label><label class="full-field">Subject<input name="subject" placeholder="What is this about?" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="full-field">Message or call note<textarea name="body" rows="6" placeholder="Keep the client’s request and the next reply together…" required>'+esc(conversationEntry?.body||'')+'</textarea></label></div><div class="start-actions"><button type="submit" class="btn primary">Save conversation</button></div></form></section>';
+271:  if(!tickets.length)return '<div class="empty"><strong>No conversations</strong>'+(inboxQuery?'Try a different search.':inboxFilter==='archived'?'Archived messages will appear here.':'You are all caught up.')+'</div>';
+276:  if(!t)return '<div class="empty"><strong>No conversation selected</strong></div>';
+285:  const start=$('#inbox-start-form');
+319:    if(t.status==='archived'){t.status=t.archivedFrom||'open';delete t.archivedFrom;const stored=persistActivity('restore',t.id);detailOpen=false;render();$('#inbox-filter')?.focus();toast(stored?'Conversation restored.':'Conversation restored in this tab. Browser storage is unavailable.');return;}
+321:    toast(stored?'Conversation archived.':'Conversation archived in this tab. Browser storage is unavailable.','Undo',()=>{const undo=state.tickets.find(x=>x.id===undoArchive?.id);if(undo){undo.status=undoArchive.status;delete undo.archivedFrom;selectedTicket=undo.id;inboxFilter=undoArchive.filter;detailOpen=undoArchive.detail;const restored=persistActivity('restore',undo.id);render();(detailOpen&&matchMedia('(max-width:760px)').matches?$('#back-inbox'):$('[data-ticket="'+undo.id+'"]'))?.focus();toast(restored?'Conversation restored.':'Conversation restored in this tab. Browser storage is unavailable.');}undoArchive=null;});
+323:  $('#reply-text')?.addEventListener('input',e=>{fitReply();const t=ticketById();t.draft=e.target.value;$('#send-reply').disabled=!t.draft.trim();if(!persist())toast('Draft kept in this tab. Browser storage is unavailable.');});
+332:  render();toast(stored?'Reply saved.':'Reply draft kept in this tab. Browser storage is unavailable.');if(detailOpen||!matchMedia('(max-width:760px)').matches)$('#reply-text')?.focus();else $('#inbox-search')?.focus();const area=$('.thread-content');if(area)area.scrollTop=area.scrollHeight;
+335:function editor() {
+340:    '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents"><div class="notes-list-head"><label class="note-search">'+icon('search')+'<span class="visually-hidden">Search notes</span><input type="search" id="notes-search" placeholder="Search notes" value="'+esc(notesQuery)+'"></label></div>'+rows+'<p class="notes-empty" hidden>No notes found.</p></section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'</summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview" tabindex="-1"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Write':'Preview')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty"><strong>Create your first note</strong><button class="btn" id="empty-new-note">New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
+350:  $('.notes-empty').hidden=!query||count>0;
+355:  let empty=$('.editor-search-empty');
+356:  if(!empty){
+357:    empty=document.createElement('div');empty.className='editor-search-empty empty';empty.setAttribute('role','status');
+358:    $('.editor-workspace').append(empty);
+360:  empty.hidden=showSelection;
+361:  empty.textContent=count?'Choose a document from the results.':'No documents match this search.';
+371:function renderMarkdown(body) {
+396:  const area=$('#note-body'),preview=$('#document-preview'),button=$('#preview-note');
+407:  return document.body.classList.contains('mode-after')?$('.document-content'):$('#note-body:not([hidden])')||$('#document-preview');
+410:  const area=$('#note-body'),preview=$('#document-preview'),content=$('.document-content');
+421:  const area=$('#note-body'),preview=$('#document-preview'),content=$('.document-content');
+425:  // End the outgoing scroller's native keyboard animation before changing its content.
+487:  const title=$('#note-title');if(!title)return;
+521:  $$('[data-offset]').forEach(b=>b.onclick=()=>{const area=$('#note-body');const offset=Number(b.dataset.offset);const menu=b.closest('details');if(menu)menu.open=false;const actions=b.closest('.notes-data-menu');if(actions)actions.open=false;if(editorPreview){const target=$('[data-preview-offset="'+offset+'"]');target?.scrollIntoView({block:'start'});target?.focus({preventScroll:true});return;}area.focus({preventScroll:true});area.setSelectionRange(offset,offset);if(mode==='after')scrollDocumentPosition(area,offset);else{const lines=area.value.slice(0,offset).split('\n').length-1;area.scrollTop=lines*parseFloat(getComputedStyle(area).lineHeight);}});
+526:  const id=Math.max(0,...state.notes.map(n=>n.id),...savedNotes.map(n=>n.id))+1;state.notes.unshift({id,title:'Untitled',body:'',time:'Created just now'});selectedNote=id;detailOpen=true;dirtyNotes.add(id);persist();render();$('#note-title').focus();$('#note-title').select();
+534:  else{markDirty(n);toast('Document kept in this tab. Browser storage is unavailable.');}
+536:function undoEdit(field=$('#note-body')) {
+540:  $('#note-title').value=n.title;$('#note-body').value=n.body;markDirty(n);field?.focus();
+553:  downloadBackup({app:'stillwork-workspace',version:1,exportedAt:new Date().toISOString(),workspace:workspaceSnapshot()},'stillwork-workspace','Workspace exported.');
+594:    if(!persist(next.notes,next.notes,next.notes[0]?.id??null)){toast('Notes were not imported. Browser storage is unavailable.');return;}
+598:    try{localStorage.setItem(storageKey,JSON.stringify(w));}catch{toast('Workspace was not imported. Browser storage is unavailable.');return;}
+627:  $('#new-note').addEventListener('click',newNote);$('#save-note').addEventListener('click',saveNote);$('#empty-new-note')?.addEventListener('click',newNote);
+630:  $('#note-title')?.addEventListener('input',e=>{const n=noteById();if(n.title===e.target.value)return;pushHistory(n);n.title=e.target.value;markDirty(n);});
+631:  $('#note-title')?.addEventListener('blur',e=>{if(mode==='after')e.target.scrollTop=0;});
+632:  $('#note-body')?.addEventListener('input',e=>{const n=noteById();if(n.body===e.target.value)return;pushHistory(n);n.body=e.target.value;markDirty(n);});
+634:  for(const field of [$('#note-title'),$('#note-body')]) field?.addEventListener('keydown',e=>{
+637:  $$('[data-format]').forEach(b=>b.addEventListener('click',()=>{const n=noteById(),area=$('#note-body');pushHistory(n);const a=area.selectionStart,z=area.selectionEnd,selected=area.value.slice(a,z),kind=b.dataset.format;const insert=kind==='bold'?'**'+(selected||'bold text')+'**':kind==='italic'?'*'+(selected||'italic text')+'*':kind==='heading'?'\n# '+(selected||'Heading')+'\n':'\n- '+(selected||'List item');area.setRangeText(insert,a,z,'end');n.body=area.value;markDirty(n);if(document.body.classList.contains('compact-document'))$('.notes-data-menu').open=false;area.focus();}));
+699:  const previous=JSON.parse(JSON.stringify(workspaceSnapshot())),working=state.notes.map(n=>({...n})),previousScene=scene;
+708:  if(!persist(nextSaved,notes,nextSelection)){state.tickets=previous.tickets;state.notes=working;toast('Examples were kept. Browser storage is unavailable.');return;}
+717:$('#export-workspace').addEventListener('click',exportWorkspace);
+733:    const saved=localStorage.getItem(storageKey);
+737:    localStorage.setItem(storageKey,JSON.stringify(workspace));
+
+STILLWORK52 COMMAND COMPLETE
+Traceback (most recent call last):
+  File "/home/nvidia/ping/productive-ui/.artifacts/stillwork-experience-52/worker.py", line 20, in <module>
+    exec(message['code'],scope)
+  File "<string>", line 1, in <module>
+  File "inspect.py", line 1, in <module>
+    from playwright.sync_api import sync_playwright
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/sync_api/__init__.py", line 26, in <module>
+    import playwright.sync_api._generated
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 50, in <module>
+    from playwright._impl._assertions import (
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 26, in <module>
+    from playwright._impl._connection import format_call_log
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 15, in <module>
+    import asyncio
+  File "/home/nvidia/miniforge3/lib/python3.12/asyncio/__init__.py", line 8, in <module>
+    from .base_events import *
+  File "/home/nvidia/miniforge3/lib/python3.12/asyncio/base_events.py", line 39, in <module>
+    from . import coroutines
+  File "/home/nvidia/miniforge3/lib/python3.12/asyncio/coroutines.py", line 4, in <module>
+    import inspect
+  File "/home/nvidia/ping/productive-ui/.artifacts/stillwork-experience-52/inspect.py", line 1, in <module>
+    from playwright.sync_api import sync_playwright
+ImportError: cannot import name 'sync_playwright' from partially initialized module 'playwright.sync_api' (most likely due to a circular import) (/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/sync_api/__init__.py)
+{"beforeURL": "http://127.0.0.1:19544/studies/stillwork/refinement-35/demo/?scene=editor&mode=after", "state": {"tickets": [{"id": 1, "time": "Now", "status": "waiting", "color": "blue", "replies": ["已整理成可執行的三階段計畫：先把營業時間、菜單與訂位入口完成，再由店長實際更新一次內容，最後檢查開幕第二週的詢問紀錄。\n\nI will bring the mobile draft to the café on Tuesday. Please have one recent reservation and one menu change ready so we can test the complete flow with realistic details.\n\n中段補充：電話聯絡只用於當日需求，其他變更集中在原訂位紀錄中。這樣店員不必同時追蹤三個不同來源。"], "draft": "", "name": "陳初禾 / Chloé Martin", "email": "chloe.review46@example.com", "subject": "河岸咖啡館改版：雙語菜單、無障礙預約與開幕後的內容維護", "body": "我們準備在河岸新店開幕前整理網站，第一個目標是讓客人用手機在半分鐘內找到營業時間、今日供應與訂位入口。首頁可以保留空間照片，但照片不應把這三件事推到很深的位置。文字的語氣希望像店員親口介紹，不需要行銷標語堆疊。\n\nThe launch has two audiences: nearby residents who already know the old café, and visitors who only have a map link. Residents want practical changes; visitors need a quick sense of place and an easy booking path. The English page should explain the food clearly instead of translating every poetic phrase literally.\n\n接下來的內容盤點分三部分。菜單需要價格、過敏原與供應時段；空間介紹需要座位數、輪椅進入方式與是否有插座；預約說明需要最晚取消時間及大型團體的聯絡方式。每項資訊都要有一位店內負責人，避免開幕後只剩設計師知道怎麼改。\n\n【中段修訂完成：保留原文段落與後續行動 / revised in place】目前預約是寄信給店長，我們想先改成統一表單，但仍保留電話給當日臨時需求。每封確認訊息要明確寫出日期、時段與人數，並讓客人看得到修改入口；如果尚未確認，畫面就直接顯示待回覆的狀態。\n\nFor the content handoff, please prepare three ordinary editing examples: changing the holiday hours, marking one dessert as sold out, and adding a short event notice. We want to observe a staff member complete these tasks after a single demonstration. The design system can stay small as long as those tasks remain predictable.\n\n照片方面已有八張晨間室內照和四張餐點特寫，但還缺少入口外觀與夜間照明。下週二由店長補拍，先用實際尺寸標出需要的位置，不使用與空間不符的替代照片。色彩可以偏向木頭與河水，但文字對比要在午後陽光下仍然清楚。\n\n最後，開幕後的第二週要回頭看訂位完成率與來電問題。若大量客人找不到停車方式，就把這件事放到訂位確認旁，而不是再新增一個很少人看的說明頁。Decision record: the smallest useful release is the one the café can keep correct every week.", "preview": "我們準備在河岸新店開幕前整理網站，第一個目標是讓客人用手機在半分鐘內找到營業時間、今日供應與訂位入口。首頁可以保留空間照片，但照片不應把這三件事推到很深的位置。文字的語氣希望像店員親口介紹，不需要行銷標語堆疊。\n\nThe launch has two audiences: nearby residents who already know the old café, and visitors who only have a map link. Residents want practical changes; visitors need a quick sense of place and an easy booking path. The English page should explain the food clearly instead of translating every poetic phrase literally.\n\n接下來的內容盤點分三部分。菜單需要價格、過敏原與供應時段；空間介紹需要座位數、輪椅進入方式與是否有插座；預約說明需要最晚取消時間及大型團體的聯絡方式。每項資訊都要有一位店內負責人，避免開幕後只剩設計師知道怎麼改。\n\n【中段修訂完成：保留原文段落與後續行動 / revised in place】目前預約是寄信給店長，我們想先改成統一表單，但仍保留電話給當日臨時需求。每封確認訊息要明確寫出日期、時段與人數，並讓客人看得到修改入口；如果尚未確認，畫面就直接顯示待回覆的狀態。\n\nFor the content handoff, please prepare three ordinary editing examples: changing the holiday hours, marking one dessert as sold out, and adding a short event notice. We want to observe a staff member complete these tasks after a single demonstration. The design system can stay small as long as those tasks remain predictable.\n\n照片方面已有八張晨間室內照和四張餐點特寫，但還缺少入口外觀與夜間照明。下週二由店長補拍，先用實際尺寸標出需要的位置，不使用與空間不符的替代照片。色彩可以偏向木頭與河水，但文字對比要在午後陽光下仍然清楚。\n\n最後，開幕後的第二週要回頭看訂位完成率與來電問題。若大量客人找不到停車方式，就把這件事放到訂位確認旁，而不是再新增一個很少人看的說明頁。Decision record: the smallest useful release is the one the café can keep correct every week."}], "notes": [{"id": 1, "title": "河岸咖啡館・開幕內容交接 / Riverside café operating notes", "body": "我們準備在河岸新店開幕前整理網站，第一個目標是讓客人用手機在半分鐘內找到營業時間、今日供應與訂位入口。首頁可以保留空間照片，但照片不應把這三件事推到很深的位置。文字的語氣希望像店員親口介紹，不需要行銷標語堆疊。\n\nThe launch has two audiences: nearby residents who already know the old café, and visitors who only have a map link. Residents want practical changes; visitors need a quick sense of place and an easy booking path. The English page should explain the food clearly instead of translating every poetic phrase literally.\n\n接下來的內容盤點分三部分。菜單需要價格、過敏原與供應時段；空間介紹需要座位數、輪椅進入方式與是否有插座；預約說明需要最晚取消時間及大型團體的聯絡方式。每項資訊都要有一位店內負責人，避免開幕後只剩設計師知道怎麼改。\n\n【中段修訂完成：保留原文段落與後續行動 / revised in place】目前預約是寄信給店長，我們想先改成統一表單，但仍保留電話給當日臨時需求。每封確認訊息要明確寫出日期、時段與人數，並讓客人看得到修改入口；如果尚未確認，畫面就直接顯示待回覆的狀態。\n\nFor the content handoff, please prepare three ordinary editing examples: changing the holiday hours, marking one dessert as sold out, and adding a short event notice. We want to observe a staff member complete these tasks after a single demonstration. The design system can stay small as long as those tasks remain predictable.\n\n照片方面已有八張晨間室內照和四張餐點特寫，但還缺少入口外觀與夜間照明。下週二由店長補拍，先用實際尺寸標出需要的位置，不使用與空間不符的替代照片。色彩可以偏向木頭與河水，但文字對比要在午後陽光下仍然清楚。\n\n最後，開幕後的第二週要回頭看訂位完成率與來電問題。若大量客人找不到停車方式，就把這件事放到訂位確認旁，而不是再新增一個很少人看的說明頁。Decision record: the smallest useful release is the one the café can keep correct every week.\n\n實作順序：週一確認資料、週二現場測試、週三完成雙語校稿。每個步驟結束都留下可供店員直接使用的結果。", "time": "Edited just now"}], "noteDrafts": [], "noteOrder": [1], "selectedNote": 1, "activity": [{"id": 1796538633461, "kind": "conversation", "recordId": 1, "at": "2026-12-06T06:30:33.461Z"}, {"id": 1796538796388, "kind": "edit", "recordId": 1, "at": "2026-12-06T06:33:16.388Z"}, {"id": 1796538796438, "kind": "reply", "recordId": 1, "at": "2026-12-06T06:33:16.438Z"}, {"id": 1796538918382, "kind": "document", "recordId": 1, "at": "2026-12-06T06:35:18.382Z"}, {"id": 1796538918415, "kind": "document", "recordId": 1, "at": "2026-12-06T06:35:18.415Z"}]}}
+STILLWORK52 COMMAND COMPLETE
+{"directions": ["a", "b"], "commonBehavior": "same native model and persistence; new first-entry form layout and document-start button", "candidate": "direction-a"}
+STILLWORK52 COMMAND COMPLETE
+DIRECTION A CAPTURED
+DIRECTION B CAPTURED
+REFERENCE linear-inbox CAPTURED
+REFERENCE notion-editor CAPTURED
+STILLWORK52 COMMAND COMPLETE
+['export-diagram.mjs', 'measure-workspace.mjs', 'watch-interface.mjs', 'read-diagram-native.mjs', 'text-enlargement.test.mjs', 'audit-interface.mjs', 'select-design.mjs', 'audit-page.mjs', 'text-enlargement.mjs', 'live-source.mjs', 'capture-design.mjs']
+{
+  "name": "陳初禾 / Chloé Martin",
+  "email": "chloe.review46@example.com",
+  "subject": "河岸咖啡館改版：雙語菜單、無障礙預約與開幕後的內容維護",
+  "message": "我們準備在河岸新店開幕前整理網站，第一個目標是讓客人用手機在半分鐘內找到營業時間、今日供應與訂位入口。首頁可以保留空間照片，但照片不應把這三件事推到很深的位置。文字的語氣希望像店員親口介紹，不需要行銷標語堆疊。\n\nThe launch has two audiences: nearby residents who already know the old café, and visitors who only have a map link. Residents want practical changes; visitors need a quick sense of place and an easy booking path. The English page should explain the food clearly instead of translating every poetic phrase literally.\n\n接下來的內容盤點分三部分。菜單需要價格、過敏原與供應時段；空間介紹需要座位數、輪椅進入方式與是否有插座；預約說明需要最晚取消時間及大型團體的聯絡方式。每項資訊都要有一位店內負責人，避免開幕後只剩設計師知道怎麼改。\n\n【中段待修訂】目前預約是寄信給店長，我們想先改成統一表單，但仍保留電話給當日臨時需求。每封確認訊息要明確寫出日期、時段與人數，並讓客人看得到修改入口；如果尚未確認，畫面就直接顯示待回覆的狀態。\n\nFor the content handoff, please prepare three ordinary editing examples: changing the holiday hours, marking one dessert as sold out, and adding a short event notice. We want to observe a staff member complete these tasks after a single demonstration. The design system can stay small as long as those tasks remain predictable.\n\n照片方面已有八張晨間室內照和四張餐點特寫，但還缺少入口外觀與夜間照明。下週二由店長補拍，先用實際尺寸標出需要的位置，不使用與空間不符的替代照片。色彩可以偏向木頭與河水，但文字對比要在午後陽光下仍然清楚。\n\n最後，開幕後的第二週要回頭看訂位完成率與來電問題。若大量客人找不到停車方式，就把這件事放到訂位確認旁，而不是再新增一個很少人看的說明頁。Decision record: the smallest useful release is the one the café can keep correct every week.",
+  "reply": "已整理成可執行的三階段計畫：先把營業時間、菜單與訂位入口完成，再由店長實際更新一次內容，最後檢查開幕第二週的詢問紀錄。\n\nI will bring the mobile draft to the café on Tuesday. Please have one recent reservation and one menu change ready so we can test the complete flow with realistic details.\n\n中段補充：電話聯絡只用於當日需求，其他變更集中在原訂位紀錄中。這樣店員不必同時追蹤三個不同來源。",
+  "document_title": "河岸咖啡館・開幕內容交接 / Riverside café operating notes",
+  "document_body": "我們準備在河岸新店開幕前整理網站，第一個目標是讓客人用手機在半分鐘內找到營業時間、今日供應與訂位入口。首頁可以保留空間照片，但照片不應把這三件事推到很深的位置。文字的語氣希望像店員親口介紹，不需要行銷標語堆疊。\n\nThe launch has two audiences: nearby residents who already know the old café, and visitors who only have a map link. Residents want practical changes; visitors need a quick sense of place and an easy booking path. The English page should explain the food clearly instead of translating every poetic phrase literally.\n\n接下來的內容盤點分三部分。菜單需要價格、過敏原與供應時段；空間介紹需要座位數、輪椅進入方式與是否有插座；預約說明需要最晚取消時間及大型團體的聯絡方式。每項資訊都要有一位店內負責人，避免開幕後只剩設計師知道怎麼改。\n\n【中段待修訂】目前預約是寄信給店長，我們想先改成統一表單，但仍保留電話給當日臨時需求。每封確認訊息要明確寫出日期、時段與人數，並讓客人看得到修改入口；如果尚未確認，畫面就直接顯示待回覆的狀態。\n\nFor the content handoff, please prepare three ordinary editing examples: changing the holiday hours, marking one dessert as sold out, and adding a short event notice. We want to observe a staff member complete these tasks after a single demonstration. The design system can stay small as long as those tasks remain predictable.\n\n照片方面已有八張晨間室內照和四張餐點特寫，但還缺少入口外觀與夜間照明。下週二由店長補拍，先用實際尺寸標出需要的位置，不使用與空間不符的替代照片。色彩可以偏向木頭與河水，但文字對比要在午後陽光下仍然清楚。\n\n最後，開幕後的第二週要回頭看訂位完成率與來電問題。若大量客人找不到停車方式，就把這件事放到訂位確認旁，而不是再新增一個很少人看的說明頁。Decision record: the smallest useful release is the one the café can keep correct every week.\n\n實作順序：週一確認資料、週二現場測試、週三完成雙語校稿。每個步驟結束都留下可供店員直接使用的結果。"
+}
+(() => {
+'use strict';
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icons = {
+inbox:'M4 4h16v16H4z M4 13h5l2 3h2l2-3h5',
+note:'M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h5',
+chart:'M4 3v17h17 M8 16v-5 M13 16V7 M18 16v-9',
+search:'m21 21-5-5 M18 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0',
+archive:'M4 4h16v5H4z M6 9v11h12V9 M10 13h4',
+arrow:'m10 5-7 7 7 7 M3 12h18',
+send:'m3 3 19 9-19 9 4-9-4-9 M7 12h15',
+plus:'M12 5v14 M5 12h14',
+check:'m5 12 4 4L19 6',
+file:'M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h5',
+chevron:'m8 4 8 8-8 8',
+more:'M4 12h.01 M12 12h.01 M20 12h.01',
+undo:'M4 9h10a6 6 0 0 1 0 12 M4 9l5-5 M4 9l5 5',
+grid:'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z',
+filter:'M3 5h18 M6 12h12 M9 19h6',
+clock:'M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
+download:'M12 3v12 m-5-5 5 5 5-5 M4 16v5h16v-5',
+bolt:'m13 2-8 12h6l-1 8 9-13h-6z',
+list:'M8 6h12 M8 12h12 M8 18h12 M3 6h1 M3 12h1 M3 18h1'
+};
+const icon = name => '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[name]+'"/></svg>';
+const seedTickets = [
+{id:1042,name:'Maya Chen',email:'maya@example.com',time:'3m',subject:'Can we move the launch date?',preview:'The team would love a few extra days to review.',body:'Hi Alex,\n\nWe finished the first round of testing. The workspace feels great, and the team would love a few extra days to review the import flow.\n\nCould we move the launch from Thursday to Monday? That would give us time to check the last few edge cases together.\n\nThanks,\nMaya',status:'open',color:'purple'},
+{id:1041,name:'Leo Martin',email:'leo@example.com',time:'12m',subject:'A quick question about exports',preview:'Does the CSV include archived records too?',body:'Hi Alex,\n\nI am putting together our monthly report. Does the CSV export include archived records, or just the items in the current view?\n\nI need both for the finance team.\n\nThanks,\nLeo',status:'open',color:'orange'},
+{id:1040,name:'Priya Shah',email:'priya@example.com',time:'24m',subject:'The new workspace is ready',preview:'Everything is set up for our Monday onboarding.',body:'Hi Alex,\n\nThe new workspace is ready and everyone has accepted their invitation. We are looking forward to the onboarding session on Monday.\n\nIs there anything you would like us to prepare?\n\nPriya',status:'waiting',color:'green'},
+{id:1039,name:'Noah Wilson',email:'noah@example.com',time:'38m',subject:'Keyboard shortcut for search',preview:'Is there a way to jump directly to search?',body:'Hi,\n\nI spend a lot of time moving between projects. Is there a keyboard shortcut to focus search from anywhere in the app?\n\nNoah',status:'open',color:'blue'},
+{id:1038,name:'Sofia Rossi',email:'sofia@example.com',time:'51m',subject:'Invoice details for November',preview:'Could you update the billing contact?',body:'Hi Alex,\n\nCould you update the billing contact for the November invoice? We now use accounts@example.com for all invoices.\n\nThank you,\nSofia',status:'waiting',color:'purple'},
+{id:1037,name:'Ethan Park',email:'ethan@example.com',time:'1h',subject:'Import finished successfully',preview:'All 240 records came through. Thank you!',body:'Hi Alex,\n\nThe import finished and all 240 records came through with their attachments. Thank you for the quick help yesterday.\n\nEthan',status:'open',color:'green'},
+{id:1036,name:'Amara Okafor',email:'amara@example.com',time:'1h',subject:'Feedback on the mobile view',preview:'The message composer is much easier to find.',body:'Hi,\n\nI tried the new mobile layout this morning. The message composer is much easier to find now. It would be useful to keep my draft when I switch tickets.\n\nAmara',status:'open',color:'orange'},
+{id:1035,name:'Oliver Lee',email:'oliver@example.com',time:'2h',subject:'Sharing a saved report',preview:'Can I send the same view to the whole team?',body:'Hi Alex,\n\nI have a saved report with a few custom filters. Can I share that exact view with the rest of the team?\n\nOliver',status:'waiting',color:'blue'},
+{id:1034,name:'Isabella Garcia',email:'isabella@example.com',time:'2h',subject:'A small change to our plan',preview:'We would like to add two more seats.',body:'Hello,\n\nWe have two new teammates joining next week and would like to add two seats to our current plan. What is the easiest way to do that?\n\nIsabella',status:'open',color:'purple'},
+{id:1033,name:'Lucas Brown',email:'lucas@example.com',time:'3h',subject:'Thanks for sorting that out',preview:'The data looks right after the refresh.',body:'Hi Alex,\n\nThe dashboard data looks right after the refresh. Everything matches the numbers in our export now.\n\nThanks again,\nLucas',status:'open',color:'green'},
+{id:1032,name:'Ava Thompson',email:'ava@example.com',time:'3h',subject:'Setting up our first project',preview:'We have a few
+STILLWORK52 COMMAND COMPLETE
+{"text": "before-reading-2x", "factor": 2, "includesHTML": true, "elementCount": 164, "connectedCount": 164, "disconnectedCount": 0, "addedCount": 0, "fontMismatchCount": 0, "numericLineHeightMismatchCount": 0, "appearanceMismatchCount": 0, "complete": true}
+{"text": "direction-a-reading-2x", "factor": 2, "includesHTML": true, "elementCount": 165, "connectedCount": 165, "disconnectedCount": 0, "addedCount": 0, "fontMismatchCount": 0, "numericLineHeightMismatchCount": 0, "appearanceMismatchCount": 0, "complete": true}
+{"text": "direction-b-reading-2x", "factor": 2, "includesHTML": true, "elementCount": 165, "connectedCount": 165, "disconnectedCount": 0, "addedCount": 0, "fontMismatchCount": 0, "numericLineHeightMismatchCount": 0, "appearanceMismatchCount": 0, "complete": true}
+RESPONSIVE FIRST PASS COMPLETE
+{"text": "direction-a-empty-conversation-2x", "factor": 2, "includesHTML": true, "elementCount": 112, "connectedCount": 112, "disconnectedCount": 0, "addedCount": 0, "fontMismatchCount": 0, "numericLineHeightMismatchCount": 0, "appearanceMismatchCount": 0, "complete": true}
+FIRST ACTIONS A COMPLETE
+{"text": "direction-b-empty-conversation-2x", "factor": 2, "includesHTML": true, "elementCount": 112, "connectedCount": 112, "disconnectedCount": 0, "addedCount": 0, "fontMismatchCount": 0, "numericLineHeightMismatchCount": 0, "appearanceMismatchCount": 0, "complete": true}
+FIRST ACTIONS B COMPLETE
+DIRECTIONS FIRST ACTIONS COMPLETE
+STILLWORK52 COMMAND COMPLETE
+NODE /home/nvidia/.nvm/versions/node/v24.15.0/bin/node
+AXE [('node_modules/axe-core/axe.min.js', True), ('node_modules/@axe-core/playwright/package.json', True)]
+COMPUTED {'root': '14px', 'skip': [{'html': '<a class="skip-link" href="#workspace">Skip to workspace</a>', 'rect': {'x': 14, 'y': -60, 'width': 152.078125, 'height': 41, 'top': -60, 'right': 166.078125, 'bottom': -19, 'left': 14}}]}
+demo.css ['.skip-link{position:fixed;top:-60px;left:14px;background:#172033;color:white;padding:10px 18px;z-index:50}', '.skip-link:focus{top:10px}']
+finish.css []
+v08.css []
+WATCHER 3169406
+STILLWORK52 COMMAND COMPLETE
+{"event":"watching","paths":["/home/nvidia/ping/productive-ui/docs/studies/stillwork/refinement-36/demo/experience.css"],"command":["/home/nvidia/.nvm/versions/node/v24.15.0/bin/node","/home/nvidia/ping/productive-ui/skills/productive-ui/scripts/audit-page.mjs","http://127.0.0.1:19544/studies/stillwork/refinement-36/demo/","--axe","--ready","#inbox-start-form","--out","/home/nvidia/ping/productive-ui/evidence/v08/stillwork-experience-52/watcher-audit.json"]}
+{"event":"audit-start","run":1,"changed":["initial"],"startedAt":"2026-12-06T07:51:26.448Z"}
+{"event":"audit-complete","run":1,"exitCode":2,"signal":null,"completedAt":"2026-12-06T07:51:27.500Z"}
+
+{
+  "executionSuccessful": true,
+  "url": "http://127.0.0.1:19544/studies/stillwork/refinement-36/demo/?scene=inbox&mode=after",
+  "textScale": 1,
+  "textMeasurements": [],
+  "afterClick": null,
+  "independentAudit": {
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "testRunner": {
+      "name": "axe"
+    },
+    "testEnvironment": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+      "windowWidth": 1440,
+      "windowHeight": 900,
+      "orientationAngle": 0,
+      "orientationType": "landscape-primary"
+    },
+    "timestamp": "2026-12-06T07:51:27.132Z",
+    "url": "http://127.0.0.1:19544/studies/stillwork/refinement-36/demo/?scene=inbox&mode=after",
+    "toolOptions": {
+      "reporter": "v1"
+    },
+    "inapplicable": [
+      {
+        "id": "accesskeys",
+        "impact": null,
+        "tags": [
+          "cat.keyboard",
+          "best-practice"
+        ],
+        "description": "Ensure every accesskey attribute value is unique",
+        "help": "accesskey attribute value should be unique",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/accesskeys?application=playwright",
+        "nodes": []
+      },
+      {
+        "id": "area-alt",
+        "impact": null,
+        "tags": [
+          "cat.text-alternatives",
+          "wcag2a",
+          "wcag244",
+          "wcag412",
+          "section508",
+          "section508.22.a",
+          "TTv5",
+          "TT6.a",
+          "EN-301-549",
+          "EN-9.2.4.4",
+          "EN-9.4.1.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-1.1.2"
+        ],
+        "description": "Ensure <area> elements of image maps have alternative text",
+        "help": "Active <area> elements must have alternative text",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/area-alt?application=playwright",
+        "nodes": []
+      },
+      {
+        "id": "aria-braille-equivalent",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "EN-301-549",
+          "EN-9.4.1.2"
+        ],
+        "description": "Ensure aria-braillelabel and aria-brailleroledescription have a non-braille equivalent",
+        "help": "aria-braille attributes must have a non-braille equivalent",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-braille-equivalent?application=playwright",
+        "nodes": []
+      },
+      {
+        "id": "aria-command-name",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "TTv5",
+          "TT6.a",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-11.9.1"
+        ],
+        "description": "Ensure every ARIA button, link and menuitem has an accessible name",
+        "help": "ARIA commands must have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-command-name?application=playwright",
+        "nodes": []
+      },
+      {
+        "id": "aria-deprecated-role",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "RGAAv4",
+          "RGAA-7.1.1"
+        ],
+        "description": "Ensure elements do not use deprecated roles",
+        "help": "Deprecated ARIA roles must not be used",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-deprecated-role?application=playwright",
+        "nodes": []
+      },
+      {
+        "id": "aria-dialog-name",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "best-practice"
+        ],
+        "description": "Ensure every ARIA dialog and alertdialog node has an accessible name",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-dialog-name?application=playwright",
+        "nodes": []
+      },
+      {
+        "id": "aria-input-field-name",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "TTv5",
+          "TT5.c",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-11.1.1"
+        ],
+        "description": "Ensure every ARIA input field has an accessible name",
+        "help": "ARIA input fields must have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-input-field-name?application=playwright",
+        "nodes": []
+      },
+      {
+        "id": "aria-meter-name",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag111",
+          "EN-301-549",
+          "EN-9.1.1.1",
+          "RGAAv4",
+          "RGAA-11.1.1"
+        ],
+        "description": "Ensure every ARIA meter node has an accessible name",
+        "help": "ARIA meter nodes must have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-meter-name?application=playwright",
+        "nodes": []
+      },
+      {
+        "id": "aria-progressbar-name",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag111",
+          "EN-301-549",
+          "EN-9.1.1.1",
+          "RGAAv4",
+          "RGAA-11.1.1"
+        ],
+        "description": "Ensure every ARIA progressbar node has an accessible name",
+        "help": "ARIA progressbar nodes must have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-progressbar-name?application=playwright",
+        "nodes": []
+      },
+      {
+        "id": "aria-required-attr",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "RGAAv4",
+          "RGAA-7.1.1"
+        ],
+        "description": "Ensure elements with ARIA roles have all required ARIA attributes",
+        "help": "Required ARIA attributes must be provided",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-attr?application=playwright",
+        "nodes": []
+      },
+      {
+        "id": "aria-required-children",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag131",
+          "EN-301-549",
+          "EN-9.1.3.1",
+          "RGAAv4",
+          "RGAA-9.3.1"
+        ],
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodes": []
+      },
+      {
+        "id": "aria-required-parent",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag131",
+          "EN-301-549",
+          "EN-9.1.3.1",
+          "RGAAv4",
+          "RGAA-9.3.1"
+        ],
+        "description": "Ensure elements with an ARIA role that require parent roles are contained by them",
+        "help": "Certain ARIA roles must be contained by particular parents",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-parent?application=playwright",
+        "nodes": []
+      },
+      {
+        "id": "aria-roles",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "RGAAv4",
+          "RGAA-7.1.1"
+        ],
+        "description": "Ensure all elements with a role attribute use a valid value",
+        "help": "ARIA roles used must conform to valid values",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-roles?application=playwright",
+        "nodes": []
+      },
+      {
+        "id": "aria-tab-name",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "TTv5",
+          "TT5.c",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-7.1.1"
+        ],
+        "description": "Ensure every ARIA tab node has an accessible name",
+        "help": "ARIA tab nodes must have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-tab-name?application=playwright",
+        "nodes": []
+      },
+      {
+        "id": "aria-text",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "best-practice"
+        ],
+        "description": "Ensure role=\"text\" is used on elements with no focusable descendants",
+        "help": "\"role=text\" should have no focusable descendants",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-text?application=playwright",
+        "nodes": []
+      },
+      {
+        "id": "aria-toggle-field-name",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "TTv5",
+          "TT5.c",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-7.1.1"
+        ],
+        "description": "Ensure every ARIA toggle field has an accessible name",
+        "help": "ARIA toggle fields must have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-toggle-field-name?application=playwright",
+        "nodes": []
+      },
+      {
+        "id": "aria-tooltip-name",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "EN-301-549",
+          "EN-9.4.1.2"
+        ],
+        "description": "Ensure every ARIA tooltip node has an accessible name",
+        "help": "ARIA tooltip nodes must have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-tooltip-name?application=playwright",
+        "nodes
+CORRECTED RAIL AND SKIP LINK
+STILLWORK52 COMMAND COMPLETE
+{"findings": [{"rule": "small-text", "selector": "#inbox-start-form > div:nth-of-type(1) > label:nth-of-type(1)", "kind": "text", "fontSizePx": 11.375, "targetPx": 12, "text": "Subject"}, {"rule": "small-text", "selector": "#inbox-start-form > div:nth-of-type(1) > label:nth-of-type(2)", "kind": "text", "fontSizePx": 11.375, "targetPx": 12, "text": "Name"}, {"rule": "small-text", "selector": "#inbox-start-form > div:nth-of-type(1) > label:nth-of-type(3)", "kind": "text", "fontSizePx": 11.375, "targetPx": 12, "text": "Email"}, {"rule": "small-text", "selector": "#inbox-start-form > div:nth-of-type(1) > label:nth-of-type(4)", "kind": "text", "fontSizePx": 11.375, "targetPx": 12, "text": "Message or call note"}, {"rule": "axe:label-content-name-mismatch", "engine": {"name": "axe-core", "version": "4.14.1"}, "impact": "serious", "message": "Elements must have their visible text as part of their accessible name", "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright", "target": [".wordmark"], "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"}], "axe": [["label-content-name-mismatch", 1]]}
+PREVIEW FORMAT [{'label': 'Insert heading', 'disabled': True}, {'label': 'Make selection bold', 'disabled': True}, {'label': 'Make selection italic', 'disabled': True}, {'label': 'Insert list', 'disabled': True}]
+WRITE ACTION True note-body
+READ ACTION False document-preview
+STILLWORK52 COMMAND COMPLETE
+['<a aria-label="Stillwork workspace" class="wordmark" href="./"><span class="brand-mark" aria-hidden="true">S</span><span class="wordmark-label">Stillwork</span></a>']
+SAVED FIRST ACTION Document is saved.
+STILLWORK52 COMMAND COMPLETE
+READING AND AUDIT FIXES WRITTEN
+STILLWORK52 COMMAND COMPLETE
+AUDIT [{'rule': 'axe:label-content-name-mismatch', 'engine': {'name': 'axe-core', 'version': '4.14.1'}, 'impact': 'serious', 'message': 'Elements must have their visible text as part of their accessible name', 'helpUrl': 'https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright', 'target': ['.wordmark'], 'failureSummary': 'Fix any of the following:\n  Text inside the element is not included in the accessible name'}]
+AXE NODE [{"any": [{"id": "label-content-name-mismatch", "data": null, "relatedNodes": [], "impact": "serious", "message": "Text inside the element is not included in the accessible name"}], "all": [], "none": [], "impact": "serious", "html": "<a aria-label=\"Stillwork workspace\" class=\"wordmark\" href=\"./\"><span class=\"brand-mark\" aria-hidden=\"true\">S</span><span class=\"wordmark-label\">Stillwork</span></a>", "target": [".wordmark"], "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"}]
+WORDMARK S
+Stillwork - link "Stillwork workspace":
+  - /url: ./
+  - text: Stillwork
+STILLWORK52 COMMAND COMPLETE
+REFINED READING False Edit True True
+{"text": "direction-a-refined-reading-2x", "factor": 2, "includesHTML": true, "elementCount": 164, "connectedCount": 164, "disconnectedCount": 0, "addedCount": 0, "fontMismatchCount": 0, "numericLineHeightMismatchCount": 0, "appearanceMismatchCount": 0, "complete": true}
+RAIL RECT {'x': 0, 'y': 0, 'width': 340, 'height': 1000} {'x': 16, 'y': 28, 'width': 307, 'height': 47.046875}
+REFINED VISUAL READY
+STILLWORK52 COMMAND COMPLETE
+AUDIT empty-desktop rendered [] axe [('label-content-name-mismatch', 1)]
+{"text": "after-empty-conversation-2x", "factor": 2, "includesHTML": true, "elementCount": 113, "connectedCount": 113, "disconnectedCount": 0, "addedCount": 0, "fontMismatchCount": 0, "numericLineHeightMismatchCount": 0, "appearanceMismatchCount": 0, "complete": true}
+CHECK conversation-authored-fields differences 0
+CHECK conversation-middle-edit-full-input differences 0
+CHECK conversation-middle-stored differences 0
+CHECK reply-full-stored differences 0
+CHECK conversation-identifiers differences 0
+CHECK document-authored-fields differences 0
+CHECK document-middle-edit-full-input differences 0
+CHECK document-undo-full-input differences 0
+CHECK undo-clears-draft differences 0
+CHECK document-middle-redo-full-input differences 0
+CHECK all-seven-authored-values differences 0
+CHECK search-preserves-full-document differences 0
+AUDIT active-reading-desktop rendered [('text-contrast', '#preview-note')] axe [('color-contrast', 1), ('label-content-name-mismatch', 1)]
+AUDIT active-writing-desktop rendered [] axe [('label-content-name-mismatch', 1)]
+AUTHOR WORKFLOW PART ONE COMPLETE
+STILLWORK52 COMMAND COMPLETE
+demo.js ['    \'<div class="editor-workspace \'+(detailOpen?\'mobile-detail\':\'\')+\'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents"><div class="notes-list-head"><label class="note-search">\'+icon(\'search\')+\'<span class="visually-hidden">Search notes</span><input type="search" id="notes-search" placeholder="Search notes" value="\'+esc(notesQuery)+\'"></label></div>\'+rows+\'<p class="notes-empty" hidden>No notes found.</p></section><section class="editor-panel" aria-label="Document editor">\'+(n?\'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">\'+icon(\'arrow\')+\'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">\'+icon(\'list\')+\'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">\'+icon(\'undo\')+\'</button><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">\'+icon(\'list\')+\'</summary><div class="outline-menu-items">\'+outline(n.body)+\'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">\'+esc(n.title)+\'</textarea><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"\'+(editorPreview?\' hidden\':\'\')+\' spellcheck="false" placeholder="Start writing…">\'+esc(n.body)+\'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview" tabindex="-1"\'+(editorPreview?\'\':\' hidden\')+\'>\'+renderMarkdown(n.body)+\'</article></div><div class="document-status"><span id="word-count">\'+words(n.body)+\' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="\'+editorPreview+\'">\'+(editorPreview?\'Edit\':\'Preview\')+\'</button><span class="\'+(dirtyNotes.has(n.id)?\'\':\'saved\')+\'" id="save-state">\'+(dirtyNotes.has(n.id)?\'Unsaved changes\':\'Saved\')+\'</span></div>\':\'<div class="empty document-start"><button class="btn" id="empty-new-note"><span class="start-document-plus" aria-hidden="true">+</span>New document</button></div>\')+\'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">\'+outline(n?.body||\'\')+\'</div></aside></div>\';', "  const area=$('#note-body'),preview=$('#document-preview'),button=$('#preview-note');", "  const preview=$('#preview-note'),words=$('#word-count'),saved=$('#save-state');", "  $('#preview-note')?.addEventListener('click',toggleEditorPreview);"]
+demo.css ['.wordmark{font-size:18px;font-weight:750;letter-spacing:-.7px;text-decoration:none;display:flex;align-items:center;gap:8px}', '.wordmark-light{color:#8c95a2;margin-left:-7px;font-weight:500}', '.wordmark{font-size:16px;margin-right:auto}']
+finish.css ['.mode-after .wordmark-light{color:#60725c}', '.document-status .preview-toggle{margin-left:auto;border:1px solid #bdcdb0;border-radius:4px;background:#f8fbf1;color:#3c5b2c;font-family:inherit;font-size:11px;font-weight:600;line-height:1.3;min-height:30px;padding:5px 10px;cursor:pointer}', '.document-status .preview-toggle[aria-pressed=true]{color:#fff;background:#2e5631;border-color:#2e5631}', '@media(max-width:760px){.mode-after .app-sidebar{display:none}.mode-after .workspace-heading{height:54px;padding-inline:17px}.mode-after .workspace-heading h1{font-size:18px}.mode-after .heading-count{font-size:11px}.mode-after .heading-actions .btn{min-height:40px;padding-inline:9px}.mode-after .inbox-workspace,.mode-after .editor-workspace{display:flex}.mode-after .list-top{min-height:52px;padding-inline:18px;gap:12px}.mode-after .list-top select{font-size:12px;min-height:44px}.mode-after .search input{font-size:14px}.mode-after .ticket{min-height:95px;padding:13px 18px}.mode-after .ticket-name{font-size:14px}.mode-after .ticket-subject{font-size:13px}.mode-after .ticket-top{margin-bottom:7px}.mode-after .ticket-time{font-size:11px}.mode-after .ticket-preview{font-size:12px}.mode-after .thread-top{min-height:58px;padding:7px 12px;gap:6px}.mode-after .thread-person strong{font-size:13px}.mode-after .thread-person small{font-size:12px}.mode-after .thread-content{padding:24px 22px 14px}.mode-after .thread-content h2{font-size:25px;letter-spacing:-.7px}.mode-after .thread-meta{margin-bottom:24px}.mode-after .message{font-size:15px;line-height:1.8}.mode-after .reply-box{padding:13px 20px}.mode-after .reply-box textarea{font-size:16px;min-height:58px}.mode-after .reply-box .btn{min-height:44px}.mode-after .document-tools{height:50px;padding-inline:6px;gap:1px}.mode-after .document-tools .icon-btn,.mode-after .outline-menu summary{min-width:44px;min-height:44px}.mode-after .document-tools .separator{margin-inline:1px}.mode-after .note-row{padding:20px 20px;min-height:111px}.mode-after .note-row strong{font-size:16px}.mode-after .note-row small{font-size:11px}.mode-after .note-row p{font-size:13px}.mode-after .document-content{padding:27px 23px 14px}.mode-after .document-title{font-size:29px;letter-spacing:-1px;margin-bottom:24px}.mode-after .document-text,.mode-after .document-preview{font-size:17px;line-height:1.8}.mode-after .document-status{padding:5px 13px;min-height:48px;font-size:10px;gap:8px}.document-status .preview-toggle{min-height:44px;font-size:11px;padding:5px 9px}.mode-after .analytics-workspace{padding:23px 18px}.mode-after .metric-grid{grid-template-columns:1fr 1fr;gap:16px;padding-bottom:22px;margin-bottom:21px}.mode-after .metric{border:0;padding:0}.mode-after .metric-label{font-size:12px;margin-bottom:9px}.mode-after .metric-value{font-size:35px;letter-spacing:-1.3px}.mode-after .metric-value small{font-size:12px;margin:4px 0 0;display:block}.mode-after .metric-note{font-size:12px;margin-top:9px;line-height:1.5}.mode-after .metric:last-child{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap;grid-column:1/-1}.mode-after .metric:last-child .metric-label{margin:0}.mode-after .metric:last-child .metric-value{font-size:20px;letter-spacing:-.4px}.mode-after .metric:last-child .metric-value small{display:inline;margin-left:4px}.mode-after .metric:last-child .metric-note{margin:0}.mode-after .chart-head{padding:17px 15px 0;gap:8px}.mode-after .chart-head h2{font-size:14px}.mode-after .chart-head small{font-size:12px}.mode-after .chart-area{height:205px;padding:10px 6px 0}.mode-after .chart-foot{padding:0 15px 16px;font-size:12px}.mode-after th,.mode-after td{font-size:13px;padding:12px 10px}.mode-after .data-head h2{font-size:14px}.mode-after .data-head small{font-size:12px}.mode-after .view-tabs button{min-height:38px;padding-inline:9px}.mode-after .select-control{min-height:40px}.mode-after .icon-btn,.mode-after .mobile-back{min-height:44px;min-width:44px}}']
+v08.css ['.mode-after .document-status .preview-toggle[aria-pressed=true]{background:#e2e9f6;color:#345b99}', '.wordmark-label{display:inline-flex;align-items:baseline;gap:7px}', '  .demo-bar .wordmark{flex:none;margin:0;gap:0}', '  .demo-bar .wordmark-label{display:none}', '.demo-bar .wordmark,.demo-bar .scenes{min-width:0;margin:0}', '.mode-after .notes-data-menu .preview-toggle{margin:0;border:0;background:none;border-radius:3px;font:inherit;text-align:left}', '.mode-after .notes-data-menu .preview-toggle[aria-pressed=true]{background:#e1eaf8;color:#243e65}', ' .demo-bar .wordmark-label{display:none}', ' .demo-bar .wordmark{justify-content:center}', '.mode-after .view-tabs button[aria-pressed=true],.mode-after .document-status .preview-toggle[aria-pressed=true]{background:#203d54;color:#fffdf4}', '.mode-after .heading-actions>#preview-note{color:#203d54;background:#fdfcf8;border-color:#b8c5b8}', '.mode-after .heading-actions>#preview-note[aria-pressed=true]{background:#e5eadf}', ' .mode-after.compact-document .heading-actions>#preview-note{min-height:44px}']
+WORDMARK DOM <a aria-label="S Stillwork workspace" class="wordmark" href="./"><span class="brand-mark" aria-hidden="true">S</span><span class="wordmark-label">Stillwork</span></a>
+AXE DETAILS [{'any': [{'id': 'label-content-name-mismatch', 'data': None, 'relatedNodes': [], 'impact': 'serious', 'message': 'Text inside the element is not included in the accessible name'}], 'all': [], 'none': [], 'impact': 'serious', 'html': '<a aria-label="S Stillwork workspace" class="wordmark" href="./"><span class="brand-mark" aria-hidden="true">S</span><span class="wordmark-label">Stillwork</span></a>', 'target': ['.wordmark'], 'failureSummary': 'Fix any of the following:\n  Text inside the element is not included in the accessible name'}]
+STILLWORK52 COMMAND COMPLETE
+Traceback (most recent call last):
+  File "/home/nvidia/ping/productive-ui/.artifacts/stillwork-experience-52/worker.py", line 20, in <module>
+    exec(message['code'],scope)
+  File "<string>", line 1, in <module>
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 9413, in evaluate
+    self._sync(
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_page.py", line 474, in evaluate
+    return await self._main_frame.evaluate(expression, arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 346, in evaluate
+    await self._channel.send(
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.evaluate: TypeError: axe.commons.text.visibleText is not a function
+    at eval (eval at evaluate (:311:30), <anonymous>:1:28)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:311:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+BEFORE AND DIRECTION PROFILES CLOSED
+CHECK pre-offline-full-native-data differences 0
+CHECK offline-middle-edit-full-input differences 0
+CHECK offline-full-input differences 0
+CHECK quota-old-storage-fully-preserved differences 0
+CHECK quota-full-working-input-kept differences 0
+CHECK offline-retry-all-native-fields differences 0
+CHECK offline-reload-all-native-fields differences 0
+CHECK offline-reload-full-document differences 0
+FULL MAIN BROWSER CLOSED
+CHECK offline-browser-reopen-all-native-fields differences 0
+CHECK offline-browser-reopen-full-document differences 0
+CHECK back-online-all-native-fields differences 0
+CHECK native-export-all-native-fields differences 0
+CHECK fresh-import-all-native-fields differences 0
+CHECK native-roundtrip-envelope differences 0
+CHECK fresh-import-full-author-content differences 0
+CHECK reading-layout-320 differences 0
+CHECK reading-layout-390x480 differences 0
+AUDIT final-reading-390x480 rendered [('text-contrast', '#preview-note')] axe [('color-contrast', 1), ('page-has-heading-one', 1)]
+{"text": "after-final-reading-2x", "factor": 2, "includesHTML": true, "elementCount": 166, "connectedCount": 166, "disconnectedCount": 0, "addedCount": 0, "fontMismatchCount": 0, "numericLineHeightMismatchCount": 0, "appearanceMismatchCount": 0, "complete": true}
+CHECK enlarged-layout-width differences 0
+CHECK enlarged-edit-full-document differences 0
+AUDIT final-reading-desktop rendered [('text-contrast', '#preview-note')] axe [('color-contrast', 1), ('label-content-name-mismatch', 1)]
+CHECK frozen-original-every-native-field differences 0
+OFFLINE AND NATIVE TRANSFER COMPLETE
+STILLWORK52 COMMAND COMPLETE
+CORRECTED EDIT {'background': 'rgb(40, 79, 69)', 'color': 'rgb(255, 254, 249)'}
+AUDIT corrected-reading-desktop rendered [] axe []
+CORRECTED WORDMARK <a aria-label="S Stillwork workspace" class="wordmark" href="./"><span class="brand-mark" aria-hidden="true">S</span> <span class="wordmark-label">Stillwork</span></a>
+VISUAL CORRECTIONS COMPLETE
+MOBILE H1 [{'html': '<h1>Documents</h1>', 'ancestors': [{'tag': 'H1', 'cls': '', 'display': 'block'}, {'tag': 'DIV', 'cls': '', 'display': 'none'}, {'tag': 'HEADER', 'cls': 'workspace-heading', 'display': 'none'}]}]
+COMPACT RULES [' .mode-after.compact-document .demo-bar{display:none}', ' .mode-after.compact-document .workspace-heading{min-height:56px;padding:6px 12px;gap:8px}', ' .mode-after.compact-document .workspace-heading>#back-notes{display:inline-flex;flex:none;margin:0}', ' .mode-after.compact-document .heading-actions{display:flex;flex-wrap:nowrap;gap:8px;min-width:0}', ' .mode-after.compact-document .heading-actions>#undo-edit{flex:none}', ' .mode-after.compact-document .notes-data-menu .document-tools{display:flex;flex-wrap:wrap;min-height:44px;height:auto;padding:6px 8px;gap:4px;background:transparent}', ' .mode-after.compact-document .notes-data-menu .document-tools>button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;text-align:center;border:0}', ' .mode-after.compact-document .notes-data-menu .document-tools .separator{display:none}', '@media(max-width:760px){.mode-after.compact-document .workspace-heading>div:not(.heading-actions){display:none}}', '@media(max-width:760px){body.mode-after.compact-document .app-main:has(.editor-workspace.mobile-detail)>.workspace-heading{min-height:56px;padding:6px 12px}.mode-after.compact-document #save-note,.mode-after.compact-document #undo-edit{min-height:44px;min-width:44px}}', ' body.mode-after[data-scene="editor"]:not(.compact-document) .workspace-heading{display:none}', ' .mode-after.compact-document .workspace-heading{gap:4px}', ' .mode-after.compact-document .heading-actions{gap:4px}', ' .mode-after.compact-document #save-note>svg{display:none}', ' .mode-after.compact-document .heading-actions>#preview-note{min-height:44px}', ' .mode-after.compact-document .workspace-heading{padding-inline:8px}', ' .mode-after.compact-document .heading-actions{gap:4px}', ' .mode-after.compact-document .heading-actions>.outline-menu{display:block;position:relative;margin:0;flex:none}', ' .mode-after.compact-document .heading-actions>.outline-menu>summary{width:44px;min-height:44px}', ' .mode-after.compact-document .heading-actions>.outline-menu>.outline-menu-items{position:absolute;right:0;top:100%;width:min(290px,calc(100vw - 24px));max-height:60svh;overflow:auto}', ' .mode-after.compact-document #save-note svg{display:inline-block;width:18px;height:18px;flex:none}']
+STILLWORK52 COMMAND COMPLETE
+AUDIT corrected-reading-390x480 rendered [] axe []
+READING MOBILE SEMANTICS CORRECTED
+STILLWORK52 COMMAND COMPLETE
+STILLWORK ROOT []
+REF36 FILES ['README.md', 'REFINEMENT-43.md', 'site.js', 'evidence.js', 'index.html', 'home.css', 'site.css', 'demo/demo.css', 'demo/experience.css', 'demo/demo.js', 'demo/index.html', 'demo/stillwork-mark.svg', 'demo/v08.css', 'demo/finish.css', 'demo/sw.js', 'assets/mark.svg', 'assets/margin-v08-feature.jpg', 'assets/social.png', 'assets/fonts/manrope-latin.woff2']
+REPLAY SUMMARY 35 0 []
+LOCAL VIEW EQUAL True
+CONTRAST FIRST [{'rule': 'text-contrast', 'selector': '#preview-note', 'kind': 'text', 'ratio': 1.21, 'required': 4.5, 'foreground': 'rgb(255, 254, 249)', 'text': 'Edit'}]
+SW const CACHE='stillwork-experience-52-candidate';
+const ASSETS=['./','./index.html','./demo.css','./finish.css?v=35','./v08.css?v=35','./demo.js?v=52','./experience.css?v=52','./stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',event=>{
+  if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;
+  event.respondWith(fetch(event.request).then(response=>{
+    if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}
+    return response;
+  }).catch(async()=>{const cache=await caches.open(CACHE);return await cache.match(event.request)||event.request.mode==='navigate'&&await cache.match('./index.html');}));
+});
+
+STILLWORK52 COMMAND COMPLETE
+CHECK local-document-view-full-reopen differences 0
+CHECK final-original-stored-all-fields differences 0
+CHECK final-original-layout-desktop differences 0
+CHECK final-original-layout-320 differences 0
+CHECK final-original-layout-390x480 differences 0
+{"text": "final-original-reading-2x", "factor": 2, "includesHTML": true, "elementCount": 164, "connectedCount": 164, "disconnectedCount": 0, "addedCount": 0, "fontMismatchCount": 0, "numericLineHeightMismatchCount": 0, "appearanceMismatchCount": 0, "complete": true}
+{"text": "final-original-writing-2x", "factor": 2, "includesHTML": true, "elementCount": 164, "connectedCount": 164, "disconnectedCount": 0, "addedCount": 0, "fontMismatchCount": 0, "numericLineHeightMismatchCount": 0, "appearanceMismatchCount": 0, "complete": true}
+CHECK final-enlarged-writing-full-original differences 0
+CHECK final-conversation-layout-desktop differences 0
+CHECK final-conversation-layout-320 differences 0
+CHECK final-conversation-layout-390x480 differences 0
+{"text": "final-original-conversation-2x", "factor": 2, "includesHTML": true, "elementCount": 161, "connectedCount": 161, "disconnectedCount": 0, "addedCount": 0, "fontMismatchCount": 0, "numericLineHeightMismatchCount": 0, "appearanceMismatchCount": 0, "complete": true}
+CHECK final-build-frozen-native-all-fields differences 0
+AUDIT final-empty-desktop rendered [] axe []
+AUDIT final-empty-documents-390x480 rendered [] axe [('label-content-name-mismatch', 1)]
+CHECK final-build-authored-native-all-fields differences 0
+FINAL REPLAY CHECKS 46 FAILED 0
+CANONICAL CANDIDATES [('docs/demo/index.html', True), ('docs/demo/demo.js', True), ('docs/demo/sw.js', True)]
+SYNTAX demo.js 0
+SYNTAX sw.js 0
+FINAL CAPTURE COMPLETE
+STILLWORK52 COMMAND COMPLETE
+OWNED STALE DOCUMENT LINKS REMOVED
+EMPTY MOBILE AXE [{'id': 'label-content-name-mismatch', 'impact': 'serious', 'tags': ['cat.semantics', 'wcag21a', 'wcag253', 'EN-301-549', 'EN-9.2.5.3', 'RGAAv4', 'RGAA-6.1.5'], 'description': 'Ensure that elements labelled through their content must have their visible text as part of their accessible name', 'help': 'Elements must have their visible text as part of their accessible name', 'helpUrl': 'https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI', 'nodes': [{'any': [{'id': 'label-content-name-mismatch', 'data': None, 'relatedNodes': [], 'impact': 'serious', 'message': 'Text inside the element is not included in the accessible name'}], 'all': [], 'none': [], 'impact': 'serious', 'html': '<summary aria-label="Choose workspace"><span id="current-scene">Documents</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg></summary>', 'target': ['summary[aria-label="Choose workspace"]'], 'failureSummary': 'Fix any of the following:\n  Text inside the element is not included in the accessible name'}]}]
+STILLWORK52 COMMAND COMPLETE
+AUDIT corrected-empty-conversations-390x480 rendered [] axe []
+AUDIT corrected-empty-documents-390x480 rendered [] axe []
+EMPTY MOBILE AUDIT CORRECTION COMPLETE
+CANONICAL BASE SAME [('index.html', True), ('demo.js', True), ('sw.js', True)]
+STILLWORK52 COMMAND COMPLETE
+PACKAGED ['README.md', 'README.zh-TW.md', 'REFINEMENT-43.md', 'demo/demo.js', 'demo/experience.css', 'demo/index.html', 'demo/sw.js']
+SHARED GATE END ['docs/arena/candidates/queue-v08-taste-skill-3/assets/motion/demo.html: broken link ../system.css', 'docs/arena/candidates/queue-v08-taste-skill-3/assets/motion/demo.html: broken link ../ui/cards.css', 'docs/arena/candidates/queue-v08-taste-skill-3/assets/motion/demo.html: broken link ../system.js', '', 'Exit code: 0']
+ALL OWNED BROWSERS AND WATCHER CLOSED; PLAYWRIGHT STOPPED
+READY FOR WORKER QUIT
+STILLWORK52 COMMAND COMPLETE
+STILLWORK52 WORKER CLOSED

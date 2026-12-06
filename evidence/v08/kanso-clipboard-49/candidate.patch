@@ -1,0 +1,123 @@
+--- before/src/lib/editorClipboard.ts
++++ after/src/lib/editorClipboard.ts
+@@ -1,5 +1,6 @@
+ import { blockToNode } from "@blocknote/core";
+-import { Fragment, Slice } from "@tiptap/pm/model";
++import { Fragment, Slice, type Node as ProseMirrorNode } from "@tiptap/pm/model";
++import { copyBlocksWithNewIds } from "./blockIdentity";
+ import { copyText } from "./copyText";
+ import { selectEditorBlocks } from "./editorParity";
+ export async function copyEditorContent(editor: any, blocks: any[], selectionText = "") {
+@@ -7,7 +8,8 @@
+     const cut=editor.getSelectionCutBlocks?.().blocks;
+     if(cut?.length) blocks=cut;
+   }
+-  const html=editor.blocksToFullHTML(blocks), plain=selectionText || editor.blocksToMarkdownLossy(blocks);
++  const html=editor.blocksToFullHTML(blocks);
++  const plain=selectionText || (fragmentPlainText(Fragment.fromArray(blocks.map(block => blockToNode(block, editor.pmSchema)))) ?? editor.blocksToMarkdownLossy(blocks));
+   if(navigator.clipboard?.write && typeof ClipboardItem!=="undefined") {
+     try {
+       await navigator.clipboard.write([new ClipboardItem({
+@@ -25,6 +27,46 @@
+   return !!new DOMParser().parseFromString(html, "text/html").body.textContent?.trim();
+ }
+ 
++// Native HTML still carries formatting and references. Its plain-text companion
++// uses the literal text and the labels of native inline/page references.
++function leafPlainText(node: ProseMirrorNode): string | null {
++  switch (node.type.name) {
++    case "hardBreak": return "\n";
++    case "pageLink":
++    case "noteMention": return node.attrs.label || node.attrs.noteId || "";
++    case "inlineMath": return "$$" + node.attrs.formula + "$$";
++    case "dateMention": return node.attrs.value || "";
++    case "userMention": return "@" + (node.attrs.name || "");
++    default: return node.type.spec.leafText?.(node) ?? null;
++  }
++}
++function fragmentPlainText(fragment: Fragment): string | null {
++  let unsupported = false;
++  fragment.descendants(node => {
++    if (node.isLeaf && !node.isText && leafPlainText(node) === null) unsupported = true;
++  });
++  return unsupported ? null : fragment.textBetween(0, fragment.size, "\n\n", node => leafPlainText(node) || "");
++}
++
++function replaceEmptyDocumentHTML(editor: any, html: string) {
++  const [first, ...rest] = editor.document;
++  if (!first || rest.length || first.type !== "paragraph" || first.content?.length || first.children?.length) return false;
++  const blocks = copyBlocksWithNewIds(editor.tryParseHTMLToBlocks(html));
++  if (!blocks.length) return false;
++  const { insertedBlocks } = editor.replaceBlocks([first], blocks);
++  const last = insertedBlocks.at(-1);
++  if (last && ["inline", "plain"].includes(editor.schema.blockSchema[last.type].content)) {
++    editor.setTextCursorPosition(last, "end");
++  }
++  return true;
++}
++export function pasteEditorRichTextIntoEmptyDocument(editor: any, event: ClipboardEvent) {
++  const data = event.clipboardData;
++  if (!data || data.files.length) return false;
++  const html = data.getData("blocknote/html") || data.getData("text/html");
++  return !!html && replaceEmptyDocumentHTML(editor, html);
++}
++
+ // Plain clipboard text owns its characters and line breaks. Keep paragraphs
+ // editable while representing single and extra blank lines as native hard breaks.
+ export function copyEditorPlainText(editor: any, event: ClipboardEvent) {
+@@ -32,13 +74,9 @@
+   const selection = editor.prosemirrorView.state.selection;
+   if (selection.empty || !data?.getData("blocknote/html")) return false;
+   const fragment: Fragment = selection.content().content;
+-  let hasNonTextContent = false;
+-  fragment.descendants(node => {
+-    if (node.isLeaf && !node.isText && node.type.name !== "hardBreak") hasNonTextContent = true;
+-  });
+-  if (hasNonTextContent) return false;
+-  data.setData("text/plain", fragment.textBetween(0, fragment.size, "\n\n",
+-    node => node.type.name === "hardBreak" ? "\n" : ""));
++  const plain = fragmentPlainText(fragment);
++  if (plain === null) return false;
++  data.setData("text/plain", plain);
+   return true;
+ }
+ 
+@@ -63,7 +101,7 @@
+   const nodes = paragraphs.map(content => blockToNode({ type: "paragraph", content }, editor.pmSchema));
+   const slice = Slice.maxOpen(Fragment.fromArray(nodes));
+   editor.transact((transaction: any) => {
+-    transaction.replaceSelection(slice).scrollIntoView().setMeta("paste", true).setMeta("uiEvent", "paste");
++    transaction.replaceSelection(slice).scrollIntoView().setMeta("paste", true).setMeta("uiEvent", "paste").setMeta("preventAutolink", true);
+   });
+   return true;
+ }
+@@ -91,7 +129,8 @@
+     const html=await (await item.getType("text/html")).text();
+     if(!html)return false;
+     if(items.some(value=>value.types.some(type=>type.startsWith("image/"))) && !htmlHasText(html))return false;
+-    editor.focus();editor.pasteHTML(html);
++    editor.focus();
++    if (!replaceEmptyDocumentHTML(editor, html)) editor.pasteHTML(html);
+     return true;
+   } catch { return false; }
+ }
+--- before/src/components/BlockEditor.tsx
++++ after/src/components/BlockEditor.tsx
+@@ -61,7 +61,7 @@
+ import NoteIcon from "./NoteIcon";
+ import { ContextMenu, useContextMenu, type ContextMenuItem } from "./ContextMenu";
+ import { copyText } from "../lib/copyText";
+-import { copyEditorContent, pasteEditorHTML, pasteEditorFiles, pasteEditorPlainText, copyEditorPlainText } from "../lib/editorClipboard";
++import { copyEditorContent, pasteEditorHTML, pasteEditorFiles, pasteEditorPlainText, copyEditorPlainText, pasteEditorRichTextIntoEmptyDocument } from "../lib/editorClipboard";
+ import { useTextPaste } from "./TextPasteDialog";
+ import "./editor-context-menus.css";
+ import { blockText as textOf, documentBlocks, documentHeadingEvent } from "../lib/documentOutline";
+@@ -754,7 +754,7 @@
+       domAttributes: { editor: { "aria-label": "筆記內容" } },
+       dictionary: { ...zhTW, placeholders: { ...zhTW.placeholders, default: "開始寫筆記…" } },
+       extensions: [documentYSync(session.doc.getXmlFragment("document")), stableBlockIdentity(note.id, note.content?.blockIdAliases), notionInputRules, codeSyntaxHighlighting, releaseSelectionGuard, layoutPointerGuard, columnStructureExtension, documentTaskLinks(note.id)],
+-      pasteHandler: ({ editor, event, defaultPasteHandler }) => pasteEditorFiles(editor, event) || pasteMath(editor, event) || pasteEditorPlainText(editor, event) || defaultPasteHandler({ plainTextAsMarkdown: false, prioritizeMarkdownOverHTML: false }),
++      pasteHandler: ({ editor, event, defaultPasteHandler }) => pasteEditorFiles(editor, event) || pasteMath(editor, event) || pasteEditorPlainText(editor, event) || pasteEditorRichTextIntoEmptyDocument(editor, event) || defaultPasteHandler({ plainTextAsMarkdown: false, prioritizeMarkdownOverHTML: false }),
+       links: {
+         // DOM click capture below handles links after touch and mouse input alike.
+         // ProseMirror's earlier mouseup handler must not open a second window.

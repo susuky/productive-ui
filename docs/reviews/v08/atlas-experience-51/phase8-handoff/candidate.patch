@@ -1,0 +1,470 @@
+--- a/apps/web/src/lib/exercises.ts
++++ b/apps/web/src/lib/exercises.ts
+@@ -1,4 +1,4 @@
+-import { exerciseSearchNames } from './exercise-names.ts';
++import { exerciseSearchNames, normalizeExerciseSearch } from './exercise-names.ts';
+ import { recordRowsForKinds } from './record-view.ts';
+ import { latestPreference } from '../../../../packages/domain/preferences.ts';
+ import type { RecordRow } from '../../../../packages/domain/types.ts';
+@@ -199,7 +199,7 @@
+ }
+ 
+ export function filterExercises(catalog: ExerciseCatalog, filter: ExerciseFilter) {
+-    const query = normalize(filter.query.trim());
++    const terms = normalizeExerciseSearch(filter.query).split(' ').filter(Boolean);
+     return catalog.exercises.filter(row => {
+         const data = catalog.metadata.get(row.id)!;
+         return (
+@@ -207,7 +207,7 @@
+         (filter.scope !== 'favorites' || catalog.favorites.has(row.id)) &&
+         (!filter.equipment || data.equipment === filter.equipment) &&
+         (!filter.muscle || data.primaryMuscles.includes(filter.muscle)) &&
+-        (!query || catalog.searchText.get(row.id)!.includes(query)));
++        terms.every(term => normalizeExerciseSearch(catalog.searchText.get(row.id)!).includes(term)));
+     });
+ }
+ 
+--- a/apps/web/src/pages/Training.tsx
++++ b/apps/web/src/pages/Training.tsx
+@@ -430,7 +430,7 @@
+         return () => observer.disconnect();
+     }, [title]);
+     return <div className="session-title" data-expanded={expanded}>
+-        <h2 ref={heading} id={titleId} title={title}>{title}</h2>
++        <h1 ref={heading} id={titleId} title={title}>{title}</h1>
+         <button type="button" className="session-title-toggle" hidden={!overflows} aria-controls={titleId} aria-expanded={expanded}
+             aria-label={expanded ? c('收合訓練名稱', 'Collapse workout title', 'トレーニング名を折りたたむ') : c('展開完整訓練名稱', 'Show full workout title', 'トレーニング名をすべて表示')}
+             onClick={() => setExpanded(value => !value)}><Icon name="arrow" size={18}/></button>
+@@ -1033,6 +1033,7 @@
+             const savedCount = workingSets.filter(row => row.data.blockId === block.id).length;
+             return count + Math.max(0, (this.entries.get(block.id)?.count() || 0) - savedCount);
+         }, 0);
++        const readyToFinish = session?.data.status === 'active' && editorSetCount > 0 && recordedSets === editorSetCount;
+         const disabled = this.state.recoverySaving || this.state.saving || this.state.navigating || this.state.supersetSaving || this.state.reordering || !!this.state.deletingSessionId || !!this.state.deletingBlockId || !!this.state.changingBlockId;
+         const visibleSessions = this.state.selectedDate ? sessions.filter(item => item.data.date === this.state.selectedDate) : sessions;
+         const pageCount = Math.ceil(visibleSessions.length / TRAINING_HISTORY_PAGE_SIZE), page = Math.min(this.state.historyPage, Math.max(0, pageCount - 1));
+@@ -1047,8 +1048,8 @@
+                 <WorkoutRecovery key={ctx.user.id+':'+session.id+':'+ctx.privacyGeneration} ctx={ctx} session={session} disabled={disabled} onBusy={recoverySaving=>this.setState({recoverySaving})} prepareInputs={this.prepareRecoveryInputs}/>
+                 <RestTimer key={ctx.user.id + ':' + (ctx.privacyGeneration || 0) + ':' + session.id} ctx={ctx} session={session} blocks={sessionBlocks} renderToggle={timerToggle => <WorkoutActions disabled={disabled} timerToggle={timerToggle}
+                     planReference={<WorkoutPlanReference ctx={ctx} date={session.data.date} session={session} disabled={disabled}/>}
+-                    noteAction={<Button kind="text small workout-settings-action" disabled={disabled} aria-label={c('當日筆記與訓練設定', 'Workout notes and settings', '当日のメモと設定')} title={c('當日筆記與訓練設定', 'Workout notes and settings', '当日のメモと設定')} onClick={() => ctx.modal(c('當日筆記與設定', 'Workout notes and settings', '当日のメモと設定'), <SessionForm ctx={ctx} row={session} focusNote/>)}><Icon name="edit" size={18}/><span>{c('設定', 'Settings', '設定')}</span></Button>}
+-                    more={<>{session.data.status === 'completed' && recordedSets > 0 && <Button kind="text small workout-summary-toggle" disabled={disabled} onClick={() => ctx.modal(c('訓練摘要', 'Workout summary', 'トレーニング概要'), <WorkoutProgress ctx={ctx} session={session} compact/>)}>{c('訓練摘要', 'Summary', '概要')}</Button>}<SessionActivityButton key={ctx.user.id+':'+session.id+':'+ctx.privacyGeneration} ctx={ctx} session={session}/>{session.data.status === "active" && !linkedActivity && <Button kind="text small" disabled={disabled} onClick={() => this.saveSession(session, "finish")}>{c("結束訓練", "Finish workout", "トレーニングを終了")}</Button>}<nav className="session-health-links" aria-label={c('當日紀錄','Records for this day','当日の記録')}><a href={'#/body/recovery?date='+session.data.date}>{t('恢復')}</a><a href={'#/body/activity?date='+session.data.date}>{t('活動與心率')}</a><a href={'#/nutrition?date='+session.data.date}>{t('飲食')}</a></nav><ShareTrainingButton ctx={ctx} sessionIds={[session.id]}/><TrainingMediaButton ctx={ctx} target={session} disabled={disabled}/><Button kind="text small" disabled={disabled} onClick={() => ctx.modal(c('複製訓練', 'Copy workout', 'トレーニングをコピー'), <WorkoutCopyForm ctx={ctx} source={session} onCreated={this.selectSession} readBlockSets={this.readEditorSets}/>)}>{c('複製這次訓練', 'Copy this workout', 'このトレーニングをコピー')}</Button><Button kind="text small" disabled={disabled || !sessionBlocks.length} onClick={() => { try { const planId = id(), virtual = { ...session, kind: 'plans' as const, id: planId, revision: 0, data: { name: sessionDisplayName(session.data) || c('訓練模板', 'Workout template', 'トレーニングテンプレート'), sourceRefs: [{ kind: 'sessions', id: session.id, revision: session.revision }], restSeconds: session.data.restSeconds, note: session.data.note || '' } }; ctx.modal(c('保存常用模板', 'Save workout template', 'テンプレートを保存'), <PlanForm ctx={ctx} row={virtual} version={{ ...session, kind: 'plan_versions', id: id(), revision: 0, data: { planId, version: 0, targets: sessionTemplateTargets(ctx.rows, session, this.readEditorSets), restSeconds: session.data.restSeconds } }}/>); } catch (error: any) { ctx.toast(error.message); } }}>{c('保存為模板', 'Save as template', 'テンプレートとして保存')}</Button>{(session.data.intent === 'competition' || session.data.competition) && <Button kind="text small" disabled={disabled} onClick={() => ctx.modal(c('比賽三把與成績', 'Meet attempts and results', '大会の試技・成績'), <CompetitionForm ctx={ctx} session={session}/>)}>{c('比賽三把／GL', 'Meet attempts / GL', '大会試技／GL')}</Button>}</>}>
++                    noteAction={<Button kind="text small workout-settings-action" disabled={disabled} aria-label={c('當日筆記與訓練設定', 'Workout notes and settings', '当日のメモと設定')} title={c('當日筆記與訓練設定', 'Workout notes and settings', '当日のメモと設定')} onClick={() => ctx.modal(c('當日筆記與設定', 'Workout notes and settings', '当日のメモと設定'), <SessionForm ctx={ctx} row={session} focusNote/>)}><Icon name="edit" size={18}/><span>{c('筆記', 'Notes', 'メモ')}</span></Button>}
++                    more={<>{session.data.status === 'completed' && recordedSets > 0 && <Button kind="text small workout-summary-toggle" disabled={disabled} onClick={() => ctx.modal(c('訓練摘要', 'Workout summary', 'トレーニング概要'), <WorkoutProgress ctx={ctx} session={session} compact/>)}>{c('訓練摘要', 'Summary', '概要')}</Button>}{readyToFinish && !linkedActivity && <Button kind="text small" disabled={disabled} onClick={() => this.saveSession(session, 'progress')}>{c('儲存進度', 'Save progress', '進捗を保存')}</Button>}<SessionActivityButton key={ctx.user.id+':'+session.id+':'+ctx.privacyGeneration} ctx={ctx} session={session}/>{session.data.status === "active" && !linkedActivity && <Button kind="text small" disabled={disabled} onClick={() => this.saveSession(session, "finish")}>{c("結束訓練", "Finish workout", "トレーニングを終了")}</Button>}<nav className="session-health-links" aria-label={c('當日紀錄','Records for this day','当日の記録')}><a href={'#/body/recovery?date='+session.data.date}>{t('恢復')}</a><a href={'#/body/activity?date='+session.data.date}>{t('活動與心率')}</a><a href={'#/nutrition?date='+session.data.date}>{t('飲食')}</a></nav><ShareTrainingButton ctx={ctx} sessionIds={[session.id]}/><TrainingMediaButton ctx={ctx} target={session} disabled={disabled}/><Button kind="text small" disabled={disabled} onClick={() => ctx.modal(c('複製訓練', 'Copy workout', 'トレーニングをコピー'), <WorkoutCopyForm ctx={ctx} source={session} onCreated={this.selectSession} readBlockSets={this.readEditorSets}/>)}>{c('複製這次訓練', 'Copy this workout', 'このトレーニングをコピー')}</Button><Button kind="text small" disabled={disabled || !sessionBlocks.length} onClick={() => { try { const planId = id(), virtual = { ...session, kind: 'plans' as const, id: planId, revision: 0, data: { name: sessionDisplayName(session.data) || c('訓練模板', 'Workout template', 'トレーニングテンプレート'), sourceRefs: [{ kind: 'sessions', id: session.id, revision: session.revision }], restSeconds: session.data.restSeconds, note: session.data.note || '' } }; ctx.modal(c('保存常用模板', 'Save workout template', 'テンプレートを保存'), <PlanForm ctx={ctx} row={virtual} version={{ ...session, kind: 'plan_versions', id: id(), revision: 0, data: { planId, version: 0, targets: sessionTemplateTargets(ctx.rows, session, this.readEditorSets), restSeconds: session.data.restSeconds } }}/>); } catch (error: any) { ctx.toast(error.message); } }}>{c('保存為模板', 'Save as template', 'テンプレートとして保存')}</Button>{(session.data.intent === 'competition' || session.data.competition) && <Button kind="text small" disabled={disabled} onClick={() => ctx.modal(c('比賽三把與成績', 'Meet attempts and results', '大会の試技・成績'), <CompetitionForm ctx={ctx} session={session}/>)}>{c('比賽三把／GL', 'Meet attempts / GL', '大会試技／GL')}</Button>}</>}>
+                     <Button kind="danger small" disabled={disabled} aria-label={t('刪除訓練')} title={t('刪除訓練')} onClick={() => this.removeSession(session)}><Icon name="trash" size={18}/>{t('刪除訓練')}</Button>
+                     
+                 </WorkoutActions>}/></div>
+@@ -1104,7 +1105,7 @@
+                 <div className={'training-save-bar' + (linkedActivity ? ' training-completion-actions' : '')}>{linkedActivity ? <>
+                     <Button disabled={disabled || activityBusy} data-ux-action="save_workout_progress" onClick={() => this.saveSession(session, 'progress')}>{c('儲存進度', 'Save progress', '進捗を保存')}</Button>
+                     <Button kind="primary" disabled={disabled || activityBusy} data-ux-action="complete_workout" onClick={() => this.saveSession(session, 'complete')}>{this.state.saving ? t('儲存中') : c('完成訓練', 'Complete workout', 'トレーニングを完了')}</Button>
+-                </> : <Button kind="primary" disabled={disabled} data-ux-action="save_workout" onClick={() => this.saveSession(session, session.data.status === 'active' ? 'progress' : 'save')}>{this.state.saving ? t('儲存中') : session.data.status === 'active' ? c('儲存進度', 'Save progress', '進捗を保存') : t('儲存訓練')}</Button>}</div>
++                </> : <Button kind="primary" disabled={disabled} data-ux-action={readyToFinish ? 'complete_workout' : 'save_workout'} onClick={() => this.saveSession(session, readyToFinish ? 'finish' : session.data.status === 'active' ? 'progress' : 'save')}>{this.state.saving ? t('儲存中') : readyToFinish ? c('完成訓練', 'Complete workout', 'トレーニングを完了') : session.data.status === 'active' ? c('儲存進度', 'Save progress', '進捗を保存') : t('儲存訓練')}</Button>}</div>
+             </div> : scoped && this.state.sessionId ? params.get('session') === this.state.sessionId
+                 ? <Empty icon="train" title={c('找不到這次訓練', 'Workout not found', 'トレーニングが見つかりません')} action={<Button onClick={this.leaveSession}>{t('返回列表')}</Button>}/>
+                 : <p role="status">{t('載入中…')}</p>
+--- a/apps/web/src/pages/Training.css
++++ b/apps/web/src/pages/Training.css
+@@ -31,7 +31,7 @@
+ .workout-editor { display: flex; flex-direction: column; min-block-size: 0; padding-block-end: 1rem; }
+ .workout-editor .compact-session-top { margin-block: 0 1.25rem; gap: .875rem; flex-wrap: nowrap; }
+ .workout-editor .compact-session-top > .grow { min-inline-size: 0; }
+-.workout-editor .compact-session-top h2 { font-size: clamp(1.5rem, 3cqi, 2rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.3; text-wrap: balance; overflow-wrap: anywhere; }
++.workout-editor .compact-session-top h1 { font-size: clamp(1.5rem, 3cqi, 2rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.3; text-wrap: balance; overflow-wrap: anywhere; }
+ .workout-editor .compact-session-top p { margin-block-start: .375rem; font-size: .875rem; }
+ .workout-exercises, .workout-tools { min-inline-size: 0; }
+ .training-reorder-handle { display: inline-flex; align-items: center; justify-content: center; gap: .125rem; min-inline-size: 2.75rem; min-block-size: 2.75rem; flex: 0 0 auto; padding: 0; border: 0; border-radius: .5rem; background: transparent; color: var(--muted); cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+@@ -195,7 +195,7 @@
+ /* Active work starts with the pending set, with context available in place. */
+ .workout-editor{max-inline-size:62rem;margin-inline:auto}
+ .workout-editor .compact-session-top{margin-block-end:.35rem;gap:.5rem}
+-.workout-editor .compact-session-top h2{font-size:clamp(1.4rem,3cqi,2rem);text-align:start;text-wrap:wrap}
++.workout-editor .compact-session-top h1{font-size:clamp(1.4rem,3cqi,2rem);text-align:start;text-wrap:wrap}
+ .workout-editor .compact-session-top p{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 0;font-size:.75rem}
+ .session-set-progress{margin-inline-start:auto;color:var(--accent);font-variant-numeric:tabular-nums;font-weight:650}
+ .workout-command-bar{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .5rem;margin:0 0 .75rem;padding-block:.2rem;border-block-end:1px solid var(--line)}
+@@ -216,7 +216,7 @@
+ .workout-exercises>.training-exercise-block{margin-block-end:1.25rem}
+ @container training (inline-size < 38rem){
+  .workout-editor .compact-session-top .session-back{padding:0;inline-size:2rem;min-inline-size:2rem}
+- .workout-editor .compact-session-top h2{font-size:1.4rem}
++ .workout-editor .compact-session-top h1{font-size:1.4rem}
+  .workout-command-bar{gap:.2rem .35rem}
+ }
+ 
+@@ -231,10 +231,10 @@
+ .training-page .session-item { scroll-margin-block-start:4.5rem; }
+ 
+ /* Expand a long title in place while keeping the current set close by. */
+-.workout-editor .compact-session-top h2 { --session-title-lines: 2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--session-title-lines); overflow: hidden; }
++.workout-editor .compact-session-top h1 { --session-title-lines: 2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--session-title-lines); overflow: hidden; }
+ .session-title { display:flex; align-items:flex-start; gap:4px; min-inline-size:0; }
+-.session-title h2 { flex:1; min-inline-size:0; }
+-.workout-editor .session-title[data-expanded="true"] h2 { display:block; overflow:visible; -webkit-line-clamp:unset; }
++.session-title h1 { margin:0; flex:1; min-inline-size:0; }
++.workout-editor .session-title[data-expanded="true"] h1 { display:block; overflow:visible; -webkit-line-clamp:unset; }
+ .session-title-toggle { display:grid; place-items:center; flex:0 0 44px; inline-size:44px; min-block-size:44px; padding:8px; border:0; border-radius:8px; background:transparent; color:inherit; cursor:pointer; }
+ .session-title-toggle[hidden] { display:none; }
+ .session-title-toggle svg { transform:rotate(90deg); }
+@@ -288,7 +288,7 @@
+ 
+ /* Keep the exercise entry visible when the keyboard or a short screen limits height. */
+ @media (max-width: 760px) and (max-height: 500px) {
+-  .workout-editor .compact-session-top h2 { --session-title-lines: 1; font-size: 1rem; line-height: 1.3; }
++  .workout-editor .compact-session-top h1 { --session-title-lines: 1; font-size: 1rem; line-height: 1.3; }
+   .workout-editor .compact-session-top p { font-size: .6875rem; line-height: 1.4; gap: .25rem; }
+   .session-date-status { white-space: nowrap; }
+   .workout-command-bar { padding-block: 0; margin-block-end: .25rem; }
+--- a/apps/web/src/components/SetLogger.css
++++ b/apps/web/src/components/SetLogger.css
+@@ -2,7 +2,7 @@
+ .routine-block > header { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: .5rem; padding: .875rem 0 .625rem; }
+ .routine-block .set-block-heading { display: flex; align-items: center; flex: 1; min-inline-size: 0; gap: .625rem; }
+ .routine-block .set-block-title { min-inline-size: 0; overflow-wrap: break-word; }
+-.routine-block .set-block-title h3 { font-size: 1rem; line-height: 1.4; text-wrap: wrap; }
++.routine-block .set-block-title h2 { font-size: 1rem; line-height: 1.4; letter-spacing: normal; text-wrap: wrap; }
+ .routine-block .set-block-heading .exercise-thumbnail { inline-size: 2.75rem; block-size: 2.75rem; flex-shrink: 0; border-radius: .625rem; }
+ .routine-block .block-context { font-size: .75rem; margin-block-start: .25rem; }
+ .routine-block .set-block-tools { display: flex; align-items: flex-start; flex-wrap: wrap; gap: .375rem; padding-block-end: .375rem; }
+@@ -116,11 +116,11 @@
+ .routine-block .set-record-control .set-badge{font-size:.875rem;line-height:1}
+ .routine-block .routine-set-table .row-options{inline-size:2.75rem}
+ .routine-block .set-row-controls{justify-content:flex-end}
+-.routine-block .routine-set-table tbody[data-next-set=true]{--ink:#25301e;--muted:#59644e;--surface:#e9eedc;--line:#b6c1a8;--accent:#3e5b22;background:#e9eedc;border-radius:.75rem}
++.routine-block .routine-set-table tbody[data-next-set=true]{background:color-mix(in srgb,var(--accent) 7%,var(--surface));border-radius:.75rem;box-shadow:inset 3px 0 0 var(--accent)}
+ .routine-block .routine-set-table tbody[data-next-set=true] input,
+-.routine-block .routine-set-table tbody[data-next-set=true] select{background:#f5f7ed;color:var(--ink);border-color:var(--line)}
++.routine-block .routine-set-table tbody[data-next-set=true] select{background:var(--surface);color:var(--ink);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+ .routine-block .routine-set-table tbody[data-next-set=true] .set-fields{color:var(--ink)}
+-.routine-block .routine-set-table tbody[data-next-set=true] .set-record-control>button{background:#334823;color:#eff4e4;border-color:#334823}
++.routine-block .routine-set-table tbody[data-next-set=true] .set-record-control>button{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+ .routine-block.is-recorded-block{padding-block:.5rem;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.5rem;align-items:center}
+ .routine-block.is-recorded-block>header{margin:0;grid-column:1;grid-row:1;min-inline-size:0}
+ .routine-block.is-recorded-block>.set-add-actions{grid-column:2;grid-row:1;margin:0;padding:0}
+--- a/apps/web/src/components/SetLogger.tsx
++++ b/apps/web/src/components/SetLogger.tsx
+@@ -636,7 +636,7 @@
+     const nextIndex=rows.findIndex(({row})=>!row||row.data.status==='planned'||!!state?.edits[row.id]);
+     const foldedBlock=session.data.status==='active'&&recordedCount===rows.length&&rows.length>0&&!showRecorded&&!recentlyRecorded&&!Object.keys(state?.edits||{}).length;
+     return <section ref={sectionRef} className={"block-panel routine-block"+(foldedBlock?" is-recorded-block":"")} data-recorded-folded={foldedBlock} aria-label={t`${exerciseName(block.data.nameSnapshot)}記組`} aria-busy={!!saving || reading}>
+-        <header><div className="set-block-heading"><ExerciseThumbnail ctx={ctx} exercise={exercise} mediaId={mediaId} playing={false}/><div className="set-block-title"><h3>{onAnalysis ? <button type="button" className="exercise-analysis-link" disabled={disabled || !!saving || !state} aria-label={strengthCopy(`分析 ${exerciseName(block.data.nameSnapshot)}`, `Analyze ${exerciseName(block.data.nameSnapshot)}`)} onClick={onAnalysis}>{exerciseName(block.data.nameSnapshot)}</button> : exerciseName(block.data.nameSnapshot)}</h3><p className="block-context">{recordedCount>0&&<button type="button" className="set-completed-toggle" aria-expanded={showRecorded} onClick={()=>{ if (showRecorded) setRecentlyRecorded(null); setShowRecorded(value=>!value); }}>{recordedCount} / {rows.length} {c('已記錄','recorded','記録済み')} <Icon name="arrow" size={12}/></button>}<span className="set-block-metadata">{[equipment ?? exercise?.data.equipment, recordedCount ? '' : c(rows.length + ' 組', rows.length + ' sets', rows.length + ' セット'), referenceSets.length ? t('前次') + ' ' + history!.session.data.date : ''].filter(Boolean).join(' · ')}</span></p></div></div>{headerAction}</header>
++        <header><div className="set-block-heading"><ExerciseThumbnail ctx={ctx} exercise={exercise} mediaId={mediaId} playing={false}/><div className="set-block-title"><h2>{onAnalysis ? <button type="button" className="exercise-analysis-link" disabled={disabled || !!saving || !state} aria-label={strengthCopy(`分析 ${exerciseName(block.data.nameSnapshot)}`, `Analyze ${exerciseName(block.data.nameSnapshot)}`)} onClick={onAnalysis}>{exerciseName(block.data.nameSnapshot)}</button> : exerciseName(block.data.nameSnapshot)}</h2><p className="block-context">{recordedCount>0&&<button type="button" className="set-completed-toggle" aria-expanded={showRecorded} onClick={()=>{ if (showRecorded) setRecentlyRecorded(null); setShowRecorded(value=>!value); }}>{recordedCount} / {rows.length} {c('已記錄','recorded','記録済み')} <Icon name="arrow" size={12}/></button>}<span className="set-block-metadata">{[equipment ?? exercise?.data.equipment, recordedCount ? '' : c(rows.length + ' 組', rows.length + ' sets', rows.length + ' セット'), referenceSets.length ? t('前次') + ' ' + history!.session.data.date : ''].filter(Boolean).join(' · ')}</span></p></div></div>{headerAction}</header>
+         <span className="sr-only" role="status">{orderAnnouncement}</span>
+         {!state ? !error && <p className="pad muted">{t("正在讀取記組資料…")}</p> : !!rows.length && <div className="table-scroll routine-table-wrap"><table className="set-table routine-set-table" data-fields={fields.length} data-reorder-list>
+             <thead><tr><th scope="col" className="set-number">{t("組")}</th><th scope="col" className="previous-cell">{t("前次紀錄")}</th>{fields.map(field => <th scope="col" className={'metric-cell metric-' + field.key} key={field.key}>{field.label}</th>)}<th scope="col" className="set-effort-cell">{effortScale}</th><th scope="col" className="row-options"><span className="sr-only">{t("更多操作")}</span></th></tr></thead>
+--- /dev/null
++++ b/apps/web/src/lib/meal-totals.ts
+@@ -0,0 +1,19 @@
++import type { MealIngredientInput } from '../../../../packages/domain/nutrition.ts';
++import type { NutrientMeasurement } from '../../../../packages/domain/nutrient-registry.ts';
++
++export function isMealTotalItem(item: MealIngredientInput) {
++    return item.food.source.provider === 'manual-meal';
++}
++
++/** A one-off meal uses the existing embedded food snapshot and one-serving calculation. */
++export function mealTotalItem(mealId: string, version: string, name: string, nutrients: NutrientMeasurement[], previous?: MealIngredientInput): MealIngredientInput {
++    return {
++        ...(previous || {}), id: previous?.id || mealId + ':totals',
++        food: {
++            ...(previous?.food || {}), schemaVersion: 1, name, version, foodType: 'dish', state: 'prepared',
++            basis: { value: '1', unit: 'serving' }, nutrients,
++            source: { ...(previous?.food.source || {}), provider: 'manual-meal', sourceId: previous?.food.source.sourceId || mealId, version },
++        },
++        quantity: { value: '1', unit: 'serving' }, inputMethod: 'manual',
++    };
++}
+--- a/apps/web/src/pages/Nutrition.tsx
++++ b/apps/web/src/pages/Nutrition.tsx
+@@ -25,6 +25,7 @@
+ import {NutritionEnergy} from '../components/NutritionEnergy.tsx';
+ import {NutritionDayComplete} from '../components/NutritionDayComplete.tsx';
+ import {NutritionCheckIn} from '../components/NutritionCheckIn.tsx';
++import { isMealTotalItem, mealTotalItem } from '../lib/meal-totals.ts';
+ import './Nutrition.css';
+ 
+ const QUANTITY_UNITS: QuantityUnit[] = ['g', 'kg', 'mg', 'ml', 'l', 'serving', 'item', 'portion'];
+@@ -33,12 +34,13 @@
+ function mealDiaryIdentity(data: NutritionRecord) {
+     const { items, portion } = data.calculation.input;
+     const scale = portion ? Number(portion.numerator) / Number(portion.denominator) : 1;
+-    const ingredients = items.slice(0, 2).map(item => {
++    const ingredientItems = items.filter(item => !isMealTotalItem(item));
++    const ingredients = ingredientItems.slice(0, 2).map(item => {
+         const quantity = number(Number(item.quantity.value) * scale);
+         const unit = item.quantity.unit === 'portion' ? item.food.portions?.find(portion => portion.id === item.quantity.portionId)?.name || t('份')
+             : item.quantity.unit === 'serving' ? t('份') : item.quantity.unit === 'item' ? c('個', 'items', '個') : item.quantity.unit;
+         return `${foodDisplayName(item.food)} ${quantity} ${unit}`;
+-    }).join(' · ') + (items.length > 2 ? ` +${items.length - 2}` : '');
++    }).join(' · ') + (ingredientItems.length > 2 ? ` +${ingredientItems.length - 2}` : '');
+     const name = data.name.trim();
+     const title = name && !['餐點', 'Meal', '食事', '照片餐點', 'Meal from photo', '写真からの食事'].includes(name) ? name : ingredients || t('餐點');
+     return { title, ingredients: title === ingredients ? '' : ingredients };
+@@ -104,6 +106,7 @@
+ interface MealDraftState {
+     entityId: string; confirmationId: string; version: string; name: string; date: string; time: string; timezone: string; slot: string; customSlot: string; status: NutritionRecord['status']; note: string;
+     sourceRevision: number; recognitionRevision: number; parentBatchRevision: number; portion?: MealCalculationInput['portion']; items: MealIngredientInput[]; customNutrients?: NutrientDefinition[]; conversionRules?: MealCalculationInput['conversionRules']; attachmentIds: string[];
++    entryMode?: 'ingredients' | 'totals'; manualNutrients?: NutrientMeasurement[];
+     identityReviews?: MealIdentityReviews;
+     recognitionRow?: RecordRow; photoDraftKey?: string; photoReview?: { requestId: string; attachmentIds: string[] };
+     yieldGrams: string; servings: string; allocations: MealAllocation[]; unmatched: MealRecognitionDraft['items'];
+@@ -115,6 +118,8 @@
+ 
+ export function MealForm({ ctx, row, recipe, recognition: initialRecognition, recognitionRow: initialRecognitionRow, initialDate = today(), mode = 'meal', recoveryKey, photoDraftKey, confirmConsumption = false }: { ctx: UIContext; row?: RecordRow; recipe?: RecipeRevision; recognition?: MealRecognitionDraft; recognitionRow?: RecordRow; initialDate?: string; mode?: 'meal' | 'recipe' | 'batch'; recoveryKey?: string; photoDraftKey?: string; confirmConsumption?: boolean }) {
+     const base = row?.data as any, baseCalculation = base?.calculation as NutritionCalculationSnapshot | undefined;
++    const startingItems: MealIngredientInput[] = baseCalculation?.input.items || base?.ingredients || recipe?.ingredients || [];
++    const startingManual = mode === 'meal' && startingItems.length === 1 && isMealTotalItem(startingItems[0]) ? startingItems[0] : undefined;
+     const linkedRecognitionRow = initialRecognitionRow || ctx.rows.find(source => source.kind === 'meal_recognitions' && !source.deletedAt && source.id === base?.recognitionId);
+     const keys = mealDraftKeys(ctx.user.id, mode, initialDate, row?.id, initialRecognitionRow?.id, recipe?.version);
+     const { legacyKey } = keys, key = recoveryKey || keys.key;
+@@ -138,7 +143,8 @@
+     const startingCalculation = initialRecognition ? initialRecognition.calculation : baseCalculation, startingPortion = initialRecognition ? initialRecognition.calculation?.input.portion : baseCalculation?.input.portion || base?.portion || recipe?.portion;
+     const draft = useNutritionDraft<MealDraftState>(ctx, key, () => ({ entityId: initialId, ...(photoDraftKey ? { photoDraftKey } : {}), sourceRevision: initialRecognition?.targetRecordRevision || row?.revision || 0, recognitionRevision: linkedRecognitionRow?.revision || 0, parentBatchRevision: ctx.rows.find(parent => parent.kind === 'meal_batches' && !parent.deletedAt && parent.id === base?.batchId)?.revision || 0, ...(startingPortion ? { portion: startingPortion } : {}), confirmationId: id(), version: id(), name: base?.name || recipe?.name || (initialRecognition ? t('照片餐點') : ''), date: base?.date || initialDate, time: currentClock(base?.occurredAt, base?.timezone), timezone: base?.timezone || getPreferences().timezone,
+         slot: MEAL_SLOTS.some(([key]) => key === base?.mealSlot) ? base.mealSlot : base?.mealSlot ? 'custom' : 'lunch', customSlot: base?.mealSlot || '', status: base?.status || 'consumed', note: base?.note || '',
+-        items: structuredClone(initialRecognition ? mealRecognitionIngredients(initialRecognition) : baseCalculation?.input.items || base?.ingredients || recipe?.ingredients || []),
++        entryMode: mode === 'meal' && !initialRecognition && (startingManual || !startingItems.length) ? 'totals' : 'ingredients', manualNutrients: structuredClone(startingManual?.food.nutrients || []),
++        items: structuredClone(initialRecognition ? mealRecognitionIngredients(initialRecognition) : startingManual ? [] : startingItems),
+         ...((startingCalculation?.input.customNutrients || (!initialRecognition && (base?.customNutrients || recipe?.customNutrients))) ? { customNutrients: startingCalculation?.input.customNutrients || base?.customNutrients || recipe?.customNutrients } : {}),
+         ...((startingCalculation?.input.conversionRules || (!initialRecognition && (base?.conversionRules || recipe?.conversionRules))) ? { conversionRules: startingCalculation?.input.conversionRules || base?.conversionRules || recipe?.conversionRules } : {}),
+         attachmentIds: [...new Set([...(base?.attachmentIds || []), ...(initialRecognition?.attachmentIds || []), ...ctx.rows.filter(link => link.kind === 'media_links' && !link.deletedAt && link.data.targetKind === 'nutrition_records' && link.data.targetId === row?.id).map(link => link.data.mediaId)])] as string[], yieldGrams: String(base?.yieldGrams || recipe?.yieldGrams || ''), servings: String(base?.servings || recipe?.servings || ''), allocations: base?.allocations ? preserveConsumedMealAllocations(base, base, ctx.rows.filter(child => child.kind === 'nutrition_records' && !child.deletedAt && child.data.batchId === row?.id).map(child => child.data as NutritionRecord)).allocations : [], unmatched: initialRecognition ? unmatchedMealIngredients(initialRecognition.items, mealRecognitionIngredients(initialRecognition)) : [] }));
+@@ -217,12 +223,18 @@
+         }).catch(failure => { if (!controller.signal.aborted && active()) setError(failure.message); }).finally(() => { if (!controller.signal.aborted && active()) setMatching(false); });
+         return () => controller.abort();
+     }, [draft.ready, recognitionRow?.id, ctx.repo]);
+-    const calculation = React.useMemo(() => mealCalculation({ items: data.items, ...(data.portion ? { portion: data.portion } : {}), ...(data.customNutrients ? { customNutrients: data.customNutrients } : {}), ...(data.conversionRules ? { conversionRules: data.conversionRules } : {}) }), [data.items, data.portion, data.customNutrients, data.conversionRules]);
++    const totalsMode = mode === 'meal' && data.entryMode === 'totals' && !recognition;
++    const calculation = React.useMemo(() => mealCalculation({
++        items: totalsMode ? [mealTotalItem(data.entityId, data.version, data.name.trim() || t('餐點'), data.manualNutrients || [], startingManual)] : data.items,
++        ...(!totalsMode && data.portion ? { portion: data.portion } : {}), ...(data.customNutrients ? { customNutrients: data.customNutrients } : {}), ...(data.conversionRules ? { conversionRules: data.conversionRules } : {}),
++    }), [totalsMode, data.items, data.manualNutrients, data.name, data.version, data.portion, data.customNutrients, data.conversionRules]);
++    const hasMealInput = !totalsMode || (data.manualNutrients || []).some(item => item.value !== null && item.value !== '');
++
+     const ingredientCalculations = React.useMemo(() => data.items.map(item => mealCalculation({ items: [item], ...(data.customNutrients ? { customNutrients: data.customNutrients } : {}), ...(data.conversionRules ? { conversionRules: data.conversionRules } : {}) })), [data.items, data.customNutrients, data.conversionRules]);
+     const batch = React.useMemo(() => { if (mode !== 'batch' || !calculation.value) return null; try { return { value: allocateMealBatch({ schemaVersion: 1, name: data.name || t('批次料理'), date: data.date, timezone: data.timezone, calculation: calculation.value, ...(data.yieldGrams ? { yieldGrams: data.yieldGrams } : {}), ...(data.servings ? { servings: data.servings } : {}), allocations: data.allocations }), error: '' }; } catch (error: any) { return { value: null, error: error.message }; } }, [mode, calculation.value, data.allocations, data.yieldGrams, data.servings, data.date, data.timezone, data.name]);
+     const itemChange = (itemId: string, patch: Partial<MealIngredientInput>) => change({ items: data.items.map(item => { if (item.id !== itemId) return item; const next = { ...item, ...patch }; if (patch.quantity) { delete next.quantityEstimate; next.inputMethod = 'manual'; } return next; }) });
+     const submit = async () => {
+-        if (busy.current || mediaBusy.current || matching || identityBusy || !draft.ready || !calculation.value || unmatched.length || batch?.error) return; busy.current = true; setSaving(true); setError('');
++        if (busy.current || mediaBusy.current || matching || identityBusy || !draft.ready || !calculation.value || !hasMealInput || unmatched.length || batch?.error) return; busy.current = true; setSaving(true); setError('');
+         try {
+             if (recognition?.status !== 'confirmed' && recognition?.targetRecordId && (data.entityId !== recognition.targetRecordId || data.sourceRevision !== recognition.targetRecordRevision)) throw Error(t('原始餐點已變更，請重新開啟並建立新的辨識版本。'));
+             const snapshot = calculation.value, name = data.name.trim() || t('餐點');
+@@ -282,7 +294,9 @@
+         {recognition && calculation.value && <NutrientSummary compact totals={calculation.value.totals} custom={data.customNutrients}/>}
+         <fieldset disabled={saving || draft.committed}>
+         {mealFields}
+-        <Button kind={data.items.length ? '' : 'primary'} onClick={() => setSearch('new')} disabled={data.items.length >= 100}>{t('新增食材')}</Button>
++        {mode === 'meal' && !recognition && <div className="meal-entry-mode" role="group" aria-label={c('營養輸入方式', 'Nutrition entry', '栄養の入力方法')}><Button kind={totalsMode ? 'selected' : ''} aria-pressed={totalsMode} onClick={() => change({ entryMode: 'totals' })}>{c('本餐營養', 'Meal totals', '食事の栄養')}</Button><Button kind={!totalsMode ? 'selected' : ''} aria-pressed={!totalsMode} onClick={() => change({ entryMode: 'ingredients' })}>{c('依食材計算', 'By ingredient', '食材から計算')}</Button></div>}
++        {totalsMode && <NutrientFields quickMacros value={data.manualNutrients || []} custom={data.customNutrients} onChange={manualNutrients => change({ manualNutrients })} onCustomChange={customNutrients => change({ customNutrients })}/>}
++        {!totalsMode && <><Button kind={data.items.length ? '' : 'primary'} onClick={() => setSearch('new')} disabled={data.items.length >= 100}>{t('新增食材')}</Button>
+         {data.portion && <div className="nutrition-info"><div className="nutrition-grid"><NutritionLabel label="比例分子"><input inputMode="decimal" value={data.portion.numerator} onChange={event => change({ portion: { ...data.portion!, numerator: event.target.value } })}/></NutritionLabel><NutritionLabel label="比例分母"><input inputMode="decimal" value={data.portion.denominator} onChange={event => change({ portion: { ...data.portion!, denominator: event.target.value } })}/></NutritionLabel></div></div>}
+         {unmatched.map(item => <section className="nutrition-item" key={item.id}><strong>{item.name}</strong><p>{item.quantityEstimate?.best} {item.quantityEstimate?.unit} · {t('待選擇食品')}</p><div className="nutrition-actions"><Button onClick={() => setSearch(item.id)}>{t('選擇食品')}</Button><Button onClick={() => change({ unmatched: data.unmatched.filter(row => row.id !== item.id) })}>{t('移除')}</Button></div></section>)}
+         {data.items.map((item, index) => {
+@@ -303,13 +317,13 @@
+                 const food = { ...item.food }; if (event.target.value) food[field.key] = event.target.value; else delete food[field.key];
+                 itemChange(item.id, { food, inputMethod: 'manual' });
+             }}/></NutritionLabel>)}<NutritionLabel label="重量基準"><select value={item.weightBasis || 'edible'} onChange={event => { const next = { ...item, weightBasis: event.target.value as 'edible' | 'as_purchased' }; if (next.weightBasis === 'edible') delete next.edibleFraction; else next.edibleFraction ??= '1'; change({ items: data.items.map(row => row.id === item.id ? next : row) }); }}><option value="edible">{t('可食部分')}</option><option value="as_purchased">{t('購買總重量')}</option></select></NutritionLabel>{item.weightBasis === 'as_purchased' && <NutritionLabel label="可食比例（0–1）"><input inputMode="decimal" value={item.edibleFraction ?? ''} onChange={event => itemChange(item.id, { edibleFraction: event.target.value })}/></NutritionLabel>}<NutritionLabel label="熟重／生重比例"><input inputMode="decimal" value={item.cookingYield?.cookedGramsPerRawGram ?? ''} onChange={event => { const next = { ...item }; if (event.target.value) next.cookingYield = { cookedGramsPerRawGram: event.target.value, source: { provider: 'user', reference: data.entityId, version: data.version } }; else delete next.cookingYield; change({ items: data.items.map(row => row.id === item.id ? next : row) }); }}/></NutritionLabel></div><IngredientRetentionFields item={item} custom={data.customNutrients} sourceId={data.entityId} sourceVersion={data.version} onChange={retention => { const next = { ...item }; if (retention) next.retention = retention; else delete next.retention; change({ items: data.items.map(row => row.id === item.id ? next : row) }); }}/>{itemCalculation.value && <NutrientSummary totals={itemCalculation.value.totals} custom={data.customNutrients} compact/>}</details>
+-        </section>; })}
++        </section>; })}</>}
++        <NutritionLabel label="備註"><textarea className="meal-note-editor" rows={6} value={data.note} onChange={event => change({ note: event.target.value })}/></NutritionLabel>
+         {mode !== 'meal' && <div className="nutrition-grid"><NutritionLabel label="料理完成總重量（g）"><input inputMode="decimal" value={data.yieldGrams} onChange={event => change({ yieldGrams: event.target.value })}/></NutritionLabel><NutritionLabel label="料理總份數"><input inputMode="decimal" value={data.servings} onChange={event => change({ servings: event.target.value })}/></NutritionLabel></div>}
+         {mode === 'batch' && <section><h3>{t('分配至不同餐次')}</h3>{data.allocations.some(allocation => ctx.rows.some(row => row.kind === 'nutrition_records' && !row.deletedAt && row.data.batchId === data.entityId && row.data.allocationId === allocation.id && row.data.status === 'consumed')) && <p className="small muted">{t('已攝取餐次保留原始計算快照；需要修正時，從餐次時間軸修改。')}</p>}{data.allocations.map((part, index) => { const update = (patch: Partial<MealAllocation>) => change({ allocations: data.allocations.map(row => row.id === part.id ? { ...row, ...patch } : row) }); const allocationMode = part.cookedWeightGrams !== undefined ? 'weight' : part.servings !== undefined ? 'servings' : 'fraction'; const consumed = ctx.rows.some(child => child.kind === 'nutrition_records' && !child.deletedAt && child.data.batchId === data.entityId && child.data.allocationId === part.id && child.data.status === 'consumed'); return <fieldset className="nutrition-item" key={part.id} disabled={consumed}><strong>{t('餐盒')} {index + 1}</strong><div className="nutrition-grid"><NutritionLabel label="日期"><input type="date" value={part.date} onChange={event => update({ date: event.target.value })}/></NutritionLabel><NutritionLabel label="餐次"><select value={part.mealSlot} onChange={event => update({ mealSlot: event.target.value })}>{MEAL_SLOTS.map(([key, label]) => <option key={key} value={key}>{t(label)}</option>)}</select></NutritionLabel><NutritionLabel label="狀態"><select value={part.status} onChange={event => update({ status: event.target.value as MealAllocation['status'] })}>{['planned', 'consumed', 'discarded', 'cancelled'].map(status => <option key={status} value={status}>{t(statusLabel(status))}</option>)}</select></NutritionLabel><NutritionLabel label="分配方式"><select value={allocationMode} onChange={event => { const next = { ...part }; delete next.fraction; delete next.cookedWeightGrams; delete next.servings; if (event.target.value === 'weight') next.cookedWeightGrams = '0'; else if (event.target.value === 'servings') next.servings = '1'; else next.fraction = { numerator: '1', denominator: '2' }; change({ allocations: data.allocations.map(row => row.id === part.id ? next : row) }); }}>{[['fraction', '比例'], ['weight', '料理後重量'], ['servings', '份數']].map(([key, label]) => <option key={key} value={key}>{t(label)}</option>)}</select></NutritionLabel>{allocationMode === 'fraction' ? <><NutritionLabel label="比例分子"><input inputMode="decimal" value={part.fraction!.numerator} onChange={event => update({ fraction: { ...part.fraction!, numerator: event.target.value } })}/></NutritionLabel><NutritionLabel label="比例分母"><input inputMode="decimal" value={part.fraction!.denominator} onChange={event => update({ fraction: { ...part.fraction!, denominator: event.target.value } })}/></NutritionLabel></> : <NutritionLabel label={allocationMode === 'weight' ? '分餐重量（g）' : '分餐份數'}><input inputMode="decimal" value={allocationMode === 'weight' ? part.cookedWeightGrams : part.servings} onChange={event => update(allocationMode === 'weight' ? { cookedWeightGrams: event.target.value } : { servings: event.target.value })}/></NutritionLabel>}</div><Button onClick={() => change({ allocations: data.allocations.filter(row => row.id !== part.id) })}>{t('移除分餐')}</Button></fieldset>; })}<Button onClick={() => change({ allocations: [...data.allocations, { id: id(), date: data.date, mealSlot: 'lunch', status: 'planned', fraction: { numerator: '1', denominator: '2' } }] })}>{t('新增分餐')}</Button>{batch?.error && <p role="alert" className="error-box">{t(batch.error)}</p>}{batch?.value && <p>{t('未分配重量')} {nutrientNumber(batch.value.remainingWeightGrams)} g</p>}</section>}
+-        <NutritionLabel label="備註"><textarea value={data.note} onChange={event => change({ note: event.target.value })}/></NutritionLabel>
+         {mode === 'meal' && <MediaAttachments ctx={ctx} capture purpose="meal" onBusyChange={mediaBusyChange} onCaptured={startPhotoReview} draftOnly attachmentIds={data.attachmentIds} onRemoved={mediaId => draft.setValue(value => ({ ...value, attachmentIds: value.attachmentIds.filter(id => id !== mediaId) }))} target={{ kind: 'nutrition_records', id: data.entityId }} onAdded={rows => draft.setValue(value => ({ ...value, attachmentIds: [...new Set([...value.attachmentIds, ...rows.map(row => row.id)])] }))}/>}
+         {calculation.value ? <>{!recognition && <NutrientSummary compact totals={calculation.value.totals} custom={data.customNutrients}/>}<details><summary>{c('查看所有營養素', 'View all nutrients', 'View all nutrients')}</summary><NutrientSummary totals={calculation.value.totals} custom={data.customNutrients}/></details></> : data.items.length > 0 && !ingredientCalculations.some(item => item.error === calculation.error) && <p role="status" className="nutrition-info">{t(calculation.error)}</p>}
+-        </fieldset><div className="nutrition-actions sticky">{(error || draft.error) && <p role="alert" className="error-box nutrition-save-status">{t(error || draft.error)}</p>}{matching ? <p role="status" className="nutrition-save-status">{c('正在帶入食材…', 'Selecting ingredients…', '食材を選択中…')}</p> : unmatched.length > 0 ? <p role="status" className="nutrition-save-status">{c('請選擇食品：', 'Choose food: ', '食品を選択：')}{unmatched.map(item => item.name).join('、')}</p> : batch?.error ? <p role="status" className="nutrition-save-status">{t(batch.error)}</p> : null}<ActionMenu label={c('更多操作', 'More actions', 'その他の操作')} className="meal-save-options"><div className="meal-save-menu"><Button onClick={ctx.close} disabled={saving || mediaSaving}>{t('取消')}</Button><DiscardNutritionDraft ctx={ctx} clear={draft.clear} disabled={saving || mediaSaving}/></div></ActionMenu><Button type="submit" kind="primary" disabled={saving || mediaSaving || matching || !!identityBusy || !calculation.value || unmatched.length > 0 || !!batch?.error}>{t(saving ? '儲存中…' : mode === 'recipe' ? '保存食譜' : mode === 'batch' ? '保存料理與分餐' : recognition ? '確認並保存餐點' : '保存餐點')}</Button></div>
++        </fieldset><div className="nutrition-actions sticky">{(error || draft.error) && <p role="alert" className="error-box nutrition-save-status">{t(error || draft.error)}</p>}{matching ? <p role="status" className="nutrition-save-status">{c('正在帶入食材…', 'Selecting ingredients…', '食材を選択中…')}</p> : unmatched.length > 0 ? <p role="status" className="nutrition-save-status">{c('請選擇食品：', 'Choose food: ', '食品を選択：')}{unmatched.map(item => item.name).join('、')}</p> : batch?.error ? <p role="status" className="nutrition-save-status">{t(batch.error)}</p> : null}<ActionMenu label={c('更多操作', 'More actions', 'その他の操作')} className="meal-save-options"><div className="meal-save-menu"><Button onClick={ctx.close} disabled={saving || mediaSaving}>{t('取消')}</Button><DiscardNutritionDraft ctx={ctx} clear={draft.clear} disabled={saving || mediaSaving}/></div></ActionMenu><Button type="submit" kind="primary" disabled={saving || mediaSaving || matching || !!identityBusy || !calculation.value || !hasMealInput || unmatched.length > 0 || !!batch?.error}>{t(saving ? '儲存中…' : mode === 'recipe' ? '保存食譜' : mode === 'batch' ? '保存料理與分餐' : recognition ? '確認並保存餐點' : '保存餐點')}</Button></div>
+     </form>;
+ }
+ 
+@@ -429,7 +443,29 @@
+     if (!versions.length) return null;
+     return <section><h3>{t('餐點辨識版本')}</h3>{versions.slice(0, limit).map((row, index) => { const data = row.data as MealRecognitionDraft; return <details key={row.id}><summary>{index === 0 ? t('目前採用版本') : t('歷史版本')} · <time dateTime={row.createdAt}>{new Date(row.createdAt).toLocaleString(getPreferences().locale, { timeZone: getPreferences().timezone })}</time></summary>{data.text && <p>{data.text}</p>}{data.items.map(item => <div className="nutrition-item" key={item.id}><strong>{item.name}</strong>{item.quantityEstimate && <p>{t('照片原始估算')} {item.quantityEstimate.low}–{item.quantityEstimate.high} {item.quantityEstimate.unit} · {t('估計值')} {item.quantityEstimate.best}</p>}{item.confidence !== undefined && <p>{t('辨識信心')} {Math.round(item.confidence * 100)}%</p>}{item.selectedFood && <FoodSource food={item.selectedFood}/>}</div>)}{data.corrections.length > 0 && <p>{t('人工修正次數')} {data.corrections.length}</p>}{data.confirmation && <p>{t('確認時間')} <time dateTime={data.confirmation.confirmedAt}>{new Date(data.confirmation.confirmedAt).toLocaleString(getPreferences().locale, { timeZone: getPreferences().timezone })}</time></p>}{data.calculation && <NutrientSummary totals={data.calculation.totals} custom={data.calculation.input.customNutrients} compact/>}</details>; })}{versions.length > limit && <Button onClick={() => setLimit(limit + 10)}>{t('載入更多')}</Button>}</section>;
+ }
+-function NutritionRecordDetail({ ctx, row }: { ctx: UIContext; row: RecordRow }) { const data = row.data as NutritionRecord; return <section className="nutrition-form"><p>{data.date} · {t(mealSlotLabel(data.mealSlot))} · {t(statusLabel(data.status))} · {data.timezone}</p><div className="nutrition-actions"><Button onClick={() => ctx.modal(t('修改餐點'), <MealForm ctx={ctx} row={row}/>)}>{t('修改餐點')}</Button><Button onClick={() => { const recipe = snapshotRecipe(data.calculation, data.name); ctx.modal(t('複製餐點'), <MealForm ctx={ctx} recipe={recipe}/>); }}>{t('複製餐點')}</Button></div><NutrientSummary compact totals={data.calculation.totals} custom={data.calculation.input.customNutrients}/><details className="nutrition-details"><summary>{c('查看所有營養素', 'View all nutrients', 'すべての栄養素を見る')}</summary><NutrientSummary totals={data.calculation.totals} custom={data.calculation.input.customNutrients}/></details><h3>{t('食材')}</h3>{data.calculation.input.items.map(item => <section className="nutrition-item" key={item.id}><strong>{foodDisplayName(item.food)} · {item.quantity.value} {item.quantity.unit}</strong><p>{t(foodStateLabel(item.quantityState || item.food.state))} · {item.cookingMethod}</p><FoodSource food={item.food}/></section>)}{data.note && <p>{data.note}</p>}<RecognitionHistory ctx={ctx} recognitionId={data.recognitionId}/><MediaAttachments ctx={ctx} capture purpose="meal" target={{ kind: 'nutrition_records', id: row.id }} onCaptured={rows => ctx.modal(t('確認辨識餐點'), <MealPhotoForm ctx={ctx} targetRow={row} initialDate={data.date} initialAttachmentIds={rows.map(asset => asset.id)} draftKey={'nutrition:photo-draft:' + ctx.user.id + ':capture:' + rows.map(asset => asset.id).join(',')} autoStart/>)}/><div className="nutrition-actions"><Button onClick={() => ctx.modal(t('用照片重新分析'), <MealPhotoForm ctx={ctx} targetRow={row}/>)}>{t('用照片重新分析')}</Button><Button onClick={() => ctx.modal(t('保存為食譜'), <MealForm ctx={ctx} mode="recipe" recipe={snapshotRecipe(data.calculation, data.name)}/>)}>{t('保存為食譜')}</Button><Button onClick={() => ctx.modal(t('刪除餐點'), <div><p>{t('刪除此筆攝取紀錄？')}</p><Button onClick={async () => { const parent = data.batchId && ctx.rows.find(parent => parent.kind === 'meal_batches' && !parent.deletedAt && parent.id === data.batchId); if (parent) { if (!ctx.writeBatch) throw Error(t('批次寫入尚未就緒，請重新開啟。')); await ctx.writeBatch([{ kind: 'nutrition_records', entityId: row.id, data: {}, remove: true, expectedRevision: row.revision }, { kind: 'meal_batches', entityId: parent.id, data: updateMealBatchFromRecord(parent.data as MealBatch, { ...data, status: 'cancelled' }), expectedRevision: parent.revision }]); } else await ctx.write('nutrition_records', {}, row.id, true, row.revision); ctx.close(); }}>{t('確認刪除')}</Button></div>)}>{t('刪除')}</Button></div></section>; }
++function MealDetailTitle({ title }: { title: string }) {
++    const text = React.useRef<HTMLSpanElement>(null);
++    const [expanded, setExpanded] = React.useState(false), [overflows, setOverflows] = React.useState(false);
++    const titleId = React.useId();
++    React.useLayoutEffect(() => {
++        const element = text.current!;
++        const measure = () => setOverflows(element.scrollHeight > 2 * parseFloat(getComputedStyle(element).lineHeight) + 1);
++        const observer = new ResizeObserver(measure); observer.observe(element); measure();
++        return () => observer.disconnect();
++    }, [title]);
++    return <span className="meal-detail-title" data-expanded={expanded}><span className="meal-detail-title-text" ref={text} id={titleId}>{title}</span><button type="button" hidden={!overflows} className="meal-title-toggle" aria-controls={titleId} aria-expanded={expanded} aria-label={expanded ? c('收合餐點名稱', 'Collapse meal title', '食事名を折りたたむ') : c('展開完整餐點名稱', 'Show full meal title', '食事名をすべて表示')} onClick={() => setExpanded(value => !value)}><Icon name="arrow" size={18}/></button></span>;
++}
++
++function NutritionRecordDetail({ ctx, row }: { ctx: UIContext; row: RecordRow }) {
++    const data = row.data as NutritionRecord, ingredients = data.calculation.input.items.filter(item => !isMealTotalItem(item));
++    return <section className="nutrition-form meal-record">
++        <p className="meal-record-meta">{data.date} · {t(mealSlotLabel(data.mealSlot))} · {t(statusLabel(data.status))} · {data.timezone}</p>
++        <div className="nutrition-actions"><Button onClick={() => ctx.modal(t('修改餐點'), <MealForm ctx={ctx} row={row}/>)}>{t('修改餐點')}</Button><Button onClick={() => { const recipe = snapshotRecipe(data.calculation, data.name); ctx.modal(t('複製餐點'), <MealForm ctx={ctx} recipe={recipe}/>); }}>{t('複製餐點')}</Button></div>
++        <dl className="meal-record-macros">{NUTRIENTS.filter(def => ['energy', 'protein', 'carbohydrate', 'fat'].includes(def.id)).map(def => { const total = data.calculation.totals[def.id]; return <div key={def.id}><dt>{t(def.name)}</dt><dd>{nutrientNumber(total?.amount)} <small>{def.unit}</small>{total && !total.complete && total.amount !== null && <small className="nutrition-partial">{t('部分資料')}</small>}</dd></div>; })}</dl>
++        {data.note && <p className="meal-record-note">{data.note}</p>}
++        <details className="nutrition-details"><summary>{c('查看所有營養素', 'View all nutrients', 'すべての栄養素を見る')}</summary><NutrientSummary totals={data.calculation.totals} custom={data.calculation.input.customNutrients}/></details>
++        {ingredients.length > 0 && <details className="nutrition-details meal-record-ingredients"><summary>{t('食材')} · {ingredients.length}</summary>{ingredients.map(item => <section className="meal-ingredient-row" key={item.id}><strong>{foodDisplayName(item.food)}</strong><span>{item.quantity.value} {item.quantity.unit === 'serving' ? t('份') : item.quantity.unit} · {[t(foodStateLabel(item.quantityState || item.food.state)), item.cookingMethod].filter(Boolean).join(' · ')}</span><FoodSource food={item.food} showBasis={false}/></section>)}</details>}
++        <RecognitionHistory ctx={ctx} recognitionId={data.recognitionId}/><MediaAttachments ctx={ctx} capture purpose="meal" target={{ kind: 'nutrition_records', id: row.id }} onCaptured={rows => ctx.modal(t('確認辨識餐點'), <MealPhotoForm ctx={ctx} targetRow={row} initialDate={data.date} initialAttachmentIds={rows.map(asset => asset.id)} draftKey={'nutrition:photo-draft:' + ctx.user.id + ':capture:' + rows.map(asset => asset.id).join(',')} autoStart/>)}/><div className="nutrition-actions"><Button onClick={() => ctx.modal(t('用照片重新分析'), <MealPhotoForm ctx={ctx} targetRow={row}/>)}>{t('用照片重新分析')}</Button><Button onClick={() => ctx.modal(t('保存為食譜'), <MealForm ctx={ctx} mode="recipe" recipe={snapshotRecipe(data.calculation, data.name)}/>)}>{t('保存為食譜')}</Button><Button onClick={() => ctx.modal(t('刪除餐點'), <div><p>{t('刪除此筆攝取紀錄？')}</p><Button onClick={async () => { const parent = data.batchId && ctx.rows.find(parent => parent.kind === 'meal_batches' && !parent.deletedAt && parent.id === data.batchId); if (parent) { if (!ctx.writeBatch) throw Error(t('批次寫入尚未就緒，請重新開啟。')); await ctx.writeBatch([{ kind: 'nutrition_records', entityId: row.id, data: {}, remove: true, expectedRevision: row.revision }, { kind: 'meal_batches', entityId: parent.id, data: updateMealBatchFromRecord(parent.data as MealBatch, { ...data, status: 'cancelled' }), expectedRevision: parent.revision }]); } else await ctx.write('nutrition_records', {}, row.id, true, row.revision); ctx.close(); }}>{t('確認刪除')}</Button></div>)}>{t('刪除')}</Button></div></section>; }
+ 
+ export function nutritionRouteState(hash: string) {
+     const params = new URLSearchParams(hash.split('?')[1] || '');
+@@ -533,14 +569,13 @@
+             <Button kind="icon" aria-label={c('前一天', 'Previous day', '前日')} onClick={() => navigate({ from: dayMove(from, -1), date: dayMove(date, -1) })}><span className="flipped"><Icon name="arrow" size={18}/></span></Button>
+             {from === date ? <input type="date" aria-label={t('日期')} value={date} onChange={event => { if (event.target.value) navigate({ from: event.target.value, date: event.target.value }); }}/> : <time>{from} — {date}</time>}
+             <Button kind="icon" aria-label={c('後一天', 'Next day', '翌日')} onClick={() => navigate({ from: dayMove(from, 1), date: dayMove(date, 1) })}><Icon name="arrow" size={18}/></Button>
+-            <Button kind="text" onClick={() => navigate({ date: today(), from: today() })}>{t('今天')}</Button>
+-        <details className="nutrition-period-options"><summary aria-label={c('日期與選項', 'Date options', '日付のオプション')} title={c('日期與選項', 'Date options', '日付のオプション')}><Icon name="settings" size={18}/></summary><div className="nutrition-toolbar nutrition-range-toolbar"><NutritionLabel label="開始日期"><input type="date" value={from} max={date} onChange={event => navigate({ from: event.target.value })}/></NutritionLabel><NutritionLabel label="結束日期"><input type="date" value={date} min={from} onChange={event => { navigate({ date: event.target.value, ...(from === date ? { from: event.target.value } : {}) }); }}/></NutritionLabel><NutritionLabel label="攝取內容"><select value={view} onChange={event => navigate({ view: event.target.value as typeof view })}><option value="food">{c('僅飲食', 'Food-only', '食事のみ')}</option><option value="supplement">{c('僅保健食品', 'Supplement-only', 'サプリメントのみ')}</option><option value="combined">{c('飲食與保健食品合計', 'Combined', '食事とサプリメントの合計')}</option></select></NutritionLabel><Button onClick={() => navigate({ from: dayMove(date, -6) })}>{t('最近七天')}</Button>{from === date && <div className="nutrition-day-options"><NutritionDayComplete ctx={ctx} day={date}/><NutritionEnergy ctx={ctx} day={date}/></div>}</div></details></div>
++        <details className="nutrition-period-options"><summary aria-label={c('日期與選項', 'Date options', '日付のオプション')} title={c('日期與選項', 'Date options', '日付のオプション')}><Icon name="settings" size={18}/></summary><div className="nutrition-toolbar nutrition-range-toolbar"><NutritionLabel label="開始日期"><input type="date" value={from} max={date} onChange={event => navigate({ from: event.target.value })}/></NutritionLabel><NutritionLabel label="結束日期"><input type="date" value={date} min={from} onChange={event => { navigate({ date: event.target.value, ...(from === date ? { from: event.target.value } : {}) }); }}/></NutritionLabel><NutritionLabel label="攝取內容"><select value={view} onChange={event => navigate({ view: event.target.value as typeof view })}><option value="food">{c('僅飲食', 'Food-only', '食事のみ')}</option><option value="supplement">{c('僅保健食品', 'Supplement-only', 'サプリメントのみ')}</option><option value="combined">{c('飲食與保健食品合計', 'Combined', '食事とサプリメントの合計')}</option></select></NutritionLabel><Button onClick={() => navigate({ date: today(), from: today() })}>{t('今天')}</Button><Button onClick={() => navigate({ from: dayMove(date, -6) })}>{t('最近七天')}</Button>{from === date && <div className="nutrition-day-options"><NutritionDayComplete ctx={ctx} day={date}/><NutritionEnergy ctx={ctx} day={date}/></div>}</div></details></div>
+             {targets.length > 1 && <NutritionLabel label="比較目標版本"><select value={targetId} onChange={event => setTargetId(event.target.value)}><option value="">{t('此日期有多份目標，請選擇要比較的版本')}</option>{targets.map(row => <option key={row.id} value={row.id}>{row.data.name}</option>)}</select></NutritionLabel>}
+             {summary.data && (summary.data.recordedDates.length > 0 || targetValues) && <><div className="nutrition-stat-grid">{['energy', 'protein', 'carbohydrate', 'fat'].map(key => { const nutrient = NUTRIENTS.find(row => row.id === key)!, total = summary.data!.totals[key], goal = targetValues?.[key], comparison = goal ? compareNutritionTarget(total, goal) : null; return <div className="nutrition-stat" key={key}><span>{t(nutrient.name)}</span><strong>{nutrientNumber(total?.amount)} <small>{nutrient.unit}</small></strong>{goal && <small className="nutrition-stat-target">{t('目標')} {nutrientNumber(goal.amount)} {goal.unit}</small>}{comparison?.progress != null && <progress max={1} value={comparison.progress} aria-label={t(nutrient.name) + ' ' + t('目標')}/>}<span className="nutrition-stat-detail">{summary.data!.recordedDates.length > 0 && !total?.complete && <small>{t('營養資料不完整')}</small>}</span></div>; })}</div></>}
+             <div className="nutrition-section-title"><h2>{t('餐點')}</h2>{records(ctx, 'nutrition_records').some(row => row.data.date === dayMove(date, -1) && row.data.status === 'consumed') && <Button onClick={() => ctx.modal(t('複製昨天餐點'), <div><p>{t('複製的餐點會保存為待確認，吃完後再標記已攝取。')}</p><Button kind="primary" onClick={async () => { try { if (!ctx.writeBatch) throw Error(t('批次寫入尚未就緒，請重新開啟。')); const previous = records(ctx, 'nutrition_records').filter(row => row.data.date === dayMove(date, -1) && row.data.status === 'consumed'); const entries = previous.map(row => { const data: Record<string, any> = { ...row.data, date, status: 'planned', timezone: getPreferences().timezone }; delete data.occurredAt; delete data.batchId; delete data.allocationId; delete data.recognitionId; return { kind: 'nutrition_records' as const, entityId: stableId('nutrition-copy-day', JSON.stringify([ctx.user.id, row.id, date])), data }; }).filter(entry => !ctx.rows.some(row => row.id === entry.entityId)); if (!entries.length) { ctx.toast(t`沒有可複製的餐點，或 ${date} 已建立複本。`); ctx.close(); return; } await ctx.writeBatch(entries); ctx.close(); ctx.toast(t('餐點已保存於本機，待確認攝取')); } catch (error: any) { setError(error.message); ctx.close(); } }}>{t`複製到 ${date}`}</Button></div> )}>{t('複製昨天')}</Button>}</div>
+             {meals.slice(0, limit).map(row => {
+                 const identity = mealDiaryIdentity(row.data as NutritionRecord);
+-                return <article className="nutrition-diary-row" key={row.id}><button onClick={() => ctx.modal(identity.title, <NutritionRecordDetail ctx={ctx} row={row}/>)}><span className="nutrition-date">{row.data.date} · {t(mealSlotLabel(row.data.mealSlot))}</span><strong>{identity.title}</strong>{identity.ingredients && <small>{identity.ingredients}</small>}<span>{nutrientNumber(row.data.calculation.totals.energy?.amount)} kcal · {t(statusLabel(row.data.status))}</span></button>{row.data.status === 'planned' && <Button disabled={confirming} onClick={() => confirmConsumed(row)}>{t('我已吃完')}</Button>}</article>;
++                return <article className="nutrition-diary-row" key={row.id}><button onClick={() => ctx.modal(<MealDetailTitle title={identity.title}/>, <NutritionRecordDetail ctx={ctx} row={row}/>)}><span className="nutrition-date">{row.data.date} · {t(mealSlotLabel(row.data.mealSlot))}</span><strong>{identity.title}</strong>{identity.ingredients && <small>{identity.ingredients}</small>}<span>{nutrientNumber(row.data.calculation.totals.energy?.amount)} kcal · {t(statusLabel(row.data.status))}</span></button>{row.data.status === 'planned' && <Button disabled={confirming} onClick={() => confirmConsumed(row)}>{t('我已吃完')}</Button>}</article>;
+             })}{meals.length > limit && <Button onClick={() => setLimit(limit + 50)}>{t('載入更多')}</Button>}{!meals.length && <Empty title={t('這天還沒有餐點紀錄')} action={<Button onClick={() => openMeal()}>{t('記錄第一餐')}</Button>}/>}
+             {records(ctx, 'meal_recognitions').filter(row => row.data.mode !== 'label' && row.data.status !== 'confirmed' && row.data.status !== 'superseded').map(row => <div className="nutrition-diary-row" key={row.id}><span>{t('待確認餐點辨識')} · {row.updatedAt.slice(0, 10)}</span><Button onClick={() => ctx.modal(t('確認辨識餐點'), <MealPhotoForm ctx={ctx} recognitionId={row.id}/>)}>{t('繼續確認')}</Button></div>)}
+             {summary.data && <details className="nutrition-details"><summary>{t('營養素明細')}</summary><NutrientSummary totals={summary.data.totals} targets={targetValues} custom={[...new Map([...summary.data.customNutrients, ...target?.data.customNutrients || []].map(value => [value.id, value])).values()]}/>
+--- a/apps/web/src/lib/context.ts
++++ b/apps/web/src/lib/context.ts
+@@ -1,3 +1,4 @@
++import type { ReactNode } from 'react';
+ import type { RecordRow, Kind } from '../../../../packages/domain/types.ts';
+ import type { Repository } from '../../../../packages/storage/repository.ts';
+ import type { RestTimerScheduler } from './rest-timers.ts';
+@@ -22,7 +23,7 @@
+     sync: (options?: { mediaIds?: string[] }) => Promise<boolean | void>;
+     write: (kind: Kind, data: any, id?: string, remove?: boolean, expectedRevision?: number) => Promise<RecordRow>;
+     writeBatch?: (entries: { kind: Kind; data: any; entityId?: string; remove?: boolean; expectedRevision?: number }[]) => Promise<RecordRow[]>;
+-    modal: (title: string, content: any) => void;
++    modal: (title: ReactNode, content: any) => void;
+     close: () => void;
+     toast: (s: string) => void;
+     ask: (hint: any, text?: string) => void;
+--- a/apps/web/src/components/NutritionFields.tsx
++++ b/apps/web/src/components/NutritionFields.tsx
+@@ -104,9 +104,9 @@
+         {!cooked && <div className="nutrition-actions"><NutritionLabel label="營養素"><select value={selected} onChange={event => setSelected(event.target.value)}>{definitions.map(def => <option key={def.id} value={def.id}>{t(def.name)}</option>)}</select></NutritionLabel><Button disabled={!!value[selected]} onClick={() => onChange({ ...value, [selected]: { factor: '1', source: { provider: 'user', reference: sourceId, version: sourceVersion } } })}>{t('新增保留率')}</Button></div>}
+     </details>;
+ }
+-export function FoodSource({ food }: { food: FoodRevision }) {
++export function FoodSource({ food, showBasis = true }: { food: FoodRevision; showBasis?: boolean }) {
+     const provider = ({ usda: 'USDA', tfda: 'TFDA', nutrition5k: 'Nutrition5k' } as Record<string, string>)[food.source.provider];
+     const estimate = food.source.provider === 'usda' && /(?:^|,)\s*(?:NFS|NS as to)\b/i.test(food.name) ? c('資料庫平均', 'Database average', 'データベースの平均値')
+         : food.nutrients.some(nutrient => nutrient.status === 'estimated') ? c('估計營養', 'Estimated nutrients', '栄養量の推定値') : '';
+-    return <small className="muted">{provider && provider + ' · '}{food.basis.value} {food.basis.unit}{food.state === 'raw' ? ' · ' + t('生重') : food.state === 'cooked' ? ' · ' + t('熟重') : ''}{estimate && ' · ' + estimate}{food.source.provider === 'photo' && !food.nutrients.length ? ' · ' + c('營養值未填', 'Nutrition not entered', '栄養値未入力') : ''}</small>;
++    return <small className="muted">{[provider, showBasis ? food.basis.value + ' ' + food.basis.unit : '', showBasis && food.state === 'raw' ? t('生重') : showBasis && food.state === 'cooked' ? t('熟重') : '', estimate, food.source.provider === 'photo' && !food.nutrients.length ? c('營養值未填', 'Nutrition not entered', '栄養値未入力') : ''].filter(Boolean).join(' · ')}</small>;
+ }
+--- a/apps/web/src/pages/Nutrition.css
++++ b/apps/web/src/pages/Nutrition.css
+@@ -234,3 +234,52 @@
+   .meal-editor > .nutrition-actions.sticky { bottom: 0; padding-block: 6px; }
+   .meal-editor > .nutrition-actions > .btn.primary { padding-block: 8px; }
+ }
++
++/* Meal totals and prose stay together; secondary detail follows the note. */
++.meal-entry-mode { display:flex; gap:4px; margin-block:4px 12px; padding:4px; border:1px solid var(--line); border-radius:12px; }
++.meal-entry-mode > .btn { flex:1; min-inline-size:0; min-block-size:44px; border:0; background:transparent; color:var(--muted); white-space:normal; }
++.meal-entry-mode > .btn.selected { background:var(--raised); color:var(--accent); }
++.meal-editor .meal-note-editor { field-sizing:content; block-size:auto; min-block-size:10lh; max-block-size:none; line-height:1.65; resize:vertical; }
++.meal-record { gap:16px; }
++.meal-record-meta { margin:0; color:var(--muted); font-size:.8125rem; line-height:1.5; }
++.meal-record-macros { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; padding-block:12px; margin:0; border-block:1px solid var(--line); }
++.meal-record-macros > div { min-inline-size:0; }
++.meal-record-macros dt { color:var(--muted); font-size:.8125rem; }
++.meal-record-macros dd { margin:4px 0 0; font-size:1.375rem; line-height:1.3; font-weight:600; font-variant-numeric:tabular-nums; }
++.meal-record-macros > div:first-child dd { color:var(--accent); }
++.meal-record-macros dd small { font-size:.75rem; font-weight:400; color:var(--muted); }
++.meal-record-note { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; line-height:1.7; max-inline-size:66ch; }
++.meal-record .nutrition-details { margin:0; border-block-start:0; }
++.meal-ingredient-row { display:grid; gap:4px; padding:12px 0; border-block-start:1px solid var(--line); overflow-wrap:anywhere; }
++.meal-ingredient-row > span, .meal-ingredient-row > small { color:var(--muted); font-size:.875rem; }
++.meal-ingredient-row > small:empty { display:none; }
++.modal:has(.meal-detail-title) > header { align-items:flex-start; }
++.modal:has(.meal-detail-title) > header h2 { min-inline-size:0; flex:1; }
++.meal-detail-title { display:flex; align-items:flex-start; gap:4px; min-inline-size:0; }
++.meal-detail-title-text { flex:1; min-inline-size:0; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
++.meal-detail-title[data-expanded=true] .meal-detail-title-text { display:block; overflow:visible; -webkit-line-clamp:unset; }
++.meal-title-toggle { display:grid; place-items:center; flex:0 0 44px; inline-size:44px; min-block-size:44px; padding:8px; border:0; border-radius:8px; background:transparent; color:inherit; cursor:pointer; }
++.meal-title-toggle[hidden] { display:none; }
++.meal-title-toggle svg { transform:rotate(90deg); }
++.meal-detail-title[data-expanded=true] .meal-title-toggle svg { transform:rotate(-90deg); }
++.meal-title-toggle:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
++@container nutrition (inline-size < 41rem) {
++  .nutrition-page .nutrition-date-navigation { flex-wrap:nowrap; }
++  .nutrition-page .nutrition-date-navigation > input[type=date] { flex:1 1 0; }
++}
++@container nutrition (inline-size < 21rem) {
++  .nutrition-page .nutrition-stat-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,7em),1fr)); gap:12px 16px; }
++  .meal-record-macros { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 16px; }
++  .nutrition-page .nutrition-stat strong { flex-wrap:wrap; }
++}
++.nutrition-page .nutrition-date-navigation > .btn.icon,
++.nutrition-page .nutrition-period-options > summary { inline-size:44px; min-inline-size:44px; block-size:44px; min-block-size:44px; padding:8px; }
++/* Enlarged date text gets its own full-width field; the three navigation controls stay together. */
++@container nutrition (inline-size < 12em) {
++  .nutrition-page .nutrition-date-navigation { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; gap:4px; }
++  .nutrition-page .nutrition-date-navigation > input[type=date],
++  .nutrition-page .nutrition-date-navigation > time { grid-column:1 / -1; grid-row:1; inline-size:100%; min-block-size:44px; }
++  .nutrition-page .nutrition-date-navigation > .btn:first-child { grid-column:1; grid-row:2; }
++  .nutrition-page .nutrition-date-navigation > .btn:nth-child(3) { grid-column:2; grid-row:2; justify-self:start; }
++  .nutrition-page .nutrition-date-navigation > .nutrition-period-options { grid-column:3; grid-row:2; }
++}
+--- /dev/null
++++ b/tests/meal-totals.test.ts
+@@ -0,0 +1,37 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { calculateMealNutrition, validateNutritionRecord } from '../packages/domain/nutrition.ts';
++import { mealTotalItem, isMealTotalItem } from '../apps/web/src/lib/meal-totals.ts';
++import type { NutrientMeasurement } from '../packages/domain/nutrient-registry.ts';
++
++const nutrients: NutrientMeasurement[] = [
++    { id: 'kcal', nutrientId: 'energy', value: '742.5', unit: 'kcal', basis: 'mass', status: 'label' },
++    { id: 'protein', nutrientId: 'protein', value: '48.6', unit: 'g', basis: 'mass', status: 'label' },
++    { id: 'carbs', nutrientId: 'carbohydrate', value: '86.4', unit: 'g', basis: 'mass', status: 'label' },
++    { id: 'fat', nutrientId: 'fat', value: '22.8', unit: 'g', basis: 'mass', status: 'label' },
++];
++
++test('One-off meal totals retain exact decimals through the native meal calculation and record', () => {
++    const item = mealTotalItem('meal-1', 'v1', '午餐｜Salmon bowl・昼食', nutrients);
++    const calculation = calculateMealNutrition({ items: [item] });
++    const note = '完整午餐：185 g\n\nCooked grain / café 🪴\n\n日本語：昼食の記録。';
++    const record = validateNutritionRecord({ schemaVersion: 1, name: item.food.name, date: '2026-12-06', timezone: 'Asia/Taipei', status: 'consumed', mealSlot: 'lunch', occurredAt: '2026-12-06T04:20:00.000Z', calculation, note });
++    assert.deepEqual(['energy', 'protein', 'carbohydrate', 'fat'].map(key => record.calculation.totals[key].amount), ['742.5', '48.6', '86.4', '22.8']);
++    assert.equal(record.note, note);
++    assert.deepEqual(record.calculation.input.items[0].food.nutrients, nutrients);
++    assert.equal(item.food.source.sourceId, 'meal-1');
++    assert.equal(isMealTotalItem(item), true);
++});
++
++test('Editing direct totals retains embedded item and measurement IDs, and zero remains known', () => {
++    const original = mealTotalItem('meal-1', 'v1', '午餐', nutrients);
++    const edited = mealTotalItem('meal-1', 'v2', '午餐｜修改', nutrients.map(row => row.nutrientId === 'fat' ? { ...row, value: '0', status: 'zero' } : row), original);
++    assert.equal(edited.id, original.id);
++    assert.equal(edited.food.source.sourceId, original.food.source.sourceId);
++    assert.deepEqual(edited.food.nutrients.map(row => row.id), original.food.nutrients.map(row => row.id));
++    const calculation = calculateMealNutrition({ items: [edited] });
++    assert.equal(calculation.totals.fat.amount, '0');
++    assert.equal(calculation.totals.fat.complete, true);
++    assert.equal(calculation.totals.fiber?.amount ?? null, null);
++    assert.equal(original.food.nutrients.find(row => row.nutrientId === 'fat')?.value, '22.8');
++});
+--- /dev/null
++++ b/tests/exercise-query.test.ts
+@@ -0,0 +1,16 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { exerciseCatalog, emptyExerciseFilter, filterExercises } from '../apps/web/src/lib/exercises.ts';
++import type { RecordRow } from '../packages/domain/types.ts';
++
++test('Existing translated aliases support reordered words and dash variants without inventing exercises', () => {
++    const exercise: RecordRow = { id: 'rowing', kind: 'exercises', userId: 'owner', revision: 1, createdAt: '2026-12-06T00:00:00Z', updatedAt: '2026-12-06T00:00:00Z', deletedAt: null, data: { name: 'Dumbbell Row', equipment: '啞鈴', primaryMuscles: ['背'], aliases: [] } };
++    const before = structuredClone(exercise);
++    const catalog = exerciseCatalog([exercise], 'owner');
++    for (const query of ['One-arm Dumbbell Row', 'one‑arm dumbbell row', 'row dumbbell one arm', '單手啞鈴划船']) {
++        assert(filterExercises(catalog, { ...emptyExerciseFilter, query }).some(row => row.id === exercise.id), query);
++    }
++    assert.equal(filterExercises(catalog, { ...emptyExerciseFilter, query: 'one-arm barbell row' }).length, 0);
++    assert.equal(filterExercises(catalog, { ...emptyExerciseFilter, query: 'One-arm Dumbbell Row', equipment: '槓鈴' }).length, 0);
++    assert.deepEqual(exercise, before);
++});

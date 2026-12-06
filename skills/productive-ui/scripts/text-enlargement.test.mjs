@@ -14,8 +14,9 @@ try {
     html{font-size:16px;line-height:24px}body{font-size:1rem}
     .parent{font-size:20px;line-height:30px}.nested{font-size:.75em;line-height:22.5px}
     .normal{font-size:14px;line-height:normal}.panel{font-size:1.1rem}
+    .rail{width:12rem;font-size:20px;line-height:30px}
   </style></head><body><div class="parent"><span class="nested">Nested text｜巢狀文字</span></div>
-    <p class="normal">Original normal line height</p><select><option>Native select</option></select>
+    <nav class="rail">Long navigation label</nav><p class="normal">Original normal line height</p><select><option>Native select</option></select>
     <input type="checkbox" checked><input type="number" value="12"><button id="rerender">Open details</button>
     <div id="dynamic"><p>Existing panel</p></div><div contenteditable="true">Authored text</div>
     <script>
@@ -26,7 +27,9 @@ try {
         document.querySelector('#dynamic').innerHTML='<section class="panel"><h2>Reopened panel</h2><p>New content</p></section>';
       };
     </script></body></html>`);
+  const originalRailWidth = await page.locator('.rail').evaluate(el => el.getBoundingClientRect().width);
   const initial = await page.evaluate(enlargeText, 2); observations.push(initial);
+  assert.equal(await page.locator('.rail').evaluate(el => el.getBoundingClientRect().width), originalRailWidth * 2);
   assert.equal(initial.includesHTML, true);
   assert.equal(initial.elementCount, await page.evaluate(() => [...document.querySelectorAll('*')].filter(e => e instanceof HTMLElement).length));
   assert.equal(initial.complete, true);
@@ -55,6 +58,15 @@ try {
   await page.evaluate(restoreText);
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize), '16px');
   assert.equal(await page.evaluate(() => window.editorStyleMutations), 0);
+  const fixedRoot = await page.evaluate(enlargeText, {factor: 2, includeRoot: false}); observations.push(fixedRoot);
+  assert.equal(fixedRoot.includesHTML, false); assert.equal(fixedRoot.complete, true);
+  assert.deepEqual(fixedRoot.rootFontSize, {original: '16px', actual: '16px'});
+  assert.equal(fixedRoot.addedCount, 0);
+  assert.equal(await page.locator('.rail').evaluate(el => el.getBoundingClientRect().width), originalRailWidth);
+  const rail = fixedRoot.measurements.find(e => e.classes === 'rail');
+  assert.equal(rail.actual.fontSize, '40px'); assert.equal(rail.actual.lineHeight, '60px');
+  assert.equal(await page.evaluate(() => window.editorStyleMutations), 0);
+  await page.evaluate(restoreText);
   if (process.argv[2]) await writeFile(process.argv[2], JSON.stringify({passed: true, observations}, null, 2) + '\n');
   console.log(JSON.stringify({passed: true, initialElements: initial.elementCount, postAdded: post.addedCount, postDisconnected: post.disconnectedCount, recapturedElements: recaptured.elementCount}));
 } finally {

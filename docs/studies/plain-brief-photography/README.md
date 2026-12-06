@@ -2,6 +2,10 @@
 
 A complete static website for a fictional independent studio in Tainan. The site serves portrait, family and personal-brand photography clients. Open [index.html](index.html) to use it.
 
+## Current refinement 4
+
+The current canonical site includes participant-aware package quotes, import feedback beside its action and a complete mobile inquiry summary. The matched replay passes74 groups; the subsequent independent review gives94/100, daily adoption Yes and world-class Conditional. [Exact refinement and replay](../../reviews/v08/manri-refinement-60/README.md) · [Sealed independent judgment](../../reviews/v08/ordinary-cold-62/photography-ui-verdict-sealed.md).
+
 ## Use the site
 
 Browse six licensed images, filter by service, open a photograph, compare three plans and choose a direction for an inquiry. “用這個方向詢問” keeps the photograph, chooses its matching service and opens the draft. Fill as much as you know; all authored fields and reference choices are saved locally.
@@ -47,4 +51,10 @@ Full check results and sources: [review](https://github.com/susuky/productive-ui
 Photography: Zura Modebadze, Elina Fairytale and cottonbro studio through Pexels; Michael Dam through Unsplash. Noto Serif TC and Cormorant Garamond use the SIL Open Font License 1.1. Exact source and license links are attached to each record.
 
 
-Current refinement: [MANRI v2](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/ordinary-refinement-44/photo-final-v2/DELTA.md). The frozen first handoff remains in [initial/](https://susuky.github.io/productive-ui/studies/plain-brief-photography/initial/).
+Earlier refinement: [MANRI v2](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/ordinary-refinement-44/photo-final-v2/DELTA.md). The frozen first handoff remains in [initial/](https://susuky.github.io/productive-ui/studies/plain-brief-photography/initial/).
+
+## Offline reopening — refinement 3
+
+The canonical site now includes the verified refinement 3 service worker. After the first successful visit over localhost or HTTPS, the site, six photographs, fonts and credits reopen offline. Inquiry data continues to use the original native format and complete local fields.
+
+The original refinement 2 offline reload failure, complete browser-close/offline-reopen replay, 14-field native transfer and all before/after images remain in [refinement 50](../../reviews/v08/manri-refinement-50/README.md). Canonical integration repeats the actual offline navigation with the deployed directory scope; see [integration evidence](https://github.com/susuky/productive-ui/tree/main/evidence/v08/release-integration-49/manri).

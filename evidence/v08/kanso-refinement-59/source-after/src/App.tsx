@@ -1,0 +1,5335 @@
+import type { SearchPanelState } from "./components/SearchPanel";
+import { importableCanvasFile } from "./lib/nativeCanvasImport";
+import { discardImportUpload, importFailureMessage, uploadImportFiles, type ImportUploadFailure } from "./lib/importUpload";
+import "./components/import-transfer.css";
+import { expenseTargetFromId, expenseTargetId } from "./lib/expenseNavigation";
+import "./components/note-list-order.css";
+import KnowledgeDesk from "./components/KnowledgeDesk";
+import WorkspaceDirectory from "./components/WorkspaceDirectory";
+import NoteExportMenu from "./components/NoteExportMenu";
+import "./components/active-workspace.css";
+import { Compass } from "lucide-react";
+import { useWorkspaceLayout, type EditorPane, type WorkspaceMode } from "./lib/useWorkspaceLayout";
+import WorkspaceEditors, { WorkspaceModeMenu } from "./components/WorkspaceEditors";
+import { resolveBlockTarget } from "./lib/blockIdentity";
+import { Pin, PinOff } from "lucide-react";
+import { prepareOpening, openingDatabaseIds, prefetchOpening, takePrefetchedOpening, loadDatabaseEditor, type OpeningData } from "./lib/workspaceOpening";
+import WorkspaceMentions from "./components/WorkspaceMentions";
+import DocumentEditors from "./components/DocumentEditors";
+import DatabaseCreate from "./components/DatabaseCreate";
+import { setLocalPreference } from "./lib/localPreference";
+import { uuidv4 } from "lib0/random";
+import { sessionLocked, sessionLockKey, sessionLockEvent, setSessionLocked } from "./lib/sessionLock";
+import {
+  lazy,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
+import {
+  FileText,
+  Inbox,
+  Clock,
+  Star,
+  Network,
+  PenTool,
+  Plus,
+  Search,
+  ChevronDown,
+  ChevronUp,
+  ChevronRight,
+  PanelLeft,
+  PanelLeftClose,
+  ArrowLeft,
+  ChevronLeft,
+  PanelRightClose,
+  Maximize2,
+  Minimize2,
+  SquarePen,
+  MoreHorizontal,
+  History,
+  Link2,
+  List,
+  Download,
+  Upload,
+  Trash2,
+  Settings,
+  Moon,
+  Sun,
+  X,
+  Check,
+  Folder,
+  Tag,
+  ArrowUpDown,
+  Sparkles,
+  Menu,
+  CornerDownLeft,
+  WifiOff,
+  ListChecks,
+  CircleHelp,
+  PlayCircle,
+  ArrowDownUp,
+  CheckCircle2,
+  CircleAlert,
+  Columns2,
+  CalendarDays,
+  SlidersHorizontal,
+  FolderSync,
+  GripVertical,
+  Archive,
+} from "lucide-react";
+import { copyText } from "./lib/copyText";
+import { TrashScopeBar } from "./components/TrashScopeBar";
+import { CaptureDraftStore, emptyCapture, type CaptureDraft } from "./lib/captureDraft";
+import { splitCaptureText, captureTextBlocks } from "../shared/capture-text.mjs";
+import { isComposingKey } from "./lib/keyboard";
+import { internalNoteLink } from "./lib/internalNoteLinks";
+import { expectCollabSnapshot, getCollab, setCollabName, localNoteSnapshot, connectCreatedNote, pauseCollab } from "./lib/collab";
+import { localNote, localNotes, localNotesEvent, newLocalNote, rememberLocalNote, forgetLocalNote, type LocalNote, type GraphNoteLink } from "./lib/localNotes";
+import {
+  kindIcons,
+  kindLabels,
+  listExcerpt,
+  noteDate,
+  shortcutLabel,
+  type NoteTab,
+} from "./lib/workspaceNotes";
+import { useWorkspaceTabs, type OpenMode } from "./lib/useWorkspaceTabs";
+import {
+  CommandPalette,
+  type PaletteAction,
+} from "./components/CommandPalette";
+import { NoteTabs } from "./components/NoteTabs";
+import SaveStatus from "./components/SaveStatus";
+import DevicePresence from "./components/DevicePresence";
+import { CourseLearningBar } from "./components/CourseLearning";
+import PersonalTasks, { TaskReminderNotice } from "./components/PersonalTasks";
+import DatabasePropertySyncNotice from "./components/DatabasePropertySyncNotice";
+import NoteConnections from "./components/NoteConnections";
+import type { GraphRange } from "./components/GraphView";
+import { PageTrail, WorkspaceTree, type TrailItem, type TreeShortcut } from "./components/WorkspaceNavigation";
+import { DocumentTitle, NoteSurface } from "./components/NoteSurface";
+import NoteIcon from "./components/NoteIcon";
+import ShortcutPicker, { type ShortcutTarget } from "./components/ShortcutPicker";
+import NotionImportReview, { type ImportReview, type ImportDecisions } from "./components/NotionImportReview";
+import { NoteAppearanceControls, NoteAppearanceDialog } from "./components/NoteAppearance";
+import { noteCover, openNoteAppearance } from "./lib/noteAppearance";
+import FeatureBoundary from "./components/FeatureBoundary";
+import type { SecondaryState } from "./components/SecondaryNote";
+import "./components/reading-workflows.css";
+import "./components/Settings.css";
+import LinkHoverPreview from "./components/LinkHoverPreview";
+const SecondaryNote = lazy(() => import("./components/SecondaryNote"));
+const SearchPanel = lazy(() => import("./components/SearchPanel"));
+const OfflineManager = lazy(() => import("./components/OfflineManager"));
+const TemplatesPanel = lazy(() => import("./components/ReadingWorkflows").then(module => ({ default: module.TemplatesPanel })));
+const WorkspacePresets = lazy(() => import("./components/ReadingWorkflows").then(module => ({ default: module.WorkspacePresets })));
+const VaultPanel = lazy(() => import("./components/ReadingWorkflows").then(module => ({ default: module.VaultPanel })));
+import { NoteRowMenu } from "./components/NoteRowMenu";
+import { useContextMenu } from "./components/ContextMenu";
+import NotebookPicker from "./components/NotebookPicker";
+import NotebookSelect from "./components/NotebookSelect";
+import { blockHeadings, type OutlineHeading } from "./lib/documentOutline";
+import OutlineNavigation from "./components/OutlineNavigation";
+import {
+  api,
+  getBootstrap,
+  type Note,
+  type Notebook,
+  type NoteKind,
+  type Bootstrap,
+} from "./lib/api";
+const VersionContent = lazy(() => import("./components/VersionContent"));
+const RecordProperties = lazy(() => import("./components/RecordProperties"));
+const ExpenseLedger = lazy(() => import("./components/ExpenseLedger"));
+const editorModules = {
+  document: () => import("./components/BlockEditor"),
+  markdown: () => import("./components/MarkdownEditor"),
+  html: () => import("./components/HtmlEditor"),
+  canvas: () => import("./components/CanvasEditor"),
+  database: loadDatabaseEditor,
+};
+const MarkdownEditor = lazy(editorModules.markdown);
+const HtmlEditor = lazy(editorModules.html);
+const CanvasEditor = lazy(editorModules.canvas);
+const DatabaseEditor = lazy(editorModules.database);
+const GraphView = lazy(() => import("./components/GraphView"));
+const AgentPanel = lazy(() => import("./components/AgentPanel"));
+const loadCourseMaterials = () => import("./components/CourseMaterials");
+const CourseMaterials = lazy(loadCourseMaterials);
+function preloadNoteEditor(note: Note) {
+  const source = note.source || note.content?.source;
+  const load = source?.provider === "coursehub" && source.file ? loadCourseMaterials : editorModules[note.kind];
+  // Fetch the requested editor alongside note data, before the first workspace layout.
+  void load().catch(() => {});
+}
+const mobileViewport = "(max-width: 760px)";
+const tutorialLessons = [
+  { title: "書櫃、資料列與檢視", file: "tutorial-notion" },
+  { title: "搜尋、編輯與整理", file: "tutorial-workspace" },
+  { title: "Markdown 與互動教材", file: "tutorial-editors" },
+  { title: "圖譜、白板與 AI 助理", file: "tutorial-connections" },
+];
+
+type ImportProblem = { name: string; error: string; attachment_id?: string };
+type ImportConfirmation = { decisions: ImportDecisions; notebookId: string };
+type ImportRetry = { files: File[]; confirmation?: ImportConfirmation; uploadId?: string };
+type TransferFeedback = {
+  title: string;
+  problems?: ImportProblem[];
+  warnings?: ImportProblem[];
+  retrying?: string;
+  pending?: boolean;
+  backupRetry?: { requestId?: string };
+  importPhase?: "uploading" | "cancelling" | "applying";
+  progress?: { loaded: number; total: number };
+  importRetry?: ImportRetry;
+  cancelUploadId?: string;
+};
+type BackupUpdate = {
+  requestId: string; state: string; stage?: string; count?: number;
+  missingCount?: number; missingAssets?: (string | { path: string })[];
+  error?: string; downloadUrl?: string;
+};
+
+type Scope =
+  | "all"
+  | "inbox"
+  | "recent"
+  | "favorites"
+  | "trash"
+  | "notebook"
+  | "tag"
+  | "canvas";
+type ListLocation = { scope: Scope; id: string };
+const listSortKey = (scope: Scope, id = "") => scope === "notebook" || scope === "tag" ? scope + ":" + id : scope === "canvas" ? "kind:canvas" : scope;
+function storedListSorts(): Record<string,string> {
+  try {
+    const values=JSON.parse(localStorage.getItem("kanso-list-sorts") || "{}") || {};
+    const saved=JSON.parse(localStorage.getItem("kanso-navigation") || "null");
+    const legacy=localStorage.getItem("kanso-sort");
+    if (!Object.keys(values).length && legacy && legacy !== "updated" && saved?.scope) values[listSortKey(saved.scope,saved.id)]=legacy;
+    return values;
+  } catch { return {}; }
+}
+function noteListDate(note: Note, created = false) {
+  return created ? note.list_created_at ?? note.created_at : note.list_updated_at ?? note.updated_at;
+}
+const scopeLabels: Record<string, string> = {
+  all: "所有筆記",
+  inbox: "收件匣",
+  recent: "最近",
+  favorites: "收藏",
+  trash: "垃圾桶",
+  canvas: "白板",
+};
+const emptyScopeText: Partial<Record<Scope, string>> = {
+  favorites: "尚未收藏筆記",
+  recent: "沒有最近開啟的筆記",
+  canvas: "還沒有白板",
+  trash: "垃圾桶是空的",
+};
+function listLocation(params: URLSearchParams): ListLocation | undefined {
+  if (params.get("view") !== "list") return;
+  const scope = params.get("scope");
+  if (!scope) return;
+  if (scope === "notebook" || scope === "tag") {
+    const id = params.get("id");
+    if (id) return { scope, id };
+  } else if (Object.hasOwn(scopeLabels, scope)) return { scope: scope as Scope, id: "" };
+}
+type NoteFilter = { scope: Scope; notebookId: string; tag: string };
+function matchesCategory(note: Note, { scope, notebookId, tag }: NoteFilter) {
+  return (
+    (scope === "trash" ? note.trashed : !note.trashed) &&
+    (scope !== "favorites" || note.favorite) &&
+    (scope !== "inbox" || note.notebook_id === "inbox") &&
+    (scope !== "notebook" || note.notebook_id === notebookId) &&
+    (scope !== "tag" || note.tags?.includes(tag)) &&
+    (scope !== "canvas" || note.kind === "canvas")
+  );
+}
+function noteFromTab(tab: NoteTab): Note {
+  return {
+    ...tab,
+    workspace_id: "",
+    created_at: "",
+    updated_at: tab.updated_at || "",
+    excerpt: tab.excerpt || "",
+    tags: tab.tags || [],
+    favorite: !!tab.favorite,
+    trashed: !!tab.trashed,
+  };
+}
+function withNoteMetadata(note: Note, metadata: Note) {
+  if (note.id !== metadata.id || metadata.updated_at < note.updated_at) return note;
+  const { content, yjs_state, ...fields } = metadata;
+  // A same-revision summary may come from an older offline cache. Preserve the
+  // full note's navigation, including empty ancestry returned by a fresh read.
+  const navigation = metadata.updated_at === note.updated_at && note.breadcrumbs !== undefined
+    ? { notebook_id: note.notebook_id, breadcrumbs: note.breadcrumbs, parentPageId: note.parentPageId,
+        children: note.children, record: note.record, notionRole: note.notionRole }
+    : {};
+  return { ...note, ...fields, ...navigation };
+}
+function DocumentTags({ tags, disabled, focus = false, onFocus, onSave }: {
+  tags: string[];
+  disabled: boolean;
+  focus?: boolean;
+  onFocus?: () => void;
+  onSave: (tags: string[]) => void;
+}) {
+  const input = useRef<HTMLInputElement>(null);
+  const [draft, setDraft] = useState<{ text: string; original: string[] } | null>(null);
+  useEffect(() => {
+    if (focus && !disabled) input.current?.focus({ preventScroll: true });
+  }, [focus, disabled]);
+  return (
+    <input
+      ref={input}
+      onFocus={onFocus}
+      onKeyDown={event => {
+        if (event.key === "Enter" && !isComposingKey(event.nativeEvent)) {
+          event.preventDefault();
+          event.currentTarget.blur();
+        }
+      }}
+      className="document-tags"
+      aria-label="筆記標籤"
+      disabled={disabled}
+      placeholder="加入標籤"
+      value={draft?.text ?? tags.join(", ")}
+      onChange={(e) => setDraft({ text: e.target.value, original: draft?.original ?? tags })}
+      onBlur={() => {
+        if (!draft) return;
+        const edited = [...new Set(draft.text.split(/[#，,]/).map((tag) => tag.trim()).filter(Boolean))];
+        const next = edited.filter((tag) => !draft.original.includes(tag) || tags.includes(tag));
+        for (const tag of tags) {
+          if (!draft.original.includes(tag) && !next.includes(tag)) next.push(tag);
+        }
+        setDraft(null);
+        if (next.length !== tags.length || next.some((tag, i) => tag !== tags[i])) onSave(next);
+      }}
+    />
+  );
+}
+function Modal({
+  open,
+  onClose,
+  title,
+  children,
+  className = "",
+}: {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (open && ref.current && !ref.current.open) {
+      ref.current.showModal();
+      ref.current
+        .querySelector<HTMLElement>("[data-initial-focus]")
+        ?.focus({ preventScroll: true });
+    } else if (!open && ref.current?.open) ref.current?.close();
+  }, [open]);
+  return (
+    <dialog
+      ref={ref}
+      aria-label={title}
+      className={"modal " + className}
+      onClose={(event) => {
+        if (event.target === event.currentTarget && !event.currentTarget.open) onClose();
+      }}
+      onCancel={(event) => {
+        if (event.target !== event.currentTarget) return;
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(e) => {
+        if (e.target === ref.current) onClose();
+      }}
+    >
+      <div className="modal-inner">
+        <header className="modal-header">
+          <h2>{title}</h2>
+          <button aria-label="關閉" className="icon-button" onClick={onClose}>
+            <X size={18} />
+          </button>
+        </header>
+        {open ? children : null}
+      </div>
+    </dialog>
+  );
+}
+function Loading({ excerpt }: { excerpt?: string }) {
+  return (
+    <div className="loading-surface" role="status" aria-label="開啟筆記">
+      <span className="sr-only">開啟中</span>
+      <div className="loading-document" aria-hidden="true">
+        {excerpt && <p className="opening-excerpt">{excerpt}</p>}
+        <span className="skeleton-line" />
+        <span className="skeleton-line short" />
+      </div>
+    </div>
+  );
+}
+function Resizer({
+  name,
+  controls,
+  width,
+  min,
+  max,
+  defaultWidth,
+  onResize,
+}: {
+  name: string;
+  controls: string;
+  width: number;
+  min: number;
+  max: number;
+  defaultWidth: number;
+  onResize: (value: number) => void;
+}) {
+  return (
+    <div
+      className="pane-resizer"
+      role="separator"
+      aria-label={name}
+      aria-controls={controls}
+      aria-orientation="vertical"
+      aria-valuemin={min}
+      aria-valuemax={max}
+      aria-valuenow={Math.round(width)}
+      aria-valuetext={Math.round(width) + " px"}
+      title={name + " · 點兩下還原"}
+      onDoubleClick={() => onResize(defaultWidth)}
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+          e.preventDefault();
+          onResize(
+            (e.currentTarget.previousElementSibling?.getBoundingClientRect()
+              .width || 220) + (e.key === "ArrowLeft" ? -16 : 16),
+          );
+        }
+      }}
+      onPointerDown={(e) => {
+        e.preventDefault();
+        const width =
+            e.currentTarget.previousElementSibling?.getBoundingClientRect()
+              .width || 220,
+          start = e.clientX;
+        const move = (ev: PointerEvent) => onResize(width + ev.clientX - start),
+          stop = () => {
+            window.removeEventListener("pointermove", move);
+            window.removeEventListener("pointerup", stop);
+            window.removeEventListener("pointercancel", stop);
+          };
+        window.addEventListener("pointermove", move);
+        window.addEventListener("pointerup", stop);
+        window.addEventListener("pointercancel", stop);
+      }}
+    />
+  );
+}
+function graphRangeFromAddress(params: URLSearchParams): GraphRange {
+  const value = Number(params.get("depth"));
+  const depth = [1, 2, 3].includes(value) ? value : 0;
+  return { depth, root: depth ? params.get("root") || params.get("note") || undefined : undefined };
+}
+const captureOpenKey = "kanso-quick-capture-open";
+
+export default function App() {
+  const [requiresAuth, setRequiresAuth] = useState(sessionLocked),
+    [accessCode, setAccessCode] = useState(""),
+    [authBusy, setAuthBusy] = useState(false),
+    [displayName, setDisplayName] = useState(
+      localStorage.getItem("kanso-name") || "使用者",
+    );
+  const [boot, setBoot] = useState<Bootstrap | null>(null),
+    [notes, setNotes] = useState<Note[]>([]),
+    [total, setTotal] = useState(0),
+    [notebooks, setNotebooks] = useState<Notebook[]>([]),
+    [active, setActive] = useState<Note | null>(null),
+    [error, setError] = useState(""),
+    [loading, setLoading] = useState(true);
+  const authMethod = boot?.authMethod || localStorage.getItem("kanso-auth-method") || "token";
+  const [scope, setScope] = useState<Scope>("all"),
+    [notebookId, setNotebookId] = useState(""),
+    [tag, setTag] = useState(""),
+    [query, setQuery] = useState(""),
+    [sort, setSort] = useState("created"),
+    [includeArchive, setIncludeArchive] = useState(false),
+    [browseOnly,setBrowseOnly]=useState(false),
+    [knowledgeDesk, setKnowledgeDesk] = useState(false),
+    [expenseRequest, setExpenseRequest] = useState<{ databaseId: string; rowId: string; properties?: Record<string, unknown> } | null>(null),
+    [deskReading, setDeskReading] = useState(() => Boolean(history.state?.fromDesk)),
+    [graph, setGraph] = useState(false),
+    [graphLocation, setGraphLocation] = useState<GraphRange & { entry: number }>({ depth: 0, entry: 0 }),
+    [courseLibrary, setCourseLibrary] = useState(false),
+    [tasksView, setTasksView] = useState(false),
+    [courseLibraryMounted, setCourseLibraryMounted] = useState(false),
+    [wideListShown, setWideListShown] = useState(false),
+    [agent, setAgent] = useState(false),
+    [agentStandalone, setAgentStandalone] = useState(false),
+    [agentSelection, setAgentSelection] = useState(""),
+    [compact, setCompact] = useState(() => matchMedia(mobileViewport).matches),
+    [mobileDetail, setMobileDetail] = useState(false),
+    [mobileNav, setMobileNav] = useState(false);
+  const { layout, setLayout, navHidden, setNavHidden, listHidden, setListHidden, focusMode, setFocusMode,
+    navWidth, setNavWidth, listWidth, setListWidth, headerCollapsed, setHeaderCollapsed,
+    editorPanes, setEditorPanes, splitDirection, setSplitDirection, paneSizes, setPaneSizes,
+    mobilePane, setMobilePane, panel, setPanel, panelWidth, setPanelWidth, sidePeekWidth, setSidePeekWidth, pinnedContext, setPinnedContext } = useWorkspaceLayout();
+  const [materialToolbarHost, setMaterialToolbarHost] = useState<HTMLDivElement | null>(null);
+  const [contextDepth, setContextDepth] = useState(1);
+  const contextNote = pinnedContext || active;
+  const workspaceMode: WorkspaceMode = focusMode ? "write" : panel === "graph" ? "graph" : panel === "links" ? "research" : editorPanes.length ? "compare" : "browse";
+  const [themePref, setThemePref] = useState<"light" | "dark" | "system">(() => {
+      const saved = localStorage.getItem("kanso-theme");
+      return saved === "dark" || saved === "system" ? saved : "light";
+    }),
+    [systemDark, setSystemDark] = useState(() =>
+      matchMedia("(prefers-color-scheme: dark)").matches,
+    );
+  const theme: "light" | "dark" =
+    themePref === "system" ? (systemDark ? "dark" : "light") : themePref;
+  const setTheme = useCallback((next: "light" | "dark" | "system") => {
+    document.documentElement.classList.add("theme-switching");
+    setThemePref(next);
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() =>
+        document.documentElement.classList.remove("theme-switching"),
+      ),
+    );
+  }, []);
+  const [capture, setCapture] = useState(false),
+    [captureDraft, setCaptureDraft] = useState<CaptureDraft>(emptyCapture),
+    [captureError, setCaptureError] = useState(""),
+    [captureBusy, setCaptureBusy] = useState(false),
+    [shareDraft, setShareDraft] = useState(""),
+    [command, setCommand] = useState(false),
+    [commandNewTab, setCommandNewTab] = useState(false),
+    [moveNotes, setMoveNotes] = useState<{ ids: string[]; current?: string } | null>(null),
+    [chooseNotebookParent, setChooseNotebookParent] = useState(false),
+    [renameNote, setRenameNote] = useState<{ id: string; title: string } | null>(null),
+    [editingTags, setEditingTags] = useState(""),
+    [jump, setJump] = useState<{ id: string; block: string } | null>(null),
+    [opening, setOpening] = useState(false),
+    [documentHost, setDocumentHost] = useState<HTMLDivElement | null>(null),
+    [copiedNote, setCopiedNote] = useState(""),
+    [settings, setSettings] = useState(false),
+    [tutorials, setTutorials] = useState(false),
+    [courseMaterials, setCourseMaterials] = useState<{ file: string; path?: string; sourceId?: string; lessonId?: string } | null>(null),
+    [coursePreviewRevision, setCoursePreviewRevision] = useState(0),
+    [courseNotes, setCourseNotes] = useState(false),
+    [tutorialIndex, setTutorialIndex] = useState(0),
+    [transferFeedback, setTransferFeedback] = useState<TransferFeedback | null>(null),
+    [newNotebook, setNewNotebook] = useState(false),
+    [notebookName, setNotebookName] = useState(""),
+    [notebookParent, setNotebookParent] = useState(""),
+    [renamingNotebook, setRenamingNotebook] = useState(""),
+    [confirmDeleteNotebook, setConfirmDeleteNotebook] = useState(false),
+    [confirmPermanentDelete, setConfirmPermanentDelete] = useState(""),
+    [savingSnapshot, setSavingSnapshot] = useState(false),
+    [workspaceDragOver, setWorkspaceDragOver] = useState(false),
+    [captureDragOver, setCaptureDragOver] = useState(false);
+  // A native image drag may advertise Files even though it started in Kanso.
+  const localDrag = useRef(false);
+  const dropHintTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  function clearDropHint() {
+    clearTimeout(dropHintTimer.current);
+    setWorkspaceDragOver(false);
+    setCaptureDragOver(false);
+  }
+  function showDropHint() {
+    clearTimeout(dropHintTimer.current);
+    setWorkspaceDragOver(true);
+    // Native drags may disappear into an iframe or be cancelled by the OS,
+    // without sending dragend to this document.
+    dropHintTimer.current = setTimeout(clearDropHint, 900);
+  }
+  useEffect(() => {
+    const start = () => { localDrag.current = true; clearDropHint(); };
+    const finish = () => { localDrag.current = false; clearDropHint(); };
+    const key = (event: KeyboardEvent) => { if (event.key === "Escape") finish(); };
+    const pointer = (event: PointerEvent) => {
+      if (!(event.target instanceof Element && event.target.closest(".workspace-drop-card button"))) finish();
+    };
+    const leave = (event: DragEvent) => {
+      if (!event.relatedTarget && (event.clientX <= 0 || event.clientY <= 0 ||
+        event.clientX >= innerWidth || event.clientY >= innerHeight)) clearDropHint();
+    };
+    const hidden = () => { if (document.hidden) finish(); };
+    document.addEventListener("dragstart", start, true);
+    // Capture runs even when the editor consumes a drop.
+    document.addEventListener("drop", clearDropHint, true);
+    document.addEventListener("dragend", finish, true);
+    document.addEventListener("dragleave", leave, true);
+    document.addEventListener("pointerdown", pointer, true);
+    document.addEventListener("keydown", key, true);
+    document.addEventListener("visibilitychange", hidden);
+    window.addEventListener("blur", finish);
+    return () => {
+      clearTimeout(dropHintTimer.current);
+      document.removeEventListener("dragstart", start, true);
+      document.removeEventListener("drop", clearDropHint, true);
+      document.removeEventListener("dragend", finish, true);
+      document.removeEventListener("dragleave", leave, true);
+      document.removeEventListener("pointerdown", pointer, true);
+      document.removeEventListener("keydown", key, true);
+      document.removeEventListener("visibilitychange", hidden);
+      window.removeEventListener("blur", finish);
+    };
+  }, []);
+  function workspaceFileDrag(event: { dataTransfer: DataTransfer; target: EventTarget | null; defaultPrevented: boolean }) {
+    return !localDrag.current && !event.defaultPrevented &&
+      event.dataTransfer.types.includes("Files") &&
+      !event.dataTransfer.types.some(type => type.startsWith("kanso/") || type.startsWith("application/x-kanso")) &&
+      !(event.target instanceof Element && event.target.closest(".bn-editor, .markdown-source, .cm-editor, [contenteditable=true], dialog[open], .capture-dropzone, .modal"));
+  }
+
+  const [importReview, setImportReview] = useState<{
+    files: File[]; reviews: ImportReview[]; notebookId: string; error?: string;
+  } | null>(null);
+  const [importReviewBusy, setImportReviewBusy] = useState(false);
+  const importRequest = useRef<{ controller: AbortController; phase: "uploading" | "cancelling" | "applying" } | null>(null);
+  const [searchPanel, setSearchPanel] = useState<{query: string; savedId?: string} | null>(null);
+  const searchPanelState = useRef<SearchPanelState | null>(null);
+  const [offlineManager, setOfflineManager] = useState(false);
+  const [templatesPanel, setTemplatesPanel] = useState(false);
+  const [workspacesPanel, setWorkspacesPanel] = useState(false);
+  const [vaultPanel, setVaultPanel] = useState(false);
+  const [secondary, setSecondary] = useState<SecondaryState | null>(null);
+  const [databaseCreate, setDatabaseCreate] = useState<{parentPageId?:string;notebookId?:string}|null>(null);
+  useEffect(() => {
+    const open = (event: Event) => {
+      const detail = (event as CustomEvent<SecondaryState>).detail;
+      if (!detail?.id) return;
+      event.preventDefault(); void openSecondary({ id: detail.id, mode: detail.mode === "split" ? "split" : detail.mode === "center" ? "center" : "side", block: detail.block });
+    };
+    window.addEventListener("kanso:open-note-preview", open);
+    return () => window.removeEventListener("kanso:open-note-preview", open);
+  }, []);
+  const [appearanceTarget, setAppearanceTarget] = useState<{note: Note; field: "icon" | "cover"; notebook?: boolean} | null>(null);
+  const [shortcutPicker,setShortcutPicker] = useState<{initial?:ShortcutTarget;rename?:TreeShortcut}|null>(null);
+  useEffect(() => {
+    let sequence = 0, live = true;
+    const open = (event: Event) => {
+      const detail = (event as CustomEvent<{id: string; field: "icon" | "cover"}>).detail;
+      if (!detail?.id || !["icon", "cover"].includes(detail.field)) return;
+      event.preventDefault();
+      const request = ++sequence;
+      void api<Note>("/notes/" + encodeURIComponent(detail.id)).then(note => {
+        if (live && request === sequence) setAppearanceTarget({ note, field: detail.field });
+      }).catch(reason => { if (live && request === sequence) report(reason); });
+    };
+    window.addEventListener("kanso:open-note-appearance", open);
+    return () => { live = false; window.removeEventListener("kanso:open-note-appearance", open); };
+  }, []);
+  const [listDrop, setListDrop] = useState<{id:string;placement:"before"|"after"}|null>(null);
+  const [listDragging, setListDragging] = useState("");
+  const scopedSorts = useRef(storedListSorts());
+  function rememberListSort(value:string) {
+    scopedSorts.current = {...scopedSorts.current, [listSortKey(scope,listId)]:value};
+    setLocalPreference("kanso-list-sorts", JSON.stringify(scopedSorts.current));
+    setSort(value);
+  }
+  function listSortFor(next:Scope,id:string,book?:Notebook,settings=boot?.settings) {
+    const key=listSortKey(next,id);
+    return scopedSorts.current[key] || (settings?.noteListOrder?.[key]?.length ? "manual" : book?.page || book?.notionRoot ? "source" : "created");
+  }
+  const rowContext = useContextMenu<Note>();
+  const rowMenu = rowContext.target ? { ...rowContext.target, note: rowContext.target.value } : null;
+  const [selected, setSelected] = useState<Set<string>>(new Set()),
+    [selecting, setSelecting] = useState(false),
+    [backlinks, setBacklinks] = useState<any>({ linked: [], unlinked: [], related: [] }),
+    [versions, setVersions] = useState<any[]>([]),
+    [version, setVersion] = useState<any>(null),
+    [panelLoading, setPanelLoading] = useState(false),
+    [panelError, setPanelError] = useState(""),
+    [panelRetry, setPanelRetry] = useState(0),
+    [versionSelection, setVersionSelection] = useState<any>(null),
+    [versionLoading, setVersionLoading] = useState(false),
+    [versionError, setVersionError] = useState(""),
+    [restoringVersion, setRestoringVersion] = useState(false),
+    [linkingMention, setLinkingMention] = useState(""),
+    [outline, setOutline] = useState<OutlineHeading[]>([]),
+    [treeDisclosure, setTreeDisclosure] = useState<Record<string, boolean>>(() => {
+      try { return JSON.parse(localStorage.getItem("kanso-workspace-disclosure") || "{}") || {}; }
+      catch { return {}; }
+    }),
+    [scrollTop, setScrollTop] = useState(0),
+    [listHeight, setListHeight] = useState(700),
+    [online, setOnline] = useState(navigator.onLine),
+    [newMenu, setNewMenu] = useState(false),
+    [dropNotebook, setDropNotebook] = useState(""),
+    [tagsExpanded, setTagsExpanded] = useState(() => localStorage.getItem("kanso-tags-expanded") === "true"),
+    [fontSize, setFontSize] = useState(
+      +(localStorage.getItem("kanso-font-size") || 17),
+    ),
+    [preferredNotebook, setDefaultNotebook] = useState(
+      localStorage.getItem("kanso-default-notebook") || "inbox",
+    );
+  const [shortcuts, setShortcuts] = useState<Record<string, string>>(() => {
+    try {
+      return JSON.parse(
+        localStorage.getItem("kanso-shortcuts") ||
+          '{"new":"Ctrl+N","capture":"Ctrl+Shift+Space","command":"Ctrl+K"}',
+      );
+    } catch {
+      return { new: "Ctrl+N", capture: "Ctrl+Shift+Space", command: "Ctrl+K" };
+    }
+  });
+  const [shortcutError, setShortcutError] = useState("");
+  const [metadataSaving, setMetadataSaving] = useState(0);
+  const [titlePending, setTitlePending] = useState(false);
+  const [htmlPending, setHtmlPending] = useState(false);
+  const [initialFailedSaves] = useState(() => {
+    try {
+      const saved = localStorage.getItem("kanso-unsaved-metadata") || sessionStorage.getItem("kanso-unsaved-metadata") || "[]";
+      localStorage.setItem("kanso-unsaved-metadata", saved);
+      sessionStorage.removeItem("kanso-unsaved-metadata");
+      return new Map<string, Partial<Note>>(JSON.parse(saved));
+    } catch { return new Map<string, Partial<Note>>(); }
+  });
+  const failedSaves = useRef(initialFailedSaves);
+  const failedMetadataIds = useRef(new Set(initialFailedSaves.keys()));
+  const [metadataDraftCount, setMetadataDraftCount] = useState(initialFailedSaves.size);
+  const [localNoteCount, setLocalNoteCount] = useState(() => localNotes().length);
+  const localNoteWrites = useRef<Promise<void> | null>(null);
+  const metadataWrites = useRef(new Map<string, Promise<Note | undefined>>());
+  const [failedSaveCount, setFailedSaveCount] = useState(initialFailedSaves.size);
+  const [detailError, setDetailError] = useState<{ id: string; block?: string; message: string; summary?: Note } | null>(null);
+  const wideWorkspace = knowledgeDesk || graph || courseLibrary || tasksView;
+  const agentDocked = agent && !agentStandalone;
+  const effectiveListHidden = agentDocked || (wideWorkspace ? !wideListShown : listHidden || deskReading);
+  useEffect(() => setHtmlPending(false), [active?.id]);
+  const hasNotionLibrary = useRef(false);
+  const catalogs = useRef<{ all: Map<string, Note> | null; trash: Map<string, Note> | null }>({
+    all: null,
+    trash: null,
+  });
+  const bootstrapStates = useRef(new Map<string, { updatedAt: string; state: string }>());
+  const workspaceNeedsRefresh = useRef(!navigator.onLine);
+  const currentNotes = useRef(notes);
+  currentNotes.current = notes;
+  const scrollAnchor = useRef<{ id: string; top: number; inset: number } | null>(null);
+  const listRequest = useRef<AbortController | null>(null),
+    detailRequest = useRef<AbortController | null>(null),
+    versionRequest = useRef<AbortController | null>(null);
+  const detailRevisions = useRef(new Map<string, string>());
+  const cache = useRef(new Map<string, Note>()),
+    activeId = useRef(""),
+    activeMetadata = useRef<Note | null>(null),
+    deferredNote = useRef<{ id: string; block?: string; summary?: Note } | null>(null),
+    listRef = useRef<HTMLDivElement>(null),
+    importRef = useRef<HTMLInputElement>(null),
+    captureFileRef = useRef<HTMLInputElement>(null),
+    captureStore = useRef<CaptureDraftStore | null>(null),
+    captureVisible = useRef(false),
+    captureOpening = useRef(false),
+    captureDraftWrites = useRef<Promise<void>>(Promise.resolve()),
+    savedCaptureFiles = useRef<File[] | null>(null),
+    panelTrigger = useRef<HTMLElement | null>(null),
+    panelClose = useRef<HTMLButtonElement>(null),
+    pendingTitle = useRef<{
+      id: string;
+      value: string;
+      timer: ReturnType<typeof setTimeout>;
+    } | null>(null),
+    searchRun = useRef(0),
+    openRun = useRef(0),
+    navigationRun = useRef(0),
+    keyAction = useRef<any>({});
+  const readingCaptureRef = useRef<(() => void) | null>(null);
+  const htmlFlushRef = useRef<(() => Promise<void>) | null>(null);
+  const secondaryFlushRef = useRef<(() => Promise<void>) | null>(null);
+  const paneFlushes = useRef(new Map<string, { current: (() => Promise<void>) | null }>());
+  const paneTransitions = useRef(new Map<string, number>());
+  function paneFlush(key: string) {
+    if (!paneFlushes.current.has(key)) paneFlushes.current.set(key, { current: null });
+    return paneFlushes.current.get(key)!;
+  }
+  function beginPaneTransition(key: string) {
+    const request = (paneTransitions.current.get(key) || 0) + 1;
+    paneTransitions.current.set(key, request);
+    return () => paneTransitions.current.get(key) === request;
+  }
+  async function flushEditors() {
+    await htmlFlushRef.current?.(); await secondaryFlushRef.current?.();
+    await Promise.all(editorPanes.map(pane => paneFlushes.current.get(pane.key)?.current?.()));
+  }
+  const secondaryOpening = useRef(0);
+  function beginSecondaryTransition() {
+    const request = ++secondaryOpening.current;
+    return () => request === secondaryOpening.current;
+  }
+  async function openSecondary(next: SecondaryState) {
+    const current = beginSecondaryTransition();
+    try {
+      const target = next.block ? await resolveBlockTarget(next.id, next.block) : { noteId: next.id, blockId: next.block };
+      if (!current()) return;
+      next = { ...next, id: target.noteId, block: target.blockId };
+      if (next.mode === "split") {
+        if (wideWorkspace || !mobileDetail || !active || deferredNote.current) {
+          await openNote(activeId.current || deferredNote.current?.id || next.id);
+          if (!current()) return;
+        }
+        setGraph(false); setCourseLibrary(false); setTasksView(false);
+        setMobileDetail(true); setMobileNav(false); setAgent(false);
+        if (compact) setPanel("");
+        const key = uuidv4();
+        setEditorPanes(previous => [...previous, { ...next, key, pinned: true }]);
+        setPaneSizes([]); setMobilePane(key); setFocusMode(false);
+        return;
+      }
+      await secondaryFlushRef.current?.();
+      if (current()) setSecondary(next);
+    } catch (reason) { report(reason); }
+  }
+  function closeEditorPane(key: string) {
+    setEditorPanes(previous => previous.filter(pane => pane.key !== key));
+    setPaneSizes([]); setMobilePane("primary");
+    paneFlushes.current.delete(key); paneTransitions.current.delete(key);
+  }
+  const tabs = useWorkspaceTabs();
+  const notebookNames = useMemo(
+    () => new Map(notebooks.map((n) => [n.id, n.name])),
+    [notebooks],
+  );
+  const booksById = useMemo(() => new Map(notebooks.map((book) => [book.id, book])), [notebooks]);
+  const defaultNotebook = booksById.has(preferredNotebook) ? preferredNotebook : "inbox";
+  const listId = scope === "notebook" ? notebookId : scope === "tag" ? tag : "";
+  const defaultCreateKind: NoteKind = scope === "canvas" && !wideWorkspace && (!mobileDetail || active?.kind === "canvas") ? "canvas" : "document";
+  const createDestination = knowledgeDesk ? defaultNotebook : scope === "notebook" ? notebookId : scope === "inbox" ? "inbox" : defaultNotebook;
+  const createLabel = defaultCreateKind === "canvas" ? "新增白板" : booksById.get(createDestination)?.page ? "新增子頁" : "新增筆記";
+  const captureNotebook = booksById.has(captureDraft.notebookId) ? captureDraft.notebookId : defaultNotebook;
+  const { text: captureText, files: captureFiles, url: captureUrl, title: captureTitle } = captureDraft;
+  const captureWebPage = !captureFiles.length && !captureUrl && /^https?:\/\/\S+$/i.test(captureText.trim());
+  const booksByPage = useMemo(() => new Map(notebooks.flatMap((book) => book.page ? [[book.page.id, book] as const] : [])), [notebooks]);
+  const selectedBook = scope === "notebook" ? booksById.get(notebookId) : undefined;
+  const sourceList = !!(selectedBook?.notionRoot || selectedBook?.page);
+  // Only explicit disclosure actions change the tree. Source headings show the
+  // top-level workspace names; every ordinary workspace starts collapsed.
+  const collapsed = useMemo(() => new Set(notebooks.filter(book =>
+    !(treeDisclosure[book.id] ?? (book.id === "inbox" || Boolean(book.notionRoot)))).map(book => book.id)), [notebooks, treeDisclosure]);
+  useEffect(() => {
+    setLocalPreference("kanso-workspace-disclosure", JSON.stringify(treeDisclosure));
+  }, [treeDisclosure]);
+  const allNotes = useMemo(() => {
+    const m = new Map((boot?.notes || []).map((n) => [n.id, n]));
+    for (const n of notes) m.set(n.id, n);
+    if (active) m.set(active.id, active);
+    return [...m.values()];
+  }, [boot?.notes, notes, active?.id, active?.title, active?.updated_at, active?.kind, active?.notebook_id, active?.trashed, active?.favorite, active?.icon, active?.cover, active?.coverPosition]);
+  const allNotesById=useMemo(()=>new Map(allNotes.map(note=>[note.id,note])),[allNotes]);
+  const treeShortcuts:TreeShortcut[]=boot?.settings.workspaceTreeShortcuts||[];
+  const shortcutPages=useMemo(()=>{
+    const pages=new Map<string,ShortcutTarget>();
+    for(const item of treeShortcuts){
+      const page=booksByPage.get(item.id)?.page, known=allNotesById.get(item.id);
+      if(known&&!known.trashed)pages.set(item.id,{id:known.id,title:known.title,kind:known.kind,icon:known.icon});
+      else if(page)pages.set(item.id,page);
+    }
+    return pages;
+  },[treeShortcuts,booksByPage,allNotesById]);
+  // Enumerate the complete target list only while the picker is actually open.
+  const shortcutTargets=useMemo(()=>{
+    if(!shortcutPicker||shortcutPicker.rename)return [];
+    const targets=new Map<string,ShortcutTarget>();
+    for(const note of allNotes)if(!note.trashed)targets.set(note.id,{id:note.id,title:note.title,kind:note.kind,icon:note.icon,parentName:booksById.get(note.notebook_id)?.name});
+    for(const book of notebooks){
+      if(book.page&&!targets.has(book.page.id))targets.set(book.page.id,{...book.page,parentName:booksById.get(book.parent_id||"")?.name});
+      else if(!book.page&&!book.id.startsWith("notion-folder-"))targets.set(book.id,{id:book.id,title:book.name,kind:"document",icon:book.icon,notebookId:book.id,parentName:booksById.get(book.parent_id||"")?.name});
+    }
+    return [...targets.values()];
+  },[shortcutPicker,notebooks,allNotes,booksById]);
+  const tagNames = useMemo(() => boot?.tags
+    ? boot.tags.map((entry) => entry.name).sort((a, b) => a.localeCompare(b, "zh-Hant"))
+    : [...new Set(allNotes.flatMap((note) => note.tags || []))],
+  [boot?.tags, allNotes]);
+  const courseSource = active?.source || active?.content?.source;
+  const hasCourseMaterial = courseSource?.provider === "coursehub" && Boolean(courseSource.file);
+  const readingCourse = hasCourseMaterial && !courseNotes;
+  const hasExpenseLedger = Boolean((active?.expenseLedger || active?.content?.expenseLedger)?.databaseId);
+  const readingExpense = hasExpenseLedger;
+  const report = (e: any) => {
+    if (e.status === 401) setRequiresAuth(true);
+    else setError(e.message || String(e));
+  };
+  function cacheNote(n: Note) {
+    cache.current.delete(n.id);
+    cache.current.set(n.id, n);
+    while (cache.current.size > 20) {
+      const first = cache.current.keys().next().value!;
+      cache.current.delete(first);
+      detailRevisions.current.delete(first);
+    }
+  }
+  const listQuery = useMemo(() => {
+    const params = new URLSearchParams({
+      limit: "500",
+      presentation: "pages",
+      scope: ["notebook", "tag", "canvas"].includes(scope) ? "all" : scope,
+      q: query,
+      ...(query.trim() ? { search_expenses: "1", context: "blocks" } : {}),
+      sort,
+      ...(includeArchive && query.trim() ? {include_archived:"true"} : {}),
+    });
+    if (scope === "notebook") params.set("notebook_id", notebookId);
+    if (scope === "tag") params.set("tag", tag);
+    if (scope === "canvas") params.set("kind", "canvas");
+    return params.toString();
+  }, [scope, notebookId, tag, query, sort, includeArchive]);
+  const [displayedQuery, setDisplayedQuery] = useState(listQuery);
+  const initialListLoaded = useRef(false);
+  const [listError, setListError] = useState<{ query: string; message: string; more?: boolean } | null>(null);
+  const [pageLoading, setPageLoading] = useState(false);
+  const listFailure = listError?.query === listQuery ? listError : null;
+  const localRows = useMemo(() => {
+    if (displayedQuery === listQuery || query) return null;
+    const book = scope === "notebook" ? booksById.get(notebookId) : undefined;
+    const children = book?.rootPages || book?.childPages;
+    if (children && (book?.page || book?.notionRoot)) {
+      return children.map(page => allNotesById.get(page.id)
+        || noteFromTab({ ...page, notebook_id: notebookId }));
+    }
+    const catalog = catalogs.current[scope === "trash" ? "trash" : "all"];
+    return catalog
+      ? [...catalog.values()].filter((note) => matchesCategory(note, { scope, notebookId, tag }))
+      : null;
+  }, [displayedQuery, listQuery, notes, scope, notebookId, tag, query, booksById, allNotes]);
+  const listRows = localRows ?? (displayedQuery === listQuery ? notes : []);
+  const listTotal = localRows?.length ?? total;
+  const listMatchesQuery = displayedQuery === listQuery || localRows !== null;
+  const pageRequest = useRef<AbortController | null>(null),
+    filterRef = useRef({ scope, notebookId, tag, query, listQuery });
+  filterRef.current = { scope, notebookId, tag, query, listQuery };
+  function rememberCatalog(scope: "all" | "trash", rows: Note[], total: number) {
+    catalogs.current[scope] = rows.length === total && (scope === "trash" || !hasNotionLibrary.current)
+      ? new Map(rows.map((note) => [note.id, note]))
+      : null;
+  }
+  function rememberBootstrap(data: Bootstrap) {
+    localStorage.setItem("kanso-auth-method", data.authMethod || "token");
+    const local = localNotes().filter((note) => !data.notes.some((item) => item.id === note.id));
+    data.notes = [...local, ...data.notes];
+    if (local.length && data.counts) data.counts = { ...data.counts, all: (data.counts.all || 0) + local.filter((note) => !note.trashed).length };
+    hasNotionLibrary.current = data.notebooks.some((book) => book.notionRoot);
+    const states = new Map<string, { updatedAt: string; state: string }>();
+    data.notes = data.notes.map((note) => {
+      if (!note.yjs_state) return note;
+      const { yjs_state, ...summary } = note;
+      states.set(note.id, { updatedAt: note.updated_at, state: yjs_state });
+      return summary;
+    });
+    bootstrapStates.current = states;
+    rememberCatalog("all", data.notes, data.counts?.all);
+    rememberCatalog("trash", [], data.counts?.trash);
+  }
+  function rememberMetadata(note: Note) {
+    const { content, yjs_state, ...summary } = note;
+    catalogs.current[note.trashed ? "all" : "trash"]?.delete(note.id);
+    catalogs.current[note.trashed ? "trash" : "all"]?.set(note.id, summary);
+  }
+  function showServerNote(note: Note, previous: Note | null) {
+    const draft = failedSaves.current.get(note.id);
+    return { ...note, ...draft, ...(pendingTitle.current?.id === note.id && previous?.id === note.id ? { title: previous.title } : {}) };
+  }
+  function syncSummaries(rows: Note[]) {
+    return rows.map((row) => {
+      const cached = cache.current.get(row.id);
+      const known = activeId.current === row.id ? activeMetadata.current : cached;
+      const note = { ...(known && known.updated_at > row.updated_at ? withNoteMetadata(row, known) : row), ...failedSaves.current.get(row.id) };
+      if (cached) cache.current.set(note.id, withNoteMetadata(cached, note));
+      tabs.updateNote(note);
+      rememberMetadata(note);
+      if (activeId.current === note.id) {
+        activeMetadata.current = note;
+        setActive((old) => old?.id === note.id ? showServerNote(withNoteMetadata(old, note), old) : old);
+      }
+      return note;
+    });
+  }
+  function acceptDetail(note: Note, atRequest?: Note | null) {
+    if (note.yjs_state) detailRevisions.current.set(note.id, note.updated_at);
+    const current = activeId.current === note.id ? activeMetadata.current : cache.current.get(note.id);
+    if (current && (current.updated_at > note.updated_at || (atRequest !== undefined && current !== atRequest))) {
+      note = withNoteMetadata(note, current);
+    }
+    cacheNote(note);
+    rememberMetadata(note);
+    tabs.updateNote(note);
+    if (activeId.current === note.id) {
+      activeMetadata.current = note;
+      setActive((old) => showServerNote(note, old));
+    }
+    return note;
+  }
+  function rememberResult(rows: Note[], total: number) {
+    const { scope, query } = filterRef.current;
+    if (!query && (scope === "all" || scope === "trash")) rememberCatalog(scope, rows, total);
+  }
+  async function signIn() {
+    if (authMethod === "google") { location.assign("/auth/login"); return; }
+    setAuthBusy(true);
+    setError("");
+    try {
+      await api("/auth", {
+        method: "POST",
+        body: JSON.stringify({ token: accessCode }),
+      });
+      await setSessionLocked(false);
+      location.reload();
+    } catch (e: any) {
+      setError(e.message);
+    } finally {
+      setAuthBusy(false);
+    }
+  }
+  async function signOut() {
+    setRequiresAuth(true);
+    setError("");
+    await setSessionLocked(true);
+    try {
+      await pauseCollab();
+      if (authMethod === "google") {
+        const response = await fetch("/auth/logout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+        if (!response.ok) throw new Error("登出未完成，請再試一次");
+        const result = await response.json();
+        location.assign(result.logoutUrl);
+      } else await api("/auth/logout", { method: "POST", body: "{}" });
+    } catch (e) { report(e); }
+  }
+  useEffect(() => {
+    const lock = () => {
+      if (!sessionLocked()) return;
+      setRequiresAuth(true);
+      setError("");
+      detailRequest.current?.abort();
+      listRequest.current?.abort();
+      pageRequest.current?.abort();
+      void pauseCollab().catch(report);
+    };
+    const storage = (event: StorageEvent) => { if (event.key === sessionLockKey) lock(); };
+    window.addEventListener("storage", storage);
+    window.addEventListener(sessionLockEvent, lock);
+    return () => {
+      window.removeEventListener("storage", storage);
+      window.removeEventListener(sessionLockEvent, lock);
+    };
+  }, []);
+  const refresh = useCallback(async (afterReconnect = false) => {
+    try {
+      const data = await getBootstrap();
+      rememberBootstrap(data);
+      data.notes = syncSummaries(data.notes);
+      setBoot(data);
+      setNotebooks(data.notebooks);
+      const id = activeId.current;
+      if (afterReconnect && id && !data.notes.some((note) => note.id === id)) {
+        const detail = await api<Note>("/notes/" + encodeURIComponent(id) + "?yjs=1");
+        acceptDetail(detail);
+      }
+    } catch (e) {
+      report(e);
+    }
+  }, []);
+  const loadList = useCallback(async (loadedCount = 0) => {
+    if (filterRef.current.listQuery !== listQuery) return;
+    const params = new URLSearchParams(listQuery);
+    if (loadedCount > Number(params.get("limit"))) params.set("limit", String(loadedCount));
+    const run = ++searchRun.current;
+    listRequest.current?.abort();
+    pageRequest.current?.abort();
+    pageRequest.current = null;
+    setPageLoading(false);
+    const request = new AbortController();
+    listRequest.current = request;
+    setListError(null);
+    try {
+      const r = await api<{ notes: Note[]; total: number }>("/notes?" + params, { signal: request.signal });
+      if (request.signal.aborted || run !== searchRun.current || filterRef.current.listQuery !== listQuery) return;
+      const local = localNotes().filter((note) => matchesCategory(note, filterRef.current)
+        && (!filterRef.current.query || (note.title + " " + note.excerpt).toLocaleLowerCase().includes(filterRef.current.query.toLocaleLowerCase()))
+        && !r.notes.some((item) => item.id === note.id));
+      const rows = syncSummaries([...local, ...r.notes]);
+      r.total += local.length;
+      rememberResult(rows, r.total);
+      const list = listRef.current;
+      if (loadedCount && list?.scrollTop) {
+        const row = Array.from(list.querySelectorAll<HTMLElement>(".note-row")).find(
+          (item) => item.offsetTop <= list.scrollTop && item.offsetTop + item.offsetHeight > list.scrollTop,
+        );
+        const id = row?.querySelector<HTMLElement>(".note-open")?.dataset.noteId;
+        if (row && id) scrollAnchor.current = { id, top: list.scrollTop, inset: list.scrollTop - row.offsetTop };
+      }
+      setNotes(rows);
+      setTotal(r.total);
+      setDisplayedQuery(listQuery);
+    } catch (e) {
+      if (!request.signal.aborted && run === searchRun.current && filterRef.current.listQuery === listQuery) {
+        const reason = e as { status?: number; message?: string };
+        if (reason.status === 401) report(e);
+        else if (!navigator.onLine) {
+          const known = new Map([...currentNotes.current, ...localNotes()].map((note) => [note.id, note]));
+          const rows = syncSummaries([...known.values()].filter((note) => matchesCategory(note, filterRef.current)
+            && (!filterRef.current.query || (note.title + " " + note.excerpt).toLocaleLowerCase().includes(filterRef.current.query.toLocaleLowerCase()))));
+          setNotes(rows);
+          setTotal(rows.length);
+          setDisplayedQuery(listQuery);
+        } else setListError({ query: listQuery, message: reason.message || String(e) });
+      }
+    }
+  }, [listQuery]);
+  async function loadMore() {
+    if (displayedQuery !== listQuery || scope === "recent" || pageRequest.current || notes.length >= total)
+      return;
+    const request = new AbortController();
+    pageRequest.current = request;
+    setPageLoading(true);
+    setListError(null);
+    const run = searchRun.current;
+    const params = new URLSearchParams(listQuery);
+    const pendingIds = new Set(localNotes().map((note) => note.id));
+    params.set("offset", String(notes.filter((note) => !pendingIds.has(note.id)).length));
+    try {
+      const r = await api<{ notes: Note[]; total: number }>("/notes?" + params, { signal: request.signal });
+      if (!request.signal.aborted && run === searchRun.current && filterRef.current.listQuery === listQuery) {
+        const page = currentNotes.current;
+        const loaded = new Set(page.map((item) => item.id));
+        const combined = [...page, ...syncSummaries(r.notes).filter((item) => !loaded.has(item.id))];
+        const pending = new Set(localNotes().map((note) => note.id));
+        const count = r.total + combined.filter((note) => pending.has(note.id)).length;
+        rememberResult(combined, count);
+        setNotes(combined);
+        setTotal(count);
+      }
+    } catch (e) {
+      if (!request.signal.aborted && run === searchRun.current && filterRef.current.listQuery === listQuery) {
+        const reason = e as { status?: number; message?: string };
+        if (reason.status === 401) report(e);
+        else setListError({ query: listQuery, message: reason.message || String(e), more: true });
+      }
+    } finally {
+      if (pageRequest.current === request) {
+        pageRequest.current = null;
+        setPageLoading(false);
+      }
+    }
+  }
+  function showCommands(beside = false) {
+    setMobileNav(false);
+    setNewMenu(false);
+    setCommandNewTab(beside);
+    setCommand(true);
+  }
+  function updateGraphRange(range: GraphRange, mode: OpenMode = "current", entry = false) {
+    navigationRun.current++;
+    const root = range.depth ? range.root || activeId.current : undefined;
+    const depth = root ? range.depth : 0;
+    setGraphLocation(previous => ({ root, depth, entry: previous.entry + Number(entry) }));
+    const params = new URLSearchParams({ view: "graph" });
+    if (activeId.current) params.set("note", activeId.current);
+    if (depth && root) { params.set("root", root); params.set("depth", String(depth)); }
+    tabs.address("/?" + params, mode);
+  }
+  async function showKnowledgeDesk(mode: OpenMode = "current") {
+    readingCaptureRef.current?.();
+    const navigation = ++navigationRun.current;
+    await flushEditors();
+    if (navigation !== navigationRun.current) return;
+    await flushTitle();
+    if (navigation !== navigationRun.current) return;
+    setKnowledgeDesk(true);
+    setGraph(false);
+    setCourseLibrary(false);
+    setTasksView(false);
+    setWideListShown(false);
+    setPanel("");
+    setFocusMode(false);
+    setMobileDetail(true);
+    setMobileNav(false);
+    tabs.address("/?view=home", mode);
+  }
+  async function showGraph(mode: OpenMode = "current", range: GraphRange = { depth: 0 }, noteId = activeId.current) {
+    readingCaptureRef.current?.();
+    const navigation = ++navigationRun.current;
+    await flushEditors();
+    if (navigation !== navigationRun.current) return;
+    await flushTitle();
+    if (navigation !== navigationRun.current) return;
+    if (noteId && noteId !== activeId.current) {
+      activeId.current = noteId;
+      const tab = tabs.tabs.find(item => item.id === noteId) || tabs.recent.find(item => item.id === noteId);
+      const known = localNote(noteId) || cache.current.get(noteId) || allNotes.find(note => note.id === noteId)
+        || (tab ? noteFromTab(tab) : undefined);
+      deferredNote.current = { id: noteId, summary: known };
+      activeMetadata.current = known || null;
+      setActive(known || noteFromTab({ id: noteId, title: "未命名", kind: "document", notebook_id: "" }));
+    }
+    setKnowledgeDesk(false);
+    setCourseLibrary(false);
+    setTasksView(false);
+    setWideListShown(false);
+    setGraph(true);
+    setPanel("");
+    setMobileDetail(true);
+    setMobileNav(false);
+    updateGraphRange(range, mode, true);
+  }
+  async function showCourseLibrary(mode: OpenMode = "current") {
+    readingCaptureRef.current?.();
+    const navigation = ++navigationRun.current;
+    await flushEditors();
+    if (navigation !== navigationRun.current) return;
+    await flushTitle();
+    if (navigation !== navigationRun.current) return;
+    setKnowledgeDesk(false);
+    setGraph(false);
+    setCourseLibraryMounted(true);
+    setCourseLibrary(true);
+    setTasksView(false);
+    setWideListShown(false);
+    setPanel("");
+    setFocusMode(false);
+    setMobileDetail(true);
+    setMobileNav(false);
+    const params = new URLSearchParams({ view: "course" });
+    if (activeId.current) params.set("note", activeId.current);
+    tabs.address("/?" + params, mode);
+  }
+  async function showTasks(mode: OpenMode = "current") {
+    readingCaptureRef.current?.();
+    const navigation = ++navigationRun.current;
+    await flushEditors();
+    if (navigation !== navigationRun.current) return;
+    await flushTitle();
+    if (navigation !== navigationRun.current) return;
+    setGraph(false);
+    setKnowledgeDesk(false);
+    setCourseLibrary(false);
+    setTasksView(true);
+    setWideListShown(false);
+    setPanel("");
+    setFocusMode(false);
+    setMobileDetail(true);
+    setMobileNav(false);
+    const params = new URLSearchParams({ view: "tasks" });
+    if (activeId.current) params.set("note", activeId.current);
+    tabs.address("/?" + params, mode);
+  }
+  useEffect(() => {
+    const open = (event: Event) => {
+      sessionStorage.setItem("kanso:planned-task", JSON.stringify((event as CustomEvent).detail || {}));
+      void keyAction.current.tasks();
+    };
+    window.addEventListener("kanso:plan-task", open);
+    return () => window.removeEventListener("kanso:plan-task", open);
+  }, []);
+  function closeCourseLibrary() {
+    if (tabs.canBack && new URLSearchParams(location.search).get("view") === "course") {
+      history.back();
+      return;
+    }
+    setCourseLibrary(false);
+    setTasksView(false);
+    if (activeId.current) void openNote(activeId.current, undefined, "replace");
+    else {
+      setMobileDetail(false);
+      tabs.address("/", "replace");
+    }
+  }
+  async function showNoteList(mode: OpenMode = "current", noteId = deferredNote.current?.id || activeId.current, destination = { scope, id: listId }) {
+    readingCaptureRef.current?.();
+    const navigation = ++navigationRun.current;
+    await flushEditors();
+    if (navigation !== navigationRun.current) return;
+    setBrowseOnly(!noteId);
+    if(!noteId){setPanel("");setDetailError(null);setOpening(false);detailRequest.current?.abort();}
+    setKnowledgeDesk(false);
+    setCourseLibrary(false);
+    setTasksView(false);
+    setGraph(false);
+    setDeskReading(false);
+    setMobileDetail(false);
+    setFocusMode(false);
+    const params = new URLSearchParams({ view: "list", scope: destination.scope });
+    if (destination.id) params.set("id", destination.id);
+    if (noteId) params.set("note", noteId);
+    tabs.address("/?" + params, mode);
+  }
+  function closeTab(id: string) {
+    const next = tabs.close(id);
+    if (next) void openNote(next, undefined, "replace");
+  }
+  async function flushTitle() {
+    const edit = pendingTitle.current;
+    if (!edit) return;
+    clearTimeout(edit.timer);
+    pendingTitle.current = null;
+    setTitlePending(false);
+    await patchNote(edit.id, { title: edit.value.trim() || "未命名" });
+  }
+  const navigationIntent = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  function warmPage(id: string) {
+    clearTimeout(navigationIntent.current);
+    id = expenseTargetFromId(id)?.databaseId || id;
+    if (id === activeId.current || cache.current.has(id)) return;
+    const summary=allNotesById.get(id)||booksByPage.get(id)?.page||shortcutPages.get(id);
+    if(summary)preloadNoteEditor(summary as Note);
+    navigationIntent.current = setTimeout(() => prefetchOpening(id), 60);
+  }
+  const currentOpenNote = useRef(openNote);
+  currentOpenNote.current = openNote;
+  const openEditorNote = useCallback((id: string, block?: string) => currentOpenNote.current(id, block), []);
+  useEffect(() => {
+    const open = (event: Event) => {
+      const target = (event as CustomEvent<{ databaseId: string; rowId?: string; properties?: Record<string, unknown> }>).detail;
+      if (!target?.databaseId) return;
+      event.preventDefault();
+      void currentOpenNote.current(target.databaseId, undefined, "current", undefined, false, undefined, target.rowId || "new", target.properties);
+    };
+    window.addEventListener("kanso:open-expense", open);
+    return () => window.removeEventListener("kanso:open-expense", open);
+  }, []);
+  function changeExpenseAddress(noteId: string, rowId?: string) {
+    const params = new URLSearchParams(location.search);
+    if (params.get("note") !== noteId || activeId.current !== noteId) return;
+    if (rowId) params.set("expense", rowId);
+    else params.delete("expense");
+    tabs.address(location.pathname + "?" + params + location.hash, "replace");
+  }
+  function changeExpenseViewAddress(noteId: string, view: string, filters?: { period?: string; category?: string; month?: string; query?: string; missingOnly?: boolean }) {
+    const params = new URLSearchParams(location.search);
+    if (params.get("note") !== noteId || activeId.current !== noteId) return;
+    if (view === "overview") params.delete("expenseView");
+    else params.set("expenseView", view);
+    for (const [key, value] of Object.entries({
+      expensePeriod: filters?.period, expenseCategory: filters?.category, expenseMonth: filters?.month,
+      expenseQuery: filters?.query, expenseMissing: filters?.missingOnly ? "1" : "",
+    })) {
+      if (value) params.set(key, value); else params.delete(key);
+    }
+    tabs.address(location.pathname + "?" + params + location.hash, "replace");
+  }
+  async function openNote(
+    id: string,
+    block?: string,
+    mode: OpenMode = "current",
+    initialSummary?: Note,
+    retry = false,
+    viewId?: string,
+    expenseId?: string,
+    expenseProperties?: Record<string, unknown>,
+  ) {
+    if (!id) return;
+    const expenseTarget = initialSummary?.expenseTarget || expenseTargetFromId(id);
+    if (expenseTarget) { id = expenseTarget.databaseId; expenseId = expenseTarget.rowId; initialSummary = undefined; }
+    const route = new URLSearchParams(location.search);
+    if (!expenseId && (mode === "initial" || mode === "history" || retry) && route.get("note") === id) expenseId = route.get("expense") || undefined;
+    setExpenseRequest({ databaseId: id, rowId: expenseId || "", properties: expenseProperties });
+    setBrowseOnly(false);
+    clearTimeout(navigationIntent.current);
+    const navigation = ++navigationRun.current;
+    if (block) {
+      const target = await resolveBlockTarget(id, block);
+      if (navigation !== navigationRun.current) return;
+      if (target.noteId !== id) { id = target.noteId; initialSummary = undefined; }
+      block = target.blockId;
+    }
+    const deferred = deferredNote.current?.id === id;
+    const changed = activeId.current !== id;
+    if (changed) {
+      readingCaptureRef.current?.();
+      // Fetch the destination alongside the previous editor's local flush.
+      // Hover/focus already starts the same cancellable request.
+      if (!block && !cache.current.has(id) && !localNote(id)) prefetchOpening(id);
+      const known = initialSummary || allNotesById.get(id) || booksByPage.get(id)?.page;
+      if (known) preloadNoteEditor(known as Note);
+      await flushEditors();
+      if (navigation !== navigationRun.current) return;
+      // Title edits are already persisted locally. Do not put the network save on the navigation path.
+      void flushTitle().catch(report);
+      setOutline([]);
+      setCourseNotes(false);
+    }
+    deferredNote.current = null;
+    activeId.current = id;
+    const old = localNote(id) || cache.current.get(id);
+    const priorTab = tabs.recent.find((n) => n.id === id) || tabs.tabs.find((n) => n.id === id);
+    const summary = initialSummary || catalogs.current.all?.get(id) || catalogs.current.trash?.get(id)
+      || allNotesById.get(id) || (priorTab?.notebook_id ? noteFromTab(priorTab) : undefined);
+    const available = old && summary ? withNoteMetadata(old, summary) : old || summary;
+    const embedded = bootstrapStates.current.get(id);
+    const meta = available && embedded && !available.yjs_state && embedded.updatedAt === available.updated_at
+      ? { ...available, yjs_state: embedded.state }
+      : available;
+    if (changed) activeMetadata.current = meta || null;
+    if (meta) preloadNoteEditor(meta);
+    tabs.visit(
+      meta || { id, title: "未命名", kind: "document", notebook_id: "" },
+      mode,
+    );
+    const params = new URLSearchParams({ note: id });
+    const previousAddress = new URLSearchParams(location.search);
+    if (previousAddress.get("view") === "home" || (mode === "initial" || mode === "history") && history.state?.fromDesk) setDeskReading(true);
+    const selectedView = viewId || (previousAddress.get("note") === id ? previousAddress.get("dbView") : "");
+    if ((mode === "initial" || mode === "history" || retry) && previousAddress.get("note") === id) {
+      for (const key of ["expenseView", "expensePeriod", "expenseCategory", "expenseMonth", "expenseQuery", "expenseMissing"]) {
+        const value = previousAddress.get(key);
+        if (value) params.set(key, value);
+      }
+    }
+    if (selectedView) params.set("dbView", selectedView);
+    if (block) params.set("block", block);
+    if (expenseId) params.set("expense", expenseId);
+    const restoringList = (mode === "initial" || mode === "history" || retry) && previousAddress.get("view") === "list";
+    if ((meta?.kind === "canvas" || meta?.kind === "document") && !restoringList) setDeskReading(true);
+    tabs.address(restoringList ? location.pathname + location.search : "/?" + params, mode);
+    setKnowledgeDesk(false);
+    setGraph(false);
+    setCourseLibrary(false);
+    setTasksView(false);
+    setMobileDetail(!restoringList);
+    setMobileNav(false);
+    setNewMenu(false);
+    setPanel(previous => ["links", "graph"].includes(previous) ? previous : "");
+    // Reloading this workspace keeps its selected pane; a different note link opens the primary pane.
+    if (mode !== "initial" || id !== localStorage.getItem("kanso-active-note")) setMobilePane("primary");
+    setVersion(null);
+    setJump(block ? { id, block } : null);
+    setLocalPreference("kanso-active-note", id);
+    if (!changed && active?.id === id && !deferred && !retry && !detailError) return;
+    setDetailError(null);
+    const run = ++openRun.current;
+    detailRequest.current?.abort();
+    const request = new AbortController();
+    detailRequest.current = request;
+    if (changed || retry) setActive(meta ? showServerNote(meta, null) : null);
+    const atRequest = activeMetadata.current;
+    if (localNote(id)) {
+      acceptDetail(localNote(id)!);
+      setOpening(false);
+      return;
+    }
+    setOpening(!old);
+    const completeSnapshot = expectCollabSnapshot(id);
+    if (!old && meta && !meta.trashed) {
+      const localSession = getCollab(id, meta.yjs_state);
+      if (meta.yjs_state) localSession.applySnapshot(meta.yjs_state);
+      void (async () => {
+        // Only an existing local/bootstrap snapshot can bypass HTTP. A fresh
+        // WebSocket snapshot has no page metadata or embedded database bundle.
+        const cached = !!meta.yjs_state || localSession.initialized || await localSession.cachedReady;
+        if (!cached || request.signal.aborted || run !== openRun.current) return;
+        await Promise.all([localSession.ready, editorModules[meta.kind]()]);
+        if (!request.signal.aborted && run === openRun.current) setOpening(false);
+      })().catch(() => {});
+    }
+    try {
+      const params = new URLSearchParams({ yjs: "1" });
+      const revision = detailRevisions.current.get(id);
+      if (old?.yjs_state && revision) params.set("known", revision);
+      if (!old && navigator.onLine) params.set("opening", "1");
+      let response: Note & { unchanged?: boolean; openingData?: OpeningData };
+      try {
+        const prefetched = !old && params.has("opening") ? takePrefetchedOpening(id) : undefined;
+        response = await (prefetched || api("/notes/" + encodeURIComponent(id) + "?" + params, { signal: request.signal }));
+      } catch (error: any) {
+        if (!params.has("opening") || request.signal.aborted || (!error.offline && navigator.onLine && error.name !== "AbortError")) throw error;
+        params.delete("opening");
+        response = await api("/notes/" + encodeURIComponent(id) + "?" + params, { signal: request.signal });
+      }
+      const { openingData, ...note } = response;
+      if (request.signal.aborted || run !== openRun.current) return;
+      if (note.expenseHomeId && note.expenseHomeId !== id) {
+        tabs.forget(new Set([id]));
+        const target = note.expenseHomeId;
+        const expenseLocation = new URLSearchParams(location.search);
+        await openNote(target, undefined, "replace", undefined, false, undefined, expenseId, expenseProperties);
+        if (activeId.current === target) {
+          const params = new URLSearchParams(location.search);
+          let restored = false;
+          for (const key of ["expenseView", "expensePeriod", "expenseCategory", "expenseMonth", "expenseQuery", "expenseMissing"]) {
+            const value = expenseLocation.get(key);
+            if (value) { params.set(key, value); restored = true; }
+          }
+          if (note.expenseHomeCategory && !expenseId && !expenseLocation.has("expenseCategory")) {
+            params.set("expenseCategory", note.expenseHomeCategory); restored = true;
+          }
+          if (restored) {
+            tabs.address("/?" + params, "replace");
+            setExpenseRequest({databaseId:target,rowId:expenseId || "",properties:expenseProperties});
+          }
+        }
+        return;
+      }
+      const redirect = note.expenseRedirect || note.content?.expenseRedirect;
+      if (redirect?.databaseId && redirect?.rowId) {
+        tabs.forget(new Set([id]));
+        await openNote(redirect.databaseId, undefined, "replace", undefined, false, undefined, redirect.rowId);
+        return;
+      }
+      if ((note.expenseLedger || note.content?.expenseLedger)?.databaseId && !restoringList) setDeskReading(true);
+      preloadNoteEditor(note);
+      completeSnapshot(note.yjs_state);
+      if (!old && note.yjs_state && (note.kind === "document" || note.kind === "database")) {
+        await Promise.all([
+          prepareOpening(note, openingData, request.signal),
+          editorModules[note.kind](),
+          ...(openingDatabaseIds(note).length ? [editorModules.database()] : []),
+        ]);
+        if (request.signal.aborted || run !== openRun.current) return;
+      }
+      if (old && note.unchanged) {
+        const { unchanged, ...metadata } = note;
+        acceptDetail({ ...old, ...metadata }, atRequest);
+      } else acceptDetail(note, atRequest);
+    } catch (e: any) {
+      if (!request.signal.aborted && run === openRun.current) {
+        if (!old && (!summary || e.status)) {
+          setActive(null);
+          setDetailError({ id, block, summary, message: e.message || "無法開啟筆記" });
+        }
+        if (e.status === 401 || old && navigator.onLine) report(e);
+      }
+    } finally {
+      completeSnapshot();
+      if (run === openRun.current) setOpening(false);
+    }
+  }
+  async function addLocalNote(note: LocalNote, mode: OpenMode = "current", syncBeforeOpen = false) {
+    try { rememberLocalNote(note); }
+    catch (error) {
+      if (!navigator.onLine) throw new Error("裝置無法儲存筆記，請在連線後重試。", { cause: error });
+      note = await api<Note>("/notes", { method: "POST", body: JSON.stringify(note) });
+    }
+    cacheNote(note);
+    rememberMetadata(note);
+    setBoot((previous) => previous ? { ...previous, notes: [note, ...previous.notes] } : previous);
+    if (matchesCategory(note, filterRef.current)) {
+      setNotes((previous) => [note, ...previous.filter((item) => item.id !== note.id)]);
+      setTotal((value) => value + 1);
+    }
+    setMobileNav(false);
+    setNewMenu(false);
+    setHeaderCollapsed(false);
+    setQuery("");
+    if (syncBeforeOpen) await syncLocalNotes();
+    await openNote(note.id, undefined, mode);
+    if (!syncBeforeOpen) void syncLocalNotes();
+  }
+  async function createNote(
+    kind: NoteKind = defaultCreateKind,
+    title = "未命名",
+    content?: any,
+    mode: OpenMode = "current",
+    graphLink?: GraphNoteLink,
+    destination = createDestination,
+  ) {
+    try {
+      if(kind === "database" && !content) {
+        const parentPageId = booksById.get(destination)?.page?.id;
+        setNewMenu(false);setDatabaseCreate({parentPageId,notebookId:parentPageId ? (allNotes.find(n=>n.id===parentPageId)?.notebook_id||defaultNotebook) : destination});
+        return undefined;
+      }
+      const parent = booksById.get(destination)?.page;
+      if (kind === "document" && parent?.kind === "database") { await createDatabasePage(parent.id); return; }
+      const physicalBook = parent ? (allNotes.find(item => item.id === parent.id)?.notebook_id || defaultNotebook) : destination;
+      const n = newLocalNote(kind, title, physicalBook, content);
+      if (kind === "html") sessionStorage.setItem(`kanso:html:${n.id}`, JSON.stringify({ mode: "preview", editing: true }));
+      if (parent) { n.parentPageId = parent.id; n.attachToParent = true; }
+      if (!knowledgeDesk && scope === "favorites") n.favorite = true;
+      if (!knowledgeDesk && scope === "tag") n.tags = [tag];
+      if (graphLink) n.graphLink = { id: uuidv4(), source: graphLink.sourceId, type: graphLink.type || "related" };
+      await addLocalNote(n, mode, Boolean(graphLink));
+      if (title === "未命名")
+        requestAnimationFrame(() =>
+          document.querySelector<HTMLTextAreaElement>(".document-title")?.select(),
+        );
+      return n;
+    } catch (e) {
+      report(e);
+      return undefined;
+    }
+  }
+  async function reorderListNote(itemId:string,targetId:string,placement:"before"|"after") {
+    if(itemId===targetId || query.trim() || scope==="recent" || scope==="trash")return;
+    try {
+      const result=await api<{settings:Record<string,any>;order:string[]}>("/note-list/order",{method:"POST",body:JSON.stringify({itemId,targetId,placement,query:Object.fromEntries(new URLSearchParams(listQuery))})});
+      const rank=new Map(result.order.map((id,index)=>[id,index]));
+      setNotes(previous=>[...previous].sort((a,b)=>(rank.get(a.id)??-1)-(rank.get(b.id)??-1)));
+      setBoot(previous=>previous?{...previous,settings:result.settings}:previous);
+      rememberListSort("manual");
+      if(sort==="manual")await loadList(currentNotes.current.length);
+    } catch(reason){report(reason);}
+  }
+  function touchListDrag(event: React.PointerEvent<HTMLButtonElement>, itemId:string) {
+    if (event.pointerType==="mouse" || selecting || query.trim() || scope==="recent" || scope==="trash") return;
+    event.preventDefault(); event.stopPropagation();
+    const handle=event.currentTarget;
+    handle.setPointerCapture(event.pointerId); setListDragging(itemId);
+    let pending:{id:string;placement:"before"|"after"}|null=null;
+    const update=(pointer:PointerEvent)=>{
+      const list=listRef.current;if(!list)return;
+      const bounds=list.getBoundingClientRect();
+      if(pointer.clientY<bounds.top+36)list.scrollTop-=18;
+      else if(pointer.clientY>bounds.bottom-36)list.scrollTop+=18;
+      const target=document.elementFromPoint(pointer.clientX,pointer.clientY)?.closest<HTMLElement>("[data-list-note-id]");
+      if(!target || !list.contains(target) || target.dataset.listNoteId===itemId){pending=null;setListDrop(null);return;}
+      const box=target.getBoundingClientRect();
+      pending={id:target.dataset.listNoteId!,placement:pointer.clientY<box.top+box.height/2?"before":"after"};setListDrop(pending);
+    };
+    const finish=(pointer?:PointerEvent)=>{
+      if(pointer)update(pointer);
+      handle.removeEventListener("pointermove",update);handle.removeEventListener("pointerup",finish);handle.removeEventListener("pointercancel",cancel);
+      const target=pending;setListDrop(null);setListDragging("");
+      if(target)void reorderListNote(itemId,target.id,target.placement);
+    };
+    const cancel=()=>{pending=null;finish();};
+    handle.addEventListener("pointermove",update);handle.addEventListener("pointerup",finish);handle.addEventListener("pointercancel",cancel);
+  }
+  async function createChildPage(parentId: string) {
+    try {
+      await htmlFlushRef.current?.(); void flushTitle().catch(report);
+      const parent = localNote(parentId) || cache.current.get(parentId) || allNotes.find(item=>item.id===parentId) || await api<Note>("/notes/" + parentId);
+      if (parent.kind === "database") { await createDatabasePage(parent.id); return; }
+      const n = newLocalNote("document", "未命名", parent.notebook_id);
+      n.parentPageId = parentId; n.attachToParent = true;
+      await addLocalNote(n);
+      requestAnimationFrame(() => document.querySelector<HTMLTextAreaElement>(".document-title")?.select());
+    } catch (reason) { report(reason); }
+  }
+  async function createDatabasePage(databaseId: string) {
+    try {
+      await htmlFlushRef.current?.(); void flushTitle().catch(report);
+      const result = await api<{note: Note; row: {noteId: string}}>("/notes/" + encodeURIComponent(databaseId) + "/database-rows", {method:"POST",body:JSON.stringify({properties:{}})});
+      window.dispatchEvent(new Event("kanso:refresh"));
+      await openNote(result.note.id, undefined, "current", result.note);
+      requestAnimationFrame(()=>document.querySelector<HTMLTextAreaElement>(".document-title")?.select());
+    } catch(reason) { report(reason); }
+  }
+  async function syncLocalNotes() {
+    if (!navigator.onLine) return;
+    if (localNoteWrites.current) return localNoteWrites.current;
+    const work = (async () => {
+      const attempted = new Set<string>();
+      let next: LocalNote | undefined;
+      const nextPendingNote = () => {
+        const pending = localNotes();
+        const available = pending.filter(note => !attempted.has(note.id));
+        return available.find(note => (!note.graphLink || !pending.some(source => source.id === note.graphLink!.source)) && (!note.parentPageId || !pending.some(parent => parent.id === note.parentPageId)))
+          || available[0];
+      };
+      while (navigator.onLine && (next = nextPendingNote())) {
+        const id = next.id;
+        attempted.add(id);
+        try {
+          const snapshot = await localNoteSnapshot(id);
+          const note = localNote(id);
+          if (!note) { connectCreatedNote(id); continue; }
+          const result = await api<Note>("/notes", {
+            method: "POST",
+            body: JSON.stringify({ ...note, ...failedSaves.current.get(id), yjs_state: snapshot }),
+          });
+          forgetLocalNote(id);
+          connectCreatedNote(id);
+          failedMetadataIds.current.delete(id);
+          setFailedSaveCount(failedMetadataIds.current.size);
+          acceptDetail(result);
+        } catch (e: any) {
+          if (navigator.onLine) {
+            failedMetadataIds.current.add(id);
+            setFailedSaveCount(failedMetadataIds.current.size);
+            report(e);
+          }
+        }
+      }
+    })();
+    localNoteWrites.current = work;
+    try { await work; }
+    finally { if (localNoteWrites.current === work) localNoteWrites.current = null; }
+  }
+  async function retryFailedSaves() {
+    await flushTitle();
+    await syncLocalNotes();
+    await Promise.all([...metadataWrites.current.values()]);
+    if (navigator.onLine)
+      await Promise.all([...failedSaves.current].filter(([id]) => !localNote(id)).map(([id, patch]) => patchNote(id, patch)));
+    if (!failedSaves.current.size && !localNotes().length) setError("");
+  }
+  function readMetadataDrafts() {
+    try { return new Map<string, Partial<Note>>(JSON.parse(localStorage.getItem("kanso-unsaved-metadata") || "[]")); }
+    catch { return new Map(failedSaves.current); }
+  }
+  function persistMetadataDraft(id: string, patch: Partial<Note>) {
+    const drafts = readMetadataDrafts();
+    drafts.set(id, { ...drafts.get(id), ...patch });
+    failedSaves.current = drafts;
+    localStorage.setItem("kanso-unsaved-metadata", JSON.stringify([...drafts]));
+    setMetadataDraftCount(drafts.size);
+    const local = localNote(id);
+    if (local) rememberLocalNote({ ...local, ...patch, updated_at: new Date().toISOString() });
+  }
+  function updateFailedSave(id: string, patch: Partial<Note>, failed: boolean) {
+    const drafts = readMetadataDrafts();
+    if (failed && drafts.has(id)) failedMetadataIds.current.add(id);
+    else {
+      const remaining = { ...drafts.get(id) };
+      for (const key of Object.keys(patch) as (keyof Note)[])
+        if (JSON.stringify(remaining[key]) === JSON.stringify(patch[key])) delete remaining[key];
+      if (Object.keys(remaining).length) drafts.set(id, remaining);
+      else {
+        drafts.delete(id);
+        failedMetadataIds.current.delete(id);
+      }
+      if (drafts.size) localStorage.setItem("kanso-unsaved-metadata", JSON.stringify([...drafts]));
+      else localStorage.removeItem("kanso-unsaved-metadata");
+    }
+    failedSaves.current = drafts;
+    setMetadataDraftCount(drafts.size);
+    setFailedSaveCount(failedMetadataIds.current.size);
+  }
+  async function patchNote(id: string, patch: Partial<Note>, onError = report) {
+    try { persistMetadataDraft(id, patch); }
+    catch (e) { report(new Error("裝置無法保存草稿，請釋放瀏覽器儲存空間後重試。")); }
+    const local = localNote(id);
+    if (local) {
+      acceptDetail(local);
+      if (navigator.onLine) void retryLocalMetadata(id);
+      return local;
+    }
+    if (!navigator.onLine) return;
+    setMetadataSaving((value) => value + 1);
+    const previous = metadataWrites.current.get(id);
+    const write = (previous || Promise.resolve()).then(() => writeMetadata(id, patch, onError));
+    metadataWrites.current.set(id, write);
+    try { return await write; }
+    finally {
+      if (metadataWrites.current.get(id) === write) metadataWrites.current.delete(id);
+      setMetadataSaving((value) => Math.max(0, value - 1));
+    }
+  }
+  async function saveAppearance(id: string, patch: Partial<Note>) {
+    // Keep the local metadata draft current before updating the visible page.
+    const writing = patchNote(id, patch);
+    const cached = cache.current.get(id);
+    const known = activeMetadata.current?.id === id ? activeMetadata.current : cached || allNotesById.get(id) || (booksByPage.get(id)?.page ? noteFromTab({...booksByPage.get(id)!.page!,notebook_id:booksByPage.get(id)!.parent_id||"inbox"}) : undefined);
+    if (known) {
+      const next = { ...known, ...patch };
+      if (activeId.current === id) {
+        activeMetadata.current = next;
+        setActive(old => old?.id === id ? { ...old, ...patch } : old);
+      }
+      if (cached) cacheNote({ ...cached, ...patch });
+      rememberMetadata(next);
+      setNotes(items => items.map(item => item.id === id ? { ...item, ...patch } : item));
+      setBoot(value => value ? { ...value, notes: value.notes.map(item => item.id === id ? { ...item, ...patch } : item) } : value);
+      tabs.updateNote(next);
+    }
+    if ("icon" in patch) setNotebooks(books=>books.map(book=>{
+      const update=(page:any)=>page?.id===id?{...page,icon:patch.icon}:page;
+      if(book.page?.id!==id&&!book.childPages?.some(page=>page.id===id)&&!book.rootPages?.some(page=>page.id===id))return book;
+      return {...book,...(book.page?{page:update(book.page)}:{}),...(book.childPages?{childPages:book.childPages.map(update)}:{}),...(book.rootPages?{rootPages:book.rootPages.map(update)}:{})};
+    }));
+    const result = await writing;
+    if (navigator.onLine && failedMetadataIds.current.has(id)) throw new Error("儲存失敗，請重試");
+    return result;
+  }
+  async function retryLocalMetadata(id: string) {
+    await syncLocalNotes();
+    const patch = failedSaves.current.get(id);
+    if (!localNote(id) && patch && navigator.onLine) await patchNote(id, patch);
+  }
+  async function writeMetadata(id: string, patch: Partial<Note>, onError: (reason: Error) => void) {
+    try {
+      const atRequest = activeId.current === id ? activeMetadata.current : cache.current.get(id);
+      const result = await api<Note>("/notes/" + id, {
+        method: "PATCH",
+        body: JSON.stringify(patch),
+      });
+      updateFailedSave(id, patch, false);
+      const n = acceptDetail(result, atRequest);
+      setNotes((p) => p.map((v) => (v.id === id ? { ...v, ...n, ...failedSaves.current.get(id) } : v)));
+      setBoot((p) => p ? { ...p, notes: p.notes.map((v) => (v.id === id ? { ...v, ...n, ...failedSaves.current.get(id) } : v)) } : p);
+      return n;
+    } catch (e) {
+      if (navigator.onLine) {
+        const error = e as Error & { status?: number; detail?: { field?: string } };
+        if (error.detail?.field === "notebook_id" && "notebook_id" in patch) {
+          updateFailedSave(id, { notebook_id: patch.notebook_id }, false);
+          if (Object.keys(patch).length > 1) updateFailedSave(id, patch, true);
+          void refresh(true);
+        } else updateFailedSave(id, patch, true);
+        if (error.status === 401 && onError !== report) report(error);
+        onError(error);
+      }
+    }
+  }
+  async function importFiles(
+    files: FileList | File[],
+    confirmation?: ImportConfirmation,
+  ) {
+    const selectedFiles = Array.from(files);
+    if (!selectedFiles.length || importRequest.current) return;
+    setSettings(false);
+    const targetNotebook = confirmation?.notebookId || (scope === "notebook" ? notebookId : defaultNotebook);
+    const request: NonNullable<typeof importRequest.current> = { controller: new AbortController(), phase: "uploading" };
+    importRequest.current = request;
+    if (confirmation) setImportReviewBusy(true);
+    setTransferFeedback({ title: "正在準備匯入…", pending: true, importPhase: "uploading" });
+    try {
+      const uploads: File[] = [];
+      for (const file of selectedFiles) {
+        request.controller.signal.throwIfAborted();
+        uploads.push(await importableCanvasFile(file));
+      }
+      const { response, result } = await uploadImportFiles<{
+        notes?: Note[];
+        imported?: Note[];
+        reused?: string[];
+        updated?: string[];
+        copied?: string[];
+        reviews?: ImportReview[];
+        errors?: ImportProblem[];
+        warnings?: ImportProblem[];
+        error?: string;
+      }>(uploads, {
+        notebookId: targetNotebook, decisions: confirmation?.decisions,
+        signal: request.controller.signal,
+        onProgress: (loaded, total) => {
+          if (request.phase !== "uploading") return;
+          setTransferFeedback({
+            title: "正在上傳 " + selectedFiles.length + " 個檔案 · " + (total ? Math.floor(loaded / total * 100) : 0) + "%",
+            pending: true, importPhase: "uploading", progress: { loaded, total },
+          });
+        },
+        onApplying: () => {
+          request.phase = "applying";
+          setTransferFeedback({
+            title: confirmation ? "正在套用匯入選擇…" : "正在匯入 " + selectedFiles.length + " 個檔案…",
+            pending: true, importPhase: "applying",
+          });
+        },
+      });
+      const problems = result.errors || [];
+      if (!response.ok && !problems.length) {
+        throw Object.assign(new Error(result.error || "匯入失敗"), { status: response.status });
+      }
+      const imported = result.notes || result.imported || [];
+      if (imported.length) {
+        endSelection();
+        await Promise.all([refresh(), loadList()]);
+        if (imported[0].content) cacheNote(imported[0]);
+        void openNote(imported[0].id);
+      }
+      if (result.reviews?.length) {
+        const inputNames = new Set(result.reviews.flatMap(review => review.inputNames));
+        setImportReview({
+          files: selectedFiles.filter(file => inputNames.has(file.name)),
+          reviews: result.reviews,
+          notebookId: targetNotebook,
+        });
+        setTransferFeedback({ title: result.reviews.every(review => review.provider !== "obsidian") ? "Notion 匯入需要選擇版本" : "匯入需要選擇版本", problems, warnings: result.warnings });
+        return;
+      }
+      if (confirmation && problems.length) {
+        setImportReview(previous => previous ? { ...previous, error: problems.map(problem => problem.error).join("、") } : previous);
+      } else {
+        setImportReview(null);
+      }
+      const updated = result.updated?.length || 0, copied = result.copied?.length || 0;
+      const added = Math.max(0, imported.length - updated - copied);
+      const summary = [
+        added ? "已匯入 " + added + " 篇筆記" : "",
+        updated ? "已更新 " + updated + " 篇筆記" : "",
+        copied ? "另存 " + copied + " 篇來源副本" : "",
+        result.reused?.length ? "保留 " + result.reused.length + " 篇筆記" : "",
+      ].filter(Boolean);
+      setTransferFeedback({
+        title: problems.length && !summary.length ? problems.length + " 個檔案匯入失敗"
+          : (summary.join("，") || "已匯入 0 篇筆記") + (problems.length ? "，" + problems.length + " 個檔案失敗" : ""),
+        problems,
+        warnings: result.warnings,
+      });
+    } catch (cause) {
+      const error = cause as ImportUploadFailure;
+      const cancelled = error.cancelled || request.controller.signal.aborted;
+      if (cancelled) {
+        setTransferFeedback(error.uploadId ? {
+          title: "上傳已停止", cancelUploadId: error.uploadId,
+          problems: [{ name: "", error: "暫存檔尚未清除，連線恢復後請重試取消。" }],
+        } : { title: "已取消上傳" });
+      } else {
+        const message = importFailureMessage(error, request.phase === "applying");
+        if (confirmation) setImportReview(previous => previous ? { ...previous, error: message } : previous);
+        setTransferFeedback({
+          title: "匯入失敗", problems: [{ name: "", error: message }],
+          ...(request.phase === "uploading" ? { importRetry: { files: selectedFiles, confirmation, uploadId: error.uploadId } } : {}),
+        });
+      }
+      if (error.status === 401) report(error);
+    } finally {
+      if (importRequest.current === request) importRequest.current = null;
+      if (confirmation) setImportReviewBusy(false);
+    }
+  }
+  function cancelImportUpload() {
+    const request = importRequest.current;
+    if (!request || request.phase !== "uploading") return;
+    request.phase = "cancelling";
+    setTransferFeedback({ title: "正在取消上傳…", pending: true, importPhase: "cancelling" });
+    request.controller.abort();
+  }
+  async function retryImport(retry: ImportRetry) {
+    if (retry.uploadId) {
+      setTransferFeedback({ title: "正在清除暫存檔…", pending: true, importPhase: "cancelling" });
+      try { await discardImportUpload(retry.uploadId); }
+      catch (error) {
+        setTransferFeedback({ title: "匯入失敗", importRetry: retry,
+          problems: [{ name: "", error: importFailureMessage(error as Error) }] });
+        return;
+      }
+    }
+    await importFiles(retry.files, retry.confirmation);
+  }
+  async function retryCancelImportUpload(uploadId: string) {
+    setTransferFeedback({ title: "正在取消上傳…", pending: true, importPhase: "cancelling" });
+    try {
+      await discardImportUpload(uploadId);
+      setTransferFeedback({ title: "已取消上傳" });
+    } catch {
+      setTransferFeedback({ title: "上傳已停止", cancelUploadId: uploadId,
+        problems: [{ name: "", error: "暫存檔尚未清除，連線恢復後請重試取消。" }] });
+    }
+  }
+  function cancelImportReview() {
+    if (importReviewBusy || !importReview) return;
+    setImportReview(null);
+    setTransferFeedback({ title: "已取消這次匯入" });
+  }
+  async function retryAttachmentText(problem: ImportProblem) {
+    if (!problem.attachment_id) return;
+    const id = problem.attachment_id;
+    setTransferFeedback((previous) => previous ? { ...previous, retrying: id } : previous);
+    try {
+      await api("/attachments/" + encodeURIComponent(id) + "/extract-text", { method: "POST", body: "{}" });
+      await loadList();
+      setTransferFeedback((previous) => previous ? {
+        ...previous, warnings: previous.warnings?.filter((item) => item.attachment_id !== id),
+      } : previous);
+    } catch (reason) {
+      const message = reason instanceof Error ? reason.message : String(reason);
+      setTransferFeedback((previous) => previous ? {
+        ...previous, warnings: previous.warnings?.map((item) => item.attachment_id === id ? { ...item, error: message } : item),
+      } : previous);
+    } finally {
+      setTransferFeedback((previous) => previous ? { ...previous, retrying: undefined } : previous);
+    }
+  }
+  const backupRequest = useRef<{
+    id: string; selected: boolean; frame?: HTMLIFrameElement;
+    controller?: AbortController; timer?: number; downloadStarted?: boolean;
+  } | null>(null);
+  function releaseBackupRequest(removeFrame = false) {
+    const request = backupRequest.current;
+    if (!request) return;
+    clearTimeout(request.timer);
+    request.controller?.abort();
+    if (removeFrame) request.frame?.remove();
+    backupRequest.current = null;
+    return request;
+  }
+  function interruptBackup() {
+    const request = releaseBackupRequest(true);
+    if (!request) return;
+    setTransferFeedback({
+      title: "匯出連線已中斷",
+      problems: [{ name: "", error: request.selected ? "連線恢復後可重新匯出。" : "連線恢復後可繼續準備或下載。" }],
+      ...(!request.selected ? { backupRetry: { requestId: request.id } } : {}),
+    });
+  }
+  function closeTransferFeedback() {
+    const request = releaseBackupRequest(true);
+    if (request && !request.selected) {
+      void api("/export/workspace/" + encodeURIComponent(request.id), { method: "DELETE" }).catch(() => {});
+      setTransferFeedback({ title: "已取消匯出", backupRetry: {} });
+    } else setTransferFeedback(null);
+  }
+  function backupFrame(id: string) {
+    const frame = document.createElement("iframe");
+    frame.name = "kanso-backup-" + id; frame.hidden = true;
+    frame.setAttribute("aria-hidden", "true");
+    document.body.append(frame);
+    return frame;
+  }
+  function receiveBackup(data: BackupUpdate) {
+    const request = backupRequest.current;
+    if (!request || request.id !== data.requestId) return;
+    if (data.state === "preparing") {
+      if (!request.downloadStarted) setTransferFeedback({ title:
+        data.stage === "courses" ? "正在收集教材…" : data.stage === "archive" ? "正在封裝備份…" : "正在建立備份…",
+        pending: true,
+      });
+      return;
+    }
+    if (data.state === "ready") {
+      if (request.downloadStarted || !data.downloadUrl) return;
+      request.downloadStarted = true;
+      const frame = request.frame = backupFrame(request.id);
+      // A normal attachment is handed to the browser without loading a frame
+      // document. A JSON error response does load and must stay visible in Kanso.
+      frame.onload = () => {
+        if (backupRequest.current !== request) return;
+        try {
+          if (frame.contentWindow?.location.pathname?.startsWith("/api/export/")) {
+            const result = JSON.parse(frame.contentDocument?.body?.textContent || "{}");
+            if (result.error) receiveBackup({ requestId: request.id, state: "error", error: result.error, downloadUrl: data.downloadUrl });
+          }
+        } catch {}
+      };
+      setTransferFeedback({ title: "備份已備妥，正在下載…", pending: true });
+      frame.src = data.downloadUrl;
+      return;
+    }
+    if (data.state === "downloading") {
+      setTransferFeedback({ title: "備份已備妥，正在下載…", pending: true });
+      return;
+    }
+    if (data.state === "error" || data.state === "cancelled") {
+      releaseBackupRequest(true);
+      setTransferFeedback({
+        title: data.state === "cancelled" ? "已取消匯出" : "匯出失敗",
+        ...(data.error ? { problems: [{ name: "", error: data.error }] } : {}),
+        ...(!request.selected ? { backupRetry: data.downloadUrl ? { requestId: request.id } : {} } : {}),
+      });
+      return;
+    }
+    if (data.state !== "completed") return;
+    releaseBackupRequest();
+    // Keep the native download target alive: completion events can arrive before
+    // the HTTP response has crossed a service worker or the browser download UI.
+    const count = Number(data.missingCount) || 0;
+    const warnings: ImportProblem[] = (data.missingAssets || []).map(item => ({
+      name: typeof item === "string" ? item : item.path, error: "來源檔案已不存在",
+    }));
+    if (count) warnings.push({ name: "", error: count + " 個缺失檔案已列入備份內的 backup-notices.txt。" });
+    setTransferFeedback({ title: request.selected ? "已匯出 " + data.count + " 篇筆記" : "已匯出完整工作區", warnings });
+  }
+  async function pollBackup(request: NonNullable<typeof backupRequest.current>) {
+    if (backupRequest.current !== request) return;
+    try {
+      receiveBackup(await api<BackupUpdate>("/export/workspace/" + encodeURIComponent(request.id), { signal: request.controller?.signal }));
+    } catch (error: any) {
+      if (backupRequest.current !== request) return;
+      if (error.status === 404) receiveBackup({ requestId: request.id, state: "error", error: error.message });
+      else interruptBackup();
+    }
+    if (backupRequest.current === request) request.timer = window.setTimeout(() => void pollBackup(request), 2000);
+  }
+  async function downloadBackup(ids?: string[], retryId?: string) {
+    if (backupRequest.current) return;
+    if (!navigator.onLine) {
+      setTransferFeedback({ title: "目前離線", problems: [{ name: "", error: "連線恢復後可重新匯出。" }], ...(!ids ? { backupRetry: { requestId: retryId } } : {}) });
+      return;
+    }
+    const id = retryId || uuidv4();
+    const request: NonNullable<typeof backupRequest.current> = { id, selected: Boolean(ids), controller: new AbortController() };
+    backupRequest.current = request;
+    setTransferFeedback({ title: "正在建立備份…", pending: true });
+    if (ids) {
+      const frame = request.frame = backupFrame(id), form = document.createElement("form");
+      form.method = "POST"; form.action = "/api/export/selected"; form.target = frame.name; form.hidden = true;
+      for (const [name,value] of Object.entries({ ids: JSON.stringify(ids), request_id: id })) {
+        const input = document.createElement("input"); input.type = "hidden"; input.name = name; input.value = value; form.append(input);
+      }
+      document.body.append(form); form.submit(); form.remove();
+      return;
+    }
+    try {
+      const status = await api<BackupUpdate>("/export/workspace", {
+        method: "POST", body: JSON.stringify({ request_id: id }), signal: request.controller.signal,
+      });
+      // A failed transfer keeps the completed ZIP for another native download.
+      receiveBackup(status.state === "error" && status.downloadUrl ? { ...status, state: "ready" } : status);
+      if (backupRequest.current === request) request.timer = window.setTimeout(() => void pollBackup(request), 2000);
+    } catch (error: any) {
+      if (backupRequest.current !== request) return;
+      if (error.offline) interruptBackup();
+      else receiveBackup({ requestId: id, state: "error", error: error.message });
+    }
+  }
+  function exportSelected() {
+    const ids = [...selected];
+    if (listMatchesQuery && ids.length) downloadBackup(ids);
+  }
+  function exportWorkspace() { setSettings(false); void downloadBackup(undefined, transferFeedback?.backupRetry?.requestId); }
+  useEffect(() => {
+    if (!transferFeedback || transferFeedback.pending || transferFeedback.backupRetry || transferFeedback.problems?.length || transferFeedback.warnings?.length) return;
+    const timer = window.setTimeout(() => setTransferFeedback(null), 5000);
+    return () => window.clearTimeout(timer);
+  }, [transferFeedback]);
+  function showCapture() {
+    captureVisible.current = true;
+    setMobileNav(false);
+    setCapture(true);
+    try { sessionStorage.setItem(captureOpenKey, location.pathname + location.search); } catch {}
+  }
+  function closeCapture() {
+    captureVisible.current = false;
+    setCapture(false);
+    setCaptureDragOver(false);
+    sessionStorage.removeItem(captureOpenKey);
+  }
+  async function openCapture(params?: URLSearchParams) {
+    if (captureOpening.current) return;
+    if (captureStore.current || shareDraft) { showCapture(); return; }
+    captureOpening.current = true;
+    const title = params?.get("title") || "", url = params?.get("url") || "";
+    const seedText = [...new Set([title, params?.get("text"), url].filter(Boolean))].join("\n\n");
+    let draft = { ...emptyCapture, title, url, text: seedText };
+    setCaptureError("");
+    try {
+      const store = new CaptureDraftStore(seedText ? "kanso:quick-capture:" + params : "kanso:quick-capture");
+      captureStore.current = store;
+      draft = await store.recover() || draft;
+    } catch { setCaptureError("無法讀取裝置上的草稿。"); }
+    captureOpening.current = false;
+    setCaptureDraft(draft);
+    showCapture();
+  }
+  async function editCapture(patch: Partial<CaptureDraft>) {
+    if (captureBusy) return;
+    const changed = Object.entries(patch).some(([key, value]) => captureDraft[key as keyof CaptureDraft] !== value);
+    const draft = { ...captureDraft, ...patch, ...(changed ? { submissionId: undefined } : {}) };
+    setCaptureDraft(draft);
+    setCaptureError("");
+    const store = captureStore.current;
+    if (!store) return;
+    try { await store.write(draft); }
+    catch { setCaptureError("裝置無法保留這份草稿，請保持此頁開啟。"); }
+  }
+  async function loadSharedCapture(id: string) {
+    const saved = await caches.open("kanso-share-drafts");
+    const prefix = "/__share/" + encodeURIComponent(id) + "/";
+    const response = await saved.match(prefix + "metadata");
+    if (!response) throw new Error("分享內容已儲存或移除");
+    const data = await response.json();
+    const files: File[] = [];
+    for (const file of data.files || []) {
+      const attachment = await saved.match(prefix + file.index);
+      if (!attachment) throw new Error("分享附件未完整保存");
+      files.push(new File([await attachment.blob()], file.name, { type: file.type, lastModified: file.lastModified }));
+    }
+    setCaptureDraft({
+      title: data.title || "", url: data.url || "", notebookId: data.notebookId || "", files, submissionId: data.submissionId,
+      text: data.content ?? [...new Set([data.title, data.text, data.url].filter(Boolean))].join("\n\n"),
+    });
+    setShareDraft(id);
+    showCapture();
+  }
+  useEffect(() => {
+    if (!shareDraft) { savedCaptureFiles.current = null; return; }
+    const filesChanged = savedCaptureFiles.current !== captureFiles;
+    savedCaptureFiles.current = captureFiles;
+    const prefix = "/__share/" + encodeURIComponent(shareDraft) + "/";
+    captureDraftWrites.current = captureDraftWrites.current.then(async () => {
+      const saved = await caches.open("kanso-share-drafts");
+      if (filesChanged) await Promise.all(captureFiles.map((file, index) =>
+        saved.put(prefix + index, new Response(file, { headers: { "Content-Type": file.type || "application/octet-stream" } })),
+      ));
+      await saved.put(prefix + "metadata", new Response(JSON.stringify({
+        title: captureTitle,
+        url: captureUrl,
+        content: captureText,
+        notebookId: captureDraft.notebookId,
+        submissionId: captureDraft.submissionId,
+        files: captureFiles.map((file, index) => ({
+          index, name: file.name, type: file.type, lastModified: file.lastModified,
+        })),
+      }), { headers: { "Content-Type": "application/json" } }));
+    }).catch(() => setCaptureError("裝置無法保留這份草稿，請保持此頁開啟。"));
+  }, [shareDraft, captureText, captureTitle, captureUrl, captureFiles, captureDraft.notebookId, captureDraft.submissionId]);
+  function addCaptureFiles(files: FileList | File[]) {
+    editCapture({ files: [...captureFiles, ...Array.from(files)] });
+  }
+  async function captureNote(bookmark = false) {
+    if (captureBusy || (!captureText.trim() && !captureFiles.length)) return;
+    setCaptureBusy(true);
+    setCaptureError("");
+    let savedNote: Note | undefined;
+    const submissionId = captureDraft.submissionId || uuidv4();
+    const parent = booksById.get(captureNotebook)?.page;
+    let physicalBook = booksById.get(captureNotebook);
+    while (physicalBook?.virtualPage && physicalBook.parent_id) physicalBook = booksById.get(physicalBook.parent_id);
+    const notebook = parent ? allNotesById.get(parent.id)?.notebook_id || physicalBook?.id || "inbox" : captureNotebook;
+    const linkOnly = captureWebPage && (bookmark || !navigator.onLine);
+    // Ordinary text and bookmarks use the same offline creation queue as a new note.
+    const local = linkOnly || !captureWebPage && !captureFiles.length &&
+      (!navigator.onLine || (!shareDraft && location.pathname !== "/capture"));
+    try {
+      const trimmed = captureText.trim();
+      if (local) {
+        const url = linkOnly ? trimmed : captureUrl;
+        const captured = splitCaptureText(captureText, captureTitle);
+        const text = [linkOnly ? captureText : captured.body, url && !captureText.includes(url) ? url : ""].filter(Boolean).join("\n\n");
+        savedNote = linkOnly
+          ? newLocalNote("markdown", captureTitle || trimmed.slice(0, 60), notebook, { markdown: text })
+          : newLocalNote("document", captured.title, notebook, { blocks: captureTextBlocks(text) });
+        if (parent) { savedNote.parentPageId = parent.id; (savedNote as LocalNote).attachToParent = true; }
+        savedNote.source_url = url;
+        savedNote.excerpt = text.trim().slice(0, 240);
+        await addLocalNote(savedNote);
+      } else {
+        const submittedDraft = { ...captureDraft, submissionId };
+        setCaptureDraft(submittedDraft);
+        if (shareDraft) {
+          await captureDraftWrites.current;
+          const cache = await caches.open("kanso-share-drafts");
+          const key = "/__share/" + encodeURIComponent(shareDraft) + "/metadata";
+          const previous = await cache.match(key);
+          if (previous) await cache.put(key, new Response(JSON.stringify({ ...await previous.json(), submissionId }), { headers: { "Content-Type": "application/json" } }));
+        } else await captureStore.current?.write(submittedDraft);
+        const body = new FormData();
+        body.append("capture_id", submissionId);
+        if (captureWebPage) body.append("url", trimmed);
+        else {
+          body.append("content", captureText);
+          if (captureUrl) body.append("url", captureUrl);
+        }
+        if (captureTitle) body.append("title", captureTitle);
+        body.append("notebook_id", notebook);
+        body.append("parentPageId", parent?.id || "");
+        for (const file of captureFiles) body.append("files", file, file.name);
+        savedNote = await api<Note>("/capture", { method: "POST", body });
+      }
+    } catch (e: any) {
+      if (!local && !e.status) {
+        try { savedNote = await api<Note>("/notes/" + submissionId); } catch {}
+      }
+      if (!savedNote) {
+        if (e.status === 401) report(e);
+        else setCaptureError(e.message || "儲存失敗，請重試。");
+        setCaptureBusy(false);
+        return;
+      }
+    }
+    const visible = captureVisible.current;
+    closeCapture();
+    try {
+      if (shareDraft) {
+        await captureDraftWrites.current;
+        const saved = await caches.open("kanso-share-drafts");
+        const prefix = new URL("/__share/" + encodeURIComponent(shareDraft) + "/", location.origin).href;
+        for (const key of await saved.keys()) if (key.url.startsWith(prefix)) await saved.delete(key);
+      } else await captureStore.current?.write(emptyCapture);
+    } catch { setError("筆記已儲存，裝置上的舊草稿未能清除。"); }
+    captureStore.current = null;
+    setCaptureDraft(emptyCapture);
+    setShareDraft("");
+    setCaptureBusy(false);
+    if (!local) {
+      cacheNote(savedNote);
+      if (visible) void openNote(savedNote.id);
+      void refresh();
+      void loadList();
+    }
+  }
+  function selectList(next: Scope, id: string) {
+    const book = next === "notebook" ? booksById.get(id) : undefined;
+    setSort(listSortFor(next,id,book));
+    setIncludeArchive(false);
+    setLocalPreference("kanso-navigation", JSON.stringify({ scope: next, id }));
+    if (next !== scope || query ||
+        (next === "notebook" && id !== notebookId) || (next === "tag" && id !== tag)) {
+      endSelection();
+    }
+    setScope(next);
+    setDeskReading(false);
+    setKnowledgeDesk(false);
+    setCourseLibrary(false);
+    setTasksView(false);
+    setWideListShown(false);
+    if (next === "notebook") setNotebookId(id);
+    if (next === "tag") {
+      setTag(id);
+      setTagsExpanded(true);
+    }
+    setGraph(false);
+    setMobileNav(false);
+    setQuery("");
+    setScrollTop(0);
+    listRef.current?.scrollTo(0, 0);
+  }
+  function navigate(next: Scope, id = "", openDetail = false) {
+    navigationRun.current++;
+    selectList(next, id);
+    if (!openDetail) void showNoteList("current", next!==scope||id!==listId?"":browseOnly?"":undefined, { scope: next, id });
+  }
+  function openTreePage(page: NonNullable<Notebook["page"]>, book: Notebook) {
+    const hasChildren = !!book.childPages?.length || notebooks.some(item => item.parent_id === book.id);
+    const scopeId = book.page?.id === page.id && !hasChildren ? book.parent_id || "inbox" : book.id;
+    navigate("notebook", scopeId, true);
+    const owner = book.page?.id === page.id ? book.parent_id || book.id : book.id;
+    const summary = allNotesById.get(page.id) ||
+      noteFromTab({ ...page, notebook_id: owner });
+    void openNote(page.id, undefined, "current", summary);
+  }
+  async function changeShortcut(item:TreeShortcut,method:"POST"|"PATCH"|"DELETE"="POST",direction?:number) {
+    const settings=await api<Record<string,any>>("/workspace-tree/shortcuts",{method,body:JSON.stringify({...item,...(direction?{direction}:{})})});
+    setBoot(old=>old?{...old,settings}:old);
+  }
+  function addShortcutForNote(note:Note){
+    setShortcutPicker({initial:{id:note.id,title:note.title,kind:note.kind,icon:note.icon}});
+  }
+  function openTreeIcon(page:NonNullable<Notebook["page"]>,book?:Notebook){
+    setAppearanceTarget({note:allNotesById.get(page.id)||cache.current.get(page.id)||noteFromTab({...page,notebook_id:book?.parent_id||book?.id||"inbox"}),field:"icon"});
+  }
+  function openBookIcon(book:Notebook){
+    if(book.page){openTreeIcon(book.page,book);return;}
+    setAppearanceTarget({note:noteFromTab({id:book.id,title:book.name,kind:"document",notebook_id:book.id,icon:book.icon}),field:"icon",notebook:true});
+  }
+  async function saveBookIcon(bookId:string,patch:Partial<Note>){
+    const result=await api<Notebook>("/notebooks/"+encodeURIComponent(bookId),{method:"PATCH",body:JSON.stringify({icon:patch.icon||""})});
+    setNotebooks(old=>old.map(book=>book.id===bookId?{...book,...result}:book));
+  }
+  useEffect(() => {
+    const addShortcut = (event: Event) => {
+      const item = (event as CustomEvent<TreeShortcut>).detail;
+      if (!item?.id) return;
+      event.preventDefault();
+      void changeShortcut(item).catch(report);
+    };
+    window.addEventListener("kanso:add-sidebar-shortcut", addShortcut);
+    return () => window.removeEventListener("kanso:add-sidebar-shortcut", addShortcut);
+  }, []);
+  function openNotebook(book: Notebook) {
+    if (book.page) openTreePage(book.page, book);
+    else navigate("notebook", book.id);
+  }
+  useEffect(() => {
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    const sync = () => setSystemDark(mq.matches);
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    setLocalPreference("kanso-theme", themePref);
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (meta) meta.content = theme === "dark" ? "#161618" : "#f5f5f7";
+  }, [theme, themePref]);
+  useEffect(() => {
+    setLocalPreference("kanso-sort", sort);
+  }, [sort]);
+  useEffect(() => {
+    setLocalPreference("kanso-tags-expanded", String(tagsExpanded));
+  }, [tagsExpanded]);
+  useEffect(() => {
+    setLocalPreference("kanso-font-size", String(fontSize));
+    document.documentElement.style.setProperty(
+      "--reading-size",
+      fontSize + "px",
+    );
+  }, [fontSize]);
+  useEffect(() => {
+    const viewport = matchMedia(mobileViewport);
+    const resize = () => setCompact(viewport.matches);
+    viewport.addEventListener("change", resize);
+    resize();
+    const bootstrapRequest = new AbortController();
+    const cancelBootstrap = (event?: PageTransitionEvent) => { if (!event?.persisted) bootstrapRequest.abort(); };
+    window.addEventListener("pagehide", cancelBootstrap);
+    getBootstrap(bootstrapRequest.signal, true)
+      .then(async (d) => {
+        if (bootstrapRequest.signal.aborted || sessionLocked()) return;
+        setRequiresAuth(false);
+        rememberBootstrap(d);
+        d.notes = syncSummaries(d.notes);
+        setBoot(d);
+        setNotebooks(d.notebooks);
+        const p = new URLSearchParams(location.search);
+        const requested = p.get("note");
+        let saved: ListLocation | null = null;
+        try {
+          saved = JSON.parse(localStorage.getItem("kanso-navigation") || "null");
+        } catch {
+          saved = null;
+        }
+        saved = listLocation(p) || saved;
+        const restored = saved?.scope === "notebook" ? d.notebooks.find((book) => book.id === saved.id) : undefined;
+        const parent = requested ? d.notebooks.find((book) => (book.rootPages || book.childPages)?.some((page) => page.id === requested)) : undefined;
+        const root = d.notebooks.find((book) => book.notionRoot && book.rootPages?.length);
+        const entryBook = restored || (!saved || saved.scope === "notebook" ? parent || (!requested ? root : undefined) : undefined);
+        if (entryBook) {
+          setScope("notebook");
+          setNotebookId(entryBook.id);
+          setSort(listSortFor("notebook",entryBook.id,entryBook,d.settings));
+        } else if (saved && [...Object.keys(scopeLabels), "tag"].includes(saved.scope)) {
+          setScope(saved.scope);
+          setSort(listSortFor(saved.scope,saved.id,undefined,d.settings));
+          if (saved.scope === "tag") { setTag(saved.id); setTagsExpanded(true); }
+        }
+        const entryPages = entryBook?.rootPages;
+        const firstRows = entryPages?.map((page) => d.notes.find((note) => note.id === page.id) || noteFromTab({ ...page, notebook_id: entryBook.id })) || d.notes;
+        setNotes(firstRows);
+        setTotal(entryPages ? entryPages.length : d.counts?.pages ?? d.counts?.all ?? d.notes.length);
+        if (location.pathname === "/capture" && p.has("share")) {
+          void loadSharedCapture(p.get("share")!).catch(report);
+        } else if (location.pathname === "/capture") void openCapture(p);
+        else if (sessionStorage.getItem(captureOpenKey) === location.pathname + location.search) void openCapture();
+        if (location.pathname === "/capture") return;
+        const id =
+          requested ||
+          localStorage.getItem("kanso-active-note") ||
+          tabs.current ||
+          tabs.tabs.at(-1)?.id ||
+          entryPages?.[0]?.id ||
+          d.notes.find((note) => note.id === "welcome" && !note.trashed)?.id ||
+          d.notes.find((note) => !note.trashed)?.id;
+        const block = p.get("block") || undefined;
+        const summary = firstRows.find((note) => note.id === id) || d.notes.find((note) => note.id === id);
+        const listRoute = p.get("view") === "list" || (!requested && !p.has("view"));
+        setLoading(false);
+        if (p.get("view") === "home" || (!requested && !p.has("view") && !localStorage.getItem("kanso-active-note"))) {
+          await showKnowledgeDesk("initial");
+        } else if (p.get("view")==="list" && !requested) {
+          const destination: ListLocation=entryBook?{scope:"notebook",id:entryBook.id}:saved||{scope:"all",id:""};
+          await showNoteList("initial","",destination);
+        } else if (viewport.matches && listRoute) {
+          deferredNote.current = id ? { id, block, summary } : null;
+          const destination: ListLocation = entryBook ? { scope: "notebook", id: entryBook.id }
+            : saved && (Object.hasOwn(scopeLabels, saved.scope) || saved.scope === "tag") ? saved : { scope: "all", id: "" };
+          void showNoteList("initial", id, destination);
+        } else if (["graph", "course", "tasks"].includes(p.get("view") || "")) {
+          // A workspace overview needs the selected note identity, not its editor or body.
+          if (id) {
+            activeId.current = id;
+            const known = summary || allNotes.find(note => note.id === id)
+              || (tabs.tabs.find(tab => tab.id === id) ? noteFromTab(tabs.tabs.find(tab => tab.id === id)!) : undefined);
+            deferredNote.current = { id, block, summary: known };
+            setActive(known || noteFromTab({ id, title: "未命名", kind: "document", notebook_id: "" }));
+          }
+          if (p.get("view") === "graph") await showGraph("initial", graphRangeFromAddress(p));
+          else if (p.get("view") === "tasks") await showTasks("initial");
+          else await showCourseLibrary("initial");
+        } else if (id) await openNote(id, block, "initial", summary);
+      })
+      .catch((error) => { if (!bootstrapRequest.signal.aborted) report(error); })
+      .finally(() => { if (!bootstrapRequest.signal.aborted) setLoading(false); });
+    const pop = () => keyAction.current.restoreAddress();
+    window.addEventListener("popstate", pop);
+    const change = () => {
+      setOnline(navigator.onLine);
+      if (!navigator.onLine) interruptBackup();
+    };
+    window.addEventListener("online", change);
+    window.addEventListener("offline", change);
+    return () => {
+      cancelBootstrap();
+      window.removeEventListener("pagehide", cancelBootstrap);
+      detailRequest.current?.abort();
+      viewport.removeEventListener("change", resize);
+      window.removeEventListener("popstate", pop);
+      window.removeEventListener("online", change);
+      window.removeEventListener("offline", change);
+    };
+  }, []);
+  useEffect(() => {
+    const update = () => setLocalNoteCount(localNotes().length);
+    const storage = (event: StorageEvent) => {
+      if (event.key === "kanso-local-notes") update();
+      if (event.key !== "kanso-unsaved-metadata") return;
+      const drafts = readMetadataDrafts();
+      failedSaves.current = drafts;
+      setMetadataDraftCount(drafts.size);
+      for (const id of failedMetadataIds.current) if (!drafts.has(id)) failedMetadataIds.current.delete(id);
+      setFailedSaveCount(failedMetadataIds.current.size);
+      const pending = pendingTitle.current;
+      if (pending && drafts.get(pending.id)?.title !== (pending.value.trim() || "未命名")) {
+        clearTimeout(pending.timer);
+        pendingTitle.current = null;
+        setTitlePending(false);
+      }
+      setActive((note) => note ? { ...note, ...drafts.get(note.id) } : note);
+    };
+    window.addEventListener(localNotesEvent, update);
+    window.addEventListener("storage", storage);
+    return () => {
+      window.removeEventListener(localNotesEvent, update);
+      window.removeEventListener("storage", storage);
+    };
+  }, []);
+  useEffect(() => {
+    if (!online) workspaceNeedsRefresh.current = true;
+    if (!boot || !online) return;
+    void retryFailedSaves();
+    if (workspaceNeedsRefresh.current) {
+      // The browser can regain its network before the server is ready.
+      // Keep the refresh pending until the event connection confirms recovery.
+      window.dispatchEvent(new CustomEvent("kanso:refresh", { detail: { reconnected: true } }));
+    }
+  }, [!!boot, online]);
+  useEffect(() => {
+    const pending = deferredNote.current;
+    const overview = ["home", "graph", "course", "tasks"].includes(new URLSearchParams(location.search).get("view") || "");
+    if (!compact && !wideWorkspace && !overview && pending) {
+      void openNote(pending.id, pending.block, "initial", pending.summary);
+    }
+  }, [compact, wideWorkspace, loading]);
+  useEffect(() => {
+    if (!boot) return;
+    if (!initialListLoaded.current) {
+      initialListLoaded.current = true;
+      // Bootstrap already supplies the first page for this exact list query.
+      // Further rows use the same pagination as a filtered list.
+      if (scope === "all" && !query && sort === "created" && localNotes().length === 0) return;
+    }
+    const t = setTimeout(loadList, query ? 160 : 0);
+    return () => {
+      clearTimeout(t);
+      listRequest.current?.abort();
+      pageRequest.current?.abort();
+    };
+  }, [loadList, !!boot]);
+  useEffect(() => {
+    const h = (event: Event) => {
+      void refresh((event as CustomEvent).detail?.reconnected === true);
+      void loadList();
+    };
+    window.addEventListener("kanso:refresh", h);
+    window.addEventListener("kanso:notes-changed", h);
+    return () => { window.removeEventListener("kanso:refresh", h); window.removeEventListener("kanso:notes-changed", h); };
+  }, [refresh, loadList]);
+  useEffect(() => {
+    if (!listRef.current) return;
+    const o = new ResizeObserver(([e]) => setListHeight(e.contentRect.height));
+    o.observe(listRef.current);
+    return () => o.disconnect();
+  }, [loading, graph]);
+  useEffect(() => {
+    versionRequest.current?.abort();
+    setVersion(null);
+    setVersionSelection(null);
+    setVersionLoading(false);
+    setVersionError("");
+    setPanelError("");
+    setPanelLoading(false);
+    if (!active || panel !== "history") return;
+    const request = new AbortController();
+    setPanelLoading(true);
+    setBacklinks({ linked: [], unlinked: [] });
+    setVersions([]);
+    api("/notes/" + active.id + "/versions", { signal: request.signal })
+      .then((value) => {
+        if (request.signal.aborted) return;
+        setVersions(Array.isArray(value) ? value : value.versions || []);
+      })
+      .catch((reason) => { if (!request.signal.aborted) setPanelError(reason.message); })
+      .finally(() => { if (!request.signal.aborted) setPanelLoading(false); });
+    return () => { request.abort(); versionRequest.current?.abort(); };
+  }, [panel, active?.id, panelRetry]);
+  async function loadVersion(value: any) {
+    if (!active) return;
+    const id = active.id;
+    versionRequest.current?.abort();
+    const request = new AbortController();
+    versionRequest.current = request;
+    setVersionSelection(value);
+    setVersion(null);
+    setVersionError("");
+    setVersionLoading(true);
+    try {
+      const detail = value.content ? value : await api("/notes/" + id + "/versions/" + value.id, { signal: request.signal });
+      if (!request.signal.aborted && activeId.current === id) setVersion(detail);
+    } catch (reason) {
+      if (!request.signal.aborted) setVersionError(reason instanceof Error ? reason.message : "無法開啟版本");
+    } finally {
+      if (!request.signal.aborted) setVersionLoading(false);
+    }
+  }
+  useEffect(() => {
+    if (!boot || requiresAuth) return;
+    const endpoint = new URL("/api/events", location.href);
+    endpoint.protocol = location.protocol === "https:" ? "wss:" : "ws:";
+    const pending = new Map<string, Note>();
+    let socket: WebSocket;
+    let stopped = false;
+    let backoff = 500;
+    let reconnect: ReturnType<typeof setTimeout>;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let listRefresh: ReturnType<typeof setTimeout> | undefined;
+    let treeChanged = false, treeRequest = 0;
+    const flush = () => {
+      timer = undefined;
+      if (treeChanged) {
+        treeChanged = false;
+        const request = ++treeRequest;
+        void api<Notebook[]>("/notebooks").then((books) => {
+          if (!stopped && request === treeRequest) setNotebooks(books);
+        }).catch(report);
+      }
+      const rows = syncSummaries([...pending.values()]);
+      const incoming = new Map(rows.map((note) => [note.id, note]));
+      pending.clear();
+      const filter = filterRef.current;
+      const catalog = catalogs.current[filter.scope === "trash" ? "trash" : "all"];
+      if (!filter.query && catalog) {
+        const rows = [...catalog.values()].filter((note) => matchesCategory(note, filter));
+        setNotes(rows);
+        setTotal(rows.length);
+        setDisplayedQuery(filter.listQuery);
+      } else {
+        // New or moved notes can change both the page boundary and the server total.
+        clearTimeout(listRefresh);
+        listRefresh = setTimeout(() => {
+          if (filterRef.current.listQuery === filter.listQuery)
+            void keyAction.current.loadList(currentNotes.current.length);
+        }, 180);
+      }
+      setBoot((old) => old ? {
+        ...old,
+        notes: old.notes.map((note) => incoming.get(note.id) || note),
+      } : old);
+    };
+    const connect = () => {
+      socket = new WebSocket(endpoint);
+      socket.onmessage = (message) => {
+        const { event, data } = JSON.parse(message.data);
+        if (event === "ready") {
+          backoff = 500;
+          if (workspaceNeedsRefresh.current) {
+            workspaceNeedsRefresh.current = false;
+            window.dispatchEvent(new CustomEvent("kanso:refresh", { detail: { reconnected: true } }));
+          }
+        } else if (event === "note") {
+          if (data.deleted) {
+            pending.delete(data.id);
+            forgetDeletedNotes([data.id]);
+            timer ??= setTimeout(flush, 150);
+            window.dispatchEvent(new CustomEvent("kanso:note", { detail: data }));
+            return;
+          }
+          if (data.navigationChanged) {
+            treeChanged = true;
+            delete data.navigationChanged;
+          }
+          if (data.id === activeId.current && (!activeMetadata.current || data.updated_at >= activeMetadata.current.updated_at)) {
+            activeMetadata.current = data;
+          }
+          pending.set(data.id, data);
+          window.dispatchEvent(new CustomEvent("kanso:note", { detail: data }));
+          timer ??= setTimeout(flush, 150);
+        } else if (event === "backup") {
+          receiveBackup(data);
+        } else if (event === "tasks" || event === "course-learning") {
+          window.dispatchEvent(new CustomEvent("kanso:" + event, { detail: data }));
+        } else if (event === "agent") {
+          window.dispatchEvent(new CustomEvent("kanso:agent", { detail: data }));
+        } else if (event === "workspace-restored") {
+          window.dispatchEvent(new CustomEvent("kanso:refresh", { detail: { reconnected: true } }));
+          window.dispatchEvent(new Event("kanso:graph"));
+        } else if (event === "workspace-tree") {
+          setNotebooks(data);
+        } else if (event === "notebooks") {
+          if (data.deleted) window.dispatchEvent(new Event("kanso:refresh"));
+          setNotebooks((old) =>
+            data.deleted
+              ? old.filter((n) => n.id !== data.id)
+              : old.some((n) => n.id === data.id)
+                ? old.map((n) => n.id === data.id ? { ...n, ...data } : n)
+                : [...old, data],
+          );
+        } else if (event === "tags") {
+          setBoot((old) => {
+            if (!old?.tags) return old;
+            const counts = new Map(old.tags.map((entry) => [entry.name, entry.count]));
+            for (const name of data.removed || []) counts.set(name, (counts.get(name) || 0) - 1);
+            for (const name of data.added || []) counts.set(name, (counts.get(name) || 0) + 1);
+            return { ...old, tags: [...counts].filter(([, count]) => count > 0).map(([name, count]) => ({ name, count })) };
+          });
+        } else if (event === "member-mention") {
+          window.dispatchEvent(new CustomEvent("kanso:member-mention", {detail:data}));
+        } else if (event === "graph") {
+          window.dispatchEvent(new CustomEvent("kanso:graph", { detail: data }));
+          setPanelRetry((value) => value + 1);
+        } else if (event === "settings") {
+          setBoot((old) => old ? { ...old, settings: data } : old);
+        }
+      };
+      socket.onclose = () => {
+        if (stopped) return;
+        workspaceNeedsRefresh.current = true;
+        if (backupRequest.current?.selected) interruptBackup();
+        reconnect = setTimeout(connect, backoff);
+        backoff = Math.min(backoff * 2, 10000);
+      };
+    };
+    connect();
+    return () => {
+      stopped = true;
+      clearTimeout(reconnect);
+      clearTimeout(timer);
+      clearTimeout(listRefresh);
+      socket.close();
+    };
+  }, [!!boot, requiresAuth]);
+  keyAction.current = {
+    tasks: showTasks,
+    loadList,
+    createNote,
+    newTab: () => showCommands(true),
+    peekStep: (offset: number) => {
+      if (!secondary || secondary.mode === "split") return false;
+      window.dispatchEvent(new CustomEvent("kanso:database-peek-step",{detail:{id:secondary.id,offset}}));
+      return true;
+    },
+    parentPage: () => { const parent = active?.breadcrumbs?.at(-1)?.id || active?.parentPageId; if(parent) void openNote(parent); },
+    copyPage: () => { if(active) void copyNoteLink(active.id); },
+    toggleTheme: () => setTheme(theme === "light" ? "dark" : "light"),
+    capture: () => void openCapture(),
+    command: () => showCommands(),
+    restoreAddress: async () => {
+      const url = new URLSearchParams(location.search);
+      const id = url.get("note");
+      if (url.get("view") === "home") { await showKnowledgeDesk("history"); return; }
+      if (url.get("view") === "list") {
+        const destination = listLocation(url);
+        if (destination && (destination.scope !== scope || destination.id !== listId))
+          selectList(destination.scope, destination.id);
+        if (matchMedia(mobileViewport).matches) {
+          if (deferredNote.current?.id !== id)
+            deferredNote.current = id && id !== activeId.current ? { id, summary: allNotes.find((note) => note.id === id) } : null;
+        } else if (id && (id !== activeId.current || id === deferredNote.current?.id)) {
+          const opening = openNote(id, undefined, "history"), navigation = navigationRun.current;
+          await opening;
+          if (navigation !== navigationRun.current) return;
+        }
+        await showNoteList("history", id || "", destination);
+        return;
+      }
+      if (url.get("view") === "tasks") { await showTasks("history"); return; }
+      if (url.get("view") === "graph") {
+        await showGraph("history", graphRangeFromAddress(url), id || undefined);
+        return;
+      }
+      if (url.get("view") === "course") {
+        const opening = id ? openNote(id, url.get("block") || undefined, "history") : undefined;
+        const navigation = navigationRun.current;
+        await opening;
+        if (navigation === navigationRun.current) await showCourseLibrary("history");
+        return;
+      }
+      if (id) { await openNote(id, url.get("block") || undefined, "history"); return; }
+      await showKnowledgeDesk("history");
+    },
+    historyMove: (forward: boolean) => {
+      if (forward ? tabs.canForward : tabs.canBack) {
+        history.go(forward ? 1 : -1);
+        return true;
+      }
+      return false;
+    },
+    reopen: () => {
+      if (tabs.lastClosed) {
+        void openNote(tabs.lastClosed.id, undefined, "new");
+        return true;
+      }
+      return false;
+    },
+    exitFocus: () => setFocusMode(false),
+    toggleList: () => {
+      if (agentDocked) setAgent(false);
+      if (wideWorkspace) setWideListShown(effectiveListHidden);
+      else { setDeskReading(false); setListHidden(agentDocked || deskReading ? false : !listHidden); }
+    },
+    save: async () => {
+      await flushEditors();
+      await flushTitle();
+      await retryFailedSaves();
+    },
+  };
+  useEffect(() => {
+    if (!boot || requiresAuth) return;
+    const h = (e: KeyboardEvent) => {
+      if (isComposingKey(e) || e.defaultPrevented) return;
+      const hasDialog = !!document.querySelector("dialog[open]:not(.course-materials-workspace)");
+      if (hasDialog && e.key === "Escape") return;
+      const k = [
+        e.ctrlKey || e.metaKey ? "Ctrl" : "",
+        e.altKey ? "Alt" : "",
+        e.shiftKey ? "Shift" : "",
+        e.code === "Space"
+          ? "Space"
+          : e.key.length === 1
+            ? e.key.toUpperCase()
+            : e.key,
+      ]
+        .filter(Boolean)
+        .join("+");
+      if (["Ctrl+K","Ctrl+J","Ctrl+Shift+K","Ctrl+Shift+J"].includes(k) && keyAction.current.peekStep(k.endsWith("J") ? 1 : -1)) {e.preventDefault();return;}
+      if (!hasDialog) {
+        const action = ({
+          "Ctrl+P":"command", "Ctrl+T":"newTab", "Ctrl+L":"copyPage",
+          "Ctrl+Shift+L":"toggleTheme", "Ctrl+Shift+U":"parentPage",
+        } as Record<string,string>)[k];
+        if (action) { e.preventDefault(); keyAction.current[action]?.(); return; }
+        if (k === "Ctrl+[" || k === "Ctrl+]") { e.preventDefault(); keyAction.current.historyMove(k === "Ctrl+]"); return; }
+        if (k === "Ctrl+Shift+N") { e.preventDefault(); window.open(location.origin + "/", "_blank", "noopener,noreferrer"); return; }
+        if (k === "Ctrl+N") { e.preventDefault(); keyAction.current.createNote(); return; }
+      }
+      const binding = Object.entries(shortcuts).find(([id, combo]) => k === combo && (!hasDialog || id === "command"));
+      if (binding) {
+        e.preventDefault();
+        const [id] = binding;
+        if (id === "new") keyAction.current.createNote();
+        else keyAction.current[id]?.();
+        return;
+      }
+      if (!hasDialog && k === "Ctrl+S") {
+        e.preventDefault();
+        void keyAction.current.save().catch(report);
+        return;
+      }
+      if (!hasDialog && (k === "Alt+ArrowLeft" || k === "Alt+ArrowRight")) {
+        if (keyAction.current.historyMove(k === "Alt+ArrowRight")) e.preventDefault();
+        return;
+      }
+      if (!hasDialog && k === "Ctrl+Shift+T") {
+        if (keyAction.current.reopen()) e.preventDefault();
+        return;
+      }
+      if (!hasDialog && k === "Ctrl+\\") {
+        e.preventDefault();
+        setNavHidden((v) => !v);
+        return;
+      }
+      if (!hasDialog && (k === "Ctrl+Shift+\\" || k === "Ctrl+|")) {
+        e.preventDefault();
+        keyAction.current.toggleList();
+        return;
+      }
+      if (!hasDialog && k === "Ctrl+Shift+A") {
+        e.preventDefault();
+        setAgent((v) => {
+          if (!v) setPanel("");
+          return !v;
+        });
+        return;
+      }
+      if (e.key === "Escape") {
+        const expanded = document.querySelector<HTMLDetailsElement>(".export-submenu[open],.document-submenu[open]") ||
+          document.querySelector<HTMLDetailsElement>(".document-menu[open],.sort-menu[open],.transfer-menu[open],.trail-menu[open],.markdown-mode-menu[open],.workspace-mode-menu[open]");
+        if (expanded) {
+          expanded.open = false;
+          expanded.querySelector("summary")?.focus();
+          return;
+        }
+        if (newMenu) {
+          setNewMenu(false);
+          document.querySelector<HTMLButtonElement>(".new-kind-toggle")?.focus();
+        }
+        else if (panel) dismissPanel();
+        else if (agent) setAgent(false);
+        else keyAction.current.exitFocus();
+      }
+    };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, [!!boot, requiresAuth, shortcuts, newMenu, panel, agent]);
+  useEffect(() => {
+    const outside = (event: PointerEvent) => {
+      const element = event.target as Element;
+      if (!element.closest(".new-note-control")) setNewMenu(false);
+      for (const d of document.querySelectorAll<HTMLDetailsElement>(
+        ".export-submenu[open],.document-submenu[open],.document-menu[open],.sort-menu[open],.transfer-menu[open],.trail-menu[open],.markdown-mode-menu[open],.workspace-mode-menu[open]",
+      ))
+        if (!d.contains(element)) d.open = false;
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, []);
+  async function saveNotebook() {
+    if (!notebookName.trim()) return;
+    try {
+      await api(
+        "/notebooks" + (renamingNotebook ? "/" + renamingNotebook : ""),
+        {
+          method: renamingNotebook ? "PATCH" : "POST",
+          body: JSON.stringify({
+            name: notebookName.trim(),
+            parent_id: notebookParent || null,
+          }),
+        },
+      );
+      setNewNotebook(false);
+      setNotebookName("");
+      setRenamingNotebook("");
+      setConfirmDeleteNotebook(false);
+      await refresh();
+    } catch (e) {
+      report(e);
+    }
+  }
+  async function deleteNotebook() {
+    if (!renamingNotebook || renamingNotebook === "inbox") return;
+    try {
+      await api("/notebooks/" + encodeURIComponent(renamingNotebook), {
+        method: "DELETE",
+      });
+      if (scope === "notebook" && notebookId === renamingNotebook) {
+        navigate("all");
+      }
+      setNewNotebook(false);
+      setNotebookName("");
+      setRenamingNotebook("");
+      setConfirmDeleteNotebook(false);
+      await Promise.all([refresh(), loadList()]);
+    } catch (e) {
+      report(e);
+    }
+  }
+  function forgetDeletedNotes(ids: string[]) {
+    const deleted = new Set(ids);
+    for (const id of deleted) {
+      cache.current.delete(id);
+      detailRevisions.current.delete(id);
+      bootstrapStates.current.delete(id);
+      catalogs.current.all?.delete(id);
+      catalogs.current.trash?.delete(id);
+    }
+    tabs.forget(deleted);
+    if (deleted.has(localStorage.getItem("kanso-active-note") || "")) setLocalPreference("kanso-active-note", "");
+    setNotes((old) => old.filter((note) => !deleted.has(note.id)));
+    setBoot((old) => old ? { ...old, notes: old.notes.filter((note) => !deleted.has(note.id)) } : old);
+    if (deferredNote.current && deleted.has(deferredNote.current.id)) deferredNote.current = null;
+    if (deleted.has(activeId.current)) {
+      detailRequest.current?.abort();
+      openRun.current++;
+      activeId.current = "";
+      activeMetadata.current = null;
+      setActive(null);
+      setOpening(false);
+      setDetailError(null);
+      setPanel("");
+    }
+    const params = new URLSearchParams(location.search);
+    if (deleted.has(params.get("note") || "")) {
+      for (const key of ["note", "block", "dbView"]) params.delete(key);
+      if (!params.has("view")) {
+        const { scope, notebookId, tag } = filterRef.current;
+        params.set("view", "list");
+        params.set("scope", scope);
+        if (scope === "notebook" || scope === "tag") params.set("id", scope === "notebook" ? notebookId : tag);
+        setFocusMode(false);
+        setListHidden(false);
+        setWideListShown(true);
+        setMobileDetail(false);
+      }
+      tabs.address("/?" + params, "replace");
+    }
+  }
+  async function permanentlyDelete(id: string) {
+    try {
+      await api("/notes/" + encodeURIComponent(id) + "?permanent=1&onlyTrashed=1", {
+        method: "DELETE",
+      });
+    } catch (e) {
+      const status = (e as { status?: number }).status;
+      if (status !== 404) {
+        if (status === 409) {
+          setConfirmPermanentDelete("");
+          await Promise.all([refresh(true), loadList()]);
+        }
+        report(e);
+        return;
+      }
+    }
+    setConfirmPermanentDelete("");
+    forgetDeletedNotes([id]);
+    await Promise.all([refresh(), loadList()]);
+  }
+  async function trashIds() {
+    const loaded = listRows.map((note) => note.id);
+    if (loaded.length === listTotal) return loaded;
+    const ids = await api<string[]>("/trash/ids");
+    const current = new Set(ids);
+    if (ids.length !== listTotal || loaded.some((id) => !current.has(id))) {
+      await loadList();
+      throw new Error("垃圾桶內容已變更，請重新確認。");
+    }
+    return ids;
+  }
+  async function emptyTrash(expectedIds: string[]) {
+    try {
+      const result = await api<{ ids: string[] }>("/trash/empty", { method: "POST", body: JSON.stringify({ expectedIds }) });
+      forgetDeletedNotes(result.ids);
+      await Promise.all([refresh(), loadList()]);
+    } catch (reason) {
+      const status = (reason as { status?: number }).status;
+      if (status === 401) report(reason);
+      if (status === 409) await loadList();
+      throw reason;
+    }
+  }
+  async function createManualSnapshot() {
+    if (!active || savingSnapshot) return;
+    setSavingSnapshot(true);
+    try {
+      await api("/notes/" + encodeURIComponent(active.id) + "/versions", {
+        method: "POST",
+        body: JSON.stringify({ label: "手動快照" }),
+      });
+      setPanelRetry((v) => v + 1);
+    } catch (e) {
+      report(e);
+    } finally {
+      setSavingSnapshot(false);
+    }
+  }
+  const nav = (
+    <>
+      <div className="brand">
+        <button type="button" className="brand-home" aria-label="kanso 探索工作區" title="探索工作區" onClick={() => void showKnowledgeDesk()}>
+        <img
+          className="brand-logo"
+          src="/icon.svg"
+          alt=""
+          width="29"
+          height="29"
+        />
+        <span>kanso</span>
+        </button>
+        <button
+          className="icon-button brand-collapse"
+          aria-label="收合導覽欄"
+          title="收合導覽欄"
+          onClick={() => setNavHidden(true)}
+        >
+          <PanelLeftClose size={16} />
+        </button>
+        <button
+          className="icon-button mobile-nav-close"
+          aria-label="關閉導覽"
+          onClick={() => setMobileNav(false)}
+        >
+          <X size={17} />
+        </button>
+      </div>
+      {!knowledgeDesk && <button
+        className="workspace-search"
+        aria-label="命令面板"
+        title="搜尋工作區"
+        onClick={() => showCommands()}
+      >
+        <Search size={16} />
+        <span>搜尋工作區</span>
+        <kbd>{shortcutLabel(shortcuts.command)}</kbd>
+      </button>}
+      <div className="new-note-control">
+        <button className="primary-button" onClick={() => createNote()}>
+          <Plus size={18} />
+          {createLabel}
+        </button>
+        <button
+          className="new-kind-toggle"
+          aria-label="選擇文件類型"
+          aria-expanded={newMenu}
+          onClick={() => setNewMenu(!newMenu)}
+          onKeyDown={(event) => {
+            if (event.key !== "ArrowDown") return;
+            event.preventDefault();
+            setNewMenu(true);
+            requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(".new-note-menu button")?.focus());
+          }}
+        >
+          <ChevronDown size={15} />
+        </button>
+        <button className="nav-capture icon-button" aria-label="快速記錄" title="快速記錄" onClick={() => void openCapture()}>
+          <SquarePen size={17} />
+        </button>
+        {newMenu && (
+          <div className="new-note-menu" aria-label="新增文件" onKeyDown={(event) => {
+            if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+            const controls = [...event.currentTarget.querySelectorAll<HTMLElement>("button,summary")].filter((element) => element.getClientRects().length);
+            const index = controls.indexOf(document.activeElement as HTMLElement);
+            const next = event.key === "Home" ? 0 : event.key === "End" ? controls.length - 1
+              : (index + (event.key === "ArrowDown" ? 1 : controls.length - 1)) % controls.length;
+            event.preventDefault();
+            controls[Math.max(0, next)]?.focus();
+          }}>
+            {(["document", "html", "database", "canvas"] as NoteKind[]).map((k) => {
+              const Icon = kindIcons[k];
+              return (
+                <button key={k} onClick={() => createNote(k)}>
+                  <Icon size={16} />
+                  {kindLabels[k]}
+                </button>
+              );
+            })}
+            <button onClick={() => { setNewMenu(false); void openDaily(); }}><CalendarDays size={16}/>每日筆記</button>
+            <button onClick={() => { setNewMenu(false); setTemplatesPanel(true); }}><FileText size={16}/>從範本建立</button>
+            <details className="new-note-advanced">
+              <summary>其他格式<ChevronRight size={14} /></summary>
+              <button onClick={() => createNote("markdown")}><FileText size={16} />Markdown</button>
+            </details>
+          </div>
+        )}
+      </div>
+      <nav className="main-nav" aria-label="主導覽">
+        <div className="sidebar-scroll">
+        <div className="primary-nav library-nav">
+          {(
+            [
+              { scope: "all", icon: FileText },
+              { scope: "inbox", icon: Inbox },
+              { scope: "recent", icon: Clock },
+              { scope: "favorites", icon: Star },
+            ] as const
+          ).map((i) => {
+            const droppable = i.scope === "inbox" || i.scope === "favorites";
+            const dropKey = "scope:" + i.scope;
+            return (
+              <button
+                key={i.scope}
+                className={
+                  ((knowledgeDesk && i.scope === "all") || (!wideWorkspace && scope === i.scope) ? "active " : "") +
+                  (dropNotebook === dropKey ? "drop-target" : "")
+                }
+                aria-current={(knowledgeDesk && i.scope === "all") || (!wideWorkspace && scope === i.scope) ? "page" : undefined}
+                onClick={() => navigate(i.scope)}
+                onDragOver={
+                  droppable
+                    ? (e) => {
+                        if (e.dataTransfer.types.includes("kanso/note")) {
+                          e.preventDefault();
+                          setDropNotebook(dropKey);
+                        }
+                      }
+                    : undefined
+                }
+                onDragLeave={
+                  droppable
+                    ? () => {
+                        if (dropNotebook === dropKey) setDropNotebook("");
+                      }
+                    : undefined
+                }
+                onDrop={
+                  droppable
+                    ? (e) => {
+                        const id = e.dataTransfer.getData("kanso/note");
+                        setDropNotebook("");
+                        if (!id) return;
+                        e.preventDefault();
+                        const patch =
+                          i.scope === "inbox"
+                            ? { notebook_id: "inbox", parentPageId: null, trashed: false }
+                            : { favorite: true, trashed: false };
+                        if (selected.has(id)) void batch(patch);
+                        else void patchNote(id, patch).then(() => loadList());
+                      }
+                    : undefined
+                }
+              >
+                <i.icon size={18} />
+                {scopeLabels[i.scope]}
+              </button>
+            );
+          })}
+        </div>
+        <div className="primary-nav workspace-tools" role="group" aria-label="工作區工具">
+          <button className={tasksView ? "active" : ""} aria-current={tasksView ? "page" : undefined} onClick={() => void showTasks()}><ListChecks size={18} />任務</button>
+          <button className={graph ? "active" : ""} aria-label="知識圖譜" aria-current={graph ? "page" : undefined} onClick={() => showGraph()}><Network size={18} />知識圖譜</button>
+          <button className={!wideWorkspace && scope === "canvas" ? "active" : ""} aria-current={!wideWorkspace && scope === "canvas" ? "page" : undefined} onClick={() => navigate("canvas")}><PenTool size={18} />白板</button>
+          <button className={courseLibrary ? "active" : ""} aria-label="教材 Course Hub" title="教材" aria-current={courseLibrary ? "page" : undefined} onClick={() => showCourseLibrary()}><Folder size={18} />教材</button>
+        </div>
+        {!!boot?.settings.savedSearches?.length && <div className="primary-nav saved-search-nav" aria-label="已儲存的搜尋">
+          {boot.settings.savedSearches.map((item: {id:string;title:string}) => <button key={item.id} onClick={() => { setMobileNav(false); setSearchPanel({query:"", savedId:item.id}); }}><Search size={16}/>{item.title}</button>)}
+        </div>}
+        <WorkspaceTree
+          notebooks={notebooks}
+          order={boot?.settings.workspaceTreeOrder || {}}
+          shortcuts={treeShortcuts}
+          shortcutPages={shortcutPages}
+          onAddShortcut={()=>setShortcutPicker({})}
+          onPageIcon={openTreeIcon}
+          onBookIcon={openBookIcon}
+          onShortcutIcon={item=>{
+            if(item.notebookId){const book=booksById.get(item.notebookId);if(book)openBookIcon(book);return;}
+            const page=shortcutPages.get(item.id);
+            if(page)openTreeIcon(page,booksByPage.get(item.id));
+            else void api<Note>("/notes/"+encodeURIComponent(item.id)).then(note=>setAppearanceTarget({note,field:"icon"})).catch(report);
+          }}
+          onRenameShortcut={item=>setShortcutPicker({rename:item})}
+          onMoveShortcut={(item,direction)=>void changeShortcut(item,"PATCH",direction).catch(report)}
+          onReorderShortcut={async(item,target,placement)=>{
+            const settings=await api<Record<string,any>>("/workspace-tree/shortcuts",{method:"PATCH",body:JSON.stringify({id:item.id,viewId:item.viewId,targetId:target.id,targetViewId:target.viewId,placement})});
+            setBoot(previous=>previous?{...previous,settings}:previous);
+          }}
+          onShortcut={item => {
+            if(item.notebookId){const book=booksById.get(item.notebookId);if(book)openNotebook(book);return;}
+            const book=booksByPage.get(item.id);
+            const page=shortcutPages.get(item.id);
+            const summary=allNotesById.get(item.id)||(page?noteFromTab({...page,notebook_id:book?.parent_id||"inbox"}):undefined);
+            if(book) {
+              const hasChildren=!!book.childPages?.length||notebooks.some(entry=>entry.parent_id===book.id);
+              navigate("notebook",hasChildren?book.id:book.parent_id||"inbox",true);
+            } else if(summary?.notebook_id && booksById.has(summary.notebook_id)) {
+              navigate("notebook",summary.notebook_id,true);
+            }
+            void openNote(item.id, undefined, "current", summary, false, item.viewId || undefined).then(() =>{
+              if(item.viewId)window.dispatchEvent(new CustomEvent("kanso:select-database-view", { detail: { id: item.id, viewId: item.viewId } }));
+            });
+          }}
+          onRemoveShortcut={item => {void changeShortcut(item,"DELETE").catch(report);}}
+          onReorder={async move => {
+            const result = await api<{ notebooks: Notebook[]; settings: Record<string, any> }>("/workspace-tree/move", { method: "POST", body: JSON.stringify(move) });
+            setNotebooks(result.notebooks);
+            setBoot(old => old ? { ...old, settings: result.settings } : old);
+            await refresh();
+            await loadList();
+            if (activeId.current) {
+              const current = await api<Note>("/notes/" + encodeURIComponent(activeId.current));
+              cacheNote(current); tabs.updateNote(current); setActive(previous => previous?.id === current.id ? { ...previous, ...current } : previous);
+            }
+          }}
+          activePage={wideWorkspace ? "" : active?.id || ""}
+          selectedBook={scope === "notebook" && !wideWorkspace ? notebookId : ""}
+          collapsed={collapsed}
+          onToggle={(id) => setTreeDisclosure(previous => ({
+            ...previous, [id]: !(previous[id] ?? Boolean(booksById.get(id)?.notionRoot)),
+          }))}
+          onNotebook={openNotebook}
+          onPage={openTreePage}
+          onPageIntent={warmPage}
+          onPageMenu={(page, book, point) => {
+            const owner = book.page?.id === page.id ? book.parent_id || book.id : book.id;
+            const summary = allNotesById.get(page.id) || noteFromTab({ ...page, notebook_id: owner });
+            showRowMenu(summary, point.x, point.y, point.trigger);
+          }}
+          onCreatePage={(page) => void createChildPage(page.id)}
+          onCreateChild={(book) => {
+            if (book.page) { void createChildPage(book.page.id); return; }
+            setRenamingNotebook(""); setNotebookName(""); setNotebookParent(book.id); setNewNotebook(true);
+          }}
+          onCreate={() => {
+            setRenamingNotebook(""); setNotebookName("");
+            let parent = scope === "notebook" ? booksById.get(notebookId) : undefined;
+            while (parent?.virtualPage) parent = parent.parent_id ? booksById.get(parent.parent_id) : undefined;
+            setNotebookParent(parent?.id || ""); setNewNotebook(true);
+          }}
+          onRename={(book) => {
+            setRenamingNotebook(book.id); setNotebookName(book.name);
+            setNotebookParent(book.parent_id || ""); setNewNotebook(true);
+          }}
+          dropTarget={dropNotebook}
+          onDragTarget={setDropNotebook}
+          onMove={(id, notebook) => {
+            const patch = { notebook_id: notebook, parentPageId: booksById.get(notebook)?.page?.id || (notebook.startsWith("page-folder-") ? notebook.slice(12) : null) };
+            if (selected.has(id)) void batch(patch);
+            else void patchNote(id, patch).then(() => loadList());
+          }}
+        />
+        {tagNames.length > 0 && (
+          <>
+            <button
+              className="section-label tag-disclosure"
+              aria-expanded={tagsExpanded}
+              onClick={() => setTagsExpanded(!tagsExpanded)}
+            >
+              <span>標籤</span>
+              {tagsExpanded ? (
+                <ChevronDown size={14} />
+              ) : (
+                <ChevronRight size={14} />
+              )}
+            </button>
+            {tagsExpanded && (
+              <div className="tags-nav">
+                {tagNames.map(
+                  (t) => (
+                    <button
+                      key={t}
+                      className={scope === "tag" && tag === t ? "active" : ""}
+                      onClick={() => navigate("tag", t)}
+                    >
+                      <Tag size={14} />
+                      {t}
+                    </button>
+                  ),
+                )}
+              </div>
+            )}
+          </>
+        )}
+      </div>
+      <div className="nav-bottom">
+        <div className="sidebar-utilities">
+          <button title="設定" onClick={() => { setMobileNav(false); setSettings(true); }}><Settings size={16} />設定</button>
+          <button
+            className={
+              "icon-button" +
+              (scope === "trash" ? " active" : "") +
+              (dropNotebook === "scope:trash" ? " drop-target" : "")
+            }
+            aria-label="垃圾桶"
+            title="垃圾桶"
+            onClick={() => navigate("trash")}
+            onDragOver={(e) => {
+              if (e.dataTransfer.types.includes("kanso/note")) {
+                e.preventDefault();
+                setDropNotebook("scope:trash");
+              }
+            }}
+            onDragLeave={() => {
+              if (dropNotebook === "scope:trash") setDropNotebook("");
+            }}
+            onDrop={(e) => {
+              const id = e.dataTransfer.getData("kanso/note");
+              setDropNotebook("");
+              if (!id) return;
+              e.preventDefault();
+              if (selected.has(id)) void batch({ trashed: true });
+              else void patchNote(id, { trashed: true }).then(() => loadList());
+            }}
+          >
+            <Trash2 size={16} />
+          </button>
+          <button className="icon-button" aria-label="操作教學" title="操作教學" onClick={() => { setMobileNav(false); setTutorials(true); }}><CircleHelp size={16} /></button>
+          <button className="icon-button" aria-label={theme === "light" ? "深色模式" : "淺色模式"} title={theme === "light" ? "深色模式" : "淺色模式"} onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
+            {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
+          </button>
+        </div>
+      </div>
+      </nav>
+    </>
+  );
+  const listTitle =
+    scope === "notebook"
+      ? selectedBook?.page?.title || selectedBook?.name
+      : scope === "tag"
+        ? "# " + tag
+        : scopeLabels[scope];
+  const emptyListText = query ? "沒有符合的筆記" : emptyScopeText[scope] || "還沒有筆記";
+  const showingList = (compact && !mobileDetail) || new URLSearchParams(location.search).get("view") === "list";
+  const browserTitle = !boot || requiresAuth ? "" : knowledgeDesk ? "探索" : tasksView ? "任務" : courseLibrary ? "教材" : graph ? "知識圖譜"
+    : showingList ? listTitle
+    : active?.title || (detailError ? "無法開啟筆記" : listTitle);
+  useEffect(() => {
+    document.title = browserTitle ? browserTitle + " · Kanso" : "Kanso";
+  }, [browserTitle]);
+  const sorted = useMemo(() => {
+    if (listFailure && !listMatchesQuery) return [];
+    if (scope === "recent") {
+      const known = new Map(listRows.map((note) => [note.id, note]));
+      return tabs.recent
+        .map((tab) => known.get(tab.id) || noteFromTab(tab))
+        .filter(
+          (note) =>
+            !note.trashed &&
+            (!query ||
+              known.has(note.id) ||
+              (note.title + " " + note.excerpt)
+                .toLocaleLowerCase()
+                .includes(query.toLocaleLowerCase())),
+        );
+    }
+    if (sort === "source" || sort === "manual" || query.trim()) return listRows;
+    return [...listRows].sort((a, b) =>
+      sort === "title"
+        ? a.title.localeCompare(b.title, "zh-Hant")
+        : sort === "created"
+          ? noteListDate(b,true).localeCompare(noteListDate(a,true))
+          : sort === "oldest"
+            ? Number(!noteListDate(a))-Number(!noteListDate(b)) || noteListDate(a).localeCompare(noteListDate(b))
+            : noteListDate(b).localeCompare(noteListDate(a)),
+    );
+  }, [listRows, sort, scope, tabs.recent, query, listFailure, listMatchesQuery]);
+  const allLoadedSelected =
+    selecting && sorted.some(note => !note.expenseTarget) && sorted.filter(note => !note.expenseTarget).every((note) => selected.has(note.id));
+  const tutorial = tutorialLessons[tutorialIndex];
+  const [measuredRowHeight, setMeasuredRowHeight] = useState(0);
+  const rowHeight = Math.max(sourceList ? 60 : 82, measuredRowHeight),
+    start = Math.max(0, Math.floor(scrollTop / rowHeight) - 4),
+    visible = sorted.slice(
+      start,
+      start + Math.ceil(listHeight / rowHeight) + 8,
+    ),
+    currentNotebook = active ? booksById.get(active.notebook_id) : undefined;
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const copies = Array.from(list.querySelectorAll<HTMLElement>(".note-row-copy"));
+    const measure = () => {
+      const height = Math.ceil(Math.max(sourceList ? 60 : 82, ...copies.map(copy => {
+        const style = getComputedStyle(copy.closest(".note-open")!);
+        return copy.getBoundingClientRect().height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      })));
+      if (height === rowHeight) return;
+      const index = Math.floor(list.scrollTop / rowHeight);
+      if (sorted[index]) scrollAnchor.current = { id: sorted[index].id, top: list.scrollTop, inset: list.scrollTop - index * rowHeight };
+      setMeasuredRowHeight(height);
+    };
+    const observer = new ResizeObserver(measure);
+    copies.forEach(copy => observer.observe(copy));
+    measure();
+    return () => observer.disconnect();
+  }, [sourceList, visible[0]?.id, visible.length, rowHeight]);
+  const trail: TrailItem[] = [];
+  if (active) {
+    const ownFolder = booksByPage.get(active.id);
+    const chain: Notebook[] = [];
+    let book = ownFolder?.parent_id ? booksById.get(ownFolder.parent_id) : currentNotebook;
+    const visited = new Set<string>();
+    while (book && !visited.has(book.id)) {
+      visited.add(book.id); chain.unshift(book);
+      book = book.parent_id ? booksById.get(book.parent_id) : undefined;
+    }
+    for (const item of chain) trail.push({id:item.id,title:item.page?.title || item.name,open:() => openNotebook(item)});
+    if (!ownFolder) for (const page of active.breadcrumbs || []) {
+      const folder = booksByPage.get(page.id);
+      if (!chain.some(item => item.page?.id === page.id)) trail.push({ id:page.id,title:folder?.page?.title || page.title || "未命名",open:() => folder ? openNotebook(folder) : void openNote(page.id) });
+    }
+  }
+  useLayoutEffect(() => {
+    const anchor = scrollAnchor.current, list = listRef.current;
+    scrollAnchor.current = null;
+    if (!anchor || !list || list.scrollTop !== anchor.top) return;
+    const index = sorted.findIndex((note) => note.id === anchor.id);
+    if (index >= 0) list.scrollTop = index * rowHeight + anchor.inset;
+  }, [sorted, rowHeight]);
+  useEffect(() => {
+    const id = active?.id;
+    if (!id || graph) return;
+    const list = listRef.current;
+    if (list && sorted.length) {
+      const idx = sorted.findIndex((note) => note.id === id);
+      if (idx >= 0) {
+        const top = idx * rowHeight;
+        const viewHeight = list.clientHeight || listHeight;
+        if (top < list.scrollTop || top + rowHeight > list.scrollTop + viewHeight) {
+          const nextTop = Math.max(0, top - Math.floor((viewHeight - rowHeight) / 2));
+          list.scrollTop = nextTop;
+          setScrollTop(nextTop);
+        }
+      }
+    }
+  }, [active?.id, graph]);
+  function updateTitle(value: string) {
+    if (!active) return;
+    const id = active.id;
+    try { persistMetadataDraft(id, { title: value.trim() || "未命名" }); }
+    catch { setError("裝置無法保存草稿，請釋放瀏覽器儲存空間後重試。"); }
+    setActive({ ...active, title: value });
+    if (pendingTitle.current) clearTimeout(pendingTitle.current.timer);
+    setTitlePending(true);
+    pendingTitle.current = { id, value, timer: setTimeout(flushTitle, 400) };
+  }
+  function endSelection() {
+    setSelecting(false);
+    setSelected((previous) => previous.size ? new Set() : previous);
+  }
+  function beginSelection() {
+    if (!listMatchesQuery || !sorted.length) return;
+    setSelecting(true);
+    requestAnimationFrame(() =>
+      listRef.current?.querySelector<HTMLInputElement>(".note-select")?.focus({ preventScroll: true }),
+    );
+  }
+  useEffect(endSelection, [scope, notebookId, tag, query, sort]);
+  async function batch(patch: Partial<Note>) {
+    if (!listMatchesQuery || !selected.size) return;
+    await Promise.all([...selected].map((id) => patchNote(id, patch)));
+    endSelection();
+    void loadList();
+  }
+  function intercept(e: React.MouseEvent) {
+    if (e.defaultPrevented || (e.button !== 0 && e.button !== 1) || (e.altKey && !e.shiftKey)) return;
+    const anchor = e.target instanceof Element ? e.target.closest("a[href]") : null;
+    if (!(anchor instanceof HTMLAnchorElement) || anchor.hasAttribute("download")) return;
+    const target = internalNoteLink(anchor.href, location.href);
+    if (!target) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.button === 1 || e.shiftKey) {
+      const url = new URL(anchor.href);
+      if (target.block) { url.searchParams.set("block", target.block); url.hash = ""; }
+      window.open(url.href, "_blank", "noopener,noreferrer");
+      return;
+    }
+    void openNote(target.id, target.block, e.metaKey || e.ctrlKey ? "new" : "current");
+  }
+  function toggleRow(id: string) {
+    if (!listMatchesQuery || !sorted.some((note) => note.id === id && !note.expenseTarget)) return;
+    setSelecting(true);
+    setSelected((old) => {
+      const next = new Set(old);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+  function showRowMenu(note: Note, x: number, y: number, trigger?: HTMLElement) {
+    rowContext.open(note, { x, y, trigger });
+  }
+  function rowMenuIds() {
+    return rowMenu && selected.has(rowMenu.note.id) && selected.size > 1 ? [...selected] : rowMenu ? [rowMenu.note.id] : [];
+  }
+  async function duplicateNotes(ids: string[]) {
+    try {
+      await flushTitle();
+      await flushEditors();
+      const copies: Note[] = [];
+      for (const id of ids) copies.push(await api<Note>("/notes/" + encodeURIComponent(id) + "/duplicate", { method: "POST", body: "{}" }));
+      await Promise.all([refresh(), loadList()]);
+      if (copies[0]) await openNote(copies[0].id, undefined, "new", copies[0]);
+    } catch (reason) { report(reason); }
+  }
+  async function moveToNotebook(ids: string[], notebook: string) {
+    let failure: Error | undefined;
+    const parentPageId = booksById.get(notebook)?.page?.id || (notebook.startsWith("page-folder-") ? notebook.slice(12) : null);
+    await Promise.all(ids.map(id => patchNote(id, { notebook_id: notebook, parentPageId }, error => { failure ??= error; })));
+    if (failure) throw failure;
+    setTreeDisclosure(previous => {
+      const next = { ...previous };
+      for (let id: string | null = notebook; id; id = booksById.get(id)?.parent_id || null)
+        next[id] = true;
+      return next;
+    });
+    endSelection();
+    await loadList();
+  }
+  function closeManyTabs(ids: string[]) {
+    const next = tabs.closeMany(ids);
+    if (next) void openNote(next, undefined, "replace");
+  }
+  function closeDocumentMenu() {
+    document.querySelector(".document-menu")?.removeAttribute("open");
+  }
+  function dismissPanel() {
+    setPanel("");
+    panelTrigger.current?.focus({ preventScroll: true });
+  }
+  function togglePanel(name: string) {
+    if (panel === name) {
+      dismissPanel();
+      return;
+    }
+    const trigger = document.activeElement;
+    panelTrigger.current =
+      trigger instanceof HTMLElement
+        ? trigger.closest("details")?.querySelector("summary") || trigger
+        : null;
+    setAgent(false); setFocusMode(false);
+    setPanel(name);
+    if (!["links", "graph"].includes(name)) setPinnedContext(null);
+    closeDocumentMenu();
+  }
+  useEffect(() => {
+    if (panel) panelClose.current?.focus({ preventScroll: true });
+  }, [panel]);
+  async function copyNoteLink(
+    id: string,
+    href = location.origin + "/?" + new URLSearchParams({ note: id }),
+  ) {
+    try {
+      await copyText(href);
+      setCopiedNote(id);
+    } catch (error) {
+      report(error);
+    }
+  }
+  useEffect(() => {
+    if (!copiedNote) return;
+    const timer = setTimeout(() => setCopiedNote(""), 1600);
+    return () => clearTimeout(timer);
+  }, [copiedNote]);
+  function toggleFocus() {
+    setFocusMode(!focusMode);
+    setAgent(false);
+    setPanel("");
+    closeDocumentMenu();
+  }
+  async function openDaily() {
+    const date = new Date().toLocaleDateString("sv-SE");
+    async function openCachedDaily() {
+      const cached = [...localNotes(), ...allNotes, ...cache.current.values()].find(note =>
+        !note.trashed && (note.dailyDate || note.content?.dailyDate) === date);
+      if (!cached) throw new Error("今天的每日筆記尚未下載，連線後即可開啟或建立。");
+      await openNote(cached.id, undefined, "current", cached);
+    }
+    try {
+      if (!navigator.onLine) { await openCachedDaily(); return; }
+      try {
+        const note = await api<Note>("/daily-notes", { method: "POST", body: JSON.stringify({ date, notebook_id: defaultNotebook, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }) });
+        cacheNote(note); await refresh(); await openNote(note.id);
+      } catch (reason: any) {
+        if (!reason.offline) throw reason;
+        await openCachedDaily();
+      }
+    } catch (reason) { report(reason); }
+  }
+  function workspaceLayout() {
+    return { ...layout, tabs: tabs.tabs, current: active?.id };
+  }
+  async function restoreWorkspace(value: Record<string, any>) {
+    await flushEditors(); await flushTitle();
+    if (Array.isArray(value.tabs) && value.tabs.length) tabs.restore(value.tabs, value.current || value.tabs[0].id);
+    const restored = { ...layout };
+    for (const field of ["navHidden", "listHidden", "focusMode", "headerCollapsed", "navWidth", "listWidth", "splitDirection", "paneSizes", "editorPanes", "mobilePane", "panel", "panelWidth", "sidePeekWidth", "pinnedContext"] as const) {
+      if (value[field] !== undefined) (restored as any)[field] = value[field];
+    }
+    if (!value.editorPanes && value.secondary?.id) restored.editorPanes = [{...value.secondary, mode:"split", key:uuidv4(), pinned:true}];
+    if (value.current) await openNote(value.current, undefined, "replace");
+    setLayout(restored);
+    setWorkspacesPanel(false);
+  }
+  async function applyWorkspaceMode(mode: WorkspaceMode) {
+    try {
+      await flushEditors(); await flushTitle();
+      setGraph(false); setCourseLibrary(false); setTasksView(false); setMobileDetail(true); setAgent(false);
+      if (mode === "write") { setFocusMode(true); setPanel(""); return; }
+      setFocusMode(false);
+      if (mode === "browse") {
+        setNavHidden(false); setListHidden(false); setPanel(""); setEditorPanes([]); setPaneSizes([]); setMobilePane("primary");
+      } else if (mode === "research" || mode === "graph") {
+        setNavHidden(false); setListHidden(true); setPanel(mode === "graph" ? "graph" : "links"); setPinnedContext(null);
+      } else {
+        setNavHidden(true); setListHidden(true); setPanel("");
+        if (!editorPanes.length && active) await openSecondary({ id: tabs.recent.find(item => item.id !== active.id)?.id || active.id, mode:"split" });
+      }
+    } catch (reason) { report(reason); }
+  }
+  async function exploreRelations(id: string, depth = 1) {
+    try {
+      const virtualCourse = id.startsWith("coursehub:lesson:");
+      const note = virtualCourse
+        ? await api<Note>("/courses/import", { method: "POST", body: JSON.stringify({ id: id.slice("coursehub:lesson:".length) }) })
+        : allNotes.find(item => item.id === id) || await api<Note>("/notes/" + encodeURIComponent(id));
+      if (virtualCourse) await refresh();
+      if (pinnedContext) setPinnedContext({id:note.id,title:note.title});
+      else if (activeId.current !== note.id) await openNote(note.id);
+      setContextDepth(depth); setPanel("graph"); setFocusMode(false);
+    } catch (reason) { report(reason); }
+  }
+  function renderSecondary(pane?: EditorPane) {
+    const state = pane ? { ...pane, id: pane.pinned ? pane.id : activeId.current || pane.id,
+      block: pane.pinned ? pane.block : jump?.id === activeId.current ? jump.block : undefined } : secondary;
+    if (!state) return null;
+    const changePane = (change: Partial<EditorPane>) => pane && setEditorPanes(previous => previous.map(item => item.key === pane.key ? { ...item, ...change } : item));
+    return <FeatureBoundary label="並排筆記" fallback={<Loading/>}><SecondaryNote state={state} notes={allNotes} notebooks={notebooks} theme={theme}
+      previewOrigin={boot?.previewOrigin || ""} onNavigate={(id, block) => pane ? changePane({id,block,pinned:true}) : setSecondary(current => current ? { ...current, id, block } : null)}
+      onClose={() => pane ? closeEditorPane(pane.key) : setSecondary(null)}
+      onMode={mode => { if (mode === "split") { void openSecondary({ ...state, mode }); setSecondary(null); } else setSecondary(current => current ? { ...current, mode } : null); }}
+      onSideResize={state.mode === "side" ? setSidePeekWidth : undefined}
+      pinned={pane?.pinned} onTogglePin={pane ? () => changePane({pinned:!pane.pinned,id:state.id}) : undefined}
+      onAddPane={() => void openSecondary({ id:state.id, block:state.block, mode:"split" })}
+      onChangeDirection={() => setSplitDirection(value => value === "horizontal" ? "vertical" : "horizontal")}
+      beginTransition={pane ? () => beginPaneTransition(pane.key) : beginSecondaryTransition} onOpenFull={openEditorNote} onPatch={saveAppearance} flushRef={pane ? paneFlush(pane.key) : secondaryFlushRef}/></FeatureBoundary>;
+  }
+  const assignedKeys = Object.values(shortcuts);
+  const paletteActions: PaletteAction[] = [
+    { id: "tasks", title: "任務", keywords: "task todo 提醒 到期 重複 任務", icon: ListChecks, run: () => { void showTasks(); } },
+    { id: "advanced-search", title: "搜尋筆記與附件", keywords: "搜尋 條件 附件 已儲存 search", icon: Search, run: () => setSearchPanel({query}) },
+    { id: "daily", title: "每日筆記", keywords: "daily today 今日 日記", icon: CalendarDays, run: () => { void openDaily(); } },
+    { id: "templates", title: "範本", keywords: "template 範本 模板", icon: FileText, run: () => setTemplatesPanel(true) },
+    { id: "offline", title: "離線下載", keywords: "offline download 離線 下載", icon: Download, run: () => setOfflineManager(true) },
+    { id: "workspace-layout", title: "工作區排列", keywords: "workspace layout 工作區 排列", icon: Columns2, run: () => setWorkspacesPanel(true) },
+    { id: "vault", title: "Markdown 資料夾", keywords: "vault obsidian markdown 同步 資料夾", icon: FolderSync, run: () => setVaultPanel(true) },
+    ...(active ? [{ id: "split-note", title: "並排閱讀", keywords: "split 窗格 分割 並排", icon: Columns2, run: () => { void openSecondary({ id: tabs.recent.find(item => item.id !== active.id)?.id || active.id, mode: "split" }); } }] : []),
+    {
+      id: "new",
+      title: createLabel,
+      keywords: "new note 建立",
+      icon: Plus,
+      shortcut: shortcuts.new,
+      run: () => {
+        void createNote(
+          undefined,
+          "未命名",
+          undefined,
+          commandNewTab ? "new" : "current",
+        );
+      },
+    },
+    {
+      id: "capture",
+      title: "快速記錄",
+      keywords: "quick capture 收件匣",
+      icon: SquarePen,
+      shortcut: shortcuts.capture,
+      run: () => void openCapture(),
+    },
+    {
+      id: "graph",
+      title: "知識圖譜",
+      keywords: "graph relations 關係",
+      icon: Network,
+      run: () => showGraph(),
+    },
+    {
+      id: "focus",
+      title: focusMode ? "結束專注模式" : "專注模式",
+      keywords: "focus zen 全螢幕 閱讀",
+      icon: focusMode ? Minimize2 : Maximize2,
+      run: toggleFocus,
+    },
+    {
+      id: "settings",
+      title: "設定",
+      keywords: "settings 設定 外觀 快捷鍵",
+      icon: Settings,
+      run: () => setSettings(true),
+    },
+    {
+      id: "agent",
+      title: "開啟 AI 助理",
+      keywords: "assistant 助理 AI",
+      icon: Sparkles,
+      run: () => setAgent(true),
+    },
+    ...(tabs.lastClosed
+      ? [
+          {
+            id: "reopen",
+            title: "重新開啟關閉的分頁",
+            keywords: "reopen tab 復原",
+            icon: History,
+            shortcut: assignedKeys.includes("Ctrl+Shift+T") ? undefined : "Ctrl+Shift+T",
+            run: () => keyAction.current.reopen(),
+          },
+        ]
+      : []),
+  ];
+  if (requiresAuth)
+    return (
+      <main className="auth-screen">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            signIn();
+          }}
+        >
+          <div className="brand">
+            <span className="brand-ring" />
+            kanso
+          </div>
+          {authMethod !== "google" && <label>
+            工作區存取碼
+            <input
+              type="password"
+              aria-label="工作區存取碼"
+              autoComplete="current-password"
+              autoFocus
+              required
+              value={accessCode}
+              onChange={(e) => setAccessCode(e.target.value)}
+            />
+          </label>}
+          {error && <p role="alert">{error}</p>}
+          <button type="submit" className="primary-button" disabled={authBusy}>
+            {authMethod === "google" ? "使用 Google 登入" : authBusy ? "連線中…" : "連線"}
+          </button>
+        </form>
+      </main>
+    );
+  if (loading)
+    return (
+      <div className="boot-screen">
+        <span className="brand-ring" />
+        <span>kanso</span>
+      </div>
+    );
+  if (!boot)
+    return (
+      <main className="workspace-load-error">
+        <div role="alert">
+          <CircleAlert size={28} aria-hidden="true" />
+          <h1>無法開啟工作區</h1>
+          {error && <p>{error}</p>}
+        </div>
+        <button className="primary-button" onClick={() => location.reload()}>重試</button>
+      </main>
+    );
+  const inMobileList = compact && !mobileDetail;
+  const collectionBrowse = browseOnly && !wideWorkspace && !agent && !opening;
+  const inListWorkspace = inMobileList || collectionBrowse;
+  const errorMessage = error && <div role="alert" className={inListWorkspace ? "note-list-error" : "app-error"}>
+    <span>{error}</span>
+    {inListWorkspace && failedSaveCount > 0 && <button type="button" onClick={() => void retryFailedSaves()}>重試</button>}
+    <button type="button" aria-label="關閉錯誤訊息" className="icon-button" onClick={() => setError("")}>
+      <X size={15} />
+    </button>
+  </div>;
+  return (
+    <div
+      className={
+        "workspace " +
+        (knowledgeDesk ? "desk-open " : "") +
+        (collectionBrowse ? "collection-browse " : "") +
+        (navHidden ? "nav-hidden " : "") +
+        (effectiveListHidden ? "list-hidden " : "") +
+        (mobileDetail ? "mobile-detail " : "") +
+        (compact && !focusMode && !agent ? "with-mobile-dock " : "") +
+        (graph ? "graph-open " : "") +
+        (focusMode ? "focus-mode " : "") +
+        (agentDocked ? "agent-docked " : "") +
+        (secondary?.mode === "side" ? "has-side-peek " : "")
+      }
+      style={
+        {
+          "--nav-width": navWidth + "px",
+          "--list-width": listWidth + "px",
+          "--context-width": panelWidth + "px",
+          ...(sidePeekWidth != null ? {"--side-peek-preferred": sidePeekWidth + "px"} : {}),
+        } as CSSProperties
+      }
+      onClickCapture={intercept}
+      onAuxClickCapture={intercept}
+      onDragOver={(e) => {
+        if (!capture && workspaceFileDrag(e)) {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = "copy";
+          showDropHint();
+        } else if (workspaceDragOver) clearDropHint();
+      }}
+      onDragLeave={(e) => {
+        if (e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget)) return;
+        clearDropHint();
+      }}
+      onDrop={(e) => {
+        clearDropHint();
+        if (!capture && workspaceFileDrag(e) && e.dataTransfer.files.length) {
+          e.preventDefault();
+          void importFiles(e.dataTransfer.files);
+        }
+        localDrag.current = false;
+      }}
+    >
+      {workspaceDragOver && (
+        <div className="workspace-drop-overlay">
+          <div className="workspace-drop-card" role="status">
+            <Upload size={19} />
+            <strong>放開以匯入至工作區</strong>
+            <button type="button" className="icon-button" aria-label="關閉匯入提示" onClick={clearDropHint}><X size={16}/></button>
+          </div>
+        </div>
+      )}
+      <aside className="workspace-browse" aria-label="導覽與筆記清單">
+      <div id="workspace-navigation" className="sidebar">{nav}</div>
+      <Resizer
+        name="導覽欄寬度"
+        controls="workspace-navigation"
+        width={navWidth}
+        min={180}
+        max={360}
+        defaultWidth={216}
+        onResize={(v) => setNavWidth(Math.max(180, Math.min(v, 360)))}
+      />
+      <section id="workspace-notes" className={"notes-pane" + (sourceList ? " source-list" : "") + (selecting ? " selecting-notes" : "")}>
+        <header className="list-header">
+          {collectionBrowse && <div className="collection-history">
+            {navHidden && <button type="button" className="icon-button" aria-label="展開導覽欄" onClick={() => setNavHidden(false)}><PanelLeft size={17}/></button>}
+            <button type="button" className="icon-button" aria-label="上一頁" disabled={!tabs.canBack} onClick={() => history.back()}><ChevronLeft size={17}/></button>
+            <button type="button" className="icon-button" aria-label="下一頁" disabled={!tabs.canForward} onClick={() => history.forward()}><ChevronRight size={17}/></button>
+          </div>}
+          <button
+            className="icon-button mobile-menu"
+            aria-label="開啟導覽"
+            onClick={() => setMobileNav(true)}
+          >
+            <Menu size={19} />
+          </button>
+          <h1 title={listTitle}>{listTitle}</h1>
+          {scope !== "trash" && <button type="button" className="icon-button list-create mobile-list-create" aria-label={"在"+listTitle+"新增筆記"} title="新增筆記" onClick={() => void createNote()}><Plus size={18}/></button>}
+          {collectionBrowse && <button type="button" className="icon-button collection-agent" aria-label="AI 助理" title="AI 助理" onClick={() => { setAgent(true); setPanel(""); }}><Sparkles size={17}/></button>}
+          <button
+            className="icon-button list-collapse"
+            aria-label="收合筆記清單"
+            title="收合筆記清單"
+            onClick={() => { if (wideWorkspace) setWideListShown(false); else setListHidden(true); }}
+          >
+            <PanelRightClose size={16} />
+          </button>
+          <button
+            className="select-loaded"
+            aria-label={selecting ? "取消選取" : "選取筆記"}
+            title={selecting ? "取消選取" : "選取筆記"}
+            aria-pressed={selecting}
+            disabled={!listMatchesQuery || (!selecting && !sorted.length)}
+            onClick={selecting ? endSelection : beginSelection}
+          >
+            {selecting ? <Check size={15} /> : <ListChecks size={15} />}
+            {selecting && <span>完成</span>}
+          </button>
+          {scope !== "recent" && (
+            <details className="sort-menu">
+              <summary className="icon-button" aria-label="排序">
+                <ArrowUpDown size={16} />
+              </summary>
+              <div className="popover-menu">
+                {[
+                  ...(sourceList ? [["source", "頁面順序"]] : []),
+                  ["manual", "手動排序"],
+                  ["created", "筆記日期"],
+                  ["updated", "最近更新"],
+                  ["title", "依標題"],
+                  ["oldest", "最早更新"],
+                ].map(([id, label]) => (
+                  <button
+                    key={id}
+                    onClick={(e) => {
+                      rememberListSort(id);
+                      setScrollTop(0);
+                      listRef.current?.scrollTo(0, 0);
+                      e.currentTarget
+                        .closest("details")
+                        ?.removeAttribute("open");
+                    }}
+                  >
+                    {label}
+                    {sort === id && <Check size={14} />}
+                  </button>
+                ))}
+              </div>
+            </details>
+          )}
+        </header>
+        <label className="list-search search-field">
+          <Search size={16} />
+          <input
+            aria-label="搜尋筆記"
+            placeholder="搜尋這份清單"
+            aria-controls="workspace-note-list"
+            value={query}
+            onKeyDown={(event) => {
+              if (isComposingKey(event.nativeEvent)) return;
+              if (event.key === "Escape" && query) { event.preventDefault(); setQuery(""); return; }
+              if (!listMatchesQuery || listFailure || !sorted.length) return;
+              if (event.key === "Enter") {
+                event.preventDefault();
+                const note = sorted[0];
+                if (selecting) toggleRow(note.id);
+                else void openNote(note.id, note.match_block, event.ctrlKey || event.metaKey ? "new" : "current", note);
+              } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                event.preventDefault();
+                const position = event.key === "ArrowUp" ? sorted.length - 1 : 0;
+                const list = listRef.current, target = sorted[position];
+                if (!list || !target) return;
+                list.scrollTop = Math.max(0, position * rowHeight - (event.key === "ArrowUp" ? list.clientHeight - rowHeight : 0));
+                setScrollTop(list.scrollTop);
+                requestAnimationFrame(() => list.querySelector<HTMLElement>('[data-note-id="' + CSS.escape(target.id) + '"]')?.focus({ preventScroll: true }));
+              }
+            }}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setScrollTop(0);
+              listRef.current?.scrollTo(0, 0);
+            }}
+          />
+          {!!query.trim() && scope !== "trash" && <button type="button" className={"icon-button list-archive-toggle" + (includeArchive ? " active" : "")} aria-label="搜尋封存筆記" title="搜尋封存筆記" aria-pressed={includeArchive} onClick={()=>setIncludeArchive(value=>!value)}><Archive size={15}/></button>}
+          <button className="icon-button" aria-label="搜尋條件與附件" title="搜尋條件與附件" onClick={() => setSearchPanel({query})}><SlidersHorizontal size={15}/></button>
+          {query && (
+            <button
+              className="icon-button"
+              aria-label="清除搜尋"
+              onClick={(event) => { setQuery(""); event.currentTarget.closest("label")?.querySelector("input")?.focus(); }}
+            >
+              <X size={13} />
+            </button>
+          )}
+        </label>
+        {selecting && listMatchesQuery && (
+          <div className="batch-toolbar" role="group" aria-label="批次操作">
+            <label className="batch-all" title={`選取已載入的 ${sorted.length} 篇筆記`}>
+              <input
+                type="checkbox"
+                aria-label={allLoadedSelected ? "取消全選" : "選取已載入筆記"}
+                checked={allLoadedSelected}
+                ref={(node) => {
+                  if (node) node.indeterminate = selected.size > 0 && !allLoadedSelected;
+                }}
+                onChange={() => setSelected(allLoadedSelected ? new Set() : new Set(sorted.filter(note => !note.expenseTarget).map((note) => note.id)))}
+              />
+              全選
+            </label>
+            <span className="batch-count" aria-live="polite">{selected.size} 篇</span>
+            <button type="button" aria-label="移至筆記本" disabled={!selected.size} onClick={() => setMoveNotes({ ids: [...selected] })}>
+              <Folder size={15} />移至…
+            </button>
+            <button
+              className="batch-export"
+              aria-label="匯出已選筆記"
+              disabled={!selected.size}
+              onClick={exportSelected}
+            >
+              <Download size={15} />
+              匯出
+            </button>
+            <button
+              className="icon-button"
+              aria-label="批次收藏"
+              title="加入最愛"
+              disabled={!selected.size}
+              onClick={() => void batch({ favorite: true })}
+            >
+              <Star size={15} />
+            </button>
+            <button
+              className="icon-button"
+              aria-label={scope === "trash" ? "還原已選筆記" : "刪除已選筆記"}
+              title={scope === "trash" ? "還原已選筆記" : "移至垃圾桶"}
+              disabled={!selected.size}
+              onClick={() => void batch({ trashed: scope !== "trash" })}
+            >
+              {scope === "trash" ? <History size={15} /> : <Trash2 size={15} />}
+            </button>
+          </div>
+        )}
+        {scope === "trash" && !query.trim() && listMatchesQuery && !listFailure && listTotal > 0 && (
+          <TrashScopeBar count={listTotal} getIds={trashIds} onEmpty={emptyTrash} />
+        )}
+        {scope === "notebook" && !query.trim() && !selecting && <WorkspaceDirectory book={selectedBook} notebooks={notebooks} order={boot?.settings.workspaceTreeOrder} onOpen={openNotebook}/>}
+        {collectionBrowse && <><DatabasePropertySyncNotice onOpen={id => { void openNote(id); }}/><TaskReminderNotice onOpen={() => void showTasks()}/></>}
+        {inListWorkspace && errorMessage}
+        {listFailure && <div className="note-list-error" role="alert">
+          <span>{listFailure.message}</span>
+          <button type="button" onClick={() => { void (listFailure.more ? loadMore() : loadList()); }}>重試</button>
+        </div>}
+        <div
+          id="workspace-note-list"
+          className="note-list"
+          ref={listRef}
+          role="list"
+          aria-label="筆記"
+          aria-busy={!listMatchesQuery && !listFailure}
+          onScroll={(e) => {
+            const nextTop = e.currentTarget.scrollTop;
+            if (Math.floor(nextTop / rowHeight) !== Math.floor(scrollTop / rowHeight)) {
+              setScrollTop(nextTop);
+            }
+            if (
+              nextTop + e.currentTarget.clientHeight >
+              e.currentTarget.scrollHeight - 1200
+            )
+              loadMore();
+          }}
+        >
+          <div
+            style={{ height: sorted.length * rowHeight, position: "relative" }}
+          >
+            {visible.map((n, i) => {
+              const Icon = kindIcons[n.kind];
+              const excerpt = listExcerpt(n, n.match_excerpt);
+              return (
+                <div
+                  className={
+                    "note-row " +
+                    (tabs.current === n.id && !graph && !browseOnly ? "selected " : "") +
+                    (selected.has(n.id) ? "checked " : "") +
+                    (listDragging === n.id ? "is-list-dragging " : "") +
+                    (listDrop?.id === n.id ? "list-drop-" + listDrop.placement : "")
+                  }
+                  key={n.id}
+                  style={{ top: (start + i) * rowHeight, height: rowHeight }}
+                  draggable={!n.expenseTarget}
+                  data-list-note-id={n.id}
+                  {...(n.expenseTarget ? {} : rowContext.bind(n))}
+                  onDragEnd={() => {setDropNotebook("");setListDrop(null);setListDragging("");}}
+                  onDragStart={(e) => {e.dataTransfer.setData("kanso/note", n.id);setListDragging(n.id);}}
+                  onDragOver={event=>{
+                    if(query.trim() || scope==="recent" || scope==="trash" || !listDragging || listDragging===n.id)return;
+                    event.preventDefault();event.dataTransfer.dropEffect="move";
+                    const box=event.currentTarget.getBoundingClientRect();
+                    const placement=event.clientY<box.top+box.height/2?"before":"after";
+                    if(listDrop?.id!==n.id||listDrop.placement!==placement)setListDrop({id:n.id,placement});
+                    const list=listRef.current;
+                    if(list){const rect=list.getBoundingClientRect();if(event.clientY<rect.top+40)list.scrollTop-=18;else if(event.clientY>rect.bottom-40)list.scrollTop+=18;}
+                  }}
+                  onDrop={event=>{
+                    const itemId=event.dataTransfer.getData("kanso/note");
+                    if(!itemId||query.trim()||scope==="recent"||scope==="trash")return;
+                    event.preventDefault();event.stopPropagation();
+                    const box=event.currentTarget.getBoundingClientRect();
+                    void reorderListNote(itemId,n.id,event.clientY<box.top+box.height/2?"before":"after");
+                    setListDrop(null);setListDragging("");
+                  }}
+                  role="listitem"
+                >
+                  <input
+                    type="checkbox"
+                    className="note-select"
+                    aria-label={"選取 " + n.title}
+                    checked={selected.has(n.id)}
+                    disabled={!listMatchesQuery || !!n.expenseTarget}
+                    onChange={() => toggleRow(n.id)}
+                  />
+                  {!selecting && !query.trim() && scope!=="recent" && scope!=="trash" && <button type="button" className="list-touch-handle" aria-label={"拖曳排序 "+n.title} title="拖曳排序" onPointerDown={event=>touchListDrag(event,n.id)} onClick={event=>event.stopPropagation()}><GripVertical size={17}/></button>}
+                  {!selecting&&n.expenseTarget&&<span className="list-page-icon"><NoteIcon icon={n.icon} fallback={<Icon size={20}/>}/></span>}
+                  {!selecting&&!n.expenseTarget&&<button type="button" className="list-page-icon list-icon-edit" aria-label={"更換圖示 "+n.title} title="更換圖示" onClick={event=>{event.stopPropagation();setAppearanceTarget({note:n,field:"icon"});}}><NoteIcon icon={n.icon} fallback={<Icon size={20}/>}/></button>}
+                  <button
+                    className="note-open"
+                    data-note-id={n.id}
+                    onPointerEnter={() => warmPage(n.id)}
+                    onPointerLeave={() => clearTimeout(navigationIntent.current)}
+                    aria-current={
+                      tabs.current === n.id && !graph && !browseOnly ? "page" : undefined
+                    }
+                    aria-pressed={selecting ? selected.has(n.id) : undefined}
+                    onClick={(e) => {
+                      if (selecting && !n.expenseTarget) toggleRow(n.id);
+                      else void openNote(n.id, n.match_block, e.ctrlKey || e.metaKey ? "new" : "current", n);
+                    }}
+                    onAuxClick={(e) => {
+                      if (e.button === 1) {
+                        e.preventDefault();
+                        void openNote(n.id, undefined, "new", n);
+                      }
+                    }}
+                    onKeyDown={(e) => {
+                      if(e.altKey && (e.key==="ArrowUp"||e.key==="ArrowDown") && !query.trim() && scope!=="recent" && scope!=="trash"){
+                        e.preventDefault();const target=sorted[start+i+(e.key==="ArrowUp"?-1:1)];
+                        if(target)void reorderListNote(n.id,target.id,e.key==="ArrowUp"?"before":"after");return;
+                      }
+                      if (
+                        !["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)
+                      )
+                        return;
+                      e.preventDefault();
+                      const position =
+                        e.key === "Home"
+                          ? 0
+                          : e.key === "End"
+                            ? sorted.length - 1
+                            : Math.max(
+                                0,
+                                Math.min(
+                                  sorted.length - 1,
+                                  start + i + (e.key === "ArrowDown" ? 1 : -1),
+                                ),
+                              );
+                      const target = sorted[position];
+                      const list = listRef.current;
+                      if (!list || !target) return;
+                      const top = position * rowHeight;
+                      if (top < list.scrollTop) list.scrollTop = top;
+                      else if (
+                        top + rowHeight >
+                        list.scrollTop + list.clientHeight
+                      )
+                        list.scrollTop = top + rowHeight - list.clientHeight;
+                      setScrollTop(list.scrollTop);
+                      requestAnimationFrame(() =>
+                        list
+                          .querySelector<HTMLElement>(
+                            '[data-note-id="' + CSS.escape(target.id) + '"]',
+                          )
+                          ?.focus({ preventScroll: true }),
+                      );
+                    }}
+                  >
+                    <div className="note-row-copy">
+                      <div className="note-row-title">
+                        <span>{n.title || "未命名"}</span>
+                        {n.favorite && <Star className="row-star" size={12} fill="currentColor" aria-label="已收藏" />}
+                      </div>
+                      {excerpt && excerpt !== n.title && <p>{excerpt}</p>}
+                      {!sourceList && <div className="note-row-meta">
+                        {scope !== "inbox" && (scope !== "notebook" || n.notebook_id !== notebookId) && <span>{notebookNames.get(n.notebook_id) || kindLabels[n.kind]}</span>}
+                        {noteListDate(n,sort==="created") && <time dateTime={noteListDate(n,sort==="created")}>{noteDate(noteListDate(n,sort==="created"))}</time>}
+                      </div>}
+                    </div>
+                  </button>
+                  {!n.expenseTarget && <button
+                    className="row-more icon-button"
+                    aria-label={"筆記操作 " + n.title}
+                    aria-haspopup="dialog"
+                    onClick={(e) => {
+                      const box = e.currentTarget.getBoundingClientRect();
+                      showRowMenu(n, box.right - 200, box.bottom + 3, e.currentTarget);
+                    }}
+                  >
+                    <MoreHorizontal size={15} />
+                  </button>}
+                </div>
+              );
+            })}
+          </div>
+          {listMatchesQuery && scope !== "recent" && listRows.length < listTotal && (
+            <button className="load-more" disabled={pageLoading} onClick={loadMore}>
+              {pageLoading ? "載入中…" : "載入更多"}
+            </button>
+          )}
+          {listMatchesQuery && !sorted.length && (
+            <div className="empty-list">
+              <span>{emptyListText}</span>
+              {query ? (
+                <button onClick={() => setQuery("")}>清除搜尋</button>
+              ) : (
+                scope !== "trash" && (
+                  <>
+                    <button onClick={() => createNote()}>
+                      <Plus size={16} />
+                      {createLabel}
+                    </button>
+                    {scope === "all" && <button onClick={() => importRef.current?.click()}><Upload size={16} />匯入筆記</button>}
+                  </>
+                )
+              )}
+            </div>
+          )}
+        </div>
+        <footer className="list-footer">
+          <span aria-live="polite">
+            {copiedNote ? "已複製連結" : listFailure && !listMatchesQuery ? "載入失敗" : listMatchesQuery ? (scope === "recent" ? sorted.length : listTotal).toLocaleString("zh-TW") + (sourceList ? " 頁" : " 篇筆記") : "載入中…"}
+          </span>
+          {scope !== "trash" && <button type="button" className="list-template-create" onClick={() => setTemplatesPanel(true)}><FileText size={14}/>從範本建立</button>}
+        </footer>
+      </section>
+      <Resizer
+        name="筆記清單寬度"
+        controls="workspace-notes"
+        width={listWidth}
+        min={240}
+        max={480}
+        defaultWidth={278}
+        onResize={(v) => setListWidth(Math.max(240, Math.min(v, 480)))}
+      />
+      </aside>
+      <main className={"content-workspace" + (panel && active && !wideWorkspace && !browseOnly ? " has-context" : "") + (headerCollapsed && !wideWorkspace ? " header-collapsed" : "") + (readingCourse ? " is-reading-course" : "")} >
+        {!collectionBrowse && <><DatabasePropertySyncNotice onOpen={id => { void openNote(id); }} /><TaskReminderNotice onOpen={() => void showTasks()} /></>}
+        <header className={"content-toolbar" + (active && !wideWorkspace ? " has-note" : "")}>
+          {knowledgeDesk && <button type="button" className="icon-button desk-mobile-menu" aria-label="開啟導覽" onClick={() => setMobileNav(true)}><Menu size={19}/></button>}
+          <button
+            className="icon-button mobile-back"
+            aria-label={active?.expenseReturnId ? "返回記帳" : history.state?.fromNote ? "返回" + (allNotesById.get(history.state.fromNote)?.title || tabs.recent.find(note => note.id === history.state.fromNote)?.title || "上一頁") : history.state?.fromDesk ? "返回探索" : "返回筆記清單"}
+            onClick={() => {
+              if (active?.expenseReturnId) void openEditorNote(active.expenseReturnId);
+              else if (courseLibrary) closeCourseLibrary();
+              else if ((history.state?.fromNote || history.state?.fromList || history.state?.fromDesk) && tabs.canBack) history.back();
+              else showNoteList();
+            }}
+          >
+            <ArrowLeft size={19} />
+          </button>
+          {focusMode ? (
+            <button
+              className="icon-button focus-exit"
+              aria-label="結束專注模式"
+              title="結束專注模式"
+              onClick={toggleFocus}
+            >
+              <Minimize2 size={17} />
+            </button>
+          ) : (
+            <>
+              {navHidden && (
+                <button
+                  className="icon-button desktop-pane-toggle reveal-nav"
+                  aria-label="展開導覽欄"
+                  title="展開導覽欄"
+                  onClick={() => setNavHidden(false)}
+                >
+                  <PanelLeft size={17} />
+                </button>
+              )}
+              {effectiveListHidden && (
+                <button
+                  className="icon-button desktop-pane-toggle"
+                  aria-label="展開筆記清單"
+                  title="展開筆記清單"
+                  onClick={() => { if (agentDocked) setAgent(false); if (wideWorkspace) setWideListShown(true); else { setDeskReading(false); setListHidden(false); } }}
+                >
+                  <List size={17} />
+                </button>
+              )}
+            </>
+          )}
+          <div className="history-control">
+            <button
+              className="icon-button"
+              aria-label="上一頁"
+              title={assignedKeys.includes("Alt+ArrowLeft") ? "上一頁" : "上一頁 (Alt+←)"}
+              disabled={!tabs.canBack}
+              onClick={() => history.back()}
+            >
+              <ChevronLeft size={17} />
+            </button>
+            <button
+              className="icon-button"
+              aria-label="下一頁"
+              title={assignedKeys.includes("Alt+ArrowRight") ? "下一頁" : "下一頁 (Alt+→)"}
+              disabled={!tabs.canForward}
+              onClick={() => history.forward()}
+            >
+              <ChevronRight size={17} />
+            </button>
+          </div>
+          {!wideWorkspace && !browseOnly && <PageTrail items={trail} />}
+          {knowledgeDesk ? <div className="graph-location"><Compass size={15}/>探索</div> : tasksView ? <div className="graph-location"><ListChecks size={15}/>任務</div> : courseLibrary ? <div className="graph-location"><Folder size={15}/>教材</div> : graph ? (
+            <div className="graph-location">
+              <Network size={15} />
+              知識圖譜
+            </div>
+          ) : (
+            <NoteTabs
+              tabs={tabs.tabs}
+              current={browseOnly ? "" : tabs.current}
+              onOpen={(id) => void openNote(id)}
+              onClose={closeTab}
+              onCloseMany={closeManyTabs}
+              onCopy={(id) => void copyNoteLink(id)}
+              onRename={(tab) => setRenameNote({ id: tab.id, title: tab.title })}
+              onDuplicate={(id) => void duplicateNotes([id])}
+              onMove={(id) => {
+                const note = active?.id === id ? active : notes.find(note => note.id === id);
+                setMoveNotes({ ids: [id], current: note?.parentPageId ? "page-folder-" + note.parentPageId : note?.notebook_id });
+              }}
+              onAdd={() => showCommands(true)}
+            />
+          )}
+          <div className="toolbar-actions">
+            <span className="record-property-controls"/>
+            {!wideWorkspace && (!active || browseOnly) && <WorkspaceModeMenu mode={workspaceMode} onSelect={mode => void applyWorkspaceMode(mode)}
+              navHidden={navHidden} listHidden={effectiveListHidden} onNav={() => setNavHidden(value => !value)}
+              onList={() => { setDeskReading(false); setListHidden(!effectiveListHidden); }} onSave={() => setWorkspacesPanel(true)}/>}
+            <WorkspaceMentions name={displayName} onOpen={(id,block)=>void openNote(id,block)}/>
+            {!browseOnly && readingCourse && <div className="course-inline-tools" ref={setMaterialToolbarHost} />}
+            {!browseOnly && active && !wideWorkspace && headerCollapsed && <button
+              className="icon-button header-collapse-toggle"
+              aria-label={headerCollapsed ? "展開頂部" : "收合頂部"}
+              title={headerCollapsed ? "展開頂部" : "收合頂部"}
+              aria-expanded={!headerCollapsed}
+              aria-controls="document-heading"
+              onClick={() => setHeaderCollapsed(value => !value)}
+            >{headerCollapsed ? <ChevronDown size={17} /> : <ChevronUp size={17} />}</button>}
+            {!browseOnly && hasCourseMaterial && !wideWorkspace && headerCollapsed && <div className="segmented course-view-switch" aria-label="教材檢視">
+              <button aria-pressed={!courseNotes} onClick={async () => { await flushEditors(); setCourseNotes(false); }}>教材</button>
+              <button aria-pressed={courseNotes} onClick={() => setCourseNotes(true)}>筆記</button>
+            </div>}
+            {!browseOnly && (active?.source || active?.content?.source)?.provider === "coursehub" && (active?.source || active?.content?.source)?.file && !wideWorkspace && (
+              <button className="icon-button" aria-label="開啟原始教材" title="開啟原始教材"
+                onClick={() => { const source = active!.source || active!.content!.source; setCourseMaterials({ file: source.file!, path: source.path, sourceId: source.editor ? undefined : source.id, lessonId: source.editor === "record" ? source.id : undefined }); }}>
+                <Folder size={17} />
+              </button>
+            )}
+            {!browseOnly && active && !wideWorkspace && !opening && !active.trashed && <DevicePresence noteId={active.id} />}
+            {!browseOnly && active && !wideWorkspace && ["document", "markdown"].includes(active.kind) && outline.length >= 3 && <button
+              className="outline-trigger" type="button" aria-label="章節" title="文件章節"
+              aria-expanded={panel === "outline"} aria-controls="note-context-panel"
+              onClick={() => togglePanel("outline")}><List size={16}/><span>章節</span></button>}
+            {(!browseOnly && active && !wideWorkspace && !readingCourse) || failedSaveCount > 0 ? <SaveStatus
+              pending={metadataSaving > 0 || metadataDraftCount > 0 || localNoteCount > 0 || titlePending || htmlPending}
+              failed={failedSaveCount > 0}
+              onRetry={() => { void retryFailedSaves(); }}
+            /> : !online && <span className="offline-status"><WifiOff size={15} />離線</span>}
+            {!browseOnly && active && !wideWorkspace && (
+              <>
+                <details className="document-menu">
+                  <summary className="icon-button" aria-label="筆記操作" title="筆記操作：移動、匯出與整理">
+                    <MoreHorizontal size={18} />
+                  </summary>
+                  <div className="popover-menu" onClick={(event) => {
+                    const action = (event.target as HTMLElement).closest("button,a");
+                    if (action && !action.closest("label")) event.currentTarget.closest("details")?.removeAttribute("open");
+                  }}>
+                    <button onClick={()=>void createChildPage(active.id)}><Plus size={15}/>{active.kind==="database"?"新增資料列":"新增子頁面"}</button>
+                    {active.parentPageId&&!active.record&&<button onClick={()=>void createChildPage(active.parentPageId!)}><Plus size={15}/>新增同層頁面</button>}
+                    <button type="button" onClick={event => {
+                      const trigger = event.currentTarget.closest("details")?.querySelector("summary");
+                      closeDocumentMenu();
+                      trigger?.focus({ preventScroll: true });
+                      setMoveNotes({ ids: [active.id], current: active.parentPageId ? "page-folder-" + active.parentPageId : active.notebook_id });
+                    }}>
+                      <Folder size={15} />移至…
+                    </button>
+                    <button
+                      aria-pressed={panel === "links"}
+                      onClick={() => togglePanel("links")}
+                    >
+                      <Link2 size={15} />
+                      雙向連結
+                    </button>
+                    {(active.kind === "document" ||
+                      active.kind === "markdown") && (
+                      <button onClick={() => togglePanel("outline")}>
+                        <List size={15} />
+                        文件大綱
+                      </button>
+                    )}
+                    <button
+                      onClick={() => {
+                        void showGraph("current", { root: active.id, depth: 1 });
+                        document
+                          .querySelector(".document-menu")
+                          ?.removeAttribute("open");
+                      }}
+                    >
+                      <Network size={15} />
+                      在圖譜中查看
+                    </button>
+                    <button onClick={() => { void openSecondary({id:active.id,mode:"split"}); }}><Columns2 size={15}/>並排閱讀</button>
+                    <button aria-pressed={active.favorite} onClick={() => void patchNote(active.id, { favorite: !active.favorite })}>
+                      <Star size={15} fill={active.favorite ? "currentColor" : "none"} />{active.favorite ? "取消收藏" : "收藏筆記"}
+                    </button>
+<NoteExportMenu note={active}/>
+                    <button
+                      aria-pressed={panel === "history"}
+                      onClick={() => togglePanel("history")}
+                    >
+                      <History size={15} />
+                      版本歷史
+                    </button>
+<details className="document-submenu"><summary><span>整理</span><ChevronRight size={14}/></summary><div className="document-submenu-items">                    <button onClick={() => setAppearanceTarget({ note: active, field: "icon" })}><FileText size={15}/>更換圖示</button>
+                    <button onClick={()=>addShortcutForNote(active)}><Pin size={15}/>加入捷徑</button>
+                    <button onClick={() => setAppearanceTarget({ note: active, field: "cover" })}><Upload size={15}/>更換封面</button>
+                    {noteCover(active)&&<button onClick={()=>{setHeaderCollapsed(false);openNoteAppearance(active.id,"position");}}><Maximize2 size={15}/>調整封面位置</button>}
+                    <button onClick={() => {
+                      closeDocumentMenu(); setHeaderCollapsed(false); setEditingTags(active.id);
+                    }}><Tag size={15} />編輯標籤</button>
+                    <button
+                      onClick={() =>
+                        void copyNoteLink(active.id, showingList ? undefined : location.href)
+                      }
+                    >
+                      <Link2 size={15} />
+                      {copiedNote === active.id ? "已複製連結" : "複製連結"}
+                    </button>
+</div></details>
+<details className="document-submenu"><summary><span>顯示與工作區</span><ChevronRight size={14}/></summary><div className="document-submenu-items">                    <button className="mobile-tab-action" onClick={() => showCommands(true)}><Plus size={15} />在新分頁開啟</button>
+                    <button aria-expanded={!headerCollapsed} aria-controls="document-heading" onClick={() => setHeaderCollapsed(value => !value)}>{headerCollapsed ? <ChevronDown size={15}/> : <ChevronUp size={15}/>} {headerCollapsed ? "展開頂部" : "收合頂部"}</button>
+                    <button className="mobile-agent-action" aria-pressed={agent} onClick={() => { setAgent(!agent); if (!agent) setPanel(""); }}><Sparkles size={15}/>AI 助理</button>
+                    {editorPanes.length > 0 && <button onClick={() => setSplitDirection(value => value === "horizontal" ? "vertical" : "horizontal")}><Columns2 size={15}/>切換分割方向</button>}
+                    <WorkspaceModeMenu embedded mode={workspaceMode} onSelect={mode => void applyWorkspaceMode(mode)}
+                      navHidden={navHidden} listHidden={effectiveListHidden} onNav={() => setNavHidden(value => !value)}
+                      onList={() => { setDeskReading(false); setListHidden(!effectiveListHidden); }} onSave={() => setWorkspacesPanel(true)}/>
+                    <button onClick={() => setWorkspacesPanel(true)}><Columns2 size={15}/>工作區排列</button>
+                    <button onClick={() => setTemplatesPanel(true)}><FileText size={15}/>範本</button>
+                    <button onClick={() => setOfflineManager(true)}><Download size={15}/>離線下載</button>
+                    <button onClick={toggleFocus}>
+                      {focusMode ? (
+                        <Minimize2 size={15} />
+                      ) : (
+                        <Maximize2 size={15} />
+                      )}
+                      {focusMode ? "結束專注模式" : "專注模式"}
+                    </button>
+</div></details>
+                    <button
+                      className={active.trashed ? "" : "danger-text"}
+                      onClick={async (e) => {
+                        e.currentTarget.closest("details")?.removeAttribute("open");
+                        await patchNote(active.id, {
+                          trashed: !active.trashed,
+                        });
+                        loadList();
+                      }}
+                    >
+                      <Trash2 size={15} />
+                      {active.trashed ? "還原筆記" : "移至垃圾桶"}
+                    </button>
+                  </div>
+                </details>
+              </>
+            )}
+            <button
+              className={"agent-toggle " + (agent ? "active" : "")}
+              aria-label="AI 助理"
+              title="AI 助理"
+              aria-pressed={agent}
+              onClick={() => {
+                setAgent(!agent);
+                if (!agent) setPanel("");
+              }}
+            >
+              <Sparkles size={16} />
+              <span>AI 助理</span>
+            </button>
+          </div>
+        </header>
+        {!inListWorkspace && errorMessage}
+        <KnowledgeDesk visible={knowledgeDesk} notes={allNotes} notebooks={notebooks} defaultNotebook={defaultNotebook} recent={tabs.recent} archived={boot?.settings.archivedNotebookIds || []}
+          onOpen={note => { void openNote(note.id, note.match_block, "current", note); }}
+          onCreate={destination => { void createNote("document", "未命名", undefined, "current", undefined, destination); }}
+          onBrowse={book => navigate(book ? "notebook" : "all", book)}
+          onGraph={id => { void showGraph("current", id ? {root:id,depth:1} : {depth:0}, id); }}
+          onMenu={(note,trigger) => { const box=trigger.getBoundingClientRect(); showRowMenu(note,box.right-200,box.bottom+3,trigger); }}
+          onWarm={warmPage}/>
+        {courseLibraryMounted && <div className="course-library-workspace" hidden={!courseLibrary}>
+          <FeatureBoundary label="教材" fallback={<Loading />}><CourseMaterials workspace initialPath="/" onOpenNote={openEditorNote} onClose={closeCourseLibrary} onSaved={() => setCoursePreviewRevision(value => value + 1)} /></FeatureBoundary>
+        </div>}
+        {tasksView && <FeatureBoundary label="任務" fallback={<Loading />}><PersonalTasks notes={allNotes} onOpenNote={openEditorNote} /></FeatureBoundary>}
+        {!courseLibrary && !tasksView && (!compact || mobileDetail) && graph && (
+            <FeatureBoundary label="圖譜" fallback={<Loading />}>
+            <GraphView
+              key={graphLocation.entry}
+              range={graphLocation}
+              onRangeChange={(range, replace) => updateGraphRange(range, replace ? "replace" : "current")}
+              notes={allNotes}
+              notebooks={notebooks}
+              currentId={active?.id}
+              onOpenNote={openEditorNote}
+              onOpenCourse={async (id) => {
+                try {
+                  const result = await api<Note>("/courses/import", { method: "POST", body: JSON.stringify({ id }) });
+                  await refresh();
+                  await openNote(result.id);
+                } catch (reason) { report(reason); }
+              }}
+              onCreateNote={(link) => createNote(defaultCreateKind, "未命名", undefined, "current", link)}
+            />
+            </FeatureBoundary>
+          )}
+        <WorkspaceEditors panes={editorPanes} direction={splitDirection} sizes={paneSizes} onSizes={setPaneSizes}
+          hidden={knowledgeDesk || courseLibrary || tasksView || graph || (compact && !mobileDetail)} focusMode={focusMode}
+          compact={compact} selected={mobilePane} onSelect={setMobilePane} title={active?.title || "筆記"}
+          paneTitle={pane => allNotes.find(item => item.id === (pane.pinned ? pane.id : activeId.current))?.title || "參考筆記"} renderPane={pane => renderSecondary(pane)}>
+          {browseOnly ? (
+            <div className="empty-document"><FileText size={32}/><h2>{sorted.length ? "選取一篇筆記" : emptyListText}</h2></div>
+          ) : opening ? (
+            <div className="workspace-opening" role="status" aria-label="開啟筆記">
+              <div className="opening-skeleton"><div/><div/><div/><div/><section/></div>
+            </div>
+          ) : active ? (
+            <section className="note-primary">
+            <NoteSurface key={active.id} note={active} jump={jump} captureBeforeLeave={readingCaptureRef} onAppearanceChange={patch => saveAppearance(active.id, patch)} appearanceDisabled={opening} beforeTaskCapture={async () => { await flushEditors(); await flushTitle(); }}>
+              {active.expenseReturnId && (!compact || active.expenseEditTarget) && <div className="expense-detail-backbar">{!compact && <button className="expense-back" onClick={() => openEditorNote(active.expenseReturnId!)}><ArrowLeft size={16}/>返回記帳</button>}{active.expenseEditTarget && <button className="expense-back" onClick={() => openEditorNote(expenseTargetId(active.expenseEditTarget!))}><SquarePen size={15}/>編輯帳目</button>}</div>}
+              <div id="document-heading" className={"document-heading" + (hasCourseMaterial ? " has-course-switch" : "")} hidden={headerCollapsed && !active.trashed}>
+                <NoteAppearanceControls compact/>
+                <DocumentTitle key={active.id} readOnly={opening} value={active.title} onChange={updateTitle} onBlur={flushTitle} />
+                {hasCourseMaterial && <div className="segmented course-view-switch" aria-label="教材檢視">
+                  <button aria-pressed={!courseNotes} onClick={async () => { await flushEditors(); setCourseNotes(false); }}>教材</button>
+                  <button aria-pressed={courseNotes} onClick={() => setCourseNotes(true)}>筆記</button>
+                </div>}
+                {!active.expenseEditTarget && (active.record || active.content?.pageProperties) && <FeatureBoundary label="資料列欄位" fallback={null}><RecordProperties note={active} onOpenNote={openEditorNote} /></FeatureBoundary>}
+                <div className="document-properties with-tags" data-empty={!active.tags?.length || undefined} data-editing={editingTags === active.id || undefined}>
+                  <label className="tag-field"><Tag size={13} />
+                    <DocumentTags key={active.id} tags={active.tags || []} disabled={opening}
+                      focus={editingTags === active.id} onFocus={() => setEditingTags("")}
+                      onSave={(tags) => { setTagsExpanded(true); void patchNote(active.id, { tags }); }} />
+                  </label>
+                </div>
+                {active.trashed && (
+                  <div className="trash-banner">
+                    <span>已移至垃圾桶</span>
+                    <div className="trash-banner-actions">
+                      <button
+                        onClick={() =>
+                          patchNote(active.id, { trashed: false }).then(() => loadList())
+                        }
+                      >
+                        還原
+                      </button>
+                      {confirmPermanentDelete === active.id ? (
+                        <>
+                          <button
+                            className="danger-button"
+                            onClick={() => void permanentlyDelete(active.id)}
+                          >
+                            確認永久刪除
+                          </button>
+                          <button onClick={() => setConfirmPermanentDelete("")}>取消</button>
+                        </>
+                      ) : (
+                        <button
+                          className="danger-text"
+                          onClick={() => setConfirmPermanentDelete(active.id)}
+                        >
+                          永久刪除
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+              {!opening && !active.trashed && courseSource?.provider === "coursehub" && courseSource.id &&
+                <CourseLearningBar key={active.id} sourceId={courseSource.id} noteId={active.id} onOpenNote={openEditorNote} jump={jump?.id === active.id ? jump.block : undefined} toolbarRef={!readingCourse && active.kind === "markdown" ? setMaterialToolbarHost : undefined} />}
+              <div className={active.kind === "document" && active.content?.blocks?.length >= 128 ? "editor-region long-document" : "editor-region"}>
+                <FeatureBoundary key={readingCourse ? "course" : active.kind} label={readingCourse ? "課程教材" : "編輯器"} fallback={<Loading excerpt={listExcerpt(active)} />}>
+                  {readingExpense ? (
+                    <ExpenseLedger key={active.id} note={active} onOpenNote={openEditorNote} onViewNavigation={(view, filters) => changeExpenseViewAddress(active.id, view, filters)} openEntryId={expenseRequest && [active.id, active.expenseLedger?.databaseId || active.content?.expenseLedger?.databaseId].includes(expenseRequest.databaseId) ? expenseRequest.rowId : undefined} initialValues={expenseRequest?.properties} onEntryOpened={() => setExpenseRequest(null)} onEntryNavigation={rowId => changeExpenseAddress(active.id, rowId)}/>
+                  ) : readingCourse ? (
+                    <CourseMaterials
+                      onOpenNote={openEditorNote}
+                      key={active.id + ":" + coursePreviewRevision}
+                      embedded
+                      initialPath={courseSource.file}
+                      initialPreview={courseSource.path}
+                      sourceId={courseSource.editor ? undefined : courseSource.id}
+                      lessonId={courseSource.editor === "record" ? courseSource.id : undefined}
+                      displayTitle={active.title}
+                      toolbarHost={materialToolbarHost}
+                    />
+                  ) : active.kind === "document" ? (
+                  <div className="document-editor-host" ref={setDocumentHost} />
+                ) : active.kind === "markdown" ? (
+                  <MarkdownEditor
+                    toolbarHost={materialToolbarHost}
+                    key={active.id}
+                    jump={jump?.id === active.id ? jump : null}
+                    onOutlineChange={setOutline}
+                    onOpenNote={openEditorNote}
+                    readingSize={fontSize}
+                    note={active}
+                    notes={allNotes}
+                    theme={theme}
+                  />
+                ) : active.kind === "html" ? (
+                  <HtmlEditor
+                    key={active.id}
+                    note={active}
+                    flushRef={htmlFlushRef}
+                    onDirty={setHtmlPending}
+                    onChange={(p) => {
+                      if (p.title) patchNote(active.id, p);
+                    }}
+                    onOpenNote={openEditorNote}
+                  />
+                ) : active.kind === "canvas" ? (
+                  <CanvasEditor
+                    key={active.id}
+                    note={active}
+                    notes={allNotes}
+                    onOpenNote={openEditorNote}
+                    theme={theme}
+                    previewOrigin={boot?.previewOrigin || ""}
+                    onReadFocus={() => { if (compact && !focusMode) toggleFocus(); }}
+                    readingMode={compact && focusMode}
+                    onLeaveReadFocus={toggleFocus}
+                  />
+                ) : (
+                  <DatabaseEditor
+                    key={active.id}
+                    note={active}
+                    notes={allNotes}
+                    onOpenNote={openEditorNote}
+                  />
+                  )}
+                </FeatureBoundary>
+              </div>
+            </NoteSurface>
+            </section>
+          ) : detailError ? (
+            <div className="empty-document note-open-error" role="alert">
+              <CircleAlert size={30} />
+              <h2>無法開啟筆記{detailError.summary?.title ? "：" + detailError.summary.title : ""}</h2>
+              <p>{detailError.message}</p>
+              <button className="primary-button" onClick={() => void openNote(detailError.id, detailError.block, "replace", detailError.summary, true)}>重新載入</button>
+            </div>
+          ) : (
+            <div className="empty-document">
+              <FileText size={32} />
+              <h2>{sorted.length ? "選取一篇筆記" : emptyListText}</h2>
+              {scope !== "trash" && <button className="primary-button" onClick={() => createNote()}>
+                <Plus size={17} />
+                {createLabel}
+              </button>}
+              {scope === "all" && !query && listMatchesQuery && !sorted.length && <button onClick={() => importRef.current?.click()}><Upload size={16} />匯入筆記</button>}
+            </div>
+          )}
+        </WorkspaceEditors>
+        {panel && active && !wideWorkspace && !browseOnly && (<>
+          <div className="context-resizer" role="separator" tabIndex={0} aria-label="關聯面板寬度" aria-orientation="vertical"
+            aria-valuemin={280} aria-valuemax={600} aria-valuenow={panelWidth}
+            onDoubleClick={() => setPanelWidth(340)}
+            onKeyDown={event => { if (["ArrowLeft","ArrowRight"].includes(event.key)) { event.preventDefault(); setPanelWidth(value => Math.max(280,Math.min(600,value + (event.key === "ArrowLeft" ? 16 : -16)))); } }}
+            onPointerDown={event => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); }}
+            onPointerMove={event => { if (!event.currentTarget.hasPointerCapture(event.pointerId)) return; const rect=event.currentTarget.parentElement!.getBoundingClientRect(); setPanelWidth(Math.max(280,Math.min(600,rect.right-event.clientX))); }}
+            onPointerUp={event => event.currentTarget.releasePointerCapture(event.pointerId)}/>
+          <aside id="note-context-panel" className={"context-panel" + (panel === "graph" ? " graph-inspector" : panel === "outline" ? " outline-panel" : "")} aria-label={panel === "graph" ? "局部圖譜" : panel === "links" ? "關聯知識" : panel === "history" ? "版本歷史" : "文件大綱"}>
+            <header>
+              <h2>
+                {panel === "graph" ? "局部圖譜" : panel === "links"
+                  ? "關聯知識"
+                  : panel === "history"
+                    ? "版本歷史"
+                    : "文件大綱"}
+              </h2>
+              {["links","graph"].includes(panel) && <>
+                <button className="icon-button" title={panel === "graph" ? "關聯列表" : "局部圖譜"} aria-label={panel === "graph" ? "關聯列表" : "局部圖譜"} onClick={() => setPanel(panel === "graph" ? "links" : "graph")}>{panel === "graph" ? <List size={16}/> : <Network size={16}/>}</button>
+                <button className="icon-button" title={pinnedContext ? "跟隨目前筆記" : "固定這篇筆記"} aria-label={pinnedContext ? "跟隨目前筆記" : "固定這篇筆記"} aria-pressed={!!pinnedContext} onClick={() => setPinnedContext(pinnedContext ? null : {id:active.id,title:active.title})}>{pinnedContext ? <PinOff size={16}/> : <Pin size={16}/>}</button>
+              </>}
+              <button
+                className="icon-button"
+                aria-label="關閉面板"
+                ref={panelClose}
+                onClick={dismissPanel}
+              >
+                <X size={18} />
+              </button>
+            </header>
+            {["links","graph"].includes(panel) && contextNote && <div className="context-source"><button onClick={() => void openNote(contextNote.id)} title={contextNote.title}>{contextNote.title}</button>{pinnedContext && <Pin size={12}/>}</div>}
+            {panel === "graph" && contextNote ? (
+              <FeatureBoundary label="局部圖譜" fallback={<Loading/>}><GraphView embedded notes={allNotes} notebooks={notebooks} currentId={contextNote.id}
+                range={{root:contextNote.id,depth:contextDepth}} onRangeChange={range => { if (range.root && range.root !== contextNote.id) void exploreRelations(range.root,range.depth || 1); else setContextDepth(range.depth || 1); }}
+                onOpenNote={openEditorNote}
+                onOpenCourse={async id => {const result=await api<Note>("/courses/import",{method:"POST",body:JSON.stringify({id})});await refresh();await openNote(result.id);}}
+                onCreateNote={link => createNote(defaultCreateKind,"未命名",undefined,"current",link)}/></FeatureBoundary>
+            ) : panel === "outline" ? (
+              <OutlineNavigation headings={outline} onNavigate={() => {
+                if ((document.querySelector(".content-workspace")?.clientWidth || innerWidth) <= 880) setPanel("");
+              }} />
+            ) : panelLoading ? <p className="empty-message" role="status">載入中…</p>
+              : panelError ? <div className="inline-error" role="alert"><span>{panelError}</span><button onClick={() => setPanelRetry((value) => value + 1)}>重試</button></div>
+              : panel === "links" ? (
+              <NoteConnections key={contextNote!.id} noteId={contextNote!.id} noteTitle={contextNote!.title} notebooks={notebooks}
+                onOpenNote={openEditorNote} onChange={() => setPanelRetry(value => value + 1)}
+                onOpenSplit={(id,block) => void openSecondary({id,block,mode:"split"})}
+                onExplore={id => void exploreRelations(id)} />
+            ) : (
+              <>
+                <div className="version-actions">
+                  <button
+                    type="button"
+                    className="version-snapshot-btn"
+                    disabled={savingSnapshot}
+                    onClick={() => void createManualSnapshot()}
+                  >
+                    <Plus size={14} />
+                    {savingSnapshot ? "建立中…" : "建立版本快照"}
+                  </button>
+                </div>
+                {versions.map((v) => (
+                  <button
+                    className={
+                      "version-row " + (versionSelection?.id === v.id ? "active" : "")
+                    }
+                    key={v.id}
+                    onClick={() => void loadVersion(v)}
+                  >
+                    <History size={15} />
+                    <span>
+                      {new Date(v.created_at || v.created).toLocaleString(
+                        "zh-TW",
+                      )}
+                      {v.label && <em className="version-label">{v.label}</em>}
+                      <small>{v.title || ""}</small>
+                    </span>
+                  </button>
+                ))}
+                {versionLoading && <p className="empty-message" role="status">開啟版本…</p>}
+                {versionError && <div className="inline-error" role="alert"><span>{versionError}</span><button onClick={() => void loadVersion(versionSelection)}>重試</button></div>}
+                {version && (
+                  <div className="version-preview">
+                    <h3>{version.title || active.title}</h3>
+                    <FeatureBoundary key={version.id} label="版本預覽" fallback={<Loading />}>
+                      <VersionContent
+                        key={version.id}
+                        kind={active.kind}
+                        content={version.content || {}}
+                        currentContent={version.current_content ?? active.content}
+                        notes={allNotes}
+                      />
+                    <button
+                      className="primary-button"
+                      disabled={restoringVersion}
+                      onClick={async () => {
+                        setRestoringVersion(true);
+                        try {
+                          const restored = await api<Note>(
+                            "/notes/" + active.id + "/restore",
+                            {
+                              method: "POST",
+                              body: JSON.stringify({ version_id: version.id }),
+                            },
+                          );
+                          cacheNote(restored);
+                          tabs.updateNote(restored);
+                          if (restored.id === activeId.current) {
+                            setActive(restored);
+                            setVersion(null);
+                            dismissPanel();
+                          }
+                          void loadList();
+                        } catch (error) {
+                          report(error);
+                        } finally { setRestoringVersion(false); }
+                      }}
+                    >
+                      {restoringVersion ? "還原中…" : "還原此版本"}
+                    </button>
+                    </FeatureBoundary>
+                  </div>
+                )}
+                {!versions.length && (
+                  <p className="empty-message">編輯後會保留版本。</p>
+                )}
+              </>
+            )}
+          </aside>
+        </>)}
+      </main>
+      {compact && !focusMode && !agent && <nav className="mobile-dock" aria-label="主要功能">
+        <button type="button" aria-label="探索工作區" aria-current={knowledgeDesk ? "page" : undefined}
+          onClick={() => void showKnowledgeDesk()}><Compass size={21} /><span>探索</span></button>
+        <button type="button" aria-label="搜尋工作區" onClick={() => showCommands()}><Search size={21} /><span>搜尋</span></button>
+        <button type="button" className="mobile-dock-capture" aria-label="快速記錄" onClick={() => void openCapture()}>
+          <SquarePen size={21} /><span>記錄</span></button>
+        <button type="button" aria-current={tasksView ? "page" : undefined} onClick={() => void showTasks()}>
+          <ListChecks size={21} /><span>任務</span></button>
+      </nav>}
+      {secondary && secondary.mode !== "split" && renderSecondary()}
+      <FeatureBoundary label="連結預覽" fallback={null}><LinkHoverPreview navigationKey={`${active?.id || ""}:${secondary?.id || ""}`} notes={allNotes} onOpen={openEditorNote} onSplit={(id,block) => { void openSecondary({id,block,mode:"split"}); }}/></FeatureBoundary>
+      {agent && (
+        <aside className={"agent-drawer" + (agentStandalone ? " standalone" : "")}>
+          <FeatureBoundary
+            label="AI 助理"
+            fallback={<Loading />}
+            onClose={() => {
+              setAgent(false);
+              setAgentStandalone(false);
+            }}
+          >
+            <AgentPanel
+              currentNote={browseOnly ? null : active}
+              standalone={agentStandalone}
+              initialSelection={browseOnly ? "" : agentSelection}
+              onToggleStandalone={() => setAgentStandalone((v) => !v)}
+              onOpenNote={(id) => {
+                if (agentStandalone) setAgentStandalone(false);
+                if (compact) setAgent(false);
+                openEditorNote(id);
+              }}
+              onClose={() => {
+                setAgent(false);
+                setAgentStandalone(false);
+              }}
+            />
+          </FeatureBoundary>
+        </aside>
+      )}
+      {rowMenu && (
+        <NoteRowMenu
+          target={rowMenu}
+          count={rowMenuIds().length}
+          selected={selected.has(rowMenu.note.id)}
+          onClose={rowContext.close}
+          openTab={() => { void (async () => { for (const id of rowMenuIds()) await openNote(id, undefined, "new"); })(); }}
+          openSplit={() => { void (async () => { for (const id of rowMenuIds()) await openSecondary({id,mode:"split"}); })(); }}
+          select={sorted.some(note => note.id === rowMenu.note.id) ? () => toggleRow(rowMenu.note.id) : undefined}
+          copy={() => {
+            const ids = rowMenuIds();
+            if (ids.length === 1) void copyNoteLink(ids[0]);
+            else void copyText(ids.map(id => location.origin + "/?" + new URLSearchParams({ note: id })).join("\n")).catch(report);
+          }}
+          move={() => setMoveNotes({ ids: rowMenuIds(), current: rowMenu.note.parentPageId ? "page-folder-" + rowMenu.note.parentPageId : rowMenu.note.notebook_id })}
+          rename={() => setRenameNote({ id: rowMenu.note.id, title: rowMenu.note.title })}
+          editTags={() => {
+            setHeaderCollapsed(false); setEditingTags(rowMenu.note.id);
+            void openNote(rowMenu.note.id);
+          }}
+          appearance={field => setAppearanceTarget({ note: cache.current.get(rowMenu.note.id) || rowMenu.note, field })}
+          shortcut={!rowMenu.note.trashed ? ()=>addShortcutForNote(rowMenu.note) : undefined}
+          createChild={!rowMenu.note.trashed ? () => void createChildPage(rowMenu.note.id) : undefined}
+          duplicate={() => void duplicateNotes(rowMenuIds())}
+          exportNotes={() => downloadBackup(rowMenuIds())}
+          patch={(change) => {
+            void Promise.all(rowMenuIds().map(id => patchNote(id, change))).then(() => { endSelection(); void loadList(); });
+          }}
+        />
+      )}
+      {appearanceTarget && <NoteAppearanceDialog note={appearanceTarget.note} field={appearanceTarget.field} notebook={appearanceTarget.notebook} onChange={patch => appearanceTarget.notebook ? saveBookIcon(appearanceTarget.note.id,patch) : saveAppearance(appearanceTarget.note.id, patch)} onClose={() => setAppearanceTarget(null)}/>}
+      {shortcutPicker&&<ShortcutPicker targets={shortcutTargets} initial={shortcutPicker.initial} rename={shortcutPicker.rename} shortcuts={boot?.settings.workspaceTreeShortcuts||[]} onClose={()=>setShortcutPicker(null)} onSave={entry=>changeShortcut(entry,shortcutPicker.rename?"PATCH":"POST")}/>}
+      {moveNotes && <NotebookPicker notebooks={notebooks} current={moveNotes.current} moving={moveNotes.ids} archived={boot?.settings.archivedNotebookIds || []}
+        onClose={() => setMoveNotes(null)} onSelect={(id) => moveToNotebook(moveNotes.ids, id)} />}
+      {chooseNotebookParent && <NotebookPicker foldersOnly notebooks={notebooks} current={notebookParent}
+        label="上層筆記本" rootOption="最上層"
+        excluded={notebooks.filter(book => {
+          const seen = new Set<string>();
+          let cursor: Notebook | undefined = book;
+          while (cursor && !seen.has(cursor.id)) {
+            if (cursor.id === renamingNotebook) return true;
+            seen.add(cursor.id);
+            cursor = cursor.parent_id ? booksById.get(cursor.parent_id) : undefined;
+          }
+          return false;
+        }).map(book => book.id)}
+        onClose={() => setChooseNotebookParent(false)} onSelect={(id) => setNotebookParent(id)} />}
+      <Modal open={!!renameNote} onClose={() => setRenameNote(null)} title="重新命名筆記" className="small-modal">
+        <form className="settings-form" onSubmit={(event) => {
+          event.preventDefault();
+          if (!renameNote?.title.trim()) return;
+          void patchNote(renameNote.id, { title: renameNote.title.trim() }).then(result => {
+            if (result || !navigator.onLine) { setRenameNote(null); void loadList(); }
+          });
+        }}>
+          <label>名稱<input aria-label="筆記名稱" data-initial-focus required value={renameNote?.title || ""}
+            onFocus={(event) => event.currentTarget.select()}
+            onChange={(event) => setRenameNote(previous => previous ? { ...previous, title: event.target.value } : null)}/></label>
+          <div className="modal-form-actions"><button className="primary-button" type="submit">儲存</button></div>
+        </form>
+      </Modal>
+      <Modal
+        open={mobileNav}
+        onClose={() => setMobileNav(false)}
+        title="導覽"
+        className="mobile-navigation"
+      >
+        <div className="sidebar mobile-sidebar">{nav}</div>
+      </Modal>
+      <Modal
+        open={capture}
+        onClose={closeCapture}
+        title="快速記錄"
+        className={"capture-modal" + (captureDragOver ? " drag-over" : "")}
+      >
+        <div
+          className="capture-dropzone"
+          onDragOver={(e) => {
+            if (e.dataTransfer.types.includes("Files")) {
+              e.preventDefault();
+              setCaptureDragOver(true);
+            }
+          }}
+          onDragLeave={() => setCaptureDragOver(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setCaptureDragOver(false);
+            if (e.dataTransfer.files.length) addCaptureFiles(e.dataTransfer.files);
+          }}
+        >
+          <textarea
+            autoFocus
+            aria-label="快速記錄內容"
+            disabled={captureBusy}
+            data-initial-focus
+            placeholder="寫下想法、貼上網址或拖入檔案…"
+            value={captureText}
+            onChange={(e) => void editCapture({ text: e.target.value })}
+            onKeyDown={(e) => {
+              if (
+                e.key === "Enter" &&
+                (e.ctrlKey || e.metaKey) &&
+                !isComposingKey(e.nativeEvent) &&
+                (online || !captureFiles.length)
+              ) {
+                e.preventDefault();
+                void captureNote();
+              }
+            }}
+            onPaste={(e) => {
+              if (e.clipboardData.files.length) {
+                if (!e.clipboardData.getData("text/plain")) e.preventDefault();
+                addCaptureFiles(e.clipboardData.files);
+              }
+            }}
+          />
+          {captureWebPage && online && (
+            <button type="button" className="capture-bookmark" disabled={captureBusy} onClick={() => void captureNote(true)}>
+              <Link2 size={14}/>只存網址
+            </button>
+          )}
+          {!online && captureFiles.length > 0 && <p className="capture-notice" role="status">連線後即可儲存附件。</p>}
+          {captureError && <p className="capture-notice" role="alert">{captureError}</p>}
+        </div>
+        <input
+          ref={captureFileRef}
+          type="file"
+          multiple
+          hidden
+          aria-label="快速記錄附件"
+          onChange={(event) => {
+            if (event.target.files) addCaptureFiles(event.target.files);
+            event.target.value = "";
+          }}
+        />
+        {captureFiles.length > 0 && <ul className="capture-files">
+          {captureFiles.map((file, index) => <li key={index}>
+            <FileText size={16} />
+            <span title={file.name}>{file.name}</span>
+            <button className="icon-button" aria-label={"移除附件 " + file.name} disabled={captureBusy}
+              onClick={() => void editCapture({ files: captureFiles.filter((_, i) => i !== index) })}><X size={14} /></button>
+          </li>)}
+        </ul>}
+        <footer>
+          <button className="capture-attach" aria-label="附加檔案" title="附加檔案"
+            onClick={() => captureFileRef.current?.click()} disabled={captureBusy}>
+            <Upload size={16} />
+            <span>附加檔案</span>
+          </button>
+          <NotebookSelect notebooks={notebooks} value={captureNotebook} label="快速記錄筆記本" disabled={captureBusy}
+            archived={boot?.settings.archivedNotebookIds}
+            onChange={async id => {
+              await editCapture({ notebookId: id });
+              setDefaultNotebook(id);
+              setLocalPreference("kanso-default-notebook", id);
+            }} />
+          <button
+            className="primary-button"
+            disabled={captureBusy || (!captureText.trim() && !captureFiles.length) || (!online && captureFiles.length > 0)}
+            onClick={() => void captureNote()}
+            title="儲存（Ctrl / ⌘ + Enter）"
+            aria-keyshortcuts="Control+Enter Meta+Enter"
+          >
+            {captureBusy ? "儲存中…" : captureWebPage ? (online ? "擷取網頁" : "儲存網址") : "儲存"}
+            <CornerDownLeft size={15} />
+          </button>
+        </footer>
+      </Modal>
+      <Modal
+        open={command}
+        onClose={() => setCommand(false)}
+        title="搜尋與指令"
+        className="command-modal"
+      >
+        {command && (
+          <CommandPalette
+            notes={allNotes}
+            recent={tabs.recent}
+            notebooks={notebooks}
+            archived={boot?.settings.archivedNotebookIds || []}
+            actions={paletteActions}
+            newTab={commandNewTab}
+            onClose={() => setCommand(false)}
+            onAdvancedSearch={value => { setCommand(false); setSearchPanel({query:value}); }}
+            onOpenNotebook={openNotebook}
+            onOpen={(id, block, beside) =>
+              void openNote(id, block, beside ? "new" : "current")
+            }
+          />
+        )}
+      </Modal>
+      <Modal open={!!searchPanel} onClose={() => setSearchPanel(null)} title="搜尋筆記與附件" className="search-workflow-modal">
+        {searchPanel && <FeatureBoundary label="搜尋" fallback={<Loading/>}><SearchPanel notebooks={notebooks} initialQuery={searchPanel.query} initialSavedId={searchPanel.savedId} initialState={!searchPanel.query && !searchPanel.savedId ? searchPanelState.current : null} onStateChange={state => { searchPanelState.current = state; }} onOpen={(id,block) => { setSearchPanel(null); void openNote(id,block); }} onClose={() => setSearchPanel(null)}/></FeatureBoundary>}
+      </Modal>
+      <Modal open={offlineManager} onClose={() => setOfflineManager(false)} title="離線下載">
+        {offlineManager && <FeatureBoundary label="離線下載" fallback={<Loading/>}><OfflineManager notes={allNotes} notebooks={notebooks} active={active} onClose={() => setOfflineManager(false)}/></FeatureBoundary>}
+      </Modal>
+      <Modal open={!!databaseCreate} onClose={()=>setDatabaseCreate(null)} title="建立資料庫">
+        {databaseCreate&&<DatabaseCreate {...databaseCreate} attachToParent onCancel={()=>setDatabaseCreate(null)} onCreated={note=>{setDatabaseCreate(null);cacheNote(note);void refresh();void openNote(note.id);}}/>}
+      </Modal>
+      <Modal open={templatesPanel} onClose={() => setTemplatesPanel(false)} title="範本">
+        {templatesPanel && <FeatureBoundary label="範本" fallback={<Loading/>}><TemplatesPanel beforeCapture={async () => { await flushEditors(); await flushTitle(); }} active={active} notebooks={notebooks} defaultNotebook={scope === "notebook" ? notebookId : scope === "inbox" ? "inbox" : defaultNotebook} onCreated={note => { setTemplatesPanel(false); cacheNote(note); void refresh(); void openNote(note.id); }}/></FeatureBoundary>}
+      </Modal>
+      <Modal open={workspacesPanel} onClose={() => setWorkspacesPanel(false)} title="工作區排列">
+        {workspacesPanel && <FeatureBoundary label="工作區排列" fallback={<Loading/>}><WorkspacePresets layout={workspaceLayout} onApply={restoreWorkspace}/></FeatureBoundary>}
+      </Modal>
+      <Modal open={vaultPanel} onClose={() => setVaultPanel(false)} title="Markdown 資料夾">
+        {vaultPanel && <FeatureBoundary label="Markdown 資料夾" fallback={<Loading/>}><VaultPanel notebooks={notebooks} onOpen={id => { setVaultPanel(false); void openNote(id); }}/></FeatureBoundary>}
+      </Modal>
+      <Modal
+        open={newNotebook}
+        onClose={() => {
+          setNewNotebook(false);
+          setConfirmDeleteNotebook(false);
+        }}
+        title={renamingNotebook ? "編輯筆記本" : "新增筆記本"}
+        className="small-modal"
+      >
+        <form
+          className="settings-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            saveNotebook();
+          }}
+        >
+          <label>
+            名稱
+            <input
+              aria-label="筆記本名稱"
+              autoFocus
+              value={notebookName}
+              onChange={(e) => setNotebookName(e.target.value)}
+              required
+            />
+          </label>
+          <div className="notebook-parent-field">
+            <span>位置</span>
+            <button type="button" aria-label="上層筆記本" onClick={() => setChooseNotebookParent(true)}>
+              <Folder size={15}/>{booksById.get(notebookParent)?.name || "最上層"}<ChevronDown size={14}/>
+            </button>
+          </div>
+          <div className="modal-form-actions">
+            {renamingNotebook && renamingNotebook !== "inbox" && (
+              confirmDeleteNotebook ? (
+                <div className="inline-confirm">
+                  <span>筆記將移至收件匣</span>
+                  <button
+                    type="button"
+                    className="danger-button"
+                    onClick={() => void deleteNotebook()}
+                  >
+                    確認刪除
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmDeleteNotebook(false)}
+                  >
+                    保留
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  className="danger-text"
+                  onClick={() => setConfirmDeleteNotebook(true)}
+                >
+                  刪除筆記本
+                </button>
+              )
+            )}
+            <button type="submit" className="primary-button">
+              儲存
+            </button>
+          </div>
+        </form>
+      </Modal>
+      <Modal open={tutorials} onClose={() => setTutorials(false)} title="操作教學" className="tutorial-modal">
+        {tutorials && (
+          <div className="tutorial-body">
+            <div className="tutorial-chapters" role="group" aria-label="選擇教學影片">
+              {tutorialLessons.map((lesson, index) => (
+                <button
+                  key={lesson.file}
+                  aria-pressed={index === tutorialIndex}
+                  aria-controls="tutorial-player"
+                  onClick={() => setTutorialIndex(index)}
+                >
+                  <PlayCircle size={16} />
+                  {lesson.title}
+                </button>
+              ))}
+            </div>
+            <video
+              id="tutorial-player"
+              key={tutorial.file}
+              aria-label={tutorial.title}
+              controls
+              playsInline
+              preload="metadata"
+              poster={`/tutorials/${tutorial.file}.jpg`}
+            >
+              <source src={`/tutorials/${tutorial.file}.mp4`} type="video/mp4" />
+              <track default kind="captions" srcLang="zh-Hant" label="繁體中文" src={`/tutorials/${tutorial.file}.vtt`} />
+            </video>
+          </div>
+        )}
+      </Modal>
+      <Modal
+        open={settings}
+        onClose={() => { setSettings(false); setShortcutError(""); }}
+        title="設定"
+        className="settings-modal"
+      >
+        <div className="settings-form settings-preferences">
+          <section className="settings-section" aria-label="偏好設定">
+          <label>
+            顯示名稱
+            <input
+              aria-label="顯示名稱"
+              value={displayName}
+              onChange={(e) => {
+                setDisplayName(e.target.value);
+                setCollabName(e.target.value);
+              }}
+            />
+          </label>
+          <label>
+            外觀
+            <select
+              aria-label="外觀"
+              value={themePref}
+              onChange={(e) => setTheme(e.target.value as "light" | "dark" | "system")}
+            >
+              <option value="light">淺色</option>
+              <option value="dark">深色</option>
+              <option value="system">跟隨系統</option>
+            </select>
+          </label>
+          <label className="settings-font-size">
+            閱讀字級
+            <span className="settings-range-control">
+            <input
+              type="range"
+              aria-label="閱讀字級"
+              min={14}
+              max={23}
+              value={fontSize}
+              onChange={(e) => setFontSize(+e.target.value)}
+            />
+            <output>{fontSize}px</output>
+            </span>
+          </label>
+          <label>
+            快速記錄存入
+            <NotebookSelect notebooks={notebooks} value={defaultNotebook} label="快速記錄存入"
+              archived={boot?.settings.archivedNotebookIds}
+              onChange={id => {
+                setDefaultNotebook(id);
+                setLocalPreference("kanso-default-notebook", id);
+              }} />
+          </label>
+          </section>
+          <section className="settings-section" aria-label="快捷鍵">
+          <h3>快捷鍵</h3>
+          {[
+            ["new", "新增筆記"],
+            ["capture", "快速記錄"],
+            ["command", "搜尋與指令"],
+          ].map(([k, label]) => (
+            <label key={k}>
+              {label}
+              <input
+                aria-label={label + "快捷鍵"}
+                value={shortcutLabel(shortcuts[k])}
+                readOnly
+                placeholder="未設定"
+                title="按下新的快捷鍵"
+                onKeyDown={(e) => {
+                  if (e.key === "Tab" || e.key === "Escape" ||
+                    ["Control", "Meta", "Alt", "Shift"].includes(e.key)) return;
+                  e.preventDefault();
+                  e.stopPropagation();
+                  const clearing = !e.ctrlKey && !e.metaKey && !e.altKey &&
+                    (e.key === "Backspace" || e.key === "Delete");
+                  if (!clearing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                    setShortcutError("請按下包含 Ctrl、⌘ 或 Alt 的組合鍵");
+                    return;
+                  }
+                  const combo = clearing ? "" : [
+                    e.ctrlKey || e.metaKey ? "Ctrl" : "", e.altKey ? "Alt" : "",
+                    e.shiftKey ? "Shift" : "",
+                    e.code === "Space" ? "Space" : e.key.length === 1 ? e.key.toUpperCase() : e.key,
+                  ].filter(Boolean).join("+");
+                  if (combo && Object.entries(shortcuts).some(([id, value]) => id !== k && value === combo)) {
+                    setShortcutError("這組快捷鍵已被其他操作使用");
+                    return;
+                  }
+                  const next = { ...shortcuts, [k]: combo };
+                  setShortcuts(next);
+                  setShortcutError("");
+                  setLocalPreference("kanso-shortcuts", JSON.stringify(next));
+                }}
+              />
+            </label>
+          ))}
+          {shortcutError && <p role="alert" className="inline-error">{shortcutError}</p>}
+          </section>
+          <section className="settings-section" aria-label="資料與工具">
+          <h3>資料與工具</h3>
+          <div className="settings-tools">
+            <button onClick={() => { setSettings(false); setOfflineManager(true); }}><Download size={16}/>離線下載</button>
+            <button onClick={() => { setSettings(false); setWorkspacesPanel(true); }}><Columns2 size={16}/>工作區排列</button>
+            <button onClick={() => { setSettings(false); setVaultPanel(true); }}><FolderSync size={16}/>Markdown 資料夾</button>
+
+          <a className="settings-action" href="/kanso-clipper.zip" download>
+            <Download size={16} />
+            瀏覽器剪貼工具
+          </a>
+          <button onClick={() => importRef.current?.click()}>
+            <Upload size={16} />
+            匯入檔案
+          </button>
+          <button className="settings-action" onClick={exportWorkspace} disabled={Boolean(transferFeedback?.pending)}>
+            <Download size={16} />
+            匯出工作空間
+          </button>
+          <button
+            onClick={() => {
+              setSettings(false);
+              setAgent(true);
+            }}
+          >
+            <Sparkles size={16} />
+            模型與連線
+          </button>
+          </div>
+          </section>
+          {boot?.authRequired && (
+            <button type="button" className="danger-text" onClick={() => void signOut()}>
+              登出工作區
+            </button>
+          )}
+        </div>
+      </Modal>
+      {courseMaterials !== null && (
+        <FeatureBoundary label="課程教材" fallback={null} wrapError={(message) => (
+          <Modal open title="課程教材" onClose={() => setCourseMaterials(null)}>{message}</Modal>
+        )}>
+          <CourseMaterials key={courseMaterials.lessonId || courseMaterials.sourceId || courseMaterials.file} onSaved={() => setCoursePreviewRevision((value) => value + 1)} onOpenNote={openEditorNote} initialPath={courseMaterials.file} initialPreview={courseMaterials.path} sourceId={courseMaterials.sourceId} lessonId={courseMaterials.lessonId} onClose={() => setCourseMaterials(null)} />
+        </FeatureBoundary>
+      )}
+      <Modal open={Boolean(importReview)} onClose={cancelImportReview} title={importReview?.reviews.some(review => review.provider === "obsidian") ? "確認匯入" : "確認 Notion 匯入"} className="notion-import-modal">
+        {importReview && <NotionImportReview
+          reviews={importReview.reviews} busy={importReviewBusy} error={importReview.error}
+          busyLabel={transferFeedback?.title}
+          onCancelUpload={transferFeedback?.importPhase === "uploading" ? cancelImportUpload : undefined}
+          onCancel={cancelImportReview}
+          onApply={(decisions) => void importFiles(importReview.files, { decisions, notebookId: importReview.notebookId })}
+        />}
+      </Modal>
+      {transferFeedback && (
+        <aside className="transfer-feedback" aria-label="檔案處理結果">
+          <div role="status">
+            <header>
+              {transferFeedback.problems?.length || transferFeedback.warnings?.length ? <CircleAlert size={17} /> :
+                transferFeedback.pending ? <Upload size={17} /> : <CheckCircle2 size={17} />}
+              <strong>{transferFeedback.title}</strong>
+              {transferFeedback.importPhase === "uploading" && <button type="button" onClick={cancelImportUpload}>取消上傳</button>}
+              {transferFeedback.importRetry && <button type="button" onClick={() => void retryImport(transferFeedback.importRetry!)}>重新匯入</button>}
+              {transferFeedback.cancelUploadId && <button type="button" onClick={() => void retryCancelImportUpload(transferFeedback.cancelUploadId!)}>重試取消</button>}
+              {transferFeedback.backupRetry && <button type="button" onClick={() => void downloadBackup(undefined, transferFeedback.backupRetry?.requestId)}>
+                {transferFeedback.backupRetry.requestId ? "重試下載" : "重新匯出"}
+              </button>}
+            </header>
+            {transferFeedback.progress && <progress aria-label="上傳進度" value={transferFeedback.progress.loaded} max={transferFeedback.progress.total || 1} />}
+            {!!transferFeedback.warnings?.length && <ul className="transfer-warnings">
+              {transferFeedback.warnings.map((problem, index) => <li key={problem.attachment_id || index}>
+                {problem.name && <b>{problem.name}　</b>}{problem.error}
+                {problem.attachment_id && <button type="button" disabled={Boolean(transferFeedback.retrying)}
+                  onClick={() => void retryAttachmentText(problem)}>
+                  {transferFeedback.retrying === problem.attachment_id ? "辨識中…" : "重試文字辨識"}
+                </button>}
+              </li>)}
+            </ul>}
+            {!!transferFeedback.problems?.length && (
+              <ul>
+                {transferFeedback.problems.map((problem, index) => (
+                  <li key={index}>{problem.name && <b>{problem.name}　</b>}{problem.error}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {!transferFeedback.importPhase && <button className="icon-button" aria-label={backupRequest.current && transferFeedback.pending ? "停止建立備份" : "關閉檔案處理結果"} onClick={closeTransferFeedback}>
+            <X size={15} />
+          </button>}
+        </aside>
+      )}
+      <DocumentEditors host={documentHost}
+        note={!opening && !readingCourse && !readingExpense && active?.kind === "document" ? active : null}
+        notes={allNotes} theme={theme} previewOrigin={boot?.previewOrigin || ""}
+        blockId={jump?.id === active?.id ? jump?.block : undefined}
+        onOpenNote={openEditorNote}
+        onAskAgent={selection => { setAgentSelection(selection); setAgent(true); setPanel(""); }}
+        onBlocksChange={(note, blocks) => {
+          if (activeId.current === note.id) {
+            const headings = blockHeadings(blocks);
+            setOutline(old => headings.length === old.length && headings.every((h, i) => h.id === old[i].id && h.title === old[i].title && h.level === old[i].level) ? old : headings);
+          }
+          const latest = cache.current.get(note.id) || note;
+          cacheNote({ ...latest, content: { ...latest.content, blocks } });
+        }} />
+      <input
+        type="file"
+        multiple
+        hidden
+        ref={importRef}
+        id="workspace-import-files"
+        onChange={(e) => {
+          if (e.target.files) importFiles(e.target.files);
+          e.target.value = "";
+        }}
+      />
+    </div>
+  );
+}

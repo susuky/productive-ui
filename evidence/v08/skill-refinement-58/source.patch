@@ -1,0 +1,152 @@
+--- before/skills/productive-ui/scripts/text-enlargement.mjs
++++ after/skills/productive-ui/scripts/text-enlargement.mjs
+@@ -2,12 +2,16 @@
+  * Temporary text-only enlargement for a live page. Pass these functions directly
+  * to Playwright page.evaluate; they have no dependencies in the page.
+  */
+-export async function enlargeText(factor = 2) {
++export async function enlargeText(options = 2) {
++  const factor = typeof options === "number" ? options : (options.factor ?? 2);
++  const includeRoot = typeof options === "number" || options.includeRoot !== false;
+   if (!Number.isFinite(factor) || factor <= 0) throw new Error('Text scale must be positive.');
+   window.__puiTextEnlargement?.restore();
++  const originalRootFontSize = getComputedStyle(document.documentElement).fontSize;
++  const eligible = el => el instanceof HTMLElement && (includeRoot || el !== document.documentElement);
+   // Use a constructed stylesheet so editors do not parse injected inline styles
+   // as authored formatting or replace their DOM in response to those mutations.
+-  const readFonts = () => [...document.querySelectorAll('*')].filter(el => el instanceof HTMLElement)
++  const readFonts = () => [...document.querySelectorAll('*')].filter(eligible)
+     .map(el => { const style = getComputedStyle(el); return [el, style.fontSize, style.lineHeight]; });
+   await document.fonts.ready;
+   let previousFonts = readFonts(), originalStableFrames = 0;
+@@ -29,7 +33,7 @@
+     }
+     return 'html > ' + parts.join(' > ');
+   };
+-  const elements = [...document.querySelectorAll('*')].filter(el => el instanceof HTMLElement);
++  const elements = [...document.querySelectorAll('*')].filter(eligible);
+   const numeric = value => /^-?(?:\d+\.?\d*|\.\d+)px$/.test(value) ? Number.parseFloat(value) : null;
+   const identity = (el, index) => ({
+     index, tag: el.tagName.toLowerCase(), id: el.id || null, selector: pathFor(el),
+@@ -69,7 +73,7 @@
+       return {...record.identity, connected, original: record.original, requested: record.requested,
+         actual, fontMatches, lineHeightMatches, appearanceMatches};
+     });
+-    const added = [...document.querySelectorAll('*')].filter(el => el instanceof HTMLElement && !known.has(el))
++    const added = [...document.querySelectorAll('*')].filter(el => eligible(el) && !known.has(el))
+       .map((el, index) => {
+         const style = getComputedStyle(el);
+         return {...identity(el, index), original: null, requested: null,
+@@ -78,7 +82,7 @@
+       });
+     const connected = measurements.filter(record => record.connected);
+     return {
+-      label, factor, originalSettled: originalStableFrames >= 2, method: 'constructed stylesheet; all HTMLElement originals captured together', roundingTolerancePx: 0.001, includesHTML: records.some(record => record.el === document.documentElement),
++      label, factor, rootFontSize: {original: originalRootFontSize, actual: getComputedStyle(document.documentElement).fontSize}, originalSettled: originalStableFrames >= 2, method: 'constructed stylesheet; all HTMLElement originals captured together', roundingTolerancePx: 0.001, includesHTML: records.some(record => record.el === document.documentElement),
+       elementCount: records.length, connectedCount: connected.length,
+       disconnectedCount: measurements.length - connected.length, addedCount: added.length,
+       fontMismatchCount: connected.filter(record => !record.fontMatches).length,
+--- before/skills/productive-ui/scripts/text-enlargement.test.mjs
++++ after/skills/productive-ui/scripts/text-enlargement.test.mjs
+@@ -14,8 +14,9 @@
+     html{font-size:16px;line-height:24px}body{font-size:1rem}
+     .parent{font-size:20px;line-height:30px}.nested{font-size:.75em;line-height:22.5px}
+     .normal{font-size:14px;line-height:normal}.panel{font-size:1.1rem}
++    .rail{width:12rem;font-size:20px;line-height:30px}
+   </style></head><body><div class="parent"><span class="nested">Nested text｜巢狀文字</span></div>
+-    <p class="normal">Original normal line height</p><select><option>Native select</option></select>
++    <nav class="rail">Long navigation label</nav><p class="normal">Original normal line height</p><select><option>Native select</option></select>
+     <input type="checkbox" checked><input type="number" value="12"><button id="rerender">Open details</button>
+     <div id="dynamic"><p>Existing panel</p></div><div contenteditable="true">Authored text</div>
+     <script>
+@@ -26,7 +27,9 @@
+         document.querySelector('#dynamic').innerHTML='<section class="panel"><h2>Reopened panel</h2><p>New content</p></section>';
+       };
+     </script></body></html>`);
++  const originalRailWidth = await page.locator('.rail').evaluate(el => el.getBoundingClientRect().width);
+   const initial = await page.evaluate(enlargeText, 2); observations.push(initial);
++  assert.equal(await page.locator('.rail').evaluate(el => el.getBoundingClientRect().width), originalRailWidth * 2);
+   assert.equal(initial.includesHTML, true);
+   assert.equal(initial.elementCount, await page.evaluate(() => [...document.querySelectorAll('*')].filter(e => e instanceof HTMLElement).length));
+   assert.equal(initial.complete, true);
+@@ -55,6 +58,15 @@
+   await page.evaluate(restoreText);
+   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize), '16px');
+   assert.equal(await page.evaluate(() => window.editorStyleMutations), 0);
++  const fixedRoot = await page.evaluate(enlargeText, {factor: 2, includeRoot: false}); observations.push(fixedRoot);
++  assert.equal(fixedRoot.includesHTML, false); assert.equal(fixedRoot.complete, true);
++  assert.deepEqual(fixedRoot.rootFontSize, {original: '16px', actual: '16px'});
++  assert.equal(fixedRoot.addedCount, 0);
++  assert.equal(await page.locator('.rail').evaluate(el => el.getBoundingClientRect().width), originalRailWidth);
++  const rail = fixedRoot.measurements.find(e => e.classes === 'rail');
++  assert.equal(rail.actual.fontSize, '40px'); assert.equal(rail.actual.lineHeight, '60px');
++  assert.equal(await page.evaluate(() => window.editorStyleMutations), 0);
++  await page.evaluate(restoreText);
+   if (process.argv[2]) await writeFile(process.argv[2], JSON.stringify({passed: true, observations}, null, 2) + '\n');
+   console.log(JSON.stringify({passed: true, initialElements: initial.elementCount, postAdded: post.addedCount, postDisconnected: post.disconnectedCount, recapturedElements: recaptured.elementCount}));
+ } finally {
+--- before/skills/productive-ui/references/interaction.md
++++ after/skills/productive-ui/references/interaction.md
+@@ -48,6 +48,8 @@
+ 
+ ## Keep summaries tied to saved facts
+ 
++Derive offers and prices from their actual eligibility conditions. Changing party size, duration, quantity or availability should update the displayed summary, copied text and saved inquiry consistently. For an out-of-range request, offer the product’s real quote or adjustment path; retain the complete input. Exercise one boundary value and one value beyond it.
++
+ Derive each count from the noun it names: unique equipment, borrowing events and borrowed units have different scopes. Preserve that scope through history, filters and import previews. Derive relative-time copy from the actual saved timestamp and current time, and refresh it when the person returns or keeps the view open. Use an explicit date when that communicates the history more clearly. A persisted phrase such as “just now” ages with the data it describes.
+ 
+ ## Pointer, touch, and dragging
+@@ -66,6 +68,8 @@
+ Check a real touch surface when behavior depends on gestures or the keyboard.
+ 
+ ## Selection and contextual actions
++
++Create work in the scope the visible surface promises. Name a child-page action accordingly; a global overview uses its explicit collection or the user’s configured default, including through keyboard shortcuts. Hidden navigation state should not silently attach new work to a previous parent. For a deep search hit, show the matching passage and open its actual location; carry the query through neighboring views.
+ 
+ Bind the selected object to every dependent value and destination. Selecting a day in a chart should update the readout, its date, and the links to that day's details. Selecting a record should preserve its identity through editing, completion, and returning to the list.
+ 
+--- before/skills/productive-ui/references/measure.md
++++ after/skills/productive-ui/references/measure.md
+@@ -1,6 +1,22 @@
+ # Measure the work, not the decoration
+ 
+ Use geometry to compare two implementations of the same screen. Pick the actual region where the task happens (the list, editor, canvas, or chart). Choose repeated rows only when the task uses repeated comparable records.
++
++## Measure two text-enlargement states
++
++A rem-sized navigation rail can grow with the HTML font and conceal cramped labels. Inspect both modes on the same complete authored task: all text enlarged together with the root, then descendants enlarged while the root retains its original size. Neither mode uses page zoom.
++
++~~~js
++import {enlargeText, observeEnlargedText, restoreText} from './path/to/productive-ui/scripts/text-enlargement.mjs';
++const withRoot = await page.evaluate(enlargeText, 2);
++// Inspect the actual frame and operate its required controls.
++await page.evaluate(restoreText);
++const fixedRoot = await page.evaluate(enlargeText, {factor: 2, includeRoot: false});
++// Inspect reflow again; rootFontSize records the unchanged root.
++const afterInteraction = await page.evaluate(observeEnlargedText, 'after-interaction');
++~~~
++
++The helper captures original computed fonts and numeric line heights together, preserves native appearance, and applies a temporary constructed stylesheet so editor formatting is unchanged. Keep the measurement records, including nonnumeric line heights and new or disconnected elements. After an actual rerender, retain the observation before taking a fresh snapshot. Inspect visible composition, full labels, input bounds and useful content; document width alone can miss an empty first frame or a clipped internal control.
+ 
+ ## Browser recipe
+ 
+--- before/skills/productive-ui/SKILL.md
++++ after/skills/productive-ui/SKILL.md
+@@ -79,7 +79,7 @@
+ 
+ Make the main journey work before expanding it across screens. Preserve the framework's routing, data model, accessible primitives, and successful components. Use actual project data where authorized and original realistic fixtures where needed.
+ 
+-Connect every visible action to its outcome. Put choices next to the object they affect; use the product's nouns and verbs. Show saved or sent state after the relevant storage or service confirms it. Preserve the meaning of partial work: saving current progress retains plans and drafts, including filled new rows, until the user explicitly records or completes them. Track unsaved changes separately from completion status. Let the existing contextual action undo completion while keeping entered values. Carry saved-versus-draft meaning through lists, status labels and exports. Preserve an existing export’s field names, column order and record scope; expose a new scope or richer format as an explicit choice when the task calls for it. Keep a recoverable draft visible at its object; exporting pending edits should make the chosen saved result explicit. Completing a preference or layout change must finish its write before an immediate reload. Retain useful input on failure; make the existing status expose the cause and a relevant recovery action through touch as well as keyboard. Place success, error, and Undo feedback beside its action in the active layout. Inside a dialog or sheet, keep feedback in its content or action area so Save, Retry, Close, and navigation remain visible and independently clickable on a short phone.
++Connect visible actions to their real outcomes. Put choices next to the object they affect and use the product’s nouns and verbs. Derive eligibility, prices and summaries from current inputs; keep the same meaning in the UI, clipboard and export. Name creation scope clearly, including through shortcuts. Show saved or sent state when the relevant storage or service confirms it. Preserve plans and unfinished values until explicit completion, and keep correction or Undo beside the result. Retain the existing export contract. Show recoverable drafts at their object; exporting pending work must make its scope clear. Finish preference writes before reload. Keep failure, cause and recovery beside the affected action, inside the active dialog or sheet when present. Follow [Interaction](references/interaction.md) for editing, drafts, clipboard, persistence and state transitions.
+ 
+ Keep the user's place through navigation: selection, filters, drafts, focus, and scroll at the scope the task needs. After Save, deletion recovery or a reading/editing switch, continue the task with the keyboard from the affected item. Preserve its caret or reading position; give the rendered successor focus when its old control disappears. Derive visible detail from the active result set, and retain excluded drafts for when their query is cleared. Opening and closing unchanged content creates no new draft; reverting to the saved value clears that item's draft while preserving other work. Give new work a useful initial view, then respect deliberate zoom, pan, layout and reading position. Recompute an automatic view only while that mode remains active; keep an explicit way to return to it. Provide a visible route for occasional actions and a fast path for repeated work. Keyboard shortcuts accompany discoverable controls. Accepting a Chinese, Japanese, or Korean composition must not submit the form.
+ 
+@@ -104,7 +104,7 @@
+ 
+ ## Verify through the interface
+ 
+-Replay the original task using visible controls and inspect the actual result. Check the states the feature exposes: populated, empty, filtered-empty, pending, failure, and saved. Include navigation and return, refresh or reopen, undo or correction, keyboard transitions that disable or replace controls, and the supported narrow layout. Complete the journey with your own plausible long title and substantial user-authored content; inspect the saved list, active editor and exported result as well as the initial examples. Compare each authored field with the saved record and supported copy/export output. Keep the original input outside the app so transformations during entry remain visible. Enlarge text independently of page zoom: open the active editor or menu, then use [enlargeText](scripts/text-enlargement.mjs) to capture every HTMLElement, including the HTML root, before doubling each original computed font size and numeric line height. Preserve native appearance and record original, requested and actual values, including nonnumeric line heights. Inspect the resulting reflow, including spacing that depends on the root font. After an actual rerender, use observeEnlargedText to list new or disconnected elements; preserve that observation before taking a fresh snapshot. The helper uses a stylesheet so the measurement does not become authored editor formatting. The rendered-audit CLI supports `--text-scale 2`, `--ready` and `--after-click`; inspect incomplete measurements as well as rendered findings. In an active toolbar, menu or settings panel, check each required control’s clipped bounds and actual operation; use the control-level recipe in [Measurement](references/measure.md#measure-required-controls-inside-the-active-surface). Inspect the painted label or icon against its current surface. For storage changes, exercise the app's actual failed-write path and check browser errors.
++Replay the original task using visible controls and inspect the actual result. Check the states the feature exposes: populated, empty, filtered-empty, pending, failure, and saved. Include navigation and return, refresh or reopen, undo or correction, keyboard transitions that disable or replace controls, and the supported narrow layout. Complete the journey with your own plausible long title and substantial user-authored content; inspect the saved list, active editor and exported result as well as the initial examples. Compare each authored field with the saved record and supported copy/export output. Keep the original input outside the app so transformations during entry remain visible. Use [the two text-enlargement modes](references/measure.md#measure-two-text-enlargement-states) on the same task: include the root, then enlarge descendants while keeping the root unchanged. Inspect actual reflow and required controls in each state. Retain original/requested/actual font and line-height measurements, native appearance, and post-interaction observations before recapturing a changed DOM. The rendered-audit CLI supports --text-scale 2, --ready and --after-click. In an active toolbar, menu or settings panel, check each required control’s clipped bounds and actual operation; use the control-level recipe in [Measurement](references/measure.md#measure-required-controls-inside-the-active-surface). Inspect the painted label or icon against its current surface. For storage changes, exercise the app's actual failed-write path and check browser errors.
+ 
+ For web work, run [auditInterface](scripts/audit-interface.mjs) on default and active states together with the independent axe engine through the [rendered-audit CLI](scripts/audit-page.mjs) and its --axe option. Use [watch-interface](scripts/watch-interface.mjs) on the edited source directories during live preview work; when a Claude Code project calls for automatic Edit/Write feedback, install the [project edit hook](references/live-design.md#install-edit-feedback), and run the ordinary audit after build in CI. Follow the [independent audit recipe](references/accessibility.md#independent-checks-during-editing) for dependencies, authenticated states and JSON/SARIF output. Resolve relevant findings and inspect incomplete and manual paint cases. Use [measureWorkspace](scripts/measure-workspace.mjs) with explicit selectors when space or visible records matter. Read its geometric and coverage methods before making visibility claims. Use traces or repeated timed tasks for speed claims. For charts, read [Charts](references/charts.md) before choosing a visual encoding; derive summaries, selected observations, detail routes and exports from the same data scope.
+ 

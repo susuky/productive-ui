@@ -2,7 +2,15 @@
 
 Implementation began on 5 December 2026 (Asia/Taipei). Each public response, search attempt and provider receipt retains its observation timestamp.
 
-## Current case and product update
+## Current implementation and observed search outcome
+
+The current catalogue contains **399 matched views**. The maintained sitemap contains **19 canonical routes**, including the new [bookshop case](../studies/plain-brief-bookshop/). Its useful content, images, links, canonical/social metadata and structured data are present in the delivered HTML. Atlas51 final11 and Kanso59 are deployed in the actual daily products; [the latest sealed independent judgments](../reviews/v08/README.md) remain version-bound.
+
+The latest actual Google browser request for unquoted **productive-ui**, at **2026-12-06T09:36:14UTC**, received Google's access challenge. [Sanitized direct observation](../../evidence/v08/release-integration-49/discoverability/google-observation-58.json) records zero observable organic results and ownedFirst:null. The first-organic-result acceptance criterion is **unmet**. IndexNow receipts and other search-provider retrievals retain their separate meaning below.
+
+The extracted [AI Discoverability skill repository](https://github.com/susuky/ai-discoverability) is published. Its current19 tests and the before/after HTTP fixture cover crawl delivery, metadata, canonical handling, robot directives and precise bot-specific controls. [Deployment and publication record](../reviews/v08/release-checks/integration-58/README.md).
+
+## Earlier case and product checkpoint
 
 The maintained catalogue now contains **329 matched views**, including 50 visual26 pairs and 30 Atlas30 pairs. [Atlas30](../reviews/v08/atlas-finish-30/report.md) is deployed in the existing frontend; actual Chromium responses include the new app entry and stylesheet with HTTP200. The [latest frozen review register](../reviews/v08/README.md) includes ordinary26 and daily25, preserving their original scores and failures.
 

@@ -53,10 +53,10 @@ A separate fresh builder created [MANRI, a photography studio](https://susuky.gi
 
 | Product | Current implemented gain | Inspect |
 | --- | --- | --- |
-| Training Atlas | Refinement44 is deployed: meal identity and four macros are directly editable; short enlarged forms gain about123px; the just-recorded set stays open for correction. Actual integration passes73/73 focused tests. | [Matched views, complete native data and deployment](docs/cases/products/atlas/v08/iteration-44/README.md) |
-| Kanso | Refinement42 is deployed: complete2,921/2,927/2,928-character inputs copy out exactly; original24 notes retain all native fields; mobile zoom and drawing share the existing toolbar. Concurrent checklist and database work is retained. | [Original failures, full native comparisons and delivery](docs/reviews/v08/kanso-refinement-42/implementation-report.md) |
+| Training Atlas | Final11 is deployed: direct meal totals, complete notes, and the first full meal 132px earlier on a short phone. Enlarged training inputs move up 153px without shrinking. All 25 native records remain intact. | [Matched views, complete native data and deployment](docs/cases/products/atlas/v08/iteration-51/README.md) |
+| Kanso | Integrated59 is deployed: continuous reading, exact literal/native/HTML clipboard, matching search excerpts and explicit creation scope. Complete native note records and child-page links survive transfer. | [Matched views, failures and deployment](docs/cases/products/kanso/v08/iteration-59/README.md) |
 | Squoosh | A transparent PNG opens as lossless WebP and downloads at 7,544 bytes with its complete alpha plane preserved. Explicit codec preferences take precedence. Earlier control, stale-download and recovery checks remain available. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 385 paired views](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 399 paired views](https://susuky.github.io/productive-ui/cases/) |
 
 The records include source changes, real browser actions, failed probes, downloads where relevant and the exact comparison conditions. Atlas and Kanso use fictional accounts for public evidence; their normal deployments retain the existing user data.
 

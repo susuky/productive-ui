@@ -34,6 +34,7 @@ For a reading/editing switch, preserve the document draft, caret and useful read
 Protect native editing shortcuts.
 Support undo and redo where the product's editor supports them.
 Keep copy, paste, text selection, and multiline entry predictable. Use the clipboard format to distinguish literal text from native rich content. Plain text keeps its punctuation, indentation and blank lines. Exercise a middle insertion, a selected-range replacement, and copy into an external plain-text field against the full original input. Preserve meaningful native rich structure and the product’s explicit Markdown import/export actions.
+For a rich editor, replay both its native clipboard format and ordinary text/html. Copy a complete existing document into a genuinely empty document and compare the full text, paragraph boundaries and meaningful block properties. Follow pasted internal links to the actual destination, then repeat after a native export/import into a fresh workspace. A correct label can conceal a wrong destination; retain the failed paste and its original clipboard payload when correcting it.
 Route application shortcuts around focused editable fields.
 
 For composition input, exercise the actual candidate-selection flow.
@@ -46,6 +47,8 @@ Make shortcuts discoverable through visible controls or menus.
 Ensure the core workflow can also be completed without knowing a shortcut.
 
 ## Keep summaries tied to saved facts
+
+Derive offers and prices from their actual eligibility conditions. Changing party size, duration, quantity or availability should update the displayed summary, copied text and saved inquiry consistently. For an out-of-range request, offer the product’s real quote or adjustment path; retain the complete input. Exercise one boundary value and one value beyond it.
 
 Derive each count from the noun it names: unique equipment, borrowing events and borrowed units have different scopes. Preserve that scope through history, filters and import previews. Derive relative-time copy from the actual saved timestamp and current time, and refresh it when the person returns or keeps the view open. Use an explicit date when that communicates the history more clearly. A persisted phrase such as “just now” ages with the data it describes.
 
@@ -66,6 +69,8 @@ Check a real touch surface when behavior depends on gestures or the keyboard.
 
 ## Selection and contextual actions
 
+Create work in the scope the visible surface promises. Name a child-page action accordingly; a global overview uses its explicit collection or the user’s configured default, including through keyboard shortcuts. Hidden navigation state should not silently attach new work to a previous parent. For a deep search hit, show the matching passage and open its actual location; carry the query through neighboring views.
+
 Bind the selected object to every dependent value and destination. Selecting a day in a chart should update the readout, its date, and the links to that day's details. Selecting a record should preserve its identity through editing, completion, and returning to the list.
 
 Keep a persistent visual selection after hover ends. Distinguish a range's end date from the selected observation when both controls exist. Test a nonfinal item and a missing observation, then navigate away and return.
@@ -85,6 +90,7 @@ For a canvas or spatial editor, preserve the chosen zoom and the useful view of 
 Show pending work at the affected item.
 Only label an operation saved after the data layer confirms it.
 Use an explicit "Saved locally" or equivalent when that is the actual persistence model.
+When an item action or settings dialog already writes its changes, show another Save only for actual remaining edits. Keep completion separate from persistence, and reopen the record after each action to verify its state.
 
 When edits remain pending after leaving a detail view, show that state at the original item and make resuming immediate. Derive list previews, summaries and downloads from the same explicit saved-or-pending state. Before exporting, resolve the affected pending values or clearly present which values will be exported. Inspect the existing export contract: field names, order and all-record versus filtered scope. Keep that established operation available. Put a newly requested filtered or richer export in the same existing action area with its scope named; inspect the actual downloaded rows and columns. Replay: edit without Save, close, reload, find the draft, then export and inspect the actual file.
 

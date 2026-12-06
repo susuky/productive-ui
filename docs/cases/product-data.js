@@ -2,11 +2,123 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "products/atlas/v08/iteration-44/README.md",
+    "report": "products/atlas/v08/iteration-51/README.md",
     "task": "Start a workout. Recover a deleted set. See today’s meal.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "v0.8 iterations1–44; precise actual frontend changes deployed",
+    "afterCommit": "Precisely integrated actual frontend; deployed, original backend retained",
     "views": [
+      {
+        "id": "atlas-refinement51-01",
+        "label": "Training · 1440 × 1000",
+        "width": 1440,
+        "height": 1000,
+        "description": "Training · 1440 × 1000",
+        "beforeRevision": "Atlas51 v2",
+        "afterRevision": "Atlas51 final11",
+        "note": "The same 25-record workspace retains its completed sets, original values and controls.",
+        "originalBefore": "evidence/v08/atlas-experience-51/phase11-before-training-desktop.png",
+        "originalAfter": "evidence/v08/atlas-experience-51/phase11-after-training-desktop.png",
+        "before": "products/atlas/v08/iteration-51/01-before.png",
+        "after": "products/atlas/v08/iteration-51/01-after.png"
+      },
+      {
+        "id": "atlas-refinement51-02",
+        "label": "Meal diary · 390 × 480",
+        "width": 390,
+        "height": 480,
+        "description": "Meal diary · 390 × 480",
+        "beforeRevision": "Atlas51 v2",
+        "afterRevision": "Atlas51 final11",
+        "note": "The first complete meal moves up 132 CSS px. It and Add fit above bottom navigation.",
+        "originalBefore": "evidence/v08/atlas-experience-51/phase11-before-nutrition-short.png",
+        "originalAfter": "evidence/v08/atlas-experience-51/phase11-after-nutrition-short.png",
+        "before": "products/atlas/v08/iteration-51/02-before.png",
+        "after": "products/atlas/v08/iteration-51/02-after.png"
+      },
+      {
+        "id": "atlas-refinement51-03",
+        "label": "Training · 320 × 780 · root unchanged, text 2×",
+        "width": 320,
+        "height": 780,
+        "description": "Training · 320 × 780 · root unchanged, text 2×",
+        "beforeRevision": "Atlas51 v2",
+        "afterRevision": "Atlas51 final11",
+        "note": "The first complete set moves up 152.640625 CSS px; weight, repetitions and RPE retain their doubled text and input size.",
+        "originalBefore": "evidence/v08/atlas-experience-51/phase11-before-training-narrow-body-text2x.png",
+        "originalAfter": "evidence/v08/atlas-experience-51/phase11-after-training-narrow-body-text2x.png",
+        "before": "products/atlas/v08/iteration-51/03-before.png",
+        "after": "products/atlas/v08/iteration-51/03-after.png"
+      },
+      {
+        "id": "atlas-refinement51-04",
+        "label": "Meal diary · 390 px · root unchanged, text 2×",
+        "width": 390,
+        "height": 844,
+        "description": "Meal diary · 390 px · root unchanged, text 2×",
+        "beforeRevision": "Atlas51 v2",
+        "afterRevision": "Atlas51 final11",
+        "note": "Complete numeric values wrap from intrinsic text width while the root font stays unchanged.",
+        "originalBefore": "evidence/v08/atlas-experience-51/phase11-before-nutrition-phone-body-text2x.png",
+        "originalAfter": "evidence/v08/atlas-experience-51/phase11-after-nutrition-phone-body-text2x.png",
+        "before": "products/atlas/v08/iteration-51/04-before.png",
+        "after": "products/atlas/v08/iteration-51/04-after.png"
+      },
+      {
+        "id": "atlas-refinement51-05",
+        "label": "Meal diary · 320 px · root unchanged, text 2×",
+        "width": 320,
+        "height": 780,
+        "description": "Meal diary · 320 px · root unchanged, text 2×",
+        "beforeRevision": "Atlas51 v2",
+        "afterRevision": "Atlas51 final11",
+        "note": "The same complete meal records and totals remain readable at the enlarged narrow size.",
+        "originalBefore": "evidence/v08/atlas-experience-51/phase11-before-nutrition-narrow-body-text2x.png",
+        "originalAfter": "evidence/v08/atlas-experience-51/phase11-after-nutrition-narrow-body-text2x.png",
+        "before": "products/atlas/v08/iteration-51/05-before.png",
+        "after": "products/atlas/v08/iteration-51/05-after.png"
+      },
+      {
+        "id": "atlas-refinement51-06",
+        "label": "Meal diary · 390 × 844",
+        "width": 390,
+        "height": 844,
+        "description": "Meal diary · 390 × 844",
+        "beforeRevision": "Atlas51 v2",
+        "afterRevision": "Atlas51 final11",
+        "note": "The existing tabs and direct creation action share one toolbar; saved content starts earlier.",
+        "originalBefore": "evidence/v08/atlas-experience-51/phase11-before-nutrition-phone.png",
+        "originalAfter": "evidence/v08/atlas-experience-51/phase11-after-nutrition-phone.png",
+        "before": "products/atlas/v08/iteration-51/06-before.png",
+        "after": "products/atlas/v08/iteration-51/06-after.png"
+      },
+      {
+        "id": "atlas-refinement51-07",
+        "label": "Meal diary · 320 × 780",
+        "width": 320,
+        "height": 780,
+        "description": "Meal diary · 320 × 780",
+        "beforeRevision": "Atlas51 v2",
+        "afterRevision": "Atlas51 final11",
+        "note": "Compact navigation retains the four existing destinations, camera, Add and selected date.",
+        "originalBefore": "evidence/v08/atlas-experience-51/phase11-before-nutrition-narrow.png",
+        "originalAfter": "evidence/v08/atlas-experience-51/phase11-after-nutrition-narrow.png",
+        "before": "products/atlas/v08/iteration-51/07-before.png",
+        "after": "products/atlas/v08/iteration-51/07-after.png"
+      },
+      {
+        "id": "atlas-refinement51-08",
+        "label": "Training · 390 × 480",
+        "width": 390,
+        "height": 480,
+        "description": "Training · 390 × 480",
+        "beforeRevision": "Atlas51 v2",
+        "afterRevision": "Atlas51 final11",
+        "note": "The existing recovery and note controls share the command bar while full details stay available.",
+        "originalBefore": "evidence/v08/atlas-experience-51/phase11-before-training-short.png",
+        "originalAfter": "evidence/v08/atlas-experience-51/phase11-after-training-short.png",
+        "before": "products/atlas/v08/iteration-51/08-before.png",
+        "after": "products/atlas/v08/iteration-51/08-after.png"
+      },
       {
         "id": "atlas-refinement44-01",
         "label": "Meal details · desktop",
@@ -2029,53 +2141,32 @@ export const cases = [
     ],
     "capture": "The latest pairs use the same authored synthetic records, viewport and scroll start in the frozen prior and candidate builds. Earlier pairs retain their own versions and capture conditions.",
     "changes": [
-      "The existing daily workout preview now shows every exercise with recorded sets and the next planned dose.",
-      "The completed-workout recovery label remains readable; its secondary summary moves into More actions.",
-      "Workout Save/Cancel share the available width, and the existing reauthentication action no longer competes with a duplicate sync control.",
-      "A ready full native backup now downloads through the existing streamed browser path; an actual fresh-account restore retains all 1,321 records.",
-      "Fully recorded workouts expose Complete workout as the primary action; partial progress remains explicit.",
-      "Long titles expand in place, while the 44 px icon control retains reading width at enlarged text sizes.",
-      "The compact quick-action row keeps each doubled phone label on one line; starting activity closes its menu.",
-      "The original 109-character workout-title card shrinks from 611 to 406 px in the matched desktop comparison.",
-      "A short-title daily draft receives a more compact final composition, with the last actual recovery reading and its date kept together.",
-      "Recording the only current set leaves Add set available; login readiness, offline copy and exercise naming stay consistent.",
-      "The enlarged lesson heading scrolls with the form; usable form height grows from 64 to 289 px at 390 × 420.",
-      "Sleep and recovery information share paired columns while retaining custom order, widths and reset.",
-      "The existing export action names its Strength Level CSV format before download.",
-      "The next weight input moves from y493 to y397 at 320 × 568, above the bottom navigation.",
-      "Completed exercises use an expandable summary; activity timing and ordering use the existing actions.",
-      "Journal tabs, search and filters share the existing toolbar; date controls share the period row and day cards keep their natural height.",
-      "Whole-session Save acknowledges submitted child-set values while preserving genuinely later edits. Reopen and reload retain all three recorded sets.",
-      "Opening a new session clears the previous success feedback. Recovery charts allocate room for readable 14 px axes and actual doubled text.",
-      "The seated-row alias resolves the existing exercise image. Existing stored workouts and the normal service database remain in place."
+      "Add known meal totals directly; retain the existing ingredient calculator.",
+      "Show the first complete meal and Add within 390 × 480.",
+      "Keep enlarged training inputs usable with complete values and notes."
     ],
     "checks": [
-      "Actual integrated source:73/73 focused tests, TypeScript and production build pass.",
-      "Nineteen complete native records,37 resolvable relations, fresh sign-in and empty-account native restore are retained.",
-      "60 matched state captures across five viewports. All 30 enlarged observations complete; 20,500 elements, zero font, line-height, appearance or connection mismatches.",
-      "Native .atlas export retains 1,324 record IDs and all content/relations. The real Save changes one revision and updatedAt; both differences are retained.",
-      "Independent axe: one desktop name mismatch before, zero after. Public Chrome loads the deployed entry and stylesheet with HTTP200.",
-      "Full native source and restored re-export retain all 1,321 IDs, complete data and references; only the new account owner changes.",
-      "Eleven distinct completion, pause, retry, unrelated-activity, watch and planned-set scenarios pass across retained scoped runs.",
-      "Ten final viewport/text cases and 15 full font observations retain all controls; 4,065 HTMLElement measurements have zero font, numeric-line-height or appearance mismatches.",
-      "Final build and typecheck exit0. Actual Chrome receives200 for the deployed app/assets; production backendPID3395932 remains unchanged.",
-      "Twenty normal and individually doubled-text home checks retain short and long original titles.",
-      "Eight dated/current/absent recovery states use actual records and a controlled client date.",
-      "Production build and typecheck pass; frontend deployment preserves the running API process and existing user data.",
-      "Actual 67.5 kg × 6 lesson entry, Save new version and fresh login preserve original prescriptions.",
-      "The complete authored session title, three paragraphs, duration and both sets survive offline work and a fresh visible login.",
-      "The actual CSV retains all 64 original rows; paired-card drag, width changes, Save/reload and reset preserve all 14 blocks.",
-      "The same 52.5 × 12 set, a new 20.5 × 9 set, and an unsaved 22.5 × 7 set survive the recorded real-input, Undo, offline and fresh-login paths.",
-      "The same completed record changes to 115 kg × 4 @8.5; the journal, reopened editor and reload agree on 3/3 and 1,560 kg·reps.",
-      "Offline whole-session Save retains an unfinished 70 kg × 6 row as pending; explicit completion moves the session from 4/12 to 5/12 and survives offline/online reload.",
-      "Daily check-in values 8/3/2 and its note persist. Search, filters and recovery work through desktop, narrow, short and actual doubled-text states.",
-      "Product TypeScript and production build pass; the existing 3001 backend/database and 3015 preview remain."
+      "Final actual integration: TypeScript, production build and 52 affected tests pass; 2 tests skip. Ten broader failures were reproduced in the unchanged baseline and are recorded.",
+      "All 25 final native records retain complete fields and relationships; no final presentation changes write product data.",
+      "First meal moves up 132px; first enlarged training set moves up 152.640625px."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "Meal identity and macro fields are directly available; short enlarged forms recover working space; the just-recorded set remains editable.",
+    "iteration": "Direct meal totals, complete notes, readable active sets and a first useful phone frame.",
     "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
-    "review": "Independent daily41:93.5/100, daily adoption Yes, world-class Yes for its operated Atlas40 task. The original score remains sealed. Independent daily45 is operating the subsequent integrated44 build from an empty account.",
+    "review": "Independent daily61 operated the deployed final11 frontend: 86/100, daily adoption Yes, world-class No. All 16 original native records and 24 resolved relationships survive transfer and whole-browser restart; remaining deductions are recorded in its sealed report.",
     "evidence": [
+      {
+        "label": "Latest sealed independent UI review",
+        "href": "../reviews/v08/daily-cold-61/atlas-ui-verdict-sealed.md"
+      },
+      {
+        "label": "Complete source, original failures and native comparisons",
+        "href": "../reviews/v08/atlas-experience-51/REPORT.md"
+      },
+      {
+        "label": "Actual frontend deployment",
+        "href": "products/atlas/v08/iteration-51/deployment.json"
+      },
       {
         "label": "Atlas44 full inputs, failures and native comparisons",
         "href": "../reviews/v08/atlas-refinement-44/REPORT.md"
@@ -2294,18 +2385,102 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "atlas-refinement44-01",
-      "phone": "atlas-refinement44-03"
+      "desktop": "atlas-refinement51-01",
+      "phone": "atlas-refinement51-02"
     }
   },
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "products/kanso/v08/iteration-42/README.md",
+    "report": "products/kanso/v08/iteration-59/README.md",
     "task": "Find a useful idea. Return exactly where you left it.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "v0.8 iterations1–44; precise actual frontend changes deployed",
+    "afterCommit": "Precisely integrated actual frontend; deployed, original backend retained",
     "views": [
+      {
+        "id": "kanso-refinement59-01",
+        "label": "Reading · 1440 × 1000",
+        "width": 1440,
+        "height": 1000,
+        "description": "Reading · 1440 × 1000",
+        "beforeRevision": "Integrated42",
+        "afterRevision": "Integrated49; retained in59",
+        "note": "Same original full note and viewport. The visual and clipboard refinement preserves complete text and native child-page relationships.",
+        "originalBefore": "evidence/v08/release-integration-49/kanso/native-replay/before-desktop.jpg",
+        "originalAfter": "evidence/v08/release-integration-49/kanso/native-links-roundtrip/final-desktop.jpg",
+        "before": "products/kanso/v08/iteration-59/01-before.jpg",
+        "after": "products/kanso/v08/iteration-59/01-after.jpg"
+      },
+      {
+        "id": "kanso-refinement59-02",
+        "label": "Reading · 320 × 640",
+        "width": 320,
+        "height": 640,
+        "description": "Reading · 320 × 640",
+        "beforeRevision": "Integrated42",
+        "afterRevision": "Integrated49; retained in59",
+        "note": "Same original full note and viewport. The visual and clipboard refinement preserves complete text and native child-page relationships.",
+        "originalBefore": "evidence/v08/release-integration-49/kanso/native-replay/before-320.jpg",
+        "originalAfter": "evidence/v08/release-integration-49/kanso/native-links-roundtrip/final-320.jpg",
+        "before": "products/kanso/v08/iteration-59/02-before.jpg",
+        "after": "products/kanso/v08/iteration-59/02-after.jpg"
+      },
+      {
+        "id": "kanso-refinement59-03",
+        "label": "Reading · 390 × 480",
+        "width": 390,
+        "height": 480,
+        "description": "Reading · 390 × 480",
+        "beforeRevision": "Integrated42",
+        "afterRevision": "Integrated49; retained in59",
+        "note": "Same original full note and viewport. The visual and clipboard refinement preserves complete text and native child-page relationships.",
+        "originalBefore": "evidence/v08/release-integration-49/kanso/native-replay/before-390x480.jpg",
+        "originalAfter": "evidence/v08/release-integration-49/kanso/native-links-roundtrip/final-390x480.jpg",
+        "before": "products/kanso/v08/iteration-59/03-before.jpg",
+        "after": "products/kanso/v08/iteration-59/03-after.jpg"
+      },
+      {
+        "id": "kanso-refinement59-04",
+        "label": "Reading · desktop · text 2×",
+        "width": 1440,
+        "height": 1000,
+        "description": "Reading · desktop · text 2×",
+        "beforeRevision": "Integrated42",
+        "afterRevision": "Integrated49; retained in59",
+        "note": "Same original full note and viewport. The visual and clipboard refinement preserves complete text and native child-page relationships.",
+        "originalBefore": "evidence/v08/release-integration-49/kanso/native-replay/before-desktop-text-200.jpg",
+        "originalAfter": "evidence/v08/release-integration-49/kanso/native-links-roundtrip/final-desktop-text-200.jpg",
+        "before": "products/kanso/v08/iteration-59/04-before.jpg",
+        "after": "products/kanso/v08/iteration-59/04-after.jpg"
+      },
+      {
+        "id": "kanso-refinement59-05",
+        "label": "Note list · deep search",
+        "width": 1440,
+        "height": 1000,
+        "description": "Note list · deep search",
+        "beforeRevision": "Integrated49",
+        "afterRevision": "Integrated59",
+        "note": "Same independent six-note native archive and Éclat query: the excerpt now shows the matching passage. All six native notes and archive entries compare equal.",
+        "originalBefore": "evidence/v08/kanso-refinement-59/native-replay/before-list-deep-search.jpg",
+        "originalAfter": "evidence/v08/kanso-refinement-59/native-replay/after-list-deep-search.jpg",
+        "before": "products/kanso/v08/iteration-59/05-before.jpg",
+        "after": "products/kanso/v08/iteration-59/05-after.jpg"
+      },
+      {
+        "id": "kanso-refinement59-06",
+        "label": "Knowledge desk · deep search",
+        "width": 1440,
+        "height": 1000,
+        "description": "Knowledge desk · deep search",
+        "beforeRevision": "Integrated49",
+        "afterRevision": "Integrated59",
+        "note": "Same independent six-note native archive and Éclat query: the excerpt now shows the matching passage. All six native notes and archive entries compare equal.",
+        "originalBefore": "evidence/v08/kanso-refinement-59/native-replay/before-desk-deep-search.jpg",
+        "originalAfter": "evidence/v08/kanso-refinement-59/native-replay/after-desk-deep-search.jpg",
+        "before": "products/kanso/v08/iteration-59/06-before.jpg",
+        "after": "products/kanso/v08/iteration-59/06-after.jpg"
+      },
       {
         "id": "kanso-refinement42-01",
         "label": "Original canvas · 320 × 640",
@@ -4382,56 +4557,32 @@ export const cases = [
     ],
     "capture": "The latest pairs use the same authored synthetic records, viewport and scroll start in the frozen prior and candidate builds. Earlier pairs retain their own versions and capture conditions.",
     "changes": [
-      "Connected objects retain their native relationships during keyboard and pointer translation, with exact meaningful fields restored by Undo/Redo.",
-      "Native touch resizing, Undo and Redo retain original geometry.",
-      "Tree navigation, splitter and hover text have verified keyboard and contrast behavior.",
-      "One ordered index gives every document, canvas and database a stable place; continuation emphasis remains inside the list.",
-      "The same latest canvas appears 179px earlier on the normal 390px phone view.",
-      "Clipped titles expand in place; short titles retain their compact heading.",
-      "The native drawing strip has 44 px edge controls, and its file menu opens the existing native import chooser.",
-      "Native move, rotation and centered-text-edit history preserve exact stored geometry and complete text.",
-      "Phone overflow and filter controls use the existing rows and remain reachable at short heights.",
-      "At 320 px the original 110-character title shrinks from 350 to 59 px; at doubled text it shrinks from 1,400 to 119 px.",
-      "Complete title reading uses the native field; whole-document Select All and continued title visibility keep writing coherent.",
-      "Recent work, clearer excerpts and larger tree rows make returning to the working note more direct.",
-      "The first unprimed rectangle on a fresh blank board retains its intended 270 × 150 geometry.",
-      "An actual .excalidraw file imports as an editable canvas with original object IDs, geometry and bindings.",
-      "Collapsing the palette retains the selected hand tool; panning and Undo preserve native objects.",
-      "At 1024 × 768 with doubled text, working canvas height grows from 319.91 to 497.91 px.",
-      "The drawing toolbar owns horizontal scrolling; the native canvas remains at x0.",
-      "At 390 × 420 and doubled text, the tool band shrinks from 82 to 58 px.",
-      "Default sticky text uses readable ink: light-theme contrast 2.07:1 → 8.04:1.",
-      "Existing authored colors, fonts, backgrounds and native geometry remain unchanged.",
-      "Research mode removes the native hint that covered annotations at doubled text."
+      "Read and edit complete prose on one continuous surface.",
+      "Preserve literal text and real child-page destinations through native and ordinary HTML paste.",
+      "Show deep search matches and create notes in the visible scope or configured default."
     ],
     "checks": [
-      "Actual merged TypeScript/Vite build passes with concurrent source retained.",
-      "Three complete original plain-text inputs and a newly authored note survive actual external copy and reload; all24 original note payloads remain equal.",
-      "Six fresh native imports/reloads/new-context downloads retain every document field; the original importer normalization is separately recorded.",
-      "Nine final axe observations have zero violations; complete true-2× measurements preserve fonts, numeric line heights and native appearance.",
-      "The actual source build matches the frozen candidate entry; the deployed origin serves the new assets.",
-      "Forty strict before/after pairs preserve the same initial synthetic workspace and compare eighty actual captures.",
-      "Forty complete text observations include HTML and retain exact requested font sizes and numeric line heights with unchanged native appearance.",
-      "Native move, rotation, editing, keyboard and touch Undo/Redo retain eleven elements, full text, geometry, IDs and bindings.",
-      "Fresh empty-workspace native import, reload and a new phone context retain complete meaningful fields.",
-      "Merged actual source passes TypeScript and Vite; all 15 origin assets return 200 while the existing production container and backend remain running.",
-      "Twenty native title-reading traces preserve the full original title and document content.",
-      "Actual native files and fresh imports preserve note text, canvas objects, geometry, IDs and bindings.",
-      "Mobile two-contact canvas operations retain native interaction; merged production build passes and frontend deployment keeps the existing container and data mounts.",
-      "Fresh direct-first drawing is exercised with both paced and ordinary real pointer input.",
-      "Five-object native scene import retains original text and bindings; native movement and Undo preserve meaningful geometry.",
-      "At 390 × 420 with doubled text, native zoom and pan expose both complete text objects and preserve the native download.",
-      "Actual enlarged-text entry, native object movement, download, fresh native import and a 680 × 290 PNG are retained. A short-screen edit reopens with seven native objects.",
-      "Actual 24-element native comparison: only the legacy default text color changes.",
-      "Earlier recorded creation, Undo, save/reload and 110% camera replay remain attached to their original fixture; review 22 records the new-blank-board first-stroke defect.",
-      "390 × 640, 320 × 568 and 390 × 420 with independently doubled text.",
-      "Normal port 4310 frontend deployed; existing backend, environment and data mount retained."
+      "The actual two-file refinement builds successfully and its reviewed source matches the integrated source. The existing container and backend remain running.",
+      "Six original notes, nine versions and all other archive entries compare equal; only export time and source origin change.",
+      "Matched replay reproduces the old implicit parent and confirms both the new visible control and keyboard shortcut create an independent note."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "Plain-text paste and external copy preserve complete authored characters and blank lines; the existing mobile canvas toolbar exposes its useful controls.",
+    "iteration": "Comfortable continuous reading, exact native and HTML clipboard, matching search excerpts and explicit note destinations.",
     "method": "Earlier opening-time study: the original baseline and its compared production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
-    "review": "Independent daily45 operates the integrated42 build from an empty workspace:86/100, daily adoption Yes, world-class No. All four authored notes, both link records and every native canvas element field survive complete browser restart and native transfer. Remaining editing/navigation/reading deductions remain sealed. Earlier daily41:89.5/100 is retained with its original input.",
+    "review": "Independent daily61 operated integrated59: 88/100, daily adoption Yes, world-class No. Complete authored notes, notebook identities, tags and internal links survive native transfer and whole-browser restart; remaining deductions are recorded in its sealed report.",
     "evidence": [
+      {
+        "label": "Latest sealed independent UI review",
+        "href": "../reviews/v08/daily-cold-61/kanso-ui-verdict-sealed.md"
+      },
+      {
+        "label": "Complete source, original failures and native comparisons",
+        "href": "../reviews/v08/kanso-refinement-59/REPORT.md"
+      },
+      {
+        "label": "Actual frontend deployment",
+        "href": "products/kanso/v08/iteration-59/deployment.json"
+      },
       {
         "label": "Kanso42 full inputs, failures and native comparisons",
         "href": "../reviews/v08/kanso-refinement-42/implementation-report.md"
@@ -4642,8 +4793,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "kanso-refinement40-01",
-      "phone": "kanso-refinement42-01"
+      "desktop": "kanso-refinement59-01",
+      "phone": "kanso-refinement59-03"
     }
   },
   {
