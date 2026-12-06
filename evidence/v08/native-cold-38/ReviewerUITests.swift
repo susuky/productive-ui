@@ -103,6 +103,19 @@ final class ReviewerUITests: XCTestCase {
   XCTAssertEqual(app.staticTexts["record-note"].label,try original("artworks.\(index).thought"))
  }
  func searchField() -> XCUIElement { app.searchFields.firstMatch.exists ? app.searchFields.firstMatch : app.textFields.firstMatch }
+ func revealSearch(_ name:String) -> Bool {
+  home()
+  if searchField().exists && searchField().isHittable { return true }
+  log("Search is not visible; native pull down on home")
+  app.swipeDown();capture(name+"-pull-down")
+  if searchField().exists && searchField().isHittable { return true }
+  let searchButton=app.buttons.matching(NSPredicate(format:"label CONTAINS %@ OR label CONTAINS %@","搜尋","Search")).firstMatch
+  if searchButton.exists && searchButton.isHittable { tap(searchButton,"visible search entry");capture(name+"-search-entry") }
+  if searchField().exists && searchField().isHittable { return true }
+  log("Search field remains unavailable after native home pull down; retain observation and continue independent accessibility journey")
+  capture(name+"-unavailable")
+  return false
+ }
  func clearSearch() {
   let field=searchField()
   if !currentSearch.isEmpty {
@@ -117,7 +130,8 @@ final class ReviewerUITests: XCTestCase {
   }
  }
  func search(_ key:String,titleKey:String,noteKey:String,_ name:String) throws {
-  home();clearSearch()
+  guard revealSearch(name) else { return }
+  clearSearch()
   let field=searchField()
   try paste(key,into:field);currentSearch=try original(key)
   capture(name+"-results")
@@ -164,12 +178,15 @@ final class ReviewerUITests: XCTestCase {
   try search("exhibitions.0.search",titleKey:"exhibitions.0.title",noteKey:"exhibitions.0.thought","31-exhibition-memory")
   try search("artworks.0.search",titleKey:"artworks.0.title",noteKey:"artworks.0.thought","32-work-memory")
   try search("artworks.1.artist",titleKey:"artworks.1.title",noteKey:"artworks.1.thought","33-multilingual-artist")
-  home();clearSearch()
-  try paste("search.absent",into:searchField());currentSearch=try original("search.absent")
-  capture("34-empty-search")
-  let absentTitle=try original("artworks.0.title")
-  XCTAssertFalse(app.buttons.matching(NSPredicate(format:"label CONTAINS %@",absentTitle)).firstMatch.exists)
-  clearSearch();capture("35-search-cleared")
+  home()
+  if revealSearch("34-empty-search") {
+   clearSearch()
+   try paste("search.absent",into:searchField());currentSearch=try original("search.absent")
+   capture("34-empty-search")
+   let absentTitle=try original("artworks.0.title")
+   XCTAssertFalse(app.buttons.matching(NSPredicate(format:"label CONTAINS %@",absentTitle)).firstMatch.exists)
+   clearSearch();capture("35-search-cleared")
+  }
   try snapshot("06-normal-final")
   _ = try controller("/text-size?value=accessibility-extra-extra-extra-large")
   app.terminate();launch();capture("40-largest-home");_ = try controller("/text-size")

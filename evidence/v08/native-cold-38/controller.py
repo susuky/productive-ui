@@ -89,11 +89,11 @@ class Handler(BaseHTTPRequestHandler):
                 mode = q.get("mode", ["status"])[0]
                 if mode == "offline":
                     rules = OUT / "offline-rules.txt"
-                    rules.write_text("block drop out quick on ! lo0 all\\n")
+                    rules.write_text("block drop out quick on ! lo0 all" + chr(10))
                     loaded = command(["sudo", "-n", "pfctl", "-a", "com.apple/native-cold-38", "-f", str(rules)])
                     enabled = command(["sudo", "-n", "pfctl", "-E"])
-                    match = re.search(r"Token\\s*:\\s*(\\d+)", enabled["stderr"] + enabled["stdout"])
-                    OFFLINE_TOKEN = match.group(1) if match else None
+                    token_lines = (enabled["stderr"] + enabled["stdout"]).splitlines()
+                    OFFLINE_TOKEN = next((line.split(":", 1)[1].strip() for line in token_lines if line.strip().startswith("Token") and ":" in line), None)
                     event("offline-enabled", loaded=loaded, enabled=enabled, token=OFFLINE_TOKEN)
                 elif mode == "online":
                     cleared = command(["sudo", "-n", "pfctl", "-a", "com.apple/native-cold-38", "-F", "rules"])
