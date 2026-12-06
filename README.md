@@ -48,10 +48,10 @@ The refined queue passes the unchanged **11/11** shared task evaluator. At 390 p
 
 | Product | Current implemented gain | Inspect |
 | --- | --- | --- |
-| Training Atlas | Iteration 30 is deployed: every exercise appears in the workout sheet, enlarged recovery text stays readable, and note actions fit the dialog. Native export retains all 1,324 original records and complete content. | [Matched views, native fields and deployment](docs/reviews/v08/atlas-finish-30/report.md) |
+| Training Atlas | Iteration33 is deployed: one primary start, saved meals in the first phone frame, and durable native set Undo. Complete IDs, content and relationships survive sync and a fresh login. | [Matched views, native fields and deployment](docs/cases/products/atlas/v08/iteration-33/README.md) |
 | Kanso | The latest frontend is deployed: notes, canvases and databases share one ordered index; connected shapes preserve their relationships through movement and Undo. Six fresh native transfers retain every document field. | [Native operations, original failures and delivery](docs/reviews/v08/kanso-native-30/report.md) |
 | Squoosh | A transparent PNG opens as lossless WebP and downloads at 7,544 bytes with its complete alpha plane preserved. Explicit codec preferences take precedence. Earlier control, stale-download and recovery checks remain available. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 329 matched views](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 336 matched views](https://susuky.github.io/productive-ui/cases/) |
 
 The records include source changes, real browser actions, failed probes, downloads where relevant and the exact comparison conditions. Atlas and Kanso use fictional accounts for public evidence; their normal deployments retain the existing user data.
 
@@ -89,7 +89,7 @@ Fresh reviewers operate the result before reading its implementation rationale. 
 
 [Read the complete review register](docs/reviews/v08/README.md)
 
-The [release31 follow-up](docs/arena/release31/README.md) records new generation separately from feedback-informed repairs and replays all original outputs with the same corrected evaluator.
+The [three release31 independent generations](docs/arena/release31/README.md) score10/11,11/11 and11/11 on their first outputs. Trial1’s feedback-informed repair is recorded separately at11/11. Every original completed output was replayed with the same evaluator; original scores and visual judgments remain.
 
 ## Discoverability
 

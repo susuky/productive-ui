@@ -1,6 +1,37 @@
 # v0.8 review and iteration record
 
-## Latest frozen observations: ordinary 32; daily 32; native 22; mature/photo 20
+## Latest frozen observations: ordinary34; daily32; native22; mature/photo20
+
+| Product and version operated | Score | Adoption | World-class in the operated task |
+|---|---:|---|---|
+| [Coffee15](ordinary-cold-34/phase1-sealed.md) | 98/100 | Yes | Yes |
+| [Gear12](ordinary-cold-34/phase1-sealed.md) | 100/100 | Yes | Yes |
+| [Pottery10](ordinary-cold-34/phase1-sealed.md) | 88/100 | Conditional | No |
+| [Stillwork30](ordinary-cold-34/phase1-sealed.md) | 88/100 | Conditional | No |
+| [Training Atlas30](daily-cold-32/atlas-phase1-sealed.md) | 91/100 | Yes | No |
+| [Kanso30](daily-cold-32/kanso-phase1-sealed.md) | 94/100 | Yes | Yes |
+| [Afterlight refinement1](native-cold-22/phase-1.md) | 97/100 | Yes | Yes |
+| [Squoosh13](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+| [Architecture diagram4](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+| [Photography1](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
+
+Ordinary34 saved its own rubric before operating the four frozen products, authored its own complete multilingual records, performed native exports/imports and sealed phase1 before reading the skill or implementation. Its declared world-class threshold is92. [Original rubric](ordinary-cold-34/rubric.md), [sealed scores](ordinary-cold-34/phase1-scores.json), original attempts and full native comparisons remain available.
+
+The assigned Pottery task explicitly includes recording attendance. In this build, attendance remains prose in notes. Its other deduction concerns title dominance on a short phone at true2× text. Coffee's two-point deduction also concerns that enlarged hierarchy. Stillwork loses its reading position on an area switch and independent reload. Every operated product retains complete native values, IDs and relationships through export and fresh import. Gear12 meets every criterion in this review.
+
+### Implemented after the frozen observations
+
+- [Atlas33 is deployed](../../cases/products/atlas/v08/iteration-33/README.md): one empty-account start, first-frame meal visibility, Save adjacent to sparse working content, and durable native set Undo. The builder's eight complete native records and root's independently authored four-record integrated-source replay retain all IDs, content and relationships after sync and fresh sign-in. The same integrated frontend is observed on the actual public service.
+- [Ordinary refinement33](ordinary-refinement-33/implementation.md) delivers Coffee15, Gear12 and Stillwork30. The exact768×768 reply composer is exercised with Send visible; full native comparisons and genuine doubled-text records are retained.
+- [Stillwork31](stillwork-refinement-31/implementation.md) repairs the newly observed reading and editing continuity. Reading2100→2100, caret ranges, writing scroll and complete drafts survive both area switches and reload on desktop and a short phone with true2× text. The integrated required gate exposed a multi-tab page-exit overwrite; [Stillwork32](stillwork-refinement-32/report.md) fixes it. Complete native fields survive an older-tab reload and fresh third-page read, preview2100→2100 survives reload, and the current23/23 gate passes. Canonical Workspace now uses32. These implementations have no new independent score at this checkpoint.
+- [Three new independent release31 outputs](../../arena/release31/README.md) score10/11,11/11 and11/11. Trial1's feedback-informed repair remains separate at11/11. The original33 attempts,30 outputs,3 unavailable Stitch dependencies and original visual fifth-of-ten judgment remain unchanged.
+- The [six-product catalogue](../../cases/index.html) now contains336 paired views, including seven Atlas33 pairs. Earlier captures and judgments remain attached to their original versions.
+
+### Sealed package judgment:84/100
+
+[Ordinary34 phase2](ordinary-cold-34/phase2-sealed.md) assesses the immutable R33 skill and nine primary repositories after sealing its UI judgments. It selects Productive UI as the daily default, answers **No** to removing all nine alternatives, and gives a conditional novice world-class verdict. It would remove the separate Modern Web Guidance instruction package while retaining its routed CLI, and remove Jakub's overlapping ordinary design-engineering package. It retains seven specialist alternatives for Stitch workflows, branded media/themes, integrated source acceptance and edit hooks, searchable style/stack breadth, additional diagram models and broader Apple coverage. Its scores are24/25 task reasoning,22/25 reliability,23/25 sustained evolution and15/25 replacement breadth. The fresh second-gain autonomous proof remains an explicit evidence gap. [Complete sealed scores and replacement decisions](ordinary-cold-34/phase2-scores.json).
+
+## Historical frozen observations: ordinary32; daily32; native22; mature/photo20
 
 | Product and version operated | Score | Adoption | World-class in the operated task |
 |---|---:|---|---|

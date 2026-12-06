@@ -1,0 +1,30 @@
+--- before32/scripts/verify-demo.mjs
++++ after32/scripts/verify-demo.mjs
+@@ -449,7 +449,8 @@
+         await page.getByLabel('Document actions', {exact:true}).click();
+         await page.locator('#save-note').click();
+         await page.reload();
+-        await page.locator('[data-note="1"]').click();
++        await visible(page,'#note-title');
++        assert.equal(await page.locator('[data-note="1"]').isVisible(),false,'Reload retains the open phone document');
+         assert.equal(await page.locator('#note-title').inputValue(),title);
+         await page.setViewportSize({width:390,height:640});
+         await noOverflow(page);
+@@ -626,7 +627,8 @@
+       await page.locator('#note-title').press('Control+s');
+       await textIncludes(page,'#save-state','Saved');
+       await page.reload({waitUntil:'load'});
+-      await page.locator('[data-note="1"]').click();
++      await visible(page,'#note-title');
++      assert.equal(await page.locator('[data-note="1"]').isVisible(),false,'Reload retains the open phone document');
+       assert.equal(await page.locator('#note-title').inputValue(),'Renamed through the keyboard');
+     }finally{await context.close();}
+   });
+@@ -657,6 +659,7 @@
+       const workspace=await context.newPage();
+       await workspace.goto(new URL(await page.locator('#open-demo').getAttribute('href'),baseURL).href,{waitUntil:'load'});
+       await workspace.locator('.app-shell').waitFor();
++      if(!(await workspace.locator('.demo-options>summary').isVisible()))await workspace.locator('#back-notes').click();
+       await workspace.locator('.demo-options>summary').click();
+       await workspace.locator('#reset-data').click();
+       assert.equal(await workspace.locator('[data-note]').count(),1);

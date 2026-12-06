@@ -245,7 +245,10 @@ $('#noteForm').addEventListener('submit',e=>{
  const record={...values,id:existing?.id||'cup-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),sample:false,archived:existing?.archived||false};
  const next=existing?notes.map(n=>n.id===existing.id?record:n):[record,...notes];
  try{
-  persist(next);clearCurrentDraft();$('#noteDialog').close();navigate({note:record.id},{push:true});notify('這杯已儲存在此裝置。');focusDetail();
+  persist(next);clearCurrentDraft();navigate({note:record.id},{push:true});
+  opener=existing?$('[data-edit="'+CSS.escape(record.id)+'"]'):$('.detail-title');
+  $('#noteDialog').close();notify('這杯已儲存在此裝置。');
+  if(!existing)focusDetail();
  }catch{
   $('#formStatus').hidden=false;$('#formStatus').textContent='沒有儲存成功：此瀏覽器目前無法寫入筆記。內容已留在表單，請重試。';
   $('#saveNote').innerHTML='重試儲存 '+icon('check');$('#saveNote').setAttribute('aria-label','重試儲存');$('#saveNote').focus({preventScroll:true});

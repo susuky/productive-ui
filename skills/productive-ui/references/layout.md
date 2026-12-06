@@ -33,6 +33,8 @@ For every permanent horizontal band, ask what decision it enables.
 Merge bands with the same purpose.
 Remove standalone rows for duplicate buttons, repeated navigation, and decorative summaries.
 
+Compose the empty account, first saved object and populated workspace deliberately. Use one primary creation entry. On a short phone, put the first real result ahead of repeated headings, zero-value summaries and secondary utilities. In a sparse form, keep Save beside the completed work instead of stretching the container to a distant footer. Compare the first usable frame and the next actual action with the same content and text size.
+
 Preserve the primary content's scrolling.
 Use independent pane scrolling only when the panes support different simultaneous tasks.
 Keep a visible relationship between a selected list item and its detail pane. A contextual outline earns a pane when it contains destinations. Release that space for plain content, and restore the outline when headings return; keep creation and the true empty state reachable.

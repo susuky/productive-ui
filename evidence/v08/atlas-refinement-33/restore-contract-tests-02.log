@@ -1,0 +1,31 @@
+(node:2091581) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ set delete and explicit restore use the existing outbox, survive sync, and retain native identity and all data (62.278265ms)
+✔ failed set restore keeps the existing tombstone and outbox; retry restores the same row (17.517305ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 973.526888
+
+✖ failing tests:
+
+test at tests/set-restore.test.ts:11:1
+✖ set delete and explicit restore use the existing outbox, survive sync, and retain native identity and all data (62.278265ms)
+  AssertionError [ERR_ASSERTION]: {"error":"INVALID_REQUEST","message":"請檢查輸入資料的格式與範圍。"}
+  
+  400 !== 200
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-refinement-33/backend-candidate/tests/set-restore.test.ts:32:16)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

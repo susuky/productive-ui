@@ -1,0 +1,5 @@
+Engineer → find blocked release → assign and save → return to preserved queue. Desktop 1440×900, phone 390×640. Preserve all eight records and original CSV schema and scope.
+
+Visual thesis: release records form a precise ledger, dark selection anchors a light contextual workbench, and semantic amber highlights blockers. Original system type remains, now with stronger object hierarchy. Compare the balanced workbench against a wide dense ledger variant. Fix observed missing persistence and incorrect blocked-record undo. Phone detail becomes a single-pane destination with an explicit Queue return.
+
+Rendered the balanced workbench and a wider, denser ledger using identical original content. Chose the balanced workbench for a larger active deployment title and a more immediate assignment control; adopted tighter row spacing so all eight records fit the desktop working surface. Inspected desktop and phone queue/detail screenshots and 200% text. Actual browser actions and accessibility outputs are in verification.json.

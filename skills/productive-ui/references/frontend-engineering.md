@@ -16,7 +16,7 @@ For a new app, choose the simplest supported runtime that serves its actual inte
 | Open menu, hover, temporary focus | Local component | Clear when its owning interaction ends |
 | Density, pane width, preference | Existing preference store | Use its intended lifetime and failure behavior |
 
-Compute filtered lists, totals, and selected records from their source. Keep a selected ID stable when sorting or refreshing. For browser history, push a meaningful destination; replace repeated edits within the same location, such as typing a query. Exercise entry URL, Back, Forward, and reload. Use the router's API so its state stays synchronized. See [History API behavior](https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API).
+Compute filtered lists, totals, and selected records from their source. Keep a selected ID stable when sorting or refreshing. Resolve an editable detail against the active result set so a filtered-out record cannot remain as an unrelated editor. Keep its draft keyed by the original ID. Replay: edit without saving, enter a query with no match, clear it, resume the same draft, save and reload. For browser history, push a meaningful destination; replace repeated edits within the same location, such as typing a query. Exercise entry URL, Back, Forward, and reload. Use the router's API so its state stays synchronized. See [History API behavior](https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API).
 
 Keep a component boundary around a meaningful behavior: a form owns its draft and field errors; a record pane owns selection-dependent content; a reusable control owns focus behavior. Extract repeated behavior or independently changing regions. Keep a one-off arrangement local.
 
@@ -33,6 +33,9 @@ Keep useful previous content during refresh when its identity remains clear. On 
 Tie generated output to the current input and settings. Mark the existing output action pending as soon as the person changes a parameter, including the debounce interval before computation begins. Re-enable Download or Apply when the accepted result belongs to those visible settings. Keep a previous preview useful while identifying its updating state. Replay a parameter edit followed immediately by Download, then another edit during computation; inspect the actual resulting file. A successful replacement should clear the transient error from the failed input it supersedes.
 
 ## Tie saving to the storage boundary
+
+Use the existing deletion and restoration protocol for Undo. A locally restored row must retain its original ID, content and relationships through the actual persistence boundary. For a synchronized product, exercise deletion, Undo, accepted synchronization and a fresh login with no copied browser state; inspect the complete native record. Follow a rejected restore through the existing validation, transaction and outbox path and repair that transition. Keep ordinary writes to deleted records subject to their established rules.
+
 
 For an offline-capable flow, exercise the first write after a fresh online entry, before any earlier save has warmed its dependencies. The local write path and its required validation must be available offline. If a cached first-use dependency fails to load, clear that rejected attempt so reconnecting and Retry can recover through the normal path. Confirm the locally saved record survives reload and later synchronization.
 

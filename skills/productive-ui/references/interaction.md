@@ -22,12 +22,14 @@ Measure completion through returning to useful work. A successful save should le
 
 Use native elements for buttons, links, inputs, and selection controls.
 Preserve the expected Tab order and a visible focus indicator.
-Return focus to the opener when a dialog closes.
+Return focus to the opener when a dialog closes. After editing and saving a record, return to that record's current control; resolve it after rendering by its stable identity.
 Make Escape close dismissible overlays without discarding a draft unexpectedly.
 
 Treat focus as part of the state transition. When the activated control becomes disabled, hidden, or removed, place focus on a useful surviving control or the updated content after rendering. Keep it inside an open modal. After Undo recreates an item, resolve its current control by the item's identity rather than retaining a detached DOM node.
 
 For example, advancing to the last saved book can disable Next: move focus to Previous or the current book heading. Removing and undoing the book should leave a useful saved-book action focused. Exercise both endpoints and remove/undo with the keyboard; inspect focus after rendering and native dialog close events have settled.
+
+For a reading/editing switch, preserve the document draft, caret and useful reading anchor. Transfer focus to the visible destination and stop an unfinished scroll animation from the previous mode. Replay several switches, type immediately, and test the beginning and end of a long document. Keep a frequent mode switch in the existing document controls.
 
 Protect native editing shortcuts.
 Support undo and redo where the product's editor supports them.
