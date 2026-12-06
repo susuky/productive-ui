@@ -1,0 +1,120 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /tmp/afterlight-native-refinement40.bfGxwD/Afterlight-source/project/Afterlight.xcodeproj -scheme Afterlight -destination "platform=iOS Simulator,id=BDA346E4-F433-41D3-9626-6F4100C66B20" -derivedDataPath /tmp/afterlight-native-refinement40.bfGxwD/build -parallel-testing-enabled NO "-only-testing:AfterlightUITests/NativeRefinementUITests/testJourney" -test-timeouts-enabled YES -default-test-execution-time-allowance 1500 -maximum-test-execution-time-allowance 1800 -resultBundlePath /Users/runner/work/productive-ui/productive-ui/.artifacts/native-refinement-40/after/Review.xcresult CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=YES
+
+Build settings from command line:
+    ARCHS = arm64
+    CODE_SIGNING_ALLOWED = NO
+    ONLY_ACTIVE_ARCH = YES
+
+Writing result bundle at path:
+	/Users/runner/work/productive-ui/productive-ui/.artifacts/native-refinement-40/after/Review.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:BDA346E4-F433-41D3-9626-6F4100C66B20, OS:26.5, name:AfterlightRefinement40-after }
+{ platform:iOS Simulator, arch:x86_64, id:BDA346E4-F433-41D3-9626-6F4100C66B20, OS:26.5, name:AfterlightRefinement40-after }
+2026-12-06 04:25:24.802929+0000 AfterlightUITests-Runner[13398:43832] [Default] Running tests...
+objc[13398]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1062f8310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1063a0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-06 04:25:30.687.
+Test Suite 'AfterlightUITests.xctest' started at 2026-12-06 04:25:30.689.
+Test Suite 'NativeRefinementUITests' started at 2026-12-06 04:25:30.690.
+Test Case '-[AfterlightUITests.NativeRefinementUITests testJourney]' started.
+    t =     0.00s Start Test at 2026-12-06 04:25:30.694
+    t =     0.59s Set Up
+    t =     0.59s Open com.productiveui.afterlight
+    t =     0.59s     Launch com.productiveui.afterlight
+2026-12-06 04:25:32.567 xcodebuild[11631:39293] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-06 04:25:32.567 xcodebuild[11631:39293] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.87s         Setting up automation session
+    t =     5.44s         Wait for com.productiveui.afterlight to idle
+NR40_ACTION: Capture 01-initial
+    t =     8.16s Find the Target Application 'com.productiveui.afterlight'
+    t =     8.37s Added attachment named '01-initial'
+    t =     8.37s Requesting snapshot of accessibility hierarchy for app with pid 14005
+    t =     8.49s Requesting snapshot of accessibility hierarchy for app with pid 14005
+    t =     8.51s Added attachment named '01-initial-hierarchy'
+    t =     8.51s Checking existence of `"record-note" Any`
+    t =     8.57s Checking existence of `"note-field" Any`
+    t =     8.64s Checking existence of `"title-field" Any`
+    t =     8.70s Checking existence of `"place-field" Any`
+    t =     8.75s Checking existence of `"details-toggle" Any`
+    t =     8.82s Checking existence of `"write-note" Any`
+    t =     8.87s Checking existence of `"save-record" Any`
+    t =     8.92s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "visit-row-"'
+    t =     8.94s Find the Target Application 'com.productiveui.afterlight'
+    t =     8.96s Find the Target Application 'com.productiveui.afterlight'
+    t =     8.97s Added attachment named '01-initial-geometry'
+2026-12-06 04:25:39.667706+0000 AfterlightUITests-Runner[13398:43832] [CFNetwork Performance Diagnostic] __delegate_identifier__:Performance Diagnostics__:::____message__:Synchronous URL loading of http://127.0.0.1:8766/text-size should not occur on this application's main thread as it may lead to UI unresponsiveness. Please switch to an asynchronous networking API such as URLSession.
+NR40_ACTION: Controller /text-size -> {"argv": ["xcrun", "simctl", "ui", "BDA346E4-F433-41D3-9626-6F4100C66B20", "content_size"], "exit_code": 0, "stdout": "large\n", "stderr": ""}
+    t =    12.55s Checking existence of `"BackButton" Button`
+    t =    13.54s Waiting 5.0s for "add-visit" Button to exist
+    t =    14.55s     Checking `Expect predicate `existsNoRetry == 1` for object "add-visit" Button`
+    t =    14.55s         Checking existence of `"add-visit" Button`
+NR40_ACTION: Tap new exhibition 0
+    t =    14.58s Tap "add-visit" Button
+    t =    14.58s     Wait for com.productiveui.afterlight to idle
+    t =    14.58s     Find the "add-visit" Button
+    t =    14.61s     Check for interrupting elements affecting "add-visit" Button
+    t =    14.68s     Synthesize event
+    t =    15.12s     Wait for com.productiveui.afterlight to idle
+NR40_ACTION: Capture visit-0-form
+    t =    15.79s Find the Target Application 'com.productiveui.afterlight'
+    t =    16.19s Added attachment named 'visit-0-form'
+    t =    16.19s Requesting snapshot of accessibility hierarchy for app with pid 14005
+    t =    16.44s Requesting snapshot of accessibility hierarchy for app with pid 14005
+    t =    16.51s Added attachment named 'visit-0-form-hierarchy'
+    t =    16.51s Checking existence of `"record-note" Any`
+    t =    16.89s Checking existence of `"note-field" Any`
+    t =    17.54s Find the "note-field" Any
+    t =    19.08s Find the "note-field" TextView
+    t =    19.72s Find the "note-field" TextView
+    t =    20.53s Find the "note-field" TextView
+    t =    21.85s Checking existence of `"title-field" Any`
+    t =    23.16s Find the "title-field" Any
+    t =    26.20s Find the "title-field" TextField
+    t =    26.52s Find the "title-field" TextField
+    t =    27.27s Find the "title-field" TextField
+    t =    28.06s Checking existence of `"place-field" Any`
+    t =    28.82s Find the "place-field" Any
+    t =    29.98s Find the "place-field" TextField
+    t =    30.70s Find the "place-field" TextField
+    t =    31.37s Find the "place-field" TextField
+    t =    32.09s Checking existence of `"details-toggle" Any`
+    t =    32.33s Find the "details-toggle" Any
+    t =    32.44s Find the "details-toggle" Other
+    t =    32.54s Find the "details-toggle" Other
+    t =    32.69s Find the "details-toggle" Other
+    t =    32.92s Checking existence of `"write-note" Any`
+    t =    33.28s Checking existence of `"save-record" Any`
+    t =    33.36s Find the "save-record" Any
+    t =    33.44s Find the "save-record" Other
+    t =    33.52s Find the "save-record" Other
+    t =    33.62s Find the "save-record" Other
+    t =    33.77s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "visit-row-"'
+    t =    33.82s Find the Target Application 'com.productiveui.afterlight'
+    t =    33.87s Find the Target Application 'com.productiveui.afterlight'
+    t =    33.91s Added attachment named 'visit-0-form-geometry'
+2026-12-06 04:26:04.601322+0000 AfterlightUITests-Runner[13398:43832] [CFNetwork Performance Diagnostic] __delegate_identifier__:Performance Diagnostics__:::____message__:Synchronous URL loading of http://127.0.0.1:8766/clipboard?key=exhibitions.0.title should not occur on this application's main thread as it may lead to UI unresponsiveness. Please switch to an asynchronous networking API such as URLSession.
+/tmp/afterlight-native-refinement40.bfGxwD/Afterlight-source/tests/AfterlightUITests.swift:10: error: -[AfterlightUITests.NativeRefinementUITests testJourney] : failed: caught error: "Error Domain=NSCocoaErrorDomain Code=256 "The file “clipboard” couldn’t be opened." UserInfo={NSURL=http://127.0.0.1:8766/clipboard?key=exhibitions.0.title}"
+    t =    38.79s Tear Down
+    t =    38.79s     Added attachment named 'complete-actions'
+Test Case '-[AfterlightUITests.NativeRefinementUITests testJourney]' failed (39.373 seconds).
+Test Suite 'NativeRefinementUITests' failed at 2026-12-06 04:26:10.067.
+	 Executed 1 test, with 1 failure (1 unexpected) in 39.373 (39.377) seconds
+Test Suite 'AfterlightUITests.xctest' failed at 2026-12-06 04:26:10.067.
+	 Executed 1 test, with 1 failure (1 unexpected) in 39.373 (39.378) seconds
+Test Suite 'Selected tests' failed at 2026-12-06 04:26:10.068.
+	 Executed 1 test, with 1 failure (1 unexpected) in 39.373 (39.380) seconds
+2026-12-06 04:26:48.786 xcodebuild[11631:39293] [MT] IDETestOperationsObserverDebug: 92.333 elapsed -- Testing started completed.
+2026-12-06 04:26:48.787 xcodebuild[11631:39293] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-06 04:26:48.787 xcodebuild[11631:39293] [MT] IDETestOperationsObserverDebug: 92.333 sec, +92.333 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/productive-ui/productive-ui/.artifacts/native-refinement-40/after/Review.xcresult
+
+Failing tests:
+	NativeRefinementUITests.testJourney()
+
+** TEST EXECUTE FAILED **
+
+Testing started
