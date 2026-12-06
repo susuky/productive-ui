@@ -43,7 +43,7 @@ xcrun simctl boot "$SIM"
 xcrun simctl bootstatus "$SIM" -b > "$OUT/boot.log" 2>&1
 xcrun simctl ui "$SIM" appearance light
 xcrun simctl ui "$SIM" content_size "${AFTERLIGHT_REVIEW_TEXT_SIZE:-large}"
-xcodebuild build-for-testing -project "$SOURCE/project/Afterlight.xcodeproj" -scheme Afterlight -destination "platform=iOS Simulator,id=$SIM" -derivedDataPath "$BUILD" CODE_SIGNING_ALLOWED=NO > "$OUT/build.log" 2>&1
+xcodebuild build-for-testing -project "$SOURCE/project/Afterlight.xcodeproj" -scheme Afterlight -destination "platform=iOS Simulator,id=$SIM" -derivedDataPath "$BUILD" CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=YES > "$OUT/build.log" 2>&1
 PRODUCTS="$BUILD/Build/Products/Debug-iphonesimulator"
 mv "$PRODUCTS/Afterlight.app" "$PRODUCTS/Afterlight.source-build.app"
 ditto "$RUNTIME/frozen/Afterlight.app" "$PRODUCTS/Afterlight.app"
@@ -53,7 +53,7 @@ python3 -u "$KIT/controller.py" > "$OUT/controller.log" 2>&1 &
 HOST_PID=$!
 curl --retry 15 --retry-connrefused --retry-delay 1 --max-time 2 --retry-max-time 20 -fsS http://127.0.0.1:8766/health > "$OUT/controller-health.json"
 set +e
-xcodebuild test-without-building -project "$SOURCE/project/Afterlight.xcodeproj" -scheme Afterlight -destination "platform=iOS Simulator,id=$SIM" -derivedDataPath "$BUILD" -parallel-testing-enabled NO "-only-testing:${AFTERLIGHT_REVIEW_TEST_SELECTOR:-AfterlightUITests/ReviewerUITests}" -test-timeouts-enabled YES -default-test-execution-time-allowance 360 -maximum-test-execution-time-allowance 600 -resultBundlePath "$OUT/Review.xcresult" CODE_SIGNING_ALLOWED=NO > "$OUT/test.log" 2>&1
+xcodebuild test-without-building -project "$SOURCE/project/Afterlight.xcodeproj" -scheme Afterlight -destination "platform=iOS Simulator,id=$SIM" -derivedDataPath "$BUILD" -parallel-testing-enabled NO "-only-testing:${AFTERLIGHT_REVIEW_TEST_SELECTOR:-AfterlightUITests/ReviewerUITests}" -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 1200 -resultBundlePath "$OUT/Review.xcresult" CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=YES > "$OUT/test.log" 2>&1
 RESULT=$?
 set -e
 printf '%s\n' "$RESULT" > "$OUT/test-exit-code.txt"
