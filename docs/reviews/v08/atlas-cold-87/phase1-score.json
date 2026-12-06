@@ -1,0 +1,177 @@
+{
+  "status": "FROZEN",
+  "phase": 1,
+  "reviewer": "atlas-cold-87",
+  "task_id": "e60441ca10004d629f9d087e0a990178",
+  "date": "2026-12-06",
+  "tested_build": ".artifacts/atlas-evolution-85/dist-integrated-actual",
+  "observed_entry": "/assets/index-fbGpad9d.js",
+  "preregistration": "docs/reviews/v08/atlas-cold-87/preregistered-protocol.md",
+  "total": 93,
+  "maximum": 100,
+  "categories": [
+    {
+      "name": "Visual craft and reading comfort",
+      "awarded": 17,
+      "maximum": 20,
+      "deduction_ids": [
+        "V1"
+      ]
+    },
+    {
+      "name": "Discoverability and novice task clarity",
+      "awarded": 15,
+      "maximum": 15,
+      "deduction_ids": []
+    },
+    {
+      "name": "Native core-workflow execution",
+      "awarded": 25,
+      "maximum": 25,
+      "deduction_ids": []
+    },
+    {
+      "name": "Responsive layout and text enlargement",
+      "awarded": 21,
+      "maximum": 25,
+      "deduction_ids": [
+        "R1"
+      ]
+    },
+    {
+      "name": "Data continuity and offline return",
+      "awarded": 15,
+      "maximum": 15,
+      "deduction_ids": []
+    }
+  ],
+  "verdicts": {
+    "first_impression": "Excellent. Strong typographic hierarchy, restrained palette, clear primary action, coherent desktop/phone layouts.",
+    "daily_use": "Yes. Native training entry, long-note editing, recovery, restore and offline return succeeded.",
+    "world_class": "No. The preregistered threshold is 95/100 and two visible finishing defects remain.",
+    "novice_can_succeed": "Yes for the tested delivered product: all work was completed through visible native UI without design or implementation decisions."
+  },
+  "deductions": [
+    {
+      "id": "V1",
+      "points": 3,
+      "severity": "moderate",
+      "category": "Visual craft and reading comfort",
+      "finding": "The mobile current-day journal empty entry wraps its seven Chinese characters into a vertical column despite the full-width row.",
+      "reproduction": [
+        "Restore the supplied prior-day-only native backup to a fresh account.",
+        "Open 今日 at 390×844 normal font.",
+        "Observe 今日紀錄 → 記錄身體與生活.",
+        "Repeat at exact 2× non-root font sizes."
+      ],
+      "observed": {
+        "normal_button_height": 180.921875,
+        "normal_section_height": 245.71875,
+        "doubled_button_height": 337.765625,
+        "doubled_section_height": 403.359375,
+        "button_width": 350
+      },
+      "impact": "A short empty-state action consumes 181 px at normal font and 338 px at 2×, lowering reading quality and pushing useful strength/trend content down.",
+      "evidence": [
+        "evidence/v08/atlas-cold-87/matrix-home-390x844-1x-top.png",
+        "evidence/v08/atlas-cold-87/matrix-home-390x844-2x-top.png",
+        "evidence/v08/atlas-cold-87/29-cold-offline-first-navigation.png",
+        "evidence/v08/atlas-cold-87/home-viewport-font-matrix.json"
+      ]
+    },
+    {
+      "id": "R1",
+      "points": 4,
+      "severity": "moderate",
+      "category": "Responsive layout and text enlargement",
+      "finding": "At desktop exact 2× font, the native RPE select exceeds an 80 px table cell and its right side/arrow is clipped by overflow:hidden.",
+      "reproduction": [
+        "Open the restored Cold 82 training record.",
+        "Set viewport to 1440×960.",
+        "Double every non-root computed font size while root remains 16 px, zoom/visual scale remain 1, and appearance remains unchanged.",
+        "Observe and keyboard-operate the RPE field."
+      ],
+      "observed": {
+        "native_select_width": 110.90625,
+        "table_cell_width": 80,
+        "font_size": 32,
+        "appearance": "auto",
+        "table_cell_overflow": "hidden"
+      },
+      "impact": "The native selector's right edge and dropdown affordance are visibly cut off. Keyboard selection still works, but the enlargement acceptance condition fails.",
+      "evidence": [
+        "evidence/v08/atlas-cold-87/matrix-record-1440x960-2x.png",
+        "evidence/v08/atlas-cold-87/defect-desktop-rpe-2x.png",
+        "evidence/v08/atlas-cold-87/defect-rpe-geometry.json",
+        "evidence/v08/atlas-cold-87/20-desktop-2x-native-rpe-10.png"
+      ]
+    }
+  ],
+  "passed": {
+    "viewports": [
+      [
+        1440,
+        960
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        568
+      ],
+      [
+        390,
+        480
+      ]
+    ],
+    "exact_nonroot_font_ratios": [
+      1,
+      2
+    ],
+    "root_font_px": 16,
+    "device_scale_factor": 1,
+    "zoom": 1,
+    "native_appearance_unchanged": true,
+    "native_middle_edit": {
+      "utf16_length_before": 5516,
+      "caret_utf16": 2771,
+      "insert": true,
+      "undo": true,
+      "redo": true,
+      "save_reload_exact": true
+    },
+    "multilingual_restored_note_characters": 5846,
+    "native_roundtrip": {
+      "source_runtime_port": 23587,
+      "restore_runtime_port": 23588,
+      "record_count": 12,
+      "leaf_fields": 1098,
+      "record_ids_equal": true,
+      "data_field_differences": 0,
+      "record_metadata_changes": "12 userId fields remapped to the new account; all other record fields preserved.",
+      "header_metadata_change": "ownerId remapped to new account"
+    },
+    "cold_offline": {
+      "whole_browser_close_method": "Browser.close",
+      "old_processes_all_exited": true,
+      "initial_url": "about:blank",
+      "offline_before_first_target_navigation": true,
+      "navigator_online": false,
+      "cached_note_exact": true,
+      "offline_save_reload_exact": true
+    },
+    "native_new_session": {
+      "name": "Cold87 原生新訓練 / 新しい記録",
+      "exercise": "槓鈴深蹲",
+      "weight": 60,
+      "reps": 5,
+      "rpe": 7,
+      "reload_exact": true,
+      "completion_visible": "訓練已完成"
+    }
+  },
+  "evidence_root": "evidence/v08/atlas-cold-87",
+  "freeze_policy": "Phase 1 score is fixed before reading the skill, prior reviews, competitors or implementation source. Phase 2 cannot change this score."
+}

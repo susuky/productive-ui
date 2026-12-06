@@ -2,11 +2,81 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "products/atlas/v08/iteration-78/README.md",
+    "report": "products/atlas/v08/iteration-96/README.md",
     "task": "Record the day. Write a complete note. Finish the workout.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "Actual frontend integrated; typecheck, 99 affected tests and build pass",
+    "afterCommit": "Actual frontend96 published; matched16-state and native navigation checks pass",
     "views": [
+      {
+        "id": "atlas-evolution96-01",
+        "label": "Today overview · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Today overview · 1440 × 960",
+        "beforeRevision": "Actual integrated Atlas93",
+        "afterRevision": "Actual integrated Atlas96",
+        "note": "Identical complete native backup, route, viewport, root16px and zoom1. At320px true2×, the training heading is224→56px high and complete strength text stays inside its own control.",
+        "originalBefore": "evidence/v08/atlas-evolution-96/baseline-1440x960-1x.png",
+        "originalAfter": "evidence/v08/atlas-evolution-96/candidate-1440x960-1x.png",
+        "before": "products/atlas/v08/iteration-96/01-before.png",
+        "after": "products/atlas/v08/iteration-96/01-after.png"
+      },
+      {
+        "id": "atlas-evolution96-02",
+        "label": "Complete strength and context · 320 × 568 · 2× text",
+        "width": 320,
+        "height": 568,
+        "description": "Complete strength and context · 320 × 568 · 2× text",
+        "beforeRevision": "Actual integrated Atlas93",
+        "afterRevision": "Actual integrated Atlas96",
+        "note": "Identical complete native backup, route, viewport, root16px and zoom1. At320px true2×, the training heading is224→56px high and complete strength text stays inside its own control.",
+        "originalBefore": "evidence/v08/atlas-evolution-96/baseline-320x568-2x.png",
+        "originalAfter": "evidence/v08/atlas-evolution-96/candidate-320x568-2x.png",
+        "before": "products/atlas/v08/iteration-96/02-before.png",
+        "after": "products/atlas/v08/iteration-96/02-after.png"
+      },
+      {
+        "id": "atlas-evolution93-01",
+        "label": "Empty journal · 390 × 844",
+        "width": 390,
+        "height": 844,
+        "description": "Empty journal · 390 × 844",
+        "beforeRevision": "Actual integrated Atlas85",
+        "afterRevision": "Actual integrated Atlas93",
+        "note": "Matched native input, route, viewport, root16px and zoom1. Empty action height181→52px at normal text and338→65px at2×. Enlarged desktop RPE cell80→120px keeps the native arrow visible.",
+        "originalBefore": "evidence/v08/atlas-evolution-93/baseline-home-390x844-normal.png",
+        "originalAfter": "evidence/v08/atlas-evolution-93/candidate-home-390x844-normal.png",
+        "before": "products/atlas/v08/iteration-93/01-before.png",
+        "after": "products/atlas/v08/iteration-93/01-after.png"
+      },
+      {
+        "id": "atlas-evolution93-02",
+        "label": "Empty journal · 390 × 844 · 2× text",
+        "width": 390,
+        "height": 844,
+        "description": "Empty journal · 390 × 844 · 2× text",
+        "beforeRevision": "Actual integrated Atlas85",
+        "afterRevision": "Actual integrated Atlas93",
+        "note": "Matched native input, route, viewport, root16px and zoom1. Empty action height181→52px at normal text and338→65px at2×. Enlarged desktop RPE cell80→120px keeps the native arrow visible.",
+        "originalBefore": "evidence/v08/atlas-evolution-93/baseline-home-390x844-2x.png",
+        "originalAfter": "evidence/v08/atlas-evolution-93/candidate-home-390x844-2x.png",
+        "before": "products/atlas/v08/iteration-93/02-before.png",
+        "after": "products/atlas/v08/iteration-93/02-after.png"
+      },
+      {
+        "id": "atlas-evolution93-03",
+        "label": "Native RPE · 1440 × 960 · 2× text",
+        "width": 1440,
+        "height": 960,
+        "description": "Native RPE · 1440 × 960 · 2× text",
+        "beforeRevision": "Actual integrated Atlas85",
+        "afterRevision": "Actual integrated Atlas93",
+        "note": "Matched native input, route, viewport, root16px and zoom1. Empty action height181→52px at normal text and338→65px at2×. Enlarged desktop RPE cell80→120px keeps the native arrow visible.",
+        "originalBefore": "evidence/v08/atlas-evolution-93/baseline-record-1440x960-2x.png",
+        "originalAfter": "evidence/v08/atlas-evolution-93/candidate-record-1440x960-2x.png",
+        "before": "products/atlas/v08/iteration-93/03-before.png",
+        "after": "products/atlas/v08/iteration-93/03-after.png"
+      },
       {
         "id": "atlas-evolution78-01",
         "label": "Daily records · 1440 × 960",
@@ -2295,20 +2365,40 @@ export const cases = [
     ],
     "capture": "The latest pairs use the same authored synthetic records, viewport and scroll start in the frozen prior and candidate builds. Earlier pairs retain their own versions and capture conditions.",
     "changes": [
-      "Make completed workouts compact and keep the actual daily records visible.",
-      "Retain complete native dates, RPE values and long notes with enlarged text.",
-      "Preserve original food versions when only note, date or status changes."
+      "Keep the daily training action, journal and strength information in a clear composition.",
+      "Wrap complete strength controls before a value crosses into its neighbour.",
+      "Keep the training heading readable beside its existing period action."
     ],
     "checks": [
-      "Actual integrated source: typecheck and production build pass; 99 affected tests pass.",
-      "Builder replay completes33/33 actions and complete16-record/24-relationship comparisons.",
-      "Fresh cold82:95/100, daily adoption Yes and world-class Yes under its frozen rubric;12 original records and all substantive fields retained."
+      "Same complete native backup across16 before/after states and four viewports.",
+      "All original non-root text including SVG measured at true2×; no strength overlap in the candidate.",
+      "Strength and period controls reach their native destinations; public build loads with zero page errors."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "Compact finished workouts, intact native controls and exact food-record semantics.",
+    "iteration": "Complete strength values and compact training context.",
     "method": "Same complete native original in isolated accounts; matched viewport and actual text enlargement. Native middle edits, Undo, full-browser offline restart and empty-account transfer retain complete records.",
-    "review": "Independent cold82 operated actual integrated78:95/100; daily adoption Yes; world-class Yes. Its three deductions concern enlarged short-screen header density, a floating nutrition coach and technical restore copy.",
+    "review": "Fresh independent cold100 scores frozen96 at92.75/100 and passes its operational world-class boundary. Full native transfer preserves12 records and1004 payload leaves. Its new timestamp, next-session and narrow-layout deductions remain in the frozen report.",
     "evidence": [
+      {
+        "label": "Cold100 frozen92.75/100 and complete native preservation",
+        "href": "../reviews/v08/atlas-cold-100/phase1.md"
+      },
+      {
+        "label": "Atlas96 matched states and actual deployment",
+        "href": "../reviews/v08/atlas-evolution-96/README.md"
+      },
+      {
+        "label": "Cold94 frozen UI and complete native transfer",
+        "href": "../reviews/v08/atlas-cold-94/phase1-review.md"
+      },
+      {
+        "label": "Atlas93 matched32-state replay and actual deployment",
+        "href": "../reviews/v08/atlas-evolution-93/README.md"
+      },
+      {
+        "label": "Cold87 frozen UI and adoption judgment",
+        "href": "../reviews/v08/atlas-cold-87/phase1-score.md"
+      },
       {
         "label": "Atlas78 implementation and complete native ledger",
         "href": "../reviews/v08/atlas-evolution-78/README.md"
@@ -2559,18 +2649,74 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "atlas-evolution78-01",
-      "phone": "atlas-evolution78-02"
+      "desktop": "atlas-evolution96-01",
+      "phone": "atlas-evolution93-01"
     }
   },
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "products/kanso/v08/iteration-77/README.md",
+    "report": "products/kanso/v08/iteration-98/README.md",
     "task": "Open the right note. Start reading. Keep writing.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "Actual eleven-path frontend integrated; concurrent course/mobile work preserved; build and typecheck pass",
+    "afterCommit": "Actual two-path frontend98 published; typecheck, production build and native replay pass",
     "views": [
+      {
+        "id": "kanso-evolution98-01",
+        "label": "Readable document identity · 1440 × 960 · 2× text",
+        "width": 1440,
+        "height": 960,
+        "description": "Readable document identity · 1440 × 960 · 2× text",
+        "beforeRevision": "Actual integrated Kanso89",
+        "afterRevision": "Actual integrated Kanso98",
+        "note": "Same complete6061-character native note. Toolbar48→78px; title glyph top moves from−13px to2px and stays inside the header.",
+        "originalBefore": "evidence/v08/kanso-evolution-98/baseline-1440x960-2x.png",
+        "originalAfter": "evidence/v08/kanso-evolution-98/candidate-1440x960-2x.png",
+        "before": "products/kanso/v08/iteration-98/01-before.png",
+        "after": "products/kanso/v08/iteration-98/01-after.png"
+      },
+      {
+        "id": "kanso-evolution98-02",
+        "label": "Notebook section creates at top level · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Notebook section creates at top level · 1440 × 960",
+        "beforeRevision": "Actual integrated Kanso89",
+        "afterRevision": "Actual integrated Kanso98",
+        "note": "Both fresh runtimes import the same complete native archive and select Inbox through its tree heading. The section plus changes the default/exported parent from Inbox to top level. Every original note, link and version stays exact.",
+        "originalBefore": "evidence/v08/kanso-evolution-98/baseline-inbox-notebook-section.png",
+        "originalAfter": "evidence/v08/kanso-evolution-98/candidate-inbox-notebook-section.png",
+        "before": "products/kanso/v08/iteration-98/02-before.png",
+        "after": "products/kanso/v08/iteration-98/02-after.png"
+      },
+      {
+        "id": "kanso-evolution89-01",
+        "label": "Continuous index · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Continuous index · 1440 × 960",
+        "beforeRevision": "Kanso89 alternative B",
+        "afterRevision": "Kanso89 selected A",
+        "note": "Actual composition alternatives with the same complete seven-note native workspace. B groups notebook cards; selected A keeps a continuous recent-note index, full titles and sentence-complete previews.",
+        "originalBefore": "docs/reviews/v08/kanso-evolution-89/route-b-desktop-overview.png",
+        "originalAfter": "docs/reviews/v08/kanso-evolution-89/route-a-desktop-overview.png",
+        "before": "products/kanso/v08/iteration-89/01-before.png",
+        "after": "products/kanso/v08/iteration-89/01-after.png"
+      },
+      {
+        "id": "kanso-evolution89-02",
+        "label": "Continuous index · 390 × 844",
+        "width": 390,
+        "height": 844,
+        "description": "Continuous index · 390 × 844",
+        "beforeRevision": "Kanso89 alternative B",
+        "afterRevision": "Kanso89 selected A",
+        "note": "Actual composition alternatives with the same complete seven-note native workspace. B groups notebook cards; selected A keeps a continuous recent-note index, full titles and sentence-complete previews.",
+        "originalBefore": "docs/reviews/v08/kanso-evolution-89/route-b-phone-overview.png",
+        "originalAfter": "docs/reviews/v08/kanso-evolution-89/route-a-phone-overview.png",
+        "before": "products/kanso/v08/iteration-89/02-before.png",
+        "after": "products/kanso/v08/iteration-89/02-after.png"
+      },
       {
         "id": "kanso-evolution77-01",
         "label": "First use · 1440 × 1000",
@@ -4855,22 +5001,42 @@ export const cases = [
         "after": "products/kanso/v08/iteration-8/evidence/replay-after-heading-390.png"
       }
     ],
-    "capture": "The first pair compares matched empty workspaces. The next two compare actual A/B compositions with the same complete native notes and query. Earlier pairs retain their own versions and capture conditions.",
+    "capture": "Latest two pairs compare actual composition alternatives B and selected A with the same seven complete notes. Historical matched inputs and versions remain attached to their own pairs.",
     "changes": [
-      "Keep search context beside the selected note and quieter notebook selection.",
-      "Use the existing header for confirmed save state, tags and note actions.",
-      "Retain native editing, versions, links and offline continuation through complete transfer."
+      "Keep the continuous recent-note index and complete writing surface.",
+      "Let enlarged title and breadcrumb determine the toolbar height.",
+      "Create a root notebook from the Notebook section, independent of the selected notebook."
     ],
     "checks": [
-      "Actual eleven-path frontend integration builds and typechecks; concurrent course and mobile changes remain included.",
-      "Builder native comparison preserves4 complete notes,3 notebooks,12 versions,1 relationship and21 ZIP entries.",
-      "Fresh cold83 preserves7 complete notes/13902 final characters through offline browser restart and fresh native transfer; its frozen UI score is89/100."
+      "Same complete note across16 normal/true2× before/after states.",
+      "All21 original document/history/Markdown members remain byte-equal after native import/export.",
+      "Native notebook creation records root parent; all original notes, links and versions remain field-equal."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "Persistent retrieval context and complete native continuity.",
+    "iteration": "Predictable notebook creation and readable document identity.",
     "method": "Both arms import the same native original into empty accounts. Complete record comparisons, native middle editing, text enlargement, whole-browser restart and fresh transfer are retained with the original failed attempts.",
-    "review": "Independent cold83 operated actual integrated77:89/100; daily adoption Yes; world-class No under its frozen90-point threshold. Deductions include mobile overview height, missing active identity mid-note, excerpt boundaries and enlarged search clipping.",
+    "review": "Independent cold92 scored frozen89 at97/100 and accepted sole-skill daily adoption. Its two deductions are fixed in98. Fresh cold99 scores98 at96.4/100 under its own preregistered rubric, passes all five operational gates, and records two different navigation/overview deductions.",
     "evidence": [
+      {
+        "label": "Kanso98 matched native operation and deployment",
+        "href": "../reviews/v08/kanso-evolution-98/README.md"
+      },
+      {
+        "label": "Cold99 frozen96.4/100 judgment and complete preservation",
+        "href": "../reviews/v08/kanso-cold-99/phase1.md"
+      },
+      {
+        "label": "Cold92 original97/100 and package decision",
+        "href": "../reviews/v08/kanso-cold-92/phase1.md"
+      },
+      {
+        "label": "Kanso89 implementation and complete native replay",
+        "href": "../reviews/v08/kanso-evolution-89/implementation-and-validation.md"
+      },
+      {
+        "label": "Actual nine-file integration",
+        "href": "../reviews/v08/release-checks/integration-86/kanso89-actual-integration.patch"
+      },
       {
         "label": "Kanso77 implementation, alternatives and complete native ledger",
         "href": "../reviews/v08/kanso-evolution-77/README.md"
@@ -5113,8 +5279,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "kanso-evolution77-01",
-      "phone": "kanso-evolution77-03"
+      "desktop": "kanso-evolution89-01",
+      "phone": "kanso-evolution89-02"
     }
   },
   {

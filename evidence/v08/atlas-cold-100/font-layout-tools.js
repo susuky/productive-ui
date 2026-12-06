@@ -1,0 +1,26 @@
+() => {
+window.coldResetText=()=>{if(window.coldOriginalSheets)document.adoptedStyleSheets=window.coldOriginalSheets;window.coldOriginalSheets=null;};
+const selector=e=>{let a=[];while(e&&e!==document.documentElement){let i=Array.prototype.indexOf.call(e.parentElement.children,e)+1;a.unshift(e.localName+':nth-child('+i+')');e=e.parentElement;}return ':root > '+a.join(' > ');};
+window.coldScaleText=()=>{
+ window.coldResetText();
+ const els=[...document.querySelectorAll('*')].filter(e=>e!==document.documentElement);
+ const raw=els.map(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return{e,path:selector(e),tag:e.tagName,font:parseFloat(s.fontSize),line:s.lineHeight,appearance:s.appearance,rect:{x:r.x,y:r.y,w:r.width,h:r.height}};});
+ window.coldOriginalSheets=[...document.adoptedStyleSheets];
+ const normal=raw.filter(x=>x.line==='normal');
+ const normalize=new CSSStyleSheet();normalize.replaceSync(normal.map(x=>x.path+'{line-height:'+(x.font*1.2)+'px!important}').join('\n'));
+ document.adoptedStyleSheets=[...window.coldOriginalSheets,normalize];
+ const baseline=raw.map(x=>{const s=getComputedStyle(x.e),r=x.e.getBoundingClientRect();return{...x,lineNumeric:parseFloat(s.lineHeight),normalizedRect:{x:r.x,y:r.y,w:r.width,h:r.height}};});
+ const doubled=new CSSStyleSheet();doubled.replaceSync(baseline.map(x=>x.path+'{font-size:'+(x.font*2)+'px!important;line-height:'+(x.lineNumeric*2)+'px!important}').join('\n'));
+ document.adoptedStyleSheets=[...window.coldOriginalSheets,normalize,doubled];
+ const rows=baseline.map(x=>{const s=getComputedStyle(x.e);return{path:x.path,tag:x.tag,fontBefore:x.font,lineBeforeRaw:x.line,lineBefore:x.lineNumeric,fontAfter:parseFloat(s.fontSize),lineAfter:parseFloat(s.lineHeight),fontRatio:parseFloat(s.fontSize)/x.font,lineRatio:parseFloat(s.lineHeight)/x.lineNumeric,appearanceBefore:x.appearance,appearanceAfter:s.appearance,normalizationRectUnchanged:JSON.stringify(x.rect)===JSON.stringify(x.normalizedRect)};});
+ return{method:'constructed CSSStyleSheet with adoptedStyleSheets; no DOM/style attribute insertion',normalization:'SVG normal line-height normalized to 1.2 × font size before numerical comparison; original values retained; unchanged baseline boxes checked',rootFont:getComputedStyle(document.documentElement).fontSize,rootZoom:getComputedStyle(document.documentElement).zoom,elementCount:rows.length,currentElementCount:document.querySelectorAll('*').length-1,svgElements:rows.filter(x=>['svg','g','path','line','rect','circle','text','tspan','defs','clipPath','title'].includes(x.tag)).length,normalCount:normal.length,failures:rows.filter(x=>Math.abs(x.fontRatio-2)>.001||Math.abs(x.lineRatio-2)>.001||x.appearanceBefore!==x.appearanceAfter),normalizationFailures:rows.filter(x=>x.lineBeforeRaw==='normal'&&!x.normalizationRectUnchanged),rows};
+};
+window.coldMeasure=()=>{
+ const vw=innerWidth,vh=innerHeight,visible=e=>e.checkVisibility({checkVisibilityCSS:true,checkOpacity:true});
+ const controls=[...document.querySelectorAll('button,a,input,select,textarea,summary')].filter(visible).map(e=>{const r=e.getBoundingClientRect();const cx=Math.max(1,Math.min(vw-1,r.x+r.width/2)),cy=Math.max(1,Math.min(vh-1,r.y+r.height/2));const hit=document.elementFromPoint(cx,cy);return{path:selector(e),tag:e.tagName,label:e.getAttribute('aria-label')||e.innerText||e.getAttribute('placeholder')||'',value:e.type==='password'?'[redacted]':e.value,rect:{x:r.x,y:r.y,w:r.width,h:r.height},font:getComputedStyle(e).fontSize,line:getComputedStyle(e).lineHeight,disabled:!!e.disabled,horizontalOverflow:r.x<-.5||r.right>vw+.5,withinViewport:r.bottom>0&&r.top<vh,centerUnobstructed:hit===e||e.contains(hit),clientWidth:e.clientWidth,scrollWidth:e.scrollWidth};});
+ const text=[];const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while(n=walker.nextNode()){const e=n.parentElement;if(!n.textContent.trim()||!visible(e)||['SCRIPT','STYLE','OPTION','TEXTAREA'].includes(e.tagName))continue;const range=document.createRange();range.selectNodeContents(n);const rects=[...range.getClientRects()];for(const r of rects){if(!r.width||!r.height)continue;let clip=[];for(let a=e;a&&a!==document.documentElement;a=a.parentElement){const s=getComputedStyle(a),b=a.getBoundingClientRect();if((['hidden','clip'].includes(s.overflowX)&&(r.x<b.x-.7||r.right>b.right+.7))||(['hidden','clip'].includes(s.overflowY)&&(r.y<b.y-.7||r.bottom>b.bottom+.7)))clip.push({tag:a.tagName,path:selector(a),overflowX:s.overflowX,overflowY:s.overflowY,box:{x:b.x,y:b.y,w:b.width,h:b.height}});}text.push({text:n.textContent.trim().slice(0,140),tag:e.tagName,rect:{x:r.x,y:r.y,w:r.width,h:r.height},horizontalOutsideViewport:r.x<-.7||r.right>vw+.7,clips:clip});}}
+ return{url:location.href,viewport:{width:vw,height:vh},root:{font:getComputedStyle(document.documentElement).fontSize,zoom:getComputedStyle(document.documentElement).zoom,clientWidth:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight},controls,text,horizontalTextIssues:text.filter(x=>x.horizontalOutsideViewport),clippedText:text.filter(x=>x.clips.length)};
+};
+return {installed:true};
+}

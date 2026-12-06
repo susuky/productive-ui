@@ -149,6 +149,26 @@ export async function verifyMeasurementRegressions(browser, check) {
     }
   ));
 
+  await check('native controls report hidden ancestor clipping and retain scrollable-panel semantics', () => fixture(
+    '<style>body{margin:0;font:16px sans-serif}.clip{width:80px;height:60px;overflow:hidden}.control{box-sizing:border-box;width:112px;height:44px;font:32px sans-serif}.scroll{width:80px;height:60px;overflow:auto}.vertical{height:30px;width:150px;overflow:clip}</style>' +
+    '<div id="cell" class="clip"><select id="rpe" class="control" aria-label="RPE"><option>7</option><option>10</option></select></div>' +
+    '<div class="clip"><div class="scroll"><button id="scrollable" class="control">Next</button></div></div>' +
+    '<div class="vertical"><button id="vertical" class="control">Save</button></div>' +
+    '<details><summary>More</summary><div class="clip"><button id="closed" class="control">Hidden</button></div></details>',
+    async page => {
+      const before = await page.evaluate(auditInterface);
+      const clipped = before.findings.filter(item => item.rule === 'control-clipped-by-ancestor');
+      assert.ok(clipped.some(item => item.selector === '#rpe' && item.ancestor === '#cell' && item.clippedWidth === 32));
+      assert.ok(clipped.some(item => item.selector === '#vertical' && item.clippedHeight === 14));
+      assert.ok(!clipped.some(item => ['#scrollable','#closed'].includes(item.selector)));
+      assert.equal(await page.locator('#rpe').evaluate(el => getComputedStyle(el).appearance), 'auto');
+      await page.locator('#cell').evaluate(el => { el.style.width = '120px'; });
+      await page.locator('#rpe').selectOption('10');
+      assert.equal(await page.locator('#rpe').inputValue(), '10');
+      assert.ok(!(await page.evaluate(auditInterface)).findings.some(item => item.rule === 'control-clipped-by-ancestor' && item.selector === '#rpe'));
+    }
+  ));
+
   await check('pointer-transparent paint is explicitly outside hit-test coverage', () => fixture(
     '<style>body{margin:0}#workspace{width:800px;height:600px}button{width:160px;height:44px}#paint{position:fixed;inset:0;background:black;pointer-events:none}</style>' +
     '<section id="workspace"><button onclick="this.textContent=\'Saved\'">Save</button></section><div id="paint"></div>',

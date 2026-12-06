@@ -1,0 +1,310 @@
+{
+  "format": "productive-ui.diagram.v1",
+  "source": "evidence/v08/atlas-cold-100/phase2/dinner-own.drawio",
+  "container": "xml",
+  "available_pages": [
+    {
+      "index": 0,
+      "id": "dinner-order",
+      "name": "晚餐領取 / Dinner pickup"
+    }
+  ],
+  "selected_pages": [
+    0
+  ],
+  "pages": [
+    {
+      "index": 0,
+      "id": "dinner-order",
+      "name": "晚餐領取 / Dinner pickup",
+      "canvas": {},
+      "root_ids": [
+        "0"
+      ],
+      "layers": [
+        {
+          "id": "1",
+          "label": "",
+          "label_raw": "",
+          "parent_id": "0",
+          "visible": true,
+          "style": {},
+          "geometry": null,
+          "properties": {},
+          "children": [
+            "order",
+            "clarify",
+            "prepare",
+            "pickup",
+            "check",
+            "confirm",
+            "ready",
+            "change"
+          ],
+          "ancestors": [
+            "0"
+          ]
+        }
+      ],
+      "groups": [],
+      "nodes": [
+        {
+          "id": "order",
+          "label": "晚餐預訂 / Dinner order",
+          "label_raw": "晚餐預訂 / Dinner order",
+          "parent_id": "1",
+          "visible": true,
+          "style": {
+            "rounded": "0",
+            "whiteSpace": "wrap",
+            "html": "1"
+          },
+          "geometry": {
+            "x": 80,
+            "y": 80,
+            "width": 180,
+            "height": 72
+          },
+          "properties": {
+            "customer_note": "左側入口；please ring once.  ",
+            "slot": "2026-12-07T19:30:00+08:00"
+          },
+          "ancestors": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "id": "clarify",
+          "label": "確認過敏原 Allergies?",
+          "label_raw": "確認過敏原 Allergies?",
+          "parent_id": "1",
+          "visible": true,
+          "style": {
+            "rounded": "0",
+            "whiteSpace": "wrap",
+            "html": "1"
+          },
+          "geometry": {
+            "x": 300,
+            "y": 80,
+            "width": 180,
+            "height": 72
+          },
+          "properties": {
+            "customer_note": "左側入口；please ring once.  ",
+            "slot": "2026-12-07T19:30:00+08:00"
+          },
+          "ancestors": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "id": "prepare",
+          "label": "備料\nno peanuts／花生なし",
+          "label_raw": "備料\nno peanuts／花生なし",
+          "parent_id": "1",
+          "visible": true,
+          "style": {
+            "rounded": "0",
+            "whiteSpace": "wrap",
+            "html": "1"
+          },
+          "geometry": {
+            "x": 520,
+            "y": 80,
+            "width": 180,
+            "height": 72
+          },
+          "properties": {
+            "customer_note": "左側入口；please ring once.  ",
+            "slot": "2026-12-07T19:30:00+08:00"
+          },
+          "ancestors": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "id": "pickup",
+          "label": "19:30 領取 Pickup",
+          "label_raw": "19:30 領取 Pickup",
+          "parent_id": "1",
+          "visible": true,
+          "style": {
+            "rounded": "0",
+            "whiteSpace": "wrap",
+            "html": "1"
+          },
+          "geometry": {
+            "x": 740,
+            "y": 80,
+            "width": 180,
+            "height": 72
+          },
+          "properties": {
+            "customer_note": "左側入口；please ring once.  ",
+            "slot": "2026-12-07T19:30:00+08:00"
+          },
+          "ancestors": [
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "check",
+          "label": "有備註",
+          "label_raw": "有備註",
+          "parent_id": "1",
+          "visible": true,
+          "style": {},
+          "geometry": {
+            "relative": "1"
+          },
+          "properties": {},
+          "source": "order",
+          "target": "clarify",
+          "arrows": {
+            "start": null,
+            "end": null
+          },
+          "direction": "unspecified",
+          "ancestors": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "id": "confirm",
+          "label": "確認安全食材",
+          "label_raw": "確認安全食材",
+          "parent_id": "1",
+          "visible": true,
+          "style": {},
+          "geometry": {
+            "relative": "1"
+          },
+          "properties": {},
+          "source": "clarify",
+          "target": "prepare",
+          "arrows": {
+            "start": null,
+            "end": null
+          },
+          "direction": "unspecified",
+          "ancestors": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "id": "ready",
+          "label": "備妥",
+          "label_raw": "備妥",
+          "parent_id": "1",
+          "visible": true,
+          "style": {},
+          "geometry": {
+            "relative": "1"
+          },
+          "properties": {},
+          "source": "prepare",
+          "target": "pickup",
+          "arrows": {
+            "start": null,
+            "end": null
+          },
+          "direction": "unspecified",
+          "ancestors": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "id": "change",
+          "label": "修改餐點",
+          "label_raw": "修改餐點",
+          "parent_id": "1",
+          "visible": true,
+          "style": {},
+          "geometry": {
+            "relative": "1"
+          },
+          "properties": {},
+          "source": "clarify",
+          "target": "order",
+          "arrows": {
+            "start": null,
+            "end": null
+          },
+          "direction": "unspecified",
+          "ancestors": [
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "labels": [],
+      "warnings": []
+    }
+  ],
+  "status": "partial",
+  "diagnostics": [
+    {
+      "code": "native-svg-required",
+      "message": "Source geometry is retained. Export the selected page with draw.io and pass --rendered-svg to measure actual geometry."
+    }
+  ],
+  "source_text": "<mxfile host=\"cold100-own-fixture\"><diagram id=\"dinner-order\" name=\"晚餐領取 / Dinner pickup\"><mxGraphModel><root><mxCell id=\"0\" /><mxCell id=\"1\" parent=\"0\" /><object id=\"order\" label=\"晚餐預訂 / Dinner order\" customer_note=\"左側入口；please ring once.  \" slot=\"2026-12-07T19:30:00+08:00\"><mxCell vertex=\"1\" parent=\"1\" style=\"rounded=0;whiteSpace=wrap;html=1;\"><mxGeometry x=\"80\" y=\"80\" width=\"180\" height=\"72\" as=\"geometry\" /></mxCell></object><object id=\"clarify\" label=\"確認過敏原 Allergies?\" customer_note=\"左側入口；please ring once.  \" slot=\"2026-12-07T19:30:00+08:00\"><mxCell vertex=\"1\" parent=\"1\" style=\"rounded=0;whiteSpace=wrap;html=1;\"><mxGeometry x=\"300\" y=\"80\" width=\"180\" height=\"72\" as=\"geometry\" /></mxCell></object><object id=\"prepare\" label=\"備料&#10;no peanuts／花生なし\" customer_note=\"左側入口；please ring once.  \" slot=\"2026-12-07T19:30:00+08:00\"><mxCell vertex=\"1\" parent=\"1\" style=\"rounded=0;whiteSpace=wrap;html=1;\"><mxGeometry x=\"520\" y=\"80\" width=\"180\" height=\"72\" as=\"geometry\" /></mxCell></object><object id=\"pickup\" label=\"19:30 領取 Pickup\" customer_note=\"左側入口；please ring once.  \" slot=\"2026-12-07T19:30:00+08:00\"><mxCell vertex=\"1\" parent=\"1\" style=\"rounded=0;whiteSpace=wrap;html=1;\"><mxGeometry x=\"740\" y=\"80\" width=\"180\" height=\"72\" as=\"geometry\" /></mxCell></object><mxCell id=\"check\" value=\"有備註\" edge=\"1\" parent=\"1\" source=\"order\" target=\"clarify\"><mxGeometry relative=\"1\" as=\"geometry\" /></mxCell><mxCell id=\"confirm\" value=\"確認安全食材\" edge=\"1\" parent=\"1\" source=\"clarify\" target=\"prepare\"><mxGeometry relative=\"1\" as=\"geometry\" /></mxCell><mxCell id=\"ready\" value=\"備妥\" edge=\"1\" parent=\"1\" source=\"prepare\" target=\"pickup\"><mxGeometry relative=\"1\" as=\"geometry\" /></mxCell><mxCell id=\"change\" value=\"修改餐點\" edge=\"1\" parent=\"1\" source=\"clarify\" target=\"order\"><mxGeometry relative=\"1\" as=\"geometry\" /></mxCell></root></mxGraphModel></diagram></mxfile>\n  \n",
+  "review": {
+    "0": {
+      "status": "partial",
+      "findings": [],
+      "coverage": {
+        "node_bounds": {
+          "measured": 0,
+          "expected": 4
+        },
+        "group_bounds": {
+          "measured": 0,
+          "expected": 0
+        },
+        "bound_label_bounds": {
+          "measured": 0,
+          "expected": 0
+        },
+        "edge_routes": {
+          "measured": 0,
+          "expected": 4
+        },
+        "method": "Native axis-aligned bounds; 1 px overlap / 2 px containment tolerance. Native SVG routes sampled at <=2 px except explicit capped paths.",
+        "not_checked": [
+          "perceptual readability",
+          "line-line crossings",
+          "occlusion and clipping masks",
+          "contrast",
+          "nonrectangular silhouette intersection"
+        ],
+        "unmeasured_nodes": [
+          "order",
+          "clarify",
+          "prepare",
+          "pickup"
+        ],
+        "unmeasured_groups": [],
+        "unmeasured_labels": [],
+        "unmeasured_edges": [
+          "check",
+          "confirm",
+          "ready",
+          "change"
+        ],
+        "status": "partial"
+      },
+      "source_warnings": []
+    }
+  }
+}

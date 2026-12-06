@@ -4,15 +4,17 @@ Implementation began on 5 December 2026 (Asia/Taipei). Each public response, sea
 
 ## Current implementation and observed search outcome
 
-The current catalogue contains **399 matched views**. The maintained sitemap contains **19 canonical routes**, including the new [bookshop case](../studies/plain-brief-bookshop/). Its useful content, images, links, canonical/social metadata and structured data are present in the delivered HTML. Atlas51 final11 and Kanso59 are deployed in the actual daily products; [the latest sealed independent judgments](../reviews/v08/README.md) remain version-bound.
+The current catalogue contains **428 matched views**. The maintained sitemap contains **21 canonical routes**. The working gallery opens ten interfaces; the cases provide readable initial HTML, current source reports and full native preservation evidence. Actual Atlas96 and Kanso98 frontends are deployed in the daily products.
 
-The latest actual Google browser request for unquoted **productive-ui**, at **2026-12-06T09:36:14UTC**, received Google's access challenge. [Sanitized direct observation](../../evidence/v08/release-integration-49/discoverability/google-observation-58.json) records zero observable organic results and ownedFirst:null. The first-organic-result acceptance criterion is **unmet**. IndexNow receipts and other search-provider retrievals retain their separate meaning below.
+A real Google browser observation for the unquoted query **productive-ui**, with English interface and Taiwan query settings, completed at **2026-12-06T17:18:50.019Z**. It exposed eight organic text results. The first was Behance; neither the Productive UI website nor its GitHub repository appeared in those eight results. [Ordered direct observation](https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-91/google-ui-observation.json). The organic-position-one criterion remains unmet.
 
-The extracted [AI Discoverability skill repository](https://github.com/susuky/ai-discoverability) is published. Its current19 tests and the before/after HTTP fixture cover crawl delivery, metadata, canonical handling, robot directives and precise bot-specific controls. [Deployment and publication record](../reviews/v08/release-checks/integration-58/README.md).
+The published21-route response observation and the same12-page bounded crawl are retained in [AI Discoverability publication91](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/publication-91). They record actual HTTP, canonical, metadata, initial text, structured data and index directives. The original bounded scope and all unvisited URLs remain explicit.
+
+The extracted [AI Discoverability skill repository](https://github.com/susuky/ai-discoverability) includes the audit CLI, primary-source guidance, fixed-query measurement, IndexNow submission and reproducible before/after examples. Its19 meaningful regression tests pass. Earlier access challenges and provider receipts remain in their original records below.
 
 ## Earlier case and product checkpoint
 
-The maintained catalogue now contains **329 matched views**, including 50 visual26 pairs and 30 Atlas30 pairs. [Atlas30](../reviews/v08/atlas-finish-30/report.md) is deployed in the existing frontend; actual Chromium responses include the new app entry and stylesheet with HTTP200. The [latest frozen review register](../reviews/v08/README.md) includes ordinary26 and daily25, preserving their original scores and failures.
+At that checkpoint the maintained catalogue contained **329 matched views**, including 50 visual26 pairs and 30 Atlas30 pairs. [Atlas30](../reviews/v08/atlas-finish-30/report.md) is deployed in the existing frontend; actual Chromium responses include the new app entry and stylesheet with HTTP200. The [latest frozen review register](../reviews/v08/README.md) includes ordinary26 and daily25, preserving their original scores and failures.
 
 Published checkpoint **91df80e** passed Check, Pages and install-branch publication and its [eighteen-page live response observation](published/release-91df80e.json). Its changed canonical page received [HTTP200 from IndexNow](published/indexnow-response-91df80e.json) at 2026-12-05T21:54:07.533837+00:00; the [dispatch](published/indexnow-dispatch-91df80e.json) records the actual submitted URL. The [latest search-provider query](published/search-provider-followup-91df80e.json) returns a GitHub topic page listing the project. Google rank retains its separately observed result below.
 
@@ -156,7 +158,7 @@ The same unquoted Google queries still show no owned result among the eight stan
 4. Repeat the same ordinary Google brand query after publication and retain result order, time, locale and rendered evidence. Acceptance is the owned homepage or repository at the first standard organic position.
 5. Use Search Console impressions, clicks, queries and generative-AI performance when account data becomes available. Record query-specific AI citations from their actual engine interface separately.
 
-Provider outcomes: the original Google inspections found no owned result in their eight standard organic entries; the latest Google browser attempt returned a traffic challenge; Search Console sign-in was canceled before account actions; AI citations remain unobserved.
+At that earlier checkpoint, provider outcomes were: the original Google inspections found no owned result in their eight standard organic entries; the latest Google browser attempt returned a traffic challenge; Search Console sign-in was canceled before account actions; AI citations remain unobserved.
 
 ## Published repository identity
 
@@ -214,9 +216,9 @@ The subsequent twelve-page release replaced MEND eighth with ninth in the sitema
 
 ## Search Console authentication attempt
 
-The secure owner sign-in request was cancelled by the user before a completed authentication result. No property verification, sitemap submission or URL inspection was performed. The latest fixed Google query remains the retained challenge observation; no new rank is inferred. [Recorded account-action state](published/search-console-auth-cancelled.json).
+The secure owner sign-in request was cancelled by the user before a completed authentication result. No property verification, sitemap submission or URL inspection was performed. That attempt retained a traffic challenge without observable results. The current successful result-page observation appears at the top of this document. [Recorded account-action state](published/search-console-auth-cancelled.json).
 
-## Google observation through the visible homepage search
+## Earlier Google observation through the visible homepage search
 
 At 2026-12-05 05:37:39 UTC, a fresh unsigned browser with zh-TW locale entered the exact unquoted query productive-ui through Google's homepage search field and pressed Enter. Google returned a traffic challenge; there were no result headings or organic rank to record. [Corrected actual observation](published/google-ui-followup-20261205-16-corrected.json).
 

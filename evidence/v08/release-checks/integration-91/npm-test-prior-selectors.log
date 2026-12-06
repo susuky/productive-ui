@@ -1,0 +1,53 @@
+
+> productive-ui@0.8.0 test
+> node scripts/verify-demo.mjs && node scripts/verify-quality.mjs && node scripts/verify-arena.mjs && node scripts/verify-products.mjs && node scripts/verify-studies.mjs && node scripts/verify-margin-design.mjs && npm run test:queue && node scripts/verify-festival.mjs
+
+PASS loading: workspace announces opening and replaces it with usable controls
+PASS empty first launch: native original fields, reply file, backup and fresh restore
+PASS documents: empty entry, subsequent creation and native reload
+PASS desktop comparison screenshots and clipped workspace measurements
+PASS mobile screenshots at 390 × 844
+PASS public landing page loads with a working embedded demo
+PASS inbox: search → reply → reload → archive → undo → reload
+PASS inbox: empty search and restoring the full result list
+PASS editor: save → reload → undo → new note → save → reload
+PASS editor: saving B and an inbox draft preserves A across reload
+PASS storage failure: editor remains unsaved and reply draft survives
+PASS storage failure: archive and undo show accurate in-tab feedback
+FAIL editor: preview, outline, edit and keyboard save preserve the document: locator.click: Timeout 8000ms exceeded.
+Call log:
+[2m  - waiting for getByLabel('Workspace options', { exact: true })[22m
+
+PASS review regressions: narrow titles, reachable feedback and a visible mobile trend
+PASS analytics: actual saved work drives 7/14/30 days, summaries, zero days and native CSV
+PASS mobile: inbox and editor list → detail → back; analytics controls
+FAIL inbox: search selects matching thread and clearing restores the list: page.waitForFunction: Timeout 8000ms exceeded.
+PASS archive: archived conversations are read-only; restore retains waiting status
+FAIL inbox: reply in Needs reply filter preserves filter and selects a valid record: page.waitForFunction: Timeout 8000ms exceeded.
+PASS editor: keyboard undo/redo restores complete text and narrow outline stays available
+PASS landing: mobile copy install, scene switching, example cleanup and layout
+PASS portable meter: partially clipped and hidden rows are excluded
+PASS responsive: 320, 390-short, 768, 1024 and 1440 px workspaces
+PASS no application console errors
+{
+  "passed": 21,
+  "failed": 3,
+  "measurements": "docs/measurements.json",
+  "failures": [
+    {
+      "name": "editor: preview, outline, edit and keyboard save preserve the document",
+      "status": "failed",
+      "detail": "locator.click: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Workspace options', { exact: true })\u001b[22m\n"
+    },
+    {
+      "name": "inbox: search selects matching thread and clearing restores the list",
+      "status": "failed",
+      "detail": "page.waitForFunction: Timeout 8000ms exceeded."
+    },
+    {
+      "name": "inbox: reply in Needs reply filter preserves filter and selects a valid record",
+      "status": "failed",
+      "detail": "page.waitForFunction: Timeout 8000ms exceeded."
+    }
+  ]
+}

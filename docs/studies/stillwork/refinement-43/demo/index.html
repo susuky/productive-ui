@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+
+
+<link rel="icon" href="../../refinement-40/demo/stillwork-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../refinement-40/demo/demo.css">
+<link rel="stylesheet" href="../../refinement-40/demo/finish.css?v=35">
+<link rel="stylesheet" href="../../refinement-40/demo/v08.css?v=35">
+<link rel="stylesheet" href="../../refinement-40/demo/experience.css?v=75">
+<script src="demo.js?v=90" defer></script>
+<title>Stillwork — Local Conversations and Documents</title>
+<meta name="description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+<link rel="canonical" href="https://susuky.github.io/productive-ui/demo/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stillwork">
+<meta property="og:title" content="Stillwork — Local Conversations and Documents">
+<meta property="og:description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+<meta property="og:url" content="https://susuky.github.io/productive-ui/demo/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Stillwork — Local Conversations and Documents">
+<meta name="twitter:description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://susuky.github.io/productive-ui/demo/#page","name":"Stillwork — Local Conversations and Documents","description":"Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.","url":"https://susuky.github.io/productive-ui/demo/","inLanguage":"en","about":{"@id":"https://susuky.github.io/productive-ui/demo/#app","@type":"WebApplication","name":"Stillwork","url":"https://susuky.github.io/productive-ui/demo/"}}</script>
+<link rel="stylesheet" href="evolution.css?v=101">
+</head>
+<body class="mode-after direction-b design-a">
+<a class="skip-link" href="#workspace">Skip to workspace</a>
+<header class="demo-bar">
+<a aria-label="S Stillwork workspace" class="wordmark" href="./"><span class="brand-mark" aria-hidden="true">S</span> <span class="wordmark-label">Stillwork</span></a>
+<nav class="scenes" aria-label="Workspace">
+<button data-scene="inbox" aria-pressed="true">Conversations</button>
+<button data-scene="editor" aria-pressed="false">Documents</button>
+<button data-scene="analytics" aria-pressed="false">Analytics</button>
+</nav>
+<details class="scene-picker"><summary><span id="current-scene">Conversations</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><nav aria-label="Workspace"><button data-scene="inbox" aria-pressed="true">Conversations</button><button data-scene="editor" aria-pressed="false">Documents</button><button data-scene="analytics" aria-pressed="false">Analytics</button></nav></details>
+<details class="demo-options"><summary aria-label="Workspace backup" title="Workspace backup"><span class="backup-label">Backup</span><span class="current-mode"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></summary><div class="demo-options-panel"><div class="mode-switch" aria-label="Interface version" data-comparison hidden>
+<button data-mode="before" aria-pressed="false">Before</button>
+<button data-mode="after" aria-pressed="true">After</button>
+</div>
+<a class="source-link" data-comparison hidden href="https://github.com/susuky/productive-ui" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a><button id="export-workspace" type="button">Export workspace</button><button id="import-workspace" type="button">Import backup</button><button id="reset-data" type="button">Remove untouched examples</button><span class="options-storage">Saved in this browser</span></div></details>
+</header>
+<main id="workspace" tabindex="-1"><p class="workspace-loading" role="status">Opening workspace…</p></main>
+<footer class="demo-foot"><span>Saved in this browser</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="notes-import-file" accept=".json,application/json" hidden>
+<dialog id="notes-import-dialog" aria-labelledby="notes-import-title"><form method="dialog"><h2 id="notes-import-title">Import notes?</h2><p id="notes-import-description"></p><p id="notes-import-scope">This will replace the notes saved in this browser.</p><div class="import-actions"><button class="btn" value="cancel">Cancel</button><button class="btn primary" id="confirm-notes-import" value="import">Import notes</button></div></form></dialog>
+<dialog id="conversation-dialog" aria-labelledby="conversation-form-title"><form id="conversation-form">
+<h2 id="conversation-form-title">New conversation</h2>
+<div class="conversation-fields"><label class="full-field">Subject<input name="subject" required></label><label class="full-field">Message<textarea name="body" rows="6" required></textarea></label><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email"></label></div>
+<div class="conversation-actions"><button class="btn" type="button" id="cancel-conversation">Cancel</button><button class="btn primary" type="submit" aria-label="Save conversation">Save</button></div></form></dialog>
+<dialog id="document-link-dialog" class="work-dialog" aria-labelledby="link-document-title"><form id="document-link-form"><h2 id="link-document-title">Link document</h2><label for="link-note">Document</label><select id="link-note" name="note"></select><p id="document-link-error" role="status" hidden>Link not saved. Browser storage is unavailable.</p><div class="dialog-actions"><button class="btn" type="button" id="cancel-document-link">Cancel</button><button class="btn primary" type="submit">Link document</button></div></form></dialog>
+</body>
+</html>

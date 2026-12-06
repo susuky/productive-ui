@@ -17,6 +17,7 @@ file:'M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h5',
 chevron:'m8 4 8 8-8 8',
 more:'M4 12h.01 M12 12h.01 M20 12h.01',
 undo:'M4 9h10a6 6 0 0 1 0 12 M4 9l5-5 M4 9l5 5',
+redo:'M20 9H10a6 6 0 0 0 0 12 M20 9l-5-5 M20 9l-5 5',
 grid:'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z',
 filter:'M3 5h18 M6 12h12 M9 19h6',
 clock:'M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
@@ -59,6 +60,8 @@ const recoveredNotes = new Map([...savedNotes,...recoveredDrafts].map(n=>[n.id,{
 const recoveredOrder = Array.isArray(state.noteOrder) ? state.noteOrder : [...recoveredNotes.keys()];
 state.notes = [...recoveredOrder.filter(id=>recoveredNotes.has(id)).map(id=>recoveredNotes.get(id)),...Array.from(recoveredNotes.values()).filter(n=>!recoveredOrder.includes(n.id))];
 const params = new URLSearchParams(location.search);
+document.body.classList.toggle('direction-a',params.get('layout')==='rail');
+document.body.classList.toggle('direction-b',params.get('layout')!=='rail');
 let scene = ['inbox','editor','analytics'].includes(params.get('scene')) ? params.get('scene') : 'inbox';
 let mode = params.get('mode') === 'before' ? 'before' : 'after';
 let selectedTicket = state.tickets.find(t=>t.status!=='archived')?.id ?? null;
@@ -202,6 +205,7 @@ function heading(title,subtitle,actions,count='') {
 function banner(title,body) {return '<section class="intro-banner before-only"><h2>'+title+'</h2><p>'+body+'</p></section>';}
 function syncControls() {
   document.body.dataset.scene=scene;
+  document.body.classList.toggle('empty-conversations',scene==='inbox'&&!state.tickets.length);
   document.body.classList.toggle('compact-document',mode==='after'&&scene==='editor'&&detailOpen&&matchMedia('(max-width:760px)').matches);
   document.body.classList.toggle('compact-conversation',mode==='after'&&scene==='inbox'&&detailOpen&&matchMedia('(max-width:760px)').matches);
   $('#current-scene').textContent=({inbox:'Conversations',editor:'Documents',analytics:'Analytics'})[scene];
@@ -254,7 +258,7 @@ function render() {
     if(editorPreview&&reading?.offset===0&&reading.top>=0)region.scrollTop=0;
     if(area&&saved){area.setSelectionRange(saved.start,saved.end,saved.direction);area.scrollTop=saved.areaScrollTop;}
   }
-  placeToast();
+  placeToast();bindWorkspaceMenus();
 }
 function changeScene(next){$('.scene-picker').open=false;if(next===scene)return;const fromSidebar=document.activeElement?.matches('[data-nav]');scene=next;detailOpen=false;render();if(fromSidebar)$('[data-nav="'+scene+'"]')?.focus();}
 function visibleTickets() {
@@ -280,7 +284,7 @@ function thread() {
   if(!t)return '<div class="empty"><strong>No conversation selected</strong></div>';
   const status=t.status==='waiting'?'Waiting':t.status==='archived'?'Archived':'Open';
   const reply=t.status==='archived'?'':'<form class="reply-box" id="reply-form"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Save reply '+icon('send')+'</button></div></form>';
-  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to conversations">'+icon('arrow')+'</button><button class="thread-person" id="view-contact" type="button" aria-haspopup="dialog" aria-label="View contact: '+esc(t.name)+'"><span><strong>'+esc(t.name)+'</strong><small>'+esc(t.email)+'</small></span>'+icon('chevron')+'</button><span class="tag '+t.status+'">'+status+'</span>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>')+'<button class="btn linked-document" id="new-linked-note" type="button">New document</button><details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">•••</summary><div>'+linkedDocumentActions(t.id)+''+(state.notes.length?'<button id="link-existing-note" type="button">Link existing document…</button>':'')+'<button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="thread-meta"><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<div class="sent-message"><header><strong>Saved reply</strong><button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'">'+icon('download')+'Download</button></header><p>'+esc(r)+'</p></div>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
+  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to conversations">'+icon('arrow')+'</button>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>')+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">'+icon('more')+'</summary><div><button class="linked-document" id="new-linked-note" type="button">New document</button>'+linkedDocumentActions(t.id)+''+(state.notes.length?'<button id="link-existing-note" type="button">Link existing document…</button>':'')+'<button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="conversation-contact"><strong>'+esc(t.name)+'</strong>'+(t.email?'<a href="mailto:'+esc(t.email)+'">'+esc(t.email)+'</a>':'')+'</div><div class="thread-meta"><span class="tag '+t.status+'">'+status+'</span><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<div class="sent-message"><header><strong>Saved reply</strong><button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'">'+icon('download')+'Download</button></header><p>'+esc(r)+'</p></div>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
 }
 function bindTicketList() {
   $$('[data-ticket]').forEach(b=>b.addEventListener('click',()=>{selectedTicket=Number(b.dataset.ticket);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-inbox')?.focus();else $('[data-ticket="'+selectedTicket+'"]')?.focus({preventScroll:true});}));
@@ -314,12 +318,6 @@ function fitReply(){
 }
 function bindThread() {
   fitReply();
-  $('#view-contact')?.addEventListener('click',()=>{
-    const t=ticketById();if(!t)return;
-    const actions=$('.thread-actions');if(actions)actions.open=false;
-    $('#contact-name').textContent=t.name;$('#contact-email').textContent=t.email;
-    $('#contact-dialog').showModal();
-  });
   $$('[data-open-linked-note]').forEach(button=>button.addEventListener('click',()=>openDocument(Number(button.dataset.openLinkedNote))));
   $('#new-linked-note')?.addEventListener('click',()=>newNote(selectedTicket));
   $('#link-existing-note')?.addEventListener('click',openDocumentLink);
@@ -350,9 +348,9 @@ function editor() {
   const n=noteById();
   const linkedConversation=n&&state.tickets.find(t=>t.id===n.conversationId);
   const rows=state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+(dirtyNotes.has(note.id)?'Draft':activityTime('document',note.id))+'</small><p>'+esc(noteExcerpt(note.body))+'</p></button>').join('');
-  return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button><button class="btn primary" id="save-note"'+(!n||!dirtyNotes.has(n.id)?' disabled':'')+'>'+icon('check')+'<span class="save-label">'+(dirtyNotes.has(n?.id)?'Save':'Saved')+'</span></button><details class="notes-data-menu"><summary aria-label="Document actions" title="Document actions">'+icon('more')+'</summary><div>'+(linkedConversation?'<button type="button" id="open-linked-conversation">Open conversation</button><button type="button" id="unlink-conversation">Unlink conversation</button>':'')+(n?'<button type="button" id="delete-note">Delete document</button>':'')+'<button type="button" id="export-notes">Export notes</button><button type="button" id="import-notes">Import notes</button></div></details>',state.notes.length+(state.notes.length===1?' note':' notes'))+
+  return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button>'+(linkedConversation?'<button class="btn linked-conversation" id="open-linked-conversation" aria-label="Open linked conversation" title="Open linked conversation">'+icon('arrow')+'<span class="linked-desktop-label">Conversation</span><span class="linked-phone-label">Reply</span></button>':'')+'<button class="btn primary" id="save-note"'+(!n||!dirtyNotes.has(n.id)?' disabled':'')+'>'+icon('check')+'<span class="save-label">'+(dirtyNotes.has(n?.id)?'Save':'Saved')+'</span></button><details class="notes-data-menu"><summary aria-label="Document actions" title="Document actions">'+icon('more')+'</summary><div>'+(linkedConversation?'<button type="button" id="unlink-conversation">Unlink conversation</button>':'')+(n?'<button type="button" id="delete-note">Delete document</button>':'')+'<button type="button" id="export-notes">Export notes</button><button type="button" id="import-notes">Import notes</button></div></details>',state.notes.length+(state.notes.length===1?' note':' notes'))+
     banner('A home for your ideas','Capture your thoughts, revise your documents, and keep your work together.')+
-    '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents"><div class="notes-list-head"><label class="note-search">'+icon('search')+'<span class="visually-hidden">Search notes</span><input type="search" id="notes-search" placeholder="Search notes" value="'+esc(notesQuery)+'"></label></div>'+rows+'<p class="notes-empty" hidden>No notes found.</p></section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'</summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview" tabindex="-1"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Edit':'Preview')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty document-start"><button class="btn" id="empty-new-note"><span class="start-document-plus" aria-hidden="true">+</span>New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
+    '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents"><div class="notes-list-head"><label class="note-search">'+icon('search')+'<span class="visually-hidden">Search notes</span><input type="search" id="notes-search" placeholder="Search notes" value="'+esc(notesQuery)+'"></label></div>'+rows+'<p class="notes-empty" hidden>No notes found.</p></section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><button class="icon-btn" id="redo-edit" aria-label="Redo edit" title="Redo">'+icon('redo')+'</button><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'<span class="outline-action-label">Outline</span></summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview" tabindex="-1"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Edit':'Preview')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty document-start"><button class="btn" id="empty-new-note"><span class="start-document-plus" aria-hidden="true">+</span>New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
 }
 function filterNotes() {
   const query=notesQuery.trim().toLocaleLowerCase();
@@ -486,15 +484,14 @@ function placeDocumentMeta(){
   const preview=$('#preview-note'),words=$('#word-count'),saved=$('#save-state');
   if(mode==='after'){preview.classList.add('btn');actions.insertBefore(preview,$('#save-note'));menu.append(words,saved);status.hidden=true;}
   else{preview.classList.remove('btn');status.append(words,preview,saved);status.hidden=false;}
-  const tools=$('.document-tools'),back=$('#back-notes'),undo=$('#undo-edit'),outline=$('.outline-menu');
+  const tools=$('.document-tools'),back=$('#back-notes'),undo=$('#undo-edit'),redo=$('#redo-edit'),outline=$('.outline-menu');
   if(compact){
     $('.workspace-heading').prepend(back);
-    tools.append(undo);
-    actions.insertBefore(outline,details);
-    menu.prepend(create,tools);
+    tools.append(undo,redo);
+    menu.prepend(create,preview,outline,tools);
   }else{
     tools.prepend(back);
-    tools.append(undo,outline);
+    tools.append(undo,redo,outline);
     $('.editor-panel').prepend(tools);
   }
 }
@@ -529,7 +526,7 @@ function outline(body) {
 }
 function pushHistory(n){const h=histories.get(n.id)||{past:[],future:[]};h.past.push({title:n.title,body:n.body});if(h.past.length>60)h.past.shift();h.future=[];histories.set(n.id,h);}
 function markDirty(n) {
-  fitDocumentTitle();
+  fitDocumentTitle();syncHistoryControls();
   const saved=savedNotes.find(note=>note.id===n.id);
   const dirty=!saved||saved.title!==n.title||saved.body!==n.body;
   if(dirty)dirtyNotes.add(n.id);else dirtyNotes.delete(n.id);
@@ -565,7 +562,7 @@ function openDocument(id) {
 function openLinkedConversation() {
   const t=state.tickets.find(item=>item.id===noteById()?.conversationId);if(!t)return;
   selectedTicket=t.id;inboxQuery='';inboxFilter=t.status==='archived'?'archived':'active';scene='inbox';detailOpen=true;
-  render();$('#view-contact')?.focus({preventScroll:true});
+  render();$('#reply-text')?.focus();
 }
 function setNoteConversation(id,conversationId) {
   const n=state.notes.find(note=>note.id===id);if(!n)return false;
@@ -578,7 +575,7 @@ function setNoteConversation(id,conversationId) {
 }
 function relationUndo(id,previous) {
   if(!setNoteConversation(id,previous)){toast('The document link was kept. Browser storage is unavailable.','Retry',()=>relationUndo(id,previous));return;}
-  render();($('.notes-data-menu>summary')||$('#view-contact'))?.focus({preventScroll:true});
+  render();($('.notes-data-menu>summary')||$('#back-inbox'))?.focus({preventScroll:true});
   toast('Document link restored.');
 }
 function openDocumentLink() {
@@ -641,6 +638,7 @@ function moveEdit(direction,field=$('#note-body')) {
   const next=from.pop();n.title=next.title;n.body=next.body;
   $('#note-title').value=n.title;$('#note-body').value=n.body;markDirty(n);field?.focus({preventScroll:true});
 }
+function syncHistoryControls(){const h=histories.get(selectedNote);if($('#undo-edit'))$('#undo-edit').disabled=!h?.past.length;if($('#redo-edit'))$('#redo-edit').disabled=!h?.future.length;}
 function undoEdit(field){moveEdit('undo',field);}
 function redoEdit(field){moveEdit('redo',field);}
 
@@ -737,7 +735,7 @@ function bindEditor() {
   $('#preview-note')?.addEventListener('click',toggleEditorPreview);
   const dataMenu=$('.notes-data-menu'),outlineMenu=$('.outline-menu');
   dataMenu.addEventListener('toggle',e=>{if(e.target.open){if(outlineMenu)outlineMenu.open=false;if($('#toast').textContent==='Document saved.')$('#toast').hidden=true;}});
-  outlineMenu?.addEventListener('toggle',e=>{if(e.target.open)dataMenu.open=false;});
+  outlineMenu?.addEventListener('toggle',e=>{if(e.target.open&&!dataMenu.contains(outlineMenu))dataMenu.open=false;});
   $('#export-notes').addEventListener('click',exportNotes);$('#import-notes').addEventListener('click',()=>{$('.notes-data-menu').open=false;$('#notes-import-file').click();});
   $('#new-note').addEventListener('click',newNote);$('#save-note').addEventListener('click',saveNote);$('#empty-new-note')?.addEventListener('click',newNote);
   $$('[data-note]').forEach(b=>b.addEventListener('click',()=>{selectedNote=Number(b.dataset.note);detailOpen=true;persist();render();if(matchMedia('(max-width:760px)').matches)$('#back-notes')?.focus();else $('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});}));
@@ -746,6 +744,7 @@ function bindEditor() {
   $('#note-title')?.addEventListener('blur',e=>{if(mode==='after')e.target.scrollTop=0;});
   $('#note-body')?.addEventListener('input',e=>{const n=noteById();if(n.body===e.target.value)return;pushHistory(n);n.body=e.target.value;markDirty(n);});
   $('#undo-edit')?.addEventListener('click',()=>undoEdit());
+  $('#redo-edit')?.addEventListener('click',()=>redoEdit());syncHistoryControls();
   for(const field of [$('#note-title'),$('#note-body')]) field?.addEventListener('keydown',e=>{
     if(!(e.ctrlKey||e.metaKey)||e.altKey||e.isComposing||e.keyCode===229)return;
     const key=e.key.toLowerCase();
@@ -836,7 +835,7 @@ $('#import-workspace').addEventListener('click',()=>{$('.demo-options').open=fal
 $('#reset-data').addEventListener('click',()=>{removeExamples();if(matchMedia('(max-width:760px)').matches)$('.demo-options').open=false;});
 $('.demo-options').open=false;
 document.addEventListener('input',()=>{const notice=$('#toast');if(notice.dataset.completed==='true')notice.hidden=true;});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=document.activeElement?.closest('details');if(menu?.open){menu.open=false;$('summary',menu)?.focus();}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=document.activeElement?.closest('details[open]');if(menu?.open){menu.open=false;$('summary',menu)?.focus();}}});
 document.addEventListener('keydown',e=>{if(scene==='editor'&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&!e.isComposing&&e.keyCode!==229&&$('.editor-panel')?.getClientRects().length){e.preventDefault();saveNote();}});
 window.addEventListener('message',event=>{
   if(event.source!==parent||event.origin!==location.origin||event.data?.type!=='productive-ui-demo')return;
@@ -854,6 +853,26 @@ addEventListener('pagehide',()=>{
     localStorage.setItem(storageKey,JSON.stringify(workspace));
   } catch (_) {}
 });
+
+let menuResizeObserver;
+function placeWorkspaceMenu(details){
+  if(!details.open)return;
+  const panel=details.querySelector(':scope > div,:scope > nav');
+  const trigger=details.querySelector(':scope > summary');
+  if(!panel||!trigger)return;
+  const r=trigger.getBoundingClientRect(),gutter=12,top=Math.min(r.bottom+6,innerHeight-72);
+  panel.style.setProperty('--menu-top',Math.max(gutter,top)+'px');
+  panel.style.setProperty('--menu-height',Math.max(48,innerHeight-top-gutter)+'px');
+}
+function bindWorkspaceMenus(){
+  menuResizeObserver?.disconnect();menuResizeObserver=new ResizeObserver(()=>document.querySelectorAll('details[open]').forEach(placeWorkspaceMenu));
+  document.querySelectorAll('.notes-data-menu,.thread-actions,.demo-options,.scene-picker').forEach(details=>{
+    details.ontoggle=()=>{if(details.open){document.querySelectorAll('.notes-data-menu[open],.thread-actions[open],.demo-options[open],.scene-picker[open]').forEach(other=>{if(other!==details)other.open=false;});placeWorkspaceMenu(details);}};
+    menuResizeObserver.observe(details.querySelector('summary'));
+  });
+}
+addEventListener('resize',()=>document.querySelectorAll('details[open]').forEach(placeWorkspaceMenu));
+
 render();
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 })();
