@@ -44,14 +44,17 @@ A technical explanation also becomes a working deliverable: [Document Reader arc
 
 The refined queue passes the unchanged **11/11** shared task evaluator. At 390 px, doubled text stays within **390 px**, compared with 545 px in the first delivered output. MEND's six-session desktop view ends at **y877**, compared with y1015; unfinished session edits survive closing and reloading.
 
+
+A fresh evaluator built the [SPOKE repair workspace](https://susuky.github.io/productive-ui/studies/plain-brief-repair/) from ordinary intent, then chose its next improvement. Under its fixed rubric, the same agent built and assessed the first and improved outputs at 90 and 94; parts receipt takes two visible actions instead of four, with all six complete native records and IDs retained. Its [sealed package judgment](docs/reviews/v08/ordinary-cold-36/phase2-report.md) selects this as the daily sole UI/UX skill, 90/100, and states nine separate specialist replacement judgments.
+
 ## Real products, continued improvement
 
 | Product | Current implemented gain | Inspect |
 | --- | --- | --- |
-| Training Atlas | Iteration34 is deployed: an aligned phone nutrition summary brings the full meal30px earlier. The single start and durable native set Undo remain; complete records survive sync and fresh login. | [Matched views, native fields and deployment](docs/cases/products/atlas/v08/iteration-34/README.md) |
-| Kanso | The deployed frontend adds a compact index, direct notebook movement, clear source-card insertion and reliable immediate Undo. Complete native fields and existing expense work are preserved. | [Native operations, paired views and delivery](docs/reviews/v08/kanso-refinement-34/report.md) |
+| Training Atlas | Refinement 36 is deployed: Today follows the actual workout, Save keeps progress active, and the short-phone enlarged meal footer shrinks 205→90 px. All 43 focused regressions pass. | [Matched views, native records and deployment](docs/cases/products/atlas/v08/iteration-36/README.md) |
+| Kanso | Refinement 36 is deployed: Fit respects native tools with zero occlusion in five operated desktop/phone states; Move opens the destination. Complete original scenes and existing expense work are retained. | [Native operations, pairs and delivery](docs/reviews/v08/kanso-refinement-36/REPORT.md) |
 | Squoosh | A transparent PNG opens as lossless WebP and downloads at 7,544 bytes with its complete alpha plane preserved. Explicit codec preferences take precedence. Earlier control, stale-download and recovery checks remain available. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 348 paired views](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 363 paired views](https://susuky.github.io/productive-ui/cases/) |
 
 The records include source changes, real browser actions, failed probes, downloads where relevant and the exact comparison conditions. Atlas and Kanso use fictional accounts for public evidence; their normal deployments retain the existing user data.
 

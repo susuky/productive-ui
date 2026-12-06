@@ -1,0 +1,660 @@
+{
+  "format": "productive-ui.diagram.v1",
+  "source": ".artifacts/ordinary-cold-36/phase2/repair-flow.mmd",
+  "container": "mermaid",
+  "source_text": "sequenceDiagram\n    participant M as 技師 / Mechanic\n    participant W as SPOKE 工作台\n    participant S as 本機儲存 / Local storage\n    M->>W: 記下完整故障、零件與交車時間\n    W->>S: 保留未送出的草稿\n    M->>W: 儲存維修\n    W->>S: 寫入原始 ID 與完整記錄\n    alt 等待零件\n        W-->>M: 交車受阻\n        M->>W: 零件到齊\n        W->>S: 更新同一筆的零件狀態\n        opt 標記錯誤\n            M->>W: 復原\n            W->>S: 還原原始零件狀態\n        end\n    end\n    M->>W: 完成，可以交車\n    W->>S: 保存完成進度\n    W-->>M: 可交車\n",
+  "status": "partial",
+  "available_pages": [
+    {
+      "index": 0,
+      "id": null,
+      "name": null
+    }
+  ],
+  "pages": [
+    {
+      "index": 0,
+      "id": null,
+      "name": null,
+      "nodes": [
+        {
+          "id": "M",
+          "id_origin": "source",
+          "label": "技師 / Mechanic",
+          "label_provenance": "native-parser",
+          "source_record": {
+            "name": "M",
+            "description": "技師 / Mechanic",
+            "wrap": false,
+            "links": {},
+            "properties": {},
+            "actorCnt": null,
+            "rectData": null,
+            "type": "participant",
+            "nextActor": "W"
+          },
+          "visible": true
+        },
+        {
+          "id": "W",
+          "id_origin": "source",
+          "label": "SPOKE 工作台",
+          "label_provenance": "native-parser",
+          "source_record": {
+            "name": "W",
+            "description": "SPOKE 工作台",
+            "wrap": false,
+            "prevActor": "M",
+            "links": {},
+            "properties": {},
+            "actorCnt": null,
+            "rectData": null,
+            "type": "participant",
+            "nextActor": "S"
+          },
+          "visible": true
+        },
+        {
+          "id": "S",
+          "id_origin": "source",
+          "label": "本機儲存 / Local storage",
+          "label_provenance": "native-parser",
+          "source_record": {
+            "name": "S",
+            "description": "本機儲存 / Local storage",
+            "wrap": false,
+            "prevActor": "W",
+            "links": {},
+            "properties": {},
+            "actorCnt": null,
+            "rectData": null,
+            "type": "participant"
+          },
+          "visible": true
+        }
+      ],
+      "groups": [],
+      "edges": [
+        {
+          "id": "event:0",
+          "id_origin": "sequence-order",
+          "source": "M",
+          "target": "W",
+          "label": "記下完整故障、零件與交車時間",
+          "native_type": "SOLID",
+          "source_record": {
+            "id": "0",
+            "from": "M",
+            "to": "W",
+            "message": "記下完整故障、零件與交車時間",
+            "wrap": false,
+            "type": 0,
+            "activate": false,
+            "centralConnection": 0
+          },
+          "visible": true
+        },
+        {
+          "id": "event:1",
+          "id_origin": "sequence-order",
+          "source": "W",
+          "target": "S",
+          "label": "保留未送出的草稿",
+          "native_type": "SOLID",
+          "source_record": {
+            "id": "1",
+            "from": "W",
+            "to": "S",
+            "message": "保留未送出的草稿",
+            "wrap": false,
+            "type": 0,
+            "activate": false,
+            "centralConnection": 0
+          },
+          "visible": true
+        },
+        {
+          "id": "event:2",
+          "id_origin": "sequence-order",
+          "source": "M",
+          "target": "W",
+          "label": "儲存維修",
+          "native_type": "SOLID",
+          "source_record": {
+            "id": "2",
+            "from": "M",
+            "to": "W",
+            "message": "儲存維修",
+            "wrap": false,
+            "type": 0,
+            "activate": false,
+            "centralConnection": 0
+          },
+          "visible": true
+        },
+        {
+          "id": "event:3",
+          "id_origin": "sequence-order",
+          "source": "W",
+          "target": "S",
+          "label": "寫入原始 ID 與完整記錄",
+          "native_type": "SOLID",
+          "source_record": {
+            "id": "3",
+            "from": "W",
+            "to": "S",
+            "message": "寫入原始 ID 與完整記錄",
+            "wrap": false,
+            "type": 0,
+            "activate": false,
+            "centralConnection": 0
+          },
+          "visible": true
+        },
+        {
+          "id": "event:5",
+          "id_origin": "sequence-order",
+          "source": "W",
+          "target": "M",
+          "label": "交車受阻",
+          "native_type": "DOTTED",
+          "source_record": {
+            "id": "5",
+            "from": "W",
+            "to": "M",
+            "message": "交車受阻",
+            "wrap": false,
+            "type": 1,
+            "activate": false,
+            "centralConnection": 0
+          },
+          "visible": true
+        },
+        {
+          "id": "event:6",
+          "id_origin": "sequence-order",
+          "source": "M",
+          "target": "W",
+          "label": "零件到齊",
+          "native_type": "SOLID",
+          "source_record": {
+            "id": "6",
+            "from": "M",
+            "to": "W",
+            "message": "零件到齊",
+            "wrap": false,
+            "type": 0,
+            "activate": false,
+            "centralConnection": 0
+          },
+          "visible": true
+        },
+        {
+          "id": "event:7",
+          "id_origin": "sequence-order",
+          "source": "W",
+          "target": "S",
+          "label": "更新同一筆的零件狀態",
+          "native_type": "SOLID",
+          "source_record": {
+            "id": "7",
+            "from": "W",
+            "to": "S",
+            "message": "更新同一筆的零件狀態",
+            "wrap": false,
+            "type": 0,
+            "activate": false,
+            "centralConnection": 0
+          },
+          "visible": true
+        },
+        {
+          "id": "event:9",
+          "id_origin": "sequence-order",
+          "source": "M",
+          "target": "W",
+          "label": "復原",
+          "native_type": "SOLID",
+          "source_record": {
+            "id": "9",
+            "from": "M",
+            "to": "W",
+            "message": "復原",
+            "wrap": false,
+            "type": 0,
+            "activate": false,
+            "centralConnection": 0
+          },
+          "visible": true
+        },
+        {
+          "id": "event:10",
+          "id_origin": "sequence-order",
+          "source": "W",
+          "target": "S",
+          "label": "還原原始零件狀態",
+          "native_type": "SOLID",
+          "source_record": {
+            "id": "10",
+            "from": "W",
+            "to": "S",
+            "message": "還原原始零件狀態",
+            "wrap": false,
+            "type": 0,
+            "activate": false,
+            "centralConnection": 0
+          },
+          "visible": true
+        },
+        {
+          "id": "event:13",
+          "id_origin": "sequence-order",
+          "source": "M",
+          "target": "W",
+          "label": "完成，可以交車",
+          "native_type": "SOLID",
+          "source_record": {
+            "id": "13",
+            "from": "M",
+            "to": "W",
+            "message": "完成，可以交車",
+            "wrap": false,
+            "type": 0,
+            "activate": false,
+            "centralConnection": 0
+          },
+          "visible": true
+        },
+        {
+          "id": "event:14",
+          "id_origin": "sequence-order",
+          "source": "W",
+          "target": "S",
+          "label": "保存完成進度",
+          "native_type": "SOLID",
+          "source_record": {
+            "id": "14",
+            "from": "W",
+            "to": "S",
+            "message": "保存完成進度",
+            "wrap": false,
+            "type": 0,
+            "activate": false,
+            "centralConnection": 0
+          },
+          "visible": true
+        },
+        {
+          "id": "event:15",
+          "id_origin": "sequence-order",
+          "source": "W",
+          "target": "M",
+          "label": "可交車",
+          "native_type": "DOTTED",
+          "source_record": {
+            "id": "15",
+            "from": "W",
+            "to": "M",
+            "message": "可交車",
+            "wrap": false,
+            "type": 1,
+            "activate": false,
+            "centralConnection": 0
+          },
+          "visible": true
+        }
+      ],
+      "labels": [],
+      "layers": [],
+      "warnings": [],
+      "native_type": "sequence",
+      "sequence": {
+        "participants": [
+          {
+            "id": "M",
+            "native_record": {
+              "name": "M",
+              "description": "技師 / Mechanic",
+              "wrap": false,
+              "links": {},
+              "properties": {},
+              "actorCnt": null,
+              "rectData": null,
+              "type": "participant",
+              "nextActor": "W"
+            }
+          },
+          {
+            "id": "W",
+            "native_record": {
+              "name": "W",
+              "description": "SPOKE 工作台",
+              "wrap": false,
+              "prevActor": "M",
+              "links": {},
+              "properties": {},
+              "actorCnt": null,
+              "rectData": null,
+              "type": "participant",
+              "nextActor": "S"
+            }
+          },
+          {
+            "id": "S",
+            "native_record": {
+              "name": "S",
+              "description": "本機儲存 / Local storage",
+              "wrap": false,
+              "prevActor": "W",
+              "links": {},
+              "properties": {},
+              "actorCnt": null,
+              "rectData": null,
+              "type": "participant"
+            }
+          }
+        ],
+        "events": [
+          {
+            "index": 0,
+            "kind": "SOLID",
+            "native_record": {
+              "id": "0",
+              "from": "M",
+              "to": "W",
+              "message": "記下完整故障、零件與交車時間",
+              "wrap": false,
+              "type": 0,
+              "activate": false,
+              "centralConnection": 0
+            }
+          },
+          {
+            "index": 1,
+            "kind": "SOLID",
+            "native_record": {
+              "id": "1",
+              "from": "W",
+              "to": "S",
+              "message": "保留未送出的草稿",
+              "wrap": false,
+              "type": 0,
+              "activate": false,
+              "centralConnection": 0
+            }
+          },
+          {
+            "index": 2,
+            "kind": "SOLID",
+            "native_record": {
+              "id": "2",
+              "from": "M",
+              "to": "W",
+              "message": "儲存維修",
+              "wrap": false,
+              "type": 0,
+              "activate": false,
+              "centralConnection": 0
+            }
+          },
+          {
+            "index": 3,
+            "kind": "SOLID",
+            "native_record": {
+              "id": "3",
+              "from": "W",
+              "to": "S",
+              "message": "寫入原始 ID 與完整記錄",
+              "wrap": false,
+              "type": 0,
+              "activate": false,
+              "centralConnection": 0
+            }
+          },
+          {
+            "index": 4,
+            "kind": "ALT_START",
+            "native_record": {
+              "id": "4",
+              "message": "等待零件",
+              "wrap": false,
+              "type": 12,
+              "activate": false,
+              "centralConnection": 0
+            }
+          },
+          {
+            "index": 5,
+            "kind": "DOTTED",
+            "native_record": {
+              "id": "5",
+              "from": "W",
+              "to": "M",
+              "message": "交車受阻",
+              "wrap": false,
+              "type": 1,
+              "activate": false,
+              "centralConnection": 0
+            }
+          },
+          {
+            "index": 6,
+            "kind": "SOLID",
+            "native_record": {
+              "id": "6",
+              "from": "M",
+              "to": "W",
+              "message": "零件到齊",
+              "wrap": false,
+              "type": 0,
+              "activate": false,
+              "centralConnection": 0
+            }
+          },
+          {
+            "index": 7,
+            "kind": "SOLID",
+            "native_record": {
+              "id": "7",
+              "from": "W",
+              "to": "S",
+              "message": "更新同一筆的零件狀態",
+              "wrap": false,
+              "type": 0,
+              "activate": false,
+              "centralConnection": 0
+            }
+          },
+          {
+            "index": 8,
+            "kind": "OPT_START",
+            "native_record": {
+              "id": "8",
+              "message": "標記錯誤",
+              "wrap": false,
+              "type": 15,
+              "activate": false,
+              "centralConnection": 0
+            }
+          },
+          {
+            "index": 9,
+            "kind": "SOLID",
+            "native_record": {
+              "id": "9",
+              "from": "M",
+              "to": "W",
+              "message": "復原",
+              "wrap": false,
+              "type": 0,
+              "activate": false,
+              "centralConnection": 0
+            }
+          },
+          {
+            "index": 10,
+            "kind": "SOLID",
+            "native_record": {
+              "id": "10",
+              "from": "W",
+              "to": "S",
+              "message": "還原原始零件狀態",
+              "wrap": false,
+              "type": 0,
+              "activate": false,
+              "centralConnection": 0
+            }
+          },
+          {
+            "index": 11,
+            "kind": "OPT_END",
+            "native_record": {
+              "id": "11",
+              "message": "",
+              "wrap": false,
+              "type": 16,
+              "activate": false,
+              "centralConnection": 0
+            }
+          },
+          {
+            "index": 12,
+            "kind": "ALT_END",
+            "native_record": {
+              "id": "12",
+              "message": "",
+              "wrap": false,
+              "type": 14,
+              "activate": false,
+              "centralConnection": 0
+            }
+          },
+          {
+            "index": 13,
+            "kind": "SOLID",
+            "native_record": {
+              "id": "13",
+              "from": "M",
+              "to": "W",
+              "message": "完成，可以交車",
+              "wrap": false,
+              "type": 0,
+              "activate": false,
+              "centralConnection": 0
+            }
+          },
+          {
+            "index": 14,
+            "kind": "SOLID",
+            "native_record": {
+              "id": "14",
+              "from": "W",
+              "to": "S",
+              "message": "保存完成進度",
+              "wrap": false,
+              "type": 0,
+              "activate": false,
+              "centralConnection": 0
+            }
+          },
+          {
+            "index": 15,
+            "kind": "DOTTED",
+            "native_record": {
+              "id": "15",
+              "from": "W",
+              "to": "M",
+              "message": "可交車",
+              "wrap": false,
+              "type": 1,
+              "activate": false,
+              "centralConnection": 0
+            }
+          }
+        ],
+        "boxes": [],
+        "created": {},
+        "destroyed": {},
+        "sequence_numbers": false,
+        "title": "",
+        "description": ""
+      },
+      "semantic_status": "complete",
+      "native_svg_serialization": "XMLSerializer applied to the rendered native SVG DOM",
+      "geometry_provenance": "actual Chromium native SVG",
+      "rendered_svg": "evidence/v08/ordinary-cold-36/phase2/diagram-native/page-0.svg"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "sequence-geometry-manual",
+      "message": "Official ordered participants/events are extracted. Actor/lifeline/message geometry needs visual inspection of the native SVG."
+    }
+  ],
+  "runtime": {
+    "node": "v24.15.0",
+    "renderer": {
+      "name": "mermaid",
+      "version": "12.4.1"
+    },
+    "browser": "159.0.8154.6"
+  },
+  "selected_pages": [
+    0
+  ],
+  "review": {
+    "0": {
+      "status": "partial",
+      "findings": [],
+      "coverage": {
+        "node_bounds": {
+          "measured": 0,
+          "expected": 3
+        },
+        "group_bounds": {
+          "measured": 0,
+          "expected": 0
+        },
+        "bound_label_bounds": {
+          "measured": 0,
+          "expected": 0
+        },
+        "edge_routes": {
+          "measured": 0,
+          "expected": 12
+        },
+        "method": "Native axis-aligned bounds; 1 px overlap / 2 px containment tolerance. Native SVG routes sampled at <=2 px except explicit capped paths.",
+        "not_checked": [
+          "perceptual readability",
+          "line-line crossings",
+          "occlusion and clipping masks",
+          "contrast",
+          "nonrectangular silhouette intersection"
+        ],
+        "unmeasured_nodes": [
+          "M",
+          "W",
+          "S"
+        ],
+        "unmeasured_groups": [],
+        "unmeasured_labels": [],
+        "unmeasured_edges": [
+          "event:0",
+          "event:1",
+          "event:2",
+          "event:3",
+          "event:5",
+          "event:6",
+          "event:7",
+          "event:9",
+          "event:10",
+          "event:13",
+          "event:14",
+          "event:15"
+        ],
+        "status": "partial"
+      },
+      "source_warnings": []
+    }
+  }
+}

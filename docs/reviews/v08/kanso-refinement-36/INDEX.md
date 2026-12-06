@@ -1,0 +1,15 @@
+# Kanso refinement36 handoff
+
+- [Builder report](REPORT.md)
+- [Exact public manifest](PUBLIC-MANIFEST.json)
+- [Source patch](kanso-refinement36.patch)
+- [Visual composition decision](composition-decision.md)
+- [Preserved failures and corrections](FAILURES-AND-CORRECTIONS.md)
+- [Neutral independent UI operations](OPERATIONS.md)
+- [Neutral fixture launcher](neutral-fixture.mjs)
+- [Frozen source/build inventory](../../../../evidence/v08/kanso-refinement-36/frozen-source.json)
+- [Matched visual evidence](../../../../evidence/v08/kanso-refinement-36/matched-evidence-pairs.json)
+- [Full native difference counts](../../../../evidence/v08/kanso-refinement-36/native-difference-counts.json)
+- [Complete typography observations](../../../../evidence/v08/kanso-refinement-36/typography-observations-summary.json)
+- [Existing wiki reference records](../../../../evidence/v08/kanso-refinement-36/existing-wiki-reference-full-records.json)
+- [Process exits](../../../../evidence/v08/kanso-refinement-36/process-exits.json)

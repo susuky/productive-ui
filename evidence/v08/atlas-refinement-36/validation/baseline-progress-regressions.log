@@ -1,0 +1,132 @@
+(node:2380236) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ all recorded sets keep Save progress active until explicit Finish: batch=true (188.175305ms)
+✖ all recorded sets keep Save progress active until explicit Finish: batch=false (29.787732ms)
+✖ all recorded sets do not implicitly finish through ordinary Save: batch=true (35.7132ms)
+✖ all recorded sets do not implicitly finish through ordinary Save: batch=false (28.831343ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 562.496508
+
+✖ failing tests:
+
+test at ../progress-baseline-regression.test.ts:250:36
+✖ all recorded sets keep Save progress active until explicit Finish: batch=true (188.175305ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '完成訓練' !== '儲存進度'
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-refinement-36/progress-baseline-regression.test.ts:256:16)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '完成訓練',
+    expected: '儲存進度',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../progress-baseline-regression.test.ts:250:36
+✖ all recorded sets keep Save progress active until explicit Finish: batch=false (29.787732ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '完成訓練' !== '儲存進度'
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-refinement-36/progress-baseline-regression.test.ts:256:16)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '完成訓練',
+    expected: '儲存進度',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../progress-baseline-regression.test.ts:276:36
+✖ all recorded sets do not implicitly finish through ordinary Save: batch=true (35.7132ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      {
+        createdAt: '2026-10-19T00:00:00Z',
+        data: {
+          exerciseId: 'c0f1a940-39ad-4af0-b1c8-a5f5008c0c18',
+  ...
+          name: 'Upper A',
+  +       recordedAt: '2026-12-06T02:05:44.752Z',
+  +       status: 'completed'
+  -       status: 'active'
+        },
+        deletedAt: null,
+        id: 'ff11b87c-b72e-47ff-9c58-b653bc7d3f2f',
+        kind: 'sessions',
+  +     revision: 2,
+  +     updatedAt: '2026-12-06T02:05:44.752Z',
+  -     revision: 1,
+  -     updatedAt: '2026-10-19T00:00:00Z',
+        userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf'
+      },
+      {
+        createdAt: '2026-10-19T00:00:00Z',
+        data: {
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-refinement-36/progress-baseline-regression.test.ts:283:16)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { kind: 'blocks', id: '8ee2c678-0a47-44cc-b3e2-ea5528093484', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'blocks', id: '967ab85f-4d01-44f3-87d5-257094921fe9', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'blocks', id: 'a40d69b8-4733-4e13-9df0-5c5d5ff33321', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'exercises', id: '13c4da19-ac96-4632-9c11-aa8e98cd6167', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'exercises', id: '2aea979a-d6a8-4d27-b2fc-cc283ab24ce0', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'exercises', id: 'c0f1a940-39ad-4af0-b1c8-a5f5008c0c18', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { id: 'ff11b87c-b72e-47ff-9c58-b653bc7d3f2f', kind: 'sessions', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.752Z', deletedAt: null, data: [Object] }, { id: '0eaeaa67-e765-47fd-94e8-1e4ebf774a94', kind: 'sets', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.748Z', deletedAt: null, data: [Object] }, { id: '1597afe3-01d4-4da1-afd0-93dbfe914606', kind: 'sets', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.747Z', deletedAt: null, data: [Object] }, { id: '3748390d-bf39-4a80-84a3-e0ae4ff07f50', kind: 'sets', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.746Z', deletedAt: null, data: [Object] }, { id: '83a795a8-318a-4c0d-8bfe-069c760026a1', kind: 'sets', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.742Z', deletedAt: null, data: [Object] }, { kind: 'sets', id: '856cce1d-7065-4d6f-a838-c85dd4b02e9b', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'sets', id: '9de887be-9000-4bf4-918b-f4d09cbd7dec', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'sets', id: 'a3a91dd1-bff2-4974-b904-7652b5d5f5c8', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { id: 'c3bbd5e5-8cf1-48cc-aabd-684b334017ba', kind: 'sets', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.743Z', deletedAt: null, data: [Object] }, { kind: 'sets', id: 'd35ca6c3-ba20-48c9-9508-94014da95f54', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { id: 'd9d69b0c-a9ee-4284-8316-15d38bfd4d42', kind: 'sets', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.744Z', deletedAt: null, data: [Object] }, { id: 'f5f100d6-9c75-472c-84c5-57161c5ba58e', kind: 'sets', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.749Z', deletedAt: null, data: [Object] }, { id: 'fc4aa56d-b8a5-4d03-8fc7-40b840306f66', kind: 'sets', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.750Z', deletedAt: null, data: [Object] } ],
+    expected: [ { kind: 'blocks', id: '8ee2c678-0a47-44cc-b3e2-ea5528093484', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'blocks', id: '967ab85f-4d01-44f3-87d5-257094921fe9', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'blocks', id: 'a40d69b8-4733-4e13-9df0-5c5d5ff33321', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'exercises', id: '13c4da19-ac96-4632-9c11-aa8e98cd6167', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'exercises', id: '2aea979a-d6a8-4d27-b2fc-cc283ab24ce0', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'exercises', id: 'c0f1a940-39ad-4af0-b1c8-a5f5008c0c18', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'sessions', id: 'ff11b87c-b72e-47ff-9c58-b653bc7d3f2f', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { id: '0eaeaa67-e765-47fd-94e8-1e4ebf774a94', kind: 'sets', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.748Z', deletedAt: null, data: [Object] }, { id: '1597afe3-01d4-4da1-afd0-93dbfe914606', kind: 'sets', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.747Z', deletedAt: null, data: [Object] }, { id: '3748390d-bf39-4a80-84a3-e0ae4ff07f50', kind: 'sets', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.746Z', deletedAt: null, data: [Object] }, { id: '83a795a8-318a-4c0d-8bfe-069c760026a1', kind: 'sets', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.742Z', deletedAt: null, data: [Object] }, { kind: 'sets', id: '856cce1d-7065-4d6f-a838-c85dd4b02e9b', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'sets', id: '9de887be-9000-4bf4-918b-f4d09cbd7dec', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'sets', id: 'a3a91dd1-bff2-4974-b904-7652b5d5f5c8', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { id: 'c3bbd5e5-8cf1-48cc-aabd-684b334017ba', kind: 'sets', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.743Z', deletedAt: null, data: [Object] }, { kind: 'sets', id: 'd35ca6c3-ba20-48c9-9508-94014da95f54', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { id: 'd9d69b0c-a9ee-4284-8316-15d38bfd4d42', kind: 'sets', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.744Z', deletedAt: null, data: [Object] }, { id: 'f5f100d6-9c75-472c-84c5-57161c5ba58e', kind: 'sets', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.749Z', deletedAt: null, data: [Object] }, { id: 'fc4aa56d-b8a5-4d03-8fc7-40b840306f66', kind: 'sets', userId: '8e157b82-84a2-40fa-92b9-09268a3dd6cf', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.750Z', deletedAt: null, data: [Object] } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ../progress-baseline-regression.test.ts:276:36
+✖ all recorded sets do not implicitly finish through ordinary Save: batch=false (28.831343ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      {
+        createdAt: '2026-10-19T00:00:00Z',
+        data: {
+          exerciseId: '9a25c968-14ed-48b1-b55f-9a9e7542717f',
+  ...
+          name: 'Upper A',
+  +       recordedAt: '2026-12-06T02:05:44.787Z',
+  +       status: 'completed'
+  -       status: 'active'
+        },
+        deletedAt: null,
+        id: '7c9cc8a4-f67b-42aa-823d-9d0d273c2b4b',
+        kind: 'sessions',
+  +     revision: 2,
+  +     updatedAt: '2026-12-06T02:05:44.787Z',
+  -     revision: 1,
+  -     updatedAt: '2026-10-19T00:00:00Z',
+        userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7'
+      },
+      {
+        createdAt: '2026-10-19T00:00:00Z',
+        data: {
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-refinement-36/progress-baseline-regression.test.ts:283:16)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { kind: 'blocks', id: 'a61609e2-b995-4014-ae7e-5bb9dff0fb19', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'blocks', id: 'b08f1336-490f-4c37-ab9c-6ca02eb2a0b4', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'blocks', id: 'ca5b5b2f-f1e6-4d1c-91d7-903c7976312f', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'exercises', id: '5db06d42-5cd4-4eef-a74c-09ba8763fe78', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'exercises', id: '9a25c968-14ed-48b1-b55f-9a9e7542717f', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'exercises', id: 'd056ae0a-537f-40b9-8a9a-16c2d6d53be9', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { id: '7c9cc8a4-f67b-42aa-823d-9d0d273c2b4b', kind: 'sessions', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.787Z', deletedAt: null, data: [Object] }, { id: '30121e62-a035-4f34-9c34-150e8ef5c526', kind: 'sets', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.781Z', deletedAt: null, data: [Object] }, { id: '5f4b8f21-d88f-42e8-beaf-9c026119a926', kind: 'sets', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.784Z', deletedAt: null, data: [Object] }, { kind: 'sets', id: '5f68091a-12bf-4ca7-8f9f-158f6f1c7aa8', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { id: '725fbacb-221a-4d18-8848-c9ce252bfc8d', kind: 'sets', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.785Z', deletedAt: null, data: [Object] }, { id: '7ae92041-2a14-40f2-bb39-86ce267a4d34', kind: 'sets', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.783Z', deletedAt: null, data: [Object] }, { id: '7ea21564-394b-4121-ba65-173bc1cba20a', kind: 'sets', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.782Z', deletedAt: null, data: [Object] }, { kind: 'sets', id: '7eb770a3-f21e-4c2d-ac07-4b379b7cc4c5', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { id: '864d364c-27d5-4219-aa51-22da4b5ab31d', kind: 'sets', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.779Z', deletedAt: null, data: [Object] }, { kind: 'sets', id: '8cbdab26-d585-40c8-8e41-a8325b30dd3f', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { id: 'b5efd469-6d47-4af0-a8cd-14a6f7d7f063', kind: 'sets', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.780Z', deletedAt: null, data: [Object] }, { kind: 'sets', id: 'cb1f488b-749a-4aa1-9fac-5c91b8d2cd81', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { id: 'f383685d-00da-4a65-a3c3-b1517b6c0ca2', kind: 'sets', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.786Z', deletedAt: null, data: [Object] } ],
+    expected: [ { kind: 'blocks', id: 'a61609e2-b995-4014-ae7e-5bb9dff0fb19', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'blocks', id: 'b08f1336-490f-4c37-ab9c-6ca02eb2a0b4', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'blocks', id: 'ca5b5b2f-f1e6-4d1c-91d7-903c7976312f', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'exercises', id: '5db06d42-5cd4-4eef-a74c-09ba8763fe78', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'exercises', id: '9a25c968-14ed-48b1-b55f-9a9e7542717f', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'exercises', id: 'd056ae0a-537f-40b9-8a9a-16c2d6d53be9', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { kind: 'sessions', id: '7c9cc8a4-f67b-42aa-823d-9d0d273c2b4b', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { id: '30121e62-a035-4f34-9c34-150e8ef5c526', kind: 'sets', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.781Z', deletedAt: null, data: [Object] }, { id: '5f4b8f21-d88f-42e8-beaf-9c026119a926', kind: 'sets', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.784Z', deletedAt: null, data: [Object] }, { kind: 'sets', id: '5f68091a-12bf-4ca7-8f9f-158f6f1c7aa8', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { id: '725fbacb-221a-4d18-8848-c9ce252bfc8d', kind: 'sets', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.785Z', deletedAt: null, data: [Object] }, { id: '7ae92041-2a14-40f2-bb39-86ce267a4d34', kind: 'sets', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.783Z', deletedAt: null, data: [Object] }, { id: '7ea21564-394b-4121-ba65-173bc1cba20a', kind: 'sets', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.782Z', deletedAt: null, data: [Object] }, { kind: 'sets', id: '7eb770a3-f21e-4c2d-ac07-4b379b7cc4c5', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { id: '864d364c-27d5-4219-aa51-22da4b5ab31d', kind: 'sets', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.779Z', deletedAt: null, data: [Object] }, { kind: 'sets', id: '8cbdab26-d585-40c8-8e41-a8325b30dd3f', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { id: 'b5efd469-6d47-4af0-a8cd-14a6f7d7f063', kind: 'sets', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.780Z', deletedAt: null, data: [Object] }, { kind: 'sets', id: 'cb1f488b-749a-4aa1-9fac-5c91b8d2cd81', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 1, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-10-19T00:00:00Z', deletedAt: null, data: [Object] }, { id: 'f383685d-00da-4a65-a3c3-b1517b6c0ca2', kind: 'sets', userId: '14bc2ec2-c210-48e6-9000-2aa4f2358ed7', revision: 2, createdAt: '2026-10-19T00:00:00Z', updatedAt: '2026-12-06T02:05:44.786Z', deletedAt: null, data: [Object] } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

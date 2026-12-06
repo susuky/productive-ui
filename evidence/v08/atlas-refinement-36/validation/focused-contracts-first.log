@@ -1,0 +1,100 @@
+(node:2380672) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the entire pinned exercise catalog has Traditional Chinese and Japanese display names (5.514663ms)
+✔ display follows the current locale while unknown custom names and stored snapshots stay intact (0.241243ms)
+✔ broad aliases cannot erase canonical seated, full-range or grip variants (0.203254ms)
+✔ catalog search finds the same exercise in three languages and keeps original data and custom aliases (5.655141ms)
+✔ journal and reader search include localized historical names even after the exercise definition is removed (0.857105ms)
+✔ automatic workout titles and analysis labels follow locale while manual names stay verbatim (0.466411ms)
+✔ analysis search normalizes complete hyphenated names and NFKC queries identically to its index (0.224868ms)
+✔ property CATALOG-01: every published exercise remains searchable by its localized names without changing canonical identity (46.490809ms)
+✔ Back Squat resolves the existing barbell squat identity without rewriting saved aliases (21.24034ms)
+(node:2380673) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ native Overview reads the shared daily summary without raw signals and bounds custom readings to seven days (12.845355ms)
+✔ native Overview keeps the 28-day HRV baseline for a reading at the start of its displayed week (15.882629ms)
+✔ native editor resolves old session attachments from the same database version (0.370873ms)
+✔ Galaxy settings read only recent health summaries instead of full 30/90-day signal histories (0.226329ms)
+✔ native Overview includes the referenced exercise definition for its workout units (0.533495ms)
+✔ native Nutrition excludes 100k heart records while keeping cross-month meals, consumed batch children and target inputs (57.899863ms)
+✔ Nutrition daily energy reads the selected date and updated activity independently from its route records (4.635635ms)
+(node:2380674) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ calendar disclosure keeps date navigation and isolates owner/privacy state (349.821174ms)
+✔ server rendering starts collapsed without reading the viewport (14.910587ms)
+✔ scoped sets keep the active editor available and ignore a previous workout read after a newer view (17.65581ms)
+✖ icon controls keep the original handlers and secondary tools stay collapsed (10.538138ms)
+✔ save button still invokes durable batch save and acknowledges after persistence (9.215845ms)
+✖ mobile CSS puts save and Coach in flow without hiding the focused-input launcher (2.554558ms)
+✔ property TRAINREF-01: generated previous-workout arrival orders cannot cross view owner repository privacy or unmount boundaries (19.045879ms)
+✔ property TRAINREF-02: generated calendar selections reset pagination and isolate disclosure identity by owner and privacy (3396.454991ms)
+(node:2380680) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=true (197.117897ms)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: during_training, batch=true (20.01714ms)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=false (18.29624ms)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: during_training, batch=false (19.421589ms)
+✔ failed whole-workout save retains a completed edit and planned input, then retry persists exactly the intended results (26.828488ms)
+✔ untouched incomplete planned prescription does not block saving the four actual sets (20.460004ms)
+✔ newly added input saves as planned with edited existing plans through reload: batch=true (43.420994ms)
+✔ newly added input saves as planned with edited existing plans through reload: batch=false (35.008972ms)
+✔ a new planned row keeps an otherwise fully recorded workout active: batch=true (31.932717ms)
+✔ a new planned row keeps an otherwise fully recorded workout active: batch=false (26.334263ms)
+✔ Record then unrecord survives whole-workout Save and reload without losing values: batch=true (24.040017ms)
+✔ Record then unrecord survives whole-workout Save and reload without losing values: batch=false (19.977188ms)
+✔ Finish reveals its workout while retaining the history date, page and detail mode (10.62299ms)
+✔ save retains an explicit analysis return with its selection and scroll (9.134128ms)
+✔ Undo delete restores a new set with its exact edited fields and Save keeps it through reload (19.559813ms)
+✔ all recorded sets keep Save progress active until explicit Finish: batch=true (48.119817ms)
+✔ all recorded sets keep Save progress active until explicit Finish: batch=false (51.333254ms)
+✔ all recorded sets do not implicitly finish through ordinary Save: batch=true (28.089035ms)
+✔ all recorded sets do not implicitly finish through ordinary Save: batch=false (22.466145ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 41
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3956.646566
+
+✖ failing tests:
+
+test at tests/training-mobile-hierarchy.test.ts:82:1
+✖ icon controls keep the original handlers and secondary tools stay collapsed (10.538138ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(common)
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-refinement-36/source/tests/training-mobile-hierarchy.test.ts:88:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/training-mobile-hierarchy.test.ts:139:1
+✖ mobile CSS puts save and Coach in flow without hiding the focused-input launcher (2.554558ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /training-save-bar\s*\{[^}]*position: static/. Input:
+  
+  '@media (max-width: 760px) {\n' +
+    '  .training-history-layout { gap: .25rem; margin-block-start: .5rem; }\n' +
+    '  .training-calendar-disclosure[open] { padding-block-end: .75rem; }\n' +
+    '}'
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-refinement-36/source/tests/training-mobile-hierarchy.test.ts:143:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '@media (max-width: 760px) {\n  .training-history-layout { gap: .25rem; margin-block-start: .5rem; }\n  .training-calendar-disclosure[open] { padding-block-end: .75rem; }\n}',
+    expected: /training-save-bar\s*\{[^}]*position: static/,
+    operator: 'match',
+    diff: 'simple'
+  }

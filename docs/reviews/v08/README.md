@@ -43,7 +43,13 @@ Daily35 used fresh original records and the exact integrated34 frontends. It acc
 
 The [breadth35 operated delivery](skill-breadth-35/HANDOFF.md) is integrated into the shipping skill. It includes source-backed React acceptance, project edit hooks, static operated-screen capture, 12 original material/style directions, 15 stack routes, licensed-media acquisition, native Mermaid sequence/state/ER/quadrant and PlantUML sequence handling, standalone diagram export, 166 Apple topic locators and six framework boundaries. The core routes to optional chapters when a task needs them. [Exact integration](../../../evidence/v08/release-integration-36/skill-integration.json).
 
-Actual local operations and original failures are recorded. Stitch remote operation and an authenticated hosted Claude Code hook event remain unexecuted in that delivery. Fresh ordinary36 review receives the immutable integrated package only after sealing its independent UI operation. The 84-point package judgment below retains its original R33 scope.
+Actual local operations and original failures are recorded. Stitch remote operation and an authenticated hosted Claude Code hook event remain unexecuted in that delivery. Ordinary36 completed its immutable-package review after sealing its independent UI operation; its full result is recorded below. The 84-point package judgment below retains its original R33 scope.
+
+### Sealed ordinary36 package judgment: 90/100
+
+[The complete second phase](ordinary-cold-36/phase2-report.md) selects the immutable integrated R36 package as the daily sole UI/UX skill, 90/100. Under criteria fixed before package reading, the same agent built and assessed SPOKE from ordinary intent: first delivery90, final autonomous improvement94, and consequential evolution93. Six complete native records and IDs survive; parts receipt takes two visible actions instead of four. Its nine-package decisions are four Yes and five Conditional. The [frozen first and final apps](../../studies/plain-brief-repair/) preserve originals and rejected variants.
+
+After that seal, [ordinary refinement37](ordinary-refinement-37/REPORT.md) integrates Coffee17, Pottery12 and Workspace33; [Atlas36](atlas-refinement-36/REPORT.md) and [Kanso36](kanso-refinement-36/REPORT.md) are deployed. Fresh daily38 and ordinary39 operate those exact frozen products with their own preregistered rubrics. [Diagram38](diagram-refinement-38/REPORT.md) repairs the observed phone event flow; [first-delivery38](first-delivery-38/REPORT.md) carries the observed autonomous pass and failed-save behavior into the shipping instructions. Historical scores stay with their original inputs.
 
 ### Sealed package judgment:84/100
 

@@ -1,0 +1,8 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "text": "從等料到交車 / From parts to pickup\n\nFor the mechanic taking over a workshop shift.\n\n同一筆維修記錄保留完整內容；到料與復原只改變零件狀態。\nEvent order\nSOLID M → W · 記下完整故障、零件與交車時間\nSOLID W → S · 保留未送出的草稿\nSOLID M → W · 儲存維修\nSOLID W → S · 寫入原始 ID 與完整記錄\nALT_START · 等待零件\nDOTTED W → M · 交車受阻\nSOLID M → W · 零件到齊\nSOLID W → S · 更新同一筆的零件狀態\nOPT_START · 標記錯誤\nSOLID M → W · 復原\nSOLID W → S · 還原原始零件狀態\nOPT_END\nALT_END\nSOLID M → W · 完成，可以交車\nSOLID W → S · 保存完成進度\nDOTTED W → M · 可交車",
+  "scrollWidth": 390
+}

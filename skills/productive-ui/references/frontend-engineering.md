@@ -51,7 +51,7 @@ When a whole-record Save includes row-level drafts, apply the acknowledgment to 
 
 Browser storage can throw; keep the write inside the error handling that controls the saved indicator. Optional filter or scroll writes should leave navigation operable when they fail. See [Storage.setItem exceptions](https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem#exceptions).
 
-Verify a successful edit by leaving, returning, and reloading. Exercise the actual write failure once; confirm input remains and no saved message appears.
+Verify a successful edit by leaving, returning, and reloading. Exercise the actual write failure through the visible Save action, including explicit submission after a draft write fails. Keep committed in-memory records aligned with the failed persistence result: compute the next values separately or restore the previous committed state, while preserving the full draft. Inspect the native export during failure, then retry and reload; a new record should appear exactly once, and failed completion or property changes should retain the original committed values and IDs.
 
 Verify what the write means, including untouched values. Prefilled plans, defaults and suggestions remain pending until the person explicitly records them as actual results. Replay a partly completed task, inspect its stored rows after reload, then inspect the history and aggregate totals derived from those rows. Apply the same semantics through validation, batched writes and sequential writes.
 
