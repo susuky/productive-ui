@@ -14,7 +14,7 @@ python3 scripts/design-catalog.py search react-native accessibility --kind stack
 python3 scripts/design-catalog.py search ocean art --kind asset
 ```
 
-The agent chooses the direction. The catalog supplies composition, typography, material, density, semantic palette and concrete review actions. Querying a stack returns its current official route and a version action; inspect the project's installed version before using an API. JavaFX and React Native queries can target their versioned documentation. Other stacks name the runtime/deployment constraint to inspect.
+The agent chooses the direction. The catalog supplies composition, typography, material, density, semantic palette and concrete review actions. Search compares whole words in the actual subject and design fields, prefers the strongest coverage of the request, and reports unmatched terms. Read those gaps before choosing a direction; use the real subject and content to develop what the catalog does not describe. Querying a stack returns its current official route and a version action; inspect the project's installed version before using an API. JavaFX and React Native queries can target their versioned documentation. Other stacks name the runtime/deployment constraint to inspect.
 
 Choose a material because it expresses the product's actual subject: paper for a reading or print experience, an exact working specimen for an engineering tool, real food or a useful menu for a restaurant. Produce two compositions with the same content, not two recolorings. The catalog is a starting grammar; modify it when the actual brand and content earn a better one.
 
