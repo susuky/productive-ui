@@ -12,6 +12,7 @@ SOURCE="$RUNTIME/Afterlight-source"
 BUILD="$RUNTIME/build"
 SIM=""
 HOST_PID=""
+SIMULATOR_APP_PID=""
 cleanup() {
   set +e
   if [[ -n "$HOST_PID" ]]; then
@@ -23,6 +24,11 @@ cleanup() {
   if [[ -n "$SIM" ]]; then
     xcrun simctl shutdown "$SIM" >> "$OUT/cleanup.log" 2>&1
     printf 'task-owned simulator shutdown exit %s\n' "$?" >> "$OUT/cleanup.log"
+  fi
+  if [[ -n "$SIMULATOR_APP_PID" ]]; then
+    kill "$SIMULATOR_APP_PID" 2>/dev/null
+    wait "$SIMULATOR_APP_PID" 2>/dev/null
+    printf 'task-owned Simulator UI process stopped\n' >> "$OUT/cleanup.log"
   fi
   date -u +"%Y-%m-%dT%H:%M:%SZ" >> "$OUT/cleanup.log"
 }
@@ -46,6 +52,10 @@ curl --retry 120 --retry-connrefused --retry-delay 1 --max-time 2 --retry-max-ti
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool NO
 xcrun simctl boot "$SIM"
 xcrun simctl bootstatus "$SIM" -b > "$OUT/boot.log" 2>&1
+SIMULATOR_APP="$(xcode-select -p)/Applications/Simulator.app/Contents/MacOS/Simulator"
+"$SIMULATOR_APP" -CurrentDeviceUDID "$SIM" > "$OUT/simulator-ui.log" 2>&1 &
+SIMULATOR_APP_PID=$!
+printf '%s\n' "$SIMULATOR_APP_PID" > "$OUT/simulator-ui-pid.txt"
 xcrun simctl ui "$SIM" appearance light
 xcrun simctl ui "$SIM" content_size large
 xcodebuild build-for-testing -project "$SOURCE/project/Afterlight.xcodeproj" -scheme Afterlight -destination "platform=iOS Simulator,id=$SIM" -derivedDataPath "$BUILD" CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=YES > "$OUT/build.log" 2>&1

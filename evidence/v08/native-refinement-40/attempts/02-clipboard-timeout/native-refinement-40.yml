@@ -1,0 +1,45 @@
+name: native-refinement-40
+on:
+  push:
+    branches: [review/native-refinement-40]
+    paths:
+      - .github/workflows/native-refinement-40.yml
+      - evidence/v08/native-refinement-40/NativeRefinementUITests.swift
+      - evidence/v08/native-refinement-40/controller.py
+      - evidence/v08/native-refinement-40/run-native.sh
+      - evidence/v08/native-refinement-40/source-after/**
+permissions:
+  contents: read
+jobs:
+  native:
+    name: native-${{ matrix.variant }}
+    runs-on: macos-26
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [after]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            evidence/v08/native-refinement-40
+      - uses: actions/checkout@v4
+        with:
+          ref: 7448ec272babd0c17f96f9b51a94189e369115f0
+          path: frozen-delivery
+          sparse-checkout: |
+            evidence/v08/native-cold-22-refinement2/downloads
+      - name: Run full native before and after journey
+        run: |
+          bash evidence/v08/native-refinement-40/run-native.sh "${{ matrix.variant }}" \
+            frozen-delivery/evidence/v08/native-cold-22-refinement2/downloads/Afterlight-simulator.app.zip \
+            "evidence/v08/native-refinement-40/source-${{ matrix.variant }}/Afterlight-source" \
+            ".artifacts/native-refinement-40/${{ matrix.variant }}"
+      - name: Retain complete native evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-refinement-40-${{ matrix.variant }}-${{ github.run_id }}
+          path: .artifacts/native-refinement-40/${{ matrix.variant }}
+          retention-days: 90
