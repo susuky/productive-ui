@@ -2,11 +2,35 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "products/atlas/v08/iteration-33/README.md",
+    "report": "products/atlas/v08/iteration-34/README.md",
     "task": "Start a workout. Recover a deleted set. See today’s meal.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "v0.8 iterations 1–33; integrated Atlas33 frontend and native restore deployed",
+    "afterCommit": "v0.8 iterations1–34; integrated Atlas34 frontend and Atlas33 native set restore deployed",
     "views": [
+      {
+        "id": "nutrition-phone-refinement34",
+        "label": "Nutrition summary · phone · refinement34",
+        "width": 390,
+        "height": 844,
+        "description": "Complete nutrient names and inline values; same saved meal.",
+        "before": "products/atlas/v08/iteration-34/before-phone.png",
+        "after": "products/atlas/v08/iteration-34/after-phone.png",
+        "beforeRevision": "Frozen Atlas33",
+        "afterRevision": "Frozen Atlas34 candidate; its single CSS change is integrated and deployed",
+        "note": "Same eight complete native rows, route, viewport, settled fonts and scroll. Phone summary112.797→82.797px; desktop is unchanged."
+      },
+      {
+        "id": "nutrition-desktop-refinement34",
+        "label": "Nutrition summary · desktop · refinement34",
+        "width": 1440,
+        "height": 1000,
+        "description": "Complete nutrient names and inline values; same saved meal.",
+        "before": "products/atlas/v08/iteration-34/before-desktop.png",
+        "after": "products/atlas/v08/iteration-34/after-desktop.png",
+        "beforeRevision": "Frozen Atlas33",
+        "afterRevision": "Frozen Atlas34 candidate; its single CSS change is integrated and deployed",
+        "note": "Same eight complete native rows, route, viewport, settled fonts and scroll. Phone summary112.797→82.797px; desktop is unchanged."
+      },
       {
         "id": "empty-desktop-refinement33",
         "label": "First training · desktop · refinement 33",
@@ -1752,10 +1776,18 @@ export const cases = [
       "Product TypeScript and production build pass; the existing 3001 backend/database and 3015 preview remain."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "All exercises form one running sheet. Completed workouts, notes and expired sessions reflow at 2× text.",
+    "iteration": "Aligned complete nutrition values bring the saved meal30px earlier on phone.",
     "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
-    "review": "Independent daily review 25 scored the operated Atlas25 8.64/10, accepted daily use and rejected its world-class gate. Visual26 and deployed Atlas30 have separate before/after and native evidence; their new independent verdict is pending.",
+    "review": "Sealed daily32 operated Atlas30:91/100, daily Yes and world-class No. Fresh daily35 operates the exact integrated34 frontend; its score is pending.",
     "evidence": [
+      {
+        "label": "Atlas34 compositions, complete native records and original attempts",
+        "href": "../reviews/v08/atlas-refinement-34/report.md"
+      },
+      {
+        "label": "Actual Atlas34 frontend deployment",
+        "href": "products/atlas/v08/iteration-34/deployment.json"
+      },
       {
         "label": "Atlas33 matched implementation, native restore and original failures",
         "href": "../reviews/v08/atlas-refinement-33/report.md"
@@ -1943,17 +1975,137 @@ export const cases = [
     ],
     "defaultViews": {
       "desktop": "empty-desktop-refinement33",
-      "phone": "meal-phone-refinement33"
+      "phone": "nutrition-phone-refinement34"
     }
   },
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "../reviews/v08/kanso-native-30/report.md",
+    "report": "products/kanso/v08/iteration-34/README.md",
     "task": "Find a useful idea. Return exactly where you left it.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "Kanso native30 deployed from the merged actual working tree",
+    "afterCommit": "v0.8 iterations1–34; merged actual frontend deployed with existing expense work preserved",
     "views": [
+      {
+        "id": "home-desktop-normal-refinement34",
+        "label": "home desktop normal · refinement34",
+        "width": 1440,
+        "height": 900,
+        "description": "Home index and navigation rail; same 14 synthetic records, titles, excerpts and dates.",
+        "before": "products/kanso/v08/iteration-34/before-home-desktop-normal.png",
+        "after": "products/kanso/v08/iteration-34/after-home-desktop-normal.png",
+        "beforeRevision": "Frozen Kanso30",
+        "afterRevision": "Frozen Kanso34 candidate; six-file delta integrated into actual source",
+        "note": "Home index and navigation rail; same 14 synthetic records, titles, excerpts and dates. The initial baseline capture lacks the top-right AI button present in the settled candidate capture. This pair is scoped to the index/rail, not identical whole-page chrome."
+      },
+      {
+        "id": "home-desktop-2x-refinement34",
+        "label": "home desktop 2x · refinement34",
+        "width": 1440,
+        "height": 900,
+        "description": "Same 14-record home index and navigation rail.",
+        "before": "products/kanso/v08/iteration-34/before-home-desktop-2x.png",
+        "after": "products/kanso/v08/iteration-34/after-home-desktop-2x.png",
+        "beforeRevision": "Frozen Kanso30",
+        "afterRevision": "Frozen Kanso34 candidate; six-file delta integrated into actual source",
+        "note": "Same 14-record home index and navigation rail.  Genuine doubled text, including every HTMLElement, HTML root and numeric line heights."
+      },
+      {
+        "id": "home-phone-normal-refinement34",
+        "label": "home phone normal · refinement34",
+        "width": 390,
+        "height": 844,
+        "description": "Same 14-record phone home index and navigation.",
+        "before": "products/kanso/v08/iteration-34/before-home-phone-normal.png",
+        "after": "products/kanso/v08/iteration-34/after-home-phone-normal.png",
+        "beforeRevision": "Frozen Kanso30",
+        "afterRevision": "Frozen Kanso34 candidate; six-file delta integrated into actual source",
+        "note": "Same 14-record phone home index and navigation. "
+      },
+      {
+        "id": "home-phone-2x-refinement34",
+        "label": "home phone 2x · refinement34",
+        "width": 390,
+        "height": 844,
+        "description": "Same 14-record phone home index and navigation.",
+        "before": "products/kanso/v08/iteration-34/before-home-phone-2x.png",
+        "after": "products/kanso/v08/iteration-34/after-home-phone-2x.png",
+        "beforeRevision": "Frozen Kanso30",
+        "afterRevision": "Frozen Kanso34 candidate; six-file delta integrated into actual source",
+        "note": "Same 14-record phone home index and navigation.  Genuine doubled text, including every HTMLElement, HTML root and numeric line heights."
+      },
+      {
+        "id": "fit-1024-normal-refinement34",
+        "label": "fit 1024 normal · refinement34",
+        "width": 1024,
+        "height": 768,
+        "description": "Original full-title 11-element canvas, same closed 20-note database cloned twice; identical UI action order in fresh contexts.",
+        "before": "products/kanso/v08/iteration-34/before-fit-1024-normal.png",
+        "after": "products/kanso/v08/iteration-34/after-fit-1024-normal.png",
+        "beforeRevision": "Frozen Kanso30",
+        "afterRevision": "Frozen Kanso34 candidate; six-file delta integrated into actual source",
+        "note": "Original full-title 11-element canvas, same closed 20-note database cloned twice; identical UI action order in fresh contexts. "
+      },
+      {
+        "id": "fit-1024-2x-refinement34",
+        "label": "fit 1024 2x · refinement34",
+        "width": 1024,
+        "height": 768,
+        "description": "Same original full-title 11-element canvas after true 2x and Fit All, identical UI action order in fresh contexts.",
+        "before": "products/kanso/v08/iteration-34/before-fit-1024-2x.png",
+        "after": "products/kanso/v08/iteration-34/after-fit-1024-2x.png",
+        "beforeRevision": "Frozen Kanso30",
+        "afterRevision": "Frozen Kanso34 candidate; six-file delta integrated into actual source",
+        "note": "Same original full-title 11-element canvas after true 2x and Fit All, identical UI action order in fresh contexts.  Genuine doubled text, including every HTMLElement, HTML root and numeric line heights."
+      },
+      {
+        "id": "document-menu-1440-refinement34",
+        "label": "document menu 1440 · refinement34",
+        "width": 1440,
+        "height": 900,
+        "description": "Original full long document and document menu; same data and navigation sequence.",
+        "before": "products/kanso/v08/iteration-34/before-document-menu-1440.png",
+        "after": "products/kanso/v08/iteration-34/after-document-menu-1440.png",
+        "beforeRevision": "Frozen Kanso30",
+        "afterRevision": "Frozen Kanso34 candidate; six-file delta integrated into actual source",
+        "note": "Original full long document and document menu; same data and navigation sequence. "
+      },
+      {
+        "id": "tab-menu-1440-refinement34",
+        "label": "tab menu 1440 · refinement34",
+        "width": 1440,
+        "height": 900,
+        "description": "Original full long document and its tab menu; same data and navigation sequence.",
+        "before": "products/kanso/v08/iteration-34/before-tab-menu-1440.png",
+        "after": "products/kanso/v08/iteration-34/after-tab-menu-1440.png",
+        "beforeRevision": "Frozen Kanso30",
+        "afterRevision": "Frozen Kanso34 candidate; six-file delta integrated into actual source",
+        "note": "Original full long document and its tab menu; same data and navigation sequence. "
+      },
+      {
+        "id": "insertion-before-refinement34",
+        "label": "insertion before · refinement34",
+        "width": 1440,
+        "height": 900,
+        "description": "Correct six-element edited Host/Rain checkpoint, selected Host and reload; all original native fields exact.",
+        "before": "products/kanso/v08/iteration-34/before-insertion-before.png",
+        "after": "products/kanso/v08/iteration-34/after-insertion-before.png",
+        "beforeRevision": "Frozen Kanso30",
+        "afterRevision": "Frozen Kanso34 candidate; six-file delta integrated into actual source",
+        "note": "Correct six-element edited Host/Rain checkpoint, selected Host and reload; all original native fields exact. "
+      },
+      {
+        "id": "insertion-after-refinement34",
+        "label": "insertion after · refinement34",
+        "width": 1440,
+        "height": 900,
+        "description": "Same original six-element scene plus source document inserted with the same picker actions. New card IDs naturally differ; original six fields are exact.",
+        "before": "products/kanso/v08/iteration-34/before-insertion-after.png",
+        "after": "products/kanso/v08/iteration-34/after-insertion-after.png",
+        "beforeRevision": "Frozen Kanso30",
+        "afterRevision": "Frozen Kanso34 candidate; six-file delta integrated into actual source",
+        "note": "Same original six-element scene plus source document inserted with the same picker actions. New card IDs naturally differ; original six fields are exact. "
+      },
       {
         "id": "home-visual26-1440x900-1x",
         "label": "One ordered index · 1440 × 900 · visual 26",
@@ -3760,10 +3912,18 @@ export const cases = [
       "Normal port 4310 frontend deployed; existing backend, environment and data mount retained."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "The current frontend combines the visual26 index with native30 canvas history and accessible navigation.",
+    "iteration": "A compact index, direct notebook move, connected scene insertion and reliable immediate Undo.",
     "method": "Earlier opening-time study: the original baseline and its compared production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
-    "review": "Independent daily25 scored Kanso24 8.03/10. Its original verdict remains attached to that build. The deployed native30 candidate is undergoing a new independent UI-only review.",
+    "review": "Sealed daily32 operated Kanso30:94/100, daily Yes and world-class Yes. Fresh daily35 operates the exact integrated34 frontend; its score is pending.",
     "evidence": [
+      {
+        "label": "Kanso34 full native operations, paired captures and original attempts",
+        "href": "../reviews/v08/kanso-refinement-34/report.md"
+      },
+      {
+        "label": "Actual merged Kanso34 frontend deployment",
+        "href": "products/kanso/v08/iteration-34/deployment.json"
+      },
       {
         "label": "Native30 complete operations, original failures and frozen source",
         "href": "../reviews/v08/kanso-native-30/report.md"
@@ -3942,8 +4102,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "home-visual26-1440x900-1x",
-      "phone": "home-visual26-390x844-1x"
+      "desktop": "home-desktop-normal-refinement34",
+      "phone": "home-phone-normal-refinement34"
     }
   },
   {

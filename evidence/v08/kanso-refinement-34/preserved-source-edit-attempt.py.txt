@@ -1,0 +1,179 @@
+from pathlib import Path
+import shutil,json
+root=Path('/home/nvidia/ping/productive-ui')
+p=root/'.artifacts/kanso-refinement-34/source'
+ev=root/'evidence/v08/kanso-refinement-34'
+files=['src/App.tsx','src/components/NoteTabs.tsx','src/components/CanvasEditor.tsx','src/components/knowledge-desk.css','src/styles.css','scripts/excalidraw-history.mjs']
+for rel in files:
+ out=ev/'source-before'/rel
+ out.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p/rel,out)
+def change(rel,old,new):
+ f=p/rel;s=f.read_text()
+ if s.count(old)!=1: raise RuntimeError(f'{rel}: expected one match, got {s.count(old)} for {old[:80]}')
+ f.write_text(s.replace(old,new))
+f=p/'src/components/knowledge-desk.css'
+f.write_text(f.read_text()+'''
+/* Keep the leading note inside the index rhythm, with its existing paper and serif. */
+@media (min-width:761px) {
+  .desk-record.is-continuation .desk-record-open { min-height:96px; padding-block:16px; }
+  .desk-record.is-continuation .desk-record-copy strong { font-size:1.5rem; }
+  .desk-record.is-continuation .desk-record-copy>span { margin-block-start:6px; }
+  .desk-record.is-continuation .desk-note-icon { padding-block-start:4px; }
+  .desk-index-actions select, .desk-organize { font-size:14px; }
+  .desk-record-context { font-size:13px; }
+}
+''')
+f=p/'src/styles.css'
+f.write_text(f.read_text()+'''
+/* These desktop navigation labels and disclosure glyphs were smaller than their peers. */
+@media (min-width:761px) {
+  .sidebar .primary-nav > button, .sidebar .nav-section > button,
+  .sidebar .notebook-name { font-size:14px; }
+  .sidebar .section-label, .sidebar .workspace-tree .tree-virtual-heading .section-label,
+  .sidebar .sidebar-utilities > button:first-child { font-size:14px; }
+  .sidebar .tree-toggle > svg { width:15px; height:15px; }
+  .sidebar .section-label > svg, .sidebar .section-label .icon-button > svg { width:16px; height:16px; }
+  .sidebar .sidebar-utilities > button:first-child > svg { width:18px; height:18px; }
+}
+''')
+change('src/App.tsx','aria-label="更多操作">\n                    <MoreHorizontal size={18}',
+'aria-label="筆記操作" title="筆記操作：移動、匯出與整理">\n                    <MoreHorizontal size={18}')
+move='''                    <button type="button" onClick={event => {
+                      const trigger = event.currentTarget.closest("details")?.querySelector("summary");
+                      closeDocumentMenu();
+                      trigger?.focus({ preventScroll: true });
+                      setMoveNotes({ ids: [active.id], current: active.notebook_id });
+                    }}>
+                      <Folder size={15} />移至…
+                    </button>
+'''
+change('src/App.tsx',move,'')
+anchor='''                    <button
+                      aria-pressed={panel === "links"}'''
+move=move.replace('current: active.notebook_id','current: active.parentPageId ? "page-folder-" + active.parentPageId : active.notebook_id')
+change('src/App.tsx',anchor,move+anchor)
+change('src/App.tsx','''              onDuplicate={(id) => void duplicateNotes([id])}
+              onAdd''','''              onDuplicate={(id) => void duplicateNotes([id])}
+              onMove={(id) => {
+                const note = active?.id === id ? active : notes.find(note => note.id === id);
+                setMoveNotes({ ids: [id], current: note?.parentPageId ? "page-folder-" + note.parentPageId : note?.notebook_id });
+              }}
+              onAdd''')
+change('src/components/NoteTabs.tsx','import { Copy, Link2,','import { Copy, Folder, Link2,')
+change('src/components/NoteTabs.tsx','''  onDuplicate,
+  onAdd,''','''  onDuplicate,
+  onMove,
+  onAdd,''')
+change('src/components/NoteTabs.tsx','''  onDuplicate: (id: string) => void;
+  onAdd''','''  onDuplicate: (id: string) => void;
+  onMove: (id: string) => void;
+  onAdd''')
+change('src/components/NoteTabs.tsx','''className="icon-button" aria-label={"分頁操作 " + tab.title} onClick''','''className="icon-button" aria-label={"分頁操作 " + tab.title} title="分頁操作：筆記與關閉選項" onClick''')
+change('src/components/NoteTabs.tsx','''className="tab-more" aria-label={"分頁操作 " + tab.title} aria-haspopup="menu"''','''className="tab-more" aria-label={"分頁操作 " + tab.title} title="分頁操作：筆記與關閉選項" aria-haspopup="menu"''')
+change('src/components/NoteTabs.tsx','''        { id: "copy", label: "複製連結"''','''        { id: "move", label: "移至…", icon: <Folder size={16}/>, onSelect: () => onMove(menu.target!.value.id) },
+        { id: "copy", label: "複製連結"''')
+change('src/components/CanvasEditor.tsx','''      const phone = bounds.width <= 600;
+      const neighbors = [];
+      // Follow the available reading direction without moving existing cards.
+      const cards = drawing
+        .getSceneElements()
+        .filter((el: any) => el.customData?.noteId && !el.isDeleted)
+        .sort((a: any, b: any) => phone ? a.y - b.y : a.x - b.x);
+      for (const card of cards) {
+        if (
+          card.x < x + width &&
+          card.x + card.width > x &&
+          card.y < y + height &&
+          card.y + card.height > y
+        ) {
+          neighbors.push(card);
+          if (phone) y = card.y + card.height + 24;
+          else x = card.x + card.width + 24;
+        }
+      }''','''      const phone = bounds.width <= 600;
+      const scene = drawing.getSceneElements();
+      const neighbors = scene.filter((element: any) =>
+        state.selectedElementIds[element.id] ||
+        (element.containerId && state.selectedElementIds[element.containerId]));
+      // Native bounds include rotated objects and bound text. Try the selected
+      // content's adjacent spaces; existing objects keep every authored coordinate.
+      if (scene.length) {
+        const anchor = getCommonBounds(neighbors.length ? neighbors : scene);
+        const occupied = scene.map(element => getCommonBounds([element]));
+        const gap = 24;
+        const beside = [anchor[2] + gap, anchor[1]];
+        const below = [anchor[0], anchor[3] + gap];
+        const positions = [
+          ...(phone ? [below, beside] : [beside, below]),
+          [anchor[0] - width - gap, anchor[1]],
+          [anchor[0], anchor[1] - height - gap],
+        ];
+        const clear = ([left, top]: number[]) => occupied.every(([x1, y1, x2, y2]) =>
+          left + width + gap <= x1 || left >= x2 + gap ||
+          top + height + gap <= y1 || top >= y2 + gap);
+        const position = positions.find(clear);
+        if (position) [x, y] = position;
+        else {
+          const all = getCommonBounds(scene);
+          [x, y] = phone ? [anchor[0], all[3] + gap] : [all[2] + gap, anchor[1]];
+        }
+      }''')
+change('src/components/CanvasEditor.tsx',
+'''          ? [neighbors[neighbors.length - 1], ...additions] : additions,''',
+'''          ? [...neighbors, ...additions] : additions,''')
+# Read exact fit body from the isolated source before replacing its native camera calculation.
+f=p/'src/components/CanvasEditor.tsx';s=f.read_text()
+a=s.index('  function frameContent(');b=s.index('  function readSourceCard(',a)
+fit=s[a:b]
+(ev/'baseline-frame-content-source.txt').write_text(fit)
+fit=fit.replace('''    const zoom = keepZoom''','''    const zoomControls = host.querySelector<HTMLElement>(".zoom-actions");
+    const controls = zoomControls?.getBoundingClientRect();
+    const hostBounds = host.getBoundingClientRect();
+    const bottomInset = controls && controls.height && controls.top < hostBounds.bottom &&
+      controls.bottom > hostBounds.top ? Math.max(16, hostBounds.bottom - controls.top + 16) : 16;
+    const availableHeight = Math.max(1, height - 16 - bottomInset);
+    const zoom = keepZoom''')
+fit=fit.replace('(height - 32) / (y2 - y1)','availableHeight / (y2 - y1)')
+fit=fit.replace('height / (2 * zoom) - (y1 + y2) / 2','(16 + availableHeight / 2) / zoom - (y1 + y2) / 2')
+if fit==s[a:b] or 'const availableHeight' not in fit or 'height / (2 * zoom)' in fit:
+ raise RuntimeError('fit source changed; inspect exact replacement')
+s=s[:a]+fit+s[b:];f.write_text(s)
+# Native History.record continues to own the existing stack; pure selection is navigation.
+f=p/'scripts/excalidraw-history.mjs';s=f.read_text()
+helper='''// Selection changes accompany real edits, but selecting/deselecting alone should
+// not consume a user's next Undo. Store still advances its native snapshot.
+export function isSelectionOnlyChange(elementsChange, appStateChange) {
+  if (!elementsChange.isEmpty()) return false;
+  const keys = [...Object.keys(appStateChange.delta.deleted), ...Object.keys(appStateChange.delta.inserted)];
+  return keys.length > 0 && keys.every(key =>
+    ["selectedElementIds", "selectedGroupIds", "selectedLinearElementId"].includes(key));
+}
+
+'''
+s=helper+s
+s=s.replace('"startBinding", "endBinding", "containerId", "boundElements"]);',
+'''"startBinding", "endBinding", "containerId", "boundElements", "text", "originalText"]);''',1)
+s=s.replace('''    const allowed = element.type === "arrow" ? arrowPosition : position;''','''    // A bound arrow label can rewrap when a moved endpoint changes its available
+    // width. Its complete local delta already retains the prior wrap and box.
+    const arrowLabel = element.type === "text" && changed.has(element.containerId) &&
+      next.get(element.containerId)?.type === "arrow" &&
+      next.get(element.containerId)?.boundElements?.some(binding => binding.id === id && binding.type === "text");
+    const allowed = element.type === "arrow" ? arrowPosition :
+      arrowLabel ? new Set([...position, "width", "height", "text"]) : position;''')
+old='''      if (!id.includes("@excalidraw/excalidraw/dist/") || !code.includes("redrawTextBoundingBoxes")) return null;
+      const minified'''
+new='''      if (!id.includes("@excalidraw/excalidraw/dist/")) return null;
+      const record = code.includes("record(elementsChange, appStateChange) {")
+        ? ["record(elementsChange, appStateChange) {",
+           "record(elementsChange, appStateChange) { if (isSelectionOnlyChange(elementsChange, appStateChange)) return;"]
+        : code.includes("record(o,t){let r=Pu.create(t,o);")
+        ? ["record(o,t){let r=Pu.create(t,o);",
+           "record(o,t){if(isSelectionOnlyChange(o,t))return;let r=Pu.create(t,o);"]
+        : null;
+      if (record) return { code: isSelectionOnlyChange.toString() + "\\n" + code.replace(record[0], record[1]), map: null };
+      if (!code.includes("redrawTextBoundingBoxes")) return null;
+      const minified'''
+assert old in s;s=s.replace(old,new)
+f.write_text(s)
+(ev/'changed-paths.json').write_text(json.dumps({'baseline':'.artifacts/kanso-native-30/source','candidate':'.artifacts/kanso-refinement-34/source','files':files},indent=2)+'\n')
+print(json.dumps({'changedFiles':files,'fitSource':fit},ensure_ascii=False,indent=2))
