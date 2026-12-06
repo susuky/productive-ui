@@ -1,0 +1,13 @@
+--- a/apps/web/src/pages/Overview.css
++++ b/apps/web/src/pages/Overview.css
+@@ -76,3 +76,10 @@
+ 
+ @container workspace (min-width:52rem){.overview-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.5rem 2rem}.overview-grid>.overview-health{grid-column:1;grid-row:1}.overview-grid>.overview-activity{grid-column:2;grid-row:1/3}.overview-grid>.overview-recent{grid-column:1;grid-row:2}}
+ .overview-metrics:has(>:only-child){grid-template-columns:1fr}.overview-metrics>.overview-metric:only-child{display:grid;grid-template-columns:1fr auto;align-items:center;min-block-size:5rem;padding:1rem;border:0;background:var(--surface)}.overview-metric:only-child>strong{grid-column:2;grid-row:1/3;font-size:1.75rem}.overview-metric:only-child>time{margin:0;padding:0}
++
++/* Keep complete strength values and section actions readable as text grows. */
++.overview-lifts { display:flex; flex-wrap:wrap; }
++.overview-lifts > button { flex:1 1 0; min-inline-size:max-content; }
++.overview-lifts strong { white-space:nowrap; }
++.overview-page .section-heading { flex-wrap:wrap; align-items:flex-start; }
++.overview-page .section-heading > div { flex:1 1 8em; }

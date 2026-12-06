@@ -1,0 +1,336 @@
+{
+  "phase": 1,
+  "frozen": true,
+  "frozenAt": "2026-12-06 18:14:14 UTC",
+  "reviewer": "atlas_cold_100",
+  "taskId": "d0e8841070d44ae496b0bf74c0b69399",
+  "product": "Training Atlas",
+  "targetDist": "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-96/dist-frozen",
+  "independence": {
+    "preProductRubric": "docs/reviews/v08/atlas-cold-100/rubric.md",
+    "productSourceRead": false,
+    "productiveUISkillRead": false,
+    "priorReviewsRead": false,
+    "priorScoresRead": false,
+    "patchRationaleRead": false,
+    "competitorMaterialRead": false,
+    "existingHelperRead": [
+      "docs/reviews/v08/atlas-evolution-78/start-thin-runtime.py"
+    ],
+    "operationalSkillRead": [
+      "c4/webcodex-tasks"
+    ]
+  },
+  "rubric": {
+    "scale": "0–10 per dimension, weighted to 100",
+    "worldClassThreshold": 90,
+    "minimumDimension": 8,
+    "requiresNoAcknowledgedSavedDataLoss": true,
+    "requiresNoCoreJourneyBlocker": true
+  },
+  "scores": [
+    {
+      "dimension": "First-impression aesthetics",
+      "weight": 15,
+      "score": 9.5,
+      "weighted": 14.25,
+      "deductions": [
+        {
+          "points": 0.5,
+          "observation": "The same completed session is repeated in the large hero, today's timeline and recent sessions.",
+          "impact": "Repeated content occupies visual priority with little new information.",
+          "repro": "Complete one session, then open Today.",
+          "evidence": [
+            "10-complete-today-desktop.png"
+          ]
+        }
+      ]
+    },
+    {
+      "dimension": "Intuitive hierarchy",
+      "weight": 15,
+      "score": 9,
+      "weighted": 13.5,
+      "deductions": [
+        {
+          "points": 1,
+          "observation": "After completion, Today exposes View training as its primary action and has zero Start training buttons.",
+          "impact": "A second same-day session requires navigating to the training list and finding Add.",
+          "repro": "Complete a session, return to Today, inspect primary actions.",
+          "evidence": [
+            "events.jsonl",
+            "10-complete-today-desktop.png"
+          ]
+        }
+      ]
+    },
+    {
+      "dimension": "Daily training and life logging",
+      "weight": 25,
+      "score": 9,
+      "weighted": 22.5,
+      "deductions": [
+        {
+          "points": 1,
+          "observation": "Editing only the session note changes the Today timeline's displayed time and ordering to the edit time; recordedAt remains unchanged.",
+          "impact": "Retrospective edits move the apparent sequence of the day; meal times use consumption time.",
+          "repro": "Complete training and note its Today time; later edit only its note; return to Today.",
+          "evidence": [
+            "native-before-records.json",
+            "native-final-source-records.json",
+            "16-restored-home.png",
+            "events.jsonl"
+          ]
+        }
+      ]
+    },
+    {
+      "dimension": "Complete data ownership and continuity",
+      "weight": 20,
+      "score": 10,
+      "weighted": 20,
+      "deductions": []
+    },
+    {
+      "dimension": "Phone and large-text operation",
+      "weight": 15,
+      "score": 9,
+      "weighted": 13.5,
+      "deductions": [
+        {
+          "points": 0.6,
+          "observation": "At 320×568 true 2×, the kg label wraps and kg/reps inputs in a set are vertically offset by 33.59 px.",
+          "impact": "Horizontal comparison of a set's values requires a zigzag scan.",
+          "repro": "Open the session at 320×568 true 2×; expand completed sets; inspect the second bench set.",
+          "evidence": [
+            "18-training-320-2x-values.png",
+            "training-320-2x.json"
+          ]
+        },
+        {
+          "points": 0.4,
+          "observation": "At 390×480 true 2×, the completed-session title fills the first screen above the navigation.",
+          "impact": "The primary session action and daily logging actions require additional scrolling.",
+          "repro": "Open Today with the test session at 390×480 true 2×, scroll to top.",
+          "evidence": [
+            "390x480-2x-top.png"
+          ]
+        }
+      ]
+    },
+    {
+      "dimension": "Ease for a non-designer",
+      "weight": 10,
+      "score": 9,
+      "weighted": 9,
+      "deductions": [
+        {
+          "points": 0.5,
+          "observation": "The mobile daily-note entry is an unlabeled pencil icon.",
+          "impact": "A first-time user must open it to learn that it is the daily note rather than general page editing.",
+          "repro": "Open a session on a 320px phone and inspect the actions beside the date.",
+          "evidence": [
+            "17-training-320-2x-top.png"
+          ]
+        },
+        {
+          "points": 0.5,
+          "observation": "Earlier completed sets collapse behind the 3/3 recorded status button.",
+          "impact": "A first-time reviewer must discover that the status count expands prior sets.",
+          "repro": "Record and complete three sets; click the 3/3 status count.",
+          "evidence": [
+            "06-three-bench-sets.png",
+            "offline-results.json"
+          ]
+        }
+      ]
+    }
+  ],
+  "total": 92.75,
+  "worldClassAccordingToPrecommittedRubric": true,
+  "fixture": {
+    "session": "週一重訓・上肢回復 / Monday return",
+    "date": "2026-12-07",
+    "durationSeconds": 3300,
+    "status": "completed",
+    "bench": [
+      {
+        "kg": 60,
+        "reps": 8,
+        "rpe": 7
+      },
+      {
+        "kg": 62.5,
+        "reps": 6,
+        "rpe": 8
+      },
+      {
+        "kg": 65,
+        "reps": 5,
+        "rpe": 8.5
+      }
+    ],
+    "customExercise": {
+      "name": "半跪單手地雷管推舉・左側",
+      "equipment": "槓鈴",
+      "primaryMuscle": "肩",
+      "weightMode": "單手",
+      "sets": [
+        {
+          "kg": 17.5,
+          "reps": 10,
+          "rpe": 6.5
+        },
+        {
+          "kg": 20,
+          "reps": 8,
+          "rpe": 7.5
+        }
+      ]
+    },
+    "note": {
+      "originalCharacters": 3975,
+      "nativeMiddleEditPosition": 1830,
+      "afterMiddleEditCharacters": 4005,
+      "afterOfflineEditCharacters": 4025,
+      "languages": [
+        "繁體中文",
+        "English",
+        "日本語"
+      ],
+      "nativeUndo": true,
+      "nativeRedo": true,
+      "reloadExact": true
+    },
+    "journal": {
+      "energy": 7,
+      "fatigue": 4,
+      "stress": 3,
+      "discomfort": "左肩輕微緊繃，暖身後減輕",
+      "multilingualNote": true
+    },
+    "nutrition": {
+      "name": "雞肉飯、青菜與湯 / Dinner",
+      "meal": "dinner",
+      "time": "19:30",
+      "timezone": "Asia/Taipei",
+      "status": "consumed",
+      "kcal": 680,
+      "proteinGrams": 42,
+      "carbsGrams": 78,
+      "fatGrams": 22
+    }
+  },
+  "roundtrip": {
+    "nativeFileFormat": ".atlas",
+    "freshTargetProfile": true,
+    "secondEmptyRuntime": true,
+    "differentOwner": true,
+    "sourceRecords": 12,
+    "targetRecords": 12,
+    "payloadLeafValuesCompared": 1004,
+    "idSetEqual": true,
+    "exportedRecordOrderEqual": true,
+    "allPayloadEqual": true,
+    "allRelationshipsPreserved": true,
+    "allSevenPositionsPreserved": true,
+    "onlyRecordDifference": "userId remapped to target owner",
+    "nativeEnvelopeDifferences": [
+      "id",
+      "createdAt",
+      "ownerId",
+      "mode: incremental → full",
+      "snapshotRevision: 23 → 12"
+    ],
+    "sourceSelfContained": true,
+    "evidence": "roundtrip-results.json"
+  },
+  "offline": {
+    "entireBrowserClosedBeforeOfflineFirstNavigation": true,
+    "firstNavigationOffline": true,
+    "savedSessionAndAllSetsReadable": true,
+    "customExerciseReadable": true,
+    "fullLongNoteReadable": true,
+    "journalReadable": true,
+    "nutritionReadable": true,
+    "nativeOfflineSuccessFeedback": "已存本機",
+    "offlineEditReloadExact": true,
+    "reconnectedSyncFeedback": "已同步",
+    "evidence": "offline-results.json"
+  },
+  "responsive": {
+    "sizes": [
+      [
+        1440,
+        960
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        568
+      ],
+      [
+        390,
+        480
+      ]
+    ],
+    "modes": [
+      "normal",
+      "true2x"
+    ],
+    "fullEditSaveReopenCases": 8,
+    "fullEditSaveReopenPassed": 8,
+    "coreTrue2xStates": 16,
+    "coreElementRowsChecked": 6680,
+    "coreFiniteNumericFontAndLineHeightFailures": 0,
+    "rootFontPx": 16,
+    "rootZoom": 1,
+    "nativeAppearancePreserved": true,
+    "mechanism": "constructed CSSStyleSheet/adoptedStyleSheets",
+    "svgNormalLineHeightBaseline": {
+      "raw": "normal",
+      "method": "font-size × 1.2 numeric baseline",
+      "initialSVGTextCount": 10,
+      "boundsChanged": 0
+    },
+    "supplementalTrainingNativeSelect": {
+      "count": 5,
+      "fontRatio": 2,
+      "computedLineHeight": "normal",
+      "appearance": "auto",
+      "strictNumericLineHeightResult": "failed / not reported as passed"
+    },
+    "fullMeasurementFiles": [
+      "dimension-results.json",
+      "home-firstframes.json",
+      "strict-core-font-audit.json",
+      "training-320-2x.json",
+      "training-320-2x-strict-font.json"
+    ]
+  },
+  "originalFailuresRetained": [
+    "absolute cwd rejected by WebCodex; relative cwd succeeded",
+    "autosave removed explicit save button during click",
+    "native .atlas initially parsed as ZIP",
+    "four initial exact implicit-label locator failures",
+    "earlier native backup selected while new backup was queued",
+    "NaN not initially excluded in supplementary native-select line-height comparison; strict finite audit preserved and core 6680 rows rechecked"
+  ],
+  "evidenceDirectory": "evidence/v08/atlas-cold-100/",
+  "cleanup": {
+    "runtimeProcessesStopped": true,
+    "browserProcessExited": 0,
+    "ownProfilesRemoved": true,
+    "ownTestDatabasesRemoved": true,
+    "ownAccessCodesRemoved": true,
+    "actualUserDataRead": false,
+    "gitOperations": false,
+    "sharedPort19544Touched": false,
+    "diskUsageBeforePercent": 72.87,
+    "diskUsageAfterPercent": 72.95
+  },
+  "phase2Started": false
+}

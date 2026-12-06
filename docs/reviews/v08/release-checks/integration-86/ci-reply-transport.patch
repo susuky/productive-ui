@@ -1,0 +1,12 @@
+--- a/scripts/verify-demo.mjs
++++ b/scripts/verify-demo.mjs
+@@ -197,7 +197,8 @@
+       await page.getByRole('button',{name:'Cancel',exact:true}).click();
+       await page.locator('#reply-text').fill(original);await page.locator('#send-reply').click();
+       const replyEvent=page.waitForEvent('download');await page.getByRole('button',{name:'Download reply 1',exact:true}).click();
+-      assert.equal(await readDownload(await replyEvent),original);
++      const replyFile=await readDownload(await replyEvent);
++      assert.equal(replyFile,`To: ${name} <lea@example.test>\nSubject: ${subject}\nConversation: #1\n\n${original}`);
+       await page.locator('.demo-options>summary').click();const backupEvent=page.waitForEvent('download');await page.locator('#export-workspace').click();
+       const backup=await backupEvent,payload=JSON.parse(await readDownload(backup)),file=resolve(output,'assets','workspace-native.json');await backup.saveAs(file);
+       assert.equal(payload.workspace.tickets.length,1);assert.equal(payload.workspace.tickets[0].body,original);assert.equal(payload.workspace.tickets[0].replies[0],original);

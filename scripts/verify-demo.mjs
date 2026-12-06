@@ -102,7 +102,7 @@ async function chooseScene(page, scene) {
 async function chooseMode(page, mode) {
   const control = page.locator('[data-mode="' + mode + '"]');
   if (!(await control.isVisible())) {
-    await page.getByLabel('Workspace options', {exact:true}).click();
+    await page.getByLabel('Workspace backup', {exact:true}).click();
   }
   await control.click();
 }
@@ -197,7 +197,8 @@ try {
       await page.getByRole('button',{name:'Cancel',exact:true}).click();
       await page.locator('#reply-text').fill(original);await page.locator('#send-reply').click();
       const replyEvent=page.waitForEvent('download');await page.getByRole('button',{name:'Download reply 1',exact:true}).click();
-      assert.equal(await readDownload(await replyEvent),original);
+      const replyFile=await readDownload(await replyEvent);
+      assert.equal(replyFile,`To: ${name} <lea@example.test>\nSubject: ${subject}\nConversation: #1\n\n${original}`);
       await page.locator('.demo-options>summary').click();const backupEvent=page.waitForEvent('download');await page.locator('#export-workspace').click();
       const backup=await backupEvent,payload=JSON.parse(await readDownload(backup)),file=resolve(output,'assets','workspace-native.json');await backup.saveAs(file);
       assert.equal(payload.workspace.tickets.length,1);assert.equal(payload.workspace.tickets[0].body,original);assert.equal(payload.workspace.tickets[0].replies[0],original);
@@ -596,7 +597,7 @@ try {
       await open(page,demoURL('inbox'));
       await page.locator('#inbox-search').fill('Leo');
       assert.equal(await page.locator('[data-ticket]').count(),1);
-      await textIncludes(page,'.thread-person','Leo Martin');
+      await textIncludes(page,'.conversation-contact strong','Leo Martin');
       assert.equal(await page.locator('[data-ticket="1041"]').getAttribute('aria-pressed'),'true');
       await page.locator('#inbox-search').fill('nothing-matches-xyz');
       assert.equal(await page.locator('#reply-text').count(),0);
@@ -640,7 +641,7 @@ try {
       await textIncludes(page,'#toast','Reply saved');
       assert.equal(await page.locator('#inbox-filter').inputValue(),'open');
       assert.equal(await page.locator('[data-ticket="1042"]').count(),0);
-      await textIncludes(page,'.thread-person','Leo Martin');
+      await textIncludes(page,'.conversation-contact strong','Leo Martin');
       await page.locator('#inbox-filter').selectOption('waiting');
       await page.locator('[data-ticket="1042"]').click();
       await textIncludes(page,'.sent-message','Resolved with a keyboard shortcut.');

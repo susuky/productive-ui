@@ -53,7 +53,7 @@ An opaque, pointer-intercepting overlay covering an 800 × 600 workspace in an 8
 
 ## Measure required controls inside the active surface
 
-A toolbar, menu or settings panel can crop its children while the document still fits the viewport. After opening the state needed for the task, measure each required input, selector and action at its actual enlarged text size. Use the control as the workspace selector so the clipping ancestors and pointer samples apply to that control.
+A toolbar, menu or settings panel can crop its children while the document still fits the viewport. The rendered audit reports partially visible controls cut by a hidden or clipped ancestor as `control-clipped-by-ancestor`, including the ancestor and lost width/height. It distinguishes an inner scrollable panel, where the next action must be reached and operated by scrolling. Check native select borders and arrows at their enlarged text size. After opening the state needed for the task, measure each required input, selector and action at its actual enlarged text size. Use the control as the workspace selector so the clipping ancestors and pointer samples apply to that control.
 
 ```js
 const required = ['#quality', '#resize-width', '#resize-height', '#download'];

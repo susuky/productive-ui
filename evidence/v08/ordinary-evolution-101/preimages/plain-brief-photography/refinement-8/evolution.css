@@ -1,0 +1,70 @@
+/* The street and the voice share one flexible hero. */
+.hero{display:flex;flex-flow:row wrap;align-items:center;gap:2.5em 6%;padding-top:40px}
+.hero .hero-copy{display:block;flex:1 1 24rem;min-width:min(100%,24rem);padding:0}
+.hero .hero-photo{flex:1.05 1 24rem;min-width:min(100%,24rem);margin:0}
+.hero h1{max-inline-size:100%;text-wrap:balance;overflow-wrap:normal}
+.hero h1 .hero-line{display:block}
+.hero h1 .place-name{display:inline-block;white-space:nowrap}
+.hero .hero-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 52%}
+.hero .hero-photo figcaption{display:block;line-height:1.5}
+.hero-aside img{width:160px;height:auto;aspect-ratio:3/2;object-fit:cover}
+.site-header{gap:.75em 1.5em;align-items:center;flex-wrap:wrap}
+.site-header nav{column-gap:1.5em;row-gap:.5em;flex-wrap:wrap}
+.site-header nav a,.inquiry-link{line-height:1.5}
+.inquiry-heading{flex-wrap:wrap}
+.inquiry-heading h1{flex:1 1 5em;min-width:0}
+.inquiry-heading .draft-menu>summary{font-size:.875rem;gap:.5em;padding:8px 10px;border:1px solid var(--rule);white-space:nowrap}
+.inquiry-heading .draft-menu>summary span{font-size:inherit}
+.draft-menu .draft-tools{max-width:calc(100vw - 2rem)}
+@media(max-width:600px){
+ .site-header{gap:8px 18px;align-items:center;padding-block:12px}
+ .site-header .wordmark{flex:1 1 auto}
+ .site-header .inquiry-link{order:1;margin-inline-start:auto}
+ .site-header nav{order:2;flex:1 1 100%;margin:0;column-gap:1.5em;row-gap:.5em}
+ .site-header nav a{min-height:36px}
+ .hero{display:flex;flex-flow:column nowrap;align-items:stretch;gap:24px;padding-top:26px}
+ .hero .hero-copy,.hero .hero-photo{display:block;flex:none;min-width:0;width:100%}
+ .hero h1{margin:16px 0 12px}
+ .hero .hero-photo img{aspect-ratio:4/5;height:auto;object-fit:cover}
+ .hero .hero-photo figcaption{display:block}
+ .hero-description{margin-bottom:18px}
+ .hero .button{width:auto}
+ .hero-aside{display:none}
+}
+
+/* One complete brief, with saving and email delivery in one action group. */
+#notes,#inquiry-text{resize:vertical;overflow-y:hidden;max-height:none}
+.inquiry-heading{flex-wrap:nowrap}
+.inquiry-heading h1{flex:1 1 auto;min-width:0}
+.inquiry-heading .draft-menu>summary{width:44px;min-width:44px;min-height:44px;padding:8px;gap:0}
+.draft-menu>summary svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}
+.draft-menu .draft-tools{right:0;width:min(24rem,calc(100vw - 32px));min-width:0}
+.draft-tools button{white-space:normal;overflow-wrap:anywhere;line-height:1.5;min-height:44px}
+.selected-refs{gap:16px}
+.selected-refs .ref-item{padding-top:12px;padding-right:12px}
+.ref-item button{min-height:44px;min-width:44px;right:0;top:0;display:grid;place-items:center;border:2px solid var(--paper);line-height:1.25}
+.form-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.inquiry-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;flex:1 1 auto}
+.inquiry-actions .button{flex:1 1 auto;min-width:0;white-space:normal}
+.inquiry-preview .outbound-actions{display:flex;flex-wrap:wrap;gap:10px}
+.inquiry-preview .outbound-actions .button{flex:1 1 auto;min-width:0;white-space:normal}
+#handoff-dialog .dialog-top{padding:8px 16px;gap:12px}
+#handoff-dialog .dialog-top h2{overflow-wrap:anywhere}
+#handoff-dialog .dialog-top #close-handoff{width:44px;min-width:44px;min-height:44px;justify-content:center;padding:0}
+.handoff-body{padding:18px}
+.handoff-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:16px}
+.handoff-actions .button{flex:none;width:100%;min-width:0;white-space:normal;justify-content:center}
+.handoff-hint{margin:12px 0 0}
+@media(max-width:600px){
+ .inquiry-heading{gap:8px}
+ .form-actions{flex-direction:row}
+ .form-actions>div:first-child{flex:1 1 100%}
+ .inquiry-actions{width:100%}
+ .form-actions .inquiry-actions .button{width:auto;justify-content:center}
+ .inquiry-preview{margin-top:24px}
+ .draft-menu .draft-tools{position:fixed;left:12px;right:12px;top:var(--draft-menu-top,64px);width:auto;max-width:none;max-height:calc(100dvh - var(--draft-menu-top,64px) - 12px);overflow:auto}
+}
+
+#close-handoff span{line-height:1}
+
+.inquiry-actions .button{padding-inline:16px}.inquiry-actions #save-draft{flex:0 1 auto}

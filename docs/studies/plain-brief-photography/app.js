@@ -120,6 +120,8 @@ $('use-photo').addEventListener('click',()=>{
  dialog.close();location.hash='inquiry';
 });
 $('import-button').addEventListener('click',()=>$('import-draft').click());
+function placeDraftTools(){if($('draft-menu').open){const top=$('draft-menu').querySelector('summary').getBoundingClientRect().bottom+6;$('draft-menu').style.setProperty('--draft-menu-top',Math.max(12,Math.min(top,innerHeight-100))+'px');}}
+$('draft-menu').addEventListener('toggle',placeDraftTools);new ResizeObserver(placeDraftTools).observe(document.querySelector('.inquiry-heading'));
 $('draft-menu').addEventListener('keydown',e=>{if(e.key==='Escape'){$('draft-menu').open=false;$('draft-menu').querySelector('summary').focus();}});
 document.addEventListener('click',e=>{if(!$('draft-menu').contains(e.target))$('draft-menu').open=false;});
 $('close-photo').addEventListener('click',()=>dialog.close());
@@ -129,7 +131,7 @@ function changePhoto(delta){const list=viewerPhotos();const i=list.findIndex(p=>
 $('previous-photo').addEventListener('click',()=>changePhoto(-1));$('next-photo').addEventListener('click',()=>changePhoto(1));
 dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();changePhoto(-1);}if(e.key==='ArrowRight'){e.preventDefault();changePhoto(1);}});
 function syncTiming(){const fixed=draft.timing==='fixed';$('month-field').hidden=fixed;$('date-field').hidden=!fixed;}
-function populateForm(){fields.forEach(k=>{$(k).value=draft[k];});syncTiming();renderSelected();setSaveStatus();}
+function populateForm(){fields.forEach(k=>{$(k).value=draft[k];});syncTiming();renderSelected();setSaveStatus();requestAnimationFrame(fitBrief);}
 function renderSelected(){
  const host=$('selected-refs');host.replaceChildren();
  if(!draft.references.length)return;
@@ -159,13 +161,13 @@ function renderSummary(){
  }
  const host=$('summary');host.replaceChildren(summaryLine('拍攝方案',s?s.name:'一起討論'),summaryLine('方案費用',serviceQuote(s)),summaryLine('時間 / 精修',s?s.minutes+' 分鐘 / '+s.images+' 張':'選擇方案後顯示'),summaryLine('拍攝人數',draft.people?draft.people+' 人':'待討論'),summaryLine(draft.timing==='fixed'?'指定日期':'希望月份',draft.timing==='fixed'?(draft.date||'待填日期'):(draft.month||'時間彈性')),summaryLine('收藏方向',draft.references.length+' 張'));
  const note=document.createElement('p');note.className='summary-note';note.textContent=draft.purpose||'想把照片用在哪裡？把用途寫下來，更容易決定適合的畫面。';host.append(note);
- $('inquiry-text').value=inquiryText();
+ $('inquiry-text').value=inquiryText();requestAnimationFrame(fitBrief);
 }
-form.addEventListener('input',event=>{if(!fields.includes(event.target.name))return;draft[event.target.name]=event.target.value;dirty=true;syncTiming();save();renderSummary();});
+form.addEventListener('input',event=>{if(!fields.includes(event.target.name))return;draft[event.target.name]=event.target.value;dirty=true;syncTiming();save();renderSummary();fitBrief();});
 form.addEventListener('change',event=>{if(!fields.includes(event.target.name))return;draft[event.target.name]=event.target.value;syncTiming();save();renderSummary();});
 form.addEventListener('compositionstart',()=>composing=true);form.addEventListener('compositionend',()=>composing=false);
 form.addEventListener('keydown',e=>{if(e.key==='Enter'&&(composing||e.isComposing))e.preventDefault();});
-form.addEventListener('submit',event=>{event.preventDefault();if(composing)return;fields.forEach(k=>draft[k]=$(k).value);save(true);renderSummary();});
+form.addEventListener('submit',event=>{event.preventDefault();if(composing)return;fields.forEach(k=>draft[k]=$(k).value);const saved=save(true);renderSummary();toast(saved?'詢問草稿已保存':'儲存失敗，可在移轉草稿下載完整內容。');});
 function draftFeedback(message,error=false){
  const status=$('export-status');status.textContent=message;status.classList.toggle('error',error);
  $('draft-menu').open=true;
@@ -218,7 +220,7 @@ function emailDraft(){
  return ['To: '+recipient.value.trim(),'Subject: =?UTF-8?B?'+utf8Base64(inquirySubject())+'?=','X-Unsent: 1','MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+boundary+'"','','--'+boundary,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',base64Lines(inquiryText()),'--'+boundary,'Content-Type: application/json; charset=UTF-8','Content-Disposition: attachment; filename="manri-inquiry.json"','Content-Transfer-Encoding: base64','',base64Lines(JSON.stringify(draft,null,2)),'--'+boundary+'--',''].join('\r\n');
 }
 $('open-handoff').addEventListener('click',()=>{
- handoffStatus('');$('share-inquiry').hidden=typeof navigator.share!=='function';
+ save(true);handoffStatus('');$('share-inquiry').hidden=typeof navigator.share!=='function';
  handoffDialog.showModal();document.body.classList.add('dialog-open');recipient.focus({preventScroll:true});
 });
 $('close-handoff').addEventListener('click',()=>handoffDialog.close());
@@ -250,6 +252,21 @@ $('share-inquiry').addEventListener('click',async()=>{
  finally{sharing=false;$('share-inquiry').disabled=false;}
 });
 
+let briefMeasurements=new Map();
+function fitBrief(){
+ for(const id of ['notes','inquiry-text']){
+  const field=$(id);if(!field.getClientRects().length)continue;
+  const style=getComputedStyle(field),before=briefMeasurements.get(id);
+  const next={width:field.clientWidth,font:style.fontSize,line:style.lineHeight,value:field.value};
+  if(before&&Object.keys(next).every(k=>before[k]===next[k]))continue;
+  briefMeasurements.set(id,next);field.style.height='auto';
+  field.style.height=(field.scrollHeight+parseFloat(style.borderTopWidth)+parseFloat(style.borderBottomWidth))+'px';
+ }
+}
+const briefObserver=new ResizeObserver(fitBrief);briefObserver.observe(form);
+for(const id of ['notes','inquiry-text'])new MutationObserver(fitBrief).observe($(id),{attributes:true,attributeFilter:['style']});
+document.querySelector('.text-preview').addEventListener('toggle',()=>requestAnimationFrame(fitBrief));
+$('download-text').addEventListener('click',()=>downloadFile(inquiryText(),'text/plain;charset=utf-8','manri-inquiry.txt'));
 function route(){
  const isInquiry=location.hash==='#inquiry';document.body.classList.toggle('is-inquiry',isInquiry);$('home-view').hidden=isInquiry;$('inquiry-view').hidden=!isInquiry;
  $('toast').hidden=true;

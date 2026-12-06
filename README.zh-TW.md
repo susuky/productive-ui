@@ -54,10 +54,10 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 | 產品 | 目前實作的改善 | 證據 |
 | --- | --- | --- |
-| Training Atlas | Evolution67 已上線：四個日常入口、完整訓練與餐點備註、可直接按到的儲存、放大後仍完整的日期，以及符合實際紀錄的儲存狀態。整合後 90 項受影響測試通過。 | [前後對比、完整原始資料與部署](docs/cases/products/atlas/v08/iteration-67/README.md) |
-| Kanso | Evolution68 已上線：正文提早出現、筆記本索引更清楚、標籤可直接編輯。短手機兩倍字體下，可見編輯區增加 62%；完整內容通過離線重開與原生移轉。 | [前後對比、原始失敗與部署](docs/cases/products/kanso/v08/iteration-68/README.md) |
+| Training Atlas | Evolution96 已上線：明確的今日訓練入口、可讀日記與原生 RPE、完整力量數值、兩倍字體下仍清楚的訓練標題。窄螢幕標題高度由224降至56px。 | [前後對比、原生操作與部署](docs/cases/products/atlas/v08/iteration-96/README.md) |
+| Kanso | Evolution98 已上線：連續筆記索引、兩倍字體下完整文件標題、筆記本區直接建立最上層項目、完整編輯與保存。Fresh cold99 的四篇全文、關聯、版本與附件通過整個瀏覽器離線重開及原生移轉。 | [前後對比、原生資料與部署](docs/cases/products/kanso/v08/iteration-98/README.md) |
 | Squoosh | 透明 PNG 預設使用無損 WebP，實際下載 7,544 bytes 並完整保留 alpha；使用者明確選擇的格式優先。先前的控制項、過期下載與錯誤復原紀錄持續保留。 | [比較實際畫面](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、419 組前後對比](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、428 組前後對比](https://susuky.github.io/productive-ui/cases/) |
 
 紀錄包含程式差異、真實瀏覽器操作、失敗追查、實際下載與比較條件。Atlas、Kanso 的公開證據使用虛構帳號；正式部署保留既有使用者資料。
 
@@ -87,7 +87,9 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 ## 競品比較與獨立判斷
 
-最新封存評分為 **Atlas78：95、Kanso77：89、Stillwork41：86、書店4：92.5、MANRI7：92**。五個產品都獲得日常採用；Atlas78達到其評審預先宣告的世界級門檻。評審選擇 Productive UI 作為日常產品工作的預設入口，仍保留部分專用技能。全部具體扣分、完整原始資料與各輪實作分開保存；舊評分不覆寫。
+最新封存評分為 **Kanso98：96.4、Atlas96：92.75、Stillwork42：89.65、書店5：89.70、MANRI8：88.40**。Kanso99 通過五個事前宣告的操作門檻，第一眼美學、日常操作、保存移轉與新手完成度拿滿分。每個分數保留原始輸入與評分準則；具體扣分驅動另外記錄的實作改善。
+
+最新 [Kanso99](docs/reviews/v08/kanso-cold-99/phase2.md) 與 [Atlas100](docs/reviews/v08/atlas-cold-100/phase2.md) 在封存 UI 評分後，逐一閱讀九個官方專案並實際操作 CLI，兩位都願意只保留 productive-ui，並接受普通需求產出世界級介面與自主改善。各自的實證範圍與原始扣分完整保留。
 
 原始 benchmark 登錄 **11 組 × 3 次**：Productive UI、無 Skill 基線，以及使用者列出的九個替代方案。保留 30 份成品與 3 次 Stitch 相依服務不可用的嘗試。所有組別使用相同任務與 evaluator；後續重試與優化分開記錄。
 

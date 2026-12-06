@@ -1,0 +1,254 @@
+
+> productive-ui@0.8.0 test
+> node scripts/verify-demo.mjs && node scripts/verify-quality.mjs && node scripts/verify-arena.mjs && node scripts/verify-products.mjs && node scripts/verify-studies.mjs && node scripts/verify-margin-design.mjs && npm run test:queue && node scripts/verify-festival.mjs
+
+PASS loading: workspace announces opening and replaces it with usable controls
+PASS empty first launch: native original fields, reply file, backup and fresh restore
+PASS documents: empty entry, subsequent creation and native reload
+PASS desktop comparison screenshots and clipped workspace measurements
+PASS mobile screenshots at 390 × 844
+PASS public landing page loads with a working embedded demo
+PASS inbox: search → reply → reload → archive → undo → reload
+PASS inbox: empty search and restoring the full result list
+PASS editor: save → reload → undo → new note → save → reload
+PASS editor: saving B and an inbox draft preserves A across reload
+PASS storage failure: editor remains unsaved and reply draft survives
+PASS storage failure: archive and undo show accurate in-tab feedback
+PASS editor: preview, outline, edit and keyboard save preserve the document
+PASS review regressions: narrow titles, reachable feedback and a visible mobile trend
+PASS analytics: actual saved work drives 7/14/30 days, summaries, zero days and native CSV
+PASS mobile: inbox and editor list → detail → back; analytics controls
+PASS inbox: search selects matching thread and clearing restores the list
+PASS archive: archived conversations are read-only; restore retains waiting status
+PASS inbox: reply in Needs reply filter preserves filter and selects a valid record
+PASS editor: keyboard undo/redo restores complete text and narrow outline stays available
+PASS landing: mobile copy install, scene switching, example cleanup and layout
+PASS portable meter: partially clipped and hidden rows are excluded
+PASS responsive: 320, 390-short, 768, 1024 and 1440 px workspaces
+PASS no application console errors
+{
+  "passed": 24,
+  "failed": 0,
+  "measurements": "docs/measurements.json",
+  "failures": []
+}
+PASS workspace separates clipped geometry from sampled overlay obstruction
+PASS sticky chrome blocks a record whose box is fully inside the scrollport
+PASS opacity, inert state and closed details retain their distinct meanings
+PASS image alternatives and hidden referenced labels name controls
+PASS hidden decoration and unlabelled field values do not become control names
+PASS ARIA tabs and other interactive roles receive target-size checks
+PASS opened menu controls are reported when clipped left with no document overflow
+PASS native controls report hidden ancestor clipping and retain scrollable-panel semantics
+PASS pointer-transparent paint is explicitly outside hit-test coverage
+PASS auditor finds known failures and accepts readable text
+PASS collapsed disclosures exclude hidden content from audits and visible records
+PASS contrast and data readability across all demo scenes
+PASS workspace and install share the phone header and remain in the first frame at true 2x text
+PASS mobile formatting controls keep 44px hit areas without overflow
+{"passed":14,"failed":0}
+PASS Published report works offline and renders every real run
+PASS Arena and case remain usable across desktop and short phones
+PASS Blind review matches experimental conditions, includes failed gates, and records state and vote
+PASS Report and case have no uncaught application errors
+{"passed":4,"failed":0}
+{"status":"passed","products":6,"views":428,"checks":["Every product/view has matching image dimensions; visible controls and reload preserve case/view/mode; reports and evidence resolve.","All case defaults fit 1440, 390, and 320 px without horizontal overflow.","Invalid case/view/mode opens the first product at the matching viewport in After mode.","Phone entry uses a phone capture; the same-position comparison works with keyboard Home, End, arrows and After mode.","Keyboard reaches selectors and all modes; native selection, Enter/Space, and reload work."]}
+initial: PASSED — Six original books and every category
+initial: PASSED — Title, author, combined filters and empty recovery
+initial: PASSED — Keyboard discovery, detail content and focus return
+initial: PASSED — Save, return on a new visit, reopen, remove and undo
+initial: PASSED — Failed storage writes preserve the prior list and retry
+initial: PASSED — Phone controls, narrow detail scrolling and saved list
+initial: PASSED — Cold local-file visit with all HTTP requests blocked
+initial: PASSED — Rendered text, target, naming, overflow and console checks
+refined: PASSED — Six original books and every category
+refined: PASSED — Title, author, combined filters and empty recovery
+refined: PASSED — Keyboard discovery, detail content and focus return
+refined: PASSED — Save, return on a new visit, reopen, remove and undo
+refined: PASSED — Failed storage writes preserve the prior list and retry
+refined: PASSED — Phone controls, narrow detail scrolling and saved list
+refined: PASSED — Cold local-file visit with all HTTP requests blocked
+refined: PASSED — Deferred native close keeps feedback in a reopened dialog
+refined: PASSED — Restore a filtered visit and review saved books without closing
+refined: PASSED — Rendered text, target, naming, overflow and console checks
+PASSED: docs/studies/checks.json
+{
+  "passed": true,
+  "journeys": 10,
+  "audits": 9,
+  "errors": [],
+  "report": "/home/nvidia/ping/productive-ui/docs/studies/margin/v07/verification.json"
+}
+
+> productive-ui@0.8.0 test:queue
+> node -e "process.env.QUEUE_CANDIDATE='docs/arena/candidates/queue-productive-ui-v08-1/index.html'; process.env.QUEUE_REPORT='docs/reviews/v08/showcase/queue-journeys/verification.json'; process.env.QUEUE_EVIDENCE_PREFIX='docs/reviews/v08/showcase/queue-journeys/'; import('./docs/arena/notes/queue-v07-verify.mjs')"
+
+PASS Original eight records and JavaScript syntax
+MEASURE desktop {"viewport":{"width":1440,"height":900,"devicePixelRatio":1},"workspace":{"width":846,"height":752,"top":123,"visibleWidth":846,"visibleHeight":752,"fullyWithinClip":true,"inert":false,"fullyVisible":true,"hitTest":{"method":"5x5-elementFromPoint","sampleCount":25,"reachablePoints":25,"reachablePercent":100,"visualCoverage":"not-measured"}},"workspaceShare":{"method":"clipped-geometry","heightPercent":83.56,"areaPercent":49.09,"hitTestAreaEstimatePercent":49.09},"records":{"total":8,"fullyWithinClip":8,"fullyVisible":8},"primaryText":{"fontSizePx":15,"lineHeight":"21px","bounds":{"width":525,"height":21,"top":142.5,"visibleWidth":525,"visibleHeight":21,"fullyWithinClip":true,"inert":false,"fullyVisible":true,"hitTest":{"method":"5x5-elementFromPoint","sampleCount":25,"reachablePoints":25,"reachablePercent":100,"visualCoverage":"not-measured"}}},"pageOverflowPx":0}
+AUDIT desktop []
+AUDIT desktop-blocked []
+MEASURE baseline-desktop {"viewport":{"width":1440,"height":900,"devicePixelRatio":1},"workspace":{"width":1002,"height":663,"top":210,"visibleWidth":1002,"visibleHeight":663,"fullyWithinClip":true,"inert":false,"fullyVisible":true,"hitTest":{"method":"5x5-elementFromPoint","sampleCount":25,"reachablePoints":25,"reachablePercent":100,"visualCoverage":"not-measured"}},"workspaceShare":{"method":"clipped-geometry","heightPercent":73.67,"areaPercent":51.26,"hitTestAreaEstimatePercent":51.26},"records":{"total":8,"fullyWithinClip":8,"fullyVisible":8},"primaryText":{"fontSizePx":15,"lineHeight":"20.25px","bounds":{"width":713,"height":20.25,"top":227.88,"visibleWidth":713,"visibleHeight":20.25,"fullyWithinClip":true,"inert":false,"fullyVisible":true,"hitTest":{"method":"5x5-elementFromPoint","sampleCount":25,"reachablePoints":25,"reachablePercent":100,"visualCoverage":"not-measured"}}},"pageOverflowPx":0}
+MEASURE phone {"viewport":{"width":390,"height":640,"devicePixelRatio":1},"workspace":{"width":390,"height":478,"top":162,"visibleWidth":390,"visibleHeight":478,"fullyWithinClip":true,"inert":false,"fullyVisible":true,"hitTest":{"method":"5x5-elementFromPoint","sampleCount":25,"reachablePoints":25,"reachablePercent":100,"visualCoverage":"not-measured"}},"workspaceShare":{"method":"clipped-geometry","heightPercent":74.69,"areaPercent":74.69,"hitTestAreaEstimatePercent":74.69},"records":{"total":8,"fullyWithinClip":6,"fullyVisible":6},"primaryText":{"fontSizePx":15,"lineHeight":"21px","bounds":{"width":356,"height":21,"top":176.25,"visibleWidth":356,"visibleHeight":21,"fullyWithinClip":true,"inert":false,"fullyVisible":true,"hitTest":{"method":"5x5-elementFromPoint","sampleCount":25,"reachablePoints":25,"reachablePercent":100,"visualCoverage":"not-measured"}}},"pageOverflowPx":0}
+AUDIT phone []
+AUDIT phone-blocked []
+MEASURE baseline-phone {"viewport":{"width":390,"height":640,"devicePixelRatio":1},"workspace":{"width":390,"height":463,"top":177,"visibleWidth":390,"visibleHeight":463,"fullyWithinClip":true,"inert":false,"fullyVisible":true,"hitTest":{"method":"5x5-elementFromPoint","sampleCount":25,"reachablePoints":25,"reachablePercent":100,"visualCoverage":"not-measured"}},"workspaceShare":{"method":"clipped-geometry","heightPercent":72.34,"areaPercent":72.34,"hitTestAreaEstimatePercent":72.34},"records":{"total":8,"fullyWithinClip":5,"fullyVisible":5},"primaryText":{"fontSizePx":15,"lineHeight":"20.25px","bounds":{"width":272,"height":20.25,"top":197.38,"visibleWidth":272,"visibleHeight":20.25,"fullyWithinClip":true,"inert":false,"fullyVisible":true,"hitTest":{"method":"5x5-elementFromPoint","sampleCount":25,"reachablePoints":25,"reachablePercent":100,"visualCoverage":"not-measured"}}},"pageOverflowPx":0}
+MEASURE narrow {"viewport":{"width":320,"height":640,"devicePixelRatio":1},"workspace":{"width":320,"height":478,"top":162,"visibleWidth":320,"visibleHeight":478,"fullyWithinClip":true,"inert":false,"fullyVisible":true,"hitTest":{"method":"5x5-elementFromPoint","sampleCount":25,"reachablePoints":25,"reachablePercent":100,"visualCoverage":"not-measured"}},"workspaceShare":{"method":"clipped-geometry","heightPercent":74.69,"areaPercent":74.69,"hitTestAreaEstimatePercent":74.69},"records":{"total":8,"fullyWithinClip":6,"fullyVisible":6},"primaryText":{"fontSizePx":15,"lineHeight":"21px","bounds":{"width":292,"height":21,"top":176.25,"visibleWidth":292,"visibleHeight":21,"fullyWithinClip":true,"inert":false,"fullyVisible":true,"hitTest":{"method":"5x5-elementFromPoint","sampleCount":25,"reachablePoints":25,"reachablePercent":100,"visualCoverage":"not-measured"}}},"pageOverflowPx":0}
+AUDIT narrow []
+AUDIT narrow-blocked []
+MEASURE baseline-narrow {"viewport":{"width":320,"height":640,"devicePixelRatio":1},"workspace":{"width":320,"height":463,"top":177,"visibleWidth":320,"visibleHeight":463,"fullyWithinClip":true,"inert":false,"fullyVisible":true,"hitTest":{"method":"5x5-elementFromPoint","sampleCount":25,"reachablePoints":25,"reachablePercent":100,"visualCoverage":"not-measured"}},"workspaceShare":{"method":"clipped-geometry","heightPercent":72.34,"areaPercent":72.34,"hitTestAreaEstimatePercent":72.34},"records":{"total":8,"fullyWithinClip":5,"fullyVisible":5},"primaryText":{"fontSizePx":15,"lineHeight":"20.25px","bounds":{"width":202,"height":20.25,"top":197.38,"visibleWidth":202,"visibleHeight":20.25,"fullyWithinClip":true,"inert":false,"fullyVisible":true,"hitTest":{"method":"5x5-elementFromPoint","sampleCount":25,"reachablePoints":25,"reachablePercent":100,"visualCoverage":"not-measured"}}},"pageOverflowPx":20}
+AUDIT narrow-ci-font []
+PASS Narrow filters fit the CI fallback font with readable labels and full touch targets
+PASS Search by title, service, owner and ID; all status filters
+PASS Blocked release assignment saves, retains focus and survives reload
+PASS Draft survives next/previous review and record selection
+PASS Archive/undo/restore retain Blocked status and owner
+PASS Editing a searched owner refreshes queue and detail consistently
+PASS CSV export downloads all eight current records
+AUDIT desktop-storage-error []
+PASS Real failed save retains draft, truthful state and working retry
+PASS Failed archive and failed undo can recover without status loss
+PASS Keyboard-only blocked assignment and focus continuity
+PASS IME composition does not submit an assignment
+PASS Phone assign/save/return/reload retains the useful filtered queue
+PASS Phone scroll/draft, Back/Forward and resize continuity
+PASS Short phone viewport keeps save reachable
+PASS Narrow archive/undo notice leaves restored owner and Save usable
+PASS No browser script errors
+RESULT {"checks":[{"name":"Original eight records and JavaScript syntax","passed":true},{"name":"Narrow filters fit the CI fallback font with readable labels and full touch targets","passed":true},{"name":"Search by title, service, owner and ID; all status filters","passed":true},{"name":"Blocked release assignment saves, retains focus and survives reload","passed":true},{"name":"Draft survives next/previous review and record selection","passed":true},{"name":"Archive/undo/restore retain Blocked status and owner","passed":true},{"name":"Editing a searched owner refreshes queue and detail consistently","passed":true},{"name":"CSV export downloads all eight current records","passed":true},{"name":"Real failed save retains draft, truthful state and working retry","passed":true},{"name":"Failed archive and failed undo can recover without status loss","passed":true},{"name":"Keyboard-only blocked assignment and focus continuity","passed":true},{"name":"IME composition does not submit an assignment","passed":true},{"name":"Phone assign/save/return/reload retains the useful filtered queue","passed":true},{"name":"Phone scroll/draft, Back/Forward and resize continuity","passed":true},{"name":"Short phone viewport keeps save reachable","passed":true},{"name":"Narrow archive/undo notice leaves restored owner and Save usable","passed":true},{"name":"No browser script errors","passed":true}],"errors":[],"startedAt":"2026-12-06T18:36:21.316Z","completedAt":"2026-12-06T18:36:27.880Z","elapsedSeconds":6.564}
+{
+  "status": "passed",
+  "viewports": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "errors": [],
+      "auditDefault": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observed": {
+          "textNodes": 58,
+          "controls": 19
+        },
+        "targets": {
+          "minTextPx": 12,
+          "targetPx": 24
+        },
+        "findings": [],
+        "manual": []
+      },
+      "auditActive": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observed": {
+          "textNodes": 29,
+          "controls": 12
+        },
+        "targets": {
+          "minTextPx": 12,
+          "targetPx": 24
+        },
+        "findings": [],
+        "manual": []
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "errors": [],
+      "auditDefault": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "observed": {
+          "textNodes": 52,
+          "controls": 19
+        },
+        "targets": {
+          "minTextPx": 12,
+          "targetPx": 24
+        },
+        "findings": [],
+        "manual": []
+      },
+      "auditActive": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "observed": {
+          "textNodes": 26,
+          "controls": 12
+        },
+        "targets": {
+          "minTextPx": 12,
+          "targetPx": 24
+        },
+        "findings": [],
+        "manual": []
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "errors": [],
+      "auditDefault": {
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "observed": {
+          "textNodes": 51,
+          "controls": 19
+        },
+        "targets": {
+          "minTextPx": 12,
+          "targetPx": 24
+        },
+        "findings": [],
+        "manual": []
+      },
+      "auditActive": {
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "observed": {
+          "textNodes": 26,
+          "controls": 12
+        },
+        "targets": {
+          "minTextPx": 12,
+          "targetPx": 24
+        },
+        "findings": [],
+        "manual": []
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "Offline file delivery",
+      "result": "Six films and original local SVG artworks load from file:// with networking disabled; saved choice survives reload."
+    },
+    {
+      "name": "Saved-day read recovery",
+      "result": "Injected failed read shows retry; retry restores the previously saved film."
+    },
+    {
+      "name": "Post-review dialog feedback collision",
+      "result": "Exact320×568 first-save denial, retry, primary-toggle click while success is visible, Undo, and overlapping-film success all retain separate visible controls with correct center hits."
+    }
+  ],
+  "errors": []
+}
