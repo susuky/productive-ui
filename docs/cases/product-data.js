@@ -1778,7 +1778,7 @@ export const cases = [
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
     "iteration": "Aligned complete nutrition values bring the saved meal30px earlier on phone.",
     "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
-    "review": "Sealed daily32 operated Atlas30:91/100, daily Yes and world-class No. Fresh daily35 operates the exact integrated34 frontend; its score is pending.",
+    "review": "Sealed daily35 operated the exact integrated Atlas34 frontend:86/100, daily adoption Yes and world-class No. Complete original records, four deductions and fresh-sign-in comparisons are retained.",
     "evidence": [
       {
         "label": "Atlas34 compositions, complete native records and original attempts",
@@ -3914,7 +3914,7 @@ export const cases = [
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
     "iteration": "A compact index, direct notebook move, connected scene insertion and reliable immediate Undo.",
     "method": "Earlier opening-time study: the original baseline and its compared production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
-    "review": "Sealed daily32 operated Kanso30:94/100, daily Yes and world-class Yes. Fresh daily35 operates the exact integrated34 frontend; its score is pending.",
+    "review": "Sealed daily35 operated the exact integrated Kanso34 frontend:89/100, daily adoption Yes and world-class No. Complete original notes/scene, two task deductions and native transfer comparisons are retained.",
     "evidence": [
       {
         "label": "Kanso34 full native operations, paired captures and original attempts",

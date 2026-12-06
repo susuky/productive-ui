@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    actor R as 讀者 — Élodie
+    participant E as Edition desk
+    participant P as 印刷機
+    R->>E: Reserve 24 copies — café edition
+    activate E
+    Note over R,E: Keep the handwritten margin note<br/>繁體中文 / 日本語 / Élodie
+    alt stock available
+      loop one proof per paper
+        E->>P: Print a colour proof
+        P-->>E: Proof ready
+      end
+      E-->>R: Confirm Thursday 14:30
+    else awaiting paper
+      E-)P: Request paper delivery
+      E-->>R: Keep the reservation
+    end
+    deactivate E

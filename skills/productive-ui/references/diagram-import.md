@@ -9,9 +9,12 @@ Use this entry when a user brings a draw.io, Excalidraw, Mermaid or PlantUML sou
 | draw.io XML, compressed pages, embedded SVG/PNG | Supplied cell model: original IDs, wrappers, labels, groups, parents and endpoints | Export the selected page with draw.io, then pass its SVG with `--rendered-svg`. SVG wrappers must expose `data-cell-id`; missing mappings are reported. |
 | Excalidraw scene JSON | Every original element and document field, including groups, frames, bound text, arrow bindings, deleted elements and files | Official `exportToSvg` plus `getCommonBounds`, measured in Chromium. Text is matched by complete displayed content and position. Rendered edge-route checks remain unmeasured because the SVG has no element IDs. |
 | Mermaid flowchart | Official parser database: vertices, edges, authored edge IDs and nested subgraphs | Official Mermaid SVG, measured in Chromium through renderer IDs. |
+| Mermaid sequence | Native actor records, ordered messages/notes/activation/branch events, boxes and create/destroy records | Native SVG retained; lifeline/event geometry needs visual review. |
+| Mermaid ER and state | Native entities/attributes/cardinalities or nested state document, transitions, notes and layout model | Native SVG and renderer-ID geometry; inspect the actual coverage for every model. |
+| Mermaid quadrant | Native points, title, axis and quadrant labels with renderer coordinates | Native SVG; point/label overlap and original normalized-coordinate interpretation are explicitly unmeasured. |
 | PlantUML graph models | Official Java model: qualified entity names, original aliases, groups, member lines, link endpoints, endpoint decorations, ports, roles and multiplicities | Official SVG, measured through native entity/link IDs. Class diagrams have a native regression fixture. Other `CucaDiagram` graph models use the same projection; inspect their coverage. |
 
-Mermaid sequence diagrams and PlantUML models outside `CucaDiagram` produce an explicit unsupported result and retain their native SVG. Their review has `status: "unavailable"` and `findings: null`. A parser error carries its native diagnostic.
+PlantUML sequence diagrams additionally retain participants, ordered messages, arrows, numbering, notes, activation, group branches and reference/delay/divider events. Their source aliases remain distinct from renderer IDs. Unknown sequence event classes are retained as observations with partial semantic coverage. Other unsupported Mermaid or PlantUML models produce an explicit unsupported result and retain their native SVG. An unsupported model's review has `status: "unavailable"` and `findings: null`. A parser error carries its native diagnostic.
 
 Textual inputs retain complete `source_text`, including line endings and terminal whitespace. Excalidraw also retains `native_document` and each complete `source_record`. Native parser labels are labelled as interpreted output; use the retained source when literal source spelling matters.
 
@@ -102,6 +105,28 @@ draw.io `object` and `UserObject` wrappers retain custom properties. Placeholder
 Geometry checks cover node bounds overlap, text outside its owner, children outside native group boundaries, and sampled routes crossing unrelated nodes or labels. The reader also checks missing endpoints, missing bound elements and nonreciprocal text bindings. Bounds use 1 px overlap and 2 px containment tolerances. Routes normally sample at intervals up to 2 px; a 4,096-segment cap reports the actual sample spacing.
 
 The JSON names checks not performed: perceptual readability, line-line crossings, clipping and occlusion, contrast, and exact nonrectangular silhouette intersection. Open native output to judge these. A long label can fit its box yet read poorly at publication width.
+
+## Preserve the model's actual semantics
+
+For a sequence, compare participant aliases, event order, endpoint direction, label text, branch boundaries, activation/create/destroy and note ownership before and after a styling change. Mermaid retains the complete native event record, including its type constant name; PlantUML projects the named official event APIs. Source-line changes caused by adding a theme remain visible in the raw native record. Keep that distinction separate from a changed message or relationship.
+
+For an ER diagram, preserve each attribute's type, key flags and comment, plus relationship cardinality and identification. For a state diagram, retain its full native nested document and transitions, including notes and generated start/end states. A quadrant retains the native render model and complete source text; use the source's original normalized coordinates when changing or explaining its data.
+
+The reader's SVG output uses XML serialization of the actual rendered native SVG DOM, including foreignObject markup. Verify the exported SVG as a standalone image, not only as inline markup in the original browser.
+
+## Deliver for the actual audience
+
+State who will read the figure, what relationship they need to understand and its publication width. Keep labels legible at that size. Use the brand's semantic colors and restrained typography; preserve diagram meaning. For a long sequence, choose a larger figure or a deliberate multi-figure explanation while retaining the complete source.
+
+Use the editorial exporter after native rendering:
+
+~~~sh
+node <skill>/scripts/export-diagram.mjs review/sequence.json   --out delivery/sequence --title "From reservation to the print run"   --caption "An accepted proof confirms the run; a delay preserves the reservation."   --audience "For the coordinators managing one print reservation."   --width 1000 --module-root /project/with/playwright
+~~~
+
+The exporter writes `index.html`, `diagram.svg`, a 2× browser-rendered `figure.png` and `delivery.json`. It adds an expandable event-order reading list for a sequence. `--css` accepts the project's editorial CSS; `--page` selects the native page. Inspect the actual exported image and the target phone or document width. A condensed figure should link the complete native source.
+
+A source inspection establishes meaning; the coverage report identifies measured geometry; the rendered figure establishes publication quality. Record any unmeasured checks beside the actual delivery.
 
 ## Reframe and compare
 

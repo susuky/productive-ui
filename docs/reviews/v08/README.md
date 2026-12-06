@@ -1,6 +1,6 @@
 # v0.8 review and iteration record
 
-## Latest frozen observations: ordinary34; daily32; native22; mature/photo20
+## Latest frozen observations: ordinary34; daily35; visual36; native22; mature/photo20
 
 | Product and version operated | Score | Adoption | World-class in the operated task |
 |---|---:|---|---|
@@ -8,8 +8,8 @@
 | [Gear12](ordinary-cold-34/phase1-sealed.md) | 100/100 | Yes | Yes |
 | [Pottery10](ordinary-cold-34/phase1-sealed.md) | 88/100 | Conditional | No |
 | [Stillwork30](ordinary-cold-34/phase1-sealed.md) | 88/100 | Conditional | No |
-| [Training Atlas30](daily-cold-32/atlas-phase1-sealed.md) | 91/100 | Yes | No |
-| [Kanso30](daily-cold-32/kanso-phase1-sealed.md) | 94/100 | Yes | Yes |
+| [Training Atlas34](daily-cold-35/PHASE1-SEALED.md) | 86/100 | Yes | No |
+| [Kanso34](daily-cold-35/PHASE1-SEALED.md) | 89/100 | Yes | No |
 | [Afterlight refinement1](native-cold-22/phase-1.md) | 97/100 | Yes | Yes |
 | [Squoosh13](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
 | [Architecture diagram4](mature-photo-cold-20/first-verdict.md) | 100/100 | Yes | Yes |
@@ -19,21 +19,31 @@ Ordinary34 saved its own rubric before operating the four frozen products, autho
 
 The assigned Pottery task explicitly includes recording attendance. In this build, attendance remains prose in notes. Its other deduction concerns title dominance on a short phone at true2× text. Coffee's two-point deduction also concerns that enlarged hierarchy. Stillwork loses its reading position on an area switch and independent reload. Every operated product retains complete native values, IDs and relationships through export and fresh import. Gear12 meets every criterion in this review.
 
+Daily35 used fresh original records and the exact integrated34 frontends. It accepts both products for daily use and gives neither its world-class verdict. Its [sealed rubric and complete scores](daily-cold-35/SEALED-SCORES.json) set a92-point world-class threshold. Atlas retains all13 native records and23 relations through fresh sign-in; Kanso retains all authored native fields and its18-element scene through transfer. Deductions concern exercise-name retrieval, Save-versus-complete state, today's next action, short enlarged meal controls, canvas Fit with expanded tools and moved-note tree context. Their original traces and failed probes are preserved.
+
+[Visual36](visual-cold-36/README.md) ranks the three new Productive UI release31 outputs **first of11 groups,81.75/100**. All66 native images were viewed before the anonymous scores were sealed. The original Productive UI outputs rank9 at74.73 in this same review. The earlier fifth-of-ten result remains historical. New first-output behavior remains32/33 checks, with the feedback-informed repair recorded separately.
+
 ### Implemented after the frozen observations
 
 - [Ordinary35](ordinary-refinement-35/implementation.md) is integrated: Coffee16 and Pottery11 keep complete titles while bringing tasting/roster content into the short phone's first useful view at true2×. Pottery adds explicit present/absent/unmarked attendance through the existing native store, Undo and transfer. [Canonical integration](ordinary-integration-35/README.md) also fixes the reproduced first-install offline asset mismatch. Original independent scores remain attached to Coffee15/Pottery10 until a fresh review.
 
 
 - [Atlas34](atlas-refinement-34/report.md) is deployed from the actual integrated source: four full nutrient names and inline units share one phone summary;112.797→82.797px. The complete eight native rows and desktop result remain unchanged.
-- [Kanso34](kanso-refinement-34/report.md) is deployed with the existing expense module preserved: desktop lead row129→97px, direct notebook movement, zero-overlap source insertion and reliable immediate Undo. Frozen candidate pairs state their precise scope. The new daily35 reviewer operates the exact merged actual frontend in its own runtime.
-- The [current six-product catalogue](../../cases/index.html) contains348 paired views. New scores remain pending until the fresh reviewer seals its original operations.
+- [Kanso34](kanso-refinement-34/report.md) is deployed with the existing expense module preserved: desktop lead row129→97px, direct notebook movement, zero-overlap source insertion and reliable immediate Undo. Frozen candidate pairs state their precise scope. The sealed daily35 review operates the exact merged actual frontend in its own runtime.
+- The [current six-product catalogue](../../cases/index.html) contains348 paired views. The independent daily35 scores above apply to the exact integrated34 frontends.
 
 
 - [Atlas33 is deployed](../../cases/products/atlas/v08/iteration-33/README.md): one empty-account start, first-frame meal visibility, Save adjacent to sparse working content, and durable native set Undo. The builder's eight complete native records and root's independently authored four-record integrated-source replay retain all IDs, content and relationships after sync and fresh sign-in. The same integrated frontend is observed on the actual public service.
 - [Ordinary refinement33](ordinary-refinement-33/implementation.md) delivers Coffee15, Gear12 and Stillwork30. The exact768×768 reply composer is exercised with Send visible; full native comparisons and genuine doubled-text records are retained.
 - [Stillwork31](stillwork-refinement-31/implementation.md) repairs the newly observed reading and editing continuity. Reading2100→2100, caret ranges, writing scroll and complete drafts survive both area switches and reload on desktop and a short phone with true2× text. The integrated required gate exposed a multi-tab page-exit overwrite; [Stillwork32](stillwork-refinement-32/report.md) fixes it. Complete native fields survive an older-tab reload and fresh third-page read, preview2100→2100 survives reload, and the current23/23 gate passes. Canonical Workspace now uses32. These implementations have no new independent score at this checkpoint.
 - [Three new independent release31 outputs](../../arena/release31/README.md) score10/11,11/11 and11/11. Trial1's feedback-informed repair remains separate at11/11. The original33 attempts,30 outputs,3 unavailable Stitch dependencies and original visual fifth-of-ten judgment remain unchanged.
-- The [six-product catalogue](../../cases/index.html) now contains336 paired views, including seven Atlas33 pairs. Earlier captures and judgments remain attached to their original versions.
+- The earlier catalogue checkpoint contains336 paired views, including seven Atlas33 pairs. The current catalogue above contains348; original captures and judgments remain attached to their versions.
+
+### Installed capability expansion36
+
+The [breadth35 operated delivery](skill-breadth-35/HANDOFF.md) is integrated into the shipping skill. It includes source-backed React acceptance, project edit hooks, static operated-screen capture,12 original material/style directions,15 stack routes, licensed-media acquisition, native Mermaid sequence/state/ER/quadrant and PlantUML sequence handling, standalone diagram export,166 Apple topic locators and six framework boundaries. The core routes to optional chapters when a task needs them. [Exact integration](../../../evidence/v08/release-integration-36/skill-integration.json).
+
+Actual local operations and original failures are recorded. Stitch remote operation and an authenticated hosted Claude Code hook event remain unexecuted in that delivery. Fresh ordinary36 review receives the immutable integrated package only after sealing its independent UI operation. The84-point package judgment below retains its original R33 scope.
 
 ### Sealed package judgment:84/100
 

@@ -1,0 +1,16 @@
+erDiagram
+    READER ||--o{ RESERVATION : makes
+    EDITION ||--o{ RESERVATION : contains
+    READER {
+      string reader_id PK "Original reader ID"
+      string name "Élodie / 讀者"
+    }
+    RESERVATION {
+      string id PK
+      string reader_id FK
+      int copies "24 copies"
+    }
+    EDITION {
+      string edition_id PK
+      string title
+    }

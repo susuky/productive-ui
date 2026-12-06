@@ -1,0 +1,559 @@
+{
+  "format": "productive-ui.diagram.v1",
+  "source": "/home/nvidia/ping/productive-ui/evidence/v08/skill-breadth-35/sequence/original.puml",
+  "container": "plantuml",
+  "source_text": "@startuml\nactor \"讀者 — Élodie\" as R\nparticipant \"Edition desk\" as E\nparticipant \"印刷機\" as P\nautonumber\nR -> E: Reserve 24 copies — café edition\nactivate E\nnote over R,E\nKeep the handwritten margin note\n繁體中文 / 日本語 / Élodie\nend note\nalt stock available\n  loop one proof per paper\n    E -> P: Print a colour proof\n    P --> E: Proof ready\n  end\n  E --> R: Confirm Thursday 14:30\nelse awaiting paper\n  E ->> P: Request paper delivery\n  E --> R: Keep the reservation\nend\ndeactivate E\n@enduml\n",
+  "status": "partial",
+  "available_pages": [
+    {
+      "index": 0,
+      "id": null,
+      "name": "(3 participants)"
+    }
+  ],
+  "pages": [
+    {
+      "index": 0,
+      "id": null,
+      "name": "(3 participants)",
+      "nodes": [
+        {
+          "alias": "R",
+          "id": "R",
+          "initial_life": "0",
+          "order": "0",
+          "source_line": "2",
+          "type": "ACTOR",
+          "uid": "part1",
+          "visible": true,
+          "label_lines": [
+            "讀者 — Élodie"
+          ],
+          "label": "讀者 — Élodie",
+          "label_provenance": "official native model; original complete source_text retained",
+          "body_lines": [],
+          "source_id": "R",
+          "id_origin": "native-qualified-name"
+        },
+        {
+          "alias": "E",
+          "id": "E",
+          "initial_life": "0",
+          "order": "0",
+          "source_line": "3",
+          "type": "PARTICIPANT",
+          "uid": "part2",
+          "visible": true,
+          "label_lines": [
+            "Edition desk"
+          ],
+          "label": "Edition desk",
+          "label_provenance": "official native model; original complete source_text retained",
+          "body_lines": [],
+          "source_id": "E",
+          "id_origin": "native-qualified-name"
+        },
+        {
+          "alias": "P",
+          "id": "P",
+          "initial_life": "0",
+          "order": "0",
+          "source_line": "4",
+          "type": "PARTICIPANT",
+          "uid": "part3",
+          "visible": true,
+          "label_lines": [
+            "印刷機"
+          ],
+          "label": "印刷機",
+          "label_provenance": "official native model; original complete source_text retained",
+          "body_lines": [],
+          "source_id": "P",
+          "id_origin": "native-qualified-name"
+        }
+      ],
+      "groups": [],
+      "edges": [
+        {
+          "id": "event:0",
+          "id_origin": "sequence-order",
+          "source": "R",
+          "target": "E",
+          "label": "Reserve 24 copies — café edition",
+          "visible": true,
+          "source_record": {
+            "activate": "true",
+            "arrow": "NORMAL(NONE NONE)(NORMAL NONE)false null",
+            "create": "false",
+            "deactivate": "false",
+            "destroy": "false",
+            "index": "0",
+            "kind": "Message",
+            "number": "<b>1</b>",
+            "parallel": "false",
+            "source": "R",
+            "source_line": "6",
+            "target": "E",
+            "uid": "msg1",
+            "label_lines": [
+              "Reserve 24 copies — café edition"
+            ],
+            "label": "Reserve 24 copies — café edition"
+          }
+        },
+        {
+          "id": "event:5",
+          "id_origin": "sequence-order",
+          "source": "E",
+          "target": "P",
+          "label": "Print a colour proof",
+          "visible": true,
+          "source_record": {
+            "activate": "false",
+            "arrow": "NORMAL(NONE NONE)(NORMAL NONE)false null",
+            "create": "false",
+            "deactivate": "false",
+            "destroy": "false",
+            "index": "5",
+            "kind": "Message",
+            "number": "<b>2</b>",
+            "parallel": "false",
+            "source": "E",
+            "source_line": "14",
+            "target": "P",
+            "uid": "msg2",
+            "label_lines": [
+              "Print a colour proof"
+            ],
+            "label": "Print a colour proof"
+          }
+        },
+        {
+          "id": "event:6",
+          "id_origin": "sequence-order",
+          "source": "P",
+          "target": "E",
+          "label": "Proof ready",
+          "visible": true,
+          "source_record": {
+            "activate": "false",
+            "arrow": "DOTTED(NONE NONE)(NORMAL NONE)false null",
+            "create": "false",
+            "deactivate": "false",
+            "destroy": "false",
+            "index": "6",
+            "kind": "Message",
+            "number": "<b>3</b>",
+            "parallel": "false",
+            "source": "P",
+            "source_line": "15",
+            "target": "E",
+            "uid": "msg3",
+            "label_lines": [
+              "Proof ready"
+            ],
+            "label": "Proof ready"
+          }
+        },
+        {
+          "id": "event:8",
+          "id_origin": "sequence-order",
+          "source": "E",
+          "target": "R",
+          "label": "Confirm Thursday 14:30",
+          "visible": true,
+          "source_record": {
+            "activate": "false",
+            "arrow": "DOTTED(NONE NONE)(NORMAL NONE)false null",
+            "create": "false",
+            "deactivate": "false",
+            "destroy": "false",
+            "index": "8",
+            "kind": "Message",
+            "number": "<b>4</b>",
+            "parallel": "false",
+            "source": "E",
+            "source_line": "17",
+            "target": "R",
+            "uid": "msg4",
+            "label_lines": [
+              "Confirm Thursday 14:30"
+            ],
+            "label": "Confirm Thursday 14:30"
+          }
+        },
+        {
+          "id": "event:10",
+          "id_origin": "sequence-order",
+          "source": "E",
+          "target": "P",
+          "label": "Request paper delivery",
+          "visible": true,
+          "source_record": {
+            "activate": "false",
+            "arrow": "NORMAL(NONE NONE)(ASYNC NONE)false null",
+            "create": "false",
+            "deactivate": "false",
+            "destroy": "false",
+            "index": "10",
+            "kind": "Message",
+            "number": "<b>5</b>",
+            "parallel": "false",
+            "source": "E",
+            "source_line": "19",
+            "target": "P",
+            "uid": "msg5",
+            "label_lines": [
+              "Request paper delivery"
+            ],
+            "label": "Request paper delivery"
+          }
+        },
+        {
+          "id": "event:11",
+          "id_origin": "sequence-order",
+          "source": "E",
+          "target": "R",
+          "label": "Keep the reservation",
+          "visible": true,
+          "source_record": {
+            "activate": "false",
+            "arrow": "DOTTED(NONE NONE)(NORMAL NONE)false null",
+            "create": "false",
+            "deactivate": "false",
+            "destroy": "false",
+            "index": "11",
+            "kind": "Message",
+            "number": "<b>6</b>",
+            "parallel": "false",
+            "source": "E",
+            "source_line": "20",
+            "target": "R",
+            "uid": "msg6",
+            "label_lines": [
+              "Keep the reservation"
+            ],
+            "label": "Keep the reservation"
+          }
+        }
+      ],
+      "labels": [],
+      "layers": [],
+      "warnings": [],
+      "native_type": "net.sourceforge.plantuml.sequencediagram.SequenceDiagram",
+      "native_status": "complete",
+      "sequence": {
+        "events": [
+          {
+            "activate": "true",
+            "arrow": "NORMAL(NONE NONE)(NORMAL NONE)false null",
+            "create": "false",
+            "deactivate": "false",
+            "destroy": "false",
+            "index": "0",
+            "kind": "Message",
+            "number": "<b>1</b>",
+            "parallel": "false",
+            "source": "R",
+            "source_line": "6",
+            "target": "E",
+            "uid": "msg1",
+            "label_lines": [
+              "Reserve 24 copies — café edition"
+            ],
+            "label": "Reserve 24 copies — café edition"
+          },
+          {
+            "index": "1",
+            "kind": "LifeEvent",
+            "life_type": "ACTIVATE",
+            "message_uid": "msg1",
+            "parallel": "false",
+            "participant": "E"
+          },
+          {
+            "index": "2",
+            "kind": "Note",
+            "note_style": "NORMAL",
+            "parallel": "false",
+            "participant": "R",
+            "participant2": "E",
+            "position": "OVER_SEVERAL",
+            "label_lines": [
+              "Keep the handwritten margin note",
+              "繁體中文 / 日本語 / Élodie"
+            ],
+            "label": "Keep the handwritten margin note\n繁體中文 / 日本語 / Élodie"
+          },
+          {
+            "group_type": "START",
+            "index": "3",
+            "kind": "GroupingStart",
+            "level": "0",
+            "parallel": "false",
+            "title": "alt",
+            "comment": "stock available"
+          },
+          {
+            "group_type": "START",
+            "index": "4",
+            "kind": "GroupingStart",
+            "level": "1",
+            "parallel": "false",
+            "title": "loop",
+            "comment": "one proof per paper"
+          },
+          {
+            "activate": "false",
+            "arrow": "NORMAL(NONE NONE)(NORMAL NONE)false null",
+            "create": "false",
+            "deactivate": "false",
+            "destroy": "false",
+            "index": "5",
+            "kind": "Message",
+            "number": "<b>2</b>",
+            "parallel": "false",
+            "source": "E",
+            "source_line": "14",
+            "target": "P",
+            "uid": "msg2",
+            "label_lines": [
+              "Print a colour proof"
+            ],
+            "label": "Print a colour proof"
+          },
+          {
+            "activate": "false",
+            "arrow": "DOTTED(NONE NONE)(NORMAL NONE)false null",
+            "create": "false",
+            "deactivate": "false",
+            "destroy": "false",
+            "index": "6",
+            "kind": "Message",
+            "number": "<b>3</b>",
+            "parallel": "false",
+            "source": "P",
+            "source_line": "15",
+            "target": "E",
+            "uid": "msg3",
+            "label_lines": [
+              "Proof ready"
+            ],
+            "label": "Proof ready"
+          },
+          {
+            "group_type": "END",
+            "index": "7",
+            "kind": "GroupingLeaf",
+            "level": "1",
+            "parallel": "false",
+            "title": "end"
+          },
+          {
+            "activate": "false",
+            "arrow": "DOTTED(NONE NONE)(NORMAL NONE)false null",
+            "create": "false",
+            "deactivate": "false",
+            "destroy": "false",
+            "index": "8",
+            "kind": "Message",
+            "number": "<b>4</b>",
+            "parallel": "false",
+            "source": "E",
+            "source_line": "17",
+            "target": "R",
+            "uid": "msg4",
+            "label_lines": [
+              "Confirm Thursday 14:30"
+            ],
+            "label": "Confirm Thursday 14:30"
+          },
+          {
+            "group_type": "ELSE",
+            "index": "9",
+            "kind": "GroupingLeaf",
+            "level": "0",
+            "parallel": "false",
+            "title": "else",
+            "comment": "awaiting paper"
+          },
+          {
+            "activate": "false",
+            "arrow": "NORMAL(NONE NONE)(ASYNC NONE)false null",
+            "create": "false",
+            "deactivate": "false",
+            "destroy": "false",
+            "index": "10",
+            "kind": "Message",
+            "number": "<b>5</b>",
+            "parallel": "false",
+            "source": "E",
+            "source_line": "19",
+            "target": "P",
+            "uid": "msg5",
+            "label_lines": [
+              "Request paper delivery"
+            ],
+            "label": "Request paper delivery"
+          },
+          {
+            "activate": "false",
+            "arrow": "DOTTED(NONE NONE)(NORMAL NONE)false null",
+            "create": "false",
+            "deactivate": "false",
+            "destroy": "false",
+            "index": "11",
+            "kind": "Message",
+            "number": "<b>6</b>",
+            "parallel": "false",
+            "source": "E",
+            "source_line": "20",
+            "target": "R",
+            "uid": "msg6",
+            "label_lines": [
+              "Keep the reservation"
+            ],
+            "label": "Keep the reservation"
+          },
+          {
+            "group_type": "END",
+            "index": "12",
+            "kind": "GroupingLeaf",
+            "level": "0",
+            "parallel": "false",
+            "title": "end"
+          },
+          {
+            "index": "13",
+            "kind": "LifeEvent",
+            "life_type": "DEACTIVATE",
+            "parallel": "false",
+            "participant": "E"
+          }
+        ],
+        "participants": [
+          {
+            "alias": "R",
+            "id": "R",
+            "initial_life": "0",
+            "order": "0",
+            "source_line": "2",
+            "type": "ACTOR",
+            "uid": "part1",
+            "visible": true,
+            "label_lines": [
+              "讀者 — Élodie"
+            ],
+            "label": "讀者 — Élodie",
+            "label_provenance": "official native model; original complete source_text retained",
+            "body_lines": [],
+            "source_id": "R",
+            "id_origin": "native-qualified-name"
+          },
+          {
+            "alias": "E",
+            "id": "E",
+            "initial_life": "0",
+            "order": "0",
+            "source_line": "3",
+            "type": "PARTICIPANT",
+            "uid": "part2",
+            "visible": true,
+            "label_lines": [
+              "Edition desk"
+            ],
+            "label": "Edition desk",
+            "label_provenance": "official native model; original complete source_text retained",
+            "body_lines": [],
+            "source_id": "E",
+            "id_origin": "native-qualified-name"
+          },
+          {
+            "alias": "P",
+            "id": "P",
+            "initial_life": "0",
+            "order": "0",
+            "source_line": "4",
+            "type": "PARTICIPANT",
+            "uid": "part3",
+            "visible": true,
+            "label_lines": [
+              "印刷機"
+            ],
+            "label": "印刷機",
+            "label_provenance": "official native model; original complete source_text retained",
+            "body_lines": [],
+            "source_id": "P",
+            "id_origin": "native-qualified-name"
+          }
+        ]
+      },
+      "rendered_svg": "/home/nvidia/ping/productive-ui/evidence/v08/skill-breadth-35/sequence/candidate-original-puml/page-0.svg",
+      "semantic_status": "complete",
+      "geometry_provenance": "actual Chromium native SVG"
+    }
+  ],
+  "diagnostics": [],
+  "runtime": {
+    "renderer": {
+      "name": "PlantUML",
+      "version": "1.2026.10"
+    },
+    "process_exit_code": 0,
+    "process_stderr": "/home/nvidia/ping/productive-ui/.artifacts/skill-breadth-35/productive-ui/scripts/ReadPlantuml.java:100: warning: [deprecation] isActivate() in AbstractMessage has been deprecated\n            attr(item,\"arrow\",message.getArrowConfiguration());attr(item,\"activate\",message.isActivate());\n                                                                                           ^\n/home/nvidia/ping/productive-ui/.artifacts/skill-breadth-35/productive-ui/scripts/ReadPlantuml.java:101: warning: [deprecation] isDeactivate() in AbstractMessage has been deprecated\n            attr(item,\"deactivate\",message.isDeactivate());attr(item,\"create\",message.isCreate());attr(item,\"destroy\",message.isDestroy());\n                                          ^\n2 warnings\n",
+    "node": "v24.15.0",
+    "browser": "159.0.8154.6"
+  },
+  "selected_pages": [
+    0
+  ],
+  "review": {
+    "0": {
+      "status": "partial",
+      "findings": [],
+      "coverage": {
+        "node_bounds": {
+          "measured": 0,
+          "expected": 3
+        },
+        "group_bounds": {
+          "measured": 0,
+          "expected": 0
+        },
+        "bound_label_bounds": {
+          "measured": 0,
+          "expected": 0
+        },
+        "edge_routes": {
+          "measured": 0,
+          "expected": 6
+        },
+        "method": "Native axis-aligned bounds; 1 px overlap / 2 px containment tolerance. Native SVG routes sampled at <=2 px except explicit capped paths.",
+        "not_checked": [
+          "perceptual readability",
+          "line-line crossings",
+          "occlusion and clipping masks",
+          "contrast",
+          "nonrectangular silhouette intersection"
+        ],
+        "unmeasured_nodes": [
+          "R",
+          "E",
+          "P"
+        ],
+        "unmeasured_groups": [],
+        "unmeasured_labels": [],
+        "unmeasured_edges": [
+          "event:0",
+          "event:5",
+          "event:6",
+          "event:8",
+          "event:10",
+          "event:11"
+        ],
+        "status": "partial"
+      },
+      "source_warnings": []
+    }
+  }
+}

@@ -12,7 +12,7 @@ from pathlib import Path
 INDEX = Path(__file__).resolve().parents[1] / "data" / "apple-guidance.json"
 PLATFORMS = {"iphone": "ios", "ios": "ios", "ipad": "ipados",
              "ipados": "ipados", "mac": "macos", "macos": "macos"}
-FRAMEWORKS = {"swiftui", "uikit", "appkit"}
+FRAMEWORKS = {"swiftui", "uikit", "appkit", "flutter", "react-native", "tauri", "electron", "widgetkit", "activitykit"}
 STOP = {"a", "an", "the", "and", "or", "for", "of", "to", "in", "on",
         "with", "our", "app", "should", "when", "at", "is", "it"}
 
@@ -25,9 +25,9 @@ def platform(value):
 
 
 def framework(value):
-    result = value.casefold()
+    result = value.casefold().replace("reactnative", "react-native")
     if result not in FRAMEWORKS:
-        raise argparse.ArgumentTypeError("Choose SwiftUI, UIKit, or AppKit.")
+        raise argparse.ArgumentTypeError("Choose SwiftUI, UIKit, AppKit, Flutter, React-Native, Tauri, Electron, WidgetKit, or ActivityKit.")
     return result
 
 
@@ -39,7 +39,7 @@ def lookup(entries, query, selected_platform, selected_framework, topic, entry_i
     terms = words(query)
     matches = []
     for entry in entries:
-        if selected_platform and selected_platform not in entry["platforms"]:
+        if selected_platform and entry["platforms"] and selected_platform not in entry["platforms"]:
             continue
         if selected_framework and entry["framework"] not in ("design", selected_framework):
             continue
@@ -60,7 +60,7 @@ def lookup(entries, query, selected_platform, selected_framework, topic, entry_i
     return [item[2] for item in matches[:limit]]
 
 
-def read_source(entry, timeout):
+def read_source(entry, timeout, include_article=False):
     request = urllib.request.Request(entry["reading_url"],
                                     headers={"Accept": "text/markdown"})
     with urllib.request.urlopen(request, timeout=timeout) as response:
@@ -82,6 +82,8 @@ def read_source(entry, timeout):
         "framework": metadata.get("framework"),
         "availability": metadata.get("availability", []),
         "document_type": metadata.get("documentType"),
+        "outline": re.findall(r"^#{1,3} (.+)$", body, re.M),
+        **({"article": body} if include_article else {}),
     }
 
 
@@ -90,10 +92,11 @@ def main():
     parser.add_argument("query", nargs="*", help="Problem terms, English or Traditional Chinese.")
     parser.add_argument("--platform", type=platform)
     parser.add_argument("--framework", type=framework)
-    parser.add_argument("--topic", choices=["navigation", "windows", "input", "system"])
+    parser.add_argument("--topic", help="Focused review topic or an Apple HIG category, e.g. accessibility, widgets, components.")
     parser.add_argument("--id", dest="entry_id", help="Retrieve one stable index entry.")
     parser.add_argument("--limit", type=int, default=5)
     parser.add_argument("--read", action="store_true", help="Read each current official Markdown page.")
+    parser.add_argument("--article", action="store_true", help="Include current Markdown text; combines with --read for the selected results.")
     parser.add_argument("--timeout", type=float, default=20)
     parser.add_argument("--format", choices=["text", "json"], default="text")
     args = parser.parse_args()
@@ -101,24 +104,52 @@ def main():
         parser.error("--limit must be positive")
     data = json.loads(INDEX.read_text(encoding="utf-8"))
     query = " ".join(args.query)
+    catalog = json.loads(INDEX.with_name("apple-topics.json").read_text())
+    known = {entry["id"] for entry in data["entries"]}
+    for item in catalog["entries"]:
+        if item["id"] in known:
+            continue
+        data["entries"].append({
+            **item, "platforms": [], "framework": "design", "applicability_status": "Read the official platform subsection before applying a catalog topic.",
+            "topics": [item["category"], item["id"], "components" if item["category"] in {
+                "content", "layout-and-organization", "menus-and-actions", "navigation-and-search",
+                "presentation", "selection-and-input", "status", "system-experiences"} else item["category"]],
+            "keywords": item["title"].lower().split() + [item["id"]],
+            "applies_when": "Use when reviewing " + item["title"].lower() + ". Read the current page and select its supported platform subsection.",
+            "review_actions": [
+                "Read this topic and its platform-specific guidance before choosing the implementation.",
+                "Operate the relevant control or system experience in the target runtime, including the return or recovery path.",
+                "Record the actual behavior beside the cited rule and the project's installed framework/SDK version."
+            ], "catalog_source": catalog["source"], "indexed_at": catalog["reviewed_at"]
+        })
     results = lookup(data["entries"], query, args.platform, args.framework,
                      args.topic, args.entry_id, args.limit)
+    implementation = None
+    routes_file = INDEX.with_name("apple-frameworks.json")
+    if args.framework and routes_file.exists():
+        implementation = json.loads(routes_file.read_text()).get(args.framework)
     failed = False
-    if args.read:
+    if args.read or args.article:
         for entry in results:
             try:
-                entry["source_read"] = read_source(entry, args.timeout)
+                entry["source_read"] = read_source(entry, args.timeout, args.article)
             except (OSError, ValueError, urllib.error.URLError) as error:
                 entry["source_read"] = {"error": str(error), "url": entry["reading_url"]}
                 failed = True
     output = {"query": query, "platform": args.platform, "framework": args.framework,
-              "topic": args.topic, "index_reviewed_at": data["reviewed_at"],
+              "topic": args.topic, "implementation_route": implementation, "catalog_indexed_at": catalog["reviewed_at"], "index_reviewed_at": data["reviewed_at"],
               "result_count": len(results), "results": results}
     if args.format == "json":
         print(json.dumps(output, ensure_ascii=False, indent=2))
     elif not results:
         print("No indexed match. Broaden the terms or use --topic navigation/windows/input/system.")
     else:
+        if implementation:
+            print("\nImplementation route: " + implementation["boundary"])
+            for action in implementation["review_actions"]:
+                print("  - " + action)
+            for url in implementation["sources"]:
+                print("Framework source: " + url)
         for entry in results:
             print(f'\n{entry["id"]}: {entry["title"]}')
             print("Applies: " + entry["applies_when"])
@@ -127,13 +158,15 @@ def main():
                 print("  - " + action)
             print("Apple source: " + entry["source_url"])
             print("Readable source: " + entry["reading_url"])
-            print("Source last inspected: " + entry.get("verified_at", data["reviewed_at"]))
+            print(("Source last inspected: " + entry["verified_at"]) if "verified_at" in entry else ("Topic URL indexed: " + entry.get("indexed_at", catalog["reviewed_at"])))
             if "source_read" in entry:
                 read = entry["source_read"]
                 if "error" in read:
                     print("Source read failed: " + read["error"])
                 else:
                     print(f'Live source: HTTP {read["http_status"]}; {read["bytes_read"]} bytes; {read["read_at"]}')
+                    if args.article:
+                        print(read.get("article", ""))
                     if read["availability"]:
                         print("API availability: " + "; ".join(read["availability"]))
     return 1 if failed else (0 if results else 2)

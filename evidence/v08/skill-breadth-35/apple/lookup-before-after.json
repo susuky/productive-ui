@@ -1,0 +1,839 @@
+[
+  {
+    "case": "widgets",
+    "package": "baseline",
+    "args": [
+      "widgets",
+      "--framework",
+      "Flutter"
+    ],
+    "exit": 2,
+    "seconds": 0.066,
+    "stderr": "usage: apple-guidance.py [-h] [--platform PLATFORM] [--framework FRAMEWORK]\n                         [--topic {navigation,windows,input,system}]\n                         [--id ENTRY_ID] [--limit LIMIT] [--read]\n                         [--timeout TIMEOUT] [--format {text,json}]\n                         [query ...]\napple-guidance.py: error: argument --framework: Choose SwiftUI, UIKit, or AppKit.\n",
+    "stdout": ""
+  },
+  {
+    "case": "widgets",
+    "package": "candidate",
+    "args": [
+      "widgets",
+      "--framework",
+      "Flutter"
+    ],
+    "exit": 0,
+    "seconds": 0.738,
+    "stderr": "",
+    "result": {
+      "query": "widgets",
+      "platform": null,
+      "framework": "flutter",
+      "topic": null,
+      "implementation_route": {
+        "boundary": "Use Flutter for the main app; use supported Cupertino/adaptive widgets for Apple conventions and native extensions for WidgetKit or ActivityKit surfaces.",
+        "review_actions": [
+          "Read the installed Flutter version; inspect automatic platform adaptation before adding custom behavior.",
+          "Test edge-swipe back, selection menus, text scaling and VoiceOver on an Apple runtime.",
+          "Keep extension targets and shared data ownership explicit when adding widgets or Live Activities."
+        ],
+        "sources": [
+          "https://docs.flutter.dev/ui/adaptive-responsive/platform-adaptations",
+          "https://docs.flutter.dev/platform-integration/ios/app-extensions",
+          "https://developer.apple.com/documentation/widgetkit",
+          "https://developer.apple.com/documentation/activitykit"
+        ]
+      },
+      "catalog_indexed_at": "2026-12-06T01:05:49.362360+00:00",
+      "index_reviewed_at": "2026-12-05T20:22:49.520394+00:00",
+      "result_count": 1,
+      "results": [
+        {
+          "id": "widgets",
+          "title": "Widgets",
+          "category": "system-experiences",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/widgets",
+          "reading_url": "https://developer.apple.com/design/human-interface-guidelines/widgets.md",
+          "platforms": [],
+          "framework": "design",
+          "applicability_status": "Read the official platform subsection before applying a catalog topic.",
+          "topics": [
+            "system-experiences",
+            "widgets",
+            "components"
+          ],
+          "keywords": [
+            "widgets",
+            "widgets"
+          ],
+          "applies_when": "Use when reviewing widgets. Read the current page and select its supported platform subsection.",
+          "review_actions": [
+            "Read this topic and its platform-specific guidance before choosing the implementation.",
+            "Operate the relevant control or system experience in the target runtime, including the return or recovery path.",
+            "Record the actual behavior beside the cited rule and the project's installed framework/SDK version."
+          ],
+          "catalog_source": "Apple HIG category pages; topic titles and URLs only. Read a topic before citing its rule.",
+          "indexed_at": "2026-12-06T01:05:49.362360+00:00",
+          "matched_terms": [
+            "widgets"
+          ],
+          "source_read": {
+            "read_at": "2026-12-06T01:26:31.466100+00:00",
+            "url": "https://developer.apple.com/design/human-interface-guidelines/widgets.md",
+            "http_status": 200,
+            "bytes_read": 54414,
+            "article_characters": 53965,
+            "title": "Widgets",
+            "framework": "Human Interface Guidelines",
+            "availability": [],
+            "document_type": "article",
+            "outline": [
+              "Widgets",
+              "Discussion",
+              "Anatomy",
+              "System family widgets",
+              "Accessory widgets",
+              "Appearances",
+              "Best practices",
+              "Updating widget content",
+              "Adding interactivity",
+              "Choosing margins and padding",
+              "Displaying text in widgets",
+              "Using color",
+              "Rendering modes",
+              "Full-color",
+              "Accented",
+              "Vibrant",
+              "Previews and placeholders",
+              "Platform considerations",
+              "iOS, iPadOS",
+              "visionOS",
+              "watchOS",
+              "Specifications",
+              "iOS dimensions",
+              "iPadOS dimensions",
+              "visionOS dimensions",
+              "watchOS dimensions",
+              "Resources",
+              "Change log"
+            ],
+            "article_received_characters": 53965,
+            "article_body_omitted_from_public_evidence": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "live-activities",
+    "package": "baseline",
+    "args": [
+      "live",
+      "activities",
+      "--framework",
+      "ActivityKit"
+    ],
+    "exit": 2,
+    "seconds": 0.046,
+    "stderr": "usage: apple-guidance.py [-h] [--platform PLATFORM] [--framework FRAMEWORK]\n                         [--topic {navigation,windows,input,system}]\n                         [--id ENTRY_ID] [--limit LIMIT] [--read]\n                         [--timeout TIMEOUT] [--format {text,json}]\n                         [query ...]\napple-guidance.py: error: argument --framework: Choose SwiftUI, UIKit, or AppKit.\n",
+    "stdout": ""
+  },
+  {
+    "case": "live-activities",
+    "package": "candidate",
+    "args": [
+      "live",
+      "activities",
+      "--framework",
+      "ActivityKit"
+    ],
+    "exit": 0,
+    "seconds": 0.667,
+    "stderr": "",
+    "result": {
+      "query": "live activities",
+      "platform": null,
+      "framework": "activitykit",
+      "topic": null,
+      "implementation_route": {
+        "boundary": "ActivityKit manages Live Activity state; WidgetKit/SwiftUI describes the visible system presentation.",
+        "review_actions": [
+          "Test start, state update, stale state, end and dismissal against the product's actual event lifecycle.",
+          "Inspect lock-screen and Dynamic Island presentations for the supported devices.",
+          "Use useful compact values; make a tap return to the corresponding in-app object."
+        ],
+        "sources": [
+          "https://developer.apple.com/documentation/activitykit",
+          "https://developer.apple.com/design/human-interface-guidelines/live-activities"
+        ]
+      },
+      "catalog_indexed_at": "2026-12-06T01:05:49.362360+00:00",
+      "index_reviewed_at": "2026-12-05T20:22:49.520394+00:00",
+      "result_count": 1,
+      "results": [
+        {
+          "id": "live-activities",
+          "title": "Live Activities",
+          "category": "system-experiences",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/live-activities",
+          "reading_url": "https://developer.apple.com/design/human-interface-guidelines/live-activities.md",
+          "platforms": [],
+          "framework": "design",
+          "applicability_status": "Read the official platform subsection before applying a catalog topic.",
+          "topics": [
+            "system-experiences",
+            "live-activities",
+            "components"
+          ],
+          "keywords": [
+            "live",
+            "activities",
+            "live-activities"
+          ],
+          "applies_when": "Use when reviewing live activities. Read the current page and select its supported platform subsection.",
+          "review_actions": [
+            "Read this topic and its platform-specific guidance before choosing the implementation.",
+            "Operate the relevant control or system experience in the target runtime, including the return or recovery path.",
+            "Record the actual behavior beside the cited rule and the project's installed framework/SDK version."
+          ],
+          "catalog_source": "Apple HIG category pages; topic titles and URLs only. Read a topic before citing its rule.",
+          "indexed_at": "2026-12-06T01:05:49.362360+00:00",
+          "matched_terms": [
+            "activities",
+            "live"
+          ],
+          "source_read": {
+            "read_at": "2026-12-06T01:26:32.187055+00:00",
+            "url": "https://developer.apple.com/design/human-interface-guidelines/live-activities.md",
+            "http_status": 200,
+            "bytes_read": 38005,
+            "article_characters": 37635,
+            "title": "Live Activities",
+            "framework": "Human Interface Guidelines",
+            "availability": [],
+            "document_type": "article",
+            "outline": [
+              "Live Activities",
+              "Discussion",
+              "Anatomy",
+              "Compact",
+              "Minimal",
+              "Expanded",
+              "Lock Screen",
+              "StandBy",
+              "Best practices",
+              "Creating Live Activity layouts",
+              "Choosing colors",
+              "Adding transitions and animating content updates",
+              "Offering interactivity",
+              "Starting, updating, and ending a Live Activity",
+              "Presentation",
+              "Compact presentation",
+              "Minimal presentation",
+              "Expanded presentation",
+              "Lock Screen presentation",
+              "StandBy presentation",
+              "CarPlay",
+              "Platform considerations",
+              "macOS",
+              "watchOS",
+              "Specifications",
+              "CarPlay dimensions",
+              "iOS dimensions",
+              "iPadOS dimensions",
+              "macOS dimensions",
+              "watchOS dimensions",
+              "Resources",
+              "Change log"
+            ],
+            "article_received_characters": 37635,
+            "article_body_omitted_from_public_evidence": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "menus",
+    "package": "baseline",
+    "args": [
+      "menus",
+      "--framework",
+      "Electron"
+    ],
+    "exit": 2,
+    "seconds": 0.071,
+    "stderr": "usage: apple-guidance.py [-h] [--platform PLATFORM] [--framework FRAMEWORK]\n                         [--topic {navigation,windows,input,system}]\n                         [--id ENTRY_ID] [--limit LIMIT] [--read]\n                         [--timeout TIMEOUT] [--format {text,json}]\n                         [query ...]\napple-guidance.py: error: argument --framework: Choose SwiftUI, UIKit, or AppKit.\n",
+    "stdout": ""
+  },
+  {
+    "case": "menus",
+    "package": "candidate",
+    "args": [
+      "menus",
+      "--framework",
+      "Electron"
+    ],
+    "exit": 0,
+    "seconds": 0.7,
+    "stderr": "",
+    "result": {
+      "query": "menus",
+      "platform": null,
+      "framework": "electron",
+      "topic": null,
+      "implementation_route": {
+        "boundary": "The renderer owns page UI; Electron main-process APIs own native menus, windows and dialogs.",
+        "review_actions": [
+          "Read the installed Electron version and the corresponding API docs.",
+          "Verify menu roles and accelerators target the focused window and editable selection.",
+          "Exercise save/open, close with a draft, relaunch, accessibility and high text scale in the packaged app."
+        ],
+        "sources": [
+          "https://www.electronjs.org/docs/latest/api/menu",
+          "https://www.electronjs.org/docs/latest/api/browser-window",
+          "https://www.electronjs.org/docs/latest/tutorial/accessibility"
+        ]
+      },
+      "catalog_indexed_at": "2026-12-06T01:05:49.362360+00:00",
+      "index_reviewed_at": "2026-12-05T20:22:49.520394+00:00",
+      "result_count": 1,
+      "results": [
+        {
+          "id": "context-menus",
+          "title": "Context menus",
+          "category": "menus-and-actions",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/context-menus",
+          "reading_url": "https://developer.apple.com/design/human-interface-guidelines/context-menus.md",
+          "platforms": [],
+          "framework": "design",
+          "applicability_status": "Read the official platform subsection before applying a catalog topic.",
+          "topics": [
+            "menus-and-actions",
+            "context-menus",
+            "components"
+          ],
+          "keywords": [
+            "context",
+            "menus",
+            "context-menus"
+          ],
+          "applies_when": "Use when reviewing context menus. Read the current page and select its supported platform subsection.",
+          "review_actions": [
+            "Read this topic and its platform-specific guidance before choosing the implementation.",
+            "Operate the relevant control or system experience in the target runtime, including the return or recovery path.",
+            "Record the actual behavior beside the cited rule and the project's installed framework/SDK version."
+          ],
+          "catalog_source": "Apple HIG category pages; topic titles and URLs only. Read a topic before citing its rule.",
+          "indexed_at": "2026-12-06T01:05:49.362360+00:00",
+          "matched_terms": [
+            "menus"
+          ],
+          "source_read": {
+            "read_at": "2026-12-06T01:26:32.958807+00:00",
+            "url": "https://developer.apple.com/design/human-interface-guidelines/context-menus.md",
+            "http_status": 200,
+            "bytes_read": 10273,
+            "article_characters": 9967,
+            "title": "Context menus",
+            "framework": "Human Interface Guidelines",
+            "availability": [],
+            "document_type": "article",
+            "outline": [
+              "Context menus",
+              "Discussion",
+              "Best practices",
+              "Content",
+              "Platform considerations",
+              "iOS, iPadOS",
+              "macOS",
+              "visionOS",
+              "Resources",
+              "Change log"
+            ],
+            "article_received_characters": 9967,
+            "article_body_omitted_from_public_evidence": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "materials",
+    "package": "baseline",
+    "args": [
+      "materials",
+      "--platform",
+      "Mac"
+    ],
+    "exit": 2,
+    "seconds": 0.069,
+    "stderr": "",
+    "result": {
+      "query": "materials",
+      "platform": "macos",
+      "framework": null,
+      "topic": null,
+      "index_reviewed_at": "2026-12-05T20:22:49.520394+00:00",
+      "result_count": 0,
+      "results": []
+    }
+  },
+  {
+    "case": "materials",
+    "package": "candidate",
+    "args": [
+      "materials",
+      "--platform",
+      "Mac"
+    ],
+    "exit": 0,
+    "seconds": 0.921,
+    "stderr": "",
+    "result": {
+      "query": "materials",
+      "platform": "macos",
+      "framework": null,
+      "topic": null,
+      "implementation_route": null,
+      "catalog_indexed_at": "2026-12-06T01:05:49.362360+00:00",
+      "index_reviewed_at": "2026-12-05T20:22:49.520394+00:00",
+      "result_count": 1,
+      "results": [
+        {
+          "id": "materials",
+          "title": "Materials",
+          "category": "foundations",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+          "reading_url": "https://developer.apple.com/design/human-interface-guidelines/materials.md",
+          "platforms": [],
+          "framework": "design",
+          "applicability_status": "Read the official platform subsection before applying a catalog topic.",
+          "topics": [
+            "foundations",
+            "materials",
+            "foundations"
+          ],
+          "keywords": [
+            "materials",
+            "materials"
+          ],
+          "applies_when": "Use when reviewing materials. Read the current page and select its supported platform subsection.",
+          "review_actions": [
+            "Read this topic and its platform-specific guidance before choosing the implementation.",
+            "Operate the relevant control or system experience in the target runtime, including the return or recovery path.",
+            "Record the actual behavior beside the cited rule and the project's installed framework/SDK version."
+          ],
+          "catalog_source": "Apple HIG category pages; topic titles and URLs only. Read a topic before citing its rule.",
+          "indexed_at": "2026-12-06T01:05:49.362360+00:00",
+          "matched_terms": [
+            "materials"
+          ],
+          "source_read": {
+            "read_at": "2026-12-06T01:26:33.942047+00:00",
+            "url": "https://developer.apple.com/design/human-interface-guidelines/materials.md",
+            "http_status": 200,
+            "bytes_read": 21591,
+            "article_characters": 21309,
+            "title": "Materials",
+            "framework": "Human Interface Guidelines",
+            "availability": [],
+            "document_type": "article",
+            "outline": [
+              "Materials",
+              "Discussion",
+              "Liquid Glass",
+              "Standard materials",
+              "Platform considerations",
+              "iOS, iPadOS",
+              "macOS",
+              "tvOS",
+              "visionOS",
+              "watchOS",
+              "Resources",
+              "Change log"
+            ],
+            "article_received_characters": 21309,
+            "article_body_omitted_from_public_evidence": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "buttons",
+    "package": "baseline",
+    "args": [
+      "buttons",
+      "--framework",
+      "React-Native"
+    ],
+    "exit": 2,
+    "seconds": 0.072,
+    "stderr": "usage: apple-guidance.py [-h] [--platform PLATFORM] [--framework FRAMEWORK]\n                         [--topic {navigation,windows,input,system}]\n                         [--id ENTRY_ID] [--limit LIMIT] [--read]\n                         [--timeout TIMEOUT] [--format {text,json}]\n                         [query ...]\napple-guidance.py: error: argument --framework: Choose SwiftUI, UIKit, or AppKit.\n",
+    "stdout": ""
+  },
+  {
+    "case": "buttons",
+    "package": "candidate",
+    "args": [
+      "buttons",
+      "--framework",
+      "React-Native"
+    ],
+    "exit": 0,
+    "seconds": 0.84,
+    "stderr": "",
+    "result": {
+      "query": "buttons",
+      "platform": null,
+      "framework": "react-native",
+      "topic": null,
+      "implementation_route": {
+        "boundary": "Use React Native for shared app screens; native iOS targets own WidgetKit/ActivityKit extensions and unsupported native APIs.",
+        "review_actions": [
+          "Read the installed React Native version and its matching documentation.",
+          "Check accessible roles, grouping, labels, focus and dynamic type with VoiceOver on device or simulator.",
+          "Test navigation gestures and keyboard avoidance with the actual native navigation implementation."
+        ],
+        "sources": [
+          "https://reactnative.dev/docs/accessibility",
+          "https://reactnative.dev/docs/platform-specific-code",
+          "https://reactnative.dev/docs/turbo-native-modules-introduction",
+          "https://developer.apple.com/documentation/widgetkit"
+        ]
+      },
+      "catalog_indexed_at": "2026-12-06T01:05:49.362360+00:00",
+      "index_reviewed_at": "2026-12-05T20:22:49.520394+00:00",
+      "result_count": 1,
+      "results": [
+        {
+          "id": "buttons",
+          "title": "Buttons",
+          "category": "menus-and-actions",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/buttons",
+          "reading_url": "https://developer.apple.com/design/human-interface-guidelines/buttons.md",
+          "platforms": [],
+          "framework": "design",
+          "applicability_status": "Read the official platform subsection before applying a catalog topic.",
+          "topics": [
+            "menus-and-actions",
+            "buttons",
+            "components"
+          ],
+          "keywords": [
+            "buttons",
+            "buttons"
+          ],
+          "applies_when": "Use when reviewing buttons. Read the current page and select its supported platform subsection.",
+          "review_actions": [
+            "Read this topic and its platform-specific guidance before choosing the implementation.",
+            "Operate the relevant control or system experience in the target runtime, including the return or recovery path.",
+            "Record the actual behavior beside the cited rule and the project's installed framework/SDK version."
+          ],
+          "catalog_source": "Apple HIG category pages; topic titles and URLs only. Read a topic before citing its rule.",
+          "indexed_at": "2026-12-06T01:05:49.362360+00:00",
+          "matched_terms": [
+            "buttons"
+          ],
+          "source_read": {
+            "read_at": "2026-12-06T01:26:34.858012+00:00",
+            "url": "https://developer.apple.com/design/human-interface-guidelines/buttons.md",
+            "http_status": 200,
+            "bytes_read": 24209,
+            "article_characters": 23865,
+            "title": "Buttons",
+            "framework": "Human Interface Guidelines",
+            "availability": [],
+            "document_type": "article",
+            "outline": [
+              "Buttons",
+              "Discussion",
+              "Best practices",
+              "Style",
+              "Content",
+              "Role",
+              "Platform considerations",
+              "iOS, iPadOS",
+              "macOS",
+              "visionOS",
+              "watchOS",
+              "Resources",
+              "Change log"
+            ],
+            "article_received_characters": 23865,
+            "article_body_omitted_from_public_evidence": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "tables",
+    "package": "baseline",
+    "args": [
+      "tables",
+      "--platform",
+      "iPad"
+    ],
+    "exit": 2,
+    "seconds": 0.046,
+    "stderr": "",
+    "result": {
+      "query": "tables",
+      "platform": "ipados",
+      "framework": null,
+      "topic": null,
+      "index_reviewed_at": "2026-12-05T20:22:49.520394+00:00",
+      "result_count": 0,
+      "results": []
+    }
+  },
+  {
+    "case": "tables",
+    "package": "candidate",
+    "args": [
+      "tables",
+      "--platform",
+      "iPad"
+    ],
+    "exit": 0,
+    "seconds": 0.905,
+    "stderr": "",
+    "result": {
+      "query": "tables",
+      "platform": "ipados",
+      "framework": null,
+      "topic": null,
+      "implementation_route": null,
+      "catalog_indexed_at": "2026-12-06T01:05:49.362360+00:00",
+      "index_reviewed_at": "2026-12-05T20:22:49.520394+00:00",
+      "result_count": 1,
+      "results": [
+        {
+          "id": "lists-and-tables",
+          "title": "Lists and tables",
+          "category": "layout-and-organization",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables",
+          "reading_url": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables.md",
+          "platforms": [],
+          "framework": "design",
+          "applicability_status": "Read the official platform subsection before applying a catalog topic.",
+          "topics": [
+            "layout-and-organization",
+            "lists-and-tables",
+            "components"
+          ],
+          "keywords": [
+            "lists",
+            "and",
+            "tables",
+            "lists-and-tables"
+          ],
+          "applies_when": "Use when reviewing lists and tables. Read the current page and select its supported platform subsection.",
+          "review_actions": [
+            "Read this topic and its platform-specific guidance before choosing the implementation.",
+            "Operate the relevant control or system experience in the target runtime, including the return or recovery path.",
+            "Record the actual behavior beside the cited rule and the project's installed framework/SDK version."
+          ],
+          "catalog_source": "Apple HIG category pages; topic titles and URLs only. Read a topic before citing its rule.",
+          "indexed_at": "2026-12-06T01:05:49.362360+00:00",
+          "matched_terms": [
+            "tables"
+          ],
+          "source_read": {
+            "read_at": "2026-12-06T01:26:35.806388+00:00",
+            "url": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables.md",
+            "http_status": 200,
+            "bytes_read": 9567,
+            "article_characters": 9257,
+            "title": "Lists and tables",
+            "framework": "Human Interface Guidelines",
+            "availability": [],
+            "document_type": "article",
+            "outline": [
+              "Lists and tables",
+              "Discussion",
+              "Best practices",
+              "Content",
+              "Style",
+              "Platform considerations",
+              "iOS, iPadOS, visionOS",
+              "macOS",
+              "tvOS",
+              "watchOS",
+              "Resources",
+              "Change log"
+            ],
+            "article_received_characters": 9257,
+            "article_body_omitted_from_public_evidence": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "accessibility",
+    "package": "baseline",
+    "args": [
+      "accessibility",
+      "--framework",
+      "SwiftUI"
+    ],
+    "exit": 0,
+    "seconds": 0.928,
+    "stderr": "",
+    "result": {
+      "query": "accessibility",
+      "platform": null,
+      "framework": "swiftui",
+      "topic": null,
+      "index_reviewed_at": "2026-12-05T20:22:49.520394+00:00",
+      "result_count": 1,
+      "results": [
+        {
+          "id": "dynamic-type-size",
+          "title": "SwiftUI DynamicTypeSize",
+          "platforms": [
+            "ios",
+            "ipados"
+          ],
+          "framework": "swiftui",
+          "topics": [
+            "input",
+            "system"
+          ],
+          "keywords": [
+            "dynamic",
+            "type",
+            "text",
+            "largest",
+            "maximum",
+            "accessibility5",
+            "dynamictypesize",
+            "字級",
+            "最大字級"
+          ],
+          "applies_when": "Use when SwiftUI layout reacts to the environment's Dynamic Type size or accessibility category.",
+          "review_actions": [
+            "Inspect the existing dynamicTypeSize environment use and any supported-range restriction.",
+            "Replay the same content at standard and accessibility5 sizes.",
+            "Observe the actual layout transition and retained controls instead of relying on a preview's label."
+          ],
+          "source_url": "https://developer.apple.com/documentation/swiftui/dynamictypesize",
+          "reading_url": "https://developer.apple.com/documentation/swiftui/dynamictypesize.md",
+          "verified_at": "2026-12-05T20:22:48.772185+00:00",
+          "source_availability": [
+            "iOS: 15.0.0 -",
+            "iPadOS: 15.0.0 -",
+            "macCatalyst: 15.0.0 -",
+            "macOS: 12.0.0 -",
+            "tvOS: 15.0.0 -",
+            "visionOS: 1.0.0 -",
+            "watchOS: 8.0.0 -"
+          ],
+          "matched_terms": [
+            "accessibility"
+          ],
+          "source_read": {
+            "read_at": "2026-12-06T01:26:36.739395+00:00",
+            "url": "https://developer.apple.com/documentation/swiftui/dynamictypesize.md",
+            "http_status": 200,
+            "bytes_read": 3834,
+            "article_characters": 3281,
+            "title": "DynamicTypeSize",
+            "framework": "SwiftUI",
+            "availability": [
+              "iOS: 15.0.0 -",
+              "iPadOS: 15.0.0 -",
+              "macCatalyst: 15.0.0 -",
+              "macOS: 12.0.0 -",
+              "tvOS: 15.0.0 -",
+              "visionOS: 1.0.0 -",
+              "watchOS: 8.0.0 -"
+            ],
+            "document_type": "symbol"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "accessibility",
+    "package": "candidate",
+    "args": [
+      "accessibility",
+      "--framework",
+      "SwiftUI"
+    ],
+    "exit": 0,
+    "seconds": 1.046,
+    "stderr": "",
+    "result": {
+      "query": "accessibility",
+      "platform": null,
+      "framework": "swiftui",
+      "topic": null,
+      "implementation_route": null,
+      "catalog_indexed_at": "2026-12-06T01:05:49.362360+00:00",
+      "index_reviewed_at": "2026-12-05T20:22:49.520394+00:00",
+      "result_count": 1,
+      "results": [
+        {
+          "id": "accessibility",
+          "title": "Accessibility",
+          "category": "foundations",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+          "reading_url": "https://developer.apple.com/design/human-interface-guidelines/accessibility.md",
+          "platforms": [],
+          "framework": "design",
+          "applicability_status": "Read the official platform subsection before applying a catalog topic.",
+          "topics": [
+            "foundations",
+            "accessibility",
+            "foundations"
+          ],
+          "keywords": [
+            "accessibility",
+            "accessibility"
+          ],
+          "applies_when": "Use when reviewing accessibility. Read the current page and select its supported platform subsection.",
+          "review_actions": [
+            "Read this topic and its platform-specific guidance before choosing the implementation.",
+            "Operate the relevant control or system experience in the target runtime, including the return or recovery path.",
+            "Record the actual behavior beside the cited rule and the project's installed framework/SDK version."
+          ],
+          "catalog_source": "Apple HIG category pages; topic titles and URLs only. Read a topic before citing its rule.",
+          "indexed_at": "2026-12-06T01:05:49.362360+00:00",
+          "matched_terms": [
+            "accessibility"
+          ],
+          "source_read": {
+            "read_at": "2026-12-06T01:26:37.786555+00:00",
+            "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility.md",
+            "http_status": 200,
+            "bytes_read": 26379,
+            "article_characters": 26081,
+            "title": "Accessibility",
+            "framework": "Human Interface Guidelines",
+            "availability": [],
+            "document_type": "article",
+            "outline": [
+              "Accessibility",
+              "Discussion",
+              "Vision",
+              "Hearing",
+              "Mobility",
+              "Speech",
+              "Cognitive",
+              "Platform considerations",
+              "visionOS",
+              "Resources",
+              "Change log"
+            ],
+            "article_received_characters": 26081,
+            "article_body_omitted_from_public_evidence": true
+          }
+        }
+      ]
+    }
+  }
+]

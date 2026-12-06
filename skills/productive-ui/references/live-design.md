@@ -2,7 +2,7 @@
 
 Use this workflow when the user wants to point at a live interface and choose between real alternatives with the agent. For ordinary autonomous design, the agent chooses the design and implements it directly. No extra mode selection or approval step is required.
 
-The small browser helper adds a temporary element picker and CSS comparison controls. It uses the existing browser session or local Playwright page. Source editing remains the agent's normal file-editing work.
+The small browser helper adds a temporary element picker and CSS comparison controls. It uses the existing browser session or local Playwright page. Use the agent's normal source edit for autonomous work, or attach the source bridge below when Accept should apply an explicit proposal.
 
 ## Run the picker
 
@@ -67,6 +67,53 @@ A selection result includes:
 The selector identifies the live element. `shadowHosts` lists any containing open shadow hosts. Preview styles are placed in the selected element's document or shadow root and scoped with the selected selector plus a temporary attribute. Inspect the real result and computed styles when existing cascade rules affect the variant; write the intended variant CSS with the needed specificity.
 
 The controller reports an unknown variant or a removed selected element as an error. If a framework replaces the selected element, select the current element again.
+
+## Accept a source-backed proposal
+
+The existing picker can apply source edits directly through the caller's Playwright binding. The agent still maps the selected component to its actual implementation before proposing alternatives. An edit can target CSS, utility classes, JSX, Vue/Svelte markup or another text source.
+
+~~~js
+import { attachSourceDesign } from "<skill>/scripts/live-source.mjs";
+
+await attachSourceDesign(page, {
+  root: "/absolute/project",
+  variants: [{
+    id: "split",
+    label: "Side by side",
+    selector: "#workspace",
+    css: "$target { grid-template-columns: 1.4fr 1fr; gap: 40px; }",
+    edits: [{
+      path: "src/Workspace.css",
+      before: ".workspace { grid-template-columns: 1fr; gap: 24px; }",
+      after: ".workspace { grid-template-columns: 1.4fr 1fr; gap: 40px; }"
+    }]
+  }]
+});
+~~~
+
+Select the exact element named in the proposal; use Parent to move from an inner element to its container. Preview a variant and press Accept. The tool applies its literal source edits, records changed files and shows the applied result. Close the temporary comparison and reload the app. Read `window.__puiDesign.getState().decision.source` before closing if the tool process needs the source result.
+
+Each source region must match once. A stale or ambiguous proposal remains a visible error and the agent refreshes it against current source. Unrelated text edits in the same file remain intact. The bridge resolves existing relative files within the named project and preflights all proposed regions before writing them. It has no shell endpoint or external service.
+
+Use `applySourceVariant(root, variant)` from the same module when another editor supplies the accepted variant. This API writes the explicit proposal; it does not infer an AST transformation. For component structure changes, build and render both real source variants first, then propose their exact source regions alongside the selected CSS preview.
+
+## Install edit feedback
+
+When using Claude Code with a running project preview, install the existing rendered audit as a project-local Edit/Write hook:
+
+~~~sh
+python3 <skill>/scripts/edit-hook.py install --project /absolute/project   --url http://127.0.0.1:5173 --runtime-root /project/with/playwright   --ready "#app" --viewport 390x640 --axe
+~~~
+
+The installer adds a `PostToolUse` matcher for `Edit|Write` to `.claude/settings.local.json`, preserving unrelated settings and hooks. It stores the preview/audit configuration in `.productive-ui/edit-hook.json`. Relevant source edits run the existing audit and return its report location to the agent. The report and actual last invocation are in `.productive-ui/`.
+
+The hook follows the [current Claude Code event contract](https://code.claude.com/docs/en/hooks). Edit/Write matches those tools; shell or external-editor changes use the existing `watch-interface.mjs` route. This hook runs in the configured project and uses the available preview, Playwright and optional axe dependency.
+
+Remove this one hook while retaining the project's other hooks:
+
+~~~sh
+python3 <skill>/scripts/edit-hook.py remove --project /absolute/project
+~~~
 
 ## Accept, edit source, and reload
 

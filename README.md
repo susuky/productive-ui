@@ -91,6 +91,10 @@ Fresh reviewers operate the result before reading its implementation rationale. 
 
 The [three release31 independent generations](docs/arena/release31/README.md) score10/11,11/11 and11/11 on their first outputs. Trial1’s feedback-informed repair is recorded separately at11/11. Every original completed output was replayed with the same evaluator; original scores and visual judgments remain.
 
+The subsequent [anonymous visual review36](docs/reviews/v08/visual-cold-36/README.md) ranks the three new Productive UI first outputs **first of11 groups at81.75/100**; the next group scores76.47. The reviewer inspected all66 desktop/phone images and sealed its judgment before identities were revealed. All original outputs, scores and the separate first-output behavior failures remain visible.
+
+[New installed capabilities and operated evidence](docs/reviews/v08/skill-breadth-35/HANDOFF.md) cover source-backed visual acceptance, edit hooks, brand/media production, searchable stack guidance, additional native diagram models and broader Apple guidance.
+
 ## Discoverability
 
 The site provides readable initial HTML, product identity, installation instructions, original evidence, per-page canonical/social metadata, structured data and a maintained sitemap. Actual public responses and search observations are recorded separately.
