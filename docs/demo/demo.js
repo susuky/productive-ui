@@ -245,7 +245,8 @@ function render() {
   const region=$('.thread-content') || documentScrollport() || $('.analytics-workspace');
   if(region) region.scrollTop=positions.get(scene+'-'+renderedRecord)||0;
   if(scene==='editor'){
-    const area=$('#note-body'),saved=positions.get('editor-write-'+selectedNote);
+    const area=$('#note-body'),saved=positions.get('editor-write-'+selectedNote),reading=positions.get('editor-read-'+selectedNote);
+    if(editorPreview&&reading?.offset===0&&reading.top>=0)region.scrollTop=0;
     if(area&&saved){area.setSelectionRange(saved.start,saved.end,saved.direction);area.scrollTop=saved.areaScrollTop;}
   }
   placeToast();
@@ -421,7 +422,8 @@ function toggleEditorPreview() {
     const blocks=$$('[data-preview-offset]',preview);
     const target=blocks.filter(el=>Number(el.dataset.previewOffset)<=offset).at(-1)||blocks[0];
     preview.focus({preventScroll:true});
-    if(mode==='after'&&target)content.scrollTop+=target.getBoundingClientRect().top-content.getBoundingClientRect().top-(saved?.top??16);
+    if(mode==='after'&&target===blocks[0]&&(!saved||saved.top>=0))content.scrollTop=0;
+    else if(mode==='after'&&target)content.scrollTop+=target.getBoundingClientRect().top-content.getBoundingClientRect().top-(saved?.top??16);
     else preview.scrollTop=saved?.scrollTop||0;
   }else{
     const saved=positions.get(writeKey);
@@ -504,7 +506,8 @@ function bindOutline() {
   $$('[data-offset]').forEach(b=>b.onclick=()=>{const area=$('#note-body');const offset=Number(b.dataset.offset);const menu=b.closest('details');if(menu)menu.open=false;const actions=b.closest('.notes-data-menu');if(actions)actions.open=false;if(editorPreview){const target=$('[data-preview-offset="'+offset+'"]');target?.scrollIntoView({block:'start'});target?.focus({preventScroll:true});return;}area.focus({preventScroll:true});area.setSelectionRange(offset,offset);if(mode==='after')scrollDocumentPosition(area,offset);else{const lines=area.value.slice(0,offset).split('\n').length-1;area.scrollTop=lines*parseFloat(getComputedStyle(area).lineHeight);}});
 }
 function newNote() {
-  notesQuery='';
+  rememberWorkspacePosition();
+  notesQuery='';editorPreview=false;
   const id=Math.max(0,...state.notes.map(n=>n.id),...savedNotes.map(n=>n.id))+1;state.notes.unshift({id,title:'Untitled',body:'',time:'Created just now'});selectedNote=id;detailOpen=true;dirtyNotes.add(id);persist();render();$('#note-title').focus();$('#note-title').select();
 }
 function saveNote() {

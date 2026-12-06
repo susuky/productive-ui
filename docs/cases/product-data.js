@@ -2,11 +2,95 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "products/atlas/v08/iteration-34/README.md",
+    "report": "products/atlas/v08/iteration-36/README.md",
     "task": "Start a workout. Recover a deleted set. See today’s meal.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "v0.8 iterations1–34; integrated Atlas34 frontend and Atlas33 native set restore deployed",
+    "afterCommit": "v0.8 iterations 1–36; exact integrated actual frontend deployed",
     "views": [
+      {
+        "id": "atlas-refinement36-01",
+        "label": "Today completed original five-set session",
+        "width": 390,
+        "height": 844,
+        "description": "Today completed original five-set session",
+        "before": "products/atlas/v08/iteration-36/before-today-phone.png",
+        "after": "products/atlas/v08/iteration-36/after-completed-today-phone.png",
+        "beforeRevision": "Frozen Atlas34 actual-source baseline",
+        "afterRevision": "Frozen Atlas36; exact changes integrated and deployed",
+        "note": "Today completed original five-set session Same complete original 13-record fixture and native identities. Explicit progress/completion operations and all actual field changes are preserved in the report."
+      },
+      {
+        "id": "atlas-refinement36-02",
+        "label": "Today completed desktop",
+        "width": 1440,
+        "height": 900,
+        "description": "Today completed desktop",
+        "before": "products/atlas/v08/iteration-36/before-today-desktop.png",
+        "after": "products/atlas/v08/iteration-36/after-completed-today-desktop.png",
+        "beforeRevision": "Frozen Atlas34 actual-source baseline",
+        "afterRevision": "Frozen Atlas36; exact changes integrated and deployed",
+        "note": "Today completed desktop Same complete original 13-record fixture and native identities. Explicit progress/completion operations and all actual field changes are preserved in the report."
+      },
+      {
+        "id": "atlas-refinement36-03",
+        "label": "Exact Back Squat search existing workout",
+        "width": 1440,
+        "height": 900,
+        "description": "Exact Back Squat search existing workout",
+        "before": "products/atlas/v08/iteration-36/before-back-squat-no-results.png",
+        "after": "products/atlas/v08/iteration-36/after-back-squat-results-desktop.png",
+        "beforeRevision": "Frozen Atlas34 actual-source baseline",
+        "afterRevision": "Frozen Atlas36; exact changes integrated and deployed",
+        "note": "Exact Back Squat search existing workout Same complete original 13-record fixture and native identities. Explicit progress/completion operations and all actual field changes are preserved in the report."
+      },
+      {
+        "id": "atlas-refinement36-04",
+        "label": "Last set recorded then exact Save progress",
+        "width": 1440,
+        "height": 900,
+        "description": "Last set recorded then exact Save progress",
+        "before": "products/atlas/v08/iteration-36/before-save-progress-actual-result.png",
+        "after": "products/atlas/v08/iteration-36/after-save-progress-actual-result.png",
+        "beforeRevision": "Frozen Atlas34 actual-source baseline",
+        "afterRevision": "Frozen Atlas36; exact changes integrated and deployed",
+        "note": "Last set recorded then exact Save progress Same complete original 13-record fixture and native identities. Explicit progress/completion operations and all actual field changes are preserved in the report."
+      },
+      {
+        "id": "atlas-refinement36-05",
+        "label": "Complete saved meal editor desktop",
+        "width": 1440,
+        "height": 900,
+        "description": "Complete saved meal editor desktop",
+        "before": "products/atlas/v08/iteration-36/before-meal-editor-desktop.png",
+        "after": "products/atlas/v08/iteration-36/after-meal-editor-desktop.png",
+        "beforeRevision": "Frozen Atlas34 actual-source baseline",
+        "afterRevision": "Frozen Atlas36; exact changes integrated and deployed",
+        "note": "Complete saved meal editor desktop Same complete original 13-record fixture and native identities. Explicit progress/completion operations and all actual field changes are preserved in the report."
+      },
+      {
+        "id": "atlas-refinement36-06",
+        "label": "Complete saved meal editor phone",
+        "width": 390,
+        "height": 844,
+        "description": "Complete saved meal editor phone",
+        "before": "products/atlas/v08/iteration-36/before-meal-editor-phone.png",
+        "after": "products/atlas/v08/iteration-36/after-meal-editor-phone.png",
+        "beforeRevision": "Frozen Atlas34 actual-source baseline",
+        "afterRevision": "Frozen Atlas36; exact changes integrated and deployed",
+        "note": "Complete saved meal editor phone Same complete original 13-record fixture and native identities. Explicit progress/completion operations and all actual field changes are preserved in the report."
+      },
+      {
+        "id": "atlas-refinement36-07",
+        "label": "Complete notes at 390x420 true2x",
+        "width": 390,
+        "height": 420,
+        "description": "Complete notes at 390x420 true2x",
+        "before": "products/atlas/v08/iteration-36/before-meal-short-notes-text2x.png",
+        "after": "products/atlas/v08/iteration-36/after-meal-short-notes-text2x.png",
+        "beforeRevision": "Frozen Atlas34 actual-source baseline",
+        "afterRevision": "Frozen Atlas36; exact changes integrated and deployed",
+        "note": "Complete notes at 390x420 true2x Same complete original 13-record fixture and native identities. Explicit progress/completion operations and all actual field changes are preserved in the report."
+      },
       {
         "id": "nutrition-phone-refinement34",
         "label": "Nutrition summary · phone · refinement34",
@@ -1776,10 +1860,18 @@ export const cases = [
       "Product TypeScript and production build pass; the existing 3001 backend/database and 3015 preview remain."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "Aligned complete nutrition values bring the saved meal30px earlier on phone.",
+    "iteration": "Today follows the actual workout; Save preserves progress; full exercise aliases and a compact meal action row support daily use.",
     "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
-    "review": "Sealed daily35 operated the exact integrated Atlas34 frontend:86/100, daily adoption Yes and world-class No. Complete original records, four deductions and fresh-sign-in comparisons are retained.",
+    "review": "Sealed daily35 operated the integrated34 frontend: 86/100, daily adoption Yes and world-class No. Fresh daily38 independently operates the integrated36 frontend.",
     "evidence": [
+      {
+        "label": "Atlas36 complete native records, original failures and matched views",
+        "href": "../reviews/v08/atlas-refinement-36/REPORT.md"
+      },
+      {
+        "label": "Actual integrated36 deployment",
+        "href": "products/atlas/v08/iteration-36/deployment.json"
+      },
       {
         "label": "Atlas34 compositions, complete native records and original attempts",
         "href": "../reviews/v08/atlas-refinement-34/report.md"
@@ -1974,18 +2066,114 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "empty-desktop-refinement33",
-      "phone": "nutrition-phone-refinement34"
+      "desktop": "atlas-refinement36-02",
+      "phone": "atlas-refinement36-01"
     }
   },
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "products/kanso/v08/iteration-34/README.md",
+    "report": "products/kanso/v08/iteration-36/README.md",
     "task": "Find a useful idea. Return exactly where you left it.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "v0.8 iterations1–34; merged actual frontend deployed with existing expense work preserved",
+    "afterCommit": "v0.8 iterations 1–36; exact integrated actual frontend deployed",
     "views": [
+      {
+        "id": "kanso-refinement36-01",
+        "label": "1440x900 / tools and properties open",
+        "width": 1440,
+        "height": 900,
+        "description": "1440x900 / tools and properties open",
+        "before": "products/kanso/v08/iteration-36/baseline-fit-desktop-measured.png",
+        "after": "products/kanso/v08/iteration-36/candidate02-fit-desktop-measured.png",
+        "beforeRevision": "Frozen Kanso34 actual-source baseline",
+        "afterRevision": "Frozen Kanso36; exact changes integrated and deployed",
+        "note": "1440x900 / tools and properties open Same occupied native-control selectors. Complete native Fit export field differences: 0."
+      },
+      {
+        "id": "kanso-refinement36-02",
+        "label": "1024x768 / tools and properties open",
+        "width": 1024,
+        "height": 768,
+        "description": "1024x768 / tools and properties open",
+        "before": "products/kanso/v08/iteration-36/baseline-fit-tablet-measured.png",
+        "after": "products/kanso/v08/iteration-36/candidate02-fit-tablet-measured.png",
+        "beforeRevision": "Frozen Kanso34 actual-source baseline",
+        "afterRevision": "Frozen Kanso36; exact changes integrated and deployed",
+        "note": "1024x768 / tools and properties open Same occupied native-control selectors. Complete native Fit export field differences: 0."
+      },
+      {
+        "id": "kanso-refinement36-03",
+        "label": "1024x768 / tools and properties open",
+        "width": 1024,
+        "height": 768,
+        "description": "1024x768 / tools and properties open",
+        "before": "products/kanso/v08/iteration-36/baseline-fit-tablet-text2x-measured.png",
+        "after": "products/kanso/v08/iteration-36/candidate02-fit-tablet-text2x-measured.png",
+        "beforeRevision": "Frozen Kanso34 actual-source baseline",
+        "afterRevision": "Frozen Kanso36; exact changes integrated and deployed",
+        "note": "1024x768 / tools and properties open Same occupied native-control selectors. Complete native Fit export field differences: 0. Genuine 2× text, including all connected HTML elements and numeric line heights."
+      },
+      {
+        "id": "kanso-refinement36-04",
+        "label": "390x844 / native properties open",
+        "width": 390,
+        "height": 844,
+        "description": "390x844 / native properties open",
+        "before": "products/kanso/v08/iteration-36/baseline-fit-phone-properties-measured.png",
+        "after": "products/kanso/v08/iteration-36/candidate02-fit-phone-properties-measured.png",
+        "beforeRevision": "Frozen Kanso34 actual-source baseline",
+        "afterRevision": "Frozen Kanso36; exact changes integrated and deployed",
+        "note": "390x844 / native properties open Baseline phone measured the full transparent .App-bottom-bar wrapper; final measures the actual .App-bottom-bar > .Island. Baseline normal phone DOM capture and both original screenshots show the active properties panel covering the scene. Old measurements remain intact. Complete native Fit export field differences: 0."
+      },
+      {
+        "id": "kanso-refinement36-05",
+        "label": "390x844 / native properties open",
+        "width": 390,
+        "height": 844,
+        "description": "390x844 / native properties open",
+        "before": "products/kanso/v08/iteration-36/baseline-fit-phone-measured.png",
+        "after": "products/kanso/v08/iteration-36/candidate02-fit-phone-measured.png",
+        "beforeRevision": "Frozen Kanso34 actual-source baseline",
+        "afterRevision": "Frozen Kanso36; exact changes integrated and deployed",
+        "note": "390x844 / native properties open Baseline phone measured the full transparent .App-bottom-bar wrapper; final measures the actual .App-bottom-bar > .Island. Baseline normal phone DOM capture and both original screenshots show the active properties panel covering the scene. Old measurements remain intact. Complete native Fit export field differences: 0. Genuine 2× text, including all connected HTML elements and numeric line heights."
+      },
+      {
+        "id": "kanso-refinement36-06",
+        "label": "Home, same complete 17-note rows, fresh context, 1440x900",
+        "width": 1440,
+        "height": 900,
+        "description": "Home, same complete 17-note rows, fresh context, 1440x900",
+        "before": "products/kanso/v08/iteration-36/home-before-desktop-fresh.png",
+        "after": "products/kanso/v08/iteration-36/candidate02-home-desktop-fresh.png",
+        "beforeRevision": "Frozen Kanso34 actual-source baseline",
+        "afterRevision": "Frozen Kanso36; exact changes integrated and deployed",
+        "note": "Home, same complete 17-note rows, fresh context, 1440x900"
+      },
+      {
+        "id": "kanso-refinement36-07",
+        "label": "Home, same complete 17-note rows, fresh context, 390x844",
+        "width": 390,
+        "height": 844,
+        "description": "Home, same complete 17-note rows, fresh context, 390x844",
+        "before": "products/kanso/v08/iteration-36/home-before-phone-fresh.png",
+        "after": "products/kanso/v08/iteration-36/candidate02-home-phone-fresh.png",
+        "beforeRevision": "Frozen Kanso34 actual-source baseline",
+        "afterRevision": "Frozen Kanso36; exact changes integrated and deployed",
+        "note": "Home, same complete 17-note rows, fresh context, 390x844"
+      },
+      {
+        "id": "kanso-refinement36-08",
+        "label": "After native Move of same parent and child to same notebook, 1440x900",
+        "width": 1440,
+        "height": 900,
+        "description": "After native Move of same parent and child to same notebook, 1440x900",
+        "before": "products/kanso/v08/iteration-36/baseline-move-after.png",
+        "after": "products/kanso/v08/iteration-36/candidate02-move-after.png",
+        "beforeRevision": "Frozen Kanso34 actual-source baseline",
+        "afterRevision": "Frozen Kanso36; exact changes integrated and deployed",
+        "note": "After native Move of same parent and child to same notebook, 1440x900"
+      },
       {
         "id": "home-desktop-normal-refinement34",
         "label": "home desktop normal · refinement34",
@@ -3912,10 +4100,18 @@ export const cases = [
       "Normal port 4310 frontend deployed; existing backend, environment and data mount retained."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "A compact index, direct notebook move, connected scene insertion and reliable immediate Undo.",
+    "iteration": "Fit accounts for visible native tools; Move opens the destination; one consistent index rhythm keeps every note readable.",
     "method": "Earlier opening-time study: the original baseline and its compared production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
-    "review": "Sealed daily35 operated the exact integrated Kanso34 frontend:89/100, daily adoption Yes and world-class No. Complete original notes/scene, two task deductions and native transfer comparisons are retained.",
+    "review": "Sealed daily35 operated the integrated34 frontend: 89/100, daily adoption Yes and world-class No. Fresh daily38 independently operates the integrated36 frontend.",
     "evidence": [
+      {
+        "label": "Kanso36 complete native records, original failures and matched views",
+        "href": "../reviews/v08/kanso-refinement-36/REPORT.md"
+      },
+      {
+        "label": "Actual integrated36 deployment",
+        "href": "products/kanso/v08/iteration-36/deployment.json"
+      },
       {
         "label": "Kanso34 full native operations, paired captures and original attempts",
         "href": "../reviews/v08/kanso-refinement-34/report.md"
@@ -4102,8 +4298,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "home-desktop-normal-refinement34",
-      "phone": "home-phone-normal-refinement34"
+      "desktop": "kanso-refinement36-06",
+      "phone": "kanso-refinement36-07"
     }
   },
   {

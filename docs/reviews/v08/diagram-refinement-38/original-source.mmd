@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant M as 技師 / Mechanic
+    participant W as SPOKE 工作台
+    participant S as 本機儲存 / Local storage
+    M->>W: 記下完整故障、零件與交車時間
+    W->>S: 保留未送出的草稿
+    M->>W: 儲存維修
+    W->>S: 寫入原始 ID 與完整記錄
+    alt 等待零件
+        W-->>M: 交車受阻
+        M->>W: 零件到齊
+        W->>S: 更新同一筆的零件狀態
+        opt 標記錯誤
+            M->>W: 復原
+            W->>S: 還原原始零件狀態
+        end
+    end
+    M->>W: 完成，可以交車
+    W->>S: 保存完成進度
+    W-->>M: 可交車

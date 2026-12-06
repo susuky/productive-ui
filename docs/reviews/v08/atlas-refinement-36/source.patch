@@ -1,0 +1,302 @@
+--- a/apps/web/src/components/TodayOverview.css
++++ b/apps/web/src/components/TodayOverview.css
+@@ -244,3 +244,8 @@
+ 
+ .today-heading-actions .overview-layout-trigger { display:inline-flex; align-items:center; gap:6px; min-block-size:44px; padding:8px; font-size:.8125rem; white-space:nowrap; }
+ .today-heading-actions .overview-layout-trigger>svg { flex:none; }
++
++/* A completed workout presents its record before the return action. */
++.today-workout.is-recorded .today-workout-progress { order:2; }
++.today-workout.is-recorded .today-workout-preview { order:3; margin-block-end:12px; }
++.today-workout.is-recorded > .btn.primary { order:4; margin-block:0; }
+--- a/apps/web/src/components/TodayOverview.tsx
++++ b/apps/web/src/components/TodayOverview.tsx
+@@ -42,13 +42,15 @@
+     const trend=React.useMemo(()=>dailyHrvTrend(summary.nights,summary.morningReadings,weekStart,date),[summary.nights,summary.morningReadings,weekStart,date]);
+     const trendTitle=trend.morning?c('近 7 天晨間 HRV','Morning HRV this week','過去7日間の朝のHRV'):c('近 7 天夜間 HRV','Night HRV this week','過去7日間の夜間HRV');
+     const active=owned.filter(r=>r.kind==='sessions'&&r.data.status==='active').sort((a,b)=>String(b.data.date).localeCompare(String(a.data.date))||b.createdAt.localeCompare(a.createdAt))[0],plans=React.useMemo(()=>scheduledWorkouts(owned,ctx.user.id).filter(p=>p.entry.date===date&&p.entry.status==='planned'),[owned,ctx.user.id,date]);
+-    const selected=overviewMetrics(owned,ctx.user.id),plan=plans[0],remainingPlans=active?plans:plans.slice(1);
+-    const activeSets=React.useMemo(()=>active?owned.filter(r=>r.kind==='sets'&&r.data.sessionId===active.id):[],[owned,active?.id]);
+-    const loggedSets=activeSets.filter(r=>r.data.status!=='planned').length;
++    const recorded=owned.filter(r=>r.kind==='sessions'&&r.data.date===date&&r.data.status==='completed').sort((a,b)=>String(b.data.recordedAt||b.updatedAt).localeCompare(String(a.data.recordedAt||a.updatedAt)))[0];
++    const workout=active||recorded,completed=Boolean(!active&&recorded);
++    const selected=overviewMetrics(owned,ctx.user.id),plan=plans[0],remainingPlans=workout?plans:plans.slice(1);
++    const workoutSets=React.useMemo(()=>workout?owned.filter(r=>r.kind==='sets'&&r.data.sessionId===workout.id):[],[owned,workout?.id]);
++    const loggedSets=workoutSets.filter(r=>r.data.status!=='planned').length;
+     const workoutPreview=React.useMemo(()=>{
+-        if(!active)return [];
+-        const items=owned.filter(r=>r.kind==='blocks'&&r.data.sessionId===active.id).sort((a,b)=>(a.data.position??0)-(b.data.position??0)).map(block=>{
+-        const sets=activeSets.filter(r=>r.data.blockId===block.id).sort((a,b)=>(a.data.position??0)-(b.data.position??0));
++        if(!workout)return [];
++        const items=owned.filter(r=>r.kind==='blocks'&&r.data.sessionId===workout.id).sort((a,b)=>(a.data.position??0)-(b.data.position??0)).map(block=>{
++        const sets=workoutSets.filter(r=>r.data.blockId===block.id).sort((a,b)=>(a.data.position??0)-(b.data.position??0));
+         const pending=sets.find(r=>r.data.status==='planned');
+         const next=pending||sets[sets.length-1];
+         const exercise=owned.find(r=>r.kind==='exercises'&&r.id===block.data.exerciseId);
+@@ -59,7 +61,7 @@
+         return {id:block.id,name:exerciseName(block.data.nameSnapshot||exercise?.data.name)||c('動作','Exercise','種目'),sets:sets.length,recorded:sets.filter(r=>r.data.status!=='planned').length,weight,weightContext,reps:next?.data.reps,pending:!!pending};
+         });
+         return items;
+-    },[owned,active?.id,activeSets,weightUnit]);
++    },[owned,workout?.id,workoutSets,weightUnit]);
+ 
+     const mounted=React.useRef(true),latest=React.useRef(ctx);latest.current=ctx;
+     React.useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;};},[]);
+@@ -103,18 +105,18 @@
+     const journal=latestDailyJournal(owned,date,ctx.user.id);
+     const initialRecordsReady=ctx.syncStatus==='已同步'||ctx.syncStatus.startsWith('紀錄已同步');
+     const firstDay=initialRecordsReady&&!plan&&!owned.some(row=>['sessions','nutrition_records','sleep','health','activities','body_journal'].includes(row.kind)&&!(row.kind==='health'&&row.data.metric==='grip_strength'));
+-    const workoutName=sessionDisplayName(active?.data)||plan?.sourcePlan?.data.name||plan?.plan.data.name||c('開始今天的訓練','Start today’s workout','今日のトレーニング');
++    const workoutName=sessionDisplayName(workout?.data)||plan?.sourcePlan?.data.name||plan?.plan.data.name||c('開始今天的訓練','Start today’s workout','今日のトレーニング');
+     const inlinePlan=Boolean(active&&active.data.date===date&&workoutAdvice.suggestedChoice==='plan'&&!active.data.recoveryDecision);
+     const scoreBand=recoveryScoreBand(summary.recoveryDisplay.score,summary.recovery?.mode,summary.recoveryDisplay.kind);
+     const heading=(action:React.ReactNode)=><header className="page-heading today-heading"><div className="today-heading-identity"><h1>{c('今日','Today','今日')}</h1><time dateTime={date}>{new Intl.DateTimeFormat(locale,{month:'long',day:'numeric',weekday:'short',timeZone:'UTC'}).format(new Date(date+'T12:00Z'))}</time></div><div className="today-heading-actions"><Button kind="text icon" className="today-device-action" aria-label={c('裝置與同步','Devices & sync','デバイスと同期')} title={c('裝置與同步','Devices & sync','デバイスと同期')+' · '+ctx.syncStatus} onClick={()=>ctx.modal(c('裝置與同步','Devices & sync','デバイスと同期'),<HealthDeviceStatus ctx={ctx}/>)}><Icon name="watch" size={20}/>{(ctx.pending>0||ctx.syncStatus!=='已同步')&&<span className="today-sync-pending" aria-hidden="true"/>}</Button>{action}<span className="page-coach-anchor" id="page-coach-anchor"/></div></header>;
+     if (firstDay) return <div className="today-overview is-first-day">{heading(null)}<FirstDaySetup ctx={ctx}/></div>;
+     return <div className="today-overview"><OverviewBlocks ctx={ctx} heading={heading} settings={settings}>
+-        <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={6}><section className={'today-workout'+(!active&&!plan?' is-unplanned':'')} data-overview-workout data-compact={workoutName.length<=48&&!workoutPreview.length||undefined}><div className="today-workout-heading"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):c('今日課表','Today’s plan','今日のプラン')}</span>{active&&<span className="today-workout-scope">{workoutPreview.length} {c('個動作','exercises','種目')}</span>}{inlinePlan&&<a className="today-workout-context" href={'#/train?session='+encodeURIComponent(active!.id)}>{recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>}<a href={'#/plans?view=schedule&date='+date} aria-label={c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a></div>
+-            <h2 data-long-title={workoutName.length>48||undefined}><a href={active?'#/train?session='+encodeURIComponent(active.id):'#/plans?view=schedule&date='+date} title={workoutName}>{workoutName}</a></h2>
+-            {!inlinePlan&&(!active||active.data.date===date)&&<div className="today-workout-advice" data-overview-recovery-choice={workoutAdvice.suggestedChoice}><a href={active?'#/train?session='+encodeURIComponent(active.id):'#/body/recovery?date='+date}>{!active&&!plan&&workoutAdvice.suggestedChoice==='plan'?c('依原定強度訓練','Train at intended intensity','予定の強度でトレーニング'):recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>{active?.data.recoveryDecision&&<p>{c('已選擇：','Selected: ','選択：')}{recoveryChoiceLabel(active.data.recoveryDecision.choice)}</p>}</div>}
+-            {active&&<div className="today-workout-progress"><span><strong>{loggedSets}</strong> / {activeSets.length} {c('組','sets','セット')}</span>{activeSets.length>0&&<><span className="today-set-progress" aria-hidden="true">{activeSets.map((set,index)=><i key={set.id} className={index<loggedSets?'is-complete':undefined}/>)}</span><progress className="sr-only" value={loggedSets} max={activeSets.length} aria-label={c('訓練進度','Workout progress','トレーニング進捗')}/></>}</div>}
++        <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={6}><section className={'today-workout'+(completed?' is-recorded':!active&&!plan?' is-unplanned':'')} data-overview-workout data-compact={workoutName.length<=48&&!workoutPreview.length||undefined}><div className="today-workout-heading"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):completed?c('已完成','Completed','完了'):c('今日課表','Today’s plan','今日のプラン')}</span>{workout&&<span className="today-workout-scope">{workoutPreview.length} {c('個動作','exercises','種目')}</span>}{inlinePlan&&<a className="today-workout-context" href={'#/train?session='+encodeURIComponent(active!.id)}>{recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>}<a href={workout?'#/train?session='+encodeURIComponent(workout.id):'#/plans?view=schedule&date='+date} aria-label={workout?c('查看訓練','View workout','トレーニングを見る'):c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a></div>
++            <h2 data-long-title={workoutName.length>48||undefined}><a href={workout?'#/train?session='+encodeURIComponent(workout.id):'#/plans?view=schedule&date='+date} title={workoutName}>{workoutName}</a></h2>
++            {!completed&&!inlinePlan&&(!active||active.data.date===date)&&<div className="today-workout-advice" data-overview-recovery-choice={workoutAdvice.suggestedChoice}><a href={active?'#/train?session='+encodeURIComponent(active.id):'#/body/recovery?date='+date}>{!active&&!plan&&workoutAdvice.suggestedChoice==='plan'?c('依原定強度訓練','Train at intended intensity','予定の強度でトレーニング'):recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>{active?.data.recoveryDecision&&<p>{c('已選擇：','Selected: ','選択：')}{recoveryChoiceLabel(active.data.recoveryDecision.choice)}</p>}</div>}
++            {completed?<div className="today-workout-progress"><span><strong>{loggedSets}</strong> {c('組已記錄','sets recorded','セット記録済み')}</span></div>:active&&<div className="today-workout-progress"><span><strong>{loggedSets}</strong> / {workoutSets.length} {c('組','sets','セット')}</span>{workoutSets.length>0&&<><span className="today-set-progress" aria-hidden="true">{workoutSets.map((set,index)=><i key={set.id} className={index<loggedSets?'is-complete':undefined}/>)}</span><progress className="sr-only" value={loggedSets} max={workoutSets.length} aria-label={c('訓練進度','Workout progress','トレーニング進捗')}/></>}</div>}
+             {workoutPreview.length>0&&<ul className="today-workout-preview">{workoutPreview.map(item=><li key={item.id} data-pending={item.pending||undefined}><strong>{item.name}</strong><small className="today-exercise-count">{item.recorded}/{item.sets} {c('組','sets','セット')}</small><span>{item.weight&&item.reps!=null?<>{number(item.weight.value)} <small>{item.weight.unit}{item.weightContext?' · '+item.weightContext:''}</small> × {item.reps}</>:<>{item.sets} {c('組','sets','セット')}</>}</span></li>)}</ul>}
+-            <Button kind="primary" onClick={()=>void start(plan)}><Icon name="train" size={19}/>{active?c('繼續訓練','Continue workout','トレーニングを続ける'):c('開始訓練','Start workout','トレーニングを開始')}</Button>
++            <Button kind="primary" onClick={()=>completed?ctx.goto('/train?session='+encodeURIComponent(recorded.id)):void start(plan)}><Icon name="train" size={19}/>{active?c('繼續訓練','Continue workout','トレーニングを続ける'):completed?c('查看訓練','View workout','トレーニングを見る'):c('開始訓練','Start workout','トレーニングを開始')}</Button>
+             {remainingPlans.length>0&&<nav className="today-plan-list">{remainingPlans.map(item=><button key={item.entry.id} onClick={()=>active?ctx.goto('/plans?view=schedule&date='+date):void start(item)}>{item.sourcePlan?.data.name||item.plan.data.name}<Icon name="arrow" size={16}/></button>)}</nav>}
+         </section></OverviewBlock>
+         {core.map(m=>{
+--- a/apps/web/src/lib/native-route-records.ts
++++ b/apps/web/src/lib/native-route-records.ts
+@@ -30,7 +30,7 @@
+ function routeQueries(key: string, day: string, metrics: readonly string[]): RecordQuery[] {
+     if (key === 'overview') return [
+         ...dailyHealthQueries(day),
+-        { kinds:['sessions'],from:day,to:day },
++        { kinds:['sessions'],from:day,to:day,includeSessionChildren:true },
+         ...(metrics.includes('vo2max')?[{kinds:['sessions','activities'],from:dayMove(day,-28),to:day} satisfies RecordQuery]:[]),
+         { ...activeSessions, includeSessionChildren: true },
+         { kinds: ['plans'], scheduled: true, includePlanVersions: true, from: day, to: day },
+--- a/apps/web/src/pages/Nutrition.css
++++ b/apps/web/src/pages/Nutrition.css
+@@ -203,3 +203,13 @@
+   .nutrition-page .nutrition-stat { gap: .375rem; padding: 0; border: 0; border-radius: 0; background: transparent; }
+   .nutrition-page .nutrition-stat strong { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: .25rem; overflow-wrap: normal; }
+ }
++
++
++/* Keep the editable meal above one compact action row. */
++.meal-editor > .nutrition-actions.sticky { gap:8px; padding-block:12px; }
++.meal-editor > .nutrition-actions > .btn.primary { flex:1 1 0; min-inline-size:0; min-block-size:44px; padding:12px 16px; }
++.meal-editor .meal-save-options { order:2; margin:0; }
++.meal-editor .meal-save-options > summary { inline-size:44px; block-size:44px; min-block-size:44px; padding:0; }
++.meal-save-menu { position:absolute; inset-block-end:calc(100% + 8px); inset-inline-end:0; z-index:3; display:grid; gap:4px; min-inline-size:11em; max-inline-size:calc(100vw - 58px); padding:8px; border:1px solid var(--line); border-radius:12px; background:var(--surface); box-shadow:0 12px 36px #0005; }
++.meal-save-menu > .btn { justify-content:flex-start; padding:10px 12px; text-align:start; white-space:normal; }
++.modal-content:has(> .meal-editor) { scroll-padding-block-end:calc(1.4em + 50px); }
+--- a/apps/web/src/pages/Nutrition.tsx
++++ b/apps/web/src/pages/Nutrition.tsx
+@@ -6,6 +6,7 @@
+ import { Button, Empty, Heading, Icon } from '../components/ui.tsx';
+ import { FoodSource, NutrientFields, NutrientSummary, NutritionLabel, DiscardNutritionDraft, IngredientRetentionFields } from '../components/NutritionFields.tsx';
+ import { MediaAttachments } from '../components/MediaAttachments.tsx';
++import { ActionMenu } from '../components/ActionMenu.tsx';
+ import { NutritionReferenceEditor, NutritionReferencePanel } from '../components/NutritionReferences.tsx';
+ import type { UIContext } from '../lib/context.ts';
+ import { records } from '../lib/context.ts';
+@@ -264,7 +265,7 @@
+     if (search !== null) return <FoodSearch ctx={ctx} initialQuery={searchQuery ?? data.unmatched.find(item => item.id === search)?.name ?? data.items.find(item => item.id === search)?.food.name ?? ''} onClose={() => { setSearch(null); setSearchQuery(null); }} onSelect={food => { chooseFood(search, food); setSearch(null); setSearchQuery(null); }}/ >;
+     const mealFields = <><div className="nutrition-grid"><NutritionLabel label={mode === 'recipe' ? '食譜名稱' : '餐點名稱'}><input value={data.name} onChange={event => change({ name: event.target.value })}/></NutritionLabel>{mode !== 'recipe' && <><NutritionLabel label="日期"><input type="date" required readOnly={!row && !recipe && !recognitionRow && !recoveryKey && mode === 'meal'} value={data.date} onChange={event => change({ date: event.target.value })}/></NutritionLabel></>}{mode === 'meal' && <><NutritionLabel label="餐次"><select value={data.slot} onChange={event => change({ slot: event.target.value })}>{MEAL_SLOTS.map(([key, label]) => <option key={key} value={key}>{t(label)}</option>)}</select></NutritionLabel>{data.slot === 'custom' && <NutritionLabel label="自訂餐次名稱"><input required value={data.customSlot} onChange={event => change({ customSlot: event.target.value })}/></NutritionLabel>}{!confirmConsumption && <NutritionLabel label="攝取狀態"><select value={data.status} onChange={event => change({ status: event.target.value as NutritionRecord['status'] })}>{['consumed', 'planned', 'discarded', 'cancelled'].map(status => <option key={status} value={status}>{t(statusLabel(status))}</option>)}</select></NutritionLabel>}{status === 'consumed' && <NutritionLabel label="攝取時間"><input type="time" value={time} onChange={event => change({ time: event.target.value, status })}/></NutritionLabel>}</>}</div>
+         {mode !== 'recipe' && <details><summary>{t('時間設定')}</summary><NutritionLabel label="時區"><input required value={data.timezone} onChange={event => change({ timezone: event.target.value })}/></NutritionLabel></details>}</>;
+-    return <form className="nutrition-form" onSubmit={event => { event.preventDefault(); return submit(); }}>
++    return <form className="nutrition-form meal-editor" onSubmit={event => { event.preventDefault(); return submit(); }}>
+         {recoverable?.error && <p role="alert" className="error-box">{recoverable.error}</p>}
+         {recoveredDraft && key !== legacyKey && <div className="nutrition-info"><span>{c('尚有未完成草稿', 'Unfinished draft', '未完了の下書き')} · {recoveredDraft.date} · {recoveredDraft.name}</span><Button onClick={() => ctx.modal(c('恢復草稿', 'Resume draft', '下書きを再開'), <MealForm key={legacyKey} ctx={ctx} row={row} recipe={recipe} mode={mode} initialDate={recoveredDraft.date} recoveryKey={legacyKey}/>)}>{c('恢復草稿', 'Resume draft', '下書きを再開')}</Button></div>}
+         <MealIdentityReview items={identityAttention} busyId={identityBusy} disabled={saving || draft.committed}
+@@ -300,7 +301,7 @@
+         <NutritionLabel label="備註"><textarea value={data.note} onChange={event => change({ note: event.target.value })}/></NutritionLabel>
+         {mode === 'meal' && <MediaAttachments ctx={ctx} capture purpose="meal" onBusyChange={mediaBusyChange} onCaptured={startPhotoReview} draftOnly attachmentIds={data.attachmentIds} onRemoved={mediaId => draft.setValue(value => ({ ...value, attachmentIds: value.attachmentIds.filter(id => id !== mediaId) }))} target={{ kind: 'nutrition_records', id: data.entityId }} onAdded={rows => draft.setValue(value => ({ ...value, attachmentIds: [...new Set([...value.attachmentIds, ...rows.map(row => row.id)])] }))}/>}
+         {calculation.value ? <>{!recognition && <NutrientSummary compact totals={calculation.value.totals} custom={data.customNutrients}/>}<details><summary>{c('查看所有營養素', 'View all nutrients', 'View all nutrients')}</summary><NutrientSummary totals={calculation.value.totals} custom={data.customNutrients}/></details></> : data.items.length > 0 && !ingredientCalculations.some(item => item.error === calculation.error) && <p role="status" className="nutrition-info">{t(calculation.error)}</p>}
+-        </fieldset><div className="nutrition-actions sticky">{(error || draft.error) && <p role="alert" className="error-box nutrition-save-status">{t(error || draft.error)}</p>}{matching ? <p role="status" className="nutrition-save-status">{c('正在帶入食材…', 'Selecting ingredients…', '食材を選択中…')}</p> : unmatched.length > 0 ? <p role="status" className="nutrition-save-status">{c('請選擇食品：', 'Choose food: ', '食品を選択：')}{unmatched.map(item => item.name).join('、')}</p> : batch?.error ? <p role="status" className="nutrition-save-status">{t(batch.error)}</p> : null}<DiscardNutritionDraft ctx={ctx} clear={draft.clear} disabled={saving || mediaSaving}/><Button onClick={ctx.close} disabled={saving || mediaSaving}>{t('取消')}</Button><Button type="submit" kind="primary" disabled={saving || mediaSaving || matching || !!identityBusy || !calculation.value || unmatched.length > 0 || !!batch?.error}>{t(saving ? '儲存中…' : mode === 'recipe' ? '保存食譜' : mode === 'batch' ? '保存料理與分餐' : recognition ? '確認並保存餐點' : '保存餐點')}</Button></div>
++        </fieldset><div className="nutrition-actions sticky">{(error || draft.error) && <p role="alert" className="error-box nutrition-save-status">{t(error || draft.error)}</p>}{matching ? <p role="status" className="nutrition-save-status">{c('正在帶入食材…', 'Selecting ingredients…', '食材を選択中…')}</p> : unmatched.length > 0 ? <p role="status" className="nutrition-save-status">{c('請選擇食品：', 'Choose food: ', '食品を選択：')}{unmatched.map(item => item.name).join('、')}</p> : batch?.error ? <p role="status" className="nutrition-save-status">{t(batch.error)}</p> : null}<ActionMenu label={c('更多操作', 'More actions', 'その他の操作')} className="meal-save-options"><div className="meal-save-menu"><Button onClick={ctx.close} disabled={saving || mediaSaving}>{t('取消')}</Button><DiscardNutritionDraft ctx={ctx} clear={draft.clear} disabled={saving || mediaSaving}/></div></ActionMenu><Button type="submit" kind="primary" disabled={saving || mediaSaving || matching || !!identityBusy || !calculation.value || unmatched.length > 0 || !!batch?.error}>{t(saving ? '儲存中…' : mode === 'recipe' ? '保存食譜' : mode === 'batch' ? '保存料理與分餐' : recognition ? '確認並保存餐點' : '保存餐點')}</Button></div>
+     </form>;
+ }
+ 
+--- a/apps/web/src/pages/Training.tsx
++++ b/apps/web/src/pages/Training.tsx
+@@ -907,7 +907,7 @@
+         const plannedCount = sessionSets.filter(row => row.data.status === 'planned').length
+             + [...this.entries].reduce((count, [blockId, entry]) => count + Math.max(0, entry.count() - sessionSets.filter(row => row.data.blockId === blockId).length), 0);
+         const hasPlanned = plannedCount > 0;
+-        const closeSession = action === 'finish' || action === 'save' && !hasPlanned;
++        const closeSession = action === 'finish';
+         for (const entry of entries) if (!entry.validate(saveOptions)) return;
+         this.saving = true; this.setState({ saving: true, saveError: '' });
+         try {
+@@ -1033,7 +1033,6 @@
+             const savedCount = workingSets.filter(row => row.data.blockId === block.id).length;
+             return count + Math.max(0, (this.entries.get(block.id)?.count() || 0) - savedCount);
+         }, 0);
+-        const readyToFinish = session?.data.status === 'active' && editorSetCount > 0 && recordedSets === editorSetCount;
+         const disabled = this.state.recoverySaving || this.state.saving || this.state.navigating || this.state.supersetSaving || this.state.reordering || !!this.state.deletingSessionId || !!this.state.deletingBlockId || !!this.state.changingBlockId;
+         const visibleSessions = this.state.selectedDate ? sessions.filter(item => item.data.date === this.state.selectedDate) : sessions;
+         const pageCount = Math.ceil(visibleSessions.length / TRAINING_HISTORY_PAGE_SIZE), page = Math.min(this.state.historyPage, Math.max(0, pageCount - 1));
+@@ -1105,7 +1104,7 @@
+                 <div className={'training-save-bar' + (linkedActivity ? ' training-completion-actions' : '')}>{linkedActivity ? <>
+                     <Button disabled={disabled || activityBusy} data-ux-action="save_workout_progress" onClick={() => this.saveSession(session, 'progress')}>{c('儲存進度', 'Save progress', '進捗を保存')}</Button>
+                     <Button kind="primary" disabled={disabled || activityBusy} data-ux-action="complete_workout" onClick={() => this.saveSession(session, 'complete')}>{this.state.saving ? t('儲存中') : c('完成訓練', 'Complete workout', 'トレーニングを完了')}</Button>
+-                </> : <Button kind="primary" disabled={disabled} data-ux-action="save_workout" onClick={() => this.saveSession(session, readyToFinish ? 'finish' : 'save')}>{this.state.saving ? t('儲存中') : readyToFinish ? c('完成訓練', 'Complete workout', 'トレーニングを完了') : session.data.status === 'active' ? c('儲存進度', 'Save progress', '進捗を保存') : t('儲存訓練')}</Button>}</div>
++                </> : <Button kind="primary" disabled={disabled} data-ux-action="save_workout" onClick={() => this.saveSession(session, session.data.status === 'active' ? 'progress' : 'save')}>{this.state.saving ? t('儲存中') : session.data.status === 'active' ? c('儲存進度', 'Save progress', '進捗を保存') : t('儲存訓練')}</Button>}</div>
+             </div> : scoped && this.state.sessionId ? params.get('session') === this.state.sessionId
+                 ? <Empty icon="train" title={c('找不到這次訓練', 'Workout not found', 'トレーニングが見つかりません')} action={<Button onClick={this.leaveSession}>{t('返回列表')}</Button>}/>
+                 : <p role="status">{t('載入中…')}</p>
+--- a/packages/domain/exercise-catalog.ts
++++ b/packages/domain/exercise-catalog.ts
+@@ -11,7 +11,7 @@
+     ['machine-chest-press', 'Machine Vertical Chest Press', ['器械胸推', '機械胸推'], 'weight_reps', 'machine', '器械', ['胸']],
+     ['cable-fly', 'Cable Fly', ['滑輪夾胸', '滑輪飛鳥'], 'weight_reps', 'machine', '滑輪', ['胸']],
+     ['push-ups', 'Push Ups', ['伏地挺身'], 'weight_reps', 'added', '自重', ['胸'], true],
+-    ['squat', 'Barbell Squat', ['Squat', '槓鈴深蹲', '深蹲'], 'weight_reps', 'total', '槓鈴', ['腿臀']],
++    ['squat', 'Barbell Squat', ['Squat', 'Back Squat', 'Barbell Back Squat', '槓鈴深蹲', '深蹲'], 'weight_reps', 'total', '槓鈴', ['腿臀']],
+     ['front-squat', 'Front Squat', ['前蹲', '前側深蹲'], 'weight_reps', 'total', '槓鈴', ['腿臀']],
+     ['goblet-squat', 'Goblet Squat', ['高腳杯深蹲'], 'weight_reps', 'total', '啞鈴', ['腿臀']],
+     ['smith-machine-squat', 'Smith Machine Squat', ['史密斯深蹲'], 'weight_reps', 'total', '史密斯', ['腿臀']],
+--- a/tests/exercise-localization.test.ts
++++ b/tests/exercise-localization.test.ts
+@@ -120,3 +120,16 @@
+         });
+     }
+ });
++
++test('Back Squat resolves the existing barbell squat identity without rewriting saved aliases', () => {
++    const squat = row('exercises', 'original-squat', { name: 'Barbell Squat', aliases: ['Squat', '槓鈴深蹲', '深蹲', 'barbell full squat'], catalogKey: 'squat', source: 'catalog', trackingMode: 'weight_reps', weightMode: 'total' });
++    const original = structuredClone(squat);
++    const catalog = exerciseCatalog([squat], 'owner', undefined, true);
++    for (const query of ['Back Squat', 'Barbell Back Squat', 'Squat', '槓鈴深蹲']) {
++        const matches = filterExercises(catalog, { ...emptyExerciseFilter, query });
++        assert(matches.some(item => item.id === squat.id), query);
++        assert.equal(matches.filter(item => item.data.catalogKey === 'squat').length, 1, query);
++    }
++    assert.deepEqual(squat, original);
++    assert(filterExercises(exerciseCatalog([], 'owner', undefined, true), { ...emptyExerciseFilter, query: 'Back Squat' }).some(item => item.data.catalogKey === 'squat'));
++});
+--- a/tests/native-route-records.test.ts
++++ b/tests/native-route-records.test.ts
+@@ -30,6 +30,7 @@
+     assert.equal(requests.length, 2);
+     assert.deepEqual(requests[0].filter(scope => scope.kinds.includes('health')).map(scope => scope.metric), ['night_hrv','hrv','rhr','energy_score','skin_temperature','respiratory_rate','steps','cycle_steps','distance','total_energy_kcal','active_energy_kcal','cycle_energy_kcal','grip_strength','weight','body_fat','waist']);
+     assert.deepEqual(requests[1].filter(scope => scope.kinds.includes('sessions')&&scope.active), [{ kinds: ['sessions'], active: true, includeSessionChildren: true }]);
++    assert.deepEqual(requests[1].find(scope => scope.kinds.includes('sessions') && scope.from === result.day && scope.to === result.day), { kinds: ['sessions'], from: result.day, to: result.day, includeSessionChildren: true });
+     assert.deepEqual(requests[1].filter(scope => scope.kinds.includes('plans')), [{ kinds: ['plans'], scheduled: true, includePlanVersions: true, from: result.day, to: result.day }]);
+     const reading = requests[1].find(scope => scope.metric==='heart_rate')!;
+     assert.equal(reading.metric, 'heart_rate');
+--- a/tests/training-mobile-hierarchy.test.ts
++++ b/tests/training-mobile-hierarchy.test.ts
+@@ -83,17 +83,19 @@
+     const { view, ctx, modals } = fixture('/train?session=session');
+     const timer = nodes(view.render()).find(node => node.type?.name === 'RestTimer');
+     const actions = timer.props.renderToggle(null);
+-    const common = nodes(actions).find(node => node.props['aria-label'] === '日期與訓練目的');
++    const common = nodes(actions.props.noteAction).find(node => node.props['aria-label'] === '當日筆記與訓練設定');
+     const deletion = nodes(actions).find(node => node.props['aria-label'] === '刪除訓練');
+     assert(common); assert(deletion); assert.equal(typeof deletion.props.onClick, 'function');
+-    assert.equal(common.props.children.props.name, 'calendar');
+-    assert.equal(deletion.props.children.props.name, 'trash');
++    assert.equal(common.props.children.props.name, 'edit');
++    assert(nodes(deletion.props.children).some(node => node.props.name === 'trash'));
+     const html = serverRender(actions);
+     assert.match(html, /aria-label="更多操作"[^>]*aria-expanded="false"/);
+     assert.match(html, /class="workout-secondary-actions"[^>]*hidden=""/);
+-    assert.doesNotMatch(html, />日期與訓練目的<|>刪除訓練<|>更多操作</);
++    assert.doesNotMatch(html, />當日筆記與訓練設定<|>更多操作</);
++    assert.match(html, /class="workout-secondary-actions"[^>]*hidden=""[^>]*>[\s\S]*刪除訓練/);
+     common.props.onClick();
+     assert.equal(modals.at(-1)[1].props.row, session);
++    assert.equal(modals.at(-1)[1].props.focusNote, true);
+     const secondary = actions.props.more;
+     for (const [label, component] of [['複製這次訓練', 'WorkoutCopyForm'], ['保存為模板', 'PlanForm']]) {
+         nodes(secondary).find(node => node.props.children === label).props.onClick();
+@@ -118,17 +120,18 @@
+     const events: string[] = [];
+     view.mounted = true;
+     ctx.repo.get = async () => session;
+-    ctx.writeBatch = async (writes: any[]) => { assert.equal(writes.at(-1).data.status, 'completed'); events.push('persist'); };
++    ctx.writeBatch = async (writes: any[]) => { assert.equal(writes.at(-1).kind, 'sets'); assert.equal(writes.at(-1).data.status, 'planned'); events.push('persist'); };
++    const pendingWrite = { kind: 'sets', entityId: 'pending-set', data: { sessionId: session.id, blockId: block.id, exerciseId: exercise.id, status: 'planned', weight: 60, reps: 5 } };
+     ctx.repo.meta = async () => {};
+-    view.entries.set(block.id, { count: () => 1, validate: () => true, prepare: async () => ({ writes: [], acknowledge: async () => { events.push('acknowledge'); } }) });
++    view.entries.set(block.id, { count: () => 1, validate: () => true, prepare: async () => ({ writes: [pendingWrite], acknowledge: async () => { events.push('acknowledge'); } }) });
+     ctx.toast = () => events.push('toast');
+     const save = nodes(view.render()).find(node => node.props.className === 'training-save-bar').props.children;
+     await save.props.onClick();
+     assert.deepEqual(events.slice(0, 2), ['persist', 'acknowledge']);
+     assert.equal(view.state.saving, false);
+-    assert.equal(view.state.sessionId, '');
+-    assert.equal(routes.at(-1), '/train?view=history');
+-    view.entries.set(block.id, { count: () => 1, validate: () => true, prepare: async () => ({ writes: [], acknowledge: async () => { events.push('acknowledge'); } }) });
++    assert.equal(view.state.sessionId, session.id);
++    assert.deepEqual(routes, []);
++    view.entries.set(block.id, { count: () => 1, validate: () => true, prepare: async () => ({ writes: [pendingWrite], acknowledge: async () => { events.push('acknowledge'); } }) });
+     ctx.writeBatch = async () => { throw Error('offline'); };
+     await save.props.onClick();
+     assert(view.state.saveError);
+@@ -137,11 +140,11 @@
+ 
+ test('mobile CSS puts save and Coach in flow without hiding the focused-input launcher', async () => {
+     const css = await readFile(new URL('../apps/web/src/pages/Training.css', import.meta.url), 'utf8');
+-    const start = css.lastIndexOf('@media (max-width: 760px)');
+-    const mobile = css.slice(start, css.indexOf('\n}', start) + 2);
++    const mobile = [...css.matchAll(/@media \(max-width: 760px\)\s*\{([\s\S]*?)\n\}/g)].map(match => match[0]).join('\n');
++    const coachRules = [...mobile.matchAll(/[^{}]*\.page-coach-launcher[^{}]*\{[^{}]*\}/g)].map(match => match[0]).join('\n');
+     assert.match(mobile, /training-save-bar\s*\{[^}]*position: static/);
+     assert.match(mobile, /page-coach-launcher\s*\{[^}]*position: static; display: flex/);
+-    assert.doesNotMatch(mobile, /display:\s*none/);
++    assert.doesNotMatch(coachRules, /display:\s*none/);
+     assert.match(mobile, /:has\(\.main-content :is\(input, textarea, select\):focus\) \.page-coach-launcher \{ display: flex/);
+ });
+ 
+--- a/tests/training-save-planned.test.ts
++++ b/tests/training-save-planned.test.ts
+@@ -245,3 +245,42 @@
+         assert.equal(saved.data.weight, 72.5); assert.equal(saved.data.reps, 6); assert.equal(saved.data.note, note);
+     } finally { f.close(); }
+ });
++
++
++for (const batch of [true, false]) test('all recorded sets keep Save progress active until explicit Finish: batch=' + batch, async () => {
++    const f = await workout(batch);
++    try {
++        for (const block of [1, 2]) for (let i = 0; i < 4; i++) assert.equal(await f.inputs(block)[i].props.onRecord(), true);
++        const original = await f.savedRows();
++        const save = nodes(f.view().render()).find(element => element.props['data-ux-action'] === 'save_workout');
++        assert.equal(save.props.children, '儲存進度');
++        await save.props.onClick();
++        assert.equal(f.view().state.saveError, '');
++        assert.equal(f.toasts.at(-1), '訓練進度已儲存');
++        assert.deepEqual(f.routes, []);
++        await f.reload();
++        const progress = await f.savedRows();
++        assert.equal(progress.find(row => row.id === f.session.id)!.data.status, 'active');
++        assert.equal(progress.find(row => row.id === f.session.id)!.data.recordedAt, undefined);
++        assert.deepEqual(progress, original);
++        assert.equal(nodes(f.view().render()).find(element => element.props['data-ux-action'] === 'save_workout').props.children, '儲存進度');
++        await f.view().saveSession(f.session, 'finish');
++        const completed = await f.savedRows();
++        assert.equal(completed.find(row => row.id === f.session.id)!.data.status, 'completed');
++        assert.ok(completed.find(row => row.id === f.session.id)!.data.recordedAt);
++        assert.deepEqual(completed.filter(row => row.kind !== 'sessions'), original.filter(row => row.kind !== 'sessions'));
++        assertSavedHistoryRoute(f.routes, f.session.id);
++    } finally { f.close(); }
++});
++
++for (const batch of [true, false]) test('all recorded sets do not implicitly finish through ordinary Save: batch=' + batch, async () => {
++    const f = await workout(batch);
++    try {
++        for (const block of [1, 2]) for (let i = 0; i < 4; i++) assert.equal(await f.inputs(block)[i].props.onRecord(), true);
++        const original = await f.savedRows();
++        await f.view().saveSession(f.session, 'save');
++        await f.reload();
++        assert.deepEqual(await f.savedRows(), original);
++        assert.equal((await f.savedRows()).find(row => row.id === f.session.id)!.data.status, 'active');
++    } finally { f.close(); }
++});

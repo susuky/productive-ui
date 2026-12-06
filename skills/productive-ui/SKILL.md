@@ -18,7 +18,7 @@ A person should be able to say “build this” or “make this better.” Choos
 
 Translate the request into a short working brief in existing development notes:
 
-**Person and goal → useful first action → completed result → device → things that must survive.**
+**Person and goal → next decision → useful first action → completed result → device → things that must survive.**
 
 Inspect available browser and build tools early. Establish a working preview using the project's normal command. Keep active services and real user work intact; use fixtures or an isolated test instance for changes that could disturb them.
 
@@ -65,7 +65,9 @@ Render the alternatives with identical real content. Judge task completion, effo
 
 Use an excellent relevant product or supplied reference as an external design anchor. Inspect the exact screen and important state. Record one concrete craft standard to match and one task advantage this product should create. Compare actual views side by side at normal size, then as thumbnails. Judge both the entry and an active state. A passing audit opens the visual review; the review must identify the strongest remaining reason to prefer the reference and address it.
 
-## Evolve the product across requests
+## Evolve within the delivery and across requests
+
+For a new product or broad redesign, the first working slice is the candidate for an autonomous product pass. Before the initial handoff, operate its main decision with complete realistic records, including blocked, future and completed work where those states exist. Identify the most consequential choice or repeated action the person still has to reconstruct; choose and finish the strongest observed improvement under the same brief. Keep the first working output, compare the improved journey with the same native records, and replay its neighboring actions. This pass belongs inside the original delivery and requires no second request from the user. Keep a specifically scoped local fix within its affected flow.
 
 For “make this better” or “keep improving,” find the next worthwhile change yourself. Inspect a recurring journey, its difficult state, and what happens when the person returns. Rank the observed opportunities by consequence and recurrence; implement the one with the clearest useful gain. Keep the current identity’s demonstrated strengths: name the actual type relationship, material, composition or selected state worth keeping. When the current view is generic, create its missing character as part of the improvement. Inspect type, composition and active-state character alongside the workflow; revise the weakest relationship before carrying it into another screen. Increased density should retain a deliberate visual hierarchy and a recognizable active state.
 

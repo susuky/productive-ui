@@ -1,0 +1,70 @@
+(node:2387334) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the entire pinned exercise catalog has Traditional Chinese and Japanese display names (4.635445ms)
+✔ display follows the current locale while unknown custom names and stored snapshots stay intact (0.30386ms)
+✔ broad aliases cannot erase canonical seated, full-range or grip variants (0.272792ms)
+✔ catalog search finds the same exercise in three languages and keeps original data and custom aliases (6.330234ms)
+✔ journal and reader search include localized historical names even after the exercise definition is removed (0.855252ms)
+✔ automatic workout titles and analysis labels follow locale while manual names stay verbatim (0.463306ms)
+✔ analysis search normalizes complete hyphenated names and NFKC queries identically to its index (0.229715ms)
+✔ property CATALOG-01: every published exercise remains searchable by its localized names without changing canonical identity (43.323904ms)
+✔ Back Squat resolves the existing barbell squat identity without rewriting saved aliases (20.197599ms)
+(node:2387335) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ native Overview reads the shared daily summary without raw signals and bounds custom readings to seven days (15.233155ms)
+✔ native Overview keeps the 28-day HRV baseline for a reading at the start of its displayed week (15.940499ms)
+✔ native editor resolves old session attachments from the same database version (0.348349ms)
+✔ Galaxy settings read only recent health summaries instead of full 30/90-day signal histories (0.268786ms)
+✔ native Overview includes the referenced exercise definition for its workout units (0.636083ms)
+✔ native Nutrition excludes 100k heart records while keeping cross-month meals, consumed batch children and target inputs (52.636759ms)
+✔ Nutrition daily energy reads the selected date and updated activity independently from its route records (4.571746ms)
+(node:2387336) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ calendar disclosure keeps date navigation and isolates owner/privacy state (354.097805ms)
+✔ server rendering starts collapsed without reading the viewport (15.236481ms)
+✔ scoped sets keep the active editor available and ignore a previous workout read after a newer view (18.209906ms)
+✖ icon controls keep the original handlers and secondary tools stay collapsed (8.406945ms)
+✔ save button still invokes durable batch save and acknowledges after persistence (10.201829ms)
+✔ mobile CSS puts save and Coach in flow without hiding the focused-input launcher (2.786247ms)
+✔ property TRAINREF-01: generated previous-workout arrival orders cannot cross view owner repository privacy or unmount boundaries (16.062448ms)
+✔ property TRAINREF-02: generated calendar selections reset pagination and isolate disclosure identity by owner and privacy (3241.599684ms)
+(node:2387342) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=true (216.234395ms)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: during_training, batch=true (18.953055ms)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=false (19.062234ms)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: during_training, batch=false (19.86849ms)
+✔ failed whole-workout save retains a completed edit and planned input, then retry persists exactly the intended results (29.83175ms)
+✔ untouched incomplete planned prescription does not block saving the four actual sets (26.206266ms)
+✔ newly added input saves as planned with edited existing plans through reload: batch=true (35.98428ms)
+✔ newly added input saves as planned with edited existing plans through reload: batch=false (37.114105ms)
+✔ a new planned row keeps an otherwise fully recorded workout active: batch=true (28.879538ms)
+✔ a new planned row keeps an otherwise fully recorded workout active: batch=false (38.146411ms)
+✔ Record then unrecord survives whole-workout Save and reload without losing values: batch=true (23.367979ms)
+✔ Record then unrecord survives whole-workout Save and reload without losing values: batch=false (21.615701ms)
+✔ Finish reveals its workout while retaining the history date, page and detail mode (10.706438ms)
+✔ save retains an explicit analysis return with its selection and scroll (9.345946ms)
+✔ Undo delete restores a new set with its exact edited fields and Save keeps it through reload (20.00436ms)
+✔ all recorded sets keep Save progress active until explicit Finish: batch=true (54.068391ms)
+✔ all recorded sets keep Save progress active until explicit Finish: batch=false (43.196367ms)
+✔ all recorded sets do not implicitly finish through ordinary Save: batch=true (27.821373ms)
+✔ all recorded sets do not implicitly finish through ordinary Save: batch=false (29.031954ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 42
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3793.453443
+
+✖ failing tests:
+
+test at tests/training-mobile-hierarchy.test.ts:82:1
+✖ icon controls keep the original handlers and secondary tools stay collapsed (8.406945ms)
+  TypeError: Cannot read properties of undefined (reading 'name')
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-refinement-36/source/tests/training-mobile-hierarchy.test.ts:90:48)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
