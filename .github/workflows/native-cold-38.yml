@@ -13,6 +13,10 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            evidence/v08/native-cold-38
+          sparse-checkout-cone-mode: true
       - uses: actions/checkout@v4
         with:
           ref: 7448ec272babd0c17f96f9b51a94189e369115f0
@@ -22,7 +26,7 @@ jobs:
             evidence/v08/native-cold-22-refinement2/ui-only
       - name: Run independent native review
         run: |
-          bash frozen-delivery/evidence/v08/native-cold-22-refinement2/ui-only/run-native.sh \
+          bash evidence/v08/native-cold-38/run-native.sh \
             frozen-delivery/evidence/v08/native-cold-22-refinement2/downloads/Afterlight-simulator.app.zip \
             frozen-delivery/evidence/v08/native-cold-22-refinement2/downloads/Afterlight-source.zip \
             evidence/v08/native-cold-38/ReviewerUITests.swift evidence/v08/native-cold-38/inputs.json \
