@@ -1,0 +1,77 @@
+START 1 ["gh", "run", "download", "47609406095", "--dir", "/home/nvidia/ping/productive-ui/.artifacts/native-refinement-40/downloads/47609406095"]
+EXIT 1 0
+START 2 ["python3", "evidence/v08/native-refinement-40/analyze-evidence.py", "47609406095", "/home/nvidia/ping/productive-ui/.artifacts/native-refinement-40/downloads/47609406095"]
+{
+  "after": {
+    "test_exit_code": 0,
+    "journey_complete": true,
+    "field_comparisons": 129,
+    "all_complete_fields_equal": true,
+    "identity_comparisons": 86,
+    "all_identities_equal": true,
+    "all_draft_fields_equal": true,
+    "complete_document_continuity_count": 6,
+    "all_complete_document_continuities_equal": true,
+    "exact_sealed_original_records_equal": true,
+    "sealed_recovered_draft_document_equal": true,
+    "draft_to_saved_work_equal": true
+  }
+}
+Exact-original cross-variant complete documents: 0 False
+EXIT 2 0
+START 3 ["python3", "evidence/v08/native-refinement-40/compare-final.py"]
+{
+  "before_run": "47607570495",
+  "after_run": "47609406095",
+  "complete_native_documents_compared": 7,
+  "all_seven_complete_native_documents_equal": true,
+  "form": {
+    "44-largest-editor-form": {
+      "before_note_height_points": 263.33333333333337,
+      "after_note_height_points": 449,
+      "note_height_gain_points": 185.66666666666663,
+      "note_height_gain_percent": 70.50632911392402
+    },
+    "45-largest-editor-keyboard": {
+      "before_note_height_points": 329.99999999999994,
+      "after_note_height_points": 330.99999999999994,
+      "note_height_gain_points": 1.0,
+      "note_height_gain_percent": 0.3030303030302939
+    }
+  },
+  "paragraphs": [
+    {
+      "screen": "22-offline-draft-recovered",
+      "same_visible_line_top_distances": true
+    },
+    {
+      "screen": "24-offline-saved-relaunch",
+      "same_visible_line_top_distances": true
+    },
+    {
+      "screen": "61-sealed-original-reader",
+      "same_visible_line_top_distances": true
+    },
+    {
+      "screen": "62-sealed-original-editor",
+      "same_visible_line_top_distances": true
+    },
+    {
+      "screen": "70-sealed-draft-recovered",
+      "same_visible_line_top_distances": true
+    },
+    {
+      "screen": "64-sealed-original-relaunch",
+      "same_visible_line_top_distances": true
+    },
+    {
+      "screen": "71-sealed-draft-saved",
+      "same_visible_line_top_distances": true
+    },
+    {
+      "screen": "72-sealed-draft-relaunch",
+      "same_visible_line_top_distances": true
+    }
+  ]
+}
+EXIT 3 0

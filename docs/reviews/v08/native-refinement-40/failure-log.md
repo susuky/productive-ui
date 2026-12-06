@@ -24,7 +24,7 @@ This run was explicitly cancelled during compilation after inspecting the first 
 
 Run: https://github.com/susuky/productive-ui/actions/runs/47609406095
 
-The two single field prompts use the original muted-label color. The product retains explicit native accessible names, full multiline fields and the compact toolbar action. The complete 337-line XCTest is unchanged from the successful before job. Source and harness are retained in attempts/03-readable-field-names. Final native outcome is recorded in README.md and final-native-comparison.json after this run completes.
+The two single field prompts use the original muted-label color. The product retains explicit native accessible names, full multiline fields and the compact toolbar action. The complete 337-line XCTest is unchanged from the successful before job. Source and harness are retained in attempts/03-readable-field-names. This attempt completed successfully: the full native test passed in 1120.557 seconds with zero failures. The controller, Simulator and Simulator UI process were closed at 05:07:55 UTC; simctl shutdown returned 0. After has 129 complete-record comparison rows, 86 identity comparison rows and six whole-document continuity pairs, all equal. Seven exact-original whole native documents are equal across successful before and after. README.md and final-native-comparison.json retain the complete result.
 
 ## Derived analysis correction
 
