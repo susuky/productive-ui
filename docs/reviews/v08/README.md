@@ -1,12 +1,30 @@
 # v0.8 review and iteration record
 
+## Latest sealed product observations and actual published successors
+
+| Frozen input actually operated | Score | Reviewer’s declared judgment |
+| --- | ---: | --- |
+| [Training Atlas integrated112](atlas-cold-115/phase1.md) | 95/100 | World-class Yes |
+| [Kanso integrated105](kanso-cold-106/phase1.md) | 93/100 | World-class Yes |
+| [Stillwork44](ordinary-cold-111/phase1.md) | 96/100 | Strong |
+| [頁邊 bookshop7](ordinary-cold-111/phase1.md) | 98/100 | Strong |
+| [MANRI10](ordinary-cold-111/phase1.md) | 96/100 | Strong |
+
+Atlas115 freezes its UI score before source, Skill and competitor reading. Its independently authored20 full native records,60 timestamp fields,two long notes and ten sets survive fresh transfer and a completely closed browser/runtime followed by offline first navigation. Four observed discovery/layout deductions remain in the frozen95.
+
+Ordinary111 retains its own Strong label and all deductions. Its original photography timestamp change remains visible. [Evolution116](ordinary-evolution-116/report.md) publishes Stillwork45,bookshop8 and MANRI11 with matched A/B operations; [canonical integration119](release-checks/integration-119/README.md) replays the complete native records, including photography timestamps, through fresh transfer, native downloads and whole-browser offline reopening. The complete bookshop ZIP also passes extracted-file offline import and browser restart.
+
+[Atlas112](atlas-evolution-112/INTEGRATION.md) and [Kanso113](kanso-evolution-113/INTEGRATION.md) are integrated into the existing real products and published. Kanso113 repairs all five cold106 findings plus the separately reproduced offline CSV download failure. The original scores stay attached to the builds actually reviewed.
+
+The six-product catalogue now contains **442 paired views**. The six new pairs retain actual Atlas112/Kanso113 workloads and matching capture settings; all436 historical pairs remain available. [Operate the catalogue](../../cases/).
+
 ## Latest package judgment and integrated catalog correction
 
 [Kanso106 Phase2](kanso-cold-106/phase2.md) froze its package judgment at2026-12-06T20:48:56.332596Z: **Conditional / Yes / Conditional** for sole-skill adoption, autonomous product evolution, and novice world-class output. Its ordinary Chinese community-repair experiment preserves three complete records and independently selects a further product improvement. The report states each of the nine specialist replacement decisions and its actual execution scope.
 
 [Skill evolution114](skill-evolution-114/README.md) fixes the observed React19 version leaking into React Native's URL and recognizes the observed Chinese community-repair intake vocabulary. Eleven matched CLI requests, eleven installed requests and the repository check pass. The original404, original zero-result request, failed source-table parser and bounded follow-up are retained.
 
-## Latest sealed UI observations: Kanso106, Atlas107 and ordinary103
+## Earlier sealed UI observations: Kanso106, Atlas107 and ordinary103
 
 | Frozen input actually operated | Score | World-class under its declared rubric |
 | --- | ---: | --- |

@@ -63,10 +63,10 @@ The same skill also handles [authored HTML/SVG diagrams](skills/productive-ui/re
 
 | Product | Current implemented gain | Inspect |
 | --- | --- | --- |
-| Training Atlas | Evolution104 is deployed: actual workout time, a compact daily summary, aligned weight and repetitions, and a visible note entry. Cold107’s88.5 judgment and interrupted-save finding remain public. | [Matched views, native actions and deployment](docs/cases/products/atlas/v08/iteration-104/README.md) |
-| Kanso | Evolution105 is deployed: complete titles and captions, two-action native copy, a compact overview and reachable dismissal. Cold106 scores it 93 after four complete notes, native relationships and two attachments survive transfer and a whole-browser offline restart. | [Matched views, native actions and deployment](docs/cases/products/kanso/v08/iteration-105/README.md) |
+| Training Atlas | Evolution112 is deployed: complete pending-note recovery, actual recorded exercises, readable set headings and clear first-template creation. Fresh cold115 freezes 95 and passes its declared world-class rule; its four remaining deductions are public. | [Matched views, native operations and deployment](docs/cases/products/atlas/v08/iteration-112/README.md) |
+| Kanso | Evolution113 is deployed: complete immediate typing, child orientation, direct mobile tags, full metadata and offline attachments. Four full notes, native relations, versions and PNG/CSV bytes survive fresh import and a whole-browser/runtime offline restart. Cold106’s 93 remains attached to105. | [Matched views, native operations and deployment](docs/cases/products/kanso/v08/iteration-113/README.md) |
 | Squoosh | A transparent PNG opens as lossless WebP and downloads at 7,544 bytes with its complete alpha plane preserved. Explicit codec preferences take precedence. Earlier control, stale-download and recovery checks remain available. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 436 paired views](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 442 paired views](https://susuky.github.io/productive-ui/cases/) |
 
 The records include source changes, real browser actions, failed probes, downloads where relevant and the exact comparison conditions. Atlas and Kanso use fictional accounts for public evidence; their normal deployments retain the existing user data.
 
@@ -96,11 +96,13 @@ The core skill loads decision-specific chapters as needed: art direction, typogr
 
 ## Comparison and independent judgment
 
-Latest sealed product judgments: **Kanso105 93, Atlas104 88.5, Stillwork43 98, bookshop6 91 and MANRI9 91**. Stillwork43 passes ordinary103’s preregistered world-class rule; the bookshop and photography deductions and failed gates remain public. Every score stays attached to its frozen input and rubric.
+Latest sealed product judgments: **Kanso105 93, Atlas112 95, Stillwork44 96, bookshop7 98 and MANRI10 96**. Atlas115 and Kanso106 pass their own preregistered world-class rules. Ordinary111 labels all three products Strong under its own rubric; its mobile-layout and photography timestamp deductions remain public. Successors45/8/11 have separate complete native replay.
 
 [Kanso106](docs/reviews/v08/kanso-cold-106/phase1.md) accepts daily use and its preregistered world-class threshold. Five deductions concern title input, child-note orientation, mobile tag access, metadata width and prompt contrast; original failures and complete native comparisons remain available.
 
 [Atlas107](docs/reviews/v08/atlas-cold-107/phase1.md) fails its immediate-reload note-edit replay twice and does not pass its world-class rule. Confirmed-save control runs, transfer of20 complete native records and 48 relationships, and whole-browser offline continuation pass. The subsequent repair has its own record.
+
+[Atlas115](docs/reviews/v08/atlas-cold-115/phase1.md) independently authors a complete new workload against integrated112:20 native records,60 timestamp fields,two full long notes and ten sets survive fresh import and whole-browser/runtime offline continuation. It freezes95/100.
 
 The [Kanso99](docs/reviews/v08/kanso-cold-99/phase2.md) and [Atlas100](docs/reviews/v08/atlas-cold-100/phase2.md) package reviews both choose Productive UI as their sole UI/UX skill and accept ordinary-brief world-class results and autonomous improvement. Each decision follows its own frozen UI review, nine official-source comparisons and recorded CLI operations. Their precise evidence scope and original deductions remain in the reports.
 

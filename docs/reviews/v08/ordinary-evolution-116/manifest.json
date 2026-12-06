@@ -1,0 +1,278 @@
+{
+  "review": "ordinary-evolution-116",
+  "status": "frozen",
+  "frozenUtc": "2026-12-06T21:37:16.176324+00:00",
+  "taskId": "63f103c0e8844b9f8933d281c5841c33",
+  "project": "local/productive-ui",
+  "report": "docs/reviews/v08/ordinary-evolution-116/report.md",
+  "evidenceRoot": "evidence/v08/ordinary-evolution-116",
+  "workRoot": ".artifacts/ordinary-evolution-116",
+  "sourceManifest": "source-manifest.json",
+  "evidenceManifest": "evidence-manifest.json",
+  "patch": "successors.patch",
+  "replay": "replay.py",
+  "baseline": {
+    "review": "docs/reviews/v08/ordinary-cold-111/phase1.md",
+    "frozen": "docs/reviews/v08/ordinary-cold-111/phase1-frozen.json",
+    "rubric": "docs/reviews/v08/ordinary-cold-111/preregistered-rubric.json",
+    "scoresRetained": {
+      "stillwork": 96,
+      "bookshop": 98,
+      "photography": 96
+    },
+    "newBuilderScores": null,
+    "deductions": {
+      "stillwork": [
+        {
+          "dimension": "first_look_visual_hierarchy",
+          "points": 2,
+          "observation": "Workspace scope must be inferred from the blank new-conversation starting state; subject input looks more like a display heading than the adjacent fields.",
+          "evidence": "first-look-notes.json"
+        },
+        {
+          "dimension": "novice_orientation_and_discoverability",
+          "points": 1,
+          "observation": "Link-existing-document is inside the conversation ellipsis; no relationship cue is visible until linked.",
+          "evidence": "stillwork-native-linked-state.json"
+        },
+        {
+          "dimension": "responsive_and_accessible_operation",
+          "points": 1,
+          "observation": "Mobile saved state is an isolated checkmark; accessible name and 44x44 target are present, visible status wording is absent.",
+          "evidence": "stillwork-mobile-metrics-addendum.json"
+        }
+      ],
+      "bookshop": [
+        {
+          "dimension": "first_look_visual_hierarchy",
+          "points": 1,
+          "observation": "Catalog administration competes visually with shopper reservation actions in the header.",
+          "evidence": "first-look-notes.json"
+        },
+        {
+          "dimension": "responsive_and_accessible_operation",
+          "points": 1,
+          "observation": "Separate save instruction repeats the adjacent button and consumes vertical space in short/doubled-text editing views.",
+          "evidence": "bookshop-390x480-2x.jpg"
+        }
+      ],
+      "photography": [
+        {
+          "dimension": "first_look_visual_hierarchy",
+          "points": 1,
+          "observation": "Street-scene hero demonstrates place faster than the advertised portrait/personal-brand craft.",
+          "evidence": "first-look-notes.json"
+        },
+        {
+          "dimension": "novice_orientation_and_discoverability",
+          "points": 1,
+          "observation": "Transfer control uses a bidirectional-arrow icon and requires interpretation; its accessible label is present.",
+          "evidence": "photography-inquiry-1440.jpg"
+        },
+        {
+          "dimension": "editing_and_native_data_preservation",
+          "points": 1,
+          "observation": "Native import resets updatedAt and savedAt, losing original save chronology.",
+          "evidence": "photography-native-import-comparison.json"
+        },
+        {
+          "dimension": "responsive_and_accessible_operation",
+          "points": 1,
+          "observation": "Mobile saving is icon-only while sending retains a visible text label.",
+          "evidence": "photography-320x568-normal.jpg"
+        }
+      ]
+    },
+    "originalFailuresRetained": [
+      {
+        "kind": "harness assumption",
+        "product": "photography",
+        "evidence": "photography-entry-observation.json",
+        "resolution": "Waited for standalone inquiry destination rather than a dialog."
+      },
+      {
+        "kind": "harness visibility/action metric",
+        "product": "stillwork",
+        "evidence": "stillwork-mobile-metrics-addendum.json",
+        "resolution": "Native checkVisibility excluded closed-details descendants; native menu Preview and visible Saved checked."
+      },
+      {
+        "kind": "harness persisted-preview assumption",
+        "product": "stillwork",
+        "evidence": "stillwork-addendum-initial-timeout.json",
+        "resolution": "Native Edit returned from persisted Preview; exact body retained."
+      },
+      {
+        "kind": "fixture placement",
+        "product": "bookshop",
+        "evidence": "bookshop-note-keyboard-edit.json",
+        "resolution": "Original inside-word insertion preserved; final coherent paragraph-boundary middle edit verified separately."
+      }
+    ]
+  },
+  "targets": {
+    "stillwork": "http://127.0.0.1:19544/studies/stillwork/refinement-45/demo/",
+    "bookshop": "http://127.0.0.1:19544/studies/plain-brief-bookshop/refinement-8/",
+    "photography": "http://127.0.0.1:19544/studies/plain-brief-photography/refinement-11/"
+  },
+  "nativeFixtureInputs": [
+    "evidence/v08/ordinary-cold-111/fixtures.json",
+    "evidence/v08/ordinary-cold-111/stillwork-linked-original-native.json",
+    "evidence/v08/ordinary-cold-111/bookshop-original-native.json",
+    "evidence/v08/ordinary-cold-111/photography-original-native.json",
+    "evidence/v08/ordinary-cold-111/stillwork-document-keyboard-edit.json",
+    "evidence/v08/ordinary-cold-111/bookshop-note-coherent-keyboard-edit.json",
+    "evidence/v08/ordinary-cold-111/photography-keyboard-edit.json"
+  ],
+  "implementations": [
+    {
+      "product": "stillwork",
+      "finding": "initial scope and Subject",
+      "baselineDeduction": 2,
+      "change": "New document in existing initial actions; Subject matches Name/Email input styling",
+      "evidence": [
+        "stillwork-B-final-entry.json",
+        "stillwork-B-entry-native-authoring.json"
+      ]
+    },
+    {
+      "product": "stillwork",
+      "finding": "existing-document linking",
+      "baselineDeduction": 1,
+      "change": "Existing native Link document moved into conversation toolbar",
+      "evidence": [
+        "link-summary.json",
+        "stillwork-final-link-summary.json",
+        "stillwork-B-final-link-native-comparison.json"
+      ]
+    },
+    {
+      "product": "stillwork",
+      "finding": "mobile Saved wording",
+      "baselineDeduction": 1,
+      "change": "Visible Saved in existing document toolbar",
+      "evidence": [
+        "matrix-summary.json"
+      ]
+    },
+    {
+      "product": "bookshop",
+      "finding": "admin/shopper hierarchy",
+      "baselineDeduction": 1,
+      "change": "Existing administration control moved to existing footer",
+      "evidence": [
+        "bookshop-B-initial.json",
+        "fresh-transfer-summary.json"
+      ]
+    },
+    {
+      "product": "bookshop",
+      "finding": "redundant save instruction",
+      "baselineDeduction": 1,
+      "change": "Pristine instruction hidden; actual dirty/save/error feedback retained",
+      "evidence": [
+        "matrix-summary.json",
+        "bookshop-B-keyboard-edit.json"
+      ]
+    },
+    {
+      "product": "photography",
+      "finding": "service hero",
+      "baselineDeduction": 1,
+      "change": "Existing licensed brand-studio photo/caption occupies main hero",
+      "evidence": [
+        "photography-B-initial.json",
+        "photography-B-offline-complete.json"
+      ]
+    },
+    {
+      "product": "photography",
+      "finding": "transfer wording",
+      "baselineDeduction": 1,
+      "change": "Visible 移轉 in existing native summary",
+      "evidence": [
+        "matrix-summary.json",
+        "fresh-transfer-summary.json"
+      ]
+    },
+    {
+      "product": "photography",
+      "finding": "mobile save wording",
+      "baselineDeduction": 1,
+      "change": "Visible 儲存 in existing action bar",
+      "evidence": [
+        "matrix-summary.json"
+      ]
+    },
+    {
+      "product": "photography",
+      "finding": "original chronology",
+      "baselineDeduction": 1,
+      "change": "Actual edits/save separated from unchanged native transfer",
+      "evidence": [
+        "photography-B-chronology.json",
+        "native-output-summary.json",
+        "fresh-transfer-summary.json",
+        "offline-summary.json"
+      ]
+    }
+  ],
+  "validation": {
+    "editorStates": 48,
+    "finalLinkStates": 8,
+    "viewports": [
+      [
+        1440,
+        960
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        568
+      ],
+      [
+        390,
+        480
+      ]
+    ],
+    "textModes": [
+      "normal",
+      "2x"
+    ],
+    "rootFontSize": "16px",
+    "rootZoom": "1",
+    "nativeNormalAutoLineHeight": "native unknown; ratio null; left unchanged",
+    "actualKeyboardABRuns": 6,
+    "wholeBrowserClosedOfflineRuns": 6,
+    "finalStillworkColdRerun": true,
+    "rawAllFieldComparisons": true,
+    "timestampNormalization": false,
+    "nativeTXTandEML": true,
+    "freshProfileImport": true,
+    "photographyHomeImages": 10,
+    "photographyCreditImages": 8,
+    "newDependencies": 0,
+    "newMediaFiles": 0,
+    "sourceReplayFiles": 16,
+    "javascriptSyntaxChecks": 9,
+    "staticCheckLog": "static-check.log",
+    "staticCheckHistoricalFrozenLinkObservations": 453,
+    "finalSourceCheck": "source-finalization.json"
+  },
+  "canonicalContext": "canonical-context.json",
+  "successorHeads": "successor-head-comparison.json",
+  "preservation": {
+    "oldFrozenSourcesExact": true,
+    "currentCanonicalHTMLExact": true,
+    "currentCanonicalUIWritten": false,
+    "shippingSkillWritten": false,
+    "gitBackendConfigEnvironmentChanged": false,
+    "shared19544Restarted": false,
+    "messagesOrEmailSent": false
+  },
+  "cleanup": "profile-cleanup.json",
+  "storage": "final-storage.json"
+}

@@ -1,0 +1,309 @@
+--- a/docs/studies/stillwork/refinement-45/demo/evolution.css
++++ b/docs/studies/stillwork/refinement-45/demo/evolution.css
+@@ -254,3 +254,20 @@
+  body.mode-after.direction-b.design-a #workspace{grid-column:2;grid-row:1;width:100%!important;margin-left:0!important;min-width:0}
+ }
+ 
++
++/* The first work surface offers both authoring objects in its existing heading. */
++.mode-after .entry-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px}
++.mode-after .entry-actions .btn{font-size:.875rem;line-height:1.5;white-space:normal;min-width:0}
++.mode-after.direction-b .entry-form .entry-subject input{font:400 1rem/1.7 Manrope,system-ui,sans-serif;border:1px solid #bba996;border-radius:3px;padding:10px 12px;background:#fffcf5}
++.mode-after .thread-top .link-document{min-height:44px;white-space:normal;font-size:.875rem;line-height:1.5;padding:8px 10px}
++@media(max-width:760px){
++ .mode-after .entry-heading{flex-wrap:wrap}
++ .mode-after .entry-heading h2{max-width:none}
++ .mode-after .entry-actions{margin-left:auto}
++ .mode-after.design-a .thread-top{padding-inline:8px!important;gap:4px}
++ .mode-after .thread-top .link-document{flex:0 1 auto;min-width:min-content;padding-inline:0}
++ .mode-after .thread-top .reply-jump{padding-inline:2px}
++ .mode-after.compact-document #save-note{flex:0 0 auto;width:auto;min-width:44px;padding-inline:10px}
++ .mode-after.compact-document #save-note .save-label{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:nowrap}
++ .mode-after.compact-document #save-note svg{display:none}
++}
+--- a/docs/studies/stillwork/refinement-45/demo/demo.js
++++ b/docs/studies/stillwork/refinement-45/demo/demo.js
+@@ -267,7 +267,7 @@
+ let conversationEntry=null;
+ function inbox() {
+   if(mode==='after'&&!state.tickets.length)return heading('Conversations','','','0 conversations')+
+-    '<section class="conversation-entry" aria-label="New conversation"><form id="inbox-start-form" class="entry-form"><div class="entry-heading"><h2>New conversation</h2><button class="btn primary" type="submit">Save</button></div><div class="entry-contact"><label>Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label></div><label class="entry-subject">Subject<input name="subject" placeholder="Conversation subject" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="entry-message">Message or call note<textarea name="body" rows="10" placeholder="Write the message…" required>'+esc(conversationEntry?.body||'')+'</textarea></label></form></section>';
++    '<section class="conversation-entry" aria-label="New conversation"><form id="inbox-start-form" class="entry-form"><div class="entry-heading"><h2>New conversation</h2><div class="entry-actions"><button class="btn" id="entry-new-document" type="button">New document</button><button class="btn primary" type="submit">Save</button></div></div><div class="entry-contact"><label>Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label></div><label class="entry-subject">Subject<input name="subject" placeholder="Conversation subject" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="entry-message">Message or call note<textarea name="body" rows="10" placeholder="Write the message…" required>'+esc(conversationEntry?.body||'')+'</textarea></label></form></section>';
+   const active=state.tickets.filter(t=>t.status!=='archived').length;
+   return heading('Conversations','Keep conversations and reply drafts together on this device.','<button class="btn before-control" id="show-archive">'+icon('archive')+'Archived</button>',active+(active===1?' conversation':' conversations'))+
+     banner('Your conversations, all in one place','Save conversations, prepare replies, and keep a record of your work.')+
+@@ -284,14 +284,14 @@
+   if(!t)return '<div class="empty"><strong>No conversation selected</strong></div>';
+   const status=t.status==='waiting'?'Waiting':t.status==='archived'?'Archived':'Open';
+   const reply=t.status==='archived'?'':'<form class="reply-box" id="reply-form"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Save reply '+icon('send')+'</button></div></form>';
+-  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to conversations">'+icon('arrow')+'</button>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>')+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">'+icon('more')+'</summary><div><button class="linked-document" id="new-linked-note" type="button">New document</button>'+linkedDocumentActions(t.id)+''+(state.notes.length?'<button id="link-existing-note" type="button">Link existing document…</button>':'')+'<button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="conversation-contact"><strong>'+esc(t.name)+'</strong>'+(t.email?'<a href="mailto:'+esc(t.email)+'">'+esc(t.email)+'</a>':'')+'</div><div class="thread-meta"><span class="tag '+t.status+'">'+status+'</span><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<div class="sent-message"><header><strong>Saved reply</strong><button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'">'+icon('download')+'Download</button></header><p>'+esc(r)+'</p></div>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
++  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to conversations">'+icon('arrow')+'</button>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>')+(state.notes.length?'<button class="btn link-document" id="link-existing-note" type="button">Link document</button>':'')+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">'+icon('more')+'</summary><div><button class="linked-document" id="new-linked-note" type="button">New document</button>'+linkedDocumentActions(t.id)+'<button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="conversation-contact"><strong>'+esc(t.name)+'</strong>'+(t.email?'<a href="mailto:'+esc(t.email)+'">'+esc(t.email)+'</a>':'')+'</div><div class="thread-meta"><span class="tag '+t.status+'">'+status+'</span><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<div class="sent-message"><header><strong>Saved reply</strong><button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'">'+icon('download')+'Download</button></header><p>'+esc(r)+'</p></div>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
+ }
+ function bindTicketList() {
+   $$('[data-ticket]').forEach(b=>b.addEventListener('click',()=>{selectedTicket=Number(b.dataset.ticket);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-inbox')?.focus();else $('[data-ticket="'+selectedTicket+'"]')?.focus({preventScroll:true});}));
+ }
+ function bindInbox() {
+   const start=$('#inbox-start-form');
+-  if(start){start.addEventListener('input',()=>{conversationEntry=Object.fromEntries(new FormData(start));});start.addEventListener('submit',saveConversation);return;}
++  if(start){start.addEventListener('input',()=>{conversationEntry=Object.fromEntries(new FormData(start));});start.addEventListener('submit',saveConversation);$('#entry-new-document').addEventListener('click',()=>newNote());return;}
+   bindTicketList();
+   $('#new-conversation').addEventListener('click',()=>openConversationForm());
+   $('#inbox-search').addEventListener('input',e=>{
+--- a/docs/studies/stillwork/refinement-45/demo/index.html
++++ b/docs/studies/stillwork/refinement-45/demo/index.html
+@@ -11,7 +11,7 @@
+ <link rel="stylesheet" href="../../refinement-40/demo/finish.css?v=35">
+ <link rel="stylesheet" href="../../refinement-40/demo/v08.css?v=35">
+ <link rel="stylesheet" href="../../refinement-40/demo/experience.css?v=75">
+-<script src="demo.js?v=90" defer></script>
++<script src="demo.js?v=116" defer></script>
+ <title>Stillwork — Local Conversations and Documents</title>
+ <meta name="description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/demo/">
+@@ -25,7 +25,7 @@
+ <meta name="twitter:title" content="Stillwork — Local Conversations and Documents">
+ <meta name="twitter:description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://susuky.github.io/productive-ui/demo/#page","name":"Stillwork — Local Conversations and Documents","description":"Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.","url":"https://susuky.github.io/productive-ui/demo/","inLanguage":"en","about":{"@id":"https://susuky.github.io/productive-ui/demo/#app","@type":"WebApplication","name":"Stillwork","url":"https://susuky.github.io/productive-ui/demo/"}}</script>
+-<link rel="stylesheet" href="evolution.css?v=109">
++<link rel="stylesheet" href="evolution.css?v=116c">
+ </head>
+ <body class="mode-after direction-b design-a">
+ <a class="skip-link" href="#workspace">Skip to workspace</a>
+--- a/docs/studies/stillwork/refinement-45/demo/sw.js
++++ b/docs/studies/stillwork/refinement-45/demo/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='stillwork-refinement-44-v1';
+-const ASSETS=['./','./index.html','./demo.js?v=90','./evolution.css?v=109','../../refinement-40/demo/demo.css','../../refinement-40/demo/finish.css?v=35','../../refinement-40/demo/v08.css?v=35','../../refinement-40/demo/experience.css?v=75','../../refinement-40/demo/stillwork-mark.svg','../../refinement-40/assets/fonts/manrope-latin.woff2'];
++const CACHE='stillwork-refinement-45-v3';
++const ASSETS=['./','./index.html','./demo.js?v=116','./evolution.css?v=116c','../../refinement-40/demo/demo.css','../../refinement-40/demo/finish.css?v=35','../../refinement-40/demo/v08.css?v=35','../../refinement-40/demo/experience.css?v=75','../../refinement-40/demo/stillwork-mark.svg','../../refinement-40/assets/fonts/manrope-latin.woff2'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}return r}).catch(async()=>{const c=await caches.open(CACHE);return await c.match(e.request)||e.request.mode==='navigate'&&await c.match('./index.html')}));});
+--- a/docs/studies/plain-brief-bookshop/refinement-8/evolution.css
++++ b/docs/studies/plain-brief-bookshop/refinement-8/evolution.css
+@@ -122,3 +122,9 @@
+  .cart-row>.remove-button{grid-column:2;grid-row:3;justify-self:end;align-self:end}
+ }
+ 
++
++/* Catalogue administration belongs to the existing footer, after the shopper's work. */
++.site-footer{align-items:center;flex-wrap:wrap}
++.site-footer .data-button{border:0;padding:8px 0;color:var(--muted);font:inherit;text-decoration:underline;text-underline-offset:4px}
++.site-footer .data-button svg{display:none}
++.draft-state[hidden]{display:none}
+--- a/docs/studies/plain-brief-bookshop/refinement-8/app.js
++++ b/docs/studies/plain-brief-bookshop/refinement-8/app.js
+@@ -31,7 +31,7 @@
+ function workspace(){return {...clone(db),draft:clone(draft),recordDrafts:clone(recordDrafts),bookDraft:clone(bookDraft)};}
+ function saveDrafts(){
+  const ok=commit(workspace(),{quiet:true});const el=$("#draftState");
+- if(el)el.textContent=ok?"草稿已留在這台電腦":"草稿尚未存入這台電腦；輸入仍保留在畫面中。";
++ if(el){el.hidden=false;el.textContent=ok?"草稿已留在這台電腦":"草稿尚未存入這台電腦；輸入仍保留在畫面中。";}
+  return ok;
+ }
+ function updateHeader(){
+@@ -204,7 +204,7 @@
+ function openRecordEditor(id){
+  const r=db.reservations.find(r=>r.id===id);if(!r)return;activeRecord=id;
+  const d=recordDrafts[id]||recordValues(r);
+- const body='<form id="recordEditForm" data-id="'+esc(id)+'"><div class="dialog-body"><p class="record-code" style="margin-bottom:20px">'+esc(r.code)+' · '+statusText[r.status]+'</p><div class="field"><label for="editName">讀者姓名</label><input id="editName" name="name" data-record-draft="name" value="'+esc(d.name)+'" required></div><div class="field"><label for="editContact">電話或 Email</label><input id="editContact" name="contact" data-record-draft="contact" value="'+esc(d.contact)+'" required></div><div class="field"><label for="editDate">取書日期</label><input id="editDate" name="pickupDate" data-record-draft="pickupDate" type="date" value="'+esc(d.pickupDate)+'" required></div><div class="field"><label for="editNotes">給書店的備註</label><textarea id="editNotes" name="notes" data-record-draft="notes" rows="8">'+esc(d.notes)+'</textarea><span id="draftState" class="draft-state">'+(recordDrafts[id]?"有未儲存修改":"修改後按「儲存修改」")+'</span></div></div>'+footer('<button type="button" class="text-button" data-action="discard-record" data-id="'+esc(id)+'">取消修改</button><button class="button primary" type="submit" id="recordSave">儲存修改</button>')+'</form>';
++ const body='<form id="recordEditForm" data-id="'+esc(id)+'"><div class="dialog-body"><p class="record-code" style="margin-bottom:20px">'+esc(r.code)+' · '+statusText[r.status]+'</p><div class="field"><label for="editName">讀者姓名</label><input id="editName" name="name" data-record-draft="name" value="'+esc(d.name)+'" required></div><div class="field"><label for="editContact">電話或 Email</label><input id="editContact" name="contact" data-record-draft="contact" value="'+esc(d.contact)+'" required></div><div class="field"><label for="editDate">取書日期</label><input id="editDate" name="pickupDate" data-record-draft="pickupDate" type="date" value="'+esc(d.pickupDate)+'" required></div><div class="field"><label for="editNotes">給書店的備註</label><textarea id="editNotes" name="notes" data-record-draft="notes" rows="8">'+esc(d.notes)+'</textarea><span id="draftState" class="draft-state" role="status"'+(recordDrafts[id]?'':' hidden')+'>'+(recordDrafts[id]?"有未儲存修改":"")+'</span></div></div>'+footer('<button type="button" class="text-button" data-action="discard-record" data-id="'+esc(id)+'">取消修改</button><button class="button primary" type="submit" id="recordSave">儲存修改</button>')+'</form>';
+  showDialog("edit-record","修改預留",body,"",{sheet:true,focus:"#editName"});
+ }
+ function saveRecord(form){
+--- a/docs/studies/plain-brief-bookshop/refinement-8/index.html
++++ b/docs/studies/plain-brief-bookshop/refinement-8/index.html
+@@ -12,7 +12,7 @@
+ <script src="owner-config.js" defer></script>
+ <script src="app.js" defer></script>
+ <link rel="stylesheet" href="../refinement-3/refinement.css">
+-<link rel="stylesheet" href="evolution.css?v=109b">
++<link rel="stylesheet" href="evolution.css?v=116">
+ </head>
+ <body>
+ <a class="skip-link" href="#main">跳到主要內容</a>
+@@ -20,12 +20,12 @@
+   <div class="header-inner">
+     <button class="brand" data-action="route" data-view="shelf" title="回到書架"><span class="brand-name">頁邊<span class="brand-mark" aria-hidden="true"></span></span><span class="brand-en">A NEIGHBOURHOOD BOOKSHOP</span></button>
+     <nav class="main-nav" aria-label="主要導覽"><button data-action="route" data-view="shelf" id="navShelf">逛書</button><button data-action="route" data-view="desk" id="navDesk">已預留</button></nav>
+-    <div class="header-actions"><button class="cart-button" data-action="cart" id="cartButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Zm3 0V6a4 4 0 0 1 8 0v2"/></svg><span>待預留</span><b id="cartCount">0</b></button><button class="data-button" data-action="data" aria-label="書目與資料" title="書目與資料"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 4v16M11 8h6M11 12h6"/></svg><span>書目管理</span></button></div>
++    <div class="header-actions"><button class="cart-button" data-action="cart" id="cartButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Zm3 0V6a4 4 0 0 1 8 0v2"/></svg><span>待預留</span><b id="cartCount">0</b></button></div>
+   </div>
+ </header>
+ <div id="storageNotice" class="storage-notice" role="alert" hidden></div>
+ <main id="main" tabindex="-1"></main>
+-<footer class="site-footer"><span id="shop-location">頁邊 · 一家街區裡的獨立書店</span><span>留一頁，給自己。</span></footer>
++<footer class="site-footer"><span id="shop-location">頁邊 · 一家街區裡的獨立書店</span><span>留一頁，給自己。</span><button class="data-button" data-action="data" aria-label="書目與資料" title="書目與資料"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 4v16M11 8h6M11 12h6"/></svg><span>書目管理</span></button></footer>
+ <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+ <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+ <noscript><p>請在瀏覽器啟用 JavaScript，開始逛書與預留。</p></noscript>
+--- a/docs/studies/plain-brief-bookshop/refinement-8/sw.js
++++ b/docs/studies/plain-brief-bookshop/refinement-8/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='yebian-refinement-7-v2';
+-const FILES=['./','./index.html','./app.js','./owner-config.js','./evolution.css?v=109b','../refinement-3/catalog.js','../refinement-3/styles.css','../refinement-3/refinement.css','../refinement-3/display.woff2'];
++const CACHE='yebian-refinement-8-v1';
++const FILES=['./','./index.html','./app.js','./owner-config.js','./evolution.css?v=116','../refinement-3/catalog.js','../refinement-3/styles.css','../refinement-3/refinement.css','../refinement-3/display.woff2'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(caches.open(CACHE).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)));});
+--- a/docs/studies/plain-brief-photography/refinement-11/evolution.css
++++ b/docs/studies/plain-brief-photography/refinement-11/evolution.css
+@@ -120,3 +120,13 @@
+ .owner-demo input[type=checkbox]{width:20px;height:20px;flex:none}
+ #studio-settings-form .button{min-height:44px;max-width:100%;white-space:normal}
+ 
++
++/* The portrait demonstrates the service; the adjacent street view keeps the local setting. */
++.hero .hero-photo img{object-position:20% 50%}
++.inquiry-heading .draft-menu>summary{width:auto;min-width:44px;height:auto;min-height:44px;line-height:1.5;padding:8px 10px}
++@media(max-width:600px){
++ .inquiry-heading .inquiry-actions #save-draft{width:auto;min-width:44px;padding:8px}
++ .inquiry-heading .save-label{display:inline}
++ .inquiry-heading #save-draft svg{display:none}
++ .inquiry-heading .draft-menu>summary{padding:8px;font-size:.875rem}
++}
+--- a/docs/studies/plain-brief-photography/refinement-11/app.js
++++ b/docs/studies/plain-brief-photography/refinement-11/app.js
+@@ -40,9 +40,11 @@
+ try{const stored=localStorage.getItem(KEY);if(stored)draft=cleanRecord(JSON.parse(stored));}catch(e){storageError=true;}
+ function hasContent(){return fields.some(k=>k!=='timing'&&draft[k])||draft.references.length>0;}
+ function timeString(date){return new Date(date).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false});}
+-function save(manual=false){
+- const next={...draft,updatedAt:new Date().toISOString()};
+- if(manual)next.savedAt=next.updatedAt;
++function save({manual=false,edited=true}={}){
++ const now=new Date().toISOString();
++ if(edited)draft.updatedAt=now;
++ const next={...draft};
++ if(manual)next.savedAt=now;
+  try{localStorage.setItem(KEY,JSON.stringify(next));draft=next;dirty=false;storageError=false;setSaveStatus(manual?'詢問草稿已保存':'草稿已自動保存');return true;}
+  catch(e){dirty=true;storageError=true;setSaveStatus();return false;}
+ }
+@@ -50,7 +52,7 @@
+  const status=$('save-status');
+  status.classList.toggle('error',storageError);
+  if(storageError)status.textContent='瀏覽器儲存失敗。內容仍保留，可重試儲存或下載草稿。';
+- else if(message)status.textContent=message+' · '+timeString(draft.updatedAt);
++ else if(message)status.textContent=message+(draft.updatedAt?' · '+timeString(draft.updatedAt):'');
+  else if(draft.updatedAt)status.textContent='已載入保存的草稿 · '+timeString(draft.updatedAt);
+  else status.textContent='尚未開始填寫';
+  $('draft-indicator').textContent=hasContent()?'●':'↗';
+@@ -98,7 +100,7 @@
+  const saveButton=event.target.closest('[data-save-photo]');
+  if(saveButton){togglePhoto(saveButton.dataset.savePhoto,saveButton);return;}
+  const choose=event.target.closest('[data-choose-service]');
+- if(choose){draft.service=choose.dataset.chooseService;save();populateForm();renderSummary();location.hash='inquiry';return;}
++ if(choose){const edited=draft.service!==choose.dataset.chooseService;draft.service=choose.dataset.chooseService;save({edited});populateForm();renderSummary();location.hash='inquiry';return;}
+ });
+ function viewerPhotos(){return photoOpener?.closest('.hero')?photos:filteredPhotos();}
+ function openPhoto(id,opener){
+@@ -120,8 +122,9 @@
+ $('save-photo').addEventListener('click',()=>togglePhoto(activePhoto));
+ $('use-photo').addEventListener('click',()=>{
+  const p=photos.find(v=>v.id===activePhoto);
++ const edited=!draft.references.includes(p.id)||draft.service!==p.category;
+  if(!draft.references.includes(p.id))draft.references.push(p.id);
+- draft.service=p.category;save();renderGallery();populateForm();renderSummary();
++ draft.service=p.category;save({edited});renderGallery();populateForm();renderSummary();
+  dialog.close();location.hash='inquiry';
+ });
+ $('import-button').addEventListener('click',()=>$('import-draft').click());
+@@ -168,18 +171,18 @@
+  const note=document.createElement('p');note.className='summary-note';note.textContent=draft.purpose||'想把照片用在哪裡？把用途寫下來，更容易決定適合的畫面。';host.append(note);
+  $('inquiry-text').value=inquiryText();requestAnimationFrame(fitBrief);
+ }
+-form.addEventListener('input',event=>{if(!fields.includes(event.target.name))return;draft[event.target.name]=event.target.value;dirty=true;syncTiming();save();renderSummary();fitBrief();});
+-form.addEventListener('change',event=>{if(!fields.includes(event.target.name))return;draft[event.target.name]=event.target.value;syncTiming();save();renderSummary();});
++form.addEventListener('input',event=>{if(!fields.includes(event.target.name)||draft[event.target.name]===event.target.value)return;draft[event.target.name]=event.target.value;dirty=true;syncTiming();save();renderSummary();fitBrief();});
++form.addEventListener('change',event=>{if(!fields.includes(event.target.name)||draft[event.target.name]===event.target.value)return;draft[event.target.name]=event.target.value;syncTiming();save();renderSummary();});
+ form.addEventListener('compositionstart',()=>composing=true);form.addEventListener('compositionend',()=>composing=false);
+ form.addEventListener('keydown',e=>{if(e.key==='Enter'&&(composing||e.isComposing))e.preventDefault();});
+-form.addEventListener('submit',event=>{event.preventDefault();if(composing)return;fields.forEach(k=>draft[k]=$(k).value);const saved=save(true);renderSummary();toast(saved?'詢問草稿已保存':'儲存失敗，可在移轉草稿下載完整內容。');});
++form.addEventListener('submit',event=>{event.preventDefault();if(composing)return;const edited=fields.some(k=>draft[k]!==$(k).value);fields.forEach(k=>draft[k]=$(k).value);const saved=save({manual:true,edited});renderSummary();toast(saved?'詢問草稿已保存':'儲存失敗，可在移轉草稿下載完整內容。');});
+ function draftFeedback(message,error=false){
+  const status=$('export-status');status.textContent=message;status.classList.toggle('error',error);
+  $('draft-menu').open=true;
+  return status;
+ }
+ $('download-draft').addEventListener('click',()=>{
+- const ok=save(true);const content=JSON.stringify(draft,null,2);const blob=new Blob([content],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='manri-inquiry-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
++ const ok=save({edited:false});const content=JSON.stringify(draft,null,2);const blob=new Blob([content],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='manri-inquiry-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  draftFeedback(ok?'已下載草稿，可在另一個裝置匯入。':'已下載目前的草稿；瀏覽器儲存失敗，下載檔保留全部內容。',!ok);
+ });
+ $('import-draft').addEventListener('change',async event=>{
+@@ -187,11 +190,11 @@
+  try{
+   const imported=cleanRecord(JSON.parse(await file.text()));
+   previousImport={...draft,references:[...draft.references]};draft=imported;
+-  const ok=save(true);populateForm();renderGallery();renderSummary();
++  const ok=save({edited:false});populateForm();renderGallery();renderSummary();
+   const status=draftFeedback(ok?'已匯入草稿。 ':'草稿已載入本頁，請下載保留。 ',!ok);
+   const undo=document.createElement('button');undo.type='button';undo.className='text-button';undo.textContent='復原匯入';
+   undo.addEventListener('click',()=>{
+-   draft=previousImport;previousImport=null;save(true);populateForm();renderGallery();renderSummary();
++   draft=previousImport;previousImport=null;save({edited:false});populateForm();renderGallery();renderSummary();
+    draftFeedback('已復原匯入。');$('import-button').focus();
+   });
+   status.append(undo);
+@@ -225,7 +228,7 @@
+  return ['To: '+draft.studio.email,'Subject: =?UTF-8?B?'+utf8Base64(inquirySubject())+'?=','X-Unsent: 1','MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+boundary+'"','','--'+boundary,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',base64Lines(inquiryText()),'--'+boundary,'Content-Type: application/json; charset=UTF-8','Content-Disposition: attachment; filename="manri-inquiry.json"','Content-Transfer-Encoding: base64','',base64Lines(JSON.stringify(draft,null,2)),'--'+boundary+'--',''].join('\r\n');
+ }
+ $('open-handoff').addEventListener('click',()=>{
+- save(true);handoffStatus('');$('share-inquiry').hidden=typeof navigator.share!=='function';
++ save({edited:false});handoffStatus('');$('share-inquiry').hidden=typeof navigator.share!=='function';
+  $('recipient-name').textContent=draft.studio.name+(draft.studio.demo?' · 示範工作室':'');recipient.textContent=draft.studio.email;
+  handoffDialog.showModal();document.body.classList.add('dialog-open');$('download-email').focus({preventScroll:true});
+ });
+@@ -268,8 +271,9 @@
+  event.preventDefault();const values=new FormData(event.target);
+  const name=String(values.get('name')).trim(),email=String(values.get('email')).trim();
+  if(!name||!email){$('studio-settings-status').textContent='請填妥工作室名稱與收件信箱。';return;}
++ const edited=draft.studio.name!==name||draft.studio.email!==email||draft.studio.demo!==values.has('demo');
+  draft.studio={...draft.studio,name,email,demo:values.has('demo')};
+- if(!save(true)){$('studio-settings-status').textContent='設定尚未儲存，請再試一次。';return;}
++ if(!save({manual:true,edited})){$('studio-settings-status').textContent='設定尚未儲存，請再試一次。';return;}
+  renderSummary();studioDialog.close();toast('工作室設定已儲存');
+ });
+ 
+--- a/docs/studies/plain-brief-photography/refinement-11/index.html
++++ b/docs/studies/plain-brief-photography/refinement-11/index.html
+@@ -6,8 +6,8 @@
+ <title>慢日 MANRI — 台南人像、家庭與個人品牌攝影</title>
+ <meta name="description" content="慢日是一個以台南為場景的獨立攝影概念品牌。看作品方向、比較人像與家庭及個人品牌方案，留下你的拍攝詢問草稿。">
+ <link rel="icon" href="../refinement-6/assets/favicon.svg" type="image/svg+xml">
+-<link rel="stylesheet" href="../refinement-6/style.css?v=refinement6b"><script src="owner-config.js" defer></script><script src="app.js?v=refinement10" defer></script><script src="offline.js" defer></script>
+-<link rel="stylesheet" href="evolution.css?v=109">
++<link rel="stylesheet" href="../refinement-6/style.css?v=refinement6b"><script src="owner-config.js" defer></script><script src="app.js?v=refinement11" defer></script><script src="offline.js" defer></script>
++<link rel="stylesheet" href="evolution.css?v=116">
+ </head>
+ <body>
+ <a class="skip-link" href="#main">跳至內容</a>
+@@ -21,7 +21,7 @@
+ <section class="hero" aria-labelledby="hero-title">
+ <div class="hero-copy"><p class="eyebrow">台南｜街巷・家・工作桌</p><h1 id="hero-title"><span class="hero-line">把日子，</span><span class="hero-line">留在<span class="place-name">台南。</span></span></h1><p class="hero-description">人像、家庭、個人品牌。<br>從騎樓的光，走到熟悉的工作桌。</p><a class="button primary" href="#work">看作品選輯 <span aria-hidden="true">↗</span></a>
+ <div class="hero-aside"><img src="../refinement-7/assets/tainan-shennong.jpg" width="1280" height="853" alt="早晨的台南神農街，老屋、盆栽與手繪燈籠沿著街道排列"><div><p>從熟悉的巷口，<br>走回自己的日常。</p><span class="script" lang="en">Just as you are.</span></div></div></div>
+-<figure class="hero-photo"><button class="image-opener" type="button" data-open-photo="tainan-alley" aria-label="查看拍攝方向：巷口的日常"><img src="../refinement-7/assets/tainan-alley.jpg" width="960" height="1280" alt="台南老巷裡，長輩坐在門口，媽媽抱著孩子沿巷子走來" fetchpriority="high"><span class="photo-open" aria-hidden="true">↗</span></button><figcaption>巷口的日常 · 台南</figcaption></figure>
++<figure class="hero-photo"><button class="image-opener" type="button" data-open-photo="brand-studio" aria-label="查看拍攝方向：你正在做的事"><img src="../refinement-6/assets/brand-studio.jpg" width="1400" height="933" alt="陶藝創作者坐在擺滿陶器的工作室中" fetchpriority="high"><span class="photo-open" aria-hidden="true">↗</span></button><figcaption>你正在做的事 · 個人品牌</figcaption></figure>
+ </section>
+ 
+ <section class="section works" id="work" aria-labelledby="work-title">
+@@ -50,7 +50,7 @@
+ <section class="closing"><p class="eyebrow">LET'S MAKE SOMETHING PERSONAL.</p><h2>你帶著日常，<br>我們留住光。</h2><a class="button light" href="#inquiry">整理我的拍攝需求 <span aria-hidden="true">↗</span></a></section>
+ </div>
+ <section id="inquiry-view" class="inquiry section" hidden aria-labelledby="inquiry-title">
+-<div class="inquiry-heading"><a class="inquiry-back" href="#work" aria-label="回作品選輯">←</a><h1 id="inquiry-title" tabindex="-1">拍攝詢問</h1><div class="inquiry-actions"><button type="submit" form="inquiry-form" id="save-draft" class="button secondary" aria-label="儲存草稿" aria-describedby="save-status" title="儲存草稿"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3h1ZM7 3v6h10V3M7 21v-8h10v8"/></svg><span class="save-label">儲存</span></button><button id="open-handoff" class="button primary" type="button" aria-label="寄送詢問">寄送<span class="send-context">詢問</span></button></div><details class="draft-menu" id="draft-menu"><summary aria-label="移轉草稿" title="移轉草稿"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v15m-4-4 4 4 4-4M17 21V6m-4 4 4-4 4 4"/></svg></summary><div class="draft-tools"><button type="button" id="download-draft" class="text-button">下載草稿 ↓</button><button type="button" id="import-button" class="text-button">匯入草稿 ↑</button><input type="file" id="import-draft" accept=".json,application/json" hidden><p id="export-status" role="status" aria-live="polite" aria-atomic="true"></p><p id="save-status" role="status" aria-live="polite">尚未開始填寫</p></div></details></div>
++<div class="inquiry-heading"><a class="inquiry-back" href="#work" aria-label="回作品選輯">←</a><h1 id="inquiry-title" tabindex="-1">拍攝詢問</h1><div class="inquiry-actions"><button type="submit" form="inquiry-form" id="save-draft" class="button secondary" aria-label="儲存草稿" aria-describedby="save-status" title="儲存草稿"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3h1ZM7 3v6h10V3M7 21v-8h10v8"/></svg><span class="save-label">儲存</span></button><button id="open-handoff" class="button primary" type="button" aria-label="寄送詢問">寄送<span class="send-context">詢問</span></button></div><details class="draft-menu" id="draft-menu"><summary aria-label="移轉草稿" title="移轉草稿"><span>移轉</span></summary><div class="draft-tools"><button type="button" id="download-draft" class="text-button">下載草稿 ↓</button><button type="button" id="import-button" class="text-button">匯入草稿 ↑</button><input type="file" id="import-draft" accept=".json,application/json" hidden><p id="export-status" role="status" aria-live="polite" aria-atomic="true"></p><p id="save-status" role="status" aria-live="polite">尚未開始填寫</p></div></details></div>
+ <div class="inquiry-layout"><form id="inquiry-form" autocomplete="on">
+ <fieldset><legend><span>01</span> 想怎麼拍</legend><div class="form-grid"><label>拍攝方案<select name="service" id="service"><option value="">先一起討論</option><option value="portrait">個人人像</option><option value="family">家庭日常</option><option value="brand">個人品牌</option></select></label><label>拍攝人數<input id="people" name="people" type="number" min="1" max="30" inputmode="numeric" placeholder="例如：3"></label><label id="month-field">希望月份<input id="month" name="month" type="month"></label><label id="date-field" hidden>指定日期<input id="date" name="date" type="date"></label><label>時間安排<select name="timing" id="timing"><option value="flexible">時間彈性</option><option value="weekday">平日較方便</option><option value="weekend">週末較方便</option><option value="fixed">指定日期</option></select></label><label class="span-two">拍攝地點<select name="location" id="location"><option value="">想一起討論</option><option value="outdoor">台南街巷／騎樓</option><option value="home">自己的家</option><option value="workplace">工作場域</option><option value="studio">租借攝影棚</option></select></label><label class="span-two">照片用途<input id="purpose" name="purpose" placeholder="例如：紀念一家三口、更新品牌網站" maxlength="200"></label></div></fieldset>
+ <fieldset><legend><span>02</span> 想留下的細節</legend><label>拍攝想法與需求<textarea id="notes" name="notes" rows="6" placeholder="喜歡的氛圍、想一起入鏡的人、需要協助的地方……" maxlength="5000"></textarea></label><div id="selected-refs" class="selected-refs"></div></fieldset>
+--- a/docs/studies/plain-brief-photography/refinement-11/sw.js
++++ b/docs/studies/plain-brief-photography/refinement-11/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='manri-refinement-10-v1';
+-const FILES=["./", "index.html", "credits.html", "owner-config.js", "app.js?v=refinement10", "offline.js", "evolution.css?v=109", "../refinement-6/style.css?v=refinement6b", "../refinement-7/assets/tainan-alley.jpg", "../refinement-7/assets/tainan-shennong.jpg", "../refinement-7/assets/ATTRIBUTION.json", "../refinement-7/assets/TAINAN-SOURCES.json", "../refinement-6/assets/favicon.svg", "../refinement-6/assets/portrait-sun.jpg", "../refinement-6/assets/portrait-smile.jpg", "../refinement-6/assets/family-breakfast.jpg", "../refinement-6/assets/family-kitchen.jpg", "../refinement-6/assets/brand-hands.jpg", "../refinement-6/assets/brand-studio.jpg", "../refinement-6/assets/noto-serif-tc-display.woff2", "../refinement-6/assets/cormorant-normal.woff2", "../refinement-6/assets/cormorant-italic.woff2", "../refinement-6/assets/OFL-NotoSerifTC.txt", "../refinement-6/assets/OFL-CormorantGaramond.txt"];
++const CACHE='manri-refinement-11-v1';
++const FILES=["./", "index.html", "credits.html", "owner-config.js", "app.js?v=refinement11", "offline.js", "evolution.css?v=116", "../refinement-6/style.css?v=refinement6b", "../refinement-7/assets/tainan-alley.jpg", "../refinement-7/assets/tainan-shennong.jpg", "../refinement-7/assets/ATTRIBUTION.json", "../refinement-7/assets/TAINAN-SOURCES.json", "../refinement-6/assets/favicon.svg", "../refinement-6/assets/portrait-sun.jpg", "../refinement-6/assets/portrait-smile.jpg", "../refinement-6/assets/family-breakfast.jpg", "../refinement-6/assets/family-kitchen.jpg", "../refinement-6/assets/brand-hands.jpg", "../refinement-6/assets/brand-studio.jpg", "../refinement-6/assets/noto-serif-tc-display.woff2", "../refinement-6/assets/cormorant-normal.woff2", "../refinement-6/assets/cormorant-italic.woff2", "../refinement-6/assets/OFL-NotoSerifTC.txt", "../refinement-6/assets/OFL-CormorantGaramond.txt"];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(caches.open(CACHE).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)));});

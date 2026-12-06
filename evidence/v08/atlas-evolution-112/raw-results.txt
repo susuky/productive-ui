@@ -1,0 +1,511 @@
+{"event": "ready", "time": "2026-12-06T20:20:39.585968+00:00"}
+BEGIN 01-baseline-runtime-and-import
+ROOT_USAGE_PERCENT 76
+ROOT_USAGE_PERCENT 76
+{"url": "http://127.0.0.1:24212/#/settings/data", "text": "跳至主要內容\nTraining Atlas\n今日\n訓練\n健康\n飲食與營養\n規劃與回顧\n資料與設定\n已同步\ne\nevolution112baseline\n資料與設定\n匯入與備份\n連接服務\n同步\n偏好與權限\n教練設定\n帶入你的紀錄\nWHOOP 與健康 CSV\n匯入營養紀錄\n匯入訓練紀錄\n\nTraining Atlas · Strength Level · Strong · Hevy · HeavySet · StrongLifts · FitNotes · StrengthLog · Fitbod · RepCount（欄位對應）\n\n選擇 CSV 檔案\n匯出訓練 CSV\n下載 Strength Level CSV\n完整備份\n建立備份\n更新備份清單\n自動備份與保留策略\n從完整備份還原\n\n選擇備份檔案並確認內容，還原到空白帳號。中斷後可選取相同檔案接續。\n\n選擇完整備份\n\n已還原 20 筆紀錄。\n\n還原詳情\nGoogle 雲端備份\n\nGoogle 雲端硬碟尚未設定。", "inputs": [{"tag": "INPUT", "type": "file", "placeholder": null, "name": null, "aria": "訓練 CSV", "value": "", "role": null}, {"tag": "INPUT", "type": "checkbox", "placeholder": null, "name": null, "aria": null, "value": "on", "role": null}, {"tag": "SELECT", "type": "select-one", "placeholder": null, "name": null, "aria": "頻率", "value": "daily", "role": null}, {"tag": "INPUT", "type": "time", "placeholder": null, "name": null, "aria": null, "value": "02:00", "role": null}, {"tag": "INPUT", "type": "text", "placeholder": null, "name": null, "aria": null, "value": "Asia/Taipei", "role": null}, {"tag": "SELECT", "type": "select-one", "placeholder": null, "name": null, "aria": "備份模式", "value": "incremental", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": null, "name": null, "aria": null, "value": "14", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": null, "name": null, "aria": null, "value": "90", "role": null}, {"tag": "INPUT", "type": "file", "placeholder": null, "name": null, "aria": null, "value": "", "role": null}]}
+END 01-baseline-runtime-and-import
+BEGIN 02-baseline-four-findings
+FIXTURE_SESSIONS [{'id': 'db058151-4b75-4421-9a33-2a7f2d4b8a26', 'name': '基礎力量 A · Squat / Press — cold107', 'length': 7574}, {'id': 'ddb67b58-abed-49b3-bd4a-3a27217e45d2', 'name': '下一堂 B · 完整動作與訓練節奏回顧 / Follow-through cold107', 'length': 4189}]
+BASELINE_HOME 三項力量
+次數估算 1RM →
+深蹲
+84.4kg
+12-07
+臥推
+—
+硬舉
+—
+SCREENSHOT /home/nvidia/ping/productive-ui/evidence/v08/atlas-evolution-112/02-baseline-home-actual-exercises.png
+TRAINING_BUTTONS ['已同步', 'eevolution112baseline', '']
+Traceback (most recent call last):
+  File "/home/nvidia/ping/productive-ui/docs/reviews/v08/atlas-evolution-112/ui-worker.py", line 49, in main
+    await _action()
+  File "<string>", line 17, in _action
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 18058, in click
+    await self._impl_obj.click(
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 165, in click
+    return await self._frame._click(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 594, in _click
+    await self._channel.send("click", self._timeout, locals_to_params(locals()))
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="查看已記錄").first
+
+FAILED 02-baseline-four-findings
+BEGIN 02b-inspect-training-state
+{"url": "http://127.0.0.1:24212/#/train?session=db058151-4b75-4421-9a33-2a7f2d4b8a26", "text": "跳至主要內容\nTraining Atlas\n今日\n訓練\n健康\n飲食與營養\n規劃與回顧\n資料與設定\n已同步\ne\nevolution112baseline\n基礎力量 A · Squat / Press — cold107\n\n2026-12-05 · 已記錄\n已存本機\n\n筆記\n槓鈴深蹲\n\n收合\n3 / 3\n組\n槓鈴\n\n組\t總重量 kg\t次數\tRPE\t\n更多操作\n\n\n1\n\t\n\t\n\t\n—\n10\n9.5\n9\n8.5\n8\n7.5\n7\n6.5\n6\n5.5\n5\n4.5\n4\n3.5\n3\n2.5\n2\n1.5\n1\n\t\n\n\n2\n\t\n\t\n\t\n—\n10\n9.5\n9\n8.5\n8\n7.5\n7\n6.5\n6\n5.5\n5\n4.5\n4\n3.5\n3\n2.5\n2\n1.5\n1\n\t\n\n\n3\n\t\n\t\n\t\n—\n10\n9.5\n9\n8.5\n8\n7.5\n7\n6.5\n6\n5.5\n5\n4.5\n4\n3.5\n3\n2.5\n2\n1.5\n1\n\t\n休息\nRPE 配重 1RM\n87 kg\n新增組\n槓鈴肩推\n\n收合\n2 / 2\n組\n槓鈴\n\n組\t總重量 kg\t次數\tRPE\t\n更多操作\n\n\n1\n\t\n\t\n\t\n—\n10\n9.5\n9\n8.5\n8\n7.5\n7\n6.5\n6\n5.5\n5\n4.5\n4\n3.5\n3\n2.5\n2\n1.5\n1\n\t\n\n\n2\n\t\n\t\n\t\n—\n10\n9.5\n9\n8.5\n8\n7.5\n7\n6.5\n6\n5.5\n5\n4.5\n4\n3.5\n3\n2.5\n2\n1.5\n1\n\t\n休息\nRPE 配重 1RM\n43.45 kg\n新增組\n新增動作", "inputs": [{"tag": "INPUT", "type": "text", "placeholder": "—", "name": "weight", "aria": "第 1 組總重量 kg", "value": "60", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": "—", "name": "reps", "aria": "第 1 組次數", "value": "8", "role": null}, {"tag": "SELECT", "type": "select-one", "placeholder": null, "name": "effort", "aria": "第 1 組 RPE", "value": "6", "role": null}, {"tag": "INPUT", "type": "text", "placeholder": "—", "name": "weight", "aria": "第 2 組總重量 kg", "value": "70", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": "—", "name": "reps", "aria": "第 2 組次數", "value": "6", "role": null}, {"tag": "SELECT", "type": "select-one", "placeholder": null, "name": "effort", "aria": "第 2 組 RPE", "value": "7.5", "role": null}, {"tag": "INPUT", "type": "text", "placeholder": "—", "name": "weight", "aria": "第 3 組總重量 kg", "value": "72.5", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": "—", "name": "reps", "aria": "第 3 組次數", "value": "5", "role": null}, {"tag": "SELECT", "type": "select-one", "placeholder": null, "name": "effort", "aria": "第 3 組 RPE", "value": "8.5", "role": null}, {"tag": "SELECT", "type": "select-one", "placeholder": null, "name": null, "aria": "重量單位", "value": "kg", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": null, "name": "weight", "aria": null, "value": "72.5", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": null, "name": "reps", "aria": null, "value": "5", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": null, "name": "rpe", "aria": null, "value": "8.5", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": "87", "name": "reference", "aria": null, "value": "", "role": null}, {"tag": "SELECT", "type": "select-one", "placeholder": null, "name": "method", "aria": null, "value": "rpe", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": null, "name": "reps", "aria": null, "value": "5", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": null, "name": "rpe", "aria": null, "value": "8", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": null, "name": "increment", "aria": null, "value": "2.5", "role": null}, {"tag": "INPUT", "type": "text", "placeholder": "—", "name": "weight", "aria": "第 1 組總重量 kg", "value": "30", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": "—", "name": "reps", "aria": "第 1 組次數", "value": "8", "role": null}, {"tag": "SELECT", "type": "select-one", "placeholder": null, "name": "effort", "aria": "第 1 組 RPE", "value": "6.5", "role": null}, {"tag": "INPUT", "type": "text", "placeholder": "—", "name": "weight", "aria": "第 2 組總重量 kg", "value": "35", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": "—", "name": "reps", "aria": "第 2 組次數", "value": "6", "role": null}, {"tag": "SELECT", "type": "select-one", "placeholder": null, "name": "effort", "aria": "第 2 組 RPE", "value": "8", "role": null}, {"tag": "SELECT", "type": "select-one", "placeholder": null, "name": null, "aria": "重量單位", "value": "kg", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": null, "name": "weight", "aria": null, "value": "35", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": null, "name": "reps", "aria": null, "value": "6", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": null, "name": "rpe", "aria": null, "value": "8", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": "43.45", "name": "reference", "aria": null, "value": "", "role": null}, {"tag": "SELECT", "type": "select-one", "placeholder": null, "name": "method", "aria": null, "value": "rpe", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": null, "name": "reps", "aria": null, "value": "5", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": null, "name": "rpe", "aria": null, "value": "8", "role": null}, {"tag": "INPUT", "type": "number", "placeholder": null, "name": "increment", "aria": null, "value": "2.5", "role": null}]}
+BUTTON_NAMES [{'text': '已同步', 'name': '已同步'}, {'text': 'e\nevolution112baseline', 'name': None}, {'text': '', 'name': '返回列表'}, {'text': '筆記', 'name': '當日筆記'}, {'text': '', 'name': '更多操作'}, {'text': '槓鈴深蹲', 'name': '分析 槓鈴深蹲'}, {'text': '收合\n3 / 3\n組', 'name': '收合已記錄 3 / 3 組'}, {'text': '', 'name': '調整 槓鈴深蹲 順序'}, {'text': '1', 'name': '調整第 1 組順序'}, {'text': '', 'name': '編輯第 1 組'}, {'text': '2', 'name': '調整第 2 組順序'}, {'text': '', 'name': '編輯第 2 組'}, {'text': '3', 'name': '調整第 3 組順序'}, {'text': '', 'name': '編輯第 3 組'}, {'text': '休息', 'name': None}, {'text': '新增組', 'name': None}, {'text': '槓鈴肩推', 'name': '分析 槓鈴肩推'}, {'text': '收合\n2 / 2\n組', 'name': '收合已記錄 2 / 2 組'}, {'text': '', 'name': '調整 槓鈴肩推 順序'}, {'text': '1', 'name': '調整第 1 組順序'}, {'text': '', 'name': '編輯第 1 組'}, {'text': '2', 'name': '調整第 2 組順序'}, {'text': '', 'name': '編輯第 2 組'}, {'text': '休息', 'name': None}, {'text': '新增組', 'name': None}, {'text': '新增動作', 'name': None}, {'text': '', 'name': '開啟教練'}]
+END 02b-inspect-training-state
+BEGIN 02c-baseline-headings-template-note
+BASELINE_HEADERS [{'text': '組', 'font': '12px', 'line': '19.2px'}, {'text': '總重量 kg', 'font': '12px', 'line': '19.2px'}, {'text': '次數', 'font': '12px', 'line': '19.2px'}, {'text': 'RPE', 'font': '12px', 'line': '19.2px'}, {'text': '更多操作', 'font': '12px', 'line': '19.2px'}, {'text': '組', 'font': '12px', 'line': '19.2px'}, {'text': '總重量 kg', 'font': '12px', 'line': '19.2px'}, {'text': '次數', 'font': '12px', 'line': '19.2px'}, {'text': 'RPE', 'font': '12px', 'line': '19.2px'}, {'text': '更多操作', 'font': '12px', 'line': '19.2px'}]
+SCREENSHOT /home/nvidia/ping/productive-ui/evidence/v08/atlas-evolution-112/02-baseline-set-headings.png
+BASELINE_FIRST_TEMPLATE_LABEL 儲存新版本
+Traceback (most recent call last):
+  File "/home/nvidia/ping/productive-ui/docs/reviews/v08/atlas-evolution-112/ui-worker.py", line 49, in main
+    await _action()
+  File "<string>", line 13, in _action
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 20672, in wait_for
+    await self._impl_obj.wait_for(timeout=to_milliseconds(timeout), state=state)
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 752, in wait_for
+    await self._frame.wait_for_selector(
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 395, in wait_for_selector
+    await self._channel.send(
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Locator.wait_for: Error: strict mode violation: locator(".plan-form-actions") resolved to 2 elements:
+    1) <div class="form-actions plan-form-actions">…</div> aka get_by_text("已選 0 個動作取消加入 0 個動作")
+    2) <div class="form-actions plan-form-actions">…</div> aka get_by_text("關閉捨棄草稿儲存中…")
+
+Call log:
+  - waiting for locator(".plan-form-actions") to be hidden
+
+FAILED 02c-baseline-headings-template-note
+BEGIN 03-baseline-save-timing
+BASELINE_CLICK_RELOAD {'equal': False, 'reverted': True, 'events': [{'label': 'baseline-click-reload', 'event': 'submit', 'time': 236035.39999997616, 'editor': True, 'busy': 'false', 'button': '儲存'}, {'label': 'baseline-click-reload', 'event': 'mutation', 'time': 236038.29999995232, 'editor': True, 'busy': 'true', 'button': '儲存中…'}]}
+BASELINE_CLOSE_RELOAD {'equal': True, 'events': [{'label': 'baseline-close-reload', 'event': 'submit', 'time': 2512.900000035763, 'editor': True, 'busy': 'false', 'button': '儲存'}, {'label': 'baseline-close-reload', 'event': 'mutation', 'time': 2514.600000023842, 'editor': True, 'busy': 'true', 'button': '儲存中…'}, {'label': 'baseline-close-reload', 'event': 'mutation', 'time': 2738.5, 'editor': False, 'busy': None, 'button': None}]}
+BASELINE_RUNTIME_STOPPED 0
+END 03-baseline-save-timing
+BEGIN 04-apply-build-candidate
+{"changedFiles": ["apps/web/src/components/WorkoutForm.tsx", "apps/web/src/components/SetLogger.css", "apps/web/src/components/OverviewStrength.tsx", "apps/web/src/components/TodayOverview.tsx", "apps/web/src/pages/Overview.css", "apps/web/src/pages/Plans.tsx", "apps/web/src/components/AthleteProgress.tsx"], "patchLines": 219, "actualPreimagesMatch": true}
+
+
+apply-candidate.py EXIT 0
+{"time": "2026-12-06T20:26:42.980020+00:00", "rootUsagePercent": 76, "checks": [{"name": "typecheck", "exitCode": 0, "seconds": 11.732}, {"name": "build", "exitCode": 0, "seconds": 8.496}], "passed": true, "dist": "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-112/dist-frozen", "sharedMedia": true}
+
+
+build-candidate.py EXIT 0
+END 04-apply-build-candidate
+BEGIN 05-candidate-native-import
+ROOT_USAGE_PERCENT 76
+Traceback (most recent call last):
+  File "/home/nvidia/ping/productive-ui/docs/reviews/v08/atlas-evolution-112/ui-worker.py", line 49, in main
+    await _action()
+  File "<string>", line 33, in _action
+  File "<string>", line 12, in start_runtime
+NameError: name 'subprocess' is not defined. Did you forget to import 'subprocess'
+FAILED 05-candidate-native-import
+BEGIN 05b-candidate-import-after-worker-import
+ROOT_USAGE_PERCENT 76
+ROOT_USAGE_PERCENT 76
+NATIVE_IMPORT_UI 20 /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-107/native-source.atlas
+CANDIDATE_HOME 動作進展
+查看全部 →
+槓鈴深蹲
+84.4kg
+估算 1RM
+前次 81.6 kg
+12-07
+槓鈴肩推
+42.2kg
+估算 1RM
+前次 40.6 kg
+12-07
+SCREENSHOT /home/nvidia/ping/productive-ui/evidence/v08/atlas-evolution-112/05-candidate-home-actual-exercises.png
+CANDIDATE_HEADERS [{'text': '組', 'font': '14px', 'line': '21px'}, {'text': '總重量 kg', 'font': '14px', 'line': '21px'}, {'text': '次數', 'font': '14px', 'line': '21px'}, {'text': 'RPE', 'font': '14px', 'line': '21px'}, {'text': '更多操作', 'font': '14px', 'line': '21px'}, {'text': '組', 'font': '14px', 'line': '21px'}, {'text': '總重量 kg', 'font': '14px', 'line': '21px'}, {'text': '次數', 'font': '14px', 'line': '21px'}, {'text': 'RPE', 'font': '14px', 'line': '21px'}, {'text': '更多操作', 'font': '14px', 'line': '21px'}]
+SCREENSHOT /home/nvidia/ping/productive-ui/evidence/v08/atlas-evolution-112/05-candidate-set-headings.png
+CANDIDATE_ORIGINAL_NOTE_EXACT True
+END 05b-candidate-import-after-worker-import
+BEGIN 06-candidate-note-undo-and-rapid-save
+NATIVE_UNDO_REDO True True
+CANDIDATE_CLICK_RELOAD {'attempt': 1, 'equal': True, 'events': [{'label': 'candidate-click-reload-1', 'event': 'submit', 'time': 55525.19999998808, 'editor': True, 'busy': 'false', 'button': '儲存'}, {'label': 'candidate-click-reload-1', 'event': 'mutation', 'time': 55526.69999998808, 'editor': True, 'busy': 'true', 'button': '儲存中…'}]}
+CANDIDATE_CLICK_RELOAD {'attempt': 2, 'equal': True, 'events': [{'label': 'candidate-click-reload-2', 'event': 'submit', 'time': 1233, 'editor': True, 'busy': 'false', 'button': '儲存'}, {'label': 'candidate-click-reload-2', 'event': 'mutation', 'time': 1234.699999988079, 'editor': True, 'busy': 'true', 'button': '儲存中…'}]}
+CANDIDATE_CLOSE_RELOAD {'equal': True, 'events': [{'label': 'candidate-close-reload', 'event': 'submit', 'time': 1167.2999999523163, 'editor': True, 'busy': 'false', 'button': '儲存'}, {'label': 'candidate-close-reload', 'event': 'mutation', 'time': 1168.5999999642372, 'editor': True, 'busy': 'true', 'button': '儲存中…'}, {'label': 'candidate-close-reload', 'event': 'mutation', 'time': 1333, 'editor': False, 'busy': None, 'button': None}]}
+SCREENSHOT /home/nvidia/ping/productive-ui/evidence/v08/atlas-evolution-112/06-note-retained-after-rapid-reload.png
+END 06-candidate-note-undo-and-rapid-save
+BEGIN 07-template-and-export-route
+CANDIDATE_FIRST_TEMPLATE_LABEL 建立模板
+TEMPLATE_CREATED_FROM_NATIVE_UI True
+EXPORT_REPLAY {"id": "31-native-backup", "code": "await page.get_by_role('button',name='建立備份',exact=True).click()\nawait page.wait_for_timeout(500)\nawait snap()"}
+EXPORT_REPLAY {"id": "33-download-native-backup", "code": "async with page.expect_download() as d:\n await page.get_by_role('button',name='下載',exact=True).click()\ndownload=await d.value\ns['export_path']=str(EVID/('native-source'+Path(download.suggested_filename).suffix))\nawait download.save_as(s['export_path'])\nprint('NATIVE_EXPORT',download.suggested_filename,s['export_path'],Path(s['export_path']).stat().st_size)\nimport zipfile\nif zipfile.is_zipfile(s['export_path']):\n with zipfile.ZipFile(s['export_path']) as z:\n  print('ARCHIVE_MEMBERS',z.namelist())\n  for info in z.infolist():\n   if info.filename.endswith('.json'):\n    obj=json.loads(z.read(info.filename));print('JSON_MEMBER',info.filename,type(obj).__name__,list(obj)[:30] if isinstance(obj,dict) else len(obj))\nelse:\n obj=json.loads(Path(s['export_path']).read_text());print('JSON_KEYS',list(obj)[:30])\nawait page.get_by_text('從完整備份還原',exact=True).click()\nawait snap()"}
+EXPORT_REPLAY {"id": "42-restore-details-and-data-ui", "code": "await page.get_by_text('還原詳情',exact=True).click()\nprint('RESTORE_DETAILS',await page.locator('body').inner_text())\nawait page.get_by_role('link',name='訓練',exact=True).click()\nawait page.get_by_text('基礎力量 A · Squat / Press — cold107',exact=True).click()\nawait page.get_by_role('button',name='當日筆記',exact=True).click()\nprint('IMPORTED_NOTE1_FULL_EQUAL',await page.locator('textarea[name=note]').input_value()==s['note1_current'])\nawait page.keyboard.press('Escape')\nawait page.get_by_role('button',name='返回列表',exact=True).click()\nawait page.get_by_text('下一堂 B · 完整動作與訓練節奏回顧 / Follow-through cold107',exact=True).click()\nawait page.get_by_role('button',name='當日筆記',exact=True).click()\nprint('IMPORTED_NOTE2_FULL_EQUAL',await page.locator('textarea[name=note]').input_value()==s['note2'])\nawait page.keyboard.press('Escape')\nawait page.get_by_role('link',name='資料與設定',exact=True).click()\nawait page.get_by_role('button',name='建立備份',exact=True).click()\nawait snap()"}
+EXPORT_REPLAY {"id": "43-inspect-record-shapes-and-download-restored", "code": "for kind in ['sessions','blocks','sets','plans','plan_versions']:\n r=next(x['value'] for x in s['source_rows'] if x.get('value',{}).get('kind')==kind)\n summary={k:({'length':len(v),'start':v[:70]} if isinstance(v,str) and len(v)>160 else v) for k,v in r['data'].items()}\n print('SOURCE_RECORD_SHAPE',kind,json.dumps(summary,ensure_ascii=False))\nawait page.get_by_role('button',name='更新備份清單',exact=True).click()\nawait page.get_by_role('button',name='下載',exact=True).wait_for(timeout=15000)\nasync with page.expect_download() as d:await page.get_by_role('button',name='下載',exact=True).click()\ndownload=await d.value\ns['restored_export_path']=str(EVID/'native-restored.atlas')\nawait download.save_as(s['restored_export_path'])\nprint('RESTORED_NATIVE_EXPORT',Path(s['restored_export_path']).stat().st_size)\nawait shot('43-restored-native-backup.png')"}
+END 07-template-and-export-route
+BEGIN 08-training-four-sizes-normal-text2
+{"probe": "training-headings-and-controls", "size": [1440, 960], "text_scale": 1, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 1425, "text_nodes": 76, "font_ratios": [1], "numeric_line_ratios": [1], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 340.5, "y": 272.96875, "width": 402, "height": 44}, "in_view": true, "hit": true, "hit_tag": "INPUT", "hit_name": "第 1 組總重量 kg", "font": "16px", "line": "25.6px", "label": "weight", "state": "training", "viewport": {"width": 1440, "height": 960}}
+{"rect": {"x": 1160.5, "y": 272.96875, "width": 72, "height": 44}, "in_view": true, "hit": false, "hit_tag": "DIV", "hit_name": "訓練摘要恢復活動與心率飲食分享場次圖片與影片複製這次訓練保存為模板查看課表休息倒數刪除訓練", "font": "16px", "line": "normal", "label": "RPE", "state": "training", "viewport": {"width": 1440, "height": 960}}
+{"rect": {"x": 1162.484375, "y": 83.1875, "width": 66.015625, "height": 44}, "in_view": true, "hit": true, "hit_tag": "SPAN", "hit_name": "筆記", "font": "13px", "line": "18.2px", "label": "note", "state": "training", "viewport": {"width": 1440, "height": 960}}
+{"rect": {"x": 288.5, "y": 815.75, "width": 120, "height": 48}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "新增動作", "font": "14px", "line": "19.6px", "label": "add-exercise", "state": "training", "viewport": {"width": 1440, "height": 960}}
+SCREENSHOT /home/nvidia/ping/productive-ui/evidence/v08/atlas-evolution-112/08-training-1440x960-text1.png
+{"probe": "training-headings-and-controls", "size": [1440, 960], "text_scale": 2, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 1425, "text_nodes": 76, "font_ratios": [2], "numeric_line_ratios": [2], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 340.5, "y": 457.984375, "width": 372, "height": 65.203125}, "in_view": true, "hit": true, "hit_tag": "INPUT", "hit_name": "第 1 組總重量 kg", "font": "32px", "line": "51.2px", "label": "weight", "state": "training", "viewport": {"width": 1440, "height": 960}}
+{"rect": {"x": 1100.5, "y": 461.078125, "width": 132, "height": 59}, "in_view": true, "hit": false, "hit_tag": "BUTTON", "hit_name": "場次圖片與影片", "font": "32px", "line": "normal", "label": "RPE", "state": "training", "viewport": {"width": 1440, "height": 960}}
+{"rect": {"x": 1136.484375, "y": 205.59375, "width": 92.015625, "height": 54.40625}, "in_view": true, "hit": true, "hit_tag": "SPAN", "hit_name": "筆記", "font": "13px", "line": "18.2px", "label": "note", "state": "training", "viewport": {"width": 1440, "height": 960}}
+{"rect": {"x": 288.5, "y": 802.984375, "width": 176.015625, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "新增動作", "font": "28px", "line": "39.2px", "label": "add-exercise", "state": "training", "viewport": {"width": 1440, "height": 960}}
+{"probe": "training-headings-and-controls", "size": [390, 844], "text_scale": 1, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 375, "text_nodes": 77, "font_ratios": [1], "numeric_line_ratios": [1], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 66.25, "y": 315.390625, "width": 77.09375, "height": 44}, "in_view": true, "hit": false, "hit_tag": "DIV", "hit_name": "訓練摘要恢復活動與心率飲食分享場次圖片與影片複製這次訓練保存為模板查看課表休息倒數刪除訓練", "font": "16px", "line": "25.6px", "label": "weight", "state": "training", "viewport": {"width": 390, "height": 844}}
+{"rect": {"x": 221.796875, "y": 315.390625, "width": 87.953125, "height": 44}, "in_view": true, "hit": false, "hit_tag": "DIV", "hit_name": "訓練摘要恢復活動與心率飲食分享場次圖片與影片複製這次訓練保存為模板查看課表休息倒數刪除訓練", "font": "16px", "line": "normal", "label": "RPE", "state": "training", "viewport": {"width": 390, "height": 844}}
+{"rect": {"x": 244.984375, "y": 180, "width": 62.015625, "height": 44}, "in_view": true, "hit": true, "hit_tag": "SPAN", "hit_name": "筆記", "font": "13px", "line": "18.2px", "label": "note", "state": "training", "viewport": {"width": 390, "height": 844}}
+{"rect": {"x": 16, "y": 536.359375, "width": 343, "height": 48}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "新增動作", "font": "14px", "line": "19.6px", "label": "add-exercise", "state": "training", "viewport": {"width": 390, "height": 844}}
+{"probe": "training-headings-and-controls", "size": [390, 844], "text_scale": 2, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 375, "text_nodes": 77, "font_ratios": [2], "numeric_line_ratios": [2], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 66.25, "y": 394.21875, "width": 92.9375, "height": 65.203125}, "in_view": true, "hit": false, "hit_tag": "DIV", "hit_name": "訓練摘要恢復活動與心率飲食分享場次圖片與影片複製這次訓練保存為模板查看課表休息倒數刪除訓練", "font": "32px", "line": "51.2px", "label": "weight", "state": "training", "viewport": {"width": 390, "height": 844}}
+{"rect": {"x": 244.34375, "y": 400.421875, "width": 114.65625, "height": 59}, "in_view": true, "hit": false, "hit_tag": "DIV", "hit_name": "訓練摘要恢復活動與心率飲食分享場次圖片與影片複製這次訓練保存為模板查看課表休息倒數刪除訓練", "font": "32px", "line": "normal", "label": "RPE", "state": "training", "viewport": {"width": 390, "height": 844}}
+{"rect": {"x": 218.984375, "y": 194.234375, "width": 88.015625, "height": 44}, "in_view": true, "hit": true, "hit_tag": "SPAN", "hit_name": "筆記", "font": "13px", "line": "18.2px", "label": "note", "state": "training", "viewport": {"width": 390, "height": 844}}
+{"rect": {"x": 16, "y": 522.40625, "width": 343, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "新增動作", "font": "28px", "line": "39.2px", "label": "add-exercise", "state": "training", "viewport": {"width": 390, "height": 844}}
+{"probe": "training-headings-and-controls", "size": [320, 568], "text_scale": 1, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 305, "text_nodes": 77, "font_ratios": [1], "numeric_line_ratios": [1], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 66.25, "y": 287.390625, "width": 53.75, "height": 44}, "in_view": true, "hit": false, "hit_tag": "A", "hit_name": "活動與心率", "font": "16px", "line": "25.6px", "label": "weight", "state": "training", "viewport": {"width": 320, "height": 568}}
+{"rect": {"x": 175.125, "y": 287.390625, "width": 64.625, "height": 44}, "in_view": true, "hit": false, "hit_tag": "NAV", "hit_name": "當日紀錄", "font": "16px", "line": "normal", "label": "RPE", "state": "training", "viewport": {"width": 320, "height": 568}}
+{"rect": {"x": 174.984375, "y": 176, "width": 62.015625, "height": 44}, "in_view": true, "hit": true, "hit_tag": "SPAN", "hit_name": "筆記", "font": "13px", "line": "18.2px", "label": "note", "state": "training", "viewport": {"width": 320, "height": 568}}
+{"rect": {"x": 16, "y": 260.359375, "width": 273, "height": 48}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "新增動作", "font": "14px", "line": "19.6px", "label": "add-exercise", "state": "training", "viewport": {"width": 320, "height": 568}}
+{"probe": "training-headings-and-controls", "size": [320, 568], "text_scale": 2, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 305, "text_nodes": 77, "font_ratios": [2], "numeric_line_ratios": [2], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 66.25, "y": 365.4375, "width": 117.890625, "height": 65.203125}, "in_view": true, "hit": false, "hit_tag": "BUTTON", "hit_name": "分享", "font": "32px", "line": "51.2px", "label": "weight", "state": "training", "viewport": {"width": 320, "height": 568}}
+{"rect": {"x": 16, "y": 475.484375, "width": 223.75, "height": 59}, "in_view": true, "hit": false, "hit_tag": "A", "hit_name": "健康", "font": "32px", "line": "normal", "label": "RPE", "state": "training", "viewport": {"width": 320, "height": 568}}
+{"rect": {"x": 148.984375, "y": 206.640625, "width": 88.015625, "height": 44}, "in_view": true, "hit": true, "hit_tag": "SPAN", "hit_name": "筆記", "font": "13px", "line": "18.2px", "label": "note", "state": "training", "viewport": {"width": 320, "height": 568}}
+{"rect": {"x": 16, "y": 253.4375, "width": 273, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "新增動作", "font": "28px", "line": "39.2px", "label": "add-exercise", "state": "training", "viewport": {"width": 320, "height": 568}}
+SCREENSHOT /home/nvidia/ping/productive-ui/evidence/v08/atlas-evolution-112/08-training-320x568-text2.png
+{"probe": "training-headings-and-controls", "size": [390, 480], "text_scale": 1, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 375, "text_nodes": 77, "font_ratios": [1], "numeric_line_ratios": [1], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 66.25, "y": 279.390625, "width": 77.09375, "height": 44}, "in_view": true, "hit": false, "hit_tag": "A", "hit_name": "活動與心率", "font": "16px", "line": "25.6px", "label": "weight", "state": "training", "viewport": {"width": 390, "height": 480}}
+{"rect": {"x": 221.796875, "y": 279.390625, "width": 87.953125, "height": 44}, "in_view": true, "hit": false, "hit_tag": "NAV", "hit_name": "當日紀錄", "font": "16px", "line": "normal", "label": "RPE", "state": "training", "viewport": {"width": 390, "height": 480}}
+{"rect": {"x": 244.984375, "y": 172, "width": 62.015625, "height": 44}, "in_view": true, "hit": true, "hit_tag": "SPAN", "hit_name": "筆記", "font": "13px", "line": "18.2px", "label": "note", "state": "training", "viewport": {"width": 390, "height": 480}}
+{"rect": {"x": 16, "y": 216.359375, "width": 343, "height": 48}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "新增動作", "font": "14px", "line": "19.6px", "label": "add-exercise", "state": "training", "viewport": {"width": 390, "height": 480}}
+{"probe": "training-headings-and-controls", "size": [390, 480], "text_scale": 2, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 375, "text_nodes": 77, "font_ratios": [2], "numeric_line_ratios": [2], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 66.25, "y": 343.984375, "width": 92.9375, "height": 65.203125}, "in_view": true, "hit": false, "hit_tag": "BUTTON", "hit_name": "分享", "font": "32px", "line": "51.2px", "label": "weight", "state": "training", "viewport": {"width": 390, "height": 480}}
+{"rect": {"x": 244.34375, "y": 350.1875, "width": 114.65625, "height": 59}, "in_view": true, "hit": false, "hit_tag": "BUTTON", "hit_name": "分享", "font": "32px", "line": "normal", "label": "RPE", "state": "training", "viewport": {"width": 390, "height": 480}}
+{"rect": {"x": 218.984375, "y": 172, "width": 88.015625, "height": 44}, "in_view": true, "hit": true, "hit_tag": "SPAN", "hit_name": "筆記", "font": "13px", "line": "18.2px", "label": "note", "state": "training", "viewport": {"width": 390, "height": 480}}
+{"rect": {"x": 16, "y": 209.171875, "width": 343, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "新增動作", "font": "28px", "line": "39.2px", "label": "add-exercise", "state": "training", "viewport": {"width": 390, "height": 480}}
+SCREENSHOT /home/nvidia/ping/productive-ui/evidence/v08/atlas-evolution-112/08-training-390x480-text2.png
+TRAINING_MATRIX_FINISHED 8
+END 08-training-four-sizes-normal-text2
+BEGIN 09-note-four-sizes-normal-text2
+{"probe": "note-editor", "size": [1440, 960], "text_scale": 1, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 1425, "text_nodes": 81, "font_ratios": [1], "numeric_line_ratios": [1], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 417.5, "y": 166, "width": 590, "height": 620}, "in_view": true, "hit": true, "hit_tag": "TEXTAREA", "hit_name": "段落 01｜基礎力量訓練觀察。熱身後先做深蹲，再完成推舉。腳掌三點承重，下降時保持呼吸與軀幹穩定；最後兩下需要專注，但速度仍可控制。今天比較左、右側發力感受，記", "font": "16px", "line": "26.4px", "label": "full-note-editor", "state": "note", "viewport": {"width": 1440, "height": 960}}
+{"rect": {"x": 417.5, "y": 811, "width": 500, "height": 48}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "儲存", "font": "14px", "line": "19.6px", "label": "save", "state": "note", "viewport": {"width": 1440, "height": 960}}
+{"rect": {"x": 925.5, "y": 811, "width": 82, "height": 48}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "訓練設定", "font": "14px", "line": "19.6px", "label": "settings", "state": "note", "viewport": {"width": 1440, "height": 960}}
+{"probe": "note-editor", "size": [1440, 960], "text_scale": 2, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 1425, "text_nodes": 81, "font_ratios": [2], "numeric_line_ratios": [2], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 417.5, "y": 178, "width": 590, "height": 594.796875}, "in_view": true, "hit": true, "hit_tag": "TEXTAREA", "hit_name": "段落 01｜基礎力量訓練觀察。熱身後先做深蹲，再完成推舉。腳掌三點承重，下降時保持呼吸與軀幹穩定；最後兩下需要專注，但速度仍可控制。今天比較左、右側發力感受，記", "font": "32px", "line": "52.8px", "label": "full-note-editor", "state": "note", "viewport": {"width": 1440, "height": 960}}
+{"rect": {"x": 417.5, "y": 797.796875, "width": 471.984375, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "儲存", "font": "28px", "line": "39.2px", "label": "save", "state": "note", "viewport": {"width": 1440, "height": 960}}
+{"rect": {"x": 897.484375, "y": 797.796875, "width": 110.015625, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "訓練設定", "font": "28px", "line": "39.2px", "label": "settings", "state": "note", "viewport": {"width": 1440, "height": 960}}
+{"probe": "note-editor", "size": [390, 844], "text_scale": 1, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 375, "text_nodes": 82, "font_ratios": [1], "numeric_line_ratios": [1], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 13, "y": 74, "width": 364, "height": 688}, "in_view": true, "hit": true, "hit_tag": "TEXTAREA", "hit_name": "段落 01｜基礎力量訓練觀察。熱身後先做深蹲，再完成推舉。腳掌三點承重，下降時保持呼吸與軀幹穩定；最後兩下需要專注，但速度仍可控制。今天比較左、右側發力感受，記", "font": "16px", "line": "26.4px", "label": "full-note-editor", "state": "note", "viewport": {"width": 390, "height": 844}}
+{"rect": {"x": 13, "y": 781, "width": 274, "height": 48}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "儲存", "font": "14px", "line": "19.6px", "label": "save", "state": "note", "viewport": {"width": 390, "height": 844}}
+{"rect": {"x": 295, "y": 781, "width": 82, "height": 48}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "訓練設定", "font": "14px", "line": "19.6px", "label": "settings", "state": "note", "viewport": {"width": 390, "height": 844}}
+{"probe": "note-editor", "size": [390, 844], "text_scale": 2, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 375, "text_nodes": 82, "font_ratios": [2], "numeric_line_ratios": [2], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 13, "y": 86, "width": 364, "height": 662.796875}, "in_view": true, "hit": true, "hit_tag": "TEXTAREA", "hit_name": "段落 01｜基礎力量訓練觀察。熱身後先做深蹲，再完成推舉。腳掌三點承重，下降時保持呼吸與軀幹穩定；最後兩下需要專注，但速度仍可控制。今天比較左、右側發力感受，記", "font": "32px", "line": "52.8px", "label": "full-note-editor", "state": "note", "viewport": {"width": 390, "height": 844}}
+{"rect": {"x": 13, "y": 767.796875, "width": 245.984375, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "儲存", "font": "28px", "line": "39.2px", "label": "save", "state": "note", "viewport": {"width": 390, "height": 844}}
+{"rect": {"x": 266.984375, "y": 767.796875, "width": 110.015625, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "訓練設定", "font": "28px", "line": "39.2px", "label": "settings", "state": "note", "viewport": {"width": 390, "height": 844}}
+{"probe": "note-editor", "size": [320, 568], "text_scale": 1, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 305, "text_nodes": 82, "font_ratios": [1], "numeric_line_ratios": [1], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 13, "y": 74, "width": 294, "height": 412}, "in_view": true, "hit": true, "hit_tag": "TEXTAREA", "hit_name": "段落 01｜基礎力量訓練觀察。熱身後先做深蹲，再完成推舉。腳掌三點承重，下降時保持呼吸與軀幹穩定；最後兩下需要專注，但速度仍可控制。今天比較左、右側發力感受，記", "font": "16px", "line": "26.4px", "label": "full-note-editor", "state": "note", "viewport": {"width": 320, "height": 568}}
+{"rect": {"x": 13, "y": 505, "width": 204, "height": 48}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "儲存", "font": "14px", "line": "19.6px", "label": "save", "state": "note", "viewport": {"width": 320, "height": 568}}
+{"rect": {"x": 225, "y": 505, "width": 82, "height": 48}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "訓練設定", "font": "14px", "line": "19.6px", "label": "settings", "state": "note", "viewport": {"width": 320, "height": 568}}
+{"probe": "note-editor", "size": [320, 568], "text_scale": 2, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 305, "text_nodes": 82, "font_ratios": [2], "numeric_line_ratios": [2], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 13, "y": 86, "width": 294, "height": 386.796875}, "in_view": true, "hit": true, "hit_tag": "TEXTAREA", "hit_name": "段落 01｜基礎力量訓練觀察。熱身後先做深蹲，再完成推舉。腳掌三點承重，下降時保持呼吸與軀幹穩定；最後兩下需要專注，但速度仍可控制。今天比較左、右側發力感受，記", "font": "32px", "line": "52.8px", "label": "full-note-editor", "state": "note", "viewport": {"width": 320, "height": 568}}
+{"rect": {"x": 13, "y": 491.796875, "width": 175.984375, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "儲存", "font": "28px", "line": "39.2px", "label": "save", "state": "note", "viewport": {"width": 320, "height": 568}}
+{"rect": {"x": 196.984375, "y": 491.796875, "width": 110.015625, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "訓練設定", "font": "28px", "line": "39.2px", "label": "settings", "state": "note", "viewport": {"width": 320, "height": 568}}
+{"probe": "note-editor", "size": [390, 480], "text_scale": 1, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 375, "text_nodes": 82, "font_ratios": [1], "numeric_line_ratios": [1], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 13, "y": 74, "width": 364, "height": 324}, "in_view": true, "hit": true, "hit_tag": "TEXTAREA", "hit_name": "段落 01｜基礎力量訓練觀察。熱身後先做深蹲，再完成推舉。腳掌三點承重，下降時保持呼吸與軀幹穩定；最後兩下需要專注，但速度仍可控制。今天比較左、右側發力感受，記", "font": "16px", "line": "26.4px", "label": "full-note-editor", "state": "note", "viewport": {"width": 390, "height": 480}}
+{"rect": {"x": 13, "y": 417, "width": 274, "height": 48}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "儲存", "font": "14px", "line": "19.6px", "label": "save", "state": "note", "viewport": {"width": 390, "height": 480}}
+{"rect": {"x": 295, "y": 417, "width": 82, "height": 48}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "訓練設定", "font": "14px", "line": "19.6px", "label": "settings", "state": "note", "viewport": {"width": 390, "height": 480}}
+{"probe": "note-editor", "size": [390, 480], "text_scale": 2, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 375, "text_nodes": 82, "font_ratios": [2], "numeric_line_ratios": [2], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 13, "y": 86, "width": 364, "height": 298.796875}, "in_view": true, "hit": true, "hit_tag": "TEXTAREA", "hit_name": "段落 01｜基礎力量訓練觀察。熱身後先做深蹲，再完成推舉。腳掌三點承重，下降時保持呼吸與軀幹穩定；最後兩下需要專注，但速度仍可控制。今天比較左、右側發力感受，記", "font": "32px", "line": "52.8px", "label": "full-note-editor", "state": "note", "viewport": {"width": 390, "height": 480}}
+{"rect": {"x": 13, "y": 403.796875, "width": 245.984375, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "儲存", "font": "28px", "line": "39.2px", "label": "save", "state": "note", "viewport": {"width": 390, "height": 480}}
+{"rect": {"x": 266.984375, "y": 403.796875, "width": 110.015625, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "訓練設定", "font": "28px", "line": "39.2px", "label": "settings", "state": "note", "viewport": {"width": 390, "height": 480}}
+NOTE_END_VISIBILITY {'selectionEnd': 7583, 'length': 7583, 'scrollTop': 26016, 'clientHeight': 297, 'scrollHeight': 26313, 'endVisible': True, 'tail': 'Atlas完整筆記-TrainingAtlas完整筆記-TrainingAtlas完整筆記- END_LONG_TOKEN\n\nFINAL_SENTINEL_107：全篇完成，最後一行不得遺失。 🏋️'}
+SCREENSHOT /home/nvidia/ping/productive-ui/evidence/v08/atlas-evolution-112/09-note-390x480-text2-tail.png
+KEYBOARD_FOCUS {'tag': 'BUTTON', 'text': '儲存', 'outline': '2px', 'style': 'solid'}
+ESCAPE_CLOSED_NOTE True
+NOTE_MATRIX_FULL_VALUES True
+MORE_MENU_STATE true
+MORE_MENU_AFTER_NATIVE_CLOSE false
+END 09-note-four-sizes-normal-text2
+BEGIN 10-training-controls-with-menu-closed
+{"probe": "training-menu-closed", "size": [1440, 960], "text_scale": 1, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 1425, "text_nodes": 65, "font_ratios": [1], "numeric_line_ratios": [1], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 340.5, "y": 272.96875, "width": 402, "height": 44}, "in_view": true, "hit": true, "hit_tag": "INPUT", "hit_name": "第 1 組總重量 kg", "font": "16px", "line": "25.6px", "label": "weight", "state": "training-menu-closed", "viewport": {"width": 1440, "height": 960}}
+{"rect": {"x": 1160.5, "y": 272.96875, "width": 72, "height": 44}, "in_view": true, "hit": true, "hit_tag": "SELECT", "hit_name": "第 1 組 RPE", "font": "16px", "line": "normal", "label": "RPE", "state": "training-menu-closed", "viewport": {"width": 1440, "height": 960}}
+{"probe": "training-menu-closed", "size": [1440, 960], "text_scale": 2, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 1425, "text_nodes": 65, "font_ratios": [2], "numeric_line_ratios": [2], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 340.5, "y": 446.984375, "width": 372, "height": 65.203125}, "in_view": true, "hit": true, "hit_tag": "INPUT", "hit_name": "第 1 組總重量 kg", "font": "32px", "line": "51.2px", "label": "weight", "state": "training-menu-closed", "viewport": {"width": 1440, "height": 960}}
+{"rect": {"x": 1100.5, "y": 450.078125, "width": 132, "height": 59}, "in_view": true, "hit": true, "hit_tag": "SELECT", "hit_name": "第 1 組 RPE", "font": "32px", "line": "normal", "label": "RPE", "state": "training-menu-closed", "viewport": {"width": 1440, "height": 960}}
+{"probe": "training-menu-closed", "size": [390, 844], "text_scale": 1, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 375, "text_nodes": 66, "font_ratios": [1], "numeric_line_ratios": [1], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 66.25, "y": 315.390625, "width": 77.09375, "height": 44}, "in_view": true, "hit": true, "hit_tag": "INPUT", "hit_name": "第 1 組總重量 kg", "font": "16px", "line": "25.6px", "label": "weight", "state": "training-menu-closed", "viewport": {"width": 390, "height": 844}}
+{"rect": {"x": 221.796875, "y": 315.390625, "width": 87.953125, "height": 44}, "in_view": true, "hit": true, "hit_tag": "SELECT", "hit_name": "第 1 組 RPE", "font": "16px", "line": "normal", "label": "RPE", "state": "training-menu-closed", "viewport": {"width": 390, "height": 844}}
+{"probe": "training-menu-closed", "size": [390, 844], "text_scale": 2, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 375, "text_nodes": 66, "font_ratios": [2], "numeric_line_ratios": [2], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 66.25, "y": 389.21875, "width": 92.9375, "height": 65.203125}, "in_view": true, "hit": true, "hit_tag": "INPUT", "hit_name": "第 1 組總重量 kg", "font": "32px", "line": "51.2px", "label": "weight", "state": "training-menu-closed", "viewport": {"width": 390, "height": 844}}
+{"rect": {"x": 244.34375, "y": 392.421875, "width": 114.65625, "height": 59}, "in_view": true, "hit": true, "hit_tag": "SELECT", "hit_name": "第 1 組 RPE", "font": "32px", "line": "normal", "label": "RPE", "state": "training-menu-closed", "viewport": {"width": 390, "height": 844}}
+{"probe": "training-menu-closed", "size": [320, 568], "text_scale": 1, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 305, "text_nodes": 66, "font_ratios": [1], "numeric_line_ratios": [1], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 66.25, "y": 262.390625, "width": 53.75, "height": 44}, "in_view": true, "hit": true, "hit_tag": "INPUT", "hit_name": "第 1 組總重量 kg", "font": "16px", "line": "25.6px", "label": "weight", "state": "training-menu-closed", "viewport": {"width": 320, "height": 568}}
+{"rect": {"x": 175.125, "y": 262.390625, "width": 64.625, "height": 44}, "in_view": true, "hit": true, "hit_tag": "SELECT", "hit_name": "第 1 組 RPE", "font": "16px", "line": "normal", "label": "RPE", "state": "training-menu-closed", "viewport": {"width": 320, "height": 568}}
+{"probe": "training-menu-closed", "size": [320, 568], "text_scale": 2, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 305, "text_nodes": 66, "font_ratios": [2], "numeric_line_ratios": [2], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 66.25, "y": 251.4375, "width": 117.890625, "height": 65.203125}, "in_view": true, "hit": true, "hit_tag": "INPUT", "hit_name": "第 1 組總重量 kg", "font": "32px", "line": "51.2px", "label": "weight", "state": "training-menu-closed", "viewport": {"width": 320, "height": 568}}
+{"rect": {"x": 16, "y": 254.484375, "width": 223.75, "height": 59}, "in_view": true, "hit": true, "hit_tag": "SELECT", "hit_name": "第 1 組 RPE", "font": "32px", "line": "normal", "label": "RPE", "state": "training-menu-closed", "viewport": {"width": 320, "height": 568}}
+NATIVE_RPE_320_TEXT2_OPEN_AND_ESCAPE True
+SCREENSHOT /home/nvidia/ping/productive-ui/evidence/v08/atlas-evolution-112/10-training-320x568-text2-controls.png
+{"probe": "training-menu-closed", "size": [390, 480], "text_scale": 1, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 375, "text_nodes": 66, "font_ratios": [1], "numeric_line_ratios": [1], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "16px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 66.25, "y": 218.390625, "width": 77.09375, "height": 44}, "in_view": true, "hit": true, "hit_tag": "INPUT", "hit_name": "第 1 組總重量 kg", "font": "16px", "line": "25.6px", "label": "weight", "state": "training-menu-closed", "viewport": {"width": 390, "height": 480}}
+{"rect": {"x": 221.796875, "y": 218.390625, "width": 87.953125, "height": 44}, "in_view": true, "hit": true, "hit_tag": "SELECT", "hit_name": "第 1 組 RPE", "font": "16px", "line": "normal", "label": "RPE", "state": "training-menu-closed", "viewport": {"width": 390, "height": 480}}
+{"probe": "training-menu-closed", "size": [390, 480], "text_scale": 2, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 375, "text_nodes": 66, "font_ratios": [2], "numeric_line_ratios": [2], "normal_line_elements": [{"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 3 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 1 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}, {"tag": "SELECT", "name": "第 2 組 RPE", "before": {"font": "16px", "line": "normal", "appearance": "auto"}, "after": {"font": "32px", "line": "normal", "appearance": "auto"}}], "horizontal_outside": []}
+{"rect": {"x": 66.25, "y": 206.984375, "width": 92.9375, "height": 65.203125}, "in_view": true, "hit": true, "hit_tag": "INPUT", "hit_name": "第 1 組總重量 kg", "font": "32px", "line": "51.2px", "label": "weight", "state": "training-menu-closed", "viewport": {"width": 390, "height": 480}}
+{"rect": {"x": 244.34375, "y": 210.1875, "width": 114.65625, "height": 59}, "in_view": true, "hit": true, "hit_tag": "SELECT", "hit_name": "第 1 組 RPE", "font": "32px", "line": "normal", "label": "RPE", "state": "training-menu-closed", "viewport": {"width": 390, "height": 480}}
+CORRECTED_TRAINING_CONTROLS_COMPLETE 8
+END 10-training-controls-with-menu-closed
+BEGIN 11-home-four-sizes-and-analysis-links
+{"probe": "exercise-progress-home", "size": [1440, 960], "text_scale": 1, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 1425, "text_nodes": 56, "font_ratios": [1], "numeric_line_ratios": [1], "normal_line_elements": [], "horizontal_outside": []}
+{"rect": {"x": 1202, "y": 133.796875, "width": 116, "height": 49.59375}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "新增訓練", "font": "14px", "line": "19.6px", "label": "new-workout", "state": "home", "viewport": {"width": 1440, "height": 960}}
+{"rect": {"x": 1326, "y": 136.59375, "width": 46, "height": 44}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "查看訓練", "font": "14px", "line": "19.6px", "label": "view-workout", "state": "home", "viewport": {"width": 1440, "height": 960}}
+{"rect": {"x": 1111.25, "y": 394, "width": 281.75, "height": 173.359375}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "槓鈴肩推42.2kg估算 1RM前次 40.6 kg12-07", "font": "15px", "line": "24px", "label": "shoulder-progress", "state": "home", "viewport": {"width": 1440, "height": 960}}
+{"probe": "exercise-progress-home", "size": [1440, 960], "text_scale": 2, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 1425, "text_nodes": 56, "font_ratios": [2], "numeric_line_ratios": [2], "normal_line_elements": [], "horizontal_outside": []}
+{"rect": {"x": 1117.96875, "y": 237.796875, "width": 172.015625, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "新增訓練", "font": "28px", "line": "39.2px", "label": "new-workout", "state": "home", "viewport": {"width": 1440, "height": 960}}
+{"rect": {"x": 1297.984375, "y": 237.796875, "width": 74.015625, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "查看訓練", "font": "28px", "line": "39.2px", "label": "view-workout", "state": "home", "viewport": {"width": 1440, "height": 960}}
+{"rect": {"x": 1111.25, "y": 330.40625, "width": 281.75, "height": 298.796875}, "in_view": true, "hit": true, "hit_tag": "STRONG", "hit_name": "42.2kg", "font": "15px", "line": "24px", "label": "shoulder-progress", "state": "home", "viewport": {"width": 1440, "height": 960}}
+{"probe": "exercise-progress-home", "size": [390, 844], "text_scale": 1, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 390, "text_nodes": 51, "font_ratios": [1], "numeric_line_ratios": [1], "normal_line_elements": [], "horizontal_outside": []}
+{"rect": {"x": 33, "y": 200.1875, "width": 270, "height": 44}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "新增訓練", "font": "14px", "line": "19.6px", "label": "new-workout", "state": "home", "viewport": {"width": 390, "height": 844}}
+{"rect": {"x": 311, "y": 200.1875, "width": 46, "height": 44}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "查看訓練", "font": "14px", "line": "19.6px", "label": "view-workout", "state": "home", "viewport": {"width": 390, "height": 844}}
+{"rect": {"x": 199.5, "y": 342.796875, "width": 174.5, "height": 157.96875}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "槓鈴肩推42.2kg估算 1RM前次 40.6 kg12-07", "font": "15px", "line": "24px", "label": "shoulder-progress", "state": "home", "viewport": {"width": 390, "height": 844}}
+SCREENSHOT /home/nvidia/ping/productive-ui/evidence/v08/atlas-evolution-112/11-home-390x844-text1.png
+{"probe": "exercise-progress-home", "size": [390, 844], "text_scale": 2, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 390, "text_nodes": 51, "font_ratios": [2], "numeric_line_ratios": [2], "normal_line_elements": [], "horizontal_outside": []}
+{"rect": {"x": 33, "y": 299.96875, "width": 241.984375, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "新增訓練", "font": "28px", "line": "39.2px", "label": "new-workout", "state": "home", "viewport": {"width": 390, "height": 844}}
+{"rect": {"x": 282.984375, "y": 299.96875, "width": 74.015625, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "查看訓練", "font": "28px", "line": "39.2px", "label": "view-workout", "state": "home", "viewport": {"width": 390, "height": 844}}
+{"rect": {"x": 16, "y": 288.1875, "width": 358, "height": 268}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "槓鈴肩推42.2kg估算 1RM前次 40.6 kg12-07", "font": "15px", "line": "24px", "label": "shoulder-progress", "state": "home", "viewport": {"width": 390, "height": 844}}
+{"probe": "exercise-progress-home", "size": [320, 568], "text_scale": 1, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 320, "text_nodes": 51, "font_ratios": [1], "numeric_line_ratios": [1], "normal_line_elements": [], "horizontal_outside": []}
+{"rect": {"x": 33, "y": 200.1875, "width": 200, "height": 44}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "新增訓練", "font": "14px", "line": "19.6px", "label": "new-workout", "state": "home", "viewport": {"width": 320, "height": 568}}
+{"rect": {"x": 241, "y": 200.1875, "width": 46, "height": 44}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "查看訓練", "font": "14px", "line": "19.6px", "label": "view-workout", "state": "home", "viewport": {"width": 320, "height": 568}}
+{"rect": {"x": 164.5, "y": 204.796875, "width": 139.5, "height": 157.96875}, "in_view": true, "hit": true, "hit_tag": "SMALL", "hit_name": "估算 1RM", "font": "15px", "line": "24px", "label": "shoulder-progress", "state": "home", "viewport": {"width": 320, "height": 568}}
+{"probe": "exercise-progress-home", "size": [320, 568], "text_scale": 2, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 320, "text_nodes": 51, "font_ratios": [2], "numeric_line_ratios": [2], "normal_line_elements": [], "horizontal_outside": []}
+{"rect": {"x": 33, "y": 252.96875, "width": 171.984375, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "新增訓練", "font": "28px", "line": "39.2px", "label": "new-workout", "state": "home", "viewport": {"width": 320, "height": 568}}
+{"rect": {"x": 212.984375, "y": 252.96875, "width": 74.015625, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "查看訓練", "font": "28px", "line": "39.2px", "label": "view-workout", "state": "home", "viewport": {"width": 320, "height": 568}}
+{"rect": {"x": 16, "y": 149.59375, "width": 288, "height": 268}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "槓鈴肩推42.2kg估算 1RM前次 40.6 kg12-07", "font": "15px", "line": "24px", "label": "shoulder-progress", "state": "home", "viewport": {"width": 320, "height": 568}}
+SCREENSHOT /home/nvidia/ping/productive-ui/evidence/v08/atlas-evolution-112/11-home-320x568-text2.png
+{"probe": "exercise-progress-home", "size": [390, 480], "text_scale": 1, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 390, "text_nodes": 51, "font_ratios": [1], "numeric_line_ratios": [1], "normal_line_elements": [], "horizontal_outside": []}
+{"rect": {"x": 33, "y": 200.1875, "width": 270, "height": 44}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "新增訓練", "font": "14px", "line": "19.6px", "label": "new-workout", "state": "home", "viewport": {"width": 390, "height": 480}}
+{"rect": {"x": 311, "y": 200.1875, "width": 46, "height": 44}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "查看訓練", "font": "14px", "line": "19.6px", "label": "view-workout", "state": "home", "viewport": {"width": 390, "height": 480}}
+{"rect": {"x": 199.5, "y": 160.796875, "width": 174.5, "height": 157.96875}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "槓鈴肩推42.2kg估算 1RM前次 40.6 kg12-07", "font": "15px", "line": "24px", "label": "shoulder-progress", "state": "home", "viewport": {"width": 390, "height": 480}}
+{"probe": "exercise-progress-home", "size": [390, 480], "text_scale": 2, "root": "16px", "zoom": "1", "visual_scale": 1, "document_width": 390, "text_nodes": 51, "font_ratios": [2], "numeric_line_ratios": [2], "normal_line_elements": [], "horizontal_outside": []}
+{"rect": {"x": 33, "y": 208.96875, "width": 241.984375, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "新增訓練", "font": "28px", "line": "39.2px", "label": "new-workout", "state": "home", "viewport": {"width": 390, "height": 480}}
+{"rect": {"x": 282.984375, "y": 208.96875, "width": 74.015625, "height": 61.203125}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "查看訓練", "font": "28px", "line": "39.2px", "label": "view-workout", "state": "home", "viewport": {"width": 390, "height": 480}}
+{"rect": {"x": 16, "y": 106.1875, "width": 358, "height": 268}, "in_view": true, "hit": true, "hit_tag": "BUTTON", "hit_name": "槓鈴肩推42.2kg估算 1RM前次 40.6 kg12-07", "font": "15px", "line": "24px", "label": "shoulder-progress", "state": "home", "viewport": {"width": 390, "height": 480}}
+SCREENSHOT /home/nvidia/ping/productive-ui/evidence/v08/atlas-evolution-112/11-home-390x480-text2.png
+SHOULDER_ANALYSIS_LINK {'url': 'http://127.0.0.1:24212/#/insights/exercise/bebc626c-c733-4cf1-bbd9-dd056d67edf3?returnTo=%2Foverview%3Fscroll%3D0&from=2026-06-08&to=2026-12-07&period=183', 'heading': '槓鈴肩推'}
+GENERAL_ANALYSIS_PRESERVES_POWERLIFTING {'url': 'http://127.0.0.1:24212/#/insights?view=exercises', 'powerliftingEntryPresent': True}
+COMPARE_SCRIPT_EXCERPT
+1: #!/usr/bin/env python3
+2: """Compare original native .atlas downloads by value, ID, order and relationship.
+3: Decodes the already-downloaded record frame. Does not compute or verify any digest.
+4: """
+5: import json, sys
+6: from pathlib import Path
+7: from collections import Counter
+8: def decode(path):
+9:     b=Path(path).read_bytes()
+10:     marker=b'TRAINING-ATLAS-BACKUP\n'
+11:     header_n=int.from_bytes(b[len(marker):len(marker)+4],'little')
+12:     header=json.loads(b[len(marker)+4:len(marker)+4+header_n])
+13:     pos=len(marker)+4+header_n
+14:     frames=[]
+15:     while pos<len(b):
+16:         pos+=32
+17:         n=int.from_bytes(b[pos:pos+4],'little');pos+=4
+18:         frames.append(b[pos:pos+n]);pos+=n
+19:     rows=[json.loads(line) for frame in frames for line in frame.decode('utf8').splitlines() if line]
+20:     return header,rows
+21: def differences(a,b,path=''):
+22:     out=[]
+23:     if type(a) is not type(b):return [{'path':path,'before':a,'after':b}]
+24:     if isinstance(a,dict):
+56: def run(source,restored,outdir):
+69:     fixture=json.loads((outdir/'expected-fixtures.json').read_text())
+71:     note_checks=[]
+72:     for name,expected in [('基礎力量 A · Squat / Press — cold107',fixture['note1_current']),('下一堂 B · 完整動作與訓練節奏回顧 / Follow-through cold107',fixture['note2'])]:
+74:         note_checks.append({'name':name,'expected_codepoints':len(expected),'actual_codepoints':len(actual),'full_equal':expected==actual})
+84:         'source_ordering':order_a,'restored_ordering':order_b,'ordering_equal':order_a==order_b,'authored_note_checks':note_checks,
+END 11-home-four-sizes-and-analysis-links
+BEGIN 12-native-candidate-export
+NATIVE_EXPORT candidate-final.atlas 82018
+CANDIDATE_NATIVE_COUNTS {'exercises': 2, 'sessions': 2, 'blocks': 4, 'sets': 10, 'plans': 2, 'plan_versions': 2}
+NATIVE_PLAN 108e6dda-a034-4594-af92-fe679fa501ce 基礎力量循環 A → 下一次冷啟動 cold107
+NATIVE_PLAN f06e648c-5e0e-4f50-942e-85e07d03988e E112 · 基礎力量延續模板
+CANDIDATE_NATIVE_NOTE_EXACT True
+SERVICE_WORKER {'active': 'activated', 'controlled': True}
+21: def differences(a,b,path=''):
+22:     out=[]
+23:     if type(a) is not type(b):return [{'path':path,'before':a,'after':b}]
+24:     if isinstance(a,dict):
+25:         for k in sorted(set(a)|set(b)):
+26:             p=path+'/'+k
+27:             if k not in a or k not in b:out.append({'path':p,'before':a.get(k),'after':b.get(k),'missing':('source' if k not in a else 'restored')})
+28:             else:out+=differences(a[k],b[k],p)
+29:     elif isinstance(a,list):
+30:         if len(a)!=len(b):out.append({'path':path+'/length','before':len(a),'after':len(b)})
+31:         for i,(x,y) in enumerate(zip(a,b)):out+=differences(x,y,path+'/'+str(i))
+32:     elif a!=b:out.append({'path':path,'before':a,'after':b})
+33:     return out
+34: def relationships(records):
+35:     ids={r['id'] for r in records};edges=[]
+36:     def walk(v,p,source):
+37:         if isinstance(v,dict):
+38:             for k,val in v.items():
+39:                 if isinstance(val,str) and (k.endswith('Id') or k=='id'):
+40:                     edges.append({'source':source,'path':p+'/'+k,'target':val,'target_record_present':val in ids})
+41:                 else:walk(val,p+'/'+k,source)
+42:         elif isinstance(v,list):
+43:             for i,x in enumerate(v):walk(x,p+'/'+str(i),source)
+44:     for r in records:walk(r['data'],'data',r['id'])
+45:     return edges
+46: def ordering(records):
+47:     out={}
+48:     for session in sorted([r for r in records if r['kind']=='sessions'],key=lambda r:(r['data']['date'],r['id'])):
+49:         blocks=sorted([r for r in records if r['kind']=='blocks' and r['data']['sessionId']==session['id']],key=lambda r:r['data']['position'])
+50:         out[session['id']]=[]
+51:         for block in blocks:
+52:             sets=sorted([r for r in records if r['kind']=='sets' and r['data']['blockId']==block['id']],key=lambda r:r['data']['position'])
+53:             out[session['id']].append({'block_id':block['id'],'exercise_id':block['data']['exerciseId'],'position':block['data']['position'],'sets':[{'id':r['id'],'position':r['data']['position'],'weight':r['data']['weight'],'reps':r['data']['reps'],'effort':r['data']['effort'],'effortScale':r['data']['effortScale'],'status':r['data']['status']} for r in sets]})
+54:     out['template_target_order']={r['id']:[{'exerciseId':t['exerciseId'],'setPrescriptions':t.get('setPrescriptions',[])} for t in r['data']['targets']] for r in records if r['kind']=='plan_versions'}
+55:     return out
+56: def run(source,restored,outdir):
+57:     outdir=Path(outdir)
+58:     ha,a=decode(source);hb,b=decode(restored)
+59:     ar=[x['value'] for x in a if x['type']=='record'];br=[x['value'] for x in b if x['type']=='record']
+60:     am={r['id']:r for r in ar};bm={r['id']:r for r in br}
+61:     per=[];diff=[]
+62:     for rid in sorted(set(am)&set(bm)):
+63:         r,s=am[rid],bm[rid]
+64:         rd=differences(r,s,'records/'+rid)
+65:         diff+=rd
+66:         per.append({'id':rid,'kind':r['kind'],'full_record_equal':r==s,'full_payload_equal':r['data']==s['data'],'differences':rd})
+67:     relation_a,relation_b=relationships(ar),relationships(br)
+68:     order_a,order_b=ordering(ar),ordering(br)
+69:     fixture=json.loads((outdir/'expected-fixtures.json').read_text())
+70:     sessions={r['data']['name']:r for r in ar if r['kind']=='sessions'}
+71:     note_checks=[]
+72:     for name,expected in [('基礎力量 A · Squat / Press — cold107',fixture['note1_current']),('下一堂 B · 完整動作與訓練節奏回顧 / Follow-through cold107',fixture['note2'])]:
+73:         actual=sessions[name]['data']['note']
+74:         note_checks.append({'name':name,'expected_codepoints':len(expected),'actual_codepoints':len(actual),'full_equal':expected==actual})
+75:     report={
+76:         'source_records':len(ar),'restored_records':len(br),'kinds':dict(Counter(r['kind'] for r in ar)),
+77:         'all_ids_equal':set(am)==set(bm),'export_record_sequence_equal':[r['id'] for r in ar]==[r['id'] for r in br],
+78:         'all_payloads_equal':all(x['full_payload_equal'] for x in per),
+79:         'all_records_equal':all(x['full_record_equal'] for x in per),
+80:         'source_owner':ha['ownerId'],'restored_owner':hb['ownerId'],
+81:         'header_differences':differences({k:v for k,v in ha.items() if k not in ['checksum','entries']},{k:v for k,v in hb.items() if k not in ['checksum','entries']},'envelope'),
+82:         'all_field_differences':diff,'per_record':per,'source_relationships':relation_a,'restored_relationships':relation_b,
+83:         'relationships_equal':relation_a==relation_b,'all_relationship_targets_present':all(e['target_record_present'] for e in relation_a+relation_b),
+84:         'source_ordering':order_a,'restored_ordering':order_b,'ordering_equal':order_a==order_b,'authored_note_checks':note_checks,
+85:         'timestamp_differences':[d for d in diff if any(k in d['path'] for k in ['createdAt','updatedAt','recordedAt','/date'])],
+86:         'owner_remaps':[d for d in diff if any(k in d['path'] for k in ['/userId','/ownerId'])]
+87:     }
+88:     (outdir/'native-restored-records.json').write_text(json.dumps(b,ensure_ascii=False,indent=2))
+89:     (outdir/'native-value-order-relationship-comparison.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+90:     summary={k:v for k,v in report.items() if k not in ['per_record','source_relationships','restored_relationships','source_ordering','restored_ordering','all_field_differences','owner_remaps']}
+91:     summary['field_difference_count']=len(diff)
+END 12-native-candidate-export
+BEGIN 13-original-fixture-and-stop-browser
+Traceback (most recent call last):
+  File "/home/nvidia/ping/productive-ui/docs/reviews/v08/atlas-evolution-112/ui-worker.py", line 49, in main
+    await _action()
+  File "<string>", line 3, in _action
+KeyError: 'id'
+FAILED 13-original-fixture-and-stop-browser
+BEGIN 13b-record-frames-and-full-shutdown
+ORIGINAL107_PRESERVATION {'originalRecordCount': 20, 'finalRecordCount': 22, 'allOriginalIdsPresent': True, 'originalRelativeExportOrderEqual': True, 'originalRelationshipsEqual': True, 'orderingEqual': True, 'newRecordIds': ['f06e648c-5e0e-4f50-942e-85e07d03988e', 'c94acd15-62a2-48b3-bd10-8b952c7b048a'], 'onlyAuthoredNoteDataChanged': True}
+ORIGINAL_RELATIONSHIP_COUNT 48
+SHUTDOWN_BEFORE_COLD_START {'runtimeExit': 0, 'runtimePortClosed': True, 'wholeBrowserClosed': True, 'startedOffline': True, 'sessions': []}
+ROOT_USAGE_PERCENT 76
+END 13b-record-frames-and-full-shutdown
+BEGIN 14-offline-full-values-and-blank-restore
+SCREENSHOT /home/nvidia/ping/productive-ui/evidence/v08/atlas-evolution-112/14-full-browser-offline-note.png
+OFFLINE_SESSION {'sessionId': 'db058151-4b75-4421-9a33-2a7f2d4b8a26', 'fullNoteEqual': True, 'codepoints': 7582, 'allSetValuesEqual': True}
+OFFLINE_SESSION {'sessionId': 'ddb67b58-abed-49b3-bd4a-3a27217e45d2', 'fullNoteEqual': True, 'codepoints': 4189, 'allSetValuesEqual': True}
+OFFLINE_BROWSER_CLOSED True
+ROOT_USAGE_PERCENT 76
+ROOT_USAGE_PERCENT 76
+SCREENSHOT /home/nvidia/ping/productive-ui/evidence/v08/atlas-evolution-112/14-blank-profile-before-restore.png
+FRESH_PROFILE_EMPTY_TRAINING True
+NATIVE_IMPORT_UI 22 /home/nvidia/ping/productive-ui/evidence/v08/atlas-evolution-112/candidate-final.atlas
+END 14-offline-full-values-and-blank-restore
+BEGIN 15-fresh-restore-full-values-and-reexport
+RESTORED_UI_NOTE {'sessionId': 'db058151-4b75-4421-9a33-2a7f2d4b8a26', 'fullEqual': True, 'codepoints': 7582}
+RESTORED_UI_NOTE {'sessionId': 'ddb67b58-abed-49b3-bd4a-3a27217e45d2', 'fullEqual': True, 'codepoints': 4189}
+NATIVE_EXPORT native-restored.atlas 82018
+{
+  "source_records": 22,
+  "restored_records": 22,
+  "kinds": {
+    "exercises": 2,
+    "sessions": 2,
+    "blocks": 4,
+    "sets": 10,
+    "plans": 2,
+    "plan_versions": 2
+  },
+  "all_ids_equal": true,
+  "export_record_sequence_equal": true,
+  "all_payloads_equal": true,
+  "all_records_equal": false,
+  "source_owner": "a5366eb0-d033-458c-9bf3-b8c95f839f6e",
+  "restored_owner": "e3144cac-1c25-4b52-8af8-aae213e23798",
+  "header_differences": [
+    {
+      "path": "envelope/createdAt",
+      "before": "2026-12-06T20:37:11.019Z",
+      "after": "2026-12-06T20:41:12.638Z"
+    },
+    {
+      "path": "envelope/id",
+      "before": "df87a838-fcd5-48c3-876b-41f7dea95b75",
+      "after": "98bbd804-1b91-4748-9a16-c0ba4b967874"
+    },
+    {
+      "path": "envelope/ownerId",
+      "before": "a5366eb0-d033-458c-9bf3-b8c95f839f6e",
+      "after": "e3144cac-1c25-4b52-8af8-aae213e23798"
+    },
+    {
+      "path": "envelope/snapshotRevision",
+      "before": 25,
+      "after": 22
+    }
+  ],
+  "relationships_equal": true,
+  "all_relationship_targets_present": true,
+  "ordering_equal": true,
+  "authored_note_checks": [
+    {
+      "name": "基礎力量 A · Squat / Press — cold107",
+      "expected_codepoints": 7582,
+      "actual_codepoints": 7582,
+      "full_equal": true
+    },
+    {
+      "name": "下一堂 B · 完整動作與訓練節奏回顧 / Follow-through cold107",
+      "expected_codepoints": 4189,
+      "actual_codepoints": 4189,
+      "full_equal": true
+    }
+  ],
+  "timestamp_differences": [],
+  "field_difference_count": 22,
+  "owner_remap_count": 22,
+  "difference_fields": {
+    "userId": 22
+  }
+}
+ALL_NATIVE_RELATIONSHIPS 52
+SCREENSHOT /home/nvidia/ping/productive-ui/evidence/v08/atlas-evolution-112/15-restored-native-export.png
+EMPTY_RUNTIME_EXIT 0
+PAGE_ERRORS []
+END 15-fresh-restore-full-values-and-reexport
+BEGIN 16-collect-results-and-source-preimages
+{"gates": {"fourFindingsVerified": true, "fullNativeOriginalFixtureRetained": true, "nativeFullRestore": true, "wholeBrowserOffline": true, "targetedDisplayAndControls": true, "literalEveryElementNumericLineHeight": false}, "display": {"acceptedCases": 24, "allRecordedCases": 32, "viewports": [[1440, 960], [390, 844], [320, 568], [390, 480]], "states": ["training-menu-closed", "note-editor", "exercise-progress-home"], "root16": true, "browserZoom1": true, "actualFontRatiosMatch": true, "numericLineRatiosMatch": true, "allElementNumericLineHeightGate": false, "nativeSelectLineHeight": "normal", "nativeSelectAppearance": "auto", "visibleHorizontalOverflow": 0, "acceptedControlChecks": 80, "allAcceptedControlsInView": true, "allAcceptedControlHits": true, "initialMenuOpenControlChecks": 32, "initialMenuOpenFailedHits": 14, "allOriginalMeasurementsRetained": true}, "sourceFileCount": 7}
+
+
+END 16-collect-results-and-source-preimages
+BEGIN 17-cleanup-and-deliverable-check
+Traceback (most recent call last):
+  File "/home/nvidia/ping/productive-ui/docs/reviews/v08/atlas-evolution-112/ui-worker.py", line 49, in main
+    await _action()
+  File "<string>", line 17, in _action
+AssertionError: ['../../../../evidence/v08/atlas-evolution-112/cleanup.json']
+FAILED 17-cleanup-and-deliverable-check
+BEGIN 17b-record-completed-cleanup-and-links
+ROOT_USAGE_PERCENT 76
+CLEANUP_VERIFIED {"time": "2026-12-06T20:47:15.596446+00:00", "ownedRuntimeExitCodes": {"runtime-baseline": 0, "runtime-candidate": 0, "runtime-empty": 0}, "browserContextsClosed": true, "portsClosed": {"24212": true, "24213": true}, "removedRebuildablePaths": ["/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-112/runtime-baseline", "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-112/profile-baseline", "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-112/runtime-candidate", "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-112/profile-candidate", "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-112/runtime-empty", "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-112/profile-empty"], "allRebuildablesAbsent": true, "candidateBuildRetained": true, "sourceArchivesRetained": true, "df_h": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  3.6T  2.6T  852G  76% /\n", "rootUsagePercent": 76}
+REPORT_LOCAL_LINKS_VALID True
+OWN_REPLAY_PYTHON_SYNTAX_VALID True
+END 17b-record-completed-cleanup-and-links
+WORKER_CLOSED
