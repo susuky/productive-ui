@@ -2,11 +2,95 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "../reviews/v08/atlas-finish-30/report.md",
-    "task": "Continue today’s workout. Read the night behind it.",
+    "report": "products/atlas/v08/iteration-33/README.md",
+    "task": "Start a workout. Recover a deleted set. See today’s meal.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "v0.8 iterations 1–30; merged Atlas 30 frontend deployed",
+    "afterCommit": "v0.8 iterations 1–33; integrated Atlas33 frontend and native restore deployed",
     "views": [
+      {
+        "id": "empty-desktop-refinement33",
+        "label": "First training · desktop · refinement 33",
+        "width": 1440,
+        "height": 1000,
+        "description": "First training · desktop · refinement 33",
+        "before": "products/atlas/v08/iteration-33/before-empty-desktop-refinement33.png",
+        "after": "products/atlas/v08/iteration-33/after-empty-desktop-refinement33.png",
+        "beforeRevision": "Frozen Atlas30",
+        "afterRevision": "Atlas33 verified candidate; integrated actual frontend and native restore deployed",
+        "note": "Both synthetic accounts are empty. Account labels differ; neither account has invented training or metric records."
+      },
+      {
+        "id": "empty-phone-refinement33",
+        "label": "First training · phone · refinement 33",
+        "width": 390,
+        "height": 844,
+        "description": "First training · phone · refinement 33",
+        "before": "products/atlas/v08/iteration-33/before-empty-phone-refinement33.png",
+        "after": "products/atlas/v08/iteration-33/after-empty-phone-refinement33.png",
+        "beforeRevision": "Frozen Atlas30",
+        "afterRevision": "Atlas33 verified candidate; integrated actual frontend and native restore deployed",
+        "note": "Both empty-account starts show the native creation entry at the same phone viewport."
+      },
+      {
+        "id": "active-desktop-refinement33",
+        "label": "Recorded workout · desktop · refinement 33",
+        "width": 1440,
+        "height": 1000,
+        "description": "Recorded workout · desktop · refinement 33",
+        "before": "products/atlas/v08/iteration-33/before-active-desktop-refinement33.png",
+        "after": "products/atlas/v08/iteration-33/after-active-desktop-refinement33.png",
+        "beforeRevision": "Frozen Atlas30",
+        "afterRevision": "Atlas33 verified candidate; integrated actual frontend and native restore deployed",
+        "note": "Same eight complete native rows, including every field, timestamp and relationship."
+      },
+      {
+        "id": "active-phone-refinement33",
+        "label": "Recorded workout · phone · refinement 33",
+        "width": 390,
+        "height": 844,
+        "description": "Recorded workout · phone · refinement 33",
+        "before": "products/atlas/v08/iteration-33/before-active-phone-refinement33.png",
+        "after": "products/atlas/v08/iteration-33/after-active-phone-refinement33.png",
+        "beforeRevision": "Frozen Atlas30",
+        "afterRevision": "Atlas33 verified candidate; integrated actual frontend and native restore deployed",
+        "note": "Same eight complete native rows. Existing recorded-set disclosure and running-sheet controls remain."
+      },
+      {
+        "id": "meal-desktop-refinement33",
+        "label": "Saved meal · desktop · refinement 33",
+        "width": 1440,
+        "height": 1000,
+        "description": "Saved meal · desktop · refinement 33",
+        "before": "products/atlas/v08/iteration-33/before-meal-desktop-refinement33.png",
+        "after": "products/atlas/v08/iteration-33/after-meal-desktop-refinement33.png",
+        "beforeRevision": "Frozen Atlas30",
+        "afterRevision": "Atlas33 verified candidate; integrated actual frontend and native restore deployed",
+        "note": "Same complete meal and related food records. Secondary daily actions use the existing date-options entry."
+      },
+      {
+        "id": "meal-phone-refinement33",
+        "label": "Saved meal · phone · refinement 33",
+        "width": 390,
+        "height": 844,
+        "description": "Saved meal · phone · refinement 33",
+        "before": "products/atlas/v08/iteration-33/before-meal-phone-refinement33.png",
+        "after": "products/atlas/v08/iteration-33/after-meal-phone-refinement33.png",
+        "beforeRevision": "Frozen Atlas30",
+        "afterRevision": "Atlas33 verified candidate; integrated actual frontend and native restore deployed",
+        "note": "Same eight native rows; saved meal title moves from y789.58 to y476.19 at390×844."
+      },
+      {
+        "id": "sparse-desktop-refinement33",
+        "label": "Sparse workout · desktop · refinement 33",
+        "width": 1440,
+        "height": 1000,
+        "description": "Sparse workout · desktop · refinement 33",
+        "before": "products/atlas/v08/iteration-33/before-sparse-desktop-refinement33.png",
+        "after": "products/atlas/v08/iteration-33/after-sparse-desktop-refinement33.png",
+        "beforeRevision": "Frozen Atlas30",
+        "afterRevision": "Atlas33 verified candidate; integrated actual frontend and native restore deployed",
+        "note": "Same sparse native fixture. Save follows working content; the318.28px empty gap becomes0px."
+      },
       {
         "id": "home-visual26-1440x900-1x",
         "label": "Daily overview · 1440 × 900 · visual 26",
@@ -1673,6 +1757,22 @@ export const cases = [
     "review": "Independent daily review 25 scored the operated Atlas25 8.64/10, accepted daily use and rejected its world-class gate. Visual26 and deployed Atlas30 have separate before/after and native evidence; their new independent verdict is pending.",
     "evidence": [
       {
+        "label": "Atlas33 matched implementation, native restore and original failures",
+        "href": "../reviews/v08/atlas-refinement-33/report.md"
+      },
+      {
+        "label": "Actual integrated service and frontend deployment",
+        "href": "products/atlas/v08/iteration-33/deployment.json"
+      },
+      {
+        "label": "Actual signed-out public browser and unchanged login boundary",
+        "href": "products/atlas/v08/iteration-33/public-browser.json"
+      },
+      {
+        "label": "Integrated-source fresh-login native comparison",
+        "href": "products/atlas/v08/iteration-33/native-integrated-comparison.json"
+      },
+      {
         "label": "Atlas30 implementation and exact original failures",
         "href": "../reviews/v08/atlas-finish-30/report.md"
       },
@@ -1842,8 +1942,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "home-visual26-1440x900-1x",
-      "phone": "home-visual26-390x844-1x"
+      "desktop": "empty-desktop-refinement33",
+      "phone": "meal-phone-refinement33"
     }
   },
   {
@@ -3670,7 +3770,7 @@ export const cases = [
       },
       {
         "label": "Actual merged source and frontend deployment",
-        "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-integration-32/kanso/deployment.json"
+        "href": "products/kanso/v08/iteration-32/deployment.json"
       },
       {
         "label": "Visual26 composition and exact matched evidence",

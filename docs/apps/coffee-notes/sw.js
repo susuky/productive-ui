@@ -1,4 +1,4 @@
-const CACHE='aftertaste-offline-refinement-14';
+const CACHE='aftertaste-offline-refinement-15';
 const ASSETS=['./','./index.html','./styles.css','./app.js','./mark.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));

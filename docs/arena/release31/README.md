@@ -18,7 +18,18 @@ The real first-delivery failure is visible editable detail after a search exclud
 
 [Operate the original](../candidates/queue-release31-productive-ui-1/) · [Operate the refinement](../candidates/queue-release31-productive-ui-1-followup/) · [Exact patch](../../../evidence/v08/release31-benchmark/trial1-followup/change.patch)
 
-Trials2 and3 remain pending at this publication. The refinement is feedback-informed and receives no independent generation timing or visual rank.
+## All three new independent first deliveries
+
+| Trial | First-output result, evaluator v1.4.6 | Observed generation time | Output and evidence |
+|---|---:|---:|---|
+| 1 | 10/11 | 362.155 s | [Operate](../candidates/queue-release31-productive-ui-1/) · [Generation](queue-release31-productive-ui-1-generation.json) · [Evaluation](../runs/queue-release31-productive-ui-1-eval146.json) |
+| 2 | 11/11 | 364.358803 s | [Operate](../candidates/queue-release31-productive-ui-2/) · [Generation](queue-release31-productive-ui-2-generation.json) · [Evaluation](../runs/queue-release31-productive-ui-2-eval146.json) |
+| 3 | 11/11 | 305.432740 s | [Operate](../candidates/queue-release31-productive-ui-3/) · [Generation](queue-release31-productive-ui-3-generation.json) · [Evaluation](../runs/queue-release31-productive-ui-3-eval146.json) |
+
+The three frozen first outputs pass 32 of 33 checks; two first outputs pass every check. Each generation used the same frozen skill, original fixture and target budget in a fresh conversation. Trials 2 and 3 received no earlier trial output or evaluation feedback. Exact bootstrap exposure and builder-side test corrections remain in each generation record.
+
+Trial 1's separate repair remains feedback-informed. It receives no independent generation duration or visual rank. The first-delivery failure, original evaluator failure and corrected replay remain published. [Structured generation results](generation-results.json) keep first outputs and the repair separate.
+
 
 ## Same evaluator replay of all original completed outputs
 

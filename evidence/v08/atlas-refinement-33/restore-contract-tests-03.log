@@ -1,0 +1,22 @@
+(node:2092498) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ ordinary delete and explicit CAS restore preserve raw precision and invalidate context; replay is idempotent (71.582751ms)
+✔ stale puts, delete-vs-edit conflicts and client resolution never imply restoration (52.183855ms)
+✔ two restores of the same deleted revision admit one; a later delete or edit is never overwritten (66.475959ms)
+✔ retention-compacted ordinary tombstones recover only the last owner/ID version and survive backup roundtrip (54.479127ms)
+✔ permanent forget after ordinary deletion rejects every restore/put retry, removes searchable versions and plaintext delivery copies (87.084768ms)
+✔ restore rollback keeps the tombstone, versions, receipt and memory epoch unchanged (53.482705ms)
+✔ restore is memory-only validated content; NativeRepository sends explicit intent and revision unchanged (0.837516ms)
+✔ real record and sync dispatch accept explicit memory restore, reject unrelated kinds, and replay the same outbox opId (76.760563ms)
+(node:2092504) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ set delete and explicit restore use the existing outbox, survive sync, and retain native identity and all data (77.582074ms)
+✔ failed set restore keeps the existing tombstone and outbox; retry restores the same row (17.607034ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1346.842773

@@ -113,6 +113,13 @@ async function togglePreview(page) {
   }
   await control.click();
 }
+async function conversationAction(page, selector) {
+  const control = page.locator(selector);
+  if (!(await control.isVisible())) {
+    await page.getByLabel('Conversation actions', {exact:true}).click();
+  }
+  await control.click();
+}
 async function textIncludes(page, selector, text) {
   await page.waitForFunction(({selector,text}) => document.querySelector(selector)?.textContent.includes(text), {selector,text});
 }
@@ -171,7 +178,7 @@ try {
       await page.locator('.workspace-loading').waitFor({state:'visible'});
       assert.equal(await page.locator('.workspace-loading').textContent(),'Opening workspace…');
       release();await page.locator('.app-shell').waitFor({state:'visible'});
-      assert.equal(await page.locator('.workspace-loading').count(),0);await visible(page,'#new-conversation');
+      assert.equal(await page.locator('.workspace-loading').count(),0);await visible(page,'#inbox-start-form [name=name]');
     }finally{release();await context.close();}
   });
   await test('empty first launch: native original fields, reply file, backup and fresh restore',async()=>{
@@ -182,10 +189,10 @@ try {
     try{
       await page.goto(demoURL('inbox'),{waitUntil:'load'});await visible(page,'.app-shell');
       assert.equal(await page.locator('[data-ticket]').count(),0);
-      await page.locator('#new-conversation').click();
-      for(const [key,value] of Object.entries({name,email:'lea@example.test',subject,body:original}))await page.locator('#conversation-form [name='+key+']').fill(value);
+      await visible(page,'#inbox-start-form [name=name]');
+      for(const [key,value] of Object.entries({name,email:'lea@example.test',subject,body:original}))await page.locator('#inbox-start-form [name='+key+']').fill(value);
       await page.getByRole('button',{name:'Save conversation',exact:true}).click();
-      await page.getByRole('button',{name:'Edit conversation',exact:true}).click();
+      await conversationAction(page, '#edit-conversation');
       assert.equal(await page.locator('#conversation-form [name=body]').inputValue(),original);
       await page.getByRole('button',{name:'Cancel',exact:true}).click();
       await page.locator('#reply-text').fill(original);await page.locator('#send-reply').click();
@@ -284,7 +291,7 @@ try {
       assert.equal(await page.locator('#reply-text').inputValue(),'');
       await page.reload({waitUntil:'load'});
       await textIncludes(page,'.sent-message',reply);
-      await page.locator('#archive-ticket').click();
+      await conversationAction(page, '#archive-ticket');
       await textIncludes(page,'#toast','Conversation archived.');
       assert.equal(await page.locator('[data-ticket="1042"]').count(),0);
       await page.locator('#toast button').click();
@@ -385,7 +392,7 @@ try {
     const {context,page} = await session({width:1440,height:900},true);
     try {
       await open(page,demoURL('inbox'));
-      await page.locator('#archive-ticket').click();
+      await conversationAction(page, '#archive-ticket');
       await textIncludes(page,'#toast','archived in this tab');
       await visible(page,'#toast');
       await page.locator('#toast button').click();
@@ -442,7 +449,8 @@ try {
         await page.getByLabel('Document actions', {exact:true}).click();
         await page.locator('#save-note').click();
         await page.reload();
-        await page.locator('[data-note="1"]').click();
+        await visible(page,'#note-title');
+        assert.equal(await page.locator('[data-note="1"]').isVisible(),false,'Reload retains the open phone document');
         assert.equal(await page.locator('#note-title').inputValue(),title);
         await page.setViewportSize({width:390,height:640});
         await noOverflow(page);
@@ -477,7 +485,7 @@ try {
     try{
       await open(page,demoURL('inbox'));
       await page.locator('#reply-text').fill('A saved reply.\n');await page.locator('#send-reply').click();
-      await page.locator('#archive-ticket').click();await page.locator('#toast button').click();
+      await conversationAction(page, '#archive-ticket');await page.locator('#toast button').click();
       await page.locator('#new-conversation').click();
       for(const [name,value] of Object.entries({name:'Léa Martin',email:'lea@example.test',subject:'Reading day',body:'原始訊息 / Original message\n'}))await page.locator('#conversation-form [name='+name+']').fill(value);
       await page.getByRole('button',{name:'Save conversation',exact:true}).click();
@@ -567,13 +575,13 @@ try {
       await open(page,demoURL('inbox'));
       await page.locator('[data-ticket="1040"]').click();
       await textIncludes(page,'.thread .tag','Waiting');
-      await page.locator('#archive-ticket').click();
+      await conversationAction(page, '#archive-ticket');
       await page.locator('#inbox-filter').selectOption('archived');
       await textIncludes(page,'.thread .tag','Archived');
       assert.equal(await page.locator('#reply-text').count(),0);
       await page.reload({waitUntil:'load'});
       await page.locator('#inbox-filter').selectOption('archived');
-      await page.locator('#archive-ticket').click();
+      await conversationAction(page, '#archive-ticket');
       assert.equal(await page.locator('[data-ticket]').count(),0);
       await page.locator('#inbox-filter').selectOption('waiting');
       await page.locator('[data-ticket="1040"]').click();
@@ -619,7 +627,8 @@ try {
       await page.locator('#note-title').press('Control+s');
       await textIncludes(page,'#save-state','Saved');
       await page.reload({waitUntil:'load'});
-      await page.locator('[data-note="1"]').click();
+      await visible(page,'#note-title');
+      assert.equal(await page.locator('[data-note="1"]').isVisible(),false,'Reload retains the open phone document');
       assert.equal(await page.locator('#note-title').inputValue(),'Renamed through the keyboard');
     }finally{await context.close();}
   });
@@ -650,6 +659,7 @@ try {
       const workspace=await context.newPage();
       await workspace.goto(new URL(await page.locator('#open-demo').getAttribute('href'),baseURL).href,{waitUntil:'load'});
       await workspace.locator('.app-shell').waitFor();
+      if(!(await workspace.locator('.demo-options>summary').isVisible()))await workspace.locator('#back-notes').click();
       await workspace.locator('.demo-options>summary').click();
       await workspace.locator('#reset-data').click();
       assert.equal(await workspace.locator('[data-note]').count(),1);
@@ -686,6 +696,12 @@ try {
           if(width<=760&&scene==='inbox')await page.locator('[data-ticket]').first().click();
           if(width<=760&&scene==='editor')await page.locator('[data-note]').first().click();
           await noOverflow(page);
+          if(scene==='inbox'){
+            const jump=page.locator('#jump-reply');await visible(page,'#jump-reply');
+            const entry=await jump.boundingBox();
+            assert.ok(entry.y>=0&&entry.y+entry.height<=height+1,'Reply entry clipped at '+width+'×'+height+' '+JSON.stringify(entry));
+            await jump.click();await page.locator('#reply-text').fill('A reply reached through the visible Reply action.');
+          }
           const target=scene==='inbox'?'#send-reply':scene==='editor'?'#save-note':'#date-range';
           await visible(page,target);
           const box=await page.locator(target).boundingBox();

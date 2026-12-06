@@ -1,0 +1,223 @@
+--- a/apps/web/src/components/FirstDaySetup.css
++++ b/apps/web/src/components/FirstDaySetup.css
+@@ -1,20 +1,23 @@
+-.first-day { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-block-end: 1rem; }
+-.first-day-health,.first-day-workout { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem; min-inline-size: 0; background: var(--surface); border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line)); border-radius: 1.25rem; }
+-.first-day-health > svg { color: var(--sleep); }
+-.first-day-workout > svg { color: var(--accent); }
+-.first-day h2 { font-size: clamp(1.25rem, 1rem + 1.5cqi, 1.75rem); line-height: 1.35; letter-spacing: -.04em; margin: 0; }
+-.first-day .btn { margin-block-start: auto; min-block-size: 3rem; }
+-.first-day-options { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); min-inline-size: 0; gap: 1rem; }
+-.first-day-options a { display: flex; align-items: center; gap: .75rem; padding: 1rem .5rem; min-block-size: 3.5rem; border-block-end: 1px solid var(--line); }
++.first-day { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(15rem, 1fr); gap: 2rem; align-items: stretch; margin-block: 1.5rem 2rem; }
++.first-day-workout { display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; min-inline-size: 0; padding: clamp(1.5rem, 4cqi, 3.5rem); border-radius: 1.25rem; background: #e9eedb; color: #26311e; }
++.first-day-workout > svg { color: #53683b; }
++.first-day h2 { font-size: clamp(2.5rem, 5.6cqi, 4.75rem); font-weight: 550; line-height: 1.2; letter-spacing: -.04em; margin: 0; overflow-wrap: anywhere; }
++.first-day .btn.primary { background: #26311e; border-color: #26311e; color: #e9eedb; min-block-size: 3.25rem; gap: 1.5rem; margin-block-start: 1rem; padding-inline: 1.25rem; }
++.first-day .btn.primary:hover { background: #39462d; }
++.first-day-options { display: flex; flex-direction: column; justify-content: center; min-inline-size: 0; padding-block: 1rem; }
++.first-day-options a { display: flex; align-items: center; gap: .875rem; min-block-size: 4.5rem; padding: 1rem .25rem; border-block-end: 1px solid var(--line); }
++.first-day-options a:first-child { border-block-start: 1px solid var(--line); }
+ .first-day-options a > svg:first-child { color: var(--accent); flex-shrink: 0; }
+-.first-day-options strong { min-inline-size: 0; font-size: .9375rem; font-weight: 550; overflow-wrap: anywhere; }
++.first-day-options strong { min-inline-size: 0; font-size: .9375rem; font-weight: 500; overflow-wrap: anywhere; }
+ .first-day-options a > svg:last-child { margin-inline-start: auto; color: var(--muted); flex-shrink: 0; }
+-@container workspace (max-width: 40rem) {
+-  .first-day { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+-  .first-day-health,.first-day-workout { display:grid; grid-template-columns:auto minmax(0,1fr); padding:1rem; gap:.75rem; align-items:center; }
+-  .first-day .btn { grid-column:1 / -1; inline-size:100%; justify-content:center; }
+-  .first-day-options { gap:.75rem; }
+-  .first-day-options a { gap:.5rem; padding:.75rem .25rem; }
+-  .first-day-options strong { font-size:.8125rem; }
+-  .first-day-options a > svg:last-child { display:none; }
++@container workspace (max-width: 42rem) {
++  .first-day { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-block-start: .5rem; }
++  .first-day-workout { gap: 1.5rem; padding: 1.5rem; }
++  .first-day h2 { font-size: clamp(2rem, 9cqi, 3.5rem); }
++  .first-day .btn.primary { inline-size: 100%; justify-content: space-between; margin-block-start: .25rem; }
++  .first-day-options { flex-direction: row; gap: .75rem; padding-block: .5rem; align-items: flex-start; }
++  .first-day-options a { flex: 1; flex-direction: column; align-items: flex-start; gap: .75rem; min-block-size: 3.5rem; padding: .5rem 0; border: 0; }
++  .first-day-options a:first-child { border: 0; }
++  .first-day-options a > svg:last-child { display: none; }
++  .first-day-options strong { font-size: .8125rem; }
+ }
+--- a/apps/web/src/components/FirstDaySetup.tsx
++++ b/apps/web/src/components/FirstDaySetup.tsx
+@@ -6,19 +6,15 @@
+ 
+ export function FirstDaySetup({ ctx }: { ctx: UIContext }) {
+     return <section className="first-day" aria-label={c('開始使用', 'Get started', '始める')}>
+-        <div className="first-day-health">
+-            <Icon name="moon" size={28}/>
+-            <h2>{c('睡眠與恢復', 'Sleep & recovery', '睡眠と回復')}</h2>
+-            <a className="btn primary" href="#/settings/connections">{c('連接手機與手錶', 'Connect phone & watch', 'スマホと時計を連携')}<Icon name="arrow" size={18}/></a>
+-        </div>
+         <div className="first-day-workout">
+-            <Icon name="train" size={28}/>
+-            <h2>{c('開始你的第一堂訓練', 'Your first workout starts here', '最初のトレーニングを始めよう')}</h2>
++            <Icon name="train" size={32}/>
++            <h2>{c('開始你的', 'Your first', '最初の')}<br/>{c('第一堂訓練。', 'workout.', 'トレーニング。')}</h2>
+             <Button kind="primary" onClick={() => ctx.goto('/train?new=1')}>
+-                {c('開始訓練', 'Start workout', 'トレーニングを開始')}<Icon name="arrow" size={18}/>
++                {c('開始訓練', 'Start workout', 'トレーニングを開始')}<Icon name="arrow" size={20}/>
+             </Button>
+         </div>
+-        <nav className="first-day-options">
++        <nav className="first-day-options" aria-label={c('其他開始方式', 'Other ways to begin', 'ほかの始め方')}>
++            <a href="#/settings/connections"><Icon name="moon" size={23}/><strong>{c('連接手機與手錶', 'Connect phone & watch', 'スマホと時計を連携')}</strong><Icon name="arrow" size={17}/></a>
+             <a href="#/settings/data"><Icon name="download" size={23}/><strong>{c('匯入既有紀錄', 'Bring your history', '過去の記録を取り込む')}</strong><Icon name="arrow" size={17}/></a>
+             <a href="#/nutrition"><Icon name="nutrition" size={23}/><strong>{c('記錄第一餐', 'Log your first meal', '最初の食事を記録')}</strong><Icon name="arrow" size={17}/></a>
+         </nav>
+--- a/apps/web/src/components/SetLogger.tsx
++++ b/apps/web/src/components/SetLogger.tsx
+@@ -195,7 +195,8 @@
+     const [historyExpanded, setHistoryExpanded] = React.useState(false);
+     const [orderAnnouncement, setOrderAnnouncement] = React.useState('');
+     const [removedDraft, setRemovedDraft] = React.useState<Draft | null>(null);
+-    React.useEffect(() => setRemovedDraft(null), [block.id, ctx.repo, ctx.user.id, ctx.privacyGeneration]);
++    const [removedSet, setRemovedSet] = React.useState<{ id: string; index: number } | null>(null);
++    React.useEffect(() => { setRemovedDraft(null); setRemovedSet(null); }, [block.id, ctx.repo, ctx.user.id, ctx.privacyGeneration]);
+     const retryRead = React.useRef<() => void>(() => {});
+     React.useEffect(() => {
+         if (typeof window === 'undefined') return;
+@@ -438,7 +439,25 @@
+         delete edits[draft.id]; delete positions[draft.id];
+         update({ ...state, drafts: state.drafts.filter(item => item.id !== draft.id), edits, positions: Object.keys(positions).length ? positions : undefined });
+         setRemovedDraft(row ? null : draft);
++        setRemovedSet(row ? { id: row.id, index } : null);
++        setOrderAnnouncement(c(`第 ${index + 1} 組已刪除，可復原。`, `Set ${index + 1} deleted. Undo is available.`, `セット ${index + 1} を削除しました。元に戻せます。`));
+         return true;
++    }
++    async function restoreRemovedSet() {
++        if (!removedSet || !loaded.current || !isCurrent() || disabled || busy.current) return;
++        busy.current = true; setSaving(removedSet.id); setError('');
++        try {
++            const row = await ctx.repo.get('sets', removedSet.id);
++            if (!isCurrent()) return;
++            if (!row || row.userId !== ctx.user.id || row.data.blockId !== block.id) throw Error(t('找不到這一組。'));
++            if (row.deletedAt) await ctx.write('sets', row.data, row.id, false, row.revision);
++            if (!isCurrent()) return;
++            setShowRecorded(true);
++            setRemovedSet(null);
++            setOrderAnnouncement(c(`第 ${removedSet.index + 1} 組已復原。`, `Set ${removedSet.index + 1} restored.`, `セット ${removedSet.index + 1} を元に戻しました。`));
++        } catch {
++            if (isCurrent()) setError(c('這一組尚未復原，請再試一次。', 'The set could not be restored. Try again.', 'セットを元に戻せませんでした。もう一度お試しください。'));
++        } finally { if (isCurrent()) { busy.current = false; setSaving(''); } }
+     }
+     function restoreRemovedDraft() {
+         if (!removedDraft || !loaded.current || !isCurrent() || disabled || busy.current) return;
+@@ -671,7 +690,7 @@
+         <div className="set-add-actions"><Button kind="small add-set-row" data-ux-action="add_set" disabled={!state || !!saving || disabled} onClick={addSet} onKeyDown={(event: React.KeyboardEvent<HTMLButtonElement>) => {
+             if (event.key !== 'Enter') return;
+             if (event.repeat || addHeld.current) { event.preventDefault(); event.stopPropagation(); } else addHeld.current = true;
+-        }} onKeyUp={(event: React.KeyboardEvent<HTMLButtonElement>) => { if (event.key === 'Enter') addHeld.current = false; }} onBlur={() => { addHeld.current = false; }}><Icon name="plus" size={16}/>{t('新增組')}</Button>{removedDraft && <Button kind="text small" disabled={!!saving || disabled} onClick={restoreRemovedDraft}>{c('復原刪除', 'Undo delete', '削除を元に戻す')}</Button>}</div>
++        }} onKeyUp={(event: React.KeyboardEvent<HTMLButtonElement>) => { if (event.key === 'Enter') addHeld.current = false; }} onBlur={() => { addHeld.current = false; }}><Icon name="plus" size={16}/>{t('新增組')}</Button>{(removedDraft || removedSet) && <Button kind="text small undo-set-delete" disabled={!!saving || disabled} onClick={() => removedSet ? void restoreRemovedSet() : restoreRemovedDraft()}>{c('復原刪除', 'Undo delete', '削除を元に戻す')}</Button>}</div>
+         {state && hasBatchInput() && <div className="set-recover-input-wrap">{(!Number.isInteger(recoveryCount) || recoveryCount < 1 || recoveryCount > 50) && <label className="field"><span>{t('組數')}</span><input type="number" aria-label={t('恢復組數')} min="1" max="50" step="1" value={Number.isFinite(recoveryCount) ? recoveryCount : ''} disabled={!!saving || disabled} onChange={event => update({ ...current.current, batchCount: Number(event.target.value) })}/></label>}<Button kind="text small set-recover-input" disabled={!!saving || disabled} onClick={restoreBatch}>{Number.isInteger(recoveryCount) && recoveryCount >= 1 && recoveryCount <= 50 ? t`恢復 ${recoveryCount} 組` : t('恢復輸入')}</Button></div>}
+         {error && <div className="error-box" role="alert">{t(error)}{!state && <Button kind="small" disabled={reading || !!saving} onClick={() => { if (isCurrent()) retryRead.current(); }}>{c('重試', 'Retry', '再試行')}</Button>}</div>}
+     </section>;
+--- a/apps/web/src/components/TodayOverview.tsx
++++ b/apps/web/src/components/TodayOverview.tsx
+@@ -107,8 +107,8 @@
+     const inlinePlan=Boolean(active&&active.data.date===date&&workoutAdvice.suggestedChoice==='plan'&&!active.data.recoveryDecision);
+     const scoreBand=recoveryScoreBand(summary.recoveryDisplay.score,summary.recovery?.mode,summary.recoveryDisplay.kind);
+     const heading=(action:React.ReactNode)=><header className="page-heading today-heading"><div className="today-heading-identity"><h1>{c('今日','Today','今日')}</h1><time dateTime={date}>{new Intl.DateTimeFormat(locale,{month:'long',day:'numeric',weekday:'short',timeZone:'UTC'}).format(new Date(date+'T12:00Z'))}</time></div><div className="today-heading-actions"><Button kind="text icon" className="today-device-action" aria-label={c('裝置與同步','Devices & sync','デバイスと同期')} title={c('裝置與同步','Devices & sync','デバイスと同期')+' · '+ctx.syncStatus} onClick={()=>ctx.modal(c('裝置與同步','Devices & sync','デバイスと同期'),<HealthDeviceStatus ctx={ctx}/>)}><Icon name="watch" size={20}/>{(ctx.pending>0||ctx.syncStatus!=='已同步')&&<span className="today-sync-pending" aria-hidden="true"/>}</Button>{action}<span className="page-coach-anchor" id="page-coach-anchor"/></div></header>;
++    if (firstDay) return <div className="today-overview is-first-day">{heading(null)}<FirstDaySetup ctx={ctx}/></div>;
+     return <div className="today-overview"><OverviewBlocks ctx={ctx} heading={heading} settings={settings}>
+-        {firstDay&&<OverviewBlock blockId="setup" title={c("開始使用","Get started","はじめる")} width={12}><FirstDaySetup ctx={ctx}/></OverviewBlock>}
+         <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={6}><section className={'today-workout'+(!active&&!plan?' is-unplanned':'')} data-overview-workout data-compact={workoutName.length<=48&&!workoutPreview.length||undefined}><div className="today-workout-heading"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):c('今日課表','Today’s plan','今日のプラン')}</span>{active&&<span className="today-workout-scope">{workoutPreview.length} {c('個動作','exercises','種目')}</span>}{inlinePlan&&<a className="today-workout-context" href={'#/train?session='+encodeURIComponent(active!.id)}>{recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>}<a href={'#/plans?view=schedule&date='+date} aria-label={c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a></div>
+             <h2 data-long-title={workoutName.length>48||undefined}><a href={active?'#/train?session='+encodeURIComponent(active.id):'#/plans?view=schedule&date='+date} title={workoutName}>{workoutName}</a></h2>
+             {!inlinePlan&&(!active||active.data.date===date)&&<div className="today-workout-advice" data-overview-recovery-choice={workoutAdvice.suggestedChoice}><a href={active?'#/train?session='+encodeURIComponent(active.id):'#/body/recovery?date='+date}>{!active&&!plan&&workoutAdvice.suggestedChoice==='plan'?c('依原定強度訓練','Train at intended intensity','予定の強度でトレーニング'):recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>{active?.data.recoveryDecision&&<p>{c('已選擇：','Selected: ','選択：')}{recoveryChoiceLabel(active.data.recoveryDecision.choice)}</p>}</div>}
+--- a/apps/web/src/pages/Nutrition.css
++++ b/apps/web/src/pages/Nutrition.css
+@@ -176,3 +176,22 @@
+  .nutrition-date-navigation > .nutrition-period-options { margin-inline-start: 0; }
+  .nutrition-date-navigation > time { min-inline-size: 0; font-size: .8125rem; overflow-wrap: anywhere; }
+ }
++
++/* The recorded meal leads the diary; occasional day controls share date options. */
++.nutrition-page .nutrition-date-navigation { margin-block: 0; }
++.nutrition-page .nutrition-stat-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr)); gap: .5rem; }
++.nutrition-page .nutrition-stat { padding: .75rem .625rem; border-radius: .75rem; min-inline-size: 0; }
++.nutrition-page .nutrition-stat strong { font-size: 1.5rem; line-height: 1.25; overflow-wrap: anywhere; }
++.nutrition-page .nutrition-stat strong small { font-size: .75rem; }
++.nutrition-day-options { flex: 1 1 100%; min-inline-size: 0; border-block-start: 1px solid var(--line); }
++.nutrition-day-options .nutrition-energy-link { margin-block: .25rem 0; }
++.nutrition-day-options .nutrition-energy { margin-block: .25rem 0; }
++.nutrition-day-options .nutrition-day-complete { padding-block: .5rem; }
++@container nutrition (inline-size < 41rem) {
++  .nutrition-page > .page-heading { align-items: center; flex-wrap: wrap; gap: .5rem; }
++  .nutrition-page > .page-heading h1 { font-size: 1.5rem; }
++  .nutrition-page > .page-heading > .nutrition-actions { width: auto; margin-inline-start: auto; }
++  .nutrition-page > .page-heading .nutrition-actions .btn.icon { padding: .5rem; min-inline-size: 2.75rem; }
++  .nutrition-page .nutrition-date-navigation { flex-wrap: wrap; }
++  .nutrition-page .nutrition-date-navigation > input[type=date] { flex: 1 1 8rem; }
++}
+--- a/apps/web/src/pages/Nutrition.tsx
++++ b/apps/web/src/pages/Nutrition.tsx
+@@ -514,7 +514,7 @@
+         finally { confirmationBusy.current = false; if (active()) setConfirming(false); }
+     };
+     return <div className="nutrition-page"><Heading title={t('營養與飲食')} action={<div className="nutrition-actions">
+-            {tab === 'daily' && <><Button onClick={() => ctx.modal(t('拍照記錄餐點'), <MealPhotoForm ctx={ctx} initialDate={date}/>)}>{t('拍照記錄')}</Button><Button kind="primary" onClick={() => openMeal()}><Icon name="plus" size={18}/>{t('新增餐點')}</Button></>}
++            {tab === 'daily' && <><Button kind="icon" aria-label={t('拍照記錄')} title={t('拍照記錄')} onClick={() => ctx.modal(t('拍照記錄餐點'), <MealPhotoForm ctx={ctx} initialDate={date}/>)}><Icon name="camera" size={20}/></Button><Button kind="primary" onClick={() => openMeal()}><Icon name="plus" size={18}/>{t('新增餐點')}</Button></>}
+             {tab === 'foods' && <><Button onClick={() => ctx.modal(t('營養標示辨識'), <MealPhotoForm ctx={ctx} mode="label"/>)}>{t('掃描營養標示')}</Button><Button kind="primary" onClick={() => ctx.modal(t('建立私人食品'), <FoodForm ctx={ctx}/>)}><Icon name="plus" size={18}/>{t('新增食品')}</Button></>}
+             {tab === 'recipes' && <><Button onClick={() => openMeal('batch')}>{t('一次料理分配多餐')}</Button><Button kind="primary" onClick={() => openMeal('recipe')}><Icon name="plus" size={18}/>{t('建立食譜')}</Button></>}
+             {tab === 'targets' && <Button kind="primary" onClick={() => ctx.modal(t('攝取目標'), <NutritionTargetForm ctx={ctx}/>)}><Icon name="plus" size={18}/>{t('新增目標')}</Button>}
+@@ -525,10 +525,9 @@
+             {from === date ? <input type="date" aria-label={t('日期')} value={date} onChange={event => { if (event.target.value) navigate({ from: event.target.value, date: event.target.value }); }}/> : <time>{from} — {date}</time>}
+             <Button kind="icon" aria-label={c('後一天', 'Next day', '翌日')} onClick={() => navigate({ from: dayMove(from, 1), date: dayMove(date, 1) })}><Icon name="arrow" size={18}/></Button>
+             <Button kind="text" onClick={() => navigate({ date: today(), from: today() })}>{t('今天')}</Button>
+-        <details className="nutrition-period-options"><summary aria-label={t('篩選')} title={t('篩選')}><Icon name="settings" size={18}/></summary><div className="nutrition-toolbar nutrition-range-toolbar"><NutritionLabel label="開始日期"><input type="date" value={from} max={date} onChange={event => navigate({ from: event.target.value })}/></NutritionLabel><NutritionLabel label="結束日期"><input type="date" value={date} min={from} onChange={event => { navigate({ date: event.target.value, ...(from === date ? { from: event.target.value } : {}) }); }}/></NutritionLabel><NutritionLabel label="攝取內容"><select value={view} onChange={event => navigate({ view: event.target.value as typeof view })}><option value="food">{c('僅飲食', 'Food-only', '食事のみ')}</option><option value="supplement">{c('僅保健食品', 'Supplement-only', 'サプリメントのみ')}</option><option value="combined">{c('飲食與保健食品合計', 'Combined', '食事とサプリメントの合計')}</option></select></NutritionLabel><Button onClick={() => navigate({ from: dayMove(date, -6) })}>{t('最近七天')}</Button></div></details></div>
++        <details className="nutrition-period-options"><summary aria-label={c('日期與選項', 'Date options', '日付のオプション')} title={c('日期與選項', 'Date options', '日付のオプション')}><Icon name="settings" size={18}/></summary><div className="nutrition-toolbar nutrition-range-toolbar"><NutritionLabel label="開始日期"><input type="date" value={from} max={date} onChange={event => navigate({ from: event.target.value })}/></NutritionLabel><NutritionLabel label="結束日期"><input type="date" value={date} min={from} onChange={event => { navigate({ date: event.target.value, ...(from === date ? { from: event.target.value } : {}) }); }}/></NutritionLabel><NutritionLabel label="攝取內容"><select value={view} onChange={event => navigate({ view: event.target.value as typeof view })}><option value="food">{c('僅飲食', 'Food-only', '食事のみ')}</option><option value="supplement">{c('僅保健食品', 'Supplement-only', 'サプリメントのみ')}</option><option value="combined">{c('飲食與保健食品合計', 'Combined', '食事とサプリメントの合計')}</option></select></NutritionLabel><Button onClick={() => navigate({ from: dayMove(date, -6) })}>{t('最近七天')}</Button>{from === date && <div className="nutrition-day-options"><NutritionDayComplete ctx={ctx} day={date}/><NutritionEnergy ctx={ctx} day={date}/></div>}</div></details></div>
+             {targets.length > 1 && <NutritionLabel label="比較目標版本"><select value={targetId} onChange={event => setTargetId(event.target.value)}><option value="">{t('此日期有多份目標，請選擇要比較的版本')}</option>{targets.map(row => <option key={row.id} value={row.id}>{row.data.name}</option>)}</select></NutritionLabel>}
+             {summary.data && (summary.data.recordedDates.length > 0 || targetValues) && <><div className="nutrition-stat-grid">{['energy', 'protein', 'carbohydrate', 'fat'].map(key => { const nutrient = NUTRIENTS.find(row => row.id === key)!, total = summary.data!.totals[key], goal = targetValues?.[key], comparison = goal ? compareNutritionTarget(total, goal) : null; return <div className="nutrition-stat" key={key}><span>{t(nutrient.name)}</span><strong>{nutrientNumber(total?.amount)} <small>{nutrient.unit}</small></strong>{goal && <small className="nutrition-stat-target">{t('目標')} {nutrientNumber(goal.amount)} {goal.unit}</small>}{comparison?.progress != null && <progress max={1} value={comparison.progress} aria-label={t(nutrient.name) + ' ' + t('目標')}/>}<span className="nutrition-stat-detail">{summary.data!.recordedDates.length > 0 && !total?.complete && <small>{t('營養資料不完整')}</small>}</span></div>; })}</div></>}
+-            {from===date&&<><NutritionEnergy ctx={ctx} day={date}/><NutritionDayComplete ctx={ctx} day={date}/></>}
+             <div className="nutrition-section-title"><h2>{t('餐點')}</h2>{records(ctx, 'nutrition_records').some(row => row.data.date === dayMove(date, -1) && row.data.status === 'consumed') && <Button onClick={() => ctx.modal(t('複製昨天餐點'), <div><p>{t('複製的餐點會保存為待確認，吃完後再標記已攝取。')}</p><Button kind="primary" onClick={async () => { try { if (!ctx.writeBatch) throw Error(t('批次寫入尚未就緒，請重新開啟。')); const previous = records(ctx, 'nutrition_records').filter(row => row.data.date === dayMove(date, -1) && row.data.status === 'consumed'); const entries = previous.map(row => { const data: Record<string, any> = { ...row.data, date, status: 'planned', timezone: getPreferences().timezone }; delete data.occurredAt; delete data.batchId; delete data.allocationId; delete data.recognitionId; return { kind: 'nutrition_records' as const, entityId: stableId('nutrition-copy-day', JSON.stringify([ctx.user.id, row.id, date])), data }; }).filter(entry => !ctx.rows.some(row => row.id === entry.entityId)); if (!entries.length) { ctx.toast(t`沒有可複製的餐點，或 ${date} 已建立複本。`); ctx.close(); return; } await ctx.writeBatch(entries); ctx.close(); ctx.toast(t('餐點已保存於本機，待確認攝取')); } catch (error: any) { setError(error.message); ctx.close(); } }}>{t`複製到 ${date}`}</Button></div> )}>{t('複製昨天')}</Button>}</div>
+             {meals.slice(0, limit).map(row => {
+                 const identity = mealDiaryIdentity(row.data as NutritionRecord);
+--- a/apps/web/src/pages/Training.css
++++ b/apps/web/src/pages/Training.css
+@@ -28,7 +28,7 @@
+   .training-history-records .session-set-count { margin-inline-start: 4.5rem; }
+   .training-history-records .session-item > svg { margin-inline-start: auto; }
+ }
+-.workout-editor { display: flex; flex-direction: column; min-block-size: calc(100dvh - 10rem); padding-block-end: 6rem; }
++.workout-editor { display: flex; flex-direction: column; min-block-size: 0; padding-block-end: 1rem; }
+ .workout-editor .compact-session-top { margin-block: 0 1.25rem; gap: .875rem; flex-wrap: nowrap; }
+ .workout-editor .compact-session-top > .grow { min-inline-size: 0; }
+ .workout-editor .compact-session-top h2 { font-size: clamp(1.5rem, 3cqi, 2rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.3; text-wrap: balance; overflow-wrap: anywhere; }
+@@ -63,12 +63,11 @@
+ .workout-exercise-actions .btn { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+ .workout-exercise-delete { color: var(--muted); }
+ .workout-editor > .training-save-bar {
+-  position: fixed;
+-  inset-inline-start: calc(var(--sidebar-width) + var(--content-gutter));
+-  inset-inline-end: var(--content-gutter);
++  position: sticky;
++  inset-inline: auto;
+   inset-block-end: max(1rem, env(safe-area-inset-bottom, 0px));
+-  max-inline-size: calc(var(--content-max) - var(--content-gutter) * 2);
+-  margin-inline: auto;
++  max-inline-size: none;
++  margin-inline: 0;
+   z-index: 14;
+   padding: .875rem 0;
+   border-block-start: 1px solid var(--hairline);
+@@ -80,7 +79,7 @@
+ .workout-editor > .training-completion-actions { display: flex; gap: .75rem; }
+ .workout-editor > .training-completion-actions > .btn { flex: 1; min-inline-size: 0; }
+ @media (min-width: 761px) {
+-  .app-shell:has(.page-coach-launcher) .workout-editor > .training-save-bar { padding-inline-end: 4.5rem; }
++  .app-shell:has(.page-coach-launcher) .workout-editor > .training-save-bar { padding-inline-end: 0; }
+ }
+ .app-shell:has(.workout-editor) .page-coach-launcher { flex-direction: column; align-items: flex-end; pointer-events: none; }
+ .app-shell:has(.workout-editor) .page-coach-launcher > button { pointer-events: auto; }
+@@ -148,7 +147,7 @@
+   .picker-single .picker-exercise { column-gap: .25rem; }
+ }
+ @media (max-width: 760px) {
+-  .workout-editor { min-block-size: calc(100dvh - 12rem); padding-block-end: 0; }
++  .workout-editor { min-block-size: 0; padding-block-end: 0; }
+   .workout-editor .compact-session-top { gap: .5rem; }
+   .workout-tools:has(.workout-plan-reference) { position: sticky; inset-block-start: calc(3.75rem + env(safe-area-inset-top, 0px)); z-index: 8; background: var(--bg); }
+   .workout-add-exercise > .btn { inline-size: 100%; }

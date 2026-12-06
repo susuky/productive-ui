@@ -1,0 +1,23 @@
+.first-day { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(15rem, 1fr); gap: 2rem; align-items: stretch; margin-block: 1.5rem 2rem; }
+.first-day-workout { display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; min-inline-size: 0; padding: clamp(1.5rem, 4cqi, 3.5rem); border-radius: 1.25rem; background: #e9eedb; color: #26311e; }
+.first-day-workout > svg { color: #53683b; }
+.first-day h2 { font-size: clamp(2.5rem, 5.6cqi, 4.75rem); font-weight: 550; line-height: 1.2; letter-spacing: -.04em; margin: 0; overflow-wrap: anywhere; }
+.first-day .btn.primary { background: #26311e; border-color: #26311e; color: #e9eedb; min-block-size: 3.25rem; gap: 1.5rem; margin-block-start: 1rem; padding-inline: 1.25rem; }
+.first-day .btn.primary:hover { background: #39462d; }
+.first-day-options { display: flex; flex-direction: column; justify-content: center; min-inline-size: 0; padding-block: 1rem; }
+.first-day-options a { display: flex; align-items: center; gap: .875rem; min-block-size: 4.5rem; padding: 1rem .25rem; border-block-end: 1px solid var(--line); }
+.first-day-options a:first-child { border-block-start: 1px solid var(--line); }
+.first-day-options a > svg:first-child { color: var(--accent); flex-shrink: 0; }
+.first-day-options strong { min-inline-size: 0; font-size: .9375rem; font-weight: 500; overflow-wrap: anywhere; }
+.first-day-options a > svg:last-child { margin-inline-start: auto; color: var(--muted); flex-shrink: 0; }
+@container workspace (max-width: 42rem) {
+  .first-day { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-block-start: .5rem; }
+  .first-day-workout { gap: 1.5rem; padding: 1.5rem; }
+  .first-day h2 { font-size: clamp(2rem, 9cqi, 3.5rem); }
+  .first-day .btn.primary { inline-size: 100%; justify-content: space-between; margin-block-start: .25rem; }
+  .first-day-options { flex-direction: row; gap: .75rem; padding-block: .5rem; align-items: flex-start; }
+  .first-day-options a { flex: 1; flex-direction: column; align-items: flex-start; gap: .75rem; min-block-size: 3.5rem; padding: .5rem 0; border: 0; }
+  .first-day-options a:first-child { border: 0; }
+  .first-day-options a > svg:last-child { display: none; }
+  .first-day-options strong { font-size: .8125rem; }
+}
