@@ -92,6 +92,31 @@ export function auditInterface({root = 'body', minTextPx = 12, targetPx = 24} = 
     }
     return clean(el.title || (el.matches('input,textarea') ? el.placeholder : ''));
   }
+  function clippedControl(el, r) {
+    if (r.bottom <= 0 || r.top >= innerHeight || r.right <= 0 || r.left >= innerWidth) return null;
+    let scrollX = false, scrollY = false;
+    for (let p = el.parentElement; p; p = p.parentElement) {
+      if (!(p instanceof HTMLElement)) continue;
+      const style = getComputedStyle(p);
+      if (style.display === 'inline' || style.display === 'contents') continue;
+      const b = p.getBoundingClientRect();
+      const left = b.left + p.clientLeft, top = b.top + p.clientTop;
+      const right = left + p.clientWidth, bottom = top + p.clientHeight;
+      const clipX = !scrollX && ['hidden','clip'].includes(style.overflowX);
+      const clipY = !scrollY && ['hidden','clip'].includes(style.overflowY);
+      const lostX = clipX ? Math.max(0, left - r.left) + Math.max(0, r.right - right) : 0;
+      const lostY = clipY ? Math.max(0, top - r.top) + Math.max(0, r.bottom - bottom) : 0;
+      const intersects = (!clipX || r.right > left && r.left < right) && (!clipY || r.bottom > top && r.top < bottom);
+      if (intersects && (lostX > 1 || lostY > 1)) {
+        return {ancestor:selector(p), clippedWidth:round(lostX), clippedHeight:round(lostY),
+          control:{left:round(r.left),top:round(r.top),right:round(r.right),bottom:round(r.bottom)},
+          clip:{left:round(left),top:round(top),right:round(right),bottom:round(bottom)}};
+      }
+      scrollX ||= ['auto','scroll'].includes(style.overflowX) && p.scrollWidth > p.clientWidth + 1;
+      scrollY ||= ['auto','scroll'].includes(style.overflowY) && p.scrollHeight > p.clientHeight + 1;
+    }
+    return null;
+  }
   function background(el) {
     let mixed = [0, 0, 0, 0];
     for (let p = el; p; p = p.parentElement) {
@@ -145,6 +170,8 @@ export function auditInterface({root = 'body', minTextPx = 12, targetPx = 24} = 
       const inline = el.matches('a') && s.display === 'inline';
       if (!inline && (r.width < targetPx || r.height < targetPx)) findings.push({rule:'target-size', selector:loc, width:round(r.width), height:round(r.height), targetPx});
       if (!controlName(el)) findings.push({rule:'control-name', selector:loc});
+      const clipping = clippedControl(el, r);
+      if (clipping) findings.push({rule:'control-clipped-by-ancestor', selector:loc, name:controlName(el), ...clipping});
       const popup = el.closest('dialog[open],[role="dialog"],[role="menu"],[popover],details[open]');
       if (popup && r.bottom > 0 && r.top < innerHeight && (r.left < -1 || r.right > innerWidth + 1)) {
         findings.push({rule:'popup-control-outside-viewport', selector:loc, name:controlName(el),
