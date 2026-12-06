@@ -4,21 +4,18 @@ import Foundation
 final class ReviewerUITests: XCTestCase {
  let app = XCUIApplication(bundleIdentifier: "com.productiveui.afterlight")
  var actions: [String] = []
- func log(_ message: String) {
-  actions.append("\(Date().ISO8601Format()) — \(message)")
-  print("NC38_ACTION: " + message)
- }
+ var currentSearch = ""
+ func log(_ message: String) { actions.append("\(Date().ISO8601Format()) — \(message)");print("NC38_ACTION: "+message) }
  func controller(_ route: String) throws -> [String: Any] {
-  let data = try Data(contentsOf: URL(string:"http://127.0.0.1:8766"+route)!)
-  let result = try JSONSerialization.jsonObject(with:data) as! [String:Any]
-  if let error=result["error"] as? String {
-   throw NSError(domain:"ReviewerController",code:1,userInfo:[NSLocalizedDescriptionKey:error])
-  }
-  log("Controller " + route + " -> " + String(data:data,encoding:.utf8)!)
+  let data=try Data(contentsOf:URL(string:"http://127.0.0.1:8766"+route)!)
+  let result=try JSONSerialization.jsonObject(with:data) as! [String:Any]
+  if let error=result["error"] as? String { throw NSError(domain:"ReviewerController",code:1,userInfo:[NSLocalizedDescriptionKey:error]) }
+  log("Controller "+route+" -> "+String(data:data,encoding:.utf8)!)
   return result
  }
+ func original(_ key: String) throws -> String { try controller("/original?key="+key)["value"] as! String }
  func capture(_ name: String) {
-  log("Capture " + name)
+  log("Capture "+name)
   let s=XCTAttachment(screenshot:app.screenshot());s.name=name;s.lifetime = .keepAlways;add(s)
   let h=XCTAttachment(string:app.debugDescription);h.name=name+"-hierarchy";h.lifetime = .keepAlways;add(h)
  }
@@ -26,73 +23,174 @@ final class ReviewerUITests: XCTestCase {
   let a=XCTAttachment(string:actions.joined(separator:"\n"));a.name="complete-actions";a.lifetime = .keepAlways;add(a)
   super.tearDown()
  }
- func button(_ names: [String]) -> XCUIElement {
-  app.buttons.matching(NSPredicate(format:"label IN %@", names)).firstMatch
- }
- func paste(_ key: String, into field: XCUIElement) throws {
-  let original=try controller("/clipboard?key="+key)["value"] as! String
-  XCTAssertTrue(field.waitForExistence(timeout:5), "Input absent for "+key)
-  log("Focus input for "+key)
-  field.tap()
-  field.press(forDuration:1.2)
-  let pasteButton=button(["Paste","貼上"])
-  let pasteMenu=app.menuItems.matching(NSPredicate(format:"label IN %@", ["Paste","貼上"])).firstMatch
-  if pasteButton.waitForExistence(timeout:2) { pasteButton.tap() }
-  else if pasteMenu.waitForExistence(timeout:2) { pasteMenu.tap() }
-  else { capture("paste-menu-missing-"+key.replacingOccurrences(of:".",with:"-"));throw NSError(domain:"NativePasteMissing",code:1) }
-  let allow=button(["Allow Paste","允許貼上"])
-  if allow.waitForExistence(timeout:1) { allow.tap() }
-  log("Native paste "+key+" = "+original+"; observed field value = "+String(describing:field.value))
- }
- func tap(_ element: XCUIElement, _ name: String) {
-  XCTAssertTrue(element.waitForExistence(timeout:5), name+" absent")
+ func button(_ names:[String]) -> XCUIElement { app.buttons.matching(NSPredicate(format:"label IN %@",names)).firstMatch }
+ func tap(_ element:XCUIElement,_ name:String) {
+  XCTAssertTrue(element.waitForExistence(timeout:5),name+" absent")
   log("Tap "+name);element.tap()
  }
- func snapshot(_ name: String) throws { _ = try controller("/snapshot?name="+name) }
- func launch() {
-  app.launchArguments=["-AppleLanguages","(zh-Hant)","-AppleLocale","zh_TW"]
-  app.launch()
+ func paste(_ key:String,into field:XCUIElement) throws {
+  let value=try controller("/clipboard?key="+key)["value"] as! String
+  XCTAssertTrue(field.waitForExistence(timeout:5),"Input absent for "+key)
+  log("Focus input "+field.identifier+" for "+key);field.tap();field.press(forDuration:1.2)
+  let menu=app.menuItems.matching(NSPredicate(format:"label IN %@",["貼上","Paste"])).firstMatch
+  if menu.waitForExistence(timeout:2) { menu.tap() }
+  else {
+   let b=button(["貼上","Paste"])
+   if b.exists { b.tap() } else { capture("paste-menu-missing-"+key.replacingOccurrences(of:".",with:"-"));throw NSError(domain:"NativePasteMissing",code:1) }
+  }
+  let allow=button(["允許貼上","Allow Paste"]);if allow.exists { allow.tap() }
+  log("Native paste "+key+" = "+value+"; full observed field value = "+String(describing:field.value))
+ }
+ func snapshot(_ name:String) throws { _ = try controller("/snapshot?name="+name) }
+ func launch() { app.launchArguments=["-AppleLanguages","(zh-Hant)","-AppleLocale","zh_TW"];app.launch() }
+ func home() {
+  for _ in 0..<4 {
+   let back=app.buttons["BackButton"]
+   if back.exists && back.isHittable { tap(back,"back to "+back.label) } else { break }
+  }
+ }
+ func openTitle(_ title:String,_ name:String) {
+  let item=app.buttons.matching(NSPredicate(format:"label CONTAINS %@",title)).firstMatch
+  for _ in 0..<6 { if item.exists && item.isHittable { break };log("Swipe up to "+name);app.swipeUp() }
+  tap(item,name)
+ }
+ func choosePastDate() {
+  tap(app.buttons["visit-date"],"visit date")
+  capture("14-date-picker-original")
+  let wheels=app.pickerWheels.allElementsBoundByIndex
+  log("Native date wheels: "+wheels.map { String(describing:$0.value) }.joined(separator:" | "))
+  if wheels.count >= 3 {
+   for wheel in wheels {
+    let value=wheel.value as? String ?? ""
+    if value.contains("年") { wheel.adjust(toPickerWheelValue:"2026年") }
+    else if value.contains("月") { wheel.adjust(toPickerWheelValue:"11月") }
+    else if value.contains("日") { wheel.adjust(toPickerWheelValue:"29日") }
+   }
+  } else {
+   let previous=app.buttons.matching(NSPredicate(format:"label CONTAINS %@ OR label CONTAINS %@ OR label CONTAINS %@", "上一個月","上個月","Previous Month")).firstMatch
+   if previous.exists { tap(previous,"previous calendar month") }
+   let day=app.buttons.matching(NSPredicate(format:"label == %@ OR label CONTAINS %@","29","11月29日")).firstMatch
+   if day.exists && day.isHittable { tap(day,"29 November") }
+  }
+  capture("15-date-picker-selected")
+  let done=button(["完成","Done"])
+  if done.exists && done.isHittable { tap(done,"finish date selection") }
+  else { log("Tap outside native date popover");app.coordinate(withNormalizedOffset:CGVector(dx:0.5,dy:0.12)).tap() }
+  capture("16-date-return")
+ }
+ func createVisit(_ index:Int) throws {
+  home();tap(app.buttons["add-visit"],"new exhibition \(index)")
+  capture("visit-\(index)-form")
+  if index == 1 { choosePastDate() }
+  try paste("exhibitions.\(index).title",into:app.textFields["title-field"])
+  try paste("exhibitions.\(index).venue",into:app.textFields["place-field"])
+  try paste("exhibitions.\(index).thought",into:app.textViews["note-field"])
+  capture("visit-\(index)-working-keyboard")
+  tap(app.buttons["save-record"],"save exhibition \(index)")
+  capture("visit-\(index)-saved")
+  XCTAssertEqual(app.staticTexts["record-title"].label,try original("exhibitions.\(index).title"))
+  XCTAssertEqual(app.staticTexts["record-note"].label,try original("exhibitions.\(index).thought"))
+ }
+ func createArtwork(_ index:Int) throws {
+  tap(app.buttons["add-work"],"new artwork \(index)")
+  try paste("artworks.\(index).title",into:app.textFields["title-field"])
+  try paste("artworks.\(index).artist",into:app.textFields["place-field"])
+  try paste("artworks.\(index).thought",into:app.textViews["note-field"])
+  capture("work-\(index)-working-keyboard")
+  tap(app.buttons["save-record"],"save artwork \(index)")
+  capture("work-\(index)-saved")
+  XCTAssertEqual(app.staticTexts["record-title"].label,try original("artworks.\(index).title"))
+  XCTAssertEqual(app.staticTexts["record-note"].label,try original("artworks.\(index).thought"))
+ }
+ func searchField() -> XCUIElement { app.searchFields.firstMatch.exists ? app.searchFields.firstMatch : app.textFields.firstMatch }
+ func clearSearch() {
+  let field=searchField()
+  if !currentSearch.isEmpty {
+   let clear=field.buttons.firstMatch
+   if clear.exists && clear.isHittable { tap(clear,"clear search") }
+   else {
+    log("Native delete current search "+currentSearch)
+    field.coordinate(withNormalizedOffset:CGVector(dx:0.92,dy:0.5)).tap()
+    field.typeText(String(repeating:XCUIKeyboardKey.delete.rawValue,count:currentSearch.count))
+   }
+   currentSearch=""
+  }
+ }
+ func search(_ key:String,titleKey:String,noteKey:String,_ name:String) throws {
+  home();clearSearch()
+  let field=searchField()
+  try paste(key,into:field);currentSearch=try original(key)
+  capture(name+"-results")
+  let title=try original(titleKey)
+  openTitle(title,name+" result")
+  capture(name+"-opened")
+  XCTAssertEqual(app.staticTexts["record-title"].label,title)
+  XCTAssertEqual(app.staticTexts["record-note"].label,try original(noteKey))
+  try snapshot(name)
  }
  func testJourney() throws {
-  continueAfterFailure=false
-  launch()
-  capture("01-initial")
-  tap(app.buttons["add-visit"], "記下第一場展覽")
-  capture("02-exhibition-form")
-  log("Exhibition fields: "+app.textFields.allElementsBoundByIndex.map { "\($0.identifier) | \($0.label) | \(String(describing:$0.value))" }.joined(separator:"; "))
-  if app.textFields.count > 0 { try paste("exhibitions.0.title", into:app.textFields.element(boundBy:0)) }
-  if app.textFields.count > 1 { try paste("exhibitions.0.venue", into:app.textFields.element(boundBy:1)) }
-  capture("03-exhibition-filled")
-  let saveVisit=app.buttons.matching(NSPredicate(format:"label IN %@", ["儲存","完成","建立","開始記錄","記下展覽","Save","Done"])).firstMatch
-  if saveVisit.exists && saveVisit.isHittable { tap(saveVisit,"save exhibition") }
-  else {
-   let navButtons=app.navigationBars.buttons.allElementsBoundByIndex.filter { $0.isEnabled && $0.isHittable && !["取消","關閉","返回","Cancel","Close"].contains($0.label) }
-   if let b=navButtons.last { tap(b,"navigation primary "+b.label) }
-   else { capture("no-exhibition-save-selection");return }
-  }
-  capture("04-exhibition-saved")
-  try snapshot("01-exhibition-saved")
-  log("Working buttons: "+app.buttons.allElementsBoundByIndex.map { "\($0.identifier) | \($0.label)" }.joined(separator:"; "))
-  let ownVisitTitle=try controller("/original?key=exhibitions.0.title")["value"] as! String
-  let ownVisit=app.buttons.matching(NSPredicate(format:"label CONTAINS %@",ownVisitTitle)).firstMatch
-  if ownVisit.exists && ownVisit.isHittable { tap(ownVisit,"open saved exhibition");capture("04b-exhibition-open") }
-  let addNote=app.buttons.matching(NSPredicate(format:"identifier CONTAINS %@ OR label CONTAINS %@ OR label CONTAINS %@", "add-note", "記下作品", "新增作品")).firstMatch
-  if addNote.exists && addNote.isHittable { tap(addNote,"add artwork/thought");capture("05-artwork-form") }
-  else { capture("working-no-artwork-button-selection");return }
-  log("Artwork fields: "+app.textFields.allElementsBoundByIndex.map { "\($0.identifier) | \($0.label) | \(String(describing:$0.value))" }.joined(separator:"; "))
-  if app.textFields.count > 0 { try paste("artworks.0.title",into:app.textFields.element(boundBy:0)) }
-  if app.textFields.count > 1 { try paste("artworks.0.artist",into:app.textFields.element(boundBy:1)) }
-  if app.textViews.count > 0 { try paste("artworks.0.thought&prefix=exhibitions.0.thought",into:app.textViews.firstMatch) }
-  capture("06-artwork-filled")
-  let saveNote=app.buttons.matching(NSPredicate(format:"label IN %@", ["儲存","完成","記下","Save","Done"])).firstMatch
-  if saveNote.exists && saveNote.isHittable { tap(saveNote,"save artwork") }
-  capture("07-artwork-saved")
-  try snapshot("02-artwork-saved")
-  _ = try controller("/text-size?value=accessibility-extra-extra-extra-large")
-  app.terminate();launch()
-  capture("08-accessibility-largest")
+  continueAfterFailure=false;launch();capture("01-initial")
   _ = try controller("/text-size")
-  try snapshot("03-largest-relaunch")
-
+  try createVisit(0);try createArtwork(0);try snapshot("01-first-complete-records")
+  home();capture("10-home-one-exhibition")
+  try createVisit(1);try createArtwork(1);try snapshot("02-two-complete-records")
+  _ = try controller("/network?mode=status")
+  let offline=try controller("/network?mode=offline")
+  XCTAssertNotEqual((offline["probe"] as? [String:Any])?["exit_code"] as? Int,0,"External network must be unavailable for offline trial")
+  tap(app.buttons["BackButton"],"return to second exhibition")
+  tap(app.buttons["add-work"],"new offline interrupted thought")
+  try paste("interruption.title",into:app.textFields["title-field"])
+  try paste("interruption.continued&prefix=interruption.text",into:app.textViews["note-field"])
+  capture("20-offline-unsaved-draft-keyboard")
+  try snapshot("03-before-interruption")
+  log("Press Home, terminate, and relaunch while external network is blocked")
+  XCUIDevice.shared.press(.home);app.terminate();launch()
+  capture("21-offline-interruption-relaunch")
+  if !app.textViews["note-field"].exists {
+   let resume=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH %@ OR label BEGINSWITH %@","resume","繼續寫")).firstMatch
+   tap(resume,"resume interrupted draft")
+  }
+  capture("22-offline-draft-recovered")
+  let draftExpected=try original("interruption.text")+"\n\n"+original("interruption.continued")
+  XCTAssertEqual(app.textViews["note-field"].value as? String,draftExpected)
+  tap(app.buttons["save-record"],"save recovered offline draft")
+  capture("23-offline-recovered-saved")
+  try snapshot("04-offline-saved")
+  app.terminate();launch();capture("24-offline-saved-relaunch")
+  XCTAssertEqual(app.staticTexts["record-note"].label,draftExpected)
+  try snapshot("05-offline-relaunch")
+  _ = try controller("/network?mode=online")
+  home();capture("30-home-two-exhibitions")
+  try search("exhibitions.0.search",titleKey:"exhibitions.0.title",noteKey:"exhibitions.0.thought","31-exhibition-memory")
+  try search("artworks.0.search",titleKey:"artworks.0.title",noteKey:"artworks.0.thought","32-work-memory")
+  try search("artworks.1.artist",titleKey:"artworks.1.title",noteKey:"artworks.1.thought","33-multilingual-artist")
+  home();clearSearch()
+  try paste("search.absent",into:searchField());currentSearch=try original("search.absent")
+  capture("34-empty-search")
+  let absentTitle=try original("artworks.0.title")
+  XCTAssertFalse(app.buttons.matching(NSPredicate(format:"label CONTAINS %@",absentTitle)).firstMatch.exists)
+  clearSearch();capture("35-search-cleared")
+  try snapshot("06-normal-final")
+  _ = try controller("/text-size?value=accessibility-extra-extra-extra-large")
+  app.terminate();launch();capture("40-largest-home");_ = try controller("/text-size")
+  openTitle(try original("exhibitions.0.title"),"first exhibition at largest text")
+  capture("41-largest-exhibition")
+  openTitle(try original("artworks.0.title"),"first artwork at largest text")
+  capture("42-largest-artwork-top");log("Swipe up through large artwork text");app.swipeUp();capture("43-largest-artwork-reading")
+  XCTAssertEqual(app.staticTexts["record-note"].label,try original("artworks.0.thought"))
+  tap(app.buttons["BackButton"],"largest text return to exhibition")
+  tap(app.buttons["add-work"],"new artwork at largest text")
+  capture("44-largest-editor-form")
+  try paste("accessibility.title",into:app.textFields["title-field"])
+  try paste("accessibility.artist",into:app.textFields["place-field"])
+  try paste("accessibility.thought",into:app.textViews["note-field"])
+  capture("45-largest-editor-keyboard")
+  tap(app.buttons["save-record"],"save at largest text")
+  capture("46-largest-created-record")
+  XCTAssertEqual(app.staticTexts["record-title"].label,try original("accessibility.title"))
+  XCTAssertEqual(app.staticTexts["record-note"].label,try original("accessibility.thought"))
+  try snapshot("07-largest-saved")
+  app.terminate();launch();capture("47-largest-final-relaunch")
+  try snapshot("08-final-relaunch")
  }
 }
