@@ -33,7 +33,7 @@ For a reading/editing switch, preserve the document draft, caret and useful read
 
 Protect native editing shortcuts.
 Support undo and redo where the product's editor supports them.
-Keep copy, paste, text selection, and multiline entry predictable.
+Keep copy, paste, text selection, and multiline entry predictable. Use the clipboard format to distinguish literal text from native rich content. Plain text keeps its punctuation, indentation and blank lines. Exercise a middle insertion, a selected-range replacement, and copy into an external plain-text field against the full original input. Preserve meaningful native rich structure and the product’s explicit Markdown import/export actions.
 Route application shortcuts around focused editable fields.
 
 For composition input, exercise the actual candidate-selection flow.
