@@ -2,12 +2,12 @@
 'use strict';
 const KEY = 'manri.inquiry.v1';
 const photos = [
-{id:'portrait-sun',category:'portrait',title:'午後，剛剛好',description:'布幕把午後的光變得柔和。讓手與表情自由一點，留下此刻最有生命力的自己。',mood:'自然光 · 自由的姿態 · 人像',creator:'Zura Modebadze',source:'https://www.pexels.com/photo/alluring-woman-in-white-top-5457448/',alt:'穿白色上衣的女子舉起雙手，日光穿過身後的白色布幕'},
 {id:'family-breakfast',category:'family',title:'一起吃早餐',description:'把最熟悉的餐桌留進照片。一個擁抱、一段笑聲，平常的一天也能成為想一直記得的事。',mood:'家中光線 · 互動紀錄 · 家庭',creator:'Elina Fairytale',source:'https://www.pexels.com/photo/happy-mother-and-son-having-breakfast-at-home-3807560/',alt:'媽媽抱著孩子坐在家中餐桌旁，桌上有早餐與茶具'},
 {id:'brand-hands',category:'brand',title:'手與土之間',description:'不只是一張面向鏡頭的照片。讓雙手、工具與工作中的表情，一起說出你的專業。',mood:'工作場域 · 創作細節 · 個人品牌',creator:'cottonbro studio',source:'https://www.pexels.com/photo/a-woman-doing-pottery-6693563/',alt:'陶藝創作者專注地塑造手中的陶土'},
-{id:'portrait-smile',category:'portrait',title:'自己的樣子',description:'讓一個微笑自然發生。光線乾淨，距離剛好，用輕鬆的表情記下現在的你。',mood:'明亮色調 · 自然表情 · 人像',creator:'Michael Dam',source:'https://unsplash.com/photos/closeup-photography-of-woman-smiling-mEZ3PoFGs_k',alt:'綁起深色頭髮的女子穿著珊瑚色上衣，迎著光微笑'},
+{id:'brand-studio',category:'brand',title:'你正在做的事',description:'把工作空間也放進畫面。讓第一次認識你的人，看見作品背後的環境與投入。',mood:'環境肖像 · 品牌故事 · 個人品牌',creator:'cottonbro studio',source:'https://www.pexels.com/photo/a-woman-sitting-beside-the-the-ceramic-display-shelves-6692607/',alt:'陶藝創作者坐在擺滿陶器的工作室中'},
 {id:'family-kitchen',category:'family',title:'小小的世界',description:'和孩子做一件平常喜歡的事。手上的麵粉、專注的眼神，都是一家人的共同記憶。',mood:'日常活動 · 親子互動 · 家庭',creator:'Elina Fairytale',source:'https://www.pexels.com/photo/woman-playing-with-her-children-3806964/',alt:'媽媽與兩個孩子在廚房裡一起準備食物'},
-{id:'brand-studio',category:'brand',title:'你正在做的事',description:'把工作空間也放進畫面。讓第一次認識你的人，看見作品背後的環境與投入。',mood:'環境肖像 · 品牌故事 · 個人品牌',creator:'cottonbro studio',source:'https://www.pexels.com/photo/a-woman-sitting-beside-the-the-ceramic-display-shelves-6692607/',alt:'陶藝創作者坐在擺滿陶器的工作室中'}
+{id:'portrait-smile',category:'portrait',title:'自己的樣子',description:'讓一個微笑自然發生。光線乾淨，距離剛好，用輕鬆的表情記下現在的你。',mood:'明亮色調 · 自然表情 · 人像',creator:'Michael Dam',source:'https://unsplash.com/photos/closeup-photography-of-woman-smiling-mEZ3PoFGs_k',alt:'綁起深色頭髮的女子穿著珊瑚色上衣，迎著光微笑'},
+{id:'portrait-sun',category:'portrait',title:'午後，剛剛好',description:'布幕把午後的光變得柔和。讓手與表情自由一點，留下此刻最有生命力的自己。',mood:'自然光 · 自由的姿態 · 人像',creator:'Zura Modebadze',source:'https://www.pexels.com/photo/alluring-woman-in-white-top-5457448/',alt:'穿白色上衣的女子舉起雙手，日光穿過身後的白色布幕'}
 ];
 const services={portrait:{name:'個人人像',price:4800,minutes:60,images:12,people:'1 人',minPeople:1,maxPeople:1},family:{name:'家庭日常',price:6800,minutes:90,images:20,people:'2–5 人',minPeople:2,maxPeople:5},brand:{name:'個人品牌',price:9800,minutes:120,images:25,people:'1 人',minPeople:1,maxPeople:1}};
 const categoryNames={portrait:'人像',family:'家庭',brand:'個人品牌'};
@@ -81,7 +81,7 @@ function togglePhoto(id,source){
  draft.references=had?draft.references.filter(v=>v!==id):[...draft.references,id];
  const ok=save();
  renderGallery();renderSelected();renderSummary();
- if(dialog.open && filter==='saved' && had){const remaining=filteredPhotos();if(remaining.length){activePhoto=remaining[0].id;renderPhoto();$('close-photo').focus();}else{dialog.close();toast(ok?'已移除收藏':'儲存失敗，內容留在本頁');}return;}
+ if(dialog.open && !photoOpener?.closest('.hero') && filter==='saved' && had){const remaining=filteredPhotos();if(remaining.length){activePhoto=remaining[0].id;renderPhoto();$('close-photo').focus();}else{dialog.close();toast(ok?'已移除收藏':'儲存失敗，內容留在本頁');}return;}
  if(dialog.open){updatePhotoSave();$('photo-feedback').textContent=ok?(had?'已從詢問草稿移除':'已收藏，會保留在詢問草稿中'):'收藏已留在本頁；瀏覽器儲存失敗，可回草稿下載。';}
  else{toast(ok?(had?'已移除收藏':'已收藏至詢問草稿'):'儲存失敗，內容留在本頁');if(source){const replacement=document.querySelector('[data-save-photo="'+id+'"]');if(replacement)replacement.focus();else document.querySelector('[data-filter="'+filter+'"]').focus();}}
 }
@@ -93,6 +93,7 @@ document.addEventListener('click',event=>{
  const choose=event.target.closest('[data-choose-service]');
  if(choose){draft.service=choose.dataset.chooseService;save();populateForm();renderSummary();location.hash='inquiry';return;}
 });
+function viewerPhotos(){return photoOpener?.closest('.hero')?photos:filteredPhotos();}
 function openPhoto(id,opener){
  activePhoto=id;photoOpener=opener;renderPhoto();
  if(!dialog.open){dialog.showModal();document.body.classList.add('dialog-open');}
@@ -104,7 +105,7 @@ function renderPhoto(){
  $('detail-image').src='assets/'+p.id+'.jpg';$('detail-image').alt=p.alt;
  $('photo-category').textContent=categoryNames[p.category]+' / CONCEPT SELECTION';$('photo-title').textContent=p.title;$('photo-description').textContent=p.description;$('photo-mood').textContent=p.mood;
  $('photo-credit').textContent=p.creator+' ↗';$('photo-credit').href=p.source;$('photo-feedback').textContent='';
- const list=filteredPhotos(),idx=list.findIndex(v=>v.id===p.id);
+ const list=viewerPhotos(),idx=list.findIndex(v=>v.id===p.id);
  $('photo-position').textContent=String(idx+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
  $('previous-photo').disabled=idx<=0;$('next-photo').disabled=idx<0||idx>=list.length-1;
  updatePhotoSave();
@@ -122,7 +123,7 @@ document.addEventListener('click',e=>{if(!$('draft-menu').contains(e.target))$('
 $('close-photo').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 dialog.addEventListener('close',()=>{document.body.classList.remove('dialog-open');if(photoOpener?.isConnected)photoOpener.focus();else{const replacement=document.querySelector('#gallery [data-open-photo="'+activePhoto+'"]');(replacement||document.querySelector('[data-filter="'+filter+'"]')).focus();}});
-function changePhoto(delta){const list=filteredPhotos();const i=list.findIndex(p=>p.id===activePhoto);if(list[i+delta]){activePhoto=list[i+delta].id;renderPhoto();const button=$(delta<0?'previous-photo':'next-photo');if(button.disabled)$(delta<0?'next-photo':'previous-photo').focus();}}
+function changePhoto(delta){const list=viewerPhotos();const i=list.findIndex(p=>p.id===activePhoto);if(list[i+delta]){activePhoto=list[i+delta].id;renderPhoto();const button=$(delta<0?'previous-photo':'next-photo');if(button.disabled)$(delta<0?'next-photo':'previous-photo').focus();}}
 $('previous-photo').addEventListener('click',()=>changePhoto(-1));$('next-photo').addEventListener('click',()=>changePhoto(1));
 dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();changePhoto(-1);}if(e.key==='ArrowRight'){e.preventDefault();changePhoto(1);}});
 function syncTiming(){const fixed=draft.timing==='fixed';$('month-field').hidden=fixed;$('date-field').hidden=!fixed;}

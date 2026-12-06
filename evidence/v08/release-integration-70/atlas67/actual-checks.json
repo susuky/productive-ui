@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "label": "typecheck",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "affected-tests",
+      "command": [
+        "node",
+        "--experimental-transform-types",
+        "--test",
+        "tests/workout-form.test.ts",
+        "tests/workout-form-compact-date.test.ts",
+        "tests/training-save-planned.test.ts",
+        "tests/training-logging.test.ts",
+        "tests/training-mobile-hierarchy.test.ts",
+        "tests/ux-nav-groups.test.ts",
+        "tests/nutrition-offline.test.ts",
+        "tests/nutrition-ux-drafts.test.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "build",
+      "command": [
+        "npm",
+        "run",
+        "build",
+        "--",
+        "--outDir",
+        "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/dist-integrated-actual"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "passed": true,
+  "build": "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/dist-integrated-actual"
+}

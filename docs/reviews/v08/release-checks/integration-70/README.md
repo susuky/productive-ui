@@ -21,3 +21,11 @@ The [same 12-page public crawl](../../../../../evidence/v08/release-integration-
 Five genuinely changed canonical URLs were submitted through the established [IndexNow workflow](https://github.com/susuky/productive-ui/actions/runs/47642081718). [Exact submitted URLs](../../../../../evidence/v08/release-integration-70/discoverability/indexnow-dispatch.json) and [provider response](../../../../../evidence/v08/release-integration-70/discoverability/indexnow/indexnow-response.json) are retained.
 
 At 2026-12-06T11:05:21.995Z, the actual Google browser queries `productive-ui` and `productive ui skill`, English/Taiwan with personalization disabled, received traffic challenges. [Direct observation](../../../../../evidence/v08/release-integration-70/discoverability/google-observation.json) retains the requests and status. Organic positions remain unobserved and the first-result acceptance criterion remains unmet.
+
+## Daily applications and working cases
+
+Atlas67 and Kanso68 are integrated into their actual source trees and deployed as frontend updates. Atlas passes 90 affected tests, typecheck and build; 2,999 build files match the frozen candidate, with only the existing service-worker build time differing. Kanso retains the concurrent database-toolbar changes and serves its exact actual build from the existing container. The public Kanso entry is the established authentication gateway.
+
+MANRI5 is integrated into its canonical application and passes full native import and offline browser restart. Stillwork39 restores document Redo, with 26 focused checks and six canonical native/offline checks. [Its replay and exact patch](../../stillwork-redo-74/README.md) retain the original failed behavior and harness attempts.
+
+The gallery adds 15 same-data pairs, for 414 total. [Publication record](../../../../../evidence/v08/release-integration-70/case-publication.json), [Atlas deployment](../../../../../evidence/v08/release-integration-70/atlas67/deployment.json), [Kanso deployment](../../../../../evidence/v08/release-integration-70/kanso68/deployment.json).

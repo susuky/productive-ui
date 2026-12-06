@@ -646,7 +646,7 @@ try {
       await textIncludes(page,'.sent-message','Resolved with a keyboard shortcut.');
     }finally{await context.close();}
   });
-  await test('editor: keyboard undo restores saved state and narrow outline stays available',async()=>{
+  await test('editor: keyboard undo/redo restores complete text and narrow outline stays available',async()=>{
     const {context,page}=await session({width:390,height:844},false,true);
     try{
       await open(page,demoURL('editor'));
@@ -656,6 +656,12 @@ try {
       await page.locator('#note-body').fill(original+'\nAccidental edit');
       await page.locator('#note-body').press('Control+z');
       assert.equal(await page.locator('#note-body').inputValue(),original);
+      await page.locator('#note-body').press('Control+Shift+z');
+      assert.equal(await page.locator('#note-body').inputValue(),original+'\nAccidental edit');
+      await page.locator('#note-body').press('Control+z');
+      await page.locator('#note-body').press('Control+y');
+      assert.equal(await page.locator('#note-body').inputValue(),original+'\nAccidental edit');
+      await page.locator('#note-body').press('Control+z');
       await textIncludes(page,'#save-state','Saved');
       await page.getByLabel('Document actions', {exact:true}).click();
       await page.locator('.outline-menu summary').click();

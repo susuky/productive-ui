@@ -1,0 +1,32 @@
+await page.get_by_text(source_doc['notes'][0]['title'],exact=True).first.click()
+await page.wait_for_timeout(300)
+note1_url=page.url
+(EV/'note1-url.txt').write_text(note1_url)
+enlarge_js="""() => {
+ const els=Array.from(document.querySelectorAll('*')).filter(e=>e!==document.documentElement);
+ const before=els.map((e,i)=>{const c=getComputedStyle(e);return {i,tag:e.tagName,id:e.id,cls:typeof e.className==='string'?e.className:'',name:e.getAttribute('aria-label'),text:(e.innerText||'').slice(0,70),value:('value' in e?e.value:null),font:c.fontSize,line:c.lineHeight,appearance:c.appearance,fieldSizing:c.fieldSizing,minWidth:c.minWidth,zoom:c.zoom,width:c.width,height:c.height,visible:!!e.getClientRects().length}});
+ const rootBefore={font:getComputedStyle(document.documentElement).fontSize,line:getComputedStyle(document.documentElement).lineHeight,zoom:getComputedStyle(document.documentElement).zoom};
+ els.forEach((e,i)=>{e.style.setProperty('font-size',String(parseFloat(before[i].font)*2)+'px','important');if(/^[0-9.]+px$/.test(before[i].line))e.style.setProperty('line-height',String(parseFloat(before[i].line)*2)+'px','important')});
+ const after=els.map((e,i)=>{const c=getComputedStyle(e);return {i,font:c.fontSize,line:c.lineHeight,appearance:c.appearance,fieldSizing:c.fieldSizing,minWidth:c.minWidth,zoom:c.zoom,width:c.width,height:c.height}});
+ return {rootBefore,rootAfter:{font:getComputedStyle(document.documentElement).fontSize,line:getComputedStyle(document.documentElement).lineHeight,zoom:getComputedStyle(document.documentElement).zoom},elements:before.map((b,i)=>({before:b,after:after[i]}))};
+}"""
+layout_results=[]
+for label,w,h in [('desktop',1440,1000),('phone',390,844),('narrow',320,844),('short',390,480)]:
+ probe=await context.new_page(viewport={'width':w,'height':h})
+ await probe.goto(note1_url,wait_until='networkidle')
+ await probe.get_by_role('textbox',name='筆記內容',exact=True).wait_for(state='visible')
+ await probe.wait_for_timeout(250)
+ await probe.screenshot(path=str(EV/('layout-'+label+'-normal.png')))
+ metrics=await probe.evaluate(enlarge_js)
+ assert metrics['rootBefore']['font']=='16px' and metrics['rootAfter']['font']=='16px'
+ assert metrics['rootAfter']['zoom']=='1'
+ failures=[r for r in metrics['elements'] if abs(float(r['after']['font'][:-2])-2*float(r['before']['font'][:-2]))>0.01]
+ assert not failures
+ (EV/('font-values-'+label+'.json')).write_text(json.dumps(metrics,ensure_ascii=False,indent=2))
+ await probe.wait_for_timeout(100)
+ await probe.screenshot(path=str(EV/('layout-'+label+'-text2x.png')))
+ geometry=await probe.evaluate("""()=>({viewport:{w:innerWidth,h:innerHeight},rootFont:getComputedStyle(document.documentElement).fontSize,rootZoom:getComputedStyle(document.documentElement).zoom,bodyWidth:document.body.scrollWidth,htmlWidth:document.documentElement.scrollWidth,inputs:Array.from(document.querySelectorAll('input,textarea')).filter(e=>e.getClientRects().length).map(e=>({name:e.getAttribute('aria-label'),value:e.value,font:getComputedStyle(e).fontSize,line:getComputedStyle(e).lineHeight,rect:{x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height},scrollHeight:e.scrollHeight,clientHeight:e.clientHeight,appearance:getComputedStyle(e).appearance,fieldSizing:getComputedStyle(e).fieldSizing,minWidth:getComputedStyle(e).minWidth}))})""")
+ layout_results.append({'label':label,'elementCount':len(metrics['elements']),'geometry':geometry})
+ await probe.close()
+(EV/'layout-summary.json').write_text(json.dumps(layout_results,ensure_ascii=False,indent=2))
+print(json.dumps(layout_results,ensure_ascii=False))

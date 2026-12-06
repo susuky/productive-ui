@@ -1,0 +1,70 @@
+--- stillwork/before/experience.css
++++ stillwork/after/experience.css
+@@ -239,3 +239,11 @@
+ .mode-after #contact-dialog #contact-email{margin:0}
+ .mode-after .contact-close{padding:0;width:44px;min-width:44px;min-height:44px}
+ .mode-after .contact-close .icon{width:20px;height:20px}
++
++/* Keep the workspace title and options distinct on the narrowest screen. */
++@media(max-width:360px){
++ .mode-after .demo-bar .wordmark{display:none}
++ .mode-after .demo-bar{grid-template-columns:minmax(0,1fr) 44px;column-gap:4px;padding-inline:10px}
++ .mode-after .scene-picker>summary{padding-inline:0;gap:4px}
++ .mode-after .scene-picker nav{max-width:calc(100vw - 20px)}
++}
+--- stillwork/before/index.html
++++ stillwork/after/index.html
+@@ -10,7 +10,7 @@
+ <link rel="stylesheet" href="demo.css">
+ <link rel="stylesheet" href="finish.css?v=35">
+ <link rel="stylesheet" href="v08.css?v=35">
+-<link rel="stylesheet" href="experience.css?v=65">
++<link rel="stylesheet" href="experience.css?v=75">
+ <script src="demo.js?v=74" defer></script>
+ <title>Stillwork — Local Conversations and Documents</title>
+ <meta name="description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+--- stillwork/before/sw.js
++++ stillwork/after/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='stillwork-redo-74';
+-const ASSETS=['./','./index.html','./demo.css','./finish.css?v=35','./v08.css?v=35','./demo.js?v=74','./experience.css?v=65','./stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
++const CACHE='stillwork-layout-75';
++const ASSETS=['./','./index.html','./demo.css','./finish.css?v=35','./v08.css?v=35','./demo.js?v=74','./experience.css?v=75','./stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
+ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',event=>{
+--- bookshop/before/app.js
++++ bookshop/after/app.js
+@@ -178,7 +178,7 @@
+ function openRecord(id,message=""){
+  const r=db.reservations.find(r=>r.id===id);if(!r)return;activeRecord=id;
+  const actions=r.status==="pending"?'<button class="button secondary danger" data-action="transition" data-status="cancelled" data-id="'+esc(id)+'">取消預留</button><button class="button primary" data-action="transition" data-status="collected" data-id="'+esc(id)+'">已取書</button>':'<button class="button secondary" data-action="close">回到預留簿</button><button class="button primary" data-action="transition" data-status="pending" data-id="'+esc(id)+'">恢復待取</button>';
+- showDialog("record","預留資料",'<div class="dialog-body"><div class="record-heading"><div><h3>'+esc(r.name)+'</h3><div class="record-code">'+esc(r.code)+'</div></div><span class="status-label '+r.status+'">'+statusText[r.status]+'</span></div><div class="receipt-date"><span>取書日期</span><b>'+dateLabel(r.pickupDate,true)+'</b></div>'+recordItems(r)+'<div class="form-total"><span>'+r.items.reduce((n,i)=>n+i.qty,0)+' 本書</span><b>'+money(recordTotal(r))+'</b></div><section class="note-section"><h3>聯絡方式</h3><p class="contact-line">'+esc(r.contact)+'</p></section>'+recordNotes(r)+'<div class="record-secondary"><button class="text-button" data-action="edit-record" data-id="'+esc(id)+'">'+(recordDrafts[id]?"繼續修改":"修改取書資料")+'</button><button class="text-button" data-action="receipt-download" data-id="'+esc(id)+'">下載預留單</button></div></div>',footer(actions),{sheet:true});
++ showDialog("record","預留資料",'<div class="dialog-body"><div class="record-summary"><div class="record-heading"><div><h3>'+esc(r.name)+'</h3><div class="record-code">'+esc(r.code)+'</div></div><span class="status-label '+r.status+'">'+statusText[r.status]+'</span></div><div class="receipt-date"><span>取書日期</span><b>'+dateLabel(r.pickupDate,true)+'</b></div></div>'+recordItems(r)+'<div class="form-total"><span>'+r.items.reduce((n,i)=>n+i.qty,0)+' 本書</span><b>'+money(recordTotal(r))+'</b></div><section class="note-section"><h3>聯絡方式</h3><p class="contact-line">'+esc(r.contact)+'</p></section>'+recordNotes(r)+'<div class="record-secondary"><button class="text-button" data-action="edit-record" data-id="'+esc(id)+'">'+(recordDrafts[id]?"繼續修改":"修改取書資料")+'</button><button class="text-button" data-action="receipt-download" data-id="'+esc(id)+'">下載預留單</button></div></div>',footer(actions),{sheet:true});
+  if(message){feedback(message);if(lastTransition?.id===id){const b=document.createElement("button");b.className="text-button";b.dataset.action="undo-transition";b.type="button";b.textContent="復原";$("#dialogFeedback").append(b);}}
+ }
+ function recordValues(r){return {name:r.name,contact:r.contact,pickupDate:r.pickupDate,notes:r.notes};}
+--- bookshop/before/refinement.css
++++ bookshop/after/refinement.css
+@@ -35,3 +35,13 @@
+  .masthead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+  .catalog-toolbar{padding-top:0}
+ }
++
++/* The booking date leads the complete identity on a narrow operational view. */
++@media(max-width:760px){
++ .record-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
++ .record-heading,.record-heading>div:first-child{display:contents}
++ .record-heading h3{grid-column:1 / -1;grid-row:3;font-size:1.125rem;line-height:1.45}
++ .record-heading .record-code{grid-column:1;grid-row:1;margin:0;align-self:center}
++ .record-heading>.status-label{grid-column:2;grid-row:1;align-self:center;justify-self:end}
++ .record-summary>.receipt-date{grid-column:1 / -1;grid-row:2;display:grid;gap:4px;margin:0}
++}
+--- bookshop/before/sw.js
++++ bookshop/after/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE="yebian-refinement-2-v1";
++const CACHE="yebian-refinement-3-v2";
+ const CORE=["./","./index.html","./styles.css","./refinement.css","./catalog.js","./app.js"];
+ self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));});
+ self.addEventListener("activate",event=>{event.waitUntil(self.clients.claim());});

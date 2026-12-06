@@ -1,0 +1,442 @@
+(node:3534531) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ offline recipe portions and batch confirmation survive restart with atomic fixed outbox identities (58.104536ms)
+✔ AI confirmation is one offline transaction and never records an unconfirmed or stale recognition as intake (29.700293ms)
+✔ reanalysis updates the same meal atomically and retains the previous recognition snapshot (25.109826ms)
+(node:3534532) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ new meal and batch drafts isolate dates, owners, modes and recipe revisions (108.184204ms)
+✔ edit, recognition and recipe draft identities remain stable across dates (0.291087ms)
+✔ hash restores selection on reload and validates dates, range, tab and source (9.764239ms)
+✔ two date drafts survive restart without changing legacy draft or creating duplicate intake operations (31.79591ms)
+✔ existing target cleanup on latest row preserves committed version and none guard (7.793113ms)
+✔ existing target cleanup on latest row preserves committed version and privacy guard (3.517529ms)
+✔ existing target cleanup on latest row preserves committed version and owner guard (4.189652ms)
+✖ meal item conversion shows one ingredient error, blocks submit and saves the corrected amount (5.710346ms)
+✖ meal serving conversion shows one ingredient error, blocks submit and saves the corrected amount (4.791185ms)
+✖ meal ml conversion shows one ingredient error, blocks submit and saves the corrected amount (3.170497ms)
+✖ camera recognition stays in the same meal draft through edits, reopen and one atomic confirmation (1.173111ms)
+✖ an existing meal retains its revision guard after camera recognition and draft reopen (4.69081ms)
+✔ automatic photo request resumes without a new job, including lost response=false (8.041564ms)
+✔ automatic photo request resumes without a new job, including lost response=true (7.925546ms)
+✔ camera completion keeps saving blocked until its final local refresh finishes (5.008519ms)
+✔ terminal recognition failed unlocks replacement photos and creates one new request (7.909061ms)
+✔ terminal recognition cancelled unlocks replacement photos and creates one new request (5.347188ms)
+✔ terminal recognition 404 unlocks replacement photos and creates one new request (4.505977ms)
+✔ terminal recognition 410 unlocks replacement photos and creates one new request (5.966529ms)
+✔ a provider timeout retains the original photo and edits across reopen and one-click retry (12.973977ms)
+✔ stopping a running recognition waits for server confirmation, retains its draft and retries once (21.078989ms)
+✖ a recognition completing during cancellation opens its saved result and confirms a single meal (7.090885ms)
+✔ a target can be corrected on its first day and later updates keep the previous dated amounts (6.007522ms)
+✔ manual per-kilogram targets accept imported pound measurements and save the converted bodyweight (6.056036ms)
+✖ new meals expose name date and slot directly while retaining the selected historical date (0.588884ms)
+✖ meal settings keep a planned meal date and custom slot when editing quantity (3.912446ms)
+✖ meal settings keep a planned meal date and custom slot when editing quantity and confirming consumption (3.600577ms)
+✔ one-click consumption preserves the saved snapshot and original date (17.71225ms)
+✔ one-click consumption preserves the saved snapshot and original date with an atomic parent allocation update (28.397683ms)
+✖ one-click consumption resumes an existing meal edit without overwriting its saved draft (3.603422ms)
+✔ quick consumption reports invalid meals and missing or stale parent batches without changing the meal (30.442342ms)
+✔ copy confirmation and already-copied notice name the selected destination date in each locale (22.786199ms)
+✖ reopening a changed meal announces the restored draft in its existing summary and discard restores the saved record (3.32242ms)
+(node:3534533) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the effort preference is owner scoped, supports both scales and validates persisted values (8.093074ms)
+✔ changing the display scale preserves the exact stored value until the user chooses another value (1.121913ms)
+✔ unspecified legacy kinds are working sets for editing and matching previous sets (1.917193ms)
+(node:3534539) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ calendar disclosure keeps date navigation and isolates owner/privacy state (355.170421ms)
+✔ server rendering starts collapsed without reading the viewport (14.305831ms)
+✔ scoped sets keep the active editor available and ignore a previous workout read after a newer view (17.004163ms)
+✔ labeled workout settings keep the original handlers and secondary tools stay collapsed (32.333966ms)
+✔ save button still invokes durable batch save and acknowledges after persistence (7.428122ms)
+✔ mobile CSS puts save and Coach in flow without hiding the focused-input launcher (1.915481ms)
+✔ property TRAINREF-01: generated previous-workout arrival orders cannot cross view owner repository privacy or unmount boundaries (19.625737ms)
+✔ property TRAINREF-02: generated calendar selections reset pagination and isolate disclosure identity by owner and privacy (3220.644555ms)
+✔ completed records have no redundant commit and editing restores the existing save action (30.225061ms)
+(node:3534540) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=true (178.44465ms)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: during_training, batch=true (20.583728ms)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=false (21.094152ms)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: during_training, batch=false (17.995315ms)
+✔ failed whole-workout save retains a completed edit and planned input, then retry persists exactly the intended results (29.59418ms)
+✔ untouched incomplete planned prescription does not block saving the four actual sets (24.222614ms)
+✔ newly added input saves as planned with edited existing plans through reload: batch=true (42.001837ms)
+✔ newly added input saves as planned with edited existing plans through reload: batch=false (36.901107ms)
+✔ a new planned row keeps an otherwise fully recorded workout active: batch=true (34.893806ms)
+✔ a new planned row keeps an otherwise fully recorded workout active: batch=false (31.392051ms)
+✔ Record then unrecord survives whole-workout Save and reload without losing values: batch=true (22.606093ms)
+✔ Record then unrecord survives whole-workout Save and reload without losing values: batch=false (23.205333ms)
+✔ Finish reveals its workout while retaining the history date, page and detail mode (12.496144ms)
+✔ save retains an explicit analysis return with its selection and scroll (10.959634ms)
+✔ Undo delete restores a new set with its exact edited fields and Save keeps it through reload (26.461091ms)
+✖ all recorded sets keep Save progress active until explicit Finish: batch=true (34.167801ms)
+✖ all recorded sets keep Save progress active until explicit Finish: batch=false (32.369541ms)
+✔ all recorded sets do not implicitly finish through ordinary Save: batch=true (25.255159ms)
+✔ all recorded sets do not implicitly finish through ordinary Save: batch=false (26.438276ms)
+✔ the last recorded set remains visible for immediate correction while earlier history stays folded (15.156628ms)
+(node:3534546) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ mobile has four frequent destinations and More contains only hidden routes (341.565987ms)
+✔ subroute active state follows the current destination including legacy exercises (3.725739ms)
+✔ desktop prioritizes daily routes and keeps the selected secondary destination visible (0.666463ms)
+✔ secondary navigation uses the selected interface language (1.263129ms)
+(node:3534552) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ native required date is labelled, immediately available, and month calendar is collapsed (112.193187ms)
+✖ date defaults preserve preference timezone today, valid initialDate, and row date precedence (12.96348ms)
+✖ native date and calendar share edits; clearing dates prevents writes and valid edits save unchanged date strings (0.412222ms)
+✖ native date changes clear DST occurrence and reject a spring-forward gap (0.353042ms)
+✖ interrupted plan restores the native date and calendar together under the locked fieldset (0.598879ms)
+✖ calendar disclosure has concise zh/en/ja labels (0.186517ms)
+(node:3534558) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ blank workout starts without a name, note, cycle, time or inline exercise library (79.974799ms)
+✖ blank workout double submission and lost acknowledgement reuse one fixed session UUID (2.764073ms)
+✖ template selection uses the latest owned valid version and derives an empty title from its first exercise (0.717792ms)
+✖ interrupted template creation restores and locks its original date, title and time after reopening (0.432444ms)
+✖ a naming failure after template completion retries the committed session without reapplying its plan (0.354274ms)
+✖ editing preserves auto naming, original time precision, duration and other session data (11.109113ms)
+✖ editing other fields preserves hidden imported titles and unchanged localized auto names exactly (0.441838ms)
+✖ renaming a hidden imported title changes only the explicit title and keeps provenance (0.223203ms)
+✖ clearing a manual name recomputes it, while a changed title becomes manual (0.343257ms)
+✖ DST repetition asks for an occurrence, and stale owners cannot publish or start more writes (0.303927ms)
+ℹ tests 88
+ℹ suites 0
+ℹ pass 59
+ℹ fail 29
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3837.433503
+
+✖ failing tests:
+
+test at tests/nutrition-ux-drafts.test.ts:166:5
+✖ meal item conversion shows one ingredient error, blocks submit and saves the corrected amount (5.710346ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at MealForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-9PChry/fixture.mjs:15408:11)
+      at render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:88:26)
+      at Object.ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:94:82)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:173:24)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/nutrition-ux-drafts.test.ts:166:5
+✖ meal serving conversion shows one ingredient error, blocks submit and saves the corrected amount (4.791185ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at MealForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-9PChry/fixture.mjs:15408:11)
+      at render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:88:26)
+      at Object.ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:94:82)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:173:24)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/nutrition-ux-drafts.test.ts:166:5
+✖ meal ml conversion shows one ingredient error, blocks submit and saves the corrected amount (3.170497ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at MealForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-9PChry/fixture.mjs:15408:11)
+      at render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:88:26)
+      at Object.ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:94:82)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:173:24)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/nutrition-ux-drafts.test.ts:200:1
+✖ camera recognition stays in the same meal draft through edits, reopen and one atomic confirmation (1.173111ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at MealForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-9PChry/fixture.mjs:15408:11)
+      at render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:88:26)
+      at Object.ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:94:82)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:204:20)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/nutrition-ux-drafts.test.ts:242:1
+✖ an existing meal retains its revision guard after camera recognition and draft reopen (4.69081ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at MealForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-9PChry/fixture.mjs:15408:11)
+      at render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:88:26)
+      at Object.ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:94:82)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:247:20)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/nutrition-ux-drafts.test.ts:433:1
+✖ a recognition completing during cancellation opens its saved result and confirms a single meal (7.090885ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at MealForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-9PChry/fixture.mjs:15408:11)
+      at render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:88:26)
+      at Object.ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:94:82)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:455:72)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/nutrition-ux-drafts.test.ts:523:1
+✖ new meals expose name date and slot directly while retaining the selected historical date (0.588884ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at MealForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-9PChry/fixture.mjs:15408:11)
+      at render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:88:26)
+      at Object.ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:94:82)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:527:20)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/nutrition-ux-drafts.test.ts:560:5
+✖ meal settings keep a planned meal date and custom slot when editing quantity (3.912446ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at MealForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-9PChry/fixture.mjs:15408:11)
+      at render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:88:26)
+      at Object.ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:94:82)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:565:24)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/nutrition-ux-drafts.test.ts:560:5
+✖ meal settings keep a planned meal date and custom slot when editing quantity and confirming consumption (3.600577ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at MealForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-9PChry/fixture.mjs:15408:11)
+      at render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:88:26)
+      at Object.ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:94:82)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:565:24)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/nutrition-ux-drafts.test.ts:640:1
+✖ one-click consumption resumes an existing meal edit without overwriting its saved draft (3.603422ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at MealForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-9PChry/fixture.mjs:15408:11)
+      at render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:88:26)
+      at Object.ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:94:82)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:644:16)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/nutrition-ux-drafts.test.ts:707:1
+✖ reopening a changed meal announces the restored draft in its existing summary and discard restores the saved record (3.32242ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at MealForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-9PChry/fixture.mjs:15408:11)
+      at render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:88:26)
+      at Object.ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:94:82)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/nutrition-ux-drafts.test.ts:715:20)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/training-save-planned.test.ts:250:36
+✖ all recorded sets keep Save progress active until explicit Finish: batch=true (34.167801ms)
+  TypeError: Cannot read properties of undefined (reading 'props')
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/training-save-planned.test.ts:256:27)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/training-save-planned.test.ts:250:36
+✖ all recorded sets keep Save progress active until explicit Finish: batch=false (32.369541ms)
+  TypeError: Cannot read properties of undefined (reading 'props')
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/training-save-planned.test.ts:256:27)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/workout-form-compact-date.test.ts:10:1
+✖ native required date is labelled, immediately available, and month calendar is collapsed (112.193187ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at Module.SessionForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-rNEiNe/fixture.mjs:13342:10)
+      at Object.render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:21:225)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/workout-form-compact-date.test.ts:11:37)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at tests/workout-form-compact-date.test.ts:21:1
+✖ date defaults preserve preference timezone today, valid initialDate, and row date precedence (12.96348ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at Module.SessionForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-rNEiNe/fixture.mjs:13342:10)
+      at Object.render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:21:225)
+      at input (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/workout-form-compact-date.test.ts:7:55)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/workout-form-compact-date.test.ts:27:26)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/workout-form-compact-date.test.ts:34:1
+✖ native date and calendar share edits; clearing dates prevents writes and valid edits save unchanged date strings (0.412222ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at Module.SessionForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-rNEiNe/fixture.mjs:13342:10)
+      at Object.render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:21:225)
+      at ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:36:61)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/workout-form-compact-date.test.ts:35:32)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/workout-form-compact-date.test.ts:43:1
+✖ native date changes clear DST occurrence and reject a spring-forward gap (0.353042ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at Module.SessionForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-rNEiNe/fixture.mjs:13342:10)
+      at Object.render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:21:225)
+      at ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:36:61)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/workout-form-compact-date.test.ts:45:70)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/workout-form-compact-date.test.ts:54:1
+✖ interrupted plan restores the native date and calendar together under the locked fieldset (0.598879ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at Module.SessionForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-rNEiNe/fixture.mjs:13342:10)
+      at Object.render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:21:225)
+      at ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:36:61)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/workout-form-compact-date.test.ts:57:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/workout-form-compact-date.test.ts:64:1
+✖ calendar disclosure has concise zh/en/ja labels (0.186517ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at Module.SessionForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-rNEiNe/fixture.mjs:13342:10)
+      at Object.render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:21:225)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/workout-form-compact-date.test.ts:67:32)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/workout-form.test.ts:9:1
+✖ blank workout starts without a name, note, cycle, time or inline exercise library (79.974799ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at Module.SessionForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-l6dPhK/fixture.mjs:13342:10)
+      at Object.render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:21:225)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/workout-form.test.ts:10:37)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at tests/workout-form.test.ts:17:1
+✖ blank workout double submission and lost acknowledgement reuse one fixed session UUID (2.764073ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at Module.SessionForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-l6dPhK/fixture.mjs:13342:10)
+      at Object.render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:21:225)
+      at ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:36:61)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/workout-form.test.ts:20:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/workout-form.test.ts:27:1
+✖ template selection uses the latest owned valid version and derives an empty title from its first exercise (0.717792ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at Module.SessionForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-l6dPhK/fixture.mjs:13342:10)
+      at Object.render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:21:225)
+      at ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:36:61)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/workout-form.test.ts:32:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/workout-form.test.ts:39:1
+✖ interrupted template creation restores and locks its original date, title and time after reopening (0.432444ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at Module.SessionForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-l6dPhK/fixture.mjs:13342:10)
+      at Object.render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:21:225)
+      at ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:36:61)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/workout-form.test.ts:42:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/workout-form.test.ts:51:1
+✖ a naming failure after template completion retries the committed session without reapplying its plan (0.354274ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at Module.SessionForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-l6dPhK/fixture.mjs:13342:10)
+      at Object.render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:21:225)
+      at ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:36:61)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/workout-form.test.ts:54:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/workout-form.test.ts:59:1
+✖ editing preserves auto naming, original time precision, duration and other session data (11.109113ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at Module.SessionForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-l6dPhK/fixture.mjs:13342:10)
+      at Object.render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:21:225)
+      at ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:36:61)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/workout-form.test.ts:62:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/workout-form.test.ts:70:1
+✖ editing other fields preserves hidden imported titles and unchanged localized auto names exactly (0.441838ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at Module.SessionForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-l6dPhK/fixture.mjs:13342:10)
+      at Object.render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:21:225)
+      at ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:36:61)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/workout-form.test.ts:80:28)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/workout-form.test.ts:92:1
+✖ renaming a hidden imported title changes only the explicit title and keeps provenance (0.223203ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at Module.SessionForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-l6dPhK/fixture.mjs:13342:10)
+      at Object.render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:21:225)
+      at ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:36:61)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/workout-form.test.ts:94:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/workout-form.test.ts:99:1
+✖ clearing a manual name recomputes it, while a changed title becomes manual (0.343257ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at Module.SessionForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-l6dPhK/fixture.mjs:13342:10)
+      at Object.render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:21:225)
+      at ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:36:61)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/workout-form.test.ts:102:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/workout-form.test.ts:107:1
+✖ DST repetition asks for an occurrence, and stale owners cannot publish or start more writes (0.303927ms)
+  TypeError: dispatcher.useLayoutEffect is not a function
+      at Module.useLayoutEffect (/home/nvidia/ping/training-atlas/node_modules/react/cjs/react.development.js:1642:21)
+      at Module.SessionForm (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/.state/ui-fixture-l6dPhK/fixture.mjs:13342:10)
+      at Object.render (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:21:225)
+      at ready (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/fixtures/workout-form.ts:36:61)
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-67/candidate/tests/workout-form.test.ts:109:70)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)

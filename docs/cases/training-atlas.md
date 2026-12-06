@@ -1,5 +1,11 @@
 # Training Atlas: the selected day follows through
 
+## Current deployed evolution 67
+
+Four daily destinations, complete session and meal writing, native date reflow and truthful save state. [Current matched views and deployment](products/atlas/v08/iteration-67/README.md).
+
+## Earlier study
+
 [Open the matched comparison](index.html?case=atlas&view=phone&mode=compare)
 
 ## The existing product

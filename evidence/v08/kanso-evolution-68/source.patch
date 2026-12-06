@@ -1,0 +1,403 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -104,6 +104,7 @@
+   CommandPalette,
+   type PaletteAction,
+ } from "./components/CommandPalette";
++import DocumentTags from "./components/DocumentTags";
+ import { NoteTabs } from "./components/NoteTabs";
+ import SaveStatus from "./components/SaveStatus";
+ import DevicePresence from "./components/DevicePresence";
+@@ -276,47 +277,6 @@
+         children: note.children, record: note.record, notionRole: note.notionRole }
+     : {};
+   return { ...note, ...fields, ...navigation };
+-}
+-function DocumentTags({ tags, disabled, focus = false, onFocus, onSave }: {
+-  tags: string[];
+-  disabled: boolean;
+-  focus?: boolean;
+-  onFocus?: () => void;
+-  onSave: (tags: string[]) => void;
+-}) {
+-  const input = useRef<HTMLInputElement>(null);
+-  const [draft, setDraft] = useState<{ text: string; original: string[] } | null>(null);
+-  useEffect(() => {
+-    if (focus && !disabled) input.current?.focus({ preventScroll: true });
+-  }, [focus, disabled]);
+-  return (
+-    <input
+-      ref={input}
+-      onFocus={onFocus}
+-      onKeyDown={event => {
+-        if (event.key === "Enter" && !isComposingKey(event.nativeEvent)) {
+-          event.preventDefault();
+-          event.currentTarget.blur();
+-        }
+-      }}
+-      className="document-tags"
+-      aria-label="筆記標籤"
+-      disabled={disabled}
+-      placeholder="加入標籤"
+-      value={draft?.text ?? tags.join(", ")}
+-      onChange={(e) => setDraft({ text: e.target.value, original: draft?.original ?? tags })}
+-      onBlur={() => {
+-        if (!draft) return;
+-        const edited = [...new Set(draft.text.split(/[#，,]/).map((tag) => tag.trim()).filter(Boolean))];
+-        const next = edited.filter((tag) => !draft.original.includes(tag) || tags.includes(tag));
+-        for (const tag of tags) {
+-          if (!draft.original.includes(tag) && !next.includes(tag)) next.push(tag);
+-        }
+-        setDraft(null);
+-        if (next.length !== tags.length || next.some((tag, i) => tag !== tags[i])) onSave(next);
+-      }}
+-    />
+-  );
+ }
+ function Modal({
+   open,
+@@ -2832,7 +2792,7 @@
+       }
+       if (e.key === "Escape") {
+         const expanded = document.querySelector<HTMLDetailsElement>(".export-submenu[open],.document-submenu[open]") ||
+-          document.querySelector<HTMLDetailsElement>(".document-menu[open],.sort-menu[open],.transfer-menu[open],.trail-menu[open],.markdown-mode-menu[open],.workspace-mode-menu[open]");
++          document.querySelector<HTMLDetailsElement>(".document-menu[open],.sort-menu[open],.transfer-menu[open],.trail-menu[open],.markdown-mode-menu[open],.workspace-mode-menu[open],.workspace-tools-menu[open]");
+         if (expanded) {
+           expanded.open = false;
+           expanded.querySelector("summary")?.focus();
+@@ -2855,7 +2815,7 @@
+       const element = event.target as Element;
+       if (!element.closest(".new-note-control")) setNewMenu(false);
+       for (const d of document.querySelectorAll<HTMLDetailsElement>(
+-        ".export-submenu[open],.document-submenu[open],.document-menu[open],.sort-menu[open],.transfer-menu[open],.trail-menu[open],.markdown-mode-menu[open],.workspace-mode-menu[open]",
++        ".export-submenu[open],.document-submenu[open],.document-menu[open],.sort-menu[open],.transfer-menu[open],.trail-menu[open],.markdown-mode-menu[open],.workspace-mode-menu[open],.workspace-tools-menu[open]",
+       ))
+         if (!d.contains(element)) d.open = false;
+     };
+@@ -3151,12 +3111,6 @@
+             );
+           })}
+         </div>
+-        <div className="primary-nav workspace-tools" role="group" aria-label="工作區工具">
+-          <button className={tasksView ? "active" : ""} aria-current={tasksView ? "page" : undefined} onClick={() => void showTasks()}><ListChecks size={18} />任務</button>
+-          <button className={graph ? "active" : ""} aria-label="知識圖譜" aria-current={graph ? "page" : undefined} onClick={() => showGraph()}><Network size={18} />知識圖譜</button>
+-          <button className={!wideWorkspace && scope === "canvas" ? "active" : ""} aria-current={!wideWorkspace && scope === "canvas" ? "page" : undefined} onClick={() => navigate("canvas")}><PenTool size={18} />白板</button>
+-          <button className={courseLibrary ? "active" : ""} aria-label="教材 Course Hub" title="教材" aria-current={courseLibrary ? "page" : undefined} onClick={() => showCourseLibrary()}><Folder size={18} />教材</button>
+-        </div>
+         {!!boot?.settings.savedSearches?.length && <div className="primary-nav saved-search-nav" aria-label="已儲存的搜尋">
+           {boot.settings.savedSearches.map((item: {id:string;title:string}) => <button key={item.id} onClick={() => { setMobileNav(false); setSearchPanel({query:"", savedId:item.id}); }}><Search size={16}/>{item.title}</button>)}
+         </div>}
+@@ -3279,6 +3233,13 @@
+       </div>
+       <div className="nav-bottom">
+         <div className="sidebar-utilities">
++<details className="workspace-tools-menu"><summary title="工作區工具"><Columns2 size={16}/><span>工具</span><ChevronUp size={12}/></summary>        <div className="popover-menu workspace-tools-options" onClick={event => { if ((event.target as HTMLElement).closest("button")) event.currentTarget.closest("details")?.removeAttribute("open"); }}>
++          <button className={tasksView ? "active" : ""} aria-current={tasksView ? "page" : undefined} onClick={() => void showTasks()}><ListChecks size={18} />任務</button>
++          <button className={graph ? "active" : ""} aria-label="知識圖譜" aria-current={graph ? "page" : undefined} onClick={() => showGraph()}><Network size={18} />知識圖譜</button>
++          <button className={!wideWorkspace && scope === "canvas" ? "active" : ""} aria-current={!wideWorkspace && scope === "canvas" ? "page" : undefined} onClick={() => navigate("canvas")}><PenTool size={18} />白板</button>
++          <button className={courseLibrary ? "active" : ""} aria-label="教材 Course Hub" title="教材" aria-current={courseLibrary ? "page" : undefined} onClick={() => showCourseLibrary()}><Folder size={18} />教材</button>
++        </div>
++</details>
+           <button title="設定" onClick={() => { setMobileNav(false); setSettings(true); }}><Settings size={16} />設定</button>
+           <button
+             className={
+@@ -4288,6 +4249,7 @@
+           ) : (
+             <NoteTabs
+               tabs={tabs.tabs}
++              location={trail}
+               current={browseOnly ? "" : tabs.current}
+               onOpen={(id) => void openNote(id)}
+               onClose={closeTab}
+@@ -4304,6 +4266,7 @@
+           )}
+           <div className="toolbar-actions">
+             <span className="record-property-controls"/>
++            {!browseOnly && active && !wideWorkspace && <DocumentTags key={active.id} tags={active.tags || []} disabled={opening} focus={editingTags === active.id} onFocus={() => setEditingTags("")} onSave={tags => { setTagsExpanded(true); void patchNote(active.id, { tags }); }} />}
+             {!wideWorkspace && (!active || browseOnly) && <WorkspaceModeMenu mode={workspaceMode} onSelect={mode => void applyWorkspaceMode(mode)}
+               navHidden={navHidden} listHidden={effectiveListHidden} onNav={() => setNavHidden(value => !value)}
+               onList={() => { setDeskReading(false); setListHidden(!effectiveListHidden); }} onSave={() => setWorkspacesPanel(true)}/>}
+@@ -4516,13 +4479,6 @@
+                   <button aria-pressed={courseNotes} onClick={() => setCourseNotes(true)}>筆記</button>
+                 </div>}
+                 {!active.expenseEditTarget && (active.record || active.content?.pageProperties) && <FeatureBoundary label="資料列欄位" fallback={null}><RecordProperties note={active} onOpenNote={openEditorNote} /></FeatureBoundary>}
+-                <div className="document-properties with-tags" data-empty={!active.tags?.length || undefined} data-editing={editingTags === active.id || undefined}>
+-                  <label className="tag-field"><Tag size={13} />
+-                    <DocumentTags key={active.id} tags={active.tags || []} disabled={opening}
+-                      focus={editingTags === active.id} onFocus={() => setEditingTags("")}
+-                      onSave={(tags) => { setTagsExpanded(true); void patchNote(active.id, { tags }); }} />
+-                  </label>
+-                </div>
+                 {active.trashed && (
+                   <div className="trash-banner">
+                     <span>已移至垃圾桶</span>
+--- /dev/null
++++ b/src/components/DocumentTags.tsx
+@@ -0,0 +1,96 @@
++import { useEffect, useId, useRef, useState } from "react";
++import { Tag, X } from "lucide-react";
++import { useAnchoredPopover } from "../lib/useAnchoredPopover";
++import { isComposingKey } from "../lib/keyboard";
++
++const splitTags = (text: string) => text.split(/[#，,\n]/).map(tag => tag.trim()).filter(Boolean);
++
++export default function DocumentTags({ tags, disabled, focus = false, onFocus, onSave }: {
++  tags: string[];
++  disabled: boolean;
++  focus?: boolean;
++  onFocus?: () => void;
++  onSave: (tags: string[]) => void;
++}) {
++  const id = useId(), fieldId = useId();
++  const trigger = useRef<HTMLButtonElement>(null), panel = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null);
++  const popover = useAnchoredPopover(trigger, panel, 360);
++  const [working, setWorking] = useState(tags), [text, setText] = useState("");
++  const original = useRef(tags), history = useRef<string[][]>([]);
++  useEffect(() => {
++    if (focus && !disabled) panel.current?.showPopover();
++  }, [focus, disabled]);
++  function change(next: string[]) {
++    if (next.length === working.length && next.every((tag, index) => tag === working[index])) return;
++    history.current.push(working);
++    setWorking(next);
++  }
++  function add(value = text) {
++    change([...new Set([...working, ...splitTags(value)])]);
++    setText("");
++  }
++  function close() {
++    panel.current?.hidePopover();
++    trigger.current?.focus({ preventScroll: true });
++  }
++  function save() {
++    const edited = [...new Set([...working, ...splitTags(text)])];
++    const next = edited.filter(tag => !original.current.includes(tag) || tags.includes(tag));
++    for (const tag of tags) if (!original.current.includes(tag) && !next.includes(tag)) next.push(tag);
++    if (next.length !== tags.length || next.some((tag, index) => tag !== tags[index])) onSave(next);
++    close();
++  }
++  return <>
++    <button type="button" className="document-tags-trigger" ref={trigger} popoverTarget={id} disabled={disabled}
++      aria-label={"筆記標籤" + (tags.length ? "，" + tags.join("、") : "")}
++      title={tags.length ? tags.join(" · ") : "加入標籤"}>
++      <Tag size={16}/><span className="document-tags-label">標籤</span>{tags.length > 0 && <span className="document-tags-count">{tags.length}</span>}
++    </button>
++    <div id={id} ref={panel} className="document-tags-panel" popover="auto" role="dialog" aria-label="編輯筆記標籤"
++      onToggle={event => {
++        popover.onToggle(event);
++        if (event.newState === "open") {
++          original.current = tags; history.current = []; setWorking(tags); setText("");
++          onFocus?.();
++          requestAnimationFrame(() => input.current?.focus({ preventScroll: true }));
++        }
++      }}>
++      <label htmlFor={fieldId}>標籤</label>
++      <div className="document-tag-input" onClick={event => {
++        if (event.target === event.currentTarget) input.current?.focus();
++      }}>
++        {working.map(tag => <span className="document-tag-chip" key={tag}>
++          <span>{tag}</span>
++          <button type="button" aria-label={"移除標籤 " + tag} onClick={() => {
++            change(working.filter(value => value !== tag)); input.current?.focus();
++          }}><X size={14}/></button>
++        </span>)}
++        <input id={fieldId} ref={input} aria-label="筆記標籤" placeholder="加入標籤" value={text}
++          onChange={event => setText(event.target.value)}
++          onPaste={event => {
++            const value = event.clipboardData.getData("text/plain");
++            if (!/[#，,\n]/.test(value)) return;
++            event.preventDefault();
++            const field = event.currentTarget;
++            add(text.slice(0, field.selectionStart ?? text.length) + value + text.slice(field.selectionEnd ?? text.length));
++          }}
++          onKeyDown={event => {
++            if (isComposingKey(event.nativeEvent)) return;
++            if (event.key === "Enter" || event.key === "," || event.key === "，") {
++              event.preventDefault(); event.stopPropagation(); add();
++            } else if (event.key === "Escape") {
++              event.preventDefault(); event.stopPropagation(); close();
++            } else if (event.key === "Backspace" && !text && working.length) {
++              event.preventDefault(); change(working.slice(0, -1));
++            } else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z" && !text && history.current.length) {
++              event.preventDefault(); setWorking(history.current.pop()!);
++            }
++          }}/>
++      </div>
++      <div className="document-tag-actions">
++        <button type="button" onClick={close}>取消</button>
++        <button type="button" className="primary-button" onClick={save}>完成</button>
++      </div>
++    </div>
++  </>;
++}
+--- a/src/components/NoteTabs.tsx
++++ b/src/components/NoteTabs.tsx
+@@ -7,6 +7,7 @@
+ 
+ export function NoteTabs({
+   tabs,
++  location = [],
+   current,
+   onOpen,
+   onClose,
+@@ -18,6 +19,7 @@
+   onAdd,
+ }: {
+   tabs: NoteTab[];
++  location?: {id:string;title:string;open:()=>void}[];
+   current: string;
+   onOpen: (id: string) => void;
+   onClose: (id: string) => void;
+@@ -82,8 +84,9 @@
+   return (
+     <div className={"tab-area" + (currentTab ? " has-current-note" : "")}>
+       <button type="button" className="mobile-tabs-trigger icon-button" ref={mobileTrigger} popoverTarget={mobileId}
+-        aria-label={"已開啟的筆記，" + tabs.length + " 篇" + (currentTab ? "，" + (currentTab.title || "未命名") : "")} title="已開啟的筆記"><PanelsTopLeft size={18}/>{currentTab && <span className="mobile-current-title">{currentTab.title || "未命名"}</span>}{tabs.length > 1 && <span className="mobile-tab-count">{tabs.length}</span>}</button>
++        aria-label={"已開啟的筆記，" + tabs.length + " 篇" + (currentTab ? "，" + (currentTab.title || "未命名") : "")} title="已開啟的筆記"><PanelsTopLeft size={18}/><span className="open-notes-label">筆記</span>{tabs.length > 0 && <span className="mobile-tab-count">{tabs.length}</span>}</button>
+       <div id={mobileId} ref={mobilePanel} className="mobile-tabs-panel" popover="auto" onToggle={mobilePopover.onToggle}>
++        {location.map(item => <button type="button" className="open-notes-location" key={item.id} onClick={() => { mobilePanel.current?.hidePopover(); item.open(); }}><Folder size={16}/><span>{item.title}</span></button>)}
+         {tabs.map(tab => <div key={tab.id} className={"mobile-tab-item" + (tab.id === current ? " selected" : "")}>
+           <button type="button" onClick={() => { mobilePanel.current?.hidePopover(); onOpen(tab.id); }} aria-current={tab.id === current ? "page" : undefined}>{tab.title || "未命名"}</button>
+           <button type="button" className="icon-button" aria-label={"分頁操作 " + tab.title} title="分頁操作：筆記與關閉選項" onClick={event => {
+--- a/src/components/WorkspaceNavigation.tsx
++++ b/src/components/WorkspaceNavigation.tsx
+@@ -151,19 +151,21 @@
+     if (!host) return;
+     scroller.current = host;
+     const measure = () => {
+-      const css = getComputedStyle(element), row = parseFloat(css.getPropertyValue("--tree-row-height")) || 29,
+-        heading = parseFloat(css.getPropertyValue("--tree-heading-height")) || 48;
++      const label = element.querySelector(".notebook-name"), section = element.querySelector(".section-label");
++      const row = Math.max(44, (label ? parseFloat(getComputedStyle(label).lineHeight) : 19) * 2 + 10);
++      const heading = Math.max(44, (section ? parseFloat(getComputedStyle(section).lineHeight) : 20) + 20);
+       setSizes(previous => previous.row === row && previous.heading === heading ? previous : { row, heading });
+       measureViewport();
+     };
+     const observer = new ResizeObserver(measure);
+     observer.observe(host); observer.observe(element);
++    element.querySelectorAll(".notebook-name > span, .section-label").forEach(label => observer.observe(label));
+     host.addEventListener("scroll", measureViewport, { passive: true });
+     list.addEventListener("scroll", measureViewport, { passive: true });
+     window.addEventListener("resize", measure);
+     measure();
+     return () => { observer.disconnect(); host.removeEventListener("scroll", measureViewport); list.removeEventListener("scroll", measureViewport); window.removeEventListener("resize", measure); scroller.current = null; };
+-  }, []);
++  }, [model]);
+   const previousLayout = useRef<{ model: typeof model; offsets: number[]; activePage: string } | undefined>(undefined);
+   useLayoutEffect(() => {
+     const previous = previousLayout.current;
+@@ -432,7 +434,7 @@
+   }}>
+     {error && <div className="inline-error" role="alert">{error}</div>}
+     <div ref={windowHost} className="tree-window" role="group" aria-label="頁面與筆記本">
+-      <div className="tree-window-content" style={{ height: layout.total, minWidth: 172 + model.maxDepth * 13 }}>
++      <div className="tree-window-content" style={{ height: layout.total, minWidth: 172 + model.maxDepth * 13, ["--tree-row-height" as string]: sizes.row + "px", ["--tree-heading-height" as string]: sizes.heading + "px" }}>
+         {model.sections.map(section => {
+           const rows = section.indexes.filter(index => indexes.has(index));
+           const headingVisible = indexes.has(section.headingIndex);
+@@ -470,14 +472,11 @@
+   if (!items.length) return null;
+   const last = items[items.length - 1];
+   return <nav className="editor-breadcrumb" aria-label="頁面路徑">
+-    {items.length > 1 && <details className="trail-menu">
+-      <summary className="icon-button" title="上層頁面" aria-label="上層頁面"><MoreHorizontal size={15} /></summary>
++    <details className="trail-menu">
++      <summary className="trail-current" title={last.title} aria-label={"頁面路徑：" + last.title}><Folder size={15}/><span>{last.title}</span><ChevronDown size={13}/></summary>
+       <div className="popover-menu">
+-        {items.map((item) => <button key={item.id} onClick={(event) => { event.currentTarget.closest("details")!.open = false; item.open(); }}>{item.title}</button>)}
++        {items.map(item => <button key={item.id} onClick={event => { event.currentTarget.closest("details")!.open = false; item.open(); }}>{item.title}</button>)}
+       </div>
+-    </details>}
+-    {items.length > 1 && <span className="trail-separator" aria-hidden="true">/</span>}
+-    <button className="trail-parent" title={last.title} onClick={last.open}>{last.title}</button>
+-    <span className="trail-separator" aria-hidden="true">/</span>
++    </details>
+   </nav>;
+ }
+--- a/src/workspace-modern.css
++++ b/src/workspace-modern.css
+@@ -583,3 +583,84 @@
+   .kind-document > .document-heading { padding-block-start:20px; padding-block-end:10px; }
+   .kind-document .document-title { font-size:1.375rem; line-height:1.35; letter-spacing:normal; }
+ }
++
++/* Writing stays central; the index and tools keep their existing destinations. */
++@media (min-width:761px) {
++  .workspace { --nav-track:max(264px,var(--nav-width)); }
++}
++.sidebar .library-nav { margin-block-end:8px; }
++.sidebar .workspace-tools-menu { position:relative; flex:0 1 auto; }
++.sidebar .workspace-tools-menu > summary { display:flex; align-items:center; gap:5px; min-block-size:36px; padding:6px; color:var(--muted); font-size:.8125rem; line-height:1.5; }
++.sidebar .workspace-tools-menu[open] > summary { color:var(--accent); background:var(--selected); }
++.sidebar .workspace-tools-options { position:absolute; inset:auto auto calc(100% + 8px) 0; inline-size:min(264px,calc(100vw - 24px)); display:flex; flex-direction:column; padding:6px; border:1px solid var(--border); border-radius:9px; background:var(--surface); box-shadow:var(--shadow); z-index:160; }
++.sidebar .workspace-tools-options button { justify-content:flex-start; min-block-size:40px; line-height:1.5; padding:9px 10px; gap:10px; color:var(--text); white-space:normal; text-align:start; }
++.sidebar .workspace-tools-options button.active { color:var(--accent); background:var(--selected); }
++.sidebar .sidebar-utilities { gap:2px; flex-wrap:wrap; }
++.sidebar .sidebar-utilities > button:first-of-type { margin-inline-end:auto; }
++.workspace-tree .notebook-name { text-align:start; justify-content:flex-start; line-height:1.45; font-size:.8125rem; white-space:normal; min-inline-size:0; padding-block:5px; }
++.workspace-tree .notebook-name > span { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; white-space:normal; overflow-wrap:anywhere; overflow:hidden; }
++.workspace-tree .tree-virtual-row { align-items:center; }
++.workspace-tree .tree-virtual-row > .tree-drag-handle,
++.workspace-tree .tree-virtual-row > .tree-add-page { position:absolute; z-index:2; inset-block-start:50%; transform:translateY(-50%); background:var(--sidebar); }
++.workspace-tree .tree-virtual-row > .tree-drag-handle { inset-inline-end:48px; }
++.workspace-tree .tree-virtual-row > .tree-add-page { inset-inline-end:24px; }
++.workspace-tree .tree-virtual-row:is(:hover,:focus-within) > :is(.tree-drag-handle,.tree-add-page) { opacity:1; }
++.workspace-tree .tree-virtual-row.active > :is(.tree-drag-handle,.tree-add-page) { background:var(--selected); }
++.workspace-tree .tree-virtual-heading .section-label { block-size:auto; min-block-size:24px; line-height:1.5; }
++
++.content-toolbar .editor-breadcrumb { flex:0 1 22em; max-inline-size:40%; min-inline-size:0; }
++.content-toolbar .trail-menu { min-inline-size:0; max-inline-size:100%; }
++.content-toolbar .editor-breadcrumb .trail-current { inline-size:100%; block-size:auto; display:flex; align-items:center; gap:6px; min-block-size:32px; padding:4px 6px; color:var(--muted); font-size:.8125rem; line-height:1.5; border-radius:6px; }
++.trail-current > span { min-inline-size:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
++.trail-menu .popover-menu { inline-size:min(380px,calc(100vw - 24px)); max-inline-size:calc(100vw - 24px); }
++.trail-menu .popover-menu > button { white-space:normal; overflow-wrap:anywhere; text-align:start; line-height:1.5; min-block-size:44px; }
++.content-toolbar .tab-area { flex:1 1 auto; gap:4px; }
++.content-toolbar .mobile-tabs-trigger { display:inline-flex; align-items:center; gap:6px; flex:none; inline-size:auto; min-inline-size:44px; min-block-size:32px; block-size:auto; padding:4px 7px; font-size:.8125rem; line-height:1.5; }
++.content-toolbar .open-notes-label { display:inline; }
++.content-toolbar .mobile-tab-count { position:static; color:var(--muted); background:transparent; font-size:inherit; line-height:inherit; padding:0; min-inline-size:0; }
++.content-toolbar .note-tabs:has(.note-tab:only-child) { display:none; }
++.content-toolbar .note-tabs:has(.note-tab:nth-child(2)) { flex:1 1 auto; }
++.content-toolbar .note-tab { min-inline-size:7em; max-inline-size:18em; }
++.mobile-tabs-panel .mobile-tab-item > button:first-child { white-space:normal; overflow-wrap:anywhere; text-align:start; line-height:1.5; }
++.mobile-tabs-panel .mobile-tab-item { align-items:center; }
++.content-toolbar .tab-add { margin-inline-start:auto; }
++
++.document-tags-trigger { display:inline-flex; align-items:center; justify-content:center; gap:5px; flex:none; min-block-size:32px; padding:4px 7px; color:var(--muted); font-size:.8125rem; line-height:1.5; border-radius:6px; }
++.document-tags-trigger:hover,.document-tags-trigger:focus-visible { color:var(--accent); background:var(--hover); }
++.document-tags-count { font-variant-numeric:tabular-nums; }
++.document-tags-panel { position:fixed; inset:auto; margin:0; padding:16px; border:1px solid var(--border); border-radius:11px; background:var(--surface); color:var(--text); box-shadow:var(--shadow); overflow:auto; font-size:.875rem; }
++.document-tags-panel > label { display:block; font-weight:600; line-height:1.5; margin-block-end:10px; }
++.document-tag-input { display:flex; align-items:center; flex-wrap:wrap; gap:7px; min-inline-size:0; padding:8px; border:1px solid var(--border); border-radius:7px; cursor:text; }
++.document-tag-input:focus-within { outline:2px solid var(--accent); outline-offset:1px; }
++.document-tag-chip { display:inline-flex; align-items:center; gap:3px; max-inline-size:100%; padding:2px 3px 2px 8px; border-radius:5px; color:var(--accent); background:var(--selected); line-height:1.5; }
++.document-tag-chip > span { min-inline-size:0; overflow-wrap:anywhere; }
++.document-tag-chip > button { flex:none; padding:3px; min-inline-size:28px; min-block-size:28px; color:inherit; }
++.document-tag-input > input { flex:1 1 7em; min-inline-size:0; inline-size:0; border:0; padding:4px; background:transparent; line-height:1.5; }
++.document-tag-input > input:focus-visible { outline:0; }
++.document-tag-input > input::placeholder { color:var(--muted); opacity:1; }
++.document-tag-actions { display:flex; justify-content:flex-end; gap:8px; margin-block-start:14px; }
++.document-tag-actions > button { flex:1 1 0; min-inline-size:0; min-block-size:36px; line-height:1.5; }
++
++.kind-document > .document-heading { padding-block-start:28px; padding-block-end:12px; }
++.kind-document .document-title { max-block-size:2.7em; overflow:hidden; }
++.kind-document .document-title-field.is-expanded .document-title { max-block-size:none; }
++@media (max-width:760px) {
++  .content-toolbar .editor-breadcrumb { display:none; }
++  .content-toolbar .mobile-tabs-trigger { min-block-size:44px; inline-size:auto; padding-inline:6px; }
++  .content-toolbar .tab-area { flex:1 1 auto; }
++  .content-toolbar .note-tabs { display:none; }
++  .content-toolbar .document-tags-trigger { min-inline-size:44px; min-block-size:44px; padding-inline:5px; }
++  .document-tags-label { display:none; }
++  .document-tag-actions > button,.document-tag-chip > button { min-block-size:44px; }
++  .document-tag-chip > button { min-inline-size:36px; }
++  .note-primary .kind-document > .document-heading { padding-block:12px 6px; display:block; }
++  .kind-document .document-title { max-block-size:2.8em; }
++  .sidebar .workspace-tools-menu > summary { min-block-size:44px; }
++}
++@media (max-width:760px) and (max-height:650px) {
++  .kind-document .document-title { max-block-size:1.45em; }
++}
++
++.document-title-expand { inset-block-start:0; inset-block-end:auto; }
++.mobile-tabs-panel .open-notes-location { display:flex; align-items:flex-start; gap:8px; inline-size:100%; padding:10px; border-block-end:1px solid var(--border); border-radius:0; white-space:normal; overflow-wrap:anywhere; text-align:start; color:var(--muted); line-height:1.5; }
++.mobile-tabs-panel .open-notes-location > span { min-inline-size:0; }

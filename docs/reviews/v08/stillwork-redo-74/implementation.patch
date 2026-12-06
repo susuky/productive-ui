@@ -1,0 +1,84 @@
+--- a/docs/demo/demo.js
++++ b/docs/demo/demo.js
+@@ -75,7 +75,7 @@
+   const saved=savedNotes.find(item=>item.id===n.id);
+   if(!saved||saved.title!==n.title||saved.body!==n.body){
+     dirtyNotes.add(n.id);
+-    histories.set(n.id,[{title:saved?.title??'Untitled',body:saved?.body??''}]);
++    histories.set(n.id,{past:[{title:saved?.title??'Untitled',body:saved?.body??''}],future:[]});
+   }
+ }
+ document.body.classList.toggle('embed',params.get('embed')==='1');
+@@ -526,7 +526,7 @@
+   body.split('\n').forEach(line=>{if(/^#{1,3} /.test(line))headings.push({offset,title:line.replace(/^#+ /,''),deep:line.startsWith('###')});offset+=line.length+1;});
+   return headings.length?headings.map(h=>'<button data-offset="'+h.offset+'"'+(h.deep?' class="outline-h3"':'')+'>'+esc(h.title)+'</button>').join(''):'<span style="font-size:11px;color:#95a0af">Add a # heading</span>';
+ }
+-function pushHistory(n){const h=histories.get(n.id)||[];h.push({title:n.title,body:n.body});if(h.length>60)h.shift();histories.set(n.id,h);}
++function pushHistory(n){const h=histories.get(n.id)||{past:[],future:[]};h.past.push({title:n.title,body:n.body});if(h.past.length>60)h.past.shift();h.future=[];histories.set(n.id,h);}
+ function markDirty(n) {
+   fitDocumentTitle();
+   const saved=savedNotes.find(note=>note.id===n.id);
+@@ -632,12 +632,16 @@
+   if(persistActivity('document',n.id,nextNotes)){savedNotes=nextNotes;n.time=saved.time;dirtyNotes.delete(n.id);$('#save-state').textContent='Saved';$('#save-state').className='saved';$('.save-label').textContent='Saved';$('#save-note').disabled=true;const row=$('[data-note="'+n.id+'"]');if(row)$('small',row).innerHTML=activityTime('document',n.id);toast('Document saved.',null,null,true);}
+   else{markDirty(n);toast('Document kept in this tab. Browser storage is unavailable.');}
+ }
+-function undoEdit(field=$('#note-body')) {
+-  const n=noteById(),h=histories.get(n?.id);
+-  if(!h?.length){toast('No edits to undo.');return;}
+-  const previous=h.pop();n.title=previous.title;n.body=previous.body;
+-  $('#note-title').value=n.title;$('#note-body').value=n.body;markDirty(n);field?.focus();
+-}
++function moveEdit(direction,field=$('#note-body')) {
++  const n=noteById(),h=histories.get(n?.id),from=h?.[direction==='undo'?'past':'future'];
++  if(!from?.length){toast(direction==='undo'?'No edits to undo.':'No edits to redo.');return;}
++  const to=h[direction==='undo'?'future':'past'];
++  to.push({title:n.title,body:n.body});
++  const next=from.pop();n.title=next.title;n.body=next.body;
++  $('#note-title').value=n.title;$('#note-body').value=n.body;markDirty(n);field?.focus({preventScroll:true});
++}
++function undoEdit(field){moveEdit('undo',field);}
++function redoEdit(field){moveEdit('redo',field);}
+ 
+ function downloadBackup(payload,prefix,message){
+   const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}));
+@@ -712,7 +716,7 @@
+     histories.clear();dirtyNotes.clear();
+     for(const n of w.noteDrafts){
+       const saved=savedNotes.find(item=>item.id===n.id);
+-      if(!saved||saved.title!==n.title||saved.body!==n.body){dirtyNotes.add(n.id);histories.set(n.id,[{title:saved?.title??'Untitled',body:saved?.body??''}]);}
++      if(!saved||saved.title!==n.title||saved.body!==n.body){dirtyNotes.add(n.id);histories.set(n.id,{past:[{title:saved?.title??'Untitled',body:saved?.body??''}],future:[]});}
+     }
+     inboxQuery='';inboxFilter='active';undoArchive=null;scene='inbox';
+   }
+@@ -742,7 +746,9 @@
+   $('#note-body')?.addEventListener('input',e=>{const n=noteById();if(n.body===e.target.value)return;pushHistory(n);n.body=e.target.value;markDirty(n);});
+   $('#undo-edit')?.addEventListener('click',()=>undoEdit());
+   for(const field of [$('#note-title'),$('#note-body')]) field?.addEventListener('keydown',e=>{
+-    if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();undoEdit(field);}
++    if(!(e.ctrlKey||e.metaKey)||e.altKey||e.isComposing||e.keyCode===229)return;
++    const key=e.key.toLowerCase();
++    if(key==='z'||key==='y'){e.preventDefault();if(key==='y'||e.shiftKey)redoEdit(field);else undoEdit(field);}
+   });
+   $$('[data-format]').forEach(b=>b.addEventListener('click',()=>{const n=noteById(),area=$('#note-body');pushHistory(n);const a=area.selectionStart,z=area.selectionEnd,selected=area.value.slice(a,z),kind=b.dataset.format;const insert=kind==='bold'?'**'+(selected||'bold text')+'**':kind==='italic'?'*'+(selected||'italic text')+'*':kind==='heading'?'\n# '+(selected||'Heading')+'\n':'\n- '+(selected||'List item');area.setRangeText(insert,a,z,'end');n.body=area.value;markDirty(n);if(document.body.classList.contains('compact-document'))$('.notes-data-menu').open=false;area.focus();}));
+   bindOutline();
+--- a/docs/demo/index.html
++++ b/docs/demo/index.html
+@@ -11,7 +11,7 @@
+ <link rel="stylesheet" href="finish.css?v=35">
+ <link rel="stylesheet" href="v08.css?v=35">
+ <link rel="stylesheet" href="experience.css?v=65">
+-<script src="demo.js?v=65" defer></script>
++<script src="demo.js?v=74" defer></script>
+ <title>Stillwork — Local Conversations and Documents</title>
+ <meta name="description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/demo/">
+--- a/docs/demo/sw.js
++++ b/docs/demo/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='stillwork-evolution-65';
+-const ASSETS=['./','./index.html','./demo.css','./finish.css?v=35','./v08.css?v=35','./demo.js?v=65','./experience.css?v=65','./stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
++const CACHE='stillwork-redo-74';
++const ASSETS=['./','./index.html','./demo.css','./finish.css?v=35','./v08.css?v=35','./demo.js?v=74','./experience.css?v=65','./stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
+ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',event=>{

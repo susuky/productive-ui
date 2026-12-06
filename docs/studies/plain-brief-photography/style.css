@@ -79,3 +79,27 @@ html{scroll-padding-top:24px}
 
 /* The single-column grid uses its existing 36px preview margin. */
 @media(max-width:800px){.inquiry-layout{row-gap:0}}
+
+/* Everyday photographs keep their complete frame. */
+.hero{align-items:center}.hero-copy{padding-top:0}.hero-photo img{height:auto;object-fit:contain}.hero-aside img{height:auto;aspect-ratio:3/2}.hero-photo{align-self:center}
+
+/* A compact hero wraps at the title's intrinsic text width. */
+@media(max-width:600px) and (max-height:650px){
+ .hero{display:flex;flex-flow:row wrap;align-items:center;gap:16px}
+ .hero-copy{display:contents}
+ .hero h1{order:0;flex:1 1 max-content;max-width:100%;margin:0}
+ .hero-photo{order:1;flex:1 1 120px;min-width:0}
+ .hero-photo img{height:auto;aspect-ratio:1400/933;object-fit:contain}
+ .hero-photo figcaption{display:none}
+ .hero .button{order:2;flex:0 1 auto;width:auto;align-self:center}
+ .hero-description{order:3;flex-basis:100%;margin:0}
+}
+/* Plan facts stay attached to their row names while comparing horizontally. */
+@media(max-width:600px){
+ .comparison{min-width:20em}
+ .comparison tr>:first-child{width:4.5em;position:sticky;left:0;z-index:1;background:#e7e2d7;padding-inline-end:.5em;box-shadow:1px 0 #b9b19f}
+ .comparison thead tr>:first-child{z-index:2}
+}
+
+@media(max-width:600px){.hero-copy{align-self:stretch}}
+@media(max-width:600px) and (max-height:650px){.site-header{column-gap:4px}.site-header nav{gap:4px;margin-inline-start:0}}

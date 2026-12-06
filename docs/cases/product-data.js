@@ -2,11 +2,137 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "products/atlas/v08/iteration-51/README.md",
-    "task": "Start a workout. Recover a deleted set. See today’s meal.",
+    "report": "products/atlas/v08/iteration-67/README.md",
+    "task": "Record the day. Write a complete note. Finish the workout.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
     "afterCommit": "Precisely integrated actual frontend; deployed, original backend retained",
     "views": [
+      {
+        "id": "atlas-evolution67-01",
+        "label": "Daily navigation · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Daily navigation · 1440 × 960",
+        "beforeRevision": "Deployed Atlas51 final11",
+        "afterRevision": "Atlas67",
+        "note": "The same complete meals remain in place; the daily rail reduces 12 equal destinations to four plus a native disclosure.",
+        "originalBefore": "evidence/v08/atlas-evolution-67/baseline-01-nutrition-desktop.png",
+        "originalAfter": "evidence/v08/atlas-evolution-67/final-nutrition-desktop.png",
+        "before": "products/atlas/v08/iteration-67/01-before.png",
+        "after": "products/atlas/v08/iteration-67/01-after.png"
+      },
+      {
+        "id": "atlas-evolution67-02",
+        "label": "Session note · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Session note · 1440 × 960",
+        "beforeRevision": "Deployed Atlas51 final11",
+        "afterRevision": "Atlas67",
+        "note": "The same full session note opens directly in a bounded writing area with the existing Save action visible.",
+        "originalBefore": "evidence/v08/atlas-evolution-67/baseline-session-1440-normal.png",
+        "originalAfter": "evidence/v08/atlas-evolution-67/final-session-note-1440x960-normal.png",
+        "before": "products/atlas/v08/iteration-67/02-before.png",
+        "after": "products/atlas/v08/iteration-67/02-after.png"
+      },
+      {
+        "id": "atlas-evolution67-03",
+        "label": "Session note · 390 × 480",
+        "width": 390,
+        "height": 480,
+        "description": "Session note · 390 × 480",
+        "beforeRevision": "Deployed Atlas51 final11",
+        "afterRevision": "Atlas67",
+        "note": "The same full session note opens directly in a bounded writing area with the existing Save action visible.",
+        "originalBefore": "evidence/v08/atlas-evolution-67/baseline-session-390-normal.png",
+        "originalAfter": "evidence/v08/atlas-evolution-67/final-session-note-390x480-normal.png",
+        "before": "products/atlas/v08/iteration-67/03-before.png",
+        "after": "products/atlas/v08/iteration-67/03-after.png"
+      },
+      {
+        "id": "atlas-evolution67-04",
+        "label": "Session note · 390 × 480 · root unchanged, text 2×",
+        "width": 390,
+        "height": 480,
+        "description": "Session note · 390 × 480 · root unchanged, text 2×",
+        "beforeRevision": "Deployed Atlas51 final11",
+        "afterRevision": "Atlas67",
+        "note": "The same full session note opens directly in a bounded writing area with the existing Save action visible.",
+        "originalBefore": "evidence/v08/atlas-evolution-67/baseline-session-390-text2x.png",
+        "originalAfter": "evidence/v08/atlas-evolution-67/final-session-note-390x480-text2x.png",
+        "before": "products/atlas/v08/iteration-67/04-before.png",
+        "after": "products/atlas/v08/iteration-67/04-after.png"
+      },
+      {
+        "id": "atlas-evolution67-05",
+        "label": "Session note · 320 × 780 · root unchanged, text 2×",
+        "width": 320,
+        "height": 780,
+        "description": "Session note · 320 × 780 · root unchanged, text 2×",
+        "beforeRevision": "Deployed Atlas51 final11",
+        "afterRevision": "Atlas67",
+        "note": "The same full session note opens directly in a bounded writing area with the existing Save action visible.",
+        "originalBefore": "evidence/v08/atlas-evolution-67/baseline-session-320-text2x.png",
+        "originalAfter": "evidence/v08/atlas-evolution-67/final-session-note-320x780-text2x.png",
+        "before": "products/atlas/v08/iteration-67/05-before.png",
+        "after": "products/atlas/v08/iteration-67/05-after.png"
+      },
+      {
+        "id": "atlas-evolution67-06",
+        "label": "Meal note · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Meal note · 1440 × 960",
+        "beforeRevision": "Deployed Atlas51 final11",
+        "afterRevision": "Atlas67",
+        "note": "The same complete meal note is reached through Note, retaining the native textarea and Save. The baseline opens the full meal form.",
+        "originalBefore": "evidence/v08/atlas-evolution-67/baseline-meal-1440-normal.png",
+        "originalAfter": "evidence/v08/atlas-evolution-67/final-meal-note-1440x960-normal.png",
+        "before": "products/atlas/v08/iteration-67/06-before.png",
+        "after": "products/atlas/v08/iteration-67/06-after.png"
+      },
+      {
+        "id": "atlas-evolution67-07",
+        "label": "Meal note · 390 × 480 · root unchanged, text 2×",
+        "width": 390,
+        "height": 480,
+        "description": "Meal note · 390 × 480 · root unchanged, text 2×",
+        "beforeRevision": "Deployed Atlas51 final11",
+        "afterRevision": "Atlas67",
+        "note": "The same complete meal note is reached through Note, retaining the native textarea and Save. The baseline opens the full meal form.",
+        "originalBefore": "evidence/v08/atlas-evolution-67/baseline-meal-390-text2x.png",
+        "originalAfter": "evidence/v08/atlas-evolution-67/final-meal-note-390x480-text2x.png",
+        "before": "products/atlas/v08/iteration-67/07-before.png",
+        "after": "products/atlas/v08/iteration-67/07-after.png"
+      },
+      {
+        "id": "atlas-evolution67-08",
+        "label": "Meal note · 320 × 780 · root unchanged, text 2×",
+        "width": 320,
+        "height": 780,
+        "description": "Meal note · 320 × 780 · root unchanged, text 2×",
+        "beforeRevision": "Deployed Atlas51 final11",
+        "afterRevision": "Atlas67",
+        "note": "The same complete meal note is reached through Note, retaining the native textarea and Save. The baseline opens the full meal form.",
+        "originalBefore": "evidence/v08/atlas-evolution-67/baseline-meal-320-text2x.png",
+        "originalAfter": "evidence/v08/atlas-evolution-67/final-meal-note-320x780-text2x.png",
+        "before": "products/atlas/v08/iteration-67/08-before.png",
+        "after": "products/atlas/v08/iteration-67/08-after.png"
+      },
+      {
+        "id": "atlas-evolution67-09",
+        "label": "Native meal date · 390 × 480 · root unchanged, text 2×",
+        "width": 390,
+        "height": 480,
+        "description": "Native meal date · 390 × 480 · root unchanged, text 2×",
+        "beforeRevision": "Deployed Atlas51 final11",
+        "afterRevision": "Atlas67",
+        "note": "The native date expands from 177px to 364px when descendant text doubles; ordinary text retains the compact date/slot row.",
+        "originalBefore": "evidence/v08/atlas-evolution-67/baseline-meal-390-text2x.png",
+        "originalAfter": "evidence/v08/atlas-evolution-67/final-meal-390x480-text2x.png",
+        "before": "products/atlas/v08/iteration-67/09-before.png",
+        "after": "products/atlas/v08/iteration-67/09-after.png"
+      },
       {
         "id": "atlas-refinement51-01",
         "label": "Training · 1440 × 1000",
@@ -2141,23 +2267,31 @@ export const cases = [
     ],
     "capture": "The latest pairs use the same authored synthetic records, viewport and scroll start in the frozen prior and candidate builds. Earlier pairs retain their own versions and capture conditions.",
     "changes": [
-      "Add known meal totals directly; retain the existing ingredient calculator.",
-      "Show the first complete meal and Add within 390 × 480.",
-      "Keep enlarged training inputs usable with complete values and notes."
+      "Keep four daily destinations visible and occasional routes in their existing rail.",
+      "Write full session and meal notes with Save in reach on a short phone.",
+      "Wrap the native meal date with enlarged text; show Save only for real pending changes."
     ],
     "checks": [
-      "Final actual integration: TypeScript, production build and 52 affected tests pass; 2 tests skip. Ten broader failures were reproduced in the unchanged baseline and are recorded.",
-      "All 25 final native records retain complete fields and relationships; no final presentation changes write product data.",
-      "First meal moves up 132px; first enlarged training set moves up 152.640625px."
+      "Actual integrated source: 90 affected tests pass, TypeScript passes and the production build passes.",
+      "Both original presentation imports retain all 16 native records and 24 relationships; transfer changes only owner fields.",
+      "At 390 × 480 with 2× text, the session note gains 136.6px of visible writing height and Save moves into the viewport."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "Direct meal totals, complete notes, readable active sets and a first useful phone frame.",
-    "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
-    "review": "Independent daily61 operated the deployed final11 frontend: 86/100, daily adoption Yes, world-class No. All 16 original native records and 24 resolved relationships survive transfer and whole-browser restart; remaining deductions are recorded in its sealed report.",
+    "iteration": "Focused daily navigation, usable long-note writing and truthful save state.",
+    "method": "Same complete native original in isolated accounts; matched viewport and actual text enlargement. Native middle edits, Undo, full-browser offline restart and empty-account transfer retain complete records.",
+    "review": "Independent cold73 operated actual integrated67:84/100; daily adoption Yes; world-class No. Complete native transfer and offline continuity pass; localized enlarged controls and daily hierarchy remain in its sealed deductions.",
     "evidence": [
       {
+        "label": "Atlas67 measured decisions, complete originals and replay",
+        "href": "../reviews/v08/atlas-evolution-67/candidate-report.md"
+      },
+      {
+        "label": "Atlas67 actual frontend deployment",
+        "href": "products/atlas/v08/iteration-67/deployment.json"
+      },
+      {
         "label": "Latest sealed independent UI review",
-        "href": "../reviews/v08/daily-cold-61/atlas-ui-verdict-sealed.md"
+        "href": "../reviews/v08/atlas-cold-73/ui-verdict.frozen.md"
       },
       {
         "label": "Complete source, original failures and native comparisons",
@@ -2385,18 +2519,102 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "atlas-refinement51-01",
-      "phone": "atlas-refinement51-02"
+      "desktop": "atlas-evolution67-01",
+      "phone": "atlas-evolution67-03"
     }
   },
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "products/kanso/v08/iteration-59/README.md",
-    "task": "Find a useful idea. Return exactly where you left it.",
+    "report": "products/kanso/v08/iteration-68/README.md",
+    "task": "Open the right note. Start reading. Keep writing.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
     "afterCommit": "Precisely integrated actual frontend; deployed, original backend retained",
     "views": [
+      {
+        "id": "kanso-evolution68-01",
+        "label": "Writing · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Writing · 1440 × 960",
+        "beforeRevision": "Deployed Kanso59",
+        "afterRevision": "Kanso68 build05",
+        "note": "The same 1602-character native note, notebook and tags. Ordinary mobile prose remains 17px; doubled prose is 34px with the HTML root at 16px.",
+        "originalBefore": "evidence/v08/kanso-evolution-68/native-final-04/before-desktop-normal.png",
+        "originalAfter": "evidence/v08/kanso-evolution-68/native-final-04/after-desktop-normal.png",
+        "before": "products/kanso/v08/iteration-68/01-before.png",
+        "after": "products/kanso/v08/iteration-68/01-after.png"
+      },
+      {
+        "id": "kanso-evolution68-02",
+        "label": "Writing · 320 × 780",
+        "width": 320,
+        "height": 780,
+        "description": "Writing · 320 × 780",
+        "beforeRevision": "Deployed Kanso59",
+        "afterRevision": "Kanso68 build05",
+        "note": "The same 1602-character native note, notebook and tags. Ordinary mobile prose remains 17px; doubled prose is 34px with the HTML root at 16px.",
+        "originalBefore": "evidence/v08/kanso-evolution-68/native-final-04/before-320-normal.png",
+        "originalAfter": "evidence/v08/kanso-evolution-68/native-final-04/after-320-normal.png",
+        "before": "products/kanso/v08/iteration-68/02-before.png",
+        "after": "products/kanso/v08/iteration-68/02-after.png"
+      },
+      {
+        "id": "kanso-evolution68-03",
+        "label": "Writing · 390 × 480",
+        "width": 390,
+        "height": 480,
+        "description": "Writing · 390 × 480",
+        "beforeRevision": "Deployed Kanso59",
+        "afterRevision": "Kanso68 build05",
+        "note": "The same 1602-character native note, notebook and tags. Ordinary mobile prose remains 17px; doubled prose is 34px with the HTML root at 16px.",
+        "originalBefore": "evidence/v08/kanso-evolution-68/native-final-04/before-short-normal.png",
+        "originalAfter": "evidence/v08/kanso-evolution-68/native-final-04/after-short-normal.png",
+        "before": "products/kanso/v08/iteration-68/03-before.png",
+        "after": "products/kanso/v08/iteration-68/03-after.png"
+      },
+      {
+        "id": "kanso-evolution68-04",
+        "label": "Writing · 1440 × 960 · root unchanged, text 2×",
+        "width": 1440,
+        "height": 960,
+        "description": "Writing · 1440 × 960 · root unchanged, text 2×",
+        "beforeRevision": "Deployed Kanso59",
+        "afterRevision": "Kanso68 build05",
+        "note": "The same 1602-character native note, notebook and tags. Ordinary mobile prose remains 17px; doubled prose is 34px with the HTML root at 16px.",
+        "originalBefore": "evidence/v08/kanso-evolution-68/native-final-04/before-desktop-fixed2x.png",
+        "originalAfter": "evidence/v08/kanso-evolution-68/native-final-04/after-desktop-fixed2x.png",
+        "before": "products/kanso/v08/iteration-68/04-before.png",
+        "after": "products/kanso/v08/iteration-68/04-after.png"
+      },
+      {
+        "id": "kanso-evolution68-05",
+        "label": "Writing · 320 × 780 · root unchanged, text 2×",
+        "width": 320,
+        "height": 780,
+        "description": "Writing · 320 × 780 · root unchanged, text 2×",
+        "beforeRevision": "Deployed Kanso59",
+        "afterRevision": "Kanso68 build05",
+        "note": "The same 1602-character native note, notebook and tags. Ordinary mobile prose remains 17px; doubled prose is 34px with the HTML root at 16px.",
+        "originalBefore": "evidence/v08/kanso-evolution-68/native-final-04/before-320-fixed2x.png",
+        "originalAfter": "evidence/v08/kanso-evolution-68/native-final-04/after-320-fixed2x.png",
+        "before": "products/kanso/v08/iteration-68/05-before.png",
+        "after": "products/kanso/v08/iteration-68/05-after.png"
+      },
+      {
+        "id": "kanso-evolution68-06",
+        "label": "Writing · 390 × 480 · root unchanged, text 2×",
+        "width": 390,
+        "height": 480,
+        "description": "Writing · 390 × 480 · root unchanged, text 2×",
+        "beforeRevision": "Deployed Kanso59",
+        "afterRevision": "Kanso68 build05",
+        "note": "The same 1602-character native note, notebook and tags. Ordinary mobile prose remains 17px; doubled prose is 34px with the HTML root at 16px.",
+        "originalBefore": "evidence/v08/kanso-evolution-68/native-final-04/before-short-fixed2x.png",
+        "originalAfter": "evidence/v08/kanso-evolution-68/native-final-04/after-short-fixed2x.png",
+        "before": "products/kanso/v08/iteration-68/06-before.png",
+        "after": "products/kanso/v08/iteration-68/06-after.png"
+      },
       {
         "id": "kanso-refinement59-01",
         "label": "Reading · 1440 × 1000",
@@ -4557,23 +4775,31 @@ export const cases = [
     ],
     "capture": "The latest pairs use the same authored synthetic records, viewport and scroll start in the frozen prior and candidate builds. Earlier pairs retain their own versions and capture conditions.",
     "changes": [
-      "Read and edit complete prose on one continuous surface.",
-      "Preserve literal text and real child-page destinations through native and ordinary HTML paste.",
-      "Show deep search matches and create notes in the visible scope or configured default."
+      "Bring the first paragraph earlier while retaining the notebook index.",
+      "Keep notebook context and full titles in their existing controls.",
+      "Edit tags as removable chips; Enter adds a tag and Done commits the draft."
     ],
     "checks": [
-      "The actual two-file refinement builds successfully and its reviewed source matches the integrated source. The existing container and backend remain running.",
-      "Six original notes, nine versions and all other archive entries compare equal; only export time and source origin change.",
-      "Matched replay reproduces the old implicit parent and confirms both the new visible control and keyboard shortcut create an independent note."
+      "Actual five-path frontend integration builds and is deployed in the existing container. Concurrent database toolbar updates remain included.",
+      "Complete native notes, versions, tags, links and other ZIP entries survive offline continuation and fresh transfer.",
+      "At 390 × 480 with 2× text, visible editor height grows from 174.2px to 282.2px (+62%) and prose starts 108px earlier."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "Comfortable continuous reading, exact native and HTML clipboard, matching search excerpts and explicit note destinations.",
-    "method": "Earlier opening-time study: the original baseline and its compared production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
-    "review": "Independent daily61 operated integrated59: 88/100, daily adoption Yes, world-class No. Complete authored notes, notebook identities, tags and internal links survive native transfer and whole-browser restart; remaining deductions are recorded in its sealed report.",
+    "iteration": "Earlier prose, readable context and direct tag editing.",
+    "method": "Both arms import the same native original into empty accounts. Complete record comparisons, native middle editing, text enlargement, whole-browser restart and fresh transfer are retained with the original failed attempts.",
+    "review": "Independent cold72 operated actual integrated68:93/100; daily adoption Yes; world-class Conditional. Complete native records and offline continuity pass; search continuity and competing control hierarchy remain in its sealed deductions.",
     "evidence": [
       {
+        "label": "Kanso68 measured decisions, complete originals and replay",
+        "href": "../reviews/v08/kanso-evolution-68/REPORT.md"
+      },
+      {
+        "label": "Kanso68 actual frontend deployment",
+        "href": "products/kanso/v08/iteration-68/deployment.json"
+      },
+      {
         "label": "Latest sealed independent UI review",
-        "href": "../reviews/v08/daily-cold-61/kanso-ui-verdict-sealed.md"
+        "href": "../reviews/v08/kanso-cold-72/sealed-ui-verdict.md"
       },
       {
         "label": "Complete source, original failures and native comparisons",
@@ -4793,8 +5019,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "kanso-refinement59-01",
-      "phone": "kanso-refinement59-03"
+      "desktop": "kanso-evolution68-01",
+      "phone": "kanso-evolution68-03"
     }
   },
   {
