@@ -1,0 +1,22 @@
+--- before/docs/apps/coffee-notes/styles.css
++++ after/docs/apps/coffee-notes/styles.css
+@@ -206,3 +206,19 @@
+  #noteDialog .tasting-section textarea{min-height:8em}
+ }
+ @media(max-width:520px){#noteDialog{width:100%}}
++
++/* Composition A: the selected cup owns the phone reading surface. */
++@media(max-width:920px){
++ body:has(.workspace.detail-open) .app-header{display:none}
++ .workspace.detail-open{padding-top:8px}
++ .workspace.detail-open .detail-panel{display:flex;flex-direction:column}
++ .detail-panel .detail-cover,.detail-panel .detail-cover.long-title,.detail-panel .detail-cover>div{display:contents}
++ .detail-panel .detail-top{order:0;margin-bottom:12px}
++ .workspace.detail-open .detail-panel .detail-title{order:1;font-size:1.125rem;line-height:1.4;margin:0;text-wrap:pretty}
++ .detail-panel .tasting-note{order:2;margin:16px 0 20px}
++ .detail-panel .taste-tags{order:3}
++ .detail-panel .preference-line{order:4}
++ .detail-panel .recipe-block{order:5}
++ .detail-panel .detail-meta{order:6;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
++ .detail-panel .origin-line,.detail-panel .coffee-art{display:none}
++}
