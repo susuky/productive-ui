@@ -8,7 +8,7 @@ export async function enlargeText(options = 2) {
   if (!Number.isFinite(factor) || factor <= 0) throw new Error('Text scale must be positive.');
   window.__puiTextEnlargement?.restore();
   const originalRootFontSize = getComputedStyle(document.documentElement).fontSize;
-  const eligible = el => el instanceof HTMLElement && (includeRoot || el !== document.documentElement);
+  const eligible = el => el instanceof Element && (includeRoot || el !== document.documentElement);
   // Use a constructed stylesheet so editors do not parse injected inline styles
   // as authored formatting or replace their DOM in response to those mutations.
   const readFonts = () => [...document.querySelectorAll('*')].filter(eligible)
@@ -29,7 +29,7 @@ export async function enlargeText(options = 2) {
     const parts = [];
     for (let node = el; node && node !== document.documentElement; node = node.parentElement) {
       const siblings = [...node.parentElement.children].filter(sibling => sibling.tagName === node.tagName);
-      parts.unshift(node.tagName.toLowerCase() + ':nth-of-type(' + (siblings.indexOf(node) + 1) + ')');
+      parts.unshift(node.localName + ':nth-of-type(' + (siblings.indexOf(node) + 1) + ')');
     }
     return 'html > ' + parts.join(' > ');
   };
@@ -37,7 +37,7 @@ export async function enlargeText(options = 2) {
   const numeric = value => /^-?(?:\d+\.?\d*|\.\d+)px$/.test(value) ? Number.parseFloat(value) : null;
   const identity = (el, index) => ({
     index, tag: el.tagName.toLowerCase(), id: el.id || null, selector: pathFor(el),
-    classes: el.className || '', label: el.getAttribute('aria-label')
+    classes: el.getAttribute('class') || '', label: el.getAttribute('aria-label')
   });
   // Read the entire original state before changing HTML or any descendant.
   const records = elements.map((el, index) => {
@@ -82,7 +82,7 @@ export async function enlargeText(options = 2) {
       });
     const connected = measurements.filter(record => record.connected);
     return {
-      label, factor, rootFontSize: {original: originalRootFontSize, actual: getComputedStyle(document.documentElement).fontSize}, originalSettled: originalStableFrames >= 2, method: 'constructed stylesheet; all HTMLElement originals captured together', roundingTolerancePx: 0.001, includesHTML: records.some(record => record.el === document.documentElement),
+      label, factor, rootFontSize: {original: originalRootFontSize, actual: getComputedStyle(document.documentElement).fontSize}, originalSettled: originalStableFrames >= 2, method: 'constructed stylesheet; all Element originals captured together', roundingTolerancePx: 0.001, includesHTML: records.some(record => record.el === document.documentElement),
       elementCount: records.length, connectedCount: connected.length,
       disconnectedCount: measurements.length - connected.length, addedCount: added.length,
       fontMismatchCount: connected.filter(record => !record.fontMatches).length,

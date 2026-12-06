@@ -684,11 +684,12 @@ def review_page(page):
 
 
 def read_diagram(path, pages=None, list_only=False, *, format="auto", review=False,
-                 render_dir=None, rendered_svg=None, module_root=None, plantuml_jar=None, screenshot=None):
+                 render_dir=None, rendered_svg=None, module_root=None, plantuml_jar=None, screenshot=None, editorial_map=None):
     path = Path(path)
     if format == "auto":
         format = {".excalidraw": "excalidraw", ".json": "excalidraw", ".mmd": "mermaid",
-                  ".mermaid": "mermaid", ".puml": "plantuml", ".plantuml": "plantuml"}.get(path.suffix.lower(), "drawio")
+                  ".mermaid": "mermaid", ".puml": "plantuml", ".plantuml": "plantuml",
+                  ".html": "html", ".htm": "html"}.get(path.suffix.lower(), "drawio")
     if format == "drawio":
         result = _read_drawio(path, pages, list_only)
         result.update(status="complete", diagnostics=[])
@@ -704,6 +705,18 @@ def read_diagram(path, pages=None, list_only=False, *, format="auto", review=Fal
         text = source_text(path)
         result = projected_result(path, "mermaid", text, [])
         native = run_native({"format": format, "source_text": text}, module_root, screenshot)
+        result["pages"] = consume_native(result, native, render_dir)
+        result["available_pages"] = [{k: p.get(k) for k in ("index", "id", "name")} for p in result["pages"]]
+        if result["pages"]:
+            result = selected_result(result, pages, list_only)
+    elif format in ("html", "svg"):
+        text = source_text(path)
+        mapping = json.loads(Path(editorial_map).read_text(encoding="utf-8")) if editorial_map else {}
+        result = projected_result(path, format, text, [])
+        result["editorial_map"] = mapping
+        native = run_native({"format": format, "source_text": text,
+                             "source_path": str(path.resolve()), "editorial_map": mapping},
+                            module_root, screenshot)
         result["pages"] = consume_native(result, native, render_dir)
         result["available_pages"] = [{k: p.get(k) for k in ("index", "id", "name")} for p in result["pages"]]
         if result["pages"]:
@@ -742,19 +755,20 @@ def main(argv=None):
     parser.add_argument("source", type=Path)
     parser.add_argument("--list", action="store_true", help="List page indexes, names and original ids.")
     parser.add_argument("--page", action="append", help="Zero-based INDEX, name:NAME, id:ID, or all; repeat to select several.")
-    parser.add_argument("--format", choices=("auto", "drawio", "excalidraw", "mermaid", "plantuml"), default="auto")
+    parser.add_argument("--format", choices=("auto", "drawio", "excalidraw", "mermaid", "plantuml", "html", "svg"), default="auto")
     parser.add_argument("--review", action="store_true", help="Review references and native rendered geometry; report unmeasured checks.")
     parser.add_argument("--render-dir", type=Path, help="Retain actual native SVG exports in this directory.")
     parser.add_argument("--rendered-svg", type=Path, help="Native draw.io SVG for exactly one selected source page.")
     parser.add_argument("--module-root", type=Path, help="Directory with node_modules containing official renderers, esbuild and Playwright.")
     parser.add_argument("--plantuml-jar", type=Path, help="Official PlantUML JAR; Java source-file mode is required.")
     parser.add_argument("--screenshot", type=Path, help="Retain the actual Chromium consumer screenshot.")
+    parser.add_argument("--editorial-map", type=Path, help="Authored HTML/SVG ids, selectors and explicit relationships as JSON.")
     parser.add_argument("--output", "-o", type=Path, help="Write JSON here; otherwise print JSON.")
     args = parser.parse_args(argv)
     try:
         result = read_diagram(args.source, args.page, args.list, format=args.format, review=args.review,
                               render_dir=args.render_dir, rendered_svg=args.rendered_svg, module_root=args.module_root,
-                              plantuml_jar=args.plantuml_jar, screenshot=args.screenshot)
+                              plantuml_jar=args.plantuml_jar, screenshot=args.screenshot, editorial_map=args.editorial_map)
         rendered = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
