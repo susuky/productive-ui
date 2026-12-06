@@ -43,3 +43,9 @@ Only observed improvements are reported as improvements. Native geometry, data e
 ## Cleanup
 
 The native runner closes its own loopback controller, clears its own offline rule, and shuts down its own simulator in an EXIT trap. Raw cleanup output, simulator ID, network probes and controller events accompany each run.
+
+## Completed pair and input-mode observation
+
+The successful before job is 145949579251 in run 47607570495 (826.268 seconds, zero failures). The final after job is 145955382581 in run 47609406095 (1120.557 seconds, zero failures), built from source candidate 5b64f56f7c4e862852f7c0826658925a5039c0b4. The active native XCTest is directly equal in both packages.
+
+Capture 45 shows a native Zhuyin keyboard before and an English keyboard after. The observed note-field heights are 330 and 331 points. The report records this input-mode difference and attributes the substantial space improvement to the keyboard-closed empty form (263.33 to 449 points). Both form captures use the actual maximum accessibility category and the same 402 by 874 point viewport.
