@@ -1,0 +1,1 @@
+() => new Promise(resolve=>{let last='',stable=0;function frame(){let now=JSON.stringify([scrollX,scrollY,...Array.from(document.querySelectorAll('*')).filter(e=>e.scrollTop||e.scrollLeft).map(e=>[e.scrollLeft,e.scrollTop])]);stable=now===last?stable+1:0;last=now;if(stable>=3)resolve(now);else requestAnimationFrame(frame);}requestAnimationFrame(frame);})

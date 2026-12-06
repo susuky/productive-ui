@@ -69,7 +69,7 @@ export async function captureDesign(page, {out, title = 'Screen', notes = ''} = 
       const c = getComputedStyle(element);
       roles[tag] = {font:c.fontFamily, size:c.fontSize, weight:c.fontWeight, lineHeight:c.lineHeight, color:c.color, background:c.backgroundColor, radius:c.borderRadius};
     }
-    return {html:'<!doctype html>\n'+clone.outerHTML, resources:[...resources], warnings, roles};
+    return {html:'<!doctype html>\n'+clone.outerHTML, resources:[...resources], warnings, roles, viewport:{width:innerWidth,height:innerHeight}};
   });
   const embedded = [], failed = [];
   for (const url of state.resources) {
@@ -84,7 +84,7 @@ export async function captureDesign(page, {out, title = 'Screen', notes = ''} = 
       embedded.push({url, mime, bytes:bytes.length});
     } catch (error) { failed.push({url, error:error.message}); }
   }
-  const viewport = page.viewportSize();
+  const viewport = state.viewport;
   const report = {title, url:page.url(), viewport, capturedAt:new Date().toISOString(), embedded, failed,
     warnings:state.warnings, roles:state.roles, status:failed.length || state.warnings.length ? 'partial' : 'complete',
     purpose:'Static operated screen at the recorded viewport; source application owns behavior.'};

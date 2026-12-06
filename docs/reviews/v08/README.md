@@ -1,6 +1,26 @@
 # v0.8 review and iteration record
 
-## Latest sealed product observations and actual published successors
+## Latest frozen product and package observations
+
+| Exact independently operated input | Original score | Daily adoption | World-class under its own rubric |
+| --- | ---: | --- | --- |
+| [Training Atlas112](atlas-cold-115/phase1.md) | 95/100 | Yes | Yes |
+| [Kanso105](kanso-cold-106/phase1.md) | 93/100 | Yes | Yes |
+| [Stillwork45](ordinary-cold-117/phase1.md) | 17/20 | Yes | No |
+| [頁邊 bookshop8](ordinary-cold-117/phase1.md) | 18/20 | Yes | Yes |
+| [MANRI11](ordinary-cold-117/phase1.md) | 19/20 | Yes | Yes |
+
+Ordinary117 seals its own20-point rubric and all UI judgments before reading the Skill or source. Every native hard gate passes: complete workspace/documents, reservations/catalogue and inquiry records retain original IDs, order, relations, timestamps and multilingual strings after fresh transfer and whole-browser offline reopening. Native TXT, complete EML and its attachment remain exact. Remaining deductions concern Stillwork's first composition and separated transfer discovery, a long-token preview, and short enlarged bookshop/photography chrome. They remain attached to17/18/19.
+
+[Atlas115 Phase2](atlas-cold-115/phase2.md), frozen2026-12-06T22:37:00Z, answers **No / Yes / Conditional** for universal nine-specialist removal, autonomous operational-web evolution, and novice world-class output. It would use Productive UI as the sole active operational-web design instruction. Its own Repair Bench experiment retains11 complete native records and22 timestamps through fresh native transfer and a whole-browser/runtime offline restart. The first delivery and chosen refinement now have [exact public source and replay instructions](atlas-cold-115/phase2/REPLAY.md). Its self-assessed experiment receives no substituted independent numerical grade.
+
+The observed external-CDP null viewport is corrected in [Skill121](skill-evolution-121/README.md): real1440×817 dimensions become explicit, configured1440×960 stays unchanged, and full native content survives capture and offline reopening. This subsequent correction does not alter the frozen115 verdict.
+
+[Atlas120](atlas-evolution-120/ACTUAL.md) is integrated and deployed in the actual product. It addresses complete exercise discovery, header inset, enlarged set alignment and complete long titles. The initial layout matrix and final mixed weight/time/reps selector follow-up retain separate exact sources, native operations and failures. [Kanso113](kanso-evolution-113/INTEGRATION.md) remains the published writing/attachment refinement. New cold reviews operate these successors separately.
+
+The six-product catalogue contains **447 paired views**: five new explicitly labelled Atlas120 primary pairs and all442 historical pairs. [Operate the catalogue](../../cases/) · [Publication124](release-checks/integration-124/README.md)
+
+## Earlier product observations and publication119
 
 | Frozen input actually operated | Score | Reviewer’s declared judgment |
 | --- | ---: | --- |
@@ -18,7 +38,7 @@ Ordinary111 retains its own Strong label and all deductions. Its original photog
 
 The six-product catalogue now contains **442 paired views**. The six new pairs retain actual Atlas112/Kanso113 workloads and matching capture settings; all436 historical pairs remain available. [Operate the catalogue](../../cases/).
 
-## Latest package judgment and integrated catalog correction
+## Earlier package judgment and catalog correction114
 
 [Kanso106 Phase2](kanso-cold-106/phase2.md) froze its package judgment at2026-12-06T20:48:56.332596Z: **Conditional / Yes / Conditional** for sole-skill adoption, autonomous product evolution, and novice world-class output. Its ordinary Chinese community-repair experiment preserves three complete records and independently selects a further product improvement. The report states each of the nine specialist replacement decisions and its actual execution scope.
 
