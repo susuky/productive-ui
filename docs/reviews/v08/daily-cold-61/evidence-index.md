@@ -77,8 +77,8 @@ The earlier enlargement summary retains failed/intermediate Kanso attempts. Use 
 
 ## Source snapshots and execution scripts
 
-- [Current productive-ui files read after sealing](../../../../.artifacts/daily-cold-61/skill-read-snapshot/)
-- [Nine official repository README files and retrieval metadata](../../../../.artifacts/daily-cold-61/official-repositories/)
+- [Current productive-ui files read after sealing](../../../../evidence/v08/daily-cold-61/source-snapshots/skill-read-snapshot/)
+- [Nine official repository README files and retrieval metadata](../../../../evidence/v08/daily-cold-61/source-snapshots/official-repositories/)
 - [Review worker](review-worker.py)
 - [Official source retrieval script](fetch-official-docs.py)
 

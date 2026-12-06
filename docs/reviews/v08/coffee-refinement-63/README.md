@@ -60,4 +60,4 @@ Run from the repository root with the existing docs preview available on port 19
 /home/nvidia/ping/markword/.venv/bin/python -u docs/reviews/v08/coffee-refinement-63/offline-continuity.py --run-label offline-next
 ```
 
-The [script](offline-continuity.py) reads the retained refinement-20 native export, imports it through the actual canonical UI, and writes its own new profile and evidence under the Coffee refinement 63 directories. The completed `offline1` run was executed once through the shared root worker; its [finite log](../../../../.artifacts/coffee-refinement-63-root.log) records both browser closures. No Coffee-specific long-lived worker or preview server remains open.
+The [script](offline-continuity.py) reads the retained refinement-20 native export, imports it through the actual canonical UI, and writes its own new profile and evidence under the Coffee refinement 63 directories. The completed `offline1` run was executed once through the shared root worker; its [finite log](../../../../evidence/v08/coffee-refinement-63/offline1/completion.log) records both browser closures. No Coffee-specific long-lived worker or preview server remains open.
