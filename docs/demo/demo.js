@@ -620,8 +620,9 @@ function bindEditor() {
   placeDocumentMeta();
   fitDocumentTitle();
   $('#preview-note')?.addEventListener('click',toggleEditorPreview);
-  $('.notes-data-menu').addEventListener('toggle',e=>{if(e.target.open){$('.outline-menu').open=false;if($('#toast').textContent==='Document saved.')$('#toast').hidden=true;}});
-  $('.outline-menu').addEventListener('toggle',e=>{if(e.target.open)$('.notes-data-menu').open=false;});
+  const dataMenu=$('.notes-data-menu'),outlineMenu=$('.outline-menu');
+  dataMenu.addEventListener('toggle',e=>{if(e.target.open){if(outlineMenu)outlineMenu.open=false;if($('#toast').textContent==='Document saved.')$('#toast').hidden=true;}});
+  outlineMenu?.addEventListener('toggle',e=>{if(e.target.open)dataMenu.open=false;});
   $('#export-notes').addEventListener('click',exportNotes);$('#import-notes').addEventListener('click',()=>{$('.notes-data-menu').open=false;$('#notes-import-file').click();});
   $('#new-note').addEventListener('click',newNote);$('#save-note').addEventListener('click',saveNote);$('#empty-new-note')?.addEventListener('click',newNote);
   $$('[data-note]').forEach(b=>b.addEventListener('click',()=>{selectedNote=Number(b.dataset.note);detailOpen=true;persist();render();if(matchMedia('(max-width:760px)').matches)$('#back-notes')?.focus();else $('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});}));
