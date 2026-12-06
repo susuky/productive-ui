@@ -6,6 +6,7 @@ import os from 'node:os';
 import http from 'node:http';
 import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
+import {measureEditorial} from './read-editorial-diagram.mjs';
 
 const [requestFile, resultFile] = process.argv.slice(2);
 if (!requestFile || !resultFile) throw new Error('Usage: read-diagram-native.mjs request.json result.json');
@@ -75,7 +76,7 @@ try {
   page.on('pageerror', error => result.diagnostics.push({code: 'browser-error', message: error.message}));
   await page.goto('http://127.0.0.1:' + server.address().port, {waitUntil: 'load'});
   if (script) await page.waitForFunction(() => window.NativeDiagram);
-  const data = await page.evaluate(async req => {
+  const data = ['html', 'svg'].includes(request.format) ? await measureEditorial(page, request) : await page.evaluate(async req => {
     const output = {status: 'complete', diagnostics: [], pages: []};
     const root = document.getElementById('diagram');
     const blank = () => ({index: 0, id: null, name: null, nodes: [], groups: [], edges: [], labels: [], layers: [], warnings: []});
@@ -312,7 +313,9 @@ try {
   result.runtime.browser = browser.version();
   if (request.screenshot) {
     await fs.mkdir(path.dirname(request.screenshot), {recursive: true});
-    await page.screenshot({path: request.screenshot, fullPage: true});
+    await page.screenshot(request.format === 'svg'
+      ? {path: request.screenshot, clip: await page.locator('svg').first().boundingBox()}
+      : {path: request.screenshot, fullPage: true});
   }
   await context.close();
 } catch (error) {

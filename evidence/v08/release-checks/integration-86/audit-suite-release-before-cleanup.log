@@ -1,0 +1,24 @@
+
+> productive-ui@0.8.0 test:audit
+> node scripts/verify-audit-cli.mjs && node skills/productive-ui/scripts/text-enlargement.test.mjs && node scripts/verify-independent-audit.mjs
+
+{
+  "passed": 4,
+  "checks": [
+    "Readable, named, reachable controls return clean JSON and exit 0.",
+    "Rendered small text, low contrast, unnamed tiny control and page overflow all appear with exit 2.",
+    "Actual SARIF file reopens with the same rendered findings.",
+    "A missing preview is an execution failure, not a clean scan."
+  ]
+}
+{"passed":true,"initialElements":22,"postAdded":3,"postDisconnected":1,"recapturedElements":24}
+file:///home/nvidia/ping/productive-ui/scripts/verify-independent-audit.mjs:38
+  const timer=setTimeout(()=>{signal.off('complete',on);reject(new Error('No completed watched audit '+run));},45000);
+                                                               ^
+
+Error: No completed watched audit 2
+    at Timeout._onTimeout (file:///home/nvidia/ping/productive-ui/scripts/verify-independent-audit.mjs:38:64)
+    at listOnTimeout (node:internal/timers:605:17)
+    at process.processTimers (node:internal/timers:541:7)
+
+Node.js v24.15.0

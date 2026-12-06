@@ -145,6 +145,12 @@ export function auditInterface({root = 'body', minTextPx = 12, targetPx = 24} = 
       const inline = el.matches('a') && s.display === 'inline';
       if (!inline && (r.width < targetPx || r.height < targetPx)) findings.push({rule:'target-size', selector:loc, width:round(r.width), height:round(r.height), targetPx});
       if (!controlName(el)) findings.push({rule:'control-name', selector:loc});
+      const popup = el.closest('dialog[open],[role="dialog"],[role="menu"],[popover],details[open]');
+      if (popup && r.bottom > 0 && r.top < innerHeight && (r.left < -1 || r.right > innerWidth + 1)) {
+        findings.push({rule:'popup-control-outside-viewport', selector:loc, name:controlName(el),
+          left:round(r.left), right:round(r.right), width:round(r.width), viewportWidth:innerWidth});
+      }
+
     }
   }
   const overflow = Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth);

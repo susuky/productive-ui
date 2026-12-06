@@ -1,0 +1,240 @@
+{
+  "reviewer": "ordinary-cold-81",
+  "task_id": "efcb35c0f1444bd5b23b7eb3a17566dc",
+  "sealed_at_utc": "2026-12-06 13:40:31 UTC",
+  "phase": "1 UI verdict sealed before any shipping-skill, competitor, builder or implementation reading",
+  "preregistered_rubric": "rubric.md",
+  "rubric": [
+    {
+      "name": "First-view visual craft",
+      "max": 15
+    },
+    {
+      "name": "Hierarchy and coherence",
+      "max": 10
+    },
+    {
+      "name": "Discoverability and task navigation",
+      "max": 10
+    },
+    {
+      "name": "Complete realistic task",
+      "max": 20
+    },
+    {
+      "name": "Editing and recovery",
+      "max": 15
+    },
+    {
+      "name": "State continuity and portability",
+      "max": 15
+    },
+    {
+      "name": "Responsive and accessible usability",
+      "max": 15
+    }
+  ],
+  "products": [
+    {
+      "product": "Stillwork",
+      "url": "http://127.0.0.1:19544/studies/stillwork/refinement-40/demo/",
+      "scores": [
+        13,
+        9,
+        9,
+        19,
+        15,
+        15,
+        14
+      ],
+      "total": 94,
+      "recurring_use": true,
+      "world_class": true,
+      "task_scope": "Local individual client conversations, saved replies, linked writing and activity review.",
+      "deductions": [
+        {
+          "category": 0,
+          "points": 2,
+          "observation": "The initial empty conversation form has an oversized dark contact slab and a largely empty message sheet. Its hierarchy is clear, but the visual balance is less finished than the later workspace.",
+          "reproduction": "Open a genuinely fresh context at 1440×960.",
+          "evidence": "stillwork-first-1440.jpg"
+        },
+        {
+          "category": 1,
+          "points": 1,
+          "observation": "The first Save changes the navigation composition from the initial top-level form to the denser workspace. The state change is understandable but produces a small orientation discontinuity.",
+          "reproduction": "Create and save the first conversation, then compare the initial form and saved workspace.",
+          "evidence": "01_recon.py;02_start.py"
+        },
+        {
+          "category": 2,
+          "points": 1,
+          "observation": "Creating a linked document requires discovering the conversation ellipsis menu; that useful connection is not apparent on first inspection.",
+          "reproduction": "Open the saved conversation and its ellipsis menu, then create the linked document.",
+          "evidence": "04_deliver.py"
+        },
+        {
+          "category": 3,
+          "points": 1,
+          "observation": "The native downloaded reply text is complete, but contains the reply body without recipient or subject context. Reusing that file outside the workspace requires recognizing its context separately.",
+          "reproduction": "Download the saved reply and read the actual text file.",
+          "evidence": "stillwork-reply-native.txt"
+        },
+        {
+          "category": 6,
+          "points": 1,
+          "observation": "At 320px and 2× text the full contact name and short relative timestamp break onto uneven lines, weakening conversation-list scanning. Controls and content remain available.",
+          "reproduction": "320×780, genuine 2× original computed non-root text, conversation home.",
+          "evidence": "stillwork-matrix-home-320x780-2x.jpg"
+        }
+      ],
+      "credit": [
+        "Full multilingual conversation, saved reply and linked Markdown document were usable and retained their identities and relationship.",
+        "Native middle-edit Undo/Redo was exact; Save, Preview, Archive/Undo, search recovery and Analytics worked.",
+        "Fresh native workspace import/re-export and full cold offline restart retained complete workspace data, title and body."
+      ]
+    },
+    {
+      "product": "頁邊 Bookshop",
+      "url": "http://127.0.0.1:19544/studies/plain-brief-bookshop/refinement-3/",
+      "scores": [
+        15,
+        9,
+        9,
+        20,
+        15,
+        15,
+        12
+      ],
+      "total": 95,
+      "recurring_use": true,
+      "world_class": true,
+      "task_scope": "Local bookstore reservation and catalogue workstation, with downloadable customer receipt.",
+      "deductions": [
+        {
+          "category": 1,
+          "points": 1,
+          "observation": "The confirmation names the in-store workstation, while the browser-local storage model becomes explicit through the data menu. A first-time reader must connect those two pieces of information.",
+          "reproduction": "Complete a reservation and then inspect the data menu.",
+          "evidence": "03_progress.py;04_deliver.py"
+        },
+        {
+          "category": 2,
+          "points": 1,
+          "observation": "Catalogue maintenance and native backup/import are in the overflow entry; the primary reservation workflow is immediately visible, but these recurring staff tasks need exploration.",
+          "reproduction": "From the shop first view, find catalogue maintenance and data export/import.",
+          "evidence": "04_deliver.py;08_complete.py"
+        },
+        {
+          "category": 6,
+          "points": 3,
+          "observation": "The authored long bilingual book title extends across its decorative landscape cover and weakens title/author contrast; 2× cover text further competes with illustration. At narrow 2× widths the category filters wrap with less orderly spacing. The full catalogue title below the cover, reservation form and native date control remain usable.",
+          "reproduction": "Create the authored Estuary book with the full supplied title, choose the river cover, search Estuary; also inspect home at 1440×960 and 320×780 with genuine 2× text.",
+          "evidence": "bookshop-authored-long-title.jpg;bookshop-matrix-home-1440x960-2x.jpg;bookshop-matrix-home-320x780-2x.jpg"
+        }
+      ],
+      "credit": [
+        "The first view has excellent editorial hierarchy, restrained colour, distinctive illustrated covers and clear reservation affordances.",
+        "Reserved three copies across two titles for NT$1,140, saved full customer identity and long notes, edited the date and note, downloaded a complete receipt, marked pickup and used Undo.",
+        "Created a realistic long bilingual catalogue entry; fresh native import and cold offline restart preserved every data field and record identity."
+      ]
+    },
+    {
+      "product": "慢日 Photography",
+      "url": "http://127.0.0.1:19544/studies/plain-brief-photography/refinement-6/",
+      "scores": [
+        13,
+        9,
+        9,
+        20,
+        15,
+        15,
+        13
+      ],
+      "total": 94,
+      "recurring_use": true,
+      "world_class": true,
+      "task_scope": "Explore photographic directions and prepare, save, transfer and hand off a complete shooting enquiry.",
+      "deductions": [
+        {
+          "category": 0,
+          "points": 2,
+          "observation": "The typography, whitespace and image composition are refined. The photographs provide less visual specificity for the strongly stated Tainan/street-arcade identity than the copy does, leaving the local art direction less distinctive.",
+          "reproduction": "Inspect the initial hero and portfolio imagery beside the Tainan/street/home positioning.",
+          "evidence": "photography-first-1440.jpg"
+        },
+        {
+          "category": 1,
+          "points": 1,
+          "observation": "Repeated concept/source-style captions add a layer of meta-information to a portfolio whose primary reading path is otherwise exceptionally clear.",
+          "reproduction": "Read the hero caption, introductory divider and portfolio captions in sequence.",
+          "evidence": "photography-first-1440.jpg"
+        },
+        {
+          "category": 2,
+          "points": 1,
+          "observation": "Draft JSON export/import is available through the enquiry overflow menu and requires discovery during a device-transfer task.",
+          "reproduction": "Enter the enquiry form, find its ellipsis, download and import the native draft.",
+          "evidence": "04_deliver.py;05_edit_transfer.py"
+        },
+        {
+          "category": 6,
+          "points": 2,
+          "observation": "At genuine 2× text the large hero headline splits the place name 台南 across lines and dominates the first screen; adjacent navigation labels become tightly separated. All destinations, content and native controls remain operable.",
+          "reproduction": "Corrected about:blank-reset matrix, home at 1440×960 and 320×780, 2× original computed non-root fonts and numeric line-heights.",
+          "evidence": "corrected-photo/photography-matrix-home-1440x960-2x.jpg;corrected-photo/photography-matrix-home-320x780-2x.jpg"
+        }
+      ],
+      "credit": [
+        "Gallery filtering, lightbox next/previous, Escape and restored focus, and FAQ expansion worked.",
+        "Saved a full multilingual family enquiry with a fixed date, five people, long requests and two ordered references. Native middle-edit Undo/Redo retained all text.",
+        "Native JSON import retained all semantic fields and reference order; only import/save timestamps refreshed. The actual .eml contained the complete generated enquiry, full recipient and subject.",
+        "Full cold offline start retained the enquiry, and all nine visible gallery images loaded after scrolling. Malformed JSON import showed an error while preserving the complete enquiry."
+      ]
+    }
+  ],
+  "method": {
+    "visible_ui_only": true,
+    "authored_full_multilingual_data": "evidence/v08/ordinary-cold-81/authored-original-data.json",
+    "viewports": [
+      [
+        1440,
+        960
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        390,
+        480
+      ],
+      [
+        320,
+        780
+      ]
+    ],
+    "text_modes": [
+      1,
+      2
+    ],
+    "text_protocol": "Preserved root font size, page zoom, page scale and native appearance. Captured every original computed non-root font and numeric line-height, doubled exactly; reset between dynamic routes. Local control and screenshot inspection followed metrics.",
+    "fresh_contexts": true,
+    "cold_offline_before_first_navigation": true,
+    "full_native_content_identity_comparison": true,
+    "external_messages_sent": false
+  },
+  "handoff": {
+    "stillwork": "Downloaded complete plain-text reply; contact panel showed exact identity. Native workspace file retained recipient/subject/link identities.",
+    "bookshop": "Created the local workstation reservation and downloaded an actual complete receipt. No remote store delivery was observed or claimed.",
+    "photography": "Downloaded native JSON and .eml; clicked native mailto draft action and observed its complete encoded recipient/subject/body. No external sending occurred. navigator.share was undefined and no OS-share button was visible."
+  },
+  "evidence_corrections": [
+    "Initial mobile Stillwork automation used a desktop-only navigation locator; retained failure, then used the visible mobile dropdown.",
+    "First Stillwork import attempt selected the file but did not click the final Import workspace button; retained, then completed actual native import and full equality.",
+    "09 photography hash navigation accidentally inherited inline doubling and created 4× task text; those photography measurements are invalid and excluded from product deductions.",
+    "12 corrected script failed with a Python syntax error before UI execution; retained.",
+    "13 restarted photography from about:blank for every route; all eight normal/2× baseline pairs matched and all root/zoom/appearance/font/line-height validations passed. Only corrected photography responsive evidence informs this verdict."
+  ],
+  "finality": "Scores and judgments will remain unchanged during Phase 2. This record contains no inference about which skill caused the observed product quality."
+}

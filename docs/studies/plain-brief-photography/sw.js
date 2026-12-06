@@ -1,39 +1,5 @@
-'use strict';
-
-const CACHE = 'manri-refinement-5-shell-v1';
-const SCOPE = new URL(self.registration.scope);
-const FILES = [
-  './', 'index.html', 'credits.html',
-  'style.css?v=refinement5', 'app.js?v=refinement5', 'offline.js',
-  'assets/favicon.svg',
-  'assets/portrait-sun.jpg', 'assets/portrait-smile.jpg',
-  'assets/family-breakfast.jpg', 'assets/family-kitchen.jpg',
-  'assets/brand-hands.jpg', 'assets/brand-studio.jpg',
-  'assets/noto-serif-tc-display.woff2',
-  'assets/cormorant-normal.woff2', 'assets/cormorant-italic.woff2',
-  'assets/OFL-NotoSerifTC.txt', 'assets/OFL-CormorantGaramond.txt',
-  'assets/ATTRIBUTION.json'
-];
-
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then(cache => cache.addAll(FILES.map(path => new Request(new URL(path, SCOPE), {cache: 'reload'}))))
-      .then(() => self.skipWaiting())
-  );
-});
-
-self.addEventListener('activate', event => {
-  event.waitUntil(self.clients.claim());
-});
-
-self.addEventListener('fetch', event => {
-  const url = new URL(event.request.url);
-  if (event.request.method !== 'GET' || url.origin !== SCOPE.origin || !url.pathname.startsWith(SCOPE.pathname)) return;
-  event.respondWith(
-    caches.open(CACHE).then(async cache => {
-      const cached = await cache.match(event.request, {ignoreSearch: true});
-      return cached || fetch(event.request);
-    })
-  );
-});
+const CACHE='manri-refinement-7-v2';
+const FILES=["./", "index.html", "credits.html", "app.js?v=refinement7", "offline.js", "evolution.css?v=84", "style.css?v=refinement6b", "assets/tainan-alley.jpg", "assets/tainan-shennong.jpg", "assets/ATTRIBUTION.json", "assets/TAINAN-SOURCES.json", "assets/favicon.svg", "assets/portrait-sun.jpg", "assets/portrait-smile.jpg", "assets/family-breakfast.jpg", "assets/family-kitchen.jpg", "assets/brand-hands.jpg", "assets/brand-studio.jpg", "assets/noto-serif-tc-display.woff2", "assets/cormorant-normal.woff2", "assets/cormorant-italic.woff2", "assets/OFL-NotoSerifTC.txt", "assets/OFL-CormorantGaramond.txt"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(caches.open(CACHE).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)));});

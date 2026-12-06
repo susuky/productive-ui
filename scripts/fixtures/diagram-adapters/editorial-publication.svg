@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="450" viewBox="0 0 1060 450" role="img" aria-labelledby="title desc">
+<title id="title">The route from a draft to publication</title>
+<desc id="desc">Draft enters editorial review. Approval publishes it. Changes return to review.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#59695e"/></marker></defs>
+<style>svg{background:#f7f5ef;font-family:Arial,sans-serif}rect{fill:#fffdf7;stroke:#b4beb0;stroke-width:1.5}text{fill:#233d32;font-size:20px}path[data-diagram-edge]{fill:none;stroke:#59695e;stroke-width:2;marker-end:url(#arrow)}.edge-label{font-size:16px;fill:#59695e}.number{font-size:12px;letter-spacing:2px;fill:#6b796e}</style>
+<g data-diagram-node="draft" id="draft"><rect x="80" y="90" width="220" height="90" rx="12"/><text x="100" y="117" class="number">01</text><text x="100" y="150">Draft</text></g>
+<g data-diagram-node="review" id="review"><rect x="420" y="90" width="220" height="90" rx="12"/><text x="440" y="117" class="number">02</text><text id="review-title" x="440" y="150">Editorial review</text></g>
+<g data-diagram-node="published" id="published"><rect x="760" y="90" width="220" height="90" rx="12"/><text x="780" y="117" class="number">03</text><text x="780" y="150">Published</text></g>
+<g data-diagram-node="changes" id="changes"><rect x="420" y="310" width="220" height="90" rx="12"/><text x="440" y="337" class="number">REVISION</text><text x="440" y="370">Changes</text></g>
+<path data-diagram-edge="submit" data-source="draft" data-target="review" id="submit" d="M300 135H420"/>
+<path data-diagram-edge="approve" data-source="review" data-target="published" id="approve" d="M640 135H760"/>
+<path data-diagram-edge="request" data-source="review" data-target="changes" id="request" d="M530 180V310"/>
+<path data-diagram-edge="resubmit" data-source="changes" data-target="review" id="resubmit" d="M420 355H350V215H460V180"/>
+<text data-diagram-label="approve-label" data-owner="approve" x="660" y="115" class="edge-label">Approve</text>
+<text data-diagram-label="request-label" data-owner="request" x="550" y="253" class="edge-label">Request changes</text>
+<text data-diagram-label="resubmit-label" data-owner="resubmit" x="245" y="285" class="edge-label">Resubmit</text>
+</svg>

@@ -74,3 +74,8 @@ Use independent review when available, with the reviewer operating the app befor
 ## Deliver with the novice's burden in mind
 
 The normal input is “Make this” or “Make this better.” Choose ordinary design decisions and technical details yourself. Show the finished experience first; provide a short explanation of the key choices and what improved. For evaluation of this skill itself, compare same-model fresh-agent runs with and without the skill, against relevant competitors and strong independent reference products. Report task and visual quality separately. Follow [Evaluation](evaluation.md) for the exact comparison conditions.
+
+
+## Inspect opened controls at the narrow boundary
+
+Open the menus, disclosures and dialogs used in the actual task at the short phone size and doubled text. Check the visible action bounds against the viewport and their clipping ancestors. A document can keep its normal scrollWidth while an absolutely positioned menu extends beyond its left edge. Read-only auditInterface reports popup-control-outside-viewport for visible controls in an opened popup; inspect the corresponding screenshot and operate the action. The Stillwork41 narrow-document-menu observation is retained with its exact before/after audit output in the release86 integration evidence.

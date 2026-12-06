@@ -135,6 +135,20 @@ export async function verifyMeasurementRegressions(browser, check) {
     }
   ));
 
+  await check('opened menu controls are reported when clipped left with no document overflow', () => fixture(
+    '<style>body{margin:0}#workspace{overflow:hidden;width:800px;height:300px}summary{width:80px;height:44px}.menu{position:absolute;left:-37px;top:50px;width:338px}.menu button{width:338px;height:44px}</style>' +
+    '<section id="workspace"><details><summary>Actions</summary><div class="menu"><button id="clipped">Insert heading</button></div></details></section>',
+    async page => {
+      const closed = await page.evaluate(auditInterface);
+      assert.ok(!closed.findings.some(item => item.rule === 'popup-control-outside-viewport'));
+      await page.getByText('Actions', {exact:true}).click();
+      const opened = await page.evaluate(auditInterface);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 800);
+      assert.ok(!opened.findings.some(item => item.rule === 'page-overflow'));
+      assert.ok(opened.findings.some(item => item.rule === 'popup-control-outside-viewport' && item.selector === '#clipped' && item.left === -37));
+    }
+  ));
+
   await check('pointer-transparent paint is explicitly outside hit-test coverage', () => fixture(
     '<style>body{margin:0}#workspace{width:800px;height:600px}button{width:160px;height:44px}#paint{position:fixed;inset:0;background:black;pointer-events:none}</style>' +
     '<section id="workspace"><button onclick="this.textContent=\'Saved\'">Save</button></section><div id="paint"></div>',

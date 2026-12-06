@@ -1,0 +1,650 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -667,6 +667,8 @@
+   const localNoteWrites = useRef<Promise<void> | null>(null);
+   const metadataWrites = useRef(new Map<string, Promise<Note | undefined>>());
+   const [failedSaveCount, setFailedSaveCount] = useState(initialFailedSaves.size);
++  const metadataLocalErrors = useRef(new Set<string>());
++  const [metadataLocalErrorCount, setMetadataLocalErrorCount] = useState(0);
+   const [detailError, setDetailError] = useState<{ id: string; block?: string; message: string; summary?: Note } | null>(null);
+   const wideWorkspace = knowledgeDesk || graph || courseLibrary || tasksView;
+   const agentDocked = agent && !agentStandalone;
+@@ -1288,6 +1290,7 @@
+     expenseProperties?: Record<string, unknown>,
+   ) {
+     if (!id) return;
++    const keepList = !compact && !wideWorkspace && !effectiveListHidden;
+     const expenseTarget = initialSummary?.expenseTarget || expenseTargetFromId(id);
+     if (expenseTarget) { id = expenseTarget.databaseId; expenseId = expenseTarget.rowId; initialSummary = undefined; }
+     const route = new URLSearchParams(location.search);
+@@ -1353,9 +1356,10 @@
+     if (block) params.set("block", block);
+     if (expenseId) params.set("expense", expenseId);
+     const restoringList = (mode === "initial" || mode === "history" || retry) && previousAddress.get("view") === "list";
++    if (keepList) setDeskReading(false);
+     const materialSource = meta?.source || meta?.content?.source;
+     if ((meta?.kind === "canvas" || meta?.kind === "document"
+-      || materialSource?.provider === "coursehub" && materialSource.file) && !restoringList) setDeskReading(true);
++      || materialSource?.provider === "coursehub" && materialSource.file) && !restoringList && !keepList) setDeskReading(true);
+     tabs.address(restoringList ? location.pathname + location.search : "/?" + params, mode);
+     setKnowledgeDesk(false);
+     setGraph(false);
+@@ -1639,7 +1643,15 @@
+     const drafts = readMetadataDrafts();
+     drafts.set(id, { ...drafts.get(id), ...patch });
+     failedSaves.current = drafts;
+-    localStorage.setItem("kanso-unsaved-metadata", JSON.stringify([...drafts]));
++    try {
++      localStorage.setItem("kanso-unsaved-metadata", JSON.stringify([...drafts]));
++      metadataLocalErrors.current.delete(id);
++    } catch (reason) {
++      metadataLocalErrors.current.add(id);
++      setMetadataLocalErrorCount(metadataLocalErrors.current.size);
++      throw reason;
++    }
++    setMetadataLocalErrorCount(metadataLocalErrors.current.size);
+     setMetadataDraftCount(drafts.size);
+     const local = localNote(id);
+     if (local) rememberLocalNote({ ...local, ...patch, updated_at: new Date().toISOString() });
+@@ -2963,7 +2975,7 @@
+   const nav = (
+     <>
+       <div className="brand">
+-        <button type="button" className="brand-home" aria-label="kanso 探索工作區" title="探索工作區" onClick={() => void showKnowledgeDesk()}>
++        <button type="button" className="brand-home" aria-label="kanso 筆記總覽" title="筆記總覽" onClick={() => void showKnowledgeDesk()}>
+         <img
+           className="brand-logo"
+           src="/icon.svg"
+@@ -3066,10 +3078,10 @@
+               <button
+                 key={i.scope}
+                 className={
+-                  ((knowledgeDesk && i.scope === "all") || (!wideWorkspace && scope === i.scope) ? "active " : "") +
++                  (!wideWorkspace && scope === i.scope ? "active " : "") +
+                   (dropNotebook === dropKey ? "drop-target" : "")
+                 }
+-                aria-current={(knowledgeDesk && i.scope === "all") || (!wideWorkspace && scope === i.scope) ? "page" : undefined}
++                aria-current={!wideWorkspace && scope === i.scope ? "page" : undefined}
+                 onClick={() => navigate(i.scope)}
+                 onDragOver={
+                   droppable
+@@ -3287,7 +3299,7 @@
+         : scopeLabels[scope];
+   const emptyListText = query ? "沒有符合的筆記" : emptyScopeText[scope] || "還沒有筆記";
+   const showingList = (compact && !mobileDetail) || new URLSearchParams(location.search).get("view") === "list";
+-  const browserTitle = !boot || requiresAuth ? "" : knowledgeDesk ? "探索" : tasksView ? "任務" : courseLibrary ? "教材" : graph ? "知識圖譜"
++  const browserTitle = !boot || requiresAuth ? "" : knowledgeDesk ? "筆記總覽" : tasksView ? "任務" : courseLibrary ? "教材" : graph ? "知識圖譜"
+     : showingList ? listTitle
+     : active?.title || (detailError ? "無法開啟筆記" : listTitle);
+   useEffect(() => {
+@@ -3326,15 +3338,15 @@
+   const [measuredRowHeight, setMeasuredRowHeight] = useState(0);
+   const rowMeasurementLayout = useRef({ width: 0, query: "", sourceList: false, browseOnly: false });
+   const rowHeight = Math.max(sourceList ? 60 : 82, measuredRowHeight),
+-    start = Math.max(0, Math.floor(scrollTop / rowHeight) - 4),
+-    visible = sorted.slice(
++    start = query.trim() ? 0 : Math.max(0, Math.floor(scrollTop / rowHeight) - 4),
++    visible = query.trim() ? sorted : sorted.slice(
+       start,
+       start + Math.ceil(listHeight / rowHeight) + 8,
+     ),
+     currentNotebook = active ? booksById.get(active.notebook_id) : undefined;
+   useLayoutEffect(() => {
+     const list = listRef.current;
+-    if (!list) return;
++    if (!list || query.trim()) return;
+     const copies = Array.from(list.querySelectorAll<HTMLElement>(".note-row-copy"));
+     const measure = () => {
+       const width = list.clientWidth;
+@@ -3762,7 +3774,7 @@
+       style={
+         {
+           "--nav-width": navWidth + "px",
+-          "--list-width": listWidth + "px",
++          "--list-width": (query.trim() ? Math.max(320, listWidth) : listWidth) + "px",
+           "--context-width": panelWidth + "px",
+           ...(sidePeekWidth != null ? {"--side-peek-preferred": sidePeekWidth + "px"} : {}),
+         } as CSSProperties
+@@ -3809,7 +3821,7 @@
+         defaultWidth={216}
+         onResize={(v) => setNavWidth(Math.max(180, Math.min(v, 360)))}
+       />
+-      <section id="workspace-notes" className={"notes-pane" + (sourceList ? " source-list" : "") + (selecting ? " selecting-notes" : "")}>
++      <section id="workspace-notes" className={"notes-pane" + (sourceList ? " source-list" : "") + (selecting ? " selecting-notes" : "") + (query.trim() ? " search-results" : "")}>
+         <header className="list-header">
+           {collectionBrowse && <div className="collection-history">
+             {navHidden && <button type="button" className="icon-button" aria-label="展開導覽欄" onClick={() => setNavHidden(false)}><PanelLeft size={17}/></button>}
+@@ -3999,11 +4011,12 @@
+           }}
+         >
+           <div
+-            style={{ height: sorted.length * rowHeight, position: "relative" }}
++            style={query.trim() ? undefined : { height: sorted.length * rowHeight, position: "relative" }}
+           >
+             {visible.map((n, i) => {
+               const Icon = kindIcons[n.kind];
+               const excerpt = listExcerpt(n, n.match_excerpt);
++              const matchAt = query.trim() ? excerpt.toLocaleLowerCase().indexOf(query.trim().toLocaleLowerCase()) : -1;
+               return (
+                 <div
+                   className={
+@@ -4014,7 +4027,7 @@
+                     (listDrop?.id === n.id ? "list-drop-" + listDrop.placement : "")
+                   }
+                   key={n.id}
+-                  style={{ top: (start + i) * rowHeight, height: rowHeight }}
++                  style={query.trim() ? undefined : { top: (start + i) * rowHeight, height: rowHeight }}
+                   draggable={!n.expenseTarget}
+                   data-list-note-id={n.id}
+                   {...(n.expenseTarget ? {} : rowContext.bind(n))}
+@@ -4094,6 +4107,12 @@
+                       const target = sorted[position];
+                       const list = listRef.current;
+                       if (!list || !target) return;
++                      if (query.trim()) {
++                        const button = list.querySelector<HTMLElement>('[data-note-id="' + CSS.escape(target.id) + '"]');
++                        button?.scrollIntoView({ block: "nearest" });
++                        button?.focus({ preventScroll: true });
++                        return;
++                      }
+                       const top = position * rowHeight;
+                       if (top < list.scrollTop) list.scrollTop = top;
+                       else if (
+@@ -4116,7 +4135,7 @@
+                         <span>{n.title || "未命名"}</span>
+                         {n.favorite && <Star className="row-star" size={12} fill="currentColor" aria-label="已收藏" />}
+                       </div>
+-                      {excerpt && excerpt !== n.title && <p>{excerpt}</p>}
++                      {excerpt && excerpt !== n.title && <p>{matchAt < 0 ? excerpt : <>{excerpt.slice(0, matchAt)}<mark>{excerpt.slice(matchAt, matchAt + query.trim().length)}</mark>{excerpt.slice(matchAt + query.trim().length)}</>}</p>}
+                       {!sourceList && <div className="note-row-meta">
+                         {scope !== "inbox" && (scope !== "notebook" || n.notebook_id !== notebookId) && <span>{notebookNames.get(n.notebook_id) || kindLabels[n.kind]}</span>}
+                         {noteListDate(n,sort==="created") && <time dateTime={noteListDate(n,sort==="created")}>{noteDate(noteListDate(n,sort==="created"))}</time>}
+@@ -4185,7 +4204,7 @@
+           {knowledgeDesk && <button type="button" className="icon-button desk-mobile-menu" aria-label="開啟導覽" onClick={() => setMobileNav(true)}><Menu size={19}/></button>}
+           <button
+             className="icon-button mobile-back"
+-            aria-label={active?.expenseReturnId ? "返回記帳" : history.state?.fromNote ? "返回" + (allNotesById.get(history.state.fromNote)?.title || tabs.recent.find(note => note.id === history.state.fromNote)?.title || "上一頁") : history.state?.fromDesk ? "返回探索" : "返回筆記清單"}
++            aria-label={active?.expenseReturnId ? "返回記帳" : history.state?.fromNote ? "返回" + (allNotesById.get(history.state.fromNote)?.title || tabs.recent.find(note => note.id === history.state.fromNote)?.title || "上一頁") : history.state?.fromDesk ? "返回總覽" : "返回筆記清單"}
+             onClick={() => {
+               if (active?.expenseReturnId) void openEditorNote(active.expenseReturnId);
+               else if (courseLibrary) closeCourseLibrary();
+@@ -4249,7 +4268,7 @@
+             </button>
+           </div>
+           {!wideWorkspace && !browseOnly && <PageTrail items={trail} />}
+-          {knowledgeDesk ? <div className="graph-location"><Compass size={15}/>探索</div> : tasksView ? <div className="graph-location"><ListChecks size={15}/>任務</div> : courseLibrary ? <div className="graph-location"><Folder size={15}/>教材</div> : graph ? (
++          {knowledgeDesk ? <div className="graph-location"><Compass size={15}/>筆記總覽</div> : tasksView ? <div className="graph-location"><ListChecks size={15}/>任務</div> : courseLibrary ? <div className="graph-location"><Folder size={15}/>教材</div> : graph ? (
+             <div className="graph-location">
+               <Network size={15} />
+               知識圖譜
+@@ -4278,7 +4297,7 @@
+             {!wideWorkspace && (!active || browseOnly) && <WorkspaceModeMenu mode={workspaceMode} onSelect={mode => void applyWorkspaceMode(mode)}
+               navHidden={navHidden} listHidden={effectiveListHidden} onNav={() => setNavHidden(value => !value)}
+               onList={() => { setDeskReading(false); setListHidden(!effectiveListHidden); }} onSave={() => setWorkspacesPanel(true)}/>}
+-            <WorkspaceMentions name={displayName} onOpen={(id,block)=>void openNote(id,block)}/>
++            {(browseOnly || !active || wideWorkspace) && <WorkspaceMentions name={displayName} onOpen={(id,block)=>void openNote(id,block)}/>}
+             {!browseOnly && readingCourse && <div className="course-inline-tools" ref={setMaterialToolbarHost} />}
+             {!browseOnly && active && !wideWorkspace && headerCollapsed && <button
+               className="icon-button header-collapse-toggle"
+@@ -4298,7 +4317,6 @@
+                 <Folder size={17} />
+               </button>
+             )}
+-            {!browseOnly && active && !wideWorkspace && !opening && !active.trashed && <DevicePresence noteId={active.id} />}
+             {!browseOnly && active && !wideWorkspace && ["document", "markdown"].includes(active.kind) && outline.length >= 3 && <button
+               className="outline-trigger" type="button" aria-label="章節" title="文件章節"
+               aria-expanded={panel === "outline"} aria-controls="note-context-panel"
+@@ -4306,6 +4324,8 @@
+             {(!browseOnly && active && !wideWorkspace && !readingCourse) || failedSaveCount > 0 ? <SaveStatus
+               pending={metadataSaving > 0 || metadataDraftCount > 0 || localNoteCount > 0 || titlePending || htmlPending}
+               failed={failedSaveCount > 0}
++              localPending={opening || htmlPending}
++              localFailed={metadataLocalErrorCount > 0}
+               onRetry={() => { void retryFailedSaves(); }}
+             /> : !online && <span className="offline-status"><WifiOff size={15} />離線</span>}
+             {!browseOnly && active && !wideWorkspace && (
+@@ -4316,7 +4336,7 @@
+                   </summary>
+                   <div className="popover-menu" onClick={(event) => {
+                     const action = (event.target as HTMLElement).closest("button,a");
+-                    if (action && !action.closest("label")) event.currentTarget.closest("details")?.removeAttribute("open");
++                    if (action && !action.closest("label,.document-utility")) event.currentTarget.closest("details")?.removeAttribute("open");
+                   }}>
+                     <button onClick={()=>void createChildPage(active.id)}><Plus size={15}/>{active.kind==="database"?"新增資料列":"新增子頁面"}</button>
+                     {active.parentPageId&&!active.record&&<button onClick={()=>void createChildPage(active.parentPageId!)}><Plus size={15}/>新增同層頁面</button>}
+@@ -4381,6 +4401,7 @@
+                       {copiedNote === active.id ? "已複製連結" : "複製連結"}
+                     </button>
+ </div></details>
++<div className="document-utility"><WorkspaceMentions embedded name={displayName} onOpen={(id,block)=>{closeDocumentMenu();void openNote(id,block);}}/>{!opening && !active.trashed && <DevicePresence embedded noteId={active.id}/>}</div>
+ <details className="document-submenu"><summary><span>顯示與工作區</span><ChevronRight size={14}/></summary><div className="document-submenu-items">                    <button className="mobile-tab-action" onClick={() => showCommands(true)}><Plus size={15} />在新分頁開啟</button>
+                     <button aria-expanded={!headerCollapsed} aria-controls="document-heading" onClick={() => setHeaderCollapsed(value => !value)}>{headerCollapsed ? <ChevronDown size={15}/> : <ChevronUp size={15}/>} {headerCollapsed ? "展開頂部" : "收合頂部"}</button>
+                     <button className="mobile-agent-action" aria-pressed={agent} onClick={() => { setAgent(!agent); if (!agent) setPanel(""); }}><Sparkles size={15}/>AI 助理</button>
+@@ -4739,8 +4760,8 @@
+         </>)}
+       </main>
+       {compact && !focusMode && !agent && <nav className="mobile-dock" aria-label="主要功能">
+-        <button type="button" aria-label="探索工作區" aria-current={knowledgeDesk ? "page" : undefined}
+-          onClick={() => void showKnowledgeDesk()}><Compass size={21} /><span>探索</span></button>
++        <button type="button" aria-label="筆記總覽" aria-current={knowledgeDesk ? "page" : undefined}
++          onClick={() => void showKnowledgeDesk()}><Compass size={21} /><span>總覽</span></button>
+         <button type="button" aria-label="搜尋工作區" onClick={() => showCommands()}><Search size={21} /><span>搜尋</span></button>
+         <button type="button" className="mobile-dock-capture" aria-label="快速記錄" onClick={() => void openCapture()}>
+           <SquarePen size={21} /><span>記錄</span></button>
+--- a/src/components/DevicePresence.tsx
++++ b/src/components/DevicePresence.tsx
+@@ -4,7 +4,7 @@
+ import "./DevicePresence.css";
+ 
+ type Device = { id: string; name: string; views: number; local: boolean };
+-export default function DevicePresence({ noteId }: { noteId: string }) {
++export default function DevicePresence({ noteId, embedded = false }: { noteId: string; embedded?: boolean }) {
+   const session = useCollabSession(noteId);
+   const sync = useSyncState();
+   const [devices, setDevices] = useState<Device[]>([]);
+@@ -46,10 +46,10 @@
+   const disconnected = sync === "offline" || sync === "connecting" || sync === "error";
+   const visible = disconnected ? devices.filter(item => item.local) : devices;
+   const count = visible.length || 1;
+-  return <div className="device-presence" ref={root}>
++  return <div className={"device-presence" + (embedded ? " is-embedded" : "")} ref={root}>
+     <button type="button" className="icon-button device-presence-toggle" aria-label={"連線裝置：" + count + " 個"} title="連線裝置"
+       aria-expanded={open} onClick={() => { if (!open) { nameDirty.current = false; setName(getCollabDevice().name); } setOpen(value => !value); }}>
+-      <MonitorSmartphone size={16} aria-hidden="true" />{count > 1 && <span>{count}</span>}
++      <MonitorSmartphone size={16} aria-hidden="true" />{embedded && <span className="device-presence-label">連線裝置</span>}{count > 1 && <span>{count}</span>}
+     </button>
+     {open && <section className="device-presence-panel" aria-label="這篇筆記的連線裝置">
+       <strong>正在這篇筆記</strong>
+--- a/src/components/KnowledgeDesk.tsx
++++ b/src/components/KnowledgeDesk.tsx
+@@ -141,21 +141,22 @@
+   const createBook = books.get(createDestination);
+   const createLabel = createBook?.page ? "新增子頁" : "新增筆記";
+   const createTitle = createLabel + " · " + (createBook?.page?.title || createBook?.name || "收件匣");
+-  const label = query.trim() ? "搜尋結果" : selectedBook?.page?.title || selectedBook?.name || (filter === "favorites" ? "收藏" : "全部筆記");
++  const hasContent = notes.some(note => !note.trashed) || total > 0 || Boolean(query.trim() || book || filter !== "all");
++  const label = query.trim() ? "搜尋結果" : selectedBook?.page?.title || selectedBook?.name || (filter === "favorites" ? "收藏" : "筆記總覽");
+   const filterControls = <>
+     <select className="desk-mobile-collection" aria-label="探索筆記本" value={book} onChange={event => { update({book:event.target.value}); event.currentTarget.closest("details")?.removeAttribute("open"); }}><option value="">全部筆記本</option>{activeCollections.map(item => <option key={item.id} value={item.id}>{item.page?.title || item.name}</option>)}{archivedCollections.length > 0 && <optgroup label="封存">{archivedCollections.map(item => <option key={item.id} value={item.id}>{item.page?.title || item.name}</option>)}</optgroup>}</select>
+               <select aria-label="內容類型" value={filter} onChange={event => { update({filter:event.target.value}); event.currentTarget.closest("details")?.removeAttribute("open"); }}><option value="all">所有類型</option><option value="favorites">收藏</option><option value="document">筆記</option><option value="markdown">Markdown</option><option value="html">互動筆記</option><option value="canvas">白板</option><option value="database">表格</option></select>
+   </>;
+-  return <div className="knowledge-desk" hidden={!visible} ref={viewport} onScroll={event => { scroll.current = event.currentTarget.scrollTop; }} aria-label="探索工作區">
++  return <div className="knowledge-desk" hidden={!visible} ref={viewport} onScroll={event => { scroll.current = event.currentTarget.scrollTop; }} aria-label="筆記總覽">
+     <div className="desk-inner">
+ 
+ 
+       <section className="desk-library" aria-label="知識索引">
+         <div className="desk-index">
+-          <div className="desk-index-heading">
++          <h1 className="sr-only">筆記總覽</h1>
++          {hasContent && <div className="desk-index-heading">
+             <h2>{label}<span aria-live="polite">{currentRows ? total.toLocaleString("zh-TW") : ""}</span></h2>
+       <header className="desk-heading">
+-        <h1 className="sr-only">探索</h1>
+         <div className="desk-search" role="search">
+           <Search size={19}/>
+           <input ref={search} value={query} aria-label="搜尋全部知識" placeholder="篩選筆記、概念、線索…" aria-controls="desk-results"
+@@ -170,7 +171,7 @@
+         </div>
+         <button type="button" className="desk-create" aria-label={createLabel} title={createTitle} onClick={() => onCreate(createDestination)}><Plus size={17}/><span>{createLabel}</span></button>
+       </header>
+-            <div className="desk-index-actions">
++            {hasContent && <div className="desk-index-actions">
+               <div className="desk-desktop-filters">{filterControls}</div>
+               <details className="desk-mobile-filters" onToggle={event => {
+                 const details = event.currentTarget;
+@@ -189,8 +190,8 @@
+                 <div className="desk-filter-menu">{filterControls}</div>
+               </details>
+               <button type="button" className="desk-organize" onClick={() => onBrowse(book)} title="在筆記清單中整理">整理<ArrowRight size={14}/></button>
+-            </div>
+-          </div>
++            </div>}
++          </div>}
+           {filtered && <div className="desk-active-filters">
+             {book && <button type="button" onClick={() => update({book:""})}>{selectedBook?.page?.title || selectedBook?.name}<X size={12}/></button>}
+             {filter !== "all" && <button type="button" onClick={() => update({filter:"all"})}>{filter==="favorites"?"收藏":kindLabels[filter as Note["kind"]]}<X size={12}/></button>}
+--- a/src/components/SaveStatus.tsx
++++ b/src/components/SaveStatus.tsx
+@@ -1,38 +1,48 @@
+ import { useId, useRef } from "react";
+-import { Check, CloudOff, LoaderCircle, CircleAlert, RefreshCw } from "lucide-react";
+-import { getDocumentConflictNote, retrySync, useSyncState } from "../lib/collab";
++import { Check, CloudOff, CloudUpload, LoaderCircle, CircleAlert, RefreshCw } from "lucide-react";
++import { getDocumentConflictNote, retrySync, useSyncState, useLocalPersistenceState, useHasPendingSync } from "../lib/collab";
+ import { useAnchoredPopover } from "../lib/useAnchoredPopover";
+ import "./SaveStatus.css";
+ 
+-export default function SaveStatus({ pending = false, failed = false, onRetry }: {
++export default function SaveStatus({ pending = false, failed = false, localPending = false, localFailed = false, onRetry }: {
+   pending?: boolean;
+   failed?: boolean;
++  localPending?: boolean;
++  localFailed?: boolean;
+   onRetry?: () => void;
+ }) {
+-  const sync = useSyncState();
+-  const state = sync === "offline" ? "offline" : failed ? "error" : sync === "saved" && pending ? "saving" : sync;
+-  const label = state === "conflict" ? "有修改衝突" : state === "draft" ? "未儲存・草稿已保留" : state === "saved" ? "已儲存" : state === "offline" ? "離線・待同步"
+-    : state === "connecting" ? "正在連線…" : state === "error" ? "儲存失敗" : "儲存中…";
+-  const detail = state === "offline" ? "修改待同步，連線恢復後會自動儲存。"
+-    : state === "draft" ? "草稿已留在這台裝置，尚有修改等待儲存。"
+-    : state === "saved" ? "目前的修改已完成儲存。"
+-    : state === "conflict" ? "開啟筆記，選擇要保留的修改。"
+-    : state === "error" ? "這次修改尚未儲存，可以重試。"
+-    : state === "connecting" ? "正在恢復連線，修改完成同步後會顯示已儲存。"
+-    : "正在儲存目前的修改。";
+-  const Icon = state === "saved" ? Check : state === "offline" ? CloudOff : state === "error" || state === "conflict" ? CircleAlert : LoaderCircle;
++  const sync = useSyncState(), local = useLocalPersistenceState(), hasPendingSync = useHasPendingSync();
++  const waiting = pending || hasPendingSync;
++  const state = localFailed || local === "error" ? "local-error"
++    : localPending || local === "saving" ? "local-saving"
++    : sync === "conflict" ? "conflict"
++    : failed || sync === "error" ? "sync-error"
++    : sync === "saved" && !waiting ? "saved" : "local-saved";
++  const label = state === "local-error" ? "本機尚未儲存" : state === "local-saving" ? "正在存到本機…"
++    : state === "conflict" ? "已存本機・有修改衝突" : state === "sync-error" ? "已存本機・同步失敗"
++    : state === "saved" ? "已同步" : waiting ? "已存本機・待同步" : "已存本機";
++  const compactLabel = state === "local-error" ? "未存本機" : state === "local-saving" ? "儲存中" : state === "saved" ? "已同步" : "已存本機";
++  const detail = state === "local-error" ? "這次修改尚未完成本機儲存，請保留此分頁並重試。"
++    : state === "local-saving" ? "正在把目前的修改寫入這台裝置。"
++    : state === "conflict" ? "修改已保留在這台裝置。開啟筆記，選擇要同步的修改。"
++    : state === "sync-error" ? "修改已保留在這台裝置，同步尚未完成。"
++    : state === "saved" ? "目前的修改已保存在這台裝置，也已完成同步。"
++    : waiting ? (sync === "offline" ? "修改已保留在這台裝置，重新連線後會自動同步。" : "修改已保留在這台裝置，正在等待同步。")
++    : "目前的內容已保存在這台裝置，可以離線繼續閱讀。";
++  const Icon = state === "saved" ? Check : state === "local-saved" ? (sync === "offline" ? CloudOff : CloudUpload)
++    : state === "local-saving" ? LoaderCircle : CircleAlert;
+   const id = useId(), trigger = useRef<HTMLButtonElement>(null), panel = useRef<HTMLDivElement>(null);
+   const popover = useAnchoredPopover(trigger, panel, 270);
+-  return <div className={"save-status is-" + state} data-state={state}>
++  return <div className={"save-status is-" + state} data-state={state} data-local-state={localFailed ? "error" : localPending ? "saving" : local} data-sync-state={sync}>
+     <span role="status" aria-live="polite" aria-label={label}>
+       <button type="button" ref={trigger} className="save-status-trigger" aria-label={label} title={label} popoverTarget={id}>
+-        <Icon size={14} aria-hidden="true" /><span>{label}</span>
++        <Icon size={14} aria-hidden="true" /><span className="save-status-label">{label}</span><span className="save-status-compact" aria-hidden="true">{compactLabel}</span>
+       </button>
+     </span>
+     <div id={id} ref={panel} popover="auto" className="save-status-detail" onToggle={popover.onToggle}>
+       <strong>{label}</strong><p>{detail}</p>
+       {state === "conflict" && <a href={"/?note=" + encodeURIComponent(getDocumentConflictNote() || "")}>開啟有衝突的筆記</a>}
+-      {(state === "error" || state === "connecting") && <button type="button" onClick={() => { onRetry?.(); retrySync(); }}>
++      {(state === "local-error" || state === "sync-error" || sync === "connecting") && <button type="button" onClick={() => { onRetry?.(); retrySync(); }}>
+         <RefreshCw size={14} aria-hidden="true" />重試儲存
+       </button>}
+     </div>
+--- a/src/components/WorkspaceMentions.tsx
++++ b/src/components/WorkspaceMentions.tsx
+@@ -4,7 +4,7 @@
+ import {currentMember,registerMember} from "../lib/workspaceMembers";
+ import "./WorkspaceMentions.css";
+ type Mention={id:string;actor:string;noteId:string;blockId?:string;createdAt:string;readAt?:string;title:string};
+-export default function WorkspaceMentions({name,onOpen}:{name:string;onOpen:(id:string,block?:string)=>void}) {
++export default function WorkspaceMentions({name,onOpen,embedded=false}:{name:string;onOpen:(id:string,block?:string)=>void;embedded?:boolean}) {
+   const [items,setItems]=useState<Mention[]>([]),[error,setError]=useState("");
+   const element=useRef<HTMLDetailsElement>(null),member=useRef(currentMember());
+   async function refresh(){
+@@ -24,8 +24,8 @@
+     try {await api("/member-mentions/"+encodeURIComponent(item.id),{method:"PATCH",body:"{}"});setItems(current=>current.map(value=>value.id===item.id?{...value,readAt:new Date().toISOString()}:value));element.current?.removeAttribute("open");onOpen(item.noteId,item.blockId);}
+     catch(e){setError((e as Error).message);}
+   }
+-  return <details className="workspace-mentions" ref={element} onKeyDown={event=>{if(event.key==="Escape"){event.preventDefault();event.stopPropagation();element.current?.removeAttribute("open");element.current?.querySelector("summary")?.focus();}}} onToggle={event=>{if(event.currentTarget.open)void refresh().catch(e=>setError(e.message));}}>
+-    <summary className="icon-button" aria-label={unread?"提及通知，"+unread+" 則未讀":"提及通知"} title="提及通知"><Bell size={17}/>{unread>0&&<span className="mention-count">{unread}</span>}</summary>
++  return <details className={"workspace-mentions"+(embedded?" is-embedded":"")} ref={element} onKeyDown={event=>{if(event.key==="Escape"){event.preventDefault();event.stopPropagation();element.current?.removeAttribute("open");element.current?.querySelector("summary")?.focus();}}} onToggle={event=>{if(event.currentTarget.open)void refresh().catch(e=>setError(e.message));}}>
++    <summary className="icon-button" aria-label={unread?"提及通知，"+unread+" 則未讀":"提及通知"} title="提及通知"><Bell size={17}/>{embedded&&<span>提及通知</span>}{unread>0&&<span className="mention-count">{unread}</span>}</summary>
+     <div className="workspace-mentions-panel" role="dialog" aria-label="提及通知">
+       <h3>提及通知</h3>{error&&<p role="alert">{error}</p>}{!items.length&&!error&&<p>目前沒有提及</p>}
+       {items.map(item=><button type="button" key={item.id} className={item.readAt?"":"unread"} onClick={()=>void open(item)}><span><strong>{item.actor}</strong> 在「{item.title}」提及你</span><time dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})}</time></button>)}
+--- a/src/components/WorkspaceNavigation.tsx
++++ b/src/components/WorkspaceNavigation.tsx
+@@ -325,10 +325,11 @@
+     const { entry, depth, peers, peerIndex } = line, { book, parent, page, key } = entry;
+     const contextBindings = context.bind({ book, parent, page });
+     const id = book?.id || page!.id, name = page?.title || book?.name || "未命名", canExpand = line.expandable;
+-    const isActive = page ? activePage === page.id : selectedBook === id, icon = page?.icon || book?.icon;
++    const isScope = !page && selectedBook === id;
++    const isActive = page ? activePage === page.id : isScope && !activePage, icon = page?.icon || book?.icon;
+     const currentDrop = drop?.targetId === key ? drop.placement : "", tabIndex = tabKey === key ? 0 : -1;
+     return <div key={key} ref={element => { if (element) rowElements.current.set(key, element); else rowElements.current.delete(key); }}
+-      className={"tree-virtual-row notebook-row" + (isActive ? " active" : "") + (dropTarget === id ? " drop-target" : "") + (currentDrop ? " tree-drop-" + currentDrop : "")}
++      className={"tree-virtual-row notebook-row" + (isActive ? " active" : "") + (isScope && activePage ? " current-folder" : "") + (dropTarget === id ? " drop-target" : "") + (currentDrop ? " tree-drop-" + currentDrop : "")}
+       role="treeitem" aria-level={depth + 1} aria-posinset={peerIndex + 1} aria-setsize={peers.length} aria-expanded={canExpand ? !collapsed.has(id) : undefined}
+       data-tree-id={key} style={{ top, paddingInlineStart: 3 + depth * 13, inlineSize: Math.max(viewport.width, 172 + depth * 13) }} {...contextBindings}
+       onFocus={() => setFocusedKey(key)}
+--- a/src/lib/collab.ts
++++ b/src/lib/collab.ts
+@@ -21,6 +21,8 @@
+   ready: Promise<void>;
+   cachedReady: Promise<boolean>;
+   readonly initialized: boolean;
++  readonly localPersistence: LocalPersistenceState;
++  readonly pendingSync: boolean;
+   applySnapshot: (encoded: string) => void;
+   attach: () => void;
+   documentEdits: DocumentEditTracker;
+@@ -45,6 +47,7 @@
+     for (const listener of syncListeners) listener();
+   });
+ }
++export type LocalPersistenceState = "saving" | "saved" | "error";
+ export type SyncState = "saved" | "saving" | "offline" | "connecting" | "error" | "draft" | "conflict";
+ const pendingEdits = new Map<string, "draft" | "error">();
+ export function setPendingEdit(id: string, state?: "draft" | "error") {
+@@ -52,11 +55,11 @@
+   notifySync();
+ }
+ function syncState(): SyncState {
+-  if (!navigator.onLine) return "offline";
+   const active = [...sessions.entries()].filter(([id, session]) => session.users || !deletedDocuments.has(id) && (session.provider.hasUnsyncedChanges || session.doc.getMap("documentConflicts").size));
+   if (active.some(([id]) => authenticationErrors.has(id))) return "error";
+   if ([...pendingEdits.values()].includes("error")) return "error";
+   if (active.some(([, session]) => session.doc.getMap("documentConflicts").size)) return "conflict";
++  if (!navigator.onLine) return "offline";
+   if (pendingEdits.size) return "draft";
+   if (!active.length) return "saved";
+   if (transport?.status !== "connected") return "connecting";
+@@ -71,6 +74,17 @@
+     window.removeEventListener("online", listener);
+     window.removeEventListener("offline", listener);
+   };
++}
++function localPersistenceState(): LocalPersistenceState {
++  const active = [...sessions.values()].filter(session => session.users || session.pendingSync);
++  if (active.some(session => session.localPersistence === "error")) return "error";
++  return active.some(session => session.localPersistence !== "saved") ? "saving" : "saved";
++}
++export function useLocalPersistenceState() {
++  return useSyncExternalStore(subscribeSync, localPersistenceState, () => "saving" as LocalPersistenceState);
++}
++export function useHasPendingSync() {
++  return useSyncExternalStore(subscribeSync, () => pendingEdits.size > 0 || [...sessions.values()].some(session => session.pendingSync), () => false);
+ }
+ export function getDocumentConflictNote() {
+   return [...sessions].find(([, session]) => session.doc.getMap("documentConflicts").size)?.[0];
+@@ -220,6 +234,12 @@
+   const pendingIndex = new DurableDraftStore<PendingCollabDraft>("collab-pending:" + id), indexError = "sync-index:" + id;
+   let pendingEntries: StoredDurableDraft<PendingCollabDraft>[] = [], localEntry: StoredDurableDraft<PendingCollabDraft> | undefined;
+   let pendingWrite = Promise.resolve();
++  let localPersistence: LocalPersistenceState = "saving", persistenceRevision = 0;
++  const localSaved = (revision: number) => {
++    if (revision !== persistenceRevision || localPersistence === "error") return;
++    localPersistence = "saved"; notifySync();
++  };
++  const localFailed = () => { localPersistence = "error"; notifySync(); };
+   const finishPendingSync = () => {
+     if (!persistenceReady || loadingPending || sessionLocked() || !provider.isAttached || !provider.synced || provider.hasUnsyncedChanges) return;
+     const revision = localRevision;
+@@ -286,16 +306,30 @@
+     token: "",
+   });
+   doc.on("update", (_update, origin) => {
+-    if (origin === provider || origin === persistence) return;
++    if (origin === persistence) return;
++    const revision = ++persistenceRevision;
++    if (localPersistence !== "error") localPersistence = "saving";
++    notifySync();
++    if (origin === provider) {
++      void flushLocalUpdates(persistence).then(() => pendingWrite).then(() => localSaved(revision)).catch(localFailed);
++      return;
++    }
+     localRevision++;
+     try {
+       const edits = documentEdits.snapshot();
+       pendingWrite = flushLocalUpdates(persistence).then(() =>
+         pendingIndex.write({ id, documentEdits: edits })).then(entry => {
+         localEntry = { ...entry, prefix: pendingIndex.legacy.prefix };
++        localSaved(revision);
+         setPendingEdit(indexError);
+-      }).catch(() => { setPendingEdit(indexError, "error"); });
+-    } catch { setPendingEdit(indexError, "error"); }
++      }).catch(() => { localFailed(); setPendingEdit(indexError, "error"); });
++    } catch { localFailed(); setPendingEdit(indexError, "error"); }
++  });
++  // IndexedDB abort/error events bubble from the actual write transaction.
++  // Keep that failure visible even if a later read barrier completes.
++  void persistence.whenSynced.then(() => {
++    persistence.db?.addEventListener("abort", localFailed);
++    persistence.db?.addEventListener("error", localFailed);
+   });
+   provider.awareness?.setLocalStateField("kansoDevice", device);
+   const displayName = localStorage.getItem("kanso-name") || "使用者";
+@@ -311,6 +345,9 @@
+     documentEdits.restore(entries.filter(ownsDraft).sort((a, b) => b.at - a.at).flatMap(entry => entry.data.documentEdits || []));
+     pendingEntries = entries.map(entry => ({ ...entry, prefix: pendingIndex.legacy.prefix }));
+     persistenceReady = true;
++    const initialRevision = persistenceRevision;
++    await flushLocalUpdates(persistence);
++    localSaved(initialRevision);
+     const local = localNote(id);
+     if (local) {
+       if (!doc.store.clients.size && !await persistence.get("local-initialized"))
+@@ -340,6 +377,8 @@
+     get initialized() {
+       return initialized;
+     },
++    get localPersistence() { return localPersistence; },
++    get pendingSync() { return !!localEntry || pendingEntries.length > 0 || provider.hasUnsyncedChanges; },
+     async resumePending(entries) {
+       loadingPending = true;
+       pendingEntries = entries;
+--- a/src/main.tsx
++++ b/src/main.tsx
+@@ -7,6 +7,7 @@
+ import "./apple-theme.css";
+ import "./workspace-polish.css";
+ import "./workspace-modern.css";
++import "./workspace-continuity.css";
+ createRoot(document.getElementById("root")!).render(<App />);
+ if ("serviceWorker" in navigator && import.meta.env.PROD)
+   navigator.serviceWorker.register("/sw.js").catch(console.error);
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -2578,7 +2578,7 @@
+ }
+ .workspace-search kbd {
+   margin-left: auto; padding: 2px 4px;
+-  font: 10px var(--ui-font); border: 0; opacity: .85; }
++  font: 12px var(--ui-font); border: 0; opacity: .85; }
+ .sidebar .new-note-control {
+   position: relative; display: flex;
+   align-items: center; margin: 5px 2px 10px; }
+--- a/src/workspace-continuity.css
++++ b/src/workspace-continuity.css
+@@ -0,0 +1,86 @@
++/* Keep retrieval and writing in one stable desktop workspace. */
++.notes-pane.search-results .note-row-title,
++.notes-pane.search-results .note-row-title > span,
++.notes-pane.search-results .note-row-copy > p,
++.notes-pane.search-results .note-row-meta > span {
++  white-space:normal;
++  overflow:visible;
++  text-overflow:clip;
++  display:block;
++  -webkit-line-clamp:unset;
++  overflow-wrap:anywhere;
++}
++.notes-pane.search-results .note-row-title { font-size:14px; line-height:1.5; }
++.notes-pane.search-results .note-row-copy > p { font-size:13px; line-height:1.6; margin-block:7px; }
++.notes-pane.search-results .note-row-meta { align-items:flex-start; gap:5px 10px; font-size:12px; line-height:1.5; }
++.notes-pane.search-results .note-row-meta > span { flex:1 1 100%; max-inline-size:none; }
++.notes-pane.search-results mark { color:inherit; background:color-mix(in srgb,var(--accent) 17%,transparent); border-radius:2px; }
++.notes-pane.search-results .note-open { justify-content:flex-start; }
++.notes-pane.search-results .note-row-copy { min-inline-size:0; inline-size:100%; }
++.workspace-tree .notebook-row.current-folder { background:transparent; }
++.workspace-tree .notebook-row.current-folder .notebook-name { color:var(--muted); font-weight:500; }
++.workspace-tree .notebook-row.current-folder .tree-page-icon { color:var(--muted); }
++
++/* Occasional workspace utilities use the existing document menu. */
++.content-toolbar .document-utility { border-block-start:1px solid var(--border); margin-block-start:4px; padding-block-start:4px; }
++.content-toolbar .document-utility :is(.workspace-mentions,.device-presence) { display:block; }
++.content-toolbar .document-utility :is(.workspace-mentions > summary,.device-presence-toggle) {
++  display:flex; align-items:center; justify-content:flex-start; gap:8px; inline-size:100%; min-block-size:34px;
++  block-size:auto; padding:7px 10px; border:0; background:transparent; border-radius:5px; color:var(--text);
++  font-size:13px; line-height:1.5; text-align:start;
++}
++.content-toolbar .document-utility .device-presence-label { font:inherit; color:inherit; flex:1; }
++.content-toolbar .document-utility .mention-count { position:static; margin-inline-start:auto; }
++.content-toolbar .document-utility :is(.workspace-mentions-panel,.device-presence-panel) {
++  position:static; inline-size:auto; max-inline-size:100%; margin:0 4px 8px 18px; padding:8px;
++  border:0; border-inline-start:1px solid var(--border); border-radius:0; box-shadow:none;
++}
++.content-toolbar .document-utility .device-presence-panel form { flex-wrap:wrap; }
++.content-toolbar .document-utility .device-presence-panel input { max-inline-size:100%; }
++.content-toolbar .toolbar-actions > .document-tags-trigger { color:var(--text); }
++.content-toolbar.has-note .save-status { font-size:12px; }
++.content-toolbar .save-status .save-status-trigger { display:inline-flex; inline-size:auto; block-size:auto; min-block-size:32px; gap:5px; padding:4px 6px; }
++.content-toolbar .save-status .save-status-compact { display:none; }
++.content-toolbar .save-status.is-saved { color:var(--accent); }
++.content-toolbar .save-status.is-local-saved { color:var(--muted); }
++.content-toolbar .save-status:is(.is-local-error,.is-sync-error,.is-conflict) { color:var(--danger); }
++.content-toolbar .save-status.is-local-saving svg { animation:save-turn 1.4s linear infinite; }
++@media(max-width:760px) {
++  .content-toolbar.has-note .save-status .save-status-trigger { min-inline-size:0; inline-size:auto; min-block-size:44px; padding-inline:5px; }
++  .content-toolbar.has-note .save-status .save-status-trigger > .save-status-label { display:none; }
++  .content-toolbar.has-note .save-status .save-status-trigger > .save-status-compact { display:inline; overflow:visible; max-inline-size:none; text-overflow:clip; white-space:nowrap; }
++  .content-toolbar .document-utility :is(.workspace-mentions > summary,.device-presence-toggle) { min-block-size:44px; }
++  .notes-pane.search-results .note-row-title { font-size:15px; }
++  .notes-pane.search-results:not(.selecting-notes) .note-row-copy > :is(.note-row-title,p) { max-inline-size:100%; padding-inline-end:32px; }
++}
++@media(prefers-reduced-motion:reduce) { .content-toolbar .save-status.is-local-saving svg { animation:none; } }
++
++/* Search excerpts need their natural height; ordinary lists keep virtualization. */
++.notes-pane.search-results .note-row { position:relative; block-size:auto; min-block-size:0; padding-block:0; }
++.notes-pane.search-results .note-open { block-size:auto; min-block-size:0; padding-block:16px; }
++.notes-pane.search-results .note-row > .list-icon-edit { inset-block-start:14px; transform:none; }
++.notes-pane.search-results .note-row { content-visibility:auto; contain-intrinsic-block-size:auto 240px; }
++
++/* Let the breadcrumb yield before document actions can overlap. */
++@media(min-width:761px) {
++  .content-toolbar.has-note .tab-area { flex:1 0 auto; }
++}
++@media(max-width:360px) {
++  .content-toolbar .open-notes-label { display:none; }
++}
++
++@media(max-width:360px) {
++  .content-toolbar .tab-area.has-current-note,
++  .content-toolbar .tab-area.has-current-note .mobile-tabs-trigger { min-inline-size:44px; }
++}
++
++/* Retrieval metadata and keyboard hints remain readable in the selected state. */
++.workspace-search kbd { opacity:1; color:var(--muted); }
++.notes-pane .list-search input::placeholder { color:var(--muted); opacity:1; }
++.notes-pane .note-row-meta, .notes-pane .note-row-meta > :is(span,time) { font-size:12px; }
++.notes-pane .note-row.selected :is(.note-row-copy > p,.note-row-meta,.note-row-meta > span,.note-row-meta > time) { color:color-mix(in srgb,var(--muted) 75%,var(--text)); }
++.notes-pane.search-results mark { color:var(--text); }
++.content-toolbar .open-notes-label { font-size:12px; }
++
++/* The open-notes switcher keeps complete tab titles and actions in one place. */
++.content-toolbar.has-note .note-tabs { display:none; }
+--- a/src/workspace-modern.css
++++ b/src/workspace-modern.css
+@@ -512,7 +512,7 @@
+ .sidebar .nav-capture { flex:0 0 32px; min-inline-size:32px; inline-size:32px; margin-inline-start:4px; padding:0; color:var(--accent); }
+ .sidebar .primary-nav > button { min-block-size:36px; line-height:1.5; color:var(--text); text-align:start; }
+ .sidebar .library-nav > button:first-child { font-weight:650; }
+-.workspace.desk-open .sidebar .library-nav > button:first-child { color:var(--accent); background:var(--selected); }
++.workspace.desk-open .sidebar .library-nav > button.active { color:var(--accent); background:var(--selected); }
+ .workspace.desk-open .sidebar .primary-nav button:not(.active) { color:var(--text); }
+ .sidebar .library-nav > button:not(:first-child) { padding-inline-start:14px; color:color-mix(in srgb,var(--text) 78%,var(--muted)); }
+ .sidebar .library-nav > button:first-child svg { color:var(--accent); }

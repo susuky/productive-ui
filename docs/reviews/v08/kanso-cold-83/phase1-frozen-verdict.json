@@ -1,0 +1,205 @@
+{
+  "phase": "Phase 1 — frozen before source/skill/comparator reading",
+  "reviewer": "kanso-cold-83",
+  "task_id": "76e013aac193445480fbbee1f063140e",
+  "frozen_at": "2026-12-06T15:05:37.975Z",
+  "build": "/home/nvidia/ping/productive-ui/.artifacts/kanso-evolution-77/dist-integrated-actual",
+  "score": 89,
+  "daily_use": "Yes",
+  "world_class": false,
+  "world_class_rule": ">=90 total, every dimension >=80% of maximum, no destructive loss or blocked ordinary core task, successful small-phone and actual 2x text core journeys",
+  "dimensions": [
+    {
+      "name": "Visual composition and first impression",
+      "score": 17,
+      "max": 20
+    },
+    {
+      "name": "Information hierarchy and orientation",
+      "score": 12,
+      "max": 15
+    },
+    {
+      "name": "Writing and editing",
+      "score": 19,
+      "max": 20
+    },
+    {
+      "name": "Finding and organizing",
+      "score": 13,
+      "max": 15
+    },
+    {
+      "name": "Responsive and enlarged-text usability",
+      "score": 18,
+      "max": 20
+    },
+    {
+      "name": "Durability, portability, and cold offline use",
+      "score": 10,
+      "max": 10
+    }
+  ],
+  "original": {
+    "notebooks": 3,
+    "notes": 7,
+    "bodyCharacters": 13767,
+    "longestBodyCharacters": 7065
+  },
+  "final": {
+    "notes": 7,
+    "bodyCharacters": 13902,
+    "longPlanCharacters": 3607
+  },
+  "critical_or_major_blockers": [],
+  "core_results": {
+    "native_creation": true,
+    "complete_bodies": true,
+    "middle_edit": true,
+    "keyboard_undo_redo": true,
+    "mobile_native_undo_redo": true,
+    "native_save_reload": true,
+    "title_body_missing_search": true,
+    "tags_and_filter": true,
+    "move_reload": true,
+    "internal_link": true,
+    "native_export_import_fresh_account": true,
+    "cold_full_browser_restart_offline_before_first_navigation": true,
+    "offline_edit_reload_resync": true
+  },
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      320,
+      568
+    ],
+    [
+      390,
+      480
+    ]
+  ],
+  "text_method": {
+    "root": "16px",
+    "zoom": 1,
+    "elementFontMultiplier": 2,
+    "numericLineHeightMultiplier": 2,
+    "controls": "Native appearance/field-sizing/min-width rules untouched; all control text doubled.",
+    "settledFontMismatches": 0,
+    "settledLineHeightMismatches": 0,
+    "transitionWaitMs": 350
+  },
+  "deductions": [
+    {
+      "id": "D1",
+      "severity": "moderate",
+      "dimension": "Information hierarchy and orientation",
+      "finding": "The populated mobile overview repeats its page title and combines a search row with a separate title/count/filter row; the first note begins far down the screen.",
+      "reproduce": "Open populated home at 320x568, capture baseline then actual 2x per-element text.",
+      "evidence": [
+        "28-phone-home-1x.png",
+        "28-narrow-home-2x.png"
+      ]
+    },
+    {
+      "id": "D2",
+      "severity": "moderate",
+      "dimension": "Information hierarchy and orientation",
+      "finding": "During middle-of-document reading/editing on phone, the fixed header exposes the open-note count but no active note title or notebook name.",
+      "reproduce": "Open the full long note, scroll into its middle at 390x480 or 320x568.",
+      "evidence": [
+        "40-short-2x-offline-middle-edit.png",
+        "53-short-2x-native-redo.png"
+      ]
+    },
+    {
+      "id": "D3",
+      "severity": "minor",
+      "dimension": "Visual composition and first impression",
+      "finding": "Overview previews terminate in mechanical fragments such as 'moments. O' and 'and the final'; long, bold titles plus long previews produce uneven heavy rows.",
+      "reproduce": "Open seven-note populated overview at 390x844 or 1440x900.",
+      "evidence": [
+        "28-phone-home-1x.png",
+        "09-populated-home-settled-desktop.png"
+      ]
+    },
+    {
+      "id": "D4",
+      "severity": "minor",
+      "dimension": "Writing and editing",
+      "finding": "Touch Undo and Redo live under More format, and the menu closes after each command, so alternating recovery actions require reopening it.",
+      "reproduce": "At 390x480 with 2x text, focus content, open More format, edit a middle phrase, click Undo, reopen More format, click Redo.",
+      "evidence": [
+        "49-mobile-editing-toolbar.png",
+        "53-short-2x-native-redo.png"
+      ],
+      "actions": [
+        "51-short-two-times-native-undo-redo",
+        "52-mobile-undo-menu-state",
+        "53-native-redo-and-restore"
+      ]
+    },
+    {
+      "id": "D5",
+      "severity": "moderate",
+      "dimension": "Finding and organizing",
+      "finding": "At 2x text, narrow search results truncate both the note title and matching body context heavily; the successful query identifies one result, but a reader must open it to recover the complete identity.",
+      "reproduce": "Search the unique tail phrase at 320x568 and 390x480 under actual 2x text.",
+      "evidence": [
+        "33-narrow-search-2x.png",
+        "33-short-search-2x.png"
+      ]
+    },
+    {
+      "id": "D6",
+      "severity": "minor",
+      "dimension": "Finding and organizing",
+      "finding": "Early rapid tag-entry sequences produced no selected chip or persisted tag; settled-dialog retries succeeded. A later isolated rapid Done probe also succeeded, so the evidence supports intermittent entry friction rather than a blanket save-failure claim.",
+      "reproduce": "Compare actions 15-25 with the later isolated action 45. Preserve all observations.",
+      "evidence": [
+        "18-tags-reload.png",
+        "19-tag-suggestions.png",
+        "23-tag-hyphen-state.png",
+        "45-fast-tag-after-reload.png"
+      ]
+    },
+    {
+      "id": "D7",
+      "severity": "moderate",
+      "dimension": "Responsive and enlarged-text usability",
+      "finding": "The 320px-wide 2x overview dedicates about 260px to its header/search/title/filter area before the first long title. Navigation remains usable, but browsing seven complete notes takes considerable scrolling.",
+      "reproduce": "Populated home at 320x568 with 2x text; compare with the compact note-list view.",
+      "evidence": [
+        "28-narrow-home-2x.png",
+        "46-short-list-2x.png"
+      ]
+    }
+  ],
+  "strengths": [
+    "Calm readable neutral/green visual system and clear first-note action",
+    "Three-pane desktop and single-pane mobile navigation both work with full data",
+    "Long bilingual editing survives Undo/Redo and native reload exactly",
+    "Full native archive retains all notes, notebooks, tags, moved location and internal link in fresh account",
+    "Native offline download supports full browser closure and first navigation while already offline; all seven full note bodies match",
+    "Actual 2x text core journeys pass without changing root font, zoom or native control rules"
+  ],
+  "excluded_harness_failures": [
+    "Ambiguous create-note locator",
+    "Loading-state screenshot before populated view settled",
+    "Multiline keyboard.insertText artifact; native clipboard and isolated single-line edits succeeded",
+    "Rapid restore/paste Undo history grouping",
+    "Immediate transition measurement before 0.2s font transition settled",
+    "Attempt to click hidden Redo before reopening More format"
+  ],
+  "evidence_roots": {
+    "report": "docs/reviews/v08/kanso-cold-83",
+    "raw": "evidence/v08/kanso-cold-83",
+    "runtime": ".artifacts/kanso-cold-83"
+  }
+}

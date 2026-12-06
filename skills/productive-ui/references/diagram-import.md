@@ -2,6 +2,8 @@
 
 Use this entry when a user brings a draw.io, Excalidraw, Mermaid or PlantUML source. Extract its meaning, inspect its native rendering, then use [diagrams.md](diagrams.md) to choose the composition and delivery format.
 
+For authored HTML/CSS/SVG, use [Editorial diagram inspection](editorial-diagram.md). Map existing selectors and explicit relationships, then reuse the same geometry review.
+
 ## Choose the source and consumer
 
 | Input | Semantic source | Geometry for review |

@@ -1,0 +1,36 @@
+{
+  "status": "completed",
+  "tests": {
+    "argv": [
+      "node",
+      "--experimental-transform-types",
+      "--test",
+      "tests/training-mobile-hierarchy.test.ts",
+      "tests/training-save-planned.test.ts"
+    ],
+    "exit_code": 0,
+    "log": "04b-affected-tests.log"
+  },
+  "types": {
+    "argv": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "exit_code": 0,
+    "log": "04b-typecheck.log"
+  },
+  "build": {
+    "argv": [
+      "node",
+      "--input-type=module",
+      "-e",
+      "import {build} from 'vite'; await build({configFile:'apps/web/vite.config.ts',build:{outDir:\"/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-85/dist-candidate\",emptyOutDir:false,copyPublicDir:false}});"
+    ],
+    "exit_code": 0,
+    "log": "04b-build.log"
+  },
+  "workingDist": "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-85/dist-candidate",
+  "preservedFirstIterationEvidence": "04-matrix-result.json and all baseline/candidate screenshots",
+  "rootDiskUsedPercent": 72.60454020122882
+}

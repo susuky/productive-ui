@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>A clear publication route</title>
+<style>
+html{font-size:16px}body{margin:0;background:#f7f5ef;color:#233d32;font-family:Arial,sans-serif;padding:28px}
+h1{font-size:28px;letter-spacing:-.7px;margin:0 0 12px}p{max-width:62ch;line-height:1.6}
+.stage{position:relative;width:1060px;height:450px;transform:scale(.75);transform-origin:top left}
+.node{box-sizing:border-box;position:absolute;width:220px;height:90px;background:#fffdf7;border:1.5px solid #b4beb0;border-radius:12px;padding:16px 20px}
+.node h2{font-size:20px;margin:10px 0 0}.node small{font-size:12px;letter-spacing:2px;color:#6b796e}
+#draft{left:80px;top:90px}#review{left:420px;top:90px}#published{left:760px;top:90px}#changes{left:420px;top:310px}
+svg{position:absolute;inset:0}path[data-original-edge]{fill:none;stroke:#59695e;stroke-width:2;marker-end:url(#arrow)}
+</style><body><h1>A clear route from draft to release.</h1><p>Approval publishes the draft. Requested changes return to the same review.</p><figure class="stage" aria-label="Publication workflow">
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="450" viewBox="0 0 1060 450">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#59695e"/></marker></defs><path data-original-edge="submit" data-source="draft" data-target="review" id="submit" d="M300 135H420"/>
+<path data-original-edge="approve" data-source="review" data-target="published" id="approve" d="M640 135H760"/>
+<path data-original-edge="request" data-source="review" data-target="changes" id="request" d="M530 180V310"/>
+<path data-original-edge="resubmit" data-source="changes" data-target="review" id="resubmit" d="M420 355H350V215H460V180"/></svg>
+<article class="node" id="draft"><small>01</small><h2>Draft</h2></article>
+<article class="node" id="review"><small>02</small><h2>Editorial review</h2></article>
+<article class="node" id="published"><small>03</small><h2>Published</h2></article>
+<article class="node" id="changes"><small>REVISION</small><h2>Changes</h2></article>
+</figure></body></html>

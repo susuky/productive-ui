@@ -1,0 +1,254 @@
+{
+  "review": "atlas-cold-82",
+  "phase": "UI-only",
+  "frozen_at": "2026-12-06T14:11:40.897Z",
+  "frozen": true,
+  "task_id": "4928fdb0b5864906a17e08fed0e8d028",
+  "evaluated_build": "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-78/dist-integrated-actual",
+  "runtime": {
+    "source": "http://127.0.0.1:23182/",
+    "transfer": "http://127.0.0.1:23183/",
+    "source_workspace": ".artifacts/atlas-cold-82/runtime-source",
+    "transfer_workspace": ".artifacts/atlas-cold-82/runtime-transfer"
+  },
+  "blindness": {
+    "candidate_skill_read": false,
+    "candidate_implementation_source_read": false,
+    "prior_reports_or_scores_read": false,
+    "comparator_repositories_read": false,
+    "permitted_setup_reads": [
+      "c4/webcodex-tasks",
+      "workspace AGENTS.md",
+      "docs/reviews/v08/atlas-evolution-78/start-thin-runtime.py"
+    ]
+  },
+  "score": 95,
+  "score_max": 100,
+  "daily_use": {
+    "answer": "yes",
+    "reason": "I would use this build daily for dated training, ordered sets and RPE, nutrition, and substantial notes. Native persistence, recovery, cross-account restore, and a real offline browser restart all worked with the independently authored data."
+  },
+  "world_class": {
+    "answer": "yes",
+    "definition": "Passes the preregistered >=90/100 threshold, all mandatory journeys completed, no material data loss or primary-action blocker, coherent desktop/mobile presentation.",
+    "remaining_polish": "Reduce metadata height at enlarged text, keep the floating coach clear of record labels, and show restored record counts in everyday language."
+  },
+  "categories": [
+    {
+      "name": "Complete daily training workflow",
+      "earned": 25,
+      "max": 25
+    },
+    {
+      "name": "Record fidelity and native recovery",
+      "earned": 25,
+      "max": 25
+    },
+    {
+      "name": "Responsive layout and true 2× text",
+      "earned": 18,
+      "max": 20
+    },
+    {
+      "name": "Information hierarchy and interaction clarity",
+      "earned": 12,
+      "max": 15
+    },
+    {
+      "name": "Whole-browser offline restart",
+      "earned": 10,
+      "max": 10
+    },
+    {
+      "name": "Interaction finish and accessibility",
+      "earned": 5,
+      "max": 5
+    }
+  ],
+  "deductions": [
+    {
+      "id": "D1",
+      "points": 2,
+      "category": "Information hierarchy and interaction clarity",
+      "severity": "minor daily-use friction",
+      "finding": "At 320×568 and 390×480 with true 2× text, the global bar, session title/status, recovery row and exercise heading consume the initial work area; a complete first set is below the fixed bottom navigation and requires scrolling.",
+      "reproduce": [
+        "Use the saved completed session with both exercise groups expanded.",
+        "Navigate fresh at 320×568 or 390×480.",
+        "Apply the preregistered true 2× fontSize/numeric lineHeight transformation.",
+        "Observe the initial training viewport, then scroll to the first RPE field."
+      ],
+      "evidence": [
+        "evidence/v08/atlas-cold-82/responsive-320x568-2x-training.png",
+        "evidence/v08/atlas-cold-82/responsive-390x480-2x-training.png",
+        "evidence/v08/atlas-cold-82/responsive-320x568-2x-training-rpe.png"
+      ],
+      "improvement": "Compact saved/sync and recovery metadata so the first working controls appear earlier."
+    },
+    {
+      "id": "D2",
+      "points": 2,
+      "category": "Responsive layout and true 2× text",
+      "severity": "minor text occlusion",
+      "finding": "The fixed coach button overlaps the meal-title region at 390×844 true 2× text and the nutrient-heading region at 390×480 true 2× text.",
+      "reproduce": [
+        "Open the saved nutrition date at 390×844 or 390×480.",
+        "Apply true 2× text from a fresh navigation.",
+        "Inspect the lower-right content immediately above the fixed bottom navigation."
+      ],
+      "evidence": [
+        "evidence/v08/atlas-cold-82/responsive-390x844-2x-nutrition.png",
+        "evidence/v08/atlas-cold-82/responsive-390x480-2x-nutrition.png"
+      ],
+      "improvement": "Put the coach action in an existing toolbar or reserve unobstructed space beside the content.",
+      "counting": "One root cause counted once across the two affected viewports."
+    },
+    {
+      "id": "D3",
+      "points": 1,
+      "category": "Information hierarchy and interaction clarity",
+      "severity": "minor result-copy friction",
+      "finding": "The native restore success view shows internal block counters ('1/1 已驗證區塊') and a zero-attachment counter after the success message, while the useful outcome is the restored record count.",
+      "reproduce": [
+        "Import the reviewer-authored native backup into the empty transfer runtime.",
+        "Confirm restore and read the success state."
+      ],
+      "evidence": [
+        "evidence/v08/atlas-cold-82/36-native-import-confirmed.json",
+        "evidence/v08/atlas-cold-82/36-native-import-confirmed.png"
+      ],
+      "improvement": "Lead with the 12 restored records and show attachment information when applicable."
+    }
+  ],
+  "required_tests": {
+    "actual_training": {
+      "date": "2026-12-06",
+      "name": "Cold 82 — 自主力量訓練",
+      "exercises": 2,
+      "blocks": 2,
+      "sets": 6,
+      "status": "completed",
+      "all_load_reps_rpe_after_reload": true,
+      "evidence": "evidence/v08/atlas-cold-82/18-training-save-checks.json"
+    },
+    "nutrition": {
+      "calories": 2225,
+      "protein": 160,
+      "carbohydrates": 250,
+      "fat": 65,
+      "native_create": true,
+      "native_edit": true,
+      "previous_date_empty_and_return_restores_record": true,
+      "evidence": [
+        "evidence/v08/atlas-cold-82/32-nutrition-native-edit.json",
+        "evidence/v08/atlas-cold-82/34-date-navigation.json"
+      ]
+    },
+    "long_record": {
+      "languages": [
+        "Traditional Chinese",
+        "English"
+      ],
+      "initial_characters": 5311,
+      "final_characters": 5381,
+      "native_save_reload": true,
+      "native_middle_insertion": true,
+      "native_undo": true,
+      "native_redo": true,
+      "second_native_save_reload": true,
+      "native_import_exact": true,
+      "offline_restart_exact": true,
+      "evidence": [
+        "evidence/v08/atlas-cold-82/15-long-note-checks.json",
+        "evidence/v08/atlas-cold-82/37-imported-long-note-exact.json",
+        "evidence/v08/atlas-cold-82/offline-whole-browser-restart.json"
+      ]
+    },
+    "native_roundtrip": {
+      "record_count": 12,
+      "record_fields_compared": 1098,
+      "record_fields_literal_equal": 1086,
+      "changed_record_fields": 12,
+      "changed_record_fields_description": "Every record's userId consistently maps from the source account to the authenticated destination account.",
+      "all_user_payload_fields_equal": true,
+      "record_ids_and_order_equal": true,
+      "all_non_owner_record_fields_equal": true,
+      "all_record_fields_literal_equal": false,
+      "all_container_fields_literal_equal": false,
+      "all_fields_compared_with_no_exclusions": true,
+      "transport_changes": "New backup ID/time/owner, full-versus-incremental lineage and native container metadata are recorded explicitly in the complete diff.",
+      "source_records_by_kind": {
+        "blocks": 2,
+        "exercises": 2,
+        "nutrition_records": 1,
+        "sessions": 1,
+        "sets": 6
+      },
+      "evidence": "evidence/v08/atlas-cold-82/native-roundtrip-all-fields.json"
+    },
+    "responsive": {
+      "viewports": [
+        "1440×960",
+        "390×844",
+        "320×568",
+        "390×480"
+      ],
+      "text_factors": [
+        1,
+        2
+      ],
+      "states": [
+        "training with groups expanded",
+        "long-note editor",
+        "nutrition overview",
+        "native meal editor"
+      ],
+      "captured_states": 32,
+      "all_instrumentation_checks_passed": true,
+      "root_font": "16px",
+      "zoom": "1",
+      "native_appearance_changes": 0,
+      "fresh_navigation_per_case": true,
+      "document_horizontal_overflow": false,
+      "primary_save_focus_and_visibility_verified": true,
+      "evidence": "evidence/v08/atlas-cold-82/responsive-summary.json"
+    },
+    "offline": {
+      "whole_browser_closed": true,
+      "tracked_processes_closed": 9,
+      "tracked_processes_surviving": 0,
+      "initial_pages_after_restart": [
+        "about:blank"
+      ],
+      "offline_enabled_before_first_navigation": true,
+      "service_worker_shell_response": true,
+      "api_requests_fail_offline": true,
+      "all_six_sets_available": true,
+      "full_note_exact": true,
+      "nutrition_date_navigation": true,
+      "evidence": "evidence/v08/atlas-cold-82/offline-whole-browser-restart.json"
+    }
+  },
+  "harness_errors": {
+    "product_points_deducted": 0,
+    "files": [
+      "evidence/v08/atlas-cold-82/harness-error-03-create-discover.json",
+      "evidence/v08/atlas-cold-82/harness-error-06-complete-main-flows.json",
+      "evidence/v08/atlas-cold-82/harness-error-06b-complete-main-flows.json",
+      "evidence/v08/atlas-cold-82/harness-error-06c-native-detail-navigation.json",
+      "evidence/v08/atlas-cold-82/harness-error-08-final-native-roundtrip.json"
+    ],
+    "explanations": [
+      "An unscoped journal locator matched two legitimate links; the follow-up scoped the navigation.",
+      "A transient Save control detached after autosave; the follow-up resumed the saved three sets without duplicating them.",
+      "The meal card opens details before editing; the follow-up used the observed 修改餐點 action.",
+      "Navigating to an identical fragment did not close an open modal; subsequent fresh navigation explicitly visited about:blank first.",
+      "The native .atlas container is a length-framed manifest/JSONL format; the reader was corrected using only the reviewer-owned export bytes."
+    ],
+    "raw_evidence_preserved": true
+  },
+  "phase2_status": "Not started at the time this verdict was frozen.",
+  "evidence_root": "evidence/v08/atlas-cold-82",
+  "no_candidate_mutations": true,
+  "no_actual_daily_repo_git_mutations": true
+}

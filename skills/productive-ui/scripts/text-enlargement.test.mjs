@@ -18,7 +18,7 @@ try {
   </style></head><body><div class="parent"><span class="nested">Nested text｜巢狀文字</span></div>
     <nav class="rail">Long navigation label</nav><p class="normal">Original normal line height</p><select><option>Native select</option></select>
     <input type="checkbox" checked><input type="number" value="12"><button id="rerender">Open details</button>
-    <div id="dynamic"><p>Existing panel</p></div><div contenteditable="true">Authored text</div>
+    <svg id="vector-icon" style="font-size:12px;line-height:18px" width="1em" height="1em"><defs><linearGradient id="vector-gradient"><stop offset="0"/></linearGradient></defs><text id="vector-label" style="font-size:10px">Read</text></svg><div id="dynamic"><p>Existing panel</p></div><div contenteditable="true">Authored text</div>
     <script>
       window.editorStyleMutations=0;
       new MutationObserver(records=>window.editorStyleMutations+=records.length)
@@ -31,7 +31,7 @@ try {
   const initial = await page.evaluate(enlargeText, 2); observations.push(initial);
   assert.equal(await page.locator('.rail').evaluate(el => el.getBoundingClientRect().width), originalRailWidth * 2);
   assert.equal(initial.includesHTML, true);
-  assert.equal(initial.elementCount, await page.evaluate(() => [...document.querySelectorAll('*')].filter(e => e instanceof HTMLElement).length));
+  assert.equal(initial.elementCount, await page.evaluate(() => document.querySelectorAll('*').length));
   assert.equal(initial.complete, true);
   assert.equal(initial.settled, true);
   const html = initial.measurements.find(e => e.tag === 'html');
@@ -42,6 +42,9 @@ try {
   const normal = initial.measurements.find(e => e.classes === 'normal');
   assert.equal(normal.original.lineHeight, 'normal'); assert.equal(normal.requested.lineHeight, null); assert.equal(normal.actual.lineHeight, 'normal');
   assert.equal(initial.appearanceMismatchCount, 0);
+  assert.equal(initial.measurements.find(e => e.id === 'vector-icon').actual.fontSize, '24px');
+  assert.equal(initial.measurements.find(e => e.id === 'vector-label').actual.fontSize, '20px');
+  assert.ok(initial.measurements.some(e => e.id === 'vector-gradient' && e.fontMatches));
   assert.equal(await page.evaluate(() => window.editorStyleMutations), 0);
   await page.locator('#rerender').click();
   const post = await page.evaluate(observeEnlargedText, 'actual-panel-replacement'); observations.push(post);

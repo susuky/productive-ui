@@ -2,6 +2,8 @@
 
 For an existing draw.io, embedded SVG or PNG source, read [Diagram import](diagram-import.md). Extract its pages and relationships before changing the explanation; keep the editable original and inspect the actual document or slide exports.
 
+For a directly authored HTML or SVG figure, use [Editorial diagram inspection](editorial-diagram.md) to measure its actual DOM without converting its source.
+
 ## Choose the form from the question
 
 Write the question, entities, and relationships before drawing. Preserve the actual direction, state names, ownership, and quantities from the source. When the source leaves a relationship unspecified, keep it unspecified.

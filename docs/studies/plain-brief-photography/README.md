@@ -1,8 +1,16 @@
 # MANRI — a photography studio concept
 
+Current implemented entry: refinement7, integrated from ordinary-evolution-84. The two Tainan photographs retain source, author, license and crop attribution; the inquiry uses a direct draft-transfer action. [Changes and native replay](../../reviews/v08/ordinary-evolution-84/REPORT.md). Earlier results below retain their own versions.
+
 A complete static website for a fictional independent studio in Tainan. The site serves portrait, family and personal-brand photography clients. Open [index.html](index.html) to use it.
 
-## Current refinement 5
+## Current refinement 6
+
+Complete sequential service plans, a text-responsive gallery, a compact inquiry workspace and Tainan direction. The existing action area now opens recipient-selected mail drafts and complete EML downloads with the native JSON attached. Full native editing, Undo/Redo, offline restart, transfer and the portable ZIP pass. [Actual source, comparisons and operated results](../../reviews/v08/manri-evolution-76/REPORT.md).
+
+The independent71 score of93 belongs to MANRI5. A fresh reviewer is operating6 before reading the skill or these reports.
+
+## Earlier refinement 5
 
 The current site uses a family-led photographic sequence, a naturally wrapping enlarged-text hero and retained service row headings. The complete same-data replay passes 146 comparisons and eight affected-surface audits. [Refinement and original comparison](../../reviews/v08/manri-evolution-69/README.md). The frozen refinement-4 judgment below retains its original score.
 

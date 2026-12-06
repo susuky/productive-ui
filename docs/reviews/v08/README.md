@@ -1,6 +1,36 @@
 # v0.8 review and iteration record
 
-## Latest independent UI observations: ordinary71, Kanso72 and Atlas73
+## Latest sealed UI observations: Atlas82, Kanso83 and ordinary88
+
+| Frozen input actually operated | Score | Daily adoption | World-class |
+| --- | ---: | --- | --- |
+| [Training Atlas actual integrated78](atlas-cold-82/ui-verdict.frozen.md) | 95/100 | Yes | Yes |
+| [Kanso actual integrated77](kanso-cold-83/phase1-frozen-verdict.md) | 89/100 | Yes | No |
+| [Stillwork41](ordinary-cold-88/phase1-frozen-scores.json) | 86/100 | Yes | No |
+| [頁邊 bookshop4](ordinary-cold-88/phase1-frozen-scores.json) | 92.5/100 | Yes | No |
+| [MANRI7](ordinary-cold-88/phase1-frozen-scores.json) | 92/100 | Yes | No |
+
+Each reviewer began without prior conversation history, declared its rubric and operated the frozen UI before reading the skill, old reports or competitors. Atlas82 uses its declared world-class gate; Kanso83 requires90, while ordinary88 requires95 and at least18 in each20-point dimension. The scores remain attached to these exact inputs and rubrics.
+
+Atlas82 preserves12 complete records and all substantive fields through fresh native transfer. Kanso83 preserves7 complete notes and13902 final characters, including their notebook, tag and link relationships. Ordinary88 preserves full original multilingual content, linked documents and ten loaded photography images after whole-browser offline reopening;45 enlarged states measure13168 non-root elements at the exact doubled text size.
+
+Atlas82 and Kanso83 select Productive UI as the default workflow for ordinary product work and retain specialist alternatives for selected work. The complete package judgments remain in their own reports. Ordinary88 also chooses it as the default and accepts autonomous evolution; it retains selected specialists and rejects world-class acceptance for these three operated inputs. [Complete package judgment](ordinary-cold-88/phase2-report.md).
+
+Observed deductions drive separately versioned work: Atlas's short training header, floating coach and restore copy; Kanso's mobile identity, overview density, excerpts and enlarged search; ordinary products' menu bounds, action discoverability and long-content completion states.
+
+[Atlas82 package judgment](atlas-cold-82/skill-assessment.md) · [Kanso83 package judgment](kanso-cold-83/phase2-skill-and-official-comparators.md) · [Ordinary88 frozen UI findings](ordinary-cold-88/findings.md)
+
+## Earlier sealed observations: ordinary81
+
+| Frozen input | Score | Daily adoption | World-class under its declared rubric |
+| --- | ---: | --- | --- |
+| Stillwork40 |94/100|Yes|Yes|
+| 頁邊 bookshop3 |95/100|Yes|Yes|
+| MANRI6 |94/100|Yes|Yes|
+
+[Ordinary81 sealed UI verdict](ordinary-cold-81/ui-verdict.sealed.md) · [Package assessment and subsequent source correction](ordinary-cold-81/skill-assessment.md)
+
+## Earlier independent UI observations: ordinary71, Kanso72 and Atlas73
 
 | Frozen input actually operated | Score | Daily adoption | World-class |
 | --- | ---: | --- | --- |

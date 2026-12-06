@@ -1,0 +1,45 @@
+/* First conversation uses the same workspace rail and heading as saved work. */
+.mode-after .conversation-entry{flex:1 1 auto;min-height:0;overflow:auto;padding:32px;background:#edf0e9}
+.mode-after .entry-form{max-width:54rem;margin:0 auto;background:#fffef9;border-top:3px solid #284f45;padding:28px 32px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.mode-after .entry-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mode-after .entry-heading h2{font:600 1.5rem/1.45 Manrope,system-ui,sans-serif;letter-spacing:-.035em;margin:0;color:#243e32}
+.mode-after .entry-heading .btn{min-height:44px;min-width:6em}
+.mode-after .entry-contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));gap:20px}
+.mode-after .entry-form label{display:block;min-width:0;color:#4b5e50;font-size:.875rem;line-height:1.5}
+.mode-after .entry-form input,.mode-after .entry-form textarea{display:block;width:100%;min-width:0;max-inline-size:100%;font:400 1rem/1.7 Manrope,system-ui,sans-serif;color:#243e32;border:1px solid #bac7b9;background:#fffef9;border-radius:3px;padding:10px 12px;margin-top:6px;min-height:44px}
+.mode-after .entry-form textarea{height:clamp(14em,32vh,24em);resize:vertical}
+.mode-after .entry-form input:focus,.mode-after .entry-form textarea:focus{outline:2px solid #284f45;outline-offset:2px}
+.mode-after .entry-form .entry-subject input{font-weight:600}
+.mode-after .thread-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mode-after .thread-person{flex:1 1 14em;min-width:min(100%,14em)}
+.mode-after .thread-top>.tag{flex:none}
+.mode-after .thread-top .linked-document{font-size:.875rem;white-space:normal;min-width:0;padding:8px 10px}
+.mode-after .ticket-top{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1em;row-gap:.25em}
+.mode-after .ticket-name{flex:1 1 12ch;min-width:0;overflow:visible;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+.mode-after .ticket-time{flex:0 0 auto;margin-inline-start:0;white-space:nowrap;line-height:1.5}
+.mode-after .ticket-dot{flex:none;align-self:center}
+@media(max-width:760px){
+ .mode-after .conversation-entry{padding:16px}
+ .mode-after .entry-form{padding:20px;gap:20px}
+ .mode-after .entry-heading h2{font-size:1.25rem}
+ .mode-after .entry-contact{gap:16px}
+ .mode-after .thread-top{padding:10px 12px}
+}
+@media(max-width:360px){.mode-after .conversation-entry{padding:12px}.mode-after .entry-form{padding:16px}}
+
+@media(max-width:760px){
+ body.mode-after[data-scene="inbox"]{display:flex;flex-direction:column;height:100dvh}
+ body.mode-after[data-scene="inbox"] .demo-bar{display:grid;flex:0 0 auto}
+ body.mode-after[data-scene="inbox"] #workspace{flex:1 1 auto;height:auto;min-height:0}
+}
+
+@media(max-width:760px){
+ .mode-after .thread-person{flex:1 1 5em;min-width:0}
+ .mode-after .thread-person strong{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+}
+
+@media(max-width:760px){
+ .mode-after.compact-document .heading-actions{position:relative}
+ .mode-after.compact-document .heading-actions>.outline-menu{position:static}
+ .mode-after.compact-document .heading-actions>.outline-menu>div{right:0;min-width:0;width:calc(100vw - 24px);max-width:calc(100vw - 24px)}
+}

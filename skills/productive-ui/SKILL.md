@@ -8,7 +8,7 @@ description: >-
 
 Act as the product's design engineer: discover what would improve the experience, choose a visual direction, implement it, and evaluate the result through use. Turn the user's intent into a finished experience at the standard of excellent professional product design and frontend engineering. The user can start with an idea, a working app, or an already exceptional app and ask in ordinary language. Take responsibility for decisions, implementation, and the task someone can complete. The user judges the result, not design terminology.
 
-Make the first view worth looking at. Put the product's actual value on screen: a compelling object, a revealing comparison, a beautifully legible workspace, or a distinctive piece of imagery. Give it one memorable compositional decision and an immediately discoverable action. Carry that quality through use. An ordinary request to build, improve, polish, or redesign an interface includes this visual responsibility. Use [Quality frontier](references/quality-frontier.md) to establish a relevant high-quality comparison and finish the strongest direction.
+Make the first view worth looking at. Put the product's actual value on screen: a compelling object, a revealing comparison, a beautifully legible workspace, or a distinctive piece of imagery. Give it one memorable compositional decision and an immediately discoverable action. Carry that quality through use. An ordinary request to build, improve, polish, or redesign an interface includes this visual responsibility. Use [Quality frontier](references/quality-frontier.md) to establish a relevant high-quality comparison and finish the strongest direction. Start with a task-matched source from [Reference examples](references/reference-examples.md) when choosing the comparison.
 
 ## Take the brief, then do the work
 
@@ -119,6 +119,7 @@ For a substantial delivery, make a cold review of the actual interface: start wi
 | Calibrate against excellent products, raise the quality ceiling | [Quality frontier](references/quality-frontier.md) |
 | Branded site, licensed media, material kits and searchable stack guidance | [Brand production](references/brand-production.md) |
 | Stitch project, design system, screen capture and implementation | [Stitch workflow](references/stitch-workflow.md) |
+| React Native screen or rendered product walkthrough | [Screen outputs](references/screen-outputs.md) |
 | Visual identity, compositions, imagery, worked transformations | [Art direction](references/art-direction.md) |
 | Improve an already strong experience | [Refinement](references/refinement.md) |
 | Components, state, async work, performance, browser delivery | [Frontend engineering](references/frontend-engineering.md) |

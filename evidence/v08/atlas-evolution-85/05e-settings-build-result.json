@@ -1,0 +1,37 @@
+{
+  "status": "completed",
+  "tests": {
+    "argv": [
+      "node",
+      "--experimental-transform-types",
+      "--test",
+      "tests/backup-polling-ui.test.ts"
+    ],
+    "exit_code": 0,
+    "log": "05e-affected-tests.log"
+  },
+  "types": {
+    "argv": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "exit_code": 0,
+    "log": "05e-typecheck.log"
+  },
+  "build": {
+    "argv": [
+      "node",
+      "--input-type=module",
+      "-e",
+      "import {build} from 'vite'; await build({configFile:'apps/web/vite.config.ts',build:{outDir:\"/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-85/dist-candidate\",emptyOutDir:false,copyPublicDir:false}});"
+    ],
+    "exit_code": 0,
+    "log": "05e-build.log"
+  },
+  "settingsPreimage": "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-85/source-before/apps/web/src/pages/Settings.css",
+  "initialCandidateMatchedCurrentActualSettingsCSS": true,
+  "frontendFiles": 10,
+  "profileAndNativeEditsPreserved": true,
+  "rootDiskUsedPercent": 72.60790414382757
+}

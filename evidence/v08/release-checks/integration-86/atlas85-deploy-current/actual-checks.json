@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {
+      "label": "typecheck",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "affected-tests",
+      "command": [
+        "node",
+        "--experimental-transform-types",
+        "--test",
+        "tests/training-mobile-hierarchy.test.ts",
+        "tests/training-save-planned.test.ts",
+        "tests/page-coach-ui.test.ts",
+        "tests/backup-bundles.test.ts",
+        "tests/backup-polling-ui.test.ts",
+        "tests/workout-recovery.test.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "build",
+      "exitCode": 0
+    }
+  ],
+  "passed": true,
+  "build": "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-85/dist-deploy-current",
+  "sharedMediaFiles": 2658,
+  "copiedPublicFiles": 3
+}
