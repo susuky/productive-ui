@@ -48,14 +48,16 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 無前文評估者用普通需求做出 [SPOKE維修工作台](https://susuky.github.io/productive-ui/studies/plain-brief-repair/)，再自行選擇改善。其事前準則評分由90提升至94，一次到貨處理由4個操作降至2個，6筆完整原生紀錄與ID保留；同一位agent建置並評估這兩次交付。[完整封存評估](docs/reviews/v08/ordinary-cold-36/phase2-report.md)選擇本skill為日常唯一安裝，90/100；九個專用流程各有獨立判斷。
 
+另一位無前文 builder 用普通需求完成[慢日 MANRI 攝影工作室](https://susuky.github.io/productive-ui/studies/plain-brief-photography/)：兩份實際構圖、六張授權照片、服務比較與可攜的完整詢問草稿。首次交付前，它自行把「照片帶入詢問」由五個操作縮短為兩個。[原始各階段、完整 Skill 輸入與重現包](docs/reviews/v08/brand-first-40/README.md)。
+
 ## 真實產品，持續改進
 
 | 產品 | 目前實作的改善 | 證據 |
 | --- | --- | --- |
-| Training Atlas | 新版40已部署：短手機真正2×文字下，訓練標題區203.7→81.2px；原始0.75完整顯示，恢復草稿在既有summary標明。實際整合67/67項focused checks通過。 | [配對畫面、完整原生資料與部署](docs/cases/products/atlas/v08/iteration-40/README.md) |
-| Kanso | 新版40已部署：首次、稍候與重開後的原生文字均保留608×75；空白匯入沿用準備頁，所選原生內容可直接聚焦。完整原文、關聯與既有記帳修改保留。 | [原生操作、第一候選失敗與正式交付](docs/reviews/v08/kanso-refinement-40/REPORT.md) |
+| Training Atlas | 新版44已部署：餐點身分與四大營養素直接可編輯；短手機放大文字後增加約123px工作空間；剛完成的一組可立即修正。實際整合73/73項測試通過。 | [配對畫面、完整原生資料與部署](docs/cases/products/atlas/v08/iteration-44/README.md) |
+| Kanso | 新版42已部署：2,921／2,927／2,928字原稿完整複製，原24篇筆記保留全部原生欄位；手機縮放與繪圖沿用工具列。既有勾選清單與資料庫修改一併保留。 | [原始失敗、完整原生對照與交付](docs/reviews/v08/kanso-refinement-42/implementation-report.md) |
 | Squoosh | 透明 PNG 預設使用無損 WebP，實際下載 7,544 bytes 並完整保留 alpha；使用者明確選擇的格式優先。先前的控制項、過期下載與錯誤復原紀錄持續保留。 | [比較實際畫面](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、376 組前後對比](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、385 組前後對比](https://susuky.github.io/productive-ui/cases/) |
 
 紀錄包含程式差異、真實瀏覽器操作、失敗追查、實際下載與比較條件。Atlas、Kanso 的公開證據使用虛構帳號；正式部署保留既有使用者資料。
 

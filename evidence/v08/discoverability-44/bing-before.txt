@@ -1,0 +1,35 @@
+test_bing_header_noindex_and_snippet_are_reported_separately (test_bing_controls.BingControls.test_bing_header_noindex_and_snippet_are_reported_separately) ... ERROR
+test_bing_parameterized_ai_headers_remain_in_their_bot_scope (test_bing_controls.BingControls.test_bing_parameterized_ai_headers_remain_in_their_bot_scope) ... ERROR
+test_generic_and_bing_meta_preserve_each_provider_scope (test_bing_controls.BingControls.test_generic_and_bing_meta_preserve_each_provider_scope) ... ERROR
+
+======================================================================
+ERROR: test_bing_header_noindex_and_snippet_are_reported_separately (test_bing_controls.BingControls.test_bing_header_noindex_and_snippet_are_reported_separately)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/nvidia/ping/ai-discoverability/tests/test_bing_controls.py", line 16, in test_bing_header_noindex_and_snippet_are_reported_separately
+    self.assertTrue(page["bingbot_noindex"])
+                    ~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: 'bingbot_noindex'
+
+======================================================================
+ERROR: test_bing_parameterized_ai_headers_remain_in_their_bot_scope (test_bing_controls.BingControls.test_bing_parameterized_ai_headers_remain_in_their_bot_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/nvidia/ping/ai-discoverability/tests/test_bing_controls.py", line 49, in test_bing_parameterized_ai_headers_remain_in_their_bot_scope
+    self.assertEqual(page["bingbot_directives"],
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'bingbot_directives'
+
+======================================================================
+ERROR: test_generic_and_bing_meta_preserve_each_provider_scope (test_bing_controls.BingControls.test_generic_and_bing_meta_preserve_each_provider_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/nvidia/ping/ai-discoverability/tests/test_bing_controls.py", line 34, in test_generic_and_bing_meta_preserve_each_provider_scope
+    self.assertTrue(page["bingbot_noindex"])
+                    ~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: 'bingbot_noindex'
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.551s
+
+FAILED (errors=3)

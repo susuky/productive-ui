@@ -2,11 +2,109 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "products/atlas/v08/iteration-40/README.md",
+    "report": "products/atlas/v08/iteration-44/README.md",
     "task": "Start a workout. Recover a deleted set. See today’s meal.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "v0.8 iterations 1–40; precise actual frontend changes deployed",
+    "afterCommit": "v0.8 iterations1–44; precise actual frontend changes deployed",
     "views": [
+      {
+        "id": "atlas-refinement44-01",
+        "label": "Meal details · desktop",
+        "width": 1440,
+        "height": 1000,
+        "description": "Meal details · desktop",
+        "before": "products/atlas/v08/iteration-44/01-before.png",
+        "after": "products/atlas/v08/iteration-44/01-after.png",
+        "beforeRevision": "Integrated40 operated by independent daily41",
+        "afterRevision": "Refinement44; precise actual-source frontend integration deployed",
+        "note": "The original meal name, date and meal slot are directly visible; optional timing and status remain in the existing disclosure.",
+        "originalBefore": "evidence/v08/atlas-refinement-44/before-19-meal-desktop.png",
+        "originalAfter": "evidence/v08/atlas-refinement-44/after-32-meal-desktop.png"
+      },
+      {
+        "id": "atlas-refinement44-02",
+        "label": "Custom food · desktop",
+        "width": 1440,
+        "height": 1000,
+        "description": "Custom food · desktop",
+        "before": "products/atlas/v08/iteration-44/02-before.png",
+        "after": "products/atlas/v08/iteration-44/02-after.png",
+        "beforeRevision": "Integrated40 operated by independent daily41",
+        "afterRevision": "Refinement44; precise actual-source frontend integration deployed",
+        "note": "Calories, protein, carbohydrate and fat are directly available in the existing form; additional nutrients remain available.",
+        "originalBefore": "evidence/v08/atlas-refinement-44/before-18-food-macros-hidden.png",
+        "originalAfter": "evidence/v08/atlas-refinement-44/after-22-food-macros-direct.png"
+      },
+      {
+        "id": "atlas-refinement44-03",
+        "label": "Original meal · 390 × 480",
+        "width": 390,
+        "height": 480,
+        "description": "Original meal · 390 × 480",
+        "before": "products/atlas/v08/iteration-44/03-before.png",
+        "after": "products/atlas/v08/iteration-44/03-after.png",
+        "beforeRevision": "Integrated40 operated by independent daily41",
+        "afterRevision": "Refinement44; precise actual-source frontend integration deployed",
+        "note": "The form uses one scrolling surface while retaining the complete save action and original input.",
+        "originalBefore": "evidence/v08/atlas-refinement-44/before-meal-390x480.png",
+        "originalAfter": "evidence/v08/atlas-refinement-44/after-meal-390x480.png"
+      },
+      {
+        "id": "atlas-refinement44-04",
+        "label": "Original quantity · 320 × 640 · genuine 2× text",
+        "width": 320,
+        "height": 640,
+        "description": "Original quantity · 320 × 640 · genuine 2× text",
+        "before": "products/atlas/v08/iteration-44/04-before.png",
+        "after": "products/atlas/v08/iteration-44/04-after.png",
+        "beforeRevision": "Integrated40 operated by independent daily41",
+        "afterRevision": "Refinement44; precise actual-source frontend integration deployed",
+        "note": "Original meal quantities and full native notes remain intact at the narrow viewport.",
+        "originalBefore": "evidence/v08/atlas-refinement-44/before-meal-320x640-2x-quantity.png",
+        "originalAfter": "evidence/v08/atlas-refinement-44/after-meal-320x640-2x-quantity.png"
+      },
+      {
+        "id": "atlas-refinement44-05",
+        "label": "Original quantity · 390 × 480 · genuine 2× text",
+        "width": 390,
+        "height": 480,
+        "description": "Original quantity · 390 × 480 · genuine 2× text",
+        "before": "products/atlas/v08/iteration-44/05-before.png",
+        "after": "products/atlas/v08/iteration-44/05-after.png",
+        "beforeRevision": "Integrated40 operated by independent daily41",
+        "afterRevision": "Refinement44; precise actual-source frontend integration deployed",
+        "note": "The enlarged short-screen form recovers working height, approximately284.8→407.8px, while its save controls remain complete.",
+        "originalBefore": "evidence/v08/atlas-refinement-44/before-meal-390x480-2x-quantity.png",
+        "originalAfter": "evidence/v08/atlas-refinement-44/after-meal-390x480-2x-quantity.png"
+      },
+      {
+        "id": "atlas-refinement44-06",
+        "label": "Active workout · 320 × 640 · genuine 2× text",
+        "width": 320,
+        "height": 640,
+        "description": "Active workout · 320 × 640 · genuine 2× text",
+        "before": "products/atlas/v08/iteration-44/06-before.png",
+        "after": "products/atlas/v08/iteration-44/06-after.png",
+        "beforeRevision": "Integrated40 operated by independent daily41",
+        "afterRevision": "Refinement44; precise actual-source frontend integration deployed",
+        "note": "The just-recorded set remains available for immediate correction; complete typography and original native fields are recorded.",
+        "originalBefore": "evidence/v08/atlas-refinement-44/before-workout-320x640-2x-stable-edit-v2.png",
+        "originalAfter": "evidence/v08/atlas-refinement-44/after-workout-320x640-2x-stable-edit-v2.png"
+      },
+      {
+        "id": "atlas-refinement44-07",
+        "label": "Active workout · 390 × 480 · genuine 2× text",
+        "width": 390,
+        "height": 480,
+        "description": "Active workout · 390 × 480 · genuine 2× text",
+        "before": "products/atlas/v08/iteration-44/07-before.png",
+        "after": "products/atlas/v08/iteration-44/07-after.png",
+        "beforeRevision": "Integrated40 operated by independent daily41",
+        "afterRevision": "Refinement44; precise actual-source frontend integration deployed",
+        "note": "The original active workout and full values remain editable in the short enlarged viewport.",
+        "originalBefore": "evidence/v08/atlas-refinement-44/before-workout-390x480-2x-stable-edit-v2.png",
+        "originalAfter": "evidence/v08/atlas-refinement-44/after-workout-390x480-2x-stable-edit-v2.png"
+      },
       {
         "id": "atlas-refinement40-01",
         "label": "Active workout · 390 × 420 · genuine 2× text",
@@ -1952,6 +2050,8 @@ export const cases = [
       "The seated-row alias resolves the existing exercise image. Existing stored workouts and the normal service database remain in place."
     ],
     "checks": [
+      "Actual integrated source:73/73 focused tests, TypeScript and production build pass.",
+      "Nineteen complete native records,37 resolvable relations, fresh sign-in and empty-account native restore are retained.",
       "60 matched state captures across five viewports. All 30 enlarged observations complete; 20,500 elements, zero font, line-height, appearance or connection mismatches.",
       "Native .atlas export retains 1,324 record IDs and all content/relations. The real Save changes one revision and updatedAt; both differences are retained.",
       "Independent axe: one desktop name mismatch before, zero after. Public Chrome loads the deployed entry and stylesheet with HTTP200.",
@@ -1972,10 +2072,18 @@ export const cases = [
       "Product TypeScript and production build pass; the existing 3001 backend/database and 3015 preview remain."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "The short-height workout leads with the next exercise; enlarged meal quantities fit; the existing summary identifies a recovered draft.",
+    "iteration": "Meal identity and macro fields are directly available; short enlarged forms recover working space; the just-recorded set remains editable.",
     "method": "Separately captured builds use the same fixed synthetic account. First-frame geometry, preserved source values and completed actions are the primary comparisons. Raw Playwright latency samples remain in the report with their auto-scroll and readiness timing.",
-    "review": "Sealed daily38 judged the original integrated36 version: 8.865/10, daily adoption Yes, world-class No. Its original full records drive refinement40; a fresh independent daily41 review is operating the frozen40 candidates.",
+    "review": "Independent daily41:93.5/100, daily adoption Yes, world-class Yes for its operated Atlas40 task. The original score remains sealed. Independent daily45 is operating the subsequent integrated44 build from an empty account.",
     "evidence": [
+      {
+        "label": "Atlas44 full inputs, failures and native comparisons",
+        "href": "../reviews/v08/atlas-refinement-44/REPORT.md"
+      },
+      {
+        "label": "Actual integrated frontend deployment",
+        "href": "products/atlas/v08/iteration-44/deployment.json"
+      },
       {
         "label": "Atlas40 full native records, original failures and precise changes",
         "href": "../reviews/v08/atlas-refinement-40/REPORT.md"
@@ -2186,18 +2294,46 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "atlas-refinement40-04",
-      "phone": "atlas-refinement40-05"
+      "desktop": "atlas-refinement44-01",
+      "phone": "atlas-refinement44-03"
     }
   },
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "products/kanso/v08/iteration-40/README.md",
+    "report": "products/kanso/v08/iteration-42/README.md",
     "task": "Find a useful idea. Return exactly where you left it.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "v0.8 iterations 1–40; precise actual frontend changes deployed",
+    "afterCommit": "v0.8 iterations1–44; precise actual frontend changes deployed",
     "views": [
+      {
+        "id": "kanso-refinement42-01",
+        "label": "Original canvas · 320 × 640",
+        "width": 320,
+        "height": 640,
+        "description": "Original canvas · 320 × 640",
+        "before": "products/kanso/v08/iteration-42/01-before.png",
+        "after": "products/kanso/v08/iteration-42/01-after.png",
+        "beforeRevision": "Integrated40 operated by independent daily41",
+        "afterRevision": "Refinement42; precise actual-source frontend integration deployed",
+        "note": "The existing toolbar exposes zoom percentage and Drawing, with secondary actions in its existing More menu. The after frame is from the earlier mobile candidate; both Canvas source files are byte-equal to final-v2. Its connection badge differs.",
+        "originalBefore": "evidence/v08/kanso-refinement-42/before-02-phone-canvas.png",
+        "originalAfter": "evidence/v08/kanso-refinement-42/v3-phone-canvas.png"
+      },
+      {
+        "id": "kanso-refinement42-02",
+        "label": "Original canvas · 390 × 480",
+        "width": 390,
+        "height": 480,
+        "description": "Original canvas · 390 × 480",
+        "before": "products/kanso/v08/iteration-42/02-before.png",
+        "after": "products/kanso/v08/iteration-42/02-after.png",
+        "beforeRevision": "Integrated40 operated by independent daily41",
+        "afterRevision": "Refinement42; precise actual-source frontend integration deployed",
+        "note": "Same original canvas and collapsed drawing tools. The after frame is from the unchanged Canvas revision in final-v2, before the final clipboard repair; the original capture-stage and connection-badge differences remain explicit.",
+        "originalBefore": "evidence/v08/kanso-refinement-42/before-03-short-canvas.png",
+        "originalAfter": "evidence/v08/kanso-refinement-42/v3-short-canvas.png"
+      },
       {
         "id": "kanso-refinement40-01",
         "label": "First native canvas export after workspace import",
@@ -4269,6 +4405,8 @@ export const cases = [
       "Research mode removes the native hint that covered annotations at doubled text."
     ],
     "checks": [
+      "Actual merged TypeScript/Vite build passes with concurrent source retained.",
+      "Three complete original plain-text inputs and a newly authored note survive actual external copy and reload; all24 original note payloads remain equal.",
       "Six fresh native imports/reloads/new-context downloads retain every document field; the original importer normalization is separately recorded.",
       "Nine final axe observations have zero violations; complete true-2× measurements preserve fonts, numeric line heights and native appearance.",
       "The actual source build matches the frozen candidate entry; the deployed origin serves the new assets.",
@@ -4290,10 +4428,18 @@ export const cases = [
       "Normal port 4310 frontend deployed; existing backend, environment and data mount retained."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "Restored canvas text preserves its original geometry immediately; empty import fills the prepared note; Focus handles selected native content.",
+    "iteration": "Plain-text paste and external copy preserve complete authored characters and blank lines; the existing mobile canvas toolbar exposes its useful controls.",
     "method": "Earlier opening-time study: the original baseline and its compared production build share an isolated fixture backend. Five alternating browser-clock samples measure pointerdown to visible editable content: medians 438 and approximately 433 ms. The raw locator-polling measurements are retained separately.",
-    "review": "Sealed daily38 judged the original integrated36 version: 8.93/10, daily adoption Yes, world-class No. Its original full records drive refinement40; a fresh independent daily41 review is operating the frozen40 candidates.",
+    "review": "Independent daily45 operates the integrated42 build from an empty workspace:86/100, daily adoption Yes, world-class No. All four authored notes, both link records and every native canvas element field survive complete browser restart and native transfer. Remaining editing/navigation/reading deductions remain sealed. Earlier daily41:89.5/100 is retained with its original input.",
     "evidence": [
+      {
+        "label": "Kanso42 full inputs, failures and native comparisons",
+        "href": "../reviews/v08/kanso-refinement-42/implementation-report.md"
+      },
+      {
+        "label": "Actual integrated frontend deployment",
+        "href": "products/kanso/v08/iteration-42/deployment.json"
+      },
       {
         "label": "Kanso40 full native records, original failures and precise changes",
         "href": "../reviews/v08/kanso-refinement-40/REPORT.md"
@@ -4497,7 +4643,7 @@ export const cases = [
     ],
     "defaultViews": {
       "desktop": "kanso-refinement40-01",
-      "phone": "kanso-refinement40-05"
+      "phone": "kanso-refinement42-01"
     }
   },
   {

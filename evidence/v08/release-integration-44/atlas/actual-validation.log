@@ -1,0 +1,237 @@
+COMMAND ["npm", "run", "typecheck"]
+
+> training-atlas@0.5.0 typecheck
+> tsc --noEmit
+
+COMMAND ["node", "--experimental-transform-types", "--test", "tests/nutrition-disclosure-ui.test.ts", "tests/nutrition-ux-drafts.test.ts", "tests/training-mobile-hierarchy.test.ts", "tests/training-save-planned.test.ts", "tests/backup-polling-ui.test.ts"]
+(node:2918068) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a queued backup becoming ready preserves an active download; leaving the component aborts it (128.682298ms)
+(node:2918074) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ empty daily page keeps meal actions visible and omits unavailable macro and copy controls (153.488434ms)
+✔ consumed values and planned meal controls precede expandable full nutrition table (11.702345ms)
+✔ empty supplements opens daily recording with one add action (2.291088ms)
+✔ unscheduled intakes are visible on the daily page immediately (4.297285ms)
+✔ unnamed diary meals show their food and quantity directly (15.387278ms)
+✔ custom diary meal names retain their ingredients and portions in the row (3.896432ms)
+✔ diary quantities apply the saved meal fraction and display named portions (3.859514ms)
+(node:2918075) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ new meal and batch drafts isolate dates, owners, modes and recipe revisions (105.951604ms)
+✔ edit, recognition and recipe draft identities remain stable across dates (0.214082ms)
+✔ hash restores selection on reload and validates dates, range, tab and source (11.816161ms)
+✔ two date drafts survive restart without changing legacy draft or creating duplicate intake operations (30.029659ms)
+✔ existing target cleanup on latest row preserves committed version and none guard (11.894243ms)
+✔ existing target cleanup on latest row preserves committed version and privacy guard (3.143352ms)
+✔ existing target cleanup on latest row preserves committed version and owner guard (3.053302ms)
+✔ meal item conversion shows one ingredient error, blocks submit and saves the corrected amount (23.032111ms)
+✔ meal serving conversion shows one ingredient error, blocks submit and saves the corrected amount (18.839319ms)
+✔ meal ml conversion shows one ingredient error, blocks submit and saves the corrected amount (13.369825ms)
+✔ camera recognition stays in the same meal draft through edits, reopen and one atomic confirmation (45.32804ms)
+✔ an existing meal retains its revision guard after camera recognition and draft reopen (32.299174ms)
+✔ automatic photo request resumes without a new job, including lost response=false (5.744271ms)
+✔ automatic photo request resumes without a new job, including lost response=true (6.883821ms)
+✔ camera completion keeps saving blocked until its final local refresh finishes (4.818514ms)
+✔ terminal recognition failed unlocks replacement photos and creates one new request (5.531861ms)
+✔ terminal recognition cancelled unlocks replacement photos and creates one new request (5.523979ms)
+✔ terminal recognition 404 unlocks replacement photos and creates one new request (7.485475ms)
+✔ terminal recognition 410 unlocks replacement photos and creates one new request (4.620917ms)
+✔ a provider timeout retains the original photo and edits across reopen and one-click retry (9.020149ms)
+✔ stopping a running recognition waits for server confirmation, retains its draft and retries once (18.319833ms)
+✔ a recognition completing during cancellation opens its saved result and confirms a single meal (35.919978ms)
+✔ a target can be corrected on its first day and later updates keep the previous dated amounts (8.715466ms)
+✔ manual per-kilogram targets accept imported pound measurements and save the converted bodyweight (9.310851ms)
+✔ new meals expose name date and slot directly while retaining the selected historical date (13.922664ms)
+✔ meal settings keep a planned meal date and custom slot when editing quantity (18.776442ms)
+✔ meal settings keep a planned meal date and custom slot when editing quantity and confirming consumption (14.973665ms)
+✔ one-click consumption preserves the saved snapshot and original date (22.893526ms)
+✔ one-click consumption preserves the saved snapshot and original date with an atomic parent allocation update (38.743173ms)
+✔ one-click consumption resumes an existing meal edit without overwriting its saved draft (12.670629ms)
+✔ quick consumption reports invalid meals and missing or stale parent batches without changing the meal (45.745929ms)
+✔ copy confirmation and already-copied notice name the selected destination date in each locale (30.765532ms)
+✔ reopening a changed meal announces the restored draft in its existing summary and discard restores the saved record (13.179579ms)
+(node:2918076) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ calendar disclosure keeps date navigation and isolates owner/privacy state (374.428337ms)
+✔ server rendering starts collapsed without reading the viewport (17.984963ms)
+✔ scoped sets keep the active editor available and ignore a previous workout read after a newer view (18.515356ms)
+✔ labeled workout settings keep the original handlers and secondary tools stay collapsed (29.587212ms)
+✔ save button still invokes durable batch save and acknowledges after persistence (7.968286ms)
+✔ mobile CSS puts save and Coach in flow without hiding the focused-input launcher (2.165433ms)
+✔ property TRAINREF-01: generated previous-workout arrival orders cannot cross view owner repository privacy or unmount boundaries (19.801324ms)
+✔ property TRAINREF-02: generated calendar selections reset pagination and isolate disclosure identity by owner and privacy (3240.69598ms)
+(node:2918077) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=true (187.550165ms)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: during_training, batch=true (23.296652ms)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=false (19.314737ms)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: during_training, batch=false (19.199248ms)
+✔ failed whole-workout save retains a completed edit and planned input, then retry persists exactly the intended results (38.843208ms)
+✔ untouched incomplete planned prescription does not block saving the four actual sets (34.913174ms)
+✔ newly added input saves as planned with edited existing plans through reload: batch=true (55.953041ms)
+✔ newly added input saves as planned with edited existing plans through reload: batch=false (43.753053ms)
+✔ a new planned row keeps an otherwise fully recorded workout active: batch=true (37.809812ms)
+✔ a new planned row keeps an otherwise fully recorded workout active: batch=false (42.461417ms)
+✔ Record then unrecord survives whole-workout Save and reload without losing values: batch=true (25.809926ms)
+✔ Record then unrecord survives whole-workout Save and reload without losing values: batch=false (25.443687ms)
+✔ Finish reveals its workout while retaining the history date, page and detail mode (11.536418ms)
+✔ save retains an explicit analysis return with its selection and scroll (9.344954ms)
+✔ Undo delete restores a new set with its exact edited fields and Save keeps it through reload (20.12741ms)
+✔ all recorded sets keep Save progress active until explicit Finish: batch=true (57.856217ms)
+✔ all recorded sets keep Save progress active until explicit Finish: batch=false (44.738824ms)
+✔ all recorded sets do not implicitly finish through ordinary Save: batch=true (29.277971ms)
+✔ all recorded sets do not implicitly finish through ordinary Save: batch=false (32.523573ms)
+✔ the last recorded set remains visible for immediate correction while earlier history stays folded (15.166144ms)
+ℹ tests 69
+ℹ suites 0
+ℹ pass 69
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3852.3419
+COMMAND ["npm", "run", "build", "--", "--outDir", "/home/nvidia/ping/productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual"]
+
+> training-atlas@0.5.0 build
+> vite build --config apps/web/vite.config.ts --outDir /home/nvidia/ping/productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual
+
+vite v6.4.5 building for production...
+transforming...
+✓ 1069 modules transformed.
+rendering chunks...
+[plugin vite:reporter] 
+(!) /home/nvidia/ping/training-atlas/apps/web/src/lib/media.ts is dynamically imported by /home/nvidia/ping/training-atlas/apps/web/src/App.tsx but also statically imported by /home/nvidia/ping/training-atlas/apps/web/src/App.tsx, /home/nvidia/ping/training-atlas/apps/web/src/components/BackupBundles.tsx, /home/nvidia/ping/training-atlas/apps/web/src/components/CoachVideoEvidence.tsx, /home/nvidia/ping/training-atlas/apps/web/src/components/ExerciseThumbnail.tsx, /home/nvidia/ping/training-atlas/apps/web/src/components/GoogleDriveBackup.tsx, /home/nvidia/ping/training-atlas/apps/web/src/components/MediaAttachments.tsx, /home/nvidia/ping/training-atlas/apps/web/src/components/TechniqueReview.tsx, /home/nvidia/ping/training-atlas/apps/web/src/components/TrainingRecordButton.tsx, /home/nvidia/ping/training-atlas/apps/web/src/components/VideoEditor.tsx, /home/nvidia/ping/training-atlas/apps/web/src/components/VideoRecorder.tsx, /home/nvidia/ping/training-atlas/apps/web/src/lib/video-local.ts, /home/nvidia/ping/training-atlas/apps/web/src/pages/Coach.tsx, /home/nvidia/ping/training-atlas/apps/web/src/pages/Nutrition.tsx, /home/nvidia/ping/training-atlas/apps/web/src/pages/Reports.tsx, /home/nvidia/ping/training-atlas/apps/web/src/pages/Training.tsx, dynamic import will not move module into another chunk.
+
+computing gzip size...
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/index.html                                       0.71 kB │ gzip:   0.45 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/wellness-B_HKoKDa.js                    523.98 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/HealthDeviceStatus-C4KQoaMc.css           0.45 kB │ gzip:   0.24 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/ExerciseThumbnail-DIN-_7aO.css            0.64 kB │ gzip:   0.34 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/RecoveryQuality-CgbvM7As.css              0.73 kB │ gzip:   0.33 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/PhysiologyProfileForm-vc7-xxXr.css        0.86 kB │ gzip:   0.40 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/AdaptiveReview-CHduB1tz.css               0.88 kB │ gzip:   0.37 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/SavedAnalysisChart-DKyC6mjI.css           1.27 kB │ gzip:   0.51 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/CoachFollowUps-BodCsHML.css               1.48 kB │ gzip:   0.60 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Nutrition-DC-YoPmk.css                    1.55 kB │ gzip:   0.53 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/WorkoutRecovery-CYsRE9RY.css              1.67 kB │ gzip:   0.57 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/CoachBookmarkForm-BlfdfNgx.css            1.90 kB │ gzip:   0.64 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/ActionMenu-dErGOSDv.css                   1.93 kB │ gzip:   0.72 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/TrainingReview-kbEmExYp.css               2.38 kB │ gzip:   0.83 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Wellness-DbGrZz3Z.css                     2.69 kB │ gzip:   0.80 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Bookmarks-rQDC8tU3.css                    2.71 kB │ gzip:   0.92 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/TrainingProgram-DaVAvpF4.css              2.97 kB │ gzip:   0.91 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/BodyJournalForm-CxKUC7E0.css              3.26 kB │ gzip:   0.98 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/CycleAnalysis-CEnGDeJR.css                3.86 kB │ gzip:   1.09 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/ExerciseInsights-OUvmPcEW.css             3.93 kB │ gzip:   1.13 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Supplements-CJkfu2X5.css                  4.12 kB │ gzip:   1.15 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/VideoAnnotationPlayer-CFNfGJOJ.css        4.28 kB │ gzip:   1.22 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/ExerciseAnalysis-BM8-QI0g.css             4.58 kB │ gzip:   1.27 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/AthleteProgress-CxrlSaZj.css              4.79 kB │ gzip:   1.33 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Reports-B80fH2Yf.css                      5.29 kB │ gzip:   1.49 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/PlanSchedule--YJ3ZQXb.css                 5.40 kB │ gzip:   1.44 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/WellnessCharts-DVchAE8k.css               5.49 kB │ gzip:   1.63 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/ExerciseInsights-BpLFwj99.css             6.67 kB │ gzip:   1.70 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/TechniqueReview-BZy7_rfU.css              6.82 kB │ gzip:   1.75 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/video-local-BhBhLJQ9.css                  7.64 kB │ gzip:   2.04 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Chart-CzPU5C9E.css                        9.82 kB │ gzip:   2.43 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Body-DEiD54eq.css                        11.71 kB │ gzip:   2.71 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Journal-BI9BOLfE.css                     12.45 kB │ gzip:   2.63 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/HealthPeriod-CO5niH0Y.css                12.55 kB │ gzip:   2.74 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Coach-CFSDMUP1.css                       15.20 kB │ gzip:   3.36 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Plans-CgY3L3M2.css                       17.13 kB │ gzip:   3.28 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Nutrition-DHpvJAvg.css                   17.14 kB │ gzip:   3.59 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Settings-DgxwydGs.css                    18.36 kB │ gzip:   3.69 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Body-m5rHI6F-.css                        30.06 kB │ gzip:   5.66 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Wellness-GI2xCK6X.css                    31.36 kB │ gzip:   6.01 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Overview-D3FBJh5y.css                    34.57 kB │ gzip:   6.17 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Training-D1yG9tHY.css                    58.25 kB │ gzip:  10.23 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/index-BpdRhaJG.css                       72.31 kB │ gzip:  14.15 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/set-tags-CGqiS3iS.js                      0.34 kB │ gzip:   0.26 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/RecoveryQuality-CS56EpnZ.js               0.40 kB │ gzip:   0.31 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/ActionMenu-DAl1PqkD.js                    0.75 kB │ gzip:   0.44 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/watch-coverage-C16IF0q4.js                1.36 kB │ gzip:   0.70 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/chart-viewport-DBXL12sQ.js                1.72 kB │ gzip:   0.85 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/scoped-records-BdgEmcyv.js                1.80 kB │ gzip:   0.85 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/RecordDetails-39lEFzAg.js                 2.31 kB │ gzip:   1.02 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/analysis-reading-B7mX32my.js              2.35 kB │ gzip:   1.36 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/strength-view-DeC7TkK9.js                 2.40 kB │ gzip:   1.27 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/body-questions-DeVIT_qn.js                2.60 kB │ gzip:   1.32 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/video-local-Syp2xoT5.js                   2.76 kB │ gzip:   1.47 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/nutrition-analysis-k919aufH.js            3.09 kB │ gzip:   1.77 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/NativeOverview-BvKWSeQy.js                3.49 kB │ gzip:   1.80 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/analysis-source-export-DQstdXgW.js        3.56 kB │ gzip:   1.83 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/StrengthControls-CmTpYtGI.js              3.57 kB │ gzip:   1.71 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/ExerciseThumbnail-ve_5H523.js             3.74 kB │ gzip:   1.80 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/workout-recovery-Cf4PRxT_.js              3.88 kB │ gzip:   2.14 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/SourceReferences-CjP3hsJY.js              3.98 kB │ gzip:   1.73 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/PhysiologyProfileForm-DMGXpPrx.js         4.32 kB │ gzip:   2.06 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/exercise-analysis-DHaNMwIi.js             4.63 kB │ gzip:   1.95 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/TrainingReview-TVnIK21Z.js                4.65 kB │ gzip:   1.75 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/watch-training-CgwHUDP9.js                4.67 kB │ gzip:   2.15 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/TrendPeriodMarks-D0Gh_wr6.js              4.95 kB │ gzip:   2.30 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/training-review-HHNIsUtj.js               5.09 kB │ gzip:   2.10 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/NutritionAnalysisBreakdown-D3ZUNT8R.js    5.22 kB │ gzip:   2.05 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/HealthPeriod-DNzQsrYY.js                  5.66 kB │ gzip:   2.29 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/VideoRecorder-DZKv5HUH.js                 5.85 kB │ gzip:   2.82 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/nutrition-Dad15vIa.js                     5.92 kB │ gzip:   2.71 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/BodyQuestions-BpPPYE6g.js                 6.10 kB │ gzip:   2.44 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/CoachBookmarkForm-P9zEt2Ip.js             6.67 kB │ gzip:   2.93 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/exercise-catalog-DTa7csUM.js              6.94 kB │ gzip:   2.46 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/SamsungSleepConnection-Cq7vWTSe.js        7.15 kB │ gzip:   3.16 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Body-BKgUDhgk.js                          7.29 kB │ gzip:   2.81 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/HealthDeviceStatus-BgiJfV6U.js            7.32 kB │ gzip:   3.25 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/ShareContent-DEvZeaH6.js                  8.17 kB │ gzip:   3.51 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Bookmarks-BmJVCKJt.js                     8.39 kB │ gzip:   3.27 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/ExerciseAnalysis-Jru2dCXT.js              9.39 kB │ gzip:   3.41 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/AdaptivePrescription-Dj6EXuav.js          9.43 kB │ gzip:   4.23 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/chart-options-BJL6FUzx.js                10.91 kB │ gzip:   5.06 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/NutritionFields-CHbpQfhZ.js              11.25 kB │ gzip:   4.29 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/StrengthChart-BniPfwmi.js                11.54 kB │ gzip:   4.61 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/AdaptiveReview-CYG0xDUz.js               12.15 kB │ gzip:   5.24 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Overview-DywrC-tF.js                     13.05 kB │ gzip:   5.30 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/ja-pack-s2iyuDw2.js                      13.25 kB │ gzip:   5.75 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/athlete-goals-DBMg5UMw.js                13.75 kB │ gzip:   5.37 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Memory-D26MWZ-f.js                       13.97 kB │ gzip:   5.03 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/WellnessCharts-DNBbxR9J.js               14.26 kB │ gzip:   6.08 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/presentation-BcUgDdaV.js                 14.53 kB │ gzip:   7.00 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/AthleteProgress-DqeAQjKX.js              15.23 kB │ gzip:   5.32 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/MediaAttachments-ClNqha6g.js             15.40 kB │ gzip:   6.25 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/DailyHealthDetail-SisukOhJ.js            15.45 kB │ gzip:   5.84 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/document-export-BNmLaOmU.js              17.22 kB │ gzip:   7.58 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/HealthImport-B0zoo0OO.js                 18.09 kB │ gzip:   6.60 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/VideoAnnotationPlayer-BjeeFCG_.js        19.02 kB │ gzip:   7.39 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/CycleAnalysis-B4LYaWuO.js                19.80 kB │ gzip:   7.05 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/MiniChart-B3erl4Kp.js                    19.81 kB │ gzip:   7.28 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/BodyJournalForm-BwZlancZ.js              21.57 kB │ gzip:   8.07 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Reports-CZS8KodV.js                      21.96 kB │ gzip:   8.21 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/ExerciseInsights-BP25HVKI.js             23.07 kB │ gzip:   8.38 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/TechniqueReview-CmQcRXqT.js              24.28 kB │ gzip:   8.61 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/CoachFollowUps-Cn1te_jf.js               24.87 kB │ gzip:   9.19 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/VideoEditor-CCa80jjV.js                  26.57 kB │ gzip:   9.77 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/PlanSchedule-BJ-z3C5L.js                 29.80 kB │ gzip:   9.98 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Overview-zbMx8JpS.js                     32.51 kB │ gzip:  11.36 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/TrainingProgram-CDN6QJN2.js              33.82 kB │ gzip:  11.48 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Supplements-BQUmrlHX.js                  36.50 kB │ gzip:  10.77 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/SavedAnalysisChart-47rClpNA.js           40.19 kB │ gzip:  12.39 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Journal-BSUvbybJ.js                      46.15 kB │ gzip:  14.45 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Wellness-Ccnp12rv.js                     54.19 kB │ gzip:  17.27 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Insights-hj4Tugqb.js                     54.89 kB │ gzip:  17.20 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Plans-Bf5aHBQb.js                        61.56 kB │ gzip:  19.95 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Body-C09hBDcs.js                         80.06 kB │ gzip:  25.45 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/exercises-THZhwpvF.js                    85.48 kB │ gzip:  12.26 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/en-pack-CRVB71G6.js                      99.34 kB │ gzip:  34.72 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Nutrition-B3D66vFx.js                   109.14 kB │ gzip:  34.14 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Coach-BaVCPG9x.js                       115.83 kB │ gzip:  36.53 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Settings-C5WyXQ6d.js                    183.70 kB │ gzip:  59.12 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/Training--hbGP3jb.js                    196.64 kB │ gzip:  61.37 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/coverage-LDB8kb0a.js                    262.69 kB │ gzip:  80.03 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/exercise-names-D1U4_eXk.js              301.76 kB │ gzip:  48.91 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/charts-DiB4CgS6.js                      586.95 kB │ gzip: 198.84 kB
+../../../productive-ui/.artifacts/atlas-refinement-44/dist-integrated-actual/assets/index-DMdNqv0r.js                       688.78 kB │ gzip: 227.55 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.72s

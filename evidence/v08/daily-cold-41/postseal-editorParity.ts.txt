@@ -1,0 +1,56 @@
+45: }
+46: 
+47: // A single-dollar opener must not be the second dollar of a double-dollar
+48: // formula. Keep currency prose and escaped delimiters as ordinary text.
+49: function mathSuffix(text: string) {
+50:   const double = /(?<![\\$])\$\$([^$\n]+)\$\$$/.exec(text);
+51:   if (double) return { raw: double[0], formula: double[1] };
+52:   const single = /(?<![\\$])\$(?![\s$])([^$\n]+?)(?<![\s\\])\$$/.exec(text);
+53:   return single ? { raw: single[0], formula: single[1] } : null;
+54: }
+55: function normalizeMath(formula: string) {
+56:   return formula.replace(/^\/frac(?=\{)/, "\\frac").replace(/\\fracr(?=\{)/g, "\\frac");
+57: }
+58: function mathNode(view: any, formula: string) {
+59:   return view.state.schema.nodes.inlineMath.create({ formula: normalizeMath(formula) });
+60: }
+61: export function pasteMath(editor: any, event: ClipboardEvent) {
+62:   const view = editor.prosemirrorView;
+63:   const text = event.clipboardData?.getData("text/plain");
+64:   if (!text || event.clipboardData?.getData("text/html") || event.clipboardData?.getData("blocknote/html") || view.state.selection.$from.parent.type.spec.code) return false;
+65:   const math = mathSuffix(text);
+66:   if (!math || math.raw !== text || !view.state.schema.nodes.inlineMath) return false;
+67:   view.dispatch(view.state.tr.replaceSelectionWith(mathNode(view, math.formula)).scrollIntoView());
+68:   return true;
+69: }
+70: function openAdjacentMath(view: any, event: KeyboardEvent) {
+71:   if (!["ArrowLeft", "ArrowRight"].includes(event.key) || event.shiftKey || event.ctrlKey || event.metaKey || event.altKey) return false;
+72:   const selection = view.state.selection, left = event.key === "ArrowLeft";
+73:   let position: number;
+74:   if (selection instanceof NodeSelection && selection.node.type.name === "inlineMath") {
+75:     position = selection.from;
+76:   } else {
+77:     if (!selection.empty || !(selection instanceof TextSelection)) return false;
+78:     const { $from } = selection;
+79:     const node = left ? $from.nodeBefore : $from.nodeAfter;
+80:     if (node?.type.name !== "inlineMath") return false;
+81:     position = left ? $from.pos - node.nodeSize : $from.pos;
+82:   }
+83:   const dom = view.nodeDOM(position);
+84:   const target = dom instanceof Element ? (dom.matches(".kanso-inline-math") ? dom : dom.querySelector(".kanso-inline-math")) : null;
+85:   if (!target) return false;
+86:   target.dispatchEvent(new CustomEvent("kanso:edit-math", { detail: left ? "end" : "start" }));
+87:   event.preventDefault();
+88:   event.stopImmediatePropagation();
+89:   return true;
+90: }
+91: 
+92: // Input rules run before the supplied block rules, preserving toggle headings.
+93: export const notionInputRules = createExtension({
+94:   key: "kanso-notion-input",
+95:   runsBefore: ["heading-shortcuts", "quote-block-shortcuts", "toggle-list-item-shortcuts", "numbered-list-item-shortcuts"],
+96:   inputRules: [
+97:     { find: /^```$/, replace: ({ editor }: any) => {
+98:       fenceDrafts.set(editor, editor.getTextCursorPosition().block.id);
+99:       return { type: "codeBlock", props: { language: "text" }, content: [] };
+100:     } },

@@ -1,6 +1,44 @@
 # v0.8 review and iteration record
 
-## Latest frozen observations: ordinary39; daily38; native38
+## Latest independent UI observations
+
+| Frozen input | Score | Daily adoption | World-class |
+| --- | ---: | --- | --- |
+| [Coffee19](ordinary-cold-46/phase1-verdict-sealed.json) | 89/100 | Conditional | Conditional |
+| [Pottery14](ordinary-cold-46/phase1-verdict-sealed.json) | 92/100 | Yes | Yes |
+| [Stillwork35](ordinary-cold-46/phase1-verdict-sealed.json) | 87/100 | Yes | No |
+| [MANRI refinement2](ordinary-cold-46/phase1-verdict-sealed.json) | 91/100 | Conditional | Conditional |
+| [Kanso integrated42](daily-cold-45/kanso-ui-verdict-sealed.md) | 86/100 | Yes | No |
+
+These UI judgments were sealed before the reviewers read the skill or earlier reviews. Ordinary46's later independent Coffee20 replay preserves all19 native fields, middle-text editing, complete browser restart and fresh native transfer; only the export timestamp changes. Its original Coffee19 score remains89. Atlas's daily45 task and the reviewers' package-level comparisons are recorded separately after completion.
+
+The current deductions direct the next work: Kanso's rich-paste leading empty paragraph, literal clipboard representation, enlarged sidebar and native-card reading; MANRI's offline reload; and Stillwork's first-look composition. Their frozen inputs and original judgments stay unchanged.
+
+## Preceding sealed observations: ordinary42; daily41; native38
+
+| Product and version operated | Original score | Daily adoption | World-class in the operated task |
+| --- | ---: | --- | --- |
+| [Coffee18](ordinary-brand-cold-42/ui-verdict-sealed.md) | 95/100 | Yes | Yes |
+| [Pottery13](ordinary-brand-cold-42/ui-verdict-sealed.md) | 97/100 | Yes | Yes |
+| [Stillwork34](ordinary-brand-cold-42/ui-verdict-sealed.md) | 82/100 | No | No |
+| [MANRI first handoff](ordinary-brand-cold-42/ui-verdict-sealed.md) | 89/100 | Yes | Conditional |
+| [Training Atlas40](daily-cold-41/review.md) | 93.5/100 | Yes | Yes |
+| [Kanso40](daily-cold-41/review.md) | 89.5/100 | Yes | No |
+| [Afterlight](https://github.com/susuky/productive-ui/blob/f0bac20985dd36b1994e7db45f9a5cafca05e3ea/docs/reviews/v08/native-cold-38/SEALED-VERDICT.md) | 92/100 | Yes | Yes |
+
+Both new reviewers sealed direct UI judgments before reading skill, implementation reports or prior scores. Original full inputs, attempts and every deduction remain attached to those frozen versions. [Ordinary42's nine-repository matrix](ordinary-brand-cold-42/skill-assessment.md) concludes Conditional for novice world-class output, No for replacing every listed specialist, and Conditional for autonomous improvement.
+
+### Implemented after those judgments
+
+- [Workspace35](workspace-refinement-43/REPORT.md) restores first document creation from empty storage; the required gate passes24/24, and the published first-use journey retains the complete original document.
+- [Ordinary44](ordinary-refinement-44/REPORT.md) preserves complete Coffee/Pottery/MANRI records through actual native transfer and full browser restart. Its standalone replay passes50/50. [MANRI v2](ordinary-refinement-44/photo-final-v2/DELTA.md) passes32/32; its390px/2× first inquiry control moves909.59→679.80px after repeated context is removed.
+- [Atlas44](atlas-refinement-44/REPORT.md) exposes common meal fields, preserves immediate set correction and improves the short enlarged form. Actual source integration passes73/73 focused tests, typecheck and build; the updated frontend is deployed with the original running backend and data retained.
+- [Kanso42](kanso-refinement-42/implementation-report.md) preserves original literal input through paste/copy/reload/native transfer. The actual four-file merge retains concurrent source changes and is deployed.
+- [Afterlight40](native-refinement-40/README.md) has successful matched native CI runs:129 complete-record observations,86 identity checks and6 whole-document continuity checks per run. Maximum accessibility-size writing space grows263.33→449pt. Original92/100 remains unchanged; the paragraph-spacing hypothesis was refuted and is retained explicitly.
+- [Current real-product catalogue](../../cases/index.html):385 paired views. Original reviews and all older captures remain available.
+- Fresh daily45 and ordinary46 independently operate the subsequent frozen applications. Their conclusions will be added only after their own UI seals.
+
+## Earlier frozen observations: ordinary39; daily38; native38
 
 | Product and version operated | Original score | Daily adoption | World-class in the operated task |
 | --- | ---: | --- | --- |
