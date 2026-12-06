@@ -55,6 +55,7 @@ curl --retry 15 --retry-connrefused --retry-delay 1 --max-time 2 --retry-max-tim
 set +e
 xcodebuild test-without-building -project "$SOURCE/project/Afterlight.xcodeproj" -scheme Afterlight -destination "platform=iOS Simulator,id=$SIM" -derivedDataPath "$BUILD" -parallel-testing-enabled NO "-only-testing:${AFTERLIGHT_REVIEW_TEST_SELECTOR:-AfterlightUITests/ReviewerUITests}" -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 1200 -resultBundlePath "$OUT/Review.xcresult" CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=YES > "$OUT/test.log" 2>&1
 RESULT=$?
+tail -n 100 "$OUT/test.log"
 set -e
 printf '%s\n' "$RESULT" > "$OUT/test-exit-code.txt"
 xcrun xcresulttool export attachments --path "$OUT/Review.xcresult" --output-path "$OUT/attachments" > "$OUT/attachment-export.log" 2>&1 || true
