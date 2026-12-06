@@ -1,0 +1,27 @@
+{"df_h": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  3.6T  2.6T  850G  76% /\n", "usage_percent": 76, "checks": [{"name": "typecheck", "exitCode": 0, "seconds": 23.096}, {"name": "build", "exitCode": 1, "seconds": 0.182}], "passed": false, "dist": "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-120/dist-candidate"}
+Traceback (most recent call last):
+  File "/home/nvidia/ping/productive-ui/docs/reviews/v08/atlas-evolution-120/build-candidate.py", line 24, in <module>
+    assert report['passed'],(E/'candidate-build.log').read_text()[-8000:]
+           ~~~~~~^^^^^^^^^^
+AssertionError: node:fs:2776
+      const stats = binding.lstat(base, true, undefined, true /* throwIfNoEntry */);
+                            ^
+
+Error: ENOENT: no such file or directory, lstat '/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-120/source/docs'
+    at realpathSync (node:fs:2776:29)
+    at prepareThirdPartyNotices (file:///home/nvidia/ping/training-atlas/node_modules/.vite-temp/vite.config.ts.timestamp-1796594138973-b726422b6ec54.mjs:13:18)
+    at configResolved (file:///home/nvidia/ping/training-atlas/node_modules/.vite-temp/vite.config.ts.timestamp-1796594138973-b726422b6ec54.mjs:126:18)
+    at file:///home/nvidia/ping/training-atlas/node_modules/vite/dist/node/chunks/dep-CkSfqg8D.js:49448:67
+    at Array.map (<anonymous>)
+    at resolveConfig (file:///home/nvidia/ping/training-atlas/node_modules/vite/dist/node/chunks/dep-CkSfqg8D.js:49448:53)
+    at async createBuilder (file:///home/nvidia/ping/training-atlas/node_modules/vite/dist/node/chunks/dep-CkSfqg8D.js:47054:18)
+    at async build (file:///home/nvidia/ping/training-atlas/node_modules/vite/dist/node/chunks/dep-CkSfqg8D.js:46328:19)
+    at async file:///home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-120/source/[eval1]:1:28 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'lstat',
+  path: '/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-120/source/docs'
+}
+
+Node.js v24.15.0
+

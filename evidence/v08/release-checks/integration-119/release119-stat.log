@@ -1,0 +1,1033 @@
+ README.md                                          |    10 +-
+ README.zh-TW.md                                    |    10 +-
+ docs/cases/index.html                              |    19 +-
+ docs/cases/product-checks.json                     |   128 +-
+ docs/cases/product-data.js                         |   154 +-
+ .../products/atlas/v08/iteration-112/01-after.png  |   Bin 0 -> 107075 bytes
+ .../products/atlas/v08/iteration-112/01-before.png |   Bin 0 -> 98813 bytes
+ .../products/atlas/v08/iteration-112/02-after.png  |   Bin 0 -> 111361 bytes
+ .../products/atlas/v08/iteration-112/02-before.png |   Bin 0 -> 97763 bytes
+ .../products/atlas/v08/iteration-112/README.md     |     7 +
+ .../products/kanso/v08/iteration-113/01-after.png  |   Bin 0 -> 119176 bytes
+ .../products/kanso/v08/iteration-113/01-before.png |   Bin 0 -> 113609 bytes
+ .../products/kanso/v08/iteration-113/02-after.png  |   Bin 0 -> 61167 bytes
+ .../products/kanso/v08/iteration-113/02-before.png |   Bin 0 -> 61170 bytes
+ .../products/kanso/v08/iteration-113/03-after.png  |   Bin 0 -> 142709 bytes
+ .../products/kanso/v08/iteration-113/03-before.png |   Bin 0 -> 136776 bytes
+ .../products/kanso/v08/iteration-113/04-after.png  |   Bin 0 -> 62327 bytes
+ .../products/kanso/v08/iteration-113/04-before.png |   Bin 0 -> 62557 bytes
+ .../products/kanso/v08/iteration-113/README.md     |     7 +
+ docs/compare/index.html                            |     4 +-
+ docs/demo/demo.js                                  |     6 +-
+ docs/demo/evolution.css                            |    18 +
+ docs/demo/index.html                               |     4 +-
+ docs/demo/sw.js                                    |     4 +-
+ docs/reviews/v08/README.md                         |    20 +-
+ .../v08/atlas-cold-115/compare-native-backups.py   |    61 +
+ docs/reviews/v08/atlas-cold-115/freeze-phase1.py   |    98 +
+ .../v08/atlas-cold-115/layout-measurement.py       |    27 +
+ docs/reviews/v08/atlas-cold-115/phase1-frozen.json |   399 +
+ docs/reviews/v08/atlas-cold-115/phase1.md          |   183 +
+ .../v08/atlas-cold-115/preregistration.json        |    66 +
+ docs/reviews/v08/atlas-cold-115/preregistration.md |    68 +
+ .../v08/atlas-cold-115/start-thin-runtime.py       |    16 +
+ docs/reviews/v08/atlas-cold-115/ui_driver.py       |    40 +
+ .../reviews/v08/atlas-evolution-112/INTEGRATION.md |    45 +
+ docs/reviews/v08/atlas-evolution-112/README.md     |   178 +
+ .../v08/atlas-evolution-112/apply-candidate.py     |   122 +
+ .../v08/atlas-evolution-112/build-candidate.py     |    27 +
+ .../v08/atlas-evolution-112/collect-results.py     |    62 +
+ .../v08/atlas-evolution-112/compare-native.py      |    96 +
+ docs/reviews/v08/atlas-evolution-112/manifest.json |    40 +
+ docs/reviews/v08/atlas-evolution-112/results.json  |   397 +
+ .../atlas-evolution-112/root-actual-source.patch   |   219 +
+ .../reviews/v08/atlas-evolution-112/root-deploy.py |    64 +
+ .../atlas-evolution-112/root-integrate-build.py    |    60 +
+ docs/reviews/v08/atlas-evolution-112/source.patch  |   219 +
+ docs/reviews/v08/atlas-evolution-112/ui-probes.py  |    60 +
+ docs/reviews/v08/atlas-evolution-112/ui-worker.py  |    57 +
+ .../reviews/v08/kanso-evolution-113/INTEGRATION.md |    40 +
+ docs/reviews/v08/kanso-evolution-113/README.md     |     5 +
+ .../v08/kanso-evolution-113/changed-manifest.json  |    62 +
+ docs/reviews/v08/kanso-evolution-113/cold-entry.md |    22 +
+ .../v08/kanso-evolution-113/observations-frozen.md |    24 +
+ docs/reviews/v08/kanso-evolution-113/replay.md     |   146 +
+ docs/reviews/v08/kanso-evolution-113/report.md     |   104 +
+ .../kanso-evolution-113/root-actual-source.patch   |   211 +
+ .../reviews/v08/kanso-evolution-113/root-deploy.py |    52 +
+ .../kanso-evolution-113/root-integrate-build.py    |    45 +
+ docs/reviews/v08/kanso-evolution-113/source.patch  |   211 +
+ .../v08/ordinary-cold-111/phase1-frozen.json       |   379 +
+ docs/reviews/v08/ordinary-cold-111/phase1.md       |   165 +
+ .../ordinary-cold-111/preregistered-rubric.json    |    75 +
+ .../ordinary-evolution-116/evidence-manifest.json  |  1216 ++
+ .../reviews/v08/ordinary-evolution-116/frozen.json |    85 +
+ .../v08/ordinary-evolution-116/manifest.json       |   278 +
+ docs/reviews/v08/ordinary-evolution-116/replay.py  |    24 +
+ docs/reviews/v08/ordinary-evolution-116/report.md  |   143 +
+ .../ordinary-evolution-116/source-manifest.json    |   162 +
+ .../v08/ordinary-evolution-116/successors.patch    |   309 +
+ .../v08/release-checks/integration-119/README.md   |    64 +
+ .../integration-119/canonical/common116.py         |    56 +
+ .../integration-119/canonical/replay116.py         |   106 +
+ .../integration-119/complete-ai114.py              |    88 +
+ .../integrate-ordinary116-first-attempt.py         |    82 +
+ .../integration-119/integrate-ordinary116.py       |    84 +
+ .../integration-119/observe-gallery-followup.py    |    29 +
+ .../integration-119/observe-gallery.py             |    29 +
+ .../integration-119/ordinary116-canonical.patch    |   253 +
+ .../integration-119/package-bookshop8.py           |    59 +
+ .../integration-119/prepare-ai-publication114.py   |    19 +
+ .../integration-119/prepare-native116.py           |    27 +
+ .../integration-119/publication119.patch           |   400 +
+ .../integration-119/publish-ai114.py               |    20 +
+ .../integration-119/select-release119.py           |    58 +
+ .../integration-119/static-case-render.json        |    20 +
+ .../integration-119/update-publication.py          |   139 +
+ docs/studies/plain-brief-bookshop/index.html       |    12 +-
+ .../packages/bookshop-refinement-8-offline.zip     |   Bin 0 -> 565785 bytes
+ .../plain-brief-bookshop/refinement-8/app.js       |   360 +
+ .../refinement-8/evolution.css                     |   130 +
+ .../plain-brief-bookshop/refinement-8/index.html   |    33 +
+ .../refinement-8/owner-config.js                   |     7 +
+ .../plain-brief-bookshop/refinement-8/sw.js        |     5 +
+ docs/studies/plain-brief-photography/app.js        |    32 +-
+ docs/studies/plain-brief-photography/evolution.css |    11 +
+ docs/studies/plain-brief-photography/index.html    |     8 +-
+ .../plain-brief-photography/refinement-11/app.js   |   305 +
+ .../refinement-11/credits.html                     |     1 +
+ .../refinement-11/evolution.css                    |   132 +
+ .../refinement-11/index.html                       |    70 +
+ .../refinement-11/offline.js                       |     6 +
+ .../refinement-11/owner-config.js                  |     6 +
+ .../plain-brief-photography/refinement-11/sw.js    |     5 +
+ docs/studies/plain-brief-photography/sw.js         |     4 +-
+ docs/studies/stillwork/refinement-45/demo/demo.js  |   878 +
+ .../stillwork/refinement-45/demo/evolution.css     |   273 +
+ .../stillwork/refinement-45/demo/index.html        |    57 +
+ docs/studies/stillwork/refinement-45/demo/sw.js    |     5 +
+ docs/work/assets/atlas112.png                      |   Bin 0 -> 107075 bytes
+ docs/work/assets/bookshop8.jpg                     |   Bin 0 -> 71171 bytes
+ docs/work/assets/kanso113-writing.png              |   Bin 0 -> 312485 bytes
+ docs/work/assets/manri11.jpg                       |   Bin 0 -> 82976 bytes
+ docs/work/assets/stillwork45.jpg                   |   Bin 0 -> 33651 bytes
+ docs/work/index.html                               |    12 +-
+ docs/work/preview.jpg                              |   Bin 197023 -> 247934 bytes
+ evidence/v08/atlas-cold-115/001-first-view.png     |   Bin 0 -> 27692 bytes
+ .../v08/atlas-cold-115/002-ready-before-auth.png   |   Bin 0 -> 16692 bytes
+ evidence/v08/atlas-cold-115/003-empty-home.png     |   Bin 0 -> 38284 bytes
+ evidence/v08/atlas-cold-115/004-start-training.png |   Bin 0 -> 101556 bytes
+ evidence/v08/atlas-cold-115/004-start-training.txt |    12 +
+ evidence/v08/atlas-cold-115/006-create-dialog.png  |   Bin 0 -> 94318 bytes
+ evidence/v08/atlas-cold-115/006-create-dialog.txt  |    86 +
+ .../v08/atlas-cold-115/007-session-A-created.png   |   Bin 0 -> 101423 bytes
+ .../v08/atlas-cold-115/007-session-A-created.txt   |    86 +
+ .../v08/atlas-cold-115/008-session-A-ready.png     |   Bin 0 -> 46454 bytes
+ .../v08/atlas-cold-115/008-session-A-ready.txt     |    17 +
+ .../v08/atlas-cold-115/009-exercise-search.png     |   Bin 0 -> 109171 bytes
+ .../v08/atlas-cold-115/009-exercise-search.txt     |   103 +
+ evidence/v08/atlas-cold-115/010-squat-added.png    |   Bin 0 -> 58950 bytes
+ evidence/v08/atlas-cold-115/010-squat-added.txt    |    26 +
+ .../v08/atlas-cold-115/011-first-set-editor.png    |   Bin 0 -> 66599 bytes
+ .../v08/atlas-cold-115/011-first-set-editor.txt    |    57 +
+ .../v08/atlas-cold-115/012-squat-three-sets.png    |   Bin 0 -> 75636 bytes
+ .../v08/atlas-cold-115/012-squat-three-sets.txt    |    87 +
+ evidence/v08/atlas-cold-115/014-current-state.png  |   Bin 0 -> 85223 bytes
+ evidence/v08/atlas-cold-115/014-current-state.txt  |    69 +
+ evidence/v08/atlas-cold-115/016-notes-editor.png   |   Bin 0 -> 178122 bytes
+ evidence/v08/atlas-cold-115/016-notes-editor.txt   |   104 +
+ .../v08/atlas-cold-115/017-note-middle-redo.png    |   Bin 0 -> 264751 bytes
+ .../v08/atlas-cold-115/017-note-middle-redo.txt    |   104 +
+ .../v08/atlas-cold-115/018-note-saved-reopened.png |   Bin 0 -> 365334 bytes
+ .../v08/atlas-cold-115/018-note-saved-reopened.txt |   104 +
+ .../atlas-cold-115/019-after-complete-click.png    |   Bin 0 -> 100594 bytes
+ .../atlas-cold-115/019-after-complete-click.txt    |    36 +
+ .../020-completed-session-reopened.png             |   Bin 0 -> 111705 bytes
+ .../020-completed-session-reopened.txt             |   179 +
+ evidence/v08/atlas-cold-115/021-session-menu.png   |   Bin 0 -> 99328 bytes
+ evidence/v08/atlas-cold-115/021-session-menu.txt   |   189 +
+ .../v08/atlas-cold-115/022-template-create.png     |   Bin 0 -> 91482 bytes
+ .../v08/atlas-cold-115/022-template-create.txt     |   231 +
+ .../v08/atlas-cold-115/023-template-available.png  |   Bin 0 -> 106164 bytes
+ .../v08/atlas-cold-115/023-template-available.txt  |    94 +
+ .../atlas-cold-115/024-session-B-from-template.png |   Bin 0 -> 108515 bytes
+ .../atlas-cold-115/024-session-B-from-template.txt |   183 +
+ .../025-previous-session-visible.png               |   Bin 0 -> 109104 bytes
+ .../025-previous-session-visible.txt               |   183 +
+ .../atlas-cold-115/026-two-completed-sessions.png  |   Bin 0 -> 102967 bytes
+ .../atlas-cold-115/026-two-completed-sessions.txt  |    83 +
+ evidence/v08/atlas-cold-115/027-data-settings.png  |   Bin 0 -> 28880 bytes
+ evidence/v08/atlas-cold-115/027-data-settings.txt  |   179 +
+ .../atlas-cold-115/028-backup-settings-ready.png   |   Bin 0 -> 100911 bytes
+ .../atlas-cold-115/028-backup-settings-ready.txt   |    35 +
+ .../atlas-cold-115/029-backup-create-pending.png   |   Bin 0 -> 101378 bytes
+ .../atlas-cold-115/029-backup-create-pending.txt   |    38 +
+ .../v08/atlas-cold-115/030-backup-completed.png    |   Bin 0 -> 105587 bytes
+ .../v08/atlas-cold-115/030-backup-completed.txt    |    39 +
+ .../v08/atlas-cold-115/031-backup-downloaded.png   |   Bin 0 -> 105629 bytes
+ .../v08/atlas-cold-115/031-backup-downloaded.txt   |    39 +
+ .../v08/atlas-cold-115/032-fresh-import-blank.png  |   Bin 0 -> 73501 bytes
+ .../v08/atlas-cold-115/032-fresh-import-blank.txt  |    68 +
+ .../atlas-cold-115/033-import-file-selected.png    |   Bin 0 -> 116192 bytes
+ evidence/v08/atlas-cold-115/034-import-pending.png |   Bin 0 -> 113225 bytes
+ evidence/v08/atlas-cold-115/034-import-pending.txt |    49 +
+ .../035-import-completion-observed.png             |   Bin 0 -> 106749 bytes
+ .../035-import-completion-observed.txt             |    43 +
+ .../atlas-cold-115/036-import-reexport-ready.png   |   Bin 0 -> 109072 bytes
+ .../atlas-cold-115/036-import-reexport-ready.txt   |    47 +
+ .../atlas-cold-115/037-import-sessionA-note.png    |   Bin 0 -> 325877 bytes
+ .../atlas-cold-115/037-import-sessionB-note.png    |   Bin 0 -> 327770 bytes
+ .../atlas-cold-115/038-320-2x-rpe-reachable.png    |   Bin 0 -> 36504 bytes
+ .../v08/atlas-cold-115/039-320-2x-note-end.png     |   Bin 0 -> 92481 bytes
+ .../atlas-cold-115/040-offline-cold-session-A.png  |   Bin 0 -> 111960 bytes
+ .../atlas-cold-115/041-offline-sessionA-sets.png   |   Bin 0 -> 98993 bytes
+ .../atlas-cold-115/041-offline-sessionB-sets.png   |   Bin 0 -> 122591 bytes
+ .../042-offline-sessionA-note-end.png              |   Bin 0 -> 291108 bytes
+ .../042-offline-sessionB-note-end.png              |   Bin 0 -> 353735 bytes
+ evidence/v08/atlas-cold-115/cleanup.json           |    21 +
+ evidence/v08/atlas-cold-115/driver-closed.json     |     9 +
+ .../atlas-cold-115/expanded-title-320x568-2x.json  |  2216 +++
+ .../atlas-cold-115/expanded-title-320x568-2x.png   |   Bin 0 -> 41328 bytes
+ .../failure-decode-backup-and-new-runtime.png      |   Bin 0 -> 105775 bytes
+ .../failure-decode-backup-and-new-runtime.txt      |    42 +
+ evidence/v08/atlas-cold-115/failure-form-ready.png |   Bin 0 -> 94318 bytes
+ evidence/v08/atlas-cold-115/failure-form-ready.txt |    86 +
+ .../v08/atlas-cold-115/failure-row-search-sets.png |   Bin 0 -> 91415 bytes
+ .../v08/atlas-cold-115/failure-row-search-sets.txt |    97 +
+ evidence/v08/atlas-cold-115/failure-row-sets.png   |   Bin 0 -> 85121 bytes
+ evidence/v08/atlas-cold-115/failure-row-sets.txt   |    69 +
+ .../atlas-cold-115/failure-template-save-reuse.png |   Bin 0 -> 85105 bytes
+ .../atlas-cold-115/failure-template-save-reuse.txt |   231 +
+ evidence/v08/atlas-cold-115/layout-summary.json    |   994 ++
+ .../native-full-record-comparison.json             |  1951 +++
+ .../native-import-ui-full-content.json             |   276 +
+ .../atlas-cold-115/native-original-envelope.json   |    29 +
+ .../native-original-record-stream.json             |   960 ++
+ evidence/v08/atlas-cold-115/native-original.atlas  |   Bin 0 -> 28271 bytes
+ .../atlas-cold-115/native-reexport-envelope.json   |    29 +
+ .../native-reexport-record-stream.json             |   960 ++
+ evidence/v08/atlas-cold-115/native-reexport.atlas  |   Bin 0 -> 28271 bytes
+ evidence/v08/atlas-cold-115/note-1440x960-2x.json  |  2342 +++
+ evidence/v08/atlas-cold-115/note-1440x960-2x.png   |   Bin 0 -> 245271 bytes
+ .../v08/atlas-cold-115/note-1440x960-normal.json   |  2239 +++
+ .../v08/atlas-cold-115/note-1440x960-normal.png    |   Bin 0 -> 292457 bytes
+ evidence/v08/atlas-cold-115/note-320x568-2x.json   |  2174 +++
+ evidence/v08/atlas-cold-115/note-320x568-2x.png    |   Bin 0 -> 48887 bytes
+ .../v08/atlas-cold-115/note-320x568-normal.json    |  2071 +++
+ .../v08/atlas-cold-115/note-320x568-normal.png     |   Bin 0 -> 67293 bytes
+ evidence/v08/atlas-cold-115/note-390x480-2x.json   |  2174 +++
+ evidence/v08/atlas-cold-115/note-390x480-2x.png    |   Bin 0 -> 45030 bytes
+ .../v08/atlas-cold-115/note-390x480-normal.json    |  2050 +++
+ .../v08/atlas-cold-115/note-390x480-normal.png     |   Bin 0 -> 65078 bytes
+ evidence/v08/atlas-cold-115/note-390x844-2x.json   |  2174 +++
+ evidence/v08/atlas-cold-115/note-390x844-2x.png    |   Bin 0 -> 132954 bytes
+ .../v08/atlas-cold-115/note-390x844-normal.json    |  2029 +++
+ .../v08/atlas-cold-115/note-390x844-normal.png     |   Bin 0 -> 184144 bytes
+ .../note-end-interaction-390x480-2x.json           |  2279 +++
+ .../note-end-interaction-390x480-2x.png            |   Bin 0 -> 66115 bytes
+ evidence/v08/atlas-cold-115/note-reload.json       |     4 +
+ .../atlas-cold-115/note-stable-390x844-normal.json |  2071 +++
+ .../atlas-cold-115/note-stable-390x844-normal.png  |   Bin 0 -> 116162 bytes
+ .../note-stable-animation-observation.json         |    63 +
+ .../v08/atlas-cold-115/notes-keyboard-edit.json    |     8 +
+ .../offline-complete-authored-content.json         |   282 +
+ .../atlas-cold-115/offline-restart-sequence.json   |    14 +
+ .../v08/atlas-cold-115/session-1440x960-2x.json    |  2300 +++
+ .../v08/atlas-cold-115/session-1440x960-2x.png     |   Bin 0 -> 131676 bytes
+ .../atlas-cold-115/session-1440x960-normal.json    |  2176 +++
+ .../v08/atlas-cold-115/session-1440x960-normal.png |   Bin 0 -> 112334 bytes
+ .../v08/atlas-cold-115/session-320x568-2x.json     |  2111 +++
+ evidence/v08/atlas-cold-115/session-320x568-2x.png |   Bin 0 -> 42455 bytes
+ .../v08/atlas-cold-115/session-320x568-normal.json |  2008 +++
+ .../v08/atlas-cold-115/session-320x568-normal.png  |   Bin 0 -> 41927 bytes
+ .../v08/atlas-cold-115/session-390x480-2x.json     |  2111 +++
+ evidence/v08/atlas-cold-115/session-390x480-2x.png |   Bin 0 -> 45077 bytes
+ .../v08/atlas-cold-115/session-390x480-normal.json |  1987 +++
+ .../v08/atlas-cold-115/session-390x480-normal.png  |   Bin 0 -> 36801 bytes
+ .../v08/atlas-cold-115/session-390x844-2x.json     |  2111 +++
+ evidence/v08/atlas-cold-115/session-390x844-2x.png |   Bin 0 -> 60424 bytes
+ .../v08/atlas-cold-115/session-390x844-normal.json |  2008 +++
+ .../v08/atlas-cold-115/session-390x844-normal.png  |   Bin 0 -> 60217 bytes
+ .../atlas-cold-115/short-2x-note-interaction.json  |    16 +
+ .../v08/atlas-cold-115/small-2x-interaction.json   |   150 +
+ .../02-baseline-home-actual-exercises.png          |   Bin 0 -> 98813 bytes
+ .../02-baseline-set-headings.png                   |   Bin 0 -> 97763 bytes
+ .../05-candidate-home-actual-exercises.png         |   Bin 0 -> 107075 bytes
+ .../05-candidate-set-headings.png                  |   Bin 0 -> 111361 bytes
+ .../06-note-retained-after-rapid-reload.png        |   Bin 0 -> 329788 bytes
+ .../08-training-1440x960-text1.png                 |   Bin 0 -> 118112 bytes
+ .../08-training-320x568-text2.png                  |   Bin 0 -> 48691 bytes
+ .../08-training-390x480-text2.png                  |   Bin 0 -> 45947 bytes
+ .../09-note-390x480-text2-tail.png                 |   Bin 0 -> 31345 bytes
+ .../10-training-320x568-text2-controls.png         |   Bin 0 -> 43332 bytes
+ .../atlas-evolution-112/11-home-320x568-text2.png  |   Bin 0 -> 40217 bytes
+ .../atlas-evolution-112/11-home-390x480-text2.png  |   Bin 0 -> 32793 bytes
+ .../atlas-evolution-112/11-home-390x844-text1.png  |   Bin 0 -> 50684 bytes
+ .../14-blank-profile-before-restore.png            |   Bin 0 -> 73697 bytes
+ .../14-full-browser-offline-note.png               |   Bin 0 -> 190212 bytes
+ .../15-restored-native-export.png                  |   Bin 0 -> 106025 bytes
+ evidence/v08/atlas-evolution-112/actual-build.log  |   139 +
+ .../v08/atlas-evolution-112/actual-checks.json     |    19 +
+ .../actual-source-integration.json                 |    51 +
+ .../v08/atlas-evolution-112/actual-typecheck.log   |     0
+ .../atlas-evolution-112/baseline-click-reload.json |    24 +
+ .../atlas-evolution-112/baseline-close-reload.json |    31 +
+ .../v08/atlas-evolution-112/baseline-findings.json |    56 +
+ .../v08/atlas-evolution-112/browser-errors.json    |     4 +
+ .../v08/atlas-evolution-112/candidate-build.log    |   139 +
+ .../v08/atlas-evolution-112/candidate-checks.json  |    19 +
+ .../candidate-click-reload-1.json                  |    24 +
+ .../candidate-click-reload-2.json                  |    24 +
+ .../candidate-close-reload.json                    |    31 +
+ .../v08/atlas-evolution-112/candidate-final.atlas  |   Bin 0 -> 82018 bytes
+ .../atlas-evolution-112/candidate-findings.json    |    57 +
+ .../candidate-native-records.json                  |  1078 ++
+ .../atlas-evolution-112/candidate-typecheck.log    |     0
+ evidence/v08/atlas-evolution-112/cleanup.json      |    28 +
+ .../atlas-evolution-112/control-reachability.jsonl |    96 +
+ .../deployment/deployment-start.json               |    13 +
+ .../atlas-evolution-112/deployment/deployment.json |    62 +
+ .../deployment/public-browser.json                 |    17 +
+ .../deployment/public-current-phone.png            |   Bin 0 -> 22031 bytes
+ .../v08/atlas-evolution-112/display-matrix.jsonl   |    32 +
+ .../v08/atlas-evolution-112/expected-fixtures.json |    10 +
+ .../fresh-restore-note-values.json                 |    16 +
+ .../v08/atlas-evolution-112/home-size-values.json  |    76 +
+ .../v08/atlas-evolution-112/initial-state.json     |     7 +
+ .../native-restored-records.json                   |  1151 ++
+ .../v08/atlas-evolution-112/native-restored.atlas  |   Bin 0 -> 82018 bytes
+ .../v08/atlas-evolution-112/native-undo-redo.json  |     6 +
+ ...native-value-order-relationship-comparison.json |  1898 ++
+ .../v08/atlas-evolution-112/note-size-values.json  |    76 +
+ .../original107-native-preservation.json           |   719 +
+ .../apps/web/src/components/AthleteProgress.tsx    |   113 +
+ .../apps/web/src/components/OverviewStrength.tsx   |    30 +
+ .../apps/web/src/components/SetLogger.css          |   151 +
+ .../apps/web/src/components/TodayOverview.tsx      |   160 +
+ .../apps/web/src/components/WorkoutForm.tsx        |   217 +
+ .../preimages/apps/web/src/pages/Overview.css      |    85 +
+ .../preimages/apps/web/src/pages/Plans.tsx         |   568 +
+ evidence/v08/atlas-evolution-112/raw-results.txt   |   511 +
+ .../root-deployment-process.log                    |     2 +
+ .../root-integration-process.log                   |     1 +
+ .../apps/web/src/components/AthleteProgress.tsx    |   138 +
+ .../apps/web/src/components/OverviewStrength.tsx   |    30 +
+ .../source/apps/web/src/components/SetLogger.css   |   151 +
+ .../apps/web/src/components/TodayOverview.tsx      |   160 +
+ .../source/apps/web/src/components/WorkoutForm.tsx |   252 +
+ .../source/apps/web/src/pages/Overview.css         |    90 +
+ .../source/apps/web/src/pages/Plans.tsx            |   568 +
+ evidence/v08/atlas-evolution-112/ui-replay.jsonl   |    22 +
+ .../atlas-evolution-112/whole-browser-offline.json |   132 +
+ evidence/v08/kanso-evolution-113/actual-build.log  |   784 +
+ .../v08/kanso-evolution-113/actual-checks.json     |    24 +
+ .../actual-source-integration.json                 |    47 +
+ .../v08/kanso-evolution-113/actual-typecheck.log   |     0
+ .../after-final-1440x960-normal-editor.png         |   Bin 0 -> 312485 bytes
+ .../after-final-1440x960-normal-overview.png       |   Bin 0 -> 119176 bytes
+ .../after-final-1440x960-text2x-editor.png         |   Bin 0 -> 255940 bytes
+ .../after-final-1440x960-text2x-overview.png       |   Bin 0 -> 214909 bytes
+ .../after-final-320x568-normal-editor.png          |   Bin 0 -> 86285 bytes
+ .../after-final-320x568-normal-overview.png        |   Bin 0 -> 51150 bytes
+ .../after-final-320x568-text2x-editor.png          |   Bin 0 -> 39573 bytes
+ .../after-final-320x568-text2x-overview.png        |   Bin 0 -> 46218 bytes
+ .../after-final-390x480-normal-editor.png          |   Bin 0 -> 89197 bytes
+ .../after-final-390x480-normal-menu.png            |   Bin 0 -> 64857 bytes
+ .../after-final-390x480-normal-overview.png        |   Bin 0 -> 48533 bytes
+ .../after-final-390x480-text2x-editor.png          |   Bin 0 -> 42748 bytes
+ .../after-final-390x480-text2x-menu.png            |   Bin 0 -> 56241 bytes
+ .../after-final-390x480-text2x-overview.png        |   Bin 0 -> 45657 bytes
+ .../after-final-390x844-normal-editor.png          |   Bin 0 -> 143886 bytes
+ .../after-final-390x844-normal-overview.png        |   Bin 0 -> 61167 bytes
+ .../after-final-390x844-text2x-editor.png          |   Bin 0 -> 87404 bytes
+ .../after-final-390x844-text2x-overview.png        |   Bin 0 -> 74703 bytes
+ .../after-final-child-context.json                 |     8 +
+ .../after-final-child-context.png                  |   Bin 0 -> 142709 bytes
+ .../kanso-evolution-113/after-final-full-ui.json   |    50 +
+ .../after-final-initial-export.zip                 |   Bin 0 -> 49817 bytes
+ .../kanso-evolution-113/after-final-matrix.json    | 16330 ++++++++++++++++++
+ .../after-final-middle-native.json                 |    14 +
+ .../after-final-middle-restored.png                |   Bin 0 -> 312887 bytes
+ .../after-final-offline-full-ui.json               |    50 +
+ .../after-final-offline-native-downloads.json      |    26 +
+ .../after-final-offline-native-downloads.png       |   Bin 0 -> 130755 bytes
+ .../after-final-offline-preparation.png            |   Bin 0 -> 157570 bytes
+ .../after-final-offline-preparation.txt            |    17 +
+ .../after-final-offline-proof.json                 |    40 +
+ .../after-final-offline-station-plan.png           |   Bin 0 -> 8040 bytes
+ .../after-final-offline-weekend-supplies.csv       |     5 +
+ .../after-final-online-native-downloads.json       |    26 +
+ .../after-final-online-native-downloads.png        |   Bin 0 -> 125025 bytes
+ .../after-final-online-station-plan.png            |   Bin 0 -> 8040 bytes
+ .../after-final-online-weekend-supplies.csv        |     5 +
+ .../after-final-quick-normal.json                  |    17 +
+ .../after-final-quick-normal.png                   |   Bin 0 -> 48073 bytes
+ .../after-final-quick-text2x.json                  |   775 +
+ .../after-final-quick-text2x.png                   |   Bin 0 -> 62327 bytes
+ .../after-final-runtime-start.json                 |    11 +
+ .../kanso-evolution-113/after-final-runtime.log    |     0
+ .../after-final-title-fill.json                    |   129 +
+ .../kanso-evolution-113/after-final-title-fill.png |   Bin 0 -> 389854 bytes
+ .../after-final-title-final-errors.json            |     1 +
+ .../after-final-title-keyboard.json                |   129 +
+ .../after-final-title-keyboard.png                 |   Bin 0 -> 394177 bytes
+ .../kanso-evolution-113/after-final-workspace.zip  |   Bin 0 -> 55584 bytes
+ .../after-fixture-1440x960-normal-editor.png       |   Bin 0 -> 312478 bytes
+ .../after-fixture-1440x960-normal-overview.png     |   Bin 0 -> 119334 bytes
+ .../after-fixture-1440x960-text2x-editor.png       |   Bin 0 -> 255940 bytes
+ .../after-fixture-1440x960-text2x-overview.png     |   Bin 0 -> 214920 bytes
+ .../after-fixture-320x568-normal-editor.png        |   Bin 0 -> 86294 bytes
+ .../after-fixture-320x568-normal-overview.png      |   Bin 0 -> 52279 bytes
+ .../after-fixture-320x568-text2x-editor.png        |   Bin 0 -> 39573 bytes
+ .../after-fixture-320x568-text2x-overview.png      |   Bin 0 -> 44063 bytes
+ .../after-fixture-390x480-normal-editor.png        |   Bin 0 -> 89197 bytes
+ .../after-fixture-390x480-normal-menu.png          |   Bin 0 -> 64857 bytes
+ .../after-fixture-390x480-normal-overview.png      |   Bin 0 -> 48110 bytes
+ .../after-fixture-390x480-text2x-editor.png        |   Bin 0 -> 42748 bytes
+ .../after-fixture-390x480-text2x-menu.png          |   Bin 0 -> 56241 bytes
+ .../after-fixture-390x480-text2x-overview.png      |   Bin 0 -> 43219 bytes
+ .../after-fixture-390x844-normal-editor.png        |   Bin 0 -> 143886 bytes
+ .../after-fixture-390x844-normal-overview.png      |   Bin 0 -> 61170 bytes
+ .../after-fixture-390x844-text2x-editor.png        |   Bin 0 -> 87404 bytes
+ .../after-fixture-390x844-text2x-overview.png      |   Bin 0 -> 75036 bytes
+ .../after-fixture-blank-runtime.png                |   Bin 0 -> 43092 bytes
+ .../after-fixture-browser-errors.json              |     1 +
+ .../after-fixture-child-attachments.png            |   Bin 0 -> 120183 bytes
+ .../after-fixture-child-context.json               |     8 +
+ .../after-fixture-child-context.png                |   Bin 0 -> 142474 bytes
+ .../kanso-evolution-113/after-fixture-full-ui.json |    50 +
+ .../after-fixture-initial-export.zip               |   Bin 0 -> 43970 bytes
+ .../kanso-evolution-113/after-fixture-matrix.json  | 16330 ++++++++++++++++++
+ .../after-fixture-middle-native.json               |    14 +
+ .../after-fixture-middle-restored.png              |   Bin 0 -> 312887 bytes
+ .../after-fixture-native-navigation.json           |     6 +
+ .../after-fixture-offline-cached-supplies.csv      |     5 +
+ .../after-fixture-offline-csv-cause.json           |    20 +
+ .../after-fixture-offline-csv-download-failure.png |   Bin 0 -> 122124 bytes
+ .../after-fixture-offline-first-navigation.png     |   Bin 0 -> 124052 bytes
+ .../after-fixture-offline-initial-observation.json |    68 +
+ .../after-fixture-offline-preparation.txt          |    17 +
+ .../after-fixture-offline-ready.png                |   Bin 0 -> 167774 bytes
+ .../after-fixture-offline-station-plan.png         |   Bin 0 -> 8040 bytes
+ .../after-fixture-online-attachments.json          |    17 +
+ .../after-fixture-online-supplies.csv              |     5 +
+ .../after-fixture-quick-normal.json                |    17 +
+ .../after-fixture-quick-normal.png                 |   Bin 0 -> 47407 bytes
+ .../after-fixture-quick-text2x.json                |   775 +
+ .../after-fixture-quick-text2x.png                 |   Bin 0 -> 62044 bytes
+ .../after-fixture-workspace.zip                    |   Bin 0 -> 49816 bytes
+ .../kanso-evolution-113/before-blank-runtime.png   |   Bin 0 -> 43092 bytes
+ .../before-fixture-1440x960-normal-editor.png      |   Bin 0 -> 308013 bytes
+ .../before-fixture-1440x960-normal-overview.png    |   Bin 0 -> 113609 bytes
+ .../before-fixture-1440x960-text2x-editor.png      |   Bin 0 -> 257111 bytes
+ .../before-fixture-1440x960-text2x-overview.png    |   Bin 0 -> 204031 bytes
+ .../before-fixture-320x568-normal-editor.png       |   Bin 0 -> 86285 bytes
+ .../before-fixture-320x568-normal-overview.png     |   Bin 0 -> 52279 bytes
+ .../before-fixture-320x568-text2x-editor.png       |   Bin 0 -> 39573 bytes
+ .../before-fixture-320x568-text2x-overview.png     |   Bin 0 -> 44063 bytes
+ .../before-fixture-390x480-normal-editor.png       |   Bin 0 -> 89197 bytes
+ .../before-fixture-390x480-normal-menu.png         |   Bin 0 -> 64782 bytes
+ .../before-fixture-390x480-normal-overview.png     |   Bin 0 -> 48533 bytes
+ .../before-fixture-390x480-text2x-editor.png       |   Bin 0 -> 42748 bytes
+ .../before-fixture-390x480-text2x-menu.png         |   Bin 0 -> 55196 bytes
+ .../before-fixture-390x480-text2x-overview.png     |   Bin 0 -> 45657 bytes
+ .../before-fixture-390x844-normal-editor.png       |   Bin 0 -> 143886 bytes
+ .../before-fixture-390x844-normal-overview.png     |   Bin 0 -> 61170 bytes
+ .../before-fixture-390x844-text2x-editor.png       |   Bin 0 -> 87404 bytes
+ .../before-fixture-390x844-text2x-overview.png     |   Bin 0 -> 75036 bytes
+ .../before-fixture-blank-runtime.png               |   Bin 0 -> 43092 bytes
+ .../before-fixture-browser-errors.json             |     1 +
+ .../before-fixture-child-context.json              |     8 +
+ .../before-fixture-child-context.png               |   Bin 0 -> 136776 bytes
+ .../kanso-evolution-113/before-fixture-export.zip  |   Bin 0 -> 43966 bytes
+ .../before-fixture-full-ui.json                    |    50 +
+ .../before-fixture-matrix-initial.json             | 17114 +++++++++++++++++++
+ .../kanso-evolution-113/before-fixture-matrix.json | 17114 +++++++++++++++++++
+ .../before-fixture-middle-native.json              |    13 +
+ .../before-fixture-middle-restoration.json         |     7 +
+ .../before-fixture-middle-restored.png             |   Bin 0 -> 308430 bytes
+ .../before-fixture-post-edit-export.zip            |   Bin 0 -> 49857 bytes
+ .../before-fixture-quick-normal.json               |    17 +
+ .../before-fixture-quick-normal.png                |   Bin 0 -> 47380 bytes
+ .../before-fixture-quick-text2x.json               |   775 +
+ .../before-fixture-quick-text2x.png                |   Bin 0 -> 62557 bytes
+ .../before-fixture-restored-export.zip             |   Bin 0 -> 55627 bytes
+ .../v08/kanso-evolution-113/before-full-ui.json    |    50 +
+ .../kanso-evolution-113/before-title-errors.json   |     1 +
+ .../v08/kanso-evolution-113/before-title-fill.json |    84 +
+ .../v08/kanso-evolution-113/before-title-fill.png  |   Bin 0 -> 365450 bytes
+ .../kanso-evolution-113/before-title-keyboard.json |   129 +
+ .../kanso-evolution-113/before-title-keyboard.png  |   Bin 0 -> 380150 bytes
+ .../build-stage-correction.json                    |     5 +
+ evidence/v08/kanso-evolution-113/build.log         |   784 +
+ .../complete-export-comparison.json                |  2048 +++
+ .../deployment/deployment-start.json               |    33 +
+ .../kanso-evolution-113/deployment/deployment.json |   128 +
+ .../deployment/public-browser.json                 |    12 +
+ .../deployment/public-current-phone.png            |   Bin 0 -> 8800 bytes
+ .../v08/kanso-evolution-113/first-five-build.json  |    15 +
+ .../v08/kanso-evolution-113/first-five-build.log   |   784 +
+ .../kanso-evolution-113/first-five-source.patch    |   125 +
+ .../kanso-evolution-113/first-five-typecheck.log   |     0
+ .../v08/kanso-evolution-113/freeze-cleanup.json    |    15 +
+ .../fresh-import-blank-before-import.json          |     6 +
+ .../fresh-import-blank-before-import.png           |   Bin 0 -> 43092 bytes
+ .../kanso-evolution-113/fresh-import-full-ui.json  |    50 +
+ .../fresh-import-import-result.json                |     7 +
+ .../fresh-import-online-native-downloads.json      |    26 +
+ .../fresh-import-online-native-downloads.png       |   Bin 0 -> 127870 bytes
+ .../fresh-import-online-station-plan.png           |   Bin 0 -> 8040 bytes
+ .../fresh-import-online-weekend-supplies.csv       |     5 +
+ .../kanso-evolution-113/fresh-import-roundtrip.zip |   Bin 0 -> 55586 bytes
+ .../v08/kanso-evolution-113/native-actions.jsonl   |    33 +
+ .../original-e106/authored-final-source.json       |    55 +
+ .../original-e106/authored-source.json             |    28 +
+ .../original-e106/child-authored-state.json        |     6 +
+ .../original-e106/native-export-source.zip         |   Bin 0 -> 43851 bytes
+ .../kanso-evolution-113/original-e106/phase1.md    |   215 +
+ .../original-e106/preregistered-rubric.md          |    35 +
+ .../kanso-evolution-113/original-e106/reproduce.md |    38 +
+ .../original-e106/ui-before-offline.json           |    18 +
+ .../kanso-evolution-113/original-failures.jsonl    |     5 +
+ .../v08/kanso-evolution-113/public-source-map.json |    10 +
+ .../replay-source/preimages/src/App.tsx            |  5338 ++++++
+ .../preimages/src/components/BlockEditor.tsx       |  1713 ++
+ .../preimages/src/components/FileAttachment.tsx    |    41 +
+ .../preimages/src/components/knowledge-desk.css    |   275 +
+ .../replay-source/preimages/src/styles.css         |  3129 ++++
+ .../replay-source/source/src/App.tsx               |  5347 ++++++
+ .../source/src/components/BlockEditor.tsx          |  1707 ++
+ .../source/src/components/FileAttachment.tsx       |    68 +
+ .../source/src/components/knowledge-desk.css       |   276 +
+ .../replay-source/source/src/styles.css            |  3132 ++++
+ evidence/v08/kanso-evolution-113/results.json      |  1214 ++
+ .../root-deployment-process.log                    |     2 +
+ .../root-integration-process.log                   |     2 +
+ evidence/v08/kanso-evolution-113/setup.json        |    17 +
+ evidence/v08/kanso-evolution-113/source-build.json |    15 +
+ .../typecheck-attempt1-missing-shared-server.log   |   101 +
+ evidence/v08/kanso-evolution-113/typecheck.log     |     0
+ .../v08/ordinary-cold-111/bookshop-1440x960-2x.jpg |   Bin 0 -> 109161 bytes
+ .../ordinary-cold-111/bookshop-1440x960-2x.json    |  1864 ++
+ .../ordinary-cold-111/bookshop-1440x960-normal.jpg |   Bin 0 -> 96077 bytes
+ .../bookshop-1440x960-normal.json                  |  1864 ++
+ .../v08/ordinary-cold-111/bookshop-320x568-2x.jpg  |   Bin 0 -> 38202 bytes
+ .../v08/ordinary-cold-111/bookshop-320x568-2x.json |  1864 ++
+ .../ordinary-cold-111/bookshop-320x568-normal.jpg  |   Bin 0 -> 36901 bytes
+ .../ordinary-cold-111/bookshop-320x568-normal.json |  1864 ++
+ .../v08/ordinary-cold-111/bookshop-390x480-2x.jpg  |   Bin 0 -> 41609 bytes
+ .../v08/ordinary-cold-111/bookshop-390x480-2x.json |  1864 ++
+ .../ordinary-cold-111/bookshop-390x480-normal.jpg  |   Bin 0 -> 41795 bytes
+ .../ordinary-cold-111/bookshop-390x480-normal.json |  1864 ++
+ .../v08/ordinary-cold-111/bookshop-390x844-2x.jpg  |   Bin 0 -> 54235 bytes
+ .../v08/ordinary-cold-111/bookshop-390x844-2x.json |  1864 ++
+ .../ordinary-cold-111/bookshop-390x844-normal.jpg  |   Bin 0 -> 56787 bytes
+ .../ordinary-cold-111/bookshop-390x844-normal.json |  1864 ++
+ .../ordinary-cold-111/bookshop-confirmed-1440.jpg  |   Bin 0 -> 114007 bytes
+ .../v08/ordinary-cold-111/bookshop-confirmed.json  |     6 +
+ .../v08/ordinary-cold-111/bookshop-detail-1440.jpg |   Bin 0 -> 71093 bytes
+ .../v08/ordinary-cold-111/bookshop-detail.json     |     6 +
+ .../v08/ordinary-cold-111/bookshop-draft-1440.jpg  |   Bin 0 -> 101672 bytes
+ .../ordinary-cold-111/bookshop-draft-reloaded.json |     6 +
+ .../v08/ordinary-cold-111/bookshop-first-1440.png  |   Bin 0 -> 114917 bytes
+ evidence/v08/ordinary-cold-111/bookshop-first.json |     6 +
+ .../ordinary-cold-111/bookshop-fresh-empty.json    |     6 +
+ .../ordinary-cold-111/bookshop-fresh-import.jpg    |   Bin 0 -> 62072 bytes
+ .../bookshop-imported-native.json                  |   172 +
+ .../bookshop-native-import-comparison.json         |   354 +
+ .../bookshop-note-coherent-keyboard-edit.json      |    11 +
+ .../bookshop-note-keyboard-edit.json               |    14 +
+ .../bookshop-offline-first-navigation.jpg          |   Bin 0 -> 63979 bytes
+ .../bookshop-offline-first-navigation.json         |    19 +
+ .../bookshop-original-native.json                  |   172 +
+ .../bookshop-reservation-native.txt                |    23 +
+ evidence/v08/ordinary-cold-111/cleanup.json        |    14 +
+ .../v08/ordinary-cold-111/first-look-notes.json    |    23 +
+ evidence/v08/ordinary-cold-111/fixtures.json       |    44 +
+ evidence/v08/ordinary-cold-111/matrix-results.json |  1976 +++
+ .../native-preservation-manifest.json              |    63 +
+ .../native-text-output-preservation.json           |    14 +
+ .../ordinary-cold-111/photography-1440x960-2x.jpg  |   Bin 0 -> 221184 bytes
+ .../ordinary-cold-111/photography-1440x960-2x.json |  6530 +++++++
+ .../photography-1440x960-normal.jpg                |   Bin 0 -> 216563 bytes
+ .../photography-1440x960-normal.json               |  6530 +++++++
+ .../ordinary-cold-111/photography-320x568-2x.jpg   |   Bin 0 -> 49077 bytes
+ .../ordinary-cold-111/photography-320x568-2x.json  |  6530 +++++++
+ .../photography-320x568-normal.jpg                 |   Bin 0 -> 53268 bytes
+ .../photography-320x568-normal.json                |  6530 +++++++
+ .../ordinary-cold-111/photography-390x480-2x.jpg   |   Bin 0 -> 43237 bytes
+ .../ordinary-cold-111/photography-390x480-2x.json  |  6530 +++++++
+ .../photography-390x480-normal.jpg                 |   Bin 0 -> 53578 bytes
+ .../photography-390x480-normal.json                |  6530 +++++++
+ .../ordinary-cold-111/photography-390x844-2x.jpg   |   Bin 0 -> 75873 bytes
+ .../ordinary-cold-111/photography-390x844-2x.json  |  6530 +++++++
+ .../photography-390x844-normal.jpg                 |   Bin 0 -> 97714 bytes
+ .../photography-390x844-normal.json                |  6530 +++++++
+ .../photography-entry-observation.json             |     4 +
+ .../ordinary-cold-111/photography-first-1440.jpg   |   Bin 0 -> 225563 bytes
+ .../ordinary-cold-111/photography-first-1440.png   |   Bin 0 -> 1101310 bytes
+ .../v08/ordinary-cold-111/photography-first.json   |     6 +
+ .../ordinary-cold-111/photography-fresh-empty.json |     6 +
+ .../ordinary-cold-111/photography-fresh-import.jpg |   Bin 0 -> 160016 bytes
+ .../photography-imported-native.json               |    24 +
+ .../ordinary-cold-111/photography-inquiry-1440.jpg |   Bin 0 -> 163340 bytes
+ .../photography-inquiry-native.txt                 |    35 +
+ .../photography-keyboard-edit.json                 |    11 +
+ .../photography-native-import-comparison.json      |    62 +
+ .../photography-offline-first-navigation.jpg       |   Bin 0 -> 158346 bytes
+ .../photography-offline-first-navigation.json      |    25 +
+ .../photography-original-native.json               |    24 +
+ .../ordinary-cold-111/photography-reloaded.json    |    11 +
+ .../photography-service-inquiry-not-visible.jpg    |   Bin 0 -> 89358 bytes
+ .../photography-service-inquiry-not-visible.json   |     6 +
+ .../ordinary-cold-111/stillwork-1440x960-2x.jpg    |   Bin 0 -> 139336 bytes
+ .../ordinary-cold-111/stillwork-1440x960-2x.json   |  3262 ++++
+ .../stillwork-1440x960-normal.jpg                  |   Bin 0 -> 129901 bytes
+ .../stillwork-1440x960-normal.json                 |  3262 ++++
+ .../v08/ordinary-cold-111/stillwork-320x568-2x.jpg |   Bin 0 -> 40194 bytes
+ .../ordinary-cold-111/stillwork-320x568-2x.json    |  3416 ++++
+ .../ordinary-cold-111/stillwork-320x568-normal.jpg |   Bin 0 -> 44125 bytes
+ .../stillwork-320x568-normal.json                  |  3416 ++++
+ .../stillwork-390x480-2x-actions.jpg               |   Bin 0 -> 21541 bytes
+ .../stillwork-390x480-2x-preview.jpg               |   Bin 0 -> 32917 bytes
+ .../v08/ordinary-cold-111/stillwork-390x480-2x.jpg |   Bin 0 -> 39085 bytes
+ .../ordinary-cold-111/stillwork-390x480-2x.json    |  3416 ++++
+ .../ordinary-cold-111/stillwork-390x480-normal.jpg |   Bin 0 -> 42933 bytes
+ .../stillwork-390x480-normal.json                  |  3416 ++++
+ .../v08/ordinary-cold-111/stillwork-390x844-2x.jpg |   Bin 0 -> 62073 bytes
+ .../ordinary-cold-111/stillwork-390x844-2x.json    |  3416 ++++
+ .../ordinary-cold-111/stillwork-390x844-normal.jpg |   Bin 0 -> 73083 bytes
+ .../stillwork-390x844-normal.json                  |  3416 ++++
+ .../stillwork-addendum-initial-timeout.json        |    10 +
+ .../stillwork-conversation-keyboard-edit.json      |    14 +
+ .../ordinary-cold-111/stillwork-created-1440.jpg   |   Bin 0 -> 166391 bytes
+ .../v08/ordinary-cold-111/stillwork-created.json   |     6 +
+ .../ordinary-cold-111/stillwork-document-1440.jpg  |   Bin 0 -> 132723 bytes
+ .../stillwork-document-keyboard-edit.json          |    14 +
+ .../stillwork-document-reloaded.json               |     4 +
+ .../v08/ordinary-cold-111/stillwork-first-1440.png |   Bin 0 -> 40516 bytes
+ .../v08/ordinary-cold-111/stillwork-first.json     |     6 +
+ .../ordinary-cold-111/stillwork-fresh-empty.json   |     6 +
+ .../ordinary-cold-111/stillwork-fresh-import.jpg   |   Bin 0 -> 174037 bytes
+ .../stillwork-imported-native.json                 |    70 +
+ .../stillwork-link-navigation-original.json        |     6 +
+ .../stillwork-linked-fresh-empty.json              |     6 +
+ .../stillwork-linked-fresh-import.json             |     6 +
+ .../stillwork-linked-imported-native.json          |    71 +
+ .../stillwork-linked-native-import-comparison.json |   152 +
+ .../stillwork-linked-offline-first-navigation.jpg  |   Bin 0 -> 159777 bytes
+ .../stillwork-linked-offline-first-navigation.json |    18 +
+ .../stillwork-linked-original-native.json          |    71 +
+ .../stillwork-mobile-actions-resolution.json       |    15 +
+ .../stillwork-mobile-metrics-addendum.json         |   635 +
+ .../stillwork-native-import-comparison.json        |   150 +
+ .../stillwork-native-linked-state.jpg              |   Bin 0 -> 135317 bytes
+ .../stillwork-native-linked-state.json             |     6 +
+ .../stillwork-offline-first-navigation.jpg         |   Bin 0 -> 173108 bytes
+ .../stillwork-offline-first-navigation.json        |    13 +
+ .../stillwork-original-native.json                 |    70 +
+ .../stillwork-preview-persisted-desktop.jpg        |   Bin 0 -> 136634 bytes
+ evidence/v08/ordinary-evolution-116/actions.ndjson |    22 +
+ .../bookshop-A-1440x960-2x.jpg                     |   Bin 0 -> 88589 bytes
+ .../bookshop-A-1440x960-2x.json                    |  1871 ++
+ .../bookshop-A-1440x960-normal.jpg                 |   Bin 0 -> 79764 bytes
+ .../bookshop-A-1440x960-normal.json                |  1871 ++
+ .../bookshop-A-320x568-2x.jpg                      |   Bin 0 -> 26297 bytes
+ .../bookshop-A-320x568-2x.json                     |  1871 ++
+ .../bookshop-A-320x568-normal.jpg                  |   Bin 0 -> 30317 bytes
+ .../bookshop-A-320x568-normal.json                 |  1871 ++
+ .../bookshop-A-390x480-2x.jpg                      |   Bin 0 -> 29614 bytes
+ .../bookshop-A-390x480-2x.json                     |  1871 ++
+ .../bookshop-A-390x480-normal.jpg                  |   Bin 0 -> 35405 bytes
+ .../bookshop-A-390x480-normal.json                 |  1871 ++
+ .../bookshop-A-390x844-2x.jpg                      |   Bin 0 -> 44441 bytes
+ .../bookshop-A-390x844-2x.json                     |  1871 ++
+ .../bookshop-A-390x844-normal.jpg                  |   Bin 0 -> 47060 bytes
+ .../bookshop-A-390x844-normal.json                 |  1871 ++
+ .../bookshop-A-initial-1440x960.jpg                |   Bin 0 -> 72433 bytes
+ .../ordinary-evolution-116/bookshop-A-initial.json |     6 +
+ .../bookshop-A-keyboard-edit.json                  |    19 +
+ .../bookshop-A-offline-complete.json               |   382 +
+ .../bookshop-A-offline-first-navigation.jpg        |   Bin 0 -> 72216 bytes
+ .../bookshop-A-offline-native.json                 |   172 +
+ .../bookshop-A-post-edit.json                      |   172 +
+ .../ordinary-evolution-116/bookshop-A-receipt.txt  |    23 +
+ .../bookshop-A-unchanged-transfer-comparison.json  |   355 +
+ .../bookshop-A-unchanged-transfer.json             |   172 +
+ .../bookshop-B-1440x960-2x.jpg                     |   Bin 0 -> 89321 bytes
+ .../bookshop-B-1440x960-2x.json                    |  1856 ++
+ .../bookshop-B-1440x960-normal.jpg                 |   Bin 0 -> 78653 bytes
+ .../bookshop-B-1440x960-normal.json                |  1856 ++
+ .../bookshop-B-320x568-2x.jpg                      |   Bin 0 -> 28167 bytes
+ .../bookshop-B-320x568-2x.json                     |  1856 ++
+ .../bookshop-B-320x568-normal.jpg                  |   Bin 0 -> 31322 bytes
+ .../bookshop-B-320x568-normal.json                 |  1856 ++
+ .../bookshop-B-390x480-2x.jpg                      |   Bin 0 -> 33004 bytes
+ .../bookshop-B-390x480-2x.json                     |  1856 ++
+ .../bookshop-B-390x480-normal.jpg                  |   Bin 0 -> 34481 bytes
+ .../bookshop-B-390x480-normal.json                 |  1856 ++
+ .../bookshop-B-390x844-2x.jpg                      |   Bin 0 -> 44867 bytes
+ .../bookshop-B-390x844-2x.json                     |  1856 ++
+ .../bookshop-B-390x844-normal.jpg                  |   Bin 0 -> 45706 bytes
+ .../bookshop-B-390x844-normal.json                 |  1856 ++
+ .../bookshop-B-fresh-before-import.json            |     6 +
+ .../bookshop-B-fresh-import-comparison.json        |   353 +
+ .../bookshop-B-fresh-import.json                   |   172 +
+ .../bookshop-B-initial-1440x960.jpg                |   Bin 0 -> 71171 bytes
+ .../ordinary-evolution-116/bookshop-B-initial.json |     6 +
+ .../bookshop-B-keyboard-edit.json                  |    19 +
+ .../bookshop-B-offline-complete.json               |   382 +
+ .../bookshop-B-offline-first-navigation.jpg        |   Bin 0 -> 71134 bytes
+ .../bookshop-B-offline-native.json                 |   172 +
+ .../bookshop-B-post-edit.json                      |   172 +
+ .../ordinary-evolution-116/bookshop-B-receipt.txt  |    23 +
+ .../bookshop-B-unchanged-transfer-comparison.json  |   355 +
+ .../bookshop-B-unchanged-transfer.json             |   172 +
+ .../ordinary-evolution-116/canonical-context.json  |    25 +
+ .../canonical-context/docs/demo/index.html         |    57 +
+ .../docs/studies/plain-brief-bookshop/index.html   |    27 +
+ .../plain-brief-bookshop/refinement-7/index.html   |    33 +
+ .../studies/plain-brief-photography/index.html     |    86 +
+ .../failure-chronology-and-native-outputs.jpg      |   Bin 0 -> 130975 bytes
+ .../failure-chronology-and-native-outputs.json     |     6 +
+ .../failure-keyboard-ab-complete.jpg               |   Bin 0 -> 118419 bytes
+ .../failure-keyboard-ab-complete.json              |     6 +
+ .../ordinary-evolution-116/failure-keyboard-ab.jpg |   Bin 0 -> 118424 bytes
+ .../failure-keyboard-ab.json                       |     6 +
+ .../failure-keyboard-native-saved-baseline.jpg     |   Bin 0 -> 72216 bytes
+ .../failure-keyboard-native-saved-baseline.json    |     6 +
+ .../v08/ordinary-evolution-116/final-storage.json  |    22 +
+ .../fresh-transfer-summary.json                    |    26 +
+ .../ordinary-evolution-116/initial-failure.json    |     6 +
+ .../intermediate/caret-race-resolution.json        |     8 +
+ .../intermediate/finalization-tooling-notes.json   |    21 +
+ .../intermediate/import-undo-sequence.json         |     5 +
+ .../intermediate/keyboard-correction.json          |     4 +
+ .../intermediate/link-label-correction.json        |     8 +
+ .../stillwork-A-initial-keyboard-edit.json         |    17 +
+ .../intermediate/stillwork-before-link-layout.css  |   272 +
+ .../intermediate/stillwork-evolution-initial.css   |   272 +
+ .../intermediate/visual-correction.json            |     6 +
+ .../ordinary-evolution-116/keyboard-summary.json   |    80 +
+ .../v08/ordinary-evolution-116/link-summary.json   |    14 +
+ .../v08/ordinary-evolution-116/matrix-summary.json |  2806 +++
+ .../native-output-summary.json                     |   143 +
+ .../ordinary-evolution-116/native-outputs-A.json   |   397 +
+ .../ordinary-evolution-116/native-outputs-B.json   |   386 +
+ .../ordinary-evolution-116/offline-A-summary.json  |    61 +
+ .../ordinary-evolution-116/offline-B-summary.json  |    50 +
+ .../offline-prime-fresh.json                       |    21 +
+ .../ordinary-evolution-116/offline-summary.json    |   109 +
+ .../photography-A-1440x960-2x.jpg                  |   Bin 0 -> 147723 bytes
+ .../photography-A-1440x960-2x.json                 |  6560 +++++++
+ .../photography-A-1440x960-normal.jpg              |   Bin 0 -> 104802 bytes
+ .../photography-A-1440x960-normal.json             |  6560 +++++++
+ .../photography-A-320x568-2x.jpg                   |   Bin 0 -> 33343 bytes
+ .../photography-A-320x568-2x.json                  |  6546 +++++++
+ .../photography-A-320x568-normal.jpg               |   Bin 0 -> 36278 bytes
+ .../photography-A-320x568-normal.json              |  6546 +++++++
+ .../photography-A-390x480-2x.jpg                   |   Bin 0 -> 31328 bytes
+ .../photography-A-390x480-2x.json                  |  6546 +++++++
+ .../photography-A-390x480-normal.jpg               |   Bin 0 -> 37215 bytes
+ .../photography-A-390x480-normal.json              |  6546 +++++++
+ .../photography-A-390x844-2x.jpg                   |   Bin 0 -> 49218 bytes
+ .../photography-A-390x844-2x.json                  |  6546 +++++++
+ .../photography-A-390x844-normal.jpg               |   Bin 0 -> 67254 bytes
+ .../photography-A-390x844-normal.json              |  6546 +++++++
+ .../photography-A-initial-1440x960.jpg             |   Bin 0 -> 178234 bytes
+ .../photography-A-initial.json                     |     6 +
+ .../photography-A-inquiry.eml                      |   121 +
+ .../photography-A-inquiry.txt                      |    35 +
+ .../photography-A-keyboard-edit.json               |    19 +
+ .../photography-A-offline-attribution.json         |   121 +
+ .../photography-A-offline-complete.json            |   331 +
+ .../photography-A-offline-credits.jpg              |   Bin 0 -> 72061 bytes
+ .../photography-A-offline-first-navigation.jpg     |   Bin 0 -> 174981 bytes
+ .../photography-A-offline-native.json              |    24 +
+ .../photography-A-post-edit.json                   |    24 +
+ ...hotography-A-unchanged-transfer-comparison.json |    64 +
+ .../photography-A-unchanged-transfer.json          |    24 +
+ .../photography-B-1440x960-2x.jpg                  |   Bin 0 -> 157081 bytes
+ .../photography-B-1440x960-2x.json                 |  6546 +++++++
+ .../photography-B-1440x960-normal.jpg              |   Bin 0 -> 159816 bytes
+ .../photography-B-1440x960-normal.json             |  6546 +++++++
+ .../photography-B-320x568-2x.jpg                   |   Bin 0 -> 34334 bytes
+ .../photography-B-320x568-2x.json                  |  6546 +++++++
+ .../photography-B-320x568-normal.jpg               |   Bin 0 -> 36976 bytes
+ .../photography-B-320x568-normal.json              |  6546 +++++++
+ .../photography-B-390x480-2x.jpg                   |   Bin 0 -> 32150 bytes
+ .../photography-B-390x480-2x.json                  |  6546 +++++++
+ .../photography-B-390x480-normal.jpg               |   Bin 0 -> 39201 bytes
+ .../photography-B-390x480-normal.json              |  6546 +++++++
+ .../photography-B-390x844-2x.jpg                   |   Bin 0 -> 55263 bytes
+ .../photography-B-390x844-2x.json                  |  6546 +++++++
+ .../photography-B-390x844-normal.jpg               |   Bin 0 -> 67570 bytes
+ .../photography-B-390x844-normal.json              |  6546 +++++++
+ .../photography-B-blank-native.json                |    21 +
+ .../photography-B-chronology-before.json           |    24 +
+ .../photography-B-chronology-content-restored.json |    24 +
+ .../photography-B-chronology-edited.json           |    24 +
+ .../photography-B-chronology-import-original.json  |    24 +
+ ...photography-B-chronology-repeated-download.json |    24 +
+ .../photography-B-chronology-same-value.json       |    24 +
+ .../photography-B-chronology-saved.json            |    24 +
+ .../photography-B-chronology-undo-import.json      |    24 +
+ .../photography-B-chronology.json                  |   219 +
+ .../photography-B-fresh-before-import.json         |     6 +
+ .../photography-B-fresh-import-comparison.json     |    51 +
+ .../photography-B-fresh-import.json                |    24 +
+ .../photography-B-initial-1440x960.jpg             |   Bin 0 -> 82976 bytes
+ .../photography-B-initial.json                     |     6 +
+ .../photography-B-inquiry.eml                      |   121 +
+ .../photography-B-inquiry.txt                      |    35 +
+ .../photography-B-keyboard-edit.json               |    19 +
+ .../photography-B-offline-attribution.json         |   121 +
+ .../photography-B-offline-complete.json            |   320 +
+ .../photography-B-offline-credits.jpg              |   Bin 0 -> 72061 bytes
+ .../photography-B-offline-first-navigation.jpg     |   Bin 0 -> 175247 bytes
+ .../photography-B-offline-native.json              |    24 +
+ .../photography-B-post-edit.json                   |    24 +
+ ...hotography-B-unchanged-transfer-comparison.json |    53 +
+ .../photography-B-unchanged-transfer.json          |    24 +
+ .../plain-brief-bookshop/refinement-7/app.js       |   360 +
+ .../refinement-7/evolution.css                     |   124 +
+ .../plain-brief-bookshop/refinement-7/index.html   |    33 +
+ .../refinement-7/owner-config.js                   |     7 +
+ .../plain-brief-bookshop/refinement-7/sw.js        |     5 +
+ .../plain-brief-photography/refinement-10/app.js   |   301 +
+ .../refinement-10/credits.html                     |     1 +
+ .../refinement-10/evolution.css                    |   122 +
+ .../refinement-10/index.html                       |    70 +
+ .../refinement-10/offline.js                       |     6 +
+ .../refinement-10/owner-config.js                  |     6 +
+ .../plain-brief-photography/refinement-10/sw.js    |     5 +
+ .../studies/stillwork/refinement-44/demo/demo.js   |   878 +
+ .../stillwork/refinement-44/demo/evolution.css     |   256 +
+ .../stillwork/refinement-44/demo/index.html        |    57 +
+ .../studies/stillwork/refinement-44/demo/sw.js     |     5 +
+ .../ordinary-evolution-116/profile-cleanup.json    |    12 +
+ .../release-final-checks.json                      |    89 +
+ .../plain-brief-bookshop/refinement-8/app.js       |   360 +
+ .../refinement-8/evolution.css                     |   130 +
+ .../plain-brief-bookshop/refinement-8/index.html   |    33 +
+ .../refinement-8/owner-config.js                   |     7 +
+ .../plain-brief-bookshop/refinement-8/sw.js        |     5 +
+ .../plain-brief-photography/refinement-11/app.js   |   305 +
+ .../refinement-11/credits.html                     |     1 +
+ .../refinement-11/evolution.css                    |   132 +
+ .../refinement-11/index.html                       |    70 +
+ .../refinement-11/offline.js                       |     6 +
+ .../refinement-11/owner-config.js                  |     6 +
+ .../plain-brief-photography/refinement-11/sw.js    |     5 +
+ .../studies/stillwork/refinement-45/demo/demo.js   |   878 +
+ .../stillwork/refinement-45/demo/evolution.css     |   273 +
+ .../stillwork/refinement-45/demo/index.html        |    57 +
+ .../studies/stillwork/refinement-45/demo/sw.js     |     5 +
+ .../source-finalization.json                       |    35 +
+ .../source-manifest.initial.json                   |    98 +
+ .../v08/ordinary-evolution-116/source-replay.json  |    88 +
+ .../source-syntax-checks.json                      |    56 +
+ .../v08/ordinary-evolution-116/static-check.log    |   455 +
+ .../stillwork-A-1440x960-2x.jpg                    |   Bin 0 -> 102375 bytes
+ .../stillwork-A-1440x960-2x.json                   |  3332 ++++
+ .../stillwork-A-1440x960-normal.jpg                |   Bin 0 -> 115021 bytes
+ .../stillwork-A-1440x960-normal.json               |  3332 ++++
+ .../stillwork-A-320x568-2x.jpg                     |   Bin 0 -> 34098 bytes
+ .../stillwork-A-320x568-2x.json                    |  3062 ++++
+ .../stillwork-A-320x568-normal.jpg                 |   Bin 0 -> 33917 bytes
+ .../stillwork-A-320x568-normal.json                |  3062 ++++
+ .../stillwork-A-390x480-2x.jpg                     |   Bin 0 -> 35562 bytes
+ .../stillwork-A-390x480-2x.json                    |  3062 ++++
+ .../stillwork-A-390x480-normal.jpg                 |   Bin 0 -> 31271 bytes
+ .../stillwork-A-390x480-normal.json                |  3062 ++++
+ .../stillwork-A-390x844-2x.jpg                     |   Bin 0 -> 42475 bytes
+ .../stillwork-A-390x844-2x.json                    |  3062 ++++
+ .../stillwork-A-390x844-normal.jpg                 |   Bin 0 -> 64880 bytes
+ .../stillwork-A-390x844-normal.json                |  3062 ++++
+ .../stillwork-A-after-link.json                    |    83 +
+ .../stillwork-A-initial-1440x960.jpg               |   Bin 0 -> 33728 bytes
+ .../stillwork-A-initial.json                       |     6 +
+ .../stillwork-A-keyboard-edit.json                 |    19 +
+ .../stillwork-A-link-320x568-2x.jpg                |   Bin 0 -> 22726 bytes
+ .../stillwork-A-link-affordance.json               |  2656 +++
+ .../stillwork-A-link-comparison.json               |   176 +
+ .../stillwork-A-offline-complete.json              |   202 +
+ .../stillwork-A-offline-first-navigation.jpg       |   Bin 0 -> 116429 bytes
+ .../stillwork-A-offline-native.json                |    83 +
+ .../stillwork-A-post-edit.json                     |    83 +
+ .../ordinary-evolution-116/stillwork-A-reply.txt   |     7 +
+ .../stillwork-A-unchanged-transfer-comparison.json |   153 +
+ .../stillwork-A-unchanged-transfer.json            |    71 +
+ .../stillwork-A-unlinked-conversation-1440x960.jpg |   Bin 0 -> 141560 bytes
+ .../stillwork-B-1440x960-2x.jpg                    |   Bin 0 -> 114296 bytes
+ .../stillwork-B-1440x960-2x.json                   |  3332 ++++
+ .../stillwork-B-1440x960-normal.jpg                |   Bin 0 -> 120929 bytes
+ .../stillwork-B-1440x960-normal.json               |  3332 ++++
+ .../stillwork-B-320x568-2x.jpg                     |   Bin 0 -> 35619 bytes
+ .../stillwork-B-320x568-2x.json                    |  3062 ++++
+ .../stillwork-B-320x568-normal.jpg                 |   Bin 0 -> 32636 bytes
+ .../stillwork-B-320x568-normal.json                |  3062 ++++
+ .../stillwork-B-390x480-2x.jpg                     |   Bin 0 -> 36218 bytes
+ .../stillwork-B-390x480-2x.json                    |  3062 ++++
+ .../stillwork-B-390x480-normal.jpg                 |   Bin 0 -> 30170 bytes
+ .../stillwork-B-390x480-normal.json                |  3062 ++++
+ .../stillwork-B-390x844-2x.jpg                     |   Bin 0 -> 47272 bytes
+ .../stillwork-B-390x844-2x.json                    |  3062 ++++
+ .../stillwork-B-390x844-normal.jpg                 |   Bin 0 -> 64421 bytes
+ .../stillwork-B-390x844-normal.json                |  3062 ++++
+ .../stillwork-B-after-link.json                    |    83 +
+ .../stillwork-B-entry-native-authoring.json        |    38 +
+ .../stillwork-B-entry-native-document.json         |    29 +
+ .../stillwork-B-final-entry-320x568-2x.json        |  1778 ++
+ .../stillwork-B-final-entry.json                   |    34 +
+ .../stillwork-B-final-initial-1440x960.jpg         |   Bin 0 -> 33651 bytes
+ .../stillwork-B-final-initial-320x568-2x.jpg       |   Bin 0 -> 16682 bytes
+ .../stillwork-B-final-initial-320x568-normal.jpg   |   Bin 0 -> 13451 bytes
+ .../stillwork-B-final-link-1440x960-2x.jpg         |   Bin 0 -> 151971 bytes
+ .../stillwork-B-final-link-1440x960-2x.json        |  2787 +++
+ .../stillwork-B-final-link-1440x960-normal.jpg     |   Bin 0 -> 141379 bytes
+ .../stillwork-B-final-link-1440x960-normal.json    |  2787 +++
+ .../stillwork-B-final-link-320x568-2x.jpg          |   Bin 0 -> 21998 bytes
+ .../stillwork-B-final-link-320x568-2x.json         |  2692 +++
+ .../stillwork-B-final-link-320x568-normal.jpg      |   Bin 0 -> 33365 bytes
+ .../stillwork-B-final-link-320x568-normal.json     |  2682 +++
+ .../stillwork-B-final-link-390x480-2x.jpg          |   Bin 0 -> 24460 bytes
+ .../stillwork-B-final-link-390x480-2x.json         |  2682 +++
+ .../stillwork-B-final-link-390x480-normal.jpg      |   Bin 0 -> 31140 bytes
+ .../stillwork-B-final-link-390x480-normal.json     |  2682 +++
+ .../stillwork-B-final-link-390x844-2x.jpg          |   Bin 0 -> 47503 bytes
+ .../stillwork-B-final-link-390x844-2x.json         |  2682 +++
+ .../stillwork-B-final-link-390x844-normal.jpg      |   Bin 0 -> 59642 bytes
+ .../stillwork-B-final-link-390x844-normal.json     |  2682 +++
+ .../stillwork-B-final-link-native-comparison.json  |   175 +
+ .../stillwork-B-final-link-native.json             |    83 +
+ .../stillwork-B-final-offline-native.json          |    83 +
+ .../stillwork-B-final-offline.jpg                  |   Bin 0 -> 130418 bytes
+ .../stillwork-B-final-offline.json                 |   203 +
+ .../stillwork-B-fresh-before-import.json           |     6 +
+ .../stillwork-B-fresh-import-comparison.json       |   175 +
+ .../stillwork-B-fresh-import.json                  |    83 +
+ .../stillwork-B-initial-1440x960.jpg               |   Bin 0 -> 36285 bytes
+ .../stillwork-B-initial.json                       |     6 +
+ .../stillwork-B-keyboard-edit.json                 |    19 +
+ .../stillwork-B-link-320x568-2x.jpg                |   Bin 0 -> 22067 bytes
+ .../stillwork-B-link-affordance.json               |  2671 +++
+ .../stillwork-B-link-comparison.json               |   176 +
+ .../stillwork-B-link-label-layout-prototype.json   |   219 +
+ ...tillwork-B-link-layout-prototype-320x568-2x.jpg |   Bin 0 -> 23166 bytes
+ ...k-B-link-original-label-overflow-320x568-2x.jpg |   Bin 0 -> 23162 bytes
+ .../stillwork-B-offline-complete.json              |   202 +
+ .../stillwork-B-offline-first-navigation.jpg       |   Bin 0 -> 103907 bytes
+ .../stillwork-B-offline-native.json                |    83 +
+ .../stillwork-B-post-edit.json                     |    83 +
+ .../ordinary-evolution-116/stillwork-B-reply.txt   |     7 +
+ .../stillwork-B-unchanged-transfer-comparison.json |   153 +
+ .../stillwork-B-unchanged-transfer.json            |    71 +
+ .../stillwork-B-unlinked-conversation-1440x960.jpg |   Bin 0 -> 142407 bytes
+ .../stillwork-final-link-summary.json              |   388 +
+ .../successor-head-comparison.json                 |    58 +
+ .../integration-108/release108-ci-current.json     |    26 +
+ .../integration-108/release108-commit.json         |     9 +
+ .../integration-108/release108-commit.log          |   821 +
+ .../integration-108/release108-diff-check.log      |  4627 +++++
+ .../integration-108/release108-push.log            |     2 +
+ .../release108-source-diff-check.log               |     0
+ .../integration-108/release108-stage.log           |     0
+ .../integration-108/release108-stat.log            |   840 +
+ .../integration-119/ai114-diff-check.log           |     0
+ .../integration-119/ai114-git-publication.json     |    26 +
+ .../integration-119/ai114-publication-process.log  |     3 +
+ .../integration-119/ai114-report-process.log       |     1 +
+ .../integration-119/bookshop8-portable-process.log |     1 +
+ .../bookshop8-portable/offline-export.json         |   172 +
+ .../bookshop8-portable/offline-imported.png        |   Bin 0 -> 47420 bytes
+ .../bookshop8-portable/verification.json           |    35 +
+ .../whole-browser-cold-offline.png                 |   Bin 0 -> 64847 bytes
+ .../canonical116-after/docs/demo/demo.js           |   878 +
+ .../canonical116-after/docs/demo/evolution.css     |   277 +
+ .../canonical116-after/docs/demo/index.html        |    57 +
+ .../canonical116-after/docs/demo/sw.js             |     5 +
+ .../docs/studies/plain-brief-photography/app.js    |   305 +
+ .../studies/plain-brief-photography/evolution.css  |   132 +
+ .../studies/plain-brief-photography/index.html     |    86 +
+ .../docs/studies/plain-brief-photography/sw.js     |     5 +
+ .../canonical116-integration-first-attempt.log     |     8 +
+ .../canonical116-integration-process.log           |     1 +
+ .../canonical116-native-process.log                |    21 +
+ .../canonical116-preimages/docs/demo/demo.js       |   878 +
+ .../canonical116-preimages/docs/demo/evolution.css |   259 +
+ .../canonical116-preimages/docs/demo/index.html    |    57 +
+ .../canonical116-preimages/docs/demo/sw.js         |     5 +
+ .../docs/studies/plain-brief-photography/app.js    |   301 +
+ .../studies/plain-brief-photography/evolution.css  |   121 +
+ .../studies/plain-brief-photography/index.html     |    86 +
+ .../docs/studies/plain-brief-photography/sw.js     |     5 +
+ .../integration-119/canonical116-syntax.json       |    26 +
+ .../replay-20261206T220024Z/RESULT.json            |    53 +
+ .../before-full-browser-close.json                 |   276 +
+ .../bookshop-canonical-native.jpg                  |   Bin 0 -> 84444 bytes
+ .../bookshop-canonical-receipt.txt                 |    23 +
+ .../bookshop-canonical-receipt.txt-delivery.json   |     5 +
+ .../bookshop-canonical.json                        |   172 +
+ .../bookshop-canonical.json-delivery.json          |     5 +
+ .../bookshop-cold-offline.jpg                      |   Bin 0 -> 84444 bytes
+ .../bookshop-cold-receipt.txt                      |    23 +
+ .../bookshop-cold-receipt.txt-delivery.json        |     5 +
+ .../replay-20261206T220024Z/bookshop-cold.json     |   172 +
+ .../bookshop-cold.json-delivery.json               |     5 +
+ .../replay-20261206T220024Z/bookshop-fresh.json    |   172 +
+ .../bookshop-fresh.json-delivery.json              |     5 +
+ .../replay-20261206T220024Z/cold-credits.json      |   121 +
+ .../cold-credits.json-delivery.json                |     5 +
+ .../photography-canonical-draft.eml                |   121 +
+ .../photography-canonical-draft.eml-delivery.json  |     5 +
+ .../photography-canonical-email-content.json       |    30 +
+ .../photography-canonical-native.jpg               |   Bin 0 -> 154141 bytes
+ .../photography-canonical.json                     |    24 +
+ .../photography-canonical.json-delivery.json       |     5 +
+ .../photography-cold-draft.eml                     |   121 +
+ .../photography-cold-draft.eml-delivery.json       |     5 +
+ .../photography-cold-email-content.json            |    30 +
+ .../photography-cold-offline.jpg                   |   Bin 0 -> 154141 bytes
+ .../replay-20261206T220024Z/photography-cold.json  |    24 +
+ .../photography-cold.json-delivery.json            |     5 +
+ .../replay-20261206T220024Z/photography-fresh.json |    24 +
+ .../photography-fresh.json-delivery.json           |     5 +
+ .../stillwork-canonical-native.jpg                 |   Bin 0 -> 125034 bytes
+ .../stillwork-canonical-reply.txt                  |     7 +
+ .../stillwork-canonical-reply.txt-delivery.json    |     5 +
+ .../stillwork-canonical.json                       |    83 +
+ .../stillwork-canonical.json-delivery.json         |     5 +
+ .../stillwork-cold-offline.jpg                     |   Bin 0 -> 125034 bytes
+ .../stillwork-cold-reply.txt                       |     7 +
+ .../stillwork-cold-reply.txt-delivery.json         |     5 +
+ .../replay-20261206T220024Z/stillwork-cold.json    |    83 +
+ .../stillwork-cold.json-delivery.json              |     5 +
+ .../replay-20261206T220024Z/stillwork-fresh.json   |    83 +
+ .../stillwork-fresh.json-delivery.json             |     5 +
+ .../integration-119/case-viewer-process.log        |     1 +
+ .../integration-119/gallery-1440x960.jpg           |   Bin 0 -> 247934 bytes
+ .../integration-119/gallery-390x844.jpg            |   Bin 0 -> 199130 bytes
+ .../integration-119/gallery119-first-attempt.json  |    17 +
+ .../gallery119-followup-process.log                |     1 +
+ .../integration-119/gallery119-process.log         |     5 +
+ .../release-checks/integration-119/gallery119.json |   165 +
+ .../integration-119/native116-preparation.log      |     1 +
+ .../ordinary116-canonical-integration.json         |    85 +
+ .../integration-119/public-preimages/README.md     |   137 +
+ .../public-preimages/README.zh-TW.md               |   130 +
+ .../public-preimages/docs/cases/index.html         |    91 +
+ .../public-preimages/docs/cases/product-data.js    |  5818 +++++++
+ .../public-preimages/docs/compare/index.html       |    36 +
+ .../public-preimages/docs/reviews/v08/README.md    |   765 +
+ .../docs/studies/plain-brief-bookshop/index.html   |    27 +
+ .../public-preimages/docs/work/index.html          |    84 +
+ .../public-preimages/docs/work/preview.jpg         |   Bin 0 -> 197023 bytes
+ .../integration-119/publication119-process.log     |     1 +
+ .../integration-119/publication119-source.json     |    45 +
+ .../integration-119/release119-files.json          |  4132 +++++
+ .../integration-119/static-case-render-process.log |    20 +
+ .../publication-git-process.log                    |     4 +
+ .../v08/skill-evolution-114/publication-git.json   |     9 +
+ .../v08/skill-evolution-114/release-ci-final.json  |    24 +
+ 1032 files changed, 521728 insertions(+), 85 deletions(-)

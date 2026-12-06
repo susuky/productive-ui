@@ -1,0 +1,11 @@
+html=(W/'candidate/index.html').read_text().replace('<option value="waiting">Waiting for parts</option>','<option value="waiting">Awaiting parts</option>')
+html=html.replace('id="back" class="quiet"','id="back" class="quiet" aria-label="Back to bench"')
+(W/'candidate/index.html').write_text(html)
+css=(W/'candidate/app.css').read_text()
+css+='\n/* Date controls reflow with actual text size. */\n.field-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr))}\n'
+(W/'candidate/app.css').write_text(css)
+js=(W/'candidate/app.js').read_text()
+js=js.replace("$('#notes-mode').textContent=enabled?'Work':'Notes';", "$('#notes-mode').textContent=enabled?'Work':'Notes';\n $('#back').textContent=enabled?'←':'← Bench';\n $('#save').textContent=enabled?'Save':'Save repair';\n $('#notes-heading').textContent=enabled?'Notes':'Workshop notes';")
+(W/'candidate/app.js').write_text(js)
+(E/'enlargement-original-findings.json').write_text(json.dumps({'observedScreens':['work-320x568-native-select-2x.png','notes-320x568-2x.png','notes-390x480-2x.png'],'issues':[{'issue':'Native date fields truncate displayed value at 320px with text doubled.','fix':'Field columns now use text-relative minimum width and reflow to one column.'},{'issue':'Native waiting-status option is truncated at the same size.','fix':'Shorten the native option to Awaiting parts; preserve stored waiting value.'},{'issue':'Notes heading and toolbar consume 318px at 320x568, leaving a 250px editor.','fix':'Focused mode uses Notes, Save and a named back arrow; regular work keeps its full labels.'}],'originalFilesPreserved':True},indent=2))
+print('OBSERVED_ENLARGEMENT_FIXES_WRITTEN')

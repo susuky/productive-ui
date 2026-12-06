@@ -2,11 +2,81 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "products/atlas/v08/iteration-112/README.md",
+    "report": "products/atlas/v08/iteration-120/README.md",
     "task": "Record the day. Write a complete note. Finish the workout.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "Seven frontend files integrated and deployed; actual typecheck and production build exit 0",
+    "afterCommit": "Four frontend files integrated; actual typecheck/build exit 0; published 2026-12-06T22:40:10Z without restarting the backend",
     "views": [
+      {
+        "id": "atlas-evolution120-01",
+        "label": "Training controls · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Training controls · 1440 × 960",
+        "beforeRevision": "Actual integrated Atlas112",
+        "afterRevision": "Atlas120 initial layout freeze; final selector-scope follow-up recorded separately",
+        "note": "Same complete native workload, viewport and actual text enlargement. These primary images belong to the initial120 layout freeze. The final deployed120 narrows every new grid selector to weight/reps rows; its mixed weight/time/reps native follow-up and exact captures are separate. Full content and original failures remain available.",
+        "originalBefore": "evidence/v08/atlas-evolution-120/before-session-1440x960-normal.png",
+        "originalAfter": "evidence/v08/atlas-evolution-120/after-session-1440x960-normal.png",
+        "before": "products/atlas/v08/iteration-120/01-before.png",
+        "after": "products/atlas/v08/iteration-120/01-after.png"
+      },
+      {
+        "id": "atlas-evolution120-02",
+        "label": "Mobile training controls · 390 × 844",
+        "width": 390,
+        "height": 844,
+        "description": "Mobile training controls · 390 × 844",
+        "beforeRevision": "Actual integrated Atlas112",
+        "afterRevision": "Atlas120 initial layout freeze; final selector-scope follow-up recorded separately",
+        "note": "Same complete native workload, viewport and actual text enlargement. These primary images belong to the initial120 layout freeze. The final deployed120 narrows every new grid selector to weight/reps rows; its mixed weight/time/reps native follow-up and exact captures are separate. Full content and original failures remain available.",
+        "originalBefore": "evidence/v08/atlas-evolution-120/before-session-390x844-normal.png",
+        "originalAfter": "evidence/v08/atlas-evolution-120/after-session-390x844-normal.png",
+        "before": "products/atlas/v08/iteration-120/02-before.png",
+        "after": "products/atlas/v08/iteration-120/02-after.png"
+      },
+      {
+        "id": "atlas-evolution120-03",
+        "label": "Aligned training values · 320 × 568 · 2× text",
+        "width": 320,
+        "height": 568,
+        "description": "Aligned training values · 320 × 568 · 2× text",
+        "beforeRevision": "Actual integrated Atlas112",
+        "afterRevision": "Atlas120 initial layout freeze; final selector-scope follow-up recorded separately",
+        "note": "Same complete native workload, viewport and actual text enlargement. These primary images belong to the initial120 layout freeze. The final deployed120 narrows every new grid selector to weight/reps rows; its mixed weight/time/reps native follow-up and exact captures are separate. Full content and original failures remain available.",
+        "originalBefore": "evidence/v08/atlas-evolution-120/before-session-320x568-2x.png",
+        "originalAfter": "evidence/v08/atlas-evolution-120/after-session-320x568-2x.png",
+        "before": "products/atlas/v08/iteration-120/03-before.png",
+        "after": "products/atlas/v08/iteration-120/03-after.png"
+      },
+      {
+        "id": "atlas-evolution120-04",
+        "label": "Short-phone training values · 390 × 480 · 2× text",
+        "width": 390,
+        "height": 480,
+        "description": "Short-phone training values · 390 × 480 · 2× text",
+        "beforeRevision": "Actual integrated Atlas112",
+        "afterRevision": "Atlas120 initial layout freeze; final selector-scope follow-up recorded separately",
+        "note": "Same complete native workload, viewport and actual text enlargement. These primary images belong to the initial120 layout freeze. The final deployed120 narrows every new grid selector to weight/reps rows; its mixed weight/time/reps native follow-up and exact captures are separate. Full content and original failures remain available.",
+        "originalBefore": "evidence/v08/atlas-evolution-120/before-session-390x480-2x.png",
+        "originalAfter": "evidence/v08/atlas-evolution-120/after-session-390x480-2x.png",
+        "before": "products/atlas/v08/iteration-120/04-before.png",
+        "after": "products/atlas/v08/iteration-120/04-after.png"
+      },
+      {
+        "id": "atlas-evolution120-05",
+        "label": "Complete expanded title · 320 × 568 · 2× text",
+        "width": 320,
+        "height": 568,
+        "description": "Complete expanded title · 320 × 568 · 2× text",
+        "beforeRevision": "Actual integrated Atlas112",
+        "afterRevision": "Atlas120 initial layout freeze; final selector-scope follow-up recorded separately",
+        "note": "Same complete native workload, viewport and actual text enlargement. These primary images belong to the initial120 layout freeze. The final deployed120 narrows every new grid selector to weight/reps rows; its mixed weight/time/reps native follow-up and exact captures are separate. Full content and original failures remain available.",
+        "originalBefore": "evidence/v08/atlas-evolution-120/before-expanded-title-320x568-2x.png",
+        "originalAfter": "evidence/v08/atlas-evolution-120/after-expanded-title-320x568-2x.png",
+        "before": "products/atlas/v08/iteration-120/05-before.png",
+        "after": "products/atlas/v08/iteration-120/05-after.png"
+      },
       {
         "id": "atlas-evolution112-01",
         "label": "Actual recorded strength · 1440 × 960",
@@ -2447,22 +2517,34 @@ export const cases = [
         "after": "products/atlas/v08/iteration-9/after/after-1.png"
       }
     ],
-    "capture": "The two new desktop pairs preserve the same native workload and capture settings. The phone default retains its explicitly named Atlas104 comparison; every historical pair remains attached to its own version.",
+    "capture": "Five new primary pairs retain the exact Atlas120 initial layout freeze and complete original native workload. Final selector-scope follow-up images are separately linked; all442 historical pairs remain versioned.",
     "changes": [
-      "Recover the complete pending note after an immediate reload.",
-      "Show actually recorded exercises and their latest strength estimates.",
-      "Make set headings readable and make first-template creation explicit."
+      "Open the complete exercise catalogue directly after adding the first movement.",
+      "Move notes into the existing session heading and align enlarged weight, reps and RPE.",
+      "Keep complete long titles visible while reducing excess inset and preserving real control sizes."
     ],
     "checks": [
-      "Twenty original native records, ordering and 48 relations survive; the authored edit and new template yield 22 records and 52 relations.",
-      "Whole browser and runtime closed; full notes and ten sets remain available on offline first navigation.",
-      "Fresh source-blind cold115 authors its own workload and freezes integrated112 at 95/100, passing its declared world-class rule."
+      "The complete original20 records,60 timestamps,two full notes and ten sets survive fresh native transfer and whole-browser/runtime offline reopening.",
+      "At320×568 with2× text,the first set’s lowest control moves from y573.33 to406.39; its values align on one row.",
+      "The final native mixed weight/time/reps row preserves35kg,30seconds,12reps and RPE7 after keyboard entry,Save and Reload."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "Durable note editing, actual recorded strength and readable training.",
+    "iteration": "Full exercise discovery, aligned enlarged training and more room for the actual session.",
     "method": "Same complete native original in isolated accounts; matched viewport and actual text enlargement. Native middle edits, Undo, full-browser offline restart and empty-account transfer retain complete records.",
-    "review": "Cold115 independently operates integrated112 and freezes 95/100 under its own preregistered world-class threshold. Its four remaining layout and discovery deductions are preserved. Cold107’s 88.5 belongs to integrated104.",
+    "review": "Cold115 freezes integrated112 at95/100 under its own rubric. Evolution120 addresses its four findings and has separate complete before/after and actual deployment evidence. A new independent review operates the deployed120 build; no score is substituted here.",
     "evidence": [
+      {
+        "label": "Atlas120 actual frontend integration and deployment",
+        "href": "../reviews/v08/atlas-evolution-120/ACTUAL.md"
+      },
+      {
+        "label": "Atlas120 complete before/after and follow-up",
+        "href": "../reviews/v08/atlas-evolution-120/report.md"
+      },
+      {
+        "label": "Final mixed weight/time/reps selector follow-up",
+        "href": "../reviews/v08/atlas-evolution-120/followup-results.json"
+      },
       {
         "label": "Atlas112 actual integration and deployment",
         "href": "../reviews/v08/atlas-evolution-112/INTEGRATION.md"
@@ -2757,8 +2839,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "atlas-evolution112-01",
-      "phone": "atlas-evolution104-02"
+      "desktop": "atlas-evolution120-01",
+      "phone": "atlas-evolution120-02"
     }
   },
   {

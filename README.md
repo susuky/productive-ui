@@ -63,10 +63,10 @@ The same skill also handles [authored HTML/SVG diagrams](skills/productive-ui/re
 
 | Product | Current implemented gain | Inspect |
 | --- | --- | --- |
-| Training Atlas | Evolution112 is deployed: complete pending-note recovery, actual recorded exercises, readable set headings and clear first-template creation. Fresh cold115 freezes 95 and passes its declared world-class rule; its four remaining deductions are public. | [Matched views, native operations and deployment](docs/cases/products/atlas/v08/iteration-112/README.md) |
+| Training Atlas | Evolution120 is deployed: complete exercise discovery, notes in the existing heading, and aligned enlarged weight/reps/RPE. At320×568 with2× text,the first set’s lowest control moves from y573.33 to406.39. Complete long titles,20 native records,60 timestamps and both long notes survive fresh transfer and whole-browser/runtime offline reopening. | [Matched views, complete native operations and deployment](docs/cases/products/atlas/v08/iteration-120/README.md) |
 | Kanso | Evolution113 is deployed: complete immediate typing, child orientation, direct mobile tags, full metadata and offline attachments. Four full notes, native relations, versions and PNG/CSV bytes survive fresh import and a whole-browser/runtime offline restart. Cold106’s 93 remains attached to105. | [Matched views, native operations and deployment](docs/cases/products/kanso/v08/iteration-113/README.md) |
 | Squoosh | A transparent PNG opens as lossless WebP and downloads at 7,544 bytes with its complete alpha plane preserved. Explicit codec preferences take precedence. Earlier control, stale-download and recovery checks remain available. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 442 paired views](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 447 paired views](https://susuky.github.io/productive-ui/cases/) |
 
 The records include source changes, real browser actions, failed probes, downloads where relevant and the exact comparison conditions. Atlas and Kanso use fictional accounts for public evidence; their normal deployments retain the existing user data.
 
@@ -96,33 +96,25 @@ The core skill loads decision-specific chapters as needed: art direction, typogr
 
 ## Comparison and independent judgment
 
-Latest sealed product judgments: **Kanso105 93, Atlas112 95, Stillwork44 96, bookshop7 98 and MANRI10 96**. Atlas115 and Kanso106 pass their own preregistered world-class rules. Ordinary111 labels all three products Strong under its own rubric; its mobile-layout and photography timestamp deductions remain public. Successors45/8/11 have separate complete native replay.
+| Most recently independently operated input | Original score | Reviewer’s judgment |
+| --- | ---: | --- |
+| [Training Atlas112](docs/reviews/v08/atlas-cold-115/phase1.md) | 95/100 | World-class Yes |
+| [Kanso105](docs/reviews/v08/kanso-cold-106/phase1.md) | 93/100 | World-class Yes |
+| [Stillwork45](docs/reviews/v08/ordinary-cold-117/phase1.md) | 17/20 | Daily Yes; world-class No |
+| [頁邊 bookshop8](docs/reviews/v08/ordinary-cold-117/phase1.md) | 18/20 | Daily and world-class Yes |
+| [MANRI11](docs/reviews/v08/ordinary-cold-117/phase1.md) | 19/20 | Daily and world-class Yes |
 
-[Kanso106](docs/reviews/v08/kanso-cold-106/phase1.md) accepts daily use and its preregistered world-class threshold. Five deductions concern title input, child-note orientation, mobile tag access, metadata width and prompt contrast; original failures and complete native comparisons remain available.
+Each fresh reviewer freezes its rubric, operates the complete interface with its own data, and seals the UI judgment before reading the Skill or competitors. Scores retain their original scales and exact operated versions. Atlas120 and Kanso113 have separate subsequent native replay and actual publication records.
 
-[Atlas107](docs/reviews/v08/atlas-cold-107/phase1.md) fails its immediate-reload note-edit replay twice and does not pass its world-class rule. Confirmed-save control runs, transfer of20 complete native records and 48 relationships, and whole-browser offline continuation pass. The subsequent repair has its own record.
+The latest [Atlas115 package review](docs/reviews/v08/atlas-cold-115/phase2.md) answers **No / Yes / Conditional** to uninstalling all nine specialists, autonomous product evolution, and novice world-class output. It adopts Productive UI as its sole active design instruction for operational web products. Its independently authored Repair Bench preserves11 complete native records and22 timestamp fields; the normal-phone notes editor grows from340px to701.7px. [First output, refinement and source replay](docs/reviews/v08/atlas-cold-115/phase2/REPLAY.md).
 
-[Atlas115](docs/reviews/v08/atlas-cold-115/phase1.md) independently authors a complete new workload against integrated112:20 native records,60 timestamp fields,two full long notes and ten sets survive fresh import and whole-browser/runtime offline continuation. It freezes95/100.
+That experiment identifies a real capture bug: an external CDP browser records a null viewport. [The operated Skill121 correction](docs/reviews/v08/skill-evolution-121/README.md) reads the actual1440×817 page dimensions, keeps configured1440×960 dimensions unchanged, and preserves the complete native note in live and offline captures.
 
-The [Kanso99](docs/reviews/v08/kanso-cold-99/phase2.md) and [Atlas100](docs/reviews/v08/atlas-cold-100/phase2.md) package reviews both choose Productive UI as their sole UI/UX skill and accept ordinary-brief world-class results and autonomous improvement. Each decision follows its own frozen UI review, nine official-source comparisons and recorded CLI operations. Their precise evidence scope and original deductions remain in the reports.
+Earlier Kanso99 and Atlas100 choose sole-skill adoption; ordinary103 answers No / Conditional / Conditional and Kanso106 answers Conditional / Yes / Conditional. Their individual reasons, nine official-source comparisons and original failures remain in the [complete review register](docs/reviews/v08/README.md).
 
-The newer [ordinary103 package review](docs/reviews/v08/ordinary-cold-103/phase2.md) answers **No / Conditional / Conditional** to sole-skill replacement, ordinary-brief world-class output and autonomous improvement. It would use Productive UI as its main web-product workflow and retain selected specialists. Its operated product scores are **Stillwork43 98, bookshop6 91 and MANRI9 91**. Pickup logistics and the studio inquiry destination drive the next implementation.
+The original benchmark retains11 arms×3 attempts,30 outputs and three Stitch dependency-unavailable attempts. Independent visual review36 inspects all66 desktop/phone images and ranks the three Productive UI first outputs first of11 groups at81.75/100; the next group scores76.47. Original task failures and later repairs remain separate.
 
-The latest [Kanso106 package review](docs/reviews/v08/kanso-cold-106/phase2.md) answers **Conditional / Yes / Conditional** to sole-skill adoption, autonomous product evolution, and novice world-class output. It adopts the sole workflow for bounded operational web products and retains selected specialists for their stated domains. Its ordinary Chinese repair-intake experiment preserves three complete records through the autonomous improvement cycle. [Skill114](docs/reviews/v08/skill-evolution-114/README.md) fixes its observed cross-framework version error and Chinese intake lookup; the original judgment stays frozen.
-
-The original benchmark registered **11 arms × 3 attempts**: Productive UI, a no-skill baseline and all nine listed alternatives. It retains 30 outputs and three Stitch dependency-unavailable attempts. Every arm uses the same task and evaluator; later retries and refinements have separate records.
-
-[Explore the benchmark](https://susuky.github.io/productive-ui/arena/) · [Comparison method and results](https://susuky.github.io/productive-ui/compare/)
-
-Fresh reviewers operate the result before reading its implementation rationale. Their original scores and deductions stay attached to the version they inspected. The review register records the three adoption questions: sole-skill replacement, world-class results from ordinary requests, and autonomous improvement.
-
-[Read the complete review register](docs/reviews/v08/README.md)
-
-The [three release31 independent generations](docs/arena/release31/README.md) score 10/11, 11/11 and 11/11 on their first outputs. Trial1’s feedback-informed repair is recorded separately at 11/11. Every original completed output was replayed with the same evaluator; original scores and visual judgments remain.
-
-The subsequent [anonymous visual review36](docs/reviews/v08/visual-cold-36/README.md) ranks the three new Productive UI first outputs **first of 11 groups at 81.75/100**; the next group scores 76.47. The reviewer inspected all 66 desktop/phone images and sealed its judgment before identities were revealed. All original outputs, scores and the separate first-output behavior failures remain visible.
-
-[New installed capabilities and operated evidence](docs/reviews/v08/skill-breadth-35/HANDOFF.md) cover source-backed visual acceptance, edit hooks, brand/media production, searchable stack guidance, additional native diagram models and broader Apple guidance.
+[Operate the original benchmark](https://susuky.github.io/productive-ui/arena/) · [Comparison method and results](https://susuky.github.io/productive-ui/compare/) · [Independent visual review](docs/reviews/v08/visual-cold-36/README.md) · [Three independent generation records](docs/arena/release31/README.md)
 
 ## Discoverability
 
