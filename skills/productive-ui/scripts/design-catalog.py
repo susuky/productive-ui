@@ -14,22 +14,31 @@ INDEX = ROOT / "data" / "design-catalog.json"
 def entries():
     return json.loads(INDEX.read_text())["entries"]
 
+def words(value):
+    return set(re.findall(r"[^\W_]+", str(value).casefold()))
+
+
 def search(args):
-    terms = set(re.findall(r"[\w-]+", " ".join(args.query).casefold()))
+    query = " ".join(args.query)
+    terms = words(query)
     results = []
     for entry in entries():
         if args.kind and entry["kind"] != args.kind:
             continue
         if args.density and entry.get("density") != args.density:
             continue
-        title = (entry["id"] + " " + entry["title"]).casefold()
-        keywords = " ".join(entry.get("keywords", [])).casefold()
-        body = json.dumps(entry, ensure_ascii=False).casefold()
-        found = [term for term in terms if term in body]
+        title = words(entry["id"] + " " + entry["title"])
+        keywords = words(" ".join(entry.get("keywords", [])))
+        description = words(" ".join(str(entry.get(key, "")) for key in
+                            ["composition", "use_when", "material", "display_font",
+                             "body_font", "creator", "review_actions", "version_scope"]))
+        found = terms & (title | keywords | description)
         if terms and not found:
             continue
-        score = sum(8 * (term in title) + 4 * (term in keywords) + (term in body) for term in found)
-        item = {**entry, "matched_terms": found}
+        score = sum(8 * (term in title) + 4 * (term in keywords) +
+                    (term in description) for term in found)
+        item = {**entry, "matched_terms": sorted(found),
+                "unmatched_terms": sorted(terms - found)}
         if args.version and entry["kind"] == "stack":
             item["project_version"] = args.version
             if entry["id"] == "javafx":
@@ -38,9 +47,17 @@ def search(args):
                 version = ".".join(args.version.split(".")[:2])
                 item["sources"] = [url.replace("/docs/", "/docs/" + version + "/") for url in entry["sources"]]
             item["version_action"] = "Read these sources for the project's installed version before using an API."
-        results.append((score, entry["id"], item))
-    results.sort(key=lambda row: (-row[0], row[1]))
-    print(json.dumps({"query": " ".join(args.query), "results": [row[2] for row in results[:args.limit]]}, ensure_ascii=False, indent=2))
+        results.append((len(found), score, entry["id"], item))
+    results.sort(key=lambda row: (-row[0], -row[1], row[2]))
+    # Prefer the best coverage of the request; a weaker one-word title match
+    # does not become an alternative to a direction matching its real task.
+    if terms and results:
+        results = [row for row in results if row[0] == results[0][0]]
+    selected = [row[3] for row in results[:args.limit]]
+    matched = set().union(*(set(row["matched_terms"]) for row in selected)) if selected else set()
+    print(json.dumps({"query": query, "unmatched_terms": sorted(terms - matched),
+                      "results": selected}, ensure_ascii=False, indent=2))
+
 
 def rgb(value):
     return {"colorSpace": "srgb", "components": [int(value[i:i+2], 16) / 255 for i in (1, 3, 5)], "alpha": 1}
