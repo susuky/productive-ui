@@ -16,13 +16,18 @@ const categoryNames={portrait:'人像',family:'家庭',brand:'個人品牌'};
 const timingNames={flexible:'時間彈性',weekday:'平日較方便',weekend:'週末較方便',fixed:'指定日期'};
 const locationNames={outdoor:'台南街巷／騎樓',home:'自己的家',workplace:'工作室／工作場域',studio:'租借攝影棚'};
 const fields=['service','people','month','date','timing','location','purpose','notes','name','contact'];
-const blank=()=>({schema:'manri-inquiry/v1',service:'',people:'',month:'',date:'',timing:'flexible',location:'',purpose:'',notes:'',name:'',contact:'',references:[],updatedAt:null,savedAt:null});
+const blank=()=>({schema:'manri-inquiry/v1',studio:{...window.MANRI_STUDIO},service:'',people:'',month:'',date:'',timing:'flexible',location:'',purpose:'',notes:'',name:'',contact:'',references:[],updatedAt:null,savedAt:null});
 let draft=blank(),filter='all',activePhoto=null,photoOpener=null,dirty=false,storageError=false,toastTimer=null,composing=false,previousImport=null;
 const $=id=>document.getElementById(id);
 const form=$('inquiry-form'),dialog=$('photo-dialog');
 function cleanRecord(record){
   if(!record || record.schema!=='manri-inquiry/v1') throw new Error('請選擇慢日下載的 JSON 草稿。');
   const d=blank();
+  if(record.studio){
+    const studio={...window.MANRI_STUDIO,...record.studio};
+    if(typeof studio.name!=='string'||!studio.name.trim()||typeof studio.email!=='string'||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(studio.email))throw new Error('草稿的工作室收件設定不完整。');
+    d.studio={...studio,name:studio.name.trim(),email:studio.email.trim()};
+  }
   fields.forEach(k=>{d[k]=typeof record[k]==='string'?record[k]:'';});
   if(!services[d.service])d.service='';
   if(!timingNames[d.timing])d.timing='flexible';
@@ -149,7 +154,7 @@ function inquiryText(){
  const selected=draft.references.map(id=>photos.find(p=>p.id===id)).map((p,i)=>(i+1)+'. '+p.title+'（'+categoryNames[p.category]+' / '+p.id+'）\n   概念影像・攝影 '+p.creator+'\n   '+p.source).join('\n')||'尚未選擇';
  const clothes={portrait:'1 套',family:'1–2 套',brand:'2–3 套'};
  const usage=draft.service==='brand'?'自有品牌網站與社群':'個人使用';
- return ['慢日攝影｜詢問草稿','姓名：'+(draft.name||'待填'),'聯絡方式：'+(draft.contact||'待填'),'方案：'+(s?s.name+' / '+serviceQuote(s)+' / '+s.minutes+' 分鐘 / '+s.images+' 張精修':'一起討論'),'方案人數／服裝：'+(s?s.people+' / '+clothes[draft.service]:'待討論'),'方案使用範圍：'+(s?usage:'待討論'),'拍攝人數：'+(draft.people?draft.people+' 人':'待討論'),'希望月份：'+(draft.month||'未指定'),'指定日期：'+(draft.date||'未指定'),'時間安排：'+timingNames[draft.timing],'地點：'+(locationNames[draft.location]||'一起討論'),'照片用途：'+(draft.purpose||'待討論'),'拍攝方向（依收藏順序）：\n'+selected,'想法與需求：\n'+(draft.notes||'待補充'),'','方案皆含拍攝前討論、台南市區一處場景與照片色調調整；選片後 14 個工作天交付。妝髮、付費場地、加購照片及廣告投放用途，另列需求討論。','','慢日為概念品牌；參考影像為授權概念選輯。此文件為詢問草稿。'].join('\n');
+ return ['慢日攝影｜詢問草稿','收件工作室：'+draft.studio.name+(draft.studio.demo?'（示範工作室）':''),'收件信箱：'+draft.studio.email,'姓名：'+(draft.name||'待填'),'聯絡方式：'+(draft.contact||'待填'),'方案：'+(s?s.name+' / '+serviceQuote(s)+' / '+s.minutes+' 分鐘 / '+s.images+' 張精修':'一起討論'),'方案人數／服裝：'+(s?s.people+' / '+clothes[draft.service]:'待討論'),'方案使用範圍：'+(s?usage:'待討論'),'拍攝人數：'+(draft.people?draft.people+' 人':'待討論'),'希望月份：'+(draft.month||'未指定'),'指定日期：'+(draft.date||'未指定'),'時間安排：'+timingNames[draft.timing],'地點：'+(locationNames[draft.location]||'一起討論'),'照片用途：'+(draft.purpose||'待討論'),'拍攝方向（依收藏順序）：\n'+selected,'想法與需求：\n'+(draft.notes||'待補充'),'','方案皆含拍攝前討論、台南市區一處場景與照片色調調整；選片後 14 個工作天交付。妝髮、付費場地、加購照片及廣告投放用途，另列需求討論。','','慢日為概念品牌；參考影像為授權概念選輯。此文件為詢問草稿。'].join('\n');
 }
 function summaryLine(label,value){const row=document.createElement('div');row.className='summary-line';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=value;row.append(l,v);return row;}
 function renderSummary(){
@@ -217,24 +222,24 @@ function utf8Base64(text){
 function base64Lines(text){return utf8Base64(text).match(/.{1,76}/g).join('\r\n');}
 function emailDraft(){
  const boundary='manri-inquiry-draft';
- return ['To: '+recipient.value.trim(),'Subject: =?UTF-8?B?'+utf8Base64(inquirySubject())+'?=','X-Unsent: 1','MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+boundary+'"','','--'+boundary,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',base64Lines(inquiryText()),'--'+boundary,'Content-Type: application/json; charset=UTF-8','Content-Disposition: attachment; filename="manri-inquiry.json"','Content-Transfer-Encoding: base64','',base64Lines(JSON.stringify(draft,null,2)),'--'+boundary+'--',''].join('\r\n');
+ return ['To: '+draft.studio.email,'Subject: =?UTF-8?B?'+utf8Base64(inquirySubject())+'?=','X-Unsent: 1','MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+boundary+'"','','--'+boundary,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',base64Lines(inquiryText()),'--'+boundary,'Content-Type: application/json; charset=UTF-8','Content-Disposition: attachment; filename="manri-inquiry.json"','Content-Transfer-Encoding: base64','',base64Lines(JSON.stringify(draft,null,2)),'--'+boundary+'--',''].join('\r\n');
 }
 $('open-handoff').addEventListener('click',()=>{
  save(true);handoffStatus('');$('share-inquiry').hidden=typeof navigator.share!=='function';
- handoffDialog.showModal();document.body.classList.add('dialog-open');recipient.focus({preventScroll:true});
+ $('recipient-name').textContent=draft.studio.name+(draft.studio.demo?' · 示範工作室':'');recipient.textContent=draft.studio.email;
+ handoffDialog.showModal();document.body.classList.add('dialog-open');$('download-email').focus({preventScroll:true});
 });
 $('close-handoff').addEventListener('click',()=>handoffDialog.close());
 handoffDialog.addEventListener('close',()=>{document.body.classList.remove('dialog-open');$('open-handoff').focus({preventScroll:true});});
 handoffDialog.addEventListener('click',event=>{if(event.target===handoffDialog){const r=handoffDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)handoffDialog.close();}});
 $('handoff-form').addEventListener('submit',event=>{
- event.preventDefault();if(!recipient.reportValidity())return;
+ event.preventDefault();
  const link=$('mail-draft-link');
- link.href='mailto:'+encodeURIComponent(recipient.value.trim()).replace('%40','@')+'?subject='+encodeURIComponent(inquirySubject())+'&body='+encodeURIComponent(inquiryText().replace(/\r?\n/g,'\r\n'));
+ link.href='mailto:'+encodeURIComponent(draft.studio.email).replace('%40','@')+'?subject='+encodeURIComponent(inquirySubject())+'&body='+encodeURIComponent(inquiryText().replace(/\r?\n/g,'\r\n'));
  link.click();
  handoffStatus('完整郵件草稿已準備，並已要求瀏覽器開啟郵件程式。請在郵件程式確認後送出。');
 });
 $('download-email').addEventListener('click',()=>{
- if(!recipient.reportValidity())return;
  downloadFile(emailDraft(),'message/rfc822','manri-inquiry.eml');
  handoffStatus('已下載完整郵件草稿，內含詢問文字與原生 JSON 附件。可用郵件程式開啟後送出。');
 });
@@ -250,6 +255,22 @@ $('share-inquiry').addEventListener('click',async()=>{
  try{await navigator.share(payload);handoffStatus('已交給系統分享。請在你選定的應用程式確認交付；此處草稿繼續保留。');}
  catch(error){handoffStatus(error.name==='AbortError'?'分享未完成，草稿仍保留。':'未能開啟系統分享。可改用郵件、下載或複製。',error.name!=='AbortError');}
  finally{sharing=false;$('share-inquiry').disabled=false;}
+});
+
+const studioDialog=$('studio-settings-dialog');
+$('open-studio-settings').addEventListener('click',()=>{
+ $('studio-name').value=draft.studio.name;$('studio-email').value=draft.studio.email;$('studio-demo').checked=!!draft.studio.demo;
+ $('studio-settings-status').textContent='';studioDialog.showModal();document.body.classList.add('dialog-open');$('studio-name').focus();
+});
+$('close-studio-settings').addEventListener('click',()=>studioDialog.close());
+studioDialog.addEventListener('close',()=>{document.body.classList.remove('dialog-open');$('open-studio-settings').focus({preventScroll:true});});
+$('studio-settings-form').addEventListener('submit',event=>{
+ event.preventDefault();const values=new FormData(event.target);
+ const name=String(values.get('name')).trim(),email=String(values.get('email')).trim();
+ if(!name||!email){$('studio-settings-status').textContent='請填妥工作室名稱與收件信箱。';return;}
+ draft.studio={...draft.studio,name,email,demo:values.has('demo')};
+ if(!save(true)){$('studio-settings-status').textContent='設定尚未儲存，請再試一次。';return;}
+ renderSummary();studioDialog.close();toast('工作室設定已儲存');
 });
 
 let briefMeasurements=new Map();

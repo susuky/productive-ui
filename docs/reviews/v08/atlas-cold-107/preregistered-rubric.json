@@ -1,0 +1,72 @@
+{
+  "review": "atlas-cold-107",
+  "phase": 1,
+  "registered_at_utc": "2026-12-06T19:32:07.973Z",
+  "evaluator": "independent cold product review",
+  "access_boundary": "Only original UI and native export payloads. No frontend source, bundle implementation, prior reviews, builder reports, scores, or product skill before Phase 1 freeze.",
+  "rubric": [
+    {
+      "id": "visual",
+      "weight": 15,
+      "standard": "Cohesive first screen, intentional typography and spacing, purposeful imagery, readable controls and balanced composition."
+    },
+    {
+      "id": "hierarchy",
+      "weight": 15,
+      "standard": "Training decisions and primary action are immediately legible; density supports repeated use without redundant labels or wasted rows."
+    },
+    {
+      "id": "workflow",
+      "weight": 20,
+      "standard": "Create linked training records, enter exercises and sets, complete next training, revise middle of old long notes, Undo/Redo, save and reload with predictable state."
+    },
+    {
+      "id": "responsive_access",
+      "weight": 20,
+      "standard": "1440x960,390x844,320x568,390x480 normal and actual text 2x retain readable full strings and usable controls; keyboard focus is visible and logical. Computed font-size and line-height must be measured, root16/browserzoom1."
+    },
+    {
+      "id": "novice",
+      "weight": 10,
+      "standard": "A user without design background can discover purpose, navigation, state and data-management actions from visible UI without instructions."
+    },
+    {
+      "id": "native_data",
+      "weight": 20,
+      "standard": "Full multilingual multi-paragraph data survives native export/import and true browser/runtime shutdown followed by offline startup; values, IDs, ordering and native relationships are preserved or actual remaps explicitly reported."
+    }
+  ],
+  "scoring": "Each dimension uses earned points out of its fixed weight. Deductions must identify observed defect, practical consequence, reproducible UI route and evidence. Untested required gates remain incomplete and do not count as passed.",
+  "world_class": {
+    "minimum_total": 92,
+    "minimum_each_dimension_fraction": 0.8,
+    "required": "All critical gates complete and passing; no blocker."
+  },
+  "critical_gates": [
+    "At least two substantial native workouts with exercises, ordered sets, weights, reps, RPE and full long bilingual notes.",
+    "Actual next workout completed through native UI.",
+    "Middle of older long note edited, Undo/Redo, saved and reloaded with full correct value.",
+    "Native exported file imported through native UI into separate blank runtime/profile; all payload values, IDs, ordering and relationships compared, with timestamp/owner remaps listed.",
+    "Entire browser and runtime stopped, then same profile opened offline; full native notes and data remain readable.",
+    "All representative dimensions and actual text 2x checked, with measured font-size/line-height and native SELECT normal line-height disclosed.",
+    "Essential action controls usable without clipping or obstruction; keyboard focus and long-string reachability checked."
+  ],
+  "blockers": [
+    "Any silent loss, truncation or misattachment of user-authored data.",
+    "Inability to complete a primary training operation through native UI.",
+    "Native export/import corrupts required values, IDs, order or relationships without an explicit documented mapping.",
+    "Required persisted training content cannot be read after full offline restart.",
+    "At a required size/text setting an essential action is unreachable, clipped or obscured with no operable native path."
+  ],
+  "evidence_policy": "Save a small set of meaningful screenshots, original native exports, exact field/order/relationship comparisons and replayable UI scripts; retain failures and record all incomplete checks. No checksums or hashes.",
+  "runtime": {
+    "dist": "/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-104/dist-integrated-actual",
+    "workspace": ".artifacts/atlas-cold-107/runtime",
+    "port": 24210,
+    "blank_port": 24211
+  },
+  "storage_start": {
+    "root": "76%",
+    "hdd": "31%"
+  }
+}

@@ -4,7 +4,7 @@ Implementation began on 5 December 2026 (Asia/Taipei). Each public response, sea
 
 ## Current implementation and observed search outcome
 
-The current catalogue contains **428 matched views**. The maintained sitemap contains **21 canonical routes**. The working gallery opens ten interfaces; the cases provide readable initial HTML, current source reports and full native preservation evidence. Actual Atlas96 and Kanso98 frontends are deployed in the daily products.
+The current catalogue contains **436 matched views**. The maintained sitemap contains **21 canonical routes**. The working gallery opens ten interfaces; the cases provide readable initial HTML, current source reports and full native preservation evidence. Actual Atlas104 and Kanso105 frontends are deployed in the daily products. The [current integration record](../reviews/v08/release-checks/integration-108/README.md) includes canonical Stillwork44, bookshop7 and MANRI10, complete native delivery checks and the independently frozen Kanso106 / Atlas107 judgments.
 
 A real Google browser observation for the unquoted query **productive-ui**, with English interface and Taiwan query settings, completed at **2026-12-06T17:18:50.019Z**. It exposed eight organic text results. The first was Behance; neither the Productive UI website nor its GitHub repository appeared in those eight results. [Ordered direct observation](https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-91/google-ui-observation.json). The organic-position-one criterion remains unmet.
 

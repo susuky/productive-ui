@@ -1,0 +1,1156 @@
+{
+  "reviewer": "ordinary-cold-103",
+  "phase": 1,
+  "frozen": true,
+  "frozenAt": "2026-12-06T18:58:29.840Z",
+  "preregisteredAt": "2026-12-06T18:25:20.329Z",
+  "workspace": "/home/nvidia/ping/productive-ui",
+  "inputs": [
+    "http://127.0.0.1:19544/studies/stillwork/refinement-43/demo/",
+    "http://127.0.0.1:19544/studies/plain-brief-bookshop/refinement-6/",
+    "http://127.0.0.1:19544/studies/plain-brief-photography/refinement-9/"
+  ],
+  "rubric": [
+    {
+      "name": "First impression, beauty, hierarchy",
+      "points": 20
+    },
+    {
+      "name": "Primary journey, novice discovery, efficiency",
+      "points": 25
+    },
+    {
+      "name": "Long content, native portability, complete identity and relationships",
+      "points": 25
+    },
+    {
+      "name": "Four viewports, true text doubling, reachable controls",
+      "points": 20
+    },
+    {
+      "name": "Browser-closed cold offline continuity",
+      "points": 10
+    }
+  ],
+  "worldClassRule": {
+    "scoreAtLeast": 92,
+    "eachCategoryAtLeastPercent": 80,
+    "gates": [
+      "Core task finished via native visible UI without product modification",
+      "Long content preserved byte-for-byte after middle edit/save/reload and applicable native export/import",
+      "All native payload IDs, relations and ordering survive fresh-profile native import",
+      "Cold browser offline first navigation retains work and native imagery/credits",
+      "Essential actions reachable in every sampled viewport normal and true2x; non-finite numeric measurements explicitly unknown, never passing"
+    ]
+  },
+  "products": [
+    {
+      "id": "stillwork",
+      "scores": [
+        20,
+        25,
+        25,
+        18,
+        10
+      ],
+      "total": 98,
+      "worldClass": true,
+      "gates": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "bookshop",
+      "scores": [
+        18,
+        20,
+        25,
+        18,
+        10
+      ],
+      "total": 91,
+      "worldClass": false,
+      "gates": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "failedCriteria": [
+        "total below 92"
+      ]
+    },
+    {
+      "id": "photography",
+      "scores": [
+        20,
+        16,
+        25,
+        20,
+        10
+      ],
+      "total": 91,
+      "worldClass": false,
+      "gates": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "failedCriteria": [
+        "total below 92",
+        "core category below 80 percent",
+        "studio recipient not supplied"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "SW-01",
+      "product": "stillwork",
+      "category": 3,
+      "points": 2,
+      "summary": "Desktop 2x fixed sidebar clips wordmark and Conversations label",
+      "evidence": [
+        "stillwork-document-v2-1440x960-true2x.jpg"
+      ]
+    },
+    {
+      "id": "BK-01",
+      "product": "bookshop",
+      "category": 0,
+      "points": 2,
+      "summary": "Repeated cover label and composition weaken distinction between individual books; visual judgment",
+      "evidence": [
+        "bookshop-first.jpg"
+      ]
+    },
+    {
+      "id": "BK-02",
+      "product": "bookshop",
+      "category": 1,
+      "points": 5,
+      "summary": "First-time pickup lacks street address and opening hours in storefront and reservation TXT",
+      "evidence": [
+        "bookshop-reservation.txt",
+        "actions.json"
+      ]
+    },
+    {
+      "id": "BK-03",
+      "product": "bookshop",
+      "category": 3,
+      "points": 2,
+      "summary": "320px 2x reservation title remains in narrow column with cover space, causing excess vertical travel",
+      "evidence": [
+        "bookshop-reservation-320x568-true2x.jpg"
+      ]
+    },
+    {
+      "id": "PH-01",
+      "product": "photography",
+      "category": 1,
+      "points": 8,
+      "summary": "Send inquiry asks visitor for unknown studio recipient email",
+      "evidence": [
+        "actions.json",
+        "photography-inquiry.eml"
+      ]
+    },
+    {
+      "id": "PH-02",
+      "product": "photography",
+      "category": 1,
+      "points": 1,
+      "summary": "Attribution JSON down-arrow link navigates to raw JSON rather than download",
+      "evidence": [
+        "photography-assets-native-navigation.jpg",
+        "photography-assets.json"
+      ]
+    }
+  ],
+  "independence": {
+    "shippingSkillRead": false,
+    "productSourceRead": false,
+    "readmeRead": false,
+    "oldReviewsRead": false,
+    "patchesRead": false,
+    "rationaleRead": false,
+    "competitorsRead": false,
+    "otherAgentFindingsRead": false
+  },
+  "nativeResults": {
+    "stillwork": {
+      "replyFormat": "TXT",
+      "notesImportFullPayloadDifferences": [],
+      "workspaceImportFullPayloadDifferences": [],
+      "coldOfflineDifferences": [],
+      "notesOrder": [
+        2,
+        1
+      ],
+      "linkedNote": {
+        "id": 1,
+        "conversationId": 1
+      },
+      "longEditUndoRedoSaveReload": true,
+      "short2xContinuedSave": true
+    },
+    "bookshop": {
+      "nativeFormats": [
+        "JSON",
+        "TXT"
+      ],
+      "books": 9,
+      "reservations": 2,
+      "reservationStatuses": [
+        "collected",
+        "pending"
+      ],
+      "itemOrder": [
+        "book-1",
+        "river",
+        "type"
+      ],
+      "quantities": [
+        2,
+        1,
+        1
+      ],
+      "firstTotalTWD": 1840,
+      "freshImportDataDifferences": [],
+      "coldOfflineDataDifferences": [],
+      "longEditUndoRedoSaveReload": true,
+      "visibleCollectionUndo": true,
+      "short2xSubmit": true
+    },
+    "photography": {
+      "nativeFormats": [
+        "JSON",
+        "TXT",
+        "EML"
+      ],
+      "freshImportDifferences": [
+        {
+          "path": "/updatedAt",
+          "before": "2026-12-06T18:37:58.048Z",
+          "after": "2026-12-06T18:43:16.187Z"
+        },
+        {
+          "path": "/savedAt",
+          "before": "2026-12-06T18:37:58.048Z",
+          "after": "2026-12-06T18:43:16.187Z"
+        }
+      ],
+      "coldOfflineDifferences": [
+        {
+          "path": "/updatedAt",
+          "before": "2026-12-06T18:43:16.187Z",
+          "after": "2026-12-06T18:44:32.318Z"
+        },
+        {
+          "path": "/savedAt",
+          "before": "2026-12-06T18:43:16.187Z",
+          "after": "2026-12-06T18:44:32.318Z"
+        }
+      ],
+      "allUserFieldsExact": true,
+      "referenceOrder": [
+        "brand-hands",
+        "portrait-smile"
+      ],
+      "emlDecodedFullNotes": true,
+      "emlDecodedFullPurpose": true,
+      "longEditUndoRedoSaveReload": true,
+      "short2xNativeEml": true,
+      "nativeImages": 14,
+      "finalImageFailures": [],
+      "creditsExactOnlineOffline": true,
+      "recipientSuppliedForTest": "studio+ordinary103@example.org",
+      "messageSent": false
+    }
+  },
+  "viewportResults": [
+    {
+      "product": "bookshop",
+      "state": "reservation",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "mode": "normal",
+      "elements": 353,
+      "svg": 98,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 12,
+      "unknownVisible": [],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "bookshop-reservation-1440x960-normal"
+    },
+    {
+      "product": "bookshop",
+      "state": "reservation",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "mode": "true2x",
+      "elements": 353,
+      "svg": 98,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 12,
+      "unknownVisible": [],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "bookshop-reservation-1440x960-true2x"
+    },
+    {
+      "product": "bookshop",
+      "state": "reservation",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "normal",
+      "elements": 353,
+      "svg": 98,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 12,
+      "unknownVisible": [],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "bookshop-reservation-390x844-normal"
+    },
+    {
+      "product": "bookshop",
+      "state": "reservation",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "true2x",
+      "elements": 353,
+      "svg": 98,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 12,
+      "unknownVisible": [],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "bookshop-reservation-390x844-true2x"
+    },
+    {
+      "product": "bookshop",
+      "state": "reservation",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "mode": "normal",
+      "elements": 353,
+      "svg": 98,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 12,
+      "unknownVisible": [],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "bookshop-reservation-320x568-normal"
+    },
+    {
+      "product": "bookshop",
+      "state": "reservation",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "mode": "true2x",
+      "elements": 353,
+      "svg": 98,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 12,
+      "unknownVisible": [],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "bookshop-reservation-320x568-true2x"
+    },
+    {
+      "product": "bookshop",
+      "state": "reservation",
+      "viewport": {
+        "width": 390,
+        "height": 480
+      },
+      "mode": "normal",
+      "elements": 353,
+      "svg": 98,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 12,
+      "unknownVisible": [],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "bookshop-reservation-390x480-normal"
+    },
+    {
+      "product": "bookshop",
+      "state": "reservation",
+      "viewport": {
+        "width": 390,
+        "height": 480
+      },
+      "mode": "true2x",
+      "elements": 353,
+      "svg": 98,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 12,
+      "unknownVisible": [],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "bookshop-reservation-390x480-true2x"
+    },
+    {
+      "product": "photography",
+      "state": "inquiry",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "mode": "normal",
+      "elements": 439,
+      "svg": 4,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 36,
+      "unknownVisible": [
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "service",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "timing",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "location",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        }
+      ],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "photography-inquiry-1440x960-normal"
+    },
+    {
+      "product": "photography",
+      "state": "inquiry",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "mode": "true2x",
+      "elements": 439,
+      "svg": 4,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 36,
+      "unknownVisible": [
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "service",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "timing",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "location",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        }
+      ],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "photography-inquiry-1440x960-true2x"
+    },
+    {
+      "product": "photography",
+      "state": "inquiry",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "normal",
+      "elements": 439,
+      "svg": 4,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 36,
+      "unknownVisible": [
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "service",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "timing",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "location",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        }
+      ],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "photography-inquiry-390x844-normal"
+    },
+    {
+      "product": "photography",
+      "state": "inquiry",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "true2x",
+      "elements": 439,
+      "svg": 4,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 36,
+      "unknownVisible": [
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "service",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "timing",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "location",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        }
+      ],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "photography-inquiry-390x844-true2x"
+    },
+    {
+      "product": "photography",
+      "state": "inquiry",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "mode": "normal",
+      "elements": 439,
+      "svg": 4,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 36,
+      "unknownVisible": [
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "service",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "timing",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "location",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        }
+      ],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "photography-inquiry-320x568-normal"
+    },
+    {
+      "product": "photography",
+      "state": "inquiry",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "mode": "true2x",
+      "elements": 439,
+      "svg": 4,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 36,
+      "unknownVisible": [
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "service",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "timing",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "location",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        }
+      ],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "photography-inquiry-320x568-true2x"
+    },
+    {
+      "product": "photography",
+      "state": "inquiry",
+      "viewport": {
+        "width": 390,
+        "height": 480
+      },
+      "mode": "normal",
+      "elements": 439,
+      "svg": 4,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 36,
+      "unknownVisible": [
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "service",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "timing",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "location",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        }
+      ],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "photography-inquiry-390x480-normal"
+    },
+    {
+      "product": "photography",
+      "state": "inquiry",
+      "viewport": {
+        "width": 390,
+        "height": 480
+      },
+      "mode": "true2x",
+      "elements": 439,
+      "svg": 4,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 36,
+      "unknownVisible": [
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "service",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "timing",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SELECT",
+          "id": "location",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "line": "normal",
+          "actualLine": "normal"
+        }
+      ],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "photography-inquiry-390x480-true2x"
+    },
+    {
+      "product": "stillwork",
+      "state": "document-v2",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "mode": "normal",
+      "elements": 240,
+      "svg": 34,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 1,
+      "unknownVisible": [],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "stillwork-document-v2-1440x960-normal"
+    },
+    {
+      "product": "stillwork",
+      "state": "document-v2",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "mode": "true2x",
+      "elements": 240,
+      "svg": 34,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 1,
+      "unknownVisible": [],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "stillwork-document-v2-1440x960-true2x"
+    },
+    {
+      "product": "stillwork",
+      "state": "document-v2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "normal",
+      "elements": 240,
+      "svg": 34,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 1,
+      "unknownVisible": [],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "stillwork-document-v2-390x844-normal"
+    },
+    {
+      "product": "stillwork",
+      "state": "document-v2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "true2x",
+      "elements": 240,
+      "svg": 34,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 1,
+      "unknownVisible": [],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "stillwork-document-v2-390x844-true2x"
+    },
+    {
+      "product": "stillwork",
+      "state": "document-v2",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "mode": "normal",
+      "elements": 240,
+      "svg": 34,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 1,
+      "unknownVisible": [],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "stillwork-document-v2-320x568-normal"
+    },
+    {
+      "product": "stillwork",
+      "state": "document-v2",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "mode": "true2x",
+      "elements": 240,
+      "svg": 34,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 1,
+      "unknownVisible": [],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "stillwork-document-v2-320x568-true2x"
+    },
+    {
+      "product": "stillwork",
+      "state": "document-v2",
+      "viewport": {
+        "width": 390,
+        "height": 480
+      },
+      "mode": "normal",
+      "elements": 240,
+      "svg": 34,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 1,
+      "unknownVisible": [],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "stillwork-document-v2-390x480-normal"
+    },
+    {
+      "product": "stillwork",
+      "state": "document-v2",
+      "viewport": {
+        "width": 390,
+        "height": 480
+      },
+      "mode": "true2x",
+      "elements": 240,
+      "svg": 34,
+      "fontMismatch": 0,
+      "lineMismatch": 0,
+      "unknownLineCount": 1,
+      "unknownVisible": [],
+      "appearanceChanged": 0,
+      "horizontalOverflow": 0,
+      "file": "stillwork-document-v2-390x480-true2x"
+    }
+  ],
+  "measurement": {
+    "allNonrootElementsIncludingSvg": true,
+    "baselineEveryViewport": true,
+    "constructedAdoptedStylesheet": true,
+    "rootFontPx": 16,
+    "rootZoom": 1,
+    "transitionWaitMs": 800,
+    "nativeAppearanceUnchanged": true,
+    "nonnumericLineHeight": "unknown; not passing numeric doubling",
+    "newDialogRebaselined": true,
+    "initialStillworkMeterFailureRetained": true
+  },
+  "offline": {
+    "browserFullyClosed": true,
+    "newBrowserOfflineBeforeFirstNavigation": true,
+    "networkFailureCount": 0
+  },
+  "cleanup": {
+    "browserClosed": true,
+    "profilesDeleted": [
+      "profile-main",
+      "profile-notes-import",
+      "profile-import"
+    ],
+    "rootUsePercent": 76,
+    "shared19544Untouched": true
+  },
+  "evidenceRoot": "evidence/v08/ordinary-cold-103",
+  "evidenceFiles": [
+    "actions.json",
+    "all-inputs-final.json",
+    "bookshop-backup.json",
+    "bookshop-cold-offline-diff.json",
+    "bookshop-cold-offline.jpg",
+    "bookshop-cold-offline.json",
+    "bookshop-first.jpg",
+    "bookshop-fresh-import.jpg",
+    "bookshop-import-diff.json",
+    "bookshop-long-reservation-list.jpg",
+    "bookshop-reexport.json",
+    "bookshop-reservation-1440x960-normal.jpg",
+    "bookshop-reservation-1440x960-normal.json",
+    "bookshop-reservation-1440x960-true2x.jpg",
+    "bookshop-reservation-1440x960-true2x.json",
+    "bookshop-reservation-320x568-normal.jpg",
+    "bookshop-reservation-320x568-normal.json",
+    "bookshop-reservation-320x568-true2x.jpg",
+    "bookshop-reservation-320x568-true2x.json",
+    "bookshop-reservation-390x480-normal.jpg",
+    "bookshop-reservation-390x480-normal.json",
+    "bookshop-reservation-390x480-true2x.jpg",
+    "bookshop-reservation-390x480-true2x.json",
+    "bookshop-reservation-390x844-normal.jpg",
+    "bookshop-reservation-390x844-normal.json",
+    "bookshop-reservation-390x844-true2x.jpg",
+    "bookshop-reservation-390x844-true2x.json",
+    "bookshop-reservation.txt",
+    "bookshop-short2x-submit.jpg",
+    "original-inputs.json",
+    "photography-assets-native-navigation.jpg",
+    "photography-assets.json",
+    "photography-cold-offline-diff.json",
+    "photography-cold-offline.jpg",
+    "photography-cold-offline.json",
+    "photography-credits-offline.jpg",
+    "photography-credits-offline.txt",
+    "photography-credits-online.jpg",
+    "photography-credits-online.txt",
+    "photography-draft.json",
+    "photography-eml-part-0.txt",
+    "photography-eml-part-1.json",
+    "photography-first.jpg",
+    "photography-fresh-import.jpg",
+    "photography-import-diff.json",
+    "photography-inquiry-1440x960-normal.jpg",
+    "photography-inquiry-1440x960-normal.json",
+    "photography-inquiry-1440x960-true2x.jpg",
+    "photography-inquiry-1440x960-true2x.json",
+    "photography-inquiry-320x568-normal.jpg",
+    "photography-inquiry-320x568-normal.json",
+    "photography-inquiry-320x568-true2x.jpg",
+    "photography-inquiry-320x568-true2x.json",
+    "photography-inquiry-390x480-normal.jpg",
+    "photography-inquiry-390x480-normal.json",
+    "photography-inquiry-390x480-true2x.jpg",
+    "photography-inquiry-390x480-true2x.json",
+    "photography-inquiry-390x844-normal.jpg",
+    "photography-inquiry-390x844-normal.json",
+    "photography-inquiry-390x844-true2x.jpg",
+    "photography-inquiry-390x844-true2x.json",
+    "photography-inquiry.eml",
+    "photography-inquiry.txt",
+    "photography-reexport.json",
+    "photography-short2x-handoff.jpg",
+    "photography-short2x.eml",
+    "stillwork-before-offline.json",
+    "stillwork-cold-offline-diff.json",
+    "stillwork-cold-offline.jpg",
+    "stillwork-cold-offline.json",
+    "stillwork-document-1440x960-normal.jpg",
+    "stillwork-document-1440x960-normal.json",
+    "stillwork-document-1440x960-true2x.jpg",
+    "stillwork-document-1440x960-true2x.json",
+    "stillwork-document-320x568-normal.jpg",
+    "stillwork-document-320x568-normal.json",
+    "stillwork-document-320x568-true2x.jpg",
+    "stillwork-document-320x568-true2x.json",
+    "stillwork-document-390x480-normal.jpg",
+    "stillwork-document-390x480-normal.json",
+    "stillwork-document-390x480-true2x.jpg",
+    "stillwork-document-390x480-true2x.json",
+    "stillwork-document-390x844-normal.jpg",
+    "stillwork-document-390x844-normal.json",
+    "stillwork-document-390x844-true2x.jpg",
+    "stillwork-document-390x844-true2x.json",
+    "stillwork-document-v2-1440x960-normal.jpg",
+    "stillwork-document-v2-1440x960-normal.json",
+    "stillwork-document-v2-1440x960-true2x.jpg",
+    "stillwork-document-v2-1440x960-true2x.json",
+    "stillwork-document-v2-320x568-normal.jpg",
+    "stillwork-document-v2-320x568-normal.json",
+    "stillwork-document-v2-320x568-true2x.jpg",
+    "stillwork-document-v2-320x568-true2x.json",
+    "stillwork-document-v2-390x480-normal.jpg",
+    "stillwork-document-v2-390x480-normal.json",
+    "stillwork-document-v2-390x480-true2x.jpg",
+    "stillwork-document-v2-390x480-true2x.json",
+    "stillwork-document-v2-390x844-normal.jpg",
+    "stillwork-document-v2-390x844-normal.json",
+    "stillwork-document-v2-390x844-true2x.jpg",
+    "stillwork-document-v2-390x844-true2x.json",
+    "stillwork-first.jpg",
+    "stillwork-fresh-notes-import.jpg",
+    "stillwork-long-document.jpg",
+    "stillwork-mobile-reply-route.jpg",
+    "stillwork-notes-import-diff.json",
+    "stillwork-notes-reexport.json",
+    "stillwork-notes.json",
+    "stillwork-reply.txt",
+    "stillwork-short2x-save.jpg",
+    "stillwork-workspace-import-diff.json",
+    "stillwork-workspace-reexport.json",
+    "stillwork-workspace.json",
+    "viewport-summary.json",
+    "worker-transcript-phase1.log"
+  ],
+  "report": "docs/reviews/v08/ordinary-cold-103/phase1.md"
+}
