@@ -90,7 +90,7 @@ document 寬度中的 15 px 差額為此次 Chromium 的捲軸空間。最後建
 
 沿用 cold82 自主建立的完整多語紀錄：2026-12-06 的訓練、2 個動作、2 個 block、6 組、1 筆全日飲食，共 12 筆紀錄；所有順序、ID、關聯、日期、時間、單位與自由文字均保留。
 
-深蹲三組為 62.5×8 / RPE 7、65×7 / RPE 8、65×6 / RPE 8.5。臥推三組為 40×10 / RPE 7、42.5×8 / RPE 8、42.5×8 / RPE 8。餐點為 2,225 kcal、蛋白質 160 g、碳水 250 g、脂肪 65 g，含完整原生欄位及自由筆記。[原始 fixture](../../../../.artifacts/atlas-evolution-85/authored-fixture-v2.json) · [fixture state](../../../../.artifacts/atlas-evolution-85/fixture-state.json)
+深蹲三組為 62.5×8 / RPE 7、65×7 / RPE 8、65×6 / RPE 8.5。臥推三組為 40×10 / RPE 7、42.5×8 / RPE 8、42.5×8 / RPE 8。餐點為 2,225 kcal、蛋白質 160 g、碳水 250 g、脂肪 65 g，含完整原生欄位及自由筆記。[原始 fixture](../../../../evidence/v08/atlas-evolution-85/replay-source/authored-fixture-v2.json) · [fixture state](../../../../evidence/v08/atlas-evolution-85/replay-source/fixture-state.json)
 
 ### 中段編輯、Save 與 reload
 
@@ -125,7 +125,7 @@ RPE 也透過原生控件從 7 改為 7.5，明確點擊可見 Save，reload 得
 
 ## 量測協定與執行範圍
 
-Viewport 為 1440×960、390×844、320×568、390×480；每格正常或真 2× 前先 fresh navigation。真 2× 先讀取每個非 root DOM 元素的 computed fontSize 與 numeric lineHeight，再將它們逐一乘 2；root 維持 16 px、zoom 維持 1、native appearance 前後相同。每次先讀完所有原值再寫入，避免繼承加倍或重複倍增。原始逐元素紀錄與 screenshot JSON 保留於每格 evidence。[實際使用的 scale_text](../../../../.artifacts/atlas-evolution-85/harness85.py)
+Viewport 為 1440×960、390×844、320×568、390×480；每格正常或真 2× 前先 fresh navigation。真 2× 先讀取每個非 root DOM 元素的 computed fontSize 與 numeric lineHeight，再將它們逐一乘 2；root 維持 16 px、zoom 維持 1、native appearance 前後相同。每次先讀完所有原值再寫入，避免繼承加倍或重複倍增。原始逐元素紀錄與 screenshot JSON 保留於每格 evidence。[實際使用的 scale_text](../../../../evidence/v08/atlas-evolution-85/replay-source/harness85.py)
 
 已執行的主要矩陣包含：首輪 baseline / candidate 訓練與營養 32 格、精修 candidate 16 格、baseline / candidate 還原 16 格、最後 build 的 baseline / candidate Settings 16 格、最後 build 兩個短屏的訓練與營養 4 格，以及完整表單與 cold offline 個別流程。最後兩個 source 改動為 Settings 按鈕換行及還原英文單複數，重跑範圍集中於實際影響頁面。
 
