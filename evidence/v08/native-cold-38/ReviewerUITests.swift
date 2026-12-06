@@ -59,7 +59,7 @@ final class ReviewerUITests: XCTestCase {
   capture("01-initial")
   tap(app.buttons["add-visit"], "記下第一場展覽")
   capture("02-exhibition-form")
-  log("Exhibition fields: "+app.textFields.allElementsBoundByIndex.map { "\\($0.identifier) | \\($0.label) | \\(String(describing:$0.value))" }.joined(separator:"; "))
+  log("Exhibition fields: "+app.textFields.allElementsBoundByIndex.map { "\($0.identifier) | \($0.label) | \(String(describing:$0.value))" }.joined(separator:"; "))
   if app.textFields.count > 0 { try paste("exhibitions.0.title", into:app.textFields.element(boundBy:0)) }
   if app.textFields.count > 1 { try paste("exhibitions.0.venue", into:app.textFields.element(boundBy:1)) }
   capture("03-exhibition-filled")
@@ -72,11 +72,14 @@ final class ReviewerUITests: XCTestCase {
   }
   capture("04-exhibition-saved")
   try snapshot("01-exhibition-saved")
-  log("Working buttons: "+app.buttons.allElementsBoundByIndex.map { "\\($0.identifier) | \\($0.label)" }.joined(separator:"; "))
+  log("Working buttons: "+app.buttons.allElementsBoundByIndex.map { "\($0.identifier) | \($0.label)" }.joined(separator:"; "))
+  let ownVisitTitle=try controller("/original?key=exhibitions.0.title")["value"] as! String
+  let ownVisit=app.buttons.matching(NSPredicate(format:"label CONTAINS %@",ownVisitTitle)).firstMatch
+  if ownVisit.exists && ownVisit.isHittable { tap(ownVisit,"open saved exhibition");capture("04b-exhibition-open") }
   let addNote=app.buttons.matching(NSPredicate(format:"identifier CONTAINS %@ OR label CONTAINS %@ OR label CONTAINS %@", "add-note", "記下作品", "新增作品")).firstMatch
   if addNote.exists && addNote.isHittable { tap(addNote,"add artwork/thought");capture("05-artwork-form") }
   else { capture("working-no-artwork-button-selection");return }
-  log("Artwork fields: "+app.textFields.allElementsBoundByIndex.map { "\\($0.identifier) | \\($0.label) | \\(String(describing:$0.value))" }.joined(separator:"; "))
+  log("Artwork fields: "+app.textFields.allElementsBoundByIndex.map { "\($0.identifier) | \($0.label) | \(String(describing:$0.value))" }.joined(separator:"; "))
   if app.textFields.count > 0 { try paste("artworks.0.title",into:app.textFields.element(boundBy:0)) }
   if app.textFields.count > 1 { try paste("artworks.0.artist",into:app.textFields.element(boundBy:1)) }
   if app.textViews.count > 0 { try paste("artworks.0.thought&prefix=exhibitions.0.thought",into:app.textViews.firstMatch) }
