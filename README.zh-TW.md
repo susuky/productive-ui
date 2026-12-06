@@ -50,10 +50,10 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 | 產品 | 目前實作的改善 | 證據 |
 | --- | --- | --- |
-| Training Atlas | 第33輪已部署：單一開始入口、第一屏可讀的餐點紀錄，以及可同步的原生組數 Undo。重新登入後保留完整 ID、內容與關聯。 | [前後對照、完整欄位與部署](docs/cases/products/atlas/v08/iteration-33/README.md) |
-| Kanso | 最新前端已部署：文件、白板與資料庫共用有序清單；連接圖形在移動與 Undo 後保留原有關係。六次全新情境的原生往返保留完整文件欄位。 | [原生操作、原始失敗與交付](docs/reviews/v08/kanso-native-30/report.md) |
+| Training Atlas | 第34輪已部署：手機營養摘要對齊，完整餐點提前30px出現。單一開始入口與可同步的原生組數 Undo 保留；重新登入後完整紀錄仍在。 | [前後對照、完整欄位與部署](docs/cases/products/atlas/v08/iteration-34/README.md) |
+| Kanso | 已部署更緊湊的索引、直接移動筆記本、避開原圖的來源卡插入，以及可靠的立即 Undo；完整原生欄位與既有記帳功能保留。 | [原生操作、前後對比與交付](docs/reviews/v08/kanso-refinement-34/report.md) |
 | Squoosh | 透明 PNG 預設使用無損 WebP，實際下載 7,544 bytes 並完整保留 alpha；使用者明確選擇的格式優先。先前的控制項、過期下載與錯誤復原紀錄持續保留。 | [比較實際畫面](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、336 組前後對比](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、348 組前後對比](https://susuky.github.io/productive-ui/cases/) |
 
 紀錄包含程式差異、真實瀏覽器操作、失敗追查、實際下載與比較條件。Atlas、Kanso 的公開證據使用虛構帳號；正式部署保留既有使用者資料。
 

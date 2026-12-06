@@ -1,0 +1,15 @@
+  function frameContent(content: any[], keepZoom = false) {
+    const host = stage.current;
+    if (!drawing || !host || !content.length) return;
+    const width = host.clientWidth, height = host.clientHeight;
+    if (!width || !height) return;
+    const [x1, y1, x2, y2] = getCommonBounds(content);
+    const zoom = keepZoom ? drawing.getAppState().zoom.value
+      : Math.max(0.1, Math.min(1, (width - 32) / Math.max(1, x2 - x1), (height - 32) / Math.max(1, y2 - y1)));
+    cameraViewportSize.current = { width, height };
+    drawing.updateScene({ appState: {
+      zoom: { value: zoom },
+      scrollX: width / (2 * zoom) - (x1 + x2) / 2,
+      scrollY: height / (2 * zoom) - (y1 + y2) / 2,
+    }, captureUpdate: CaptureUpdateAction.NEVER });
+  }

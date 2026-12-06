@@ -21,6 +21,11 @@ The assigned Pottery task explicitly includes recording attendance. In this buil
 
 ### Implemented after the frozen observations
 
+- [Atlas34](atlas-refinement-34/report.md) is deployed from the actual integrated source: four full nutrient names and inline units share one phone summary;112.797→82.797px. The complete eight native rows and desktop result remain unchanged.
+- [Kanso34](kanso-refinement-34/report.md) is deployed with the existing expense module preserved: desktop lead row129→97px, direct notebook movement, zero-overlap source insertion and reliable immediate Undo. Frozen candidate pairs state their precise scope. The new daily35 reviewer operates the exact merged actual frontend in its own runtime.
+- The [current six-product catalogue](../../cases/index.html) contains348 paired views. New scores remain pending until the fresh reviewer seals its original operations.
+
+
 - [Atlas33 is deployed](../../cases/products/atlas/v08/iteration-33/README.md): one empty-account start, first-frame meal visibility, Save adjacent to sparse working content, and durable native set Undo. The builder's eight complete native records and root's independently authored four-record integrated-source replay retain all IDs, content and relationships after sync and fresh sign-in. The same integrated frontend is observed on the actual public service.
 - [Ordinary refinement33](ordinary-refinement-33/implementation.md) delivers Coffee15, Gear12 and Stillwork30. The exact768×768 reply composer is exercised with Send visible; full native comparisons and genuine doubled-text records are retained.
 - [Stillwork31](stillwork-refinement-31/implementation.md) repairs the newly observed reading and editing continuity. Reading2100→2100, caret ranges, writing scroll and complete drafts survive both area switches and reload on desktop and a short phone with true2× text. The integrated required gate exposed a multi-tab page-exit overwrite; [Stillwork32](stillwork-refinement-32/report.md) fixes it. Complete native fields survive an older-tab reload and fresh third-page read, preview2100→2100 survives reload, and the current23/23 gate passes. Canonical Workspace now uses32. These implementations have no new independent score at this checkpoint.
