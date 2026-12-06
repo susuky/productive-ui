@@ -21,6 +21,9 @@ The assigned Pottery task explicitly includes recording attendance. In this buil
 
 ### Implemented after the frozen observations
 
+- [Ordinary35](ordinary-refinement-35/implementation.md) is integrated: Coffee16 and Pottery11 keep complete titles while bringing tasting/roster content into the short phone's first useful view at true2×. Pottery adds explicit present/absent/unmarked attendance through the existing native store, Undo and transfer. [Canonical integration](ordinary-integration-35/README.md) also fixes the reproduced first-install offline asset mismatch. Original independent scores remain attached to Coffee15/Pottery10 until a fresh review.
+
+
 - [Atlas34](atlas-refinement-34/report.md) is deployed from the actual integrated source: four full nutrient names and inline units share one phone summary;112.797→82.797px. The complete eight native rows and desktop result remain unchanged.
 - [Kanso34](kanso-refinement-34/report.md) is deployed with the existing expense module preserved: desktop lead row129→97px, direct notebook movement, zero-overlap source insertion and reliable immediate Undo. Frozen candidate pairs state their precise scope. The new daily35 reviewer operates the exact merged actual frontend in its own runtime.
 - The [current six-product catalogue](../../cases/index.html) contains348 paired views. New scores remain pending until the fresh reviewer seals its original operations.
