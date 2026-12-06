@@ -2,11 +2,39 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "products/atlas/v08/iteration-104/README.md",
+    "report": "products/atlas/v08/iteration-112/README.md",
     "task": "Record the day. Write a complete note. Finish the workout.",
     "beforeCommit": "ae3f0a7a24a96f4c64aae1634811806fd1c63a8a",
-    "afterCommit": "Six actual frontend files integrated and published; typecheck and production build exit 0",
+    "afterCommit": "Seven frontend files integrated and deployed; actual typecheck and production build exit 0",
     "views": [
+      {
+        "id": "atlas-evolution112-01",
+        "label": "Actual recorded strength · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Actual recorded strength · 1440 × 960",
+        "beforeRevision": "Actual integrated Atlas104",
+        "afterRevision": "Actual integrated Atlas112",
+        "note": "Same full native workload and viewport. Home uses actually recorded exercises; set headings change from 12px/19.2px to 14px/21px. Interrupted-save notes and first-template creation have separate complete native operations.",
+        "originalBefore": "evidence/v08/atlas-evolution-112/02-baseline-home-actual-exercises.png",
+        "originalAfter": "evidence/v08/atlas-evolution-112/05-candidate-home-actual-exercises.png",
+        "before": "products/atlas/v08/iteration-112/01-before.png",
+        "after": "products/atlas/v08/iteration-112/01-after.png"
+      },
+      {
+        "id": "atlas-evolution112-02",
+        "label": "Readable set headings · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Readable set headings · 1440 × 960",
+        "beforeRevision": "Actual integrated Atlas104",
+        "afterRevision": "Actual integrated Atlas112",
+        "note": "Same full native workload and viewport. Home uses actually recorded exercises; set headings change from 12px/19.2px to 14px/21px. Interrupted-save notes and first-template creation have separate complete native operations.",
+        "originalBefore": "evidence/v08/atlas-evolution-112/02-baseline-set-headings.png",
+        "originalAfter": "evidence/v08/atlas-evolution-112/05-candidate-set-headings.png",
+        "before": "products/atlas/v08/iteration-112/02-before.png",
+        "after": "products/atlas/v08/iteration-112/02-after.png"
+      },
       {
         "id": "atlas-evolution104-01",
         "label": "Completed workout · 1440 × 960",
@@ -2419,22 +2447,34 @@ export const cases = [
         "after": "products/atlas/v08/iteration-9/after/after-1.png"
       }
     ],
-    "capture": "The latest four pairs use the same complete native fixture and matching viewport/text settings. The original comparisons remain available below.",
+    "capture": "The two new desktop pairs preserve the same native workload and capture settings. The phone default retains its explicitly named Atlas104 comparison; every historical pair remains attached to its own version.",
     "changes": [
-      "Keep recorded training time stable when editing an old note.",
-      "Place New workout and View together in the existing completed-workout action area.",
-      "Align enlarged training inputs, show the mobile Notes command and make completed-row controls act on their rows."
+      "Recover the complete pending note after an immediate reload.",
+      "Show actually recorded exercises and their latest strength estimates.",
+      "Make set headings readable and make first-template creation explicit."
     ],
     "checks": [
-      "Same native fixture across all eight long-note editing flows; original IDs, order and relationships retained.",
-      "Complete and reload the next native session, then read full notes and sets after a whole-browser offline restart.",
-      "Actual public entry loads the new assets with zero page errors; service, environment and configuration remain unchanged."
+      "Twenty original native records, ordering and 48 relations survive; the authored edit and new template yield 22 records and 52 relations.",
+      "Whole browser and runtime closed; full notes and ten sets remain available on offline first navigation.",
+      "Fresh source-blind cold115 authors its own workload and freezes integrated112 at 95/100, passing its declared world-class rule."
     ],
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
-    "iteration": "Stable event time, immediate next workout and readable mobile training.",
+    "iteration": "Durable note editing, actual recorded strength and readable training.",
     "method": "Same complete native original in isolated accounts; matched viewport and actual text enlargement. Native middle edits, Undo, full-browser offline restart and empty-account transfer retain complete records.",
-    "review": "Cold107 independently operated actual integrated104 and froze88.5/100 with world-classNo. Two immediate-reload note edits return to the previous text. Confirmed-save controls,20-record/48-relationship native transfer and whole-browser offline continuation pass. The original judgment and subsequent repair remain separately recorded.",
+    "review": "Cold115 independently operates integrated112 and freezes 95/100 under its own preregistered world-class threshold. Its four remaining layout and discovery deductions are preserved. Cold107’s 88.5 belongs to integrated104.",
     "evidence": [
+      {
+        "label": "Atlas112 actual integration and deployment",
+        "href": "../reviews/v08/atlas-evolution-112/INTEGRATION.md"
+      },
+      {
+        "label": "Atlas115 independent frozen UI review",
+        "href": "../reviews/v08/atlas-cold-115/phase1.md"
+      },
+      {
+        "label": "Atlas112 complete matched native replay",
+        "href": "../reviews/v08/atlas-evolution-112/README.md"
+      },
       {
         "label": "Cold107 frozen actual104 UI judgment and complete native evidence",
         "href": "../reviews/v08/atlas-cold-107/phase1.md"
@@ -2717,18 +2757,74 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "atlas-evolution104-01",
+      "desktop": "atlas-evolution112-01",
       "phone": "atlas-evolution104-02"
     }
   },
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "products/kanso/v08/iteration-105/README.md",
+    "report": "products/kanso/v08/iteration-113/README.md",
     "task": "Open the right note. Start reading. Keep writing.",
     "beforeCommit": "071185e0f42a4595464879f2927d1bc23129d1c1 + recorded working-tree snapshot",
-    "afterCommit": "Six actual frontend files integrated with concurrent navigation preserved; typecheck/build exit 0 and all12 served assets match",
+    "afterCommit": "Five frontend files integrated; typecheck/build exit 0 and all 12 served entry assets match",
     "views": [
+      {
+        "id": "kanso-evolution113-01",
+        "label": "Complete note overview · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Complete note overview · 1440 × 960",
+        "beforeRevision": "Actual integrated Kanso105",
+        "afterRevision": "Actual integrated Kanso113",
+        "note": "Same four complete notes, native tree and capture settings. The candidate retains full title input, opens the selected child’s ancestors, reduces tag keyboard access from nine Tabs to two, and raises prompt contrast from 3.1658 to 4.5919. Full native PNG and CSV download bytes survive a whole-browser and runtime offline restart.",
+        "originalBefore": "evidence/v08/kanso-evolution-113/before-fixture-1440x960-normal-overview.png",
+        "originalAfter": "evidence/v08/kanso-evolution-113/after-final-1440x960-normal-overview.png",
+        "before": "products/kanso/v08/iteration-113/01-before.png",
+        "after": "products/kanso/v08/iteration-113/01-after.png"
+      },
+      {
+        "id": "kanso-evolution113-02",
+        "label": "Mobile note overview · 390 × 844",
+        "width": 390,
+        "height": 844,
+        "description": "Mobile note overview · 390 × 844",
+        "beforeRevision": "Actual integrated Kanso105",
+        "afterRevision": "Actual integrated Kanso113",
+        "note": "Same four complete notes, native tree and capture settings. The candidate retains full title input, opens the selected child’s ancestors, reduces tag keyboard access from nine Tabs to two, and raises prompt contrast from 3.1658 to 4.5919. Full native PNG and CSV download bytes survive a whole-browser and runtime offline restart.",
+        "originalBefore": "evidence/v08/kanso-evolution-113/before-fixture-390x844-normal-overview.png",
+        "originalAfter": "evidence/v08/kanso-evolution-113/after-final-390x844-normal-overview.png",
+        "before": "products/kanso/v08/iteration-113/02-before.png",
+        "after": "products/kanso/v08/iteration-113/02-after.png"
+      },
+      {
+        "id": "kanso-evolution113-03",
+        "label": "Child-note orientation · 1440 × 960",
+        "width": 1440,
+        "height": 960,
+        "description": "Child-note orientation · 1440 × 960",
+        "beforeRevision": "Actual integrated Kanso105",
+        "afterRevision": "Actual integrated Kanso113",
+        "note": "Same four complete notes, native tree and capture settings. The candidate retains full title input, opens the selected child’s ancestors, reduces tag keyboard access from nine Tabs to two, and raises prompt contrast from 3.1658 to 4.5919. Full native PNG and CSV download bytes survive a whole-browser and runtime offline restart.",
+        "originalBefore": "evidence/v08/kanso-evolution-113/before-fixture-child-context.png",
+        "originalAfter": "evidence/v08/kanso-evolution-113/after-final-child-context.png",
+        "before": "products/kanso/v08/iteration-113/03-before.png",
+        "after": "products/kanso/v08/iteration-113/03-after.png"
+      },
+      {
+        "id": "kanso-evolution113-04",
+        "label": "Readable quick entry · 390 × 480 · 2× text",
+        "width": 390,
+        "height": 480,
+        "description": "Readable quick entry · 390 × 480 · 2× text",
+        "beforeRevision": "Actual integrated Kanso105",
+        "afterRevision": "Actual integrated Kanso113",
+        "note": "Same four complete notes, native tree and capture settings. The candidate retains full title input, opens the selected child’s ancestors, reduces tag keyboard access from nine Tabs to two, and raises prompt contrast from 3.1658 to 4.5919. Full native PNG and CSV download bytes survive a whole-browser and runtime offline restart.",
+        "originalBefore": "evidence/v08/kanso-evolution-113/before-fixture-quick-text2x.png",
+        "originalAfter": "evidence/v08/kanso-evolution-113/after-final-quick-text2x.png",
+        "before": "products/kanso/v08/iteration-113/04-before.png",
+        "after": "products/kanso/v08/iteration-113/04-after.png"
+      },
       {
         "id": "kanso-evolution105-01",
         "label": "Readable overview · 1440 × 960",
@@ -5125,22 +5221,30 @@ export const cases = [
         "after": "products/kanso/v08/iteration-8/evidence/replay-after-heading-390.png"
       }
     ],
-    "capture": "The first three new pairs compare the same native workspace before and after105. The fourth preserves a reproduced initial-candidate obstruction and its final repair. Historical inputs and versions remain attached to their own pairs.",
+    "capture": "Four new pairs preserve the same complete original workspace and identical viewport/text settings. Original failures and all historical comparisons remain available.",
     "changes": [
-      "Keep copy and backlinks together in the note menu and offer backlinks on the selected row.",
-      "Use readable native attachment captions in the overview while retaining full search context.",
-      "Keep a44×44px context-panel close action above the enlarged mobile toolbar."
+      "Keep the complete title during immediate typing and preserve native editor history.",
+      "Expose child-note ancestry, direct mobile tags and complete metadata width.",
+      "Keep both image and CSV attachments downloadable after a completely offline restart."
     ],
     "checks": [
-      "Four complete notes,124 ordered array paths, native relationships, four document binaries, five version binaries and original attachment bytes survive.",
-      "Header/row copy, keyboard relation navigation, full-note reload and normal pointer panel-close operations pass.",
-      "Actual integration preserves concurrent tabs.forward/back changes; the existing service publishes all12 entry assets without restart."
+      "Four full notes, native IDs, order, hierarchy, three notebooks, two links and seven aliases survive.",
+      "Eight original versions and two native edits remain; full attachment names and bytes match online, offline and after fresh import.",
+      "Actual served entry and all 12 assets match the integrated build; concurrent navigation edits are preserved."
     ],
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
-    "iteration": "Consistent note actions and a readable mobile overview.",
+    "iteration": "Reliable title entry, immediate orientation and offline native attachments.",
     "method": "Both arms import the same native original into empty accounts. Complete record comparisons, native middle editing, text enlargement, whole-browser restart and fresh transfer are retained with the original failed attempts.",
-    "review": "Cold106 independently operates actual integrated105 and freezes 93/100, accepting daily use and its preregistered world-class threshold. Four full notes, native relationships, eight versions and both attachments survive transfer and a whole-browser offline restart. Its five deductions and original failures remain public.",
+    "review": "Cold106’s 93/100 and world-class Yes stay attached to integrated105. Evolution113 repairs its five deductions and the subsequently reproduced CSV download failure. A fresh independent review operates integrated113 separately.",
     "evidence": [
+      {
+        "label": "Kanso113 actual integration and deployment",
+        "href": "../reviews/v08/kanso-evolution-113/INTEGRATION.md"
+      },
+      {
+        "label": "Kanso113 complete native before/after replay",
+        "href": "../reviews/v08/kanso-evolution-113/report.md"
+      },
       {
         "label": "Cold106 frozen actual105 judgment and complete native evidence",
         "href": "../reviews/v08/kanso-cold-106/phase1.md"
@@ -5415,8 +5519,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "kanso-evolution105-01",
-      "phone": "kanso-evolution105-02"
+      "desktop": "kanso-evolution113-01",
+      "phone": "kanso-evolution113-02"
     }
   },
   {

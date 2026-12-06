@@ -40,9 +40,11 @@ function cleanRecord(record){
 try{const stored=localStorage.getItem(KEY);if(stored)draft=cleanRecord(JSON.parse(stored));}catch(e){storageError=true;}
 function hasContent(){return fields.some(k=>k!=='timing'&&draft[k])||draft.references.length>0;}
 function timeString(date){return new Date(date).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false});}
-function save(manual=false){
- const next={...draft,updatedAt:new Date().toISOString()};
- if(manual)next.savedAt=next.updatedAt;
+function save({manual=false,edited=true}={}){
+ const now=new Date().toISOString();
+ if(edited)draft.updatedAt=now;
+ const next={...draft};
+ if(manual)next.savedAt=now;
  try{localStorage.setItem(KEY,JSON.stringify(next));draft=next;dirty=false;storageError=false;setSaveStatus(manual?'詢問草稿已保存':'草稿已自動保存');return true;}
  catch(e){dirty=true;storageError=true;setSaveStatus();return false;}
 }
@@ -50,7 +52,7 @@ function setSaveStatus(message){
  const status=$('save-status');
  status.classList.toggle('error',storageError);
  if(storageError)status.textContent='瀏覽器儲存失敗。內容仍保留，可重試儲存或下載草稿。';
- else if(message)status.textContent=message+' · '+timeString(draft.updatedAt);
+ else if(message)status.textContent=message+(draft.updatedAt?' · '+timeString(draft.updatedAt):'');
  else if(draft.updatedAt)status.textContent='已載入保存的草稿 · '+timeString(draft.updatedAt);
  else status.textContent='尚未開始填寫';
  $('draft-indicator').textContent=hasContent()?'●':'↗';
@@ -98,7 +100,7 @@ document.addEventListener('click',event=>{
  const saveButton=event.target.closest('[data-save-photo]');
  if(saveButton){togglePhoto(saveButton.dataset.savePhoto,saveButton);return;}
  const choose=event.target.closest('[data-choose-service]');
- if(choose){draft.service=choose.dataset.chooseService;save();populateForm();renderSummary();location.hash='inquiry';return;}
+ if(choose){const edited=draft.service!==choose.dataset.chooseService;draft.service=choose.dataset.chooseService;save({edited});populateForm();renderSummary();location.hash='inquiry';return;}
 });
 function viewerPhotos(){return photoOpener?.closest('.hero')?photos:filteredPhotos();}
 function openPhoto(id,opener){
@@ -120,8 +122,9 @@ function renderPhoto(){
 $('save-photo').addEventListener('click',()=>togglePhoto(activePhoto));
 $('use-photo').addEventListener('click',()=>{
  const p=photos.find(v=>v.id===activePhoto);
+ const edited=!draft.references.includes(p.id)||draft.service!==p.category;
  if(!draft.references.includes(p.id))draft.references.push(p.id);
- draft.service=p.category;save();renderGallery();populateForm();renderSummary();
+ draft.service=p.category;save({edited});renderGallery();populateForm();renderSummary();
  dialog.close();location.hash='inquiry';
 });
 $('import-button').addEventListener('click',()=>$('import-draft').click());
@@ -168,18 +171,18 @@ function renderSummary(){
  const note=document.createElement('p');note.className='summary-note';note.textContent=draft.purpose||'想把照片用在哪裡？把用途寫下來，更容易決定適合的畫面。';host.append(note);
  $('inquiry-text').value=inquiryText();requestAnimationFrame(fitBrief);
 }
-form.addEventListener('input',event=>{if(!fields.includes(event.target.name))return;draft[event.target.name]=event.target.value;dirty=true;syncTiming();save();renderSummary();fitBrief();});
-form.addEventListener('change',event=>{if(!fields.includes(event.target.name))return;draft[event.target.name]=event.target.value;syncTiming();save();renderSummary();});
+form.addEventListener('input',event=>{if(!fields.includes(event.target.name)||draft[event.target.name]===event.target.value)return;draft[event.target.name]=event.target.value;dirty=true;syncTiming();save();renderSummary();fitBrief();});
+form.addEventListener('change',event=>{if(!fields.includes(event.target.name)||draft[event.target.name]===event.target.value)return;draft[event.target.name]=event.target.value;syncTiming();save();renderSummary();});
 form.addEventListener('compositionstart',()=>composing=true);form.addEventListener('compositionend',()=>composing=false);
 form.addEventListener('keydown',e=>{if(e.key==='Enter'&&(composing||e.isComposing))e.preventDefault();});
-form.addEventListener('submit',event=>{event.preventDefault();if(composing)return;fields.forEach(k=>draft[k]=$(k).value);const saved=save(true);renderSummary();toast(saved?'詢問草稿已保存':'儲存失敗，可在移轉草稿下載完整內容。');});
+form.addEventListener('submit',event=>{event.preventDefault();if(composing)return;const edited=fields.some(k=>draft[k]!==$(k).value);fields.forEach(k=>draft[k]=$(k).value);const saved=save({manual:true,edited});renderSummary();toast(saved?'詢問草稿已保存':'儲存失敗，可在移轉草稿下載完整內容。');});
 function draftFeedback(message,error=false){
  const status=$('export-status');status.textContent=message;status.classList.toggle('error',error);
  $('draft-menu').open=true;
  return status;
 }
 $('download-draft').addEventListener('click',()=>{
- const ok=save(true);const content=JSON.stringify(draft,null,2);const blob=new Blob([content],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='manri-inquiry-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ const ok=save({edited:false});const content=JSON.stringify(draft,null,2);const blob=new Blob([content],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='manri-inquiry-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
  draftFeedback(ok?'已下載草稿，可在另一個裝置匯入。':'已下載目前的草稿；瀏覽器儲存失敗，下載檔保留全部內容。',!ok);
 });
 $('import-draft').addEventListener('change',async event=>{
@@ -187,11 +190,11 @@ $('import-draft').addEventListener('change',async event=>{
  try{
   const imported=cleanRecord(JSON.parse(await file.text()));
   previousImport={...draft,references:[...draft.references]};draft=imported;
-  const ok=save(true);populateForm();renderGallery();renderSummary();
+  const ok=save({edited:false});populateForm();renderGallery();renderSummary();
   const status=draftFeedback(ok?'已匯入草稿。 ':'草稿已載入本頁，請下載保留。 ',!ok);
   const undo=document.createElement('button');undo.type='button';undo.className='text-button';undo.textContent='復原匯入';
   undo.addEventListener('click',()=>{
-   draft=previousImport;previousImport=null;save(true);populateForm();renderGallery();renderSummary();
+   draft=previousImport;previousImport=null;save({edited:false});populateForm();renderGallery();renderSummary();
    draftFeedback('已復原匯入。');$('import-button').focus();
   });
   status.append(undo);
@@ -225,7 +228,7 @@ function emailDraft(){
  return ['To: '+draft.studio.email,'Subject: =?UTF-8?B?'+utf8Base64(inquirySubject())+'?=','X-Unsent: 1','MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+boundary+'"','','--'+boundary,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',base64Lines(inquiryText()),'--'+boundary,'Content-Type: application/json; charset=UTF-8','Content-Disposition: attachment; filename="manri-inquiry.json"','Content-Transfer-Encoding: base64','',base64Lines(JSON.stringify(draft,null,2)),'--'+boundary+'--',''].join('\r\n');
 }
 $('open-handoff').addEventListener('click',()=>{
- save(true);handoffStatus('');$('share-inquiry').hidden=typeof navigator.share!=='function';
+ save({edited:false});handoffStatus('');$('share-inquiry').hidden=typeof navigator.share!=='function';
  $('recipient-name').textContent=draft.studio.name+(draft.studio.demo?' · 示範工作室':'');recipient.textContent=draft.studio.email;
  handoffDialog.showModal();document.body.classList.add('dialog-open');$('download-email').focus({preventScroll:true});
 });
@@ -268,8 +271,9 @@ $('studio-settings-form').addEventListener('submit',event=>{
  event.preventDefault();const values=new FormData(event.target);
  const name=String(values.get('name')).trim(),email=String(values.get('email')).trim();
  if(!name||!email){$('studio-settings-status').textContent='請填妥工作室名稱與收件信箱。';return;}
+ const edited=draft.studio.name!==name||draft.studio.email!==email||draft.studio.demo!==values.has('demo');
  draft.studio={...draft.studio,name,email,demo:values.has('demo')};
- if(!save(true)){$('studio-settings-status').textContent='設定尚未儲存，請再試一次。';return;}
+ if(!save({manual:true,edited})){$('studio-settings-status').textContent='設定尚未儲存，請再試一次。';return;}
  renderSummary();studioDialog.close();toast('工作室設定已儲存');
 });
 

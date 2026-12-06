@@ -254,6 +254,24 @@ body.mode-after.direction-b.design-a{--blue:#994c37;--green:#994c37;--line:#d7cf
  body.mode-after.direction-b.design-a #workspace{grid-column:2;grid-row:1;width:100%!important;margin-left:0!important;min-width:0}
 }
 
+
+/* The first work surface offers both authoring objects in its existing heading. */
+.mode-after .entry-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px}
+.mode-after .entry-actions .btn{font-size:.875rem;line-height:1.5;white-space:normal;min-width:0}
+.mode-after.direction-b .entry-form .entry-subject input{font:400 1rem/1.7 Manrope,system-ui,sans-serif;border:1px solid #bba996;border-radius:3px;padding:10px 12px;background:#fffcf5}
+.mode-after .thread-top .link-document{min-height:44px;white-space:normal;font-size:.875rem;line-height:1.5;padding:8px 10px}
+@media(max-width:760px){
+ .mode-after .entry-heading{flex-wrap:wrap}
+ .mode-after .entry-heading h2{max-width:none}
+ .mode-after .entry-actions{margin-left:auto}
+ .mode-after.design-a .thread-top{padding-inline:8px!important;gap:4px}
+ .mode-after .thread-top .link-document{flex:0 1 auto;min-width:min-content;padding-inline:0}
+ .mode-after .thread-top .reply-jump{padding-inline:2px}
+ .mode-after.compact-document #save-note{flex:0 0 auto;width:auto;min-width:44px;padding-inline:10px}
+ .mode-after.compact-document #save-note .save-label{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:nowrap}
+ .mode-after.compact-document #save-note svg{display:none}
+}
+
 /* Preserve readable native entry hints on the warm paper surface. */
 #inbox-start-form input::placeholder,
 #inbox-start-form textarea::placeholder { color: #6c6660; opacity: 1; }

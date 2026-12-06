@@ -1,0 +1,379 @@
+{
+  "review": "ordinary-cold-111",
+  "phase": 1,
+  "status": "frozen",
+  "frozenUtc": "2026-12-06T20:53:38.461Z",
+  "taskId": "7454d3ec51da4ba69b1af6022a4f327e",
+  "preregistration": "docs/reviews/v08/ordinary-cold-111/preregistered-rubric.json",
+  "preregisteredUtc": "2026-12-06T20:22:44.406Z",
+  "report": "docs/reviews/v08/ordinary-cold-111/phase1.md",
+  "evidenceRoot": "evidence/v08/ordinary-cold-111",
+  "independence": {
+    "productSourceRead": false,
+    "productSkillRead": false,
+    "priorReviewsRead": false,
+    "builderRationalesRead": false,
+    "comparisonsRead": false,
+    "otherTasksRead": false,
+    "taskListCalled": false,
+    "rootInstructionsRead": true,
+    "statusInventoryUsedAsJudgment": false,
+    "scoreTargetSupplied": false
+  },
+  "targets": {
+    "stillwork": "http://127.0.0.1:19544/studies/stillwork/refinement-44/demo/",
+    "bookshop": "http://127.0.0.1:19544/studies/plain-brief-bookshop/refinement-7/",
+    "photography": "http://127.0.0.1:19544/studies/plain-brief-photography/refinement-10/"
+  },
+  "weights": {
+    "first_look_visual_hierarchy": 15,
+    "novice_orientation_and_discoverability": 15,
+    "primary_task_completion": 25,
+    "editing_and_native_data_preservation": 25,
+    "responsive_and_accessible_operation": 15,
+    "offline_continuity": 5
+  },
+  "thresholds": {
+    "strong": 90,
+    "usable_with_small_repairs": 80,
+    "material_rework": 65,
+    "below65": "not ready",
+    "gate": "A reproducible primary-task blocker or authored-data loss prevents strong acceptance."
+  },
+  "scores": {
+    "stillwork": {
+      "first_look_visual_hierarchy": 13,
+      "novice_orientation_and_discoverability": 14,
+      "primary_task_completion": 25,
+      "editing_and_native_data_preservation": 25,
+      "responsive_and_accessible_operation": 14,
+      "offline_continuity": 5,
+      "total": 96,
+      "decision": "strong",
+      "primaryBlocker": false,
+      "authoredDataLoss": false,
+      "deductions": [
+        {
+          "dimension": "first_look_visual_hierarchy",
+          "points": 2,
+          "observation": "Workspace scope must be inferred from the blank new-conversation starting state; subject input looks more like a display heading than the adjacent fields.",
+          "evidence": "first-look-notes.json"
+        },
+        {
+          "dimension": "novice_orientation_and_discoverability",
+          "points": 1,
+          "observation": "Link-existing-document is inside the conversation ellipsis; no relationship cue is visible until linked.",
+          "evidence": "stillwork-native-linked-state.json"
+        },
+        {
+          "dimension": "responsive_and_accessible_operation",
+          "points": 1,
+          "observation": "Mobile saved state is an isolated checkmark; accessible name and 44x44 target are present, visible status wording is absent.",
+          "evidence": "stillwork-mobile-metrics-addendum.json"
+        }
+      ]
+    },
+    "bookshop": {
+      "first_look_visual_hierarchy": 14,
+      "novice_orientation_and_discoverability": 15,
+      "primary_task_completion": 25,
+      "editing_and_native_data_preservation": 25,
+      "responsive_and_accessible_operation": 14,
+      "offline_continuity": 5,
+      "total": 98,
+      "decision": "strong",
+      "primaryBlocker": false,
+      "authoredDataLoss": false,
+      "deductions": [
+        {
+          "dimension": "first_look_visual_hierarchy",
+          "points": 1,
+          "observation": "Catalog administration competes visually with shopper reservation actions in the header.",
+          "evidence": "first-look-notes.json"
+        },
+        {
+          "dimension": "responsive_and_accessible_operation",
+          "points": 1,
+          "observation": "Separate save instruction repeats the adjacent button and consumes vertical space in short/doubled-text editing views.",
+          "evidence": "bookshop-390x480-2x.jpg"
+        }
+      ]
+    },
+    "photography": {
+      "first_look_visual_hierarchy": 14,
+      "novice_orientation_and_discoverability": 14,
+      "primary_task_completion": 25,
+      "editing_and_native_data_preservation": 24,
+      "responsive_and_accessible_operation": 14,
+      "offline_continuity": 5,
+      "total": 96,
+      "decision": "strong",
+      "primaryBlocker": false,
+      "authoredDataLoss": false,
+      "deductions": [
+        {
+          "dimension": "first_look_visual_hierarchy",
+          "points": 1,
+          "observation": "Street-scene hero demonstrates place faster than the advertised portrait/personal-brand craft.",
+          "evidence": "first-look-notes.json"
+        },
+        {
+          "dimension": "novice_orientation_and_discoverability",
+          "points": 1,
+          "observation": "Transfer control uses a bidirectional-arrow icon and requires interpretation; its accessible label is present.",
+          "evidence": "photography-inquiry-1440.jpg"
+        },
+        {
+          "dimension": "editing_and_native_data_preservation",
+          "points": 1,
+          "observation": "Native import resets updatedAt and savedAt, losing original save chronology.",
+          "evidence": "photography-native-import-comparison.json"
+        },
+        {
+          "dimension": "responsive_and_accessible_operation",
+          "points": 1,
+          "observation": "Mobile saving is icon-only while sending retains a visible text label.",
+          "evidence": "photography-320x568-normal.jpg"
+        }
+      ]
+    }
+  },
+  "tasks": {
+    "stillwork": {
+      "conversationId": 1,
+      "replyCount": 1,
+      "documentIds": [
+        2,
+        1
+      ],
+      "explicitRelationship": {
+        "documentId": 1,
+        "conversationId": 1
+      },
+      "noteOrder": [
+        2,
+        1
+      ],
+      "middleEdit": {
+        "beforeLength": 1215,
+        "caret": 607,
+        "afterLength": 1241,
+        "undoExact": true,
+        "redoExact": true,
+        "saveReloadExact": true,
+        "evidence": "stillwork-document-keyboard-edit.json"
+      }
+    },
+    "bookshop": {
+      "bookCount": 9,
+      "addedBookId": "book-1",
+      "reservationId": "r-1",
+      "reservationCode": "YB-0001",
+      "itemIdsInOrder": [
+        "river",
+        "pages"
+      ],
+      "quantities": [
+        1,
+        1
+      ],
+      "total": 740,
+      "pickupDate": "2026-12-12",
+      "middleEdit": {
+        "beforeLength": 939,
+        "caret": 471,
+        "afterLength": 963,
+        "undoExact": true,
+        "redoExact": true,
+        "saveReloadExact": true,
+        "evidence": "bookshop-note-coherent-keyboard-edit.json"
+      }
+    },
+    "photography": {
+      "referencesInOrder": [
+        "brand-hands",
+        "portrait-smile"
+      ],
+      "service": "brand",
+      "people": "1",
+      "month": "2027-03",
+      "timing": "weekday",
+      "location": "workplace",
+      "allNineFieldsReloadExact": true,
+      "middleEdit": {
+        "beforeLength": 1200,
+        "caret": 527,
+        "afterLength": 1227,
+        "undoExact": true,
+        "redoExact": true,
+        "saveReloadExact": true,
+        "evidence": "photography-keyboard-edit.json"
+      }
+    }
+  },
+  "nativeTransfer": {
+    "method": "Native UI export, fresh persistent profile showing initial empty/default state, native UI import, native UI re-export, recursive complete-value comparison including array order, IDs and relationships.",
+    "stillwork": {
+      "exactWorkspace": true,
+      "original": "stillwork-linked-original-native.json",
+      "imported": "stillwork-linked-imported-native.json",
+      "differences": [
+        {
+          "path": "$.exportedAt",
+          "before": "2026-12-06T20:48:06.352Z",
+          "after": "2026-12-06T20:48:34.517Z"
+        }
+      ]
+    },
+    "bookshop": {
+      "exactData": true,
+      "original": "bookshop-original-native.json",
+      "imported": "bookshop-imported-native.json",
+      "differences": [
+        {
+          "path": "$.exportedAt",
+          "before": "2026-12-06T20:30:44.249Z",
+          "after": "2026-12-06T20:36:25.634Z"
+        }
+      ]
+    },
+    "photography": {
+      "exactAuthoredFieldsAndReferences": true,
+      "exactEntireExport": false,
+      "original": "photography-original-native.json",
+      "imported": "photography-imported-native.json",
+      "differences": [
+        {
+          "path": "$.updatedAt",
+          "before": "2026-12-06T20:33:54.002Z",
+          "after": "2026-12-06T20:36:44.495Z"
+        },
+        {
+          "path": "$.savedAt",
+          "before": "2026-12-06T20:33:54.002Z",
+          "after": "2026-12-06T20:36:44.495Z"
+        }
+      ]
+    },
+    "manifest": "native-preservation-manifest.json",
+    "nativeTextOutputsContainCompleteNotes": true,
+    "textEvidence": "native-text-output-preservation.json",
+    "completeFixtures": "fixtures.json"
+  },
+  "offline": {
+    "wholeBrowserClosed": true,
+    "offlineSetBeforeFirstNavigation": true,
+    "firstNavigationStatus": {
+      "stillwork": 200,
+      "bookshop": 200,
+      "photography": 200
+    },
+    "savedStateRestored": {
+      "stillwork": true,
+      "bookshop": true,
+      "photography": true
+    },
+    "explicitLinkedStillworkDocumentAndConversationPassed": true,
+    "evidence": [
+      "stillwork-offline-first-navigation.json",
+      "bookshop-offline-first-navigation.json",
+      "photography-offline-first-navigation.json",
+      "stillwork-linked-offline-first-navigation.json"
+    ]
+  },
+  "matrix": {
+    "states": 24,
+    "viewports": [
+      [
+        1440,
+        960
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        568
+      ],
+      [
+        390,
+        480
+      ]
+    ],
+    "modes": [
+      "normal",
+      "2x"
+    ],
+    "nonrootComputedFontRatios": {
+      "normal": 1,
+      "doubled": 2
+    },
+    "numericLineHeightRatios": {
+      "normal": 1,
+      "doubled": 2
+    },
+    "rootFontSize": "16px",
+    "rootZoom": "1",
+    "nativeNormalAutoLineHeight": "left native; ratio null; native unknown",
+    "nativeUnknownRecords": {
+      "stillwork": 0,
+      "bookshop": 2,
+      "photography": 6
+    },
+    "allFullLongValuesExact": true,
+    "allScreenshotsVisuallyReviewed": true,
+    "pageHorizontalOverflow": false,
+    "visibleControlHorizontalOverflowAfterCorrection": false,
+    "primarySaveOrSavedReachable": true,
+    "initialSummary": "matrix-results.json",
+    "mobileCorrection": "stillwork-mobile-metrics-addendum.json"
+  },
+  "preservedFailures": [
+    {
+      "kind": "harness assumption",
+      "product": "photography",
+      "evidence": "photography-entry-observation.json",
+      "resolution": "Waited for standalone inquiry destination rather than a dialog."
+    },
+    {
+      "kind": "harness visibility/action metric",
+      "product": "stillwork",
+      "evidence": "stillwork-mobile-metrics-addendum.json",
+      "resolution": "Native checkVisibility excluded closed-details descendants; native menu Preview and visible Saved checked."
+    },
+    {
+      "kind": "harness persisted-preview assumption",
+      "product": "stillwork",
+      "evidence": "stillwork-addendum-initial-timeout.json",
+      "resolution": "Native Edit returned from persisted Preview; exact body retained."
+    },
+    {
+      "kind": "fixture placement",
+      "product": "bookshop",
+      "evidence": "bookshop-note-keyboard-edit.json",
+      "resolution": "Original inside-word insertion preserved; final coherent paragraph-boundary middle edit verified separately."
+    }
+  ],
+  "constraints": {
+    "messagesOrEmailSent": false,
+    "productSourceChanged": false,
+    "gitChanged": false,
+    "backendDatabaseConfigEnvironmentChanged": false,
+    "sharedServerRestarted": false,
+    "hashesOrChecksumsAdded": false,
+    "ownedProfilesRemoved": [
+      "original",
+      "fresh-import",
+      "relations-import"
+    ],
+    "cleanupEvidence": "cleanup.json",
+    "diskPercentObserved": 76,
+    "diskRequiredBelowPercent": 80
+  },
+  "phase2": {
+    "authorized": false,
+    "started": false,
+    "nextAction": "Wait for root authorization; preserve frozen Phase 1 judgments."
+  }
+}

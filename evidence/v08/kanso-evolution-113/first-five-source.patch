@@ -1,0 +1,125 @@
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -1000,6 +1000,9 @@
+   font-size: 16px;
+   line-height: 1.8;
+   outline: none;
++}
++.capture-modal textarea::placeholder {
++  opacity: 1;
+ }
+ .capture-modal textarea:focus-visible {
+   outline: none;
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -292,7 +292,7 @@
+   className?: string;
+ }) {
+   const ref = useRef<HTMLDialogElement>(null);
+-  useEffect(() => {
++  useLayoutEffect(() => {
+     if (open && ref.current && !ref.current.open) {
+       ref.current.showModal();
+       ref.current
+@@ -779,8 +779,8 @@
+   const booksByPage = useMemo(() => new Map(notebooks.flatMap((book) => book.page ? [[book.page.id, book] as const] : [])), [notebooks]);
+   const selectedBook = scope === "notebook" ? booksById.get(notebookId) : undefined;
+   const sourceList = !!(selectedBook?.notionRoot || selectedBook?.page);
+-  // Only explicit disclosure actions change the tree. Source headings show the
+-  // top-level workspace names; every ordinary workspace starts collapsed.
++  // Ordinary workspaces start collapsed. Opening a note reveals its ancestor path;
++  // explicit disclosure controls still set the rest of the tree.
+   const collapsed = useMemo(() => new Set(notebooks.filter(book =>
+     !(treeDisclosure[book.id] ?? (book.id === "inbox" || Boolean(book.notionRoot)))).map(book => book.id)), [notebooks, treeDisclosure]);
+   useEffect(() => {
+@@ -1279,6 +1279,14 @@
+     }
+     tabs.address(location.pathname + "?" + params + location.hash, "replace");
+   }
++  function expandNotebookPath(notebook: string) {
++    setTreeDisclosure(previous => {
++      const next = { ...previous };
++      for (let id: string | null = notebook; id; id = booksById.get(id)?.parent_id || null)
++        next[id] = true;
++      return next;
++    });
++  }
+   async function openNote(
+     id: string,
+     block?: string,
+@@ -1337,7 +1345,11 @@
+       ? { ...available, yjs_state: embedded.state }
+       : available;
+     if (changed) activeMetadata.current = meta || null;
+-    if (meta) preloadNoteEditor(meta);
++    if (meta) {
++      preloadNoteEditor(meta);
++      expandNotebookPath(booksByPage.get(meta.parentPageId || "")?.id
++        || booksByPage.get(id)?.parent_id || meta.notebook_id);
++    }
+     tabs.visit(
+       meta || { id, title: "未命名", kind: "document", notebook_id: "" },
+       mode,
+@@ -1449,6 +1461,8 @@
+       if (((note.expenseLedger || note.content?.expenseLedger)?.databaseId
+         || materialSource?.provider === "coursehub" && materialSource.file) && !restoringList) setDeskReading(true);
+       preloadNoteEditor(note);
++      if (!meta) expandNotebookPath(booksByPage.get(note.parentPageId || "")?.id
++        || booksByPage.get(id)?.parent_id || note.notebook_id);
+       completeSnapshot(note.yjs_state);
+       if (!old && note.yjs_state && (note.kind === "document" || note.kind === "database")) {
+         await Promise.all([
+@@ -3483,12 +3497,7 @@
+     const parentPageId = booksById.get(notebook)?.page?.id || (notebook.startsWith("page-folder-") ? notebook.slice(12) : null);
+     await Promise.all(ids.map(id => patchNote(id, { notebook_id: notebook, parentPageId }, error => { failure ??= error; })));
+     if (failure) throw failure;
+-    setTreeDisclosure(previous => {
+-      const next = { ...previous };
+-      for (let id: string | null = notebook; id; id = booksById.get(id)?.parent_id || null)
+-        next[id] = true;
+-      return next;
+-    });
++    expandNotebookPath(notebook);
+     endSelection();
+     await loadList();
+   }
+@@ -4338,6 +4347,9 @@
+                   }}>
+                     <button onClick={()=>void createChildPage(active.id)}><Plus size={15}/>{active.kind==="database"?"新增資料列":"新增子頁面"}</button>
+                     {active.parentPageId&&!active.record&&<button onClick={()=>void createChildPage(active.parentPageId!)}><Plus size={15}/>新增同層頁面</button>}
++                    <button onClick={() => {
++                      closeDocumentMenu(); setHeaderCollapsed(false); setEditingTags(active.id);
++                    }}><Tag size={15} />編輯標籤</button>
+                     <button type="button" onClick={event => {
+                       const trigger = event.currentTarget.closest("details")?.querySelector("summary");
+                       closeDocumentMenu();
+@@ -4386,9 +4398,6 @@
+                     <button aria-pressed={active.favorite} onClick={() => void patchNote(active.id, { favorite: !active.favorite })}>
+                       <Star size={15} fill={active.favorite ? "currentColor" : "none"} />{active.favorite ? "取消收藏" : "收藏筆記"}
+                     </button>
+-                    <button onClick={() => {
+-                      closeDocumentMenu(); setHeaderCollapsed(false); setEditingTags(active.id);
+-                    }}><Tag size={15} />編輯標籤</button>
+ <NoteExportMenu note={active}/>
+                     <button
+                       aria-pressed={panel === "history"}
+@@ -4503,7 +4512,7 @@
+               {active.expenseReturnId && (!compact || active.expenseEditTarget) && <div className="expense-detail-backbar">{!compact && <button className="expense-back" onClick={() => openEditorNote(active.expenseReturnId!)}><ArrowLeft size={16}/>返回記帳</button>}{active.expenseEditTarget && <button className="expense-back" onClick={() => openEditorNote(expenseTargetId(active.expenseEditTarget!))}><SquarePen size={15}/>編輯帳目</button>}</div>}
+               <div id="document-heading" className={"document-heading" + (hasCourseMaterial ? " has-course-switch" : "") + (readingCourse ? " course-reading-heading" : "")} hidden={headerCollapsed && !active.trashed}>
+                 <NoteAppearanceControls compact/>
+-                <DocumentTitle key={active.id} readOnly={opening} value={active.title} onChange={updateTitle} onBlur={flushTitle} />
++                <DocumentTitle key={active.id} readOnly={opening || newNotebook} value={active.title} onChange={updateTitle} onBlur={flushTitle} />
+                 {hasCourseMaterial && <div className="segmented course-view-switch" aria-label="教材檢視">
+                   <button aria-pressed={!courseNotes} onClick={async () => { await flushEditors(); setCourseNotes(false); }}>教材</button>
+                   <button aria-pressed={courseNotes} onClick={() => setCourseNotes(true)}>筆記</button>
+--- a/src/components/knowledge-desk.css
++++ b/src/components/knowledge-desk.css
+@@ -271,5 +271,6 @@
+ @media (min-width:761px) {
+   .desk-index-actions select, .desk-organize { font-size:14px; }
+   .desk-index-actions select, .desk-index-actions .desk-mobile-collection { max-width:12em; }
+-  .desk-record-context { font-size:13px; }
+-}
++  .desk-record-context { flex:0 1 auto; min-width:0; max-width:40%; font-size:13px; }
++  .desk-record-context > span { white-space:normal; overflow-wrap:anywhere; text-align:right; }
++}

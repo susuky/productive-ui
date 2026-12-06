@@ -54,10 +54,10 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 | 產品 | 目前實作的改善 | 證據 |
 | --- | --- | --- |
-| Training Atlas | Evolution104 已上線：完成紀錄採實際訓練時間、緊湊的今日摘要、對齊的公斤與次數欄位、直接可見的筆記入口。新一輪 cold107 的88.5分與儲存中重載發現保留於公開紀錄。 | [前後對比、原生操作與部署](docs/cases/products/atlas/v08/iteration-104/README.md) |
-| Kanso | Evolution105 已上線：完整標題與標題說明、兩次操作複製筆記、精簡總覽及可觸及的關閉控制。Cold106 的四篇完整筆記、分類關係與兩個附件通過原生移轉及整個瀏覽器離線重開，獨立評分93。 | [前後對比、原生操作與部署](docs/cases/products/kanso/v08/iteration-105/README.md) |
+| Training Atlas | Evolution112 已上線：立即重載後復原完整筆記、首頁顯示實際記錄的動作、加大組數表頭及清楚的首次建立範本。新無 context reviewer 的 cold115 封存評分為95，通過事前宣告的世界級門檻；剩餘四項扣分公開保留。 | [前後對比、原生操作與部署](docs/cases/products/atlas/v08/iteration-112/README.md) |
+| Kanso | Evolution113 已上線：完整快速輸入、子頁定位、直接手機標籤、完整欄位與離線附件下載。四篇長筆記、原生關係、歷史版本及PNG／CSV完整內容通過全新匯入和整個瀏覽器／runtime關閉後離線重開。Cold106的93分保留在原版本105。 | [前後對比、原生操作與部署](docs/cases/products/kanso/v08/iteration-113/README.md) |
 | Squoosh | 透明 PNG 預設使用無損 WebP，實際下載 7,544 bytes 並完整保留 alpha；使用者明確選擇的格式優先。先前的控制項、過期下載與錯誤復原紀錄持續保留。 | [比較實際畫面](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、436 組前後對比](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、442 組前後對比](https://susuky.github.io/productive-ui/cases/) |
 
 紀錄包含程式差異、真實瀏覽器操作、失敗追查、實際下載與比較條件。Atlas、Kanso 的公開證據使用虛構帳號；正式部署保留既有使用者資料。
 
@@ -87,11 +87,13 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 ## 競品比較與獨立判斷
 
-最新封存評分為 **Kanso105：93、Atlas104：88.5、Stillwork43：98、書店6：91、MANRI9：91**。Stillwork43 通過 ordinary103 事前宣告的世界級門檻；書店6與MANRI9的操作扣分及未通過項目完整公開。每個分數保留原始輸入與評分準則。
+最新封存評分為 **Kanso105：93、Atlas112：95、Stillwork44：96、書店7：98、MANRI10：96**。Atlas115與Kanso106通過各自事前宣告的世界級門檻；ordinary111依自己的評分準則把三個產品列為Strong，原始手機版面及攝影時間欄位扣分保留。後續45／8／11改版另有完整原生重播。
 
 [Kanso106](docs/reviews/v08/kanso-cold-106/phase1.md) 以原有門檻判定可日用且達到世界級。五項扣分涉及標題輸入、子頁定位、手機標籤入口、清單欄寬與提示對比；原始失敗及完整資料比對均保留。
 
 [Atlas107](docs/reviews/v08/atlas-cold-107/phase1.md) 的立即重載測試兩次退回舊筆記，因此未通過；正常完成保存、20筆完整原生紀錄與48條關係的移轉、整個瀏覽器關閉後離線續用均通過。後續修正另行記錄。
+
+[Atlas115](docs/reviews/v08/atlas-cold-115/phase1.md) 以自己的完整新資料實際操作已整合112版：20筆原生紀錄、60個時間欄位、兩篇完整長筆記與10組訓練在全新匯入及關閉瀏覽器／runtime後離線續用保持一致，封存95分。
 
 [Kanso99](docs/reviews/v08/kanso-cold-99/phase2.md) 與 [Atlas100](docs/reviews/v08/atlas-cold-100/phase2.md) 在封存 UI 評分後，逐一閱讀九個官方專案並實際操作 CLI，兩位都願意只保留 productive-ui，並接受普通需求產出世界級介面與自主改善。各自的實證範圍與原始扣分完整保留。
 
