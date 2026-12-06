@@ -106,6 +106,8 @@ The [Kanso99](docs/reviews/v08/kanso-cold-99/phase2.md) and [Atlas100](docs/revi
 
 The newer [ordinary103 package review](docs/reviews/v08/ordinary-cold-103/phase2.md) answers **No / Conditional / Conditional** to sole-skill replacement, ordinary-brief world-class output and autonomous improvement. It would use Productive UI as its main web-product workflow and retain selected specialists. Its operated product scores are **Stillwork43 98, bookshop6 91 and MANRI9 91**. Pickup logistics and the studio inquiry destination drive the next implementation.
 
+The latest [Kanso106 package review](docs/reviews/v08/kanso-cold-106/phase2.md) answers **Conditional / Yes / Conditional** to sole-skill adoption, autonomous product evolution, and novice world-class output. It adopts the sole workflow for bounded operational web products and retains selected specialists for their stated domains. Its ordinary Chinese repair-intake experiment preserves three complete records through the autonomous improvement cycle. [Skill114](docs/reviews/v08/skill-evolution-114/README.md) fixes its observed cross-framework version error and Chinese intake lookup; the original judgment stays frozen.
+
 The original benchmark registered **11 arms × 3 attempts**: Productive UI, a no-skill baseline and all nine listed alternatives. It retains 30 outputs and three Stitch dependency-unavailable attempts. Every arm uses the same task and evaluator; later retries and refinements have separate records.
 
 [Explore the benchmark](https://susuky.github.io/productive-ui/arena/) · [Comparison method and results](https://susuky.github.io/productive-ui/compare/)

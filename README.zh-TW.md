@@ -97,6 +97,8 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 較新的 [ordinary103 套件審查](docs/reviews/v08/ordinary-cold-103/phase2.md) 對「只保留這個 Skill／普通需求產出世界級介面／自主改善」依序回答 **No／Conditional／Conditional**。它願意以 Productive UI 作為主要 Web 產品工作流，並保留部分專項工具。實際操作結果為 **Stillwork43：98、書店6：91、MANRI9：91**；取書地點與時間、攝影詢價收件設定是下一輪修正的具體項目。
 
+最新 [Kanso106 套件審查](docs/reviews/v08/kanso-cold-106/phase2.md) 對「只保留這個 Skill／自主進化產品體驗／新手產出世界級介面」依序回答 **Conditional／Yes／Conditional**。它在日常營運型 Web 產品選擇單一工作流，並為明列的專項需求保留工具。普通中文維修站需求的自主改善保留三筆完整原生紀錄；[Skill114](docs/reviews/v08/skill-evolution-114/README.md) 已修正審查發現的跨框架版本錯套與中文收件需求查詢，原始判斷保持封存。
+
 原始 benchmark 登錄 **11 組 × 3 次**：Productive UI、無 Skill 基線，以及使用者列出的九個替代方案。保留 30 份成品與 3 次 Stitch 相依服務不可用的嘗試。所有組別使用相同任務與 evaluator；後續重試與優化分開記錄。
 
 [操作 benchmark](https://susuky.github.io/productive-ui/arena/) · [比較方法與結果](https://susuky.github.io/productive-ui/compare/)
