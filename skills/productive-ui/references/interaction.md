@@ -76,6 +76,8 @@ Give editable properties the same visible field treatment as their peers. A colo
 
 When a successful action closes or replaces a panel, verify any needed view-state updates survive that unmount. Test reopening the panel and reloading the app.
 
+In a shared toolbar, opening one utility menu should close the previous utility. After moving an action out of a submenu, exercise the old-menu → new-control path; the old panel must release the new control and its click target. Keep the action in the existing toolbar.
+
 For a canvas or spatial editor, preserve the chosen zoom and the useful view of the selected object when the viewport changes. If a previously visible selection would be clipped by a narrower frame, compensate the scroll or pan around that object after the new frame settles. Keep a view that still fits in place, and respect the next deliberate pan. Exercise desktop → phone → desktop with an actual selection and manual zoom, then reload. Keep automatic Fit as an explicit mode with its existing return action.
 
 ## Saving and failure
