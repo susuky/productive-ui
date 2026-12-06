@@ -20,9 +20,14 @@ def words(value):
 
 def search(args):
     query = " ".join(args.query)
-    terms = words(query)
+    catalog = entries()
+    aliases = sorted({term for entry in catalog for term in entry.get("keywords", [])
+                      if re.search(r"[\u3400-\u9fff]", term)}, key=lambda term: (-len(term), term))
+    searchable = re.sub("(" + "|".join(map(re.escape, aliases)) + ")",
+                        r" \1 ", query) if aliases else query
+    terms = words(searchable)
     results = []
-    for entry in entries():
+    for entry in catalog:
         if args.kind and entry["kind"] != args.kind:
             continue
         if args.density and entry.get("density") != args.density:
