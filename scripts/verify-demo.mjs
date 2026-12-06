@@ -210,6 +210,32 @@ try {
     }finally{if(second)await second.context.close();await context.close();}
   });
 
+  await test('empty documents: default entry, both create controls and native reload',async()=>{
+    const original={title:'First document / 初次記錄 / 最初の記録',body:'  港邊 field_2026-12-12_notes\n\nCafé Léa — 62.5 kg / 1.75 L.\n\nこの空白段落も、そのまま保存する。  \n'};
+    for(const [width,height,control] of [[1440,900,'#new-note'],[1440,900,'#empty-new-note'],[390,844,'#new-note']]){
+      const {context,page}=await session({width,height},false,width<=760);
+      try{
+        await page.goto(new URL('demo/?scene=editor&mode=after',baseURL).href,{waitUntil:'load'});
+        await visible(page,'.app-shell');assert.equal(await page.locator('[data-note]').count(),0);
+        await page.locator(control).click();await visible(page,'#note-body');
+        await page.locator('#note-title').fill(original.title);await page.locator('#note-body').fill(original.body);await page.locator('#save-note').click();
+        await page.getByLabel('Document actions',{exact:true}).click();
+        const firstEvent=page.waitForEvent('download');await page.locator('#export-notes').click();
+        const firstDownload=await firstEvent,first=JSON.parse(await readDownload(firstDownload));
+        await firstDownload.saveAs(resolve(output,'assets','first-document-'+width+'-'+control.slice(1)+'.json'));
+        assert.equal(first.notes.length,1);assert.equal(first.notes[0].title,original.title);assert.equal(first.notes[0].body,original.body);
+        await page.reload({waitUntil:'load'});await visible(page,'.app-shell');
+        if(!(await page.locator('#note-body').isVisible()))await page.locator('[data-note]').first().click();
+        assert.equal(await page.locator('#note-title').inputValue(),original.title);assert.equal(await page.locator('#note-body').inputValue(),original.body);
+        await page.getByLabel('Document actions',{exact:true}).click();
+        const secondEvent=page.waitForEvent('download');await page.locator('#export-notes').click();
+        const secondDownload=await secondEvent,second=JSON.parse(await readDownload(secondDownload));
+        await secondDownload.saveAs(resolve(output,'assets','first-document-'+width+'-'+control.slice(1)+'-reopened.json'));
+        assert.deepEqual(second.notes,first.notes);await noOverflow(page);
+      }finally{await context.close();}
+    }
+  });
+
   await test('desktop comparison screenshots and clipped workspace measurements', async () => {
     for (const scene of ['inbox','editor','analytics']) {
       measurements.desktop[scene] = {};

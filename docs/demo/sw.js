@@ -1,5 +1,5 @@
-const CACHE='stillwork-offline-home-34';
-const ASSETS=['./','./index.html','./demo.css','./finish.css?v=34','./v08.css?v=34','./demo.js?v=34','./stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
+const CACHE='stillwork-offline-home-35';
+const ASSETS=['./','./index.html','./demo.css','./finish.css?v=35','./v08.css?v=35','./demo.js?v=35','./stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{
