@@ -1,89 +1,55 @@
-# Afterlight — native operational handoff
+# Afterlight — native refinement 40 operations
 
-## Delivered files
+## Package and environment
 
-Repository paths, resolved at the delivery revision:
+- Bundle identifier: com.productiveui.afterlight
+- Xcode project: project/Afterlight.xcodeproj
+- Shared scheme: Afterlight
+- iOS deployment target: 17
+- Native comparison environment: Apple Silicon, macos-26, Xcode 26.6, iPhone 16 Pro Simulator, iOS 26.5
 
-- Simulator App ZIP: `evidence/v08/native-cold-22-refinement2/downloads/Afterlight-simulator.app.zip`
-- Portable source ZIP: `evidence/v08/native-cold-22-refinement2/downloads/Afterlight-source.zip`
-- Application and project build revision: `6381df470528043050962150be770a3fd299763a`
-- Bundle identifier: `com.productiveui.afterlight`
-- Xcode project and scheme: `project/Afterlight.xcodeproj` / `Afterlight`
+The CI artifact contains deliverables/Afterlight-simulator.app.zip and deliverables/Afterlight-source.zip. The source archive extracts into Afterlight-source. The app archive extracts into Afterlight.app.
 
-The source ZIP extracts into `Afterlight-source/`. The Simulator ZIP extracts into `Afterlight.app/`. Place both archives in a working directory for the commands below.
+## Build from source
 
-## Native environment
+From the Afterlight-source directory:
 
-Use an Apple Silicon Mac or an arm64 GitHub Actions `macos-26` runner with Xcode 26.6 (17F113) and iOS 26.5 Simulator. Device type: iPhone 16 Pro. Runtime identifier: `com.apple.CoreSimulator.SimRuntime.iOS-26-5`. The project deployment target is iOS 17.
+    AFTERLIGHT_BUILD_DIR="$(mktemp -d /tmp/afterlight-build.XXXXXX)"
+    export AFTERLIGHT_BUILD_DIR
+    bash project/build-simulator.sh
 
-## Create and install
+The arm64 Release Simulator app is written to $AFTERLIGHT_BUILD_DIR/Build/Products/Release-iphonesimulator/Afterlight.app.
 
-```sh
-AFTERLIGHT_FROZEN_ROOT="$(mktemp -d /tmp/afterlight-app.XXXXXX)"
-ditto -x -k Afterlight-simulator.app.zip "$AFTERLIGHT_FROZEN_ROOT"
+## Install and open the native app
 
-AFTERLIGHT_SIMULATOR_ID="$(xcrun simctl create AfterlightReview \
-  com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro \
-  com.apple.CoreSimulator.SimRuntime.iOS-26-5)"
-defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool NO
-xcrun simctl boot "$AFTERLIGHT_SIMULATOR_ID"
-xcrun simctl bootstatus "$AFTERLIGHT_SIMULATOR_ID" -b
-xcrun simctl ui "$AFTERLIGHT_SIMULATOR_ID" appearance light
-xcrun simctl ui "$AFTERLIGHT_SIMULATOR_ID" content_size large
-xcrun simctl install "$AFTERLIGHT_SIMULATOR_ID" "$AFTERLIGHT_FROZEN_ROOT/Afterlight.app"
-xcrun simctl launch "$AFTERLIGHT_SIMULATOR_ID" com.productiveui.afterlight \
-  -AppleLanguages '(zh-Hant)' -AppleLocale zh_TW
-```
+Extract the Simulator app archive. Create a dedicated device and install the app:
 
-Largest accessibility text setting:
+    AFTERLIGHT_SIMULATOR_ID="$(xcrun simctl create AfterlightRefinement40 \
+      com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro \
+      com.apple.CoreSimulator.SimRuntime.iOS-26-5)"
+    defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool NO
+    xcrun simctl boot "$AFTERLIGHT_SIMULATOR_ID"
+    xcrun simctl bootstatus "$AFTERLIGHT_SIMULATOR_ID" -b
+    xcrun simctl ui "$AFTERLIGHT_SIMULATOR_ID" appearance light
+    xcrun simctl ui "$AFTERLIGHT_SIMULATOR_ID" content_size large
+    xcrun simctl install "$AFTERLIGHT_SIMULATOR_ID" Afterlight.app
+    xcrun simctl launch "$AFTERLIGHT_SIMULATOR_ID" com.productiveui.afterlight \
+      -AppleLanguages '(zh-Hant)' -AppleLocale zh_TW
 
-```sh
-xcrun simctl ui "$AFTERLIGHT_SIMULATOR_ID" content_size accessibility-extra-extra-extra-large
-```
+Largest accessibility text:
 
-## Build the portable source
+    xcrun simctl ui "$AFTERLIGHT_SIMULATOR_ID" content_size accessibility-extra-extra-extra-large
 
-Extract the source archive and run from its `Afterlight-source/` directory:
+Close the task-owned device when done:
 
-```sh
-AFTERLIGHT_BUILD_DIR="$(mktemp -d /tmp/afterlight-build.XXXXXX)"
-export AFTERLIGHT_BUILD_DIR
-bash project/build-simulator.sh
-```
+    xcrun simctl shutdown "$AFTERLIGHT_SIMULATOR_ID"
 
-The app is written below the selected build directory at `Build/Products/Release-iphonesimulator/Afterlight.app`.
+## Complete native comparison
 
-## Run reviewer-owned native tests against the delivered App
+The repository contains the original harness, complete original input values, unedited sealed native fixtures and each comparison attempt under evidence/v08/native-refinement-40. The dedicated workflow is .github/workflows/native-refinement-40.yml.
 
-Use a separate copy of the portable project. Replace `tests/AfterlightUITests.swift` with the reviewer's own XCTest source, leaving application source unchanged. The example selector below uses class `ReviewerUITests` and method `testJourney`.
+Run the companion run-native.sh with variant before or after, the frozen before app ZIP path, the appropriate source package directory, and an output directory. It creates its own Simulator, builds the native XCTest host, records screenshots/hierarchies/geometry and complete native data, and closes its own device and controllers.
 
-```sh
-AFTERLIGHT_TEST_BUILD="$(mktemp -d /tmp/afterlight-tests.XXXXXX)"
-xcodebuild build-for-testing \
-  -project project/Afterlight.xcodeproj -scheme Afterlight \
-  -destination "platform=iOS Simulator,id=$AFTERLIGHT_SIMULATOR_ID" \
-  -derivedDataPath "$AFTERLIGHT_TEST_BUILD" CODE_SIGNING_ALLOWED=NO
+The before variant substitutes the frozen app delivery from revision 7448ec272babd0c17f96f9b51a94189e369115f0 into the built test host. The after variant uses this source package. Complete original values, UUIDs and snapshots accompany the report in docs/reviews/v08/native-refinement-40.
 
-AFTERLIGHT_PRODUCTS="$AFTERLIGHT_TEST_BUILD/Build/Products/Debug-iphonesimulator"
-mv "$AFTERLIGHT_PRODUCTS/Afterlight.app" "$AFTERLIGHT_PRODUCTS/Afterlight.source-build.app"
-ditto "$AFTERLIGHT_FROZEN_ROOT/Afterlight.app" "$AFTERLIGHT_PRODUCTS/Afterlight.app"
-
-xcodebuild test-without-building \
-  -project project/Afterlight.xcodeproj -scheme Afterlight \
-  -destination "platform=iOS Simulator,id=$AFTERLIGHT_SIMULATOR_ID" \
-  -derivedDataPath "$AFTERLIGHT_TEST_BUILD" \
-  -parallel-testing-enabled NO \
-  -only-testing:AfterlightUITests/ReviewerUITests/testJourney \
-  -resultBundlePath "$AFTERLIGHT_TEST_BUILD/Review.xcresult" \
-  CODE_SIGNING_ALLOWED=NO
-
-xcrun xcresulttool export attachments \
-  --path "$AFTERLIGHT_TEST_BUILD/Review.xcresult" \
-  --output-path "$AFTERLIGHT_TEST_BUILD/attachments"
-```
-
-Close the task-owned Simulator after the review:
-
-```sh
-xcrun simctl shutdown "$AFTERLIGHT_SIMULATOR_ID"
-```
+The source ZIP exported by CI includes the exact active XCTest used by that run. The companion controller and fixtures are retained in the repository's evidence directory.
