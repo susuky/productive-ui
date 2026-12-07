@@ -1,0 +1,325 @@
+{
+  "score": 94,
+  "scores": [
+    {
+      "dimension": "First-look visual quality",
+      "score": 18,
+      "maximum": 20,
+      "subcriteria": [
+        {
+          "name": "Clear hierarchy",
+          "score": 5,
+          "maximum": 6,
+          "deduction": "Oversized empty-state hero spends height before real training content.",
+          "finding": "F1"
+        },
+        {
+          "name": "Typography and spacing",
+          "score": 6,
+          "maximum": 6
+        },
+        {
+          "name": "Visual character",
+          "score": 4,
+          "maximum": 4
+        },
+        {
+          "name": "Immediate orientation",
+          "score": 3,
+          "maximum": 4,
+          "deduction": "Two upper-right icon-only tools need interpretation.",
+          "finding": "F2"
+        }
+      ]
+    },
+    {
+      "dimension": "Daily task flow",
+      "score": 24,
+      "maximum": 25,
+      "subcriteria": [
+        {
+          "name": "Entry and navigation",
+          "score": 5,
+          "maximum": 5
+        },
+        {
+          "name": "Session/exercise/set entry",
+          "score": 8,
+          "maximum": 8
+        },
+        {
+          "name": "Review and reuse",
+          "score": 5,
+          "maximum": 6,
+          "deduction": "Saving the completed session as a template starts inside a generic More menu, reducing discovery of a useful reuse path.",
+          "finding": "F3"
+        },
+        {
+          "name": "Editing and feedback",
+          "score": 6,
+          "maximum": 6
+        }
+      ]
+    },
+    {
+      "dimension": "Data fidelity and continuity",
+      "score": 25,
+      "maximum": 25,
+      "subcriteria": [
+        {
+          "name": "Exact save/reopen/reload",
+          "score": 7,
+          "maximum": 7
+        },
+        {
+          "name": "Native export/import/re-export",
+          "score": 10,
+          "maximum": 10
+        },
+        {
+          "name": "Genuinely cold offline use",
+          "score": 8,
+          "maximum": 8
+        }
+      ]
+    },
+    {
+      "dimension": "Small screens and enlarged text",
+      "score": 17.5,
+      "maximum": 20,
+      "subcriteria": [
+        {
+          "name": "390x844",
+          "score": 4.5,
+          "maximum": 5,
+          "deduction": "Repeated per-set headings and a separate More strip use height that could keep adjacent working sets together.",
+          "finding": "F4"
+        },
+        {
+          "name": "320x568",
+          "score": 4,
+          "maximum": 5,
+          "deduction": "Repeated set structure and secondary-menu placement are especially tall at 320px and cause recurrent scrolling.",
+          "finding": "F4"
+        },
+        {
+          "name": "390x480",
+          "score": 3.5,
+          "maximum": 4,
+          "deduction": "Repeated secondary UI consumes a noticeable fraction of the short viewport.",
+          "finding": "F4"
+        },
+        {
+          "name": "True 2x text",
+          "score": 5.5,
+          "maximum": 6,
+          "deduction": "Repeated unit headings wrap to two or three lines at 2x, increasing scrolling. Values and essential controls remain readable and operable.",
+          "finding": "F4"
+        }
+      ]
+    },
+    {
+      "dimension": "Interaction finish",
+      "score": 9.5,
+      "maximum": 10,
+      "subcriteria": [
+        {
+          "name": "Pointer/keyboard/focus",
+          "score": 4,
+          "maximum": 4
+        },
+        {
+          "name": "Transitions/feedback/recovery",
+          "score": 2.5,
+          "maximum": 3,
+          "deduction": "The dialog keeps the heading 當日筆記 after switching to settings and exposing the session-name editor.",
+          "finding": "F5"
+        },
+        {
+          "name": "Long-title/note/value readability",
+          "score": 3,
+          "maximum": 3
+        }
+      ]
+    }
+  ],
+  "verdicts": {
+    "firstLook": {
+      "verdict": "EXCELLENT",
+      "score": 18,
+      "maximum": 20,
+      "threshold": 17
+    },
+    "dailyAdoption": {
+      "verdict": "PASS",
+      "total": 94,
+      "threshold": 80,
+      "dailyTaskFlow": 24,
+      "dailyTaskFlowThreshold": 20,
+      "dataFidelity": 25,
+      "dataFidelityThreshold": 22,
+      "blockingDataOrTaskLoss": false
+    },
+    "worldClass": {
+      "verdict": "PASS",
+      "total": 94,
+      "threshold": 92,
+      "lowestDimensionPercent": 87.5,
+      "minimumDimensionPercent": 85,
+      "unresolvedSubstantialObservedDefect": false
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "minor",
+      "title": "Empty-state hero uses excess vertical space",
+      "impact": "The first task is obvious, but oversized type and hero height postpone real content in the first viewport.",
+      "direction": "Reduce the empty hero's height while keeping its first-session action dominant.",
+      "evidence": [
+        "first-look-observations.json"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "minor",
+      "title": "First-look icon tools need interpretation",
+      "impact": "Two upper-right tools add visual decisions before the first record.",
+      "direction": "Use clearer contextual affordances or surface these tools when their context exists.",
+      "evidence": [
+        "first-look-observations.json"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "minor",
+      "title": "Useful reuse is behind a generic menu",
+      "impact": "The user must inspect More to discover saving a completed session as a template.",
+      "direction": "Give reuse a clearer contextual label beside the relevant session action.",
+      "evidence": [
+        "08-template-ready.jpg",
+        "template-reuse.json"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "minor",
+      "title": "Phone set rows spend height on repeated secondary UI",
+      "impact": "Per-set More strips and repeated headings spread working values apart, especially at 320px and 2x. Every tested number remains accessible and readable.",
+      "direction": "Keep the set menu inside its primary row and share column context where clear; preserve the distinction among total, per-hand and machine-display weight.",
+      "evidence": [
+        "followup-390x844-normal-sessionA-second-exercise.jpg",
+        "view-320x568-1x-sessionA-exercise-1-set-3.jpg",
+        "view-320x568-2x-sessionB-exercise-2-set-2.jpg",
+        "view-390x480-2x-sessionA-exercise-1-set-3.jpg"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "minor",
+      "title": "Note-dialog heading stays unchanged in settings mode",
+      "impact": "The session-name editor appears under a heading describing notes. Its own field label and controls work.",
+      "direction": "Update the dialog heading when its mode changes.",
+      "evidence": [
+        "followup-320x568-2x-note-settings-after-click.jpg",
+        "note-settings-pointer-check.json"
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "id": "H1",
+      "classification": "harness syntax",
+      "event": "Initial functions JavaScript had an Unexpected token null syntax error before a remote tool ran.",
+      "recovery": "Corrected the invocation; no product mutation was repeated.",
+      "evidence": [
+        "harness-initial-error.json"
+      ]
+    },
+    {
+      "id": "H2",
+      "classification": "harness screenshot timing",
+      "event": "The first start-training screenshot captured the previous Today frame immediately after clicking while the form DOM was already available.",
+      "recovery": "Preserved the first screenshot and added a 350ms visual-settle wait.",
+      "evidence": [
+        "02-start-training.jpg",
+        "snapshot-timing-note.json"
+      ]
+    },
+    {
+      "id": "H3",
+      "classification": "harness navigation assumption",
+      "event": "After Session A completion returned to the session list, the harness waited for a detail-only More control and timed out.",
+      "recovery": "Reopened the existing session from the list.",
+      "evidence": [
+        "failure-10-original.log",
+        "failure-10.jpg",
+        "failure-10.json"
+      ]
+    },
+    {
+      "id": "H4",
+      "classification": "harness accessible-label assumption",
+      "event": "The cable-row field used 器械顯示值 kg. The harness had assumed the total-weight label.",
+      "recovery": "Used the observed native label in the already-created row; no duplicate set was added.",
+      "evidence": [
+        "failure-15-original.log",
+        "failure-15.jpg",
+        "failure-15.json"
+      ]
+    },
+    {
+      "id": "H5",
+      "classification": "harness responsive-navigation assumption",
+      "event": "Mobile top settings was named 設定; the harness searched for desktop 資料與設定.",
+      "recovery": "Used the visible More navigation and its 資料與設定 entry.",
+      "evidence": [
+        "failure-18-error.json",
+        "failure-18.jpg",
+        "failure-18.json"
+      ]
+    },
+    {
+      "id": "H6",
+      "classification": "tool transport timeout",
+      "event": "Action 25 returned an MCP connection timeout. Observing the same process and this task established non-execution.",
+      "recovery": "Reissued the same request ID once; the mutation ran once.",
+      "evidence": [
+        "transport-timeout-note.json",
+        "driver-actions.jsonl"
+      ]
+    },
+    {
+      "id": "H7",
+      "classification": "harness screenshot coverage",
+      "event": "At normal 390x844, scroll_into_view_if_needed on the second exercise heading left screenshots at the first exercise.",
+      "recovery": "Preserved the originals and clicked the actual second-exercise input before recapturing.",
+      "evidence": [
+        "view-390x844-1x-sessionA-exercise-2.jpg",
+        "view-390x844-1x-sessionB-exercise-2.jpg",
+        "followup-390x844-normal-sessionA-second-exercise.jpg",
+        "followup-390x844-normal-sessionB-second-exercise.jpg"
+      ]
+    },
+    {
+      "id": "H8",
+      "classification": "harness expansion timing",
+      "event": "The first desktop 2x title capture scaled text after checking for the expand affordance; scaling then made the affordance appear.",
+      "recovery": "Preserved the first capture, rechecked after scaling, and clicked the native expand control.",
+      "evidence": [
+        "view-1440x960-2x-sessionA-title.jpg",
+        "followup-1440x960-2x-sessionA-full-title.jpg"
+      ]
+    },
+    {
+      "id": "H9",
+      "classification": "report-generation harness syntax",
+      "event": "The first finalizer write invocation had a JavaScript template-literal syntax error before the tool ran: SyntaxError: Unexpected token '{'.",
+      "recovery": "Prepared structured assessment data and a corrected separate script; product data and report files were unchanged by that invocation.",
+      "evidence": [
+        "finalizer-js-error.json"
+      ]
+    }
+  ],
+  "decidedAt": "2026-12-06T23:26:07.072947+00:00"
+}

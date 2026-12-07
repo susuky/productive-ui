@@ -1,0 +1,823 @@
+ README.md                                          |    38 +-
+ README.zh-TW.md                                    |    36 +-
+ docs/cases/index.html                              |    19 +-
+ docs/cases/product-data.js                         |   108 +-
+ .../products/atlas/v08/iteration-120/01-after.png  |   Bin 0 -> 98842 bytes
+ .../products/atlas/v08/iteration-120/01-before.png |   Bin 0 -> 99689 bytes
+ .../products/atlas/v08/iteration-120/02-after.png  |   Bin 0 -> 55767 bytes
+ .../products/atlas/v08/iteration-120/02-before.png |   Bin 0 -> 60761 bytes
+ .../products/atlas/v08/iteration-120/03-after.png  |   Bin 0 -> 50348 bytes
+ .../products/atlas/v08/iteration-120/03-before.png |   Bin 0 -> 42638 bytes
+ .../products/atlas/v08/iteration-120/04-after.png  |   Bin 0 -> 48133 bytes
+ .../products/atlas/v08/iteration-120/04-before.png |   Bin 0 -> 45816 bytes
+ .../products/atlas/v08/iteration-120/05-after.png  |   Bin 0 -> 51913 bytes
+ .../products/atlas/v08/iteration-120/05-before.png |   Bin 0 -> 41280 bytes
+ .../products/atlas/v08/iteration-120/README.md     |    11 +
+ docs/compare/index.html                            |    11 +-
+ docs/reviews/v08/README.md                         |    24 +-
+ docs/reviews/v08/atlas-cold-115/durable-status.md  |     5 +
+ .../v08/atlas-cold-115/phase2-preregistration.json |    53 +
+ .../atlas-cold-115/phase2-provenance-addendum.json |    21 +
+ .../phase2-provenance-completion.json              |    38 +
+ docs/reviews/v08/atlas-cold-115/phase2-result.json |   561 +
+ docs/reviews/v08/atlas-cold-115/phase2.md          |   223 +
+ docs/reviews/v08/atlas-cold-115/phase2/REPLAY.md   |    17 +
+ .../v08/atlas-cold-115/phase2/audit-live.mjs       |    16 +
+ docs/reviews/v08/atlas-cold-115/phase2/author.py   |    64 +
+ .../atlas-cold-115/phase2/authored-fixture.json    |    56 +
+ .../v08/atlas-cold-115/phase2/capture-live.mjs     |    10 +
+ .../phase2/continuity-helpers-observed.py          |    39 +
+ .../atlas-cold-115/phase2/continuity-helpers.py    |    37 +
+ .../v08/atlas-cold-115/phase2/design-decision.md   |    15 +
+ .../phase2/fetch-official-selected.py              |    26 +
+ .../v08/atlas-cold-115/phase2/fix-enlargement.py   |    11 +
+ docs/reviews/v08/atlas-cold-115/phase2/improve.py  |    23 +
+ .../v08/atlas-cold-115/phase2/sample-README.md     |    15 +
+ .../v08/atlas-cold-115/phase2/specialty-cli.py     |    18 +
+ docs/reviews/v08/atlas-cold-115/phase2/status.md   |     3 +
+ .../v08/atlas-cold-115/phase2/verify-import.py     |    41 +
+ .../phase2/verify-native-continuation.py           |    56 +
+ .../v08/atlas-cold-115/phase2/verify-native.py     |    73 +
+ .../v08/atlas-cold-115/phase2/verify-offline.py    |    56 +
+ .../v08/atlas-cold-115/phase2/verify-views.py      |    43 +
+ docs/reviews/v08/atlas-cold-115/phase2/worker.py   |    44 +
+ docs/reviews/v08/atlas-evolution-120/ACTUAL.md     |    53 +
+ docs/reviews/v08/atlas-evolution-120/CLOSURE.md    |     5 +
+ .../reviews/v08/atlas-evolution-120/INTEGRATION.md |    59 +
+ .../v08/atlas-evolution-120/benchmarks.json        |  2705 +++
+ .../v08/atlas-evolution-120/build-candidate.py     |    25 +
+ .../v08/atlas-evolution-120/compare-native.py      |    42 +
+ .../v08/atlas-evolution-120/failure-index.json     |   106 +
+ .../v08/atlas-evolution-120/finalize-followup.py   |    49 +
+ .../v08/atlas-evolution-120/followup-measure.py    |    25 +
+ .../v08/atlas-evolution-120/followup-results.json  |   455 +
+ .../v08/atlas-evolution-120/followup-scope.patch   |    29 +
+ .../v08/atlas-evolution-120/followup-scope.py      |    18 +
+ .../v08/atlas-evolution-120/freeze-candidate.py    |    28 +
+ .../initial-freeze/benchmarks.json                 |  2699 +++
+ .../initial-freeze/source-manifest.json            |    43 +
+ .../initial-freeze/source.patch                    |   153 +
+ .../v08/atlas-evolution-120/keyboard-note.py       |    32 +
+ .../v08/atlas-evolution-120/layout-measurement.py  |    27 +
+ .../v08/atlas-evolution-120/native-differences.md  |   179 +
+ .../v08/atlas-evolution-120/prepare-candidate.py   |    79 +
+ .../v08/atlas-evolution-120/read-full-ui.py        |    33 +
+ .../v08/atlas-evolution-120/refine-candidate.py    |    25 +
+ .../v08/atlas-evolution-120/replay-candidate.py    |   174 +
+ docs/reviews/v08/atlas-evolution-120/report.md     |   123 +
+ docs/reviews/v08/atlas-evolution-120/results.json  |   795 +
+ .../atlas-evolution-120/root-actual-source.patch   |   153 +
+ .../reviews/v08/atlas-evolution-120/root-deploy.py |    63 +
+ .../atlas-evolution-120/root-integrate-build.py    |    65 +
+ .../v08/atlas-evolution-120/source-manifest.json   |    46 +
+ docs/reviews/v08/atlas-evolution-120/source.patch  |   153 +
+ .../v08/atlas-evolution-120/start-thin-runtime.py  |    16 +
+ .../v08/atlas-evolution-120/summarize-evidence.py  |    26 +
+ .../atlas-evolution-120/whole-offline-restart.py   |    40 +
+ .../v08/atlas-evolution-120/write-report.py        |   222 +
+ .../v08/ordinary-cold-117/disk-measurement-note.md |    15 +
+ .../v08/ordinary-cold-117/phase1-frozen.json       |  2020 +++
+ docs/reviews/v08/ordinary-cold-117/phase1.md       |   129 +
+ .../v08/ordinary-cold-117/preregistration.md       |    21 +
+ .../v08/release-checks/integration-124/README.md   |    24 +
+ .../integration-124/observe-release-followup.py    |    61 +
+ .../integration-124/observe-release.py             |    61 +
+ .../integration-124/publication124.patch           |   332 +
+ .../integration-124/select-release.py              |    48 +
+ .../integration-124/static-case-render.json        |    20 +
+ .../integration-124/update-publication.py          |   229 +
+ docs/reviews/v08/skill-evolution-121/README.md     |    27 +
+ .../v08/skill-evolution-121/candidate.patch        |    20 +
+ .../v08/skill-evolution-121/replay-capture.mjs     |    69 +
+ docs/work/assets/atlas120.png                      |   Bin 0 -> 98842 bytes
+ docs/work/index.html                               |     2 +-
+ docs/work/preview.jpg                              |   Bin 247934 -> 245199 bytes
+ .../atlas-cold-115/phase2/after-notes-390x480.png  |   Bin 0 -> 52859 bytes
+ .../atlas-cold-115/phase2/after-notes-390x844.png  |   Bin 0 -> 100566 bytes
+ .../phase2/after-notes-workspace-390x480.json      |    53 +
+ .../phase2/after-notes-workspace-390x844.json      |    53 +
+ .../phase2/apple-current-source-process.json       |    22 +
+ .../phase2/author-save-reopen-complete-ui.json     |   113 +
+ .../atlas-cold-115/phase2/before-notes-390x480.png |   Bin 0 -> 49063 bytes
+ .../phase2/before-notes-workspace-390x480.json     |    57 +
+ .../phase2/before-notes-workspace-390x844.json     |    61 +
+ .../phase2/capture-consumer-check.json             |    12 +
+ .../v08/atlas-cold-115/phase2/capture-process.json |     5 +
+ .../phase2/captured-screen-offline-consumer.png    |   Bin 0 -> 208022 bytes
+ .../phase2/captured-screen/DESIGN.md               |    22 +
+ .../phase2/captured-screen/capture.json            |    67 +
+ .../phase2/captured-screen/screen.html             |    35 +
+ .../phase2/captured-screen/screen.png              |   Bin 0 -> 208030 bytes
+ .../atlas-cold-115/phase2/catalog-materialize.json |    15 +
+ evidence/v08/atlas-cold-115/phase2/cleanup.json    |    48 +
+ .../phase2/composition-board-desktop.png           |   Bin 0 -> 71990 bytes
+ .../phase2/composition-board-phone.png             |   Bin 0 -> 76224 bytes
+ .../phase2/composition-ledger-desktop.png          |   Bin 0 -> 81382 bytes
+ .../phase2/composition-ledger-phone.png            |   Bin 0 -> 55693 bytes
+ .../phase2/composition-thumbnails.png              |   Bin 0 -> 30869 bytes
+ .../phase2/diagram-delivery/delivery.json          |    58 +
+ .../phase2/diagram-delivery/diagram.svg            |    16 +
+ .../phase2/diagram-delivery/figure.png             |   Bin 0 -> 104619 bytes
+ .../phase2/diagram-delivery/index.html             |     1 +
+ .../phase2/diagram-export-process.json             |    21 +
+ .../phase2/diagram-native-consumer.png             |   Bin 0 -> 26704 bytes
+ .../phase2/diagram-read-process.json               |    23 +
+ .../atlas-cold-115/phase2/diagram-read-result.json |  2393 +++
+ .../phase2/diagram-semantic-comparison.json        |    45 +
+ .../phase2/download-recovery-observation.json      |    12 +
+ .../phase2/enlargement-original-findings.json      |    22 +
+ .../phase2/fault-injection-harness-failure.json    |     7 +
+ .../phase2/final-evidence-summary.json             |  1511 ++
+ .../v08/atlas-cold-115/phase2/final-facts.json     |   309 +
+ .../final-native-export-download-observation.json  |     6 +
+ .../final-native-export-original-attempt.json      |     0
+ .../atlas-cold-115/phase2/final-native-export.json |   136 +
+ .../phase2/final-native-form-2x-measurements.json  |  7172 ++++++++
+ .../phase2/final-notes-1440x960-2x.png             |   Bin 0 -> 177569 bytes
+ .../phase2/final-notes-1440x960-measurements.json  |  7433 ++++++++
+ .../phase2/final-notes-1440x960-normal.png         |   Bin 0 -> 207762 bytes
+ .../phase2/final-notes-320x568-2x.png              |   Bin 0 -> 32478 bytes
+ .../phase2/final-notes-320x568-measurements.json   |  7433 ++++++++
+ .../phase2/final-notes-320x568-normal.png          |   Bin 0 -> 53268 bytes
+ .../final-notes-320x568-root-inclusive-2x.png      |   Bin 0 -> 38619 bytes
+ .../phase2/final-notes-390x480-2x.png              |   Bin 0 -> 38196 bytes
+ .../phase2/final-notes-390x480-measurements.json   |  7433 ++++++++
+ .../phase2/final-notes-390x480-normal.png          |   Bin 0 -> 49065 bytes
+ .../phase2/final-notes-390x844-2x.png              |   Bin 0 -> 77040 bytes
+ .../phase2/final-notes-390x844-measurements.json   |  7433 ++++++++
+ .../phase2/final-notes-390x844-normal.png          |   Bin 0 -> 96757 bytes
+ .../phase2/final-notes-live-audit-process.json     |     5 +
+ .../phase2/final-notes-live-audit.json             |  4148 +++++
+ .../final-root-inclusive-2x-measurements.json      |  7225 ++++++++
+ .../phase2/final-view-measurement-index.json       |    86 +
+ .../phase2/final-work-320x568-native-select-2x.png |   Bin 0 -> 35513 bytes
+ .../final-work-320x568-native-select-normal.png    |   Bin 0 -> 31207 bytes
+ .../phase2/final-work-live-audit-process.json      |     5 +
+ .../phase2/final-work-live-audit.json              | 11738 +++++++++++++
+ .../phase2/first-authored-0-desktop.png            |   Bin 0 -> 180751 bytes
+ .../phase2/first-authored-1-desktop.png            |   Bin 0 -> 175536 bytes
+ .../phase2/first-authored-notes-phone.png          |   Bin 0 -> 67357 bytes
+ .../phase2/first-authored-overview-desktop.png     |   Bin 0 -> 69666 bytes
+ .../phase2/first-authored-overview-phone.png       |   Bin 0 -> 55920 bytes
+ .../v08/atlas-cold-115/phase2/first-delivery.json  |    14 +
+ .../atlas-cold-115/phase2/first-empty-desktop.png  |   Bin 0 -> 28937 bytes
+ .../phase2/first-improved-axe-finding.json         |     7 +
+ .../phase2/first-improved-live-audit-process.json  |     5 +
+ .../phase2/first-improved-live-audit.json          |  3760 +++++
+ .../atlas-cold-115/phase2/first-native-export.json |   136 +
+ .../phase2/first-new-repair-desktop.png            |   Bin 0 -> 51369 bytes
+ .../phase2/first-to-final-native-differences.json  |    17 +
+ .../phase2/focus-mode-native-history.json          |    10 +
+ ...h-blank-native-export-download-observation.json |     6 +
+ .../phase2/fresh-blank-native-export.json          |    16 +
+ .../phase2/fresh-import-blank-state.json           |     9 +
+ .../phase2/fresh-import-complete-ui.json           |   113 +
+ .../phase2/fresh-native-import-completed.png       |   Bin 0 -> 60255 bytes
+ .../phase2/fresh-native-import-target-blank.png    |   Bin 0 -> 24389 bytes
+ ...resh-native-re-export-download-observation.json |     6 +
+ .../phase2/fresh-native-re-export.json             |   136 +
+ evidence/v08/atlas-cold-115/phase2/http-author.log |   102 +
+ evidence/v08/atlas-cold-115/phase2/http-import.log |     8 +
+ .../phase2/initial-audit-findings-summary.json     |    24 +
+ .../atlas-cold-115/phase2/initial-authored-ui.json |    83 +
+ .../v08/atlas-cold-115/phase2/initial-cli-0.json   |    15 +
+ .../v08/atlas-cold-115/phase2/initial-cli-1.json   |    11 +
+ .../phase2/initial-cli-audit-process.log           |     0
+ .../atlas-cold-115/phase2/initial-cli-audit.json   |  3921 +++++
+ evidence/v08/atlas-cold-115/phase2/initial-df.txt  |     2 +
+ .../phase2/keyboard-native-middle-edit.json        |    24 +
+ .../phase2/native-form-2x-measurements.json        |  7172 ++++++++
+ .../phase2/native-full-record-comparison.json      |   126 +
+ .../phase2/native-history-search.json              |     7 +
+ .../phase2/native-import-awaiting-confirmation.png |   Bin 0 -> 35891 bytes
+ .../native-import-driver-original-timeout.json     |     6 +
+ .../phase2/native-import-operation-states.json     |     6 +
+ .../phase2/native-save-error-recovery.json         |    10 +
+ .../atlas-cold-115/phase2/native-save-error.png    |   Bin 0 -> 88164 bytes
+ .../atlas-cold-115/phase2/notes-1440x960-2x.png    |   Bin 0 -> 184119 bytes
+ .../phase2/notes-1440x960-measurements.json        |  7433 ++++++++
+ .../phase2/notes-1440x960-normal.png               |   Bin 0 -> 211422 bytes
+ .../v08/atlas-cold-115/phase2/notes-320x568-2x.png |   Bin 0 -> 36061 bytes
+ .../phase2/notes-320x568-measurements.json         |  7433 ++++++++
+ .../atlas-cold-115/phase2/notes-320x568-normal.png |   Bin 0 -> 48271 bytes
+ .../phase2/notes-320x568-root-inclusive-2x.png     |   Bin 0 -> 39315 bytes
+ .../v08/atlas-cold-115/phase2/notes-390x480-2x.png |   Bin 0 -> 36797 bytes
+ .../phase2/notes-390x480-measurements.json         |  7433 ++++++++
+ .../atlas-cold-115/phase2/notes-390x480-normal.png |   Bin 0 -> 52565 bytes
+ .../v08/atlas-cold-115/phase2/notes-390x844-2x.png |   Bin 0 -> 72585 bytes
+ .../phase2/notes-390x844-measurements.json         |  7433 ++++++++
+ .../atlas-cold-115/phase2/notes-390x844-normal.png |   Bin 0 -> 100264 bytes
+ .../phase2/official-selected-source-index.json     |   128 +
+ .../phase2/official-source-index.json              |   189 +
+ .../GoogleChrome__modern-web-guidance/README.md    |   673 +
+ .../GoogleChrome__modern-web-guidance/paths.json   |   272 +
+ .../skills__modern-web-guidance__SKILL.md          |    83 +
+ .../Leonxlnx__taste-skill/README.md                |   260 +
+ .../Leonxlnx__taste-skill/paths.json               |  1667 ++
+ .../skills__taste-skill__SKILL.md                  |   381 +
+ .../official-sources/Nutlope__hallmark/README.md   |   114 +
+ .../official-sources/Nutlope__hallmark/paths.json  |   862 +
+ .../Nutlope__hallmark/skills__hallmark__SKILL.md   |   154 +
+ .../cathrynlavery__diagram-design/README.md        |   869 +
+ .../cathrynlavery__diagram-design/paths.json       |   825 +
+ .../skills__diagram-design__SKILL.md               |   403 +
+ .../dickwu__apple-design-skill/README.md           |   224 +
+ .../dickwu__apple-design-skill/SKILL.md            |   425 +
+ .../dickwu__apple-design-skill/paths.json          |   146 +
+ .../google-labs-code__stitch-skills/README.md      |   379 +
+ .../google-labs-code__stitch-skills/paths.json     |   111 +
+ ...s__stitch-build__skills__react-native__SKILL.md |   176 +
+ ...ugins__stitch-build__skills__remotion__SKILL.md |   386 +
+ ...stitch-design__skills__code-to-design__SKILL.md |    84 +
+ ...-design__skills__manage-design-system__SKILL.md |   189 +
+ .../official-sources/jakubkrehel__skills/README.md |    34 +
+ .../jakubkrehel__skills/paths.json                 |    95 +
+ .../jakubkrehel__skills/skills__afk__SKILL.md      |   140 +
+ .../skills__better-interface__SKILL.md             |   132 +
+ .../skills__better-motion__SKILL.md                |   184 +
+ .../.claude__skills__ui-ux-pro-max__SKILL.md       |   243 +
+ .../README.md                                      |   855 +
+ .../paths.json                                     |   789 +
+ .../official-sources/pbakaus__impeccable/README.md |   256 +
+ .../pbakaus__impeccable/paths.json                 |  5247 ++++++
+ .../plugin__skills__impeccable__SKILL.md           |    90 +
+ ...offline-native-export-download-observation.json |     6 +
+ .../phase2/offline-native-export.json              |   136 +
+ .../phase2/reference-active-desktop.png            |   Bin 0 -> 127210 bytes
+ .../phase2/reference-active-phone.png              |   Bin 0 -> 113064 bytes
+ .../phase2/reference-detail-complete-desktop.png   |   Bin 0 -> 173361 bytes
+ .../phase2/reference-detail-complete-phone.png     |   Bin 0 -> 67142 bytes
+ .../phase2/reference-entry-desktop.png             |   Bin 0 -> 383346 bytes
+ .../phase2/reference-live-desktop.png              |   Bin 0 -> 197540 bytes
+ .../phase2/reference-observation.json              |    19 +
+ .../phase2/replay-source/candidate/app.css         |    15 +
+ .../phase2/replay-source/candidate/app.js          |    62 +
+ .../replay-source/candidate/design-system.css      |    13 +
+ .../candidate/design-system.tokens.json            |   107 +
+ .../phase2/replay-source/candidate/index.html      |    17 +
+ .../phase2/replay-source/candidate/sw.js           |     4 +
+ .../phase2/replay-source/first-delivery/app.css    |     7 +
+ .../phase2/replay-source/first-delivery/app.js     |    46 +
+ .../replay-source/first-delivery/design-system.css |    13 +
+ .../first-delivery/design-system.tokens.json       |   107 +
+ .../phase2/replay-source/first-delivery/index.html |    17 +
+ .../phase2/replay-source/first-delivery/sw.js      |     4 +
+ .../phase2/replay-source/source-map.json           |    69 +
+ .../phase2/rerender-original-added-elements.png    |   Bin 0 -> 54488 bytes
+ .../phase2/rerender-original-observation.json      |  8444 ++++++++++
+ .../phase2/rerender-resnapshot-2x.png              |   Bin 0 -> 54426 bytes
+ .../phase2/rerender-resnapshot-observation.json    |  7892 +++++++++
+ .../phase2/root-inclusive-2x-measurements.json     |  7225 ++++++++
+ .../atlas-cold-115/phase2/shipping-file-list.txt   |    50 +
+ .../atlas-cold-115/phase2/shipping-read-index.json |    52 +
+ .../atlas-cold-115/phase2/token-export-cli.json    |    13 +
+ .../phase2/view-measurement-index.json             |    86 +
+ .../v08/atlas-cold-115/phase2/watch-audit.json     |  3904 +++++
+ .../phase2/watch-interface-process.log             |     9 +
+ .../whole-browser-offline-complete-content.json    |   141 +
+ .../phase2/whole-browser-offline-notes-end.png     |   Bin 0 -> 97027 bytes
+ .../phase2/whole-browser-offline-notes-start.png   |   Bin 0 -> 96757 bytes
+ .../whole-runtime-shutdown-before-offline.json     |    22 +
+ .../phase2/work-320x568-native-select-2x.png       |   Bin 0 -> 32456 bytes
+ .../phase2/work-320x568-native-select-normal.png   |   Bin 0 -> 32774 bytes
+ .../v08/atlas-cold-115/phase2/worker-closure.json  |    17 +
+ evidence/v08/atlas-evolution-120/actual-build.log  |   139 +
+ .../v08/atlas-evolution-120/actual-checks.json     |    19 +
+ .../actual-source-integration.json                 |    33 +
+ .../v08/atlas-evolution-120/actual-typecheck.log   |     0
+ .../after-expanded-title-320x568-2x.json           |  2132 +++
+ .../after-expanded-title-320x568-2x.png            |   Bin 0 -> 51913 bytes
+ .../after-final-import-complete.png                |   Bin 0 -> 107082 bytes
+ .../after-final-import-complete.txt                |    43 +
+ .../after-final-import-pending.png                 |   Bin 0 -> 113559 bytes
+ .../after-final-import-pending.txt                 |    46 +
+ .../after-final-import-preview.png                 |   Bin 0 -> 116471 bytes
+ .../after-final-import-preview.txt                 |    43 +
+ .../atlas-evolution-120/after-import-complete.png  |   Bin 0 -> 107263 bytes
+ .../atlas-evolution-120/after-import-complete.txt  |    43 +
+ .../atlas-evolution-120/after-layout-summary.json  | 16331 ++++++++++++++++++
+ .../atlas-evolution-120/after-note-320x568-2x.json |  2195 +++
+ .../atlas-evolution-120/after-note-320x568-2x.png  |   Bin 0 -> 58359 bytes
+ .../after-note-320x568-normal.json                 |  2092 +++
+ .../after-note-320x568-normal.png                  |   Bin 0 -> 97494 bytes
+ .../atlas-evolution-120/after-note-390x480-2x.json |  2111 +++
+ .../atlas-evolution-120/after-note-390x480-2x.png  |   Bin 0 -> 45548 bytes
+ .../after-note-390x480-normal.json                 |  1987 +++
+ .../after-note-390x480-normal.png                  |   Bin 0 -> 65378 bytes
+ .../v08/atlas-evolution-120/after-note-ready.png   |   Bin 0 -> 292908 bytes
+ .../v08/atlas-evolution-120/after-note-ready.txt   |   183 +
+ .../after-picker-after-first-movement.png          |   Bin 0 -> 158786 bytes
+ .../after-picker-after-first-movement.txt          |   147 +
+ .../after-recent-search-retained.png               |   Bin 0 -> 124794 bytes
+ .../after-recent-search-retained.txt               |   146 +
+ .../after-recovery-native-menu.png                 |   Bin 0 -> 129690 bytes
+ .../after-recovery-native-menu.txt                 |   200 +
+ .../after-second-movement-without-search.png       |   Bin 0 -> 83806 bytes
+ .../after-second-movement-without-search.txt       |    68 +
+ .../after-session-1440x960-2x.json                 |  2237 +++
+ .../after-session-1440x960-2x.png                  |   Bin 0 -> 131212 bytes
+ .../after-session-1440x960-normal.json             |  2113 +++
+ .../after-session-1440x960-normal.png              |   Bin 0 -> 98842 bytes
+ .../after-session-320x568-2x.json                  |  2048 +++
+ .../after-session-320x568-2x.png                   |   Bin 0 -> 50348 bytes
+ .../after-session-320x568-normal.json              |  1945 +++
+ .../after-session-320x568-normal.png               |   Bin 0 -> 35005 bytes
+ .../after-session-390x480-2x.json                  |  2048 +++
+ .../after-session-390x480-2x.png                   |   Bin 0 -> 48133 bytes
+ .../after-session-390x480-normal.json              |  1945 +++
+ .../after-session-390x480-normal.png               |   Bin 0 -> 33841 bytes
+ .../after-session-390x844-2x.json                  |  2048 +++
+ .../after-session-390x844-2x.png                   |   Bin 0 -> 76630 bytes
+ .../after-session-390x844-normal.json              |  1945 +++
+ .../after-session-390x844-normal.png               |   Bin 0 -> 55767 bytes
+ .../after-session-menu-reachable.png               |   Bin 0 -> 37145 bytes
+ .../after-session-menu-reachable.txt               |   173 +
+ .../before-empty-authenticated.png                 |   Bin 0 -> 58055 bytes
+ .../before-empty-authenticated.txt                 |    24 +
+ .../before-expanded-title-320x568-2x.json          |  2216 +++
+ .../before-expanded-title-320x568-2x.png           |   Bin 0 -> 41280 bytes
+ .../before-first-movement-added.png                |   Bin 0 -> 59331 bytes
+ .../before-first-movement-added.txt                |    26 +
+ .../atlas-evolution-120/before-history-ready.png   |   Bin 0 -> 90643 bytes
+ .../atlas-evolution-120/before-history-ready.txt   |    82 +
+ .../atlas-evolution-120/before-import-complete.png |   Bin 0 -> 107128 bytes
+ .../atlas-evolution-120/before-import-complete.txt |    43 +
+ .../atlas-evolution-120/before-import-visible.png  |   Bin 0 -> 116446 bytes
+ .../atlas-evolution-120/before-import-visible.txt  |    43 +
+ .../atlas-evolution-120/before-layout-summary.json | 16814 +++++++++++++++++++
+ .../before-note-320x568-2x.json                    |  2279 +++
+ .../atlas-evolution-120/before-note-320x568-2x.png |   Bin 0 -> 48549 bytes
+ .../before-note-320x568-normal.json                |  2176 +++
+ .../before-note-320x568-normal.png                 |   Bin 0 -> 65857 bytes
+ .../before-picker-after-first-movement.png         |   Bin 0 -> 144892 bytes
+ .../before-picker-after-first-movement.txt         |    69 +
+ .../before-picker-create-ready.png                 |   Bin 0 -> 94289 bytes
+ .../before-picker-create-ready.txt                 |    86 +
+ .../before-picker-session-create.png               |   Bin 0 -> 106247 bytes
+ .../before-picker-session-create.txt               |    12 +
+ .../before-search-recovers-second-movement.png     |   Bin 0 -> 84597 bytes
+ .../before-search-recovers-second-movement.txt     |    68 +
+ .../before-session-1440x960-2x.json                |  2300 +++
+ .../before-session-1440x960-2x.png                 |   Bin 0 -> 131890 bytes
+ .../before-session-1440x960-normal.json            |  2176 +++
+ .../before-session-1440x960-normal.png             |   Bin 0 -> 99689 bytes
+ .../before-session-320x568-2x.json                 |  2111 +++
+ .../before-session-320x568-2x.png                  |   Bin 0 -> 42638 bytes
+ .../before-session-320x568-normal.json             |  2008 +++
+ .../before-session-320x568-normal.png              |   Bin 0 -> 41741 bytes
+ .../before-session-390x480-2x.json                 |  2111 +++
+ .../before-session-390x480-2x.png                  |   Bin 0 -> 45816 bytes
+ .../before-session-390x480-normal.json             |  1987 +++
+ .../before-session-390x480-normal.png              |   Bin 0 -> 36813 bytes
+ .../before-session-390x844-2x.json                 |  2111 +++
+ .../before-session-390x844-2x.png                  |   Bin 0 -> 61756 bytes
+ .../before-session-390x844-normal.json             |  2008 +++
+ .../before-session-390x844-normal.png              |   Bin 0 -> 60761 bytes
+ .../atlas-evolution-120/before-session-ready.png   |   Bin 0 -> 112087 bytes
+ .../atlas-evolution-120/before-session-ready.txt   |   179 +
+ .../v08/atlas-evolution-120/before-settings.png    |   Bin 0 -> 108009 bytes
+ .../v08/atlas-evolution-120/before-settings.txt    |    12 +
+ evidence/v08/atlas-evolution-120/build-driver.log  |     1 +
+ .../v08/atlas-evolution-120/candidate-build.log    |   139 +
+ .../v08/atlas-evolution-120/candidate-checks.json  |    18 +
+ .../atlas-evolution-120/candidate-typecheck.log    |     0
+ evidence/v08/atlas-evolution-120/cleanup.json      |    33 +
+ .../completed-set-after-save-reload.png            |   Bin 0 -> 119477 bytes
+ .../completed-set-after-save-reload.txt            |   183 +
+ .../deployment/deployment-start.json               |    13 +
+ .../atlas-evolution-120/deployment/deployment.json |    59 +
+ .../deployment/public-browser.json                 |    17 +
+ .../deployment/public-current-phone.png            |   Bin 0 -> 22033 bytes
+ .../expanded-title-final-measurement.json          |    27 +
+ .../expanded-title-native-rpe.json                 |    19 +
+ .../expanded-title-native-rpe.png                  |   Bin 0 -> 54179 bytes
+ .../failure-before-start-button.png                |   Bin 0 -> 27692 bytes
+ .../failure-before-start-button.txt                |     8 +
+ .../failure-followup-animation-wait.txt            |     1 +
+ .../failure-followup-await-slice.txt               |     1 +
+ .../failure-followup-build-await.txt               |     1 +
+ .../failure-followup-rg-path.txt                   |     1 +
+ .../failure-import-preview-hidden.png              |   Bin 0 -> 101360 bytes
+ .../failure-import-preview-hidden.txt              |    35 +
+ .../failure-oversized-input.txt                    |     1 +
+ .../failure-post-edit-export-old-row.txt           |     1 +
+ .../failure-refine-js-construction.txt             |     1 +
+ .../failure-settings-locator.png                   |   Bin 0 -> 49312 bytes
+ .../failure-settings-locator.txt                   |    20 +
+ .../v08/atlas-evolution-120/failure-setup-01.txt   |     1 +
+ .../v08/atlas-evolution-120/failure-setup-02.txt   |     1 +
+ .../after-expanded-title-320x568-2x.json           |  2132 +++
+ .../after-expanded-title-320x568-2x.png            |   Bin 0 -> 51133 bytes
+ .../first-candidate/after-import-complete.png      |   Bin 0 -> 107263 bytes
+ .../first-candidate/after-import-complete.txt      |    43 +
+ .../first-candidate/after-layout-summary.json      | 16331 ++++++++++++++++++
+ .../first-candidate/after-session-1440x960-2x.json |  2237 +++
+ .../first-candidate/after-session-1440x960-2x.png  |   Bin 0 -> 131212 bytes
+ .../after-session-1440x960-normal.json             |  2113 +++
+ .../after-session-1440x960-normal.png              |   Bin 0 -> 112049 bytes
+ .../first-candidate/after-session-320x568-2x.json  |  2048 +++
+ .../first-candidate/after-session-320x568-2x.png   |   Bin 0 -> 49955 bytes
+ .../after-session-320x568-normal.json              |  1945 +++
+ .../after-session-320x568-normal.png               |   Bin 0 -> 35039 bytes
+ .../first-candidate/after-session-390x480-2x.json  |  2048 +++
+ .../first-candidate/after-session-390x480-2x.png   |   Bin 0 -> 47007 bytes
+ .../after-session-390x480-normal.json              |  1945 +++
+ .../after-session-390x480-normal.png               |   Bin 0 -> 33071 bytes
+ .../first-candidate/after-session-390x844-2x.json  |  2048 +++
+ .../first-candidate/after-session-390x844-2x.png   |   Bin 0 -> 76332 bytes
+ .../after-session-390x844-normal.json              |  1945 +++
+ .../after-session-390x844-normal.png               |   Bin 0 -> 56502 bytes
+ .../followup-after-import-complete.png             |   Bin 0 -> 104735 bytes
+ .../followup-after-import-complete.txt             |    43 +
+ ...wup-after-mixed-weight-time-reps-320x568-2x.png |   Bin 0 -> 37150 bytes
+ .../followup-after-targeted-layout.json            |   194 +
+ .../followup-after-weight-reps-320x568-2x.png      |   Bin 0 -> 50348 bytes
+ .../followup-before-import-complete.png            |   Bin 0 -> 107206 bytes
+ .../followup-before-import-complete.txt            |    43 +
+ .../followup-before-import-pending.png             |   Bin 0 -> 113678 bytes
+ .../followup-before-import-pending.txt             |    46 +
+ .../followup-before-import-preview.png             |   Bin 0 -> 116588 bytes
+ .../followup-before-import-preview.txt             |    43 +
+ ...up-before-mixed-weight-time-reps-320x568-2x.png |   Bin 0 -> 39098 bytes
+ .../followup-before-targeted-layout.json           |   194 +
+ .../followup-before-weight-reps-320x568-2x.png     |   Bin 0 -> 47003 bytes
+ .../followup-candidate-build.log                   |   139 +
+ .../followup-candidate-checks.json                 |    18 +
+ .../followup-candidate-typecheck.log               |     0
+ .../followup-native-keyboard-save-reload.json      |    31 +
+ .../followup-native-mixed-fixture.atlas            |   Bin 0 -> 28821 bytes
+ .../followup-native-mixed-keyboard-320x568-2x.png  |   Bin 0 -> 38555 bytes
+ .../v08/atlas-evolution-120/handoff-checks.json    |    25 +
+ .../inherited-offset-observation.json              |     9 +
+ .../atlas-evolution-120/initial-build-driver.log   |    27 +
+ .../initial-candidate-build.log                    |    21 +
+ .../initial-candidate-checks.json                  |    18 +
+ evidence/v08/atlas-evolution-120/initial-disk.json |     4 +
+ .../initial-freeze/candidate-checks.json           |    18 +
+ .../initial-freeze/cleanup.json                    |    32 +
+ .../source/apps/web/src/components/SetLogger.css   |   169 +
+ .../source/apps/web/src/components/SetLogger.tsx   |   856 +
+ .../source/apps/web/src/pages/Training.css         |   381 +
+ .../source/apps/web/src/pages/Training.tsx         |  1128 ++
+ ...-native-after-edit-restored-export-complete.png |   Bin 0 -> 94803 bytes
+ ...-native-after-edit-restored-export-complete.txt |    42 +
+ ...tial-premature-native-after-edit-restored.atlas |   Bin 0 -> 28271 bytes
+ ...ial-premature-native-post-edit-differences.json |  1809 ++
+ .../atlas-evolution-120/managed-driver-closed.json |    11 +
+ .../native-after-edit-restored-export-complete.png |   Bin 0 -> 95876 bytes
+ .../native-after-edit-restored-export-complete.txt |    43 +
+ .../native-after-edit-restored.atlas               |   Bin 0 -> 28411 bytes
+ .../native-fresh-import-complete.png               |   Bin 0 -> 107102 bytes
+ .../native-fresh-import-complete.txt               |    43 +
+ .../native-fresh-import-pending.png                |   Bin 0 -> 113830 bytes
+ .../native-fresh-import-pending.txt                |    46 +
+ .../native-fresh-import-preview.png                |   Bin 0 -> 116471 bytes
+ .../native-fresh-import-preview.txt                |    43 +
+ .../native-fresh-reexport-complete.png             |   Bin 0 -> 109494 bytes
+ .../native-fresh-reexport-complete.txt             |    47 +
+ .../native-fresh-reexport.atlas                    |   Bin 0 -> 28271 bytes
+ ...ve-fresh-ui-full-content-session-1-note-end.png |   Bin 0 -> 238548 bytes
+ .../native-fresh-ui-full-content-session-1.png     |   Bin 0 -> 99004 bytes
+ ...ve-fresh-ui-full-content-session-2-note-end.png |   Bin 0 -> 229578 bytes
+ .../native-fresh-ui-full-content-session-2.png     |   Bin 0 -> 106778 bytes
+ .../native-fresh-ui-full-content.json              |   262 +
+ .../native-main-export-complete.png                |   Bin 0 -> 106072 bytes
+ .../native-main-export-complete.txt                |    39 +
+ .../native-main-export-pending.png                 |   Bin 0 -> 101853 bytes
+ .../native-main-export-pending.txt                 |    38 +
+ .../atlas-evolution-120/native-main-export.atlas   |   Bin 0 -> 28271 bytes
+ .../atlas-evolution-120/native-main-to-fresh.json  |  1947 +++
+ .../native-original-to-fresh.json                  |  1952 +++
+ .../native-original-to-main.json                   |  1952 +++
+ .../v08/atlas-evolution-120/native-original.atlas  |   Bin 0 -> 28271 bytes
+ .../native-post-edit-differences.json              |  1885 +++
+ .../note-edit-saved-reloaded.png                   |   Bin 0 -> 104372 bytes
+ .../note-end-save-390x480-2x.png                   |   Bin 0 -> 37944 bytes
+ .../note-middle-redo-390x480-2x.png                |   Bin 0 -> 51774 bytes
+ .../atlas-evolution-120/notes-keyboard-edit.json   |    44 +
+ .../ongoing-edit-completed-save.json               |    23 +
+ .../ongoing-set-edit-before-save.png               |   Bin 0 -> 101427 bytes
+ .../ongoing-set-edit-before-save.txt               |   184 +
+ .../picker-operated-comparison.json                |    35 +
+ .../apps/web/src/components/SetLogger.css          |   151 +
+ .../apps/web/src/components/SetLogger.tsx          |   856 +
+ .../preimages/apps/web/src/pages/Training.css      |   359 +
+ .../preimages/apps/web/src/pages/Training.tsx      |  1133 ++
+ .../atlas-evolution-120/project-check-final.json   |     4 +
+ .../atlas-evolution-120/project-check-final.log    |   455 +
+ .../v08/atlas-evolution-120/project-check.json     |     5 +
+ evidence/v08/atlas-evolution-120/project-check.log |   455 +
+ .../atlas-evolution-120/recovery-native-menu.json  |     4 +
+ .../atlas-evolution-120/replay-syntax-check.json   |    24 +
+ .../root-actual-build-process.log                  |     1 +
+ .../root-deployment-process.log                    |     2 +
+ .../v08/atlas-evolution-120/settings-observed.png  |   Bin 0 -> 101256 bytes
+ .../v08/atlas-evolution-120/settings-observed.txt  |    35 +
+ .../source/apps/web/src/components/SetLogger.css   |   169 +
+ .../source/apps/web/src/components/SetLogger.tsx   |   856 +
+ .../source/apps/web/src/pages/Training.css         |   381 +
+ .../source/apps/web/src/pages/Training.tsx         |  1128 ++
+ .../atlas-evolution-120/title-layout-prototype.png |   Bin 0 -> 51321 bytes
+ .../whole-browser-runtime-offline-restart.json     |   327 +
+ .../whole-restart-offline-first-navigation.png     |   Bin 0 -> 119484 bytes
+ ...art-offline-full-content-session-1-note-end.png |   Bin 0 -> 104839 bytes
+ ...hole-restart-offline-full-content-session-1.png |   Bin 0 -> 56980 bytes
+ ...art-offline-full-content-session-2-note-end.png |   Bin 0 -> 101132 bytes
+ ...hole-restart-offline-full-content-session-2.png |   Bin 0 -> 53855 bytes
+ .../whole-restart-offline-full-content.json        |   262 +
+ .../all-roundtrip-differences.json                 |    29 +
+ evidence/v08/ordinary-cold-117/authored-data.json  |    51 +
+ .../blank-profile-provenance.json                  |  1194 ++
+ .../bookshop-1440x960-results.json                 |   100 +
+ .../bookshop-320x568-results.json                  |   100 +
+ .../bookshop-390x480-results.json                  |   100 +
+ .../bookshop-390x844-results.json                  |   100 +
+ .../bookshop-after-blank-import.jpg                |   Bin 0 -> 46818 bytes
+ .../bookshop-after-blank-import.json               |   199 +
+ .../v08/ordinary-cold-117/bookshop-before.json     |   199 +
+ .../bookshop-blank-before-import-ui.json           |   252 +
+ .../bookshop-blank-before-import.jpg               |   Bin 0 -> 43121 bytes
+ .../ordinary-cold-117/bookshop-catalog-manager.jpg |   Bin 0 -> 59107 bytes
+ .../ordinary-cold-117/bookshop-cold-offline.jpg    |   Bin 0 -> 68436 bytes
+ .../bookshop-confirmed-rendered.txt                |   158 +
+ .../v08/ordinary-cold-117/bookshop-confirmed.jpg   |   Bin 0 -> 88710 bytes
+ .../bookshop-detail-1440x960-2x-bottom.jpg         |   Bin 0 -> 87700 bytes
+ .../bookshop-detail-1440x960-2x-bottom.json        |  4852 ++++++
+ .../bookshop-detail-1440x960-2x.jpg                |   Bin 0 -> 75309 bytes
+ .../bookshop-detail-1440x960-2x.json               |  4852 ++++++
+ .../bookshop-detail-1440x960-native.txt            |    25 +
+ .../bookshop-detail-1440x960-normal.jpg            |   Bin 0 -> 74317 bytes
+ .../bookshop-detail-1440x960-normal.json           |  2496 +++
+ .../bookshop-detail-320x568-2x-bottom.jpg          |   Bin 0 -> 19590 bytes
+ .../bookshop-detail-320x568-2x-bottom.json         |  6064 +++++++
+ .../bookshop-detail-320x568-2x.jpg                 |   Bin 0 -> 18081 bytes
+ .../bookshop-detail-320x568-2x.json                |  6064 +++++++
+ .../bookshop-detail-320x568-native.txt             |    25 +
+ .../bookshop-detail-320x568-normal.jpg             |   Bin 0 -> 19669 bytes
+ .../bookshop-detail-320x568-normal.json            |  2950 ++++
+ .../bookshop-detail-390x480-2x-bottom.jpg          |   Bin 0 -> 23098 bytes
+ .../bookshop-detail-390x480-2x-bottom.json         |  5416 ++++++
+ .../bookshop-detail-390x480-2x.jpg                 |   Bin 0 -> 18430 bytes
+ .../bookshop-detail-390x480-2x.json                |  5416 ++++++
+ .../bookshop-detail-390x480-native.txt             |    25 +
+ .../bookshop-detail-390x480-normal.jpg             |   Bin 0 -> 18296 bytes
+ .../bookshop-detail-390x480-normal.json            |  2654 +++
+ .../bookshop-detail-390x844-2x-bottom.jpg          |   Bin 0 -> 45889 bytes
+ .../bookshop-detail-390x844-2x-bottom.json         |  5416 ++++++
+ .../bookshop-detail-390x844-2x.jpg                 |   Bin 0 -> 35953 bytes
+ .../bookshop-detail-390x844-2x.json                |  5416 ++++++
+ .../bookshop-detail-390x844-native.txt             |    25 +
+ .../bookshop-detail-390x844-normal.jpg             |   Bin 0 -> 38311 bytes
+ .../bookshop-detail-390x844-normal.json            |  2654 +++
+ evidence/v08/ordinary-cold-117/bookshop-detail.jpg |   Bin 0 -> 56439 bytes
+ .../ordinary-cold-117/bookshop-draft-filled.jpg    |   Bin 0 -> 81410 bytes
+ .../ordinary-cold-117/bookshop-draft-reloaded.jpg  |   Bin 0 -> 79106 bytes
+ .../bookshop-edit-1440x960-2x-native-end.jpg       |   Bin 0 -> 85933 bytes
+ .../bookshop-edit-1440x960-2x-native-end.json      |  3739 +++++
+ .../bookshop-edit-1440x960-2x.jpg                  |   Bin 0 -> 86449 bytes
+ .../bookshop-edit-1440x960-2x.json                 |  3739 +++++
+ .../bookshop-edit-1440x960-normal.jpg              |   Bin 0 -> 70144 bytes
+ .../bookshop-edit-1440x960-normal.json             |  1947 +++
+ .../bookshop-edit-320x568-2x-native-end.jpg        |   Bin 0 -> 26433 bytes
+ .../bookshop-edit-320x568-2x-native-end.json       |  4463 +++++
+ .../ordinary-cold-117/bookshop-edit-320x568-2x.jpg |   Bin 0 -> 22243 bytes
+ .../bookshop-edit-320x568-2x.json                  |  4463 +++++
+ .../bookshop-edit-320x568-normal.jpg               |   Bin 0 -> 22790 bytes
+ .../bookshop-edit-320x568-normal.json              |  2193 +++
+ .../bookshop-edit-390x480-2x-native-end.jpg        |   Bin 0 -> 22186 bytes
+ .../bookshop-edit-390x480-2x-native-end.json       |  4063 +++++
+ .../ordinary-cold-117/bookshop-edit-390x480-2x.jpg |   Bin 0 -> 20161 bytes
+ .../bookshop-edit-390x480-2x.json                  |  4063 +++++
+ .../bookshop-edit-390x480-normal.jpg               |   Bin 0 -> 16308 bytes
+ .../bookshop-edit-390x480-normal.json              |  2009 +++
+ .../bookshop-edit-390x844-2x-native-end.jpg        |   Bin 0 -> 41800 bytes
+ .../bookshop-edit-390x844-2x-native-end.json       |  4063 +++++
+ .../ordinary-cold-117/bookshop-edit-390x844-2x.jpg |   Bin 0 -> 40566 bytes
+ .../bookshop-edit-390x844-2x.json                  |  4063 +++++
+ .../bookshop-edit-390x844-normal.jpg               |   Bin 0 -> 43619 bytes
+ .../bookshop-edit-390x844-normal.json              |  2009 +++
+ evidence/v08/ordinary-cold-117/bookshop-first.jpg  |   Bin 0 -> 69957 bytes
+ .../bookshop-native-date-second.jpg                |   Bin 0 -> 81410 bytes
+ .../bookshop-native-import-preview-settled.jpg     |   Bin 0 -> 52377 bytes
+ .../bookshop-native-import-preview.jpg             |   Bin 0 -> 52377 bytes
+ .../bookshop-offline-existing-detail.jpg           |   Bin 0 -> 80237 bytes
+ .../bookshop-own-book-390x480-2x-bottom.jpg        |   Bin 0 -> 21344 bytes
+ .../bookshop-own-book-390x480-2x-bottom.json       |  3166 ++++
+ .../bookshop-own-book-390x480-2x.jpg               |   Bin 0 -> 15677 bytes
+ .../bookshop-own-book-390x480-2x.json              |  3148 ++++
+ .../bookshop-own-book-390x480-normal.jpg           |   Bin 0 -> 19837 bytes
+ .../bookshop-own-book-390x480-normal.json          |  1688 ++
+ .../bookshop-reservation-after-blank-import.txt    |    25 +
+ .../bookshop-reservation-form.jpg                  |   Bin 0 -> 54812 bytes
+ .../bookshop-reservation-native.txt                |    25 +
+ .../bookshop-reservation-offline.txt               |    25 +
+ .../bookshop-roundtrip-results.json                |    11 +
+ .../ordinary-cold-117/cold-offline-results.json    |   166 +
+ evidence/v08/ordinary-cold-117/commands.jsonl      |    90 +
+ .../v08/ordinary-cold-117/credits-cold-offline.jpg |   Bin 0 -> 70171 bytes
+ .../v08/ordinary-cold-117/driver-results.jsonl     |    89 +
+ .../evidence-aggregation-results.json              |   696 +
+ evidence/v08/ordinary-cold-117/evidence-index.json |   240 +
+ .../ordinary-cold-117/final-evidence-details.json  |    50 +
+ .../ordinary-cold-117/harness-original-errors.json |    46 +
+ .../imported-native-ui-continuity.json             |    70 +
+ .../native-field-comparison-inventory.json         |    18 +
+ .../notes-blank-profile-provenance.json            |    13 +
+ .../ordinary-cold-117/offline-authored-exact.json  |    38 +
+ .../offline-extra-authored-read.json               |    70 +
+ ...photography-after-attachment-import-current.jpg |   Bin 0 -> 119399 bytes
+ .../photography-after-blank-import-handoff.jpg     |   Bin 0 -> 75555 bytes
+ .../photography-after-blank-import.json            |    24 +
+ .../v08/ordinary-cold-117/photography-before.json  |    24 +
+ .../photography-blank-before-import.jpg            |   Bin 0 -> 60379 bytes
+ .../photography-blank-before-import.json           |    41 +
+ .../ordinary-cold-117/photography-cold-offline.jpg |   Bin 0 -> 129999 bytes
+ .../photography-credits-rendered.txt               |    82 +
+ .../v08/ordinary-cold-117/photography-credits.jpg  |   Bin 0 -> 70171 bytes
+ .../photography-eml-native-attachment.json         |    24 +
+ .../photography-first-rendered.txt                 |   196 +
+ .../v08/ordinary-cold-117/photography-first.jpg    |   Bin 0 -> 81360 bytes
+ .../photography-gallery-390x480-2x-bottom.jpg      |   Bin 0 -> 15916 bytes
+ .../photography-gallery-390x480-2x-bottom.json     | 10994 ++++++++++++
+ .../photography-gallery-390x480-2x.jpg             |   Bin 0 -> 19955 bytes
+ .../photography-gallery-390x480-2x.json            | 10994 ++++++++++++
+ .../photography-gallery-390x480-normal.jpg         |   Bin 0 -> 16438 bytes
+ .../photography-gallery-390x480-normal.json        |  4428 +++++
+ .../photography-gallery-detail.jpg                 |   Bin 0 -> 66757 bytes
+ .../photography-inquiry-1440x960-2x-native-end.jpg |   Bin 0 -> 146394 bytes
+ ...photography-inquiry-1440x960-2x-native-end.json |  7882 +++++++++
+ .../photography-inquiry-1440x960-2x.jpg            |   Bin 0 -> 86716 bytes
+ .../photography-inquiry-1440x960-2x.json           |  7882 +++++++++
+ .../photography-inquiry-1440x960-native.txt        |    35 +
+ .../photography-inquiry-1440x960-normal.jpg        |   Bin 0 -> 120146 bytes
+ .../photography-inquiry-1440x960-normal.json       |  1708 ++
+ .../photography-inquiry-1440x960-results.json      |    63 +
+ .../photography-inquiry-320x568-2x-native-end.jpg  |   Bin 0 -> 29757 bytes
+ .../photography-inquiry-320x568-2x-native-end.json |  8170 +++++++++
+ .../photography-inquiry-320x568-2x.jpg             |   Bin 0 -> 19124 bytes
+ .../photography-inquiry-320x568-2x.json            |  8170 +++++++++
+ .../photography-inquiry-320x568-native.txt         |    35 +
+ .../photography-inquiry-320x568-normal.jpg         |   Bin 0 -> 13908 bytes
+ .../photography-inquiry-320x568-normal.json        |  1626 ++
+ .../photography-inquiry-320x568-results.json       |    63 +
+ .../photography-inquiry-390x480-2x-native-end.jpg  |   Bin 0 -> 28844 bytes
+ .../photography-inquiry-390x480-2x-native-end.json |  8106 +++++++++
+ .../photography-inquiry-390x480-2x.jpg             |   Bin 0 -> 16386 bytes
+ .../photography-inquiry-390x480-2x.json            |  8106 +++++++++
+ .../photography-inquiry-390x480-native.txt         |    35 +
+ .../photography-inquiry-390x480-normal.jpg         |   Bin 0 -> 12815 bytes
+ .../photography-inquiry-390x480-normal.json        |  1610 ++
+ .../photography-inquiry-390x480-results.json       |    63 +
+ .../photography-inquiry-390x844-2x-native-end.jpg  |   Bin 0 -> 52826 bytes
+ .../photography-inquiry-390x844-2x-native-end.json |  8106 +++++++++
+ .../photography-inquiry-390x844-2x.jpg             |   Bin 0 -> 29380 bytes
+ .../photography-inquiry-390x844-2x.json            |  8106 +++++++++
+ .../photography-inquiry-390x844-native.txt         |    35 +
+ .../photography-inquiry-390x844-normal.jpg         |   Bin 0 -> 27285 bytes
+ .../photography-inquiry-390x844-normal.json        |  1610 ++
+ .../photography-inquiry-390x844-results.json       |    63 +
+ .../photography-inquiry-after-blank-import.eml     |   112 +
+ .../photography-inquiry-after-blank-import.txt     |    35 +
+ .../ordinary-cold-117/photography-inquiry-form.jpg |   Bin 0 -> 78627 bytes
+ .../photography-inquiry-native.eml                 |   112 +
+ .../photography-inquiry-native.txt                 |    35 +
+ .../photography-month-inspect.jpg                  |   Bin 0 -> 154118 bytes
+ .../photography-offline-gallery-results.json       |   114 +
+ .../photography-roundtrip-results.json             |    18 +
+ .../rendered-range-audit-method.js                 |     1 +
+ .../ordinary-cold-117/report-reference-check.json  |     7 +
+ .../responsive-matrix-summary.json                 |   795 +
+ .../v08/ordinary-cold-117/runtime-cleanup.json     |    12 +
+ .../screenshot-capture-index.json                  |    63 +
+ .../v08/ordinary-cold-117/scroll-settle-method.js  |     1 +
+ .../ordinary-cold-117/setup-and-tool-errors.json   |    23 +
+ .../stillwork-after-blank-import.jpg               |   Bin 0 -> 60452 bytes
+ .../v08/ordinary-cold-117/stillwork-after-link.jpg |   Bin 0 -> 128638 bytes
+ .../stillwork-analytics-native.csv                 |     8 +
+ .../stillwork-blank-before-import.jpg              |   Bin 0 -> 31397 bytes
+ .../ordinary-cold-117/stillwork-cold-offline.jpg   |   Bin 0 -> 59274 bytes
+ .../stillwork-conversation-saved.jpg               |   Bin 0 -> 139676 bytes
+ .../stillwork-editor-1440x960-2x-native-end.jpg    |   Bin 0 -> 117045 bytes
+ .../stillwork-editor-1440x960-2x-native-end.json   |  4054 +++++
+ .../stillwork-editor-1440x960-2x.jpg               |   Bin 0 -> 110612 bytes
+ .../stillwork-editor-1440x960-2x.json              |  4054 +++++
+ .../stillwork-editor-1440x960-normal.jpg           |   Bin 0 -> 117766 bytes
+ .../stillwork-editor-1440x960-normal.json          |  1578 ++
+ .../stillwork-editor-320x568-2x-native-end.jpg     |   Bin 0 -> 27008 bytes
+ .../stillwork-editor-320x568-2x-native-end.json    |  3897 +++++
+ .../stillwork-editor-320x568-2x.jpg                |   Bin 0 -> 25895 bytes
+ .../stillwork-editor-320x568-2x.json               |  3897 +++++
+ .../stillwork-editor-320x568-normal.jpg            |   Bin 0 -> 36186 bytes
+ .../stillwork-editor-320x568-normal.json           |  1501 ++
+ .../stillwork-editor-390x480-2x-native-end.jpg     |   Bin 0 -> 26247 bytes
+ .../stillwork-editor-390x480-2x-native-end.json    |  3831 +++++
+ .../stillwork-editor-390x480-2x.jpg                |   Bin 0 -> 26591 bytes
+ .../stillwork-editor-390x480-2x.json               |  3831 +++++
+ .../stillwork-editor-390x480-normal.jpg            |   Bin 0 -> 36166 bytes
+ .../stillwork-editor-390x480-normal.json           |  1501 ++
+ .../stillwork-editor-390x844-2x-native-end.jpg     |   Bin 0 -> 50026 bytes
+ .../stillwork-editor-390x844-2x-native-end.json    |  3831 +++++
+ .../stillwork-editor-390x844-2x.jpg                |   Bin 0 -> 51981 bytes
+ .../stillwork-editor-390x844-2x.json               |  3831 +++++
+ .../stillwork-editor-390x844-normal.jpg            |   Bin 0 -> 62615 bytes
+ .../stillwork-editor-390x844-normal.json           |  1501 ++
+ evidence/v08/ordinary-cold-117/stillwork-first.jpg |   Bin 0 -> 33246 bytes
+ .../stillwork-matrix-a-results.json                |   262 +
+ .../stillwork-matrix-b-partial.json                |    90 +
+ .../stillwork-matrix-b-results.json                |   141 +
+ .../stillwork-native-import-preview.jpg            |   Bin 0 -> 40246 bytes
+ .../ordinary-cold-117/stillwork-new-document.jpg   |   Bin 0 -> 31034 bytes
+ .../stillwork-notes-after-blank-import.jpg         |   Bin 0 -> 59401 bytes
+ .../stillwork-notes-after-blank-import.json        |    51 +
+ .../stillwork-notes-blank-before-import.jpg        |   Bin 0 -> 20002 bytes
+ .../stillwork-notes-import-preview.jpg             |   Bin 0 -> 30575 bytes
+ .../stillwork-notes-linked-before.json             |    51 +
+ .../ordinary-cold-117/stillwork-notes-native.json  |    14 +
+ .../stillwork-notes-roundtrip-results.json         |    25 +
+ .../stillwork-preview-1440x960-2x-bottom.jpg       |   Bin 0 -> 105123 bytes
+ .../stillwork-preview-1440x960-2x-bottom.json      |  4590 +++++
+ .../stillwork-preview-1440x960-2x.jpg              |   Bin 0 -> 123774 bytes
+ .../stillwork-preview-1440x960-2x.json             |  4590 +++++
+ .../stillwork-preview-1440x960-normal.jpg          |   Bin 0 -> 109357 bytes
+ .../stillwork-preview-1440x960-normal.json         |  1792 ++
+ .../stillwork-preview-390x480-2x-bottom.jpg        |   Bin 0 -> 21514 bytes
+ .../stillwork-preview-390x480-2x-bottom.json       |  4865 ++++++
+ .../stillwork-preview-390x480-2x-horizontal.jpg    |   Bin 0 -> 8887 bytes
+ .../stillwork-preview-390x480-2x-horizontal.json   |  4900 ++++++
+ .../stillwork-preview-390x480-2x.jpg               |   Bin 0 -> 29040 bytes
+ .../stillwork-preview-390x480-2x.json              |  4865 ++++++
+ .../stillwork-preview-390x480-normal.jpg           |   Bin 0 -> 35814 bytes
+ .../stillwork-preview-390x480-normal.json          |  2177 +++
+ .../stillwork-preview-reachability.json            |   209 +
+ .../stillwork-reload-rendered.txt                  |    38 +
+ .../stillwork-reply-after-blank-import.txt         |     5 +
+ .../ordinary-cold-117/stillwork-reply-native.txt   |     5 +
+ .../ordinary-cold-117/stillwork-reply-offline.txt  |     5 +
+ .../stillwork-second-conversation-dialog.jpg       |   Bin 0 -> 72846 bytes
+ .../stillwork-second-conversation-filled.jpg       |   Bin 0 -> 88673 bytes
+ .../stillwork-workspace-after-blank-import.json    |   103 +
+ .../stillwork-workspace-before.json                |   103 +
+ .../stillwork-workspace-roundtrip-results.json     |    11 +
+ .../v08/ordinary-cold-117/text-scale-method.js     |     1 +
+ .../ordinary-cold-117/text-scaling-summary.json    |  1481 ++
+ .../integration-119/google-post-release119.json    |    20 +
+ .../integration-119/live-cloud-gallery119.json     |    17 +
+ .../integration-119/release119-ci-current.json     |     1 +
+ .../integration-119/release119-ci-final.json       |    31 +
+ .../integration-119/release119-ci-initial.json     |     1 +
+ .../integration-119/release119-commit.json         |     8 +
+ .../integration-119/release119-commit.log          |  1016 ++
+ .../integration-119/release119-diff-check.log      |  1743 ++
+ .../integration-119/release119-push.log            |     2 +
+ .../release119-source-diff-check.log               |     0
+ .../integration-119/release119-stage.log           |     0
+ .../integration-119/release119-stat.log            |  1033 ++
+ .../integration-119/select-release119-process.log  |    40 +
+ .../browser124-followup-process.log                |     1 +
+ .../integration-124/browser124-process.log         |     5 +
+ .../release-checks/integration-124/browser124.json |   498 +
+ .../integration-124/gallery-1440x960.jpg           |   Bin 0 -> 245199 bytes
+ .../integration-124/gallery-390x844.jpg            |   Bin 0 -> 197788 bytes
+ .../integration-124/local-verification.json        |    14 +
+ .../integration-124/observer-followup-reason.json  |     8 +
+ .../integration-124/public-preimages/README.md     |   139 +
+ .../public-preimages/README.zh-TW.md               |   132 +
+ .../public-preimages/docs/cases/index.html         |    92 +
+ .../public-preimages/docs/cases/product-data.js    |  5922 +++++++
+ .../public-preimages/docs/compare/index.html       |    36 +
+ .../public-preimages/docs/reviews/v08/README.md    |   783 +
+ .../public-preimages/docs/work/index.html          |    84 +
+ .../public-preimages/docs/work/preview.jpg         |   Bin 0 -> 247934 bytes
+ .../integration-124/publication124-process.log     |     1 +
+ .../integration-124/publication124-source.json     |    32 +
+ .../integration-124/release124-files.json          |  3876 +++++
+ .../integration-124/repository-check.log           |   455 +
+ .../integration-124/select-release-process.log     |    38 +
+ .../integration-124/static-render-process.log      |    20 +
+ .../integration-124/worker119-closure.json         |     8 +
+ .../actual-source-integration.json                 |     9 +
+ .../v08/skill-evolution-121/capture-before.mjs     |    97 +
+ .../v08/skill-evolution-121/capture-candidate.mjs  |    97 +
+ .../v08/skill-evolution-121/cdp-before/DESIGN.md   |    22 +
+ .../skill-evolution-121/cdp-before/capture.json    |    73 +
+ .../v08/skill-evolution-121/cdp-before/screen.html |    79 +
+ .../v08/skill-evolution-121/cdp-before/screen.png  |   Bin 0 -> 145527 bytes
+ .../skill-evolution-121/cdp-candidate/DESIGN.md    |    22 +
+ .../skill-evolution-121/cdp-candidate/capture.json |    76 +
+ .../skill-evolution-121/cdp-candidate/screen.html  |    79 +
+ .../skill-evolution-121/cdp-candidate/screen.png   |   Bin 0 -> 145527 bytes
+ evidence/v08/skill-evolution-121/cdp-offline.png   |   Bin 0 -> 145037 bytes
+ .../configured-before/DESIGN.md                    |    22 +
+ .../configured-before/capture.json                 |    76 +
+ .../configured-before/screen.html                  |    79 +
+ .../configured-before/screen.png                   |   Bin 0 -> 174861 bytes
+ .../configured-candidate/DESIGN.md                 |    22 +
+ .../configured-candidate/capture.json              |    76 +
+ .../configured-candidate/screen.html               |    79 +
+ .../configured-candidate/screen.png                |   Bin 0 -> 174861 bytes
+ .../v08/skill-evolution-121/configured-offline.png |   Bin 0 -> 174924 bytes
+ .../v08/skill-evolution-121/repository-check.log   |   455 +
+ .../viewport-native-replay-process.log             |    56 +
+ .../viewport-native-replay.json                    |    56 +
+ skills/productive-ui/scripts/capture-design.mjs    |     4 +-
+ 822 files changed, 603303 insertions(+), 72 deletions(-)

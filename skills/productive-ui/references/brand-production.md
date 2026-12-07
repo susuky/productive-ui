@@ -40,7 +40,20 @@ Import the CSS in the existing stack and map its semantic tokens onto real compo
 
 Start with the user's product photography, existing brand assets or supplied licensed images. For a new editorial/cultural direction, the catalog provides three actual CC0 images from The Met. Choose artwork only when its subject belongs in the product's story.
 
-For photographs, choose a specific result through the available image/search provider, inspect the original image and its current provider terms, then download the chosen asset into the product. Keep its title, creator, original page, license/terms URL and intended crop in the project's asset note. [Unsplash's license](https://unsplash.com/license) and [The Met Open Access](https://www.metmuseum.org/hubs/open-access) are primary starting points. Follow the provider's API conditions when using its API. Supplied assets retain the user's supplied rights information.
+For photographs, search for the actual subject through the built-in Commons route. It returns the original provider metadata, creator, source page, current license and selected image URL without an API key:
+
+```sh
+python3 scripts/design-catalog.py photos coffee beans --limit 6 --width 1600 \
+  --out project/assets/coffee-sources.json
+python3 scripts/design-catalog.py acquire --record project/assets/coffee-sources.json \
+  --id commons-41936 --out project/public/brand
+```
+
+Read the result's source page and license, then inspect the actual image before choosing its ID. Search results describe subjects; choose the main image by composition, light, subject relevance and useful negative space. Check desktop and phone crops. Visible third-party packaging, a distracting setting or an unsuitable focal point can make an otherwise usable photograph a secondary reference. Keep that decision in development notes. A requested preview width is the provider request; inspect the downloaded file's actual intrinsic dimensions.
+
+The command preserves the provider's full metadata and reports missing provenance. When Commons explicitly marks an image public domain but supplies no separate license URL, the source page is retained as the declaration location. The requester identifies Productive UI and its repository according to the [Wikimedia User-Agent policy](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy). Provider documentation: [Imageinfo](https://www.mediawiki.org/wiki/API:Imageinfo) and [Commons reuse](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia).
+
+For another provider, choose a specific result through its available image/search route, inspect the original image and its current provider terms, then download the chosen asset into the product. Keep its title, creator, original page, license/terms URL and intended crop in the project's asset note. [Unsplash's license](https://unsplash.com/license) and [The Met Open Access](https://www.metmuseum.org/hubs/open-access) are primary starting points. Follow the provider's API conditions when using its API. Supplied assets retain the user's supplied rights information.
 
 After reading the selected source and license, put the actual record in a local JSON file. Include `id`, `title`, `creator`, `source`, `license`, `license_url`, and the selected image's `asset_url`; add its intended crop and alt text. Download that specific asset and append its record to the existing kit:
 
@@ -49,7 +62,7 @@ python3 scripts/design-catalog.py acquire --record project/assets/hero-source.js
   --out project/public/brand
 ```
 
-The command uses the supplied provenance, records the actual download and keeps the other assets' attribution. Choose the rights and source by inspecting the original provider page before writing the record.
+The command uses the supplied provenance, records the actual download and keeps the other assets' attribution. Choose the rights and source by inspecting the original provider page before writing the record. Re-running `materialize` in the same brand directory updates the style and retains the complete acquired asset records; selecting another asset replaces only that asset's matching ID. Keep the readable credits and license alongside the image in the final product when its terms require them.
 
 Use an image-generation tool when an original image would materially improve the work and one is available. Keep the generated asset with the implementation and describe its actual provenance. A generic decorative image earns no space in an operational screen.
 
