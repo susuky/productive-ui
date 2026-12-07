@@ -35,6 +35,8 @@ Remove standalone rows for duplicate buttons, repeated navigation, and decorativ
 
 Compose the empty account, first saved object and populated workspace deliberately. Use one primary creation entry. On a short phone, put the first real result ahead of repeated headings, zero-value summaries and secondary utilities. In a sparse form, keep Save beside the completed work instead of stretching the container to a distant footer. Compare the first usable frame and the next actual action with the same content and text size.
 
+Give sustained writing the remaining unobstructed viewport height. Measure the editor’s bottom edge as well as its starting position while real prose already requires scrolling. In repeated collections, bound artwork by its visual role and keep the complete identity, deciding facts and action together. Compare a genuinely long title with neighboring ordinary records; check whether decorative cover text or repeated full titles expand the card, tree and list at the expense of the working content.
+
 Preserve the primary content's scrolling.
 Use independent pane scrolling only when the panes support different simultaneous tasks.
 Keep a visible relationship between a selected list item and its detail pane. A contextual outline earns a pane when it contains destinations. Release that space for plain content, and restore the outline when headings return; keep creation and the true empty state reachable.
