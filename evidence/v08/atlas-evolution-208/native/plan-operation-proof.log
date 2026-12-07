@@ -1,0 +1,91 @@
+(node:306616) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: blocks 3272e931-2d01-488e-96e3-20698be9e7e0
++ actual - expected
+
+  {
+    exerciseId: '423baf89-ba17-42be-bafb-0997482874b9',
++   mediaSnapshot: {
++     aliases: [
++       'Squat',
++       'Back Squat',
++       'Barbell Back Squat',
++       '槓鈴深蹲',
++       '深蹲',
++       'barbell full squat'
++     ],
++     catalogKey: 'squat',
++     equipment: '槓鈴',
++     name: 'Barbell Squat'
++   },
+    nameSnapshot: 'Barbell Squat',
++   performanceSnapshot: {
++     equipment: '槓鈴',
++     gear: [],
++     pauseSeconds: null,
++     rom: '',
++     romNote: '',
++     tempo: '',
++     trackingMode: 'weight_reps',
++     variation: '',
++     weightMode: 'total'
++   },
+    position: 0,
+    restSeconds: 180,
+    sessionId: 'c5078fbf-ef1d-4367-940b-a9078fdbfc5d'
+  }
+
+    at file:///home/nvidia/ping/productive-ui/docs/reviews/v08/atlas-evolution-208/verify-plan.mjs:22:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async node:internal/modules/esm/loader:639:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: {
+    sessionId: 'c5078fbf-ef1d-4367-940b-a9078fdbfc5d',
+    exerciseId: '423baf89-ba17-42be-bafb-0997482874b9',
+    nameSnapshot: 'Barbell Squat',
+    position: 0,
+    restSeconds: 180,
+    mediaSnapshot: {
+      name: 'Barbell Squat',
+      equipment: '槓鈴',
+      aliases: [
+        'Squat',
+        'Back Squat',
+        'Barbell Back Squat',
+        '槓鈴深蹲',
+        '深蹲',
+        'barbell full squat'
+      ],
+      catalogKey: 'squat'
+    },
+    performanceSnapshot: {
+      trackingMode: 'weight_reps',
+      weightMode: 'total',
+      equipment: '槓鈴',
+      rom: '',
+      romNote: '',
+      variation: '',
+      tempo: '',
+      gear: [],
+      pauseSeconds: null
+    }
+  },
+  expected: {
+    sessionId: 'c5078fbf-ef1d-4367-940b-a9078fdbfc5d',
+    exerciseId: '423baf89-ba17-42be-bafb-0997482874b9',
+    nameSnapshot: 'Barbell Squat',
+    position: 0,
+    restSeconds: 180
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

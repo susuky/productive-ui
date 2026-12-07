@@ -50,7 +50,7 @@ The agent takes responsibility for the visual direction and the user's complete 
 4. **Use the result.** Operate desktop and phone layouts, long content, enlarged text and interrupted work.
 5. **Improve the costly moment.** Find repeated setup, lost context or unnecessary steps; implement the most useful change and replay the adjacent actions.
 
-Training Atlas and Kanso are ongoing daily-product implementations. Their current changes include starting and recording work, long-note editing, native Undo/Redo, original attachments, offline continuation and restoring the complete workspace. [Actual deployed versions and evidence](docs/reviews/v08/release-checks/integration-202/README.md).
+Training Atlas brings Continue workout forward from y608 to y218 on a 390 px phone. Kanso shows six complete notes instead of four and preserves the last keystroke through immediate Save and reload. Both deployed applications retain complete native work and original media through offline use and restoration. [Current before/after](https://susuky.github.io/productive-ui/cases/) · [Delivered versions and complete evidence](docs/reviews/v08/release-checks/integration-221/RELEASE.md).
 
 The Skill loads relevant chapters when needed: art direction, typography, color, layout, interaction, motion, accessibility, design systems, platforms, charts, diagrams, frontend engineering and refinement. [Read the shipping Skill](skills/productive-ui/SKILL.md).
 
@@ -60,16 +60,16 @@ Fresh reviewers operate the product and seal their judgments before reading the 
 
 | Reviewed product | Score | Daily use | World-class decision |
 |---|---:|---|---|
-| Stillwork 53 | 91.5/100 | Yes | Yes |
-| 頁邊 16 | 92/100 | Yes | Yes |
-| MANRI 20 | 93/100 | Yes | Yes |
-| Morrow 3 | 91.5/100 | Yes | No |
-| Frame Studio first delivery | 90/100 | Yes | No |
+| Stillwork 54 | 92/100 | Yes | No |
+| 頁邊 17 | 96/100 | Yes | Yes |
+| MANRI 21 | 90/100 | No | No |
+| Morrow 4 | 93/100 | Yes | No |
+| Frame Studio refinement 2 | 97.5/100 | Yes | Yes |
 | Training Atlas, integration202 | 85.2/100 | Yes | No |
 
-[Four-product review](docs/reviews/v08/ordinary-cold-203/phase1-sealed.md) · [Frame Studio review](docs/reviews/v08/frame-cold-204/report.md) · [Atlas review](docs/reviews/v08/atlas-cold-205/02-phase1-sealed.md).
+[Latest five-product review](docs/reviews/v08/ordinary-cold-211/phase1-sealed.md) · [Earlier reviews](docs/reviews/v08/README.md) · [Atlas review](docs/reviews/v08/atlas-cold-205/02-phase1-sealed.md).
 
-After reviewing the shipping Skill and nine official alternatives, [cold203](docs/reviews/v08/ordinary-cold-203/phase2-adoption.md) chooses Productive UI as the sole daily UI/UX Skill and supports removing the overlapping standing instruction packages. [Cold205](docs/reviews/v08/atlas-cold-205/03-skill-review.md) also chooses sole daily use and gives concrete conditions for improving the novice world-class result.
+After operating all five complete products, [cold211](docs/reviews/v08/ordinary-cold-211/phase2-report.md) chooses Productive UI as the sole daily UI/UX Skill and supports removing the nine overlapping packages for these jobs. It accepts autonomous improvement and a novice's path to world-class results through revision, with two of five current products meeting its fixed world-class gate.
 
 [Complete review register](docs/reviews/v08/README.md) · [Comparison method](https://susuky.github.io/productive-ui/compare/) · [Original benchmark](https://susuky.github.io/productive-ui/arena/) · [Before/after catalogue](https://susuky.github.io/productive-ui/cases/).
 

@@ -50,7 +50,7 @@ Agent 承擔視覺選擇與完整使用流程：
 4. **親自使用成品。** 操作桌面、手機、長內容、放大文字與被中斷的工作。
 5. **改善最費力的時刻。** 找出反覆設定、遺失上下文或多餘步驟，完成最有價值的改動，再重播相鄰操作。
 
-Training Atlas 與 Kanso 是持續改進中的日用產品。實際改動涵蓋開始與記錄工作、長筆記編輯、原生 Undo／Redo、原始附件、離線接續，以及完整工作區還原。[正式部署版本與完整證據](docs/reviews/v08/release-checks/integration-202/README.md)。
+Training Atlas 在 390 px 手機上，把繼續訓練移到 y218，原本位於 y608。Kanso 首頁完整可見筆記從四筆增為六筆，最後一個輸入字元也能通過立即儲存與重整。兩個實際產品都完成原生作品、原始附件、離線使用與完整還原驗證。[目前前後對比](https://susuky.github.io/productive-ui/cases/) · [實際交付版本與完整證據](docs/reviews/v08/release-checks/integration-221/RELEASE.md)。
 
 Skill 依需求載入視覺方向、字體、色彩、版面、互動、動態、可及性、設計系統、平台、圖表、圖解、前端工程與持續改進章節。[閱讀正式 Skill](skills/productive-ui/SKILL.md)。
 
@@ -60,16 +60,16 @@ Skill 依需求載入視覺方向、字體、色彩、版面、互動、動態�
 
 | 確切受評版本 | 分數 | 願意日用 | 世界級判定 |
 |---|---:|---|---|
-| Stillwork 53 | 91.5/100 | Yes | Yes |
-| 頁邊 16 | 92/100 | Yes | Yes |
-| MANRI 20 | 93/100 | Yes | Yes |
-| Morrow 3 | 91.5/100 | Yes | No |
-| Frame Studio 首次交付 | 90/100 | Yes | No |
+| Stillwork 54 | 92/100 | Yes | No |
+| 頁邊 17 | 96/100 | Yes | Yes |
+| MANRI 21 | 90/100 | No | No |
+| Morrow 4 | 93/100 | Yes | No |
+| Frame Studio refinement 2 | 97.5/100 | Yes | Yes |
 | Training Atlas，整合202 | 85.2/100 | Yes | No |
 
-[四產品冷審](docs/reviews/v08/ordinary-cold-203/phase1-sealed.md) · [Frame Studio 冷審](docs/reviews/v08/frame-cold-204/report.md) · [Atlas 冷審](docs/reviews/v08/atlas-cold-205/02-phase1-sealed.md)。
+[最新五產品冷審](docs/reviews/v08/ordinary-cold-211/phase1-sealed.md) · [歷次評審](docs/reviews/v08/README.md) · [Atlas 冷審](docs/reviews/v08/atlas-cold-205/02-phase1-sealed.md)。
 
-閱讀正式 Skill 與九個官方替代方案後，[cold203](docs/reviews/v08/ordinary-cold-203/phase2-adoption.md) 願意把 Productive UI 作為唯一日常 UIUX Skill，移除重疊的常駐指令套件。[Cold205](docs/reviews/v08/atlas-cold-205/03-skill-review.md) 也選擇唯一日用，並列出讓設計新手產物進一步達到世界級的具體條件。
+親自操作五個完整產品後，[cold211](docs/reviews/v08/ordinary-cold-211/phase2-report.md) 願意把 Productive UI 作為這五種工作的唯一日常 UIUX Skill，移除九個重疊套件。它接受自主改進與設計新手透過迭代達到世界級的路徑；目前五個產品中，兩個通過它事先固定的世界級門檻。
 
 [完整審查紀錄](docs/reviews/v08/README.md) · [比較方法](https://susuky.github.io/productive-ui/compare/) · [原始 benchmark](https://susuky.github.io/productive-ui/arena/) · [前後對比目錄](https://susuky.github.io/productive-ui/cases/)。
 

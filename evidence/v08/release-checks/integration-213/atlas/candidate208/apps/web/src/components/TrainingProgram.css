@@ -1,0 +1,77 @@
+.training-program { min-inline-size: 0; }
+.program-heading { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 1rem; }
+.program-heading h2, .program-heading h3 { margin-block: 0 .5rem; }
+.program-heading p { margin-block: 0 .75rem; }
+.program-weeks, .program-choices { display: flex; gap: .5rem; overflow-x: auto; padding: .35rem .15rem .75rem; margin-block: .75rem; }
+.program-weeks .btn, .program-choices .btn { flex: 0 0 auto; min-block-size: 2.75rem; }
+.program-rule { margin-block: .75rem; }
+.program-rule summary, .program-session summary { cursor: pointer; padding-block: .75rem; min-block-size: 2.75rem; }
+.program-session { border-block-start: 1px solid var(--border, #394136); padding-block-end: .5rem; }
+.program-prescriptions { padding-inline-start: 1.5rem; }
+.program-prescriptions li { margin-block: .75rem; }
+.program-prescriptions p { margin-block: .3rem; }
+.program-save { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-block-start: 1rem; }
+.program-header-editor textarea { display: block; inline-size: 100%; margin-block: .5rem 1rem; resize: vertical; }
+.program-header-editor fieldset { min-inline-size: 0; border: 0; padding: 0; }
+.training-program .preserve { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .program-heading { gap: .5rem; } .program-save .btn { inline-size: 100%; } }
+
+.program-week-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; margin-block: 1rem; }
+.program-week-heading h3 { margin: 0; }
+.program-week-heading .button-row { margin-inline-start: auto; }
+.program-week-empty { padding-block: 1.5rem; color: var(--muted); }
+.program-form-fields { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+.program-template-picker { display: flex; flex-direction: column; gap: .75rem; }
+.program-template-picker > .btn { justify-content: space-between; }
+.program-library-card .plan-library-card-heading { padding-block-end: 0; }
+.program-library-card .plan-library-title a { color: inherit; text-decoration: none; }
+@media (hover: hover) { .program-library-card .plan-library-title a:hover { text-decoration: underline; } }
+@media (max-width: 600px) { .program-week-heading .button-row { margin-inline-start: 0; inline-size: 100%; } .program-week-heading .button-row .btn { flex: 1; } .program-heading .button-row { inline-size: 100%; flex-wrap: wrap; } }
+
+
+.program-heading h2 { max-inline-size:34em; font-size:1.45rem; line-height:1.45; font-weight:600; }
+.program-heading p { color:var(--muted); font-variant-numeric:tabular-nums; }
+.program-week-heading .program-weeks { margin:0; padding:0; flex-wrap:wrap; overflow:visible; }
+.program-weeks .btn[aria-pressed=true] { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--accent-ink) 25%,transparent); }
+.program-week-heading { padding-block:12px; margin-block:8px 4px; border-block-start:1px solid var(--line); }
+.program-session>summary { display:grid; grid-template-columns:8.3em minmax(0,1fr) 12px; gap:12px 20px; align-items:start; padding:22px 0; font-size:1rem; color:var(--ink); }
+.program-session>summary>strong { font-weight:550; line-height:1.65; }
+.program-session-date { color:var(--accent); font-size:.875rem; line-height:1.7; font-variant-numeric:tabular-nums; }
+.program-session>summary>strong>small { display:block; color:var(--muted); }
+.program-notes,.training-program .preserve { max-inline-size:68ch; line-height:1.75; }
+.program-notes>p:first-child { margin-block-start:0; }
+.program-session>.button-row { padding-block:8px 16px; }
+@media(max-width:600px) { .program-heading h2 { font-size:1.2rem; } .program-session>summary { grid-template-columns:minmax(0,1fr) 12px; gap:6px; padding:16px 0; } .program-session-date { grid-column:1; } .program-session>summary>strong { grid-column:1; } .program-session>summary::after { grid-column:2; grid-row:1/3; } .program-heading .button-row,.program-week-heading .button-row { inline-size:auto; } }
+
+
+.training-program>.program-heading {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;margin-block-end:16px}
+.program-identity {min-inline-size:0}
+.program-title {min-inline-size:0}
+.program-title>summary {display:flex;align-items:start;gap:12px;list-style:none;cursor:pointer}
+.program-title>summary::-webkit-details-marker {display:none}
+.program-title>summary::after {content:'';flex:none;inline-size:6px;block-size:6px;border-inline-end:1.5px solid currentColor;border-block-end:1.5px solid currentColor;transform:rotate(45deg);margin-block-start:12px}
+.program-title:not([open]) h2 {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.program-title[open]>summary::after {transform:rotate(225deg)}
+.program-title>summary:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:760px) {
+ .training-program>.program-heading {gap:10px 8px;grid-template-columns:minmax(0,1fr) auto}
+ .program-heading>.program-identity {display:contents}
+ .program-title {grid-column:1/-1}
+ .program-identity>p {margin:0;font-size:.75rem;line-height:1.5}
+ .training-program>.program-heading>.button-row {gap:4px;flex-wrap:wrap}
+ .training-program>.program-heading>.button-row>.btn {padding-inline:8px;min-block-size:44px}
+}
+
+/* The session action stays beside its notes, ahead of the full prescription. */
+.program-session>.program-session-actions {gap:4px;padding-block:0 12px;margin:0;align-items:center}
+.program-session-actions>.btn {min-block-size:44px}
+.program-session-actions>.btn.primary {margin-inline-end:auto}
+.program-session-actions>.btn.icon {inline-size:44px;min-inline-size:44px;padding:8px}
+.program-session>.program-prescriptions {margin-block:0 20px;padding-inline-start:1.35em}
+.program-session>.program-prescriptions>li {padding-inline-start:.25em;margin-block:12px}
+.program-session>.program-prescriptions>li::marker {color:var(--muted);font-variant-numeric:tabular-nums}
+.program-session {border-color:var(--line)}
+@media(max-width:600px) {
+ .program-session>summary {padding-block:12px;gap:3px}
+ .program-session-actions>.btn:not(.icon) {padding-inline:10px}
+}

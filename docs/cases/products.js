@@ -11,7 +11,7 @@ function fromURL() {
   const params = new URLSearchParams(location.search);
   const product = cases.find((item) => item.id === params.get('case')) || cases[0];
   const size = matchMedia('(max-width:700px)').matches ? 'phone' : 'desktop';
-  const preferred = product.defaultViews?.[size] || size;
+  const preferred = product.currentPublication?.defaultViews?.[size] || product.defaultViews?.[size] || size;
   const view = product.views.find((item) => item.id === params.get('view')) || product.views.find((item) => item.id === preferred) || product.views[0];
   return { product, view, mode: modes.includes(params.get('mode')) ? params.get('mode') : 'after' };
 }
@@ -25,7 +25,10 @@ function textList(id, values) {
 }
 
 function render({ updateURL = false, announce = false } = {}) {
-  const { product, view, mode } = state;
+  const { product: storedProduct, view, mode } = state;
+  const product = storedProduct.currentPublication?.viewIds.includes(view.id)
+    ? { ...storedProduct, ...storedProduct.currentPublication }
+    : storedProduct;
   productSelect.value = product.id;
   viewSelect.replaceChildren(...product.views.map((item) => new Option(item.label, item.id)));
   viewSelect.value = view.id;
@@ -88,7 +91,7 @@ productSelect.replaceChildren(...cases.map((product) => new Option(product.title
 productSelect.addEventListener('change', () => {
   const product = cases.find((item) => item.id === productSelect.value);
   const size = matchMedia('(max-width:700px)').matches ? 'phone' : 'desktop';
-  const preferred = product.defaultViews?.[size] || size;
+  const preferred = product.currentPublication?.defaultViews?.[size] || product.defaultViews?.[size] || size;
   const view = product.views.find((item) => item.id === state.view.id) || product.views.find((item) => item.id === preferred) || product.views[0];
   state = { ...state, product, view };
   render({ updateURL: true, announce: true });
