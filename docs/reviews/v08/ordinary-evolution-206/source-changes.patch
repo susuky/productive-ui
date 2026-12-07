@@ -1,0 +1,223 @@
+--- a/docs/studies/stillwork/refinement-53/demo/index.html
++++ b/docs/studies/stillwork/refinement-54/demo/index.html
+@@ -25,7 +25,7 @@
+ <meta name="twitter:title" content="Stillwork — Local Conversations and Documents">
+ <meta name="twitter:description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://susuky.github.io/productive-ui/demo/#page","name":"Stillwork — Local Conversations and Documents","description":"Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.","url":"https://susuky.github.io/productive-ui/demo/","inLanguage":"en","about":{"@id":"https://susuky.github.io/productive-ui/demo/#app","@type":"WebApplication","name":"Stillwork","url":"https://susuky.github.io/productive-ui/demo/"}}</script>
+-<link rel="stylesheet" href="evolution.css?v=199">
++<link rel="stylesheet" href="evolution.css?v=206">
+ </head>
+ <body class="mode-after direction-b design-a">
+ <a class="skip-link" href="#workspace">Skip to workspace</a>
+--- a/docs/studies/stillwork/refinement-53/demo/evolution.css
++++ b/docs/studies/stillwork/refinement-54/demo/evolution.css
+@@ -415,3 +415,13 @@
+ .mode-after.design-a .demo-options-panel>button:hover{background:#e9ebdf}
+ .mode-after.design-a .demo-options-panel>button:focus-visible{outline:2px solid #994c37;outline-offset:-2px;background:#f0eadf}
+ .mode-after.design-a .demo-options-panel #export-notes{border-top:1px solid #d7cfc2;border-radius:0;margin-top:6px;padding-top:16px}
++
++/* Refinement 54: the first message and its media take the space their content needs. */
++body.mode-after.direction-b.design-a.empty-conversations .entry-form{max-width:54rem!important}
++body.mode-after.direction-b.design-a.empty-conversations .entry-message textarea{field-sizing:content;height:auto;min-height:calc(4lh + 20px);max-height:min(28rem,55dvh);overflow-y:auto}
++.mode-after.design-a .document-images{grid-template-columns:repeat(auto-fill,minmax(min(18rem,100%),1fr));gap:12px;margin-bottom:20px}
++.mode-after.design-a .document-images figure{display:grid;grid-template-columns:80px minmax(0,1fr);align-items:center;gap:12px;padding-block:8px;border-block:1px solid #d7cfc2}
++.mode-after.design-a .document-images .document-image-link{display:block;width:80px}
++.mode-after.design-a .document-images img{width:80px;height:64px;object-fit:contain}
++.mode-after.design-a .document-images figcaption{border:0;align-items:center}
++
+--- a/docs/studies/stillwork/refinement-53/demo/sw.js
++++ b/docs/studies/stillwork/refinement-54/demo/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='stillwork-refinement-53-v1';
+-const ASSETS=['./','./index.html','./demo.js?v=199','./evolution.css?v=199','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../../../../assets/fonts/manrope-latin.woff2'];
++const CACHE='stillwork-refinement-54-v1';
++const ASSETS=['./','./index.html','./demo.js?v=199','./evolution.css?v=206','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../../../../assets/fonts/manrope-latin.woff2'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}return r}).catch(async()=>{const c=await caches.open(CACHE);return await c.match(e.request)||e.request.mode==='navigate'&&await c.match('./index.html')}));});
+--- a/docs/studies/plain-brief-photography/refinement-20/index.html
++++ b/docs/studies/plain-brief-photography/refinement-21/index.html
+@@ -6,7 +6,7 @@
+ <title>慢日攝影網站範例 — Productive UI</title>
+ <meta name="description" content="由 Productive UI 製作的可操作攝影網站範例：瀏覽拍攝方向、比較完整方案、選擇參考照片，編輯、保存並交付拍攝詢問。">
+ <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+-<link rel="stylesheet" href="../style.css?v=refinement6b"><script src="owner-config.js" defer></script><script src="app.js?v=199" defer></script><script src="offline.js" defer></script>
++<link rel="stylesheet" href="../style.css?v=refinement6b"><script src="owner-config.js" defer></script><script src="app.js?v=206" defer></script><script src="offline.js" defer></script>
+ 
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/studies/plain-brief-photography/">
+ <meta name="robots" content="index,follow,max-image-preview:large">
+@@ -23,7 +23,7 @@
+ <meta name="twitter:image" content="https://susuky.github.io/productive-ui/assets/social.png">
+ <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://susuky.github.io/productive-ui/studies/plain-brief-photography/#example", "name": "慢日攝影網站範例 — Productive UI", "description": "由 Productive UI 製作的可操作攝影網站範例：瀏覽拍攝方向、比較完整方案、選擇參考照片，編輯、保存並交付拍攝詢問。", "url": "https://susuky.github.io/productive-ui/studies/plain-brief-photography/", "isPartOf": {"@type": "WebSite", "name": "Productive UI", "url": "https://susuky.github.io/productive-ui/"}}</script>
+ 
+-<link rel="stylesheet" href="evolution.css?v=193">
++<link rel="stylesheet" href="evolution.css?v=206">
+ </head>
+ <body>
+ <a class="skip-link" href="#main">跳至內容</a>
+@@ -75,7 +75,7 @@
+ 
+ 
+ </form>
+-<aside class="inquiry-preview" aria-label="詢問摘要"><div id="summary-photo" class="summary-photo" hidden></div><p class="eyebrow">A NOTE FOR YOUR SESSION</p><h2>你的拍攝筆記</h2><div id="summary"></div><div class="outbound-actions"><button id="copy-inquiry" class="button secondary" type="button">複製詢問內容 <span aria-hidden="true">↗</span></button><button id="download-text" class="button secondary" type="button">下載詢問 .txt ↓</button></div><p id="copy-status" role="status"></p><details class="text-preview"><summary>查看完整詢問文字</summary><textarea id="inquiry-text" readonly rows="8" aria-label="完整詢問文字"></textarea></details></aside></div>
++<aside class="inquiry-preview" aria-label="詢問摘要"><div id="summary-photo" class="summary-photo" hidden></div><div id="summary"></div><div class="outbound-actions"><button id="copy-inquiry" class="button secondary" type="button">複製詢問內容 <span aria-hidden="true">↗</span></button><button id="download-text" class="button secondary" type="button">下載詢問 .txt ↓</button></div><p id="copy-status" role="status"></p><details class="text-preview"><summary>查看完整詢問文字</summary><textarea id="inquiry-text" readonly rows="8" aria-label="完整詢問文字"></textarea></details></aside></div>
+ </section>
+ </main>
+ <footer class="site-footer"><a class="wordmark" href="#home">慢日<span>MANRI · TAINAN</span></a><p><span class="footer-service">台南</span>・<span class="footer-service">人像</span>／<span class="footer-service">家庭</span>／<span class="footer-service">個人品牌</span><br><span>Independent photography concept · 2026</span></p><div><a href="credits.html">素材來源 ↗</a><button id="open-studio-settings" type="button" class="text-button">工作室設定</button><a href="#inquiry">我的詢問草稿 ↗</a></div></footer>
+--- a/docs/studies/plain-brief-photography/refinement-20/app.js
++++ b/docs/studies/plain-brief-photography/refinement-21/app.js
+@@ -247,7 +247,7 @@
+   const image=document.createElement('img');image.src=photoSource(first);image.alt=first.alt;const caption=document.createElement('p');caption.textContent=first.title+' / '+categoryNames[first.category];visual.append(image,caption);
+  }
+  const host=$('summary');host.replaceChildren(summaryLine('拍攝方案',s?s.name:'一起討論'),summaryLine('方案費用',serviceQuote(s)),summaryLine('時間 / 精修',s?s.minutes+' 分鐘 / '+s.images+' 張':'選擇方案後顯示'),summaryLine('拍攝人數',draft.people?draft.people+' 人':'待討論'),summaryLine(draft.timing==='fixed'?'指定日期':'希望月份',draft.timing==='fixed'?(draft.date||'待填日期'):(draft.month||'時間彈性')),summaryLine('參考照片',draft.references.length+' 個方向'+(draft.clientReferences.length?' · '+draft.clientReferences.length+' 張原圖':'')));
+- const note=document.createElement('p');note.className='summary-note';note.textContent=draft.purpose||'想把照片用在哪裡？把用途寫下來，更容易決定適合的畫面。';host.append(note);
++
+  $('inquiry-text').value=inquiryText();
+ }
+ form.addEventListener('focusin',event=>{
+--- a/docs/studies/plain-brief-photography/refinement-20/evolution.css
++++ b/docs/studies/plain-brief-photography/refinement-21/evolution.css
+@@ -226,3 +226,8 @@
+ 
+ /* Native focus keeps the complete field below the sticky inquiry controls. */
+ #inquiry-form :is(input,select,textarea){scroll-margin-block:7rem 1rem}
++
++/* Refinement 21: short notes stay compact, continuous prose uses the native field. */
++#notes{field-sizing:content;height:auto;min-height:calc(4lh + 24px);max-height:min(28rem,60dvh);overflow-y:auto}
++.inquiry-preview .outbound-actions{margin-top:24px}
++
+--- a/docs/studies/plain-brief-photography/refinement-20/sw.js
++++ b/docs/studies/plain-brief-photography/refinement-21/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='manri-refinement-20-v1';
+-const FILES=["owner-config.js", "./", "index.html", "credits.html", "app.js?v=199", "offline.js", "evolution.css?v=193", "../style.css?v=refinement6b", "../assets/tainan-alley.jpg", "../assets/tainan-shennong.jpg", "../assets/ATTRIBUTION.json", "../assets/TAINAN-SOURCES.json", "../assets/favicon.svg", "../assets/portrait-sun.jpg", "../assets/portrait-smile.jpg", "../assets/family-breakfast.jpg", "../assets/family-kitchen.jpg", "../assets/brand-hands.jpg", "../assets/brand-studio.jpg", "../assets/noto-serif-tc-display.woff2", "../assets/cormorant-normal.woff2", "../assets/cormorant-italic.woff2", "../assets/OFL-NotoSerifTC.txt", "../assets/OFL-CormorantGaramond.txt"];
++const CACHE='manri-refinement-21-v1';
++const FILES=["owner-config.js", "./", "index.html", "credits.html", "app.js?v=206", "offline.js", "evolution.css?v=206", "../style.css?v=refinement6b", "../assets/tainan-alley.jpg", "../assets/tainan-shennong.jpg", "../assets/ATTRIBUTION.json", "../assets/TAINAN-SOURCES.json", "../assets/favicon.svg", "../assets/portrait-sun.jpg", "../assets/portrait-smile.jpg", "../assets/family-breakfast.jpg", "../assets/family-kitchen.jpg", "../assets/brand-hands.jpg", "../assets/brand-studio.jpg", "../assets/noto-serif-tc-display.woff2", "../assets/cormorant-normal.woff2", "../assets/cormorant-italic.woff2", "../assets/OFL-NotoSerifTC.txt", "../assets/OFL-CormorantGaramond.txt"];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(caches.open(CACHE).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)));});
+--- a/docs/studies/morrow-press/refinement-3/styles.css
++++ b/docs/studies/morrow-press/refinement-4/styles.css
+@@ -78,3 +78,15 @@
+ .art-missing-thumb{display:grid;place-items:center;border:1px dashed currentColor}.missing-art{display:grid;place-items:center;aspect-ratio:1/1.4142;padding:.75rem;border:1px dashed var(--rule);background:var(--field);font-size:.875rem;line-height:1.4;text-align:center}
+ 
+ .artwork-field{display:flex;flex-direction:column;gap:.45rem}.artwork-control{display:flex;gap:.5rem;align-items:stretch}.artwork-control select{flex:1;min-width:0;font-size:.9375rem}.artwork-control button{flex:none;white-space:nowrap}
++
++
++/* Refinement 4: retain the full title measure; size the rail for actual text. */
++.job-item>span{min-width:0}
++.job-item strong,.job-item small{overflow-wrap:anywhere}
++@media(min-width:1100px){.workspace{grid-template-columns:clamp(15rem,16em,28vw) minmax(0,1fr)}}
++@media(max-width:700px){
++ .work-heading{padding:8px 16px;gap:4px}
++ .specimen{padding:8px 16px;gap:12px}
++ .specimen .art-button{width:44px;max-width:44px;min-width:44px;min-height:44px}
++ .specimen img{max-height:64px}
++}
+--- a/docs/studies/morrow-press/refinement-3/sw.js
++++ b/docs/studies/morrow-press/refinement-4/sw.js
+@@ -1 +1 @@
+-const CACHE='morrow-press-refinement-3';const FILES=['./','index.html','styles.css','app.js','seed.json'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin)e.respondWith(caches.open(CACHE).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));});+const CACHE='morrow-press-refinement-4';const FILES=['./','index.html','styles.css','app.js','seed.json'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin)e.respondWith(caches.open(CACHE).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));});--- a/docs/studies/plain-brief-bookshop/refinement-16/app.js
++++ b/docs/studies/plain-brief-bookshop/refinement-17/app.js
+@@ -186,7 +186,7 @@
+ }
+ function renderDesk(){
+  const counts=Object.fromEntries(Object.keys(statusText).map(s=>[s,db.reservations.filter(r=>r.status===s).length]));
+- $("#main").innerHTML='<section class="desk-head"><div><p class="eyebrow">頁邊 / THE RESERVATION BOOK</p><h1>取書台</h1></div><p class="desk-date">'+dateLabel(localDay())+'</p></section><div class="desk-toolbar"><div class="status-tabs" aria-label="預留狀態">'+Object.keys(statusText).map(s=>'<button data-action="status-filter" data-status="'+s+'" aria-pressed="'+(deskStatus===s)+'">'+statusText[s]+'<span>'+counts[s]+'</span></button>').join("")+'</div><select class="status-select" aria-label="預留狀態">'+Object.keys(statusText).map(s=>'<option value="'+s+'" '+(deskStatus===s?'selected':'')+'>'+statusText[s]+' '+counts[s]+'</option>').join("")+'</select><button class="icon-button desk-search-toggle" data-action="toggle-desk-search" aria-label="搜尋預留" aria-expanded="'+deskSearchOpen+'">'+searchIcon+'</button><label class="search-field desk-search '+(deskSearchOpen?"is-open":"")+'">'+searchIcon+'<span class="sr-only">搜尋預留姓名、編號、書名</span><input id="deskSearch" type="search" value="'+esc(deskQuery)+'" placeholder="姓名、編號、書名" autocomplete="off"></label></div><section id="reservationList" aria-label="預留記錄"></section>';
++ $("#main").innerHTML='<h1 class="sr-only">取書台</h1><div class="desk-toolbar"><p class="desk-date">'+dateLabel(localDay())+'</p><div class="status-tabs" aria-label="預留狀態">'+Object.keys(statusText).map(s=>'<button data-action="status-filter" data-status="'+s+'" aria-pressed="'+(deskStatus===s)+'">'+statusText[s]+'<span>'+counts[s]+'</span></button>').join("")+'</div><select class="status-select" aria-label="預留狀態">'+Object.keys(statusText).map(s=>'<option value="'+s+'" '+(deskStatus===s?'selected':'')+'>'+statusText[s]+' '+counts[s]+'</option>').join("")+'</select><button class="icon-button desk-search-toggle" data-action="toggle-desk-search" aria-label="搜尋預留" aria-expanded="'+deskSearchOpen+'">'+searchIcon+'</button><label class="search-field desk-search '+(deskSearchOpen?"is-open":"")+'">'+searchIcon+'<span class="sr-only">搜尋預留姓名、編號、書名</span><input id="deskSearch" type="search" value="'+esc(deskQuery)+'" placeholder="姓名、編號、書名" autocomplete="off"></label></div><section id="reservationList" aria-label="預留記錄"></section>';
+  renderReservations();
+ }
+ function filteredReservations(){
+--- a/docs/studies/plain-brief-bookshop/refinement-16/evolution.css
++++ b/docs/studies/plain-brief-bookshop/refinement-17/evolution.css
+@@ -264,3 +264,11 @@
+ .book-editor-dialog #bookEditForm{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+ .book-editor-dialog #bookEditForm>.dialog-body{overflow:auto;min-height:0;scroll-padding-block:1rem}
+ .book-editor-dialog #bookEditForm>.dialog-footer{flex:none;background:var(--surface)}
++
++/* Refinement 17: reservations lead the desk; actions keep their natural text width. */
++.desk-toolbar .desk-date{margin:0;font-size:.9375rem;line-height:1.5;white-space:nowrap}
++.reservation-table thead th:last-child{width:13.5em}
++.row-actions{gap:.75rem;flex-wrap:wrap;align-items:flex-start}
++.row-actions>.text-button,.row-actions>.row-collect{flex:0 0 auto;width:auto;white-space:nowrap}
++@media(max-width:760px){.desk-toolbar .desk-date{display:none}}
++
+--- a/docs/studies/plain-brief-bookshop/refinement-16/index.html
++++ b/docs/studies/plain-brief-bookshop/refinement-17/index.html
+@@ -12,7 +12,7 @@
+ <script src="owner-config.js" defer></script>
+ <script src="app.js" defer></script>
+ <link rel="stylesheet" href="../refinement-3/refinement.css">
+-<link rel="stylesheet" href="evolution.css?v=183">
++<link rel="stylesheet" href="evolution.css?v=206">
+ </head>
+ <body>
+ <a class="skip-link" href="#main">跳到主要內容</a>
+--- a/docs/studies/plain-brief-bookshop/refinement-16/sw.js
++++ b/docs/studies/plain-brief-bookshop/refinement-17/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='yebian-refinement-16-v1';
+-const FILES=['./','./index.html','./app.js','./owner-config.js','./evolution.css?v=183','../refinement-3/catalog.js','../refinement-3/styles.css','../refinement-3/refinement.css','../refinement-3/display.woff2'];
++const CACHE='yebian-refinement-17-v1';
++const FILES=['./','./index.html','./app.js','./owner-config.js','./evolution.css?v=206','../refinement-3/catalog.js','../refinement-3/styles.css','../refinement-3/refinement.css','../refinement-3/display.woff2'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(caches.open(CACHE).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)));});
+--- a/bookshop-refinement-16-offline.zip/README.txt
++++ b/bookshop-refinement-17-offline.zip/README.txt
+@@ -1,7 +1,7 @@
+-Page Margin / 頁邊 — refinement16
++Page Margin / 頁邊 — refinement17
+ 
+ Unzip the complete folder and open index.html. The app works without a server or network connection.
+ 
+-Use 書目管理 → 資料 to export the complete workspace. Import that native JSON on another device to continue books, reservations, saved records, original covers and unfinished cart/book/record drafts.
++Use 書目管理 → 資料與移轉 to export the complete workspace. Import that native JSON on another device to continue books, reservations, saved records, original covers and unfinished cart/book/record drafts.
+ 
+ Keep all files together. Font license: FONT-LICENSE.txt. Artwork notes: ASSETS.md. Application license: LICENSE.txt.
+--- a/bookshop-refinement-16-offline.zip/app.js
++++ b/bookshop-refinement-17-offline.zip/app.js
+@@ -186,7 +186,7 @@
+ }
+ function renderDesk(){
+  const counts=Object.fromEntries(Object.keys(statusText).map(s=>[s,db.reservations.filter(r=>r.status===s).length]));
+- $("#main").innerHTML='<section class="desk-head"><div><p class="eyebrow">頁邊 / THE RESERVATION BOOK</p><h1>取書台</h1></div><p class="desk-date">'+dateLabel(localDay())+'</p></section><div class="desk-toolbar"><div class="status-tabs" aria-label="預留狀態">'+Object.keys(statusText).map(s=>'<button data-action="status-filter" data-status="'+s+'" aria-pressed="'+(deskStatus===s)+'">'+statusText[s]+'<span>'+counts[s]+'</span></button>').join("")+'</div><select class="status-select" aria-label="預留狀態">'+Object.keys(statusText).map(s=>'<option value="'+s+'" '+(deskStatus===s?'selected':'')+'>'+statusText[s]+' '+counts[s]+'</option>').join("")+'</select><button class="icon-button desk-search-toggle" data-action="toggle-desk-search" aria-label="搜尋預留" aria-expanded="'+deskSearchOpen+'">'+searchIcon+'</button><label class="search-field desk-search '+(deskSearchOpen?"is-open":"")+'">'+searchIcon+'<span class="sr-only">搜尋預留姓名、編號、書名</span><input id="deskSearch" type="search" value="'+esc(deskQuery)+'" placeholder="姓名、編號、書名" autocomplete="off"></label></div><section id="reservationList" aria-label="預留記錄"></section>';
++ $("#main").innerHTML='<h1 class="sr-only">取書台</h1><div class="desk-toolbar"><p class="desk-date">'+dateLabel(localDay())+'</p><div class="status-tabs" aria-label="預留狀態">'+Object.keys(statusText).map(s=>'<button data-action="status-filter" data-status="'+s+'" aria-pressed="'+(deskStatus===s)+'">'+statusText[s]+'<span>'+counts[s]+'</span></button>').join("")+'</div><select class="status-select" aria-label="預留狀態">'+Object.keys(statusText).map(s=>'<option value="'+s+'" '+(deskStatus===s?'selected':'')+'>'+statusText[s]+' '+counts[s]+'</option>').join("")+'</select><button class="icon-button desk-search-toggle" data-action="toggle-desk-search" aria-label="搜尋預留" aria-expanded="'+deskSearchOpen+'">'+searchIcon+'</button><label class="search-field desk-search '+(deskSearchOpen?"is-open":"")+'">'+searchIcon+'<span class="sr-only">搜尋預留姓名、編號、書名</span><input id="deskSearch" type="search" value="'+esc(deskQuery)+'" placeholder="姓名、編號、書名" autocomplete="off"></label></div><section id="reservationList" aria-label="預留記錄"></section>';
+  renderReservations();
+ }
+ function filteredReservations(){
+--- a/bookshop-refinement-16-offline.zip/evolution.css
++++ b/bookshop-refinement-17-offline.zip/evolution.css
+@@ -264,3 +264,11 @@
+ .book-editor-dialog #bookEditForm{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+ .book-editor-dialog #bookEditForm>.dialog-body{overflow:auto;min-height:0;scroll-padding-block:1rem}
+ .book-editor-dialog #bookEditForm>.dialog-footer{flex:none;background:var(--surface)}
++
++/* Refinement 17: reservations lead the desk; actions keep their natural text width. */
++.desk-toolbar .desk-date{margin:0;font-size:.9375rem;line-height:1.5;white-space:nowrap}
++.reservation-table thead th:last-child{width:13.5em}
++.row-actions{gap:.75rem;flex-wrap:wrap;align-items:flex-start}
++.row-actions>.text-button,.row-actions>.row-collect{flex:0 0 auto;width:auto;white-space:nowrap}
++@media(max-width:760px){.desk-toolbar .desk-date{display:none}}
++
+--- a/bookshop-refinement-16-offline.zip/index.html
++++ b/bookshop-refinement-17-offline.zip/index.html
+@@ -12,7 +12,7 @@
+ <script src="owner-config.js" defer></script>
+ <script src="app.js" defer></script>
+ <link rel="stylesheet" href="./refinement.css">
+-<link rel="stylesheet" href="evolution.css?v=183">
++<link rel="stylesheet" href="evolution.css?v=206">
+ </head>
+ <body>
+ <a class="skip-link" href="#main">跳到主要內容</a>
+--- a/bookshop-refinement-16-offline.zip/sw.js
++++ b/bookshop-refinement-17-offline.zip/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='yebian-refinement-16-v1';
+-const FILES=['./','./index.html','./app.js','./owner-config.js','./evolution.css?v=183','./catalog.js','./styles.css','./refinement.css','./display.woff2'];
++const CACHE='yebian-refinement-17-portable-v1';
++const FILES=['./','./index.html','./app.js','./owner-config.js','./evolution.css?v=206','./catalog.js','./styles.css','./refinement.css','./display.woff2'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(caches.open(CACHE).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)));});

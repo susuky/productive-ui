@@ -1,0 +1,48 @@
+10:import { splitCaptureText, captureTextBlocks } from "../shared/capture-text.mjs";
+447:    const destination = path.join(ctx.dataDir, "attachments", stored);
+462:          "INSERT INTO attachments(id,note_id,name,mime,size,path,created_at) VALUES (@id,@note_id,@name,@mime,@size,@path,@created_at)",
+471:      url: "/attachments/" + id + "/" + encodeURIComponent(name),
+666:        for (const [name, id] of Object.entries(source.attachments || {})) if (!vaultAssets.has(name)) vaultAssets.set(name, id);
+801:      const candidates = nativeFileId ? ctx.db.prepare("SELECT id,path FROM attachments WHERE id=? OR (note_id IS ? AND name=?) ORDER BY created_at DESC").all(nativeFileId, owner?.id || null, filename)
+802:        : isVault && vaultNoteIds.length ? ctx.db.prepare("SELECT id,path FROM attachments WHERE name=? AND (id=? OR note_id IN (SELECT value FROM json_each(?)) OR note_id IS NULL) ORDER BY CASE WHEN id=? THEN 0 ELSE 1 END,created_at DESC").all(filename, vaultAssets.get(name) || "", JSON.stringify(vaultNoteIds), vaultAssets.get(name) || "")
+803:        : owner?.existing ? ctx.db.prepare("SELECT id,path FROM attachments WHERE note_id=? AND name=? ORDER BY created_at DESC").all(owner.id, filename) : [];
+805:        const file = path.join(ctx.dataDir, "attachments", item.path);
+808:      const attachmentId = prior?.id || (nativeFileId && !candidates.some(item => item.id === nativeFileId) ? nativeFileId : id);
+809:      const asset = { id: attachmentId, existing: !!prior, changed: candidates.length > 0 && !prior, filename, url: "/attachments/" + attachmentId + "/" + encodeURIComponent(filename), owner: owner?.id };
+825:      const candidates = ctx.db.prepare("SELECT id,name,path FROM attachments WHERE id=? OR (note_id IS ? AND name=?) ORDER BY created_at DESC").all(nativeId, owner || null, filename);
+827:        const file = path.join(ctx.dataDir, "attachments", row.path);
+832:        url: "/attachments/" + id + "/" + encodeURIComponent(filename) };
+964:      if (address.startsWith("/attachments/")) return address;
+966:      if (relative?.startsWith("/attachments/")) return relative;
+1100:        for (const match of page.source.matchAll(/(?:href|src|data|poster)="[^"]*?attachments\/([a-f\d-]{36})\//gi)) {
+1199:        if (referenced.length) plan.content.source.attachments = Object.fromEntries(referenced.map(([name, asset]) => [name, asset.id]));
+1301:      if (!committed) for (const file of written) unlinkSync(path.join(ctx.dataDir, "attachments", file));
+1486:      .prepare("UPDATE attachments SET note_id=? WHERE id=?")
+1496:  router.post("/attachments", upload.single("file"), async (req, res) => {
+1506:  router.get("/attachments", (_req, res) =>
+1510:          "SELECT id,note_id,name,mime,size,created_at,extracted_at FROM attachments ORDER BY created_at DESC",
+1515:          url: "/attachments/" + file.id + "/" + encodeURIComponent(file.name),
+1520:  router.post("/attachments/:id/extract-text", async (req, res) => {
+1521:    const file = ctx.db.prepare("SELECT * FROM attachments WHERE id=?").get(req.params.id);
+1526:      .all(file.note_id || "", "/attachments/" + file.id + "/").map((note) => note.id);
+1605:  router.post(["/capture", "/capture/share"], upload.any(), async (req, res) => {
+1615:    const captureId = req.body.capture_id || undefined;
+1623:          if (req.path === "/capture/share") return res.redirect(303, "/?note=" + encodeURIComponent(saved.id));
+1636:        const attachments = [];
+1640:          attachments.push(attachment);
+1647:          title: (title || content.trim()) ? captured.title : attachments[0].name,
+1651:        const attach = ctx.db.prepare("UPDATE attachments SET note_id=? WHERE id=?");
+1652:        for (const file of attachments) attach.run(note.id, file.id);
+1709:      if (req.path === "/capture/share") res.redirect(303, "/?note=" + encodeURIComponent(note.id));
+1809:              path: "/attachments",
+1849:              url.startsWith(internal + "/attachments/") ||
+1975:        for (const match of source.matchAll(/\/attachments\/([^/?#\s"'<>]+)\//g)) referenced.add(match[1]);
+1980:    const attachments = wholeWorkspace
+1981:      ? ctx.db.prepare("SELECT * FROM attachments").all()
+1982:      : ctx.db.prepare("SELECT * FROM attachments WHERE note_id" + inList + " OR id" + inList)
+1984:    for (const file of attachments)
+1985:      entries["attachments/" + file.path] = { path: path.join(ctx.dataDir, "attachments", file.path) };
+2059:      const attachmentPaths = new Map(attachments.map((file) => [file.id, "attachments/" + file.path]));
+2073:        if (markdown.includes("/attachments/") || markdown.includes("note=") || markdown.includes("[["))
+2077:            if (!(url.pathname === "/" && url.searchParams.get("note")) && !url.pathname.startsWith("/attachments/")) return;
+2147:      attachments,

@@ -247,7 +247,7 @@ function renderSummary(){
   const image=document.createElement('img');image.src=photoSource(first);image.alt=first.alt;const caption=document.createElement('p');caption.textContent=first.title+' / '+categoryNames[first.category];visual.append(image,caption);
  }
  const host=$('summary');host.replaceChildren(summaryLine('拍攝方案',s?s.name:'一起討論'),summaryLine('方案費用',serviceQuote(s)),summaryLine('時間 / 精修',s?s.minutes+' 分鐘 / '+s.images+' 張':'選擇方案後顯示'),summaryLine('拍攝人數',draft.people?draft.people+' 人':'待討論'),summaryLine(draft.timing==='fixed'?'指定日期':'希望月份',draft.timing==='fixed'?(draft.date||'待填日期'):(draft.month||'時間彈性')),summaryLine('參考照片',draft.references.length+' 個方向'+(draft.clientReferences.length?' · '+draft.clientReferences.length+' 張原圖':'')));
- const note=document.createElement('p');note.className='summary-note';note.textContent=draft.purpose||'想把照片用在哪裡？把用途寫下來，更容易決定適合的畫面。';host.append(note);
+
  $('inquiry-text').value=inquiryText();
 }
 form.addEventListener('focusin',event=>{

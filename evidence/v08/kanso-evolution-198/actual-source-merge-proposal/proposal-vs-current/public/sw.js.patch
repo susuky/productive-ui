@@ -1,0 +1,26 @@
+--- actual-current/public/sw.js
++++ proposal/public/sw.js
+@@ -52,12 +52,23 @@
+ self.addEventListener("fetch", (event) => {
+   const url = new URL(event.request.url),
+     request = event.request;
++  if (url.origin === self.location.origin && url.pathname === "/__capture/clients" && request.method === "GET") {
++    event.respondWith(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(clients =>
++      new Response(JSON.stringify({ current: event.clientId, active: clients.map(client => client.id) }), {
++        headers: { "Content-Type": "application/json" },
++      })));
++    return;
++  }
+   // Large imports must outlive a service worker fetch event.
+   if (url.origin === self.location.origin && ((url.pathname === "/api/import" && request.method === "POST")
+     || (/^\/api\/import\/uploads(?:\/|$)/.test(url.pathname) && ["POST", "PUT", "DELETE"].includes(request.method)))) return;
+   if (url.origin === self.location.origin && (url.pathname.startsWith("/api/") || url.pathname.startsWith("/attachments/") || url.pathname.startsWith("/__share/") || url.pathname === "/mcp") && !/^\/api\/auth(?:\/|$)/.test(url.pathname) && !(url.pathname === "/api/capture/share" && request.method === "POST")) {
+     event.respondWith((async () => {
+       if (await locked) return authRequired();
++      if (request.method === "GET" && url.pathname.startsWith("/attachments/")) {
++        const local = await (await caches.open(OFFLINE_CACHE)).match(request);
++        if (local?.headers.get("X-Kanso-Local-Attachment") === "1") return local;
++      }
+       const cacheable = request.method === "GET" && (/^\/api\/(bootstrap|notes|notebooks|graph|links|search|saved-searches|html)(\/|$)/.test(url.pathname) || url.pathname.startsWith("/attachments/"));
+       try {
+         const response = await fetch(request);

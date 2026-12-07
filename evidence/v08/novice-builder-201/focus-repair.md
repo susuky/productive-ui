@@ -1,0 +1,1 @@
+The delete/Undo journey restored the record but left keyboard focus on body (recorded in final-flow-results.json). Restore now focuses the current visible record or the active detail, and confirmation completion focuses its available Undo. A stage change focuses its rendered successor. Undo disables its triggering button during the existing transaction.

@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-07T17:41:04.609254+00:00",
+  "complete": false,
+  "views": [
+    {
+      "product": "stillwork",
+      "url": "demo/",
+      "completeOriginalDifferences": [
+        {
+          "path": "$.exportedAt",
+          "before": "2026-12-07T15:46:11.913Z",
+          "after": "2026-12-07T17:41:07.488Z"
+        }
+      ],
+      "completeNativeObjectsCompared": true,
+      "originalMediaFieldsAndBytesCompared": true,
+      "pageErrors": []
+    },
+    {
+      "product": "photography",
+      "url": "studies/plain-brief-photography/#inquiry",
+      "completeOriginalDifferences": [],
+      "completeNativeObjectsCompared": true,
+      "originalMediaFieldsAndBytesCompared": true,
+      "pageErrors": []
+    }
+  ],
+  "failure": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/docs/reviews/v08/release-checks/integration-210/verify-canonical-native.py\", line 83, in <module>\n    page.reload(wait_until='networkidle');after=frame_export(page,'frame-next-save-reload');dump(E/'frame-next-save-all-differences.json',diff(full2,after))\n                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/productive-ui/docs/reviews/v08/release-checks/integration-210/verify-canonical-native.py\", line 33, in frame_export\n    if not page.locator('#data-dialog').is_visible():page.locator('#data-open').click()\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 18032, in click\n    self._sync(\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_locator.py\", line 165, in click\n    return await self._frame._click(self._selector, strict=True, **params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_frame.py\", line 594, in _click\n    await self._channel.send(\"click\", self._timeout, locals_to_params(locals()))\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 76, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.TimeoutError: Locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#data-open\")\n    - locator resolved to <button title=\"資料與設定\" id=\"data-open\" aria-label=\"資料與設定\" class=\"icon-button\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    29 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n",
+  "finishedAt": "2026-12-07T17:41:29.165972+00:00",
+  "ownedServerExit": -15
+}

@@ -1,0 +1,55 @@
+{
+  "initialRuntimeLaunches": [
+    {
+      "processId": "7d5bfd5a7ad348ce829631ca55de9947",
+      "runtime": "harness Python",
+      "exitCode": 1,
+      "observed": "ModuleNotFoundError: No module named 'playwright'"
+    },
+    {
+      "processId": "6508d144c89146a08b49735b2beaa8d1",
+      "runtime": "system Python",
+      "exitCode": 1,
+      "observed": "ModuleNotFoundError: No module named 'playwright'"
+    }
+  ],
+  "implementation": [
+    {
+      "artifact": ".artifacts/frame-evolution-207/implement-attempt-1.py",
+      "observed": "Quoted-HTML replacement assertion failed before candidate writes",
+      "correction": "Corrected escaped quote matching in the implementation helper"
+    }
+  ],
+  "audit": [
+    {
+      "artifact": "audit-default.json",
+      "observed": "Ready selector #records .record matched multiple elements",
+      "correction": "Use first-child ready selector"
+    },
+    {
+      "artifacts": [
+        "audit-default-corrected.json",
+        "audit-active-native.json"
+      ],
+      "observed": "Explicit record aria-label excluded visible status and price, causing label-content-name-mismatch",
+      "correction": "Removed explicit row aria-label; native visible content supplies accessible name",
+      "finalArtifacts": [
+        "audit-default-final.json",
+        "audit-active-final.json"
+      ]
+    }
+  ],
+  "measurement": [
+    {
+      "observed": "Workspace-meter invocation omitted selector argument",
+      "correction": "Explicit selectors supplied; result retained in active-workspace-meter.json"
+    }
+  ],
+  "captures": [
+    {
+      "observed": "Early captures used auto-scrolled positions or partial material-group framing",
+      "correction": "Final matched captures use explicit anchors; earlier images retained"
+    }
+  ],
+  "coldContinuationFailures": []
+}

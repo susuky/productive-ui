@@ -1,0 +1,10 @@
+--- actual-current/src/components/EditorRichContent.tsx
++++ proposal/src/components/EditorRichContent.tsx
+@@ -267,7 +267,6 @@
+   type, createReactBlockSpec({ type, propSchema:def.props, content:def.content } as any, {
+     render:richRenderers[type],
+     ...(type === "pageLink" ? {
+-      runsBefore: ["paragraph"],
+       parse: (element: HTMLElement) => {
+         if (!element.matches('div[data-content-type="pageLink"], a.kanso-page-block[data-note-id]')) return;
+         const noteId = element.dataset.noteId;

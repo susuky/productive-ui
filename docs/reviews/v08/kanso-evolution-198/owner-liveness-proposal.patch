@@ -1,0 +1,72 @@
+--- a/src/lib/captureDraft.ts
++++ b/src/lib/captureDraft.ts
+@@ -4,7 +4,7 @@
+ 
+ export type CaptureDraft = { text: string; title: string; url: string; notebookId: string; files: File[]; submissionId?: string };
+ export const emptyCapture: CaptureDraft = { text: "", title: "", url: "", notebookId: "", files: [] };
+-type Entry<T> = { key: string; prefix: string; data: Omit<T, "files">; at: number; owner: string; ownerRegistered: boolean };
++type Entry<T> = { key: string; prefix: string; data: Omit<T, "files">; at: number; owner: string; ownerRegistered: boolean; clientId?: string };
+ type Attachment = { name: string; type: string; lastModified: number; bytes: ArrayBuffer };
+ 
+ function read<T>(request: IDBRequest<T>) {
+@@ -19,22 +19,33 @@
+   private files = emptyCapture.files;
+   private queue = Promise.resolve();
+   private ownerRegistered = true;
++  private clientId?: string;
+   constructor(private prefix: string) {
+     try { localStorage.setItem("kanso:draft-owner:" + draftOwner, "1"); }
+     catch { this.ownerRegistered = false; }
+   }
+   async recover(): Promise<T | undefined> {
++    let clients: { current: string; active: string[] } | undefined;
++    try {
++      if (navigator.serviceWorker?.controller) {
++        const response = await fetch("/__capture/clients", { cache: "no-store" });
++        if (response.headers.get("Content-Type")?.includes("application/json")) clients = await response.json();
++      }
++    } catch { /* Existing owner records still apply before the offline worker is ready. */ }
++    this.clientId = clients?.current;
+     const db = await openDraftDatabase();
+     const transaction = db.transaction("drafts", "readwrite");
+     const done = draftTransactionDone(transaction), store = transaction.objectStore("drafts");
+     const rows: Entry<T>[] = await read(store.index("prefix").getAll(this.prefix));
+     const previous = sessionStorage.getItem(this.prefix);
+-    const available = rows.filter(ownsDraft);
++    const available = rows.filter(entry => ownsDraft(entry) || Boolean(clients &&
++      (entry.clientId ? !clients.active.includes(entry.clientId)
++        : clients.active.every(id => id === clients.current))));
+     const entry = available.find(item => item.key === previous) || available.sort((a, b) => b.at - a.at)[0];
+     if (!entry) { await done; return; }
+     // Claim and read the same entry in one transaction so two tabs cannot adopt it.
+     this.key = entry.key;
+-    store.put({ ...entry, owner: draftOwner, ownerRegistered: this.ownerRegistered });
++    store.put({ ...entry, owner: draftOwner, ownerRegistered: this.ownerRegistered, clientId: this.clientId });
+     const attachments = await read(store.get(this.key + ":files"));
+     await done;
+     this.files = (attachments?.files || []).map((file: Attachment) => new File([file.bytes], file.name, file));
+@@ -52,7 +63,7 @@
+       const db = await openDraftDatabase(), transaction = db.transaction("drafts", "readwrite");
+       const done = draftTransactionDone(transaction), store = transaction.objectStore("drafts");
+       if (draft.text || files.length) {
+-        store.put({ key: this.key, prefix: this.prefix, data, at: Date.now(), owner: draftOwner, ownerRegistered: this.ownerRegistered });
++        store.put({ key: this.key, prefix: this.prefix, data, at: Date.now(), owner: draftOwner, ownerRegistered: this.ownerRegistered, clientId: this.clientId });
+         if (attachments?.length) store.put({ key: this.key + ":files", files: attachments });
+         else if (changed) store.delete(this.key + ":files");
+       } else {
+--- a/public/sw.js
++++ b/public/sw.js
+@@ -52,6 +52,13 @@
+ self.addEventListener("fetch", (event) => {
+   const url = new URL(event.request.url),
+     request = event.request;
++  if (url.origin === self.location.origin && url.pathname === "/__capture/clients" && request.method === "GET") {
++    event.respondWith(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(clients =>
++      new Response(JSON.stringify({ current: event.clientId, active: clients.map(client => client.id) }), {
++        headers: { "Content-Type": "application/json" },
++      })));
++    return;
++  }
+   // Large imports must outlive a service worker fetch event.
+   if (url.origin === self.location.origin && ((url.pathname === "/api/import" && request.method === "POST")
+     || (/^\/api\/import\/uploads(?:\/|$)/.test(url.pathname) && ["POST", "PUT", "DELETE"].includes(request.method)))) return;

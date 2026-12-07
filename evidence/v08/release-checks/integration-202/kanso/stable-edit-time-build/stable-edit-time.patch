@@ -1,0 +1,57 @@
+--- prior-candidate/src/App.tsx
++++ stable-edit-time/src/App.tsx
+@@ -1638,6 +1638,8 @@
+     catch { return new Map(failedSaves.current); }
+   }
+   function persistMetadataDraft(id: string, patch: Partial<Note>) {
++    // Preserve the edit time through offline exports and retries.
++    patch = { ...patch, updated_at: patch.updated_at || new Date().toISOString() };
+     const drafts = readMetadataDrafts();
+     drafts.set(id, { ...drafts.get(id), ...patch });
+     failedSaves.current = drafts;
+@@ -1652,7 +1654,8 @@
+     setMetadataLocalErrorCount(metadataLocalErrors.current.size);
+     setMetadataDraftCount(drafts.size);
+     const local = localNote(id);
+-    if (local) rememberLocalNote({ ...local, ...patch, updated_at: new Date().toISOString() });
++    if (local) rememberLocalNote({ ...local, ...patch });
++    return patch;
+   }
+   function updateFailedSave(id: string, patch: Partial<Note>, failed: boolean) {
+     const drafts = readMetadataDrafts();
+@@ -1661,7 +1664,7 @@
+       const remaining = { ...drafts.get(id) };
+       for (const key of Object.keys(patch) as (keyof Note)[])
+         if (JSON.stringify(remaining[key]) === JSON.stringify(patch[key])) delete remaining[key];
+-      if (Object.keys(remaining).length) drafts.set(id, remaining);
++      if (Object.keys(remaining).some(key => key !== "updated_at")) drafts.set(id, remaining);
+       else {
+         drafts.delete(id);
+         failedMetadataIds.current.delete(id);
+@@ -1674,7 +1677,7 @@
+     setFailedSaveCount(failedMetadataIds.current.size);
+   }
+   async function patchNote(id: string, patch: Partial<Note>, onError = report) {
+-    try { persistMetadataDraft(id, patch); }
++    try { patch = persistMetadataDraft(id, patch); }
+     catch (e) { report(new Error(uiText("裝置無法保存草稿，請釋放瀏覽器儲存空間後重試。"))); }
+     const local = localNote(id);
+     if (local) {
+--- prior-candidate/src/lib/offlineWorkspace.ts
++++ stable-edit-time/src/lib/offlineWorkspace.ts
+@@ -155,13 +155,13 @@
+           note.content = await project(note, doc);
+           const { contentPreview } = await import("./offlineArchive.mjs");
+           note.excerpt = contentPreview(note.kind, note.content);
+-          note.updated_at = new Date(changedAt.get(note.id) || Date.now()).toISOString();
++          note.updated_at = new Date(Math.max(changedAt.get(note.id) || 0, Date.parse(note.updated_at))).toISOString();
+           note.list_updated_at = note.updated_at;
+           entries[path] = new Uint8Array(current);
+         }
+       } finally { doc.destroy(); base.destroy(); }
+     }
+-    if (patch && !changedAt.has(note.id)) { note.updated_at = patch.updated_at || new Date().toISOString(); note.list_updated_at = note.updated_at; }
++    if (patch && !changedAt.has(note.id)) { note.updated_at = patch.updated_at || note.updated_at; note.list_updated_at = note.updated_at; }
+   }
+   await appendLocalCaptureFiles(entries, manifest);
+   const attachmentIds = new Set(manifest.attachments.map(file => file.id));

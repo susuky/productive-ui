@@ -1,0 +1,30 @@
+--- a/apps/web/src/components/BackupBundles.tsx
++++ b/apps/web/src/components/BackupBundles.tsx
+@@ -75,15 +75,23 @@
+     const choose = (file: File) => run('select', async current => { const header = await readBackupFileHeader(file); if (current()) { setSelection({ file, ...header }); setRestoreState(null); } });
+     const restore = () => run('restore', async (current, signal) => {
+         if (!selection) return;
+-        if (!nativeBridge() && !navigator.onLine) {
++        const restoreLocal = async () => {
+             const restored = await restoreOfflineBackup(ctx, selection.file, current, signal, setProgress);
+             await ctx.refresh();
+             if (current()) { setRestoreState(restored); setSelection(null); }
+-            return;
+-        }
++        };
++        if (!nativeBridge() && !navigator.onLine) { await restoreLocal(); return; }
+         const requestId = stableId('backup-restore', JSON.stringify([ctx.user.id, selection.manifest.checksum])), path = '/v1/backups/restore/' + requestId;
+         if ((await ctx.repo.pending()).length || (await ctx.repo.conflicts()).length) throw Error(t('請先處理本機待同步資料與衝突。')); if (!current()) return;
+-        let state = await ctx.api.request('/v1/backups/restore', 'POST', { requestId, manifest: selection.manifest }, { signal }); if (!current()) return; setRestoreState(state);
++        let state;
++        try {
++            state = await ctx.api.request('/v1/backups/restore', 'POST', { requestId, manifest: selection.manifest }, { signal });
++        } catch (failure: any) {
++            // A local native file remains usable when the browser's online flag is stale.
++            if (!nativeBridge() && !failure.status && networkFailure.test(failure.message)) { await restoreLocal(); return; }
++            throw failure;
++        }
++        if (!current()) return; setRestoreState(state);
+         const received = new Set<string>(state.status === 'failed' ? [] : state.received || []);
+         for await (const chunk of readBackupFileChunks(selection.file, selection.manifest, selection.offset)) { if (!current() || signal.aborted) return; if (!received.has(chunk.sha256)) await ctx.api.request(`${path}/chunks/${chunk.sha256}`, 'PUT', { base64: base64(chunk.bytes) }, { signal }); if (current()) setProgress(chunk.completedBytes / selection.file.size); }
+         if (!current()) return; state = await ctx.api.request(path + '/complete', 'POST', {}, { signal }); if (!current()) return; setRestoreState(state);
