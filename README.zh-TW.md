@@ -54,11 +54,16 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 | 目前入口 | 已實作與驗證的結果 | 原始紀錄 |
 | --- | --- | --- |
-| Training Atlas 171 | 320×568 真 2× 文字的第一欄由 y478.375 提前至 y361.5625，增加 116.8125 px 工作空間；390×480 真 2× 由 y395.171875 提前至 y317.171875。原生數值輸入、Undo／Redo、一次 Save／Reload、空白環境還原保留全部 98 筆紀錄與兩份原始附件。 | [正式部署與完整原生驗證](docs/reviews/v08/release-checks/integration-171/final-report.md) · [五組最新 matched pairs](docs/cases/products/training-atlas/v08/iteration-171/README.md) |
+| Training Atlas 190 | 完整86筆紀錄、兩份原始PNG與83個未提交計畫欄位通過原生匯出、空白還原及整個瀏覽器／runtime關閉後的離線重開。合併保留24個並行變更路徑，正式部署KTQI，後端程序與設定維持原樣。 | [正式部署與完整證據](docs/reviews/v08/release-checks/integration-190/README.md) · [三組新對照](docs/cases/products/training-atlas/v08/iteration-185/README.md) |
+| Earlier Training Atlas 171 | 320×568 真 2× 文字的第一欄由 y478.375 提前至 y361.5625，增加 116.8125 px 工作空間；390×480 真 2× 由 y395.171875 提前至 y317.171875。原生數值輸入、Undo／Redo、一次 Save／Reload、空白環境還原保留全部 98 筆紀錄與兩份原始附件。 | [正式部署與完整原生驗證](docs/reviews/v08/release-checks/integration-171/final-report.md) · [五組最新 matched pairs](docs/cases/products/training-atlas/v08/iteration-171/README.md) |
 | Kanso 165，整合 168 | 已部署的版本以原生 ZIP 保留完整 204 字未完成 capture、目的筆記本與 14,259-byte PNG；全新 profile 匯入後再匯出，全欄位與原始 bytes 對應。 | [實際整合、部署與移轉](docs/reviews/v08/release-checks/integration-168/README.md) · [最新 matched pair](docs/cases/products/kanso/v08/iteration-165/README.md) |
-| Stillwork 51／頁邊 14／MANRI 18 | 目前公開入口。MANRI 18 移除三個任意文字上限，完整 13,422 字 pending notes 通過原生輸入、Undo／Redo、Save／Reload、JSON／TXT／EML 與全新匯入。 | [51／14 整合與離線包](docs/reviews/v08/release-checks/integration-181/README.md) · [18 最小來源變更與完整長稿](docs/reviews/v08/ordinary-evolution-182/report.md) |
+| Stillwork 52／頁邊 16／MANRI 19 | 目前公開入口。Stillwork 完整保存 108,462-byte workspace 與三張原始 PNG；頁邊 16 保存 120,935-byte workspace、11 本書、一筆預約及六筆媒體。MANRI 19 原生移轉完整長稿與 11 張客戶參考原圖。獨立 cold 197 對這三個確切版本評為 91／95／94；全數通過日常使用門檻，頁邊 16 與 MANRI 19 通過該審查預先登記的世界級門檻。 [封存評分](docs/reviews/v08/ordinary-cold-197/phase1-ui-sealed.md)。 | [52 原生來源](docs/reviews/v08/ordinary-evolution-183/README.md) · [52／16 整合與離線包](docs/reviews/v08/release-checks/integration-188/README.md) · [19 來源與完整原圖證據](docs/reviews/v08/ordinary-evolution-187/README.md) · [19 canonical 整合](docs/reviews/v08/release-checks/integration-193/README.md) |
+| Morrow refinement 3 | 自有 SVG 可從既有 Artwork 列直接加入。取消保留整個 workspace；聯絡資訊修改保留原稿關聯。完整 16,465-byte workspace 含六件工作、兩筆待存修改及六份 SVG，通過原生移轉與整個 Chrome 關閉後離線重開。 | [操作成品](https://susuky.github.io/productive-ui/studies/morrow-press/refinement-3/) · [完整修正與原稿證據](docs/reviews/v08/morrow-evolution-195/final-report.md) |
+| 較早 Stillwork 51／頁邊 14／MANRI 18 | 較早公開入口。MANRI 18 移除三個任意文字上限，完整 13,422 字 pending notes 通過原生輸入、Undo／Redo、Save／Reload、JSON／TXT／EML 與全新匯入。 | [51／14 整合與離線包](docs/reviews/v08/release-checks/integration-181/README.md) · [18 最小來源變更與完整長稿](docs/reviews/v08/ordinary-evolution-182/report.md) |
 
-六產品 catalogue 現有 **469 組 matched pairs**：新增 Atlas 171 的五組及 Kanso 165 的一組，原 463 組完整保留。頁邊 14 的 **568,592-byte 離線 ZIP** 通過首次離線 file:// 開啟、整個 Chrome 關閉後重開，以及全新 profile 的完整 saved＋pending 原生還原。[可下載套件與原生證據](docs/reviews/v08/release-checks/integration-181/README.md)。
+六產品 catalogue 現有 **472 組 matched pairs**：新增 frozen Atlas 185 的三組，原469組及所有來源標記完整保留。目前頁邊 16 的 **570,818-byte 離線 ZIP** 含 13 個檔案；三次獨立 Chrome 啟動皆在第一次 file:// 導航前離線，完整保留 saved＋pending workspace。[可下載套件與完整原生證據](docs/reviews/v08/release-checks/integration-188/README.md)。
+
+較早紀錄：頁邊 14 的 **568,592-byte 離線 ZIP** 通過首次離線 file:// 開啟、整個 Chrome 關閉後重開，以及全新 profile 的完整 saved＋pending 原生還原。[可下載套件與原生證據](docs/reviews/v08/release-checks/integration-181/README.md)。
 
 ### 較早部署階段的實作紀錄
 
@@ -107,17 +112,22 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 | 實際受審版本／review | 原始分數 | 日常使用與世界級判斷 |
 | --- | ---: | --- |
+| [Stillwork 52／cold 197](docs/reviews/v08/ordinary-cold-197/phase1-ui-sealed.md) | 91/100 | 日常 Yes；World-class No。Tab 順序與初始畫面 craft 仍有具體改善項目。 |
+| [頁邊 16／cold 197](docs/reviews/v08/ordinary-cold-197/phase1-ui-sealed.md) | 95/100 | 日常 Yes；World-class Yes。完整原生轉移、原圖、離線 ZIP 與再次編輯通過。 |
+| [MANRI 19／cold 197](docs/reviews/v08/ordinary-cold-197/phase1-ui-sealed.md) | 94/100 | 日常 Yes；World-class Yes。原生 Undo 對六字元連續輸入分成六次，列為 P2。 |
+| [Atlas 2_eg／cold 189](docs/reviews/v08/atlas-cold-189/03-phase1-sealed-review.md) | 87/100 | 第一眼 88；3項P2：附件入口、長筆記編輯區與離線待同步備份。World-class No。 |
+| [Morrow refinement1／cold 194](docs/reviews/v08/morrow-cold-194/phase1-sealed.md) | 62.5/100 | 自有artwork匯入後，僅修改聯絡資訊會破壞art關聯及下次載入；完整原生／離線保留測試另行通過。World-class No。 |
 | [Atlas 153／cold 161](docs/reviews/v08/atlas-cold-161/phase1-report.md) | 86/100 | 正常字級日常表現強；放大文字有明顯摩擦。World-class No。 |
 | [Kanso 168（165 source）／cold 169](docs/reviews/v08/kanso-cold-169/phase1-sealed.md) | 90/100 | 日常 No；world-class No。 |
 | [Stillwork 51／cold 180](docs/reviews/v08/ordinary-cold-180/phase1-report.md) | 90/100 | 實測文字／對話日常流程 Pass；world-class No。 |
 | [頁邊 14／cold 180](docs/reviews/v08/ordinary-cold-180/phase1-report.md) | 87/100 | 日常判定保留；world-class No。 |
 | [MANRI 17／cold 180](docs/reviews/v08/ordinary-cold-180/phase1-report.md) | 86/100 | 長稿日常流程 Fail；world-class No。 |
 
-180 的三個產品 first glance 全部 Pass。Stillwork 保留完整長文、saved／pending、對話關聯及正常關閉後的冷啟離線編輯。頁邊在 harness 突停後曾缺少 pending 描述，受控的整個瀏覽器正常關閉重測通過；原事件與日常判定保留。MANRI 17 的 7,127 字原稿被原生欄位限為 5,000 字，purpose 也少了第 201 字。三者在該次原創 PNG 工作量中都沒有原生圖片上傳入口，這項缺口保留在原評審。[180 完整報告](docs/reviews/v08/ordinary-cold-180/phase1-report.md) · [180 事前 rubric](docs/reviews/v08/ordinary-cold-180/preregistration.md)。
+180 的三個產品 first glance 全部 Pass。Stillwork 保留完整長文、saved／pending、對話關聯及正常關閉後的冷啟離線編輯。頁邊在 harness 突停後曾缺少 pending 描述，受控的整個瀏覽器正常關閉重測通過；原事件與日常判定保留。MANRI 17 的 7,127 字原稿被原生欄位限為 5,000 字，purpose 也少了第 201 字。該次受評的 Stillwork 51／頁邊 14／MANRI 17 在原創 PNG 工作量中都沒有原生圖片上傳入口，這項缺口保留在原評審。[180 完整報告](docs/reviews/v08/ordinary-cold-180/phase1-report.md) · [180 事前 rubric](docs/reviews/v08/ordinary-cold-180/preregistration.md)。
 
 較早的 [cold 172](docs/reviews/v08/ordinary-cold-172/report-phase1.md) 對 **Stillwork 50／頁邊 13／MANRI 16** 分別封存 **97.5／97／98.5**，三者通過該次世界級門檻；其 [原 rubric](docs/reviews/v08/ordinary-cold-172/rubric-pre-ui.md)、資料與全部扣分獨立保留。MANRI 18 的後續文字上限修正已有 [182 原生證據](docs/reviews/v08/ordinary-evolution-182/report.md)，尚無新的獨立分數。
 
-Kanso 169 的主要缺陷是全選內文後 Backspace 會加入空目標頁面連結，重新輸入、Save／Reload 後仍存在；完整資料鏈得 22/22，日常決策依寫作門檻判為 No。後續 177 工作尚未完成。Atlas 176 任務已歸檔，整體評審仍為 **UNSEALED**，受審的是較早的 `index-B1pGGHqu.js`；目前正式 171 為 `index-Cbyd7Id6.js`。[171 部署紀錄](docs/reviews/v08/release-checks/integration-171/final-report.md)保留最終來源與原生驗證。
+Kanso 169 的主要缺陷是全選內文後 Backspace 會加入空目標頁面連結，重新輸入、Save／Reload 後仍存在；完整資料鏈得 22/22，日常決策依寫作門檻判為 No。後續 177 工作尚未完成。Atlas 176 任務已歸檔，整體評審仍為 **UNSEALED**，受審的是較早的 `index-B1pGGHqu.js`；當時正式171為 `index-Cbyd7Id6.js`；目前190為 `index-KTQI4bNM.js`。[171 部署紀錄](docs/reviews/v08/release-checks/integration-171/final-report.md)保留最終來源與原生驗證。
 
 ### 較早封存的原始評分
 
@@ -134,7 +144,11 @@ Kanso 169 的主要缺陷是全選內文後 Backspace 會加入空目標頁面�
 [Ordinary136](docs/reviews/v08/ordinary-cold-136/report.phase1.md) 對47／10／13封存95／93／99.5。四項密度與文字放大問題已有 [ordinary141](docs/reviews/v08/ordinary-evolution-141/handoff.md) 實作及 [整合144](docs/reviews/v08/release-checks/integration-144/README.md)；該次入口為Stillwork48、書店11、MANRI14。Independent151 對該次48／11／14封存 **84／90／90**：三者均日常採用 Yes、世界級 No。自行建立的完整文件、對話、預留、未完成草稿、實際收據與完整原生 EML，皆通過全新搬移及整個瀏覽器關閉後的離線編輯。扣分集中在長標題與放大頁首比例、首次進入的層級，以及每次 Undo 只退一個字元。全部 Redo 與完整儲存內容比較通過。[完整151原始報告](docs/reviews/v08/ordinary-cold-151/phase1-report.md)。
 
 
-最新 [Atlas115 套件審查](docs/reviews/v08/atlas-cold-115/phase2.md) 對「卸載全部九個專項 Skill／自主進化產品／新手做出世界級成果」回答 **No／Yes／Conditional**，並願意將 Productive UI 作為營運型網站唯一啟用的設計指令。它自行製作的 Repair Bench 保留11筆完整原生紀錄及22個時間欄位；手機筆記編輯區由340px增加至701.7px。[首次成品、改善版與重跑方式](docs/reviews/v08/atlas-cold-115/phase2/REPLAY.md)。
+[Cold 197 套件審查](docs/reviews/v08/ordinary-cold-197/phase2-skill-scope.md) 支持 Productive UI 成為這類 web 產品的唯一日常 UI/UX 入口，並讓九份重疊指令套件退出日常自動載入；按任務保留官方資料與工具入口。完整功能覆蓋、新 brief 的首次自主交付與成熟產品的自主改進，各自列出尚待實測的工作。UI 評分在閱讀 Skill 與九個官方來源之前封存。
+
+先前 [cold189 套件審查](docs/reviews/v08/atlas-cold-189/04-phase2-adoption.md) 願意以 Productive UI 作為日常產品 UI 的主要入口；依其實測 Atlas 87 分，完整取代九個 Skill 與新手世界級結果尚未通過。[Morrow194](docs/reviews/v08/morrow-cold-194/phase2-conclusion.md) 因原創稿件的聯絡資訊修改會破壞關聯，未通過單一 Skill 與世界級驗收。兩次結論保留在各自凍結版本，後續修復另有操作證據。
+
+較早的 [Atlas115 套件審查](docs/reviews/v08/atlas-cold-115/phase2.md) 對「卸載全部九個專項 Skill／自主進化產品／新手做出世界級成果」回答 **No／Yes／Conditional**，並願意將 Productive UI 作為營運型網站唯一啟用的設計指令。它自行製作的 Repair Bench 保留11筆完整原生紀錄及22個時間欄位；手機筆記編輯區由340px增加至701.7px。[首次成品、改善版與重跑方式](docs/reviews/v08/atlas-cold-115/phase2/REPLAY.md)。
 
 該次實作發現外部CDP瀏覽器的擷取尺寸會記成null。[Skill121的實際修正](docs/reviews/v08/skill-evolution-121/README.md) 改讀頁面真正的1440×817尺寸；一般1440×960視窗保持一致，完整原生筆記與離線擷取皆保留。
 

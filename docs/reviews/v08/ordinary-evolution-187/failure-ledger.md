@@ -1,0 +1,18 @@
+# Failure ledger
+
+Every observed native/visual failure and its complete inputs remain in E187. Baseline18 and cold180 were unchanged.
+
+| Case | Actual observation | Retained evidence | Resolution |
+|---|---|---|---|
+| Native baseline original-media gap | Before18 has a JSON chooser; uploading the actual originalPNG reports 無法匯入. | [Native gap](../../../../evidence/v08/ordinary-evolution-187/failures/before18-original-media-native-gap.json) |19 native originals in existing reference heading. |
+| Narrow/short native focus |18 and initial19 textarea top sits behind sticky header. | [Initial19 failure](../../../../evidence/v08/ordinary-evolution-187/failures/after19-180-keyboard-390x480.json) |Native focus scrolling; all8 final cases pass. All other before/initial failures remain. |
+| CSS-only focus trial |scroll-margin alone did not change actual focus scrolling. | [Trial source](../../../../evidence/v08/ordinary-evolution-187/failures/source-css-margin-only/evolution.css), [full measured result](../../../../evidence/v08/ordinary-evolution-187/measurements/after19-focus-css-trial-keyboard-390x480.json) |Add native focusin→scrollIntoView; editor values remain native. |
+| Single-line harness replacement |Multi-line replacement text was initially applied to the single-line contact control. | [Original failure](../../../../evidence/v08/ordinary-evolution-187/failures/before18-180-harness-single-line-control.json) |Only harness replacement changed; original corpus untouched; new blank qualification passed. |
+| Cross-fixture dynamic metadata |180 and182 have different original portfolio selections; one check compared180 with182 dynamic metadata. | [Actual fields/images](../../../../evidence/v08/ordinary-evolution-187/failures/before18-180-fresh-cross-fixture-media-comparison.json) |Each complete corpus uses its matching14-image baseline; qualified fresh runs passed. |
+| Hidden viewer lifecycle |After previewing client originals, hidden viewer contains a client image instead of initial placeholder. | [Complete observed images](../../../../evidence/v08/ordinary-evolution-187/failures/qualified-180-dynamic-viewer-metadata.json) |Observe all initial14 metadata after native Reload; final full run starts blank. No input/source altered for the comparison. |
+| Cold process classifier |Python driver argv contains its own source/Chrome path; substring classifier incorrectly counted Python as Chrome. | [Exact process observation](../../../../evidence/v08/ordinary-evolution-187/failures/cold-close-process-observation.json) |Use/proc executable identity plus owned ancestry/profile; all4 real cold chains passed. No process cancelled. |
+| Patch preparation |An ambiguous previousImport token caused assertion before candidate writes. | [Original failed script](../../../../evidence/v08/ordinary-evolution-187/failures/create-refinement19-initial-assert.py) |Use exact surrounding source; original script retained. |
+
+[commands.jsonl](../../../../evidence/v08/ordinary-evolution-187/commands.jsonl) and [events.jsonl](../../../../evidence/v08/ordinary-evolution-187/events.jsonl) retain complete original command bodies and traces. Failed screenshots, earlier source snapshots, all native exports and complete PNG/JPEG outputs remain.
+
+Preparation also observed a Runner process-limit response, an overlong stdin request rejected before execution, tool argument/name typos rejected before execution, and an unescaped Markdown-backtick error before a report tool call. A report write timed out before reaching the Runner; task_get showed no pending write, and read_file confirmed the file did not exist before a new write. These caused no product mutation. All browser work used the same owned persistent driver.

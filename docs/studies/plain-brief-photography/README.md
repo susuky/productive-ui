@@ -1,10 +1,12 @@
 # MANRI — a photography studio concept
 
-Current implemented entry: refinement7, integrated from ordinary-evolution-84. The two Tainan photographs retain source, author, license and crop attribution; the inquiry uses a direct draft-transfer action. [Changes and native replay](../../reviews/v08/ordinary-evolution-84/REPORT.md). Earlier results below retain their own versions.
+Current implemented entry: **refinement 19**. The existing inquiry reference controls accept multiple original client images in order, preview them, download the exact originals and remove a selected image. Complete long writing, saved and pending values, image metadata and original bytes travel through native JSON and EML; readable TXT includes the full writing and ordered reference metadata. [Frozen 19 source and complete native replay](../../reviews/v08/ordinary-evolution-187/README.md) · [Canonical integration and native delivery proof](../../reviews/v08/release-checks/integration-193/README.md). Refinement 19 has no new independent review grade.
+
+Earlier refinement 7, integrated from ordinary-evolution-84. The two Tainan photographs retain source, author, license and crop attribution; the inquiry uses a direct draft-transfer action. [Changes and native replay](../../reviews/v08/ordinary-evolution-84/REPORT.md). Earlier results below retain their own versions.
 
 A complete static website for a fictional independent studio in Tainan. The site serves portrait, family and personal-brand photography clients. Open [index.html](index.html) to use it.
 
-## Current refinement 6
+## Earlier refinement 6
 
 Complete sequential service plans, a text-responsive gallery, a compact inquiry workspace and Tainan direction. The existing action area now opens recipient-selected mail drafts and complete EML downloads with the native JSON attached. Full native editing, Undo/Redo, offline restart, transfer and the portable ZIP pass. [Actual source, comparisons and operated results](../../reviews/v08/manri-evolution-76/REPORT.md).
 
@@ -12,7 +14,7 @@ The independent71 score of93 belongs to MANRI5. A fresh reviewer is operating6 b
 
 ## Earlier refinement 5
 
-The current site uses a family-led photographic sequence, a naturally wrapping enlarged-text hero and retained service row headings. The complete same-data replay passes 146 comparisons and eight affected-surface audits. [Refinement and original comparison](../../reviews/v08/manri-evolution-69/README.md). The frozen refinement-4 judgment below retains its original score.
+Refinement 5 uses a family-led photographic sequence, a naturally wrapping enlarged-text hero and retained service row headings. The complete same-data replay passes 146 comparisons and eight affected-surface audits. [Refinement and original comparison](../../reviews/v08/manri-evolution-69/README.md). The frozen refinement-4 judgment below retains its original score.
 
 ## Earlier refinement 4
 
@@ -20,7 +22,7 @@ Refinement 4 introduced participant-aware package quotes, import feedback beside
 
 ## Use the site
 
-Browse six licensed images, filter by service, open a photograph, compare three plans and choose a direction for an inquiry. “用這個方向詢問” keeps the photograph, chooses its matching service and opens the draft. Fill as much as you know; all authored fields and reference choices are saved locally.
+Browse the licensed portfolio, filter by service, open a photograph, compare three plans and choose a direction for an inquiry. “用這個方向詢問” keeps the photograph, chooses its matching service and opens the draft. Fill as much as you know; all authored fields and reference choices are saved locally.
 
 The inquiry includes people, month, scheduling preference, location, intended use, a substantial free-form brief, name and contact preference. The existing draft menu downloads portable JSON and imports it on another device. The complete inquiry can also be copied as readable text. Import has Undo. Failed browser writes preserve the current form and offer a usable download.
 
@@ -42,7 +44,7 @@ The visual direction uses warm paper, Chinese serif display type, a large sunlit
 
 The first working version required five deliberate actions from a filtered photograph to an equivalent configured inquiry: open, collect, close, open the inquiry, choose Family. The final path takes two: open the photograph, then use its direction. The same photograph and service facts remain visible while writing. The initial version, candidates, actual native records and chronology are preserved under .artifacts/brand-first-40/.
 
-## Verified result
+## Original implementation verification
 
 34 main workflow checks and 13 neighboring-action checks pass. Six operated states report zero custom-audit findings and zero axe violations: desktop home, photo detail, desktop inquiry, phone inquiry, short-phone draft menu and 200% text inquiry. The browser recorded no page errors.
 
@@ -67,6 +69,6 @@ Earlier refinement: [MANRI v2](https://github.com/susuky/productive-ui/blob/main
 
 ## Offline reopening — refinement 3
 
-The canonical site now includes the verified refinement 3 service worker. After the first successful visit over localhost or HTTPS, the site, six photographs, fonts and credits reopen offline. Inquiry data continues to use the original native format and complete local fields.
+Refinement 3 introduced the verified service worker. After the first successful visit over localhost or HTTPS, the site, six photographs, fonts and credits reopen offline. Inquiry data continues to use the original native format and complete local fields.
 
 The original refinement 2 offline reload failure, complete browser-close/offline-reopen replay, 14-field native transfer and all before/after images remain in [refinement 50](../../reviews/v08/manri-refinement-50/README.md). Canonical integration repeats the actual offline navigation with the deployed directory scope; see [integration evidence](https://github.com/susuky/productive-ui/tree/main/evidence/v08/release-integration-49/manri).

@@ -1,0 +1,11 @@
+--- a/skills/productive-ui/references/frontend-engineering.md
++++ b/skills/productive-ui/references/frontend-engineering.md
+@@ -88,6 +88,8 @@
+ 
+ Switch list/detail to a single-pane route when both panes lose useful width. Preserve the selected ID and return position across that switch. Use flexible tracks and `min-width: 0` where long content would force overflow. Exercise long CJK titles, enlarged text, a short viewport, and the active software keyboard. Keep completion actions reachable in each layout. Test text enlargement separately from viewport resizing and whole-page zoom: a fixed-width select or fixed-height heading may fail only when its text grows. Preserve its full choice and action through intrinsic width, wrapping or an appropriate alternate layout.
+ 
++Size an embedded preview from the useful width of its own pane. In short or enlarged layouts, keep the primary completion action sticky and let estimates and status remain in normal flow; measure the unobstructed working height and actual scrolling needed to reach the next input. Use the existing pending-status action to review the changed business fields and their consequences, such as a revised price, and return focus when that review closes.
++
+ ## Optimize the delay the trace reveals
+ 
+ Record the slow interaction with realistic data. Separate input delay, handler work, rendering, and network wait using the browser performance tools. [INP guidance](https://web.dev/articles/optimize-inp) explains these phases. Remove or defer measured nonessential work; batch layout reads and writes when the trace shows forced layout. Add virtualization only for an observed list bottleneck, preserving selection, keyboard access, and search behavior.

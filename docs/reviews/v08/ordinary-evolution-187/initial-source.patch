@@ -1,0 +1,290 @@
+--- a/docs/studies/plain-brief-photography/refinement-18/app.js
++++ b/docs/studies/plain-brief-photography/refinement-19/app.js
+@@ -1,6 +1,6 @@
+ (() => {
+ 'use strict';
+-const KEY = 'manri.inquiry.v1';
++const KEY = 'manri.inquiry.v2';
+ const photos = [
+ {id:'tainan-alley',category:'family',title:'巷口的日常',description:'從熟悉的家門口出發，沿著有樹影的巷子慢慢走。把家人的步調、老屋與街坊的光，一起留在畫面裡。',mood:'台南街巷 · 自然光 · 日常步調',creator:'Sun Taro',source:'https://www.flickr.com/photos/sun_summer/17377483375/',alt:'台南老巷裡，長輩坐在門口，媽媽抱著孩子沿巷子走來',image:'assets/tainan-alley.jpg'},
+ {id:'family-breakfast',category:'family',title:'一起吃早餐',description:'把最熟悉的餐桌留進照片。一個擁抱、一段笑聲，平常的一天也能成為想一直記得的事。',mood:'家中光線 · 互動紀錄 · 家庭',creator:'Elina Fairytale',source:'https://www.pexels.com/photo/happy-mother-and-son-having-breakfast-at-home-3807560/',alt:'媽媽抱著孩子坐在家中餐桌旁，桌上有早餐與茶具'},
+@@ -16,12 +16,12 @@
+ const timingNames={flexible:'時間彈性',weekday:'平日較方便',weekend:'週末較方便',fixed:'指定日期'};
+ const locationNames={outdoor:'台南街巷／騎樓',home:'自己的家',workplace:'工作室／工作場域',studio:'租借攝影棚'};
+ const fields=['service','people','month','date','timing','location','purpose','notes','name','contact'];
+-const blank=()=>({schema:'manri-inquiry/v1',studio:{...window.MANRI_STUDIO},service:'',people:'',month:'',date:'',timing:'flexible',location:'',purpose:'',notes:'',name:'',contact:'',references:[],updatedAt:null,savedAt:null});
+-let draft=blank(),filter='all',activePhoto=null,photoOpener=null,dirty=false,storageError=false,toastTimer=null,composing=false,previousImport=null;
++const blank=()=>({schema:'manri-inquiry/v2',studio:{...window.MANRI_STUDIO},service:'',people:'',month:'',date:'',timing:'flexible',location:'',purpose:'',notes:'',name:'',contact:'',references:[],clientReferences:[],updatedAt:null,savedAt:null});
++let draft=blank(),filter='all',activePhoto=null,photoOpener=null,dirty=false,storageError=false,toastTimer=null,composing=false,previousImport=null,uploading=false;
+ const $=id=>document.getElementById(id);
+ const form=$('inquiry-form'),dialog=$('photo-dialog');
+ function cleanRecord(record){
+-  if(!record || record.schema!=='manri-inquiry/v1') throw new Error('請選擇慢日下載的 JSON 草稿。');
++  if(!record || !['manri-inquiry/v1','manri-inquiry/v2'].includes(record.schema)) throw new Error('請選擇慢日下載的 JSON 草稿。');
+   const d=blank();
+   if(record.studio){
+     const studio={...window.MANRI_STUDIO,...record.studio};
+@@ -33,12 +33,13 @@
+   if(!timingNames[d.timing])d.timing='flexible';
+   if(!locationNames[d.location])d.location='';
+   d.references=[...new Set((Array.isArray(record.references)?record.references:[]).filter(id=>photos.some(p=>p.id===id)))];
++  d.clientReferences=(Array.isArray(record.clientReferences)?record.clientReferences:[]).map(file=>({...file}));
+   d.updatedAt=typeof record.updatedAt==='string'?record.updatedAt:null;
+   d.savedAt=typeof record.savedAt==='string'?record.savedAt:null;
+   return d;
+ }
+-try{const stored=localStorage.getItem(KEY);if(stored)draft=cleanRecord(JSON.parse(stored));}catch(e){storageError=true;}
+-function hasContent(){return fields.some(k=>k!=='timing'&&draft[k])||draft.references.length>0;}
++try{const stored=localStorage.getItem(KEY)||localStorage.getItem('manri.inquiry.v1');if(stored)draft=cleanRecord(JSON.parse(stored));}catch(e){storageError=true;}
++function hasContent(){return fields.some(k=>k!=='timing'&&draft[k])||draft.references.length>0||draft.clientReferences.length>0;}
+ function timeString(date){return new Date(date).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false});}
+ function save({manual=false,edited=true,quiet=false}={}){
+  const now=new Date().toISOString();
+@@ -108,7 +109,8 @@
+  const choose=event.target.closest('[data-choose-service]');
+  if(choose){const edited=draft.service!==choose.dataset.chooseService;draft.service=choose.dataset.chooseService;save({edited});populateForm();renderSummary();location.hash='inquiry';return;}
+ });
+-function viewerPhotos(){return photoOpener?.closest('.hero')?photos:filteredPhotos();}
++function clientPhoto(id){return draft.clientReferences.find(file=>file.id===id);}
++function viewerPhotos(){return clientPhoto(activePhoto)?draft.clientReferences:(photoOpener?.closest('.hero')?photos:filteredPhotos());}
+ function openPhoto(id,opener){
+  activePhoto=id;photoOpener=opener;renderPhoto();
+  if(!dialog.open){dialog.showModal();document.body.classList.add('dialog-open');}
+@@ -116,6 +118,21 @@
+ }
+ function updatePhotoSave(){const yes=draft.references.includes(activePhoto);$('save-photo').textContent=yes?'♥ 已收藏 · 點此移除':'♡ 收藏這個拍攝方向';$('save-photo').setAttribute('aria-pressed',String(yes));}
+ function renderPhoto(){
++ const file=clientPhoto(activePhoto);
++ if(file){
++  $('detail-image').src=file.dataUrl;$('detail-image').alt=file.name;
++  $('photo-category').textContent='自備參考照片';$('photo-title').textContent=file.name;
++  $('photo-description').textContent=file.width+' × '+file.height+' px · '+file.size.toLocaleString()+' bytes';
++  $('photo-mood').textContent=(file.type||'未標示格式')+' · '+new Date(file.lastModified).toLocaleDateString('zh-TW');
++  $('use-photo').firstElementChild.textContent='下載原檔';$('use-photo').lastElementChild.textContent='↓';
++  $('save-photo').textContent='移除這張參考照片';$('save-photo').removeAttribute('aria-pressed');
++  $('photo-feedback').textContent='';
++  const i=draft.clientReferences.findIndex(p=>p.id===file.id);
++  $('photo-position').textContent=String(i+1).padStart(2,'0')+' / '+String(draft.clientReferences.length).padStart(2,'0');
++  $('previous-photo').disabled=i===0;$('next-photo').disabled=i===draft.clientReferences.length-1;
++  return;
++ }
++ $('use-photo').firstElementChild.textContent='用這個方向詢問';$('use-photo').lastElementChild.textContent='↗';
+  const p=photos.find(v=>v.id===activePhoto);if(!p)return;
+  $('detail-image').src=photoSource(p);$('detail-image').alt=p.alt;
+  $('photo-category').textContent=categoryNames[p.category];$('photo-title').textContent=p.title;$('photo-description').textContent=p.description;$('photo-mood').textContent=p.mood;
+@@ -125,8 +142,9 @@
+  $('previous-photo').disabled=idx<=0;$('next-photo').disabled=idx<0||idx>=list.length-1;
+  updatePhotoSave();
+ }
+-$('save-photo').addEventListener('click',()=>togglePhoto(activePhoto));
++$('save-photo').addEventListener('click',()=>clientPhoto(activePhoto)?removeClientPhoto(activePhoto):togglePhoto(activePhoto));
+ $('use-photo').addEventListener('click',()=>{
++ const file=clientPhoto(activePhoto);if(file){downloadOriginal(file);return;}
+  const p=photos.find(v=>v.id===activePhoto);
+  const edited=!draft.references.includes(p.id)||draft.service!==p.category;
+  if(!draft.references.includes(p.id))draft.references.push(p.id);
+@@ -140,7 +158,7 @@
+ document.addEventListener('click',e=>{if(!$('draft-menu').contains(e.target))$('draft-menu').open=false;});
+ $('close-photo').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+-dialog.addEventListener('close',()=>{document.body.classList.remove('dialog-open');if(photoOpener?.isConnected)photoOpener.focus();else{const replacement=document.querySelector('#gallery [data-open-photo="'+activePhoto+'"]');(replacement||document.querySelector('[data-filter="'+filter+'"]')).focus();}});
++dialog.addEventListener('close',()=>{document.body.classList.remove('dialog-open');if(photoOpener?.isConnected)photoOpener.focus();else if(photoOpener?.dataset.clientReference){$('add-reference-images').focus();}else{const replacement=document.querySelector('#gallery [data-open-photo="'+activePhoto+'"]');(replacement||document.querySelector('[data-filter="'+filter+'"]')).focus();}});
+ function changePhoto(delta){const list=viewerPhotos();const i=list.findIndex(p=>p.id===activePhoto);if(list[i+delta]){activePhoto=list[i+delta].id;renderPhoto();const button=$(delta<0?'previous-photo':'next-photo');if(button.disabled)$(delta<0?'next-photo':'previous-photo').focus();}}
+ $('previous-photo').addEventListener('click',()=>changePhoto(-1));$('next-photo').addEventListener('click',()=>changePhoto(1));
+ dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();changePhoto(-1);}if(e.key==='ArrowRight'){e.preventDefault();changePhoto(1);}});
+@@ -148,9 +166,63 @@
+ function populateForm(){fields.forEach(k=>{$(k).value=draft[k];});syncTiming();renderSelected();setSaveStatus();}
+ function renderSelected(){
+  const host=$('selected-refs');host.replaceChildren();
+- if(!draft.references.length)return;
+- const label=document.createElement('p');label.className='ref-label';label.textContent='已收藏的拍攝方向 · '+draft.references.length+' 張';host.append(label);
+- draft.references.forEach(id=>{const p=photos.find(p=>p.id===id),box=document.createElement('div');box.className='ref-item';const img=document.createElement('img');img.src=photoSource(p);img.alt=p.title;const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','移除參考照片：'+p.title);remove.addEventListener('click',()=>{draft.references=draft.references.filter(x=>x!==id);save();renderSelected();renderGallery();renderSummary();$('notes').focus();});box.append(img,remove);host.append(box);});
++ const heading=document.createElement('div');heading.className='ref-label refs-heading';
++ const label=document.createElement('span');label.textContent='參考照片';
++ const add=document.createElement('button');add.type='button';add.id='add-reference-images';add.className='text-button';add.textContent=uploading?'加入中…':'加入照片';add.disabled=uploading;
++ add.addEventListener('click',()=>$('reference-images').click());heading.append(label,add);host.append(heading);
++ $('save-draft').disabled=uploading;
++ function thumbnail(id,src,alt,removeAction,client=false){
++  const box=document.createElement('div');box.className='ref-item';box.dataset.referenceId=id;
++  const open=document.createElement('button');open.type='button';open.className='ref-open';open.dataset.openPhoto=id;open.setAttribute('aria-label','預覽參考照片：'+alt);
++  if(client)open.dataset.clientReference=id;
++  const img=document.createElement('img');img.src=src;img.alt=alt;open.append(img);
++  const remove=document.createElement('button');remove.type='button';remove.className='ref-remove';remove.textContent='×';remove.setAttribute('aria-label','移除參考照片：'+alt);remove.addEventListener('click',removeAction);
++  box.append(open,remove);host.append(box);
++ }
++ draft.references.forEach(id=>{
++  const p=photos.find(p=>p.id===id);
++  thumbnail(id,photoSource(p),p.title,()=>{draft.references=draft.references.filter(x=>x!==id);save();renderSelected();renderGallery();renderSummary();$('add-reference-images').focus();});
++ });
++ draft.clientReferences.forEach(file=>thumbnail(file.id,file.dataUrl,file.name,()=>removeClientPhoto(file.id),true));
++}
++function readReference(file){
++ return new Promise((resolve,reject)=>{
++  const reader=new FileReader();
++  reader.onerror=()=>reject(new Error(file.name));
++  reader.onload=()=>{
++   const image=new Image();
++   image.onerror=()=>reject(new Error(file.name));
++   image.onload=()=>resolve({id:'client-'+crypto.randomUUID(),name:file.name,type:file.type,size:file.size,lastModified:file.lastModified,width:image.naturalWidth,height:image.naturalHeight,dataUrl:reader.result});
++   image.src=reader.result;
++  };
++  reader.readAsDataURL(file);
++ });
++}
++$('reference-images').addEventListener('change',async event=>{
++ const files=Array.from(event.target.files);if(!files.length)return;
++ uploading=true;renderSelected();
++ try{
++  const added=await Promise.all(files.map(readReference));
++  draft.clientReferences.push(...added);
++  const ok=save();renderSummary();
++  toast(ok?'已加入 '+added.length+' 張參考照片':'照片保留在本頁；請下載草稿保存原檔。');
++ }catch(error){toast('無法讀取照片：'+error.message);}
++ finally{uploading=false;event.target.value='';renderSelected();}
++});
++function removeClientPhoto(id){
++ const i=draft.clientReferences.findIndex(file=>file.id===id),wasOpen=dialog.open&&activePhoto===id;
++ draft.clientReferences=draft.clientReferences.filter(file=>file.id!==id);save();renderSelected();renderSummary();
++ if(wasOpen){
++  if(draft.clientReferences.length){activePhoto=draft.clientReferences[Math.min(i,draft.clientReferences.length-1)].id;renderPhoto();$('close-photo').focus();}
++  else dialog.close();
++ }else $('add-reference-images').focus();
++}
++function downloadOriginal(file){
++ const a=document.createElement('a');a.href=file.dataUrl;a.download=file.name;document.body.append(a);a.click();a.remove();
++ $('photo-feedback').textContent='已下載原檔：'+file.name;
++}
++function clientReferenceText(){
++ return draft.clientReferences.map((file,i)=>(i+1)+'. '+file.name+'\n   ID: '+file.id+'\n   '+(file.type||'未標示格式')+' · '+file.size+' bytes · '+file.width+' × '+file.height+' px\n   原檔日期：'+new Date(file.lastModified).toISOString()+'（'+file.lastModified+' ms）').join('\n');
+ }
+ function serviceQuote(service){
+  if(!service)return '待討論';
+@@ -163,7 +235,7 @@
+  const selected=draft.references.map(id=>photos.find(p=>p.id===id)).map((p,i)=>(i+1)+'. '+p.title+'（'+categoryNames[p.category]+' / '+p.id+'）\n   概念影像・攝影 '+p.creator+'\n   '+p.source).join('\n')||'尚未選擇';
+  const clothes={portrait:'1 套',family:'1–2 套',brand:'2–3 套'};
+  const usage=draft.service==='brand'?'自有品牌網站與社群':'個人使用';
+- return ['慢日攝影｜詢問草稿','收件工作室：'+draft.studio.name+(draft.studio.demo?'（示範工作室）':''),'收件信箱：'+draft.studio.email,'姓名：'+(draft.name||'待填'),'聯絡方式：'+(draft.contact||'待填'),'方案：'+(s?s.name+' / '+serviceQuote(s)+' / '+s.minutes+' 分鐘 / '+s.images+' 張精修':'一起討論'),'方案人數／服裝：'+(s?s.people+' / '+clothes[draft.service]:'待討論'),'方案使用範圍：'+(s?usage:'待討論'),'拍攝人數：'+(draft.people?draft.people+' 人':'待討論'),'希望月份：'+(draft.month||'未指定'),'指定日期：'+(draft.date||'未指定'),'時間安排：'+timingNames[draft.timing],'地點：'+(locationNames[draft.location]||'一起討論'),'照片用途：'+(draft.purpose||'待討論'),'拍攝方向（依收藏順序）：\n'+selected,'想法與需求：\n'+(draft.notes||'待補充'),'','方案皆含拍攝前討論、台南市區一處場景與照片色調調整；選片後 14 個工作天交付。妝髮、付費場地、加購照片及廣告投放用途，另列需求討論。','','慢日為概念品牌；參考影像為授權概念選輯。此文件為詢問草稿。'].join('\n');
++ return ['慢日攝影｜詢問草稿','收件工作室：'+draft.studio.name+(draft.studio.demo?'（示範工作室）':''),'收件信箱：'+draft.studio.email,'姓名：'+(draft.name||'待填'),'聯絡方式：'+(draft.contact||'待填'),'方案：'+(s?s.name+' / '+serviceQuote(s)+' / '+s.minutes+' 分鐘 / '+s.images+' 張精修':'一起討論'),'方案人數／服裝：'+(s?s.people+' / '+clothes[draft.service]:'待討論'),'方案使用範圍：'+(s?usage:'待討論'),'拍攝人數：'+(draft.people?draft.people+' 人':'待討論'),'希望月份：'+(draft.month||'未指定'),'指定日期：'+(draft.date||'未指定'),'時間安排：'+timingNames[draft.timing],'地點：'+(locationNames[draft.location]||'一起討論'),'照片用途：'+(draft.purpose||'待討論'),'拍攝方向（依收藏順序）：\n'+selected,...(draft.clientReferences.length?['自備參考照片（依加入順序）：\n'+clientReferenceText()]:[]),'想法與需求：\n'+(draft.notes||'待補充'),'','方案皆含拍攝前討論、台南市區一處場景與照片色調調整；選片後 14 個工作天交付。妝髮、付費場地、加購照片及廣告投放用途，另列需求討論。','','慢日為概念品牌；參考影像為授權概念選輯。此文件為詢問草稿。'].join('\n');
+ }
+ function summaryLine(label,value){const row=document.createElement('div');row.className='summary-line';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=value;row.append(l,v);return row;}
+ function renderSummary(){
+@@ -173,7 +245,7 @@
+  if(first){
+   const image=document.createElement('img');image.src=photoSource(first);image.alt=first.alt;const caption=document.createElement('p');caption.textContent=first.title+' / '+categoryNames[first.category];visual.append(image,caption);
+  }
+- const host=$('summary');host.replaceChildren(summaryLine('拍攝方案',s?s.name:'一起討論'),summaryLine('方案費用',serviceQuote(s)),summaryLine('時間 / 精修',s?s.minutes+' 分鐘 / '+s.images+' 張':'選擇方案後顯示'),summaryLine('拍攝人數',draft.people?draft.people+' 人':'待討論'),summaryLine(draft.timing==='fixed'?'指定日期':'希望月份',draft.timing==='fixed'?(draft.date||'待填日期'):(draft.month||'時間彈性')),summaryLine('收藏方向',draft.references.length+' 張'));
++ const host=$('summary');host.replaceChildren(summaryLine('拍攝方案',s?s.name:'一起討論'),summaryLine('方案費用',serviceQuote(s)),summaryLine('時間 / 精修',s?s.minutes+' 分鐘 / '+s.images+' 張':'選擇方案後顯示'),summaryLine('拍攝人數',draft.people?draft.people+' 人':'待討論'),summaryLine(draft.timing==='fixed'?'指定日期':'希望月份',draft.timing==='fixed'?(draft.date||'待填日期'):(draft.month||'時間彈性')),summaryLine('參考照片',draft.references.length+' 個方向'+(draft.clientReferences.length?' · '+draft.clientReferences.length+' 張原圖':'')));
+  const note=document.createElement('p');note.className='summary-note';note.textContent=draft.purpose||'想把照片用在哪裡？把用途寫下來，更容易決定適合的畫面。';host.append(note);
+  $('inquiry-text').value=inquiryText();
+ }
+@@ -209,7 +281,7 @@
+  const file=event.target.files[0];if(!file)return;
+  try{
+   const imported=cleanRecord(JSON.parse(await file.text()));
+-  previousImport={...draft,references:[...draft.references]};draft=imported;
++  previousImport={...draft,references:[...draft.references],clientReferences:[...draft.clientReferences]};draft=imported;
+   const ok=save({edited:false});populateForm();renderGallery();renderSummary();
+   const status=draftFeedback(ok?'已匯入草稿。 ':'草稿已載入本頁，請下載保留。 ',!ok);
+   const undo=document.createElement('button');undo.type='button';undo.className='text-button';undo.textContent='復原匯入';
+@@ -245,10 +317,11 @@
+ function base64Lines(text){return utf8Base64(text).match(/.{1,76}/g).join('\r\n');}
+ function emailDraft(){
+  const boundary='manri-inquiry-draft';
+- return ['To: '+draft.studio.email,'Subject: =?UTF-8?B?'+utf8Base64(inquirySubject())+'?=','X-Unsent: 1','MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+boundary+'"','','--'+boundary,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',base64Lines(inquiryText()),'--'+boundary,'Content-Type: application/json; charset=UTF-8','Content-Disposition: attachment; filename="manri-inquiry.json"','Content-Transfer-Encoding: base64','',base64Lines(JSON.stringify(draft,null,2)),'--'+boundary+'--',''].join('\r\n');
++ const originals=draft.clientReferences.flatMap(file=>['--'+boundary,'Content-Type: '+(file.type||'application/octet-stream'),'Content-Disposition: attachment; filename*=UTF-8\'\''+encodeURIComponent(file.name).replace(/'/g,'%27'),'Content-ID: <'+file.id+'@manri>','Content-Transfer-Encoding: base64','',file.dataUrl.slice(file.dataUrl.indexOf(',')+1).match(/.{1,76}/g).join('\r\n')]);
++ return ['To: '+draft.studio.email,'Subject: =?UTF-8?B?'+utf8Base64(inquirySubject())+'?=','X-Unsent: 1','MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+boundary+'"','','--'+boundary,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',base64Lines(inquiryText()),'--'+boundary,'Content-Type: application/json; charset=UTF-8','Content-Disposition: attachment; filename="manri-inquiry.json"','Content-Transfer-Encoding: base64','',base64Lines(JSON.stringify(draft,null,2)),...originals,'--'+boundary+'--',''].join('\r\n');
+ }
+ $('open-handoff').addEventListener('click',()=>{
+- save({edited:false});handoffStatus('');$('share-inquiry').hidden=typeof navigator.share!=='function';
++ save({edited:false});handoffStatus('');$('email-inquiry').firstChild.textContent=draft.clientReferences.length?'開啟文字郵件 ':'開啟郵件程式 ';document.querySelector('.handoff-hint').textContent=draft.clientReferences.length?'郵件檔含完整詢問與 '+draft.clientReferences.length+' 張原圖。':'在郵件程式確認詢問內容後送出。';$('share-inquiry').hidden=typeof navigator.share!=='function';
+  $('recipient-name').textContent=draft.studio.name+(draft.studio.demo?' · 示範工作室':'');recipient.textContent=draft.studio.email;
+  handoffDialog.showModal();document.body.classList.add('dialog-open');$('download-email').focus({preventScroll:true});
+ });
+@@ -264,7 +337,7 @@
+ });
+ $('download-email').addEventListener('click',()=>{
+  downloadFile(emailDraft(),'message/rfc822',archiveFilename('eml'));
+- handoffStatus('已下載完整郵件草稿，內含詢問文字與原生 JSON 附件。可用郵件程式開啟後送出。');
++ handoffStatus('已下載完整郵件草稿，內含詢問文字、原生 JSON 附件'+(draft.clientReferences.length?'與 '+draft.clientReferences.length+' 張原圖':'')+'。');
+ });
+ $('share-inquiry').addEventListener('click',async()=>{
+  if(sharing||typeof navigator.share!=='function')return;
+--- a/docs/studies/plain-brief-photography/refinement-18/index.html
++++ b/docs/studies/plain-brief-photography/refinement-19/index.html
+@@ -6,7 +6,7 @@
+ <title>慢日攝影網站範例 — Productive UI</title>
+ <meta name="description" content="由 Productive UI 製作的可操作攝影網站範例：瀏覽拍攝方向、比較完整方案、選擇參考照片，編輯、保存並交付拍攝詢問。">
+ <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+-<link rel="stylesheet" href="../style.css?v=refinement6b"><script src="owner-config.js" defer></script><script src="app.js?v=156" defer></script><script src="offline.js" defer></script>
++<link rel="stylesheet" href="../style.css?v=refinement6b"><script src="owner-config.js" defer></script><script src="app.js?v=187" defer></script><script src="offline.js" defer></script>
+ 
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/studies/plain-brief-photography/">
+ <meta name="robots" content="index,follow,max-image-preview:large">
+@@ -23,7 +23,7 @@
+ <meta name="twitter:image" content="https://susuky.github.io/productive-ui/assets/social.png">
+ <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://susuky.github.io/productive-ui/studies/plain-brief-photography/#example", "name": "慢日攝影網站範例 — Productive UI", "description": "由 Productive UI 製作的可操作攝影網站範例：瀏覽拍攝方向、比較完整方案、選擇參考照片，編輯、保存並交付拍攝詢問。", "url": "https://susuky.github.io/productive-ui/studies/plain-brief-photography/", "isPartOf": {"@type": "WebSite", "name": "Productive UI", "url": "https://susuky.github.io/productive-ui/"}}</script>
+ 
+-<link rel="stylesheet" href="evolution.css?v=156">
++<link rel="stylesheet" href="evolution.css?v=187">
+ </head>
+ <body>
+ <a class="skip-link" href="#main">跳至內容</a>
+@@ -37,8 +37,8 @@
+ <div id="home-view">
+ <section class="hero" aria-labelledby="hero-title">
+ <div class="hero-copy"><p class="eyebrow">台南｜街巷・家・工作桌</p><h1 id="hero-title"><span class="hero-line">把日子，</span><span class="hero-line">留在<span class="place-name">台南。</span></span></h1><p class="hero-description">人像、家庭、個人品牌。<br>從騎樓的光，走到熟悉的工作桌。</p><a class="button primary" href="#work">看作品選輯 <span aria-hidden="true">↗</span></a>
+-<div class="hero-aside"><img src="../assets/tainan-shennong.jpg" width="1280" height="853" alt="早晨的台南神農街，老屋、盆栽與手繪燈籠沿著街道排列"><div><p>從熟悉的巷口，<br>走回自己的日常。</p><span class="script" lang="en">Just as you are.</span></div></div></div>
+-<figure class="hero-photo"><button class="image-opener" type="button" data-open-photo="brand-studio" aria-label="查看拍攝方向：你正在做的事"><img src="../assets/brand-studio.jpg" width="1400" height="933" alt="陶藝創作者坐在擺滿陶器的工作室中" fetchpriority="high"><span class="photo-open" aria-hidden="true">↗</span></button><figcaption>你正在做的事 · 個人品牌</figcaption></figure>
++<div class="hero-aside"><img src="../assets/tainan-shennong.jpg" width="1280" height="853" alt="早晨的台南神農街，老屋、盆栽與手繪燈籠沿著街道排列"><img class="hero-person" src="../assets/brand-studio.jpg" width="1400" height="933" alt="陶藝創作者坐在擺滿陶器的工作室中"><div><p>從熟悉的巷口，<br>走回自己的日常。</p><span class="script" lang="en">Just as you are.</span></div></div></div>
++<figure class="hero-photo"><button class="image-opener" type="button" data-open-photo="tainan-alley" aria-label="查看拍攝方向：巷口的日常"><img src="../assets/tainan-alley.jpg" width="960" height="1280" alt="台南老巷裡，長輩坐在門口，媽媽抱著孩子沿巷子走來" fetchpriority="high"><span class="photo-open" aria-hidden="true">↗</span></button><figcaption>巷口的日常 · 家庭</figcaption></figure>
+ </section>
+ 
+ <section class="section works" id="work" aria-labelledby="work-title">
+@@ -70,7 +70,7 @@
+ <div class="inquiry-heading"><a class="inquiry-back" href="#work" aria-label="回作品選輯">←</a><h1 id="inquiry-title" tabindex="-1">拍攝詢問</h1><div class="inquiry-actions"><button type="submit" form="inquiry-form" id="save-draft" class="button secondary" aria-label="儲存草稿" aria-describedby="save-status" title="儲存草稿"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3h1ZM7 3v6h10V3M7 21v-8h10v8"/></svg><span class="save-label">儲存</span></button><button id="open-handoff" class="button primary" type="button" aria-label="寄送詢問">寄送<span class="send-context">詢問</span></button></div><details class="draft-menu" id="draft-menu"><summary aria-label="移轉草稿" title="移轉草稿"><span>移轉</span></summary><div class="draft-tools"><button type="button" id="download-draft" class="text-button">下載草稿 ↓</button><button type="button" id="import-button" class="text-button">匯入草稿 ↑</button><input type="file" id="import-draft" accept=".json,application/json" hidden><p id="export-status" role="status" aria-live="polite" aria-atomic="true"></p><p id="save-status" role="status" aria-live="polite">尚未開始填寫</p></div></details></div>
+ <div class="inquiry-layout"><form id="inquiry-form" autocomplete="on">
+ <fieldset><legend><span>01</span> 想怎麼拍</legend><div class="form-grid"><label>拍攝方案<select name="service" id="service"><option value="">先一起討論</option><option value="portrait">個人人像</option><option value="family">家庭日常</option><option value="brand">個人品牌</option></select></label><label>拍攝人數<input id="people" name="people" type="number" min="1" max="30" inputmode="numeric" placeholder="例如：3"></label><label id="month-field">希望月份<input id="month" name="month" type="month"></label><label id="date-field" hidden>指定日期<input id="date" name="date" type="date"></label><label>時間安排<select name="timing" id="timing"><option value="flexible">時間彈性</option><option value="weekday">平日較方便</option><option value="weekend">週末較方便</option><option value="fixed">指定日期</option></select></label><label class="span-two">拍攝地點<select name="location" id="location"><option value="">想一起討論</option><option value="outdoor">台南街巷／騎樓</option><option value="home">自己的家</option><option value="workplace">工作場域</option><option value="studio">租借攝影棚</option></select></label><label class="span-two">照片用途<textarea id="purpose" name="purpose" rows="2" placeholder="例如：紀念一家三口、更新品牌網站"></textarea></label></div></fieldset>
+-<fieldset><legend><span>02</span> 想留下的細節</legend><label>拍攝想法與需求<textarea id="notes" name="notes" rows="6" placeholder="喜歡的氛圍、想一起入鏡的人、需要協助的地方……"></textarea></label><div id="selected-refs" class="selected-refs"></div></fieldset>
++<fieldset><legend><span>02</span> 想留下的細節</legend><label>拍攝想法與需求<textarea id="notes" name="notes" rows="6" placeholder="喜歡的氛圍、想一起入鏡的人、需要協助的地方……"></textarea></label><div id="selected-refs" class="selected-refs"></div><input type="file" id="reference-images" accept="image/*" multiple hidden></fieldset>
+ <fieldset><legend><span>03</span> 怎麼稱呼你</legend><div class="form-grid"><label>你的名字<input name="name" id="name" autocomplete="name" placeholder="希望我們怎麼叫你"></label><label>聯絡方式<input name="contact" id="contact" autocomplete="email" placeholder="Email 或 LINE ID"></label></div></fieldset>
+ 
+ 
+--- a/docs/studies/plain-brief-photography/refinement-18/evolution.css
++++ b/docs/studies/plain-brief-photography/refinement-19/evolution.css
+@@ -200,3 +200,26 @@
+  .works .section-heading{margin-bottom:16px}
+  .works .gallery-toolbar{padding-bottom:16px}
+ }
++
++/* Refinement 19: the local family scene leads; the maker portrait remains beside the street. */
++.hero .hero-photo img{object-position:50% 78%}
++.hero-aside{gap:14px}
++.hero-aside>img{width:112px;flex:0 1 112px;min-width:0}
++.hero-aside>.hero-person{width:80px;flex:0 0 80px;aspect-ratio:4/5;object-fit:cover;object-position:20% 50%}
++.hero-aside>div{min-width:0}
++.hero-aside .script{white-space:normal}
++
++/* Labels stay whole; values use the next line when enlarged text needs it. */
++.summary-line{flex-wrap:wrap;gap:.3em 1em;align-items:baseline}
++.summary-line>span{flex:0 0 auto;white-space:nowrap}
++.summary-line>strong{flex:1 1 10em;min-width:0;text-wrap:pretty}
++
++/* Native originals share the existing reference-photo heading and viewer. */
++.refs-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0}
++.refs-heading .text-button{font:inherit;padding:6px 8px;min-height:44px;white-space:nowrap}
++.selected-refs{gap:12px}
++.selected-refs .ref-item{padding:10px 10px 0 0}
++.selected-refs .ref-open{position:static;padding:0;border:0;background:none;width:74px;height:88px;min-width:44px;min-height:44px;display:block}
++.selected-refs .ref-open img{width:74px;height:88px;object-fit:cover}
++.selected-refs .ref-remove{position:absolute;top:0;right:0;min-width:44px;min-height:44px}
++#photo-title{overflow-wrap:anywhere}
+--- a/docs/studies/plain-brief-photography/refinement-18/sw.js
++++ b/docs/studies/plain-brief-photography/refinement-19/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='manri-refinement-18-v1';
+-const FILES=["owner-config.js", "./", "index.html", "credits.html", "app.js?v=156", "offline.js", "evolution.css?v=156", "../style.css?v=refinement6b", "../assets/tainan-alley.jpg", "../assets/tainan-shennong.jpg", "../assets/ATTRIBUTION.json", "../assets/TAINAN-SOURCES.json", "../assets/favicon.svg", "../assets/portrait-sun.jpg", "../assets/portrait-smile.jpg", "../assets/family-breakfast.jpg", "../assets/family-kitchen.jpg", "../assets/brand-hands.jpg", "../assets/brand-studio.jpg", "../assets/noto-serif-tc-display.woff2", "../assets/cormorant-normal.woff2", "../assets/cormorant-italic.woff2", "../assets/OFL-NotoSerifTC.txt", "../assets/OFL-CormorantGaramond.txt"];
++const CACHE='manri-refinement-19-v1';
++const FILES=["owner-config.js", "./", "index.html", "credits.html", "app.js?v=187", "offline.js", "evolution.css?v=187", "../style.css?v=refinement6b", "../assets/tainan-alley.jpg", "../assets/tainan-shennong.jpg", "../assets/ATTRIBUTION.json", "../assets/TAINAN-SOURCES.json", "../assets/favicon.svg", "../assets/portrait-sun.jpg", "../assets/portrait-smile.jpg", "../assets/family-breakfast.jpg", "../assets/family-kitchen.jpg", "../assets/brand-hands.jpg", "../assets/brand-studio.jpg", "../assets/noto-serif-tc-display.woff2", "../assets/cormorant-normal.woff2", "../assets/cormorant-italic.woff2", "../assets/OFL-NotoSerifTC.txt", "../assets/OFL-CormorantGaramond.txt"];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(caches.open(CACHE).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)));});

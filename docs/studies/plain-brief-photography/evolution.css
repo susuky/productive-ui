@@ -200,3 +200,29 @@
  .works .section-heading{margin-bottom:16px}
  .works .gallery-toolbar{padding-bottom:16px}
 }
+
+/* Refinement 19: the local family scene leads; the maker portrait remains beside the street. */
+.hero .hero-photo img{object-position:50% 78%}
+.hero-aside{gap:14px}
+.hero-aside>img{width:112px;flex:0 1 112px;min-width:0}
+.hero-aside>.hero-person{width:80px;flex:0 0 80px;aspect-ratio:4/5;object-fit:cover;object-position:20% 50%}
+.hero-aside>div{min-width:0}
+.hero-aside .script{white-space:normal}
+
+/* Labels stay whole; values use the next line when enlarged text needs it. */
+.summary-line{flex-wrap:wrap;gap:.3em 1em;align-items:baseline}
+.summary-line>span{flex:0 0 auto;white-space:nowrap}
+.summary-line>strong{flex:1 1 auto;min-width:0;text-wrap:pretty}
+
+/* Native originals share the existing reference-photo heading and viewer. */
+.refs-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0}
+.refs-heading .text-button{font:inherit;padding:6px 8px;min-height:44px;white-space:nowrap}
+.selected-refs{gap:12px}
+.selected-refs .ref-item{padding:10px 10px 0 0}
+.selected-refs .ref-open{position:static;padding:0;border:0;background:none;width:74px;height:88px;min-width:44px;min-height:44px;display:block}
+.selected-refs .ref-open img{width:74px;height:88px;object-fit:cover}
+.selected-refs .ref-remove{position:absolute;top:0;right:0;min-width:44px;min-height:44px}
+#photo-title{overflow-wrap:anywhere}
+
+/* Native focus keeps the complete field below the sticky inquiry controls. */
+#inquiry-form :is(input,select,textarea){scroll-margin-block:7rem 1rem}
