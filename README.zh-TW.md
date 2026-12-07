@@ -36,7 +36,7 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 | [慢日 MANRI](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) | 探索攝影服務，帶著自己的參考圖片準備詢問內容。 | [原始需求與兩個視覺方向](docs/reviews/v08/brand-first-40/README.md) · [最新改動](docs/reviews/v08/ordinary-evolution-206/index.md) |
 | [頁邊書店](https://susuky.github.io/productive-ui/studies/plain-brief-bookshop/refinement-17/) | 找一本書、預約到店取書，再接著完成第二筆預約。 | [前後對比與可攜離線版本](docs/reviews/v08/ordinary-evolution-206/index.md) |
 | [Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | 在對話與完整文件間接續工作，保存或移轉整個工作區。 | [最新操作改善](docs/reviews/v08/ordinary-evolution-206/index.md) |
-| [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/refinement-4/) | 使用自己的原稿，選印刷細節，在手機上準備完整生產報價。 | [最新前後對比](docs/reviews/v08/ordinary-evolution-206/index.md) |
+| [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/) | 使用自己的原稿，選印刷細節，在手機上準備完整生產報價。 | [最新前後對比](docs/reviews/v08/ordinary-evolution-206/index.md) |
 
 [完整作品集](https://susuky.github.io/productive-ui/work/)另有影展、志工排班、專案發布工具、圖片編輯器與日用產品改造。
 
