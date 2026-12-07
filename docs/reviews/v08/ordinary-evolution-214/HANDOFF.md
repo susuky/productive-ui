@@ -14,7 +14,7 @@ This is the builder's integration handoff. The [independent 211 seal](../ordinar
 | --- | --- |
 | Unified source patch | [source.patch](source.patch) |
 | Complete path, byte-size, and baseline manifest | [source-manifest.json](source-manifest.json) |
-| Complete changed files, with canonical directory structure | `docs/reviews/v08/ordinary-evolution-214/source/` |
+| Complete changed files, with canonical directory structure | `evidence/v08/ordinary-evolution-214/source/` |
 | Full runnable selected tree | `.artifacts/ordinary-evolution-214/after/` |
 | Frozen starting tree | `.artifacts/ordinary-evolution-214/before/` |
 | Implemented second compositions | `.artifacts/ordinary-evolution-214/alternative-b/` |

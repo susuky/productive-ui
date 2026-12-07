@@ -1,6 +1,6 @@
 import difflib,subprocess
 selected_root=ART/'after';baseline_root=ART/'before'
-source_out=DOC/'source';source_out.mkdir(exist_ok=True)
+source_out=EV/'source';source_out.mkdir(exist_ok=True)
 changed=[];patch_parts=[];syntax=[]
 for product,relative in paths.items():
  before_root=baseline_root/relative;after_root=selected_root/relative
@@ -14,7 +14,8 @@ for product,relative in paths.items():
   changed.append(item)
   if after.exists():
    target=source_out/target_relative;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(right)
-  patch_parts.extend(difflib.unified_diff(left.decode().splitlines(keepends=True),right.decode().splitlines(keepends=True),fromfile='a/'+target_relative if before.exists()else'/dev/null',tofile='b/'+target_relative if after.exists()else'/dev/null'))
+  for line in difflib.unified_diff(left.decode().splitlines(keepends=True),right.decode().splitlines(keepends=True),fromfile='a/'+target_relative if before.exists()else'/dev/null',tofile='b/'+target_relative if after.exists()else'/dev/null'):
+   patch_parts.append(line if line.endswith('\n') else line+'\n\\ No newline at end of file\n')
   if after.exists() and after.suffix=='.js':
    result=subprocess.run(['node','--check',str(after)],capture_output=True,text=True)
    syntax.append({'path':target_relative,'exitCode':result.returncode,'output':result.stdout+result.stderr})
