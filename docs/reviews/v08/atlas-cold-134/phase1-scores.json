@@ -1,0 +1,70 @@
+{
+  "reviewId": "atlas-cold-134",
+  "phase": "Phase 1 UI-only",
+  "sealed": true,
+  "rubric": "docs/reviews/v08/atlas-cold-134/preregistration.md",
+  "report": "docs/reviews/v08/atlas-cold-134/phase1-sealed.md",
+  "total": 93,
+  "maximum": 100,
+  "dimensions": [
+    {
+      "dimension": "First use and finding work",
+      "maximum": 12,
+      "score": 12
+    },
+    {
+      "dimension": "Training entry and completion",
+      "maximum": 23,
+      "score": 23
+    },
+    {
+      "dimension": "Narrative and keyboard editing",
+      "maximum": 15,
+      "score": 15
+    },
+    {
+      "dimension": "Durability, offline and transfer",
+      "maximum": 22,
+      "score": 15
+    },
+    {
+      "dimension": "Daily return, relations and reuse",
+      "maximum": 13,
+      "score": 13
+    },
+    {
+      "dimension": "Responsive layout and text access",
+      "maximum": 15,
+      "score": 15
+    }
+  ],
+  "findings": [
+    {
+      "id": "A134-01",
+      "severity": "S3",
+      "deduction": 7,
+      "dimension": "Durability, offline and transfer",
+      "outcome": "Complete native backup cannot be downloaded offline after saved offline edits; clean reload reproduces sync/conflict gate with zero downloads. Native CSV succeeds but excludes full notes, RPE, IDs and relations.",
+      "initialEvidence": "evidence/v08/atlas-cold-134/46-offline-native-backup-initial-failure.json",
+      "cleanEvidence": "evidence/v08/atlas-cold-134/47-offline-backup-clean-repro.json"
+    }
+  ],
+  "dailyAdoption": "NO",
+  "worldClass": "NO",
+  "decisionReason": "The preregistered required complete cold-offline native export flow fails; S3 remains.",
+  "nativeOriginal": "evidence/v08/atlas-cold-134/original-training-atlas-77e57960-6af2-45fc-9703-ba81410cf84c.atlas",
+  "nativeImported": "evidence/v08/atlas-cold-134/imported-training-atlas-acaac0c5-260b-4241-9bed-967e411ca46b.atlas",
+  "nativePostofflineOnlineRecovery": "evidence/v08/atlas-cold-134/postoffline-online-recovery-training-atlas-6acf1206-1fa2-488c-ae43-355834eb3b88.atlas",
+  "transferRawDifferences": "evidence/v08/atlas-cold-134/37-transfer-full-raw-differences.json",
+  "postofflineRawDifferences": "evidence/v08/atlas-cold-134/49-postoffline-online-recovery-full-raw-differences.json",
+  "driver": {
+    "processId": "2031617e9ff54366bec4090999f29bf7",
+    "status": "completed",
+    "exitCode": 0,
+    "hasMore": false
+  },
+  "ownedRuntimesClosed": true,
+  "ownedBrowsersClosed": true,
+  "rootFilesystemUsePercent": 76,
+  "phase2Started": false
+}

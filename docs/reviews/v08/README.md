@@ -1,6 +1,28 @@
 # v0.8 review and iteration record
 
-## Latest ordinary product review and canonical integration
+## Current actual products, sealed149/150/151 reviews and material152
+
+| Exact independently operated input | Original score | Daily adoption | World-class under its own rubric |
+| --- | ---: | --- | --- |
+| [Training Atlas139](atlas-cold-149/phase1-sealed-report.md) |8.08/10|Yes|No|
+| [Kanso140](kanso-cold-150/phase1-report.md) |86/100|Yes|No|
+| [Stillwork 48](ordinary-cold-151/phase1-report.md) | 84/100 | Yes | No |
+| [頁邊 bookshop 11](ordinary-cold-151/phase1-report.md) | 90/100 | Yes | No |
+| [MANRI 14](ordinary-cold-151/phase1-report.md) | 90/100 | Yes | No |
+
+Atlas149 authors33 complete native records and two media objects. Fresh native transfer and whole-browser/runtime cold offline continuation retain the complete data. Its original immediate-Save/reload observation loses the last eight draft characters; completing Save retains all2,785. Week selection, placement of the full planning note and enlarged controls remain recorded deductions. [Actual139 source and deployment](release-checks/integration-142/README.md) and the earlier134 score93 retain their exact stages.
+
+Kanso150 authors18 full notes in nine notebooks plus Inbox, three levels,23 native history files and two images. Both full native round trips preserve every note/notebook/version field and every document/history/media binary; all18 notes read offline with exact complete text. Its86 records tall navigation, long-name fixed headers, the standalone scheduling action and enlarged search density. [Actual140 integration and matched full-workload views](release-checks/integration-143/README.md) remain separately recorded. Earlier135's92 belongs to126.
+
+[Ordinary141](ordinary-evolution-141/handoff.md) resolves the four136 findings: desktop writing height, long-cover proportions, enlarged management action and footer wrapping. [Integration144](release-checks/integration-144/README.md) supplies current Stillwork48, bookshop11 and MANRI14, with a566,477-byte portable bookshop tested offline from its extracted files. Independent151 seals **84/90/90** for those current48/11/14 inputs: daily adoption Yes and world-class No for all three. Its complete original documents, conversations, reservations, unfinished drafts, actual receipts and complete native EML survive fresh transfer and whole-browser cold offline edits. The remaining deductions concern long-title and enlarged-header proportions, first-contact hierarchy and character-level Undo. Every Redo and full saved-content comparison passes. [Read the complete original151 report](ordinary-cold-151/phase1-report.md).
+
+The catalogue now contains455 paired views. All447 preceding pairs retain their full original objects and files; four Atlas127 layout pairs and four matched actual Kanso126→140 pairs have their exact stages named. Builder native results and later independent judgments keep separate attribution.
+
+[Skill148](skill-evolution-148/README.md) adds the observed offline-completeness, source-data and working-space lessons to existing guidance. [Skill152](skill-evolution-152/README.md) adds optional Hallmark-curated subject search to the existing photo workflow, with current Commons attribution, one real acquired image, full provenance retention and offline desktop/phone crop observations. The original weaker search matches and crop correction remain visible.
+
+The latest package judgment remains [Atlas115 Phase2](atlas-cold-115/phase2.md): No / Yes / Conditional for removing all nine specialists, autonomous operational-web evolution and novice world-class output. All prior reports, criteria and failures below remain intact.
+
+## Earlier ordinary product review and canonical integration130
 
 | Exact independently operated input | Original score | Daily adoption | World-class under its own rubric |
 | --- | ---: | --- | --- |

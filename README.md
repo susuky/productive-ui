@@ -63,10 +63,10 @@ The same skill also handles [authored HTML/SVG diagrams](skills/productive-ui/re
 
 | Product | Current implemented gain | Inspect |
 | --- | --- | --- |
-| Training Atlas | Evolution120 is deployed: complete exercise discovery, notes in the existing heading, and aligned enlarged weight/reps/RPE. At320×568 with2× text,the first set’s lowest control moves from y573.33 to406.39. Complete long titles,20 native records,60 timestamps and both long notes survive fresh transfer and whole-browser/runtime offline reopening. | [Matched views, complete native operations and deployment](docs/cases/products/atlas/v08/iteration-120/README.md) |
-| Kanso | Evolution113 is deployed: complete immediate typing, child orientation, direct mobile tags, full metadata and offline attachments. Four full notes, native relations, versions and PNG/CSV bytes survive fresh import and a whole-browser/runtime offline restart. Cold106’s 93 remains attached to105. | [Matched views, native operations and deployment](docs/cases/products/kanso/v08/iteration-113/README.md) |
+| Training Atlas | Evolution139 is deployed: compact completed sets, contextual reuse and complete native offline backup. Builder replay restores43 complete records, four source-import frames and three exact image binaries; ordinary local edits cause zero additional backup downloads. | [Matched views, full native operations and deployment](docs/cases/products/atlas/v08/iteration-139/README.md) |
+| Kanso | Evolution140 is deployed: compact full-title navigation, earlier writing on short screens, usable enlarged location/menu controls and consistent offline descendant navigation. In matched actual builds, four normal list rows decrease752→516px; the short-phone body begins at156.30px, previously245.56px. | [Matched actual builds, native operations and deployment](docs/cases/products/kanso/v08/iteration-140/README.md) |
 | Squoosh | A transparent PNG opens as lossless WebP and downloads at 7,544 bytes with its complete alpha plane preserved. Explicit codec preferences take precedence. Earlier control, stale-download and recovery checks remain available. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 447 paired views](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 455 paired views](https://susuky.github.io/productive-ui/cases/) |
 
 The records include source changes, real browser actions, failed probes, downloads where relevant and the exact comparison conditions. Atlas and Kanso use fictional accounts for public evidence; their normal deployments retain the existing user data.
 
@@ -96,17 +96,22 @@ The core skill loads decision-specific chapters as needed: art direction, typogr
 
 Branded work can search for the actual photographic subject, inspect its source and terms, and produce local images, semantic tokens and CSS. [Real material production and crops](docs/reviews/v08/skill-evolution-125/README.md) includes two acquired photographs, desktop/phone views and an offline local-file delivery. A style change that previously erased attribution from1 to0 records now retains1/1, and both complete records remain with two photographs.
 
+[Skill152](docs/reviews/v08/skill-evolution-152/README.md) adds optional Hallmark-curated subject search through the same material command. A real acquired photograph retains complete curator and current Commons provenance after materialization, with inspected desktop/phone crops. [Skill148](docs/reviews/v08/skill-evolution-148/README.md) carries the observed native-offline and working-space lessons into the existing frontend and layout guidance.
+
 ## Comparison and independent judgment
 
 | Most recently independently operated input | Original score | Reviewer’s judgment |
 | --- | ---: | --- |
-| [Training Atlas120](docs/reviews/v08/atlas-cold-123/phase1.md) | 94/100 | World-class Yes |
-| [Kanso113](docs/reviews/v08/kanso-cold-118/phase1.md) | 8.89/10 | Daily Yes; world-class No |
-| [Stillwork46](docs/reviews/v08/ordinary-cold-129/phase1.md) | 98/100 | Daily and world-class Yes |
-| [頁邊 bookshop9](docs/reviews/v08/ordinary-cold-129/phase1.md) | 94/100 | Daily Yes; world-class No |
-| [MANRI12](docs/reviews/v08/ordinary-cold-129/phase1.md) | 98/100 | Daily and world-class Yes |
+| [Training Atlas139](docs/reviews/v08/atlas-cold-149/phase1-sealed-report.md) | 8.08/10 | Daily Yes; world-class No |
+| [Kanso140](docs/reviews/v08/kanso-cold-150/phase1-report.md) | 86/100 | Daily Yes; world-class No |
+| [Stillwork 48](docs/reviews/v08/ordinary-cold-151/phase1-report.md) | 84/100 | Daily Yes; world-class No |
+| [頁邊 bookshop 11](docs/reviews/v08/ordinary-cold-151/phase1-report.md) | 90/100 | Daily Yes; world-class No |
+| [MANRI 14](docs/reviews/v08/ordinary-cold-151/phase1-report.md) | 90/100 | Daily Yes; world-class No |
 
-Each fresh reviewer freezes its rubric, operates the complete interface with its own data, and seals the UI judgment before reading the Skill or competitors. Scores retain their original scales and exact operated versions. Cold123 operates actual Atlas120 at94/100; cold118 operates actual Kanso113 at8.89/10. Both retain full long-form content, native data and offline-first navigation after closing the entire browser, with every deduction recorded. [Ordinary129](docs/reviews/v08/ordinary-cold-129/phase1.md) authors its own complete workload and seals98/94/98, with15/15 for all three first views. Stillwork and MANRI pass its world-class gate; bookshop misses it because enlarged pickup dates overlap reader names. All four deductions and the complete native replay remain available in [integration130](docs/reviews/v08/release-checks/integration-130/README.md).
+Each fresh reviewer freezes its rubric, operates the complete interface with its own data, and seals the UI judgment before reading the Skill or competitors. Scores retain their original scales and exact operated versions. Atlas149 preserves33 complete native records and two images through fresh transfer and a whole-browser/runtime offline restart; its8.08 records week-selection, long-note placement, enlarged controls and an immediate-Save/reload draft-tail loss. Kanso150 preserves18 full notes,23 native versions and both images through online and cold-offline transfer; its86 identifies long-name navigation, fixed-header height, scheduling placement and enlarged search density. Every original deduction remains public.
+
+[Ordinary136](docs/reviews/v08/ordinary-cold-136/report.phase1.md) seals95/93/99.5 for47/10/13. Its four density and enlarged-text findings are addressed by [ordinary141](docs/reviews/v08/ordinary-evolution-141/handoff.md) and [canonical integration144](docs/reviews/v08/release-checks/integration-144/README.md): the current entries are Stillwork48, bookshop11 and MANRI14. Independent151 seals **84/90/90** for those current48/11/14 inputs: daily adoption Yes and world-class No for all three. Its complete original documents, conversations, reservations, unfinished drafts, actual receipts and complete native EML survive fresh transfer and whole-browser cold offline edits. The remaining deductions concern long-title and enlarged-header proportions, first-contact hierarchy and character-level Undo. Every Redo and full saved-content comparison passes. [Read the complete original151 report](docs/reviews/v08/ordinary-cold-151/phase1-report.md).
+
 
 The latest [Atlas115 package review](docs/reviews/v08/atlas-cold-115/phase2.md) answers **No / Yes / Conditional** to uninstalling all nine specialists, autonomous product evolution, and novice world-class output. It adopts Productive UI as its sole active design instruction for operational web products. Its independently authored Repair Bench preserves11 complete native records and22 timestamp fields; the normal-phone notes editor grows from340px to701.7px. [First output, refinement and source replay](docs/reviews/v08/atlas-cold-115/phase2/REPLAY.md).
 

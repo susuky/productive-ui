@@ -1,0 +1,21 @@
+/* Alternate composition B: one stacked index beside a broad manuscript. */
+@media(min-width:761px) {
+ .workspace:not(.desk-open):not(.focus-mode) { grid-template-columns:352px minmax(0,1fr) !important; }
+ .workspace:not(.desk-open):not(.focus-mode) > .workspace-browse { display:flex; flex-direction:column; grid-column:1; grid-row:1; min-height:0; overflow:hidden; border-right:1px solid var(--border); }
+ .workspace:not(.desk-open):not(.focus-mode) .workspace-browse > .sidebar { width:100%; min-height:0; height:54%; flex:0 0 54%; border-bottom:1px solid var(--border); }
+ .workspace:not(.desk-open):not(.focus-mode) .workspace-browse > .notes-pane { display:flex; width:100%; min-height:0; flex:1 1 auto; }
+ .workspace:not(.desk-open):not(.focus-mode) .workspace-browse > .pane-resizer { display:none; }
+ .workspace:not(.desk-open):not(.focus-mode) > .content-workspace { grid-column:2; grid-row:1; }
+ .workspace:not(.desk-open) .kind-document > .document-heading { max-width:900px; padding-top:54px; }
+ .workspace:not(.desk-open) .document-title { font-size:2.8rem; max-width:18ch; line-height:1.16; }
+ .knowledge-desk .desk-empty[data-first-use] { width:100%; max-width:none; min-height:460px; margin:0; border:0; border-left:6px solid var(--accent); box-shadow:none; background:transparent; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); align-items:start; padding:70px 50px; column-gap:50px; }
+ .knowledge-desk .desk-empty[data-first-use] h3 { font-size:4rem; max-width:7em; line-height:1.24; }
+ .knowledge-desk .desk-empty[data-first-use] button { align-self:end; justify-self:start; margin-bottom:22px; }
+}
+@media(max-width:760px) {
+ .knowledge-desk .desk-empty[data-first-use] { margin:0; border:0; border-left:4px solid var(--accent); min-height:430px; padding:36px 22px; background:transparent; box-shadow:none; }
+ .knowledge-desk .desk-empty[data-first-use] h3 { font-size:2.6rem; max-width:5.5em; line-height:1.35; }
+ .knowledge-desk .desk-empty[data-first-use] button { margin-top:auto; }
+}
+
+@media(min-width:761px) { .workspace:not(.desk-open):not(.focus-mode) .sidebar .primary-nav { display:grid; grid-template-columns:1fr 1fr; } .workspace:not(.desk-open) .document-title { max-inline-size:none; max-block-size:none; font-size:2.5rem; } }

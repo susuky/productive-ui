@@ -54,10 +54,10 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 | 產品 | 目前實作的改善 | 證據 |
 | --- | --- | --- |
-| Training Atlas | Evolution120 已上線：直接顯示完整動作庫，筆記併入既有標頭，放大文字後的重量／次數／RPE 同列對齊。320×568 的2倍文字畫面中，首組最低控制項由y573.33上移至406.39；完整長標題保留。20筆原生資料、60個時間欄位與兩篇長筆記通過全新還原和整個瀏覽器／runtime關閉後離線重開。 | [前後對比、完整原生操作與部署](docs/cases/products/atlas/v08/iteration-120/README.md) |
-| Kanso | Evolution113 已上線：完整快速輸入、子頁定位、直接手機標籤、完整欄位與離線附件下載。四篇長筆記、原生關係、歷史版本及PNG／CSV完整內容通過全新匯入和整個瀏覽器／runtime關閉後離線重開。Cold106的93分保留在原版本105。 | [前後對比、原生操作與部署](docs/cases/products/kanso/v08/iteration-113/README.md) |
+| Training Atlas | Evolution139 已上線：緊湊完成組、情境式重用與完整原生離線備份。Builder重播還原43筆完整紀錄、四份來源匯入資料與三張位元組一致的圖片；一般本機編輯不會增加備份下載。 | [前後對比、完整原生操作與部署](docs/cases/products/atlas/v08/iteration-139/README.md) |
+| Kanso | Evolution140 已上線：緊湊長標題導覽、短螢幕更早進入正文、可操作的放大位置／選單控制，以及一致的離線子層筆記導覽。相同正式build對比中，四筆一般清單列由752降至516px；短手機正文起點由245.56上移至156.30px。 | [實際build前後對比、原生操作與部署](docs/cases/products/kanso/v08/iteration-140/README.md) |
 | Squoosh | 透明 PNG 預設使用無損 WebP，實際下載 7,544 bytes 並完整保留 alpha；使用者明確選擇的格式優先。先前的控制項、過期下載與錯誤復原紀錄持續保留。 | [比較實際畫面](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、447 組前後對比](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、455 組前後對比](https://susuky.github.io/productive-ui/cases/) |
 
 紀錄包含程式差異、真實瀏覽器操作、失敗追查、實際下載與比較條件。Atlas、Kanso 的公開證據使用虛構帳號；正式部署保留既有使用者資料。
 
@@ -87,17 +87,22 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 素材製作可直接搜尋具體照片主題、檢查來源與授權，將圖片、語意tokens和CSS放進專案。[真實素材製作與裁切](docs/reviews/v08/skill-evolution-125/README.md) 包含兩張實際下載的照片、桌機／手機畫面及離線本地檔案。換風格後，舊版遺失的署名紀錄從1→0修為1→1，兩張照片也完整保留2/2。
 
+[Skill152](docs/reviews/v08/skill-evolution-152/README.md) 讓既有素材指令可選用Hallmark策展資料搜尋具體主題。實際下載的照片在換風格後保留完整策展與當前Commons來源，桌面／手機裁切均已檢視。[Skill148](docs/reviews/v08/skill-evolution-148/README.md) 則把原生離線與工作空間的實測教訓寫回既有前端與版面指引。
+
 ## 競品比較與獨立判斷
 
 | 最近一次獨立操作的版本 | 原始分數 | Reviewer 的判斷 |
 | --- | ---: | --- |
-| [Training Atlas120](docs/reviews/v08/atlas-cold-123/phase1.md) | 94/100 | 世界級 Yes |
-| [Kanso113](docs/reviews/v08/kanso-cold-118/phase1.md) | 8.89/10 | 日常採用 Yes；世界級 No |
-| [Stillwork46](docs/reviews/v08/ordinary-cold-129/phase1.md) | 98/100 | 日常採用與世界級 Yes |
-| [頁邊書店9](docs/reviews/v08/ordinary-cold-129/phase1.md) | 94/100 | 日常採用 Yes；世界級 No |
-| [MANRI12](docs/reviews/v08/ordinary-cold-129/phase1.md) | 98/100 | 日常採用與世界級 Yes |
+| [Training Atlas139](docs/reviews/v08/atlas-cold-149/phase1-sealed-report.md) | 8.08/10 | 日常採用 Yes；世界級 No |
+| [Kanso140](docs/reviews/v08/kanso-cold-150/phase1-report.md) | 86/100 | 日常採用 Yes；世界級 No |
+| [Stillwork 48](docs/reviews/v08/ordinary-cold-151/phase1-report.md) | 84/100 | 日常採用 Yes；世界級 No |
+| [頁邊書店11](docs/reviews/v08/ordinary-cold-151/phase1-report.md) | 90/100 | 日常採用 Yes；世界級 No |
+| [MANRI 14](docs/reviews/v08/ordinary-cold-151/phase1-report.md) | 90/100 | 日常採用 Yes；世界級 No |
 
-每位 reviewer 先封存自己的準則，再操作完整介面、自己建立資料，最後才閱讀 Skill 與競品。分數保留原始尺度，對應當時實際操作的版本。Atlas123對實際Atlas120給出94/100；Kanso118對實際Kanso113給出8.89/10。兩輪皆保留完整長文、原生資料與整個瀏覽器關閉後離線首次載入的結果，也列出所有扣分。 [Ordinary129](docs/reviews/v08/ordinary-cold-129/phase1.md) 用自己的完整新資料封存98／94／98；三個首屏皆為15/15。Stillwork與MANRI通過其世界級門檻，書店因兩倍文字下日期與姓名重疊而未通過。四項原始扣分與完整原生重播保留於[整合130](docs/reviews/v08/release-checks/integration-130/README.md)。
+每位 reviewer 先封存自己的準則，再操作完整介面、自己建立資料，最後才閱讀 Skill 與競品。分數保留原始尺度，對應當時實際操作的版本。Atlas149 的33筆完整原生紀錄與兩張圖片通過全新搬移及整個瀏覽器／runtime關閉後離線重開；8.08分列出週次選取、長說明位置、放大控制項與立即儲存／重新整理漏掉草稿尾端文字的問題。Kanso150 的18篇完整筆記、23份原生版本與兩張圖片通過線上及離線冷啟動後搬移；86分的扣分集中在長名稱導覽、固定標頭高度、排程位置與放大搜尋結果的密度。所有原始扣分完整保留。
+
+[Ordinary136](docs/reviews/v08/ordinary-cold-136/report.phase1.md) 對47／10／13封存95／93／99.5。四項密度與文字放大問題已有 [ordinary141](docs/reviews/v08/ordinary-evolution-141/handoff.md) 實作及 [整合144](docs/reviews/v08/release-checks/integration-144/README.md)；目前入口為Stillwork48、書店11、MANRI14。Independent151 對目前48／11／14封存 **84／90／90**：三者均日常採用 Yes、世界級 No。自行建立的完整文件、對話、預留、未完成草稿、實際收據與完整原生 EML，皆通過全新搬移及整個瀏覽器關閉後的離線編輯。扣分集中在長標題與放大頁首比例、首次進入的層級，以及每次 Undo 只退一個字元。全部 Redo 與完整儲存內容比較通過。[完整151原始報告](docs/reviews/v08/ordinary-cold-151/phase1-report.md)。
+
 
 最新 [Atlas115 套件審查](docs/reviews/v08/atlas-cold-115/phase2.md) 對「卸載全部九個專項 Skill／自主進化產品／新手做出世界級成果」回答 **No／Yes／Conditional**，並願意將 Productive UI 作為營運型網站唯一啟用的設計指令。它自行製作的 Repair Bench 保留11筆完整原生紀錄及22個時間欄位；手機筆記編輯區由340px增加至701.7px。[首次成品、改善版與重跑方式](docs/reviews/v08/atlas-cold-115/phase2/REPLAY.md)。
 

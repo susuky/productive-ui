@@ -1,0 +1,423 @@
+# Phase-1 evidence index
+
+All files below are in evidence/v08/ordinary-cold-151. Original files and raw differences are retained.
+
+## E01 Preregistration
+
+- [preregistration-event.json](../../../../evidence/v08/ordinary-cold-151/preregistration-event.json)
+
+## E02 Stillwork visual
+
+- [stillwork-1440x960-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/stillwork-1440x960-text1-verified.png)
+- [stillwork-1440x960-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/stillwork-1440x960-text2-verified.png)
+- [stillwork-320x568-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/stillwork-320x568-text1-verified.png)
+- [stillwork-320x568-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/stillwork-320x568-text2-verified.png)
+- [stillwork-390x480-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/stillwork-390x480-text1-verified.png)
+- [stillwork-390x480-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/stillwork-390x480-text2-verified.png)
+- [stillwork-390x844-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/stillwork-390x844-text1-verified.png)
+- [stillwork-390x844-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/stillwork-390x844-text2-verified.png)
+- [stillwork-documents-1440x960-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/stillwork-documents-1440x960-text1-verified.png)
+- [stillwork-documents-1440x960-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/stillwork-documents-1440x960-text2-verified.png)
+- [stillwork-documents-320x568-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/stillwork-documents-320x568-text1-verified.png)
+- [stillwork-documents-320x568-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/stillwork-documents-320x568-text2-verified.png)
+- [stillwork-documents-390x480-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/stillwork-documents-390x480-text1-verified.png)
+- [stillwork-documents-390x480-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/stillwork-documents-390x480-text2-verified.png)
+- [stillwork-documents-390x844-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/stillwork-documents-390x844-text1-verified.png)
+- [stillwork-documents-390x844-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/stillwork-documents-390x844-text2-verified.png)
+- [stillwork-documents-mobile-contact-verified.jpg](../../../../evidence/v08/ordinary-cold-151/stillwork-documents-mobile-contact-verified.jpg)
+- [stillwork-mobile-contact-verified.jpg](../../../../evidence/v08/ordinary-cold-151/stillwork-mobile-contact-verified.jpg)
+- [stillwork-new-editor-390x480-text2.png](../../../../evidence/v08/ordinary-cold-151/stillwork-new-editor-390x480-text2.png)
+- [stillwork-new-editor-390x480-text2.txt](../../../../evidence/v08/ordinary-cold-151/stillwork-new-editor-390x480-text2.txt)
+- [stillwork-new-editor-text-audit.json](../../../../evidence/v08/ordinary-cold-151/stillwork-new-editor-text-audit.json)
+
+## E03 Stillwork continuity
+
+- [stillwork-cold-original-differences.json](../../../../evidence/v08/ordinary-cold-151/stillwork-cold-original-differences.json)
+- [stillwork-cold-original.json](../../../../evidence/v08/ordinary-cold-151/stillwork-cold-original.json)
+- [stillwork-complete-reexport.json](../../../../evidence/v08/ordinary-cold-151/stillwork-complete-reexport.json)
+- [stillwork-complete-roundtrip-differences.json](../../../../evidence/v08/ordinary-cold-151/stillwork-complete-roundtrip-differences.json)
+- [stillwork-complete.json](../../../../evidence/v08/ordinary-cold-151/stillwork-complete.json)
+- [stillwork-offline-edited.json](../../../../evidence/v08/ordinary-cold-151/stillwork-offline-edited.json)
+- [stillwork-offline-reexport.json](../../../../evidence/v08/ordinary-cold-151/stillwork-offline-reexport.json)
+
+## E04 Bookshop visual
+
+- [bookshop-cart-1440x960-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/bookshop-cart-1440x960-text1-verified.png)
+- [bookshop-cart-1440x960-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/bookshop-cart-1440x960-text2-verified.png)
+- [bookshop-cart-320x568-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/bookshop-cart-320x568-text1-verified.png)
+- [bookshop-cart-320x568-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/bookshop-cart-320x568-text2-verified.png)
+- [bookshop-cart-390x480-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/bookshop-cart-390x480-text1-verified.png)
+- [bookshop-cart-390x480-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/bookshop-cart-390x480-text2-verified.png)
+- [bookshop-cart-390x844-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/bookshop-cart-390x844-text1-verified.png)
+- [bookshop-cart-390x844-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/bookshop-cart-390x844-text2-verified.png)
+- [bookshop-cart-mobile-contact-verified.jpg](../../../../evidence/v08/ordinary-cold-151/bookshop-cart-mobile-contact-verified.jpg)
+- [bookshop-desk-1440x960-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/bookshop-desk-1440x960-text1-verified.png)
+- [bookshop-desk-1440x960-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/bookshop-desk-1440x960-text2-verified.png)
+- [bookshop-desk-320x568-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/bookshop-desk-320x568-text1-verified.png)
+- [bookshop-desk-320x568-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/bookshop-desk-320x568-text2-verified.png)
+- [bookshop-desk-390x480-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/bookshop-desk-390x480-text1-verified.png)
+- [bookshop-desk-390x480-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/bookshop-desk-390x480-text2-verified.png)
+- [bookshop-desk-390x844-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/bookshop-desk-390x844-text1-verified.png)
+- [bookshop-desk-390x844-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/bookshop-desk-390x844-text2-verified.png)
+- [bookshop-desk-mobile-contact-verified.jpg](../../../../evidence/v08/ordinary-cold-151/bookshop-desk-mobile-contact-verified.jpg)
+- [bookshop-new-controls-text-audit.json](../../../../evidence/v08/ordinary-cold-151/bookshop-new-controls-text-audit.json)
+- [bookshop-new-edit-390x480-text2.png](../../../../evidence/v08/ordinary-cold-151/bookshop-new-edit-390x480-text2.png)
+- [bookshop-new-edit-390x480-text2.txt](../../../../evidence/v08/ordinary-cold-151/bookshop-new-edit-390x480-text2.txt)
+- [bookshop-new-record-390x480-text2.png](../../../../evidence/v08/ordinary-cold-151/bookshop-new-record-390x480-text2.png)
+- [bookshop-new-record-390x480-text2.txt](../../../../evidence/v08/ordinary-cold-151/bookshop-new-record-390x480-text2.txt)
+
+## E05 Bookshop transactions
+
+- [bookshop-cold-original-differences.json](../../../../evidence/v08/ordinary-cold-151/bookshop-cold-original-differences.json)
+- [bookshop-cold-original.json](../../../../evidence/v08/ordinary-cold-151/bookshop-cold-original.json)
+- [bookshop-final.json](../../../../evidence/v08/ordinary-cold-151/bookshop-final.json)
+- [bookshop-imported-receipt-YB-0001.txt](../../../../evidence/v08/ordinary-cold-151/bookshop-imported-receipt-YB-0001.txt)
+- [bookshop-imported-receipt-YB-0002.txt](../../../../evidence/v08/ordinary-cold-151/bookshop-imported-receipt-YB-0002.txt)
+- [bookshop-offline-edited.json](../../../../evidence/v08/ordinary-cold-151/bookshop-offline-edited.json)
+- [bookshop-offline-imported-receipt-YB-0001.txt](../../../../evidence/v08/ordinary-cold-151/bookshop-offline-imported-receipt-YB-0001.txt)
+- [bookshop-offline-receipt-YB-0001.txt](../../../../evidence/v08/ordinary-cold-151/bookshop-offline-receipt-YB-0001.txt)
+- [bookshop-offline-reexport.json](../../../../evidence/v08/ordinary-cold-151/bookshop-offline-reexport.json)
+- [bookshop-receipt-YB-0001.txt](../../../../evidence/v08/ordinary-cold-151/bookshop-receipt-YB-0001.txt)
+- [bookshop-receipt-YB-0002.txt](../../../../evidence/v08/ordinary-cold-151/bookshop-receipt-YB-0002.txt)
+- [bookshop-receipt-byte-comparisons.json](../../../../evidence/v08/ordinary-cold-151/bookshop-receipt-byte-comparisons.json)
+- [bookshop-reexport.json](../../../../evidence/v08/ordinary-cold-151/bookshop-reexport.json)
+- [bookshop-roundtrip-differences.json](../../../../evidence/v08/ordinary-cold-151/bookshop-roundtrip-differences.json)
+
+## E06 MANRI visual
+
+- [manri-home-1440x960-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/manri-home-1440x960-text1-verified.png)
+- [manri-home-1440x960-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/manri-home-1440x960-text2-verified.png)
+- [manri-home-320x568-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/manri-home-320x568-text1-verified.png)
+- [manri-home-320x568-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/manri-home-320x568-text2-verified.png)
+- [manri-home-390x480-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/manri-home-390x480-text1-verified.png)
+- [manri-home-390x480-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/manri-home-390x480-text2-verified.png)
+- [manri-home-390x844-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/manri-home-390x844-text1-verified.png)
+- [manri-home-390x844-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/manri-home-390x844-text2-verified.png)
+- [manri-home-mobile-contact-verified.jpg](../../../../evidence/v08/ordinary-cold-151/manri-home-mobile-contact-verified.jpg)
+- [manri-inquiry-1440x960-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/manri-inquiry-1440x960-text1-verified.png)
+- [manri-inquiry-1440x960-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/manri-inquiry-1440x960-text2-verified.png)
+- [manri-inquiry-320x568-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/manri-inquiry-320x568-text1-verified.png)
+- [manri-inquiry-320x568-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/manri-inquiry-320x568-text2-verified.png)
+- [manri-inquiry-390x480-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/manri-inquiry-390x480-text1-verified.png)
+- [manri-inquiry-390x480-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/manri-inquiry-390x480-text2-verified.png)
+- [manri-inquiry-390x844-text1-verified.png](../../../../evidence/v08/ordinary-cold-151/manri-inquiry-390x844-text1-verified.png)
+- [manri-inquiry-390x844-text2-verified.png](../../../../evidence/v08/ordinary-cold-151/manri-inquiry-390x844-text2-verified.png)
+- [manri-inquiry-mobile-contact-verified.jpg](../../../../evidence/v08/ordinary-cold-151/manri-inquiry-mobile-contact-verified.jpg)
+- [manri-new-controls-text-audit.json](../../../../evidence/v08/ordinary-cold-151/manri-new-controls-text-audit.json)
+- [manri-new-handoff-390x480-text2.png](../../../../evidence/v08/ordinary-cold-151/manri-new-handoff-390x480-text2.png)
+- [manri-new-handoff-390x480-text2.txt](../../../../evidence/v08/ordinary-cold-151/manri-new-handoff-390x480-text2.txt)
+
+## E07 MANRI native outputs
+
+- [manri-eml-attachment.json](../../../../evidence/v08/ordinary-cold-151/manri-eml-attachment.json)
+- [manri-eml-byte-and-header-comparisons.json](../../../../evidence/v08/ordinary-cold-151/manri-eml-byte-and-header-comparisons.json)
+- [manri-eml-decoded-text.txt](../../../../evidence/v08/ordinary-cold-151/manri-eml-decoded-text.txt)
+- [manri-eml-header-differences.json](../../../../evidence/v08/ordinary-cold-151/manri-eml-header-differences.json)
+- [manri-eml-mime.json](../../../../evidence/v08/ordinary-cold-151/manri-eml-mime.json)
+- [manri-eml-native-differences.json](../../../../evidence/v08/ordinary-cold-151/manri-eml-native-differences.json)
+- [manri-final.eml](../../../../evidence/v08/ordinary-cold-151/manri-final.eml)
+- [manri-final.json](../../../../evidence/v08/ordinary-cold-151/manri-final.json)
+- [manri-final.txt](../../../../evidence/v08/ordinary-cold-151/manri-final.txt)
+- [manri-offline-edited.eml](../../../../evidence/v08/ordinary-cold-151/manri-offline-edited.eml)
+- [manri-offline-edited.json](../../../../evidence/v08/ordinary-cold-151/manri-offline-edited.json)
+- [manri-offline-edited.txt](../../../../evidence/v08/ordinary-cold-151/manri-offline-edited.txt)
+- [manri-offline-eml-attachment.json](../../../../evidence/v08/ordinary-cold-151/manri-offline-eml-attachment.json)
+- [manri-offline-eml-header-differences.json](../../../../evidence/v08/ordinary-cold-151/manri-offline-eml-header-differences.json)
+- [manri-offline-eml-text.txt](../../../../evidence/v08/ordinary-cold-151/manri-offline-eml-text.txt)
+- [manri-offline-reexport.eml](../../../../evidence/v08/ordinary-cold-151/manri-offline-reexport.eml)
+- [manri-offline-reexport.json](../../../../evidence/v08/ordinary-cold-151/manri-offline-reexport.json)
+- [manri-offline-reexport.txt](../../../../evidence/v08/ordinary-cold-151/manri-offline-reexport.txt)
+- [manri-reexport.eml](../../../../evidence/v08/ordinary-cold-151/manri-reexport.eml)
+- [manri-reexport.json](../../../../evidence/v08/ordinary-cold-151/manri-reexport.json)
+- [manri-reexport.txt](../../../../evidence/v08/ordinary-cold-151/manri-reexport.txt)
+- [manri-roundtrip-differences.json](../../../../evidence/v08/ordinary-cold-151/manri-roundtrip-differences.json)
+
+## E08 Photo resources and visible credits
+
+- [cached-photo-brand-hands.jpg](../../../../evidence/v08/ordinary-cold-151/cached-photo-brand-hands.jpg)
+- [cached-photo-brand-studio.jpg](../../../../evidence/v08/ordinary-cold-151/cached-photo-brand-studio.jpg)
+- [cached-photo-family-breakfast.jpg](../../../../evidence/v08/ordinary-cold-151/cached-photo-family-breakfast.jpg)
+- [cached-photo-family-kitchen.jpg](../../../../evidence/v08/ordinary-cold-151/cached-photo-family-kitchen.jpg)
+- [cached-photo-portrait-smile.jpg](../../../../evidence/v08/ordinary-cold-151/cached-photo-portrait-smile.jpg)
+- [cached-photo-portrait-sun.jpg](../../../../evidence/v08/ordinary-cold-151/cached-photo-portrait-sun.jpg)
+- [cached-photo-tainan-alley.jpg](../../../../evidence/v08/ordinary-cold-151/cached-photo-tainan-alley.jpg)
+- [cached-photo-tainan-shennong.jpg](../../../../evidence/v08/ordinary-cold-151/cached-photo-tainan-shennong.jpg)
+- [manri-actual-cached-photos-contact.jpg](../../../../evidence/v08/ordinary-cold-151/manri-actual-cached-photos-contact.jpg)
+- [manri-cached-photos.json](../../../../evidence/v08/ordinary-cold-151/manri-cached-photos.json)
+- [manri-cold-offline-images.json](../../../../evidence/v08/ordinary-cold-151/manri-cold-offline-images.json)
+- [manri-visible-credits.png](../../../../evidence/v08/ordinary-cold-151/manri-visible-credits.png)
+- [manri-visible-credits.txt](../../../../evidence/v08/ordinary-cold-151/manri-visible-credits.txt)
+
+## E09 Complete content and Undo checks
+
+- [checks.json](../../../../evidence/v08/ordinary-cold-151/checks.json)
+- [native-undo-baseline.json](../../../../evidence/v08/ordinary-cold-151/native-undo-baseline.json)
+- [undo-observations.json](../../../../evidence/v08/ordinary-cold-151/undo-observations.json)
+
+## E10 Cold offline and final migration
+
+- [bookshop-cold-offline-after-edit.png](../../../../evidence/v08/ordinary-cold-151/bookshop-cold-offline-after-edit.png)
+- [cold-offline-process-proof.json](../../../../evidence/v08/ordinary-cold-151/cold-offline-process-proof.json)
+- [fresh-import-shell-warming.json](../../../../evidence/v08/ordinary-cold-151/fresh-import-shell-warming.json)
+- [fresh-offline-import-start.json](../../../../evidence/v08/ordinary-cold-151/fresh-offline-import-start.json)
+- [manri-cold-offline-home.png](../../../../evidence/v08/ordinary-cold-151/manri-cold-offline-home.png)
+- [manri-cold-offline-inquiry.png](../../../../evidence/v08/ordinary-cold-151/manri-cold-offline-inquiry.png)
+- [offline-native-roundtrip-differences.json](../../../../evidence/v08/ordinary-cold-151/offline-native-roundtrip-differences.json)
+- [stillwork-cold-offline-after-edit.png](../../../../evidence/v08/ordinary-cold-151/stillwork-cold-offline-after-edit.png)
+
+## E11 Cleanup and source
+
+- [cleanup.json](../../../../evidence/v08/ordinary-cold-151/cleanup.json)
+- [driver-errors.txt](../../../../evidence/v08/ordinary-cold-151/driver-errors.txt)
+- [driver-input.jsonl](../../../../evidence/v08/ordinary-cold-151/driver-input.jsonl)
+- [source-notes.md](../../../../evidence/v08/ordinary-cold-151/source-notes.md)
+
+## Complete retained file inventory
+
+- `bookshop-cart-1440x960-text1-verified.png` — 211306 bytes
+- `bookshop-cart-1440x960-text1-verified.txt` — 2002 bytes
+- `bookshop-cart-1440x960-text2-verified.png` — 288190 bytes
+- `bookshop-cart-1440x960-text2-verified.txt` — 2002 bytes
+- `bookshop-cart-320x568-text1-verified.png` — 41142 bytes
+- `bookshop-cart-320x568-text1-verified.txt` — 1879 bytes
+- `bookshop-cart-320x568-text2-verified.png` — 56342 bytes
+- `bookshop-cart-320x568-text2-verified.txt` — 1879 bytes
+- `bookshop-cart-390x480-text1-verified.png` — 37986 bytes
+- `bookshop-cart-390x480-text1-verified.txt` — 1879 bytes
+- `bookshop-cart-390x480-text2-verified.png` — 56030 bytes
+- `bookshop-cart-390x480-text2-verified.txt` — 1879 bytes
+- `bookshop-cart-390x844-text1-verified.png` — 53415 bytes
+- `bookshop-cart-390x844-text1-verified.txt` — 1879 bytes
+- `bookshop-cart-390x844-text2-verified.png` — 81398 bytes
+- `bookshop-cart-390x844-text2-verified.txt` — 1879 bytes
+- `bookshop-cart-mobile-contact-verified.jpg` — 289068 bytes
+- `bookshop-cart-verified-text-and-geometry.json` — 220991 bytes
+- `bookshop-cold-offline-after-edit.png` — 99921 bytes
+- `bookshop-cold-offline-after-edit.txt` — 2721 bytes
+- `bookshop-cold-original-differences.json` — 124 bytes
+- `bookshop-cold-original.json` — 13948 bytes
+- `bookshop-cold-reservation-detail.txt` — 5334 bytes
+- `bookshop-desk-1440x960-text1-verified.png` — 118785 bytes
+- `bookshop-desk-1440x960-text1-verified.txt` — 2857 bytes
+- `bookshop-desk-1440x960-text2-verified.png` — 154400 bytes
+- `bookshop-desk-1440x960-text2-verified.txt` — 2857 bytes
+- `bookshop-desk-320x568-text1-verified.png` — 50983 bytes
+- `bookshop-desk-320x568-text1-verified.txt` — 2683 bytes
+- `bookshop-desk-320x568-text2-verified.png` — 26005 bytes
+- `bookshop-desk-320x568-text2-verified.txt` — 2683 bytes
+- `bookshop-desk-390x480-text1-verified.png` — 51244 bytes
+- `bookshop-desk-390x480-text1-verified.txt` — 2683 bytes
+- `bookshop-desk-390x480-text2-verified.png` — 29060 bytes
+- `bookshop-desk-390x480-text2-verified.txt` — 2683 bytes
+- `bookshop-desk-390x844-text1-verified.png` — 75016 bytes
+- `bookshop-desk-390x844-text1-verified.txt` — 2683 bytes
+- `bookshop-desk-390x844-text2-verified.png` — 65530 bytes
+- `bookshop-desk-390x844-text2-verified.txt` — 2683 bytes
+- `bookshop-desk-full.png` — 119642 bytes
+- `bookshop-desk-full.txt` — 2857 bytes
+- `bookshop-desk-mobile-contact-verified.jpg` — 257642 bytes
+- `bookshop-desk-verified-text-and-geometry.json` — 61554 bytes
+- `bookshop-final.json` — 13948 bytes
+- `bookshop-first-1440.png` — 115511 bytes
+- `bookshop-first-1440.txt` — 903 bytes
+- `bookshop-imported-receipt-YB-0001.txt` — 2484 bytes
+- `bookshop-imported-receipt-YB-0002.txt` — 594 bytes
+- `bookshop-manager-mixed-1440.png` — 201246 bytes
+- `bookshop-manager-mixed-1440.txt` — 2325 bytes
+- `bookshop-new-controls-text-audit.json` — 19677 bytes
+- `bookshop-new-edit-390x480-text2.png` — 32182 bytes
+- `bookshop-new-edit-390x480-text2.txt` — 2583 bytes
+- `bookshop-new-record-390x480-text2.png` — 31646 bytes
+- `bookshop-new-record-390x480-text2.txt` — 5009 bytes
+- `bookshop-offline-edited.json` — 14081 bytes
+- `bookshop-offline-imported-receipt-YB-0001.txt` — 2553 bytes
+- `bookshop-offline-receipt-YB-0001.txt` — 2553 bytes
+- `bookshop-offline-reexport.json` — 14081 bytes
+- `bookshop-receipt-YB-0001.txt` — 2484 bytes
+- `bookshop-receipt-YB-0002.txt` — 594 bytes
+- `bookshop-receipt-byte-comparisons.json` — 220 bytes
+- `bookshop-reexport.json` — 13948 bytes
+- `bookshop-reservation-long-1440.png` — 211306 bytes
+- `bookshop-reservation-long-1440.txt` — 2002 bytes
+- `bookshop-roundtrip-differences.json` — 124 bytes
+- `cached-photo-brand-hands.jpg` — 119169 bytes
+- `cached-photo-brand-studio.jpg` — 98248 bytes
+- `cached-photo-family-breakfast.jpg` — 129792 bytes
+- `cached-photo-family-kitchen.jpg` — 200776 bytes
+- `cached-photo-portrait-smile.jpg` — 160233 bytes
+- `cached-photo-portrait-sun.jpg` — 217746 bytes
+- `cached-photo-tainan-alley.jpg` — 459237 bytes
+- `cached-photo-tainan-shennong.jpg` — 351641 bytes
+- `checks.json` — 279807 bytes
+- `cleanup.json` — 2738 bytes
+- `cold-offline-process-proof.json` — 2288 bytes
+- `driver-errors.txt` — 22487 bytes
+- `driver-input.jsonl` — 105899 bytes
+- `fresh-import-shell-warming.json` — 383 bytes
+- `fresh-offline-import-start.json` — 386 bytes
+- `manri-actual-cached-photos-contact.jpg` — 175092 bytes
+- `manri-cached-photos.json` — 1935 bytes
+- `manri-cold-offline-home.png` — 517581 bytes
+- `manri-cold-offline-home.txt` — 2842 bytes
+- `manri-cold-offline-images.json` — 11121 bytes
+- `manri-cold-offline-inquiry.png` — 415214 bytes
+- `manri-cold-offline-inquiry.txt` — 1073 bytes
+- `manri-cold-original-differences.json` — 2 bytes
+- `manri-cold-original.json` — 3291 bytes
+- `manri-eml-attachment.json` — 3291 bytes
+- `manri-eml-byte-and-header-comparisons.json` — 359 bytes
+- `manri-eml-decoded-text.txt` — 4006 bytes
+- `manri-eml-header-differences.json` — 829 bytes
+- `manri-eml-mime.json` — 664 bytes
+- `manri-eml-native-differences.json` — 2 bytes
+- `manri-final.eml` — 10648 bytes
+- `manri-final.json` — 3291 bytes
+- `manri-final.txt` — 4006 bytes
+- `manri-first-1440.png` — 517684 bytes
+- `manri-first-1440.txt` — 2842 bytes
+- `manri-home-1440x960-text1-verified.png` — 517581 bytes
+- `manri-home-1440x960-text1-verified.txt` — 2842 bytes
+- `manri-home-1440x960-text2-verified.png` — 405747 bytes
+- `manri-home-1440x960-text2-verified.txt` — 2842 bytes
+- `manri-home-320x568-text1-verified.png` — 92608 bytes
+- `manri-home-320x568-text1-verified.txt` — 2726 bytes
+- `manri-home-320x568-text2-verified.png` — 96962 bytes
+- `manri-home-320x568-text2-verified.txt` — 2726 bytes
+- `manri-home-390x480-text1-verified.png` — 117732 bytes
+- `manri-home-390x480-text1-verified.txt` — 2726 bytes
+- `manri-home-390x480-text2-verified.png` — 125600 bytes
+- `manri-home-390x480-text2-verified.txt` — 2726 bytes
+- `manri-home-390x844-text1-verified.png` — 143008 bytes
+- `manri-home-390x844-text1-verified.txt` — 2726 bytes
+- `manri-home-390x844-text2-verified.png` — 152073 bytes
+- `manri-home-390x844-text2-verified.txt` — 2726 bytes
+- `manri-home-mobile-contact-verified.jpg` — 249519 bytes
+- `manri-home-verified-text-and-geometry.json` — 303957 bytes
+- `manri-inquiry-1440.png` — 415214 bytes
+- `manri-inquiry-1440.txt` — 1073 bytes
+- `manri-inquiry-1440x960-text1-verified.png` — 415156 bytes
+- `manri-inquiry-1440x960-text1-verified.txt` — 1073 bytes
+- `manri-inquiry-1440x960-text2-verified.png` — 354120 bytes
+- `manri-inquiry-1440x960-text2-verified.txt` — 1073 bytes
+- `manri-inquiry-320x568-text1-verified.png` — 20045 bytes
+- `manri-inquiry-320x568-text1-verified.txt` — 1066 bytes
+- `manri-inquiry-320x568-text2-verified.png` — 29940 bytes
+- `manri-inquiry-320x568-text2-verified.txt` — 1066 bytes
+- `manri-inquiry-390x480-text1-verified.png` — 17926 bytes
+- `manri-inquiry-390x480-text1-verified.txt` — 1066 bytes
+- `manri-inquiry-390x480-text2-verified.png` — 25235 bytes
+- `manri-inquiry-390x480-text2-verified.txt` — 1066 bytes
+- `manri-inquiry-390x844-text1-verified.png` — 41074 bytes
+- `manri-inquiry-390x844-text1-verified.txt` — 1066 bytes
+- `manri-inquiry-390x844-text2-verified.png` — 43002 bytes
+- `manri-inquiry-390x844-text2-verified.txt` — 1066 bytes
+- `manri-inquiry-mobile-contact-verified.jpg` — 203620 bytes
+- `manri-inquiry-verified-text-and-geometry.json` — 83256 bytes
+- `manri-new-controls-text-audit.json` — 19318 bytes
+- `manri-new-handoff-390x480-text2.png` — 32632 bytes
+- `manri-new-handoff-390x480-text2.txt` — 1228 bytes
+- `manri-notes-1440-normal.png` — 469577 bytes
+- `manri-notes-1440-normal.txt` — 1073 bytes
+- `manri-notes-390x480-text2.png` — 43092 bytes
+- `manri-notes-390x480-text2.txt` — 1066 bytes
+- `manri-offline-edited.eml` — 10836 bytes
+- `manri-offline-edited.json` — 3360 bytes
+- `manri-offline-edited.txt` — 4075 bytes
+- `manri-offline-eml-attachment.json` — 3360 bytes
+- `manri-offline-eml-header-differences.json` — 829 bytes
+- `manri-offline-eml-text.txt` — 4075 bytes
+- `manri-offline-reexport.eml` — 10836 bytes
+- `manri-offline-reexport.json` — 3360 bytes
+- `manri-offline-reexport.txt` — 4075 bytes
+- `manri-reexport.eml` — 10648 bytes
+- `manri-reexport.json` — 3291 bytes
+- `manri-reexport.txt` — 4006 bytes
+- `manri-roundtrip-differences.json` — 2 bytes
+- `manri-visible-credits.png` — 500694 bytes
+- `manri-visible-credits.txt` — 2343 bytes
+- `native-undo-baseline.json` — 175 bytes
+- `offline-native-roundtrip-differences.json` — 322 bytes
+- `original-long-document.txt` — 4244 bytes
+- `original-long-text-part1.txt` — 2157 bytes
+- `original-manri-inquiry.txt` — 2536 bytes
+- `original-reservation-note.txt` — 1708 bytes
+- `preregistration-event.json` — 82 bytes
+- `source-notes.md` — 544 bytes
+- `stillwork-1440x960-text1-verified.png` — 83627 bytes
+- `stillwork-1440x960-text1-verified.txt` — 833 bytes
+- `stillwork-1440x960-text1.png` — 239543 bytes
+- `stillwork-1440x960-text1.txt` — 847 bytes
+- `stillwork-1440x960-text2-verified.png` — 170572 bytes
+- `stillwork-1440x960-text2-verified.txt` — 833 bytes
+- `stillwork-1440x960-text2.png` — 196855 bytes
+- `stillwork-1440x960-text2.txt` — 847 bytes
+- `stillwork-320x568-text1-verified.png` — 18475 bytes
+- `stillwork-320x568-text1-verified.txt` — 317 bytes
+- `stillwork-320x568-text1.png` — 45128 bytes
+- `stillwork-320x568-text1.txt` — 62 bytes
+- `stillwork-320x568-text2-verified.png` — 34689 bytes
+- `stillwork-320x568-text2-verified.txt` — 317 bytes
+- `stillwork-320x568-text2.png` — 37714 bytes
+- `stillwork-320x568-text2.txt` — 62 bytes
+- `stillwork-390x480-text1-verified.png` — 19050 bytes
+- `stillwork-390x480-text1-verified.txt` — 317 bytes
+- `stillwork-390x480-text1.png` — 60821 bytes
+- `stillwork-390x480-text1.txt` — 62 bytes
+- `stillwork-390x480-text2-verified.png` — 32723 bytes
+- `stillwork-390x480-text2-verified.txt` — 317 bytes
+- `stillwork-390x480-text2.png` — 37495 bytes
+- `stillwork-390x480-text2.txt` — 62 bytes
+- `stillwork-390x844-text1-verified.png` — 20769 bytes
+- `stillwork-390x844-text1-verified.txt` — 317 bytes
+- `stillwork-390x844-text1.png` — 109167 bytes
+- `stillwork-390x844-text1.txt` — 62 bytes
+- `stillwork-390x844-text2-verified.png` — 36951 bytes
+- `stillwork-390x844-text2-verified.txt` — 317 bytes
+- `stillwork-390x844-text2.png` — 66620 bytes
+- `stillwork-390x844-text2.txt` — 62 bytes
+- `stillwork-cold-first-open.png` — 93003 bytes
+- `stillwork-cold-first-open.txt` — 897 bytes
+- `stillwork-cold-offline-after-edit.png` — 236937 bytes
+- `stillwork-cold-offline-after-edit.txt` — 883 bytes
+- `stillwork-cold-original-differences.json` — 124 bytes
+- `stillwork-cold-original.json` — 9001 bytes
+- `stillwork-complete-reexport.json` — 9001 bytes
+- `stillwork-complete-roundtrip-differences.json` — 124 bytes
+- `stillwork-complete.json` — 9001 bytes
+- `stillwork-documents-1440x960-text1-verified.png` — 238438 bytes
+- `stillwork-documents-1440x960-text1-verified.txt` — 862 bytes
+- `stillwork-documents-1440x960-text2-verified.png` — 196153 bytes
+- `stillwork-documents-1440x960-text2-verified.txt` — 862 bytes
+- `stillwork-documents-320x568-text1-verified.png` — 55774 bytes
+- `stillwork-documents-320x568-text1-verified.txt` — 68 bytes
+- `stillwork-documents-320x568-text2-verified.png` — 42599 bytes
+- `stillwork-documents-320x568-text2-verified.txt` — 68 bytes
+- `stillwork-documents-390x480-text1-verified.png` — 63033 bytes
+- `stillwork-documents-390x480-text1-verified.txt` — 68 bytes
+- `stillwork-documents-390x480-text2-verified.png` — 48708 bytes
+- `stillwork-documents-390x480-text2-verified.txt` — 68 bytes
+- `stillwork-documents-390x844-text1-verified.png` — 114016 bytes
+- `stillwork-documents-390x844-text1-verified.txt` — 68 bytes
+- `stillwork-documents-390x844-text2-verified.png` — 76110 bytes
+- `stillwork-documents-390x844-text2-verified.txt` — 68 bytes
+- `stillwork-documents-mobile-contact-verified.jpg` — 379522 bytes
+- `stillwork-documents-verified-text-and-geometry.json` — 66100 bytes
+- `stillwork-export.json` — 7226 bytes
+- `stillwork-final.json` — 7559 bytes
+- `stillwork-first-1440.png` — 39427 bytes
+- `stillwork-geometry.json` — 21110 bytes
+- `stillwork-long-editor-1440.png` — 202623 bytes
+- `stillwork-long-editor-1440.txt` — 464 bytes
+- `stillwork-mixed-1440.png` — 246531 bytes
+- `stillwork-mixed-1440.txt` — 871 bytes
+- `stillwork-mobile-contact-verified.jpg` — 158727 bytes
+- `stillwork-mobile-contact.jpg` — 340180 bytes
+- `stillwork-new-editor-390x480-text2.png` — 40269 bytes
+- `stillwork-new-editor-390x480-text2.txt` — 68 bytes
+- `stillwork-new-editor-text-audit.json` — 10817 bytes
+- `stillwork-offline-edited.json` — 9210 bytes
+- `stillwork-offline-reexport.json` — 9210 bytes
+- `stillwork-reexport.json` — 7226 bytes
+- `stillwork-roundtrip-differences.json` — 124 bytes
+- `stillwork-verified-text-and-geometry.json` — 35039 bytes
+- `undo-observations.json` — 5346 bytes

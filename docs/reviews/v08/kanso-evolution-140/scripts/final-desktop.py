@@ -1,0 +1,25 @@
+assert buildproc.wait()==0
+buildlog.close()
+reset_text()
+page.set_viewport_size({'width':1440,'height':960})
+page.reload(wait_until='networkidle')
+page.get_by_role('textbox',name='筆記內容',exact=True).wait_for()
+assert note_text()==expected_main
+if page.get_by_role('button',name='展開筆記清單',exact=True).is_visible():page.get_by_role('button',name='展開筆記清單',exact=True).click()
+page.locator('.note-primary .note-workspace').evaluate('(e)=>e.scrollTo(0,0)')
+page.evaluate('document.activeElement?.blur()')
+page.mouse.move(3,110)
+page.wait_for_timeout(600)
+assert page.locator('.note-row-meta').first.evaluate('(e)=>getComputedStyle(e).position')=='static'
+final_desktop={'normal':geometry()}
+snap('23-final-desktop-writing')
+scale_text('24-final-desktop-200')
+page.locator('.note-primary .note-workspace').evaluate('(e)=>e.scrollTo(0,0)')
+page.wait_for_timeout(600)
+final_desktop['enlarged']=geometry()
+final_desktop['listTextBounds']=page.locator('.notes-pane .note-row').evaluate_all('(es)=>es.filter(e=>e.getClientRects().length).map(e=>({id:e.querySelector("[data-note-id]").dataset.noteId,title:e.querySelector(".note-row-title").getBoundingClientRect().toJSON(),meta:e.querySelector(".note-row-meta")?.getBoundingClientRect().toJSON(),row:e.getBoundingClientRect().toJSON(),action:e.querySelector(".row-more").getBoundingClientRect().toJSON()}))')
+assert all(x['meta']['top']>=x['title']['bottom'] for x in final_desktop['listTextBounds'])
+snap('24-final-desktop-200')
+(EV/'final-desktop-geometry.json').write_text(json.dumps(final_desktop,ensure_ascii=False,indent=2))
+emit({'rowHeights':[x['rect']['height'] for x in final_desktop['normal']['list']],'desktop200Overlap':False,'gaps':[x['meta']['top']-x['title']['bottom'] for x in final_desktop['listTextBounds']]})
+reset_text()
