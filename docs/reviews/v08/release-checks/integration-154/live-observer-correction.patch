@@ -1,0 +1,48 @@
+--- first/verify-live-publication.py
++++ actual-published-link/verify-live-publication.py
+@@ -2,6 +2,7 @@
+ from datetime import datetime, timezone
+ import json, urllib.request, subprocess
+ from playwright.sync_api import sync_playwright
++from bs4 import BeautifulSoup
+ R=Path('/home/nvidia/ping/productive-ui')
+ E=R/'evidence/v08/release-checks/integration-154/live'
+ E.mkdir(parents=True,exist_ok=True)
+@@ -16,17 +17,36 @@
+     target=E/'installed'/rel;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(body)
+     installed.append({'file':rel,'url':url,'status':status,'bytes':len(body),'completeSourceEqual':True})
+ http=[]
+-for rel in ['llms.txt','reference.css','work/assets/stillwork48.png','studies/plain-brief-bookshop/packages/bookshop-refinement-11-offline.zip']:
++for rel in ['llms.txt','reference.css','work/assets/stillwork48.png']:
+     status,body=fetch(SITE+'/'+rel);assert status==200 and body==(R/'docs'/rel).read_bytes(),rel
+     http.append({'url':SITE+'/'+rel,'status':status,'bytes':len(body),'completeSourceEqual':True})
+ for rel in ['atlas-cold-149/phase1-sealed-report.md','kanso-cold-150/phase1-report.md','ordinary-cold-151/phase1-report.md']:
+     url='https://raw.githubusercontent.com/susuky/productive-ui/980aba8df3800d9c2811f9074e0fc4dd78a7f2be/docs/reviews/v08/'+rel
+     status,body=fetch(url);assert status==200 and body==(R/'docs/reviews/v08'/rel).read_bytes(),rel
+     http.append({'url':url,'status':status,'bytes':len(body),'completeSealedReportEqual':True})
++wrapperStatus,wrapperBody=fetch(SITE+'/studies/plain-brief-bookshop/')
++assert wrapperStatus==200
++(E/'bookshop-wrapper.html').write_bytes(wrapperBody)
++wrapper=BeautifulSoup(wrapperBody,'html.parser')
++packageLinks=[a['href'] for a in wrapper.find_all('a',href=True) if 'bookshop-refinement-11-offline.zip' in a['href']]
++assert len(packageLinks)==1 and '/980aba8df3800d9c2811f9074e0fc4dd78a7f2be/' in packageLinks[0]
+ views=[]
+ with sync_playwright() as pw:
+     browser=pw.chromium.launch(executable_path='/home/nvidia/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome',headless=True,args=['--no-sandbox'])
+     try:
++        packageContext=browser.new_context(viewport={'width':390,'height':844},accept_downloads=True)
++        packagePage=packageContext.new_page()
++        packageResponse=packagePage.goto(SITE+'/studies/plain-brief-bookshop/',wait_until='networkidle',timeout=45000)
++        assert packageResponse.status==200
++        with packagePage.expect_download(timeout=45000) as downloadInfo:
++            packagePage.locator('a[href="'+packageLinks[0]+'"]').click()
++        download=downloadInfo.value
++        assert download.failure() is None
++        downloaded=E/'bookshop-refinement-11-offline.zip'
++        download.save_as(downloaded)
++        assert downloaded.read_bytes()==(R/'docs/studies/plain-brief-bookshop/packages/bookshop-refinement-11-offline.zip').read_bytes()
++        http.append({'url':packageLinks[0],'downloadCompleted':True,'bytes':downloaded.stat().st_size,'completeSourceEqual':True,'method':'Clicked the actual published bookshop download link in Chromium. The Pages build keeps ZIP archives in the Git repository.'})
++        packageContext.close()
+         for route,heading in [('/compare/','Latest operated product reviews.'),('/evidence/','Read the latest sealed judgments.'),('/work/',None)]:
+             for width,height in [(1440,960),(390,844)]:
+                 context=browser.new_context(viewport={'width':width,'height':height})

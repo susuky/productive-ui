@@ -40,12 +40,12 @@ function cleanRecord(record){
 try{const stored=localStorage.getItem(KEY);if(stored)draft=cleanRecord(JSON.parse(stored));}catch(e){storageError=true;}
 function hasContent(){return fields.some(k=>k!=='timing'&&draft[k])||draft.references.length>0;}
 function timeString(date){return new Date(date).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false});}
-function save({manual=false,edited=true}={}){
+function save({manual=false,edited=true,quiet=false}={}){
  const now=new Date().toISOString();
  if(edited)draft.updatedAt=now;
  const next={...draft};
  if(manual)next.savedAt=now;
- try{localStorage.setItem(KEY,JSON.stringify(next));draft=next;dirty=false;storageError=false;setSaveStatus(manual?'詢問草稿已保存':'草稿已自動保存');return true;}
+ try{localStorage.setItem(KEY,JSON.stringify(next));draft=next;dirty=false;const recovered=storageError;storageError=false;if(!quiet||recovered)setSaveStatus(manual?'詢問草稿已保存':'草稿已自動保存');return true;}
  catch(e){dirty=true;storageError=true;setSaveStatus();return false;}
 }
 function setSaveStatus(message){
@@ -139,7 +139,7 @@ function changePhoto(delta){const list=viewerPhotos();const i=list.findIndex(p=>
 $('previous-photo').addEventListener('click',()=>changePhoto(-1));$('next-photo').addEventListener('click',()=>changePhoto(1));
 dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();changePhoto(-1);}if(e.key==='ArrowRight'){e.preventDefault();changePhoto(1);}});
 function syncTiming(){const fixed=draft.timing==='fixed';$('month-field').hidden=fixed;$('date-field').hidden=!fixed;}
-function populateForm(){fields.forEach(k=>{$(k).value=draft[k];});syncTiming();renderSelected();setSaveStatus();requestAnimationFrame(fitBrief);}
+function populateForm(){fields.forEach(k=>{$(k).value=draft[k];});syncTiming();renderSelected();setSaveStatus();}
 function renderSelected(){
  const host=$('selected-refs');host.replaceChildren();
  if(!draft.references.length)return;
@@ -169,10 +169,20 @@ function renderSummary(){
  }
  const host=$('summary');host.replaceChildren(summaryLine('拍攝方案',s?s.name:'一起討論'),summaryLine('方案費用',serviceQuote(s)),summaryLine('時間 / 精修',s?s.minutes+' 分鐘 / '+s.images+' 張':'選擇方案後顯示'),summaryLine('拍攝人數',draft.people?draft.people+' 人':'待討論'),summaryLine(draft.timing==='fixed'?'指定日期':'希望月份',draft.timing==='fixed'?(draft.date||'待填日期'):(draft.month||'時間彈性')),summaryLine('收藏方向',draft.references.length+' 張'));
  const note=document.createElement('p');note.className='summary-note';note.textContent=draft.purpose||'想把照片用在哪裡？把用途寫下來，更容易決定適合的畫面。';host.append(note);
- $('inquiry-text').value=inquiryText();requestAnimationFrame(fitBrief);
+ $('inquiry-text').value=inquiryText();
 }
-form.addEventListener('input',event=>{if(!fields.includes(event.target.name)||draft[event.target.name]===event.target.value)return;draft[event.target.name]=event.target.value;dirty=true;syncTiming();save();renderSummary();fitBrief();});
-form.addEventListener('change',event=>{if(!fields.includes(event.target.name)||draft[event.target.name]===event.target.value)return;draft[event.target.name]=event.target.value;syncTiming();save();renderSummary();});
+form.addEventListener('input',event=>{
+ if(!fields.includes(event.target.name)||draft[event.target.name]===event.target.value)return;
+ draft[event.target.name]=event.target.value;dirty=true;
+ const selection=event.target.tagName==='SELECT'||['number','month','date'].includes(event.target.type);
+ save({quiet:!selection});
+ if(selection){syncTiming();renderSummary();}
+});
+form.addEventListener('change',event=>{
+ if(!fields.includes(event.target.name))return;
+ const changed=draft[event.target.name]!==event.target.value;draft[event.target.name]=event.target.value;
+ syncTiming();save({edited:changed});renderSummary();
+});
 form.addEventListener('compositionstart',()=>composing=true);form.addEventListener('compositionend',()=>composing=false);
 form.addEventListener('keydown',e=>{if(e.key==='Enter'&&(composing||e.isComposing))e.preventDefault();});
 form.addEventListener('submit',event=>{event.preventDefault();if(composing)return;const edited=fields.some(k=>draft[k]!==$(k).value);fields.forEach(k=>draft[k]=$(k).value);const saved=save({manual:true,edited});renderSummary();toast(saved?'詢問草稿已保存':'儲存失敗，可在移轉草稿下載完整內容。');});
@@ -277,20 +287,7 @@ $('studio-settings-form').addEventListener('submit',event=>{
  renderSummary();studioDialog.close();toast('工作室設定已儲存');
 });
 
-let briefMeasurements=new Map();
-function fitBrief(){
- for(const id of ['notes','inquiry-text']){
-  const field=$(id);if(!field.getClientRects().length)continue;
-  const style=getComputedStyle(field),before=briefMeasurements.get(id);
-  const next={width:field.clientWidth,font:style.fontSize,line:style.lineHeight,value:field.value};
-  if(before&&Object.keys(next).every(k=>before[k]===next[k]))continue;
-  briefMeasurements.set(id,next);field.style.height='auto';
-  field.style.height=(field.scrollHeight+parseFloat(style.borderTopWidth)+parseFloat(style.borderBottomWidth))+'px';
- }
-}
-const briefObserver=new ResizeObserver(fitBrief);briefObserver.observe(form);
-for(const id of ['notes','inquiry-text'])new MutationObserver(fitBrief).observe($(id),{attributes:true,attributeFilter:['style']});
-document.querySelector('.text-preview').addEventListener('toggle',()=>requestAnimationFrame(fitBrief));
+document.querySelector('.text-preview').addEventListener('toggle',()=>{$('inquiry-text').value=inquiryText();});
 $('download-text').addEventListener('click',()=>downloadFile(inquiryText(),'text/plain;charset=utf-8','manri-inquiry.txt'));
 function route(){
  const isInquiry=location.hash==='#inquiry';document.body.classList.toggle('is-inquiry',isInquiry);$('home-view').hidden=isInquiry;$('inquiry-view').hidden=!isInquiry;
@@ -300,6 +297,9 @@ function route(){
  else if(location.hash&&location.hash!=='#home'){const target=document.getElementById(location.hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView());}
  else if(location.hash==='#home')window.scrollTo(0,0);
 }
-window.addEventListener('hashchange',route);
+const siteMenu=document.querySelector('.site-menu');
+siteMenu.addEventListener('click',event=>{if(event.target.closest('a'))siteMenu.open=false;});
+siteMenu.addEventListener('keydown',event=>{if(event.key==='Escape'){siteMenu.open=false;siteMenu.querySelector('summary').focus();}});
+window.addEventListener('hashchange',()=>{siteMenu.open=false;route();});
 renderGallery();populateForm();renderSummary();route();
 })();

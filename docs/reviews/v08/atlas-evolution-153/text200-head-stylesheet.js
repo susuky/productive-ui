@@ -1,0 +1,12 @@
+() => {
+ let root=document.getElementById('atlas153-text-root');
+ if(!root){root=document.createElement('style');root.id='atlas153-text-root';root.textContent='html{font-size:16px!important;zoom:1!important}';document.head.append(root)}
+ let sheet=document.getElementById('atlas153-text-200');
+ if(sheet)sheet.remove();
+ const selector=e=>{const p=[];for(let n=e;n&&n.tagName!=='HTML';n=n.parentElement){const tag=n.tagName.toLowerCase();const siblings=[...n.parentElement.children].filter(s=>s.tagName===n.tagName);p.unshift(tag+':nth-of-type('+(siblings.indexOf(n)+1)+')')}return p.join('>')};
+ const base=[...document.querySelectorAll('body,body *')].filter(e=>e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})&&e.getClientRects().length).map(e=>{const s=getComputedStyle(e);return {e,selector:selector(e),font:parseFloat(s.fontSize),line:parseFloat(s.lineHeight),lineText:s.lineHeight}});
+ sheet=document.createElement('style');sheet.id='atlas153-text-200';sheet.textContent=base.map(o=>o.selector+'{font-size:'+o.font*2+'px!important;'+(Number.isFinite(o.line)?'line-height:'+o.line*2+'px!important;':'')+'}').join('\n');document.head.append(sheet);
+ window.__atlas153Fonts=base; const measurements=base.map(o=>{const s=getComputedStyle(o.e),r=o.e.getBoundingClientRect();return {selector:o.selector,tag:o.e.tagName,text:o.e.children.length?null:o.e.textContent,aria:o.e.getAttribute('aria-label'),value:'value'in o.e?o.e.value:null,baseFont:o.font,font:parseFloat(s.fontSize),baseLine:o.lineText,line:s.lineHeight,visible:o.e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}),rect:{x:r.x,y:r.y,width:r.width,height:r.height},clientWidth:o.e.clientWidth,scrollWidth:o.e.scrollWidth,overflowX:s.overflowX,overflowY:s.overflowY}});
+ const mismatch=measurements.filter(o=>Math.abs(o.font-o.baseFont*2)>.05||(Number.isFinite(parseFloat(o.baseLine))&&Math.abs(parseFloat(o.line)-parseFloat(o.baseLine)*2)>.1));
+ return {viewport:{width:innerWidth,height:innerHeight},rootFont:getComputedStyle(document.documentElement).fontSize,zoom:getComputedStyle(document.documentElement).zoom,documentWidth:document.documentElement.scrollWidth,count:measurements.length,mismatch,measurements};
+}

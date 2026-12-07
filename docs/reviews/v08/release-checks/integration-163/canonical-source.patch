@@ -1,0 +1,413 @@
+--- a/docs/demo/demo.js
++++ b/docs/demo/demo.js
+@@ -62,11 +62,13 @@
+ const params = new URLSearchParams(location.search);
+ document.body.classList.toggle('direction-a',params.get('layout')==='rail');
+ document.body.classList.toggle('direction-b',params.get('layout')!=='rail');
+-let scene = ['inbox','editor','analytics'].includes(params.get('scene')) ? params.get('scene') : 'inbox';
++let returnView={};
++try{returnView=JSON.parse(localStorage.getItem(storageKey+'.view')||'{}');}catch(_){}
++let scene = ['inbox','editor','analytics'].includes(params.get('scene')) ? params.get('scene') : ['inbox','editor','analytics'].includes(returnView.scene) ? returnView.scene : !state.tickets.length&&state.notes.length ? 'editor' : 'inbox';
+ let mode = params.get('mode') === 'before' ? 'before' : 'after';
+-let selectedTicket = state.tickets.find(t=>t.status!=='archived')?.id ?? null;
++let selectedTicket = state.tickets.some(t=>t.id===returnView.selectedTicket) ? returnView.selectedTicket : state.tickets.find(t=>t.status!=='archived')?.id ?? null;
+ let selectedNote = state.notes.some(n=>n.id===recoveredSelection) ? recoveredSelection : state.notes[0]?.id ?? null;
+-let inboxQuery = '', inboxFilter = 'active', detailOpen = scene==='editor'&&state.documentView?.detailOpen===true, notesQuery = '';
++let inboxQuery = '', inboxFilter = 'active', detailOpen = returnView.scene===scene ? returnView.detailOpen===true : scene==='editor'&&state.documentView?.detailOpen===true, notesQuery = '';
+ let range = 14, analyticsView = 'chart', editorPreview = state.documentView?.preview===true;
+ let undoArchive = null, toastTimer;
+ const positions = new Map(state.documentView?.positions);
+@@ -193,6 +195,7 @@
+   if(!action)toastTimer=setTimeout(()=>{box.hidden=true;},4200);
+ }
+ function setUrl() {
++  try{localStorage.setItem(storageKey+'.view',JSON.stringify({scene,selectedTicket,detailOpen}));}catch(_){}
+   const u=new URL(location.href);u.searchParams.set('scene',scene);u.searchParams.set('mode',mode);
+   try {history.replaceState(null,'',u);} catch (_) {}
+ }
+@@ -267,7 +270,7 @@
+ let conversationEntry=null;
+ function inbox() {
+   if(mode==='after'&&!state.tickets.length)return heading('Conversations','','','0 conversations')+
+-    '<section class="conversation-entry" aria-label="New conversation"><form id="inbox-start-form" class="entry-form"><div class="entry-heading"><h2>New conversation</h2><div class="entry-actions"><button class="btn" id="entry-new-document" type="button">New document</button><button class="btn primary" type="submit">Save</button></div></div><div class="entry-contact"><label>Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label></div><label class="entry-subject">Subject<input name="subject" placeholder="Conversation subject" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="entry-message">Message or call note<textarea name="body" rows="10" placeholder="Write the message…" required>'+esc(conversationEntry?.body||'')+'</textarea></label></form></section>';
++    '<section class="conversation-entry" aria-label="New conversation"><form id="inbox-start-form" class="entry-form"><div class="entry-heading"><h1>New conversation</h1><div class="entry-actions"><button class="btn" id="entry-new-document" type="button">New document</button><button class="btn primary" type="submit">Save</button></div></div><div class="entry-contact"><label>Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label></div><label class="entry-subject">Subject<input name="subject" placeholder="Conversation subject" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="entry-message">Message or call note<textarea name="body" rows="10" placeholder="Write the message…" required>'+esc(conversationEntry?.body||'')+'</textarea></label></form></section>';
+   const active=state.tickets.filter(t=>t.status!=='archived').length;
+   return heading('Conversations','Keep conversations and reply drafts together on this device.','<button class="btn before-control" id="show-archive">'+icon('archive')+'Archived</button>',active+(active===1?' conversation':' conversations'))+
+     banner('Your conversations, all in one place','Save conversations, prepare replies, and keep a record of your work.')+
+@@ -350,7 +353,7 @@
+   const n=noteById();
+   const linkedConversation=n&&state.tickets.find(t=>t.id===n.conversationId);
+   const rows=state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+(dirtyNotes.has(note.id)?'Draft':activityTime('document',note.id))+'</small><p>'+esc(noteExcerpt(note.body))+'</p></button>').join('');
+-  return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button>'+(linkedConversation?'<button class="btn linked-conversation" id="open-linked-conversation" aria-label="Open linked conversation" title="Open linked conversation">'+icon('arrow')+'<span class="linked-desktop-label">Conversation</span><span class="linked-phone-label">Reply</span></button>':'')+'<button class="btn primary" id="save-note"'+(!n||!dirtyNotes.has(n.id)?' disabled':'')+'>'+icon('check')+'<span class="save-label">'+(dirtyNotes.has(n?.id)?'Save':'Saved')+'</span></button><details class="notes-data-menu"><summary aria-label="Document actions" title="Document actions">'+icon('more')+'</summary><div>'+(linkedConversation?'<button type="button" id="unlink-conversation">Unlink conversation</button>':'')+(n?'<button type="button" id="delete-note">Delete document</button>':'')+'</div></details>',state.notes.length+(state.notes.length===1?' note':' notes'))+
++  return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button>'+(linkedConversation?'<button class="btn linked-conversation" id="open-linked-conversation" aria-label="Reply in linked conversation" title="Open linked conversation">'+icon('arrow')+'<span class="linked-desktop-label">Conversation</span><span class="linked-phone-label">Reply</span></button>':'')+'<button class="btn primary" id="save-note"'+(!n||!dirtyNotes.has(n.id)?' disabled':'')+'>'+icon('check')+'<span class="save-label">'+(dirtyNotes.has(n?.id)?'Save':'Saved')+'</span></button><details class="notes-data-menu"><summary aria-label="Document actions" title="Document actions">'+icon('more')+'</summary><div>'+(linkedConversation?'<button type="button" id="unlink-conversation">Unlink conversation</button>':'')+(n?'<button type="button" id="delete-note">Delete document</button>':'')+'</div></details>',state.notes.length+(state.notes.length===1?' note':' notes'))+
+     banner('A home for your ideas','Capture your thoughts, revise your documents, and keep your work together.')+
+     '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents"><div class="notes-list-head"><label class="note-search">'+icon('search')+'<span class="visually-hidden">Search notes</span><input type="search" id="notes-search" placeholder="Search notes" value="'+esc(notesQuery)+'"></label></div>'+rows+'<p class="notes-empty" hidden>No notes found.</p></section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><button class="icon-btn" id="redo-edit" aria-label="Redo edit" title="Redo">'+icon('redo')+'</button><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'<span class="outline-action-label">Outline</span></summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview" tabindex="-1"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Edit':'Preview')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty document-start"><button class="btn" id="empty-new-note"><span class="start-document-plus" aria-hidden="true">+</span>New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
+ }
+@@ -526,7 +529,30 @@
+   body.split('\n').forEach(line=>{if(/^#{1,3} /.test(line))headings.push({offset,title:line.replace(/^#+ /,''),deep:line.startsWith('###')});offset+=line.length+1;});
+   return headings.length?headings.map(h=>'<button data-offset="'+h.offset+'"'+(h.deep?' class="outline-h3"':'')+'>'+esc(h.title)+'</button>').join(''):'<span style="font-size:11px;color:#95a0af">Add a # heading</span>';
+ }
+-function pushHistory(n){const h=histories.get(n.id)||{past:[],future:[]};h.past.push({title:n.title,body:n.body});if(h.past.length>60)h.past.shift();h.future=[];histories.set(n.id,h);}
++let editGroup=null,preparedEdit=null;
++function editSnapshot(n,field=document.activeElement){
++  const isField=field?.matches?.('#note-title,#note-body');
++  return {title:n.title,body:n.body,...(isField?{field:field.id,start:field.selectionStart,end:field.selectionEnd,scrollTop:field.scrollTop}:{})};
++}
++function pushHistory(n,field){
++  editGroup=null;
++  const h=histories.get(n.id)||{past:[],future:[]};h.past.push(editSnapshot(n,field));
++  if(h.past.length>60)h.past.shift();h.future=[];histories.set(n.id,h);
++}
++function beginNoteEdit(event){
++  const field=event.target,n=noteById();
++  const kind=['insertText','insertLineBreak','insertParagraph'].includes(event.inputType)?'insert':event.inputType;
++  const consecutive=['insert','deleteContentBackward','deleteContentForward'].includes(kind)&&field.selectionStart===field.selectionEnd;
++  const composing=event.isComposing||kind==='insertCompositionText';
++  const joins=editGroup?.id===n.id&&editGroup.field===field.id&&editGroup.kind===kind&&(composing||(consecutive&&editGroup.caret===field.selectionStart));
++  if(!joins)pushHistory(n,field);
++  editGroup={id:n.id,field:field.id,kind,caret:field.selectionStart};preparedEdit=field;
++}
++function inputNote(event,key){
++  const field=event.target,n=noteById();if(n[key]===field.value){preparedEdit=null;return;}
++  if(preparedEdit!==field)pushHistory(n,field);
++  n[key]=field.value;preparedEdit=null;if(editGroup)editGroup.caret=field.selectionStart;markDirty(n);
++}
+ function markDirty(n) {
+   fitDocumentTitle();syncHistoryControls();
+   const saved=savedNotes.find(note=>note.id===n.id);
+@@ -636,9 +662,11 @@
+   const n=noteById(),h=histories.get(n?.id),from=h?.[direction==='undo'?'past':'future'];
+   if(!from?.length){toast(direction==='undo'?'No edits to undo.':'No edits to redo.');return;}
+   const to=h[direction==='undo'?'future':'past'];
+-  to.push({title:n.title,body:n.body});
++  editGroup=null;preparedEdit=null;to.push(editSnapshot(n,field));
+   const next=from.pop();n.title=next.title;n.body=next.body;
+-  $('#note-title').value=n.title;$('#note-body').value=n.body;markDirty(n);field?.focus({preventScroll:true});
++  $('#note-title').value=n.title;$('#note-body').value=n.body;markDirty(n);
++  const target=$('#'+(next.field||field?.id||'note-body'));target?.focus({preventScroll:true});
++  if(target){const start=Math.min(next.start??target.selectionStart,target.value.length),end=Math.min(next.end??start,target.value.length);target.setSelectionRange(start,end);if(next.scrollTop!==undefined)target.scrollTop=next.scrollTop;}
+ }
+ function syncHistoryControls(){const h=histories.get(selectedNote);if($('#undo-edit'))$('#undo-edit').disabled=!h?.past.length;if($('#redo-edit'))$('#redo-edit').disabled=!h?.future.length;}
+ function undoEdit(field){moveEdit('undo',field);}
+@@ -741,11 +769,16 @@
+   $('#new-note').addEventListener('click',newNote);$('#save-note').addEventListener('click',saveNote);$('#empty-new-note')?.addEventListener('click',newNote);
+   $$('[data-note]').forEach(b=>b.addEventListener('click',()=>{selectedNote=Number(b.dataset.note);detailOpen=true;persist();render();if(matchMedia('(max-width:760px)').matches)$('#back-notes')?.focus();else $('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});}));
+   $('#back-notes')?.addEventListener('click',()=>{detailOpen=false;render();$('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});});
+-  $('#note-title')?.addEventListener('input',e=>{const n=noteById();if(n.title===e.target.value)return;pushHistory(n);n.title=e.target.value;markDirty(n);});
++  $('#note-title')?.addEventListener('input',e=>inputNote(e,'title'));
+   $('#note-title')?.addEventListener('blur',e=>{if(mode==='after')e.target.scrollTop=0;});
+-  $('#note-body')?.addEventListener('input',e=>{const n=noteById();if(n.body===e.target.value)return;pushHistory(n);n.body=e.target.value;markDirty(n);});
++  $('#note-body')?.addEventListener('input',e=>inputNote(e,'body'));
+   $('#undo-edit')?.addEventListener('click',()=>undoEdit());
+   $('#redo-edit')?.addEventListener('click',()=>redoEdit());syncHistoryControls();
++  for(const field of [$('#note-title'),$('#note-body')]){
++    field?.addEventListener('beforeinput',beginNoteEdit);
++    for(const type of ['pointerdown','blur','compositionstart','compositionend'])field?.addEventListener(type,()=>{editGroup=null;});
++    field?.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key))editGroup=null;});
++  }
+   for(const field of [$('#note-title'),$('#note-body')]) field?.addEventListener('keydown',e=>{
+     if(!(e.ctrlKey||e.metaKey)||e.altKey||e.isComposing||e.keyCode===229)return;
+     const key=e.key.toLowerCase();
+--- a/docs/demo/evolution.css
++++ b/docs/demo/evolution.css
+@@ -2,7 +2,7 @@
+ .mode-after .conversation-entry{flex:1 1 auto;min-height:0;overflow:auto;padding:32px;background:#edf0e9}
+ .mode-after .entry-form{max-width:54rem;margin:0 auto;background:#fffef9;border-top:3px solid #284f45;padding:28px 32px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+ .mode-after .entry-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+-.mode-after .entry-heading h2{font:600 1.5rem/1.45 Manrope,system-ui,sans-serif;letter-spacing:-.035em;margin:0;color:#243e32}
++.mode-after .entry-heading h1{font:600 1.5rem/1.45 Manrope,system-ui,sans-serif;letter-spacing:-.035em;margin:0;color:#243e32}
+ .mode-after .entry-heading .btn{min-height:44px;min-width:6em}
+ .mode-after .entry-contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));gap:20px}
+ .mode-after .entry-form label{display:block;min-width:0;color:#4b5e50;font-size:.875rem;line-height:1.5}
+@@ -21,7 +21,7 @@
+ @media(max-width:760px){
+  .mode-after .conversation-entry{padding:16px}
+  .mode-after .entry-form{padding:20px;gap:20px}
+- .mode-after .entry-heading h2{font-size:1.25rem}
++ .mode-after .entry-heading h1{font-size:1.25rem}
+  .mode-after .entry-contact{gap:16px}
+  .mode-after .thread-top{padding:10px 12px}
+ }
+@@ -61,7 +61,7 @@
+ .mode-after .conversation-entry{display:flex;align-items:flex-start;padding:46px 5%;background:transparent}
+ .mode-after .entry-form{flex:1;max-width:66rem;border:1px solid #c4cdbd;box-shadow:0 12px 32px #203f3510;padding:34px 40px 40px;gap:24px}
+ .mode-after .entry-heading{border-bottom:1px solid #c4cdbd;padding-bottom:22px}
+-.mode-after .entry-heading h2{font:400 2.2rem/1.2 Georgia,serif;letter-spacing:-.035em}
++.mode-after .entry-heading h1{font:400 2.2rem/1.2 Georgia,serif;letter-spacing:-.035em}
+ .mode-after .entry-form label{font-weight:500;color:#354d40}
+ .mode-after .entry-subject input{font:400 1.35rem/1.5 Georgia,serif;border:0;border-bottom:1px solid #b8c6b3;border-radius:0;padding:8px 0 14px;background:transparent}
+ .mode-after .entry-message textarea{background:#fffef9;border-color:#b8c6b3;min-height:16rem}
+@@ -70,7 +70,7 @@
+ .mode-after.direction-b .entry-message{grid-row:4}
+ .mode-after.direction-a .entry-form{grid-template-columns:minmax(12rem,.7fr) minmax(0,1.7fr);column-gap:32px;padding:0}
+ .mode-after.direction-a .entry-heading{grid-column:1/-1;margin:0;padding:28px 32px;background:#203f35;border:0;color:#f7f4e9}
+-.mode-after.direction-a .entry-heading h2{color:inherit}
++.mode-after.direction-a .entry-heading h1{color:inherit}
+ .mode-after.direction-a .entry-heading .btn{border-color:#d5e3b8;background:#d5e3b8;color:#203f35}
+ .mode-after.direction-a .entry-contact{grid-column:1;grid-row:2/4;display:flex;flex-direction:column;padding:0 0 32px 32px}
+ .mode-after.direction-a .entry-subject{grid-column:2;grid-row:2;margin-right:32px}
+@@ -116,7 +116,7 @@
+  .mode-after .conversation-entry{padding:16px 12px}
+  .mode-after .entry-form{padding:22px 18px;gap:20px}
+  .mode-after .entry-heading{gap:12px;padding-bottom:18px;flex-wrap:nowrap;align-items:flex-start}
+- .mode-after .entry-heading h2{font-size:1.75rem;max-width:12ch}
++ .mode-after .entry-heading h1{font-size:1.75rem;max-width:12ch}
+  .mode-after .entry-heading .btn{min-width:0;padding:10px 14px;flex:none}
+  .mode-after .entry-contact{grid-template-columns:minmax(0,1fr)}
+  .mode-after .entry-form textarea{height:auto;min-height:15rem}
+@@ -198,7 +198,7 @@
+ .design-a .reply-box{background:#fffcf5!important;border-color:#b8aa96!important}
+ .design-a .entry-form{border:0!important;box-shadow:none!important;max-width:64rem!important;background:#fffcf5!important;grid-template-columns:minmax(10rem,.65fr) minmax(0,1.8fr)!important;gap:24px 42px!important;padding:32px 42px 42px!important}
+ .design-a .entry-heading{grid-column:1/-1!important;border-bottom:2px solid #994c37!important}
+-.design-a .entry-heading h2{font:400 2.25rem/1.2 Georgia,serif!important;color:#293b36!important}
++.design-a .entry-heading h1{font:400 2.25rem/1.2 Georgia,serif!important;color:#293b36!important}
+ .design-a .entry-contact{grid-column:1!important;grid-row:2/4!important;display:flex!important;flex-direction:column!important;gap:24px!important}
+ .design-a .entry-subject{grid-column:2!important;grid-row:2!important}
+ .design-a .entry-message{grid-column:2!important;grid-row:3!important}
+@@ -230,7 +230,7 @@
+  .design-a .ticket-subject{font-size:1.1875rem!important}
+  .design-a .conversation-entry{padding:20px 12px!important}
+  .design-a .entry-form{display:flex!important;flex-direction:column!important;padding:22px 18px!important;gap:22px!important}
+- .design-a .entry-heading h2{font-size:1.75rem!important}
++ .design-a .entry-heading h1{font-size:1.75rem!important}
+  .design-a .entry-subject{order:1}
+  .design-a .entry-message{order:2}
+  .design-a .entry-contact{order:3}
+@@ -262,7 +262,7 @@
+ .mode-after .thread-top .link-document{min-height:44px;white-space:normal;font-size:.875rem;line-height:1.5;padding:8px 10px}
+ @media(max-width:760px){
+  .mode-after .entry-heading{flex-wrap:wrap}
+- .mode-after .entry-heading h2{max-width:none}
++ .mode-after .entry-heading h1{max-width:none}
+  .mode-after .entry-actions{margin-left:auto}
+  .mode-after.design-a .thread-top{padding-inline:8px!important;gap:4px}
+  .mode-after .thread-top .link-document{flex:0 1 auto;min-width:min-content;padding-inline:0}
+@@ -276,7 +276,7 @@
+ body.mode-after.direction-b.design-a.empty-conversations .conversation-entry{padding:24px 3%!important;align-items:stretch}
+ body.mode-after.direction-b.design-a.empty-conversations .entry-form{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto minmax(16rem,1fr);width:100%;max-width:60rem!important;min-height:calc(100dvh - 48px);padding:12px 24px 20px!important;gap:18px!important;margin:0 auto}
+ body.mode-after.direction-b.design-a.empty-conversations .entry-heading{grid-row:1!important;grid-column:1!important;padding-bottom:16px;border-bottom-width:1px!important}
+-body.mode-after.direction-b.design-a.empty-conversations .entry-heading h2{font-size:2rem!important}
++body.mode-after.direction-b.design-a.empty-conversations .entry-heading h1{font-size:2rem!important}
+ body.mode-after.direction-b.design-a.empty-conversations .entry-contact{grid-row:2!important;grid-column:1!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px!important}
+ body.mode-after.direction-b.design-a.empty-conversations .entry-subject{grid-row:3!important;grid-column:1!important}
+ body.mode-after.direction-b.design-a.empty-conversations .entry-message{grid-row:4!important;grid-column:1!important;display:flex;flex-direction:column;min-height:0}
+@@ -284,7 +284,7 @@
+ @media(max-width:760px){
+  body.mode-after.direction-b.design-a.empty-conversations .conversation-entry{padding:16px 12px!important}
+  body.mode-after.direction-b.design-a.empty-conversations .entry-form{padding:8px 6px 16px!important;min-height:calc(100dvh - 112px);grid-template-rows:auto auto auto minmax(16rem,1fr)}
+- body.mode-after.direction-b.design-a.empty-conversations .entry-heading h2{font-size:1.75rem!important}
++ body.mode-after.direction-b.design-a.empty-conversations .entry-heading h1{font-size:1.75rem!important}
+  body.mode-after.direction-b.design-a.empty-conversations .entry-contact{grid-template-columns:minmax(0,1fr);gap:16px!important}
+  body.mode-after.direction-b.design-a.empty-conversations .entry-contact,body.mode-after.direction-b.design-a.empty-conversations .entry-subject,body.mode-after.direction-b.design-a.empty-conversations .entry-message{order:0}
+ }
+@@ -329,3 +329,26 @@
+ /* Preserve readable native entry hints on the warm paper surface. */
+ #inbox-start-form input::placeholder,
+ #inbox-start-form textarea::placeholder { color: #6c6660; opacity: 1; }
++
++/* A: compact source index beside the manuscript. */
++.mode-after.design-a .note-row{padding:14px 18px!important;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;text-align:left}
++.mode-after.design-a .note-row strong{grid-column:1/-1;font-size:1rem!important;line-height:1.45!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:0}
++.mode-after.design-a .note-row small{grid-column:2;grid-row:2;margin:0;font-size:.75rem;line-height:1.5;white-space:nowrap}
++.mode-after.design-a .note-row p{grid-column:1;grid-row:2;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8125rem;line-height:1.5;min-width:0}
++@media(min-width:761px){body.mode-after.design-a .editor-workspace{grid-template-columns:260px minmax(0,1fr)!important}}
++@media(max-width:760px){
++ .mode-after.design-a .document-title{font-size:1.125rem!important;line-height:1.4!important;letter-spacing:-.01em!important;margin:0 0 20px!important}
++ .mode-after.design-a .document-content{padding:18px 20px 28px!important}
++}
++
++@media(max-width:760px){
++ .mode-after.design-a .document-title{font-size:1rem!important;line-height:1.4!important;padding-bottom:18px!important;border-bottom:1px solid #d7cfc2!important;margin-bottom:18px!important}
++}
++/* The empty workspace starts with the subject and message, at their natural height. */
++body.mode-after.direction-b.design-a.empty-conversations .conversation-entry{align-items:flex-start}
++body.mode-after.direction-b.design-a.empty-conversations .entry-form{max-width:48rem!important;min-height:0;grid-template-rows:auto auto auto auto;gap:20px!important;padding:20px 24px 24px!important}
++body.mode-after.direction-b.design-a.empty-conversations .entry-subject{grid-row:2!important}
++body.mode-after.direction-b.design-a.empty-conversations .entry-message{grid-row:3!important}
++body.mode-after.direction-b.design-a.empty-conversations .entry-contact{grid-row:4!important}
++body.mode-after.direction-b.design-a.empty-conversations .entry-message textarea{height:12rem;min-height:10rem;flex:none}
++@media(max-width:760px){body.mode-after.direction-b.design-a.empty-conversations .entry-form{padding:12px 8px 20px!important}}
+--- a/docs/demo/index.html
++++ b/docs/demo/index.html
+@@ -11,7 +11,7 @@
+ <link rel="stylesheet" href="finish.css?v=35">
+ <link rel="stylesheet" href="v08.css?v=35">
+ <link rel="stylesheet" href="experience.css?v=75">
+-<script src="demo.js?v=integration141" defer></script>
++<script src="demo.js?v=156" defer></script>
+ <title>Stillwork — Local Conversations and Documents</title>
+ <meta name="description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/demo/">
+@@ -25,7 +25,7 @@
+ <meta name="twitter:title" content="Stillwork — Local Conversations and Documents">
+ <meta name="twitter:description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://susuky.github.io/productive-ui/demo/#page","name":"Stillwork — Local Conversations and Documents","description":"Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.","url":"https://susuky.github.io/productive-ui/demo/","inLanguage":"en","about":{"@id":"https://susuky.github.io/productive-ui/demo/#app","@type":"WebApplication","name":"Stillwork","url":"https://susuky.github.io/productive-ui/demo/"}}</script>
+-<link rel="stylesheet" href="evolution.css?v=integration141">
++<link rel="stylesheet" href="evolution.css?v=156">
+ </head>
+ <body class="mode-after direction-b design-a">
+ <a class="skip-link" href="#workspace">Skip to workspace</a>
+--- a/docs/demo/sw.js
++++ b/docs/demo/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='stillwork-canonical-48-v1';
+-const ASSETS=['./','./index.html','./demo.js?v=integration141','./evolution.css?v=integration141','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
++const CACHE='stillwork-canonical-49-v1';
++const ASSETS=['./','./index.html','./demo.js?v=156','./evolution.css?v=156','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}return r}).catch(async()=>{const c=await caches.open(CACHE);return await c.match(e.request)||e.request.mode==='navigate'&&await c.match('./index.html')}));});
+--- a/docs/studies/plain-brief-photography/app.js
++++ b/docs/studies/plain-brief-photography/app.js
+@@ -40,12 +40,12 @@
+ try{const stored=localStorage.getItem(KEY);if(stored)draft=cleanRecord(JSON.parse(stored));}catch(e){storageError=true;}
+ function hasContent(){return fields.some(k=>k!=='timing'&&draft[k])||draft.references.length>0;}
+ function timeString(date){return new Date(date).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false});}
+-function save({manual=false,edited=true}={}){
++function save({manual=false,edited=true,quiet=false}={}){
+  const now=new Date().toISOString();
+  if(edited)draft.updatedAt=now;
+  const next={...draft};
+  if(manual)next.savedAt=now;
+- try{localStorage.setItem(KEY,JSON.stringify(next));draft=next;dirty=false;storageError=false;setSaveStatus(manual?'詢問草稿已保存':'草稿已自動保存');return true;}
++ try{localStorage.setItem(KEY,JSON.stringify(next));draft=next;dirty=false;const recovered=storageError;storageError=false;if(!quiet||recovered)setSaveStatus(manual?'詢問草稿已保存':'草稿已自動保存');return true;}
+  catch(e){dirty=true;storageError=true;setSaveStatus();return false;}
+ }
+ function setSaveStatus(message){
+@@ -139,7 +139,7 @@
+ $('previous-photo').addEventListener('click',()=>changePhoto(-1));$('next-photo').addEventListener('click',()=>changePhoto(1));
+ dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();changePhoto(-1);}if(e.key==='ArrowRight'){e.preventDefault();changePhoto(1);}});
+ function syncTiming(){const fixed=draft.timing==='fixed';$('month-field').hidden=fixed;$('date-field').hidden=!fixed;}
+-function populateForm(){fields.forEach(k=>{$(k).value=draft[k];});syncTiming();renderSelected();setSaveStatus();requestAnimationFrame(fitBrief);}
++function populateForm(){fields.forEach(k=>{$(k).value=draft[k];});syncTiming();renderSelected();setSaveStatus();}
+ function renderSelected(){
+  const host=$('selected-refs');host.replaceChildren();
+  if(!draft.references.length)return;
+@@ -169,10 +169,20 @@
+  }
+  const host=$('summary');host.replaceChildren(summaryLine('拍攝方案',s?s.name:'一起討論'),summaryLine('方案費用',serviceQuote(s)),summaryLine('時間 / 精修',s?s.minutes+' 分鐘 / '+s.images+' 張':'選擇方案後顯示'),summaryLine('拍攝人數',draft.people?draft.people+' 人':'待討論'),summaryLine(draft.timing==='fixed'?'指定日期':'希望月份',draft.timing==='fixed'?(draft.date||'待填日期'):(draft.month||'時間彈性')),summaryLine('收藏方向',draft.references.length+' 張'));
+  const note=document.createElement('p');note.className='summary-note';note.textContent=draft.purpose||'想把照片用在哪裡？把用途寫下來，更容易決定適合的畫面。';host.append(note);
+- $('inquiry-text').value=inquiryText();requestAnimationFrame(fitBrief);
+-}
+-form.addEventListener('input',event=>{if(!fields.includes(event.target.name)||draft[event.target.name]===event.target.value)return;draft[event.target.name]=event.target.value;dirty=true;syncTiming();save();renderSummary();fitBrief();});
+-form.addEventListener('change',event=>{if(!fields.includes(event.target.name)||draft[event.target.name]===event.target.value)return;draft[event.target.name]=event.target.value;syncTiming();save();renderSummary();});
++ $('inquiry-text').value=inquiryText();
++}
++form.addEventListener('input',event=>{
++ if(!fields.includes(event.target.name)||draft[event.target.name]===event.target.value)return;
++ draft[event.target.name]=event.target.value;dirty=true;
++ const selection=event.target.tagName==='SELECT'||['number','month','date'].includes(event.target.type);
++ save({quiet:!selection});
++ if(selection){syncTiming();renderSummary();}
++});
++form.addEventListener('change',event=>{
++ if(!fields.includes(event.target.name))return;
++ const changed=draft[event.target.name]!==event.target.value;draft[event.target.name]=event.target.value;
++ syncTiming();save({edited:changed});renderSummary();
++});
+ form.addEventListener('compositionstart',()=>composing=true);form.addEventListener('compositionend',()=>composing=false);
+ form.addEventListener('keydown',e=>{if(e.key==='Enter'&&(composing||e.isComposing))e.preventDefault();});
+ form.addEventListener('submit',event=>{event.preventDefault();if(composing)return;const edited=fields.some(k=>draft[k]!==$(k).value);fields.forEach(k=>draft[k]=$(k).value);const saved=save({manual:true,edited});renderSummary();toast(saved?'詢問草稿已保存':'儲存失敗，可在移轉草稿下載完整內容。');});
+@@ -277,20 +287,7 @@
+  renderSummary();studioDialog.close();toast('工作室設定已儲存');
+ });
+ 
+-let briefMeasurements=new Map();
+-function fitBrief(){
+- for(const id of ['notes','inquiry-text']){
+-  const field=$(id);if(!field.getClientRects().length)continue;
+-  const style=getComputedStyle(field),before=briefMeasurements.get(id);
+-  const next={width:field.clientWidth,font:style.fontSize,line:style.lineHeight,value:field.value};
+-  if(before&&Object.keys(next).every(k=>before[k]===next[k]))continue;
+-  briefMeasurements.set(id,next);field.style.height='auto';
+-  field.style.height=(field.scrollHeight+parseFloat(style.borderTopWidth)+parseFloat(style.borderBottomWidth))+'px';
+- }
+-}
+-const briefObserver=new ResizeObserver(fitBrief);briefObserver.observe(form);
+-for(const id of ['notes','inquiry-text'])new MutationObserver(fitBrief).observe($(id),{attributes:true,attributeFilter:['style']});
+-document.querySelector('.text-preview').addEventListener('toggle',()=>requestAnimationFrame(fitBrief));
++document.querySelector('.text-preview').addEventListener('toggle',()=>{$('inquiry-text').value=inquiryText();});
+ $('download-text').addEventListener('click',()=>downloadFile(inquiryText(),'text/plain;charset=utf-8','manri-inquiry.txt'));
+ function route(){
+  const isInquiry=location.hash==='#inquiry';document.body.classList.toggle('is-inquiry',isInquiry);$('home-view').hidden=isInquiry;$('inquiry-view').hidden=!isInquiry;
+@@ -300,6 +297,9 @@
+  else if(location.hash&&location.hash!=='#home'){const target=document.getElementById(location.hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView());}
+  else if(location.hash==='#home')window.scrollTo(0,0);
+ }
+-window.addEventListener('hashchange',route);
++const siteMenu=document.querySelector('.site-menu');
++siteMenu.addEventListener('click',event=>{if(event.target.closest('a'))siteMenu.open=false;});
++siteMenu.addEventListener('keydown',event=>{if(event.key==='Escape'){siteMenu.open=false;siteMenu.querySelector('summary').focus();}});
++window.addEventListener('hashchange',()=>{siteMenu.open=false;route();});
+ renderGallery();populateForm();renderSummary();route();
+ })();--- a/docs/studies/plain-brief-photography/evolution.css
++++ b/docs/studies/plain-brief-photography/evolution.css
+@@ -156,3 +156,28 @@
+  .site-footer>div>a,.site-footer>div>button{flex:0 0 auto;white-space:nowrap;max-width:100%}
+ 
+ .site-footer p .footer-service{font:inherit;color:inherit;white-space:nowrap}
++
++/* Native field sizing lets continuous prose retain its browser editing transaction. */
++#notes,#inquiry-text{field-sizing:content;height:auto;min-height:10em}
++.inquiry-short-label,.site-menu{display:none}
++@media(max-width:600px){
++ .site-header{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;gap:8px;padding-block:10px;position:relative}
++ .site-header>.wordmark{grid-column:1;grid-row:1;font-size:1.375rem;line-height:1.15;min-width:0}
++ .site-header>.wordmark>span{font-size:.625rem;line-height:1.4;letter-spacing:0;white-space:nowrap}
++ .site-header>nav{display:none}
++ .site-header>.inquiry-link{grid-column:2;grid-row:1;order:0;font-size:.875rem;line-height:1.5;margin:0;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;gap:4px}
++ .inquiry-full-label{display:none}.inquiry-short-label{display:inline}
++ #draft-indicator{font-size:.625rem}
++ .site-menu{display:block;grid-column:3;grid-row:1;position:relative}
++ .site-menu>summary{display:grid;place-items:center;list-style:none;min-width:44px;min-height:44px;border:1px solid var(--rule);cursor:pointer}
++ .site-menu>summary::-webkit-details-marker{display:none}
++ .site-menu>summary svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5}
++ .site-menu>nav{position:absolute;z-index:30;right:0;top:calc(100% + 8px);display:flex;flex-direction:column;align-items:stretch;background:var(--paper);border:1px solid var(--rule);padding:8px;width:min(18rem,calc(100vw - 32px));box-shadow:0 8px 24px #2b302e15;gap:0}
++ .site-menu>nav>a{padding:8px 12px;font-size:1rem;line-height:1.5;min-height:44px;white-space:normal}
++ .hero{padding-top:16px;gap:14px}
++ .hero .hero-photo img{aspect-ratio:16/9;object-position:20% 50%}
++ .hero h1{font-size:1.5rem;line-height:1.25}
++ .hero .hero-photo figcaption{font-size:.75rem;line-height:1.5;margin-top:6px}
++ .hero .hero-copy{gap:12px}
++ .hero-description{font-size:.9375rem;line-height:1.6}
++}
+--- a/docs/studies/plain-brief-photography/index.html
++++ b/docs/studies/plain-brief-photography/index.html
+@@ -6,7 +6,7 @@
+ <title>慢日攝影網站範例 — Productive UI</title>
+ <meta name="description" content="由 Productive UI 製作的可操作攝影網站範例：瀏覽拍攝方向、比較完整方案、選擇參考照片，編輯、保存並交付拍攝詢問。">
+ <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+-<link rel="stylesheet" href="style.css?v=refinement6b"><script src="owner-config.js" defer></script><script src="app.js?v=integration141" defer></script><script src="offline.js" defer></script>
++<link rel="stylesheet" href="style.css?v=refinement6b"><script src="owner-config.js" defer></script><script src="app.js?v=156" defer></script><script src="offline.js" defer></script>
+ 
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/studies/plain-brief-photography/">
+ <meta name="robots" content="index,follow,max-image-preview:large">
+@@ -23,14 +23,15 @@
+ <meta name="twitter:image" content="https://susuky.github.io/productive-ui/assets/social.png">
+ <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://susuky.github.io/productive-ui/studies/plain-brief-photography/#example", "name": "慢日攝影網站範例 — Productive UI", "description": "由 Productive UI 製作的可操作攝影網站範例：瀏覽拍攝方向、比較完整方案、選擇參考照片，編輯、保存並交付拍攝詢問。", "url": "https://susuky.github.io/productive-ui/studies/plain-brief-photography/", "isPartOf": {"@type": "WebSite", "name": "Productive UI", "url": "https://susuky.github.io/productive-ui/"}}</script>
+ 
+-<link rel="stylesheet" href="evolution.css?v=integration141">
++<link rel="stylesheet" href="evolution.css?v=156">
+ </head>
+ <body>
+ <a class="skip-link" href="#main">跳至內容</a>
+ <header class="site-header" id="home">
+-<a href="#home" class="wordmark" aria-label="慢日 MANRI STUDIO 攝影首頁">慢日<span>MANRI · TAINAN</span></a>
++<a href="#home" class="wordmark" aria-label="慢日 MANRI · TAINAN 攝影首頁">慢日<span>MANRI · TAINAN</span></a>
+ <nav aria-label="主要導覽"><a href="#work">作品選輯</a><a href="#services">拍攝服務</a><a class="about-link" href="#about">關於慢日</a></nav>
+-<a class="inquiry-link" href="#inquiry">詢問草稿 <span id="draft-indicator" aria-hidden="true">↗</span></a>
++<a class="inquiry-link" href="#inquiry" aria-label="詢問草稿"><span class="inquiry-full-label">詢問草稿</span><span class="inquiry-short-label">詢問</span> <span id="draft-indicator" aria-hidden="true">↗</span></a>
++<details class="site-menu"><summary aria-label="網站導覽" title="網站導覽"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="網站導覽"><a href="#work">作品選輯</a><a href="#services">拍攝服務</a><a href="#about">關於慢日</a></nav></details>
+ </header>
+ <main id="main">
+ <div id="home-view">
+--- a/docs/studies/plain-brief-photography/sw.js
++++ b/docs/studies/plain-brief-photography/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='manri-canonical-14-v1';
+-const FILES=["owner-config.js", "./", "index.html", "credits.html", "app.js?v=integration141", "offline.js", "evolution.css?v=integration141", "style.css?v=refinement6b", "assets/tainan-alley.jpg", "assets/tainan-shennong.jpg", "assets/ATTRIBUTION.json", "assets/TAINAN-SOURCES.json", "assets/favicon.svg", "assets/portrait-sun.jpg", "assets/portrait-smile.jpg", "assets/family-breakfast.jpg", "assets/family-kitchen.jpg", "assets/brand-hands.jpg", "assets/brand-studio.jpg", "assets/noto-serif-tc-display.woff2", "assets/cormorant-normal.woff2", "assets/cormorant-italic.woff2", "assets/OFL-NotoSerifTC.txt", "assets/OFL-CormorantGaramond.txt"];
++const CACHE='manri-canonical-15-v1';
++const FILES=["owner-config.js", "./", "index.html", "credits.html", "app.js?v=156", "offline.js", "evolution.css?v=156", "style.css?v=refinement6b", "assets/tainan-alley.jpg", "assets/tainan-shennong.jpg", "assets/ATTRIBUTION.json", "assets/TAINAN-SOURCES.json", "assets/favicon.svg", "assets/portrait-sun.jpg", "assets/portrait-smile.jpg", "assets/family-breakfast.jpg", "assets/family-kitchen.jpg", "assets/brand-hands.jpg", "assets/brand-studio.jpg", "assets/noto-serif-tc-display.woff2", "assets/cormorant-normal.woff2", "assets/cormorant-italic.woff2", "assets/OFL-NotoSerifTC.txt", "assets/OFL-CormorantGaramond.txt"];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(caches.open(CACHE).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)));});

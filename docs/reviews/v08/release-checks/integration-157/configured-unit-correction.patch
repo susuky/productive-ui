@@ -1,0 +1,17 @@
+--- frozen/apps/web/src/components/SetLogger.tsx
++++ integrated/apps/web/src/components/SetLogger.tsx
+@@ -128,8 +128,12 @@
+     }, [allBlocks, history, block, session.id]);
+     const fallbackUnit = getPreferences().weightUnit;
+     const effortScale = trainingEffortScale(ctx.rows, ctx.user.id);
+-    const [displayUnits, setDisplayUnits] = React.useState<Partial<ExerciseUnits>>(() => exercise?.data.trackingMode === 'distance_time' ? { distanceUnit: 'km', timeUnit: 'min' } : {});
+-    const units = { ...exerciseUnits(exercise, fallbackUnit), ...displayUnits }, unitsRef = React.useRef(units); unitsRef.current = units;
++    const [displayUnits, setDisplayUnits] = React.useState<Partial<ExerciseUnits>>({});
++    const configuredUnits = exerciseUnits(exercise, fallbackUnit);
++    const units = { ...configuredUnits,
++        ...(exercise?.data.trackingMode === 'distance_time' && !exercise.data.distanceUnit ? { distanceUnit: 'km' as const } : {}),
++        ...(exercise?.data.trackingMode === 'distance_time' && !exercise.data.timeUnit ? { timeUnit: 'min' as const } : {}),
++        ...displayUnits }, unitsRef = React.useRef(units); unitsRef.current = units;
+     const observed = React.useMemo(() => allSets.filter(row => row.userId === ctx.user.id && row.data.exerciseId === block.data.exerciseId).map(row => row.data), [allSets, ctx.user.id, block.data.exerciseId]);
+     const current = React.useRef<DraftState>({ drafts: [], edits: {} });
+     const observedValues = [...observed, ...(state?.drafts || []).map(draft => draft.values), ...Object.values(state?.edits || {}).map(draft => draft.values), ...(state?.batch ? [state.batch.values] : [])];
