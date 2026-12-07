@@ -37,6 +37,8 @@ await page.evaluate(restoreText);
 
 Import these functions from the linked helper. Treat newly added nodes as unmeasured until their original state is captured; keep the first incomplete observation. The CLI provides the same measurement through `--text-scale 2 --ready SELECTOR --after-click SELECTOR` and emits `text-scale-unmeasured` for newly rendered elements.
 
+For in-place editing, record the reading, pending edit and saved/reloaded states separately. Opening an editor can replace a text cell with a newly mounted input; verify that input at 200% before measuring its fit. Use the real workload value, including its sign, decimal precision and units, and inspect the entire visible value alongside Save and nearby actions. Keep the same task data when returning to ordinary text size so the density comparison remains meaningful.
+
 Sources: [contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), [target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), [resize text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html), [reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow).
 
 ## Browser audit recipe
