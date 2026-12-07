@@ -1,0 +1,46 @@
+--- a/scripts/verify-demo.mjs
++++ b/scripts/verify-demo.mjs
+@@ -99,10 +99,15 @@
+   }
+   await page.locator(selector).click();
+ }
++async function openTransfer(page) {
++  const transfer=page.getByLabel('Transfer',{exact:true});
++  if(!(await transfer.isVisible()) && await page.locator('#back-notes').isVisible())await page.locator('#back-notes').click();
++  await transfer.click();
++}
+ async function chooseMode(page, mode) {
+   const control = page.locator('[data-mode="' + mode + '"]');
+   if (!(await control.isVisible())) {
+-    await page.getByLabel('Workspace backup', {exact:true}).click();
++    await openTransfer(page);
+   }
+   await control.click();
+ }
+@@ -220,7 +225,7 @@
+         await visible(page,'.app-shell');assert.equal(await page.locator('[data-note]').count(),0);
+         await page.locator(control).click();await visible(page,'#note-body');
+         await page.locator('#note-title').fill(original.title);await page.locator('#note-body').fill(original.body);await page.locator('#save-note').click();
+-        await page.getByLabel('Document actions',{exact:true}).click();
++        await openTransfer(page);
+         const firstEvent=page.waitForEvent('download');await page.locator('#export-notes').click();
+         const firstDownload=await firstEvent,first=JSON.parse(await readDownload(firstDownload));
+         await firstDownload.saveAs(resolve(output,'assets','first-document-'+width+'-'+control.slice(1)+'.json'));
+@@ -228,7 +233,7 @@
+         await page.reload({waitUntil:'load'});await visible(page,'.app-shell');
+         if(!(await page.locator('#note-body').isVisible()))await page.locator('[data-note]').first().click();
+         assert.equal(await page.locator('#note-title').inputValue(),original.title);assert.equal(await page.locator('#note-body').inputValue(),original.body);
+-        await page.getByLabel('Document actions',{exact:true}).click();
++        await openTransfer(page);
+         const secondEvent=page.waitForEvent('download');await page.locator('#export-notes').click();
+         const secondDownload=await secondEvent,second=JSON.parse(await readDownload(secondDownload));
+         await secondDownload.saveAs(resolve(output,'assets','first-document-'+width+'-'+control.slice(1)+'-reopened.json'));
+@@ -239,7 +244,7 @@
+         await page.locator('#note-title').fill(next.title);await page.locator('#note-body').fill(next.body);await page.locator('#save-note').click();
+         await page.reload({waitUntil:'load'});await visible(page,'#note-body');
+         assert.equal(await page.locator('#note-title').inputValue(),next.title);assert.equal(await page.locator('#note-body').inputValue(),next.body);
+-        await page.getByLabel('Document actions',{exact:true}).click();
++        await openTransfer(page);
+         const nextEvent=page.waitForEvent('download');await page.locator('#export-notes').click();
+         const nextDownload=await nextEvent,nextPayload=JSON.parse(await readDownload(nextDownload));
+         await nextDownload.saveAs(resolve(output,'assets','two-documents-'+width+'.json'));
