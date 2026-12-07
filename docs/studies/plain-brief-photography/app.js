@@ -51,7 +51,8 @@ function save({manual=false,edited=true,quiet=false}={}){
 }
 function updateSaveButton(){
  const saved=!dirty&&!storageError&&!!draft.updatedAt,button=$('save-draft');
- button.querySelector('.save-label').textContent=saved?'已存':'儲存';
+ const label=button.querySelector('.save-label'),text=saved?'已存':'儲存';
+ if(label.textContent!==text)label.firstChild.data=text;
  button.title=saved?'已保存 · '+timeString(draft.updatedAt)+'；再次儲存':'儲存草稿';
 }
 function setSaveStatus(message){

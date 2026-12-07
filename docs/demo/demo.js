@@ -307,7 +307,7 @@ function visibleTickets() {
 let conversationEntry=null;
 function inbox() {
   if(mode==='after'&&!state.tickets.length)return heading('Conversations','','','0 conversations')+
-    '<section class="conversation-entry" aria-label="New conversation"><form id="inbox-start-form" class="entry-form"><div class="entry-heading"><h1>New conversation</h1><div class="entry-actions"><button class="btn primary" type="submit">Save</button></div></div><div class="entry-contact"><label>Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label></div><label class="entry-subject">Subject<input name="subject" placeholder="Conversation subject" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="entry-message">Message or call note<textarea name="body" rows="10" placeholder="Write the message…" required>'+esc(conversationEntry?.body||'')+'</textarea></label></form></section>';
+    '<section class="conversation-entry" aria-label="New conversation"><form id="inbox-start-form" class="entry-form"><div class="entry-heading"><h1>New conversation</h1><div class="entry-actions"><button class="btn primary" type="submit">Save</button></div></div><label class="entry-subject">Subject<input name="subject" placeholder="Conversation subject" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="entry-message">Message or call note<textarea name="body" rows="10" placeholder="Write the message…" required>'+esc(conversationEntry?.body||'')+'</textarea></label><div class="entry-contact"><label>Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label></div></form></section>';
   const active=state.tickets.filter(t=>t.status!=='archived').length;
   return heading('Conversations','Keep conversations and reply drafts together on this device.','<button class="btn before-control" id="show-archive">'+icon('archive')+'Archived</button>',active+(active===1?' conversation':' conversations'))+
     banner('Your conversations, all in one place','Save conversations, prepare replies, and keep a record of your work.')+
@@ -936,9 +936,18 @@ function placeWorkspaceMenu(details){
   const panel=details.querySelector(':scope > div,:scope > nav');
   const trigger=details.querySelector(':scope > summary');
   if(!panel||!trigger)return;
-  const r=trigger.getBoundingClientRect(),gutter=12,top=Math.min(r.bottom+6,innerHeight-72);
+  const r=trigger.getBoundingClientRect(),gutter=12;
+  let top=Math.min(r.bottom+6,innerHeight-72),available=innerHeight-top-gutter;
+  if(details.classList.contains('demo-options')){
+    const rect=panel.getBoundingClientRect(),height=panel.scrollHeight+rect.height-panel.clientHeight;
+    const above=r.top-gutter-6,below=innerHeight-r.bottom-gutter-6;
+    const opensAbove=height>below&&above>below;
+    available=Math.max(48,opensAbove?above:below);
+    top=opensAbove?r.top-6-Math.min(height,available):r.bottom+6;
+    panel.style.setProperty('--menu-left',Math.max(gutter,Math.min(r.left,innerWidth-rect.width-gutter))+'px');
+  }
   panel.style.setProperty('--menu-top',Math.max(gutter,top)+'px');
-  panel.style.setProperty('--menu-height',Math.max(48,innerHeight-top-gutter)+'px');
+  panel.style.setProperty('--menu-height',Math.max(48,available)+'px');
 }
 function bindWorkspaceMenus(){
   menuResizeObserver?.disconnect();menuResizeObserver=new ResizeObserver(()=>document.querySelectorAll('details[open]').forEach(placeWorkspaceMenu));
