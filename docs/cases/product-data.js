@@ -2,11 +2,47 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "products/atlas/v08/iteration-139/README.md",
+    "report": "products/training-atlas/v08/iteration-153/README.md",
     "task": "Record a workout, revise a note and carry the complete workspace offline.",
-    "beforeCommit": "Integrated120 for the matched layout views; integrated127 for the native offline backup replay",
-    "afterCommit": "Atlas127 layout plus Atlas139 native backup; actual TypeScript and production build passed; published 2026-12-07T02:47:16.718231+00:00",
+    "beforeCommit": "Actual139 frontend with the original native149 workload",
+    "afterCommit": "Actual153 frontend plus configured-unit correction; deployed 2026-12-07T06:17:38.044240+00:00",
     "views": [
+      {
+        "id": "atlas-evolution153-desktop",
+        "label": "Desktop · complete session",
+        "width": 1440,
+        "height": 960,
+        "description": "Actual original139 and deployed153; the same complete Monday session from native149. Normal text.",
+        "before": "products/training-atlas/v08/iteration-153/before-desktop.png",
+        "after": "products/training-atlas/v08/iteration-153/after-desktop.png"
+      },
+      {
+        "id": "atlas-evolution153-desktop-text2",
+        "label": "Desktop · 200% text",
+        "width": 1440,
+        "height": 960,
+        "description": "Actual original139 and deployed153; the same complete Monday session from native149. True 2x descendant text; root 16px, zoom 1.",
+        "before": "products/training-atlas/v08/iteration-153/before-desktop-text2.png",
+        "after": "products/training-atlas/v08/iteration-153/after-desktop-text2.png"
+      },
+      {
+        "id": "atlas-evolution153-short",
+        "label": "Short phone · complete session",
+        "width": 390,
+        "height": 480,
+        "description": "Actual original139 and deployed153; the same complete Monday session from native149. Normal text.",
+        "before": "products/training-atlas/v08/iteration-153/before-short.png",
+        "after": "products/training-atlas/v08/iteration-153/after-short.png"
+      },
+      {
+        "id": "atlas-evolution153-short-text2",
+        "label": "Short phone · 200% text",
+        "width": 390,
+        "height": 480,
+        "description": "Actual original139 and deployed153; the same complete Monday session from native149. True 2x descendant text; root 16px, zoom 1.",
+        "before": "products/training-atlas/v08/iteration-153/before-short-text2.png",
+        "after": "products/training-atlas/v08/iteration-153/after-short-text2.png"
+      },
       {
         "id": "atlas-evolution127-training-desktop",
         "label": "Complete workout · desktop",
@@ -2573,22 +2609,34 @@ export const cases = [
         "after": "products/atlas/v08/iteration-9/after/after-1.png"
       }
     ],
-    "capture": "Four additional pairs retain the exact first complete Atlas127 layout freeze. The final127 pending-field follow-up and Atlas139 native offline proof have separate source and operation records. All447 historical paired views remain unchanged.",
+    "capture": "Four new pairs preserve the complete Monday session. All 459 preceding view objects and original images remain unchanged.",
     "changes": [
-      "Keep completed sets compact, with one aligned heading and contextual row actions.",
-      "Expose reuse beside the workout while preserving the full title, notes and numeric values.",
-      "Download a complete native backup after offline editing, including current records, source-import frames and images."
+      "Give training a paper surface, green numeric fields and a real date anchor.",
+      "Distinguish the selected programme week and place its dates and sessions ahead of the full contextual rationale.",
+      "Preserve the final typed note through interrupted Save and restore native paragraph Undo."
     ],
     "checks": [
-      "The normal-phone completed row shrinks from108px to61px. At320px with2× text, three completed rows shrink from466.17px to246.61px.",
-      "The final127 pending input keeps18.25 visible at36px text; Save, Reload and restoring17.5 preserve the same record.",
-      "Atlas139 restores43 complete records, four source-import frames and three byte-identical images through the existing native UI; all56 raw transfer differences remain documented."
+      "The integrated frontend passes TypeScript and Vite; all five actual recording captures have zero horizontal overflow. Every rendered descendant is covered in the 2x text audits.",
+      "Complete native transfers preserve 33 ordered records and both original images. The focused actual-build unit replay preserves explicit m/s settings and saves 5.3 km / 37 min as 5300 m / 2220 s.",
+      "The recording comparison reports first-field geometry for every pair, including the increased header height on the short phone with doubled text."
     ],
-    "kept": "Deep green surfaces, lime active states, complete exercise titles and the existing workout data semantics.",
-    "iteration": "Compact daily recording and complete native offline transfer.",
-    "method": "Matched layout images use the same native workload and viewing conditions. Later source stages retain separate full-content, keyboard, native-transfer and whole-browser offline evidence.",
-    "review": "Independent149 evaluates actual integrated139 at8.08/10: daily adoption Yes, world-class No. Its complete native/cold-offline transfer passes; the original week selection, long-note placement, enlarged controls and immediate-Save/reload draft-tail deductions remain public. Cold134’s93 belongs to integrated127.",
+    "kept": "Complete session titles, notes, original records and media, exercise catalogue, native data format and existing service process.",
+    "iteration": "Paper recording composition, visible week selection and native editing continuity.",
+    "method": "Both versions start from the complete original149 native archive. The selected Monday session stays unchanged. Root separately exercised the Saturday running units; those two intentional record edits and all raw native differences are retained in integration157. Baseline and integrated images were actually viewed.",
+    "review": "Fresh reviewer161 is operating the frozen integrated build under its own preregistration. The prior sealed149 judgment remains 8.08/10 for actual139, daily Yes/world-class No.",
     "evidence": [
+      {
+        "label": "Actual153 integration, configured units and deployment",
+        "href": "../reviews/v08/release-checks/integration-157/README.md"
+      },
+      {
+        "label": "Full native lifecycle and original failed attempts",
+        "href": "../reviews/v08/atlas-evolution-153/README.md"
+      },
+      {
+        "label": "Matched original139 to actual153 recording views",
+        "href": "products/training-atlas/v08/iteration-153/paired-views.json"
+      },
       {
         "label": "Cold149 sealed judgment of actual139:8.08/10, complete own workload and original deductions",
         "href": "../reviews/v08/atlas-cold-149/phase1-sealed-report.md"
@@ -2923,18 +2971,54 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "atlas-evolution127-training-desktop",
-      "phone": "atlas-evolution127-training-phone"
+      "desktop": "atlas-evolution153-desktop",
+      "phone": "atlas-evolution153-short"
     }
   },
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "products/kanso/v08/iteration-140/README.md",
+    "report": "products/kanso/v08/iteration-155/README.md",
     "task": "Find a note, keep writing and carry the complete workspace offline.",
-    "beforeCommit": "Actual integrated126 for every matched view",
-    "afterCommit": "Actual integrated140; TypeScript and production build passed; published 2026-12-07T03:17:25.072191+00:00",
+    "beforeCommit": "Actual integrated140; complete original18-note workload",
+    "afterCommit": "Actual integrated155 with preserved concurrent mobile CSS; deployed 2026-12-07T05:34:51.233094+00:00",
     "views": [
+      {
+        "id": "kanso-evolution155-desktop",
+        "label": "Desktop · full manuscript",
+        "width": 1440,
+        "height": 960,
+        "description": "Actual integrated140 and deployed integrated155, the same complete original18-note native workspace and selected manuscript. Normal text.",
+        "before": "products/kanso/v08/iteration-155/before-desktop.png",
+        "after": "products/kanso/v08/iteration-155/after-desktop.png"
+      },
+      {
+        "id": "kanso-evolution155-desktop-text2",
+        "label": "Desktop · 200% text",
+        "width": 1440,
+        "height": 960,
+        "description": "Actual integrated140 and deployed integrated155, the same complete original18-note native workspace and selected manuscript. True 2x descendant text; root16px, zoom1.",
+        "before": "products/kanso/v08/iteration-155/before-desktop-text2.png",
+        "after": "products/kanso/v08/iteration-155/after-desktop-text2.png"
+      },
+      {
+        "id": "kanso-evolution155-short",
+        "label": "Short phone · full manuscript",
+        "width": 390,
+        "height": 480,
+        "description": "Actual integrated140 and deployed integrated155, the same complete original18-note native workspace and selected manuscript. Normal text.",
+        "before": "products/kanso/v08/iteration-155/before-short.png",
+        "after": "products/kanso/v08/iteration-155/after-short.png"
+      },
+      {
+        "id": "kanso-evolution155-short-text2",
+        "label": "Short phone · 200% text",
+        "width": 390,
+        "height": 480,
+        "description": "Actual integrated140 and deployed integrated155, the same complete original18-note native workspace and selected manuscript. True 2x descendant text; root16px, zoom1.",
+        "before": "products/kanso/v08/iteration-155/before-short-text2.png",
+        "after": "products/kanso/v08/iteration-155/after-short-text2.png"
+      },
       {
         "id": "kanso-evolution140-desktop",
         "label": "Complete writing workspace · desktop",
@@ -5443,22 +5527,38 @@ export const cases = [
         "after": "products/kanso/v08/iteration-8/evidence/replay-after-heading-390.png"
       }
     ],
-    "capture": "Four new pairs use both actual frontend builds with one identical complete native workspace and selected note. All451 preceding paired views retain their original objects and images.",
+    "capture": "Four new pairs use the same complete native18-note workspace and selected manuscript in actual140 and actual155 builds. All455 preceding view objects and original images remain unchanged.",
     "changes": [
-      "Keep complete long titles in a compact notebook, list and writing composition.",
-      "Give writing more space on a short phone and keep the existing location switcher and final menu action usable with doubled text.",
-      "Preserve descendant notes and their order when a parent notebook is opened after a whole-browser offline restart."
+      "Use one navigation rail and a centered manuscript by default, preserving an explicit list preference.",
+      "Keep the selected notebook visible, place scheduling in the existing toolbar, and make search results compact.",
+      "Bound repeated notebook names on phones while retaining the complete manuscript and native location menu."
     ],
     "checks": [
-      "Four normal desktop list rows shrink from752px to516px. The same four rows with2× text shrink from2108px to1708px.",
-      "On a390×480 screen, the full-title body begins at156.30px with normal text and315.59px with2× text, down from245.56px and622.88px.",
-      "Complete native replay preserves10 current documents,17 versions and two exact PNG attachments through real middle edits, whole-browser cold offline use and fresh import."
+      "Normal desktop manuscript starts47px earlier; normal390x480 body starts156.30px instead of200.30px.",
+      "At390x480 with2x text the fixed toolbar decreases183.98→82.59px. At320x568 it decreases285.38→82.59px; reading height increases211.63→414.41px.",
+      "The exact candidate preserves18 full notes,10 notebooks,all23 original versions and two byte-identical PNGs through native editing, whole-browser offline use and fresh restores. One deliberate save adds a24th version."
     ],
-    "kept": "The calm green navigation, original full note content, existing native editor, notebooks, shortcuts and daily writing workflows.",
-    "iteration": "Compact complete titles, usable short-phone writing and consistent offline notebooks.",
-    "method": "Both actual frontend builds import the same native archive into isolated workspaces. Complete text, selection, notebook order and viewing conditions are recorded for each pair. Native binary comparisons and independent reviews are separate linked evidence.",
-    "review": "Independent150 evaluates actual integrated140 at86/100: daily adoption Yes, world-class No. All18 complete notes,23 versions and both images survive native and cold-offline transfer. The remaining deductions concern long-name navigation, fixed-header height, scheduling placement and enlarged search density. Cold135’s92 belongs to integrated126.",
+    "kept": "Complete user text, original title, notebook hierarchy, explicit layout preferences, native editor and existing save/sync meanings.",
+    "iteration": "One navigation rail, compact completed status and earlier sustained writing.",
+    "method": "The original cold150 native archive is imported unchanged into isolated runtimes of both actual builds. Main manuscript identity, viewport, font treatment and full geometry are recorded. Root inspected the real baseline and final frames. Candidate lifecycle and actual merged-CSS verification have separate provenance.",
+    "review": "Independent159 seals83.86/100 for deployed155: daily adoption Yes, first-sight craft9/10 and sustained world-class No. Its four saved notes, nine version payloads and two original images survive native and cold-offline transfer. The retained unsaved quick-capture draft is omitted from complete-workspace ZIPs; a title replacement after moving a note reverts once, and the short-phone2× destination control is blank. The complete report preserves all observations and raw comparisons.",
     "evidence": [
+      {
+        "label": "Cold159 sealed judgment of deployed155:83.86/100, daily Yes, first sight Yes, sustained world-class No",
+        "href": "../reviews/v08/kanso-cold-159/phase1-report.md"
+      },
+      {
+        "label": "Actual155 integration, preserved concurrent CSS and deployment",
+        "href": "../reviews/v08/release-checks/integration-158/README.md"
+      },
+      {
+        "label": "Exact candidate155 full native lifecycle, source and original attempts",
+        "href": "../reviews/v08/kanso-evolution-155/README.md"
+      },
+      {
+        "label": "Matched actual140→155 full-workload images and geometry",
+        "href": "products/kanso/v08/iteration-155/paired-views.json"
+      },
       {
         "label": "Cold150 sealed judgment of actual140:86/100, full native and cold-offline results",
         "href": "../reviews/v08/kanso-cold-150/phase1-report.md"
@@ -5765,8 +5865,8 @@ export const cases = [
       }
     ],
     "defaultViews": {
-      "desktop": "kanso-evolution140-desktop",
-      "phone": "kanso-evolution140-short"
+      "desktop": "kanso-evolution155-desktop",
+      "phone": "kanso-evolution155-short"
     }
   },
   {

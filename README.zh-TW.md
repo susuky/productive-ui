@@ -54,12 +54,14 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 
 | 產品 | 目前實作的改善 | 證據 |
 | --- | --- | --- |
-| Training Atlas | Evolution139 已上線：緊湊完成組、情境式重用與完整原生離線備份。Builder重播還原43筆完整紀錄、四份來源匯入資料與三張位元組一致的圖片；一般本機編輯不會增加備份下載。 | [前後對比、完整原生操作與部署](docs/cases/products/atlas/v08/iteration-139/README.md) |
-| Kanso | Evolution140 已上線：緊湊長標題導覽、短螢幕更早進入正文、可操作的放大位置／選單控制，以及一致的離線子層筆記導覽。相同正式build對比中，四筆一般清單列由752降至516px；短手機正文起點由245.56上移至156.30px。 | [實際build前後對比、原生操作與部署](docs/cases/products/kanso/v08/iteration-140/README.md) |
+| Training Atlas | Evolution153 已上線：重新整理日期、週次與長筆記，保留完整工作階段；實際原生設定、記錄、儲存與重新整理驗證公尺／秒及公里／分鐘的轉換。短手機2×標頭的額外80.56px也完整記錄。 | [實際前後畫面、完整資料與部署](docs/cases/products/training-atlas/v08/iteration-153/README.md) |
+| Kanso | Evolution155 已上線：單一筆記本導覽與置中的完整長文；390×480的2×固定工具列由183.98降至82.59px，閱讀高度由225.02增至326.41px。 | [相同完整工作區、實際build前後對比](docs/cases/products/kanso/v08/iteration-155/README.md) |
 | Squoosh | 透明 PNG 預設使用無損 WebP，實際下載 7,544 bytes 並完整保留 alpha；使用者明確選擇的格式優先。先前的控制項、過期下載與錯誤復原紀錄持續保留。 | [比較實際畫面](https://susuky.github.io/productive-ui/studies/squoosh/) |
-| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、455 組前後對比](https://susuky.github.io/productive-ui/cases/) |
+| MarkWord、System Design、DSA | 依現有產品改善閱讀、圖解與練習流程。 | [六個產品、463 組前後對比](https://susuky.github.io/productive-ui/cases/) |
 
 紀錄包含程式差異、真實瀏覽器操作、失敗追查、實際下載與比較條件。Atlas、Kanso 的公開證據使用虛構帳號；正式部署保留既有使用者資料。
+
+[最新日常產品整合163](docs/reviews/v08/release-checks/integration-163/README.md)提供Stillwork49、書店12與MANRI15，修正實際點擊後的Undo分組、第一次儲存與文字放大操作；567,128-byte書店包已在離線檔案頁、整個瀏覽器重開及完整原生還原後驗證。獨立162正在依自己的準則操作這些新版本。
 
 ## 工作方式
 
@@ -94,12 +96,12 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 | 最近一次獨立操作的版本 | 原始分數 | Reviewer 的判斷 |
 | --- | ---: | --- |
 | [Training Atlas139](docs/reviews/v08/atlas-cold-149/phase1-sealed-report.md) | 8.08/10 | 日常採用 Yes；世界級 No |
-| [Kanso140](docs/reviews/v08/kanso-cold-150/phase1-report.md) | 86/100 | 日常採用 Yes；世界級 No |
+| [Kanso155](docs/reviews/v08/kanso-cold-159/phase1-report.md) | 83.86/100 | 日常採用 Yes；第一眼 Yes；持續世界級 No |
 | [Stillwork 48](docs/reviews/v08/ordinary-cold-151/phase1-report.md) | 84/100 | 日常採用 Yes；世界級 No |
 | [頁邊書店11](docs/reviews/v08/ordinary-cold-151/phase1-report.md) | 90/100 | 日常採用 Yes；世界級 No |
 | [MANRI 14](docs/reviews/v08/ordinary-cold-151/phase1-report.md) | 90/100 | 日常採用 Yes；世界級 No |
 
-每位 reviewer 先封存自己的準則，再操作完整介面、自己建立資料，最後才閱讀 Skill 與競品。分數保留原始尺度，對應當時實際操作的版本。Atlas149 的33筆完整原生紀錄與兩張圖片通過全新搬移及整個瀏覽器／runtime關閉後離線重開；8.08分列出週次選取、長說明位置、放大控制項與立即儲存／重新整理漏掉草稿尾端文字的問題。Kanso150 的18篇完整筆記、23份原生版本與兩張圖片通過線上及離線冷啟動後搬移；86分的扣分集中在長名稱導覽、固定標頭高度、排程位置與放大搜尋結果的密度。所有原始扣分完整保留。
+每位 reviewer 先封存自己的準則，再操作完整介面、自己建立資料，最後才閱讀 Skill 與競品。分數保留原始尺度，對應當時實際操作的版本。Atlas149 的33筆完整原生紀錄與兩張圖片通過全新搬移及整個瀏覽器／runtime關閉後離線重開；8.08分列出週次選取、長說明位置、放大控制項與立即儲存／重新整理漏掉草稿尾端文字的問題。獨立159對正式155封存83.86/100：日常採用Yes，第一眼視覺9/10，持續使用的世界級判定No。四篇已存筆記、九份原生版本與兩張原圖通過原生及離線冷啟動搬移；保留在本機的未存快速草稿漏在完整ZIP之外，移動後的標題修改曾回退一次，短手機2×的目的筆記本控制項顯示空白。完整報告保留每個觀察與原始比較。 較早150的86分保留在實際140的原始報告。所有原始扣分完整保留。
 
 [Ordinary136](docs/reviews/v08/ordinary-cold-136/report.phase1.md) 對47／10／13封存95／93／99.5。四項密度與文字放大問題已有 [ordinary141](docs/reviews/v08/ordinary-evolution-141/handoff.md) 實作及 [整合144](docs/reviews/v08/release-checks/integration-144/README.md)；目前入口為Stillwork48、書店11、MANRI14。Independent151 對目前48／11／14封存 **84／90／90**：三者均日常採用 Yes、世界級 No。自行建立的完整文件、對話、預留、未完成草稿、實際收據與完整原生 EML，皆通過全新搬移及整個瀏覽器關閉後的離線編輯。扣分集中在長標題與放大頁首比例、首次進入的層級，以及每次 Undo 只退一個字元。全部 Redo 與完整儲存內容比較通過。[完整151原始報告](docs/reviews/v08/ordinary-cold-151/phase1-report.md)。
 

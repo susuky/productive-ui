@@ -1,0 +1,214 @@
+{
+  "product_failures": [
+    {
+      "id": "F1",
+      "title": "Title replacement reverted after a native move",
+      "actual": "Riverside evening reading room — pilot proposal",
+      "expected": "Riverside evening reading room — six-week proposal",
+      "minimal_native_sequence": [
+        "Move the open proposal through More actions → 移至… → Working papers.",
+        "Immediately replace the title with the six-week proposal title.",
+        "Continue body revision and inspect the title."
+      ],
+      "impact": "The authored title edit was not retained; the user had to notice and repeat it.",
+      "observations": 1,
+      "subsequent_ordinary_action": "Character typing plus Tab retained the intended title; later save/reload and transfers preserved it.",
+      "evidence": [
+        "15-title-before-retry.json",
+        "15-title-after-native.json",
+        "driver-requests.jsonl"
+      ],
+      "score_dimension": "Sustained composition and editing",
+      "rating_deduction": 1.4
+    },
+    {
+      "id": "F2",
+      "title": "Complete-workspace native ZIP omits retained unsaved quick capture",
+      "minimal_native_sequence": [
+        "Open 快速記錄, enter the reminder, choose Personal inbox, dismiss without 儲存.",
+        "設定 → 匯出工作空間.",
+        "In a fresh empty workspace: 設定 → 匯入檔案 → choose the native ZIP.",
+        "Open 快速記錄; its textarea is empty."
+      ],
+      "online_success_text": "已匯出完整工作區",
+      "offline_success_text": "已匯出完整工作區 · 4 篇，含目前離線編輯",
+      "warning_about_draft_omission_observed": false,
+      "source_preservation": "Draft survives close/reopen, reload, entire Chrome shutdown, cold offline first navigation, and offline export.",
+      "destination_result": "Empty quick-capture textarea; the distinctive draft title is absent from all decompressed entries of all four native ZIPs.",
+      "original_draft": "Thursday volunteer reminder\n\nAsk whether the alternate can arrive at 17:45. Bring the spare pencils and check the east stop timetable before opening.",
+      "later_appended_sentence": "Leave a printed copy of the checklist at the entrance.",
+      "impact": "A user moving through complete-workspace ZIP loses access at the destination to the unfinished reminder; the source browser retains it.",
+      "evidence": [
+        "28-pending-draft.json",
+        "40-pending-draft-edited.json",
+        "54-cold-draft-after-export.json",
+        "37-export-dialog.jpg",
+        "54-cold-offline-export.jpg",
+        "58-cold-restored-empty-draft-stable.json",
+        "native-payload-summary.json",
+        "online-native.zip",
+        "cold-offline-native.zip"
+      ],
+      "score_dimension": "Continuity and transfer",
+      "rating_deduction": 2
+    },
+    {
+      "id": "F3",
+      "title": "Short 2x quick-capture destination control is blank",
+      "conditions": {
+        "viewport": {
+          "width": 390,
+          "height": 480
+        },
+        "descendant_font_multiplier": 2,
+        "numeric_line_height_multiplier": 2,
+        "root_font_px": 16,
+        "zoom": 1
+      },
+      "minimal_native_sequence": [
+        "Open quick capture with Personal inbox selected at the stated viewport and text conditions.",
+        "Inspect the bottom row between 附加檔案 and 儲存."
+      ],
+      "accessible_name": "快速記錄筆記本：Personal inbox",
+      "rect": {
+        "x": 212.015625,
+        "y": 268.390625,
+        "width": 20.96875,
+        "height": 53.796875
+      },
+      "font": {
+        "before": 14,
+        "after": 28
+      },
+      "numeric_line_height": {
+        "before": 18.9,
+        "after": 37.8
+      },
+      "actual": "No readable notebook name or recognizable picker label is visible.",
+      "impact": "The visual destination cannot be read or selected by its visible identity. Draft editing and dismissal work; no destination change was claimed in this state.",
+      "evidence": [
+        "40-short-quick-draft.jpg",
+        "40-short-quick-audit.json"
+      ],
+      "score_dimension": "Responsive and enlarged-text operation",
+      "rating_deduction_including_vertical_cost": 2.2
+    }
+  ],
+  "harness_observations": [
+    {
+      "id": "H1",
+      "title": "Mutation-observer enlargement stalled initial creation observation",
+      "original_errors": [
+        "Locator.inner_text: Timeout 30000ms exceeded.",
+        "Page.screenshot: Timeout 5000ms exceeded."
+      ],
+      "correction": "Closed the whole owned Chrome, removed observer from harness, reopened same profile. The note had been created.",
+      "evidence": [
+        "harness-interruption.json",
+        "driver-error-observations.json"
+      ]
+    },
+    {
+      "id": "H2",
+      "title": "Bulk multiline fill produced only first line",
+      "correction": "Native clipboard paste inserted the full original proposal.",
+      "evidence": [
+        "06-proposal-initial-editor.json",
+        "09-native-paste-editor.json"
+      ]
+    },
+    {
+      "id": "H3",
+      "title": "Inline styles invalidated 33 enlarged-text measurements",
+      "correction": "Retained all invalid results and explicit notice; final method avoids editor attribute changes.",
+      "evidence": [
+        "33-invalid-2x-method-notice.json"
+      ]
+    },
+    {
+      "id": "H4",
+      "title": "Transition sampling invalidated 34 enlarged-text measurements",
+      "original_mismatches": 31,
+      "correction": "Stable adopted stylesheet disabled review-time transitions/animations; 35 valid audits had no missing baselines or numeric mismatches.",
+      "evidence": [
+        "34-scaling-transition-notice.json",
+        "typography-audit-summary.json"
+      ]
+    },
+    {
+      "id": "H5",
+      "title": "Two stale toast-close selectors timed out",
+      "requests": [
+        "native-zip-export-online",
+        "phone-native-controls"
+      ],
+      "correction": "Continued from observed state without restarting connector job or product.",
+      "evidence": [
+        "driver-error-observations.json"
+      ]
+    },
+    {
+      "id": "H6",
+      "title": "TextEncoder unavailable in orchestration isolate",
+      "product_action_occurred": false,
+      "correction": "Resent the not-yet-called tool request with an available UTF-8 length counter."
+    },
+    {
+      "id": "H7",
+      "title": "First native export click had no download listener",
+      "correction": "A later native export was captured; no retained-file claim made for the first click.",
+      "evidence": [
+        "37-export-dialog.json",
+        "38-online-download.json"
+      ]
+    },
+    {
+      "id": "H8",
+      "title": "Two immediate restore reads sampled the preceding note",
+      "original_results": {
+        "observation": {
+          "title_equal": false,
+          "text_equal": false
+        },
+        "budget": {
+          "title_equal": false,
+          "text_equal": false
+        }
+      },
+      "correction": "Waited for requested native title before observing; both complete title/text comparisons became true without edits.",
+      "settled_elapsed_seconds": [
+        0.5181789398193359,
+        0.5391643047332764
+      ],
+      "evidence": [
+        "57-cold-restored-ui-checks.json",
+        "58-cold-restored-settled-checks.json"
+      ]
+    },
+    {
+      "id": "H9",
+      "title": "First restored draft screenshot sampled animation",
+      "correction": "Retained it and captured stable empty textarea after 400ms.",
+      "evidence": [
+        "57-cold-restored-empty-draft.jpg",
+        "58-cold-restored-empty-draft-stable.jpg"
+      ]
+    },
+    {
+      "id": "O1",
+      "title": "Cold Undo groups immediate Enter and paste",
+      "original_intermediate_comparison": false,
+      "raw_difference": "Three newly inserted newline characters are removed in addition to the paste.",
+      "pre_operation_complete_text_equal": true,
+      "redo_complete_text_equal": true,
+      "reload_complete_text_equal": true,
+      "product_deduction": 0,
+      "evidence": [
+        "52-cold-undo-raw-difference.json",
+        "native-payload-summary.json",
+        "53-cold-reloaded.json"
+      ]
+    }
+  ],
+  "score_accounting": "Harness observations receive no product deductions. F1 supplies the composition deduction; F2 supplies the continuity deduction; F3 plus observed vertical reading cost supplies the responsive deduction. Visual-craft and organization deductions are explained in the sealed report."
+}
