@@ -1,0 +1,19 @@
+--- a/apps/web/src/components/BackupBundles.tsx
++++ b/apps/web/src/components/BackupBundles.tsx
+@@ -90,13 +90,13 @@
+             // A local native file remains usable when the browser's online flag is stale.
+             if (!nativeBridge() && !failure.status && networkFailure.test(failure.message)) { await restoreLocal(); return; }
+             throw failure;
+         }
+-        if (!current()) return; setRestoreState(state);
++        if (!current()) return; setRestoreState(state.status === 'completed' ? { ...state, status: 'running' } : state);
+         const received = new Set<string>(state.status === 'failed' ? [] : state.received || []);
+         for await (const chunk of readBackupFileChunks(selection.file, selection.manifest, selection.offset)) { if (!current() || signal.aborted) return; if (!received.has(chunk.sha256)) await ctx.api.request(`${path}/chunks/${chunk.sha256}`, 'PUT', { base64: base64(chunk.bytes) }, { signal }); if (current()) setProgress(chunk.completedBytes / selection.file.size); }
+-        if (!current()) return; state = await ctx.api.request(path + '/complete', 'POST', {}, { signal }); if (!current()) return; setRestoreState(state);
+-        while (['queued', 'running'].includes(state.status)) { await new Promise<void>(resolve => setTimeout(resolve, 1500)); if (!current() || signal.aborted) return; state = await ctx.api.request(path, 'GET', undefined, { signal }); if (current()) setRestoreState(state); }
++        if (!current()) return; state = await ctx.api.request(path + '/complete', 'POST', {}, { signal }); if (!current()) return; setRestoreState(state.status === 'completed' ? { ...state, status: 'running' } : state);
++        while (['queued', 'running'].includes(state.status)) { await new Promise<void>(resolve => setTimeout(resolve, 1500)); if (!current() || signal.aborted) return; state = await ctx.api.request(path, 'GET', undefined, { signal }); if (current()) setRestoreState(state.status === 'completed' ? { ...state, status: 'running' } : state); }
+         if (state.status !== 'completed') throw Error(state.error || t('還原尚未完成，重新選取同一檔案即可接續。'));
+         await ctx.sync(); if (current()) {
+             await restoreBackupDrafts(ctx, selection.file, current, signal);
+             if (!current()) return;
