@@ -1,0 +1,366 @@
+﻿2026-12-07T18:00:42.9792041Z Current runner version: '2.338.2'
+2026-12-07T18:00:42.9816815Z ##[group]Runner Image Provisioner
+2026-12-07T18:00:42.9817659Z Hosted Compute Agent
+2026-12-07T18:00:42.9818173Z Version: 20261111.635
+2026-12-07T18:00:42.9818674Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T18:00:42.9819355Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T18:00:42.9820039Z Worker ID: {06b41a78-35f7-47b9-a649-4304574bc14d}
+2026-12-07T18:00:42.9820759Z Region: westus3
+2026-12-07T18:00:42.9821223Z Cloud: Azure
+2026-12-07T18:00:42.9821696Z ##[endgroup]
+2026-12-07T18:00:42.9822990Z ##[group]Operating System
+2026-12-07T18:00:42.9823777Z Ubuntu
+2026-12-07T18:00:42.9824340Z 26.04.1
+2026-12-07T18:00:42.9824778Z LTS
+2026-12-07T18:00:42.9825203Z ##[endgroup]
+2026-12-07T18:00:42.9826107Z ##[group]Runner Image
+2026-12-07T18:00:42.9826619Z Image: ubuntu-26.04
+2026-12-07T18:00:42.9827064Z Version: 20261129.15.1
+2026-12-07T18:00:42.9828248Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T18:00:42.9829575Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T18:00:42.9830383Z ##[endgroup]
+2026-12-07T18:00:42.9831471Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T18:00:42.9834180Z Contents: read
+2026-12-07T18:00:42.9834833Z Metadata: read
+2026-12-07T18:00:42.9835321Z ##[endgroup]
+2026-12-07T18:00:42.9837380Z Secret source: Actions
+2026-12-07T18:00:42.9838246Z Cache mode: write
+2026-12-07T18:00:42.9838881Z Prepare workflow directory
+2026-12-07T18:00:43.0139550Z Prepare all required actions
+2026-12-07T18:00:43.0212927Z Getting action download info
+2026-12-07T18:00:43.3880893Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T18:00:43.4702947Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-07T18:00:43.5924911Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-07T18:00:43.6877379Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-07T18:00:43.9128437Z Complete job name: check
+2026-12-07T18:00:43.9971340Z ##[group]Run actions/checkout@v4
+2026-12-07T18:00:43.9972059Z with:
+2026-12-07T18:00:43.9972440Z   repository: susuky/productive-ui
+2026-12-07T18:00:43.9975712Z   token: ***
+2026-12-07T18:00:43.9976085Z   ssh-strict: true
+2026-12-07T18:00:43.9976442Z   ssh-user: git
+2026-12-07T18:00:43.9976802Z   persist-credentials: true
+2026-12-07T18:00:43.9977194Z   clean: true
+2026-12-07T18:00:43.9977566Z   sparse-checkout-cone-mode: true
+2026-12-07T18:00:43.9977986Z   fetch-depth: 1
+2026-12-07T18:00:43.9978333Z   fetch-tags: false
+2026-12-07T18:00:43.9978689Z   show-progress: true
+2026-12-07T18:00:43.9979047Z   lfs: false
+2026-12-07T18:00:43.9979384Z   submodules: false
+2026-12-07T18:00:43.9979748Z   set-safe-directory: true
+2026-12-07T18:00:43.9980167Z   allow-unsafe-pr-checkout: false
+2026-12-07T18:00:43.9980795Z ##[endgroup]
+2026-12-07T18:00:44.2104716Z Syncing repository: susuky/productive-ui
+2026-12-07T18:00:44.2107680Z ##[group]Getting Git version info
+2026-12-07T18:00:44.2108968Z Working directory is '/home/runner/work/productive-ui/productive-ui'
+2026-12-07T18:00:44.2110610Z [command]/usr/bin/git version
+2026-12-07T18:00:44.2111318Z git version 2.56.1
+2026-12-07T18:00:44.2124236Z ##[endgroup]
+2026-12-07T18:00:44.2141483Z Temporarily overriding HOME='/home/runner/work/_temp/9c90fa4d-4338-438f-9bb9-6b48f0b49d53' before making global git config changes
+2026-12-07T18:00:44.2143419Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T18:00:44.2147052Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/productive-ui/productive-ui
+2026-12-07T18:00:44.2212754Z Deleting the contents of '/home/runner/work/productive-ui/productive-ui'
+2026-12-07T18:00:44.2218630Z ##[group]Initializing the repository
+2026-12-07T18:00:44.2223844Z [command]/usr/bin/git init /home/runner/work/productive-ui/productive-ui
+2026-12-07T18:00:44.2359709Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T18:00:44.2360699Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T18:00:44.2361685Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T18:00:44.2362563Z hint: call:
+2026-12-07T18:00:44.2363047Z hint:
+2026-12-07T18:00:44.2363860Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T18:00:44.2364585Z hint:
+2026-12-07T18:00:44.2365265Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T18:00:44.2366335Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T18:00:44.2367236Z hint:
+2026-12-07T18:00:44.2367779Z hint: 	git branch -m <name>
+2026-12-07T18:00:44.2368448Z hint:
+2026-12-07T18:00:44.2369172Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T18:00:44.2370463Z Initialized empty Git repository in /home/runner/work/productive-ui/productive-ui/.git/
+2026-12-07T18:00:44.2487653Z [command]/usr/bin/git remote add origin https://github.com/susuky/productive-ui
+2026-12-07T18:00:44.2489923Z ##[endgroup]
+2026-12-07T18:00:44.2490571Z ##[group]Disabling automatic garbage collection
+2026-12-07T18:00:44.2491115Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T18:00:44.2520465Z ##[endgroup]
+2026-12-07T18:00:44.2521407Z ##[group]Setting up auth
+2026-12-07T18:00:44.2528002Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T18:00:44.2578947Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T18:00:44.2978750Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T18:00:44.3015474Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T18:00:44.3284419Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T18:00:44.3320700Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T18:00:44.3594485Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T18:00:44.3640090Z ##[endgroup]
+2026-12-07T18:00:44.3641074Z ##[group]Fetching the repository
+2026-12-07T18:00:44.3648847Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e5586a10171c45652d09f795773a258287e8f944:refs/remotes/origin/main
+2026-12-07T18:02:14.9233119Z From https://github.com/susuky/productive-ui
+2026-12-07T18:02:14.9234482Z  * [new ref]             e5586a10171c45652d09f795773a258287e8f944 -> origin/main
+2026-12-07T18:02:14.9239125Z ##[endgroup]
+2026-12-07T18:02:14.9239939Z ##[group]Determining the checkout info
+2026-12-07T18:02:14.9240781Z ##[endgroup]
+2026-12-07T18:02:14.9246512Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T18:02:14.9297219Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T18:02:14.9336052Z ##[group]Checking out the ref
+2026-12-07T18:02:14.9340693Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-07T18:02:16.1198791Z Updating files:   5% (5010/91105)
+2026-12-07T18:02:16.3847309Z Updating files:   6% (5467/91105)
+2026-12-07T18:02:16.5490956Z Updating files:   7% (6378/91105)
+2026-12-07T18:02:16.6935784Z Updating files:   8% (7289/91105)
+2026-12-07T18:02:16.7997189Z Updating files:   9% (8200/91105)
+2026-12-07T18:02:16.9664475Z Updating files:  10% (9111/91105)
+2026-12-07T18:02:17.0388465Z Updating files:  11% (10022/91105)
+2026-12-07T18:02:17.3021269Z Updating files:  11% (10178/91105)
+2026-12-07T18:02:17.6172101Z Updating files:  12% (10933/91105)
+2026-12-07T18:02:17.8679226Z Updating files:  13% (11844/91105)
+2026-12-07T18:02:18.0044301Z Updating files:  14% (12755/91105)
+2026-12-07T18:02:18.1195837Z Updating files:  14% (13178/91105)
+2026-12-07T18:02:18.2777629Z Updating files:  15% (13666/91105)
+2026-12-07T18:02:18.4560392Z Updating files:  16% (14577/91105)
+2026-12-07T18:02:18.5841181Z Updating files:  17% (15488/91105)
+2026-12-07T18:02:18.9159147Z Updating files:  18% (16399/91105)
+2026-12-07T18:02:19.0042979Z Updating files:  19% (17310/91105)
+2026-12-07T18:02:19.0559686Z Updating files:  19% (17957/91105)
+2026-12-07T18:02:19.1936216Z Updating files:  20% (18221/91105)
+2026-12-07T18:02:19.3486838Z Updating files:  21% (19133/91105)
+2026-12-07T18:02:19.4974551Z Updating files:  22% (20044/91105)
+2026-12-07T18:02:19.6782466Z Updating files:  23% (20955/91105)
+2026-12-07T18:02:19.9535168Z Updating files:  24% (21866/91105)
+2026-12-07T18:02:20.0043284Z Updating files:  25% (22777/91105)
+2026-12-07T18:02:20.0714340Z Updating files:  25% (23102/91105)
+2026-12-07T18:02:20.1856203Z Updating files:  26% (23688/91105)
+2026-12-07T18:02:20.2437204Z Updating files:  27% (24599/91105)
+2026-12-07T18:02:20.4908141Z Updating files:  28% (25510/91105)
+2026-12-07T18:02:20.6238420Z Updating files:  29% (26421/91105)
+2026-12-07T18:02:20.7214975Z Updating files:  30% (27332/91105)
+2026-12-07T18:02:20.8327946Z Updating files:  31% (28243/91105)
+2026-12-07T18:02:20.9313955Z Updating files:  32% (29154/91105)
+2026-12-07T18:02:21.0044093Z Updating files:  33% (30065/91105)
+2026-12-07T18:02:21.0461144Z Updating files:  33% (30628/91105)
+2026-12-07T18:02:21.2676203Z Updating files:  34% (30976/91105)
+2026-12-07T18:02:21.4311631Z Updating files:  35% (31887/91105)
+2026-12-07T18:02:21.5956759Z Updating files:  36% (32798/91105)
+2026-12-07T18:02:21.7025550Z Updating files:  37% (33709/91105)
+2026-12-07T18:02:21.8647121Z Updating files:  38% (34620/91105)
+2026-12-07T18:02:22.0048099Z Updating files:  39% (35531/91105)
+2026-12-07T18:02:22.0786722Z Updating files:  39% (36010/91105)
+2026-12-07T18:02:22.2614229Z Updating files:  40% (36442/91105)
+2026-12-07T18:02:22.3885843Z Updating files:  41% (37354/91105)
+2026-12-07T18:02:22.5806113Z Updating files:  42% (38265/91105)
+2026-12-07T18:02:22.8737808Z Updating files:  43% (39176/91105)
+2026-12-07T18:02:23.0811579Z Updating files:  44% (40087/91105)
+2026-12-07T18:02:23.1986329Z Updating files:  44% (40818/91105)
+2026-12-07T18:02:23.7731441Z Updating files:  45% (40998/91105)
+2026-12-07T18:02:24.0048818Z Updating files:  46% (41909/91105)
+2026-12-07T18:02:24.1317326Z Updating files:  46% (42532/91105)
+2026-12-07T18:02:24.5992018Z Updating files:  47% (42820/91105)
+2026-12-07T18:02:24.8987624Z Updating files:  48% (43731/91105)
+2026-12-07T18:02:25.0047475Z Updating files:  49% (44642/91105)
+2026-12-07T18:02:25.2701996Z Updating files:  49% (44993/91105)
+2026-12-07T18:02:25.5173183Z Updating files:  50% (45553/91105)
+2026-12-07T18:02:26.0043902Z Updating files:  51% (46464/91105)
+2026-12-07T18:02:26.2655614Z Updating files:  51% (47150/91105)
+2026-12-07T18:02:26.9426475Z Updating files:  52% (47375/91105)
+2026-12-07T18:02:27.0150477Z Updating files:  53% (48286/91105)
+2026-12-07T18:02:27.5164716Z Updating files:  53% (48426/91105)
+2026-12-07T18:02:27.9202143Z Updating files:  54% (49197/91105)
+2026-12-07T18:02:28.0048790Z Updating files:  55% (50108/91105)
+2026-12-07T18:02:28.4045135Z Updating files:  55% (50412/91105)
+2026-12-07T18:02:29.0098047Z Updating files:  56% (51019/91105)
+2026-12-07T18:02:29.5075131Z Updating files:  56% (51398/91105)
+2026-12-07T18:02:30.0044618Z Updating files:  57% (51930/91105)
+2026-12-07T18:02:30.0523066Z Updating files:  57% (52570/91105)
+2026-12-07T18:02:30.5041992Z Updating files:  58% (52841/91105)
+2026-12-07T18:02:31.0110074Z Updating files:  59% (53752/91105)
+2026-12-07T18:02:31.0600027Z Updating files:  59% (54577/91105)
+2026-12-07T18:02:31.4181438Z Updating files:  60% (54663/91105)
+2026-12-07T18:02:31.8670185Z Updating files:  61% (55575/91105)
+2026-12-07T18:02:32.0045211Z Updating files:  62% (56486/91105)
+2026-12-07T18:02:32.1208137Z Updating files:  62% (56964/91105)
+2026-12-07T18:02:32.6025313Z Updating files:  63% (57397/91105)
+2026-12-07T18:02:33.0041092Z Updating files:  64% (58308/91105)
+2026-12-07T18:02:33.0917556Z Updating files:  64% (59057/91105)
+2026-12-07T18:02:33.4211275Z Updating files:  65% (59219/91105)
+2026-12-07T18:02:33.7846204Z Updating files:  66% (60130/91105)
+2026-12-07T18:02:34.0045443Z Updating files:  67% (61041/91105)
+2026-12-07T18:02:34.1137986Z Updating files:  67% (61649/91105)
+2026-12-07T18:02:34.4889850Z Updating files:  68% (61952/91105)
+2026-12-07T18:02:34.8091532Z Updating files:  69% (62863/91105)
+2026-12-07T18:02:34.9737632Z Updating files:  70% (63774/91105)
+2026-12-07T18:02:35.0058083Z Updating files:  71% (64685/91105)
+2026-12-07T18:02:35.1183133Z Updating files:  71% (64973/91105)
+2026-12-07T18:02:35.4194121Z Updating files:  72% (65596/91105)
+2026-12-07T18:02:35.7872783Z Updating files:  73% (66507/91105)
+2026-12-07T18:02:36.0041288Z Updating files:  74% (67418/91105)
+2026-12-07T18:02:36.2347522Z Updating files:  74% (67907/91105)
+2026-12-07T18:02:36.5591056Z Updating files:  75% (68329/91105)
+2026-12-07T18:02:36.7519402Z Updating files:  76% (69240/91105)
+2026-12-07T18:02:36.9806549Z Updating files:  77% (70151/91105)
+2026-12-07T18:02:37.0117585Z Updating files:  78% (71062/91105)
+2026-12-07T18:02:37.2996039Z Updating files:  78% (71173/91105)
+2026-12-07T18:02:37.5737851Z Updating files:  79% (71973/91105)
+2026-12-07T18:02:37.7108909Z Updating files:  80% (72884/91105)
+2026-12-07T18:02:37.9336984Z Updating files:  81% (73796/91105)
+2026-12-07T18:02:38.0041005Z Updating files:  82% (74707/91105)
+2026-12-07T18:02:38.1848281Z Updating files:  82% (75007/91105)
+2026-12-07T18:02:38.6933315Z Updating files:  83% (75618/91105)
+2026-12-07T18:02:39.0139401Z Updating files:  84% (76529/91105)
+2026-12-07T18:02:40.0082615Z Updating files:  84% (76737/91105)
+2026-12-07T18:02:40.4221295Z Updating files:  84% (77014/91105)
+2026-12-07T18:02:40.8146952Z Updating files:  85% (77440/91105)
+2026-12-07T18:02:41.0077745Z Updating files:  86% (78351/91105)
+2026-12-07T18:02:41.0344009Z Updating files:  86% (79159/91105)
+2026-12-07T18:02:41.4063924Z Updating files:  87% (79262/91105)
+2026-12-07T18:02:41.7475453Z Updating files:  88% (80173/91105)
+2026-12-07T18:02:42.0079989Z Updating files:  89% (81084/91105)
+2026-12-07T18:02:42.1549813Z Updating files:  89% (81609/91105)
+2026-12-07T18:02:42.5544131Z Updating files:  90% (81995/91105)
+2026-12-07T18:02:43.0147389Z Updating files:  91% (82906/91105)
+2026-12-07T18:02:43.1949472Z Updating files:  91% (83637/91105)
+2026-12-07T18:02:43.5757390Z Updating files:  92% (83817/91105)
+2026-12-07T18:02:43.8529364Z Updating files:  93% (84728/91105)
+2026-12-07T18:02:44.0117528Z Updating files:  94% (85639/91105)
+2026-12-07T18:02:44.5084268Z Updating files:  94% (86140/91105)
+2026-12-07T18:02:44.9193897Z Updating files:  95% (86550/91105)
+2026-12-07T18:02:45.0041689Z Updating files:  96% (87461/91105)
+2026-12-07T18:02:45.0969575Z Updating files:  96% (87832/91105)
+2026-12-07T18:02:45.5498127Z Updating files:  97% (88372/91105)
+2026-12-07T18:02:46.1405317Z Updating files:  98% (89283/91105)
+2026-12-07T18:02:46.6679298Z Updating files:  98% (89612/91105)
+2026-12-07T18:02:47.0109141Z Updating files:  99% (90194/91105)
+2026-12-07T18:02:47.1116390Z Updating files:  99% (90790/91105)
+2026-12-07T18:02:47.1117161Z Updating files: 100% (91105/91105)
+2026-12-07T18:02:47.1117407Z Updating files: 100% (91105/91105), done.
+2026-12-07T18:02:47.2688403Z Switched to a new branch 'main'
+2026-12-07T18:02:47.2689319Z branch 'main' set up to track 'origin/main'.
+2026-12-07T18:02:47.3171730Z ##[endgroup]
+2026-12-07T18:02:47.3222790Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T18:02:47.3256776Z e5586a10171c45652d09f795773a258287e8f944
+2026-12-07T18:02:47.3670508Z ##[group]Run actions/setup-python@v5
+2026-12-07T18:02:47.3670766Z with:
+2026-12-07T18:02:47.3670954Z   python-version: 3.12
+2026-12-07T18:02:47.3671370Z   check-latest: false
+2026-12-07T18:02:47.3673829Z   token: ***
+2026-12-07T18:02:47.3674064Z   update-environment: true
+2026-12-07T18:02:47.3674273Z   allow-prereleases: false
+2026-12-07T18:02:47.3674478Z   freethreaded: false
+2026-12-07T18:02:47.3674669Z ##[endgroup]
+2026-12-07T18:02:47.4976229Z ##[group]Installed versions
+2026-12-07T18:02:47.5064152Z (node:2881) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T18:02:47.5064757Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T18:02:47.5065336Z Successfully set up CPython (3.12.16)
+2026-12-07T18:02:47.5066157Z ##[endgroup]
+2026-12-07T18:02:47.5507210Z ##[group]Run actions/setup-node@v4
+2026-12-07T18:02:47.5507460Z with:
+2026-12-07T18:02:47.5507630Z   node-version: 22
+2026-12-07T18:02:47.5507812Z   always-auth: false
+2026-12-07T18:02:47.5507988Z   check-latest: false
+2026-12-07T18:02:47.5510085Z   token: ***
+2026-12-07T18:02:47.5510276Z env:
+2026-12-07T18:02:47.5510491Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-07T18:02:47.5510898Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-07T18:02:47.5511240Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-07T18:02:47.5511542Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-07T18:02:47.5511835Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-07T18:02:47.5512131Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-07T18:02:47.5512392Z ##[endgroup]
+2026-12-07T18:02:47.6827499Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-07T18:02:47.6831446Z (node:2889) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T18:02:47.6832013Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T18:02:47.6834270Z ##[group]Environment details
+2026-12-07T18:02:48.0372630Z node: v22.23.5
+2026-12-07T18:02:48.0373088Z npm: 10.9.9
+2026-12-07T18:02:48.0374756Z yarn: 1.22.22
+2026-12-07T18:02:48.0375529Z ##[endgroup]
+2026-12-07T18:02:48.0564291Z ##[group]Run python3 scripts/check.py
+2026-12-07T18:02:48.0564789Z [36;1mpython3 scripts/check.py[0m
+2026-12-07T18:02:48.0640857Z shell: /usr/bin/bash -e {0}
+2026-12-07T18:02:48.0641130Z env:
+2026-12-07T18:02:48.0641382Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-07T18:02:48.0641823Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-07T18:02:48.0642171Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-07T18:02:48.0642555Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-07T18:02:48.0642892Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-07T18:02:48.0643262Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-07T18:02:48.0643737Z ##[endgroup]
+2026-12-07T18:02:50.5267920Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/01-default-desktop.png
+2026-12-07T18:02:50.5269072Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/02-home-desktop.png
+2026-12-07T18:02:50.5269979Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/03-home-phone.png
+2026-12-07T18:02:50.5270887Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/04-session-entry.png
+2026-12-07T18:02:50.5271777Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/08-squat-ready.png
+2026-12-07T18:02:50.5272718Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/15-template-dialog.png
+2026-12-07T18:02:50.5274203Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/22-valid-originals.png
+2026-12-07T18:02:50.5275082Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/33-plan-320.png
+2026-12-07T18:02:50.5275996Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/34-plan-day-detail-320.png
+2026-12-07T18:02:50.5276889Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/35-session-320.png
+2026-12-07T18:02:50.5277772Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/36-session-desktop.png
+2026-12-07T18:02:50.5278652Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/37-real-text-200.png
+2026-12-07T18:02:50.5279568Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/48-clean-workout-list.png
+2026-12-07T18:02:50.5280455Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/50-clean-current.png
+2026-12-07T18:02:50.5281317Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/55-clean-photo.png
+2026-12-07T18:02:50.5282195Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/60-history-context.png
+2026-12-07T18:02:50.5283091Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/62-roundtrip-restored.png
+2026-12-07T18:02:50.5284441Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/63-restored-next-save.png
+2026-12-07T18:02:50.5285420Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/64-cold-offline-first-navigation.png
+2026-12-07T18:02:50.5286388Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/66-offline-original-preview.png
+2026-12-07T18:02:50.5287337Z docs/reviews/v08/atlas-cold-205/04-viewed-ledger.md: broken link /home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-205/screens/69-cold-original-opened.png
+2026-12-07T18:02:50.5325818Z ##[error]Process completed with exit code 1.
+2026-12-07T18:02:50.5617980Z ##[group]Run actions/upload-artifact@v4
+2026-12-07T18:02:50.5618234Z with:
+2026-12-07T18:02:50.5618423Z   name: browser-results
+2026-12-07T18:02:50.5618649Z   include-hidden-files: true
+2026-12-07T18:02:50.5619870Z   path: .artifacts/independent-audit/
+docs/measurements.json
+docs/quality-checks.json
+docs/arena/report-checks.json
+docs/cases/product-checks.json
+docs/studies/checks.json
+.artifacts/v07-festival/verification.json
+.artifacts/v07-festival/final-*.jpg
+docs/studies/margin/v07/verification.json
+docs/arena/notes/queue-v07-verification.json
+docs/arena/images/queue-v07-*.png
+docs/assets/*-after.png
+docs/assets/*-mobile.png
+
+2026-12-07T18:02:50.5621372Z   if-no-files-found: warn
+2026-12-07T18:02:50.5621579Z   compression-level: 6
+2026-12-07T18:02:50.5621765Z   overwrite: false
+2026-12-07T18:02:50.5621934Z env:
+2026-12-07T18:02:50.5622143Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-07T18:02:50.5622540Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-07T18:02:50.5622885Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-07T18:02:50.5623191Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-07T18:02:50.5623935Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-07T18:02:50.5624285Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-07T18:02:50.5624549Z ##[endgroup]
+2026-12-07T18:02:50.7147664Z (node:2922) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T18:02:50.7148321Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T18:02:50.7562969Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-07T18:02:50.7568144Z The least common ancestor is /home/runner/work/productive-ui/productive-ui. This will be the root directory of the artifact
+2026-12-07T18:02:50.7569188Z With the provided path, there will be 44 files uploaded
+2026-12-07T18:02:50.7570780Z Artifact name is valid!
+2026-12-07T18:02:50.7571478Z Root directory input is valid!
+2026-12-07T18:02:51.1213301Z Beginning upload of artifact content to blob storage
+2026-12-07T18:02:51.2544099Z (node:2922) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T18:02:51.9069721Z Uploaded bytes 2698531
+2026-12-07T18:02:51.9728192Z Finished uploading artifact content to blob storage!
+2026-12-07T18:02:51.9729607Z SHA256 digest of uploaded artifact zip is c6130d27475c39409c2344ab04e702c0b715eb377b3c56b4f2c5ebd82304ecb1
+2026-12-07T18:02:51.9734598Z Finalizing artifact upload
+2026-12-07T18:02:52.3796076Z Artifact browser-results.zip successfully finalized. Artifact ID 16088278338
+2026-12-07T18:02:52.3796925Z Artifact browser-results has been successfully uploaded! Final size is 2698531 bytes. Artifact ID is 16088278338
+2026-12-07T18:02:52.3802300Z Artifact download URL: https://github.com/susuky/productive-ui/actions/runs/47885537342/artifacts/16088278338
+2026-12-07T18:02:52.4063003Z Post job cleanup.
+2026-12-07T18:02:52.4836637Z [command]/usr/bin/git version
+2026-12-07T18:02:52.4883677Z git version 2.56.1
+2026-12-07T18:02:52.4920161Z Temporarily overriding HOME='/home/runner/work/_temp/fbd3c759-af4a-4267-a358-810b324df032' before making global git config changes
+2026-12-07T18:02:52.4921121Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T18:02:52.4933697Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/productive-ui/productive-ui
+2026-12-07T18:02:52.5022861Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T18:02:52.5061660Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T18:02:52.5511435Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T18:02:52.5555194Z http.https://github.com/.extraheader
+2026-12-07T18:02:52.5556707Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T18:02:52.5743099Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T18:02:52.6135738Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T18:02:52.6171904Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T18:02:52.6701301Z Cleaning up orphan processes
+2026-12-07T18:02:52.7028905Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
