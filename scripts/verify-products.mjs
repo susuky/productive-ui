@@ -46,6 +46,10 @@ async function selected(page, product, view) {
   assert.equal(await page.locator('#product-select').inputValue(), product.id);
   assert.equal(await page.locator('#view-select').inputValue(), view.id);
   assert.equal(await page.locator('#product-title').textContent(), product.title);
+  const publication = product.currentPublication?.viewIds.includes(view.id) ? product.currentPublication : product;
+  assert.equal(await page.locator('#product-task').textContent(), publication.task);
+  assert.equal(await page.locator('#review-verdict').textContent(), publication.review);
+  assert.ok((await page.locator('#report-link').getAttribute('href')).endsWith('/' + publication.report));
   const images = await page.locator('#product-shots img').evaluateAll((nodes) => nodes.map((img) => ({
     src: new URL(img.currentSrc).pathname, width: img.naturalWidth, height: img.naturalHeight, alt: img.alt
   })));
@@ -119,12 +123,12 @@ try {
 
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(url('?case=missing&view=missing&mode=missing'));
-  await selected(page, cases[0], cases[0].views.find(view=>view.id===(cases[0].defaultViews?.desktop||'desktop'))||cases[0].views[0]); await assertMode(page, 'after');
+  await selected(page, cases[0], cases[0].views.find(view=>view.id===(cases[0].currentPublication?.defaultViews?.desktop||cases[0].defaultViews?.desktop||'desktop'))||cases[0].views[0]); await assertMode(page, 'after');
   results.checks.push('Invalid case/view/mode opens the first product at the matching viewport in After mode.');
 
   await page.setViewportSize({width:390,height:844});
   await page.goto(url());await ready(page);
-  assert.equal(await page.locator('#view-select').inputValue(),cases[0].defaultViews?.phone||'phone');
+  assert.equal(await page.locator('#view-select').inputValue(),cases[0].currentPublication?.defaultViews?.phone||cases[0].defaultViews?.phone||'phone');
   assert.ok(Number(await page.locator('#after-image').getAttribute('width'))<600);
   await assertMode(page,'after');
   await page.getByRole('button',{name:'Compare',exact:true}).click();
