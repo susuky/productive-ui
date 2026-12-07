@@ -47,6 +47,16 @@ Source: [MDN KeyboardEvent.isComposing](https://developer.mozilla.org/en-US/docs
 Make shortcuts discoverable through visible controls or menus.
 Ensure the core workflow can also be completed without knowing a shortcut.
 
+## Interface messages across locales
+
+Trace the touched journey's visible strings to their actual sources: locale catalogs, component literals, CMS entries, and API responses. Record the names used for its objects and actions; use them consistently in navigation, controls, accessible names, errors, and completion states. Edit the owning source and preserve the user's authored content.
+
+Use the product's existing message system. Write each message as a complete sentence with named values, so a translation can change word order. Put plural and selection branches in that message; select them with the target locale's rules through the framework's formatter or [Intl.PluralRules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules). Format numbers, dates, units, and lists with the existing locale-aware formatters. Keep backend error codes separate from the localized explanation and available recovery action.
+
+Operate the real journey in every affected supported locale. Check zero, one, and several items against the actual collection; inspect empty, filtered, pending, error, and completed states that the product exposes. Check long names, variable placement, punctuation, and the displayed count's scope. Revisit the same state after changing language, then inspect the narrow layout and enlarged text. Keep the message beside its object or existing control; a translation should not add a new row for an already available secondary action.
+
+Deliver the changed source keys or literals and their before/after states. Reuse this small journey inventory for the implementation; introduce a new localization framework only when the product requires one.
+
 ## Keep summaries tied to saved facts
 
 Derive offers and prices from their actual eligibility conditions. Changing party size, duration, quantity or availability should update the displayed summary, copied text and saved inquiry consistently. For an out-of-range request, offer the product’s real quote or adjustment path; retain the complete input. Exercise one boundary value and one value beyond it.
@@ -89,7 +99,7 @@ For a canvas or spatial editor, preserve the chosen zoom and the useful view of 
 ## Saving and failure
 
 Show pending work at the affected item.
-Only label an operation saved after the data layer confirms it.
+Only label an operation saved after the data layer confirms it. Publish the first visible completion state after every part of that operation is durable, including its local drafts and original attachments. Immediately navigate away at that first completion, then reopen the original work and cold-start offline; compare the complete values and files.
 Use an explicit "Saved locally" or equivalent when that is the actual persistence model.
 When an item action or settings dialog already writes its changes, show another Save only for actual remaining edits. Keep completion separate from persistence, and reopen the record after each action to verify its state.
 

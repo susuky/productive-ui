@@ -51,3 +51,11 @@ The prior [cold211 product scores](../../ordinary-cold-211/phase1-sealed.md) and
 ## Publication source packaging correction
 
 The original Check workflow on 1840bccbc8187fd9e01b4f85d4bf37c6d7bc4ff0 reported 23 missing relative asset links inside five changed-only HTML source snapshots under the review documentation. Its [unchanged failure output](../../../../../evidence/v08/release-checks/integration-223/check1840-source-links-failure.log) is retained. The snapshots are now stored under evidence/v08/ordinary-evolution-214/source/, with all 20 complete changed files retained and the source manifest, handoff and generator pointing to that location. The public app entries and frozen ordinary224 review source remain the exact 1840 version. The generator also emits standard missing-final-newline markers, matching the already verified source patch. The original Check workflow is unchanged; the corrected commit receives a fresh full CI run.
+
+## Published readback and original CI
+
+Commit `8465a175e681837f22f9c0ebaff04f035299803d` passes the complete unchanged original Check workflow (run 47930476494, job 147017236104), Pages (47930476448), and Install (47930476529). The [original Check job receipt](../../../../../evidence/v08/release-checks/integration-223/original-check-jobs-8465.json) records every step.
+
+The [actual public readback](../../../../../evidence/v08/release-checks/integration-223/public-release/qualified-2/verification.json) confirms all **65 published files** and **three installed Skill entry/reference files**, including normal runtime assets, five new gallery images, canonical/indexability metadata, and the full Bookshop ZIP. Each returned body matches the committed source after the existing Pages transformation.
+
+The verifier's earlier raw-source assumption is retained in the original failed attempts. The existing Pages builder adds noindex to historical artifact HTML and publishes ZIP links through the pinned GitHub source. The qualified check observes the link on the live Bookshop entry, downloads that full 571,800-byte file, and compares the original complete bytes. It applies the committed publication transformation to HTML expectations. The public app code and the original CI checks are unchanged by this qualification.

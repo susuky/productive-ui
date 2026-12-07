@@ -31,7 +31,14 @@ export async function captureDesign(page, {out, title = 'Screen', notes = ''} = 
       if (from instanceof HTMLInputElement && from.type !== 'password' && from.type !== 'file') {
         to.setAttribute('value', from.value); to.toggleAttribute('checked', from.checked);
       }
-      if (from instanceof HTMLTextAreaElement) to.textContent = from.value;
+      if (from instanceof HTMLTextAreaElement) {
+        // The HTML parser consumes one leading LF immediately after <textarea>.
+        to.textContent = (from.value.startsWith('\n') ? '\n' : '') + from.value;
+      }
+      if ((from.localName === 'pre' || from.localName === 'listing') &&
+          from.firstChild?.nodeType === Node.TEXT_NODE && from.firstChild.textContent.startsWith('\n')) {
+        to.prepend(document.createTextNode('\n'));
+      }
       if (from instanceof HTMLOptionElement) to.toggleAttribute('selected', from.selected);
       if (from instanceof HTMLCanvasElement) {
         try {
