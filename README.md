@@ -36,7 +36,7 @@ Then give your agent an ordinary request:
 | [慢日 MANRI](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) | Explore a photography studio and prepare an inquiry with your own reference images. | [Original brief and two visual directions](docs/reviews/v08/brand-first-40/README.md) · [Latest changes](docs/reviews/v08/ordinary-evolution-206/index.md) |
 | [頁邊 bookshop](https://susuky.github.io/productive-ui/studies/plain-brief-bookshop/refinement-17/) | Discover a book, reserve it for pickup and continue with a second reservation. | [Current before/after and portable edition](docs/reviews/v08/ordinary-evolution-206/index.md) |
 | [Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | Move between conversations and complete documents, then keep or transfer your work. | [Current working improvements](docs/reviews/v08/ordinary-evolution-206/index.md) |
-| [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/refinement-4/) | Use your original artwork, choose print details and prepare a production quote on a phone. | [Current before/after](docs/reviews/v08/ordinary-evolution-206/index.md) |
+| [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/) | Use your original artwork, choose print details and prepare a production quote on a phone. | [Current before/after](docs/reviews/v08/ordinary-evolution-206/index.md) |
 
 The [full gallery](https://susuky.github.io/productive-ui/work/) also includes a festival, volunteer planner, release tool, image editor and daily-product redesigns.
 
