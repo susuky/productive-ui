@@ -107,3 +107,21 @@
  .list-heading h1 span{font-size:.75rem}
  .save-feedback-group{flex-basis:100%}
 }
+
+/* Refinement 214: keep complete editable titles; collapse only their resting view. */
+.title-field textarea:not(:focus){max-block-size:calc(2lh + .9rem);overflow:auto}
+.title-field textarea:focus{max-block-size:none}
+@media(max-width:760px){
+ .title-field textarea:not(:focus){max-block-size:calc(2lh + .9rem)}
+ .photo-area{display:grid;grid-template-columns:64px minmax(0,1fr);gap:.7rem;align-items:center}
+ .photo-preview{height:72px;border-width:4px;padding:3px}.photo-preview .expand{padding:2px;bottom:2px;right:2px}.photo-preview .expand svg{width:16px;height:16px}
+ .photo-tools{display:flex;align-items:center;gap:.5rem;min-width:0;margin:0}.photo-tools span{min-width:0;flex:1}.photo-tools button{flex:none}
+ .art-and-quote{gap:.75rem}.identity{margin-bottom:.65rem}.pricing{padding:.75rem}
+}
+
+.title-field textarea:not(:focus){padding-block:0;max-block-size:calc(2lh + 1px)}
+.detail-top .badge,.detail-top .status-chip,.detail-header .badge,.detail-header .status-chip{font-size:12px}
+
+/* Empty photo feedback does not reserve a second grid row. */
+#photo-error:empty{display:none}
+@media(max-width:760px){#photo-error{grid-column:1/-1}}

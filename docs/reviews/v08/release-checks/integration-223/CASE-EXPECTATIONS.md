@@ -6,4 +6,6 @@ The candidate updates the two fallback expectations to the published current-def
 
 [Original failure output](../../../../../evidence/v08/release-checks/integration-223/check8b-original-test-failure.log) · [Original test source](../../../../../evidence/v08/release-checks/integration-223/verify-products-before.mjs)
 
-Execution and the replacement commit's full CI result will be appended after the candidate is applied. The original failed Check run remains attributable to its original commit.
+Applied and pushed as commit `9351ab784bb94f53a8ec0998d81e556960fd5b45`. The original [Check workflow](https://github.com/susuky/productive-ui/actions/runs/47922797589) completed successfully: all 476 product views, the full existing npm test suite, audit, export and diagram checks passed. [Every job step](../../../../../evidence/v08/release-checks/integration-223/original-check-jobs-9351.json) is retained. [Publish site](https://github.com/susuky/productive-ui/actions/runs/47922797669) and [Publish install branch](https://github.com/susuky/productive-ui/actions/runs/47922797459) also succeeded. The original failed Check run remains attributable to its original commit.
+
+The published current case files, eight before/after images, two installed Skill files and four live desktop/phone views were read back against the committed source: [public delivery verification](../../../../../evidence/v08/release-checks/integration-222/public-release/verification.json).
