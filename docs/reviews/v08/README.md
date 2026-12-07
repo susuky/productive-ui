@@ -1,6 +1,26 @@
 # v0.8 review and iteration record
 
-## Latest frozen product and package observations
+## Latest frozen observations and real material production
+
+| Exact independently operated input | Original score | Daily adoption | World-class under its own rubric |
+| --- | ---: | --- | --- |
+| [Training Atlas120](atlas-cold-123/phase1.md) | 94/100 | Yes | Yes |
+| [Kanso113](kanso-cold-118/phase1.md) | 8.89/10 | Yes | No |
+| [Stillwork45](ordinary-cold-117/phase1.md) | 17/20 | Yes | No |
+| [頁邊 bookshop8](ordinary-cold-117/phase1.md) | 18/20 | Yes | Yes |
+| [MANRI11](ordinary-cold-117/phase1.md) | 19/20 | Yes | Yes |
+
+Atlas123 freezes its UI judgment before source or package reading. It preserves30 native records,1,016 field entries,two complete long notes,ten completed sets and a five-set planned rehearsal through fresh transfer and offline first navigation after closing both runtimes and the entire browser. The original38 owner/envelope differences are retained. Its five deductions concern empty-state height, icon discovery, template reuse, repeated per-set chrome and the note dialog heading.
+
+Kanso118 similarly freezes its original10-point rubric. Four complete notes, three notebooks, two explicit links, seven aliases, version binaries and both5,661-byte attachments survive native transfer and cold offline reading. Its8.89 records the exact remaining first-view, title/orientation, media insertion, offline ZIP export, display-name transfer, enlarged button and OCR feedback deductions. The initial inline-enlargement list overlap was an observation-method artifact; the final stylesheet-based replay shows no list overlap, and the frozen report deducts nothing for it.
+
+The latest package verdict remains [Atlas115 Phase2](atlas-cold-115/phase2.md): **No / Yes / Conditional** for universal nine-specialist removal, autonomous operational-web evolution and novice world-class output. UI scores above are separate sealed judgments of their actual inputs.
+
+[Skill125](skill-evolution-125/README.md) then implements specific photographic-subject search and local acquisition, preserves full source/license metadata, and repairs the observed attribution loss when changing styles. Actual same-input comparison changes1→0 retained records to1→1; both complete records remain with two acquired photographs. The exact local output, inspected crops, offline file opening, original missing-license-URL failure and original403 remain available. [Open the material study](skill-evolution-125/material-proof/index.html).
+
+All447 matched product views remain unchanged. [Publication128](release-checks/integration-128/README.md) preserves the original reviews and separately publishes this material capability.
+
+## Earlier observations and publication124
 
 | Exact independently operated input | Original score | Daily adoption | World-class under its own rubric |
 | --- | ---: | --- | --- |

@@ -85,17 +85,19 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 | 讀取與檢查原生圖表 | [官方parser與renderer實測](docs/reviews/v08/diagram-adapters-29/report.md) → draw.io、Excalidraw、Mermaid、PlantUML，保留完整原文、原生關聯與量測幾何，逐項列出尚未量測的範圍。 |
 | 採用目前的瀏覽器做法 | [平台工作流](skills/productive-ui/references/platforms.md) → 依實作需要搜尋並讀取官方指引。 |
 
+素材製作可直接搜尋具體照片主題、檢查來源與授權，將圖片、語意tokens和CSS放進專案。[真實素材製作與裁切](docs/reviews/v08/skill-evolution-125/README.md) 包含兩張實際下載的照片、桌機／手機畫面及離線本地檔案。換風格後，舊版遺失的署名紀錄從1→0修為1→1，兩張照片也完整保留2/2。
+
 ## 競品比較與獨立判斷
 
 | 最近一次獨立操作的版本 | 原始分數 | Reviewer 的判斷 |
 | --- | ---: | --- |
-| [Training Atlas112](docs/reviews/v08/atlas-cold-115/phase1.md) | 95/100 | 世界級 Yes |
-| [Kanso105](docs/reviews/v08/kanso-cold-106/phase1.md) | 93/100 | 世界級 Yes |
+| [Training Atlas120](docs/reviews/v08/atlas-cold-123/phase1.md) | 94/100 | 世界級 Yes |
+| [Kanso113](docs/reviews/v08/kanso-cold-118/phase1.md) | 8.89/10 | 日常採用 Yes；世界級 No |
 | [Stillwork45](docs/reviews/v08/ordinary-cold-117/phase1.md) | 17/20 | 日常採用 Yes；世界級 No |
 | [頁邊書店8](docs/reviews/v08/ordinary-cold-117/phase1.md) | 18/20 | 日常採用與世界級 Yes |
 | [MANRI11](docs/reviews/v08/ordinary-cold-117/phase1.md) | 19/20 | 日常採用與世界級 Yes |
 
-每位 reviewer 先封存自己的準則，再操作完整介面、自己建立資料，最後才閱讀 Skill 與競品。分數保留原始尺度，對應當時實際操作的版本。Atlas120與Kanso113的後續修改有各自的原生重播及部署紀錄。
+每位 reviewer 先封存自己的準則，再操作完整介面、自己建立資料，最後才閱讀 Skill 與競品。分數保留原始尺度，對應當時實際操作的版本。Atlas123對實際Atlas120給出94/100；Kanso118對實際Kanso113給出8.89/10。兩輪皆保留完整長文、原生資料與整個瀏覽器關閉後離線首次載入的結果，也列出所有扣分。
 
 最新 [Atlas115 套件審查](docs/reviews/v08/atlas-cold-115/phase2.md) 對「卸載全部九個專項 Skill／自主進化產品／新手做出世界級成果」回答 **No／Yes／Conditional**，並願意將 Productive UI 作為營運型網站唯一啟用的設計指令。它自行製作的 Repair Bench 保留11筆完整原生紀錄及22個時間欄位；手機筆記編輯區由340px增加至701.7px。[首次成品、改善版與重跑方式](docs/reviews/v08/atlas-cold-115/phase2/REPLAY.md)。
 

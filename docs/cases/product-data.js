@@ -2531,8 +2531,12 @@ export const cases = [
     "kept": "The navy-to-charcoal and lime identity, original data, chart semantics, saved layouts and existing recording workflows.",
     "iteration": "Full exercise discovery, aligned enlarged training and more room for the actual session.",
     "method": "Same complete native original in isolated accounts; matched viewport and actual text enlargement. Native middle edits, Undo, full-browser offline restart and empty-account transfer retain complete records.",
-    "review": "Cold115 freezes integrated112 at95/100 under its own rubric. Evolution120 addresses its four findings and has separate complete before/after and actual deployment evidence. A new independent review operates the deployed120 build; no score is substituted here.",
+    "review": "Cold123 operates the actual integrated120 build and seals94/100: daily adoption and world-class Yes under its original rubric. All30 native records and complete notes survive fresh transfer and cold offline use. Its five exact deductions remain in the original report.",
     "evidence": [
+      {
+        "label": "Latest independent UI judgment: actual Atlas120,94/100",
+        "href": "../reviews/v08/atlas-cold-123/phase1.md"
+      },
       {
         "label": "Atlas120 actual frontend integration and deployment",
         "href": "../reviews/v08/atlas-evolution-120/ACTUAL.md"
@@ -5317,8 +5321,12 @@ export const cases = [
     "kept": "The calm green navigation, established note editor, original content, shortcuts, notebooks, graph, canvas and database workflows.",
     "iteration": "Reliable title entry, immediate orientation and offline native attachments.",
     "method": "Both arms import the same native original into empty accounts. Complete record comparisons, native middle editing, text enlargement, whole-browser restart and fresh transfer are retained with the original failed attempts.",
-    "review": "Cold106’s 93/100 and world-class Yes stay attached to integrated105. Evolution113 repairs its five deductions and the subsequently reproduced CSV download failure. A fresh independent review operates integrated113 separately.",
+    "review": "Cold118 operates actual integrated113 and seals8.89/10: daily adoption Yes, world-class No under its original rubric. Complete native notes, versions and attachments survive transfer and cold offline reading. Its remaining deductions, including unavailable offline ZIP export and display-name transfer, remain public.",
     "evidence": [
+      {
+        "label": "Latest independent UI judgment: actual Kanso113,8.89/10",
+        "href": "../reviews/v08/kanso-cold-118/phase1.md"
+      },
       {
         "label": "Kanso113 actual integration and deployment",
         "href": "../reviews/v08/kanso-evolution-113/INTEGRATION.md"

@@ -1,0 +1,928 @@
+ README.md                                          |     8 +-
+ README.zh-TW.md                                    |     8 +-
+ docs/cases/index.html                              |     3 +-
+ docs/cases/product-data.js                         |    12 +-
+ docs/compare/index.html                            |     6 +-
+ docs/reviews/v08/README.md                         |    22 +-
+ docs/reviews/v08/atlas-cold-123/inputs.json        |    76 +
+ docs/reviews/v08/atlas-cold-123/phase1-frozen.json |  2168 ++
+ docs/reviews/v08/atlas-cold-123/phase1.md          |   344 +
+ docs/reviews/v08/atlas-cold-123/preregistration.md |    53 +
+ docs/reviews/v08/kanso-cold-118/phase1-frozen.json |  2967 +++
+ docs/reviews/v08/kanso-cold-118/phase1.md          |   160 +
+ docs/reviews/v08/kanso-cold-118/preregistration.md |    42 +
+ .../v08/release-checks/integration-128/README.md   |    27 +
+ .../integration-128/observe-release-followup.py    |    53 +
+ .../integration-128/observe-release.py             |    52 +
+ .../integration-128/publication128.patch           |   128 +
+ .../integration-128/select-release.py              |    43 +
+ .../integration-128/static-case-render.json        |    20 +
+ .../integration-128/update-publication.py          |    91 +
+ docs/reviews/v08/skill-evolution-125/README.md     |    60 +
+ .../v08/skill-evolution-125/candidate.patch        |   159 +
+ .../v08/skill-evolution-125/first-candidate.patch  |   141 +
+ .../v08/skill-evolution-125/followup-and-replay.py |    74 +
+ .../v08/skill-evolution-125/integrate-and-check.py |    30 +
+ .../material-proof/ATTRIBUTION.json                |   137 +
+ .../skill-evolution-125/material-proof/DESIGN.md   |    17 +
+ .../skill-evolution-125/material-proof/README.md   |    11 +
+ .../skill-evolution-125/material-proof/brand.css   |     8 +
+ .../material-proof/commons-120779446.jpg           |   Bin 0 -> 390763 bytes
+ .../material-proof/commons-41936.jpg               |   Bin 0 -> 599153 bytes
+ .../material-proof/design-system.css               |    13 +
+ .../material-proof/design-system.tokens.json       |   107 +
+ .../skill-evolution-125/material-proof/index.html  |    10 +
+ .../material-proof/material.svg                    |     1 +
+ .../skill-evolution-125/network-followup-replay.py |    64 +
+ .../skill-evolution-125/observe-material-proof.py  |    61 +
+ .../v08/skill-evolution-125/prepare-candidate.py   |   140 +
+ .../skill-evolution-125/prepare-material-proof.py  |    65 +
+ .../v08/skill-evolution-125/probe-primary-media.py |    20 +
+ .../reviews/v08/skill-evolution-125/shipping.patch |   192 +
+ evidence/v08/atlas-cold-123/00-first-login.jpg     |   Bin 0 -> 22799 bytes
+ evidence/v08/atlas-cold-123/00-first-login.json    |    50 +
+ evidence/v08/atlas-cold-123/01-first-signed-in.jpg |   Bin 0 -> 43372 bytes
+ .../v08/atlas-cold-123/01-first-signed-in.json     |   100 +
+ evidence/v08/atlas-cold-123/02-start-training.jpg  |   Bin 0 -> 43376 bytes
+ evidence/v08/atlas-cold-123/02-start-training.json |  1070 +
+ .../v08/atlas-cold-123/03-session-a-created.jpg    |   Bin 0 -> 52292 bytes
+ .../v08/atlas-cold-123/03-session-a-created.json   |    73 +
+ evidence/v08/atlas-cold-123/04-add-exercise.jpg    |   Bin 0 -> 56425 bytes
+ evidence/v08/atlas-cold-123/04-add-exercise.json   |  1243 ++
+ evidence/v08/atlas-cold-123/05-squat-added.jpg     |   Bin 0 -> 60808 bytes
+ evidence/v08/atlas-cold-123/05-squat-added.json    |   235 +
+ .../v08/atlas-cold-123/06-session-a-note-open.jpg  |   Bin 0 -> 31607 bytes
+ .../v08/atlas-cold-123/06-session-a-note-open.json |   595 +
+ .../v08/atlas-cold-123/07-session-a-completed.jpg  |   Bin 0 -> 63337 bytes
+ .../v08/atlas-cold-123/07-session-a-completed.json |     8 +
+ evidence/v08/atlas-cold-123/08-template-ready.jpg  |   Bin 0 -> 52221 bytes
+ evidence/v08/atlas-cold-123/08-template-ready.json |     8 +
+ .../v08/atlas-cold-123/09-phone-training-list.jpg  |   Bin 0 -> 29595 bytes
+ .../v08/atlas-cold-123/09-phone-training-list.json |     8 +
+ evidence/v08/atlas-cold-123/10-phone-create-b.jpg  |   Bin 0 -> 33570 bytes
+ evidence/v08/atlas-cold-123/10-phone-create-b.json |     8 +
+ .../v08/atlas-cold-123/11-phone-b-completed.jpg    |   Bin 0 -> 43594 bytes
+ .../v08/atlas-cold-123/11-phone-b-completed.json   |     8 +
+ .../v08/atlas-cold-123/12-template-applied.jpg     |   Bin 0 -> 34758 bytes
+ .../v08/atlas-cold-123/12-template-applied.json    |     8 +
+ .../v08/atlas-cold-123/13-data-settings-phone.jpg  |   Bin 0 -> 38396 bytes
+ .../v08/atlas-cold-123/13-data-settings-phone.json |     8 +
+ evidence/v08/atlas-cold-123/14-backup-created.jpg  |   Bin 0 -> 30756 bytes
+ evidence/v08/atlas-cold-123/14-backup-created.json |     8 +
+ .../15-fresh-import-profile-empty.jpg              |   Bin 0 -> 43621 bytes
+ .../15-fresh-import-profile-empty.json             |     8 +
+ .../atlas-cold-123/16-native-import-preview.jpg    |   Bin 0 -> 88168 bytes
+ .../atlas-cold-123/16-native-import-preview.json   |     8 +
+ .../v08/atlas-cold-123/17-native-import-result.jpg |   Bin 0 -> 87188 bytes
+ .../atlas-cold-123/17-native-import-result.json    |     8 +
+ .../atlas-cold-123/18-native-reexport-complete.jpg |   Bin 0 -> 83012 bytes
+ .../18-native-reexport-complete.json               |     8 +
+ .../19-cold-offline-first-navigation.jpg           |   Bin 0 -> 41096 bytes
+ .../19-cold-offline-first-navigation.json          |     8 +
+ .../all-inputs-with-native-metadata.json           |   211 +
+ .../v08/atlas-cold-123/all-original-failures.json  |    95 +
+ .../atlas-cold-123/backup-all-raw-differences.json |   230 +
+ .../atlas-cold-123/backup-comparison-summary.json  |   711 +
+ .../backup-full-field-comparison.json              |  6098 ++++++
+ .../backup-id-aligned-differences.json             |   182 +
+ .../backup-id-aligned-field-comparison.json        |  5786 ++++++
+ .../v08/atlas-cold-123/backup-relationships.json   |   398 +
+ .../atlas-cold-123/cleanup-before-driver-exit.json |    48 +
+ .../atlas-cold-123/cold-close-owned-processes.json |   136 +
+ .../cold-offline-before-navigation.json            |    71 +
+ evidence/v08/atlas-cold-123/complete-inputs.json   |    78 +
+ evidence/v08/atlas-cold-123/driver-actions.jsonl   |    38 +
+ .../v08/atlas-cold-123/driver-exit-result.json     |    12 +
+ evidence/v08/atlas-cold-123/evidence-index.json    |   597 +
+ .../v08/atlas-cold-123/failure-10-original.log     |     2 +
+ evidence/v08/atlas-cold-123/failure-10.jpg         |   Bin 0 -> 62054 bytes
+ evidence/v08/atlas-cold-123/failure-10.json        |   496 +
+ .../v08/atlas-cold-123/failure-15-original.log     |     2 +
+ evidence/v08/atlas-cold-123/failure-15.jpg         |   Bin 0 -> 35593 bytes
+ evidence/v08/atlas-cold-123/failure-15.json        |   604 +
+ evidence/v08/atlas-cold-123/failure-18-error.json  |     6 +
+ evidence/v08/atlas-cold-123/failure-18.jpg         |   Bin 0 -> 50093 bytes
+ evidence/v08/atlas-cold-123/failure-18.json        |   523 +
+ .../v08/atlas-cold-123/finalizer-js-error.json     |     9 +
+ .../atlas-cold-123/first-look-observations.json    |    19 +
+ .../followup-1440x960-2x-sessionA-full-title.jpg   |   Bin 0 -> 131576 bytes
+ .../followup-1440x960-2x-sessionA-full-title.json  |     8 +
+ .../followup-320-note-settings-text-metrics.json   | 11691 +++++++++++
+ ...ollowup-320x568-2x-note-footer-before-click.jpg |   Bin 0 -> 43836 bytes
+ ...llowup-320x568-2x-note-footer-before-click.json |     8 +
+ ...llowup-320x568-2x-note-settings-after-click.jpg |   Bin 0 -> 39856 bytes
+ ...lowup-320x568-2x-note-settings-after-click.json |     8 +
+ .../v08/atlas-cold-123/followup-390-sessionA.json  |    48 +
+ .../v08/atlas-cold-123/followup-390-sessionB.json  |    48 +
+ ...wup-390x844-normal-sessionA-second-exercise.jpg |   Bin 0 -> 28653 bytes
+ ...up-390x844-normal-sessionA-second-exercise.json |     8 +
+ ...wup-390x844-normal-sessionB-second-exercise.jpg |   Bin 0 -> 28601 bytes
+ ...up-390x844-normal-sessionB-second-exercise.json |     8 +
+ .../followup-desktop-a-title-text-metrics.json     |  9819 +++++++++
+ .../v08/atlas-cold-123/harness-initial-error.json  |     5 +
+ .../import-ui-sessionA-all-sets.json               |    48 +
+ .../import-ui-sessionA-full-note.json              |     4 +
+ .../import-ui-sessionB-all-sets.json               |    48 +
+ .../import-ui-sessionB-full-note.json              |     4 +
+ .../atlas-cold-123/native-export-a-decoded.json    |  1333 ++
+ .../atlas-cold-123/native-export-a-download.json   |     4 +
+ evidence/v08/atlas-cold-123/native-export-a.atlas  |   Bin 0 -> 36029 bytes
+ .../atlas-cold-123/native-export-b-decoded.json    |  1333 ++
+ .../atlas-cold-123/native-export-b-download.json   |     4 +
+ evidence/v08/atlas-cold-123/native-export-b.atlas  |   Bin 0 -> 36029 bytes
+ .../note-settings-pointer-check.json               |     8 +
+ .../atlas-cold-123/offline-edit-save-reload.json   |     7 +
+ .../offline-note-edit-saved-reloaded.jpg           |   Bin 0 -> 95121 bytes
+ .../offline-note-edit-saved-reloaded.json          |     8 +
+ .../atlas-cold-123/offline-sessionA-all-sets.json  |    48 +
+ .../atlas-cold-123/offline-sessionA-full-note.json |     4 +
+ .../atlas-cold-123/offline-sessionA-note-end.jpg   |   Bin 0 -> 99759 bytes
+ .../atlas-cold-123/offline-sessionA-note-end.json  |     8 +
+ .../offline-sessionA-title-and-sets.jpg            |   Bin 0 -> 40357 bytes
+ .../offline-sessionA-title-and-sets.json           |     8 +
+ .../atlas-cold-123/offline-sessionB-all-sets.json  |    48 +
+ .../atlas-cold-123/offline-sessionB-full-note.json |     4 +
+ .../atlas-cold-123/offline-sessionB-note-end.jpg   |   Bin 0 -> 94059 bytes
+ .../atlas-cold-123/offline-sessionB-note-end.json  |     8 +
+ .../offline-sessionB-title-and-sets.jpg            |   Bin 0 -> 39931 bytes
+ .../offline-sessionB-title-and-sets.json           |     8 +
+ evidence/v08/atlas-cold-123/phase1-findings.json   |    57 +
+ .../atlas-cold-123/phase1-observation-scope.json   |    31 +
+ .../atlas-cold-123/responsive-matrix-results.json  | 20546 +++++++++++++++++++
+ evidence/v08/atlas-cold-123/scoring-decision.json  |   325 +
+ .../v08/atlas-cold-123/sessionA-keyboard-edit.json |    12 +
+ .../atlas-cold-123/sessionA-middle-inserted.jpg    |   Bin 0 -> 149307 bytes
+ .../atlas-cold-123/sessionA-middle-inserted.json   |     8 +
+ .../v08/atlas-cold-123/sessionA-note-reloaded.jpg  |   Bin 0 -> 146569 bytes
+ .../v08/atlas-cold-123/sessionA-note-reloaded.json |     8 +
+ .../v08/atlas-cold-123/sessionA-note-reopened.json |     4 +
+ .../v08/atlas-cold-123/sessionB-keyboard-edit.json |    12 +
+ .../atlas-cold-123/sessionB-middle-inserted.jpg    |   Bin 0 -> 95468 bytes
+ .../atlas-cold-123/sessionB-middle-inserted.json   |     8 +
+ .../v08/atlas-cold-123/sessionB-note-reloaded.jpg  |   Bin 0 -> 95121 bytes
+ .../v08/atlas-cold-123/sessionB-note-reloaded.json |     8 +
+ .../v08/atlas-cold-123/sessionB-note-reopened.json |     4 +
+ .../v08/atlas-cold-123/snapshot-timing-note.json   |     3 +
+ evidence/v08/atlas-cold-123/template-reuse.json    |     7 +
+ .../v08/atlas-cold-123/transport-timeout-note.json |    10 +
+ .../view-1440x960-1x-sessionA-detail-geometry.json |  1192 ++
+ ...w-1440x960-1x-sessionA-detail-text-metrics.json |  9819 +++++++++
+ .../view-1440x960-1x-sessionA-exercise-1.jpg       |   Bin 0 -> 96727 bytes
+ .../view-1440x960-1x-sessionA-exercise-1.json      |     8 +
+ .../view-1440x960-1x-sessionA-exercise-2.jpg       |   Bin 0 -> 96727 bytes
+ .../view-1440x960-1x-sessionA-exercise-2.json      |     8 +
+ .../view-1440x960-1x-sessionA-keyboard-focus.json  |     5 +
+ .../view-1440x960-1x-sessionA-note-end.jpg         |   Bin 0 -> 146890 bytes
+ .../view-1440x960-1x-sessionA-note-end.json        |     8 +
+ .../view-1440x960-1x-sessionA-note-geometry.json   |  1252 ++
+ .../view-1440x960-1x-sessionA-note-middle.jpg      |   Bin 0 -> 146747 bytes
+ .../view-1440x960-1x-sessionA-note-middle.json     |     8 +
+ .../view-1440x960-1x-sessionA-note-start.jpg       |   Bin 0 -> 146747 bytes
+ .../view-1440x960-1x-sessionA-note-start.json      |     8 +
+ ...iew-1440x960-1x-sessionA-note-text-metrics.json | 11691 +++++++++++
+ .../view-1440x960-1x-sessionA-title.jpg            |   Bin 0 -> 96727 bytes
+ .../view-1440x960-1x-sessionA-title.json           |     8 +
+ .../view-1440x960-1x-sessionA-values.json          |    48 +
+ .../view-1440x960-1x-sessionB-detail-geometry.json |  1192 ++
+ ...w-1440x960-1x-sessionB-detail-text-metrics.json |  9819 +++++++++
+ .../view-1440x960-1x-sessionB-exercise-1.jpg       |   Bin 0 -> 95773 bytes
+ .../view-1440x960-1x-sessionB-exercise-1.json      |     8 +
+ .../view-1440x960-1x-sessionB-exercise-2.jpg       |   Bin 0 -> 95773 bytes
+ .../view-1440x960-1x-sessionB-exercise-2.json      |     8 +
+ .../view-1440x960-1x-sessionB-keyboard-focus.json  |     5 +
+ .../view-1440x960-1x-sessionB-note-end.jpg         |   Bin 0 -> 144878 bytes
+ .../view-1440x960-1x-sessionB-note-end.json        |     8 +
+ .../view-1440x960-1x-sessionB-note-geometry.json   |  1252 ++
+ .../view-1440x960-1x-sessionB-note-middle.jpg      |   Bin 0 -> 142152 bytes
+ .../view-1440x960-1x-sessionB-note-middle.json     |     8 +
+ .../view-1440x960-1x-sessionB-note-start.jpg       |   Bin 0 -> 142152 bytes
+ .../view-1440x960-1x-sessionB-note-start.json      |     8 +
+ ...iew-1440x960-1x-sessionB-note-text-metrics.json | 11691 +++++++++++
+ .../view-1440x960-1x-sessionB-title.jpg            |   Bin 0 -> 95773 bytes
+ .../view-1440x960-1x-sessionB-title.json           |     8 +
+ .../view-1440x960-1x-sessionB-values.json          |    48 +
+ .../view-1440x960-2x-sessionA-detail-geometry.json |  1212 ++
+ ...w-1440x960-2x-sessionA-detail-text-metrics.json |  9819 +++++++++
+ ...-1440x960-2x-sessionA-exercise-1-last-value.jpg |   Bin 0 -> 109760 bytes
+ ...1440x960-2x-sessionA-exercise-1-last-value.json |     8 +
+ .../view-1440x960-2x-sessionA-exercise-1.jpg       |   Bin 0 -> 107507 bytes
+ .../view-1440x960-2x-sessionA-exercise-1.json      |     8 +
+ ...-1440x960-2x-sessionA-exercise-2-last-value.jpg |   Bin 0 -> 90049 bytes
+ ...1440x960-2x-sessionA-exercise-2-last-value.json |     8 +
+ .../view-1440x960-2x-sessionA-exercise-2.jpg       |   Bin 0 -> 109760 bytes
+ .../view-1440x960-2x-sessionA-exercise-2.json      |     8 +
+ .../view-1440x960-2x-sessionA-keyboard-focus.json  |     5 +
+ .../view-1440x960-2x-sessionA-note-end.jpg         |   Bin 0 -> 122591 bytes
+ .../view-1440x960-2x-sessionA-note-end.json        |     8 +
+ .../view-1440x960-2x-sessionA-note-geometry.json   |  1272 ++
+ .../view-1440x960-2x-sessionA-note-middle.jpg      |   Bin 0 -> 100256 bytes
+ .../view-1440x960-2x-sessionA-note-middle.json     |     8 +
+ .../view-1440x960-2x-sessionA-note-start.jpg       |   Bin 0 -> 127358 bytes
+ .../view-1440x960-2x-sessionA-note-start.json      |     8 +
+ ...iew-1440x960-2x-sessionA-note-text-metrics.json | 11691 +++++++++++
+ .../view-1440x960-2x-sessionA-title.jpg            |   Bin 0 -> 107507 bytes
+ .../view-1440x960-2x-sessionA-title.json           |     8 +
+ .../view-1440x960-2x-sessionA-values.json          |    48 +
+ .../view-1440x960-2x-sessionB-detail-geometry.json |  1212 ++
+ ...w-1440x960-2x-sessionB-detail-text-metrics.json |  9819 +++++++++
+ .../view-1440x960-2x-sessionB-exercise-1-set-1.jpg |   Bin 0 -> 130973 bytes
+ ...view-1440x960-2x-sessionB-exercise-1-set-1.json |     8 +
+ .../view-1440x960-2x-sessionB-exercise-1-set-2.jpg |   Bin 0 -> 131026 bytes
+ ...view-1440x960-2x-sessionB-exercise-1-set-2.json |     8 +
+ .../view-1440x960-2x-sessionB-exercise-1-set-3.jpg |   Bin 0 -> 131409 bytes
+ ...view-1440x960-2x-sessionB-exercise-1-set-3.json |     8 +
+ .../view-1440x960-2x-sessionB-exercise-1.jpg       |   Bin 0 -> 129188 bytes
+ .../view-1440x960-2x-sessionB-exercise-1.json      |     8 +
+ .../view-1440x960-2x-sessionB-exercise-2-set-1.jpg |   Bin 0 -> 100417 bytes
+ ...view-1440x960-2x-sessionB-exercise-2-set-1.json |     8 +
+ .../view-1440x960-2x-sessionB-exercise-2-set-2.jpg |   Bin 0 -> 100512 bytes
+ ...view-1440x960-2x-sessionB-exercise-2-set-2.json |     8 +
+ .../view-1440x960-2x-sessionB-exercise-2.jpg       |   Bin 0 -> 100980 bytes
+ .../view-1440x960-2x-sessionB-exercise-2.json      |     8 +
+ .../view-1440x960-2x-sessionB-keyboard-focus.json  |     5 +
+ .../view-1440x960-2x-sessionB-note-end.jpg         |   Bin 0 -> 118364 bytes
+ .../view-1440x960-2x-sessionB-note-end.json        |     8 +
+ .../view-1440x960-2x-sessionB-note-geometry.json   |  1272 ++
+ .../view-1440x960-2x-sessionB-note-middle.jpg      |   Bin 0 -> 109905 bytes
+ .../view-1440x960-2x-sessionB-note-middle.json     |     8 +
+ .../view-1440x960-2x-sessionB-note-start.jpg       |   Bin 0 -> 125605 bytes
+ .../view-1440x960-2x-sessionB-note-start.json      |     8 +
+ ...iew-1440x960-2x-sessionB-note-text-metrics.json | 11691 +++++++++++
+ .../view-1440x960-2x-sessionB-title.jpg            |   Bin 0 -> 129188 bytes
+ .../view-1440x960-2x-sessionB-title.json           |     8 +
+ .../view-1440x960-2x-sessionB-values.json          |    48 +
+ .../view-320x568-1x-sessionA-detail-geometry.json  |  1212 ++
+ ...ew-320x568-1x-sessionA-detail-text-metrics.json |  9819 +++++++++
+ .../view-320x568-1x-sessionA-exercise-1-set-1.jpg  |   Bin 0 -> 30090 bytes
+ .../view-320x568-1x-sessionA-exercise-1-set-1.json |     8 +
+ .../view-320x568-1x-sessionA-exercise-1-set-2.jpg  |   Bin 0 -> 29549 bytes
+ .../view-320x568-1x-sessionA-exercise-1-set-2.json |     8 +
+ .../view-320x568-1x-sessionA-exercise-1-set-3.jpg  |   Bin 0 -> 24871 bytes
+ .../view-320x568-1x-sessionA-exercise-1-set-3.json |     8 +
+ .../view-320x568-1x-sessionA-exercise-1.jpg        |   Bin 0 -> 29739 bytes
+ .../view-320x568-1x-sessionA-exercise-1.json       |     8 +
+ .../view-320x568-1x-sessionA-exercise-2-set-1.jpg  |   Bin 0 -> 23409 bytes
+ .../view-320x568-1x-sessionA-exercise-2-set-1.json |     8 +
+ .../view-320x568-1x-sessionA-exercise-2-set-2.jpg  |   Bin 0 -> 23617 bytes
+ .../view-320x568-1x-sessionA-exercise-2-set-2.json |     8 +
+ .../view-320x568-1x-sessionA-exercise-2.jpg        |   Bin 0 -> 24871 bytes
+ .../view-320x568-1x-sessionA-exercise-2.json       |     8 +
+ .../view-320x568-1x-sessionA-keyboard-focus.json   |     5 +
+ .../view-320x568-1x-sessionA-note-end.jpg          |   Bin 0 -> 50169 bytes
+ .../view-320x568-1x-sessionA-note-end.json         |     8 +
+ .../view-320x568-1x-sessionA-note-geometry.json    |  1272 ++
+ .../view-320x568-1x-sessionA-note-middle.jpg       |   Bin 0 -> 48950 bytes
+ .../view-320x568-1x-sessionA-note-middle.json      |     8 +
+ .../view-320x568-1x-sessionA-note-start.jpg        |   Bin 0 -> 52947 bytes
+ .../view-320x568-1x-sessionA-note-start.json       |     8 +
+ ...view-320x568-1x-sessionA-note-text-metrics.json | 11691 +++++++++++
+ .../view-320x568-1x-sessionA-title.jpg             |   Bin 0 -> 29739 bytes
+ .../view-320x568-1x-sessionA-title.json            |     8 +
+ .../view-320x568-1x-sessionA-values.json           |    48 +
+ .../view-320x568-1x-sessionB-detail-geometry.json  |  1212 ++
+ ...ew-320x568-1x-sessionB-detail-text-metrics.json |  9819 +++++++++
+ .../view-320x568-1x-sessionB-exercise-1-set-1.jpg  |   Bin 0 -> 29860 bytes
+ .../view-320x568-1x-sessionB-exercise-1-set-1.json |     8 +
+ .../view-320x568-1x-sessionB-exercise-1-set-2.jpg  |   Bin 0 -> 30016 bytes
+ .../view-320x568-1x-sessionB-exercise-1-set-2.json |     8 +
+ .../view-320x568-1x-sessionB-exercise-1-set-3.jpg  |   Bin 0 -> 25204 bytes
+ .../view-320x568-1x-sessionB-exercise-1-set-3.json |     8 +
+ .../view-320x568-1x-sessionB-exercise-1.jpg        |   Bin 0 -> 29591 bytes
+ .../view-320x568-1x-sessionB-exercise-1.json       |     8 +
+ .../view-320x568-1x-sessionB-exercise-2-set-1.jpg  |   Bin 0 -> 24161 bytes
+ .../view-320x568-1x-sessionB-exercise-2-set-1.json |     8 +
+ .../view-320x568-1x-sessionB-exercise-2-set-2.jpg  |   Bin 0 -> 24256 bytes
+ .../view-320x568-1x-sessionB-exercise-2-set-2.json |     8 +
+ .../view-320x568-1x-sessionB-exercise-2.jpg        |   Bin 0 -> 25204 bytes
+ .../view-320x568-1x-sessionB-exercise-2.json       |     8 +
+ .../view-320x568-1x-sessionB-keyboard-focus.json   |     5 +
+ .../view-320x568-1x-sessionB-note-end.jpg          |   Bin 0 -> 47593 bytes
+ .../view-320x568-1x-sessionB-note-end.json         |     8 +
+ .../view-320x568-1x-sessionB-note-geometry.json    |  1272 ++
+ .../view-320x568-1x-sessionB-note-middle.jpg       |   Bin 0 -> 48082 bytes
+ .../view-320x568-1x-sessionB-note-middle.json      |     8 +
+ .../view-320x568-1x-sessionB-note-start.jpg        |   Bin 0 -> 52299 bytes
+ .../view-320x568-1x-sessionB-note-start.json       |     8 +
+ ...view-320x568-1x-sessionB-note-text-metrics.json | 11691 +++++++++++
+ .../view-320x568-1x-sessionB-title.jpg             |   Bin 0 -> 29595 bytes
+ .../view-320x568-1x-sessionB-title.json            |     8 +
+ .../view-320x568-1x-sessionB-values.json           |    48 +
+ .../view-320x568-2x-sessionA-detail-geometry.json  |  1212 ++
+ ...ew-320x568-2x-sessionA-detail-text-metrics.json |  9819 +++++++++
+ .../view-320x568-2x-sessionA-exercise-1-set-1.jpg  |   Bin 0 -> 31599 bytes
+ .../view-320x568-2x-sessionA-exercise-1-set-1.json |     8 +
+ .../view-320x568-2x-sessionA-exercise-1-set-2.jpg  |   Bin 0 -> 31291 bytes
+ .../view-320x568-2x-sessionA-exercise-1-set-2.json |     8 +
+ .../view-320x568-2x-sessionA-exercise-1-set-3.jpg  |   Bin 0 -> 28103 bytes
+ .../view-320x568-2x-sessionA-exercise-1-set-3.json |     8 +
+ .../view-320x568-2x-sessionA-exercise-1.jpg        |   Bin 0 -> 39517 bytes
+ .../view-320x568-2x-sessionA-exercise-1.json       |     8 +
+ .../view-320x568-2x-sessionA-exercise-2-set-1.jpg  |   Bin 0 -> 30187 bytes
+ .../view-320x568-2x-sessionA-exercise-2-set-1.json |     8 +
+ .../view-320x568-2x-sessionA-exercise-2-set-2.jpg  |   Bin 0 -> 27997 bytes
+ .../view-320x568-2x-sessionA-exercise-2-set-2.json |     8 +
+ .../view-320x568-2x-sessionA-exercise-2.jpg        |   Bin 0 -> 31441 bytes
+ .../view-320x568-2x-sessionA-exercise-2.json       |     8 +
+ .../view-320x568-2x-sessionA-keyboard-focus.json   |     5 +
+ .../view-320x568-2x-sessionA-note-end.jpg          |   Bin 0 -> 45707 bytes
+ .../view-320x568-2x-sessionA-note-end.json         |     8 +
+ .../view-320x568-2x-sessionA-note-geometry.json    |  1272 ++
+ .../view-320x568-2x-sessionA-note-middle.jpg       |   Bin 0 -> 30508 bytes
+ .../view-320x568-2x-sessionA-note-middle.json      |     8 +
+ .../view-320x568-2x-sessionA-note-start.jpg        |   Bin 0 -> 43836 bytes
+ .../view-320x568-2x-sessionA-note-start.json       |     8 +
+ ...view-320x568-2x-sessionA-note-text-metrics.json | 11691 +++++++++++
+ .../view-320x568-2x-sessionA-title.jpg             |   Bin 0 -> 39302 bytes
+ .../view-320x568-2x-sessionA-title.json            |     8 +
+ .../view-320x568-2x-sessionA-values.json           |    48 +
+ .../view-320x568-2x-sessionB-detail-geometry.json  |  1212 ++
+ ...ew-320x568-2x-sessionB-detail-text-metrics.json |  9819 +++++++++
+ .../view-320x568-2x-sessionB-exercise-1-set-1.jpg  |   Bin 0 -> 31913 bytes
+ .../view-320x568-2x-sessionB-exercise-1-set-1.json |     8 +
+ .../view-320x568-2x-sessionB-exercise-1-set-2.jpg  |   Bin 0 -> 31863 bytes
+ .../view-320x568-2x-sessionB-exercise-1-set-2.json |     8 +
+ .../view-320x568-2x-sessionB-exercise-1-set-3.jpg  |   Bin 0 -> 28758 bytes
+ .../view-320x568-2x-sessionB-exercise-1-set-3.json |     8 +
+ .../view-320x568-2x-sessionB-exercise-1.jpg        |   Bin 0 -> 38720 bytes
+ .../view-320x568-2x-sessionB-exercise-1.json       |     8 +
+ .../view-320x568-2x-sessionB-exercise-2-set-1.jpg  |   Bin 0 -> 29803 bytes
+ .../view-320x568-2x-sessionB-exercise-2-set-1.json |     8 +
+ .../view-320x568-2x-sessionB-exercise-2-set-2.jpg  |   Bin 0 -> 29821 bytes
+ .../view-320x568-2x-sessionB-exercise-2-set-2.json |     8 +
+ .../view-320x568-2x-sessionB-exercise-2.jpg        |   Bin 0 -> 30268 bytes
+ .../view-320x568-2x-sessionB-exercise-2.json       |     8 +
+ .../view-320x568-2x-sessionB-keyboard-focus.json   |     5 +
+ .../view-320x568-2x-sessionB-note-end.jpg          |   Bin 0 -> 41299 bytes
+ .../view-320x568-2x-sessionB-note-end.json         |     8 +
+ .../view-320x568-2x-sessionB-note-geometry.json    |  1272 ++
+ .../view-320x568-2x-sessionB-note-middle.jpg       |   Bin 0 -> 31092 bytes
+ .../view-320x568-2x-sessionB-note-middle.json      |     8 +
+ .../view-320x568-2x-sessionB-note-start.jpg        |   Bin 0 -> 44505 bytes
+ .../view-320x568-2x-sessionB-note-start.json       |     8 +
+ ...view-320x568-2x-sessionB-note-text-metrics.json | 11691 +++++++++++
+ .../view-320x568-2x-sessionB-title.jpg             |   Bin 0 -> 38479 bytes
+ .../view-320x568-2x-sessionB-title.json            |     8 +
+ .../view-320x568-2x-sessionB-values.json           |    48 +
+ .../view-390x480-1x-sessionA-detail-geometry.json  |  1212 ++
+ ...ew-390x480-1x-sessionA-detail-text-metrics.json |  9819 +++++++++
+ .../view-390x480-1x-sessionA-exercise-1-set-1.jpg  |   Bin 0 -> 27511 bytes
+ .../view-390x480-1x-sessionA-exercise-1-set-1.json |     8 +
+ .../view-390x480-1x-sessionA-exercise-1-set-2.jpg  |   Bin 0 -> 21569 bytes
+ .../view-390x480-1x-sessionA-exercise-1-set-2.json |     8 +
+ .../view-390x480-1x-sessionA-exercise-1-set-3.jpg  |   Bin 0 -> 21369 bytes
+ .../view-390x480-1x-sessionA-exercise-1-set-3.json |     8 +
+ .../view-390x480-1x-sessionA-exercise-1.jpg        |   Bin 0 -> 27147 bytes
+ .../view-390x480-1x-sessionA-exercise-1.json       |     8 +
+ .../view-390x480-1x-sessionA-exercise-2-set-1.jpg  |   Bin 0 -> 21542 bytes
+ .../view-390x480-1x-sessionA-exercise-2-set-1.json |     8 +
+ .../view-390x480-1x-sessionA-exercise-2-set-2.jpg  |   Bin 0 -> 20096 bytes
+ .../view-390x480-1x-sessionA-exercise-2-set-2.json |     8 +
+ .../view-390x480-1x-sessionA-exercise-2.jpg        |   Bin 0 -> 21223 bytes
+ .../view-390x480-1x-sessionA-exercise-2.json       |     8 +
+ .../view-390x480-1x-sessionA-keyboard-focus.json   |     5 +
+ .../view-390x480-1x-sessionA-note-end.jpg          |   Bin 0 -> 49035 bytes
+ .../view-390x480-1x-sessionA-note-end.json         |     8 +
+ .../view-390x480-1x-sessionA-note-geometry.json    |  1272 ++
+ .../view-390x480-1x-sessionA-note-middle.jpg       |   Bin 0 -> 44524 bytes
+ .../view-390x480-1x-sessionA-note-middle.json      |     8 +
+ .../view-390x480-1x-sessionA-note-start.jpg        |   Bin 0 -> 48935 bytes
+ .../view-390x480-1x-sessionA-note-start.json       |     8 +
+ ...view-390x480-1x-sessionA-note-text-metrics.json | 11691 +++++++++++
+ .../view-390x480-1x-sessionA-title.jpg             |   Bin 0 -> 27151 bytes
+ .../view-390x480-1x-sessionA-title.json            |     8 +
+ .../view-390x480-1x-sessionA-values.json           |    48 +
+ .../view-390x480-1x-sessionB-detail-geometry.json  |  1212 ++
+ ...ew-390x480-1x-sessionB-detail-text-metrics.json |  9819 +++++++++
+ .../view-390x480-1x-sessionB-exercise-1-set-1.jpg  |   Bin 0 -> 26962 bytes
+ .../view-390x480-1x-sessionB-exercise-1-set-1.json |     8 +
+ .../view-390x480-1x-sessionB-exercise-1-set-2.jpg  |   Bin 0 -> 22184 bytes
+ .../view-390x480-1x-sessionB-exercise-1-set-2.json |     8 +
+ .../view-390x480-1x-sessionB-exercise-1-set-3.jpg  |   Bin 0 -> 22074 bytes
+ .../view-390x480-1x-sessionB-exercise-1-set-3.json |     8 +
+ .../view-390x480-1x-sessionB-exercise-1.jpg        |   Bin 0 -> 26598 bytes
+ .../view-390x480-1x-sessionB-exercise-1.json       |     8 +
+ .../view-390x480-1x-sessionB-exercise-2-set-1.jpg  |   Bin 0 -> 22154 bytes
+ .../view-390x480-1x-sessionB-exercise-2-set-1.json |     8 +
+ .../view-390x480-1x-sessionB-exercise-2-set-2.jpg  |   Bin 0 -> 20921 bytes
+ .../view-390x480-1x-sessionB-exercise-2-set-2.json |     8 +
+ .../view-390x480-1x-sessionB-exercise-2.jpg        |   Bin 0 -> 21928 bytes
+ .../view-390x480-1x-sessionB-exercise-2.json       |     8 +
+ .../view-390x480-1x-sessionB-keyboard-focus.json   |     5 +
+ .../view-390x480-1x-sessionB-note-end.jpg          |   Bin 0 -> 48047 bytes
+ .../view-390x480-1x-sessionB-note-end.json         |     8 +
+ .../view-390x480-1x-sessionB-note-geometry.json    |  1272 ++
+ .../view-390x480-1x-sessionB-note-middle.jpg       |   Bin 0 -> 48004 bytes
+ .../view-390x480-1x-sessionB-note-middle.json      |     8 +
+ .../view-390x480-1x-sessionB-note-start.jpg        |   Bin 0 -> 48353 bytes
+ .../view-390x480-1x-sessionB-note-start.json       |     8 +
+ ...view-390x480-1x-sessionB-note-text-metrics.json | 11691 +++++++++++
+ .../view-390x480-1x-sessionB-title.jpg             |   Bin 0 -> 26612 bytes
+ .../view-390x480-1x-sessionB-title.json            |     8 +
+ .../view-390x480-1x-sessionB-values.json           |    48 +
+ .../view-390x480-2x-sessionA-detail-geometry.json  |  1212 ++
+ ...ew-390x480-2x-sessionA-detail-text-metrics.json |  9819 +++++++++
+ .../view-390x480-2x-sessionA-exercise-1-set-1.jpg  |   Bin 0 -> 30153 bytes
+ .../view-390x480-2x-sessionA-exercise-1-set-1.json |     8 +
+ .../view-390x480-2x-sessionA-exercise-1-set-2.jpg  |   Bin 0 -> 28251 bytes
+ .../view-390x480-2x-sessionA-exercise-1-set-2.json |     8 +
+ .../view-390x480-2x-sessionA-exercise-1-set-3.jpg  |   Bin 0 -> 27639 bytes
+ .../view-390x480-2x-sessionA-exercise-1-set-3.json |     8 +
+ .../view-390x480-2x-sessionA-exercise-1.jpg        |   Bin 0 -> 40175 bytes
+ .../view-390x480-2x-sessionA-exercise-1.json       |     8 +
+ .../view-390x480-2x-sessionA-exercise-2-set-1.jpg  |   Bin 0 -> 29584 bytes
+ .../view-390x480-2x-sessionA-exercise-2-set-1.json |     8 +
+ .../view-390x480-2x-sessionA-exercise-2-set-2.jpg  |   Bin 0 -> 27381 bytes
+ .../view-390x480-2x-sessionA-exercise-2-set-2.json |     8 +
+ .../view-390x480-2x-sessionA-exercise-2.jpg        |   Bin 0 -> 29193 bytes
+ .../view-390x480-2x-sessionA-exercise-2.json       |     8 +
+ .../view-390x480-2x-sessionA-keyboard-focus.json   |     5 +
+ .../view-390x480-2x-sessionA-note-end.jpg          |   Bin 0 -> 43151 bytes
+ .../view-390x480-2x-sessionA-note-end.json         |     8 +
+ .../view-390x480-2x-sessionA-note-geometry.json    |  1272 ++
+ .../view-390x480-2x-sessionA-note-middle.jpg       |   Bin 0 -> 34848 bytes
+ .../view-390x480-2x-sessionA-note-middle.json      |     8 +
+ .../view-390x480-2x-sessionA-note-start.jpg        |   Bin 0 -> 43442 bytes
+ .../view-390x480-2x-sessionA-note-start.json       |     8 +
+ ...view-390x480-2x-sessionA-note-text-metrics.json | 11691 +++++++++++
+ .../view-390x480-2x-sessionA-title.jpg             |   Bin 0 -> 38655 bytes
+ .../view-390x480-2x-sessionA-title.json            |     8 +
+ .../view-390x480-2x-sessionA-values.json           |    48 +
+ .../view-390x480-2x-sessionB-detail-geometry.json  |  1212 ++
+ ...ew-390x480-2x-sessionB-detail-text-metrics.json |  9819 +++++++++
+ .../view-390x480-2x-sessionB-exercise-1-set-1.jpg  |   Bin 0 -> 30513 bytes
+ .../view-390x480-2x-sessionB-exercise-1-set-1.json |     8 +
+ .../view-390x480-2x-sessionB-exercise-1-set-2.jpg  |   Bin 0 -> 28474 bytes
+ .../view-390x480-2x-sessionB-exercise-1-set-2.json |     8 +
+ .../view-390x480-2x-sessionB-exercise-1-set-3.jpg  |   Bin 0 -> 27642 bytes
+ .../view-390x480-2x-sessionB-exercise-1-set-3.json |     8 +
+ .../view-390x480-2x-sessionB-exercise-1.jpg        |   Bin 0 -> 39677 bytes
+ .../view-390x480-2x-sessionB-exercise-1.json       |     8 +
+ .../view-390x480-2x-sessionB-exercise-2-set-1.jpg  |   Bin 0 -> 30922 bytes
+ .../view-390x480-2x-sessionB-exercise-2-set-1.json |     8 +
+ .../view-390x480-2x-sessionB-exercise-2-set-2.jpg  |   Bin 0 -> 28623 bytes
+ .../view-390x480-2x-sessionB-exercise-2-set-2.json |     8 +
+ .../view-390x480-2x-sessionB-exercise-2.jpg        |   Bin 0 -> 30157 bytes
+ .../view-390x480-2x-sessionB-exercise-2.json       |     8 +
+ .../view-390x480-2x-sessionB-keyboard-focus.json   |     5 +
+ .../view-390x480-2x-sessionB-note-end.jpg          |   Bin 0 -> 45274 bytes
+ .../view-390x480-2x-sessionB-note-end.json         |     8 +
+ .../view-390x480-2x-sessionB-note-geometry.json    |  1272 ++
+ .../view-390x480-2x-sessionB-note-middle.jpg       |   Bin 0 -> 32646 bytes
+ .../view-390x480-2x-sessionB-note-middle.json      |     8 +
+ .../view-390x480-2x-sessionB-note-start.jpg        |   Bin 0 -> 43001 bytes
+ .../view-390x480-2x-sessionB-note-start.json       |     8 +
+ ...view-390x480-2x-sessionB-note-text-metrics.json | 11691 +++++++++++
+ .../view-390x480-2x-sessionB-title.jpg             |   Bin 0 -> 38270 bytes
+ .../view-390x480-2x-sessionB-title.json            |     8 +
+ .../view-390x480-2x-sessionB-values.json           |    48 +
+ .../view-390x844-1x-sessionA-detail-geometry.json  |  1212 ++
+ ...ew-390x844-1x-sessionA-detail-text-metrics.json |  9819 +++++++++
+ .../view-390x844-1x-sessionA-exercise-1.jpg        |   Bin 0 -> 39775 bytes
+ .../view-390x844-1x-sessionA-exercise-1.json       |     8 +
+ .../view-390x844-1x-sessionA-exercise-2.jpg        |   Bin 0 -> 39775 bytes
+ .../view-390x844-1x-sessionA-exercise-2.json       |     8 +
+ .../view-390x844-1x-sessionA-keyboard-focus.json   |     5 +
+ .../view-390x844-1x-sessionA-note-end.jpg          |   Bin 0 -> 97457 bytes
+ .../view-390x844-1x-sessionA-note-end.json         |     8 +
+ .../view-390x844-1x-sessionA-note-geometry.json    |  1272 ++
+ .../view-390x844-1x-sessionA-note-middle.jpg       |   Bin 0 -> 93644 bytes
+ .../view-390x844-1x-sessionA-note-middle.json      |     8 +
+ .../view-390x844-1x-sessionA-note-start.jpg        |   Bin 0 -> 93360 bytes
+ .../view-390x844-1x-sessionA-note-start.json       |     8 +
+ ...view-390x844-1x-sessionA-note-text-metrics.json | 11691 +++++++++++
+ .../view-390x844-1x-sessionA-title.jpg             |   Bin 0 -> 39787 bytes
+ .../view-390x844-1x-sessionA-title.json            |     8 +
+ .../view-390x844-1x-sessionA-values.json           |    48 +
+ .../view-390x844-1x-sessionB-detail-geometry.json  |  1212 ++
+ ...ew-390x844-1x-sessionB-detail-text-metrics.json |  9819 +++++++++
+ .../view-390x844-1x-sessionB-exercise-1.jpg        |   Bin 0 -> 39619 bytes
+ .../view-390x844-1x-sessionB-exercise-1.json       |     8 +
+ .../view-390x844-1x-sessionB-exercise-2.jpg        |   Bin 0 -> 39619 bytes
+ .../view-390x844-1x-sessionB-exercise-2.json       |     8 +
+ .../view-390x844-1x-sessionB-keyboard-focus.json   |     5 +
+ .../view-390x844-1x-sessionB-note-end.jpg          |   Bin 0 -> 91774 bytes
+ .../view-390x844-1x-sessionB-note-end.json         |     8 +
+ .../view-390x844-1x-sessionB-note-geometry.json    |  1272 ++
+ .../view-390x844-1x-sessionB-note-middle.jpg       |   Bin 0 -> 95121 bytes
+ .../view-390x844-1x-sessionB-note-middle.json      |     8 +
+ .../view-390x844-1x-sessionB-note-start.jpg        |   Bin 0 -> 95121 bytes
+ .../view-390x844-1x-sessionB-note-start.json       |     8 +
+ ...view-390x844-1x-sessionB-note-text-metrics.json | 11691 +++++++++++
+ .../view-390x844-1x-sessionB-title.jpg             |   Bin 0 -> 39591 bytes
+ .../view-390x844-1x-sessionB-title.json            |     8 +
+ .../view-390x844-1x-sessionB-values.json           |    48 +
+ .../view-390x844-2x-sessionA-detail-geometry.json  |  1212 ++
+ ...ew-390x844-2x-sessionA-detail-text-metrics.json |  9819 +++++++++
+ .../view-390x844-2x-sessionA-exercise-1-set-1.jpg  |   Bin 0 -> 57062 bytes
+ .../view-390x844-2x-sessionA-exercise-1-set-1.json |     8 +
+ .../view-390x844-2x-sessionA-exercise-1-set-2.jpg  |   Bin 0 -> 46126 bytes
+ .../view-390x844-2x-sessionA-exercise-1-set-2.json |     8 +
+ .../view-390x844-2x-sessionA-exercise-1-set-3.jpg  |   Bin 0 -> 45973 bytes
+ .../view-390x844-2x-sessionA-exercise-1-set-3.json |     8 +
+ .../view-390x844-2x-sessionA-exercise-1.jpg        |   Bin 0 -> 56312 bytes
+ .../view-390x844-2x-sessionA-exercise-1.json       |     8 +
+ .../view-390x844-2x-sessionA-exercise-2-set-1.jpg  |   Bin 0 -> 45515 bytes
+ .../view-390x844-2x-sessionA-exercise-2-set-1.json |     8 +
+ .../view-390x844-2x-sessionA-exercise-2-set-2.jpg  |   Bin 0 -> 45595 bytes
+ .../view-390x844-2x-sessionA-exercise-2-set-2.json |     8 +
+ .../view-390x844-2x-sessionA-exercise-2.jpg        |   Bin 0 -> 43141 bytes
+ .../view-390x844-2x-sessionA-exercise-2.json       |     8 +
+ .../view-390x844-2x-sessionA-keyboard-focus.json   |     5 +
+ .../view-390x844-2x-sessionA-note-end.jpg          |   Bin 0 -> 75611 bytes
+ .../view-390x844-2x-sessionA-note-end.json         |     8 +
+ .../view-390x844-2x-sessionA-note-geometry.json    |  1272 ++
+ .../view-390x844-2x-sessionA-note-middle.jpg       |   Bin 0 -> 70882 bytes
+ .../view-390x844-2x-sessionA-note-middle.json      |     8 +
+ .../view-390x844-2x-sessionA-note-start.jpg        |   Bin 0 -> 75908 bytes
+ .../view-390x844-2x-sessionA-note-start.json       |     8 +
+ ...view-390x844-2x-sessionA-note-text-metrics.json | 11691 +++++++++++
+ .../view-390x844-2x-sessionA-title.jpg             |   Bin 0 -> 56312 bytes
+ .../view-390x844-2x-sessionA-title.json            |     8 +
+ .../view-390x844-2x-sessionA-values.json           |    48 +
+ .../view-390x844-2x-sessionB-detail-geometry.json  |  1212 ++
+ ...ew-390x844-2x-sessionB-detail-text-metrics.json |  9819 +++++++++
+ .../view-390x844-2x-sessionB-exercise-1-set-1.jpg  |   Bin 0 -> 55773 bytes
+ .../view-390x844-2x-sessionB-exercise-1-set-1.json |     8 +
+ .../view-390x844-2x-sessionB-exercise-1-set-2.jpg  |   Bin 0 -> 46736 bytes
+ .../view-390x844-2x-sessionB-exercise-1-set-2.json |     8 +
+ .../view-390x844-2x-sessionB-exercise-1-set-3.jpg  |   Bin 0 -> 46698 bytes
+ .../view-390x844-2x-sessionB-exercise-1-set-3.json |     8 +
+ .../view-390x844-2x-sessionB-exercise-1.jpg        |   Bin 0 -> 54889 bytes
+ .../view-390x844-2x-sessionB-exercise-1.json       |     8 +
+ .../view-390x844-2x-sessionB-exercise-2-set-1.jpg  |   Bin 0 -> 47893 bytes
+ .../view-390x844-2x-sessionB-exercise-2-set-1.json |     8 +
+ .../view-390x844-2x-sessionB-exercise-2-set-2.jpg  |   Bin 0 -> 48025 bytes
+ .../view-390x844-2x-sessionB-exercise-2-set-2.json |     8 +
+ .../view-390x844-2x-sessionB-exercise-2.jpg        |   Bin 0 -> 43973 bytes
+ .../view-390x844-2x-sessionB-exercise-2.json       |     8 +
+ .../view-390x844-2x-sessionB-keyboard-focus.json   |     5 +
+ .../view-390x844-2x-sessionB-note-end.jpg          |   Bin 0 -> 77418 bytes
+ .../view-390x844-2x-sessionB-note-end.json         |     8 +
+ .../view-390x844-2x-sessionB-note-geometry.json    |  1272 ++
+ .../view-390x844-2x-sessionB-note-middle.jpg       |   Bin 0 -> 66394 bytes
+ .../view-390x844-2x-sessionB-note-middle.json      |     8 +
+ .../view-390x844-2x-sessionB-note-start.jpg        |   Bin 0 -> 77607 bytes
+ .../view-390x844-2x-sessionB-note-start.json       |     8 +
+ ...view-390x844-2x-sessionB-note-text-metrics.json | 11691 +++++++++++
+ .../view-390x844-2x-sessionB-title.jpg             |   Bin 0 -> 54889 bytes
+ .../view-390x844-2x-sessionB-title.json            |     8 +
+ .../view-390x844-2x-sessionB-values.json           |    48 +
+ evidence/v08/kanso-cold-118/001-first-look.json    |    10 +
+ evidence/v08/kanso-cold-118/001-first-look.png     |   Bin 0 -> 43092 bytes
+ evidence/v08/kanso-cold-118/002-new-note.json      |    10 +
+ evidence/v08/kanso-cold-118/002-new-note.png       |   Bin 0 -> 35643 bytes
+ evidence/v08/kanso-cold-118/003-note1-written.json |    10 +
+ evidence/v08/kanso-cold-118/003-note1-written.png  |   Bin 0 -> 76691 bytes
+ evidence/v08/kanso-cold-118/004-note1-menu.json    |    10 +
+ evidence/v08/kanso-cold-118/004-note1-menu.png     |   Bin 0 -> 248095 bytes
+ evidence/v08/kanso-cold-118/005-tags-open.json     |    10 +
+ evidence/v08/kanso-cold-118/005-tags-open.png      |   Bin 0 -> 216513 bytes
+ evidence/v08/kanso-cold-118/006-middle-edit.json   |    10 +
+ evidence/v08/kanso-cold-118/006-middle-edit.png    |   Bin 0 -> 287486 bytes
+ .../v08/kanso-cold-118/007-populated-desktop.json  |    10 +
+ .../v08/kanso-cold-118/007-populated-desktop.png   |   Bin 0 -> 246597 bytes
+ evidence/v08/kanso-cold-118/008-backlinks.json     |    10 +
+ evidence/v08/kanso-cold-118/008-backlinks.png      |   Bin 0 -> 246156 bytes
+ .../v08/kanso-cold-118/009-native-relation.json    |    10 +
+ .../v08/kanso-cold-118/009-native-relation.png     |   Bin 0 -> 221883 bytes
+ .../010-native-relation-settled.json               |    10 +
+ .../kanso-cold-118/010-native-relation-settled.png |   Bin 0 -> 242209 bytes
+ .../v08/kanso-cold-118/011-image-uploaded.json     |    10 +
+ evidence/v08/kanso-cold-118/011-image-uploaded.png |   Bin 0 -> 119994 bytes
+ .../v08/kanso-cold-118/013-image-action-state.json |    10 +
+ .../v08/kanso-cold-118/013-image-action-state.png  |   Bin 0 -> 221507 bytes
+ .../v08/kanso-cold-118/014-inline-image-saved.json |    10 +
+ .../v08/kanso-cold-118/014-inline-image-saved.png  |   Bin 0 -> 248737 bytes
+ .../v08/kanso-cold-118/015-offline-settings.json   |    10 +
+ .../v08/kanso-cold-118/015-offline-settings.png    |   Bin 0 -> 380768 bytes
+ .../kanso-cold-118/016-offline-dialog-ready.json   |    10 +
+ .../kanso-cold-118/016-offline-dialog-ready.png    |   Bin 0 -> 370784 bytes
+ .../017-offline-workspace-downloaded.json          |    10 +
+ .../017-offline-workspace-downloaded.png           |   Bin 0 -> 369713 bytes
+ .../v08/kanso-cold-118/018-offline-complete.json   |    10 +
+ .../v08/kanso-cold-118/018-offline-complete.png    |   Bin 0 -> 380834 bytes
+ .../019-fresh-empty-before-import.json             |    10 +
+ .../019-fresh-empty-before-import.png              |   Bin 0 -> 43092 bytes
+ .../kanso-cold-118/020-native-import-result.json   |    10 +
+ .../kanso-cold-118/020-native-import-result.png    |   Bin 0 -> 258993 bytes
+ .../v08/kanso-cold-118/021-restored-image.json     |    10 +
+ evidence/v08/kanso-cold-118/021-restored-image.png |   Bin 0 -> 81556 bytes
+ .../v08/kanso-cold-118/022-desktop-title-full.json |    10 +
+ .../v08/kanso-cold-118/022-desktop-title-full.png  |   Bin 0 -> 249687 bytes
+ .../023-1440-normal-top-geometry.json              |  2389 +++
+ .../v08/kanso-cold-118/023-1440-normal-top.json    |    10 +
+ .../v08/kanso-cold-118/023-1440-normal-top.png     |   Bin 0 -> 248483 bytes
+ .../024-1440-2x-text-measurements.json             | 14634 +++++++++++++
+ .../kanso-cold-118/024-1440-2x-top-geometry.json   |  2408 +++
+ evidence/v08/kanso-cold-118/024-1440-2x-top.json   |    10 +
+ evidence/v08/kanso-cold-118/024-1440-2x-top.png    |   Bin 0 -> 232698 bytes
+ .../025-1440-2x-corrected-text-measurements.json   | 14634 +++++++++++++
+ .../kanso-cold-118/025-1440-2x-top-geometry.json   |  2408 +++
+ evidence/v08/kanso-cold-118/025-1440-2x-top.json   |    10 +
+ evidence/v08/kanso-cold-118/025-1440-2x-top.png    |   Bin 0 -> 230991 bytes
+ .../v08/kanso-cold-118/026-1440-2x-title-end.json  |    10 +
+ .../v08/kanso-cold-118/026-1440-2x-title-end.png   |   Bin 0 -> 228170 bytes
+ .../027-1440-2x-title-settled-geometry.json        |  2408 +++
+ .../kanso-cold-118/027-1440-2x-title-settled.json  |    10 +
+ .../kanso-cold-118/027-1440-2x-title-settled.png   |   Bin 0 -> 226985 bytes
+ .../v08/kanso-cold-118/028-1440-2x-middle.json     |    10 +
+ evidence/v08/kanso-cold-118/028-1440-2x-middle.png |   Bin 0 -> 260110 bytes
+ evidence/v08/kanso-cold-118/029-1440-2x-end.json   |    10 +
+ evidence/v08/kanso-cold-118/029-1440-2x-end.png    |   Bin 0 -> 198601 bytes
+ .../v08/kanso-cold-118/030-1440-normal-middle.json |    10 +
+ .../v08/kanso-cold-118/030-1440-normal-middle.png  |   Bin 0 -> 295676 bytes
+ .../v08/kanso-cold-118/031-1440-normal-end.json    |    10 +
+ .../v08/kanso-cold-118/031-1440-normal-end.png     |   Bin 0 -> 187421 bytes
+ .../032-390-normal-top-geometry.json               |   698 +
+ .../v08/kanso-cold-118/032-390-normal-top.json     |    10 +
+ evidence/v08/kanso-cold-118/032-390-normal-top.png |   Bin 0 -> 94323 bytes
+ .../kanso-cold-118/033-short-mobile-note-menu.json |    10 +
+ .../kanso-cold-118/033-short-mobile-note-menu.png  |   Bin 0 -> 55002 bytes
+ .../kanso-cold-118/034-short-workspace-menu.json   |    10 +
+ .../kanso-cold-118/034-short-workspace-menu.png    |   Bin 0 -> 53632 bytes
+ .../kanso-cold-118/035-short-version-history.json  |    10 +
+ .../kanso-cold-118/035-short-version-history.png   |   Bin 0 -> 24390 bytes
+ .../kanso-cold-118/038-short-version-created.json  |    10 +
+ .../kanso-cold-118/038-short-version-created.png   |   Bin 0 -> 31924 bytes
+ .../v08/kanso-cold-118/039-short-search-open.json  |    10 +
+ .../v08/kanso-cold-118/039-short-search-open.png   |   Bin 0 -> 53046 bytes
+ .../v08/kanso-cold-118/040-short-search-empty.json |    10 +
+ .../v08/kanso-cold-118/040-short-search-empty.png  |   Bin 0 -> 64250 bytes
+ .../041-short-search-multilingual.json             |    10 +
+ .../041-short-search-multilingual.png              |   Bin 0 -> 60006 bytes
+ .../042-short-search-2x-geometry.json              |   888 +
+ .../042-short-search-2x-text-measurements.json     | 15630 ++++++++++++++
+ .../042-short-search-2x-text-settled.json          | 16932 +++++++++++++++
+ .../v08/kanso-cold-118/042-short-search-2x.json    |    10 +
+ .../v08/kanso-cold-118/042-short-search-2x.png     |   Bin 0 -> 45831 bytes
+ .../kanso-cold-118/043-short-search-opened.json    |    10 +
+ .../v08/kanso-cold-118/043-short-search-opened.png |   Bin 0 -> 56744 bytes
+ evidence/v08/kanso-cold-118/044-short-home.json    |    10 +
+ evidence/v08/kanso-cold-118/044-short-home.png     |   Bin 0 -> 40014 bytes
+ .../045-320-verified2x-computed-text.json          | 18754 +++++++++++++++++
+ .../045-320-verified2x-title-start.json            |    10 +
+ .../045-320-verified2x-title-start.png             |   Bin 0 -> 41295 bytes
+ .../046-320-verified2x-title-end.json              |    10 +
+ .../046-320-verified2x-title-end.png               |   Bin 0 -> 53868 bytes
+ .../047-320-verified2x-values-end-geometry.json    |   774 +
+ .../047-320-verified2x-values-end.json             |    10 +
+ .../047-320-verified2x-values-end.png              |   Bin 0 -> 45745 bytes
+ .../048-short-title-normal-return.json             |    10 +
+ .../048-short-title-normal-return.png              |   Bin 0 -> 48170 bytes
+ .../v08/kanso-cold-118/049-short-mobile-nav.json   |    10 +
+ .../v08/kanso-cold-118/049-short-mobile-nav.png    |   Bin 0 -> 83730 bytes
+ .../kanso-cold-118/050-short-settings-normal.json  |    10 +
+ .../kanso-cold-118/050-short-settings-normal.png   |   Bin 0 -> 91020 bytes
+ .../051-short-settings-2x-computed-text.json       | 17040 +++++++++++++++
+ .../051-short-settings-2x-top-geometry.json        |   736 +
+ .../kanso-cold-118/051-short-settings-2x-top.json  |    10 +
+ .../kanso-cold-118/051-short-settings-2x-top.png   |   Bin 0 -> 40040 bytes
+ .../052-short-settings-2x-bottom.json              |    10 +
+ .../052-short-settings-2x-bottom.png               |   Bin 0 -> 45446 bytes
+ .../kanso-cold-118/053-offline-final-update.json   |    10 +
+ .../kanso-cold-118/053-offline-final-update.png    |   Bin 0 -> 167028 bytes
+ .../054-320-expanded-title-2x-computed-text.json   | 20063 ++++++++++++++++++
+ .../054-320-expanded-title-start.json              |    10 +
+ .../054-320-expanded-title-start.png               |   Bin 0 -> 32860 bytes
+ .../kanso-cold-118/055-320-expanded-title-end.json |    10 +
+ .../kanso-cold-118/055-320-expanded-title-end.png  |   Bin 0 -> 34651 bytes
+ .../056-cold-offline-first-navigation.json         |    10 +
+ .../056-cold-offline-first-navigation.png          |   Bin 0 -> 122964 bytes
+ .../v08/kanso-cold-118/057-cold-offline-image.json |    10 +
+ .../v08/kanso-cold-118/057-cold-offline-image.png  |   Bin 0 -> 80733 bytes
+ .../kanso-cold-118/058-cold-offline-versions.json  |    10 +
+ .../kanso-cold-118/058-cold-offline-versions.png   |   Bin 0 -> 256401 bytes
+ .../059-cold-offline-export-result.json            |    10 +
+ .../059-cold-offline-export-result.png             |   Bin 0 -> 254392 bytes
+ .../kanso-cold-118/060-desktop-list-normal.json    |    10 +
+ .../v08/kanso-cold-118/060-desktop-list-normal.png |   Bin 0 -> 267274 bytes
+ .../061-desktop-list-verified2x-computed-text.json | 19735 ++++++++++++++++++
+ .../061-desktop-list-verified2x-geometry.json      |  2408 +++
+ .../061-desktop-list-verified2x.json               |    10 +
+ .../kanso-cold-118/061-desktop-list-verified2x.png |   Bin 0 -> 251786 bytes
+ evidence/v08/kanso-cold-118/actions.jsonl          |    57 +
+ .../kanso-cold-118/attachment-input-causality.json |     4 +
+ .../kanso-cold-118/baseline-kanso-workspace.zip    |   Bin 0 -> 71106 bytes
+ .../kanso-cold-118/baseline-native-inventory.json  |  2359 +++
+ evidence/v08/kanso-cold-118/cleanup.json           |    53 +
+ .../kanso-cold-118/cold-offline-full-readback.json |    69 +
+ .../kanso-cold-118/cold-offline-native-export.json |     5 +
+ .../cold-offline-version-history.json              |     3 +
+ .../kanso-cold-118/cold-start-pre-navigation.json  |    10 +
+ .../v08/kanso-cold-118/fieldwork-light-test.png    |   Bin 0 -> 5661 bytes
+ evidence/v08/kanso-cold-118/first-impression.json  |    10 +
+ evidence/v08/kanso-cold-118/input-causality.json   |     4 +
+ .../v08/kanso-cold-118/managed-process-closed.json |    30 +
+ .../v08/kanso-cold-118/middle-edit-undo-redo.json  |    11 +
+ .../mobile-390-2x-text-measurements.json           | 14922 ++++++++++++++
+ .../kanso-cold-118/mobile-390-2x-text-settled.json | 14922 ++++++++++++++
+ .../v08/kanso-cold-118/mobile-390-normal-end.json  |    10 +
+ .../v08/kanso-cold-118/mobile-390-normal-end.png   |   Bin 0 -> 76100 bytes
+ .../kanso-cold-118/mobile-390-normal-middle.json   |    10 +
+ .../kanso-cold-118/mobile-390-normal-middle.png    |   Bin 0 -> 116604 bytes
+ .../mobile-390-normal-top-geometry.json            |   698 +
+ .../v08/kanso-cold-118/mobile-390-normal-top.json  |    10 +
+ .../v08/kanso-cold-118/mobile-390-normal-top.png   |   Bin 0 -> 94323 bytes
+ .../kanso-cold-118/mobile-390-normal-values.json   |    10 +
+ .../kanso-cold-118/mobile-390-normal-values.png    |   Bin 0 -> 99651 bytes
+ .../kanso-cold-118/mobile-viewport-results.json    |   269 +
+ .../v08/kanso-cold-118/mobile2-320-2x-end.json     |    10 +
+ evidence/v08/kanso-cold-118/mobile2-320-2x-end.png |   Bin 0 -> 26552 bytes
+ .../v08/kanso-cold-118/mobile2-320-2x-middle.json  |    10 +
+ .../v08/kanso-cold-118/mobile2-320-2x-middle.png   |   Bin 0 -> 39078 bytes
+ .../mobile2-320-2x-text-measurements.json          | 14922 ++++++++++++++
+ .../mobile2-320-2x-text-settled.json               | 16165 +++++++++++++++
+ .../mobile2-320-2x-top-geometry.json               |   793 +
+ .../v08/kanso-cold-118/mobile2-320-2x-top.json     |    10 +
+ evidence/v08/kanso-cold-118/mobile2-320-2x-top.png |   Bin 0 -> 26226 bytes
+ .../v08/kanso-cold-118/mobile2-320-2x-values.json  |    10 +
+ .../v08/kanso-cold-118/mobile2-320-2x-values.png   |   Bin 0 -> 42889 bytes
+ .../v08/kanso-cold-118/mobile2-320-normal-end.json |    10 +
+ .../v08/kanso-cold-118/mobile2-320-normal-end.png  |   Bin 0 -> 35629 bytes
+ .../kanso-cold-118/mobile2-320-normal-middle.json  |    10 +
+ .../kanso-cold-118/mobile2-320-normal-middle.png   |   Bin 0 -> 54632 bytes
+ .../mobile2-320-normal-top-geometry.json           |   793 +
+ .../v08/kanso-cold-118/mobile2-320-normal-top.json |    10 +
+ .../v08/kanso-cold-118/mobile2-320-normal-top.png  |   Bin 0 -> 45452 bytes
+ .../kanso-cold-118/mobile2-320-normal-values.json  |    10 +
+ .../kanso-cold-118/mobile2-320-normal-values.png   |   Bin 0 -> 50985 bytes
+ .../v08/kanso-cold-118/mobile2-390-2x-end.json     |    10 +
+ evidence/v08/kanso-cold-118/mobile2-390-2x-end.png |   Bin 0 -> 46940 bytes
+ .../v08/kanso-cold-118/mobile2-390-2x-middle.json  |    10 +
+ .../v08/kanso-cold-118/mobile2-390-2x-middle.png   |   Bin 0 -> 76836 bytes
+ .../mobile2-390-2x-text-measurements.json          | 14922 ++++++++++++++
+ .../mobile2-390-2x-text-settled.json               | 16165 +++++++++++++++
+ .../mobile2-390-2x-top-geometry.json               |   793 +
+ .../v08/kanso-cold-118/mobile2-390-2x-top.json     |    10 +
+ evidence/v08/kanso-cold-118/mobile2-390-2x-top.png |   Bin 0 -> 52332 bytes
+ .../v08/kanso-cold-118/mobile2-390-2x-values.json  |    10 +
+ .../v08/kanso-cold-118/mobile2-390-2x-values.png   |   Bin 0 -> 72377 bytes
+ .../v08/kanso-cold-118/mobile2-390-normal-end.json |    10 +
+ .../v08/kanso-cold-118/mobile2-390-normal-end.png  |   Bin 0 -> 70589 bytes
+ .../kanso-cold-118/mobile2-390-normal-middle.json  |    10 +
+ .../kanso-cold-118/mobile2-390-normal-middle.png   |   Bin 0 -> 111747 bytes
+ .../mobile2-390-normal-top-geometry.json           |   793 +
+ .../v08/kanso-cold-118/mobile2-390-normal-top.json |    10 +
+ .../v08/kanso-cold-118/mobile2-390-normal-top.png  |   Bin 0 -> 87819 bytes
+ .../kanso-cold-118/mobile2-390-normal-values.json  |    10 +
+ .../kanso-cold-118/mobile2-390-normal-values.png   |   Bin 0 -> 97265 bytes
+ .../v08/kanso-cold-118/mobile2-short-2x-end.json   |    10 +
+ .../v08/kanso-cold-118/mobile2-short-2x-end.png    |   Bin 0 -> 28032 bytes
+ .../kanso-cold-118/mobile2-short-2x-middle.json    |    10 +
+ .../v08/kanso-cold-118/mobile2-short-2x-middle.png |   Bin 0 -> 42116 bytes
+ .../mobile2-short-2x-text-measurements.json        | 14922 ++++++++++++++
+ .../mobile2-short-2x-text-settled.json             | 16165 +++++++++++++++
+ .../mobile2-short-2x-top-geometry.json             |   793 +
+ .../v08/kanso-cold-118/mobile2-short-2x-top.json   |    10 +
+ .../v08/kanso-cold-118/mobile2-short-2x-top.png    |   Bin 0 -> 30429 bytes
+ .../kanso-cold-118/mobile2-short-2x-values.json    |    10 +
+ .../v08/kanso-cold-118/mobile2-short-2x-values.png |   Bin 0 -> 41059 bytes
+ .../kanso-cold-118/mobile2-short-normal-end.json   |    10 +
+ .../kanso-cold-118/mobile2-short-normal-end.png    |   Bin 0 -> 36672 bytes
+ .../mobile2-short-normal-middle.json               |    10 +
+ .../kanso-cold-118/mobile2-short-normal-middle.png |   Bin 0 -> 58114 bytes
+ .../mobile2-short-normal-top-geometry.json         |   793 +
+ .../kanso-cold-118/mobile2-short-normal-top.json   |    10 +
+ .../kanso-cold-118/mobile2-short-normal-top.png    |   Bin 0 -> 48566 bytes
+ .../mobile2-short-normal-values.json               |    10 +
+ .../kanso-cold-118/mobile2-short-normal-values.png |   Bin 0 -> 56438 bytes
+ .../kanso-cold-118/native-transfer-comparison.json |   179 +
+ .../v08/kanso-cold-118/native-transfer-detail.json |   139 +
+ .../v08/kanso-cold-118/note1-input-methods.json    |     7 +
+ .../kanso-cold-118/operational-tool-failures.json  |    66 +
+ .../post-interaction-native-differences.json       |    26 +
+ .../postseal-administrative-status.json            |    46 +
+ evidence/v08/kanso-cold-118/pre-cold-workspace.zip |   Bin 0 -> 76711 bytes
+ .../profile-preference-transfer.json               |     4 +
+ evidence/v08/kanso-cold-118/raw-failures.jsonl     |     8 +
+ .../v08/kanso-cold-118/report-artifact-check.json  |   222 +
+ .../kanso-cold-118/restored-kanso-workspace.zip    |   Bin 0 -> 71148 bytes
+ evidence/v08/kanso-cold-118/runtime-primary.log    |     3 +
+ evidence/v08/kanso-cold-118/runtime-restore.log    |     1 +
+ .../v08/kanso-cold-118/text-method-correction.json |     7 +
+ .../v08/kanso-cold-118/ui-baseline-complete.json   |    44 +
+ .../v08/kanso-cold-118/ui-restored-complete.json   |    44 +
+ .../verified-1440-2x-computed-text.json            | 18443 +++++++++++++++++
+ .../v08/kanso-cold-118/verified-1440-2x-end.json   |    10 +
+ .../v08/kanso-cold-118/verified-1440-2x-end.png    |   Bin 0 -> 162089 bytes
+ .../kanso-cold-118/verified-1440-2x-middle.json    |    10 +
+ .../v08/kanso-cold-118/verified-1440-2x-middle.png |   Bin 0 -> 236685 bytes
+ .../verified-1440-2x-top-geometry.json             |  2047 ++
+ .../v08/kanso-cold-118/verified-1440-2x-top.json   |    10 +
+ .../v08/kanso-cold-118/verified-1440-2x-top.png    |   Bin 0 -> 202586 bytes
+ .../kanso-cold-118/verified-1440-2x-values.json    |    10 +
+ .../v08/kanso-cold-118/verified-1440-2x-values.png |   Bin 0 -> 219847 bytes
+ .../v08/kanso-cold-118/verified-2x-results.json    |    74 +
+ .../verified-320-2x-computed-text.json             | 18754 +++++++++++++++++
+ .../v08/kanso-cold-118/verified-320-2x-end.json    |    10 +
+ .../v08/kanso-cold-118/verified-320-2x-end.png     |   Bin 0 -> 26811 bytes
+ .../v08/kanso-cold-118/verified-320-2x-middle.json |    10 +
+ .../v08/kanso-cold-118/verified-320-2x-middle.png  |   Bin 0 -> 39078 bytes
+ .../verified-320-2x-top-geometry.json              |   831 +
+ .../v08/kanso-cold-118/verified-320-2x-top.json    |    10 +
+ .../v08/kanso-cold-118/verified-320-2x-top.png     |   Bin 0 -> 31771 bytes
+ .../v08/kanso-cold-118/verified-320-2x-values.json |    10 +
+ .../v08/kanso-cold-118/verified-320-2x-values.png  |   Bin 0 -> 39803 bytes
+ .../verified-390-2x-computed-text.json             | 18754 +++++++++++++++++
+ .../v08/kanso-cold-118/verified-390-2x-end.json    |    10 +
+ .../v08/kanso-cold-118/verified-390-2x-end.png     |   Bin 0 -> 46985 bytes
+ .../v08/kanso-cold-118/verified-390-2x-middle.json |    10 +
+ .../v08/kanso-cold-118/verified-390-2x-middle.png  |   Bin 0 -> 76837 bytes
+ .../verified-390-2x-top-geometry.json              |   793 +
+ .../v08/kanso-cold-118/verified-390-2x-top.json    |    10 +
+ .../v08/kanso-cold-118/verified-390-2x-top.png     |   Bin 0 -> 58184 bytes
+ .../v08/kanso-cold-118/verified-390-2x-values.json |    10 +
+ .../v08/kanso-cold-118/verified-390-2x-values.png  |   Bin 0 -> 72383 bytes
+ .../verified-short-2x-computed-text.json           | 18754 +++++++++++++++++
+ .../v08/kanso-cold-118/verified-short-2x-end.json  |    10 +
+ .../v08/kanso-cold-118/verified-short-2x-end.png   |   Bin 0 -> 28250 bytes
+ .../kanso-cold-118/verified-short-2x-middle.json   |    10 +
+ .../kanso-cold-118/verified-short-2x-middle.png    |   Bin 0 -> 42006 bytes
+ .../verified-short-2x-top-geometry.json            |   831 +
+ .../v08/kanso-cold-118/verified-short-2x-top.json  |    10 +
+ .../v08/kanso-cold-118/verified-short-2x-top.png   |   Bin 0 -> 31002 bytes
+ .../kanso-cold-118/verified-short-2x-values.json   |    10 +
+ .../kanso-cold-118/verified-short-2x-values.png    |   Bin 0 -> 37993 bytes
+ .../integration-124/release124-ci-current.json     |     1 +
+ .../integration-124/release124-ci-final.json       |    28 +
+ .../integration-124/release124-ci-initial.json     |     1 +
+ .../integration-124/release124-commit.json         |     7 +
+ .../integration-124/release124-commit.log          |   815 +
+ .../integration-124/release124-diff-check.log      |  1625 ++
+ .../integration-124/release124-push.log            |     2 +
+ .../release124-source-diff-check.log               |     0
+ .../integration-124/release124-stage.log           |     0
+ .../integration-124/release124-stat.log            |   823 +
+ .../integration-124/select-release-process.log     |     2 +
+ .../integration-128/browser-followup-process.log   |   127 +
+ .../integration-128/browser-process.log            |     5 +
+ .../release-checks/integration-128/browser128.json |   127 +
+ .../case-visibility-first-probe.json               |    19 +
+ .../integration-128/check-process.log              |   455 +
+ .../integration-128/local-verification.json        |    15 +
+ .../integration-128/observer-first-attempt.json    |     9 +
+ .../integration-128/public-preimages/README.md     |   131 +
+ .../public-preimages/README.zh-TW.md               |   126 +
+ .../public-preimages/docs/cases/product-data.js    |  6004 ++++++
+ .../public-preimages/docs/compare/index.html       |    45 +
+ .../public-preimages/docs/reviews/v08/README.md    |   803 +
+ .../integration-128/publication-changes.json       |    14 +
+ .../integration-128/publication-process.log        |    10 +
+ .../integration-128/release128-files.json          |  3712 ++++
+ .../static-case-render-followup.log                |    20 +
+ .../integration-128/static-case-render.log         |    16 +
+ .../static-render-first-attempt.json               |    11 +
+ .../before-acquire-identical-local-photo.log       |    67 +
+ .../skill-evolution-125/before-acquire-photo.log   |    29 +
+ .../before-attribution-after-style.json            |     9 +
+ .../before-attribution-before-style.json           |    73 +
+ .../skill-evolution-125/before-change-style.log    |    15 +
+ .../before-materialize-first.log                   |    14 +
+ .../skill-evolution-125/before-photos-command.log  |     2 +
+ .../candidate-acquire-identical-local-photo.log    |    67 +
+ .../candidate-attribution-after-style.json         |    73 +
+ .../candidate-attribution-before-style.json        |    73 +
+ .../skill-evolution-125/candidate-change-style.log |    79 +
+ .../skill-evolution-125/candidate-final-photos.log |   367 +
+ .../candidate-live-espresso-acquire.log            |    69 +
+ .../candidate-live-materialize-two-assets.log      |   144 +
+ .../candidate-live-public-domain-acquire.log       |    66 +
+ .../candidate-materialize-first.log                |    14 +
+ .../skill-evolution-125/candidate-prepared.json    |    14 +
+ .../candidate-two-subjects-attribution.json        |   137 +
+ .../candidate/references/brand-production.md       |    77 +
+ .../candidate/scripts/design-catalog.py            |   291 +
+ evidence/v08/skill-evolution-125/cli-runs.json     |   198 +
+ .../v08/skill-evolution-125/coffee-photo-query.log |   365 +
+ .../skill-evolution-125/coffee-photos-final.json   |   367 +
+ .../v08/skill-evolution-125/coffee-photos.json     |   365 +
+ evidence/v08/skill-evolution-125/commons-probe.log |   153 +
+ .../commons-search-original.json                   |     1 +
+ .../v08/skill-evolution-125/cup-photo-query.log    |   379 +
+ evidence/v08/skill-evolution-125/cup-photos.json   |   379 +
+ .../first-candidate/scripts/design-catalog.py      |   282 +
+ .../skill-evolution-125/integration-process.log    |    34 +
+ evidence/v08/skill-evolution-125/integration.json  |    34 +
+ .../skill-evolution-125/local-byte-fixture.json    |    58 +
+ .../v08/skill-evolution-125/material-1440x960.jpg  |   Bin 0 -> 234480 bytes
+ .../v08/skill-evolution-125/material-320x568.jpg   |   Bin 0 -> 78946 bytes
+ .../v08/skill-evolution-125/material-390x844.jpg   |   Bin 0 -> 97180 bytes
+ .../material-browser-process.log                   |   190 +
+ .../v08/skill-evolution-125/material-browser.json  |   190 +
+ .../material-proof-preparation.log                 |    17 +
+ .../skill-evolution-125/media-replay-process.log   |     7 +
+ evidence/v08/skill-evolution-125/media-replay.json |   256 +
+ .../network-followup-process.log                   |    58 +
+ .../preimages/references/brand-production.md       |    64 +
+ .../preimages/scripts/design-catalog.py            |   189 +
+ .../v08/skill-evolution-125/prepare-candidate.log  |     1 +
+ .../provider-policy-followup.json                  |    11 +
+ .../public-domain-first-acquire.json               |     8 +
+ .../public-domain-first-acquire.log                |     8 +
+ .../second-candidate/scripts/design-catalog.py     |   288 +
+ .../v08/skill-evolution-125/selected-photo.json    |    57 +
+ .../skill-evolution-125/selection-and-crops.json   |    17 +
+ .../v08/skill-evolution-125/shipping-check.log     |   455 +
+ .../productive-ui/references/brand-production.md   |    17 +-
+ skills/productive-ui/scripts/design-catalog.py     |   110 +-
+ 927 files changed, 845195 insertions(+), 19 deletions(-)

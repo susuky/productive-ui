@@ -94,17 +94,19 @@ The core skill loads decision-specific chapters as needed: art direction, typogr
 | Read and review native diagrams | [Official parsers and renderers](docs/reviews/v08/diagram-adapters-29/report.md) → draw.io, Excalidraw, Mermaid and PlantUML; complete original content, native relationships and measured geometry, with explicit partial coverage. |
 | Apply current browser guidance | [Platform workflow](skills/productive-ui/references/platforms.md) → official guidance search/retrieval when the implementation needs it. |
 
+Branded work can search for the actual photographic subject, inspect its source and terms, and produce local images, semantic tokens and CSS. [Real material production and crops](docs/reviews/v08/skill-evolution-125/README.md) includes two acquired photographs, desktop/phone views and an offline local-file delivery. A style change that previously erased attribution from1 to0 records now retains1/1, and both complete records remain with two photographs.
+
 ## Comparison and independent judgment
 
 | Most recently independently operated input | Original score | Reviewer’s judgment |
 | --- | ---: | --- |
-| [Training Atlas112](docs/reviews/v08/atlas-cold-115/phase1.md) | 95/100 | World-class Yes |
-| [Kanso105](docs/reviews/v08/kanso-cold-106/phase1.md) | 93/100 | World-class Yes |
+| [Training Atlas120](docs/reviews/v08/atlas-cold-123/phase1.md) | 94/100 | World-class Yes |
+| [Kanso113](docs/reviews/v08/kanso-cold-118/phase1.md) | 8.89/10 | Daily Yes; world-class No |
 | [Stillwork45](docs/reviews/v08/ordinary-cold-117/phase1.md) | 17/20 | Daily Yes; world-class No |
 | [頁邊 bookshop8](docs/reviews/v08/ordinary-cold-117/phase1.md) | 18/20 | Daily and world-class Yes |
 | [MANRI11](docs/reviews/v08/ordinary-cold-117/phase1.md) | 19/20 | Daily and world-class Yes |
 
-Each fresh reviewer freezes its rubric, operates the complete interface with its own data, and seals the UI judgment before reading the Skill or competitors. Scores retain their original scales and exact operated versions. Atlas120 and Kanso113 have separate subsequent native replay and actual publication records.
+Each fresh reviewer freezes its rubric, operates the complete interface with its own data, and seals the UI judgment before reading the Skill or competitors. Scores retain their original scales and exact operated versions. Cold123 operates actual Atlas120 at94/100; cold118 operates actual Kanso113 at8.89/10. Both retain full long-form content, native data and offline-first navigation after closing the entire browser, with every deduction recorded.
 
 The latest [Atlas115 package review](docs/reviews/v08/atlas-cold-115/phase2.md) answers **No / Yes / Conditional** to uninstalling all nine specialists, autonomous product evolution, and novice world-class output. It adopts Productive UI as its sole active design instruction for operational web products. Its independently authored Repair Bench preserves11 complete native records and22 timestamp fields; the normal-phone notes editor grows from340px to701.7px. [First output, refinement and source replay](docs/reviews/v08/atlas-cold-115/phase2/REPLAY.md).
 
