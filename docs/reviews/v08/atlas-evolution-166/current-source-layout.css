@@ -1,0 +1,25 @@
+
+/* The current source keeps plan access in a sticky command bar. Share its first row. */
+.workout-more-symbol {display:none}
+.main-content .workout-editor:has(>.workout-command-bar) {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px}
+.main-content .workout-editor:has(>.workout-command-bar)>header.workout-session-header {display:contents}
+.main-content .workout-editor:has(>.workout-command-bar)>header>.training-date {grid-column:1;grid-row:1;align-self:center;min-inline-size:0}
+.main-content .workout-editor:has(>.workout-command-bar)>header>.compact-session-top {grid-column:1/-1;grid-row:2;margin:0;padding-block-end:20px;border-block-end:1px solid var(--line)}
+.main-content .workout-editor:has(>.workout-command-bar)>.workout-command-bar {grid-column:2;grid-row:1;align-self:center;margin:0;padding:0;border:0;top:var(--atlas-activity-dock-height,0px);flex-wrap:nowrap}
+.main-content .workout-editor:has(>.workout-command-bar)>:not(header):not(.workout-command-bar) {grid-column:1/-1;grid-row:auto}
+@media(max-width:760px) {
+ .main-content .workout-editor:has(>.workout-command-bar) {gap:4px 8px}
+ .main-content .workout-editor:has(>.workout-command-bar)>header>.compact-session-top {padding-block-end:4px}
+ .main-content .workout-editor:has(>.workout-command-bar)>.workout-command-bar {top:calc(52px + var(--atlas-activity-dock-height,0px));gap:2px}
+ .main-content .workout-editor>.workout-command-bar .session-status-label {display:none}
+ .main-content .workout-editor .workout-plan-reference-label {display:none}
+ .main-content .workout-editor .workout-command-bar .workout-plan-reference {inline-size:44px;min-inline-size:44px;padding:0;justify-content:center}
+}
+@media(max-width:359px) {
+ .main-content .workout-editor .workout-command-bar .workout-more-label,
+ .main-content .workout-editor .workout-command-bar .workout-settings-action>span {display:none}
+ .main-content .workout-editor .workout-command-bar .workout-more-symbol {display:flex}
+ .main-content .workout-editor .workout-command-bar .workout-settings-action>svg {display:block}
+ .main-content .workout-editor .workout-command-bar .workout-reuse-toggle,
+ .main-content .workout-editor .workout-command-bar .workout-settings-action {inline-size:44px;min-inline-size:44px;padding:0;justify-content:center}
+}

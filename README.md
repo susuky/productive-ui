@@ -61,16 +61,26 @@ The same skill also handles [authored HTML/SVG diagrams](skills/productive-ui/re
 
 ## Real products, continued improvement
 
-| Product | Current implemented gain | Inspect |
+| Current entry | Implemented and verified result | Original record |
 | --- | --- | --- |
-| Training Atlas | Evolution153 is deployed: revised date, week and long-note composition with the complete session retained. Actual native configuration, entry, Save and Reload verify metre/second and kilometre/minute conversion. The short-phone2× header adds80.56px; its full observed regression remains recorded. | [Actual paired views, full data and deployment](docs/cases/products/training-atlas/v08/iteration-153/README.md) |
-| Kanso | Evolution155 is deployed: one notebook rail and a centered complete manuscript. At390×480 with2× text, the fixed toolbar decreases183.98→82.59px and the reading viewport increases225.02→326.41px. | [Matched complete workspace and actual builds](docs/cases/products/kanso/v08/iteration-155/README.md) |
+| Training Atlas 171 | At 320×568 with true 2× text, the first input moves from y478.375 to y361.5625, gaining 116.8125 px. At 390×480 and 2× it moves from y395.171875 to y317.171875. Native numeric input, Undo/Redo, one Save/Reload and fresh restoration preserve all 98 records and both original attachments. | [Deployment and complete native verification](docs/reviews/v08/release-checks/integration-171/final-report.md) · [Five latest matched pairs](docs/cases/products/training-atlas/v08/iteration-171/README.md) |
+| Kanso 165, integrated in 168 | The deployed build transfers the complete 204-character unfinished capture, notebook destination and 14,259-byte PNG through native ZIP export, blank-profile import and re-export. | [Actual integration, deployment and transfer](docs/reviews/v08/release-checks/integration-168/README.md) · [Latest matched pair](docs/cases/products/kanso/v08/iteration-165/README.md) |
+| Stillwork 51 / 頁邊 14 / MANRI 18 | Current public entries. MANRI 18 removes three arbitrary text limits; the complete 13,422-character pending notes pass native input, Undo/Redo, Save/Reload, JSON/TXT/EML and fresh import. | [51/14 integration and portable package](docs/reviews/v08/release-checks/integration-181/README.md) · [18 minimal source and complete long-writing proof](docs/reviews/v08/ordinary-evolution-182/report.md) |
+
+The six-product catalogue contains **469 matched pairs**: five new Atlas 171 pairs and one Kanso 165 pair, with all 463 earlier pairs retained. The **568,592-byte Book 14 offline ZIP** passes first offline file navigation, whole-Chrome close/reopen and complete saved-plus-pending restoration in a blank profile. [Package and native evidence](docs/reviews/v08/release-checks/integration-181/README.md).
+
+### Earlier deployed comparisons
+
+| Product | Gain at the recorded stage | Inspect |
+| --- | --- | --- |
+| Training Atlas | Evolution153 was deployed: revised date, week and long-note composition with the complete session retained. Actual native configuration, entry, Save and Reload verify metre/second and kilometre/minute conversion. The short-phone2× header adds80.56px; its full observed regression remains recorded. | [Actual paired views, full data and deployment](docs/cases/products/training-atlas/v08/iteration-153/README.md) |
+| Kanso | Evolution155 was deployed: one notebook rail and a centered complete manuscript. At390×480 with2× text, the fixed toolbar decreases183.98→82.59px and the reading viewport increases225.02→326.41px. | [Matched complete workspace and actual builds](docs/cases/products/kanso/v08/iteration-155/README.md) |
 | Squoosh | A transparent PNG opens as lossless WebP and downloads at 7,544 bytes with its complete alpha plane preserved. Explicit codec preferences take precedence. Earlier control, stale-download and recovery checks remain available. | [Compare the working states](https://susuky.github.io/productive-ui/studies/squoosh/) |
 | MarkWord, System Design and DSA | Reading, diagrams and practice flows refined against their existing working products. | [Six-product catalogue: 463 paired views](https://susuky.github.io/productive-ui/cases/) |
 
 The records include source changes, real browser actions, failed probes, downloads where relevant and the exact comparison conditions. Atlas and Kanso use fictional accounts for public evidence; their normal deployments retain the existing user data.
 
-[Current ordinary integration163](docs/reviews/v08/release-checks/integration-163/README.md) publishes Stillwork49, bookshop12 and MANRI15 with actual-click Undo grouping, first-Save and enlarged-text refinements. The567,128-byte bookshop package passes file-first offline use, whole-browser restart and complete native restoration. Independent162 is operating these successors under its own rubric.
+[Earlier ordinary integration163](docs/reviews/v08/release-checks/integration-163/README.md) published Stillwork49, bookshop12 and MANRI15 with actual-click Undo grouping, first-Save and enlarged-text refinements. The567,128-byte bookshop package passes file-first offline use, whole-browser restart and complete native restoration. The original integration record identifies independent162 as the reviewer of that stage.
 
 ## How it works
 
@@ -102,7 +112,25 @@ Branded work can search for the actual photographic subject, inspect its source 
 
 ## Comparison and independent judgment
 
-| Most recently independently operated input | Original score | Reviewer’s judgment |
+### Latest sealed judgments and exact inputs
+
+| Operated input / review | Original score | Daily-use and world-class judgment |
+| --- | ---: | --- |
+| [Atlas 153 / cold 161](docs/reviews/v08/atlas-cold-161/phase1-report.md) | 86/100 | Strong normal-text use; material enlarged-text friction. World-class No. |
+| [Kanso 168 (165 source) / cold 169](docs/reviews/v08/kanso-cold-169/phase1-sealed.md) | 90/100 | Daily No; world-class No. |
+| [Stillwork 51 / cold 180](docs/reviews/v08/ordinary-cold-180/phase1-report.md) | 90/100 | Measured text/conversation journey Pass; world-class No. |
+| [頁邊 14 / cold 180](docs/reviews/v08/ordinary-cold-180/phase1-report.md) | 87/100 | Daily judgment withheld; world-class No. |
+| [MANRI 17 / cold 180](docs/reviews/v08/ordinary-cold-180/phase1-report.md) | 86/100 | Long-writing daily journey Fail; world-class No. |
+
+All three products pass cold 180's first-glance gate. Stillwork retains complete long writing, saved/pending states, conversation relationships and orderly cold-offline edits. Bookshop loses a pending description after an abrupt harness termination; the controlled whole-browser close/reopen passes, with the original incident and withheld daily judgment retained. MANRI 17 admits 5,000 of the 7,127 original notes characters and 200 of 201 purpose characters. None of the three offers a native upload path for that review's original PNG workload. [Full 180 report](docs/reviews/v08/ordinary-cold-180/phase1-report.md) · [Preregistered 180 rubric](docs/reviews/v08/ordinary-cold-180/preregistration.md).
+
+Earlier [cold 172](docs/reviews/v08/ordinary-cold-172/report-phase1.md) seals **97.5 / 97 / 98.5** for **Stillwork 50 / Book 13 / MANRI 16**, all passing its own world-class rule. Its [original rubric](docs/reviews/v08/ordinary-cold-172/rubric-pre-ui.md), workload and every deduction remain separate. MANRI 18 has the subsequent [182 native long-input correction](docs/reviews/v08/ordinary-evolution-182/report.md) and no new independent score.
+
+Kanso 169's main blocker is an empty-target page link inserted by native Select All then Backspace, retained after rewriting, Save and Reload. Its complete data chain earns 22/22; the daily decision follows its writing gate. Later 177 work is unfinished. Atlas 176's task is archived and its overall review remains **UNSEALED** on the earlier `index-B1pGGHqu.js` candidate; deployed 171 uses `index-Cbyd7Id6.js`. The [171 deployment record](docs/reviews/v08/release-checks/integration-171/final-report.md) preserves the final source and native verification.
+
+### Earlier sealed scores
+
+| Earlier independently operated input | Original score | Reviewer’s judgment |
 | --- | ---: | --- |
 | [Training Atlas139](docs/reviews/v08/atlas-cold-149/phase1-sealed-report.md) | 8.08/10 | Daily Yes; world-class No |
 | [Kanso155](docs/reviews/v08/kanso-cold-159/phase1-report.md) | 83.86/100 | Daily Yes; first sight Yes; sustained world-class No |
@@ -130,6 +158,8 @@ The original benchmark retains11 arms×3 attempts,30 outputs and three Stitch de
 The site provides readable initial HTML, product identity, installation instructions, original evidence, per-page canonical/social metadata, structured data and a maintained sitemap. Actual public responses and search observations are recorded separately.
 
 The implementation and research also produced [AI Discoverability](https://github.com/susuky/ai-discoverability), a reusable skill for traditional SEO, GEO and LLMO that audits a site, implements changes and verifies the public result.
+
+AI Discoverability main is publicly released at [9c40969](https://github.com/susuky/ai-discoverability/commit/9c40969). In the retained search observations, the exact Google query `productive-ui` has not reached the rank-one target; this content integration adds no new SERP test.
 
 [Productive UI public verification](docs/discoverability/README.md)
 

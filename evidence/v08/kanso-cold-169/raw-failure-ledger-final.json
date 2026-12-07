@@ -1,0 +1,128 @@
+[
+  {
+    "preceding_command": {
+      "time": "2026-12-07T07:50:09.143310+00:00",
+      "event": "command",
+      "code": "page.get_by_role('option',name='青杉工作室',exact=True).click()\npage.get_by_role('dialog',name='新增筆記本',exact=True).get_by_role('button',name='儲存',exact=True).click()\npage.get_by_role('button',name='新增筆記本',exact=True).click()\npage.get_by_role('textbox',name='筆記本名稱').click();page.keyboard.insert_text('現場筆記')\npage.get_by_role('button',name='上層筆記本',exact=True).click()\npage.get_by_role('option',name='春季修繕課程',exact=True).click()\npage.get_by_role('dialog',name='新增筆記本',exact=True).get_by_role('button',name='儲存',exact=True).click()\npage.get_by_role('button',name='新增筆記本',exact=True).click()\npage.get_by_role('textbox',name='筆記本名稱').click();page.keyboard.insert_text('閱讀與方法')\npage.get_by_role('dialog',name='新增筆記本',exact=True).get_by_role('button',name='儲存',exact=True).click()\npage.get_by_role('button',name='更多操作 春季修繕課程｜工作方案',exact=True).click()\nR(page.locator('body').aria_snapshot()[-6500:])",
+      "label": "Finish hierarchy and inspect note organization menu"
+    },
+    "failure": {
+      "time": "2026-12-07T07:50:40.282113+00:00",
+      "event": "failure",
+      "error": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"option\", name=\"春季修繕課程\", exact=True)\n",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/.artifacts/kanso-cold-169/driver.py\", line 86, in <module>\n    exec(cmd['code'],globals())\n  File \"<string>\", line 6, in <module>\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 18032, in click\n    self._sync(\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_locator.py\", line 165, in click\n    return await self._frame._click(self._selector, strict=True, **params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_frame.py\", line 594, in _click\n    await self._channel.send(\"click\", self._timeout, locals_to_params(locals()))\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 76, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"option\", name=\"春季修繕課程\", exact=True)\n\n"
+    }
+  },
+  {
+    "preceding_command": {
+      "time": "2026-12-07T07:54:07.302545+00:00",
+      "event": "command",
+      "code": "page.get_by_role('button',name='版本歷史',exact=True).click()\nR(page.get_by_role('dialog').aria_snapshot());snap('012-version-history')",
+      "label": "Inspect native complete version history"
+    },
+    "failure": {
+      "time": "2026-12-07T07:54:37.369108+00:00",
+      "event": "failure",
+      "error": "Locator.aria_snapshot: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"dialog\")\n",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/.artifacts/kanso-cold-169/driver.py\", line 86, in <module>\n    exec(cmd['code'],globals())\n  File \"<string>\", line 2, in <module>\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 20097, in aria_snapshot\n    self._sync(\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_locator.py\", line 600, in aria_snapshot\n    return await self._frame._channel.send(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 76, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.TimeoutError: Locator.aria_snapshot: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"dialog\")\n\n"
+    }
+  },
+  {
+    "preceding_command": {
+      "time": "2026-12-07T07:55:29.339159+00:00",
+      "event": "command",
+      "code": "page.get_by_role('button',name=re.compile('2026/12/7 下午3:48:48')).click()\nR(page.get_by_role('complementary',name='版本歷史',exact=True).aria_snapshot())\nsnap('013-version-preview')",
+      "label": "Preview prior full version"
+    },
+    "failure": {
+      "time": "2026-12-07T07:55:29.343521+00:00",
+      "event": "failure",
+      "error": "Locator.click: InvalidSelectorError: Error while parsing selector `button[name=/2026/12/7 下午3:48:48/]` - unexpected symbol \"1\" at position 18 during parsing attribute value\n    at syntaxError (<anonymous>:2048:11)\n    at readAttribute (<anonymous>:2180:7)\n    at parseAttributeSelector (<anonymous>:2193:28)\n    at Object.queryAll (<anonymous>:5430:22)\n    at InjectedScript._queryEngineAll (<anonymous>:7059:49)\n    at InjectedScript.querySelectorAll (<anonymous>:7046:30)\n    at eval (eval at evaluate (:311:30), <anonymous>:2:42)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\nCall log:\n  - waiting for internal:role=button[name=/2026/12/7 下午3:48:48/]\n",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/.artifacts/kanso-cold-169/driver.py\", line 86, in <module>\n    exec(cmd['code'],globals())\n  File \"<string>\", line 1, in <module>\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 18032, in click\n    self._sync(\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_locator.py\", line 165, in click\n    return await self._frame._click(self._selector, strict=True, **params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_frame.py\", line 594, in _click\n    await self._channel.send(\"click\", self._timeout, locals_to_params(locals()))\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 76, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.Error: Locator.click: InvalidSelectorError: Error while parsing selector `button[name=/2026/12/7 下午3:48:48/]` - unexpected symbol \"1\" at position 18 during parsing attribute value\n    at syntaxError (<anonymous>:2048:11)\n    at readAttribute (<anonymous>:2180:7)\n    at parseAttributeSelector (<anonymous>:2193:28)\n    at Object.queryAll (<anonymous>:5430:22)\n    at InjectedScript._queryEngineAll (<anonymous>:7059:49)\n    at InjectedScript.querySelectorAll (<anonymous>:7046:30)\n    at eval (eval at evaluate (:311:30), <anonymous>:2:42)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\nCall log:\n  - waiting for internal:role=button[name=/2026/12/7 下午3:48:48/]\n\n"
+    }
+  },
+  {
+    "preceding_command": {
+      "time": "2026-12-07T07:56:15.560712+00:00",
+      "event": "command",
+      "code": "page.once('dialog',lambda d:(log({'event':'native_confirmation','message':d.message}),d.accept()))\npage.get_by_role('button',name='還原此版本',exact=True).click()\nR({'restored_old_title':page.get_by_role('textbox',name='筆記標題',exact=True).input_value(),'restored_old_text':page.get_by_role('textbox',name='筆記內容',exact=True).inner_text()})\npage.get_by_role('button',name='2026/12/7 下午3:55:16',exact=False).click()\npage.get_by_role('button',name='還原此版本',exact=True).wait_for()\npage.once('dialog',lambda d:(log({'event':'native_confirmation','message':d.message}),d.accept()))\npage.get_by_role('button',name='還原此版本',exact=True).click()\nR({'restored_latest_title':page.get_by_role('textbox',name='筆記標題',exact=True).input_value(),'restored_latest_chars':len(page.get_by_role('textbox',name='筆記內容',exact=True).inner_text())})\nR(page.get_by_role('dialog').all_text_contents())",
+      "label": "Restore old version then native manual snapshot"
+    },
+    "failure": {
+      "time": "2026-12-07T07:56:22.639715+00:00",
+      "event": "failure",
+      "error": "Locator.click: Timeout 7000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"2026/12/7 下午3:55:16\")\n    - locator resolved to <button class=\"version-row \">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n  - element was detached from the DOM, retrying\n",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/.artifacts/kanso-cold-169/driver.py\", line 86, in <module>\n    exec(cmd['code'],globals())\n  File \"<string>\", line 4, in <module>\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 18032, in click\n    self._sync(\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_locator.py\", line 165, in click\n    return await self._frame._click(self._selector, strict=True, **params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_frame.py\", line 594, in _click\n    await self._channel.send(\"click\", self._timeout, locals_to_params(locals()))\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 76, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.TimeoutError: Locator.click: Timeout 7000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"2026/12/7 下午3:55:16\")\n    - locator resolved to <button class=\"version-row \">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n  - element was detached from the DOM, retrying\n\n"
+    }
+  },
+  {
+    "preceding_command": {
+      "time": "2026-12-07T07:59:29.482599+00:00",
+      "event": "command",
+      "code": "R(page.get_by_role('dialog').all_text_contents())\npage.get_by_label('選擇媒體檔案',exact=True).set_input_files(str(ROOT/'docs/reviews/v08/kanso-cold-169/original-media/material-budget.csv'))\npage.get_by_role('dialog').wait_for(state='hidden')\npage.keyboard.press('Escape')\npage.get_by_role('button',name='快速記錄',exact=True).click()\nR(page.get_by_role('dialog').aria_snapshot())\nsnap('017-quick-capture-empty')",
+      "label": "Upload attachment and open Quick capture"
+    },
+    "failure": {
+      "time": "2026-12-07T07:59:36.530169+00:00",
+      "event": "failure",
+      "error": "Locator.wait_for: Timeout 7000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"dialog\") to be hidden\n    - locator resolved to visible <dialog open=\"\" closedby=\"none\" aria-label=\"編輯媒體\" class=\"structured-dialog kanso-editor-dialog kanso-media-dialog\">…</dialog>\n    17 × locator resolved to visible <dialog open=\"\" closedby=\"any\" aria-label=\"編輯媒體\" class=\"structured-dialog kanso-editor-dialog kanso-media-dialog\">…</dialog>\n",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/.artifacts/kanso-cold-169/driver.py\", line 86, in <module>\n    exec(cmd['code'],globals())\n  File \"<string>\", line 3, in <module>\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 20696, in wait_for\n    self._sync(\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_locator.py\", line 752, in wait_for\n    await self._frame.wait_for_selector(\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_frame.py\", line 395, in wait_for_selector\n    await self._channel.send(\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 76, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.TimeoutError: Locator.wait_for: Timeout 7000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"dialog\") to be hidden\n    - locator resolved to visible <dialog open=\"\" closedby=\"none\" aria-label=\"編輯媒體\" class=\"structured-dialog kanso-editor-dialog kanso-media-dialog\">…</dialog>\n    17 × locator resolved to visible <dialog open=\"\" closedby=\"any\" aria-label=\"編輯媒體\" class=\"structured-dialog kanso-editor-dialog kanso-media-dialog\">…</dialog>\n\n"
+    }
+  },
+  {
+    "preceding_command": {
+      "time": "2026-12-07T08:12:21.620408+00:00",
+      "event": "command",
+      "code": "log({'type':'actually_viewed','screenshots':['038-normal-short-article.png','039-2x-short-article.png','040-normal-short-capture.png','041-2x-short-capture.png']}); R({'url':page.url,'pids':chrome_pids()}); close_chrome(); start_runtime('restore',24362); launch('restore',24362); page.set_default_timeout(7000); snap('044-fresh-restore-empty'); R(page.locator('body').aria_snapshot())",
+      "label": "fresh restore empty browser and runtime"
+    },
+    "failure": {
+      "time": "2026-12-07T08:12:22.642743+00:00",
+      "event": "failure",
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:24362/\nCall log:\n  - navigating to \"http://127.0.0.1:24362/\", waiting until \"domcontentloaded\"\n",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/.artifacts/kanso-cold-169/driver.py\", line 86, in <module>\n    exec(cmd['code'],globals())\n  File \"<string>\", line 1, in <module>\n  File \"/home/nvidia/ping/productive-ui/.artifacts/kanso-cold-169/driver.py\", line 55, in launch\n    page.goto('http://127.0.0.1:'+str(port),wait_until='domcontentloaded',timeout=30000)\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 9903, in goto\n    self._sync(\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_page.py\", line 562, in goto\n    return await self._main_frame.goto(**locals_to_params(locals()))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_frame.py\", line 157, in goto\n    await self._channel.send(\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 76, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.Error: Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:24362/\nCall log:\n  - navigating to \"http://127.0.0.1:24362/\", waiting until \"domcontentloaded\"\n\n"
+    }
+  },
+  {
+    "preceding_command": {
+      "time": "2026-12-07T08:13:19.289905+00:00",
+      "event": "command",
+      "code": "log({'type':'actually_viewed','screenshots':['042-offline-preparation.png','043-complete-workspace-offline-ready.png','044-fresh-restore-empty.png']}); page.locator('#workspace-import-files').set_input_files(str(EVID/'baseline-native-full.zip')); page.wait_for_timeout(1200); R(page.get_by_role('dialog').aria_snapshot()); snap('045-native-import-review')",
+      "label": "native full ZIP import into empty workspace"
+    },
+    "failure": {
+      "time": "2026-12-07T08:13:27.545460+00:00",
+      "event": "failure",
+      "error": "Locator.aria_snapshot: Timeout 7000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"dialog\")\n",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/.artifacts/kanso-cold-169/driver.py\", line 86, in <module>\n    exec(cmd['code'],globals())\n  File \"<string>\", line 1, in <module>\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 20097, in aria_snapshot\n    self._sync(\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_locator.py\", line 600, in aria_snapshot\n    return await self._frame._channel.send(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 76, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.TimeoutError: Locator.aria_snapshot: Timeout 7000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"dialog\")\n\n"
+    }
+  },
+  {
+    "preceding_command": {
+      "time": "2026-12-07T08:18:22.747884+00:00",
+      "event": "command",
+      "code": "log({'type':'actually_viewed','screenshots':['057-cold-unfinished-capture.png','058-cold-original-image.png']}); page.keyboard.press('Control+k');page.get_by_role('combobox',name='搜尋與指令').fill('離線補記');page.get_by_role('option').filter(has_text='如何留下可用的工作筆記').first.wait_for();page.keyboard.press('Enter');page.get_by_role('textbox',name='筆記內容').wait_for();R({'cold_restored_title':page.get_by_role('textbox',name='筆記標題').input_value(),'offline_append_in_fresh_restore':cold_append in page.get_by_role('textbox',name='筆記內容').inner_text(),'url':page.url});page.get_by_role('textbox',name='筆記內容').locator('p').last.scroll_into_view_if_needed();snap('061-cold-restored-offline-append');page.get_by_role('button',name='快速記錄',exact=True).click();R(page.get_by_role('dialog',name='快速記錄').aria_snapshot());snap('062-cold-restored-unfinished-capture');page.get_by_role('dialog',name='快速記錄').get_by_role('button',name='關閉',exact=True).click()",
+      "label": "native opening offline edits and unfinished draft after cold fresh restore"
+    },
+    "failure": {
+      "time": "2026-12-07T08:18:23.173801+00:00",
+      "event": "failure",
+      "error": "Locator.scroll_into_view_if_needed: Element is not attached to the DOM\nCall log:\n  - attempting scroll into view action\n    - waiting for element to be stable\n    - element is not stable\n  - retrying scroll into view action\n    - waiting for element to be stable\n",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/.artifacts/kanso-cold-169/driver.py\", line 86, in <module>\n    exec(cmd['code'],globals())\n  File \"<string>\", line 1, in <module>\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 20142, in scroll_into_view_if_needed\n    self._sync(\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_locator.py\", line 621, in scroll_into_view_if_needed\n    return await self._with_element(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_locator.py\", line 118, in _with_element\n    return await task(\n           ^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_element_handle.py\", line 112, in scroll_into_view_if_needed\n    await self._channel.send(\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 76, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.Error: Locator.scroll_into_view_if_needed: Element is not attached to the DOM\nCall log:\n  - attempting scroll into view action\n    - waiting for element to be stable\n    - element is not stable\n  - retrying scroll into view action\n    - waiting for element to be stable\n\n"
+    }
+  },
+  {
+    "preceding_command": {
+      "time": "2026-12-07T08:36:42.406509+00:00",
+      "event": "command",
+      "code": "report_path=ROOT/'docs/reviews/v08/kanso-cold-169/phase1-sealed.md';report=report_path.read_text();links=re.findall(r'\\]\\(([^)]+)\\)',report);missing=[x for x in links if not (report_path.parent/x).exists()];score=json.loads((report_path.parent/'scores-sealed.json').read_text());R({'report_bytes':report_path.stat().st_size,'links_checked':len(links),'missing_links':missing,'score_sum':sum(score['scores'].values()),'failure_0754':[{'command':x['preceding_command'],'failure':x['failure']['error']} for x in json.loads((EVID/'raw-failure-ledger.json').read_text()) if '07:54:37' in x['failure']['time']]});assert not missing;assert sum(score['scores'].values())==score['total'];log({'event':'phase1_sealed','report':str(report_path),'scores':score,'cleanup':json.loads((EVID/'cleanup-final.json').read_text())});p.stop();R({'driver_finished':True});raise SystemExit(0)",
+      "label": "verify sealed deliverable links and scores then finish reviewer driver"
+    },
+    "failure": {
+      "time": "2026-12-07T08:36:42.461846+00:00",
+      "event": "failure",
+      "error": "0",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/.artifacts/kanso-cold-169/driver.py\", line 86, in <module>\n    exec(cmd['code'],globals())\n  File \"<string>\", line 1, in <module>\nSystemExit: 0\n"
+    }
+  }
+]

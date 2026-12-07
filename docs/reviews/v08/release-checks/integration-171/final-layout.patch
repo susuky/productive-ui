@@ -1,0 +1,82 @@
+--- a/apps/web/src/pages/Settings.css
++++ b/apps/web/src/pages/Settings.css
+@@ -41,3 +41,14 @@
+ .sync-conflict-full .sync-conflict-versions { margin-block-start: .75rem; }
+ .sync-diagnostics { margin-block: .5rem 1rem; }
+ .sync-diagnostics > .panel { margin-block-start: .75rem; }
++
++/* Keep the section action with its heading, wrapping only when needed. */
++.settings-page .training-preferences > header {flex-wrap:wrap;gap:.5rem 1rem}
++.settings-page .training-preferences > header > h2 {min-inline-size:0}
++.settings-page .training-preferences > header > .btn {min-inline-size:0;max-inline-size:100%;white-space:normal;text-align:start}
++
++/* Preference actions can use a second line inside their existing row. */
++.settings-preferences > .page-heading > .page-heading-actions {min-inline-size:0;max-inline-size:100%;flex-wrap:wrap}
++.settings-preferences > .page-heading > .page-heading-actions > .btn,
++.settings-preferences .form-actions > .btn,
++.settings-preferences form > .btn {min-inline-size:0;max-inline-size:100%;white-space:normal}
+--- a/apps/web/src/pages/Training.css
++++ b/apps/web/src/pages/Training.css
+@@ -181,7 +181,7 @@
+ .training-history-options { align-items: center; min-block-size: 2.75rem; margin-block-end: .25rem; }
+ .training-page > .tabs { margin-block-end: 1rem; }
+ @media (max-width: 600px) {
+-  .training-page > .page-heading { flex-wrap: nowrap; gap: .625rem; }
++  .training-page > .page-heading { flex-wrap: wrap; gap: .625rem; }
+   .training-page > .page-heading h1 { font-size: 1.375rem; }
+   .training-heading-actions > .primary { padding-inline: .75rem; font-size: .875rem; }
+ }
+@@ -434,3 +434,9 @@
+ .workout-editor .training-exercise-block{scroll-margin-top:calc(var(--atlas-activity-dock-height,0px) + 60px)}
+ 
+ .workout-editor > .training-bottom-actions{position:static;display:flex;gap:.5rem;flex-wrap:wrap;margin:0;padding:1rem 0}.workout-editor > .training-bottom-actions>.btn{flex:1 1 9rem;min-inline-size:0}
++
++/* The history heading shares a row when its full controls fit. */
++.training-page > .page-heading > div {min-inline-size:0}
++.training-page > .page-heading > .training-heading-actions {flex:0 1 auto;max-inline-size:100%}
++.training-heading-actions > .primary {flex:1 1 auto;min-inline-size:0;white-space:normal}
++.training-heading-actions > .training-copy-last {flex-shrink:0}
+--- a/apps/web/src/components/WorkoutCalendar.tsx
++++ b/apps/web/src/components/WorkoutCalendar.tsx
+@@ -31,7 +31,7 @@
+     const dates = React.useMemo(() => workoutDateCounts(available, userId), [available, userId]);
+     const monthLabel = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(month + '-01T12:00:00Z'));
+     const dateLabel = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long', timeZone: 'UTC' });
+-    const weekdayLabel = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' });
++    const weekdayLabel = new Intl.DateTimeFormat(locale, { weekday: 'narrow', timeZone: 'UTC' });
+     const previous = shiftCalendarMonth(month, -1), next = shiftCalendarMonth(month, 1);
+     return <section className={'workout-calendar ' + className} aria-label={t('訓練月曆')} aria-busy={!!scope?.repo.readScopedView && expanded && !scoped.rows && !scoped.failed}>
+         <header className="workout-calendar-heading">
+--- a/apps/web/src/styles/shell.css
++++ b/apps/web/src/styles/shell.css
+@@ -157,7 +157,7 @@
+ /* Whole destination words share space according to their content. */
+ @media(max-width:760px) {
+  :root {scrollbar-gutter:auto}
+- .mobile-nav {display:flex;gap:0;padding-inline:2px}
++ .mobile-nav {display:flex;gap:4px;padding-inline:2px}
+  .mobile-nav a,.mobile-nav .mobile-more {flex:1 1 auto;min-inline-size:max-content;padding-inline:0;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+  .mobile-nav span {white-space:nowrap;overflow-wrap:normal;word-break:normal}
+ }
+--- a/apps/web/src/App.tsx
++++ b/apps/web/src/App.tsx
+@@ -1036,6 +1036,6 @@
+         const moreActive = moreGroups.some(group => group.items.some(([url]) => activeRoute(path, url)));
+         const secondaryNav = [...recordingNav.slice(4), ...analysisNav];
+         const selectedSecondary = secondaryNav.find(([url]) => activeRoute(path, url));
+-        return <ActivityProvider key={ctx.user.id+':'+(ctx.privacyGeneration||0)} ctx={ctx}><div className="app-shell"><UxTraceCapture repo={ctx.repo} route={path}/><a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>{t("跳至主要內容")}</a><aside className="sidebar"><a className="brand" href="#/overview"><div className="brand-mark"><img src="/icon.svg" alt="" aria-hidden="true"/></div><strong>Training Atlas</strong></a><nav aria-label={t('主要導航')}><section className="nav-group daily-nav" aria-label={groups[0].label}>{recordingNav.slice(0, 4).map(navigationLink)}</section>{selectedSecondary && <section className="nav-group selected-secondary">{navigationLink(selectedSecondary)}</section>}<details className="sidebar-secondary"><summary>{coachText('規劃與回顧', 'Plan & review', '計画と振り返り')}</summary><section className="nav-group">{secondaryNav.filter(item => item !== selectedSecondary).map(navigationLink)}</section></details></nav><div className="sidebar-bottom"><div className="sidebar-settings-row"><a href="#/settings/data" className={activeRoute(path,'/settings/data') ? 'active' : ''} aria-current={activeRoute(path,'/settings/data') ? 'page' : undefined}><Icon name="settings"/>{t("資料與設定")}</a><div id="desktop-sync-slot" className="sidebar-sync-slot"/></div><AccountMenu key={this.state.user.id} name={this.state.user.name} logout={this.logout} route={path}/></div></aside><div className="main-shell"><header className={'topbar' + (this.state.reauthRequired ? ' requires-reauth' : '')}><MobileHeader route={path} onBack={() => { this.navigation?.back(); }}/><div className="topbar-actions">{this.state.reauthRequired && <Button onClick={this.reauthenticate}>{t("重新登入")}</Button>}<ShellSyncStatus><button className={'sync-indicator ' + (this.state.status === '已同步' ? 'synced' : '')} onClick={() => this.state.reauthRequired ? this.reauthenticate() : this.state.status === '有衝突' ? this.goto('/settings/sync') : this.sync()} aria-label={t(this.state.status === '有衝突' ? '有衝突，開啟同步詳情' : this.state.status)} title={t(this.state.status === '有衝突' ? '查看待處理紀錄' : this.state.reauthRequired ? '重新登入並同步本機紀錄' : this.state.status === '已同步' ? '紀錄與附件皆已同步' : '立即同步')}><span className="status-dot"/>{t(syncLabel[this.state.status]||this.state.status)}{this.state.pending > 0 ? ` (${this.state.pending})` : ''}</button></ShellSyncStatus>{path.startsWith('/nutrition') && <span id="nutrition-shell-coach-anchor" className="page-coach-anchor"/>}<a href="#/settings/data" className="mobile-settings" aria-label={t("設定")} aria-current={path.startsWith('/settings') ? 'page' : undefined}><Icon name="settings"/></a></div></header><ActivityDock ctx={ctx}/><main id="main-content" tabIndex={-1} className="main-content" key={this.state.user.id + ':' + path.split('/')[1]}><PageErrorBoundary route={path}><React.Suspense fallback={<div className="loading-state" role="status">{t("載入中…")}</div>}>{page}</React.Suspense></PageErrorBoundary></main></div><nav className="mobile-nav" aria-label={t("主要導航")}>{mobileNav.map(([url, icon, label]) => <a key={url} aria-label={t(label)} href={'#' + url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined}><Icon name={icon} size={20}/><span>{url === '/train' ? coachText('訓練', 'Train', '記録') : t(label)}</span></a>)}<button className={'mobile-more' + (moreActive ? ' active' : '')} aria-label={t('更多功能')} aria-haspopup="dialog" data-ux-action="open_more" onClick={()=>ctx.modal(t('更多功能'),<nav className="more-navigation" aria-label={t('更多功能')}>{moreGroups.map(group => <section className="nav-group" key={group.label} aria-label={group.label}><h2>{group.label}</h2>{group.items.map(([url,icon,label])=><a key={url} href={'#'+url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined} onClick={ctx.close}><Icon name={icon}/>{t(label)}</a>)}</section>)}</nav>)}><Icon name="more"/><span>{t('更多')}</span></button></nav>{pageReady && !path.startsWith('/coach') && <PageCoach key={ctx.user.id + ':' + (ctx.privacyGeneration || 0)} ctx={ctx} route={path} page={coachPage} request={coachRequest} blocked={!!this.state.modal}/>}{this.state.modal && <Modal title={this.state.modal.title} onClose={() => this.setState({ modal: null })}>{this.state.modal.content}</Modal>}{this.state.toast && <div className="toast" role="status"><span>{t(this.state.toast)}</span><button onClick={() => this.setState({ toast: '' })} aria-label={t("關閉提示")}><Icon name="close" size={16}/></button></div>}</div></ActivityProvider>;
++        return <ActivityProvider key={ctx.user.id+':'+(ctx.privacyGeneration||0)} ctx={ctx}><div className="app-shell"><UxTraceCapture repo={ctx.repo} route={path}/><a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>{t("跳至主要內容")}</a><aside className="sidebar"><a className="brand" href="#/overview"><div className="brand-mark"><img src="/icon.svg" alt="" aria-hidden="true"/></div><strong>Training Atlas</strong></a><nav aria-label={t('主要導航')}><section className="nav-group daily-nav" aria-label={groups[0].label}>{recordingNav.slice(0, 4).map(navigationLink)}</section>{selectedSecondary && <section className="nav-group selected-secondary">{navigationLink(selectedSecondary)}</section>}<details className="sidebar-secondary"><summary>{coachText('規劃與回顧', 'Plan & review', '計画と振り返り')}</summary><section className="nav-group">{secondaryNav.filter(item => item !== selectedSecondary).map(navigationLink)}</section></details></nav><div className="sidebar-bottom"><div className="sidebar-settings-row"><a href="#/settings/data" className={activeRoute(path,'/settings/data') ? 'active' : ''} aria-current={activeRoute(path,'/settings/data') ? 'page' : undefined}><Icon name="settings"/>{t("資料與設定")}</a><div id="desktop-sync-slot" className="sidebar-sync-slot"/></div><AccountMenu key={this.state.user.id} name={this.state.user.name} logout={this.logout} route={path}/></div></aside><div className="main-shell"><header className={'topbar' + (this.state.reauthRequired ? ' requires-reauth' : '')}><MobileHeader route={path} onBack={() => { this.navigation?.back(); }}/><div className="topbar-actions">{this.state.reauthRequired && <Button onClick={this.reauthenticate}>{t("重新登入")}</Button>}<ShellSyncStatus><button className={'sync-indicator ' + (this.state.status === '已同步' ? 'synced' : '')} onClick={() => this.state.reauthRequired ? this.reauthenticate() : this.state.status === '有衝突' ? this.goto('/settings/sync') : this.sync()} aria-label={t(this.state.status === '有衝突' ? '有衝突，開啟同步詳情' : this.state.status)} title={t(this.state.status === '有衝突' ? '查看待處理紀錄' : this.state.reauthRequired ? '重新登入並同步本機紀錄' : this.state.status === '已同步' ? '紀錄與附件皆已同步' : '立即同步')}><span className="status-dot"/>{t(syncLabel[this.state.status]||this.state.status)}{this.state.pending > 0 ? ` (${this.state.pending})` : ''}</button></ShellSyncStatus><span id="shell-coach-anchor" className="page-coach-anchor"/><a href="#/settings/data" className="mobile-settings" aria-label={t("設定")} aria-current={path.startsWith('/settings') ? 'page' : undefined}><Icon name="settings"/></a></div></header><ActivityDock ctx={ctx}/><main id="main-content" tabIndex={-1} className="main-content" key={this.state.user.id + ':' + path.split('/')[1]}><PageErrorBoundary route={path}><React.Suspense fallback={<div className="loading-state" role="status">{t("載入中…")}</div>}>{page}</React.Suspense></PageErrorBoundary></main></div><nav className="mobile-nav" aria-label={t("主要導航")}>{mobileNav.map(([url, icon, label]) => <a key={url} aria-label={t(label)} href={'#' + url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined}><Icon name={icon} size={20}/><span>{url === '/train' ? coachText('訓練', 'Log', '記録') : t(label)}</span></a>)}<button className={'mobile-more' + (moreActive ? ' active' : '')} aria-label={t('更多功能')} aria-haspopup="dialog" data-ux-action="open_more" onClick={()=>ctx.modal(t('更多功能'),<nav className="more-navigation" aria-label={t('更多功能')}>{moreGroups.map(group => <section className="nav-group" key={group.label} aria-label={group.label}><h2>{group.label}</h2>{group.items.map(([url,icon,label])=><a key={url} href={'#'+url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined} onClick={ctx.close}><Icon name={icon}/>{t(label)}</a>)}</section>)}</nav>)}><Icon name="more"/><span>{t('更多')}</span></button></nav>{pageReady && !path.startsWith('/coach') && <PageCoach key={ctx.user.id + ':' + (ctx.privacyGeneration || 0)} ctx={ctx} route={path} page={coachPage} request={coachRequest} blocked={!!this.state.modal}/>}{this.state.modal && <Modal title={this.state.modal.title} onClose={() => this.setState({ modal: null })}>{this.state.modal.content}</Modal>}{this.state.toast && <div className="toast" role="status"><span>{t(this.state.toast)}</span><button onClick={() => this.setState({ toast: '' })} aria-label={t("關閉提示")}><Icon name="close" size={16}/></button></div>}</div></ActivityProvider>;
+     }
+ }
+--- a/apps/web/src/components/PageCoach.tsx
++++ b/apps/web/src/components/PageCoach.tsx
+@@ -24,7 +24,8 @@
+         const phone = window.matchMedia('(max-width: 760px)');
+         const locate = () => setAnchor(previous => {
+             const pageAnchor = main?.querySelector<HTMLElement>('#page-coach-anchor') ?? null;
+-            const target = route.startsWith('/nutrition') && phone.matches ? document.getElementById('nutrition-shell-coach-anchor') || pageAnchor : pageAnchor;
++            const shellAnchor = phone.matches && document.querySelector('.topbar')?.getClientRects().length ? document.getElementById('shell-coach-anchor') : null;
++            const target = route.startsWith('/nutrition') && phone.matches ? shellAnchor || pageAnchor : pageAnchor || shellAnchor;
+             return previous === target ? previous : target;
+         });
+         locate();

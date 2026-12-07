@@ -1,0 +1,228 @@
+--- a/docs/demo/index.html
++++ b/docs/demo/index.html
+@@ -11,7 +11,7 @@
+ <link rel="stylesheet" href="finish.css?v=35">
+ <link rel="stylesheet" href="v08.css?v=35">
+ <link rel="stylesheet" href="experience.css?v=75">
+-<script src="demo.js?v=156" defer></script>
++<script src="demo.js?v=170" defer></script>
+ <title>Stillwork — Local Conversations and Documents</title>
+ <meta name="description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/demo/">
+@@ -25,7 +25,7 @@
+ <meta name="twitter:title" content="Stillwork — Local Conversations and Documents">
+ <meta name="twitter:description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://susuky.github.io/productive-ui/demo/#page","name":"Stillwork — Local Conversations and Documents","description":"Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.","url":"https://susuky.github.io/productive-ui/demo/","inLanguage":"en","about":{"@id":"https://susuky.github.io/productive-ui/demo/#app","@type":"WebApplication","name":"Stillwork","url":"https://susuky.github.io/productive-ui/demo/"}}</script>
+-<link rel="stylesheet" href="evolution.css?v=156">
++<link rel="stylesheet" href="evolution.css?v=170">
+ </head>
+ <body class="mode-after direction-b design-a">
+ <a class="skip-link" href="#workspace">Skip to workspace</a>
+--- a/docs/demo/demo.js
++++ b/docs/demo/demo.js
+@@ -181,6 +181,9 @@
+  box.classList.remove('inline-feedback');if(box.parentElement!==document.body)document.body.append(box);
+  box.style.bottom='';
+  if(box.hidden)return;
++ if(scene==='editor'&&$('.editor-panel')){
++  box.classList.add('inline-feedback');$('.editor-panel').append(box);return;
++ }
+  const action=scene==='inbox'?$('#send-reply'):scene==='editor'?$('#save-note'):null;
+  if(!action||!action.getClientRects().length)return;
+  const notice=box.getBoundingClientRect(),button=action.getBoundingClientRect();
+@@ -188,6 +191,7 @@
+ }
+ function toast(message,action,callback,completed=false) {
+   const box=$('#toast');if(completed&&!action&&!box.hidden&&$('button',box))return;
++  if(scene==='editor'&&completed&&!action&&/^Document (?:is )?saved\.$/.test(message)){box.hidden=true;return;}
+   clearTimeout(toastTimer);box.replaceChildren();box.dataset.completed=String(completed);
+   const text=document.createElement('span');text.textContent=message;box.append(text);
+   if(action){const b=document.createElement('button');b.textContent=action;b.addEventListener('click',()=>{box.hidden=true;callback();});box.append(b);}
+@@ -270,7 +274,7 @@
+ let conversationEntry=null;
+ function inbox() {
+   if(mode==='after'&&!state.tickets.length)return heading('Conversations','','','0 conversations')+
+-    '<section class="conversation-entry" aria-label="New conversation"><form id="inbox-start-form" class="entry-form"><div class="entry-heading"><h1>New conversation</h1><div class="entry-actions"><button class="btn" id="entry-new-document" type="button">New document</button><button class="btn primary" type="submit">Save</button></div></div><div class="entry-contact"><label>Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label></div><label class="entry-subject">Subject<input name="subject" placeholder="Conversation subject" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="entry-message">Message or call note<textarea name="body" rows="10" placeholder="Write the message…" required>'+esc(conversationEntry?.body||'')+'</textarea></label></form></section>';
++    '<section class="conversation-entry" aria-label="New conversation"><form id="inbox-start-form" class="entry-form"><div class="entry-heading"><h1>New conversation</h1><div class="entry-actions"><button class="btn primary" type="submit">Save</button></div></div><div class="entry-contact"><label>Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label></div><label class="entry-subject">Subject<input name="subject" placeholder="Conversation subject" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="entry-message">Message or call note<textarea name="body" rows="10" placeholder="Write the message…" required>'+esc(conversationEntry?.body||'')+'</textarea></label></form></section>';
+   const active=state.tickets.filter(t=>t.status!=='archived').length;
+   return heading('Conversations','Keep conversations and reply drafts together on this device.','<button class="btn before-control" id="show-archive">'+icon('archive')+'Archived</button>',active+(active===1?' conversation':' conversations'))+
+     banner('Your conversations, all in one place','Save conversations, prepare replies, and keep a record of your work.')+
+@@ -296,7 +300,7 @@
+ }
+ function bindInbox() {
+   const start=$('#inbox-start-form');
+-  if(start){start.addEventListener('input',()=>{conversationEntry=Object.fromEntries(new FormData(start));});start.addEventListener('submit',saveConversation);$('#entry-new-document').addEventListener('click',()=>newNote());return;}
++  if(start){start.addEventListener('input',()=>{conversationEntry=Object.fromEntries(new FormData(start));});start.addEventListener('submit',saveConversation);return;}
+   bindTicketList();
+   $('#new-conversation').addEventListener('click',()=>openConversationForm());
+   $('#inbox-search').addEventListener('input',e=>{
+@@ -352,7 +356,7 @@
+ function editor() {
+   const n=noteById();
+   const linkedConversation=n&&state.tickets.find(t=>t.id===n.conversationId);
+-  const rows=state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+(dirtyNotes.has(note.id)?'Draft':activityTime('document',note.id))+'</small><p>'+esc(noteExcerpt(note.body))+'</p></button>').join('');
++  const rows=state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+(dirtyNotes.has(note.id)?'Draft':activityTime('document',note.id))+'</small><p>'+esc(noteExcerpt(note.body,note.title))+'</p></button>').join('');
+   return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button>'+(linkedConversation?'<button class="btn linked-conversation" id="open-linked-conversation" aria-label="Reply in linked conversation" title="Open linked conversation">'+icon('arrow')+'<span class="linked-desktop-label">Conversation</span><span class="linked-phone-label">Reply</span></button>':'')+'<button class="btn primary" id="save-note"'+(!n||!dirtyNotes.has(n.id)?' disabled':'')+'>'+icon('check')+'<span class="save-label">'+(dirtyNotes.has(n?.id)?'Save':'Saved')+'</span></button><details class="notes-data-menu"><summary aria-label="Document actions" title="Document actions">'+icon('more')+'</summary><div>'+(linkedConversation?'<button type="button" id="unlink-conversation">Unlink conversation</button>':'')+(n?'<button type="button" id="delete-note">Delete document</button>':'')+'</div></details>',state.notes.length+(state.notes.length===1?' note':' notes'))+
+     banner('A home for your ideas','Capture your thoughts, revise your documents, and keep your work together.')+
+     '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents"><div class="notes-list-head"><label class="note-search">'+icon('search')+'<span class="visually-hidden">Search notes</span><input type="search" id="notes-search" placeholder="Search notes" value="'+esc(notesQuery)+'"></label></div>'+rows+'<p class="notes-empty" hidden>No notes found.</p></section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><button class="icon-btn" id="redo-edit" aria-label="Redo edit" title="Redo">'+icon('redo')+'</button><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'<span class="outline-action-label">Outline</span></summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview" tabindex="-1"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Edit':'Preview')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty document-start"><button class="btn" id="empty-new-note"><span class="start-document-plus" aria-hidden="true">+</span>New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
+@@ -380,8 +384,8 @@
+   syncDocumentOutline();
+ }
+ 
+-function noteExcerpt(body) {
+-  const text=body.replace(/^#{1,3} /gm,'').replace(/\s+/g,' ').trim();
++function noteExcerpt(body,title='') {
++  const text=body.split(/\r?\n/).filter(line=>line.replace(/^#{1,6}\s+/,'').trim()!==title.trim()).join(' ').replace(/^#{1,3} /gm,'').replace(/\s+/g,' ').trim();
+   if(text.length<=100)return text;
+   const cut=text.slice(0,100),boundary=cut.lastIndexOf(' ');
+   return cut.slice(0,boundary>65?boundary:100)+'…';
+@@ -564,7 +568,7 @@
+   $('.save-label').textContent=dirty?'Save':'Saved';$('#save-note').disabled=!dirty;
+   $('#word-count').textContent=words(n.body)+' words · Markdown';$('#outline-links').innerHTML=outline(n.body);$('.outline-menu-items').innerHTML=outline(n.body);syncDocumentOutline();bindOutline();
+   if(editorPreview)$('#document-preview').innerHTML=renderMarkdown(n.body);
+-  const row=$('[data-note="'+n.id+'"]');if(row){$('strong',row).textContent=n.title||'Untitled';$('p',row).textContent=noteExcerpt(n.body);$('small',row).textContent=dirty?'Draft':n.time;}
++  const row=$('[data-note="'+n.id+'"]');if(row){$('strong',row).textContent=n.title||'Untitled';$('p',row).textContent=noteExcerpt(n.body,n.title);$('small',row).textContent=dirty?'Draft':n.time;}
+ }
+ function bindOutline() {
+   $$('[data-offset]').forEach(b=>b.onclick=()=>{const area=$('#note-body');const offset=Number(b.dataset.offset);const menu=b.closest('details');if(menu)menu.open=false;const actions=b.closest('.notes-data-menu');if(actions)actions.open=false;if(editorPreview){const target=$('[data-preview-offset="'+offset+'"]');target?.scrollIntoView({block:'start'});target?.focus({preventScroll:true});return;}area.focus({preventScroll:true});area.setSelectionRange(offset,offset);if(mode==='after')scrollDocumentPosition(area,offset);else{const lines=area.value.slice(0,offset).split('\n').length-1;area.scrollTop=lines*parseFloat(getComputedStyle(area).lineHeight);}});
+--- a/docs/demo/evolution.css
++++ b/docs/demo/evolution.css
+@@ -352,3 +352,24 @@
+ body.mode-after.direction-b.design-a.empty-conversations .entry-contact{grid-row:4!important}
+ body.mode-after.direction-b.design-a.empty-conversations .entry-message textarea{height:12rem;min-height:10rem;flex:none}
+ @media(max-width:760px){body.mode-after.direction-b.design-a.empty-conversations .entry-form{padding:12px 8px 20px!important}}
++
++/* Refinement 50: a working page, complete document identities, and unobscured feedback. */
++body.mode-after.direction-b.design-a.empty-conversations .entry-form{max-width:68rem!important;min-height:calc(100dvh - 48px);grid-template-rows:auto auto minmax(18rem,1fr) auto;gap:20px!important}
++body.mode-after.direction-b.design-a.empty-conversations .entry-heading{flex-wrap:nowrap;align-items:center;gap:16px}
++body.mode-after.direction-b.design-a.empty-conversations .entry-heading h1{flex:1;min-width:0;max-width:none}
++body.mode-after.direction-b.design-a.empty-conversations .entry-actions{flex:none;margin:0}
++body.mode-after.direction-b.design-a.empty-conversations .entry-message textarea{height:100%;min-height:18rem;flex:1}
++.mode-after.design-a .note-row strong{display:block;-webkit-line-clamp:unset;overflow:visible;white-space:normal;overflow-wrap:break-word}
++.mode-after.design-a .note-row p{color:#625b50}
++.mode-after.design-a .document-title{max-block-size:min(7lh,30dvh);overflow-y:auto}
++.mode-after .editor-panel>.toast.inline-feedback{position:static;inset:auto;transform:none;align-self:stretch;flex:none;max-width:none;min-width:0;margin:0;border-radius:0;box-shadow:none;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;white-space:normal;font-size:.875rem;line-height:1.5}
++.mode-after .editor-panel>.toast.inline-feedback[hidden]{display:none!important}
++.mode-after .editor-panel>.toast.inline-feedback button{min-height:44px;flex:none}
++@media(max-width:760px){
++ body.mode-after.direction-b.design-a.empty-conversations .conversation-entry{padding:8px 12px!important}
++ body.mode-after.direction-b.design-a.empty-conversations .entry-form{padding:0 8px 16px!important;min-height:0;grid-template-rows:auto auto auto auto;gap:12px!important}
++ body.mode-after.direction-b.design-a.empty-conversations .entry-heading{padding-bottom:10px}
++ body.mode-after.direction-b.design-a.empty-conversations .entry-heading h1{font-size:1.5rem!important;line-height:1.25!important}
++ body.mode-after.direction-b.design-a.empty-conversations .entry-message textarea{height:max(12rem,42dvh);min-height:10rem}
++ .mode-after.design-a .document-title{padding-bottom:10px!important;margin-bottom:12px!important}
++}
+--- a/docs/demo/sw.js
++++ b/docs/demo/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='stillwork-canonical-49-v1';
+-const ASSETS=['./','./index.html','./demo.js?v=156','./evolution.css?v=156','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
++const CACHE='stillwork-canonical-50-v1';
++const ASSETS=['./','./index.html','./demo.js?v=170','./evolution.css?v=170','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}return r}).catch(async()=>{const c=await caches.open(CACHE);return await c.match(e.request)||e.request.mode==='navigate'&&await c.match('./index.html')}));});
+--- a/docs/studies/plain-brief-photography/index.html
++++ b/docs/studies/plain-brief-photography/index.html
+@@ -69,9 +69,9 @@
+ <section id="inquiry-view" class="inquiry section" hidden aria-labelledby="inquiry-title">
+ <div class="inquiry-heading"><a class="inquiry-back" href="#work" aria-label="回作品選輯">←</a><h1 id="inquiry-title" tabindex="-1">拍攝詢問</h1><div class="inquiry-actions"><button type="submit" form="inquiry-form" id="save-draft" class="button secondary" aria-label="儲存草稿" aria-describedby="save-status" title="儲存草稿"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3h1ZM7 3v6h10V3M7 21v-8h10v8"/></svg><span class="save-label">儲存</span></button><button id="open-handoff" class="button primary" type="button" aria-label="寄送詢問">寄送<span class="send-context">詢問</span></button></div><details class="draft-menu" id="draft-menu"><summary aria-label="移轉草稿" title="移轉草稿"><span>移轉</span></summary><div class="draft-tools"><button type="button" id="download-draft" class="text-button">下載草稿 ↓</button><button type="button" id="import-button" class="text-button">匯入草稿 ↑</button><input type="file" id="import-draft" accept=".json,application/json" hidden><p id="export-status" role="status" aria-live="polite" aria-atomic="true"></p><p id="save-status" role="status" aria-live="polite">尚未開始填寫</p></div></details></div>
+ <div class="inquiry-layout"><form id="inquiry-form" autocomplete="on">
+-<fieldset><legend><span>01</span> 想怎麼拍</legend><div class="form-grid"><label>拍攝方案<select name="service" id="service"><option value="">先一起討論</option><option value="portrait">個人人像</option><option value="family">家庭日常</option><option value="brand">個人品牌</option></select></label><label>拍攝人數<input id="people" name="people" type="number" min="1" max="30" inputmode="numeric" placeholder="例如：3"></label><label id="month-field">希望月份<input id="month" name="month" type="month"></label><label id="date-field" hidden>指定日期<input id="date" name="date" type="date"></label><label>時間安排<select name="timing" id="timing"><option value="flexible">時間彈性</option><option value="weekday">平日較方便</option><option value="weekend">週末較方便</option><option value="fixed">指定日期</option></select></label><label class="span-two">拍攝地點<select name="location" id="location"><option value="">想一起討論</option><option value="outdoor">台南街巷／騎樓</option><option value="home">自己的家</option><option value="workplace">工作場域</option><option value="studio">租借攝影棚</option></select></label><label class="span-two">照片用途<input id="purpose" name="purpose" placeholder="例如：紀念一家三口、更新品牌網站" maxlength="200"></label></div></fieldset>
++<fieldset><legend><span>01</span> 想怎麼拍</legend><div class="form-grid"><label>拍攝方案<select name="service" id="service"><option value="">先一起討論</option><option value="portrait">個人人像</option><option value="family">家庭日常</option><option value="brand">個人品牌</option></select></label><label>拍攝人數<input id="people" name="people" type="number" min="1" max="30" inputmode="numeric" placeholder="例如：3"></label><label id="month-field">希望月份<input id="month" name="month" type="month"></label><label id="date-field" hidden>指定日期<input id="date" name="date" type="date"></label><label>時間安排<select name="timing" id="timing"><option value="flexible">時間彈性</option><option value="weekday">平日較方便</option><option value="weekend">週末較方便</option><option value="fixed">指定日期</option></select></label><label class="span-two">拍攝地點<select name="location" id="location"><option value="">想一起討論</option><option value="outdoor">台南街巷／騎樓</option><option value="home">自己的家</option><option value="workplace">工作場域</option><option value="studio">租借攝影棚</option></select></label><label class="span-two">照片用途<textarea id="purpose" name="purpose" rows="2" placeholder="例如：紀念一家三口、更新品牌網站" maxlength="200"></textarea></label></div></fieldset>
+ <fieldset><legend><span>02</span> 想留下的細節</legend><label>拍攝想法與需求<textarea id="notes" name="notes" rows="6" placeholder="喜歡的氛圍、想一起入鏡的人、需要協助的地方……" maxlength="5000"></textarea></label><div id="selected-refs" class="selected-refs"></div></fieldset>
+-<fieldset><legend><span>03</span> 怎麼稱呼你</legend><div class="form-grid"><label>你的名字<input name="name" id="name" autocomplete="name" maxlength="100" placeholder="希望我們怎麼叫你"></label><label>聯絡方式<input name="contact" id="contact" autocomplete="email" maxlength="200" placeholder="Email 或 LINE ID"></label></div></fieldset>
++<fieldset><legend><span>03</span> 怎麼稱呼你</legend><div class="form-grid"><label>你的名字<input name="name" id="name" autocomplete="name" placeholder="希望我們怎麼叫你"></label><label>聯絡方式<input name="contact" id="contact" autocomplete="email" maxlength="200" placeholder="Email 或 LINE ID"></label></div></fieldset>
+ 
+ 
+ </form>
+--- a/docs/studies/plain-brief-photography/app.js
++++ b/docs/studies/plain-brief-photography/app.js
+@@ -10,7 +10,7 @@
+ {id:'portrait-smile',category:'portrait',title:'自己的樣子',description:'讓一個微笑自然發生。光線乾淨，距離剛好，用輕鬆的表情記下現在的你。',mood:'明亮色調 · 自然表情 · 人像',creator:'Michael Dam',source:'https://unsplash.com/photos/closeup-photography-of-woman-smiling-mEZ3PoFGs_k',alt:'綁起深色頭髮的女子穿著珊瑚色上衣，迎著光微笑'},
+ {id:'portrait-sun',category:'portrait',title:'午後，剛剛好',description:'布幕把午後的光變得柔和。讓手與表情自由一點，留下此刻最有生命力的自己。',mood:'自然光 · 自由的姿態 · 人像',creator:'Zura Modebadze',source:'https://www.pexels.com/photo/alluring-woman-in-white-top-5457448/',alt:'穿白色上衣的女子舉起雙手，日光穿過身後的白色布幕'}
+ ];
+-const photoSource=p=>p.image||'assets/'+p.id+'.jpg';
++const photoSource=p=>'../'+(p.image||'assets/'+p.id+'.jpg');
+ const services={portrait:{name:'個人人像',price:4800,minutes:60,images:12,people:'1 人',minPeople:1,maxPeople:1},family:{name:'家庭日常',price:6800,minutes:90,images:20,people:'2–5 人',minPeople:2,maxPeople:5},brand:{name:'個人品牌',price:9800,minutes:120,images:25,people:'1 人',minPeople:1,maxPeople:1}};
+ const categoryNames={portrait:'人像',family:'家庭',brand:'個人品牌'};
+ const timingNames={flexible:'時間彈性',weekday:'平日較方便',weekend:'週末較方便',fixed:'指定日期'};
+@@ -45,10 +45,16 @@
+  if(edited)draft.updatedAt=now;
+  const next={...draft};
+  if(manual)next.savedAt=now;
+- try{localStorage.setItem(KEY,JSON.stringify(next));draft=next;dirty=false;const recovered=storageError;storageError=false;if(!quiet||recovered)setSaveStatus(manual?'詢問草稿已保存':'草稿已自動保存');return true;}
++ try{localStorage.setItem(KEY,JSON.stringify(next));draft=next;dirty=false;const recovered=storageError;storageError=false;if(!quiet||recovered)setSaveStatus(manual?'詢問草稿已保存':'草稿已自動保存');else updateSaveButton();return true;}
+  catch(e){dirty=true;storageError=true;setSaveStatus();return false;}
+ }
++function updateSaveButton(){
++ const saved=!dirty&&!storageError&&!!draft.updatedAt,button=$('save-draft');
++ button.querySelector('.save-label').textContent=saved?'已存':'儲存';
++ button.title=saved?'已保存 · '+timeString(draft.updatedAt)+'；再次儲存':'儲存草稿';
++}
+ function setSaveStatus(message){
++ updateSaveButton();
+  const status=$('save-status');
+  status.classList.toggle('error',storageError);
+  if(storageError)status.textContent='瀏覽器儲存失敗。內容仍保留，可重試儲存或下載草稿。';
+@@ -186,13 +192,17 @@
+ form.addEventListener('compositionstart',()=>composing=true);form.addEventListener('compositionend',()=>composing=false);
+ form.addEventListener('keydown',e=>{if(e.key==='Enter'&&(composing||e.isComposing))e.preventDefault();});
+ form.addEventListener('submit',event=>{event.preventDefault();if(composing)return;const edited=fields.some(k=>draft[k]!==$(k).value);fields.forEach(k=>draft[k]=$(k).value);const saved=save({manual:true,edited});renderSummary();toast(saved?'詢問草稿已保存':'儲存失敗，可在移轉草稿下載完整內容。');});
++function archiveFilename(extension){
++ const parts=[draft.name,draft.purpose].map((value,index)=>Array.from(value.trim().replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-')).slice(0,index?32:24).join('')).filter(Boolean);
++ return 'manri-'+(parts.join('—')||'inquiry')+'-'+(draft.date||draft.month||new Date().toISOString().slice(0,10))+'.'+extension;
++}
+ function draftFeedback(message,error=false){
+  const status=$('export-status');status.textContent=message;status.classList.toggle('error',error);
+  $('draft-menu').open=true;
+  return status;
+ }
+ $('download-draft').addEventListener('click',()=>{
+- const ok=save({edited:false});const content=JSON.stringify(draft,null,2);const blob=new Blob([content],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='manri-inquiry-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
++ const ok=save({edited:false});const content=JSON.stringify(draft,null,2);const blob=new Blob([content],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=archiveFilename('json');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  draftFeedback(ok?'已下載草稿，可在另一個裝置匯入。':'已下載目前的草稿；瀏覽器儲存失敗，下載檔保留全部內容。',!ok);
+ });
+ $('import-draft').addEventListener('change',async event=>{
+@@ -253,7 +263,7 @@
+  handoffStatus('完整郵件草稿已準備，並已要求瀏覽器開啟郵件程式。請在郵件程式確認後送出。');
+ });
+ $('download-email').addEventListener('click',()=>{
+- downloadFile(emailDraft(),'message/rfc822','manri-inquiry.eml');
++ downloadFile(emailDraft(),'message/rfc822',archiveFilename('eml'));
+  handoffStatus('已下載完整郵件草稿，內含詢問文字與原生 JSON 附件。可用郵件程式開啟後送出。');
+ });
+ $('share-inquiry').addEventListener('click',async()=>{
+@@ -288,7 +298,7 @@
+ });
+ 
+ document.querySelector('.text-preview').addEventListener('toggle',()=>{$('inquiry-text').value=inquiryText();});
+-$('download-text').addEventListener('click',()=>downloadFile(inquiryText(),'text/plain;charset=utf-8','manri-inquiry.txt'));
++$('download-text').addEventListener('click',()=>downloadFile(inquiryText(),'text/plain;charset=utf-8',archiveFilename('txt')));
+ function route(){
+  const isInquiry=location.hash==='#inquiry';document.body.classList.toggle('is-inquiry',isInquiry);$('home-view').hidden=isInquiry;$('inquiry-view').hidden=!isInquiry;
+  $('toast').hidden=true;
+--- a/docs/studies/plain-brief-photography/evolution.css
++++ b/docs/studies/plain-brief-photography/evolution.css
+@@ -181,3 +181,13 @@
+  .hero .hero-copy{gap:12px}
+  .hero-description{font-size:.9375rem;line-height:1.6}
+ }
++
++/* Refinement 16: long native fields keep the remaining inquiry in reach. */
++#purpose{field-sizing:content;min-height:3.4em;max-height:8em;height:auto;overflow-y:auto;resize:vertical}
++#notes,#inquiry-text{field-sizing:fixed;min-height:min(12rem,40dvh);height:min(28rem,60dvh);max-height:none;overflow-y:auto;resize:vertical}
++@media(max-width:600px){
++ .hero{gap:10px;padding-bottom:20px}
++ .hero .hero-photo img{aspect-ratio:2.3;object-position:20% 50%}
++ .hero-description{margin:0}
++ .works.section{padding-top:36px}
++}
+--- a/docs/studies/plain-brief-photography/sw.js
++++ b/docs/studies/plain-brief-photography/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='manri-canonical-15-v1';
++const CACHE='manri-canonical-16-v1';
+ const FILES=["owner-config.js", "./", "index.html", "credits.html", "app.js?v=156", "offline.js", "evolution.css?v=156", "style.css?v=refinement6b", "assets/tainan-alley.jpg", "assets/tainan-shennong.jpg", "assets/ATTRIBUTION.json", "assets/TAINAN-SOURCES.json", "assets/favicon.svg", "assets/portrait-sun.jpg", "assets/portrait-smile.jpg", "assets/family-breakfast.jpg", "assets/family-kitchen.jpg", "assets/brand-hands.jpg", "assets/brand-studio.jpg", "assets/noto-serif-tc-display.woff2", "assets/cormorant-normal.woff2", "assets/cormorant-italic.woff2", "assets/OFL-NotoSerifTC.txt", "assets/OFL-CormorantGaramond.txt"];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));

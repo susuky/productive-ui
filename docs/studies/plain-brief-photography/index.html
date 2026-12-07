@@ -6,7 +6,7 @@
 <title>慢日攝影網站範例 — Productive UI</title>
 <meta name="description" content="由 Productive UI 製作的可操作攝影網站範例：瀏覽拍攝方向、比較完整方案、選擇參考照片，編輯、保存並交付拍攝詢問。">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=refinement6b"><script src="owner-config.js" defer></script><script src="app.js?v=156" defer></script><script src="offline.js" defer></script>
+<link rel="stylesheet" href="style.css?v=refinement6b"><script src="owner-config.js" defer></script><script src="app.js?v=182" defer></script><script src="offline.js" defer></script>
 
 <link rel="canonical" href="https://susuky.github.io/productive-ui/studies/plain-brief-photography/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://susuky.github.io/productive-ui/assets/social.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://susuky.github.io/productive-ui/studies/plain-brief-photography/#example", "name": "慢日攝影網站範例 — Productive UI", "description": "由 Productive UI 製作的可操作攝影網站範例：瀏覽拍攝方向、比較完整方案、選擇參考照片，編輯、保存並交付拍攝詢問。", "url": "https://susuky.github.io/productive-ui/studies/plain-brief-photography/", "isPartOf": {"@type": "WebSite", "name": "Productive UI", "url": "https://susuky.github.io/productive-ui/"}}</script>
 
-<link rel="stylesheet" href="evolution.css?v=156">
+<link rel="stylesheet" href="evolution.css?v=182">
 </head>
 <body>
 <a class="skip-link" href="#main">跳至內容</a>
@@ -42,7 +42,7 @@
 </section>
 
 <section class="section works" id="work" aria-labelledby="work-title">
-<div class="section-heading"><div><p class="eyebrow">01 / SELECTED MOMENTS</p><h2 id="work-title">你喜歡的樣子，<br class="desktop-break">從這裡開始。</h2></div><p class="section-intro">看看光線、表情，還有相處的距離。<br>把喜歡的照片，留進你的詢問裡。</p></div>
+<div class="section-heading"><h2 id="work-title">你喜歡的樣子。</h2></div>
 <div class="gallery-toolbar"><div class="filters" role="group" aria-label="作品分類"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="portrait" aria-pressed="false">人像</button><button type="button" data-filter="family" aria-pressed="false">家庭</button><button type="button" data-filter="brand" aria-pressed="false">個人品牌</button><button type="button" data-filter="saved" aria-pressed="false">已收藏 <span id="saved-count">0</span></button></div></div>
 <div class="gallery" id="gallery"></div>
 <div class="empty-gallery" id="empty-gallery" hidden><h3>先收下一張，心裡的畫面。</h3><p>打開作品後點「收藏」，就能帶進詢問草稿。</p><button type="button" class="button secondary" id="show-all">瀏覽全部作品 <span aria-hidden="true">↗</span></button></div>
@@ -69,9 +69,9 @@
 <section id="inquiry-view" class="inquiry section" hidden aria-labelledby="inquiry-title">
 <div class="inquiry-heading"><a class="inquiry-back" href="#work" aria-label="回作品選輯">←</a><h1 id="inquiry-title" tabindex="-1">拍攝詢問</h1><div class="inquiry-actions"><button type="submit" form="inquiry-form" id="save-draft" class="button secondary" aria-label="儲存草稿" aria-describedby="save-status" title="儲存草稿"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3h1ZM7 3v6h10V3M7 21v-8h10v8"/></svg><span class="save-label">儲存</span></button><button id="open-handoff" class="button primary" type="button" aria-label="寄送詢問">寄送<span class="send-context">詢問</span></button></div><details class="draft-menu" id="draft-menu"><summary aria-label="移轉草稿" title="移轉草稿"><span>移轉</span></summary><div class="draft-tools"><button type="button" id="download-draft" class="text-button">下載草稿 ↓</button><button type="button" id="import-button" class="text-button">匯入草稿 ↑</button><input type="file" id="import-draft" accept=".json,application/json" hidden><p id="export-status" role="status" aria-live="polite" aria-atomic="true"></p><p id="save-status" role="status" aria-live="polite">尚未開始填寫</p></div></details></div>
 <div class="inquiry-layout"><form id="inquiry-form" autocomplete="on">
-<fieldset><legend><span>01</span> 想怎麼拍</legend><div class="form-grid"><label>拍攝方案<select name="service" id="service"><option value="">先一起討論</option><option value="portrait">個人人像</option><option value="family">家庭日常</option><option value="brand">個人品牌</option></select></label><label>拍攝人數<input id="people" name="people" type="number" min="1" max="30" inputmode="numeric" placeholder="例如：3"></label><label id="month-field">希望月份<input id="month" name="month" type="month"></label><label id="date-field" hidden>指定日期<input id="date" name="date" type="date"></label><label>時間安排<select name="timing" id="timing"><option value="flexible">時間彈性</option><option value="weekday">平日較方便</option><option value="weekend">週末較方便</option><option value="fixed">指定日期</option></select></label><label class="span-two">拍攝地點<select name="location" id="location"><option value="">想一起討論</option><option value="outdoor">台南街巷／騎樓</option><option value="home">自己的家</option><option value="workplace">工作場域</option><option value="studio">租借攝影棚</option></select></label><label class="span-two">照片用途<input id="purpose" name="purpose" placeholder="例如：紀念一家三口、更新品牌網站" maxlength="200"></label></div></fieldset>
-<fieldset><legend><span>02</span> 想留下的細節</legend><label>拍攝想法與需求<textarea id="notes" name="notes" rows="6" placeholder="喜歡的氛圍、想一起入鏡的人、需要協助的地方……" maxlength="5000"></textarea></label><div id="selected-refs" class="selected-refs"></div></fieldset>
-<fieldset><legend><span>03</span> 怎麼稱呼你</legend><div class="form-grid"><label>你的名字<input name="name" id="name" autocomplete="name" maxlength="100" placeholder="希望我們怎麼叫你"></label><label>聯絡方式<input name="contact" id="contact" autocomplete="email" maxlength="200" placeholder="Email 或 LINE ID"></label></div></fieldset>
+<fieldset><legend><span>01</span> 想怎麼拍</legend><div class="form-grid"><label>拍攝方案<select name="service" id="service"><option value="">先一起討論</option><option value="portrait">個人人像</option><option value="family">家庭日常</option><option value="brand">個人品牌</option></select></label><label>拍攝人數<input id="people" name="people" type="number" min="1" max="30" inputmode="numeric" placeholder="例如：3"></label><label id="month-field">希望月份<input id="month" name="month" type="month"></label><label id="date-field" hidden>指定日期<input id="date" name="date" type="date"></label><label>時間安排<select name="timing" id="timing"><option value="flexible">時間彈性</option><option value="weekday">平日較方便</option><option value="weekend">週末較方便</option><option value="fixed">指定日期</option></select></label><label class="span-two">拍攝地點<select name="location" id="location"><option value="">想一起討論</option><option value="outdoor">台南街巷／騎樓</option><option value="home">自己的家</option><option value="workplace">工作場域</option><option value="studio">租借攝影棚</option></select></label><label class="span-two">照片用途<textarea id="purpose" name="purpose" rows="2" placeholder="例如：紀念一家三口、更新品牌網站"></textarea></label></div></fieldset>
+<fieldset><legend><span>02</span> 想留下的細節</legend><label>拍攝想法與需求<textarea id="notes" name="notes" rows="6" placeholder="喜歡的氛圍、想一起入鏡的人、需要協助的地方……"></textarea></label><div id="selected-refs" class="selected-refs"></div></fieldset>
+<fieldset><legend><span>03</span> 怎麼稱呼你</legend><div class="form-grid"><label>你的名字<input name="name" id="name" autocomplete="name" placeholder="希望我們怎麼叫你"></label><label>聯絡方式<input name="contact" id="contact" autocomplete="email" placeholder="Email 或 LINE ID"></label></div></fieldset>
 
 
 </form>

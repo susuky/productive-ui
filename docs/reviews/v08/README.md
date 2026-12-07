@@ -1,6 +1,34 @@
 # v0.8 review and iteration record
 
-## Current actual products, sealed149/159/151 reviews and integrated153/155/156
+## Current integrated entries and sealed 161 / 169 / 180 judgments
+
+| Current entry | Implemented and verified result | Original record |
+| --- | --- | --- |
+| Training Atlas 171 | At 320×568 with true 2× text, the first input moves from y478.375 to y361.5625, gaining 116.8125 px. At 390×480 and 2× it moves from y395.171875 to y317.171875. Native numeric input, Undo/Redo, one Save/Reload and fresh restoration preserve all 98 records and both original attachments. | [Deployment and complete native verification](release-checks/integration-171/final-report.md) · [Five latest matched pairs](../../cases/products/training-atlas/v08/iteration-171/README.md) |
+| Kanso 165, integrated in 168 | The deployed build transfers the complete 204-character unfinished capture, notebook destination and 14,259-byte PNG through native ZIP export, blank-profile import and re-export. | [Actual integration, deployment and transfer](release-checks/integration-168/README.md) · [Latest matched pair](../../cases/products/kanso/v08/iteration-165/README.md) |
+| Stillwork 51 / 頁邊 14 / MANRI 18 | Current public entries. MANRI 18 removes three arbitrary text limits; the complete 13,422-character pending notes pass native input, Undo/Redo, Save/Reload, JSON/TXT/EML and fresh import. | [51/14 integration and portable package](release-checks/integration-181/README.md) · [18 minimal source and complete long-writing proof](ordinary-evolution-182/report.md) |
+
+The six-product catalogue contains **469 matched pairs**: five new Atlas 171 pairs and one Kanso 165 pair, with all 463 earlier pairs retained. The **568,592-byte Book 14 offline ZIP** passes first offline file navigation, whole-Chrome close/reopen and complete saved-plus-pending restoration in a blank profile. [Package and native evidence](release-checks/integration-181/README.md).
+
+### Latest sealed judgments and exact inputs
+
+| Operated input / review | Original score | Daily-use and world-class judgment |
+| --- | ---: | --- |
+| [Atlas 153 / cold 161](atlas-cold-161/phase1-report.md) | 86/100 | Strong normal-text use; material enlarged-text friction. World-class No. |
+| [Kanso 168 (165 source) / cold 169](kanso-cold-169/phase1-sealed.md) | 90/100 | Daily No; world-class No. |
+| [Stillwork 51 / cold 180](ordinary-cold-180/phase1-report.md) | 90/100 | Measured text/conversation journey Pass; world-class No. |
+| [頁邊 14 / cold 180](ordinary-cold-180/phase1-report.md) | 87/100 | Daily judgment withheld; world-class No. |
+| [MANRI 17 / cold 180](ordinary-cold-180/phase1-report.md) | 86/100 | Long-writing daily journey Fail; world-class No. |
+
+All three products pass cold 180's first-glance gate. Stillwork retains complete long writing, saved/pending states, conversation relationships and orderly cold-offline edits. Bookshop loses a pending description after an abrupt harness termination; the controlled whole-browser close/reopen passes, with the original incident and withheld daily judgment retained. MANRI 17 admits 5,000 of the 7,127 original notes characters and 200 of 201 purpose characters. None of the three offers a native upload path for that review's original PNG workload. [Full 180 report](ordinary-cold-180/phase1-report.md) · [Preregistered 180 rubric](ordinary-cold-180/preregistration.md).
+
+Earlier [cold 172](ordinary-cold-172/report-phase1.md) seals **97.5 / 97 / 98.5** for **Stillwork 50 / Book 13 / MANRI 16**, all passing its own world-class rule. Its [original rubric](ordinary-cold-172/rubric-pre-ui.md), workload and every deduction remain separate. MANRI 18 has the subsequent [182 native long-input correction](ordinary-evolution-182/report.md) and no new independent score.
+
+Kanso 169's main blocker is an empty-target page link inserted by native Select All then Backspace, retained after rewriting, Save and Reload. Its complete data chain earns 22/22; the daily decision follows its writing gate. Later 177 work is unfinished. Atlas 176's task is archived and its overall review remains **UNSEALED** on the earlier `index-B1pGGHqu.js` candidate; deployed 171 uses `index-Cbyd7Id6.js`. The [171 deployment record](release-checks/integration-171/final-report.md) preserves the final source and native verification.
+
+The current Atlas entry is `/assets/index-Cbyd7Id6.js` and Kanso is `/assets/index-BYX-kRhS.js`. Atlas 176 operated the earlier `/assets/index-B1pGGHqu.js` candidate; its archived overall review is UNSEALED. Kanso 177 is unfinished. Existing sealed scores retain their original inputs.
+
+## Earlier actual products, sealed149/159/151 reviews and integrated153/155/156
 
 | Exact independently operated input | Original score | Daily adoption | World-class under its own rubric |
 | --- | ---: | --- | --- |
@@ -20,7 +48,7 @@ Earlier Kanso150 authors18 full notes in nine notebooks plus Inbox, three levels
 
 The catalogue now contains463 paired views. All455 preceding pairs retain their full original objects and files; four actual Atlas139→153 pairs and four actual Kanso140→155 pairs use the same complete original workloads. [Atlas integration157](release-checks/integration-157/README.md) preserves the measured short-phone2× header regression. [Kanso integration158](release-checks/integration-158/README.md) preserves the initial cramped merged header and its tested correction. Builder native results and later independent judgments retain separate attribution.
 
-[Ordinary integration163](release-checks/integration-163/README.md) supplies current Stillwork49, bookshop12 and MANRI15. Its567,128-byte bookshop package passes file-first offline use, a whole-browser restart and full native restoration. Fresh161 and162 are independently operating Atlas153 and these ordinary successors. [Skill160](skill-improvement-160/README.md) carries the observed actual-click Undo/Redo, Save and stable-editor lessons into the existing interaction and frontend guidance.
+[Ordinary integration163](release-checks/integration-163/README.md) supplied the Stillwork49, bookshop12 and MANRI15 entries at that stage. Its567,128-byte bookshop package passes file-first offline use, a whole-browser restart and full native restoration. At that stage, fresh161 and162 were independently operating Atlas153 and those ordinary successors. [Skill160](skill-improvement-160/README.md) carries the observed actual-click Undo/Redo, Save and stable-editor lessons into the existing interaction and frontend guidance.
 
 [Skill148](skill-evolution-148/README.md) adds the observed offline-completeness, source-data and working-space lessons to existing guidance. [Skill152](skill-evolution-152/README.md) adds optional Hallmark-curated subject search to the existing photo workflow, with current Commons attribution, one real acquired image, full provenance retention and offline desktop/phone crop observations. The original weaker search matches and crop correction remain visible.
 

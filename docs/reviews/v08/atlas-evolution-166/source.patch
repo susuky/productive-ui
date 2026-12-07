@@ -1,0 +1,27 @@
+--- before/apps/web/src/components/TrainingDate.tsx
++++ candidate/apps/web/src/components/TrainingDate.tsx
+@@ -2,5 +2,5 @@
+ import { getPreferences } from '../lib/preferences.ts';
+ export function TrainingDate({ date, className = '' }: { date: string; className?: string }) {
+  const value = new Date(date + 'T12:00Z'), locale = getPreferences().locale;
+- return <time className={'training-date ' + className} dateTime={date} aria-label={new Intl.DateTimeFormat(locale, { dateStyle:'full', timeZone:'UTC' }).format(value)}><strong>{date.slice(8)}</strong><span><span>{new Intl.DateTimeFormat(locale, { month:'long', year:'numeric', timeZone:'UTC' }).format(value)}</span><span>{new Intl.DateTimeFormat(locale, { weekday:'long', timeZone:'UTC' }).format(value)}</span></span></time>;
++ return <time className={'training-date ' + className} dateTime={date} aria-label={new Intl.DateTimeFormat(locale, { dateStyle:'full', timeZone:'UTC' }).format(value)}><span className="training-date-compact">{new Intl.DateTimeFormat(locale, { year:'numeric', month:'2-digit', day:'2-digit', timeZone:'UTC' }).format(value)}</span><strong>{date.slice(8)}</strong><span className="training-date-long"><span>{new Intl.DateTimeFormat(locale, { month:'long', year:'numeric', timeZone:'UTC' }).format(value)}</span><span>{new Intl.DateTimeFormat(locale, { weekday:'long', timeZone:'UTC' }).format(value)}</span></span></time>;
+ }
+--- before/apps/web/src/components/TrainingComposition.css
++++ candidate/apps/web/src/components/TrainingComposition.css
+@@ -155,3 +155,15 @@
+  .today-overview.is-first-day .today-tool-label {display:none}
+  .today-overview.is-first-day .today-device-action {inline-size:44px;padding:0}
+ }
++
++
++/* During phone recording, keep the full date and actions in the existing row. */
++.training-date>.training-date-compact {display:none}
++@media(max-width:760px) {
++ .workout-session-header>.training-date {align-self:center;gap:0}
++ .workout-session-header>.training-date>strong,
++ .workout-session-header>.training-date>.training-date-long {display:none}
++ .workout-session-header>.training-date>.training-date-compact {
++  display:block;font-size:.8125rem;line-height:1.5;white-space:nowrap;color:var(--muted)
++ }
++}
