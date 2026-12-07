@@ -62,7 +62,7 @@ function toast(message){
  toastTimer=setTimeout(()=>$('toast').hidden=true,2600);
 }
 function filteredPhotos(){
- if(filter==='saved')return photos.filter(p=>draft.references.includes(p.id));
+ if(filter==='saved')return draft.references.map(id=>photos.find(p=>p.id===id)).filter(Boolean);
  return photos.filter(p=>filter==='all'||p.category===filter);
 }
 function createCard(p){

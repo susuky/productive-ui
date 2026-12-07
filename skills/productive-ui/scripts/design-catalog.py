@@ -94,11 +94,44 @@ def plain_metadata(value):
     return " ".join(" ".join(parser.parts).split())
 
 
+def hallmark_selection(query, limit):
+    """Rank the public curated metadata, then resolve selected files at Commons."""
+    metadata_url = "https://raw.githubusercontent.com/Nutlope/hallmark/main/skills/hallmark/scripts/photos.json"
+    request = urllib.request.Request(metadata_url, headers={
+        "User-Agent": "ProductiveUI-MediaBot/0.8 (+https://github.com/susuky/productive-ui)"
+    })
+    with urllib.request.urlopen(request, timeout=45) as response:
+        data = json.load(response)
+    terms = words(query)
+    ranked = []
+    for photo in data["photos"]:
+        subject = " ".join([photo["subject"], photo["id"], *photo.get("tags", []),
+                            *(str(photo.get(key, "")) for key in ("cat", "tone", "temp", "people"))])
+        found = terms & words(subject)
+        if found:
+            ranked.append((len(found), photo.get("q", 0), photo["id"], photo, sorted(found)))
+    ranked.sort(key=lambda row: (-row[0], -row[1], row[2]))
+    if ranked:
+        ranked = [row for row in ranked if row[0] == ranked[0][0]]
+    selected = [{"metadata": row[3], "matched_terms": row[4]} for row in ranked[:limit]]
+    collection = {
+        "id": "hallmark", "name": "Hallmark curated Commons photographs",
+        "repository": "https://github.com/Nutlope/hallmark", "metadata_url": metadata_url,
+        "built": data.get("built"), "available_records": len(data["photos"]),
+        "metadata_license": "MIT",
+        "metadata_license_url": "https://github.com/Nutlope/hallmark/blob/main/LICENSE",
+        "metadata_license_notice": (ROOT / "data" / "HALLMARK-MIT-LICENSE.txt").read_text(),
+        "selection": "Keep the strongest actual query-term coverage, then rank the curator's original q label and filename. Image rights come from each current Commons record."
+    }
+    return collection, selected
+
+
 def photos(args):
     """Find specific photographic subjects with the provider's original attribution."""
     query = " ".join(args.query)
     if not 1 <= args.limit <= 50:
         raise ValueError("Commons supports 1 to 50 results per request.")
+    collection, selected = hallmark_selection(query, args.limit) if args.collection == "hallmark" else (None, [])
     params = {
         "action": "query", "format": "json", "formatversion": 2,
         "generator": "search", "gsrsearch": query + " filetype:bitmap",
@@ -106,16 +139,32 @@ def photos(args):
         "iiprop": "url|size|mime|thumbmime|extmetadata", "iiurlwidth": args.width,
         "iiextmetadatafilter": "Artist|Credit|Attribution|LicenseShortName|LicenseUrl|UsageTerms|AttributionRequired|Restrictions|ImageDescription"
     }
+    if collection:
+        for key in ("generator", "gsrsearch", "gsrnamespace", "gsrlimit"):
+            params.pop(key)
+        params.update({"titles": "|".join("File:" + row["metadata"]["id"] for row in selected), "redirects": 1})
     url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params)
-    request = urllib.request.Request(url, headers={
-        "User-Agent": "ProductiveUI-MediaBot/0.8 (+https://github.com/susuky/productive-ui)"
-    })
-    with urllib.request.urlopen(request, timeout=45) as response:
-        data = json.load(response)
+    if collection and not selected:
+        data = {"query": {"pages": []}}
+        url = collection["metadata_url"]
+    else:
+        request = urllib.request.Request(url, headers={
+            "User-Agent": "ProductiveUI-MediaBot/0.8 (+https://github.com/susuky/productive-ui)"
+        })
+        with urllib.request.urlopen(request, timeout=45) as response:
+            data = json.load(response)
     if "error" in data:
         raise ValueError(data["error"].get("info", str(data["error"])))
+    curated = {"File:" + row["metadata"]["id"]: {**row, "rank": index}
+               for index, row in enumerate(selected)}
+    for group in ("normalized", "redirects"):
+        for mapping in data.get("query", {}).get(group, []):
+            if mapping["from"] in curated:
+                curated[mapping["to"]] = curated.pop(mapping["from"])
     results = []
-    for page in sorted(data.get("query", {}).get("pages", []), key=lambda item: item.get("index", 0)):
+    resolved_titles = set()
+    for page in sorted(data.get("query", {}).get("pages", []),
+                       key=lambda item: curated.get(item["title"], {}).get("rank", item.get("index", 0))):
         if not page.get("imageinfo"):
             continue
         info = page["imageinfo"][0]
@@ -148,6 +197,12 @@ def photos(args):
             "provider": "Wikimedia Commons", "provider_page_id": page["pageid"],
             "provider_metadata": metadata
         }
+        if collection:
+            choice = curated[page["title"]]
+            record["curation"] = {"collection": collection, "metadata": choice["metadata"]}
+            record["matched_terms"] = choice["matched_terms"]
+            record["unmatched_terms"] = sorted(words(query) - set(choice["matched_terms"]))
+            resolved_titles.add(page["title"])
         record["missing_provenance"] = [key for key in ("creator", "license", "license_url") if not record[key]]
         results.append(record)
     result = {
@@ -155,6 +210,11 @@ def photos(args):
         "retrieved_at": datetime.now(timezone.utc).isoformat(), "results": results,
         "next_action": "Inspect the original source, license and image. Choose a subject and crop that fit the product; acquire the selected ID into its local brand directory."
     }
+    if collection:
+        result["collection"] = collection
+        matched = set().union(*(set(item["matched_terms"]) for item in results)) if results else set()
+        result["unmatched_terms"] = sorted(words(query) - matched)
+        result["unresolved_collection_titles"] = [title for title in curated if title not in resolved_titles]
     rendered = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
     if args.out:
         output = Path(args.out)
@@ -281,6 +341,8 @@ def main():
     acquire_parser.add_argument("--id", help="Selected ID from a saved photos result; omit for one authored asset record.")
     photo_parser = commands.add_parser("photos", help="Search Commons for the actual photographic subject and its attribution.")
     photo_parser.add_argument("query", nargs="+")
+    photo_parser.add_argument("--collection", choices=["commons", "hallmark"], default="commons",
+                              help="Search Commons directly or Hallmark curated metadata with current Commons provenance.")
     photo_parser.add_argument("--limit", type=int, default=6)
     photo_parser.add_argument("--width", type=int, default=1600, help="Requested provider thumbnail width.")
     photo_parser.add_argument("--out", help="Save results for acquire --record ... --id ...")

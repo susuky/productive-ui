@@ -1,0 +1,326 @@
+--- a/apps/web/src/App.tsx
++++ b/apps/web/src/App.tsx
+@@ -738,6 +738,10 @@
+                 client.lastResult = { ...client.lastResult, state, pending: pending.length + attachments.pending, conflicts: conflicts.length, retryable: state !== 'auth' && state !== 'conflict' && attachments.retryable };
+                 // lastSuccessfulAt belongs to record sync; the app indicator also waits for media.
+                 this.mediaPending = attachments.pending;
++                if (complete && !nativeBridge()) {
++                    const { finishOfflineBackupSync } = await import('./lib/offline-backup.ts');
++                    if (current()) await finishOfflineBackupSync({ repo, api: this.api, user: this.state.user }, current).catch(() => {});
++                }
+                 this.setState(previous => ({ pending: pending.length + attachments.pending, status: state === 'auth' ? '需重新登入' : state === 'conflict' ? '有衝突' : state === 'failed' ? attachments.retryable ? '同步待重試' : '同步失敗 · 需要處理' : complete ? '已同步' : '待同步', reauthRequired: previous.reauthRequired || attachments.auth }));
+                 return current() && complete;
+             } catch (error: any) {
+--- a/apps/web/src/lib/api.ts
++++ b/apps/web/src/lib/api.ts
+@@ -22,6 +22,34 @@
+     base = '';
+     accountId = '';
+     onAccountDeleted?: (userId: string) => Promise<void>;
++    private backupSources = new Map<string, number>();
++    private backupEchoes = new Map<string, Set<string>>();
++    backupSourceVersion(owner: string) { return this.backupSources.get(owner) || 0; }
++    private observeBackupSources(owner: string, path: string, method: string, data: any) {
++        if (!owner || path === '/v1/account/status') return;
++        const rowKey = (row: any) => row && row.kind + ':' + row.id + ':' + row.revision;
++        let echoes = this.backupEchoes.get(owner);
++        if (!echoes) { echoes = new Set(); this.backupEchoes.set(owner, echoes); }
++        if (path === '/v1/sync/push') {
++            for (const receipt of data.receipts || []) if (receipt.status === 'applied' && receipt.row) echoes.add(rowKey(receipt.row));
++            return;
++        }
++        let changed = false;
++        if (path.startsWith('/v1/sync/pull?')) {
++            changed = (data.changes || []).some((change: any) => !echoes!.has(rowKey(change.row)));
++            for (const change of data.changes || []) echoes.delete(rowKey(change.row));
++            if (!data.hasMore) echoes.clear();
++        } else if (path.startsWith('/v1/sync/snapshot')) changed = true;
++        else if (!['GET', 'HEAD'].includes(method.toUpperCase()) && !path.startsWith('/v1/sync/') && !path.startsWith('/v1/auth/')) {
++            if (path.startsWith('/v1/backups') && !path.includes('/restore')) return;
++            if (path.startsWith('/v1/exports') && !path.includes('/restore')) return;
++            if (path.startsWith('/v1/imports') && !path.endsWith('/commit')) return;
++            if (path.startsWith('/v1/media/') && !path.endsWith('/complete')) return;
++            changed = true;
++        }
++        if (changed) this.backupSources.set(owner, this.backupSourceVersion(owner) + 1);
++    }
++
+     private async failure(response: Response, data: any, owner: string, current = () => true): Promise<never> {
+         data = data && typeof data === 'object' ? data : {};
+         const error: any = new Error(data.message || data.error || '請求失敗');
+@@ -54,6 +82,7 @@
+                     if (r.ok) throw new Error(data.message);
+                 }
+                 if (!r.ok) return await this.failure(r, data, owner);
++                if (owner === this.accountId) this.observeBackupSources(owner, path, method, data);
+                 return data;
+             } catch (error) {
+                 if (timedOut && !options.signal?.aborted) throw Object.assign(Error('連線逾時，請稍後重試。'), { code: 'API_TIMEOUT', status: 408, retryable: true });
+--- /dev/null
++++ b/apps/web/src/lib/offline-backup.ts
+@@ -0,0 +1,167 @@
++import { BACKUP_CHUNK_BYTES, readBackupFileHeader, readBackupFileChunks, writeBackupEntry, writeBackupFile, type BackupEntry, type BackupManifest } from '../../../../packages/domain/backup-manifest.ts';
++import { id, KINDS, type RecordRow } from '../../../../packages/domain/types.ts';
++import type { UIContext } from './context.ts';
++import { nativeBridge } from './api.ts';
++import { localMediaBlob } from './media.ts';
++import { stageDriveFile } from './google-drive-bundle.ts';
++
++type BackupContext = Pick<UIContext, 'repo' | 'api' | 'user'>;
++type CachedBundle = { file: Blob; cursor: unknown; privacyGeneration: number };
++const cacheKey = 'offline-native-backup';
++const preparations = new WeakMap<object, Promise<void>>();
++const scheduled = new WeakMap<object, ReturnType<typeof setTimeout>>();
++const preparedSources = new WeakMap<object, number>();
++export async function finishOfflineBackupSync(ctx: BackupContext, current: () => boolean) {
++    const [cached, cursor, generation] = await Promise.all([
++        ctx.repo.meta<CachedBundle>(cacheKey), ctx.repo.meta('cursor'), ctx.repo.meta<number>('privacyGeneration'),
++    ]);
++    if (!current()) return;
++    if (cached?.file && cached.privacyGeneration === (generation || 0) && ctx.api.backupSourceVersion(ctx.user.id) === (preparedSources.get(ctx.repo) || 0)) {
++        if (cached.cursor !== cursor) await ctx.repo.meta(cacheKey, { ...cached, cursor }, generation || 0);
++        return;
++    }
++    clearTimeout(scheduled.get(ctx.repo));
++    scheduled.set(ctx.repo, setTimeout(() => {
++        scheduled.delete(ctx.repo);
++        if (current()) void prepareOfflineBackup(ctx, current).catch(() => {});
++    }, 2500));
++}
++const active = (current: () => boolean, signal?: AbortSignal) => {
++    if (!current() || signal?.aborted) throw new DOMException('Aborted', 'AbortError');
++};
++
++/** Keep the native server snapshot: source/import frames are not part of record sync. */
++export async function prepareOfflineBackup(ctx: BackupContext, current: () => boolean): Promise<void> {
++    if (nativeBridge() || !navigator.onLine || !current()) return;
++    const running = preparations.get(ctx.repo);
++    if (running) { await running; if (current()) return prepareOfflineBackup(ctx, current); return; }
++    const work = (async () => {
++        const [cursor, privacyGeneration, cached] = await Promise.all([
++            ctx.repo.meta('cursor'), ctx.repo.meta<number>('privacyGeneration'), ctx.repo.meta<CachedBundle>(cacheKey),
++        ]);
++        active(current);
++        const generation = privacyGeneration || 0, sourceVersion = ctx.api.backupSourceVersion(ctx.user.id);
++        if (cached?.file && cached.privacyGeneration === generation && sourceVersion === (preparedSources.get(ctx.repo) || 0)) {
++            if (cached.cursor !== cursor) await ctx.repo.meta(cacheKey, { ...cached, cursor }, generation);
++            return;
++        }
++        const key = 'offline-native-backup-request';
++        const stored = await ctx.repo.meta<{ requestId: string; cursor: unknown; sourceVersion: number }>(key);
++        const request = stored && stored.cursor === cursor && stored.sourceVersion === sourceVersion ? stored : { requestId: id(), cursor, sourceVersion };
++        await ctx.repo.meta(key, request, generation);
++        let backup = await ctx.api.request('/v1/backups', 'POST', { requestId: request.requestId, mode: 'incremental', reuseUnchanged: false });
++        active(current);
++        while (['queued', 'running'].includes(backup.status)) {
++            await new Promise<void>(resolve => setTimeout(resolve, 700));
++            active(current);
++            if (!navigator.onLine) throw Error('離線備份尚未準備完成，連線後同步即可接續。');
++            backup = await ctx.api.request('/v1/backups/' + backup.id);
++        }
++        if (backup.status !== 'ready') throw Error(backup.error || '完整備份尚未準備完成，請重試同步。');
++        if (cached?.file && cached.privacyGeneration === generation && (await readBackupFileHeader(cached.file)).manifest.id === backup.id) {
++            await ctx.repo.meta(cacheKey, { ...cached, cursor }, generation);
++            await ctx.repo.meta(key, null, generation);
++            preparedSources.set(ctx.repo, sourceVersion);
++            return;
++        }
++        const response = await fetch(ctx.api.base + '/v1/backups/' + backup.id + '/file', {
++            credentials: 'include', headers: { 'x-atlas-account': ctx.user.id, ...(ctx.api.token ? { authorization: 'Bearer ' + ctx.api.token } : {}) },
++        });
++        const staged = await stageDriveFile(response, current, new AbortController().signal);
++        try {
++            active(current);
++            await ctx.repo.meta(cacheKey, { file: staged.file, cursor, privacyGeneration: generation }, generation);
++            await ctx.repo.meta(key, null, generation);
++            preparedSources.set(ctx.repo, sourceVersion);
++        } finally { await staged.dispose(); }
++    })().finally(() => { if (preparations.get(ctx.repo) === work) preparations.delete(ctx.repo); });
++    preparations.set(ctx.repo, work);
++    return work;
++}
++
++async function* blobBytes(blob: Blob): AsyncGenerator<Uint8Array> {
++    for (let offset = 0; offset < blob.size; offset += BACKUP_CHUNK_BYTES)
++        yield new Uint8Array(await blob.slice(offset, offset + BACKUP_CHUNK_BYTES).arrayBuffer());
++}
++async function* lines(blob: Blob): AsyncGenerator<string> {
++    const decoder = new TextDecoder(); let pending = '';
++    for await (const bytes of blobBytes(blob)) {
++        pending += decoder.decode(bytes, { stream: true });
++        let end: number;
++        while ((end = pending.indexOf('\n')) >= 0) { yield pending.slice(0, end); pending = pending.slice(end + 1); }
++    }
++    pending += decoder.decode();
++    if (pending) yield pending;
++}
++
++/** Same native frames and chunk container; only saved local records replace their snapshot rows. */
++export async function createOfflineBackup(ctx: BackupContext, current: () => boolean, signal: AbortSignal, progress: (value: number) => void) {
++    const [cached, cursor, privacyGeneration, localRows, conflicts] = await Promise.all([
++        ctx.repo.meta<CachedBundle>(cacheKey), ctx.repo.meta('cursor'), ctx.repo.meta<number>('privacyGeneration'),
++        ctx.repo.list(undefined, true), ctx.repo.conflicts(),
++    ]);
++    active(current, signal);
++    if (conflicts.length) throw Error('請先處理同步衝突，再建立完整備份。');
++    if (!cached?.file || cached.cursor !== cursor || cached.privacyGeneration !== (privacyGeneration || 0))
++        throw Error('完整備份尚未存到本機，連線後同步即可準備。');
++    const { manifest: original, offset } = await readBackupFileHeader(cached.file);
++    const chunks = new Map<string, Blob>();
++    for await (const chunk of readBackupFileChunks(cached.file, original, offset)) {
++        active(current, signal);
++        chunks.set(chunk.sha256, new Blob([chunk.bytes as BlobPart]));
++    }
++    const recordsEntry = original.entries.find(entry => entry.type === 'records')!;
++    const recordsBlob = new Blob(recordsEntry.chunks.map(chunk => chunks.get(chunk.sha256)!));
++    const rows = new Map<string, RecordRow>(), otherFrames: string[] = [];
++    let header: any;
++    for await (const line of lines(recordsBlob)) {
++        active(current, signal);
++        if (!line) continue;
++        const frame = JSON.parse(line);
++        if (frame.type === 'record') rows.set(frame.value.kind + ':' + frame.value.id, frame.value);
++        else if (frame.type === 'header') header = frame.value;
++        else otherFrames.push(line);
++    }
++    for (const row of localRows) rows.set(row.kind + ':' + row.id, row);
++    const ordered = [...rows.values()].sort((a, b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) || a.id.localeCompare(b.id));
++    const encoder = new TextEncoder();
++    async function* frames() {
++        yield encoder.encode(JSON.stringify({ type: 'header', value: { ...header, ownerId: ctx.user.id } }) + '\n');
++        for (const row of ordered) { active(current, signal); yield encoder.encode(JSON.stringify({ type: 'record', value: row }) + '\n'); }
++        for (const frame of otherFrames) { active(current, signal); yield encoder.encode(frame + '\n'); }
++    }
++    const records = await writeBackupEntry({ id: 'records', type: 'records' }, frames(), current);
++    for (const [key, blob] of records.chunks) chunks.set(key, blob);
++    const entries: BackupEntry[] = [records.entry];
++    const assets = ordered.filter(row => row.kind === 'media_assets' && !row.deletedAt);
++    for (let index = 0; index < assets.length; index++) {
++        active(current, signal);
++        const asset = assets[index], prior = original.entries.find(entry => entry.type === 'media' && entry.id === asset.id);
++        if (prior && prior.sha256 === asset.data.sha256 && prior.byteLength === asset.data.byteLength) {
++            entries.push({ ...prior, mimeType: asset.data.mimeType, name: asset.data.name });
++        } else {
++            const file = await localMediaBlob(ctx, asset);
++            if (!file) throw Error('附件「' + asset.data.name + '」尚未存到本機，請連線同步後再備份。');
++            const media = await writeBackupEntry({ id: asset.id, type: 'media', mimeType: asset.data.mimeType, name: asset.data.name }, blobBytes(file), current);
++            entries.push(media.entry);
++            for (const [key, blob] of media.chunks) chunks.set(key, blob);
++        }
++        progress((index + 1) / (assets.length + 1));
++    }
++    active(current, signal);
++    const totalBytes = entries.reduce((sum, entry) => sum + entry.byteLength, 0);
++    const manifest: Omit<BackupManifest, 'checksum'> = {
++        format: original.format, schemaVersion: original.schemaVersion, id: id(), ownerId: ctx.user.id,
++        createdAt: new Date().toISOString(), snapshotRevision: original.snapshotRevision, privacyEpoch: original.privacyEpoch,
++        mode: 'full', selfContained: true, recordCount: ordered.length, entries, newBytes: totalBytes, totalBytes,
++    };
++    const file = writeBackupFile(manifest, chunks);
++    progress(1);
++    return { file, name: 'training-atlas-' + manifest.id + '.atlas', recordCount: ordered.length, mediaCount: assets.length };
++}
++
++export function downloadLocalBackup(file: Blob, name: string) {
++    const url = URL.createObjectURL(file), link = document.createElement('a');
++    link.href = url; link.download = name; link.click();
++    setTimeout(() => URL.revokeObjectURL(url), 60000);
++}
+--- a/apps/web/src/components/BackupBundles.tsx
++++ b/apps/web/src/components/BackupBundles.tsx
+@@ -6,6 +6,7 @@
+ import { Button } from './ui.tsx';
+ import { nativeBridge } from '../lib/api.ts';
+ import { uploadPendingMedia } from '../lib/media.ts';
++import { createOfflineBackup, downloadLocalBackup, prepareOfflineBackup } from '../lib/offline-backup.ts';
+ import { getPreferences, dateTime } from '../lib/preferences.ts';
+ import { t } from '../lib/i18n.ts';
+ import { coachText as c } from '../lib/coach-copy.ts';
+@@ -53,14 +54,23 @@
+     React.useEffect(() => { let timer: ReturnType<typeof setTimeout>, dead = false, failures = 0; const current = capture();
+         const poll = async () => { if (dead || !current()) return; try { if (navigator.onLine && document.visibilityState !== 'hidden') { await load(() => !dead && current()); failures = 0; } } catch (failure: any) { if (current()) setLoadError(failure.message); failures++; } if (!dead) timer = setTimeout(poll, Math.min(60000, (queuedBackup ? 1000 : 5000) * 2 ** Math.min(failures, 4)) + (queuedBackup ? 0 : Math.random() * 1000)); };
+         const loadPolicy = () => ctx.api.request('/v1/backups/settings').then(value => { if (current()) setPolicy(value); }).catch(failure => { if (current()) setLoadError(failure.message); });
+-        void poll(); void loadPolicy();
+-        const online = () => { clearTimeout(timer); void poll(); void loadPolicy(); }; window.addEventListener('online', online);
++        void poll(); if (navigator.onLine) void loadPolicy();
++        const online = () => { clearTimeout(timer); void poll(); if (navigator.onLine) void loadPolicy(); }; window.addEventListener('online', online);
+         return () => { dead = true; clearTimeout(timer); window.removeEventListener('online', online); };
+     }, [ctx.repo, ctx.user.id, ctx.privacyGeneration, queuedBackup]);
+     const run = async (action: string, work: (current: () => boolean, signal: AbortSignal) => Promise<void>) => { if (pending.current) return; pending.current = true; const current = capture(), abort = new AbortController(); controller.current = abort; setBusy(action); setError(''); setLoadError(''); setNotice(''); setProgress(0); try { await work(current, abort.signal); } catch (failure: any) { if (current() && failure.name !== 'AbortError') setError(failure.message); } finally { pending.current = false; if (current()) setBusy(''); } };
+-    const create = () => run('create', async current => {
++    const create = () => run('create', async (current, signal) => {
++        if (!nativeBridge() && !navigator.onLine) {
++            const backup = await createOfflineBackup(ctx, current, signal, setProgress);
++            if (current()) {
++                downloadLocalBackup(backup.file, backup.name);
++                setNotice(c('已下載 ' + backup.recordCount + ' 筆紀錄的完整備份。', 'Downloaded a complete backup of ' + backup.recordCount + ' records.', backup.recordCount + ' 件の完全バックアップをダウンロードしました。'));
++            }
++            return;
++        }
+         await ctx.sync(); if (!current()) return; const [operations, conflicts] = await Promise.all([ctx.repo.pending(), ctx.repo.conflicts()]); if (!current()) return;
+         if (operations.length || conflicts.length) throw Error(t('請先完成同步並處理衝突，再備份。')); const media = await uploadPendingMedia(ctx, current); if (!current()) return; if (media.pending || media.failed) throw Error(t('附件尚未上傳完成，請重試。'));
++        if (!nativeBridge()) { await prepareOfflineBackup(ctx, current); if (!current()) return; }
+         const key = 'backup-bundle-create', stored = await ctx.repo.meta<any>(key), request = stored?.userId === ctx.user.id ? stored : { userId: ctx.user.id, requestId: id(), mode: policy?.mode || 'incremental' }; await ctx.repo.meta(key, request); if (!current()) return;
+         const response = await ctx.api.request('/v1/backups', 'POST', { requestId: request.requestId, mode: request.mode, reuseUnchanged: true }); if (!current()) return; if (!response.id) throw Error(t('備份要求尚未確認，請重試。')); await ctx.repo.meta(key, null); await load(current); if (current()) setNotice(response.reused && response.status === 'ready' ? t('備份已是最新。') : '');
+     });
+@@ -83,7 +93,7 @@
+     const changePolicy = (patch: Partial<BackupPolicy>) => { if (policy) setPolicy({ ...policy, ...patch }); };
+     const displayedError = error || loadError;
+     return <section className="panel backup-bundles"><h2>{t('完整備份')}</h2>
+-        <div className="button-row"><Button kind="primary" disabled={!!busy} onClick={create}>{t('建立備份')}</Button><Button disabled={!!busy} onClick={() => run('refresh', async current => load(current))}>{t('更新備份清單')}</Button></div>
++        <div className="button-row"><Button kind="primary" disabled={!!busy} onClick={create}>{t('建立備份')}</Button><Button disabled={!!busy || !navigator.onLine} onClick={() => run('refresh', async current => load(current))}>{t('更新備份清單')}</Button></div>
+         {displayedError && <p role="alert" className="error-box">{networkFailure.test(displayedError) ? (navigator.onLine ? t('連接失敗，請重試。') : c('離線，連線後可使用備份。', 'Offline. Connect to use backups.', 'オフラインです。接続するとバックアップを利用できます。')) : t(displayedError)}</p>}{notice && <p role="status">{notice}</p>}{busy && <p role="status">{t('處理中')} {progress > 0 && `${Math.round(progress * 100)}%`}</p>}{busy && progress > 0 && <progress value={progress} max="1" aria-label={t('備份處理進度')}/>}
+         <div className="backup-bundles-list">{backups.slice(0, 20).map(backup => <article key={backup.id}><div><strong>{dateTime(backup.createdAt)}</strong><span>{t(statusLabel(backup.status))}</span>{backup.summary && <small>{backup.summary.recordCount} {t('筆紀錄')}{backup.summary.mediaCount > 0 && <> · {backup.summary.mediaCount} {t('個附件')}</>} · {bytesLabel(backup.summary.totalBytes)}</small>}{backup.error && <p className="error-box">{t(backup.error)}</p>}</div><div className="button-row">{backup.status === 'ready' && <Button disabled={!!busy} onClick={() => { void run('download', (current, signal) => downloadBundle(ctx, backup, current, signal, setProgress)); }}>{t('下載')}</Button>}{['queued', 'running'].includes(backup.status) && <Button disabled={!!busy} onClick={() => run('cancel', async current => { await ctx.api.request(`/v1/backups/${backup.id}/cancel`, 'POST', {}); if (current()) await load(current); })}>{t('取消備份')}</Button>}</div></article>)}</div>
+         {policy && <details><summary>{t('自動備份與保留策略')}</summary><form onSubmit={event => { event.preventDefault(); void run('settings', async current => { const saved = await ctx.api.request('/v1/backups/settings', 'PUT', validateBackupPolicy(policy)); if (current()) { setPolicy(saved); setNotice(t('備份排程已儲存。')); } }); }}><fieldset disabled={!!busy}><label className="backup-check"><input type="checkbox" checked={policy.enabled} onChange={event => changePolicy({ enabled: event.target.checked })}/>{t('啟用自動備份')}</label><div className="backup-grid"><label>{t('頻率')}<select aria-label={t('頻率')} value={policy.frequency} onChange={event => changePolicy({ frequency: event.target.value as 'daily' | 'weekly' })}><option value="daily">{t('每天')}</option><option value="weekly">{t('每週')}</option></select></label>{policy.frequency === 'weekly' && <label>{t('星期')}<select aria-label={t('星期')} value={policy.weekday} onChange={event => changePolicy({ weekday: Number(event.target.value) })}>{['星期日','星期一','星期二','星期三','星期四','星期五','星期六'].map((label, index) => <option key={index} value={index}>{t(label)}</option>)}</select></label>}<label>{t('時間')}<input type="time" required value={policy.localTime} onChange={event => changePolicy({ localTime: event.target.value })}/></label><label>{t('時區')}<input required value={policy.timezone} onChange={event => changePolicy({ timezone: event.target.value })}/></label><label>{t('備份模式')}<select aria-label={t('備份模式')} value={policy.mode} onChange={event => changePolicy({ mode: event.target.value as 'full' | 'incremental' })}><option value="incremental">{t('增量儲存')}</option><option value="full">{t('完整快照')}</option></select></label><label>{t('最多保留份數')}<input type="number" min="1" max="365" required value={policy.keepCount} onChange={event => changePolicy({ keepCount: Number(event.target.value) })}/></label><label>{t('保留天數')}<input type="number" min="1" max="3650" required value={policy.keepDays} onChange={event => changePolicy({ keepDays: Number(event.target.value) })}/></label></div><p className="small">{t('自動備份保存伺服器已同步資料；最新一份會保留，較舊備份依份數與天數清理。')}</p><Button type="submit" kind="primary">{t('儲存備份排程')}</Button></fieldset></form></details>}
+--- a/packages/domain/backup-manifest.ts
++++ b/packages/domain/backup-manifest.ts
+@@ -76,3 +76,49 @@
+     }
+     if (expected.size || offset !== file.size) throw invalid('備份區塊不完整。');
+ }
++
++
++/** Browser counterpart of the native bundle entry writer. */
++export async function writeBackupEntry(
++    descriptor: Pick<BackupEntry, 'id' | 'type' | 'name' | 'mimeType'>,
++    input: AsyncIterable<Uint8Array>,
++    current: () => boolean = () => true,
++): Promise<{ entry: BackupEntry; chunks: Map<string, Blob> }> {
++    const hash = sha256.create(), entries: BackupChunk[] = [], chunks = new Map<string, Blob>();
++    let buffer = new Uint8Array(BACKUP_CHUNK_BYTES), used = 0, size = 0;
++    const check = () => { if (!current()) throw new DOMException('Aborted', 'AbortError'); };
++    const flush = () => {
++        if (!used) return;
++        check();
++        const bytes = buffer.slice(0, used), digest = bytesToHex(sha256(bytes));
++        entries.push({ sha256: digest, byteLength: bytes.length });
++        chunks.set(digest, new Blob([bytes]));
++        used = 0;
++    };
++    for await (const bytes of input) {
++        check(); size += bytes.length; hash.update(bytes);
++        for (let offset = 0; offset < bytes.length;) {
++            const count = Math.min(buffer.length - used, bytes.length - offset);
++            buffer.set(bytes.subarray(offset, offset + count), used); used += count; offset += count;
++            if (used === buffer.length) flush();
++        }
++    }
++    flush(); buffer = new Uint8Array(0);
++    return { entry: { ...descriptor, byteLength: size, sha256: bytesToHex(hash.digest()), chunks: entries }, chunks };
++}
++
++/** The existing native container: magic, manifest, then its unique bounded frames. */
++export function writeBackupFile(value: Omit<BackupManifest, 'checksum'>, chunks: ReadonlyMap<string, Blob>): Blob {
++    const manifest = validateBackupManifest({ ...value, checksum: backupManifestChecksum(value) });
++    const bytes = utf8ToBytes(JSON.stringify(manifest)), magic = utf8ToBytes(BACKUP_MAGIC);
++    const prefix = new Uint8Array(magic.length + 4); prefix.set(magic);
++    new DataView(prefix.buffer).setUint32(magic.length, bytes.length, true);
++    const parts: BlobPart[] = [prefix, bytes as BlobPart];
++    for (const chunk of uniqueBackupChunks(manifest)) {
++        const header = new Uint8Array(36);
++        for (let index = 0; index < 32; index++) header[index] = Number.parseInt(chunk.sha256.slice(index * 2, index * 2 + 2), 16);
++        new DataView(header.buffer).setUint32(32, chunk.byteLength, true);
++        parts.push(header, chunks.get(chunk.sha256)!);
++    }
++    return new Blob(parts, { type: 'application/octet-stream' });
++}

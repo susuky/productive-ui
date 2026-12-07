@@ -1,0 +1,1 @@
+Preregistration and workload were written before navigation. Initial WebCodex absolute cwd calls returned INVALID_ARGUMENT; omitting cwd used the correct project. These are harness-only observations and carry no product deduction. Root AGENTS.md is applicable; rg found no nested AGENTS in the owned review/evidence/artifact paths.
