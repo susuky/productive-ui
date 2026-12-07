@@ -1,0 +1,312 @@
+--- a/apps/web/src/components/TodayOverview.css
++++ b/apps/web/src/components/TodayOverview.css
+@@ -310,3 +310,20 @@
+ }
+ .today-heading .today-heading-actions :is(.today-tool-label, .page-coach-label) { display: inline; white-space: nowrap; }
+ .today-heading .today-heading-actions svg { flex: none; }
++
++/* Empty Today gives the date its own content width and keeps tools in the header. */
++.main-content .today-overview.is-first-day {grid-template-columns:max-content minmax(0,1fr);gap:clamp(24px,4vw,48px)}
++.main-content .today-overview.is-first-day .today-heading {min-inline-size:0}
++.main-content .today-overview.is-first-day .today-heading-actions {flex-wrap:wrap;max-inline-size:100%}
++@media(max-width:760px) {
++ .main-content .today-overview.is-first-day {display:block}
++ .main-content .today-overview.is-first-day .today-heading {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin-block-end:16px}
++ .main-content .today-overview.is-first-day .today-heading-identity {display:flex;gap:4px;min-inline-size:0}
++ .main-content .today-overview.is-first-day .today-heading-actions {gap:0;flex-wrap:nowrap}
++ .main-content .today-overview.is-first-day .today-heading-actions :is(.today-tool-label,.page-coach-label) {display:none}
++ .main-content .today-overview.is-first-day .today-heading-actions :is(.today-device-action,.page-coach-button) {inline-size:44px;min-inline-size:44px;block-size:44px;padding:8px}
++ .main-content .today-overview.is-first-day .training-date {display:block;min-inline-size:0}
++ .main-content .today-overview.is-first-day .training-date>strong,
++ .main-content .today-overview.is-first-day .training-date>.training-date-long {display:none}
++ .main-content .today-overview.is-first-day .training-date>.training-date-compact {display:block;font-size:.8125rem;line-height:1.5;white-space:normal;overflow-wrap:normal}
++}
+--- a/apps/web/src/components/FirstDaySetup.css
++++ b/apps/web/src/components/FirstDaySetup.css
+@@ -22,3 +22,13 @@
+   .first-day-options a > svg:last-child { display: none; }
+   .first-day-options strong { font-size: .8125rem; }
+ }
++
++/* A large label may wrap; its action still fits the available column. */
++.main-content .is-first-day .first-day {min-inline-size:0}
++.main-content .is-first-day .first-day .btn.primary {min-inline-size:0;max-inline-size:100%;inline-size:100%;white-space:normal;text-align:start}
++.main-content .is-first-day .first-day .btn.primary>svg {flex:none}
++@media(max-width:760px) {
++ .main-content .is-first-day .first-day h2 {font-size:clamp(2rem,8cqi,2.8rem);overflow-wrap:normal}
++ .main-content .is-first-day .first-day-workout {min-block-size:175px;gap:20px}
++ .main-content .is-first-day .first-day-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
++}
+--- a/apps/web/src/styles/shell.css
++++ b/apps/web/src/styles/shell.css
+@@ -153,4 +153,11 @@
+ .more-navigation a { overflow-wrap:normal; word-break:normal; }
+ @media(max-width:760px) { .mobile-nav { gap:0; padding-inline:4px; } .mobile-nav a,.mobile-more { padding-inline:1px; } .mobile-nav span { letter-spacing:0; } }
+ 
+-@media(max-width:760px) { .mobile-nav {box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--sidebar);border-block-start:1px solid var(--line)} }+@media(max-width:760px) { .mobile-nav {box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--sidebar);border-block-start:1px solid var(--line)} }
++/* Whole destination words share space according to their content. */
++@media(max-width:760px) {
++ :root {scrollbar-gutter:auto}
++ .mobile-nav {display:flex;gap:0;padding-inline:2px}
++ .mobile-nav a,.mobile-nav .mobile-more {flex:1 1 auto;min-inline-size:max-content;padding-inline:0;white-space:nowrap;overflow-wrap:normal;word-break:normal}
++ .mobile-nav span {white-space:nowrap;overflow-wrap:normal;word-break:normal}
++}
+--- a/apps/web/src/App.tsx
++++ b/apps/web/src/App.tsx
+@@ -1036,6 +1036,6 @@
+         const moreActive = moreGroups.some(group => group.items.some(([url]) => activeRoute(path, url)));
+         const secondaryNav = [...recordingNav.slice(4), ...analysisNav];
+         const selectedSecondary = secondaryNav.find(([url]) => activeRoute(path, url));
+-        return <ActivityProvider key={ctx.user.id+':'+(ctx.privacyGeneration||0)} ctx={ctx}><div className="app-shell"><UxTraceCapture repo={ctx.repo} route={path}/><a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>{t("跳至主要內容")}</a><aside className="sidebar"><a className="brand" href="#/overview"><div className="brand-mark"><img src="/icon.svg" alt="" aria-hidden="true"/></div><strong>Training Atlas</strong></a><nav aria-label={t('主要導航')}><section className="nav-group daily-nav" aria-label={groups[0].label}>{recordingNav.slice(0, 4).map(navigationLink)}</section>{selectedSecondary && <section className="nav-group selected-secondary">{navigationLink(selectedSecondary)}</section>}<details className="sidebar-secondary"><summary>{coachText('規劃與回顧', 'Plan & review', '計画と振り返り')}</summary><section className="nav-group">{secondaryNav.filter(item => item !== selectedSecondary).map(navigationLink)}</section></details></nav><div className="sidebar-bottom"><div className="sidebar-settings-row"><a href="#/settings/data" className={activeRoute(path,'/settings/data') ? 'active' : ''} aria-current={activeRoute(path,'/settings/data') ? 'page' : undefined}><Icon name="settings"/>{t("資料與設定")}</a><div id="desktop-sync-slot" className="sidebar-sync-slot"/></div><AccountMenu key={this.state.user.id} name={this.state.user.name} logout={this.logout} route={path}/></div></aside><div className="main-shell"><header className={'topbar' + (this.state.reauthRequired ? ' requires-reauth' : '')}><MobileHeader route={path} onBack={() => { this.navigation?.back(); }}/><div className="topbar-actions">{this.state.reauthRequired && <Button onClick={this.reauthenticate}>{t("重新登入")}</Button>}<ShellSyncStatus><button className={'sync-indicator ' + (this.state.status === '已同步' ? 'synced' : '')} onClick={() => this.state.reauthRequired ? this.reauthenticate() : this.state.status === '有衝突' ? this.goto('/settings/sync') : this.sync()} aria-label={t(this.state.status === '有衝突' ? '有衝突，開啟同步詳情' : this.state.status)} title={t(this.state.status === '有衝突' ? '查看待處理紀錄' : this.state.reauthRequired ? '重新登入並同步本機紀錄' : this.state.status === '已同步' ? '紀錄與附件皆已同步' : '立即同步')}><span className="status-dot"/>{t(syncLabel[this.state.status]||this.state.status)}{this.state.pending > 0 ? ` (${this.state.pending})` : ''}</button></ShellSyncStatus>{path.startsWith('/nutrition') && <span id="nutrition-shell-coach-anchor" className="page-coach-anchor"/>}<a href="#/settings/data" className="mobile-settings" aria-label={t("設定")} aria-current={path.startsWith('/settings') ? 'page' : undefined}><Icon name="settings"/></a></div></header><ActivityDock ctx={ctx}/><main id="main-content" tabIndex={-1} className="main-content" key={this.state.user.id + ':' + path.split('/')[1]}><PageErrorBoundary route={path}><React.Suspense fallback={<div className="loading-state" role="status">{t("載入中…")}</div>}>{page}</React.Suspense></PageErrorBoundary></main></div><nav className="mobile-nav" aria-label={t("主要導航")}>{mobileNav.map(([url, icon, label]) => <a key={url} href={'#' + url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined}><Icon name={icon} size={20}/><span>{t(label)}</span></a>)}<button className={'mobile-more' + (moreActive ? ' active' : '')} aria-label={t('更多功能')} aria-haspopup="dialog" data-ux-action="open_more" onClick={()=>ctx.modal(t('更多功能'),<nav className="more-navigation" aria-label={t('更多功能')}>{moreGroups.map(group => <section className="nav-group" key={group.label} aria-label={group.label}><h2>{group.label}</h2>{group.items.map(([url,icon,label])=><a key={url} href={'#'+url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined} onClick={ctx.close}><Icon name={icon}/>{t(label)}</a>)}</section>)}</nav>)}><Icon name="more"/><span>{t('更多')}</span></button></nav>{pageReady && !path.startsWith('/coach') && <PageCoach key={ctx.user.id + ':' + (ctx.privacyGeneration || 0)} ctx={ctx} route={path} page={coachPage} request={coachRequest} blocked={!!this.state.modal}/>}{this.state.modal && <Modal title={this.state.modal.title} onClose={() => this.setState({ modal: null })}>{this.state.modal.content}</Modal>}{this.state.toast && <div className="toast" role="status"><span>{t(this.state.toast)}</span><button onClick={() => this.setState({ toast: '' })} aria-label={t("關閉提示")}><Icon name="close" size={16}/></button></div>}</div></ActivityProvider>;
++        return <ActivityProvider key={ctx.user.id+':'+(ctx.privacyGeneration||0)} ctx={ctx}><div className="app-shell"><UxTraceCapture repo={ctx.repo} route={path}/><a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>{t("跳至主要內容")}</a><aside className="sidebar"><a className="brand" href="#/overview"><div className="brand-mark"><img src="/icon.svg" alt="" aria-hidden="true"/></div><strong>Training Atlas</strong></a><nav aria-label={t('主要導航')}><section className="nav-group daily-nav" aria-label={groups[0].label}>{recordingNav.slice(0, 4).map(navigationLink)}</section>{selectedSecondary && <section className="nav-group selected-secondary">{navigationLink(selectedSecondary)}</section>}<details className="sidebar-secondary"><summary>{coachText('規劃與回顧', 'Plan & review', '計画と振り返り')}</summary><section className="nav-group">{secondaryNav.filter(item => item !== selectedSecondary).map(navigationLink)}</section></details></nav><div className="sidebar-bottom"><div className="sidebar-settings-row"><a href="#/settings/data" className={activeRoute(path,'/settings/data') ? 'active' : ''} aria-current={activeRoute(path,'/settings/data') ? 'page' : undefined}><Icon name="settings"/>{t("資料與設定")}</a><div id="desktop-sync-slot" className="sidebar-sync-slot"/></div><AccountMenu key={this.state.user.id} name={this.state.user.name} logout={this.logout} route={path}/></div></aside><div className="main-shell"><header className={'topbar' + (this.state.reauthRequired ? ' requires-reauth' : '')}><MobileHeader route={path} onBack={() => { this.navigation?.back(); }}/><div className="topbar-actions">{this.state.reauthRequired && <Button onClick={this.reauthenticate}>{t("重新登入")}</Button>}<ShellSyncStatus><button className={'sync-indicator ' + (this.state.status === '已同步' ? 'synced' : '')} onClick={() => this.state.reauthRequired ? this.reauthenticate() : this.state.status === '有衝突' ? this.goto('/settings/sync') : this.sync()} aria-label={t(this.state.status === '有衝突' ? '有衝突，開啟同步詳情' : this.state.status)} title={t(this.state.status === '有衝突' ? '查看待處理紀錄' : this.state.reauthRequired ? '重新登入並同步本機紀錄' : this.state.status === '已同步' ? '紀錄與附件皆已同步' : '立即同步')}><span className="status-dot"/>{t(syncLabel[this.state.status]||this.state.status)}{this.state.pending > 0 ? ` (${this.state.pending})` : ''}</button></ShellSyncStatus>{path.startsWith('/nutrition') && <span id="nutrition-shell-coach-anchor" className="page-coach-anchor"/>}<a href="#/settings/data" className="mobile-settings" aria-label={t("設定")} aria-current={path.startsWith('/settings') ? 'page' : undefined}><Icon name="settings"/></a></div></header><ActivityDock ctx={ctx}/><main id="main-content" tabIndex={-1} className="main-content" key={this.state.user.id + ':' + path.split('/')[1]}><PageErrorBoundary route={path}><React.Suspense fallback={<div className="loading-state" role="status">{t("載入中…")}</div>}>{page}</React.Suspense></PageErrorBoundary></main></div><nav className="mobile-nav" aria-label={t("主要導航")}>{mobileNav.map(([url, icon, label]) => <a key={url} aria-label={t(label)} href={'#' + url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined}><Icon name={icon} size={20}/><span>{url === '/train' ? coachText('訓練', 'Train', '記録') : t(label)}</span></a>)}<button className={'mobile-more' + (moreActive ? ' active' : '')} aria-label={t('更多功能')} aria-haspopup="dialog" data-ux-action="open_more" onClick={()=>ctx.modal(t('更多功能'),<nav className="more-navigation" aria-label={t('更多功能')}>{moreGroups.map(group => <section className="nav-group" key={group.label} aria-label={group.label}><h2>{group.label}</h2>{group.items.map(([url,icon,label])=><a key={url} href={'#'+url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined} onClick={ctx.close}><Icon name={icon}/>{t(label)}</a>)}</section>)}</nav>)}><Icon name="more"/><span>{t('更多')}</span></button></nav>{pageReady && !path.startsWith('/coach') && <PageCoach key={ctx.user.id + ':' + (ctx.privacyGeneration || 0)} ctx={ctx} route={path} page={coachPage} request={coachRequest} blocked={!!this.state.modal}/>}{this.state.modal && <Modal title={this.state.modal.title} onClose={() => this.setState({ modal: null })}>{this.state.modal.content}</Modal>}{this.state.toast && <div className="toast" role="status"><span>{t(this.state.toast)}</span><button onClick={() => this.setState({ toast: '' })} aria-label={t("關閉提示")}><Icon name="close" size={16}/></button></div>}</div></ActivityProvider>;
+     }
+ }
+--- a/apps/web/src/pages/Plans.tsx
++++ b/apps/web/src/pages/Plans.tsx
+@@ -550,7 +550,7 @@
+     const removePlan = (row: RecordRow) => ctx.modal(c('刪除課表', 'Delete plan', 'プランを削除'), <RemoveLibraryItem ctx={ctx} row={row}/>);
+     const removeProgram = (row: RecordRow) => ctx.modal(c('刪除課表', 'Delete plan', 'プランを削除'), <RemoveLibraryItem ctx={ctx} row={row} onDeleted={() => ctx.goto('/plans')}/>);
+     const addSession = (cycle: RecordRow, week: number, template?: RecordRow, version?: RecordRow) => ctx.modal(c('新增一堂', 'Add session', 'セッションを追加'), <PlanForm key={cycle.id + ':' + week + ':' + (template?.id || 'new')} ctx={ctx} version={version} initialName={template?.data.name} programSession={{ cycle, week }}/>);
+-    return <div className="plans-page"><Heading title={t('課表')} action={<div className="form-actions plan-heading-actions">
++    return <div className="plans-page"><Heading title={t('課表')} action={<div className="form-actions plan-heading-actions"><select className="plan-mobile-view" aria-label={c('課表檢視', 'Plan view', 'プランの表示')} value={view} onChange={event => { const next = event.target.value as typeof view; setView(next); ctx.goto(next === 'library' ? '/plans' : '/plans?view=' + next); }}><option value="library">{c('課表庫', 'Plan library', 'プラン一覧')}</option><option value="schedule">{c('日曆', 'Calendar', 'カレンダー')}</option><option value="templates">{c('單日模板', 'Day templates', '1日テンプレート')}</option></select>
+         <Button kind="text small plan-back" onClick={() => ctx.goto('/train?view=history')}><span className="flipped"><Icon name="arrow" size={18}/></span>{c('返回訓練', 'Back to training', 'トレーニングに戻る')}</Button>
+         <details className="plan-page-tools"><summary aria-label={t('更多操作')} title={t('更多操作')}><Icon name="more" size={20}/></summary><div onClick={event => { if ((event.target as HTMLElement).closest('button')) event.currentTarget.closest('details')!.open = false; }}>{view === 'templates' && <><ImportSharedTemplateButton ctx={ctx}/><Button onClick={() => copy()}>{t('複製課表')}</Button></>}<Button onClick={() => ctx.modal(c('比賽與週期', 'Meets and training cycles', '大会とトレーニング周期'), <AthleteGoals ctx={ctx}/>)}>{c('比賽與週期', 'Meets and training cycles', '大会とトレーニング周期')}</Button></div></details>
+         {view !== 'schedule' && <Button kind="primary" onClick={view === 'templates' ? createTemplate : createProgram}><Icon name="plus"/>{view === 'templates' ? c('新增單日模板', 'New day template', '1日テンプレートを追加') : t('新增課表')}</Button>}
+--- a/apps/web/src/pages/Plans.css
++++ b/apps/web/src/pages/Plans.css
+@@ -58,3 +58,13 @@
+   .plan-exercise-choice { gap: .5rem; }
+   .plan-exercise-choice > input { margin-inline: .25rem; }
+ }
++
++.plan-mobile-view {display:none}
++@media(max-width:760px) {
++ .main-content .plans-page>.page-heading {margin-block-end:12px}
++ .main-content .plans-page>.page-heading>div:first-child {position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
++ .main-content .plans-page>.page-heading .plan-heading-actions {inline-size:100%;display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
++ .main-content .plans-page .plan-mobile-view {display:block;flex:1;min-inline-size:0;max-inline-size:100%;font-size:1rem;min-block-size:44px;margin:0}
++ .main-content .plans-page>.plan-views {display:none}
++ .main-content .plans-page .plan-heading-actions>.btn.primary {min-inline-size:44px;padding:8px}
++}
+--- a/apps/web/src/components/PlanSchedule.tsx
++++ b/apps/web/src/components/PlanSchedule.tsx
+@@ -180,11 +180,15 @@
+             <Button kind="text small" onClick={() => navigate(month)}>{c('查看整月', 'View month', '月全体を表示')}</Button>
+         </> : <>
+             <Button kind="icon" aria-label={c('上個月', 'Previous month', '前月')} onClick={() => navigate(shiftCalendarMonth(month, -1))}><span className="flipped"><Icon name="arrow" size={18}/></span></Button>
+-            <div className="schedule-month-fields"><input className="schedule-year" type="number" inputMode="numeric" min="1" max="9999" aria-label={c('年份', 'Year', '年')} value={Number(month.slice(0, 4))} onChange={event => { const next = event.target.value.padStart(4, '0') + month.slice(4); if (validDate(next + '-01')) navigate(next); }}/><select aria-label={c('月份', 'Month', '月')} value={month.slice(5)} onChange={event => navigate(month.slice(0, 5) + event.target.value)}>{Array.from({ length:12 }, (_, index) => { const value = String(index + 1).padStart(2, '0'); return <option key={value} value={value}>{c((index + 1) + '月', new Intl.DateTimeFormat('en', { month:'short', timeZone:'UTC' }).format(new Date('2026-' + value + '-01T12:00Z')), (index + 1) + '月')}</option>; })}</select></div>
++            <details className="schedule-period" onKeyDown={event => { if (event.key === 'Escape') { event.currentTarget.open = false; event.currentTarget.querySelector('summary')?.focus(); } }}>
++                <summary aria-label={c('選擇月份與排程狀態', 'Choose month and schedule status', '月と予定の状態を選択')}><time dateTime={month}>{new Intl.DateTimeFormat(getPreferences().locale, { month:'short', year:'numeric', timeZone:'UTC' }).format(new Date(month + '-01T12:00Z'))}</time></summary>
++                <div className="schedule-period-options"><div className="schedule-month-fields"><input className="schedule-year" type="number" inputMode="numeric" min="1" max="9999" aria-label={c('年份', 'Year', '年')} value={Number(month.slice(0, 4))} onChange={event => { const next = event.target.value.padStart(4, '0') + month.slice(4); if (validDate(next + '-01')) navigate(next); }}/><select aria-label={c('月份', 'Month', '月')} value={month.slice(5)} onChange={event => navigate(month.slice(0, 5) + event.target.value)}>{Array.from({ length:12 }, (_, index) => { const value = String(index + 1).padStart(2, '0'); return <option key={value} value={value}>{c((index + 1) + '月', new Intl.DateTimeFormat('en', { month:'short', timeZone:'UTC' }).format(new Date('2026-' + value + '-01T12:00Z')), (index + 1) + '月')}</option>; })}</select></div>
++                <label className="field schedule-filter"><span>{c('排程狀態', 'Schedule status', '予定の状態')}</span><select aria-label={c('排程狀態', 'Schedule status', '予定の状態')} value={filter} onChange={event => navigate(month, event.target.value)}><option value="planned">{c('待訓練', 'Scheduled', '予定')}</option><option value="all">{c('全部', 'All', 'すべて')}</option></select></label>
++                {month !== today().slice(0, 7) && <Button kind="text small" onClick={() => navigate(today().slice(0, 7))}>{c('本月', 'This month', '今月')}</Button>}</div>
++            </details>
+             <Button kind="icon" aria-label={c('下個月', 'Next month', '翌月')} onClick={() => navigate(shiftCalendarMonth(month, 1))}><Icon name="arrow" size={18}/></Button>
+-            <Button kind="text small" onClick={() => navigate(today().slice(0, 7))}>{c('本月', 'This month', '今月')}</Button>
+-        </>}</div><label className="field schedule-filter"><span className="sr-only">{c('排程狀態', 'Schedule status', '予定の状態')}</span><select aria-label={c('排程狀態', 'Schedule status', '予定の状態')} value={filter} onChange={event => navigate(day || month, event.target.value)}><option value="planned">{c('待訓練', 'Scheduled', '予定')}</option><option value="all">{c('全部', 'All', 'すべて')}</option></select></label>
+-        <Button kind="primary" onClick={available.length ? showAdd : onCreateTemplate}><Icon name="plus"/>{available.length ? c('新增排程', 'Schedule workouts', '予定を追加') : c('新增單日模板', 'New day template', '1日テンプレートを追加')}</Button></div>
++        </>}</div>{day && <label className="field schedule-filter"><span className="sr-only">{c('排程狀態', 'Schedule status', '予定の状態')}</span><select aria-label={c('排程狀態', 'Schedule status', '予定の状態')} value={filter} onChange={event => navigate(day, event.target.value)}><option value="planned">{c('待訓練', 'Scheduled', '予定')}</option><option value="all">{c('全部', 'All', 'すべて')}</option></select></label>}
++        <Button className="schedule-add" kind="primary" aria-label={available.length ? c('新增排程', 'Schedule workouts', '予定を追加') : c('新增單日模板', 'New day template', '1日テンプレートを追加')} onClick={available.length ? showAdd : onCreateTemplate}><Icon name="plus"/><span>{available.length ? c('新增排程', 'Schedule workouts', '予定を追加') : c('新增單日模板', 'New day template', '1日テンプレートを追加')}</span></Button></div>
+         {(error || scheduleError) && <p role="alert" className="error-box">{t(error || scheduleError)}</p>}
+         {!selected.length && !scheduleError && <Empty icon="calendar" title={inPeriod.length ? c('沒有待訓練的排程', 'No workouts awaiting training', '未実施の予定はありません') : day ? c('這天沒有排程', 'No scheduled workouts for this day', 'この日の予定はありません') : c('這個月沒有排程', 'No scheduled workouts this month', '今月の予定はありません')}/>}
+         <div className="schedule-days">{days.map(date => <section className="schedule-day" key={date}><h3><time dateTime={date}>{dayLabel(date)}</time></h3><div>{selected.filter(item => item.entry.date === date).map(item => {
+--- a/apps/web/src/components/PlanSchedule.css
++++ b/apps/web/src/components/PlanSchedule.css
+@@ -79,3 +79,33 @@
+ .schedule-month-fields :is(input,select) { width:100%; min-width:0; padding-inline:10px; min-block-size:44px; font-size:1rem; font-variant-numeric:tabular-nums; }
+ .schedule-month-fields .schedule-year { text-align:center; }
+ @container plan-schedule (inline-size < 38rem) { .schedule-month { grid-template-columns:44px minmax(0,1fr) 44px; } .schedule-month>.btn:last-child { grid-column:2; margin:0; justify-self:center; } }
++
++/* Month navigation and scheduling share one toolbar; filters open from the month. */
++.schedule-toolbar {position:relative}
++.schedule-month {grid-template-columns:44px minmax(0,auto) 44px}
++.schedule-period {min-inline-size:0}
++.schedule-period>summary {min-block-size:44px;padding:8px 12px;text-align:center;color:var(--ink);font-size:1rem;line-height:1.4;white-space:normal;overflow-wrap:normal;list-style:none;border:1px solid var(--line);border-radius:var(--radius);cursor:pointer}
++.schedule-period>summary::-webkit-details-marker {display:none}
++.schedule-period[open]>summary {margin:0;background:var(--raised)}
++.schedule-period-options {position:absolute;inset-inline-start:0;inset-block-start:calc(100% + 8px);z-index:40;inline-size:min(100%,22rem);padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);display:grid;gap:12px}
++.schedule-period-options .schedule-month-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
++.schedule-period-options .schedule-filter select {inline-size:100%}
++@media(max-width:760px) {
++ .main-content .plan-schedule .schedule-toolbar {display:flex;flex-wrap:nowrap;align-items:start;gap:8px;margin-block-end:16px}
++ .main-content .plan-schedule .schedule-month {flex:1;min-inline-size:0;grid-template-columns:44px minmax(0,1fr) 44px;inline-size:auto;margin:0;gap:6px}
++ .main-content .plan-schedule .schedule-month>.btn:last-child {grid-column:auto;justify-self:stretch;margin:0}
++ .main-content .plan-schedule .schedule-period>summary {padding-inline:4px}
++ .main-content .plan-schedule .schedule-month-fields :is(input,select) {min-inline-size:0;padding-inline:8px}
++ .main-content .plan-schedule .schedule-add {flex:none;inline-size:44px;min-inline-size:44px;min-block-size:44px;padding:8px;margin:0}
++ .main-content .plan-schedule .schedule-add>span {display:none}
++ .main-content .plan-schedule .schedule-days {gap:20px}
++ .main-content .plan-schedule .schedule-day {gap:6px}
++}
++
++@media(max-width:760px) {
++ .schedule-period-options {max-block-size:calc(100dvh - 20rem);overflow:auto;overscroll-behavior:contain}
++}
++
++@media(max-width:360px) {
++ .schedule-period-options {max-block-size:calc(100dvh - 23rem)}
++}
+--- a/apps/web/src/lib/training-history.ts
++++ b/apps/web/src/lib/training-history.ts
+@@ -38,8 +38,13 @@
+             blocksById.set(row.id, row);
+             const existing = blocksBySession.get(row.data.sessionId);
+             if (existing) existing.push(row); else blocksBySession.set(row.data.sessionId, [row]);
+-            const value = summary(row.data.sessionId);
+-            if (row.data.nameSnapshot && value.names.size < 4) value.names.add(row.data.nameSnapshot);
++
++        }
++    }
++    for (const [sessionId, blocks] of blocksBySession) {
++        const value = summary(sessionId);
++        for (const block of [...blocks].sort((a, b) => (a.data.position ?? 0) - (b.data.position ?? 0) || a.id.localeCompare(b.id))) {
++            if (block.data.nameSnapshot && value.names.size < 4) value.names.add(block.data.nameSnapshot);
+         }
+     }
+     for (const row of setRows) {
+--- a/apps/web/src/lib/exercise-names.ts
++++ b/apps/web/src/lib/exercise-names.ts
+@@ -21,7 +21,7 @@
+ }
+ for (const exercise of EXERCISE_DATASET) {
+     const names = datasetExerciseNames[exercise.id];
+-    if (names) add(exercise.name, names[0], names[1]);
++    if (names) add(exercise.name, names[0], names[1], exercise.id === '0327' ? ['Chest-supported dumbbell row', 'Chest supported row', '胸靠椅啞鈴划船'] : []);
+ }
+ for (const [en, zh, ja, ...aliases] of extraExerciseNames) add(en, zh, ja, aliases);
+ const searchByName = new Map<string, readonly string[]>();
+--- a/apps/web/src/lib/exercises.ts
++++ b/apps/web/src/lib/exercises.ts
+@@ -1,4 +1,5 @@
+ import { exerciseSearchNames, normalizeExerciseSearch } from './exercise-names.ts';
++import { t } from './i18n.ts';
+ import { recordRowsForKinds } from './record-view.ts';
+ import { latestPreference } from '../../../../packages/domain/preferences.ts';
+ import type { RecordRow } from '../../../../packages/domain/types.ts';
+@@ -127,11 +128,11 @@
+         const fallback = defaults.get(row.id), aliases = Array.isArray(row.data.aliases) ? row.data.aliases.map(text).filter(Boolean) : [];
+         for (const value of fallback ? [fallback.name, ...fallback.aliases] : [])
+             if (!aliases.some(alias => normalize(alias) === normalize(value))) aliases.push(value);
+-        return [row.id, { aliases, equipment: text(row.data.equipment) || text(fallback?.equipment), primaryMuscles: muscles(row).length ? muscles(row) : [...(fallback?.primaryMuscles || [])] }];
++        return [row.id, { aliases, equipment: t(text(row.data.equipment) || text(fallback?.equipment)), primaryMuscles: (muscles(row).length ? muscles(row) : [...(fallback?.primaryMuscles || [])]).map(t) }];
+     }));
+     const searchText = new Map(exercises.map(row => {
+         const data = metadata.get(row.id)!;
+-        return [row.id, normalize([...new Set([row.data.name, ...data.aliases].flatMap(exerciseSearchNames)), data.equipment, ...data.primaryMuscles].join(' '))];
++        return [row.id, normalize([...new Set([row.data.name, ...data.aliases].flatMap(exerciseSearchNames)), data.equipment, ...data.primaryMuscles, row.data.equipment, ...muscles(row)].join(' '))];
+     }));
+     const byId = new Map(exercises.map(row => [row.id, row]));
+     const sessions = new Map(eligible.filter(row => row.kind === 'sessions' && row.data.status !== 'skipped').map(row => [row.id, row]));
+--- a/apps/web/src/lib/translations/en.ts
++++ b/apps/web/src/lib/translations/en.ts
+@@ -117,5 +117,75 @@
+     "距離需為有效公尺數。": "Enter a valid distance in metres.",
+     "需要活動日期。": "An activity date is required.",
+     "食物熱效應設定無效。": "The thermic effect setting is invalid.",
+-    "WHOOP 匯出": "WHOOP export",
++    'WHOOP 匯出': 'WHOOP export',
++    "建立": "Create",
++    "建立課表": "Create plan",
++    "離線": "Offline",
++    "待同步": "Pending sync",
++    "重試": "Retry",
++    "需處理": "Needs attention",
++    "衝突": "Conflict",
++    "詳細設定": "Advanced settings",
++    "公斤": "kg",
++    "公分": "cm",
++    "槓鈴": "Barbell",
++    "啞鈴": "Dumbbell",
++    "自重": "Bodyweight",
++    "滑輪": "Cable",
++    "器械": "Machine",
++    "壺鈴": "Kettlebell",
++    "彈力帶": "Resistance band",
++    "上背": "Upper back",
++    "下背": "Lower back",
++    "胸肌": "Chest",
++    "胸": "Chest",
++    "背": "Back",
++    "肩": "Shoulders",
++    "肱二頭肌": "Biceps",
++    "肱三頭肌": "Triceps",
++    "股四頭肌": "Quadriceps",
++    "腿後肌群": "Hamstrings",
++    "臀肌": "Glutes",
++    "小腿": "Calves",
++    "腹肌": "Abdominals",
++    "核心": "Core",
++    "前臂": "Forearms",
++    "後三角肌": "Rear deltoids",
++    "斜方肌": "Trapezius",
++    "背闊肌": "Latissimus dorsi",
++    "手臂": "Arms",
++    "腿": "Legs",
++    "全身": "Full body",
++    "有氧": "Cardio",
++    "腿臀": "Legs and glutes",
++    "頸": "Neck",
++    "腿後肌": "Hamstrings",
++    "BOSU 平衡球": "BOSU ball",
++    "EZ 槓": "EZ bar",
++    "上肢測功車": "Upper body ergometer",
++    "六角槓": "Trap bar",
++    "史密斯": "Smith machine",
++    "固定式腳踏車": "Stationary bike",
++    "大槌": "Sledgehammer",
++    "奧林匹克槓鈴": "Olympic barbell",
++    "抗力球": "Stability ball",
++    "橢圓機": "Elliptical machine",
++    "滑雪機": "Ski ergometer",
++    "滾筒": "Foam roller",
++    "滾輪": "Ab wheel",
++    "登階機": "Stair climber",
++    "繩索": "Rope",
++    "藥球": "Medicine ball",
++    "負重": "Weighted",
++    "輔助": "Assisted",
++    "輪胎": "Tire",
++    "健康資料來源": "Health data sources",
++    "主要來源": "Primary source",
++    "心率、HRV、靜息心率": "Heart rate, HRV and resting heart rate",
++    "步數、距離、消耗": "Steps, distance and energy",
++    "跟隨主要來源": "Follow primary source",
++    "主要來源優先，自動補足缺項": "Prefer primary source; fill missing values",
++    "同步 WHOOP 新資料": "Sync new WHOOP data",
++    "Atlas 感測": "Atlas sensors",
++    "手動紀錄": "Manual records",
+ };
+--- a/apps/web/src/components/SettingsHealthDisplay.tsx
++++ b/apps/web/src/components/SettingsHealthDisplay.tsx
+@@ -3,6 +3,7 @@
+ import { latestPreference } from '../../../../packages/domain/preferences.ts';
+ import { healthDisplay, DISPLAY_SOURCES, type HealthDisplay, type DisplaySource } from '../lib/health-display.ts';
+ import { Button } from './ui.tsx';
++import { t } from '../lib/i18n.ts';
+ 
+ export function SettingsHealthDisplay({ctx}:{ctx:UIContext}){
+     const saved=healthDisplay(ctx.rows),row=latestPreference(ctx.rows,'health_display');
+@@ -13,17 +14,17 @@
+         if(!editing.current)setValue(saved);
+     },[ctx.user.id,saved.main,saved.pulse,saved.activity,saved.excludeWhoop]);
+     const change=(next:(current:HealthDisplay)=>HealthDisplay)=>{editing.current=true;setValue(next);};
+-    const choices=DISPLAY_SOURCES.filter(([key])=>!value.excludeWhoop||key!=='whoop').map(([key,label])=><option key={key} value={key}>{label}</option>);
+-    const field=(key:'pulse'|'activity',label:string)=><label className="field"><span>{label}</span><select aria-label={label} value={value[key]} onChange={e=>{const selected=e.currentTarget.value as HealthDisplay[typeof key];change(current=>({...current,[key]:selected}));}}><option value="main">跟隨主要來源</option><option value="auto">主要來源優先，自動補足缺項</option>{choices}</select></label>;
+-    return <section className="panel" id="health-display-source"><h2>健康資料來源</h2>
++    const choices=DISPLAY_SOURCES.filter(([key])=>!value.excludeWhoop||key!=='whoop').map(([key,label])=><option key={key} value={key}>{t(label)}</option>);
++    const field=(key:'pulse'|'activity',label:string)=><label className="field"><span>{t(label)}</span><select aria-label={t(label)} value={value[key]} onChange={e=>{const selected=e.currentTarget.value as HealthDisplay[typeof key];change(current=>({...current,[key]:selected}));}}><option value="main">{t('跟隨主要來源')}</option><option value="auto">{t('主要來源優先，自動補足缺項')}</option>{choices}</select></label>;
++    return <section className="panel" id="health-display-source"><h2>{t('健康資料來源')}</h2>
+         <form onSubmit={async e=>{e.preventDefault();setBusy(true);setError('');try{await ctx.write('preferences',{key:'health_display',...value},row?.id,false,row?.revision);editing.current=false;ctx.toast('已儲存');}catch(e:any){setError(e.message);}finally{setBusy(false);}}}>
+-            <div className="form-grid"><label className="field"><span>主要來源</span><select aria-label="主要來源" value={value.main} onChange={e=>{const selected=e.currentTarget.value as DisplaySource;change(current=>({...current,main:selected}));}}>{choices}</select></label>
++            <div className="form-grid"><label className="field"><span>{t('主要來源')}</span><select aria-label={t('主要來源')} value={value.main} onChange={e=>{const selected=e.currentTarget.value as DisplaySource;change(current=>({...current,main:selected}));}}>{choices}</select></label>
+             {field('pulse','心率、HRV、靜息心率')}{field('activity','步數、距離、消耗')}</div>
+             <label className="checkbox"><input type="checkbox" checked={!value.excludeWhoop} onChange={e=>{const checked=e.currentTarget.checked;change(current=>({
+                 ...current,excludeWhoop:!checked,
+                 ...(!checked?{main:current.main==='whoop'?'samsung_health':current.main,pulse:current.pulse==='whoop'?'auto':current.pulse,activity:current.activity==='whoop'?'auto':current.activity}:{})
+-            }));}}/>同步 WHOOP 新資料</label>
+-            {error&&<p role="alert" className="error-box">{error}</p>}<div className="form-actions"><Button kind="primary" type="submit" disabled={busy}>{busy?'儲存中…':'儲存'}</Button></div>
++            }));}}/>{t('同步 WHOOP 新資料')}</label>
++            {error&&<p role="alert" className="error-box">{t(error)}</p>}<div className="form-actions"><Button kind="primary" type="submit" disabled={busy}>{t(busy?'儲存中…':'儲存')}</Button></div>
+         </form>
+     </section>;
+ }

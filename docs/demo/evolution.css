@@ -352,3 +352,46 @@ body.mode-after.direction-b.design-a.empty-conversations .entry-message{grid-row
 body.mode-after.direction-b.design-a.empty-conversations .entry-contact{grid-row:4!important}
 body.mode-after.direction-b.design-a.empty-conversations .entry-message textarea{height:12rem;min-height:10rem;flex:none}
 @media(max-width:760px){body.mode-after.direction-b.design-a.empty-conversations .entry-form{padding:12px 8px 20px!important}}
+
+/* Refinement 50: a working page, complete document identities, and unobscured feedback. */
+body.mode-after.direction-b.design-a.empty-conversations .entry-form{max-width:68rem!important;min-height:calc(100dvh - 48px);grid-template-rows:auto auto minmax(18rem,1fr) auto;gap:20px!important}
+body.mode-after.direction-b.design-a.empty-conversations .entry-heading{flex-wrap:nowrap;align-items:center;gap:16px}
+body.mode-after.direction-b.design-a.empty-conversations .entry-heading h1{flex:1;min-width:0;max-width:none}
+body.mode-after.direction-b.design-a.empty-conversations .entry-actions{flex:none;margin:0}
+body.mode-after.direction-b.design-a.empty-conversations .entry-message textarea{height:100%;min-height:18rem;flex:1}
+.mode-after.design-a .note-row strong{display:block;-webkit-line-clamp:unset;overflow:visible;white-space:normal;overflow-wrap:break-word}
+.mode-after.design-a .note-row p{color:#625b50}
+.mode-after.design-a .document-title{max-block-size:min(7lh,30dvh);overflow-y:auto}
+.mode-after .editor-panel>.toast.inline-feedback{position:static;inset:auto;transform:none;align-self:stretch;flex:none;max-width:none;min-width:0;margin:0;border-radius:0;box-shadow:none;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;white-space:normal;font-size:.875rem;line-height:1.5}
+.mode-after .editor-panel>.toast.inline-feedback[hidden]{display:none!important}
+.mode-after .editor-panel>.toast.inline-feedback button{min-height:44px;flex:none}
+@media(max-width:760px){
+ body.mode-after.direction-b.design-a.empty-conversations .conversation-entry{padding:8px 12px!important}
+ body.mode-after.direction-b.design-a.empty-conversations .entry-form{padding:0 8px 16px!important;min-height:0;grid-template-rows:auto auto auto auto;gap:12px!important}
+ body.mode-after.direction-b.design-a.empty-conversations .entry-heading{padding-bottom:10px}
+ body.mode-after.direction-b.design-a.empty-conversations .entry-heading h1{font-size:1.5rem!important;line-height:1.25!important}
+ body.mode-after.direction-b.design-a.empty-conversations .entry-message textarea{height:max(12rem,42dvh);min-height:10rem}
+ .mode-after.design-a .document-title{padding-bottom:10px!important;margin-bottom:12px!important}
+}
+
+/* Refinement 51: readable prose and one compact conversation action bar. */
+.mode-after.design-a .document-text:not([hidden]),.mode-after.design-a .document-preview:not([hidden]){display:block;max-inline-size:66ch;margin-inline:auto}
+.mode-after .thread-top .link-document>.icon{display:none}
+.mode-after .table-wrap tbody th{font-weight:600;text-align:left;font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+ body.mode-after[data-scene="inbox"]:has(.inbox-workspace.mobile-detail) .demo-bar{display:none!important}
+ .mode-after .thread-top .link-document{flex:0 0 44px;width:44px;min-width:44px;min-height:44px;padding:8px}
+ .mode-after .thread-top .link-document>.icon{display:block}
+ .mode-after .thread-top .document-action-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .mode-after .thread-top .reply-jump{margin-inline-start:auto;padding-inline:12px}
+}
+@media(max-width:600px){
+ .mode-after .table-wrap{overflow:visible}
+ .mode-after .table-wrap table,.mode-after .table-wrap tbody{display:block;width:100%;min-width:0}
+ .mode-after .table-wrap thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .mode-after .table-wrap tr[data-record]{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+ .mode-after .table-wrap tr[data-record]>th{display:block;position:static;width:auto;min-width:0;padding:8px 10px;background:#e7ece1;border:0;white-space:normal}
+ .mode-after .table-wrap tr[data-record]>td{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;position:static;min-width:0;width:auto;border:0;padding:6px 10px;text-align:right;white-space:normal}
+ .mode-after .table-wrap tr[data-record]>td::before{content:attr(data-label);text-align:left;font:inherit;color:var(--muted);overflow-wrap:break-word}
+ .mode-after .table-wrap tr[data-record]>td:last-child{border-top:1px solid var(--line);font-weight:600}
+}

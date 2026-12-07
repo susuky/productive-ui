@@ -181,3 +181,22 @@
  .hero .hero-copy{gap:12px}
  .hero-description{font-size:.9375rem;line-height:1.6}
 }
+
+/* Refinement 16: long native fields keep the remaining inquiry in reach. */
+#purpose{field-sizing:content;min-height:3.4em;max-height:8em;height:auto;overflow-y:auto;resize:vertical}
+#notes,#inquiry-text{field-sizing:fixed;min-height:min(12rem,40dvh);height:min(28rem,60dvh);max-height:none;overflow-y:auto;resize:vertical}
+@media(max-width:600px){
+ .hero{gap:10px;padding-bottom:20px}
+ .hero .hero-photo img{aspect-ratio:2.3;object-position:20% 50%}
+ .hero-description{margin:0}
+ .works.section{padding-top:36px}
+}
+
+/* Refinement 17: the photographs follow one concise section heading. */
+.works .section-heading{margin-bottom:20px}
+.works #work-title{text-wrap:balance}
+@media(max-width:600px){
+ .works.section{padding-top:28px}
+ .works .section-heading{margin-bottom:16px}
+ .works .gallery-toolbar{padding-bottom:16px}
+}

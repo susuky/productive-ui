@@ -1,0 +1,54 @@
+--- a/docs/studies/plain-brief-photography/index.html
++++ b/docs/studies/plain-brief-photography/index.html
+@@ -6,7 +6,7 @@
+ <title>慢日攝影網站範例 — Productive UI</title>
+ <meta name="description" content="由 Productive UI 製作的可操作攝影網站範例：瀏覽拍攝方向、比較完整方案、選擇參考照片，編輯、保存並交付拍攝詢問。">
+ <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+-<link rel="stylesheet" href="style.css?v=refinement6b"><script src="owner-config.js" defer></script><script src="app.js?v=179" defer></script><script src="offline.js" defer></script>
++<link rel="stylesheet" href="style.css?v=refinement6b"><script src="owner-config.js" defer></script><script src="app.js?v=182" defer></script><script src="offline.js" defer></script>
+ 
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/studies/plain-brief-photography/">
+ <meta name="robots" content="index,follow,max-image-preview:large">
+@@ -23,7 +23,7 @@
+ <meta name="twitter:image" content="https://susuky.github.io/productive-ui/assets/social.png">
+ <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://susuky.github.io/productive-ui/studies/plain-brief-photography/#example", "name": "慢日攝影網站範例 — Productive UI", "description": "由 Productive UI 製作的可操作攝影網站範例：瀏覽拍攝方向、比較完整方案、選擇參考照片，編輯、保存並交付拍攝詢問。", "url": "https://susuky.github.io/productive-ui/studies/plain-brief-photography/", "isPartOf": {"@type": "WebSite", "name": "Productive UI", "url": "https://susuky.github.io/productive-ui/"}}</script>
+ 
+-<link rel="stylesheet" href="evolution.css?v=179">
++<link rel="stylesheet" href="evolution.css?v=182">
+ </head>
+ <body>
+ <a class="skip-link" href="#main">跳至內容</a>
+@@ -69,9 +69,9 @@
+ <section id="inquiry-view" class="inquiry section" hidden aria-labelledby="inquiry-title">
+ <div class="inquiry-heading"><a class="inquiry-back" href="#work" aria-label="回作品選輯">←</a><h1 id="inquiry-title" tabindex="-1">拍攝詢問</h1><div class="inquiry-actions"><button type="submit" form="inquiry-form" id="save-draft" class="button secondary" aria-label="儲存草稿" aria-describedby="save-status" title="儲存草稿"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3h1ZM7 3v6h10V3M7 21v-8h10v8"/></svg><span class="save-label">儲存</span></button><button id="open-handoff" class="button primary" type="button" aria-label="寄送詢問">寄送<span class="send-context">詢問</span></button></div><details class="draft-menu" id="draft-menu"><summary aria-label="移轉草稿" title="移轉草稿"><span>移轉</span></summary><div class="draft-tools"><button type="button" id="download-draft" class="text-button">下載草稿 ↓</button><button type="button" id="import-button" class="text-button">匯入草稿 ↑</button><input type="file" id="import-draft" accept=".json,application/json" hidden><p id="export-status" role="status" aria-live="polite" aria-atomic="true"></p><p id="save-status" role="status" aria-live="polite">尚未開始填寫</p></div></details></div>
+ <div class="inquiry-layout"><form id="inquiry-form" autocomplete="on">
+-<fieldset><legend><span>01</span> 想怎麼拍</legend><div class="form-grid"><label>拍攝方案<select name="service" id="service"><option value="">先一起討論</option><option value="portrait">個人人像</option><option value="family">家庭日常</option><option value="brand">個人品牌</option></select></label><label>拍攝人數<input id="people" name="people" type="number" min="1" max="30" inputmode="numeric" placeholder="例如：3"></label><label id="month-field">希望月份<input id="month" name="month" type="month"></label><label id="date-field" hidden>指定日期<input id="date" name="date" type="date"></label><label>時間安排<select name="timing" id="timing"><option value="flexible">時間彈性</option><option value="weekday">平日較方便</option><option value="weekend">週末較方便</option><option value="fixed">指定日期</option></select></label><label class="span-two">拍攝地點<select name="location" id="location"><option value="">想一起討論</option><option value="outdoor">台南街巷／騎樓</option><option value="home">自己的家</option><option value="workplace">工作場域</option><option value="studio">租借攝影棚</option></select></label><label class="span-two">照片用途<textarea id="purpose" name="purpose" rows="2" placeholder="例如：紀念一家三口、更新品牌網站" maxlength="200"></textarea></label></div></fieldset>
+-<fieldset><legend><span>02</span> 想留下的細節</legend><label>拍攝想法與需求<textarea id="notes" name="notes" rows="6" placeholder="喜歡的氛圍、想一起入鏡的人、需要協助的地方……" maxlength="5000"></textarea></label><div id="selected-refs" class="selected-refs"></div></fieldset>
+-<fieldset><legend><span>03</span> 怎麼稱呼你</legend><div class="form-grid"><label>你的名字<input name="name" id="name" autocomplete="name" placeholder="希望我們怎麼叫你"></label><label>聯絡方式<input name="contact" id="contact" autocomplete="email" maxlength="200" placeholder="Email 或 LINE ID"></label></div></fieldset>
++<fieldset><legend><span>01</span> 想怎麼拍</legend><div class="form-grid"><label>拍攝方案<select name="service" id="service"><option value="">先一起討論</option><option value="portrait">個人人像</option><option value="family">家庭日常</option><option value="brand">個人品牌</option></select></label><label>拍攝人數<input id="people" name="people" type="number" min="1" max="30" inputmode="numeric" placeholder="例如：3"></label><label id="month-field">希望月份<input id="month" name="month" type="month"></label><label id="date-field" hidden>指定日期<input id="date" name="date" type="date"></label><label>時間安排<select name="timing" id="timing"><option value="flexible">時間彈性</option><option value="weekday">平日較方便</option><option value="weekend">週末較方便</option><option value="fixed">指定日期</option></select></label><label class="span-two">拍攝地點<select name="location" id="location"><option value="">想一起討論</option><option value="outdoor">台南街巷／騎樓</option><option value="home">自己的家</option><option value="workplace">工作場域</option><option value="studio">租借攝影棚</option></select></label><label class="span-two">照片用途<textarea id="purpose" name="purpose" rows="2" placeholder="例如：紀念一家三口、更新品牌網站"></textarea></label></div></fieldset>
++<fieldset><legend><span>02</span> 想留下的細節</legend><label>拍攝想法與需求<textarea id="notes" name="notes" rows="6" placeholder="喜歡的氛圍、想一起入鏡的人、需要協助的地方……"></textarea></label><div id="selected-refs" class="selected-refs"></div></fieldset>
++<fieldset><legend><span>03</span> 怎麼稱呼你</legend><div class="form-grid"><label>你的名字<input name="name" id="name" autocomplete="name" placeholder="希望我們怎麼叫你"></label><label>聯絡方式<input name="contact" id="contact" autocomplete="email" placeholder="Email 或 LINE ID"></label></div></fieldset>
+ 
+ 
+ </form>
+--- a/docs/studies/plain-brief-photography/sw.js
++++ b/docs/studies/plain-brief-photography/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='manri-canonical-17-v1';
+-const FILES=["owner-config.js", "./", "index.html", "credits.html", "app.js?v=179", "offline.js", "evolution.css?v=179", "style.css?v=refinement6b", "assets/tainan-alley.jpg", "assets/tainan-shennong.jpg", "assets/ATTRIBUTION.json", "assets/TAINAN-SOURCES.json", "assets/favicon.svg", "assets/portrait-sun.jpg", "assets/portrait-smile.jpg", "assets/family-breakfast.jpg", "assets/family-kitchen.jpg", "assets/brand-hands.jpg", "assets/brand-studio.jpg", "assets/noto-serif-tc-display.woff2", "assets/cormorant-normal.woff2", "assets/cormorant-italic.woff2", "assets/OFL-NotoSerifTC.txt", "assets/OFL-CormorantGaramond.txt"];
++const CACHE='manri-canonical-18-v1';
++const FILES=["owner-config.js", "./", "index.html", "credits.html", "app.js?v=182", "offline.js", "evolution.css?v=182", "style.css?v=refinement6b", "assets/tainan-alley.jpg", "assets/tainan-shennong.jpg", "assets/ATTRIBUTION.json", "assets/TAINAN-SOURCES.json", "assets/favicon.svg", "assets/portrait-sun.jpg", "assets/portrait-smile.jpg", "assets/family-breakfast.jpg", "assets/family-kitchen.jpg", "assets/brand-hands.jpg", "assets/brand-studio.jpg", "assets/noto-serif-tc-display.woff2", "assets/cormorant-normal.woff2", "assets/cormorant-italic.woff2", "assets/OFL-NotoSerifTC.txt", "assets/OFL-CormorantGaramond.txt"];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(caches.open(CACHE).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)));});
+--- a/docs/work/index.html
++++ b/docs/work/index.html
+@@ -54,7 +54,7 @@
+ <a href="../studies/festival/"><div class="work-image festival"><img src="../studies/festival/evidence/final-1440.jpg" width="1440" height="960" alt="Afterimage's expressive yellow and black film programme"></div><div class="work-caption"><h2>Afterimage</h2><span>Film festival <b aria-hidden="true">↗</b></span></div></a>
+ </article>
+ <article class="work-card" data-category="creative" data-search="慢日 manri photography photo studio family portrait 台南 攝影 家庭">
+-<a href="../studies/plain-brief-photography/"><div class="work-image manri"><img src="assets/manri16.jpg" width="1440" height="960" alt="慢日 pairs natural family and studio photographs with a restrained Tainan identity"></div><div class="work-caption"><h2>慢日 <span class="name-latin">MANRI</span></h2><span>Photography <b aria-hidden="true">↗</b></span></div></a>
++<a href="../studies/plain-brief-photography/"><div class="work-image manri"><img src="assets/manri18.jpg" width="1440" height="900" alt="慢日 pairs a natural studio portrait with its restrained Tainan identity"></div><div class="work-caption"><h2>慢日 <span class="name-latin">MANRI</span></h2><span>Photography <b aria-hidden="true">↗</b></span></div></a>
+ </article>
+ <article class="work-card" data-category="workspaces" data-search="stillwork workspace inbox conversations documents writing analytics">
+ <a href="../demo/?scene=inbox&amp;mode=after"><div class="work-image"><img src="assets/stillwork51.jpg" width="1440" height="900" alt="Stillwork's centered native manuscript and linked conversation action" loading="lazy"></div><div class="work-caption"><h2>Stillwork</h2><span>Workspace <b aria-hidden="true">↗</b></span></div></a>

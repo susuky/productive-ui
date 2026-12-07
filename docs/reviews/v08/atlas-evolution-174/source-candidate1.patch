@@ -1,0 +1,32 @@
+--- a/apps/web/src/pages/Training.css
++++ b/apps/web/src/pages/Training.css
+@@ -181,7 +181,7 @@
+ .training-history-options { align-items: center; min-block-size: 2.75rem; margin-block-end: .25rem; }
+ .training-page > .tabs { margin-block-end: 1rem; }
+ @media (max-width: 600px) {
+-  .training-page > .page-heading { flex-wrap: nowrap; gap: .625rem; }
++  .training-page > .page-heading { flex-wrap: wrap; gap: .625rem; }
+   .training-page > .page-heading h1 { font-size: 1.375rem; }
+   .training-heading-actions > .primary { padding-inline: .75rem; font-size: .875rem; }
+ }
+@@ -434,3 +434,9 @@
+ .workout-editor .training-exercise-block{scroll-margin-top:calc(var(--atlas-activity-dock-height,0px) + 60px)}
+ 
+ .workout-editor > .training-bottom-actions{position:static;display:flex;gap:.5rem;flex-wrap:wrap;margin:0;padding:1rem 0}.workout-editor > .training-bottom-actions>.btn{flex:1 1 9rem;min-inline-size:0}
++
++/* The history heading shares a row when its full controls fit. */
++.training-page > .page-heading > div {min-inline-size:0}
++.training-page > .page-heading > .training-heading-actions {flex:0 1 auto;max-inline-size:100%}
++.training-heading-actions > .primary {flex:1 1 auto;min-inline-size:0;white-space:normal}
++.training-heading-actions > .training-copy-last {flex-shrink:0}
+--- a/apps/web/src/pages/Settings.css
++++ b/apps/web/src/pages/Settings.css
+@@ -41,3 +41,8 @@
+ .sync-conflict-full .sync-conflict-versions { margin-block-start: .75rem; }
+ .sync-diagnostics { margin-block: .5rem 1rem; }
+ .sync-diagnostics > .panel { margin-block-start: .75rem; }
++
++/* Keep the section action with its heading, wrapping only when needed. */
++.settings-page .training-preferences > header {flex-wrap:wrap;gap:.5rem 1rem}
++.settings-page .training-preferences > header > h2 {min-inline-size:0}
++.settings-page .training-preferences > header > .btn {min-inline-size:0;max-inline-size:100%;white-space:normal;text-align:start}

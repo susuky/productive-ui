@@ -10,7 +10,7 @@ const photos = [
 {id:'portrait-smile',category:'portrait',title:'自己的樣子',description:'讓一個微笑自然發生。光線乾淨，距離剛好，用輕鬆的表情記下現在的你。',mood:'明亮色調 · 自然表情 · 人像',creator:'Michael Dam',source:'https://unsplash.com/photos/closeup-photography-of-woman-smiling-mEZ3PoFGs_k',alt:'綁起深色頭髮的女子穿著珊瑚色上衣，迎著光微笑'},
 {id:'portrait-sun',category:'portrait',title:'午後，剛剛好',description:'布幕把午後的光變得柔和。讓手與表情自由一點，留下此刻最有生命力的自己。',mood:'自然光 · 自由的姿態 · 人像',creator:'Zura Modebadze',source:'https://www.pexels.com/photo/alluring-woman-in-white-top-5457448/',alt:'穿白色上衣的女子舉起雙手，日光穿過身後的白色布幕'}
 ];
-const photoSource=p=>p.image||'assets/'+p.id+'.jpg';
+const photoSource=p=>(p.image||'assets/'+p.id+'.jpg');
 const services={portrait:{name:'個人人像',price:4800,minutes:60,images:12,people:'1 人',minPeople:1,maxPeople:1},family:{name:'家庭日常',price:6800,minutes:90,images:20,people:'2–5 人',minPeople:2,maxPeople:5},brand:{name:'個人品牌',price:9800,minutes:120,images:25,people:'1 人',minPeople:1,maxPeople:1}};
 const categoryNames={portrait:'人像',family:'家庭',brand:'個人品牌'};
 const timingNames={flexible:'時間彈性',weekday:'平日較方便',weekend:'週末較方便',fixed:'指定日期'};
@@ -45,10 +45,16 @@ function save({manual=false,edited=true,quiet=false}={}){
  if(edited)draft.updatedAt=now;
  const next={...draft};
  if(manual)next.savedAt=now;
- try{localStorage.setItem(KEY,JSON.stringify(next));draft=next;dirty=false;const recovered=storageError;storageError=false;if(!quiet||recovered)setSaveStatus(manual?'詢問草稿已保存':'草稿已自動保存');return true;}
+ try{localStorage.setItem(KEY,JSON.stringify(next));draft=next;dirty=false;const recovered=storageError;storageError=false;if(!quiet||recovered)setSaveStatus(manual?'詢問草稿已保存':'草稿已自動保存');else updateSaveButton();return true;}
  catch(e){dirty=true;storageError=true;setSaveStatus();return false;}
 }
+function updateSaveButton(){
+ const saved=!dirty&&!storageError&&!!draft.updatedAt,button=$('save-draft');
+ button.querySelector('.save-label').textContent=saved?'已存':'儲存';
+ button.title=saved?'已保存 · '+timeString(draft.updatedAt)+'；再次儲存':'儲存草稿';
+}
 function setSaveStatus(message){
+ updateSaveButton();
  const status=$('save-status');
  status.classList.toggle('error',storageError);
  if(storageError)status.textContent='瀏覽器儲存失敗。內容仍保留，可重試儲存或下載草稿。';
@@ -186,13 +192,17 @@ form.addEventListener('change',event=>{
 form.addEventListener('compositionstart',()=>composing=true);form.addEventListener('compositionend',()=>composing=false);
 form.addEventListener('keydown',e=>{if(e.key==='Enter'&&(composing||e.isComposing))e.preventDefault();});
 form.addEventListener('submit',event=>{event.preventDefault();if(composing)return;const edited=fields.some(k=>draft[k]!==$(k).value);fields.forEach(k=>draft[k]=$(k).value);const saved=save({manual:true,edited});renderSummary();toast(saved?'詢問草稿已保存':'儲存失敗，可在移轉草稿下載完整內容。');});
+function archiveFilename(extension){
+ const parts=[draft.name,draft.purpose].map((value,index)=>Array.from(value.trim().replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-')).slice(0,index?32:24).join('')).filter(Boolean);
+ return 'manri-'+(parts.join('—')||'inquiry')+'-'+(draft.date||draft.month||new Date().toISOString().slice(0,10))+'.'+extension;
+}
 function draftFeedback(message,error=false){
  const status=$('export-status');status.textContent=message;status.classList.toggle('error',error);
  $('draft-menu').open=true;
  return status;
 }
 $('download-draft').addEventListener('click',()=>{
- const ok=save({edited:false});const content=JSON.stringify(draft,null,2);const blob=new Blob([content],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='manri-inquiry-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ const ok=save({edited:false});const content=JSON.stringify(draft,null,2);const blob=new Blob([content],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=archiveFilename('json');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
  draftFeedback(ok?'已下載草稿，可在另一個裝置匯入。':'已下載目前的草稿；瀏覽器儲存失敗，下載檔保留全部內容。',!ok);
 });
 $('import-draft').addEventListener('change',async event=>{
@@ -253,7 +263,7 @@ $('handoff-form').addEventListener('submit',event=>{
  handoffStatus('完整郵件草稿已準備，並已要求瀏覽器開啟郵件程式。請在郵件程式確認後送出。');
 });
 $('download-email').addEventListener('click',()=>{
- downloadFile(emailDraft(),'message/rfc822','manri-inquiry.eml');
+ downloadFile(emailDraft(),'message/rfc822',archiveFilename('eml'));
  handoffStatus('已下載完整郵件草稿，內含詢問文字與原生 JSON 附件。可用郵件程式開啟後送出。');
 });
 $('share-inquiry').addEventListener('click',async()=>{
@@ -288,7 +298,7 @@ $('studio-settings-form').addEventListener('submit',event=>{
 });
 
 document.querySelector('.text-preview').addEventListener('toggle',()=>{$('inquiry-text').value=inquiryText();});
-$('download-text').addEventListener('click',()=>downloadFile(inquiryText(),'text/plain;charset=utf-8','manri-inquiry.txt'));
+$('download-text').addEventListener('click',()=>downloadFile(inquiryText(),'text/plain;charset=utf-8',archiveFilename('txt')));
 function route(){
  const isInquiry=location.hash==='#inquiry';document.body.classList.toggle('is-inquiry',isInquiry);$('home-view').hidden=isInquiry;$('inquiry-view').hidden=!isInquiry;
  $('toast').hidden=true;

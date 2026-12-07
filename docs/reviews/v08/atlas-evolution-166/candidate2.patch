@@ -1,0 +1,18 @@
+--- candidate1/TrainingComposition.css
++++ candidate2/TrainingComposition.css
+@@ -167,3 +167,15 @@
+   display:block;font-size:.8125rem;line-height:1.5;white-space:nowrap;color:var(--muted)
+  }
+ }
++
++/* Keep recording controls beside the date and the open menu inside the phone. */
++@media(max-width:760px){
++ .main-content .workout-editor>header.workout-session-header {row-gap:4px;padding-block-end:4px}
++ .main-content .workout-editor>header.workout-session-header>.training-date {flex:1 1 auto;min-inline-size:0;gap:0}
++ .main-content .workout-editor>header.workout-session-header>.workout-command-bar {margin-inline-start:auto}
++ .main-content .workout-editor .workout-command-bar .workout-secondary-actions {inline-size:min(22rem,calc(100vw - 3rem));max-block-size:min(50dvh,32rem);flex-direction:column;flex-wrap:nowrap;align-items:stretch}
++ .main-content .workout-editor .workout-secondary-actions>.btn,.main-content .workout-editor .workout-secondary-actions .session-activity-control>.btn {flex:0 0 auto;white-space:normal;text-align:start}
++ .main-content .workout-editor .workout-secondary-actions>.workout-recovery {flex:0 0 auto}
++ .main-content .workout-editor .workout-secondary-actions>.workout-recovery:not([open])>summary {inline-size:100%;justify-content:flex-start;gap:8px;padding-inline:12px}
++ .main-content .workout-editor .workout-secondary-actions>.workout-recovery:not([open])>summary>.workout-recovery-short {display:inline}
++}
