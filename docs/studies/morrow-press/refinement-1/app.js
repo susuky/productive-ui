@@ -1,0 +1,102 @@
+'use strict';
+const $=s=>document.querySelector(s);
+const paper={oat100:{name:'Oat',weight:100,cost:.12,color:'#eee3cb',note:'Warm, uncoated. Everyday flyers and inserts.'},chalk120:{name:'Chalk',weight:120,cost:.18,color:'#f7f3e9',note:'Soft white. Crisp type and graphic posters.'},fern160:{name:'Fern',weight:160,cost:.30,color:'#dfe5cb',note:'Pale green. Sturdy postcards and covers.'}};
+const inks={Cobalt:'#2351A2',Orange:'#E96739',Forest:'#32654A',Coral:'#D85D78',Black:'#202321'};
+const KEY='morrow-press-v1';
+let state,selected,query='',filter='all',incoming,writeError='';
+const clone=v=>JSON.parse(JSON.stringify(v));
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
+const dateLabel=s=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+function cost(j){const sheets=Math.ceil(Number(j.quantity)/(j.format==='A5'?2:1)),setup=12*j.inks.length*j.sides,ink=.035*sheets*j.inks.length*j.sides,pap=sheets*paper[j.paper].cost,trim=j.trim?8:0;return{sheets,setup,ink,paper:pap,trim,total:Math.round((setup+ink+pap+trim)*100)/100};}
+function base(id){return state.jobs.find(j=>j.id===id);}
+function current(id=selected){return state.drafts[id]||base(id);}
+function records(){return [...state.jobs.map(j=>current(j.id)),...Object.values(state.drafts).filter(j=>!base(j.id))];}
+function matches(){return records().filter(j=>(filter==='all'||j.status===filter)&&[j.title,j.client,j.contact,j.id].join(' ').toLowerCase().includes(query.toLowerCase()));}
+function persist(next){try{localStorage.setItem(KEY,JSON.stringify(next));writeError='';return true;}catch(e){writeError='Could not save on this device. Keep this tab open and try Save job again.';return false;}}
+function imageURL(j){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent((state.artworks[j.art]||state.artworks.seed).replaceAll('INK_A',inks[j.inks[0]]).replaceAll('INK_B',inks[j.inks[1]]).replaceAll('PAPER',paper[j.paper].color));}
+function setStatus(text,error=false){const n=$('#save-message');if(n.textContent!==text)n.textContent=text;n.parentElement.classList.toggle('error',error);}
+function renderList(){
+ $('#jobs').innerHTML=matches().map(j=>'<button class="job-item" data-job="'+esc(j.id)+'" aria-current="'+(j.id===selected)+'"><img src="'+imageURL(j)+'" alt=""><span><strong>'+esc(j.title)+'</strong><small>'+esc(j.quantity)+' copies · '+esc(j.format)+' · '+dateLabel(j.due)+'</small><small>'+esc(j.status)+'</small>'+(state.drafts[j.id]?'<small class="pending">Pending edits</small>':'')+'</span></button>').join('')||'<p class="no-results">No matching jobs.</p>';
+}
+function renderSummary(){
+ const j=current();if(!j)return;
+ const c=cost(j);$('#job-id').textContent=j.id+' · '+j.status.toUpperCase();$('#job-title').textContent=j.title;$('#job-client').textContent=j.client;
+ $('#paper-note').textContent=paper[j.paper].note;$('#sheets').textContent=Number.isFinite(c.sheets)?c.sheets:'—';
+ $('#total').value=Number.isFinite(c.total)?money(c.total):'—';
+ $('#art-caption').textContent=j.format+' · '+paper[j.paper].name+' '+paper[j.paper].weight+' gsm';
+ const url=imageURL(j);if($('#artwork').getAttribute('src')!==url)$('#artwork').src=url;
+ $('#artwork').alt=j.title+' — original '+j.inks.join(' and ')+' artwork';
+ $('#ink-samples').innerHTML=j.inks.map(i=>'<span style="background:'+inks[i]+'"></span>').join('');
+ $('#cost-lines').innerHTML=[['Press setup',c.setup],['Ink impressions',c.ink],['Paper · '+c.sheets+' sheets',c.paper],['Trimming',c.trim]].map(([l,v])=>'<div><dt>'+l+'</dt><dd>'+money(v)+'</dd></div>').join('');
+ $('#discard').hidden=!state.drafts[selected];
+ $('#save-message').disabled=!state.drafts[selected];
+ setStatus(writeError||(state.drafts[selected]?'Pending edits · kept on this device':'Saved on this device'),!!writeError);
+}
+function renderForm(){
+ const j=current();if(!j)return;
+ for(const key of ['quantity','format','paper','sides','due','status','notes'])$('#'+key).value=j[key];
+ $('#ink1').value=j.inks[0];$('#ink2').value=j.inks[1];$('#trim').checked=j.trim;
+ $('#ink2').setCustomValidity('');
+ renderSummary();
+}
+function render(){const list=matches();if(!list.some(j=>j.id===selected))selected=list[0]?.id;$('#work').hidden=!selected;$('#empty').hidden=!!selected;renderList();if(selected)renderForm();}
+function selectJob(id){selected=id;document.body.classList.remove('list-mode');history.replaceState(null,'','#'+id);render();window.scrollTo(0,0);}
+function draft(j){const next=clone(state);if(same(j,base(j.id)))delete next.drafts[j.id];else next.drafts[j.id]=j;persist(next);state=next;renderList();renderSummary();}
+function readFields(){const j=clone(current());for(const k of ['format','paper','due','status','notes'])j[k]=$('#'+k).value;j.quantity=Number($('#quantity').value);j.sides=Number($('#sides').value);j.inks=[$('#ink1').value,$('#ink2').value];j.trim=$('#trim').checked;return j;}
+function save(event){event?.preventDefault();const j=readFields();$('#ink2').setCustomValidity(j.inks[0]===j.inks[1]?'Choose a different second ink.':'');if(!$('#job-form').reportValidity())return;const next=clone(state),idx=next.jobs.findIndex(x=>x.id===selected);if(idx<0)next.jobs.push(j);else next.jobs[idx]=j;delete next.drafts[selected];if(persist(next)){state=next;renderList();renderSummary();}else renderSummary();}
+function details(){const j=current();for(const k of ['title','client','contact','email','art'])$('#details-form').elements[k].value=j[k];$('#details-dialog').showModal();}
+function download(){const blob=new Blob([JSON.stringify(state,null,2)+'\n'],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='MorrowPress-workspace.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#workspace-menu').open=false;$('#connection').textContent='Workspace exported';}
+function compareQuantities(){
+ if(!$('#quantity').reportValidity())return;
+ const j=readFields(),q=j.quantity,quantities=[...new Set([Math.max(25,Math.round(q*.8)),q,Math.min(2000,Math.round(q*1.4))])];
+ $('#compare-options').innerHTML=quantities.map(n=>{const total=cost({...j,quantity:n}).total;return '<button type="button" class="quantity-option" data-quantity="'+n+'" aria-current="'+(n===q)+'"><span class="option-quantity">'+n+' <small>copies</small></span> <span class="option-price"><span class="option-total">'+money(total)+'</span> <span class="option-unit">'+money(total/n)+' / copy</span></span></button>';}).join('');
+ $('#compare-dialog').showModal();
+}
+
+function reviewChanges(){
+ const saved=base(selected),pending=current();
+ const fields=[['title','Job title'],['client','Client'],['contact','Contact'],['email','Email'],['art','Artwork'],['quantity','Copies'],['format','Format'],['paper','Paper'],['inks','Ink colours'],['sides','Printed sides'],['trim','Trim to size'],['due','Due date'],['status','Production state'],['notes','Production notes']];
+ const value=(key,v)=>v===undefined?'—':key==='paper'?paper[v].name+' · '+paper[v].weight+' gsm':key==='inks'?v.join(' + '):key==='trim'?(v?'Yes':'No'):key==='sides'?(v===2?'Two-sided':'One-sided'):key==='art'?$('#details-form [name="art"] option[value="'+v+'"]').textContent:String(v);
+ const row=(label,before,after,cls='')=>'<div class="'+cls+'"><dt>'+esc(label)+'</dt><dd><span><span class="sr">Saved: </span>'+esc(before)+'</span><span aria-hidden="true">→</span><strong><span class="sr">Pending: </span>'+esc(after)+'</strong></dd></div>';
+ $('#changed-values').innerHTML=fields.filter(([key])=>!same(saved?.[key],pending[key])).map(([key,label])=>row(label,value(key,saved?.[key]),value(key,pending[key]))).join('')+row('Estimated total',saved?money(cost(saved).total):'—',money(cost(pending).total),'price-change');
+ $('#changes-dialog').showModal();
+}
+
+function wire(){
+ for(const id of ['ink1','ink2'])$('#'+id).innerHTML=Object.keys(inks).map(i=>'<option>'+i+'</option>').join('');
+ $('#jobs').addEventListener('click',e=>{const b=e.target.closest('[data-job]');if(b){selectJob(b.dataset.job);$('#quantity').focus({preventScroll:true});}});
+ $('#search').addEventListener('input',e=>{query=e.target.value;render();});
+ $('#filter').addEventListener('change',e=>{filter=e.target.value;render();});
+ $('#clear-search').onclick=()=>{query='';filter='all';$('#search').value='';$('#filter').value='all';render();$('#search').focus();};
+ $('#job-form').addEventListener('input',e=>{if(e.target.matches('input,select,textarea')){$('#ink2').setCustomValidity('');draft(readFields());}});
+ $('#job-form').addEventListener('submit',save);
+ $('#discard').onclick=()=>{const next=clone(state);delete next.drafts[selected];if(persist(next)){state=next;render();$('#quantity').focus();}else renderSummary();};
+ $('#compare').onclick=compareQuantities;
+ $('#save-message').onclick=reviewChanges;
+ $('#compare-options').onclick=e=>{const option=e.target.closest('[data-quantity]');if(!option)return;const j=readFields();j.quantity=Number(option.dataset.quantity);draft(j);renderForm();$('#compare-dialog').close();$('#compare').focus({preventScroll:true});};
+ $('#edit-details').onclick=details;
+ $('#details-form').onsubmit=e=>{e.preventDefault();const j=clone(current());for(const k of ['title','client','contact','email','art'])j[k]=$('#details-form').elements[k].value;draft(j);$('#details-dialog').close();};
+ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).close());
+ $('#open-art').onclick=()=>{const j=current();$('#full-art').src=imageURL(j);$('#full-art').alt=$('#artwork').alt;$('#art-dialog-title').textContent=j.title;$('#art-dialog').showModal();};
+ $('#back').onclick=()=>{document.body.classList.add('list-mode');$('#search').focus({preventScroll:true});window.scrollTo(0,0);};
+ $('#home').onclick=()=>{document.body.classList.add('list-mode');$('#search').focus();};
+ $('#new').onclick=()=>{const id='MP-'+(Math.max(1042,...records().map(j=>Number(j.id.split('-')[1])||0))+1);const j={id,title:'Untitled print job',client:'New client',contact:'',email:'',art:'seed',quantity:100,format:'A5',paper:'oat100',inks:['Cobalt','Orange'],sides:1,trim:false,due:'2026-12-18',status:'Draft',notes:''};const next=clone(state);next.drafts[id]=j;persist(next);state=next;query='';filter='all';$('#search').value='';$('#filter').value='all';selectJob(id);details();};
+ $('#export').onclick=download;
+ $('#import').onclick=()=>$('#import-file').click();
+ $('#import-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;$('#workspace-menu').open=false;try{const value=JSON.parse(await file.text());if(value.format!=='morrow-press'||!Array.isArray(value.jobs)||!value.drafts||!value.artworks)throw new Error('Choose a Morrow Press workspace JSON file.');incoming=value;$('#import-description').textContent=value.jobs.length+' saved jobs and '+Object.keys(value.drafts).length+' pending edits from '+file.name;$('#import-error').textContent='';$('#confirm-import').hidden=false;}catch(error){incoming=null;$('#import-description').textContent='This file could not be opened.';$('#import-error').textContent=error.message;$('#confirm-import').hidden=true;}$('#import-dialog').showModal();e.target.value='';};
+ $('#confirm-import').onclick=()=>{if(incoming&&persist(incoming)){state=incoming;incoming=null;selected=state.jobs[0]?.id||Object.keys(state.drafts)[0];query='';filter='all';$('#search').value='';$('#filter').value='all';render();$('#import-dialog').close();$('#quantity').focus();}else $('#import-error').textContent=writeError;};
+ document.addEventListener('click',e=>{if(!e.target.closest('#workspace-menu'))$('#workspace-menu').open=false;});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#workspace-menu').open){$('#workspace-menu').open=false;$('#workspace-menu summary').focus();}if((e.ctrlKey||e.metaKey)&&e.key==='s'&&!e.isComposing){e.preventDefault();if(current())save();}});
+ window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(current(id)){selected=id;render();}});
+ window.addEventListener('offline',()=>$('#connection').textContent='Offline · local workspace');
+ window.addEventListener('online',()=>$('#connection').textContent='Local workspace');
+}
+async function init(){
+ const seed=await fetch('seed.json').then(r=>r.json());
+ try{const stored=localStorage.getItem(KEY);state=stored?JSON.parse(stored):seed;if(!stored)persist(seed);}catch(e){state=seed;writeError='Could not read local workspace. Export your work before closing.';}
+ selected=location.hash.slice(1)||state.jobs[0]?.id||Object.keys(state.drafts)[0];wire();render();
+ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('#connection').textContent=navigator.onLine?'Available offline':'Offline · local workspace').catch(()=>$('#connection').textContent='Local workspace');}
+}
+init().catch(error=>{$('#job-title').textContent='Workspace could not open';$('#job-client').textContent=error.message;console.error(error);});

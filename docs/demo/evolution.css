@@ -395,3 +395,16 @@ body.mode-after.direction-b.design-a.empty-conversations .entry-message textarea
  .mode-after .table-wrap tr[data-record]>td::before{content:attr(data-label);text-align:left;font:inherit;color:var(--muted);overflow-wrap:break-word}
  .mode-after .table-wrap tr[data-record]>td:last-child{border-top:1px solid var(--line);font-weight:600}
 }
+
+/* Original images stay with the manuscript, in their supplied order. */
+.mode-after .document-images{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:20px;max-width:66ch;margin:0 auto 28px}
+.mode-after .document-images[hidden]{display:none}
+.mode-after .document-images figure{margin:0;min-width:0}
+.mode-after .document-image-link{display:block;background:#eee9de;outline-offset:3px}
+.mode-after .document-images img{display:block;width:100%;height:11rem;object-fit:contain}
+.mode-after .document-images figcaption{display:flex;align-items:center;gap:8px;border-bottom:1px solid #d7cfc2;min-width:0}
+.mode-after .document-images figcaption>a{flex:1;min-width:0;color:#625346;font-size:.8125rem;line-height:1.5;overflow-wrap:anywhere;padding-block:8px}
+.mode-after .document-images figcaption>.icon-btn{flex:none;min-width:44px;min-height:44px}
+.mode-after #attach-note-image{flex:none}
+@media(max-width:760px){.mode-after .document-images{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mode-after .document-images img{height:8rem}}
+@media(max-width:360px){.mode-after .document-images{grid-template-columns:minmax(0,1fr)}}

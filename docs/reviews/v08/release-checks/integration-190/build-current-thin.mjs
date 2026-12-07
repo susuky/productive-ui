@@ -1,0 +1,15 @@
+import { build } from '/home/nvidia/ping/training-atlas/node_modules/vite/dist/node/index.js';
+import { atlasLazyLocale } from '/home/nvidia/ping/productive-ui/.artifacts/release-integration-190/source-current/apps/web/vite.config.ts';
+import { offlineWorkerSource } from '/home/nvidia/ping/training-atlas/scripts/offline-worker.ts';
+import { copyFileSync, symlinkSync, writeFileSync, readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+const source='/home/nvidia/ping/productive-ui/.artifacts/release-integration-190/source-current';
+const baseline='/home/nvidia/ping/training-atlas/apps/web/dist';
+const output=process.argv[2] || '/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-185/dist-candidate';
+await build({configFile:false,root:resolve(source,'apps/web'),publicDir:false,plugins:[atlasLazyLocale(source)],build:{outDir:output,emptyOutDir:true,target:'es2022'}});
+for(const name of ['icon.svg','manifest.webmanifest','reminders-sw.js']) copyFileSync(resolve(baseline,name),resolve(output,name));
+for(const name of ['exercise-media','third-party-notices']) symlinkSync(resolve(baseline,name),resolve(output,name),'dir');
+const walk=(dir,prefix='')=>readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(resolve(dir,entry.name),prefix+entry.name+'/'):['/'+prefix+entry.name]);
+const files=walk(resolve(output,'assets'),'assets/').concat(['/index.html','/icon.svg','/manifest.webmanifest','/reminders-sw.js','/third-party-notices/index.json','/third-party-notices/README.md','/third-party-notices/GAPS.md']);
+writeFileSync(resolve(output,'sw.js'),offlineWorkerSource(files,'atlas-current-190-'+Date.now()));
+console.log('THIN_CANDIDATE_READY',output);

@@ -1,0 +1,151 @@
+--- tested190/App.tsx
++++ merged-current/App.tsx
+@@ -2,7 +2,8 @@
+ import { clearMediaPreview, mediaSyncState, pruneMediaPreviews } from './lib/media.ts';
+ import * as React from 'react';
+ import { createPortal } from 'react-dom';
+-const Wellness = React.lazy(() => import('./pages/Wellness.tsx').then(module => ({ default: module.Wellness })));
++const loadWellness = () => import('./pages/Wellness.tsx');
++const Wellness = React.lazy(() => loadWellness().then(module => ({ default: module.Wellness })));
+ import { displayPreferences, DEFAULT_DISPLAY, latestPreference } from '../../../packages/domain/preferences.ts';
+ import { setPresentationPreferences,today } from './lib/preferences.ts';
+ import { t, ensureLocale } from './lib/i18n.ts';
+@@ -33,7 +34,8 @@
+ const Overview = React.lazy(() => loadOverview().then(module => ({ default: module.Overview })));
+ const loadNativeOverview = () => import('./pages/NativeOverview.tsx');
+ const NativeOverview = React.lazy(() => loadNativeOverview().then(module => ({ default: module.NativeOverview })));
+-const Training = React.lazy(() => import('./pages/Training.tsx').then(module => ({ default: module.Training })));
++const loadTraining = () => import('./pages/Training.tsx');
++const Training = React.lazy(() => loadTraining().then(module => ({ default: module.Training })));
+ const Journal = React.lazy(() => import('./pages/Journal.tsx').then(module => ({ default: module.Journal })));
+ const Body = React.lazy(() => import('./pages/Body.tsx').then(module => ({ default: module.Body })));
+ const AdaptiveReview = React.lazy(() => import('./pages/AdaptiveReview.tsx').then(module => ({ default: module.AdaptiveReview })));
+@@ -181,6 +183,8 @@
+     mediaPending = 0;
+     fastRefreshGeneration = 0;
+     private snapshotRows?: { repo: Repository; stored: RecordRow[]; rows: RecordRow[] };
++    private hotRouteViews = new Map<string, { repo: Repository; scope: NonNullable<State['nativeRecordScope']>; stored: RecordRow[]; rows: RecordRow[]; privacyGeneration: number; localRefreshOrder: number }>();
++    private isHotRoute = (key: string) => key === 'overview' || key === 'body' || key === 'train' || key.startsWith('train:');
+     nextLocalRefreshOrder = 0;
+     erasing = new Map<string, Promise<void>>();
+     accountGeneration = 0;
+@@ -387,14 +391,33 @@
+     routeChanged = () => {
+         const route = location.hash.slice(1) || '/overview';
+         const key = nativeRouteRecords(route);
+-        this.setState(previous => ({ route, navigationEpoch: previous.navigationEpoch + 1, modal: null }), () => {
+-            if (this.repo?.readScopedView && this.state.user && this.state.nativeRecordScope?.key !== key) this.loadRouteRecords();
++        if (this.repo?.readScopedView) {
++            const load = key === 'overview' ? loadNativeOverview : key.startsWith('train') ? loadTraining
++                : ['/body/today','/body/activity','/body/journal-impact','/body/healthspan'].includes(route.split('?')[0]) ? loadWellness : undefined;
++            if (load) void load().catch(() => {});
++        }
++        let reused = false, needsRead = false;
++        this.setState(previous => {
++            needsRead = !!this.repo?.readScopedView && !!previous.user && previous.nativeRecordScope?.key !== key;
++            const cached = needsRead ? this.hotRouteViews.get(key) : undefined;
++            reused = !!cached && cached.repo === this.repo && !previous.reauthRequired && !!cached.scope.version &&
++                cached.scope.version === previous.nativeRecordScope?.version && cached.privacyGeneration === previous.privacyGeneration &&
++                cached.localRefreshOrder === previous.localRefreshOrder &&
++                (key !== 'overview' || cached.scope.day === nativeRecordDay(cached.rows, previous.user.timezone));
++            const next = { route, navigationEpoch: previous.navigationEpoch + 1, modal: null, rows: previous.rows, nativeRecordScope: previous.nativeRecordScope, recordLoadError: previous.recordLoadError };
++            if (!reused || !cached) return next;
++            this.snapshotRows = { repo: cached.repo, stored: cached.stored, rows: cached.rows };
++            return { ...next, rows: cached.rows, nativeRecordScope: cached.scope, recordLoadError: undefined };
++        }, () => {
++            if (!needsRead || this.state.route !== route) return;
++            if (reused) requestAnimationFrame(() => { if (this.alive && this.state.route === route) this.loadRouteRecords(); });
++            else this.loadRouteRecords();
+         });
+         if (!this.scheduler) this.wakeSync();
+     };
+     loadRouteRecords = () => {
+         const repo = this.repo, key = nativeRouteRecords(this.state.route);
+-        this.setState({ recordLoadError: undefined });
++        if (this.state.recordLoadError) this.setState({ recordLoadError: undefined });
+         void this.refresh().catch(() => {
+             if (this.alive && this.repo === repo && nativeRouteRecords(this.state.route) === key)
+                 this.setState({ recordLoadError: key });
+@@ -416,7 +439,7 @@
+     offline = () => this.setState({ status: '離線 · 已存本機' });
+     goto = (route: string) => { location.hash = route; };
+     toast = (s: string) => { this.setState({ toast: s }); clearTimeout(this.toastTimer); this.toastTimer = setTimeout(() => this.setState({ toast: '' }), 6500); };
+-    stopSync() { this.snapshotRows=undefined; clearTimeout(this.debounce); this.scheduler?.stop(); this.scheduler = undefined; this.syncClient?.stop(); this.syncClient = undefined; this.stopReminders?.(); this.stopReminders=undefined; this.reminderScheduler=undefined; }
++    stopSync() { this.snapshotRows=undefined; this.hotRouteViews.clear(); clearTimeout(this.debounce); this.scheduler?.stop(); this.scheduler = undefined; this.syncClient?.stop(); this.syncClient = undefined; this.stopReminders?.(); this.stopReminders=undefined; this.reminderScheduler=undefined; }
+     stopRestTimers() { this.restTimers?.stop(); }
+     startRestTimers(repo: Repository, userId: string) {
+         this.restTimers?.stop();
+@@ -434,7 +457,7 @@
+     }
+     startSync(repo: Repository) {
+         clearTimeout(this.sessionRetry); this.sessionRetry = undefined;
+-        this.syncClient = new SyncClient(repo, this.api, () => { if (this.repo === repo) void this.refresh().catch(error => { if (this.alive && this.repo === repo) this.toast(error.message); }); }, status => { if (this.alive && this.repo === repo) this.setState(previous => ({ status: status === '已同步' ? '紀錄已同步 · 檢查附件' : status, reauthRequired: previous.reauthRequired || status === '需重新登入' })); });
++        this.syncClient = new SyncClient(repo, this.api, () => { if (this.repo === repo) { this.hotRouteViews.clear(); void this.refresh().catch(error => { if (this.alive && this.repo === repo) this.toast(error.message); }); } }, status => { if (this.alive && this.repo === repo) this.setState(previous => ({ status: status === '已同步' ? '紀錄已同步 · 檢查附件' : status, reauthRequired: previous.reauthRequired || status === '需重新登入' })); });
+         let lastHealthSync = -Infinity;
+         this.scheduler = new SyncScheduler(this.syncClient, { synchronize: () => {
+             // Frequent record pulls must not repeatedly import the phone's health sources.
+@@ -451,7 +474,7 @@
+         const repo = this.repo, owner = this.state.user?.id;
+         const current = () => this.alive && !!repo && this.repo === repo && !!owner && this.state.user?.id === owner && !this.state.reauthRequired;
+         if (!current() || event?.userId !== owner) return;
+-        try { await this.refresh(); }
++        try { this.hotRouteViews.clear(); await this.refresh(); }
+         catch (error: any) { if (current()) this.toast(error.message); }
+     };
+     syncForegroundHealth(repo: Repository, automatic = true): Promise<HealthRefreshResult[]> {
+@@ -574,6 +597,7 @@
+     refresh = (changes?: readonly RecordRow[]): Promise<void> => {
+         const repo = this.repo;
+         if (!repo) return Promise.resolve();
++        if (changes?.length) this.hotRouteViews.clear();
+         const key = repo.readScopedView ? nativeRouteRecords(this.state.route) : 'full';
+         const scopedSets = key.startsWith('train') && this.state.nativeRecordScope?.key === key && changes?.every(row =>
+             row.kind === 'sets' && recordRowsByKind(this.state.rows, 'sets').some(previous => previous.id === row.id && previous.data.sessionId === row.data.sessionId));
+@@ -593,7 +617,7 @@
+     };
+     /** Incremental native view; re-read all rows only for full sync, account changes or privacy fences. */
+     refreshLocal = async (repo: Repository, changes: readonly RecordRow[]): Promise<void> => {
+-        const version = this.fastRefreshGeneration, order = ++this.nextLocalRefreshOrder, owner = this.state.user?.id;
++        const version = this.fastRefreshGeneration, order = ++this.nextLocalRefreshOrder, owner = this.state.user?.id, scopeKey = this.state.nativeRecordScope?.key;
+         if (!owner || !repo.readSummary || changes.some(row => row.userId !== owner)) return this.refresh();
+         const current = () => this.alive && this.repo === repo && this.state.user?.id === owner;
+         const summary = await repo.readSummary();
+@@ -604,7 +628,7 @@
+             // React can commit later. Check account/privacy/sync fences against that committed state.
+             if (!current() || previous.user?.id !== owner) return null;
+             reload = version !== this.fastRefreshGeneration
+-                || summary.privacyGeneration !== previous.privacyGeneration || order < previous.localRefreshOrder;
++                || summary.privacyGeneration !== previous.privacyGeneration || order < previous.localRefreshOrder || scopeKey !== previous.nativeRecordScope?.key;
+             if (reload) return null;
+             const merged = mergeLocalRecords(previous.rows, changes, owner);
+             if (!merged) { reload = true; return null; }
+@@ -665,8 +689,15 @@
+                     this.snapshotRows = { repo, stored, rows };
+                 }
+                 const changed = privacyGeneration !== (previous.privacyGeneration || 0);
++                const nativeRecordScope = key ? { key, day: scoped?.day, version: scoped?.view.version } : undefined;
++                if (changed || (scoped && previous.nativeRecordScope?.version && previous.nativeRecordScope.version !== scoped.view.version)) this.hotRouteViews.clear();
++                if (scoped && nativeRecordScope && this.isHotRoute(key!)) {
++                    this.hotRouteViews.delete(key!);
++                    this.hotRouteViews.set(key!, { repo, scope: nativeRecordScope, stored, rows, privacyGeneration, localRefreshOrder: localOrder });
++                    if (this.hotRouteViews.size > 4) this.hotRouteViews.delete(this.hotRouteViews.keys().next().value!);
++                }
+                 return { rows, pending: pendingCount+attachments.pending, status:previous.status==='已同步'&&(pendingCount||attachments.pending)?(attachments.failed?'同步待重試':'待同步'):previous.status, privacyGeneration, hint: changed ? {} : previous.hint, initialText: changed ? '' : previous.initialText, modal: changed && previous.modal?.privacySensitive ? null : previous.modal,
+-                    nativeRecordScope: key ? { key, day: scoped?.day, version: scoped?.view.version } : undefined, recordLoadError: undefined };
++                    nativeRecordScope, recordLoadError: undefined };
+             }, resolve));
+             if (!current()) return;
+             if (localChanged) continue;
+@@ -941,10 +972,10 @@
+         const current = () => this.alive && this.repo === repo && this.state.user?.id === user?.id && (!privacySensitive || generation === (this.state.privacyGeneration || 0));
+         const staleContextError = () => Error(t(privacySensitive && generation !== (this.state.privacyGeneration || 0) ? '資料權限已更新，請重新開啟紀錄。' : '帳號已變更，請重新開啟紀錄。'));
+         return { rows: this.state.rows, repo, restTimers: this.restTimers!, api: this.api, user, config: this.state.config || {}, syncStatus: this.state.status, pending: this.state.pending, privacyGeneration: this.state.privacyGeneration || 0,
+-            recordVersion: version && version + ':' + this.state.localRefreshOrder,
++            recordVersion: version && version + ':' + this.state.localRefreshOrder, recordSnapshotVersion: version,
+             healthRefresh: this.state.healthRefresh,
+             refreshHealth: () => current() ? this.syncForegroundHealth(repo,false) : Promise.resolve([]),
+-            refresh: () => current() ? this.refresh() : Promise.resolve(), sync: options => current() ? this.sync(options) : Promise.resolve(),
++            refresh: () => { if (!current()) return Promise.resolve(); this.hotRouteViews.clear(); return this.refresh(); }, sync: options => current() ? this.sync(options) : Promise.resolve(),
+             write: (...args) => { if (!current()) return Promise.reject(staleContextError()); return this.write(...args); },
+             writeBatch: entries => { if (!current()) return Promise.reject(staleContextError()); return this.writeBatch(entries); },
+             modal: (title, content) => { if (current() && route === this.state.route) this.setState({ modal: { title, content, ...(privacySensitive ? { privacySensitive: true } : {}) } }); },

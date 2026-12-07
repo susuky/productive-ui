@@ -1,0 +1,549 @@
+--- docs/studies/stillwork/refinement-51/demo/demo.js
++++ docs/studies/stillwork/refinement-52/demo/demo.js
+@@ -23,7 +23,8 @@
+ clock:'M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
+ download:'M12 3v12 m-5-5 5 5 5-5 M4 16v5h16v-5',
+ bolt:'m13 2-8 12h6l-1 8 9-13h-6z',
+-list:'M8 6h12 M8 12h12 M8 18h12 M3 6h1 M3 12h1 M3 18h1'
++list:'M8 6h12 M8 12h12 M8 18h12 M3 6h1 M3 12h1 M3 18h1',
++image:'M3 3h18v18H3z M3 17l6-6 5 5 3-3 4 4 M15 7h.01'
+ };
+ const icon = name => '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[name]+'"/></svg>';
+ const seedTickets = [
+@@ -78,17 +79,49 @@
+ let lastNoteId = Math.max(0,...state.notes.map(n=>n.id));
+ for(const n of recoveredDrafts){
+   const saved=savedNotes.find(item=>item.id===n.id);
+-  if(!saved||saved.title!==n.title||saved.body!==n.body){
++  if(noteChanged(n,saved)){
+     dirtyNotes.add(n.id);
+-    histories.set(n.id,{past:[{title:saved?.title??'Untitled',body:saved?.body??''}],future:[]});
++    histories.set(n.id,{past:[{title:saved?.title??'Untitled',body:saved?.body??'',...(saved?.attachments?{attachments:saved.attachments}:{})}],future:[]});
+   }
+ }
+ document.body.classList.toggle('embed',params.get('embed')==='1');
+ const ticketById = () => state.tickets.find(t=>t.id===selectedTicket);
+ const noteById = () => state.notes.find(n=>n.id===selectedNote);
+ 
++function readOriginalImage(file) {
++ return new Promise((resolve,reject)=>{
++  const reader=new FileReader();
++  reader.onerror=()=>reject(new Error('read'));
++  reader.onload=()=>{const image=new Image();image.onerror=()=>reject(new Error('image'));image.onload=()=>resolve({id:crypto.randomUUID(),name:file.name,type:file.type,size:file.size,lastModified:file.lastModified,width:image.naturalWidth,height:image.naturalHeight,dataURL:reader.result});image.src=reader.result;};
++  reader.readAsDataURL(file);
++ });
++}
++function validOriginalImage(image) {
++ return image&&typeof image.id==='string'&&typeof image.name==='string'&&typeof image.type==='string'&&Number.isFinite(image.size)&&Number.isFinite(image.lastModified)&&image.width>0&&image.height>0&&typeof image.dataURL==='string'&&/^data:image\/[a-z0-9.+-]+;base64,/i.test(image.dataURL);
++}
++function noteChanged(note,saved) {
++ const images=note.attachments||[],previous=saved?.attachments||[];
++ return !saved||saved.title!==note.title||saved.body!==note.body||images.length!==previous.length||images.some((image,index)=>image.id!==previous[index]?.id);
++}
++function noteImages(note) {
++ return (note.attachments||[]).map(image=>'<figure data-image="'+esc(image.id)+'"><a class="document-image-link" href="'+esc(image.dataURL)+'" download="'+esc(image.name)+'" aria-label="Download '+esc(image.name)+'"><img src="'+esc(image.dataURL)+'" alt="'+esc(image.name)+'" width="'+image.width+'" height="'+image.height+'"></a><figcaption><a href="'+esc(image.dataURL)+'" download="'+esc(image.name)+'">'+esc(image.name)+'</a><button type="button" class="icon-btn" data-remove-image="'+esc(image.id)+'" aria-label="Remove '+esc(image.name)+'">×</button></figcaption></figure>').join('');
++}
++function refreshNoteImages(){
++ const container=$('#note-images'),note=noteById();if(!container||!note)return;
++ container.innerHTML=noteImages(note);container.hidden=!note.attachments?.length;
++ for(const button of $$('[data-remove-image]',container))button.onclick=()=>{pushHistory(note);note.attachments=note.attachments.filter(image=>image.id!==button.dataset.removeImage);markDirty(note);refreshNoteImages();$('#attach-note-image')?.focus();};
++}
++async function attachNoteImages(files){
++ if(!files.length)return;const note=noteById(),button=$('#attach-note-image');button.disabled=true;
++ try{
++  const images=await Promise.all([...files].map(readOriginalImage));
++  pushHistory(note);note.attachments=[...(note.attachments||[]),...images];
++  if(note.id===selectedNote){markDirty(note);refreshNoteImages();$('#note-images').scrollIntoView({block:'nearest'});}else persist();
++ }catch(_){toast('That image could not be opened. Choose an image file.');}
++ finally{button.disabled=false;$('#note-image-file').value='';}
++}
+ function workspaceSnapshot(notes = savedNotes, working = state.notes, selection = selectedNote) {
+-  const noteDrafts=working.filter(n=>{const saved=notes.find(item=>item.id===n.id);return !saved||saved.title!==n.title||saved.body!==n.body;}).map(n=>({...n}));
++  const noteDrafts=working.filter(n=>noteChanged(n,notes.find(item=>item.id===n.id))).map(n=>({...n}));
+   return {tickets:state.tickets,notes,noteDrafts,noteOrder:working.map(n=>n.id),selectedNote:selection,activity:state.activity};
+ }
+ function documentViewSnapshot() {
+@@ -359,7 +392,7 @@
+   const rows=state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+(dirtyNotes.has(note.id)?'Draft':activityTime('document',note.id))+'</small><p>'+esc(noteExcerpt(note.body,note.title))+'</p></button>').join('');
+   return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button>'+(linkedConversation?'<button class="btn linked-conversation" id="open-linked-conversation" aria-label="Reply in linked conversation" title="Open linked conversation">'+icon('arrow')+'<span class="linked-desktop-label">Conversation</span><span class="linked-phone-label">Reply</span></button>':'')+'<button class="btn primary" id="save-note"'+(!n||!dirtyNotes.has(n.id)?' disabled':'')+'>'+icon('check')+'<span class="save-label">'+(dirtyNotes.has(n?.id)?'Save':'Saved')+'</span></button><details class="notes-data-menu"><summary aria-label="Document actions" title="Document actions">'+icon('more')+'</summary><div>'+(linkedConversation?'<button type="button" id="unlink-conversation">Unlink conversation</button>':'')+(n?'<button type="button" id="delete-note">Delete document</button>':'')+'</div></details>',state.notes.length+(state.notes.length===1?' note':' notes'))+
+     banner('A home for your ideas','Capture your thoughts, revise your documents, and keep your work together.')+
+-    '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents"><div class="notes-list-head"><label class="note-search">'+icon('search')+'<span class="visually-hidden">Search notes</span><input type="search" id="notes-search" placeholder="Search notes" value="'+esc(notesQuery)+'"></label></div>'+rows+'<p class="notes-empty" hidden>No notes found.</p></section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><button class="icon-btn" id="redo-edit" aria-label="Redo edit" title="Redo">'+icon('redo')+'</button><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'<span class="outline-action-label">Outline</span></summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview" tabindex="-1"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Edit':'Preview')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty document-start"><button class="btn" id="empty-new-note"><span class="start-document-plus" aria-hidden="true">+</span>New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
++    '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents"><div class="notes-list-head"><label class="note-search">'+icon('search')+'<span class="visually-hidden">Search notes</span><input type="search" id="notes-search" placeholder="Search notes" value="'+esc(notesQuery)+'"></label></div>'+rows+'<p class="notes-empty" hidden>No notes found.</p></section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><button class="icon-btn" id="redo-edit" aria-label="Redo edit" title="Redo">'+icon('redo')+'</button><button class="icon-btn" id="attach-note-image" aria-label="Attach image" title="Attach image">'+icon('image')+'</button><input id="note-image-file" type="file" accept="image/*" multiple hidden><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'<span class="outline-action-label">Outline</span></summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><div id="note-images" class="document-images"'+(n.attachments?.length?'':' hidden')+'>'+noteImages(n)+'</div><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview" tabindex="-1"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Edit':'Preview')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty document-start"><button class="btn" id="empty-new-note"><span class="start-document-plus" aria-hidden="true">+</span>New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
+ }
+ function filterNotes() {
+   const query=notesQuery.trim().toLocaleLowerCase();
+@@ -536,7 +569,7 @@
+ let editGroup=null,preparedEdit=null;
+ function editSnapshot(n,field=document.activeElement){
+   const isField=field?.matches?.('#note-title,#note-body');
+-  return {title:n.title,body:n.body,...(isField?{field:field.id,start:field.selectionStart,end:field.selectionEnd,scrollTop:field.scrollTop}:{})};
++  return {title:n.title,body:n.body,...(n.attachments?{attachments:n.attachments}:{}),...(isField?{field:field.id,start:field.selectionStart,end:field.selectionEnd,scrollTop:field.scrollTop}:{})};
+ }
+ function pushHistory(n,field){
+   editGroup=null;
+@@ -560,7 +593,7 @@
+ function markDirty(n) {
+   fitDocumentTitle();syncHistoryControls();
+   const saved=savedNotes.find(note=>note.id===n.id);
+-  const dirty=!saved||saved.title!==n.title||saved.body!==n.body;
++  const dirty=noteChanged(n,saved);
+   if(dirty)dirtyNotes.add(n.id);else dirtyNotes.delete(n.id);
+   const kept=persist();
+   $('#save-state').title=kept?'Draft kept on this device':'Changes are only in this tab';
+@@ -667,7 +700,7 @@
+   if(!from?.length){toast(direction==='undo'?'No edits to undo.':'No edits to redo.');return;}
+   const to=h[direction==='undo'?'future':'past'];
+   editGroup=null;preparedEdit=null;to.push(editSnapshot(n,field));
+-  const next=from.pop();n.title=next.title;n.body=next.body;
++  const next=from.pop();n.title=next.title;n.body=next.body;if(next.attachments)n.attachments=next.attachments;else delete n.attachments;refreshNoteImages();
+   $('#note-title').value=n.title;$('#note-body').value=n.body;markDirty(n);
+   const target=$('#'+(next.field||field?.id||'note-body'));target?.focus({preventScroll:true});
+   if(target){const start=Math.min(next.start??target.selectionStart,target.value.length),end=Math.min(next.end??start,target.value.length);target.setSelectionRange(start,end);if(next.scrollTop!==undefined)target.scrollTop=next.scrollTop;}
+@@ -690,7 +723,7 @@
+   $('.demo-options').open=false;
+ }
+ function validNotes(notes){
+-  return Array.isArray(notes)&&notes.every(n=>Number.isSafeInteger(n.id)&&typeof n.title==='string'&&typeof n.body==='string'&&typeof n.time==='string'&&(n.conversationId===undefined||Number.isSafeInteger(n.conversationId)))&&new Set(notes.map(n=>n.id)).size===notes.length;
++  return Array.isArray(notes)&&notes.every(n=>Number.isSafeInteger(n.id)&&typeof n.title==='string'&&typeof n.body==='string'&&typeof n.time==='string'&&(n.conversationId===undefined||Number.isSafeInteger(n.conversationId))&&(n.attachments===undefined||Array.isArray(n.attachments)&&n.attachments.every(validOriginalImage)))&&new Set(notes.map(n=>n.id)).size===notes.length;
+ }
+ function validTickets(tickets){
+   return Array.isArray(tickets)&&new Set(tickets.map(t=>t.id)).size===tickets.length&&tickets.every(t=>Number.isSafeInteger(t.id)&&['name','email','time','subject','preview','body','color','draft'].every(k=>typeof t[k]==='string')&&['open','waiting','archived'].includes(t.status)&&Array.isArray(t.replies)&&t.replies.every(r=>typeof r==='string')&&(t.archivedFrom===undefined||['open','waiting'].includes(t.archivedFrom)));
+@@ -749,7 +782,7 @@
+     histories.clear();dirtyNotes.clear();
+     for(const n of w.noteDrafts){
+       const saved=savedNotes.find(item=>item.id===n.id);
+-      if(!saved||saved.title!==n.title||saved.body!==n.body){dirtyNotes.add(n.id);histories.set(n.id,{past:[{title:saved?.title??'Untitled',body:saved?.body??''}],future:[]});}
++      if(noteChanged(n,saved)){dirtyNotes.add(n.id);histories.set(n.id,{past:[{title:saved?.title??'Untitled',body:saved?.body??'',...(saved?.attachments?{attachments:saved.attachments}:{})}],future:[]});}
+     }
+     inboxQuery='';inboxFilter='active';undoArchive=null;scene='inbox';
+   }
+@@ -758,6 +791,9 @@
+ });
+ $('#notes-import-dialog').addEventListener('close',()=>{pendingBackup=null;});
+ function bindEditor() {
++  $('#attach-note-image')?.addEventListener('click',()=>$('#note-image-file').click());
++  $('#note-image-file')?.addEventListener('change',event=>attachNoteImages(event.target.files));
++  refreshNoteImages();
+   syncEditorPreview();
+   $('#open-linked-conversation')?.addEventListener('click',openLinkedConversation);
+   $('#unlink-conversation')?.addEventListener('click',unlinkConversation);
+--- docs/studies/stillwork/refinement-51/demo/evolution.css
++++ docs/studies/stillwork/refinement-52/demo/evolution.css
+@@ -395,3 +395,16 @@
+  .mode-after .table-wrap tr[data-record]>td::before{content:attr(data-label);text-align:left;font:inherit;color:var(--muted);overflow-wrap:break-word}
+  .mode-after .table-wrap tr[data-record]>td:last-child{border-top:1px solid var(--line);font-weight:600}
+ }
++
++/* Original images stay with the manuscript, in their supplied order. */
++.mode-after .document-images{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:20px;max-width:66ch;margin:0 auto 28px}
++.mode-after .document-images[hidden]{display:none}
++.mode-after .document-images figure{margin:0;min-width:0}
++.mode-after .document-image-link{display:block;background:#eee9de;outline-offset:3px}
++.mode-after .document-images img{display:block;width:100%;height:11rem;object-fit:contain}
++.mode-after .document-images figcaption{display:flex;align-items:center;gap:8px;border-bottom:1px solid #d7cfc2;min-width:0}
++.mode-after .document-images figcaption>a{flex:1;min-width:0;color:#625346;font-size:.8125rem;line-height:1.5;overflow-wrap:anywhere;padding-block:8px}
++.mode-after .document-images figcaption>.icon-btn{flex:none;min-width:44px;min-height:44px}
++.mode-after #attach-note-image{flex:none}
++@media(max-width:760px){.mode-after .document-images{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mode-after .document-images img{height:8rem}}
++@media(max-width:360px){.mode-after .document-images{grid-template-columns:minmax(0,1fr)}}
+--- docs/studies/stillwork/refinement-51/demo/index.html
++++ docs/studies/stillwork/refinement-52/demo/index.html
+@@ -11,7 +11,7 @@
+ <link rel="stylesheet" href="finish.css?v=35">
+ <link rel="stylesheet" href="v08.css?v=35">
+ <link rel="stylesheet" href="experience.css?v=75">
+-<script src="demo.js?v=156" defer></script>
++<script src="demo.js?v=183" defer></script>
+ <title>Stillwork — Local Conversations and Documents</title>
+ <meta name="description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/demo/">
+@@ -25,7 +25,7 @@
+ <meta name="twitter:title" content="Stillwork — Local Conversations and Documents">
+ <meta name="twitter:description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://susuky.github.io/productive-ui/demo/#page","name":"Stillwork — Local Conversations and Documents","description":"Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.","url":"https://susuky.github.io/productive-ui/demo/","inLanguage":"en","about":{"@id":"https://susuky.github.io/productive-ui/demo/#app","@type":"WebApplication","name":"Stillwork","url":"https://susuky.github.io/productive-ui/demo/"}}</script>
+-<link rel="stylesheet" href="evolution.css?v=156">
++<link rel="stylesheet" href="evolution.css?v=183">
+ </head>
+ <body class="mode-after direction-b design-a">
+ <a class="skip-link" href="#workspace">Skip to workspace</a>
+--- docs/studies/stillwork/refinement-51/demo/sw.js
++++ docs/studies/stillwork/refinement-52/demo/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='stillwork-refinement-51-v1';
+-const ASSETS=['./','./index.html','./demo.js?v=156','./evolution.css?v=156','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../../../../assets/fonts/manrope-latin.woff2'];
++const CACHE='stillwork-refinement-52-v1';
++const ASSETS=['./','./index.html','./demo.js?v=183','./evolution.css?v=183','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../../../../assets/fonts/manrope-latin.woff2'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}return r}).catch(async()=>{const c=await caches.open(CACHE);return await c.match(e.request)||e.request.mode==='navigate'&&await c.match('./index.html')}));});
+--- docs/studies/plain-brief-bookshop/refinement-14/app.js
++++ docs/studies/plain-brief-bookshop/refinement-15/app.js
+@@ -1,4 +1,4 @@
+-(() => {
++(async () => {
+ "use strict";
+ const KEY = "yebian-bookshop.v1";
+ const $ = (s,root=document) => root.querySelector(s);
+@@ -12,26 +12,53 @@
+ const shortDate = date => {const p=date.split("-");return Number(p[1])+" / "+Number(p[2]);};
+ const weekdays = ["日","一","二","三","四","五","六"];
+ const statusText = {pending:"待取",collected:"已取",cancelled:"已取消"};
+-let loadError="", db;
+-try {const text=localStorage.getItem(KEY);db=text?JSON.parse(text):freshData();if(!db||db.version!==1||!Array.isArray(db.books)||!Array.isArray(db.reservations))throw new Error("格式");}
+-catch(e){db=freshData();loadError="資料未能讀取。可從「書目與資料」匯入備份。";}
++// A completed transaction is the durable boundary for saved and pending work.
++let database;
++const openDatabase=()=>new Promise((resolve,reject)=>{
++ const request=indexedDB.open(KEY,1);
++ request.onupgradeneeded=()=>request.result.createObjectStore("workspace");
++ request.onsuccess=()=>resolve(request.result);
++ request.onerror=()=>reject(request.error);
++});
++function readWorkspace(){
++ return new Promise((resolve,reject)=>{const request=database.transaction("workspace").objectStore("workspace").get("current");request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
++}
++function writeWorkspace(snapshot){
++ return new Promise((resolve,reject)=>{const transaction=database.transaction("workspace","readwrite",{durability:"strict"});transaction.objectStore("workspace").put(snapshot,"current");transaction.oncomplete=()=>resolve();transaction.onabort=()=>reject(transaction.error);transaction.onerror=()=>{};});
++}
++let loadError="",db;
++try {
++ database=await openDatabase();db=await readWorkspace();
++ if(db===undefined){const legacy=localStorage.getItem(KEY);db=legacy?JSON.parse(legacy):freshData();await writeWorkspace(db);}
++ if(!db||db.version!==1||!Array.isArray(db.books)||!Array.isArray(db.reservations))throw new Error("格式");
++}catch(e){db=freshData();loadError="資料未能讀取。可從「書目與資料」匯入備份。";}
++let writes=Promise.resolve();
++const changes=new BroadcastChannel(KEY);
+ db.shop=db.shop||clone(window.YEBIAN_SHOP);
+ let draft=clone(db.draft||blankDraft()),recordDrafts=clone(db.recordDrafts||{}),bookDraft=clone(db.bookDraft||null);
+ let view=location.hash==="#desk"?"desk":"shelf",category="全部",query="",deskStatus="pending",deskQuery="";
+-let modalType="",returnFocus=null,activeRecord=null,bookEditingId=null,pendingImport=null,composing=false,lastTransition=null,deskFeedback=null,deskSearchOpen=false;
++let modalType="",returnFocus=null,activeRecord=null,bookEditingId=null,editingCoverMedia,pendingImport=null,composing=false,lastTransition=null,deskFeedback=null,deskSearchOpen=false;
+ const modal=$("#modal");
+ const closeIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+ const searchIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>';
+ function announce(text){$("#announcer").textContent="";requestAnimationFrame(()=>{$("#announcer").textContent=text;});}
+ function storageError(text){const el=$("#storageNotice");if(el.textContent!==text)el.textContent=text;if(el.hidden!==!text)el.hidden=!text;}
+ function commit(next,{quiet=false}={}){
+-  try {localStorage.setItem(KEY,JSON.stringify(next));db=next;storageError("");if(!quiet)updateHeader();return true;}
++ const snapshot=clone(next);
++ const result=writes.then(async()=>{
++  try{await writeWorkspace(snapshot);db=snapshot;storageError("");if(!quiet)updateHeader();changes.postMessage("saved");return true;}
+   catch(e){storageError("尚未存入這台電腦。請保留畫面，釋出瀏覽器儲存空間後再試，或先匯出資料。");return false;}
++ });
++ writes=result.then(()=>{});return result;
+ }
+ function workspace(){return {...clone(db),draft:clone(draft),recordDrafts:clone(recordDrafts),bookDraft:clone(bookDraft)};}
+-function saveDrafts({feedback=false}={}){
+- const ok=commit(workspace(),{quiet:true});const el=$("#draftState");
+- if(el&&(feedback||!ok)){if(el.hidden)el.hidden=false;const text=ok?"草稿已留在這台電腦":"草稿尚未存入這台電腦；輸入仍保留在畫面中。";if(el.textContent!==text)el.textContent=text;}
++let draftWrite=0;
++async function saveDrafts({feedback=false}={}){
++ const serial=++draftWrite,el=$("#draftState");
++ const show=text=>{if(el){el.dataset.label=text;el.setAttribute("aria-label",text);if(feedback)el.hidden=false;}};
++ show("儲存中…");
++ const ok=await commit(workspace(),{quiet:true});
++ if(serial===draftWrite)show(ok?"草稿已留在這台電腦":"草稿尚未存入這台電腦；輸入仍保留在畫面中。");
+  return ok;
+ }
+ function updateHeader(){
+@@ -43,6 +70,7 @@
+  $("#navDesk").setAttribute("aria-current",view==="desk"?"page":"false");
+ }
+ function cover(book,{mini=false,interactive=false}={}){
++ if(book.cover==="uploaded"&&book.coverMedia)return '<div class="'+(mini?'mini-cover':'cover')+' uploaded-cover"'+(interactive?'':' aria-hidden="true"')+'><img src="'+esc(book.coverMedia.dataURL)+'" alt="" width="'+book.coverMedia.width+'" height="'+book.coverMedia.height+'"></div>';
+  const kind=window.YEBIAN_ART[book.cover]?book.cover:"pages";
+  const art='<svg viewBox="0 0 240 320" aria-hidden="true">'+window.YEBIAN_ART[kind]+'</svg>';
+  if(mini)return '<div class="mini-cover '+kind+'" aria-hidden="true">'+art+'</div>';
+@@ -108,11 +136,11 @@
+  const p=db.shop;
+  showDialog("shop-settings","店家設定",'<form id="shopSettingsForm"><div class="dialog-body"><div class="field"><label for="shopName">店名</label><input id="shopName" name="name" required value="'+esc(p.name)+'"></div><div class="field"><label for="shopAddress">取書地址</label><input id="shopAddress" name="address" required value="'+esc(p.address)+'"></div><div class="field"><label for="shopHours">取書時段</label><textarea id="shopHours" name="hours" rows="3" required>'+esc(p.hours)+'</textarea></div><label class="owner-demo"><input type="checkbox" name="demo" '+(p.demo?'checked':'')+'>示範店家設定</label></div>'+footer('<button type="button" class="text-button" data-action="data">返回</button><button type="submit" class="button primary">儲存設定</button>')+'</form>');
+ }
+-function saveShopSettings(form){
++async function saveShopSettings(form){
+  const values=new FormData(form),next=workspace();
+  next.shop={...db.shop,name:String(values.get("name")).trim(),address:String(values.get("address")).trim(),hours:String(values.get("hours")).trim(),demo:values.has("demo")};
+  if(!next.shop.name||!next.shop.address||!next.shop.hours){feedback("請填妥店名、地址與取書時段。",true);return;}
+- if(!commit(next)){feedback("設定尚未儲存，請再試一次。",true);return;}
++ if(!await commit(next)){feedback("設定尚未儲存，請再試一次。",true);return;}
+  render();openData();feedback("店家設定已儲存");announce("店家設定已儲存");
+ }
+ 
+@@ -123,7 +151,7 @@
+   const b=db.books.find(x=>x.id===item.bookId);if(!b)return "";
+   return '<div class="cart-row">'+cover(b,{mini:true})+'<div><h3><button type="button" class="cart-title" data-action="book" data-id="'+esc(b.id)+'">'+esc(b.title)+'</button></h3><span class="numeric">'+money(b.price)+'</span><div class="quantity"><button type="button" data-action="quantity" data-id="'+esc(b.id)+'" data-delta="-1" aria-label="減少《'+esc(b.title)+'》數量">−</button><output aria-label="《'+esc(b.title)+'》數量">'+item.qty+'</output><button type="button" data-action="quantity" data-id="'+esc(b.id)+'" data-delta="1" aria-label="增加《'+esc(b.title)+'》數量">＋</button></div></div><button type="button" class="icon-button remove-button" data-action="remove" data-id="'+esc(b.id)+'" aria-label="移除《'+esc(b.title)+'》">'+closeIcon+'</button></div>';
+  }).join("");
+- const body='<form id="reservationForm"><div class="dialog-body"><div class="cart-items">'+rows+'</div><div class="field-row"><div class="field"><label for="customerName">怎麼稱呼你</label><input id="customerName" name="name" data-draft="name" autocomplete="name" required value="'+esc(draft.name)+'"></div><div class="field"><label for="customerContact">電話或 Email</label><input id="customerContact" name="contact" data-draft="contact" autocomplete="email" required value="'+esc(draft.contact)+'"></div></div><div class="field"><label for="pickupDate">哪天來取書</label><input id="pickupDate" name="pickupDate" data-draft="pickupDate" type="date" min="'+localDay()+'" required value="'+esc(draft.pickupDate)+'">'+pickupBlock()+'</div><div class="field"><label for="reservationNotes">給書店的備註 <span>選填</span></label><textarea id="reservationNotes" name="notes" data-draft="notes" rows="5" placeholder="取書時間、包裝，或想交代的事，都可以寫在這裡。">'+esc(draft.notes)+'</textarea><span id="draftState" class="draft-state">草稿會留在這台電腦</span></div><div class="form-total"><span>'+draft.items.reduce((n,i)=>n+i.qty,0)+' 本書 · 到店取書</span><b>'+money(cartTotal())+'</b></div></div>'+footer('<button type="button" class="text-button" data-action="close">繼續逛書</button><button id="reserveSubmit" class="button primary" type="submit">確認預留</button>')+'</form>';
++ const body='<form id="reservationForm"><div class="dialog-body"><div class="cart-items">'+rows+'</div><div class="field-row"><div class="field"><label for="customerName">怎麼稱呼你</label><input id="customerName" name="name" data-draft="name" autocomplete="name" required value="'+esc(draft.name)+'"></div><div class="field"><label for="customerContact">電話或 Email</label><input id="customerContact" name="contact" data-draft="contact" autocomplete="email" required value="'+esc(draft.contact)+'"></div></div><div class="field"><label for="pickupDate">哪天來取書</label><input id="pickupDate" name="pickupDate" data-draft="pickupDate" type="date" min="'+localDay()+'" required value="'+esc(draft.pickupDate)+'">'+pickupBlock()+'</div><div class="field"><label for="reservationNotes">給書店的備註 <span>選填</span></label><textarea id="reservationNotes" name="notes" data-draft="notes" rows="5" placeholder="取書時間、包裝，或想交代的事，都可以寫在這裡。">'+esc(draft.notes)+'</textarea><span id="draftState" class="draft-state" role="status" data-label="草稿會留在這台電腦" aria-label="草稿會留在這台電腦"></span></div><div class="form-total"><span>'+draft.items.reduce((n,i)=>n+i.qty,0)+' 本書 · 到店取書</span><b>'+money(cartTotal())+'</b></div></div>'+footer('<button type="button" class="text-button" data-action="close">繼續逛書</button><button id="reserveSubmit" class="button primary" type="submit">確認預留</button>')+'</form>';
+  showDialog("cart","替你留一本好書",body,"",{sheet:true});
+ }
+ function quantity(id,delta){
+@@ -132,7 +160,7 @@
+  saveDrafts();updateHeader();renderResults();renderCart();
+  requestAnimationFrame(()=>{const btn=[...modal.querySelectorAll("button")].find(b=>b.getAttribute("aria-label")===active);(btn||$("#customerName")||$(".dialog-heading button",modal))?.focus();});
+ }
+-function submitReservation(form){
++async function submitReservation(form){
+  if(composing)return;
+  const values=new FormData(form);
+  const data={name:String(values.get("name")||""),contact:String(values.get("contact")||""),pickupDate:String(values.get("pickupDate")||""),notes:String(values.get("notes")||"")};
+@@ -143,9 +171,9 @@
+  if(missing){feedback("清單裡有暫停預留的書，請先移除後再送出。",true);return;}
+  if(!draft.items.length)return;
+  const now=new Date().toISOString(),seq=db.nextReservation;
+- const record={id:"r-"+seq,code:"YB-"+String(seq).padStart(4,"0"),name:data.name,contact:data.contact,pickupDate:data.pickupDate,notes:data.notes,status:"pending",pickup:clone(db.shop),createdAt:now,updatedAt:now,items:draft.items.map(i=>{const b=db.books.find(x=>x.id===i.bookId);return {bookId:b.id,title:b.title,author:b.author,price:b.price,qty:i.qty,cover:b.cover};})};
++ const record={id:"r-"+seq,code:"YB-"+String(seq).padStart(4,"0"),name:data.name,contact:data.contact,pickupDate:data.pickupDate,notes:data.notes,status:"pending",pickup:clone(db.shop),createdAt:now,updatedAt:now,items:draft.items.map(i=>{const b=db.books.find(x=>x.id===i.bookId);return {bookId:b.id,title:b.title,author:b.author,price:b.price,qty:i.qty,cover:b.cover,...(b.coverMedia?{coverMedia:clone(b.coverMedia)}:{})};})};
+  const next=workspace();next.reservations.push(record);next.nextReservation=seq+1;next.draft=blankDraft();
+- if(!commit(next)){feedback("預留尚未送出。資料仍在這裡，釋出瀏覽器儲存空間後可再按「確認預留」。",true);return;}
++ if(!await commit(next)){feedback("預留尚未送出。資料仍在這裡，釋出瀏覽器儲存空間後可再按「確認預留」。",true);return;}
+  draft=blankDraft();updateHeader();render();showReceipt(record);announce("預留成功，編號 "+record.code+"。");
+ }
+ function recordTotal(r){return r.items.reduce((n,i)=>n+i.price*i.qty,0);}
+@@ -182,17 +210,17 @@
+  html+='<table class="reservation-table"><thead><tr><th scope="col">取書日期</th><th scope="col">讀者</th><th scope="col">預留書籍</th><th scope="col"><span class="sr-only">操作</span></th></tr></thead>'+groups.map(g=>'<tbody class="queue-group '+g.kind+'">'+(g.name?'<tr class="group-header"><th scope="rowgroup" colspan="4"><span>'+g.name+'</span><small>'+g.records.length+' 筆</small></th></tr>':"")+g.records.map(reservationRow).join("")+'</tbody>').join("")+'</table>';
+  el.innerHTML=html;
+ }
+-function quickCollect(id){
++async function quickCollect(id){
+  const r=db.reservations.find(r=>r.id===id);if(!r||r.status!=="pending")return;
+  const next=workspace();const target=next.reservations.find(r=>r.id===id);target.status="collected";target.updatedAt=new Date().toISOString();
+- if(!commit(next)){deskFeedback={error:true,text:"狀態尚未儲存，這筆預留仍為待取。請釋出儲存空間後再試。"};renderReservations();return;}
++ if(!await commit(next)){deskFeedback={error:true,text:"狀態尚未儲存，這筆預留仍為待取。請釋出儲存空間後再試。"};renderReservations();return;}
+  deskFeedback={text:r.name+" · "+r.code+" 已記為已取書",undo:{id,previous:"pending"}};
+  renderDesk();requestAnimationFrame(()=>$("#quickUndo")?.focus());announce(deskFeedback.text);
+ }
+-function quickUndo(){
++async function quickUndo(){
+  const undo=deskFeedback?.undo;if(!undo)return;
+  const next=workspace();const r=next.reservations.find(r=>r.id===undo.id);if(!r)return;r.status=undo.previous;r.updatedAt=new Date().toISOString();
+- if(!commit(next)){deskFeedback.text="復原尚未儲存，請再試一次。";deskFeedback.error=true;renderReservations();return;}
++ if(!await commit(next)){deskFeedback.text="復原尚未儲存，請再試一次。";deskFeedback.error=true;renderReservations();return;}
+  const id=undo.id;deskFeedback={text:r.name+" · "+r.code+" 已恢復待取"};renderDesk();requestAnimationFrame(()=>[...document.querySelectorAll('[data-action="quick-collect"]')].find(b=>b.dataset.id===id)?.focus());announce(deskFeedback.text);
+ }
+ function openRecord(id,message=""){
+@@ -205,27 +233,27 @@
+ function openRecordEditor(id){
+  const r=db.reservations.find(r=>r.id===id);if(!r)return;activeRecord=id;
+  const d=recordDrafts[id]||recordValues(r);
+- const body='<form id="recordEditForm" data-id="'+esc(id)+'"><div class="dialog-body"><p class="record-code" style="margin-bottom:20px">'+esc(r.code)+' · '+statusText[r.status]+'</p><div class="field"><label for="editName">讀者姓名</label><input id="editName" name="name" data-record-draft="name" value="'+esc(d.name)+'" required></div><div class="field"><label for="editContact">電話或 Email</label><input id="editContact" name="contact" data-record-draft="contact" value="'+esc(d.contact)+'" required></div><div class="field"><label for="editDate">取書日期</label><input id="editDate" name="pickupDate" data-record-draft="pickupDate" type="date" value="'+esc(d.pickupDate)+'" required></div><div class="field"><label for="editNotes">給書店的備註</label><textarea id="editNotes" name="notes" data-record-draft="notes" rows="8">'+esc(d.notes)+'</textarea><span id="draftState" class="draft-state" role="status"'+(recordDrafts[id]?'':' hidden')+'>'+(recordDrafts[id]?"有未儲存修改":"")+'</span></div></div>'+footer('<button type="button" class="text-button" data-action="discard-record" data-id="'+esc(id)+'">取消修改</button><button class="button primary" type="submit" id="recordSave">儲存修改</button>')+'</form>';
++ const body='<form id="recordEditForm" data-id="'+esc(id)+'"><div class="dialog-body"><p class="record-code" style="margin-bottom:20px">'+esc(r.code)+' · '+statusText[r.status]+'</p><div class="field"><label for="editName">讀者姓名</label><input id="editName" name="name" data-record-draft="name" value="'+esc(d.name)+'" required></div><div class="field"><label for="editContact">電話或 Email</label><input id="editContact" name="contact" data-record-draft="contact" value="'+esc(d.contact)+'" required></div><div class="field"><label for="editDate">取書日期</label><input id="editDate" name="pickupDate" data-record-draft="pickupDate" type="date" value="'+esc(d.pickupDate)+'" required></div><div class="field"><label for="editNotes">給書店的備註</label><textarea id="editNotes" name="notes" data-record-draft="notes" rows="8">'+esc(d.notes)+'</textarea><span id="draftState" class="draft-state" role="status"'+(recordDrafts[id]?'':' hidden')+' data-label="'+(recordDrafts[id]?"有未儲存修改":"")+'"></span></div></div>'+footer('<button type="button" class="text-button" data-action="discard-record" data-id="'+esc(id)+'">取消修改</button><button class="button primary" type="submit" id="recordSave">儲存修改</button>')+'</form>';
+  showDialog("edit-record","修改預留",body,"",{sheet:true,focus:"#editName"});
+ }
+-function saveRecord(form){
++async function saveRecord(form){
+  const id=form.dataset.id,r=db.reservations.find(r=>r.id===id);if(!r)return;
+  const values=Object.fromEntries(new FormData(form).entries());
+  if(!values.name.trim()||!values.contact.trim()){feedback("請填寫讀者姓名與聯絡方式。",true);return;}
+  const next=workspace();const updated=next.reservations.find(x=>x.id===id);Object.assign(updated,values,{updatedAt:new Date().toISOString()});delete next.recordDrafts[id];
+- if(!commit(next)){feedback("修改尚未儲存，輸入仍保留。釋出儲存空間後，請再按「儲存修改」。",true);return;}
++ if(!await commit(next)){feedback("修改尚未儲存，輸入仍保留。釋出儲存空間後，請再按「儲存修改」。",true);return;}
+  delete recordDrafts[id];lastTransition=null;renderDesk();openRecord(id,"取書資料已儲存");requestAnimationFrame(()=>$('.dialog-footer .primary',modal)?.focus());announce("取書資料已儲存");
+ }
+-function transition(id,status){
++async function transition(id,status){
+  const r=db.reservations.find(r=>r.id===id);if(!r||!statusText[status])return;
+  const next=workspace();const target=next.reservations.find(x=>x.id===id);target.status=status;target.updatedAt=new Date().toISOString();
+- if(!commit(next)){feedback("狀態尚未儲存。釋出儲存空間後，請再試一次。",true);return;}
++ if(!await commit(next)){feedback("狀態尚未儲存。釋出儲存空間後，請再試一次。",true);return;}
+  lastTransition={id,previous:r.status};renderDesk();openRecord(id,"已改為「"+statusText[status]+"」");requestAnimationFrame(()=>$('.dialog-footer .primary',modal)?.focus());announce(r.code+" 已改為"+statusText[status]);
+ }
+-function undoTransition(){
++async function undoTransition(){
+  if(!lastTransition)return;const {id,previous}=lastTransition;
+  const next=workspace(),r=next.reservations.find(x=>x.id===id);if(!r)return;r.status=previous;r.updatedAt=new Date().toISOString();
+- if(!commit(next)){feedback("復原尚未儲存，請再試一次。",true);return;}
++ if(!await commit(next)){feedback("復原尚未儲存，請再試一次。",true);return;}
+  lastTransition=null;renderDesk();openRecord(id,"已復原為「"+statusText[previous]+"」");requestAnimationFrame(()=>$('.dialog-footer .primary',modal)?.focus());
+ }
+ function download(filename,text,type="text/plain;charset=utf-8"){
+@@ -237,7 +265,8 @@
+  const text="頁邊 · 預留單\n"+r.code+" · "+statusText[r.status]+"\n\n讀者："+r.name+"\n聯絡："+r.contact+"\n取書："+r.pickupDate+"\n取書地點："+pickup.name+(pickup.demo?"（示範店家）":"")+"\n地址："+pickup.address+"\n取書時段："+pickup.hours+"\n\n"+r.items.map(i=>i.title+"｜"+i.author+"｜"+i.qty+" 本｜"+money(i.price*i.qty)).join("\n")+"\n\n合計："+money(recordTotal(r))+"\n\n給書店的備註：\n"+r.notes;
+  download("頁邊-"+r.code+".txt",text);feedback("預留單已下載");
+ }
+-function exportBackup(){
++async function exportBackup(){
++ await writes;
+  download("頁邊資料-"+localDay()+".json",JSON.stringify({app:"yebian",version:1,exportedAt:new Date().toISOString(),data:workspace()},null,2),"application/json;charset=utf-8");
+  feedback("資料已匯出，包含未送出的待預留與草稿。");announce("資料已匯出");
+ }
+@@ -250,6 +279,7 @@
+  const d=value.data;
+  if(!Array.isArray(d.books)||!Array.isArray(d.reservations)||!Array.isArray(d.draft?.items)||!Number.isInteger(d.nextReservation)||!Number.isInteger(d.nextBook))return false;
+  if(!d.books.every(b=>["id","title","author","category","description"].every(k=>typeof b[k]==="string")&&Number.isFinite(b.price)&&b.price>=0&&typeof b.available==="boolean"&&typeof b.visible==="boolean"))return false;
++ if(!d.books.every(book=>book.coverMedia==null||validOriginalImage(book.coverMedia))||(d.bookDraft?.coverMedia!=null&&!validOriginalImage(d.bookDraft.coverMedia)))return false;
+  if(!d.reservations.every(r=>["id","code","name","contact","pickupDate","notes","createdAt","updatedAt"].every(k=>typeof r[k]==="string")&&statusText[r.status]&&/^\d{4}-\d{2}-\d{2}$/.test(r.pickupDate)&&Array.isArray(r.items)&&r.items.every(i=>typeof i.title==="string"&&Number.isInteger(i.qty)&&i.qty>0&&Number.isFinite(i.price))))return false;
+  if(!["name","contact","pickupDate","notes"].every(k=>typeof d.draft[k]==="string")||!d.draft.items.every(i=>typeof i.bookId==="string"&&Number.isInteger(i.qty)&&i.qty>0&&d.books.some(b=>b.id===i.bookId)))return false;
+  return true;
+@@ -263,38 +293,71 @@
+   feedback("");
+  }catch(e){pendingImport=null;$("#importPreview").innerHTML="";feedback("這份檔案不是可讀取的頁邊資料。請選擇從「匯出全部資料」下載的 JSON 檔。",true);}
+ }
+-function confirmImport(){
++async function confirmImport(){
+  if(!pendingImport)return;
+  const next=clone(pendingImport);next.shop=next.shop||clone(window.YEBIAN_SHOP);next.recordDrafts=next.recordDrafts||{};next.bookDraft=next.bookDraft||null;
+- if(!commit(next)){feedback("資料尚未匯入，原本資料保持不變。請釋出儲存空間後再試。",true);return;}
++ if(!await commit(next)){feedback("資料尚未匯入，原本資料保持不變。請釋出儲存空間後再試。",true);return;}
+  draft=clone(next.draft);recordDrafts=clone(next.recordDrafts);bookDraft=clone(next.bookDraft);pendingImport=null;category="全部";query="";deskQuery="";render();openData();feedback("資料已匯入。書目、預留與草稿都已接續。");announce("資料已匯入");
+ }
+ function manageBooks(){
+- const body='<div class="dialog-body"><div class="book-manager">'+db.books.map(b=>'<div class="manager-row">'+cover(b,{mini:true})+'<div><h3>'+esc(b.title)+'</h3><p>'+esc(b.author)+' · '+money(b.price)+' · '+(!b.visible?"未上架":b.available?"可預留":"暫停預留")+'</p></div><button class="text-button" data-action="edit-book" data-id="'+esc(b.id)+'">編輯</button></div>').join("")+'</div></div>';
++ const body='<div class="dialog-body"><div class="book-manager">'+db.books.map(b=>'<div class="manager-row">'+cover(b,{mini:true})+'<div><h3>'+esc(b.title)+'</h3><p>'+esc(b.author)+' · '+money(b.price)+' · '+(!b.visible?"未上架":b.available?"可預留":"暫停預留")+'</p></div><button class="text-button" data-action="edit-book" data-id="'+esc(b.id)+'">'+(bookDraft?.editingId===b.id?'接續草稿':'編輯')+'</button></div>').join("")+'</div></div>';
+  showDialog("manage-books","<span>管理</span><wbr><span>書目</span>",body,footer(''),{wide:true});
+   modal.classList.add("book-manager-dialog");
+   $(".dialog-heading .icon-button",modal).insertAdjacentHTML("beforebegin",'<button class="text-button" data-action="data" aria-label="資料與移轉">資料</button><button class="button primary" data-action="edit-book" data-id="">新增書目</button>');
+ }
++function readOriginalImage(file) {
++ return new Promise((resolve,reject)=>{
++  const reader=new FileReader();
++  reader.onerror=()=>reject(new Error('read'));
++  reader.onload=()=>{const image=new Image();image.onerror=()=>reject(new Error('image'));image.onload=()=>resolve({id:crypto.randomUUID(),name:file.name,type:file.type,size:file.size,lastModified:file.lastModified,width:image.naturalWidth,height:image.naturalHeight,dataURL:reader.result});image.src=reader.result;};
++  reader.readAsDataURL(file);
++ });
++}
++function validOriginalImage(image) {
++ return image&&typeof image.id==='string'&&typeof image.name==='string'&&typeof image.type==='string'&&Number.isFinite(image.size)&&Number.isFinite(image.lastModified)&&image.width>0&&image.height>0&&typeof image.dataURL==='string'&&/^data:image\/[a-z0-9.+-]+;base64,/i.test(image.dataURL);
++}
++function bookCoverField(book) {
++ const media=book.coverMedia;
++ return '<div class="field book-cover-field" id="book-cover-field"><label for="editBookCover">書封</label><div class="cover-editor"><div class="cover-editor-preview">'+cover(book,{mini:true})+'</div><div class="cover-editor-controls"><select id="editBookCover" name="cover" data-book-draft="cover">'+Object.entries({river:"河流",pages:"書頁",plant:"植物",table:"餐桌",night:"夜窗",type:"文字",sea:"海岸",small:"日常",...(media?{uploaded:"自訂書封"}:{})}).map(([key,label])=>'<option value="'+key+'" '+(book.cover===key?'selected':'')+'>'+label+'</option>').join('')+'</select><div class="cover-editor-actions"><button type="button" class="text-button" data-action="upload-cover">'+(media?'更換圖片':'上傳書封')+'</button>'+(media?'<button type="button" class="icon-button" data-action="remove-cover" aria-label="移除自訂書封">'+closeIcon+'</button>':'')+'</div>'+(media?'<a class="cover-original" href="'+esc(media.dataURL)+'" download="'+esc(media.name)+'">'+esc(media.name)+'</a>':'')+'<input id="bookCoverFile" type="file" accept="image/*" hidden></div></div></div>';
++}
++function refreshBookCover(){
++ const form=$('#bookEditForm');if(!form)return;
++ const book={...bookFormValues(form),coverMedia:editingCoverMedia};
++ $('#book-cover-field').outerHTML=bookCoverField(book);
++}
++async function uploadBookCover(file){
++ if(!file)return;const form=$('#bookEditForm'),id=bookEditingId,button=$('[data-action="upload-cover"]',form);button.disabled=true;
++ try{
++  const media=await readOriginalImage(file);
++  if(!form.isConnected||bookEditingId!==id)return;
++  editingCoverMedia=media;
++  const values=bookFormValues(form);values.cover='uploaded';values.coverMedia=media;
++  bookDraft={editingId:id,...values};await saveDrafts({feedback:true});
++  $('#book-cover-field').outerHTML=bookCoverField(values);
++ }catch(_){feedback('這張圖片無法開啟，請選擇圖片檔。',true);}
++ finally{if(button.isConnected)button.disabled=false;}
++}
+ function openBookEditor(id){
+  const existing=db.books.find(b=>b.id===id);bookEditingId=id||"";
+  const b=bookDraft?.editingId===bookEditingId?bookDraft:{editingId:bookEditingId,...(existing||{title:"",author:"",category:"文學",price:0,description:"",note:"",cover:"pages",available:true,visible:true})};
++ editingCoverMedia=b.coverMedia;
+  const availability=!b.visible?"hidden":b.available?"available":"paused";
+- const body='<form id="bookEditForm"><div class="dialog-body"><div class="field"><label for="editBookTitle">書名</label><input id="editBookTitle" name="title" data-book-draft="title" value="'+esc(b.title)+'" required></div><div class="field-row"><div class="field"><label for="editBookAuthor">作者</label><input id="editBookAuthor" name="author" data-book-draft="author" value="'+esc(b.author)+'" required></div><div class="field"><label for="editBookCategory">分類</label><input id="editBookCategory" name="category" data-book-draft="category" value="'+esc(b.category)+'" required></div></div><div class="field-row"><div class="field"><label for="editBookPrice">價格（NT$）</label><input id="editBookPrice" name="price" data-book-draft="price" value="'+esc(b.price)+'" type="number" min="0" step="1" required></div><div class="field"><label for="editBookStatus">上架狀態</label><select id="editBookStatus" name="availability" data-book-draft="availability"><option value="available" '+(availability==="available"?"selected":"")+'>可預留</option><option value="paused" '+(availability==="paused"?"selected":"")+'>暫停預留</option><option value="hidden" '+(availability==="hidden"?"selected":"")+'>未上架</option></select></div></div><div class="field"><label for="editBookDescription">書籍介紹</label><textarea id="editBookDescription" name="description" data-book-draft="description" rows="5">'+esc(b.description)+'</textarea></div><div class="field-row"><div class="field"><label for="editBookNote">選書理由 <span>選填</span></label><textarea id="editBookNote" name="note" data-book-draft="note" rows="6">'+esc(b.note||"")+'</textarea></div><div class="field"><label for="editBookCover">書封樣式</label><select id="editBookCover" name="cover" data-book-draft="cover">'+Object.entries({river:"河流",pages:"書頁",plant:"植物",table:"餐桌",night:"夜窗",type:"文字",sea:"海岸",small:"日常"}).map(([k,v])=>'<option value="'+k+'" '+(b.cover===k?"selected":"")+'>'+v+'</option>').join("")+'</select></div></div><p id="draftState" class="draft-state">'+(bookDraft?.editingId===bookEditingId?"已接續未完成草稿":"書封上的書名會一起更新")+'</p></div>'+footer('<button type="button" class="text-button" data-action="discard-book">取消修改</button><button class="button primary" id="bookSave" type="submit" aria-label="儲存書目">儲存</button>')+'</form>';
++ const body='<form id="bookEditForm"><div class="dialog-body"><div class="field"><label for="editBookTitle">書名</label><textarea id="editBookTitle" name="title" data-book-draft="title" rows="1" required>'+esc(b.title)+'</textarea></div><div class="field-row"><div class="field"><label for="editBookAuthor">作者</label><input id="editBookAuthor" name="author" data-book-draft="author" value="'+esc(b.author)+'" required></div><div class="field"><label for="editBookCategory">分類</label><input id="editBookCategory" name="category" data-book-draft="category" value="'+esc(b.category)+'" required></div></div><div class="field-row"><div class="field"><label for="editBookPrice">價格（NT$）</label><input id="editBookPrice" name="price" data-book-draft="price" value="'+esc(b.price)+'" type="number" min="0" step="1" required></div><div class="field"><label for="editBookStatus">上架狀態</label><select id="editBookStatus" name="availability" data-book-draft="availability"><option value="available" '+(availability==="available"?"selected":"")+'>可預留</option><option value="paused" '+(availability==="paused"?"selected":"")+'>暫停預留</option><option value="hidden" '+(availability==="hidden"?"selected":"")+'>未上架</option></select></div></div><div class="field"><label for="editBookDescription">書籍介紹</label><textarea id="editBookDescription" name="description" data-book-draft="description" rows="5">'+esc(b.description)+'</textarea></div><div class="field-row"><div class="field"><label for="editBookNote">選書理由 <span>選填</span></label><textarea id="editBookNote" name="note" data-book-draft="note" rows="6">'+esc(b.note||"")+'</textarea></div>'+bookCoverField(b)+'</div><p id="draftState" class="draft-state" role="status" data-label="'+(bookDraft?.editingId===bookEditingId?"已接續未完成草稿":"")+'"></p></div>'+footer('<button type="button" class="text-button" data-action="discard-book">取消修改</button><button class="button primary" id="bookSave" type="submit" aria-label="儲存書目">儲存</button>')+'</form>';
+  showDialog("edit-book",existing?"編輯書目":"新增書目",body,"",{focus:"#editBookTitle"});
+  modal.classList.add("book-editor-dialog");
+ }
+ function bookFormValues(form){
+  const data=Object.fromEntries(new FormData(form).entries());
+- return {title:data.title,author:data.author,category:data.category,price:Number(data.price),description:data.description,note:data.note,cover:data.cover,available:data.availability==="available",visible:data.availability!=="hidden"};
+-}
+-function saveBook(form){
++ return {title:data.title,author:data.author,category:data.category,price:Number(data.price),description:data.description,note:data.note,cover:data.cover,...(editingCoverMedia===undefined?{}:{coverMedia:editingCoverMedia}),available:data.availability==="available",visible:data.availability!=="hidden"};
++}
++async function saveBook(form){
+  const values=bookFormValues(form);
+  if(!values.title.trim()||!values.author.trim()||!values.category.trim()){feedback("請填寫書名、作者與分類。",true);return;}
+  const next=workspace();
+  if(bookEditingId){const b=next.books.find(x=>x.id===bookEditingId);Object.assign(b,values);}
+  else{next.books.push({id:"book-"+next.nextBook,...values});next.nextBook++;}
+  next.bookDraft=null;
+- if(!commit(next)){feedback("書目尚未儲存，輸入仍保留。請釋出儲存空間後再試。",true);return;}
++ if(!await commit(next)){feedback("書目尚未儲存，輸入仍保留。請釋出儲存空間後再試。",true);return;}
+  bookDraft=null;category="全部";render();manageBooks();feedback("書目已儲存");announce("書目已儲存");
+ }
+ document.addEventListener("click",event=>{
+@@ -327,6 +390,8 @@
+  case "confirm-import":confirmImport();break;
+  case "manage-books":manageBooks();break;
+  case "edit-book":openBookEditor(id);break;
++ case "upload-cover":$("#bookCoverFile").click();break;
++ case "remove-cover":editingCoverMedia=null;if($("#editBookCover").value==="uploaded")$("#editBookCover").value="pages";bookDraft={editingId:bookEditingId,...bookFormValues($("#bookEditForm"))};saveDrafts({feedback:true});refreshBookCover();$('[data-action="upload-cover"]').focus();break;
+  case "discard-book":bookDraft=null;saveDrafts();manageBooks();break;
+  }
+ });
+@@ -351,20 +416,25 @@
+  if(event.target.matches(".status-select")){deskStatus=event.target.value;deskFeedback=null;document.querySelectorAll('[data-action="status-filter"]').forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.status===deskStatus)));renderReservations();return;}
+  if(event.target.id==="bookCategory"){category=event.target.value;document.querySelectorAll("[data-category]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.category===category)));renderResults();return;}
+   if(event.target.id==="backupFile")readImport(event.target.files[0]);
+- if(event.target.dataset.bookDraft){bookDraft={editingId:bookEditingId,...bookFormValues($("#bookEditForm"))};saveDrafts();}
+-});
+-document.addEventListener("submit",event=>{
+- if(event.target.id==="reservationForm"){event.preventDefault();if(!composing)submitReservation(event.target);}
+- if(event.target.id==="recordEditForm"){event.preventDefault();if(!composing)saveRecord(event.target);}
+- if(event.target.id==="bookEditForm"){event.preventDefault();if(!composing)saveBook(event.target);}
+- if(event.target.id==="shopSettingsForm"){event.preventDefault();if(!composing)saveShopSettings(event.target);}
++ if(event.target.id==="bookCoverFile"){uploadBookCover(event.target.files[0]);return;}
++ if(event.target.dataset.bookDraft){bookDraft={editingId:bookEditingId,...bookFormValues($("#bookEditForm"))};saveDrafts();if(event.target.id==="editBookCover")refreshBookCover();}
++});
++document.addEventListener("submit",async event=>{
++ const action={reservationForm:submitReservation,recordEditForm:saveRecord,bookEditForm:saveBook,shopSettingsForm:saveShopSettings}[event.target.id];
++ if(!action)return;event.preventDefault();if(composing||event.target.inert)return;
++ const form=event.target;form.inert=true;form.setAttribute("aria-busy","true");
++ try{await action(form);}finally{form.inert=false;form.removeAttribute("aria-busy");}
+ });
+ document.addEventListener("compositionstart",()=>{composing=true;});
+ document.addEventListener("compositionend",()=>{composing=false;});
+ document.addEventListener("keydown",event=>{if(event.key==="Enter"&&(event.isComposing||composing))event.preventDefault();});
++modal.addEventListener("focusin",event=>{
++ if(event.target.closest("#bookEditForm .dialog-body")&&event.target.matches("input,textarea,select,button,a"))event.target.scrollIntoView({block:"nearest"});
++});
+ modal.addEventListener("close",()=>{modalType="";const target=returnFocus?.isConnected?returnFocus:(view==="desk"?$("#navDesk"):$("#cartButton"));requestAnimationFrame(()=>target?.focus());});
+ window.addEventListener("hashchange",()=>{const next=location.hash==="#desk"?"desk":"shelf";if(next!==view){view=next;render();}});
+-window.addEventListener("storage",event=>{if(event.key===KEY&&!modal.open){try{db=JSON.parse(event.newValue)||freshData();db.shop=db.shop||clone(window.YEBIAN_SHOP);draft=clone(db.draft);recordDrafts=clone(db.recordDrafts||{});bookDraft=clone(db.bookDraft);render();}catch(e){storageError("另一個視窗的資料未能讀取，請重新整理。");}}});
++changes.onmessage=async()=>{if(!modal.open){try{db=await readWorkspace();db.shop=db.shop||clone(window.YEBIAN_SHOP);draft=clone(db.draft);recordDrafts=clone(db.recordDrafts||{});bookDraft=clone(db.bookDraft);render();}catch(e){storageError("另一個視窗的資料未能讀取，請重新整理。");}}};
++
+ render();if(loadError)storageError(loadError);
+ if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(()=>{});}
+ })();
+--- docs/studies/plain-brief-bookshop/refinement-14/evolution.css
++++ docs/studies/plain-brief-bookshop/refinement-15/evolution.css
+@@ -240,3 +240,27 @@
+  .book-editor-dialog #bookEditForm>.dialog-footer{padding:8px 12px;gap:8px}
+  .book-editor-dialog #bookEditForm>.dialog-footer button{font-size:.875rem;line-height:1.5;padding:8px;white-space:nowrap}
+ }
++
++/* The book's identity wraps naturally; its cover is visible while authoring. */
++.book-editor-dialog #editBookTitle{font-family:var(--serif);font-size:1.35rem;line-height:1.5;field-sizing:content;min-height:1lh;max-height:30dvh;resize:vertical;color:var(--ink)}
++.uploaded-cover{background:#e9e4d8}
++.uploaded-cover>img{display:block;width:100%;height:100%;object-fit:contain}
++.cover-editor{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start}
++.cover-editor-preview>.mini-cover{width:84px;height:116px;margin:0}
++.cover-editor-controls{min-width:0}
++.cover-editor-actions{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:8px}
++.cover-editor-actions .text-button{padding-inline:0;white-space:normal;text-align:left}
++.cover-editor-actions .icon-button{width:44px;min-width:44px}
++.cover-original{display:block;font-size:.8125rem;line-height:1.5;overflow-wrap:anywhere;color:var(--accent);margin-top:8px}
++.book-editor-dialog #editBookDescription{min-height:12rem;line-height:1.8}
++@media(max-width:760px){.book-editor-dialog #editBookTitle{font-size:1.125rem}.cover-editor{grid-template-columns:76px minmax(0,1fr);gap:12px}.cover-editor-preview>.mini-cover{width:76px;height:106px}}
++
++/* Saving labels remain outside the native text undo stream. */
++.draft-state[data-label]::before{content:attr(data-label)}
++
++/* The manuscript scrolls between the existing heading and primary action. */
++.book-editor-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
++.book-editor-dialog>.dialog-heading{flex:none;position:static}
++.book-editor-dialog #bookEditForm{display:flex;flex-direction:column;min-height:0;overflow:hidden}
++.book-editor-dialog #bookEditForm>.dialog-body{overflow:auto;min-height:0;scroll-padding-block:1rem}
++.book-editor-dialog #bookEditForm>.dialog-footer{flex:none;background:var(--surface)}
+--- docs/studies/plain-brief-bookshop/refinement-14/index.html
++++ docs/studies/plain-brief-bookshop/refinement-15/index.html
+@@ -12,7 +12,7 @@
+ <script src="owner-config.js" defer></script>
+ <script src="app.js" defer></script>
+ <link rel="stylesheet" href="../refinement-3/refinement.css">
+-<link rel="stylesheet" href="evolution.css?v=156">
++<link rel="stylesheet" href="evolution.css?v=183">
+ </head>
+ <body>
+ <a class="skip-link" href="#main">跳到主要內容</a>
+--- docs/studies/plain-brief-bookshop/refinement-14/sw.js
++++ docs/studies/plain-brief-bookshop/refinement-15/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='yebian-refinement-14-v1';
+-const FILES=['./','./index.html','./app.js','./owner-config.js','./evolution.css?v=156','../refinement-3/catalog.js','../refinement-3/styles.css','../refinement-3/refinement.css','../refinement-3/display.woff2'];
++const CACHE='yebian-refinement-15-v4';
++const FILES=['./','./index.html','./app.js','./owner-config.js','./evolution.css?v=183','../refinement-3/catalog.js','../refinement-3/styles.css','../refinement-3/refinement.css','../refinement-3/display.woff2'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(caches.open(CACHE).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)));});

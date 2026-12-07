@@ -23,7 +23,8 @@ filter:'M3 5h18 M6 12h12 M9 19h6',
 clock:'M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
 download:'M12 3v12 m-5-5 5 5 5-5 M4 16v5h16v-5',
 bolt:'m13 2-8 12h6l-1 8 9-13h-6z',
-list:'M8 6h12 M8 12h12 M8 18h12 M3 6h1 M3 12h1 M3 18h1'
+list:'M8 6h12 M8 12h12 M8 18h12 M3 6h1 M3 12h1 M3 18h1',
+image:'M3 3h18v18H3z M3 17l6-6 5 5 3-3 4 4 M15 7h.01'
 };
 const icon = name => '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[name]+'"/></svg>';
 const seedTickets = [
@@ -78,17 +79,49 @@ const histories = new Map(), dirtyNotes = new Set();
 let lastNoteId = Math.max(0,...state.notes.map(n=>n.id));
 for(const n of recoveredDrafts){
   const saved=savedNotes.find(item=>item.id===n.id);
-  if(!saved||saved.title!==n.title||saved.body!==n.body){
+  if(noteChanged(n,saved)){
     dirtyNotes.add(n.id);
-    histories.set(n.id,{past:[{title:saved?.title??'Untitled',body:saved?.body??''}],future:[]});
+    histories.set(n.id,{past:[{title:saved?.title??'Untitled',body:saved?.body??'',...(saved?.attachments?{attachments:saved.attachments}:{})}],future:[]});
   }
 }
 document.body.classList.toggle('embed',params.get('embed')==='1');
 const ticketById = () => state.tickets.find(t=>t.id===selectedTicket);
 const noteById = () => state.notes.find(n=>n.id===selectedNote);
 
+function readOriginalImage(file) {
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onerror=()=>reject(new Error('read'));
+  reader.onload=()=>{const image=new Image();image.onerror=()=>reject(new Error('image'));image.onload=()=>resolve({id:crypto.randomUUID(),name:file.name,type:file.type,size:file.size,lastModified:file.lastModified,width:image.naturalWidth,height:image.naturalHeight,dataURL:reader.result});image.src=reader.result;};
+  reader.readAsDataURL(file);
+ });
+}
+function validOriginalImage(image) {
+ return image&&typeof image.id==='string'&&typeof image.name==='string'&&typeof image.type==='string'&&Number.isFinite(image.size)&&Number.isFinite(image.lastModified)&&image.width>0&&image.height>0&&typeof image.dataURL==='string'&&/^data:image\/[a-z0-9.+-]+;base64,/i.test(image.dataURL);
+}
+function noteChanged(note,saved) {
+ const images=note.attachments||[],previous=saved?.attachments||[];
+ return !saved||saved.title!==note.title||saved.body!==note.body||images.length!==previous.length||images.some((image,index)=>image.id!==previous[index]?.id);
+}
+function noteImages(note) {
+ return (note.attachments||[]).map(image=>'<figure data-image="'+esc(image.id)+'"><a class="document-image-link" href="'+esc(image.dataURL)+'" download="'+esc(image.name)+'" aria-label="Download '+esc(image.name)+'"><img src="'+esc(image.dataURL)+'" alt="'+esc(image.name)+'" width="'+image.width+'" height="'+image.height+'"></a><figcaption><a href="'+esc(image.dataURL)+'" download="'+esc(image.name)+'">'+esc(image.name)+'</a><button type="button" class="icon-btn" data-remove-image="'+esc(image.id)+'" aria-label="Remove '+esc(image.name)+'">×</button></figcaption></figure>').join('');
+}
+function refreshNoteImages(){
+ const container=$('#note-images'),note=noteById();if(!container||!note)return;
+ container.innerHTML=noteImages(note);container.hidden=!note.attachments?.length;
+ for(const button of $$('[data-remove-image]',container))button.onclick=()=>{pushHistory(note);note.attachments=note.attachments.filter(image=>image.id!==button.dataset.removeImage);markDirty(note);refreshNoteImages();$('#attach-note-image')?.focus();};
+}
+async function attachNoteImages(files){
+ if(!files.length)return;const note=noteById(),button=$('#attach-note-image');button.disabled=true;
+ try{
+  const images=await Promise.all([...files].map(readOriginalImage));
+  pushHistory(note);note.attachments=[...(note.attachments||[]),...images];
+  if(note.id===selectedNote){markDirty(note);refreshNoteImages();$('#note-images').scrollIntoView({block:'nearest'});}else persist();
+ }catch(_){toast('That image could not be opened. Choose an image file.');}
+ finally{button.disabled=false;$('#note-image-file').value='';}
+}
 function workspaceSnapshot(notes = savedNotes, working = state.notes, selection = selectedNote) {
-  const noteDrafts=working.filter(n=>{const saved=notes.find(item=>item.id===n.id);return !saved||saved.title!==n.title||saved.body!==n.body;}).map(n=>({...n}));
+  const noteDrafts=working.filter(n=>noteChanged(n,notes.find(item=>item.id===n.id))).map(n=>({...n}));
   return {tickets:state.tickets,notes,noteDrafts,noteOrder:working.map(n=>n.id),selectedNote:selection,activity:state.activity};
 }
 function documentViewSnapshot() {
@@ -359,7 +392,7 @@ function editor() {
   const rows=state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+(dirtyNotes.has(note.id)?'Draft':activityTime('document',note.id))+'</small><p>'+esc(noteExcerpt(note.body,note.title))+'</p></button>').join('');
   return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button>'+(linkedConversation?'<button class="btn linked-conversation" id="open-linked-conversation" aria-label="Reply in linked conversation" title="Open linked conversation">'+icon('arrow')+'<span class="linked-desktop-label">Conversation</span><span class="linked-phone-label">Reply</span></button>':'')+'<button class="btn primary" id="save-note"'+(!n||!dirtyNotes.has(n.id)?' disabled':'')+'>'+icon('check')+'<span class="save-label">'+(dirtyNotes.has(n?.id)?'Save':'Saved')+'</span></button><details class="notes-data-menu"><summary aria-label="Document actions" title="Document actions">'+icon('more')+'</summary><div>'+(linkedConversation?'<button type="button" id="unlink-conversation">Unlink conversation</button>':'')+(n?'<button type="button" id="delete-note">Delete document</button>':'')+'</div></details>',state.notes.length+(state.notes.length===1?' note':' notes'))+
     banner('A home for your ideas','Capture your thoughts, revise your documents, and keep your work together.')+
-    '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents"><div class="notes-list-head"><label class="note-search">'+icon('search')+'<span class="visually-hidden">Search notes</span><input type="search" id="notes-search" placeholder="Search notes" value="'+esc(notesQuery)+'"></label></div>'+rows+'<p class="notes-empty" hidden>No notes found.</p></section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><button class="icon-btn" id="redo-edit" aria-label="Redo edit" title="Redo">'+icon('redo')+'</button><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'<span class="outline-action-label">Outline</span></summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview" tabindex="-1"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Edit':'Preview')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty document-start"><button class="btn" id="empty-new-note"><span class="start-document-plus" aria-hidden="true">+</span>New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
+    '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents"><div class="notes-list-head"><label class="note-search">'+icon('search')+'<span class="visually-hidden">Search notes</span><input type="search" id="notes-search" placeholder="Search notes" value="'+esc(notesQuery)+'"></label></div>'+rows+'<p class="notes-empty" hidden>No notes found.</p></section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><button class="icon-btn" id="redo-edit" aria-label="Redo edit" title="Redo">'+icon('redo')+'</button><button class="icon-btn" id="attach-note-image" aria-label="Attach image" title="Attach image">'+icon('image')+'</button><input id="note-image-file" type="file" accept="image/*" multiple hidden><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'<span class="outline-action-label">Outline</span></summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><div id="note-images" class="document-images"'+(n.attachments?.length?'':' hidden')+'>'+noteImages(n)+'</div><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview" tabindex="-1"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Edit':'Preview')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty document-start"><button class="btn" id="empty-new-note"><span class="start-document-plus" aria-hidden="true">+</span>New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
 }
 function filterNotes() {
   const query=notesQuery.trim().toLocaleLowerCase();
@@ -536,7 +569,7 @@ function outline(body) {
 let editGroup=null,preparedEdit=null;
 function editSnapshot(n,field=document.activeElement){
   const isField=field?.matches?.('#note-title,#note-body');
-  return {title:n.title,body:n.body,...(isField?{field:field.id,start:field.selectionStart,end:field.selectionEnd,scrollTop:field.scrollTop}:{})};
+  return {title:n.title,body:n.body,...(n.attachments?{attachments:n.attachments}:{}),...(isField?{field:field.id,start:field.selectionStart,end:field.selectionEnd,scrollTop:field.scrollTop}:{})};
 }
 function pushHistory(n,field){
   editGroup=null;
@@ -560,7 +593,7 @@ function inputNote(event,key){
 function markDirty(n) {
   fitDocumentTitle();syncHistoryControls();
   const saved=savedNotes.find(note=>note.id===n.id);
-  const dirty=!saved||saved.title!==n.title||saved.body!==n.body;
+  const dirty=noteChanged(n,saved);
   if(dirty)dirtyNotes.add(n.id);else dirtyNotes.delete(n.id);
   const kept=persist();
   $('#save-state').title=kept?'Draft kept on this device':'Changes are only in this tab';
@@ -667,7 +700,7 @@ function moveEdit(direction,field=$('#note-body')) {
   if(!from?.length){toast(direction==='undo'?'No edits to undo.':'No edits to redo.');return;}
   const to=h[direction==='undo'?'future':'past'];
   editGroup=null;preparedEdit=null;to.push(editSnapshot(n,field));
-  const next=from.pop();n.title=next.title;n.body=next.body;
+  const next=from.pop();n.title=next.title;n.body=next.body;if(next.attachments)n.attachments=next.attachments;else delete n.attachments;refreshNoteImages();
   $('#note-title').value=n.title;$('#note-body').value=n.body;markDirty(n);
   const target=$('#'+(next.field||field?.id||'note-body'));target?.focus({preventScroll:true});
   if(target){const start=Math.min(next.start??target.selectionStart,target.value.length),end=Math.min(next.end??start,target.value.length);target.setSelectionRange(start,end);if(next.scrollTop!==undefined)target.scrollTop=next.scrollTop;}
@@ -690,7 +723,7 @@ function exportWorkspace(){
   $('.demo-options').open=false;
 }
 function validNotes(notes){
-  return Array.isArray(notes)&&notes.every(n=>Number.isSafeInteger(n.id)&&typeof n.title==='string'&&typeof n.body==='string'&&typeof n.time==='string'&&(n.conversationId===undefined||Number.isSafeInteger(n.conversationId)))&&new Set(notes.map(n=>n.id)).size===notes.length;
+  return Array.isArray(notes)&&notes.every(n=>Number.isSafeInteger(n.id)&&typeof n.title==='string'&&typeof n.body==='string'&&typeof n.time==='string'&&(n.conversationId===undefined||Number.isSafeInteger(n.conversationId))&&(n.attachments===undefined||Array.isArray(n.attachments)&&n.attachments.every(validOriginalImage)))&&new Set(notes.map(n=>n.id)).size===notes.length;
 }
 function validTickets(tickets){
   return Array.isArray(tickets)&&new Set(tickets.map(t=>t.id)).size===tickets.length&&tickets.every(t=>Number.isSafeInteger(t.id)&&['name','email','time','subject','preview','body','color','draft'].every(k=>typeof t[k]==='string')&&['open','waiting','archived'].includes(t.status)&&Array.isArray(t.replies)&&t.replies.every(r=>typeof r==='string')&&(t.archivedFrom===undefined||['open','waiting'].includes(t.archivedFrom)));
@@ -749,7 +782,7 @@ $('#notes-import-dialog form').addEventListener('submit',event=>{
     histories.clear();dirtyNotes.clear();
     for(const n of w.noteDrafts){
       const saved=savedNotes.find(item=>item.id===n.id);
-      if(!saved||saved.title!==n.title||saved.body!==n.body){dirtyNotes.add(n.id);histories.set(n.id,{past:[{title:saved?.title??'Untitled',body:saved?.body??''}],future:[]});}
+      if(noteChanged(n,saved)){dirtyNotes.add(n.id);histories.set(n.id,{past:[{title:saved?.title??'Untitled',body:saved?.body??'',...(saved?.attachments?{attachments:saved.attachments}:{})}],future:[]});}
     }
     inboxQuery='';inboxFilter='active';undoArchive=null;scene='inbox';
   }
@@ -758,6 +791,9 @@ $('#notes-import-dialog form').addEventListener('submit',event=>{
 });
 $('#notes-import-dialog').addEventListener('close',()=>{pendingBackup=null;});
 function bindEditor() {
+  $('#attach-note-image')?.addEventListener('click',()=>$('#note-image-file').click());
+  $('#note-image-file')?.addEventListener('change',event=>attachNoteImages(event.target.files));
+  refreshNoteImages();
   syncEditorPreview();
   $('#open-linked-conversation')?.addEventListener('click',openLinkedConversation);
   $('#unlink-conversation')?.addEventListener('click',unlinkConversation);
