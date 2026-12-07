@@ -1,0 +1,131 @@
+--- a/docs/demo/evolution.css
++++ b/docs/demo/evolution.css
+@@ -354,11 +354,11 @@
+ @media(max-width:760px){body.mode-after.direction-b.design-a.empty-conversations .entry-form{padding:12px 8px 20px!important}}
+ 
+ /* Refinement 50: a working page, complete document identities, and unobscured feedback. */
+-body.mode-after.direction-b.design-a.empty-conversations .entry-form{max-width:68rem!important;min-height:calc(100dvh - 48px);grid-template-rows:auto auto minmax(18rem,1fr) auto;gap:20px!important}
++body.mode-after.direction-b.design-a.empty-conversations .entry-form{max-width:60rem!important;min-height:0;grid-template-rows:auto auto auto auto;gap:20px!important}
+ body.mode-after.direction-b.design-a.empty-conversations .entry-heading{flex-wrap:nowrap;align-items:center;gap:16px}
+ body.mode-after.direction-b.design-a.empty-conversations .entry-heading h1{flex:1;min-width:0;max-width:none}
+ body.mode-after.direction-b.design-a.empty-conversations .entry-actions{flex:none;margin:0}
+-body.mode-after.direction-b.design-a.empty-conversations .entry-message textarea{height:100%;min-height:18rem;flex:1}
++body.mode-after.direction-b.design-a.empty-conversations .entry-message textarea{height:clamp(12rem,30dvh,20rem);min-height:12rem;flex:none}
+ .mode-after.design-a .note-row strong{display:block;-webkit-line-clamp:unset;overflow:visible;white-space:normal;overflow-wrap:break-word}
+ .mode-after.design-a .note-row p{color:#625b50}
+ .mode-after.design-a .document-title{max-block-size:min(7lh,30dvh);overflow-y:auto}
+@@ -370,7 +370,7 @@
+  body.mode-after.direction-b.design-a.empty-conversations .entry-form{padding:0 8px 16px!important;min-height:0;grid-template-rows:auto auto auto auto;gap:12px!important}
+  body.mode-after.direction-b.design-a.empty-conversations .entry-heading{padding-bottom:10px}
+  body.mode-after.direction-b.design-a.empty-conversations .entry-heading h1{font-size:1.5rem!important;line-height:1.25!important}
+- body.mode-after.direction-b.design-a.empty-conversations .entry-message textarea{height:max(12rem,42dvh);min-height:10rem}
++ body.mode-after.direction-b.design-a.empty-conversations .entry-message textarea{height:12rem;min-height:10rem}
+  .mode-after.design-a .document-title{padding-bottom:10px!important;margin-bottom:12px!important}
+ }
+ 
+@@ -408,3 +408,10 @@
+ .mode-after #attach-note-image{flex:none}
+ @media(max-width:760px){.mode-after .document-images{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mode-after .document-images img{height:8rem}}
+ @media(max-width:360px){.mode-after .document-images{grid-template-columns:minmax(0,1fr)}}
++
++/* Refinement 53: transfer stays beside its trigger, in the workspace's paper palette. */
++.mode-after.design-a .demo-options-panel{left:var(--menu-left,12px);right:auto;width:min(20rem,calc(100vw - 24px));gap:2px;padding:8px;background:#fffcf5;border:1px solid #c9c1b2;border-radius:4px;box-shadow:0 8px 24px #293b361c;color:#293b36}
++.mode-after.design-a .demo-options-panel>button{flex:none;appearance:none;border:0;border-radius:2px;background:transparent;color:inherit;font:400 .9375rem/1.5 Manrope,system-ui,sans-serif;padding:10px 12px;cursor:pointer}
++.mode-after.design-a .demo-options-panel>button:hover{background:#e9ebdf}
++.mode-after.design-a .demo-options-panel>button:focus-visible{outline:2px solid #994c37;outline-offset:-2px;background:#f0eadf}
++.mode-after.design-a .demo-options-panel #export-notes{border-top:1px solid #d7cfc2;border-radius:0;margin-top:6px;padding-top:16px}
+--- a/docs/demo/demo.js
++++ b/docs/demo/demo.js
+@@ -307,7 +307,7 @@
+ let conversationEntry=null;
+ function inbox() {
+   if(mode==='after'&&!state.tickets.length)return heading('Conversations','','','0 conversations')+
+-    '<section class="conversation-entry" aria-label="New conversation"><form id="inbox-start-form" class="entry-form"><div class="entry-heading"><h1>New conversation</h1><div class="entry-actions"><button class="btn primary" type="submit">Save</button></div></div><div class="entry-contact"><label>Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label></div><label class="entry-subject">Subject<input name="subject" placeholder="Conversation subject" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="entry-message">Message or call note<textarea name="body" rows="10" placeholder="Write the message…" required>'+esc(conversationEntry?.body||'')+'</textarea></label></form></section>';
++    '<section class="conversation-entry" aria-label="New conversation"><form id="inbox-start-form" class="entry-form"><div class="entry-heading"><h1>New conversation</h1><div class="entry-actions"><button class="btn primary" type="submit">Save</button></div></div><label class="entry-subject">Subject<input name="subject" placeholder="Conversation subject" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="entry-message">Message or call note<textarea name="body" rows="10" placeholder="Write the message…" required>'+esc(conversationEntry?.body||'')+'</textarea></label><div class="entry-contact"><label>Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label></div></form></section>';
+   const active=state.tickets.filter(t=>t.status!=='archived').length;
+   return heading('Conversations','Keep conversations and reply drafts together on this device.','<button class="btn before-control" id="show-archive">'+icon('archive')+'Archived</button>',active+(active===1?' conversation':' conversations'))+
+     banner('Your conversations, all in one place','Save conversations, prepare replies, and keep a record of your work.')+
+@@ -936,9 +936,18 @@
+   const panel=details.querySelector(':scope > div,:scope > nav');
+   const trigger=details.querySelector(':scope > summary');
+   if(!panel||!trigger)return;
+-  const r=trigger.getBoundingClientRect(),gutter=12,top=Math.min(r.bottom+6,innerHeight-72);
++  const r=trigger.getBoundingClientRect(),gutter=12;
++  let top=Math.min(r.bottom+6,innerHeight-72),available=innerHeight-top-gutter;
++  if(details.classList.contains('demo-options')){
++    const rect=panel.getBoundingClientRect(),height=panel.scrollHeight+rect.height-panel.clientHeight;
++    const above=r.top-gutter-6,below=innerHeight-r.bottom-gutter-6;
++    const opensAbove=height>below&&above>below;
++    available=Math.max(48,opensAbove?above:below);
++    top=opensAbove?r.top-6-Math.min(height,available):r.bottom+6;
++    panel.style.setProperty('--menu-left',Math.max(gutter,Math.min(r.left,innerWidth-rect.width-gutter))+'px');
++  }
+   panel.style.setProperty('--menu-top',Math.max(gutter,top)+'px');
+-  panel.style.setProperty('--menu-height',Math.max(48,innerHeight-top-gutter)+'px');
++  panel.style.setProperty('--menu-height',Math.max(48,available)+'px');
+ }
+ function bindWorkspaceMenus(){
+   menuResizeObserver?.disconnect();menuResizeObserver=new ResizeObserver(()=>document.querySelectorAll('details[open]').forEach(placeWorkspaceMenu));
+--- a/docs/demo/index.html
++++ b/docs/demo/index.html
+@@ -11,7 +11,7 @@
+ <link rel="stylesheet" href="finish.css?v=35">
+ <link rel="stylesheet" href="v08.css?v=35">
+ <link rel="stylesheet" href="experience.css?v=75">
+-<script src="demo.js?v=188" defer></script>
++<script src="demo.js?v=199" defer></script>
+ <title>Stillwork — Local Conversations and Documents</title>
+ <meta name="description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/demo/">
+@@ -25,7 +25,7 @@
+ <meta name="twitter:title" content="Stillwork — Local Conversations and Documents">
+ <meta name="twitter:description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://susuky.github.io/productive-ui/demo/#page","name":"Stillwork — Local Conversations and Documents","description":"Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.","url":"https://susuky.github.io/productive-ui/demo/","inLanguage":"en","about":{"@id":"https://susuky.github.io/productive-ui/demo/#app","@type":"WebApplication","name":"Stillwork","url":"https://susuky.github.io/productive-ui/demo/"}}</script>
+-<link rel="stylesheet" href="evolution.css?v=188">
++<link rel="stylesheet" href="evolution.css?v=199">
+ </head>
+ <body class="mode-after direction-b design-a">
+ <a class="skip-link" href="#workspace">Skip to workspace</a>
+--- a/docs/demo/sw.js
++++ b/docs/demo/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='stillwork-canonical-52-v1';
+-const ASSETS=['./','./index.html','./demo.js?v=188','./evolution.css?v=188','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
++const CACHE='stillwork-canonical-53-v1';
++const ASSETS=['./','./index.html','./demo.js?v=199','./evolution.css?v=199','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}return r}).catch(async()=>{const c=await caches.open(CACHE);return await c.match(e.request)||e.request.mode==='navigate'&&await c.match('./index.html')}));});
+--- a/docs/studies/plain-brief-photography/app.js
++++ b/docs/studies/plain-brief-photography/app.js
+@@ -51,7 +51,8 @@
+ }
+ function updateSaveButton(){
+  const saved=!dirty&&!storageError&&!!draft.updatedAt,button=$('save-draft');
+- button.querySelector('.save-label').textContent=saved?'已存':'儲存';
++ const label=button.querySelector('.save-label'),text=saved?'已存':'儲存';
++ if(label.textContent!==text)label.firstChild.data=text;
+  button.title=saved?'已保存 · '+timeString(draft.updatedAt)+'；再次儲存':'儲存草稿';
+ }
+ function setSaveStatus(message){
+--- a/docs/studies/plain-brief-photography/index.html
++++ b/docs/studies/plain-brief-photography/index.html
+@@ -6,7 +6,7 @@
+ <title>慢日攝影網站範例 — Productive UI</title>
+ <meta name="description" content="由 Productive UI 製作的可操作攝影網站範例：瀏覽拍攝方向、比較完整方案、選擇參考照片，編輯、保存並交付拍攝詢問。">
+ <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+-<link rel="stylesheet" href="style.css?v=refinement6b"><script src="owner-config.js" defer></script><script src="app.js?v=193" defer></script><script src="offline.js" defer></script>
++<link rel="stylesheet" href="style.css?v=refinement6b"><script src="owner-config.js" defer></script><script src="app.js?v=199" defer></script><script src="offline.js" defer></script>
+ 
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/studies/plain-brief-photography/">
+ <meta name="robots" content="index,follow,max-image-preview:large">
+--- a/docs/studies/plain-brief-photography/sw.js
++++ b/docs/studies/plain-brief-photography/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='manri-canonical-19-v1';
+-const FILES=["owner-config.js", "./", "index.html", "credits.html", "app.js?v=193", "offline.js", "evolution.css?v=193", "style.css?v=refinement6b", "assets/tainan-alley.jpg", "assets/tainan-shennong.jpg", "assets/ATTRIBUTION.json", "assets/TAINAN-SOURCES.json", "assets/favicon.svg", "assets/portrait-sun.jpg", "assets/portrait-smile.jpg", "assets/family-breakfast.jpg", "assets/family-kitchen.jpg", "assets/brand-hands.jpg", "assets/brand-studio.jpg", "assets/noto-serif-tc-display.woff2", "assets/cormorant-normal.woff2", "assets/cormorant-italic.woff2", "assets/OFL-NotoSerifTC.txt", "assets/OFL-CormorantGaramond.txt"];
++const CACHE='manri-canonical-20-v1';
++const FILES=["owner-config.js", "./", "index.html", "credits.html", "app.js?v=199", "offline.js", "evolution.css?v=193", "style.css?v=refinement6b", "assets/tainan-alley.jpg", "assets/tainan-shennong.jpg", "assets/ATTRIBUTION.json", "assets/TAINAN-SOURCES.json", "assets/favicon.svg", "assets/portrait-sun.jpg", "assets/portrait-smile.jpg", "assets/family-breakfast.jpg", "assets/family-kitchen.jpg", "assets/brand-hands.jpg", "assets/brand-studio.jpg", "assets/noto-serif-tc-display.woff2", "assets/cormorant-normal.woff2", "assets/cormorant-italic.woff2", "assets/OFL-NotoSerifTC.txt", "assets/OFL-CormorantGaramond.txt"];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(caches.open(CACHE).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)));});
