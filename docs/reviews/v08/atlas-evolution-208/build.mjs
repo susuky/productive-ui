@@ -1,0 +1,15 @@
+import { build } from '/home/nvidia/ping/training-atlas/node_modules/vite/dist/node/index.js';
+import { atlasLazyLocale } from '/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-208/source/apps/web/vite.config.ts';
+import { offlineWorkerSource } from '/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-208/source/scripts/offline-worker.ts';
+import { copyFileSync, symlinkSync, writeFileSync, readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+const source='/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-208/source';
+const baseline='/home/nvidia/ping/productive-ui/.artifacts/release-integration-202/atlas-dist-current';
+const output=process.argv[2];if(!output||!output.startsWith('/home/nvidia/ping/productive-ui/.artifacts/atlas-evolution-208/'))throw Error('Choose owned output');
+await build({configFile:false,root:resolve(source,'apps/web'),publicDir:false,plugins:[atlasLazyLocale(source)],build:{outDir:output,emptyOutDir:true,target:'es2022'}});
+for(const name of ['icon.svg','manifest.webmanifest','reminders-sw.js'])copyFileSync(resolve(baseline,name),resolve(output,name));
+for(const name of ['exercise-media','third-party-notices'])symlinkSync(resolve(baseline,name),resolve(output,name),'dir');
+const walk=(dir,prefix='')=>readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(resolve(dir,entry.name),prefix+entry.name+'/'):['/'+prefix+entry.name]);
+const files=walk(resolve(output,'assets'),'assets/').concat(['/index.html','/icon.svg','/manifest.webmanifest','/reminders-sw.js','/third-party-notices/index.json','/third-party-notices/README.md','/third-party-notices/GAPS.md']);
+writeFileSync(resolve(output,'sw.js'),offlineWorkerSource(files,'atlas208-'+Date.now()));
+console.log('BUILD_READY',output);

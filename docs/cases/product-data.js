@@ -8,6 +8,32 @@ export const cases = [
     "afterCommit": "Actual153 frontend plus configured-unit correction; deployed 2026-12-07T06:17:38.044240+00:00",
     "views": [
       {
+        "id": "atlas-integration213-desktop",
+        "label": "Desktop · daily overview · 213",
+        "width": 1440,
+        "height": 900,
+        "description": "The original native daily workspace at 1440 × 900.",
+        "before": "products/training-atlas/v08/iteration-213/before-desktop.png",
+        "after": "products/training-atlas/v08/iteration-213/after-desktop.png",
+        "beforeRevision": "Unmodified current-source capture · integration213",
+        "afterRevision": "Deployed integration-213 · index-D3Ba9NyV.js",
+        "originalBefore": "evidence/v08/release-checks/integration-213/atlas-native/screens/before-home-desktop.png",
+        "originalAfter": "evidence/v08/release-checks/integration-213/atlas-native-final/screens/after-home-desktop.png"
+      },
+      {
+        "id": "atlas-integration213-phone",
+        "label": "Phone · daily overview · 213",
+        "width": 390,
+        "height": 844,
+        "description": "The same original native daily workspace at 390 × 844.",
+        "before": "products/training-atlas/v08/iteration-213/before-phone.png",
+        "after": "products/training-atlas/v08/iteration-213/after-phone.png",
+        "beforeRevision": "Unmodified current-source capture · integration213",
+        "afterRevision": "Deployed integration-213 · index-D3Ba9NyV.js",
+        "originalBefore": "evidence/v08/release-checks/integration-213/atlas-native/screens/before-home-390.png",
+        "originalAfter": "evidence/v08/release-checks/integration-213/atlas-native-final/screens/after-home-390.png"
+      },
+      {
         "id": "atlas-evolution185-1440x960-normal",
         "label": "Desktop · native workout",
         "width": 1440,
@@ -3073,6 +3099,74 @@ export const cases = [
     "defaultViews": {
       "desktop": "atlas-evolution185-1440x960-normal",
       "phone": "atlas-evolution185-390x844-normal"
+    },
+    "currentPublication": {
+      "task": "Continue today's workout, apply a complete plan and reopen original media offline.",
+      "capture": "The same original 91-record native workspace and Atlas theme at 1440 × 900 and 390 × 844. Original source PNGs are retained beside the final deployed build.",
+      "changes": [
+        "Bring Continue workout forward from y607.63 to y218.17 at 390 × 844 and retain the available health readings.",
+        "Apply a plan with its complete exercises, planned sets, prescriptions and relationships.",
+        "Restore original media for a fresh offline launch, then open and download it from the existing attachment controls."
+      ],
+      "checks": [
+        "All 91 original native records survive restoration; applying the plan produces the expected 106-record workspace.",
+        "All three original images open offline and download with their original complete bytes.",
+        "Complete note editing, keyboard Undo/Redo, offline reload and reconnected reload pass on index-D3Ba9NyV.js."
+      ],
+      "kept": "Complete native records, full notes, original media, plan relationships, pending fields, user preferences and the selected Atlas theme.",
+      "iteration": "Complete plan application, cold offline media and a clearer daily workspace.",
+      "method": "Paired screenshots use the same native fixture, theme, viewport and starting state. The final deployed build has separate complete native, plan-application and public-browser records.",
+      "review": "Integration213: complete native replay and deployment verified. Independent UI score: not yet assigned.",
+      "release": "integration-213",
+      "report": "products/training-atlas/v08/iteration-213/README.md",
+      "beforeCommit": "Unmodified current-source capture · integration213",
+      "afterCommit": "Deployed integration-213 · index-D3Ba9NyV.js · 2026-12-07T19:38:25.566985+00:00",
+      "viewIds": [
+        "atlas-integration213-desktop",
+        "atlas-integration213-phone"
+      ],
+      "defaultViews": {
+        "desktop": "atlas-integration213-desktop",
+        "phone": "atlas-integration213-phone"
+      },
+      "evidence": [
+        {
+          "label": "Delivered Atlas213: implementation and exact results",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/integration-213/ATLAS-DELIVERY.md"
+        },
+        {
+          "label": "Exact final implementation patch",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/integration-213/atlas-final-source.patch"
+        },
+        {
+          "label": "Complete final native replay",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-213/atlas-native-final/complete-native-proof.json"
+        },
+        {
+          "label": "Complete plan application",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-213/atlas-native-final/native/plan-application-complete.json"
+        },
+        {
+          "label": "Final matched home measurements",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-213/atlas-native-final/matched-home-metrics.json"
+        },
+        {
+          "label": "Actual deployment receipt",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-213/atlas-deployment/deployment.json"
+        },
+        {
+          "label": "Public browser verification",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-213/atlas-deployment/public-browser.json"
+        },
+        {
+          "label": "Builder decisions and original evidence",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-evolution-208/README.md"
+        },
+        {
+          "label": "Earlier publication and its recorded scores",
+          "href": "?case=atlas&view=atlas-evolution185-1440x960-normal&mode=after"
+        }
+      ]
     }
   },
   {
@@ -3083,6 +3177,32 @@ export const cases = [
     "beforeCommit": "Actual integrated140; complete original18-note workload",
     "afterCommit": "Actual integrated155 with preserved concurrent mobile CSS; deployed 2026-12-07T05:34:51.233094+00:00",
     "views": [
+      {
+        "id": "kanso-integration222-desktop",
+        "label": "Desktop · note overview · 222",
+        "width": 1440,
+        "height": 1000,
+        "description": "The original 10-note overview at 1440 × 1000, with import notifications cleared.",
+        "before": "products/kanso/v08/iteration-222/before-desktop.png",
+        "after": "products/kanso/v08/iteration-222/after-desktop.png",
+        "beforeRevision": "Unmodified current-source capture before integration213 · retained baseline",
+        "afterRevision": "Deployed integration-222 · index-DqXwWIqo.js",
+        "originalBefore": "evidence/v08/release-checks/integration-222/kanso-native-clean/home-before-1440.png",
+        "originalAfter": "evidence/v08/release-checks/integration-222/kanso-native-clean/home-after-1440.png"
+      },
+      {
+        "id": "kanso-integration222-phone",
+        "label": "Phone · note overview · 222",
+        "width": 390,
+        "height": 844,
+        "description": "The same original 10-note overview at 390 × 844, with import notifications cleared.",
+        "before": "products/kanso/v08/iteration-222/before-phone.png",
+        "after": "products/kanso/v08/iteration-222/after-phone.png",
+        "beforeRevision": "Unmodified current-source capture before integration213 · retained baseline",
+        "afterRevision": "Deployed integration-222 · index-DqXwWIqo.js",
+        "originalBefore": "evidence/v08/release-checks/integration-222/kanso-native-clean/home-before-390.png",
+        "originalAfter": "evidence/v08/release-checks/integration-222/kanso-native-clean/home-after-390.png"
+      },
       {
         "id": "kanso-evolution165-capture-390x480-2x",
         "label": "Quick capture · short phone · 2× text",
@@ -5982,6 +6102,82 @@ export const cases = [
     "defaultViews": {
       "desktop": "kanso-evolution155-desktop",
       "phone": "kanso-evolution165-capture-390x480-2x"
+    },
+    "currentPublication": {
+      "task": "Recognize the next note, keep writing offline and carry the complete workspace.",
+      "capture": "The same original 10-note overview fixture at 1440 × 1000 and 390 × 844, captured after import notifications have cleared.",
+      "changes": [
+        "Use two-line overview titles and distinct previews, with complete rows above the narrow-phone navigation.",
+        "Make Save persist the current native editor state before immediate reload, using the existing pending draft store.",
+        "Open ordinary notes offline with accurate state and show pending storage usage in the existing settings text."
+      ],
+      "checks": [
+        "Unobscured complete rows: 7 → 7 at 1440 × 1000, 4 → 6 at 390 × 844, and 2 → 4 at 320 × 700.",
+        "A fresh offline launch opens the original 1000 × 700 image and downloads the original 309-byte CSV; complete transfers retain the unfinished draft and its original 86-byte attachment.",
+        "The complete 12-note replay preserves the 1,821-character offline edit through immediate Save/reload and reconnection; independent restore and the next 1,948-character save pass."
+      ],
+      "kept": "Complete note titles and bodies, versions, notebook hierarchy, original attachments, unfinished capture text and its original 86-byte attachment.",
+      "iteration": "Persist the complete native edit before immediate reload and keep narrow rows above navigation.",
+      "method": "Visual comparisons use the same original 10-note overview fixture, note order, viewport and settled state. The separate complete 12-note native fixture exercises offline edits, independent restore and the next Save on the deployed entry. Current-source integration preserves the 11 concurrent files listed in its deployment receipt.",
+      "review": "Integration222: complete native replay and actual-service deployment verified. Independent UI score: not yet assigned.",
+      "release": "integration-222",
+      "report": "products/kanso/v08/iteration-222/README.md",
+      "beforeCommit": "Unmodified current-source capture before integration213 · retained baseline",
+      "afterCommit": "Deployed integration-222 · index-DqXwWIqo.js · 2026-12-07T21:00:08.207991+00:00",
+      "viewIds": [
+        "kanso-integration222-desktop",
+        "kanso-integration222-phone"
+      ],
+      "defaultViews": {
+        "desktop": "kanso-integration222-desktop",
+        "phone": "kanso-integration222-phone"
+      },
+      "evidence": [
+        {
+          "label": "Exact three-file integration222 source patch",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/integration-222/kanso-actual-source.patch"
+        },
+        {
+          "label": "Original six-file overview and offline-state patch",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-evolution-212/02-minimal-source.patch"
+        },
+        {
+          "label": "Current-source integration inputs",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-222/kanso/source-inputs.json"
+        },
+        {
+          "label": "Complete final native, cold and restore replay",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-222/kanso-native/complete-proof.json"
+        },
+        {
+          "label": "Settled matched capture measurements",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-222/kanso-native-clean/matched-home-metrics.json"
+        },
+        {
+          "label": "Actual deployment receipt",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-222/kanso-deployment/deployment.json"
+        },
+        {
+          "label": "Actual-service browser verification",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-222/kanso-deployment/browser.json"
+        },
+        {
+          "label": "Save220 source diagnosis · dated builder report",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-save-220/README.md"
+        },
+        {
+          "label": "Original218 offline-save failure",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/kanso-spacing-218/native/complete-proof.json"
+        },
+        {
+          "label": "Original218 expected and reopened text",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/kanso-spacing-218/offline-reload-diagnosis.json"
+        },
+        {
+          "label": "Earlier publication and its recorded scores",
+          "href": "?case=kanso&view=kanso-evolution155-desktop&mode=after"
+        }
+      ]
     }
   },
   {
