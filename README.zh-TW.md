@@ -93,11 +93,11 @@ Agent 會選視覺方向、完成主要流程、實際操作，再修正最影�
 | --- | ---: | --- |
 | [Training Atlas120](docs/reviews/v08/atlas-cold-123/phase1.md) | 94/100 | 世界級 Yes |
 | [Kanso113](docs/reviews/v08/kanso-cold-118/phase1.md) | 8.89/10 | 日常採用 Yes；世界級 No |
-| [Stillwork45](docs/reviews/v08/ordinary-cold-117/phase1.md) | 17/20 | 日常採用 Yes；世界級 No |
-| [頁邊書店8](docs/reviews/v08/ordinary-cold-117/phase1.md) | 18/20 | 日常採用與世界級 Yes |
-| [MANRI11](docs/reviews/v08/ordinary-cold-117/phase1.md) | 19/20 | 日常採用與世界級 Yes |
+| [Stillwork46](docs/reviews/v08/ordinary-cold-129/phase1.md) | 98/100 | 日常採用與世界級 Yes |
+| [頁邊書店9](docs/reviews/v08/ordinary-cold-129/phase1.md) | 94/100 | 日常採用 Yes；世界級 No |
+| [MANRI12](docs/reviews/v08/ordinary-cold-129/phase1.md) | 98/100 | 日常採用與世界級 Yes |
 
-每位 reviewer 先封存自己的準則，再操作完整介面、自己建立資料，最後才閱讀 Skill 與競品。分數保留原始尺度，對應當時實際操作的版本。Atlas123對實際Atlas120給出94/100；Kanso118對實際Kanso113給出8.89/10。兩輪皆保留完整長文、原生資料與整個瀏覽器關閉後離線首次載入的結果，也列出所有扣分。
+每位 reviewer 先封存自己的準則，再操作完整介面、自己建立資料，最後才閱讀 Skill 與競品。分數保留原始尺度，對應當時實際操作的版本。Atlas123對實際Atlas120給出94/100；Kanso118對實際Kanso113給出8.89/10。兩輪皆保留完整長文、原生資料與整個瀏覽器關閉後離線首次載入的結果，也列出所有扣分。 [Ordinary129](docs/reviews/v08/ordinary-cold-129/phase1.md) 用自己的完整新資料封存98／94／98；三個首屏皆為15/15。Stillwork與MANRI通過其世界級門檻，書店因兩倍文字下日期與姓名重疊而未通過。四項原始扣分與完整原生重播保留於[整合130](docs/reviews/v08/release-checks/integration-130/README.md)。
 
 最新 [Atlas115 套件審查](docs/reviews/v08/atlas-cold-115/phase2.md) 對「卸載全部九個專項 Skill／自主進化產品／新手做出世界級成果」回答 **No／Yes／Conditional**，並願意將 Productive UI 作為營運型網站唯一啟用的設計指令。它自行製作的 Repair Bench 保留11筆完整原生紀錄及22個時間欄位；手機筆記編輯區由340px增加至701.7px。[首次成品、改善版與重跑方式](docs/reviews/v08/atlas-cold-115/phase2/REPLAY.md)。
 

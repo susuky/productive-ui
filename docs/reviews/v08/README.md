@@ -1,6 +1,22 @@
 # v0.8 review and iteration record
 
-## Latest frozen observations and real material production
+## Latest ordinary product review and canonical integration
+
+| Exact independently operated input | Original score | Daily adoption | World-class under its own rubric |
+| --- | ---: | --- | --- |
+| [Stillwork46](ordinary-cold-129/phase1.md) | 98/100 | Yes | Yes |
+| [頁邊 bookshop9](ordinary-cold-129/phase1.md) | 94/100 | Yes | No |
+| [MANRI12](ordinary-cold-129/phase1.md) | 98/100 | Yes | Yes |
+| [Training Atlas120](atlas-cold-123/phase1.md) | 94/100 | Yes | Yes |
+| [Kanso113](kanso-cold-118/phase1.md) | 8.89/10 | Yes | No |
+
+Ordinary129 writes its rubric before navigation, reads no product source, Skill, competitor or previous review, and creates its own full multilingual records. All three first views earn15/15. Its four original deductions concern direct linked-document access, overlapping enlarged pickup dates, staff navigation labels and reference display order. The bookshop's16/20 access dimension and major overlap miss its fixed world-class rule. The complete original screenshots, geometry, native files, byte comparisons, discarded weak text-scaling frames and successful exact scaling remain public.
+
+[Ordinary122](ordinary-evolution-122/report.md) supplies the frozen46/9/12 source revisions and original A/B proof. [Canonical integration130](release-checks/integration-130/README.md) applies the Stillwork and MANRI changes while retaining current metadata, replays all three complete native workloads through fresh import and whole-browser offline first navigation, and tests the extracted566,092-byte bookshop9 ZIP offline. Original117 scores retain their20-point scale and exact prior inputs.
+
+All447 existing paired product views remain unchanged. The latest package judgment remains [Atlas115 Phase2](atlas-cold-115/phase2.md), with its original No / Yes / Conditional answers and source replay. [Skill125's material workflow](skill-evolution-125/README.md) and its actual downloaded photographs remain published.
+
+## Publication128 and earlier frozen observations
 
 | Exact independently operated input | Original score | Daily adoption | World-class under its own rubric |
 | --- | ---: | --- | --- |

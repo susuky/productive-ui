@@ -272,6 +272,57 @@ body.mode-after.direction-b.design-a{--blue:#994c37;--green:#994c37;--line:#d7cf
  .mode-after.compact-document #save-note svg{display:none}
 }
 
+
+body.mode-after.direction-b.design-a.empty-conversations .conversation-entry{padding:24px 3%!important;align-items:stretch}
+body.mode-after.direction-b.design-a.empty-conversations .entry-form{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto minmax(16rem,1fr);width:100%;max-width:60rem!important;min-height:calc(100dvh - 48px);padding:12px 24px 20px!important;gap:18px!important;margin:0 auto}
+body.mode-after.direction-b.design-a.empty-conversations .entry-heading{grid-row:1!important;grid-column:1!important;padding-bottom:16px;border-bottom-width:1px!important}
+body.mode-after.direction-b.design-a.empty-conversations .entry-heading h2{font-size:2rem!important}
+body.mode-after.direction-b.design-a.empty-conversations .entry-contact{grid-row:2!important;grid-column:1!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px!important}
+body.mode-after.direction-b.design-a.empty-conversations .entry-subject{grid-row:3!important;grid-column:1!important}
+body.mode-after.direction-b.design-a.empty-conversations .entry-message{grid-row:4!important;grid-column:1!important;display:flex;flex-direction:column;min-height:0}
+body.mode-after.direction-b.design-a.empty-conversations .entry-message textarea{flex:1 1 auto;height:auto;min-height:16rem;max-height:none;resize:vertical}
+@media(max-width:760px){
+ body.mode-after.direction-b.design-a.empty-conversations .conversation-entry{padding:16px 12px!important}
+ body.mode-after.direction-b.design-a.empty-conversations .entry-form{padding:8px 6px 16px!important;min-height:calc(100dvh - 112px);grid-template-rows:auto auto auto minmax(16rem,1fr)}
+ body.mode-after.direction-b.design-a.empty-conversations .entry-heading h2{font-size:1.75rem!important}
+ body.mode-after.direction-b.design-a.empty-conversations .entry-contact{grid-template-columns:minmax(0,1fr);gap:16px!important}
+ body.mode-after.direction-b.design-a.empty-conversations .entry-contact,body.mode-after.direction-b.design-a.empty-conversations .entry-subject,body.mode-after.direction-b.design-a.empty-conversations .entry-message{order:0}
+}
+
+body.mode-after.direction-b.design-a.empty-conversations .demo-bar{background:#e6e8df!important;color:#293b36!important;border-right:1px solid #d0d5c8!important}
+body.mode-after.direction-b.design-a.empty-conversations .demo-bar .brand-mark{color:#293b36!important;border-color:#994c37}
+body.mode-after.direction-b.design-a.empty-conversations .demo-bar .scenes button{color:#31463c!important}
+body.mode-after.direction-b.design-a.empty-conversations .demo-bar .scenes button[aria-pressed=true]{background:#fffcf5!important;color:#293b36!important}
+
+
+/* One transfer entry names both native scopes. */
+.mode-after .demo-options-panel #export-notes{border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+.mode-after .document-preview{min-width:0;overflow-wrap:anywhere;word-break:normal}
+.mode-after .document-preview pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.mode-after .document-preview code,.mode-after .document-preview a{overflow-wrap:anywhere}
+@media(max-width:760px){
+ body.mode-after.direction-b.design-a .demo-bar{flex-wrap:nowrap!important}
+ .mode-after .demo-options{flex:0 0 auto;min-width:0}
+ .mode-after .demo-options>summary{width:auto;min-width:44px}
+ .mode-after .backup-label{display:inline}
+ .mode-after .demo-options>summary>.icon{display:none}
+ .mode-after .demo-bar .wordmark{flex:0 0 44px;min-width:44px;min-height:44px;padding:0;justify-content:center}
+ .mode-after .scene-picker{flex:1 1 0!important;min-width:0}
+ .mode-after .scene-picker>summary{gap:4px}
+ .mode-after #current-scene{min-width:0;overflow-wrap:anywhere}
+}
+
+
+@media(max-width:760px){
+ .mode-after .demo-options{flex:0 0 44px;min-width:44px}
+ .mode-after .demo-options>summary{width:44px;min-width:44px;justify-content:center}
+ .mode-after .backup-label{display:none}
+ .mode-after .demo-options>summary>.icon{display:block}
+}
+@media(max-width:480px){body.mode-after.direction-b.design-a .demo-bar>.wordmark{display:none!important}}
+
+@media(max-width:360px){body.mode-after.direction-b.design-a .demo-bar{padding-inline:4px!important;column-gap:4px!important}.mode-after .scene-picker>summary{padding-inline:4px}}
+
 /* Preserve readable native entry hints on the warm paper surface. */
 #inbox-start-form input::placeholder,
 #inbox-start-form textarea::placeholder { color: #6c6660; opacity: 1; }
