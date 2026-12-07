@@ -90,3 +90,23 @@
  .specimen .art-button{width:44px;max-width:44px;min-width:44px;min-height:44px}
  .specimen img{max-height:64px}
 }
+
+/* Refinement 214: a single job owns the working surface at reading zoom. */
+@media(max-width:900px){
+ .masthead{height:auto;min-height:3.5rem;padding:.3rem 1rem;gap:.6rem}.brand{font-size:1.55rem}.orientation,.connection{display:none}.workspace-menu{margin-left:auto}.workspace-label{display:none}
+ .workspace{display:block;min-height:calc(100dvh - 3.5rem)}.sidebar{display:none;min-height:calc(100dvh - 3.5rem)}.list-mode .sidebar{display:flex}.list-mode .work,.list-mode .empty{display:none}
+ .back{display:block;padding:.5rem;border:0;white-space:nowrap}.work-heading{padding:.5rem 1rem;min-height:0;gap:.5rem;flex-wrap:wrap}.work-heading .back{order:0}.work-heading>div{order:2;flex-basis:100%}.work-heading #edit-details{order:1;margin-left:auto}
+ .work-heading h1{font-size:1.6rem;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.work-heading p{margin-top:.25rem}.eyebrow{margin-bottom:.2rem}
+ .work-body{display:block;overflow:visible}.specimen{padding:.5rem 1rem;flex-direction:row;gap:.75rem;justify-content:flex-start;align-items:center;overflow:visible}.art-button{width:2.75rem;max-width:2.75rem;flex:none}.art-button img{max-height:4rem;object-fit:contain}.specimen figcaption{flex-direction:row;align-items:center;flex-wrap:wrap;gap:.25rem 1rem;max-width:none;font-size:.75rem}
+ .fields{padding:1rem;gap:1rem}.job-form{overflow:visible}.save-area{position:sticky;bottom:0;z-index:2;padding:.7rem 1rem}.quote output{font-size:1.75rem}
+}
+@media(max-width:900px) and (min-width:480px){.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem}.schedule-fields{padding-left:1.4rem;border-left:1px solid var(--rule)}}
+#compare-dialog{padding:1rem}#compare-dialog .dialog-heading{margin-bottom:.75rem;gap:.5rem}#compare-dialog h2{font-size:1.4rem}.quantity-option{padding:.7rem .85rem;gap:.5rem}.compare-options{gap:.5rem}
+#art-dialog .dialog-heading{flex-wrap:wrap}#art-dialog-title{flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:1.4rem}#download-original{white-space:nowrap}
+
+/* Structural alternative B retained before selection. */
+@media(max-width:900px){.work-heading{display:grid;grid-template-columns:3.5rem minmax(0,1fr) auto;gap:.75rem;padding:.8rem 1rem;align-items:center}.work-heading #back{display:none}.work-heading>.specimen{grid-column:1;grid-row:1;order:0;background:transparent;padding:0;display:block}.work-heading>div{grid-column:2;grid-row:1;order:0;flex-basis:auto}.work-heading #edit-details{grid-column:3;grid-row:1;order:0;align-self:start;margin:0;padding:.5rem;min-width:44px}.work-heading .specimen figcaption{display:none}.work-heading .art-button{width:3.5rem;max-width:3.5rem}.work-heading .art-button img{max-height:5rem;object-fit:contain}.work-heading h1{font-size:1.45rem;line-height:1.25}.work-heading p{font-size:.75rem}.masthead .brand::before{content:"←";font:1rem Arial,sans-serif;display:inline-block;margin-right:.65rem;vertical-align:middle}.work-body{border-top:0}}
+
+#save-message::after{content:attr(data-label)}
+
+@media(min-width:901px){.work-body>.specimen{height:auto;max-height:none;overflow:visible;justify-content:flex-start;align-self:start}}

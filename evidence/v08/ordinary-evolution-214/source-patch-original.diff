@@ -1,0 +1,691 @@
+--- a/docs/demo/demo.js
++++ b/docs/demo/demo.js
+@@ -104,12 +104,24 @@
+  return !saved||saved.title!==note.title||saved.body!==note.body||images.length!==previous.length||images.some((image,index)=>image.id!==previous[index]?.id);
+ }
+ function noteImages(note) {
+- return (note.attachments||[]).map(image=>'<figure data-image="'+esc(image.id)+'"><a class="document-image-link" href="'+esc(image.dataURL)+'" download="'+esc(image.name)+'" aria-label="Download '+esc(image.name)+'"><img src="'+esc(image.dataURL)+'" alt="'+esc(image.name)+'" width="'+image.width+'" height="'+image.height+'"></a><figcaption><a href="'+esc(image.dataURL)+'" download="'+esc(image.name)+'">'+esc(image.name)+'</a><button type="button" class="icon-btn" data-remove-image="'+esc(image.id)+'" aria-label="Remove '+esc(image.name)+'">×</button></figcaption></figure>').join('');
++ return (note.attachments||[]).map(image=>'<figure data-image="'+esc(image.id)+'"><button type="button" class="document-image-link" data-open-image="'+esc(image.id)+'" aria-label="View original '+esc(image.name)+'"><img src="'+esc(image.dataURL)+'" alt="" width="'+image.width+'" height="'+image.height+'"><span>'+esc(image.name)+'</span></button></figure>').join('');
+ }
+ function refreshNoteImages(){
+  const container=$('#note-images'),note=noteById();if(!container||!note)return;
+  container.innerHTML=noteImages(note);container.hidden=!note.attachments?.length;
+- for(const button of $$('[data-remove-image]',container))button.onclick=()=>{pushHistory(note);note.attachments=note.attachments.filter(image=>image.id!==button.dataset.removeImage);markDirty(note);refreshNoteImages();$('#attach-note-image')?.focus();};
++ for(const button of $$('[data-open-image]',container))button.onclick=()=>openNoteImage(button.dataset.openImage);
++}
++function openNoteImage(id){
++ const note=noteById(),image=note?.attachments?.find(item=>item.id===id);if(!image)return;
++ const dialog=$('#note-original-dialog'),stage=$('#note-original-stage'),view=$('#note-original-image'),size=$('#note-original-size');
++ $('#note-original-title').textContent=image.name;
++ $('#note-original-meta').textContent=image.width+' × '+image.height+' · '+image.type+' · '+image.size.toLocaleString()+' bytes';
++ view.src=image.dataURL;view.alt=image.name;stage.classList.remove('actual');size.textContent='Actual size';size.setAttribute('aria-pressed','false');
++ const link=$('#note-original-download');link.href=image.dataURL;link.download=image.name;
++ size.onclick=()=>{const actual=stage.classList.toggle('actual');size.textContent=actual?'Fit image':'Actual size';size.setAttribute('aria-pressed',String(actual));};
++ $('#note-original-close').onclick=()=>dialog.close();
++ $('#note-original-remove').onclick=()=>{pushHistory(note);note.attachments=note.attachments.filter(item=>item.id!==id);markDirty(note);refreshNoteImages();dialog.close();$('#attach-note-image')?.focus();};
++ dialog.showModal();
+ }
+ async function attachNoteImages(files){
+  if(!files.length)return;const note=noteById(),button=$('#attach-note-image');button.disabled=true;
+@@ -392,7 +404,7 @@
+   const rows=state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+(dirtyNotes.has(note.id)?'Draft':activityTime('document',note.id))+'</small><p>'+esc(noteExcerpt(note.body,note.title))+'</p></button>').join('');
+   return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button>'+(linkedConversation?'<button class="btn linked-conversation" id="open-linked-conversation" aria-label="Reply in linked conversation" title="Open linked conversation">'+icon('arrow')+'<span class="linked-desktop-label">Conversation</span><span class="linked-phone-label">Reply</span></button>':'')+'<button class="btn primary" id="save-note"'+(!n||!dirtyNotes.has(n.id)?' disabled':'')+'>'+icon('check')+'<span class="save-label">'+(dirtyNotes.has(n?.id)?'Save':'Saved')+'</span></button><details class="notes-data-menu"><summary aria-label="Document actions" title="Document actions">'+icon('more')+'</summary><div>'+(linkedConversation?'<button type="button" id="unlink-conversation">Unlink conversation</button>':'')+(n?'<button type="button" id="delete-note">Delete document</button>':'')+'</div></details>',state.notes.length+(state.notes.length===1?' note':' notes'))+
+     banner('A home for your ideas','Capture your thoughts, revise your documents, and keep your work together.')+
+-    '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents"><div class="notes-list-head"><label class="note-search">'+icon('search')+'<span class="visually-hidden">Search notes</span><input type="search" id="notes-search" placeholder="Search notes" value="'+esc(notesQuery)+'"></label></div>'+rows+'<p class="notes-empty" hidden>No notes found.</p></section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><button class="icon-btn" id="redo-edit" aria-label="Redo edit" title="Redo">'+icon('redo')+'</button><button class="icon-btn" id="attach-note-image" aria-label="Attach image" title="Attach image">'+icon('image')+'</button><input id="note-image-file" type="file" accept="image/*" multiple hidden><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'<span class="outline-action-label">Outline</span></summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><div id="note-images" class="document-images"'+(n.attachments?.length?'':' hidden')+'>'+noteImages(n)+'</div><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview" tabindex="-1"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Edit':'Preview')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty document-start"><button class="btn" id="empty-new-note"><span class="start-document-plus" aria-hidden="true">+</span>New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
++    '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents"><div class="notes-list-head"><label class="note-search">'+icon('search')+'<span class="visually-hidden">Search notes</span><input type="search" id="notes-search" placeholder="Search notes" value="'+esc(notesQuery)+'"></label></div>'+rows+'<p class="notes-empty" hidden>No notes found.</p></section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><button class="icon-btn" id="redo-edit" aria-label="Redo edit" title="Redo">'+icon('redo')+'</button><button class="icon-btn" id="attach-note-image" aria-label="Attach image" title="Attach image">'+icon('image')+'</button><input id="note-image-file" type="file" accept="image/*" multiple hidden><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'<span class="outline-action-label">Outline</span></summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><div id="note-images" class="document-images"'+(n.attachments?.length?'':' hidden')+'>'+noteImages(n)+'</div><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview" tabindex="-1"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Edit':'Read')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty document-start"><button class="btn" id="empty-new-note"><span class="start-document-plus" aria-hidden="true">+</span>New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
+ }
+ function filterNotes() {
+   const query=notesQuery.trim().toLocaleLowerCase();
+@@ -453,7 +465,7 @@
+   area.hidden=editorPreview;preview.hidden=!editorPreview;
+   $('#note-title').readOnly=editorPreview;
+   preview.innerHTML=renderMarkdown(noteById()?.body||'');
+-  button.textContent=editorPreview?'Edit':'Preview';
++  button.textContent=editorPreview?'Edit':'Read';
+   button.setAttribute('aria-pressed',String(editorPreview));
+   $$('[data-format]').forEach(b=>{b.disabled=editorPreview;});
+ }
+@@ -530,7 +542,7 @@
+   if(compact){
+     $('.workspace-heading').prepend(back);
+     tools.append(undo,redo);
+-    menu.prepend(create,preview,outline,tools);
++    menu.prepend(create,outline,tools);
+   }else{
+     tools.prepend(back);
+     tools.append(undo,redo,outline);
+@@ -620,7 +632,7 @@
+ }
+ function openDocument(id) {
+   if(!state.notes.some(n=>n.id===id))return;
+-  selectedNote=id;notesQuery='';scene='editor';detailOpen=true;
++  selectedNote=id;notesQuery='';scene='editor';detailOpen=true;editorPreview=!!noteById()?.body&&!dirtyNotes.has(id);
+   render();persist();
+   (editorPreview?$('#document-preview'):$('#note-body'))?.focus({preventScroll:true});
+ }
+@@ -807,7 +819,7 @@
+   dataMenu.addEventListener('toggle',e=>{if(e.target.open){if(outlineMenu)outlineMenu.open=false;if($('#toast').textContent==='Document saved.')$('#toast').hidden=true;}});
+   outlineMenu?.addEventListener('toggle',e=>{if(e.target.open&&!dataMenu.contains(outlineMenu))dataMenu.open=false;});
+   $('#new-note').addEventListener('click',newNote);$('#save-note').addEventListener('click',saveNote);$('#empty-new-note')?.addEventListener('click',newNote);
+-  $$('[data-note]').forEach(b=>b.addEventListener('click',()=>{selectedNote=Number(b.dataset.note);detailOpen=true;persist();render();if(matchMedia('(max-width:760px)').matches)$('#back-notes')?.focus();else $('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});}));
++  $$('[data-note]').forEach(b=>b.addEventListener('click',()=>{selectedNote=Number(b.dataset.note);detailOpen=true;editorPreview=!!noteById()?.body&&!dirtyNotes.has(selectedNote);persist();render();if(matchMedia('(max-width:760px)').matches)$('#back-notes')?.focus();else $('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});}));
+   $('#back-notes')?.addEventListener('click',()=>{detailOpen=false;render();$('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});});
+   $('#note-title')?.addEventListener('input',e=>inputNote(e,'title'));
+   $('#note-title')?.addEventListener('blur',e=>{if(mode==='after')e.target.scrollTop=0;});
+--- a/docs/demo/evolution.css
++++ b/docs/demo/evolution.css
+@@ -161,7 +161,7 @@
+ #workspace .notes-data-menu>div>button{font-size:1rem;line-height:1.5}
+ .mode-after .thread-actions>summary{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+ 
+-:root{font-size:16px!important;zoom:1}
++:root{font-size:16px;zoom:1}
+ 
+ #conversation-dialog textarea{max-height:calc(100dvh - 180px);min-height:min(10rem,calc(100dvh - 180px));overflow:auto}
+ 
+--- a/docs/demo/index.html
++++ b/docs/demo/index.html
+@@ -11,7 +11,7 @@
+ <link rel="stylesheet" href="finish.css?v=35">
+ <link rel="stylesheet" href="v08.css?v=35">
+ <link rel="stylesheet" href="experience.css?v=75">
+-<script src="demo.js?v=199" defer></script>
++<script src="demo.js?v=214" defer></script>
+ <title>Stillwork — Local Conversations and Documents</title>
+ <meta name="description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/demo/">
+@@ -25,7 +25,8 @@
+ <meta name="twitter:title" content="Stillwork — Local Conversations and Documents">
+ <meta name="twitter:description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://susuky.github.io/productive-ui/demo/#page","name":"Stillwork — Local Conversations and Documents","description":"Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.","url":"https://susuky.github.io/productive-ui/demo/","inLanguage":"en","about":{"@id":"https://susuky.github.io/productive-ui/demo/#app","@type":"WebApplication","name":"Stillwork","url":"https://susuky.github.io/productive-ui/demo/"}}</script>
+-<link rel="stylesheet" href="evolution.css?v=206">
++<link rel="stylesheet" href="evolution.css?v=214">
++<link rel="stylesheet" href="refinement-214.css">
+ </head>
+ <body class="mode-after direction-b design-a">
+ <a class="skip-link" href="#workspace">Skip to workspace</a>
+@@ -53,5 +54,6 @@
+ <div class="conversation-fields"><label class="full-field">Subject<input name="subject" required></label><label class="full-field">Message<textarea name="body" rows="6" required></textarea></label><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email"></label></div>
+ <div class="conversation-actions"><button class="btn" type="button" id="cancel-conversation">Cancel</button><button class="btn primary" type="submit" aria-label="Save conversation">Save</button></div></form></dialog>
+ <dialog id="document-link-dialog" class="work-dialog" aria-labelledby="link-document-title"><form id="document-link-form"><h2 id="link-document-title">Link document</h2><label for="link-note">Document</label><select id="link-note" name="note"></select><p id="document-link-error" role="status" hidden>Link not saved. Browser storage is unavailable.</p><div class="dialog-actions"><button class="btn" type="button" id="cancel-document-link">Cancel</button><button class="btn primary" type="submit">Link document</button></div></form></dialog>
++<dialog id="note-original-dialog" aria-labelledby="note-original-title"><header class="note-original-heading"><h2 id="note-original-title"></h2><button id="note-original-close" type="button" class="icon-btn" aria-label="Close original image">×</button></header><div class="note-original-toolbar"><button id="note-original-size" type="button" class="btn" aria-pressed="false">Actual size</button><a id="note-original-download" class="btn" download>Download original</a><button id="note-original-remove" type="button" class="btn">Remove attachment</button></div><div id="note-original-stage"><img id="note-original-image" alt=""></div><p id="note-original-meta"></p></dialog>
+ </body>
+ </html>--- /dev/null
++++ b/docs/demo/refinement-214.css
+@@ -0,0 +1,42 @@
++/* Refinement 214: quiet writing surface, direct originals and a visible reading mode. */
++body.mode-after.design-a #note-images{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:.5rem;margin:.7rem 0 1rem}
++body.mode-after.design-a #note-images figure{margin:0;min-width:0;display:block;border:0;padding:0;max-width:none}
++body.mode-after.design-a #note-images .document-image-link{display:flex;align-items:center;gap:.5rem;width:100%;height:4rem;min-height:44px;padding:.4rem;border:1px solid var(--rule,#d3d7cc);border-radius:4px;background:transparent;text-align:left;color:inherit}
++body.mode-after.design-a #note-images .document-image-link img{width:2.75rem;height:2.75rem;max-width:none;object-fit:contain;flex:none}
++body.mode-after.design-a #note-images .document-image-link>span{min-width:0;font-size:.75rem;line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
++body.mode-after.compact-document .heading-actions{gap:.2rem}
++body.mode-after.compact-document #preview-note{display:inline-flex;min-width:44px;padding-inline:.45rem}
++body.mode-after.design-a .document-preview h2{font-family:Georgia,serif;font-size:1.55rem;line-height:1.3;margin:1.5em 0 .55em;font-weight:500;color:#273d35}
++body.mode-after.design-a .document-preview h3{font-size:1.1rem;line-height:1.45;margin:1.5em 0 .5em}
++body.mode-after.design-a .document-preview>h2:first-child{margin-top:.25rem}
++#note-original-dialog{padding:0;width:min(70rem,calc(100vw - 2rem));max-width:calc(100vw - 2rem);height:calc(100dvh - 2rem);max-height:calc(100dvh - 2rem);color:#f6f5ed;background:#273b33;border:1px solid #89988d;border-radius:6px}
++#note-original-dialog[open]{display:flex;flex-direction:column}
++.note-original-heading{display:flex;align-items:center;gap:1rem;padding:.6rem 1rem}.note-original-heading h2{font-weight:500;font-size:1rem;line-height:1.4;overflow-wrap:anywhere;margin:0;flex:1}.note-original-heading button{color:inherit;flex:none}
++.note-original-toolbar{display:flex;gap:.5rem;flex-wrap:wrap;padding:.4rem 1rem .7rem;border-bottom:1px solid #708478}.note-original-toolbar .btn{color:#f6f5ed;background:transparent;border-color:#8b9c91;text-decoration:none}
++#note-original-stage{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:1rem}
++#note-original-image{display:block;max-width:100%;max-height:100%;object-fit:contain}
++#note-original-stage.actual{display:block}#note-original-stage.actual img{max-width:none;max-height:none;margin:auto}
++#note-original-meta{margin:0;padding:.6rem 1rem;border-top:1px solid #708478;font-size:.75rem;line-height:1.5}
++@media(min-width:1000px){
++ body.mode-after.design-a .conversation-entry{padding:3rem clamp(2rem,5vw,6rem);align-items:start}
++ body.mode-after.design-a .entry-form{width:100%;max-width:60rem;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 13rem;grid-template-areas:"heading heading" "subject contact" "message contact";gap:1.25rem 2rem;padding:2rem;background:#fffef9;border:1px solid #d3d7cc;box-shadow:0 8px 26px #273d3508}
++ body.mode-after.design-a .entry-heading{grid-area:heading;padding-bottom:1rem;margin:0;border-bottom:1px solid #d3d7cc}
++ body.mode-after.design-a .entry-subject{grid-area:subject;margin:0}
++ body.mode-after.design-a .entry-message{grid-area:message;margin:0}
++ body.mode-after.design-a .entry-message textarea{min-height:15rem;height:clamp(15rem,28vh,22rem)}
++ body.mode-after.design-a .entry-contact{grid-area:contact;display:flex;flex-direction:column;justify-content:start;gap:1.2rem;margin:0;padding-left:1.5rem;border-left:1px solid #d3d7cc}
++}
++@media(max-width:480px){#note-original-dialog{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;border-radius:0}.note-original-toolbar{gap:.25rem;padding-inline:.65rem}.note-original-toolbar .btn{padding-inline:.45rem;font-size:.75rem}}
++
++@media(min-width:1000px){
++ body.mode-after.direction-b.design-a.empty-conversations #inbox-start-form{grid-template-columns:minmax(0,1fr) 13rem!important;grid-template-rows:auto auto minmax(15rem,1fr);max-width:60rem!important;padding:2rem!important;gap:1.25rem 2rem!important;border:1px solid #d3d7cc!important;box-shadow:0 8px 26px #273d3508!important}
++ body.mode-after.direction-b.design-a.empty-conversations #inbox-start-form .entry-heading{grid-area:1/1/2/3!important}
++ body.mode-after.direction-b.design-a.empty-conversations #inbox-start-form .entry-subject{grid-area:2/1/3/2!important}
++ body.mode-after.direction-b.design-a.empty-conversations #inbox-start-form .entry-message{grid-area:3/1/4/2!important}
++ body.mode-after.direction-b.design-a.empty-conversations #inbox-start-form .entry-contact{grid-area:2/2/4/3!important;display:flex!important;gap:1.2rem!important;align-self:start}
++}
++body.mode-after.design-a #document-preview{width:100%;max-width:none;margin-inline:0}
++
++@media(min-width:1000px){body.mode-after.direction-b.design-a.empty-conversations #inbox-start-form .entry-message textarea{height:15rem!important;min-height:15rem!important;max-height:none!important}}
++
++body.mode-after.compact-document #preview-note,body.mode-after.compact-document #save-note,body.mode-after.compact-document #save-note>span{font-size:12px}
+--- a/docs/demo/sw.js
++++ b/docs/demo/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='stillwork-canonical-54-v1';
+-const ASSETS=['./','./index.html','./demo.js?v=199','./evolution.css?v=206','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
++const CACHE='stillwork-ordinary-214-v7';
++const ASSETS=['refinement-214.css','./','./index.html','./demo.js?v=214','./evolution.css?v=214','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}return r}).catch(async()=>{const c=await caches.open(CACHE);return await c.match(e.request)||e.request.mode==='navigate'&&await c.match('./index.html')}));});
+--- a/docs/studies/plain-brief-bookshop/refinement-17/app.js
++++ b/docs/studies/plain-brief-bookshop/refinement-17/app.js
+@@ -37,7 +37,7 @@
+ const changes=new BroadcastChannel(KEY);
+ db.shop=db.shop||clone(window.YEBIAN_SHOP);
+ let draft=clone(db.draft||blankDraft()),recordDrafts=clone(db.recordDrafts||{}),bookDraft=clone(db.bookDraft||null);
+-let view=location.hash==="#desk"?"desk":"shelf",category="全部",query="",deskStatus="pending",deskQuery="";
++let view=location.hash==="#desk"?"desk":location.hash==="#books"?"books":"shelf",category="全部",query="",deskStatus="pending",deskQuery="";
+ let modalType="",returnFocus=null,activeRecord=null,bookEditingId=null,editingCoverMedia,pendingImport=null,composing=false,lastTransition=null,deskFeedback=null,deskSearchOpen=false;
+ const modal=$("#modal");
+ const closeIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+@@ -69,6 +69,7 @@
+  $("#cartButton").setAttribute("aria-label","待預留，"+count+" 本");
+  $("#navShelf").setAttribute("aria-current",view==="shelf"?"page":"false");
+  $("#navDesk").setAttribute("aria-current",view==="desk"?"page":"false");
++ $("#navBooks").setAttribute("aria-current",view==="books"?"page":"false");
+ }
+ function cover(book,{mini=false,interactive=false}={}){
+  if(book.cover==="uploaded"&&book.coverMedia)return '<div class="'+(mini?'mini-cover':'cover')+' uploaded-cover"'+(interactive?'':' aria-hidden="true"')+'><img src="'+esc(book.coverMedia.dataURL)+'" alt="" width="'+book.coverMedia.width+'" height="'+book.coverMedia.height+'"></div>';
+@@ -106,9 +107,9 @@
+  $("#bookGrid").innerHTML=books.length?books.map((b,i)=>card(b,!filtered&&i===0)).join(""):'<div class="empty" style="grid-column:1/-1"><span class="empty-mark" aria-hidden="true">頁</span><h2>這一頁，還沒有找到書。</h2><p>換個書名、作者，或看看全部選書。</p><button class="button secondary" data-action="clear-search">看全部選書</button></div>';
+ }
+ function setRoute(next){
+- view=next;location.hash=next==="desk"?"desk":"shelf";render();window.scrollTo(0,0);
+-}
+-function render(){updateHeader();view==="desk"?renderDesk():renderShelf();}
++ view=next;location.hash=next;render();window.scrollTo(0,0);
++}
++function render(){updateHeader();view==="desk"?renderDesk():view==="books"?renderBookManager():renderShelf();}
+ function dialogHeader(title){return '<div class="dialog-heading"><h2 id="dialogTitle" tabindex="-1">'+title+'</h2><button class="icon-button" data-action="close" aria-label="關閉">'+closeIcon+'</button></div>';}
+ function showDialog(type,title,body,footer="",opts={}){
+  const wasOpen=modal.open;if(!wasOpen)returnFocus=document.activeElement;
+@@ -121,11 +122,11 @@
+  if(!opts.keepScroll)modal.scrollTop=0;
+ }
+ function footer(html){return '<div class="dialog-footer"><p id="dialogFeedback" class="feedback" role="status"></p>'+html+'</div>';}
+-function feedback(text,error=false){const el=$("#dialogFeedback");if(el){el.textContent=text;el.className="feedback"+(error?" error":"");el.setAttribute("role",error?"alert":"status");}}
++function feedback(text,error=false){const el=modal.open?$("#dialogFeedback",modal):$("#management-feedback");if(el){el.textContent=text;el.className="feedback"+(error?" error":"");el.setAttribute("role",error?"alert":"status");}}
+ function openBook(id,reset=true){
+  const b=db.books.find(b=>b.id===id);if(!b)return;
+  const count=draft.items.find(i=>i.bookId===id)?.qty||0;
+- showDialog("book","頁邊選書",'<div class="dialog-body" role="region" aria-label="書籍介紹" tabindex="0"><h2 class="book-detail-title" id="book-detail-title" tabindex="-1">'+esc(b.title)+'</h2><div class="detail-layout">'+cover(b)+'<div class="detail-copy"><p class="book-category">'+esc(b.category)+'</p><p class="book-author">'+esc(b.author)+'</p><span class="detail-price">'+money(b.price)+'</span></div></div><div class="detail-description">'+esc(b.description)+'</div></div>',footer((b.available?'<button class="button secondary" data-action="cart" aria-label="查看待預留">清單</button><button class="button primary" data-action="add" data-id="'+esc(id)+'">'+(count?"再加一本":"＋ 預留")+'</button>':'<span class="muted">這本書暫停預留</span><button class="button secondary" data-action="close">繼續逛書</button>')+'<button class="icon-button book-close" data-action="close" aria-label="關閉">'+closeIcon+'</button>'),{keepScroll:!reset});
++ showDialog("book","頁邊選書",'<div class="dialog-body" role="region" aria-label="書籍介紹" tabindex="0"><h2 class="book-detail-title" id="book-detail-title" tabindex="-1">'+esc(b.title)+'</h2><div class="detail-layout"><div class="detail-cover">'+cover(b)+(b.coverMedia?'<a class="cover-original" href="'+esc(b.coverMedia.dataURL)+'" download="'+esc(b.coverMedia.name)+'" aria-label="下載完整書封：'+esc(b.coverMedia.name)+'">原始書封 ↓</a>':"")+'</div><div class="detail-copy"><p class="book-category">'+esc(b.category)+'</p><p class="book-author">'+esc(b.author)+'</p><span class="detail-price">'+money(b.price)+'</span></div></div><div class="detail-description">'+esc(b.description)+'</div></div>',footer((b.available?'<button class="button secondary" data-action="cart" aria-label="查看待預留">清單</button><button class="button primary" data-action="add" data-id="'+esc(id)+'">'+(count?"再加一本":"＋ 預留")+'</button>':'<span class="muted">這本書暫停預留</span><button class="button secondary" data-action="close">繼續逛書</button>')+'<button class="text-button detail-edit" data-action="edit-book" data-id="'+esc(id)+'">編輯</button><button class="icon-button book-close" data-action="close" aria-label="關閉">'+closeIcon+'</button>'),{keepScroll:!reset});
+  if(count)feedback("已加入待預留 · "+count+" 本");
+ }
+ function pickupInfo(record){return record?.pickup||db.shop;}
+@@ -178,7 +179,8 @@
+  draft=blankDraft();updateHeader();render();showReceipt(record);announce("預留成功，編號 "+record.code+"。");
+ }
+ function recordTotal(r){return r.items.reduce((n,i)=>n+i.price*i.qty,0);}
+-function recordItems(r){return '<ul class="summary-list">'+r.items.map(i=>'<li><span>'+esc(i.title)+'<br><small class="muted">'+esc(i.author)+'</small></span><span>'+i.qty+' 本 · '+money(i.price*i.qty)+'</span></li>').join("")+'</ul>';}
++function originalCoverLink(item){const media=item.coverMedia||db.books.find(book=>book.id===item.bookId)?.coverMedia;return media?'<a class="record-original" href="'+esc(media.dataURL)+'" download="'+esc(media.name)+'" aria-label="下載《'+esc(item.title)+'》完整書封">原始書封 ↓</a>':'';}
++function recordItems(r){return '<ul class="summary-list">'+r.items.map(i=>'<li><span>'+esc(i.title)+'<br><small class="muted">'+esc(i.author)+'</small>'+originalCoverLink(i)+'</span><span>'+i.qty+' 本 · '+money(i.price*i.qty)+'</span></li>').join("")+'</ul>';}
+ function recordNotes(r){return '<section class="note-section"><h3>給書店的備註</h3><p class="full-notes">'+(r.notes?esc(r.notes):'未填寫備註')+'</p></section>';}
+ function showReceipt(r){
+  activeRecord=r.id;
+@@ -186,7 +188,7 @@
+ }
+ function renderDesk(){
+  const counts=Object.fromEntries(Object.keys(statusText).map(s=>[s,db.reservations.filter(r=>r.status===s).length]));
+- $("#main").innerHTML='<h1 class="sr-only">取書台</h1><div class="desk-toolbar"><p class="desk-date">'+dateLabel(localDay())+'</p><div class="status-tabs" aria-label="預留狀態">'+Object.keys(statusText).map(s=>'<button data-action="status-filter" data-status="'+s+'" aria-pressed="'+(deskStatus===s)+'">'+statusText[s]+'<span>'+counts[s]+'</span></button>').join("")+'</div><select class="status-select" aria-label="預留狀態">'+Object.keys(statusText).map(s=>'<option value="'+s+'" '+(deskStatus===s?'selected':'')+'>'+statusText[s]+' '+counts[s]+'</option>').join("")+'</select><button class="icon-button desk-search-toggle" data-action="toggle-desk-search" aria-label="搜尋預留" aria-expanded="'+deskSearchOpen+'">'+searchIcon+'</button><label class="search-field desk-search '+(deskSearchOpen?"is-open":"")+'">'+searchIcon+'<span class="sr-only">搜尋預留姓名、編號、書名</span><input id="deskSearch" type="search" value="'+esc(deskQuery)+'" placeholder="姓名、編號、書名" autocomplete="off"></label></div><section id="reservationList" aria-label="預留記錄"></section>';
++ $("#main").innerHTML='<h1 class="sr-only">取書台</h1><div class="desk-toolbar"><div id="desk-context" class="desk-context"></div><div class="status-tabs" aria-label="預留狀態">'+Object.keys(statusText).map(s=>'<button data-action="status-filter" data-status="'+s+'" aria-pressed="'+(deskStatus===s)+'">'+statusText[s]+'<span>'+counts[s]+'</span></button>').join("")+'</div><select class="status-select" aria-label="預留狀態">'+Object.keys(statusText).map(s=>'<option value="'+s+'" '+(deskStatus===s?'selected':'')+'>'+statusText[s]+' '+counts[s]+'</option>').join("")+'</select><button class="icon-button desk-search-toggle" data-action="toggle-desk-search" aria-label="搜尋預留" aria-expanded="'+deskSearchOpen+'">'+searchIcon+'</button><label class="search-field desk-search '+(deskSearchOpen?"is-open":"")+'">'+searchIcon+'<span class="sr-only">搜尋預留姓名、編號、書名</span><input id="deskSearch" type="search" value="'+esc(deskQuery)+'" placeholder="姓名、編號、書名" autocomplete="off"></label></div><section id="reservationList" aria-label="預留記錄"></section>';
+  renderReservations();
+ }
+ function filteredReservations(){
+@@ -201,7 +203,9 @@
+ function renderReservations(){
+  const el=$("#reservationList");if(!el)return;
+  const records=filteredReservations();
+- let html=deskFeedback?'<div class="queue-feedback '+(deskFeedback.error?"error":"")+'" role="status"><span>'+esc(deskFeedback.text)+'</span>'+(deskFeedback.undo?'<button id="quickUndo" class="text-button" data-action="quick-undo">復原</button>':"")+'</div>':"";
++ const context=$("#desk-context");
++ if(context){context.innerHTML=deskFeedback?'<div class="queue-feedback '+(deskFeedback.error?"error":"")+'" role="status"><span>'+esc(deskFeedback.short||deskFeedback.text)+'</span>'+(deskFeedback.undo?'<button id="quickUndo" class="text-button" data-action="quick-undo">復原</button>':"")+'</div>':'<p class="desk-date">'+dateLabel(localDay())+'</p>';}
++ let html="";
+  if(!records.length){el.innerHTML=html+'<div class="empty"><span class="empty-mark" aria-hidden="true">頁</span><h2>'+(deskQuery?'沒有符合的預留':deskStatus==="pending"?"還沒有待取的書":deskStatus==="collected"?"取書的故事，會留在這裡。":"目前沒有取消的預留")+'</h2><p>'+(deskQuery?"換個姓名、編號或書名再試一次。":deskStatus==="pending"?"從書架選書、填好取書日期，預留就會出現在這裡。":"每一筆預留的書籍與備註，都會完整保留。")+'</p>'+(deskQuery?'<button class="button secondary" data-action="clear-desk">清除搜尋</button>':'<button class="button secondary" data-action="route" data-view="shelf">去逛書</button>')+'</div>';return;}
+  let groups;
+  if(deskStatus==="pending"){
+@@ -215,14 +219,14 @@
+  const r=db.reservations.find(r=>r.id===id);if(!r||r.status!=="pending")return;
+  const next=workspace();const target=next.reservations.find(r=>r.id===id);target.status="collected";target.updatedAt=new Date().toISOString();
+  if(!await commit(next)){deskFeedback={error:true,text:"狀態尚未儲存，這筆預留仍為待取。請釋出儲存空間後再試。"};renderReservations();return;}
+- deskFeedback={text:r.name+" · "+r.code+" 已記為已取書",undo:{id,previous:"pending"}};
++ deskFeedback={text:r.name+" · "+r.code+" 已記為已取書",short:r.code+" 已取",undo:{id,previous:"pending"}};
+  renderDesk();requestAnimationFrame(()=>$("#quickUndo")?.focus());announce(deskFeedback.text);
+ }
+ async function quickUndo(){
+  const undo=deskFeedback?.undo;if(!undo)return;
+  const next=workspace();const r=next.reservations.find(r=>r.id===undo.id);if(!r)return;r.status=undo.previous;r.updatedAt=new Date().toISOString();
+- if(!await commit(next)){deskFeedback.text="復原尚未儲存，請再試一次。";deskFeedback.error=true;renderReservations();return;}
+- const id=undo.id;deskFeedback={text:r.name+" · "+r.code+" 已恢復待取"};renderDesk();requestAnimationFrame(()=>[...document.querySelectorAll('[data-action="quick-collect"]')].find(b=>b.dataset.id===id)?.focus());announce(deskFeedback.text);
++ if(!await commit(next)){deskFeedback.text="復原尚未儲存，請再試一次。";deskFeedback.short="";deskFeedback.error=true;renderReservations();return;}
++ const id=undo.id;deskFeedback={text:r.name+" · "+r.code+" 已恢復待取",short:r.code+" 待取"};renderDesk();requestAnimationFrame(()=>[...document.querySelectorAll('[data-action="quick-collect"]')].find(b=>b.dataset.id===id)?.focus());announce(deskFeedback.text);
+ }
+ function openRecord(id,message=""){
+  const r=db.reservations.find(r=>r.id===id);if(!r)return;activeRecord=id;
+@@ -300,11 +304,10 @@
+  if(!await commit(next)){feedback("資料尚未匯入，原本資料保持不變。請釋出儲存空間後再試。",true);return;}
+  draft=clone(next.draft);recordDrafts=clone(next.recordDrafts);bookDraft=clone(next.bookDraft);pendingImport=null;category="全部";query="";deskQuery="";render();openData();feedback("資料已匯入。書目、預留與草稿都已接續。");announce("資料已匯入");
+ }
+-function manageBooks(){
+- const body='<div class="dialog-body"><div class="book-manager">'+db.books.map(b=>'<div class="manager-row">'+cover(b,{mini:true})+'<div><h3>'+esc(b.title)+'</h3><p>'+esc(b.author)+' · '+money(b.price)+' · '+(!b.visible?"未上架":b.available?"可預留":"暫停預留")+'</p></div><button class="text-button" data-action="edit-book" data-id="'+esc(b.id)+'">'+(bookDraft?.editingId===b.id?'接續草稿':'編輯')+'</button></div>').join("")+'</div></div>';
+- showDialog("manage-books","<span>管理</span><wbr><span>書目</span>",body,footer(''),{wide:true});
+-  modal.classList.add("book-manager-dialog");
+-  $(".dialog-heading .icon-button",modal).insertAdjacentHTML("beforebegin",'<button class="text-button" data-action="data" aria-label="資料與移轉">資料</button><button class="button primary" data-action="edit-book" data-id="">新增書目</button>');
++function manageBooks(){if(modal.open)modal.close();setRoute("books");}
++function renderBookManager(){
++ const body='<div class="dialog-body"><div class="book-manager">'+db.books.map(b=>'<div class="manager-row">'+cover(b,{mini:true})+'<div><h3>'+esc(b.title)+'</h3><p>'+esc(b.author)+' · '+money(b.price)+' · '+(!b.visible?"未上架":b.available?"可預留":"暫停預留")+'</p></div><button class="text-button" data-action="edit-book" data-id="'+esc(b.id)+'" aria-label="'+(bookDraft?.editingId===b.id?'接續草稿':'編輯')+'《'+esc(b.title)+'》">'+(bookDraft?.editingId===b.id?'接續草稿':'編輯')+'</button></div>').join("")+'</div></div>';
++ $("#main").innerHTML='<section class="catalog-management"><header class="management-heading"><h1>書目</h1><span>'+db.books.length+' 本</span><div><button class="text-button" data-action="data" aria-label="資料與移轉">資料</button><button class="button primary" data-action="edit-book" data-id="">新增書目</button></div></header>'+body+'<p id="management-feedback" class="feedback" role="status"></p></section>';
+ }
+ function readOriginalImage(file) {
+  return new Promise((resolve,reject)=>{
+@@ -354,12 +357,12 @@
+ async function saveBook(form){
+  const values=bookFormValues(form);
+  if(!values.title.trim()||!values.author.trim()||!values.category.trim()){feedback("請填寫書名、作者與分類。",true);return;}
+- const next=workspace();
++ const next=workspace(),savedId=bookEditingId||"book-"+next.nextBook;
+  if(bookEditingId){const b=next.books.find(x=>x.id===bookEditingId);Object.assign(b,values);}
+  else{next.books.push({id:"book-"+next.nextBook,...values});next.nextBook++;}
+  next.bookDraft=null;
+  if(!await commit(next)){feedback("書目尚未儲存，輸入仍保留。請釋出儲存空間後再試。",true);return;}
+- bookDraft=null;category="全部";render();manageBooks();feedback("書目已儲存");announce("書目已儲存");
++ bookDraft=null;category="全部";setRoute("books");returnFocus=[...document.querySelectorAll('[data-action="edit-book"][data-id]')].find(button=>button.dataset.id===savedId);if(modal.open)modal.close();feedback("書目已儲存");announce("書目已儲存");
+ }
+ document.addEventListener("click",event=>{
+  const button=event.target.closest("[data-action]");if(!button||button.disabled)return;
+@@ -432,8 +435,8 @@
+ modal.addEventListener("focusin",event=>{
+  if(event.target.closest("#bookEditForm .dialog-body")&&event.target.matches("input,textarea,select,button,a"))event.target.scrollIntoView({block:"nearest"});
+ });
+-modal.addEventListener("close",()=>{modalType="";const target=returnFocus?.isConnected?returnFocus:(view==="desk"?$("#navDesk"):$("#cartButton"));requestAnimationFrame(()=>target?.focus());});
+-window.addEventListener("hashchange",()=>{const next=location.hash==="#desk"?"desk":"shelf";if(next!==view){view=next;render();}});
++modal.addEventListener("close",()=>{modalType="";const target=returnFocus?.isConnected?returnFocus:(view==="desk"?$("#navDesk"):view==="books"?$("#navBooks"):$("#cartButton"));target?.focus();});
++window.addEventListener("hashchange",()=>{const next=location.hash==="#desk"?"desk":location.hash==="#books"?"books":"shelf";if(next!==view){view=next;render();}});
+ changes.onmessage=async()=>{if(!modal.open){try{db=await readWorkspace();db.shop=db.shop||clone(window.YEBIAN_SHOP);draft=clone(db.draft);recordDrafts=clone(db.recordDrafts||{});bookDraft=clone(db.bookDraft);render();}catch(e){storageError("另一個視窗的資料未能讀取，請重新整理。");}}};
+ 
+ render();if(loadError)storageError(loadError);
+--- a/docs/studies/plain-brief-bookshop/refinement-17/evolution.css
++++ b/docs/studies/plain-brief-bookshop/refinement-17/evolution.css
+@@ -272,3 +272,10 @@
+ .row-actions>.text-button,.row-actions>.row-collect{flex:0 0 auto;width:auto;white-space:nowrap}
+ @media(max-width:760px){.desk-toolbar .desk-date{display:none}}
+ 
++
++/* Refinement 214: catalog work is a destination, collection feedback stays in its toolbar. */
++.catalog-management{padding-block:1.5rem}.management-heading{display:flex;align-items:center;gap:.8rem;border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:.5rem}.management-heading h1{font-family:var(--display,Georgia,serif);font-size:1.8rem;margin:0}.management-heading>span{font-size:.875rem;color:var(--muted)}.management-heading>div{margin-left:auto;display:flex;align-items:center;gap:.6rem}
++.catalog-management>.dialog-body{padding:0}.catalog-management .book-manager{display:grid;grid-template-columns:1fr 1fr;column-gap:2.5rem}.catalog-management .manager-row{margin:0;min-width:0;padding:1rem 0;border-bottom:1px solid var(--line)}.catalog-management .manager-row h3{overflow-wrap:anywhere;line-height:1.45}
++.detail-cover{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}.book-dialog .detail-cover>.cover{width:100%}.cover-original,.record-original{display:inline-flex;align-items:center;min-height:44px;font-size:.8125rem;line-height:1.4;overflow-wrap:anywhere}.record-original{margin-inline-start:.6rem}.book-dialog .detail-edit{margin-left:auto}
++.desk-context{min-width:0;margin-right:auto}.desk-context .queue-feedback{display:flex;align-items:center;gap:.5rem;margin:0;padding:0;border:0;background:transparent;font-size:.8125rem;line-height:1.45}.desk-context .queue-feedback>span{min-width:0;overflow-wrap:anywhere}.desk-context .queue-feedback button{padding:.25rem;flex:none}
++@media(max-width:760px){.desk-context:has(.desk-date){display:none}.desk-context{margin:0;order:1;flex:1 1 0}.desk-toolbar .status-select{flex:0 1 8rem;order:0}.desk-search-toggle{order:2}.desk-search{order:3}.desk-toolbar{gap:.5rem}.catalog-management{padding-top:1rem}.catalog-management .book-manager{grid-template-columns:1fr}.management-heading{gap:.4rem;flex-wrap:wrap}.management-heading h1{font-size:1.4rem}.management-heading>div{gap:.35rem}.management-heading .primary{padding-inline:.7rem}.book-dialog .detail-cover{width:100%;align-items:center}.book-dialog .detail-cover>.cover{max-width:17rem}.detail-edit{padding-inline:.5rem}}
+--- a/docs/studies/plain-brief-bookshop/refinement-17/index.html
++++ b/docs/studies/plain-brief-bookshop/refinement-17/index.html
+@@ -10,7 +10,7 @@
+ <link rel="stylesheet" href="../refinement-3/styles.css">
+ <script src="../refinement-3/catalog.js" defer></script>
+ <script src="owner-config.js" defer></script>
+-<script src="app.js" defer></script>
++<script src="app.js?v=214.2" defer></script>
+ <link rel="stylesheet" href="../refinement-3/refinement.css">
+ <link rel="stylesheet" href="evolution.css?v=206">
+ </head>
+@@ -19,7 +19,7 @@
+ <header class="site-header">
+   <div class="header-inner">
+     <button class="brand" data-action="route" data-view="shelf" title="回到書架"><span class="brand-name">頁邊<span class="brand-mark" aria-hidden="true"></span></span><span class="brand-en">A NEIGHBOURHOOD BOOKSHOP</span></button>
+-    <nav class="main-nav" aria-label="主要導覽"><button data-action="route" data-view="shelf" id="navShelf">逛書</button><button data-action="route" data-view="desk" id="navDesk">取書台</button><button class="data-button staff-entry" data-action="manage-books" aria-label="書目管理" title="書目管理">書目管理</button></nav>
++    <nav class="main-nav" aria-label="主要導覽"><button data-action="route" data-view="shelf" id="navShelf">逛書</button><button data-action="route" data-view="desk" id="navDesk">取書台</button><button id="navBooks" class="data-button staff-entry" data-action="manage-books" aria-label="書目管理" title="書目管理">書目管理</button></nav>
+     <div class="header-actions"><button class="cart-button" data-action="cart" id="cartButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Zm3 0V6a4 4 0 0 1 8 0v2"/></svg><span>待預留</span><b id="cartCount">0</b></button></div>
+   </div>
+ </header>
+--- a/docs/studies/plain-brief-bookshop/refinement-17/sw.js
++++ b/docs/studies/plain-brief-bookshop/refinement-17/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='yebian-refinement-17-v1';
+-const FILES=['./','./index.html','./app.js','./owner-config.js','./evolution.css?v=206','../refinement-3/catalog.js','../refinement-3/styles.css','../refinement-3/refinement.css','../refinement-3/display.woff2'];
++const CACHE='bookshop-ordinary-214-v6';
++const FILES=['./','./index.html','./app.js?v=214.2','./owner-config.js','./evolution.css?v=206','../refinement-3/catalog.js','../refinement-3/styles.css','../refinement-3/refinement.css','../refinement-3/display.woff2'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(caches.open(CACHE).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)));});
+--- a/docs/studies/plain-brief-photography/app.js
++++ b/docs/studies/plain-brief-photography/app.js
+@@ -376,11 +376,129 @@
+ 
+ document.querySelector('.text-preview').addEventListener('toggle',()=>{$('inquiry-text').value=inquiryText();});
+ $('download-text').addEventListener('click',()=>downloadFile(inquiryText(),'text/plain;charset=utf-8',archiveFilename('txt')));
++
++/* The photographer's local workspace is separate from the visitor's single inquiry. */
++const STUDIO_KEY='manri.studio.v1';
++const studioStatuses={new:'待回覆',contacted:'已聯繫',booked:'已排拍',closed:'已結案'};
++const cloneStudio=value=>JSON.parse(JSON.stringify(value));
++const escStudio=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
++let studio={schema:'manri-studio/v1',inquiries:[],drafts:{},selectedId:null},studioFilter='active',studioSearch='',studioError=false,studioImport=null;
++try{const stored=localStorage.getItem(STUDIO_KEY);if(stored)studio=readStudio(JSON.parse(stored));}catch(error){studioError=true;}
++if(studio.inquiries.some(item=>item.id===studio.selectedId&&['booked','closed'].includes(item.status)))studioFilter='all';
++$('studio-filter').value=studioFilter;
++function readStudio(value){
++ if(value?.schema!=='manri-studio/v1'||!Array.isArray(value.inquiries)||!value.drafts||typeof value.drafts!=='object')throw new Error('請選擇慢日詢問或詢問追蹤 JSON。');
++ for(const item of value.inquiries){if(typeof item.id!=='string'||!studioStatuses[item.status]||typeof item.nextDate!=='string'||typeof item.notes!=='string'||!Array.isArray(item.history))throw new Error('追蹤紀錄格式不完整。');cleanRecord(item.inquiry);}
++ return cloneStudio(value);
++}
++function studioMessage(text,error=false){
++ const el=$('studio-feedback');if(el.textContent!==text)el.textContent=text;el.classList.toggle('error',error);el.setAttribute('role',error?'alert':'status');
++ const save=$('save-followup');if(save)save.disabled=!studio.drafts[studio.selectedId]&&!studioError;
++}
++function writeStudio(next){
++ try{localStorage.setItem(STUDIO_KEY,JSON.stringify(next));studio=next;studioError=false;return true;}
++ catch(error){studioError=true;studioMessage('尚未存入這台裝置。保留畫面後再儲存，或從移轉匯出全部追蹤。',true);return false;}
++}
++function studioEntry(){return studio.inquiries.find(item=>item.id===studio.selectedId);}
++function studioValues(item){return studio.drafts[item.id]||{status:item.status,nextDate:item.nextDate,notes:item.notes};}
++function studioMatches(){
++ const q=studioSearch.trim().toLocaleLowerCase();
++ return studio.inquiries.filter(item=>(studioFilter==='all'||(studioFilter==='active'?!['booked','closed'].includes(item.status):item.status===studioFilter))&&(!q||[item.inquiry.name,item.inquiry.contact,item.inquiry.purpose,item.inquiry.notes].join(' ').toLocaleLowerCase().includes(q)));
++}
++function studioDate(value){if(!value)return '未排追蹤';const p=value.split('-');return Number(p[1])+'/'+Number(p[2])+' 追蹤';}
++function studioPreview(item){
++ const media=item.inquiry.clientReferences[0],reference=photos.find(photo=>photo.id===item.inquiry.references[0]);
++ return media?'<img src="'+escStudio(media.dataUrl)+'" alt="">':reference?'<img src="'+escStudio(photoSource(reference))+'" alt="">':'<span class="studio-monogram" aria-hidden="true">'+escStudio((item.inquiry.name||'詢').slice(0,1))+'</span>';
++}
++function renderStudioList(){
++ const matches=studioMatches();
++ $('studio-list').innerHTML=matches.length?matches.map(item=>'<button type="button" class="studio-row" data-studio-entry="'+escStudio(item.id)+'" aria-current="'+(item.id===studio.selectedId)+'">'+studioPreview(item)+'<span class="studio-row-copy"><strong>'+escStudio(item.inquiry.name||'未填姓名')+'</strong><span>'+escStudio(services[item.inquiry.service]?.name||'拍攝討論')+' · '+escStudio(item.inquiry.date||item.inquiry.month||'日期待討論')+'</span><small class="studio-pending"'+(studio.drafts[item.id]?'':' hidden')+'>未儲存修改</small></span><span class="studio-row-state"><span>'+studioStatuses[item.status]+'</span><time datetime="'+escStudio(item.nextDate)+'">'+studioDate(item.nextDate)+'</time></span></button>').join(''):'<div class="studio-list-empty"><p>'+(studio.inquiries.length?'沒有符合的詢問。':'還沒有待追蹤的詢問。')+'</p>'+(studio.inquiries.length?'':'<button type="button" class="text-button" data-studio-action="import">匯入客戶詢問 ↑</button>')+'</div>';
++ $('studio-count').textContent=studio.inquiries.length+' 筆';
++}
++function renderStudioDetail(){
++ const item=studioEntry(),el=$('studio-detail');
++ if(!item){el.innerHTML='<div class="studio-empty"><h2>把每次對話，接著走。</h2><p>匯入客戶寄來的詢問，或把目前草稿收進追蹤。</p><button type="button" class="button secondary" data-studio-action="import">匯入詢問 ↑</button></div>';return;}
++ const v=studioValues(item),d=item.inquiry,field=(label,value)=>value?'<div><dt>'+label+'</dt><dd>'+escStudio(value)+'</dd></div>':'';
++ el.innerHTML='<header class="studio-detail-heading"><button type="button" class="text-button studio-back" data-studio-action="back" aria-label="回詢問清單">←</button><div><h2>'+escStudio(d.name||'未填姓名')+'</h2><p>'+escStudio(d.contact)+'</p></div><button id="save-followup" type="submit" form="studio-followup" class="button primary"'+(!studio.drafts[item.id]&&!studioError?' disabled':'')+'>儲存追蹤</button></header>'+
++ '<form id="studio-followup"><div class="studio-followup-fields"><label>進度<select name="status" id="followup-status">'+Object.entries(studioStatuses).map(([key,name])=>'<option value="'+key+'"'+(key===v.status?' selected':'')+'>'+name+'</option>').join('')+'</select></label><label>下次追蹤<input name="nextDate" id="followup-date" type="date" value="'+escStudio(v.nextDate)+'"></label></div><label class="studio-owner-notes">追蹤筆記<textarea name="notes" id="followup-notes" rows="3"></textarea></label></form>'+
++ '<div class="studio-inquiry"><h3>拍攝需求</h3><dl class="studio-inquiry-facts">'+field('方案',services[d.service]?.name||'先一起討論')+field('人數',d.people)+field('時間',[d.date||d.month,timingNames[d.timing]].filter(Boolean).join(' · '))+field('地點',locationNames[d.location])+'</dl><p class="studio-purpose">'+escStudio(d.purpose)+'</p><p class="studio-prose">'+escStudio(d.notes)+'</p><div class="studio-references">'+d.clientReferences.map(file=>'<button type="button" data-studio-media="'+escStudio(file.id)+'" aria-label="查看原始參考圖：'+escStudio(file.name)+'"><img src="'+escStudio(file.dataUrl)+'" alt=""><span>'+escStudio(file.name)+'</span></button>').join('')+d.references.map(id=>{const p=photos.find(photo=>photo.id===id);return p?'<button type="button" data-studio-reference="'+escStudio(id)+'" aria-label="查看參考作品：'+escStudio(p.title)+'"><img src="'+escStudio(photoSource(p))+'" alt=""><span>'+escStudio(p.title)+'</span></button>':'';}).join('')+'</div></div>'+
++ '<details class="studio-history"><summary>追蹤歷程 <span>'+item.history.length+'</span></summary><ol>'+[...item.history].reverse().map(h=>'<li><time>'+escStudio(new Date(h.at).toLocaleString('zh-TW',{hour12:false}))+'</time><strong>'+studioStatuses[h.to.status]+' · '+studioDate(h.to.nextDate)+'</strong><p>'+escStudio(h.to.notes)+'</p></li>').join('')+'</ol></details>';
++ $('followup-notes').value=v.notes;
++}
++function renderStudio(){
++ const matches=studioMatches();if(!matches.some(item=>item.id===studio.selectedId))studio.selectedId=matches[0]?.id||null;
++ renderStudioList();renderStudioDetail();
++ studioMessage(studioError?'尚未存入這台裝置，請保留畫面後再儲存。':studio.drafts[studio.selectedId]?'修改已保留，尚未儲存追蹤。':'',studioError);
++}
++function addStudioInquiry(inquiry){
++ const next=cloneStudio(studio),id=crypto.randomUUID();next.inquiries.push({id,inquiry:cloneStudio(inquiry),status:'new',nextDate:'',notes:'',createdAt:new Date().toISOString(),updatedAt:null,history:[]});next.selectedId=id;
++ if(!writeStudio(next))return false;studioFilter='active';$('studio-filter').value='active';studioSearch='';$('studio-search').value='';renderStudio();$('studio-view').classList.add('studio-detail-open');studioMessage('已加入追蹤。');return true;
++}
++function saveStudioDraft(){
++ const item=studioEntry();if(!item)return;const form=$('studio-followup'),v={status:form.elements.status.value,nextDate:form.elements.nextDate.value,notes:form.elements.notes.value},next=cloneStudio(studio);
++ if(['status','nextDate','notes'].every(k=>v[k]===item[k]))delete next.drafts[item.id];else next.drafts[item.id]=v;
++ studio=next;const saved=writeStudio(next);if(saved)studioMessage(next.drafts[item.id]?'修改已保留，尚未儲存追蹤。':'');
++ const marker=document.querySelector('[data-studio-entry="'+item.id+'"] .studio-pending');if(marker)marker.hidden=!next.drafts[item.id];
++}
++function saveStudioFollowup(event){
++ event.preventDefault();if(event.isComposing||composing)return;const item=studioEntry();if(!item)return;
++ const next=cloneStudio(studio),target=next.inquiries.find(record=>record.id===item.id),v=studioValues(item);
++ if(['status','nextDate','notes'].some(k=>v[k]!==target[k])){target.history.push({at:new Date().toISOString(),from:{status:target.status,nextDate:target.nextDate,notes:target.notes},to:cloneStudio(v)});Object.assign(target,v);target.updatedAt=new Date().toISOString();}
++ delete next.drafts[item.id];
++ if(!writeStudio(next))return;
++ if(!studioMatches().some(record=>record.id===studio.selectedId)){studioFilter='all';$('studio-filter').value='all';}
++ renderStudioList();studioMessage('追蹤已儲存。');renderStudioDetail();
++ $('followup-notes')?.focus({preventScroll:true});
++}
++function openStudioMedia(id,reference=false){
++ const d=studioEntry()?.inquiry;if(!d)return;
++ const file=reference?photos.find(p=>p.id===id):d.clientReferences.find(p=>p.id===id);if(!file)return;
++ $('studio-media-title').textContent=reference?file.title:file.name;
++ $('studio-media-image').src=reference?photoSource(file):file.dataUrl;$('studio-media-image').alt=reference?file.alt:file.name;
++ const link=$('studio-media-download');link.hidden=reference;if(!reference){link.href=file.dataUrl;link.download=file.name;}
++ const source=$('studio-media-source');source.hidden=!reference;if(reference){source.href=file.source;source.textContent=file.creator+' · 素材來源 ↗';}
++ $('studio-media-meta').textContent=reference?file.description:file.width+' × '+file.height+' · '+file.type+' · '+file.size.toLocaleString()+' bytes';
++ $('studio-media-stage').classList.remove('actual');$('studio-media-size').textContent='原始尺寸';$('studio-media-size').setAttribute('aria-pressed','false');$('studio-media-dialog').showModal();
++}
++$('studio-view').addEventListener('click',event=>{
++ const row=event.target.closest('[data-studio-entry]');if(row){studio.selectedId=row.dataset.studioEntry;writeStudio(studio);renderStudio();$('studio-view').classList.add('studio-detail-open');$('followup-status')?.focus({preventScroll:true});window.scrollTo(0,0);return;}
++ const image=event.target.closest('[data-studio-media],[data-studio-reference]');if(image){openStudioMedia(image.dataset.studioMedia||image.dataset.studioReference,!!image.dataset.studioReference);return;}
++ const action=event.target.closest('[data-studio-action]')?.dataset.studioAction;
++ if(action==='back'){$('studio-view').classList.remove('studio-detail-open');document.querySelector('[data-studio-entry="'+studio.selectedId+'"]')?.focus({preventScroll:true});}
++ if(action==='import')$('studio-import-file').click();
++});
++$('studio-add-current').addEventListener('click',()=>{if(!hasContent()){studioMessage('先整理一份拍攝詢問，或匯入客戶寄來的詢問。');return;}addStudioInquiry(draft);});
++$('studio-filter').addEventListener('change',event=>{studioFilter=event.target.value;renderStudio();});
++$('studio-search').addEventListener('input',event=>{studioSearch=event.target.value;renderStudio();});
++$('studio-detail').addEventListener('input',event=>{if(event.target.closest('#studio-followup'))saveStudioDraft();});
++$('studio-detail').addEventListener('submit',saveStudioFollowup);
++$('studio-export').addEventListener('click',()=>{downloadFile(JSON.stringify(studio,null,2),'application/json;charset=utf-8','慢日-詢問追蹤.json');$('studio-transfer').open=false;studioMessage('全部追蹤、原始詢問、圖片與未完成修改已匯出。');});
++$('studio-import').addEventListener('click',()=>$('studio-import-file').click());
++$('studio-import-file').addEventListener('change',async event=>{
++ const file=event.target.files[0];if(!file)return;$('studio-transfer').open=false;
++ try{
++  const value=JSON.parse(await file.text());studioImport=value.schema==='manri-studio/v1'?{workspace:readStudio(value)}:{inquiry:cleanRecord(value)};
++  $('studio-import-description').textContent=studioImport.workspace?'匯入 '+studioImport.workspace.inquiries.length+' 筆追蹤，包含完整詢問、原圖、歷程與未完成修改。這會取代目前的追蹤資料。':'將「'+(studioImport.inquiry.name||'未填姓名')+'」加入追蹤。現有詢問與客戶草稿保持原樣。';
++  $('studio-import-error').textContent='';$('studio-confirm-import').hidden=false;
++ }catch(error){studioImport=null;$('studio-import-description').textContent='檔案未能匯入。';$('studio-import-error').textContent=error.message;$('studio-confirm-import').hidden=true;}
++ $('studio-import-dialog').showModal();event.target.value='';
++});
++$('studio-confirm-import').addEventListener('click',()=>{
++ if(!studioImport)return;
++ const saved=studioImport.workspace?writeStudio(studioImport.workspace):addStudioInquiry(studioImport.inquiry);
++ if(!saved){$('studio-import-error').textContent='尚未存入這台裝置。請保留原始檔案，釋出儲存空間後再試。';return;}
++ studioImport=null;studioFilter='all';$('studio-filter').value='all';studioSearch='';$('studio-search').value='';renderStudio();$('studio-import-dialog').close();studioMessage('詢問追蹤已匯入。');
++});
++$('studio-cancel-import').addEventListener('click',()=>$('studio-import-dialog').close());
++$('studio-media-close').addEventListener('click',()=>$('studio-media-dialog').close());
++$('studio-media-size').addEventListener('click',()=>{const actual=$('studio-media-stage').classList.toggle('actual');$('studio-media-size').textContent=actual?'符合視窗':'原始尺寸';$('studio-media-size').setAttribute('aria-pressed',String(actual));});
++
+ function route(){
+- const isInquiry=location.hash==='#inquiry';document.body.classList.toggle('is-inquiry',isInquiry);$('home-view').hidden=isInquiry;$('inquiry-view').hidden=!isInquiry;
++ const isInquiry=location.hash==='#inquiry',isStudio=location.hash==='#studio';document.body.classList.toggle('is-inquiry',isInquiry);document.body.classList.toggle('is-studio',isStudio);$('home-view').hidden=isInquiry||isStudio;$('inquiry-view').hidden=!isInquiry;$('studio-view').hidden=!isStudio;
+  $('toast').hidden=true;
+- document.title=isInquiry?'我的詢問草稿 — 慢日 MANRI':'慢日 MANRI — 台南人像、家庭與個人品牌攝影';
+- if(isInquiry){populateForm();renderSummary();window.scrollTo(0,0);$('inquiry-title').focus({preventScroll:true});}
++ document.title=isStudio?'詢問追蹤 — 慢日 MANRI':isInquiry?'我的詢問草稿 — 慢日 MANRI':'慢日 MANRI — 台南人像、家庭與個人品牌攝影';
++ if(isStudio){renderStudio();window.scrollTo(0,0);$('studio-title').focus({preventScroll:true});}
++ else if(isInquiry){populateForm();renderSummary();window.scrollTo(0,0);$('inquiry-title').focus({preventScroll:true});}
+  else if(location.hash&&location.hash!=='#home'){const target=document.getElementById(location.hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView());}
+  else if(location.hash==='#home')window.scrollTo(0,0);
+ }
+--- a/docs/studies/plain-brief-photography/index.html
++++ b/docs/studies/plain-brief-photography/index.html
+@@ -24,6 +24,7 @@
+ <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://susuky.github.io/productive-ui/studies/plain-brief-photography/#example", "name": "慢日攝影網站範例 — Productive UI", "description": "由 Productive UI 製作的可操作攝影網站範例：瀏覽拍攝方向、比較完整方案、選擇參考照片，編輯、保存並交付拍攝詢問。", "url": "https://susuky.github.io/productive-ui/studies/plain-brief-photography/", "isPartOf": {"@type": "WebSite", "name": "Productive UI", "url": "https://susuky.github.io/productive-ui/"}}</script>
+ 
+ <link rel="stylesheet" href="evolution.css?v=206">
++<link rel="stylesheet" href="studio.css?v=214">
+ </head>
+ <body>
+ <a class="skip-link" href="#main">跳至內容</a>
+@@ -77,11 +78,17 @@
+ </form>
+ <aside class="inquiry-preview" aria-label="詢問摘要"><div id="summary-photo" class="summary-photo" hidden></div><div id="summary"></div><div class="outbound-actions"><button id="copy-inquiry" class="button secondary" type="button">複製詢問內容 <span aria-hidden="true">↗</span></button><button id="download-text" class="button secondary" type="button">下載詢問 .txt ↓</button></div><p id="copy-status" role="status"></p><details class="text-preview"><summary>查看完整詢問文字</summary><textarea id="inquiry-text" readonly rows="8" aria-label="完整詢問文字"></textarea></details></aside></div>
+ </section>
++<section id="studio-view" class="studio section" hidden aria-labelledby="studio-title">
++<header class="studio-heading"><h1 id="studio-title" tabindex="-1">詢問追蹤</h1><span id="studio-count"></span><div class="studio-actions"><button id="studio-add-current" type="button" class="button secondary">收進目前草稿</button><button id="open-studio-settings" type="button" class="text-button" aria-label="工作室設定">設定</button><details id="studio-transfer"><summary aria-label="移轉詢問追蹤">移轉</summary><div><button id="studio-export" type="button">匯出全部追蹤 ↓</button><button id="studio-import" type="button">匯入詢問或追蹤 ↑</button></div></details><input type="file" id="studio-import-file" accept=".json,application/json" hidden></div></header>
++<div class="studio-layout"><aside class="studio-queue" aria-label="詢問清單"><div class="studio-list-tools"><label class="sr-only" for="studio-search">搜尋詢問</label><input type="search" id="studio-search" placeholder="姓名、聯絡方式、需求"><label class="sr-only" for="studio-filter">追蹤進度</label><select id="studio-filter"><option value="active">待追蹤</option><option value="all">全部詢問</option><option value="new">待回覆</option><option value="contacted">已聯繫</option><option value="booked">已排拍</option><option value="closed">已結案</option></select></div><div id="studio-list"></div></aside><section id="studio-detail" class="studio-detail" aria-label="詢問與追蹤"></section></div><p id="studio-feedback" role="status" aria-live="polite"></p>
++</section>
+ </main>
+-<footer class="site-footer"><a class="wordmark" href="#home">慢日<span>MANRI · TAINAN</span></a><p><span class="footer-service">台南</span>・<span class="footer-service">人像</span>／<span class="footer-service">家庭</span>／<span class="footer-service">個人品牌</span><br><span>Independent photography concept · 2026</span></p><div><a href="credits.html">素材來源 ↗</a><button id="open-studio-settings" type="button" class="text-button">工作室設定</button><a href="#inquiry">我的詢問草稿 ↗</a></div></footer>
++<footer class="site-footer"><a class="wordmark" href="#home">慢日<span>MANRI · TAINAN</span></a><p><span class="footer-service">台南</span>・<span class="footer-service">人像</span>／<span class="footer-service">家庭</span>／<span class="footer-service">個人品牌</span><br><span>Independent photography concept · 2026</span></p><div><a href="credits.html">素材來源 ↗</a><a href="#studio">工作室</a><a href="#inquiry">我的詢問草稿 ↗</a></div></footer>
+ <dialog id="photo-dialog" aria-labelledby="photo-title"><div class="dialog-top"><span id="photo-position"></span><button type="button" id="close-photo" aria-label="關閉作品">關閉 <span aria-hidden="true">×</span></button></div><div class="photo-detail"><div class="detail-image-wrap"><img id="detail-image" src="assets/portrait-sun.jpg" alt=""></div><div class="detail-copy"><p class="eyebrow" id="photo-category"></p><h2 id="photo-title"></h2><p id="photo-description"></p><p id="photo-mood" class="photo-mood"></p><button type="button" id="use-photo" class="button primary"><span>用這個方向詢問</span><span aria-hidden="true">↗</span></button><button type="button" id="save-photo" class="photo-save-link"></button><p id="photo-feedback" role="status"></p><div class="photo-navigation"><button type="button" id="previous-photo"><span aria-hidden="true">←</span><span>上一張</span></button><button type="button" id="next-photo"><span>下一張</span><span aria-hidden="true">→</span></button></div></div></div></dialog>
+ <dialog id="handoff-dialog" aria-labelledby="handoff-title"><div class="dialog-top"><h2 id="handoff-title">寄送詢問</h2><button type="button" id="close-handoff" aria-label="關閉寄送詢問"><span aria-hidden="true">×</span></button></div><div class="handoff-body"><form id="handoff-form"><p class="handoff-destination"><strong id="recipient-name"></strong><span id="recipient"></span></p><div class="handoff-actions"><button class="button primary" id="download-email" type="button">下載郵件 .eml ↓</button><button class="button secondary" id="email-inquiry" type="submit">開啟郵件程式 <span aria-hidden="true">↗</span></button></div><p class="handoff-hint">在郵件程式確認詢問內容後送出。</p></form><button class="button secondary" id="share-inquiry" type="button" hidden>系統分享完整詢問 <span aria-hidden="true">↗</span></button><p id="handoff-status" role="status" aria-live="polite"></p><a id="mail-draft-link" hidden></a></div></dialog>
+ <div id="toast" class="toast" role="status" hidden></div>
+ <dialog id="studio-settings-dialog" aria-labelledby="studio-settings-title"><div class="dialog-top"><h2 id="studio-settings-title">工作室設定</h2><button type="button" id="close-studio-settings" aria-label="關閉工作室設定">×</button></div><form id="studio-settings-form" class="handoff-body"><label for="studio-name">工作室名稱<input id="studio-name" name="name" required></label><label for="studio-email">詢問收件信箱<input id="studio-email" name="email" type="email" required></label><label class="owner-demo"><input id="studio-demo" name="demo" type="checkbox">示範工作室設定</label><p id="studio-settings-status" role="status"></p><button type="submit" class="button primary">儲存設定</button></form></dialog>
+ <noscript><p class="noscript">開啟 JavaScript 後，就能收藏作品與保存詢問草稿。服務內容與素材來源可直接閱讀。</p></noscript>
++<dialog id="studio-import-dialog" aria-labelledby="studio-import-title"><div class="dialog-top"><h2 id="studio-import-title">匯入詢問追蹤</h2><button id="studio-cancel-import" type="button" aria-label="關閉匯入">×</button></div><div class="handoff-body"><p id="studio-import-description"></p><p id="studio-import-error" class="error" role="alert"></p><button id="studio-confirm-import" type="button" class="button primary">確認匯入</button></div></dialog>
++<dialog id="studio-media-dialog" aria-labelledby="studio-media-title"><header class="studio-media-heading"><h2 id="studio-media-title"></h2><button id="studio-media-close" type="button" aria-label="關閉原圖">×</button></header><div class="studio-media-tools"><button id="studio-media-size" type="button" aria-pressed="false">原始尺寸</button><a id="studio-media-download" download>下載原圖 ↓</a><a id="studio-media-source" target="_blank" rel="noreferrer"></a></div><div id="studio-media-stage"><img id="studio-media-image" alt=""></div><p id="studio-media-meta"></p></dialog>
+ </body></html>--- /dev/null
++++ b/docs/studies/plain-brief-photography/studio.css
+@@ -0,0 +1,27 @@
++/* The visitor keeps the portfolio; the photographer gets a focused local follow-up workspace. */
++body.is-studio .site-header{min-height:72px}body.is-studio .site-footer{display:none}
++.studio.section{max-width:1500px;margin:auto;padding:1.5rem var(--page) 2rem}
++.studio-heading{display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem}.studio-heading h1{font-family:var(--serif);font-weight:500;font-size:1.8rem}.studio-heading>span{font-size:.875rem;color:var(--muted)}.studio-actions{display:flex;align-items:center;gap:.7rem;margin-left:auto}.studio-actions .button{min-height:44px;padding:.55rem .85rem;font-size:.875rem}.studio-actions .text-button{min-width:44px}
++#studio-transfer{position:relative}#studio-transfer summary{padding:.6rem;list-style:none;cursor:pointer;min-height:44px}#studio-transfer>div{position:absolute;right:0;top:100%;z-index:20;background:var(--surface);border:1px solid var(--rule);padding:.4rem;width:15rem;box-shadow:0 8px 24px #302d2720}#studio-transfer button{display:block;text-align:left;width:100%;padding:.75rem;font-size:.875rem;min-height:44px}
++.studio-layout{display:grid;grid-template-columns:minmax(20rem,.85fr) minmax(0,1.5fr);gap:2rem;align-items:start}
++.studio-queue{min-width:0;position:sticky;top:1rem}.studio-list-tools{display:flex;gap:.5rem;padding:0 0 1rem}.studio-list-tools input,.studio-list-tools select{min-width:0;border:1px solid var(--rule);padding:.55rem .7rem;background:var(--surface);border-radius:0;font-size:.875rem;min-height:44px}.studio-list-tools input{width:100%;flex:1}.studio-list-tools select{max-width:8rem}
++.studio-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:.75rem;width:100%;text-align:left;padding:1rem .6rem;border-bottom:1px solid var(--rule);align-items:center;min-height:100px}
++.studio-row:first-child{border-top:1px solid var(--rule)}.studio-row[aria-current=true]{background:#e8e3d6;box-shadow:inset 3px 0 var(--accent)}.studio-row:hover{background:#e9e4d9}.studio-row>img,.studio-monogram{width:48px;height:64px;object-fit:cover;background:#e0d8c7}.studio-monogram{display:grid;place-items:center;font-family:var(--serif);font-size:1.5rem}
++.studio-row-copy{display:flex;flex-direction:column;min-width:0}.studio-row-copy strong{font-family:var(--serif);font-size:1.05rem;font-weight:500;overflow-wrap:anywhere}.studio-row-copy>span{font-size:.75rem;color:var(--muted);line-height:1.5;margin-top:.3rem}.studio-row-state{display:flex;flex-direction:column;align-items:flex-end;gap:.75rem;font-size:.75rem;white-space:nowrap}.studio-row-state>span{color:var(--accent)}.studio-row-state time{font-variant-numeric:tabular-nums;color:var(--muted)}.studio-pending{font-size:.75rem;color:var(--accent)}
++.studio-detail{border-left:1px solid var(--rule);padding-left:2rem;min-width:0}.studio-detail-heading{display:flex;align-items:start;gap:.75rem;margin-bottom:1.2rem}.studio-detail-heading>div{min-width:0;flex:1}.studio-detail-heading h2{font-family:var(--serif);font-size:1.6rem;font-weight:500;line-height:1.4;overflow-wrap:anywhere}.studio-detail-heading p{font-size:.875rem;color:var(--muted);overflow-wrap:anywhere}.studio-detail-heading .button{white-space:nowrap;min-height:44px;padding:.6rem .8rem;font-size:.875rem}.studio-back{display:none}
++.studio-followup-fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.studio label{display:block;font-size:.875rem}.studio input,.studio select,.studio textarea{color:var(--ink);font:inherit;max-width:100%;min-width:0}.studio-followup-fields input,.studio-followup-fields select,.studio-owner-notes textarea{width:100%;min-height:44px;border:1px solid var(--rule);background:var(--surface);padding:.6rem .7rem;margin-top:.35rem;border-radius:0}.studio-owner-notes{margin-top:1rem}.studio-owner-notes textarea{display:block;resize:vertical;line-height:1.6;min-height:6rem}
++.studio-inquiry{border-top:1px solid var(--rule);margin-top:1.5rem;padding-top:1.25rem}.studio-inquiry h3{font-family:var(--serif);font-size:1.2rem;font-weight:500}.studio-inquiry-facts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1rem;margin:.7rem 0 1rem}.studio-inquiry-facts>div{display:flex;gap:.6rem;font-size:.875rem;min-width:0}.studio-inquiry-facts dt{color:var(--muted);flex:none}.studio-inquiry-facts dd{margin:0;overflow-wrap:anywhere}.studio-purpose{font-family:var(--serif);font-size:1.1rem;margin-bottom:1rem;white-space:pre-wrap;overflow-wrap:anywhere}.studio-prose{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;font-size:.9375rem}.studio-references{display:grid;grid-template-columns:repeat(auto-fill,minmax(7rem,1fr));gap:.75rem;margin-top:1rem}.studio-references button{text-align:left;min-width:0;padding:0}.studio-references img{height:7rem;width:100%;object-fit:cover}.studio-references span{display:block;font-size:.75rem;line-height:1.5;margin-top:.35rem;overflow-wrap:anywhere}
++.studio-history{border-top:1px solid var(--rule);margin-top:1.5rem;padding-top:.5rem}.studio-history summary{cursor:pointer;min-height:44px;font-size:.875rem;padding:.5rem 0}.studio-history summary span{color:var(--muted);margin-left:.5rem}.studio-history ol{list-style:none;padding:0;margin:0}.studio-history li{padding:.8rem 0;border-top:1px solid var(--rule);font-size:.875rem}.studio-history time{display:block;font-size:.75rem;color:var(--muted)}.studio-history strong{display:block;margin:.3rem 0;font-weight:500}.studio-history p{white-space:pre-wrap;overflow-wrap:anywhere}.studio-empty{padding:3rem 0}.studio-empty h2{font-family:var(--serif);font-size:1.75rem;font-weight:500}.studio-empty p{margin:1rem 0;color:var(--muted)}.studio-list-empty{padding:1.5rem .5rem;color:var(--muted)}#studio-feedback{font-size:.8125rem;line-height:1.6;margin-top:1rem;color:var(--muted)}#studio-feedback:empty{display:none}#studio-feedback.error{color:#a2382c}
++#studio-media-dialog{width:min(70rem,calc(100vw - 2rem));height:calc(100dvh - 2rem);max-height:calc(100dvh - 2rem);padding:0;background:#302d27;color:#faf7f0}#studio-media-dialog[open]{display:flex;flex-direction:column}.studio-media-heading{display:flex;gap:.75rem;align-items:center;padding:.7rem 1rem}.studio-media-heading h2{font:500 1rem/1.5 var(--body);overflow-wrap:anywhere;flex:1}.studio-media-heading button{min-width:44px;min-height:44px;color:inherit}.studio-media-tools{display:flex;flex-wrap:wrap;gap:.5rem;padding:0 1rem .7rem}.studio-media-tools>*{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .7rem;border:1px solid #a49b88;color:inherit;font-size:.8125rem;text-decoration:none}#studio-media-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto;padding:1rem}#studio-media-image{max-width:100%;max-height:100%;object-fit:contain}#studio-media-stage.actual{display:block}#studio-media-stage.actual img{max-width:none;max-height:none;margin:auto}#studio-media-meta{margin:0;padding:.6rem 1rem;font-size:.75rem;border-top:1px solid #a49b88}
++@media(max-width:900px){
++ body.is-studio .site-header{min-height:60px}body.is-studio .site-header>nav,body.is-studio .site-header>.inquiry-link{display:none}
++ .studio.section{padding:1rem}.studio-heading{margin-bottom:1rem;flex-wrap:wrap;gap:.4rem}.studio-heading h1{font-size:1.35rem}.studio-heading>span{font-size:.75rem}.studio-actions{gap:.2rem}.studio-actions .button{font-size:.75rem;padding-inline:.55rem}.studio-actions .text-button,#studio-transfer summary{font-size:.8125rem;padding-inline:.45rem}
++ .studio-layout{display:block}.studio-queue{position:static}.studio-detail{display:none;padding:0;border:0}.studio-detail-open .studio-queue{display:none}.studio-detail-open .studio-detail{display:block}.studio-back{display:block;min-width:44px;min-height:44px;padding:0}.studio-detail-heading{align-items:center;gap:.5rem}.studio-detail-heading h2{font-size:1.3rem}.studio-detail-heading .button{font-size:.75rem;padding:.5rem}.studio-detail-heading p{font-size:.8125rem}
++ .studio-inquiry-facts{grid-template-columns:1fr}.studio-followup-fields{gap:.75rem}.studio-row{grid-template-columns:44px minmax(0,1fr) auto;gap:.6rem}.studio-row>img,.studio-monogram{width:44px;height:58px}.studio-row-state{font-size:.75rem}.studio-references{grid-template-columns:repeat(auto-fill,minmax(6rem,1fr))}
++ .studio-detail-open .studio-heading{display:none}.studio-detail-open #studio-feedback{position:sticky;bottom:0;background:var(--paper);padding:.5rem 0}
++}
++@media(max-width:360px){.studio-heading>span{display:none}.studio-actions{width:auto;justify-content:flex-end;flex:none}.studio-heading{flex-wrap:nowrap}.studio-detail-heading h2{font-size:1.1rem}.studio-detail-heading .button{max-width:5.5rem;white-space:normal}.studio-list-tools input{max-width:calc(100% - 7rem)}.studio-list-tools select{max-width:7rem}.studio-row-state{white-space:normal;text-align:right;max-width:4.5rem}}
++
++.studio-list-tools select{width:7.5rem;max-width:45%;flex:0 0 auto}.studio-list-tools input{width:0;flex:1 1 0;min-width:0}
++
++body.is-studio .wordmark span{font-size:12px}
+--- a/docs/studies/plain-brief-photography/sw.js
++++ b/docs/studies/plain-brief-photography/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='manri-canonical-21-v1';
+-const FILES=["owner-config.js", "./", "index.html", "credits.html", "app.js?v=206", "offline.js", "evolution.css?v=206", "style.css?v=refinement6b", "assets/tainan-alley.jpg", "assets/tainan-shennong.jpg", "assets/ATTRIBUTION.json", "assets/TAINAN-SOURCES.json", "assets/favicon.svg", "assets/portrait-sun.jpg", "assets/portrait-smile.jpg", "assets/family-breakfast.jpg", "assets/family-kitchen.jpg", "assets/brand-hands.jpg", "assets/brand-studio.jpg", "assets/noto-serif-tc-display.woff2", "assets/cormorant-normal.woff2", "assets/cormorant-italic.woff2", "assets/OFL-NotoSerifTC.txt", "assets/OFL-CormorantGaramond.txt"];
++const CACHE='photography-ordinary-214-v8';
++const FILES=['studio.css?v=214',"owner-config.js", "./", "index.html", "credits.html", "app.js?v=206", "offline.js", "evolution.css?v=206", "style.css?v=refinement6b", "assets/tainan-alley.jpg", "assets/tainan-shennong.jpg", "assets/ATTRIBUTION.json", "assets/TAINAN-SOURCES.json", "assets/favicon.svg", "assets/portrait-sun.jpg", "assets/portrait-smile.jpg", "assets/family-breakfast.jpg", "assets/family-kitchen.jpg", "assets/brand-hands.jpg", "assets/brand-studio.jpg", "assets/noto-serif-tc-display.woff2", "assets/cormorant-normal.woff2", "assets/cormorant-italic.woff2", "assets/OFL-NotoSerifTC.txt", "assets/OFL-CormorantGaramond.txt"];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(caches.open(CACHE).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)));});
+--- a/docs/studies/morrow-press/refinement-4/app.js
++++ b/docs/studies/morrow-press/refinement-4/app.js
+@@ -19,22 +19,27 @@
+ function artworkLabel(key){return hasArtwork(key)?(/\.svg(?: \(\d+\))?$/i.test(key)?key:records().find(j=>j.art===key)?.title||key):(key?'Missing artwork · '+key:'Missing artwork');}
+ function detailArtworkExists(key){return hasArtwork(key)||Object.hasOwn(detailArtworks,key);}
+ function imageURL(j){if(!hasArtwork(j.art))return '';return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(state.artworks[j.art].replaceAll('INK_A',inks[j.inks[0]]).replaceAll('INK_B',inks[j.inks[1]]).replaceAll('PAPER',paper[j.paper].color));}
+-function setStatus(text,error=false){const n=$('#save-message');if(n.textContent!==text)n.textContent=text;n.parentElement.classList.toggle('error',error);}
++function setStatus(text,error=false){const n=$('#save-message');n.dataset.label=text;n.setAttribute('aria-label',text);n.parentElement.classList.toggle('error',error);}
+ function renderList(){
+- $('#jobs').innerHTML=matches().map(j=>'<button class="job-item" data-job="'+esc(j.id)+'" aria-current="'+(j.id===selected)+'">'+(hasArtwork(j.art)?'<img src="'+imageURL(j)+'" alt="">':'<span class="art-missing-thumb" aria-label="Missing artwork">—</span>')+'<span><strong>'+esc(j.title)+'</strong><small>'+esc(j.quantity)+' copies · '+esc(j.format)+' · '+dateLabel(j.due)+'</small><small>'+esc(j.status)+'</small>'+(state.drafts[j.id]?'<small class="pending">Pending edits</small>':'')+'</span></button>').join('')||'<p class="no-results">No matching jobs.</p>';
++ for(const row of document.querySelectorAll('#jobs [data-job]')){const marker=row.querySelector('.pending');if(marker)marker.hidden=!state.drafts[row.dataset.job];}
++ const html=matches().map(j=>'<button class="job-item" data-job="'+esc(j.id)+'" aria-current="'+(j.id===selected)+'">'+(hasArtwork(j.art)?'<img src="'+imageURL(j)+'" alt="">':'<span class="art-missing-thumb" aria-label="Missing artwork">—</span>')+'<span><strong>'+esc(j.title)+'</strong><small>'+esc(j.quantity)+' copies · '+esc(j.format)+' · '+dateLabel(j.due)+'</small><small>'+esc(j.status)+'</small>'+'<small class="pending"'+(state.drafts[j.id]?'':' hidden=""')+'>Pending edits</small>'+'</span></button>').join('')||'<p class="no-results">No matching jobs.</p>';
++ if($('#jobs').innerHTML!==html)$('#jobs').innerHTML=html;
+ }
+ function renderSummary(){
+  const j=current();if(!j)return;
+- const c=cost(j);$('#job-id').textContent=j.id+' · '+j.status.toUpperCase();$('#job-title').textContent=j.title;$('#job-client').textContent=j.client;
+- $('#paper-note').textContent=paper[j.paper].note;$('#sheets').textContent=Number.isFinite(c.sheets)?c.sheets:'—';
+- $('#total').value=Number.isFinite(c.total)?money(c.total):'—';
+- $('#art-caption').textContent=j.format+' · '+paper[j.paper].name+' '+paper[j.paper].weight+' gsm';
++ const c=cost(j),text=(selector,value)=>{const el=$(selector),next=String(value);if(el.textContent!==next)el.textContent=next;};
++ text('#job-id',j.id+' · '+j.status.toUpperCase());text('#job-title',j.title);text('#job-client',j.client);
++ text('#paper-note',paper[j.paper].note);text('#sheets',Number.isFinite(c.sheets)?c.sheets:'—');
++ const total=Number.isFinite(c.total)?money(c.total):'—';if($('#total').value!==total)$('#total').value=total;
++ text('#art-caption',j.format+' · '+paper[j.paper].name+' '+paper[j.paper].weight+' gsm');
+  const url=imageURL(j),missing=!url;$('#artwork').hidden=missing;$('#missing-art').hidden=!missing;
+  if(missing)$('#artwork').removeAttribute('src');else if($('#artwork').getAttribute('src')!==url)$('#artwork').src=url;
+  $('#open-art').setAttribute('aria-label',missing?'Choose missing artwork in Details':'View full artwork');
+  $('#artwork').alt=j.title+' — original '+j.inks.join(' and ')+' artwork';
+- $('#ink-samples').innerHTML=j.inks.map(i=>'<span style="background:'+inks[i]+'"></span>').join('');
+- $('#cost-lines').innerHTML=[['Press setup',c.setup],['Ink impressions',c.ink],['Paper · '+c.sheets+' sheets',c.paper],['Trimming',c.trim]].map(([l,v])=>'<div><dt>'+l+'</dt><dd>'+money(v)+'</dd></div>').join('');
++ const samples=j.inks.map(i=>'<span style="background:'+inks[i]+'"></span>').join('');
++ if($('#ink-samples').dataset.inks!==j.inks.join(',')){$('#ink-samples').innerHTML=samples;$('#ink-samples').dataset.inks=j.inks.join(',');}
++ const lines=[['Press setup',c.setup],['Ink impressions',c.ink],['Paper · '+c.sheets+' sheets',c.paper],['Trimming',c.trim]].map(([l,v])=>'<div><dt>'+l+'</dt><dd>'+money(v)+'</dd></div>').join('');
++ if($('#cost-lines').innerHTML!==lines)$('#cost-lines').innerHTML=lines;
+  $('#discard').hidden=!state.drafts[selected];
+  $('#save-message').disabled=!state.drafts[selected]&&!missing;
+  setStatus(writeError||(missing?'Artwork missing · choose in Details':state.drafts[selected]?'Pending edits · kept on this device':'Saved on this device'),!!writeError||missing);
+@@ -76,7 +81,10 @@
+  $('#changes-dialog').showModal();
+ }
+ 
++function placeArtwork(){const image=$('.specimen'),host=matchMedia('(max-width:900px)').matches?$('.work-heading'):$('.work-body');if(image.parentElement!==host)host.prepend(image);}
+ function wire(){
++ $('#save-message').textContent='';
++ placeArtwork();matchMedia('(max-width:900px)').addEventListener('change',placeArtwork);
+  for(const id of ['ink1','ink2'])$('#'+id).innerHTML=Object.keys(inks).map(i=>'<option>'+i+'</option>').join('');
+  $('#jobs').addEventListener('click',e=>{const b=e.target.closest('[data-job]');if(b){selectJob(b.dataset.job);$('#quantity').focus({preventScroll:true});}});
+  $('#search').addEventListener('input',e=>{query=e.target.value;render();});
+@@ -108,6 +116,7 @@
+  $('#details-form').onsubmit=e=>{e.preventDefault();const form=e.currentTarget,art=form.elements.art;art.setCustomValidity(detailArtworkExists(art.value)?'':'Choose artwork from this workspace.');if(!form.reportValidity())return;const j=clone(current());for(const k of ['title','client','contact','email'])j[k]=form.elements[k].value;if(art.value!==j.art)j.art=art.value;draft(j,detailArtworks);$('#details-dialog').close();};
+  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).close());
+  $('#open-art').onclick=()=>{const j=current();if(!hasArtwork(j.art)){details();return;}$('#full-art').src=imageURL(j);$('#full-art').alt=$('#artwork').alt;$('#art-dialog-title').textContent=j.title;$('#art-dialog').showModal();};
++ $('#download-original').onclick=()=>{const j=current();if(!hasArtwork(j.art))return;const url=URL.createObjectURL(new Blob([state.artworks[j.art]],{type:'image/svg+xml;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=/\.svg$/i.test(j.art)?j.art:j.art+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  $('#back').onclick=()=>{document.body.classList.add('list-mode');$('#search').focus({preventScroll:true});window.scrollTo(0,0);};
+  $('#home').onclick=()=>{document.body.classList.add('list-mode');$('#search').focus();};
+  $('#new').onclick=()=>{const id='MP-'+(Math.max(1042,...records().map(j=>Number(j.id.split('-')[1])||0))+1);const j={id,title:'Untitled print job',client:'New client',contact:'',email:'',art:'seed',quantity:100,format:'A5',paper:'oat100',inks:['Cobalt','Orange'],sides:1,trim:false,due:'2026-12-18',status:'Draft',notes:''};const next=clone(state);next.drafts[id]=j;persist(next);state=next;query='';filter='all';$('#search').value='';$('#filter').value='all';selectJob(id);details();};
+--- a/docs/studies/morrow-press/refinement-4/index.html
++++ b/docs/studies/morrow-press/refinement-4/index.html
+@@ -8,7 +8,7 @@
+ <form id="job-form" class="job-form"><div class="fields"><div class="print-fields"><div class="field-row"><div class="quantity-field"><div class="quantity-label"><label for="quantity">Copies</label><button id="compare" class="compare-trigger" type="button">Compare</button></div><input id="quantity" name="quantity" type="number" min="25" max="2000" step="1" required inputmode="numeric"></div><label>Format<select id="format" name="format"><option value="A5">A5 · 148×210</option><option value="A4">A4 · 210×297</option></select></label></div><label>Paper<select id="paper" name="paper"><option value="oat100">Oat · 100 gsm</option><option value="chalk120">Chalk · 120 gsm</option><option value="fern160">Fern · 160 gsm</option></select><small id="paper-note"></small></label><fieldset><legend>Ink colours</legend><div class="field-row"><label><span class="sr">First ink</span><select name="ink1" id="ink1"></select></label><label><span class="sr">Second ink</span><select name="ink2" id="ink2"></select></label></div><div id="ink-samples" class="ink-samples" aria-hidden="true"></div></fieldset><div class="field-row finishing-row"><label>Printed sides<select id="sides" name="sides"><option value="1">One-sided</option><option value="2">Two-sided</option></select></label><div class="finishing-meta"><label class="check"><input id="trim" name="trim" type="checkbox"><span>Trim to size <small>+$8.00</small></span></label><span class="sheet-count"><span id="sheets"></span><small>A4 press sheets</small></span></div></div></div><div class="schedule-fields"><div class="field-row status-row"><label>Due date<input id="due" name="due" type="date" required></label><label>Production state<select id="status" name="status"><option>Draft</option><option>Ready</option></select></label></div><label>Production notes<textarea id="notes" name="notes" rows="3"></textarea></label><details class="breakdown"><summary>Price breakdown</summary><dl id="cost-lines"></dl></details></div></div><footer class="save-area"><div class="quote"><div><small>Estimated total</small><output id="total"></output></div><button type="submit" id="save" class="primary">Save job</button></div><div class="save-state" role="status" aria-live="polite"><button type="button" id="save-message" class="status-review" aria-haspopup="dialog" disabled>Saved on this device</button><button type="button" id="discard" class="text-button" hidden>Discard</button></div></footer></form></div></section>
+ <section id="empty" class="empty" hidden><h2>No matching jobs.</h2><button id="clear-search" class="primary">Clear filters</button></section></main>
+ <dialog id="details-dialog" aria-labelledby="details-title"><form id="details-form"><div class="dialog-heading"><h2 id="details-title">Job details</h2><button type="button" class="quiet" data-close="details-dialog" aria-label="Close job details">✕</button></div><label>Job title<input name="title" required></label><label>Client<input name="client" required></label><div class="field-row"><label>Contact<input name="contact"></label><label>Email<input name="email" type="email"></label></div><div class="artwork-field"><label for="detail-art">Artwork</label><div class="artwork-control"><select id="detail-art" name="art" required></select><button id="upload-art" type="button" class="quiet">Add SVG</button></div><input id="art-file" type="file" accept=".svg,image/svg+xml" hidden></div><div class="dialog-footer"><small>Changes stay pending until Save job.</small><button class="primary" type="submit">Apply details</button></div></form></dialog>
+-<dialog id="art-dialog" aria-labelledby="art-dialog-title"><div class="dialog-heading"><h2 id="art-dialog-title">Artwork</h2><button type="button" class="quiet" data-close="art-dialog" aria-label="Close artwork">✕</button></div><img id="full-art" alt=""></dialog>
++<dialog id="art-dialog" aria-labelledby="art-dialog-title"><div class="dialog-heading"><h2 id="art-dialog-title">Artwork</h2><button id="download-original" type="button" class="quiet">Original SVG ↓</button><button type="button" class="quiet" data-close="art-dialog" aria-label="Close artwork">✕</button></div><img id="full-art" alt=""></dialog>
+ <dialog id="import-dialog" aria-labelledby="import-title"><div class="dialog-heading"><h2 id="import-title">Import workspace</h2><button type="button" class="quiet" data-close="import-dialog" aria-label="Close import">✕</button></div><p id="import-description"></p><p class="muted">This replaces the workspace on this device.</p><p id="import-error" role="alert"></p><div class="dialog-footer"><button class="quiet" data-close="import-dialog">Cancel</button><button id="confirm-import" class="primary">Import jobs</button></div></dialog>
+ <dialog id="compare-dialog" aria-labelledby="compare-title"><div class="dialog-heading"><h2 id="compare-title">Compare quantities</h2><button type="button" class="quiet" data-close="compare-dialog" aria-label="Close quantity comparison">✕</button></div><div id="compare-options" class="compare-options"></div></dialog>
+ <dialog id="changes-dialog" aria-labelledby="changes-title"><div class="dialog-heading"><h2 id="changes-title">Pending edits</h2><button type="button" class="quiet" data-close="changes-dialog" aria-label="Close pending edits">✕</button></div><dl id="changed-values" class="changed-values"></dl></dialog>
+--- a/docs/studies/morrow-press/refinement-4/styles.css
++++ b/docs/studies/morrow-press/refinement-4/styles.css
+@@ -90,3 +90,23 @@
+  .specimen .art-button{width:44px;max-width:44px;min-width:44px;min-height:44px}
+  .specimen img{max-height:64px}
+ }
++
++/* Refinement 214: a single job owns the working surface at reading zoom. */
++@media(max-width:900px){
++ .masthead{height:auto;min-height:3.5rem;padding:.3rem 1rem;gap:.6rem}.brand{font-size:1.55rem}.orientation,.connection{display:none}.workspace-menu{margin-left:auto}.workspace-label{display:none}
++ .workspace{display:block;min-height:calc(100dvh - 3.5rem)}.sidebar{display:none;min-height:calc(100dvh - 3.5rem)}.list-mode .sidebar{display:flex}.list-mode .work,.list-mode .empty{display:none}
++ .back{display:block;padding:.5rem;border:0;white-space:nowrap}.work-heading{padding:.5rem 1rem;min-height:0;gap:.5rem;flex-wrap:wrap}.work-heading .back{order:0}.work-heading>div{order:2;flex-basis:100%}.work-heading #edit-details{order:1;margin-left:auto}
++ .work-heading h1{font-size:1.6rem;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.work-heading p{margin-top:.25rem}.eyebrow{margin-bottom:.2rem}
++ .work-body{display:block;overflow:visible}.specimen{padding:.5rem 1rem;flex-direction:row;gap:.75rem;justify-content:flex-start;align-items:center;overflow:visible}.art-button{width:2.75rem;max-width:2.75rem;flex:none}.art-button img{max-height:4rem;object-fit:contain}.specimen figcaption{flex-direction:row;align-items:center;flex-wrap:wrap;gap:.25rem 1rem;max-width:none;font-size:.75rem}
++ .fields{padding:1rem;gap:1rem}.job-form{overflow:visible}.save-area{position:sticky;bottom:0;z-index:2;padding:.7rem 1rem}.quote output{font-size:1.75rem}
++}
++@media(max-width:900px) and (min-width:480px){.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem}.schedule-fields{padding-left:1.4rem;border-left:1px solid var(--rule)}}
++#compare-dialog{padding:1rem}#compare-dialog .dialog-heading{margin-bottom:.75rem;gap:.5rem}#compare-dialog h2{font-size:1.4rem}.quantity-option{padding:.7rem .85rem;gap:.5rem}.compare-options{gap:.5rem}
++#art-dialog .dialog-heading{flex-wrap:wrap}#art-dialog-title{flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:1.4rem}#download-original{white-space:nowrap}
++
++/* Structural alternative B retained before selection. */
++@media(max-width:900px){.work-heading{display:grid;grid-template-columns:3.5rem minmax(0,1fr) auto;gap:.75rem;padding:.8rem 1rem;align-items:center}.work-heading #back{display:none}.work-heading>.specimen{grid-column:1;grid-row:1;order:0;background:transparent;padding:0;display:block}.work-heading>div{grid-column:2;grid-row:1;order:0;flex-basis:auto}.work-heading #edit-details{grid-column:3;grid-row:1;order:0;align-self:start;margin:0;padding:.5rem;min-width:44px}.work-heading .specimen figcaption{display:none}.work-heading .art-button{width:3.5rem;max-width:3.5rem}.work-heading .art-button img{max-height:5rem;object-fit:contain}.work-heading h1{font-size:1.45rem;line-height:1.25}.work-heading p{font-size:.75rem}.masthead .brand::before{content:"←";font:1rem Arial,sans-serif;display:inline-block;margin-right:.65rem;vertical-align:middle}.work-body{border-top:0}}
++
++#save-message::after{content:attr(data-label)}
++
++@media(min-width:901px){.work-body>.specimen{height:auto;max-height:none;overflow:visible;justify-content:flex-start;align-self:start}}
+--- a/docs/studies/morrow-press/refinement-4/sw.js
++++ b/docs/studies/morrow-press/refinement-4/sw.js
+@@ -1 +1 @@
+-const CACHE='morrow-press-refinement-4';const FILES=['./','index.html','styles.css','app.js','seed.json'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin)e.respondWith(caches.open(CACHE).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));});+const CACHE='morrow-ordinary-214-v5';const FILES=['./','index.html','styles.css','app.js','seed.json'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin)e.respondWith(caches.open(CACHE).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));});--- a/docs/studies/frame-studio/index.html
++++ b/docs/studies/frame-studio/index.html
+@@ -1,6 +1,6 @@
+ <!doctype html>
+ <html lang="zh-Hant">
+-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#233e32"><title>留白 · 裱框工作台</title><link rel="icon" href="assets/icon.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head>
++<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#233e32"><title>留白 · 裱框工作台</title><link rel="icon" href="assets/icon.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css?v=214"></head>
+ <body>
+ <header class="app-header">
+   <a class="brand" href="#list" aria-label="留白 裱框工作台，返回案件"><span class="brand-mark" aria-hidden="true"></span><strong>留白</strong><span class="brand-sub">裱框工作台</span></a>
+--- a/docs/studies/frame-studio/style.css
++++ b/docs/studies/frame-studio/style.css
+@@ -107,3 +107,21 @@
+  .list-heading h1 span{font-size:.75rem}
+  .save-feedback-group{flex-basis:100%}
+ }
++
++/* Refinement 214: keep complete editable titles; collapse only their resting view. */
++.title-field textarea:not(:focus){max-block-size:calc(2lh + .9rem);overflow:auto}
++.title-field textarea:focus{max-block-size:none}
++@media(max-width:760px){
++ .title-field textarea:not(:focus){max-block-size:calc(2lh + .9rem)}
++ .photo-area{display:grid;grid-template-columns:64px minmax(0,1fr);gap:.7rem;align-items:center}
++ .photo-preview{height:72px;border-width:4px;padding:3px}.photo-preview .expand{padding:2px;bottom:2px;right:2px}.photo-preview .expand svg{width:16px;height:16px}
++ .photo-tools{display:flex;align-items:center;gap:.5rem;min-width:0;margin:0}.photo-tools span{min-width:0;flex:1}.photo-tools button{flex:none}
++ .art-and-quote{gap:.75rem}.identity{margin-bottom:.65rem}.pricing{padding:.75rem}
++}
++
++.title-field textarea:not(:focus){padding-block:0;max-block-size:calc(2lh + 1px)}
++.detail-top .badge,.detail-top .status-chip,.detail-header .badge,.detail-header .status-chip{font-size:12px}
++
++/* Empty photo feedback does not reserve a second grid row. */
++#photo-error:empty{display:none}
++@media(max-width:760px){#photo-error{grid-column:1/-1}}
+--- a/docs/studies/frame-studio/sw.js
++++ b/docs/studies/frame-studio/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='frame-studio-offline-v5';
+-const ASSETS=['./','index.html','style.css','app.js','manifest.webmanifest','assets/icon.svg','assets/mountain.svg','assets/botanical.svg','assets/city.svg','assets/abstract.svg'];
++const CACHE='frame-ordinary-214-v8';
++const ASSETS=['./','index.html','style.css?v=214','app.js','manifest.webmanifest','assets/icon.svg','assets/mountain.svg','assets/botanical.svg','assets/city.svg','assets/abstract.svg'];
+ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('frame-studio-offline-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+-self.addEventListener('fetch',event=>{const url=new URL(event.request.url);if(event.request.method!=='GET'||url.origin!==location.origin||!url.pathname.startsWith(new URL(self.registration.scope).pathname))return;event.respondWith(fetch(event.request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}return response;}).catch(()=>caches.match(event.request).then(cached=>cached||(event.request.mode==='navigate'?caches.match('./'):Response.error()))));});+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>(key.startsWith('frame-studio-offline-')||key.startsWith('frame-ordinary-214-'))&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
++self.addEventListener('fetch',event=>{const url=new URL(event.request.url);if(event.request.method!=='GET'||url.origin!==location.origin||!url.pathname.startsWith(new URL(self.registration.scope).pathname))return;event.respondWith(fetch(event.request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}return response;}).catch(async()=>{const cache=await caches.open(CACHE);return await cache.match(event.request)||(event.request.mode==='navigate'?await cache.match('index.html'):Response.error());}));});

@@ -19,22 +19,27 @@ function hasArtwork(key){return typeof state.artworks[key]==='string';}
 function artworkLabel(key){return hasArtwork(key)?(/\.svg(?: \(\d+\))?$/i.test(key)?key:records().find(j=>j.art===key)?.title||key):(key?'Missing artwork · '+key:'Missing artwork');}
 function detailArtworkExists(key){return hasArtwork(key)||Object.hasOwn(detailArtworks,key);}
 function imageURL(j){if(!hasArtwork(j.art))return '';return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(state.artworks[j.art].replaceAll('INK_A',inks[j.inks[0]]).replaceAll('INK_B',inks[j.inks[1]]).replaceAll('PAPER',paper[j.paper].color));}
-function setStatus(text,error=false){const n=$('#save-message');if(n.textContent!==text)n.textContent=text;n.parentElement.classList.toggle('error',error);}
+function setStatus(text,error=false){const n=$('#save-message');n.dataset.label=text;n.setAttribute('aria-label',text);n.parentElement.classList.toggle('error',error);}
 function renderList(){
- $('#jobs').innerHTML=matches().map(j=>'<button class="job-item" data-job="'+esc(j.id)+'" aria-current="'+(j.id===selected)+'">'+(hasArtwork(j.art)?'<img src="'+imageURL(j)+'" alt="">':'<span class="art-missing-thumb" aria-label="Missing artwork">—</span>')+'<span><strong>'+esc(j.title)+'</strong><small>'+esc(j.quantity)+' copies · '+esc(j.format)+' · '+dateLabel(j.due)+'</small><small>'+esc(j.status)+'</small>'+(state.drafts[j.id]?'<small class="pending">Pending edits</small>':'')+'</span></button>').join('')||'<p class="no-results">No matching jobs.</p>';
+ for(const row of document.querySelectorAll('#jobs [data-job]')){const marker=row.querySelector('.pending');if(marker)marker.hidden=!state.drafts[row.dataset.job];}
+ const html=matches().map(j=>'<button class="job-item" data-job="'+esc(j.id)+'" aria-current="'+(j.id===selected)+'">'+(hasArtwork(j.art)?'<img src="'+imageURL(j)+'" alt="">':'<span class="art-missing-thumb" aria-label="Missing artwork">—</span>')+'<span><strong>'+esc(j.title)+'</strong><small>'+esc(j.quantity)+' copies · '+esc(j.format)+' · '+dateLabel(j.due)+'</small><small>'+esc(j.status)+'</small>'+'<small class="pending"'+(state.drafts[j.id]?'':' hidden=""')+'>Pending edits</small>'+'</span></button>').join('')||'<p class="no-results">No matching jobs.</p>';
+ if($('#jobs').innerHTML!==html)$('#jobs').innerHTML=html;
 }
 function renderSummary(){
  const j=current();if(!j)return;
- const c=cost(j);$('#job-id').textContent=j.id+' · '+j.status.toUpperCase();$('#job-title').textContent=j.title;$('#job-client').textContent=j.client;
- $('#paper-note').textContent=paper[j.paper].note;$('#sheets').textContent=Number.isFinite(c.sheets)?c.sheets:'—';
- $('#total').value=Number.isFinite(c.total)?money(c.total):'—';
- $('#art-caption').textContent=j.format+' · '+paper[j.paper].name+' '+paper[j.paper].weight+' gsm';
+ const c=cost(j),text=(selector,value)=>{const el=$(selector),next=String(value);if(el.textContent!==next)el.textContent=next;};
+ text('#job-id',j.id+' · '+j.status.toUpperCase());text('#job-title',j.title);text('#job-client',j.client);
+ text('#paper-note',paper[j.paper].note);text('#sheets',Number.isFinite(c.sheets)?c.sheets:'—');
+ const total=Number.isFinite(c.total)?money(c.total):'—';if($('#total').value!==total)$('#total').value=total;
+ text('#art-caption',j.format+' · '+paper[j.paper].name+' '+paper[j.paper].weight+' gsm');
  const url=imageURL(j),missing=!url;$('#artwork').hidden=missing;$('#missing-art').hidden=!missing;
  if(missing)$('#artwork').removeAttribute('src');else if($('#artwork').getAttribute('src')!==url)$('#artwork').src=url;
  $('#open-art').setAttribute('aria-label',missing?'Choose missing artwork in Details':'View full artwork');
  $('#artwork').alt=j.title+' — original '+j.inks.join(' and ')+' artwork';
- $('#ink-samples').innerHTML=j.inks.map(i=>'<span style="background:'+inks[i]+'"></span>').join('');
- $('#cost-lines').innerHTML=[['Press setup',c.setup],['Ink impressions',c.ink],['Paper · '+c.sheets+' sheets',c.paper],['Trimming',c.trim]].map(([l,v])=>'<div><dt>'+l+'</dt><dd>'+money(v)+'</dd></div>').join('');
+ const samples=j.inks.map(i=>'<span style="background:'+inks[i]+'"></span>').join('');
+ if($('#ink-samples').dataset.inks!==j.inks.join(',')){$('#ink-samples').innerHTML=samples;$('#ink-samples').dataset.inks=j.inks.join(',');}
+ const lines=[['Press setup',c.setup],['Ink impressions',c.ink],['Paper · '+c.sheets+' sheets',c.paper],['Trimming',c.trim]].map(([l,v])=>'<div><dt>'+l+'</dt><dd>'+money(v)+'</dd></div>').join('');
+ if($('#cost-lines').innerHTML!==lines)$('#cost-lines').innerHTML=lines;
  $('#discard').hidden=!state.drafts[selected];
  $('#save-message').disabled=!state.drafts[selected]&&!missing;
  setStatus(writeError||(missing?'Artwork missing · choose in Details':state.drafts[selected]?'Pending edits · kept on this device':'Saved on this device'),!!writeError||missing);
@@ -76,7 +81,10 @@ function reviewChanges(){
  $('#changes-dialog').showModal();
 }
 
+function placeArtwork(){const image=$('.specimen'),host=matchMedia('(max-width:900px)').matches?$('.work-heading'):$('.work-body');if(image.parentElement!==host)host.prepend(image);}
 function wire(){
+ $('#save-message').textContent='';
+ placeArtwork();matchMedia('(max-width:900px)').addEventListener('change',placeArtwork);
  for(const id of ['ink1','ink2'])$('#'+id).innerHTML=Object.keys(inks).map(i=>'<option>'+i+'</option>').join('');
  $('#jobs').addEventListener('click',e=>{const b=e.target.closest('[data-job]');if(b){selectJob(b.dataset.job);$('#quantity').focus({preventScroll:true});}});
  $('#search').addEventListener('input',e=>{query=e.target.value;render();});
@@ -108,6 +116,7 @@ function wire(){
  $('#details-form').onsubmit=e=>{e.preventDefault();const form=e.currentTarget,art=form.elements.art;art.setCustomValidity(detailArtworkExists(art.value)?'':'Choose artwork from this workspace.');if(!form.reportValidity())return;const j=clone(current());for(const k of ['title','client','contact','email'])j[k]=form.elements[k].value;if(art.value!==j.art)j.art=art.value;draft(j,detailArtworks);$('#details-dialog').close();};
  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).close());
  $('#open-art').onclick=()=>{const j=current();if(!hasArtwork(j.art)){details();return;}$('#full-art').src=imageURL(j);$('#full-art').alt=$('#artwork').alt;$('#art-dialog-title').textContent=j.title;$('#art-dialog').showModal();};
+ $('#download-original').onclick=()=>{const j=current();if(!hasArtwork(j.art))return;const url=URL.createObjectURL(new Blob([state.artworks[j.art]],{type:'image/svg+xml;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=/\.svg$/i.test(j.art)?j.art:j.art+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
  $('#back').onclick=()=>{document.body.classList.add('list-mode');$('#search').focus({preventScroll:true});window.scrollTo(0,0);};
  $('#home').onclick=()=>{document.body.classList.add('list-mode');$('#search').focus();};
  $('#new').onclick=()=>{const id='MP-'+(Math.max(1042,...records().map(j=>Number(j.id.split('-')[1])||0))+1);const j={id,title:'Untitled print job',client:'New client',contact:'',email:'',art:'seed',quantity:100,format:'A5',paper:'oat100',inks:['Cobalt','Orange'],sides:1,trim:false,due:'2026-12-18',status:'Draft',notes:''};const next=clone(state);next.drafts[id]=j;persist(next);state=next;query='';filter='all';$('#search').value='';$('#filter').value='all';selectJob(id);details();};

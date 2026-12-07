@@ -376,11 +376,129 @@ $('studio-settings-form').addEventListener('submit',event=>{
 
 document.querySelector('.text-preview').addEventListener('toggle',()=>{$('inquiry-text').value=inquiryText();});
 $('download-text').addEventListener('click',()=>downloadFile(inquiryText(),'text/plain;charset=utf-8',archiveFilename('txt')));
+
+/* The photographer's local workspace is separate from the visitor's single inquiry. */
+const STUDIO_KEY='manri.studio.v1';
+const studioStatuses={new:'待回覆',contacted:'已聯繫',booked:'已排拍',closed:'已結案'};
+const cloneStudio=value=>JSON.parse(JSON.stringify(value));
+const escStudio=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let studio={schema:'manri-studio/v1',inquiries:[],drafts:{},selectedId:null},studioFilter='active',studioSearch='',studioError=false,studioImport=null;
+try{const stored=localStorage.getItem(STUDIO_KEY);if(stored)studio=readStudio(JSON.parse(stored));}catch(error){studioError=true;}
+if(studio.inquiries.some(item=>item.id===studio.selectedId&&['booked','closed'].includes(item.status)))studioFilter='all';
+$('studio-filter').value=studioFilter;
+function readStudio(value){
+ if(value?.schema!=='manri-studio/v1'||!Array.isArray(value.inquiries)||!value.drafts||typeof value.drafts!=='object')throw new Error('請選擇慢日詢問或詢問追蹤 JSON。');
+ for(const item of value.inquiries){if(typeof item.id!=='string'||!studioStatuses[item.status]||typeof item.nextDate!=='string'||typeof item.notes!=='string'||!Array.isArray(item.history))throw new Error('追蹤紀錄格式不完整。');cleanRecord(item.inquiry);}
+ return cloneStudio(value);
+}
+function studioMessage(text,error=false){
+ const el=$('studio-feedback');if(el.textContent!==text)el.textContent=text;el.classList.toggle('error',error);el.setAttribute('role',error?'alert':'status');
+ const save=$('save-followup');if(save)save.disabled=!studio.drafts[studio.selectedId]&&!studioError;
+}
+function writeStudio(next){
+ try{localStorage.setItem(STUDIO_KEY,JSON.stringify(next));studio=next;studioError=false;return true;}
+ catch(error){studioError=true;studioMessage('尚未存入這台裝置。保留畫面後再儲存，或從移轉匯出全部追蹤。',true);return false;}
+}
+function studioEntry(){return studio.inquiries.find(item=>item.id===studio.selectedId);}
+function studioValues(item){return studio.drafts[item.id]||{status:item.status,nextDate:item.nextDate,notes:item.notes};}
+function studioMatches(){
+ const q=studioSearch.trim().toLocaleLowerCase();
+ return studio.inquiries.filter(item=>(studioFilter==='all'||(studioFilter==='active'?!['booked','closed'].includes(item.status):item.status===studioFilter))&&(!q||[item.inquiry.name,item.inquiry.contact,item.inquiry.purpose,item.inquiry.notes].join(' ').toLocaleLowerCase().includes(q)));
+}
+function studioDate(value){if(!value)return '未排追蹤';const p=value.split('-');return Number(p[1])+'/'+Number(p[2])+' 追蹤';}
+function studioPreview(item){
+ const media=item.inquiry.clientReferences[0],reference=photos.find(photo=>photo.id===item.inquiry.references[0]);
+ return media?'<img src="'+escStudio(media.dataUrl)+'" alt="">':reference?'<img src="'+escStudio(photoSource(reference))+'" alt="">':'<span class="studio-monogram" aria-hidden="true">'+escStudio((item.inquiry.name||'詢').slice(0,1))+'</span>';
+}
+function renderStudioList(){
+ const matches=studioMatches();
+ $('studio-list').innerHTML=matches.length?matches.map(item=>'<button type="button" class="studio-row" data-studio-entry="'+escStudio(item.id)+'" aria-current="'+(item.id===studio.selectedId)+'">'+studioPreview(item)+'<span class="studio-row-copy"><strong>'+escStudio(item.inquiry.name||'未填姓名')+'</strong><span>'+escStudio(services[item.inquiry.service]?.name||'拍攝討論')+' · '+escStudio(item.inquiry.date||item.inquiry.month||'日期待討論')+'</span><small class="studio-pending"'+(studio.drafts[item.id]?'':' hidden')+'>未儲存修改</small></span><span class="studio-row-state"><span>'+studioStatuses[item.status]+'</span><time datetime="'+escStudio(item.nextDate)+'">'+studioDate(item.nextDate)+'</time></span></button>').join(''):'<div class="studio-list-empty"><p>'+(studio.inquiries.length?'沒有符合的詢問。':'還沒有待追蹤的詢問。')+'</p>'+(studio.inquiries.length?'':'<button type="button" class="text-button" data-studio-action="import">匯入客戶詢問 ↑</button>')+'</div>';
+ $('studio-count').textContent=studio.inquiries.length+' 筆';
+}
+function renderStudioDetail(){
+ const item=studioEntry(),el=$('studio-detail');
+ if(!item){el.innerHTML='<div class="studio-empty"><h2>把每次對話，接著走。</h2><p>匯入客戶寄來的詢問，或把目前草稿收進追蹤。</p><button type="button" class="button secondary" data-studio-action="import">匯入詢問 ↑</button></div>';return;}
+ const v=studioValues(item),d=item.inquiry,field=(label,value)=>value?'<div><dt>'+label+'</dt><dd>'+escStudio(value)+'</dd></div>':'';
+ el.innerHTML='<header class="studio-detail-heading"><button type="button" class="text-button studio-back" data-studio-action="back" aria-label="回詢問清單">←</button><div><h2>'+escStudio(d.name||'未填姓名')+'</h2><p>'+escStudio(d.contact)+'</p></div><button id="save-followup" type="submit" form="studio-followup" class="button primary"'+(!studio.drafts[item.id]&&!studioError?' disabled':'')+'>儲存追蹤</button></header>'+
+ '<form id="studio-followup"><div class="studio-followup-fields"><label>進度<select name="status" id="followup-status">'+Object.entries(studioStatuses).map(([key,name])=>'<option value="'+key+'"'+(key===v.status?' selected':'')+'>'+name+'</option>').join('')+'</select></label><label>下次追蹤<input name="nextDate" id="followup-date" type="date" value="'+escStudio(v.nextDate)+'"></label></div><label class="studio-owner-notes">追蹤筆記<textarea name="notes" id="followup-notes" rows="3"></textarea></label></form>'+
+ '<div class="studio-inquiry"><h3>拍攝需求</h3><dl class="studio-inquiry-facts">'+field('方案',services[d.service]?.name||'先一起討論')+field('人數',d.people)+field('時間',[d.date||d.month,timingNames[d.timing]].filter(Boolean).join(' · '))+field('地點',locationNames[d.location])+'</dl><p class="studio-purpose">'+escStudio(d.purpose)+'</p><p class="studio-prose">'+escStudio(d.notes)+'</p><div class="studio-references">'+d.clientReferences.map(file=>'<button type="button" data-studio-media="'+escStudio(file.id)+'" aria-label="查看原始參考圖：'+escStudio(file.name)+'"><img src="'+escStudio(file.dataUrl)+'" alt=""><span>'+escStudio(file.name)+'</span></button>').join('')+d.references.map(id=>{const p=photos.find(photo=>photo.id===id);return p?'<button type="button" data-studio-reference="'+escStudio(id)+'" aria-label="查看參考作品：'+escStudio(p.title)+'"><img src="'+escStudio(photoSource(p))+'" alt=""><span>'+escStudio(p.title)+'</span></button>':'';}).join('')+'</div></div>'+
+ '<details class="studio-history"><summary>追蹤歷程 <span>'+item.history.length+'</span></summary><ol>'+[...item.history].reverse().map(h=>'<li><time>'+escStudio(new Date(h.at).toLocaleString('zh-TW',{hour12:false}))+'</time><strong>'+studioStatuses[h.to.status]+' · '+studioDate(h.to.nextDate)+'</strong><p>'+escStudio(h.to.notes)+'</p></li>').join('')+'</ol></details>';
+ $('followup-notes').value=v.notes;
+}
+function renderStudio(){
+ const matches=studioMatches();if(!matches.some(item=>item.id===studio.selectedId))studio.selectedId=matches[0]?.id||null;
+ renderStudioList();renderStudioDetail();
+ studioMessage(studioError?'尚未存入這台裝置，請保留畫面後再儲存。':studio.drafts[studio.selectedId]?'修改已保留，尚未儲存追蹤。':'',studioError);
+}
+function addStudioInquiry(inquiry){
+ const next=cloneStudio(studio),id=crypto.randomUUID();next.inquiries.push({id,inquiry:cloneStudio(inquiry),status:'new',nextDate:'',notes:'',createdAt:new Date().toISOString(),updatedAt:null,history:[]});next.selectedId=id;
+ if(!writeStudio(next))return false;studioFilter='active';$('studio-filter').value='active';studioSearch='';$('studio-search').value='';renderStudio();$('studio-view').classList.add('studio-detail-open');studioMessage('已加入追蹤。');return true;
+}
+function saveStudioDraft(){
+ const item=studioEntry();if(!item)return;const form=$('studio-followup'),v={status:form.elements.status.value,nextDate:form.elements.nextDate.value,notes:form.elements.notes.value},next=cloneStudio(studio);
+ if(['status','nextDate','notes'].every(k=>v[k]===item[k]))delete next.drafts[item.id];else next.drafts[item.id]=v;
+ studio=next;const saved=writeStudio(next);if(saved)studioMessage(next.drafts[item.id]?'修改已保留，尚未儲存追蹤。':'');
+ const marker=document.querySelector('[data-studio-entry="'+item.id+'"] .studio-pending');if(marker)marker.hidden=!next.drafts[item.id];
+}
+function saveStudioFollowup(event){
+ event.preventDefault();if(event.isComposing||composing)return;const item=studioEntry();if(!item)return;
+ const next=cloneStudio(studio),target=next.inquiries.find(record=>record.id===item.id),v=studioValues(item);
+ if(['status','nextDate','notes'].some(k=>v[k]!==target[k])){target.history.push({at:new Date().toISOString(),from:{status:target.status,nextDate:target.nextDate,notes:target.notes},to:cloneStudio(v)});Object.assign(target,v);target.updatedAt=new Date().toISOString();}
+ delete next.drafts[item.id];
+ if(!writeStudio(next))return;
+ if(!studioMatches().some(record=>record.id===studio.selectedId)){studioFilter='all';$('studio-filter').value='all';}
+ renderStudioList();studioMessage('追蹤已儲存。');renderStudioDetail();
+ $('followup-notes')?.focus({preventScroll:true});
+}
+function openStudioMedia(id,reference=false){
+ const d=studioEntry()?.inquiry;if(!d)return;
+ const file=reference?photos.find(p=>p.id===id):d.clientReferences.find(p=>p.id===id);if(!file)return;
+ $('studio-media-title').textContent=reference?file.title:file.name;
+ $('studio-media-image').src=reference?photoSource(file):file.dataUrl;$('studio-media-image').alt=reference?file.alt:file.name;
+ const link=$('studio-media-download');link.hidden=reference;if(!reference){link.href=file.dataUrl;link.download=file.name;}
+ const source=$('studio-media-source');source.hidden=!reference;if(reference){source.href=file.source;source.textContent=file.creator+' · 素材來源 ↗';}
+ $('studio-media-meta').textContent=reference?file.description:file.width+' × '+file.height+' · '+file.type+' · '+file.size.toLocaleString()+' bytes';
+ $('studio-media-stage').classList.remove('actual');$('studio-media-size').textContent='原始尺寸';$('studio-media-size').setAttribute('aria-pressed','false');$('studio-media-dialog').showModal();
+}
+$('studio-view').addEventListener('click',event=>{
+ const row=event.target.closest('[data-studio-entry]');if(row){studio.selectedId=row.dataset.studioEntry;writeStudio(studio);renderStudio();$('studio-view').classList.add('studio-detail-open');$('followup-status')?.focus({preventScroll:true});window.scrollTo(0,0);return;}
+ const image=event.target.closest('[data-studio-media],[data-studio-reference]');if(image){openStudioMedia(image.dataset.studioMedia||image.dataset.studioReference,!!image.dataset.studioReference);return;}
+ const action=event.target.closest('[data-studio-action]')?.dataset.studioAction;
+ if(action==='back'){$('studio-view').classList.remove('studio-detail-open');document.querySelector('[data-studio-entry="'+studio.selectedId+'"]')?.focus({preventScroll:true});}
+ if(action==='import')$('studio-import-file').click();
+});
+$('studio-add-current').addEventListener('click',()=>{if(!hasContent()){studioMessage('先整理一份拍攝詢問，或匯入客戶寄來的詢問。');return;}addStudioInquiry(draft);});
+$('studio-filter').addEventListener('change',event=>{studioFilter=event.target.value;renderStudio();});
+$('studio-search').addEventListener('input',event=>{studioSearch=event.target.value;renderStudio();});
+$('studio-detail').addEventListener('input',event=>{if(event.target.closest('#studio-followup'))saveStudioDraft();});
+$('studio-detail').addEventListener('submit',saveStudioFollowup);
+$('studio-export').addEventListener('click',()=>{downloadFile(JSON.stringify(studio,null,2),'application/json;charset=utf-8','慢日-詢問追蹤.json');$('studio-transfer').open=false;studioMessage('全部追蹤、原始詢問、圖片與未完成修改已匯出。');});
+$('studio-import').addEventListener('click',()=>$('studio-import-file').click());
+$('studio-import-file').addEventListener('change',async event=>{
+ const file=event.target.files[0];if(!file)return;$('studio-transfer').open=false;
+ try{
+  const value=JSON.parse(await file.text());studioImport=value.schema==='manri-studio/v1'?{workspace:readStudio(value)}:{inquiry:cleanRecord(value)};
+  $('studio-import-description').textContent=studioImport.workspace?'匯入 '+studioImport.workspace.inquiries.length+' 筆追蹤，包含完整詢問、原圖、歷程與未完成修改。這會取代目前的追蹤資料。':'將「'+(studioImport.inquiry.name||'未填姓名')+'」加入追蹤。現有詢問與客戶草稿保持原樣。';
+  $('studio-import-error').textContent='';$('studio-confirm-import').hidden=false;
+ }catch(error){studioImport=null;$('studio-import-description').textContent='檔案未能匯入。';$('studio-import-error').textContent=error.message;$('studio-confirm-import').hidden=true;}
+ $('studio-import-dialog').showModal();event.target.value='';
+});
+$('studio-confirm-import').addEventListener('click',()=>{
+ if(!studioImport)return;
+ const saved=studioImport.workspace?writeStudio(studioImport.workspace):addStudioInquiry(studioImport.inquiry);
+ if(!saved){$('studio-import-error').textContent='尚未存入這台裝置。請保留原始檔案，釋出儲存空間後再試。';return;}
+ studioImport=null;studioFilter='all';$('studio-filter').value='all';studioSearch='';$('studio-search').value='';renderStudio();$('studio-import-dialog').close();studioMessage('詢問追蹤已匯入。');
+});
+$('studio-cancel-import').addEventListener('click',()=>$('studio-import-dialog').close());
+$('studio-media-close').addEventListener('click',()=>$('studio-media-dialog').close());
+$('studio-media-size').addEventListener('click',()=>{const actual=$('studio-media-stage').classList.toggle('actual');$('studio-media-size').textContent=actual?'符合視窗':'原始尺寸';$('studio-media-size').setAttribute('aria-pressed',String(actual));});
+
 function route(){
- const isInquiry=location.hash==='#inquiry';document.body.classList.toggle('is-inquiry',isInquiry);$('home-view').hidden=isInquiry;$('inquiry-view').hidden=!isInquiry;
+ const isInquiry=location.hash==='#inquiry',isStudio=location.hash==='#studio';document.body.classList.toggle('is-inquiry',isInquiry);document.body.classList.toggle('is-studio',isStudio);$('home-view').hidden=isInquiry||isStudio;$('inquiry-view').hidden=!isInquiry;$('studio-view').hidden=!isStudio;
  $('toast').hidden=true;
- document.title=isInquiry?'我的詢問草稿 — 慢日 MANRI':'慢日 MANRI — 台南人像、家庭與個人品牌攝影';
- if(isInquiry){populateForm();renderSummary();window.scrollTo(0,0);$('inquiry-title').focus({preventScroll:true});}
+ document.title=isStudio?'詢問追蹤 — 慢日 MANRI':isInquiry?'我的詢問草稿 — 慢日 MANRI':'慢日 MANRI — 台南人像、家庭與個人品牌攝影';
+ if(isStudio){renderStudio();window.scrollTo(0,0);$('studio-title').focus({preventScroll:true});}
+ else if(isInquiry){populateForm();renderSummary();window.scrollTo(0,0);$('inquiry-title').focus({preventScroll:true});}
  else if(location.hash&&location.hash!=='#home'){const target=document.getElementById(location.hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView());}
  else if(location.hash==='#home')window.scrollTo(0,0);
 }
