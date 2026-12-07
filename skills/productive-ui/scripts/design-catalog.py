@@ -5,6 +5,8 @@ import importlib.util
 import json
 import re
 import urllib.request
+import urllib.parse
+from html.parser import HTMLParser
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -77,6 +79,90 @@ def search(args):
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
+class MetadataText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+
+def plain_metadata(value):
+    parser = MetadataText()
+    parser.feed(value or "")
+    return " ".join(" ".join(parser.parts).split())
+
+
+def photos(args):
+    """Find specific photographic subjects with the provider's original attribution."""
+    query = " ".join(args.query)
+    if not 1 <= args.limit <= 50:
+        raise ValueError("Commons supports 1 to 50 results per request.")
+    params = {
+        "action": "query", "format": "json", "formatversion": 2,
+        "generator": "search", "gsrsearch": query + " filetype:bitmap",
+        "gsrnamespace": 6, "gsrlimit": args.limit, "prop": "imageinfo",
+        "iiprop": "url|size|mime|thumbmime|extmetadata", "iiurlwidth": args.width,
+        "iiextmetadatafilter": "Artist|Credit|Attribution|LicenseShortName|LicenseUrl|UsageTerms|AttributionRequired|Restrictions|ImageDescription"
+    }
+    url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params)
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "ProductiveUI-MediaBot/0.8 (+https://github.com/susuky/productive-ui)"
+    })
+    with urllib.request.urlopen(request, timeout=45) as response:
+        data = json.load(response)
+    if "error" in data:
+        raise ValueError(data["error"].get("info", str(data["error"])))
+    results = []
+    for page in sorted(data.get("query", {}).get("pages", []), key=lambda item: item.get("index", 0)):
+        if not page.get("imageinfo"):
+            continue
+        info = page["imageinfo"][0]
+        metadata = info.get("extmetadata", {})
+        def value(key):
+            return plain_metadata(metadata.get(key, {}).get("value", ""))
+        license_url = value("LicenseUrl")
+        license_location = "provider_terms" if license_url else None
+        if not license_url and value("LicenseShortName") == "Public domain":
+            license_url = info["descriptionurl"]
+            license_location = "source_declaration"
+        record = {
+            "id": "commons-" + str(page["pageid"]),
+            "title": page["title"].removeprefix("File:"),
+            "description": value("ImageDescription"),
+            "creator": value("Artist"),
+            "source": info["descriptionurl"],
+            "license": value("LicenseShortName"),
+            "license_url": license_url,
+            "license_location": license_location,
+            "asset_url": info.get("thumburl", info["url"]),
+            "original_url": info["url"],
+            "source_width": info["width"], "source_height": info["height"],
+            "requested_preview_width": args.width,
+            "source_mime": info.get("mime"),
+            "credit": value("Credit"), "attribution": value("Attribution"),
+            "usage_terms": value("UsageTerms"),
+            "attribution_required": value("AttributionRequired"),
+            "restrictions": value("Restrictions"),
+            "provider": "Wikimedia Commons", "provider_page_id": page["pageid"],
+            "provider_metadata": metadata
+        }
+        record["missing_provenance"] = [key for key in ("creator", "license", "license_url") if not record[key]]
+        results.append(record)
+    result = {
+        "query": query, "provider": "Wikimedia Commons", "request_url": url,
+        "retrieved_at": datetime.now(timezone.utc).isoformat(), "results": results,
+        "next_action": "Inspect the original source, license and image. Choose a subject and crop that fit the product; acquire the selected ID into its local brand directory."
+    }
+    rendered = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+    if args.out:
+        output = Path(args.out)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(rendered)
+    print(rendered, end="")
+
+
 def rgb(value):
     return {"colorSpace": "srgb", "components": [int(value[i:i+2], 16) / 255 for i in (1, 3, 5)], "alpha": 1}
 
@@ -108,7 +194,10 @@ def material(style):
 def download_asset(asset, output):
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", asset["id"]):
         raise ValueError("Use a lowercase asset ID with optional hyphens.")
-    with urllib.request.urlopen(asset["asset_url"], timeout=45) as response:
+    request = urllib.request.Request(asset["asset_url"], headers={
+        "User-Agent": "ProductiveUI-MediaBot/0.8 (+https://github.com/susuky/productive-ui)"
+    })
+    with urllib.request.urlopen(request, timeout=45) as response:
         content = response.read()
         content_type = response.headers.get_content_type()
         resolved_url = response.geturl()
@@ -122,6 +211,10 @@ def download_asset(asset, output):
 
 def acquire(args):
     asset = json.loads(Path(args.record).read_text())
+    if args.id:
+        asset = next((item for item in asset.get("results", []) if item["id"] == args.id), None)
+        if asset is None:
+            raise ValueError("The selected asset ID is absent from this search result.")
     for key in ["id", "title", "creator", "source", "license", "license_url", "asset_url"]:
         if not asset.get(key):
             raise ValueError("Asset record needs " + key)
@@ -156,12 +249,15 @@ def materialize(args):
 .pui-rule{border:0;border-block-start:1px solid var(--color-border)}
 @media(prefers-reduced-motion:reduce){.pui-action{transition:none}}
 """)
-    attribution = {"style": args.style, "material": {"creator":"Productive UI", "license":"MIT", "source":"Original procedural SVG in this package"}, "assets":[]}
+    attribution_path = output / "ATTRIBUTION.json"
+    attribution = json.loads(attribution_path.read_text()) if attribution_path.exists() else {"assets":[]}
+    attribution.update({"style": args.style, "material": {"creator":"Productive UI", "license":"MIT", "source":"Original procedural SVG in this package"}})
     if args.asset:
         asset = by_id[args.asset]
         if asset["kind"] != "asset":
             raise ValueError("Choose an asset ID.")
-        attribution["assets"].append(download_asset(asset, output))
+        downloaded = download_asset(asset, output)
+        attribution["assets"] = [item for item in attribution.get("assets", []) if item["id"] != asset["id"]] + [downloaded]
     (output / "ATTRIBUTION.json").write_text(json.dumps(attribution, ensure_ascii=False, indent=2) + "\n")
     (output / "DESIGN.md").write_text("# " + style["title"] + "\n\n" + style["use_when"] + "\n\n## Composition\n\n" + style["composition"] + "\n\n## Material and typography\n\n" + style["material"] + " material, " + style["display_font"] + " display type, " + style["body_font"] + " body type.\n\nUse logical padding, margin and alignment for RTL. Place texture outside dense reading regions. Operate the real next action, focus, errors, long content and the phone layout.\n\n## Assets\n\nSee ATTRIBUTION.json for each actual asset's creator, origin and license. Use supplied brand photography when it is central to the product.\n")
     print(json.dumps({"status":"materialized","style":args.style,"files":[p.name for p in output.iterdir() if p.is_file()],"out":str(output),"assets":attribution["assets"]},ensure_ascii=False,indent=2))
@@ -182,8 +278,14 @@ def main():
     acquire_parser = commands.add_parser("acquire")
     acquire_parser.add_argument("--record", required=True)
     acquire_parser.add_argument("--out", required=True)
+    acquire_parser.add_argument("--id", help="Selected ID from a saved photos result; omit for one authored asset record.")
+    photo_parser = commands.add_parser("photos", help="Search Commons for the actual photographic subject and its attribution.")
+    photo_parser.add_argument("query", nargs="+")
+    photo_parser.add_argument("--limit", type=int, default=6)
+    photo_parser.add_argument("--width", type=int, default=1600, help="Requested provider thumbnail width.")
+    photo_parser.add_argument("--out", help="Save results for acquire --record ... --id ...")
     args = parser.parse_args()
-    {"search":search, "materialize":materialize, "acquire":acquire}[args.command](args)
+    {"search":search, "materialize":materialize, "acquire":acquire, "photos":photos}[args.command](args)
 
 if __name__ == "__main__":
     main()
