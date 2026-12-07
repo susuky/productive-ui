@@ -1,0 +1,1868 @@
+83:   SlidersHorizontal,
+84:   FolderSync,
+85:   GripVertical,
+86:   Archive,
+87: } from "lucide-react";
+88: import { copyText } from "./lib/copyText";
+89: import { TrashScopeBar } from "./components/TrashScopeBar";
+90: import { CaptureDraftStore, emptyCapture, readCaptureDrafts, type CaptureDraftBackup, type CaptureDraft } from "./lib/captureDraft";
+91: import { splitCaptureText, captureTextBlocks } from "../shared/capture-text.mjs";
+92: import { isComposingKey } from "./lib/keyboard";
+93: import { internalNoteLink } from "./lib/internalNoteLinks";
+94: import { expectCollabSnapshot, getCollab, setCollabName, localNoteSnapshot, connectCreatedNote, pauseCollab } from "./lib/collab";
+95: import { localNote, localNotes, localNotesEvent, newLocalNote, rememberLocalNote, forgetLocalNote, type LocalNote, type GraphNoteLink } from "./lib/localNotes";
+96: import {
+97:   kindIcons,
+98:   kindLabels,
+99:   listExcerpt,
+100:   noteDate,
+101:   shortcutLabel,
+102:   type NoteTab,
+103: } from "./lib/workspaceNotes";
+104: import { useWorkspaceTabs, type OpenMode } from "./lib/useWorkspaceTabs";
+105: import {
+106:   CommandPalette,
+107:   type PaletteAction,
+108: } from "./components/CommandPalette";
+109: import DocumentTags from "./components/DocumentTags";
+110: import { NoteTabs } from "./components/NoteTabs";
+111: import SaveStatus from "./components/SaveStatus";
+112: import DevicePresence from "./components/DevicePresence";
+113: import { CourseLearningBar } from "./components/CourseLearning";
+114: import PersonalTasks, { TaskReminderNotice } from "./components/PersonalTasks";
+115: import DatabasePropertySyncNotice from "./components/DatabasePropertySyncNotice";
+116: import NoteConnections from "./components/NoteConnections";
+117: import type { GraphRange } from "./components/GraphView";
+118: import { PageTrail, WorkspaceTree, type TrailItem } from "./components/WorkspaceNavigation";
+119: import { DocumentTitle, NoteSurface } from "./components/NoteSurface";
+120: import NoteIcon from "./components/NoteIcon";
+121: import NotionImportReview, { type ImportReview, type ImportDecisions } from "./components/NotionImportReview";
+122: import { NoteAppearanceControls, NoteAppearanceDialog } from "./components/NoteAppearance";
+123: import { noteCover, openNoteAppearance } from "./lib/noteAppearance";
+124: import FeatureBoundary from "./components/FeatureBoundary";
+125: import type { SecondaryState } from "./components/SecondaryNote";
+126: import "./components/reading-workflows.css";
+127: import "./components/Settings.css";
+128: import LinkHoverPreview from "./components/LinkHoverPreview";
+129: const SecondaryNote = lazy(() => import("./components/SecondaryNote"));
+130: const SearchPanel = lazy(() => import("./components/SearchPanel"));
+131: const OfflineManager = lazy(() => import("./components/OfflineManager"));
+132: const TemplatesPanel = lazy(() => import("./components/ReadingWorkflows").then(module => ({ default: module.TemplatesPanel })));
+133: const WorkspacePresets = lazy(() => import("./components/ReadingWorkflows").then(module => ({ default: module.WorkspacePresets })));
+134: const VaultPanel = lazy(() => import("./components/ReadingWorkflows").then(module => ({ default: module.VaultPanel })));
+135: import { NoteRowMenu } from "./components/NoteRowMenu";
+136: import { useContextMenu } from "./components/ContextMenu";
+137: import NotebookPicker from "./components/NotebookPicker";
+138: import NotebookSelect from "./components/NotebookSelect";
+139: import { blockHeadings, type OutlineHeading } from "./lib/documentOutline";
+140: import OutlineNavigation from "./components/OutlineNavigation";
+141: import {
+142:   api,
+143:   getBootstrap,
+144:   type Note,
+145:   type Notebook,
+146:   type NoteKind,
+147:   type Bootstrap,
+148: } from "./lib/api";
+149: const VersionContent = lazy(() => import("./components/VersionContent"));
+150: const RecordProperties = lazy(() => import("./components/RecordProperties"));
+151: const ExpenseLedger = lazy(() => import("./components/ExpenseLedger"));
+152: const editorModules = {
+153:   document: () => import("./components/BlockEditor"),
+154:   markdown: () => import("./components/MarkdownEditor"),
+155:   html: () => import("./components/HtmlEditor"),
+156:   canvas: () => import("./components/CanvasEditor"),
+157:   database: loadDatabaseEditor,
+158: };
+159: const MarkdownEditor = lazy(editorModules.markdown);
+160: const HtmlEditor = lazy(editorModules.html);
+161: const CanvasEditor = lazy(editorModules.canvas);
+162: const DatabaseEditor = lazy(editorModules.database);
+163: const GraphView = lazy(() => import("./components/GraphView"));
+164: const AgentPanel = lazy(() => import("./components/AgentPanel"));
+165: const loadCourseMaterials = () => import("./components/CourseMaterials");
+166: const CourseMaterials = lazy(loadCourseMaterials);
+167: function preloadNoteEditor(note: Note) {
+168:   const source = note.source || note.content?.source;
+169:   const load = source?.provider === "coursehub" && source.file ? loadCourseMaterials : editorModules[note.kind];
+170:   // Fetch the requested editor alongside note data, before the first workspace layout.
+171:   void load().catch(() => {});
+172: }
+173: const mobileViewport = "(max-width: 760px)";
+174: const tutorialLessons = [
+175:   { title: "書櫃、資料列與檢視", file: "tutorial-notion" },
+176:   { title: "搜尋、編輯與整理", file: "tutorial-workspace" },
+177:   { title: "Markdown 與互動教材", file: "tutorial-editors" },
+178:   { title: "圖譜、白板與 AI 助理", file: "tutorial-connections" },
+179: ];
+
+657:   const [htmlPending, setHtmlPending] = useState(false);
+658:   const [initialFailedSaves] = useState(() => {
+659:     try {
+660:       const saved = localStorage.getItem("kanso-unsaved-metadata") || sessionStorage.getItem("kanso-unsaved-metadata") || "[]";
+661:       localStorage.setItem("kanso-unsaved-metadata", saved);
+662:       sessionStorage.removeItem("kanso-unsaved-metadata");
+663:       return new Map<string, Partial<Note>>(JSON.parse(saved));
+664:     } catch { return new Map<string, Partial<Note>>(); }
+665:   });
+666:   const failedSaves = useRef(initialFailedSaves);
+667:   const failedMetadataIds = useRef(new Set(initialFailedSaves.keys()));
+668:   const [metadataDraftCount, setMetadataDraftCount] = useState(initialFailedSaves.size);
+669:   const [localNoteCount, setLocalNoteCount] = useState(() => localNotes().length);
+670:   const localNoteWrites = useRef<Promise<void> | null>(null);
+671:   const metadataWrites = useRef(new Map<string, Promise<Note | undefined>>());
+672:   const [failedSaveCount, setFailedSaveCount] = useState(initialFailedSaves.size);
+673:   const metadataLocalErrors = useRef(new Set<string>());
+674:   const [metadataLocalErrorCount, setMetadataLocalErrorCount] = useState(0);
+675:   const [detailError, setDetailError] = useState<{ id: string; block?: string; message: string; summary?: Note } | null>(null);
+676:   const wideWorkspace = knowledgeDesk || graph || courseLibrary || tasksView;
+677:   const agentDocked = agent && !agentStandalone;
+678:   const effectiveListHidden = agentDocked || (wideWorkspace ? !wideListShown : !browseOnly && (listHidden || deskReading));
+679:   useEffect(() => setHtmlPending(false), [active?.id]);
+680:   const hasNotionLibrary = useRef(false);
+681:   const catalogs = useRef<{ all: Map<string, Note> | null; trash: Map<string, Note> | null }>({
+682:     all: null,
+683:     trash: null,
+684:   });
+685:   const bootstrapStates = useRef(new Map<string, { updatedAt: string; state: string }>());
+686:   const workspaceNeedsRefresh = useRef(!navigator.onLine);
+687:   const currentNotes = useRef(notes);
+688:   currentNotes.current = notes;
+689:   const listVisible = !effectiveListHidden && (!compact || !mobileDetail);
+690:   const listVisibleRef = useRef(listVisible);
+691:   listVisibleRef.current = listVisible;
+692:   const scrollAnchor = useRef<{ id: string; top: number; inset: number } | null>(null);
+693:   const listRequest = useRef<AbortController | null>(null),
+694:     detailRequest = useRef<AbortController | null>(null),
+695:     versionRequest = useRef<AbortController | null>(null);
+696:   const detailRevisions = useRef(new Map<string, string>());
+697:   const cache = useRef(new Map<string, Note>()),
+698:     activeId = useRef(""),
+699:     activeMetadata = useRef<Note | null>(null),
+700:     deferredNote = useRef<{ id: string; block?: string; summary?: Note } | null>(null),
+701:     listRef = useRef<HTMLDivElement>(null),
+702:     importRef = useRef<HTMLInputElement>(null),
+703:     captureFileRef = useRef<HTMLInputElement>(null),
+704:     captureStore = useRef<CaptureDraftStore | null>(null),
+705:     captureVisible = useRef(false),
+706:     captureOpening = useRef(false),
+707:     captureDraftWrites = useRef<Promise<void>>(Promise.resolve()),
+708:     savedCaptureFiles = useRef<File[] | null>(null),
+709:     panelTrigger = useRef<HTMLElement | null>(null),
+710:     panelClose = useRef<HTMLButtonElement>(null),
+711:     pendingTitle = useRef<{
+712:       id: string;
+713:       value: string;
+714:       timer: ReturnType<typeof setTimeout>;
+715:     } | null>(null),
+716:     searchRun = useRef(0),
+717:     openRun = useRef(0),
+718:     navigationRun = useRef(0),
+719:     keyAction = useRef<any>({});
+720:   const readingCaptureRef = useRef<(() => void) | null>(null);
+721:   const htmlFlushRef = useRef<(() => Promise<void>) | null>(null);
+722:   const secondaryFlushRef = useRef<(() => Promise<void>) | null>(null);
+723:   const paneFlushes = useRef(new Map<string, { current: (() => Promise<void>) | null }>());
+724:   const paneTransitions = useRef(new Map<string, number>());
+725:   function paneFlush(key: string) {
+726:     if (!paneFlushes.current.has(key)) paneFlushes.current.set(key, { current: null });
+727:     return paneFlushes.current.get(key)!;
+728:   }
+729:   function beginPaneTransition(key: string) {
+730:     const request = (paneTransitions.current.get(key) || 0) + 1;
+731:     paneTransitions.current.set(key, request);
+732:     return () => paneTransitions.current.get(key) === request;
+733:   }
+734:   async function flushEditors() {
+735:     await htmlFlushRef.current?.(); await secondaryFlushRef.current?.();
+736:     await Promise.all(editorPanes.map(pane => paneFlushes.current.get(pane.key)?.current?.()));
+737:   }
+738:   const secondaryOpening = useRef(0);
+739:   function beginSecondaryTransition() {
+740:     const request = ++secondaryOpening.current;
+741:     return () => request === secondaryOpening.current;
+742:   }
+743:   async function openSecondary(next: SecondaryState) {
+744:     const current = beginSecondaryTransition();
+745:     try {
+746:       const target = next.block ? await resolveBlockTarget(next.id, next.block) : { noteId: next.id, blockId: next.block };
+747:       if (!current()) return;
+748:       next = { ...next, id: target.noteId, block: target.blockId };
+749:       if (next.mode === "split") {
+750:         if (wideWorkspace || !mobileDetail || !active || deferredNote.current) {
+751:           await openNote(activeId.current || deferredNote.current?.id || next.id);
+752:           if (!current()) return;
+753:         }
+
+853:   const listTotal = localRows?.length ?? total;
+854:   const listMatchesQuery = displayedQuery === listQuery || localRows !== null;
+855:   const pageRequest = useRef<AbortController | null>(null),
+856:     filterRef = useRef({ scope, notebookId, tag, query, listQuery });
+857:   filterRef.current = { scope, notebookId, tag, query, listQuery };
+858:   function rememberCatalog(scope: "all" | "trash", rows: Note[], total: number) {
+859:     catalogs.current[scope] = rows.length === total && (scope === "trash" || !hasNotionLibrary.current)
+860:       ? new Map(rows.map((note) => [note.id, note]))
+861:       : null;
+862:   }
+863:   function rememberBootstrap(data: Bootstrap) {
+864:     localStorage.setItem("kanso-auth-method", data.authMethod || "token");
+865:     const local = localNotes().filter((note) => !data.notes.some((item) => item.id === note.id));
+866:     data.notes = [...local, ...data.notes];
+867:     if (local.length && data.counts) data.counts = { ...data.counts, all: (data.counts.all || 0) + local.filter((note) => !note.trashed).length };
+868:     hasNotionLibrary.current = data.notebooks.some((book) => book.notionRoot);
+869:     const states = new Map<string, { updatedAt: string; state: string }>();
+870:     data.notes = data.notes.map((note) => {
+871:       if (!note.yjs_state) return note;
+872:       const { yjs_state, ...summary } = note;
+873:       states.set(note.id, { updatedAt: note.updated_at, state: yjs_state });
+874:       return summary;
+875:     });
+876:     bootstrapStates.current = states;
+877:     rememberCatalog("all", data.notes, data.counts?.all);
+878:     rememberCatalog("trash", [], data.counts?.trash);
+879:   }
+880:   function rememberMetadata(note: Note) {
+881:     const { content, yjs_state, ...summary } = note;
+882:     catalogs.current[note.trashed ? "all" : "trash"]?.delete(note.id);
+883:     catalogs.current[note.trashed ? "trash" : "all"]?.set(note.id, summary);
+884:   }
+885:   function showServerNote(note: Note, previous: Note | null) {
+886:     const draft = failedSaves.current.get(note.id);
+887:     return { ...note, ...draft, ...(pendingTitle.current?.id === note.id && previous?.id === note.id ? { title: previous.title } : {}) };
+888:   }
+889:   function syncSummaries(rows: Note[]) {
+890:     return rows.map((row) => {
+891:       const cached = cache.current.get(row.id);
+892:       const known = activeId.current === row.id ? activeMetadata.current : cached;
+893:       const note = { ...(known && known.updated_at > row.updated_at ? withNoteMetadata(row, known) : row), ...failedSaves.current.get(row.id) };
+894:       if (cached) cache.current.set(note.id, withNoteMetadata(cached, note));
+895:       tabs.updateNote(note);
+896:       rememberMetadata(note);
+897:       if (activeId.current === note.id) {
+898:         activeMetadata.current = note;
+899:         setActive((old) => old?.id === note.id ? showServerNote(withNoteMetadata(old, note), old) : old);
+900:       }
+901:       return note;
+902:     });
+903:   }
+904:   function acceptDetail(note: Note, atRequest?: Note | null) {
+905:     if (note.yjs_state) detailRevisions.current.set(note.id, note.updated_at);
+906:     const current = activeId.current === note.id ? activeMetadata.current : cache.current.get(note.id);
+907:     if (current && (current.updated_at > note.updated_at || (atRequest !== undefined && current !== atRequest))) {
+908:       note = withNoteMetadata(note, current);
+909:     }
+910:     cacheNote(note);
+911:     rememberMetadata(note);
+912:     tabs.updateNote(note);
+913:     if (activeId.current === note.id) {
+914:       activeMetadata.current = note;
+915:       setActive((old) => showServerNote(note, old));
+916:     }
+917:     return note;
+918:   }
+919:   function rememberResult(rows: Note[], total: number) {
+920:     const { scope, query } = filterRef.current;
+921:     if (!query && (scope === "all" || scope === "trash")) rememberCatalog(scope, rows, total);
+922:   }
+923:   async function signIn() {
+924:     if (authMethod === "google") { location.assign("/auth/login"); return; }
+925:     setAuthBusy(true);
+926:     setError("");
+927:     try {
+928:       await api("/auth", {
+929:         method: "POST",
+930:         body: JSON.stringify({ token: accessCode }),
+931:       });
+932:       await setSessionLocked(false);
+933:       location.reload();
+934:     } catch (e: any) {
+935:       setError(e.message);
+936:     } finally {
+937:       setAuthBusy(false);
+938:     }
+939:   }
+940:   async function signOut() {
+941:     setRequiresAuth(true);
+942:     setError("");
+943:     await setSessionLocked(true);
+944:     try {
+945:       await pauseCollab();
+946:       if (authMethod === "google") {
+947:         const response = await fetch("/auth/logout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+948:         if (!response.ok) throw new Error("登出未完成，請再試一次");
+949:         const result = await response.json();
+
+995:     if (loadedCount > Number(params.get("limit"))) params.set("limit", String(loadedCount));
+996:     const run = ++searchRun.current;
+997:     listRequest.current?.abort();
+998:     pageRequest.current?.abort();
+999:     pageRequest.current = null;
+1000:     setPageLoading(false);
+1001:     const request = new AbortController();
+1002:     listRequest.current = request;
+1003:     setListError(null);
+1004:     try {
+1005:       const r = await api<{ notes: Note[]; total: number }>("/notes?" + params, { signal: request.signal });
+1006:       if (request.signal.aborted || run !== searchRun.current || filterRef.current.listQuery !== listQuery) return;
+1007:       const local = localNotes().filter((note) => matchesCategory(note, filterRef.current)
+1008:         && (!filterRef.current.query || (note.title + " " + note.excerpt).toLocaleLowerCase().includes(filterRef.current.query.toLocaleLowerCase()))
+1009:         && !r.notes.some((item) => item.id === note.id));
+1010:       const rows = syncSummaries([...local, ...r.notes]);
+1011:       r.total += local.length;
+1012:       rememberResult(rows, r.total);
+1013:       const list = listRef.current;
+1014:       if (loadedCount && list?.scrollTop) {
+1015:         const row = Array.from(list.querySelectorAll<HTMLElement>(".note-row")).find(
+1016:           (item) => item.offsetTop <= list.scrollTop && item.offsetTop + item.offsetHeight > list.scrollTop,
+1017:         );
+1018:         const id = row?.querySelector<HTMLElement>(".note-open")?.dataset.noteId;
+1019:         if (row && id) scrollAnchor.current = { id, top: list.scrollTop, inset: list.scrollTop - row.offsetTop };
+1020:       }
+1021:       setNotes(rows);
+1022:       setTotal(r.total);
+1023:       setDisplayedQuery(listQuery);
+1024:     } catch (e) {
+1025:       if (!request.signal.aborted && run === searchRun.current && filterRef.current.listQuery === listQuery) {
+1026:         const reason = e as { status?: number; message?: string };
+1027:         if (reason.status === 401) report(e);
+1028:         else if (!navigator.onLine) {
+1029:           const known = new Map([...currentNotes.current, ...localNotes()].map((note) => [note.id, note]));
+1030:           const rows = syncSummaries([...known.values()].filter((note) => matchesCategory(note, filterRef.current)
+1031:             && (!filterRef.current.query || (note.title + " " + note.excerpt).toLocaleLowerCase().includes(filterRef.current.query.toLocaleLowerCase()))));
+1032:           setNotes(rows);
+1033:           setTotal(rows.length);
+1034:           setDisplayedQuery(listQuery);
+1035:         } else setListError({ query: listQuery, message: reason.message || String(e) });
+1036:       }
+1037:     }
+1038:   }, [listQuery]);
+1039:   async function loadMore() {
+1040:     if (displayedQuery !== listQuery || scope === "recent" || pageRequest.current || notes.length >= total)
+1041:       return;
+1042:     const request = new AbortController();
+1043:     pageRequest.current = request;
+1044:     setPageLoading(true);
+1045:     setListError(null);
+1046:     const run = searchRun.current;
+1047:     const params = new URLSearchParams(listQuery);
+1048:     const pendingIds = new Set(localNotes().map((note) => note.id));
+1049:     params.set("offset", String(notes.filter((note) => !pendingIds.has(note.id)).length));
+1050:     try {
+1051:       const r = await api<{ notes: Note[]; total: number }>("/notes?" + params, { signal: request.signal });
+1052:       if (!request.signal.aborted && run === searchRun.current && filterRef.current.listQuery === listQuery) {
+1053:         const page = currentNotes.current;
+1054:         const loaded = new Set(page.map((item) => item.id));
+1055:         const combined = [...page, ...syncSummaries(r.notes).filter((item) => !loaded.has(item.id))];
+1056:         const pending = new Set(localNotes().map((note) => note.id));
+1057:         const count = r.total + combined.filter((note) => pending.has(note.id)).length;
+1058:         rememberResult(combined, count);
+1059:         setNotes(combined);
+1060:         setTotal(count);
+1061:       }
+1062:     } catch (e) {
+1063:       if (!request.signal.aborted && run === searchRun.current && filterRef.current.listQuery === listQuery) {
+1064:         const reason = e as { status?: number; message?: string };
+1065:         if (reason.status === 401) report(e);
+1066:         else setListError({ query: listQuery, message: reason.message || String(e), more: true });
+1067:       }
+1068:     } finally {
+1069:       if (pageRequest.current === request) {
+1070:         pageRequest.current = null;
+1071:         setPageLoading(false);
+1072:       }
+1073:     }
+1074:   }
+1075:   function showCommands(beside = false) {
+1076:     setMobileNav(false);
+1077:     setNewMenu(false);
+1078:     setCommandNewTab(beside);
+1079:     setCommand(true);
+1080:   }
+1081:   function updateGraphRange(range: GraphRange, mode: OpenMode = "current", entry = false) {
+1082:     navigationRun.current++;
+1083:     const root = range.depth ? range.root || activeId.current : undefined;
+1084:     const depth = root ? range.depth : 0;
+1085:     setGraphLocation(previous => ({ root, depth, entry: previous.entry + Number(entry) }));
+1086:     const params = new URLSearchParams({ view: "graph" });
+1087:     if (activeId.current) params.set("note", activeId.current);
+1088:     if (depth && root) { params.set("root", root); params.set("depth", String(depth)); }
+1089:     tabs.address("/?" + params, mode);
+1090:   }
+1091:   async function showKnowledgeDesk(mode: OpenMode = "current") {
+1092:     readingCaptureRef.current?.();
+1093:     const navigation = ++navigationRun.current;
+1094:     await flushEditors();
+1095:     if (navigation !== navigationRun.current) return;
+1096:     await flushTitle();
+1097:     if (navigation !== navigationRun.current) return;
+1098:     setKnowledgeDesk(true);
+1099:     setGraph(false);
+1100:     setCourseLibrary(false);
+1101:     setTasksView(false);
+1102:     setWideListShown(false);
+1103:     setPanel("");
+1104:     setFocusMode(false);
+1105:     setMobileDetail(true);
+1106:     setMobileNav(false);
+1107:     tabs.address("/?view=home", mode);
+1108:   }
+1109:   async function showGraph(mode: OpenMode = "current", range: GraphRange = { depth: 0 }, noteId = activeId.current) {
+1110:     readingCaptureRef.current?.();
+1111:     const navigation = ++navigationRun.current;
+1112:     await flushEditors();
+1113:     if (navigation !== navigationRun.current) return;
+1114:     await flushTitle();
+1115:     if (navigation !== navigationRun.current) return;
+1116:     if (noteId && noteId !== activeId.current) {
+1117:       activeId.current = noteId;
+1118:       const tab = tabs.tabs.find(item => item.id === noteId) || tabs.recent.find(item => item.id === noteId);
+1119:       const known = localNote(noteId) || cache.current.get(noteId) || allNotes.find(note => note.id === noteId)
+1120:         || (tab ? noteFromTab(tab) : undefined);
+1121:       deferredNote.current = { id: noteId, summary: known };
+1122:       activeMetadata.current = known || null;
+1123:       setActive(known || noteFromTab({ id: noteId, title: "未命名", kind: "document", notebook_id: "" }));
+1124:     }
+1125:     setKnowledgeDesk(false);
+1126:     setCourseLibrary(false);
+1127:     setTasksView(false);
+1128:     setWideListShown(false);
+1129:     setGraph(true);
+1130:     setPanel("");
+1131:     setMobileDetail(true);
+1132:     setMobileNav(false);
+1133:     updateGraphRange(range, mode, true);
+1134:   }
+1135:   async function showCourseLibrary(mode: OpenMode = "current") {
+1136:     readingCaptureRef.current?.();
+1137:     const navigation = ++navigationRun.current;
+1138:     await flushEditors();
+1139:     if (navigation !== navigationRun.current) return;
+1140:     await flushTitle();
+1141:     if (navigation !== navigationRun.current) return;
+1142:     setKnowledgeDesk(false);
+1143:     setGraph(false);
+1144:     setCourseLibraryMounted(true);
+1145:     setCourseLibrary(true);
+1146:     setTasksView(false);
+1147:     setWideListShown(false);
+1148:     setPanel("");
+1149:     setFocusMode(false);
+1150:     setMobileDetail(true);
+1151:     setMobileNav(false);
+1152:     const params = new URLSearchParams({ view: "course" });
+1153:     if (activeId.current) params.set("note", activeId.current);
+1154:     tabs.address("/?" + params, mode);
+1155:   }
+1156:   async function showTasks(mode: OpenMode = "current") {
+1157:     readingCaptureRef.current?.();
+1158:     const navigation = ++navigationRun.current;
+1159:     await flushEditors();
+1160:     if (navigation !== navigationRun.current) return;
+1161:     await flushTitle();
+1162:     if (navigation !== navigationRun.current) return;
+1163:     setGraph(false);
+1164:     setKnowledgeDesk(false);
+1165:     setCourseLibrary(false);
+1166:     setTasksView(true);
+1167:     setWideListShown(false);
+1168:     setPanel("");
+1169:     setFocusMode(false);
+1170:     setMobileDetail(true);
+1171:     setMobileNav(false);
+1172:     const params = new URLSearchParams({ view: "tasks" });
+1173:     if (activeId.current) params.set("note", activeId.current);
+1174:     tabs.address("/?" + params, mode);
+1175:   }
+1176:   useEffect(() => {
+1177:     const open = (event: Event) => {
+1178:       sessionStorage.setItem("kanso:planned-task", JSON.stringify((event as CustomEvent).detail || {}));
+1179:       void keyAction.current.tasks();
+1180:     };
+1181:     window.addEventListener("kanso:plan-task", open);
+1182:     return () => window.removeEventListener("kanso:plan-task", open);
+1183:   }, []);
+1184:   function closeCourseLibrary() {
+1185:     setCourseLibrary(false);
+1186:     setTasksView(false);
+1187:     if (activeId.current) void openNote(activeId.current, undefined, "replace");
+1188:     else {
+1189:       setMobileDetail(false);
+1190:       tabs.address("/", "replace");
+1191:     }
+1192:   }
+1193:   async function showNoteList(mode: OpenMode = "current", noteId = deferredNote.current?.id || activeId.current, destination = { scope, id: listId }) {
+1194:     readingCaptureRef.current?.();
+1195:     const navigation = ++navigationRun.current;
+1196:     await flushEditors();
+1197:     if (navigation !== navigationRun.current) return;
+1198:     setBrowseOnly(!noteId);
+1199:     if(!noteId){setPanel("");setDetailError(null);setOpening(false);detailRequest.current?.abort();}
+1200:     setKnowledgeDesk(false);
+1201:     setCourseLibrary(false);
+1202:     setTasksView(false);
+1203:     setGraph(false);
+1204:     setDeskReading(false);
+1205:     setMobileDetail(false);
+1206:     setFocusMode(false);
+1207:     const params = new URLSearchParams({ view: "list", scope: destination.scope });
+1208:     if (destination.id) params.set("id", destination.id);
+1209:     if (noteId) params.set("note", noteId);
+1210:     tabs.address("/?" + params, mode);
+1211:   }
+1212:   function closeTab(id: string) {
+1213:     const next = tabs.close(id);
+1214:     if (next) void openNote(next, undefined, "replace");
+1215:   }
+1216:   async function flushTitle() {
+1217:     const edit = pendingTitle.current;
+1218:     if (!edit) return;
+1219:     clearTimeout(edit.timer);
+1220:     pendingTitle.current = null;
+1221:     setTitlePending(false);
+1222:     await patchNote(edit.id, { title: edit.value.trim() || "未命名" });
+1223:   }
+1224:   const navigationIntent = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+1225:   function warmPage(id: string) {
+1226:     clearTimeout(navigationIntent.current);
+1227:     id = expenseTargetFromId(id)?.databaseId || id;
+1228:     if (id === activeId.current || cache.current.has(id)) return;
+1229:     const summary=allNotesById.get(id)||booksByPage.get(id)?.page;
+1230:     if(summary)preloadNoteEditor(summary as Note);
+1231:     navigationIntent.current = setTimeout(() => prefetchOpening(id), 60);
+1232:   }
+1233:   const currentOpenNote = useRef(openNote);
+1234:   currentOpenNote.current = openNote;
+1235:   const openEditorNote = useCallback((id: string, block?: string) => currentOpenNote.current(id, block), []);
+1236:   useEffect(() => {
+1237:     const open = (event: Event) => {
+1238:       const target = (event as CustomEvent<{ databaseId: string; rowId?: string; properties?: Record<string, unknown> }>).detail;
+1239:       if (!target?.databaseId) return;
+1240:       event.preventDefault();
+1241:       void currentOpenNote.current(target.databaseId, undefined, "current", undefined, false, undefined, target.rowId || "new", target.properties);
+1242:     };
+1243:     window.addEventListener("kanso:open-expense", open);
+1244:     return () => window.removeEventListener("kanso:open-expense", open);
+1245:   }, []);
+1246:   function changeExpenseAddress(noteId: string, rowId?: string) {
+1247:     const params = new URLSearchParams(location.search);
+1248:     if (params.get("note") !== noteId || activeId.current !== noteId) return;
+1249:     if (rowId) params.set("expense", rowId);
+1250:     else params.delete("expense");
+1251:     tabs.address(location.pathname + "?" + params + location.hash, "replace");
+1252:   }
+1253:   function changeExpenseViewAddress(noteId: string, view: string, filters?: { period?: string; category?: string; month?: string; query?: string; missingOnly?: boolean }) {
+1254:     const params = new URLSearchParams(location.search);
+1255:     if (params.get("note") !== noteId || activeId.current !== noteId) return;
+1256:     if (view === "overview") params.delete("expenseView");
+1257:     else params.set("expenseView", view);
+1258:     for (const [key, value] of Object.entries({
+1259:       expensePeriod: filters?.period, expenseCategory: filters?.category, expenseMonth: filters?.month,
+1260:       expenseQuery: filters?.query, expenseMissing: filters?.missingOnly ? "1" : "",
+1261:     })) {
+1262:       if (value) params.set(key, value); else params.delete(key);
+1263:     }
+1264:     tabs.address(location.pathname + "?" + params + location.hash, "replace");
+1265:   }
+1266:   async function openNote(
+1267:     id: string,
+1268:     block?: string,
+1269:     mode: OpenMode = "current",
+1270:     initialSummary?: Note,
+1271:     retry = false,
+1272:     viewId?: string,
+1273:     expenseId?: string,
+1274:     expenseProperties?: Record<string, unknown>,
+1275:   ) {
+1276:     if (!id) return;
+1277:     const keepList = !compact && (mode === "initial" ? !listHidden : !wideWorkspace && !effectiveListHidden);
+1278:     const expenseTarget = initialSummary?.expenseTarget || expenseTargetFromId(id);
+1279:     if (expenseTarget) { id = expenseTarget.databaseId; expenseId = expenseTarget.rowId; initialSummary = undefined; }
+1280:     const route = new URLSearchParams(location.search);
+1281:     if (!expenseId && (mode === "initial" || mode === "history" || retry) && route.get("note") === id) expenseId = route.get("expense") || undefined;
+1282:     setExpenseRequest({ databaseId: id, rowId: expenseId || "", properties: expenseProperties });
+1283:     setBrowseOnly(false);
+1284:     clearTimeout(navigationIntent.current);
+1285:     const navigation = ++navigationRun.current;
+1286:     if (block) {
+1287:       const target = await resolveBlockTarget(id, block);
+1288:       if (navigation !== navigationRun.current) return;
+1289:       if (target.noteId !== id) { id = target.noteId; initialSummary = undefined; }
+1290:       block = target.blockId;
+1291:     }
+1292:     const deferred = deferredNote.current?.id === id;
+1293:     const changed = activeId.current !== id;
+1294:     if (changed) {
+1295:       readingCaptureRef.current?.();
+1296:       // Fetch the destination alongside the previous editor's local flush.
+1297:       // Hover/focus already starts the same cancellable request.
+1298:       if (!block && !cache.current.has(id) && !localNote(id)) prefetchOpening(id);
+1299:       const known = initialSummary || allNotesById.get(id) || booksByPage.get(id)?.page;
+1300:       if (known) preloadNoteEditor(known as Note);
+1301:       await flushEditors();
+1302:       if (navigation !== navigationRun.current) return;
+1303:       // Title edits are already persisted locally. Do not put the network save on the navigation path.
+1304:       void flushTitle().catch(report);
+1305:       setOutline([]);
+1306:       setCourseNotes(false);
+1307:     } else if (block === "course-resume" || block?.startsWith("course-text:") || block?.startsWith("course-annotation:")) {
+1308:       await flushEditors();
+1309:       if (navigation !== navigationRun.current) return;
+1310:       setCourseNotes(false);
+1311:     }
+1312:     deferredNote.current = null;
+1313:     activeId.current = id;
+1314:     const old = localNote(id) || cache.current.get(id);
+1315:     const priorTab = tabs.recent.find((n) => n.id === id) || tabs.tabs.find((n) => n.id === id);
+1316:     const summary = initialSummary || catalogs.current.all?.get(id) || catalogs.current.trash?.get(id)
+1317:       || allNotesById.get(id) || (priorTab?.notebook_id ? noteFromTab(priorTab) : undefined);
+1318:     const available = old && summary ? withNoteMetadata(old, summary) : old || summary;
+1319:     const embedded = bootstrapStates.current.get(id);
+1320:     const meta = available && embedded && !available.yjs_state && embedded.updatedAt === available.updated_at
+1321:       ? { ...available, yjs_state: embedded.state }
+1322:       : available;
+1323:     if (changed) activeMetadata.current = meta || null;
+1324:     if (meta) {
+1325:       preloadNoteEditor(meta);
+1326: 
+1327:     }
+1328:     tabs.visit(
+1329:       meta || { id, title: "未命名", kind: "document", notebook_id: "" },
+1330:       mode,
+1331:     );
+1332:     const params = new URLSearchParams({ note: id });
+1333:     const previousAddress = new URLSearchParams(location.search);
+1334:     if (previousAddress.get("view") === "home" || (mode === "initial" || mode === "history") && history.state?.fromDesk) setDeskReading(true);
+1335:     const selectedView = viewId || (previousAddress.get("note") === id ? previousAddress.get("dbView") : "");
+1336:     if ((mode === "initial" || mode === "history" || retry) && previousAddress.get("note") === id) {
+1337:       for (const key of ["expenseView", "expensePeriod", "expenseCategory", "expenseMonth", "expenseQuery", "expenseMissing"]) {
+1338:         const value = previousAddress.get(key);
+1339:         if (value) params.set(key, value);
+1340:       }
+1341:     }
+1342:     if (selectedView) params.set("dbView", selectedView);
+1343:     if (block) params.set("block", block);
+1344:     if (expenseId) params.set("expense", expenseId);
+1345:     const restoringList = (mode === "initial" || mode === "history" || retry) && previousAddress.get("view") === "list";
+1346:     if (keepList) setDeskReading(false);
+1347:     const materialSource = meta?.source || meta?.content?.source;
+1348:     if ((meta?.kind === "canvas" || meta?.kind === "document"
+1349:       || materialSource?.provider === "coursehub" && materialSource.file) && !restoringList && !keepList) setDeskReading(true);
+1350:     tabs.address(restoringList ? location.pathname + location.search : "/?" + params, mode);
+1351:     setKnowledgeDesk(false);
+1352:     setGraph(false);
+1353:     setCourseLibrary(false);
+1354:     setTasksView(false);
+1355:     setMobileDetail(!restoringList);
+1356:     setMobileNav(false);
+1357:     setNewMenu(false);
+1358:     setPanel(previous => ["links", "graph"].includes(previous) ? previous : "");
+1359:     // Reloading this workspace keeps its selected pane; a different note link opens the primary pane.
+1360:     if (mode !== "initial" || id !== localStorage.getItem("kanso-active-note")) setMobilePane("primary");
+1361:     setVersion(null);
+1362:     setJump(block ? { id, block } : null);
+1363:     setLocalPreference("kanso-active-note", id);
+1364:     if (!changed && active?.id === id && !deferred && !retry && !detailError) return;
+1365:     setDetailError(null);
+1366:     const run = ++openRun.current;
+1367:     detailRequest.current?.abort();
+1368:     const request = new AbortController();
+1369:     detailRequest.current = request;
+1370:     if (changed || retry) setActive(meta ? showServerNote(meta, null) : null);
+1371:     const atRequest = activeMetadata.current;
+1372:     if (localNote(id)) {
+1373:       acceptDetail(localNote(id)!);
+1374:       setOpening(false);
+1375:       return;
+1376:     }
+1377:     setOpening(!old);
+1378:     const completeSnapshot = expectCollabSnapshot(id);
+1379:     if (!old && meta && !meta.trashed) {
+1380:       const localSession = getCollab(id, meta.yjs_state);
+1381:       if (meta.yjs_state) localSession.applySnapshot(meta.yjs_state);
+1382:       void (async () => {
+1383:         // Only an existing local/bootstrap snapshot can bypass HTTP. A fresh
+1384:         // WebSocket snapshot has no page metadata or embedded database bundle.
+1385:         const cached = !!meta.yjs_state || localSession.initialized || await localSession.cachedReady;
+1386:         if (!cached || request.signal.aborted || run !== openRun.current) return;
+1387:         await Promise.all([localSession.ready, editorModules[meta.kind]()]);
+1388:         if (!request.signal.aborted && run === openRun.current) setOpening(false);
+
+1454:       if (!request.signal.aborted && run === openRun.current) {
+1455:         if (!old && (!summary || e.status)) {
+1456:           setActive(null);
+1457:           setDetailError({ id, block, summary, message: e.message || "無法開啟筆記" });
+1458:         }
+1459:         if (e.status === 401 || old && navigator.onLine) report(e);
+1460:       }
+1461:     } finally {
+1462:       completeSnapshot();
+1463:       if (run === openRun.current) setOpening(false);
+1464:     }
+1465:   }
+1466:   async function addLocalNote(note: LocalNote, mode: OpenMode = "current", syncBeforeOpen = false) {
+1467:     try { rememberLocalNote(note); }
+1468:     catch (error) {
+1469:       if (!navigator.onLine) throw new Error("裝置無法儲存筆記，請在連線後重試。", { cause: error });
+1470:       note = await api<Note>("/notes", { method: "POST", body: JSON.stringify(note) });
+1471:     }
+1472:     cacheNote(note);
+1473:     rememberMetadata(note);
+1474:     setBoot((previous) => previous ? { ...previous, notes: [note, ...previous.notes] } : previous);
+1475:     if (matchesCategory(note, filterRef.current)) {
+1476:       setNotes((previous) => [note, ...previous.filter((item) => item.id !== note.id)]);
+1477:       setTotal((value) => value + 1);
+1478:     }
+1479:     setMobileNav(false);
+1480:     setNewMenu(false);
+1481:     setHeaderCollapsed(false);
+1482:     setQuery("");
+1483:     if (syncBeforeOpen) await syncLocalNotes();
+1484:     await openNote(note.id, undefined, mode);
+1485:     if (!syncBeforeOpen) void syncLocalNotes();
+1486:   }
+1487:   async function createNote(
+1488:     kind: NoteKind = defaultCreateKind,
+1489:     title = "未命名",
+1490:     content?: any,
+1491:     mode: OpenMode = "current",
+1492:     graphLink?: GraphNoteLink,
+1493:     destination = createDestination,
+1494:   ) {
+1495:     try {
+1496:       if(kind === "database" && !content) {
+1497:         const parentPageId = booksById.get(destination)?.page?.id;
+1498:         setNewMenu(false);setDatabaseCreate({parentPageId,notebookId:parentPageId ? (allNotes.find(n=>n.id===parentPageId)?.notebook_id||defaultNotebook) : destination});
+1499:         return undefined;
+1500:       }
+1501:       const parent = booksById.get(destination)?.page;
+1502:       if (kind === "document" && parent?.kind === "database") { await createDatabasePage(parent.id); return; }
+1503:       const physicalBook = parent ? (allNotes.find(item => item.id === parent.id)?.notebook_id || defaultNotebook) : destination;
+1504:       const n = newLocalNote(kind, title, physicalBook, content);
+1505:       if (kind === "html") sessionStorage.setItem(`kanso:html:${n.id}`, JSON.stringify({ mode: "preview", editing: true }));
+1506:       if (parent) { n.parentPageId = parent.id; n.attachToParent = true; }
+1507:       if (!knowledgeDesk && scope === "favorites") n.favorite = true;
+1508:       if (!knowledgeDesk && scope === "tag") n.tags = [tag];
+1509:       if (graphLink) n.graphLink = { id: uuidv4(), source: graphLink.sourceId, type: graphLink.type || "related" };
+1510:       await addLocalNote(n, mode, Boolean(graphLink));
+1511:       if (title === "未命名")
+1512:         requestAnimationFrame(() =>
+1513:           document.querySelector<HTMLTextAreaElement>(".document-title")?.select(),
+1514:         );
+1515:       return n;
+1516:     } catch (e) {
+1517:       report(e);
+1518:       return undefined;
+1519:     }
+1520:   }
+1521:   async function reorderListNote(itemId:string,targetId:string,placement:"before"|"after") {
+1522:     if(itemId===targetId || query.trim() || scope==="recent" || scope==="trash")return;
+1523:     try {
+1524:       const result=await api<{settings:Record<string,any>;order:string[]}>("/note-list/order",{method:"POST",body:JSON.stringify({itemId,targetId,placement,query:Object.fromEntries(new URLSearchParams(listQuery))})});
+1525:       const rank=new Map(result.order.map((id,index)=>[id,index]));
+1526:       setNotes(previous=>[...previous].sort((a,b)=>(rank.get(a.id)??-1)-(rank.get(b.id)??-1)));
+1527:       setBoot(previous=>previous?{...previous,settings:result.settings}:previous);
+1528:       rememberListSort("manual");
+1529:       if(sort==="manual")await loadList(currentNotes.current.length);
+1530:     } catch(reason){report(reason);}
+1531:   }
+1532:   function touchListDrag(event: React.PointerEvent<HTMLButtonElement>, itemId:string) {
+1533:     if (event.pointerType==="mouse" || selecting || query.trim() || scope==="recent" || scope==="trash") return;
+1534:     event.preventDefault(); event.stopPropagation();
+1535:     const handle=event.currentTarget;
+1536:     handle.setPointerCapture(event.pointerId); setListDragging(itemId);
+1537:     let pending:{id:string;placement:"before"|"after"}|null=null;
+1538:     const update=(pointer:PointerEvent)=>{
+1539:       const list=listRef.current;if(!list)return;
+1540:       const bounds=list.getBoundingClientRect();
+1541:       if(pointer.clientY<bounds.top+36)list.scrollTop-=18;
+1542:       else if(pointer.clientY>bounds.bottom-36)list.scrollTop+=18;
+1543:       const target=document.elementFromPoint(pointer.clientX,pointer.clientY)?.closest<HTMLElement>("[data-list-note-id]");
+1544:       if(!target || !list.contains(target) || target.dataset.listNoteId===itemId){pending=null;setListDrop(null);return;}
+1545:       const box=target.getBoundingClientRect();
+1546:       pending={id:target.dataset.listNoteId!,placement:pointer.clientY<box.top+box.height/2?"before":"after"};setListDrop(pending);
+1547:     };
+1548:     const finish=(pointer?:PointerEvent)=>{
+1549:       if(pointer)update(pointer);
+1550:       handle.removeEventListener("pointermove",update);handle.removeEventListener("pointerup",finish);handle.removeEventListener("pointercancel",cancel);
+1551:       const target=pending;setListDrop(null);setListDragging("");
+1552:       if(target)void reorderListNote(itemId,target.id,target.placement);
+1553:     };
+1554:     const cancel=()=>{pending=null;finish();};
+1555:     handle.addEventListener("pointermove",update);handle.addEventListener("pointerup",finish);handle.addEventListener("pointercancel",cancel);
+1556:   }
+1557:   async function createChildPage(parentId: string) {
+1558:     try {
+1559:       await htmlFlushRef.current?.(); void flushTitle().catch(report);
+1560:       const parent = localNote(parentId) || cache.current.get(parentId) || allNotes.find(item=>item.id===parentId) || await api<Note>("/notes/" + parentId);
+1561:       if (parent.kind === "database") { await createDatabasePage(parent.id); return; }
+1562:       const n = newLocalNote("document", "未命名", parent.notebook_id);
+1563:       n.parentPageId = parentId; n.attachToParent = true;
+1564:       await addLocalNote(n);
+1565:       requestAnimationFrame(() => document.querySelector<HTMLTextAreaElement>(".document-title")?.select());
+1566:     } catch (reason) { report(reason); }
+1567:   }
+1568:   async function createDatabasePage(databaseId: string) {
+1569:     try {
+1570:       await htmlFlushRef.current?.(); void flushTitle().catch(report);
+1571:       const result = await api<{note: Note; row: {noteId: string}}>("/notes/" + encodeURIComponent(databaseId) + "/database-rows", {method:"POST",body:JSON.stringify({properties:{}})});
+1572:       window.dispatchEvent(new Event("kanso:refresh"));
+1573:       await openNote(result.note.id, undefined, "current", result.note);
+1574:       requestAnimationFrame(()=>document.querySelector<HTMLTextAreaElement>(".document-title")?.select());
+1575:     } catch(reason) { report(reason); }
+1576:   }
+1577:   async function syncLocalNotes() {
+1578:     if (!navigator.onLine) return;
+1579:     if (localNoteWrites.current) return localNoteWrites.current;
+1580:     const work = (async () => {
+1581:       const attempted = new Set<string>();
+1582:       let next: LocalNote | undefined;
+1583:       const nextPendingNote = () => {
+1584:         const pending = localNotes();
+1585:         const available = pending.filter(note => !attempted.has(note.id));
+1586:         return available.find(note => (!note.graphLink || !pending.some(source => source.id === note.graphLink!.source)) && (!note.parentPageId || !pending.some(parent => parent.id === note.parentPageId)))
+1587:           || available[0];
+1588:       };
+1589:       while (navigator.onLine && (next = nextPendingNote())) {
+1590:         const id = next.id;
+1591:         attempted.add(id);
+1592:         try {
+1593:           const snapshot = await localNoteSnapshot(id);
+1594:           const note = localNote(id);
+1595:           if (!note) { connectCreatedNote(id); continue; }
+1596:           const result = await api<Note>("/notes", {
+1597:             method: "POST",
+1598:             body: JSON.stringify({ ...note, ...failedSaves.current.get(id), yjs_state: snapshot }),
+1599:           });
+1600:           forgetLocalNote(id);
+1601:           connectCreatedNote(id);
+1602:           failedMetadataIds.current.delete(id);
+1603:           setFailedSaveCount(failedMetadataIds.current.size);
+1604:           acceptDetail(result);
+1605:         } catch (e: any) {
+1606:           if (navigator.onLine) {
+1607:             failedMetadataIds.current.add(id);
+1608:             setFailedSaveCount(failedMetadataIds.current.size);
+1609:             report(e);
+1610:           }
+1611:         }
+1612:       }
+1613:     })();
+1614:     localNoteWrites.current = work;
+1615:     try { await work; }
+1616:     finally { if (localNoteWrites.current === work) localNoteWrites.current = null; }
+1617:   }
+1618:   async function retryFailedSaves() {
+1619:     await flushTitle();
+1620:     await syncLocalNotes();
+1621:     await Promise.all([...metadataWrites.current.values()]);
+1622:     if (navigator.onLine)
+1623:       await Promise.all([...failedSaves.current].filter(([id]) => !localNote(id)).map(([id, patch]) => patchNote(id, patch)));
+1624:     if (!failedSaves.current.size && !localNotes().length) setError("");
+1625:   }
+1626:   function readMetadataDrafts() {
+1627:     try { return new Map<string, Partial<Note>>(JSON.parse(localStorage.getItem("kanso-unsaved-metadata") || "[]")); }
+1628:     catch { return new Map(failedSaves.current); }
+1629:   }
+1630:   function persistMetadataDraft(id: string, patch: Partial<Note>) {
+1631:     const drafts = readMetadataDrafts();
+1632:     drafts.set(id, { ...drafts.get(id), ...patch });
+1633:     failedSaves.current = drafts;
+1634:     try {
+1635:       localStorage.setItem("kanso-unsaved-metadata", JSON.stringify([...drafts]));
+1636:       metadataLocalErrors.current.delete(id);
+1637:     } catch (reason) {
+1638:       metadataLocalErrors.current.add(id);
+1639:       setMetadataLocalErrorCount(metadataLocalErrors.current.size);
+1640:       throw reason;
+1641:     }
+1642:     setMetadataLocalErrorCount(metadataLocalErrors.current.size);
+1643:     setMetadataDraftCount(drafts.size);
+1644:     const local = localNote(id);
+1645:     if (local) rememberLocalNote({ ...local, ...patch, updated_at: new Date().toISOString() });
+1646:   }
+1647:   function updateFailedSave(id: string, patch: Partial<Note>, failed: boolean) {
+1648:     const drafts = readMetadataDrafts();
+1649:     if (failed && drafts.has(id)) failedMetadataIds.current.add(id);
+1650:     else {
+1651:       const remaining = { ...drafts.get(id) };
+1652:       for (const key of Object.keys(patch) as (keyof Note)[])
+1653:         if (JSON.stringify(remaining[key]) === JSON.stringify(patch[key])) delete remaining[key];
+1654:       if (Object.keys(remaining).length) drafts.set(id, remaining);
+1655:       else {
+1656:         drafts.delete(id);
+1657:         failedMetadataIds.current.delete(id);
+1658:       }
+1659:       if (drafts.size) localStorage.setItem("kanso-unsaved-metadata", JSON.stringify([...drafts]));
+1660:       else localStorage.removeItem("kanso-unsaved-metadata");
+1661:     }
+1662:     failedSaves.current = drafts;
+1663:     setMetadataDraftCount(drafts.size);
+1664:     setFailedSaveCount(failedMetadataIds.current.size);
+1665:   }
+1666:   async function patchNote(id: string, patch: Partial<Note>, onError = report) {
+1667:     try { persistMetadataDraft(id, patch); }
+1668:     catch (e) { report(new Error("裝置無法保存草稿，請釋放瀏覽器儲存空間後重試。")); }
+1669:     const local = localNote(id);
+1670:     if (local) {
+1671:       acceptDetail(local);
+1672:       if (navigator.onLine) void retryLocalMetadata(id);
+1673:       return local;
+1674:     }
+1675:     if (!navigator.onLine) return;
+1676:     setMetadataSaving((value) => value + 1);
+1677:     const previous = metadataWrites.current.get(id);
+1678:     const write = (previous || Promise.resolve()).then(() => writeMetadata(id, patch, onError));
+1679:     metadataWrites.current.set(id, write);
+1680:     try { return await write; }
+1681:     finally {
+1682:       if (metadataWrites.current.get(id) === write) metadataWrites.current.delete(id);
+1683:       setMetadataSaving((value) => Math.max(0, value - 1));
+1684:     }
+1685:   }
+1686:   async function saveAppearance(id: string, patch: Partial<Note>) {
+1687:     // Keep the local metadata draft current before updating the visible page.
+1688:     const writing = patchNote(id, patch);
+1689:     const cached = cache.current.get(id);
+1690:     const known = activeMetadata.current?.id === id ? activeMetadata.current : cached || allNotesById.get(id) || (booksByPage.get(id)?.page ? noteFromTab({...booksByPage.get(id)!.page!,notebook_id:booksByPage.get(id)!.parent_id||"inbox"}) : undefined);
+1691:     if (known) {
+1692:       const next = { ...known, ...patch };
+1693:       if (activeId.current === id) {
+1694:         activeMetadata.current = next;
+1695:         setActive(old => old?.id === id ? { ...old, ...patch } : old);
+1696:       }
+1697:       if (cached) cacheNote({ ...cached, ...patch });
+1698:       rememberMetadata(next);
+1699:       setNotes(items => items.map(item => item.id === id ? { ...item, ...patch } : item));
+1700:       setBoot(value => value ? { ...value, notes: value.notes.map(item => item.id === id ? { ...item, ...patch } : item) } : value);
+1701:       tabs.updateNote(next);
+1702:     }
+1703:     if ("icon" in patch) setNotebooks(books=>books.map(book=>{
+1704:       const update=(page:any)=>page?.id===id?{...page,icon:patch.icon}:page;
+1705:       if(book.page?.id!==id&&!book.childPages?.some(page=>page.id===id)&&!book.rootPages?.some(page=>page.id===id))return book;
+1706:       return {...book,...(book.page?{page:update(book.page)}:{}),...(book.childPages?{childPages:book.childPages.map(update)}:{}),...(book.rootPages?{rootPages:book.rootPages.map(update)}:{})};
+1707:     }));
+1708:     const result = await writing;
+
+2014:     } catch (error: any) {
+2015:       if (backupRequest.current !== request) return;
+2016:       if (error.status === 404) receiveBackup({ requestId: request.id, state: "error", error: error.message });
+2017:       else interruptBackup();
+2018:     }
+2019:     if (backupRequest.current === request) request.timer = window.setTimeout(() => void pollBackup(request), 2000);
+2020:   }
+2021:   async function downloadBackup(ids?: string[], retryId?: string) {
+2022:     if (backupRequest.current) return;
+2023:     if (!navigator.onLine && !ids) {
+2024:       setTransferFeedback({ title: "正在匯出這台裝置的完整工作區…", pending: true });
+2025:       try {
+2026:         await flushEditors(); await flushTitle();
+2027:         await captureStore.current?.flush(); await captureDraftWrites.current;
+2028:         const { notes: count } = await downloadOfflineWorkspace();
+2029:         setTransferFeedback({ title: "已匯出完整工作區 · " + count + " 篇，含目前離線編輯" });
+2030:       } catch (reason) {
+2031:         setTransferFeedback({ title: "工作區尚未完整備妥", problems: [{ name: "", error: (reason as Error).message }], backupRetry: {} });
+2032:       }
+2033:       return;
+2034:     }
+2035:     const id = retryId || uuidv4();
+2036:     const request: NonNullable<typeof backupRequest.current> = { id, selected: Boolean(ids), controller: new AbortController() };
+2037:     backupRequest.current = request;
+2038:     setTransferFeedback({ title: "正在建立備份…", pending: true });
+2039:     if (ids) {
+2040:       const frame = request.frame = backupFrame(id), form = document.createElement("form");
+2041:       form.method = "POST"; form.action = "/api/export/selected"; form.target = frame.name; form.hidden = true;
+2042:       for (const [name,value] of Object.entries({ ids: JSON.stringify(ids), request_id: id })) {
+2043:         const input = document.createElement("input"); input.type = "hidden"; input.name = name; input.value = value; form.append(input);
+2044:       }
+2045:       document.body.append(form); form.submit(); form.remove();
+2046:       return;
+2047:     }
+2048:     try {
+2049:       await flushEditors(); await flushTitle();
+2050:       await captureStore.current?.flush(); await captureDraftWrites.current;
+2051:       request.captureDrafts = await readCaptureDrafts();
+2052:       await saveDisplayPreference();
+2053:       const status = await api<BackupUpdate>("/export/workspace", {
+2054:         method: "POST", body: JSON.stringify({ request_id: id }), signal: request.controller.signal,
+2055:       });
+2056:       // A failed transfer keeps the completed ZIP for another native download.
+2057:       receiveBackup(status.state === "error" && status.downloadUrl ? { ...status, state: "ready" } : status);
+2058:       if (backupRequest.current === request) request.timer = window.setTimeout(() => void pollBackup(request), 2000);
+2059:     } catch (error: any) {
+2060:       if (backupRequest.current !== request) return;
+2061:       if (error.offline) interruptBackup();
+2062:       else receiveBackup({ requestId: id, state: "error", error: error.message });
+2063:     }
+2064:   }
+2065:   function exportSelected() {
+2066:     const ids = [...selected];
+2067:     if (listMatchesQuery && ids.length) downloadBackup(ids);
+2068:   }
+2069:   function exportWorkspace() { setSettings(false); void downloadBackup(undefined, transferFeedback?.backupRetry?.requestId); }
+2070:   useEffect(() => {
+2071:     if (!transferFeedback || transferFeedback.pending || transferFeedback.backupRetry || transferFeedback.problems?.length || transferFeedback.warnings?.length) return;
+2072:     const timer = window.setTimeout(() => setTransferFeedback(null), 5000);
+2073:     return () => window.clearTimeout(timer);
+2074:   }, [transferFeedback]);
+2075:   function showCapture() {
+2076:     captureVisible.current = true;
+2077:     setMobileNav(false);
+2078:     setCapture(true);
+2079:     try { sessionStorage.setItem(captureOpenKey, location.pathname + location.search); } catch {}
+2080:   }
+2081:   function closeCapture() {
+2082:     captureVisible.current = false;
+2083:     setCapture(false);
+2084:     setCaptureDragOver(false);
+2085:     sessionStorage.removeItem(captureOpenKey);
+2086:   }
+2087:   async function openCapture(params?: URLSearchParams) {
+2088:     if (captureOpening.current) return;
+2089:     if (captureStore.current || shareDraft) { showCapture(); return; }
+2090:     captureOpening.current = true;
+2091:     const title = params?.get("title") || "", url = params?.get("url") || "";
+2092:     const seedText = [...new Set([title, params?.get("text"), url].filter(Boolean))].join("\n\n");
+2093:     let draft = { ...emptyCapture, title, url, text: seedText };
+2094:     setCaptureError("");
+2095:     try {
+2096:       const store = new CaptureDraftStore(seedText ? "kanso:quick-capture:" + params : "kanso:quick-capture");
+2097:       captureStore.current = store;
+2098:       draft = await store.recover() || draft;
+2099:     } catch { setCaptureError("無法讀取裝置上的草稿。"); }
+2100:     captureOpening.current = false;
+2101:     setCaptureDraft(draft);
+2102:     showCapture();
+2103:   }
+2104:   async function editCapture(patch: Partial<CaptureDraft>) {
+2105:     if (captureBusy) return;
+2106:     const changed = Object.entries(patch).some(([key, value]) => captureDraft[key as keyof CaptureDraft] !== value);
+2107:     const draft = { ...captureDraft, ...patch, ...(changed ? { submissionId: undefined } : {}) };
+2108:     setCaptureDraft(draft);
+2109:     setCaptureError("");
+2110:     const store = captureStore.current;
+2111:     if (!store) return;
+2112:     try { await store.write(draft); }
+2113:     catch { setCaptureError("裝置無法保留這份草稿，請保持此頁開啟。"); }
+2114:   }
+2115:   async function loadSharedCapture(id: string) {
+2116:     const saved = await caches.open("kanso-share-drafts");
+2117:     const prefix = "/__share/" + encodeURIComponent(id) + "/";
+2118:     const response = await saved.match(prefix + "metadata");
+2119:     if (!response) throw new Error("分享內容已儲存或移除");
+2120:     const data = await response.json();
+2121:     const files: File[] = [];
+2122:     for (const file of data.files || []) {
+2123:       const attachment = await saved.match(prefix + file.index);
+2124:       if (!attachment) throw new Error("分享附件未完整保存");
+2125:       files.push(new File([await attachment.blob()], file.name, { type: file.type, lastModified: file.lastModified }));
+2126:     }
+2127:     setCaptureDraft({
+2128:       title: data.title || "", url: data.url || "", notebookId: data.notebookId || "", files, submissionId: data.submissionId,
+2129:       text: data.content ?? [...new Set([data.title, data.text, data.url].filter(Boolean))].join("\n\n"),
+2130:     });
+2131:     setShareDraft(id);
+2132:     showCapture();
+2133:   }
+
+2421:     window.addEventListener("offline", change);
+2422:     return () => {
+2423:       cancelBootstrap();
+2424:       window.removeEventListener("pagehide", cancelBootstrap);
+2425:       detailRequest.current?.abort();
+2426:       viewport.removeEventListener("change", resize);
+2427:       window.removeEventListener("popstate", pop);
+2428:       window.removeEventListener("online", change);
+2429:       window.removeEventListener("offline", change);
+2430:     };
+2431:   }, []);
+2432:   useEffect(() => {
+2433:     const update = () => setLocalNoteCount(localNotes().length);
+2434:     const storage = (event: StorageEvent) => {
+2435:       if (event.key === "kanso-local-notes") update();
+2436:       if (event.key !== "kanso-unsaved-metadata") return;
+2437:       const drafts = readMetadataDrafts();
+2438:       failedSaves.current = drafts;
+2439:       setMetadataDraftCount(drafts.size);
+2440:       for (const id of failedMetadataIds.current) if (!drafts.has(id)) failedMetadataIds.current.delete(id);
+2441:       setFailedSaveCount(failedMetadataIds.current.size);
+2442:       const pending = pendingTitle.current;
+2443:       if (pending && drafts.get(pending.id)?.title !== (pending.value.trim() || "未命名")) {
+2444:         clearTimeout(pending.timer);
+2445:         pendingTitle.current = null;
+2446:         setTitlePending(false);
+2447:       }
+2448:       setActive((note) => note ? { ...note, ...drafts.get(note.id) } : note);
+2449:     };
+2450:     window.addEventListener(localNotesEvent, update);
+2451:     window.addEventListener("storage", storage);
+2452:     return () => {
+2453:       window.removeEventListener(localNotesEvent, update);
+2454:       window.removeEventListener("storage", storage);
+2455:     };
+2456:   }, []);
+2457:   useEffect(() => {
+2458:     if (!online) workspaceNeedsRefresh.current = true;
+2459:     if (!boot || !online) return;
+2460:     void retryFailedSaves();
+2461:     if (workspaceNeedsRefresh.current) {
+2462:       // The browser can regain its network before the server is ready.
+2463:       // Keep the refresh pending until the event connection confirms recovery.
+2464:       window.dispatchEvent(new CustomEvent("kanso:refresh", { detail: { reconnected: true } }));
+2465:     }
+2466:   }, [!!boot, online]);
+2467:   useEffect(() => {
+2468:     const pending = deferredNote.current;
+2469:     const overview = ["home", "graph", "course", "tasks"].includes(new URLSearchParams(location.search).get("view") || "");
+2470:     if (!compact && !wideWorkspace && !overview && pending) {
+2471:       void openNote(pending.id, pending.block, "initial", pending.summary);
+2472:     }
+2473:   }, [compact, wideWorkspace, loading]);
+2474:   useEffect(() => {
+2475:     if (!boot) return;
+2476:     if (!listVisible) {
+2477:       // The next reveal reads the current page, including edits received while hidden.
+2478:       initialListLoaded.current = true;
+2479:       return;
+2480:     }
+2481:     if (!initialListLoaded.current) {
+2482:       initialListLoaded.current = true;
+2483:       // Bootstrap already supplies the first page for this exact list query.
+2484:       // Further rows use the same pagination as a filtered list.
+2485:       if (scope === "all" && !query && sort === "created" && localNotes().length === 0) return;
+2486:     }
+2487:     const t = setTimeout(loadList, query ? 160 : 0);
+2488:     return () => {
+2489:       clearTimeout(t);
+2490:       listRequest.current?.abort();
+2491:       pageRequest.current?.abort();
+2492:     };
+2493:   }, [loadList, !!boot, listVisible]);
+2494:   useEffect(() => {
+2495:     const h = (event: Event) => {
+2496:       void refresh((event as CustomEvent).detail?.reconnected === true);
+2497:       void loadList();
+2498:     };
+2499:     window.addEventListener("kanso:refresh", h);
+2500:     window.addEventListener("kanso:notes-changed", h);
+2501:     return () => { window.removeEventListener("kanso:refresh", h); window.removeEventListener("kanso:notes-changed", h); };
+2502:   }, [refresh, loadList]);
+2503:   useEffect(() => {
+2504:     if (!listRef.current) return;
+2505:     const o = new ResizeObserver(([e]) => setListHeight(e.contentRect.height));
+2506:     o.observe(listRef.current);
+2507:     return () => o.disconnect();
+2508:   }, [loading, graph]);
+2509:   useEffect(() => {
+2510:     versionRequest.current?.abort();
+2511:     setVersion(null);
+2512:     setVersionSelection(null);
+2513:     setVersionLoading(false);
+2514:     setVersionError("");
+2515:     setPanelError("");
+2516:     setPanelLoading(false);
+2517:     if (!active || panel !== "history") return;
+2518:     const request = new AbortController();
+2519:     setPanelLoading(true);
+2520:     setBacklinks({ linked: [], unlinked: [] });
+2521:     setVersions([]);
+2522:     api("/notes/" + active.id + "/versions", { signal: request.signal })
+2523:       .then((value) => {
+2524:         if (request.signal.aborted) return;
+2525:         setVersions(Array.isArray(value) ? value : value.versions || []);
+2526:       })
+2527:       .catch((reason) => { if (!request.signal.aborted) setPanelError(reason.message); })
+2528:       .finally(() => { if (!request.signal.aborted) setPanelLoading(false); });
+2529:     return () => { request.abort(); versionRequest.current?.abort(); };
+2530:   }, [panel, active?.id, panelRetry]);
+2531:   async function loadVersion(value: any) {
+2532:     if (!active) return;
+2533:     const id = active.id;
+2534:     versionRequest.current?.abort();
+2535:     const request = new AbortController();
+2536:     versionRequest.current = request;
+2537:     setVersionSelection(value);
+2538:     setVersion(null);
+2539:     setVersionError("");
+2540:     setVersionLoading(true);
+2541:     try {
+2542:       const detail = value.content ? value : await api("/notes/" + id + "/versions/" + value.id, { signal: request.signal });
+2543:       if (!request.signal.aborted && activeId.current === id) setVersion(detail);
+2544:     } catch (reason) {
+2545:       if (!request.signal.aborted) setVersionError(reason instanceof Error ? reason.message : "無法開啟版本");
+2546:     } finally {
+2547:       if (!request.signal.aborted) setVersionLoading(false);
+2548:     }
+2549:   }
+2550:   useEffect(() => {
+2551:     if (!boot || requiresAuth) return;
+2552:     const endpoint = new URL("/api/events", location.href);
+2553:     endpoint.protocol = location.protocol === "https:" ? "wss:" : "ws:";
+2554:     const pending = new Map<string, Note>();
+2555:     let socket: WebSocket;
+2556:     let stopped = false;
+2557:     let backoff = 500;
+2558:     let reconnect: ReturnType<typeof setTimeout>;
+2559:     let timer: ReturnType<typeof setTimeout> | undefined;
+2560:     let listRefresh: ReturnType<typeof setTimeout> | undefined;
+2561:     let treeChanged = false, treeRequest = 0;
+2562:     const flush = () => {
+2563:       timer = undefined;
+2564:       if (treeChanged) {
+2565:         treeChanged = false;
+2566:         const request = ++treeRequest;
+2567:         void api<Notebook[]>("/notebooks").then((books) => {
+2568:           if (!stopped && request === treeRequest) setNotebooks(books);
+2569:         }).catch(report);
+
+2739:         return true;
+2740:       }
+2741:       return false;
+2742:     },
+2743:     exitFocus: () => setFocusMode(false),
+2744:     toggleList: () => {
+2745:       if (agentDocked) setAgent(false);
+2746:       if (wideWorkspace) setWideListShown(effectiveListHidden);
+2747:       else { setDeskReading(false); setListHidden(agentDocked || deskReading ? false : !listHidden); }
+2748:     },
+2749:     save: async () => {
+2750:       await flushEditors();
+2751:       await flushTitle();
+2752:       await retryFailedSaves();
+2753:     },
+2754:   };
+2755:   useEffect(() => {
+2756:     if (!boot || requiresAuth) return;
+2757:     const h = (e: KeyboardEvent) => {
+2758:       if (isComposingKey(e) || e.defaultPrevented) return;
+2759:       const hasDialog = !!document.querySelector("dialog[open]:not(.course-materials-workspace)");
+2760:       if (hasDialog && e.key === "Escape") return;
+2761:       const k = [
+2762:         e.ctrlKey || e.metaKey ? "Ctrl" : "",
+2763:         e.altKey ? "Alt" : "",
+2764:         e.shiftKey ? "Shift" : "",
+2765:         e.code === "Space"
+2766:           ? "Space"
+2767:           : e.key.length === 1
+2768:             ? e.key.toUpperCase()
+2769:             : e.key,
+2770:       ]
+2771:         .filter(Boolean)
+2772:         .join("+");
+2773:       if (["Ctrl+K","Ctrl+J","Ctrl+Shift+K","Ctrl+Shift+J"].includes(k) && keyAction.current.peekStep(k.endsWith("J") ? 1 : -1)) {e.preventDefault();return;}
+2774:       if (!hasDialog) {
+2775:         const action = ({
+2776:           "Ctrl+P":"command", "Ctrl+T":"newTab", "Ctrl+L":"copyPage",
+2777:           "Ctrl+Shift+L":"toggleTheme", "Ctrl+Shift+U":"parentPage",
+2778:         } as Record<string,string>)[k];
+2779:         if (action) { e.preventDefault(); keyAction.current[action]?.(); return; }
+2780:         if (k === "Ctrl+[" || k === "Ctrl+]") { e.preventDefault(); keyAction.current.historyMove(k === "Ctrl+]"); return; }
+2781:         if (k === "Ctrl+Shift+N") { e.preventDefault(); window.open(location.origin + "/", "_blank", "noopener,noreferrer"); return; }
+2782:         if (k === "Ctrl+N") { e.preventDefault(); keyAction.current.createNote(); return; }
+2783:       }
+2784:       const binding = Object.entries(shortcuts).find(([id, combo]) => k === combo && (!hasDialog || id === "command"));
+2785:       if (binding) {
+2786:         e.preventDefault();
+2787:         const [id] = binding;
+2788:         if (id === "new") keyAction.current.createNote();
+2789:         else keyAction.current[id]?.();
+2790:         return;
+2791:       }
+2792:       if (!hasDialog && k === "Ctrl+S") {
+2793:         e.preventDefault();
+2794:         void keyAction.current.save().catch(report);
+2795:         return;
+2796:       }
+2797:       if (!hasDialog && (k === "Alt+ArrowLeft" || k === "Alt+ArrowRight")) {
+2798:         if (keyAction.current.historyMove(k === "Alt+ArrowRight")) e.preventDefault();
+2799:         return;
+2800:       }
+2801:       if (!hasDialog && k === "Ctrl+Shift+T") {
+2802:         if (keyAction.current.reopen()) e.preventDefault();
+2803:         return;
+2804:       }
+2805:       if (!hasDialog && k === "Ctrl+\\") {
+2806:         e.preventDefault();
+2807:         setNavHidden((v) => !v);
+2808:         return;
+2809:       }
+2810:       if (!hasDialog && (k === "Ctrl+Shift+\\" || k === "Ctrl+|")) {
+2811:         e.preventDefault();
+2812:         keyAction.current.toggleList();
+2813:         return;
+2814:       }
+2815:       if (!hasDialog && k === "Ctrl+Shift+A") {
+2816:         e.preventDefault();
+2817:         setAgent((v) => {
+2818:           if (!v) setPanel("");
+2819:           return !v;
+2820:         });
+2821:         return;
+2822:       }
+2823:       if (e.key === "Escape") {
+2824:         const expanded = document.querySelector<HTMLDetailsElement>(".export-submenu[open],.document-submenu[open]") ||
+2825:           document.querySelector<HTMLDetailsElement>(".document-menu[open],.sort-menu[open],.transfer-menu[open],.trail-menu[open],.markdown-mode-menu[open],.workspace-mode-menu[open],.workspace-tools-menu[open]");
+2826:         if (expanded) {
+2827:           expanded.open = false;
+2828:           expanded.querySelector("summary")?.focus();
+2829:           return;
+2830:         }
+2831:         if (newMenu) {
+2832:           setNewMenu(false);
+2833:           document.querySelector<HTMLButtonElement>(".new-kind-toggle")?.focus();
+2834:         }
+2835:         else if (panel) dismissPanel();
+
+3395:         }
+3396:       }
+3397:     }
+3398:   }, [active?.id, graph]);
+3399:   function updateTitle(value: string) {
+3400:     if (!active) return;
+3401:     const id = active.id;
+3402:     try { persistMetadataDraft(id, { title: value.trim() || "未命名" }); }
+3403:     catch { setError("裝置無法保存草稿，請釋放瀏覽器儲存空間後重試。"); }
+3404:     setActive({ ...active, title: value });
+3405:     if (pendingTitle.current) clearTimeout(pendingTitle.current.timer);
+3406:     setTitlePending(true);
+3407:     pendingTitle.current = { id, value, timer: setTimeout(flushTitle, 400) };
+3408:   }
+3409:   function endSelection() {
+3410:     setSelecting(false);
+3411:     setSelected((previous) => previous.size ? new Set() : previous);
+3412:   }
+3413:   function beginSelection() {
+3414:     if (!listMatchesQuery || !sorted.length) return;
+3415:     setSelecting(true);
+3416:     requestAnimationFrame(() =>
+3417:       listRef.current?.querySelector<HTMLInputElement>(".note-select")?.focus({ preventScroll: true }),
+3418:     );
+3419:   }
+3420:   useEffect(endSelection, [scope, notebookId, tag, query, sort]);
+3421:   async function batch(patch: Partial<Note>) {
+3422:     if (!listMatchesQuery || !selected.size) return;
+3423:     await Promise.all([...selected].map((id) => patchNote(id, patch)));
+3424:     endSelection();
+3425:     void loadList();
+3426:   }
+3427:   function intercept(e: React.MouseEvent) {
+3428:     if (e.defaultPrevented || (e.button !== 0 && e.button !== 1) || (e.altKey && !e.shiftKey)) return;
+3429:     const anchor = e.target instanceof Element ? e.target.closest("a[href]") : null;
+3430:     if (!(anchor instanceof HTMLAnchorElement) || anchor.hasAttribute("download")) return;
+3431:     const target = internalNoteLink(anchor.href, location.href);
+3432:     if (!target) return;
+3433:     e.preventDefault();
+3434:     e.stopPropagation();
+3435:     if (e.button === 1 || e.shiftKey) {
+3436:       const url = new URL(anchor.href);
+3437:       if (target.block) { url.searchParams.set("block", target.block); url.hash = ""; }
+3438:       window.open(url.href, "_blank", "noopener,noreferrer");
+3439:       return;
+3440:     }
+3441:     void openNote(target.id, target.block, e.metaKey || e.ctrlKey ? "new" : "current");
+3442:   }
+3443:   function toggleRow(id: string) {
+3444:     if (!listMatchesQuery || !sorted.some((note) => note.id === id && !note.expenseTarget)) return;
+3445:     setSelecting(true);
+3446:     setSelected((old) => {
+3447:       const next = new Set(old);
+3448:       if (next.has(id)) next.delete(id);
+3449:       else next.add(id);
+3450:       return next;
+3451:     });
+3452:   }
+3453:   function showRowMenu(note: Note, x: number, y: number, trigger?: HTMLElement) {
+3454:     rowContext.open(note, { x, y, trigger });
+3455:   }
+3456:   function rowMenuIds() {
+3457:     return rowMenu && selected.has(rowMenu.note.id) && selected.size > 1 ? [...selected] : rowMenu ? [rowMenu.note.id] : [];
+3458:   }
+3459:   async function duplicateNotes(ids: string[]) {
+3460:     try {
+3461:       await flushTitle();
+3462:       await flushEditors();
+3463:       const copies: Note[] = [];
+3464:       for (const id of ids) copies.push(await api<Note>("/notes/" + encodeURIComponent(id) + "/duplicate", { method: "POST", body: "{}" }));
+3465:       await Promise.all([refresh(), loadList()]);
+3466:       if (copies[0]) await openNote(copies[0].id, undefined, "new", copies[0]);
+3467:     } catch (reason) { report(reason); }
+3468:   }
+3469:   async function moveToNotebook(ids: string[], notebook: string) {
+3470:     let failure: Error | undefined;
+3471:     const parentPageId = booksById.get(notebook)?.page?.id || (notebook.startsWith("page-folder-") ? notebook.slice(12) : null);
+3472:     await Promise.all(ids.map(id => patchNote(id, { notebook_id: notebook, parentPageId }, error => { failure ??= error; })));
+3473:     if (failure) throw failure;
+3474:     endSelection();
+3475:     await loadList();
+3476:   }
+3477:   function closeManyTabs(ids: string[]) {
+3478:     const next = tabs.closeMany(ids);
+3479:     if (next) void openNote(next, undefined, "replace");
+3480:   }
+3481:   function closeDocumentMenu() {
+3482:     document.querySelector(".document-menu")?.removeAttribute("open");
+3483:   }
+3484:   function dismissPanel() {
+3485:     setPanel("");
+3486:     panelTrigger.current?.focus({ preventScroll: true });
+3487:   }
+3488:   function togglePanel(name: string) {
+3489:     if (panel === name) {
+3490:       dismissPanel();
+3491:       return;
+3492:     }
+3493:     const trigger = document.activeElement;
+3494:     panelTrigger.current =
+3495:       trigger instanceof HTMLElement
+3496:         ? trigger.closest("details")?.querySelector("summary") || trigger
+3497:         : null;
+3498:     setAgent(false); setFocusMode(false);
+3499:     setPanel(name);
+3500:     if (!["links", "graph"].includes(name)) setPinnedContext(null);
+3501:     closeDocumentMenu();
+3502:   }
+3503:   useEffect(() => {
+3504:     if (panel) panelClose.current?.focus({ preventScroll: true });
+3505:   }, [panel]);
+3506:   async function copyNoteLink(
+3507:     id: string,
+3508:     href = location.origin + "/?" + new URLSearchParams({ note: id }),
+3509:   ) {
+3510:     try {
+3511:       await copyText(href);
+3512:       setCopiedNote(id);
+3513:     } catch (error) {
+3514:       report(error);
+3515:     }
+3516:   }
+3517:   useEffect(() => {
+3518:     if (!copiedNote) return;
+3519:     const timer = setTimeout(() => setCopiedNote(""), 1600);
+3520:     return () => clearTimeout(timer);
+3521:   }, [copiedNote]);
+3522:   function toggleFocus() {
+3523:     setFocusMode(!focusMode);
+3524:     setAgent(false);
+3525:     setPanel("");
+3526:     closeDocumentMenu();
+3527:   }
+3528:   async function openDaily() {
+3529:     const date = new Date().toLocaleDateString("sv-SE");
+3530:     async function openCachedDaily() {
+3531:       const cached = [...localNotes(), ...allNotes, ...cache.current.values()].find(note =>
+3532:         !note.trashed && (note.dailyDate || note.content?.dailyDate) === date);
+3533:       if (!cached) throw new Error("今天的每日筆記尚未下載，連線後即可開啟或建立。");
+3534:       await openNote(cached.id, undefined, "current", cached);
+3535:     }
+3536:     try {
+3537:       if (!navigator.onLine) { await openCachedDaily(); return; }
+3538:       try {
+3539:         const note = await api<Note>("/daily-notes", { method: "POST", body: JSON.stringify({ date, notebook_id: defaultNotebook, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }) });
+3540:         cacheNote(note); await refresh(); await openNote(note.id);
+3541:       } catch (reason: any) {
+3542:         if (!reason.offline) throw reason;
+3543:         await openCachedDaily();
+3544:       }
+3545:     } catch (reason) { report(reason); }
+3546:   }
+3547:   function workspaceLayout() {
+3548:     return { ...layout, tabs: tabs.tabs, current: active?.id };
+3549:   }
+3550:   async function restoreWorkspace(value: Record<string, any>) {
+3551:     await flushEditors(); await flushTitle();
+3552:     if (Array.isArray(value.tabs) && value.tabs.length) tabs.restore(value.tabs, value.current || value.tabs[0].id);
+3553:     const restored = { ...layout };
+3554:     for (const field of ["navHidden", "listHidden", "focusMode", "headerCollapsed", "navWidth", "listWidth", "splitDirection", "paneSizes", "editorPanes", "mobilePane", "panel", "panelWidth", "sidePeekWidth", "pinnedContext"] as const) {
+3555:       if (value[field] !== undefined) (restored as any)[field] = value[field];
+3556:     }
+3557:     if (!value.editorPanes && value.secondary?.id) restored.editorPanes = [{...value.secondary, mode:"split", key:uuidv4(), pinned:true}];
+3558:     if (value.current) await openNote(value.current, undefined, "replace");
+3559:     setLayout(restored);
+3560:     setWorkspacesPanel(false);
+3561:   }
+3562:   async function applyWorkspaceMode(mode: WorkspaceMode) {
+3563:     try {
+3564:       await flushEditors(); await flushTitle();
+3565:       setGraph(false); setCourseLibrary(false); setTasksView(false); setMobileDetail(true); setAgent(false);
+3566:       if (mode === "write") { setFocusMode(true); setPanel(""); return; }
+3567:       setFocusMode(false);
+3568:       if (mode === "browse") {
+3569:         setNavHidden(false); setListHidden(false); setPanel(""); setEditorPanes([]); setPaneSizes([]); setMobilePane("primary");
+3570:       } else if (mode === "research" || mode === "graph") {
+3571:         setNavHidden(false); setListHidden(true); setPanel(mode === "graph" ? "graph" : "links"); setPinnedContext(null);
+3572:       } else {
+3573:         setNavHidden(true); setListHidden(true); setPanel("");
+3574:         if (!editorPanes.length && active) await openSecondary({ id: tabs.recent.find(item => item.id !== active.id)?.id || active.id, mode:"split" });
+3575:       }
+3576:     } catch (reason) { report(reason); }
+3577:   }
+3578:   async function exploreRelations(id: string, depth = 1) {
+3579:     try {
+3580:       const virtualCourse = id.startsWith("coursehub:lesson:");
+3581:       const note = virtualCourse
+3582:         ? await api<Note>("/courses/import", { method: "POST", body: JSON.stringify({ id: id.slice("coursehub:lesson:".length) }) })
+3583:         : allNotes.find(item => item.id === id) || await api<Note>("/notes/" + encodeURIComponent(id));
+3584:       if (virtualCourse) await refresh();
+3585:       if (pinnedContext) setPinnedContext({id:note.id,title:note.title});
+3586:       else if (activeId.current !== note.id) await openNote(note.id);
+3587:       setContextDepth(depth); setPanel("graph"); setFocusMode(false);
+3588:     } catch (reason) { report(reason); }
+3589:   }
+3590:   function renderSecondary(pane?: EditorPane) {
+3591:     const state = pane ? { ...pane, id: pane.pinned ? pane.id : activeId.current || pane.id,
+3592:       block: pane.pinned ? pane.block : jump?.id === activeId.current ? jump.block : undefined } : secondary;
+3593:     if (!state) return null;
+3594:     const changePane = (change: Partial<EditorPane>) => pane && setEditorPanes(previous => previous.map(item => item.key === pane.key ? { ...item, ...change } : item));
+3595:     return <FeatureBoundary label="並排筆記" fallback={<Loading/>}><SecondaryNote state={state} notes={allNotes} notebooks={notebooks} theme={theme}
+3596:       previewOrigin={boot?.previewOrigin || ""} onNavigate={(id, block) => pane ? changePane({id,block,pinned:true}) : setSecondary(current => current ? { ...current, id, block } : null)}
+3597:       onClose={() => pane ? closeEditorPane(pane.key) : setSecondary(null)}
+3598:       onMode={mode => { if (mode === "split") { void openSecondary({ ...state, mode }); setSecondary(null); } else setSecondary(current => current ? { ...current, mode } : null); }}
+3599:       onSideResize={state.mode === "side" ? setSidePeekWidth : undefined}
+3600:       pinned={pane?.pinned} onTogglePin={pane ? () => changePane({pinned:!pane.pinned,id:state.id}) : undefined}
+3601:       onAddPane={() => void openSecondary({ id:state.id, block:state.block, mode:"split" })}
+3602:       onChangeDirection={() => setSplitDirection(value => value === "horizontal" ? "vertical" : "horizontal")}
+3603:       beginTransition={pane ? () => beginPaneTransition(pane.key) : beginSecondaryTransition} onOpenFull={openEditorNote} onPatch={saveAppearance} flushRef={pane ? paneFlush(pane.key) : secondaryFlushRef}/></FeatureBoundary>;
+3604:   }
+3605:   const assignedKeys = Object.values(shortcuts);
+3606:   const paletteActions: PaletteAction[] = [
+3607:     { id: "tasks", title: "任務", keywords: "task todo 提醒 到期 重複 任務", icon: ListChecks, run: () => { void showTasks(); } },
+3608:     { id: "advanced-search", title: "搜尋筆記與附件", keywords: "搜尋 條件 附件 已儲存 search", icon: Search, run: () => setSearchPanel({query}) },
+3609:     { id: "daily", title: "每日筆記", keywords: "daily today 今日 日記", icon: CalendarDays, run: () => { void openDaily(); } },
+3610:     { id: "templates", title: "範本", keywords: "template 範本 模板", icon: FileText, run: () => setTemplatesPanel(true) },
+3611:     { id: "offline", title: "離線下載", keywords: "offline download 離線 下載", icon: Download, run: () => setOfflineManager(true) },
+3612:     { id: "workspace-layout", title: "工作區排列", keywords: "workspace layout 工作區 排列", icon: Columns2, run: () => setWorkspacesPanel(true) },
+3613:     { id: "vault", title: "Markdown 資料夾", keywords: "vault obsidian markdown 同步 資料夾", icon: FolderSync, run: () => setVaultPanel(true) },
+3614:     ...(active ? [{ id: "split-note", title: "並排閱讀", keywords: "split 窗格 分割 並排", icon: Columns2, run: () => { void openSecondary({ id: tabs.recent.find(item => item.id !== active.id)?.id || active.id, mode: "split" }); } }] : []),
+3615:     {
+3616:       id: "new",
+3617:       title: createLabel,
+3618:       keywords: "new note 建立",
+3619:       icon: Plus,
+3620:       shortcut: shortcuts.new,
+3621:       run: () => {
+3622:         void createNote(
+3623:           undefined,
+3624:           "未命名",
+3625:           undefined,
+3626:           commandNewTab ? "new" : "current",
+3627:         );
+3628:       },
+3629:     },
+3630:     {
+3631:       id: "capture",
+3632:       title: "快速記錄",
+3633:       keywords: "quick capture 收件匣",
+3634:       icon: SquarePen,
+3635:       shortcut: shortcuts.capture,
+3636:       run: () => void openCapture(),
+3637:     },
+3638:     {
+3639:       id: "graph",
+3640:       title: "知識圖譜",
+3641:       keywords: "graph relations 關係",
+3642:       icon: Network,
+3643:       run: () => showGraph(),
+3644:     },
+3645:     {
+3646:       id: "focus",
+3647:       title: focusMode ? "結束專注模式" : "專注模式",
+3648:       keywords: "focus zen 全螢幕 閱讀",
+
+4311:             {!browseOnly && (active?.source || active?.content?.source)?.provider === "coursehub" && (active?.source || active?.content?.source)?.file && !wideWorkspace && (
+4312:               <button className="icon-button" aria-label="開啟原始教材" title="開啟原始教材"
+4313:                 onClick={() => { const source = active!.source || active!.content!.source; setCourseMaterials({ file: source.file!, path: source.path, sourceId: source.editor ? undefined : source.id, lessonId: source.editor === "record" ? source.id : undefined }); }}>
+4314:                 <Folder size={17} />
+4315:               </button>
+4316:             )}
+4317:             {!browseOnly && active && !wideWorkspace && ["document", "markdown"].includes(active.kind) && outline.length >= 3 && <button
+4318:               className="outline-trigger" type="button" aria-label="章節" title="文件章節"
+4319:               aria-expanded={panel === "outline"} aria-controls="note-context-panel"
+4320:               onClick={() => togglePanel("outline")}><List size={16}/><span>章節</span></button>}
+4321:             {(!browseOnly && active && !wideWorkspace && !readingCourse) || failedSaveCount > 0 ? <SaveStatus
+4322:               pending={metadataSaving > 0 || metadataDraftCount > 0 || localNoteCount > 0 || titlePending || htmlPending}
+4323:               failed={failedSaveCount > 0}
+4324:               localPending={opening || htmlPending}
+4325:               localFailed={metadataLocalErrorCount > 0}
+4326:               onRetry={() => { void retryFailedSaves(); }}
+4327:             /> : !online && <span className="offline-status"><WifiOff size={15} />離線</span>}
+4328:             {!browseOnly && active && !wideWorkspace && (
+4329:               <>
+4330:                 <details className="document-menu">
+4331:                   <summary className="icon-button" aria-label="筆記操作" title="筆記操作：移動、匯出與整理">
+4332:                     <MoreHorizontal size={18} />
+4333:                   </summary>
+4334:                   <div className="popover-menu" onClick={(event) => {
+4335:                     const action = (event.target as HTMLElement).closest("button,a");
+4336:                     if (action && !action.closest("label,.document-utility")) event.currentTarget.closest("details")?.removeAttribute("open");
+4337:                   }}>
+4338:                     <button onClick={()=>void createChildPage(active.id)}><Plus size={15}/>{active.kind==="database"?"新增資料列":"新增子頁面"}</button>
+4339:                     {active.parentPageId&&!active.record&&<button onClick={()=>void createChildPage(active.parentPageId!)}><Plus size={15}/>新增同層頁面</button>}
+4340:                     <button onClick={() => {
+4341:                       closeDocumentMenu(); setHeaderCollapsed(false); setEditingTags(active.id);
+4342:                     }}><Tag size={15} />編輯標籤</button>
+4343:                     <button type="button" onClick={event => {
+4344:                       const trigger = event.currentTarget.closest("details")?.querySelector("summary");
+4345:                       closeDocumentMenu();
+4346:                       trigger?.focus({ preventScroll: true });
+4347:                       setMoveNotes({ ids: [active.id], current: active.parentPageId ? "page-folder-" + active.parentPageId : active.notebook_id });
+4348:                     }}>
+4349:                       <Folder size={15} />移至…
+4350:                     </button>
+4351:                     <button
+4352:                       onClick={event => {
+4353:                         const trigger = event.currentTarget.closest(".document-menu")?.querySelector("summary");
+4354:                         void copyNoteLink(active.id, showingList ? undefined : location.href);
+4355:                         closeDocumentMenu();
+4356:                         trigger?.focus({ preventScroll: true });
+4357:                       }}
+4358:                     >
+4359:                       <Link2 size={15} />
+4360:                       {copiedNote === active.id ? "已複製連結" : "複製連結"}
+4361:                     </button>
+4362:                     <button
+4363:                       aria-pressed={panel === "links"}
+4364:                       onClick={() => togglePanel("links")}
+4365:                     >
+4366:                       <Link2 size={15} />
+4367:                       雙向連結
+4368:                     </button>
+4369:                     {(active.kind === "document" ||
+4370:                       active.kind === "markdown") && (
+4371:                       <button onClick={() => togglePanel("outline")}>
+4372:                         <List size={15} />
+4373:                         文件大綱
+4374:                       </button>
+4375:                     )}
+4376:                     <button
+4377:                       onClick={() => {
+4378:                         void showGraph("current", { root: active.id, depth: 1 });
+4379:                         document
+4380:                           .querySelector(".document-menu")
+4381:                           ?.removeAttribute("open");
+4382:                       }}
+4383:                     >
+4384:                       <Network size={15} />
+4385:                       在圖譜中查看
+4386:                     </button>
+4387:                     <button onClick={() => { void openSecondary({id:active.id,mode:"split"}); }}><Columns2 size={15}/>並排閱讀</button>
+4388:                     <button aria-pressed={active.favorite} onClick={() => void patchNote(active.id, { favorite: !active.favorite })}>
+4389:                       <Star size={15} fill={active.favorite ? "currentColor" : "none"} />{active.favorite ? "取消收藏" : "收藏筆記"}
+4390:                     </button>
+4391: <NoteExportMenu note={active}/>
+4392:                     <button
+4393:                       aria-pressed={panel === "history"}
+4394:                       onClick={() => togglePanel("history")}
+4395:                     >
+4396:                       <History size={15} />
+4397:                       版本歷史
+4398:                     </button>
+4399: <details className="document-submenu"><summary><span>整理</span><ChevronRight size={14}/></summary><div className="document-submenu-items">                    <button onClick={() => setAppearanceTarget({ note: active, field: "icon" })}><FileText size={15}/>更換圖示</button>
+4400:                     <button onClick={() => setAppearanceTarget({ note: active, field: "cover" })}><Upload size={15}/>更換封面</button>
+4401:                     {noteCover(active)&&<button onClick={()=>{setHeaderCollapsed(false);openNoteAppearance(active.id,"position");}}><Maximize2 size={15}/>調整封面位置</button>}
+4402: </div></details>
+4403: <div className="document-utility"><WorkspaceMentions embedded name={displayName} onOpen={(id,block)=>{closeDocumentMenu();void openNote(id,block);}}/>{!opening && !active.trashed && <DevicePresence embedded noteId={active.id}/>}</div>
+4404: <details className="document-submenu"><summary><span>顯示與工作區</span><ChevronRight size={14}/></summary><div className="document-submenu-items">                    <button className="mobile-tab-action" onClick={() => showCommands(true)}><Plus size={15} />在新分頁開啟</button>
+4405:                     <button aria-expanded={!headerCollapsed} aria-controls="document-heading" onClick={() => setHeaderCollapsed(value => !value)}>{headerCollapsed ? <ChevronDown size={15}/> : <ChevronUp size={15}/>} {headerCollapsed ? "展開頂部" : "收合頂部"}</button>
+4406:                     <button className="mobile-agent-action" aria-pressed={agent} onClick={() => { setAgent(!agent); if (!agent) setPanel(""); }}><Sparkles size={15}/>AI 助理</button>
+4407:                     {editorPanes.length > 0 && <button onClick={() => setSplitDirection(value => value === "horizontal" ? "vertical" : "horizontal")}><Columns2 size={15}/>切換分割方向</button>}
+4408:                     <WorkspaceModeMenu embedded mode={workspaceMode} onSelect={mode => void applyWorkspaceMode(mode)}
+4409:                       navHidden={navHidden} listHidden={effectiveListHidden} onNav={() => setNavHidden(value => !value)}
+
+4506:         <WorkspaceEditors panes={editorPanes} direction={splitDirection} sizes={paneSizes} onSizes={setPaneSizes}
+4507:           hidden={knowledgeDesk || courseLibrary || tasksView || graph || (compact && !mobileDetail)} focusMode={focusMode}
+4508:           compact={compact} selected={mobilePane} onSelect={setMobilePane} title={active?.title || "筆記"}
+4509:           paneTitle={pane => allNotes.find(item => item.id === (pane.pinned ? pane.id : activeId.current))?.title || "參考筆記"} renderPane={pane => renderSecondary(pane)}>
+4510:           {browseOnly ? (
+4511:             <div className="empty-document"><FileText size={32}/><h2>{sorted.length ? "選取一篇筆記" : emptyListText}</h2></div>
+4512:           ) : opening ? (
+4513:             <div className="workspace-opening" role="status" aria-label="開啟筆記">
+4514:               <div className="opening-skeleton"><div/><div/><div/><div/><section/></div>
+4515:             </div>
+4516:           ) : active ? (
+4517:             <section className="note-primary">
+4518:             <NoteSurface key={active.id} note={active} jump={jump} captureBeforeLeave={readingCaptureRef} onAppearanceChange={patch => saveAppearance(active.id, patch)} appearanceDisabled={opening} beforeTaskCapture={async () => { await flushEditors(); await flushTitle(); }}>
+4519:               {active.expenseReturnId && (!compact || active.expenseEditTarget) && <div className="expense-detail-backbar">{!compact && <button className="expense-back" onClick={() => openEditorNote(active.expenseReturnId!)}><ArrowLeft size={16}/>返回記帳</button>}{active.expenseEditTarget && <button className="expense-back" onClick={() => openEditorNote(expenseTargetId(active.expenseEditTarget!))}><SquarePen size={15}/>編輯帳目</button>}</div>}
+4520:               <div id="document-heading" className={"document-heading" + (hasCourseMaterial ? " has-course-switch" : "") + (readingCourse ? " course-reading-heading" : "")} hidden={headerCollapsed && !active.trashed}>
+4521:                 <NoteAppearanceControls compact/>
+4522:                 <DocumentTitle key={active.id} readOnly={opening || newNotebook} value={active.title} onChange={updateTitle} onBlur={flushTitle} />
+4523:                 {hasCourseMaterial && <div className="segmented course-view-switch" aria-label="教材檢視">
+4524:                   <button aria-pressed={!courseNotes} onClick={async () => { await flushEditors(); setCourseNotes(false); }}>教材</button>
+4525:                   <button aria-pressed={courseNotes} onClick={() => setCourseNotes(true)}>筆記</button>
+4526:                 </div>}
+4527:                 {!active.expenseEditTarget && (active.record || active.content?.pageProperties || (!hasCourseMaterial && ["document", "markdown", "html"].includes(active.kind))) && <FeatureBoundary label="資料列欄位" fallback={null}><RecordProperties note={active} onOpenNote={openEditorNote} visible={!wideWorkspace && !browseOnly} /></FeatureBoundary>}
+4528:                 {active.trashed && (
+4529:                   <div className="trash-banner">
+4530:                     <span>已移至垃圾桶</span>
+4531:                     <div className="trash-banner-actions">
+4532:                       <button
+4533:                         onClick={() =>
+4534:                           patchNote(active.id, { trashed: false }).then(() => loadList())
+4535:                         }
+4536:                       >
+4537:                         還原
+4538:                       </button>
+4539:                       {confirmPermanentDelete === active.id ? (
+4540:                         <>
+4541:                           <button
+4542:                             className="danger-button"
+4543:                             onClick={() => void permanentlyDelete(active.id)}
+4544:                           >
+4545:                             確認永久刪除
+4546:                           </button>
+4547:                           <button onClick={() => setConfirmPermanentDelete("")}>取消</button>
+4548:                         </>
+4549:                       ) : (
+4550:                         <button
+4551:                           className="danger-text"
+4552:                           onClick={() => setConfirmPermanentDelete(active.id)}
+4553:                         >
+4554:                           永久刪除
+4555:                         </button>
+4556:                       )}
+4557:                     </div>
+4558:                   </div>
+4559:                 )}
+4560:               </div>
+4561:               {!opening && !active.trashed && courseSource?.provider === "coursehub" && courseSource.id &&
+4562:                 <CourseLearningBar key={active.id} sourceId={courseSource.id} noteId={active.id} hasMaterial={hasCourseMaterial} onOpenNote={openEditorNote} jump={jump?.id === active.id ? jump : undefined} toolbarRef={!readingCourse && active.kind === "markdown" ? setMaterialToolbarHost : undefined}
+4563:                   viewSwitch={readingCourse ? <div className="segmented" aria-label="教材檢視"><button aria-pressed={!courseNotes} onClick={async () => { await flushEditors(); setCourseNotes(false); }}>教材</button><button aria-pressed={courseNotes} onClick={() => setCourseNotes(true)}>筆記</button></div> : undefined} />}
+4564:               <div className={active.kind === "document" && active.content?.blocks?.length >= 128 ? "editor-region long-document" : "editor-region"}>
+4565:                 <FeatureBoundary key={readingCourse ? "course" : active.kind} label={readingCourse ? "課程教材" : "編輯器"} fallback={<Loading excerpt={listExcerpt(active)} />}>
+4566:                   {readingExpense ? (
+4567:                     <ExpenseLedger key={active.id} note={active} onOpenNote={openEditorNote} onViewNavigation={(view, filters) => changeExpenseViewAddress(active.id, view, filters)} openEntryId={expenseRequest && [active.id, active.expenseLedger?.databaseId || active.content?.expenseLedger?.databaseId].includes(expenseRequest.databaseId) ? expenseRequest.rowId : undefined} initialValues={expenseRequest?.properties} onEntryOpened={() => setExpenseRequest(null)} onEntryNavigation={rowId => changeExpenseAddress(active.id, rowId)}/>
+4568:                   ) : readingCourse ? (
+4569:                     <CourseMaterials
+4570:                       onOpenNote={openEditorNote}
+4571:                       key={active.id + ":" + coursePreviewRevision}
+4572:                       embedded
+4573:                       initialPath={courseSource.file}
+4574:                       initialPreview={courseSource.path}
+4575:                       sourceId={courseSource.editor ? undefined : courseSource.id}
+4576:                       lessonId={courseSource.editor === "record" ? courseSource.id : undefined}
+4577:                       displayTitle={active.title}
+4578:                       toolbarHost={materialToolbarHost}
+4579:                     />
+4580:                   ) : active.kind === "document" ? (
+4581:                   <div className="document-editor-host" ref={setDocumentHost} />
+4582:                 ) : active.kind === "markdown" ? (
+4583:                   <MarkdownEditor
+4584:                     toolbarHost={materialToolbarHost}
+4585:                     key={active.id}
+4586:                     jump={jump?.id === active.id ? jump : null}
+4587:                     onOutlineChange={setOutline}
+4588:                     onOpenNote={openEditorNote}
+4589:                     readingSize={fontSize}
+4590:                     note={active}
+4591:                     notes={allNotes}
+4592:                     theme={theme}
+4593:                   />
+4594:                 ) : active.kind === "html" ? (
+4595:                   <HtmlEditor
+4596:                     key={active.id}
+4597:                     note={active}
+4598:                     flushRef={htmlFlushRef}
+4599:                     onDirty={setHtmlPending}
+4600:                     onChange={(p) => {
+4601:                       if (p.title) patchNote(active.id, p);
+4602:                     }}
+4603:                     onOpenNote={openEditorNote}
+4604:                   />
+4605:                 ) : active.kind === "canvas" ? (
+4606:                   <CanvasEditor
+
+5014:         )}
+5015:       </Modal>
+5016:       <Modal open={!!searchPanel} onClose={() => setSearchPanel(null)} title="搜尋筆記與附件" className="search-workflow-modal">
+5017:         {searchPanel && <FeatureBoundary label="搜尋" fallback={<Loading/>}><SearchPanel notebooks={notebooks} initialQuery={searchPanel.query} initialSavedId={searchPanel.savedId} initialState={!searchPanel.query && !searchPanel.savedId ? searchPanelState.current : null} onStateChange={state => { searchPanelState.current = state; }} onOpen={(id,block) => { setSearchPanel(null); void openNote(id,block); }} onClose={() => setSearchPanel(null)}/></FeatureBoundary>}
+5018:       </Modal>
+5019:       <Modal open={offlineManager} onClose={() => setOfflineManager(false)} title="離線下載">
+5020:         {offlineManager && <FeatureBoundary label="離線下載" fallback={<Loading/>}><OfflineManager notes={allNotes} notebooks={notebooks} active={active} onClose={() => setOfflineManager(false)}/></FeatureBoundary>}
+5021:       </Modal>
+5022:       <Modal open={!!databaseCreate} onClose={()=>setDatabaseCreate(null)} title="建立資料庫">
+5023:         {databaseCreate&&<DatabaseCreate {...databaseCreate} attachToParent onCancel={()=>setDatabaseCreate(null)} onCreated={note=>{setDatabaseCreate(null);cacheNote(note);void refresh();void openNote(note.id);}}/>}
+5024:       </Modal>
+5025:       <Modal open={templatesPanel} onClose={() => setTemplatesPanel(false)} title="範本">
+5026:         {templatesPanel && <FeatureBoundary label="範本" fallback={<Loading/>}><TemplatesPanel beforeCapture={async () => { await flushEditors(); await flushTitle(); }} active={active} notebooks={notebooks} defaultNotebook={scope === "notebook" ? notebookId : scope === "inbox" ? "inbox" : defaultNotebook} onCreated={note => { setTemplatesPanel(false); cacheNote(note); void refresh(); void openNote(note.id); }}/></FeatureBoundary>}
+5027:       </Modal>
+5028:       <Modal open={workspacesPanel} onClose={() => setWorkspacesPanel(false)} title="工作區排列">
+5029:         {workspacesPanel && <FeatureBoundary label="工作區排列" fallback={<Loading/>}><WorkspacePresets layout={workspaceLayout} onApply={restoreWorkspace}/></FeatureBoundary>}
+5030:       </Modal>
+5031:       <Modal open={vaultPanel} onClose={() => setVaultPanel(false)} title="Markdown 資料夾">
+5032:         {vaultPanel && <FeatureBoundary label="Markdown 資料夾" fallback={<Loading/>}><VaultPanel notebooks={notebooks} onOpen={id => { setVaultPanel(false); void openNote(id); }}/></FeatureBoundary>}
+5033:       </Modal>
+5034:       <Modal
+5035:         open={newNotebook}
+5036:         onClose={() => {
+5037:           setNewNotebook(false);
+5038:           setConfirmDeleteNotebook(false);
+5039:         }}
+5040:         title={renamingNotebook ? "編輯筆記本" : "新增筆記本"}
+5041:         className="small-modal"
+5042:       >
+5043:         <form
+5044:           className="settings-form"
+5045:           onSubmit={(e) => {
+5046:             e.preventDefault();
+5047:             saveNotebook();
+5048:           }}
+5049:         >
+5050:           <label>
+5051:             名稱
+5052:             <input
+5053:               aria-label="筆記本名稱"
+5054:               autoFocus
+5055:               value={notebookName}
+5056:               onChange={(e) => setNotebookName(e.target.value)}
+5057:               required
+5058:             />
+5059:           </label>
+5060:           <div className="notebook-parent-field">
+5061:             <span>位置</span>
+5062:             <button type="button" aria-label="上層筆記本" onClick={() => setChooseNotebookParent(true)}>
+5063:               <Folder size={15}/>{booksById.get(notebookParent)?.name || "最上層"}<ChevronDown size={14}/>
+5064:             </button>
+5065:           </div>
+5066:           <div className="modal-form-actions">
+5067:             {renamingNotebook && renamingNotebook !== "inbox" && (
+5068:               confirmDeleteNotebook ? (
+5069:                 <div className="inline-confirm">
+5070:                   <span>筆記將移至收件匣</span>
+5071:                   <button
+5072:                     type="button"
+5073:                     className="danger-button"
+5074:                     onClick={() => void deleteNotebook()}
+5075:                   >
+5076:                     確認刪除
+5077:                   </button>
+5078:                   <button
+5079:                     type="button"
+5080:                     onClick={() => setConfirmDeleteNotebook(false)}
+5081:                   >
+5082:                     保留
+5083:                   </button>
+5084:                 </div>
+5085:               ) : (
+5086:                 <button
+5087:                   type="button"
+5088:                   className="danger-text"
+5089:                   onClick={() => setConfirmDeleteNotebook(true)}
+5090:                 >
+5091:                   刪除筆記本
+5092:                 </button>
+5093:               )
+5094:             )}
+5095:             <button type="submit" className="primary-button">
+5096:               儲存
+5097:             </button>
+5098:           </div>
+5099:         </form>
+5100:       </Modal>
+5101:       <Modal open={tutorials} onClose={() => setTutorials(false)} title="操作教學" className="tutorial-modal">
+5102:         {tutorials && (
+5103:           <div className="tutorial-body">
+5104:             <div className="tutorial-chapters" role="group" aria-label="選擇教學影片">
+5105:               {tutorialLessons.map((lesson, index) => (
+5106:                 <button
+5107:                   key={lesson.file}
+5108:                   aria-pressed={index === tutorialIndex}
+5109:                   aria-controls="tutorial-player"
+5110:                   onClick={() => setTutorialIndex(index)}

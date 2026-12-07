@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-07T15:54:45.587936+00:00",
+  "checks": [
+    {
+      "check": "node syntax app.js",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "check": "node syntax sw.js",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "check": "product relative resources",
+      "links": [
+        {
+          "reference": "assets/icon.svg",
+          "exists": true
+        },
+        {
+          "reference": "manifest.webmanifest",
+          "exists": true
+        },
+        {
+          "reference": "style.css",
+          "exists": true
+        },
+        {
+          "reference": "app.js",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "check": "manifest.webmanifest parses",
+      "passed": true
+    }
+  ],
+  "project_wide_check": "Not invoked: scripts/check.py traverses every docs markdown/html file, outside this task\u2019s permitted study and evidence boundaries."
+}

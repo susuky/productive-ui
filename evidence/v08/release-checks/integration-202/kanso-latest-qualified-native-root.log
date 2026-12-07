@@ -1,0 +1,67 @@
+Exception in callback SyncBase._sync.<locals>.<lambda>(<Task finishe...navigation.')>) at /home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py:111
+handle: <Handle SyncBase._sync.<locals>.<lambda>(<Task finishe...navigation.')>) at /home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py:111>
+Traceback (most recent call last):
+  File "/home/nvidia/miniforge3/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 111, in <lambda>
+    task.add_done_callback(lambda _: g_self.switch())
+                                     ^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 548, in _listener_with_error_handler_attached
+    potential_future = listener(params)
+                       ^^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 201, in <lambda>
+    lambda params: self._on_response(
+                   ^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 731, in _on_response
+    page.emit(Page.Events.Response, response)
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/pyee/asyncio.py", line 70, in emit
+    return super().emit(event, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/pyee/base.py", line 220, in emit
+    handled = self._call_handlers(event, args, kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/pyee/base.py", line 196, in _call_handlers
+    self._emit_run(f, args, kwargs)
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/pyee/asyncio.py", line 81, in _emit_run
+    self.emit("error", exc)
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/pyee/asyncio.py", line 70, in emit
+    return super().emit(event, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/pyee/base.py", line 223, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/pyee/base.py", line 181, in _emit_handle_potential_error
+    raise error
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/pyee/asyncio.py", line 79, in _emit_run
+    coro: Any = f(*args, **kwargs)
+                ^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_impl_to_api_mapping.py", line 139, in wrapper_func
+    return handler(
+           ^^^^^^^^
+  File "/home/nvidia/ping/productive-ui/docs/reviews/v08/release-checks/integration-202/verify-kanso-latest-qualified-native.py", line 60, in native_response
+    except Exception:item["bodyText"]=response.text()
+                                      ^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 672, in text
+    return mapping.from_maybe_impl(self._sync(self._impl_obj.text()))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_network.py", line 905, in text
+    content = await self.body()
+              ^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_network.py", line 898, in body
+    binary = await self._channel.send(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/markword/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found
+Response body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.
+{"complete": false, "failure": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/docs/reviews/v08/release-checks/integration-202/verify-kanso-latest-qualified-native.py\", line 288, in <module>\n    assert not online_native[\"captureDrafts\"]\n               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\nKeyError: 'captureDrafts'\n", "ownedPortsClosed": {"24464": true, "24465": true, "24466": true, "24467": true}, "output": "/home/nvidia/ping/productive-ui/evidence/v08/release-checks/integration-202/kanso-native-latest-qualified"}
+Traceback (most recent call last):
+  File "/home/nvidia/ping/productive-ui/docs/reviews/v08/release-checks/integration-202/verify-kanso-latest-qualified-native.py", line 288, in <module>
+    assert not online_native["captureDrafts"]
+               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'captureDrafts'

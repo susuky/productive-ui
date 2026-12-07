@@ -1,0 +1,2092 @@
+--- baseline/src/App.tsx
++++ current/src/App.tsx
+@@ -1,3 +1,6 @@
++import { getFormatLocale } from "./lib/i18n";
++import LanguageSelector from "./components/LanguageSelector";
++import { t as uiText, useLocale } from "./lib/i18n";
+ import { downloadOfflineWorkspace, downloadWorkspaceWithCaptureDrafts, restoreWorkspaceCaptureDrafts, saveDisplayPreference, maintainOfflineWorkspace } from "./lib/offlineWorkspace";
+ import type { SearchPanelState } from "./components/SearchPanel";
+ import { importableCanvasFile } from "./lib/nativeCanvasImport";
+@@ -172,10 +175,10 @@
+ }
+ const mobileViewport = "(max-width: 760px)";
+ const tutorialLessons = [
+-  { title: "書櫃、資料列與檢視", file: "tutorial-notion" },
+-  { title: "搜尋、編輯與整理", file: "tutorial-workspace" },
+-  { title: "Markdown 與互動教材", file: "tutorial-editors" },
+-  { title: "圖譜、白板與 AI 助理", file: "tutorial-connections" },
++  { get title() { return uiText("書櫃、資料列與檢視"); }, file: "tutorial-notion" },
++  { get title() { return uiText("搜尋、編輯與整理"); }, file: "tutorial-workspace" },
++  { get title() { return uiText("Markdown 與互動教材"); }, file: "tutorial-editors" },
++  { get title() { return uiText("圖譜、白板與 AI 助理"); }, file: "tutorial-connections" },
+ ];
+ 
+ type ImportProblem = { name: string; error: string; attachment_id?: string };
+@@ -223,18 +226,18 @@
+   return created ? note.list_created_at ?? note.created_at : note.list_updated_at ?? note.updated_at;
+ }
+ const scopeLabels: Record<string, string> = {
+-  all: "所有筆記",
+-  inbox: "收件匣",
+-  recent: "最近",
+-  favorites: "收藏",
+-  trash: "垃圾桶",
+-  canvas: "白板",
++  get all() { return uiText("所有筆記"); },
++  get inbox() { return uiText("收件匣"); },
++  get recent() { return uiText("最近"); },
++  get favorites() { return uiText("收藏"); },
++  get trash() { return uiText("垃圾桶"); },
++  get canvas() { return uiText("白板"); },
+ };
+ const emptyScopeText: Partial<Record<Scope, string>> = {
+-  favorites: "尚未收藏筆記",
+-  recent: "沒有最近開啟的筆記",
+-  canvas: "還沒有白板",
+-  trash: "垃圾桶是空的",
++  get favorites() { return uiText("尚未收藏筆記"); },
++  get recent() { return uiText("沒有最近開啟的筆記"); },
++  get canvas() { return uiText("還沒有白板"); },
++  get trash() { return uiText("垃圾桶是空的"); },
+ };
+ function listLocation(params: URLSearchParams): ListLocation | undefined {
+   if (params.get("view") !== "list") return;
+@@ -296,6 +299,7 @@
+   className?: string;
+   headerActions?: ReactNode;
+ }) {
++  useLocale();
+   const ref = useRef<HTMLDialogElement>(null);
+   useLayoutEffect(() => {
+     if (open && ref.current && !ref.current.open) {
+@@ -326,7 +330,7 @@
+         <header className="modal-header">
+           <h2>{title}</h2>
+           {headerActions}
+-          <button aria-label="關閉" className="icon-button" onClick={onClose}>
++          <button aria-label={uiText("關閉")} className="icon-button" onClick={onClose}>
+             <X size={18} />
+           </button>
+         </header>
+@@ -336,9 +340,10 @@
+   );
+ }
+ function Loading({ excerpt }: { excerpt?: string }) {
++  useLocale();
+   return (
+-    <div className="loading-surface" role="status" aria-label="開啟筆記">
+-      <span className="sr-only">開啟中</span>
++    <div className="loading-surface" role="status" aria-label={uiText("開啟筆記")}>
++      <span className="sr-only">{uiText("開啟中")}</span>
+       <div className="loading-document" aria-hidden="true">
+         {excerpt && <p className="opening-excerpt">{excerpt}</p>}
+         <span className="skeleton-line" />
+@@ -364,6 +369,7 @@
+   defaultWidth: number;
+   onResize: (value: number) => void;
+ }) {
++  useLocale();
+   return (
+     <div
+       className="pane-resizer"
+@@ -375,7 +381,7 @@
+       aria-valuemax={max}
+       aria-valuenow={Math.round(width)}
+       aria-valuetext={Math.round(width) + " px"}
+-      title={name + " · 點兩下還原"}
++      title={name + uiText(" · 點兩下還原")}
+       onDoubleClick={() => onResize(defaultWidth)}
+       tabIndex={0}
+       onKeyDown={(e) => {
+@@ -414,6 +420,7 @@
+ const captureOpenKey = "kanso-quick-capture-open";
+ 
+ export default function App() {
++  useLocale();
+   const [requiresAuth, setRequiresAuth] = useState(sessionLocked),
+     [accessCode, setAccessCode] = useState(""),
+     [authBusy, setAuthBusy] = useState(false),
+@@ -778,7 +785,7 @@
+   const listId = scope === "notebook" ? notebookId : scope === "tag" ? tag : "";
+   const defaultCreateKind: NoteKind = scope === "canvas" && !wideWorkspace && (!mobileDetail || active?.kind === "canvas") ? "canvas" : "document";
+   const createDestination = knowledgeDesk ? defaultNotebook : scope === "notebook" ? notebookId : scope === "inbox" ? "inbox" : defaultNotebook;
+-  const createLabel = defaultCreateKind === "canvas" ? "新增白板" : booksById.get(createDestination)?.page ? "新增子頁" : "新增筆記";
++  const createLabel = defaultCreateKind === "canvas" ? uiText("新增白板") : booksById.get(createDestination)?.page ? uiText("新增子頁") : uiText("新增筆記");
+   const captureNotebook = booksById.has(captureDraft.notebookId) ? captureDraft.notebookId : defaultNotebook;
+   const { text: captureText, files: captureFiles, url: captureUrl, title: captureTitle } = captureDraft;
+   const captureWebPage = !captureFiles.length && !captureUrl && /^https?:\/\/\S+$/i.test(captureText.trim());
+@@ -945,7 +952,7 @@
+       await pauseCollab();
+       if (authMethod === "google") {
+         const response = await fetch("/auth/logout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+-        if (!response.ok) throw new Error("登出未完成，請再試一次");
++        if (!response.ok) throw new Error(uiText("登出未完成，請再試一次"));
+         const result = await response.json();
+         location.assign(result.logoutUrl);
+       } else await api("/auth/logout", { method: "POST", body: "{}" });
+@@ -1454,7 +1461,7 @@
+       if (!request.signal.aborted && run === openRun.current) {
+         if (!old && (!summary || e.status)) {
+           setActive(null);
+-          setDetailError({ id, block, summary, message: e.message || "無法開啟筆記" });
++          setDetailError({ id, block, summary, message: e.message || uiText("無法開啟筆記") });
+         }
+         if (e.status === 401 || old && navigator.onLine) report(e);
+       }
+@@ -1466,7 +1473,7 @@
+   async function addLocalNote(note: LocalNote, mode: OpenMode = "current", syncBeforeOpen = false) {
+     try { rememberLocalNote(note); }
+     catch (error) {
+-      if (!navigator.onLine) throw new Error("裝置無法儲存筆記，請在連線後重試。", { cause: error });
++      if (!navigator.onLine) throw new Error(uiText("裝置無法儲存筆記，請在連線後重試。"), { cause: error });
+       note = await api<Note>("/notes", { method: "POST", body: JSON.stringify(note) });
+     }
+     cacheNote(note);
+@@ -1486,7 +1493,7 @@
+   }
+   async function createNote(
+     kind: NoteKind = defaultCreateKind,
+-    title = "未命名",
++    title = uiText("未命名"),
+     content?: any,
+     mode: OpenMode = "current",
+     graphLink?: GraphNoteLink,
+@@ -1508,7 +1515,7 @@
+       if (!knowledgeDesk && scope === "tag") n.tags = [tag];
+       if (graphLink) n.graphLink = { id: uuidv4(), source: graphLink.sourceId, type: graphLink.type || "related" };
+       await addLocalNote(n, mode, Boolean(graphLink));
+-      if (title === "未命名")
++      if (title === uiText("未命名"))
+         requestAnimationFrame(() =>
+           document.querySelector<HTMLTextAreaElement>(".document-title")?.select(),
+         );
+@@ -1559,7 +1566,7 @@
+       await htmlFlushRef.current?.(); void flushTitle().catch(report);
+       const parent = localNote(parentId) || cache.current.get(parentId) || allNotes.find(item=>item.id===parentId) || await api<Note>("/notes/" + parentId);
+       if (parent.kind === "database") { await createDatabasePage(parent.id); return; }
+-      const n = newLocalNote("document", "未命名", parent.notebook_id);
++      const n = newLocalNote("document", uiText("未命名"), parent.notebook_id);
+       n.parentPageId = parentId; n.attachToParent = true;
+       await addLocalNote(n);
+       requestAnimationFrame(() => document.querySelector<HTMLTextAreaElement>(".document-title")?.select());
+@@ -1665,7 +1672,7 @@
+   }
+   async function patchNote(id: string, patch: Partial<Note>, onError = report) {
+     try { persistMetadataDraft(id, patch); }
+-    catch (e) { report(new Error("裝置無法保存草稿，請釋放瀏覽器儲存空間後重試。")); }
++    catch (e) { report(new Error(uiText("裝置無法保存草稿，請釋放瀏覽器儲存空間後重試。"))); }
+     const local = localNote(id);
+     if (local) {
+       acceptDetail(local);
+@@ -1706,7 +1713,7 @@
+       return {...book,...(book.page?{page:update(book.page)}:{}),...(book.childPages?{childPages:book.childPages.map(update)}:{}),...(book.rootPages?{rootPages:book.rootPages.map(update)}:{})};
+     }));
+     const result = await writing;
+-    if (navigator.onLine && failedMetadataIds.current.has(id)) throw new Error("儲存失敗，請重試");
++    if (navigator.onLine && failedMetadataIds.current.has(id)) throw new Error(uiText("儲存失敗，請重試"));
+     return result;
+   }
+   async function retryLocalMetadata(id: string) {
+@@ -1751,7 +1758,7 @@
+     const request: NonNullable<typeof importRequest.current> = { controller: new AbortController(), phase: "uploading" };
+     importRequest.current = request;
+     if (confirmation) setImportReviewBusy(true);
+-    setTransferFeedback({ title: "正在準備匯入…", pending: true, importPhase: "uploading" });
++    setTransferFeedback({ title: uiText("正在準備匯入…"), pending: true, importPhase: "uploading" });
+     try {
+       const uploads: File[] = [];
+       for (const file of selectedFiles) {
+@@ -1774,21 +1781,21 @@
+         onProgress: (loaded, total) => {
+           if (request.phase !== "uploading") return;
+           setTransferFeedback({
+-            title: "正在上傳 " + selectedFiles.length + " 個檔案 · " + (total ? Math.floor(loaded / total * 100) : 0) + "%",
++            title: uiText("正在上傳 ") + selectedFiles.length + uiText(" 個檔案 · ") + (total ? Math.floor(loaded / total * 100) : 0) + "%",
+             pending: true, importPhase: "uploading", progress: { loaded, total },
+           });
+         },
+         onApplying: () => {
+           request.phase = "applying";
+           setTransferFeedback({
+-            title: confirmation ? "正在套用匯入選擇…" : "正在匯入 " + selectedFiles.length + " 個檔案…",
++            title: confirmation ? uiText("正在套用匯入選擇…") : uiText("正在匯入 ") + selectedFiles.length + uiText(" 個檔案…"),
+             pending: true, importPhase: "applying",
+           });
+         },
+       });
+       const problems = result.errors || [];
+       if (!response.ok && !problems.length) {
+-        throw Object.assign(new Error(result.error || "匯入失敗"), { status: response.status });
++        throw Object.assign(new Error(result.error || uiText("匯入失敗")), { status: response.status });
+       }
+       const imported = result.notes || result.imported || [];
+       if (imported.length) {
+@@ -1804,7 +1811,7 @@
+           reviews: result.reviews,
+           notebookId: targetNotebook,
+         });
+-        setTransferFeedback({ title: result.reviews.every(review => review.provider !== "obsidian") ? "Notion 匯入需要選擇版本" : "匯入需要選擇版本", problems, warnings: result.warnings });
++        setTransferFeedback({ title: result.reviews.every(review => review.provider !== "obsidian") ? uiText("Notion 匯入需要選擇版本") : uiText("匯入需要選擇版本"), problems, warnings: result.warnings });
+         return;
+       }
+       if (confirmation && problems.length) {
+@@ -1819,14 +1826,14 @@
+       const updated = result.updated?.length || 0, copied = result.copied?.length || 0;
+       const added = Math.max(0, imported.length - updated - copied);
+       const summary = [
+-        added ? "已匯入 " + added + " 篇筆記" : "",
+-        updated ? "已更新 " + updated + " 篇筆記" : "",
+-        copied ? "另存 " + copied + " 篇來源副本" : "",
+-        result.reused?.length ? "保留 " + result.reused.length + " 篇筆記" : "",
++        added ? uiText("已匯入 ") + added + uiText(" 篇筆記") : "",
++        updated ? uiText("已更新 ") + updated + uiText(" 篇筆記") : "",
++        copied ? uiText("另存 ") + copied + uiText(" 篇來源副本") : "",
++        result.reused?.length ? uiText("保留 ") + result.reused.length + uiText(" 篇筆記") : "",
+       ].filter(Boolean);
+       setTransferFeedback({
+-        title: problems.length && !summary.length ? problems.length + " 個檔案匯入失敗"
+-          : (summary.join("，") || "已匯入 0 篇筆記") + (problems.length ? "，" + problems.length + " 個檔案失敗" : ""),
++        title: problems.length && !summary.length ? problems.length + uiText(" 個檔案匯入失敗")
++          : (summary.join("，") || uiText("已匯入 0 篇筆記")) + (problems.length ? "，" + problems.length + uiText(" 個檔案失敗") : ""),
+         problems,
+         warnings: result.warnings,
+       });
+@@ -1835,14 +1842,14 @@
+       const cancelled = error.cancelled || request.controller.signal.aborted;
+       if (cancelled) {
+         setTransferFeedback(error.uploadId ? {
+-          title: "上傳已停止", cancelUploadId: error.uploadId,
+-          problems: [{ name: "", error: "暫存檔尚未清除，連線恢復後請重試取消。" }],
+-        } : { title: "已取消上傳" });
++          title: uiText("上傳已停止"), cancelUploadId: error.uploadId,
++          problems: [{ name: "", error: uiText("暫存檔尚未清除，連線恢復後請重試取消。") }],
++        } : { title: uiText("已取消上傳") });
+       } else {
+         const message = importFailureMessage(error, request.phase === "applying");
+         if (confirmation) setImportReview(previous => previous ? { ...previous, error: message } : previous);
+         setTransferFeedback({
+-          title: "匯入失敗", problems: [{ name: "", error: message }],
++          title: uiText("匯入失敗"), problems: [{ name: "", error: message }],
+           ...(request.phase === "uploading" ? { importRetry: { files: selectedFiles, confirmation, uploadId: error.uploadId } } : {}),
+         });
+       }
+@@ -1856,15 +1863,15 @@
+     const request = importRequest.current;
+     if (!request || request.phase !== "uploading") return;
+     request.phase = "cancelling";
+-    setTransferFeedback({ title: "正在取消上傳…", pending: true, importPhase: "cancelling" });
++    setTransferFeedback({ title: uiText("正在取消上傳…"), pending: true, importPhase: "cancelling" });
+     request.controller.abort();
+   }
+   async function retryImport(retry: ImportRetry) {
+     if (retry.uploadId) {
+-      setTransferFeedback({ title: "正在清除暫存檔…", pending: true, importPhase: "cancelling" });
++      setTransferFeedback({ title: uiText("正在清除暫存檔…"), pending: true, importPhase: "cancelling" });
+       try { await discardImportUpload(retry.uploadId); }
+       catch (error) {
+-        setTransferFeedback({ title: "匯入失敗", importRetry: retry,
++        setTransferFeedback({ title: uiText("匯入失敗"), importRetry: retry,
+           problems: [{ name: "", error: importFailureMessage(error as Error) }] });
+         return;
+       }
+@@ -1872,19 +1879,19 @@
+     await importFiles(retry.files, retry.confirmation);
+   }
+   async function retryCancelImportUpload(uploadId: string) {
+-    setTransferFeedback({ title: "正在取消上傳…", pending: true, importPhase: "cancelling" });
++    setTransferFeedback({ title: uiText("正在取消上傳…"), pending: true, importPhase: "cancelling" });
+     try {
+       await discardImportUpload(uploadId);
+-      setTransferFeedback({ title: "已取消上傳" });
++      setTransferFeedback({ title: uiText("已取消上傳") });
+     } catch {
+-      setTransferFeedback({ title: "上傳已停止", cancelUploadId: uploadId,
+-        problems: [{ name: "", error: "暫存檔尚未清除，連線恢復後請重試取消。" }] });
++      setTransferFeedback({ title: uiText("上傳已停止"), cancelUploadId: uploadId,
++        problems: [{ name: "", error: uiText("暫存檔尚未清除，連線恢復後請重試取消。") }] });
+     }
+   }
+   function cancelImportReview() {
+     if (importReviewBusy || !importReview) return;
+     setImportReview(null);
+-    setTransferFeedback({ title: "已取消這次匯入" });
++    setTransferFeedback({ title: uiText("已取消這次匯入") });
+   }
+   async function retryAttachmentText(problem: ImportProblem) {
+     if (!problem.attachment_id) return;
+@@ -1923,8 +1930,8 @@
+     const request = releaseBackupRequest(true);
+     if (!request) return;
+     setTransferFeedback({
+-      title: "匯出連線已中斷",
+-      problems: [{ name: "", error: request.selected ? "連線恢復後可重新匯出。" : "連線恢復後可繼續準備或下載。" }],
++      title: uiText("匯出連線已中斷"),
++      problems: [{ name: "", error: request.selected ? uiText("連線恢復後可重新匯出。") : uiText("連線恢復後可繼續準備或下載。") }],
+       ...(!request.selected ? { backupRetry: { requestId: request.id } } : {}),
+     });
+   }
+@@ -1932,7 +1939,7 @@
+     const request = releaseBackupRequest(true);
+     if (request && !request.selected) {
+       void api("/export/workspace/" + encodeURIComponent(request.id), { method: "DELETE" }).catch(() => {});
+-      setTransferFeedback({ title: "已取消匯出", backupRetry: {} });
++      setTransferFeedback({ title: uiText("已取消匯出"), backupRetry: {} });
+     } else setTransferFeedback(null);
+   }
+   function backupFrame(id: string) {
+@@ -1947,7 +1954,7 @@
+     if (!request || request.id !== data.requestId) return;
+     if (data.state === "preparing") {
+       if (!request.downloadStarted) setTransferFeedback({ title:
+-        data.stage === "courses" ? "正在收集教材…" : data.stage === "archive" ? "正在封裝備份…" : "正在建立備份…",
++        data.stage === "courses" ? uiText("正在收集教材…") : data.stage === "archive" ? uiText("正在封裝備份…") : uiText("正在建立備份…"),
+         pending: true,
+       });
+       return;
+@@ -1957,7 +1964,7 @@
+       request.downloadStarted = true;
+       if (request.captureDrafts?.length) {
+         request.clientDownload = true;
+-        setTransferFeedback({ title: "備份已備妥，正在下載…", pending: true });
++        setTransferFeedback({ title: uiText("備份已備妥，正在下載…"), pending: true });
+         void downloadWorkspaceWithCaptureDrafts(data.downloadUrl, request.captureDrafts, request.controller?.signal)
+           .then(() => receiveBackup({ ...data, ...request.completion, state: "completed" }, true))
+           .catch((reason: Error) => {
+@@ -1978,18 +1985,18 @@
+           }
+         } catch {}
+       };
+-      setTransferFeedback({ title: "備份已備妥，正在下載…", pending: true });
++      setTransferFeedback({ title: uiText("備份已備妥，正在下載…"), pending: true });
+       frame.src = data.downloadUrl;
+       return;
+     }
+     if (data.state === "downloading") {
+-      setTransferFeedback({ title: "備份已備妥，正在下載…", pending: true });
++      setTransferFeedback({ title: uiText("備份已備妥，正在下載…"), pending: true });
+       return;
+     }
+     if (data.state === "error" || data.state === "cancelled") {
+       releaseBackupRequest(true);
+       setTransferFeedback({
+-        title: data.state === "cancelled" ? "已取消匯出" : "匯出失敗",
++        title: data.state === "cancelled" ? uiText("已取消匯出") : uiText("匯出失敗"),
+         ...(data.error ? { problems: [{ name: "", error: data.error }] } : {}),
+         ...(!request.selected ? { backupRetry: data.downloadUrl ? { requestId: request.id } : {} } : {}),
+       });
+@@ -2002,10 +2009,10 @@
+     // the HTTP response has crossed a service worker or the browser download UI.
+     const count = Number(data.missingCount) || 0;
+     const warnings: ImportProblem[] = (data.missingAssets || []).map(item => ({
+-      name: typeof item === "string" ? item : item.path, error: "來源檔案已不存在",
++      name: typeof item === "string" ? item : item.path, error: uiText("來源檔案已不存在"),
+     }));
+-    if (count) warnings.push({ name: "", error: count + " 個缺失檔案已列入備份內的 backup-notices.txt。" });
+-    setTransferFeedback({ title: request.selected ? "已匯出 " + data.count + " 篇筆記" : "已匯出完整工作區", warnings });
++    if (count) warnings.push({ name: "", error: count + uiText(" 個缺失檔案已列入備份內的 backup-notices.txt。") });
++    setTransferFeedback({ title: request.selected ? uiText("已匯出 ") + data.count + uiText(" 篇筆記") : uiText("已匯出完整工作區"), warnings });
+   }
+   async function pollBackup(request: NonNullable<typeof backupRequest.current>) {
+     if (backupRequest.current !== request) return;
+@@ -2021,21 +2028,21 @@
+   async function downloadBackup(ids?: string[], retryId?: string) {
+     if (backupRequest.current) return;
+     if (!navigator.onLine && !ids) {
+-      setTransferFeedback({ title: "正在匯出這台裝置的完整工作區…", pending: true });
++      setTransferFeedback({ title: uiText("正在匯出這台裝置的完整工作區…"), pending: true });
+       try {
+         await flushEditors(); await flushTitle();
+         await captureStore.current?.flush(); await captureDraftWrites.current;
+         const { notes: count } = await downloadOfflineWorkspace();
+-        setTransferFeedback({ title: "已匯出完整工作區 · " + count + " 篇，含目前離線編輯" });
++        setTransferFeedback({ title: uiText("已匯出完整工作區 · ") + count + uiText(" 篇，含目前離線編輯") });
+       } catch (reason) {
+-        setTransferFeedback({ title: "工作區尚未完整備妥", problems: [{ name: "", error: (reason as Error).message }], backupRetry: {} });
++        setTransferFeedback({ title: uiText("工作區尚未完整備妥"), problems: [{ name: "", error: (reason as Error).message }], backupRetry: {} });
+       }
+       return;
+     }
+     const id = retryId || uuidv4();
+     const request: NonNullable<typeof backupRequest.current> = { id, selected: Boolean(ids), controller: new AbortController() };
+     backupRequest.current = request;
+-    setTransferFeedback({ title: "正在建立備份…", pending: true });
++    setTransferFeedback({ title: uiText("正在建立備份…"), pending: true });
+     if (ids) {
+       const frame = request.frame = backupFrame(id), form = document.createElement("form");
+       form.method = "POST"; form.action = "/api/export/selected"; form.target = frame.name; form.hidden = true;
+@@ -2096,7 +2103,7 @@
+       const store = new CaptureDraftStore(seedText ? "kanso:quick-capture:" + params : "kanso:quick-capture");
+       captureStore.current = store;
+       draft = await store.recover() || draft;
+-    } catch { setCaptureError("無法讀取裝置上的草稿。"); }
++    } catch { setCaptureError(uiText("無法讀取裝置上的草稿。")); }
+     captureOpening.current = false;
+     setCaptureDraft(draft);
+     showCapture();
+@@ -2110,18 +2117,18 @@
+     const store = captureStore.current;
+     if (!store) return;
+     try { await store.write(draft); }
+-    catch { setCaptureError("裝置無法保留這份草稿，請保持此頁開啟。"); }
++    catch { setCaptureError(uiText("裝置無法保留這份草稿，請保持此頁開啟。")); }
+   }
+   async function loadSharedCapture(id: string) {
+     const saved = await caches.open("kanso-share-drafts");
+     const prefix = "/__share/" + encodeURIComponent(id) + "/";
+     const response = await saved.match(prefix + "metadata");
+-    if (!response) throw new Error("分享內容已儲存或移除");
++    if (!response) throw new Error(uiText("分享內容已儲存或移除"));
+     const data = await response.json();
+     const files: File[] = [];
+     for (const file of data.files || []) {
+       const attachment = await saved.match(prefix + file.index);
+-      if (!attachment) throw new Error("分享附件未完整保存");
++      if (!attachment) throw new Error(uiText("分享附件未完整保存"));
+       files.push(new File([await attachment.blob()], file.name, { type: file.type, lastModified: file.lastModified }));
+     }
+     setCaptureDraft({
+@@ -2151,7 +2158,7 @@
+           index, name: file.name, type: file.type, lastModified: file.lastModified,
+         })),
+       }), { headers: { "Content-Type": "application/json" } }));
+-    }).catch(() => setCaptureError("裝置無法保留這份草稿，請保持此頁開啟。"));
++    }).catch(() => setCaptureError(uiText("裝置無法保留這份草稿，請保持此頁開啟。")));
+   }, [shareDraft, captureText, captureTitle, captureUrl, captureFiles, captureDraft.notebookId, captureDraft.submissionId]);
+   function addCaptureFiles(files: FileList | File[]) {
+     editCapture({ files: [...captureFiles, ...Array.from(files)] });
+@@ -2212,7 +2219,7 @@
+       }
+       if (!savedNote) {
+         if (e.status === 401) report(e);
+-        else setCaptureError(e.message || "儲存失敗，請重試。");
++        else setCaptureError(e.message || uiText("儲存失敗，請重試。"));
+         setCaptureBusy(false);
+         return;
+       }
+@@ -2226,7 +2233,7 @@
+         const prefix = new URL("/__share/" + encodeURIComponent(shareDraft) + "/", location.origin).href;
+         for (const key of await saved.keys()) if (key.url.startsWith(prefix)) await saved.delete(key);
+       } else await captureStore.current?.write(emptyCapture);
+-    } catch { setError("筆記已儲存，裝置上的舊草稿未能清除。"); }
++    } catch { setError(uiText("筆記已儲存，裝置上的舊草稿未能清除。")); }
+     captureStore.current = null;
+     setCaptureDraft(emptyCapture);
+     setShareDraft("");
+@@ -2542,7 +2549,7 @@
+       const detail = value.content ? value : await api("/notes/" + id + "/versions/" + value.id, { signal: request.signal });
+       if (!request.signal.aborted && activeId.current === id) setVersion(detail);
+     } catch (reason) {
+-      if (!request.signal.aborted) setVersionError(reason instanceof Error ? reason.message : "無法開啟版本");
++      if (!request.signal.aborted) setVersionError(reason instanceof Error ? reason.message : uiText("無法開啟版本"));
+     } finally {
+       if (!request.signal.aborted) setVersionLoading(false);
+     }
+@@ -2959,7 +2966,7 @@
+     const current = new Set(ids);
+     if (ids.length !== listTotal || loaded.some((id) => !current.has(id))) {
+       await loadList();
+-      throw new Error("垃圾桶內容已變更，請重新確認。");
++      throw new Error(uiText("垃圾桶內容已變更，請重新確認。"));
+     }
+     return ids;
+   }
+@@ -2993,7 +3000,7 @@
+   const nav = (
+     <>
+       <div className="brand">
+-        <button type="button" className="brand-home" aria-label="kanso 筆記總覽" title="筆記總覽" onClick={() => void showKnowledgeDesk()}>
++        <button type="button" className="brand-home" aria-label={uiText("kanso 筆記總覽")} title={uiText("筆記總覽")} onClick={() => void showKnowledgeDesk()}>
+         <img
+           className="brand-logo"
+           src="/icon.svg"
+@@ -3005,15 +3012,15 @@
+         </button>
+         <button
+           className="icon-button brand-collapse"
+-          aria-label="收合導覽欄"
+-          title="收合導覽欄"
++          aria-label={uiText("收合導覽欄")}
++          title={uiText("收合導覽欄")}
+           onClick={() => setNavHidden(true)}
+         >
+           <PanelLeftClose size={16} />
+         </button>
+         <button
+           className="icon-button mobile-nav-close"
+-          aria-label="關閉導覽"
++          aria-label={uiText("關閉導覽")}
+           onClick={() => setMobileNav(false)}
+         >
+           <X size={17} />
+@@ -3021,12 +3028,12 @@
+       </div>
+       {!knowledgeDesk && <button
+         className="workspace-search"
+-        aria-label="命令面板"
+-        title="搜尋工作區"
++        aria-label={uiText("命令面板")}
++        title={uiText("搜尋工作區")}
+         onClick={() => showCommands()}
+       >
+         <Search size={16} />
+-        <span>搜尋工作區</span>
++        <span>{uiText("搜尋工作區")}</span>
+         <kbd>{shortcutLabel(shortcuts.command)}</kbd>
+       </button>}
+       <div className="new-note-control">
+@@ -3036,7 +3043,7 @@
+         </button>
+         <button
+           className="new-kind-toggle"
+-          aria-label="選擇文件類型"
++          aria-label={uiText("選擇文件類型")}
+           aria-expanded={newMenu}
+           onClick={() => setNewMenu(!newMenu)}
+           onKeyDown={(event) => {
+@@ -3048,11 +3055,11 @@
+         >
+           <ChevronDown size={15} />
+         </button>
+-        <button className="nav-capture icon-button" aria-label="快速記錄" title="快速記錄" onClick={() => void openCapture()}>
++        <button className="nav-capture icon-button" data-ui-action="capture" aria-label={uiText("快速記錄")} title={uiText("快速記錄")} onClick={() => void openCapture()}>
+           <SquarePen size={17} />
+         </button>
+         {newMenu && (
+-          <div className="new-note-menu" aria-label="新增文件" onKeyDown={(event) => {
++          <div className="new-note-menu" aria-label={uiText("新增文件")} onKeyDown={(event) => {
+             if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+             const controls = [...event.currentTarget.querySelectorAll<HTMLElement>("button,summary")].filter((element) => element.getClientRects().length);
+             const index = controls.indexOf(document.activeElement as HTMLElement);
+@@ -3070,16 +3077,16 @@
+                 </button>
+               );
+             })}
+-            <button onClick={() => { setNewMenu(false); void openDaily(); }}><CalendarDays size={16}/>每日筆記</button>
+-            <button onClick={() => { setNewMenu(false); setTemplatesPanel(true); }}><FileText size={16}/>從範本建立</button>
++            <button onClick={() => { setNewMenu(false); void openDaily(); }}><CalendarDays size={16}/>{uiText("每日筆記")}</button>
++            <button onClick={() => { setNewMenu(false); setTemplatesPanel(true); }}><FileText size={16}/>{uiText("從範本建立")}</button>
+             <details className="new-note-advanced">
+-              <summary>其他格式<ChevronRight size={14} /></summary>
++              <summary>{uiText("其他格式")}<ChevronRight size={14} /></summary>
+               <button onClick={() => createNote("markdown")}><FileText size={16} />Markdown</button>
+             </details>
+           </div>
+         )}
+       </div>
+-      <nav className="main-nav" aria-label="主導覽">
++      <nav className="main-nav" aria-label={uiText("主導覽")}>
+         <div className="sidebar-scroll">
+         <div className="primary-nav library-nav">
+           {(
+@@ -3143,7 +3150,7 @@
+             );
+           })}
+         </div>
+-        {!!boot?.settings.savedSearches?.length && <div className="primary-nav saved-search-nav" aria-label="已儲存的搜尋">
++        {!!boot?.settings.savedSearches?.length && <div className="primary-nav saved-search-nav" aria-label={uiText("已儲存的搜尋")}>
+           {boot.settings.savedSearches.map((item: {id:string;title:string}) => <button key={item.id} onClick={() => { setMobileNav(false); setSearchPanel({query:"", savedId:item.id}); }}><Search size={16}/>{item.title}</button>)}
+         </div>}
+         <WorkspaceTree
+@@ -3204,7 +3211,7 @@
+               aria-expanded={tagsExpanded}
+               onClick={() => setTagsExpanded(!tagsExpanded)}
+             >
+-              <span>標籤</span>
++              <span>{uiText("標籤")}</span>
+               {tagsExpanded ? (
+                 <ChevronDown size={14} />
+               ) : (
+@@ -3232,21 +3239,21 @@
+       </div>
+       <div className="nav-bottom">
+         <div className="sidebar-utilities">
+-<details className="workspace-tools-menu"><summary title="工作區工具"><Columns2 size={16}/><span>工具</span><ChevronUp size={12}/></summary>        <div className="popover-menu workspace-tools-options" onClick={event => { if ((event.target as HTMLElement).closest("button")) event.currentTarget.closest("details")?.removeAttribute("open"); }}>
+-          <button className={tasksView ? "active" : ""} aria-current={tasksView ? "page" : undefined} onClick={() => void showTasks()}><ListChecks size={18} />任務</button>
+-          <button className={graph ? "active" : ""} aria-label="知識圖譜" aria-current={graph ? "page" : undefined} onClick={() => showGraph()}><Network size={18} />知識圖譜</button>
+-          <button className={!wideWorkspace && scope === "canvas" ? "active" : ""} aria-current={!wideWorkspace && scope === "canvas" ? "page" : undefined} onClick={() => navigate("canvas")}><PenTool size={18} />白板</button>
++<details className="workspace-tools-menu"><summary title={uiText("工作區工具")}><Columns2 size={16}/><span>{uiText("工具")}</span><ChevronUp size={12}/></summary>        <div className="popover-menu workspace-tools-options" onClick={event => { if ((event.target as HTMLElement).closest("button")) event.currentTarget.closest("details")?.removeAttribute("open"); }}>
++          <button className={tasksView ? "active" : ""} aria-current={tasksView ? "page" : undefined} onClick={() => void showTasks()}><ListChecks size={18} />{uiText("任務")}</button>
++          <button className={graph ? "active" : ""} aria-label={uiText("知識圖譜")} aria-current={graph ? "page" : undefined} onClick={() => showGraph()}><Network size={18} />{uiText("知識圖譜")}</button>
++          <button className={!wideWorkspace && scope === "canvas" ? "active" : ""} aria-current={!wideWorkspace && scope === "canvas" ? "page" : undefined} onClick={() => navigate("canvas")}><PenTool size={18} />{uiText("白板")}</button>
+         </div>
+ </details>
+-          <button title="設定" onClick={() => { setMobileNav(false); setSettings(true); }}><Settings size={16} />設定</button>
++          <button title={uiText("設定")} onClick={() => { setMobileNav(false); setSettings(true); }}><Settings size={16} />{uiText("設定")}</button>
+           <button
+             className={
+               "icon-button" +
+               (scope === "trash" ? " active" : "") +
+               (dropNotebook === "scope:trash" ? " drop-target" : "")
+             }
+-            aria-label="垃圾桶"
+-            title="垃圾桶"
++            aria-label={uiText("垃圾桶")}
++            title={uiText("垃圾桶")}
+             onClick={() => navigate("trash")}
+             onDragOver={(e) => {
+               if (e.dataTransfer.types.includes("kanso/note")) {
+@@ -3268,8 +3275,8 @@
+           >
+             <Trash2 size={16} />
+           </button>
+-          <button className="icon-button" aria-label="操作教學" title="操作教學" onClick={() => { setMobileNav(false); setTutorials(true); }}><CircleHelp size={16} /></button>
+-          <button className="icon-button" aria-label={theme === "light" ? "深色模式" : "淺色模式"} title={theme === "light" ? "深色模式" : "淺色模式"} onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
++          <button className="icon-button" aria-label={uiText("操作教學")} title={uiText("操作教學")} onClick={() => { setMobileNav(false); setTutorials(true); }}><CircleHelp size={16} /></button>
++          <button className="icon-button" aria-label={theme === "light" ? uiText("深色模式") : uiText("淺色模式")} title={theme === "light" ? uiText("深色模式") : uiText("淺色模式")} onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
+             {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
+           </button>
+         </div>
+@@ -3285,9 +3292,9 @@
+         : scopeLabels[scope];
+   const emptyListText = query ? "沒有符合的筆記" : emptyScopeText[scope] || "還沒有筆記";
+   const showingList = (compact && !mobileDetail) || new URLSearchParams(location.search).get("view") === "list";
+-  const browserTitle = !boot || requiresAuth ? "" : knowledgeDesk ? "筆記總覽" : tasksView ? "任務" : courseLibrary ? "教材" : graph ? "知識圖譜"
++  const browserTitle = !boot || requiresAuth ? "" : knowledgeDesk ? uiText("筆記總覽") : tasksView ? uiText("任務") : courseLibrary ? uiText("教材") : graph ? uiText("知識圖譜")
+     : showingList ? listTitle
+-    : active?.title || (detailError ? "無法開啟筆記" : listTitle);
++    : active?.title || (detailError ? uiText("無法開啟筆記") : listTitle);
+   useEffect(() => {
+     document.title = browserTitle ? browserTitle + " · Kanso" : "Kanso";
+   }, [browserTitle]);
+@@ -3400,7 +3407,7 @@
+     if (!active) return;
+     const id = active.id;
+     try { persistMetadataDraft(id, { title: value.trim() || "未命名" }); }
+-    catch { setError("裝置無法保存草稿，請釋放瀏覽器儲存空間後重試。"); }
++    catch { setError(uiText("裝置無法保存草稿，請釋放瀏覽器儲存空間後重試。")); }
+     setActive({ ...active, title: value });
+     if (pendingTitle.current) clearTimeout(pendingTitle.current.timer);
+     setTitlePending(true);
+@@ -3530,7 +3537,7 @@
+     async function openCachedDaily() {
+       const cached = [...localNotes(), ...allNotes, ...cache.current.values()].find(note =>
+         !note.trashed && (note.dailyDate || note.content?.dailyDate) === date);
+-      if (!cached) throw new Error("今天的每日筆記尚未下載，連線後即可開啟或建立。");
++      if (!cached) throw new Error(uiText("今天的每日筆記尚未下載，連線後即可開啟或建立。"));
+       await openNote(cached.id, undefined, "current", cached);
+     }
+     try {
+@@ -3592,7 +3599,7 @@
+       block: pane.pinned ? pane.block : jump?.id === activeId.current ? jump.block : undefined } : secondary;
+     if (!state) return null;
+     const changePane = (change: Partial<EditorPane>) => pane && setEditorPanes(previous => previous.map(item => item.key === pane.key ? { ...item, ...change } : item));
+-    return <FeatureBoundary label="並排筆記" fallback={<Loading/>}><SecondaryNote state={state} notes={allNotes} notebooks={notebooks} theme={theme}
++    return <FeatureBoundary label={uiText("並排筆記")} fallback={<Loading/>}><SecondaryNote state={state} notes={allNotes} notebooks={notebooks} theme={theme}
+       previewOrigin={boot?.previewOrigin || ""} onNavigate={(id, block) => pane ? changePane({id,block,pinned:true}) : setSecondary(current => current ? { ...current, id, block } : null)}
+       onClose={() => pane ? closeEditorPane(pane.key) : setSecondary(null)}
+       onMode={mode => { if (mode === "split") { void openSecondary({ ...state, mode }); setSecondary(null); } else setSecondary(current => current ? { ...current, mode } : null); }}
+@@ -3604,14 +3611,14 @@
+   }
+   const assignedKeys = Object.values(shortcuts);
+   const paletteActions: PaletteAction[] = [
+-    { id: "tasks", title: "任務", keywords: "task todo 提醒 到期 重複 任務", icon: ListChecks, run: () => { void showTasks(); } },
+-    { id: "advanced-search", title: "搜尋筆記與附件", keywords: "搜尋 條件 附件 已儲存 search", icon: Search, run: () => setSearchPanel({query}) },
+-    { id: "daily", title: "每日筆記", keywords: "daily today 今日 日記", icon: CalendarDays, run: () => { void openDaily(); } },
+-    { id: "templates", title: "範本", keywords: "template 範本 模板", icon: FileText, run: () => setTemplatesPanel(true) },
+-    { id: "offline", title: "離線下載", keywords: "offline download 離線 下載", icon: Download, run: () => setOfflineManager(true) },
+-    { id: "workspace-layout", title: "工作區排列", keywords: "workspace layout 工作區 排列", icon: Columns2, run: () => setWorkspacesPanel(true) },
+-    { id: "vault", title: "Markdown 資料夾", keywords: "vault obsidian markdown 同步 資料夾", icon: FolderSync, run: () => setVaultPanel(true) },
+-    ...(active ? [{ id: "split-note", title: "並排閱讀", keywords: "split 窗格 分割 並排", icon: Columns2, run: () => { void openSecondary({ id: tabs.recent.find(item => item.id !== active.id)?.id || active.id, mode: "split" }); } }] : []),
++    { id: "tasks", title: uiText("任務"), keywords: "task todo 提醒 到期 重複 任務", icon: ListChecks, run: () => { void showTasks(); } },
++    { id: "advanced-search", title: uiText("搜尋筆記與附件"), keywords: "搜尋 條件 附件 已儲存 search", icon: Search, run: () => setSearchPanel({query}) },
++    { id: "daily", title: uiText("每日筆記"), keywords: "daily today 今日 日記", icon: CalendarDays, run: () => { void openDaily(); } },
++    { id: "templates", title: uiText("範本"), keywords: "template 範本 模板", icon: FileText, run: () => setTemplatesPanel(true) },
++    { id: "offline", title: uiText("離線下載"), keywords: "offline download 離線 下載", icon: Download, run: () => setOfflineManager(true) },
++    { id: "workspace-layout", title: uiText("工作區排列"), keywords: "workspace layout 工作區 排列", icon: Columns2, run: () => setWorkspacesPanel(true) },
++    { id: "vault", title: uiText("Markdown 資料夾"), keywords: "vault obsidian markdown 同步 資料夾", icon: FolderSync, run: () => setVaultPanel(true) },
++    ...(active ? [{ id: "split-note", title: uiText("並排閱讀"), keywords: "split 窗格 分割 並排", icon: Columns2, run: () => { void openSecondary({ id: tabs.recent.find(item => item.id !== active.id)?.id || active.id, mode: "split" }); } }] : []),
+     {
+       id: "new",
+       title: createLabel,
+@@ -3621,7 +3628,7 @@
+       run: () => {
+         void createNote(
+           undefined,
+-          "未命名",
++          undefined,
+           undefined,
+           commandNewTab ? "new" : "current",
+         );
+@@ -3629,7 +3636,7 @@
+     },
+     {
+       id: "capture",
+-      title: "快速記錄",
++      title: uiText("快速記錄"),
+       keywords: "quick capture 收件匣",
+       icon: SquarePen,
+       shortcut: shortcuts.capture,
+@@ -3637,28 +3644,28 @@
+     },
+     {
+       id: "graph",
+-      title: "知識圖譜",
++      title: uiText("知識圖譜"),
+       keywords: "graph relations 關係",
+       icon: Network,
+       run: () => showGraph(),
+     },
+     {
+       id: "focus",
+-      title: focusMode ? "結束專注模式" : "專注模式",
++      title: focusMode ? uiText("結束專注模式") : uiText("專注模式"),
+       keywords: "focus zen 全螢幕 閱讀",
+       icon: focusMode ? Minimize2 : Maximize2,
+       run: toggleFocus,
+     },
+     {
+       id: "settings",
+-      title: "設定",
++      title: uiText("設定"),
+       keywords: "settings 設定 外觀 快捷鍵",
+       icon: Settings,
+       run: () => setSettings(true),
+     },
+     {
+       id: "agent",
+-      title: "開啟 AI 助理",
++      title: uiText("開啟 AI 助理"),
+       keywords: "assistant 助理 AI",
+       icon: Sparkles,
+       run: () => setAgent(true),
+@@ -3667,7 +3674,7 @@
+       ? [
+           {
+             id: "reopen",
+-            title: "重新開啟關閉的分頁",
++            title: uiText("重新開啟關閉的分頁"),
+             keywords: "reopen tab 復原",
+             icon: History,
+             shortcut: assignedKeys.includes("Ctrl+Shift+T") ? undefined : "Ctrl+Shift+T",
+@@ -3704,11 +3711,9 @@
+             <span className="brand-ring" />
+             kanso
+           </div>
+-          {authMethod !== "google" && <label>
+-            工作區存取碼
+-            <input
++          {authMethod !== "google" && <label>{uiText("工作區存取碼")}<input
+               type="password"
+-              aria-label="工作區存取碼"
++              aria-label={uiText("工作區存取碼")}
+               autoComplete="current-password"
+               autoFocus
+               required
+@@ -3718,7 +3723,7 @@
+           </label>}
+           {error && <p role="alert">{error}</p>}
+           <button type="submit" className="primary-button" disabled={authBusy}>
+-            {authMethod === "google" ? "使用 Google 登入" : authBusy ? "連線中…" : "連線"}
++            {authMethod === "google" ? uiText("使用 Google 登入") : authBusy ? uiText("連線中…") : uiText("連線")}
+           </button>
+         </form>
+       </main>
+@@ -3735,10 +3740,10 @@
+       <main className="workspace-load-error">
+         <div role="alert">
+           <CircleAlert size={28} aria-hidden="true" />
+-          <h1>無法開啟工作區</h1>
++          <h1>{uiText("無法開啟工作區")}</h1>
+           {error && <p>{error}</p>}
+         </div>
+-        <button className="primary-button" onClick={() => location.reload()}>重試</button>
++        <button className="primary-button" onClick={() => location.reload()}>{uiText("重試")}</button>
+       </main>
+     );
+   const showMobileDock = compact && !focusMode && !agent && !(readingCourse && mobileDetail && !wideWorkspace && !browseOnly && !opening);
+@@ -3747,8 +3752,8 @@
+   const inListWorkspace = inMobileList || collectionBrowse;
+   const errorMessage = error && <div role="alert" className={inListWorkspace ? "note-list-error" : "app-error"}>
+     <span>{error}</span>
+-    {inListWorkspace && failedSaveCount > 0 && <button type="button" onClick={() => void retryFailedSaves()}>重試</button>}
+-    <button type="button" aria-label="關閉錯誤訊息" className="icon-button" onClick={() => setError("")}>
++    {inListWorkspace && failedSaveCount > 0 && <button type="button" onClick={() => void retryFailedSaves()}>{uiText("重試")}</button>}
++    <button type="button" aria-label={uiText("關閉錯誤訊息")} className="icon-button" onClick={() => setError("")}>
+       <X size={15} />
+     </button>
+   </div>;
+@@ -3802,15 +3807,15 @@
+         <div className="workspace-drop-overlay">
+           <div className="workspace-drop-card" role="status">
+             <Upload size={19} />
+-            <strong>放開以匯入至工作區</strong>
+-            <button type="button" className="icon-button" aria-label="關閉匯入提示" onClick={clearDropHint}><X size={16}/></button>
++            <strong>{uiText("放開以匯入至工作區")}</strong>
++            <button type="button" className="icon-button" aria-label={uiText("關閉匯入提示")} onClick={clearDropHint}><X size={16}/></button>
+           </div>
+         </div>
+       )}
+-      <aside className="workspace-browse" aria-label="導覽與筆記清單">
++      <aside className="workspace-browse" aria-label={uiText("導覽與筆記清單")}>
+       <div id="workspace-navigation" className="sidebar">{nav}</div>
+       <Resizer
+-        name="導覽欄寬度"
++        name={uiText("導覽欄寬度")}
+         controls="workspace-navigation"
+         width={navWidth}
+         min={180}
+@@ -3821,52 +3826,52 @@
+       <section id="workspace-notes" className={"notes-pane" + (sourceList ? " source-list" : "") + (selecting ? " selecting-notes" : "") + (query.trim() ? " search-results" : "")}>
+         <header className="list-header">
+           {collectionBrowse && <div className="collection-history">
+-            {navHidden && <button type="button" className="icon-button" aria-label="展開導覽欄" onClick={() => setNavHidden(false)}><PanelLeft size={17}/></button>}
+-            <button type="button" className="icon-button" aria-label="上一頁" disabled={!tabs.canBack} onClick={() => tabs.back()}><ChevronLeft size={17}/></button>
+-            <button type="button" className="icon-button" aria-label="下一頁" disabled={!tabs.canForward} onClick={() => tabs.forward()}><ChevronRight size={17}/></button>
++            {navHidden && <button type="button" className="icon-button" aria-label={uiText("展開導覽欄")} onClick={() => setNavHidden(false)}><PanelLeft size={17}/></button>}
++            <button type="button" className="icon-button" aria-label={uiText("上一頁")} disabled={!tabs.canBack} onClick={() => tabs.back()}><ChevronLeft size={17}/></button>
++            <button type="button" className="icon-button" aria-label={uiText("下一頁")} disabled={!tabs.canForward} onClick={() => tabs.forward()}><ChevronRight size={17}/></button>
+           </div>}
+           <button
+             className="icon-button mobile-menu"
+-            aria-label="開啟導覽"
++            aria-label={uiText("開啟導覽")}
+             onClick={() => setMobileNav(true)}
+           >
+             <Menu size={19} />
+           </button>
+           <h1 title={listTitle}>{listTitle}</h1>
+-          {scope !== "trash" && <button type="button" className="icon-button list-create mobile-list-create" aria-label={"在"+listTitle+"新增筆記"} title="新增筆記" onClick={() => void createNote()}><Plus size={18}/></button>}
+-          {collectionBrowse && <button type="button" className="icon-button collection-agent" aria-label="AI 助理" title="AI 助理" onClick={() => { setAgent(true); setPanel(""); }}><Sparkles size={17}/></button>}
++          {scope !== "trash" && <button type="button" className="icon-button list-create mobile-list-create" aria-label={uiText("在 {0} 新增筆記",[listTitle])} title={uiText("新增筆記")} onClick={() => void createNote()}><Plus size={18}/></button>}
++          {collectionBrowse && <button type="button" className="icon-button collection-agent" aria-label={uiText("AI 助理")} title={uiText("AI 助理")} onClick={() => { setAgent(true); setPanel(""); }}><Sparkles size={17}/></button>}
+           <button
+             className="icon-button list-collapse"
+-            aria-label="收合筆記清單"
+-            title="收合筆記清單"
++            aria-label={uiText("收合筆記清單")}
++            title={uiText("收合筆記清單")}
+             onClick={() => { if (wideWorkspace) setWideListShown(false); else setListHidden(true); }}
+           >
+             <PanelRightClose size={16} />
+           </button>
+           <button
+             className="select-loaded"
+-            aria-label={selecting ? "取消選取" : "選取筆記"}
+-            title={selecting ? "取消選取" : "選取筆記"}
++            aria-label={selecting ? uiText("取消選取") : uiText("選取筆記")}
++            title={selecting ? uiText("取消選取") : uiText("選取筆記")}
+             aria-pressed={selecting}
+             disabled={!listMatchesQuery || (!selecting && !sorted.length)}
+             onClick={selecting ? endSelection : beginSelection}
+           >
+             {selecting ? <Check size={15} /> : <ListChecks size={15} />}
+-            {selecting && <span>完成</span>}
++            {selecting && <span>{uiText("完成")}</span>}
+           </button>
+           {scope !== "recent" && (
+             <details className="sort-menu">
+-              <summary className="icon-button" aria-label="排序">
++              <summary className="icon-button" aria-label={uiText("排序")}>
+                 <ArrowUpDown size={16} />
+               </summary>
+               <div className="popover-menu">
+                 {[
+-                  ...(sourceList ? [["source", "頁面順序"]] : []),
+-                  ["manual", "手動排序"],
+-                  ["created", "筆記日期"],
+-                  ["updated", "最近更新"],
+-                  ["title", "依標題"],
+-                  ["oldest", "最早更新"],
++                  ...(sourceList ? [["source", uiText("頁面順序")]] : []),
++                  ["manual", uiText("手動排序")],
++                  ["created", uiText("筆記日期")],
++                  ["updated", uiText("最近更新")],
++                  ["title", uiText("依標題")],
++                  ["oldest", uiText("最早更新")],
+                 ].map(([id, label]) => (
+                   <button
+                     key={id}
+@@ -3890,8 +3895,7 @@
+         <label className="list-search search-field">
+           <Search size={16} />
+           <input
+-            aria-label="搜尋筆記"
+-            placeholder="搜尋這份清單"
++            aria-label={uiText("搜尋筆記")}
+             aria-controls="workspace-note-list"
+             value={query}
+             onKeyDown={(event) => {
+@@ -3919,12 +3923,12 @@
+               listRef.current?.scrollTo(0, 0);
+             }}
+           />
+-          {!!query.trim() && scope !== "trash" && <button type="button" className={"icon-button list-archive-toggle" + (includeArchive ? " active" : "")} aria-label="搜尋封存筆記" title="搜尋封存筆記" aria-pressed={includeArchive} onClick={()=>setIncludeArchive(value=>!value)}><Archive size={15}/></button>}
+-          <button className="icon-button" aria-label="搜尋條件與附件" title="搜尋條件與附件" onClick={() => setSearchPanel({query})}><SlidersHorizontal size={15}/></button>
++          {!!query.trim() && scope !== "trash" && <button type="button" className={"icon-button list-archive-toggle" + (includeArchive ? " active" : "")} aria-label={uiText("搜尋封存筆記")} title={uiText("搜尋封存筆記")} aria-pressed={includeArchive} onClick={()=>setIncludeArchive(value=>!value)}><Archive size={15}/></button>}
++          <button className="icon-button" aria-label={uiText("搜尋條件與附件")} title={uiText("搜尋條件與附件")} onClick={() => setSearchPanel({query})}><SlidersHorizontal size={15}/></button>
+           {query && (
+             <button
+               className="icon-button"
+-              aria-label="清除搜尋"
++              aria-label={uiText("清除搜尋")}
+               onClick={(event) => { setQuery(""); event.currentTarget.closest("label")?.querySelector("input")?.focus(); }}
+             >
+               <X size={13} />
+@@ -3932,36 +3936,31 @@
+           )}
+         </label>
+         {selecting && listMatchesQuery && (
+-          <div className="batch-toolbar" role="group" aria-label="批次操作">
+-            <label className="batch-all" title={`選取已載入的 ${sorted.length} 篇筆記`}>
++          <div className="batch-toolbar" role="group" aria-label={uiText("批次操作")}>
++            <label className="batch-all" title={uiText("選取已載入的 {0} 篇筆記", [sorted.length])}>
+               <input
+                 type="checkbox"
+-                aria-label={allLoadedSelected ? "取消全選" : "選取已載入筆記"}
++                aria-label={allLoadedSelected ? uiText("取消全選") : uiText("選取已載入筆記")}
+                 checked={allLoadedSelected}
+                 ref={(node) => {
+                   if (node) node.indeterminate = selected.size > 0 && !allLoadedSelected;
+                 }}
+                 onChange={() => setSelected(allLoadedSelected ? new Set() : new Set(sorted.filter(note => !note.expenseTarget).map((note) => note.id)))}
+-              />
+-              全選
+-            </label>
+-            <span className="batch-count" aria-live="polite">{selected.size} 篇</span>
+-            <button type="button" aria-label="移至筆記本" disabled={!selected.size} onClick={() => setMoveNotes({ ids: [...selected] })}>
+-              <Folder size={15} />移至…
+-            </button>
++              />{uiText("全選")}</label>
++            <span className="batch-count" aria-live="polite">{selected.size}{" " + uiText("篇")}</span>
++            <button type="button" aria-label={uiText("移至筆記本")} disabled={!selected.size} onClick={() => setMoveNotes({ ids: [...selected] })}>
++              <Folder size={15} />{uiText("移至…")}</button>
+             <button
+               className="batch-export"
+-              aria-label="匯出已選筆記"
++              aria-label={uiText("匯出已選筆記")}
+               disabled={!selected.size}
+               onClick={exportSelected}
+             >
+-              <Download size={15} />
+-              匯出
+-            </button>
++              <Download size={15} />{uiText("匯出")}</button>
+             <button
+               className="icon-button"
+-              aria-label="批次收藏"
+-              title="加入最愛"
++              aria-label={uiText("批次收藏")}
++              title={uiText("加入最愛")}
+               disabled={!selected.size}
+               onClick={() => void batch({ favorite: true })}
+             >
+@@ -3969,8 +3968,8 @@
+             </button>
+             <button
+               className="icon-button"
+-              aria-label={scope === "trash" ? "還原已選筆記" : "刪除已選筆記"}
+-              title={scope === "trash" ? "還原已選筆記" : "移至垃圾桶"}
++              aria-label={scope === "trash" ? uiText("還原已選筆記") : uiText("刪除已選筆記")}
++              title={scope === "trash" ? uiText("還原已選筆記") : uiText("移至垃圾桶")}
+               disabled={!selected.size}
+               onClick={() => void batch({ trashed: scope !== "trash" })}
+             >
+@@ -3986,14 +3985,14 @@
+         {inListWorkspace && errorMessage}
+         {listFailure && <div className="note-list-error" role="alert">
+           <span>{listFailure.message}</span>
+-          <button type="button" onClick={() => { void (listFailure.more ? loadMore() : loadList()); }}>重試</button>
++          <button type="button" onClick={() => { void (listFailure.more ? loadMore() : loadList()); }}>{uiText("重試")}</button>
+         </div>}
+         <div
+           id="workspace-note-list"
+           className="note-list"
+           ref={listRef}
+           role="list"
+-          aria-label="筆記"
++          aria-label={uiText("筆記")}
+           aria-busy={!listMatchesQuery && !listFailure}
+           onScroll={(e) => {
+             const nextTop = e.currentTarget.scrollTop;
+@@ -4052,14 +4051,14 @@
+                   <input
+                     type="checkbox"
+                     className="note-select"
+-                    aria-label={"選取 " + n.title}
++                    aria-label={uiText("選取 ") + n.title}
+                     checked={selected.has(n.id)}
+                     disabled={!listMatchesQuery || !!n.expenseTarget}
+                     onChange={() => toggleRow(n.id)}
+                   />
+-                  {!selecting && !query.trim() && scope!=="recent" && scope!=="trash" && <button type="button" className="list-touch-handle" aria-label={"拖曳排序 "+n.title} title="拖曳排序" onPointerDown={event=>touchListDrag(event,n.id)} onClick={event=>event.stopPropagation()}><GripVertical size={17}/></button>}
++                  {!selecting && !query.trim() && scope!=="recent" && scope!=="trash" && <button type="button" className="list-touch-handle" aria-label={uiText("拖曳排序 ")+n.title} title={uiText("拖曳排序")} onPointerDown={event=>touchListDrag(event,n.id)} onClick={event=>event.stopPropagation()}><GripVertical size={17}/></button>}
+                   {!selecting&&n.expenseTarget&&<span className="list-page-icon"><NoteIcon icon={n.icon} fallback={<Icon size={20}/>}/></span>}
+-                  {!selecting&&!n.expenseTarget&&<button type="button" className="list-page-icon list-icon-edit" aria-label={"更換圖示 "+n.title} title="更換圖示" onClick={event=>{event.stopPropagation();setAppearanceTarget({note:n,field:"icon"});}}><NoteIcon icon={n.icon} fallback={<Icon size={20}/>}/></button>}
++                  {!selecting&&!n.expenseTarget&&<button type="button" className="list-page-icon list-icon-edit" aria-label={uiText("更換圖示 ")+n.title} title={uiText("更換圖示")} onClick={event=>{event.stopPropagation();setAppearanceTarget({note:n,field:"icon"});}}><NoteIcon icon={n.icon} fallback={<Icon size={20}/>}/></button>}
+                   <button
+                     className="note-open"
+                     data-note-id={n.id}
+@@ -4129,8 +4128,8 @@
+                   >
+                     <div className="note-row-copy">
+                       <div className="note-row-title">
+-                        <span>{n.title || "未命名"}</span>
+-                        {n.favorite && <Star className="row-star" size={12} fill="currentColor" aria-label="已收藏" />}
++                        <span>{n.title || uiText("未命名")}</span>
++                        {n.favorite && <Star className="row-star" size={12} fill="currentColor" aria-label={uiText("已收藏")} />}
+                       </div>
+                       {excerpt && excerpt !== n.title && <p>{matchAt < 0 ? excerpt : <>{excerpt.slice(0, matchAt)}<mark>{excerpt.slice(matchAt, matchAt + query.trim().length)}</mark>{excerpt.slice(matchAt + query.trim().length)}</>}</p>}
+                       {!sourceList && <div className="note-row-meta">
+@@ -4141,7 +4140,7 @@
+                   </button>
+                   {!n.expenseTarget && <button
+                     className="row-more icon-button"
+-                    aria-label={"筆記操作 " + n.title}
++                    aria-label={uiText("筆記操作 ") + n.title}
+                     aria-haspopup="dialog"
+                     onClick={(e) => {
+                       const box = e.currentTarget.getBoundingClientRect();
+@@ -4156,14 +4155,14 @@
+           </div>
+           {listMatchesQuery && scope !== "recent" && listRows.length < listTotal && (
+             <button className="load-more" disabled={pageLoading} onClick={loadMore}>
+-              {pageLoading ? "載入中…" : "載入更多"}
++              {pageLoading ? uiText("載入中…") : uiText("載入更多")}
+             </button>
+           )}
+           {listMatchesQuery && !sorted.length && (
+             <div className="empty-list">
+               <span>{emptyListText}</span>
+               {query ? (
+-                <button onClick={() => setQuery("")}>清除搜尋</button>
++                <button onClick={() => setQuery("")}>{uiText("清除搜尋")}</button>
+               ) : (
+                 scope !== "trash" && (
+                   <>
+@@ -4171,7 +4170,7 @@
+                       <Plus size={16} />
+                       {createLabel}
+                     </button>
+-                    {scope === "all" && <button onClick={() => importRef.current?.click()}><Upload size={16} />匯入筆記</button>}
++                    {scope === "all" && <button onClick={() => importRef.current?.click()}><Upload size={16} />{uiText("匯入筆記")}</button>}
+                   </>
+                 )
+               )}
+@@ -4180,13 +4179,13 @@
+         </div>
+         <footer className="list-footer">
+           <span aria-live="polite">
+-            {copiedNote ? "已複製連結" : listFailure && !listMatchesQuery ? "載入失敗" : listMatchesQuery ? (scope === "recent" ? sorted.length : listTotal).toLocaleString("zh-TW") + (sourceList ? " 頁" : " 篇筆記") : "載入中…"}
++            {copiedNote ? uiText("已複製連結") : listFailure && !listMatchesQuery ? uiText("載入失敗") : listMatchesQuery ? (scope === "recent" ? sorted.length : listTotal).toLocaleString(getFormatLocale()) + (sourceList ? uiText(" 頁") : uiText(" 篇筆記")) : uiText("載入中…")}
+           </span>
+-          {scope !== "trash" && <button type="button" className="list-template-create" onClick={() => setTemplatesPanel(true)}><FileText size={14}/>從範本建立</button>}
++          {scope !== "trash" && <button type="button" className="list-template-create" aria-label={uiText("從範本建立")} title={uiText("從範本建立")} onClick={() => setTemplatesPanel(true)}><FileText size={14} aria-hidden="true"/><span>{uiText("從範本建立")}</span></button>}
+         </footer>
+       </section>
+       <Resizer
+-        name="筆記清單寬度"
++        name={uiText("筆記清單寬度")}
+         controls="workspace-notes"
+         width={listWidth}
+         min={240}
+@@ -4198,10 +4197,10 @@
+       <main className={"content-workspace" + (panel && active && !wideWorkspace && !browseOnly ? " has-context" : "") + (headerCollapsed && !wideWorkspace ? " header-collapsed" : "") + (readingCourse ? " is-reading-course" : "")} >
+         {!collectionBrowse && <><DatabasePropertySyncNotice onOpen={id => { void openNote(id); }} /><TaskReminderNotice onOpen={() => void showTasks()} /></>}
+         <header className={"content-toolbar" + (active && !wideWorkspace ? " has-note" : "")}>
+-          {compact && <button type="button" className="icon-button desk-mobile-menu" aria-label="開啟導覽" onClick={() => setMobileNav(true)}><Menu size={19}/></button>}
++          {compact && <button type="button" className="icon-button desk-mobile-menu" aria-label={uiText("開啟導覽")} onClick={() => setMobileNav(true)}><Menu size={19}/></button>}
+           <button
+             className="icon-button mobile-back"
+-            aria-label={active?.expenseReturnId ? "返回記帳" : history.state?.fromNote ? "返回" + (allNotesById.get(history.state.fromNote)?.title || tabs.recent.find(note => note.id === history.state.fromNote)?.title || "上一頁") : history.state?.fromDesk ? "返回總覽" : "返回筆記清單"}
++            aria-label={active?.expenseReturnId ? uiText("返回記帳") : history.state?.fromNote ? uiText("返回") + (allNotesById.get(history.state.fromNote)?.title || tabs.recent.find(note => note.id === history.state.fromNote)?.title || uiText("上一頁")) : history.state?.fromDesk ? uiText("返回總覽") : uiText("返回筆記清單")}
+             onClick={() => {
+               if (active?.expenseReturnId) void openEditorNote(active.expenseReturnId);
+               else if (courseLibrary) closeCourseLibrary();
+@@ -4214,8 +4213,8 @@
+           {focusMode ? (
+             <button
+               className="icon-button focus-exit"
+-              aria-label="結束專注模式"
+-              title="結束專注模式"
++              aria-label={uiText("結束專注模式")}
++              title={uiText("結束專注模式")}
+               onClick={toggleFocus}
+             >
+               <Minimize2 size={17} />
+@@ -4225,8 +4224,8 @@
+               {navHidden && (
+                 <button
+                   className="icon-button desktop-pane-toggle reveal-nav"
+-                  aria-label="展開導覽欄"
+-                  title="展開導覽欄"
++                  aria-label={uiText("展開導覽欄")}
++                  title={uiText("展開導覽欄")}
+                   onClick={() => setNavHidden(false)}
+                 >
+                   <PanelLeft size={17} />
+@@ -4235,8 +4234,8 @@
+               {effectiveListHidden && (
+                 <button
+                   className="icon-button desktop-pane-toggle"
+-                  aria-label="展開筆記清單"
+-                  title="展開筆記清單"
++                  data-ui-action="show-note-list" aria-label={uiText("展開筆記清單")}
++                  title={uiText("展開筆記清單")}
+                   onClick={() => { if (agentDocked) setAgent(false); if (wideWorkspace) setWideListShown(true); else { setDeskReading(false); setListHidden(false); } }}
+                 >
+                   <List size={17} />
+@@ -4247,8 +4246,8 @@
+           <div className="history-control">
+             <button
+               className="icon-button"
+-              aria-label="上一頁"
+-              title={assignedKeys.includes("Alt+ArrowLeft") ? "上一頁" : "上一頁 (Alt+←)"}
++              aria-label={uiText("上一頁")}
++              title={assignedKeys.includes("Alt+ArrowLeft") ? uiText("上一頁") : uiText("上一頁 (Alt+←)")}
+               disabled={!tabs.canBack}
+               onClick={() => tabs.back()}
+             >
+@@ -4256,8 +4255,8 @@
+             </button>
+             <button
+               className="icon-button"
+-              aria-label="下一頁"
+-              title={assignedKeys.includes("Alt+ArrowRight") ? "下一頁" : "下一頁 (Alt+→)"}
++              aria-label={uiText("下一頁")}
++              title={assignedKeys.includes("Alt+ArrowRight") ? uiText("下一頁") : uiText("下一頁 (Alt+→)")}
+               disabled={!tabs.canForward}
+               onClick={() => tabs.forward()}
+             >
+@@ -4265,11 +4264,9 @@
+             </button>
+           </div>
+           {!wideWorkspace && !browseOnly && <PageTrail items={trail} />}
+-          {knowledgeDesk ? <div className="graph-location"><Compass size={15}/>筆記總覽</div> : tasksView ? <div className="graph-location"><ListChecks size={15}/>任務</div> : courseLibrary ? <div className="graph-location"><Folder size={15}/>教材</div> : graph ? (
++          {knowledgeDesk ? <div className="graph-location"><Compass size={15}/>{uiText("筆記總覽")}</div> : tasksView ? <div className="graph-location"><ListChecks size={15}/>{uiText("任務")}</div> : courseLibrary ? <div className="graph-location"><Folder size={15}/>{uiText("教材")}</div> : graph ? (
+             <div className="graph-location">
+-              <Network size={15} />
+-              知識圖譜
+-            </div>
++              <Network size={15} />{uiText("知識圖譜")}</div>
+           ) : (
+             <NoteTabs
+               tabs={tabs.tabs}
+@@ -4298,56 +4295,55 @@
+             {!browseOnly && readingCourse && <div className="course-inline-tools" ref={setMaterialToolbarHost} />}
+             {!browseOnly && active && !wideWorkspace && headerCollapsed && <button
+               className="icon-button header-collapse-toggle"
+-              aria-label={headerCollapsed ? "展開頂部" : "收合頂部"}
+-              title={headerCollapsed ? "展開頂部" : "收合頂部"}
++              aria-label={headerCollapsed ? uiText("展開頂部") : uiText("收合頂部")}
++              title={headerCollapsed ? uiText("展開頂部") : uiText("收合頂部")}
+               aria-expanded={!headerCollapsed}
+               aria-controls="document-heading"
+               onClick={() => setHeaderCollapsed(value => !value)}
+             >{headerCollapsed ? <ChevronDown size={17} /> : <ChevronUp size={17} />}</button>}
+-            {!browseOnly && hasCourseMaterial && !wideWorkspace && headerCollapsed && <div className="segmented course-view-switch" aria-label="教材檢視">
+-              <button aria-pressed={!courseNotes} onClick={async () => { await flushEditors(); setCourseNotes(false); }}>教材</button>
+-              <button aria-pressed={courseNotes} onClick={() => setCourseNotes(true)}>筆記</button>
++            {!browseOnly && hasCourseMaterial && !wideWorkspace && headerCollapsed && <div className="segmented course-view-switch" aria-label={uiText("教材檢視")}>
++              <button aria-pressed={!courseNotes} onClick={async () => { await flushEditors(); setCourseNotes(false); }}>{uiText("教材")}</button>
++              <button aria-pressed={courseNotes} onClick={() => setCourseNotes(true)}>{uiText("筆記")}</button>
+             </div>}
+             {!browseOnly && (active?.source || active?.content?.source)?.provider === "coursehub" && (active?.source || active?.content?.source)?.file && !wideWorkspace && (
+-              <button className="icon-button" aria-label="開啟原始教材" title="開啟原始教材"
++              <button className="icon-button" data-ui-action="original-material" aria-label={uiText("開啟原始教材")} title={uiText("開啟原始教材")}
+                 onClick={() => { const source = active!.source || active!.content!.source; setCourseMaterials({ file: source.file!, path: source.path, sourceId: source.editor ? undefined : source.id, lessonId: source.editor === "record" ? source.id : undefined }); }}>
+                 <Folder size={17} />
+               </button>
+             )}
+             {!browseOnly && active && !wideWorkspace && ["document", "markdown"].includes(active.kind) && outline.length >= 3 && <button
+-              className="outline-trigger" type="button" aria-label="章節" title="文件章節"
++              className="outline-trigger" type="button" aria-label={uiText("章節")} title={uiText("文件章節")}
+               aria-expanded={panel === "outline"} aria-controls="note-context-panel"
+-              onClick={() => togglePanel("outline")}><List size={16}/><span>章節</span></button>}
++              onClick={() => togglePanel("outline")}><List size={16}/></button>}
+             {(!browseOnly && active && !wideWorkspace && !readingCourse) || failedSaveCount > 0 ? <SaveStatus
+               pending={metadataSaving > 0 || metadataDraftCount > 0 || localNoteCount > 0 || titlePending || htmlPending}
+               failed={failedSaveCount > 0}
+               localPending={opening || htmlPending}
+               localFailed={metadataLocalErrorCount > 0}
+               onRetry={() => { void retryFailedSaves(); }}
+-            /> : !online && <span className="offline-status"><WifiOff size={15} />離線</span>}
++            /> : !online && <span className="offline-status"><WifiOff size={15} />{uiText("離線")}</span>}
+             {!browseOnly && active && !wideWorkspace && (
+               <>
+                 <details className="document-menu">
+-                  <summary className="icon-button" aria-label="筆記操作" title="筆記操作：移動、匯出與整理">
++                  <summary className="icon-button" aria-label={uiText("筆記操作")} title={uiText("筆記操作：移動、匯出與整理")}>
+                     <MoreHorizontal size={18} />
+                   </summary>
+                   <div className="popover-menu" onClick={(event) => {
+                     const action = (event.target as HTMLElement).closest("button,a");
+                     if (action && !action.closest("label,.document-utility")) event.currentTarget.closest("details")?.removeAttribute("open");
+                   }}>
+-                    <button onClick={()=>void createChildPage(active.id)}><Plus size={15}/>{active.kind==="database"?"新增資料列":"新增子頁面"}</button>
+-                    {active.parentPageId&&!active.record&&<button onClick={()=>void createChildPage(active.parentPageId!)}><Plus size={15}/>新增同層頁面</button>}
++                    <button onClick={()=>void createChildPage(active.id)}><Plus size={15}/>{active.kind==="database"?uiText("新增資料列"):uiText("新增子頁面")}</button>
++                    {active.parentPageId&&!active.record&&<button onClick={()=>void createChildPage(active.parentPageId!)}><Plus size={15}/>{uiText("新增同層頁面")}</button>}
+                     <button onClick={() => {
+                       closeDocumentMenu(); setHeaderCollapsed(false); setEditingTags(active.id);
+-                    }}><Tag size={15} />編輯標籤</button>
++                    }}><Tag size={15} />{uiText("編輯標籤")}</button>
+                     <button type="button" onClick={event => {
+                       const trigger = event.currentTarget.closest("details")?.querySelector("summary");
+                       closeDocumentMenu();
+                       trigger?.focus({ preventScroll: true });
+                       setMoveNotes({ ids: [active.id], current: active.parentPageId ? "page-folder-" + active.parentPageId : active.notebook_id });
+                     }}>
+-                      <Folder size={15} />移至…
+-                    </button>
++                      <Folder size={15} />{uiText("移至…")}</button>
+                     <button
+                       onClick={event => {
+                         const trigger = event.currentTarget.closest(".document-menu")?.querySelector("summary");
+@@ -4357,21 +4353,17 @@
+                       }}
+                     >
+                       <Link2 size={15} />
+-                      {copiedNote === active.id ? "已複製連結" : "複製連結"}
++                      {copiedNote === active.id ? uiText("已複製連結") : uiText("複製連結")}
+                     </button>
+                     <button
+                       aria-pressed={panel === "links"}
+                       onClick={() => togglePanel("links")}
+                     >
+-                      <Link2 size={15} />
+-                      雙向連結
+-                    </button>
++                      <Link2 size={15} />{uiText("雙向連結")}</button>
+                     {(active.kind === "document" ||
+                       active.kind === "markdown") && (
+                       <button onClick={() => togglePanel("outline")}>
+-                        <List size={15} />
+-                        文件大綱
+-                      </button>
++                        <List size={15} />{uiText("文件大綱")}</button>
+                     )}
+                     <button
+                       onClick={() => {
+@@ -4381,43 +4373,39 @@
+                           ?.removeAttribute("open");
+                       }}
+                     >
+-                      <Network size={15} />
+-                      在圖譜中查看
+-                    </button>
+-                    <button onClick={() => { void openSecondary({id:active.id,mode:"split"}); }}><Columns2 size={15}/>並排閱讀</button>
+-                    <button aria-pressed={active.favorite} onClick={() => void patchNote(active.id, { favorite: !active.favorite })}>
+-                      <Star size={15} fill={active.favorite ? "currentColor" : "none"} />{active.favorite ? "取消收藏" : "收藏筆記"}
++                      <Network size={15} />{uiText("在圖譜中查看")}</button>
++                    <button onClick={() => { void openSecondary({id:active.id,mode:"split"}); }}><Columns2 size={15}/>{uiText("並排閱讀")}</button>
++                    <button data-ui-action="favorite" aria-pressed={active.favorite} onClick={() => void patchNote(active.id, { favorite: !active.favorite })}>
++                      <Star size={15} fill={active.favorite ? "currentColor" : "none"} />{active.favorite ? uiText("取消收藏") : uiText("收藏筆記")}
+                     </button>
+ <NoteExportMenu note={active}/>
+                     <button
+                       aria-pressed={panel === "history"}
+                       onClick={() => togglePanel("history")}
+                     >
+-                      <History size={15} />
+-                      版本歷史
+-                    </button>
+-<details className="document-submenu"><summary><span>整理</span><ChevronRight size={14}/></summary><div className="document-submenu-items">                    <button onClick={() => setAppearanceTarget({ note: active, field: "icon" })}><FileText size={15}/>更換圖示</button>
+-                    <button onClick={() => setAppearanceTarget({ note: active, field: "cover" })}><Upload size={15}/>更換封面</button>
+-                    {noteCover(active)&&<button onClick={()=>{setHeaderCollapsed(false);openNoteAppearance(active.id,"position");}}><Maximize2 size={15}/>調整封面位置</button>}
++                      <History size={15} />{uiText("版本歷史")}</button>
++<details className="document-submenu"><summary><span>{uiText("整理")}</span><ChevronRight size={14}/></summary><div className="document-submenu-items">                    <button onClick={() => setAppearanceTarget({ note: active, field: "icon" })}><FileText size={15}/>{uiText("更換圖示")}</button>
++                    <button onClick={() => setAppearanceTarget({ note: active, field: "cover" })}><Upload size={15}/>{uiText("更換封面")}</button>
++                    {noteCover(active)&&<button onClick={()=>{setHeaderCollapsed(false);openNoteAppearance(active.id,"position");}}><Maximize2 size={15}/>{uiText("調整封面位置")}</button>}
+ </div></details>
+ <div className="document-utility"><WorkspaceMentions embedded name={displayName} onOpen={(id,block)=>{closeDocumentMenu();void openNote(id,block);}}/>{!opening && !active.trashed && <DevicePresence embedded noteId={active.id}/>}</div>
+-<details className="document-submenu"><summary><span>顯示與工作區</span><ChevronRight size={14}/></summary><div className="document-submenu-items">                    <button className="mobile-tab-action" onClick={() => showCommands(true)}><Plus size={15} />在新分頁開啟</button>
+-                    <button aria-expanded={!headerCollapsed} aria-controls="document-heading" onClick={() => setHeaderCollapsed(value => !value)}>{headerCollapsed ? <ChevronDown size={15}/> : <ChevronUp size={15}/>} {headerCollapsed ? "展開頂部" : "收合頂部"}</button>
+-                    <button className="mobile-agent-action" aria-pressed={agent} onClick={() => { setAgent(!agent); if (!agent) setPanel(""); }}><Sparkles size={15}/>AI 助理</button>
+-                    {editorPanes.length > 0 && <button onClick={() => setSplitDirection(value => value === "horizontal" ? "vertical" : "horizontal")}><Columns2 size={15}/>切換分割方向</button>}
++<details className="document-submenu"><summary><span>{uiText("顯示與工作區")}</span><ChevronRight size={14}/></summary><div className="document-submenu-items">                    <button className="mobile-tab-action" onClick={() => showCommands(true)}><Plus size={15} />{uiText("在新分頁開啟")}</button>
++                    <button aria-expanded={!headerCollapsed} aria-controls="document-heading" onClick={() => setHeaderCollapsed(value => !value)}>{headerCollapsed ? <ChevronDown size={15}/> : <ChevronUp size={15}/>} {headerCollapsed ? uiText("展開頂部") : uiText("收合頂部")}</button>
++                    <button className="mobile-agent-action" aria-pressed={agent} onClick={() => { setAgent(!agent); if (!agent) setPanel(""); }}><Sparkles size={15}/>{uiText("AI 助理")}</button>
++                    {editorPanes.length > 0 && <button onClick={() => setSplitDirection(value => value === "horizontal" ? "vertical" : "horizontal")}><Columns2 size={15}/>{uiText("切換分割方向")}</button>}
+                     <WorkspaceModeMenu embedded mode={workspaceMode} onSelect={mode => void applyWorkspaceMode(mode)}
+                       navHidden={navHidden} listHidden={effectiveListHidden} onNav={() => setNavHidden(value => !value)}
+                       onList={() => { setDeskReading(false); setListHidden(!effectiveListHidden); }} onSave={() => setWorkspacesPanel(true)}/>
+-                    <button onClick={() => setWorkspacesPanel(true)}><Columns2 size={15}/>工作區排列</button>
+-                    <button onClick={() => setTemplatesPanel(true)}><FileText size={15}/>範本</button>
+-                    <button onClick={() => setOfflineManager(true)}><Download size={15}/>離線下載</button>
++                    <button onClick={() => setWorkspacesPanel(true)}><Columns2 size={15}/>{uiText("工作區排列")}</button>
++                    <button onClick={() => setTemplatesPanel(true)}><FileText size={15}/>{uiText("範本")}</button>
++                    <button onClick={() => setOfflineManager(true)}><Download size={15}/>{uiText("離線下載")}</button>
+                     <button onClick={toggleFocus}>
+                       {focusMode ? (
+                         <Minimize2 size={15} />
+                       ) : (
+                         <Maximize2 size={15} />
+                       )}
+-                      {focusMode ? "結束專注模式" : "專注模式"}
++                      {focusMode ? uiText("結束專注模式") : uiText("專注模式")}
+                     </button>
+ </div></details>
+                     <button
+@@ -4431,7 +4419,7 @@
+                       }}
+                     >
+                       <Trash2 size={15} />
+-                      {active.trashed ? "還原筆記" : "移至垃圾桶"}
++                      {active.trashed ? uiText("還原筆記") : uiText("移至垃圾桶")}
+                     </button>
+                   </div>
+                 </details>
+@@ -4439,25 +4427,24 @@
+             )}
+             <button
+               className={"agent-toggle " + (agent ? "active" : "")}
+-              aria-label="AI 助理"
+-              title="AI 助理"
++              aria-label={uiText("AI 助理")}
++              title={uiText("AI 助理")}
+               aria-pressed={agent}
+               onClick={() => {
+                 setAgent(!agent);
+                 if (!agent) setPanel("");
+               }}
+             >
+-              <Sparkles size={16} />
+-              <span>AI 助理</span>
++              <Sparkles size={18} aria-hidden="true" />
+             </button>
+           </div>
+         </header>
+         {!inListWorkspace && errorMessage}
+         <KnowledgeDesk visible={knowledgeDesk} notes={allNotes} notebooks={notebooks} defaultNotebook={defaultNotebook} recent={tabs.recent} archived={boot?.settings.archivedNotebookIds || []}
+           onOpen={note => { void openNote(note.id, note.match_block, "current", note); }}
+-          onCreate={async (destination, title = "未命名") => {
++          onCreate={async (destination, title = uiText("未命名")) => {
+             const note = await createNote("document", title, undefined, "current", undefined, destination);
+-            if (note && title !== "未命名") {
++            if (note && title !== uiText("未命名")) {
+               const host = document.querySelector(".content-workspace");
+               const focus = () => {
+                 const writing = host?.querySelector<HTMLElement>(
+@@ -4479,11 +4466,11 @@
+           onMenu={(note,trigger) => { const box=trigger.getBoundingClientRect(); showRowMenu(note,box.right-200,box.bottom+3,trigger); }}
+           onWarm={warmPage}/>
+         {courseLibraryMounted && <div className="course-library-workspace" hidden={!courseLibrary}>
+-          <FeatureBoundary label="教材" fallback={<Loading />}><CourseMaterials workspace initialPath="/" onOpenNote={openEditorNote} onClose={closeCourseLibrary} onSaved={() => setCoursePreviewRevision(value => value + 1)} /></FeatureBoundary>
++          <FeatureBoundary label={uiText("教材")} fallback={<Loading />}><CourseMaterials workspace initialPath="/" onOpenNote={openEditorNote} onClose={closeCourseLibrary} onSaved={() => setCoursePreviewRevision(value => value + 1)} /></FeatureBoundary>
+         </div>}
+-        {tasksView && <FeatureBoundary label="任務" fallback={<Loading />}><PersonalTasks notes={allNotes} onOpenNote={openEditorNote} /></FeatureBoundary>}
++        {tasksView && <FeatureBoundary label={uiText("任務")} fallback={<Loading />}><PersonalTasks notes={allNotes} onOpenNote={openEditorNote} /></FeatureBoundary>}
+         {!courseLibrary && !tasksView && (!compact || mobileDetail) && graph && (
+-            <FeatureBoundary label="圖譜" fallback={<Loading />}>
++            <FeatureBoundary label={uiText("圖譜")} fallback={<Loading />}>
+             <GraphView
+               key={graphLocation.entry}
+               range={graphLocation}
+@@ -4499,60 +4486,54 @@
+                   await openNote(result.id);
+                 } catch (reason) { report(reason); }
+               }}
+-              onCreateNote={(link) => createNote(defaultCreateKind, "未命名", undefined, "current", link)}
++              onCreateNote={(link) => createNote(defaultCreateKind, undefined, undefined, "current", link)}
+             />
+             </FeatureBoundary>
+           )}
+         <WorkspaceEditors panes={editorPanes} direction={splitDirection} sizes={paneSizes} onSizes={setPaneSizes}
+           hidden={knowledgeDesk || courseLibrary || tasksView || graph || (compact && !mobileDetail)} focusMode={focusMode}
+-          compact={compact} selected={mobilePane} onSelect={setMobilePane} title={active?.title || "筆記"}
++          compact={compact} selected={mobilePane} onSelect={setMobilePane} title={active?.title || uiText("筆記")}
+           paneTitle={pane => allNotes.find(item => item.id === (pane.pinned ? pane.id : activeId.current))?.title || "參考筆記"} renderPane={pane => renderSecondary(pane)}>
+           {browseOnly ? (
+-            <div className="empty-document"><FileText size={32}/><h2>{sorted.length ? "選取一篇筆記" : emptyListText}</h2></div>
++            <div className="empty-document"><FileText size={32}/><h2>{sorted.length ? uiText("選取一篇筆記") : emptyListText}</h2></div>
+           ) : opening ? (
+-            <div className="workspace-opening" role="status" aria-label="開啟筆記">
++            <div className="workspace-opening" role="status" aria-label={uiText("開啟筆記")}>
+               <div className="opening-skeleton"><div/><div/><div/><div/><section/></div>
+             </div>
+           ) : active ? (
+             <section className="note-primary">
+             <NoteSurface key={active.id} note={active} jump={jump} captureBeforeLeave={readingCaptureRef} onAppearanceChange={patch => saveAppearance(active.id, patch)} appearanceDisabled={opening} beforeTaskCapture={async () => { await flushEditors(); await flushTitle(); }}>
+-              {active.expenseReturnId && (!compact || active.expenseEditTarget) && <div className="expense-detail-backbar">{!compact && <button className="expense-back" onClick={() => openEditorNote(active.expenseReturnId!)}><ArrowLeft size={16}/>返回記帳</button>}{active.expenseEditTarget && <button className="expense-back" onClick={() => openEditorNote(expenseTargetId(active.expenseEditTarget!))}><SquarePen size={15}/>編輯帳目</button>}</div>}
++              {active.expenseReturnId && (!compact || active.expenseEditTarget) && <div className="expense-detail-backbar">{!compact && <button className="expense-back" onClick={() => openEditorNote(active.expenseReturnId!)}><ArrowLeft size={16}/>{uiText("返回記帳")}</button>}{active.expenseEditTarget && <button className="expense-back" onClick={() => openEditorNote(expenseTargetId(active.expenseEditTarget!))}><SquarePen size={15}/>{uiText("編輯帳目")}</button>}</div>}
+               <div id="document-heading" className={"document-heading" + (hasCourseMaterial ? " has-course-switch" : "") + (readingCourse ? " course-reading-heading" : "")} hidden={headerCollapsed && !active.trashed}>
+                 <NoteAppearanceControls compact/>
+                 <DocumentTitle key={active.id} readOnly={opening || newNotebook} value={active.title} onChange={updateTitle} onBlur={flushTitle} />
+-                {hasCourseMaterial && <div className="segmented course-view-switch" aria-label="教材檢視">
+-                  <button aria-pressed={!courseNotes} onClick={async () => { await flushEditors(); setCourseNotes(false); }}>教材</button>
+-                  <button aria-pressed={courseNotes} onClick={() => setCourseNotes(true)}>筆記</button>
++                {hasCourseMaterial && <div className="segmented course-view-switch" aria-label={uiText("教材檢視")}>
++                  <button aria-pressed={!courseNotes} onClick={async () => { await flushEditors(); setCourseNotes(false); }}>{uiText("教材")}</button>
++                  <button aria-pressed={courseNotes} onClick={() => setCourseNotes(true)}>{uiText("筆記")}</button>
+                 </div>}
+-                {!active.expenseEditTarget && (active.record || active.content?.pageProperties || (!hasCourseMaterial && ["document", "markdown", "html"].includes(active.kind))) && <FeatureBoundary label="資料列欄位" fallback={null}><RecordProperties note={active} onOpenNote={openEditorNote} visible={!wideWorkspace && !browseOnly} /></FeatureBoundary>}
++                {!active.expenseEditTarget && (active.record || active.content?.pageProperties || (!hasCourseMaterial && ["document", "markdown", "html"].includes(active.kind))) && <FeatureBoundary label={uiText("資料列欄位")} fallback={null}><RecordProperties note={active} onOpenNote={openEditorNote} visible={!wideWorkspace && !browseOnly} /></FeatureBoundary>}
+                 {active.trashed && (
+                   <div className="trash-banner">
+-                    <span>已移至垃圾桶</span>
++                    <span>{uiText("已移至垃圾桶")}</span>
+                     <div className="trash-banner-actions">
+                       <button
+                         onClick={() =>
+                           patchNote(active.id, { trashed: false }).then(() => loadList())
+                         }
+-                      >
+-                        還原
+-                      </button>
++                      >{uiText("還原")}</button>
+                       {confirmPermanentDelete === active.id ? (
+                         <>
+                           <button
+                             className="danger-button"
+                             onClick={() => void permanentlyDelete(active.id)}
+-                          >
+-                            確認永久刪除
+-                          </button>
+-                          <button onClick={() => setConfirmPermanentDelete("")}>取消</button>
++                          >{uiText("確認永久刪除")}</button>
++                          <button onClick={() => setConfirmPermanentDelete("")}>{uiText("取消")}</button>
+                         </>
+                       ) : (
+                         <button
+                           className="danger-text"
+                           onClick={() => setConfirmPermanentDelete(active.id)}
+-                        >
+-                          永久刪除
+-                        </button>
++                        >{uiText("永久刪除")}</button>
+                       )}
+                     </div>
+                   </div>
+@@ -4560,9 +4541,9 @@
+               </div>
+               {!opening && !active.trashed && courseSource?.provider === "coursehub" && courseSource.id &&
+                 <CourseLearningBar key={active.id} sourceId={courseSource.id} noteId={active.id} hasMaterial={hasCourseMaterial} onOpenNote={openEditorNote} jump={jump?.id === active.id ? jump : undefined} toolbarRef={!readingCourse && active.kind === "markdown" ? setMaterialToolbarHost : undefined}
+-                  viewSwitch={readingCourse ? <div className="segmented" aria-label="教材檢視"><button aria-pressed={!courseNotes} onClick={async () => { await flushEditors(); setCourseNotes(false); }}>教材</button><button aria-pressed={courseNotes} onClick={() => setCourseNotes(true)}>筆記</button></div> : undefined} />}
++                  viewSwitch={readingCourse ? <div className="segmented" aria-label={uiText("教材檢視")}><button aria-pressed={!courseNotes} onClick={async () => { await flushEditors(); setCourseNotes(false); }}>{uiText("教材")}</button><button aria-pressed={courseNotes} onClick={() => setCourseNotes(true)}>{uiText("筆記")}</button></div> : undefined} />}
+               <div className={active.kind === "document" && active.content?.blocks?.length >= 128 ? "editor-region long-document" : "editor-region"}>
+-                <FeatureBoundary key={readingCourse ? "course" : active.kind} label={readingCourse ? "課程教材" : "編輯器"} fallback={<Loading excerpt={listExcerpt(active)} />}>
++                <FeatureBoundary key={readingCourse ? "course" : active.kind} label={readingCourse ? uiText("課程教材") : uiText("編輯器")} fallback={<Loading excerpt={listExcerpt(active)} />}>
+                   {readingExpense ? (
+                     <ExpenseLedger key={active.id} note={active} onOpenNote={openEditorNote} onViewNavigation={(view, filters) => changeExpenseViewAddress(active.id, view, filters)} openEntryId={expenseRequest && [active.id, active.expenseLedger?.databaseId || active.content?.expenseLedger?.databaseId].includes(expenseRequest.databaseId) ? expenseRequest.rowId : undefined} initialValues={expenseRequest?.properties} onEntryOpened={() => setExpenseRequest(null)} onEntryNavigation={rowId => changeExpenseAddress(active.id, rowId)}/>
+                   ) : readingCourse ? (
+@@ -4629,46 +4610,46 @@
+           ) : detailError ? (
+             <div className="empty-document note-open-error" role="alert">
+               <CircleAlert size={30} />
+-              <h2>無法開啟筆記{detailError.summary?.title ? "：" + detailError.summary.title : ""}</h2>
++              <h2>{uiText("無法開啟筆記")}{detailError.summary?.title ? "：" + detailError.summary.title : ""}</h2>
+               <p>{detailError.message}</p>
+-              <button className="primary-button" onClick={() => void openNote(detailError.id, detailError.block, "replace", detailError.summary, true)}>重新載入</button>
++              <button className="primary-button" onClick={() => void openNote(detailError.id, detailError.block, "replace", detailError.summary, true)}>{uiText("重新載入")}</button>
+             </div>
+           ) : (
+             <div className="empty-document">
+               <FileText size={32} />
+-              <h2>{sorted.length ? "選取一篇筆記" : emptyListText}</h2>
++              <h2>{sorted.length ? uiText("選取一篇筆記") : emptyListText}</h2>
+               {scope !== "trash" && <button className="primary-button" onClick={() => createNote()}>
+                 <Plus size={17} />
+                 {createLabel}
+               </button>}
+-              {scope === "all" && !query && listMatchesQuery && !sorted.length && <button onClick={() => importRef.current?.click()}><Upload size={16} />匯入筆記</button>}
++              {scope === "all" && !query && listMatchesQuery && !sorted.length && <button onClick={() => importRef.current?.click()}><Upload size={16} />{uiText("匯入筆記")}</button>}
+             </div>
+           )}
+         </WorkspaceEditors>
+         {panel && active && !wideWorkspace && !browseOnly && (<>
+-          <div className="context-resizer" role="separator" tabIndex={0} aria-label="關聯面板寬度" aria-orientation="vertical"
++          <div className="context-resizer" role="separator" tabIndex={0} aria-label={uiText("關聯面板寬度")} aria-orientation="vertical"
+             aria-valuemin={280} aria-valuemax={600} aria-valuenow={panelWidth}
+             onDoubleClick={() => setPanelWidth(340)}
+             onKeyDown={event => { if (["ArrowLeft","ArrowRight"].includes(event.key)) { event.preventDefault(); setPanelWidth(value => Math.max(280,Math.min(600,value + (event.key === "ArrowLeft" ? 16 : -16)))); } }}
+             onPointerDown={event => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); }}
+             onPointerMove={event => { if (!event.currentTarget.hasPointerCapture(event.pointerId)) return; const rect=event.currentTarget.parentElement!.getBoundingClientRect(); setPanelWidth(Math.max(280,Math.min(600,rect.right-event.clientX))); }}
+             onPointerUp={event => event.currentTarget.releasePointerCapture(event.pointerId)}/>
+-          <aside id="note-context-panel" className={"context-panel" + (panel === "graph" ? " graph-inspector" : panel === "outline" ? " outline-panel" : "")} aria-label={panel === "graph" ? "局部圖譜" : panel === "links" ? "關聯知識" : panel === "history" ? "版本歷史" : "文件大綱"}>
++          <aside id="note-context-panel" className={"context-panel" + (panel === "graph" ? " graph-inspector" : panel === "outline" ? " outline-panel" : "")} aria-label={panel === "graph" ? uiText("局部圖譜") : panel === "links" ? uiText("關聯知識") : panel === "history" ? uiText("版本歷史") : uiText("文件大綱")}>
+             <header>
+               <h2>
+-                {panel === "graph" ? "局部圖譜" : panel === "links"
+-                  ? "關聯知識"
++                {panel === "graph" ? uiText("局部圖譜") : panel === "links"
++                  ? uiText("關聯知識")
+                   : panel === "history"
+-                    ? "版本歷史"
+-                    : "文件大綱"}
++                    ? uiText("版本歷史")
++                    : uiText("文件大綱")}
+               </h2>
+               {["links","graph"].includes(panel) && <>
+-                <button className="icon-button" title={panel === "graph" ? "關聯列表" : "局部圖譜"} aria-label={panel === "graph" ? "關聯列表" : "局部圖譜"} onClick={() => setPanel(panel === "graph" ? "links" : "graph")}>{panel === "graph" ? <List size={16}/> : <Network size={16}/>}</button>
+-                <button className="icon-button" title={pinnedContext ? "跟隨目前筆記" : "固定這篇筆記"} aria-label={pinnedContext ? "跟隨目前筆記" : "固定這篇筆記"} aria-pressed={!!pinnedContext} onClick={() => setPinnedContext(pinnedContext ? null : {id:active.id,title:active.title})}>{pinnedContext ? <PinOff size={16}/> : <Pin size={16}/>}</button>
++                <button className="icon-button" title={panel === "graph" ? uiText("關聯列表") : uiText("局部圖譜")} aria-label={panel === "graph" ? uiText("關聯列表") : uiText("局部圖譜")} onClick={() => setPanel(panel === "graph" ? "links" : "graph")}>{panel === "graph" ? <List size={16}/> : <Network size={16}/>}</button>
++                <button className="icon-button" title={pinnedContext ? uiText("跟隨目前筆記") : uiText("固定這篇筆記")} aria-label={pinnedContext ? uiText("跟隨目前筆記") : uiText("固定這篇筆記")} aria-pressed={!!pinnedContext} onClick={() => setPinnedContext(pinnedContext ? null : {id:active.id,title:active.title})}>{pinnedContext ? <PinOff size={16}/> : <Pin size={16}/>}</button>
+               </>}
+               <button
+                 className="icon-button"
+-                aria-label="關閉面板"
++                aria-label={uiText("關閉面板")}
+                 ref={panelClose}
+                 onClick={dismissPanel}
+               >
+@@ -4677,17 +4658,17 @@
+             </header>
+             {["links","graph"].includes(panel) && contextNote && <div className="context-source"><button onClick={() => void openNote(contextNote.id)} title={contextNote.title}>{contextNote.title}</button>{pinnedContext && <Pin size={12}/>}</div>}
+             {panel === "graph" && contextNote ? (
+-              <FeatureBoundary label="局部圖譜" fallback={<Loading/>}><GraphView embedded notes={allNotes} notebooks={notebooks} currentId={contextNote.id}
++              <FeatureBoundary label={uiText("局部圖譜")} fallback={<Loading/>}><GraphView embedded notes={allNotes} notebooks={notebooks} currentId={contextNote.id}
+                 range={{root:contextNote.id,depth:contextDepth}} onRangeChange={range => { if (range.root && range.root !== contextNote.id) void exploreRelations(range.root,range.depth || 1); else setContextDepth(range.depth || 1); }}
+                 onOpenNote={openEditorNote}
+                 onOpenCourse={async id => {const result=await api<Note>("/courses/import",{method:"POST",body:JSON.stringify({id})});await refresh();await openNote(result.id);}}
+-                onCreateNote={link => createNote(defaultCreateKind,"未命名",undefined,"current",link)}/></FeatureBoundary>
++                onCreateNote={link => createNote(defaultCreateKind,undefined,undefined,"current",link)}/></FeatureBoundary>
+             ) : panel === "outline" ? (
+               <OutlineNavigation headings={outline} onNavigate={() => {
+                 if ((document.querySelector(".content-workspace")?.clientWidth || innerWidth) <= 880) setPanel("");
+               }} />
+-            ) : panelLoading ? <p className="empty-message" role="status">載入中…</p>
+-              : panelError ? <div className="inline-error" role="alert"><span>{panelError}</span><button onClick={() => setPanelRetry((value) => value + 1)}>重試</button></div>
++            ) : panelLoading ? <p className="empty-message" role="status">{uiText("載入中…")}</p>
++              : panelError ? <div className="inline-error" role="alert"><span>{panelError}</span><button onClick={() => setPanelRetry((value) => value + 1)}>{uiText("重試")}</button></div>
+               : panel === "links" ? (
+               <NoteConnections key={contextNote!.id} noteId={contextNote!.id} noteTitle={contextNote!.title} notebooks={notebooks}
+                 onOpenNote={openEditorNote} onChange={() => setPanelRetry(value => value + 1)}
+@@ -4703,7 +4684,7 @@
+                     onClick={() => void createManualSnapshot()}
+                   >
+                     <Plus size={14} />
+-                    {savingSnapshot ? "建立中…" : "建立版本快照"}
++                    {savingSnapshot ? uiText("建立中…") : uiText("建立版本快照")}
+                   </button>
+                 </div>
+                 {versions.map((v) => (
+@@ -4717,19 +4698,19 @@
+                     <History size={15} />
+                     <span>
+                       {new Date(v.created_at || v.created).toLocaleString(
+-                        "zh-TW",
++                        getFormatLocale(),
+                       )}
+                       {v.label && <em className="version-label">{v.label}</em>}
+                       <small>{v.title || ""}</small>
+                     </span>
+                   </button>
+                 ))}
+-                {versionLoading && <p className="empty-message" role="status">開啟版本…</p>}
+-                {versionError && <div className="inline-error" role="alert"><span>{versionError}</span><button onClick={() => void loadVersion(versionSelection)}>重試</button></div>}
++                {versionLoading && <p className="empty-message" role="status">{uiText("開啟版本…")}</p>}
++                {versionError && <div className="inline-error" role="alert"><span>{versionError}</span><button onClick={() => void loadVersion(versionSelection)}>{uiText("重試")}</button></div>}
+                 {version && (
+                   <div className="version-preview">
+                     <h3>{version.title || active.title}</h3>
+-                    <FeatureBoundary key={version.id} label="版本預覽" fallback={<Loading />}>
++                    <FeatureBoundary key={version.id} label={uiText("版本預覽")} fallback={<Loading />}>
+                       <VersionContent
+                         key={version.id}
+                         kind={active.kind}
+@@ -4763,34 +4744,34 @@
+                         } finally { setRestoringVersion(false); }
+                       }}
+                     >
+-                      {restoringVersion ? "還原中…" : "還原此版本"}
++                      {restoringVersion ? uiText("還原中…") : uiText("還原此版本")}
+                     </button>
+                     </FeatureBoundary>
+                   </div>
+                 )}
+                 {!versions.length && (
+-                  <p className="empty-message">編輯後會保留版本。</p>
++                  <p className="empty-message">{uiText("編輯後會保留版本。")}</p>
+                 )}
+               </>
+             )}
+           </aside>
+         </>)}
+       </main>
+-      {showMobileDock && <nav className="mobile-dock" aria-label="主要功能">
+-        <button type="button" aria-label="筆記總覽" aria-current={knowledgeDesk ? "page" : undefined}
+-          onClick={() => void showKnowledgeDesk()}><Compass size={21} /><span>總覽</span></button>
+-        <button type="button" aria-label="搜尋工作區" onClick={() => showCommands()}><Search size={21} /><span>搜尋</span></button>
+-        <button type="button" className="mobile-dock-capture" aria-label="快速記錄" onClick={() => void openCapture()}>
+-          <SquarePen size={21} /><span>記錄</span></button>
++      {showMobileDock && <nav className="mobile-dock" aria-label={uiText("主要功能")}>
++        <button type="button" aria-label={uiText("筆記總覽")} aria-current={knowledgeDesk ? "page" : undefined}
++          onClick={() => void showKnowledgeDesk()}><Compass size={21} /><span>{uiText("總覽")}</span></button>
++        <button type="button" aria-label={uiText("搜尋工作區")} onClick={() => showCommands()}><Search size={21} /><span>{uiText("搜尋")}</span></button>
++        <button type="button" className="mobile-dock-capture" data-ui-action="capture" aria-label={uiText("快速記錄")} onClick={() => void openCapture()}>
++          <SquarePen size={21} /><span>{uiText("記錄")}</span></button>
+         <button type="button" aria-current={tasksView ? "page" : undefined} onClick={() => void showTasks()}>
+-          <ListChecks size={21} /><span>任務</span></button>
++          <ListChecks size={21} /><span>{uiText("任務")}</span></button>
+       </nav>}
+       {secondary && secondary.mode !== "split" && renderSecondary()}
+-      <FeatureBoundary label="連結預覽" fallback={null}><LinkHoverPreview navigationKey={`${active?.id || ""}:${secondary?.id || ""}`} notes={allNotes} onOpen={openEditorNote} onSplit={(id,block) => { void openSecondary({id,block,mode:"split"}); }}/></FeatureBoundary>
++      <FeatureBoundary label={uiText("連結預覽")} fallback={null}><LinkHoverPreview navigationKey={`${active?.id || ""}:${secondary?.id || ""}`} notes={allNotes} onOpen={openEditorNote} onSplit={(id,block) => { void openSecondary({id,block,mode:"split"}); }}/></FeatureBoundary>
+       {agent && (
+         <aside className={"agent-drawer" + (agentStandalone ? " standalone" : "")}>
+           <FeatureBoundary
+-            label="AI 助理"
++            label={uiText("AI 助理")}
+             fallback={<Loading />}
+             onClose={() => {
+               setAgent(false);
+@@ -4860,7 +4841,7 @@
+       {moveNotes && <NotebookPicker notebooks={notebooks} current={moveNotes.current} moving={moveNotes.ids} archived={boot?.settings.archivedNotebookIds || []}
+         onClose={() => setMoveNotes(null)} onSelect={(id) => moveToNotebook(moveNotes.ids, id)} />}
+       {chooseNotebookParent && <NotebookPicker foldersOnly notebooks={notebooks} current={notebookParent}
+-        label="上層筆記本" rootOption="最上層"
++        label={uiText("上層筆記本")} rootOption="最上層"
+         excluded={notebooks.filter(book => {
+           const seen = new Set<string>();
+           let cursor: Notebook | undefined = book;
+@@ -4872,7 +4853,7 @@
+           return false;
+         }).map(book => book.id)}
+         onClose={() => setChooseNotebookParent(false)} onSelect={(id) => setNotebookParent(id)} />}
+-      <Modal open={!!renameNote} onClose={() => setRenameNote(null)} title="重新命名筆記" className="small-modal">
++      <Modal open={!!renameNote} onClose={() => setRenameNote(null)} title={uiText("重新命名筆記")} className="small-modal">
+         <form className="settings-form" onSubmit={(event) => {
+           event.preventDefault();
+           if (!renameNote?.title.trim()) return;
+@@ -4880,16 +4861,16 @@
+             if (result || !navigator.onLine) { setRenameNote(null); void loadList(); }
+           });
+         }}>
+-          <label>名稱<input aria-label="筆記名稱" data-initial-focus required value={renameNote?.title || ""}
++          <label>{uiText("名稱")}<input aria-label={uiText("筆記名稱")} data-initial-focus required value={renameNote?.title || ""}
+             onFocus={(event) => event.currentTarget.select()}
+             onChange={(event) => setRenameNote(previous => previous ? { ...previous, title: event.target.value } : null)}/></label>
+-          <div className="modal-form-actions"><button className="primary-button" type="submit">儲存</button></div>
++          <div className="modal-form-actions"><button className="primary-button" type="submit">{uiText("儲存")}</button></div>
+         </form>
+       </Modal>
+       <Modal
+         open={mobileNav}
+         onClose={() => setMobileNav(false)}
+-        title="導覽"
++        title={uiText("導覽")}
+         className="mobile-navigation"
+       >
+         <div className="sidebar mobile-sidebar">{nav}</div>
+@@ -4897,9 +4878,9 @@
+       <Modal
+         open={capture}
+         onClose={closeCapture}
+-        title="快速記錄"
++        title={uiText("快速記錄")}
+         className={"capture-modal" + (captureDragOver ? " drag-over" : "")}
+-        headerActions={<button className="capture-attach icon-button" aria-label="附加檔案" title="附加檔案"
++        headerActions={<button className="capture-attach icon-button" aria-label={uiText("附加檔案")} title={uiText("附加檔案")}
+           onClick={() => captureFileRef.current?.click()} disabled={captureBusy}><Upload size={18} /></button>}
+       >
+         <div
+@@ -4919,10 +4900,10 @@
+         >
+           <textarea
+             autoFocus
+-            aria-label="快速記錄內容"
++            aria-label={uiText("快速記錄內容")}
+             disabled={captureBusy}
+             data-initial-focus
+-            placeholder="寫下想法、貼上網址或拖入檔案…"
++            placeholder={uiText("寫下想法、貼上網址或拖入檔案…")}
+             value={captureText}
+             onChange={(e) => void editCapture({ text: e.target.value })}
+             onKeyDown={(e) => {
+@@ -4945,10 +4926,9 @@
+           />
+           {captureWebPage && online && (
+             <button type="button" className="capture-bookmark" disabled={captureBusy} onClick={() => void captureNote(true)}>
+-              <Link2 size={14}/>只存網址
+-            </button>
++              <Link2 size={14}/>{uiText("只存網址")}</button>
+           )}
+-          {!online && captureFiles.length > 0 && <p className="capture-notice" role="status">連線後即可儲存附件。</p>}
++          {!online && captureFiles.length > 0 && <p className="capture-notice" role="status">{uiText("連線後即可儲存附件。")}</p>}
+           {captureError && <p className="capture-notice" role="alert">{captureError}</p>}
+         </div>
+         <input
+@@ -4956,7 +4936,7 @@
+           type="file"
+           multiple
+           hidden
+-          aria-label="快速記錄附件"
++          aria-label={uiText("快速記錄附件")}
+           onChange={(event) => {
+             if (event.target.files) addCaptureFiles(event.target.files);
+             event.target.value = "";
+@@ -4966,12 +4946,12 @@
+           {captureFiles.map((file, index) => <li key={index}>
+             <FileText size={16} />
+             <span title={file.name}>{file.name}</span>
+-            <button className="icon-button" aria-label={"移除附件 " + file.name} disabled={captureBusy}
++            <button className="icon-button" aria-label={uiText("移除附件 ") + file.name} disabled={captureBusy}
+               onClick={() => void editCapture({ files: captureFiles.filter((_, i) => i !== index) })}><X size={14} /></button>
+           </li>)}
+         </ul>}
+         <footer>
+-          <NotebookSelect notebooks={notebooks} value={captureNotebook} label="快速記錄筆記本" disabled={captureBusy} showPath={false}
++          <NotebookSelect notebooks={notebooks} value={captureNotebook} label={uiText("快速記錄筆記本")} disabled={captureBusy} showPath={false}
+             archived={boot?.settings.archivedNotebookIds}
+             onChange={async id => {
+               await editCapture({ notebookId: id });
+@@ -4982,10 +4962,10 @@
+             className="primary-button"
+             disabled={captureBusy || (!captureText.trim() && !captureFiles.length) || (!online && captureFiles.length > 0)}
+             onClick={() => void captureNote()}
+-            title="儲存（Ctrl / ⌘ + Enter）"
++            title={uiText("儲存（Ctrl / ⌘ + Enter）")}
+             aria-keyshortcuts="Control+Enter Meta+Enter"
+           >
+-            {captureBusy ? "儲存中…" : captureWebPage ? (online ? "擷取網頁" : "儲存網址") : "儲存"}
++            {captureBusy ? uiText("儲存中…") : captureWebPage ? (online ? uiText("擷取網頁") : uiText("儲存網址")) : uiText("儲存")}
+             <CornerDownLeft size={15} />
+           </button>
+         </footer>
+@@ -4993,7 +4973,7 @@
+       <Modal
+         open={command}
+         onClose={() => setCommand(false)}
+-        title="搜尋與指令"
++        title={uiText("搜尋與指令")}
+         className="command-modal"
+       >
+         {command && (
+@@ -5013,23 +4993,23 @@
+           />
+         )}
+       </Modal>
+-      <Modal open={!!searchPanel} onClose={() => setSearchPanel(null)} title="搜尋筆記與附件" className="search-workflow-modal">
+-        {searchPanel && <FeatureBoundary label="搜尋" fallback={<Loading/>}><SearchPanel notebooks={notebooks} initialQuery={searchPanel.query} initialSavedId={searchPanel.savedId} initialState={!searchPanel.query && !searchPanel.savedId ? searchPanelState.current : null} onStateChange={state => { searchPanelState.current = state; }} onOpen={(id,block) => { setSearchPanel(null); void openNote(id,block); }} onClose={() => setSearchPanel(null)}/></FeatureBoundary>}
++      <Modal open={!!searchPanel} onClose={() => setSearchPanel(null)} title={uiText("搜尋筆記與附件")} className="search-workflow-modal">
++        {searchPanel && <FeatureBoundary label={uiText("搜尋")} fallback={<Loading/>}><SearchPanel notebooks={notebooks} initialQuery={searchPanel.query} initialSavedId={searchPanel.savedId} initialState={!searchPanel.query && !searchPanel.savedId ? searchPanelState.current : null} onStateChange={state => { searchPanelState.current = state; }} onOpen={(id,block) => { setSearchPanel(null); void openNote(id,block); }} onClose={() => setSearchPanel(null)}/></FeatureBoundary>}
+       </Modal>
+-      <Modal open={offlineManager} onClose={() => setOfflineManager(false)} title="離線下載">
+-        {offlineManager && <FeatureBoundary label="離線下載" fallback={<Loading/>}><OfflineManager notes={allNotes} notebooks={notebooks} active={active} onClose={() => setOfflineManager(false)}/></FeatureBoundary>}
++      <Modal open={offlineManager} onClose={() => setOfflineManager(false)} title={uiText("離線下載")}>
++        {offlineManager && <FeatureBoundary label={uiText("離線下載")} fallback={<Loading/>}><OfflineManager notes={allNotes} notebooks={notebooks} active={active} onClose={() => setOfflineManager(false)}/></FeatureBoundary>}
+       </Modal>
+-      <Modal open={!!databaseCreate} onClose={()=>setDatabaseCreate(null)} title="建立資料庫">
++      <Modal open={!!databaseCreate} onClose={()=>setDatabaseCreate(null)} title={uiText("建立資料庫")}>
+         {databaseCreate&&<DatabaseCreate {...databaseCreate} attachToParent onCancel={()=>setDatabaseCreate(null)} onCreated={note=>{setDatabaseCreate(null);cacheNote(note);void refresh();void openNote(note.id);}}/>}
+       </Modal>
+-      <Modal open={templatesPanel} onClose={() => setTemplatesPanel(false)} title="範本">
+-        {templatesPanel && <FeatureBoundary label="範本" fallback={<Loading/>}><TemplatesPanel beforeCapture={async () => { await flushEditors(); await flushTitle(); }} active={active} notebooks={notebooks} defaultNotebook={scope === "notebook" ? notebookId : scope === "inbox" ? "inbox" : defaultNotebook} onCreated={note => { setTemplatesPanel(false); cacheNote(note); void refresh(); void openNote(note.id); }}/></FeatureBoundary>}
++      <Modal open={templatesPanel} onClose={() => setTemplatesPanel(false)} title={uiText("範本")}>
++        {templatesPanel && <FeatureBoundary label={uiText("範本")} fallback={<Loading/>}><TemplatesPanel beforeCapture={async () => { await flushEditors(); await flushTitle(); }} active={active} notebooks={notebooks} defaultNotebook={scope === "notebook" ? notebookId : scope === "inbox" ? "inbox" : defaultNotebook} onCreated={note => { setTemplatesPanel(false); cacheNote(note); void refresh(); void openNote(note.id); }}/></FeatureBoundary>}
+       </Modal>
+-      <Modal open={workspacesPanel} onClose={() => setWorkspacesPanel(false)} title="工作區排列">
+-        {workspacesPanel && <FeatureBoundary label="工作區排列" fallback={<Loading/>}><WorkspacePresets layout={workspaceLayout} onApply={restoreWorkspace}/></FeatureBoundary>}
++      <Modal open={workspacesPanel} onClose={() => setWorkspacesPanel(false)} title={uiText("工作區排列")}>
++        {workspacesPanel && <FeatureBoundary label={uiText("工作區排列")} fallback={<Loading/>}><WorkspacePresets layout={workspaceLayout} onApply={restoreWorkspace}/></FeatureBoundary>}
+       </Modal>
+-      <Modal open={vaultPanel} onClose={() => setVaultPanel(false)} title="Markdown 資料夾">
+-        {vaultPanel && <FeatureBoundary label="Markdown 資料夾" fallback={<Loading/>}><VaultPanel notebooks={notebooks} onOpen={id => { setVaultPanel(false); void openNote(id); }}/></FeatureBoundary>}
++      <Modal open={vaultPanel} onClose={() => setVaultPanel(false)} title={uiText("Markdown 資料夾")}>
++        {vaultPanel && <FeatureBoundary label={uiText("Markdown 資料夾")} fallback={<Loading/>}><VaultPanel notebooks={notebooks} onOpen={id => { setVaultPanel(false); void openNote(id); }}/></FeatureBoundary>}
+       </Modal>
+       <Modal
+         open={newNotebook}
+@@ -5037,7 +5017,7 @@
+           setNewNotebook(false);
+           setConfirmDeleteNotebook(false);
+         }}
+-        title={renamingNotebook ? "編輯筆記本" : "新增筆記本"}
++        title={renamingNotebook ? uiText("編輯筆記本") : uiText("新增筆記本")}
+         className="small-modal"
+       >
+         <form
+@@ -5047,10 +5027,8 @@
+             saveNotebook();
+           }}
+         >
+-          <label>
+-            名稱
+-            <input
+-              aria-label="筆記本名稱"
++          <label>{uiText("名稱")}<input
++              aria-label={uiText("筆記本名稱")}
+               autoFocus
+               value={notebookName}
+               onChange={(e) => setNotebookName(e.target.value)}
+@@ -5058,50 +5036,42 @@
+             />
+           </label>
+           <div className="notebook-parent-field">
+-            <span>位置</span>
+-            <button type="button" aria-label="上層筆記本" onClick={() => setChooseNotebookParent(true)}>
+-              <Folder size={15}/>{booksById.get(notebookParent)?.name || "最上層"}<ChevronDown size={14}/>
++            <span>{uiText("位置")}</span>
++            <button type="button" aria-label={uiText("上層筆記本")} onClick={() => setChooseNotebookParent(true)}>
++              <Folder size={15}/>{booksById.get(notebookParent)?.name || uiText("最上層")}<ChevronDown size={14}/>
+             </button>
+           </div>
+           <div className="modal-form-actions">
+             {renamingNotebook && renamingNotebook !== "inbox" && (
+               confirmDeleteNotebook ? (
+                 <div className="inline-confirm">
+-                  <span>筆記將移至收件匣</span>
++                  <span>{uiText("筆記將移至收件匣")}</span>
+                   <button
+                     type="button"
+                     className="danger-button"
+                     onClick={() => void deleteNotebook()}
+-                  >
+-                    確認刪除
+-                  </button>
++                  >{uiText("確認刪除")}</button>
+                   <button
+                     type="button"
+                     onClick={() => setConfirmDeleteNotebook(false)}
+-                  >
+-                    保留
+-                  </button>
++                  >{uiText("保留")}</button>
+                 </div>
+               ) : (
+                 <button
+                   type="button"
+                   className="danger-text"
+                   onClick={() => setConfirmDeleteNotebook(true)}
+-                >
+-                  刪除筆記本
+-                </button>
++                >{uiText("刪除筆記本")}</button>
+               )
+             )}
+-            <button type="submit" className="primary-button">
+-              儲存
+-            </button>
++            <button type="submit" className="primary-button">{uiText("儲存")}</button>
+           </div>
+         </form>
+       </Modal>
+-      <Modal open={tutorials} onClose={() => setTutorials(false)} title="操作教學" className="tutorial-modal">
++      <Modal open={tutorials} onClose={() => setTutorials(false)} title={uiText("操作教學")} className="tutorial-modal">
+         {tutorials && (
+           <div className="tutorial-body">
+-            <div className="tutorial-chapters" role="group" aria-label="選擇教學影片">
++            <div className="tutorial-chapters" role="group" aria-label={uiText("選擇教學影片")}>
+               {tutorialLessons.map((lesson, index) => (
+                 <button
+                   key={lesson.file}
+@@ -5124,7 +5094,7 @@
+               poster={`/tutorials/${tutorial.file}.jpg`}
+             >
+               <source src={`/tutorials/${tutorial.file}.mp4`} type="video/mp4" />
+-              <track default kind="captions" srcLang="zh-Hant" label="繁體中文" src={`/tutorials/${tutorial.file}.vtt`} />
++              <track default kind="captions" srcLang="zh-Hant" label={uiText("繁體中文")} src={`/tutorials/${tutorial.file}.vtt`} />
+             </video>
+           </div>
+         )}
+@@ -5132,15 +5102,14 @@
+       <Modal
+         open={settings}
+         onClose={() => { setSettings(false); setShortcutError(""); }}
+-        title="設定"
++        title={uiText("設定")}
+         className="settings-modal"
+       >
+         <div className="settings-form settings-preferences">
+-          <section className="settings-section" aria-label="偏好設定">
+-          <label>
+-            顯示名稱
+-            <input
+-              aria-label="顯示名稱"
++          <section className="settings-section" aria-label={uiText("偏好設定")}>
++          <LanguageSelector />
++          <label>{uiText("顯示名稱")}<input
++              aria-label={uiText("顯示名稱")}
+               value={displayName}
+               onBlur={() => { if (navigator.onLine) void saveDisplayPreference().catch(report); }}
+               onChange={(e) => {
+@@ -5149,24 +5118,20 @@
+               }}
+             />
+           </label>
+-          <label>
+-            外觀
+-            <select
+-              aria-label="外觀"
++          <label>{uiText("外觀")}<select
++              aria-label={uiText("外觀")}
+               value={themePref}
+               onChange={(e) => setTheme(e.target.value as "light" | "dark" | "system")}
+             >
+-              <option value="light">淺色</option>
+-              <option value="dark">深色</option>
+-              <option value="system">跟隨系統</option>
++              <option value="light">{uiText("淺色")}</option>
++              <option value="dark">{uiText("深色")}</option>
++              <option value="system">{uiText("跟隨系統")}</option>
+             </select>
+           </label>
+-          <label className="settings-font-size">
+-            閱讀字級
+-            <span className="settings-range-control">
++          <label className="settings-font-size">{uiText("閱讀字級")}<span className="settings-range-control">
+             <input
+               type="range"
+-              aria-label="閱讀字級"
++              aria-label={uiText("閱讀字級")}
+               min={14}
+               max={23}
+               value={fontSize}
+@@ -5175,9 +5140,7 @@
+             <output>{fontSize}px</output>
+             </span>
+           </label>
+-          <label>
+-            快速記錄存入
+-            <NotebookSelect notebooks={notebooks} value={defaultNotebook} label="快速記錄存入"
++          <label>{uiText("快速記錄存入")}<NotebookSelect notebooks={notebooks} value={defaultNotebook} label={uiText("快速記錄存入")}
+               archived={boot?.settings.archivedNotebookIds}
+               onChange={id => {
+                 setDefaultNotebook(id);
+@@ -5185,21 +5148,21 @@
+               }} />
+           </label>
+           </section>
+-          <section className="settings-section" aria-label="快捷鍵">
+-          <h3>快捷鍵</h3>
++          <section className="settings-section" aria-label={uiText("快捷鍵")}>
++          <h3>{uiText("快捷鍵")}</h3>
+           {[
+-            ["new", "新增筆記"],
+-            ["capture", "快速記錄"],
+-            ["command", "搜尋與指令"],
++            ["new", uiText("新增筆記")],
++            ["capture", uiText("快速記錄")],
++            ["command", uiText("搜尋與指令")],
+           ].map(([k, label]) => (
+             <label key={k}>
+               {label}
+               <input
+-                aria-label={label + "快捷鍵"}
++                aria-label={label + uiText("快捷鍵")}
+                 value={shortcutLabel(shortcuts[k])}
+                 readOnly
+-                placeholder="未設定"
+-                title="按下新的快捷鍵"
++                placeholder={uiText("未設定")}
++                title={uiText("按下新的快捷鍵")}
+                 onKeyDown={(e) => {
+                   if (e.key === "Tab" || e.key === "Escape" ||
+                     ["Control", "Meta", "Alt", "Shift"].includes(e.key)) return;
+@@ -5208,7 +5171,7 @@
+                   const clearing = !e.ctrlKey && !e.metaKey && !e.altKey &&
+                     (e.key === "Backspace" || e.key === "Delete");
+                   if (!clearing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+-                    setShortcutError("請按下包含 Ctrl、⌘ 或 Alt 的組合鍵");
++                    setShortcutError(uiText("請按下包含 Ctrl、⌘ 或 Alt 的組合鍵"));
+                     return;
+                   }
+                   const combo = clearing ? "" : [
+@@ -5217,7 +5180,7 @@
+                     e.code === "Space" ? "Space" : e.key.length === 1 ? e.key.toUpperCase() : e.key,
+                   ].filter(Boolean).join("+");
+                   if (combo && Object.entries(shortcuts).some(([id, value]) => id !== k && value === combo)) {
+-                    setShortcutError("這組快捷鍵已被其他操作使用");
++                    setShortcutError(uiText("這組快捷鍵已被其他操作使用"));
+                     return;
+                   }
+                   const next = { ...shortcuts, [k]: combo };
+@@ -5230,51 +5193,41 @@
+           ))}
+           {shortcutError && <p role="alert" className="inline-error">{shortcutError}</p>}
+           </section>
+-          <section className="settings-section" aria-label="資料與工具">
+-          <h3>資料與工具</h3>
++          <section className="settings-section" aria-label={uiText("資料與工具")}>
++          <h3>{uiText("資料與工具")}</h3>
+           <div className="settings-tools">
+-            <button onClick={() => { setSettings(false); setOfflineManager(true); }}><Download size={16}/>離線下載</button>
+-            <button onClick={() => { setSettings(false); setWorkspacesPanel(true); }}><Columns2 size={16}/>工作區排列</button>
+-            <button onClick={() => { setSettings(false); setVaultPanel(true); }}><FolderSync size={16}/>Markdown 資料夾</button>
++            <button onClick={() => { setSettings(false); setOfflineManager(true); }}><Download size={16}/>{uiText("離線下載")}</button>
++            <button onClick={() => { setSettings(false); setWorkspacesPanel(true); }}><Columns2 size={16}/>{uiText("工作區排列")}</button>
++            <button onClick={() => { setSettings(false); setVaultPanel(true); }}><FolderSync size={16}/>{uiText("Markdown 資料夾")}</button>
+ 
+           <a className="settings-action" href="/kanso-clipper.zip" download>
+-            <Download size={16} />
+-            瀏覽器剪貼工具
+-          </a>
++            <Download size={16} />{uiText("瀏覽器剪貼工具")}</a>
+           <button onClick={() => importRef.current?.click()}>
+-            <Upload size={16} />
+-            匯入檔案
+-          </button>
++            <Upload size={16} />{uiText("匯入檔案")}</button>
+           <button className="settings-action" onClick={exportWorkspace} disabled={Boolean(transferFeedback?.pending)}>
+-            <Download size={16} />
+-            匯出工作空間
+-          </button>
++            <Download size={16} />{uiText("匯出工作空間")}</button>
+           <button
+             onClick={() => {
+               setSettings(false);
+               setAgent(true);
+             }}
+           >
+-            <Sparkles size={16} />
+-            模型與連線
+-          </button>
++            <Sparkles size={16} />{uiText("模型與連線")}</button>
+           </div>
+           </section>
+           {boot?.authRequired && (
+-            <button type="button" className="danger-text" onClick={() => void signOut()}>
+-              登出工作區
+-            </button>
++            <button type="button" className="danger-text" onClick={() => void signOut()}>{uiText("登出工作區")}</button>
+           )}
+         </div>
+       </Modal>
+       {courseMaterials !== null && (
+-        <FeatureBoundary label="課程教材" fallback={null} wrapError={(message) => (
+-          <Modal open title="課程教材" onClose={() => setCourseMaterials(null)}>{message}</Modal>
++        <FeatureBoundary label={uiText("課程教材")} fallback={null} wrapError={(message) => (
++          <Modal open title={uiText("課程教材")} onClose={() => setCourseMaterials(null)}>{message}</Modal>
+         )}>
+           <CourseMaterials key={courseMaterials.lessonId || courseMaterials.sourceId || courseMaterials.file} onSaved={() => setCoursePreviewRevision((value) => value + 1)} onOpenNote={openEditorNote} initialPath={courseMaterials.file} initialPreview={courseMaterials.path} sourceId={courseMaterials.sourceId} lessonId={courseMaterials.lessonId} onClose={() => setCourseMaterials(null)} />
+         </FeatureBoundary>
+       )}
+-      <Modal open={Boolean(importReview)} onClose={cancelImportReview} title={importReview?.reviews.some(review => review.provider === "obsidian") ? "確認匯入" : "確認 Notion 匯入"} className="notion-import-modal">
++      <Modal open={Boolean(importReview)} onClose={cancelImportReview} title={importReview?.reviews.some(review => review.provider === "obsidian") ? uiText("確認匯入") : uiText("確認 Notion 匯入")} className="notion-import-modal">
+         {importReview && <NotionImportReview
+           reviews={importReview.reviews} busy={importReviewBusy} error={importReview.error}
+           busyLabel={transferFeedback?.title}
+@@ -5284,26 +5237,26 @@
+         />}
+       </Modal>
+       {transferFeedback && (
+-        <aside className="transfer-feedback" aria-label="檔案處理結果">
++        <aside className="transfer-feedback" aria-label={uiText("檔案處理結果")}>
+           <div role="status">
+             <header>
+               {transferFeedback.problems?.length || transferFeedback.warnings?.length ? <CircleAlert size={17} /> :
+                 transferFeedback.pending ? <Upload size={17} /> : <CheckCircle2 size={17} />}
+               <strong>{transferFeedback.title}</strong>
+-              {transferFeedback.importPhase === "uploading" && <button type="button" onClick={cancelImportUpload}>取消上傳</button>}
+-              {transferFeedback.importRetry && <button type="button" onClick={() => void retryImport(transferFeedback.importRetry!)}>重新匯入</button>}
+-              {transferFeedback.cancelUploadId && <button type="button" onClick={() => void retryCancelImportUpload(transferFeedback.cancelUploadId!)}>重試取消</button>}
++              {transferFeedback.importPhase === "uploading" && <button type="button" onClick={cancelImportUpload}>{uiText("取消上傳")}</button>}
++              {transferFeedback.importRetry && <button type="button" onClick={() => void retryImport(transferFeedback.importRetry!)}>{uiText("重新匯入")}</button>}
++              {transferFeedback.cancelUploadId && <button type="button" onClick={() => void retryCancelImportUpload(transferFeedback.cancelUploadId!)}>{uiText("重試取消")}</button>}
+               {transferFeedback.backupRetry && <button type="button" onClick={() => void downloadBackup(undefined, transferFeedback.backupRetry?.requestId)}>
+-                {transferFeedback.backupRetry.requestId ? "重試下載" : "重新匯出"}
++                {transferFeedback.backupRetry.requestId ? uiText("重試下載") : uiText("重新匯出")}
+               </button>}
+             </header>
+-            {transferFeedback.progress && <progress aria-label="上傳進度" value={transferFeedback.progress.loaded} max={transferFeedback.progress.total || 1} />}
++            {transferFeedback.progress && <progress aria-label={uiText("上傳進度")} value={transferFeedback.progress.loaded} max={transferFeedback.progress.total || 1} />}
+             {!!transferFeedback.warnings?.length && <ul className="transfer-warnings">
+               {transferFeedback.warnings.map((problem, index) => <li key={problem.attachment_id || index}>
+-                {problem.name && <b>{problem.name}　</b>}{/tesseract|chi_tra|語言資料/i.test(problem.error) ? "圖片已匯入。目前無法辨識文字；可在圖片旁補上筆記，或稍後重試。" : problem.error}
++                {problem.name && <b>{problem.name}　</b>}{/tesseract|chi_tra|語言資料/i.test(problem.error) ? uiText("圖片已匯入。目前無法辨識文字；可在圖片旁補上筆記，或稍後重試。") : problem.error}
+                 {problem.attachment_id && <button type="button" disabled={Boolean(transferFeedback.retrying)}
+                   onClick={() => void retryAttachmentText(problem)}>
+-                  {transferFeedback.retrying === problem.attachment_id ? "辨識中…" : "重試文字辨識"}
++                  {transferFeedback.retrying === problem.attachment_id ? uiText("辨識中…") : uiText("重試文字辨識")}
+                 </button>}
+               </li>)}
+             </ul>}
+@@ -5315,7 +5268,7 @@
+               </ul>
+             )}
+           </div>
+-          {!transferFeedback.importPhase && <button className="icon-button" aria-label={backupRequest.current && transferFeedback.pending ? "停止建立備份" : "關閉檔案處理結果"} onClick={closeTransferFeedback}>
++          {!transferFeedback.importPhase && <button className="icon-button" aria-label={backupRequest.current && transferFeedback.pending ? uiText("停止建立備份") : uiText("關閉檔案處理結果")} onClick={closeTransferFeedback}>
+             <X size={15} />
+           </button>}
+         </aside>

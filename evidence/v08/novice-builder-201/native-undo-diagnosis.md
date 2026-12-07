@@ -1,0 +1,3 @@
+The first CJK typing probe used Playwright character-by-character insertText; the blank native textarea also undid one CJK character at a time. A Latin keyboard sequence provided the useful comparison: the blank native field undid the whole insertion, while the app undid only part. Native observations are preserved.
+
+The form was rewriting the pricing choices, title sizing, identity summary, list, and saving status on every keystroke, including notes. The revision updates only the affected presentation and delays the draft success/list repaint until a 300 ms pause. Every input still writes its draft immediately; the saved label is emitted only after the durable transaction has completed. The native editing node and value remain untouched during typing.

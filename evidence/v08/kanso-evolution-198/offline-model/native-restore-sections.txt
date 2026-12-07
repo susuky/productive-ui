@@ -1,0 +1,305 @@
+4: import { isDeepStrictEqual } from "node:util";
+5: import * as Y from "yjs";
+6: import { existsSync, unlinkSync, statSync } from "node:fs";
+7: import path from "node:path";
+8: import { importAgentData } from "./agent-backup.mjs";
+9: import { prepareCourseRestore } from "./course-backup.mjs";
+10: import { archiveName } from "./backup-archive.mjs";
+11: 
+12: export function restoreWorkspaceBackup(ctx, entries, manifest, diskFiles, saveAttachment, settingKeys, origin) {
+13:   if (!Array.isArray(manifest.notes) || !Array.isArray(manifest.notebooks)) throw new Error("備份清單格式不正確");
+14:   const mapping = new Map(), attachmentIds = new Map(), notebooks = new Map([["inbox","inbox"]]);
+15:   const created = [], writtenAttachments = [];
+16:   const existingNotebooks = new Set(ctx.listNotebooks().map(book => book.id));
+17:   const freshWorkspace = !ctx.db.prepare("SELECT 1 FROM notes LIMIT 1").get() && [...existingNotebooks].every(id => id === "inbox");
+18:   const collectionKeys = new Set(["noteTemplates", "savedWorkspaces", "savedSearches"]);
+19:   const settingIds = new Map();
+20:   for (const key of collectionKeys) {
+21:     const current = new Set((ctx.settings()[key] || []).map(item => item.id));
+22:     for (const item of manifest.settings?.[key] || []) if (item.id) settingIds.set(item.id, current.has(item.id) ? randomUUID() : item.id);
+23:   }
+24:   const queries = {
+25:     occupiedNote: ctx.db.prepare("SELECT 1 FROM notes WHERE id=?"),
+26:     occupiedAttachment: ctx.db.prepare("SELECT 1 FROM attachments WHERE id=?"),
+27:     attachmentMetadata: ctx.db.prepare("UPDATE attachments SET mime=?,extracted_text=?,extracted_at=?,extracted_locations=?,created_at=? WHERE id=?"),
+28:     alias: ctx.db.prepare("INSERT OR IGNORE INTO note_aliases(title,note_id) VALUES (?,?)"),
+29:     document: ctx.db.prepare("INSERT OR REPLACE INTO crdt_documents(note_id,state) VALUES (?,?)"),
+30:     deleteVersions: ctx.db.prepare("DELETE FROM versions WHERE note_id=?"),
+31:     stamp: ctx.db.prepare("UPDATE notes SET trashed=?,created_at=?,updated_at=?,trashed_by_parent=? WHERE id=?"),
+32:     occupiedVersion: ctx.db.prepare("SELECT 1 FROM versions WHERE id=?"),
+33:     occupiedRelation: ctx.db.prepare("SELECT 1 FROM relations WHERE id=?"),
+34:     version: ctx.db.prepare("INSERT INTO versions(id,note_id,title,content,state,created_at,label) VALUES (?,?,?,?,?,?,?)"),
+35:     relationStamp: ctx.db.prepare("UPDATE relations SET created_at=? WHERE id=?"),
+36:   };
+37:   function unique(rows, key, label) {
+38:     const seen = new Set();
+39:     for (const row of rows || []) {
+40:       if (!row || typeof row[key] !== "string" || !row[key] || seen.has(row[key])) throw new Error("備份含有無效或重複的" + label);
+41:       seen.add(row[key]);
+42:     }
+43:   }
+44:   unique(manifest.notes,"id","筆記");
+45:   unique(manifest.notebooks,"id","筆記本");
+46:   unique(manifest.attachments,"id","附件");
+47:   unique(manifest.versions,"id","版本");
+48:   unique(manifest.courses?.sources,"id","教材來源");
+49:   unique(manifest.courses?.mappings,"source_id","教材映射");
+50:   const has = name => Object.hasOwn(diskFiles,name) || Object.hasOwn(entries,name);
+51:   function requireEntry(name) {
+52:     archiveName(name);
+53:     if (!has(name)) throw new Error("備份缺少檔案：" + name);
+54:   }
+55:   for (const note of manifest.notes) {
+56:     if (!["document","markdown","html","database","canvas"].includes(note.kind) || !note.content || typeof note.content !== "object")
+57:       throw new Error("備份筆記格式不正確");
+58:     mapping.set(note.id,queries.occupiedNote.get(note.id) ? randomUUID() : note.id);
+59:   }
+60:   for (const notebook of manifest.notebooks) if (notebook.id !== "inbox")
+61:     notebooks.set(notebook.id, existingNotebooks.has(notebook.id) ? randomUUID() : notebook.id);
+62:   for (const file of manifest.attachments || []) {
+63:     requireEntry("attachments/" + archiveName(file.path));
+64:     const actualSize = diskFiles["attachments/" + file.path] ? statSync(diskFiles["attachments/" + file.path]).size : entries["attachments/" + file.path].length;
+65:     if (file.size != null && Number(file.size) !== actualSize) throw new Error("備份附件內容不完整：" + file.name);
+66:     attachmentIds.set(file.id,queries.occupiedAttachment.get(file.id) ? randomUUID() : file.id);
+67:   }
+68:   const versionContent = new Map();
+69:   for (const version of manifest.versions || []) versionContent.set(version.id,typeof version.content === "string" ? JSON.parse(version.content) : version.content);
+70:   const occupiedBlocks = new Set();
+71:   function collectBlockIds(blocks) {
+72:     for (const block of blocks || []) { if (block.id) occupiedBlocks.add(block.id); collectBlockIds(block.children); }
+73:   }
+74:   for (const row of ctx.db.prepare("SELECT content FROM notes WHERE kind='document'").iterate())
+75:     collectBlockIds(JSON.parse(row.content).blocks);
+76:   const sourceOrigins = new Set(manifest.sourceOrigins || []);
+77:   function portableNoteUrl(value) {
+78:     const url = URL.parse(value, "http://kanso.local");
+79:     if (!url) return null;
+80:     const absolute = /^(?:https?:)?\/\//i.test(value);
+81:     const kanso = url.protocol === "kanso:" && url.hostname === "note";
+82:     if (!kanso && (absolute ? !sourceOrigins.has(url.origin) : !/^[/?]/.test(value))) return null;
+83:     const page = kanso ? url.pathname.match(/^\/([^/]+)\/?$/) : url.pathname.match(/^\/notes\/([^/]+)\/?$/);
+84:     let id;
+85:     try { id = page ? decodeURIComponent(page[1]) : url.pathname === "/" ? url.searchParams.get("note") : null; }
+86:     catch { return null; }
+87:     if (!mapping.has(id)) return null;
+88:     if (!absolute || url.origin === origin) return value;
+89:     // Source-owned links follow the restored workspace in this tab or a new tab.
+90:     const relative = value.replace(/^(?:https?:)?\/\/[^/?#]+/i, "");
+91:     return relative.startsWith("/") ? relative : "/" + relative;
+92:   }
+93:   const copiedBlocks = createBlockCopy([
+94:     ...manifest.notes,
+95:     ...(manifest.versions || []).map(version => ({ id: version.note_id, content: versionContent.get(version.id) })),
+96:   ], { allocate: ctx.id, noteIds: new Map([...mapping].filter(([before, after]) => before !== after)), preserveUnchangedAliases: true, mapNoteUrl: portableNoteUrl,
+97:     replace: (owner, id) => mapping.get(owner) !== owner || occupiedBlocks.has(id) });
+98:   for (const asset of manifest.htmlAssets || []) requireEntry("html-assets/" + archiveName(asset.note_id) + "/" + archiveName(asset.path));
+99:   for (const row of manifest.courses?.files || []) if (!row.directory) requireEntry("course-files/" + archiveName(row.path.replace(/^\//,"")));
+100:   for (const row of manifest.courses?.sources || []) JSON.parse(row.metadata || "{}");
+101:   for (const row of manifest.courses?.edits || []) JSON.parse(row.content);
+102:   const course = prepareCourseRestore(ctx,manifest.courses,entries,diskFiles,mapping);
+103:   const aliases = manifest.aliases || [], aliasTargets = new Map();
+104:   for (const note of manifest.notes) if (!aliasTargets.has(note.title)) aliasTargets.set(note.title,note.id);
+105:   for (const alias of aliases) if (!aliasTargets.has(alias.title)) aliasTargets.set(alias.title,alias.note_id);
+106:   const unchanged = [...mapping,...attachmentIds,...notebooks,...settingIds,...course.sourceIds].every(([oldId,newId]) => oldId===newId)
+107:     && !course.changedPaths && !copiedBlocks.changed;
+108:   function remapText(value) {
+109:     return rewriteHtmlText(value, part => {
+110:       part = part.replace(/\/attachments\/([^/?#\s"'<>]+)\//g,(all,id) => attachmentIds.has(id) ? "/attachments/"+attachmentIds.get(id)+"/" : all)
+111:       .replace(/\[\[([^\]\n]+)\]\]/g,(all,target) => {
+112:         const [reference,label]=target.split("|"), [name,anchor]=reference.split("#");
+113:         const oldId=mapping.has(name.trim()) ? name.trim() : aliasTargets.get(name.trim()), newId=mapping.get(oldId);
+114:         return oldId && oldId!==newId ? "[["+newId+(anchor ? "#"+anchor : "")+"|"+(label||name)+"]]" : all;
+115:       });
+116:       return course.rewrite(part);
+117:     });
+118:   }
+119:   function remap(value, field = "", block = false, literal = false) {
+120:     if (typeof value === "string") {
+121:       if (literal || ["code", "formula", "expression", "type", "blockId", "block_id", "source_block", "target_block", "block"].includes(field)) return value;
+122:       if (field === "markdown") return rewriteMarkdownText(value, remapText);
+123:       if (mapping.has(value)) return mapping.get(value);
+124:       if (attachmentIds.has(value)) return attachmentIds.get(value);
+125:       if (notebooks.has(value)) return notebooks.get(value);
+126:       if (settingIds.has(value)) return settingIds.get(value);
+127:       if (course.sourceIds.has(value)) return course.sourceIds.get(value);
+128:       return remapText(value);
+129:     }
+130:     if (field === "blockIdAliases") return value;
+131:     if (Array.isArray(value)) return value.map(item => remap(item, field, block, literal));
+132:     if (value && typeof value==="object") return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,block && key === "id" ? item : remap(item,key,key === "blocks" || block && key === "children",
+133:       literal || key === "content" && value.type === "codeBlock" || key === "text" && value.styles?.code)]));
+134:     return value;
+135:   }
+136:   const rewriteContent = (owner, content) => {
+137:     if (unchanged && !sourceOrigins.size) return content;
+138:     const copied = copiedBlocks.rewrite(owner, content);
+
+151:     if (!unchanged) return null;
+152:     const doc = new Y.Doc();
+153:     try {
+154:       Y.applyUpdate(doc, state);
+155:       ctx.writeContent(owner, doc, structuredClone(content));
+156:       return Buffer.from(Y.encodeStateAsUpdate(doc));
+157:     } finally { doc.destroy(); }
+158:   }
+159:   const restoredContent = new Map(manifest.notes.map(note => [note.id, rewriteContent(note.id, note.content)]));
+160:   const graphLayoutPrefix = "graphLayout:";
+161:   const folderId = id => notebooks.get(id) || (typeof id === "string" && id.startsWith("page-folder-")
+162:     ? "page-folder-" + (mapping.get(id.slice(12)) || id.slice(12)) : id);
+163:   function graphNodeId(id) {
+164:     if (typeof id !== "string") return id;
+165:     if (mapping.has(id)) return mapping.get(id);
+166:     for (const prefix of ["graph:folder:", "folder-"])
+167:       if (id.startsWith(prefix)) return prefix + folderId(id.slice(prefix.length));
+168:     if (id.startsWith("coursehub:lesson:")) {
+169:       const sourceId = id.slice("coursehub:lesson:".length);
+170:       return "coursehub:lesson:" + (course.sourceIds.get(sourceId) || sourceId);
+171:     }
+172:     const range = /^graph:range:(.*):(\d+):(\d+)$/.exec(id);
+173:     if (range) return "graph:range:" + folderId(range[1]) + ":" + range[2] + ":" + range[3];
+174:     if (id.startsWith("range-")) return "range-" + graphNodeId(id.slice(6));
+175:     const nearby = /^nearby-(-?\d+)-(.*)$/.exec(id);
+176:     return nearby ? "nearby-" + nearby[1] + "-" + graphNodeId(nearby[2]) : id;
+177:   }
+178:   function graphLayoutKey(key) {
+179:     let scope;
+180:     try { scope = JSON.parse(key.slice(graphLayoutPrefix.length)); }
+181:     catch { return key; }
+182:     if (!Array.isArray(scope) || !["global", "nearby"].includes(scope[0])) return key;
+183:     const next = scope.map((value, index) => index === 1 && scope[0] === "nearby" ? graphNodeId(value)
+184:       : index === 3 && Array.isArray(value) ? value.map(item => ({
+185:         ...item,
+186:         ...(Object.hasOwn(item, "folder") && { folder: folderId(item.folder) }),
+187:         ...(Object.hasOwn(item, "folderId") && { folderId: folderId(item.folderId) }),
+188:         ...(Array.isArray(item.members) && { members: item.members.map(graphNodeId) }),
+189:       })) : value);
+190:     return isDeepStrictEqual(scope, next) ? key : graphLayoutPrefix + JSON.stringify(next);
+191:   }
+192:   try {
+193:     ctx.db.transaction(() => {
+
+196:         : "INSERT OR IGNORE INTO workspaces(id,name) VALUES (?,?)");
+197:       for (const workspace of manifest.workspaces || []) workspaceInsert.run(workspace.id,workspace.name);
+198:       for (const notebook of manifest.notebooks) {
+199:         if (notebook.id==="inbox") {
+200:           if (freshWorkspace) ctx.db.prepare("UPDATE notebooks SET workspace_id=?,name=?,icon=?,position=? WHERE id='inbox'")
+201:             .run(notebook.workspace_id || "personal",notebook.name,notebook.icon === undefined ? "" : notebook.icon,notebook.position ?? 0);
+202:           continue;
+203:         }
+204:         const exists=existingNotebooks.has(notebook.id);
+205:         ctx.createNotebook({...notebook,id:notebooks.get(notebook.id),name:notebook.name+(exists ? "（匯入）":""),parent_id:null}, { restoring: true });
+206:       }
+207:       for (const notebook of manifest.notebooks)
+208:         if (notebook.parent_id && notebooks.has(notebook.id))
+209:           ctx.updateNotebook(notebooks.get(notebook.id),{parent_id:notebooks.get(notebook.parent_id)||null}, { restoring: true });
+210:       for (const item of manifest.notes) created.push(ctx.createNote({...item,id:mapping.get(item.id),notebook_id:notebooks.get(item.notebook_id)||"inbox",parentPageId:null,parent_page_id:null,content:restoredContent.get(item.id),icon:remap(item.icon),cover:remap(item.cover)}, { restoring: true }));
+211:       for (const item of manifest.notes) {
+212:         const parent = item.parentPageId || item.parent_page_id;
+213:         if(parent && mapping.has(parent)) ctx.db.prepare("UPDATE notes SET parent_page_id=? WHERE id=?").run(mapping.get(parent),mapping.get(item.id));
+214:       }
+215:       for (const file of manifest.attachments || []) {
+216:         const entry="attachments/"+file.path;
+217:         const saved=saveAttachment({...(diskFiles[entry] ? {path:diskFiles[entry]} : {buffer:Buffer.from(entries[entry])}),originalname:file.name,mimetype:file.mime},mapping.get(file.note_id),attachmentIds.get(file.id));
+218:         writtenAttachments.push(path.join(ctx.dataDir,"attachments",saved.path));
+219:         queries.attachmentMetadata.run(file.mime ?? saved.mime,file.extracted_text ?? null,file.extracted_at ?? null,file.extracted_locations ?? null,file.created_at ?? saved.created_at,saved.id);
+220:       }
+221:       for (const alias of aliases) if (mapping.has(alias.note_id))
+222:         queries.alias.run(alias.title,mapping.get(alias.note_id));
+223:       if (!Array.isArray(manifest.aliases)) for (const note of created) queries.alias.run(note.title, note.id);
+224:       for (const original of manifest.notes) {
+225:         const noteId=mapping.get(original.id);
+226:         const key="documents/"+original.id+".bin";
+227:         const state = restoredState(key, original.id, original.content, restoredContent.get(original.id));
+228:         if (state) queries.document.run(noteId,state);
+229:         if (Array.isArray(manifest.versions)) queries.deleteVersions.run(noteId);
+230:         queries.stamp.run(original.trashed?1:0,original.created_at||new Date().toISOString(),original.updated_at||new Date().toISOString(),mapping.get(original.trashed_by_parent)||null,noteId);
+231:         ctx.indexNote(noteId);
+232:       }
+233:       if (manifest.notionImports?.length) {
+234:         const saveImport = ctx.db.prepare("INSERT OR REPLACE INTO notion_import_versions(note_id,source_id,source,local,block_ids) VALUES(?,?,?,?,?)");
+235:         for (const row of manifest.notionImports) if (mapping.has(row.note_id))
+236:           saveImport.run(mapping.get(row.note_id), row.source_id,
+237:             rewriteJson(row.note_id,row.source),
+238:             rewriteJson(row.note_id,row.local),
+239:             JSON.stringify(JSON.parse(row.block_ids || "[]").map(id => copiedBlocks.blockId(row.note_id,id))));
+240:       }
+241:       for (const version of manifest.versions || []) {
+242:         const noteId=mapping.get(version.note_id); if (!noteId) continue;
+243:         const versionId=queries.occupiedVersion.get(version.id) ? randomUUID() : version.id;
+244:         const original = versionContent.get(version.id), content = rewriteContent(version.note_id, original);
+245:         const preserved = isDeepStrictEqual(original, content);
+246:         const key="versions/"+version.id+".bin", state=restoredState(key,version.note_id,original,content);
+247:         queries.version.run(versionId,noteId,version.title,preserved && typeof version.content === "string" ? version.content : JSON.stringify(content),state?Buffer.from(state):null,version.created_at,version.label ?? "");
+248:       }
+249:       if (manifest.htmlAssets && ctx.db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='html_assets'").get()) {
+250:         const insert=ctx.db.prepare("INSERT OR REPLACE INTO html_assets(note_id,path,mime,data) VALUES (?,?,?,?)");
+251:         for (const asset of manifest.htmlAssets) if (mapping.has(asset.note_id))
+252:           insert.run(mapping.get(asset.note_id),asset.path,asset.mime,Buffer.from(entries["html-assets/"+asset.note_id+"/"+asset.path]));
+253:       }
+254:       for (const key of settingKeys) if (Object.hasOwn(manifest.settings||{},key)) {
+255:         const value = rewriteContent("",manifest.settings[key]);
+256:         if (key === "workspaceTreeOrder") {
+257:           const order = { ...(ctx.settings().workspaceTreeOrder || {}) };
+258:           for (const [parent, items] of Object.entries(manifest.settings[key] || {})) {
+259:             const nextParent = folderId(parent);
+260:             const nextItems = items.map(item => item.startsWith("note:") ? "note:" + (mapping.get(item.slice(5)) || item.slice(5))
+261:               : item.startsWith("book:") ? "book:" + folderId(item.slice(5)) : item);
+262:             order[nextParent] = [...new Set([...(order[nextParent] || []), ...nextItems])];
+263:           }
+264:           ctx.setSetting(key, order);
+265:         } else if(key==="noteListOrder"){
+266:           const order={...(ctx.settings().noteListOrder||{})};
+267:           for(const [scope,ids] of Object.entries(manifest.settings[key]||{})){
+268:             const suffix=scope.startsWith("notebook:")?scope.slice(9):"";
+269:             const destination=suffix? "notebook:"+(notebooks.get(suffix)||(suffix.startsWith("page-folder-")&&mapping.has(suffix.slice(12))?"page-folder-"+mapping.get(suffix.slice(12)):suffix)):scope;
+270:             order[destination]=[...new Set([...(order[destination]||[]),...ids.map(id=>mapping.get(id)).filter(Boolean)])];
+271:           }
+272:           ctx.setSetting(key,order);
+273:         } else if(key==="archivedNotebookIds"){
+274:           ctx.setSetting(key,[...new Set([...(ctx.settings()[key]||[]),...value])]);
+275:         } else if (key === "workspaceTreeShortcuts") {
+276:           const shortcuts = [...(ctx.settings()[key] || [])];
+277:           for (const entry of value) if (!shortcuts.some(item => item.id === entry.id && item.viewId === entry.viewId)) shortcuts.push(entry);
+278:           ctx.setSetting(key, shortcuts);
+279:         } else ctx.setSetting(key,collectionKeys.has(key) ? [...(ctx.settings()[key] || []),...value] : value);
+280:       }
+281:       const readGraphLayout = ctx.db.prepare("SELECT value FROM settings WHERE key=?");
+282:       for (const [key, positions] of Object.entries(manifest.settings || {})) if (key.startsWith(graphLayoutPrefix)) {
+283:         const target = graphLayoutKey(key), existing = readGraphLayout.get(target)?.value;
+284:         const imported = Object.fromEntries(Object.entries(positions).map(([id, point]) => [graphNodeId(id), point]));
+285:         // Imported copies keep their coordinates; existing nodes keep the target workspace's layout.
+286:         ctx.setSetting(target, { ...imported, ...(existing ? JSON.parse(existing) : {}) });
+287:       }
+288:       importAgentData(ctx,manifest.agent||{},new Map([...mapping,...attachmentIds,...course.sourceIds]));
+289:       course.commit();
+290:       importPersonalTasks(ctx,manifest.personalTasks || {},
+291:         value => rewriteContent(value?.noteId || value?.note_id || "", value),
+292:         id=>entries["documents/"+id+".bin"]);
+293:       const remapGraphKey = key => typeof key !== "string" ? null
+294:         : key.startsWith("note:") && mapping.has(key.slice(5)) ? "note:" + mapping.get(key.slice(5))
+295:         : key.startsWith("course:") && course.sourceIds.has(key.slice(7)) ? "course:" + course.sourceIds.get(key.slice(7))
+296:         : null;
+297:       const dismiss = ctx.db.prepare("INSERT OR IGNORE INTO graph_suggestion_dismissals(source,target,created_at) VALUES(?,?,?)");
+298:       for (const row of manifest.graphDismissals || []) {
+299:         const source = remapGraphKey(row?.source), target = remapGraphKey(row?.target);
+300:         if (source && target && source !== target) dismiss.run(...[source,target].sort(), row.created_at || new Date().toISOString());
+301:       }
+302:       for (let index=0;index<created.length;index++) {
+303:         if (!Array.isArray(manifest.links)) ctx.refreshLinks(created[index].id);
+304:         created[index]=ctx.getNote(created[index].id);
+305:       }
+306:       // The archive owns historical aliases and links; importing is not an edit.
+307:       for (const link of manifest.links || []) if (mapping.has(link.source) && mapping.has(link.target)) {
+308:         const relation=ctx.createLink({...link,id:link.id && !queries.occupiedRelation.get(link.id) ? link.id : undefined,source:mapping.get(link.source),target:mapping.get(link.target),
+309:           source_block:copiedBlocks.blockId(link.source,link.source_block),target_block:copiedBlocks.blockId(link.target,link.target_block)}, { restoring: true });
+310:         if (link.created_at) queries.relationStamp.run(link.created_at,relation.id);
+311:       }
+312:     })();
+313:   } catch(error) {
+314:     course.cleanup();
+315:     for (const file of writtenAttachments) if (existsSync(file)) unlinkSync(file);
+316:     throw error;
+317:   }
+318:   ctx.broadcast("workspace-restored", { count: created.length });
+319:   return created;
+320: }

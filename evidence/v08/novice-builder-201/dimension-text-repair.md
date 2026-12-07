@@ -1,0 +1,2 @@
+At 320 × 480 with 200% text, manual inspection showed 45.5 clipped to 45. despite zero geometric audit findings. The two fixed dimension columns now reflow using an 11ch minimum, keeping each numeric input readable. Original screenshot: dimension-text-before.jpg. The same editing and export journey is replayed in both enlargement modes.
+The first replay navigated to the same fragment and kept the previous CSS document. Inspecting the CSSOM exposed this. The runner now explicitly reloads before each enlargement state; the app code was not changed to accommodate the test.
