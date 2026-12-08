@@ -5,8 +5,8 @@ Task: `8e4d1d18759d4de98243fc4541d898a3`. Candidate source remained unchanged. N
 ## Source and starting data
 
 - [Neutral start](../actual-refinement-278/REVIEWER-START.md)
-- [Atlas complete frozen source/frontend](../../../../.artifacts/actual-refinement-278/frozen/atlas278-source-dist.tar.gz)
-- [Kanso complete frozen source/frontend](../../../../.artifacts/actual-refinement-278/frozen/kanso278-source-dist.tar.gz)
+- Atlas complete frozen source/frontend: local replay archive `/home/nvidia/ping/productive-ui/.artifacts/actual-refinement-278/frozen/atlas278-source-dist.tar.gz` ([replay setup](../actual-refinement-278/REVIEWER-START.md)).
+- Kanso complete frozen source/frontend: local replay archive `/home/nvidia/ping/productive-ui/.artifacts/actual-refinement-278/frozen/kanso278-source-dist.tar.gz` ([replay setup](../actual-refinement-278/REVIEWER-START.md)).
 - [Atlas primary 108-record fixture](../../../../evidence/v08/actual-refinement-278/inputs/atlas-fresh-submitted-next-edit.atlas)
 - [Kanso primary 14-note fixture](../../../../evidence/v08/actual-refinement-278/inputs/kanso-fresh-next-edit.zip)
 
