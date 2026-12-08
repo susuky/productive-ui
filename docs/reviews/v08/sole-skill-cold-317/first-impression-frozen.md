@@ -1,0 +1,10 @@
+# First impression — frozen before refinement
+The first usable build is preserved in first-source/. Inputs and downloaded first-native.json are complete originals.
+At 1440×1000 the first film starts near the bottom edge, after a long customer narrative. At 390×844 there is no film or production action in the initial view. This is the dominant usability defect.
+The green ledger, warm paper, strong customer identity and film-number edge are coherent. Route A keeps the customer queue beside the task. Route B uses a horizontal running-order rail and centered paper; it spends more height on navigation and has no operational advantage here. Choose A.
+Initial editor at 320×568 retains its footer and scrollable fields. It exposes the intake for even a one-roll requirement correction.
+Actual first failure: opening an unchanged editor then closing creates a false pending draft, changing the label to 繼續編輯. A controller expecting 編輯工作單 timed out; this is preserved in initial-observations-qualified.json and its trace.
+Earlier initial.mjs timeout was the driver's visible-wait on a closed native dialog, preserved separately; the application Save had completed.
+Reference initial route was gallery-embedded Vesper; first pointer click in the scaled iframe was intercepted. Preserve it and operate the exact live URL next.
+Hypothesis: promote the film as the active working object, retain complete customer narrative in a disclosure, put progression before file thumbnails and preserve the same roll after status changes. A focused correction should reuse the same record/draft/save owner. The alternative is an expanded parallel customer-note pane; choose by actual phone and desktop operation.
+Before external skill-source reading, this initial craft is 7/10 in my judgment. An identifiable working tool, not yet a compelling world-class first working frame.
