@@ -42,7 +42,7 @@ def search(args):
         if args.density and entry.get("density") != args.density:
             continue
         title = words(entry["id"] + " " + entry["title"])
-        keywords = words(" ".join(entry.get("keywords", [])))
+        keywords = words(" ".join([*entry.get("keywords", []), entry.get("density", "")]))
         description = words(" ".join(str(entry.get(key, "")) for key in
                             ["composition", "use_when", "material", "display_font",
                              "body_font", "creator", "review_actions", "version_scope"]))
