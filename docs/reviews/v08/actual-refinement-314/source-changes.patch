@@ -1,0 +1,292 @@
+--- a/apps/web/src/components/TodayOverview.tsx
++++ b/apps/web/src/components/TodayOverview.tsx
+@@ -51,6 +51,19 @@
+         return()=>desktop.removeEventListener('change',update);
+     },[]);
+     return <details ref={ref} className="today-recorded-sets today-exercise-preview"><summary><span>{count} {c('個動作',count===1?'exercise':'exercises','種目')}</span></summary>{children}</details>;
++}
++
++function TodayActiveSession({name,href,logged,planned,count,action,children}:{name:string;href:string;logged:number;planned:number;count:number;action:React.ReactNode;children:React.ReactNode}){
++    const [expanded,setExpanded]=React.useState(true),previewId=React.useId();
++    return <>
++        <div className="active-session-heading">
++            <span className="active-session-status"><span aria-hidden="true"/>{c('進行中','In progress','実行中')}</span>
++            <span className="active-session-count" aria-label={c(logged+'／'+planned+' 組已記錄',logged+' of '+planned+' sets recorded',planned+' セット中 '+logged+' セット記録済み')}><strong>{logged}</strong><span>{planned>0?'/ '+planned+' '+c('組',planned===1?'set':'sets','セット'):c('組已記錄',logged===1?'set recorded':'sets recorded','セット記録済み')}</span></span>
++        </div>
++        <h2 className="active-session-title"><a href={href}>{name}</a></h2>
++        <div className="active-session-actions">{action}{count>0&&<button type="button" className="active-session-disclosure" aria-expanded={expanded} aria-controls={previewId} onClick={()=>setExpanded(value=>!value)}><span>{count} {c('個動作',count===1?'exercise':'exercises','種目')}</span><Icon name="arrow" size={14}/></button>}</div>
++        {count>0&&<ul id={previewId} className="active-session-preview" hidden={!expanded}>{children}</ul>}
++    </>;
+ }
+ 
+ export function TodayOverview({ctx,healthSummary,healthView,children,settings,logActionsInTrends=false}:{ctx:UIContext;healthSummary?:ReturnType<typeof overviewHealthSummary>;healthView?:ReturnType<typeof overviewDetailReadings>;children?:React.ReactNode|((emptyLogAction:React.ReactNode)=>React.ReactElement<{children:React.ReactNode}>);settings?:React.ReactNode;logActionsInTrends?:boolean}){
+@@ -144,6 +157,7 @@
+     const initialRecordsReady=ctx.syncStatus==='已同步'||ctx.syncStatus.startsWith('紀錄已同步');
+     const firstDay=initialRecordsReady&&!plan&&!owned.some(row=>['sessions','nutrition_records','sleep','health','activities','body_journal'].includes(row.kind)&&!(row.kind==='health'&&row.data.metric==='grip_strength'));
+     const workoutName=sessionDisplayName(workout?.data)||plan?.sourcePlan?.data.name||plan?.plan.data.name||c('開始今天的訓練','Start today’s workout','今日のトレーニング');
++    const activePreview=workoutPreview.map(item=><li key={item.id}><span className="active-session-image"><ExerciseThumbnail ctx={ctx} exercise={item.exercise} mediaId={item.mediaId} playing={false}/></span><div className="active-session-exercise"><strong>{item.name}</strong><small>{c(item.recorded+'／'+item.sets+' 組已記錄',item.recorded+'/'+item.sets+' recorded',item.sets+' セット中 '+item.recorded+' セット記録済み')}</small></div><span className="active-session-load">{item.weight&&item.reps!=null?<><span>{number(item.weight.value)} <small>{item.weight.unit}</small> × {item.reps}</span>{item.weightContext&&<small>{item.weightContext}</small>}</>:<span>{item.sets} {c('組',item.sets===1?'set':'sets','セット')}</span>}</span></li>);
+     const inlinePlan=Boolean(active&&active.data.date===date&&workoutAdvice.suggestedChoice==='plan'&&!active.data.recoveryDecision);
+     const scoreBand=recoveryScoreBand(summary.recoveryDisplay.score,summary.recovery?.mode,summary.recoveryDisplay.kind);
+     const heading=(action:React.ReactNode)=><header className="page-heading today-heading"><div className="today-heading-identity"><h1>{c('今日','Today','今日')}</h1><TrainingDate date={date}/></div><div className="today-heading-actions"><Button kind="text icon" className="today-device-action" aria-label={c('裝置與同步','Devices & sync','デバイスと同期')} title={c('裝置與同步','Devices & sync','デバイスと同期')+' · '+ctx.syncStatus} onClick={()=>ctx.modal(c('裝置與同步','Devices & sync','デバイスと同期'),<HealthDeviceStatus ctx={ctx}/>)}><Icon name="watch" size={20}/><span className="today-tool-label">{c('裝置', 'Devices', 'デバイス')}</span>{(ctx.pending>0||ctx.syncStatus!=='已同步')&&<span className="today-sync-pending" aria-hidden="true"/>}</Button>{action}<span className="page-coach-anchor" id="page-coach-anchor"/></div></header>;
+@@ -156,9 +170,9 @@
+     const emptyLogInTrends = logActionsInTrends && events.length === 0;
+     if (firstDay) return <div className="today-overview atlas-today is-first-day" data-atlas-view="workbench">{heading(null)}<FirstDaySetup ctx={ctx}>{quickActions}</FirstDaySetup></div>;
+     return <div className="today-overview atlas-today" data-atlas-view="workbench"><OverviewBlocks ctx={ctx} heading={heading} settings={settings} hero={healthHero} dayLogFirst composition="workbench">
+-        <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={completed?12:6}>{!workout&&!plan?<Button kind="primary" className="today-start-training" onClick={()=>void start(plan)}><Icon name="train" size={20}/>{c('開始訓練','Start workout','トレーニングを開始')}<Icon name="plus" size={18}/></Button>:<section className={'today-workout'+(completed?' is-recorded':!active&&!plan?' is-unplanned':'')} data-overview-workout data-compact={workoutName.length<=48&&!workoutPreview.length||undefined}>
+-            <div className="today-workout-heading"><div className="today-workout-identity"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):completed?c('已完成','Completed','完了'):c('今日課表','Today’s plan','今日のプラン')}</span></div>{!completed&&active&&<div className="today-workout-progress"><span className="today-recorded-count" aria-label={c(loggedSets+'／'+plannedSets+' 組已記錄',loggedSets+' of '+plannedSets+' sets recorded',plannedSets+' セット中 '+loggedSets+' セット記録済み')}><strong>{loggedSets}</strong><span>{plannedSets>0?'/ '+plannedSets+' '+c('組',plannedSets===1?'set':'sets','セット'):c('組已記錄',loggedSets===1?'set recorded':'sets recorded','セット記録済み')}</span></span></div>}</div>
+-            <div className="today-workout-main"><div className="today-workout-content">{completed||workoutName.length>48?<details className="today-workout-name"><summary aria-label={c('完整訓練名稱','Full workout name','トレーニング名の全文')+': '+workoutName}><h2>{workoutName}</h2></summary></details>:<h2><a href={workout?'#/train?session='+encodeURIComponent(workout.id):'#/plans?view=schedule&date='+date}>{workoutName}</a></h2>}</div><div className="today-workout-actions">{completed?<><Button kind="primary" onClick={()=>void start(plan)}><Icon name="plus" size={18}/>{c('新增訓練','New workout','新しい記録')}</Button><Button kind="text" aria-label={c('查看訓練','View workout','トレーニングを見る')} onClick={()=>ctx.goto('/train?session='+encodeURIComponent(recorded.id))}>{c('查看','View','表示')}</Button></>:<Button kind="primary" onClick={()=>void start(plan)}><Icon name="train" size={19}/>{active?c('繼續訓練','Continue workout','トレーニングを続ける'):c('開始訓練','Start workout','トレーニングを開始')}</Button>}</div>{workoutPreview.length>0&&<TodayExercisePreview count={workoutPreview.length}><ul className="today-workout-preview">{workoutPreview.map(item=><li key={item.id}><ExerciseThumbnail ctx={ctx} exercise={item.exercise} mediaId={item.mediaId} playing={false}/><div className="today-preview-exercise"><strong>{item.name}</strong><small className="today-exercise-count">{c(item.recorded+'／'+item.sets+' 組已記錄',item.recorded+'/'+item.sets+' recorded',item.sets+' セット中 '+item.recorded+' セット記録済み')}</small></div><span className="today-preview-load">{item.weight&&item.reps!=null?<>{number(item.weight.value)} <small>{item.weight.unit}{item.weightContext?' · '+item.weightContext:''}</small> × {item.reps}</>:<>{item.sets} {c('組',item.sets===1?'set':'sets','セット')}</>}</span></li>)}</ul></TodayExercisePreview>}</div>
++        <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={completed?12:6}>{!workout&&!plan?<Button kind="primary" className="today-start-training" onClick={()=>void start(plan)}><Icon name="train" size={20}/>{c('開始訓練','Start workout','トレーニングを開始')}<Icon name="plus" size={18}/></Button>:<section className={'today-workout'+(completed?' is-recorded':!active&&!plan?' is-unplanned':'')} data-overview-workout data-session-layout={active?'paper':undefined} data-compact={workoutName.length<=48&&!workoutPreview.length||undefined}>
++            {active?<TodayActiveSession key={active.id} name={workoutName} href={'#/train?session='+encodeURIComponent(active.id)} logged={loggedSets} planned={plannedSets} count={workoutPreview.length} action={<Button kind="primary" onClick={()=>void start(plan)}><Icon name="train" size={16}/>{c('繼續訓練','Continue workout','トレーニングを続ける')}</Button>}>{activePreview}</TodayActiveSession>:<><div className="today-workout-heading"><div className="today-workout-identity"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):completed?c('已完成','Completed','完了'):c('今日課表','Today’s plan','今日のプラン')}</span></div>{!completed&&active&&<div className="today-workout-progress"><span className="today-recorded-count" aria-label={c(loggedSets+'／'+plannedSets+' 組已記錄',loggedSets+' of '+plannedSets+' sets recorded',plannedSets+' セット中 '+loggedSets+' セット記録済み')}><strong>{loggedSets}</strong><span>{plannedSets>0?'/ '+plannedSets+' '+c('組',plannedSets===1?'set':'sets','セット'):c('組已記錄',loggedSets===1?'set recorded':'sets recorded','セット記録済み')}</span></span></div>}</div>
++            <div className="today-workout-main"><div className="today-workout-content">{completed||workoutName.length>48?<details className="today-workout-name"><summary aria-label={c('完整訓練名稱','Full workout name','トレーニング名の全文')+': '+workoutName}><h2>{workoutName}</h2></summary></details>:<h2><a href={workout?'#/train?session='+encodeURIComponent(workout.id):'#/plans?view=schedule&date='+date}>{workoutName}</a></h2>}</div><div className="today-workout-actions">{completed?<><Button kind="primary" onClick={()=>void start(plan)}><Icon name="plus" size={18}/>{c('新增訓練','New workout','新しい記録')}</Button><Button kind="text" aria-label={c('查看訓練','View workout','トレーニングを見る')} onClick={()=>ctx.goto('/train?session='+encodeURIComponent(recorded.id))}>{c('查看','View','表示')}</Button></>:<Button kind="primary" onClick={()=>void start(plan)}><Icon name="train" size={19}/>{active?c('繼續訓練','Continue workout','トレーニングを続ける'):c('開始訓練','Start workout','トレーニングを開始')}</Button>}</div>{workoutPreview.length>0&&<TodayExercisePreview count={workoutPreview.length}><ul className="today-workout-preview">{workoutPreview.map(item=><li key={item.id}><ExerciseThumbnail ctx={ctx} exercise={item.exercise} mediaId={item.mediaId} playing={false}/><div className="today-preview-exercise"><strong>{item.name}</strong><small className="today-exercise-count">{c(item.recorded+'／'+item.sets+' 組已記錄',item.recorded+'/'+item.sets+' recorded',item.sets+' セット中 '+item.recorded+' セット記録済み')}</small></div><span className="today-preview-load">{item.weight&&item.reps!=null?<>{number(item.weight.value)} <small>{item.weight.unit}{item.weightContext?' · '+item.weightContext:''}</small> × {item.reps}</>:<>{item.sets} {c('組',item.sets===1?'set':'sets','セット')}</>}</span></li>)}</ul></TodayExercisePreview>}</div></>}
+             <div className="today-workout-footer">{inlinePlan&&<a className="today-workout-context" href={'#/train?session='+encodeURIComponent(active!.id)}>{recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>}{!completed&&!inlinePlan&&(!active||active.data.date===date)&&<div className="today-workout-advice" data-overview-recovery-choice={workoutAdvice.suggestedChoice}><a href={active?'#/train?session='+encodeURIComponent(active.id):'#/body/recovery?date='+date}>{!active&&!plan&&workoutAdvice.suggestedChoice==='plan'?c('依原定強度訓練','Train at intended intensity','予定の強度でトレーニング'):recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>{active?.data.recoveryDecision&&<p>{c('已選擇：','Selected: ','選択：')}{recoveryChoiceLabel(active.data.recoveryDecision.choice)}</p>}</div>}</div>
+             {remainingPlans.length>0&&<nav className="today-plan-list">{remainingPlans.map(item=><button key={item.entry.id} onClick={()=>active?ctx.goto('/plans?view=schedule&date='+date):void start(item)}>{item.sourcePlan?.data.name||item.plan.data.name}<Icon name="arrow" size={16}/></button>)}</nav>}
+         </section>}</OverviewBlock>
+--- a/apps/web/src/components/TodayWorkoutPreview.css
++++ b/apps/web/src/components/TodayWorkoutPreview.css
+@@ -43,3 +43,75 @@
+ @media(max-width:760px){body .app-shell .main-content .today-overview.atlas-today .today-trend-action-label{display:none}body .app-shell .main-content .today-overview.atlas-today .today-trend-actions>.btn{inline-size:44px;min-inline-size:44px;min-block-size:44px;padding:0;justify-content:center;white-space:normal}body .app-shell .main-content .today-overview.atlas-today .overview-training-total{white-space:normal;overflow-wrap:break-word}}
+ 
+ @media(max-width:760px){body .app-shell .main-content .today-overview.atlas-today .today-timeline>header{gap:4px;align-items:center}body .app-shell .main-content .today-overview.atlas-today .today-timeline>header>h2{flex:1 1 auto;min-inline-size:0;overflow-wrap:break-word}body .app-shell .main-content .today-overview.atlas-today .today-journal-action-label{display:none}body .app-shell .main-content .today-overview.atlas-today .today-timeline>header>.today-journal-action,body .app-shell .main-content .today-overview.atlas-today .today-timeline>header>.btn{flex:0 0 44px;inline-size:44px;min-inline-size:44px;min-block-size:44px;block-size:44px;padding:0;display:inline-flex;align-items:center;justify-content:center}}
++
++
++/* The active session is the current working page within the dark journal. */
++body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper]{
++ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.55rem 1.25rem;
++ container:active-session / inline-size;padding:1.1rem 1.4rem;margin:0;background:#e9e3d6;color:#242c2c;border:1px solid #d7d0c1;border-radius:4px;box-shadow:none;
++ --workout-ink:#242c2c;--workout-muted:#59645f;--muted:#59645f;--line:#c6c6b9;
++}
++.today-workout[data-session-layout=paper] .active-session-heading{grid-column:1;grid-row:1;display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .85rem;min-inline-size:0;font-size:.75rem;line-height:1.5;color:#59645f}
++.today-workout[data-session-layout=paper] .active-session-status{display:inline-flex;align-items:center;gap:6px}
++.today-workout[data-session-layout=paper] .active-session-status>span{inline-size:5px;block-size:5px;background:#05758b;border-radius:50%;flex:none}
++.today-workout[data-session-layout=paper] .active-session-count{display:inline-flex;align-items:baseline;gap:4px}
++.today-workout[data-session-layout=paper] .active-session-count strong{font-size:1.25rem;line-height:1.2;font-weight:650;color:#05758b}
++body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper] h2.active-session-title{grid-column:1;grid-row:2;display:block;margin:0;color:#242c2c;font-family:Georgia,'Times New Roman',serif;font-size:1.65rem;line-height:1.25;font-weight:500;letter-spacing:-.02em;overflow:visible;overflow-wrap:anywhere;-webkit-line-clamp:unset}
++.today-workout[data-session-layout=paper] .active-session-title>a{color:inherit;text-decoration:none}
++.today-workout[data-session-layout=paper] .active-session-title>a:hover{text-decoration:underline;text-underline-offset:.14em}
++.today-workout[data-session-layout=paper] .active-session-actions{grid-column:2;grid-row:1/3;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.25rem .65rem;align-self:center;min-inline-size:0}
++.today-workout[data-session-layout=paper] .active-session-actions>.btn.primary{min-block-size:44px;min-inline-size:0;max-inline-size:100%;padding:.5rem .65rem;font-size:.875rem;line-height:1.35;border:1px solid #263e36;border-radius:5px;background:#263e36;color:#f7f5ed;white-space:normal}
++.today-workout[data-session-layout=paper] .active-session-actions>.btn.primary:hover{background:#354f45}
++.today-workout[data-session-layout=paper] .active-session-disclosure{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-block-size:44px;min-inline-size:0;padding:0;font:inherit;font-size:.6875rem;line-height:1.4;color:#59645f;background:transparent;border:0;border-radius:4px;cursor:pointer;white-space:normal}
++.today-workout[data-session-layout=paper] .active-session-disclosure svg{flex:none;transform:rotate(90deg);color:#05758b}
++.today-workout[data-session-layout=paper] .active-session-disclosure[aria-expanded=true] svg{transform:rotate(-90deg)}
++.today-workout[data-session-layout=paper] .active-session-preview{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1.5rem;min-inline-size:0;list-style:none;margin:.2rem 0 0;padding:.65rem 0 0;border-top:1px solid #c6c6b9}
++.today-workout[data-session-layout=paper] .active-session-preview[hidden]{display:none}
++.today-workout[data-session-layout=paper] .active-session-preview>li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:5px 10px;min-inline-size:0;padding:0}
++.today-workout[data-session-layout=paper] .active-session-preview>li:nth-child(even){border-inline-start:1px solid #c6c6b9;padding-inline-start:1.5rem}
++.today-workout[data-session-layout=paper] .active-session-image{grid-column:1;grid-row:1;display:block;inline-size:40px;block-size:40px;min-inline-size:0}
++.today-workout[data-session-layout=paper] .active-session-image .exercise-thumbnail,
++.today-workout[data-session-layout=paper] .active-session-image img{inline-size:40px;block-size:40px;max-inline-size:100%;object-fit:contain;border-radius:4px}
++.today-workout[data-session-layout=paper] .active-session-exercise{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:2px;min-inline-size:0}
++.today-workout[data-session-layout=paper] .active-session-exercise>strong{font-size:.9375rem;line-height:1.3;font-weight:600;overflow-wrap:anywhere}
++.today-workout[data-session-layout=paper] .active-session-exercise>small{font-size:.6875rem;line-height:1.4;color:#59645f}
++.today-workout[data-session-layout=paper] .active-session-load{grid-column:3;grid-row:1;display:flex;flex-direction:column;align-items:flex-end;min-inline-size:0;max-inline-size:100%;font-size:1rem;line-height:1.35;font-weight:650;color:#263e36}
++.today-workout[data-session-layout=paper] .active-session-load>span{white-space:nowrap}
++.today-workout[data-session-layout=paper] .active-session-load small{font-size:.6875rem;font-weight:450;line-height:1.4}
++.today-workout[data-session-layout=paper]>.today-workout-footer,
++.today-workout[data-session-layout=paper]>.today-plan-list{grid-column:1/-1;min-inline-size:0;color:#59645f}
++.today-workout[data-session-layout=paper]>.today-workout-footer:empty{display:none}
++.today-workout[data-session-layout=paper] :focus-visible{outline:2px solid #05758b;outline-offset:3px}
++
++body .app-shell .main-content .today-overview.atlas-today [data-exercise-progress] .overview-exercise-progress{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
++body .app-shell .main-content .today-overview.atlas-today [data-exercise-progress] .overview-exercise-progress>button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;align-content:start;gap:.15rem .75rem;min-block-size:44px;min-height:44px;padding:.7rem 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;text-align:start}
++body .app-shell .main-content .today-overview.atlas-today [data-exercise-progress] .overview-exercise-progress>button:last-child{border-bottom:0}
++body .app-shell .main-content .today-overview.atlas-today [data-exercise-progress] .progress-exercise{font-size:.9375rem;line-height:1.35;font-weight:550;overflow-wrap:anywhere}
++body .app-shell .main-content .today-overview.atlas-today [data-exercise-progress] .progress-value{font-size:1.625rem;line-height:1.15;font-weight:600;letter-spacing:-.025em;white-space:normal}
++body .app-shell .main-content .today-overview.atlas-today [data-exercise-progress] .progress-value>small{font-size:.8125rem;margin-inline-start:.25rem}
++body .app-shell .main-content .today-overview.atlas-today [data-exercise-progress] .progress-context{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:.125rem .6rem;margin:0;font-size:.75rem;line-height:1.5;color:var(--muted)}
++body .app-shell .main-content .today-overview.atlas-today [data-exercise-progress] .progress-context time{margin-inline-start:auto}
++
++@media(max-width:1099px){
++ body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper]{grid-template-columns:minmax(0,1fr);gap:.4rem;padding:.65rem .85rem}
++ .today-workout[data-session-layout=paper] .active-session-heading{grid-column:1;grid-row:1}
++ body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper] h2.active-session-title{grid-column:1;grid-row:2;font-size:1.25rem}
++ .today-workout[data-session-layout=paper] .active-session-actions{grid-column:1;grid-row:3;justify-content:space-between;align-self:stretch;gap:.25rem .5rem}
++ .today-workout[data-session-layout=paper] .active-session-actions>.btn.primary{font-size:.8125rem;padding:.5rem .45rem}
++ .today-workout[data-session-layout=paper] .active-session-preview{grid-column:1;grid-template-columns:minmax(0,1fr);gap:0;margin:0;padding-top:.2rem}
++ .today-workout[data-session-layout=paper] .active-session-preview>li{grid-template-columns:36px minmax(0,1fr) auto;gap:4px 10px;padding:.3rem 0}
++ .today-workout[data-session-layout=paper] .active-session-preview>li:nth-child(even){border:0;border-top:1px solid #d6d2c6;padding-inline-start:0}
++ .today-workout[data-session-layout=paper] .active-session-image,
++ .today-workout[data-session-layout=paper] .active-session-image .exercise-thumbnail,
++ .today-workout[data-session-layout=paper] .active-session-image img{inline-size:36px;block-size:36px}
++ .today-workout[data-session-layout=paper] .active-session-exercise>strong{font-size:.875rem}
++ .today-workout[data-session-layout=paper] .active-session-load{font-size:.9375rem}
++}
++@container active-session (max-width:15em){
++ .today-workout[data-session-layout=paper] .active-session-preview>li{grid-template-columns:36px minmax(0,1fr)}
++ .today-workout[data-session-layout=paper] .active-session-load{grid-column:1/-1;grid-row:2;align-items:flex-start}
++ .today-workout[data-session-layout=paper] .active-session-image{grid-row:1}
++}
++
++/* Keep every existing header control reachable at an extremely narrow native zoom viewport. */
++body .app-shell .main-content .today-overview.atlas-today .today-heading-actions{flex-wrap:wrap;min-inline-size:0;max-inline-size:100%}
+--- a/apps/web/src/components/AthleteProgress.tsx
++++ b/apps/web/src/components/AthleteProgress.tsx
+@@ -60,7 +60,7 @@
+             <span className="progress-exercise">{exerciseName(exercise.name)}</span><strong className="progress-value">{number(strengthMetricValue(metric, latest.metrics[metric])!, 1)}<small>{strengthMetricUnit(metric)}</small></strong>
+             <span className="progress-context"><small>{strengthMetricLabel(metric)}</small>
+             {previous != null && <small>{copy('前次', 'Previous')} {formatStrengthMetric(metric, previous)}</small>}
+-            <time dateTime={latest.date}>{latest.date.slice(5)}</time></span>
++            <time dateTime={latest.date}>{latest.date}</time></span>
+         </button>)}</div>
+     </section>;
+ }
+--- a/apps/web/src/pages/Training.tsx
++++ b/apps/web/src/pages/Training.tsx
+@@ -449,14 +449,64 @@
+ 
+ function WorkoutActions({ children, more, timerToggle, planReference, disabled, reusable = false, pending = false }: { children: React.ReactNode; more: React.ReactNode; timerToggle: React.ReactNode; planReference: React.ReactNode; disabled: boolean; reusable?: boolean; pending?: boolean }) {
+     const [expanded, setExpanded] = React.useState(false), [opened, setOpened] = React.useState(false), panelId = React.useId();
+-    const moreButton = React.useRef<HTMLButtonElement>(null);
++    const moreButton = React.useRef<HTMLButtonElement>(null), panel = React.useRef<HTMLDivElement>(null);
++    React.useLayoutEffect(() => {
++        if (!expanded || !panel.current || !moreButton.current) return;
++        const popup = panel.current, trigger = moreButton.current;
++        const nav = document.querySelector<HTMLElement>('.mobile-nav');
++        const place = () => {
++            if (window.innerWidth > 760) {
++                popup.style.removeProperty('inset-block-start');
++                popup.style.removeProperty('max-block-size');
++                popup.style.removeProperty('max-inline-size');
++                popup.style.removeProperty('inset-inline-end');
++                return;
++            }
++            const viewport = window.visualViewport;
++            const top = (viewport?.offsetTop || 0) + 8;
++            const bottom = Math.min((viewport?.offsetTop || 0) + (viewport?.height || window.innerHeight),
++                nav?.getClientRects().length ? nav.getBoundingClientRect().top : window.innerHeight) - 8;
++            const anchor = trigger.getBoundingClientRect();
++            const below = bottom - anchor.bottom - 8, above = anchor.top - top - 8;
++            const openAbove = below < Math.min(200, above);
++            const room = Math.max(44, openAbove ? above : below);
++            const height = Math.min(window.innerHeight * .5, room);
++            popup.style.maxBlockSize = height + 'px';
++            popup.style.maxInlineSize = Math.max(44, document.documentElement.clientWidth - 32) + 'px';
++            // The page's animation and query container can establish a fixed containing block.
++            // Place against its measured origin so the popup still clears the visible navigation.
++            popup.style.insetBlockStart = '0px';
++            popup.style.insetInlineEnd = '0px';
++            const origin = popup.getBoundingClientRect();
++            const targetTop = openAbove ? Math.max(top, anchor.top - height - 8) : Math.max(top, anchor.bottom + 8);
++            popup.style.insetBlockStart = (targetTop - origin.top) + 'px';
++            popup.style.insetInlineEnd = (origin.right - document.documentElement.clientWidth + 16) + 'px';
++        };
++        const resize = new ResizeObserver(place);
++        resize.observe(trigger); if (nav) resize.observe(nav);
++        window.addEventListener('resize', place);
++        window.addEventListener('scroll', place, { passive: true });
++        window.visualViewport?.addEventListener('resize', place);
++        place();
++        return () => {
++            resize.disconnect();
++            window.removeEventListener('resize', place);
++            window.removeEventListener('scroll', place);
++            window.visualViewport?.removeEventListener('resize', place);
++        };
++    }, [expanded]);
++    React.useEffect(() => {
++        if (!expanded) return;
++        const first = [...(panel.current?.querySelectorAll<HTMLElement>('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),summary') || [])].find(element => element.getClientRects().length > 0);
++        first?.focus();
++    }, [expanded]);
+     const moreLabel = c('更多操作', 'More actions', 'その他の操作');
+     return <div className="workout-tools" onKeyDown={event => {
+         if (event.key === 'Escape' && expanded) { event.stopPropagation(); setExpanded(false); moreButton.current?.focus(); }
+     }}><div className="workout-quick-actions" role="group" aria-label={t('訓練紀錄')}>
+         <button type="button" ref={moreButton} className={'btn text small workout-icon-action workout-more-toggle' + (reusable ? ' workout-reuse-toggle' : '')} aria-label={moreLabel} title={moreLabel} aria-expanded={expanded} aria-controls={panelId} disabled={disabled || reusable && pending} onClick={() => { setOpened(true); setExpanded(value => !value); }}>{reusable ? <><span className="workout-more-label">{c('更多', 'More', 'その他')}</span><span className="workout-more-symbol"><Icon name="more" size={22}/></span></> : <Icon name="more" size={22}/>}</button>
+         {planReference}
+-    </div><div className="workout-secondary-actions" id={panelId} hidden={!expanded} onClick={event => { if ((event.target as Element).closest('.session-activity-control button')) setExpanded(false); }}>{opened && <><div className="workout-narrow-action">{planReference}</div>{more}{timerToggle}{children}</>}</div></div>;
++    </div><div ref={panel} className="workout-secondary-actions" id={panelId} hidden={!expanded} onClick={event => { if ((event.target as Element).closest('.session-activity-control button')) setExpanded(false); }}>{opened && <><div className="workout-narrow-action">{planReference}</div>{more}{timerToggle}{children}</>}</div></div>;
+ }
+ 
+ function historyBlockMetrics(summary?: TrainingHistoryBlockSummary) {
+--- a/apps/web/src/components/SetLogger.tsx
++++ b/apps/web/src/components/SetLogger.tsx
+@@ -168,22 +168,39 @@
+                 section.toggleAttribute('data-short-edit', editingField && window.innerWidth <= 480 && (viewport?.height || window.innerHeight) < 480);
+                 if (!(active instanceof HTMLElement) || !section.contains(active)) return;
+                 const row = active.closest<HTMLElement>('.training-pending-row') || active;
+-                const bounds = row.getBoundingClientRect();
++                const fieldBounds = active.getBoundingClientRect(), rowBounds = row.getBoundingClientRect();
+                 const header = document.querySelector<HTMLElement>('.topbar');
++                const command = section.closest('.workout-editor')?.querySelector<HTMLElement>('.workout-command-bar');
+                 const nav = document.querySelector<HTMLElement>('.mobile-nav');
+-                const top = Math.max(viewport?.offsetTop || 0, header?.getClientRects().length ? header.getBoundingClientRect().bottom : 0) + 8;
+-                const bottom = Math.min((viewport?.offsetTop || 0) + (viewport?.height || window.innerHeight),
++                const viewportTop = viewport?.offsetTop || 0;
++                const pinnedCommand = command && getComputedStyle(command).position === 'sticky' && command.getBoundingClientRect().top <= viewportTop + 1;
++                const top = Math.max(viewportTop, header?.getClientRects().length ? header.getBoundingClientRect().bottom : 0,
++                    pinnedCommand ? command!.getBoundingClientRect().bottom : 0) + 8;
++                const bottom = Math.min(viewportTop + (viewport?.height || window.innerHeight),
+                     nav?.getClientRects().length ? nav.getBoundingClientRect().top : window.innerHeight) - 8;
+-                const available = bottom - top;
+-                const compact = (viewport?.height || window.innerHeight) < 480 && bounds.height < available;
++                const toast = document.querySelector<HTMLElement>('.app-shell > .toast');
++                const notice = toast?.getClientRects().length ? toast.getBoundingClientRect() : undefined;
++                const crossesField = notice && notice.right > fieldBounds.left && notice.left < fieldBounds.right && notice.bottom > top && notice.top < bottom;
++                const regions = crossesField ? [{ top, bottom: Math.min(bottom, notice.top - 8) }, { top: Math.max(top, notice.bottom + 8), bottom }] : [{ top, bottom }];
++                const fitDistance = (bounds: DOMRect, region: { top: number; bottom: number }) =>
++                    bounds.top < region.top ? bounds.top - region.top : bounds.bottom > region.bottom ? bounds.bottom - region.bottom : 0;
++                const room = regions.filter(region => region.bottom - region.top >= fieldBounds.height);
++                const region = (room.length ? room : regions).sort((a, b) => Math.abs(fitDistance(fieldBounds, a)) - Math.abs(fitDistance(fieldBounds, b)))[0];
++                const available = region.bottom - region.top;
++                const bounds = rowBounds.height <= available ? rowBounds : fieldBounds;
++                const compact = (viewport?.height || window.innerHeight) < 480 && bounds.height < available && !crossesField;
+                 const heading = section.querySelector<HTMLElement>(':scope > header')?.getBoundingClientRect();
+                 const context = heading ? bounds.top - heading.top : 0;
+-                const compactTop = top + Math.min(Math.max((available - bounds.height) / 2, context), available - bounds.height);
+-                const distance = compact ? bounds.top - compactTop
+-                    : bounds.bottom > bottom ? bounds.bottom - bottom : bounds.top < top ? bounds.top - top : 0;
++                const compactTop = region.top + Math.min(Math.max((available - bounds.height) / 2, context), available - bounds.height);
++                const distance = compact ? bounds.top - compactTop : fitDistance(bounds, region);
+                 if (Math.abs(distance) > 1) window.scrollBy({ top: distance, behavior: 'instant' });
+             });
+         };
++        const shell = section.closest('.app-shell');
++        const notifications = new MutationObserver(changes => {
++            if (changes.some(change => [...change.addedNodes, ...change.removedNodes].some(node => node instanceof Element && node.matches('.toast')))) reveal();
++        });
++        if (shell) notifications.observe(shell, { childList: true });
+         section.addEventListener('focusin', reveal);
+         section.addEventListener('focusout', reveal);
+         section.addEventListener('change', reveal);
+@@ -192,6 +209,7 @@
+         viewport?.addEventListener('scroll', reveal);
+         return () => {
+             cancelAnimationFrame(frame);
++            notifications.disconnect();
+             section.removeAttribute('data-short-edit');
+             section.removeEventListener('focusin', reveal);
+             section.removeEventListener('focusout', reveal);
+--- a/apps/web/src/components/WorkoutLedger.css
++++ b/apps/web/src/components/WorkoutLedger.css
+@@ -99,4 +99,29 @@
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger>.workout-add-exercise{align-self:stretch;display:flex;justify-content:flex-start;inline-size:100%;max-inline-size:100%;min-inline-size:0}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-add-exercise>.btn{flex:0 1 auto;max-inline-size:100%;min-inline-size:0;white-space:normal;overflow-wrap:break-word}
+ 
+-@media(max-width:760px){body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-secondary-actions{inset-inline-start:0;inset-inline-end:auto;inline-size:min(272px,calc(100vw - 32px));min-inline-size:0;max-inline-size:calc(100vw - 32px)}}
++@media(max-width:760px){body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-secondary-actions{inset-inline-start:auto;inset-inline-end:0;inline-size:min(272px,calc(100vw - 32px));min-inline-size:0;max-inline-size:calc(100vw - 32px)}}
++
++
++/* Saved feedback shares the lower edge with navigation; the focused field stays in the actual free region. */
++body .app-shell:has(.workout-editor.atlas-ledger)>.toast{gap:8px;padding:8px 12px;max-inline-size:calc(100vw - 32px);border-radius:8px}
++@media(max-width:760px){
++ body .app-shell:has(.workout-editor.atlas-ledger)>.toast{inset-inline:16px;inset-block-end:calc(4.5em + env(safe-area-inset-bottom,0px))}
++ body .app-shell:has(.workout-editor.atlas-ledger [data-short-edit])>.toast{inset-block-end:8px}
++}
++
++
++/* The expanded editor reflows when enlarged type leaves too little room for side-by-side context and inputs. */
++body .app-shell .main-content .training-page .workout-editor.atlas-ledger>.workout-exercises{container:workout-ledger / inline-size}
++@media(min-width:1100px){
++ @container workout-ledger (max-width:36em){
++  body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member)) .routine-block{grid-template-columns:minmax(0,1fr)}
++  body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member)) .routine-block>header{grid-column:1;grid-row:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-block-end:16px}
++  body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member)) .set-block-heading{display:flex;flex:1 1 18em;flex-direction:row;align-items:center;gap:12px;min-inline-size:0}
++  body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member)) .set-block-title{min-inline-size:0}
++  body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member)) .set-entry-body,
++  body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member)) .previous-history{grid-column:1;grid-row:auto}
++ }
++}
++@media(max-width:760px){
++ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-secondary-actions{position:fixed;inset-inline-end:16px;inset-inline-start:auto;inset-block-end:auto;overscroll-behavior:contain}
++}

@@ -1,0 +1,1 @@
+const p=r.pages.main;const receipt=await r.download('main','baseline-native-before-candidate',()=>p.getByRole('button',{name:'Create backup',exact:true}).click());await r.snapshot(p,'baseline-native-export-completed');r.baselineNative=receipt.completed.filePath;return {path:r.baselineNative,receipt};

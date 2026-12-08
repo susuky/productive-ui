@@ -2,11 +2,245 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "products/training-atlas/v08/iteration-185/README.md",
+    "report": "../reviews/v08/actual-refinement-314/HANDOFF.md",
     "task": "Record a workout, revise a note and carry the complete workspace offline.",
-    "beforeCommit": "Actual139 frontend with the original native149 workload",
-    "afterCommit": "Actual153 frontend plus configured-unit correction; deployed 2026-12-07T06:17:38.044240+00:00",
+    "beforeCommit": "Frozen integration312",
+    "afterCommit": "Independent complete candidate314",
     "views": [
+      {
+        "id": "atlas-refinement314-today-desktop-normal",
+        "label": "Today · desktop",
+        "width": 1440,
+        "height": 900,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "description": "Same complete108-record workspace, three original files and pending plan.",
+        "note": "Matched Today composition from build second. The final fifth build retains this composition and completes popup/focus repairs; its exact evidence is linked in the report.",
+        "beforeRevision": "Frozen integration312",
+        "afterRevision": "Independent candidate314",
+        "before": "products/training-atlas/v08/iteration-314/before-today-normal-1440x900.jpg",
+        "beforeDimensions": {
+          "width": 1440,
+          "height": 900
+        },
+        "originalBefore": "evidence/v08/actual-refinement-314/screenshots/baseline-today-normal-1440x900.jpg",
+        "after": "products/training-atlas/v08/iteration-314/after-today-normal-1440x900.jpg",
+        "afterDimensions": {
+          "width": 1440,
+          "height": 900
+        },
+        "originalAfter": "evidence/v08/actual-refinement-314/screenshots/after-today-normal-1440x900.jpg"
+      },
+      {
+        "id": "atlas-refinement314-today-desktop-fixed-root-text200",
+        "label": "Today · desktop · fixed-root-text200",
+        "width": 1440,
+        "height": 900,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "description": "Same complete108-record workspace, three original files and pending plan.",
+        "note": "Matched Today composition from build second. The final fifth build retains this composition and completes popup/focus repairs; its exact evidence is linked in the report.",
+        "beforeRevision": "Frozen integration312",
+        "afterRevision": "Independent candidate314",
+        "before": "products/training-atlas/v08/iteration-314/before-today-fixed-root-text200-1440x900.jpg",
+        "beforeDimensions": {
+          "width": 1440,
+          "height": 900
+        },
+        "originalBefore": "evidence/v08/actual-refinement-314/screenshots/baseline-today-fixed-root-text200-1440x900.jpg",
+        "after": "products/training-atlas/v08/iteration-314/after-today-fixed-root-text200-1440x900.jpg",
+        "afterDimensions": {
+          "width": 1440,
+          "height": 900
+        },
+        "originalAfter": "evidence/v08/actual-refinement-314/screenshots/after-today-fixed-root-text200-1440x900.jpg"
+      },
+      {
+        "id": "atlas-refinement314-today-desktop-root-text200",
+        "label": "Today · desktop · root-text200",
+        "width": 1440,
+        "height": 900,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "description": "Same complete108-record workspace, three original files and pending plan.",
+        "note": "Matched Today composition from build second. The final fifth build retains this composition and completes popup/focus repairs; its exact evidence is linked in the report.",
+        "beforeRevision": "Frozen integration312",
+        "afterRevision": "Independent candidate314",
+        "before": "products/training-atlas/v08/iteration-314/before-today-root-text200-1440x900.jpg",
+        "beforeDimensions": {
+          "width": 1440,
+          "height": 900
+        },
+        "originalBefore": "evidence/v08/actual-refinement-314/screenshots/baseline-today-root-text200-1440x900.jpg",
+        "after": "products/training-atlas/v08/iteration-314/after-today-root-text200-1440x900.jpg",
+        "afterDimensions": {
+          "width": 1440,
+          "height": 900
+        },
+        "originalAfter": "evidence/v08/actual-refinement-314/screenshots/after-today-root-text200-1440x900.jpg"
+      },
+      {
+        "id": "atlas-refinement314-today-phone-normal",
+        "label": "Today · phone",
+        "width": 390,
+        "height": 844,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "description": "Same complete108-record workspace, three original files and pending plan.",
+        "note": "Matched Today composition from build second. The final fifth build retains this composition and completes popup/focus repairs; its exact evidence is linked in the report.",
+        "beforeRevision": "Frozen integration312",
+        "afterRevision": "Independent candidate314",
+        "before": "products/training-atlas/v08/iteration-314/before-today-normal-390x844.jpg",
+        "beforeDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "originalBefore": "evidence/v08/actual-refinement-314/screenshots/baseline-today-normal-390x844.jpg",
+        "after": "products/training-atlas/v08/iteration-314/after-today-normal-390x844.jpg",
+        "afterDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "originalAfter": "evidence/v08/actual-refinement-314/screenshots/after-today-normal-390x844.jpg"
+      },
+      {
+        "id": "atlas-refinement314-today-phone-fixed-root-text200",
+        "label": "Today · phone · fixed-root-text200",
+        "width": 390,
+        "height": 844,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "description": "Same complete108-record workspace, three original files and pending plan.",
+        "note": "Matched Today composition from build second. The final fifth build retains this composition and completes popup/focus repairs; its exact evidence is linked in the report.",
+        "beforeRevision": "Frozen integration312",
+        "afterRevision": "Independent candidate314",
+        "before": "products/training-atlas/v08/iteration-314/before-today-fixed-root-text200-390x844.jpg",
+        "beforeDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "originalBefore": "evidence/v08/actual-refinement-314/screenshots/baseline-today-fixed-root-text200-390x844.jpg",
+        "after": "products/training-atlas/v08/iteration-314/after-today-fixed-root-text200-390x844.jpg",
+        "afterDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "originalAfter": "evidence/v08/actual-refinement-314/screenshots/after-today-fixed-root-text200-390x844.jpg"
+      },
+      {
+        "id": "atlas-refinement314-today-phone-root-text200",
+        "label": "Today · phone · root-text200",
+        "width": 390,
+        "height": 844,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "description": "Same complete108-record workspace, three original files and pending plan.",
+        "note": "Matched Today composition from build second. The final fifth build retains this composition and completes popup/focus repairs; its exact evidence is linked in the report.",
+        "beforeRevision": "Frozen integration312",
+        "afterRevision": "Independent candidate314",
+        "before": "products/training-atlas/v08/iteration-314/before-today-root-text200-390x844.jpg",
+        "beforeDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "originalBefore": "evidence/v08/actual-refinement-314/screenshots/baseline-today-root-text200-390x844.jpg",
+        "after": "products/training-atlas/v08/iteration-314/after-today-root-text200-390x844.jpg",
+        "afterDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "originalAfter": "evidence/v08/actual-refinement-314/screenshots/after-today-root-text200-390x844.jpg"
+      },
+      {
+        "id": "atlas-refinement314-today-narrow-normal",
+        "label": "Today · narrow",
+        "width": 320,
+        "height": 568,
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "description": "Same complete108-record workspace, three original files and pending plan.",
+        "note": "Matched Today composition from build second. The final fifth build retains this composition and completes popup/focus repairs; its exact evidence is linked in the report.",
+        "beforeRevision": "Frozen integration312",
+        "afterRevision": "Independent candidate314",
+        "before": "products/training-atlas/v08/iteration-314/before-today-normal-320x568.jpg",
+        "beforeDimensions": {
+          "width": 320,
+          "height": 568
+        },
+        "originalBefore": "evidence/v08/actual-refinement-314/screenshots/baseline-today-normal-320x568.jpg",
+        "after": "products/training-atlas/v08/iteration-314/after-today-normal-320x568.jpg",
+        "afterDimensions": {
+          "width": 320,
+          "height": 568
+        },
+        "originalAfter": "evidence/v08/actual-refinement-314/screenshots/after-today-normal-320x568.jpg"
+      },
+      {
+        "id": "atlas-refinement314-today-narrow-fixed-root-text200",
+        "label": "Today · narrow · fixed-root-text200",
+        "width": 320,
+        "height": 568,
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "description": "Same complete108-record workspace, three original files and pending plan.",
+        "note": "Matched Today composition from build second. The final fifth build retains this composition and completes popup/focus repairs; its exact evidence is linked in the report.",
+        "beforeRevision": "Frozen integration312",
+        "afterRevision": "Independent candidate314",
+        "before": "products/training-atlas/v08/iteration-314/before-today-fixed-root-text200-320x568.jpg",
+        "beforeDimensions": {
+          "width": 320,
+          "height": 568
+        },
+        "originalBefore": "evidence/v08/actual-refinement-314/screenshots/baseline-today-fixed-root-text200-320x568.jpg",
+        "after": "products/training-atlas/v08/iteration-314/after-today-fixed-root-text200-320x568.jpg",
+        "afterDimensions": {
+          "width": 320,
+          "height": 568
+        },
+        "originalAfter": "evidence/v08/actual-refinement-314/screenshots/after-today-fixed-root-text200-320x568.jpg"
+      },
+      {
+        "id": "atlas-refinement314-today-narrow-root-text200",
+        "label": "Today · narrow · root-text200",
+        "width": 320,
+        "height": 568,
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "description": "Same complete108-record workspace, three original files and pending plan.",
+        "note": "Matched Today composition from build second. The final fifth build retains this composition and completes popup/focus repairs; its exact evidence is linked in the report.",
+        "beforeRevision": "Frozen integration312",
+        "afterRevision": "Independent candidate314",
+        "before": "products/training-atlas/v08/iteration-314/before-today-root-text200-320x568.jpg",
+        "beforeDimensions": {
+          "width": 320,
+          "height": 568
+        },
+        "originalBefore": "evidence/v08/actual-refinement-314/screenshots/baseline-today-root-text200-320x568.jpg",
+        "after": "products/training-atlas/v08/iteration-314/after-today-root-text200-320x568.jpg",
+        "afterDimensions": {
+          "width": 320,
+          "height": 568
+        },
+        "originalAfter": "evidence/v08/actual-refinement-314/screenshots/after-today-root-text200-320x568.jpg"
+      },
       {
         "id": "atlas-refinement257-today-desktop",
         "label": "Today · desktop ·257",
@@ -3155,22 +3389,34 @@ export const cases = [
         "after": "products/atlas/v08/iteration-9/after/after-1.png"
       }
     ],
-    "capture": "Three paired views retain the complete original cold176 workout. All 469 preceding view objects and version labels remain unchanged. These screenshots show frozen evolution185; deployed integration190 has its own full native replay.",
+    "capture": "Same complete 108-record workspace, three original files and pending plan. Matched Today images retain the second-build composition; the final fifth-build controls and source lineage are recorded in the handoff.",
     "changes": [
-      "Carry unfinished plan forms and immediately saved preferences through the complete native backup.",
-      "Restore complete native records and original attachments offline, then finish the existing restore before reconnecting sync.",
-      "Commit recorded-set edits on native blur, retain keyboard Undo/Redo, and fit navigation and values at enlarged text."
+      "Separate the active workout from progress and history while keeping the full workout identity, exercise previews and native controls.",
+      "Keep More actions within the visual viewport, move focus into the menu and return focus with Escape.",
+      "Reveal the focused recorded-set field around the existing toolbar, bottom navigation and live save feedback."
     ],
     "checks": [
-      "All 86 records, IDs, order, complete data, revisions and timestamps survive full export, empty-context restore and re-export; both original PNG files remain exact.",
-      "All 83 pending plan-form controls, Europe/London and the native recorded reps5 survive full cold restore and reconnection.",
-      "The actual deployed index-KTQI4bNM.js passes a new complete native roundtrip and whole-browser/server-off cold launch. Build/typecheck pass; the backend process and configuration stay unchanged."
+      "The original 108 records, three original media files and unfinished plan survive native import, complete export and whole-browser/server cold offline.",
+      "Native keyboard, touch, text Undo/Redo and set Delete/Undo delete retain complete original business values.",
+      "New six-set, 32-minute work survives two empty restores; the final workspace contains 119 records, four media files and the original plan draft."
     ],
-    "kept": "Complete original workout content, record identities and relationships, original media bytes, pending plan fields and user preferences.",
-    "iteration": "Complete offline restoration, durable current backups and native recorded-set editing.",
-    "method": "Native file selection and full decoded-object/media comparisons use the original cold176 corpus. Original data and every owner remap or intentional saved edit are retained. Integration190 separately merges 24 concurrent source paths, fixes a temporary-file cache lifetime failure, and replays the exact deployed build.",
-    "review": "Cold189 seals 87/100 for frozen index-2_egHVDq.js, with first impression88 and three P2 findings: completed-session attachment discovery, long-note editor height, and backup during a pending offline mutation. Deployed index-KTQI4bNM.js has separate operated proof; no independent score is transferred to it.",
+    "kept": "Complete original records, workout notes, media bytes, pending plan fields, units and native relationships.",
+    "iteration": "The original menu overflow and live-save focus obstruction are preserved with the corrected native controls.",
+    "method": "Complete native UI work, whole-browser/server cold offline, original media opening and two empty native restores on the frozen integration312 baseline and candidate314.",
+    "review": "Implementation and native-work evidence for frozen candidate314, with original failures and source/build lineage retained.",
     "evidence": [
+      {
+        "label": "Candidate314 complete handoff",
+        "href": "../reviews/v08/actual-refinement-314/HANDOFF.md"
+      },
+      {
+        "label": "Candidate314 original evidence and final controls",
+        "href": "../reviews/v08/actual-refinement-314/EVIDENCE-INDEX.md"
+      },
+      {
+        "label": "Candidate314 exact source and build",
+        "href": "../reviews/v08/actual-refinement-314/source-freeze.json"
+      },
       {
         "label": "Deployed integration190 · exact native and cold evidence",
         "href": "../reviews/v08/release-checks/integration-190/README.md"
@@ -3526,44 +3772,437 @@ export const cases = [
       {
         "label": "Previous refinement",
         "href": "products/atlas/v07/README.md"
+      },
+      {
+        "label": "Complete handoff",
+        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-257/HANDOFF.md"
+      },
+      {
+        "label": "Save-state qualification",
+        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-257/SAVE-REVIEW-QUALIFICATION.md"
+      },
+      {
+        "label": "Source patch",
+        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-257/atlas-today-257.patch"
+      },
+      {
+        "label": "Native final inventory",
+        "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-257/native-final-inventory.json"
+      },
+      {
+        "label": "Independent source and build",
+        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-257/SOURCE-BUILD-LINKAGE.md"
       }
     ],
     "defaultViews": {
-      "desktop": "atlas-evolution185-1440x960-normal",
-      "phone": "atlas-evolution185-390x844-normal"
+      "desktop": "atlas-refinement314-today-desktop-normal",
+      "phone": "atlas-refinement314-today-phone-normal"
     },
     "currentPublication": {
-      "release": "independent-refinement-257",
-      "report": "products/training-atlas/v08/iteration-257/README.md",
-      "beforeCommit": "Frozen baseline · index-DLy0f7or.js",
-      "afterCommit": "Independent candidate257 · index-Be-AZvBL.js",
-      "viewIds": [
-        "atlas-refinement257-today-desktop",
-        "atlas-refinement257-today-phone",
-        "atlas-refinement257-today-narrow"
-      ],
-      "defaultViews": {
-        "desktop": "atlas-refinement257-today-desktop",
-        "phone": "atlas-refinement257-today-phone"
-      },
-      "task": "Continue the active workout and review today’s records and exercise progress.",
-      "capture": "Same complete91-record/three-original workspace, Today view and1440 ×900,390 ×844,320 ×740 native viewports.",
+      "release": "independent-refinement-314",
+      "capture": "Same complete 108-record workspace, three original files and pending plan. Matched Today images retain the second-build composition; the final fifth-build controls and source lineage are recorded in the handoff.",
       "changes": [
-        "Remove the duplicate full-row empty-log action while retaining the existing title controls and recorded entries.",
-        "Restore the original icon, manifest and reminder worker in the independent package."
+        "Separate the active workout from progress and history while keeping the full workout identity, exercise previews and native controls.",
+        "Keep More actions within the visual viewport, move focus into the menu and return focus with Escape.",
+        "Reveal the focused recorded-set field around the existing toolbar, bottom navigation and live save feedback."
       ],
       "checks": [
-        "Today’s log changes from108px to52px at all three widths; phone Exercise progress moves56px earlier.",
-        "Existing Add entry, Journal, Food, Check-in and Grip controls remain operable.",
-        "Online/offline acknowledged Save, full cold restart, unfinished draft, native export/restore, next edits, cancel and Undo retain complete records.",
-        "The final native archive contains91 original record IDs and three original1200 ×800 files; all five session-note prefixes remain.",
-        "Save logic is unchanged. Nine baseline attempts retain notes; the separate qualification corrects the earlier background-status interpretation."
+        "The original 108 records, three original media files and unfinished plan survive native import, complete export and whole-browser/server cold offline.",
+        "Native keyboard, touch, text Undo/Redo and set Delete/Undo delete retain complete original business values.",
+        "New six-set, 32-minute work survives two empty restores; the final workspace contains 119 records, four media files and the original plan draft."
       ],
-      "kept": "Complete original records, images, notes, unfinished work and their existing native ownership.",
-      "iteration": "Native first-frame refinement followed by complete working continuity.",
-      "method": "Native UI input, private independent backend, full browser/server close and reopen, offline operation and native restoration.",
-      "review": "Implementation evidence; a new independent reviewer operates this frozen candidate.",
+      "kept": "Complete original records, workout notes, media bytes, pending plan fields, units and native relationships.",
+      "iteration": "The original menu overflow and live-save focus obstruction are preserved with the corrected native controls.",
+      "method": "Complete native UI work, whole-browser/server cold offline, original media opening and two empty native restores on the frozen integration312 baseline and candidate314.",
+      "review": "Implementation and native-work evidence for frozen candidate314, with original failures and source/build lineage retained.",
+      "report": "../reviews/v08/actual-refinement-314/HANDOFF.md",
+      "task": "Record a workout, revise a note and carry the complete workspace offline.",
+      "beforeCommit": "Frozen integration312",
+      "afterCommit": "Independent complete candidate314",
+      "viewIds": [
+        "atlas-refinement314-today-desktop-normal",
+        "atlas-refinement314-today-desktop-fixed-root-text200",
+        "atlas-refinement314-today-desktop-root-text200",
+        "atlas-refinement314-today-phone-normal",
+        "atlas-refinement314-today-phone-fixed-root-text200",
+        "atlas-refinement314-today-phone-root-text200",
+        "atlas-refinement314-today-narrow-normal",
+        "atlas-refinement314-today-narrow-fixed-root-text200",
+        "atlas-refinement314-today-narrow-root-text200"
+      ],
+      "defaultViews": {
+        "desktop": "atlas-refinement314-today-desktop-normal",
+        "phone": "atlas-refinement314-today-phone-normal"
+      },
       "evidence": [
+        {
+          "label": "Candidate314 complete handoff",
+          "href": "../reviews/v08/actual-refinement-314/HANDOFF.md"
+        },
+        {
+          "label": "Candidate314 original evidence and final controls",
+          "href": "../reviews/v08/actual-refinement-314/EVIDENCE-INDEX.md"
+        },
+        {
+          "label": "Candidate314 exact source and build",
+          "href": "../reviews/v08/actual-refinement-314/source-freeze.json"
+        },
+        {
+          "label": "Deployed integration190 · exact native and cold evidence",
+          "href": "../reviews/v08/release-checks/integration-190/README.md"
+        },
+        {
+          "label": "Independent cold189 · sealed87",
+          "href": "../reviews/v08/atlas-cold-189/03-phase1-sealed-review.md"
+        },
+        {
+          "label": "Deployed integration171 · full native proof",
+          "href": "../reviews/v08/release-checks/integration-171/final-report.md"
+        },
+        {
+          "label": "Actual153 integration, configured units and deployment",
+          "href": "../reviews/v08/release-checks/integration-157/README.md"
+        },
+        {
+          "label": "Full native lifecycle and original failed attempts",
+          "href": "../reviews/v08/atlas-evolution-153/README.md"
+        },
+        {
+          "label": "Matched original139 to actual153 recording views",
+          "href": "products/training-atlas/v08/iteration-153/paired-views.json"
+        },
+        {
+          "label": "Cold149 sealed judgment of actual139:8.08/10, complete own workload and original deductions",
+          "href": "../reviews/v08/atlas-cold-149/phase1-sealed-report.md"
+        },
+        {
+          "label": "Atlas139 actual integration, native transfer and public deployment",
+          "href": "../reviews/v08/release-checks/integration-142/README.md"
+        },
+        {
+          "label": "Atlas139 complete cold-offline operations and original attempts",
+          "href": "../reviews/v08/atlas-evolution-139/README.md"
+        },
+        {
+          "label": "Atlas127 exact final source and pending-field follow-up",
+          "href": "../reviews/v08/atlas-evolution-127/effective-manifest.json"
+        },
+        {
+          "label": "Atlas127 actual source integration and deployment",
+          "href": "../reviews/v08/release-checks/integration-131/README.md"
+        },
+        {
+          "label": "Cold134 sealed judgment of the preceding Atlas127 input:93/100",
+          "href": "../reviews/v08/atlas-cold-134/phase1-sealed.md"
+        },
+        {
+          "label": "Earlier independent UI judgment: actual Atlas120,94/100",
+          "href": "../reviews/v08/atlas-cold-123/phase1.md"
+        },
+        {
+          "label": "Atlas120 actual frontend integration and deployment",
+          "href": "../reviews/v08/atlas-evolution-120/ACTUAL.md"
+        },
+        {
+          "label": "Atlas120 complete before/after and follow-up",
+          "href": "../reviews/v08/atlas-evolution-120/report.md"
+        },
+        {
+          "label": "Final mixed weight/time/reps selector follow-up",
+          "href": "../reviews/v08/atlas-evolution-120/followup-results.json"
+        },
+        {
+          "label": "Atlas112 actual integration and deployment",
+          "href": "../reviews/v08/atlas-evolution-112/INTEGRATION.md"
+        },
+        {
+          "label": "Atlas115 independent frozen UI review",
+          "href": "../reviews/v08/atlas-cold-115/phase1.md"
+        },
+        {
+          "label": "Atlas112 complete matched native replay",
+          "href": "../reviews/v08/atlas-evolution-112/README.md"
+        },
+        {
+          "label": "Cold107 frozen actual104 UI judgment and complete native evidence",
+          "href": "../reviews/v08/atlas-cold-107/phase1.md"
+        },
+        {
+          "label": "Atlas104 actual integration and deployment",
+          "href": "../reviews/v08/atlas-evolution-104/INTEGRATION.md"
+        },
+        {
+          "label": "Atlas104 complete before/after native replay",
+          "href": "../reviews/v08/atlas-evolution-104/README.md"
+        },
+        {
+          "label": "Cold100 frozen92.75/100 and complete native preservation",
+          "href": "../reviews/v08/atlas-cold-100/phase1.md"
+        },
+        {
+          "label": "Atlas96 matched states and actual deployment",
+          "href": "../reviews/v08/atlas-evolution-96/README.md"
+        },
+        {
+          "label": "Cold94 frozen UI and complete native transfer",
+          "href": "../reviews/v08/atlas-cold-94/phase1-review.md"
+        },
+        {
+          "label": "Atlas93 matched32-state replay and actual deployment",
+          "href": "../reviews/v08/atlas-evolution-93/README.md"
+        },
+        {
+          "label": "Cold87 frozen UI and adoption judgment",
+          "href": "../reviews/v08/atlas-cold-87/phase1-score.md"
+        },
+        {
+          "label": "Atlas78 implementation and complete native ledger",
+          "href": "../reviews/v08/atlas-evolution-78/README.md"
+        },
+        {
+          "label": "Fresh cold82 sealed UI verdict",
+          "href": "../reviews/v08/atlas-cold-82/ui-verdict.frozen.md"
+        },
+        {
+          "label": "Actual source integration and tests",
+          "href": "../reviews/v08/release-checks/integration-80/integrate-atlas78.py"
+        },
+        {
+          "label": "Atlas67 measured decisions, complete originals and replay",
+          "href": "../reviews/v08/atlas-evolution-67/candidate-report.md"
+        },
+        {
+          "label": "Atlas67 actual frontend deployment",
+          "href": "products/atlas/v08/iteration-67/deployment.json"
+        },
+        {
+          "label": "Earlier sealed independent UI review",
+          "href": "../reviews/v08/atlas-cold-73/ui-verdict.frozen.md"
+        },
+        {
+          "label": "Complete source, original failures and native comparisons",
+          "href": "../reviews/v08/atlas-experience-51/REPORT.md"
+        },
+        {
+          "label": "Actual frontend deployment",
+          "href": "products/atlas/v08/iteration-51/deployment.json"
+        },
+        {
+          "label": "Atlas44 full inputs, failures and native comparisons",
+          "href": "../reviews/v08/atlas-refinement-44/REPORT.md"
+        },
+        {
+          "label": "Actual integrated frontend deployment",
+          "href": "products/atlas/v08/iteration-44/deployment.json"
+        },
+        {
+          "label": "Atlas40 full native records, original failures and precise changes",
+          "href": "../reviews/v08/atlas-refinement-40/REPORT.md"
+        },
+        {
+          "label": "Actual integrated40 deployment",
+          "href": "products/atlas/v08/iteration-40/deployment.json"
+        },
+        {
+          "label": "Atlas36 complete native records, original failures and matched views",
+          "href": "../reviews/v08/atlas-refinement-36/REPORT.md"
+        },
+        {
+          "label": "Actual integrated36 deployment",
+          "href": "products/atlas/v08/iteration-36/deployment.json"
+        },
+        {
+          "label": "Atlas34 compositions, complete native records and original attempts",
+          "href": "../reviews/v08/atlas-refinement-34/report.md"
+        },
+        {
+          "label": "Actual Atlas34 frontend deployment",
+          "href": "products/atlas/v08/iteration-34/deployment.json"
+        },
+        {
+          "label": "Atlas33 matched implementation, native restore and original failures",
+          "href": "../reviews/v08/atlas-refinement-33/report.md"
+        },
+        {
+          "label": "Actual integrated service and frontend deployment",
+          "href": "products/atlas/v08/iteration-33/deployment.json"
+        },
+        {
+          "label": "Actual signed-out public browser and unchanged login boundary",
+          "href": "products/atlas/v08/iteration-33/public-browser.json"
+        },
+        {
+          "label": "Integrated-source fresh-login native comparison",
+          "href": "products/atlas/v08/iteration-33/native-integrated-comparison.json"
+        },
+        {
+          "label": "Atlas30 implementation and exact original failures",
+          "href": "../reviews/v08/atlas-finish-30/report.md"
+        },
+        {
+          "label": "Visual26 composition and native comparisons",
+          "href": "../reviews/v08/daily-visual-26/report.md"
+        },
+        {
+          "label": "Independent daily25 original verdict",
+          "href": "../reviews/v08/daily-cold-25/phase-1-report.md"
+        },
+        {
+          "label": "Iteration 24 · implementation and all original attempts",
+          "href": "../reviews/v08/daily-cold-24-followup/atlas-builder-result.md"
+        },
+        {
+          "label": "Matched normal and enlarged measurements",
+          "href": "products/atlas/v08/iteration-25/matched-metrics.json"
+        },
+        {
+          "label": "Iteration 25 · frontend deployment",
+          "href": "products/atlas/v08/iteration-25/deployment.json"
+        },
+        {
+          "label": "Actual public Chrome asset observations",
+          "href": "products/atlas/v08/iteration-25/public-deployment.json"
+        },
+        {
+          "label": "Original independent review24",
+          "href": "../reviews/v08/daily-cold-24/phase1-report.md"
+        },
+        {
+          "label": "Iteration 23 · implementation, original input and native readback",
+          "href": "../reviews/v08/daily-cold-23-followup/handoff.md"
+        },
+        {
+          "label": "Iteration 24 · merged production build",
+          "href": "products/atlas/v08/iteration-24/merged-build.json"
+        },
+        {
+          "label": "Iteration 24 · frontend deployment receipt",
+          "href": "products/atlas/v08/iteration-24/deployment.json"
+        },
+        {
+          "label": "Independent prior-build review 23",
+          "href": "../reviews/v08/daily-cold-23/report.md"
+        },
+        {
+          "label": "Iteration 22 · implementation, actual input and native readback",
+          "href": "../reviews/v08/daily-cold-22-followup/handoff.md"
+        },
+        {
+          "label": "Iteration 23 · merged production frontend",
+          "href": "products/atlas/v08/iteration-23/merged-build.json"
+        },
+        {
+          "label": "Iteration 23 · deployment receipt",
+          "href": "products/atlas/v08/iteration-23/deployment.json"
+        },
+        {
+          "label": "Independent first-use review 22 and original actions",
+          "href": "../reviews/v08/daily-cold-22/verdict.md"
+        },
+        {
+          "label": "Iteration 21 · implementation, real inputs and fresh readback",
+          "href": "../reviews/v08/daily-cold-21-followup/handoff.md"
+        },
+        {
+          "label": "Iteration 22 · deployed frontend",
+          "href": "products/atlas/v08/iteration-22/deployment.json"
+        },
+        {
+          "label": "Iteration 18 · matched implementation and source",
+          "href": "products/atlas/v08/iteration-18/README.md"
+        },
+        {
+          "label": "Every review-15 deduction and operated repair",
+          "href": "products/atlas/v08/iteration-18/finding-closure.json"
+        },
+        {
+          "label": "Enlarged set recording, direct daily entry and offline continuity",
+          "href": "products/atlas/v08/iteration-17/README.md"
+        },
+        {
+          "label": "Cold offline recording, continued workouts and compact daily views",
+          "href": "products/atlas/v08/iteration-16/README.md"
+        },
+        {
+          "label": "Saved-record return, compact workout and custom recovery",
+          "href": "products/atlas/v08/iteration-15/README.md"
+        },
+        {
+          "label": "Partial workout truth, recovery context and deployed verification",
+          "href": "products/atlas/v08/iteration-14/README.md"
+        },
+        {
+          "label": "Searchable metrics, recognizable adjustment and narrow header",
+          "href": "products/atlas/v08/iteration-13/README.md"
+        },
+        {
+          "label": "HRV semantics, applied date range and narrow heading",
+          "href": "products/atlas/v08/iteration-12/README.md"
+        },
+        {
+          "label": "Recovery context, faithful editing preview and short entry",
+          "href": "products/atlas/v08/iteration-11/README.md"
+        },
+        {
+          "label": "Next exercise, compact editing and saved-layout composition",
+          "href": "products/atlas/v08/iteration-10/README.md"
+        },
+        {
+          "label": "Save layout and immediate reload",
+          "href": "products/atlas/v08/iteration-9/README.md"
+        },
+        {
+          "label": "Immediate set-recording reload",
+          "href": "products/atlas/v08/iteration-8/README.md"
+        },
+        {
+          "label": "Earlier daily overview and exact retained work",
+          "href": "products/atlas/v08/iteration-7/README.md"
+        },
+        {
+          "label": "Narrow sleep heading and controls",
+          "href": "products/atlas/v08/iteration-6/README.md"
+        },
+        {
+          "label": "Short-height set entry and saved custom layout",
+          "href": "products/atlas/v08/iteration-5/README.md"
+        },
+        {
+          "label": "Earlier matched layout and phone entry",
+          "href": "products/atlas/v08/iteration-4/README.md"
+        },
+        {
+          "label": "Earlier 14 completed journeys",
+          "href": "products/atlas/v08/iteration-4/journey-results.json"
+        },
+        {
+          "label": "Exact night reading and source patch",
+          "href": "products/atlas/v08/iteration-3/README.md"
+        },
+        {
+          "label": "Matched positions, data and audit",
+          "href": "products/atlas/v08/comparison.json"
+        },
+        {
+          "label": "Completed journeys",
+          "href": "products/atlas/v08/journey-results.json"
+        },
+        {
+          "label": "Applied source changes",
+          "href": "products/atlas/v08/implementation.patch"
+        },
+        {
+          "label": "Live paint and service checks",
+          "href": "products/atlas/v08/paint-and-service.json"
+        },
+        {
+          "label": "Reproduction and source record",
+          "href": "products/atlas/v08/README.md"
+        },
+        {
+          "label": "Previous refinement",
+          "href": "products/atlas/v07/README.md"
+        },
         {
           "label": "Complete handoff",
           "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-257/HANDOFF.md"
@@ -3590,11 +4229,323 @@ export const cases = [
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "products/kanso/v08/iteration-165/README.md",
+    "report": "../reviews/v08/actual-refinement-323/IMPLEMENTATION-SEALED.md",
     "task": "Find a note, keep writing and carry the complete workspace offline.",
-    "beforeCommit": "Actual integrated140; complete original18-note workload",
-    "afterCommit": "Actual integrated155 with preserved concurrent mobile CSS; deployed 2026-12-07T05:34:51.233094+00:00",
+    "beforeCommit": "Frozen complete candidate308",
+    "afterCommit": "Independent complete candidate323",
     "views": [
+      {
+        "id": "kanso-refinement323-desktop-normal",
+        "label": "Writing · desktop",
+        "width": 1440,
+        "height": 900,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "description": "Read and edit the complete original workshop note.",
+        "note": "Same complete14-note workspace,10 original attachments, versions and unfinished capture.",
+        "beforeRevision": "Frozen candidate308",
+        "afterRevision": "Independent complete candidate323",
+        "before": "products/kanso/v08/iteration-323/before-1440-normal-reading.png",
+        "beforeDimensions": {
+          "width": 1440,
+          "height": 900
+        },
+        "originalBefore": "evidence/v08/actual-refinement-323/before-1440-normal-reading.png",
+        "after": "products/kanso/v08/iteration-323/after-1440-normal-reading.png",
+        "afterDimensions": {
+          "width": 1440,
+          "height": 900
+        },
+        "originalAfter": "evidence/v08/actual-refinement-323/after-1440-normal-reading.png"
+      },
+      {
+        "id": "kanso-refinement323-desktop-fixed-root-text200",
+        "label": "Writing · desktop · fixed-root-text200",
+        "width": 1440,
+        "height": 900,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "description": "Read and edit the complete original workshop note.",
+        "note": "Same complete14-note workspace,10 original attachments, versions and unfinished capture.",
+        "beforeRevision": "Frozen candidate308",
+        "afterRevision": "Independent complete candidate323",
+        "before": "products/kanso/v08/iteration-323/before-1440-fixed-root-text200-reading.png",
+        "beforeDimensions": {
+          "width": 1440,
+          "height": 900
+        },
+        "originalBefore": "evidence/v08/actual-refinement-323/before-1440-fixed-root-text200-reading.png",
+        "after": "products/kanso/v08/iteration-323/after-1440-fixed-root-text200-reading.png",
+        "afterDimensions": {
+          "width": 1440,
+          "height": 900
+        },
+        "originalAfter": "evidence/v08/actual-refinement-323/after-1440-fixed-root-text200-reading.png"
+      },
+      {
+        "id": "kanso-refinement323-desktop-root-text-spacing200",
+        "label": "Writing · desktop · root-text-spacing200",
+        "width": 1440,
+        "height": 900,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "description": "Read and edit the complete original workshop note.",
+        "note": "Same complete14-note workspace,10 original attachments, versions and unfinished capture.",
+        "beforeRevision": "Frozen candidate308",
+        "afterRevision": "Independent complete candidate323",
+        "before": "products/kanso/v08/iteration-323/before-1440-root-text-spacing200-reading.png",
+        "beforeDimensions": {
+          "width": 1440,
+          "height": 900
+        },
+        "originalBefore": "evidence/v08/actual-refinement-323/before-1440-root-text-spacing200-reading.png",
+        "after": "products/kanso/v08/iteration-323/after-1440-root-text-spacing200-reading.png",
+        "afterDimensions": {
+          "width": 1440,
+          "height": 900
+        },
+        "originalAfter": "evidence/v08/actual-refinement-323/after-1440-root-text-spacing200-reading.png"
+      },
+      {
+        "id": "kanso-refinement323-desktop-chrome200",
+        "label": "Writing · desktop · chrome200",
+        "width": 1440,
+        "height": 900,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "description": "Read and edit the complete original workshop note.",
+        "note": "Same complete14-note workspace,10 original attachments, versions and unfinished capture. Native Chrome200: physical1440×900, CSS720×450, DPR2.",
+        "beforeRevision": "Frozen candidate308",
+        "afterRevision": "Independent complete candidate323",
+        "before": "products/kanso/v08/iteration-323/before-1440-chrome200-reading.png",
+        "beforeDimensions": {
+          "width": 1440,
+          "height": 900
+        },
+        "originalBefore": "evidence/v08/actual-refinement-323/before-1440-chrome200-reading.png",
+        "after": "products/kanso/v08/iteration-323/after-1440-chrome200-reading.png",
+        "afterDimensions": {
+          "width": 1440,
+          "height": 900
+        },
+        "originalAfter": "evidence/v08/actual-refinement-323/after-1440-chrome200-reading.png"
+      },
+      {
+        "id": "kanso-refinement323-phone-normal",
+        "label": "Writing · phone",
+        "width": 390,
+        "height": 844,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "description": "Read and edit the complete original workshop note.",
+        "note": "Same complete14-note workspace,10 original attachments, versions and unfinished capture.",
+        "beforeRevision": "Frozen candidate308",
+        "afterRevision": "Independent complete candidate323",
+        "before": "products/kanso/v08/iteration-323/before-390-normal-reading.png",
+        "beforeDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "originalBefore": "evidence/v08/actual-refinement-323/before-390-normal-reading.png",
+        "after": "products/kanso/v08/iteration-323/after-390-normal-reading.png",
+        "afterDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "originalAfter": "evidence/v08/actual-refinement-323/after-390-normal-reading.png"
+      },
+      {
+        "id": "kanso-refinement323-phone-fixed-root-text200",
+        "label": "Writing · phone · fixed-root-text200",
+        "width": 390,
+        "height": 844,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "description": "Read and edit the complete original workshop note.",
+        "note": "Same complete14-note workspace,10 original attachments, versions and unfinished capture.",
+        "beforeRevision": "Frozen candidate308",
+        "afterRevision": "Independent complete candidate323",
+        "before": "products/kanso/v08/iteration-323/before-390-fixed-root-text200-reading.png",
+        "beforeDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "originalBefore": "evidence/v08/actual-refinement-323/before-390-fixed-root-text200-reading.png",
+        "after": "products/kanso/v08/iteration-323/after-390-fixed-root-text200-reading.png",
+        "afterDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "originalAfter": "evidence/v08/actual-refinement-323/after-390-fixed-root-text200-reading.png"
+      },
+      {
+        "id": "kanso-refinement323-phone-root-text-spacing200",
+        "label": "Writing · phone · root-text-spacing200",
+        "width": 390,
+        "height": 844,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "description": "Read and edit the complete original workshop note.",
+        "note": "Same complete14-note workspace,10 original attachments, versions and unfinished capture.",
+        "beforeRevision": "Frozen candidate308",
+        "afterRevision": "Independent complete candidate323",
+        "before": "products/kanso/v08/iteration-323/before-390-root-text-spacing200-reading.png",
+        "beforeDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "originalBefore": "evidence/v08/actual-refinement-323/before-390-root-text-spacing200-reading.png",
+        "after": "products/kanso/v08/iteration-323/after-390-root-text-spacing200-reading.png",
+        "afterDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "originalAfter": "evidence/v08/actual-refinement-323/after-390-root-text-spacing200-reading.png"
+      },
+      {
+        "id": "kanso-refinement323-phone-chrome200",
+        "label": "Writing · phone · chrome200",
+        "width": 390,
+        "height": 844,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "description": "Read and edit the complete original workshop note.",
+        "note": "Same complete14-note workspace,10 original attachments, versions and unfinished capture. Native Chrome200: physical390×844, CSS195×422, DPR2.",
+        "beforeRevision": "Frozen candidate308",
+        "afterRevision": "Independent complete candidate323",
+        "before": "products/kanso/v08/iteration-323/before-390-chrome200-reading.png",
+        "beforeDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "originalBefore": "evidence/v08/actual-refinement-323/before-390-chrome200-reading.png",
+        "after": "products/kanso/v08/iteration-323/after-390-chrome200-reading.png",
+        "afterDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "originalAfter": "evidence/v08/actual-refinement-323/after-390-chrome200-reading.png"
+      },
+      {
+        "id": "kanso-refinement323-narrow-normal",
+        "label": "Writing · narrow",
+        "width": 320,
+        "height": 568,
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "description": "Read and edit the complete original workshop note.",
+        "note": "Same complete14-note workspace,10 original attachments, versions and unfinished capture.",
+        "beforeRevision": "Frozen candidate308",
+        "afterRevision": "Independent complete candidate323",
+        "before": "products/kanso/v08/iteration-323/before-320-normal-reading.png",
+        "beforeDimensions": {
+          "width": 320,
+          "height": 568
+        },
+        "originalBefore": "evidence/v08/actual-refinement-323/before-320-normal-reading.png",
+        "after": "products/kanso/v08/iteration-323/after-320-normal-reading.png",
+        "afterDimensions": {
+          "width": 320,
+          "height": 568
+        },
+        "originalAfter": "evidence/v08/actual-refinement-323/after-320-normal-reading.png"
+      },
+      {
+        "id": "kanso-refinement323-narrow-fixed-root-text200",
+        "label": "Writing · narrow · fixed-root-text200",
+        "width": 320,
+        "height": 568,
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "description": "Read and edit the complete original workshop note.",
+        "note": "Same complete14-note workspace,10 original attachments, versions and unfinished capture.",
+        "beforeRevision": "Frozen candidate308",
+        "afterRevision": "Independent complete candidate323",
+        "before": "products/kanso/v08/iteration-323/before-320-fixed-root-text200-reading.png",
+        "beforeDimensions": {
+          "width": 320,
+          "height": 568
+        },
+        "originalBefore": "evidence/v08/actual-refinement-323/before-320-fixed-root-text200-reading.png",
+        "after": "products/kanso/v08/iteration-323/after-320-fixed-root-text200-reading.png",
+        "afterDimensions": {
+          "width": 320,
+          "height": 568
+        },
+        "originalAfter": "evidence/v08/actual-refinement-323/after-320-fixed-root-text200-reading.png"
+      },
+      {
+        "id": "kanso-refinement323-narrow-root-text-spacing200",
+        "label": "Writing · narrow · root-text-spacing200",
+        "width": 320,
+        "height": 568,
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "description": "Read and edit the complete original workshop note.",
+        "note": "Same complete14-note workspace,10 original attachments, versions and unfinished capture.",
+        "beforeRevision": "Frozen candidate308",
+        "afterRevision": "Independent complete candidate323",
+        "before": "products/kanso/v08/iteration-323/before-320-root-text-spacing200-reading.png",
+        "beforeDimensions": {
+          "width": 320,
+          "height": 568
+        },
+        "originalBefore": "evidence/v08/actual-refinement-323/before-320-root-text-spacing200-reading.png",
+        "after": "products/kanso/v08/iteration-323/after-320-root-text-spacing200-reading.png",
+        "afterDimensions": {
+          "width": 320,
+          "height": 568
+        },
+        "originalAfter": "evidence/v08/actual-refinement-323/after-320-root-text-spacing200-reading.png"
+      },
+      {
+        "id": "kanso-refinement323-narrow-chrome200",
+        "label": "Writing · narrow · chrome200",
+        "width": 320,
+        "height": 568,
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "description": "Read and edit the complete original workshop note.",
+        "note": "Same complete14-note workspace,10 original attachments, versions and unfinished capture. Native Chrome200: physical320×568, CSS160×284, DPR2.",
+        "beforeRevision": "Frozen candidate308",
+        "afterRevision": "Independent complete candidate323",
+        "before": "products/kanso/v08/iteration-323/before-320-chrome200-reading.png",
+        "beforeDimensions": {
+          "width": 320,
+          "height": 568
+        },
+        "originalBefore": "evidence/v08/actual-refinement-323/before-320-chrome200-reading.png",
+        "after": "products/kanso/v08/iteration-323/after-320-chrome200-reading.png",
+        "afterDimensions": {
+          "width": 320,
+          "height": 568
+        },
+        "originalAfter": "evidence/v08/actual-refinement-323/after-320-chrome200-reading.png"
+      },
       {
         "id": "kanso-refinement255-desktop",
         "label": "Document · desktop · 255",
@@ -6374,22 +7325,34 @@ export const cases = [
         "after": "products/kanso/v08/iteration-8/evidence/replay-after-heading-390.png"
       }
     ],
-    "capture": "One new matched 390×480 capture pair retains the complete 204-character draft and destination. All earlier manuscript and phone pairs remain available.",
+    "capture": "Same complete 14-note workspace, 10 original attachments, versions and unfinished capture. Normal, enlarged-text and native Chrome 200% views retain the original long note.",
     "changes": [
-      "Give the destination a readable field beside Save and place the attachment action in the existing header.",
-      "Include unfinished capture text, its destination and original attachment in complete native workspace transfers.",
-      "Finish the existing queued draft write before collecting the native workspace export."
+      "Bring the native caret back into view after navigation keys, including Ctrl+Home after manual reading.",
+      "Keep formatting controls and the existing More panel within the actual narrow Chrome 200% surface.",
+      "Retain the complete identifying title in the existing active-note header and show the paragraph control by name."
     ],
     "checks": [
-      "At 390×480 and actual 2× text, the destination grows from 20.96875px to 222.984375px; the integrated 320px view retains 152.984375px.",
-      "The exact deployed168 source preserves the complete 204-character unfinished capture and 14,259-byte PNG through native ZIP, fresh restore and re-export.",
-      "Full comparisons retain all four original notes, four notebooks, nine version payloads and original media. The actual integrated build passes measured 2× phone, TypeScript, Vite and served-asset verification."
+      "All 14 original notes, their complete history, 10 attachments and the unfinished capture with its pending file survive native reading and whole-browser/server cold offline.",
+      "Native Ctrl+Home, ordinary navigation, trusted touch, Tab focus and complete long-note Undo/Redo pass on the corrected surface.",
+      "A complete new 41-block business note and its versions survive two empty restores; the final workspace contains 15 notes with all original work retained."
     ],
-    "kept": "Complete manuscripts and versions, notebook hierarchy, original native files, unfinished capture text and its full attachment.",
-    "iteration": "Readable short-phone capture and complete unfinished-work transfer.",
-    "method": "The matched pair uses the original complete cold159 native workspace and 204-character unfinished capture. Integration168 separately verifies the exact actual source and a complete pending PNG. Every native field and full payload is compared; existing export-time, source-origin and attachment-path differences are recorded.",
-    "review": "Independent cold169 seals 90/100 for deployed168: first impression 17/18, daily adoption No, sustained world-class No. Its recorded empty-page-link editing, offline capture and sync-feedback deductions remain public. Candidate177 is unfinished and contributes no replacement score.",
+    "kept": "Complete original notes, identifying titles, versions, relations, aliases, attachment bytes and unfinished capture with its pending file.",
+    "iteration": "The original offscreen caret and narrow Chrome 200% toolbar overflow remain in the before/after record.",
+    "method": "The same frozen308 original workspace, complete native keyboard/touch work, actual Chrome 200% zoom, whole-browser/server cold offline and two empty native restores.",
+    "review": "Sealed implementation and native-work evidence for frozen candidate323; the original failures and independent313 report remain available.",
     "evidence": [
+      {
+        "label": "Candidate323 sealed implementation",
+        "href": "../reviews/v08/actual-refinement-323/IMPLEMENTATION-SEALED.md"
+      },
+      {
+        "label": "Candidate323 complete before/after gallery",
+        "href": "../reviews/v08/actual-refinement-323/before-after-gallery.html"
+      },
+      {
+        "label": "Candidate323 complete evidence index",
+        "href": "../reviews/v08/actual-refinement-323/EVIDENCE-INDEX.md"
+      },
       {
         "label": "Deployed integration168 · capture and attachment proof",
         "href": "../reviews/v08/release-checks/integration-168/README.md"
@@ -6713,47 +7676,404 @@ export const cases = [
       {
         "label": "Previous database refinement",
         "href": "products/kanso/v07/README.md"
+      },
+      {
+        "label": "Candidate handoff",
+        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-integration-255/README.md"
+      },
+      {
+        "label": "Complete native result",
+        "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-integration-255/verification-summary.json"
+      },
+      {
+        "label": "Source patch",
+        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-integration-255/source.patch"
+      },
+      {
+        "label": "Independent-copy scope",
+        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/integration-251/SCOPE-CORRECTION.md"
       }
     ],
     "defaultViews": {
-      "desktop": "kanso-evolution155-desktop",
-      "phone": "kanso-evolution165-capture-390x480-2x"
+      "desktop": "kanso-refinement323-desktop-normal",
+      "phone": "kanso-refinement323-phone-normal"
     },
     "currentPublication": {
-      "release": "independent-refinement-255",
-      "report": "products/kanso/v08/iteration-255/README.md",
-      "beforeCommit": "Frozen baseline · index-DLbdE0LB.js",
-      "afterCommit": "Independent candidate255 · index-CYiIvvnt.js",
-      "viewIds": [
-        "kanso-refinement255-desktop",
-        "kanso-refinement255-phone",
-        "kanso-refinement255-short-phone",
-        "kanso-refinement255-narrow",
-        "kanso-refinement255-cold"
-      ],
-      "defaultViews": {
-        "desktop": "kanso-refinement255-desktop",
-        "phone": "kanso-refinement255-phone"
-      },
-      "task": "Read a complete note, close the browser, reopen at the same paragraph and continue editing.",
-      "capture": "Matched native viewports:1440 ×960,390 ×844,390 ×667 and320 ×568. Both runs use the same complete12-note native archive and original attachments, including its unfinished capture.",
+      "release": "independent-refinement-323",
+      "capture": "Same complete 14-note workspace, 10 original attachments, versions and unfinished capture. Normal, enlarged-text and native Chrome 200% views retain the original long note.",
       "changes": [
-        "Compact the phone title and formatting lead-in while retaining44px controls.",
-        "Retain the five independently captured current-source changes in the rebuilt candidate.",
-        "Preserve reading continuity and explicit search/block navigation through the complete native lifecycle."
+        "Bring the native caret back into view after navigation keys, including Ctrl+Home after manual reading.",
+        "Keep formatting controls and the existing More panel within the actual narrow Chrome 200% surface.",
+        "Retain the complete identifying title in the existing active-note header and show the paragraph control by name."
       ],
       "checks": [
-        "At390 ×667, the first paragraph moves from y232.72 to y179.39; phone formatting controls remain44 ×44px.",
-        "Both baseline and candidate retain scrollTop874 and paragraph y523.515625 after the first complete browser/server restart.",
-        "Both complete27 native checks, including note switching, offline reopen, next edit with Undo/Redo, native restore and another edit.",
-        "All12 notes,10 attachment records and the capture-draft original retain complete values and bytes through native import.",
-        "This is an independently built and tested Productive UI candidate."
+        "All 14 original notes, their complete history, 10 attachments and the unfinished capture with its pending file survive native reading and whole-browser/server cold offline.",
+        "Native Ctrl+Home, ordinary navigation, trusted touch, Tab focus and complete long-note Undo/Redo pass on the corrected surface.",
+        "A complete new 41-block business note and its versions survive two empty restores; the final workspace contains 15 notes with all original work retained."
       ],
-      "kept": "Complete native records, original files, unfinished work and data ownership.",
-      "iteration": "Everyday work refined through matched before-and-after operation.",
-      "method": "Normal UI import, complete ordinary operations, full browser/server restart, offline continuation, native export/restore and the next edit.",
-      "review": "Implementation evidence. Independent judgments retain their exact frozen candidate versions.",
+      "kept": "Complete original notes, identifying titles, versions, relations, aliases, attachment bytes and unfinished capture with its pending file.",
+      "iteration": "The original offscreen caret and narrow Chrome 200% toolbar overflow remain in the before/after record.",
+      "method": "The same frozen308 original workspace, complete native keyboard/touch work, actual Chrome 200% zoom, whole-browser/server cold offline and two empty native restores.",
+      "review": "Sealed implementation and native-work evidence for frozen candidate323; the original failures and independent313 report remain available.",
+      "report": "../reviews/v08/actual-refinement-323/IMPLEMENTATION-SEALED.md",
+      "task": "Find a note, keep writing and carry the complete workspace offline.",
+      "beforeCommit": "Frozen complete candidate308",
+      "afterCommit": "Independent complete candidate323",
+      "viewIds": [
+        "kanso-refinement323-desktop-normal",
+        "kanso-refinement323-desktop-fixed-root-text200",
+        "kanso-refinement323-desktop-root-text-spacing200",
+        "kanso-refinement323-desktop-chrome200",
+        "kanso-refinement323-phone-normal",
+        "kanso-refinement323-phone-fixed-root-text200",
+        "kanso-refinement323-phone-root-text-spacing200",
+        "kanso-refinement323-phone-chrome200",
+        "kanso-refinement323-narrow-normal",
+        "kanso-refinement323-narrow-fixed-root-text200",
+        "kanso-refinement323-narrow-root-text-spacing200",
+        "kanso-refinement323-narrow-chrome200"
+      ],
+      "defaultViews": {
+        "desktop": "kanso-refinement323-desktop-normal",
+        "phone": "kanso-refinement323-phone-normal"
+      },
       "evidence": [
+        {
+          "label": "Candidate323 sealed implementation",
+          "href": "../reviews/v08/actual-refinement-323/IMPLEMENTATION-SEALED.md"
+        },
+        {
+          "label": "Candidate323 complete before/after gallery",
+          "href": "../reviews/v08/actual-refinement-323/before-after-gallery.html"
+        },
+        {
+          "label": "Candidate323 complete evidence index",
+          "href": "../reviews/v08/actual-refinement-323/EVIDENCE-INDEX.md"
+        },
+        {
+          "label": "Deployed integration168 · capture and attachment proof",
+          "href": "../reviews/v08/release-checks/integration-168/README.md"
+        },
+        {
+          "label": "Cold159 sealed judgment of deployed155:83.86/100, daily Yes, first sight Yes, sustained world-class No",
+          "href": "../reviews/v08/kanso-cold-159/phase1-report.md"
+        },
+        {
+          "label": "Actual155 integration, preserved concurrent CSS and deployment",
+          "href": "../reviews/v08/release-checks/integration-158/README.md"
+        },
+        {
+          "label": "Exact candidate155 full native lifecycle, source and original attempts",
+          "href": "../reviews/v08/kanso-evolution-155/README.md"
+        },
+        {
+          "label": "Matched actual140→155 full-workload images and geometry",
+          "href": "products/kanso/v08/iteration-155/paired-views.json"
+        },
+        {
+          "label": "Cold150 sealed judgment of actual140:86/100, full native and cold-offline results",
+          "href": "../reviews/v08/kanso-cold-150/phase1-report.md"
+        },
+        {
+          "label": "Kanso140 actual source, deployment and affected-layout replay",
+          "href": "../reviews/v08/release-checks/integration-143/README.md"
+        },
+        {
+          "label": "Kanso140 complete implementation and original attempts",
+          "href": "../reviews/v08/kanso-evolution-140/handoff.md"
+        },
+        {
+          "label": "Kanso140 complete native binary and raw-difference report",
+          "href": "../reviews/v08/kanso-evolution-140/native-data-report.md"
+        },
+        {
+          "label": "Cold135 sealed judgment of preceding integrated126:92/100",
+          "href": "../reviews/v08/kanso-cold-135/phase1-report.md"
+        },
+        {
+          "label": "Earlier independent UI judgment: actual Kanso113,8.89/10",
+          "href": "../reviews/v08/kanso-cold-118/phase1.md"
+        },
+        {
+          "label": "Kanso113 actual integration and deployment",
+          "href": "../reviews/v08/kanso-evolution-113/INTEGRATION.md"
+        },
+        {
+          "label": "Kanso113 complete native before/after replay",
+          "href": "../reviews/v08/kanso-evolution-113/report.md"
+        },
+        {
+          "label": "Cold106 frozen actual105 judgment and complete native evidence",
+          "href": "../reviews/v08/kanso-cold-106/phase1.md"
+        },
+        {
+          "label": "Kanso105 actual integration and deployment",
+          "href": "../reviews/v08/kanso-evolution-105/INTEGRATION.md"
+        },
+        {
+          "label": "Kanso105 original native replay and action checks",
+          "href": "../reviews/v08/kanso-evolution-105/README.md"
+        },
+        {
+          "label": "Kanso98 matched native operation and deployment",
+          "href": "../reviews/v08/kanso-evolution-98/README.md"
+        },
+        {
+          "label": "Cold99 frozen96.4/100 judgment and complete preservation",
+          "href": "../reviews/v08/kanso-cold-99/phase1.md"
+        },
+        {
+          "label": "Cold92 original97/100 and package decision",
+          "href": "../reviews/v08/kanso-cold-92/phase1.md"
+        },
+        {
+          "label": "Kanso89 implementation and complete native replay",
+          "href": "../reviews/v08/kanso-evolution-89/implementation-and-validation.md"
+        },
+        {
+          "label": "Actual nine-file integration",
+          "href": "../reviews/v08/release-checks/integration-86/kanso89-actual-integration.patch"
+        },
+        {
+          "label": "Kanso77 implementation, alternatives and complete native ledger",
+          "href": "../reviews/v08/kanso-evolution-77/README.md"
+        },
+        {
+          "label": "Fresh cold83 sealed UI verdict",
+          "href": "../reviews/v08/kanso-cold-83/phase1-frozen-verdict.md"
+        },
+        {
+          "label": "Actual integration preserving concurrent work",
+          "href": "../reviews/v08/release-checks/integration-86/kanso77-actual-integration.patch"
+        },
+        {
+          "label": "Kanso68 measured decisions, complete originals and replay",
+          "href": "../reviews/v08/kanso-evolution-68/REPORT.md"
+        },
+        {
+          "label": "Kanso68 actual frontend deployment",
+          "href": "products/kanso/v08/iteration-68/deployment.json"
+        },
+        {
+          "label": "Earlier sealed independent UI review",
+          "href": "../reviews/v08/kanso-cold-72/sealed-ui-verdict.md"
+        },
+        {
+          "label": "Complete source, original failures and native comparisons",
+          "href": "../reviews/v08/kanso-refinement-59/REPORT.md"
+        },
+        {
+          "label": "Actual frontend deployment",
+          "href": "products/kanso/v08/iteration-59/deployment.json"
+        },
+        {
+          "label": "Kanso42 full inputs, failures and native comparisons",
+          "href": "../reviews/v08/kanso-refinement-42/implementation-report.md"
+        },
+        {
+          "label": "Actual integrated frontend deployment",
+          "href": "products/kanso/v08/iteration-42/deployment.json"
+        },
+        {
+          "label": "Kanso40 full native records, original failures and precise changes",
+          "href": "../reviews/v08/kanso-refinement-40/REPORT.md"
+        },
+        {
+          "label": "Actual integrated40 deployment",
+          "href": "products/kanso/v08/iteration-40/deployment.json"
+        },
+        {
+          "label": "Kanso36 complete native records, original failures and matched views",
+          "href": "../reviews/v08/kanso-refinement-36/REPORT.md"
+        },
+        {
+          "label": "Actual integrated36 deployment",
+          "href": "products/kanso/v08/iteration-36/deployment.json"
+        },
+        {
+          "label": "Kanso34 full native operations, paired captures and original attempts",
+          "href": "../reviews/v08/kanso-refinement-34/report.md"
+        },
+        {
+          "label": "Actual merged Kanso34 frontend deployment",
+          "href": "products/kanso/v08/iteration-34/deployment.json"
+        },
+        {
+          "label": "Native30 complete operations, original failures and frozen source",
+          "href": "../reviews/v08/kanso-native-30/report.md"
+        },
+        {
+          "label": "Actual merged source and frontend deployment",
+          "href": "products/kanso/v08/iteration-32/deployment.json"
+        },
+        {
+          "label": "Visual26 composition and exact matched evidence",
+          "href": "../reviews/v08/daily-visual-26/report.md"
+        },
+        {
+          "label": "Independent daily25 original verdict and native scene",
+          "href": "../reviews/v08/daily-cold-25/phase-1-report.md"
+        },
+        {
+          "label": "Matched captures and reproduction",
+          "href": "products/kanso/v08/iteration-24/README.md"
+        },
+        {
+          "label": "Complete builder operations and failures",
+          "href": "../reviews/v08/daily-cold-24-followup/kanso-builder-report.md"
+        },
+        {
+          "label": "Matched viewport and state data",
+          "href": "products/kanso/v08/iteration-24/paired-views.json"
+        },
+        {
+          "label": "Actual frontend deployment",
+          "href": "products/kanso/v08/iteration-24/deployment.json"
+        },
+        {
+          "label": "Original independent review 24",
+          "href": "../reviews/v08/daily-cold-24/phase1-report.md"
+        },
+        {
+          "label": "Iteration 23 · implementation, original input and native readback",
+          "href": "../reviews/v08/daily-cold-23-followup/handoff.md"
+        },
+        {
+          "label": "Iteration 23 · merged production build",
+          "href": "products/kanso/v08/iteration-23/merged-build.json"
+        },
+        {
+          "label": "Iteration 23 · frontend deployment receipt",
+          "href": "products/kanso/v08/iteration-23/deployment.json"
+        },
+        {
+          "label": "Independent prior-build review 23",
+          "href": "../reviews/v08/daily-cold-23/report.md"
+        },
+        {
+          "label": "Iteration 22 · implementation, actual input and native readback",
+          "href": "../reviews/v08/daily-cold-22-followup/handoff.md"
+        },
+        {
+          "label": "Iteration 22 · merged production frontend",
+          "href": "products/kanso/v08/iteration-22/merged-build.json"
+        },
+        {
+          "label": "Iteration 22 · deployment receipt",
+          "href": "products/kanso/v08/iteration-22/deployment.json"
+        },
+        {
+          "label": "Independent first-use review 22 and original actions",
+          "href": "../reviews/v08/daily-cold-22/verdict.md"
+        },
+        {
+          "label": "Iteration 21 · implementation, real inputs and fresh readback",
+          "href": "../reviews/v08/daily-cold-21-followup/handoff.md"
+        },
+        {
+          "label": "Iteration 21 · deployed frontend",
+          "href": "products/kanso/v08/iteration-21/deployment.json"
+        },
+        {
+          "label": "Iteration 17 · sticky contrast, authored-style continuity and enlarged-text replay",
+          "href": "products/kanso/v08/iteration-17/README.md"
+        },
+        {
+          "label": "Iteration 17 · normal-service deployment",
+          "href": "products/kanso/v08/iteration-17/deployment.json"
+        },
+        {
+          "label": "Iteration 16: source reading and export continuity",
+          "href": "products/kanso/v08/iteration-16/README.md"
+        },
+        {
+          "label": "Every review-15 deduction and operated repair",
+          "href": "products/kanso/v08/iteration-16/finding-closure.json"
+        },
+        {
+          "label": "Native group continuity, exports in place and quiet note framing",
+          "href": "products/kanso/v08/iteration-15/README.md"
+        },
+        {
+          "label": "One-row reading, visible deep return and native canvas continuity",
+          "href": "products/kanso/v08/iteration-14/README.md"
+        },
+        {
+          "label": "Short-phone canvas space and retained source return",
+          "href": "products/kanso/v08/iteration-13/README.md"
+        },
+        {
+          "label": "Semantic reading return and selected-card reading",
+          "href": "products/kanso/v08/iteration-12/README.md"
+        },
+        {
+          "label": "Typed evidence, contained drawing controls and research polish",
+          "href": "products/kanso/v08/iteration-11/README.md"
+        },
+        {
+          "label": "Direct chapter search, readable source cards and larger graph workspace",
+          "href": "products/kanso/v08/iteration-10/README.md"
+        },
+        {
+          "label": "Readable phone cards, direct source return and short-height writing",
+          "href": "products/kanso/v08/iteration-9/README.md"
+        },
+        {
+          "label": "Canvas working width and source return",
+          "href": "products/kanso/v08/iteration-8/README.md"
+        },
+        {
+          "label": "Unselected canvas and focused-caret continuity",
+          "href": "products/kanso/v08/iteration-7/README.md"
+        },
+        {
+          "label": "Phone graph space and real node relationships",
+          "href": "products/kanso/v08/iteration-6/README.md"
+        },
+        {
+          "label": "Canvas height changes and immediate reload",
+          "href": "products/kanso/v08/iteration-5/README.md"
+        },
+        {
+          "label": "Earlier toolbar, actual flows and deployment",
+          "href": "products/kanso/v08/iteration-4/report.md"
+        },
+        {
+          "label": "Long titles, tags and real canvas excerpts",
+          "href": "products/kanso/v08/iteration-3/README.md"
+        },
+        {
+          "label": "Matched captures and overflow",
+          "href": "products/kanso/v08/matched-observations.json"
+        },
+        {
+          "label": "Interaction evidence",
+          "href": "products/kanso/v08/workflow-results.json"
+        },
+        {
+          "label": "Browser-clock open latency",
+          "href": "products/kanso/v08/open-trace-initial.json"
+        },
+        {
+          "label": "Focused regression",
+          "href": "products/kanso/v08/regression-result.json"
+        },
+        {
+          "label": "Applied source changes",
+          "href": "products/kanso/v08/implementation.patch"
+        },
+        {
+          "label": "Deployment evidence",
+          "href": "products/kanso/v08/deployment.json"
+        },
+        {
+          "label": "Reproduction and source record",
+          "href": "products/kanso/v08/README.md"
+        },
+        {
+          "label": "Previous database refinement",
+          "href": "products/kanso/v07/README.md"
+        },
         {
           "label": "Candidate handoff",
           "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-integration-255/README.md"

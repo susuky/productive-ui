@@ -1,0 +1,1 @@
+const close=await closeBrowser();const stopped={atlas:await stop('atlas'),kanso:await stop('kanso')};const started={atlas:await start('atlas','main','after'),kanso:await start('kanso','main','after')};const chrome=await browser('main');const a=await open('atlas'),k=await open('kanso');return {close,stopped,started,chrome,a:a.aria.slice(0,1800),k:k.aria.slice(0,1800)};

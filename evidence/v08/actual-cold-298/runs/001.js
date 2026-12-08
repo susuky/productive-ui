@@ -1,0 +1,1 @@
+const backend=await r.startBackend('main',26060,26061,26062);const browser=await r.startBrowser('main',26070,'profile-main');await r.pages.main.goto('http://127.0.0.1:26060');return {backend,browser,state:await r.snapshot(r.pages.main,'atlas-empty-start')};

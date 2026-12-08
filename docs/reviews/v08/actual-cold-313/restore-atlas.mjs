@@ -1,0 +1,13 @@
+import {connect,capture,note,fs,artifact,evidence} from './review-lib.mjs';
+const [cdpPort,port,state,file,prefix]=process.argv.slice(2);
+const {context,page}=await connect(Number(cdpPort));await page.setViewportSize({width:1440,height:900});
+note(prefix+'-fresh-profile',{pages:context.pages().map(p=>p.url()),cookies:await context.cookies()});
+await page.goto('http://127.0.0.1:'+port+'/',{waitUntil:'domcontentloaded'});
+await page.getByLabel('帳號',{exact:false}).fill('Cold313 '+state);
+await page.getByLabel('密碼',{exact:false}).fill(JSON.parse(fs.readFileSync(artifact+'/'+state+'/access-private.json','utf8')).accessCode);
+await page.getByRole('button',{name:'登入',exact:true}).click();
+await page.getByRole('link',{name:'匯入既有紀錄',exact:true}).waitFor();await capture(page,prefix+'-empty-ui');
+await page.getByRole('link',{name:'匯入既有紀錄',exact:true}).click();await page.getByText('從完整備份還原',{exact:true}).click();
+await page.locator('input[type=file]').last().setInputFiles(file);await page.getByRole('button',{name:'確認還原或接續',exact:true}).click();
+await page.getByText('All restore steps complete · 100%',{exact:true}).waitFor({timeout:60000});await capture(page,prefix+'-restore-complete');
+process.exit(0);

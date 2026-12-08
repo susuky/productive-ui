@@ -1,0 +1,85 @@
+--- a/skills/productive-ui/SKILL.md
++++ b/skills/productive-ui/SKILL.md
+@@ -8,7 +8,7 @@
+ 
+ Be the product's design engineer. Choose the visual direction, build the complete experience, use it, and make the next worthwhile improvement within the same delivery. A person can start with an idea or an excellent working app; take the design decisions yourself.
+ 
+-Make the first view worth looking at. Put the actual value on screen: a compelling object, revealing comparison, beautifully legible workspace or distinctive image. Give it a memorable composition and an obvious useful action. Carry that care into the screen where the person spends their time.
++Make the first view worth looking at. Give the actual object a recognizable form: a running order shaped by time, a generous reading page, the real tools or photographs, or a revealing comparison. Choose a strong relationship in type, imagery or space and carry it into selection, editing and output. Keep the next useful action obvious.
+ 
+ ## Start with the current task
+ 
+@@ -47,7 +47,7 @@
+ 
+ Visible actions must reach their named outcome. Keep frequent actions beside the affected object or field. An operator creating work should finish inside that work; a customer handoff should produce the actual message, quote, receipt or other requested output. Derive prices, eligibility, summaries and exported content from the same current inputs. Resolve operating recipients, locations and hours from the brief or owner configuration; keep owner setup outside visitor tasks and identify fictional demo settings.
+ 
+-Preserve plans and unfinished values until explicit completion. Report saved or sent only when the relevant storage or service confirms it. A click accepted while a preceding save is running must complete in the correct order or show its actionable state. Keep the current object and authored values associated with that operation. Put cause and recovery beside the affected action.
++Preserve plans and unfinished values until explicit completion. Report saved, sent or restored when all required stages have completed, including original attachments and pending drafts. Show the actual stage and its counts while a long operation runs. A click accepted while a preceding save is running must complete in the correct order or show its actionable state. Keep the current object and authored values associated with that operation. Put cause and recovery beside the affected action.
+ 
+ Keep selection, filters, drafts, caret and reading position at the scope the task needs. Unchanged Save and edit-then-revert leave the record, history and available Undo unchanged. Undo should reverse the intended action while retaining later unrelated corrections. On close, Save or a reading/editing switch, return keyboard work to the meaningful initiating control or rendered successor. A replaced control must not leave focus behind. Accepting Chinese, Japanese or Korean composition must not submit a form.
+ 
+--- a/skills/productive-ui/references/interaction.md
++++ b/skills/productive-ui/references/interaction.md
+@@ -35,7 +35,7 @@
+ 
+ Protect native editing shortcuts.
+ Preserve both Undo and Redo when an editor manages its own history. Start from an explicitly saved field, insert a meaningful phrase in the middle, and compare complete values after one Undo, Redo, Save and Reload. Include a multiline insertion and selected-range replacement. For rich text, clear the entire document and rewrite it: the empty editor should recover an ordinary paragraph, and Save/Reload should retain exactly the newly authored content. A new edit after Undo must discard the abandoned redo state while retaining the full surrounding content.
+-Keep copy, paste, text selection, and multiline entry predictable. Use the clipboard format to distinguish literal text from native rich content. Plain text keeps its punctuation, indentation and blank lines. Exercise a middle insertion, a selected-range replacement, and copy into an external plain-text field against the full original input. Preserve meaningful native rich structure and the product’s explicit Markdown import/export actions.
++Keep copy, paste, text selection, and multiline entry predictable. Drive paste through the actual clipboard and its keyboard shortcut so the editor’s paste handler participates. Use the clipboard format to distinguish literal text from native rich content. Plain text keeps its punctuation, indentation and blank lines. Exercise a middle insertion, a selected-range replacement, and copy into an external plain-text field against the full original input. Preserve meaningful native rich structure and the product’s explicit Markdown import/export actions.
+ For a rich editor, replay both its native clipboard format and ordinary text/html. Copy a complete existing document into a genuinely empty document and compare the full text, paragraph boundaries and meaningful block properties. Follow pasted internal links to the actual destination, then repeat after a native export/import into a fresh workspace. A correct label can conceal a wrong destination; retain the failed paste and its original clipboard payload when correcting it.
+ Keep the native editing node and its transaction stable during typing. Check the first saved-to-pending transition as well: inserting a status marker can split the first phrase even when later updates reuse it. Keep that marker in place and update its state; replay the same complete phrase and Undo/Redo. Initialize or restore its value at that explicit transition; repeated value/defaultValue writes, adjacent status rewrites, and redundant document.title assignments can split an ordinary insertion into one-character Undo steps. Replay at ordinary typing speed while background sync finishes. When one Undo returns only part of the insertion, compare the same input sequence in a blank native field, then remove the observed interference. Keep per-character persistence separate from unnecessary per-character presentation updates, and preserve caret, selection and composition boundaries.
+ Route application shortcuts around focused editable fields.
+@@ -64,6 +64,8 @@
+ Derive offers and prices from their actual eligibility conditions. Changing party size, duration, quantity or availability should update the displayed summary, copied text and saved inquiry consistently. For an out-of-range request, offer the product’s real quote or adjustment path; retain the complete input. Exercise one boundary value and one value beyond it.
+ 
+ Derive each count from the noun it names: unique equipment, borrowing events and borrowed units have different scopes. Preserve that scope through history, filters and import previews. Derive relative-time copy from the actual saved timestamp and current time, and refresh it when the person returns or keeps the view open. Use an explicit date when that communicates the history more clearly. A persisted phrase such as “just now” ages with the data it describes.
++
++Distinguish a new payment from the total already received. When a person receives the remaining balance, show that balance as the amount being added and derive the cumulative total from saved payments. Exercise an initial partial payment, a later remainder, a correction and Undo against the complete record. Where the product exposes edit history, identify the actual changed fields and make their before/after values readable.
+ 
+ ## Pointer, touch, and dragging
+ 
+@@ -102,10 +104,13 @@
+ 
+ Show pending work at the affected item.
+ Only label an operation saved after the data layer confirms it. Publish the first visible completion state after every part of that operation is durable, including its local drafts and original attachments. Immediately navigate away at that first completion, then reopen the original work and cold-start offline; compare the complete values and files.
++For a long import or restore, show actual phases and units: records, original files and unfinished drafts. Show an unknown total as the current phase. Keep the incomplete state beside the existing import action when the person leaves and returns. Resume through the existing job or request identity; when a local file is required again, offer that selection there. Preserve newer work already created in the workspace while the earlier restore was interrupted.
+ Use an explicit "Saved locally" or equivalent when that is the actual persistence model.
+ When an item action or settings dialog already writes its changes, show another Save only for actual remaining edits. Keep completion separate from persistence, and reopen the record after each action to verify its state.
+ 
+ When edits remain pending after leaving a detail view, show that state at the original item and make resuming immediate. Derive list previews, summaries and downloads from the same explicit saved-or-pending state. Before exporting, resolve the affected pending values or clearly present which values will be exported. Inspect the existing export contract: field names, order and all-record versus filtered scope. Keep that established operation available. Put a newly requested filtered or richer export in the same existing action area with its scope named; inspect the actual downloaded rows and columns. Replay: edit without Save, close, reload, find the draft, then export and inspect the actual file.
++
++An attachment in an unfinished capture needs its ordinary read and original-download actions alongside its name. Keep those actions available after leaving, returning and native transfer, before final submission.
+ 
+ Keep user-authored text complete. Use a length limit only when a real storage or product constraint requires it, and expose that constraint before input is lost. Name an editor for the object and full task it changes; a title-edit entry can open the same full session editor without renaming the dialog to the entry control.
+ 
+--- a/skills/productive-ui/references/frontend-engineering.md
++++ b/skills/productive-ui/references/frontend-engineering.md
+@@ -45,7 +45,7 @@
+ 
+ For sustained writing, keep recoverable working copies in the existing durable store, with a separate saved baseline when an explicit Save has meaning. Reload an unsaved new record and an unsaved existing record; save another record and a neighboring draft; verify every value and pending label remains attached to its own item. Restored Undo should return to a meaningful prior checkpoint.
+ 
+-A whole-workspace transfer includes the work in every participating view: records and relationships, replies, pending values, saved baselines and meaningful ordering. Include unfinished capture text, its destination, attached files, unsubmitted new-record forms and current preferences; finish the existing queued draft write before collecting the transfer. For an offline product, restore into an independent empty context that is already offline before its first navigation. Export the actual current workspace, import that file into an empty context, then resume the complete draft with its attachment, Undo to its saved baseline where available, and reload. Retain a narrower existing export with its scope named; a notes-only import should preserve unrelated conversation work.
++A whole-workspace transfer includes the work in every participating view: records and relationships, replies, pending values, saved baselines and meaningful ordering. Include unfinished capture text, its destination, attached files, unsubmitted new-record forms and current preferences; finish the existing queued draft write before collecting the transfer. For an offline product, restore into an independent empty context that is already offline before its first navigation. Export the actual current workspace, import that file into an empty context, then resume the complete draft with its attachment, Undo to its saved baseline where available, and reload. Retain a narrower existing export with its scope named; a notes-only import should preserve unrelated conversation work. When claiming complete transfer or recovery, finish meaningful new work in the restored environment, export it, and restore that actual file into a second genuinely empty environment. Compare the complete final records, unfinished work and original media, then operate the new work there.
+ 
+ For an offline workspace, close the whole browser and temporary services, then reopen with connectivity already disabled before the first navigation. Edit meaningful content, save, reload and use the actual native export. Import that file into a fresh workspace and compare complete records, history, relations, ordering and media. Preserve native archive sections that the current screen does not expose, including source-import records. Compare online and offline collection membership, including nested descendants. When retaining an online archive for offline use, reuse ordinary local edits at export time; measure whether routine saves cause unnecessary full downloads or extra remote backup jobs. Refresh from observed source changes through the existing protocol.
+ 
+@@ -113,6 +113,8 @@
+ 
+ Choose an exporter for the object being exported. A text document, native canvas and image may share a menu while requiring different renderers. Keep editable formats attached to the original model; use the actual scene for image, SVG or PDF and its readable source text for Markdown. A successful download must contain the intended object, scope and current saved state. Open each offered output in its reader: inspect PDF pages, standalone HTML assets, readable text, archive entries and the native model after import. Replay the same existing data so a shared document serializer cannot silently print a canvas scene as JSON.
+ 
++For a customer-facing HTML or similar handoff, make the complete text and associated original files usable from the downloaded document. Include accessible image and original-download links with portable sources. Open the downloaded document outside the app, read the full content and follow its file links. Preserve those originals through native workspace transfer.
++
+ Choose media defaults from the decoded content when the initial choice determines what survives export. For a transparent image, inspect actual alpha values and select a compatible output before its first download; keep an explicit codec choice or saved preference authoritative. Decode the actual file and compare its dimensions and alpha against the source. Replay an opaque input and an explicit preference as well.
+ 
+ 
+--- a/skills/productive-ui/references/measure.md
++++ b/skills/productive-ui/references/measure.md
+@@ -36,6 +36,8 @@
+ The records selector is relative to the workspace. Omit records or text when that measurement does not apply. If using a browser tool with an evaluate action, read the function and pass it with the same arguments. The function does not click, edit, store, or transmit page content.
+ 
+ Compare clipped geometry, sampled pointer reachability, record counts, text size, and horizontal page overflow at the same viewport, zoom, data and scroll position.
++
++For native browser zoom, record physical and CSS viewport sizes, device pixel ratio and the actual zoom setting. If a capture shows only a background while the working DOM is present, retain that capture, inspect the visible browser state and try the browser’s native screenshot API under the same conditions. Keep the zoom and computed text sizes unchanged. Identify a collection failure separately and judge the painted interface from a qualified capture.
+ 
+ | Result | Meaning |
+ |---|---|

@@ -1,0 +1,210 @@
+--- a/apps/web/src/pages/Training.tsx
++++ b/apps/web/src/pages/Training.tsx
+@@ -1076,6 +1076,7 @@
+                 <p className="session-context"><span className="session-date-status"><span className="session-status-label">{session.data.status === 'active' ? t('進行中') : session.data.status === 'skipped' ? t('未進行') : t('已記錄')}</span></span>{entriesReady && <span ref={this.savedState} className="session-save-state" role="status" tabIndex={-1} title={!hasPending ? c('已存本機', 'Saved locally', '端末に保存済み') : undefined}>{hasPending ? <Button className="session-save-inline" kind="primary small" disabled={disabled || activityBusy} aria-label={c('儲存修改', 'Save changes', '変更を保存')} data-ux-action="save_workout" onClick={()=>this.saveSession(session)}>{this.state.saving?t('儲存中'):t('儲存')}</Button> : <span className="session-local-confirmation"><Icon name="check" size={16}/><span className="sr-only">{c('已存本機', 'Saved locally', '端末に保存済み')}</span></span>}</span>}{(linkedActivity || readyToFinish) ? <Button kind="primary small session-finish" disabled={disabled || activityBusy} aria-label={c('結束訓練', 'Finish workout', 'トレーニングを終了')} data-ux-action="complete_workout" onClick={() => this.saveSession(session, linkedActivity ? 'complete' : 'finish')}>{c('完成', 'Finish', '終了')}</Button> : null}</p>
+                 <Button kind="text small workout-settings-action" disabled={disabled} aria-label={c('當日筆記', 'Workout notes', '当日のメモ')} title={c('當日筆記', 'Workout notes', '当日のメモ')} onClick={() => ctx.modal(c('當日筆記', 'Workout notes', '当日のメモ'), <SessionForm ctx={ctx} row={session} focusNote/>)}><Icon name="edit" size={18}/><span>{c('筆記', 'Notes', 'メモ')}</span></Button>
+ 
++                <TrainingMediaButton ctx={ctx} target={session} disabled={disabled} compact/>
+                 <RestTimer key={ctx.user.id + ':' + (ctx.privacyGeneration || 0) + ':' + session.id} ctx={ctx} session={session} blocks={sessionBlocks} renderToggle={timerToggle => <WorkoutActions disabled={disabled} reusable={session.data.status === 'completed' && !!sessionBlocks.length} pending={hasPending} timerToggle={timerToggle}
+                     planReference={<WorkoutPlanReference ctx={ctx} date={session.data.date} session={session} disabled={disabled} onAdded={this.revealAddedBlock}/>}
+                     more={<><Button kind="text small workout-settings-action workout-narrow-action" disabled={disabled} aria-label={c('當日筆記', 'Workout notes', '当日のメモ')} title={c('當日筆記', 'Workout notes', '当日のメモ')} onClick={() => ctx.modal(c('當日筆記', 'Workout notes', '当日のメモ'), <SessionForm ctx={ctx} row={session} focusNote/>)}><Icon name="edit" size={18}/><span>{c('筆記', 'Notes', 'メモ')}</span></Button><Button kind="text small" disabled={disabled || !sessionBlocks.length} onClick={() => { try { const planId = id(), virtual = { ...session, kind: 'plans' as const, id: planId, revision: 0, data: { name: sessionDisplayName(session.data) || c('訓練模板', 'Workout template', 'トレーニングテンプレート'), sourceRefs: [{ kind: 'sessions', id: session.id, revision: session.revision }], restSeconds: session.data.restSeconds, note: session.data.note || '' } }; ctx.modal(c('保存常用模板', 'Save workout template', 'テンプレートを保存'), <PlanForm ctx={ctx} row={virtual} version={{ ...session, kind: 'plan_versions', id: id(), revision: 0, data: { planId, version: 0, targets: sessionTemplateTargets(ctx.rows, session, this.readEditorSets), restSeconds: session.data.restSeconds } }}/>); } catch (error: any) { ctx.toast(error.message); } }}>{c('保存為模板', 'Save as template', 'テンプレートとして保存')}</Button><Button kind="text small" disabled={disabled} onClick={() => ctx.modal(c('複製訓練', 'Copy workout', 'トレーニングをコピー'), <WorkoutCopyForm ctx={ctx} source={session} onCreated={this.selectSession} readBlockSets={this.readEditorSets}/>)}>{c('複製這次訓練', 'Copy this workout', 'このトレーニングをコピー')}</Button><WorkoutRecovery compact key={ctx.user.id+':'+session.id+':'+ctx.privacyGeneration} ctx={ctx} session={session} disabled={disabled} onBusy={recoverySaving=>this.setState({recoverySaving})} prepareInputs={this.prepareRecoveryInputs}/>{session.data.status === 'completed' && recordedSets > 0 && <Button kind="text small workout-summary-toggle" disabled={disabled} onClick={() => ctx.modal(c('訓練摘要', 'Workout summary', 'トレーニング概要'), <WorkoutProgress ctx={ctx} session={session} compact/>)}>{c('訓練摘要', 'Summary', '概要')}</Button>}<SessionActivityButton key={ctx.user.id+':'+session.id+':'+ctx.privacyGeneration} ctx={ctx} session={session}/>{session.data.status === "active" && !linkedActivity && <Button kind="text small" disabled={disabled} onClick={() => this.saveSession(session, "finish")}>{c("結束訓練", "Finish workout", "トレーニングを終了")}</Button>}<nav className="session-health-links" aria-label={c('當日紀錄','Records for this day','当日の記録')}><a href={'#/body/recovery?date='+session.data.date}>{t('恢復')}</a><a href={'#/body/activity?date='+session.data.date}>{t('活動與心率')}</a><a href={'#/nutrition?date='+session.data.date}>{t('飲食')}</a></nav><ShareTrainingButton ctx={ctx} sessionIds={[session.id]}/><TrainingMediaButton ctx={ctx} target={session} disabled={disabled}/>{(session.data.intent === 'competition' || session.data.competition) && <Button kind="text small" disabled={disabled} onClick={() => ctx.modal(c('比賽三把與成績', 'Meet attempts and results', '大会の試技・成績'), <CompetitionForm ctx={ctx} session={session}/>)}>{c('比賽三把／GL', 'Meet attempts / GL', '大会試技／GL')}</Button>}</>}>
+--- a/apps/web/src/components/SetLogger.css
++++ b/apps/web/src/components/SetLogger.css
+@@ -218,3 +218,19 @@
+ @container set-log (inline-size < 54rem) {
+  .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] tbody[data-next-set=true] tr:not(.set-detail-row) { padding-inline: 0; }
+ }
++
++/* Intrinsic field widths respond to enlarged text even when the viewport is unchanged. */
++@container set-log (inline-size < 54rem) {
++ .app-shell .main-content .workout-editor .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] thead {display:none;}
++ .app-shell .main-content .workout-editor .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] tr:not(.set-detail-row) {
++  display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;padding-block:.5rem;
++ }
++ .app-shell .main-content .workout-editor .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] tr>:is(th,td) {grid-area:auto;}
++ .app-shell .main-content .workout-editor .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] :is(.metric-cell,.set-effort-cell) {flex:1 1 min-content;min-inline-size:min-content;}
++ .app-shell .main-content .workout-editor .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] :is(.metric-label,.inline-set-label) {display:block;white-space:normal;line-height:1.35;overflow-wrap:normal;}
++ .app-shell .main-content .workout-editor .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] .metric-cell input {min-inline-size:calc(4ch + .5em);}
++ .app-shell .main-content .workout-editor .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] .metric-reps input {min-inline-size:calc(2ch + .5em);}
++ .app-shell .main-content .workout-editor .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] .set-effort-controls select {min-inline-size:calc(3ch + .5em);}
++ .app-shell .main-content .workout-editor .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] :is(.set-number,.row-options) {flex:0 0 44px;min-inline-size:44px;}
++ .app-shell .main-content .workout-editor .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] .set-number {align-self:flex-end;}
++}
+--- a/apps/web/src/components/TodayOverview.tsx
++++ b/apps/web/src/components/TodayOverview.tsx
+@@ -53,8 +53,7 @@
+     const selected=overviewMetrics(owned,ctx.user.id),plan=plans[0],remainingPlans=workout?plans:plans.slice(1);
+     const workoutSets=React.useMemo(()=>workout?owned.filter(r=>r.kind==='sets'&&r.data.sessionId===workout.id):[],[owned,workout?.id]);
+     const loggedSets=workoutSets.filter(r=>r.data.status!=='planned').length;
+-    const workoutPlan=workout&&owned.find(row=>row.kind==='plan_versions'&&row.id===workout.data.planVersionId);
+-    const plannedSets=workoutPlan?.data.targets?.reduce((count:number,target:any)=>count+Number(target.setCount||0),0)??0;
++    const plannedSets=workoutSets.length;
+     const workoutPreview=React.useMemo(()=>{
+         if(!workout)return [];
+         const items=owned.filter(r=>r.kind==='blocks'&&r.data.sessionId===workout.id).sort((a,b)=>(a.data.position??0)-(b.data.position??0)).map(block=>{
+@@ -143,7 +142,7 @@
+     if (firstDay) return <div className="today-overview atlas-today is-first-day" data-atlas-view="workbench">{heading(null)}<FirstDaySetup ctx={ctx}>{quickActions}</FirstDaySetup></div>;
+     return <div className="today-overview atlas-today" data-atlas-view="workbench"><OverviewBlocks ctx={ctx} heading={heading} settings={settings} hero={healthHero} dayLogFirst composition="workbench">
+         <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={completed?12:6}>{!workout&&!plan?<Button kind="primary" className="today-start-training" onClick={()=>void start(plan)}><Icon name="train" size={20}/>{c('開始訓練','Start workout','トレーニングを開始')}<Icon name="plus" size={18}/></Button>:<section className={'today-workout'+(completed?' is-recorded':!active&&!plan?' is-unplanned':'')} data-overview-workout data-compact={workoutName.length<=48&&!workoutPreview.length||undefined}>
+-            <div className="today-workout-heading"><div className="today-workout-identity"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):completed?c('已完成','Completed','完了'):c('今日課表','Today’s plan','今日のプラン')}</span></div>{!completed&&active&&<div className="today-workout-progress"><span className="today-recorded-count"><strong>{loggedSets}</strong><span>{c('組已記錄',loggedSets===1?'set recorded':'sets recorded','セット記録済み')}</span></span>{plannedSets>0&&<span className="today-planned-count">{c('課表','Plan','プラン')} · {plannedSets} {c('組',plannedSets===1?'set':'sets','セット')}</span>}</div>}{!completed&&<a href={workout?'#/train?session='+encodeURIComponent(workout.id):'#/plans?view=schedule&date='+date} aria-label={workout?c('查看訓練','View workout','トレーニングを見る'):c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a>}</div>
++            <div className="today-workout-heading"><div className="today-workout-identity"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):completed?c('已完成','Completed','完了'):c('今日課表','Today’s plan','今日のプラン')}</span></div>{!completed&&active&&<div className="today-workout-progress"><span className="today-recorded-count"><strong>{loggedSets}</strong><span>{c('組已記錄',loggedSets===1?'set recorded':'sets recorded','セット記録済み')}</span></span>{plannedSets>0&&<span className="today-planned-count">{c('共','Total','合計')} · {plannedSets} {c('組',plannedSets===1?'set':'sets','セット')}</span>}</div>}{!completed&&<a href={workout?'#/train?session='+encodeURIComponent(workout.id):'#/plans?view=schedule&date='+date} aria-label={workout?c('查看訓練','View workout','トレーニングを見る'):c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a>}</div>
+             <div className="today-workout-main"><div className="today-workout-content">{completed||workoutName.length>48?<details className="today-workout-name"><summary aria-label={c('完整訓練名稱','Full workout name','トレーニング名の全文')+': '+workoutName}><h2>{workoutName}</h2></summary></details>:<h2><a href={workout?'#/train?session='+encodeURIComponent(workout.id):'#/plans?view=schedule&date='+date}>{workoutName}</a></h2>}</div><div className="today-workout-actions">{completed?<><Button kind="primary" onClick={()=>void start(plan)}><Icon name="plus" size={18}/>{c('新增訓練','New workout','新しい記録')}</Button><Button kind="text" aria-label={c('查看訓練','View workout','トレーニングを見る')} onClick={()=>ctx.goto('/train?session='+encodeURIComponent(recorded.id))}>{c('查看','View','表示')}</Button></>:<Button kind="primary" onClick={()=>void start(plan)}><Icon name="train" size={19}/>{active?c('繼續訓練','Continue workout','トレーニングを続ける'):c('開始訓練','Start workout','トレーニングを開始')}</Button>}</div></div>
+             <div className="today-workout-footer">{inlinePlan&&<a className="today-workout-context" href={'#/train?session='+encodeURIComponent(active!.id)}>{recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>}{!completed&&!inlinePlan&&(!active||active.data.date===date)&&<div className="today-workout-advice" data-overview-recovery-choice={workoutAdvice.suggestedChoice}><a href={active?'#/train?session='+encodeURIComponent(active.id):'#/body/recovery?date='+date}>{!active&&!plan&&workoutAdvice.suggestedChoice==='plan'?c('依原定強度訓練','Train at intended intensity','予定の強度でトレーニング'):recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>{active?.data.recoveryDecision&&<p>{c('已選擇：','Selected: ','選択：')}{recoveryChoiceLabel(active.data.recoveryDecision.choice)}</p>}</div>}{workoutPreview.length>0&&<details className="today-recorded-sets"><summary><span>{workoutPreview.length} {c('個動作',workoutPreview.length===1?'exercise':'exercises','種目')}</span></summary><ul className="today-workout-preview">{workoutPreview.map(item=><li key={item.id}><strong>{item.name}</strong><small className="today-exercise-count">{c(item.recorded+' 組已記錄',item.recorded+(item.recorded===1?' set recorded':' sets recorded'),item.recorded+' セット記録済み')}</small><span>{item.weight&&item.reps!=null?<>{number(item.weight.value)} <small>{item.weight.unit}{item.weightContext?' · '+item.weightContext:''}</small> × {item.reps}</>:<>{item.sets} {c('組',item.sets===1?'set':'sets','セット')}</>}</span></li>)}</ul></details>}</div>
+             {remainingPlans.length>0&&<nav className="today-plan-list">{remainingPlans.map(item=><button key={item.entry.id} onClick={()=>active?ctx.goto('/plans?view=schedule&date='+date):void start(item)}>{item.sourcePlan?.data.name||item.plan.data.name}<Icon name="arrow" size={16}/></button>)}</nav>}
+--- a/apps/web/src/components/MediaAttachments.tsx
++++ b/apps/web/src/components/MediaAttachments.tsx
+@@ -75,7 +75,7 @@
+         const check = () => { void verifyAsset(preview.asset).catch(() => { if (current(version)) { setPreview(null); void refreshRows().catch(() => {}); } }); };
+         const timer = window.setInterval(check, 2000); return () => window.clearInterval(timer);
+     }, [preview?.asset.id, ctx.repo]);
+-    const show = async (asset: RecordRow) => {
++    const show = async (asset: RecordRow, download = false) => {
+         const version = generation.current;
+         try {
+             const verified = await verifyAsset(asset), blob = await localMediaBlob(ctx, verified);
+@@ -83,7 +83,13 @@
+             const url = blob ? URL.createObjectURL(blob) : (await ctx.api.request(`/v1/media/${asset.id}/playback`)).url;
+             if (!current(version)) { if (blob) URL.revokeObjectURL(url); return; }
+             setError('');
+-            setPreview({ asset: verified, url: blob ? url : ctx.api.base + url });
++            const address = blob ? url : ctx.api.base + url;
++            if (download) {
++                const link = document.createElement('a');
++                link.href = address; link.download = verified.data.name;
++                document.body.append(link); link.click(); link.remove();
++                if (blob) window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
++            } else setPreview({ asset: verified, url: address });
+         } catch (failure: any) { if (current(version)) setError(failure.message); }
+     };
+     const annotate = (asset: RecordRow) => {
+@@ -141,7 +147,7 @@
+                 <span className="media-thumbnail" aria-hidden="true">{details[asset.id]?.thumbnail ? <img loading="lazy" decoding="async" width="56" height="44" src={details[asset.id].thumbnail} alt=""/> : <Icon name={asset.data.mediaType === 'video' ? 'train' : 'journal'} size={22}/>}</span>
+                 <span className="media-file"><strong>{asset.data.name}</strong><small>{fileSize(asset.data.byteLength)}{details[asset.id]?.status && ['saving', 'queued', 'uploading', 'failed'].includes(details[asset.id].status!) ? ' · ' + t(({ saving: '保存中', queued: '待同步', uploading: '同步中', failed: '同步失敗' } as Record<string, string>)[details[asset.id].status!]) : ''}</small></span>
+             </button>
+-            <div className="media-actions">{!draftOnly && target && <Button kind="text icon small" aria-label={t('附件註解') + ' ' + asset.data.name} title={t('附件註解')} onClick={() => annotate(asset)}><Icon name="edit" size={17}/></Button>}<Button kind="text icon small" aria-label={t('移除附件') + ' ' + asset.data.name} title={t('移除附件')} onClick={() => void detach(asset)}><Icon name="close" size={17}/></Button></div>
++            <div className="media-actions"><Button kind="text icon small" aria-label={c('下載原始附件 ', 'Download original ', '元の添付ファイルをダウンロード ') + asset.data.name} title={c('下載原始附件', 'Download original', '元のファイルをダウンロード')} onClick={() => void show(asset, true)}><Icon name="download" size={18}/></Button>{!draftOnly && target && <Button kind="text icon small" aria-label={t('附件註解') + ' ' + asset.data.name} title={t('附件註解')} onClick={() => annotate(asset)}><Icon name="edit" size={17}/></Button>}<Button kind="text icon small" aria-label={t('移除附件') + ' ' + asset.data.name} title={t('移除附件')} onClick={() => void detach(asset)}><Icon name="close" size={17}/></Button></div>
+             {links.find(row => row.data.mediaId === asset.id)?.data.note && <p className="media-note">{links.find(row => row.data.mediaId === asset.id)!.data.note}</p>}
+             {asset.data.mediaType === 'video' && <><Button kind="text small" onClick={() => ctx.modal(c('剪輯影片', 'Edit video', '動画を編集'), <React.Suspense fallback={<p role="status">{c('載入中…', 'Loading…', '読み込み中…')}</p>}><VideoEditor ctx={ctx} asset={asset} target={draftOnly ? undefined : target} onAdded={created => onAdded?.([created])} onClose={ctx.close}/></React.Suspense>)}>{c('剪輯', 'Edit', '編集')}</Button><Button kind="text small" onClick={() => void saveVideoLocally(ctx, asset).catch(reason => setError(reason.message))}>{c('另存影片', 'Save video', '動画を保存')}</Button><Button kind="text small" onClick={() => { ctx.close(); ctx.ask({ videoIds: [asset.id] }, c('分析這組動作，回看關鍵片段，檢查離胸、抬臀或膝髖啟動順序。', 'Analyze this set. Review key moments for the bar leaving the chest, hip lift, and the timing of knee and hip movement.', 'このセットの重要な場面を見返し、胸からの挙上、臀部の浮き、膝と股関節の動き出す順序を分析してください。')); }}>{c('分析動作', 'Analyze movement', '動作を分析')}</Button></>}
+         </div>)}
+--- a/apps/web/src/components/AtlasVisual.css
++++ b/apps/web/src/components/AtlasVisual.css
+@@ -395,3 +395,32 @@
+  .app-shell .main-content .workout-editor .routine-block:not(.is-recorded-block)>header {grid-template-columns:44px minmax(0,1fr) 44px;}
+  .app-shell .main-content .workout-editor .workout-exercise-menu {min-inline-size:0;inline-size:min(230px,calc(100vw - 54px));}
+ }
++
++/* Workout context and actions share the existing bar and wrap at their intrinsic widths. */
++.app-shell .main-content .workout-editor:has(>.workout-command-bar)>.workout-command-bar {
++  flex-wrap:wrap; gap:4px 8px; justify-content:flex-start;
++}
++.app-shell .main-content .workout-editor:has(>.workout-command-bar)>.workout-command-bar>.session-date-summary {
++  flex:1 0 max-content; min-inline-size:0; max-inline-size:100%;
++}
++.app-shell .main-content .workout-editor .session-date-summary .session-set-progress,
++.app-shell .main-content .workout-editor .session-date-summary .training-date-compact {white-space:normal;overflow-wrap:normal;}
++.app-shell .main-content .workout-editor .workout-command-bar>.session-context {flex:0 0 auto;gap:4px;}
++.app-shell .main-content .workout-editor .workout-media-inventory {display:inline-flex;gap:4px;min-block-size:44px;min-inline-size:44px;padding-inline:6px;white-space:nowrap;color:var(--accent);}
++.app-shell .main-content .workout-editor .workout-media-inventory>svg {flex:none;}
++@media(max-width:760px) {
++ .app-shell .main-content .workout-editor:has(>.workout-command-bar)>.workout-command-bar {position:static;gap:4px;}
++ .app-shell .main-content .workout-editor .compact-session-top h1 {display:block;overflow:visible;-webkit-line-clamp:unset;}
++ .app-shell .main-content .workout-editor .session-title-toggle {display:none;}
++ .app-shell .main-content .workout-editor:has(>.workout-command-bar)>.workout-command-bar>.session-date-summary {flex-basis:max-content;}
++}
++
++@media(max-width:760px) {
++ .app-shell .main-content .workout-editor .routine-block:not(.is-recorded-block) .block-context {grid-column:1/-1;grid-row:2;gap:2px 12px;}
++ .app-shell .main-content .workout-editor .routine-block:not(.is-recorded-block) .exercise-thumbnail {grid-row:1;}
++ .app-shell .main-content .workout-editor .routine-block:not(.is-recorded-block)>header>.workout-exercise-actions {grid-row:1;}
++}
++
++@media(max-width:280px) {
++ .app-shell .main-content .workout-editor .session-finish {padding-inline:8px;}
++}
+--- a/apps/web/src/components/TrainingMediaButton.tsx
++++ b/apps/web/src/components/TrainingMediaButton.tsx
+@@ -6,9 +6,18 @@
+ import { mediaSelection, trainingAttachmentTargets } from '../lib/media-selection.ts';
+ import { mergeScopeRows, readScopedRows, readScopedTrainingMedia } from '../lib/scoped-records.ts';
+ import { t } from '../lib/i18n.ts';
+-import { Button } from './ui.tsx';
++import { Button, Icon } from './ui.tsx';
+ 
+ const Attachments = React.lazy(() => import('./MediaAttachments.tsx').then(module => ({ default: module.MediaAttachments })));
++
++async function workoutMediaRows(ctx: UIContext, session: RecordRow) {
++    const workouts = ctx.repo.readScopedView
++        ? await readScopedRows(ctx, [{ kinds: ['sessions'], ids: [session.id], includeSessionChildren: true }])
++        : (await Promise.all(['sessions', 'blocks', 'sets'].map(kind => ctx.repo.list(kind as RecordRow['kind'])))).flat();
++    const media = ctx.repo.readScopedView ? await readScopedTrainingMedia(ctx, workouts)
++        : (await Promise.all([ctx.repo.list('media_links'), ctx.repo.list('media_assets')])).flat();
++    return mergeScopeRows(workouts, media);
++}
+ 
+ function WorkoutAttachments({ ctx, session }: { ctx: UIContext; session: RecordRow }) {
+     const [rows, setRows] = React.useState(ctx.rows), [loading, setLoading] = React.useState(true), [error, setError] = React.useState('');
+@@ -17,12 +26,8 @@
+         let active = true;
+         const refresh = async () => {
+             try {
+-                const workouts = ctx.repo.readScopedView
+-                    ? await readScopedRows(ctx, [{ kinds: ['sessions'], ids: [session.id], includeSessionChildren: true }])
+-                    : (await Promise.all(['sessions', 'blocks', 'sets'].map(kind => ctx.repo.list(kind as RecordRow['kind'])))).flat();
+-                const media = ctx.repo.readScopedView ? await readScopedTrainingMedia(ctx, workouts)
+-                    : (await Promise.all([ctx.repo.list('media_links'), ctx.repo.list('media_assets')])).flat();
+-                if (active) { setRows(mergeScopeRows(workouts, media)); setError(''); setLoading(false); }
++                const next = await workoutMediaRows(ctx, session);
++                if (active) { setRows(next); setError(''); setLoading(false); }
+             } catch (reason: any) { if (active) { setError(reason.message); setLoading(false); } }
+         };
+         void refresh();
+@@ -42,12 +47,25 @@
+     })}</div>;
+ }
+ 
+-export function TrainingMediaButton({ ctx, target, disabled = false, label, accessibleLabel }: { ctx: UIContext; target?: RecordRow; disabled?: boolean; label?: string; accessibleLabel?: string }) {
++export function TrainingMediaButton({ ctx, target, disabled = false, label, accessibleLabel, compact = false }: { ctx: UIContext; target?: RecordRow; disabled?: boolean; label?: string; accessibleLabel?: string; compact?: boolean }) {
++    const [inventory, setInventory] = React.useState<RecordRow[]>([]);
++    React.useEffect(() => {
++        if (!compact || target?.kind !== 'sessions') return;
++        let active = true;
++        const refresh = () => void workoutMediaRows(ctx, target).then(rows => { if (active) setInventory(rows); });
++        refresh();
++        const unsubscribe = ctx.repo.onDirty?.(refresh);
++        return () => { active = false; unsubscribe?.(); };
++    }, [compact, ctx.repo, ctx.user.id, ctx.privacyGeneration, target?.id]);
++    const attachmentCount = target ? new Set(trainingAttachmentTargets(inventory, ctx.user.id, target)
++        .flatMap(item => mediaSelection(inventory, ctx.user.id, { target: item }).assets.map(asset => asset.id))).size : 0;
+     const eligible = !!target && target.userId === ctx.user.id && !target.deletedAt && ['sessions', 'blocks', 'sets'].includes(target.kind);
+     const title = target?.kind === 'sessions' ? c('訓練場次附件', 'Workout attachments', 'トレーニングの添付ファイル') : target?.kind === 'blocks' ? c('動作附件', 'Exercise attachments', '種目の添付ファイル') : c('組次附件', 'Set attachments', 'セットの添付ファイル');
+     const caption = label || (target?.kind === 'sessions' ? c('場次圖片與影片', 'Workout images and videos', 'トレーニングの写真・動画') : target?.kind === 'blocks' ? c('動作圖片與影片', 'Exercise images and videos', '種目の写真・動画') : c('本組圖片與影片', 'Set images and videos', 'このセットの写真・動画'));
+-    return <Button kind="text small training-media-button" disabled={disabled || !eligible} aria-label={accessibleLabel || caption} title={eligible ? caption : c('儲存訓練後可加入本組附件', 'Save the workout to attach media to this set', 'トレーニングを保存すると、このセットに添付できます')} onClick={() => {
++    if (compact && !attachmentCount) return null;
++    const inventoryLabel = title + ' · ' + attachmentCount;
++    return <Button kind={'text small training-media-button' + (compact ? ' workout-media-inventory' : '')} disabled={disabled || !eligible} aria-label={compact ? inventoryLabel : accessibleLabel || caption} title={eligible ? compact ? inventoryLabel : caption : c('儲存訓練後可加入本組附件', 'Save the workout to attach media to this set', 'トレーニングを保存すると、このセットに添付できます')} onClick={() => {
+         if (!eligible) return;
+         ctx.modal(title, <React.Suspense fallback={<p role="status">{t('載入中…')}</p>}>{target!.kind === 'sessions' ? <WorkoutAttachments ctx={ctx} session={target!}/> : <Attachments ctx={ctx} target={{ kind: target!.kind, id: target!.id }} purpose="training" capture/>}</React.Suspense>);
+-    }}>{caption}</Button>;
++    }}>{compact ? <><Icon name="camera" size={18}/><span>{attachmentCount}</span></> : caption}</Button>;
+ }
+--- a/apps/web/src/styles/shell.css
++++ b/apps/web/src/styles/shell.css
+@@ -178,3 +178,18 @@
+  .mobile-nav {display:flex;overflow-x:auto;justify-content:space-between;overscroll-behavior-inline:contain;scrollbar-width:thin}
+  .mobile-nav a,.mobile-nav .mobile-more {flex:1 0 auto;min-inline-size:3.25em;white-space:nowrap;overflow-wrap:normal}
+ }
++
++@media(max-width:760px) {
++ .mobile-nav {gap:4px 8px;padding-inline:8px;flex-wrap:wrap;overflow:visible;}
++ .mobile-nav a,.mobile-nav .mobile-more {flex:1 0 max-content;min-inline-size:44px;padding-inline:4px;}
++ .mobile-nav span {display:block;max-inline-size:none;white-space:nowrap;}
++}
++
++@media(max-width:760px) { .app-shell:has(.mobile-nav) .main-content {padding-block-end:calc(9rem + env(safe-area-inset-bottom));} }
++
++@media(max-width:280px) {
++ .mobile-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 4px;padding-inline:4px;}
++ .mobile-nav a,.mobile-nav .mobile-more {min-inline-size:44px;padding-inline:0;}
++ .main-content:has(.workout-editor) {padding-inline:.5rem;}
++ .topbar {min-block-size:44px;}
++}

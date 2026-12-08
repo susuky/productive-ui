@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Exercise the Pages package against small, independent publication fixtures."""
+from pathlib import Path
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+
+builder = Path(__file__).with_name("build-pages.py")
+checks = []
+with tempfile.TemporaryDirectory(prefix="productive-ui-pages318-") as directory:
+    root = Path(directory)
+    docs = root / "docs"
+    def put(name, content):
+        p = root / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(content if isinstance(content, bytes) else content.encode())
+        return p
+    put("scripts/build-pages.py", builder.read_bytes())
+    put("docs/sitemap.xml", '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://susuky.github.io/productive-ui/</loc></url></urlset>')
+    put("docs/index.html", '<!doctype html><html><head><title>Public</title></head><body>Public</body></html>')
+    data = "data:image/png;base64,cGhvdG8ucG5n"
+    html = """<!doctype html><html><head><meta name="robots" content="index">
+<link rel="stylesheet" href="../../assets/proof.css"></head><body>
+<img id="image" src="shots/desktop.png?v=1&amp;mode=full#open"
+ srcset="shots/desktop.png 1x, shots/mobile.jpg 2x">
+<picture><source srcset="shots/mobile.jpg,shots/portrait.webp 2x"></picture>
+<img data-original="shots/portrait.webp" data-src="shots/mobile.jpg">
+<video poster="shots/portrait.webp"></video><object data="exports/native.json"></object>
+<a href="../../../evidence/sample/">Evidence directory</a>
+<a href="exports/native.json" download>Original native data</a>
+<a href="/productive-ui/reviews/proof/archive.zip?download=1#file">Archive</a>
+<img src="DATA_VALUE"><img srcset="DATA_VALUE 1x, shots/mobile.jpg 2x">
+<div style="background-image:url(shots/css-inline.png)"></div>
+<img id="dynamic"><script>document.querySelector('#dynamic').src='shots/dynamic.png';
+const evidence='../../../evidence/sample/';</script>
+<script type="application/json">{"body":"shots/desktop.png","image":"DATA_VALUE"}</script>
+</body></html>""".replace("DATA_VALUE", data)
+    put("docs/reviews/proof/index.html", html)
+    for name in ("desktop.png", "mobile.jpg", "portrait.webp", "css-inline.png", "css-file.png", "dynamic.png"):
+        put("docs/reviews/proof/shots/" + name, b"original image bytes:" + name.encode())
+    put("docs/assets/proof.css", "main{background:url(../reviews/proof/shots/css-file.png)}")
+    native = json.dumps({"longBody": "長文原稿\n" * 180000, "filename": "shots/desktop.png", "media": data}, ensure_ascii=False)
+    put("docs/reviews/proof/exports/native.json", native)
+    put("docs/reviews/proof/exports/events.jsonl", "original event\n" * 100000)
+    put("docs/reviews/proof/archive.zip", b"original archive")
+    controller = "import fs from 'node:fs'; const shots=['shots/desktop.png','shots/mobile.jpg'];"
+    put("docs/reviews/proof/controller.mjs", controller)
+    put("docs/reviews/proof/record.json", json.dumps({"longBody": "Do not alter shots/desktop.png", "image": data}))
+    markdown = '![Desktop](shots/desktop.png "Full original")\n[Native](exports/native.json)\n[wide]: shots/portrait.webp "Original"\n<img src="shots/mobile.jpg">\n' + chr(96)*3 + '\n![Code](shots/desktop.png)\n' + chr(96)*3 + '\n'
+    put("docs/reviews/proof/README.md", markdown)
+    put("docs/demo/index.html", '<script type="module" src="../assets/main.mjs"></script>')
+    put("docs/assets/main.mjs", "import './module.mjs'; fetch('../reviews/proof/runtime/input.json');")
+    put("docs/assets/module.mjs", "export const photo='../reviews/proof/runtime/module.png';")
+    put("docs/reviews/proof/runtime/input.json", json.dumps({"long": "x" * 1100000, "photo": "data-photo.png"}))
+    put("docs/reviews/proof/runtime/data-photo.png", b"runtime JSON photo")
+    put("docs/reviews/proof/runtime/module.png", b"module photo")
+    put("docs/reviews/proof/source/app/photo.png", b"sealed source photo")
+    put("docs/reviews/proof/candidate/index.html", '<script src="app.js"></script>')
+    put("docs/reviews/proof/candidate/app.js", "document.body.dataset.ready='yes';")
+    put("docs/reviews/proof/candidate/generated-name.png", b"dynamic application photo")
+    put("evidence/sample/original.png", b"external evidence image")
+    out = root / "published"
+    process = subprocess.run([sys.executable, str(root / "scripts/build-pages.py"), "--destination", str(out), "--revision", "fixture-revision-318"], text=True, capture_output=True)
+    assert process.returncode == 0, process.stderr
+    report = json.loads(process.stdout)
+    result = (out / "reviews/proof/index.html").read_text()
+    raw = "https://raw.githubusercontent.com/susuky/productive-ui/fixture-revision-318/"
+    assert raw + "docs/reviews/proof/shots/desktop.png?v=1&amp;mode=full#open" in result
+    for name in ("desktop.png", "mobile.jpg", "portrait.webp"):
+        assert not (out / ("reviews/proof/shots/" + name)).exists(), name
+        assert raw + "docs/reviews/proof/shots/" + name in result, name
+    assert 'srcset="' + raw + 'docs/reviews/proof/shots/mobile.jpg,' + raw + 'docs/reviews/proof/shots/portrait.webp 2x"' in result
+    checks.append("HTML src, href, srcset (including adjacent candidates), data attrs, poster and object downloads use exact revision URLs")
+    assert data in result and '"body":"shots/desktop.png"' in result
+    assert (out / "reviews/proof/record.json").read_bytes() == (docs / "reviews/proof/record.json").read_bytes()
+    assert (out / "reviews/proof/controller.mjs").read_text() == controller
+    checks.append("base64, native record content, application/json and Node controllers stay verbatim; Node filenames do not protect screenshots")
+    md = (out / "reviews/proof/README.md").read_text()
+    assert raw + "docs/reviews/proof/shots/desktop.png" in md
+    assert '[wide]: ' + raw + "docs/reviews/proof/shots/portrait.webp" in md
+    assert '![Code](shots/desktop.png)' in md
+    checks.append("Markdown links, images, reference destinations and embedded HTML rewrite while fenced code stays unchanged")
+    assert not (out / "reviews/proof/exports/native.json").exists()
+    assert not (out / "reviews/proof/exports/events.jsonl").exists()
+    assert not (out / "reviews/proof/archive.zip").exists()
+    assert (docs / "reviews/proof/exports/native.json").read_text() == native
+    assert raw + "docs/reviews/proof/archive.zip?download=1#file" in result
+    checks.append("large native JSON/JSONL and ZIP stay in original source; download query and fragment survive")
+    for name in ("shots/css-inline.png", "shots/css-file.png", "shots/dynamic.png", "runtime/input.json", "runtime/data-photo.png", "runtime/module.png", "source/app/photo.png", "candidate/generated-name.png"):
+        assert (out / ("reviews/proof/" + name)).read_bytes() == (docs / ("reviews/proof/" + name)).read_bytes(), name
+    checks.append("CSS, inline scripts, browser module imports, fetched JSON references and application subtrees retain required local assets")
+    assert "const evidence='" + raw + "evidence/sample/'" in result
+    assert 'href="https://github.com/susuky/productive-ui/tree/fixture-revision-318/evidence/sample/"' in result
+    checks.append("directory navigation uses a GitHub tree URL; dynamic comparison prefix retains exact revision raw URL")
+    assert 'content="noindex,follow"' in result and 'content="index"' not in result
+    assert "noindex" not in (out / "index.html").read_text()
+    checks.append("existing sitemap/indexing policy preserved")
+    actual = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
+    assert actual == report["publishedBytes"]
+    checks.append("reported publishedBytes equals actual emitted files")
+    print(json.dumps({"passed": len(checks), "checks": checks, "fixturePublishedBytes": actual, "fixtureArchivedFiles": report["archiveFilesKeptInRepository"]}, indent=2))

@@ -1,0 +1,1 @@
+const p=r.pages[r.active];await p.evaluate(r.textTools.restoreText);await r.snapshot(p,'second-build-last-owned-state');await r.stopBrowser(r.active);await r.stopBackend('candidate-second');return {closed:true};

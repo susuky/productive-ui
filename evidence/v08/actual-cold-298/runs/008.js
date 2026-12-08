@@ -1,0 +1,1 @@
+const p=r.pages.main;await p.getByRole('button',{name:'確認還原或接續',exact:true}).click();await p.waitForTimeout(1200);const importState=await p.locator('body').innerText();await p.getByRole('link',{name:/^(今日|Today)$/,exact:true}).click();await p.getByRole('heading',{name:/^(Today|今日)$/}).waitFor();return {importState,today:r.slim(await r.snapshot(p,'atlas-first1440'))};

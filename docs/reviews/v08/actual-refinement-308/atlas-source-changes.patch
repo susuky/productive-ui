@@ -1,0 +1,422 @@
+--- a/apps/web/src/components/BackupBundles.tsx
++++ b/apps/web/src/components/BackupBundles.tsx
+@@ -1,23 +1,31 @@
+ import * as React from 'react';
+ import { id } from '../../../../packages/domain/types.ts';
+-import { stableId } from '../../../../packages/domain/stable-id.ts';
+-import { readBackupFileHeader, readBackupFileChunks, validateBackupPolicy, type BackupManifest, type BackupPolicy } from '../../../../packages/domain/backup-manifest.ts';
++import { readBackupFileHeader, validateBackupPolicy, type BackupPolicy } from '../../../../packages/domain/backup-manifest.ts';
+ import type { UIContext } from '../lib/context.ts';
+ import { Button } from './ui.tsx';
+ import { nativeBridge } from '../lib/api.ts';
+ import { uploadPendingMedia } from '../lib/media.ts';
+-import { createOfflineBackup, downloadLocalBackup, restoreOfflineBackup, restoreBackupDrafts } from '../lib/offline-backup.ts';
++import { createOfflineBackup, downloadLocalBackup } from '../lib/offline-backup.ts';
+ import { dateTime, fileSize } from '../lib/preferences.ts';
+ import { t } from '../lib/i18n.ts';
+ import { coachText as c } from '../lib/coach-copy.ts';
+ import { backupContentsMessage, backupDownloadMessage, backupRestoreMessage } from '../lib/backup-copy.ts';
++import { readBundleRestore, restoreBundle, type RestoreSelection, type BundleRestoreState } from '../lib/backup-restore.ts';
+ import './BackupBundles.css';
+ 
+-const base64 = (bytes: Uint8Array) => { let value = ''; for (let i = 0; i < bytes.length; i += 16384) value += String.fromCharCode(...bytes.subarray(i, i + 16384)); return btoa(value); };
+ const statusLabel = (status: string) => ({ ready: '可下載', completed: '已完成', queued: '等待執行', running: '處理中', failed: '未完成，可重試', cancelled: '已取消', expired: '已過期', uploading: '正在上傳' }[status] || status);
+ const networkFailure = /Failed to fetch|NetworkError|fetch failed|Load failed/i;
+-type RestoreSelection = { file: File; manifest: BackupManifest; offset: number };
+ type BackupItem = { id: string; status: string; createdAt: string; error?: string; summary?: { mediaCount: number; recordCount: number; mode: string; totalBytes: number; newBytes: number } };
++
++const restorePhase = (phase: BundleRestoreState['phase']) => ({
++    reading: c('正在讀取備份', 'Reading backup', 'バックアップを読み込み中'),
++    uploading: c('正在傳送備份', 'Transferring backup', 'バックアップを転送中'),
++    records: c('正在還原紀錄', 'Restoring records', '記録を復元中'),
++    media: c('正在儲存原始附件', 'Saving original attachments', '元の添付ファイルを保存中'),
++    drafts: c('正在還原未完成草稿', 'Restoring unfinished drafts', '未完成の下書きを復元中'),
++    finishing: c('正在完成還原', 'Finishing restore', '復元を完了中'),
++    completed: c('還原已完成', 'Restore complete', '復元が完了しました'),
++}[phase]);
+ 
+ /** File-system-backed downloads keep videos out of JavaScript's heap. */
+ async function downloadBundle(ctx: UIContext, backup: BackupItem, current: () => boolean, signal: AbortSignal, progress: (n: number) => void) {
+@@ -45,12 +53,17 @@
+ }
+ 
+ export function BackupBundles({ ctx }: { ctx: UIContext }) {
+-    const [backups, setBackups] = React.useState<BackupItem[]>([]), [policy, setPolicy] = React.useState<BackupPolicy | null>(null), [selection, setSelection] = React.useState<RestoreSelection | null>(null), [restoreState, setRestoreState] = React.useState<any>(null), [busy, setBusy] = React.useState(''), [error, setError] = React.useState(''), [loadError, setLoadError] = React.useState(''), [notice, setNotice] = React.useState(''), [progress, setProgress] = React.useState(0);
++    const [backups, setBackups] = React.useState<BackupItem[]>([]), [policy, setPolicy] = React.useState<BackupPolicy | null>(null), [selection, setSelection] = React.useState<RestoreSelection | null>(null), [restoreState, setRestoreState] = React.useState<BundleRestoreState | null>(null), [busy, setBusy] = React.useState(''), [error, setError] = React.useState(''), [loadError, setLoadError] = React.useState(''), [notice, setNotice] = React.useState(''), [progress, setProgress] = React.useState(0);
+     const live = React.useRef(ctx), mounted = React.useRef(false), pending = React.useRef(false), controller = React.useRef<AbortController>(); live.current = ctx;
+     const capture = () => { const owner = ctx; return () => mounted.current && live.current.repo === owner.repo && live.current.user.id === owner.user.id && live.current.privacyGeneration === owner.privacyGeneration && owner.api.accountId === owner.user.id; };
+     const load = async (current: () => boolean) => { const response = await ctx.api.request('/v1/backups'); if (current()) { setBackups(response.backups || []); setLoadError(message => networkFailure.test(message) ? '' : message); } };
+     const queuedBackup = backups.some(backup => ['queued', 'running'].includes(backup.status));
+     React.useEffect(() => { mounted.current = true; return () => { mounted.current = false; controller.current?.abort(); }; }, [ctx.repo, ctx.user.id, ctx.privacyGeneration]);
++    React.useEffect(() => {
++        const current = capture();
++        void readBundleRestore(ctx, true).then(state => { if (current() && !pending.current) setRestoreState(state); }).catch(failure => { if (current()) setLoadError(failure.message); });
++    }, [ctx.repo, ctx.user.id, ctx.privacyGeneration]);
++
+     React.useEffect(() => { let timer: ReturnType<typeof setTimeout>, dead = false, failures = 0; const current = capture();
+         const poll = async () => { if (dead || !current()) return; try { if (navigator.onLine && document.visibilityState !== 'hidden') { await load(() => !dead && current()); failures = 0; } } catch (failure: any) { if (current()) setLoadError(failure.message); failures++; } if (!dead) timer = setTimeout(poll, Math.min(60000, (queuedBackup ? 1000 : 5000) * 2 ** Math.min(failures, 4)) + (queuedBackup ? 0 : Math.random() * 1000)); };
+         const loadPolicy = () => ctx.api.request('/v1/backups/settings').then(value => { if (current()) setPolicy(value); }).catch(failure => { if (current()) setLoadError(failure.message); });
+@@ -73,46 +86,50 @@
+         const key = 'backup-bundle-create', stored = await ctx.repo.meta<any>(key), request = stored?.userId === ctx.user.id ? stored : { userId: ctx.user.id, requestId: id(), mode: policy?.mode || 'incremental' }; await ctx.repo.meta(key, request); if (!current()) return;
+         const response = await ctx.api.request('/v1/backups', 'POST', { requestId: request.requestId, mode: request.mode, reuseUnchanged: true }); if (!current()) return; if (!response.id) throw Error(t('備份要求尚未確認，請重試。')); await ctx.repo.meta(key, null); await load(current); if (current()) setNotice(response.reused && response.status === 'ready' ? t('備份已是最新。') : '');
+     });
+-    const choose = (file: File) => run('select', async current => { const header = await readBackupFileHeader(file); if (current()) { setSelection({ file, ...header }); setRestoreState(null); } });
++    const choose = (file: File) => run('select', async current => {
++        const header = await readBackupFileHeader(file);
++        if (current()) {
++            setSelection({ file, ...header });
++            setRestoreState(state => state?.backupId === header.manifest.id ? state : null);
++        }
++    });
+     const restore = () => run('restore', async (current, signal) => {
+         if (!selection) return;
+-        const restoreLocal = async () => {
+-            const restored = await restoreOfflineBackup(ctx, selection.file, current, signal, setProgress);
+-            await ctx.refresh();
+-            if (current()) { setRestoreState(restored); setSelection(null); }
+-        };
+-        if (!nativeBridge() && !navigator.onLine) { await restoreLocal(); return; }
+-        const requestId = stableId('backup-restore', JSON.stringify([ctx.user.id, selection.manifest.checksum])), path = '/v1/backups/restore/' + requestId;
+-        if ((await ctx.repo.pending()).length || (await ctx.repo.conflicts()).length) throw Error(t('請先處理本機待同步資料與衝突。')); if (!current()) return;
+-        let state;
+-        try {
+-            state = await ctx.api.request('/v1/backups/restore', 'POST', { requestId, manifest: selection.manifest }, { signal });
+-        } catch (failure: any) {
+-            // A local native file remains usable when the browser's online flag is stale.
+-            if (!nativeBridge() && !failure.status && networkFailure.test(failure.message)) { await restoreLocal(); return; }
+-            throw failure;
+-        }
+-        if (!current()) return; setRestoreState(state.status === 'completed' ? { ...state, status: 'running' } : state);
+-        const received = new Set<string>(state.status === 'failed' ? [] : state.received || []);
+-        for await (const chunk of readBackupFileChunks(selection.file, selection.manifest, selection.offset)) { if (!current() || signal.aborted) return; if (!received.has(chunk.sha256)) await ctx.api.request(`${path}/chunks/${chunk.sha256}`, 'PUT', { base64: base64(chunk.bytes) }, { signal }); if (current()) setProgress(chunk.completedBytes / selection.file.size); }
+-        if (!current()) return; state = await ctx.api.request(path + '/complete', 'POST', {}, { signal }); if (!current()) return; setRestoreState(state.status === 'completed' ? { ...state, status: 'running' } : state);
+-        while (['queued', 'running'].includes(state.status)) { await new Promise<void>(resolve => setTimeout(resolve, 1500)); if (!current() || signal.aborted) return; state = await ctx.api.request(path, 'GET', undefined, { signal }); if (current()) setRestoreState(state.status === 'completed' ? { ...state, status: 'running' } : state); }
+-        if (state.status !== 'completed') throw Error(state.error || t('還原尚未完成，重新選取同一檔案即可接續。'));
+-        await ctx.sync(); if (current()) {
+-            await restoreBackupDrafts(ctx, selection.file, current, signal);
+-            if (!current()) return;
+-            const recordCount = selection.manifest.recordCount, mediaCount = selection.manifest.entries.filter(entry => entry.type === 'media').length;
+-            setRestoreState({ ...state, recordCount, mediaCount, backupCreatedAt: selection.manifest.createdAt });
+-            setSelection(null);
+-        }
++        await restoreBundle(ctx, selection, current, signal, setRestoreState);
++        if (current()) setSelection(null);
+     });
+     const changePolicy = (patch: Partial<BackupPolicy>) => { if (policy) setPolicy({ ...policy, ...patch }); };
+     const displayedError = error || loadError;
+     return <section className="panel backup-bundles"><h2>{t('完整備份')}</h2>
+         <div className="button-row"><Button kind="primary" disabled={!!busy} onClick={create}>{t('建立備份')}</Button><Button disabled={!!busy || !navigator.onLine} onClick={() => run('refresh', async current => load(current))}>{t('更新備份清單')}</Button></div>
+-        {displayedError && <p role="alert" className="error-box">{networkFailure.test(displayedError) ? (navigator.onLine ? t('連接失敗，請重試。') : c('離線，連線後可使用備份。', 'Offline. Connect to use backups.', 'オフラインです。接続するとバックアップを利用できます。')) : t(displayedError)}</p>}{notice && <p role="status">{notice}</p>}{busy && <p role="status">{t('處理中')} {progress > 0 && `${Math.round(progress * 100)}%`}</p>}{busy && progress > 0 && <progress value={progress} max="1" aria-label={t('備份處理進度')}/>}
++        {displayedError && <p role="alert" className="error-box">{networkFailure.test(displayedError) ? (navigator.onLine ? t('連接失敗，請重試。') : c('離線，連線後可使用備份。', 'Offline. Connect to use backups.', 'オフラインです。接続するとバックアップを利用できます。')) : t(displayedError)}</p>}{notice && <p role="status">{notice}</p>}{busy && busy !== 'restore' && <p role="status">{t('處理中')} {progress > 0 && `${Math.round(progress * 100)}%`}</p>}{busy && busy !== 'restore' && progress > 0 && <progress value={progress} max="1" aria-label={t('備份處理進度')}/>}
+         <div className="backup-bundles-list">{backups.slice(0, 20).map(backup => <article key={backup.id}><div><strong>{dateTime(backup.createdAt)}</strong><span>{t(statusLabel(backup.status))}</span>{backup.summary && <small>{backupContentsMessage(backup.summary.recordCount, backup.summary.mediaCount)} · {fileSize(backup.summary.totalBytes)}</small>}{backup.error && <p className="error-box">{t(backup.error)}</p>}</div><div className="button-row">{backup.status === 'ready' && <Button disabled={!!busy} onClick={() => { void run('download', (current, signal) => downloadBundle(ctx, backup, current, signal, setProgress)); }}>{t('下載')}</Button>}{['queued', 'running'].includes(backup.status) && <Button disabled={!!busy} onClick={() => run('cancel', async current => { await ctx.api.request(`/v1/backups/${backup.id}/cancel`, 'POST', {}); if (current()) await load(current); })}>{t('取消備份')}</Button>}</div></article>)}</div>
+         {policy && <details><summary>{t('自動備份與保留策略')}</summary><form onSubmit={event => { event.preventDefault(); void run('settings', async current => { const saved = await ctx.api.request('/v1/backups/settings', 'PUT', validateBackupPolicy(policy)); if (current()) { setPolicy(saved); setNotice(t('備份排程已儲存。')); } }); }}><fieldset disabled={!!busy}><label className="backup-check"><input type="checkbox" checked={policy.enabled} onChange={event => changePolicy({ enabled: event.target.checked })}/>{t('啟用自動備份')}</label><div className="backup-grid"><label>{t('頻率')}<select aria-label={t('頻率')} value={policy.frequency} onChange={event => changePolicy({ frequency: event.target.value as 'daily' | 'weekly' })}><option value="daily">{t('每天')}</option><option value="weekly">{t('每週')}</option></select></label>{policy.frequency === 'weekly' && <label>{t('星期')}<select aria-label={t('星期')} value={policy.weekday} onChange={event => changePolicy({ weekday: Number(event.target.value) })}>{['星期日','星期一','星期二','星期三','星期四','星期五','星期六'].map((label, index) => <option key={index} value={index}>{t(label)}</option>)}</select></label>}<label>{t('時間')}<input type="time" required value={policy.localTime} onChange={event => changePolicy({ localTime: event.target.value })}/></label><label>{t('時區')}<input required value={policy.timezone} onChange={event => changePolicy({ timezone: event.target.value })}/></label><label>{t('備份模式')}<select aria-label={t('備份模式')} value={policy.mode} onChange={event => changePolicy({ mode: event.target.value as 'full' | 'incremental' })}><option value="incremental">{t('增量儲存')}</option><option value="full">{t('完整快照')}</option></select></label><label>{t('最多保留份數')}<input type="number" min="1" max="365" required value={policy.keepCount} onChange={event => changePolicy({ keepCount: Number(event.target.value) })}/></label><label>{t('保留天數')}<input type="number" min="1" max="3650" required value={policy.keepDays} onChange={event => changePolicy({ keepDays: Number(event.target.value) })}/></label></div><p className="small">{t('自動備份保存伺服器已同步資料；最新一份會保留，較舊備份依份數與天數清理。')}</p><Button type="submit" kind="primary">{t('儲存備份排程')}</Button></fieldset></form></details>}
+-        <details><summary>{t('從完整備份還原')}</summary><p>{t('選擇備份檔案並確認內容，還原到空白帳號。中斷後可選取相同檔案接續。')}</p><label className="field"><span>{t('選擇完整備份')}</span><input type="file" accept=".atlas,application/octet-stream" disabled={!!busy} onChange={event => { const file = event.target.files?.[0]; if (file) void choose(file); event.target.value = ''; }}/></label>{selection && <div><p>{selection.file.name} · {dateTime(selection.manifest.createdAt)} · {backupContentsMessage(selection.manifest.recordCount, selection.manifest.entries.filter(entry => entry.type === 'media').length)}</p><Button kind="primary" disabled={!!busy} onClick={restore}>{t('確認還原或接續')}</Button></div>}{restoreState && (restoreState.status === 'completed' && restoreState.recordCount != null ? <div className="backup-restore-result"><p role="status">{backupRestoreMessage(restoreState.recordCount, restoreState.mediaCount)}</p><details className="backup-restore-details"><summary>{c('還原詳情', 'Restore details', '復元の詳細')}</summary>{restoreState.backupCreatedAt && <p><time dateTime={restoreState.backupCreatedAt}>{dateTime(restoreState.backupCreatedAt)}</time></p>}<p>{restoreState.received?.length || 0}/{restoreState.totalChunks || 0} {t('已驗證區塊')}{restoreState.mediaCount > 0 && <> · {restoreState.completedMedia?.length || 0}/{restoreState.mediaCount} {t('已還原附件')}</>}</p></details></div> : <p role="status">{t(statusLabel(restoreState.status))} · {restoreState.received?.length || 0}/{restoreState.totalChunks || 0} {t('已驗證區塊')}{restoreState.mediaCount > 0 && <> · {restoreState.completedMedia?.length || 0}/{restoreState.mediaCount} {t('已還原附件')}</>}</p>)}</details>
++        <details open={restoreState ? true : undefined}><summary>{t('從完整備份還原')}</summary>
++            <p>{t('選擇備份檔案並確認內容，還原到空白帳號。中斷後可選取相同檔案接續。')}</p>
++            {restoreState && <div className="backup-restore-status" data-restore-status={restoreState.status} data-restore-phase={restoreState.phase}>
++                <p role="status"><strong>{restoreState.status === 'completed'
++                    ? backupRestoreMessage(restoreState.recordCount, restoreState.mediaCount)
++                    : busy === 'restore' ? restorePhase(restoreState.phase)
++                    : c('還原未完成', 'Restore incomplete', '復元は未完了です')}</strong></p>
++                {restoreState.status !== 'completed' && busy !== 'restore' && <p>{restorePhase(restoreState.phase)} · {c('選擇同一個備份檔案即可接續。', 'Choose the same backup file to resume.', '同じバックアップファイルを選択して再開できます。')}</p>}
++                <dl className="backup-restore-counts">
++                    <div><dt>{c('紀錄', 'Records', '記録')}</dt><dd>{restoreState.restoredRecords}/{restoreState.recordCount}</dd></div>
++                    <div><dt>{c('原始附件', 'Original attachments', '元の添付ファイル')}</dt><dd>{restoreState.completedMedia}/{restoreState.mediaCount}</dd></div>
++                    <div><dt>{c('未完成草稿', 'Unfinished drafts', '未完成の下書き')}</dt><dd>{restoreState.draftCount === null ? c('待還原', 'Pending', '待機中') : restoreState.completedDrafts + '/' + restoreState.draftCount}</dd></div>
++                </dl>
++                {busy === 'restore' && <progress aria-label={restorePhase(restoreState.phase)}/>}
++                {restoreState.status === 'completed' && <p className="small">{c('所有還原步驟已完成', 'All restore steps complete', 'すべての復元手順が完了')} · 100%</p>}
++                <p className="small backup-restore-file">{restoreState.fileName}</p>
++                {restoreState.error && !error && <p role="alert" className="error-box">{t(restoreState.error)}</p>}
++                <details className="backup-restore-details"><summary>{c('還原詳情', 'Restore details', '復元の詳細')}</summary>
++                    <p><time dateTime={restoreState.backupCreatedAt}>{dateTime(restoreState.backupCreatedAt)}</time></p>
++                    <p>{restoreState.receivedChunks}/{restoreState.totalChunks} {t('已驗證區塊')}</p>
++                </details>
++            </div>}
++            <label className="field"><span>{t('選擇完整備份')}</span><input type="file" accept=".atlas,application/octet-stream" disabled={!!busy} onChange={event => { const file = event.target.files?.[0]; if (file) void choose(file); event.target.value = ''; }}/></label>
++            {selection && <div className="backup-restore-selection"><p>{selection.file.name} · {dateTime(selection.manifest.createdAt)} · {backupContentsMessage(selection.manifest.recordCount, selection.manifest.entries.filter(entry => entry.type === 'media').length)}</p><Button kind="primary" disabled={!!busy} onClick={restore}>{t('確認還原或接續')}</Button></div>}
++        </details>
++
+     </section>;
+ }
+--- a/apps/web/src/components/BackupBundles.css
++++ b/apps/web/src/components/BackupBundles.css
+@@ -7,3 +7,16 @@
+ .backup-grid :is(input, select) { font-size: 1rem; }
+ .backup-check { min-block-size: 2.75rem; }
+ @container backup-bundles (inline-size < 25rem) { .backup-grid { grid-template-columns: minmax(0, 1fr); } }
++
++.backup-restore-status { display: grid; gap: .75rem; margin-block: 1rem; padding: clamp(12px, 2.5cqi, 16px); border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: .5rem; min-inline-size: 0; }
++.backup-restore-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr)); gap: .75rem; margin: 0; }
++.backup-restore-counts div { display: grid; gap: .25rem; }
++.backup-restore-counts dt { overflow-wrap: anywhere; color: var(--muted); font-size: .875rem; }
++.backup-restore-counts dd { overflow-wrap: anywhere; margin: 0; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
++.backup-restore-file, .backup-restore-selection { overflow-wrap: anywhere; }
++.backup-restore-selection { display: grid; justify-items: start; gap: .75rem; margin-block-start: 1rem; }
++.backup-restore-status .backup-restore-details { padding-block-start: .5rem; }
++@container backup-bundles (inline-size < 25rem) {
++    .backup-restore-counts { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
++
++}
+--- a/apps/web/src/lib/offline-backup.ts
++++ b/apps/web/src/lib/offline-backup.ts
+@@ -130,13 +130,18 @@
+     return drafts;
+ }
+ 
+-async function restoreTrainingDrafts(ctx: BackupContext, header: any, rows: RecordRow[], current: () => boolean) {
+-    const generation = await ctx.repo.meta<number>('privacyGeneration') || 0;
++function trainingDraftEntries(header: any, rows: RecordRow[]) {
+     const blocks = new Set(rows.filter(row => row.kind === 'blocks' && !row.deletedAt).map(row => 'training-input:' + row.id));
+-    for (const entry of header?.trainingDrafts || []) {
+-        if (!blocks.has(entry.key) || !Array.isArray(entry.value?.drafts) || !entry.value.edits) continue;
++    return (header?.trainingDrafts || []).filter((entry: any) => blocks.has(entry.key) && Array.isArray(entry.value?.drafts) && entry.value.edits);
++}
++
++async function restoreTrainingDrafts(ctx: BackupContext, header: any, rows: RecordRow[], current: () => boolean, progress: (completed: number) => Promise<void> = async () => {}) {
++    const generation = await ctx.repo.meta<number>('privacyGeneration') || 0;
++    const entries = trainingDraftEntries(header, rows);
++    for (let index = 0; index < entries.length; index++) {
+         active(current);
+-        await ctx.repo.meta(entry.key, entry.value, generation);
++        await ctx.repo.meta(entries[index].key, entries[index].value, generation);
++        await progress(index + 1);
+     }
+ }
+ 
+@@ -243,18 +248,33 @@
+     return { manifest, chunks, rows, header };
+ }
+ 
+-async function restorePlanDrafts(ctx: BackupContext, header: any, sourceOwner: string, current: () => boolean) {
+-    const generation = await ctx.repo.meta<number>('privacyGeneration') || 0;
+-    for (const entry of header?.planDrafts || []) {
+-        const draft = entry.value;
+-        if (!entry.key.startsWith('plan-form:v1:' + sourceOwner + ':') || draft?.ownerId !== sourceOwner) continue;
++function planDraftEntries(header: any, sourceOwner: string) {
++    return (header?.planDrafts || []).filter((entry: any) => entry.key.startsWith('plan-form:v1:' + sourceOwner + ':') && entry.value?.ownerId === sourceOwner);
++}
++
++async function restorePlanDrafts(ctx: BackupContext, header: any, sourceOwner: string, current: () => boolean, progress: (completed: number) => Promise<void> = async () => {}) {
++    const generation = await ctx.repo.meta<number>('privacyGeneration') || 0;
++    const entries = planDraftEntries(header, sourceOwner);
++    for (let index = 0; index < entries.length; index++) {
++        const draft = entries[index].value;
+         active(current);
+         const key = 'plan-form:v1:' + ctx.user.id + ':' + draft.sourceId;
+         await ctx.repo.meta(key, { ...draft, ownerId: ctx.user.id, generation }, generation);
+-    }
+-}
+-
+-async function restoreBackupMedia(ctx: BackupContext, manifest: BackupManifest, chunks: Map<string, Blob>, current: () => boolean, signal: AbortSignal, progress: (value: number) => void = () => {}) {
++        await progress(index + 1);
++    }
++}
++
++export type BackupRestoreStep = {
++    phase: 'records' | 'media' | 'drafts' | 'finishing';
++    restoredRecords: number;
++    completedMedia: number;
++    mediaCount: number;
++    completedDrafts: number;
++    draftCount: number;
++};
++type RestoreProgress = (step: BackupRestoreStep) => Promise<void>;
++
++async function restoreBackupMedia(ctx: BackupContext, manifest: BackupManifest, chunks: Map<string, Blob>, current: () => boolean, signal: AbortSignal, progress: (completed: number) => Promise<void> = async () => {}) {
+     const generation = await ctx.repo.meta<number>('privacyGeneration') || 0;
+     const media = manifest.entries.filter(entry => entry.type === 'media');
+     for (let index = 0; index < media.length; index++) {
+@@ -268,20 +288,29 @@
+             await ctx.repo.meta('media:' + entry.id + ':' + count++, btoa(raw), generation);
+         }
+         await ctx.repo.meta('media:' + entry.id + ':state', { status: 'uploaded', chunks: count }, generation);
+-        progress((index + 1) / (media.length + 1));
++        await progress(index + 1);
+     }
+     return { generation, media };
+ }
+ 
+-export async function restoreBackupDrafts(ctx: BackupContext, file: Blob, current: () => boolean, signal: AbortSignal) {
++export async function restoreBackupDrafts(ctx: BackupContext, file: Blob, current: () => boolean, signal: AbortSignal, progress: RestoreProgress = async () => {}) {
+     const bundle = await readLocalBundle(file, current, signal);
+-    await restoreBackupMedia(ctx, bundle.manifest, bundle.chunks, current, signal);
+-    await restorePlanDrafts(ctx, bundle.header, bundle.manifest.ownerId, current);
+-    await restoreTrainingDrafts(ctx, bundle.header, bundle.rows, current);
++    const planCount = planDraftEntries(bundle.header, bundle.manifest.ownerId).length;
++    const draftCount = planCount + trainingDraftEntries(bundle.header, bundle.rows).length;
++    const step: BackupRestoreStep = { phase: 'media', restoredRecords: bundle.rows.length, completedMedia: 0, mediaCount: bundle.manifest.entries.filter(entry => entry.type === 'media').length, completedDrafts: 0, draftCount };
++    const report = async (patch: Partial<BackupRestoreStep>) => { Object.assign(step, patch); await progress({ ...step }); };
++    await report({});
++    await restoreBackupMedia(ctx, bundle.manifest, bundle.chunks, current, signal, completedMedia => report({ completedMedia }));
++    await report({ phase: 'drafts' });
++    await restorePlanDrafts(ctx, bundle.header, bundle.manifest.ownerId, current, completedDrafts => report({ completedDrafts }));
++    await restoreTrainingDrafts(ctx, bundle.header, bundle.rows, current, completed => report({ completedDrafts: planCount + completed }));
++    active(current, signal);
++    await report({ phase: 'finishing' });
++    return { ...step, completedMediaIds: bundle.manifest.entries.filter(entry => entry.type === 'media').map(entry => entry.id) };
+ }
+ 
+ /** Restore a native file to an empty local account, retaining original IDs, revisions and times. */
+-export async function restoreOfflineBackup(ctx: BackupContext, file: Blob, current: () => boolean, signal: AbortSignal, progress: (value: number) => void) {
++export async function restoreOfflineBackup(ctx: BackupContext, file: Blob, current: () => boolean, signal: AbortSignal, progress: RestoreProgress) {
+     if ((await ctx.repo.list(undefined, true)).length || (await ctx.repo.pending()).length || (await ctx.repo.conflicts()).length)
+         throw Error('請還原到空白帳號，避免覆蓋現有資料。');
+     const { manifest, chunks, rows, header } = await readLocalBundle(file, current, signal);
+@@ -291,15 +320,22 @@
+         if (!KINDS.includes(row.kind) || row.userId !== manifest.ownerId) throw Error('備份紀錄無效。');
+         if (!row.deletedAt) validateData(row.kind, row.data);
+     }
+-    const { generation, media } = await restoreBackupMedia(ctx, manifest, chunks, current, signal, progress);
+-    active(current, signal);
++    const planCount = planDraftEntries(header, manifest.ownerId).length;
++    const step: BackupRestoreStep = { phase: 'media', restoredRecords: 0, completedMedia: 0, mediaCount: manifest.entries.filter(entry => entry.type === 'media').length, completedDrafts: 0, draftCount: planCount + trainingDraftEntries(header, rows).length };
++    const report = async (patch: Partial<BackupRestoreStep>) => { Object.assign(step, patch); await progress({ ...step }); };
++    await report({});
++    const { generation, media } = await restoreBackupMedia(ctx, manifest, chunks, current, signal, completedMedia => report({ completedMedia }));
++    active(current, signal);
++    await report({ phase: 'records' });
+     await ctx.repo.snapshot(rows.map(row => ({ ...row, userId: ctx.user.id })), '0');
+-    await restorePlanDrafts(ctx, header, manifest.ownerId, current);
+-    await restoreTrainingDrafts(ctx, header, rows, current);
++    await report({ phase: 'drafts', restoredRecords: rows.length });
++    await restorePlanDrafts(ctx, header, manifest.ownerId, current, completedDrafts => report({ completedDrafts }));
++    await restoreTrainingDrafts(ctx, header, rows, current, completed => report({ completedDrafts: planCount + completed }));
++    await report({ phase: 'finishing' });
+     await ctx.repo.meta(cacheKey, { file, cursor: '0', privacyGeneration: generation }, generation);
+     await ctx.repo.meta('offline-native-restore', { file, privacyGeneration: generation }, generation);
+-    progress(1);
+-    return { status: 'completed', recordCount: rows.length, mediaCount: media.length, completedMedia: media.map(entry => entry.id), backupCreatedAt: manifest.createdAt };
++    active(current, signal);
++    return { ...step, status: 'completed', recordCount: rows.length, mediaCount: media.length, completedMediaIds: media.map(entry => entry.id), backupCreatedAt: manifest.createdAt };
+ }
+ 
+ /** Finish the same native restore before ordinary sync can read the empty server account. */
+--- /dev/null
++++ b/apps/web/src/lib/backup-restore.ts
+@@ -0,0 +1,125 @@
++import { stableId } from '../../../../packages/domain/stable-id.ts';
++import { readBackupFileChunks, type BackupManifest } from '../../../../packages/domain/backup-manifest.ts';
++import type { UIContext } from './context.ts';
++import { nativeBridge } from './api.ts';
++import { restoreOfflineBackup, restoreBackupDrafts, type BackupRestoreStep } from './offline-backup.ts';
++import { t } from './i18n.ts';
++
++export type RestoreSelection = { file: File; manifest: BackupManifest; offset: number };
++export type BundleRestoreState = {
++    ownerId: string; generation: number; requestId: string; backupId: string; fileName: string;
++    backupCreatedAt: string; status: 'running' | 'paused' | 'failed' | 'completed';
++    phase: 'reading' | 'uploading' | BackupRestoreStep['phase'] | 'completed';
++    recordCount: number; restoredRecords: number; mediaCount: number; completedMedia: number;
++    draftCount: number | null; completedDrafts: number; receivedChunks: number; totalChunks: number;
++    error?: string;
++};
++// The server restore job owns record application. This remembers its unfinished client stages.
++const restoreKey = 'backup-bundle-restore';
++const networkFailure = /Failed to fetch|NetworkError|fetch failed|Load failed/i;
++const active = (current: () => boolean, signal: AbortSignal) => {
++    if (!current() || signal.aborted) throw new DOMException('Aborted', 'AbortError');
++};
++const base64 = (bytes: Uint8Array) => {
++    let value = '';
++    for (let i = 0; i < bytes.length; i += 16384) value += String.fromCharCode(...bytes.subarray(i, i + 16384));
++    return btoa(value);
++};
++
++export async function readBundleRestore(ctx: UIContext, refreshServer = false): Promise<BundleRestoreState | null> {
++    let state = await ctx.repo.meta<BundleRestoreState>(restoreKey);
++    if (!state || state.ownerId !== ctx.user.id || state.generation !== (ctx.privacyGeneration || 0)) return null;
++    // A prior view or browser may have closed before its abort handler ran.
++    if (state.status === 'running') state = { ...state, status: 'paused' };
++    if (refreshServer && navigator.onLine && state.status !== 'completed') {
++        // The same server job may finish its record stage after this view closes.
++        // Original media and unfinished drafts still need this file on this device.
++        const server = await ctx.api.request('/v1/backups/restore/' + state.requestId).catch(() => null);
++        if (server?.status === 'completed' && state.restoredRecords < state.recordCount) {
++            state = { ...state, restoredRecords: state.recordCount, phase: 'media', receivedChunks: server.received?.length || state.receivedChunks, totalChunks: server.totalChunks || state.totalChunks };
++            await ctx.repo.meta(restoreKey, state, state.generation);
++        }
++    }
++    return state;
++}
++
++export async function restoreBundle(
++    ctx: UIContext, selection: RestoreSelection, current: () => boolean, signal: AbortSignal,
++    update: (state: BundleRestoreState) => void,
++) {
++    const { file, manifest, offset } = selection;
++    const requestId = stableId('backup-restore', JSON.stringify([ctx.user.id, manifest.checksum]));
++    const previous = await readBundleRestore(ctx);
++    const state: BundleRestoreState = previous?.requestId === requestId ? { ...previous, status: 'running', error: undefined } : {
++        ownerId: ctx.user.id, generation: ctx.privacyGeneration || 0, requestId, backupId: manifest.id,
++        fileName: file.name, backupCreatedAt: manifest.createdAt, status: 'running', phase: 'reading',
++        recordCount: manifest.recordCount, restoredRecords: 0,
++        mediaCount: manifest.entries.filter(entry => entry.type === 'media').length, completedMedia: 0,
++        draftCount: null, completedDrafts: 0, receivedChunks: 0, totalChunks: 0,
++    };
++    const save = async (patch: Partial<BundleRestoreState>) => {
++        Object.assign(state, patch);
++        await ctx.repo.meta(restoreKey, { ...state }, state.generation);
++        if (current()) update({ ...state });
++    };
++    const localProgress = async (step: BackupRestoreStep) => { active(current, signal); await save(step); };
++    const finish = async () => {
++        active(current, signal);
++        await ctx.refresh();
++        active(current, signal);
++        await save({ status: 'completed', phase: 'completed' });
++    };
++    const restoreLocal = async () => {
++        const restored = await restoreOfflineBackup(ctx, file, current, signal, localProgress);
++        active(current, signal);
++        await save({ restoredRecords: restored.recordCount, completedMedia: restored.completedMedia,
++            mediaCount: restored.mediaCount, completedDrafts: restored.completedDrafts, draftCount: restored.draftCount });
++        await finish();
++    };
++    try {
++        active(current, signal);
++        await save({ status: 'running', phase: 'reading', error: undefined });
++        if (!nativeBridge() && !navigator.onLine) { await restoreLocal(); return; }
++        if ((await ctx.repo.pending()).length || (await ctx.repo.conflicts()).length)
++            throw Error(t('請先處理本機待同步資料與衝突。'));
++        active(current, signal);
++        const path = '/v1/backups/restore/' + requestId;
++        let server;
++        try {
++            server = await ctx.api.request('/v1/backups/restore', 'POST', { requestId, manifest }, { signal });
++        } catch (failure: any) {
++            if (!nativeBridge() && !failure.status && networkFailure.test(failure.message)) { await restoreLocal(); return; }
++            throw failure;
++        }
++        active(current, signal);
++        const received = new Set<string>(server.status === 'failed' ? [] : server.received || []);
++        await save({ phase: 'uploading', receivedChunks: received.size, totalChunks: server.totalChunks || 0 });
++        for await (const chunk of readBackupFileChunks(file, manifest, offset)) {
++            active(current, signal);
++            if (!received.has(chunk.sha256)) {
++                await ctx.api.request(`${path}/chunks/${chunk.sha256}`, 'PUT', { base64: base64(chunk.bytes) }, { signal });
++                received.add(chunk.sha256);
++            }
++            active(current, signal);
++            await save({ receivedChunks: received.size });
++        }
++        server = await ctx.api.request(path + '/complete', 'POST', {}, { signal });
++        active(current, signal);
++        await save({ phase: 'records' });
++        while (['queued', 'running'].includes(server.status)) {
++            await new Promise<void>(resolve => setTimeout(resolve, 1500));
++            active(current, signal);
++            server = await ctx.api.request(path, 'GET', undefined, { signal });
++        }
++        if (server.status !== 'completed') throw Error(server.error || t('還原尚未完成，重新選取同一檔案即可接續。'));
++        active(current, signal);
++        await ctx.sync();
++        active(current, signal);
++        await save({ restoredRecords: manifest.recordCount, phase: 'media' });
++        await restoreBackupDrafts(ctx, file, current, signal, localProgress);
++        await finish();
++    } catch (failure: any) {
++        await save({ status: failure.name === 'AbortError' ? 'paused' : 'failed', error: failure.name === 'AbortError' ? undefined : failure.message });
++        throw failure;
++    }
++}

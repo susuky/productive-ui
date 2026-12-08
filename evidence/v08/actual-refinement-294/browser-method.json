@@ -1,0 +1,23 @@
+{
+  "binary": "/usr/bin/google-chrome",
+  "product": "Chrome/152.0.7977.82",
+  "protocolVersion": "1.3",
+  "connection": "connectOverCDP /json/version",
+  "context": "default",
+  "downloadBehavior": {
+    "behavior": "allow",
+    "eventsEnabled": true,
+    "completion": "Browser.downloadProgress completed.filePath + actual file read"
+  },
+  "launchArgs": [
+    "--headless=new",
+    "--no-sandbox",
+    "--disable-gpu",
+    "--disable-dev-shm-usage",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--remote-debugging-port=25959",
+    "--user-data-dir=/home/nvidia/ping/productive-ui/evidence/v08/actual-refinement-294/private/profile-fresh",
+    "about:blank"
+  ]
+}

@@ -1,0 +1,146 @@
+--- source-before/app.js
++++ candidate/app.js
+@@ -58,14 +58,14 @@
+  const progress='<div class="stage-actions"><div id="record-error" role="status"></div>'+(action?'<button class="primary" data-next="'+action[1]+'">'+action[0]+'</button>':r.stage==='cancelled'?'<button data-action="restore-cancel">恢復維修</button>':'<strong>已交還客人 · '+stamp(r.collectedAt)+'</strong>')+undo+'<span class="stage-note">'+(r.stage==='cancelled'?esc(r.cancellation?.reason||''):({repair:'',ready:'修妥 '+stamp(r.finishedAt),notified:'通知 '+stamp(r.notifiedAt),collected:''}[r.stage]))+'</span>'+'</div>';
+ 
+  $('#detail').innerHTML='<article class="work-ticket" tabindex="-1" aria-labelledby="shoe-title">'+
+- '<div class="ticket-header"><div><button class="quiet back-button" data-action="back">← 清單</button><span class="ticket-no">#'+String(r.number).padStart(3,'0')+'</span><span class="row-stage '+r.stage+'">'+labels[r.stage]+'</span></div><div class="ticket-tools">'+pager+'<button class="quiet '+(hasPending?'has-pending':'')+'" data-action="'+(hasPending?'resume':'edit')+'"'+(hasPending?' aria-label="繼續編輯未儲存的修改"':'')+'>'+(hasPending?'<span aria-hidden="true">●</span> 繼續編輯':'編輯')+'</button></div></div>'+
+- '<div class="title-group"><div><h1 id="shoe-title">'+esc(r.shoe)+'</h1><div class="customer-line"><p class="customer">'+esc(r.customer)+'</p><a class="phone" href="tel:'+esc(r.phone)+'">'+esc(r.phone)+'</a></div></div>'+(first?'<button class="lead-photo" data-photo="0" aria-label="開啟原始照片 '+esc(first.name)+'"><img src="'+esc(first.data)+'" alt="'+esc(r.shoe)+'"></button>':'<div class="photo-empty">尚無照片</div>')+'</div>'+
+- '<div class="facts"><div class="fact"><small>約定取件</small><div class="fact-value"><strong class="due '+pickupPriority(r)+'">'+esc(pickupLabel(r))+'</strong><button data-action="pickup">改時間</button></div></div><div class="fact money-fact"><div class="money-summary"><div><small>報價</small><strong>'+money(r.quote)+'</strong></div><div><small>已收</small><strong class="'+(hasPayment(r)?'':'unrecorded')+'">'+(hasPayment(r)?money(r.amountReceived):'未填寫')+'</strong></div><div><small>'+balanceLabel(r)+'</small><strong class="balance">'+(hasPayment(r)?money(Math.abs(remaining(r))):'—')+'</strong></div><button data-action="money">收款</button></div></div></div>'+
++ '<div class="ticket-header"><div><button class="quiet back-button" data-action="back" aria-label="返回維修工作清單">←<span class="back-word"> 清單</span></button><span class="ticket-no">#'+String(r.number).padStart(3,'0')+'</span><span class="row-stage '+r.stage+'">'+labels[r.stage]+'</span></div><div class="ticket-tools">'+pager+'<button class="quiet '+(hasPending?'has-pending':'')+'" data-action="'+(hasPending?'resume':'edit')+'"'+(hasPending?' aria-label="繼續編輯未儲存的修改"':'')+'>'+(hasPending?'<span aria-hidden="true">●</span> 編輯':'編輯')+'</button></div></div>'+
++ '<div class="title-group"><div><h1 id="shoe-title">'+esc(r.shoe)+'</h1><div class="customer-line"><p class="customer">'+esc(r.customer)+'</p><a class="phone" href="tel:'+esc(r.phone)+'">'+esc(r.phone)+'</a></div></div>'+(first?'<div class="ticket-photos">'+r.photos.map((p,i)=>'<button class="lead-photo" data-photo="'+i+'" aria-label="開啟原始照片 '+esc(p.name)+'"><img src="'+esc(p.data)+'" alt="'+esc(p.name)+'"></button>').join('')+'</div>':'<div class="photo-empty">尚無照片</div>')+'</div>'+
++  '<div class="facts"><div class="fact pickup-fact"><div><small>約定取件</small><strong class="due '+pickupPriority(r)+'">'+esc(pickupLabel(r))+'</strong></div><button data-action="pickup">改時間</button></div><div class="fact money-fact"><div class="money-summary"><div><small>報價</small><strong>'+money(r.quote)+'</strong></div><div><small>已收</small><strong class="'+(hasPayment(r)?'':'unrecorded')+'">'+(hasPayment(r)?money(r.amountReceived):'未填寫')+'</strong></div><div><small>'+balanceLabel(r)+'</small><strong class="balance">'+(hasPayment(r)?money(Math.abs(remaining(r))):'—')+'</strong></div><button data-action="money">收款</button></div></div></div>'+
+  '<div class="working-copy"><section class="content-block"><h2>維修工作</h2><p class="longtext">'+esc(r.repair)+'</p></section>'+
+  (r.notes?'<section class="content-block customer-commitments"><h2>客人交代</h2><p class="longtext">'+esc(r.notes)+'</p></section>':'')+
+  (r.stage==='ready'?'<section class="notification-block" aria-label="取件通知"><div class="notification-head"><h2>取件通知</h2><button data-action="copy-message">複製通知</button></div><p class="msg-preview">'+esc(notificationText(r))+'</p><p id="copy-status" role="status"></p></section>':'')+
+  '</div>'+
+- '<section class="content-block original-photos"><h2>原始照片 · '+r.photos.length+'</h2><div class="photos">'+r.photos.map((p,i)=>'<button data-photo="'+i+'" aria-label="開啟原始照片 '+esc(p.name)+'"><img src="'+esc(p.data)+'" alt="'+esc(p.name)+'"></button>').join('')+'</div></section>'+
++
+  '<div class="history-controls"><h2>進度記錄</h2></div><ul class="events">'+r.history.slice().reverse().map(h=>'<li><time>'+stamp(h.at)+'</time><strong>'+esc(h.text)+'</strong></li>').join('')+'</ul>'+progress+'</article>';
+ }
+ function render(){document.body.classList.toggle('workspace-empty',workspace.records.length===0);renderList();renderDetail();}
+@@ -82,13 +82,13 @@
+  if(mode==='full'){editData=draftFields(record,draft);if(draft)editorMode=draft.mode||'full';}
+  else for(const key of scopedKeys(mode))if(draft?.data&&Object.hasOwn(draft.data,key))editData[key]=structuredClone(draft.data[key]);
+  $('#editor-title').textContent=editorMode==='pickup'?'改時間':editorMode==='money'?'收款':record?'編輯':'接件';
+- $('#editor-number').textContent=record?'#'+String(record.number).padStart(3,'0')+' · '+record.customer:'新維修單';
++ $('#editor-number').textContent=record?'#'+String(record.number).padStart(3,'0'):'新維修單';
+  $('#save-button').textContent='儲存';$('#save-button').setAttribute('aria-label',editorMode==='pickup'?'儲存時間':editorMode==='money'?'儲存收款':'儲存維修單');
+  $('#editor-fields').innerHTML=editorMode==='pickup'?scheduleFields(false):editorMode==='money'?moneyFields():field('客人姓名','customer')+field('電話','phone','tel')+field('鞋款與原始鞋況','shoe','text',true)+field('維修工作','repair','textarea',true)+scheduleFields(true)+field('客人交代','notes','textarea',true)+'<label class="file-field full">原始照片<input id="photos-input" type="file" accept="image/*" multiple></label><div class="photo-edit-list full" id="photo-edit-list"></div>';
+  for(const input of $('#editor-fields').querySelectorAll('[name]'))input.value=input.name==='pickupDate'?editData.pickup.split('T')[0]||'':input.name==='pickupTime'?editData.pickup.split('T')[1]||'':editData[input.name]??'';
+  $('#cancel-ticket').hidden=!record||editorMode!=='full';$('#cancel-ticket').textContent=record?.stage==='cancelled'?'恢復維修':'取消維修';
+- renderEditPhotos();updateEditBalance();setStatus(draft?.failed?'草稿尚未寫入此裝置，請儲存重試。':draft?'接續未儲存的修改':'',!!draft?.failed);
+- $('#editor').showModal();$('#editor-fields input, #editor-fields textarea')?.focus();
++ renderEditPhotos();updateEditBalance();setStatus(draft?.failed?'草稿尚未寫入此裝置，請儲存重試。':draft?'接續草稿':'',!!draft?.failed);
++ $('#editor-options').open=false;$('#editor').showModal();$('#editor-fields').scrollTop=0;$('#editor-fields input, #editor-fields textarea')?.focus();
+ }
+ function renderEditPhotos(){if(!$('#photo-edit-list'))return;$('#photo-edit-list').innerHTML=editData.photos.map((p,i)=>'<div class="photo-edit"><img src="'+esc(p.data)+'" alt="'+esc(p.name)+'"><p class="photo-name">'+esc(p.name)+'</p><button type="button" data-remove-photo="'+i+'">移除照片</button></div>').join('');}
+ function capture(){for(const input of $('#editor-fields').querySelectorAll('[name]'))if(fieldKeys.includes(input.name))editData[input.name]=input.value;const date=$('[name=pickupDate]'),time=$('[name=pickupTime]');if(date&&time)editData.pickup=date.value&&time.value?date.value+'T'+time.value:'';return structuredClone(editData);}
+@@ -96,7 +96,7 @@
+  const snapshot=capture(),id=editorId,mode=editorMode,generation=++draftGeneration;
+  const original=workspace.records.find(r=>r.id===id),draft=mergeDraft(original,pending(id),snapshot,mode);if(draft)memoryDrafts[id]=draft;else delete memoryDrafts[id];
+  setStatus('正在保留草稿…');
+- return commit(next=>{const record=next.records.find(r=>r.id===id),nextDraft=mergeDraft(record,next.drafts[id],snapshot,mode);if(nextDraft)next.drafts[id]=nextDraft;else delete next.drafts[id];return next;}).then(()=>{if(memoryDrafts[id]===draft)delete memoryDrafts[id];if(id===editorId&&generation===draftGeneration&&$('#editor').open)setStatus(pending(id)?'草稿已保留 · 尚未儲存':'');renderList();}).catch(e=>{if(memoryDrafts[id])memoryDrafts[id].failed=true;if(id===editorId)setStatus(errorText(e),true);});
++ return commit(next=>{const record=next.records.find(r=>r.id===id),nextDraft=mergeDraft(record,next.drafts[id],snapshot,mode);if(nextDraft)next.drafts[id]=nextDraft;else delete next.drafts[id];return next;}).then(()=>{if(memoryDrafts[id]===draft)delete memoryDrafts[id];if(id===editorId&&generation===draftGeneration&&$('#editor').open)setStatus(pending(id)?'草稿已保留':'');renderList();}).catch(e=>{if(memoryDrafts[id])memoryDrafts[id].failed=true;if(id===editorId)setStatus(errorText(e),true);});
+ }
+ async function saveEditor(e){
+  e.preventDefault();if(e.isComposing||busy)return;
+--- source-before/index.html
++++ candidate/index.html
+@@ -5,7 +5,7 @@
+ <a class="skip" href="#main">跳到維修工作</a>
+ <header class="topbar"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">履</span><span>履修所 <small>店務</small></span></a><div class="top-actions"><span id="connectivity"></span><button id="data-button" class="quiet" aria-haspopup="dialog">資料</button><button id="new-button" class="primary">＋ 接件</button></div></header>
+ <main id="main"><section class="queue" aria-label="維修工作清單"><div class="queue-title"><h1>工作清單</h1><span id="queue-count"></span></div><nav id="filters" class="filters" aria-label="維修進度"></nav><label class="search-label"><span class="sr-only">搜尋維修單</span><input id="search" type="search" placeholder="姓名、電話或鞋款" autocomplete="off"></label><div id="list"></div></section><section id="detail" class="detail" aria-label="維修單"><div class="loading" role="status">開啟維修單…</div></section></main>
+-<dialog id="editor" aria-labelledby="editor-title"><form id="edit-form"><div class="dialog-head"><div><span id="editor-number" class="eyebrow"></span><h2 id="editor-title">接件</h2></div><button type="button" class="quiet" id="editor-close" aria-label="保留草稿並關閉"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="fields" id="editor-fields"></div><footer class="dialog-foot"><p id="edit-status" role="status"></p><div><button type="button" id="cancel-ticket" class="quiet danger" hidden>取消維修</button><button type="button" id="discard-button" class="quiet">放棄修改</button><button type="submit" id="save-button" class="primary">儲存維修單</button></div></footer></form></dialog>
++<dialog id="editor" aria-labelledby="editor-title"><form id="edit-form"><div class="dialog-head"><div><span id="editor-number" class="eyebrow"></span><h2 id="editor-title">接件</h2></div><details id="editor-options"><summary aria-label="更多維修單操作" title="更多維修單操作">⋯</summary><div class="editor-menu"><button type="button" id="discard-button" class="quiet">放棄修改</button><button type="button" id="cancel-ticket" class="quiet danger" hidden>取消維修</button></div></details><button type="button" class="quiet" id="editor-close" aria-label="保留草稿並關閉"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="fields" id="editor-fields"></div><footer class="dialog-foot"><p id="edit-status" role="status"></p><div><button type="submit" id="save-button" class="primary">儲存維修單</button></div></footer></form></dialog>
+ <dialog id="data-dialog" aria-labelledby="data-title"><div class="dialog-head"><h2 id="data-title">店務資料</h2><button id="data-close" class="quiet">關閉</button></div><div class="data-body"><p>下載全部維修單、原始照片與尚未完成的草稿，帶到另一台裝置接著工作。</p><button id="export-button" class="primary">下載全部資料</button><hr><label class="file-field">匯入店務資料<input id="import-file" type="file" accept=".json,application/json"></label><p id="data-status" role="status"></p><div id="import-confirm"></div></div></dialog>
+ <dialog id="cancel-dialog" aria-labelledby="cancel-title"><form id="cancel-form"><div class="dialog-head"><h2 id="cancel-title">取消維修</h2><button type="button" id="cancel-close" class="quiet">返回</button></div><div class="fields"><label class="full">取消原因<textarea id="cancel-reason" required rows="3"></textarea></label><p id="cancel-error" role="status"></p></div><footer class="dialog-foot"><div><button type="submit" id="cancel-confirm" class="primary">確認取消維修</button></div></footer></form></dialog>
+ <dialog id="photo-dialog" aria-labelledby="photo-title"><div class="dialog-head"><h2 id="photo-title">原始照片</h2><button id="photo-close" class="quiet">關閉</button></div><img id="photo-full" alt=""><div class="photo-footer"><div class="photo-caption"><p id="photo-filename"></p><span id="photo-info"></span></div><a id="photo-download" class="button primary" download>下載原檔</a></div></dialog>
+--- source-before/styles.css
++++ candidate/styles.css
+@@ -152,3 +152,77 @@
+  #photo-dialog{max-height:calc(100dvh - 16px)}
+  #photo-dialog .photo-footer{padding:10px 12px;gap:10px}
+ }
++
++
++/* Keep identity, commitments and the next repair in one compact ticket. */
++.ticket-header{gap:6px}
++.ticket-header>div{gap:8px;flex-wrap:nowrap}
++.ticket-header .ticket-tools{flex-wrap:nowrap;flex-shrink:0}
++.ticket-tools .has-pending{color:#80511c}
++.ticket-pager{gap:0}
++.ticket-pager button{width:36px;min-width:36px}
++.title-group{align-items:start}
++.ticket-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:6px;width:112px;align-self:start}
++.ticket-photos .lead-photo{width:100%;aspect-ratio:1}
++.ticket-photos .lead-photo:only-child{aspect-ratio:4/3}
++.facts{align-items:center;margin-top:12px;padding:10px 0;gap:10px 28px}
++.pickup-fact{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
++.pickup-fact>div{display:flex;flex-direction:column}
++.money-summary{gap:10px 22px;flex-wrap:nowrap}
++.money-summary>div{min-width:0}
++.money-summary button{flex-shrink:0}
++.working-copy>.content-block:first-child{margin-top:16px}
++
++/* One content scroller; complete prose expands instead of scrolling inside a field. */
++#editor{overflow:visible}
++#edit-form{overflow:visible}
++#editor .dialog-head{flex:0 0 auto;align-items:center;gap:6px;padding:8px 12px;position:relative;z-index:2;background:var(--paper)}
++#editor .dialog-head>div{flex:1;gap:4px 10px}
++#editor-number{white-space:nowrap}
++#editor-fields{flex:1 1 auto;padding:16px;scroll-padding-block:16px;overscroll-behavior:contain}
++#editor-fields textarea{field-sizing:content;min-height:8rem;max-height:none;overflow:hidden;resize:none}
++#editor .dialog-foot{flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 12px}
++#editor .dialog-foot p{margin:0;min-width:0;line-height:1.4}
++#editor .dialog-foot>div{width:auto;display:flex}
++#editor .dialog-foot button{white-space:nowrap;padding:8px 12px}
++#editor-options{position:relative;flex:0 0 44px}
++#editor-options summary{list-style:none;display:flex;align-items:center;justify-content:center;width:44px;min-height:44px;cursor:pointer;border-radius:5px;font-weight:700}
++#editor-options summary::-webkit-details-marker{display:none}
++#editor-options summary:hover,#editor-options[open] summary{background:#dfdfd1}
++.editor-menu{position:absolute;right:0;top:100%;width:max-content;max-width:calc(100vw - 72px);background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 20px #19352926;padding:4px;border-radius:5px;display:flex;flex-direction:column;gap:4px}
++.editor-menu button{justify-content:flex-start;text-align:left;white-space:normal}
++@media(max-width:760px){
++ .topbar{min-height:60px;padding:8px 12px}
++ .work-ticket{padding:8px 12px}
++ .ticket-header{margin-bottom:8px;flex-wrap:nowrap}
++ .ticket-header>div{gap:6px}
++ .back-button{min-width:36px;padding-inline:4px}
++ .ticket-tools button{padding-inline:5px}
++ .ticket-pager button{min-width:36px;width:36px}
++ .ticket-tools .has-pending{font-size:.875rem}
++ .title-group{grid-template-columns:minmax(0,1fr) 64px;gap:10px}
++ .ticket-photos,.lead-photo,.photo-empty{width:64px}
++ .customer-line{gap:0 10px}
++ .facts{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:8px;padding:8px 0}
++ .pickup-fact{width:100%}
++ .pickup-fact>div{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
++ .money-fact{width:100%}
++ .money-summary{width:100%;justify-content:space-between;gap:8px}
++ .money-summary>div{gap:0}
++ .fact strong{font-size:1rem}
++ .working-copy>.content-block:first-child{margin-top:12px}
++ #editor .dialog-foot>div{width:auto}
++ #editor .dialog-foot p{flex-basis:auto}
++}
++@media(max-width:480px){
++ .back-word{display:none}
++ .ticket-header .ticket-no{font-size:.75rem}
++ .ticket-header .ticket-tools{gap:2px}
++ .ticket-header>div{gap:5px}
++}
++
++/* Intrinsic wrapping keeps enlarged text inside its existing toolbar. */
++.ticket-header{flex-wrap:wrap}
++.ticket-pager button{width:44px;min-width:44px}
++.money-summary{flex-wrap:wrap}
++@media(max-width:760px){.ticket-header{flex-wrap:wrap}.back-button{min-width:44px}.ticket-pager button{width:44px;min-width:44px}}
+--- source-before/sw.js
++++ candidate/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='shoebench-297-v3';
++const CACHE='shoebench-307-v1';
+ const FILES=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(url=>new Request(url,{cache:"reload"})))).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));

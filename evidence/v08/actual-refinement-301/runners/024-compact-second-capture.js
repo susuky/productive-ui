@@ -1,0 +1,1 @@
+const p=S.pages.atlas;await p.reload();await p.locator('.today-trend-action-label').waitFor({state:'attached'});const capture=await import(path.join(D,'capture-matched-layouts.mjs'));return await capture.run('after-second');

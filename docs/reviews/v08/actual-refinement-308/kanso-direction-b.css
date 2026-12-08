@@ -1,0 +1,16 @@
+/* Direction B: a manuscript sheet inside a quiet working surface. */
+.content-workspace { --writing-paper:#eef2ee; }
+.note-workspace.kind-document { background:var(--writing-paper); padding-block:28px 36px; }
+.note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) { background:var(--surface); max-inline-size:848px; padding-inline:48px; border-inline:1px solid var(--border); }
+.note-workspace.kind-document > .document-heading { border-block-start:4px solid var(--accent); padding-block:34px 20px; border-radius:8px 8px 0 0; }
+.kind-document .document-heading::after { display:none; }
+.kind-document .document-title { font-size:2.2rem; line-height:1.3; }
+.note-workspace.kind-document > .editor-region { border-block-end:1px solid var(--border); border-radius:0 0 8px 8px; }
+.kind-document .block-formatting { background:var(--surface); }
+.kind-document .bn-editor :is(p,li) { line-height:1.8; }
+@media(max-width:760px) {
+ .note-workspace.kind-document { padding-block:0; }
+ .note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) { padding-inline:20px; border-inline:0; max-inline-size:none; }
+ .note-workspace.kind-document > .document-heading { border-radius:0; padding-block:18px 12px; }
+ .kind-document .document-title { font-size:1.55rem; line-height:1.35; }
+}

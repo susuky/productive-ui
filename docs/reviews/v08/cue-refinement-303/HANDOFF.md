@@ -1,0 +1,7 @@
+# Cue refinement 303
+
+Based on the unchanged final 295 source and complete original input. The editor now has a single scrollable content area, compact fixed-pixel header/footer padding, a growing full-text notes field and background scroll lock. Status belongs to the scrolling body. Discard and Save share one action row. Mobile task instructions use the full task width; edit remains in the existing time/check row. Undo has visible action text and the exact affected task in its accessible name. Opening and closing an unchanged original draft preserves its complete original stored shape.
+
+At 320 × 568 with actual twofold text and doubled root rem sizing, the matched original draft editor content grows 99.5 → 416.5 px, header 129.8 → 57 px, footer 312.7 → 74.5 px; visible note lines 2.16 → 9.04. Fixed-root text enlargement is retained as a separate earlier matrix. All complete original fields and values remain; the old baseline adds internal draft key/saved fields, while the candidate retains the exact original payload.
+
+The full native flow completes original import, unrelated edit plus completion Undo, new drafts/resume, whole browser/server stop, offline reopening/export, empty-profile restore, genuinely new complete show/task, and final empty-profile restore. Six qualified flow downloads and two final matched downloads have real Chrome completion paths. First attempts remain in visual-native-1/2; visual-native-2 stopped at the real baseline draft-shape change. No failure was overwritten. No score is assigned here.

@@ -5,6 +5,7 @@ on:
     paths:
       - 'docs/**'
       - 'scripts/build-pages.py'
+      - 'scripts/test-build-pages.py'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
@@ -20,6 +21,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
+      - name: Check archive links and browser assets
+        run: python3 scripts/test-build-pages.py
       - name: Prepare the site and link original browser archives
         run: python3 scripts/build-pages.py --destination _site --revision "${{ github.sha }}"
       - uses: actions/upload-pages-artifact@v4

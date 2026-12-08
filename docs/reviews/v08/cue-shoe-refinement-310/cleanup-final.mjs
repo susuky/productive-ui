@@ -1,0 +1,11 @@
+export async function cleanup(g){
+ const scan=()=>g.fs.readdirSync('/proc').filter(n=>/^\d+$/.test(n)).flatMap(pid=>{try{const raw=g.fs.readFileSync('/proc/'+pid+'/cmdline','utf8'),args=raw.split('\0'),exe=g.path.basename(args[0]);if(!/^(chrome|google-chrome|chrome_crashpad_handler)$/.test(exe))return [];const env=g.fs.readFileSync('/proc/'+pid+'/environ','utf8').split('\0'),display=env.find(x=>x.startsWith('DISPLAY='))?.slice(8);if(!raw.includes(g.art)&&display!==g.display)return [];const stat=g.fs.readFileSync('/proc/'+pid+'/stat','utf8'),state=stat.slice(stat.lastIndexOf(')')+2).split(' ')[0];return [{pid:Number(pid),exe,display,state,command:args.filter(Boolean).join(' ')}];}catch{return []}});
+ await g.shutdown();const before=scan();for(const row of before)if(row.state!=='Z'){process.kill(row.pid,'SIGTERM');g.record('owned-residual-terminate',{pid:row.pid,exe:row.exe,display:row.display});}
+ await g.wait(()=>scan().every(x=>x.state==='Z'));const after=scan(),live=after.filter(x=>x.state!=='Z');
+ const ports=await Promise.all(Array.from({length:20},(_,i)=>26220+i).map(async port=>({port,listening:await g.port(port)})));
+ if(live.length||ports.some(p=>p.listening))throw Error('Owned process/port remains during cleanup');
+ const profiles=[...new Set(g.events.filter(e=>e.type==='profile-before-spawn').map(e=>e.profile))],removed=[];
+ for(const profile of profiles){if(!profile.startsWith(g.art+g.path.sep))throw Error('Profile outside owned path');const existed=g.fs.existsSync(profile);if(existed)g.fs.rmSync(profile,{recursive:true,force:true});removed.push({profile,existed,remaining:g.fs.existsSync(profile)});}
+ const result={at:new Date().toISOString(),chromeBeforeResidualCleanup:before,chromeAfter:after,liveChrome:live,ports,profiles:removed,xvfb:g.xvfb,children:g.children.map(x=>({label:x.label,pid:x.cp.pid,exitCode:x.cp.exitCode,signalCode:x.cp.signalCode})),controller:{pid:process.pid,status:'exiting after completed cleanup'},retained:['docs/reviews/v08/cue-shoe-refinement-310','evidence/v08/cue-shoe-refinement-310']};
+ g.save('cleanup-final',result);g.record('final-owned-cleanup',result);return {liveChrome:live.length,portsAllClosed:ports.every(x=>!x.listening),profilesRemoved:removed.length,allProfilePathsAbsent:removed.every(x=>!x.remaining),xvfbExited:g.xvfb===null,children:result.children.length};
+}

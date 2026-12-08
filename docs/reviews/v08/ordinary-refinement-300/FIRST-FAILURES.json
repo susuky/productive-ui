@@ -1,0 +1,154 @@
+[
+  {
+    "at": "2026-12-08T14:18:54.736Z",
+    "type": "console-error",
+    "app": "borrowed-before",
+    "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
+  },
+  {
+    "at": "2026-12-08T14:19:46.054Z",
+    "type": "console-error",
+    "app": "borrowed-main",
+    "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
+  },
+  {
+    "at": "2026-12-08T14:24:42.589Z",
+    "type": "observed-ui-issue",
+    "product": "frame",
+    "condition": "320x568 text-only200",
+    "screenshot": "frame-main-matched-text200-320.png",
+    "issue": "Back-to-list text overlaps the adjacent production action in the first header row."
+  },
+  {
+    "at": "2026-12-08T14:24:42.589Z",
+    "type": "observed-ui-issue",
+    "product": "bookshop",
+    "condition": "320x568 text-only200",
+    "screenshot": "bookshop-main-matched-text200-320.png",
+    "issue": "New download disclosure consumes enough width to split YB-0002 across two lines."
+  },
+  {
+    "at": "2026-12-08T14:24:42.589Z",
+    "type": "observed-ui-issue",
+    "product": "stillwork",
+    "condition": "320x568 text-only200",
+    "screenshot": "stillwork-main-matched-text200-320.png",
+    "issue": "Existing higher-specificity typography overrides the intended title/reading density adjustment."
+  },
+  {
+    "at": "2026-12-08T14:29:37.921Z",
+    "type": "controller-error",
+    "commandId": "stillwork-ordinary-full-work",
+    "message": "locator.scrollIntoViewIfNeeded: Timeout 4936.005999999936ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    2 × waiting for element to be stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying scroll into view action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying scroll into view action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    9 × waiting for element to be stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying scroll into view action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n",
+    "stack": "locator.scrollIntoViewIfNeeded: Timeout 4936.005999999936ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    2 × waiting for element to be stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying scroll into view action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying scroll into view action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    9 × waiting for element to be stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying scroll into view action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\n    at globalThis.touch (<anonymous>:4:95)\n    at eval (<anonymous>:14:55)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/ordinary-refinement-300/controller.mjs:50:100"
+  },
+  {
+    "at": "2026-12-08T14:31:28.039Z",
+    "type": "console-error",
+    "app": "borrowed-qualified-final",
+    "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
+  },
+  {
+    "at": "2026-12-08T14:33:38.253Z",
+    "type": "controller-error",
+    "commandId": "frame-qualified-ordinary",
+    "message": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').locator('a[download]')\u001b[22m\n",
+    "stack": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').locator('a[download]')\u001b[22m\n\n    at eval (<anonymous>:5:132)\n    at nativeDownload (/home/nvidia/ping/productive-ui/.artifacts/ordinary-refinement-300/controller.mjs:19:279)\n    at async eval (<anonymous>:5:55)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/ordinary-refinement-300/controller.mjs:50:100"
+  },
+  {
+    "at": "2026-12-08T14:34:49.022Z",
+    "type": "controller-error",
+    "commandId": "bookshop-qualified-ordinary",
+    "message": "locator.click: Error: strict mode violation: locator('[data-action=\"edit-record\"]') resolved to 3 elements:\n    1) <button data-id=\"r-1\" class=\"text-button\" data-action=\"edit-record\" aria-label=\"修改 YB-0001 陳欣怡 的預留\">修改</button> aka getByRole('button', { name: '修改 YB-0001 陳欣怡 的預留' })\n    2) <button data-id=\"r-2\" class=\"text-button\" data-action=\"edit-record\" aria-label=\"修改 YB-0002 林致遠 的預留\">修改</button> aka getByRole('button', { name: '修改 YB-0002 林致遠 的預留' })\n    3) <button data-id=\"r-2\" class=\"text-button\" aria-label=\"修改取書資料\" data-action=\"edit-record\">修改</button> aka getByRole('button', { name: '修改取書資料' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-action=\"edit-record\"]')\u001b[22m\n",
+    "stack": "locator.click: Error: strict mode violation: locator('[data-action=\"edit-record\"]') resolved to 3 elements:\n    1) <button data-id=\"r-1\" class=\"text-button\" data-action=\"edit-record\" aria-label=\"修改 YB-0001 陳欣怡 的預留\">修改</button> aka getByRole('button', { name: '修改 YB-0001 陳欣怡 的預留' })\n    2) <button data-id=\"r-2\" class=\"text-button\" data-action=\"edit-record\" aria-label=\"修改 YB-0002 林致遠 的預留\">修改</button> aka getByRole('button', { name: '修改 YB-0002 林致遠 的預留' })\n    3) <button data-id=\"r-2\" class=\"text-button\" aria-label=\"修改取書資料\" data-action=\"edit-record\">修改</button> aka getByRole('button', { name: '修改取書資料' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-action=\"edit-record\"]')\u001b[22m\n\n    at eval (<anonymous>:5:116)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/ordinary-refinement-300/controller.mjs:50:100"
+  },
+  {
+    "at": "2026-12-08T14:40:14.455Z",
+    "type": "console-error",
+    "app": "stillwork-qualified-final",
+    "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  },
+  {
+    "at": "2026-12-08T14:40:24.395Z",
+    "type": "console-error",
+    "app": "borrowed-qualified-final",
+    "text": "Failed to load resource: net::ERR_FAILED"
+  },
+  {
+    "at": "2026-12-08T14:40:25.200Z",
+    "type": "console-error",
+    "app": "borrowed-qualified-final",
+    "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  },
+  {
+    "at": "2026-12-08T14:40:33.761Z",
+    "type": "console-error",
+    "app": "morrow-qualified-final",
+    "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  },
+  {
+    "at": "2026-12-08T14:40:46.592Z",
+    "type": "console-error",
+    "app": "manri-qualified-final",
+    "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  },
+  {
+    "at": "2026-12-08T14:40:54.461Z",
+    "type": "console-error",
+    "app": "frame-qualified-final",
+    "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  },
+  {
+    "at": "2026-12-08T14:41:06.958Z",
+    "type": "console-error",
+    "app": "bookshop-qualified-final",
+    "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  },
+  {
+    "at": "2026-12-08T14:42:23.392Z",
+    "type": "console-error",
+    "app": "borrowed-restore",
+    "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
+  },
+  {
+    "at": "2026-12-08T14:43:45.698Z",
+    "type": "controller-error",
+    "commandId": "morrow-new-complete",
+    "message": "locator.selectOption: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Format', { exact: true })\u001b[22m\n",
+    "stack": "locator.selectOption: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Format', { exact: true })\u001b[22m\n\n    at eval (<anonymous>:3:649)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/ordinary-refinement-300/controller.mjs:50:100"
+  },
+  {
+    "at": "2026-12-08T14:44:26.289Z",
+    "type": "controller-error",
+    "commandId": "morrow-new-production-continue",
+    "message": "page.goto: net::ERR_INVALID_URL at file://undefined/\nCall log:\n\u001b[2m  - navigating to \"file://undefined/\", waiting until \"load\"\u001b[22m\n",
+    "stack": "page.goto: net::ERR_INVALID_URL at file://undefined/\nCall log:\n\u001b[2m  - navigating to \"file://undefined/\", waiting until \"load\"\u001b[22m\n\n    at globalThis.viewNative (<anonymous>:4:152)\n    at async eval (<anonymous>:3:938)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/ordinary-refinement-300/controller.mjs:50:100"
+  },
+  {
+    "at": "2026-12-08T14:46:07.877Z",
+    "type": "controller-error",
+    "commandId": "manri-new-deliverables",
+    "message": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: '回詢問追蹤', exact: true })\u001b[22m\n",
+    "stack": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: '回詢問追蹤', exact: true })\u001b[22m\n\n    at eval (<anonymous>:3:794)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/ordinary-refinement-300/controller.mjs:50:100"
+  },
+  {
+    "at": "2026-12-08T14:48:39.075Z",
+    "type": "controller-error",
+    "commandId": "bookshop-new-native-deliver",
+    "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: '下載完整書封', exact: true })\u001b[22m\n",
+    "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: '下載完整書封', exact: true })\u001b[22m\n\n    at eval (<anonymous>:3:619)\n    at nativeDownload (/home/nvidia/ping/productive-ui/.artifacts/ordinary-refinement-300/controller.mjs:19:279)\n    at async eval (<anonymous>:3:534)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/ordinary-refinement-300/controller.mjs:50:100"
+  },
+  {
+    "at": "2026-12-08T14:49:55.547Z",
+    "type": "console-error",
+    "app": "borrowed-final-restore",
+    "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
+  },
+  {
+    "at": "2026-12-08T14:51:04.778Z",
+    "type": "controller-error",
+    "commandId": "final-restore-bookshop",
+    "message": "locator.click: Error: strict mode violation: getByRole('button', { name: /林雅達/ }) resolved to 3 elements:\n    1) <button data-id=\"r-3\" data-action=\"record\" class=\"customer-button\">林雅達</button> aka getByRole('button', { name: '林雅達', exact: true })\n    2) <button data-id=\"r-3\" class=\"text-button\" data-action=\"edit-record\" aria-label=\"修改 YB-0003 林雅達 的預留\">修改</button> aka getByRole('button', { name: '修改 YB-0003 林雅達 的預留' })\n    3) <button data-id=\"r-3\" class=\"row-collect\" data-action=\"quick-collect\" aria-label=\"將 林雅達 的 YB-0003 記為已取書\">已取書</button> aka getByRole('button', { name: '將 林雅達 的 YB-0003 記為已取書' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /林雅達/ })\u001b[22m\n",
+    "stack": "locator.click: Error: strict mode violation: getByRole('button', { name: /林雅達/ }) resolved to 3 elements:\n    1) <button data-id=\"r-3\" data-action=\"record\" class=\"customer-button\">林雅達</button> aka getByRole('button', { name: '林雅達', exact: true })\n    2) <button data-id=\"r-3\" class=\"text-button\" data-action=\"edit-record\" aria-label=\"修改 YB-0003 林雅達 的預留\">修改</button> aka getByRole('button', { name: '修改 YB-0003 林雅達 的預留' })\n    3) <button data-id=\"r-3\" class=\"row-collect\" data-action=\"quick-collect\" aria-label=\"將 林雅達 的 YB-0003 記為已取書\">已取書</button> aka getByRole('button', { name: '將 林雅達 的 YB-0003 記為已取書' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /林雅達/ })\u001b[22m\n\n    at eval (<anonymous>:3:286)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/ordinary-refinement-300/controller.mjs:50:100"
+  }
+]

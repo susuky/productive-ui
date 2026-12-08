@@ -1,0 +1,1 @@
+const p=r.pages.kansoFresh;await p.getByLabel('目標筆記',{exact:true}).fill('河岸修繕工作坊');const opts=await p.locator('[role=option]').evaluateAll(xs=>xs.map(x=>({text:x.innerText,role:x.getAttribute('role')})));const s=await r.snapshot(p,'kanso-new-work-relationship-target');return {options:opts,tail:s.text.slice(-1000)};

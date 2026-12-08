@@ -1,0 +1,374 @@
+--- 307/app.js
++++ 310/app.js
+@@ -1,9 +1,10 @@
+ (() => {
+ 'use strict';
+ const $=s=>document.querySelector(s), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
++if(new URLSearchParams(location.search).get('layout')==='receipt')document.body.classList.add('receipt-route');
+ const labels={repair:'待修',ready:'可通知',notified:'待取件',collected:'已取件',cancelled:'已取消'};
+ const fieldKeys=['customer','phone','shoe','repair','quote','amountReceived','pickup','notes','photos'];
+-const scopedKeys=mode=>mode==='money'?['quote','amountReceived']:mode==='pickup'?['pickup']:fieldKeys;
++const scopedKeys=mode=>mode==='receive'?['amountReceived']:mode==='money'?['quote','amountReceived']:mode==='pickup'?['pickup']:fieldKeys;
+ const blank=()=>({customer:'',phone:'',shoe:'',repair:'',quote:'',amountReceived:'',pickup:'',notes:'',photos:[]});
+ const fieldsOf=r=>Object.fromEntries(fieldKeys.map(k=>[k,structuredClone(r[k]??(k==='photos'?[]:''))]));
+ const money=x=>'NT$ '+Number(x||0).toLocaleString('zh-TW');
+@@ -37,43 +38,64 @@
+  if(pending('new')){$('#list').insertAdjacentHTML('afterbegin','<div class="pending-callout"><span>還有一張接件草稿</span><button data-action="resume-new">繼續接件</button></div>');}
+ }
+ function notificationText(r){return r.customer+'您好，修鞋單 #'+String(r.number).padStart(3,'0')+' 已修妥。約定 '+dt(r.pickup)+' 取件，報價 '+money(r.quote)+(hasPayment(r)?'，'+paymentText(r):'')+'。履修所';}
+-function stageAction(r){return {repair:['標記修好了','ready'],ready:['記錄已通知','notified'],notified:['記錄已取件','collected']}[r.stage];}
++function stageAction(r){return {repair:['修好了','ready'],ready:['記錄已通知','notified'],notified:['完成取件','collected']}[r.stage];}
+ function stageEventIndex(record){const i=record.history.findLastIndex(h=>h.type==='stage');return i>=0&&record.history[i].to===record.stage?i:-1;}
+ function pickupPriority(record){const time=new Date(record.pickup).getTime(),now=Date.now();if(['collected','cancelled'].includes(record.stage)||!Number.isFinite(time))return '';return time<now?'overdue':time-now<=86400000?'soon':'';}
+ function pickupLabel(record){const priority=pickupPriority(record);return (priority==='overdue'?'已逾約定 · ':priority==='soon'?'24小時內 · ':'')+dt(record.pickup);}
+-function restoreEditorFocus(){let target=opener?.isConnected?opener:null;const action=opener?.dataset.action;if(!target&&action)target=document.querySelector('[data-action="'+CSS.escape(action)+'"]');if(!target&&['edit','resume','pickup'].includes(action))target=document.querySelector('[data-action="edit"],[data-action="resume"]');if(!target&&['new','resume-new'].includes(action))target=$('#new-button');(target||$('.work-ticket')||$('#new-button')).focus({preventScroll:true});}
++function restoreEditorFocus(){let target=opener?.isConnected?opener:null;const action=opener?.dataset.action;if(!target&&action)target=document.querySelector('[data-action="'+CSS.escape(action)+'"]');if(!target&&['edit','resume','pickup'].includes(action))target=document.querySelector('[data-action="edit"],[data-action="resume"]');if(!target&&['new','resume-new'].includes(action))target=$('#new-button');if(['money','receive','receive-balance','undo-payment'].includes(action))target=document.querySelector('[data-action=undo-payment],[data-action=receive-balance]')||document.querySelector('.money-options summary')||target;(target||$('.work-ticket')||$('#new-button')).focus({preventScroll:true});}
++
++
++const fieldLabels={customer:'客人姓名',phone:'電話',shoe:'鞋款與原始鞋況',repair:'維修工作',quote:'報價',amountReceived:'累計已收',pickup:'取件時間',notes:'客人交代',photos:'原始照片'};
++const paymentFields=r=>Object.fromEntries(['quote','amountReceived'].filter(k=>Object.hasOwn(r,k)).map(k=>[k,r[k]]));
++function paymentEventIndex(r){return r.history.findLastIndex(h=>h.type==='payment'&&!h.undoneAt&&h.from&&h.to&&['quote','amountReceived'].filter(k=>JSON.stringify(h.from[k])!==JSON.stringify(h.to[k])).every(k=>JSON.stringify(r[k])===JSON.stringify(h.to[k])));}
++function addPaymentHistory(r,from,at,received){r.history.push({at,type:'payment',text:received===undefined?paymentText(r):'收款 '+money(received)+' · 累計 '+money(r.amountReceived),from,to:paymentFields(r),...(received===undefined?{}:{received:String(received)})});}
++function syncMoneyDraft(next,id,from,to){const draft=next.drafts[id];if(!draft)return;for(const key of ['quote','amountReceived'])if(Object.hasOwn(draft.data,key)&&String(draft.data[key]??'')===String(from[key]??'')){if(Object.hasOwn(to,key))draft.data[key]=to[key];else delete draft.data[key];}}
++function historyValue(value){return Array.isArray(value)?value.map(p=>({name:p.name,type:p.type,size:p.size,lastModified:p.lastModified})):structuredClone(value);}
++function historyText(value){return Array.isArray(value)?value.map(p=>p.name+' · '+p.size+' bytes').join('\n'):String(value??'未填寫');}
++function historyHtml(h){
++ const changes=h.changes||(h.from&&h.to&&['payment','payment-undo'].includes(h.type)?['quote','amountReceived'].filter(k=>JSON.stringify(h.from[k])!==JSON.stringify(h.to[k])).map(field=>({field,from:h.from[field],to:h.to[field]})):[]);
++ return '<li><time>'+stamp(h.at)+'</time><div class="event-copy"><strong>'+esc(h.text)+(h.undoneAt?' <span class="undone">已撤回</span>':'')+'</strong>'+(changes.length?'<details class="event-changes"><summary>'+changes.map(c=>esc(fieldLabels[c.field]||c.field)).join('、')+'</summary>'+changes.map(c=>'<section class="field-change"><h3>'+esc(fieldLabels[c.field]||c.field)+'</h3><dl><div><dt>原值</dt><dd>'+esc(historyText(c.from))+'</dd></div><div><dt>新值</dt><dd>'+esc(historyText(c.to))+'</dd></div></dl></section>').join('')+'</details>':'')+'</div></li>';
++}
++async function receiveBalance(){
++ const id=view.selected,r=workspace.records.find(x=>x.id===id),amount=remaining(r);if(!(amount>0))return;
++ const button=$('[data-action="receive-balance"]');if(button)button.disabled=true;
++ try{await commit(next=>{const record=next.records.find(x=>x.id===id),from=paymentFields(record),now=new Date().toISOString(),receipt=remaining(record);if(!(receipt>0))return next;record.amountReceived=String(Number(record.amountReceived)+receipt);record.updatedAt=now;addPaymentHistory(record,from,now,receipt);syncMoneyDraft(next,id,from,paymentFields(record));return next;});render();$('[data-action="undo-payment"]')?.focus({preventScroll:true});toast('已收 '+money(amount));}catch(e){$('#record-error').className='inline-error';$('#record-error').textContent=errorText(e);if(button)button.disabled=false;}
++}
++async function undoPayment(){
++ try{await commit(next=>{const r=next.records.find(x=>x.id===view.selected),index=paymentEventIndex(r);if(index<0)return next;const h=r.history[index],from=paymentFields(r),now=new Date().toISOString();for(const key of ['quote','amountReceived'])if(JSON.stringify(h.from[key])!==JSON.stringify(h.to[key])){if(Object.hasOwn(h.from,key))r[key]=structuredClone(h.from[key]);else delete r[key];}h.undoneAt=now;r.updatedAt=now;r.history.push({at:now,type:'payment-undo',text:'撤回收款'+(h.received===undefined?'修改':' '+money(h.received)),from,to:paymentFields(r)});syncMoneyDraft(next,r.id,from,paymentFields(r));return next;});render();($('[data-action="receive-balance"]')||$('[data-action="receive"]')||$('.money-options summary'))?.focus({preventScroll:true});toast('已撤回收款');}catch(e){$('#record-error').className='inline-error';$('#record-error').textContent=errorText(e);}
++}
++function moneyPanel(r){
++ const balance=remaining(r),undo=paymentEventIndex(r)>=0;
++ return '<div class="fact money-fact"><div class="money-summary"><div><small>報價</small><strong>'+money(r.quote)+'</strong></div><div><small>已收</small><strong class="'+(hasPayment(r)?'':'unrecorded')+'">'+(hasPayment(r)?money(r.amountReceived):'未填寫')+'</strong></div><div><small>'+balanceLabel(r)+'</small><strong class="balance">'+(hasPayment(r)?money(Math.abs(balance)):'—')+'</strong></div></div><div class="money-actions">'+(hasPayment(r)&&balance>0?'<button class="primary" data-action="receive-balance">收尾款 '+Number(balance).toLocaleString('zh-TW')+'</button>':!hasPayment(r)?'<button class="primary" data-action="receive">收款</button>':'<span class="paid-label">'+(balance===0?'已付清':'溢收 '+money(-balance))+'</span>')+(undo?'<button class="quiet payment-undo" data-action="undo-payment">撤回收款</button>':'')+'<details class="money-options"><summary aria-label="其他收款操作" title="其他收款操作">⋯</summary><div class="money-menu"><button data-action="receive">部分收款</button><button data-action="money">調整報價與已收</button></div></details></div></div>';
++}
+ 
+ function renderDetail(){
+  const r=workspace.records.find(x=>x.id===view.selected&&filtered().some(y=>y.id===x.id));
+  document.body.classList.toggle('has-selection',!!r);
+  if(!r){
+-  if(!workspace.records.length){const draft=pending('new'),data=draft?.data;$('#detail').innerHTML='<section class="intake-start" aria-labelledby="intake-start-title"><span class="ticket-no">#'+String(workspace.nextNumber).padStart(3,'0')+'</span><h1 id="intake-start-title">'+(draft?'繼續這張接件單':'接下今天的第一雙鞋')+'</h1><p>'+(draft?esc([data?.customer,data?.shoe].filter(Boolean).join(' · ')||'尚未完成的接件資料'): '記下鞋況、原始照片與約定時間。')+'</p><button class="primary" data-action="'+(draft?'resume-new':'new')+'">'+(draft?'繼續接件':'＋ 接件')+'</button></section>';}
+-  else $('#detail').innerHTML='<div class="empty"><span class="empty-mark" aria-hidden="true">履</span><h2>維修單</h2><p>選取左側維修單，查看鞋況與下一步。</p></div>';
++  if(!workspace.records.length){const draft=pending('new'),data=draft?.data;$('#detail').innerHTML='<section class="intake-start" aria-labelledby="intake-start-title"><span class="ticket-no">#'+String(workspace.nextNumber).padStart(3,'0')+'</span><h1 id="intake-start-title">'+(draft?'未完成的接件單':'新的維修單')+'</h1>'+(draft?'<p>'+esc([data?.customer,data?.shoe].filter(Boolean).join(' · '))+'</p>':'')+'<button class="primary" data-action="'+(draft?'resume-new':'new')+'">'+(draft?'繼續接件':'＋ 接件')+'</button></section>';}
++  else $('#detail').innerHTML='<div class="empty"><h2>維修單</h2></div>';
+   return;
+  }
+- const action=stageAction(r),first=r.photos[0],hasPending=!!pending(r.id),undoIndex=stageEventIndex(r);
++ const action=stageAction(r),hasPending=!!pending(r.id),undoIndex=stageEventIndex(r);
+  const undo=undoIndex>=0?'<button class="quiet stage-undo" data-action="undo-stage" aria-label="撤回「'+labels[r.stage]+'」" title="撤回「'+labels[r.stage]+'」"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10h9a6 6 0 0 1 0 12M4 10l5-5M4 10l5 5" transform="translate(0 -3)"/></svg></button>':'';
+  const ordered=workspace.records.slice().sort((a,b)=>(a.pickup||'9999').localeCompare(b.pickup||'9999')||a.number-b.number),current=ordered.findIndex(x=>x.id===r.id);
+  const pager=ordered.length>1?'<nav class="ticket-pager" aria-label="切換維修單">'+[-1,1].map(step=>{const next=ordered[current+step];return '<button class="quiet" '+(next?'data-select="'+next.id+'" aria-label="'+(step<0?'上一張':'下一張')+'維修單：'+esc(next.customer)+'" title="'+esc(next.customer)+'"':'disabled aria-label="'+(step<0?'已是第一張':'已是最後一張')+'"')+'>'+(step<0?'←':'→')+'</button>';}).join('')+'</nav>':'';
+- const progress='<div class="stage-actions"><div id="record-error" role="status"></div>'+(action?'<button class="primary" data-next="'+action[1]+'">'+action[0]+'</button>':r.stage==='cancelled'?'<button data-action="restore-cancel">恢復維修</button>':'<strong>已交還客人 · '+stamp(r.collectedAt)+'</strong>')+undo+'<span class="stage-note">'+(r.stage==='cancelled'?esc(r.cancellation?.reason||''):({repair:'',ready:'修妥 '+stamp(r.finishedAt),notified:'通知 '+stamp(r.notifiedAt),collected:''}[r.stage]))+'</span>'+'</div>';
+-
+- $('#detail').innerHTML='<article class="work-ticket" tabindex="-1" aria-labelledby="shoe-title">'+
+- '<div class="ticket-header"><div><button class="quiet back-button" data-action="back" aria-label="返回維修工作清單">←<span class="back-word"> 清單</span></button><span class="ticket-no">#'+String(r.number).padStart(3,'0')+'</span><span class="row-stage '+r.stage+'">'+labels[r.stage]+'</span></div><div class="ticket-tools">'+pager+'<button class="quiet '+(hasPending?'has-pending':'')+'" data-action="'+(hasPending?'resume':'edit')+'"'+(hasPending?' aria-label="繼續編輯未儲存的修改"':'')+'>'+(hasPending?'<span aria-hidden="true">●</span> 編輯':'編輯')+'</button></div></div>'+
+- '<div class="title-group"><div><h1 id="shoe-title">'+esc(r.shoe)+'</h1><div class="customer-line"><p class="customer">'+esc(r.customer)+'</p><a class="phone" href="tel:'+esc(r.phone)+'">'+esc(r.phone)+'</a></div></div>'+(first?'<div class="ticket-photos">'+r.photos.map((p,i)=>'<button class="lead-photo" data-photo="'+i+'" aria-label="開啟原始照片 '+esc(p.name)+'"><img src="'+esc(p.data)+'" alt="'+esc(p.name)+'"></button>').join('')+'</div>':'<div class="photo-empty">尚無照片</div>')+'</div>'+
+-  '<div class="facts"><div class="fact pickup-fact"><div><small>約定取件</small><strong class="due '+pickupPriority(r)+'">'+esc(pickupLabel(r))+'</strong></div><button data-action="pickup">改時間</button></div><div class="fact money-fact"><div class="money-summary"><div><small>報價</small><strong>'+money(r.quote)+'</strong></div><div><small>已收</small><strong class="'+(hasPayment(r)?'':'unrecorded')+'">'+(hasPayment(r)?money(r.amountReceived):'未填寫')+'</strong></div><div><small>'+balanceLabel(r)+'</small><strong class="balance">'+(hasPayment(r)?money(Math.abs(remaining(r))):'—')+'</strong></div><button data-action="money">收款</button></div></div></div>'+
+- '<div class="working-copy"><section class="content-block"><h2>維修工作</h2><p class="longtext">'+esc(r.repair)+'</p></section>'+
+- (r.notes?'<section class="content-block customer-commitments"><h2>客人交代</h2><p class="longtext">'+esc(r.notes)+'</p></section>':'')+
+- (r.stage==='ready'?'<section class="notification-block" aria-label="取件通知"><div class="notification-head"><h2>取件通知</h2><button data-action="copy-message">複製通知</button></div><p class="msg-preview">'+esc(notificationText(r))+'</p><p id="copy-status" role="status"></p></section>':'')+
+- '</div>'+
+-
+- '<div class="history-controls"><h2>進度記錄</h2></div><ul class="events">'+r.history.slice().reverse().map(h=>'<li><time>'+stamp(h.at)+'</time><strong>'+esc(h.text)+'</strong></li>').join('')+'</ul>'+progress+'</article>';
++ const progress=r.stage==='collected'?'':'<div class="stage-actions">'+(action?'<button class="primary" data-next="'+action[1]+'">'+action[0]+'</button>':'<button data-action="restore-cancel">恢復維修</button>')+undo+(r.stage==='cancelled'?'<span class="stage-note">'+esc(r.cancellation?.reason||'')+'</span>':['ready','notified'].includes(r.stage)?'<span class="stage-note">'+(r.stage==='ready'?'修妥 '+stamp(r.finishedAt):'通知 '+stamp(r.notifiedAt))+'</span>':'')+'</div>';
++ const photos=r.photos.length?'<div class="ticket-photos">'+r.photos.map((p,i)=>'<button class="lead-photo" data-photo="'+i+'" aria-label="開啟原始照片 '+esc(p.name)+'"><img src="'+esc(p.data)+'" alt="'+esc(p.name)+'"></button>').join('')+'</div>':'';
++ $('#detail').innerHTML='<article class="work-ticket" tabindex="-1" aria-labelledby="shoe-title"><div class="ticket-header"><div class="ticket-identity"><button class="quiet back-button" data-action="back" aria-label="返回維修工作清單">←<span class="back-word"> 清單</span></button><span class="ticket-no">#'+String(r.number).padStart(3,'0')+'</span><span class="row-stage '+r.stage+'">'+labels[r.stage]+'</span>'+(r.stage==='collected'?undo:'')+'</div><div class="ticket-tools">'+pager+'<button class="quiet '+(hasPending?'has-pending':'')+'" data-action="'+(hasPending?'resume':'edit')+'"'+(hasPending?' aria-label="繼續編輯未儲存的修改"':'')+'>'+(hasPending?'<span aria-hidden="true">●</span> 編輯':'編輯')+'</button></div></div><div id="record-error" role="status"></div><div class="ticket-layout"><div class="ticket-overview"><div class="title-group"><div class="identity"><h1 id="shoe-title">'+esc(r.customer)+'</h1><p class="shoe-description">'+esc(r.shoe)+'</p><a class="phone" href="tel:'+esc(r.phone)+'">'+esc(r.phone)+'</a></div>'+photos+'</div><div class="facts"><div class="fact pickup-fact"><div><small>約定取件</small><strong class="due '+pickupPriority(r)+'">'+esc(pickupLabel(r))+'</strong></div><button data-action="pickup">改時間</button></div>'+moneyPanel(r)+'</div></div><div class="ticket-work"><div class="working-copy"><section class="content-block"><h2>維修工作</h2><p class="longtext">'+esc(r.repair)+'</p></section>'+(r.notes?'<section class="content-block customer-commitments"><h2>客人交代</h2><p class="longtext">'+esc(r.notes)+'</p></section>':'')+(r.stage==='ready'?'<section class="notification-block" aria-label="取件通知"><div class="notification-head"><h2>取件通知</h2><button data-action="copy-message">複製通知</button></div><p class="msg-preview">'+esc(notificationText(r))+'</p><p id="copy-status" role="status"></p></section>':'')+'</div><details class="history-section"><summary>進度記錄 · '+r.history.length+'</summary><ul class="events">'+r.history.slice().reverse().map(historyHtml).join('')+'</ul></details></div></div>'+progress+'</article>';
+ }
+-function render(){document.body.classList.toggle('workspace-empty',workspace.records.length===0);renderList();renderDetail();}
++function placeNewEntry(){const host=matchMedia('(max-width:760px)').matches&&!document.body.classList.contains('has-selection')&&workspace.records.length?$('.queue-title'):$('.top-actions');if($('#new-button').parentElement!==host)host.append($('#new-button'));}
++function render(){document.body.classList.toggle('workspace-empty',workspace.records.length===0);renderList();renderDetail();placeNewEntry();}
+ function select(id,focus=true){updateView({selected:id});render();if(focus)$('.work-ticket')?.focus({preventScroll:true});}
+ async function closeEditor(){if(busy)return;$('#editor').close();await serial;if($('#editor').open)return;const focused=document.activeElement;render();if(focused===opener||focused===document.body||!focused.isConnected)restoreEditorFocus();}
+-function field(label,name,type='text',full=false){return '<label class="'+(full?'full':'')+'">'+label+(type==='textarea'?'<textarea name="'+name+'" rows="'+(name==='repair'?7:5)+'"></textarea>':'<input name="'+name+'" type="'+type+'" '+(['customer','shoe','repair','quote','pickupDate','pickupTime'].includes(name)?'required ':'')+(['quote','amountReceived'].includes(name)?'min="0" step="1" inputmode="numeric" '+(name==='amountReceived'?'placeholder="未填寫" ':''):'')+(name==='phone'?'autocomplete="tel" ':'')+(name==='customer'?'class="customer-input" autocomplete="name" ':'')+'>')+'</label>';}
+-function moneyFields(){return '<div class="schedule-fields money-fields full">'+field('報價（NT$）','quote','number')+field('已收金額（NT$）','amountReceived','number')+'<output id="edit-balance" aria-live="polite"></output></div>';}
+-function updateEditBalance(){const r={quote:$('[name=quote]')?.value??editData.quote,amountReceived:$('[name=amountReceived]')?.value??editData.amountReceived};if($('#edit-balance'))$('#edit-balance').textContent=hasPayment(r)?balanceLabel(r)+' '+money(Math.abs(remaining(r))):'';}
++function field(label,name,type='text',full=false){return '<label class="'+(full?'full':'')+'">'+label+(type==='textarea'?'<textarea name="'+name+'" rows="'+(name==='repair'?7:5)+'"></textarea>':'<input name="'+name+'" type="'+type+'" '+(['customer','shoe','repair','quote','pickupDate','pickupTime'].includes(name)?'required ':'')+(['quote','amountReceived','paymentAmount'].includes(name)?'min="0" step="1" inputmode="numeric" '+(name==='amountReceived'?'placeholder="未填寫" ':''):'')+(name==='paymentAmount'?'required ':'')+(name==='phone'?'autocomplete="tel" ':'')+(name==='customer'?'class="customer-input" autocomplete="name" ':'')+'>')+'</label>';}
++function moneyFields(){return '<div class="schedule-fields money-fields full">'+field('報價（NT$）','quote','number')+field('累計已收（NT$）','amountReceived','number')+'<output id="edit-balance" aria-live="polite"></output></div>';}
++function receiveFields(){return '<div class="schedule-fields money-fields full">'+field('本次收款（NT$）','paymentAmount','number')+'<output id="edit-balance" aria-live="polite"></output></div>';}
++function updateEditBalance(){
++ if(editorMode==='receive'){const record=workspace.records.find(r=>r.id===editorId),amount=$('[name=paymentAmount]')?.value||'',paid=Number(record.amountReceived||0),total=paid+Number(amount||0);if($('#edit-balance'))$('#edit-balance').textContent='原已收 '+money(paid)+(amount?' → 收款後 '+money(total):'')+' · '+(total>Number(record.quote)?'溢收 ':'尚欠 ')+money(Math.abs(Number(record.quote)-total));return;}
++ const r={quote:$('[name=quote]')?.value??editData.quote,amountReceived:$('[name=amountReceived]')?.value??editData.amountReceived};if($('#edit-balance'))$('#edit-balance').textContent=hasPayment(r)?balanceLabel(r)+' '+money(Math.abs(remaining(r))):'';
++}
+ function scheduleFields(withQuote){return (withQuote?moneyFields():'')+'<div class="schedule-fields full">'+field('取件日期','pickupDate','date')+field('取件時間','pickupTime','time')+'</div>';}
+ function openEditor(id,mode='full'){
+  opener=document.activeElement;editorId=id||'new';editorMode=mode;
+@@ -81,17 +103,17 @@
+  editData=fieldsOf(record||blank());
+  if(mode==='full'){editData=draftFields(record,draft);if(draft)editorMode=draft.mode||'full';}
+  else for(const key of scopedKeys(mode))if(draft?.data&&Object.hasOwn(draft.data,key))editData[key]=structuredClone(draft.data[key]);
+- $('#editor-title').textContent=editorMode==='pickup'?'改時間':editorMode==='money'?'收款':record?'編輯':'接件';
++ $('#editor-title').textContent=editorMode==='pickup'?'改時間':editorMode==='receive'?'部分收款':editorMode==='money'?'調整收款':record?'編輯':'接件';
+  $('#editor-number').textContent=record?'#'+String(record.number).padStart(3,'0'):'新維修單';
+- $('#save-button').textContent='儲存';$('#save-button').setAttribute('aria-label',editorMode==='pickup'?'儲存時間':editorMode==='money'?'儲存收款':'儲存維修單');
+- $('#editor-fields').innerHTML=editorMode==='pickup'?scheduleFields(false):editorMode==='money'?moneyFields():field('客人姓名','customer')+field('電話','phone','tel')+field('鞋款與原始鞋況','shoe','text',true)+field('維修工作','repair','textarea',true)+scheduleFields(true)+field('客人交代','notes','textarea',true)+'<label class="file-field full">原始照片<input id="photos-input" type="file" accept="image/*" multiple></label><div class="photo-edit-list full" id="photo-edit-list"></div>';
+- for(const input of $('#editor-fields').querySelectorAll('[name]'))input.value=input.name==='pickupDate'?editData.pickup.split('T')[0]||'':input.name==='pickupTime'?editData.pickup.split('T')[1]||'':editData[input.name]??'';
++ $('#save-button').textContent=editorMode==='receive'?'記錄收款':'儲存';$('#save-button').setAttribute('aria-label',editorMode==='pickup'?'儲存時間':editorMode==='receive'?'記錄本次收款':editorMode==='money'?'儲存收款':'儲存維修單');
++ $('#editor-fields').innerHTML=editorMode==='pickup'?scheduleFields(false):editorMode==='receive'?receiveFields():editorMode==='money'?moneyFields():field('客人姓名','customer')+field('電話','phone','tel')+field('鞋款與原始鞋況','shoe','text',true)+field('維修工作','repair','textarea',true)+scheduleFields(true)+field('客人交代','notes','textarea',true)+'<label class="file-field full">原始照片<input id="photos-input" type="file" accept="image/*" multiple></label><div class="photo-edit-list full" id="photo-edit-list"></div>';
++ for(const input of $('#editor-fields').querySelectorAll('[name]'))input.value=input.name==='paymentAmount'?(Number(editData.amountReceived||0)>Number(record?.amountReceived||0)?String(Number(editData.amountReceived)-Number(record?.amountReceived||0)):''):input.name==='pickupDate'?editData.pickup.split('T')[0]||'':input.name==='pickupTime'?editData.pickup.split('T')[1]||'':editData[input.name]??'';
+  $('#cancel-ticket').hidden=!record||editorMode!=='full';$('#cancel-ticket').textContent=record?.stage==='cancelled'?'恢復維修':'取消維修';
+  renderEditPhotos();updateEditBalance();setStatus(draft?.failed?'草稿尚未寫入此裝置，請儲存重試。':draft?'接續草稿':'',!!draft?.failed);
+  $('#editor-options').open=false;$('#editor').showModal();$('#editor-fields').scrollTop=0;$('#editor-fields input, #editor-fields textarea')?.focus();
+ }
+ function renderEditPhotos(){if(!$('#photo-edit-list'))return;$('#photo-edit-list').innerHTML=editData.photos.map((p,i)=>'<div class="photo-edit"><img src="'+esc(p.data)+'" alt="'+esc(p.name)+'"><p class="photo-name">'+esc(p.name)+'</p><button type="button" data-remove-photo="'+i+'">移除照片</button></div>').join('');}
+-function capture(){for(const input of $('#editor-fields').querySelectorAll('[name]'))if(fieldKeys.includes(input.name))editData[input.name]=input.value;const date=$('[name=pickupDate]'),time=$('[name=pickupTime]');if(date&&time)editData.pickup=date.value&&time.value?date.value+'T'+time.value:'';return structuredClone(editData);}
++function capture(){for(const input of $('#editor-fields').querySelectorAll('[name]'))if(fieldKeys.includes(input.name))editData[input.name]=input.value;const date=$('[name=pickupDate]'),time=$('[name=pickupTime]');if(date&&time)editData.pickup=date.value&&time.value?date.value+'T'+time.value:'';if(editorMode==='receive'){const amount=$('[name=paymentAmount]').value,record=workspace.records.find(r=>r.id===editorId);editData.amountReceived=amount===''?(record.amountReceived??''):String(Number(record.amountReceived||0)+Number(amount));}return structuredClone(editData);}
+ function persistDraft(){
+  const snapshot=capture(),id=editorId,mode=editorMode,generation=++draftGeneration;
+  const original=workspace.records.find(r=>r.id===id),draft=mergeDraft(original,pending(id),snapshot,mode);if(draft)memoryDrafts[id]=draft;else delete memoryDrafts[id];
+@@ -100,11 +122,12 @@
+ }
+ async function saveEditor(e){
+  e.preventDefault();if(e.isComposing||busy)return;
++ if(editorMode==='receive'){const value=$('[name=paymentAmount]').value;if(value===''||!Number.isFinite(Number(value))||Number(value)<=0){setStatus('輸入這次實際收到的金額。',true);$('[name=paymentAmount]').focus();return;}}
+  const snapshot=capture(),id=editorId,now=new Date().toISOString();
+  if(!snapshot.customer.trim()||!snapshot.shoe.trim()||!snapshot.repair.trim()||!snapshot.pickup||snapshot.quote===''||Number(snapshot.quote)<0||(hasPayment(snapshot)&&(!Number.isFinite(Number(snapshot.amountReceived))||Number(snapshot.amountReceived)<0))){setStatus('請填寫姓名、鞋況、維修工作、報價與取件時間。',true);return;}
+  busy=true;$('#save-button').disabled=true;$('#editor-close').disabled=true;$('#discard-button').disabled=true;setStatus('儲存中…');
+- try{let savedId;await commit(next=>{let record=next.records.find(r=>r.id===id);const keys=scopedKeys(editorMode);if(record){const previous=fieldsOf(record),changed=keys.filter(key=>JSON.stringify(previous[key])!==JSON.stringify(snapshot[key]));if(changed.length){for(const key of keys)record[key]=structuredClone(snapshot[key]);record.updatedAt=now;if(changed.some(key=>['quote','amountReceived'].includes(key)))record.history.push({at:now,type:'payment',text:paymentText(record),from:{quote:previous.quote,amountReceived:previous.amountReceived},to:{quote:record.quote,amountReceived:record.amountReceived}});if(changed.some(key=>!['quote','amountReceived'].includes(key)))record.history.push({at:now,type:'edit',text:previous.pickup!==record.pickup?'取件改為 '+dt(record.pickup):'更新維修內容'});}savedId=record.id;}else{record={...snapshot,id:'job-'+next.nextNumber,number:next.nextNumber++,stage:'repair',createdAt:now,updatedAt:now,history:[{at:now,type:'create',text:'接件'}]};next.records.push(record);savedId=record.id;}if(editorMode==='full')delete next.drafts[id];else{const draft=mergeDraft(record,next.drafts[id],snapshot,editorMode);if(draft)next.drafts[id]=draft;else delete next.drafts[id];}next.view.selected=savedId;const f=next.view.filter;if(f!=='all'&&f!==record.stage)next.view.filter=record.stage;if(id==='new')next.view.query='';return next;});
+- delete memoryDrafts[id];view=structuredClone(workspace.view);$('#search').value=view.query;$('#editor').close();render();restoreEditorFocus();toast('已儲存維修單');
++ try{let savedId;await commit(next=>{let record=next.records.find(r=>r.id===id);const keys=scopedKeys(editorMode);if(record){const previous=fieldsOf(record),moneyBefore=paymentFields(record),changed=keys.filter(key=>JSON.stringify(previous[key])!==JSON.stringify(snapshot[key]));if(changed.length){for(const key of changed)record[key]=structuredClone(snapshot[key]);record.updatedAt=now;if(changed.some(key=>['quote','amountReceived'].includes(key)))addPaymentHistory(record,moneyBefore,now,editorMode==='receive'?Number(record.amountReceived)-Number(previous.amountReceived||0):undefined);if(changed.some(key=>!['quote','amountReceived'].includes(key)))record.history.push({at:now,type:'edit',text:previous.pickup!==record.pickup?'取件改為 '+dt(record.pickup):'更正維修內容',changes:changed.filter(key=>!['quote','amountReceived'].includes(key)).map(field=>({field,from:historyValue(previous[field]),to:historyValue(record[field])}))});}savedId=record.id;}else{record={...snapshot,id:'job-'+next.nextNumber,number:next.nextNumber++,stage:'repair',createdAt:now,updatedAt:now,history:[{at:now,type:'create',text:'接件'}]};next.records.push(record);savedId=record.id;}if(editorMode==='full')delete next.drafts[id];else{const draft=mergeDraft(record,next.drafts[id],snapshot,editorMode);if(draft)next.drafts[id]=draft;else delete next.drafts[id];}next.view.selected=savedId;const f=next.view.filter;if(f!=='all'&&f!==record.stage)next.view.filter=record.stage;if(id==='new')next.view.query='';return next;});
++ delete memoryDrafts[id];view=structuredClone(workspace.view);$('#search').value=view.query;$('#editor').close();render();restoreEditorFocus();toast(editorMode==='receive'?'已記錄本次收款':'已儲存維修單');
+  }catch(err){memoryDrafts[id]={data:snapshot,mode:editorMode,at:now,failed:true};setStatus(errorText(err),true);}
+  finally{busy=false;$('#save-button').disabled=false;$('#editor-close').disabled=false;$('#discard-button').disabled=false;}
+ }
+@@ -123,7 +146,7 @@
+  $('#data-status').textContent='正在整理全部資料…';try{await serial;if($('#editor').open)await persistDraft();const transfer=structuredClone(workspace);transfer.view=structuredClone(view);transfer.drafts={...transfer.drafts,...structuredClone(memoryDrafts)};download('履修所-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(transfer,null,2),'application/json');$('#data-status').textContent='已開始下載 '+workspace.records.length+' 張維修單、'+Object.keys({...workspace.drafts,...memoryDrafts}).length+' 份草稿，含原始照片。';}catch(e){$('#data-status').textContent=errorText(e);}
+ }
+ async function inspectImport(file){if(!file)return;try{const data=JSON.parse(await file.text());if(data.format!=='shoebench-1'||!Array.isArray(data.records)||!data.drafts)throw new Error('format');importData=data;$('#data-status').textContent='檔案內有 '+data.records.length+' 張維修單與 '+Object.keys(data.drafts).length+' 份草稿。';$('#import-confirm').innerHTML='<p>'+(workspace.records.length?'匯入後會以這份資料取代此裝置現有店務資料。':'匯入完整照片與未完成工作。')+'</p><button class="primary" id="confirm-import">匯入這份資料</button><button id="cancel-import">取消</button>';}catch(e){$('#data-status').textContent='請選擇從履修所下載的完整店務資料檔。';}}
+-async function importAll(){try{await commit(()=>structuredClone(importData));memoryDrafts={};view=structuredClone(workspace.view);$('#search').value=view.query;$('#data-status').textContent='已匯入全部資料。';$('#import-confirm').innerHTML='';$('#import-file').value='';importData=null;render();}catch(e){$('#data-status').textContent=errorText(e);}}
++async function importAll(){try{await commit(()=>structuredClone(importData));memoryDrafts={};view=structuredClone(workspace.view);$('#search').value=view.query;$('#data-status').textContent='已匯入全部資料。';$('#import-confirm').innerHTML='';$('#import-file').value='';importData=null;$('#data-dialog').close();render();($('.work-ticket')||$('#detail [data-action=new]')||$('#new-button')).focus({preventScroll:true});toast('已匯入全部店務資料');}catch(e){$('#data-status').textContent=errorText(e);}}
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.filter){const key=b.dataset.filter;updateView({filter:key,selected:null});render();document.querySelector('[data-filter="'+key+'"]')?.focus({preventScroll:true});return;}
+@@ -132,7 +155,7 @@
+  if(b.dataset.next){changeStage(b.dataset.next);return;}
+  if(b.dataset.photo!==undefined){openPhoto(Number(b.dataset.photo));return;}
+  if(b.dataset.removePhoto!==undefined){editData.photos.splice(Number(b.dataset.removePhoto),1);renderEditPhotos();persistDraft();return;}
+- const a=b.dataset.action;if(a==='new'||a==='resume-new')openEditor(null);if(a==='edit'||a==='resume')openEditor(view.selected);if(a==='pickup')openEditor(view.selected,'pickup');if(a==='money')openEditor(view.selected,'money');if(a==='restore-cancel')restoreCancellation();if(a==='back'){updateView({selected:null});render();$('#search').focus({preventScroll:true});}if(a==='undo-stage')undoStage();if(a==='copy-message'){const r=workspace.records.find(x=>x.id===view.selected);navigator.clipboard.writeText(notificationText(r)).then(()=>{$('#copy-status').textContent='已複製，傳送後再記錄已通知。';}).catch(()=>{$('#copy-status').textContent='請選取上方通知文字複製。';});}
++ const a=b.dataset.action;if(a==='new'||a==='resume-new')openEditor(null);if(a==='edit'||a==='resume')openEditor(view.selected);if(a==='pickup')openEditor(view.selected,'pickup');if(a==='money')openEditor(view.selected,'money');if(a==='receive')openEditor(view.selected,'receive');if(a==='receive-balance')receiveBalance();if(a==='undo-payment')undoPayment();if(a==='restore-cancel')restoreCancellation();if(a==='back'){updateView({selected:null});render();$('#search').focus({preventScroll:true});}if(a==='undo-stage')undoStage();if(a==='copy-message'){const r=workspace.records.find(x=>x.id===view.selected);navigator.clipboard.writeText(notificationText(r)).then(()=>{$('#copy-status').textContent='已複製，傳送後再記錄已通知。';}).catch(()=>{$('#copy-status').textContent='請選取上方通知文字複製。';});}
+  if(b.id==='confirm-import')importAll();if(b.id==='cancel-import'){$('#import-confirm').innerHTML='';importData=null;}
+ });
+ $('#search').addEventListener('input',()=>{updateView({query:$('#search').value,selected:null});render();});
+@@ -152,6 +175,8 @@
+ $('#export-button').onclick=exportAll;
+ $('#import-file').onchange=e=>inspectImport(e.target.files[0]);
+ $('#photo-close').onclick=()=>$('#photo-dialog').close();
++matchMedia('(max-width:760px)').addEventListener('change',()=>{if(workspace)placeNewEntry();});
+ window.addEventListener('online',updateConnectivity);window.addEventListener('offline',updateConnectivity);
+ (async()=>{try{db=await openDatabase();workspace=await load();view=structuredClone(workspace.view);$('#search').value=view.query;render();updateConnectivity();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});}catch(e){$('#detail').innerHTML='<div class="inline-error">店務資料尚未開啟。請重新整理後再試。</div>';}})();
+ })();
++
+--- 307/styles.css
++++ 310/styles.css
+@@ -226,3 +226,198 @@
+ .ticket-pager button{width:44px;min-width:44px}
+ .money-summary{flex-wrap:wrap}
+ @media(max-width:760px){.ticket-header{flex-wrap:wrap}.back-button{min-width:44px}.ticket-pager button{width:44px;min-width:44px}}
++
++
++/* 310: the repair bench keeps the original photograph, commitment and collection work together. */
++:root{--ink:#302f27;--muted:#635f50;--green:#5b3928;--paper:#fcf8ed;--canvas:#e8e1d3;--line:#c9bda6;--ochre:#bd8449}
++body{background:var(--canvas)}
++.primary:hover{background:#462a1d}
++.quiet:hover{background:#e8dfcc}
++.topbar{background:#f7f1e4;padding:12px 24px;min-height:70px}
++.brand{font-family:"Noto Serif CJK TC","Songti TC",serif;letter-spacing:.04em}
++.brand-mark{color:#f6e8bd}
++#main{max-width:1680px;grid-template-columns:280px minmax(0,1fr)}
++.queue{padding:24px 16px;background:#e8e1d3}
++.queue-title h1{font-size:1rem}
++.queue-title #queue-count{font-size:.75rem}
++.filters{gap:2px;margin-bottom:16px}
++.filters button{font-size:.8rem;padding:7px 8px}
++.ticket-row{padding:17px 8px}
++.ticket-row.selected{background:#f5eddb;box-shadow:inset 3px 0 #795033}
++.ticket-no{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#6e5a3e;font-size:.85rem;letter-spacing:.02em}
++.row-name{font-family:"Noto Serif CJK TC",serif;font-size:1.2rem}
++.row-shoe{font-size:.82rem}
++.row-meta{font-size:.78rem;flex-wrap:wrap}
++.pending-dot{font-size:.75rem;color:#78501f}
++.detail{padding:24px;border-left:1px solid var(--line)}
++.work-ticket{max-width:none;margin:0;padding:20px 24px 0;border-top:4px solid var(--ochre);box-shadow:none}
++.ticket-header{padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--line);gap:8px;flex-wrap:wrap}
++.ticket-header>div{gap:8px;min-width:0;flex-wrap:wrap}
++.ticket-header .ticket-tools{flex-wrap:nowrap}
++.ticket-header .row-stage{font-size:.78rem}
++.ticket-layout{display:grid;grid-template-columns:minmax(240px,30%) minmax(0,1fr);gap:30px;align-items:start}
++.ticket-overview,.ticket-work,.identity{min-width:0}
++.title-group{display:flex;flex-direction:column;align-items:stretch;gap:16px}
++.title-group .identity{min-width:0}
++#shoe-title{font-family:"Noto Serif CJK TC","Songti TC",serif;font-size:2rem;line-height:1.35;color:#4b3526;letter-spacing:.02em}
++.shoe-description{margin:10px 0 0;font-size:.95rem;line-height:1.65;overflow-wrap:anywhere}
++.phone{font-size:.85rem;color:#625640;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
++.ticket-photos{order:-1;width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,96px),1fr));gap:8px}
++.ticket-photos .lead-photo,.ticket-photos .lead-photo:only-child{width:100%;aspect-ratio:4/3;min-width:0;border:1px solid #c9b998;border-radius:1px;background:#eee3cc}
++.lead-photo img{object-fit:contain;width:100%;height:100%}
++.facts{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:14px 0 0;padding:16px 0 20px;border-block:1px solid var(--line)}
++.fact{min-width:0;max-width:100%}
++.pickup-fact{display:flex;flex-direction:row;gap:8px;align-items:center;justify-content:space-between}
++.pickup-fact>div{display:flex;flex-direction:column;gap:4px;min-width:0}
++.fact small{font-size:.75rem;color:#6a5d47}
++.fact strong{font-size:1.05rem;overflow-wrap:anywhere}
++.fact button{margin:0;min-height:44px}
++.pickup-fact button{font-size:.8rem;flex:none;padding:7px 9px}
++.money-fact{display:block;width:100%}
++.money-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7ch),1fr));gap:12px;align-items:start;width:100%}
++.money-summary>div{min-width:0;display:flex;flex-direction:column;gap:3px}
++.money-summary strong{font-size:1.1rem;font-weight:700}
++.money-summary .unrecorded{font-size:.85rem}
++.money-summary .balance{color:#5b3928}
++.money-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:12px}
++.money-actions>button{min-height:44px;padding:8px 10px;font-size:.85rem}
++.money-actions>.primary{background:var(--green);color:#fffaf0;border-color:var(--green);flex:1 1 auto}
++.money-actions>.primary:hover{background:#462a1d}
++.money-actions>.payment-undo{font-size:.8rem;border-color:transparent}
++.paid-label{flex:1;color:#526343;font-size:.85rem;font-weight:650}
++.money-options{position:relative;margin-left:auto;flex:none}
++.money-options>summary{list-style:none;display:grid;place-items:center;width:44px;min-height:44px;cursor:pointer;font-size:1.15rem;font-weight:700;border:1px solid #bcb092;border-radius:3px}
++.money-options>summary::-webkit-details-marker{display:none}
++.money-menu{position:absolute;top:100%;right:0;width:260px;max-width:calc(100vw - 48px);background:var(--paper);border:1px solid var(--line);box-shadow:0 6px 18px #34271d26;padding:6px;z-index:8;display:grid;gap:4px}
++.money-menu button{width:100%;font-size:.9rem;text-align:left;justify-content:flex-start;white-space:normal;padding:10px}
++.working-copy{max-width:none}
++.working-copy>.content-block:first-child{margin-top:0}
++.content-block{margin-top:24px}
++.content-block h2{font-size:.8rem;color:#6c5940;margin-bottom:10px;font-weight:650;letter-spacing:.04em}
++.longtext{font-size:1rem;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
++.customer-commitments{border-left:2px solid #c09b68;padding-left:16px}
++.notification-block{margin-top:24px}
++.notification-head{gap:12px;flex-wrap:wrap}
++.notification-head h2{font-size:.85rem}
++.history-section{border-top:1px solid var(--line);margin-top:24px;font-size:.8rem;color:#66583f}
++.history-section>summary{min-height:44px;padding:12px 0;cursor:pointer}
++.events{font-size:.8rem;margin:0 0 18px}
++.events li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid #ded4c0}
++.events time{margin:0;font-size:.75rem;color:#6b604b}
++.event-copy{min-width:0}
++.events strong{font-weight:550;color:#3e3829}
++.undone{font-size:.8em;color:#6b604b}
++.event-changes{margin-top:3px}
++.event-changes>summary{cursor:pointer;min-height:44px;padding:9px 0;color:#72502b;font-weight:650;overflow-wrap:anywhere}
++.field-change{margin:10px 0 20px;min-width:0}
++.field-change h3{font-size:.85rem;margin:0 0 8px}
++.field-change dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:0}
++.field-change dl>div{min-width:0;background:#f0e9d9;padding:10px}
++.field-change dt{font-size:.75rem;font-weight:650;color:#6b5a3e;margin-bottom:6px}
++.field-change dd{margin:0;font-size:.85rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;color:#3b352a}
++#record-error:empty{display:none}
++.work-ticket>.stage-actions{position:sticky;bottom:0;z-index:5;display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding:10px 0;margin:24px 0 0;border-top:1px solid var(--line);background:var(--paper);box-shadow:0 -8px 0 var(--paper)}
++.stage-actions .primary{flex:0 1 auto;padding:10px 18px;font-size:.95rem}
++.stage-actions .stage-note{font-size:.8rem;flex:1 1 auto;overflow-wrap:anywhere}
++.stage-undo{width:44px;min-width:44px;min-height:44px;flex:none}
++body.workspace-empty #main{max-width:1000px;padding:50px 28px}
++body.workspace-empty .detail{display:block}
++.intake-start{padding:56px;background:#fcf8ed;border-top:0;border-left:10px solid #68432d;min-height:58vh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
++.intake-start>.ticket-no{font-size:2rem;color:#8b653f;font-weight:600}
++.intake-start h1{font-family:"Noto Serif CJK TC","Songti TC",serif;font-size:clamp(2rem,4vw,3.6rem);line-height:1.4;max-width:none;margin:14px 0 28px;letter-spacing:.02em}
++.intake-start p{font-size:1rem}
++.intake-start button{padding:12px 24px}
++#editor .dialog-head,#editor .dialog-foot{background:var(--paper)}
++#editor .dialog-foot{background:#f0e7d4}
++.money-fields output{grid-column:1/-1;font-size:.85rem;line-height:1.6;min-width:0;overflow-wrap:anywhere}
++#editor-fields [name=paymentAmount]{font-size:1.3rem;font-weight:700}
++#editor-fields textarea{white-space:pre-wrap}
++#photo-dialog .dialog-head{background:var(--paper)}
++#photo-dialog{overflow:auto}
++.photo-caption{min-width:0}
++#photo-download{white-space:normal}
++.notice{background:var(--green);pointer-events:none}
++@media(max-width:1100px){
++ #main{grid-template-columns:236px minmax(0,1fr)}
++ .detail{padding:16px}
++ .work-ticket{padding:16px 20px 0}
++ .ticket-layout{grid-template-columns:minmax(0,1fr);gap:24px}
++ .ticket-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
++ .facts{margin:0;border-top:0;padding-top:0;align-self:start}
++ .ticket-photos{max-width:280px}
++ #shoe-title{font-size:1.75rem}
++}
++@media(max-width:760px){
++ .topbar{padding:8px 12px;min-height:60px;gap:8px;align-items:center;flex-wrap:wrap}
++ .brand{font-size:1.25rem;gap:0;white-space:nowrap;letter-spacing:.02em}
++ .brand-mark,.brand small{display:none}
++ .top-actions{gap:4px;flex:none;flex-wrap:nowrap}
++ .top-actions button{padding:8px 10px;white-space:nowrap}
++ body.has-selection #new-button{display:none}
++ #main{display:block;min-height:calc(100dvh - 60px)}
++ .queue{padding:18px 12px}
++ .queue-title{margin-bottom:12px;align-items:center}
++ .queue-title:has(>#new-button) #queue-count{display:none}
++ .queue-title #new-button{font-size:.9rem;padding:8px 10px}
++ .filters button{font-size:.85rem;padding:8px}
++ .detail{padding:0;border:0}
++ .work-ticket{padding:10px 14px 0;min-height:calc(100dvh - 60px)}
++ .ticket-header{margin-bottom:16px;padding-bottom:8px;gap:4px;flex-wrap:wrap}
++ .ticket-header>div{gap:4px}
++ .ticket-header .ticket-tools{margin-left:auto;gap:2px;flex-shrink:0}
++ .ticket-header .ticket-no{font-size:.78rem}
++ .ticket-header .row-stage{font-size:.75rem}
++ .ticket-tools button{padding-inline:7px;font-size:.85rem}
++ .back-button{min-width:44px;padding:0 4px}
++ .back-word{display:none}
++ .ticket-layout{display:block}
++ .ticket-overview{display:block}
++ .title-group{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px 12px;align-items:flex-start}
++ .title-group .identity{flex:1 1 12ch;min-width:0}
++ .ticket-photos{order:0;flex:0 1 112px;width:112px;max-width:100%;gap:6px}
++ .ticket-photos .lead-photo,.ticket-photos .lead-photo:only-child{width:100%;aspect-ratio:4/3}
++ #shoe-title{font-size:1.65rem;line-height:1.35}
++ .shoe-description{font-size:.9rem;line-height:1.65;margin-top:6px}
++ .phone{font-size:.85rem}
++ .facts{margin-top:12px;gap:12px;padding:12px 0 16px;border-block:1px solid var(--line)}
++ .pickup-fact>div{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
++ .pickup-fact strong{font-size:.95rem}
++ .money-summary{grid-template-columns:repeat(auto-fit,minmax(min(100%,7ch),1fr));gap:8px}
++ .money-summary strong{font-size:1.05rem}
++ .money-summary small{font-size:.75rem}
++ .money-actions{margin-top:10px}
++ .money-actions>.primary{flex:1 1 auto;font-size:.95rem}
++ .ticket-work{margin-top:20px}
++ .longtext{font-size:.96rem;line-height:1.8}
++ .content-block{margin-top:22px}
++ .content-block h2{font-size:.8rem;margin-bottom:8px}
++ .customer-commitments{padding-left:12px}
++ .history-section{margin-top:18px}
++ .events li{grid-template-columns:minmax(0,1fr);gap:2px}
++ .field-change dl{grid-template-columns:minmax(0,1fr)}
++ .work-ticket>.stage-actions{margin-top:18px;padding:8px 0;gap:6px}
++ .stage-actions .primary{flex:1 1 auto;min-width:0;font-size:.95rem;padding:9px 12px}
++ .stage-actions .stage-note{font-size:.75rem}
++ body.workspace-empty #main{padding:20px 12px}
++ body.workspace-empty .detail{display:block}
++ .intake-start{padding:30px 20px;border-left-width:6px;min-height:66vh}
++ .intake-start>.ticket-no{font-size:1.5rem}
++ .intake-start h1{font-size:2.15rem;margin:14px 0 24px}
++ #editor .dialog-head{padding:6px 10px}
++ #editor .dialog-foot{padding:7px 10px}
++ #editor-fields{padding:14px 10px}
++}
++@media(max-width:480px){.ticket-pager{display:none}.ticket-photos{flex-basis:100px;width:100px}}
++/* Rendered alternative: a wide receipt header above the full repair instructions. */
++.receipt-route .ticket-layout{display:block}
++.receipt-route .ticket-overview{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:start}
++.receipt-route .title-group{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:20px}
++.receipt-route .ticket-photos{order:0;width:200px}
++.receipt-route .facts{margin:0;padding:0 0 16px}
++.receipt-route .working-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:26px}
++.receipt-route .content-block{margin:0}
++.receipt-route .notification-block{grid-column:1/-1}
++@media(max-width:1100px){.receipt-route .ticket-overview{grid-template-columns:minmax(0,1fr)}.receipt-route .title-group{grid-template-columns:minmax(0,1fr) 180px}.receipt-route .ticket-photos{width:180px}}
++@media(max-width:760px){.receipt-route .ticket-overview,.receipt-route .working-copy{display:block}.receipt-route .title-group{display:flex}.receipt-route .ticket-photos{width:100px}.receipt-route .content-block{margin-top:22px}}
++
++.notice{z-index:8;width:max-content}
+--- 307/sw.js
++++ 310/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='shoebench-307-v1';
++const CACHE='shoebench-310-v1-'+self.registration.scope;
+ const FILES=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(url=>new Request(url,{cache:"reload"})))).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));

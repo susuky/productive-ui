@@ -1,0 +1,1 @@
+const p=r.pages.main;await p.keyboard.press('Escape');return {url:p.url(),controls:await p.locator('input,textarea,button,select').evaluateAll(els=>els.filter(e=>e.getClientRects().length).map(e=>({tag:e.tagName,type:e.getAttribute('type'),aria:e.getAttribute('aria-label'),text:e.textContent,value:e.value}))),text:await p.locator('body').innerText()};

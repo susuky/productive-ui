@@ -330,3 +330,41 @@ html:has(#modal.book-editor-dialog[open]),body:has(#modal.book-editor-dialog[ope
 /* Complete book text grows inside the editor's one scrolling body. */
 .book-editor-dialog textarea{field-sizing:content;height:auto;max-height:none;overflow-y:hidden;resize:vertical}
 .book-editor-dialog #editBookTitle,.book-editor-dialog #editBookNote{max-height:none;overflow-y:hidden}
+
+/* 300: a composed receipt and plain text share the existing download entry. */
+.receipt-download-menu{position:relative}
+.receipt-download-menu>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.4rem;white-space:nowrap}
+.receipt-download-menu>summary::after{content:"⌄"}
+.receipt-download-menu>div{position:absolute;bottom:calc(100% + .3rem);right:0;z-index:8;min-width:11rem;max-width:calc(100vw - 32px);padding:.35rem;border:1px solid var(--control);background:var(--surface);box-shadow:0 8px 24px #302d2720}
+.receipt-download-menu>div>button{display:block;width:100%;text-align:left;min-height:44px;padding:.65rem .7rem;white-space:nowrap;font:inherit}
+.receipt-download-menu>div>button:hover{background:var(--selected)}
+.record-secondary .receipt-download-menu>div{top:100%;bottom:auto}
+.receipt-header{gap:4px 12px;margin-bottom:10px}
+.receipt-header .receipt-code{font-size:1.125rem;line-height:1.4}
+.receipt-header p{margin:0;font-size:1rem;line-height:1.4}
+.receipt-date,.record-summary>.receipt-date{padding:10px 12px;margin:10px 0;gap:4px 12px;align-items:baseline}
+.receipt-date b{font-size:1rem;line-height:1.45}
+@media(min-width:1000px){
+ #bookGrid{row-gap:30px}
+ #bookGrid .book:not(.featured) .cover{height:210px}
+ #bookGrid .book.featured{padding:22px;gap:20px}
+}
+
+.receipt-download-menu>summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);flex:none;margin-inline:2px}
+.record-secondary .receipt-download-menu>summary{font-size:.875rem;line-height:1.5;padding:4px 8px;gap:4px;min-height:44px}
+.record-toolbar .record-code{white-space:nowrap}
+
+/* 319: the book, price and reservation share the narrow first view. */
+@media(max-width:760px){
+ #bookGrid .book.featured{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto auto auto auto;gap:4px 14px;padding:16px;align-items:start}
+ #bookGrid .book.featured>.cover-button{grid-column:1;grid-row:1/4;width:100%;min-width:0;align-self:start}
+ #bookGrid .book.featured>.book-details{display:contents}
+ #bookGrid .book.featured .book-category{grid-column:2;grid-row:1;margin:0}
+ #bookGrid .book.featured .book-title-button{grid-column:2;grid-row:2;margin:0;min-width:0;min-height:44px;line-height:1.45;overflow-wrap:break-word;text-wrap:balance}
+ #bookGrid .book.featured .book-author{grid-column:2;grid-row:3;margin:0}
+ #bookGrid .book.featured .book-footer{grid-column:1/-1;grid-row:4;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin-top:10px;padding-top:10px;border-top:1px solid #bac5af}
+ #bookGrid .book.featured .reserve-button{min-height:44px}
+}
+
+/* Use the available page width when the native vertical scrollbar remains. */
+@media(max-width:760px){dialog.sheet{width:100%;max-width:100%}}

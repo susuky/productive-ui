@@ -1,0 +1,1 @@
+const p=r.pages.main;await p.getByLabel('選擇完整備份',{exact:true}).setInputFiles(r.root+'/evidence/v08/actual-refinement-294/inputs/atlas-fresh-submitted-next-edit.atlas');await p.waitForTimeout(400);return r.slim(await r.snapshot(p,'atlas-restore-preview'));
