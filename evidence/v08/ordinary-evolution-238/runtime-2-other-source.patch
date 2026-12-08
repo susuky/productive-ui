@@ -1,0 +1,37 @@
+diff --git a/docs/studies/plain-brief-photography/studio.css b/docs/studies/plain-brief-photography/studio.css
+--- a/docs/studies/plain-brief-photography/studio.css
++++ b/docs/studies/plain-brief-photography/studio.css
+@@ -37,3 +37,15 @@
+  .studio-owner-notes textarea{min-height:14rem}
+ }
+ .studio-row-copy>span,.studio-row-state,.studio-pending{font-size:.875rem}
++
++/* Native date fields and identity reflow with the reader's text size. */
++.studio{container-name:manri-workspace;container-type:inline-size}
++.studio-followup-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,8em),1fr))}
++.studio-followup-fields>label{min-width:0}
++@container manri-workspace (max-width:16em){
++ .studio-detail-heading{display:grid;grid-template-columns:44px minmax(0,1fr);gap:.5rem .75rem}
++ .studio-detail-heading .studio-back{grid-column:1;grid-row:1}
++ .studio-detail-heading #save-followup{grid-column:2;grid-row:1;justify-self:end}
++ .studio-detail-heading>div{grid-column:1/-1;grid-row:2}
++ .studio-detail-open #studio-feedback{position:static;padding:.5rem 0}
++}
+diff --git a/docs/studies/morrow-press/styles.css b/docs/studies/morrow-press/styles.css
+--- a/docs/studies/morrow-press/styles.css
++++ b/docs/studies/morrow-press/styles.css
+@@ -119,3 +119,14 @@
+  #job-form :is(input,select,textarea){scroll-margin-block:calc(min(20dvh,8rem) + 3rem) 6rem}
+  #job-form fieldset .field-row{grid-template-columns:repeat(auto-fit,minmax(min(100%,8em),1fr))}
+ }
++
++/* At large text sizes, editing keeps the original and Details in a compact bar. */
++@media(max-width:900px){
++ @container work (max-width:18em){
++  .work-heading{grid-template-columns:min(26vw,6rem) minmax(0,1fr)}
++  .work-heading>.specimen{grid-column:1;grid-row:1}
++  .work-heading #edit-details{grid-column:2;grid-row:1;justify-self:end}
++  .work-heading>div{grid-column:1/-1;grid-row:2}
++  .work:has(#job-form:focus-within) .work-heading>div{display:none}
++ }
++}

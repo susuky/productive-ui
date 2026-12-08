@@ -1,0 +1,19 @@
+diff --git a/runner/replay.mjs b/runner/replay.mjs
+--- a/runner/replay.mjs
++++ b/runner/replay.mjs
+@@ -4,6 +4,7 @@
+ import {createRequire} from 'node:module';
+ import {isDeepStrictEqual} from 'node:util';
+ import {enlargeText, observeEnlargedText, restoreText} from './text-enlargement.f1.mjs';
++import {observeMorrowNativeVisibility} from './morrow-native-visibility.mjs';
+ 
+ const [repo, beforeRoot, afterRoot, outDir, selection = 'all'] = process.argv.slice(2);
+ const require = createRequire(path.join(repo, 'package.json'));
+@@ -216,6 +217,7 @@
+     if(exercise)await exercise(report,suffix);
+     await c.bounds(suffix);
+     await c.screen(suffix+'-scrolled');
++    if(label==='print-large'&&includeRoot&&!c.phone&&c.variant==='after')await observeMorrowNativeVisibility(c,pointer);
+     const observation=await page.evaluate(observeEnlargedText,suffix+'-after-native-operation');
+     await c.fact(suffix+'-observed-fonts',observation);
+     await page.evaluate(restoreText);

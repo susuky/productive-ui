@@ -125,3 +125,25 @@
 /* Empty photo feedback does not reserve a second grid row. */
 #photo-error:empty{display:none}
 @media(max-width:760px){#photo-error{grid-column:1/-1}}
+
+/* The title leads the work surface; identity and progress share one disclosure. */
+.detail-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;padding:1.1rem 0 0;gap:.75rem}
+.detail-header .title-field{min-width:0}
+.detail-header .title-field textarea{border-bottom:0;padding:0;line-height:1.4}
+.detail-header .detail-actions{padding-top:.1rem}
+.identity{margin:.35rem 0 1rem}
+.identity summary{gap:.75rem}
+.identity summary .badge{font-size:.875rem;white-space:nowrap}
+.identity summary .record-code{font-size:.8125rem}
+.record .customer{color:var(--ink);font-size:.875rem}
+.record .record-meta{font-size:.8125rem}
+.record .badge{font-size:.8125rem}
+@media(max-width:760px){
+ .detail-header{grid-template-columns:minmax(0,1fr) auto;gap:.35rem .5rem;padding:.6rem 0 0}
+ .detail-header .mobile-back{grid-column:1;grid-row:1;justify-self:start}
+ .detail-header .detail-actions{grid-column:2;grid-row:1;padding:0}
+ .detail-header .title-field{grid-column:1/-1;grid-row:2}
+ .identity summary{gap:.4rem .6rem}
+ .identity summary .record-code{display:none}
+ .identity{margin:.15rem 0 .65rem}
+}
