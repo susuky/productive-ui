@@ -25,3 +25,27 @@ body.is-studio .site-header{min-height:72px}body.is-studio .site-footer{display:
 .studio-list-tools select{width:7.5rem;max-width:45%;flex:0 0 auto}.studio-list-tools input{width:0;flex:1 1 0;min-width:0}
 
 body.is-studio .wordmark span{font-size:12px}
+
+/* The brief and the photographer's working notes remain in the same view. */
+@media(min-width:1200px){
+ .studio-layout{grid-template-columns:minmax(18rem,.65fr) minmax(0,1.5fr)}
+ .studio-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem}
+ .studio-detail-heading,.studio-history{grid-column:1/-1}
+ .studio-detail-heading{margin-bottom:0}
+ .studio-inquiry{margin-top:0;padding:0 0 0 1.25rem;border-top:0;border-left:1px solid var(--rule)}
+ .studio-inquiry-facts{grid-template-columns:1fr}
+ .studio-owner-notes textarea{min-height:14rem}
+}
+.studio-row-copy>span,.studio-row-state,.studio-pending{font-size:.875rem}
+
+/* Native date fields and identity reflow with the reader's text size. */
+.studio{container-name:manri-workspace;container-type:inline-size}
+.studio-followup-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,8em),1fr))}
+.studio-followup-fields>label{min-width:0}
+@container manri-workspace (max-width:16em){
+ .studio-detail-heading{display:grid;grid-template-columns:44px minmax(0,1fr);gap:.5rem .75rem}
+ .studio-detail-heading .studio-back{grid-column:1;grid-row:1}
+ .studio-detail-heading #save-followup{grid-column:2;grid-row:1;justify-self:end}
+ .studio-detail-heading>div{grid-column:1/-1;grid-row:2}
+ .studio-detail-open #studio-feedback{position:static;padding:.5rem 0}
+}

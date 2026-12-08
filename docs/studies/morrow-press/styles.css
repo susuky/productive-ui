@@ -110,3 +110,23 @@
 #save-message::after{content:attr(data-label)}
 
 @media(min-width:901px){.work-body>.specimen{height:auto;max-height:none;overflow:visible;justify-content:flex-start;align-self:start}}
+
+/* The same original stays beside long mobile specifications. */
+@media(max-width:900px){
+ .work-heading{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--rule);grid-template-columns:min(26vw,6rem) minmax(0,1fr) auto;align-items:center}
+ .work-heading .art-button{width:100%;max-width:none}
+ .work-heading .art-button img{max-height:min(20dvh,8rem);object-fit:contain}
+ #job-form :is(input,select,textarea){scroll-margin-block:calc(min(20dvh,8rem) + 3rem) 6rem}
+ #job-form fieldset .field-row{grid-template-columns:repeat(auto-fit,minmax(min(100%,8em),1fr))}
+}
+
+/* At large text sizes, editing keeps the original and Details in a compact bar. */
+@media(max-width:900px){
+ @container work (max-width:18em){
+  .work-heading{grid-template-columns:min(26vw,6rem) minmax(0,1fr)}
+  .work-heading>.specimen{grid-column:1;grid-row:1}
+  .work-heading #edit-details{grid-column:2;grid-row:1;justify-self:end}
+  .work-heading>div{grid-column:1/-1;grid-row:2}
+  .work:has(#job-form:focus-within) .work-heading>div{display:none}
+ }
+}

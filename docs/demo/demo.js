@@ -319,7 +319,7 @@ function visibleTickets() {
 let conversationEntry=null;
 function inbox() {
   if(mode==='after'&&!state.tickets.length)return heading('Conversations','','','0 conversations')+
-    '<section class="conversation-entry" aria-label="New conversation"><form id="inbox-start-form" class="entry-form"><div class="entry-heading"><h1>New conversation</h1><div class="entry-actions"><button class="btn primary" type="submit">Save</button></div></div><label class="entry-subject">Subject<input name="subject" placeholder="Conversation subject" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="entry-message">Message or call note<textarea name="body" rows="10" placeholder="Write the message…" required>'+esc(conversationEntry?.body||'')+'</textarea></label><div class="entry-contact"><label>Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label></div></form></section>';
+    '<section class="conversation-entry" aria-label="New conversation"><form id="inbox-start-form" class="entry-form"><div class="entry-heading"><h1>Start a conversation</h1><div class="entry-actions"><button class="btn primary" type="submit">Save conversation</button></div></div><label class="entry-subject">Subject<input name="subject" placeholder="Conversation subject" value="'+esc(conversationEntry?.subject||'')+'" required></label><label class="entry-message">Message or call note<textarea name="body" rows="10" placeholder="Write the message…" required>'+esc(conversationEntry?.body||'')+'</textarea></label><div class="entry-contact"><label>Name<input name="name" autocomplete="name" placeholder="Full name" value="'+esc(conversationEntry?.name||'')+'" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(conversationEntry?.email||'')+'"></label></div></form></section>';
   const active=state.tickets.filter(t=>t.status!=='archived').length;
   return heading('Conversations','Keep conversations and reply drafts together on this device.','<button class="btn before-control" id="show-archive">'+icon('archive')+'Archived</button>',active+(active===1?' conversation':' conversations'))+
     banner('Your conversations, all in one place','Save conversations, prepare replies, and keep a record of your work.')+
@@ -338,7 +338,7 @@ function thread() {
   const linked=state.notes.filter(n=>n.conversationId===t.id);
   const documentAction=linked.length?'<button class="btn link-document" type="button" data-open-linked-note="'+linked[0].id+'" aria-label="Open document: '+esc(linked[0].title||'Untitled')+'" title="'+esc(linked[0].title||'Untitled')+'">'+icon('note')+'<span class="document-action-label">Open document</span></button>':(state.notes.length?'<button class="btn link-document" id="link-existing-note" type="button" aria-label="Link document" title="Link document">'+icon('note')+'<span class="document-action-label">Link document</span></button>':'');
   const reply=t.status==='archived'?'':'<form class="reply-box" id="reply-form"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Save reply '+icon('send')+'</button></div></form>';
-  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to conversations">'+icon('arrow')+'</button>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>') +documentAction+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">'+icon('more')+'</summary><div><button class="linked-document" id="new-linked-note" type="button">New document</button>'+linkedDocumentActions(t.id)+(linked.length?'<button id="link-existing-note" type="button">Link another document</button>':'')+'<button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="conversation-contact"><strong>'+esc(t.name)+'</strong>'+(t.email?'<a href="mailto:'+esc(t.email)+'">'+esc(t.email)+'</a>':'')+'</div><div class="thread-meta"><span class="tag '+t.status+'">'+status+'</span><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<div class="sent-message"><header><strong>Saved reply</strong><button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'">'+icon('download')+'Download</button></header><p>'+esc(r)+'</p></div>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
+  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to conversations">'+icon('arrow')+'</button>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>') +documentAction+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">'+icon('more')+'</summary><div><button class="linked-document" id="new-linked-note" type="button">New document</button>'+linkedDocumentActions(t.id)+(linked.length?'<button id="link-existing-note" type="button">Link another document</button>':'')+'<button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="conversation-contact"><strong>'+esc(t.name)+'</strong>'+(t.email?'<a href="mailto:'+esc(t.email)+'">'+esc(t.email)+'</a>':'')+'</div><div class="thread-meta"><span class="tag '+t.status+'">'+status+'</span><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<article class="sent-message reply-entry" aria-label="Reply '+(i+1)+'"><button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'" title="Download reply '+(i+1)+'">'+icon('download')+'</button><p>'+esc(r)+'</p></article>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
 }
 function bindTicketList() {
   $$('[data-ticket]').forEach(b=>b.addEventListener('click',()=>{selectedTicket=Number(b.dataset.ticket);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-inbox')?.focus();else $('[data-ticket="'+selectedTicket+'"]')?.focus({preventScroll:true});}));
@@ -495,11 +495,12 @@ function toggleEditorPreview() {
   scrollport.scrollTo({top:scrollTop,behavior:'instant'});
   const writeKey='editor-write-'+selectedNote,readKey='editor-read-'+selectedNote;
   rememberDocumentPosition(selectedNote);
+  const transitionOffset=editorPreview?(positions.get(readKey)?.offset??0):area.selectionStart;
   editorPreview=!editorPreview;
   syncEditorPreview();
   $('.notes-data-menu').open=false;
   if(editorPreview){
-    const saved=positions.get(readKey),offset=saved?.offset??area.selectionStart;
+    const saved=mode==='after'?null:positions.get(readKey),offset=mode==='after'?transitionOffset:(saved?.offset??area.selectionStart);
     const blocks=$$('[data-preview-offset]',preview);
     const target=blocks.filter(el=>Number(el.dataset.previewOffset)<=offset).at(-1)||blocks[0];
     preview.focus({preventScroll:true});
@@ -509,7 +510,10 @@ function toggleEditorPreview() {
   }else{
     const saved=positions.get(writeKey);
     area.focus({preventScroll:true});
-    if(saved){
+    if(mode==='after'){
+      area.setSelectionRange(transitionOffset,transitionOffset);
+      requestAnimationFrame(()=>{if(!editorPreview&&area.isConnected)scrollDocumentPosition(area,transitionOffset);});
+    }else if(saved){
       area.setSelectionRange(saved.start,saved.end,saved.direction);
       requestAnimationFrame(()=>{if(!editorPreview&&area.isConnected){content.scrollTo({top:saved.scrollTop,behavior:'instant'});area.scrollTo({top:saved.areaScrollTop,behavior:'instant'});}});
     }

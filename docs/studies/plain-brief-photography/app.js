@@ -63,6 +63,9 @@ function setSaveStatus(message){
  else if(message)status.textContent=message+(draft.updatedAt?' · '+timeString(draft.updatedAt):'');
  else if(draft.updatedAt)status.textContent='已載入保存的草稿 · '+timeString(draft.updatedAt);
  else status.textContent='尚未開始填寫';
+ const inquiryLabel=hasContent()?'繼續詢問':'詢問拍攝';
+ document.querySelector('.inquiry-link').setAttribute('aria-label',inquiryLabel);
+ document.querySelectorAll('.inquiry-full-label,.inquiry-short-label').forEach(label=>label.textContent=inquiryLabel);
  $('draft-indicator').textContent=hasContent()?'●':'↗';
 }
 function toast(message){
@@ -420,7 +423,7 @@ function renderStudioDetail(){
  if(!item){el.innerHTML='<div class="studio-empty"><h2>把每次對話，接著走。</h2><p>匯入客戶寄來的詢問，或把目前草稿收進追蹤。</p><button type="button" class="button secondary" data-studio-action="import">匯入詢問 ↑</button></div>';return;}
  const v=studioValues(item),d=item.inquiry,field=(label,value)=>value?'<div><dt>'+label+'</dt><dd>'+escStudio(value)+'</dd></div>':'';
  el.innerHTML='<header class="studio-detail-heading"><button type="button" class="text-button studio-back" data-studio-action="back" aria-label="回詢問清單">←</button><div><h2>'+escStudio(d.name||'未填姓名')+'</h2><p>'+escStudio(d.contact)+'</p></div><button id="save-followup" type="submit" form="studio-followup" class="button primary"'+(!studio.drafts[item.id]&&!studioError?' disabled':'')+'>儲存追蹤</button></header>'+
- '<form id="studio-followup"><div class="studio-followup-fields"><label>進度<select name="status" id="followup-status">'+Object.entries(studioStatuses).map(([key,name])=>'<option value="'+key+'"'+(key===v.status?' selected':'')+'>'+name+'</option>').join('')+'</select></label><label>下次追蹤<input name="nextDate" id="followup-date" type="date" value="'+escStudio(v.nextDate)+'"></label></div><label class="studio-owner-notes">追蹤筆記<textarea name="notes" id="followup-notes" rows="3"></textarea></label></form>'+
+ '<form id="studio-followup"><div class="studio-followup-fields"><label>進度<select name="status" id="followup-status">'+Object.entries(studioStatuses).map(([key,name])=>'<option value="'+key+'"'+(key===v.status?' selected':'')+'>'+name+'</option>').join('')+'</select></label><label>下次追蹤<input name="nextDate" id="followup-date" type="date" value="'+escStudio(v.nextDate)+'"></label></div><label class="studio-owner-notes">拍攝安排與追蹤<textarea name="notes" id="followup-notes" rows="3"></textarea></label></form>'+
  '<div class="studio-inquiry"><h3>拍攝需求</h3><dl class="studio-inquiry-facts">'+field('方案',services[d.service]?.name||'先一起討論')+field('人數',d.people)+field('時間',[d.date||d.month,timingNames[d.timing]].filter(Boolean).join(' · '))+field('地點',locationNames[d.location])+'</dl><p class="studio-purpose">'+escStudio(d.purpose)+'</p><p class="studio-prose">'+escStudio(d.notes)+'</p><div class="studio-references">'+d.clientReferences.map(file=>'<button type="button" data-studio-media="'+escStudio(file.id)+'" aria-label="查看原始參考圖：'+escStudio(file.name)+'"><img src="'+escStudio(file.dataUrl)+'" alt=""><span>'+escStudio(file.name)+'</span></button>').join('')+d.references.map(id=>{const p=photos.find(photo=>photo.id===id);return p?'<button type="button" data-studio-reference="'+escStudio(id)+'" aria-label="查看參考作品：'+escStudio(p.title)+'"><img src="'+escStudio(photoSource(p))+'" alt=""><span>'+escStudio(p.title)+'</span></button>':'';}).join('')+'</div></div>'+
  '<details class="studio-history"><summary>追蹤歷程 <span>'+item.history.length+'</span></summary><ol>'+[...item.history].reverse().map(h=>'<li><time>'+escStudio(new Date(h.at).toLocaleString('zh-TW',{hour12:false}))+'</time><strong>'+studioStatuses[h.to.status]+' · '+studioDate(h.to.nextDate)+'</strong><p>'+escStudio(h.to.notes)+'</p></li>').join('')+'</ol></details>';
  $('followup-notes').value=v.notes;
@@ -474,10 +477,26 @@ $('studio-detail').addEventListener('input',event=>{if(event.target.closest('#st
 $('studio-detail').addEventListener('submit',saveStudioFollowup);
 $('studio-export').addEventListener('click',()=>{downloadFile(JSON.stringify(studio,null,2),'application/json;charset=utf-8','慢日-詢問追蹤.json');$('studio-transfer').open=false;studioMessage('全部追蹤、原始詢問、圖片與未完成修改已匯出。');});
 $('studio-import').addEventListener('click',()=>$('studio-import-file').click());
+function readStudioImport(text){
+ const source=text.replace(/\r\n/g,'\n');
+ if(source.trimStart().startsWith('{'))return JSON.parse(source);
+ const split=source.indexOf('\n\n'),header=source.slice(0,split);
+ const boundary=header.match(/boundary=(?:"([^"]+)"|([^;\s]+))/i);
+ if(split<0||!boundary)throw new Error('請選擇慢日產生的詢問 EML 或 JSON。');
+ const part=source.split('--'+(boundary[1]||boundary[2])).find(value=>{
+  const end=value.indexOf('\n\n'),head=value.slice(0,end);
+  return end>=0&&/Content-Type:\s*application\/json/i.test(head)&&/filename="manri-inquiry\.json"/i.test(head);
+ });
+ if(!part)throw new Error('這份郵件未包含慢日原生詢問，請使用客戶下載的完整詢問檔。');
+ const end=part.indexOf('\n\n'),head=part.slice(0,end),body=part.slice(end+2).trim();
+ if(!/Content-Transfer-Encoding:\s*base64/i.test(head))throw new Error('詢問附件的格式不同，請使用慢日產生的完整 EML。');
+ const bytes=Uint8Array.from(atob(body.replace(/\s/g,'')),character=>character.charCodeAt(0));
+ return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+}
 $('studio-import-file').addEventListener('change',async event=>{
  const file=event.target.files[0];if(!file)return;$('studio-transfer').open=false;
  try{
-  const value=JSON.parse(await file.text());studioImport=value.schema==='manri-studio/v1'?{workspace:readStudio(value)}:{inquiry:cleanRecord(value)};
+  const value=readStudioImport(await file.text());studioImport=value.schema==='manri-studio/v1'?{workspace:readStudio(value)}:{inquiry:cleanRecord(value)};
   $('studio-import-description').textContent=studioImport.workspace?'匯入 '+studioImport.workspace.inquiries.length+' 筆追蹤，包含完整詢問、原圖、歷程與未完成修改。這會取代目前的追蹤資料。':'將「'+(studioImport.inquiry.name||'未填姓名')+'」加入追蹤。現有詢問與客戶草稿保持原樣。';
   $('studio-import-error').textContent='';$('studio-confirm-import').hidden=false;
  }catch(error){studioImport=null;$('studio-import-description').textContent='檔案未能匯入。';$('studio-import-error').textContent=error.message;$('studio-confirm-import').hidden=true;}
@@ -487,7 +506,7 @@ $('studio-confirm-import').addEventListener('click',()=>{
  if(!studioImport)return;
  const saved=studioImport.workspace?writeStudio(studioImport.workspace):addStudioInquiry(studioImport.inquiry);
  if(!saved){$('studio-import-error').textContent='尚未存入這台裝置。請保留原始檔案，釋出儲存空間後再試。';return;}
- studioImport=null;studioFilter='all';$('studio-filter').value='all';studioSearch='';$('studio-search').value='';renderStudio();$('studio-import-dialog').close();studioMessage('詢問追蹤已匯入。');
+ studioImport=null;studioFilter='all';$('studio-filter').value='all';studioSearch='';$('studio-search').value='';renderStudio();$('studio-view').classList.toggle('studio-detail-open',!!studioEntry());$('studio-import-dialog').close();studioMessage('詢問追蹤已匯入。');
 });
 $('studio-cancel-import').addEventListener('click',()=>$('studio-import-dialog').close());
 $('studio-media-close').addEventListener('click',()=>$('studio-media-dialog').close());
@@ -496,8 +515,8 @@ $('studio-media-size').addEventListener('click',()=>{const actual=$('studio-medi
 function route(){
  const isInquiry=location.hash==='#inquiry',isStudio=location.hash==='#studio';document.body.classList.toggle('is-inquiry',isInquiry);document.body.classList.toggle('is-studio',isStudio);$('home-view').hidden=isInquiry||isStudio;$('inquiry-view').hidden=!isInquiry;$('studio-view').hidden=!isStudio;
  $('toast').hidden=true;
- document.title=isStudio?'詢問追蹤 — 慢日 MANRI':isInquiry?'我的詢問草稿 — 慢日 MANRI':'慢日 MANRI — 台南人像、家庭與個人品牌攝影';
- if(isStudio){renderStudio();window.scrollTo(0,0);$('studio-title').focus({preventScroll:true});}
+ document.title=isStudio?'詢問追蹤 — 慢日 MANRI':isInquiry?'拍攝詢問 — 慢日 MANRI':'慢日 MANRI — 台南人像、家庭與個人品牌攝影';
+ if(isStudio){renderStudio();$('studio-view').classList.toggle('studio-detail-open',!!studioEntry());window.scrollTo(0,0);(studioEntry()?$('followup-status'):$('studio-title')).focus({preventScroll:true});}
  else if(isInquiry){populateForm();renderSummary();window.scrollTo(0,0);$('inquiry-title').focus({preventScroll:true});}
  else if(location.hash&&location.hash!=='#home'){const target=document.getElementById(location.hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView());}
  else if(location.hash==='#home')window.scrollTo(0,0);
