@@ -57,7 +57,31 @@ function render(){const list=matches();if(!list.some(j=>j.id===selected))selecte
 function selectJob(id){selected=id;document.body.classList.remove('list-mode');history.replaceState(null,'','#'+id);render();window.scrollTo(0,0);}
 function draft(j,artworks){const next=clone(state);if(artworks)Object.assign(next.artworks,artworks);if(same(j,base(j.id)))delete next.drafts[j.id];else next.drafts[j.id]=j;persist(next);state=next;renderList();renderSummary();}
 function readFields(){const j=clone(current());for(const k of ['format','paper','due','status','notes'])j[k]=$('#'+k).value;j.quantity=Number($('#quantity').value);j.sides=Number($('#sides').value);j.inks=[$('#ink1').value,$('#ink2').value];j.trim=$('#trim').checked;return j;}
-function save(event){event?.preventDefault();const j=readFields();if(!hasArtwork(j.art)){details();return;}$('#ink2').setCustomValidity(j.inks[0]===j.inks[1]?'Choose a different second ink.':'');if(!$('#job-form').reportValidity())return;const next=clone(state),idx=next.jobs.findIndex(x=>x.id===selected);if(idx<0)next.jobs.push(j);else next.jobs[idx]=j;delete next.drafts[selected];if(persist(next)){state=next;renderList();renderSummary();}else renderSummary();}
+
+function quoteHTML(j){
+ const c=cost(j),stock=paper[j.paper],art=state.artworks[j.art],original='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art),fileName=/\.svg$/i.test(j.art)?j.art:j.art+'.svg';
+ const line=(label,calculation,value)=>'<tr><td><strong>'+esc(label)+'</strong><small>'+esc(calculation)+'</small></td><td>'+money(value)+'</td></tr>';
+ return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(j.id+' · '+j.title)+' — Morrow Press quote</title><style>'+
+ 'body{margin:0;background:#e7dfd1;color:#302934;font:16px/1.55 Arial,Helvetica,sans-serif}main{max-width:780px;margin:32px auto;padding:40px;background:#fffdf8}header{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #372c3d;padding-bottom:20px}h1,h2,p{margin:0}h1{font:32px Georgia,serif}h2{font:26px Georgia,serif;margin:24px 0 12px}small{display:block;color:#6b625e;font-size:13px}.job{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;margin:24px 0}.job img{display:block;width:100%;max-height:280px;object-fit:contain}.job figure{margin:0}.job figcaption{margin-top:8px;font-size:13px;overflow-wrap:anywhere}.facts{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px}.facts dt{color:#6b625e}.facts dd{margin:0;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #cdc4b7;padding:12px 0;vertical-align:top}td:last-child{text-align:right;white-space:nowrap;padding-left:20px}.total{display:flex;justify-content:space-between;gap:20px;font-size:24px;padding:18px 0;border-bottom:2px solid #372c3d}.notes{white-space:pre-wrap;overflow-wrap:anywhere}footer{margin-top:28px;display:flex;gap:20px;align-items:center;justify-content:space-between}button{font:inherit;background:#372c3d;color:#fff;border:0;border-radius:4px;padding:12px 18px;cursor:pointer}a{color:inherit}@media(max-width:600px){main{margin:0;padding:22px}.job{grid-template-columns:1fr}.job figure{max-width:180px}.facts{grid-template-columns:1fr;gap:2px}.facts dd{margin-bottom:10px}header,footer{flex-wrap:wrap}}@media print{@page{margin:14mm}body,main{background:white}body{line-height:1.4}main{margin:0;padding:0;max-width:none}header{padding-bottom:12px}.job{margin:16px 0;gap:20px}.facts{row-gap:3px}h2{margin:16px 0 8px;break-after:avoid}td{padding:8px 0}.total{padding:12px 0}footer{margin-top:16px}button,.original-download{display:none}header,.job,tr,.total,.pricing{break-inside:avoid}}'+
+ '</style><main><header><div><small>MORROW PRESS · 17 Harker Lane</small><h1>Print quote</h1></div><div>'+esc(j.id)+'<small>'+esc(new Date().toLocaleDateString('en-GB'))+'</small></div></header><h2>'+esc(j.title)+'</h2><p>'+esc(j.client)+'</p><div class="job"><figure><img src="'+esc(imageURL(j))+'" alt="'+esc(j.title+' — '+j.art)+'"><figcaption>'+esc(fileName)+'<br><a class="original-download" href="'+esc(original)+'" download="'+esc(fileName)+'">Download original artwork</a></figcaption></figure><dl class="facts">'+
+ '<dt>Client</dt><dd>'+esc(j.client)+'</dd><dt>Contact</dt><dd>'+esc([j.contact,j.email].filter(Boolean).join(' · ')||'—')+'</dd><dt>Quantity</dt><dd>'+esc(j.quantity)+' copies</dd><dt>Format</dt><dd>'+esc(j.format)+' · '+(j.format==='A5'?'148 × 210':'210 × 297')+' mm</dd><dt>Paper</dt><dd>'+esc(stock.name)+' · '+stock.weight+' gsm</dd><dt>Inks</dt><dd>'+esc(j.inks.join(' + '))+'</dd><dt>Printed sides</dt><dd>'+(j.sides===2?'Two-sided':'One-sided')+'</dd><dt>Finishing</dt><dd>'+(j.trim?'Trim to size':'Untrimmed')+'</dd><dt>Press sheets</dt><dd>'+c.sheets+' A4 sheets</dd><dt>Due</dt><dd>'+esc(j.due)+'</dd><dt>Artwork</dt><dd>'+esc(fileName)+'</dd></dl></div>'+
+ '<section class="pricing"><h2>Price breakdown</h2><table aria-label="Price breakdown in USD"><tbody>'+
+ line('Press setup','$12.00 × '+j.inks.length+' inks × '+j.sides+' sides',c.setup)+
+ line('Ink impressions','$0.035 × '+c.sheets+' sheets × '+j.inks.length+' inks × '+j.sides+' sides',c.ink)+
+ line('Paper',money(stock.cost)+' × '+c.sheets+' sheets',c.paper)+
+ line('Trimming',j.trim?'One trimming charge':'No trimming charge',c.trim)+
+ '</tbody></table><p class="total"><strong>Estimated total · USD</strong><strong>'+money(c.total)+'</strong></p></section>'+
+ '<h2>Production notes</h2><p class="notes">'+esc(j.notes||'—')+'</p><footer><small>Confirm the artwork, print specification and due date with Morrow Press.</small><button type="button" onclick="window.print()">Print / Save PDF</button></footer></main></html>';
+}
+function downloadQuote(){
+ const j=save();if(!j)return;
+ const url=URL.createObjectURL(new Blob([quoteHTML(j)],{type:'text/html;charset=utf-8'})),a=document.createElement('a');
+ a.href=url;a.download=j.id+'-'+j.title.replace(/[\\/:*?"<>|]/g,'_')+'-quote.html';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+ $('#quote-download').title='Quote downloaded · download again';
+}
+
+function save(event){event?.preventDefault();const j=readFields();if(!hasArtwork(j.art)){details();return;}$('#ink2').setCustomValidity(j.inks[0]===j.inks[1]?'Choose a different second ink.':'');if(!$('#job-form').reportValidity())return;const next=clone(state),idx=next.jobs.findIndex(x=>x.id===selected);if(idx<0)next.jobs.push(j);else next.jobs[idx]=j;delete next.drafts[selected];if(persist(next)){state=next;renderList();renderSummary();return clone(j);}renderSummary();return null;}
 function details(){
  const j=current(),form=$('#details-form'),art=form.elements.art;detailArtworks={};$('#art-file').value='';$('#upload-art').disabled=false;form.querySelector('[type=submit]').disabled=false;
  art.innerHTML=Object.keys(state.artworks).map(key=>'<option value="'+esc(key)+'">'+esc(artworkLabel(key))+'</option>').join('');
@@ -111,6 +135,7 @@ function wire(){
   });
  $('#save-message').onclick=()=>hasArtwork(current().art)?reviewChanges():details();
  $('#compare-options').onclick=e=>{const option=e.target.closest('[data-quantity]');if(!option)return;const j=readFields();j.quantity=Number(option.dataset.quantity);draft(j);renderForm();$('#compare-dialog').close();$('#compare').focus({preventScroll:true});};
+ $('#quote-download').onclick=downloadQuote;
  $('#edit-details').onclick=details;
  $('#upload-art').onclick=()=>$('#art-file').click();
  $('#details-dialog').addEventListener('close',()=>{detailArtworks={};$('#art-file').value='';$('#upload-art').disabled=false;$('#details-form [type=submit]').disabled=false;});

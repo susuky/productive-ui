@@ -250,17 +250,22 @@ try {
 
   await test('documents: empty entry, subsequent creation and native reload',async()=>{
     const original={title:'First document / 初次記錄 / 最初の記録',body:'  港邊 field_2026-12-12_notes\n\nCafé Léa — 62.5 kg / 1.75 L.\n\nこの空白段落も、そのまま保存する。  \n'};
-    for(const [width,height,control] of [[1440,900,'#empty-new-note'],[390,844,'#empty-new-note']]){
+    for(const [width,height,embed] of [[1440,900,false],[390,844,false],[320,844,false],[390,844,true],[320,844,true]]){
+      const control='#empty-new-note',caseName=width+(embed?'-embed':'');
       const {context,page}=await session({width,height},false,width<=760);
       try{
-        await page.goto(new URL('demo/?scene=editor&mode=after',baseURL).href,{waitUntil:'load'});
+        await page.goto(new URL('demo/?scene=editor&mode=after'+(embed?'&embed=1':''),baseURL).href,{waitUntil:'load'});
         await visible(page,'.app-shell');assert.equal(await page.locator('[data-note]').count(),0);
+        await visible(page,'.demo-options>summary');
+        const transfer=await page.locator('.demo-options>summary').boundingBox();
+        assert(transfer.width>=44&&transfer.height>=44,'Empty documents retain a 44px Transfer control');
+        assert(transfer.x>=0&&transfer.x+transfer.width<=width+1,'Empty documents Transfer stays within the viewport');
         await page.locator(control).click();await editSavedDocument(page);
         await page.locator('#note-title').fill(original.title);await fillDocumentSource(page,original.body);await page.locator('#save-note').click();
         await openTransfer(page);
         const firstEvent=page.waitForEvent('download');await page.locator('#export-notes').click();
         const firstDownload=await firstEvent,first=JSON.parse(await readDownload(firstDownload));
-        await firstDownload.saveAs(resolve(output,'assets','first-document-'+width+'-'+control.slice(1)+'.json'));
+        await firstDownload.saveAs(resolve(output,'assets','first-document-'+caseName+'-'+control.slice(1)+'.json'));
         assert.equal(first.notes.length,1);assert.equal(first.notes[0].title,original.title);assert.equal(first.notes[0].body,original.body);
         await page.reload({waitUntil:'load'});await visible(page,'.app-shell');
         if(!(await page.locator('#note-title').isVisible()))await page.locator('[data-note]').first().click();
@@ -268,7 +273,7 @@ try {
         await openTransfer(page);
         const secondEvent=page.waitForEvent('download');await page.locator('#export-notes').click();
         const secondDownload=await secondEvent,second=JSON.parse(await readDownload(secondDownload));
-        await secondDownload.saveAs(resolve(output,'assets','first-document-'+width+'-'+control.slice(1)+'-reopened.json'));
+        await secondDownload.saveAs(resolve(output,'assets','first-document-'+caseName+'-'+control.slice(1)+'-reopened.json'));
         assert.deepEqual(second.notes,first.notes);await noOverflow(page);
         if(await page.locator('#back-notes').isVisible())await page.locator('#back-notes').click();
         await page.locator('#new-note').click();await editSavedDocument(page);
@@ -279,7 +284,7 @@ try {
         await openTransfer(page);
         const nextEvent=page.waitForEvent('download');await page.locator('#export-notes').click();
         const nextDownload=await nextEvent,nextPayload=JSON.parse(await readDownload(nextDownload));
-        await nextDownload.saveAs(resolve(output,'assets','two-documents-'+width+'.json'));
+        await nextDownload.saveAs(resolve(output,'assets','two-documents-'+caseName+'.json'));
         assert.equal(nextPayload.notes.length,2);
         assert.deepEqual(nextPayload.notes.find(n=>n.id===first.notes[0].id),first.notes[0]);
         const added=nextPayload.notes.find(n=>n.id!==first.notes[0].id);

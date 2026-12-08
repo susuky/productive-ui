@@ -179,3 +179,9 @@
 .save-state:has(#save-message:disabled):not(.error){display:none}
 #save:disabled{opacity:1;background:var(--paper);color:var(--muted);border:1px solid var(--rule);cursor:default}
 @media(max-width:900px){.work-heading h1{display:block;-webkit-line-clamp:unset;overflow:visible}}
+
+/* Customer quote and save stay in the estimate's existing action area. */
+.quote>.quote-actions{display:flex;align-items:center;justify-content:flex-end;gap:.6rem;flex:0 1 auto;padding:0;border:0}
+.quote .quote-actions #save{max-width:none;flex:none}
+.quote-actions #quote-download{flex:none;white-space:nowrap}
+@media(max-width:700px){.quote{flex-wrap:wrap}.quote>.quote-actions{margin-left:auto}.quote-actions #save,.quote-actions #quote-download{padding-inline:.7rem}}

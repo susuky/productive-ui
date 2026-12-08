@@ -51,9 +51,11 @@ function save({manual=false,edited=true,quiet=false}={}){
 }
 function updateSaveButton(){
  const saved=!dirty&&!storageError&&!!draft.updatedAt,button=$('save-draft');
- const label=button.querySelector('.save-label'),text=saved?'已存':'儲存';
+ const fromStudio=location.hash==='#inquiry?from=studio';
+ const label=button.querySelector('.save-label'),text=fromStudio?'加入追蹤':saved?'已存':'儲存';
  if(label.textContent!==text)label.firstChild.data=text;
- button.title=saved?'已保存 · '+timeString(draft.updatedAt)+'；再次儲存':'儲存草稿';
+ button.title=fromStudio?'儲存詢問並加入追蹤':saved?'已保存 · '+timeString(draft.updatedAt)+'；再次儲存':'儲存草稿';
+ button.setAttribute('aria-label',fromStudio?'儲存詢問並加入追蹤':'儲存草稿');
 }
 function setSaveStatus(message){
  updateSaveButton();
@@ -270,7 +272,19 @@ form.addEventListener('change',event=>{
 });
 form.addEventListener('compositionstart',()=>composing=true);form.addEventListener('compositionend',()=>composing=false);
 form.addEventListener('keydown',e=>{if(e.key==='Enter'&&(composing||e.isComposing))e.preventDefault();});
-form.addEventListener('submit',event=>{event.preventDefault();if(composing)return;const edited=fields.some(k=>draft[k]!==$(k).value);fields.forEach(k=>draft[k]=$(k).value);const saved=save({manual:true,edited});renderSummary();toast(saved?'詢問草稿已保存':'儲存失敗，可在移轉草稿下載完整內容。');});
+form.addEventListener('submit',event=>{
+ event.preventDefault();if(composing)return;
+ const edited=fields.some(k=>draft[k]!==$(k).value);fields.forEach(k=>draft[k]=$(k).value);
+ const saved=save({manual:true,edited});renderSummary();
+ if(location.hash==='#inquiry?from=studio'){
+  if(!saved){toast('儲存失敗，可在移轉草稿下載完整內容。');return;}
+  if(!hasContent()){toast('請填寫拍攝詢問。');$('name').focus();return;}
+  if(addStudioInquiry(draft)){location.hash='studio';}
+  else toast('尚未加入追蹤，草稿已保留。請再按「加入追蹤」。');
+  return;
+ }
+ toast(saved?'詢問草稿已保存':'儲存失敗，可在移轉草稿下載完整內容。');
+});
 function archiveFilename(extension){
  const parts=[draft.name,draft.purpose].map((value,index)=>Array.from(value.trim().replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-')).slice(0,index?32:24).join('')).filter(Boolean);
  return 'manri-'+(parts.join('—')||'inquiry')+'-'+(draft.date||draft.month||new Date().toISOString().slice(0,10))+'.'+extension;
@@ -452,7 +466,7 @@ function openStudioInquiry(){
   if(!save({edited:false})){draft=previous;setSaveStatus();return;}
   renderGallery();populateForm();renderSummary();
  }
- location.hash='inquiry';
+ location.hash='inquiry?from=studio';
 }
 function renderStudio(){
  const matches=studioMatches();if(!matches.some(item=>item.id===studio.selectedId))studio.selectedId=matches[0]?.id||null;
@@ -540,8 +554,12 @@ $('studio-media-close').addEventListener('click',()=>$('studio-media-dialog').cl
 $('studio-media-size').addEventListener('click',()=>{const actual=$('studio-media-stage').classList.toggle('actual');$('studio-media-size').textContent=actual?'符合視窗':'原始尺寸';$('studio-media-size').setAttribute('aria-pressed',String(actual));});
 
 function route(){
- const isInquiry=location.hash==='#inquiry',isStudio=location.hash==='#studio';document.body.classList.toggle('is-inquiry',isInquiry);document.body.classList.toggle('is-studio',isStudio);$('home-view').hidden=isInquiry||isStudio;$('inquiry-view').hidden=!isInquiry;$('studio-view').hidden=!isStudio;
+ const fromStudio=location.hash==='#inquiry?from=studio',isInquiry=location.hash==='#inquiry'||fromStudio,isStudio=location.hash==='#studio';document.body.classList.toggle('is-inquiry',isInquiry);document.body.classList.toggle('is-studio',isStudio);$('home-view').hidden=isInquiry||isStudio;$('inquiry-view').hidden=!isInquiry;$('studio-view').hidden=!isStudio;
  $('toast').hidden=true;
+ const back=document.querySelector('.inquiry-back'),saveButton=$('save-draft'),sendButton=$('open-handoff');
+ back.href=fromStudio?'#studio':'#work';back.setAttribute('aria-label',fromStudio?'回詢問追蹤':'回作品選輯');
+ saveButton.classList.toggle('primary',fromStudio);saveButton.classList.toggle('secondary',!fromStudio);
+ sendButton.classList.toggle('primary',!fromStudio);sendButton.classList.toggle('secondary',fromStudio);
  document.title=isStudio?'詢問追蹤 — 慢日 MANRI':isInquiry?'拍攝詢問 — 慢日 MANRI':'慢日 MANRI — 台南人像、家庭與個人品牌攝影';
  if(isStudio){renderStudio();$('studio-view').classList.toggle('studio-detail-open',!!studioEntry());window.scrollTo(0,0);(studioEntry()?$('followup-status'):$('studio-title')).focus({preventScroll:true});}
  else if(isInquiry){populateForm();renderSummary();window.scrollTo(0,0);$('inquiry-title').focus({preventScroll:true});}

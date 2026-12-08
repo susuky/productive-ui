@@ -1,0 +1,37 @@
+{
+  "id": 25,
+  "ok": true,
+  "result": {
+    "servers": {
+      "b276": {
+        "pid": 1259695,
+        "exit": null,
+        "signal": "SIGTERM"
+      },
+      "b277": {
+        "pid": 1113423,
+        "exit": null,
+        "signal": "SIGTERM"
+      },
+      "a276": {
+        "pid": 1290166,
+        "exit": null,
+        "signal": "SIGTERM"
+      },
+      "a277": {
+        "pid": 1290172,
+        "exit": null,
+        "signal": "SIGTERM"
+      }
+    },
+    "browsers": [
+      "main"
+    ],
+    "bookCss": "s enter earlier without reducing the editorial type scale. */\n@media(min-width:761px){\n #main:has(.masthead){padding-top:16px}\n .masthead{padding-block:14px 16px}\n .masthead .eyebrow{margin-bottom:6px}\n .catalog-toolbar{padding-block:12px 18px}\n}\n@media(max-width:760px){\n #bookGrid .book-author{font-size:.875rem;font-weight:500;color:#3d493d;line-height:1.6}\n #bookGrid .book-category{font-size:.8125rem;font-weight:500;color:#3d493d;line-height:1.6}\n}\n\n/* The entire workspace is reachable from the existing command row. */\n.header-actions{display:flex;align-items:center;gap:.4rem}\n.workspace-data{flex:none;width:44px;min-width:44px;min-height:44px;padding:.65rem}\n.workspace-data svg{width:20px;height:20px;fill:var(--paper,#f6f4ec);stroke:currentColor;stroke-width:1.4}\n.reservation-table .record-code,.reservation-table .record-meta,.reservation-table .pickup-week{font-size:.875rem;line-height:1.55;color:#555c50}\n.reservation-table .record-meta{margin-top:.3rem}\n.reservation-table .row-actions{align-items:center;gap:.75rem}\n.reservation-table .row-actions .text-button{font-size:.875rem;min-height:44px}\n\n/* Keep the editor's manuscript as the single scrolling surface. */\nhtml:has(#modal.book-editor-dialog[open]),body:has(#modal.book-editor-dialog[open]){overflow:hidden;overscroll-behavior:none}\n\n/* Complete book text grows inside the editor's one scrolling body. */\n.book-editor-dialog textarea{field-sizing:content;height:auto;max-height:none;overflow-y:hidden;resize:vertical}\n.book-editor-dialog #editBookTitle,.book-editor-dialog #editBookNote{max-height:none;overflow-y:hidden}\n",
+    "helpers": {
+      "openProduct": "async function(name,slot='before'){s=browsers[slot];const prior=pages[slot+'-'+name];p=prior&&!prior.isClosed()?prior:await s.context.newPage();pages[slot+'-'+name]=p;await p.setViewportSize({width:1440,height:1000});const group=['stillwork','borrowed'].includes(name)?276:277;const port=(slot==='before'?25780:25782)+(group===277?1:0);await p.goto('http://127.0.0.1:'+port+routes[name]);await p.reload();await p.waitForTimeout(250);return true;}",
+      "targetState": "async function(name,slot='before'){await openProduct(name,slot);if(name==='stillwork'){await p.getByRole('button',{name:/^Daniel Wu/}).click();}if(name==='borrowed'){await p.locator('#query').fill('折疊工作台');await p.getByRole('button',{name:'續填預約',exact:true}).click();}if(name==='morrow'){await p.locator('#search').fill('Riverside winter walk');await p.getByRole('button',{name:/^Riverside winter walk/}).click();}if(name==='manri'){await p.getByRole('button',{name:/^沈以禾/}).click();}if(name==='frame'){await p.locator('#search').fill('工作桌上的土');await p.getByRole('button',{name:/^工作桌上的土/}).click();}if(name==='bookshop'){await p.locator('#navBooks').click();await p.getByRole('button',{name:'接續新書草稿',exact:true}).click();}return true;}",
+      "loadNative": "async function(name,file){file=file||path.join(inputs,{stillwork:'stillwork-workspace.json',borrowed:'borrowed-all.json',morrow:'morrow-workspace.json',manri:'manri-tracking.json',frame:'frame-all.json',bookshop:'bookshop-all.json'}[name]);let chooser;\nif(name==='stillwork'){await p.locator('summary').filter({hasText:'Transfer'}).click();chooser=p.waitForEvent('filechooser');await p.getByRole('button',{name:'Import workspace',exact:true}).click();await(await chooser).setFiles(file);await p.locator('#confirm-notes-import').click();}\nif(name==='borrowed'){await p.locator('summary').filter({hasText:'資料'}).click();chooser=p.waitForEvent('filechooser');await p.locator('#import').click();await(await chooser).setFiles(file);await p.locator('#confirm-simple').click();}\nif(name==='morrow'){await p.getByLabel('Workspace menu',{exact:true}).click();chooser=p.waitForEvent('filechooser');await p.locator('#import').click();await(await chooser).setFiles(file);await p.locator('#confirm-import').click();}\nif(name==='manri'){await p.getByLabel('移轉詢問追蹤',{exact:true}).click();chooser=p.waitForEvent('filechooser');await p.locator('#studio-import').click();await(await chooser).setFiles(file);await p.locator('#studio-confirm-import').click();}\nif(name==='frame'){await p.locator('#data-open').click();chooser=p.waitForEvent('filechooser');await p.locator('#import-open').click();await(await chooser).setFiles(file);await p.locator('#confirm-action').click();}\nif(name==='bookshop'){await p.getByRole('button',{name:'資料與移轉',exact:true}).click();await p.locator('#backupFile').setInputFiles(file);await p.getByRole('button',{name:'匯入並取代',exact:true}).click();await p.getByRole('button',{name:'完成',exact:true}).click();}\nawait p.waitForTimeout(350);return {name,file,url:p.url()};\n}"
+    }
+  }
+}

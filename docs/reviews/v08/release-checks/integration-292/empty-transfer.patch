@@ -1,0 +1,95 @@
+--- a/docs/demo/demo.js
++++ b/docs/demo/demo.js
+@@ -568,7 +568,7 @@
+  let host=$('.demo-bar');
+  if(mode==='after'){
+   if(scene==='inbox')host=phone&&!detailOpen?$('.demo-bar'):$('.thread-top')||$('.entry-actions')||$('.heading-actions');
+-  else if(scene==='editor'&&phone&&!detailOpen)host=$('.notes-list-head');
++  else if(scene==='editor'&&phone&&!detailOpen)host=state.notes.length?$('.notes-list-head'):$('.document-start');
+   else host=$('.heading-actions');
+  }
+  transfer.classList.toggle('work-transfer',mode==='after');(host||$('.demo-bar')).append(transfer);
+--- a/docs/demo/refinement-276.css
++++ b/docs/demo/refinement-276.css
+@@ -86,3 +86,5 @@
+ body.mode-after .demo-options.work-transfer>summary .backup-label{display:inline}
+ body.mode-after .demo-options.work-transfer>summary .current-mode{display:none}
+ @media(max-width:760px){body.mode-after .demo-options.work-transfer>summary{width:44px;padding:0}body.mode-after .demo-options.work-transfer>summary .backup-label{display:none}body.mode-after .thread-top{gap:4px}}
++
++@media(max-width:760px){body.mode-after .document-start:has(>.work-transfer){gap:12px}body.mode-after .document-start:has(>.work-transfer) #empty-new-note{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}body.mode-after .document-start>.demo-options.work-transfer{align-self:flex-start;margin-top:12px!important}}
+--- a/docs/demo/index.html
++++ b/docs/demo/index.html
+@@ -12,7 +12,7 @@
+ <link rel="stylesheet" href="v08.css?v=35">
+ <link rel="stylesheet" href="experience.css?v=75">
+ <script src="document-editor.js?v=276" defer></script>
+-<script src="demo.js?v=276-transfer-1" defer></script>
++<script src="demo.js?v=292-transfer" defer></script>
+ <title>Stillwork — Local Conversations and Documents</title>
+ <meta name="description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/demo/">
+@@ -28,7 +28,7 @@
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://susuky.github.io/productive-ui/demo/#page","name":"Stillwork — Local Conversations and Documents","description":"Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.","url":"https://susuky.github.io/productive-ui/demo/","inLanguage":"en","about":{"@id":"https://susuky.github.io/productive-ui/demo/#app","@type":"WebApplication","name":"Stillwork","url":"https://susuky.github.io/productive-ui/demo/"}}</script>
+ <link rel="stylesheet" href="evolution.css?v=214">
+ <link rel="stylesheet" href="refinement-214.css">
+-<link rel="stylesheet" href="refinement-276.css?v=276">
++<link rel="stylesheet" href="refinement-276.css?v=292-transfer">
+ </head>
+ <body class="mode-after direction-b design-a">
+ <a class="skip-link" href="#workspace">Skip to workspace</a>
+--- a/docs/demo/sw.js
++++ b/docs/demo/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='stillwork-refinement276-final';
+-const ASSETS=['document-editor.js?v=276','refinement-276.css?v=276','refinement-214.css','./','./index.html','./demo.js?v=276-final','./evolution.css?v=214','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
++const CACHE='stillwork-refinement292-transfer';
++const ASSETS=['document-editor.js?v=276','refinement-276.css?v=292-transfer','refinement-214.css','./','./index.html','./demo.js?v=292-transfer','./evolution.css?v=214','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}return r}).catch(async()=>{const c=await caches.open(CACHE);return await c.match(e.request)||e.request.mode==='navigate'&&await c.match('./index.html')}));});
+--- a/scripts/verify-demo.mjs
++++ b/scripts/verify-demo.mjs
+@@ -250,17 +250,22 @@
+ 
+   await test('documents: empty entry, subsequent creation and native reload',async()=>{
+     const original={title:'First document / 初次記錄 / 最初の記録',body:'  港邊 field_2026-12-12_notes\n\nCafé Léa — 62.5 kg / 1.75 L.\n\nこの空白段落も、そのまま保存する。  \n'};
+-    for(const [width,height,control] of [[1440,900,'#empty-new-note'],[390,844,'#empty-new-note']]){
++    for(const [width,height,embed] of [[1440,900,false],[390,844,false],[320,844,false],[390,844,true],[320,844,true]]){
++      const control='#empty-new-note',caseName=width+(embed?'-embed':'');
+       const {context,page}=await session({width,height},false,width<=760);
+       try{
+-        await page.goto(new URL('demo/?scene=editor&mode=after',baseURL).href,{waitUntil:'load'});
++        await page.goto(new URL('demo/?scene=editor&mode=after'+(embed?'&embed=1':''),baseURL).href,{waitUntil:'load'});
+         await visible(page,'.app-shell');assert.equal(await page.locator('[data-note]').count(),0);
++        await visible(page,'.demo-options>summary');
++        const transfer=await page.locator('.demo-options>summary').boundingBox();
++        assert(transfer.width>=44&&transfer.height>=44,'Empty documents retain a 44px Transfer control');
++        assert(transfer.x>=0&&transfer.x+transfer.width<=width+1,'Empty documents Transfer stays within the viewport');
+         await page.locator(control).click();await editSavedDocument(page);
+         await page.locator('#note-title').fill(original.title);await fillDocumentSource(page,original.body);await page.locator('#save-note').click();
+         await openTransfer(page);
+         const firstEvent=page.waitForEvent('download');await page.locator('#export-notes').click();
+         const firstDownload=await firstEvent,first=JSON.parse(await readDownload(firstDownload));
+-        await firstDownload.saveAs(resolve(output,'assets','first-document-'+width+'-'+control.slice(1)+'.json'));
++        await firstDownload.saveAs(resolve(output,'assets','first-document-'+caseName+'-'+control.slice(1)+'.json'));
+         assert.equal(first.notes.length,1);assert.equal(first.notes[0].title,original.title);assert.equal(first.notes[0].body,original.body);
+         await page.reload({waitUntil:'load'});await visible(page,'.app-shell');
+         if(!(await page.locator('#note-title').isVisible()))await page.locator('[data-note]').first().click();
+@@ -268,7 +273,7 @@
+         await openTransfer(page);
+         const secondEvent=page.waitForEvent('download');await page.locator('#export-notes').click();
+         const secondDownload=await secondEvent,second=JSON.parse(await readDownload(secondDownload));
+-        await secondDownload.saveAs(resolve(output,'assets','first-document-'+width+'-'+control.slice(1)+'-reopened.json'));
++        await secondDownload.saveAs(resolve(output,'assets','first-document-'+caseName+'-'+control.slice(1)+'-reopened.json'));
+         assert.deepEqual(second.notes,first.notes);await noOverflow(page);
+         if(await page.locator('#back-notes').isVisible())await page.locator('#back-notes').click();
+         await page.locator('#new-note').click();await editSavedDocument(page);
+@@ -279,7 +284,7 @@
+         await openTransfer(page);
+         const nextEvent=page.waitForEvent('download');await page.locator('#export-notes').click();
+         const nextDownload=await nextEvent,nextPayload=JSON.parse(await readDownload(nextDownload));
+-        await nextDownload.saveAs(resolve(output,'assets','two-documents-'+width+'.json'));
++        await nextDownload.saveAs(resolve(output,'assets','two-documents-'+caseName+'.json'));
+         assert.equal(nextPayload.notes.length,2);
+         assert.deepEqual(nextPayload.notes.find(n=>n.id===first.notes[0].id),first.notes[0]);
+         const added=nextPayload.notes.find(n=>n.id!==first.notes[0].id);
