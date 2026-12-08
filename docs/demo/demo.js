@@ -370,7 +370,7 @@ function bindInbox() {
 function fitReply(){
   const field=$('#reply-text');if(!field)return;
   if(mode!=='after'){field.style.removeProperty('height');return;}
-  field.style.height='auto';field.style.height=Math.min(field.scrollHeight,Math.max(54,Math.min(320,innerHeight*.34)))+'px';
+  field.style.removeProperty('height');
   if(document.activeElement===field){
     const form=$('#reply-form'),region=$('.thread-content');
     const clipped=form.getBoundingClientRect().bottom-region.getBoundingClientRect().bottom;
@@ -568,7 +568,7 @@ function placeTransfer(){
  let host=$('.demo-bar');
  if(mode==='after'){
   if(scene==='inbox')host=phone&&!detailOpen?$('.demo-bar'):$('.thread-top')||$('.entry-actions')||$('.heading-actions');
-  else if(scene==='editor'&&phone&&!detailOpen)host=$('.notes-list-head');
+  else if(scene==='editor'&&phone&&!detailOpen)host=state.notes.length?$('.notes-list-head'):$('.demo-bar');
   else host=$('.heading-actions');
  }
  transfer.classList.toggle('work-transfer',mode==='after');(host||$('.demo-bar')).append(transfer);

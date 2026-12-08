@@ -66,6 +66,8 @@ Integration254 preserves the faces in MANRI’s family photograph and starts the
 
 </details>
 
+[Current complete-work comparison284](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-284/):206 original screenshots accompany direct inquiry-to-tracking, accepted Save-to-quote sequencing, complete customer quotation and enlarged-text working surfaces. [Cue295](https://susuky.github.io/productive-ui/reviews/v08/cue-refinement-295/) brings the first unfinished task on a390px phone from y1297.22 to y304.75 with full content retained.
+
 ## Improve the product through use
 
 The agent takes responsibility for the visual direction and the user's complete journey:
@@ -81,6 +83,30 @@ In Productive UI’s independent Atlas248 copy, the first weight field at390 ×6
 The Skill loads relevant chapters when needed: art direction, typography, color, layout, interaction, motion, accessibility, design systems, platforms, charts, diagrams, frontend engineering and refinement. [Read the shipping Skill](skills/productive-ui/SKILL.md).
 
 ## Independent reviews
+
+Fresh290 operated all six complete284 workspaces. All six earn daily adoption after native import, actual ordinary work, whole browser/server closure, offline reopening, fresh restoration and genuine new work. Their remaining findings concern enlarged-text vertical efficiency, secondary controls and customer-document presentation. Each score below belongs to its exact source and the reviewer's original scale.
+
+| Exact reviewed input | Score | Daily use | World-class decision |
+|---|---:|---|---|
+| Training Atlas278 · cold287 | 76/100 | Conditional | No |
+| Kanso278 · cold287 | 83/100 | Conditional | No |
+| Stillwork284 · cold290 | 8.7/10 | Yes | No |
+| 借物所284 · cold290 | 8.6/10 | Yes | No |
+| Morrow284 · cold290 | 9.0/10 | Yes | No |
+| MANRI284 · cold290 | 8.6/10 | Yes | No |
+| Frame284 · cold290 | 8.9/10 | Yes | No |
+| 頁邊284 · cold290 | 8.6/10 | Yes | No |
+| 履修所288 · cold291 | 88.9/100 | Yes | No |
+| Cue286 B · cold289 | 8.36/10 | Yes | No |
+
+[Six products290](docs/reviews/v08/ordinary-cold-290/VERDICT-SEALED.md) · [Atlas/Kanso287](docs/reviews/v08/actual-cold-287/VERDICT.md) · [Shoe291](docs/reviews/v08/shoe-cold-291/VERDICT-SEALED.md) · [Cue A/B289](docs/reviews/v08/cue-cold-289/INDEPENDENT-REVIEW.md).
+
+The shorter Skill285 receives **8.84/10** from fresh286: primary and sole-Skill adoption Yes, autonomous improvement Yes, novice world-class acceptance No. [Sealed Skill judgment](docs/reviews/v08/novice-cold-286/SKILL-VERDICT.md) · [Nine official-source comparisons](docs/reviews/v08/novice-cold-286/OFFICIAL-ADOPTION-COMPARISON.md).
+
+Atlas/Kanso287 retains its final native-export browser failures. [Unchanged-source replay293](docs/reviews/v08/export-diagnosis-293/RESULTS.md) completes four native downloads over two whole restarts using separately spawned installed Chrome. Complete work survives; the original scores remain sealed.
+
+<details>
+<summary>Earlier264/279 judgments and original inputs</summary>
 
 Fresh279 sealed its rubric before operating the complete276/277 workspaces. Stillwork, Borrowed and the bookshop meet that reviewer’s world-class rule. Frame silently drops an enabled quote request during saving and receives the presealed5.9/10 cap; MANRI’s indirect intake flow receives daily adoption No. The table keeps each report’s original score scale.
 
@@ -98,6 +124,8 @@ Fresh279 sealed its rubric before operating the complete276/277 workspaces. Stil
 [Original six-product279 verdict](docs/reviews/v08/ordinary-cold-279/VERDICT.md) · [Presealed rubric](docs/reviews/v08/ordinary-cold-279/RUBRIC.md) · [Atlas/Kanso264](docs/reviews/v08/actual-cold-264/PRODUCT-VERDICT.md).
 
 All six complete whole-browser/server restart, offline first navigation, fresh import and genuinely new saved work with existing records, drafts, originals and history retained. Morrow still lacks customer-facing quote output. Initial failed actions and later successful attempts remain in the same verdict.
+
+</details>
 
 <details>
 <summary>Earlier264/271 judgments and exact inputs</summary>

@@ -66,6 +66,8 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 </details>
 
+[目前六產品完整比較284](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-284/) 保留206張原始畫面，實作詢問後直接追蹤、儲存後正確接續報價、完整客戶報價及大字體工作區。[Cue295](https://susuky.github.io/productive-ui/reviews/v08/cue-refinement-295/) 在390px手機將第一個未完成任務由y1297.22移到y304.75，完整內容均保留。
+
 ## 從實際使用中自主改進
 
 Agent 承擔視覺選擇與完整使用流程：
@@ -81,6 +83,30 @@ Productive UI 的獨立 Atlas248 副本將390 ×667手機的第一個重量欄�
 Skill 依需求載入視覺方向、字體、色彩、版面、互動、動態、可及性、設計系統、平台、圖表、圖解、前端工程與持續改進章節。[閱讀正式 Skill](skills/productive-ui/SKILL.md)。
 
 ## 獨立審查
+
+全新290操作六個284完整工作區，原生匯入、日常工作、關閉瀏覽器與後端、離線重開、全新環境還原及真正新增工作均完成，六個產品都獲得日常採用 Yes。尚待改善的是大字體垂直效率、次要控制，以及交給客人的文件呈現。下表保留確切受評來源與各評審的原評分尺度。
+
+| 確切受評版本 | 分數 | 願意日用 | 世界級判定 |
+|---|---:|---|---|
+| Training Atlas278 · cold287 | 76/100 | Conditional | No |
+| Kanso278 · cold287 | 83/100 | Conditional | No |
+| Stillwork284 · cold290 | 8.7/10 | Yes | No |
+| 借物所284 · cold290 | 8.6/10 | Yes | No |
+| Morrow284 · cold290 | 9.0/10 | Yes | No |
+| MANRI284 · cold290 | 8.6/10 | Yes | No |
+| Frame284 · cold290 | 8.9/10 | Yes | No |
+| 頁邊284 · cold290 | 8.6/10 | Yes | No |
+| 履修所288 · cold291 | 88.9/100 | Yes | No |
+| Cue286 B · cold289 | 8.36/10 | Yes | No |
+
+[Six products290](docs/reviews/v08/ordinary-cold-290/VERDICT-SEALED.md) · [Atlas/Kanso287](docs/reviews/v08/actual-cold-287/VERDICT.md) · [Shoe291](docs/reviews/v08/shoe-cold-291/VERDICT-SEALED.md) · [Cue A/B289](docs/reviews/v08/cue-cold-289/INDEPENDENT-REVIEW.md)。
+
+精簡後的 Skill285 獲全新286評為 **8.84／10**：主要採用、只裝此 Skill、自主改善皆為 Yes；無設計背景做出世界級產品的判定為 No。[封存的 Skill 判定](docs/reviews/v08/novice-cold-286/SKILL-VERDICT.md) · [九個官方來源的比較](docs/reviews/v08/novice-cold-286/OFFICIAL-ADOPTION-COMPARISON.md)。
+
+Atlas／Kanso287 保留最後原生匯出時的瀏覽器失敗。[來源未改的293重播](docs/reviews/v08/export-diagnosis-293/RESULTS.md) 改以外部啟動的已安裝 Chrome，兩次完整重開共完成四個原生下載。完整工作內容保留，原評分維持封存。
+
+<details>
+<summary>較早264／279的判定與原始受評版本</summary>
 
 全新279先封存標準，再操作276／277的完整資料。Stillwork、借物所與頁邊通過該評審的世界級門檻；Frame在儲存中按報價會無聲失效，依事前規則封頂5.9／10。慢日的新增詢問需繞經移轉選單，日常採用為No。下表保留各份報告的原評分尺度。
 
@@ -98,6 +124,8 @@ Skill 依需求載入視覺方向、字體、色彩、版面、互動、動態�
 [六產品279原始判定](docs/reviews/v08/ordinary-cold-279/VERDICT.md) · [事前標準](docs/reviews/v08/ordinary-cold-279/RUBRIC.md) · [Atlas／Kanso264](docs/reviews/v08/actual-cold-264/PRODUCT-VERDICT.md)。
 
 六個產品的完整關閉、離線先開啟、全新環境匯入與真正新增工作都完成，原有紀錄、草稿、原圖與歷史均保留。Morrow尚缺面向客人的報價輸出；初期操作失敗及稍後成功結果均保留在同一份判定。
+
+</details>
 
 <details>
 <summary>較早264／271判斷及其確切受評版本</summary>

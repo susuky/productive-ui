@@ -1,0 +1,128 @@
+[
+  {
+    "target": "docs/demo/demo.js",
+    "beforeEqual": false,
+    "afterEqual": false,
+    "bytes": 93806,
+    "currentDiffToBefore": "--- \n+++ \n@@ -565,7 +565,12 @@\n }\n function placeTransfer(){\n  const transfer=$('.demo-options'),phone=matchMedia('(max-width:760px)').matches;\n- let host=mode==='after'?(scene==='inbox'?(phone&&!detailOpen?$('.demo-bar'):$('.thread-top')||$('.entry-actions')||$('.heading-actions')):$('.heading-actions')):$('.demo-bar');\n+ let host=$('.demo-bar');\n+ if(mode==='after'){\n+  if(scene==='inbox')host=phone&&!detailOpen?$('.demo-bar'):$('.thread-top')||$('.entry-actions')||$('.heading-actions');\n+  else if(scene==='editor'&&phone&&!detailOpen)host=state.notes.length?$('.notes-list-head'):$('.demo-bar');\n+  else host=$('.heading-actions');\n+ }\n  transfer.classList.toggle('work-transfer',mode==='after');(host||$('.demo-bar')).append(transfer);\n }\n function placeDocumentMeta(){\n"
+  },
+  {
+    "target": "docs/demo/index.html",
+    "beforeEqual": false,
+    "afterEqual": false,
+    "bytes": 7546,
+    "currentDiffToBefore": "--- \n+++ \n@@ -12,7 +12,7 @@\n <link rel=\"stylesheet\" href=\"v08.css?v=35\">\n <link rel=\"stylesheet\" href=\"experience.css?v=75\">\n <script src=\"document-editor.js?v=276\" defer></script>\n-<script src=\"demo.js?v=276-final\" defer></script>\n+<script src=\"demo.js?v=292-transfer\" defer></script>\n <title>Stillwork — Local Conversations and Documents</title>\n <meta name=\"description\" content=\"Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.\">\n <link rel=\"canonical\" href=\"https://susuky.github.io/productive-ui/demo/\">\n@@ -28,7 +28,7 @@\n <script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://susuky.github.io/productive-ui/demo/#page\",\"name\":\"Stillwork — Local Conversations and Documents\",\"description\":\"Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.\",\"url\":\"https://susuky.github.io/productive-ui/demo/\",\"inLanguage\":\"en\",\"about\":{\"@id\":\"https://susuky.github.io/productive-ui/demo/#app\",\"@type\":\"WebApplication\",\"name\":\"Stillwork\",\"url\":\"https://susuky.github.io/productive-ui/demo/\"}}</script>\n <link rel=\"stylesheet\" href=\"evolution.css?v=214\">\n <link rel=\"stylesheet\" href=\"refinement-214.css\">\n-<link rel=\"stylesheet\" href=\"refinement-276.css?v=276\">\n+<link rel=\"stylesheet\" href=\"refinement-276.css?v=292-transfer\">\n </head>\n <body class=\"mode-after direction-b design-a\">\n <a class=\"skip-link\" href=\"#workspace\">Skip to workspace</a>\n"
+  },
+  {
+    "target": "docs/demo/refinement-276.css",
+    "beforeEqual": false,
+    "afterEqual": false,
+    "bytes": 9588,
+    "currentDiffToBefore": "--- \n+++ \n@@ -86,3 +86,5 @@\n body.mode-after .demo-options.work-transfer>summary .backup-label{display:inline}\n body.mode-after .demo-options.work-transfer>summary .current-mode{display:none}\n @media(max-width:760px){body.mode-after .demo-options.work-transfer>summary{width:44px;padding:0}body.mode-after .demo-options.work-transfer>summary .backup-label{display:none}body.mode-after .thread-top{gap:4px}}\n+\n+@media(max-width:760px){body.mode-after .document-start #empty-new-note{width:100%;min-width:0;white-space:normal;overflow-wrap:normal;word-break:normal}}\n"
+  },
+  {
+    "target": "docs/demo/sw.js",
+    "beforeEqual": false,
+    "afterEqual": false,
+    "bytes": 993,
+    "currentDiffToBefore": "--- \n+++ \n@@ -1,5 +1,5 @@\n-const CACHE='stillwork-refinement276-final';\n-const ASSETS=['document-editor.js?v=276','refinement-276.css?v=276','refinement-214.css','./','./index.html','./demo.js?v=276-final','./evolution.css?v=214','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];\n-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));\n+const CACHE='stillwork-refinement292-transfer';\n+const ASSETS=['document-editor.js?v=276','refinement-276.css?v=292-transfer','refinement-214.css','./','./index.html','./demo.js?v=292-transfer','./evolution.css?v=214','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];\n+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));\n self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));\n self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}return r}).catch(async()=>{const c=await caches.open(CACHE);return await c.match(e.request)||e.request.mode==='navigate'&&await c.match('./index.html')}));});\n"
+  },
+  {
+    "target": "docs/studies/borrowed-workshop/candidate-v2/app.js",
+    "beforeEqual": true,
+    "afterEqual": false,
+    "bytes": 27512,
+    "currentDiffToBefore": ""
+  },
+  {
+    "target": "docs/studies/borrowed-workshop/candidate-v2/style.css",
+    "beforeEqual": true,
+    "afterEqual": false,
+    "bytes": 23628,
+    "currentDiffToBefore": ""
+  },
+  {
+    "target": "docs/studies/borrowed-workshop/candidate-v2/sw.js",
+    "beforeEqual": true,
+    "afterEqual": false,
+    "bytes": 725,
+    "currentDiffToBefore": ""
+  },
+  {
+    "target": "docs/studies/frame-studio/app.js",
+    "beforeEqual": true,
+    "afterEqual": false,
+    "bytes": 37867,
+    "currentDiffToBefore": ""
+  },
+  {
+    "target": "docs/studies/frame-studio/sw.js",
+    "beforeEqual": true,
+    "afterEqual": false,
+    "bytes": 1217,
+    "currentDiffToBefore": ""
+  },
+  {
+    "target": "docs/studies/morrow-press/app.js",
+    "beforeEqual": true,
+    "afterEqual": false,
+    "bytes": 23499,
+    "currentDiffToBefore": ""
+  },
+  {
+    "target": "docs/studies/morrow-press/index.html",
+    "beforeEqual": true,
+    "afterEqual": false,
+    "bytes": 10176,
+    "currentDiffToBefore": ""
+  },
+  {
+    "target": "docs/studies/morrow-press/styles.css",
+    "beforeEqual": true,
+    "afterEqual": false,
+    "bytes": 26278,
+    "currentDiffToBefore": ""
+  },
+  {
+    "target": "docs/studies/morrow-press/sw.js",
+    "beforeEqual": true,
+    "afterEqual": false,
+    "bytes": 581,
+    "currentDiffToBefore": ""
+  },
+  {
+    "target": "docs/studies/plain-brief-bookshop/refinement-18/evolution.css",
+    "beforeEqual": true,
+    "afterEqual": false,
+    "bytes": 23670,
+    "currentDiffToBefore": ""
+  },
+  {
+    "target": "docs/studies/plain-brief-bookshop/refinement-18/sw.js",
+    "beforeEqual": true,
+    "afterEqual": false,
+    "bytes": 795,
+    "currentDiffToBefore": ""
+  },
+  {
+    "target": "docs/studies/plain-brief-photography/app.js",
+    "beforeEqual": true,
+    "afterEqual": false,
+    "bytes": 54031,
+    "currentDiffToBefore": ""
+  },
+  {
+    "target": "docs/studies/plain-brief-photography/evolution.css",
+    "beforeEqual": true,
+    "afterEqual": false,
+    "bytes": 16435,
+    "currentDiffToBefore": ""
+  },
+  {
+    "target": "docs/studies/plain-brief-photography/sw.js",
+    "beforeEqual": true,
+    "afterEqual": false,
+    "bytes": 1205,
+    "currentDiffToBefore": ""
+  }
+]

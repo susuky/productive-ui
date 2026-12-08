@@ -260,3 +260,11 @@
  .hero .hero-copy>.button{flex:0 0 auto;order:0}
  .hero .hero-description{flex:1 1 100%;order:1}
 }
+
+/* All inquiry actions stay in their existing toolbar at enlarged text sizes. */
+@media(max-width:600px){
+ .inquiry-heading{margin-inline:calc(8px - var(--page))}
+ .inquiry-heading .inquiry-actions{display:grid;grid-template-columns:minmax(0,1fr) max-content;flex:0 1 auto;min-width:0}
+ .inquiry-heading .inquiry-actions #save-draft{min-width:44px;max-width:100%;white-space:normal}
+ .inquiry-heading .inquiry-actions #open-handoff{padding-inline:8px}
+}

@@ -1,4 +1,14 @@
 # v0.8 review and iteration record
+
+## Current sealed observations 286–291 and integrated284
+
+- [Six-product290](ordinary-cold-290/VERDICT-SEALED.md): exact284 Stillwork8.7, Borrowed8.6, Morrow9.0, MANRI8.6, Frame8.9 and Bookshop8.6/10. All daily Yes, world-class No. Full inputs, originals, pending work, cold/offline return, fresh native restore and genuine new work remain in the evidence.
+- [Atlas/Kanso287](actual-cold-287/VERDICT.md): exact278 receives76/83 out of100, daily Conditional, world-class No. Its final native-export Chrome failures remain sealed. [Unchanged-source293 replay](export-diagnosis-293/RESULTS.md) completes four native downloads over two complete restarts with a different browser launch/download setup.
+- [Skill285 judged by286](novice-cold-286/SKILL-VERDICT.md):8.84/10, primary and sole adoption Yes, autonomous improvement Yes, novice world-class No; [nine official-source comparisons](novice-cold-286/OFFICIAL-ADOPTION-COMPARISON.md).
+- [Cue A/B289](cue-cold-289/INDEPENDENT-REVIEW.md):7.43/8.36, daily No/Yes, world-class No/No. [Native refinement295](cue-refinement-295/) retains complete content while putting the next unfinished cue earlier.
+- [Shoe291](shoe-cold-291/VERDICT-SEALED.md): exact288 receives88.9/100, daily Yes, world-class No. Full native files and original collection incidents remain.
+- [Integrated284](ordinary-refinement-284/):18 exact runtime files,206 raw screenshots, genuine customer outputs and complete native continuity. [Integration292](release-checks/integration-292/README.md) also ships the shorter Skill285 core and current public/machine-readable entry.
+
 ## Sealed279 — complete276/277 work
 
 [Independent verdict](ordinary-cold-279/VERDICT.md) · [Presealed rubric](ordinary-cold-279/RUBRIC.md) · [Scores](ordinary-cold-279/SCORES.json). Stillwork9.2, Borrowed9.2 and 頁邊9.3/10 meet this reviewer’s world-class rule. Morrow9.1 lacks customer quote output; MANRI8.9 is not adopted for daily intake; Frame5.9 applies the presealed primary-operation cap after an enabled quote request was silently dropped during saving. All six complete full native cold/offline/fresh import and next new work with original content, drafts, media and history retained.

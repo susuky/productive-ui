@@ -1,0 +1,57 @@
+(node:884050) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=true (727.887593ms)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: during_training, batch=true (26.651439ms)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: after_training, batch=false (29.208998ms)
+✔ whole-workout save retains 4 recorded and 8 planned through reload, history and statistics: during_training, batch=false (23.708944ms)
+✔ failed whole-workout save retains a completed edit and planned input, then retry persists exactly the intended results (43.055874ms)
+✔ untouched incomplete planned prescription does not block saving the four actual sets (35.490993ms)
+✔ newly added input saves as planned with edited existing plans through reload: batch=true (116.256976ms)
+✔ newly added input saves as planned with edited existing plans through reload: batch=false (40.430851ms)
+✔ a new planned row keeps an otherwise fully recorded workout active: batch=true (56.562023ms)
+✔ a new planned row keeps an otherwise fully recorded workout active: batch=false (166.408445ms)
+✔ Record then unrecord survives whole-workout Save and reload without losing values: batch=true (59.669173ms)
+✔ Record then unrecord survives whole-workout Save and reload without losing values: batch=false (37.6465ms)
+✔ Finish reveals its workout while retaining the history date, page and detail mode (25.309261ms)
+✔ save retains an explicit analysis return with its selection and scroll (26.042265ms)
+✔ Undo delete restores a new set with its exact edited fields and Save keeps it through reload (71.389858ms)
+✔ recorded sets persist without a second commit and stay active until explicit Finish: batch=true (152.242685ms)
+✔ recorded sets persist without a second commit and stay active until explicit Finish: batch=false (163.415471ms)
+✔ all recorded sets do not implicitly finish through ordinary Save: batch=true (62.558005ms)
+✔ all recorded sets do not implicitly finish through ordinary Save: batch=false (61.174473ms)
+✔ recorded sets remain visible by default for correction and can be folded explicitly (37.529909ms)
+✖ saved prescriptions are not unsaved changes; editing a plan stays pending until its existing progress save commits (72.807292ms)
+✔ after-training Save retains planned values and explicit Record updates progress: batch=true (65.530677ms)
+✔ after-training Save retains planned values and explicit Record updates progress: batch=false (57.332376ms)
+✔ after-training saved actual survives reload and explicit unrecord remains unrecorded: batch=true (72.034726ms)
+✔ after-training saved actual survives reload and explicit unrecord remains unrecorded: batch=false (59.947774ms)
+✔ after-training Save keeps an incomplete new set pending alongside complete planned values (38.863034ms)
+✔ after-training effort-only explicit Record counts a real set without inventing load or reps (66.416929ms)
+✔ immediate reload after a new set is written never restores its old draft over a later saved correction (57.85833ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 27
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3580.054502
+
+✖ failing tests:
+
+test at tests/training-save-planned.test.ts:319:1
+✖ saved prescriptions are not unsaved changes; editing a plan stays pending until its existing progress save commits (72.807292ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(nodes(f.view().render()).some(element=>element.props['data-ux-action']==='save_workout_bottom'&&element.props.disabled))
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/actual-refinement-278/atlas-source/tests/training-save-planned.test.ts:327:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -323,3 +323,10 @@ dialog.sheet>.dialog-heading{padding-block:12px;gap:12px}
 .reservation-table .record-meta{margin-top:.3rem}
 .reservation-table .row-actions{align-items:center;gap:.75rem}
 .reservation-table .row-actions .text-button{font-size:.875rem;min-height:44px}
+
+/* Keep the editor's manuscript as the single scrolling surface. */
+html:has(#modal.book-editor-dialog[open]),body:has(#modal.book-editor-dialog[open]){overflow:hidden;overscroll-behavior:none}
+
+/* Complete book text grows inside the editor's one scrolling body. */
+.book-editor-dialog textarea{field-sizing:content;height:auto;max-height:none;overflow-y:hidden;resize:vertical}
+.book-editor-dialog #editBookTitle,.book-editor-dialog #editBookNote{max-height:none;overflow-y:hidden}
