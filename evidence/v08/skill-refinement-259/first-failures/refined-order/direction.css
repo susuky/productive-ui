@@ -1,0 +1,84 @@
+/* Attendance slips: date and seat stubs connect the programme, the record and the side editor. */
+:root{--color-background:#ece9de;--color-surface:#fff9ec;--color-text:#183e3a;--color-muted:#546660;--color-border:#aab6a7;--color-accent:#1a5d50;--color-action-text:#fff9ec;--color-selection:#e0eadb;--color-positive:#265d47;--color-negative:#8d382e;--color-attention:#84611f;--ticket-paper:#f5d17b;--ticket-ink:#173f39}
+.header{width:100%;max-width:none;margin:0;padding:1.1rem max(2rem,calc((100vw - 80rem)/2));background:var(--ticket-ink);color:#fff9ec;border:0}
+.brand{font-size:1.4rem;font-weight:750}.brand span,.local{color:#d6e0d0}.brand span{margin-left:1.5rem}
+.workspace{max-width:80rem;width:calc(100% - 4rem);margin:2rem auto}
+.courses{gap:1.25rem;margin-bottom:2.2rem}
+.lesson,.lesson[aria-pressed=true]{grid-template-columns:6rem minmax(0,1fr);gap:0;min-height:11rem;border:0;border-radius:0;background:#f7f3e6;color:var(--color-text);box-shadow:0 2px 0 #b4b5a6}
+.lesson[aria-pressed=true]{background:var(--ticket-ink);color:#fff9ec}
+.date{background:#e0dac4;color:var(--color-text);border:0;border-right:1px dashed #879a88;padding:.75rem}.lesson[aria-pressed=true] .date{background:var(--ticket-paper)}
+.date strong{font-size:3.5rem;font-weight:800;line-height:1.15;letter-spacing:-.04em}.date span{font-size:.875rem}
+.lesson-info{padding:1.3rem 1.5rem}.course-name{font-size:1.55rem;font-weight:750}.course-time,.course-place{font-size:.875rem;line-height:1.5;margin-top:.3rem}.lesson[aria-pressed=true] .course-time,.lesson[aria-pressed=true] .course-place{color:#dce6d6}.seats{font-size:.875rem;margin-top:.8rem}
+.detail-head{align-items:center;border-bottom:0;padding-bottom:1.25rem}h1{font-size:2rem;font-weight:750;line-height:1.35;margin:0 0 .4rem}#course-summary{font-size:.875rem;display:block;line-height:1.6}
+.primary{background:var(--ticket-ink);border:1px solid var(--ticket-ink);border-radius:0;color:#fff9ec;min-height:46px;white-space:nowrap;font-weight:650}
+.roster-bar{padding:.25rem 0;border-top:2px solid var(--ticket-ink);border-bottom:1px solid var(--color-border)}.filters{gap:1.5rem}.filters button{border-bottom:0;min-height:44px;padding:.65rem 0;font-size:.875rem}.filters button[aria-pressed=true]{color:var(--ticket-ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}.roster-bar>span{font-size:.8125rem}
+.roster{margin-top:1rem;gap:1rem}.person{grid-template-columns:5.75rem minmax(11rem,1fr) minmax(15rem,1.1fr) auto;grid-template-areas:"count identity contact actions" "count note note note" "count cancel cancel cancel";gap:0;background:#fff9ec;border:0;box-shadow:0 2px 0 #c4c5b3;padding:0;align-items:stretch}
+.person .identity{grid-area:identity;padding:1.5rem 1.4rem}.person .identity>strong{font-size:1.6rem;font-weight:750;line-height:1.45}
+.person .status{display:table;margin-top:.45rem;font-size:.75rem;color:var(--color-positive);background:#e4ebd9;padding:.15rem .4rem}.person .status.cancelled{color:#8d382e;background:#efe0d2}.person .status.draft{color:#72531c;background:#f9edc9}
+.person .contact{grid-area:contact;padding:1.75rem 1rem 1rem 0;font-size:1rem;overflow-wrap:anywhere}.person .email{font-size:.875rem;margin-top:.35rem}
+.person .people{grid-area:count;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding:1.5rem .5rem;background:var(--ticket-paper);border-right:1px dashed #879a88;gap:.4rem;line-height:1.1}
+.person .people strong{font-size:3.1rem;line-height:1.1;font-weight:750;font-variant-numeric:tabular-nums}.person .people>span{font-size:.875rem}
+.person:has(.status.cancelled) .people{background:#ddd6c3}
+.row-actions{grid-area:actions;align-self:start;padding:1.65rem 1.3rem 1rem .5rem;gap:.5rem}.small-action{border:0;background:var(--ticket-ink);color:#fff9ec;border-radius:0;min-width:44px;min-height:44px;font-size:.875rem}.small-action:hover{background:#275a4d}.danger-text{min-width:44px;padding:.6rem .5rem;font-size:.875rem}
+.person .note{grid-area:note;border-top:1px dashed #aab6a7;font-size:.9375rem;line-height:1.8;margin:0 1.4rem;padding:1rem 0 1.3rem;color:#435950;white-space:pre-wrap}
+.person .cancel-note{grid-area:cancel;margin:0 1.4rem;padding:0 0 1.25rem;font-size:.875rem;color:var(--color-negative)}
+.empty{padding:2rem 0;background:transparent;border:0;border-bottom:1px dashed var(--color-border);text-align:left}
+dialog.pui-dialog{border:0;border-radius:0;background:#fff9ec;color:var(--ticket-ink)}
+dialog::backdrop{background:#15352e66}
+#registration-dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(34rem,100vw);height:100dvh;max-height:100dvh;max-width:100vw;box-shadow:-15px 0 55px #173c312b}
+#registration-dialog form{height:100%;max-height:100dvh}
+.dialog-head{background:var(--ticket-ink);color:#fff9ec;padding:1.5rem 1.75rem;border:0}
+.dialog-head h2{font-size:1.75rem;font-weight:750;line-height:1.4}.dialog-head p{color:#d6e3cf;font-size:.875rem;line-height:1.6;margin-top:.5rem}
+.close{border:1px solid #95b0a0;border-radius:0;color:#fff9ec;background:transparent;font:400 2rem/1 Arial,sans-serif}
+.fields{grid-template-columns:minmax(0,1fr) 6rem;align-content:start;gap:1.25rem 1.5rem;padding:1.5rem 1.75rem;flex:1}
+.field{font-size:.8125rem;color:var(--color-muted);gap:.45rem}
+.field input,.field textarea{background:#f4ecd9;color:var(--ticket-ink);border:0;border-bottom:2px solid #8c9e87;border-radius:0;padding:.7rem .6rem;min-height:46px}
+#reg-name,#reg-people{font-size:1.7rem;line-height:1.4;font-weight:650}
+.field-phone,.field-email,.wide,.capacity-note,.field-error{grid-column:1/-1}.capacity-note,.field-error{margin:-.65rem 0 0;font-size:.8125rem}
+.field textarea{font-size:1rem;line-height:1.7;min-height:8rem}
+.dialog-footer{background:var(--ticket-ink);border:0;padding:1.2rem 1.75rem}
+.dialog-footer p{color:#e2e8d7;font-size:.8125rem;min-height:0}.dialog-footer p:empty{display:none}.dialog-footer p.error{color:#ffd8c9}
+.dialog-footer .quiet{border:1px solid #93ac99;border-radius:0;background:transparent;color:#fff9ec}
+.dialog-footer .primary{background:var(--ticket-paper);border-color:var(--ticket-paper);color:var(--ticket-ink)}
+#cancel-dialog{width:min(31rem,calc(100vw - 2rem))}#cancel-dialog .quiet{color:#fff9ec}#cancel-dialog .danger{border-radius:0;background:#f0b6a5;color:#531d17;border-color:#f0b6a5}
+@media(max-width:950px){.person{grid-template-columns:4.5rem minmax(0,1fr) auto;grid-template-areas:"count identity actions" "count contact contact" "note note note" "cancel cancel cancel"}.person .identity{padding:1rem 1.25rem .4rem}.person .contact{padding:.2rem 1.25rem 1rem}.person .people{padding:1.1rem .4rem}.person .people strong{font-size:2.4rem}.row-actions{padding:1.1rem 1.1rem 0 .4rem}.person .note{margin:.5rem 1.25rem 0}.person .cancel-note{margin:0 1.25rem}.lesson{grid-template-columns:5rem minmax(0,1fr)}.lesson-info{padding:1.1rem}.course-name{font-size:1.25rem}}
+@media(max-width:600px){.header{padding:1rem 1.125rem}.brand{font-size:1.1875rem}.local{font-size:.75rem}.workspace{width:calc(100% - 2.25rem);margin:1rem auto}.courses{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-bottom:1.25rem}.lesson,.lesson[aria-pressed=true]{grid-template-columns:1fr;min-height:0}.date{display:flex;flex-direction:row;gap:.5rem;padding:.3rem .6rem;border-right:0;border-bottom:1px dashed #879a88}.date strong{font-size:1.9rem}.date span{font-size:.75rem}.lesson-info{padding:.7rem}.course-name{font-size:1rem;line-height:1.45}.course-time,.course-place{font-size:.75rem;line-height:1.5;margin-top:.3rem}.seats{font-size:.8125rem;line-height:1.55;margin-top:.5rem}.detail-head{gap:.6rem;align-items:start;padding-bottom:1rem}h1{font-size:1.4rem;line-height:1.4;margin:0 0 .45rem}#course-summary{font-size:.8125rem;line-height:1.6}.primary{min-width:6.4rem;padding:.65rem .6rem;font-size:.875rem}.roster-bar{padding:0;gap:.5rem}.filters{gap:.9rem}.filters button{font-size:.875rem}.roster-bar>span{font-size:.75rem}.roster{margin-top:.75rem}
+.person{grid-template-columns:3rem minmax(0,1fr) auto;grid-template-areas:"count identity actions" "contact contact contact" "note note note" "cancel cancel cancel"}.person .identity{padding:.9rem .75rem}.person .identity>strong{font-size:1.25rem}.person .people{padding:1rem .15rem;gap:.3rem}.person .people strong{font-size:1.7rem}.person .people>span{font-size:.75rem}.row-actions{padding:1.1rem .45rem 0 0;gap:.2rem}.small-action{padding:.5rem .5rem;font-size:.8125rem}.danger-text{font-size:.8125rem;padding:.5rem .2rem;min-width:40px}.person .contact{padding:.7rem 1rem 1rem;font-size:.9375rem}.person .email{font-size:.8125rem}.person .note{margin:0 1rem;padding:.85rem 0 1rem;font-size:.875rem}.person .cancel-note{margin:0 1rem;padding-bottom:1rem;font-size:.8755rem}
+.dialog-head{padding:1.25rem}.dialog-head h2{font-size:1.55rem}.fields{grid-template-columns:minmax(0,1fr) 5.5rem;padding:1.25rem;gap:1rem 1rem}.field-phone,.field-email,.wide,.capacity-note,.field-error{grid-column:1/-1}.capacity-note,.field-error{margin:-.4rem 0 0}.field textarea{min-height:7.5rem;font-size:.9375rem}#reg-name,#reg-people{font-size:1.5rem}.dialog-footer{padding:1rem 1.25rem}.dialog-footer>div{gap:.75rem}}
+
+/* Chosen refinement: bring the roster forward and keep the same fields usable as text grows. */
+@media(min-width:1001px){
+ .workspace{display:grid;grid-template-columns:minmax(12rem,22%) minmax(0,1fr);gap:2.5rem}
+ .courses{grid-template-columns:1fr;gap:1rem;align-content:start;margin:0}
+ .lesson,.lesson[aria-pressed=true]{grid-template-columns:4.5rem minmax(0,1fr);min-height:10.5rem}
+ .lesson-info{padding:1rem}.course-name{font-size:1.1875rem}.date strong{font-size:2.7rem}
+ .course-time,.course-place{font-size:.8125rem}
+}
+.fields{display:flex;flex-wrap:wrap;align-content:start}
+.fields>.field-name{flex:3 1 13ch}
+.fields>.field-people{flex:1 1 8ch;min-width:min(100%,8ch)}
+.fields>.field-phone,.fields>.field-email,.fields>.wide,.fields>.capacity-note,.fields>.field-error{flex:0 0 100%}
+.form-date,.form-time{white-space:nowrap}
+.dialog-head .close:focus-visible,.dialog-footer button:focus-visible{outline-color:var(--ticket-paper);outline-offset:3px}
+.row-actions button{white-space:nowrap}
+@media(max-width:600px){
+ .header{padding:16px 18px;gap:8px}
+ .workspace{width:calc(100% - 36px);margin:16px auto}
+ .courses{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.25em),1fr));gap:12px;margin-bottom:20px}
+ .detail-head{align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:16px}
+ .detail-head>div{min-width:0;flex:1 1 12ch}
+ .detail-head h1{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .person{display:flex;flex-wrap:wrap;align-items:stretch}
+ .person .people{flex:0 0 3rem;padding:16px 3px;gap:5px}
+ .person .identity{flex:1 1 5em;min-width:0;padding:14px 12px}
+ .row-actions{flex:0 1 auto;align-self:start;padding:18px 8px 0 0;gap:4px}
+ .row-actions button{min-width:44px}
+ .person .contact{flex:0 0 100%;padding:12px 16px 16px}
+ .person .note,.person .cancel-note{flex:1 0 calc(100% - 32px);margin:0 16px;padding:14px 0 16px}
+ .dialog-head{padding:16px;gap:8px}
+ .fields{padding:16px;gap:16px}
+ .dialog-footer{padding:12px 16px}
+ .dialog-footer>div{gap:8px}
+ .dialog-footer>div>button{flex:1 1 auto;min-width:min-content;white-space:nowrap;padding:10px 8px}
+ .cancel-body{padding:16px}
+}

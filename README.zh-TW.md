@@ -47,6 +47,8 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 最新整合讓 MANRI 的家庭照片保留臉部、下一位客戶從乾淨草稿開始；Stillwork 的原圖關閉控制與 Morrow 的數量比較更清楚好用。[五組254原生比較](https://susuky.github.io/productive-ui/reviews/v08/ordinary-polish-254/)。借物所256保留取消預約前後的完整內容與更正姓名，69項業務資料比對通過，[另附三組原生比較](https://susuky.github.io/productive-ui/reviews/v08/borrowed-refinement-256/)。Atlas257 的獨立副本移除重複入口，釋出56px垂直空間；91筆紀錄與3個原始附件跨冷啟動、離線、還原及下一次編輯保留。[完整來源與實際操作](docs/reviews/v08/actual-refinement-257/HANDOFF.md)。
 
+[報名台259](https://susuky.github.io/productive-ui/reviews/v08/skill-refinement-259/)：六組工作清單與編輯對比。[Morrow265](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-265/)：六組原稿與手機標題對比。[工作台268](https://susuky.github.io/productive-ui/reviews/v08/skill-refinement-268/)：九組日常更正、完成紀錄與返回工作對比。
+
 ## 從實際使用中自主改進
 
 Agent 承擔視覺選擇與完整使用流程：
@@ -62,6 +64,33 @@ Productive UI 的獨立 Atlas248 副本將390 ×667手機的第一個重量欄�
 Skill 依需求載入視覺方向、字體、色彩、版面、互動、動態、可及性、設計系統、平台、圖表、圖解、前端工程與持續改進章節。[閱讀正式 Skill](skills/productive-ui/SKILL.md)。
 
 ## 獨立審查
+
+最新封存審查操作八個明確版本，使用完整原生資料、原始附件、關閉重開、離線與全新還原。八個產品均通過日常使用；六個通過各自評審預先訂定的世界級標準。
+
+| 確切受評版本 | 分數 | 願意日用 | 世界級判定 |
+|---|---:|---|---|
+| Training Atlas257 · cold258 | 93/100 | Yes | No |
+| Kanso255 · cold258 | 95.5/100 | Yes | Yes |
+| Stillwork254 · cold260 | 96/100 | Yes | Yes |
+| 頁邊246 · cold260 | 97/100 | Yes | Yes |
+| MANRI254 · cold260 | 97/100 | Yes | Yes |
+| Morrow254 · cold260 | 95/100 | Yes | No |
+| Frame246 · cold260 | 97/100 | Yes | Yes |
+| 借物所256 · cold260 | 96/100 | Yes | Yes |
+
+[六產品 cold260](docs/reviews/v08/ordinary-cold-260/product-review.md) · [Atlas 與 Kanso cold258](docs/reviews/v08/actual-cold-258/REVIEW.md)
+
+Atlas 的具體扣分是附件入口與桌面動作配置。Morrow 的扣分指出固定色彩原稿被錯誤描述成所選油墨；[後續265](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-265/)修正描述與手機標題換行，保留六組原生對比。原始分數仍屬於受評版本。
+
+另一位新手從普通需求、使用凍結 Skill259，完成寵物工作台並封存85.7/100，主要採用 Yes、全面唯一採用 No。額外評審獨立操作相同凍結產品，封存95/100、日用 Yes、世界級 No。兩者使用不同的事前標準；實際接回時間與手機導覽是具體剩餘問題。[新手實作261](docs/reviews/v08/skill-cold-261/REPORT.md) · [獨立產品審查266](docs/reviews/v08/novice-adoption-cold-266/app-review.md)。
+
+
+Cold266 採用 Productive UI 作為一般產品工作的主要方法，保留 Impeccable 的來源檢查與主機 hook，以及 Diagram Design 的品牌出版、檢查與匯出流程；也確認現有 Modern Web Guidance 可透過獨立 CLI 使用。[完整採用判斷與官方來源](docs/reviews/v08/novice-adoption-cold-266/adoption-review.md)。
+
+[工作流程修整268](https://susuky.github.io/productive-ui/reviews/v08/skill-refinement-268/)依這些結果改進：沿用原本十二欄的接待表單，日常更正只呈現一個欄位；完成紀錄直接顯示實際接回；完整關閉重開保留原紀錄、搜尋與520px閱讀位置。保留九組原生對比、完整資料轉移及四組200%文字操作。出貨 Skill 現在先構圖與完成日常工作切片，再延伸接待與總覽；新版本驗收另行執行，保留261／266原評分。
+
+<details>
+<summary>封存250／252判斷與後續判讀修正</summary>
 
 全新 context 的 reviewer 先操作產品並封存判斷，再閱讀 Skill 與官方替代方案。每份結果都標明確切受評版本、完整原始作品、觀察到的問題與後續修正。
 
@@ -81,6 +110,8 @@ Skill 依需求載入視覺方向、字體、色彩、版面、互動、動態�
 Cold252 原先將兩次中途重整的觀察歸因於完成儲存。後續257的九次基準重播均保留備註，其中兩次在視窗關閉後立即重整；原觀察中的背景狀態可與仍顯示 Saving 的備註視窗同時存在。原始分數保留在封存報告。[儲存時序與判讀修正](docs/reviews/v08/actual-refinement-257/SAVE-REVIEW-QUALIFICATION.md)。Kanso248 完成原文、草稿、原始附件、離線與全新還原後的下一次編輯。Cold250 在借物所243 發現已歸還借用資料遺失；後續253修正另附原生重播，保留原評分。
 
 Cold250 從普通課程報名 brief，只使用這個設計 Skill，完成兩種構圖、可用報名台與自主改進。成品93/100、日常使用通過；視覺25/30低於事前世界級門檻27/30。評審採用為主要 Skill；全面唯一採用與新手世界級判定未通過。[完整 Skill 採用判斷與九套官方比較](docs/reviews/v08/ordinary-cold-250/phase2-skill-verdict-sealed.md)。
+
+</details>
 
 <details>
 <summary>較早 cold242／244 與採用判斷</summary>

@@ -1,6 +1,6 @@
 # Art direction: make the value visible at first glance
 
-[Thesis](#choose-a-visual-thesis) · [Composition](#make-alternatives-differ-in-structure) · [Craft](#build-character-through-connected-decisions) · [Assets](#make-the-dominant-asset-worth-its-space) · [Repairs](#repair-the-specific-visual-failure) · [Finish](#accept-the-first-frame-and-the-working-states)
+[Thesis](#choose-a-visual-thesis) · [Composition](#make-alternatives-differ-in-structure) · [Craft](#build-character-through-connected-decisions) · [Working records](#carry-the-grammar-into-working-records) · [Assets](#make-the-dominant-asset-worth-its-space) · [Repairs](#repair-the-specific-visual-failure) · [Finish](#accept-the-first-frame-and-the-working-states)
 
 
 Use [Reference examples](reference-examples.md) to start from an operated example that matches the product’s task, then turn its useful relationship into an original composition.
@@ -51,23 +51,60 @@ A stronger editorial route places one featured cover beside a tightly set title 
 
 The gain comes from a content-led hierarchy and coherent states. Use a different structure when the main task is comparing editions or reviewing saved notes.
 
-### Worked transformation: an operational workbench
+## Carry the grammar into working records
 
-A weak support inbox repeats the team masthead and page title, uses separate summary cards for each status, and stacks sender, assignee and state as individually labeled rows inside every ticket. The detail pane gives a short form a large empty canvas and puts Save far from the changed field. All the information is present; its relationships are hard to scan.
+A distinctive course selector followed by generic bordered rows and a generic dialog loses its character at the point of use. Compare the populated list and the open editor alongside the entry, using the same complete records. Keep the original names, quantities, long notes, cancelled state and available capacity in both directions.
 
-A stronger route gives the record titles a confident type role, aligns the deciding values, and uses one precise selection treatment across list and detail. Frequently used statuses and their counts share the existing filter bar. On a phone, the title leads; sender, assignee and state form a compact second group whose meaning is clear from position and wording. Use a shared label when repeated values need explanation. Give a long subject enough width before adding height. Put Save with the changed assignment and let its state communicate pending, saved or retry. Keep occasional archive/help actions in the existing action area.
+### Start with the recurring correction
 
-On entering a phone detail, the selected subject becomes the orientation. Back retains the list's search and selection. Compare this active frame as carefully as the inbox: readable subject, useful content, edited field and next action should form one composition. The type relationship, selection and alignment supply character throughout the task.
+Choose the value the person changes during ordinary use: a pickup time, party size, due date, assignment or quantity. Render one complete record with that value, its state and the action together. Open the actual correction before building the full intake form. The selected object should remain identifiable; the field should appear immediately, with the existing Save, draft and error behavior.
 
-Choose a different arrangement when comparing all records at once is the primary job. Test the actual longest title and the first phone frame before repeating the component.
+A small correction can use a focused part of the existing form. Keep its save owner, original values and pending work. A record with other unfinished changes should reveal that existing edit instead of silently committing hidden changes. The full intake remains available for creation and broader revisions.
 
-## Give the working object a memorable form
+Operate the same slice after completion and after leaving the app. Show the actual recorded outcome in completed work, with the planned value identified where it remains useful. Reopen the selected object, date, query and reading position; keyboard activation should move focus into the newly opened record. These are useful states to compose before adding more overview panels.
 
-A record can carry the visual identity without an added branding region. Compare actual treatments of the content: an editorial ledger with a distinctive title face, disciplined sans-serif metadata and a dark selected band; an instrument panel with a strong geometric title, aligned numerals and a sharply defined active surface. Use the product’s own material and palette. Both keep the same deciding facts, compact header and nearby action. Inspect the selected view as well as the list: its title, values and edited control should still look like one product.
+The [working studio study](https://susuky.github.io/productive-ui/reviews/v08/skill-refinement-268/) shows this working slice in a complete app: the existing twelve-field intake remains, while a routine time correction exposes one field; its original records and unfinished work survive a cold return and native transfer. Inspect the live action and its source when this relationship fits the task.
 
-The useful choice is concrete. Which title silhouette is recognizable at a glance? Which selected row draws the eye without obscuring its status? Which detail has enough contrast between its main object and supporting facts? Render those decisions; “cleaner” or “more premium” does not select a treatment. Keep a strong type or surface relationship when compressing the layout. Remove repeated framing, then rebalance the remaining content at normal size.
+### Worked transformation: a registration desk
 
-When relationships are the subject, let geometry carry them. A schedule may align sessions on a shared time axis so simultaneous work becomes visible; a research workspace may put a cited passage beside the sentence using it. Compare that representation with the existing list using the same full titles, facts, conflicts and actions. Keep the one that makes the real decision visible and gives its content the stronger composition, including on a phone.
+Two useful directions have different structures:
+
+- **Registration ledger:** compact course navigation beside ruled participant rows; a contrasting title face gives names character, while contact details align in quieter type. The editor continues the paper and rules, with the participant's name as its main field.
+- **Attendance ticket:** each course has a date stub; each participant has a quantity stub. Confident names, warm paper and a decisive selected band continue into the actual name and party-size inputs. A side editor keeps the selected roster in view on desktop and fills the phone while editing.
+
+Judge both with a real participant and an open edit. A ledger can expose more records; a ticket can make the deciding count and identity easier to recognize. Choose by the task, then refine the chosen arrangement. For example, compact course navigation can bring the ticket roster forward on desktop without losing its content treatment.
+
+Transfer relationships rather than adding a brand banner to every state:
+
+| Relationship | Course entry | Working record | Open editor |
+|---|---|---|---|
+| Deciding number | Date and remaining seats | Participant count beside the name | Actual party-size input beside the name input |
+| Type hierarchy | Strong course title; quiet time and place | Strong participant name; aligned contact details | Strong editable name; readable contact and note fields |
+| Material and edges | Paper with a distinct date edge | The same edge groups one real record | The same paper groups fields; header and Save share the selected surface |
+| State and action | Selected course and available capacity | Existing status, full cancellation reason and nearby Edit | Current values, capacity feedback and retry remain inside the active form |
+
+Keep the native form, field names, validation and save owner. Apply the identity to the fields themselves. For this direction, the first two fields can share a line when their contents fit and wrap independently when text grows:
+
+```css
+.fields { display: flex; flex-wrap: wrap; gap: 1rem; }
+.fields > * { flex: 0 0 100%; min-width: 0; }
+.fields .field-name {
+  flex: 3 1 13ch;
+  min-width: min(100%, 8ch);
+}
+.fields .field-people {
+  flex: 1 1 8ch;
+  min-width: min(100%, 8ch);
+}
+.field-name input, .field-people input {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+```
+
+On a narrow phone, use the selected course card for orientation, keep the description and primary action together, and place count, name and row actions in the first record group. Contact details and the complete note follow. Preserve DOM reading order or explicitly map the visual groups when changing grid to flex; inspect the first useful action after reflow. Give a short editor a scrolling field region and keep its existing footer reachable. With enlarged text, allow the paired fields to become full-width; check the real error message and Save control after submission.
+
+The same transfer applies to another domain by choosing its deciding value: invoice amount, booking duration, document title or assigned work. Let that real value, the content's type hierarchy and the active state carry the identity through list and editing. Use a different representation when the task depends on relationships—for example, sessions on a shared time axis or a cited passage beside the sentence using it.
 
 ## Make the dominant asset worth its space
 

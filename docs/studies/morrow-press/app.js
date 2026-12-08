@@ -31,11 +31,12 @@ function renderSummary(){
  text('#job-id',j.id+' · '+j.status.toUpperCase());text('#job-title',j.title);text('#job-client',j.client);
  text('#paper-note',paper[j.paper].note);text('#sheets',Number.isFinite(c.sheets)?c.sheets:'—');
  const total=Number.isFinite(c.total)?money(c.total):'—';if($('#total').value!==total)$('#total').value=total;
- text('#art-caption',j.format+' · '+paper[j.paper].name+' '+paper[j.paper].weight+' gsm');
+ const usesPrintTokens=/INK_A|INK_B|PAPER/.test(state.artworks[j.art]||'');
+ text('#art-caption',usesPrintTokens?j.format+' · '+paper[j.paper].name+' '+paper[j.paper].weight+' gsm':'Original · '+artworkLabel(j.art));
  const url=imageURL(j),missing=!url;$('#artwork').hidden=missing;$('#missing-art').hidden=!missing;
  if(missing)$('#artwork').removeAttribute('src');else if($('#artwork').getAttribute('src')!==url)$('#artwork').src=url;
  $('#open-art').setAttribute('aria-label',missing?'Choose missing artwork in Details':'View full artwork');
- $('#artwork').alt=j.title+' — original '+j.inks.join(' and ')+' artwork';
+ $('#artwork').alt=usesPrintTokens?j.title+' — print preview with '+j.inks.join(' and ')+' inks':artworkLabel(j.art)+' — original artwork for '+j.title;
  const samples=j.inks.map(i=>'<span style="background:'+inks[i]+'"></span>').join('');
  if($('#ink-samples').dataset.inks!==j.inks.join(',')){$('#ink-samples').innerHTML=samples;$('#ink-samples').dataset.inks=j.inks.join(',');}
  const lines=[['Press setup',c.setup],['Ink impressions',c.ink],['Paper · '+c.sheets+' sheets',c.paper],['Trimming',c.trim]].map(([l,v])=>'<div><dt>'+l+'</dt><dd>'+money(v)+'</dd></div>').join('');

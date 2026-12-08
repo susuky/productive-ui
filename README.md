@@ -47,6 +47,8 @@ The [full gallery](https://susuky.github.io/productive-ui/work/) also includes a
 
 The latest integration preserves the faces in MANRI’s family photograph and starts the next client with a clean draft; Stillwork’s original-image control and Morrow’s quantity comparison become clearer to use. [Five native254 comparisons](https://susuky.github.io/productive-ui/reviews/v08/ordinary-polish-254/). Borrowed256 retains complete cancelled reservations and previous names, with 69 passing business-data comparisons and [three original pairs](https://susuky.github.io/productive-ui/reviews/v08/borrowed-refinement-256/). The independent Atlas257 copy removes a duplicate action and releases 56 px; 91 records and three original files survive cold/offline work, restoration and the next edit. [Complete source and native operation](docs/reviews/v08/actual-refinement-257/HANDOFF.md).
 
+[Registration259](https://susuky.github.io/productive-ui/reviews/v08/skill-refinement-259/): six matched working-list/editor views. [Morrow265](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-265/): six original-artwork and phone-header views. [Working studio268](https://susuky.github.io/productive-ui/reviews/v08/skill-refinement-268/): nine views of the recurring correction, completed visit and return.
+
 ## Improve the product through use
 
 The agent takes responsibility for the visual direction and the user's complete journey:
@@ -62,6 +64,33 @@ In Productive UI’s independent Atlas248 copy, the first weight field at390 ×6
 The Skill loads relevant chapters when needed: art direction, typography, color, layout, interaction, motion, accessibility, design systems, platforms, charts, diagrams, frontend engineering and refinement. [Read the shipping Skill](skills/productive-ui/SKILL.md).
 
 ## Independent reviews
+
+The latest sealed reviews operated eight exact inputs with complete native records, originals, cold/offline continuation and fresh restoration. Every app passes daily use; six pass their reviewer's world-class rule.
+
+| Exact reviewed input | Score | Daily use | World-class decision |
+|---|---:|---|---|
+| Training Atlas257 · cold258 | 93/100 | Yes | No |
+| Kanso255 · cold258 | 95.5/100 | Yes | Yes |
+| Stillwork254 · cold260 | 96/100 | Yes | Yes |
+| 頁邊246 · cold260 | 97/100 | Yes | Yes |
+| MANRI254 · cold260 | 97/100 | Yes | Yes |
+| Morrow254 · cold260 | 95/100 | Yes | No |
+| Frame246 · cold260 | 97/100 | Yes | Yes |
+| 借物所256 · cold260 | 96/100 | Yes | Yes |
+
+[Six-product cold260](docs/reviews/v08/ordinary-cold-260/product-review.md) · [Atlas and Kanso cold258](docs/reviews/v08/actual-cold-258/REVIEW.md)
+
+The Atlas deductions concern attachment discovery and the wide exercise arrangement. Morrow's deduction identifies a fixed-colour original incorrectly described using selected print inks; [refinement265](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-265/) repairs that description and phone title wrapping with six native pairs. The score remains attached to the earlier input.
+
+A separate novice built a complete pet-studio app using frozen Skill259, then sealed85.7/100 and primary adoption Yes, exclusive adoption No. An additional reviewer independently operated the same frozen app and sealed95/100, daily Yes and world-class No. These are different frozen rubrics applied to the same product; actual completed pickup and phone orientation are concrete remaining findings. [Novice run261](docs/reviews/v08/skill-cold-261/REPORT.md) · [Independent app review266](docs/reviews/v08/novice-adoption-cold-266/app-review.md).
+
+
+Cold266 adopts Productive UI as its primary ordinary-product method and retains Impeccable for maintained source auditing/host hooks and Diagram Design for branded publication/check/render/export. It recognizes the existing standalone Modern Web Guidance route. [Full adoption decision and official-source ledger](docs/reviews/v08/novice-adoption-cold-266/adoption-review.md).
+
+[Working refinement268](https://susuky.github.io/productive-ui/reviews/v08/skill-refinement-268/) follows those findings: the same twelve-field intake supplies a one-field routine correction, completed visits expose actual pickup, and a full cold return restores the same selected record, query and520px reading position. Nine original pairs, complete native transfers and four200%text cases are retained. The shipping Skill now composes this recurring working slice before expanding intake and overview. Its next independent assessment is separate from the sealed261/266 scores.
+
+<details>
+<summary>Sealed250/252 judgments and subsequent qualifications</summary>
 
 Fresh reviewers operate the product and seal their judgments before reading the Skill and official alternatives. Each result identifies the exact version, original work, observed problems and subsequent repairs.
 
@@ -81,6 +110,8 @@ Fresh reviewers operate the product and seal their judgments before reading the 
 Cold252 originally attributed two interrupted-refresh observations to a completed Save. Follow-up257 records nine baseline attempts with retained notes, including two reloads after the dialog closed; the earlier body status could coexist with the notes dialog still Saving. The original score remains attached to its sealed review. [Save-state qualification](docs/reviews/v08/actual-refinement-257/SAVE-REVIEW-QUALIFICATION.md). Kanso248 completed original text, drafts, original attachments, offline work, fresh restore and the next edit. Cold250 found completed-loan loss in Borrowed243; the subsequent253 repair has its own native replay and leaves that score intact.
 
 Cold250 used this as its only design Skill to turn an ordinary course-registration brief into two compositions, a working product and autonomous refinements. The product scored93/100 and passed daily use; visual craft25/30 remained below its frozen world-class threshold27/30. The reviewer adopts it as the primary Skill; universal sole-Skill and novice world-class acceptance remain unpassed. [Complete Skill adoption decision and nine official-source comparisons](docs/reviews/v08/ordinary-cold-250/phase2-skill-verdict-sealed.md).
+
+</details>
 
 <details>
 <summary>Earlier cold242/244 and adoption judgments</summary>
