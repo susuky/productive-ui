@@ -1,0 +1,1 @@
+return {captures:fs.readdirSync(path.join(out,'captures')).filter(x=>/^(035|036).*(320|390|1440).*\.png$/.test(x)),worker:fs.readFileSync(path.join(out,'runners/worker.mjs'),'utf8').slice(0,21000),kansoExport:fs.readFileSync(path.join(art,'kanso-source/src/App.tsx'),'utf8').split('\n').filter(x=>/匯出|export.*Workspace|handleExport/i.test(x)).slice(0,50)};

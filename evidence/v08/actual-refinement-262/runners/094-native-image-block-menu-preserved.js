@@ -1,0 +1,1 @@
+const p=pages.kanso;await p.getByRole('button',{name:'開啟選單',exact:true}).click();return{menu:await p.getByRole('menu').ariaSnapshot(),shot:await snap('kanso','native-image-block-menu')};

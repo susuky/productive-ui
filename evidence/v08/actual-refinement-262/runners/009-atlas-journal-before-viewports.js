@@ -1,0 +1,1 @@
+const A=pages.atlas; const captures=[]; for(const v of [{width:1440,height:900},{width:390,height:844},{width:320,height:740}]){await A.setViewportSize(v); await A.evaluate(()=>window.scrollTo(0,0)); captures.push(await snap('atlas',`journal-before-${v.width}`));} await A.setViewportSize({width:1440,height:900}); return captures;

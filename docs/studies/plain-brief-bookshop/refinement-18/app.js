@@ -6,7 +6,7 @@ const $ = (s,root=document) => root.querySelector(s);
 const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clone = value => JSON.parse(JSON.stringify(value));
 const blankDraft = () => ({items:[],name:"",contact:"",pickupDate:"",notes:""});
-const freshData = () => ({version:1,shop:shopSnapshot(window.YEBIAN_SHOP),books:clone(window.YEBIAN_BOOKS),reservations:[],draft:blankDraft(),recordDrafts:{},bookDraft:null,nextReservation:1,nextBook:1});
+const freshData = () => ({version:1,shop:shopSnapshot(window.YEBIAN_SHOP),books:clone(window.YEBIAN_BOOKS),reservations:[],draft:blankDraft(),recordDrafts:{},bookDraft:null,bookDrafts:{},nextReservation:1,nextBook:1});
 const weekdays = ["日","一","二","三","四","五","六"];
 const pickupSchedule = shop => shop.pickupSchedule || window.YEBIAN_SHOP.pickupSchedule;
 function validPickupSchedule(s){
@@ -77,7 +77,15 @@ try {
 let writes=Promise.resolve();
 const changes=new BroadcastChannel(KEY);
 db.shop=db.shop||clone(window.YEBIAN_SHOP);
-let draft=clone(db.draft||blankDraft()),recordDrafts=clone(db.recordDrafts||{}),bookDraft=clone(db.bookDraft||null);
+// Each book owns its pending edit; the empty key is the unfinished new book.
+function readBookDrafts(data){
+ const pending=clone(data.bookDrafts||{});
+ const legacy=data.bookDraft;
+ if(legacy&&!Object.hasOwn(pending,legacy.editingId||""))pending[legacy.editingId||""]=clone(legacy);
+ return pending;
+}
+const legacyBookDraft=pending=>pending[""]||Object.values(pending)[0]||null;
+let draft=clone(db.draft||blankDraft()),recordDrafts=clone(db.recordDrafts||{}),bookDrafts=readBookDrafts(db);
 let view=location.hash==="#desk"?"desk":location.hash==="#books"?"books":"shelf",category="全部",query="",deskStatus="pending",deskQuery="";
 let modalType="",returnFocus=null,activeRecord=null,bookEditingId=null,editingCoverMedia,pendingImport=null,composing=false,lastTransition=null,deskFeedback=null,deskSearchOpen=false;
 const modal=$("#modal");
@@ -93,7 +101,7 @@ function commit(next,{quiet=false}={}){
  });
  writes=result.then(()=>{});return result;
 }
-function workspace(){return {...clone(db),draft:clone(draft),recordDrafts:clone(recordDrafts),bookDraft:clone(bookDraft)};}
+function workspace(){return {...clone(db),draft:clone(draft),recordDrafts:clone(recordDrafts),bookDraft:clone(legacyBookDraft(bookDrafts)),bookDrafts:clone(bookDrafts)};}
 let draftWrite=0;
 async function saveDrafts({feedback=false}={}){
  const serial=++draftWrite,el=$("#draftState");
@@ -332,7 +340,8 @@ function validBackup(value){
  if(d.shop?.pickupSchedule&&!validPickupSchedule(d.shop.pickupSchedule))return false;
  if(!Array.isArray(d.books)||!Array.isArray(d.reservations)||!Array.isArray(d.draft?.items)||!Number.isInteger(d.nextReservation)||!Number.isInteger(d.nextBook))return false;
  if(!d.books.every(b=>["id","title","author","category","description"].every(k=>typeof b[k]==="string")&&Number.isFinite(b.price)&&b.price>=0&&typeof b.available==="boolean"&&typeof b.visible==="boolean"))return false;
- if(!d.books.every(book=>book.coverMedia==null||validOriginalImage(book.coverMedia))||(d.bookDraft?.coverMedia!=null&&!validOriginalImage(d.bookDraft.coverMedia)))return false;
+ if(d.bookDrafts!=null&&(typeof d.bookDrafts!=="object"||Array.isArray(d.bookDrafts)||!Object.entries(d.bookDrafts).every(([id,pending])=>pending&&pending.editingId===id)))return false;
+ if(!d.books.every(book=>book.coverMedia==null||validOriginalImage(book.coverMedia))||!Object.values(readBookDrafts(d)).every(pending=>pending.coverMedia==null||validOriginalImage(pending.coverMedia)))return false;
  if(!d.reservations.every(r=>["id","code","name","contact","pickupDate","notes","createdAt","updatedAt"].every(k=>typeof r[k]==="string")&&statusText[r.status]&&/^\d{4}-\d{2}-\d{2}$/.test(r.pickupDate)&&Array.isArray(r.items)&&r.items.every(i=>typeof i.title==="string"&&Number.isInteger(i.qty)&&i.qty>0&&Number.isFinite(i.price))))return false;
  if(!["name","contact","pickupDate","notes"].every(k=>typeof d.draft[k]==="string")||!d.draft.items.every(i=>typeof i.bookId==="string"&&Number.isInteger(i.qty)&&i.qty>0&&d.books.some(b=>b.id===i.bookId)))return false;
  return true;
@@ -348,14 +357,14 @@ async function readImport(file){
 }
 async function confirmImport(){
  if(!pendingImport)return;
- const next=clone(pendingImport);next.shop=next.shop||clone(window.YEBIAN_SHOP);next.recordDrafts=next.recordDrafts||{};next.bookDraft=next.bookDraft||null;
+ const next=clone(pendingImport);next.shop=next.shop||clone(window.YEBIAN_SHOP);next.recordDrafts=next.recordDrafts||{};next.bookDrafts=readBookDrafts(next);next.bookDraft=legacyBookDraft(next.bookDrafts);
  if(!await commit(next)){feedback("資料尚未匯入，原本資料保持不變。請釋出儲存空間後再試。",true);return;}
- draft=clone(next.draft);recordDrafts=clone(next.recordDrafts);bookDraft=clone(next.bookDraft);pendingImport=null;category="全部";query="";deskQuery="";render();openData();feedback("資料已匯入。書目、預留與草稿都已接續。");announce("資料已匯入");
+ draft=clone(next.draft);recordDrafts=clone(next.recordDrafts);bookDrafts=clone(next.bookDrafts);pendingImport=null;category="全部";query="";deskQuery="";render();openData();feedback("資料已匯入。書目、預留與草稿都已接續。");announce("資料已匯入");
 }
 function manageBooks(){if(modal.open)modal.close();setRoute("books");}
 function renderBookManager(){
- const body='<div class="dialog-body"><div class="book-manager">'+db.books.map(b=>'<div class="manager-row">'+cover(b,{mini:true})+'<div><h3>'+esc(b.title)+'</h3><p>'+esc(b.author)+' · '+money(b.price)+' · '+(!b.visible?"未上架":b.available?"可預留":"暫停預留")+'</p></div><button class="text-button" data-action="edit-book" data-id="'+esc(b.id)+'" aria-label="'+(bookDraft?.editingId===b.id?'接續草稿':'編輯')+'《'+esc(b.title)+'》">'+(bookDraft?.editingId===b.id?'接續草稿':'編輯')+'</button></div>').join("")+'</div></div>';
- $("#main").innerHTML='<section class="catalog-management"><header class="management-heading"><h1>書目</h1><span>'+db.books.length+' 本</span><div><button class="text-button" data-action="data" aria-label="資料與移轉">資料</button><button class="button primary" data-action="edit-book" data-id="">新增書目</button></div></header>'+body+'<p id="management-feedback" class="feedback" role="status"></p></section>';
+ const body='<div class="dialog-body"><div class="book-manager">'+db.books.map(b=>'<div class="manager-row">'+cover(b,{mini:true})+'<div><h3>'+esc(b.title)+'</h3><p>'+esc(b.author)+' · '+money(b.price)+' · '+(!b.visible?"未上架":b.available?"可預留":"暫停預留")+'</p></div><button class="text-button" data-action="edit-book" data-id="'+esc(b.id)+'" aria-label="'+(bookDrafts[b.id]?'接續草稿':'編輯')+'《'+esc(b.title)+'》">'+(bookDrafts[b.id]?'接續草稿':'編輯')+'</button></div>').join("")+'</div></div>';
+ $("#main").innerHTML='<section class="catalog-management"><header class="management-heading"><h1>書目</h1><span>'+db.books.length+' 本</span><div><button class="text-button" data-action="data" aria-label="資料與移轉">資料</button><button class="button primary" data-action="edit-book" data-id="">'+(bookDrafts[""]?"接續新書草稿":"新增書目")+'</button></div></header>'+body+'<p id="management-feedback" class="feedback" role="status"></p></section>';
 }
 function readOriginalImage(file) {
  return new Promise((resolve,reject)=>{
@@ -384,17 +393,17 @@ async function uploadBookCover(file){
   if(!form.isConnected||bookEditingId!==id)return;
   editingCoverMedia=media;
   const values=bookFormValues(form);values.cover='uploaded';values.coverMedia=media;
-  bookDraft={editingId:id,...values};await saveDrafts({feedback:true});
+  bookDrafts[id||""]={editingId:id||"",...values};await saveDrafts({feedback:true});
   $('#book-cover-field').outerHTML=bookCoverField(values);
  }catch(_){feedback('這張圖片無法開啟，請選擇圖片檔。',true);}
  finally{if(button.isConnected)button.disabled=false;}
 }
 function openBookEditor(id){
  const existing=db.books.find(b=>b.id===id);bookEditingId=id||"";
- const b=bookDraft?.editingId===bookEditingId?bookDraft:{editingId:bookEditingId,...(existing||{title:"",author:"",category:"文學",price:0,description:"",note:"",cover:"pages",available:true,visible:true})};
+ const b=bookDrafts[bookEditingId]||{editingId:bookEditingId,...(existing||{title:"",author:"",category:"文學",price:0,description:"",note:"",cover:"pages",available:true,visible:true})};
  editingCoverMedia=b.coverMedia;
  const availability=!b.visible?"hidden":b.available?"available":"paused";
- const body='<form id="bookEditForm"><div class="dialog-body"><div class="field"><label for="editBookTitle">書名</label><textarea id="editBookTitle" name="title" data-book-draft="title" rows="1" required>\n'+esc(b.title)+'</textarea></div><div class="field-row"><div class="field"><label for="editBookAuthor">作者</label><input id="editBookAuthor" name="author" data-book-draft="author" value="'+esc(b.author)+'" required></div><div class="field"><label for="editBookCategory">分類</label><input id="editBookCategory" name="category" data-book-draft="category" value="'+esc(b.category)+'" required></div></div><div class="field-row"><div class="field"><label for="editBookPrice">價格（NT$）</label><input id="editBookPrice" name="price" data-book-draft="price" value="'+esc(b.price)+'" type="number" min="0" step="1" required></div><div class="field"><label for="editBookStatus">上架狀態</label><select id="editBookStatus" name="availability" data-book-draft="availability"><option value="available" '+(availability==="available"?"selected":"")+'>可預留</option><option value="paused" '+(availability==="paused"?"selected":"")+'>暫停預留</option><option value="hidden" '+(availability==="hidden"?"selected":"")+'>未上架</option></select></div></div><div class="field"><label for="editBookDescription">書籍介紹</label><textarea id="editBookDescription" name="description" data-book-draft="description" rows="5">\n'+esc(b.description)+'</textarea></div><div class="field-row"><div class="field"><label for="editBookNote">選書理由 <span>選填</span></label><textarea id="editBookNote" name="note" data-book-draft="note" rows="6">\n'+esc(b.note||"")+'</textarea></div>'+bookCoverField(b)+'</div><p id="draftState" class="draft-state" role="status" data-label="'+(bookDraft?.editingId===bookEditingId?"已接續未完成草稿":"")+'"></p></div>'+footer('<button type="button" class="text-button" data-action="discard-book">取消修改</button><button class="button primary" id="bookSave" type="submit" aria-label="儲存書目">儲存</button>')+'</form>';
+ const body='<form id="bookEditForm"><div class="dialog-body"><div class="field"><label for="editBookTitle">書名</label><textarea id="editBookTitle" name="title" data-book-draft="title" rows="1" required>\n'+esc(b.title)+'</textarea></div><div class="field-row"><div class="field"><label for="editBookAuthor">作者</label><input id="editBookAuthor" name="author" data-book-draft="author" value="'+esc(b.author)+'" required></div><div class="field"><label for="editBookCategory">分類</label><input id="editBookCategory" name="category" data-book-draft="category" value="'+esc(b.category)+'" required></div></div><div class="field-row"><div class="field"><label for="editBookPrice">價格（NT$）</label><input id="editBookPrice" name="price" data-book-draft="price" value="'+esc(b.price)+'" type="number" min="0" step="1" required></div><div class="field"><label for="editBookStatus">上架狀態</label><select id="editBookStatus" name="availability" data-book-draft="availability"><option value="available" '+(availability==="available"?"selected":"")+'>可預留</option><option value="paused" '+(availability==="paused"?"selected":"")+'>暫停預留</option><option value="hidden" '+(availability==="hidden"?"selected":"")+'>未上架</option></select></div></div><div class="field"><label for="editBookDescription">書籍介紹</label><textarea id="editBookDescription" name="description" data-book-draft="description" rows="5">\n'+esc(b.description)+'</textarea></div><div class="field-row"><div class="field"><label for="editBookNote">選書理由 <span>選填</span></label><textarea id="editBookNote" name="note" data-book-draft="note" rows="6">\n'+esc(b.note||"")+'</textarea></div>'+bookCoverField(b)+'</div><p id="draftState" class="draft-state" role="status" data-label="'+(bookDrafts[bookEditingId]?"已接續未完成草稿":"")+'"></p></div>'+footer('<button type="button" class="text-button" data-action="discard-book">取消修改</button><button class="button primary" id="bookSave" type="submit" aria-label="儲存書目">儲存</button>')+'</form>';
  showDialog("edit-book",existing?"編輯書目":"新增書目",body,"",{focus:"#editBookTitle"});
  modal.classList.add("book-editor-dialog");
 }
@@ -408,9 +417,9 @@ async function saveBook(form){
  const next=workspace(),savedId=bookEditingId||"book-"+next.nextBook;
  if(bookEditingId){const b=next.books.find(x=>x.id===bookEditingId);Object.assign(b,values);}
  else{next.books.push({id:"book-"+next.nextBook,...values});next.nextBook++;}
- next.bookDraft=null;
+ delete next.bookDrafts[bookEditingId];next.bookDraft=legacyBookDraft(next.bookDrafts);
  if(!await commit(next)){feedback("書目尚未儲存，輸入仍保留。請釋出儲存空間後再試。",true);return;}
- bookDraft=null;category="全部";setRoute("books");returnFocus=[...document.querySelectorAll('[data-action="edit-book"][data-id]')].find(button=>button.dataset.id===savedId);if(modal.open)modal.close();feedback("書目已儲存");announce("書目已儲存");
+ bookDrafts=clone(next.bookDrafts);category="全部";setRoute("books");returnFocus=[...document.querySelectorAll('[data-action="edit-book"][data-id]')].find(button=>button.dataset.id===savedId);if(modal.open)modal.close();feedback("書目已儲存");announce("書目已儲存");
 }
 document.addEventListener("click",event=>{
  const button=event.target.closest("[data-action]");if(!button||button.disabled)return;
@@ -443,8 +452,8 @@ document.addEventListener("click",event=>{
  case "manage-books":manageBooks();break;
  case "edit-book":openBookEditor(id);break;
  case "upload-cover":$("#bookCoverFile").click();break;
- case "remove-cover":editingCoverMedia=null;if($("#editBookCover").value==="uploaded")$("#editBookCover").value="pages";bookDraft={editingId:bookEditingId,...bookFormValues($("#bookEditForm"))};saveDrafts({feedback:true});refreshBookCover();$('[data-action="upload-cover"]').focus();break;
- case "discard-book":bookDraft=null;saveDrafts();manageBooks();break;
+ case "remove-cover":editingCoverMedia=null;if($("#editBookCover").value==="uploaded")$("#editBookCover").value="pages";bookDrafts[bookEditingId]={editingId:bookEditingId,...bookFormValues($("#bookEditForm"))};saveDrafts({feedback:true});refreshBookCover();$('[data-action="upload-cover"]').focus();break;
+ case "discard-book":delete bookDrafts[bookEditingId];saveDrafts();manageBooks();break;
  }
 });
 document.addEventListener("input",event=>{
@@ -459,7 +468,7 @@ document.addEventListener("input",event=>{
   const same=Object.keys(values).every(k=>values[k]===r[k]);if(same)delete recordDrafts[activeRecord];else recordDrafts[activeRecord]=values;
   saveDrafts();return;
  }
- if(el.dataset.bookDraft){bookDraft={editingId:bookEditingId,...bookFormValues($("#bookEditForm"))};saveDrafts();}
+ if(el.dataset.bookDraft){bookDrafts[bookEditingId]={editingId:bookEditingId,...bookFormValues($("#bookEditForm"))};saveDrafts();}
 });
 document.addEventListener("focusout",event=>{
  if(event.relatedTarget?.closest("button"))return;
@@ -470,7 +479,7 @@ document.addEventListener("change",event=>{
  if(event.target.id==="bookCategory"){category=event.target.value;document.querySelectorAll("[data-category]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.category===category)));renderResults();return;}
   if(event.target.id==="backupFile")readImport(event.target.files[0]);
  if(event.target.id==="bookCoverFile"){uploadBookCover(event.target.files[0]);return;}
- if(event.target.dataset.bookDraft){bookDraft={editingId:bookEditingId,...bookFormValues($("#bookEditForm"))};saveDrafts();if(event.target.id==="editBookCover")refreshBookCover();}
+ if(event.target.dataset.bookDraft){bookDrafts[bookEditingId]={editingId:bookEditingId,...bookFormValues($("#bookEditForm"))};saveDrafts();if(event.target.id==="editBookCover")refreshBookCover();}
 });
 document.addEventListener("submit",async event=>{
  const action={reservationForm:submitReservation,recordEditForm:saveRecord,bookEditForm:saveBook,shopSettingsForm:saveShopSettings}[event.target.id];
@@ -486,7 +495,7 @@ modal.addEventListener("focusin",event=>{
 });
 modal.addEventListener("close",()=>{modalType="";const target=returnFocus?.isConnected?returnFocus:(view==="desk"?$("#navDesk"):view==="books"?$("#navBooks"):$("#cartButton"));target?.focus();});
 window.addEventListener("hashchange",()=>{const next=location.hash==="#desk"?"desk":location.hash==="#books"?"books":"shelf";if(next!==view){view=next;render();}});
-changes.onmessage=async()=>{if(!modal.open){try{db=await readWorkspace();db.shop=db.shop||clone(window.YEBIAN_SHOP);draft=clone(db.draft);recordDrafts=clone(db.recordDrafts||{});bookDraft=clone(db.bookDraft);render();}catch(e){storageError("另一個視窗的資料未能讀取，請重新整理。");}}};
+changes.onmessage=async()=>{if(!modal.open){try{db=await readWorkspace();db.shop=db.shop||clone(window.YEBIAN_SHOP);draft=clone(db.draft);recordDrafts=clone(db.recordDrafts||{});bookDrafts=readBookDrafts(db);render();}catch(e){storageError("另一個視窗的資料未能讀取，請重新整理。");}}};
 
 render();if(loadError)storageError(loadError);
 if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(()=>{});}

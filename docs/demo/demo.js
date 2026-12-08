@@ -140,10 +140,11 @@ function documentViewSnapshot() {
   rememberWorkspacePosition();
   return {preview:editorPreview,detailOpen:scene==='editor'&&detailOpen,positions:[...positions].filter(([key])=>key.startsWith('editor-'))};
 }
+let workspaceStored = true;
 function persist(notes = savedNotes, working = state.notes, selection = selectedNote) {
   const documentView=documentViewSnapshot();
-  try { localStorage.setItem(storageKey,JSON.stringify({...workspaceSnapshot(notes,working,selection),documentView})); return true; }
-  catch (_) { return false; }
+  try { localStorage.setItem(storageKey,JSON.stringify({...workspaceSnapshot(notes,working,selection),documentView})); workspaceStored=true; return true; }
+  catch (_) { workspaceStored=false; return false; }
 }
 
 
@@ -263,6 +264,7 @@ function syncControls() {
   document.body.classList.toggle('compact-document',mode==='after'&&scene==='editor'&&detailOpen&&matchMedia('(max-width:760px)').matches);
   document.body.classList.toggle('compact-conversation',mode==='after'&&scene==='inbox'&&detailOpen&&matchMedia('(max-width:760px)').matches);
   $('#current-scene').textContent=({inbox:'Conversations',editor:'Documents',analytics:'Analytics'})[scene];
+  $('.scene-picker>summary').setAttribute('aria-label','Workspace: '+$('#current-scene').textContent+'; change view');
   $('.current-mode').textContent=mode==='after'?'':'Before';
   $$('[data-comparison]').forEach(el=>el.hidden=params.get('compare')!=='1');
   $('#reset-data').hidden=!hasUntouchedExamples();
@@ -341,7 +343,7 @@ function thread() {
   const replyEvents=state.activity.filter(item=>item.kind==='reply'&&item.recordId===t.id);
   const replyTime=i=>activityTimestamp(replyEvents[i-(t.replies.length-replyEvents.length)]?.at);
   const documentAction=linked.length?'<button class="btn link-document" type="button" data-open-linked-note="'+linked[0].id+'" aria-label="Open document: '+esc(linked[0].title||'Untitled')+'" title="'+esc(linked[0].title||'Untitled')+'">'+icon('note')+'<span class="document-action-label">Open document</span></button>':(state.notes.length?'<button class="btn link-document" id="link-existing-note" type="button" aria-label="Link document" title="Link document">'+icon('note')+'<span class="document-action-label">Link document</span></button>':'');
-  const reply=t.status==='archived'?'':'<form class="reply-box" id="reply-form"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Save reply '+icon('send')+'</button></div></form>';
+  const reply=t.status==='archived'?'':'<form class="reply-box" id="reply-form"><div class="reply-heading-row"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><span id="reply-draft-state" role="status" aria-live="polite"'+(!t.draft.trim()?' hidden':'')+'>'+(workspaceStored?'Draft kept':'Kept in this tab')+'</span></div><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Save reply '+icon('send')+'</button></div></form>';
   return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to conversations">'+icon('arrow')+'</button>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>') +documentAction+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">'+icon('more')+'</summary><div><button class="linked-document" id="new-linked-note" type="button">New document</button>'+linkedDocumentActions(t.id)+(linked.length?'<button id="link-existing-note" type="button">Link another document</button>':'')+'<button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="conversation-contact"><strong>'+esc(t.name)+'</strong>'+(t.email?'<a href="mailto:'+esc(t.email)+'">'+esc(t.email)+'</a>':'')+'</div><div class="thread-meta"><span class="tag '+t.status+'">'+status+'</span><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<article class="sent-message reply-entry" aria-label="Reply '+(i+1)+'"><span class="reply-heading">'+replyTime(i)+'<button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'" title="Download reply '+(i+1)+'">'+icon('download')+'</button></span><p>'+esc(r)+'</p></article>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
 }
 function bindTicketList() {
@@ -390,7 +392,7 @@ function bindThread() {
     undoArchive={id:t.id,status:t.status,filter:inboxFilter,detail:detailOpen};t.archivedFrom=t.status;t.status='archived';const stored=persistActivity('archive',t.id);selectedTicket=visibleTickets()[0]?.id??null;detailOpen=false;render();$('#inbox-filter')?.focus({preventScroll:true});
     toast(stored?'Conversation archived.':'Conversation archived in this tab. Browser storage is unavailable.','Undo',()=>{const undo=state.tickets.find(x=>x.id===undoArchive?.id);if(undo){undo.status=undoArchive.status;delete undo.archivedFrom;selectedTicket=undo.id;inboxFilter=undoArchive.filter;detailOpen=undoArchive.detail;const restored=persistActivity('restore',undo.id);render();(detailOpen&&matchMedia('(max-width:760px)').matches?$('#back-inbox'):$('[data-ticket="'+undo.id+'"]'))?.focus();toast(restored?'Conversation restored.':'Conversation restored in this tab. Browser storage is unavailable.');}undoArchive=null;});
   });
-  $('#reply-text')?.addEventListener('input',e=>{fitReply();const t=ticketById();t.draft=e.target.value;$('#send-reply').disabled=!t.draft.trim();if(!persist())toast('Draft kept in this tab. Browser storage is unavailable.');});
+  $('#reply-text')?.addEventListener('input',e=>{fitReply();const t=ticketById();t.draft=e.target.value;$('#send-reply').disabled=!t.draft.trim();const kept=persist(),signal=$('#reply-draft-state');signal.hidden=!t.draft.trim();signal.textContent=kept?'Draft kept':'Kept in this tab';if(!kept)toast('Draft kept in this tab. Browser storage is unavailable.');});
   $('#reply-form')?.addEventListener('submit',e=>{e.preventDefault();sendReply();});
   $('#reply-text')?.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();sendReply();}});
 }

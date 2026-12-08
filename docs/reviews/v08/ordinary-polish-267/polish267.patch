@@ -1,0 +1,419 @@
+--- a/docs/demo/demo.js
++++ b/docs/demo/demo.js
+@@ -140,10 +140,11 @@
+   rememberWorkspacePosition();
+   return {preview:editorPreview,detailOpen:scene==='editor'&&detailOpen,positions:[...positions].filter(([key])=>key.startsWith('editor-'))};
+ }
++let workspaceStored = true;
+ function persist(notes = savedNotes, working = state.notes, selection = selectedNote) {
+   const documentView=documentViewSnapshot();
+-  try { localStorage.setItem(storageKey,JSON.stringify({...workspaceSnapshot(notes,working,selection),documentView})); return true; }
+-  catch (_) { return false; }
++  try { localStorage.setItem(storageKey,JSON.stringify({...workspaceSnapshot(notes,working,selection),documentView})); workspaceStored=true; return true; }
++  catch (_) { workspaceStored=false; return false; }
+ }
+ 
+ 
+@@ -263,6 +264,7 @@
+   document.body.classList.toggle('compact-document',mode==='after'&&scene==='editor'&&detailOpen&&matchMedia('(max-width:760px)').matches);
+   document.body.classList.toggle('compact-conversation',mode==='after'&&scene==='inbox'&&detailOpen&&matchMedia('(max-width:760px)').matches);
+   $('#current-scene').textContent=({inbox:'Conversations',editor:'Documents',analytics:'Analytics'})[scene];
++  $('.scene-picker>summary').setAttribute('aria-label','Workspace: '+$('#current-scene').textContent+'; change view');
+   $('.current-mode').textContent=mode==='after'?'':'Before';
+   $$('[data-comparison]').forEach(el=>el.hidden=params.get('compare')!=='1');
+   $('#reset-data').hidden=!hasUntouchedExamples();
+@@ -341,7 +343,7 @@
+   const replyEvents=state.activity.filter(item=>item.kind==='reply'&&item.recordId===t.id);
+   const replyTime=i=>activityTimestamp(replyEvents[i-(t.replies.length-replyEvents.length)]?.at);
+   const documentAction=linked.length?'<button class="btn link-document" type="button" data-open-linked-note="'+linked[0].id+'" aria-label="Open document: '+esc(linked[0].title||'Untitled')+'" title="'+esc(linked[0].title||'Untitled')+'">'+icon('note')+'<span class="document-action-label">Open document</span></button>':(state.notes.length?'<button class="btn link-document" id="link-existing-note" type="button" aria-label="Link document" title="Link document">'+icon('note')+'<span class="document-action-label">Link document</span></button>':'');
+-  const reply=t.status==='archived'?'':'<form class="reply-box" id="reply-form"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Save reply '+icon('send')+'</button></div></form>';
++  const reply=t.status==='archived'?'':'<form class="reply-box" id="reply-form"><div class="reply-heading-row"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><span id="reply-draft-state" role="status" aria-live="polite"'+(!t.draft.trim()?' hidden':'')+'>'+(workspaceStored?'Draft kept':'Kept in this tab')+'</span></div><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Save reply '+icon('send')+'</button></div></form>';
+   return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to conversations">'+icon('arrow')+'</button>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>') +documentAction+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">'+icon('more')+'</summary><div><button class="linked-document" id="new-linked-note" type="button">New document</button>'+linkedDocumentActions(t.id)+(linked.length?'<button id="link-existing-note" type="button">Link another document</button>':'')+'<button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="conversation-contact"><strong>'+esc(t.name)+'</strong>'+(t.email?'<a href="mailto:'+esc(t.email)+'">'+esc(t.email)+'</a>':'')+'</div><div class="thread-meta"><span class="tag '+t.status+'">'+status+'</span><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<article class="sent-message reply-entry" aria-label="Reply '+(i+1)+'"><span class="reply-heading">'+replyTime(i)+'<button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'" title="Download reply '+(i+1)+'">'+icon('download')+'</button></span><p>'+esc(r)+'</p></article>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
+ }
+ function bindTicketList() {
+@@ -390,7 +392,7 @@
+     undoArchive={id:t.id,status:t.status,filter:inboxFilter,detail:detailOpen};t.archivedFrom=t.status;t.status='archived';const stored=persistActivity('archive',t.id);selectedTicket=visibleTickets()[0]?.id??null;detailOpen=false;render();$('#inbox-filter')?.focus({preventScroll:true});
+     toast(stored?'Conversation archived.':'Conversation archived in this tab. Browser storage is unavailable.','Undo',()=>{const undo=state.tickets.find(x=>x.id===undoArchive?.id);if(undo){undo.status=undoArchive.status;delete undo.archivedFrom;selectedTicket=undo.id;inboxFilter=undoArchive.filter;detailOpen=undoArchive.detail;const restored=persistActivity('restore',undo.id);render();(detailOpen&&matchMedia('(max-width:760px)').matches?$('#back-inbox'):$('[data-ticket="'+undo.id+'"]'))?.focus();toast(restored?'Conversation restored.':'Conversation restored in this tab. Browser storage is unavailable.');}undoArchive=null;});
+   });
+-  $('#reply-text')?.addEventListener('input',e=>{fitReply();const t=ticketById();t.draft=e.target.value;$('#send-reply').disabled=!t.draft.trim();if(!persist())toast('Draft kept in this tab. Browser storage is unavailable.');});
++  $('#reply-text')?.addEventListener('input',e=>{fitReply();const t=ticketById();t.draft=e.target.value;$('#send-reply').disabled=!t.draft.trim();const kept=persist(),signal=$('#reply-draft-state');signal.hidden=!t.draft.trim();signal.textContent=kept?'Draft kept':'Kept in this tab';if(!kept)toast('Draft kept in this tab. Browser storage is unavailable.');});
+   $('#reply-form')?.addEventListener('submit',e=>{e.preventDefault();sendReply();});
+   $('#reply-text')?.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();sendReply();}});
+ }
+--- a/docs/demo/index.html
++++ b/docs/demo/index.html
+@@ -37,7 +37,7 @@
+ <button data-scene="editor" aria-pressed="false">Documents</button>
+ <button data-scene="analytics" aria-pressed="false">Analytics</button>
+ </nav>
+-<details class="scene-picker"><summary><span id="current-scene">Conversations</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><nav aria-label="Workspace"><button data-scene="inbox" aria-pressed="true">Conversations</button><button data-scene="editor" aria-pressed="false">Documents</button><button data-scene="analytics" aria-pressed="false">Analytics</button></nav></details>
++<details class="scene-picker"><summary aria-label="Workspace: Conversations; change view" title="Change workspace view"><svg class="workspace-switch-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h5v5h-5z"/></svg><span id="current-scene">Conversations</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><nav aria-label="Workspace"><button data-scene="inbox" aria-pressed="true">Conversations</button><button data-scene="editor" aria-pressed="false">Documents</button><button data-scene="analytics" aria-pressed="false">Analytics</button></nav></details>
+ <details class="demo-options"><summary aria-label="Transfer" title="Transfer"><span class="backup-label">Transfer</span><span class="current-mode"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></summary><div class="demo-options-panel"><div class="mode-switch" aria-label="Interface version" data-comparison hidden>
+ <button data-mode="before" aria-pressed="false">Before</button>
+ <button data-mode="after" aria-pressed="true">After</button>
+--- a/docs/demo/sw.js
++++ b/docs/demo/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='stillwork-canonical-254-v1';
++const CACHE='stillwork-canonical-254-v1-polish267';
+ const ASSETS=['refinement-214.css','./','./index.html','./demo.js?v=214','./evolution.css?v=214','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+--- a/docs/demo/refinement-214.css
++++ b/docs/demo/refinement-214.css
+@@ -103,3 +103,24 @@
+  body.mode-after.direction-b.design-a.empty-conversations #inbox-start-form .entry-contact{border:0;border-radius:3px;padding:1.25rem;background:#e8ebe2}
+  body.mode-after.direction-b.design-a.empty-conversations #inbox-start-form .entry-contact input{background:#fffef9}
+ }
++
++/* 267: one workspace palette, an explicit mode control, and retained reply feedback. */
++body.mode-after.design-a .chart-bar{fill:#60794e}
++body.mode-after.design-a .chart-area svg text{fill:#495b4b}
++body.mode-after.design-a .chart-area svg line{stroke:#d2d9cc}
++body.mode-after.design-a .chart-legend i{background:#60794e}
++body.mode-after.design-a .metric-value,
++body.mode-after.design-a :is(.chart-head h2,.data-head h2){color:#293f36}
++body.mode-after.design-a .view-tabs button[aria-pressed=true]{background:#314d3e;border-color:#314d3e;color:#fffef6}
++body.mode-after.design-a :is(.ticket-time,.note-row small,.activity-range,.chart-foot,.chart-legend,.metric-label){color:#4e5f50;font-size:.8125rem}
++body.mode-after.design-a .ticket-preview{color:#4e5f50}
++.reply-heading-row{display:flex;align-items:baseline;justify-content:space-between;gap:.5em 1em;flex-wrap:wrap}
++.reply-heading-row .reply-label{margin:0}
++#reply-draft-state{font-size:.8125rem;line-height:1.5;color:#4e654c;white-space:nowrap}
++#reply-draft-state[hidden]{display:none}
++@media(max-width:760px){
++ body.mode-after.direction-b.design-a .scene-picker>summary{display:flex;align-items:center;gap:.45rem;min-height:44px;padding:.4rem .55rem;border:1px solid #889b83;border-radius:4px;background:#f7f6ed;color:#293f36;font-weight:600}
++ body.mode-after.direction-b.design-a .scene-picker>summary .workspace-switch-icon{display:block;width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.2}
++ body.mode-after.direction-b.design-a .scene-picker>summary #current-scene{min-width:0}
++ body.mode-after.direction-b.design-a .scene-picker>summary>svg:last-child{width:14px;height:14px;flex:none}
++}
+--- a/docs/studies/plain-brief-bookshop/refinement-18/evolution.css
++++ b/docs/studies/plain-brief-bookshop/refinement-18/evolution.css
+@@ -302,3 +302,15 @@
+  .book-dialog .detail-layout>.detail-cover{flex:0 0 auto;min-width:0;width:100%}
+  .book-dialog .detail-layout>.detail-copy{flex:0 0 auto;min-width:0}
+ }
++
++/* 267: books enter earlier without reducing the editorial type scale. */
++@media(min-width:761px){
++ #main:has(.masthead){padding-top:16px}
++ .masthead{padding-block:14px 16px}
++ .masthead .eyebrow{margin-bottom:6px}
++ .catalog-toolbar{padding-block:12px 18px}
++}
++@media(max-width:760px){
++ #bookGrid .book-author{font-size:.875rem;font-weight:500;color:#3d493d;line-height:1.6}
++ #bookGrid .book-category{font-size:.8125rem;font-weight:500;color:#3d493d;line-height:1.6}
++}
+--- a/docs/studies/plain-brief-bookshop/refinement-18/app.js
++++ b/docs/studies/plain-brief-bookshop/refinement-18/app.js
+@@ -6,7 +6,7 @@
+ const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const clone = value => JSON.parse(JSON.stringify(value));
+ const blankDraft = () => ({items:[],name:"",contact:"",pickupDate:"",notes:""});
+-const freshData = () => ({version:1,shop:shopSnapshot(window.YEBIAN_SHOP),books:clone(window.YEBIAN_BOOKS),reservations:[],draft:blankDraft(),recordDrafts:{},bookDraft:null,nextReservation:1,nextBook:1});
++const freshData = () => ({version:1,shop:shopSnapshot(window.YEBIAN_SHOP),books:clone(window.YEBIAN_BOOKS),reservations:[],draft:blankDraft(),recordDrafts:{},bookDraft:null,bookDrafts:{},nextReservation:1,nextBook:1});
+ const weekdays = ["日","一","二","三","四","五","六"];
+ const pickupSchedule = shop => shop.pickupSchedule || window.YEBIAN_SHOP.pickupSchedule;
+ function validPickupSchedule(s){
+@@ -77,7 +77,15 @@
+ let writes=Promise.resolve();
+ const changes=new BroadcastChannel(KEY);
+ db.shop=db.shop||clone(window.YEBIAN_SHOP);
+-let draft=clone(db.draft||blankDraft()),recordDrafts=clone(db.recordDrafts||{}),bookDraft=clone(db.bookDraft||null);
++// Each book owns its pending edit; the empty key is the unfinished new book.
++function readBookDrafts(data){
++ const pending=clone(data.bookDrafts||{});
++ const legacy=data.bookDraft;
++ if(legacy&&!Object.hasOwn(pending,legacy.editingId||""))pending[legacy.editingId||""]=clone(legacy);
++ return pending;
++}
++const legacyBookDraft=pending=>pending[""]||Object.values(pending)[0]||null;
++let draft=clone(db.draft||blankDraft()),recordDrafts=clone(db.recordDrafts||{}),bookDrafts=readBookDrafts(db);
+ let view=location.hash==="#desk"?"desk":location.hash==="#books"?"books":"shelf",category="全部",query="",deskStatus="pending",deskQuery="";
+ let modalType="",returnFocus=null,activeRecord=null,bookEditingId=null,editingCoverMedia,pendingImport=null,composing=false,lastTransition=null,deskFeedback=null,deskSearchOpen=false;
+ const modal=$("#modal");
+@@ -93,7 +101,7 @@
+  });
+  writes=result.then(()=>{});return result;
+ }
+-function workspace(){return {...clone(db),draft:clone(draft),recordDrafts:clone(recordDrafts),bookDraft:clone(bookDraft)};}
++function workspace(){return {...clone(db),draft:clone(draft),recordDrafts:clone(recordDrafts),bookDraft:clone(legacyBookDraft(bookDrafts)),bookDrafts:clone(bookDrafts)};}
+ let draftWrite=0;
+ async function saveDrafts({feedback=false}={}){
+  const serial=++draftWrite,el=$("#draftState");
+@@ -332,7 +340,8 @@
+  if(d.shop?.pickupSchedule&&!validPickupSchedule(d.shop.pickupSchedule))return false;
+  if(!Array.isArray(d.books)||!Array.isArray(d.reservations)||!Array.isArray(d.draft?.items)||!Number.isInteger(d.nextReservation)||!Number.isInteger(d.nextBook))return false;
+  if(!d.books.every(b=>["id","title","author","category","description"].every(k=>typeof b[k]==="string")&&Number.isFinite(b.price)&&b.price>=0&&typeof b.available==="boolean"&&typeof b.visible==="boolean"))return false;
+- if(!d.books.every(book=>book.coverMedia==null||validOriginalImage(book.coverMedia))||(d.bookDraft?.coverMedia!=null&&!validOriginalImage(d.bookDraft.coverMedia)))return false;
++ if(d.bookDrafts!=null&&(typeof d.bookDrafts!=="object"||Array.isArray(d.bookDrafts)||!Object.entries(d.bookDrafts).every(([id,pending])=>pending&&pending.editingId===id)))return false;
++ if(!d.books.every(book=>book.coverMedia==null||validOriginalImage(book.coverMedia))||!Object.values(readBookDrafts(d)).every(pending=>pending.coverMedia==null||validOriginalImage(pending.coverMedia)))return false;
+  if(!d.reservations.every(r=>["id","code","name","contact","pickupDate","notes","createdAt","updatedAt"].every(k=>typeof r[k]==="string")&&statusText[r.status]&&/^\d{4}-\d{2}-\d{2}$/.test(r.pickupDate)&&Array.isArray(r.items)&&r.items.every(i=>typeof i.title==="string"&&Number.isInteger(i.qty)&&i.qty>0&&Number.isFinite(i.price))))return false;
+  if(!["name","contact","pickupDate","notes"].every(k=>typeof d.draft[k]==="string")||!d.draft.items.every(i=>typeof i.bookId==="string"&&Number.isInteger(i.qty)&&i.qty>0&&d.books.some(b=>b.id===i.bookId)))return false;
+  return true;
+@@ -348,14 +357,14 @@
+ }
+ async function confirmImport(){
+  if(!pendingImport)return;
+- const next=clone(pendingImport);next.shop=next.shop||clone(window.YEBIAN_SHOP);next.recordDrafts=next.recordDrafts||{};next.bookDraft=next.bookDraft||null;
++ const next=clone(pendingImport);next.shop=next.shop||clone(window.YEBIAN_SHOP);next.recordDrafts=next.recordDrafts||{};next.bookDrafts=readBookDrafts(next);next.bookDraft=legacyBookDraft(next.bookDrafts);
+  if(!await commit(next)){feedback("資料尚未匯入，原本資料保持不變。請釋出儲存空間後再試。",true);return;}
+- draft=clone(next.draft);recordDrafts=clone(next.recordDrafts);bookDraft=clone(next.bookDraft);pendingImport=null;category="全部";query="";deskQuery="";render();openData();feedback("資料已匯入。書目、預留與草稿都已接續。");announce("資料已匯入");
++ draft=clone(next.draft);recordDrafts=clone(next.recordDrafts);bookDrafts=clone(next.bookDrafts);pendingImport=null;category="全部";query="";deskQuery="";render();openData();feedback("資料已匯入。書目、預留與草稿都已接續。");announce("資料已匯入");
+ }
+ function manageBooks(){if(modal.open)modal.close();setRoute("books");}
+ function renderBookManager(){
+- const body='<div class="dialog-body"><div class="book-manager">'+db.books.map(b=>'<div class="manager-row">'+cover(b,{mini:true})+'<div><h3>'+esc(b.title)+'</h3><p>'+esc(b.author)+' · '+money(b.price)+' · '+(!b.visible?"未上架":b.available?"可預留":"暫停預留")+'</p></div><button class="text-button" data-action="edit-book" data-id="'+esc(b.id)+'" aria-label="'+(bookDraft?.editingId===b.id?'接續草稿':'編輯')+'《'+esc(b.title)+'》">'+(bookDraft?.editingId===b.id?'接續草稿':'編輯')+'</button></div>').join("")+'</div></div>';
+- $("#main").innerHTML='<section class="catalog-management"><header class="management-heading"><h1>書目</h1><span>'+db.books.length+' 本</span><div><button class="text-button" data-action="data" aria-label="資料與移轉">資料</button><button class="button primary" data-action="edit-book" data-id="">新增書目</button></div></header>'+body+'<p id="management-feedback" class="feedback" role="status"></p></section>';
++ const body='<div class="dialog-body"><div class="book-manager">'+db.books.map(b=>'<div class="manager-row">'+cover(b,{mini:true})+'<div><h3>'+esc(b.title)+'</h3><p>'+esc(b.author)+' · '+money(b.price)+' · '+(!b.visible?"未上架":b.available?"可預留":"暫停預留")+'</p></div><button class="text-button" data-action="edit-book" data-id="'+esc(b.id)+'" aria-label="'+(bookDrafts[b.id]?'接續草稿':'編輯')+'《'+esc(b.title)+'》">'+(bookDrafts[b.id]?'接續草稿':'編輯')+'</button></div>').join("")+'</div></div>';
++ $("#main").innerHTML='<section class="catalog-management"><header class="management-heading"><h1>書目</h1><span>'+db.books.length+' 本</span><div><button class="text-button" data-action="data" aria-label="資料與移轉">資料</button><button class="button primary" data-action="edit-book" data-id="">'+(bookDrafts[""]?"接續新書草稿":"新增書目")+'</button></div></header>'+body+'<p id="management-feedback" class="feedback" role="status"></p></section>';
+ }
+ function readOriginalImage(file) {
+  return new Promise((resolve,reject)=>{
+@@ -384,17 +393,17 @@
+   if(!form.isConnected||bookEditingId!==id)return;
+   editingCoverMedia=media;
+   const values=bookFormValues(form);values.cover='uploaded';values.coverMedia=media;
+-  bookDraft={editingId:id,...values};await saveDrafts({feedback:true});
++  bookDrafts[id||""]={editingId:id||"",...values};await saveDrafts({feedback:true});
+   $('#book-cover-field').outerHTML=bookCoverField(values);
+  }catch(_){feedback('這張圖片無法開啟，請選擇圖片檔。',true);}
+  finally{if(button.isConnected)button.disabled=false;}
+ }
+ function openBookEditor(id){
+  const existing=db.books.find(b=>b.id===id);bookEditingId=id||"";
+- const b=bookDraft?.editingId===bookEditingId?bookDraft:{editingId:bookEditingId,...(existing||{title:"",author:"",category:"文學",price:0,description:"",note:"",cover:"pages",available:true,visible:true})};
++ const b=bookDrafts[bookEditingId]||{editingId:bookEditingId,...(existing||{title:"",author:"",category:"文學",price:0,description:"",note:"",cover:"pages",available:true,visible:true})};
+  editingCoverMedia=b.coverMedia;
+  const availability=!b.visible?"hidden":b.available?"available":"paused";
+- const body='<form id="bookEditForm"><div class="dialog-body"><div class="field"><label for="editBookTitle">書名</label><textarea id="editBookTitle" name="title" data-book-draft="title" rows="1" required>\n'+esc(b.title)+'</textarea></div><div class="field-row"><div class="field"><label for="editBookAuthor">作者</label><input id="editBookAuthor" name="author" data-book-draft="author" value="'+esc(b.author)+'" required></div><div class="field"><label for="editBookCategory">分類</label><input id="editBookCategory" name="category" data-book-draft="category" value="'+esc(b.category)+'" required></div></div><div class="field-row"><div class="field"><label for="editBookPrice">價格（NT$）</label><input id="editBookPrice" name="price" data-book-draft="price" value="'+esc(b.price)+'" type="number" min="0" step="1" required></div><div class="field"><label for="editBookStatus">上架狀態</label><select id="editBookStatus" name="availability" data-book-draft="availability"><option value="available" '+(availability==="available"?"selected":"")+'>可預留</option><option value="paused" '+(availability==="paused"?"selected":"")+'>暫停預留</option><option value="hidden" '+(availability==="hidden"?"selected":"")+'>未上架</option></select></div></div><div class="field"><label for="editBookDescription">書籍介紹</label><textarea id="editBookDescription" name="description" data-book-draft="description" rows="5">\n'+esc(b.description)+'</textarea></div><div class="field-row"><div class="field"><label for="editBookNote">選書理由 <span>選填</span></label><textarea id="editBookNote" name="note" data-book-draft="note" rows="6">\n'+esc(b.note||"")+'</textarea></div>'+bookCoverField(b)+'</div><p id="draftState" class="draft-state" role="status" data-label="'+(bookDraft?.editingId===bookEditingId?"已接續未完成草稿":"")+'"></p></div>'+footer('<button type="button" class="text-button" data-action="discard-book">取消修改</button><button class="button primary" id="bookSave" type="submit" aria-label="儲存書目">儲存</button>')+'</form>';
++ const body='<form id="bookEditForm"><div class="dialog-body"><div class="field"><label for="editBookTitle">書名</label><textarea id="editBookTitle" name="title" data-book-draft="title" rows="1" required>\n'+esc(b.title)+'</textarea></div><div class="field-row"><div class="field"><label for="editBookAuthor">作者</label><input id="editBookAuthor" name="author" data-book-draft="author" value="'+esc(b.author)+'" required></div><div class="field"><label for="editBookCategory">分類</label><input id="editBookCategory" name="category" data-book-draft="category" value="'+esc(b.category)+'" required></div></div><div class="field-row"><div class="field"><label for="editBookPrice">價格（NT$）</label><input id="editBookPrice" name="price" data-book-draft="price" value="'+esc(b.price)+'" type="number" min="0" step="1" required></div><div class="field"><label for="editBookStatus">上架狀態</label><select id="editBookStatus" name="availability" data-book-draft="availability"><option value="available" '+(availability==="available"?"selected":"")+'>可預留</option><option value="paused" '+(availability==="paused"?"selected":"")+'>暫停預留</option><option value="hidden" '+(availability==="hidden"?"selected":"")+'>未上架</option></select></div></div><div class="field"><label for="editBookDescription">書籍介紹</label><textarea id="editBookDescription" name="description" data-book-draft="description" rows="5">\n'+esc(b.description)+'</textarea></div><div class="field-row"><div class="field"><label for="editBookNote">選書理由 <span>選填</span></label><textarea id="editBookNote" name="note" data-book-draft="note" rows="6">\n'+esc(b.note||"")+'</textarea></div>'+bookCoverField(b)+'</div><p id="draftState" class="draft-state" role="status" data-label="'+(bookDrafts[bookEditingId]?"已接續未完成草稿":"")+'"></p></div>'+footer('<button type="button" class="text-button" data-action="discard-book">取消修改</button><button class="button primary" id="bookSave" type="submit" aria-label="儲存書目">儲存</button>')+'</form>';
+  showDialog("edit-book",existing?"編輯書目":"新增書目",body,"",{focus:"#editBookTitle"});
+  modal.classList.add("book-editor-dialog");
+ }
+@@ -408,9 +417,9 @@
+  const next=workspace(),savedId=bookEditingId||"book-"+next.nextBook;
+  if(bookEditingId){const b=next.books.find(x=>x.id===bookEditingId);Object.assign(b,values);}
+  else{next.books.push({id:"book-"+next.nextBook,...values});next.nextBook++;}
+- next.bookDraft=null;
++ delete next.bookDrafts[bookEditingId];next.bookDraft=legacyBookDraft(next.bookDrafts);
+  if(!await commit(next)){feedback("書目尚未儲存，輸入仍保留。請釋出儲存空間後再試。",true);return;}
+- bookDraft=null;category="全部";setRoute("books");returnFocus=[...document.querySelectorAll('[data-action="edit-book"][data-id]')].find(button=>button.dataset.id===savedId);if(modal.open)modal.close();feedback("書目已儲存");announce("書目已儲存");
++ bookDrafts=clone(next.bookDrafts);category="全部";setRoute("books");returnFocus=[...document.querySelectorAll('[data-action="edit-book"][data-id]')].find(button=>button.dataset.id===savedId);if(modal.open)modal.close();feedback("書目已儲存");announce("書目已儲存");
+ }
+ document.addEventListener("click",event=>{
+  const button=event.target.closest("[data-action]");if(!button||button.disabled)return;
+@@ -443,8 +452,8 @@
+  case "manage-books":manageBooks();break;
+  case "edit-book":openBookEditor(id);break;
+  case "upload-cover":$("#bookCoverFile").click();break;
+- case "remove-cover":editingCoverMedia=null;if($("#editBookCover").value==="uploaded")$("#editBookCover").value="pages";bookDraft={editingId:bookEditingId,...bookFormValues($("#bookEditForm"))};saveDrafts({feedback:true});refreshBookCover();$('[data-action="upload-cover"]').focus();break;
+- case "discard-book":bookDraft=null;saveDrafts();manageBooks();break;
++ case "remove-cover":editingCoverMedia=null;if($("#editBookCover").value==="uploaded")$("#editBookCover").value="pages";bookDrafts[bookEditingId]={editingId:bookEditingId,...bookFormValues($("#bookEditForm"))};saveDrafts({feedback:true});refreshBookCover();$('[data-action="upload-cover"]').focus();break;
++ case "discard-book":delete bookDrafts[bookEditingId];saveDrafts();manageBooks();break;
+  }
+ });
+ document.addEventListener("input",event=>{
+@@ -459,7 +468,7 @@
+   const same=Object.keys(values).every(k=>values[k]===r[k]);if(same)delete recordDrafts[activeRecord];else recordDrafts[activeRecord]=values;
+   saveDrafts();return;
+  }
+- if(el.dataset.bookDraft){bookDraft={editingId:bookEditingId,...bookFormValues($("#bookEditForm"))};saveDrafts();}
++ if(el.dataset.bookDraft){bookDrafts[bookEditingId]={editingId:bookEditingId,...bookFormValues($("#bookEditForm"))};saveDrafts();}
+ });
+ document.addEventListener("focusout",event=>{
+  if(event.relatedTarget?.closest("button"))return;
+@@ -470,7 +479,7 @@
+  if(event.target.id==="bookCategory"){category=event.target.value;document.querySelectorAll("[data-category]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.category===category)));renderResults();return;}
+   if(event.target.id==="backupFile")readImport(event.target.files[0]);
+  if(event.target.id==="bookCoverFile"){uploadBookCover(event.target.files[0]);return;}
+- if(event.target.dataset.bookDraft){bookDraft={editingId:bookEditingId,...bookFormValues($("#bookEditForm"))};saveDrafts();if(event.target.id==="editBookCover")refreshBookCover();}
++ if(event.target.dataset.bookDraft){bookDrafts[bookEditingId]={editingId:bookEditingId,...bookFormValues($("#bookEditForm"))};saveDrafts();if(event.target.id==="editBookCover")refreshBookCover();}
+ });
+ document.addEventListener("submit",async event=>{
+  const action={reservationForm:submitReservation,recordEditForm:saveRecord,bookEditForm:saveBook,shopSettingsForm:saveShopSettings}[event.target.id];
+@@ -486,7 +495,7 @@
+ });
+ modal.addEventListener("close",()=>{modalType="";const target=returnFocus?.isConnected?returnFocus:(view==="desk"?$("#navDesk"):view==="books"?$("#navBooks"):$("#cartButton"));target?.focus();});
+ window.addEventListener("hashchange",()=>{const next=location.hash==="#desk"?"desk":location.hash==="#books"?"books":"shelf";if(next!==view){view=next;render();}});
+-changes.onmessage=async()=>{if(!modal.open){try{db=await readWorkspace();db.shop=db.shop||clone(window.YEBIAN_SHOP);draft=clone(db.draft);recordDrafts=clone(db.recordDrafts||{});bookDraft=clone(db.bookDraft);render();}catch(e){storageError("另一個視窗的資料未能讀取，請重新整理。");}}};
++changes.onmessage=async()=>{if(!modal.open){try{db=await readWorkspace();db.shop=db.shop||clone(window.YEBIAN_SHOP);draft=clone(db.draft);recordDrafts=clone(db.recordDrafts||{});bookDrafts=readBookDrafts(db);render();}catch(e){storageError("另一個視窗的資料未能讀取，請重新整理。");}}};
+ 
+ render();if(loadError)storageError(loadError);
+ if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(()=>{});}
+--- a/docs/studies/plain-brief-bookshop/refinement-18/sw.js
++++ b/docs/studies/plain-brief-bookshop/refinement-18/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='bookshop-refinement-18-v233-246';
++const CACHE='bookshop-refinement-18-v233-246-polish267-drafts';
+ const FILES=['./','./index.html','./app.js?v=233','./owner-config.js','./evolution.css?v=233','../refinement-3/catalog.js','../refinement-3/styles.css','../refinement-3/refinement.css','../refinement-3/display.woff2'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+--- a/docs/studies/plain-brief-photography/evolution.css
++++ b/docs/studies/plain-brief-photography/evolution.css
+@@ -248,3 +248,15 @@
+  .hero .hero-copy h1{font-size:1.5rem}
+  .hero .hero-copy>.button{font-size:.8125rem;padding-inline:10px}
+ }
++
++/* 267: studio access stays in the existing header navigation. */
++.site-header>nav .studio-entry{font-size:.875rem;color:var(--muted);white-space:nowrap}
++.site-menu .studio-entry{font-weight:600}
++
++/* Let the existing hero title and action reflow when enlarged text needs their width. */
++@media(max-width:600px){
++ .hero .hero-copy{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
++ .hero .hero-copy>h1{flex:1 1 5em;min-width:0}
++ .hero .hero-copy>.button{flex:0 0 auto;order:0}
++ .hero .hero-description{flex:1 1 100%;order:1}
++}
+--- a/docs/studies/plain-brief-photography/app.js
++++ b/docs/studies/plain-brief-photography/app.js
+@@ -2,8 +2,8 @@
+ 'use strict';
+ const KEY = 'manri.inquiry.v2';
+ const photos = [
++{id:'tainan-alley',category:'family',title:'巷口的日常',description:'從熟悉的家門口出發，沿著有樹影的巷子慢慢走。把家人的步調、老屋與街坊的光，一起留在畫面裡。',mood:'台南街巷 · 自然光 · 日常步調',creator:'Sun Taro',source:'https://www.flickr.com/photos/sun_summer/17377483375/',alt:'台南老巷裡，長輩坐在門口，媽媽抱著孩子沿巷子走來',image:'assets/tainan-alley.jpg'},
+ {id:'family-kitchen',category:'family',title:'小小的世界',description:'和孩子做一件平常喜歡的事。手上的麵粉、專注的眼神，都是一家人的共同記憶。',mood:'日常活動 · 親子互動 · 家庭',creator:'Elina Fairytale',source:'https://www.pexels.com/photo/woman-playing-with-her-children-3806964/',alt:'媽媽與兩個孩子在廚房裡一起準備食物'},
+-{id:'tainan-alley',category:'family',title:'巷口的日常',description:'從熟悉的家門口出發，沿著有樹影的巷子慢慢走。把家人的步調、老屋與街坊的光，一起留在畫面裡。',mood:'台南街巷 · 自然光 · 日常步調',creator:'Sun Taro',source:'https://www.flickr.com/photos/sun_summer/17377483375/',alt:'台南老巷裡，長輩坐在門口，媽媽抱著孩子沿巷子走來',image:'assets/tainan-alley.jpg'},
+ {id:'family-breakfast',category:'family',title:'一起吃早餐',description:'把最熟悉的餐桌留進照片。一個擁抱、一段笑聲，平常的一天也能成為想一直記得的事。',mood:'家中光線 · 互動紀錄 · 家庭',creator:'Elina Fairytale',source:'https://www.pexels.com/photo/happy-mother-and-son-having-breakfast-at-home-3807560/',alt:'媽媽抱著孩子坐在家中餐桌旁，桌上有早餐與茶具'},
+ {id:'brand-hands',category:'brand',title:'手與土之間',description:'不只是一張面向鏡頭的照片。讓雙手、工具與工作中的表情，一起說出你的專業。',mood:'工作場域 · 創作細節 · 個人品牌',creator:'cottonbro studio',source:'https://www.pexels.com/photo/a-woman-doing-pottery-6693563/',alt:'陶藝創作者專注地塑造手中的陶土'},
+ {id:'brand-studio',category:'brand',title:'你正在做的事',description:'把工作空間也放進畫面。讓第一次認識你的人，看見作品背後的環境與投入。',mood:'環境肖像 · 品牌故事 · 個人品牌',creator:'cottonbro studio',source:'https://www.pexels.com/photo/a-woman-sitting-beside-the-the-ceramic-display-shelves-6692607/',alt:'陶藝創作者坐在擺滿陶器的工作室中'},
+--- a/docs/studies/plain-brief-photography/index.html
++++ b/docs/studies/plain-brief-photography/index.html
+@@ -30,9 +30,9 @@
+ <a class="skip-link" href="#main">跳至內容</a>
+ <header class="site-header" id="home">
+ <a href="#home" class="wordmark" aria-label="慢日 MANRI · TAINAN 攝影首頁">慢日<span>MANRI · TAINAN</span></a>
+-<nav aria-label="主要導覽"><a href="#work">作品選輯</a><a href="#services">拍攝服務</a><a class="about-link" href="#about">關於慢日</a></nav>
++<nav aria-label="主要導覽"><a href="#work">作品選輯</a><a href="#services">拍攝服務</a><a class="about-link" href="#about">關於慢日</a><a class="studio-entry" href="#studio">工作室</a></nav>
+ <a class="inquiry-link" href="#inquiry" aria-label="詢問拍攝"><span class="inquiry-full-label">詢問拍攝</span><span class="inquiry-short-label">詢問拍攝</span> <span id="draft-indicator" aria-hidden="true">↗</span></a>
+-<details class="site-menu"><summary aria-label="網站導覽" title="網站導覽"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="網站導覽"><a href="#work">作品選輯</a><a href="#services">拍攝服務</a><a href="#about">關於慢日</a></nav></details>
++<details class="site-menu"><summary aria-label="網站導覽" title="網站導覽"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="網站導覽"><a class="studio-entry" href="#studio">工作室</a><a href="#work">作品選輯</a><a href="#services">拍攝服務</a><a href="#about">關於慢日</a></nav></details>
+ </header>
+ <main id="main">
+ <div id="home-view">
+--- a/docs/studies/plain-brief-photography/sw.js
++++ b/docs/studies/plain-brief-photography/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='manri-canonical-254-v1';
++const CACHE='manri-canonical-254-v1-polish267';
+ const FILES=['studio.css?v=214',"owner-config.js", "./", "index.html", "credits.html", "app.js?v=206", "offline.js", "evolution.css?v=206", "style.css?v=refinement6b", "assets/tainan-alley.jpg", "assets/tainan-shennong.jpg", "assets/ATTRIBUTION.json", "assets/TAINAN-SOURCES.json", "assets/favicon.svg", "assets/portrait-sun.jpg", "assets/portrait-smile.jpg", "assets/family-breakfast.jpg", "assets/family-kitchen.jpg", "assets/brand-hands.jpg", "assets/brand-studio.jpg", "assets/noto-serif-tc-display.woff2", "assets/cormorant-normal.woff2", "assets/cormorant-italic.woff2", "assets/OFL-NotoSerifTC.txt", "assets/OFL-CormorantGaramond.txt"];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+--- a/docs/studies/frame-studio/style.css
++++ b/docs/studies/frame-studio/style.css
+@@ -153,3 +153,21 @@
+ .photo-tools #upload-photo{display:inline-flex;align-items:center;gap:.6rem;max-width:100%;min-width:0;text-align:left}
+ .photo-tools #upload-photo>span:first-child{flex:none;font-size:.8125rem;color:inherit}
+ .photo-tools #photo-label{flex:0 1 auto;max-width:22ch;font-size:.6875rem;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++
++/* 267: uploaded originals use a neutral mount, with full filename and action in one row. */
++.photo-preview{border:1px solid #bbc0b7;padding:0;background:#e5e6e1}
++.photo-preview img{box-shadow:none}
++.photo-tools{display:flex;justify-content:space-between;gap:.6rem;min-width:0}
++.photo-tools #photo-label{flex:1 1 auto;min-width:0;max-width:none;font-size:.8125rem;line-height:1.5;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;color:#465346}
++.photo-tools #photo-label:empty{display:none}
++.photo-tools #upload-photo{flex:none;max-width:none;font-size:.8125rem;white-space:nowrap;min-height:44px;padding-inline:.35rem}
++.list-heading{flex-wrap:wrap;align-items:baseline;gap:.5rem 1rem}
++.list-heading h1{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3em;min-width:0}
++.list-heading h1 .list-title{font:inherit;color:inherit;margin:0;white-space:nowrap}
++.list-heading h1 #open-count{margin:0;white-space:nowrap}
++#sample-label{display:inline-block;white-space:nowrap}
++.list-meta{margin-inline-start:auto}
++.save-bar{flex-wrap:wrap}
++.save-feedback-group{flex:1 1 10em;min-width:min(100%,10em)}
++.save-buttons{margin-inline-start:auto;flex-wrap:wrap}
++.save-buttons button{white-space:nowrap}
+--- a/docs/studies/frame-studio/app.js
++++ b/docs/studies/frame-studio/app.js
+@@ -34,7 +34,7 @@
+ function routeTo(id,push=true){if(noticeState)notice('');selected=id;active=null;if(push)history.pushState(null,'',id?'#job='+encodeURIComponent(id):'#list');renderAll();if(id&&selectedAvailable()){document.body.classList.add('detail-view');if(matchMedia('(max-width:760px)').matches)window.scrollTo(0,0);}else{document.body.classList.remove('detail-view');}persistSettings();}
+ function selectJob(id){if(!document.body.classList.contains('detail-view'))listScroll=window.scrollY;routeTo(id);$('#detail-pane')?.focus({preventScroll:true});}
+ function newJob(){notice('');const id=crypto.randomUUID();const number=Math.max(100,...allVisibleRecords().map(r=>parseInt(String(r.code).replace(/\D/g,''))||0))+1;const r={id,code:'F-'+String(number).padStart(4,'0'),title:'',customer:'',phone:'',width:'',height:'',frame:'wood',glass:'standard',due:localDate(7),status:'waiting',notes:'',photo:null,sample:false,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};drafts.set(id,r);settings.filter='all';settings.query='';$('#search').value='';selected=id;active=clone(r);queueDraft();routeTo(id);$('#title').focus();}
+-function renderDetail(){const r=active,e=estimate(r);$('#detail-pane').innerHTML='<form id="job-form" class="job-form" novalidate><div class="detail-header"><button type="button" class="mobile-back" id="back-list">← 案件</button><label class="title-field"><span class="sr-only">作品名稱</span><textarea id="title" name="title" rows="1" required placeholder="例如：山霧之間" autocomplete="off"></textarea></label><div class="detail-actions"><button type="button" id="next-stage">'+({waiting:'確認並製作',making:'完成製作',ready:'完成取件',collected:'改回可取件'}[r.status])+'</button><button type="button" class="icon-button danger-button" id="delete-job" aria-label="刪除此案件" title="刪除此案件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button></div></div><details class="identity" '+(!r.customer?'open':'')+'><summary><span id="identity-summary">'+escapeHTML(r.customer||'客人與交件資料')+'</span><span class="record-code">'+escapeHTML(r.code)+'</span><span class="badge '+r.status+'">'+STATUSES[r.status]+'</span><span id="identity-date">'+(r.due?r.due.slice(5).replace('-','/')+' 交件':'')+'</span><span aria-hidden="true">⌄</span></summary><div class="identity-fields"><label>客人姓名<input id="customer" name="customer" required autocomplete="name"></label><label>交件日期<input id="due" name="due" type="date" required></label><label class="contact">聯絡方式<input id="phone" name="phone" type="text" autocomplete="tel" placeholder="手機或 LINE"></label><label class="status-field">進度<select id="status" name="status">'+Object.entries(STATUSES).map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label></div></details><div class="art-and-quote"><div class="photo-area"><button type="button" class="photo-preview" id="photo-preview" aria-label="'+(r.photo?'查看原始作品圖片':'加入原始作品照片')+'">'+(r.photo?'<img src="'+r.photo.data+'" alt="'+escapeHTML(r.title||'作品')+'"><span class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></span>':'<span class="photo-placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5l2-3h4l2 3h5v14H3z"/><circle cx="12" cy="12" r="4"/></svg>加入原始作品照片</span>')+'</button><div class="photo-tools"><button type="button" id="upload-photo" aria-label="'+(r.photo?'更換照片':'選擇照片')+'" title="'+(r.photo?escapeHTML(r.photo.name):'選擇原始作品照片')+'"><span>'+(r.photo?'更換照片':'選擇照片')+'</span><span id="photo-label" aria-hidden="true">'+(r.photo?escapeHTML(r.photo.name):'')+'</span></button></div><input id="photo-file" type="file" accept="image/*" hidden><div id="photo-error" class="field-error" role="alert"></div></div><section class="pricing" aria-label="尺寸與估價"><div class="dimensions"><label>作品寬（cm）<input id="width" name="width" type="number" inputmode="decimal" min="0.01" step="any" required></label><label>作品高（cm）<input id="height" name="height" type="number" inputmode="decimal" min="0.01" step="any" required></label></div><input id="frame" name="frame" type="hidden"><input id="glass" name="glass" type="hidden"><fieldset class="materials"><legend>框材與玻璃</legend><div id="material-options" class="material-options"></div></fieldset><details class="breakdown"><summary>計價明細</summary><div id="estimate-lines" class="estimate-lines"></div></details><div class="total-line"><span class="quote-tax">含稅總價</span><strong class="total"><small>NT$</small><span id="total">'+(e?money(e.total):'—')+'</span></strong></div><div id="price-change" class="price-change"></div></section></div><details class="notes" '+(r.notes?'open':'')+'><summary>客戶備註</summary><label class="sr-only" for="notes">客戶備註，會列入報價</label><textarea id="notes" name="notes" placeholder="例如：保留畫作四周白邊，完成後以 LINE 通知。"></textarea></details><p id="form-error" class="field-error" role="alert" hidden></p></form><div class="save-bar"><div class="save-feedback-group"><span id="save-feedback" class="save-feedback" role="status">'+(drafts.has(r.id)?'未完成編輯 · 草稿已保留':'已儲存在本機')+'</span><span id="detail-notice" class="inline-notice" role="status" hidden></span></div><div class="save-buttons"><button id="quote-download">下載報價</button><button id="save-job" class="primary">儲存案件</button></div></div>';
++function renderDetail(){const r=active,e=estimate(r);$('#detail-pane').innerHTML='<form id="job-form" class="job-form" novalidate><div class="detail-header"><button type="button" class="mobile-back" id="back-list">← 案件</button><label class="title-field"><span class="sr-only">作品名稱</span><textarea id="title" name="title" rows="1" required placeholder="例如：山霧之間" autocomplete="off"></textarea></label><div class="detail-actions"><button type="button" id="next-stage">'+({waiting:'確認並製作',making:'完成製作',ready:'完成取件',collected:'改回可取件'}[r.status])+'</button><button type="button" class="icon-button danger-button" id="delete-job" aria-label="刪除此案件" title="刪除此案件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button></div></div><details class="identity" '+(!r.customer?'open':'')+'><summary><span id="identity-summary">'+escapeHTML(r.customer||'客人與交件資料')+'</span><span class="record-code">'+escapeHTML(r.code)+'</span><span class="badge '+r.status+'">'+STATUSES[r.status]+'</span><span id="identity-date">'+(r.due?r.due.slice(5).replace('-','/')+' 交件':'')+'</span><span aria-hidden="true">⌄</span></summary><div class="identity-fields"><label>客人姓名<input id="customer" name="customer" required autocomplete="name"></label><label>交件日期<input id="due" name="due" type="date" required></label><label class="contact">聯絡方式<input id="phone" name="phone" type="text" autocomplete="tel" placeholder="手機或 LINE"></label><label class="status-field">進度<select id="status" name="status">'+Object.entries(STATUSES).map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label></div></details><div class="art-and-quote"><div class="photo-area"><button type="button" class="photo-preview" id="photo-preview" aria-label="'+(r.photo?'查看原始作品圖片':'加入原始作品照片')+'">'+(r.photo?'<img src="'+r.photo.data+'" alt="'+escapeHTML(r.title||'作品')+'"><span class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></span>':'<span class="photo-placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5l2-3h4l2 3h5v14H3z"/><circle cx="12" cy="12" r="4"/></svg>加入原始作品照片</span>')+'</button><div class="photo-tools"><span id="photo-label">'+(r.photo?escapeHTML(r.photo.name):'')+'</span><button type="button" id="upload-photo" aria-label="'+(r.photo?'更換照片':'選擇照片')+'" title="'+(r.photo?escapeHTML(r.photo.name):'選擇原始作品照片')+'">'+(r.photo?'更換照片':'選擇照片')+'</button></div><input id="photo-file" type="file" accept="image/*" hidden><div id="photo-error" class="field-error" role="alert"></div></div><section class="pricing" aria-label="尺寸與估價"><div class="dimensions"><label>作品寬（cm）<input id="width" name="width" type="number" inputmode="decimal" min="0.01" step="any" required></label><label>作品高（cm）<input id="height" name="height" type="number" inputmode="decimal" min="0.01" step="any" required></label></div><input id="frame" name="frame" type="hidden"><input id="glass" name="glass" type="hidden"><fieldset class="materials"><legend>框材與玻璃</legend><div id="material-options" class="material-options"></div></fieldset><details class="breakdown"><summary>計價明細</summary><div id="estimate-lines" class="estimate-lines"></div></details><div class="total-line"><span class="quote-tax">含稅總價</span><strong class="total"><small>NT$</small><span id="total">'+(e?money(e.total):'—')+'</span></strong></div><div id="price-change" class="price-change"></div></section></div><details class="notes" '+(r.notes?'open':'')+'><summary>客戶備註</summary><label class="sr-only" for="notes">客戶備註，會列入報價</label><textarea id="notes" name="notes" placeholder="例如：保留畫作四周白邊，完成後以 LINE 通知。"></textarea></details><p id="form-error" class="field-error" role="alert" hidden></p></form><div class="save-bar"><div class="save-feedback-group"><span id="save-feedback" class="save-feedback" role="status">'+(drafts.has(r.id)?'未完成編輯 · 草稿已保留':'已儲存在本機')+'</span><span id="detail-notice" class="inline-notice" role="status" hidden></span></div><div class="save-buttons"><button id="quote-download">下載報價</button><button id="save-job" class="primary">儲存案件</button></div></div>';
+ for(const key of ['title','customer','due','phone','status','width','height','frame','glass','notes'])$('#'+key).value=r[key]??'';
+ fitTitle();fitNotes();renderNotice();updateEstimate();$('#material-options').onclick=e=>{const b=e.target.closest('[data-material]');if(!b)return;const [frame,glass]=b.dataset.material.split(':');$('#frame').value=frame;$('#glass').value=glass;notice('');capture();active.sample=false;queueDraft();updateEstimate();$('#material-options [data-material="'+b.dataset.material+'"]').focus({preventScroll:true});};$('#back-list').onclick=()=>{routeTo(null);requestAnimationFrame(()=>window.scrollTo(0,listScroll));const row=$('[data-id="'+r.id+'"]');row?.focus({preventScroll:true});};$('#job-form').addEventListener('input',onEdit);$('#job-form').addEventListener('submit',e=>{e.preventDefault();save();});$('#job-form').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.isComposing||e.keyCode===229))e.preventDefault();});$('#save-job').onclick=()=>save();$('#quote-download').onclick=downloadQuote;$('#next-stage').onclick=()=>save({waiting:'making',making:'ready',ready:'collected',collected:'ready'}[active.status]);$('#photo-preview').onclick=()=>active.photo?openPhoto():$('#photo-file').click();$('#upload-photo').onclick=()=>$('#photo-file').click();$('#photo-file').onchange=uploadPhoto;$('#delete-job').onclick=deleteJob;}
+ function fitTitle(){const el=$('#title');if(!el)return;el.classList.toggle('long-title',el.value.length>48);el.style.height='auto';if(!CSS.supports('field-sizing','content'))el.style.height=el.scrollHeight+'px';}
+--- a/docs/studies/frame-studio/index.html
++++ b/docs/studies/frame-studio/index.html
+@@ -23,7 +23,7 @@
+ </header>
+ <main id="app" class="workspace">
+   <section id="list-pane" class="list-pane" aria-label="案件清單">
+-    <div class="list-heading"><h1>未取件作品 <span id="open-count"></span></h1><span class="list-meta"><span id="sample-label" class="small muted"></span><span id="list-notice" class="inline-notice" role="status" hidden></span></span></div>
++    <div class="list-heading"><h1><span class="list-title">未取件作品</span> <span id="open-count"></span></h1><span class="list-meta"><span id="sample-label" class="small muted"></span><span id="list-notice" class="inline-notice" role="status" hidden></span></span></div>
+     <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="search" type="search" aria-label="搜尋作品、客人或編號" placeholder="搜尋作品、客人或編號" autocomplete="off"></label>
+     <nav id="filters" class="filters" aria-label="案件狀態"></nav>
+     <div id="records" class="records"></div>
+--- a/docs/studies/frame-studio/sw.js
++++ b/docs/studies/frame-studio/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='frame-studio-canonical-238-v1-246';
++const CACHE='frame-studio-canonical-238-v1-246-polish267';
+ const ASSETS=['./','index.html','style.css?v=214','app.js','manifest.webmanifest','assets/icon.svg','assets/mountain.svg','assets/botanical.svg','assets/city.svg','assets/abstract.svg'];
+ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('frame-studio-canonical-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+--- a/docs/studies/borrowed-workshop/candidate-v2/style.css
++++ b/docs/studies/borrowed-workshop/candidate-v2/style.css
+@@ -165,3 +165,26 @@
+ @media(min-width:651px){#mobile-detail{max-height:calc(100dvh - 34px)}}
+ 
+ .detail-head .tool-name-part{display:inline-block;max-width:100%}
++
++/* 267: keep the complete stored name while separating core identity from accessories. */
++.tool-core{display:block}
++.tool-accessories{display:block;font-size:.8125rem;line-height:1.55;font-weight:400;color:var(--muted)}
++.detail-head .tool-accessories{font-size:.875rem;line-height:1.55;font-weight:400;letter-spacing:0;color:#e0eadb;margin-top:.45em}
++.detail-dialog .detail-head{padding:16px 20px 20px}
++.detail-dialog .detail-head h2{margin:12px 0 0}
++.detail-dialog .detail-code{padding-inline-end:40px}
++.detail-dialog .detail-close{right:10px;top:12px;width:44px;min-height:44px;display:grid;place-items:center;padding:0}
++.detail-code{gap:8px 12px;align-items:center}
++.detail-code>.state-label{white-space:nowrap}
++.detail-feedback{flex-wrap:wrap;gap:.35em .6em;min-width:0}
++.detail-feedback>span{flex:1 1 auto}
++.detail-feedback button{flex:none;white-space:nowrap}
++.actions>button{flex:1 1 max-content;min-width:max-content;white-space:nowrap}
++.quick-action,.current-head .correction,.detail-meta button,.filters button{white-space:nowrap;word-break:keep-all}
++.tool-record{grid-template-columns:minmax(0,1fr) max-content}
++.filters{flex-wrap:wrap}
++@media(max-width:650px){
++ .tool-state{padding-inline-end:5.5em}
++ .filters{justify-content:flex-start;gap:2px 4px}
++ .quick-action{min-width:max-content}
++}
+--- a/docs/studies/borrowed-workshop/candidate-v2/app.js
++++ b/docs/studies/borrowed-workshop/candidate-v2/app.js
+@@ -18,7 +18,12 @@
+ function prefs(update){const next={...state,prefs:{...state.prefs,...update}};try{localStorage.setItem(KEY,JSON.stringify(next))}catch{}state=next}
+ function renderNotice(){const box=$('#notice');box.hidden=!notice&&!state.undo;box.classList.toggle('error',isError);$('#notice-message').textContent=notice||state.undo?.description||'';$('#undo').hidden=!state.undo}
+ function detailFeedback(t){if(!matchMedia('(max-width:1000px)').matches)return '<span class="state-label">'+stateText(t)+'</span>';const message=noticeTool===t.id?notice:state.undo?.toolId===t.id?state.undo.description:'';return message?'<span class="detail-feedback"><span role="status">'+esc(message)+'</span>'+(state.undo?.toolId===t.id?'<button data-undo aria-label="'+esc(message)+'，復原上一步">復原</button>':'')+'</span>':'<span class="state-label">'+stateText(t)+'</span>'}
+-function row(t){const overdue=t.loan&&t.loan.due<today(),mode=t.loan?'return':'lend',label=t.loan?'歸還':'借出';return '<article class="tool-record"><button class="tool-row" data-select="'+esc(t.id)+'" aria-pressed="'+(state.prefs.selected===t.id)+'"><span class="tool-title"><span class="code">'+esc(t.id)+' / '+esc(t.category)+'</span><strong>'+esc(t.name)+'</strong></span><span class="tool-location">'+esc(t.loan?.person||t.location||t.home)+(t.loan?'<small>'+esc(t.loan.location)+'</small>':'')+'</span><span class="tool-state"><span class="state '+(overdue?'overdue':kind(t)==='hold'?'hold':'')+'">'+(t.loan?dateLabel(t.loan.due)+' 歸還'+(overdue?' · 逾期':''):stateText(t))+'</span><small>'+(t.queue.length?'下一位 '+esc(t.queue[0].person):'無預約')+'</small>'+(hasDraft(t.id)?'<small class="draft-tag">待完成輸入</small>':'')+'</span></button>'+(t.condition!=='maintenance'?'<button class="quick-action" data-quick="'+mode+'" data-tool="'+t.id+'" aria-label="'+label+' '+esc(t.name)+'">'+label+'</button>':'')+'</article>'}
++function toolName(name){
++ const match=String(name).match(/^([\s\S]*?)([（(]含[\s\S]*[）)])$/);
++ const core=match?match[1]:String(name);
++ return '<span class="tool-core">'+esc(core).split(' · ').map(part=>'<span class="tool-name-part">'+part+'</span>').join(' · ')+'</span>'+(match?'<span class="tool-accessories">'+esc(match[2])+'</span>':'');
++}
++function row(t){const overdue=t.loan&&t.loan.due<today(),mode=t.loan?'return':'lend',label=t.loan?'歸還':'借出';return '<article class="tool-record"><button class="tool-row" data-select="'+esc(t.id)+'" aria-pressed="'+(state.prefs.selected===t.id)+'"><span class="tool-title"><span class="code">'+esc(t.id)+' / '+esc(t.category)+'</span><strong>'+toolName(t.name)+'</strong></span><span class="tool-location">'+esc(t.loan?.person||t.location||t.home)+(t.loan?'<small>'+esc(t.loan.location)+'</small>':'')+'</span><span class="tool-state"><span class="state '+(overdue?'overdue':kind(t)==='hold'?'hold':'')+'">'+(t.loan?dateLabel(t.loan.due)+' 歸還'+(overdue?' · 逾期':''):stateText(t))+'</span><small>'+(t.queue.length?'下一位 '+esc(t.queue[0].person):'無預約')+'</small>'+(hasDraft(t.id)?'<small class="draft-tag">待完成輸入</small>':'')+'</span></button>'+(t.condition!=='maintenance'?'<button class="quick-action" data-quick="'+mode+'" data-tool="'+t.id+'" aria-label="'+label+' '+esc(t.name)+'">'+label+'</button>':'')+'</article>'}
+ function loanFacts(loan){return '<div class="loan-facts"><p class="history-dates">'+dateLabel(loan.started)+' 借出 → '+dateLabel(loan.due)+' 約定歸還</p><dl><div><dt>聯絡</dt><dd>'+esc(loan.contact)+'</dd></div><div><dt>借用位置</dt><dd>'+esc(loan.location)+'</dd></div></dl>'+(loan.note?'<p class="history-note">'+esc(loan.note)+'</p>':'')+'</div>'}
+ function reservationFacts(reservation){return '<div class="loan-facts"><p class="history-dates">'+dateLabel(reservation.created)+' 預約</p><dl><div><dt>聯絡</dt><dd>'+esc(reservation.contact)+'</dd></div></dl>'+(reservation.note?'<p class="history-note">'+esc(reservation.note)+'</p>':'')+'</div>'}
+ function historyItem(h,i){
+@@ -32,7 +37,7 @@
+  if(!t)return '<div class="empty">選擇工具，查看借還與預約。</div>';
+  const overdue=t.loan&&t.loan.due<today(),q=t.queue;
+  const primary=t.loan?'<button class="primary" data-action="return" data-tool="'+t.id+'">登記歸還</button>':t.condition!=='maintenance'?'<button class="primary" data-action="lend" data-tool="'+t.id+'">'+(state.drafts[draftKey('lend',t.id)]?'續填借出':q.length?'交給 '+esc(q[0].person):'登記借出')+'</button>':'';
+- return '<div class="detail-head"><div class="detail-code"><span>'+t.id+' / '+esc(t.category)+'</span>'+detailFeedback(t)+'</div><h2>'+esc(t.name).split(' · ').map(part=>'<span class="tool-name-part">'+part+'</span>').join(' · ')+'</h2></div><div class="detail-body"><div class="current"><div class="current-head"><p class="eyebrow">'+(t.loan?'目前借用人':'目前位置')+'</p>'+(t.loan?'<button class="quiet correction" data-action="loan-edit" data-tool="'+t.id+'">更正借用</button>':'')+'</div><p class="person">'+esc(t.loan?.person||t.location||t.home)+'</p>'+(t.loan?'<p class="muted">'+esc(t.loan.location)+(t.loan.contact!==t.loan.location?' · '+esc(t.loan.contact):'')+'</p><span class="due '+(overdue?'overdue':'')+'">'+dateLabel(t.loan.started)+' 借出 → '+dateLabel(t.loan.due)+' 歸還'+(overdue?' · 逾期'+Math.ceil((Date.parse(today())-Date.parse(t.loan.due))/86400000)+'天':'')+'</span>':'')+'</div><div class="actions detail-actions">'+primary+(t.condition!=='maintenance'?'<button data-action="reserve" data-tool="'+t.id+'">'+(state.drafts[draftKey('reserve',t.id)]?'續填預約':'新增預約')+'</button>':'<p class="muted">保養完成後，可在編輯工具中恢復借用。</p>')+'</div>'+(q.length?'<div class="queue-head"><h3>預約順位 · '+q.length+'</h3></div><ol class="queue-list">'+q.map((p,i)=>'<li><span class="seq">'+String(i+1).padStart(2,'0')+'</span><span><strong>'+esc(p.person)+'</strong><small>'+esc(p.contact)+'</small>'+(p.note?'<small>'+esc(p.note)+'</small>':'')+'</span><span class="queue-actions"><button aria-label="更正 '+esc(p.person)+' 的預約" title="更正預約" data-action="reservation-edit" data-reservation="'+p.id+'" data-tool="'+t.id+'"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15z"/></svg></button><button aria-label="取消 '+esc(p.person)+' 的預約" data-cancel="'+p.id+'" data-tool="'+t.id+'">×</button></span></li>').join('')+'</ol>':'')+(t.note?'<p class="note">'+esc(t.note)+'</p>':'')+'<div class="detail-meta"><p>收納位置<br>'+esc(t.home)+'</p><button class="quiet" data-action="edit" data-tool="'+t.id+'">編輯工具</button></div><details class="history"><summary>借還紀錄 · '+t.history.length+'</summary><ul>'+t.history.map(historyItem).join('')+'</ul></details></div>'
++ return '<div class="detail-head"><div class="detail-code"><span>'+t.id+' / '+esc(t.category)+'</span>'+detailFeedback(t)+'</div><h2>'+toolName(t.name)+'</h2></div><div class="detail-body"><div class="current"><div class="current-head"><p class="eyebrow">'+(t.loan?'目前借用人':'目前位置')+'</p>'+(t.loan?'<button class="quiet correction" data-action="loan-edit" data-tool="'+t.id+'">更正借用</button>':'')+'</div><p class="person">'+esc(t.loan?.person||t.location||t.home)+'</p>'+(t.loan?'<p class="muted">'+esc(t.loan.location)+(t.loan.contact!==t.loan.location?' · '+esc(t.loan.contact):'')+'</p><span class="due '+(overdue?'overdue':'')+'">'+dateLabel(t.loan.started)+' 借出 → '+dateLabel(t.loan.due)+' 歸還'+(overdue?' · 逾期'+Math.ceil((Date.parse(today())-Date.parse(t.loan.due))/86400000)+'天':'')+'</span>':'')+'</div><div class="actions detail-actions">'+primary+(t.condition!=='maintenance'?'<button data-action="reserve" data-tool="'+t.id+'">'+(state.drafts[draftKey('reserve',t.id)]?'續填預約':'新增預約')+'</button>':'<p class="muted">保養完成後，可在編輯工具中恢復借用。</p>')+'</div>'+(q.length?'<div class="queue-head"><h3>預約順位 · '+q.length+'</h3></div><ol class="queue-list">'+q.map((p,i)=>'<li><span class="seq">'+String(i+1).padStart(2,'0')+'</span><span><strong>'+esc(p.person)+'</strong><small>'+esc(p.contact)+'</small>'+(p.note?'<small>'+esc(p.note)+'</small>':'')+'</span><span class="queue-actions"><button aria-label="更正 '+esc(p.person)+' 的預約" title="更正預約" data-action="reservation-edit" data-reservation="'+p.id+'" data-tool="'+t.id+'"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15z"/></svg></button><button aria-label="取消 '+esc(p.person)+' 的預約" data-cancel="'+p.id+'" data-tool="'+t.id+'">×</button></span></li>').join('')+'</ol>':'')+(t.note?'<p class="note">'+esc(t.note)+'</p>':'')+'<div class="detail-meta"><p>收納位置<br>'+esc(t.home)+'</p><button class="quiet" data-action="edit" data-tool="'+t.id+'">編輯工具</button></div><details class="history"><summary>借還紀錄 · '+t.history.length+'</summary><ul>'+t.history.map(historyItem).join('')+'</ul></details></div>'
+ }
+ function bindDetail(root){
+  root.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>openForm(b.dataset.action,b.dataset.tool,b.dataset.reservation,b));
+--- a/docs/studies/borrowed-workshop/candidate-v2/sw.js
++++ b/docs/studies/borrowed-workshop/candidate-v2/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='borrow-room-refinement256-candidate-v2';
++const CACHE='borrow-room-refinement256-candidate-v2-polish267';
+ const ROOT=new URL('./',self.location.href);
+ const FILES=['./','./index.html','./style.css','./app.js','../brand/design-system.css','../fixture.json'].map(p=>new URL(p,ROOT).href);
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));

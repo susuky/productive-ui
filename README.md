@@ -32,22 +32,26 @@ Then give your agent an ordinary request:
 
 | Product | Try the work | See how it evolved |
 |---|---|---|
-| [留白 Frame Studio](https://susuky.github.io/productive-ui/studies/frame-studio/) | Bring an artwork, choose materials, compare prices and save a complete framing quote. | [Ordinary brief and first delivery](docs/reviews/v08/novice-builder-201/README.md) · [Working refinements](docs/reviews/v08/ordinary-refinement-246/HANDOFF.md) |
-| [慢日 MANRI](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) | Prepare an inquiry with original reference images, then manage follow-up in the photographer workspace. | [Original brief and two visual directions](docs/reviews/v08/brand-first-40/README.md) · [Latest changes](docs/reviews/v08/ordinary-refinement-246/HANDOFF.md) |
+| [留白 Frame Studio](https://susuky.github.io/productive-ui/studies/frame-studio/) | Bring an artwork, choose materials, compare prices and save a complete framing quote. | [Ordinary brief and first delivery](docs/reviews/v08/novice-builder-201/README.md) · [Working refinements](docs/reviews/v08/ordinary-polish-267/HANDOFF.md) |
+| [慢日 MANRI](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) | Prepare an inquiry with original reference images, then manage follow-up in the photographer workspace. | [Original brief and two visual directions](docs/reviews/v08/brand-first-40/README.md) · [Latest changes](docs/reviews/v08/ordinary-polish-267/HANDOFF.md) |
 | [頁邊 bookshop](https://susuky.github.io/productive-ui/studies/plain-brief-bookshop/refinement-18/) | Discover a book, reserve it for pickup and continue with a second reservation. | [Pickup dates, native data and matched phone layouts](docs/reviews/v08/bookshop-date-233/HANDOFF.md) |
-| [Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | Move between conversations and complete documents, then keep or transfer your work. | [Current working improvements](docs/reviews/v08/ordinary-refinement-246/HANDOFF.md) |
-| [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/) | Use your original artwork, choose print details and prepare a production quote on a phone. | [Current before/after](docs/reviews/v08/ordinary-refinement-246/HANDOFF.md) |
-| [借物所](https://susuky.github.io/productive-ui/studies/borrowed-workshop/candidate-v2/) | Lend community tools, correct existing loans and reservations, continue drafts and restore complete records. | [Ordinary brief and sealed assessment](docs/reviews/v08/sole-skill-cold-240/PRODUCT-SCORE.md) · [Native before/after](https://susuky.github.io/productive-ui/reviews/v08/borrowed-evolution-243/) |
+| [Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | Move between conversations and complete documents, then keep or transfer your work. | [Current working improvements](docs/reviews/v08/ordinary-polish-267/HANDOFF.md) |
+| [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/) | Use your original artwork, choose print details and prepare a production quote on a phone. | [Current before/after](docs/reviews/v08/ordinary-refinement-265/HANDOFF.md) |
+| [借物所](https://susuky.github.io/productive-ui/studies/borrowed-workshop/candidate-v2/) | Lend community tools, correct existing loans and reservations, continue drafts and restore complete records. | [Ordinary brief and sealed assessment](docs/reviews/v08/sole-skill-cold-240/PRODUCT-SCORE.md) · [Native before/after](https://susuky.github.io/productive-ui/reviews/v08/ordinary-polish-267/comparison.html) |
 
-[Latest native before/after](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-246/): 18 desktop and phone pairs across five products, including document navigation, book details, photography inquiries and production workspaces. Refinement246 completes 37 operated cases; sealed review scores retain their exact reviewed inputs.
+[Refinement246 before/after](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-246/): 18 desktop and phone pairs across five products, including document navigation, book details, photography inquiries and production workspaces. Refinement246 completes 37 operated cases; sealed review scores retain their exact reviewed inputs.
 
 The [full gallery](https://susuky.github.io/productive-ui/work/) also includes a festival, volunteer planner, release tool, image editor and daily-product redesigns.
 
 [Eight native material-preview comparisons](https://susuky.github.io/productive-ui/reviews/v08/material-refinement-249/): the same three complete records improve from one to three visible at320px, with actual selection and editing.
 
-The latest integration preserves the faces in MANRI’s family photograph and starts the next client with a clean draft; Stillwork’s original-image control and Morrow’s quantity comparison become clearer to use. [Five native254 comparisons](https://susuky.github.io/productive-ui/reviews/v08/ordinary-polish-254/). Borrowed256 retains complete cancelled reservations and previous names, with 69 passing business-data comparisons and [three original pairs](https://susuky.github.io/productive-ui/reviews/v08/borrowed-refinement-256/). The independent Atlas257 copy removes a duplicate action and releases 56 px; 91 records and three original files survive cold/offline work, restoration and the next edit. [Complete source and native operation](docs/reviews/v08/actual-refinement-257/HANDOFF.md).
+Integration254 preserves the faces in MANRI’s family photograph and starts the next client with a clean draft; Stillwork’s original-image control and Morrow’s quantity comparison become clearer to use. [Five native254 comparisons](https://susuky.github.io/productive-ui/reviews/v08/ordinary-polish-254/). Borrowed256 retains complete cancelled reservations and previous names, with 69 passing business-data comparisons and [three original pairs](https://susuky.github.io/productive-ui/reviews/v08/borrowed-refinement-256/). The independent Atlas257 copy removes a duplicate action and releases 56 px; 91 records and three original files survive cold/offline work, restoration and the next edit. [Complete source and native operation](docs/reviews/v08/actual-refinement-257/HANDOFF.md).
 
 [Registration259](https://susuky.github.io/productive-ui/reviews/v08/skill-refinement-259/): six matched working-list/editor views. [Morrow265](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-265/): six original-artwork and phone-header views. [Working studio268](https://susuky.github.io/productive-ui/reviews/v08/skill-refinement-268/): nine views of the recurring correction, completed visit and return.
+
+[Atlas and Kanso262](https://susuky.github.io/productive-ui/reviews/v08/actual-refinement-262/) adds **18 native pairs**: paired desktop workouts, discoverable originals, distinct long-title search results and complete import counts. All 91 Atlas records/three originals and 12 Kanso notes/10 originals plus the unfinished capture/file survive native transfer and continued work.
+
+[Five-product267 comparison](https://susuky.github.io/productive-ui/reviews/v08/ordinary-polish-267/comparison.html) adds **20 native pairs**. The bookshop brings its first shelf 58px earlier and preserves separate unfinished book edits; Stillwork, MANRI, Frame and Borrowed refine their existing working surfaces. Original long content and media are retained. These 38 pairs have their own sources and sit alongside the retained 503-pair catalogue.
 
 ## Improve the product through use
 
@@ -77,6 +81,9 @@ The latest sealed reviews operated eight exact inputs with complete native recor
 | Morrow254 · cold260 | 95/100 | Yes | No |
 | Frame246 · cold260 | 97/100 | Yes | Yes |
 | 借物所256 · cold260 | 96/100 | Yes | Yes |
+
+**Bookshop follow-up267:** continued work exposed a cross-book draft loss in the earlier246 source: saving another book cleared the unfinished new book.267 repairs ownership per book. The original draft, two simultaneous pending edits, fresh restoration, later saves and independent discard all pass native replay. The original cold260 score stays attached to its original input. [Failure, fix and complete evidence](docs/reviews/v08/ordinary-polish-267/HANDOFF.md). New264/271 reviews of262/267 are in progress; these implementations have no new independent score yet.
+
 
 [Six-product cold260](docs/reviews/v08/ordinary-cold-260/product-review.md) · [Atlas and Kanso cold258](docs/reviews/v08/actual-cold-258/REVIEW.md)
 

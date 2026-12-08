@@ -45,7 +45,7 @@ scope={'HTMLParser':HTMLParser,'urlsplit':urlsplit,'unquote':unquote,'quote':quo
        'root':ROOT,'source':ROOT/'docs','revision':REVISION,'indexable':indexable,
        'noindex_artifacts':[],'rewritten':[],'evidence_rewritten':[],
        'archives':{(ROOT/ZIP_PATH).resolve():ROOT/ZIP_PATH}}
-archive_paths=subprocess.check_output(['git','ls-tree','-r','--name-only',REVISION,'--','docs/studies/plain-brief-bookshop'],cwd=ROOT,text=True).splitlines()
+archive_paths=subprocess.check_output(['git','ls-tree','-r','--name-only',REVISION,'--','docs'],cwd=ROOT,text=True).splitlines()
 scope['archives']={(ROOT/path).resolve():ROOT/path for path in archive_paths if path.endswith('.zip')}
 tree=ast.parse(committed('scripts/build-pages.py').decode())
 names={'archive_url','public_evidence_url','IndexingHead','apply_indexing_policy'}
@@ -69,14 +69,19 @@ def expected_public(path):
     return content.encode()
 def observe(path):
     url=SITE+path.removeprefix('docs/')
-    if path==ZIP_PATH:
-        entry_url=SITE+BOOK_ENTRY.removeprefix('docs/')
+    if path.endswith('.zip') and (ROOT/path).resolve() in scope['archives']:
+        if path==ZIP_PATH:
+            entry=BOOK_ENTRY
+        else:
+            entry=str(Path(path).parent/'index.html')
+            assert entry in archive_paths,entry
+        entry_url=SITE+entry.removeprefix('docs/')
         entry_status,entry_body,_=fetch(entry_url)
         assert entry_status==200
-        links=[urljoin(entry_url,tag['href']) for tag in BeautifulSoup(entry_body,'html.parser').select('a[href]') if Path(ZIP_PATH).name in tag['href']]
+        links=[urljoin(entry_url,tag['href']) for tag in BeautifulSoup(entry_body,'html.parser').select('a[href]') if Path(path).name in tag['href']]
         assert links and len(set(links))==1,links
         url=links[0]
-        expected_url='https://github.com/susuky/productive-ui/blob/'+REVISION+'/'+ZIP_PATH+'?raw=true'
+        expected_url='https://github.com/susuky/productive-ui/blob/'+REVISION+'/'+path+'?raw=true'
         assert url==expected_url,(url,expected_url)
     status,body,headers=fetch(url)
     raw=committed(path)

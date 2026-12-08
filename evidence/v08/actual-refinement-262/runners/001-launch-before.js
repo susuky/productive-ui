@@ -1,0 +1,1 @@
+const started=await Promise.all([startRuntime('atlas','before'),startRuntime('kanso','before')]);await Promise.all([openProfile('atlas'),openProfile('kanso')]);const shots=[await snap('atlas','initial'),await snap('kanso','initial')];return {started,shots,atlas:await pages.atlas.locator('body').ariaSnapshot(),kanso:await pages.kanso.locator('body').ariaSnapshot()};

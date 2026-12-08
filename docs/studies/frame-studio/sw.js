@@ -1,4 +1,4 @@
-const CACHE='frame-studio-canonical-238-v1-246';
+const CACHE='frame-studio-canonical-238-v1-246-polish267';
 const ASSETS=['./','index.html','style.css?v=214','app.js','manifest.webmanifest','assets/icon.svg','assets/mountain.svg','assets/botanical.svg','assets/city.svg','assets/abstract.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('frame-studio-canonical-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));

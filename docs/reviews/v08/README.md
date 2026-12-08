@@ -1,5 +1,15 @@
 # v0.8 review and iteration record
 
+## Integrated262/267 and publication263
+
+- [Atlas/Kanso262 comparison](actual-refinement-262/):18 native pairs,20 source changes, exact preimages and patches. Complete91-record/three-original Atlas and12-note/ten-original Kanso workflows retain unfinished work through native transfer and subsequent saves.
+- [Five-product267 comparison](ordinary-polish-267/comparison.html):20 pairs and18 integrated source targets across Stillwork, Bookshop, MANRI, Frame and Borrowed. All65 source preimages matched before integration.
+- [Bookshop267 draft repair](ordinary-polish-267/HANDOFF.md): the older246 source lost the unfinished new-book draft while saving another book. Original failure exports remain; per-book draft ownership passes the original legacy input, simultaneous drafts, fresh restore, subsequent saves and independent discard. The earlier260 score is unchanged.
+- Fresh264 operates frozen262; fresh271 operates frozen267 and Morrow265. Their independent scores are not assigned by this integration.
+- [Published263](release-checks/integration-263/PUBLISHED.md): exact899dccfa commit, three original workflows green,252 public files/eight installed files matched.
+- [Integration273 source and native scope](release-checks/integration-273/RESULTS.md).
+
+
 ## Sealed reviews258–266 and working refinements259/265/268
 
 | Exact input / review | Score | Daily use | World class |

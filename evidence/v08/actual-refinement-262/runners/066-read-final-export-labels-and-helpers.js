@@ -1,0 +1,1 @@
+return {atlas:await pages.atlas.locator('body').ariaSnapshot(),helpers:['start-private-atlas.py','kanso-runtime-independent.mjs'].map(x=>({name:x,source:fs.readFileSync(path.join(docs,x),'utf8')})),preimages:fs.readdirSync(path.join(out,'preimages'),{recursive:true}).filter(x=>fs.statSync(path.join(out,'preimages',x)).isFile())};
