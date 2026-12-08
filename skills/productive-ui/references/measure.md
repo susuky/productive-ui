@@ -37,6 +37,8 @@ The records selector is relative to the workspace. Omit records or text when tha
 
 Compare clipped geometry, sampled pointer reachability, record counts, text size, and horizontal page overflow at the same viewport, zoom, data and scroll position.
 
+For native browser zoom, record physical and CSS viewport sizes, device pixel ratio and the actual zoom setting. If a capture shows only a background while the working DOM is present, retain that capture, inspect the visible browser state and try the browser’s native screenshot API under the same conditions. Keep the zoom and computed text sizes unchanged. Identify a collection failure separately and judge the painted interface from a qualified capture.
+
 | Result | Meaning |
 |---|---|
 | `workspace.visibleWidth` / `visibleHeight` | Element rectangle intersected with the viewport and clipping ancestors |
