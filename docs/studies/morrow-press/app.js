@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s);
 const paper={oat100:{name:'Oat',weight:100,cost:.12,color:'#eee3cb',note:'Warm, uncoated. Everyday flyers and inserts.'},chalk120:{name:'Chalk',weight:120,cost:.18,color:'#f7f3e9',note:'Soft white. Crisp type and graphic posters.'},fern160:{name:'Fern',weight:160,cost:.30,color:'#dfe5cb',note:'Pale green. Sturdy postcards and covers.'}};
 const inks={Cobalt:'#2351A2',Orange:'#E96739',Forest:'#32654A',Coral:'#D85D78',Black:'#202321'};
 const KEY='morrow-press-v1';
-let state,selected,query='',filter='all',incoming,writeError='',detailArtworks={};
+let state,selected,query='',filter='all',incoming,writeError='',detailArtworks={},lastSaved=null,saveFeedback='';
 const clone=v=>JSON.parse(JSON.stringify(v));
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -42,9 +42,11 @@ function renderSummary(){
  const lines=[['Press setup',c.setup],['Ink impressions',c.ink],['Paper · '+c.sheets+' sheets',c.paper],['Trimming',c.trim]].map(([l,v])=>'<div><dt>'+l+'</dt><dd>'+money(v)+'</dd></div>').join('');
  if($('#cost-lines').innerHTML!==lines)$('#cost-lines').innerHTML=lines;
  $('#discard').hidden=!state.drafts[selected];
+ $('#undo-save').hidden=!(lastSaved?.id===selected&&!state.drafts[selected]);
+ $('.save-state').classList.toggle('restored',saveFeedback==='Previous version restored');
  $('#save-message').disabled=!state.drafts[selected]&&!missing;
  const saved=!state.drafts[selected]&&!missing&&!writeError; text('#save',saved?'Saved':'Save job'); $('#save').disabled=saved; $('#save').setAttribute('aria-label','Save job');
- setStatus(writeError||(missing?'Artwork missing · choose in Details':state.drafts[selected]?'Pending edits · kept on this device':'Saved on this device'),!!writeError||missing);
+ setStatus(writeError||(missing?'Artwork missing · choose in Details':state.drafts[selected]?'Pending edits · kept on this device':saveFeedback||'Saved on this device'),!!writeError||missing);
 }
 function renderForm(){
  const j=current();if(!j)return;
@@ -55,7 +57,7 @@ function renderForm(){
 }
 function render(){const list=matches();if(!list.some(j=>j.id===selected))selected=list[0]?.id;$('#work').hidden=!selected;$('#empty').hidden=!!selected;renderList();if(selected)renderForm();}
 function selectJob(id){selected=id;document.body.classList.remove('list-mode');history.replaceState(null,'','#'+id);render();window.scrollTo(0,0);}
-function draft(j,artworks){const next=clone(state);if(artworks)Object.assign(next.artworks,artworks);if(same(j,base(j.id)))delete next.drafts[j.id];else next.drafts[j.id]=j;persist(next);state=next;renderList();renderSummary();}
+function draft(j,artworks){saveFeedback='';const next=clone(state);if(artworks)Object.assign(next.artworks,artworks);if(same(j,base(j.id)))delete next.drafts[j.id];else next.drafts[j.id]=j;persist(next);state=next;renderList();renderSummary();}
 function readFields(){const j=clone(current());for(const k of ['format','paper','due','status','notes'])j[k]=$('#'+k).value;j.quantity=Number($('#quantity').value);j.sides=Number($('#sides').value);j.inks=[$('#ink1').value,$('#ink2').value];j.trim=$('#trim').checked;return j;}
 
 function quoteHTML(j){
@@ -81,7 +83,19 @@ function downloadQuote(){
  $('#quote-download').title='Quote downloaded · download again';
 }
 
-function save(event){event?.preventDefault();const j=readFields();if(!hasArtwork(j.art)){details();return;}$('#ink2').setCustomValidity(j.inks[0]===j.inks[1]?'Choose a different second ink.':'');if(!$('#job-form').reportValidity())return;const next=clone(state),idx=next.jobs.findIndex(x=>x.id===selected);if(idx<0)next.jobs.push(j);else next.jobs[idx]=j;delete next.drafts[selected];if(persist(next)){state=next;renderList();renderSummary();return clone(j);}renderSummary();return null;}
+function save(event){
+ event?.preventDefault();const j=readFields();if(!hasArtwork(j.art)){details();return;}
+ $('#ink2').setCustomValidity(j.inks[0]===j.inks[1]?'Choose a different second ink.':'');if(!$('#job-form').reportValidity())return;
+ const next=clone(state),idx=next.jobs.findIndex(x=>x.id===selected),previous=idx<0?null:clone(next.jobs[idx]);
+ if(idx<0)next.jobs.push(j);else next.jobs[idx]=j;delete next.drafts[selected];
+ if(persist(next)){state=next;if(previous&&!same(previous,j))lastSaved={id:selected,previous};saveFeedback='Saved on this device';renderList();renderSummary();return clone(j);}renderSummary();return null;
+}
+function undoSave(){
+ if(!lastSaved||lastSaved.id!==selected||state.drafts[selected])return;
+ const next=clone(state),idx=next.jobs.findIndex(j=>j.id===selected);if(idx<0)return;
+ next.jobs[idx]=clone(lastSaved.previous);
+ if(persist(next)){state=next;lastSaved=null;saveFeedback='Previous version restored';renderList();renderForm();$('#edit-details').focus({preventScroll:true});}else renderSummary();
+}
 function details(){
  const j=current(),form=$('#details-form'),art=form.elements.art;detailArtworks={};$('#art-file').value='';$('#upload-art').disabled=false;form.querySelector('[type=submit]').disabled=false;
  art.innerHTML=Object.keys(state.artworks).map(key=>'<option value="'+esc(key)+'">'+esc(artworkLabel(key))+'</option>').join('');
@@ -118,6 +132,7 @@ function wire(){
  $('#clear-search').onclick=()=>{query='';filter='all';$('#search').value='';$('#filter').value='all';render();$('#search').focus();};
  $('#job-form').addEventListener('input',e=>{if(e.target.matches('input,select,textarea')){$('#ink2').setCustomValidity('');draft(readFields());}});
  $('#job-form').addEventListener('submit',save);
+ $('#undo-save').onclick=undoSave;
  $('#discard').onclick=()=>{const next=clone(state);delete next.drafts[selected];if(persist(next)){state=next;render();$('#quantity').focus();}else renderSummary();};
    $('#compare').onclick=compareQuantities;
   $('.breakdown').addEventListener('toggle',event=>{
@@ -153,7 +168,7 @@ function wire(){
   finally{if(staged===detailArtworks){$('#upload-art').disabled=false;apply.disabled=false;event.target.value='';}}
  };
  $('#details-form').elements.art.onchange=e=>e.target.setCustomValidity(detailArtworkExists(e.target.value)?'':'Choose artwork from this workspace.');
- $('#details-form').onsubmit=e=>{e.preventDefault();const form=e.currentTarget,art=form.elements.art;art.setCustomValidity(detailArtworkExists(art.value)?'':'Choose artwork from this workspace.');if(!form.reportValidity())return;const j=clone(current());for(const k of ['title','client','contact','email'])j[k]=form.elements[k].value;if(art.value!==j.art)j.art=art.value;draft(j,detailArtworks);$('#details-dialog').close();};
+ $('#details-form').onsubmit=e=>{e.preventDefault();const form=e.currentTarget,art=form.elements.art;art.setCustomValidity(detailArtworkExists(art.value)?'':'Choose artwork from this workspace.');if(!form.reportValidity())return;const j=clone(current());for(const k of ['title','client','contact','email'])j[k]=form.elements[k].value;if(art.value!==j.art)j.art=art.value;draft(j,detailArtworks);$('#details-dialog').close();if(save())$('#edit-details').focus({preventScroll:true});};
  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).close());
  $('#open-art').onclick=()=>{const j=current();if(!hasArtwork(j.art)){details();return;}$('#full-art').src=imageURL(j);$('#full-art').alt=$('#artwork').alt;$('#art-dialog-title').textContent=j.title;$('#art-dialog').showModal();};
  $('#download-original').onclick=()=>{const j=current();if(!hasArtwork(j.art))return;const url=URL.createObjectURL(new Blob([state.artworks[j.art]],{type:'image/svg+xml;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=/\.svg$/i.test(j.art)?j.art:j.art+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
@@ -163,7 +178,7 @@ function wire(){
  $('#export').onclick=download;
  $('#import').onclick=()=>$('#import-file').click();
  $('#import-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;$('#workspace-menu').open=false;try{const value=JSON.parse(await file.text());if(value.format!=='morrow-press'||!Array.isArray(value.jobs)||!value.drafts||!value.artworks)throw new Error('Choose a Morrow Press workspace JSON file.');incoming=value;$('#import-description').textContent=value.jobs.length+' saved jobs and '+Object.keys(value.drafts).length+' pending edits from '+file.name;$('#import-error').textContent='';$('#confirm-import').hidden=false;}catch(error){incoming=null;$('#import-description').textContent='This file could not be opened.';$('#import-error').textContent=error.message;$('#confirm-import').hidden=true;}$('#import-dialog').showModal();e.target.value='';};
- $('#confirm-import').onclick=()=>{if(incoming&&persist(incoming)){state=incoming;incoming=null;selected=state.jobs[0]?.id||Object.keys(state.drafts)[0];query='';filter='all';$('#search').value='';$('#filter').value='all';render();$('#import-dialog').close();$('#quantity').focus();}else $('#import-error').textContent=writeError;};
+ $('#confirm-import').onclick=()=>{if(incoming&&persist(incoming)){state=incoming;incoming=null;lastSaved=null;saveFeedback='';selected=state.jobs[0]?.id||Object.keys(state.drafts)[0];query='';filter='all';$('#search').value='';$('#filter').value='all';render();$('#import-dialog').close();$('#quantity').focus();}else $('#import-error').textContent=writeError;};
  document.addEventListener('click',e=>{if(!e.target.closest('#workspace-menu'))$('#workspace-menu').open=false;});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#workspace-menu').open){$('#workspace-menu').open=false;$('#workspace-menu summary').focus();}if((e.ctrlKey||e.metaKey)&&e.key==='s'&&!e.isComposing){e.preventDefault();if(current())save();}});
  window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(current(id)){selected=id;render();}});

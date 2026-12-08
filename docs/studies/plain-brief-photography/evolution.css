@@ -268,3 +268,11 @@
  .inquiry-heading .inquiry-actions #save-draft{min-width:44px;max-width:100%;white-space:normal}
  .inquiry-heading .inquiry-actions #open-handoff{padding-inline:8px}
 }
+
+/* 300: document formats belong to the current download entry. */
+.inquiry-download{position:relative;min-width:0}
+.inquiry-download>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.6rem}
+.inquiry-download>summary::after{content:"⌄"}
+.inquiry-download>div{position:absolute;bottom:calc(100% + .3rem);right:0;z-index:10;min-width:12rem;max-width:calc(100vw - 32px);padding:.35rem;background:var(--surface);border:1px solid var(--rule);box-shadow:0 8px 24px #302d2720}
+.inquiry-download>div>button{display:block;width:100%;text-align:left;min-height:44px;padding:.7rem;font:inherit;white-space:nowrap}
+.inquiry-download>div>button:hover{background:var(--paper)}

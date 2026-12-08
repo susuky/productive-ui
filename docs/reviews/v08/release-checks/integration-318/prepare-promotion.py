@@ -12,7 +12,7 @@ for cohort in cohorts:
         paths.update(p.relative_to(work).as_posix() for p in base.rglob('*') if p.is_file())
 for name in ['working-entry-owned-paths.json','readable-evidence-owned-paths.json']:
     paths.update(json.loads((out/name).read_text()))
-paths.update(json.loads((root/'evidence/v08/interface-refinement-319/changed-files.json').read_text()))
+paths.update(row['path'] for row in json.loads((root/'docs/reviews/v08/interface-refinement-319/source-files.json').read_text()))
 paths.update(['docs/index.html','docs/cases/index.html','docs/cases/product-data.js','docs/work/preview.jpg','scripts/build-pages.py','scripts/test-build-pages.py','.github/workflows/pages.yml'])
 for product,iteration in [('training-atlas','314'),('kanso','323')]:
     base=work/'docs/cases/products'/product/'v08'/('iteration-'+iteration)
