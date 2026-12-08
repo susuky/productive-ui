@@ -1,0 +1,674 @@
+{
+  "generatedAt": "2026-12-08T12:19:06.530Z",
+  "method": "Independent Playwright operations through accessible controls; isolated browser contexts, real Storage.setItem failures, local-file offline visit, rendered auditInterface checks.",
+  "browserChannel": "chrome",
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 1000
+    },
+    "phone": {
+      "width": 375,
+      "height": 812
+    },
+    "narrow": {
+      "width": 320,
+      "height": 640
+    }
+  },
+  "versions": [
+    {
+      "name": "initial",
+      "path": "docs/studies/margin/initial",
+      "checks": [
+        {
+          "id": "catalogue",
+          "name": "Six original books and every category",
+          "status": "passed",
+          "detail": "All six title/author pairs; each category returns its matching book; All restores six.",
+          "durationMs": 1560
+        },
+        {
+          "id": "search",
+          "name": "Title, author, combined filters and empty recovery",
+          "status": "passed",
+          "detail": "Case-insensitive title and author searches, category intersection, Clear filters and Clear search.",
+          "durationMs": 782
+        },
+        {
+          "id": "keyboard",
+          "name": "Keyboard discovery, detail content and focus return",
+          "status": "passed",
+          "detail": "Tab from skip link to book, visible focus, original synopsis, dialog focus loop, Escape/close restore the opener.",
+          "durationMs": 2034
+        },
+        {
+          "id": "reading-list",
+          "name": "Save, return on a new visit, reopen, remove and undo",
+          "status": "passed",
+          "detail": "Saved detail survives closing/reopening the tab; removal moves focus to recovery; Undo and final removal persist after reload.",
+          "durationMs": 2138
+        },
+        {
+          "id": "storage-failure",
+          "name": "Failed storage writes preserve the prior list and retry",
+          "status": "passed",
+          "detail": "Real QuotaExceededError on add and remove leaves prior UI/storage intact; Try again commits after writes are restored.",
+          "durationMs": 1301
+        },
+        {
+          "id": "phone",
+          "name": "Phone controls, narrow detail scrolling and saved list",
+          "status": "passed",
+          "detail": "375×812 and 320×640: final category, search, detail save, close, list and remove; controls stay reachable with no page overflow.",
+          "durationMs": 2697
+        },
+        {
+          "id": "offline",
+          "name": "Cold local-file visit with all HTTP requests blocked",
+          "status": "passed",
+          "detail": "Opened index.html directly with HTTP blocked; artwork, search, details and saving across reload worked.",
+          "durationMs": 1274
+        },
+        {
+          "id": "interface-audit",
+          "name": "Rendered text, target, naming, overflow and console checks",
+          "status": "passed",
+          "detail": "12 rendered states audited; no findings, app console errors or external HTTP requests.",
+          "durationMs": 2
+        }
+      ],
+      "audits": [
+        {
+          "state": "desktop-shelves",
+          "root": "body",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "observed": {
+            "textNodes": 41,
+            "controls": 34
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "desktop-no-results",
+          "root": "body",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "observed": {
+            "textNodes": 27,
+            "controls": 18
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "desktop-details",
+          "root": "dialog,[role=\"dialog\"]",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "observed": {
+            "textNodes": 8,
+            "controls": 2
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "desktop-saved-list",
+          "root": "body",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "observed": {
+            "textNodes": 21,
+            "controls": 16
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "desktop-empty-list",
+          "root": "body",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "observed": {
+            "textNodes": 16,
+            "controls": 8
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "desktop-storage-error",
+          "root": "body",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "observed": {
+            "textNodes": 44,
+            "controls": 36
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "phone-375-shelves",
+          "root": "body",
+          "viewport": {
+            "width": 375,
+            "height": 812
+          },
+          "observed": {
+            "textNodes": 41,
+            "controls": 34
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "phone-375-details",
+          "root": "dialog,[role=\"dialog\"]",
+          "viewport": {
+            "width": 375,
+            "height": 812
+          },
+          "observed": {
+            "textNodes": 8,
+            "controls": 2
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "phone-375-saved-list",
+          "root": "body",
+          "viewport": {
+            "width": 375,
+            "height": 812
+          },
+          "observed": {
+            "textNodes": 24,
+            "controls": 18
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "phone-320-shelves",
+          "root": "body",
+          "viewport": {
+            "width": 320,
+            "height": 640
+          },
+          "observed": {
+            "textNodes": 41,
+            "controls": 34
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "phone-320-details",
+          "root": "dialog,[role=\"dialog\"]",
+          "viewport": {
+            "width": 320,
+            "height": 640
+          },
+          "observed": {
+            "textNodes": 8,
+            "controls": 2
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "phone-320-saved-list",
+          "root": "body",
+          "viewport": {
+            "width": 320,
+            "height": 640
+          },
+          "observed": {
+            "textNodes": 24,
+            "controls": 18
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        }
+      ],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "status": "passed"
+    },
+    {
+      "name": "refined",
+      "path": "docs/studies/margin",
+      "checks": [
+        {
+          "id": "catalogue",
+          "name": "Six original books and every category",
+          "status": "passed",
+          "detail": "All six title/author pairs; each category returns its matching book; All restores six.",
+          "durationMs": 1378
+        },
+        {
+          "id": "search",
+          "name": "Title, author, combined filters and empty recovery",
+          "status": "passed",
+          "detail": "Case-insensitive title and author searches, category intersection, Clear filters and Clear search.",
+          "durationMs": 815
+        },
+        {
+          "id": "keyboard",
+          "name": "Keyboard discovery, detail content and focus return",
+          "status": "passed",
+          "detail": "Tab from skip link to book, visible focus, original synopsis, dialog focus loop, Escape/close restore the opener.",
+          "durationMs": 2360
+        },
+        {
+          "id": "reading-list",
+          "name": "Save, return on a new visit, reopen, remove and undo",
+          "status": "passed",
+          "detail": "Saved detail survives closing/reopening the tab; removal moves focus to recovery; Undo and final removal persist after reload.",
+          "durationMs": 2904
+        },
+        {
+          "id": "storage-failure",
+          "name": "Failed storage writes preserve the prior list and retry",
+          "status": "passed",
+          "detail": "Real QuotaExceededError on add and remove leaves prior UI/storage intact; Try again commits after writes are restored.",
+          "durationMs": 1246
+        },
+        {
+          "id": "phone",
+          "name": "Phone controls, narrow detail scrolling and saved list",
+          "status": "passed",
+          "detail": "375×812 and 320×640: final category, search, detail save, close, list and remove; controls stay reachable with no page overflow.",
+          "durationMs": 2839
+        },
+        {
+          "id": "offline",
+          "name": "Cold local-file visit with all HTTP requests blocked",
+          "status": "passed",
+          "detail": "Opened index.html directly with HTTP blocked; artwork, search, details and saving across reload worked.",
+          "durationMs": 1773
+        },
+        {
+          "id": "dialog-reopen-feedback",
+          "name": "Deferred native close keeps feedback in a reopened dialog",
+          "status": "passed",
+          "durationMs": 1347
+        },
+        {
+          "id": "revisit-review",
+          "name": "Restore a filtered visit and review saved books without closing",
+          "status": "passed",
+          "detail": "Reload and fresh bare-URL tab restore view/query; Next reviews only matching saved books; endpoint focus, Back/Forward, Undo and return focus work at 1440px and 320px.",
+          "durationMs": 4838
+        },
+        {
+          "id": "interface-audit",
+          "name": "Rendered text, target, naming, overflow and console checks",
+          "status": "passed",
+          "detail": "16 rendered states audited; no findings, app console errors or external HTTP requests.",
+          "durationMs": 0
+        }
+      ],
+      "audits": [
+        {
+          "state": "desktop-shelves",
+          "root": "body",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "observed": {
+            "textNodes": 47,
+            "controls": 36
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "desktop-no-results",
+          "root": "body",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "observed": {
+            "textNodes": 21,
+            "controls": 16
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "desktop-details",
+          "root": "dialog,[role=\"dialog\"]",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "observed": {
+            "textNodes": 12,
+            "controls": 4
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "desktop-saved-list",
+          "root": "body",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "observed": {
+            "textNodes": 15,
+            "controls": 11
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "desktop-empty-list",
+          "root": "body",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "observed": {
+            "textNodes": 15,
+            "controls": 9
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "desktop-storage-error",
+          "root": "body",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "observed": {
+            "textNodes": 50,
+            "controls": 38
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "phone-375-shelves",
+          "root": "body",
+          "viewport": {
+            "width": 375,
+            "height": 812
+          },
+          "observed": {
+            "textNodes": 37,
+            "controls": 35
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "phone-375-details",
+          "root": "dialog,[role=\"dialog\"]",
+          "viewport": {
+            "width": 375,
+            "height": 812
+          },
+          "observed": {
+            "textNodes": 8,
+            "controls": 2
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "phone-375-saved-list",
+          "root": "body",
+          "viewport": {
+            "width": 375,
+            "height": 812
+          },
+          "observed": {
+            "textNodes": 18,
+            "controls": 13
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "phone-320-shelves",
+          "root": "body",
+          "viewport": {
+            "width": 320,
+            "height": 640
+          },
+          "observed": {
+            "textNodes": 37,
+            "controls": 35
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "phone-320-details",
+          "root": "dialog,[role=\"dialog\"]",
+          "viewport": {
+            "width": 320,
+            "height": 640
+          },
+          "observed": {
+            "textNodes": 8,
+            "controls": 2
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "phone-320-saved-list",
+          "root": "body",
+          "viewport": {
+            "width": 320,
+            "height": 640
+          },
+          "observed": {
+            "textNodes": 18,
+            "controls": 13
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "review-1440-last-book",
+          "root": "dialog,[role=\"dialog\"]",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "observed": {
+            "textNodes": 12,
+            "controls": 3
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "review-1440-undo",
+          "root": "dialog,[role=\"dialog\"]",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "observed": {
+            "textNodes": 14,
+            "controls": 4
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "review-320-last-book",
+          "root": "dialog,[role=\"dialog\"]",
+          "viewport": {
+            "width": 320,
+            "height": 640
+          },
+          "observed": {
+            "textNodes": 9,
+            "controls": 3
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        },
+        {
+          "state": "review-320-undo",
+          "root": "dialog,[role=\"dialog\"]",
+          "viewport": {
+            "width": 320,
+            "height": 640
+          },
+          "observed": {
+            "textNodes": 11,
+            "controls": 4
+          },
+          "targets": {
+            "minTextPx": 12,
+            "targetPx": 24
+          },
+          "findings": [],
+          "manual": []
+        }
+      ],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "status": "passed"
+    }
+  ],
+  "browserVersion": "152.0.7977.82",
+  "status": "passed"
+}

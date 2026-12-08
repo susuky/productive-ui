@@ -565,7 +565,12 @@ function placeDocumentMetaLegacy(){
 }
 function placeTransfer(){
  const transfer=$('.demo-options'),phone=matchMedia('(max-width:760px)').matches;
- let host=mode==='after'?(scene==='inbox'?(phone&&!detailOpen?$('.demo-bar'):$('.thread-top')||$('.entry-actions')||$('.heading-actions')):$('.heading-actions')):$('.demo-bar');
+ let host=$('.demo-bar');
+ if(mode==='after'){
+  if(scene==='inbox')host=phone&&!detailOpen?$('.demo-bar'):$('.thread-top')||$('.entry-actions')||$('.heading-actions');
+  else if(scene==='editor'&&phone&&!detailOpen)host=$('.notes-list-head');
+  else host=$('.heading-actions');
+ }
  transfer.classList.toggle('work-transfer',mode==='after');(host||$('.demo-bar')).append(transfer);
 }
 function placeDocumentMeta(){
