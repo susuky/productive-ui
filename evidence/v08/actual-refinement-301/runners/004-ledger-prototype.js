@@ -1,0 +1,1 @@
+await S.pages.atlas.addStyleTag({content:fs.readFileSync(path.join(D,'workout-ledger-prototype.css'),'utf8')});await shot('atlas','prototype-ledger-full-context-1440');return {overflow:await S.pages.atlas.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth})),historyOpen:await S.pages.atlas.locator('.previous-history[open]').count()};

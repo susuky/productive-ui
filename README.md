@@ -6,7 +6,7 @@ Describe what people need. Productive UI chooses a visual direction, builds the 
 
 For Codex, Claude Code, Cursor and other agents that support Skills.
 
-[Explore thirteen working projects](https://susuky.github.io/productive-ui/work/) · [繁體中文](README.zh-TW.md) · [Install](https://susuky.github.io/productive-ui/install/) · [Before / after](https://susuky.github.io/productive-ui/cases/)
+[Explore fifteen working projects](https://susuky.github.io/productive-ui/work/) · [繁體中文](README.zh-TW.md) · [Install](https://susuky.github.io/productive-ui/install/) · [Before / after](https://susuky.github.io/productive-ui/cases/)
 
 [![Working interfaces built and refined with Productive UI](docs/work/preview.jpg)](https://susuky.github.io/productive-ui/work/)
 
@@ -32,12 +32,29 @@ Then give your agent an ordinary request:
 
 | Product | Try the work | See how it evolved |
 |---|---|---|
-| [留白 Frame Studio](https://susuky.github.io/productive-ui/studies/frame-studio/) | Bring an artwork, choose materials, compare prices and save a complete framing quote. | [Ordinary brief and first delivery](docs/reviews/v08/novice-builder-201/README.md) · [Working refinements](docs/reviews/v08/ordinary-refinement-277/HANDOFF.md) |
-| [慢日 MANRI](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) | Prepare an inquiry with original reference images, then manage follow-up in the photographer workspace. | [Original brief and two visual directions](docs/reviews/v08/brand-first-40/README.md) · [Latest changes](docs/reviews/v08/ordinary-refinement-277/HANDOFF.md) |
+| [留白 Frame Studio](https://susuky.github.io/productive-ui/studies/frame-studio/) | Bring an artwork, choose materials, compare prices and save a complete framing quote. | [Ordinary brief and first delivery](docs/reviews/v08/novice-builder-201/README.md) · [Working refinements](docs/reviews/v08/interface-refinement-319/README.md) |
+| [慢日 MANRI](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) | Prepare an inquiry with original reference images, then manage follow-up in the photographer workspace. | [Original brief and two visual directions](docs/reviews/v08/brand-first-40/README.md) · [Latest changes](docs/reviews/v08/interface-refinement-319/README.md) |
 | [頁邊 bookshop](https://susuky.github.io/productive-ui/studies/plain-brief-bookshop/refinement-18/) | Discover a book, reserve it for pickup and continue with a second reservation. | [Pickup dates, native data and matched phone layouts](docs/reviews/v08/bookshop-date-233/HANDOFF.md) |
-| [Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | Move between conversations and complete documents, then keep or transfer your work. | [Current working improvements](docs/reviews/v08/ordinary-refinement-276/HANDOFF.md) |
-| [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/) | Use your original artwork, choose print details and prepare a production quote on a phone. | [Current before/after](docs/reviews/v08/ordinary-refinement-277/HANDOFF.md) |
+| [Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | Move between conversations and complete documents, then keep or transfer your work. | [Current working improvements](docs/reviews/v08/interface-refinement-319/README.md) |
+| [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/) | Use your original artwork, choose print details and prepare a production quote on a phone. | [Current before/after](docs/reviews/v08/interface-refinement-319/README.md) |
 | [借物所](https://susuky.github.io/productive-ui/studies/borrowed-workshop/candidate-v2/) | Lend community tools, correct existing loans and reservations, continue drafts and restore complete records. | [Ordinary brief and sealed assessment](docs/reviews/v08/sole-skill-cold-240/PRODUCT-SCORE.md) · [Native before/after](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-276/comparison.html) |
+| [Cue Desk](https://susuky.github.io/productive-ui/apps/cue-desk/) | Maintain complete shows, running orders, corrections, drafts and handoff documents. | [Native before/after](docs/reviews/v08/cue-shoe-refinement-310/gallery-cue/index.html) |
+| [Shoe Bench / 履修所](https://susuky.github.io/productive-ui/apps/shoe-bench/) | Receive original photographs, record incremental payments, complete repairs and pickup, and keep the full ticket. | [Native before/after](docs/reviews/v08/cue-shoe-refinement-310/gallery-shoe/index.html) |
+
+## Latest operated results
+
+[Six-product refinement 319](docs/reviews/v08/interface-refinement-319/README.md) retains 104 original screenshots, 47 completed native downloads and complete before/after source. It repairs 320 px first use, 200% text reflow, complete multiline input and actual installed-source delivery. All six applications reopen offline after the whole Chrome and all owned servers close; native exports equal the full pre-close business data.
+
+[Atlas 314](docs/reviews/v08/actual-refinement-314/HANDOFF.md) adds a clear active training surface and keeps live-save controls visible. [Kanso 323](docs/reviews/v08/actual-refinement-323/before-after-gallery.html) keeps complete note identity, native caret movement and the existing toolbar usable at actual Chrome zoom at 200%. Both preserve the full original work, finish new complete work, and verify it after two genuinely empty restores.
+
+[Independent Cue/Shoe 316](docs/reviews/v08/cue-shoe-cold-316/REPORT.md) seals the exact 310 candidates at 88/89. It adopts both for daily use and records world-class No/No, with first-view visual 20/25 and 21/25 against its 22.5/25 floor.
+
+[Independent review 315](docs/reviews/v08/ordinary-cold-315/REPORT.md) seals the exact 309 source at Stillwork 85, Borrowed 90, Morrow 94, MANRI 90, Frame 96 and Bookshop 97. Frame and Bookshop meet that reviewer’s predeclared world-class rule. [Atlas/Kanso 313](docs/reviews/v08/actual-cold-313/REVIEW-COMPLETE.md) seals sources 312/308 at 7.91/8.32, daily adoption No/Yes and world-class No/No. Subsequent repairs retain those original failures and scores.
+
+[Package 321](docs/reviews/v08/skill-evolution-321/README.md) carries actual text input, available width, finished animation frames and installed-cache verification into two existing engineering references; all 59 installable files remain present. The separate [AI Discoverability repository](https://github.com/susuky/ai-discoverability) provides actual HTTP checks for conventional search and AI discovery. Its [same 200-page case](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/publication-304) retains original findings, the indexing-intent classification correction and 24 passing tests.
+
+<details>
+<summary>Earlier native improvements and original evidence</summary>
 
 [Six working products276/277](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-277/) add **29 native pairs**: direct formatted editing and complete current-loan notes in [Stillwork/Borrowed276](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-276/comparison.html), plus a complete enlarged-text job identity, one-Tab follow-up save, full original filenames and direct reservation editing in [four products277](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-277/). Complete native work, originals, cold/offline return, fresh import and the next genuine save remain in the evidence.
 
@@ -67,6 +84,8 @@ Integration254 preserves the faces in MANRI’s family photograph and starts the
 </details>
 
 [Current complete-work comparison284](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-284/):206 original screenshots accompany direct inquiry-to-tracking, accepted Save-to-quote sequencing, complete customer quotation and enlarged-text working surfaces. [Cue295](https://susuky.github.io/productive-ui/reviews/v08/cue-refinement-295/) brings the first unfinished task on a390px phone from y1297.22 to y304.75 with full content retained.
+
+</details>
 
 ## Improve the product through use
 

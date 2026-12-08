@@ -1,0 +1,1 @@
+return {resize:Object.keys(r.textResize),browser:r.browsers.main&&Object.keys(r.browsers.main),pages:Object.keys(r.pages),backends:Object.keys(r.backends)};

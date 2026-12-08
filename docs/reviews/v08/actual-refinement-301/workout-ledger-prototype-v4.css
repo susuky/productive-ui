@@ -1,0 +1,82 @@
+/* Prototype: a workout reads as a training ledger, with one exercise per row. */
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger:has(>.workout-command-bar){display:flex;flex-direction:column;gap:0}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger>.workout-session-header{display:block;order:0}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger>.workout-session-header>.compact-session-top{display:flex;align-items:flex-start;padding:0 0 14px;border:0;margin:0;gap:8px}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .session-title h1{font-size:clamp(1.5rem,2.8vw,2.75rem);line-height:1.12;font-weight:650;letter-spacing:-.04em}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger:has(>.workout-command-bar)>.workout-command-bar{order:1;position:static;display:flex;gap:8px;flex-wrap:wrap;padding:10px 0 18px;margin:0;border-bottom:1px solid var(--line)}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-command-bar .training-date>strong{font-size:1.75rem;line-height:1}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-command-bar .training-date{gap:10px}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger>.workout-exercises:not(:has(.superset-member)){order:2;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger>.workout-add-exercise{order:3}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member))>.training-exercise-block{border-bottom:1px solid var(--line)}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member)) .routine-block{margin:0;padding:24px 0;border:0;border-radius:0;background:transparent;box-shadow:none}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block>header{padding:0;margin:0 0 16px;align-items:flex-start}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-title h2,body .app-shell .main-content .training-page .workout-editor.atlas-ledger .exercise-analysis-link{font-size:1.5rem;line-height:1.2;letter-spacing:-.025em;font-weight:650}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-plan-reference{border:0;margin:0 0 14px;padding:0;color:var(--muted)}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 0}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-tools>.set-add-actions{margin-inline-start:0}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-tools .btn{border-color:transparent;background:transparent}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .previous-history{margin:10px 0 0;padding:0;border:0}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .previous-history>summary{font-size:.8125rem;min-height:44px}
+@media(min-width:1100px){
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member)) .routine-block{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,3fr);column-gap:40px}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block>header{grid-column:1;grid-row:1/3;display:flex;flex-wrap:wrap;gap:4px;align-content:start}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-heading{flex:1 1 100%;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-heading .exercise-thumb{width:72px;height:72px;border-radius:12px}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-heading img{width:72px;height:72px;object-fit:contain}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-entry-body{grid-column:2;grid-row:1;min-width:0}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .previous-history{grid-column:2;grid-row:2}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns]{display:table;table-layout:fixed;width:100%;border-collapse:collapse}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns]>thead{display:table-header-group}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns]>tbody{display:table-row-group;border:0;border-radius:0;box-shadow:none;background:transparent}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] tr.pending-set{display:table-row;border:0;background:transparent}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] tr.pending-set>td{display:table-cell;vertical-align:middle;padding:9px 4px;border-bottom:1px solid var(--line)}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] thead th{display:table-cell;font-size:.75rem;line-height:1.4;font-weight:450;color:var(--muted);text-align:center;padding:0 4px 8px;border:0}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] .set-number{width:50px}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] .row-options{width:50px}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] .previous-cell{display:table-cell;width:160px;text-align:left}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] .metric-label,body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] .inline-set-label{display:none}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table .metric-cell input,body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table .set-effort-controls select{font-size:1.375rem;font-weight:550;min-height:48px;border:1px solid transparent;border-radius:4px;background:transparent}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table .metric-cell input:hover,body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table .metric-cell input:focus,body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table .set-effort-controls select:focus{border-color:var(--accent);background:var(--surface)}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] tr.set-detail-row{display:table-row}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] tr.set-detail-row>td{display:table-cell}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table .previous-value{font-size:.8125rem;justify-content:flex-start;text-align:left;color:var(--muted)}
+}
+@media(max-width:760px){
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger>.workout-session-header>.compact-session-top{padding-bottom:8px;gap:2px}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .session-title h1{font-size:1.5rem;line-height:1.2}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger:has(>.workout-command-bar)>.workout-command-bar{padding:6px 0 12px;gap:4px}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member)) .routine-block{padding:16px 0}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block>header{margin-bottom:12px}
+ body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-title h2,body .app-shell .main-content .training-page .workout-editor.atlas-ledger .exercise-analysis-link{font-size:1.25rem}
+}
+
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger:has(>.workout-command-bar)>.workout-session-header{display:block;order:0;grid-row:auto;grid-column:auto}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger:has(>.workout-command-bar)>.workout-command-bar{align-self:stretch;inline-size:100%;grid-row:auto;grid-column:auto}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger:has(>.workout-command-bar)>.workout-command-bar>.session-date-summary{flex:1 1 auto;margin-inline-end:auto}
+@media(min-width:1100px){
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns]>thead{position:static;clip:auto;clip-path:none;height:auto;inline-size:auto;block-size:auto;margin:0;overflow:visible;white-space:normal}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns]>thead>tr{display:table-row;position:static}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns]>thead>tr>th{position:static;clip:auto;clip-path:none;height:auto;margin:0;overflow:visible}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-heading>:first-child{width:72px;height:72px;min-width:72px;flex:none}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-heading>:first-child>img{width:72px;height:72px;object-fit:contain}
+}
+
+@media(min-width:1100px){
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block>header{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;column-gap:4px;row-gap:14px;align-content:start;align-items:center}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-heading{display:contents}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-heading>:first-child{grid-column:1;grid-row:1}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-title{grid-column:1/-1;grid-row:2;min-width:0}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block>header>button{grid-column:2;grid-row:1;align-self:center}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block>header>.workout-exercise-actions{grid-column:3;grid-row:1;align-self:center}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table .metric-cell input,body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table .set-effort-controls select{background:var(--surface)}
+}
+
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-record-control .set-badge{border:0;box-shadow:none;background:transparent;min-width:0;width:auto;font-weight:650}
+@media(min-width:1100px){
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] tr.pending-set>td{padding-block:6px}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table .metric-cell input,body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table .set-effort-controls select{min-height:44px}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] tr.set-summary-row>td{padding:2px 4px 6px}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-tools{margin-top:10px}
+body .app-shell .main-content .training-page .workout-editor.atlas-ledger .previous-history{margin-top:4px}
+}

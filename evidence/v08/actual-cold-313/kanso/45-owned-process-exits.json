@@ -1,0 +1,639 @@
+{
+  "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+  "starts": [
+    {
+      "key": "kansoMainServerStart",
+      "receipt": {
+        "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+        "owner": "owner",
+        "runner": "local",
+        "project": "productive-ui",
+        "tool": "read_process",
+        "status": "succeeded",
+        "result": {
+          "process_id": "76091d4b69594f4991ee8a72e8d8561e",
+          "status": "running",
+          "exit_code": null,
+          "has_more": false,
+          "next_cursor": 20,
+          "output": "PRIVATE_KANSO_READY\n",
+          "cursor": 0,
+          "truncated": false,
+          "total_bytes": 20
+        },
+        "approved": 0,
+        "request_id": "313-kanso-main-start-observe",
+        "created": 1796754816.248472,
+        "updated": 1796754816.2959738,
+        "job_id": "72861b536a6a4a48a07b6226bdc83c12",
+        "service": {
+          "id": "c15bc43777c543ebba4125152d1178a2",
+          "product": "webcodex-harness",
+          "version": "0.1.0"
+        },
+        "outcome": "running",
+        "next_action": {
+          "tool": "read_process",
+          "arguments": {
+            "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+            "process_id": "76091d4b69594f4991ee8a72e8d8561e",
+            "cursor": 20,
+            "wait_seconds": 20
+          }
+        },
+        "next_step": "Keep calling next_action (job_get/read_process) in this turn until finished; do not end the turn or ask the user to continue while waiting. Do independent work while this runs, then inspect outcome/exit_code and continue.",
+        "observation_action": {
+          "tool": "read_process",
+          "arguments": {
+            "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+            "process_id": "76091d4b69594f4991ee8a72e8d8561e",
+            "cursor": 20,
+            "wait_seconds": 20
+          }
+        }
+      }
+    },
+    {
+      "key": "kansoColdChromeStart",
+      "receipt": {
+        "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+        "owner": "owner",
+        "runner": "local",
+        "project": "productive-ui",
+        "tool": "exec_command",
+        "status": "succeeded",
+        "result": {
+          "process_id": "199d9aa517924a6b989de241fd57c6a8",
+          "status": "running",
+          "exit_code": null,
+          "has_more": false,
+          "next_cursor": 3568,
+          "output": "[3657705:3657745:1209/025233.384561:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3657705:3657745:1209/025233.390123:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3657705:3657745:1209/025233.404906:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3657705:3657745:1209/025233.454438:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n\nDevTools listening on ws://127.0.0.1:26273/devtools/browser/bbc95158-99d0-484c-aaaf-df4262414acc\n[3657705:3657705:1209/025233.555183:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3657705:3657745:1209/025233.555415:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3657705:3657705:1209/025233.555609:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3657705:3657745:1209/025233.555696:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3657705:3657705:1209/025233.556455:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3657705:3657705:1209/025233.557827:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3657705:3657705:1209/025233.584836:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3657705:3657705:1209/025233.587047:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3657705:3657745:1209/025233.587476:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3657705:3657705:1209/025233.612092:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3657705:3657745:1209/025233.618916:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3657705:3657705:1209/025233.635444:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3657705:3657745:1209/025233.635665:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\nCreated TensorFlow Lite XNNPACK delegate for CPU.\n[3657705:3657705:1209/025233.647717:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n",
+          "cursor": 0,
+          "truncated": false,
+          "total_bytes": 3568
+        },
+        "approved": 0,
+        "request_id": "313-kanso-chrome-whole-restart",
+        "created": 1796755953.1710215,
+        "updated": 1796755954.2547736,
+        "job_id": "199d9aa517924a6b989de241fd57c6a8",
+        "service": {
+          "id": "c15bc43777c543ebba4125152d1178a2",
+          "product": "webcodex-harness",
+          "version": "0.1.0"
+        },
+        "outcome": "running",
+        "next_action": {
+          "tool": "read_process",
+          "arguments": {
+            "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+            "process_id": "199d9aa517924a6b989de241fd57c6a8",
+            "cursor": 3568,
+            "wait_seconds": 20
+          }
+        },
+        "next_step": "Keep calling next_action (job_get/read_process) in this turn until finished; do not end the turn or ask the user to continue while waiting. Do independent work while this runs, then inspect outcome/exit_code and continue.",
+        "observation_action": {
+          "tool": "read_process",
+          "arguments": {
+            "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+            "process_id": "199d9aa517924a6b989de241fd57c6a8",
+            "cursor": 3568,
+            "wait_seconds": 20
+          }
+        }
+      }
+    },
+    {
+      "key": "kansoMainServerRestart",
+      "receipt": {
+        "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+        "owner": "owner",
+        "runner": "local",
+        "project": "productive-ui",
+        "tool": "exec_command",
+        "status": "succeeded",
+        "result": {
+          "process_id": "55cc8b776e6c4bf9ac004b5c40a90843",
+          "status": "running",
+          "exit_code": null,
+          "has_more": false,
+          "next_cursor": 0,
+          "output": "",
+          "cursor": 0,
+          "truncated": false,
+          "total_bytes": 0
+        },
+        "approved": 0,
+        "request_id": "313-kanso-main-server-whole-restart",
+        "created": 1796756108.4866512,
+        "updated": 1796756109.5581985,
+        "job_id": "55cc8b776e6c4bf9ac004b5c40a90843",
+        "service": {
+          "id": "c15bc43777c543ebba4125152d1178a2",
+          "product": "webcodex-harness",
+          "version": "0.1.0"
+        },
+        "outcome": "running",
+        "next_action": {
+          "tool": "read_process",
+          "arguments": {
+            "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+            "process_id": "55cc8b776e6c4bf9ac004b5c40a90843",
+            "cursor": 0,
+            "wait_seconds": 20
+          }
+        },
+        "next_step": "Keep calling next_action (job_get/read_process) in this turn until finished; do not end the turn or ask the user to continue while waiting. Do independent work while this runs, then inspect outcome/exit_code and continue.",
+        "observation_action": {
+          "tool": "read_process",
+          "arguments": {
+            "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+            "process_id": "55cc8b776e6c4bf9ac004b5c40a90843",
+            "cursor": 0,
+            "wait_seconds": 20
+          }
+        }
+      }
+    },
+    {
+      "key": "kansoFresh1ServerStart",
+      "receipt": {
+        "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+        "owner": "owner",
+        "runner": "local",
+        "project": "productive-ui",
+        "tool": "exec_command",
+        "status": "succeeded",
+        "result": {
+          "process_id": "0e25f3d0c3bd45d1b0312cc1148d1919",
+          "status": "running",
+          "exit_code": null,
+          "has_more": false,
+          "next_cursor": 0,
+          "output": "",
+          "cursor": 0,
+          "truncated": false,
+          "total_bytes": 0
+        },
+        "approved": 0,
+        "request_id": "313-kanso-fresh1-server-start",
+        "created": 1796756076.0967867,
+        "updated": 1796756077.1806197,
+        "job_id": "0e25f3d0c3bd45d1b0312cc1148d1919",
+        "service": {
+          "id": "c15bc43777c543ebba4125152d1178a2",
+          "product": "webcodex-harness",
+          "version": "0.1.0"
+        },
+        "outcome": "running",
+        "next_action": {
+          "tool": "read_process",
+          "arguments": {
+            "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+            "process_id": "0e25f3d0c3bd45d1b0312cc1148d1919",
+            "cursor": 0,
+            "wait_seconds": 20
+          }
+        },
+        "next_step": "Keep calling next_action (job_get/read_process) in this turn until finished; do not end the turn or ask the user to continue while waiting. Do independent work while this runs, then inspect outcome/exit_code and continue.",
+        "observation_action": {
+          "tool": "read_process",
+          "arguments": {
+            "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+            "process_id": "0e25f3d0c3bd45d1b0312cc1148d1919",
+            "cursor": 0,
+            "wait_seconds": 20
+          }
+        }
+      }
+    },
+    {
+      "key": "kansoFresh1ChromeStart",
+      "receipt": {
+        "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+        "owner": "owner",
+        "runner": "local",
+        "project": "productive-ui",
+        "tool": "exec_command",
+        "status": "succeeded",
+        "result": {
+          "process_id": "947a0de009c14e03abec1fdd96b4fba1",
+          "status": "running",
+          "exit_code": null,
+          "has_more": false,
+          "next_cursor": 3518,
+          "output": "[3668812:3668847:1209/025516.589561:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3668812:3668847:1209/025516.589883:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3668812:3668847:1209/025516.607360:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3668812:3668847:1209/025516.645333:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n\nDevTools listening on ws://127.0.0.1:26274/devtools/browser/90ecd165-abd1-4f1e-a873-7ee1c409981e\n[3668812:3668812:1209/025516.738275:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3668812:3668812:1209/025516.738347:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3668812:3668847:1209/025516.738390:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3668812:3668847:1209/025516.738454:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3668812:3668812:1209/025516.738641:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3668812:3668812:1209/025516.740596:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3668812:3668812:1209/025516.753531:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3668812:3668812:1209/025516.753972:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3668812:3668847:1209/025516.754216:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3668812:3668812:1209/025516.762368:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3668812:3668847:1209/025516.762580:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3668812:3668812:1209/025516.766159:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3668812:3668847:1209/025516.766556:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3668812:3668812:1209/025516.770389:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n",
+          "cursor": 0,
+          "truncated": false,
+          "total_bytes": 3518
+        },
+        "approved": 0,
+        "request_id": "313-kanso-fresh1-chrome-start",
+        "created": 1796756116.4313288,
+        "updated": 1796756117.5292556,
+        "job_id": "947a0de009c14e03abec1fdd96b4fba1",
+        "service": {
+          "id": "c15bc43777c543ebba4125152d1178a2",
+          "product": "webcodex-harness",
+          "version": "0.1.0"
+        },
+        "outcome": "running",
+        "next_action": {
+          "tool": "read_process",
+          "arguments": {
+            "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+            "process_id": "947a0de009c14e03abec1fdd96b4fba1",
+            "cursor": 3518,
+            "wait_seconds": 20
+          }
+        },
+        "next_step": "Keep calling next_action (job_get/read_process) in this turn until finished; do not end the turn or ask the user to continue while waiting. Do independent work while this runs, then inspect outcome/exit_code and continue.",
+        "observation_action": {
+          "tool": "read_process",
+          "arguments": {
+            "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+            "process_id": "947a0de009c14e03abec1fdd96b4fba1",
+            "cursor": 3518,
+            "wait_seconds": 20
+          }
+        }
+      }
+    },
+    {
+      "key": "kansoFresh2ServerStart",
+      "receipt": {
+        "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+        "owner": "owner",
+        "runner": "local",
+        "project": "productive-ui",
+        "tool": "exec_command",
+        "status": "succeeded",
+        "result": {
+          "process_id": "913cea81f9704c7b9f6ddd47b30db235",
+          "status": "running",
+          "exit_code": null,
+          "has_more": false,
+          "next_cursor": 0,
+          "output": "",
+          "cursor": 0,
+          "truncated": false,
+          "total_bytes": 0
+        },
+        "approved": 0,
+        "request_id": "313-kanso-fresh2-server-start",
+        "created": 1796756324.2564971,
+        "updated": 1796756325.3455958,
+        "job_id": "913cea81f9704c7b9f6ddd47b30db235",
+        "service": {
+          "id": "c15bc43777c543ebba4125152d1178a2",
+          "product": "webcodex-harness",
+          "version": "0.1.0"
+        },
+        "outcome": "running",
+        "next_action": {
+          "tool": "read_process",
+          "arguments": {
+            "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+            "process_id": "913cea81f9704c7b9f6ddd47b30db235",
+            "cursor": 0,
+            "wait_seconds": 20
+          }
+        },
+        "next_step": "Keep calling next_action (job_get/read_process) in this turn until finished; do not end the turn or ask the user to continue while waiting. Do independent work while this runs, then inspect outcome/exit_code and continue.",
+        "observation_action": {
+          "tool": "read_process",
+          "arguments": {
+            "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+            "process_id": "913cea81f9704c7b9f6ddd47b30db235",
+            "cursor": 0,
+            "wait_seconds": 20
+          }
+        }
+      }
+    },
+    {
+      "key": "kansoFresh2ChromeStart",
+      "receipt": {
+        "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+        "owner": "owner",
+        "runner": "local",
+        "project": "productive-ui",
+        "tool": "exec_command",
+        "status": "succeeded",
+        "result": {
+          "process_id": "63b3354e19b04ece8fad70532db029b3",
+          "status": "running",
+          "exit_code": null,
+          "has_more": false,
+          "next_cursor": 3518,
+          "output": "[3683532:3683558:1209/025852.813759:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3683532:3683558:1209/025852.814250:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3683532:3683558:1209/025852.821643:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3683532:3683558:1209/025852.854977:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n\nDevTools listening on ws://127.0.0.1:26275/devtools/browser/ad325d1e-bf2c-42ab-bf19-060603f6f965\n[3683532:3683532:1209/025852.926706:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3683532:3683532:1209/025852.926750:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3683532:3683558:1209/025852.926775:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3683532:3683558:1209/025852.926797:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3683532:3683532:1209/025852.927140:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3683532:3683532:1209/025852.928791:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3683532:3683532:1209/025852.941509:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3683532:3683532:1209/025852.941648:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3683532:3683558:1209/025852.942397:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3683532:3683532:1209/025852.953407:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3683532:3683558:1209/025852.953894:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3683532:3683532:1209/025852.961796:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3683532:3683558:1209/025852.962749:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3683532:3683532:1209/025852.974443:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n",
+          "cursor": 0,
+          "truncated": false,
+          "total_bytes": 3518
+        },
+        "approved": 0,
+        "request_id": "313-kanso-fresh2-chrome-start",
+        "created": 1796756332.7013428,
+        "updated": 1796756333.7517223,
+        "job_id": "63b3354e19b04ece8fad70532db029b3",
+        "service": {
+          "id": "c15bc43777c543ebba4125152d1178a2",
+          "product": "webcodex-harness",
+          "version": "0.1.0"
+        },
+        "outcome": "running",
+        "next_action": {
+          "tool": "read_process",
+          "arguments": {
+            "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+            "process_id": "63b3354e19b04ece8fad70532db029b3",
+            "cursor": 3518,
+            "wait_seconds": 20
+          }
+        },
+        "next_step": "Keep calling next_action (job_get/read_process) in this turn until finished; do not end the turn or ask the user to continue while waiting. Do independent work while this runs, then inspect outcome/exit_code and continue.",
+        "observation_action": {
+          "tool": "read_process",
+          "arguments": {
+            "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+            "process_id": "63b3354e19b04ece8fad70532db029b3",
+            "cursor": 3518,
+            "wait_seconds": 20
+          }
+        }
+      }
+    }
+  ],
+  "exits": [
+    {
+      "role": "main-server",
+      "receipt": {
+        "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+        "owner": "owner",
+        "runner": "local",
+        "project": "productive-ui",
+        "tool": "read_process",
+        "status": "succeeded",
+        "result": {
+          "process_id": "76091d4b69594f4991ee8a72e8d8561e",
+          "status": "cancelled",
+          "exit_code": 0,
+          "has_more": false,
+          "next_cursor": 41,
+          "output": "PRIVATE_KANSO_READY\nPRIVATE_KANSO_CLOSED\n",
+          "cursor": 0,
+          "truncated": false,
+          "total_bytes": 41
+        },
+        "approved": 0,
+        "request_id": null,
+        "created": 1796756564.6468937,
+        "updated": 1796756564.6951613,
+        "job_id": "fbde6cb35785415db91cc60227667bd2",
+        "service": {
+          "id": "c15bc43777c543ebba4125152d1178a2",
+          "product": "webcodex-harness",
+          "version": "0.1.0"
+        },
+        "outcome": "cancelled",
+        "next_step": "Command did not succeed; inspect outcome, exit_code and output."
+      }
+    },
+    {
+      "role": "main-Chrome",
+      "receipt": {
+        "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+        "owner": "owner",
+        "runner": "local",
+        "project": "productive-ui",
+        "tool": "read_process",
+        "status": "succeeded",
+        "result": {
+          "process_id": "542bf470e10e4852a89f6914865bf46b",
+          "status": "completed",
+          "exit_code": 0,
+          "has_more": false,
+          "next_cursor": 5797,
+          "output": "[3546568:3546599:1209/023313.433257:ERROR:base/files/file_path_watcher_inotify.cc:338] inotify_init() failed: Too many open files (24)\n[3546568:3546593:1209/023313.434380:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3546568:3546593:1209/023313.434813:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3546568:3546593:1209/023313.457903:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3546568:3546593:1209/023313.496018:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n\nDevTools listening on ws://127.0.0.1:26273/devtools/browser/40c659cd-7c4a-4f09-b681-f30b3a3b2c5a\n[3546612:3546626:1209/023313.521477:ERROR:base/files/file_path_watcher_inotify.cc:338] inotify_init() failed: Too many open files (24)\n[3546568:3546568:1209/023313.650535:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3546568:3546568:1209/023313.650582:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3546568:3546593:1209/023313.650924:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3546568:3546593:1209/023313.650950:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3546568:3546568:1209/023313.651108:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3546568:3546568:1209/023313.651428:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3546568:3546568:1209/023313.678362:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3546568:3546568:1209/023313.678529:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3546568:3546593:1209/023313.678926:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3546568:3546568:1209/023313.697410:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3546568:3546593:1209/023313.704905:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3546568:3546568:1209/023313.727741:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3546568:3546593:1209/023313.729235:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3546568:3546568:1209/023313.782679:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3546568:3546594:1209/023316.840966:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\nCreated TensorFlow Lite XNNPACK delegate for CPU.\n[3546568:3546594:1209/023345.552238:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\nCreated TensorFlow Lite XNNPACK delegate for CPU.\n[3546568:3546594:1209/023430.167651:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\n[3546568:3546594:1209/023605.101625:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\nWarning: maxDynamicUniformBuffersPerPipelineLayout artificially reduced from 500000 to 16 to fit dynamic offset allocation limit.\nWarning: maxDynamicStorageBuffersPerPipelineLayout artificially reduced from 500000 to 16 to fit dynamic offset allocation limit.\nWARNING: All log messages before absl::InitializeLog() is called are written to STDERR\nI0000 00:00:1796754973.866088 3557131 environment.cc:523] Selected adapter: NVIDIA GeForce RTX 5090, arch=blackwell, vendor=nvidia, backend=Vulkan, adapterType=Discrete GPU\nWarning: maxDynamicUniformBuffersPerPipelineLayout artificially reduced from 500000 to 16 to fit dynamic offset allocation limit.\nWarning: maxDynamicStorageBuffersPerPipelineLayout artificially reduced from 500000 to 16 to fit dynamic offset allocation limit.\nI0000 00:00:1796754974.255126 3557241 environment.cc:523] Selected adapter: NVIDIA GeForce RTX 5090, arch=blackwell, vendor=nvidia, backend=Vulkan, adapterType=Discrete GPU\n[3546568:3546594:1209/023936.995085:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\n[3546568:3546594:1209/024622.431271:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\nCreated TensorFlow Lite XNNPACK delegate for CPU.\n",
+          "cursor": 0,
+          "truncated": false,
+          "total_bytes": 5797
+        },
+        "approved": 0,
+        "request_id": null,
+        "created": 1796756565.091401,
+        "updated": 1796756565.1255627,
+        "job_id": "6c155afe2fa544c1b08460903f848187",
+        "service": {
+          "id": "c15bc43777c543ebba4125152d1178a2",
+          "product": "webcodex-harness",
+          "version": "0.1.0"
+        },
+        "outcome": "completed"
+      }
+    },
+    {
+      "role": "restarted-server",
+      "receipt": {
+        "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+        "owner": "owner",
+        "runner": "local",
+        "project": "productive-ui",
+        "tool": "read_process",
+        "status": "succeeded",
+        "result": {
+          "process_id": "55cc8b776e6c4bf9ac004b5c40a90843",
+          "status": "cancelled",
+          "exit_code": 0,
+          "has_more": false,
+          "next_cursor": 41,
+          "output": "PRIVATE_KANSO_READY\nPRIVATE_KANSO_CLOSED\n",
+          "cursor": 0,
+          "truncated": false,
+          "total_bytes": 41
+        },
+        "approved": 0,
+        "request_id": null,
+        "created": 1796756564.4125938,
+        "updated": 1796756564.4959407,
+        "job_id": "5f013230aa2647cd85684768bea38900",
+        "service": {
+          "id": "c15bc43777c543ebba4125152d1178a2",
+          "product": "webcodex-harness",
+          "version": "0.1.0"
+        },
+        "outcome": "cancelled",
+        "next_step": "Command did not succeed; inspect outcome, exit_code and output."
+      }
+    },
+    {
+      "role": "restarted-Chrome",
+      "receipt": {
+        "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+        "owner": "owner",
+        "runner": "local",
+        "project": "productive-ui",
+        "tool": "read_process",
+        "status": "succeeded",
+        "result": {
+          "process_id": "199d9aa517924a6b989de241fd57c6a8",
+          "status": "completed",
+          "exit_code": 0,
+          "has_more": false,
+          "next_cursor": 4222,
+          "output": "[3657705:3657745:1209/025233.384561:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3657705:3657745:1209/025233.390123:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3657705:3657745:1209/025233.404906:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3657705:3657745:1209/025233.454438:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n\nDevTools listening on ws://127.0.0.1:26273/devtools/browser/bbc95158-99d0-484c-aaaf-df4262414acc\n[3657705:3657705:1209/025233.555183:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3657705:3657745:1209/025233.555415:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3657705:3657705:1209/025233.555609:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3657705:3657745:1209/025233.555696:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3657705:3657705:1209/025233.556455:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3657705:3657705:1209/025233.557827:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3657705:3657705:1209/025233.584836:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3657705:3657705:1209/025233.587047:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3657705:3657745:1209/025233.587476:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3657705:3657705:1209/025233.612092:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3657705:3657745:1209/025233.618916:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3657705:3657705:1209/025233.635444:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3657705:3657745:1209/025233.635665:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\nCreated TensorFlow Lite XNNPACK delegate for CPU.\n[3657705:3657705:1209/025233.647717:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3657705:3657746:1209/025235.896278:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\nCreated TensorFlow Lite XNNPACK delegate for CPU.\n[3657705:3657746:1209/025303.088425:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\n[3657705:3657746:1209/025353.199431:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\n[3657705:3657746:1209/025527.551052:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\n",
+          "cursor": 0,
+          "truncated": false,
+          "total_bytes": 4222
+        },
+        "approved": 0,
+        "request_id": null,
+        "created": 1796756564.1916797,
+        "updated": 1796756564.2728236,
+        "job_id": "2ed4166b65ad4a9f98bd65f376720f89",
+        "service": {
+          "id": "c15bc43777c543ebba4125152d1178a2",
+          "product": "webcodex-harness",
+          "version": "0.1.0"
+        },
+        "outcome": "completed"
+      }
+    },
+    {
+      "role": "fresh1-server",
+      "receipt": {
+        "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+        "owner": "owner",
+        "runner": "local",
+        "project": "productive-ui",
+        "tool": "read_process",
+        "status": "succeeded",
+        "result": {
+          "process_id": "0e25f3d0c3bd45d1b0312cc1148d1919",
+          "status": "cancelled",
+          "exit_code": 0,
+          "has_more": false,
+          "next_cursor": 41,
+          "output": "PRIVATE_KANSO_READY\nPRIVATE_KANSO_CLOSED\n",
+          "cursor": 0,
+          "truncated": false,
+          "total_bytes": 41
+        },
+        "approved": 0,
+        "request_id": null,
+        "created": 1796756564.1739352,
+        "updated": 1796756564.2294736,
+        "job_id": "0d89b56fb5f344c38f63ea3c6a703948",
+        "service": {
+          "id": "c15bc43777c543ebba4125152d1178a2",
+          "product": "webcodex-harness",
+          "version": "0.1.0"
+        },
+        "outcome": "cancelled",
+        "next_step": "Command did not succeed; inspect outcome, exit_code and output."
+      }
+    },
+    {
+      "role": "fresh1-Chrome",
+      "receipt": {
+        "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+        "owner": "owner",
+        "runner": "local",
+        "project": "productive-ui",
+        "tool": "read_process",
+        "status": "succeeded",
+        "result": {
+          "process_id": "947a0de009c14e03abec1fdd96b4fba1",
+          "status": "completed",
+          "exit_code": 0,
+          "has_more": false,
+          "next_cursor": 5175,
+          "output": "[3668812:3668847:1209/025516.589561:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3668812:3668847:1209/025516.589883:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3668812:3668847:1209/025516.607360:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3668812:3668847:1209/025516.645333:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n\nDevTools listening on ws://127.0.0.1:26274/devtools/browser/90ecd165-abd1-4f1e-a873-7ee1c409981e\n[3668812:3668812:1209/025516.738275:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3668812:3668812:1209/025516.738347:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3668812:3668847:1209/025516.738390:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3668812:3668847:1209/025516.738454:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3668812:3668812:1209/025516.738641:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3668812:3668812:1209/025516.740596:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3668812:3668812:1209/025516.753531:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3668812:3668812:1209/025516.753972:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3668812:3668847:1209/025516.754216:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3668812:3668812:1209/025516.762368:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3668812:3668847:1209/025516.762580:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3668812:3668812:1209/025516.766159:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3668812:3668847:1209/025516.766556:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3668812:3668812:1209/025516.770389:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3668812:3668849:1209/025520.041628:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\nCreated TensorFlow Lite XNNPACK delegate for CPU.\nCreated TensorFlow Lite XNNPACK delegate for CPU.\n[3668812:3668849:1209/025549.140910:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\n[3668812:3668849:1209/025644.381540:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\nWarning: maxDynamicUniformBuffersPerPipelineLayout artificially reduced from 500000 to 16 to fit dynamic offset allocation limit.\nWarning: maxDynamicStorageBuffersPerPipelineLayout artificially reduced from 500000 to 16 to fit dynamic offset allocation limit.\nWARNING: All log messages before absl::InitializeLog() is called are written to STDERR\nI0000 00:00:1796756296.952049 3681742 environment.cc:523] Selected adapter: NVIDIA GeForce RTX 5090, arch=blackwell, vendor=nvidia, backend=Vulkan, adapterType=Discrete GPU\nWarning: maxDynamicUniformBuffersPerPipelineLayout artificially reduced from 500000 to 16 to fit dynamic offset allocation limit.\nWarning: maxDynamicStorageBuffersPerPipelineLayout artificially reduced from 500000 to 16 to fit dynamic offset allocation limit.\nI0000 00:00:1796756297.280231 3681788 environment.cc:523] Selected adapter: NVIDIA GeForce RTX 5090, arch=blackwell, vendor=nvidia, backend=Vulkan, adapterType=Discrete GPU\n[3668812:3668849:1209/025834.284195:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\n",
+          "cursor": 0,
+          "truncated": false,
+          "total_bytes": 5175
+        },
+        "approved": 0,
+        "request_id": null,
+        "created": 1796756564.395812,
+        "updated": 1796756564.4499595,
+        "job_id": "c88e1973268a458694f3a2fc83530e8a",
+        "service": {
+          "id": "c15bc43777c543ebba4125152d1178a2",
+          "product": "webcodex-harness",
+          "version": "0.1.0"
+        },
+        "outcome": "completed"
+      }
+    },
+    {
+      "role": "fresh2-server",
+      "receipt": {
+        "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+        "owner": "owner",
+        "runner": "local",
+        "project": "productive-ui",
+        "tool": "read_process",
+        "status": "succeeded",
+        "result": {
+          "process_id": "913cea81f9704c7b9f6ddd47b30db235",
+          "status": "cancelled",
+          "exit_code": 0,
+          "has_more": false,
+          "next_cursor": 41,
+          "output": "PRIVATE_KANSO_READY\nPRIVATE_KANSO_CLOSED\n",
+          "cursor": 0,
+          "truncated": false,
+          "total_bytes": 41
+        },
+        "approved": 0,
+        "request_id": null,
+        "created": 1796756564.6638072,
+        "updated": 1796756564.7381248,
+        "job_id": "1c2ddc79d96542beb52fb16f525889b2",
+        "service": {
+          "id": "c15bc43777c543ebba4125152d1178a2",
+          "product": "webcodex-harness",
+          "version": "0.1.0"
+        },
+        "outcome": "cancelled",
+        "next_step": "Command did not succeed; inspect outcome, exit_code and output."
+      }
+    },
+    {
+      "role": "fresh2-Chrome",
+      "receipt": {
+        "task_id": "55a3ed2669ac472d9e5bbb4937e3203a",
+        "owner": "owner",
+        "runner": "local",
+        "project": "productive-ui",
+        "tool": "read_process",
+        "status": "succeeded",
+        "result": {
+          "process_id": "63b3354e19b04ece8fad70532db029b3",
+          "status": "completed",
+          "exit_code": 0,
+          "has_more": false,
+          "next_cursor": 5175,
+          "output": "[3683532:3683558:1209/025852.813759:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3683532:3683558:1209/025852.814250:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3683532:3683558:1209/025852.821643:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3683532:3683558:1209/025852.854977:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n\nDevTools listening on ws://127.0.0.1:26275/devtools/browser/ad325d1e-bf2c-42ab-bf19-060603f6f965\n[3683532:3683532:1209/025852.926706:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3683532:3683532:1209/025852.926750:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3683532:3683558:1209/025852.926775:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3683532:3683558:1209/025852.926797:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3683532:3683532:1209/025852.927140:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3683532:3683532:1209/025852.928791:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3683532:3683532:1209/025852.941509:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3683532:3683532:1209/025852.941648:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3683532:3683558:1209/025852.942397:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3683532:3683532:1209/025852.953407:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3683532:3683558:1209/025852.953894:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3683532:3683532:1209/025852.961796:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3683532:3683558:1209/025852.962749:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[3683532:3683532:1209/025852.974443:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[3683532:3683561:1209/025855.259411:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\nCreated TensorFlow Lite XNNPACK delegate for CPU.\n[3683532:3683561:1209/025918.046075:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\nCreated TensorFlow Lite XNNPACK delegate for CPU.\n[3683532:3683561:1209/030010.934795:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\n[3683532:3683561:1209/030144.624535:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\nWarning: maxDynamicUniformBuffersPerPipelineLayout artificially reduced from 500000 to 16 to fit dynamic offset allocation limit.\nWarning: maxDynamicStorageBuffersPerPipelineLayout artificially reduced from 500000 to 16 to fit dynamic offset allocation limit.\nWARNING: All log messages before absl::InitializeLog() is called are written to STDERR\nI0000 00:00:1796756513.114623 3699670 environment.cc:523] Selected adapter: NVIDIA GeForce RTX 5090, arch=blackwell, vendor=nvidia, backend=Vulkan, adapterType=Discrete GPU\nWarning: maxDynamicUniformBuffersPerPipelineLayout artificially reduced from 500000 to 16 to fit dynamic offset allocation limit.\nWarning: maxDynamicStorageBuffersPerPipelineLayout artificially reduced from 500000 to 16 to fit dynamic offset allocation limit.\nI0000 00:00:1796756513.403061 3699729 environment.cc:523] Selected adapter: NVIDIA GeForce RTX 5090, arch=blackwell, vendor=nvidia, backend=Vulkan, adapterType=Discrete GPU\n",
+          "cursor": 0,
+          "truncated": false,
+          "total_bytes": 5175
+        },
+        "approved": 0,
+        "request_id": null,
+        "created": 1796756564.4266136,
+        "updated": 1796756564.5325835,
+        "job_id": "63a6a61ca1cd4efa8df258f5958121bb",
+        "service": {
+          "id": "c15bc43777c543ebba4125152d1178a2",
+          "product": "webcodex-harness",
+          "version": "0.1.0"
+        },
+        "outcome": "completed"
+      }
+    }
+  ]
+}

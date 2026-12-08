@@ -6,7 +6,7 @@
 
 適用於 Codex、Claude Code、Cursor 與其他支援 Skills 的 agent。
 
-[操作十三個實際作品](https://susuky.github.io/productive-ui/work/) · [English](README.md) · [安裝](https://susuky.github.io/productive-ui/install/) · [前後對比](https://susuky.github.io/productive-ui/cases/)
+[操作十五個實際作品](https://susuky.github.io/productive-ui/work/) · [English](README.md) · [安裝](https://susuky.github.io/productive-ui/install/) · [前後對比](https://susuky.github.io/productive-ui/cases/)
 
 [![使用 Productive UI 製作與持續改進的實際介面](docs/work/preview.jpg)](https://susuky.github.io/productive-ui/work/)
 
@@ -32,12 +32,29 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 | 產品 | 可以實際操作什麼 | 查看改進過程 |
 |---|---|---|
-| [留白 Frame Studio](https://susuky.github.io/productive-ui/studies/frame-studio/) | 放入自己的作品、選裱框材料、比較價格，保存完整報價。 | [原始需求與首次交付](docs/reviews/v08/novice-builder-201/README.md) · [後續改進](docs/reviews/v08/ordinary-refinement-277/HANDOFF.md) |
-| [慢日 MANRI](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) | 帶著原始參考圖準備詢問，並在攝影師工作區安排後續聯絡。 | [原始需求與兩個視覺方向](docs/reviews/v08/brand-first-40/README.md) · [最新改動](docs/reviews/v08/ordinary-refinement-277/HANDOFF.md) |
+| [留白 Frame Studio](https://susuky.github.io/productive-ui/studies/frame-studio/) | 放入自己的作品、選裱框材料、比較價格，保存完整報價。 | [原始需求與首次交付](docs/reviews/v08/novice-builder-201/README.md) · [後續改進](docs/reviews/v08/interface-refinement-319/README.md) |
+| [慢日 MANRI](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) | 帶著原始參考圖準備詢問，並在攝影師工作區安排後續聯絡。 | [原始需求與兩個視覺方向](docs/reviews/v08/brand-first-40/README.md) · [最新改動](docs/reviews/v08/interface-refinement-319/README.md) |
 | [頁邊書店](https://susuky.github.io/productive-ui/studies/plain-brief-bookshop/refinement-18/) | 找一本書、預約到店取書，再接著完成第二筆預約。 | [取書日期、完整資料與手機前後對比](docs/reviews/v08/bookshop-date-233/HANDOFF.md) |
-| [Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | 在對話與完整文件間接續工作，保存或移轉整個工作區。 | [最新操作改善](docs/reviews/v08/ordinary-refinement-276/HANDOFF.md) |
-| [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/) | 使用自己的原稿，選印刷細節，在手機上準備完整生產報價。 | [最新前後對比](docs/reviews/v08/ordinary-refinement-277/HANDOFF.md) |
+| [Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | 在對話與完整文件間接續工作，保存或移轉整個工作區。 | [最新操作改善](docs/reviews/v08/interface-refinement-319/README.md) |
+| [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/) | 使用自己的原稿，選印刷細節，在手機上準備完整生產報價。 | [最新前後對比](docs/reviews/v08/interface-refinement-319/README.md) |
 | [借物所](https://susuky.github.io/productive-ui/studies/borrowed-workshop/candidate-v2/) | 借還社區工具、直接更正借用人與預約，接續草稿並完整還原。 | [普通需求與封存評估](docs/reviews/v08/sole-skill-cold-240/PRODUCT-SCORE.md) · [原生前後對比](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-276/comparison.html) |
+| [Cue Desk](https://susuky.github.io/productive-ui/apps/cue-desk/) | 安排完整場次、演出時間、工作與交班，保留修正、草稿和歷史。 | [原生前後對照](docs/reviews/v08/cue-shoe-refinement-310/gallery-cue/index.html) |
+| [履修所](https://susuky.github.io/productive-ui/apps/shoe-bench/) | 帶原始照片接件、記錄追加收款、完成修鞋與取件，保留完整單據。 | [原生前後對照](docs/reviews/v08/cue-shoe-refinement-310/gallery-shoe/index.html) |
+
+## 最新實際結果
+
+[六產品319](docs/reviews/v08/interface-refinement-319/README.md) 保留104張原始畫面、47份完成下載的原生檔案，以及完整前後來源。320px首用與200%文字重排、Stillwork完整多段文字、既有使用者收到新版程式均已實際修正；六項產品關閉整個Chrome及伺服器後離線冷啟，原生匯出與關閉前的完整業務資料零差異。
+
+[Atlas314](docs/reviews/v08/actual-refinement-314/HANDOFF.md) 將進行中的訓練拉成明確主區，並保持即時儲存時的控制項可見。[Kanso323](docs/reviews/v08/actual-refinement-323/before-after-gallery.html) 保留完整筆記身份，游標與既有工具列在真Chrome200%下也能操作。兩者皆完整保留原工作，完成全新完整工作後，再經兩次真正空白還原核對。
+
+[獨立Cue／Shoe316](docs/reviews/v08/cue-shoe-cold-316/REPORT.md) 對精確310候選封存88／89分，兩者日常採用皆Yes、世界級皆No；首見美感為20／25、21／25，門檻為22.5／25。
+
+[獨立審查315](docs/reviews/v08/ordinary-cold-315/REPORT.md) 對精確來源309封存 Stillwork85、Borrowed90、Morrow94、MANRI90、Frame96、Bookshop97。Frame與Bookshop通過該評審事前設定的世界級門檻。[Atlas／Kanso313](docs/reviews/v08/actual-cold-313/REVIEW-COMPLETE.md) 對來源312／308封存7.91／8.32分，日常採用No／Yes、世界級皆No。後續修正沿用原始失敗證據，不改寫這些評分。
+
+[安裝包321](docs/reviews/v08/skill-evolution-321/README.md) 將實際文字輸入、可用寬度、動畫完成畫面與新版快取驗證寫回既有工程參考，完整59個安裝檔案保持一致。另有獨立repo [AI Discoverability](https://github.com/susuky/ai-discoverability)，提供傳統SEO與AI可發現性的實際HTTP檢查；[同一批200頁案例](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/publication-304) 保留原始發現、索引意圖分類修正與24項通過的測試。
+
+<details>
+<summary>較早的原生改進與完整原始證據</summary>
 
 [六個工作產品276／277](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-277/) 新增 **29組原生對照**：[Stillwork與借物所276](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-276/comparison.html) 支援直接編輯排版文件、直接讀到當次完整借用備註；[其餘四產品277](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-277/) 保留放大後的完整案件身份、一次Tab即可儲存追蹤、完整原檔名，以及直接修改預留資料。完整工作、原圖、冷啟動／離線、原生移轉與真正下一筆保存均保留證據。
 
@@ -67,6 +84,8 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 </details>
 
 [目前六產品完整比較284](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-284/) 保留206張原始畫面，實作詢問後直接追蹤、儲存後正確接續報價、完整客戶報價及大字體工作區。[Cue295](https://susuky.github.io/productive-ui/reviews/v08/cue-refinement-295/) 在390px手機將第一個未完成任務由y1297.22移到y304.75，完整內容均保留。
+
+</details>
 
 ## 從實際使用中自主改進
 

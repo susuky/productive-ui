@@ -1,0 +1,101 @@
+--- a/src/components/BlockEditor.tsx
++++ b/src/components/BlockEditor.tsx
+@@ -948,8 +948,10 @@
+     const visibleBounds = () => {
+       const box = surface.getBoundingClientRect();
+       const top = viewport?.offsetTop || 0;
++      const toolbar = surface.querySelector<HTMLElement>(".block-formatting")?.getBoundingClientRect();
++      const toolbarBottom = toolbar?.height && toolbar.bottom > top && toolbar.top < box.bottom ? toolbar.bottom : top;
+       return {
+-        top: Math.max(box.top, top) + (parseFloat(getComputedStyle(surface).scrollPaddingTop) || 0) + 8,
++        top: Math.max(box.top, top, toolbarBottom) + 8,
+         bottom: Math.min(box.bottom, top + (viewport?.height || window.innerHeight)) - 16,
+       };
+     };
+@@ -958,8 +960,7 @@
+       const rect = caret(), bounds = visibleBounds();
+       caretWasVisible = Boolean(rect && rect.top >= bounds.top && rect.bottom <= bounds.bottom);
+     };
+-    const resized = () => {
+-      const followCaret = caretWasVisible;
++    const follow = (followCaret: boolean) => {
+       cancelAnimationFrame(frame);
+       frame = requestAnimationFrame(() => {
+         frame = requestAnimationFrame(() => {
+@@ -975,7 +976,12 @@
+         });
+       });
+     };
++    const resized = () => follow(caretWasVisible);
++    const navigated = (event: KeyboardEvent) => {
++      if (["Home", "End", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "PageUp", "PageDown"].includes(event.key)) follow(true);
++    };
+     rememberVisibility();
++    view.dom.addEventListener("keydown", navigated);
+     view.dom.addEventListener("focus", rememberVisibility);
+     view.dom.ownerDocument.addEventListener("selectionchange", rememberVisibility);
+     surface.addEventListener("scroll", rememberVisibility, { passive: true });
+@@ -983,6 +989,7 @@
+     viewport?.addEventListener("resize", resized);
+     return () => {
+       cancelAnimationFrame(frame);
++      view.dom.removeEventListener("keydown", navigated);
+       view.dom.removeEventListener("focus", rememberVisibility);
+       view.dom.ownerDocument.removeEventListener("selectionchange", rememberVisibility);
+       surface.removeEventListener("scroll", rememberVisibility);
+@@ -1498,9 +1505,9 @@
+           </select>
+         </span>
+         <button type="button" title={uiText("粗體")} aria-label={uiText("粗體")} aria-pressed={Boolean(currentStyles.bold)} disabled={!inline} onMouseDown={e => e.preventDefault()} onClick={() => { editor.focus(); editor.toggleStyles({ bold: true }); }}><Bold size={17}/></button>
++        <FormattingMore>
+         <button type="button" title={uiText("復原")} aria-label={uiText("復原")} onMouseDown={e => e.preventDefault()} onClick={() => { editor.undo(); editor.focus(); }}><Undo2 size={17}/></button>
+ <button type="button" title={uiText("重做")} aria-label={uiText("重做")} onMouseDown={e => e.preventDefault()} onClick={() => { editor.redo(); editor.focus(); }}><Redo2 size={17}/></button>
+-<FormattingMore>
+ <button type="button" title={uiText("斜體")} aria-label={uiText("斜體")} aria-pressed={Boolean(currentStyles.italic)} disabled={!inline} onMouseDown={e => e.preventDefault()} onClick={() => { editor.focus(); editor.toggleStyles({ italic: true }); }}><Italic size={17}/></button>
+ <button type="button" title={uiText("項目清單")} aria-label={uiText("項目清單")} aria-pressed={currentBlock.type === "bulletListItem"} disabled={!inline} onMouseDown={e => e.preventDefault()} onClick={() => changeBlock(currentBlock.type === "bulletListItem" ? "paragraph" : "bulletListItem")}><List size={17}/></button>
+           <button type="button" title={uiText("待辦清單")} aria-label={uiText("待辦清單")} aria-pressed={currentBlock.type === "checkListItem"} disabled={!inline} onMouseDown={e => e.preventDefault()} onClick={() => changeBlock(currentBlock.type === "checkListItem" ? "paragraph" : "checkListItem")}><ListTodo size={17}/></button>
+--- a/src/components/NoteTabs.tsx
++++ b/src/components/NoteTabs.tsx
+@@ -35,8 +35,6 @@
+   const currentTab = tabs.find(tab => tab.id === current);
+   const currentLocation = location.map(item => item.title).join(" / ");
+   const currentTitle = currentTab?.title || uiText("未命名");
+-  const titleParts = currentTitle.split(/[｜|]|\s[—–]\s/u).map(part => part.trim()).filter(Boolean);
+-  const navigationTitle = titleParts.length > 1 ? titleParts[titleParts.length - 1] : currentTitle;
+   const strip = useRef<HTMLDivElement>(null);
+   const menu = useContextMenu<NoteTab>();
+   const mobileId = useId(), mobileTrigger = useRef<HTMLButtonElement>(null), mobilePanel = useRef<HTMLDivElement>(null);
+@@ -90,7 +88,7 @@
+   return (
+     <div className={"tab-area" + (currentTab ? " has-current-note" : "")}>
+       <button type="button" className="mobile-tabs-trigger icon-button" ref={mobileTrigger} popoverTarget={mobileId}
+-        aria-label={uiText("已開啟的筆記，") + tabs.length + uiText(" 篇") + (currentTab ? "，" + (currentTab.title || uiText("未命名")) : "") + (currentLocation ? "，" + currentLocation : "")} title={currentTab ? (currentTab.title || uiText("未命名")) + (currentLocation ? " · " + currentLocation : "") : uiText("已開啟的筆記")}><PanelsTopLeft size={18}/>{currentTab ? <span className="mobile-current-identity"><span className="mobile-current-title">{navigationTitle}</span></span> : <span className="open-notes-label">{uiText("筆記")}</span>}<ChevronDown size={12} className="location-chevron" aria-hidden="true"/>{!currentTab && tabs.length > 0 && <span className="mobile-tab-count">{tabs.length}</span>}</button>
++        aria-label={uiText("已開啟的筆記，") + tabs.length + uiText(" 篇") + (currentTab ? "，" + (currentTab.title || uiText("未命名")) : "") + (currentLocation ? "，" + currentLocation : "")} title={currentTab ? (currentTab.title || uiText("未命名")) + (currentLocation ? " · " + currentLocation : "") : uiText("已開啟的筆記")}><PanelsTopLeft size={18}/>{currentTab ? <span className="mobile-current-identity"><span className="mobile-current-title">{currentTitle}</span></span> : <span className="open-notes-label">{uiText("筆記")}</span>}<ChevronDown size={12} className="location-chevron" aria-hidden="true"/>{!currentTab && tabs.length > 0 && <span className="mobile-tab-count">{tabs.length}</span>}</button>
+       <div id={mobileId} ref={mobilePanel} className="mobile-tabs-panel" popover="auto" onToggle={mobilePopover.onToggle}>
+         {location.map(item => <button type="button" className="open-notes-location" key={item.id} onClick={() => { mobilePanel.current?.hidePopover(); item.open(); }}><Folder size={16}/><span>{item.title}</span></button>)}
+         {tabs.map(tab => <div key={tab.id} className={"mobile-tab-item" + (tab.id === current ? " selected" : "")}>
+--- a/src/writing-desk.css
++++ b/src/writing-desk.css
+@@ -162,7 +162,7 @@
+  .kind-document .document-heading::after { margin-block-start:8px; }
+ }
+ 
+-/* The manuscript carries the full title; navigation keeps a bounded index. */
++/* Keep the current document identity within the existing navigation row. */
+ .content-toolbar .tab-area { min-inline-size:0; }
+ .content-toolbar .mobile-tabs-trigger { min-inline-size:0; max-inline-size:100%; }
+ .content-toolbar .mobile-current-identity { min-inline-size:0; overflow:hidden; }
+@@ -262,3 +262,13 @@
+  .kind-document .document-title { font-size:1.55rem; line-height:1.35; }
+  .kind-document .bn-editor { font-size:17px; }
+ }
++
++/* Readable paragraph names and one compact formatting row at enlarged browser zoom. */
++.kind-document .block-formatting .paragraph-style-control > svg { display:none; }
++.kind-document .block-formatting .paragraph-style-control > select { inline-size:5.5em; min-inline-size:52px; font-size:.875rem; padding-inline:6px; }
++@media(max-width:240px) {
++ .note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) { padding-inline:8px; }
++ .kind-document .document-title-field { padding-inline-start:6px; margin-inline-start:0; }
++ .kind-document .block-formatting .paragraph-style-control > select { inline-size:52px; padding-inline:2px; }
++ .kind-document .formatting-more[data-open="true"] .formatting-extra { grid-template-columns:repeat(2,minmax(0,1fr)); padding:4px; }
++}

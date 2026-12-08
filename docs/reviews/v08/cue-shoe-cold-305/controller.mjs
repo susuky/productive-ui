@@ -1,0 +1,65 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawn,execFileSync} from 'node:child_process';
+import readline from 'node:readline';
+import net from 'node:net';
+import {chromium} from 'playwright';
+const base=process.cwd(), evidence=path.join(base,'evidence/v08/cue-shoe-cold-305'), art=path.join(base,'.artifacts/cue-shoe-cold-305');
+fs.mkdirSync(evidence,{recursive:true});fs.mkdirSync(art,{recursive:true});
+const g={fs,path,spawn,execFileSync,chromium,base,evidence,art,app:'cue',cdpPort:26161,serverPort:26160,display:':87',events:[],downloads:[],children:[],browser:null,context:null,page:null,chrome:null,server:null,xvfb:null};
+g.record=(type,data)=>{const row={at:new Date().toISOString(),type,...data};g.events.push(row);fs.appendFileSync(path.join(evidence,'events.jsonl'),JSON.stringify(row)+'\n');return row;};
+g.port=port=>new Promise(resolve=>{const s=net.connect(port,'127.0.0.1');s.once('connect',()=>{s.destroy();resolve(true)});s.once('error',()=>resolve(false));});
+g.wait=async predicate=>{const end=Date.now()+20000;while(Date.now()<end){if(await predicate())return;await new Promise(r=>setTimeout(r,100))}throw Error('Observed-state timeout')};
+g.spawn=(label,bin,args,env={})=>{const fd=fs.openSync(path.join(evidence,label+'.log'),'a');const cp=spawn(bin,args,{cwd:base,env:{...process.env,...env},stdio:['ignore',fd,fd]});cp.on('exit',(code,signal)=>g.record('process-exit',{label,pid:cp.pid,code,signal}));g.children.push({label,cp});g.record('process-spawn',{label,pid:cp.pid,bin,args});return cp;};
+g.startServer=async(app='cue')=>{if(g.server)throw Error('Server already owned');g.app=app;const rel=app==='cue'?'docs/reviews/v08/cue-refinement-303/source':'docs/reviews/v08/shoe-refinement-307/source';g.server=g.spawn(app+'-server','python3',['-m','http.server',String(g.serverPort),'--bind','127.0.0.1','--directory',rel]);await g.wait(()=>g.port(g.serverPort));return {pid:g.server.pid,port:g.serverPort};};
+g.stopChild=async(cp,label)=>{if(!cp)return;if(cp.exitCode===null&&cp.signalCode===null){cp.kill('SIGTERM');await g.wait(()=>cp.exitCode!==null||cp.signalCode!==null)}return g.record('observed-exit',{label,pid:cp.pid,exitCode:cp.exitCode,signalCode:cp.signalCode});};
+g.stopServer=async()=>{if(g.server){await g.stopChild(g.server,g.app+'-server');g.server=null;}const port=await g.port(g.serverPort);g.record('server-port-after-stop',{port:g.serverPort,listening:port});if(port)throw Error('Server port still active');};
+g.startChrome=async(profileName,{offline=false,fresh=true,app=g.app}={})=>{
+if(g.chrome)throw Error('Close prior Chrome before another start');
+if(await g.port(g.cdpPort))throw Error('CDP port occupied before start');
+const profile=path.join(art,profileName),before=fs.existsSync(profile)?fs.readdirSync(profile):[];
+if(fresh&&before.length)throw Error('Requested fresh profile not empty');
+fs.mkdirSync(profile,{recursive:true});g.record('profile-before-spawn',{profile,fresh,entries:before,cdpListening:false});
+if(!g.xvfb){g.xvfb=g.spawn('xvfb','Xvfb',[g.display,'-screen','0','1600x1200x24','-nolisten','tcp']);await g.wait(()=>fs.existsSync('/tmp/.X11-unix/X87'));}
+g.chrome=g.spawn(profileName+'-chrome','/usr/bin/google-chrome',['--no-sandbox','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-sync','--remote-debugging-address=127.0.0.1','--remote-debugging-port='+g.cdpPort,'--user-data-dir='+profile,'--window-size=1440,1000','about:blank'],{DISPLAY:g.display});
+await g.wait(()=>g.port(g.cdpPort));
+g.browser=await chromium.connectOverCDP('http://127.0.0.1:'+g.cdpPort);
+g.context=g.browser.contexts()[0];g.page=g.context.pages()[0]||await g.context.newPage();
+g.profile=profile;g.profileName=profileName;g.app=app;
+await g.context.setOffline(offline);
+g.bcdp=await g.browser.newBrowserCDPSession();g.pcdp=await g.context.newCDPSession(g.page);
+g.bcdp.on('Browser.downloadWillBegin',r=>{g.record('downloadWillBegin',{profileName,...r});g.downloads.push({profileName,...r});});
+g.bcdp.on('Browser.downloadProgress',r=>{g.record('downloadProgress',{profileName,...r});if(r.state==='completed'){const d=g.downloads.find(x=>x.guid===r.guid);if(d)Object.assign(d,r);}});
+g.downloadDir=path.join(evidence,'downloads',profileName);fs.mkdirSync(g.downloadDir,{recursive:true});
+await g.bcdp.send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:g.downloadDir,eventsEnabled:true});
+g.page.on('console',m=>g.record('browser-console',{profileName,type:m.type(),text:m.text()}));
+g.page.on('pageerror',e=>g.record('pageerror',{profileName,error:String(e)}));
+await g.page.setViewportSize({width:1440,height:1000});
+g.record('chrome-connected-default-context',{profileName,contextCount:g.browser.contexts().length,offlineBeforeFirstNavigation:offline,url:g.page.url(),version:g.browser.version(),nativeOnlineBefore:await g.page.evaluate(()=>navigator.onLine),viewport:g.page.viewportSize(),dpr:await g.page.evaluate(()=>devicePixelRatio)});
+return {profileName,pid:g.chrome.pid,url:g.page.url(),offline,fresh};
+};
+g.closeChrome=async()=>{if(!g.chrome)return;const cp=g.chrome;try{await g.bcdp.send('Browser.close')}catch(e){g.record('Browser.close-result',{error:String(e)})}await g.wait(()=>cp.exitCode!==null||cp.signalCode!==null);g.record('observed-chrome-exit',{profileName:g.profileName,pid:cp.pid,exitCode:cp.exitCode,signalCode:cp.signalCode,cdpListening:await g.port(g.cdpPort)});if(await g.port(g.cdpPort))throw Error('CDP remains');g.browser=null;g.context=null;g.page=null;g.chrome=null;};
+g.snap=async label=>{
+const p=g.page,prefix=path.join(evidence,label);
+await p.screenshot({path:prefix+'.png',fullPage:true});
+await p.screenshot({path:prefix+'.jpg',fullPage:true,type:'jpeg',quality:78});
+const data=await p.evaluate(()=>({url:location.href,title:document.title,viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},size:{width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight},online:navigator.onLine,text:document.body.innerText,controls:[...document.querySelectorAll('button,input,select,textarea,a,summary')].map((e,i)=>({i,tag:e.tagName,type:e.type,text:e.innerText,value:e.value,aria:e.getAttribute('aria-label'),name:e.getAttribute('name'),id:e.id,placeholder:e.getAttribute('placeholder'),rect:{x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height},font:getComputedStyle(e).fontSize,display:getComputedStyle(e).display}))}));
+fs.writeFileSync(prefix+'.json',JSON.stringify(data,null,2));
+return {label,viewport:data.viewport,size:data.size,text:data.text,controls:data.controls};
+};
+g.download=async(action,label)=>{
+const before=g.downloads.length;
+await action();
+await g.wait(()=>g.downloads.slice(before).some(x=>x.state==='completed'));
+const d=g.downloads.slice(before).find(x=>x.state==='completed');
+if(!d.filePath)throw Error('Native completed event lacks filePath');
+const bytes=fs.readFileSync(d.filePath);const copy=path.join(evidence,label+'-'+d.suggestedFilename);fs.copyFileSync(d.filePath,copy);
+const row={label,...d,bytes:bytes.length,originalPath:d.filePath,copy};fs.writeFileSync(path.join(evidence,label+'-download.json'),JSON.stringify(row,null,2));
+g.record('native-readback',row);return {row,bytes};
+};
+g.aria=()=>g.page.locator('body').ariaSnapshot();
+g.allText=()=>g.page.locator('body').innerText();
+g.shutdown=async()=>{await g.closeChrome();await g.stopServer();await g.stopChild(g.xvfb,'xvfb');g.xvfb=null;g.record('cleanup-completed',{ports:[g.serverPort,g.cdpPort],listening:await Promise.all([g.port(g.serverPort),g.port(g.cdpPort)])});};
+const rl=readline.createInterface({input:process.stdin,crlfDelay:Infinity});
+console.log('READY 305');
+for await(const line of rl){if(!line.trim())continue;let msg;try{msg=JSON.parse(line);g.record('controller-command',{id:msg.id,code:msg.code});const fn=new Function('g','return (async()=>{'+msg.code+'})()');const value=await fn(g);console.log(JSON.stringify({id:msg.id,ok:true,value}));if(msg.exit){rl.close();break}}catch(e){g.record('controller-error',{id:msg?.id,error:String(e),stack:e.stack});console.log(JSON.stringify({id:msg?.id,ok:false,error:String(e),stack:e.stack}));}}

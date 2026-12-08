@@ -1,0 +1,17 @@
+/* Direction A: an open manuscript aligned with the workspace's reading edge. */
+.content-workspace { --writing-paper: #fffdf7; }
+.note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) { max-inline-size: 900px; margin-inline: clamp(24px, 6cqi, 88px) auto; padding-inline: 36px; }
+.note-workspace.kind-document > .document-heading { padding-block: 36px 18px; }
+.kind-document .document-heading::after { display:none; }
+.kind-document .document-title-field { border-inline-start: 3px solid var(--accent); padding-inline-start: 18px; margin-inline-start:-21px; }
+.kind-document .document-title { font-size:2.25rem; line-height:1.3; }
+.kind-document .bn-editor { font-size:18px; }
+.kind-document .bn-editor :is(p,li) { line-height:1.8; }
+.kind-document .block-formatting { border-block-end:1px solid var(--border); color:var(--muted); }
+@media(max-width:760px) {
+ .note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) { margin-inline:0; padding-inline:22px; max-inline-size:none; }
+ .note-workspace.kind-document > .document-heading { padding-block:20px 10px; }
+ .kind-document .document-title-field { padding-inline-start:12px; margin-inline-start:-15px; }
+ .kind-document .document-title { font-size:1.55rem; line-height:1.35; }
+ .kind-document .bn-editor { font-size:17px; }
+}

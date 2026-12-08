@@ -1,0 +1,80 @@
+{
+  "flutter": {
+    "boundary": "Use Flutter for the main app; use supported Cupertino/adaptive widgets for Apple conventions and native extensions for WidgetKit or ActivityKit surfaces.",
+    "review_actions": [
+      "Read the installed Flutter version; inspect automatic platform adaptation before adding custom behavior.",
+      "Test edge-swipe back, selection menus, text scaling and VoiceOver on an Apple runtime.",
+      "Keep extension targets and shared data ownership explicit when adding widgets or Live Activities."
+    ],
+    "sources": [
+      "https://docs.flutter.dev/ui/adaptive-responsive/platform-adaptations",
+      "https://docs.flutter.dev/platform-integration/ios/app-extensions",
+      "https://developer.apple.com/documentation/widgetkit",
+      "https://developer.apple.com/documentation/activitykit"
+    ]
+  },
+  "react-native": {
+    "boundary": "Use React Native for shared app screens; native iOS targets own WidgetKit/ActivityKit extensions and unsupported native APIs.",
+    "review_actions": [
+      "Read the installed React Native version and its matching documentation.",
+      "Check accessible roles, grouping, labels, focus and dynamic type with VoiceOver on device or simulator.",
+      "Test navigation gestures and keyboard avoidance with the actual native navigation implementation."
+    ],
+    "sources": [
+      "https://reactnative.dev/docs/accessibility",
+      "https://reactnative.dev/docs/platform-specific-code",
+      "https://reactnative.dev/docs/turbo-native-modules-introduction",
+      "https://developer.apple.com/documentation/widgetkit"
+    ]
+  },
+  "tauri": {
+    "boundary": "The webview owns web content; the Tauri shell owns windows, menus and operating-system integration.",
+    "review_actions": [
+      "Read the Cargo/package versions and match Tauri 1 or 2 documentation.",
+      "Operate application menu commands with two windows; verify the key window receives the action.",
+      "Check macOS titlebar, keyboard shortcuts, focus, text scaling, file dialogs and state restoration using the packaged app."
+    ],
+    "sources": [
+      "https://v2.tauri.app/learn/window-customization/",
+      "https://v2.tauri.app/learn/window-menu/",
+      "https://developer.apple.com/design/human-interface-guidelines/windows"
+    ]
+  },
+  "electron": {
+    "boundary": "The renderer owns page UI; Electron main-process APIs own native menus, windows and dialogs.",
+    "review_actions": [
+      "Read the installed Electron version and the corresponding API docs.",
+      "Verify menu roles and accelerators target the focused window and editable selection.",
+      "Exercise save/open, close with a draft, relaunch, accessibility and high text scale in the packaged app."
+    ],
+    "sources": [
+      "https://www.electronjs.org/docs/latest/api/menu",
+      "https://www.electronjs.org/docs/latest/api/browser-window",
+      "https://www.electronjs.org/docs/latest/tutorial/accessibility"
+    ]
+  },
+  "widgetkit": {
+    "boundary": "A WidgetKit extension presents a glanceable timeline and supported interactions outside the main app.",
+    "review_actions": [
+      "Use a real timeline entry and inspect every supported family, tinted state and accessibility text size.",
+      "Test deep links and supported App Intent actions through the actual widget.",
+      "Inspect privacy-sensitive content and unavailable/stale data states."
+    ],
+    "sources": [
+      "https://developer.apple.com/documentation/widgetkit",
+      "https://developer.apple.com/design/human-interface-guidelines/widgets"
+    ]
+  },
+  "activitykit": {
+    "boundary": "ActivityKit manages Live Activity state; WidgetKit/SwiftUI describes the visible system presentation.",
+    "review_actions": [
+      "Test start, state update, stale state, end and dismissal against the product's actual event lifecycle.",
+      "Inspect lock-screen and Dynamic Island presentations for the supported devices.",
+      "Use useful compact values; make a tap return to the corresponding in-app object."
+    ],
+    "sources": [
+      "https://developer.apple.com/documentation/activitykit",
+      "https://developer.apple.com/design/human-interface-guidelines/live-activities"
+    ]
+  }
+}

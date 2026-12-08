@@ -1,0 +1,338 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -443,6 +443,7 @@
+     [notebookId, setNotebookId] = useState(""),
+     [tag, setTag] = useState(""),
+     [query, setQuery] = useState(""),
++    [listFilterOpen, setListFilterOpen] = useState(false),
+     [sort, setSort] = useState("created"),
+     [includeArchive, setIncludeArchive] = useState(false),
+     [browseOnly,setBrowseOnly]=useState(false),
+@@ -3799,6 +3800,13 @@
+       <X size={15} />
+     </button>
+   </div>;
++  const currentSaveStatus = (!browseOnly && active && !wideWorkspace && !readingCourse) || failedSaveCount > 0 ? <SaveStatus
++              pending={metadataSaving > 0 || metadataDraftCount > 0 || localNoteCount > 0 || titlePending || htmlPending}
++              failed={failedSaveCount > 0}
++              localPending={opening || htmlPending}
++              localFailed={metadataLocalErrorCount > 0}
++              onRetry={() => { void retryFailedSaves(); }}
++            /> : !online && <span className="offline-status"><WifiOff size={15} />{uiText("離線")}</span>;
+   return (
+     <div
+       ref={setChromeRoot}
+@@ -3866,7 +3874,7 @@
+         onResize={(v) => setNavWidth(Math.max(180, Math.min(v, 360)))}
+       />
+       <section id="workspace-notes" className={"notes-pane" + (sourceList ? " source-list" : "") + (selecting ? " selecting-notes" : "") + (query.trim() ? " search-results" : "")}>
+-        <header className="list-header">
++        <header className={"list-header" + (listFilterOpen || query ? " filtering" : "")}>
+           {collectionBrowse && <div className="collection-history">
+             {navHidden && <button type="button" className="icon-button" aria-label={uiText("展開導覽欄")} onClick={() => setNavHidden(false)}><PanelLeft size={17}/></button>}
+             <button type="button" className="icon-button" aria-label={uiText("上一頁")} disabled={!tabs.canBack} onClick={() => tabs.back()}><ChevronLeft size={17}/></button>
+@@ -3880,6 +3888,53 @@
+             <Menu size={19} />
+           </button>
+           <h1 title={listTitle}>{listTitle}</h1>
++          {!listFilterOpen && !query && <button type="button" className="icon-button list-filter-toggle" aria-label={uiText("搜尋筆記") + " · " + listTitle} title={uiText("搜尋筆記") + " · " + listTitle} onClick={() => setListFilterOpen(true)}><Search size={17}/></button>}
++          {(listFilterOpen || query) && (<label className="list-search search-field" data-open="true">
++          <Search size={16} />
++          <input
++            autoFocus
++            placeholder={listTitle}
++            aria-label={uiText("搜尋筆記") + " · " + listTitle}
++            aria-controls="workspace-note-list"
++            value={query}
++            onKeyDown={(event) => {
++              if (isComposingKey(event.nativeEvent)) return;
++              if (event.key === "Escape") { event.preventDefault(); if (query) setQuery(""); else setListFilterOpen(false); return; }
++              if (!listMatchesQuery || listFailure || !sorted.length) return;
++              if (event.key === "Enter") {
++                event.preventDefault();
++                const note = sorted[0];
++                if (selecting) toggleRow(note.id);
++                else void openNote(note.id, note.match_block, event.ctrlKey || event.metaKey ? "new" : "current", note);
++              } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
++                event.preventDefault();
++                const position = event.key === "ArrowUp" ? sorted.length - 1 : 0;
++                const list = listRef.current, target = sorted[position];
++                if (!list || !target) return;
++                list.scrollTop = Math.max(0, position * rowHeight - (event.key === "ArrowUp" ? list.clientHeight - rowHeight : 0));
++                setScrollTop(list.scrollTop);
++                requestAnimationFrame(() => list.querySelector<HTMLElement>('[data-note-id="' + CSS.escape(target.id) + '"]')?.focus({ preventScroll: true }));
++              }
++            }}
++            onChange={(e) => {
++              setQuery(e.target.value);
++              setScrollTop(0);
++              listRef.current?.scrollTo(0, 0);
++            }}
++          />
++          {!!query.trim() && scope !== "trash" && <button type="button" className={"icon-button list-archive-toggle" + (includeArchive ? " active" : "")} aria-label={uiText("搜尋封存筆記")} title={uiText("搜尋封存筆記")} aria-pressed={includeArchive} onClick={()=>setIncludeArchive(value=>!value)}><Archive size={15}/></button>}
++          <button className="icon-button" aria-label={uiText("搜尋條件與附件")} title={uiText("搜尋條件與附件")} onClick={() => setSearchPanel({query})}><SlidersHorizontal size={15}/></button>
++          {query && (
++            <button
++              className="icon-button"
++              aria-label={uiText("清除搜尋")}
++              onClick={(event) => { setQuery(""); event.currentTarget.closest("label")?.querySelector("input")?.focus(); }}
++            >
++              <X size={13} />
++            </button>
++          )}
++          {!query && <button type="button" className="icon-button" aria-label={uiText("關閉搜尋")} onClick={() => setListFilterOpen(false)}><X size={15}/></button>}
++        </label>)}
+           {scope !== "trash" && <button type="button" className="icon-button list-create mobile-list-create" aria-label={uiText("在 {0} 新增筆記",[listTitle])} title={uiText("新增筆記")} onClick={() => void createNote()}><Plus size={18}/></button>}
+           {collectionBrowse && <button type="button" className="icon-button collection-agent" aria-label={uiText("AI 助理")} title={uiText("AI 助理")} onClick={() => { setAgent(true); setPanel(""); }}><Sparkles size={17}/></button>}
+           <button
+@@ -3935,49 +3990,7 @@
+           )}
+           <NativeAppMenu active={inListWorkspace} />
+         </header>
+-        <label className="list-search search-field">
+-          <Search size={16} />
+-          <input
+-            aria-label={uiText("搜尋筆記")}
+-            aria-controls="workspace-note-list"
+-            value={query}
+-            onKeyDown={(event) => {
+-              if (isComposingKey(event.nativeEvent)) return;
+-              if (event.key === "Escape" && query) { event.preventDefault(); setQuery(""); return; }
+-              if (!listMatchesQuery || listFailure || !sorted.length) return;
+-              if (event.key === "Enter") {
+-                event.preventDefault();
+-                const note = sorted[0];
+-                if (selecting) toggleRow(note.id);
+-                else void openNote(note.id, note.match_block, event.ctrlKey || event.metaKey ? "new" : "current", note);
+-              } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+-                event.preventDefault();
+-                const position = event.key === "ArrowUp" ? sorted.length - 1 : 0;
+-                const list = listRef.current, target = sorted[position];
+-                if (!list || !target) return;
+-                list.scrollTop = Math.max(0, position * rowHeight - (event.key === "ArrowUp" ? list.clientHeight - rowHeight : 0));
+-                setScrollTop(list.scrollTop);
+-                requestAnimationFrame(() => list.querySelector<HTMLElement>('[data-note-id="' + CSS.escape(target.id) + '"]')?.focus({ preventScroll: true }));
+-              }
+-            }}
+-            onChange={(e) => {
+-              setQuery(e.target.value);
+-              setScrollTop(0);
+-              listRef.current?.scrollTo(0, 0);
+-            }}
+-          />
+-          {!!query.trim() && scope !== "trash" && <button type="button" className={"icon-button list-archive-toggle" + (includeArchive ? " active" : "")} aria-label={uiText("搜尋封存筆記")} title={uiText("搜尋封存筆記")} aria-pressed={includeArchive} onClick={()=>setIncludeArchive(value=>!value)}><Archive size={15}/></button>}
+-          <button className="icon-button" aria-label={uiText("搜尋條件與附件")} title={uiText("搜尋條件與附件")} onClick={() => setSearchPanel({query})}><SlidersHorizontal size={15}/></button>
+-          {query && (
+-            <button
+-              className="icon-button"
+-              aria-label={uiText("清除搜尋")}
+-              onClick={(event) => { setQuery(""); event.currentTarget.closest("label")?.querySelector("input")?.focus(); }}
+-            >
+-              <X size={13} />
+-            </button>
+-          )}
+-        </label>
++
+         {selecting && listMatchesQuery && (
+           <div className="batch-toolbar" role="group" aria-label={uiText("批次操作")}>
+             <label className="batch-all" title={uiText("選取已載入的 {0} 篇筆記", [sorted.length])}>
+@@ -4330,7 +4343,7 @@
+             />
+           )}
+           <div className="toolbar-actions">
+-            <span className="record-property-controls" hidden={wideWorkspace || browseOnly || !active}/>
++            {!compact && <span className="record-property-controls" hidden={wideWorkspace || browseOnly || !active}/>}
+             {!browseOnly && active && !wideWorkspace && <DocumentTags key={active.id} tags={active.tags || []} disabled={opening} focus={editingTags === active.id} onFocus={() => setEditingTags("")} onSave={tags => { setTagsExpanded(true); void patchNote(active.id, { tags }); }} />}
+             {!wideWorkspace && (!active || browseOnly) && <WorkspaceModeMenu mode={workspaceMode} onSelect={mode => void applyWorkspaceMode(mode)}
+               navHidden={navHidden} listHidden={effectiveListHidden} onNav={() => setNavHidden(value => !value)}
+@@ -4359,13 +4372,7 @@
+               className="outline-trigger" type="button" aria-label={uiText("章節")} title={uiText("文件章節")}
+               aria-expanded={panel === "outline"} aria-controls="note-context-panel"
+               onClick={() => togglePanel("outline")}><List size={16}/></button>}
+-            {(!browseOnly && active && !wideWorkspace && !readingCourse) || failedSaveCount > 0 ? <SaveStatus
+-              pending={metadataSaving > 0 || metadataDraftCount > 0 || localNoteCount > 0 || titlePending || htmlPending}
+-              failed={failedSaveCount > 0}
+-              localPending={opening || htmlPending}
+-              localFailed={metadataLocalErrorCount > 0}
+-              onRetry={() => { void retryFailedSaves(); }}
+-            /> : !online && <span className="offline-status"><WifiOff size={15} />{uiText("離線")}</span>}
++            {!compact && currentSaveStatus}
+             {!browseOnly && active && !wideWorkspace && (
+               <>
+                 <details className="document-menu">
+@@ -4376,6 +4383,7 @@
+                     const action = (event.target as HTMLElement).closest("button,a");
+                     if (action && !action.closest("label,.document-utility")) event.currentTarget.closest("details")?.removeAttribute("open");
+                   }}>
++                    {compact && <div className="document-utility mobile-document-state">{currentSaveStatus}<span className="record-property-controls"/></div>}
+                     <button onClick={()=>void createChildPage(active.id)}><Plus size={15}/>{active.kind==="database"?uiText("新增資料列"):uiText("新增子頁面")}</button>
+                     {active.parentPageId&&!active.record&&<button onClick={()=>void createChildPage(active.parentPageId!)}><Plus size={15}/>{uiText("新增同層頁面")}</button>}
+                     <button onClick={() => {
+--- a/server/search-workflows.mjs
++++ b/server/search-workflows.mjs
+@@ -104,7 +104,13 @@
+       const content = contentFor.get(note.id) || "";
+       const searchable = note.kind === "database" && content.includes("/attachments/") ? ctx.databaseSearchContent(note.id, content) : content;
+       const attachmentIds = [...new Set(Array.from(searchable.matchAll(/\/attachments\/([^/?#\s"'<>]+)\//g), match => match[1]))];
+-      note.attachment_matches = ownedFiles.all(note.id, JSON.stringify(attachmentIds)).flatMap(file => {
++      const files = ownedFiles.all(note.id, JSON.stringify(attachmentIds)).filter(file => {
++        const reference = "/attachments/" + file.id + "/";
++        return !(note.kind === "database" && !searchable.includes(reference)) &&
++          !(searchable !== content && content.includes(reference) && !searchable.includes(reference));
++      });
++      note.attachment_names = files.map(file => file.name);
++      note.attachment_matches = files.flatMap(file => {
+         const reference = "/attachments/" + file.id + "/";
+         if (note.kind === "database" && !searchable.includes(reference)) return [];
+         if (searchable !== content && content.includes(reference) && !searchable.includes(reference)) return [];
+--- a/src/lib/types.ts
++++ b/src/lib/types.ts
+@@ -22,6 +22,7 @@
+   record?: { databaseId: string; rowId: string };
+   match_block?: string;
+   match_excerpt?: string;
++  attachment_names?: string[];
+   id: string;
+   title: string;
+   kind: NoteKind;
+--- a/src/components/RecordProperties.tsx
++++ b/src/components/RecordProperties.tsx
+@@ -160,7 +160,7 @@
+       observer.disconnect(); host?.remove(); setDetailHost(null);
+       workspace.classList.remove("record-layout-split", "record-full-width");
+     };
+-  }, [data?.pageLayout?.mode, data?.pageLayout?.fullWidth]);
++  }, [data?.pageLayout?.mode, data?.pageLayout?.fullWidth, narrow]);
+ 
+   const recovered = useRef(initialDraft);
+   const resumeChoices = useRef(Boolean(initialDraft));
+--- a/src/components/CommandPalette.tsx
++++ b/src/components/CommandPalette.tsx
+@@ -4,6 +4,7 @@
+   ArrowUpRight,
+   CornerDownLeft,
+   Folder,
++  Paperclip,
+   Search,
+   SlidersHorizontal,
+   X,
+@@ -29,7 +30,7 @@
+ type Item =
+   | { group: string; action: PaletteAction }
+   | { group: string; notebook: Notebook }
+-  | { group: string; note: NoteTab; excerpt?: string; block?: string };
++  | { group: string; note: NoteTab & { attachment_names?: string[] }; excerpt?: string; block?: string };
+ 
+ function itemKey(item: Item) {
+   if ("action" in item) return "action-" + item.action.id;
+@@ -303,7 +304,16 @@
+           const note = "note" in item ? item.note : undefined;
+           const Icon = action?.icon || (matchedNotebook ? Folder : kindIcons[note!.kind]);
+           const title = action?.title || matchedNotebook?.name || note?.title || uiText("未命名");
+-          const subtitle = "excerpt" in item ? item.excerpt : "";
++          const rawSubtitle = "excerpt" in item ? item.excerpt || "" : "";
++          let shared = 0;
++          while (shared < title.length && shared < rawSubtitle.length && title[shared] === rawSubtitle[shared]) shared++;
++          const subtitle = shared >= 12 ? rawSubtitle.slice(shared).replace(/^[\s，,。.;；:：…]+/, "") : rawSubtitle;
++          const colliding = note && items.filter(other => "note" in other && other.note.title === note.title).length > 1;
++          const files = colliding ? note?.attachment_names || [] : [];
++          const updated = note?.updated_at ? new Date(note.updated_at) : null;
++          const dateLabel = updated && !Number.isNaN(updated.valueOf())
++            ? updated.toLocaleString(undefined, { month:"short", day:"numeric", hour:"2-digit", minute:"2-digit" }) : "";
++          const identity = [...files, dateLabel].filter(Boolean).join(" · ");
+           const notebook =
+             note && notebooks.find((n) => n.id === note.notebook_id);
+           return (
+@@ -320,7 +330,7 @@
+                 type="button"
+                 role="option"
+                 tabIndex={-1}
+-                aria-label={title + (notebook ? "，" + notebook.name : "")}
++                aria-label={title + (identity ? "，" + identity : "") + (notebook ? "，" + notebook.name : "")}
+                 title={title}
+                 aria-selected={i === selected}
+                 id={id + "-" + i}
+@@ -337,12 +347,13 @@
+                   <strong>
+                     <Highlight text={title} query={term} />
+                   </strong>
+-                  {subtitle && (
++                  {subtitle && !files.length && (
+                     <small>
+                       <Highlight text={subtitle} query={term} />
+                     </small>
+                   )}
+-                  {notebook && <small className="result-notebook">{notebook.name}</small>}
++                  {files.length > 0 && <small className="result-files"><Paperclip size={13} aria-hidden="true"/><span>{files.join(" · ")}</span></small>}
++                  {(notebook || dateLabel) && <small className="result-notebook">{notebook && <span>{notebook.name}</span>}{dateLabel && <time dateTime={note?.updated_at}>{dateLabel}</time>}</small>}
+                 </span>
+                 {action?.shortcut ? (
+                   <kbd>{shortcutLabel(action.shortcut)}</kbd>
+--- a/src/components/NoteTabs.tsx
++++ b/src/components/NoteTabs.tsx
+@@ -34,6 +34,9 @@
+   useLocale();
+   const currentTab = tabs.find(tab => tab.id === current);
+   const currentLocation = location.map(item => item.title).join(" / ");
++  const currentTitle = currentTab?.title || uiText("未命名");
++  const titleParts = currentTitle.split(/[｜|]|\s[—–]\s/u).map(part => part.trim()).filter(Boolean);
++  const navigationTitle = titleParts.length > 1 ? titleParts[titleParts.length - 1] : currentTitle;
+   const strip = useRef<HTMLDivElement>(null);
+   const menu = useContextMenu<NoteTab>();
+   const mobileId = useId(), mobileTrigger = useRef<HTMLButtonElement>(null), mobilePanel = useRef<HTMLDivElement>(null);
+@@ -87,7 +90,7 @@
+   return (
+     <div className={"tab-area" + (currentTab ? " has-current-note" : "")}>
+       <button type="button" className="mobile-tabs-trigger icon-button" ref={mobileTrigger} popoverTarget={mobileId}
+-        aria-label={uiText("已開啟的筆記，") + tabs.length + uiText(" 篇") + (currentTab ? "，" + (currentTab.title || uiText("未命名")) : "") + (currentLocation ? "，" + currentLocation : "")} title={currentTab ? (currentTab.title || uiText("未命名")) + (currentLocation ? " · " + currentLocation : "") : uiText("已開啟的筆記")}><PanelsTopLeft size={18}/>{currentTab ? <span className="mobile-current-identity"><span className="mobile-current-title">{currentTab.title || uiText("未命名")}</span></span> : <span className="open-notes-label">{uiText("筆記")}</span>}<ChevronDown size={12} className="location-chevron" aria-hidden="true"/>{!currentTab && tabs.length > 0 && <span className="mobile-tab-count">{tabs.length}</span>}</button>
++        aria-label={uiText("已開啟的筆記，") + tabs.length + uiText(" 篇") + (currentTab ? "，" + (currentTab.title || uiText("未命名")) : "") + (currentLocation ? "，" + currentLocation : "")} title={currentTab ? (currentTab.title || uiText("未命名")) + (currentLocation ? " · " + currentLocation : "") : uiText("已開啟的筆記")}><PanelsTopLeft size={18}/>{currentTab ? <span className="mobile-current-identity"><span className="mobile-current-title">{navigationTitle}</span></span> : <span className="open-notes-label">{uiText("筆記")}</span>}<ChevronDown size={12} className="location-chevron" aria-hidden="true"/>{!currentTab && tabs.length > 0 && <span className="mobile-tab-count">{tabs.length}</span>}</button>
+       <div id={mobileId} ref={mobilePanel} className="mobile-tabs-panel" popover="auto" onToggle={mobilePopover.onToggle}>
+         {location.map(item => <button type="button" className="open-notes-location" key={item.id} onClick={() => { mobilePanel.current?.hidePopover(); item.open(); }}><Folder size={16}/><span>{item.title}</span></button>)}
+         {tabs.map(tab => <div key={tab.id} className={"mobile-tab-item" + (tab.id === current ? " selected" : "")}>
+--- a/src/components/active-workspace.css
++++ b/src/components/active-workspace.css
+@@ -121,3 +121,44 @@
+  .content-toolbar.has-note .mobile-tabs-trigger {padding-inline:2px;}
+  .content-toolbar.has-note .document-menu>.popover-menu {min-inline-size:0;inline-size:calc(100vw - 16px);max-block-size:calc(100dvh - 112px);}
+ }
++
++/* Local filtering occupies its existing list header only while it is in use. */
++.notes-pane .list-header {position:relative;gap:4px;flex-wrap:nowrap;}
++.notes-pane .list-header .list-filter-toggle {flex:none;}
++.notes-pane .list-header.filtering>:not(.list-search):not(.mobile-menu) {display:none;}
++.notes-pane .list-header.filtering .list-search {display:flex;flex:1;min-inline-size:0;margin:0;min-block-size:40px;padding-inline:6px;border:1px solid var(--border);border-radius:7px;background:var(--surface);}
++.notes-pane .list-header.filtering .list-search input {inline-size:0;flex:1;min-inline-size:0;min-block-size:36px;font-size:1rem;}
++.notes-pane .list-header .list-search>.icon-button {flex:0 0 32px;inline-size:32px;min-block-size:40px;}
++.command-modal.command-modal .command-results .command-row[data-result-kind="note"] .result-copy > .result-files {display:flex;align-items:flex-start;gap:5px;color:var(--accent);line-height:1.45;max-inline-size:none;white-space:normal;overflow:visible;-webkit-line-clamp:unset;}
++.command-row .result-files>svg {flex:none;margin-block-start:2px;}
++.command-row .result-files>span {min-inline-size:0;overflow-wrap:anywhere;}
++.command-modal.command-modal .command-results .command-row[data-result-kind="note"] .result-copy > .result-notebook {display:flex;flex-wrap:wrap;gap:4px 12px;line-height:1.4;white-space:normal;overflow:visible;}
++.command-row .result-notebook time {font-variant-numeric:tabular-nums;}
++@media(max-width:760px) {
++ .content-toolbar.has-note {display:flex;flex-wrap:nowrap;min-block-size:52px;block-size:auto;padding:4px;gap:4px;}
++ .content-toolbar.has-note>.tab-area.has-current-note {flex:1;min-inline-size:0;}
++ .content-toolbar.has-note>.toolbar-actions {flex:none;inline-size:auto;gap:0;margin:0;}
++ .content-toolbar .tab-area.has-current-note .mobile-tabs-trigger {justify-content:flex-start;padding-inline:4px;gap:3px;min-inline-size:0;}
++ .content-toolbar .mobile-tabs-trigger>svg:first-child {display:none;}
++ .content-toolbar .mobile-current-title {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset;line-height:1.35;}
++ .content-toolbar .mobile-current-identity {min-inline-size:0;}
++ .content-toolbar .mobile-document-state {display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding-block:4px;border-block-end:1px solid var(--border);margin-block-end:4px;}
++ .content-toolbar .mobile-document-state .save-status .save-status-trigger {inline-size:auto;min-inline-size:44px;gap:6px;padding-inline:8px;justify-content:flex-start;}
++ .content-toolbar .mobile-document-state .save-status .save-status-trigger>.save-status-label {display:inline;max-inline-size:none;white-space:normal;}
++ .content-toolbar .mobile-document-state .save-status .save-status-compact {display:none;}
++ .content-toolbar .mobile-document-state .record-property-controls {display:flex;flex:1;}
++ .content-toolbar .mobile-document-state :is(.record-add-property,.record-property-toggle) {display:flex;min-block-size:44px;gap:6px;padding-inline:8px;font-size:13px;}
++ .content-toolbar .mobile-document-state :is(.record-add-property,.record-property-toggle)>span {display:inline;}
++ .content-toolbar .document-menu:has(.is-local-error,.is-sync-error,.is-conflict)>summary {color:var(--danger);}
++}
++@media(max-width:280px) {
++ .content-toolbar.has-note {display:flex;min-block-size:48px;gap:0;padding-inline:0;}
++ .content-toolbar.has-note>.desk-mobile-menu,.content-toolbar.has-note>.toolbar-actions {flex:0 0 44px;}
++ .content-toolbar.has-note>.tab-area.has-current-note {inline-size:auto;}
++ .content-toolbar.has-note .mobile-tabs-trigger>.location-chevron {display:none;}
++ .content-toolbar.has-note .document-menu>.popover-menu {max-block-size:calc(100dvh - 60px);}
++}
++
++.command-modal.command-modal .command-results .command-row[data-result-kind="note"] .result-copy > .result-files {flex-wrap:nowrap;}
++.command-modal.command-modal .command-results .command-row[data-result-kind="note"] .result-copy > .result-files > span {flex:1;display:block;min-inline-size:0;max-inline-size:none;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;}
++.command-modal.command-modal .command-results .command-row[data-result-kind="note"] .result-copy > .result-notebook > :is(span,time) {flex:0 0 auto;display:block;min-inline-size:0;max-inline-size:100%;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;}

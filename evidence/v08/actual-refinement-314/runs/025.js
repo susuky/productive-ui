@@ -1,0 +1,1 @@
+const p=r.pages.candidate;await p.setViewportSize({width:320,height:568});await p.getByRole('button',{name:'More actions',exact:true}).click();return {text:await p.locator('.workout-secondary-actions').innerText(),buttons:await p.locator('.workout-secondary-actions button').evaluateAll(es=>es.map(e=>({text:e.textContent,label:e.getAttribute('aria-label'),disabled:e.disabled})))};

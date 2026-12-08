@@ -1,0 +1,1 @@
+const p=r.pages.kansoFresh;const s=await r.snapshot(p,'kanso-new-image-menu-observed');return {text:s.text.slice(-5000),roles:await p.locator('[role=menuitem],[role=option],[role=listbox]').evaluateAll(xs=>xs.map(x=>({role:x.getAttribute('role'),text:x.innerText}))) };

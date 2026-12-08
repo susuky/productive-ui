@@ -1,0 +1,1 @@
+const p=r.pages.main;await p.goto('http://127.0.0.1:26320/#/settings');await p.getByRole('button',{name:'Create backup',exact:true}).waitFor();return {buttons:await p.getByRole('button').allTextContents(),text:await p.locator('body').innerText()};

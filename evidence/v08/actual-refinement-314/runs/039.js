@@ -1,0 +1,1 @@
+await r.stopBrowser(r.active);await r.stopBackend('candidate-third');return {closed:true};

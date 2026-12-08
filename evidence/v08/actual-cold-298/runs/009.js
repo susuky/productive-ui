@@ -1,0 +1,1 @@
+await r.pages.main.getByRole('button',{name:'Continue workout',exact:true}).click();const a=r.slim(await r.snapshot(r.pages.main,'atlas-lower-active1440'));await r.pages.kanso.keyboard.press('Control+k');const k=r.slim(await r.snapshot(r.pages.kanso,'kanso-command-open'));return {atlas:a,kanso:k};

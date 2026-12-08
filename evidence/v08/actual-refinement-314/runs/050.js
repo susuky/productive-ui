@@ -1,0 +1,1 @@
+const p=r.pages[r.active];await p.getByRole('button',{name:'Workout attachments · 1',exact:true}).click();const s=await r.snapshot(p,'native-original-travel-attachment-open');return{buttons:s.controls.filter(x=>x.tag==='BUTTON'&&JSON.parse(x.rect).width>0).map(x=>({label:x.label,text:x.text})),text:s.text.slice(-2500)};

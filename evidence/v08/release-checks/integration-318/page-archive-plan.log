@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/nvidia/ping/productive-ui/docs/reviews/v08/release-checks/integration-318/plan-page-archives.py", line 24, in <module>
+    if target.is_dir() and target.is_relative_to(reviews) and len(target.relative_to(reviews).parts)>=2:
+       ^^^^^^^^^^^^^^^
+  File "/home/nvidia/miniforge3/lib/python3.12/pathlib.py", line 875, in is_dir
+    return S_ISDIR(self.stat().st_mode)
+                   ^^^^^^^^^^^
+  File "/home/nvidia/miniforge3/lib/python3.12/pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 36] File name too long: '/home/nvidia/ping/productive-ui/.artifacts/integration-318-exact-source/docs/cases/products/system-design/一個文件服務要把上傳的檔案轉成縮圖。網站先回傳任務編號，再由背景工作者處理；使用者可以離開頁面，稍後用相同編號查看結果。沿著圖中的流程，觀察哪個角色接收要求、哪個角色保存狀態，以及處理失敗時應該從哪裡繼續。'

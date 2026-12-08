@@ -1,0 +1,1 @@
+const p=r.pages.fresh; await p.bringToFront(); return {url:p.url(), buttons:(await r.brief(p)).controls.filter(x=>x.tag==='BUTTON'||x.role==='button').slice(-50), benchReceipt:JSON.parse(r.fs.readFileSync(r.out+'/downloads/atlas-cold-all-originals-bench.json','utf8')), pendingKanso:r.pages.kansoMain?true:false};

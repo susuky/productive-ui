@@ -1,0 +1,1 @@
+const p=r.pages.kansoFresh;await p.getByRole('option',{name:/^圖片/}).click();const s=await r.snapshot(p,'kanso-new-work-image-upload-native');return {text:s.text.slice(-2000),inputs:s.controls.filter(x=>x.tag==='INPUT'),media:r.originalKansoMedia};

@@ -1,0 +1,1 @@
+const chrome=await closeBrowser(),server=await stop('atlas');const result={chrome,server,reason:'Complete the inherited public asset directory before qualifying the integrated build'};fs.writeFileSync(path.join(E,'initial-build-close.json'),JSON.stringify(result,null,2));return result;

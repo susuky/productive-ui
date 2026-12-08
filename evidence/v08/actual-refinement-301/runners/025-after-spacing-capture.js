@@ -1,0 +1,1 @@
+const capture=await import(path.join(D,'capture-spacing.mjs'));return await capture.run('after-second');
