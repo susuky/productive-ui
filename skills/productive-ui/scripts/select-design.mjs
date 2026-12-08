@@ -141,6 +141,13 @@ export function selectDesign(options = {}) {
     if (phase === "applied") { for (const b of shadow.querySelectorAll("button")) b.disabled = true; closeButton.disabled = false; }
     draw(selected || hovered);
   }
+  function signalPreview(variantId) {
+    if (options.previewEvent && selection?.id) {
+      window.dispatchEvent(new CustomEvent(options.previewEvent, {
+        detail: {elementId: selection.id, variantId}
+      }));
+    }
+  }
   function removePreview() {
     previewStyle?.remove(); previewStyle = null;
     if (selected) {
@@ -151,7 +158,7 @@ export function selectDesign(options = {}) {
   }
   function select(element) {
     if (!(element instanceof Element) || element === host) throw new Error("Select a page element.");
-    removePreview();
+    signalPreview(null); removePreview();
     selected = element; hovered = null; oldMarker = element.getAttribute(marker);
     selection = describe(element); decision = null; phase = "selected";
     refresh();
@@ -173,12 +180,13 @@ export function selectDesign(options = {}) {
     previewStyle.textContent = variant.css.replaceAll("$target", previewSelector);
     const root = selected.getRootNode();
     (root instanceof ShadowRoot ? root : document.head || document.documentElement).append(previewStyle);
+    signalPreview(id);
     previewId = id; decision = null; applyError = null; phase = "preview";
     refresh(); requestAnimationFrame(() => draw(selected));
     return getState();
   }
   function original() {
-    ensureSelection(); removePreview(); decision = null; phase = "selected"; refresh(); return getState();
+    ensureSelection(); signalPreview(null); removePreview(); decision = null; phase = "selected"; refresh(); return getState();
   }
   function selectParent() {
     ensureSelection();
@@ -188,7 +196,7 @@ export function selectDesign(options = {}) {
   }
   function pickAgain() {
     if (disposed) throw new Error("This comparison has been disposed.");
-    removePreview(); selected = null; selection = null; decision = null;
+    signalPreview(null); removePreview(); selected = null; selection = null; decision = null;
     phase = "picking"; refresh(); return getState();
   }
   function accept() {
@@ -216,6 +224,7 @@ export function selectDesign(options = {}) {
   }
   function dispose() {
     if (disposed) return getState();
+    if (phase !== "applied") signalPreview(null);
     removePreview();
     document.removeEventListener("pointermove", onMove, true);
     document.removeEventListener("pointerdown", onPointer, true);
