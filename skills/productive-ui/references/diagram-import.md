@@ -2,6 +2,8 @@
 
 Use this entry when a user brings a draw.io, Excalidraw, Mermaid or PlantUML source. Extract its meaning, inspect its native rendering, then use [diagrams.md](diagrams.md) to choose the composition and delivery format.
 
+For project schedules with durations and dependencies, continue with [Schedule networks](schedule-networks.md) to compute ES/EF/LS/LF/TF and update the same native IDs before exporting.
+
 For authored HTML/CSS/SVG, use [Editorial diagram inspection](editorial-diagram.md). Map existing selectors and explicit relationships, then reuse the same geometry review.
 
 ## Choose the source and consumer

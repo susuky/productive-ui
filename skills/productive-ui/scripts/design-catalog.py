@@ -296,19 +296,20 @@ def materialize(args):
     output.mkdir(parents=True, exist_ok=True)
     spec = importlib.util.spec_from_file_location("pui_tokens", ROOT / "scripts" / "export-design-system.py")
     exporter = importlib.util.module_from_spec(spec); spec.loader.exec_module(exporter)
-    tokens, css = exporter.export(kit_tokens(style))
-    (output / "design-system.tokens.json").write_text(json.dumps(tokens, indent=2) + "\n")
-    (output / "design-system.css").write_text(css)
-    (output / "material.svg").write_text(material(style))
-    (output / "brand.css").write_text("""@import url("./design-system.css");
-.pui-material{background-color:var(--color-background);background-image:url("./material.svg")}
-.pui-display{font-family:var(--type-display);font-weight:400;text-wrap:balance}
-.pui-body{font-family:var(--type-body);color:var(--color-text)}
-.pui-action{font:inherit;background:var(--color-accent);color:var(--color-background);border:0;min-height:44px;padding:.75rem 1.25rem;border-radius:var(--control-radius)}
-.pui-action:focus-visible{outline:3px solid var(--color-text);outline-offset:4px}
-.pui-rule{border:0;border-block-start:1px solid var(--color-border)}
-@media(prefers-reduced-motion:reduce){.pui-action{transition:none}}
-""")
+    spec = importlib.util.spec_from_file_location("pui_materials", ROOT / "scripts" / "material-system.py")
+    materials = importlib.util.module_from_spec(spec); spec.loader.exec_module(materials)
+    intent = json.loads(Path(args.intent).read_text(encoding="utf-8")) if args.intent else {}
+    system = materials.build_system(style, intent)
+    tokens, css = exporter.export(exporter.merge(kit_tokens(style), system["tokens"]))
+    (output / "design-system.tokens.json").write_text(json.dumps(tokens, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (output / "design-system.css").write_text(css, encoding="utf-8")
+    material_style = {**style, "colors": {**style["colors"], **intent.get("colors", {})}}
+    (output / "material.svg").write_text(material(material_style), encoding="utf-8")
+    (output / "brand.css").write_text(
+        '@import url("./design-system.css");\n@import url("./production.css");\n'
+        '.pui-material{background-color:var(--color-background);background-image:url("./material.svg")}\n',
+        encoding="utf-8")
+    materials.write_resources(ROOT, output, system)
     attribution_path = output / "ATTRIBUTION.json"
     attribution = json.loads(attribution_path.read_text()) if attribution_path.exists() else {"assets":[]}
     attribution.update({"style": args.style, "material": {"creator":"Productive UI", "license":"MIT", "source":"Original procedural SVG in this package"}})
@@ -318,9 +319,19 @@ def materialize(args):
             raise ValueError("Choose an asset ID.")
         downloaded = download_asset(asset, output)
         attribution["assets"] = [item for item in attribution.get("assets", []) if item["id"] != asset["id"]] + [downloaded]
-    (output / "ATTRIBUTION.json").write_text(json.dumps(attribution, ensure_ascii=False, indent=2) + "\n")
-    (output / "DESIGN.md").write_text("# " + style["title"] + "\n\n" + style["use_when"] + "\n\n## Composition\n\n" + style["composition"] + "\n\n## Material and typography\n\n" + style["material"] + " material, " + style["display_font"] + " display type, " + style["body_font"] + " body type.\n\nUse logical padding, margin and alignment for RTL. Place texture outside dense reading regions. Operate the real next action, focus, errors, long content and the phone layout.\n\n## Assets\n\nSee ATTRIBUTION.json for each actual asset's creator, origin and license. Use supplied brand photography when it is central to the product.\n")
-    print(json.dumps({"status":"materialized","style":args.style,"files":[p.name for p in output.iterdir() if p.is_file()],"out":str(output),"assets":attribution["assets"]},ensure_ascii=False,indent=2))
+    (output / "ATTRIBUTION.json").write_text(json.dumps(attribution, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (output / "DESIGN.md").write_text(
+        "# " + system["intent"]["name"] + "\n\nDirection: " + style["title"] + ". Material: " + style["material"] + ".\n"
+        + materials.design_note(system)
+        + "\n## Assets\n\nSee ATTRIBUTION.json for each actual asset's creator, origin and license.\n",
+        encoding="utf-8")
+    print(json.dumps({
+        "status": "materialized", "style": args.style,
+        "files": sorted(p.name for p in output.iterdir() if p.is_file()),
+        "out": str(output), "preview": str(output / "material-preview.html"),
+        "system": {key: system["intent"][key] for key in ("layout", "density", "language")},
+        "assets": attribution["assets"]
+    }, ensure_ascii=False, indent=2))
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -334,6 +345,7 @@ def main():
     build = commands.add_parser("materialize")
     build.add_argument("--style", required=True)
     build.add_argument("--asset")
+    build.add_argument("--intent", help="Agent-authored product task, layout, density, language and state meanings as JSON.")
     build.add_argument("--out", required=True)
     acquire_parser = commands.add_parser("acquire")
     acquire_parser.add_argument("--record", required=True)

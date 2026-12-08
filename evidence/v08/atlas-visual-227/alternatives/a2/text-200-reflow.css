@@ -1,0 +1,14 @@
+
+/* Keep status and progress on separate rows when text uses the available width. */
+@container atlas-workout (max-width:16em) {
+  .app-shell .main-content .today-overview.atlas-today .today-workout-heading { grid-template-columns:minmax(0,1fr) auto; }
+  .app-shell .main-content .today-overview.atlas-today .today-workout-identity { grid-column:1; grid-row:1; }
+  .app-shell .main-content .today-overview.atlas-today .today-workout-heading>a { grid-column:2; grid-row:1; }
+  .app-shell .main-content .today-overview.atlas-today .today-workout-heading>.today-workout-progress { grid-column:1/-1; grid-row:2; flex-wrap:nowrap; }
+}
+@container atlas-workout (max-width:16rem) {
+  .app-shell .main-content .today-overview.atlas-today .today-workout-heading { grid-template-columns:minmax(0,1fr) auto; }
+  .app-shell .main-content .today-overview.atlas-today .today-workout-identity { grid-column:1; grid-row:1; }
+  .app-shell .main-content .today-overview.atlas-today .today-workout-heading>a { grid-column:2; grid-row:1; }
+  .app-shell .main-content .today-overview.atlas-today .today-workout-heading>.today-workout-progress { grid-column:1/-1; grid-row:2; flex-wrap:nowrap; }
+}

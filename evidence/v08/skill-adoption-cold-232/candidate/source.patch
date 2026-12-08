@@ -1,0 +1,49 @@
+--- a/skills/productive-ui/scripts/apple-guidance.py
++++ b/skills/productive-ui/scripts/apple-guidance.py
+@@ -35,14 +35,18 @@
+     return set(re.findall(r"[a-z0-9]+|[\u3400-\u9fff]+", value.casefold())) - STOP
+ 
+ 
++def applies(entry, selected_platform, selected_framework):
++    return (not selected_platform or not entry["platforms"] or
++            selected_platform in entry["platforms"]) and (
++            not selected_framework or entry["framework"] in ("design", selected_framework))
++
++
+ def lookup(entries, query, selected_platform, selected_framework, topic, entry_id, limit):
+     terms = words(query)
+     matches = []
+     for entry in entries:
++        if not applies(entry, selected_platform, selected_framework):
+-        if selected_platform and entry["platforms"] and selected_platform not in entry["platforms"]:
+             continue
+-        if selected_framework and entry["framework"] not in ("design", selected_framework):
+-            continue
+         if topic and topic not in entry["topics"]:
+             continue
+         if entry_id and entry["id"] != entry_id:
+@@ -55,9 +59,11 @@
+             continue
+         rank = sum(5 * (t in keywords) + 3 * (t in title) + (t in detail) for t in found)
+         rank += 1 if selected_framework == entry["framework"] else 0
++        exact_topic = bool(terms) and (
++            terms == words(entry["id"]) or terms == words(entry["title"]))
++        matches.append((exact_topic, rank, entry["id"], {**entry, "matched_terms": found}))
++    matches.sort(key=lambda item: (-item[0], -item[1], item[2]))
++    return [item[3] for item in matches[:limit]]
+-        matches.append((rank, entry["id"], {**entry, "matched_terms": found}))
+-    matches.sort(key=lambda item: (-item[0], item[1]))
+-    return [item[2] for item in matches[:limit]]
+ 
+ 
+ def read_source(entry, timeout, include_article=False):
+@@ -105,7 +111,8 @@
+     data = json.loads(INDEX.read_text(encoding="utf-8"))
+     query = " ".join(args.query)
+     catalog = json.loads(INDEX.with_name("apple-topics.json").read_text())
++    known = {entry["id"] for entry in data["entries"]
++             if applies(entry, args.platform, args.framework)}
+-    known = {entry["id"] for entry in data["entries"]}
+     for item in catalog["entries"]:
+         if item["id"] in known:
+             continue

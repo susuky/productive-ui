@@ -1,0 +1,41 @@
+[
+  {
+    "command": [
+      "/home/nvidia/ping/markword/.venv/bin/python",
+      "/home/nvidia/ping/productive-ui/.artifacts/schedule-native-235/overlay/skills/productive-ui/scripts/schedule-drawio.py",
+      "/home/nvidia/ping/productive-ui/evidence/v08/schedule-native-235/input.drawio",
+      "--page",
+      "id:schedule",
+      "--reader",
+      "/home/nvidia/ping/productive-ui/skills/productive-ui/scripts/read-diagram.py",
+      "--output",
+      "/home/nvidia/ping/productive-ui/evidence/v08/schedule-native-235/two-critical.drawio",
+      "--report",
+      "/home/nvidia/ping/productive-ui/evidence/v08/schedule-native-235/two-critical.json"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "/home/nvidia/ping/productive-ui/.artifacts/schedule-native-235/native-replay.mjs",
+      "--source",
+      "/home/nvidia/ping/productive-ui/evidence/v08/schedule-native-235/two-critical.drawio",
+      "--out",
+      "/home/nvidia/ping/productive-ui/evidence/v08/schedule-native-235/two-critical",
+      "--module-root",
+      "/home/nvidia/ping/productive-ui",
+      "--drawio-dir",
+      "/home/nvidia/ping/productive-ui/.artifacts/diagram-adapters-29/tools/drawio-32.8.0",
+      "--page",
+      "schedule",
+      "--edit",
+      "E=3"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\npage.evaluate: TypeError: Cannot read properties of undefined (reading 'value')\n    at refreshInput (eval at evaluate (:370:30), <anonymous>:41:75)\n    at eval (eval at evaluate (:370:30), <anonymous>:43:5)\n    at async <anonymous>:381:23\n    at /home/nvidia/ping/productive-ui/.artifacts/schedule-native-235/native-replay.mjs:41:23 {\n  log: []\n}\n\nNode.js v24.15.0\n"
+  }
+]

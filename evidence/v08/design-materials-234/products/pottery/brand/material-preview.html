@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>土間陶室 — materials</title><link rel="stylesheet" href="brand.css"></head>
+<body class="pui-root" data-density="comfortable">
+<div class="pui-shell">
+<header class="pui-header"><a class="pui-brand" href="#main">土間陶室</a><a class="pui-button pui-button-quiet" href="#edit">選一堂課</a></header>
+<main id="main">
+<section class="pui-hero pui-material" data-layout="feature">
+<div><p class="pui-eyebrow">課程</p><h1 class="pui-display">土間陶室</h1><p class="pui-lead">看作品、選一堂課、保存報名草稿，回來繼續安排。</p></div>
+<div class="pui-surface"><p class="pui-meta">Composition</p><p>泥土與真實手作影像領先；課名、時長、費用和名額放在同一個可選物件。</p></div>
+</section>
+<div class="pui-workspace" data-layout="split">
+<section aria-label="課程"><div class="pui-section-head"><h2 class="pui-title">課程</h2><span class="pui-meta">3</span></div>
+<div class="pui-collection"><button class="pui-record" type="button" aria-pressed="true"><span class="pui-record-main"><strong>手捏杯</strong><span class="pui-meta">90 分鐘 · 6 人小班</span></span><span class="pui-record-value pui-number">NT$800</span><span class="pui-badge" data-state="attention">尚有名額</span></button><button class="pui-record" type="button" aria-pressed="false"><span class="pui-record-main"><strong>拉坯入門</strong><span class="pui-meta">120 分鐘 · 4 人小班</span></span><span class="pui-record-value pui-number">NT$1,200</span><span class="pui-badge" data-state="attention">尚有名額</span></button><button class="pui-record" type="button" aria-pressed="false"><span class="pui-record-main"><strong>釉色實驗</strong><span class="pui-meta">120 分鐘 · 6 人小班</span></span><span class="pui-record-value pui-number">NT$1,500</span><span class="pui-badge" data-state="positive">草稿已儲存</span></button></div></section>
+<form id="edit" class="pui-surface pui-form"><h2 class="pui-title">選一堂課</h2>
+<label class="pui-field"><span>Title</span><input class="pui-control" value="手捏杯" required></label>
+<label class="pui-field"><span>Note</span><textarea class="pui-control" rows="3">A neighboring piece of work uses the same type, spacing and state roles.</textarea></label>
+<label class="pui-field"><span>Reference</span><input class="pui-control" aria-invalid="true" aria-describedby="field-error"></label>
+<p id="field-error" class="pui-message" data-state="negative">Add the reference to continue.</p>
+<div class="pui-actions"><button class="pui-button" type="submit">選一堂課</button><button class="pui-button pui-button-quiet" type="reset">Reset</button></div>
+<p class="pui-message" role="status" id="feedback"></p></form></div>
+</main></div>
+<script type="module">
+import { animateArrival } from './production.mjs';
+document.querySelectorAll('.pui-record').forEach(button => button.addEventListener('click', () => {
+  document.querySelectorAll('.pui-record').forEach(row => row.setAttribute('aria-pressed', String(row === button)));
+}));
+document.querySelector('form').addEventListener('submit', event => {
+  event.preventDefault(); const message = document.querySelector('#feedback');
+  message.textContent = 'The native form submitted. Connect this action to the product data owner.';
+  message.dataset.state = 'positive'; animateArrival(message);
+});
+</script></body></html>

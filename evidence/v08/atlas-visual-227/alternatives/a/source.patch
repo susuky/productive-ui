@@ -1,0 +1,235 @@
+diff --git a/apps/web/src/components/TodayOverview.tsx b/apps/web/src/components/TodayOverview.tsx
+--- a/apps/web/src/components/TodayOverview.tsx
++++ b/apps/web/src/components/TodayOverview.tsx
+@@ -136,15 +136,16 @@
+             <button type="button" onClick={()=>ctx.modal(c('身體狀態','Check-in','体調'),<BodyJournalForm ctx={ctx} row={journal||undefined} defaultDate={date}/>)}><Icon name="journal" size={20}/><strong>{c('體感','Check-in','体調')}</strong></button>
+             <div className="today-quick-grip"><a href={'#/body/grip?date='+date} aria-label={c('握力趨勢與紀錄','Grip history and trends','握力の推移と記録')}><strong title={selected.includes('grip_strength')&&dailyGrip?gripValue(dailyGrip.leftKg)+' / '+gripValue(dailyGrip.rightKg)+' '+gripUnit:undefined}>{c('握力','Grip','握力')}</strong></a><Button kind="text" icon disabled={gripBusy} aria-label={c('記錄握力','Record grip','握力を記録')} onClick={()=>void openGrip()}><Icon name="plus" size={18}/></Button></div>
+         </nav>;
+-    if (firstDay) return <div className="today-overview is-first-day">{heading(null)}<FirstDaySetup ctx={ctx}>{quickActions}</FirstDaySetup></div>;
+-    return <div className="today-overview"><OverviewBlocks ctx={ctx} heading={heading} settings={settings} hero={healthHero} dayLogFirst>
+-        <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={completed?12:6}>{!workout&&!plan?<Button kind="primary" className="today-start-training" onClick={()=>void start(plan)}><Icon name="train" size={20}/>{c('開始訓練','Start workout','トレーニングを開始')}<Icon name="plus" size={18}/></Button>:<section className={'today-workout'+(completed?' is-recorded':!active&&!plan?' is-unplanned':'')} data-overview-workout data-compact={workoutName.length<=48&&!workoutPreview.length||undefined}><div className="today-workout-heading"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):completed?c('已完成','Completed','完了'):c('今日課表','Today’s plan','今日のプラン')}</span>{inlinePlan&&<a className="today-workout-context" href={'#/train?session='+encodeURIComponent(active!.id)}>{recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>}{!completed&&<a href={workout?'#/train?session='+encodeURIComponent(workout.id):'#/plans?view=schedule&date='+date} aria-label={workout?c('查看訓練','View workout','トレーニングを見る'):c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a>}</div>
+-            {completed||workoutName.length>48?<details className="today-workout-name"><summary aria-label={c('完整訓練名稱','Full workout name','トレーニング名の全文')+': '+workoutName}><h2>{workoutName}</h2></summary></details>:<h2><a href={workout?'#/train?session='+encodeURIComponent(workout.id):'#/plans?view=schedule&date='+date}>{workoutName}</a></h2>}
+-            {!completed&&!inlinePlan&&(!active||active.data.date===date)&&<div className="today-workout-advice" data-overview-recovery-choice={workoutAdvice.suggestedChoice}><a href={active?'#/train?session='+encodeURIComponent(active.id):'#/body/recovery?date='+date}>{!active&&!plan&&workoutAdvice.suggestedChoice==='plan'?c('依原定強度訓練','Train at intended intensity','予定の強度でトレーニング'):recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>{active?.data.recoveryDecision&&<p>{c('已選擇：','Selected: ','選択：')}{recoveryChoiceLabel(active.data.recoveryDecision.choice)}</p>}</div>}
+-            {!completed&&active&&<div className="today-workout-progress"><span><strong>{loggedSets}</strong> / {workoutSets.length} {c('組','sets','セット')}</span>{workoutSets.length>0&&<><span className="today-set-progress" aria-hidden="true">{workoutSets.map((set,index)=><i key={set.id} className={index<loggedSets?'is-complete':undefined}/>)}</span><progress className="sr-only" value={loggedSets} max={workoutSets.length} aria-label={c('訓練進度','Workout progress','トレーニング進捗')}/></>}</div>}
+-            {workoutPreview.length>0&&<details className="today-recorded-sets"><summary><span>{workoutPreview.length} {c('個動作',workoutPreview.length===1?'exercise':'exercises','種目')}</span></summary><ul className="today-workout-preview">{workoutPreview.map(item=><li key={item.id}><strong>{item.name}</strong><small className="today-exercise-count">{item.recorded}/{item.sets} {c('組','sets','セット')}</small><span>{item.weight&&item.reps!=null?<>{number(item.weight.value)} <small>{item.weight.unit}{item.weightContext?' · '+item.weightContext:''}</small> × {item.reps}</>:<>{item.sets} {c('組','sets','セット')}</>}</span></li>)}</ul></details>}
+-            <div className="today-workout-actions">{completed?<><Button kind="primary" onClick={()=>void start(plan)}><Icon name="plus" size={18}/>{c('新增訓練','New workout','新しい記録')}</Button><Button kind="text" aria-label={c('查看訓練','View workout','トレーニングを見る')} onClick={()=>ctx.goto('/train?session='+encodeURIComponent(recorded.id))}>{c('查看','View','表示')}</Button></>:<Button kind="primary" onClick={()=>void start(plan)}><Icon name="train" size={19}/>{active?c('繼續訓練','Continue workout','トレーニングを続ける'):c('開始訓練','Start workout','トレーニングを開始')}</Button>}</div>
+-            {remainingPlans.length>0&&<nav className="today-plan-list">{remainingPlans.map(item=><button key={item.entry.id} onClick={()=>active?ctx.goto('/plans?view=schedule&date='+date):void start(item)}>{item.sourcePlan?.data.name||item.plan.data.name}<Icon name="arrow" size={16}/></button>)}</nav>}
++    if (firstDay) return <div className="today-overview atlas-today is-first-day" data-atlas-view="workbench">{heading(null)}<FirstDaySetup ctx={ctx}>{quickActions}</FirstDaySetup></div>;
++    return <div className="today-overview atlas-today" data-atlas-view="workbench"><OverviewBlocks ctx={ctx} heading={heading} settings={settings} hero={healthHero} dayLogFirst composition="workbench">
++        <OverviewBlock blockId="workout" title={c("今日課表","Today’s plan","今日のプラン")} width={completed?12:6}>{!workout&&!plan?<Button kind="primary" className="today-start-training" onClick={()=>void start(plan)}><Icon name="train" size={20}/>{c('開始訓練','Start workout','トレーニングを開始')}<Icon name="plus" size={18}/></Button>:<section className={'today-workout'+(completed?' is-recorded':!active&&!plan?' is-unplanned':'')} data-overview-workout data-compact={workoutName.length<=48&&!workoutPreview.length||undefined}><div className="today-workout-heading"><Icon name="train"/><span className={active?'today-workout-status active':'today-workout-status'}>{active?c('進行中','In progress','実行中'):completed?c('已完成','Completed','完了'):c('今日課表','Today’s plan','今日のプラン')}</span>{inlinePlan&&<a className="today-workout-context" href={'#/train?session='+encodeURIComponent(active!.id)}>{recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>}{!completed&&<a href={workout?'#/train?session='+encodeURIComponent(workout.id):'#/plans?view=schedule&date='+date} aria-label={workout?c('查看訓練','View workout','トレーニングを見る'):c('查看課表','View plan','プランを見る')}><Icon name="arrow" size={18}/></a>}</div>
++            <div className="today-workout-content">{completed||workoutName.length>48?<details className="today-workout-name"><summary aria-label={c('完整訓練名稱','Full workout name','トレーニング名の全文')+': '+workoutName}><h2>{workoutName}</h2></summary></details>:<h2><a href={workout?'#/train?session='+encodeURIComponent(workout.id):'#/plans?view=schedule&date='+date}>{workoutName}</a></h2>}
++            {!completed&&!inlinePlan&&(!active||active.data.date===date)&&<div className="today-workout-advice" data-overview-recovery-choice={workoutAdvice.suggestedChoice}><a href={active?'#/train?session='+encodeURIComponent(active.id):'#/body/recovery?date='+date}>{!active&&!plan&&workoutAdvice.suggestedChoice==='plan'?c('依原定強度訓練','Train at intended intensity','予定の強度でトレーニング'):recoveryChoiceLabel(workoutAdvice.suggestedChoice)}</a>{active?.data.recoveryDecision&&<p>{c('已選擇：','Selected: ','選択：')}{recoveryChoiceLabel(active.data.recoveryDecision.choice)}</p>}</div>}
++            </div><div className="today-workout-operation"><div className="today-workout-measures">
++            {!completed&&active&&<div className="today-workout-progress"><span><strong>{loggedSets}</strong> / {workoutSets.length} {c('組','sets','セット')}</span>{workoutSets.length>0&&<><span className="today-set-progress" aria-hidden="true">{workoutSets.map((set,index)=><i key={set.id} className={index<loggedSets?'is-complete':undefined}/>)}</span><progress className="sr-only" value={loggedSets} max={workoutSets.length} aria-label={c('訓練進度','Workout progress','トレーニング進捗')}/></>}</div>}
++            {workoutPreview.length>0&&<details className="today-recorded-sets"><summary><span>{workoutPreview.length} {c('個動作',workoutPreview.length===1?'exercise':'exercises','種目')}</span></summary><ul className="today-workout-preview">{workoutPreview.map(item=><li key={item.id}><strong>{item.name}</strong><small className="today-exercise-count">{item.recorded}/{item.sets} {c('組','sets','セット')}</small><span>{item.weight&&item.reps!=null?<>{number(item.weight.value)} <small>{item.weight.unit}{item.weightContext?' · '+item.weightContext:''}</small> × {item.reps}</>:<>{item.sets} {c('組','sets','セット')}</>}</span></li>)}</ul></details>}
++            </div><div className="today-workout-actions">{completed?<><Button kind="primary" onClick={()=>void start(plan)}><Icon name="plus" size={18}/>{c('新增訓練','New workout','新しい記録')}</Button><Button kind="text" aria-label={c('查看訓練','View workout','トレーニングを見る')} onClick={()=>ctx.goto('/train?session='+encodeURIComponent(recorded.id))}>{c('查看','View','表示')}</Button></>:<Button kind="primary" onClick={()=>void start(plan)}><Icon name="train" size={19}/>{active?c('繼續訓練','Continue workout','トレーニングを続ける'):c('開始訓練','Start workout','トレーニングを開始')}</Button>}</div>
++            </div>{remainingPlans.length>0&&<nav className="today-plan-list">{remainingPlans.map(item=><button key={item.entry.id} onClick={()=>active?ctx.goto('/plans?view=schedule&date='+date):void start(item)}>{item.sourcePlan?.data.name||item.plan.data.name}<Icon name="arrow" size={16}/></button>)}</nav>}
+         </section>}</OverviewBlock>
+         {core.map(m=><OverviewBlock key={m.key} blockId={m.key} title={m.label} width={3}><section className="today-health"><div className="today-health-values"><a data-overview-metric={m.key} href={'#'+m.route}>
+             <span className="today-metric-label"><Icon name={m.key==='rhr'?'heart':'body'} size={17}/>{m.label}</span><strong>{m.value}<small>{m.unit}</small></strong>
+diff --git a/apps/web/src/components/OverviewBlocks.tsx b/apps/web/src/components/OverviewBlocks.tsx
+--- a/apps/web/src/components/OverviewBlocks.tsx
++++ b/apps/web/src/components/OverviewBlocks.tsx
+@@ -26,11 +26,11 @@
+     if(a<0||b<0||a===b)return items;
+     const next=items.slice(),[item]=next.splice(a,1);next.splice(b,0,item);return next;
+ }
+-export function OverviewBlocks({ctx,children,heading,settings,hero,dayLogFirst=false}:{ctx:UIContext;dayLogFirst?:boolean;children:React.ReactNode;heading:(action:React.ReactNode)=>React.ReactNode;settings?:React.ReactNode;hero?:React.ReactNode}){
+-    const blocks=React.Children.toArray(children).filter((child):child is React.ReactElement<BlockProps>=>React.isValidElement<BlockProps>(child)&&typeof child.props.blockId==='string');
+-    // Keep the day's recorded objects close to the completed workout. Saved custom order still wins.
+-    if(dayLogFirst){const order=['workout','timeline','hrv','rhr','energy','strength','hrv-trend','quick','recovery','sleep'];blocks.sort((a,b)=>{const x=order.indexOf(a.props.blockId),y=order.indexOf(b.props.blockId);return (x<0?order.length:x)-(y<0?order.length:y);});}
+-    const byId=new Map(blocks.map(b=>[b.props.blockId,b])),defaults=blocks.map(b=>({id:b.props.blockId,width:b.props.width}));
++export function OverviewBlocks({ctx,children,heading,settings,hero,dayLogFirst=false,composition}:{ctx:UIContext;dayLogFirst?:boolean;composition?:'workbench'|'journal';children:React.ReactNode;heading:(action:React.ReactNode)=>React.ReactNode;settings?:React.ReactNode;hero?:React.ReactNode}){
++    const blocks=React.Children.toArray(children).filter((child):child is React.ReactElement<BlockProps>=>React.isValidElement<BlockProps>(child)&&typeof child.props.blockId==='string');
++    // Keep the day's recorded objects close to the completed workout. Saved custom order still wins.
++    if(dayLogFirst){const order=['workout','timeline','hrv','rhr','energy','strength','hrv-trend','quick','recovery','sleep'];blocks.sort((a,b)=>{const x=order.indexOf(a.props.blockId),y=order.indexOf(b.props.blockId);return (x<0?order.length:x)-(y<0?order.length:y);});}
++    const byId=new Map(blocks.map(b=>[b.props.blockId,b])),defaults=blocks.map(b=>({id:b.props.blockId,width:composition==='workbench'&&b.props.blockId==='workout'?12 as Width:b.props.width}));
+     const preference=latestPreference(ctx.rows.filter(r=>r.userId===ctx.user.id),'overview_layout');
+     const [draft,setDraft]=React.useState<Entry[]|null>(null),[busy,setBusy]=React.useState(false),[error,setError]=React.useState('');
+     const drag=React.useRef<string|null>(null),prefId=React.useRef(id()),latest=React.useRef(ctx);latest.current=ctx;
+diff --git a/apps/web/src/components/AthleteProgress.tsx b/apps/web/src/components/AthleteProgress.tsx
+--- a/apps/web/src/components/AthleteProgress.tsx
++++ b/apps/web/src/components/AthleteProgress.tsx
+@@ -57,10 +57,10 @@
+     return <section className="overview-strength" data-exercise-progress>
+         <div className="section-heading"><h2>{copy('動作進展', 'Exercise progress')}</h2><Button kind="text small" onClick={() => ctx.goto('/insights?view=exercises')}>{copy('查看全部', 'View all')} →</Button></div>
+         <div className="overview-lifts overview-exercise-progress">{items.map(({ exercise, latest, metric, previous }) => <button key={exercise.exerciseId} onClick={() => ctx.goto(exerciseAnalysisUrl(exercise.exerciseId, { from, to, period: '183' }))}>
+-            <span>{exerciseName(exercise.name)}</span><strong>{number(strengthMetricValue(metric, latest.metrics[metric])!, 1)}<small>{strengthMetricUnit(metric)}</small></strong>
+-            <small>{strengthMetricLabel(metric)}</small>
+-            {previous != null && <small>{copy('前次', 'Previous')} {formatStrengthMetric(metric, previous)}</small>}
+-            <time dateTime={latest.date}>{latest.date.slice(5)}</time>
++            <span className="progress-exercise">{exerciseName(exercise.name)}</span><strong className="progress-value">{number(strengthMetricValue(metric, latest.metrics[metric])!, 1)}<small>{strengthMetricUnit(metric)}</small></strong>
++            <span className="progress-context"><small>{strengthMetricLabel(metric)}</small>
++            {previous != null && <small>{copy('前次', 'Previous')} {formatStrengthMetric(metric, previous)}</small>}
++            <time dateTime={latest.date}>{latest.date.slice(5)}</time></span>
+         </button>)}</div>
+     </section>;
+ }
+diff --git a/apps/web/src/App.tsx b/apps/web/src/App.tsx
+--- a/apps/web/src/App.tsx
++++ b/apps/web/src/App.tsx
+@@ -69,7 +69,8 @@
+ const mobileNav = recordingNav.slice(0, 4).map(([url, icon, label]) => [url, icon, url === '/nutrition' ? '飲食' : label]);
+ const mobilePaths = new Set(mobileNav.map(([url]) => url));
+ const activeRoute = (path: string, url: string) => {
+-    const current = path.split('?')[0];
++    const current = path.split('?')[0] || '/overview';
++    if (url === '/overview' && current === '/') return true;
+     if(url==='/settings/galaxy-watch') return current==='/settings/galaxy-watch';
+     if(url==='/settings/data' && current==='/settings/galaxy-watch') return false;
+     const root = url.startsWith('/body') ? '/body' : url.startsWith('/settings') ? '/settings' : url;
+diff --git a/apps/web/src/main.tsx b/apps/web/src/main.tsx
+--- a/apps/web/src/main.tsx
++++ b/apps/web/src/main.tsx
+@@ -6,6 +6,7 @@
+ import './components/TrainingComposition.css';
+ import { initializeAppearance } from './lib/appearance.ts';
+ import './components/AppearanceSettings.css';
++import './components/AtlasVisual.css';
+ initializeAppearance();
+ ReactDOM.render(<App />, document.getElementById('root'));
+ if ('serviceWorker' in navigator) {
+diff --git a/apps/web/src/components/AtlasVisual.css b/apps/web/src/components/AtlasVisual.css
+new file mode 100644
+--- /dev/null
++++ b/apps/web/src/components/AtlasVisual.css
+@@ -0,0 +1,139 @@
++
++/* Training Atlas: real session content, stable controls, inherited appearance roles. */
++@media (min-width:761px) {
++  .app-shell { --sidebar-width:clamp(12rem,13.6em,23vw); }
++  .app-shell .sidebar { padding:1.25rem .875rem .75rem; }
++  .app-shell .sidebar nav { gap:.625rem; margin-block-start:1.5rem; }
++  .app-shell .sidebar nav a { min-block-size:2.875rem; padding:.625rem .75rem; border-radius:.625rem; font-weight:500; }
++  .app-shell .sidebar nav a.active { background:var(--raised); color:var(--ink); box-shadow:inset 3px 0 0 var(--accent); }
++  .app-shell .sidebar nav a.active svg { color:var(--accent); }
++  .app-shell .brand { padding-inline:.625rem; gap:.625rem; }
++  .app-shell .brand strong { font-weight:650; line-height:1.3; }
++  .app-shell .main-content { padding-block-start:1.75rem; }
++}
++.app-shell .main-content .today-overview.atlas-today { max-inline-size:76rem; }
++.app-shell .main-content .today-overview.atlas-today:not(.is-first-day) .today-heading { margin-block-end:1.25rem; min-block-size:3rem; }
++.app-shell .main-content .today-overview.atlas-today:not(.is-first-day) .today-heading-identity { flex-direction:row; align-items:baseline; gap:.875rem; }
++.app-shell .main-content .today-overview.atlas-today:not(.is-first-day) .today-heading h1 { font-size:1.5rem; line-height:1.25; letter-spacing:-.025em; font-weight:650; }
++.app-shell .main-content .today-overview.atlas-today .today-heading-actions { gap:.25rem; }
++.app-shell .main-content .today-overview.atlas-today .today-heading-actions>.btn { color:var(--muted); }
++.app-shell .main-content .today-overview.atlas-today .today-heading-actions>.btn:hover { color:var(--accent); }
++.app-shell .main-content .today-overview.atlas-today .overview-block-grid { column-gap:1.5rem; }
++.app-shell .main-content .today-overview.atlas-today .today-workout { block-size:auto; min-block-size:0; padding:1.25rem 1.5rem; border-radius:1rem; border:1px solid var(--line); background:var(--surface); color:var(--ink); --workout-ink:var(--ink); --workout-muted:var(--muted); --workout-line:var(--line); }
++.app-shell .main-content .today-overview.atlas-today .today-workout-heading { gap:.5rem; min-inline-size:0; min-block-size:2.75rem; }
++.app-shell .main-content .today-overview.atlas-today .today-workout-heading>a { min-block-size:2.75rem; }
++.app-shell .main-content .today-overview.atlas-today .today-workout-heading>a:hover { background:var(--raised); }
++.app-shell .main-content .today-overview.atlas-today .today-workout-status.active::before { background:var(--accent); }
++.app-shell .main-content .today-overview.atlas-today .today-workout-content { min-inline-size:0; }
++.app-shell .main-content .today-overview.atlas-today .today-workout-content>h2,
++.app-shell .main-content .today-overview.atlas-today .today-workout-content .today-workout-name h2 { margin:0; font-size:clamp(1.5rem,2.5cqi,2.25rem); line-height:1.2; letter-spacing:-.03em; font-weight:650; color:var(--ink); text-wrap:pretty; }
++.app-shell .main-content .today-overview.atlas-today .today-workout-content>.today-workout-name { margin:0; }
++.app-shell .main-content .today-overview.atlas-today .today-workout-content>.today-workout-name summary { padding:0; align-items:start; }
++.app-shell .main-content .today-overview.atlas-today .today-workout-content>.today-workout-name[open] summary { margin:0; }
++.app-shell .main-content .today-overview.atlas-today .today-workout-content .today-workout-advice { margin:.625rem 0 0; }
++.app-shell .main-content .today-overview.atlas-today .today-workout-content .today-workout-advice>a { min-block-size:2rem; font-size:.8125rem; font-weight:450; color:var(--muted); }
++.app-shell .main-content .today-overview.atlas-today .today-workout-content .today-workout-advice p { margin:0; font-size:.8125rem; }
++.app-shell .main-content .today-overview.atlas-today .today-workout-operation { min-inline-size:0; display:flex; flex-direction:column; gap:.625rem; }
++.app-shell .main-content .today-overview.atlas-today .today-workout-measures { display:flex; flex-wrap:wrap; align-items:center; gap:0 .875rem; min-inline-size:0; }
++.app-shell .main-content .today-overview.atlas-today .today-workout-progress { flex:1 1 7em; display:flex; gap:.625rem; margin:0; min-inline-size:0; font-size:.8125rem; line-height:1.5; }
++.app-shell .main-content .today-overview.atlas-today .today-workout-progress>span:first-child { white-space:normal; flex:0 1 auto; }
++.app-shell .main-content .today-overview.atlas-today .today-set-progress { min-inline-size:2rem; block-size:4px; align-self:center; }
++.app-shell .main-content .today-overview.atlas-today .today-set-progress>i { background:var(--line); }
++.app-shell .main-content .today-overview.atlas-today .today-set-progress>i.is-complete { background:var(--accent); }
++.app-shell .main-content .today-overview.atlas-today .today-recorded-sets { flex:0 1 auto; min-inline-size:0; order:initial; }
++.app-shell .main-content .today-overview.atlas-today .today-recorded-sets[open] { flex-basis:100%; }
++.app-shell .main-content .today-overview.atlas-today .today-recorded-sets>summary { min-block-size:2.75rem; padding:.375rem 0; font-size:.8125rem; line-height:1.5; white-space:normal; }
++.app-shell .main-content .today-overview.atlas-today .today-recorded-sets .today-workout-preview { margin:0; }
++.app-shell .main-content .today-overview.atlas-today .today-workout-preview li { gap:.25rem .625rem; border-color:var(--line); }
++.app-shell .main-content .today-overview.atlas-today .today-workout-actions { margin:0; order:initial; gap:.5rem; align-self:stretch; }
++.app-shell .main-content .today-overview.atlas-today .today-workout-actions>.btn.primary { min-block-size:2.875rem; padding:.6875rem 1rem; border-radius:.625rem; font-size:.875rem; line-height:1.4; white-space:normal; background:var(--accent); color:var(--on-accent); border-color:transparent; }
++.app-shell .main-content .today-overview.atlas-today .today-workout-actions>.btn.primary:hover { background:var(--accent-hover); }
++.app-shell .main-content .today-overview.atlas-today .today-workout-actions>.btn.text { color:var(--ink); white-space:normal; }
++.app-shell .main-content .today-overview.atlas-today .today-workout:focus-visible,.app-shell .main-content .today-overview.atlas-today .today-workout :focus-visible { outline-color:var(--accent); }
++.app-shell .main-content .today-overview.atlas-today .today-plan-list { min-inline-size:0; margin:0; }
++.app-shell .main-content .today-overview.atlas-today .today-plan-list button { padding-block:.5rem; color:var(--ink); }
++.app-shell .main-content .today-overview.atlas-today .section-heading,
++.app-shell .main-content .today-overview.atlas-today .today-timeline>header { margin:0 0 .5rem; min-block-size:2.75rem; align-items:center; gap:.5rem 1rem; }
++.app-shell .main-content .today-overview.atlas-today .section-heading h2,
++.app-shell .main-content .today-overview.atlas-today .today-timeline h2 { margin:0; font-size:1rem; line-height:1.45; font-weight:650; letter-spacing:-.015em; }
++.app-shell .main-content .today-overview.atlas-today .section-heading>.btn { margin:0; padding:.5rem 0 .5rem .5rem; font-size:.8125rem; font-weight:500; white-space:normal; text-align:start; }
++.app-shell .main-content .today-overview.atlas-today .today-timeline { padding:0; }
++.app-shell .main-content .today-overview.atlas-today .today-timeline>header>a { min-block-size:2.75rem; }
++.app-shell .main-content .today-overview.atlas-today .today-timeline>header>.btn { background:transparent; border:1px solid var(--line); border-radius:.625rem; }
++.app-shell .main-content .today-overview.atlas-today .today-timeline>a { min-block-size:3.5rem; padding-block:.75rem; gap:.625rem; border-color:var(--line); }
++.app-shell .main-content .today-overview.atlas-today .today-timeline strong { font-size:.875rem; font-weight:500; line-height:1.5; overflow-wrap:break-word; }
++.app-shell .main-content .today-overview.atlas-today .today-timeline time { font-size:.75rem; }
++.app-shell .main-content .today-overview.atlas-today .today-strength { padding:0; border:0; }
++.app-shell .main-content .today-overview.atlas-today .overview-exercise-progress { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5em),1fr)); gap:0; }
++.app-shell .main-content .today-overview.atlas-today .overview-exercise-progress>button { min-inline-size:0; max-inline-size:100%; padding:.75rem 1rem; gap:.5rem; background:transparent; border:0; border-inline-start:1px solid var(--line); border-radius:0; text-align:start; overflow-wrap:normal; }
++.app-shell .main-content .today-overview.atlas-today .overview-exercise-progress>button:first-child { border-inline-start:0; padding-inline-start:0; }
++.app-shell .main-content .today-overview.atlas-today .overview-exercise-progress>button:last-child { padding-inline-end:0; }
++.app-shell .main-content .today-overview.atlas-today .overview-exercise-progress .progress-exercise { font-size:.875rem; line-height:1.45; color:var(--ink); font-weight:500; white-space:normal; }
++.app-shell .main-content .today-overview.atlas-today .overview-exercise-progress .progress-value { font-size:2rem; line-height:1.1; font-weight:600; letter-spacing:-.04em; white-space:normal; }
++.app-shell .main-content .today-overview.atlas-today .overview-exercise-progress .progress-value small { display:inline-block; font-size:.8125rem; letter-spacing:0; margin-inline-start:.25rem; }
++.app-shell .main-content .today-overview.atlas-today .overview-exercise-progress .progress-context { display:flex; flex-wrap:wrap; align-items:baseline; gap:.125rem .5rem; margin:0; color:var(--muted); font-size:.75rem; line-height:1.5; white-space:normal; }
++.app-shell .main-content .today-overview.atlas-today .overview-exercise-progress .progress-context small { font-size:inherit; line-height:inherit; }
++.app-shell .main-content .today-overview.atlas-today .overview-exercise-progress .progress-context time { font-size:inherit; margin:0; }
++.app-shell .main-content .today-overview.atlas-today .overview-layout-block>.overview-activity { padding:1rem 1.25rem; border:1px solid var(--line); border-radius:1rem; background:var(--surface); }
++.app-shell .main-content .today-overview.atlas-today .overview-training-total { font-size:.8125rem; margin-block-start:.25rem; }
++.app-shell .main-content .today-overview.atlas-today .overview-training-total strong { font-size:1rem; }
++.app-shell .main-content .today-overview.atlas-today .overview-activity .mini-chart { margin:.25rem 0 0; }
++.app-shell .main-content .today-overview.atlas-today .overview-activity .chart-readout { border-radius:.5rem; }
++.app-shell .main-content .today-overview.atlas-today .overview-layout-block>.overview-recent { padding:0; border:0; background:transparent; }
++.app-shell .main-content .today-overview.atlas-today .overview-session { grid-template-columns:3rem minmax(0,1fr) auto 1rem; min-block-size:4rem; padding:.75rem 0; gap:.75rem; border-radius:0; }
++.app-shell .main-content .today-overview.atlas-today .overview-session strong { font-size:.875rem; line-height:1.5; font-weight:500; overflow-wrap:break-word; }
++.app-shell .main-content .today-overview.atlas-today .overview-session time,.app-shell .main-content .today-overview.atlas-today .overview-session>span { font-size:.75rem; }
++.app-shell .main-content .today-overview.atlas-today .overview-block-grid.is-editing .overview-layout-block[data-overview-block=workout] { --overview-tool-top:1.25rem; --overview-tool-right:1.5rem; }
++@container workspace (max-width:52rem) {
++  .app-shell .main-content .today-overview.atlas-today .today-workout { padding:1rem; }
++  .app-shell .main-content .today-overview.atlas-today .overview-layout-block>.overview-activity { padding:.875rem 1rem; }
++  .app-shell .main-content .today-overview.atlas-today .today-workout-content>h2,.app-shell .main-content .today-overview.atlas-today .today-workout-content .today-workout-name h2 { font-size:1.5rem; }
++  .app-shell .main-content .today-overview.atlas-today .overview-session { grid-template-columns:2.75rem minmax(0,1fr) auto 1rem; gap:.5rem; }
++}
++@media(max-width:760px) {
++  .app-shell .main-content .today-overview.atlas-today:not(.is-first-day) .today-heading { margin-block-end:.75rem; }
++  .app-shell .main-content .today-overview.atlas-today:not(.is-first-day) .today-heading-identity { flex-direction:column; align-items:start; gap:.125rem; }
++  .app-shell .main-content .today-overview.atlas-today:not(.is-first-day) .today-heading h1 { font-size:1.375rem; }
++  .app-shell .main-content .today-overview.atlas-today .overview-block-grid { column-gap:1rem; }
++  .app-shell .main-content .today-overview.atlas-today .today-workout { padding:.75rem 1rem 1rem; border-radius:.875rem; }
++  .app-shell .main-content .today-overview.atlas-today .today-workout-content>h2,.app-shell .main-content .today-overview.atlas-today .today-workout-content .today-workout-name h2 { font-size:1.5rem; line-height:1.25; }
++  .app-shell .main-content .today-overview.atlas-today .today-workout-content .today-workout-advice { margin-block-start:.375rem; }
++  .app-shell .main-content .today-overview.atlas-today .today-workout-operation { gap:.375rem; }
++  .app-shell .main-content .today-overview.atlas-today .overview-exercise-progress { grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr)); }
++  .app-shell .main-content .today-overview.atlas-today .overview-exercise-progress>button { padding:.75rem; }
++  .app-shell .main-content .today-overview.atlas-today .overview-exercise-progress .progress-value { font-size:1.75rem; }
++  .app-shell .main-content .today-overview.atlas-today .overview-session { grid-template-columns:2.75rem minmax(0,1fr) 1rem; }
++  .app-shell .main-content .today-overview.atlas-today .overview-session>time { grid-column:1; grid-row:1/3; align-self:start; padding-block-start:.1rem; }
++  .app-shell .main-content .today-overview.atlas-today .overview-session>strong { grid-column:2; grid-row:1; }
++  .app-shell .main-content .today-overview.atlas-today .overview-session>span { grid-column:2; grid-row:2; }
++  .app-shell .main-content .today-overview.atlas-today .overview-session>svg { grid-column:3; grid-row:1/3; }
++  .app-shell .mobile-nav a.active,.app-shell .mobile-more.active { background:var(--accent-bg); color:var(--accent); }
++}
++
++/* A — the active session is a horizontal working surface. */
++.app-shell .main-content .today-overview.atlas-today .today-workout { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(16em,1fr); gap:.25rem 2.5rem; border-inline-start:3px solid var(--accent); }
++.app-shell .main-content .today-overview.atlas-today .today-workout-heading { grid-column:1/-1; }
++.app-shell .main-content .today-overview.atlas-today .today-workout-content { grid-column:1; align-self:center; padding-block:.25rem; }
++.app-shell .main-content .today-overview.atlas-today .today-workout-operation { grid-column:2; align-self:center; }
++.app-shell .main-content .today-overview.atlas-today .today-plan-list { grid-column:1/-1; }
++.app-shell .main-content .today-overview.atlas-today .today-workout.is-recorded { display:grid; }
++.app-shell .main-content .today-overview.atlas-today .today-workout.is-recorded .today-workout-heading { grid-column:1/-1; }
++.app-shell .main-content .today-overview.atlas-today .today-workout.is-recorded .today-workout-actions { align-self:stretch; }
++.app-shell .main-content .today-overview.atlas-today .overview-exercise-progress>button { display:flex; flex-direction:column; align-items:start; }
++.app-shell .main-content .today-overview.atlas-today .overview-exercise-progress .progress-context { margin-block-start:auto; }
++@container workspace (max-width:52rem) {
++  .app-shell .main-content .today-overview.atlas-today .today-workout,.app-shell .main-content .today-overview.atlas-today .today-workout.is-recorded { display:flex; flex-direction:column; gap:.375rem; }
++  .app-shell .main-content .today-overview.atlas-today .today-workout-content,.app-shell .main-content .today-overview.atlas-today .today-workout-operation { align-self:stretch; padding:0; }
++  .app-shell .main-content .today-overview.atlas-today .today-workout-operation { margin-block-start:.25rem; }
++}
++
++.app-shell .main-content .today-overview.atlas-today .overview-layout-block[data-overview-block=workout] { container:atlas-workout / inline-size; }
++.app-shell .main-content .today-overview.atlas-today .today-workout-content>h2,.app-shell .main-content .today-overview.atlas-today .today-workout-content .today-workout-name h2 { font-size:2rem; }
++@container atlas-workout (max-width:40em) {
++  .app-shell .main-content .today-overview.atlas-today .today-workout,.app-shell .main-content .today-overview.atlas-today .today-workout.is-recorded { display:flex; flex-direction:column; gap:.375rem; }
++  .app-shell .main-content .today-overview.atlas-today .today-workout-content,.app-shell .main-content .today-overview.atlas-today .today-workout-operation { align-self:stretch; padding:0; }
++  .app-shell .main-content .today-overview.atlas-today .today-workout-content>h2,.app-shell .main-content .today-overview.atlas-today .today-workout-content .today-workout-name h2 { font-size:1.5rem; }
++}
++.app-shell .workout-editor .compact-session-top h1 { font-size:1.625rem; line-height:1.35; letter-spacing:-.025em; }
++.app-shell .routine-block .routine-set-table input { border-color:var(--line); }
++@media(max-width:760px) { .app-shell .workout-editor .compact-session-top h1 { font-size:1.25rem; } }
