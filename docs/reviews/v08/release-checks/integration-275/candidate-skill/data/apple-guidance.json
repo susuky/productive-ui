@@ -1,0 +1,676 @@
+{
+  "reviewed_at": "2026-12-05T20:22:49.520394+00:00",
+  "scope": "Focused self-authored lookup/review index for iPhone, iPad and Mac; actions are prompts for observed review, not automatic conformance findings.",
+  "entries": [
+    {
+      "id": "search-fields",
+      "title": "Search field placement and scope",
+      "platforms": [
+        "ios",
+        "ipados",
+        "macos"
+      ],
+      "framework": "design",
+      "topics": [
+        "navigation",
+        "input"
+      ],
+      "keywords": [
+        "search",
+        "searching",
+        "scope",
+        "sidebar",
+        "toolbar",
+        "compact",
+        "discovery",
+        "ipad",
+        "搜尋",
+        "範圍",
+        "側欄"
+      ],
+      "applies_when": "Use for deciding where search belongs. On iPad/Mac, distinguish cross-column search from filtering the sidebar; on iPhone, inspect the current platform-specific placement options.",
+      "review_actions": [
+        "Identify the collection searched and show that scope in the existing search control.",
+        "Resize an iPad window from multiple columns to compact; keep search associated with its content.",
+        "Enter a discovery area with only a software keyboard connected; check whether automatic focus covers the content."
+      ],
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/search-fields",
+      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/search-fields.md",
+      "verified_at": "2026-12-05T20:22:47.267741+00:00",
+      "source_availability": []
+    },
+    {
+      "id": "swiftui-search",
+      "title": "SwiftUI searchable placement",
+      "platforms": [
+        "ios",
+        "ipados",
+        "macos"
+      ],
+      "framework": "swiftui",
+      "topics": [
+        "navigation",
+        "input"
+      ],
+      "keywords": [
+        "search",
+        "searchable",
+        "navigationstack",
+        "navigationsplitview",
+        "placement",
+        "binding",
+        "搜尋",
+        "搜尋欄"
+      ],
+      "applies_when": "Use when a SwiftUI view adds searchable to a navigation container or column. Actual placement follows the modifier's position, configuration and target runtime.",
+      "review_actions": [
+        "Inspect which view owns searchable and its query binding.",
+        "Search the intended collection, select a result and navigate back without losing the intended query.",
+        "Compare actual regular/compact placement with the current HIG search-fields page on the supported OS."
+      ],
+      "source_url": "https://developer.apple.com/documentation/swiftui/adding-a-search-interface-to-your-app",
+      "reading_url": "https://developer.apple.com/documentation/swiftui/adding-a-search-interface-to-your-app.md",
+      "verified_at": "2026-12-05T20:22:46.965508+00:00",
+      "source_availability": []
+    },
+    {
+      "id": "uikit-search",
+      "title": "UIKit search controller",
+      "platforms": [
+        "ios",
+        "ipados"
+      ],
+      "framework": "uikit",
+      "topics": [
+        "navigation",
+        "input"
+      ],
+      "keywords": [
+        "search",
+        "uisearchcontroller",
+        "searchbar",
+        "results",
+        "搜尋",
+        "搜尋結果"
+      ],
+      "applies_when": "Use when a UIKit app presents search and manages a separate results controller or updates.",
+      "review_actions": [
+        "Trace the search controller and results updater used by the existing navigation hierarchy.",
+        "Type, clear, cancel and reopen search; verify the results and query state follow the chosen scope.",
+        "Inspect presentation and keyboard behavior on the actual supported iPhone/iPad size."
+      ],
+      "source_url": "https://developer.apple.com/documentation/uikit/uisearchcontroller",
+      "reading_url": "https://developer.apple.com/documentation/uikit/uisearchcontroller.md",
+      "verified_at": "2026-12-05T20:22:46.961292+00:00",
+      "source_availability": [
+        "iOS: 8.0.0 -",
+        "iPadOS: 8.0.0 -",
+        "macCatalyst: 13.1.0 -",
+        "tvOS: -",
+        "visionOS: 1.0.0 -"
+      ]
+    },
+    {
+      "id": "sidebars",
+      "title": "Sidebar navigation",
+      "platforms": [
+        "ios",
+        "ipados",
+        "macos"
+      ],
+      "framework": "design",
+      "topics": [
+        "navigation"
+      ],
+      "keywords": [
+        "sidebar",
+        "navigation",
+        "hierarchy",
+        "selection",
+        "compact",
+        "側欄",
+        "導覽",
+        "階層"
+      ],
+      "applies_when": "Use for top-level destinations or collections when the available window can support a sidebar.",
+      "review_actions": [
+        "Expand a real hierarchy and verify its disclosure labels remain concise.",
+        "Hide/show the sidebar using the platform's existing controls and check the selected detail remains clear.",
+        "Narrow the window and verify navigation still has a usable route to the same content."
+      ],
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/sidebars",
+      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/sidebars.md",
+      "verified_at": "2026-12-05T20:22:46.968440+00:00",
+      "source_availability": []
+    },
+    {
+      "id": "navigation-split-view",
+      "title": "SwiftUI NavigationSplitView",
+      "platforms": [
+        "ios",
+        "ipados",
+        "macos"
+      ],
+      "framework": "swiftui",
+      "topics": [
+        "navigation"
+      ],
+      "keywords": [
+        "navigation",
+        "navigationsplitview",
+        "sidebar",
+        "columns",
+        "selection",
+        "compact",
+        "導覽",
+        "欄",
+        "選取"
+      ],
+      "applies_when": "Use for SwiftUI two- or three-column navigation whose presentation adapts to available space.",
+      "review_actions": [
+        "Inspect selection identity and the sidebar/content/detail structure.",
+        "Select an actual record, collapse to compact, navigate back and expand again.",
+        "Verify column visibility and the selected destination on the supported OS, including larger text."
+      ],
+      "source_url": "https://developer.apple.com/documentation/swiftui/navigationsplitview",
+      "reading_url": "https://developer.apple.com/documentation/swiftui/navigationsplitview.md",
+      "verified_at": "2026-12-05T20:22:47.516541+00:00",
+      "source_availability": [
+        "iOS: 16.0.0 -",
+        "iPadOS: 16.0.0 -",
+        "macCatalyst: 16.0.0 -",
+        "macOS: 13.0.0 -",
+        "tvOS: 16.0.0 -",
+        "visionOS: 1.0.0 -",
+        "watchOS: 9.0.0 -"
+      ]
+    },
+    {
+      "id": "windows",
+      "title": "Window behavior and system controls",
+      "platforms": [
+        "ipados",
+        "macos"
+      ],
+      "framework": "design",
+      "topics": [
+        "windows",
+        "system"
+      ],
+      "keywords": [
+        "window",
+        "windows",
+        "resize",
+        "main",
+        "key",
+        "inactive",
+        "toolbar",
+        "macos",
+        "視窗",
+        "縮放",
+        "主視窗"
+      ],
+      "applies_when": "Use for iPad/Mac windows, their standard controls and multitasking. Opening another window should serve a concrete task or preserve context.",
+      "review_actions": [
+        "Resize and move windows while checking essential content and standard controls remain usable.",
+        "On iPad, show window controls and inspect leading toolbar overlap.",
+        "On Mac, switch main/key/inactive windows and verify input goes to the intended window."
+      ],
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/windows",
+      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/windows.md",
+      "verified_at": "2026-12-05T20:22:47.547483+00:00",
+      "source_availability": []
+    },
+    {
+      "id": "window-group",
+      "title": "SwiftUI WindowGroup",
+      "platforms": [
+        "ipados",
+        "macos"
+      ],
+      "framework": "swiftui",
+      "topics": [
+        "windows",
+        "system"
+      ],
+      "keywords": [
+        "window",
+        "windows",
+        "windowgroup",
+        "scene",
+        "openwindow",
+        "state",
+        "視窗",
+        "多視窗"
+      ],
+      "applies_when": "Use for multiple SwiftUI windows with the same structure. Document-based windows have a separate DocumentGroup route in the source.",
+      "review_actions": [
+        "Open two windows through the actual command and edit independent state in each.",
+        "Verify values used to identify/open a window select the intended content.",
+        "On iPad, inspect multiple-scene support in the existing target configuration before testing multiple windows."
+      ],
+      "source_url": "https://developer.apple.com/documentation/swiftui/windowgroup",
+      "reading_url": "https://developer.apple.com/documentation/swiftui/windowgroup.md",
+      "verified_at": "2026-12-05T20:22:47.541764+00:00",
+      "source_availability": [
+        "iOS: 14.0.0 -",
+        "iPadOS: 14.0.0 -",
+        "macCatalyst: 14.0.0 -",
+        "macOS: 11.0.0 -",
+        "tvOS: 14.0.0 -",
+        "visionOS: 1.0.0 -",
+        "watchOS: 7.0.0 -"
+      ]
+    },
+    {
+      "id": "nswindow",
+      "title": "AppKit NSWindow",
+      "platforms": [
+        "macos"
+      ],
+      "framework": "appkit",
+      "topics": [
+        "windows"
+      ],
+      "keywords": [
+        "window",
+        "windows",
+        "nswindow",
+        "frame",
+        "key",
+        "main",
+        "restore",
+        "restoration",
+        "macos",
+        "視窗",
+        "恢復"
+      ],
+      "applies_when": "Use for AppKit window frame, focus and restoration behavior; inspect the existing NSWindow configuration.",
+      "review_actions": [
+        "Resize, minimize and reactivate the actual window; check frame/content behavior.",
+        "Switch the key window and verify typing and commands target it.",
+        "If frame autosave or restoration is configured, relaunch and compare the intended window placement."
+      ],
+      "source_url": "https://developer.apple.com/documentation/appkit/nswindow",
+      "reading_url": "https://developer.apple.com/documentation/appkit/nswindow.md",
+      "verified_at": "2026-12-05T20:22:48.206246+00:00",
+      "source_availability": [
+        "macOS: -"
+      ]
+    },
+    {
+      "id": "appkit-restoration",
+      "title": "AppKit state and multiple-window restoration",
+      "platforms": [
+        "macos"
+      ],
+      "framework": "appkit",
+      "topics": [
+        "windows",
+        "system"
+      ],
+      "keywords": [
+        "restore",
+        "restoration",
+        "relaunch",
+        "window",
+        "windows",
+        "selection",
+        "editor",
+        "macos",
+        "恢復",
+        "重啟",
+        "多視窗"
+      ],
+      "applies_when": "Use when an AppKit app restores selection, editor state, tabs or multiple windows between launches.",
+      "review_actions": [
+        "Record two windows with distinct selected content and editor state.",
+        "Close/relaunch using the app's normal lifecycle and compare the restored windows.",
+        "Check the restoration implementation against the official sample and record which state is intentionally preserved."
+      ],
+      "source_url": "https://developer.apple.com/documentation/appkit/restoring-your-app-s-state-with-appkit",
+      "reading_url": "https://developer.apple.com/documentation/appkit/restoring-your-app-s-state-with-appkit.md",
+      "verified_at": "2026-12-05T20:22:48.092144+00:00",
+      "source_availability": [
+        "macOS: 12.5.0 -",
+        "Xcode: 14.2.0 -"
+      ]
+    },
+    {
+      "id": "virtual-keyboards",
+      "title": "Software keyboard and input semantics",
+      "platforms": [
+        "ios",
+        "ipados"
+      ],
+      "framework": "design",
+      "topics": [
+        "input"
+      ],
+      "keywords": [
+        "keyboard",
+        "software",
+        "virtual",
+        "input",
+        "editor",
+        "numeric",
+        "email",
+        "鍵盤",
+        "軟體鍵盤",
+        "輸入"
+      ],
+      "applies_when": "Use for text or data entry with the on-screen keyboard; choose input semantics that match the content being edited.",
+      "review_actions": [
+        "Enter realistic multilingual text and the actual field's numeric/email values.",
+        "Open and dismiss the software keyboard while retaining a usable editing route.",
+        "Inspect return/action keys and input semantics rather than substituting a keyboard shortcut for a visible action."
+      ],
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/virtual-keyboards",
+      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/virtual-keyboards.md",
+      "verified_at": "2026-12-05T20:22:48.295841+00:00",
+      "source_availability": []
+    },
+    {
+      "id": "keyboard-layout-guide",
+      "title": "UIKit UIKeyboardLayoutGuide",
+      "platforms": [
+        "ios",
+        "ipados"
+      ],
+      "framework": "uikit",
+      "topics": [
+        "input"
+      ],
+      "keywords": [
+        "keyboard",
+        "keyboardlayoutguide",
+        "floating",
+        "undocked",
+        "safearea",
+        "editor",
+        "鍵盤",
+        "浮動",
+        "遮擋"
+      ],
+      "applies_when": "Use for UIKit constraints that respond to keyboard presentation, dismissal or movement. Check the API availability in the current source and target SDK.",
+      "review_actions": [
+        "Inspect the constraints using keyboardLayoutGuide in the actual editing container.",
+        "Type to the last visible line with the keyboard present; check insertion point and the completion action.",
+        "On iPad, inspect followsUndockedKeyboard and test the supported floating/docked keyboard states."
+      ],
+      "source_url": "https://developer.apple.com/documentation/uikit/uikeyboardlayoutguide",
+      "reading_url": "https://developer.apple.com/documentation/uikit/uikeyboardlayoutguide.md",
+      "verified_at": "2026-12-05T20:22:48.121202+00:00",
+      "source_availability": [
+        "iOS: 15.0.0 -",
+        "iPadOS: 15.0.0 -",
+        "macCatalyst: 15.0.0 -",
+        "visionOS: 1.0.0 -"
+      ]
+    },
+    {
+      "id": "physical-keyboards",
+      "title": "Physical keyboard commands and access",
+      "platforms": [
+        "ios",
+        "ipados",
+        "macos"
+      ],
+      "framework": "design",
+      "topics": [
+        "input",
+        "system"
+      ],
+      "keywords": [
+        "keyboard",
+        "hardware",
+        "shortcut",
+        "command",
+        "focus",
+        "full keyboard access",
+        "快捷鍵",
+        "實體鍵盤",
+        "焦點"
+      ],
+      "applies_when": "Use when a hardware keyboard is connected. Full Keyboard Access and the platform's text/navigation behavior have distinct roles.",
+      "review_actions": [
+        "Enable Full Keyboard Access and operate the main workflow using the keyboard.",
+        "Exercise standard editing and window shortcuts without changing their expected meanings.",
+        "On iPad, inspect focus in text views and sidebars and the actual system access route for other controls."
+      ],
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/keyboards",
+      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/keyboards.md",
+      "verified_at": "2026-12-05T20:22:48.529840+00:00",
+      "source_availability": []
+    },
+    {
+      "id": "typography",
+      "title": "Dynamic Type layout and largest text",
+      "platforms": [
+        "ios",
+        "ipados"
+      ],
+      "framework": "design",
+      "topics": [
+        "input",
+        "system"
+      ],
+      "keywords": [
+        "typography",
+        "dynamic",
+        "type",
+        "text",
+        "largest",
+        "maximum",
+        "accessibility",
+        "multiline",
+        "字級",
+        "最大字級",
+        "大字",
+        "文字"
+      ],
+      "applies_when": "Use when supporting system text sizes on iPhone/iPad, including the largest accessibility sizes.",
+      "review_actions": [
+        "Turn on Larger Accessibility Text Sizes and replay the real reading/editing workflow at the largest setting.",
+        "Inspect complete useful text, meaningful icons and action reachability after wrapping.",
+        "Change crowded horizontal arrangements or column counts while keeping the information hierarchy clear."
+      ],
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/typography.md",
+      "verified_at": "2026-12-05T20:22:48.698645+00:00",
+      "source_availability": []
+    },
+    {
+      "id": "dynamic-type-size",
+      "title": "SwiftUI DynamicTypeSize",
+      "platforms": [
+        "ios",
+        "ipados"
+      ],
+      "framework": "swiftui",
+      "topics": [
+        "input",
+        "system"
+      ],
+      "keywords": [
+        "dynamic",
+        "type",
+        "text",
+        "largest",
+        "maximum",
+        "accessibility5",
+        "dynamictypesize",
+        "字級",
+        "最大字級"
+      ],
+      "applies_when": "Use when SwiftUI layout reacts to the environment's Dynamic Type size or accessibility category.",
+      "review_actions": [
+        "Inspect the existing dynamicTypeSize environment use and any supported-range restriction.",
+        "Replay the same content at standard and accessibility5 sizes.",
+        "Observe the actual layout transition and retained controls instead of relying on a preview's label."
+      ],
+      "source_url": "https://developer.apple.com/documentation/swiftui/dynamictypesize",
+      "reading_url": "https://developer.apple.com/documentation/swiftui/dynamictypesize.md",
+      "verified_at": "2026-12-05T20:22:48.772185+00:00",
+      "source_availability": [
+        "iOS: 15.0.0 -",
+        "iPadOS: 15.0.0 -",
+        "macCatalyst: 15.0.0 -",
+        "macOS: 12.0.0 -",
+        "tvOS: 15.0.0 -",
+        "visionOS: 1.0.0 -",
+        "watchOS: 8.0.0 -"
+      ]
+    },
+    {
+      "id": "uikit-font-scaling",
+      "title": "UIKit automatic Dynamic Type updates",
+      "platforms": [
+        "ios",
+        "ipados"
+      ],
+      "framework": "uikit",
+      "topics": [
+        "input",
+        "system"
+      ],
+      "keywords": [
+        "dynamic",
+        "type",
+        "text",
+        "largest",
+        "maximum",
+        "font",
+        "preferredfont",
+        "adjustsfontforcontentsizecategory",
+        "字級",
+        "最大字級"
+      ],
+      "applies_when": "Use for UIKit labels and text controls that follow Dynamic Type text styles and live size changes.",
+      "review_actions": [
+        "Inspect text-style font selection and automatic content-size adjustment in the actual controls.",
+        "Change the system text size while the screen is open, then reopen it.",
+        "At the largest accessibility size, type a complete paragraph with the software keyboard present and inspect wrapping/action reachability."
+      ],
+      "source_url": "https://developer.apple.com/documentation/uikit/scaling-fonts-automatically",
+      "reading_url": "https://developer.apple.com/documentation/uikit/scaling-fonts-automatically.md",
+      "verified_at": "2026-12-05T20:22:48.871090+00:00",
+      "source_availability": []
+    },
+    {
+      "id": "font-metrics",
+      "title": "UIKit UIFontMetrics for custom fonts",
+      "platforms": [
+        "ios",
+        "ipados"
+      ],
+      "framework": "uikit",
+      "topics": [
+        "input"
+      ],
+      "keywords": [
+        "font",
+        "custom",
+        "uifontmetrics",
+        "dynamic",
+        "type",
+        "scale",
+        "字型",
+        "自訂字型"
+      ],
+      "applies_when": "Use when a UIKit app retains a custom font and needs it to scale for its intended text role.",
+      "review_actions": [
+        "Identify the custom font's text style and the UIFontMetrics scaling path.",
+        "Inspect any maximumPointSize limit against the actual supported accessibility sizes.",
+        "Compare the real custom-font control at normal and largest text settings."
+      ],
+      "source_url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
+      "reading_url": "https://developer.apple.com/documentation/uikit/uifontmetrics.md",
+      "verified_at": "2026-12-05T20:22:49.102721+00:00",
+      "source_availability": [
+        "iOS: 11.0.0 -",
+        "iPadOS: 11.0.0 -",
+        "macCatalyst: 13.1.0 -",
+        "tvOS: 11.0.0 -",
+        "visionOS: 1.0.0 -",
+        "watchOS: 4.0.0 -"
+      ]
+    },
+    {
+      "id": "file-management",
+      "title": "System document and file experience",
+      "platforms": [
+        "ios",
+        "ipados",
+        "macos"
+      ],
+      "framework": "design",
+      "topics": [
+        "system",
+        "windows"
+      ],
+      "keywords": [
+        "file",
+        "document",
+        "documents",
+        "save",
+        "open",
+        "close",
+        "autosave",
+        "finder",
+        "files",
+        "檔案",
+        "文件",
+        "儲存"
+      ],
+      "applies_when": "Use when the app creates, opens or edits files people also manage in Finder or Files.",
+      "review_actions": [
+        "Create/open a real document through the existing platform commands.",
+        "Edit, switch apps and close/reopen; verify the app's actual preservation behavior.",
+        "Use the standard file interaction where it serves the task and verify the destination file can be opened again."
+      ],
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/file-management",
+      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/file-management.md",
+      "verified_at": "2026-12-05T20:22:49.254657+00:00",
+      "source_availability": []
+    },
+    {
+      "id": "nsdocument",
+      "title": "AppKit NSDocument lifecycle",
+      "platforms": [
+        "macos"
+      ],
+      "framework": "appkit",
+      "topics": [
+        "system",
+        "windows"
+      ],
+      "keywords": [
+        "document",
+        "documents",
+        "nsdocument",
+        "save",
+        "autosave",
+        "close",
+        "undo",
+        "restoration",
+        "檔案",
+        "文件",
+        "儲存",
+        "復原"
+      ],
+      "applies_when": "Use for an AppKit document-based app whose document object manages editing, saving and window lifecycle.",
+      "review_actions": [
+        "Inspect the current document class and its save/change-count behavior.",
+        "Make an edit, Undo/Redo it, save and reopen the actual document.",
+        "Close a changed document through the app's normal workflow and verify its established preservation or cancellation behavior."
+      ],
+      "source_url": "https://developer.apple.com/documentation/appkit/nsdocument",
+      "reading_url": "https://developer.apple.com/documentation/appkit/nsdocument.md",
+      "verified_at": "2026-12-05T20:22:49.519770+00:00",
+      "source_availability": [
+        "macOS: -"
+      ]
+    }
+  ]
+}

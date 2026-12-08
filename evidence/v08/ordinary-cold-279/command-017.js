@@ -1,0 +1,1 @@
+await p.getByLabel('Workspace menu',{exact:true}).click();const fc=p.waitForEvent('filechooser');await p.locator('#import').click();await(await fc).setFiles(path.join(root,'docs/reviews/v08/ordinary-refinement-277/reviewer-inputs/morrow-workspace.json'));return await snap('morrow-import-preview');

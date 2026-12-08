@@ -1,0 +1,1 @@
+await p.locator('#confirm-simple').click();await capture('borrowed-imported-1440');const first=await snap('borrowed-imported-1440');await p.locator('summary').filter({hasText:'資料'}).click();const baseline=await grab(()=>p.locator('#export').click(),'borrowed-imported-native.json');return {first,baseline};

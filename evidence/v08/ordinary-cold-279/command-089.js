@@ -1,0 +1,1 @@
+global.servers={};return {ownedServerReferencesClearedAfterConfirmedExit:true};

@@ -1,0 +1,131 @@
+{
+  "source": "https://raw.githubusercontent.com/ChromeDevTools/devtools-protocol/master/json/browser_protocol.json",
+  "observedAt": "2026-12-08T10:12:00.936348+00:00",
+  "commands": [
+    {
+      "name": "emulateNetworkConditions",
+      "description": "Activates emulation of network conditions. This command is deprecated in favor of the emulateNetworkConditionsByRule\nand overrideNetworkState commands, which can be used together to the same effect.",
+      "deprecated": true,
+      "parameters": [
+        {
+          "name": "offline",
+          "description": "True to emulate internet disconnection.",
+          "type": "boolean"
+        },
+        {
+          "name": "latency",
+          "description": "Minimum latency from request sent to response headers received (ms).",
+          "type": "number"
+        },
+        {
+          "name": "downloadThroughput",
+          "description": "Maximal aggregated download throughput (bytes/sec). -1 disables download throttling.",
+          "type": "number"
+        },
+        {
+          "name": "uploadThroughput",
+          "description": "Maximal aggregated upload throughput (bytes/sec).  -1 disables upload throttling.",
+          "type": "number"
+        },
+        {
+          "name": "connectionType",
+          "description": "Connection type if known.",
+          "optional": true,
+          "$ref": "ConnectionType"
+        },
+        {
+          "name": "packetLoss",
+          "description": "WebRTC packet loss (percent, 0-100). 0 disables packet loss emulation, 100 drops all the packets.",
+          "experimental": true,
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "packetQueueLength",
+          "description": "WebRTC packet queue length (packet). 0 removes any queue length limitations.",
+          "experimental": true,
+          "optional": true,
+          "type": "integer"
+        },
+        {
+          "name": "packetReordering",
+          "description": "WebRTC packetReordering feature.",
+          "experimental": true,
+          "optional": true,
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "emulateNetworkConditionsByRule",
+      "description": "Activates emulation of network conditions for individual requests using URL match patterns. Unlike the deprecated\nNetwork.emulateNetworkConditions this method does not affect `navigator` state. Use Network.overrideNetworkState to\nexplicitly modify `navigator` behavior.",
+      "experimental": true,
+      "parameters": [
+        {
+          "name": "offline",
+          "description": "True to emulate internet disconnection. Deprecated, use the offline property in matchedNetworkConditions\nor emulateOfflineServiceWorker instead.",
+          "deprecated": true,
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "emulateOfflineServiceWorker",
+          "description": "True to emulate offline service worker.",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "matchedNetworkConditions",
+          "description": "Configure conditions for matching requests. If multiple entries match a request, the first entry wins.  Global\nconditions can be configured by leaving the urlPattern for the conditions empty. These global conditions are\nalso applied for throttling of p2p connections.",
+          "type": "array",
+          "items": {
+            "$ref": "NetworkConditions"
+          }
+        }
+      ],
+      "returns": [
+        {
+          "name": "ruleIds",
+          "description": "An id for each entry in matchedNetworkConditions. The id will be included in the requestWillBeSentExtraInfo for\nrequests affected by a rule.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    {
+      "name": "overrideNetworkState",
+      "description": "Override the state of navigator.onLine and navigator.connection.",
+      "experimental": true,
+      "parameters": [
+        {
+          "name": "offline",
+          "description": "True to emulate internet disconnection.",
+          "type": "boolean"
+        },
+        {
+          "name": "latency",
+          "description": "Minimum latency from request sent to response headers received (ms).",
+          "type": "number"
+        },
+        {
+          "name": "downloadThroughput",
+          "description": "Maximal aggregated download throughput (bytes/sec). -1 disables download throttling.",
+          "type": "number"
+        },
+        {
+          "name": "uploadThroughput",
+          "description": "Maximal aggregated upload throughput (bytes/sec).  -1 disables upload throttling.",
+          "type": "number"
+        },
+        {
+          "name": "connectionType",
+          "description": "Connection type if known.",
+          "optional": true,
+          "$ref": "ConnectionType"
+        }
+      ]
+    }
+  ]
+}

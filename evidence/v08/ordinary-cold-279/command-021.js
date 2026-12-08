@@ -1,0 +1,1 @@
+await p.getByRole('button',{name:'Close job details',exact:true}).click();await p.locator('summary').filter({hasText:'Price breakdown'}).click();const quote=await snap('morrow-price-breakdown');await p.locator('#open-art').click();await capture('morrow-original-open');return {quote,art:await snap('morrow-original-open')};

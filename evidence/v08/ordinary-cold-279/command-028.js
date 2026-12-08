@@ -1,0 +1,1 @@
+await p.getByLabel('移轉詢問追蹤',{exact:true}).click();const fc=p.waitForEvent('filechooser');await p.locator('#studio-import').click();await(await fc).setFiles(path.join(root,'docs/reviews/v08/ordinary-refinement-277/reviewer-inputs/manri-tracking.json'));return await snap('manri-import-preview');

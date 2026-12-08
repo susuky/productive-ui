@@ -1,0 +1,1 @@
+p=freshPages.stillwork;const stillwork=await snap('stillwork-fresh-before-next');p=freshPages.borrowed;await p.locator('#new-tool').click();const borrowed=await snap('borrowed-fresh-new-tool');p=freshPages.morrow;await p.locator('#new').click();const morrow=await snap('morrow-fresh-new-job');return {stillwork,borrowed,morrow};

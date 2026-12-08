@@ -1,0 +1,1 @@
+p=await s.context.newPage();pages.bookshop=p;await p.setViewportSize({width:1440,height:1000});await p.goto('http://127.0.0.1:25661/studies/plain-brief-bookshop/refinement-18/');await capture('bookshop-first-1440');return await snap('bookshop-first-1440');

@@ -227,6 +227,8 @@ def preview(system):
                      for role, meaning in intent["states"].items())
     payload = json.dumps({"records": intent["examples"], "states": intent["states"], "copy": copy},
                          ensure_ascii=False).replace("<", "\\u003c")
+    from pathlib import Path
+    motion_source = (Path(__file__).resolve().parents[1] / "assets" / "production.mjs").read_text(encoding="utf-8").replace("</script", "<" + chr(92) + "/script")
     return """<!doctype html>
 <html lang="{language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{name} — {preview_label}</title><link rel="stylesheet" href="brand.css"></head>
@@ -264,7 +266,7 @@ def preview(system):
 </dialog>
 <script type="application/json" id="preview-data">{payload}</script>
 <script type="module">
-import {{ animateArrival }} from './production.mjs';
+{motion_source}
 const {{ records, states, copy }} = JSON.parse(document.getElementById('preview-data').textContent);
 const byId = id => document.getElementById(id);
 const rowButtons = [...document.querySelectorAll('[data-record]')];
@@ -345,7 +347,7 @@ byId('sample-field').addEventListener('input', () => {{
 }});
 renderSelection();
 </script></body></html>
-""".format(language=esc(intent["language"]), name=esc(intent["name"]),
+""".format(motion_source=motion_source, language=esc(intent["language"]), name=esc(intent["name"]),
            density=esc(intent["density"]), layout=esc(intent["layout"]), object=esc(intent["object"]),
            count=len(rows), rows="".join(rows), detail_hidden="" if rows else "hidden",
            empty="" if rows else '<p class="pui-empty">' + esc(copy["empty"]) + '</p>',

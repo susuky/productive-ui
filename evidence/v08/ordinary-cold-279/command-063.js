@@ -1,0 +1,14 @@
+global.urls={stillwork:'http://127.0.0.1:25660/demo/?scene=inbox&mode=after',borrowed:'http://127.0.0.1:25660/studies/borrowed-workshop/candidate-v2/',morrow:'http://127.0.0.1:25661/studies/morrow-press/',manri:'http://127.0.0.1:25661/studies/plain-brief-photography/#studio',frame:'http://127.0.0.1:25661/studies/frame-studio/',bookshop:'http://127.0.0.1:25661/studies/plain-brief-bookshop/refinement-18/'};
+global.exportCurrent=async function(name,suffix,slot='main'){
+ let result;
+ if(name==='stillwork'){await p.getByText('Transfer',{exact:true}).filter({visible:true}).click();result=await grab(()=>p.getByRole('button',{name:'Export workspace',exact:true}).click(),name+'-'+suffix+'.json',slot);await p.getByText('Transfer',{exact:true}).filter({visible:true}).click();}
+ if(name==='borrowed'){await p.locator('summary').filter({hasText:'資料'}).click();result=await grab(()=>p.locator('#export').click(),name+'-'+suffix+'.json',slot);await p.locator('summary').filter({hasText:'資料'}).click();}
+ if(name==='morrow'){await p.getByLabel('Workspace menu',{exact:true}).click();result=await grab(()=>p.locator('#export').click(),name+'-'+suffix+'.json',slot);await p.getByLabel('Workspace menu',{exact:true}).click();}
+ if(name==='manri'){await p.getByLabel('移轉詢問追蹤',{exact:true}).click();result=await grab(()=>p.locator('#studio-export').click(),name+'-'+suffix+'.json',slot);await p.getByLabel('移轉詢問追蹤',{exact:true}).click();}
+ if(name==='frame'){await p.locator('#data-open').click();result=await grab(()=>p.locator('#export-workspace').click(),name+'-'+suffix+'.json',slot);await p.getByRole('button',{name:'關閉資料與設定',exact:true}).click();}
+ if(name==='bookshop'){await p.getByRole('button',{name:'資料與移轉',exact:true}).click();result=await grab(()=>p.getByRole('button',{name:'匯出全部資料',exact:true}).click(),name+'-'+suffix+'.json',slot);await p.getByRole('button',{name:'完成',exact:true}).click();}
+ return {file:result.file,bytes:result.bytes,event:{state:result.event.state,filePath:result.event.filePath}};
+};
+const old={chrome:s.child.pid,servers:Object.fromEntries(Object.entries(servers).map(([k,v])=>[k,v.pid]))};
+const closed=await closeBrowser('main');await stopServer(276);await stopServer(277);const stopped=Object.fromEntries(Object.entries(servers).map(([k,v])=>[k,{pid:v.pid,exit:v.exitCode,signal:v.signalCode}]));
+delete servers[276];delete servers[277];await startServer(276);await startServer(277);const reopened=await startBrowser('main','main');global.pages={};const result={old,closed,stopped,reopened,servers:Object.fromEntries(Object.entries(servers).map(([k,v])=>[k,v.pid]))};fs.writeFileSync(path.join(ev,'cold-runtime.json'),JSON.stringify(result,null,2));return result;

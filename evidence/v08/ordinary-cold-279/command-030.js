@@ -1,0 +1,1 @@
+const pending=await p.locator('#followup-notes').inputValue();await p.getByRole('button',{name:'查看原始參考圖：brand-hands.jpg',exact:true}).click();await capture('manri-original-open');return {pending,ui:await snap('manri-original-open')};

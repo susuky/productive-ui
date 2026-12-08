@@ -32,14 +32,29 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 | 產品 | 可以實際操作什麼 | 查看改進過程 |
 |---|---|---|
-| [留白 Frame Studio](https://susuky.github.io/productive-ui/studies/frame-studio/) | 放入自己的作品、選裱框材料、比較價格，保存完整報價。 | [原始需求與首次交付](docs/reviews/v08/novice-builder-201/README.md) · [後續改進](docs/reviews/v08/ordinary-polish-267/HANDOFF.md) |
-| [慢日 MANRI](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) | 帶著原始參考圖準備詢問，並在攝影師工作區安排後續聯絡。 | [原始需求與兩個視覺方向](docs/reviews/v08/brand-first-40/README.md) · [最新改動](docs/reviews/v08/ordinary-polish-267/HANDOFF.md) |
+| [留白 Frame Studio](https://susuky.github.io/productive-ui/studies/frame-studio/) | 放入自己的作品、選裱框材料、比較價格，保存完整報價。 | [原始需求與首次交付](docs/reviews/v08/novice-builder-201/README.md) · [後續改進](docs/reviews/v08/ordinary-refinement-277/HANDOFF.md) |
+| [慢日 MANRI](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) | 帶著原始參考圖準備詢問，並在攝影師工作區安排後續聯絡。 | [原始需求與兩個視覺方向](docs/reviews/v08/brand-first-40/README.md) · [最新改動](docs/reviews/v08/ordinary-refinement-277/HANDOFF.md) |
 | [頁邊書店](https://susuky.github.io/productive-ui/studies/plain-brief-bookshop/refinement-18/) | 找一本書、預約到店取書，再接著完成第二筆預約。 | [取書日期、完整資料與手機前後對比](docs/reviews/v08/bookshop-date-233/HANDOFF.md) |
-| [Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | 在對話與完整文件間接續工作，保存或移轉整個工作區。 | [最新操作改善](docs/reviews/v08/ordinary-polish-267/HANDOFF.md) |
-| [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/) | 使用自己的原稿，選印刷細節，在手機上準備完整生產報價。 | [最新前後對比](docs/reviews/v08/ordinary-refinement-265/HANDOFF.md) |
-| [借物所](https://susuky.github.io/productive-ui/studies/borrowed-workshop/candidate-v2/) | 借還社區工具、直接更正借用人與預約，接續草稿並完整還原。 | [普通需求與封存評估](docs/reviews/v08/sole-skill-cold-240/PRODUCT-SCORE.md) · [原生前後對比](https://susuky.github.io/productive-ui/reviews/v08/ordinary-polish-267/comparison.html) |
+| [Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | 在對話與完整文件間接續工作，保存或移轉整個工作區。 | [最新操作改善](docs/reviews/v08/ordinary-refinement-276/HANDOFF.md) |
+| [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/) | 使用自己的原稿，選印刷細節，在手機上準備完整生產報價。 | [最新前後對比](docs/reviews/v08/ordinary-refinement-277/HANDOFF.md) |
+| [借物所](https://susuky.github.io/productive-ui/studies/borrowed-workshop/candidate-v2/) | 借還社區工具、直接更正借用人與預約，接續草稿並完整還原。 | [普通需求與封存評估](docs/reviews/v08/sole-skill-cold-240/PRODUCT-SCORE.md) · [原生前後對比](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-276/comparison.html) |
 
-[最新原生前後對比](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-246/)：五個作品的 18 組桌面與手機畫面，含文件大綱、書籍詳情、攝影詢問與製作工作區；refinement246 的 37 組實測已完成，前輪封存評分仍標示其確切受評版本。
+[六個工作產品276／277](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-277/) 新增 **29組原生對照**：[Stillwork與借物所276](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-276/comparison.html) 支援直接編輯排版文件、直接讀到當次完整借用備註；[其餘四產品277](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-277/) 保留放大後的完整案件身份、一次Tab即可儲存追蹤、完整原檔名，以及直接修改預留資料。完整工作、原圖、冷啟動／離線、原生移轉與真正下一筆保存均保留證據。
+
+[可讀材料283](https://susuky.github.io/productive-ui/reviews/v08/skill-refinement-283/) 新增 **六組對照**，使用獨立評審原始完整長文字。320px兩個正文欄由69／78px擴到255px，沒有刪減文字；直接開啟預覽檔案也能原生選取與編輯。
+
+[來源檢查與出版272](https://susuky.github.io/productive-ui/reviews/v08/capability-refinement-272/)：四組原生對照，實際執行持續維護的Impeccable來源檢查、hook協定，以及Diagram Design MCP檢查／繪製／匯出。完整維修備註保留；修復原生溢出後，圖中十二個標籤皆完整容納。Skill只在任務需要時載入這兩條路徑。
+
+[真正收到新版介面](https://susuky.github.io/productive-ui/reviews/v08/release-checks/integration-275/cache-upgrade/)：三個既有瀏覽器更新失敗與修正。頁邊、慢日與Morrow的新Service Worker曾把HTTP快取中的舊程式放進新快取；修正後會取得當前程式，完整工作也通過更新與離線返回。
+
+<details>
+<summary>較早原生改進與原始證據</summary>
+
+[Atlas 與 Kanso262](https://susuky.github.io/productive-ui/reviews/v08/actual-refinement-262/) 新增 **18 組原生對照**：桌面並排訓練、直接找到原始附件、可區分的同名長標題搜尋結果，以及完整匯入數量。Atlas 的 91 筆紀錄與三份原檔、Kanso 的 12 篇筆記與十份原檔，加上未完成輸入及其附件，均完成原生移轉與後續編輯。
+
+[五產品267對照](https://susuky.github.io/productive-ui/reviews/v08/ordinary-polish-267/comparison.html) 新增 **20 組原生對照**。頁邊第一排書架提前 58px，每本書各自保留未完成編輯；Stillwork、慢日、Frame 與借物所精修既有工作畫面。完整長文與原圖均保留。這 38 組有各自的來源，原有 503 組目錄也繼續保留。
+
+[246原生前後對比](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-246/)：五個作品的 18 組桌面與手機畫面，含文件大綱、書籍詳情、攝影詢問與製作工作區；refinement246 的 37 組實測已完成，前輪封存評分仍標示其確切受評版本。
 
 [完整作品集](https://susuky.github.io/productive-ui/work/)另有影展、志工排班、專案發布工具、圖片編輯器與日用產品改造。
 
@@ -49,9 +64,7 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 [報名台259](https://susuky.github.io/productive-ui/reviews/v08/skill-refinement-259/)：六組工作清單與編輯對比。[Morrow265](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-265/)：六組原稿與手機標題對比。[工作台268](https://susuky.github.io/productive-ui/reviews/v08/skill-refinement-268/)：九組日常更正、完成紀錄與返回工作對比。
 
-[Atlas 與 Kanso262](https://susuky.github.io/productive-ui/reviews/v08/actual-refinement-262/) 新增 **18 組原生對照**：桌面並排訓練、直接找到原始附件、可區分的同名長標題搜尋結果，以及完整匯入數量。Atlas 的 91 筆紀錄與三份原檔、Kanso 的 12 篇筆記與十份原檔，加上未完成輸入及其附件，均完成原生移轉與後續編輯。
-
-[五產品267對照](https://susuky.github.io/productive-ui/reviews/v08/ordinary-polish-267/comparison.html) 新增 **20 組原生對照**。頁邊第一排書架提前 58px，每本書各自保留未完成編輯；Stillwork、慢日、Frame 與借物所精修既有工作畫面。完整長文與原圖均保留。這 38 組有各自的來源，原有 503 組目錄也繼續保留。
+</details>
 
 ## 從實際使用中自主改進
 
@@ -69,7 +82,52 @@ Skill 依需求載入視覺方向、字體、色彩、版面、互動、動態�
 
 ## 獨立審查
 
-最新封存審查操作八個明確版本，使用完整原生資料、原始附件、關閉重開、離線與全新還原。八個產品均通過日常使用；六個通過各自評審預先訂定的世界級標準。
+全新279先封存標準，再操作276／277的完整資料。Stillwork、借物所與頁邊通過該評審的世界級門檻；Frame在儲存中按報價會無聲失效，依事前規則封頂5.9／10。慢日的新增詢問需繞經移轉選單，日常採用為No。下表保留各份報告的原評分尺度。
+
+| 確切受評版本 | 分數 | 願意日用 | 世界級判定 |
+|---|---:|---|---|
+| Training Atlas262 · cold264 | 89/100 | Yes | No |
+| Kanso262 · cold264 | 95/100 | Yes | Yes |
+| Stillwork276 · cold279 | 9.2/10 | Yes | Yes |
+| 頁邊277 · cold279 | 9.3/10 | Yes | Yes |
+| MANRI277 · cold279 | 8.9/10 | No | No |
+| Frame277 · cold279 | 5.9/10 | No | No |
+| 借物所276 · cold279 | 9.2/10 | Yes | Yes |
+| Morrow277 · cold279 | 9.1/10 | Yes · internal production | No |
+
+[六產品279原始判定](docs/reviews/v08/ordinary-cold-279/VERDICT.md) · [事前標準](docs/reviews/v08/ordinary-cold-279/RUBRIC.md) · [Atlas／Kanso264](docs/reviews/v08/actual-cold-264/PRODUCT-VERDICT.md)。
+
+六個產品的完整關閉、離線先開啟、全新環境匯入與真正新增工作都完成，原有紀錄、草稿、原圖與歷史均保留。Morrow尚缺面向客人的報價輸出；初期操作失敗及稍後成功結果均保留在同一份判定。
+
+<details>
+<summary>較早264／271判斷及其確切受評版本</summary>
+
+全新264與271評審先封存各自標準，再操作八個明確產品版本。八個均獲得日常採用，四個通過各自的世界級門檻；完整分數與扣分都公開保留，後續修改另行接受評審。
+
+| 確切受評版本 | 分數 | 願意日用 | 世界級判定 |
+|---|---:|---|---|
+| Training Atlas262 · cold264 | 89/100 | Yes | No |
+| Kanso262 · cold264 | 95/100 | Yes | Yes |
+| Stillwork267 · cold271 | 90/100 | Yes | No |
+| 頁邊267 · cold271 | 95/100 | Yes | Yes |
+| MANRI267 · cold271 | 93/100 | Yes | Yes |
+| Frame267 · cold271 | 96/100 | Yes | Yes |
+| 借物所267 · cold271 | 91/100 | Yes | No |
+| Morrow265 · cold271 | 94/100 | Yes | No |
+
+[Atlas／Kanso264完整判定](docs/reviews/v08/actual-cold-264/PRODUCT-VERDICT.md) · [六產品271完整判定](docs/reviews/v08/ordinary-cold-271/PRODUCT-VERDICT.md)。
+
+Atlas264指出修改中的計畫組數被記為完成，以及未送出的61kg輸入在全新移轉後回到60kg。271指出Stillwork的Markdown模式切換成本、慢日從備註到儲存需要19次向前Tab、借物所當次備註藏在歷史，以及Morrow在200%文字時隱藏案件標題。完整原始資料、媒體與初期操作／下載失敗均保留在報告中。
+
+</details>
+
+
+另一位全新建置者只用凍結Skill272完成修鞋工作台，自評89/100。額外評審先在未讀Skill及前人發現的情況下，操作同一個未修改產品：88/100、日用Yes、世界級No；再讀九個官方來源，判定凍結Skill275為86/100、主要採用Yes、唯一採用No。普通編輯／撤回與客人承諾的問題均保留；283修復其另行觀察到的材料閱讀寬度與直接開檔失敗。[新手270](docs/reviews/v08/novice-cold-270/product-verdict.md) · [獨立產品274](docs/reviews/v08/novice-cold-274/product-verdict.md) · [Skill275與九個官方來源](docs/reviews/v08/novice-cold-274/skill-adoption-review.md)。279對獨立276／277的封存結果已列在上表。
+
+<details>
+<summary>較早258／260判斷及其確切受評版本</summary>
+
+較早258／260審查操作八個明確版本，使用完整原生資料、原始附件、關閉重開、離線與全新還原。八個產品均通過日常使用；六個通過各自評審預先訂定的世界級標準。
 
 | 確切受評版本 | 分數 | 願意日用 | 世界級判定 |
 |---|---:|---|---|
@@ -82,7 +140,9 @@ Skill 依需求載入視覺方向、字體、色彩、版面、互動、動態�
 | Frame246 · cold260 | 97/100 | Yes | Yes |
 | 借物所256 · cold260 | 96/100 | Yes | Yes |
 
-**頁邊267後續發現：** 舊246版本在儲存另一本書時會清掉未完成的新書草稿。267改為每本書各自保留草稿；原始草稿、兩份同時未完成的編輯、全新環境還原、後續儲存與各自取消，均通過原生操作。cold260原分數繼續附在當時的來源版本。[原始失敗、修正及完整證據](docs/reviews/v08/ordinary-polish-267/HANDOFF.md)。262/267正在接受新的264/271獨立評審，目前未替新版指派分數。
+</details>
+
+**頁邊267後續發現：** 舊246版本在儲存另一本書時會清掉未完成的新書草稿。267改為每本書各自保留草稿；原始草稿、兩份同時未完成的編輯、全新環境還原、後續儲存與各自取消，均通過原生操作。cold260原分數繼續附在當時的來源版本。[原始失敗、修正及完整證據](docs/reviews/v08/ordinary-polish-267/HANDOFF.md)。全新264／271已針對明確262／267／265輸入封存上表分數。
 
 
 [六產品 cold260](docs/reviews/v08/ordinary-cold-260/product-review.md) · [Atlas 與 Kanso cold258](docs/reviews/v08/actual-cold-258/REVIEW.md)

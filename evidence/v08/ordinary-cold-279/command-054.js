@@ -1,0 +1,1 @@
+await p.getByRole('button',{name:'關閉',exact:true}).click();await p.getByRole('button',{name:'編輯《台南巷口筆記》',exact:true}).click();return await snap('bookshop-existing-edit-with-pending');

@@ -1,0 +1,1 @@
+await p.getByRole('button',{name:'資料與移轉',exact:true}).click();return await snap('bookshop-transfer');

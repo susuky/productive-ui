@@ -251,7 +251,7 @@ function filteredReservations(){
 function reservationRow(r){
  const note=r.notes?'<p class="note-preview">'+esc(r.notes)+'</p>':"";
  const action=r.status==="pending"?'<button class="row-collect" data-action="quick-collect" data-id="'+esc(r.id)+'" aria-label="將 '+esc(r.name)+' 的 '+esc(r.code)+' 記為已取書">已取書</button>':"";
- return '<tr data-reservation="'+esc(r.id)+'"><td><div class="pickup-day">'+shortDate(r.pickupDate)+'</div><div class="pickup-week">週'+weekdays[new Date(r.pickupDate+"T12:00:00").getDay()]+'</div></td><td><button class="customer-button" data-action="record" data-id="'+esc(r.id)+'">'+esc(r.name)+'</button><div class="record-code">'+esc(r.code)+'</div></td><td><div class="reservation-books">'+r.items.map(i=>'<span>'+esc(i.title)+(i.qty>1?' × '+i.qty:"")+'</span>').join("")+'</div><p class="record-meta">'+r.items.reduce((n,i)=>n+i.qty,0)+' 本 · '+money(recordTotal(r))+(recordDrafts[r.id]?' · 有未儲存修改':"")+'</p>'+note+'</td><td><div class="row-actions"><button class="text-button" data-action="record" data-id="'+esc(r.id)+'" aria-label="查看 '+esc(r.code)+' '+esc(r.name)+' 的預留">查看</button>'+action+'</div></td></tr>';
+ return '<tr data-reservation="'+esc(r.id)+'"><td><div class="pickup-day">'+shortDate(r.pickupDate)+'</div><div class="pickup-week">週'+weekdays[new Date(r.pickupDate+"T12:00:00").getDay()]+'</div></td><td><button class="customer-button" data-action="record" data-id="'+esc(r.id)+'">'+esc(r.name)+'</button><div class="record-code">'+esc(r.code)+'</div></td><td><div class="reservation-books">'+r.items.map(i=>'<span>'+esc(i.title)+(i.qty>1?' × '+i.qty:"")+'</span>').join("")+'</div><p class="record-meta">'+r.items.reduce((n,i)=>n+i.qty,0)+' 本 · '+money(recordTotal(r))+(recordDrafts[r.id]?' · 有未儲存修改':"")+'</p>'+note+'</td><td><div class="row-actions"><button class="text-button" data-action="edit-record" data-id="'+esc(r.id)+'" aria-label="修改 '+esc(r.code)+' '+esc(r.name)+' 的預留">修改</button>'+action+'</div></td></tr>';
 }
 function renderReservations(){
  const el=$("#reservationList");if(!el)return;
@@ -364,7 +364,7 @@ async function confirmImport(){
 function manageBooks(){if(modal.open)modal.close();setRoute("books");}
 function renderBookManager(){
  const body='<div class="dialog-body"><div class="book-manager">'+db.books.map(b=>'<div class="manager-row">'+cover(b,{mini:true})+'<div><h3>'+esc(b.title)+'</h3><p>'+esc(b.author)+' · '+money(b.price)+' · '+(!b.visible?"未上架":b.available?"可預留":"暫停預留")+'</p></div><button class="text-button" data-action="edit-book" data-id="'+esc(b.id)+'" aria-label="'+(bookDrafts[b.id]?'接續草稿':'編輯')+'《'+esc(b.title)+'》">'+(bookDrafts[b.id]?'接續草稿':'編輯')+'</button></div>').join("")+'</div></div>';
- $("#main").innerHTML='<section class="catalog-management"><header class="management-heading"><h1>書目</h1><span>'+db.books.length+' 本</span><div><button class="text-button" data-action="data" aria-label="資料與移轉">資料</button><button class="button primary" data-action="edit-book" data-id="">'+(bookDrafts[""]?"接續新書草稿":"新增書目")+'</button></div></header>'+body+'<p id="management-feedback" class="feedback" role="status"></p></section>';
+ $("#main").innerHTML='<section class="catalog-management"><header class="management-heading"><h1>書目</h1><span>'+db.books.length+' 本</span><div><button class="button primary" data-action="edit-book" data-id="">'+(bookDrafts[""]?"接續新書草稿":"新增書目")+'</button></div></header>'+body+'<p id="management-feedback" class="feedback" role="status"></p></section>';
 }
 function readOriginalImage(file) {
  return new Promise((resolve,reject)=>{

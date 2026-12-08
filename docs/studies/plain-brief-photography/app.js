@@ -402,8 +402,8 @@ function readStudio(value){
  return cloneStudio(value);
 }
 function studioMessage(text,error=false){
- const el=$('studio-feedback');if(el.textContent!==text)el.textContent=text;el.classList.toggle('error',error);el.setAttribute('role',error?'alert':'status');
- const save=$('save-followup');if(save)save.disabled=!studio.drafts[studio.selectedId]&&!studioError;
+ const el=$('studio-feedback');if(el.textContent!==text)el.textContent=text;el.hidden=!error&&(!text||text==='追蹤已儲存。');el.classList.toggle('error',error);el.setAttribute('role',error?'alert':'status');
+ const save=$('save-followup');if(save){save.disabled=!studio.drafts[studio.selectedId]&&!studioError;save.textContent=save.disabled?'已儲存':'儲存追蹤';save.setAttribute('aria-label','儲存追蹤');}
 }
 function writeStudio(next){
  try{localStorage.setItem(STUDIO_KEY,JSON.stringify(next));studio=next;studioError=false;return true;}
@@ -427,13 +427,15 @@ function renderStudioList(){
 }
 function renderStudioDetail(){
  const item=studioEntry(),el=$('studio-detail');
+ const feedback=$('studio-feedback'); $('studio-view').append(feedback);
  if(!item){el.innerHTML='<div class="studio-empty"><h2>把每次對話，接著走。</h2><p>匯入客戶寄來的詢問，或把目前草稿收進追蹤。</p><button type="button" class="button secondary" data-studio-action="import">匯入詢問 ↑</button></div>';return;}
  const v=studioValues(item),d=item.inquiry,field=(label,value)=>value?'<div><dt>'+label+'</dt><dd>'+escStudio(value)+'</dd></div>':'';
- el.innerHTML='<header class="studio-detail-heading"><button type="button" class="text-button studio-back" data-studio-action="back" aria-label="回詢問清單">←</button><div><h2>'+escStudio(d.name||'未填姓名')+'</h2><p>'+escStudio(d.contact)+'</p></div><button id="save-followup" type="submit" form="studio-followup" class="button primary"'+(!studio.drafts[item.id]&&!studioError?' disabled':'')+'>儲存追蹤</button></header>'+
- '<form id="studio-followup"><div class="studio-followup-fields"><label>進度<select name="status" id="followup-status">'+Object.entries(studioStatuses).map(([key,name])=>'<option value="'+key+'"'+(key===v.status?' selected':'')+'>'+name+'</option>').join('')+'</select></label><label>下次追蹤<input name="nextDate" id="followup-date" type="date" value="'+escStudio(v.nextDate)+'"></label></div><label class="studio-owner-notes">拍攝安排與追蹤<textarea name="notes" id="followup-notes" rows="3"></textarea></label></form>'+
+ el.innerHTML='<header class="studio-detail-heading"><button type="button" class="text-button studio-back" data-studio-action="back" aria-label="回詢問清單">←</button><div><h2>'+escStudio(d.name||'未填姓名')+'</h2><p>'+escStudio(d.contact)+'</p></div></header>'+
+ '<form id="studio-followup"><div class="studio-followup-fields"><label>進度<select name="status" id="followup-status">'+Object.entries(studioStatuses).map(([key,name])=>'<option value="'+key+'"'+(key===v.status?' selected':'')+'>'+name+'</option>').join('')+'</select></label><label>下次追蹤<input name="nextDate" id="followup-date" type="date" value="'+escStudio(v.nextDate)+'"></label></div><label class="studio-owner-notes">拍攝安排與追蹤<textarea name="notes" id="followup-notes" rows="3"></textarea></label><footer class="studio-save-row"><button id="save-followup" type="submit" form="studio-followup" class="button primary" aria-label="儲存追蹤"'+(!studio.drafts[item.id]&&!studioError?' disabled':'')+'>'+(!studio.drafts[item.id]&&!studioError?'已儲存':'儲存追蹤')+'</button></footer></form>'+
  '<div class="studio-inquiry"><h3>拍攝需求</h3><dl class="studio-inquiry-facts">'+field('方案',services[d.service]?.name||'先一起討論')+field('人數',d.people)+field('時間',[d.date||d.month,timingNames[d.timing]].filter(Boolean).join(' · '))+field('地點',locationNames[d.location])+'</dl><p class="studio-purpose">'+escStudio(d.purpose)+'</p><p class="studio-prose">'+escStudio(d.notes)+'</p><div class="studio-references">'+d.clientReferences.map(file=>'<button type="button" data-studio-media="'+escStudio(file.id)+'" aria-label="查看原始參考圖：'+escStudio(file.name)+'"><img src="'+escStudio(file.dataUrl)+'" alt=""><span>'+escStudio(file.name)+'</span></button>').join('')+d.references.map(id=>{const p=photos.find(photo=>photo.id===id);return p?'<button type="button" data-studio-reference="'+escStudio(id)+'" aria-label="查看參考作品：'+escStudio(p.title)+'"><img src="'+escStudio(photoSource(p))+'" alt=""><span>'+escStudio(p.title)+'</span></button>':'';}).join('')+'</div></div>'+
  '<details class="studio-history"><summary>追蹤歷程 <span>'+item.history.length+'</span></summary><ol>'+[...item.history].reverse().map(h=>'<li><time>'+escStudio(new Date(h.at).toLocaleString('zh-TW',{hour12:false}))+'</time><strong>'+studioStatuses[h.to.status]+' · '+studioDate(h.to.nextDate)+'</strong><p>'+escStudio(h.to.notes)+'</p></li>').join('')+'</ol></details>';
  $('followup-notes').value=v.notes;
+ $('studio-followup').querySelector('.studio-save-row').prepend(feedback);
 }
 function currentDraftCollected(){
  return studio.inquiries.some(({inquiry})=>fields.every(key=>inquiry[key]===draft[key])&&

@@ -1,0 +1,1 @@
+const fc=p.waitForEvent('filechooser');await p.locator('#import-open').click();await(await fc).setFiles(path.join(root,'docs/reviews/v08/ordinary-refinement-277/reviewer-inputs/frame-all.json'));return await snap('frame-import-preview');
