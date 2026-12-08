@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/nvidia/ping/productive-ui/docs/reviews/v08/release-checks/integration-304/check-exact-source.py", line 13, in <module>
+    archive.extractall(W,filter='data')
+  File "/home/nvidia/miniforge3/lib/python3.12/tarfile.py", line 2314, in extractall
+    tarinfo, unfiltered = self._get_extract_tarinfo(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/miniforge3/lib/python3.12/tarfile.py", line 2403, in _get_extract_tarinfo
+    self._handle_fatal_error(e)
+  File "/home/nvidia/miniforge3/lib/python3.12/tarfile.py", line 2401, in _get_extract_tarinfo
+    filtered = filter_function(unfiltered, path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/miniforge3/lib/python3.12/tarfile.py", line 845, in data_filter
+    new_attrs = _get_filtered_attrs(member, dest_path, True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/miniforge3/lib/python3.12/tarfile.py", line 818, in _get_filtered_attrs
+    raise AbsoluteLinkError(member)
+tarfile.AbsoluteLinkError: 'evidence/v08/ordinary-refinement-246/native-run-1/inputs' is a link to an absolute path
