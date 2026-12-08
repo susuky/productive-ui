@@ -46,6 +46,22 @@ Write one short intent from the actual brief. The agent chooses these values; or
 
 Choose `feature` when a representative object or image earns the entry, `split` for a collection and contextual detail, or `stack` for a reading sequence or narrow task. Density follows the working frequency and content. These are composition inputs, not domain templates. Keep the product's own reason in the intent.
 
+Keep complete deciding values in each example's `title`, `meta`, `value` and `state`; the preview selects and edits those exact values together. Add optional `labels` when a combined value needs the product's own field name:
+
+```json
+"labels": {
+  "title": "取書人 · 書名",
+  "meta": "取書日期 · 聯絡資訊",
+  "value": "金額",
+  "state": "取書狀態"
+}
+```
+
+These labels name the existing four fields in the preview editor. Existing intents remain valid and get localized labels from `language` (English, Chinese, Japanese or Korean; English otherwise). Keep phone numbers, dates, units and state meanings in the supplied records; use the actual missing value when a field is unknown. For a course preview, the same four labels could be `課程名稱`, `課程時間 · 人數`, `課程費用` and `課程狀態`.
+
+The generated preview opens on the authored working content: collection/detail for `split`, a single sequence for `stack`, and the selected object leading for `feature`. Task explanation and composition rationale stay in `DESIGN.md`. The header's Components control opens the generic state and validation demonstration. Edit preview applies a change to that page's in-memory copy, selecting another record uses its complete values, and reload restores the original examples. `first_action` remains in the design intent for the agent to connect to the product's actual behavior.
+
+
 The style provides initial material and palette. When the brief or existing brand calls for different values, the intent can override `colors` (six-digit hex background/text/accent/border), `type.display` and `type.body` (font stacks), `type.title_weight`, `radius` (px), and `content_width`/`reading_width`/`detail_width` (rem). Name colors and states by what they mean in the task. A Chinese, Japanese or Korean language code adds appropriate system font fallbacks.
 
 ```sh
@@ -59,7 +75,7 @@ The output combines the same decisions into:
 - `design-system.intent.json` and `DESIGN.md`, recording the task, composition reason and state meanings.
 - `production.css`: scoped, responsive materials for a hero, workspace, collection, record, summary, form, native controls and dialog.
 - `production.mjs`: small arrival/reposition helpers that leave product state and focus with the application.
-- `material-preview.html`: rendered materials using the actual sample content, including selection, error and form states.
+- `material-preview.html`: selectable actual sample records, a contextual preview editor, and component states available from the header.
 - `material.svg`, `brand.css` and `ATTRIBUTION.json`; an optional locally downloaded image when `--asset` is selected.
 
 Omitting `--intent` uses the selected direction's defaults. For a new product, supply the task and content so the system describes the actual work. An empty catalog search calls for a reasoned direction and intent from the brief, then a rendered comparison.

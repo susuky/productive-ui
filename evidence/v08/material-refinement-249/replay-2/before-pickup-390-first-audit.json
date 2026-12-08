@@ -1,0 +1,163 @@
+{
+  "local": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "observed": {
+      "textNodes": 30,
+      "controls": 10
+    },
+    "targets": {
+      "minTextPx": 12,
+      "targetPx": 24
+    },
+    "findings": [],
+    "manual": [
+      {
+        "rule": "painted-background",
+        "selector": "#main > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+        "kind": "text",
+        "text": "預留紀錄"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#main > section:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+        "kind": "text",
+        "text": "雨停取書桌"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#main > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2)",
+        "kind": "text",
+        "text": "找到今天要取書的預留，核對書名、客戶、電話與金額，記為已取並保留紀錄。"
+      }
+    ]
+  },
+  "axe": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ],
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<section class=\"pui-hero pui-material\" data-layout=\"split\">",
+                    "target": [
+                      ".pui-hero"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<p class=\"pui-eyebrow\">預留紀錄</p>",
+            "target": [
+              ".pui-eyebrow"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "28.8pt (38.4px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "3:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<section class=\"pui-hero pui-material\" data-layout=\"split\">",
+                    "target": [
+                      ".pui-hero"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<h1 class=\"pui-display\">雨停取書桌</h1>",
+            "target": [
+              "h1"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "13.0pt (17.28px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<section class=\"pui-hero pui-material\" data-layout=\"split\">",
+                    "target": [
+                      ".pui-hero"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<p class=\"pui-lead\">找到今天要取書的預留，核對書名、客戶、電話與金額，記為已取並保留紀錄。</p>",
+            "target": [
+              ".pui-lead"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+          }
+        ]
+      }
+    ],
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    }
+  }
+}

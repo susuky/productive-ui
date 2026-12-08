@@ -1,0 +1,1 @@
+await page.getByRole('button',{name:'登記借出',exact:true}).click();const s=await snap('loan-form');return {capture:s.capture,aria:s.aria};

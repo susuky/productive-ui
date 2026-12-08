@@ -1,0 +1,185 @@
+--- a/apps/web/src/components/AtlasVisual.css
++++ b/apps/web/src/components/AtlasVisual.css
+@@ -261,3 +261,49 @@
+ }
+ 
+ .app-shell .main-content .workout-editor .set-block-tools .btn {max-inline-size:100%;white-space:normal;}
++
++/* 248: entered sets and their previous reference form a deliberate workbench. */
++.app-shell .main-content .workout-editor .set-block-tools .training-prescription:not([open]) {
++ max-inline-size:25rem;flex-basis:17rem;
++}
++.app-shell .main-content .workout-editor .set-block-tools .training-prescription>summary {
++ white-space:normal;flex-wrap:nowrap;
++}
++.app-shell .main-content .workout-editor .set-block-tools .training-prescription>summary>span {min-inline-size:0;line-height:1.35;}
++.app-shell .main-content .workout-editor .set-block-tools .training-prescription>summary>strong {white-space:nowrap;}
++.app-shell .main-content .workout-editor .session-finish {min-block-size:44px;white-space:nowrap;padding-inline:.875rem;}
++@container training (min-width:54em) {
++ .app-shell .main-content .workout-editor .routine-block:not(.is-recorded-block) {
++  display:grid;grid-template-columns:minmax(0,1.6fr) minmax(15em,1fr);column-gap:2rem;
++ }
++ .app-shell .main-content .workout-editor .routine-block>header {grid-column:1/-1;}
++ .app-shell .main-content .workout-editor .set-entry-body {grid-column:1;grid-row:2;min-inline-size:0;}
++ .app-shell .main-content .workout-editor .previous-history {
++  grid-column:2;grid-row:2;align-self:start;border-inline-start:1px solid var(--line);padding-inline-start:1.5rem;margin:0;
++ }
++ .app-shell .main-content .workout-editor .previous-history summary {padding-block:0;min-block-size:44px;}
++ .app-shell .main-content .workout-editor .previous-history ol {margin-block-start:.5rem;}
++ .app-shell .main-content .workout-editor .previous-history li {padding-block:.375rem;}
++ .app-shell .main-content .workout-editor .routine-set-table[data-shared-columns],
++ .app-shell .main-content .workout-editor .routine-set-table[data-shared-columns] :is(thead,tbody) {display:block;}
++ .app-shell .main-content .workout-editor .routine-set-table[data-shared-columns] tr:not(.set-detail-row) {
++  display:grid;grid-template-columns:44px minmax(0,1.25fr) minmax(0,.9fr) minmax(0,.85fr) 44px;gap:.5rem;align-items:end;
++ }
++ .app-shell .main-content .workout-editor .routine-set-table[data-shared-columns] tr>:is(th,td) {display:block;inline-size:auto;min-inline-size:0;padding:.375rem 0;}
++ .app-shell .main-content .workout-editor .routine-set-table[data-shared-columns] .previous-cell {display:none;}
++ .app-shell .main-content .workout-editor .routine-set-table[data-shared-columns] :is(input,select) {min-inline-size:0;}
++ .app-shell .main-content .workout-editor .routine-set-table[data-shared-columns] .set-detail-row {display:block;}
++}
++@media(max-width:760px) {
++ .app-shell .main-content:has(.workout-editor) {padding-block-start:.5rem;}
++ .app-shell .main-content .workout-editor:has(>.workout-command-bar)>header>.compact-session-top {padding-block-end:0;border:0;}
++ .app-shell .main-content .workout-editor .routine-block {padding-block:.625rem .875rem;}
++ .app-shell .main-content .workout-editor .routine-block>header {padding-block-end:.25rem;}
++ .app-shell .main-content .workout-editor .set-plan-reference {padding-block:.125rem .25rem;}
++ .app-shell .main-content .workout-editor .routine-block:not(.is-recorded-block)>header {row-gap:0;align-items:center;}
++ .app-shell .main-content .workout-editor .routine-block:not(.is-recorded-block) .set-block-title>h2 {grid-column:2;grid-row:1;align-self:end;}
++ .app-shell .main-content .workout-editor .routine-block:not(.is-recorded-block) .block-context {grid-column:2;grid-row:2;align-self:start;gap:0 .5rem;}
++ .app-shell .main-content .workout-editor .routine-block:not(.is-recorded-block) .exercise-thumbnail {grid-column:1;grid-row:1/span 2;}
++ .app-shell .main-content .workout-editor .routine-block:not(.is-recorded-block)>header>.workout-exercise-actions {grid-column:3;grid-row:1/span 2;align-self:start;}
++ .app-shell .main-content .workout-editor .set-block-tools {margin-block:.625rem .375rem;}
++}
+--- a/apps/web/src/components/SetLogger.tsx
++++ b/apps/web/src/components/SetLogger.tsx
+@@ -208,7 +208,7 @@
+     const [saving, setSaving] = React.useState('');
+     const [error, setError] = React.useState('');
+     const [reading, setReading] = React.useState(false);
+-    const [historyExpanded, setHistoryExpanded] = React.useState(false);
++    const [historyExpanded, setHistoryExpanded] = React.useState(() => window.matchMedia("(min-width: 1100px)").matches);
+     const [orderAnnouncement, setOrderAnnouncement] = React.useState('');
+     const [removedDraft, setRemovedDraft] = React.useState<Draft | null>(null);
+     const [removedSet, setRemovedSet] = React.useState<{ id: string; index: number } | null>(null);
+@@ -681,6 +681,7 @@
+     const foldedBlock=recordedCount===rows.length&&rows.length>0&&!showRecorded&&!recentlyRecorded&&!Object.keys(state?.edits||{}).length;
+     return <section ref={sectionRef} className={"block-panel routine-block"+(foldedBlock?" is-recorded-block":"")} data-recorded-folded={foldedBlock} aria-label={t`${exerciseName(block.data.nameSnapshot)}記組`} aria-busy={!!saving || reading}>
+         <header><div className="set-block-heading"><ExerciseThumbnail ctx={ctx} exercise={exercise} mediaId={mediaId} playing={false}/><div className="set-block-title"><h2>{onAnalysis ? <button type="button" className="exercise-analysis-link" disabled={disabled || !!saving || !state} aria-label={strengthCopy(`分析 ${exerciseName(block.data.nameSnapshot)}`, `Analyze ${exerciseName(block.data.nameSnapshot)}`)} onClick={onAnalysis}>{exerciseName(block.data.nameSnapshot)}</button> : exerciseName(block.data.nameSnapshot)}</h2><p className="block-context">{recordedCount>0&&<button type="button" className="set-completed-toggle" aria-label={(showRecorded?c('收合已記錄','Hide recorded sets','記録済みを閉じる'):c('查看已記錄','Show recorded sets','記録済みを表示'))+' '+recordedCount+' '+t('組')} aria-expanded={showRecorded} onClick={()=>{ if (showRecorded) setRecentlyRecorded(null); setShowRecorded(value=>!value); }}><span>{recordedCount}</span><span className="set-completed-label">{c('組已記錄','recorded','セット記録済み')}</span><Icon name="arrow" size={12}/></button>}<span className="set-block-metadata">{sharedColumns ? fields[0].label : [equipment ?? exercise?.data.equipment, recordedCount ? '' : c(rows.length + ' 組', rows.length + ' sets', rows.length + ' セット')].filter(Boolean).join(' · ')}</span>{fields.some(field => field.key === 'meters') && <select className="set-unit-select" aria-label={c('距離單位', 'Distance unit', '距離単位')} value={units.distanceUnit} disabled={disabled || !!saving} onChange={event => chooseUnit('distanceUnit', event.target.value)}><option value="km">km</option><option value="m">m</option></select>}{fields.some(field => field.key === 'seconds') && <select className="set-unit-select" aria-label={c('時間單位', 'Time unit', '時間単位')} value={units.timeUnit} disabled={disabled || !!saving} onChange={event => chooseUnit('timeUnit', event.target.value)}><option value="min">min</option><option value="s">s</option></select>}</p></div></div>{headerAction}</header>
++        <div className="set-entry-body">
+         {plannedTarget&&session.data.status==='active'&&<div className="set-plan-reference">
+             <strong>{c('課表','Plan','プラン')}</strong><span>{planPrescriptionGroups(plannedTarget,exercise,units.weightUnit).map(group=>group.count+' × '+group.text).join(' / ')}</span>
+         </div>}
+@@ -734,6 +735,7 @@
+         }}/>}
+         </div>
+         {isBackoffAnchor && state && !!pendingEntries().length && <Button kind="small" disabled={!!saving || disabled} onClick={() => void saveAnchor()}>{c('儲存主組', 'Save top set', '主セットを保存')}</Button>}
++        </div>
+         {!!referenceSets.length && <details className="previous-history" open={historyExpanded} onToggle={event => setHistoryExpanded(event.currentTarget.open)}><summary>{t`查看前次 ${referenceSets.length} 組`} <time dateTime={history!.session.data.date}>{history!.session.data.date}</time></summary>{historyExpanded && <ol>{referenceSets.map((row, index) => <li key={row.id}><span className={'set-badge ' + row.data.setKind}>{index + 1}</span><div><strong>{setSummary(row.data, exercise)}</strong><small>{setAnnotation(row.data, row.data.tags, true)}</small></div></li>)}</ol>}</details>}
+ 
+         {removedEdits.map(edit => <div key={edit.id} className="notice set-sync-choice" data-sync-conflict={edit.id}>
+--- a/apps/web/src/components/StrengthChart.tsx
++++ b/apps/web/src/components/StrengthChart.tsx
+@@ -68,8 +68,8 @@
+                 dataZoom: dates.length > 1 ? timeChartDataZoom(zoomRef.current?.start ?? percentTime(Date.parse(from + 'T00:00:00Z')), zoomRef.current?.end ?? percentTime(Date.parse(to + 'T23:59:59.999Z'))) : [],
+                 textStyle: { color: axisColor, fontFamily: '-apple-system, BlinkMacSystemFont, "Noto Sans TC", system-ui, sans-serif' },
+                 tooltip: { trigger: 'axis', triggerOn: 'mousemove|click', confine: true, showContent: false, transitionDuration: 0, axisPointer: { type: 'line', snap: true, lineStyle: { color: axisColor, type: 'dashed', opacity: .55 } } },
+-                xAxis: { type: 'time', min: lower, max: upper, splitNumber: compact ? 3 : 6,
+-                    axisLabel: { hideOverlap: true, showMinLabel: true, showMaxLabel: true, color: axisColor, fontSize: 12, margin: 9, formatter: (value: number) => chartDateLabel(new Date(value).toISOString().slice(0, 10)) },
++                xAxis: { type: 'time', min: lower, max: upper, splitNumber: compact ? 3 : 6, minInterval: 86400000,
++                    axisLabel: { hideOverlap: true, showMinLabel: true, showMaxLabel: false, color: axisColor, fontSize: 12, margin: 9, formatter: (value: number) => chartDateLabel(new Date(value).toISOString().slice(0, 10)) },
+                     axisTick: { show: false }, axisLine: { lineStyle: { color: gridColor } }, splitLine: { show: false } },
+                 yAxis: { type: 'value', name: unit, nameGap: 12, scale: true, splitNumber: compact ? 3 : 4, minInterval: ['次', 'reps'].includes(unit) ? 1 : undefined,
+                     axisLabel: { color: axisColor, fontSize: 12, margin: 10, formatter: (value: number) => chartAxisNumber(value) }, nameTextStyle: { color: axisColor, fontSize: 12 }, splitLine: { lineStyle: { color: gridColor, opacity: .6 } } },
+--- a/apps/web/src/components/StrengthControls.tsx
++++ b/apps/web/src/components/StrengthControls.tsx
+@@ -33,9 +33,10 @@
+     </div>;
+ }
+ 
+-export function StrengthPeriodControls({ range, change }: { range: StrengthRange; change: (patch: Record<string, string>) => void }) {
++export function StrengthPeriodControls({ range, change, recorded = false }: { range: StrengthRange; change: (patch: Record<string, string>) => void; recorded?: boolean }) {
+     return <div className="strength-period-controls">
+         <select aria-label={copy('期間', 'Period')} value={range.period} onChange={event => change({ period: event.target.value, from: range.from, to: range.to, day: '' })}>
++            {recorded && <option value="recorded">{copy('紀錄期間', 'Recorded dates')}</option>}
+             {[['14', copy('最近兩週', 'Last 2 weeks')], ['30', copy('最近一個月', 'Last month')], ['60', copy('最近兩個月', 'Last 2 months')], ['90', copy('最近三個月', 'Last 3 months')], ['183', copy('最近半年', 'Last 6 months')], ['365', copy('最近一年', 'Last year')], ['all', copy('全部', 'All time')], ['custom', copy('自訂期間', 'Custom range')]].map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+         </select>
+         {range.period === 'custom' && <><input aria-label={copy('開始日期', 'Start date')} type="date" value={range.from} max={range.to} onChange={event => { if (event.target.value) change({ from: event.target.value, day: '' }); }}/><span aria-hidden="true">—</span><input aria-label={copy('結束日期', 'End date')} type="date" value={range.to} min={range.from} onChange={event => { if (event.target.value) change({ to: event.target.value, day: '' }); }}/></>}
+--- a/apps/web/src/components/TrainingPrescription.tsx
++++ b/apps/web/src/components/TrainingPrescription.tsx
+@@ -94,7 +94,7 @@
+     const referenceLabel = calculatedKg != null
+         ? sampleRpe === '' ? c('次數估算 1RM', 'Rep-based 1RM', '回数から推定した 1RM') : c('RPE 估算 1RM', 'RPE-adjusted 1RM', 'RPE 調整 1RM')
+         : max.source === 'manual' ? c('自訂配重 1RM', 'Custom load 1RM', '手動の配重 1RM')
+-        : max.source === 'automatic' ? c('RPE 配重 1RM', 'RPE load 1RM', 'RPE 配重 1RM')
++        : max.source === 'automatic' ? c('當日 RPE 中位 1RM', 'Daily RPE median · Brzycki 1RM', '当日 RPE 中央値 1RM')
+         : c('1RM 與配重', '1RM & load', '1RM と配重');
+     const displayKg = (kg: number | null) => kg == null ? '—' : number(convertUnit(kg, 'kg', unit)) + ' ' + unit;
+     const busy = !!disabled || working;
+@@ -144,7 +144,7 @@
+         finally { held.current = false; if (isCurrent()) setWorking(false); }
+     }
+     return <details className="training-prescription" onToggle={scoped ? event => { if (event.currentTarget.open) setOpened(true); } : undefined}>
+-        <summary aria-label={referenceLabel}><span>1RM</span><strong>{displayKg(calculatedKg ?? (historyReady ? max.valueKg : null))}</strong></summary>
++        <summary aria-label={referenceLabel} title={max.source === 'automatic' && calculatedKg == null ? 'Brzycki · ' + max.latestDate : undefined}><span>{referenceLabel}</span><strong>{displayKg(calculatedKg ?? (historyReady ? max.valueKg : null))}</strong></summary>
+         <div className="prescription-body">
+             <form className="one-rm-calculator" aria-labelledby={calculatorId} onSubmit={calculate}>
+                 <div className="prescription-calculator-heading"><h3 id={calculatorId}>{c('估算 1RM', 'Estimate 1RM', '1RM を推定')}</h3>
+--- a/apps/web/src/pages/ExerciseAnalysis.tsx
++++ b/apps/web/src/pages/ExerciseAnalysis.tsx
+@@ -72,10 +72,14 @@
+     const [path, query = ''] = route.split('?'), params = new URLSearchParams(query);
+     let exerciseId = '';
+     try { exerciseId = decodeURIComponent(path.slice('/insights/exercise/'.length)); } catch { /* An invalid route has no readable exercise. */ }
+-    const range = strengthRange(params, ctx.rows, ctx.user.id);
+     const calculation = strengthCalculation(athleteProfile(ctx.rows, ctx.user.id));
+     const historyRange = strengthRange(new URLSearchParams({ period: 'all' }), ctx.rows, ctx.user.id);
+     const history = React.useMemo(() => buildExerciseAnalysis(ctx.rows, ctx.user.id, { from: historyRange.from, to: historyRange.to, exerciseIds: [exerciseId], formula: calculation.oneRmFormula }).exercises[0], [ctx.rows, ctx.user.id, ctx.privacyGeneration, exerciseId, historyRange.from, historyRange.to, calculation.oneRmFormula]);
++    const automaticRange = params.get('period') === 'recorded' || !['period', 'from', 'to'].some(key => params.has(key));
++    const firstDate = history?.points[0]?.date, lastDate = history?.points.at(-1)?.date;
++    const range = automaticRange && firstDate && lastDate
++        ? { period: 'recorded', from: firstDate, to: lastDate, windowDays: Math.round((Date.parse(lastDate) - Date.parse(firstDate)) / 86400000) + 1 }
++        : strengthRange(params, ctx.rows, ctx.user.id);
+     const exercise = React.useMemo(() => buildExerciseAnalysis(ctx.rows, ctx.user.id, { from: range.from, to: range.to, exerciseIds: [exerciseId], formula: calculation.oneRmFormula }).exercises[0], [ctx.rows, ctx.user.id, ctx.privacyGeneration, exerciseId, range.from, range.to, calculation.oneRmFormula]);
+     const available = metricsFor(history);
+     const requested = params.get('metric') as ExerciseAnalysisMetric;
+@@ -109,15 +113,15 @@
+         {back}<Heading title={exerciseName(exercise.name) || copy('動作分析', 'Exercise analysis')}/>
+         <section className="card exercise-analysis-chart" aria-label={copy('動作趨勢', 'Exercise trend')}>
+             <div className="strength-toolbar">
+-                <select aria-label={copy('分析指標', 'Analysis metric')} value={metric} onChange={event => change({ metric: event.target.value })}>{available.map(value => <option key={value} value={value}>{strengthMetricLabel(value)}</option>)}</select>
+-                <StrengthPeriodControls range={range} change={change}/>
++                <select aria-label={copy('分析指標', 'Analysis metric')} value={metric} onChange={event => change({ metric: event.target.value })}>{available.map(value => <option key={value} value={value}>{value === 'estimated_1rm' ? copy('最高估算 1RM · 次數', 'Best 1RM · reps') : strengthMetricLabel(value)}</option>)}</select>
++                <StrengthPeriodControls range={range} change={change} recorded/>
+                 {metric === 'estimated_1rm' && <StrengthCalculationControls ctx={ctx} metric={false}/>}
+                 <time>{range.from} — {range.to}</time>
+             </div>
+             <StrengthChart lines={lines} unit={strengthMetricUnit(metric)} label={exerciseName(exercise.name) + ' · ' + strengthMetricLabel(metric)} from={range.from} to={range.to} onPoint={point => change({ day: point.date })}/>
+         </section>
+         <dl className="exercise-analysis-stats">
+-            <div><dt>{strengthMetricLabel(metric)}</dt><dd>{formatStrengthMetric(metric, exercise.summary.metrics[metric])}</dd></div>
++            <div><dt>{metric === 'estimated_1rm' ? copy('最高估算 1RM · 次數', 'Best 1RM · reps') + ' · ' + (calculation.oneRmFormula === 'epley' ? 'Epley' : 'Brzycki') : strengthMetricLabel(metric)}</dt><dd>{formatStrengthMetric(metric, exercise.summary.metrics[metric])}</dd></div>
+             {secondary && <div><dt>{strengthMetricLabel(secondary)}</dt><dd>{formatStrengthMetric(secondary, exercise.summary.metrics[secondary])}</dd></div>}
+             <div><dt>{copy('訓練次數', 'Workouts')}</dt><dd>{number(exercise.summary.sessionCount, 0)}</dd></div>
+             <div><dt>{copy('總組數', 'Total sets')}</dt><dd>{number(exercise.summary.setCount, 0)}</dd></div>
+--- a/apps/web/src/pages/Training.tsx
++++ b/apps/web/src/pages/Training.tsx
+@@ -1073,7 +1073,7 @@
+                 <header className="workout-session-header"><TrainingDate date={session.data.date}/><div className="session-top compact-session-top"><Button kind="text small session-back" aria-label={this.returnPath()?.startsWith('/insights') ? strengthCopy('返回分析', 'Back to analysis') : this.returnPath()?.startsWith('/journal') ? t('返回日誌') : this.returnPath() ? strengthCopy('返回', 'Back') : t('返回列表')} disabled={disabled} onClick={this.backToJournal}><span className="flipped"><Icon name="arrow" size={18}/></span></Button><div className="grow"><SessionTitle key={session.id} title={sessionDisplayName(session.data) || t('訓練紀錄')}/></div></div>
+ 
+                 </header><div className="workout-command-bar">
+-                <p className="session-context"><span className="session-date-status"><span className="session-status-label">{session.data.status === 'active' ? t('進行中') : session.data.status === 'skipped' ? t('未進行') : t('已記錄')}</span></span>{entriesReady && <span ref={this.savedState} className="session-save-state" role="status" tabIndex={-1} title={!hasPending ? c('已存本機', 'Saved locally', '端末に保存済み') : undefined}>{hasPending ? <Button className="session-save-inline" kind="primary small" disabled={disabled || activityBusy} aria-label={c('儲存修改', 'Save changes', '変更を保存')} data-ux-action="save_workout" onClick={()=>this.saveSession(session)}>{this.state.saving?t('儲存中'):t('儲存')}</Button> : <span className="session-local-confirmation"><Icon name="check" size={16}/><span className="sr-only">{c('已存本機', 'Saved locally', '端末に保存済み')}</span></span>}</span>}{session.data.status==='active'&&editorSetCount>0&&<span className="session-set-progress">{c(recordedSets+' 組已記錄',recordedSets+(recordedSets===1?' set recorded':' sets recorded'),recordedSets+' セット記録済み')}</span>}</p>
++                <p className="session-context"><span className="session-date-status"><span className="session-status-label">{session.data.status === 'active' ? t('進行中') : session.data.status === 'skipped' ? t('未進行') : t('已記錄')}</span></span>{entriesReady && <span ref={this.savedState} className="session-save-state" role="status" tabIndex={-1} title={!hasPending ? c('已存本機', 'Saved locally', '端末に保存済み') : undefined}>{hasPending ? <Button className="session-save-inline" kind="primary small" disabled={disabled || activityBusy} aria-label={c('儲存修改', 'Save changes', '変更を保存')} data-ux-action="save_workout" onClick={()=>this.saveSession(session)}>{this.state.saving?t('儲存中'):t('儲存')}</Button> : <span className="session-local-confirmation"><Icon name="check" size={16}/><span className="sr-only">{c('已存本機', 'Saved locally', '端末に保存済み')}</span></span>}</span>}{(linkedActivity || readyToFinish) ? <Button kind="primary small session-finish" disabled={disabled || activityBusy} aria-label={c('結束訓練', 'Finish workout', 'トレーニングを終了')} data-ux-action="complete_workout" onClick={() => this.saveSession(session, linkedActivity ? 'complete' : 'finish')}>{c('完成', 'Finish', '終了')}</Button> : session.data.status==='active'&&editorSetCount>0&&<span className="session-set-progress">{c(recordedSets+' 組已記錄',recordedSets+(recordedSets===1?' set recorded':' sets recorded'),recordedSets+' セット記録済み')}</span>}</p>
+                 <Button kind="text small workout-settings-action" disabled={disabled} aria-label={c('當日筆記', 'Workout notes', '当日のメモ')} title={c('當日筆記', 'Workout notes', '当日のメモ')} onClick={() => ctx.modal(c('當日筆記', 'Workout notes', '当日のメモ'), <SessionForm ctx={ctx} row={session} focusNote/>)}><Icon name="edit" size={18}/><span>{c('筆記', 'Notes', 'メモ')}</span></Button>
+ 
+                 <RestTimer key={ctx.user.id + ':' + (ctx.privacyGeneration || 0) + ':' + session.id} ctx={ctx} session={session} blocks={sessionBlocks} renderToggle={timerToggle => <WorkoutActions disabled={disabled} reusable={session.data.status === 'completed' && !!sessionBlocks.length} pending={hasPending} timerToggle={timerToggle}
+@@ -1131,9 +1131,8 @@
+                     </div>;
+                 })}</div>
+                 <div className="workout-add-exercise"><Button disabled={disabled} data-ux-action="add_exercise" onClick={() => this.addBlock(session)}><Icon name="plus" size={20}/>{t("新增動作")}</Button></div>
+-                {entriesReady && editorSetCount > 0 && (session.data.status === 'active' || hasPending) && <div className="training-save-bar training-bottom-actions">
++                {entriesReady && editorSetCount > 0 && hasPending && <div className="training-save-bar training-bottom-actions">
+                     <Button kind={hasPending ? 'primary' : 'secondary'} disabled={disabled || activityBusy || !hasPending} aria-label={hasPending ? c('儲存修改', 'Save changes', '変更を保存') : c('已儲存', 'Saved', '保存済み')} data-ux-action="save_workout_bottom" onClick={() => this.saveSession(session)}>{this.state.saving ? t('儲存中') : hasPending ? c('儲存修改', 'Save changes', '変更を保存') : <><Icon name="check" size={17}/>{c('已儲存', 'Saved', '保存済み')}</>}</Button>
+-                    {(linkedActivity || readyToFinish) && <Button kind="primary" disabled={disabled || activityBusy} data-ux-action="complete_workout" onClick={() => this.saveSession(session, linkedActivity ? 'complete' : 'finish')}>{c('結束訓練', 'Finish workout', 'トレーニングを終了')}</Button>}
+                 </div>}
+             </div> : scoped && this.state.sessionId ? params.get('session') === this.state.sessionId
+                 ? <Empty icon="train" title={c('找不到這次訓練', 'Workout not found', 'トレーニングが見つかりません')} action={<Button onClick={this.leaveSession}>{t('返回列表')}</Button>}/>

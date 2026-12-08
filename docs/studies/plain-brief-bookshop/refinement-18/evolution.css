@@ -294,3 +294,11 @@ dialog.sheet>.dialog-heading{padding-block:12px;gap:12px}
 #bookGrid .featured .uploaded-cover>img{height:auto}
 .book-dialog .dialog-footer .button{white-space:normal}
 @media(max-width:400px){.book-dialog .dialog-footer{gap:4px;padding-inline:8px}.book-dialog .dialog-footer .button{min-width:44px;padding-inline:4px}.book-dialog .detail-edit{padding-inline:4px}}
+
+/* Refinement 246: the cover wrapper carries its own width in a detail row. */
+.book-dialog .detail-layout>.detail-cover{flex:0 1 12em;min-width:min(100%,12em);width:12em}
+.book-dialog .detail-cover>.cover{flex:none;min-width:0;width:100%}
+@media(max-width:760px){
+ .book-dialog .detail-layout>.detail-cover{flex:0 0 auto;min-width:0;width:100%}
+ .book-dialog .detail-layout>.detail-copy{flex:0 0 auto;min-width:0}
+}

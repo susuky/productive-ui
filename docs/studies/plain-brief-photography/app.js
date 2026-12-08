@@ -2,11 +2,11 @@
 'use strict';
 const KEY = 'manri.inquiry.v2';
 const photos = [
+{id:'family-kitchen',category:'family',title:'小小的世界',description:'和孩子做一件平常喜歡的事。手上的麵粉、專注的眼神，都是一家人的共同記憶。',mood:'日常活動 · 親子互動 · 家庭',creator:'Elina Fairytale',source:'https://www.pexels.com/photo/woman-playing-with-her-children-3806964/',alt:'媽媽與兩個孩子在廚房裡一起準備食物'},
 {id:'tainan-alley',category:'family',title:'巷口的日常',description:'從熟悉的家門口出發，沿著有樹影的巷子慢慢走。把家人的步調、老屋與街坊的光，一起留在畫面裡。',mood:'台南街巷 · 自然光 · 日常步調',creator:'Sun Taro',source:'https://www.flickr.com/photos/sun_summer/17377483375/',alt:'台南老巷裡，長輩坐在門口，媽媽抱著孩子沿巷子走來',image:'assets/tainan-alley.jpg'},
 {id:'family-breakfast',category:'family',title:'一起吃早餐',description:'把最熟悉的餐桌留進照片。一個擁抱、一段笑聲，平常的一天也能成為想一直記得的事。',mood:'家中光線 · 互動紀錄 · 家庭',creator:'Elina Fairytale',source:'https://www.pexels.com/photo/happy-mother-and-son-having-breakfast-at-home-3807560/',alt:'媽媽抱著孩子坐在家中餐桌旁，桌上有早餐與茶具'},
 {id:'brand-hands',category:'brand',title:'手與土之間',description:'不只是一張面向鏡頭的照片。讓雙手、工具與工作中的表情，一起說出你的專業。',mood:'工作場域 · 創作細節 · 個人品牌',creator:'cottonbro studio',source:'https://www.pexels.com/photo/a-woman-doing-pottery-6693563/',alt:'陶藝創作者專注地塑造手中的陶土'},
 {id:'brand-studio',category:'brand',title:'你正在做的事',description:'把工作空間也放進畫面。讓第一次認識你的人，看見作品背後的環境與投入。',mood:'環境肖像 · 品牌故事 · 個人品牌',creator:'cottonbro studio',source:'https://www.pexels.com/photo/a-woman-sitting-beside-the-the-ceramic-display-shelves-6692607/',alt:'陶藝創作者坐在擺滿陶器的工作室中'},
-{id:'family-kitchen',category:'family',title:'小小的世界',description:'和孩子做一件平常喜歡的事。手上的麵粉、專注的眼神，都是一家人的共同記憶。',mood:'日常活動 · 親子互動 · 家庭',creator:'Elina Fairytale',source:'https://www.pexels.com/photo/woman-playing-with-her-children-3806964/',alt:'媽媽與兩個孩子在廚房裡一起準備食物'},
 {id:'portrait-smile',category:'portrait',title:'自己的樣子',description:'讓一個微笑自然發生。光線乾淨，距離剛好，用輕鬆的表情記下現在的你。',mood:'明亮色調 · 自然表情 · 人像',creator:'Michael Dam',source:'https://unsplash.com/photos/closeup-photography-of-woman-smiling-mEZ3PoFGs_k',alt:'綁起深色頭髮的女子穿著珊瑚色上衣，迎著光微笑'},
 {id:'portrait-sun',category:'portrait',title:'午後，剛剛好',description:'布幕把午後的光變得柔和。讓手與表情自由一點，留下此刻最有生命力的自己。',mood:'自然光 · 自由的姿態 · 人像',creator:'Zura Modebadze',source:'https://www.pexels.com/photo/alluring-woman-in-white-top-5457448/',alt:'穿白色上衣的女子舉起雙手，日光穿過身後的白色布幕'}
 ];
@@ -328,9 +328,16 @@ function emailDraft(){
  return ['To: '+draft.studio.email,'Subject: =?UTF-8?B?'+utf8Base64(inquirySubject())+'?=','X-Unsent: 1','MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+boundary+'"','','--'+boundary,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',base64Lines(inquiryText()),'--'+boundary,'Content-Type: application/json; charset=UTF-8','Content-Disposition: attachment; filename="manri-inquiry.json"','Content-Transfer-Encoding: base64','',base64Lines(JSON.stringify(draft,null,2)),...originals,'--'+boundary+'--',''].join('\r\n');
 }
 $('open-handoff').addEventListener('click',()=>{
- save({edited:false});handoffStatus('');$('email-inquiry').firstChild.textContent=draft.clientReferences.length?'開啟文字郵件 ':'開啟郵件程式 ';document.querySelector('.handoff-hint').textContent=draft.clientReferences.length?'郵件檔含完整詢問與 '+draft.clientReferences.length+' 張原圖。':'在郵件程式確認詢問內容後送出。';$('share-inquiry').hidden=typeof navigator.share!=='function';
+  save({edited:false});handoffStatus('');
+  const hasOriginals=draft.clientReferences.length>0,mail=$('email-inquiry'),download=$('download-email');
+  mail.firstChild.textContent=hasOriginals?'開啟文字郵件 ':'開啟郵件程式 ';
+  mail.classList.toggle('primary',!hasOriginals);mail.classList.toggle('secondary',hasOriginals);
+  download.classList.toggle('primary',hasOriginals);download.classList.toggle('secondary',!hasOriginals);
+  document.querySelector('.handoff-actions').prepend(hasOriginals?download:mail);
+  document.querySelector('.handoff-hint').textContent=hasOriginals?'郵件檔含完整詢問與 '+draft.clientReferences.length+' 張原圖。':'在郵件程式確認詢問內容後送出。';
+  $('share-inquiry').hidden=typeof navigator.share!=='function';
  $('recipient-name').textContent=draft.studio.name+(draft.studio.demo?' · 示範工作室':'');recipient.textContent=draft.studio.email;
- handoffDialog.showModal();document.body.classList.add('dialog-open');$('download-email').focus({preventScroll:true});
+ handoffDialog.showModal();document.body.classList.add('dialog-open');(hasOriginals?download:mail).focus({preventScroll:true});
 });
 $('close-handoff').addEventListener('click',()=>handoffDialog.close());
 handoffDialog.addEventListener('close',()=>{document.body.classList.remove('dialog-open');$('open-handoff').focus({preventScroll:true});});
@@ -428,9 +435,26 @@ function renderStudioDetail(){
  '<details class="studio-history"><summary>追蹤歷程 <span>'+item.history.length+'</span></summary><ol>'+[...item.history].reverse().map(h=>'<li><time>'+escStudio(new Date(h.at).toLocaleString('zh-TW',{hour12:false}))+'</time><strong>'+studioStatuses[h.to.status]+' · '+studioDate(h.to.nextDate)+'</strong><p>'+escStudio(h.to.notes)+'</p></li>').join('')+'</ol></details>';
  $('followup-notes').value=v.notes;
 }
+function currentDraftCollected(){
+ return studio.inquiries.some(({inquiry})=>fields.every(key=>inquiry[key]===draft[key])&&
+  inquiry.references.length===draft.references.length&&inquiry.references.every((id,index)=>id===draft.references[index])&&
+  inquiry.clientReferences.length===draft.clientReferences.length&&inquiry.clientReferences.every((file,index)=>file.id===draft.clientReferences[index].id));
+}
+function updateStudioInquiryAction(){
+ $('studio-open-inquiry').textContent=hasContent()&&!currentDraftCollected()?'繼續草稿':'新詢問';
+}
+function openStudioInquiry(){
+ if(!hasContent()||currentDraftCollected()){
+  const previous=draft;
+  draft={...blank(),studio:{...previous.studio}};
+  if(!save({edited:false})){draft=previous;setSaveStatus();return;}
+  renderGallery();populateForm();renderSummary();
+ }
+ location.hash='inquiry';
+}
 function renderStudio(){
  const matches=studioMatches();if(!matches.some(item=>item.id===studio.selectedId))studio.selectedId=matches[0]?.id||null;
- renderStudioList();renderStudioDetail();
+ updateStudioInquiryAction();renderStudioList();renderStudioDetail();
  studioMessage(studioError?'尚未存入這台裝置，請保留畫面後再儲存。':studio.drafts[studio.selectedId]?'修改已保留，尚未儲存追蹤。':'',studioError);
 }
 function addStudioInquiry(inquiry){
@@ -470,7 +494,8 @@ $('studio-view').addEventListener('click',event=>{
  if(action==='back'){$('studio-view').classList.remove('studio-detail-open');document.querySelector('[data-studio-entry="'+studio.selectedId+'"]')?.focus({preventScroll:true});}
  if(action==='import')$('studio-import-file').click();
 });
-$('studio-add-current').addEventListener('click',()=>{if(!hasContent()){studioMessage('先整理一份拍攝詢問，或匯入客戶寄來的詢問。');return;}addStudioInquiry(draft);});
+$('studio-open-inquiry').addEventListener('click',openStudioInquiry);
+$('studio-add-current').addEventListener('click',()=>{$('studio-transfer').open=false;if(!hasContent()){studioMessage('先整理一份拍攝詢問，或匯入客戶寄來的詢問。');return;}addStudioInquiry(draft);});
 $('studio-filter').addEventListener('change',event=>{studioFilter=event.target.value;renderStudio();});
 $('studio-search').addEventListener('input',event=>{studioSearch=event.target.value;renderStudio();});
 $('studio-detail').addEventListener('input',event=>{if(event.target.closest('#studio-followup'))saveStudioDraft();});

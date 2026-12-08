@@ -1,0 +1,1 @@
+await page.getByRole('button',{name:'New document',exact:true}).click();const s=await snap('editor');return {capture:s.capture,aria:s.aria};

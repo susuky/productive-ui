@@ -1,0 +1,1 @@
+await page.getByRole('button',{name:'Close artwork',exact:true}).click();await page.getByRole('button',{name:'Compare',exact:true}).click();const s=await snap('compare');return {capture:s.capture,aria:s.aria};

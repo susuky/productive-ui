@@ -136,3 +136,32 @@ main{padding-top:24px}
  .queue-list li{grid-template-columns:26px minmax(0,1fr) auto}
  .queue-actions>button{width:44px;min-height:44px}
 }
+
+/* 253: complete loan events stay readable inside the existing history. */
+.history .history-entry>summary{display:flex;align-items:center;gap:10px;padding:8px 0;min-height:44px;list-style:none}
+.history-entry>summary::-webkit-details-marker{display:none}
+.history-entry>summary::before{content:'›';font-size:1.1rem;line-height:1;flex:none}
+.history-entry[open]>summary::before{transform:rotate(90deg)}
+.history-entry>summary strong{font-weight:600;overflow-wrap:anywhere}
+.history-entry>summary time{margin-left:auto;color:var(--muted);white-space:nowrap;font-size:.75rem}
+.history .history-entry{font-size:.8rem}
+.loan-facts{overflow-wrap:anywhere}
+.history-dates{font-size:.76rem;color:var(--green);margin:4px 0 10px;font-weight:600}
+.loan-facts dl{margin:0 0 10px;display:grid;gap:4px}
+.loan-facts dl>div{display:grid;grid-template-columns:4.8em minmax(0,1fr);gap:8px}
+.loan-facts dt{color:var(--muted)}
+.loan-facts dd{margin:0;white-space:pre-wrap}
+.history-note{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px;line-height:1.6}
+.return-check{border-top:1px dashed var(--line);padding-top:10px;margin-top:12px}
+.return-check>p:first-child{display:flex;justify-content:space-between;gap:10px;margin:0 0 7px;color:var(--muted);font-size:.75rem}
+.return-check strong{font-weight:550}
+.previous-loan{border-top:1px dashed var(--line);margin-top:10px}
+.previous-loan>summary{color:var(--muted)}
+.detail-dialog h3{font-size:.85rem;font-weight:650;margin:0}
+.detail-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+#mobile-detail{display:flex;flex-direction:column;min-height:0;max-height:calc(100dvh - 26px);width:100%}
+.detail-dialog .detail-head{flex:none}
+.detail-dialog .detail-body{overflow:auto;min-height:0;overscroll-behavior:contain}
+@media(min-width:651px){#mobile-detail{max-height:calc(100dvh - 34px)}}
+
+.detail-head .tool-name-part{display:inline-block;max-width:100%}

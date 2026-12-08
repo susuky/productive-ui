@@ -1,0 +1,1 @@
+await page.getByRole('button',{name:'書目管理',exact:true}).click();const s=await snap('catalogue');return {capture:s.capture,aria:s.aria};

@@ -32,14 +32,20 @@ Then give your agent an ordinary request:
 
 | Product | Try the work | See how it evolved |
 |---|---|---|
-| [留白 Frame Studio](https://susuky.github.io/productive-ui/studies/frame-studio/) | Bring an artwork, choose materials, compare prices and save a complete framing quote. | [Ordinary brief and first delivery](docs/reviews/v08/novice-builder-201/README.md) · [Working refinements](docs/reviews/v08/ordinary-evolution-238/HANDOFF.md) |
-| [慢日 MANRI](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) | Prepare an inquiry with original reference images, then manage follow-up in the photographer workspace. | [Original brief and two visual directions](docs/reviews/v08/brand-first-40/README.md) · [Latest changes](docs/reviews/v08/ordinary-evolution-238/HANDOFF.md) |
+| [留白 Frame Studio](https://susuky.github.io/productive-ui/studies/frame-studio/) | Bring an artwork, choose materials, compare prices and save a complete framing quote. | [Ordinary brief and first delivery](docs/reviews/v08/novice-builder-201/README.md) · [Working refinements](docs/reviews/v08/ordinary-refinement-246/HANDOFF.md) |
+| [慢日 MANRI](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) | Prepare an inquiry with original reference images, then manage follow-up in the photographer workspace. | [Original brief and two visual directions](docs/reviews/v08/brand-first-40/README.md) · [Latest changes](docs/reviews/v08/ordinary-refinement-246/HANDOFF.md) |
 | [頁邊 bookshop](https://susuky.github.io/productive-ui/studies/plain-brief-bookshop/refinement-18/) | Discover a book, reserve it for pickup and continue with a second reservation. | [Pickup dates, native data and matched phone layouts](docs/reviews/v08/bookshop-date-233/HANDOFF.md) |
-| [Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | Move between conversations and complete documents, then keep or transfer your work. | [Current working improvements](docs/reviews/v08/ordinary-evolution-238/HANDOFF.md) |
-| [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/) | Use your original artwork, choose print details and prepare a production quote on a phone. | [Current before/after](docs/reviews/v08/ordinary-evolution-238/HANDOFF.md) |
+| [Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | Move between conversations and complete documents, then keep or transfer your work. | [Current working improvements](docs/reviews/v08/ordinary-refinement-246/HANDOFF.md) |
+| [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/) | Use your original artwork, choose print details and prepare a production quote on a phone. | [Current before/after](docs/reviews/v08/ordinary-refinement-246/HANDOFF.md) |
 | [借物所](https://susuky.github.io/productive-ui/studies/borrowed-workshop/candidate-v2/) | Lend community tools, correct existing loans and reservations, continue drafts and restore complete records. | [Ordinary brief and sealed assessment](docs/reviews/v08/sole-skill-cold-240/PRODUCT-SCORE.md) · [Native before/after](https://susuky.github.io/productive-ui/reviews/v08/borrowed-evolution-243/) |
 
+[Latest native before/after](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-246/): 18 desktop and phone pairs across five products, including document navigation, book details, photography inquiries and production workspaces. Refinement246 completes 37 operated cases; sealed review scores retain their exact reviewed inputs.
+
 The [full gallery](https://susuky.github.io/productive-ui/work/) also includes a festival, volunteer planner, release tool, image editor and daily-product redesigns.
+
+[Eight native material-preview comparisons](https://susuky.github.io/productive-ui/reviews/v08/material-refinement-249/): the same three complete records improve from one to three visible at320px, with actual selection and editing.
+
+The latest integration preserves the faces in MANRI’s family photograph and starts the next client with a clean draft; Stillwork’s original-image control and Morrow’s quantity comparison become clearer to use. [Five native254 comparisons](https://susuky.github.io/productive-ui/reviews/v08/ordinary-polish-254/). Borrowed256 retains complete cancelled reservations and previous names, with 69 passing business-data comparisons and [three original pairs](https://susuky.github.io/productive-ui/reviews/v08/borrowed-refinement-256/). The independent Atlas257 copy removes a duplicate action and releases 56 px; 91 records and three original files survive cold/offline work, restoration and the next edit. [Complete source and native operation](docs/reviews/v08/actual-refinement-257/HANDOFF.md).
 
 ## Improve the product through use
 
@@ -51,13 +57,33 @@ The agent takes responsibility for the visual direction and the user's complete 
 4. **Use the result.** Operate desktop and phone layouts, long content, enlarged text and interrupted work.
 5. **Improve the costly moment.** Find repeated setup, lost context or unnecessary steps; implement the most useful change and replay the adjacent actions.
 
-Training Atlas241 distinguishes recorded sets from the complete plan and expands the desktop workspace from 768 px to 1,101 px. Add, correction, restore and the next Save retain all 91 original records and three original images. Kanso239 shows nine complete note rows in the same desktop workspace, up from five, and search opens the selected note directly. [Actual Atlas delivery](docs/reviews/v08/atlas-refinement-241/RESULTS.md) · [Kanso delivery and native work](docs/reviews/v08/actual-refinement-239/RESULTS.md) · [Current before/after](https://susuky.github.io/productive-ui/cases/).
+In Productive UI’s independent Atlas248 copy, the first weight field at390 ×667 moves from y348.77 to y292.95 and Finish returns to the existing command bar. Kanso255 brings the first paragraph from y232.72 to y179.39. Both use complete native input for comparison. [Atlas candidate and original results](docs/reviews/v08/actual-refinement-248/HANDOFF.md) · [Independent Kanso integration and complete replay](docs/reviews/v08/actual-integration-255/README.md) · [503 native before/after pairs](https://susuky.github.io/productive-ui/cases/).
 
 The Skill loads relevant chapters when needed: art direction, typography, color, layout, interaction, motion, accessibility, design systems, platforms, charts, diagrams, frontend engineering and refinement. [Read the shipping Skill](skills/productive-ui/SKILL.md).
 
 ## Independent reviews
 
 Fresh reviewers operate the product and seal their judgments before reading the Skill and official alternatives. Each result identifies the exact version, original work, observed problems and subsequent repairs.
+
+| Reviewed input | Score | Daily use | World-class decision |
+|---|---:|---|---|
+| Training Atlas248 · cold252 | 81/100 | No | No |
+| Kanso248 · cold252 | 93/100 | Yes | Yes |
+| Stillwork246 · cold250 | 89/100 | Yes | No |
+| 頁邊246 · cold250 | 94/100 | Yes | No |
+| MANRI246 · cold250 | 88/100 | Yes | No |
+| Morrow246 · cold250 | 94/100 | Yes | No |
+| Frame246 · cold250 | 95/100 | Yes | No |
+| 借物所243 · cold250 | 84/100 | No | No |
+
+[Six-product cold250](docs/reviews/v08/ordinary-cold-250/product-verdict-sealed.md) · [Atlas and Kanso cold252](docs/reviews/v08/actual-cold-252/VERDICT.md)
+
+Cold252 originally attributed two interrupted-refresh observations to a completed Save. Follow-up257 records nine baseline attempts with retained notes, including two reloads after the dialog closed; the earlier body status could coexist with the notes dialog still Saving. The original score remains attached to its sealed review. [Save-state qualification](docs/reviews/v08/actual-refinement-257/SAVE-REVIEW-QUALIFICATION.md). Kanso248 completed original text, drafts, original attachments, offline work, fresh restore and the next edit. Cold250 found completed-loan loss in Borrowed243; the subsequent253 repair has its own native replay and leaves that score intact.
+
+Cold250 used this as its only design Skill to turn an ordinary course-registration brief into two compositions, a working product and autonomous refinements. The product scored93/100 and passed daily use; visual craft25/30 remained below its frozen world-class threshold27/30. The reviewer adopts it as the primary Skill; universal sole-Skill and novice world-class acceptance remain unpassed. [Complete Skill adoption decision and nine official-source comparisons](docs/reviews/v08/ordinary-cold-250/phase2-skill-verdict-sealed.md).
+
+<details>
+<summary>Earlier cold242/244 and adoption judgments</summary>
 
 | Reviewed input | Score | Daily use | World-class decision |
 |---|---:|---|---|
@@ -72,6 +98,8 @@ Fresh reviewers operate the product and seal their judgments before reading the 
 [Five-product cold242](docs/reviews/v08/ordinary-cold-242/product-review-sealed.md) · [Atlas and Kanso cold244](docs/reviews/v08/actual-cold-244/03-sealed-final-review.md) · [Every earlier verdict](docs/reviews/v08/README.md).
 
 Cold242 chooses Productive UI as its sole daily UI/UX Skill after operating five products and building and refining a pickup desk. Its separate [Skill assessment](docs/reviews/v08/ordinary-cold-242/skill-review-sealed.md) scores 85.75/100. The ordinary-build [cold240 assessment](docs/reviews/v08/sole-skill-cold-240/ADOPTION.md) chooses it as the primary Skill and retains four specialist packages. Both preserve their executed work, official-source comparisons and independent adoption reasons. The earlier [cold211 sole-Skill decision](docs/reviews/v08/ordinary-cold-211/phase2-report.md) remains attached to its own reviewed versions.
+
+</details>
 
 [Complete review register](docs/reviews/v08/README.md) · [Comparison method](https://susuky.github.io/productive-ui/compare/) · [Original benchmark](https://susuky.github.io/productive-ui/arena/) · [Before/after catalogue](https://susuky.github.io/productive-ui/cases/).
 

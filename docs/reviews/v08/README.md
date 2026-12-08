@@ -1,5 +1,22 @@
 # v0.8 review and iteration record
 
+
+## Latest integrated candidates and sealed reviews250–257
+
+- [Cold250 six-product judgment](ordinary-cold-250/product-verdict-sealed.md):89/94/88/94/95/84; five daily Yes, all six world-class No under its frozen rubric.
+- [Cold250 sole-Skill ordinary build](ordinary-cold-250/phase2-skill-verdict-sealed.md):93/100; primary adoption and autonomous improvement Yes, universal sole adoption and novice world-class No.
+- [Cold252 independent actual-product judgment](actual-cold-252/VERDICT.md): original Atlas24881 daily/world-class No; Kanso24893 daily/world-class Yes. [Follow-up257 qualifies the Atlas Save-state interpretation](actual-refinement-257/SAVE-REVIEW-QUALIFICATION.md); nine baseline attempts retain notes.
+- [Material249 native comparisons](material-refinement-249/): eight original pairs and complete supplied records.
+- [Independent Kanso255 integration](actual-integration-255/README.md): current-source baseline/candidate27 checks each and phone writing53.33px earlier.
+- [Borrowed253 completed-loan repair](borrowed-refinement-253/HANDOFF.md): original loss retained and51 complete native checks.
+- [MANRI, Stillwork and Morrow254](ordinary-polish-254/): five matched native pairs, nine-file integration and complete working records.
+- [Borrowed256 complete reservation history](borrowed-refinement-256/): three matched native pairs,69 business-data comparisons and the previous-name rendering addendum.
+- [Atlas257 independent Today refinement](actual-refinement-257/HANDOFF.md):56px released, complete native cold/offline/restore lifecycle and unchanged save logic.
+- [Independent-copy scope correction](release-checks/integration-251/SCOPE-CORRECTION.md).
+
+
+
+[Five-product refinement246: native comparison gallery](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-246/) · [Complete handoff](ordinary-refinement-246/HANDOFF.md).
 ## Latest sealed work and delivered refinements
 
 - [Actual cold244](actual-cold-244/03-sealed-final-review.md): Atlas241 8.4/10, Kanso239 8.5/10, original tasks and complete cold reopens.
