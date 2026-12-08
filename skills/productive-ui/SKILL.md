@@ -1,7 +1,7 @@
 ---
 name: productive-ui
 description: >-
-  Design and build polished, distinctive, working interfaces from a plain-language request. Use to create a website or app from scratch, improve an existing product, refine an already excellent interface, design systems and components, or review UI/UX and frontend quality. Covers visual direction, interaction, accessibility, responsive implementation, charts, diagrams, and browser verification. Takes design decisions for users who have no design background.
+  Design and build polished, distinctive, working interfaces from a plain-language request. Use to create a website or app from scratch, improve an existing product, refine an already excellent interface, design systems and components, or review UI/UX and frontend quality. Covers visual direction, interaction, accessibility, responsive implementation, charts, editable diagrams, project schedules with durations and critical paths, and browser verification. Takes design decisions for users who have no design background.
 ---
 
 # Productive UI
@@ -133,6 +133,7 @@ For a substantial delivery, make a cold review of the actual interface: start wi
 | Trends, scales, units, missing data, export scope | [Charts](references/charts.md) |
 | Apple HIG topic discovery, native and cross-platform framework review | [Apple guidance lookup](references/apple-guidance.md) |
 | Architecture, flow, editable diagrams, export | [Diagrams](references/diagrams.md) |
+| Client-facing schedules, dependencies, delays, all critical paths | [Schedule networks](references/schedule-networks.md) |
 | draw.io, Excalidraw, Mermaid flow/state/ER/sequence/quadrant, PlantUML graph/sequence, native review | [Diagram import](references/diagram-import.md) |
 | Point at a live element, compare variants, accept and edit source | [Live design](references/live-design.md) |
 | Focus, names, contrast, input, enlargement | [Accessibility](references/accessibility.md) |
