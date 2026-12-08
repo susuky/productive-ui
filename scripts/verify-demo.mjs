@@ -204,7 +204,7 @@ try {
       assert.equal(await page.locator('[data-ticket]').count(),0);
       await visible(page,'#inbox-start-form [name=name]');
       for(const [key,value] of Object.entries({name,email:'lea@example.test',subject,body:original}))await page.locator('#inbox-start-form [name='+key+']').fill(value);
-      await page.locator('#inbox-start-form').getByRole('button',{name:'Save',exact:true}).click();
+      await page.locator('#inbox-start-form').getByRole('button',{name:'Save conversation',exact:true}).click();
       await conversationAction(page, '#edit-conversation');
       assert.equal(await page.locator('#conversation-form [name=body]').inputValue(),original);
       await page.getByRole('button',{name:'Cancel',exact:true}).click();
