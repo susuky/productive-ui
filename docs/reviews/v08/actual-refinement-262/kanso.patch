@@ -1,0 +1,155 @@
+--- a/server/transfer.mjs
++++ b/server/transfer.mjs
+@@ -1533,7 +1533,7 @@
+   });
+   async function handleImport(req, res) {
+     const files = req.files || [], notes = [], errors = [], warnings = [], reused = [], updated = [], copied = [], reviews = [];
+-    const importSummary = { new: 0, unchanged: 0, updated: 0, conflict: 0 };
++    const importSummary = { new: 0, unchanged: 0, updated: 0, conflict: 0, attachments: 0 };
+     let decisions;
+     try { decisions = req.body.decisions ? JSON.parse(req.body.decisions) : {}; }
+     catch {
+--- a/server/workspace-backup.mjs
++++ b/server/workspace-backup.mjs
+@@ -315,6 +315,7 @@
+     for (const file of writtenAttachments) if (existsSync(file)) unlinkSync(file);
+     throw error;
+   }
++  created.importSummary = { attachments: writtenAttachments.length };
+   ctx.broadcast("workspace-restored", { count: created.length });
+   return created;
+ }
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1790,6 +1790,7 @@
+       const { response, result } = await uploadImportFiles<{
+         notes?: Note[];
+         imported?: Note[];
++        importSummary?: { attachments?: number };
+         reused?: string[];
+         updated?: string[];
+         copied?: string[];
+@@ -1842,7 +1843,8 @@
+       } else {
+         setImportReview(null);
+       }
+-      if (!problems.length && await restoreWorkspaceCaptureDrafts(selectedFiles, previousNotebooks)) {
++      const restoredDrafts = !problems.length ? await restoreWorkspaceCaptureDrafts(selectedFiles, previousNotebooks) : { drafts: 0, files: 0 };
++      if (restoredDrafts.drafts) {
+         captureStore.current = null;
+         setCaptureDraft(emptyCapture);
+       }
+@@ -1853,6 +1855,8 @@
+         updated ? uiText("已更新 ") + updated + uiText(" 篇筆記") : "",
+         copied ? uiText("另存 ") + copied + uiText(" 篇來源副本") : "",
+         result.reused?.length ? uiText("保留 ") + result.reused.length + uiText(" 篇筆記") : "",
++        result.importSummary?.attachments ? result.importSummary.attachments + uiText(" 個附件") : "",
++        restoredDrafts.drafts ? restoredDrafts.drafts + uiText(" 份草稿") + (restoredDrafts.files ? "（" + restoredDrafts.files + uiText(" 個檔案") + "）" : "") : "",
+       ].filter(Boolean);
+       setTransferFeedback({
+         title: problems.length && !summary.length ? problems.length + uiText(" 個檔案匯入失敗")
+--- a/src/components/BlockEditor.tsx
++++ b/src/components/BlockEditor.tsx
+@@ -9,7 +9,7 @@
+ import { legacyBlockId } from "../../shared/block-identity.mjs";
+ import { embeddedNoteCache, freshEmbeddedNote, rememberEmbeddedNote, preparedDatabaseEditor, loadDatabaseEditor } from "../lib/workspaceOpening";
+ import FormattingMore from "./FormattingMore";
+-import { downloadFileAttachment, fileAttachmentSpec } from "./FileAttachment";
++import { downloadFileAttachment, fileAttachmentSpec, imageAttachmentSpec } from "./FileAttachment";
+ import { checklistItemSpec } from "./ChecklistItem";
+ import DatabaseCreate from "./DatabaseCreate";
+ import { useEditorActions, dateFromQuery } from "./EditorActions";
+@@ -652,6 +652,7 @@
+     ...defaultBlockSpecs,
+     ...richBlockSpecs,
+     file: fileAttachmentSpec,
++    image: imageAttachmentSpec,
+     checkListItem: checklistItemSpec,
+     codeBlock: richCodeBlockSpec as typeof defaultBlockSpecs.codeBlock,
+     columns: createReactBlockSpec(
+--- a/src/components/FileAttachment.tsx
++++ b/src/components/FileAttachment.tsx
+@@ -1,6 +1,6 @@
+ import { t as uiText, useLocale } from "../lib/i18n";
+-import { createFileBlockConfig, defaultBlockSpecs, fileParse } from "@blocknote/core";
+-import { createReactBlockSpec, FileBlockWrapper } from "@blocknote/react";
++import { createFileBlockConfig, createImageBlockConfig, defaultBlockSpecs, fileParse } from "@blocknote/core";
++import { createReactBlockSpec, FileBlockWrapper, ImageBlock, ImageToExternalHTML } from "@blocknote/react";
+ import { Download, FileText } from "lucide-react";
+ import { useState, type PointerEvent } from "react";
+ import "./file-attachment.css";
+@@ -68,3 +68,16 @@
+       : link;
+   },
+ })();
++
++// Keep the native image editor, sizing, caption, and selection tools.
++export const imageAttachmentSpec = createReactBlockSpec(createImageBlockConfig, () => ({
++  meta: defaultBlockSpecs.image.implementation.meta,
++  parse: defaultBlockSpecs.image.implementation.parse,
++  runsBefore: ["file"],
++  render: props => <div className="kanso-image-attachment">
++    <ImageBlock {...props}/>
++    {props.block.props.url && <FileDownloadLink url={props.block.props.url} name={props.block.props.name}
++      label={props.block.props.name || uiText("圖片")} resolveFileUrl={props.editor.resolveFileUrl}/>}
++  </div>,
++  toExternalHTML: ImageToExternalHTML,
++}))();
+--- a/src/components/KnowledgeDesk.tsx
++++ b/src/components/KnowledgeDesk.tsx
+@@ -203,10 +203,10 @@
+           </div>}
+           {error && <div className="desk-error" role="alert"><span>{error}</span><button type="button" onClick={() => setRetry(value => value + 1)}>{uiText("重試")}</button></div>}
+           <ul id="desk-results" className="desk-records" aria-label={label} aria-busy={pending || (!currentRows && !error)} data-pending={!currentRows || undefined}>
+-            {displayRows.map(note => { const Icon=kindIcons[note.kind], date=note.list_updated_at ?? note.updated_at, excerpt=overviewExcerpt(note,note.match_excerpt); return <li className="desk-record" key={note.id}>
++            {displayRows.map(note => { const Icon=kindIcons[note.kind], date=note.list_updated_at ?? note.updated_at, titleMatch=Boolean(query.trim() && note.title?.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())), excerpt=overviewExcerpt(note,titleMatch ? undefined : note.match_excerpt); return <li className="desk-record" key={note.id}>
+               <button type="button" className="desk-record-open" data-desk-note={note.id} disabled={!currentRows} onPointerEnter={() => onWarm(note.id)} onFocus={() => onWarm(note.id)} onClick={() => open(note)} onKeyDown={resultKey}>
+                 <span className="desk-note-icon"><NoteIcon icon={note.icon} fallback={<Icon size={19}/>}/></span>
+-                <span className="desk-record-copy"><strong><span className="desk-record-title" title={note.title || uiText("未命名")}>{note.title || uiText("未命名")}</span>{note.favorite && <Star size={12} fill="currentColor" aria-label={uiText("已收藏")}/>}</strong>{excerpt && <span className={note.match_excerpt ? "desk-match-excerpt" : undefined}>{excerpt}</span>}</span>
++                <span className="desk-record-copy"><strong><span className="desk-record-title" title={note.title || uiText("未命名")}>{note.title || uiText("未命名")}</span>{note.favorite && <Star size={12} fill="currentColor" aria-label={uiText("已收藏")}/>}</strong>{excerpt && <span className={note.match_excerpt && !titleMatch ? "desk-match-excerpt" : undefined}>{!book && <span className="desk-preview-book">{books.get(note.notebook_id)?.name || kindLabels[note.kind]} · </span>}{excerpt}</span>}</span>
+                 <span className="desk-record-context">{!book && <span>{books.get(note.notebook_id)?.name || kindLabels[note.kind]}</span>}{date && <time dateTime={date}>{noteDate(date)}</time>}</span>
+               </button>
+               {!filtered && note.id === featured?.id && <button type="button" className="desk-record-graph" aria-label={uiText("探索關聯 ") + note.title} onClick={() => onGraph(note.id)}><Network size={16}/><span>{uiText("關聯")}</span></button>}
+--- a/src/components/file-attachment.css
++++ b/src/components/file-attachment.css
+@@ -51,3 +51,7 @@
+     height: 44px;
+   }
+ }
++
++.bn-editor .kanso-image-attachment { position:relative; inline-size:fit-content; max-inline-size:100%; }
++.bn-editor .kanso-image-attachment > .kanso-file-download { position:absolute; inset-block-start:6px; inset-inline-end:6px; display:inline-flex; align-items:center; justify-content:center; inline-size:44px; min-inline-size:44px; block-size:44px; min-block-size:44px; padding:10px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); box-shadow:0 1px 6px #0002; }
++.bn-editor .kanso-image-attachment > .kanso-file-download:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+--- a/src/components/knowledge-desk.css
++++ b/src/components/knowledge-desk.css
+@@ -294,3 +294,8 @@
+   line-height:1.2;
+   min-block-size:1.2em;
+ }
++
++.desk-preview-book { display:none; }
++@media(max-width:760px) {
++ .desk-preview-book { display:inline; color:var(--accent); }
++}
+--- a/src/lib/offlineWorkspace.ts
++++ b/src/lib/offlineWorkspace.ts
+@@ -208,7 +208,7 @@
+ }
+ 
+ export async function restoreWorkspaceCaptureDrafts(files: File[], previousNotebooks: Set<string>) {
+-  let restored = 0;
++  let restored = 0, restoredFiles = 0;
+   const available = await api<Notebook[]>("/notebooks");
+   const assigned = new Set<string>();
+   for (const file of files) {
+@@ -239,6 +239,7 @@
+     }));
+     await restoreCaptureDrafts(drafts);
+     restored += drafts.length;
+-  }
+-  return restored;
+-}
++    restoredFiles += drafts.reduce((count, draft) => count + draft.files.length, 0);
++  }
++  return { drafts: restored, files: restoredFiles };
++}

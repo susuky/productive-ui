@@ -1,0 +1,9 @@
+{
+  "label": "058-fix-real-enlarged-journal-overflow",
+  "at": "2026-12-08T08:07:37.991Z",
+  "ok": true,
+  "result": {
+    "modified": "/home/nvidia/ping/productive-ui/.artifacts/actual-refinement-262/atlas-source/apps/web/src/pages/Journal.css",
+    "buildRunner": "const cp=require('node:child_process'),node='/home/nvidia/.nvm/versions/node/v24.15.0/bin/node',source=path.join(art,'atlas-source');globalThis.atlasBuild262=(async()=>{const results=[];for(const [name,args]of [['typecheck',[path.join(source,'node_modules/typescript/bin/tsc'),'--noEmit']],['build',[path.join(source,'node_modules/vite/bin/vite.js'),'build','--config',path.join(docs,'atlas-vite-native.config.ts'),'--configLoader','native']]]){const file=path.join(out,`atlas-${name}-compact.log`),fd=fs.openSync(file,'w'),child=cp.spawn(node,args,{cwd:source,env:{...process.env,ATLAS_WEB_OUT_DIR:path.join(art,'atlas-dist'),TMPDIR:path.join(art,'private/tmp')},stdio:['ignore',fd,fd]});fs.closeSync(fd);const exit=await new Promise(resolve=>child.on('close',resolve));results.push({name,exit,log:path.relative(root,file)});if(exit)break;}if(results.every(x=>x.exit===0))fs.symlinkSync(path.join(root,'.artifacts/actual-refinement-248/atlas-dist/exercise-media'),path.join(art,'atlas-dist/exercise-media'),'dir');fs.writeFileSync(path.join(out,'atlas-build-compact-results.json'),JSON.stringify(results,null,2));return results;})();return{started:true};"
+  }
+}

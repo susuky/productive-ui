@@ -1,0 +1,1 @@
+const built=await atlasBuild262; if(built.some(x=>x.exit!==0))throw Error('Atlas build failed'); await coldRestart('atlas','after');await coldRestart('kanso','after');return{build:built,atlas:await snap('atlas','candidate-cold-open'),kanso:await snap('kanso','candidate-cold-open')};

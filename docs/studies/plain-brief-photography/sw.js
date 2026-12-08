@@ -1,4 +1,4 @@
-const CACHE='manri-canonical-254-v1';
+const CACHE='manri-canonical-254-v1-polish267';
 const FILES=['studio.css?v=214',"owner-config.js", "./", "index.html", "credits.html", "app.js?v=206", "offline.js", "evolution.css?v=206", "style.css?v=refinement6b", "assets/tainan-alley.jpg", "assets/tainan-shennong.jpg", "assets/ATTRIBUTION.json", "assets/TAINAN-SOURCES.json", "assets/favicon.svg", "assets/portrait-sun.jpg", "assets/portrait-smile.jpg", "assets/family-breakfast.jpg", "assets/family-kitchen.jpg", "assets/brand-hands.jpg", "assets/brand-studio.jpg", "assets/noto-serif-tc-display.woff2", "assets/cormorant-normal.woff2", "assets/cormorant-italic.woff2", "assets/OFL-NotoSerifTC.txt", "assets/OFL-CormorantGaramond.txt"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));

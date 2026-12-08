@@ -1,0 +1,79 @@
+(node:22714) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Real Journal hides context with its switch and renders distinct subjective source entries without averaging (793.950292ms)
+✔ Real Journal shows confirmed dated background separately from unlocated original dates and excludes inferred/inactive/deleted (117.183492ms)
+(node:22715) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Reader filters intersect precise ID, equipment, family and normalized query without merging A/B/A (522.123483ms)
+✔ Index rejects foreign/deleted rows, broken relationships and unavailable exercises under active filters (0.898229ms)
+✔ Explicit URL restores all reading conditions and normalizer keeps empty dates but excludes transient state (1.54582ms)
+✔ Bookmarks follow live cycle dates and retain explicit saved range after deletion with missing exercise visible (0.474093ms)
+✔ Bookmark list is account-scoped, latest-only and deduplicated without translating names (7.344445ms)
+✔ Bookmark retry merges the fresh preference and preserves unrelated extensions (0.69896ms)
+✔ Bookmark helper stops after a deferred read on account/privacy/unmount change (0.32359ms)
+✔ Journal separates saved periods from collapsible filters and removes duplicate coach actions (87.302474ms)
+✔ Real Journal shows only matching blocks in date and comparison views, with tags and partial status (44.056033ms)
+✔ Real Journal does not collapse equal numeric sets carrying different tags (45.3929ms)
+✔ Real save handler blocks double submit and updates no UI after ownership changes (0.764932ms)
+✔ Real Journal source link overrides URL filters and foreign/missing session uses the explicit reading URL (0.291681ms)
+✔ a scoped Journal citation reads its exact old day and only adds body records after disclosure (26.612385ms)
+✔ Real mount restores the local complete view and keyed reading position without route navigation (1.201648ms)
+✔ Explicit URL wins over local view and never restores an unrelated local reading position (0.807679ms)
+✔ Late local restoration cannot overwrite new user input or survive an account/privacy/unmount change (0.713313ms)
+✔ URL serialization preserves inactive custom dates when reading a week and switching back to range (1.130598ms)
+✔ Remote removal clears the selected bookmark action while retaining the displayed reading period (23.281024ms)
+✔ Explicit URL view is saved locally even without a later interaction, so returning without URL restores it (0.778243ms)
+✔ Late Journal hydration respects a route change before metadata, queued callbacks and animation frames (0.932763ms)
+✔ Exercise citation opens its complete owned history while honoring explicit date filters (0.67273ms)
+✔ return URLs restore comparison/month scroll even after day metadata replaces the saved view (1.414657ms)
+✔ search spans the entire history, shows matching exercises only and restores the original month when cleared (49.228911ms)
+✔ all journal day cards expose training editing and carry the exact search and return position (39.024604ms)
+✔ journal totals distinguish scheduled sets from actual attempts, including partially logged workouts (0.519893ms)
+✔ journal volume counts completed repetitions and excludes planned, failed, timed and assisted sets (0.655494ms)
+✔ property JOURNALRESTORE-01: generated hydration callback and frame interruptions never restore an obsolete owner route or reading position (35.513466ms)
+✔ property JOURNALRESTORE-02: generated return URLs restore their exact view limit and scroll independently of newer saved metadata (47.414455ms)
+✔ property JOURNALRESTORE-03: queued hydration commits preserve earlier queued input or pagination and reject changed owner privacy or repository (46.209713ms)
+(node:22716) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ property MEDIASTREAM-01: completed and cancelled media reads release their file at every chunk boundary (226.798745ms)
+(node:22718) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ all three saved training levels open their exact attachment target without saving a workout (433.947308ms)
+✔ media selection respects owner, deleted rows, exact target and draft references (1.319791ms)
+✔ upload controls distinguish report logos, workout media and meal photos and preserve gallery choice (20.61366ms)
+✔ property EXERCISEGIF-01: an exercise GIF retains every original frame and timing byte through an offline reload (124.67819ms)
+✔ offline training uploads retain atomic asset links and preview bytes after restart; detaching preserves a shared asset (11.314804ms)
+✔ attachment previews inside a completed meal form never submit the parent form (7.570234ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 37
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3754.734371
+
+✖ failing tests:
+
+test at tests/training-media-ui.test.ts:21:1
+✖ all three saved training levels open their exact attachment target without saving a workout (433.947308ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - {
+  -   id: 'bf97f90a-bfd7-421b-b2d3-f75780e29d19',
+  -   kind: 'sessions'
+  - }
+  
+      at TestContext.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/actual-refinement-262/atlas-source/tests/training-media-ui.test.ts:27:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { kind: 'sessions', id: 'bf97f90a-bfd7-421b-b2d3-f75780e29d19' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

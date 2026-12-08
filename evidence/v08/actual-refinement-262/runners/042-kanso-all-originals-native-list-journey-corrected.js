@@ -1,0 +1,1 @@
+return await new (Object.getPrototypeOf(async function(){}).constructor)(fs.readFileSync(path.join(out,'runners/kanso-all-originals-v2.js'),'utf8'))();

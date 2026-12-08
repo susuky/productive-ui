@@ -1,0 +1,1 @@
+await startRuntime('kanso-restore','after');await openProfile('kanso-restore',{width:390,height:844});const K=pages['kanso-restore'];return{shot:await snap('kanso-restore','fresh-profile-import-entry'),aria:await K.locator('body').ariaSnapshot()};

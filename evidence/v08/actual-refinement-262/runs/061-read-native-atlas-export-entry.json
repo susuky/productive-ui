@@ -1,0 +1,143 @@
+{
+  "label": "061-read-native-atlas-export-entry",
+  "at": "2026-12-08T08:08:43.466Z",
+  "ok": true,
+  "result": {
+    "atlasNativeSetup": [
+      {
+        "name": "001-launch-before.js",
+        "code": "const started=await Promise.all([startRuntime('atlas','before'),startRuntime('kanso','before')]);await Promise.all([openProfile('atlas'),openProfile('kanso')]);const shots=[await snap('atlas','initial'),await snap('kanso','initial')];return {started,shots,atlas:await pages.atlas.locator('body').ariaSnapshot(),kanso:await pages.kanso.locator('body').ariaSnapshot()};"
+      },
+      {
+        "name": "002-native-account-and-import-entries.js",
+        "code": "const A=pages.atlas,K=pages.kanso;const auth=JSON.parse(fs.readFileSync(art+'/private/atlas/access-private.json','utf8'));await A.getByRole('textbox',{name:'帳號',exact:true}).fill('Refinement262');await A.getByRole('textbox',{name:'密碼',exact:true}).fill(auth.accessCode);await A.getByRole('button',{name:'登入',exact:true}).click();await K.getByRole('button',{name:'設定',exact:true}).click();return {shots:[await snap('atlas','after-local-sign-in'),await snap('kanso','settings-import-entry')],atlas:await A.locator('body').ariaSnapshot(),kanso:await K.locator('body').ariaSnapshot()};"
+      },
+      {
+        "name": "003-native-backup-import-first-boundary.js",
+        "code": "const A=pages.atlas,K=pages.kanso;await A.getByRole('link',{name:'資料與設定',exact:true}).click();const choose=K.waitForEvent('filechooser');await K.getByRole('button',{name:'匯入檔案',exact:true}).click();const picker=await choose;await picker.setFiles(inputs.kanso);const shots=[await snap('kanso','import-first-boundary'),await snap('atlas','restore-entry')];return {shots,atlas:await A.locator('body').ariaSnapshot(),kanso:await K.locator('body').ariaSnapshot()};"
+      },
+      {
+        "name": "004-native-import-completion-and-restore-choice.js",
+        "code": "const A=pages.atlas,K=pages.kanso;await A.getByText('從完整備份還原',{exact:true}).click();await K.getByText('正在匯入 1 個檔案…',{exact:true}).waitFor({state:'hidden'});const completion=await snap('kanso','after-import-observed');await K.getByRole('button',{name:'kanso 筆記總覽',exact:true}).click();return {completion,shots:[await snap('atlas','restore-disclosure-open'),await snap('kanso','imported-overview')],atlas:await A.locator('body').ariaSnapshot(),kanso:await K.locator('body').ariaSnapshot()};"
+      }
+    ],
+    "atlasLinks": [
+      {
+        "text": "Skip to main content",
+        "aria": null
+      },
+      {
+        "text": "",
+        "aria": "Training Atlas"
+      },
+      {
+        "text": "2026-12-05\nSat\n\nMixed C — travel gym, different plates\n\n12 sets\n2,504 kg·reps\n1 original\nTrap Bar Deadlift\n24 kg × 6 repsWarm-up\n\n24 kg empty hotel trap bar; no plates in this warm-up. High handles.\n\n54 kg × 5 repsWarm-up\n74 kg × 5 repsRPE 7\n74 kg × 5 repsRPE 7.5\n74 kg × 5 repsRPE 8\nIncline Dumbbell Bench Press\n14 kg × 10 repsRPE 7\n\nPer hand; middle bench setting was steeper than home.\n\n14 kg × 10 repsRPE 8\nLat Pulldown\n35 kg × 10 repsRPE 7\n\nNumbers copied from the machine label; neutral handle.\n\n35 kg × 10 repsRPE 7.5\nFarmers Walk\n20 kg × 30 mRPE 7\n\nLoad per hand. Each trip is three 10 m lengths.\n\n20 kg × 30 mRPE 7.5\n20 kg × 30 mRPE 8\nTraining notes\n\nRiverside Hotel gym\nSleep 8 h 05 min; energy 8/10; walking planned for the afternoon.\nStart: 09:10 / End: 09:58\n\nThe hotel gym has a trap bar with a label that says 24 kg. I wrote that down before loading it because my usual gym bar is different. There were no 1.25 kg plates, so the planned total became 74 kg: the 24 kg bar plus a 25 kg plate on each side. That exact equipment difference is the point of this entry.\n\nThe carry route was ten metres from the blue mat to the water station. Three lengths counted as one trip. I stopped the timer before walking back with empty hands so the work and rest were not mixed together. The right-hand grip loosened on the final trip, but the distance stayed complete.\n\nThe incline bench had only three positions. The middle position was steeper than my home setup, so I chose 14 kg dumbbells for all ten repetitions instead of forcing the planned 16 kg. I want the next visit to show this choice clearly. The map attachment marks the route and the obstruction beside the door; keep the original image rather than a smaller replacement.\n\nTrap-bar deadlift warm-up: 24 kg × 6; 54 kg × 5\n\nOffline addition, 7 December at the station: I found the hotel equipment card in my bag. The trap-bar label was 24 kg, exactly as recorded. Keep 74 kg as the total load for all three sets. The carry route remained ten metres each way, and I want this complete note available when the network returns.",
+        "aria": null
+      },
+      {
+        "text": "Today",
+        "aria": "Today"
+      },
+      {
+        "text": "Log",
+        "aria": "Workouts"
+      },
+      {
+        "text": "Health",
+        "aria": "Health"
+      },
+      {
+        "text": "Food",
+        "aria": "Food"
+      }
+    ],
+    "atlasButtons": [
+      {
+        "text": "",
+        "aria": "Synced",
+        "title": "Records and attachments are synced"
+      },
+      {
+        "text": "",
+        "aria": "Open coach",
+        "title": ""
+      },
+      {
+        "text": "Week",
+        "aria": null,
+        "title": ""
+      },
+      {
+        "text": "Day",
+        "aria": null,
+        "title": ""
+      },
+      {
+        "text": "Month",
+        "aria": null,
+        "title": ""
+      },
+      {
+        "text": "Year",
+        "aria": null,
+        "title": ""
+      },
+      {
+        "text": "Custom range",
+        "aria": null,
+        "title": ""
+      },
+      {
+        "text": "Training cycle",
+        "aria": null,
+        "title": ""
+      },
+      {
+        "text": "Exercise",
+        "aria": null,
+        "title": ""
+      },
+      {
+        "text": "Compare",
+        "aria": null,
+        "title": ""
+      },
+      {
+        "text": "Filters",
+        "aria": "Filter training",
+        "title": ""
+      },
+      {
+        "text": "All workouts",
+        "aria": null,
+        "title": ""
+      },
+      {
+        "text": "Current period",
+        "aria": null,
+        "title": ""
+      },
+      {
+        "text": "Clear search",
+        "aria": null,
+        "title": ""
+      },
+      {
+        "text": "1 original",
+        "aria": "Open originals for this workout",
+        "title": "1 original"
+      },
+      {
+        "text": "",
+        "aria": "Edit workout",
+        "title": ""
+      },
+      {
+        "text": "More",
+        "aria": "More features",
+        "title": ""
+      }
+    ],
+    "buildResult": null
+  }
+}

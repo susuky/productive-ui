@@ -1,0 +1,471 @@
+--- a/atlas-source/apps/web/src/components/AtlasVisual.css
++++ b/atlas-source/apps/web/src/components/AtlasVisual.css
+@@ -273,7 +273,7 @@
+ .app-shell .main-content .workout-editor .set-block-tools .training-prescription>summary>strong {white-space:nowrap;}
+ .app-shell .main-content .workout-editor .session-finish {min-block-size:44px;white-space:nowrap;padding-inline:.875rem;}
+ @container training (min-width:54em) {
+- .app-shell .main-content .workout-editor .routine-block:not(.is-recorded-block) {
++ .app-shell .main-content .workout-editor .routine-block:not(.is-recorded-block):has(.previous-history) {
+   display:grid;grid-template-columns:minmax(0,1.6fr) minmax(15em,1fr);column-gap:2rem;
+  }
+  .app-shell .main-content .workout-editor .routine-block>header {grid-column:1/-1;}
+@@ -307,3 +307,11 @@
+  .app-shell .main-content .workout-editor .routine-block:not(.is-recorded-block)>header>.workout-exercise-actions {grid-column:3;grid-row:1/span 2;align-self:start;}
+  .app-shell .main-content .workout-editor .set-block-tools {margin-block:.625rem .375rem;}
+ }
++
++/* Paired work surfaces keep entered sets visible without an empty history column. */
++@container training (min-width:66rem) {
++ .app-shell .main-content .workout-editor > .workout-exercises:not(:has(.superset-member)) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; align-items:start; }
++ .app-shell .main-content .workout-editor .workout-exercises:not(:has(.superset-member)) > .training-exercise-block { min-inline-size:0; margin:0; }
++ .app-shell .main-content .workout-editor .workout-exercises:not(:has(.superset-member)) .routine-block { display:block; margin:0; padding:1rem; }
++ .app-shell .main-content .workout-editor .workout-exercises:not(:has(.superset-member)) .previous-history { margin-block-start:1rem; padding-inline-start:0; border-inline-start:0; }
++}
+--- a/atlas-source/apps/web/src/components/MediaAttachments.css
++++ b/atlas-source/apps/web/src/components/MediaAttachments.css
+@@ -28,3 +28,6 @@
+ }
+ 
+ .media-attachments .media-upload-actions>.media-capture-button {inline-size:44px;min-inline-size:44px;padding:8px}
++
++.workout-attachment-group + .workout-attachment-group { margin-block-start:1.25rem; padding-block-start:1rem; border-block-start:1px solid var(--line); }
++.workout-attachment-group > h3 { margin:0 0 .5rem; font-size:1rem; line-height:1.5; overflow-wrap:anywhere; }
+--- a/atlas-source/apps/web/src/components/MediaAttachments.tsx
++++ b/atlas-source/apps/web/src/components/MediaAttachments.tsx
+@@ -14,9 +14,9 @@
+ const VideoAnnotationPlayer = React.lazy(() => import('./VideoAnnotationPlayer.tsx').then(module => ({ default: module.VideoAnnotationPlayer })));
+ const VideoEditor = React.lazy(() => import('./VideoEditor.tsx').then(module => ({ default: module.VideoEditor })));
+ 
+-type Props = { ctx: UIContext; target?: AttachmentTarget; onAdded?: (rows: RecordRow[]) => void; onCaptured?: (rows: RecordRow[]) => void | Promise<void>; onSelected?: (rows: RecordRow[]) => void | Promise<void>; onRemoved?: (id: string) => void; imagesOnly?: boolean; capture?: boolean; draftOnly?: boolean; attachmentIds?: string[]; purpose?: 'meal' | 'training' | 'report' | 'exercise'; onBusyChange?: (busy: boolean) => void };
++type Props = { ctx: UIContext; addControls?: boolean; target?: AttachmentTarget; onAdded?: (rows: RecordRow[]) => void; onCaptured?: (rows: RecordRow[]) => void | Promise<void>; onSelected?: (rows: RecordRow[]) => void | Promise<void>; onRemoved?: (id: string) => void; imagesOnly?: boolean; capture?: boolean; draftOnly?: boolean; attachmentIds?: string[]; purpose?: 'meal' | 'training' | 'report' | 'exercise'; onBusyChange?: (busy: boolean) => void };
+ 
+-export function MediaAttachments({ ctx, target, onAdded, onCaptured, onSelected, onRemoved, imagesOnly = false, capture, draftOnly = false, attachmentIds = [], purpose, onBusyChange }: Props) {
++export function MediaAttachments({ ctx, addControls = true, target, onAdded, onCaptured, onSelected, onRemoved, imagesOnly = false, capture, draftOnly = false, attachmentIds = [], purpose, onBusyChange }: Props) {
+     const [busy, setBusy] = React.useState(false), [progress, setProgress] = React.useState(0), [error, setError] = React.useState('');
+     const [preview, setPreview] = React.useState<{ asset: RecordRow; url: string } | null>(null), [details, setDetails] = React.useState<Record<string, { thumbnail?: string; status?: string }>>({});
+     const [rows, setRows] = React.useState(ctx.rows), generation = React.useRef(0), locked = React.useRef(false), latest = React.useRef(ctx); latest.current = ctx;
+@@ -133,7 +133,7 @@
+     };
+     const chooseFiles = (event: React.ChangeEvent<HTMLInputElement>, captured = false) => { const files = Array.from(event.target.files || []); event.target.value = ''; void addFiles(files, captured); };
+     return <section className={'media-attachments' + (purposeValue === 'meal' ? ' meal-media' : '')} aria-label={t('圖片與影片')}>
+-        <div className="button-row media-upload-actions"><label className={fileButtonClass}><Icon name="plus" size={18}/>{purposeValue === 'training' ? c('加入附件', 'Add attachments', '添付ファイルを追加') : uploadLabel}<input type="file" aria-label={uploadLabel} multiple accept={accept} disabled={busy} onChange={event => chooseFiles(event)}/></label>{purposeValue === 'training' && <TrainingRecordButton ctx={ctx} target={draftOnly ? undefined : target} disabled={busy} onAdded={async asset => { onAdded?.([asset]); await refreshRows(); }}/>} {capture && <label className={fileButtonClass + ' media-capture-button'} title={captureLabel}><Icon name="camera" size={19}/><input type="file" aria-label={captureLabel} capture="environment" accept={captureImagesOnly ? 'image/*' : accept} disabled={busy} onChange={event => chooseFiles(event, true)}/></label>}</div>
++        {addControls && <div className="button-row media-upload-actions"><label className={fileButtonClass}><Icon name="plus" size={18}/>{purposeValue === 'training' ? c('加入附件', 'Add attachments', '添付ファイルを追加') : uploadLabel}<input type="file" aria-label={uploadLabel} multiple accept={accept} disabled={busy} onChange={event => chooseFiles(event)}/></label>{purposeValue === 'training' && <TrainingRecordButton ctx={ctx} target={draftOnly ? undefined : target} disabled={busy} onAdded={async asset => { onAdded?.([asset]); await refreshRows(); }}/>} {capture && <label className={fileButtonClass + ' media-capture-button'} title={captureLabel}><Icon name="camera" size={19}/><input type="file" aria-label={captureLabel} capture="environment" accept={captureImagesOnly ? 'image/*' : accept} disabled={busy} onChange={event => chooseFiles(event, true)}/></label>}</div>}
+         {busy && <p role="status">{t('保存附件…')} {Math.round(progress * 100)}%</p>}
+         {error && <p role="alert" className="error-box">{t(error)}</p>}
+         {assets.map(asset => <div key={asset.id} className="media-row">
+--- a/atlas-source/apps/web/src/components/TrainingMediaButton.tsx
++++ b/atlas-source/apps/web/src/components/TrainingMediaButton.tsx
+@@ -2,10 +2,45 @@
+ import type { RecordRow } from '../../../../packages/domain/types.ts';
+ import type { UIContext } from '../lib/context.ts';
+ import { coachText as c } from '../lib/coach-copy.ts';
++import { exerciseName } from '../lib/exercise-names.ts';
++import { mediaSelection, trainingAttachmentTargets } from '../lib/media-selection.ts';
++import { mergeScopeRows, readScopedRows, readScopedTrainingMedia } from '../lib/scoped-records.ts';
+ import { t } from '../lib/i18n.ts';
+ import { Button } from './ui.tsx';
+ 
+ const Attachments = React.lazy(() => import('./MediaAttachments.tsx').then(module => ({ default: module.MediaAttachments })));
++
++function WorkoutAttachments({ ctx, session }: { ctx: UIContext; session: RecordRow }) {
++    const [rows, setRows] = React.useState(ctx.rows), [loading, setLoading] = React.useState(true), [error, setError] = React.useState('');
++    const [attempt, retry] = React.useState(0);
++    React.useEffect(() => {
++        let active = true;
++        const refresh = async () => {
++            try {
++                const workouts = ctx.repo.readScopedView
++                    ? await readScopedRows(ctx, [{ kinds: ['sessions'], ids: [session.id], includeSessionChildren: true }])
++                    : (await Promise.all(['sessions', 'blocks', 'sets'].map(kind => ctx.repo.list(kind as RecordRow['kind'])))).flat();
++                const media = ctx.repo.readScopedView ? await readScopedTrainingMedia(ctx, workouts)
++                    : (await Promise.all([ctx.repo.list('media_links'), ctx.repo.list('media_assets')])).flat();
++                if (active) { setRows(mergeScopeRows(workouts, media)); setError(''); setLoading(false); }
++            } catch (reason: any) { if (active) { setError(reason.message); setLoading(false); } }
++        };
++        void refresh();
++        const unsubscribe = ctx.repo.onDirty?.(() => void refresh());
++        return () => { active = false; unsubscribe?.(); };
++    }, [ctx.repo, ctx.user.id, ctx.privacyGeneration, session.id, attempt]);
++    if (loading) return <p role="status">{t('載入中…')}</p>;
++    if (error) return <p role="alert">{error} <Button onClick={() => retry(value => value + 1)}>{t('重試')}</Button></p>;
++    const targets = trainingAttachmentTargets(rows, ctx.user.id, session);
++    const local = { ...ctx, rows };
++    return <div className="workout-attachment-groups">{targets.filter(target => target.kind === 'sessions' || mediaSelection(rows, ctx.user.id, { target }).assets.length > 0).map(target => {
++        const block = target.kind === 'blocks' ? target : rows.find(row => row.kind === 'blocks' && row.id === target.data.blockId);
++        const siblings = block ? targets.filter(row => row.kind === 'sets' && row.data.blockId === block.id) : [];
++        const name = target.kind === 'sessions' ? c('這次訓練', 'Workout', 'トレーニング')
++            : exerciseName(block?.data.nameSnapshot || '') + (target.kind === 'sets' ? c(' · 第 ' + (siblings.findIndex(row => row.id === target.id) + 1) + ' 組', ' · Set ' + (siblings.findIndex(row => row.id === target.id) + 1), ' · セット ' + (siblings.findIndex(row => row.id === target.id) + 1)) : '');
++        return <section key={target.id} className="workout-attachment-group" aria-label={name}>{(target.kind !== 'sessions' || mediaSelection(rows, ctx.user.id, { target }).assets.length > 0) && <h3>{name}</h3>}<Attachments addControls={target.kind === 'sessions'} ctx={local} target={{ kind: target.kind, id: target.id }} purpose="training" capture/></section>;
++    })}</div>;
++}
+ 
+ export function TrainingMediaButton({ ctx, target, disabled = false, label, accessibleLabel }: { ctx: UIContext; target?: RecordRow; disabled?: boolean; label?: string; accessibleLabel?: string }) {
+     const eligible = !!target && target.userId === ctx.user.id && !target.deletedAt && ['sessions', 'blocks', 'sets'].includes(target.kind);
+@@ -13,6 +48,6 @@
+     const caption = label || (target?.kind === 'sessions' ? c('場次圖片與影片', 'Workout images and videos', 'トレーニングの写真・動画') : target?.kind === 'blocks' ? c('動作圖片與影片', 'Exercise images and videos', '種目の写真・動画') : c('本組圖片與影片', 'Set images and videos', 'このセットの写真・動画'));
+     return <Button kind="text small training-media-button" disabled={disabled || !eligible} aria-label={accessibleLabel || caption} title={eligible ? caption : c('儲存訓練後可加入本組附件', 'Save the workout to attach media to this set', 'トレーニングを保存すると、このセットに添付できます')} onClick={() => {
+         if (!eligible) return;
+-        ctx.modal(title, <React.Suspense fallback={<p role="status">{t('載入中…')}</p>}><Attachments ctx={ctx} target={{ kind: target!.kind, id: target!.id }} purpose="training" capture/></React.Suspense>);
++        ctx.modal(title, <React.Suspense fallback={<p role="status">{t('載入中…')}</p>}>{target!.kind === 'sessions' ? <WorkoutAttachments ctx={ctx} session={target!}/> : <Attachments ctx={ctx} target={{ kind: target!.kind, id: target!.id }} purpose="training" capture/>}</React.Suspense>);
+     }}>{caption}</Button>;
+ }
+--- a/atlas-source/apps/web/src/components/TrainingReorder.tsx
++++ b/atlas-source/apps/web/src/components/TrainingReorder.tsx
+@@ -8,6 +8,9 @@
+     list: HTMLElement;
+     surface: HTMLElement;
+     source: Item;
++    startX: number;
++    x: number;
++    grid: boolean;
+     startY: number;
+     startScroll: number;
+     y: number;
+@@ -39,17 +42,24 @@
+         return drag.y < (top + bottom) / 2;
+     });
+     if (slot < 0) slot = other.length;
+-    const target = index < 0 || slot === index ? undefined : items[slot];
+-    const before = slot < index;
++    const gridTarget = drag.grid ? other.find(({ elements }) => elements.some(element => {
++        const rect = element.getBoundingClientRect();
++        return drag.x >= rect.left && drag.x <= rect.right && drag.y >= rect.top && drag.y <= rect.bottom;
++    })) : undefined;
++    const target = drag.grid ? gridTarget : index < 0 || slot === index ? undefined : items[slot];
++    const before = drag.grid ? items.findIndex(item => item.id === target?.id) < index : slot < index;
+     const marker = before ? target?.elements[0] : target?.elements.at(-1);
+     drag.surface.toggleAttribute('data-reorder-marker', !!marker);
+     if (marker) {
+         const rect = marker.getBoundingClientRect();
++        drag.surface.style.setProperty('--training-drop-x', `${drag.grid ? rect.left - drag.surface.getBoundingClientRect().left : 0}px`);
++        drag.surface.style.setProperty('--training-drop-width', drag.grid ? `${rect.width}px` : '100%');
+         drag.surface.style.setProperty('--training-drop-y', `${(before ? rect.top : rect.bottom) - drag.surface.getBoundingClientRect().top}px`);
+     }
+     drag.target = target?.id;
+     for (const element of drag.source.elements) {
+         element.dataset.reorderSource = '';
++        element.style.setProperty('--training-drag-x', `${drag.grid ? drag.x - drag.startX : 0}px`);
+         element.style.setProperty('--training-drag-y', `${drag.y - drag.startY + window.scrollY - drag.startScroll}px`);
+     }
+ }
+@@ -58,9 +68,12 @@
+     if (drag.frame != null) cancelAnimationFrame(drag.frame);
+     delete drag.surface.dataset.reorderMarker;
+     drag.surface.style.removeProperty('--training-drop-y');
++    drag.surface.style.removeProperty('--training-drop-x');
++    drag.surface.style.removeProperty('--training-drop-width');
+     for (const element of drag.source.elements) {
+         delete element.dataset.reorderSource;
+         element.style.removeProperty('--training-drag-y');
++        element.style.removeProperty('--training-drag-x');
+     }
+ }
+ 
+@@ -87,7 +100,7 @@
+         const drag = current.current;
+         if (!drag || event.pointerId !== drag.pointerId) return;
+         current.current = undefined;
+-        if (drop && drag.active) { drag.y = event.clientY; preview(drag); }
++        if (drop && drag.active) { drag.x = event.clientX; drag.y = event.clientY; preview(drag); }
+         clearDrag(drag);
+         if (drop && drag.target && !disabled) focusAfterMove(event.currentTarget, onMove, drag.target);
+     }
+@@ -116,14 +129,15 @@
+             const source = list && itemsIn(list).find(item => item.id === id);
+             if (!list || !source) return;
+             const surface = list instanceof HTMLTableElement ? list.parentElement! : list;
+-            current.current = { pointerId: event.pointerId, list, surface, source, startY: event.clientY, y: event.clientY, startScroll: window.scrollY, active: false };
++            current.current = { pointerId: event.pointerId, list, surface, source, grid: getComputedStyle(list).display === 'grid' && new Set(itemsIn(list).map(item => item.elements[0].offsetLeft)).size > 1, startX: event.clientX, x: event.clientX, startY: event.clientY, y: event.clientY, startScroll: window.scrollY, active: false };
+             handle.setPointerCapture(event.pointerId);
+         }} onPointerMove={event => {
+             const drag = current.current;
+             if (!drag || event.pointerId !== drag.pointerId) return;
++            drag.x = event.clientX;
+             drag.y = event.clientY;
+             if (!drag.active) {
+-                if (Math.abs(drag.y - drag.startY) < 6) return;
++                if (Math.hypot(drag.x - drag.startX, drag.y - drag.startY) < 6) return;
+                 drag.active = suppressClick.current = true;
+                 drag.frame = requestAnimationFrame(now => scroll(drag, now, now));
+             }
+--- a/atlas-source/apps/web/src/lib/media-selection.ts
++++ b/atlas-source/apps/web/src/lib/media-selection.ts
+@@ -1,3 +1,4 @@
++import { sortByPosition } from './training.ts';
+ import type { Kind, RecordRow } from '../../../../packages/domain/types.ts';
+ 
+ export type AttachmentTarget = { kind: Kind; id: string };
+@@ -10,3 +11,10 @@
+     const ids = new Set<string>(options.draftOnly ? options.attachmentIds || [] : [...links.map(row => row.data.mediaId), ...(target?.data.attachmentIds || [])]);
+     return { target, links, assets: live.filter(row => row.kind === 'media_assets' && ids.has(row.id)) };
+ }
++
++/** Keep every attachment attached to its actual workout, exercise, or set. */
++export function trainingAttachmentTargets(rows: readonly RecordRow[], owner: string, session: RecordRow): RecordRow[] {
++    const live = rows.filter(row => row.userId === owner && !row.deletedAt);
++    const blocks = live.filter(row => row.kind === 'blocks' && row.data.sessionId === session.id).sort(sortByPosition);
++    return [session, ...blocks.flatMap(block => [block, ...live.filter(row => row.kind === 'sets' && row.data.blockId === block.id && row.data.sessionId === session.id).sort(sortByPosition)])];
++}
+--- a/atlas-source/apps/web/src/lib/scoped-records.ts
++++ b/atlas-source/apps/web/src/lib/scoped-records.ts
+@@ -60,3 +60,17 @@
+     return { rows: available?.rows, failed: available?.failed, fresh: !!available?.rows && available.owner.recordVersion === owner?.recordVersion,
+         retry: () => setAttempt(value => value + 1) };
+ }
++
++export async function readScopedTrainingMedia(owner: RecordScopeOwner, workouts: readonly RecordRow[]): Promise<RecordRow[]> {
++    const targets = workouts.filter(row => row.userId === owner.user.id && !row.deletedAt && ['sessions', 'blocks', 'sets'].includes(row.kind));
++    const scopes = (['sessions', 'blocks', 'sets'] as const).flatMap(kind => {
++        const targetIds = targets.filter(row => row.kind === kind).map(row => row.id);
++        return targetIds.length ? [{ kinds: ['media_links'] as ['media_links'], targetKind: kind, targetIds }] : [];
++    });
++    const references = scopes.length ? await readScopedRows(owner, scopes) : [];
++    const ids = [...new Set<string>([
++        ...references.filter(row => !row.deletedAt).map(row => row.data.mediaId),
++        ...targets.flatMap(row => Array.isArray(row.data.attachmentIds) ? row.data.attachmentIds : []),
++    ])];
++    return ids.length ? references.concat(await readScopedRows(owner, [{ kinds: ['media_assets'], ids }])) : references;
++}
+--- a/atlas-source/apps/web/src/pages/Journal.css
++++ b/atlas-source/apps/web/src/pages/Journal.css
+@@ -198,3 +198,15 @@
+ .journal-period-bar > .period-nav { min-inline-size:0; max-inline-size:100%; }
+ .journal-period-bar > .period-nav > div { min-inline-size:0; }
+ .journal-shell .period-nav p span { white-space:normal; overflow-wrap:anywhere; }
++
++.journal-shell .day-actions .training-media-button { min-block-size:44px; padding-inline:.5rem; font-variant-numeric:tabular-nums; }
++
++.journal-card-totals { display:flex; align-items:center; gap:.5rem; min-inline-size:0; }
++@media(max-width:760px) {
++ .journal-shell .day-actions { flex-wrap:nowrap; gap:4px; min-inline-size:0; max-inline-size:100%; }
++ .journal-shell .journal-card-totals > span { max-inline-size:100%; overflow-wrap:anywhere; }
++ .journal-shell .journal-card-totals .journal-volume { white-space:normal; }
++ .journal-shell .day-actions .journal-card-totals { flex:1 1 auto; flex-direction:column; align-items:flex-start; gap:0; }
++ .journal-shell .day-actions .training-media-button { flex:none; padding-inline:4px; font-size:.75rem; }
++ .journal-shell .day-actions > .btn.icon { flex:none; }
++}
+--- a/atlas-source/apps/web/src/pages/Journal.tsx
++++ b/atlas-source/apps/web/src/pages/Journal.tsx
+@@ -27,7 +27,9 @@
+ import { ExerciseThumbnail } from '../components/ExerciseThumbnail.tsx';
+ import { blockExerciseMedia, exerciseCatalog } from '../lib/exercises.ts';
+ import type { ExerciseCatalog } from '../lib/exercises.ts';
+-import { mergeScopeRows, readScopedExerciseMedia, readScopedRows, readScopedWorkouts, sameRecordScope } from '../lib/scoped-records.ts';
++import { mergeScopeRows, readScopedExerciseMedia, readScopedTrainingMedia, readScopedRows, readScopedWorkouts, sameRecordScope } from '../lib/scoped-records.ts';
++import { mediaSelection, trainingAttachmentTargets } from '../lib/media-selection.ts';
++import { TrainingMediaButton } from '../components/TrainingMediaButton.tsx';
+ import './Journal.css';
+ 
+ function BodyJournalValues({ row }: any) {
+@@ -71,8 +73,9 @@
+     const sleepLabels = { main: '主睡眠', nap: '午睡／補眠', unknown: '類型未標記' };
+     const volume = journalTrainingVolume(sets, exercises);
+     const planned = sets.filter((row: RecordRow) => row.data.status === 'planned').length;
++    const originals = new Set(trainingAttachmentTargets(ctx.rows, ctx.user.id, session).flatMap(target => mediaSelection(ctx.rows, ctx.user.id, { target }).assets.map(asset => asset.id))).size;
+     const healthLabel = (metric: string) => metric === 'hrv' ? 'HRV' : metric === 'rhr' ? 'RHR' : displayValue(metric, 'metric');
+-    return <article className="day-card" data-session-id={session.id} tabIndex={onEdit ? 0 : undefined} role={onEdit ? "link" : undefined} onClick={onEdit ? (event) => { if (!(event.target as HTMLElement).closest("button, a, input, summary, details")) onEdit(); } : undefined} onKeyDown={onEdit ? (event) => { if (event.target === event.currentTarget && event.key === "Enter") { event.preventDefault(); onEdit(); } } : undefined}><header><div><time dateTime={session.data.date}>{session.data.date}</time><span>{day}</span>{sessionDisplayName(session.data) && <p>{sessionDisplayName(session.data)}</p>}</div><div className="day-actions"><small>{planned ? t`${sets.length - planned} 組已記錄` + t` · ${planned} 組待記錄` : t`${sets.length} 組`}</small>{volume > 0 && <small className="journal-volume" aria-label={t("訓練量")}>{formatMeasurement(volume, "kg")}·{t("次")}</small>}{onEdit && <Button kind="icon" aria-label={t("編輯訓練")} onClick={onEdit}><Icon name="arrow" size={18}/></Button>}</div></header><div className="day-content">{blocks.map((b: any) => <JournalExercise key={b.id} ctx={ctx} block={b} sets={setsByBlock.get(b.id) || []} exercise={exercises.get(b.data.exerciseId)} catalog={catalog}/>)}{!blocks.length && <p className="muted">{t("尚未加入動作")}</p>}</div>{session.data.note && <div className="day-note"><strong>{t("訓練筆記")}</strong><p>{session.data.note}</p></div>}{(health.length > 0 || sleeps.length > 0) && <div className="day-health">{health.map((h: any) => <span key={h.id}>{healthLabel(h.data.metric)} <b>{formatMeasurement(h.data.value, h.data.unit)}</b></span>)}{sleeps.map((s:RecordRow) => {const metrics=sleepMetrics(s.data)!;return <span key={s.id} data-sleep-id={s.id}>{t(sleepLabels[sleepType(s.data)])}{metrics.totalAsleepMs===null&&<> · {t(metrics.asleepMs===null?'睡眠區間':'已記錄睡眠')}</>}<b>{fmt((metrics.totalAsleepMs??metrics.asleepMs??metrics.durationMs)/3600000, 'h')}</b></span>;})}</div>}{healthVisible && dayContext && <DayContext context={dayContext}/>}</article>;
++    return <article className="day-card" data-session-id={session.id} tabIndex={onEdit ? 0 : undefined} role={onEdit ? "link" : undefined} onClick={onEdit ? (event) => { if (!(event.target as HTMLElement).closest("button, a, input, summary, details")) onEdit(); } : undefined} onKeyDown={onEdit ? (event) => { if (event.target === event.currentTarget && event.key === "Enter") { event.preventDefault(); onEdit(); } } : undefined}><header><div><time dateTime={session.data.date}>{session.data.date}</time><span>{day}</span>{sessionDisplayName(session.data) && <p>{sessionDisplayName(session.data)}</p>}</div><div className="day-actions"><span className="journal-card-totals"><small>{planned ? t`${sets.length - planned} 組已記錄` + t` · ${planned} 組待記錄` : t`${sets.length} 組`}</small>{volume > 0 && <small className="journal-volume" aria-label={t("訓練量")}>{formatMeasurement(volume, "kg")}·{t("次")}</small>}</span>{originals > 0 && <TrainingMediaButton ctx={ctx} target={session} label={c(originals + " 份原始附件", originals + (originals === 1 ? " original" : " originals"), originals + " 件の元ファイル")} accessibleLabel={c("開啟這次訓練的原始附件", "Open originals for this workout", "このトレーニングの元ファイルを開く")}/>}{onEdit && <Button kind="icon" aria-label={t("編輯訓練")} onClick={onEdit}><Icon name="arrow" size={18}/></Button>}</div></header><div className="day-content">{blocks.map((b: any) => <JournalExercise key={b.id} ctx={ctx} block={b} sets={setsByBlock.get(b.id) || []} exercise={exercises.get(b.data.exerciseId)} catalog={catalog}/>)}{!blocks.length && <p className="muted">{t("尚未加入動作")}</p>}</div>{session.data.note && <div className="day-note"><strong>{t("訓練筆記")}</strong><p>{session.data.note}</p></div>}{(health.length > 0 || sleeps.length > 0) && <div className="day-health">{health.map((h: any) => <span key={h.id}>{healthLabel(h.data.metric)} <b>{formatMeasurement(h.data.value, h.data.unit)}</b></span>)}{sleeps.map((s:RecordRow) => {const metrics=sleepMetrics(s.data)!;return <span key={s.id} data-sleep-id={s.id}>{t(sleepLabels[sleepType(s.data)])}{metrics.totalAsleepMs===null&&<> · {t(metrics.asleepMs===null?'睡眠區間':'已記錄睡眠')}</>}<b>{fmt((metrics.totalAsleepMs??metrics.asleepMs??metrics.durationMs)/3600000, 'h')}</b></span>;})}</div>}{healthVisible && dayContext && <DayContext context={dayContext}/>}</article>;
+ }
+ 
+ interface State extends JournalReadingView {
+@@ -194,7 +197,8 @@
+             if (!current()) return;
+             this.setState({ scoped: { owner, key, rows } });
+             const exercises = [...new Set<string>(rows.flatMap(row => row.kind === 'blocks' && !row.deletedAt ? [row.data.exerciseId] : []))];
+-            void readScopedExerciseMedia(owner, exercises, [...owner.rows, ...rows]).then(media => {
++            void Promise.all([readScopedExerciseMedia(owner, exercises, [...owner.rows, ...rows]), readScopedTrainingMedia(owner, rows)]).then(parts => {
++                const media = parts.flat();
+                 if (media.length && current()) this.setState({ scoped: { owner, key, rows: mergeScopeRows(rows, media) } });
+             }, () => {});
+         }, () => { if (current()) this.setState({ scoped: { owner, key, rows: this.scopedSnapshot()?.rows || [], failed: true } }); });
+@@ -460,7 +464,7 @@
+             const noMatches = locale === 'en' ? 'No matching training records' : locale === 'ja' ? '条件に一致するトレーニング記録がありません' : '沒有符合條件的訓練紀錄';
+             return <Empty title={filtered ? noMatches : t('這段期間還沒有訓練紀錄')} action={filtered ? <Button onClick={this.resetFilters}>{t('清除篩選')}</Button> : undefined}/>;
+         };
+-        return <>{this.returnTo && <Button kind="text small" onClick={() => ctx.goto(this.returnTo)}>{t("返回列表")}</Button>}<Heading title={t("訓練日誌")}/><div className="journal-shell"><div className="journal-toolbar"><div className="tabs">{[['week', t("週檢視")], ['day', t("日")], ['month', t("月")], ['year', t("年")], ['range', c("自訂區間", "Custom range", "日付範囲")], ['cycle', t("訓練週期")], ['exercise', t("動作")], ['compare', t("對照")]].map(([v, l]) => <button key={v} className={s.view === v ? 'selected' : ''} aria-pressed={s.view === v} onClick={() => this.setState({ view: v, filtersOpen: v === 'exercise' || s.filtersOpen })}>{l}</button>)}</div>
++        return <>{this.returnTo && <Button kind="text small" onClick={() => ctx.goto(this.returnTo)}>{t("返回列表")}</Button>}<Heading title={t("訓練日誌")}/><div className="journal-shell"><div className="journal-toolbar"><div className="tabs">{[['week', t("週檢視")], ['day', c("日", "Day", "日")], ['month', t("月")], ['year', t("年")], ['range', c("自訂區間", "Custom range", "日付範囲")], ['cycle', t("訓練週期")], ['exercise', t("動作")], ['compare', t("對照")]].map(([v, l]) => <button key={v} className={s.view === v ? 'selected' : ''} aria-pressed={s.view === v} onClick={() => this.setState({ view: v, filtersOpen: v === 'exercise' || s.filtersOpen })}>{l}</button>)}</div>
+         <div className="journal-controls">
+             <label className="search-wrap"><Icon name="search" size={17}/><input ref={this.searchInput} type="search" aria-label={t("搜尋動作、日期或筆記")} placeholder={t("搜尋動作、日期或筆記")} value={s.query} onChange={e => this.setState({ query: e.target.value, limit: 30, selectedBookmark: '' })}/></label>
+             <Button kind={'journal-filter-toggle' + (filterCount ? ' active' : '')} aria-label={filterCount ? t`篩選訓練，已套用 ${filterCount} 項` : t('篩選訓練')} aria-expanded={s.filtersOpen} aria-controls="journal-filter-panel" onClick={() => this.setState(state => ({ filtersOpen: !state.filtersOpen }))}><Icon name="settings" size={18}/>{t('篩選')}{filterCount > 0 && <span className="journal-filter-count">{filterCount}</span>}</Button>
+--- a/atlas-source/apps/web/src/pages/Training.css
++++ b/atlas-source/apps/web/src/pages/Training.css
+@@ -41,10 +41,10 @@
+ @media (hover: hover) {
+   .training-reorder-handle:hover:not([aria-disabled]) { background: var(--raised); color: var(--ink); }
+ }
+-[data-reorder-source] { position: relative; z-index: 6; translate: 0 var(--training-drag-y); background: var(--surface); box-shadow: var(--shadow); }
++[data-reorder-source] { position: relative; z-index: 6; translate: var(--training-drag-x, 0px) var(--training-drag-y); background: var(--surface); box-shadow: var(--shadow); }
+ body:has([data-reorder-source]) :is([data-reorder-list], .training-reorder-handle) { cursor: grabbing; }
+ .workout-exercises, .routine-table-wrap { position: relative; }
+-[data-reorder-marker]::after { content: ''; position: absolute; inset-inline: 0; inset-block-start: var(--training-drop-y); block-size: 2px; border-radius: 2px; background: var(--accent); z-index: 7; pointer-events: none; }
++[data-reorder-marker]::after { content: ''; position: absolute; inset-inline-start:var(--training-drop-x,0px); inline-size:var(--training-drop-width,100%); inset-block-start: var(--training-drop-y); block-size: 2px; border-radius: 2px; background: var(--accent); z-index: 7; pointer-events: none; }
+ @media (forced-colors: active) { [data-reorder-marker]::after { border-block-start: 2px solid Highlight; } }
+ .workout-quick-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: .5rem; padding-block: .5rem; }
+ .workout-quick-actions > .workout-icon-action { flex: 0 0 2.75rem; inline-size: 2.75rem; block-size: 2.75rem; min-inline-size: 2.75rem; min-block-size: 2.75rem; padding: .625rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); box-shadow: inset 0 1px 0 var(--hairline); }
+--- a/atlas-source/tests/training-media-ui.test.ts
++++ b/atlas-source/tests/training-media-ui.test.ts
+@@ -24,7 +24,8 @@
+         const target = row(kind, {}), button = TrainingMediaButton({ ctx, target });
+         assert.equal(button.props.disabled, false); button.props.onClick();
+         const content = modals.at(-1)[1].props.children;
+-        assert.deepEqual(content.props.target, { kind, id: target.id }); assert.equal(content.props.purpose, 'training');
++        if (kind === 'sessions') assert.equal(content.props.session, target);
++        else { assert.deepEqual(content.props.target, { kind, id: target.id }); assert.equal(content.props.purpose, 'training'); }
+     }
+     for (const target of [undefined, row('sets', {}, 'another-owner'), { ...row('sets', {}), deletedAt: '2026-10-22T01:00:00Z' }, row('nutrition_records', {})]) {
+         const button = TrainingMediaButton({ ctx, target }); assert.equal(button.props.disabled, true); button.props.onClick();
+--- a/kanso-source/server/transfer.mjs
++++ b/kanso-source/server/transfer.mjs
+@@ -1533,7 +1533,7 @@
+   });
+   async function handleImport(req, res) {
+     const files = req.files || [], notes = [], errors = [], warnings = [], reused = [], updated = [], copied = [], reviews = [];
+-    const importSummary = { new: 0, unchanged: 0, updated: 0, conflict: 0 };
++    const importSummary = { new: 0, unchanged: 0, updated: 0, conflict: 0, attachments: 0 };
+     let decisions;
+     try { decisions = req.body.decisions ? JSON.parse(req.body.decisions) : {}; }
+     catch {
+--- a/kanso-source/server/workspace-backup.mjs
++++ b/kanso-source/server/workspace-backup.mjs
+@@ -315,6 +315,7 @@
+     for (const file of writtenAttachments) if (existsSync(file)) unlinkSync(file);
+     throw error;
+   }
++  created.importSummary = { attachments: writtenAttachments.length };
+   ctx.broadcast("workspace-restored", { count: created.length });
+   return created;
+ }
+--- a/kanso-source/src/App.tsx
++++ b/kanso-source/src/App.tsx
+@@ -1790,6 +1790,7 @@
+       const { response, result } = await uploadImportFiles<{
+         notes?: Note[];
+         imported?: Note[];
++        importSummary?: { attachments?: number };
+         reused?: string[];
+         updated?: string[];
+         copied?: string[];
+@@ -1842,7 +1843,8 @@
+       } else {
+         setImportReview(null);
+       }
+-      if (!problems.length && await restoreWorkspaceCaptureDrafts(selectedFiles, previousNotebooks)) {
++      const restoredDrafts = !problems.length ? await restoreWorkspaceCaptureDrafts(selectedFiles, previousNotebooks) : { drafts: 0, files: 0 };
++      if (restoredDrafts.drafts) {
+         captureStore.current = null;
+         setCaptureDraft(emptyCapture);
+       }
+@@ -1853,6 +1855,8 @@
+         updated ? uiText("已更新 ") + updated + uiText(" 篇筆記") : "",
+         copied ? uiText("另存 ") + copied + uiText(" 篇來源副本") : "",
+         result.reused?.length ? uiText("保留 ") + result.reused.length + uiText(" 篇筆記") : "",
++        result.importSummary?.attachments ? result.importSummary.attachments + uiText(" 個附件") : "",
++        restoredDrafts.drafts ? restoredDrafts.drafts + uiText(" 份草稿") + (restoredDrafts.files ? "（" + restoredDrafts.files + uiText(" 個檔案") + "）" : "") : "",
+       ].filter(Boolean);
+       setTransferFeedback({
+         title: problems.length && !summary.length ? problems.length + uiText(" 個檔案匯入失敗")
+--- a/kanso-source/src/components/BlockEditor.tsx
++++ b/kanso-source/src/components/BlockEditor.tsx
+@@ -9,7 +9,7 @@
+ import { legacyBlockId } from "../../shared/block-identity.mjs";
+ import { embeddedNoteCache, freshEmbeddedNote, rememberEmbeddedNote, preparedDatabaseEditor, loadDatabaseEditor } from "../lib/workspaceOpening";
+ import FormattingMore from "./FormattingMore";
+-import { downloadFileAttachment, fileAttachmentSpec } from "./FileAttachment";
++import { downloadFileAttachment, fileAttachmentSpec, imageAttachmentSpec } from "./FileAttachment";
+ import { checklistItemSpec } from "./ChecklistItem";
+ import DatabaseCreate from "./DatabaseCreate";
+ import { useEditorActions, dateFromQuery } from "./EditorActions";
+@@ -652,6 +652,7 @@
+     ...defaultBlockSpecs,
+     ...richBlockSpecs,
+     file: fileAttachmentSpec,
++    image: imageAttachmentSpec,
+     checkListItem: checklistItemSpec,
+     codeBlock: richCodeBlockSpec as typeof defaultBlockSpecs.codeBlock,
+     columns: createReactBlockSpec(
+--- a/kanso-source/src/components/FileAttachment.tsx
++++ b/kanso-source/src/components/FileAttachment.tsx
+@@ -1,6 +1,6 @@
+ import { t as uiText, useLocale } from "../lib/i18n";
+-import { createFileBlockConfig, defaultBlockSpecs, fileParse } from "@blocknote/core";
+-import { createReactBlockSpec, FileBlockWrapper } from "@blocknote/react";
++import { createFileBlockConfig, createImageBlockConfig, defaultBlockSpecs, fileParse } from "@blocknote/core";
++import { createReactBlockSpec, FileBlockWrapper, ImageBlock, ImageToExternalHTML } from "@blocknote/react";
+ import { Download, FileText } from "lucide-react";
+ import { useState, type PointerEvent } from "react";
+ import "./file-attachment.css";
+@@ -68,3 +68,16 @@
+       : link;
+   },
+ })();
++
++// Keep the native image editor, sizing, caption, and selection tools.
++export const imageAttachmentSpec = createReactBlockSpec(createImageBlockConfig, () => ({
++  meta: defaultBlockSpecs.image.implementation.meta,
++  parse: defaultBlockSpecs.image.implementation.parse,
++  runsBefore: ["file"],
++  render: props => <div className="kanso-image-attachment">
++    <ImageBlock {...props}/>
++    {props.block.props.url && <FileDownloadLink url={props.block.props.url} name={props.block.props.name}
++      label={props.block.props.name || uiText("圖片")} resolveFileUrl={props.editor.resolveFileUrl}/>}
++  </div>,
++  toExternalHTML: ImageToExternalHTML,
++}))();
+--- a/kanso-source/src/components/KnowledgeDesk.tsx
++++ b/kanso-source/src/components/KnowledgeDesk.tsx
+@@ -203,10 +203,10 @@
+           </div>}
+           {error && <div className="desk-error" role="alert"><span>{error}</span><button type="button" onClick={() => setRetry(value => value + 1)}>{uiText("重試")}</button></div>}
+           <ul id="desk-results" className="desk-records" aria-label={label} aria-busy={pending || (!currentRows && !error)} data-pending={!currentRows || undefined}>
+-            {displayRows.map(note => { const Icon=kindIcons[note.kind], date=note.list_updated_at ?? note.updated_at, excerpt=overviewExcerpt(note,note.match_excerpt); return <li className="desk-record" key={note.id}>
++            {displayRows.map(note => { const Icon=kindIcons[note.kind], date=note.list_updated_at ?? note.updated_at, titleMatch=Boolean(query.trim() && note.title?.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())), excerpt=overviewExcerpt(note,titleMatch ? undefined : note.match_excerpt); return <li className="desk-record" key={note.id}>
+               <button type="button" className="desk-record-open" data-desk-note={note.id} disabled={!currentRows} onPointerEnter={() => onWarm(note.id)} onFocus={() => onWarm(note.id)} onClick={() => open(note)} onKeyDown={resultKey}>
+                 <span className="desk-note-icon"><NoteIcon icon={note.icon} fallback={<Icon size={19}/>}/></span>
+-                <span className="desk-record-copy"><strong><span className="desk-record-title" title={note.title || uiText("未命名")}>{note.title || uiText("未命名")}</span>{note.favorite && <Star size={12} fill="currentColor" aria-label={uiText("已收藏")}/>}</strong>{excerpt && <span className={note.match_excerpt ? "desk-match-excerpt" : undefined}>{excerpt}</span>}</span>
++                <span className="desk-record-copy"><strong><span className="desk-record-title" title={note.title || uiText("未命名")}>{note.title || uiText("未命名")}</span>{note.favorite && <Star size={12} fill="currentColor" aria-label={uiText("已收藏")}/>}</strong>{excerpt && <span className={note.match_excerpt && !titleMatch ? "desk-match-excerpt" : undefined}>{!book && <span className="desk-preview-book">{books.get(note.notebook_id)?.name || kindLabels[note.kind]} · </span>}{excerpt}</span>}</span>
+                 <span className="desk-record-context">{!book && <span>{books.get(note.notebook_id)?.name || kindLabels[note.kind]}</span>}{date && <time dateTime={date}>{noteDate(date)}</time>}</span>
+               </button>
+               {!filtered && note.id === featured?.id && <button type="button" className="desk-record-graph" aria-label={uiText("探索關聯 ") + note.title} onClick={() => onGraph(note.id)}><Network size={16}/><span>{uiText("關聯")}</span></button>}
+--- a/kanso-source/src/components/file-attachment.css
++++ b/kanso-source/src/components/file-attachment.css
+@@ -51,3 +51,7 @@
+     height: 44px;
+   }
+ }
++
++.bn-editor .kanso-image-attachment { position:relative; inline-size:fit-content; max-inline-size:100%; }
++.bn-editor .kanso-image-attachment > .kanso-file-download { position:absolute; inset-block-start:6px; inset-inline-end:6px; display:inline-flex; align-items:center; justify-content:center; inline-size:44px; min-inline-size:44px; block-size:44px; min-block-size:44px; padding:10px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); box-shadow:0 1px 6px #0002; }
++.bn-editor .kanso-image-attachment > .kanso-file-download:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+--- a/kanso-source/src/components/knowledge-desk.css
++++ b/kanso-source/src/components/knowledge-desk.css
+@@ -294,3 +294,8 @@
+   line-height:1.2;
+   min-block-size:1.2em;
+ }
++
++.desk-preview-book { display:none; }
++@media(max-width:760px) {
++ .desk-preview-book { display:inline; color:var(--accent); }
++}
+--- a/kanso-source/src/lib/offlineWorkspace.ts
++++ b/kanso-source/src/lib/offlineWorkspace.ts
+@@ -208,7 +208,7 @@
+ }
+ 
+ export async function restoreWorkspaceCaptureDrafts(files: File[], previousNotebooks: Set<string>) {
+-  let restored = 0;
++  let restored = 0, restoredFiles = 0;
+   const available = await api<Notebook[]>("/notebooks");
+   const assigned = new Set<string>();
+   for (const file of files) {
+@@ -239,6 +239,7 @@
+     }));
+     await restoreCaptureDrafts(drafts);
+     restored += drafts.length;
+-  }
+-  return restored;
+-}
++    restoredFiles += drafts.reduce((count, draft) => count + draft.files.length, 0);
++  }
++  return { drafts: restored, files: restoredFiles };
++}

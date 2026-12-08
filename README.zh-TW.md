@@ -32,12 +32,12 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 | 產品 | 可以實際操作什麼 | 查看改進過程 |
 |---|---|---|
-| [留白 Frame Studio](https://susuky.github.io/productive-ui/studies/frame-studio/) | 放入自己的作品、選裱框材料、比較價格，保存完整報價。 | [原始需求與首次交付](docs/reviews/v08/novice-builder-201/README.md) · [後續改進](docs/reviews/v08/ordinary-refinement-246/HANDOFF.md) |
-| [慢日 MANRI](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) | 帶著原始參考圖準備詢問，並在攝影師工作區安排後續聯絡。 | [原始需求與兩個視覺方向](docs/reviews/v08/brand-first-40/README.md) · [最新改動](docs/reviews/v08/ordinary-refinement-246/HANDOFF.md) |
+| [留白 Frame Studio](https://susuky.github.io/productive-ui/studies/frame-studio/) | 放入自己的作品、選裱框材料、比較價格，保存完整報價。 | [原始需求與首次交付](docs/reviews/v08/novice-builder-201/README.md) · [後續改進](docs/reviews/v08/ordinary-polish-267/HANDOFF.md) |
+| [慢日 MANRI](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) | 帶著原始參考圖準備詢問，並在攝影師工作區安排後續聯絡。 | [原始需求與兩個視覺方向](docs/reviews/v08/brand-first-40/README.md) · [最新改動](docs/reviews/v08/ordinary-polish-267/HANDOFF.md) |
 | [頁邊書店](https://susuky.github.io/productive-ui/studies/plain-brief-bookshop/refinement-18/) | 找一本書、預約到店取書，再接著完成第二筆預約。 | [取書日期、完整資料與手機前後對比](docs/reviews/v08/bookshop-date-233/HANDOFF.md) |
-| [Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | 在對話與完整文件間接續工作，保存或移轉整個工作區。 | [最新操作改善](docs/reviews/v08/ordinary-refinement-246/HANDOFF.md) |
-| [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/) | 使用自己的原稿，選印刷細節，在手機上準備完整生產報價。 | [最新前後對比](docs/reviews/v08/ordinary-refinement-246/HANDOFF.md) |
-| [借物所](https://susuky.github.io/productive-ui/studies/borrowed-workshop/candidate-v2/) | 借還社區工具、直接更正借用人與預約，接續草稿並完整還原。 | [普通需求與封存評估](docs/reviews/v08/sole-skill-cold-240/PRODUCT-SCORE.md) · [原生前後對比](https://susuky.github.io/productive-ui/reviews/v08/borrowed-evolution-243/) |
+| [Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | 在對話與完整文件間接續工作，保存或移轉整個工作區。 | [最新操作改善](docs/reviews/v08/ordinary-polish-267/HANDOFF.md) |
+| [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/) | 使用自己的原稿，選印刷細節，在手機上準備完整生產報價。 | [最新前後對比](docs/reviews/v08/ordinary-refinement-265/HANDOFF.md) |
+| [借物所](https://susuky.github.io/productive-ui/studies/borrowed-workshop/candidate-v2/) | 借還社區工具、直接更正借用人與預約，接續草稿並完整還原。 | [普通需求與封存評估](docs/reviews/v08/sole-skill-cold-240/PRODUCT-SCORE.md) · [原生前後對比](https://susuky.github.io/productive-ui/reviews/v08/ordinary-polish-267/comparison.html) |
 
 [最新原生前後對比](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-246/)：五個作品的 18 組桌面與手機畫面，含文件大綱、書籍詳情、攝影詢問與製作工作區；refinement246 的 37 組實測已完成，前輪封存評分仍標示其確切受評版本。
 
@@ -48,6 +48,10 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 最新整合讓 MANRI 的家庭照片保留臉部、下一位客戶從乾淨草稿開始；Stillwork 的原圖關閉控制與 Morrow 的數量比較更清楚好用。[五組254原生比較](https://susuky.github.io/productive-ui/reviews/v08/ordinary-polish-254/)。借物所256保留取消預約前後的完整內容與更正姓名，69項業務資料比對通過，[另附三組原生比較](https://susuky.github.io/productive-ui/reviews/v08/borrowed-refinement-256/)。Atlas257 的獨立副本移除重複入口，釋出56px垂直空間；91筆紀錄與3個原始附件跨冷啟動、離線、還原及下一次編輯保留。[完整來源與實際操作](docs/reviews/v08/actual-refinement-257/HANDOFF.md)。
 
 [報名台259](https://susuky.github.io/productive-ui/reviews/v08/skill-refinement-259/)：六組工作清單與編輯對比。[Morrow265](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-265/)：六組原稿與手機標題對比。[工作台268](https://susuky.github.io/productive-ui/reviews/v08/skill-refinement-268/)：九組日常更正、完成紀錄與返回工作對比。
+
+[Atlas 與 Kanso262](https://susuky.github.io/productive-ui/reviews/v08/actual-refinement-262/) 新增 **18 組原生對照**：桌面並排訓練、直接找到原始附件、可區分的同名長標題搜尋結果，以及完整匯入數量。Atlas 的 91 筆紀錄與三份原檔、Kanso 的 12 篇筆記與十份原檔，加上未完成輸入及其附件，均完成原生移轉與後續編輯。
+
+[五產品267對照](https://susuky.github.io/productive-ui/reviews/v08/ordinary-polish-267/comparison.html) 新增 **20 組原生對照**。頁邊第一排書架提前 58px，每本書各自保留未完成編輯；Stillwork、慢日、Frame 與借物所精修既有工作畫面。完整長文與原圖均保留。這 38 組有各自的來源，原有 503 組目錄也繼續保留。
 
 ## 從實際使用中自主改進
 
@@ -77,6 +81,9 @@ Skill 依需求載入視覺方向、字體、色彩、版面、互動、動態�
 | Morrow254 · cold260 | 95/100 | Yes | No |
 | Frame246 · cold260 | 97/100 | Yes | Yes |
 | 借物所256 · cold260 | 96/100 | Yes | Yes |
+
+**頁邊267後續發現：** 舊246版本在儲存另一本書時會清掉未完成的新書草稿。267改為每本書各自保留草稿；原始草稿、兩份同時未完成的編輯、全新環境還原、後續儲存與各自取消，均通過原生操作。cold260原分數繼續附在當時的來源版本。[原始失敗、修正及完整證據](docs/reviews/v08/ordinary-polish-267/HANDOFF.md)。262/267正在接受新的264/271獨立評審，目前未替新版指派分數。
+
 
 [六產品 cold260](docs/reviews/v08/ordinary-cold-260/product-review.md) · [Atlas 與 Kanso cold258](docs/reviews/v08/actual-cold-258/REVIEW.md)
 

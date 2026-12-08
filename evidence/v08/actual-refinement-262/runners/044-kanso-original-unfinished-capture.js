@@ -1,0 +1,1 @@
+const K=pages.kanso;await K.getByRole('button',{name:/快速記錄/}).first().click();const dialog=K.getByRole('dialog');await dialog.waitFor();return{shot:await snap('kanso','original-unfinished-capture-and-file'),aria:await dialog.ariaSnapshot()};

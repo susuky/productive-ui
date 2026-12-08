@@ -1,0 +1,1 @@
+const previous=fs.readFileSync(path.join(out,'runners',fs.readdirSync(path.join(out,'runners')).find(x=>x.startsWith('031-'))),'utf8').replaceAll('compact','enlargement');return await new (Object.getPrototypeOf(async function(){}).constructor)(previous)();
