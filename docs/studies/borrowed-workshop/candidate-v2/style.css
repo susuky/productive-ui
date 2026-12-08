@@ -188,3 +188,46 @@ main{padding-top:24px}
  .filters{justify-content:flex-start;gap:2px 4px}
  .quick-action{min-width:max-content}
 }
+
+/* 276: present current work completely, with separate place and contact. */
+.current .loan-facts{margin:16px 0;display:grid;gap:12px;font-size:.9375rem;line-height:1.65}
+.loan-facts>div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:12px}
+.loan-facts dt{color:#5c6a60;font-size:.8125rem;padding-top:.15em}
+.loan-facts dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.loan-note{margin-top:18px;padding:16px 0 0;border-top:1px solid #d9e1d7}
+.loan-note h3{margin:0 0 7px;font-size:.8125rem;color:#4a6553;font-weight:600}
+.loan-note p{margin:0;line-height:1.8;font-size:.9375rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.detail-code,.detail-meta,.tool-title .code,.tool-location small,.tool-state small,.queue-list small{font-size:.8125rem;line-height:1.6}
+.tool-record .draft-tag{display:inline-flex;align-items:center;align-self:flex-start;justify-self:start;width:fit-content;font-size:.8125rem;font-weight:650;line-height:1.4;color:#714a10;background:#f4e6c6;border:1px solid #e3cca0;border-radius:4px;padding:4px 7px;margin-top:6px}
+#editor textarea{field-sizing:content;min-height:7em;height:auto;max-height:none;resize:vertical;overflow-y:hidden;line-height:1.8}
+#editor .context-line{font-size:.9375rem;line-height:1.65;white-space:normal;overflow-wrap:anywhere}
+#editor form>footer button{white-space:nowrap;flex-shrink:0}
+.detail-meta:has(>button:only-child){justify-content:flex-end;padding-top:8px}
+@media(max-width:650px){
+ #editor[open],#detail-dialog[open]{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none}
+ #editor[open]{display:flex}
+ #editor form,#operation-form{width:100%;height:100%;max-height:none;display:flex;flex-direction:column;min-height:0}
+ #editor form>header{padding:16px;flex:none;border-bottom:1px solid #dde2d9}
+ #editor form>header h2{font-size:1.375rem;line-height:1.35;margin:0}
+ #editor .form-body{padding:20px 16px;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+ #editor form>footer{padding:12px 16px max(12px,env(safe-area-inset-bottom));flex:none;gap:10px;flex-wrap:wrap;border-top:1px solid #dde2d9}
+ #editor .fields{grid-template-columns:minmax(0,1fr);gap:18px}
+ #editor .fields label{font-size:.9375rem;line-height:1.5}
+ #editor .fields input,#editor .fields select,#editor .fields textarea{font-size:1rem;width:100%;min-width:0}
+ #editor .form-status{flex-basis:100%;font-size:.8125rem;margin:0}
+ #detail-dialog{padding:0}
+ #detail-dialog .mobile-detail-head{padding:8px 16px}
+ #mobile-detail{max-height:none;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+ #mobile-detail .detail-head{padding:12px 16px 20px}
+ #mobile-detail .detail-body{padding:0 16px 28px}
+ #mobile-detail h2{font-size:1.5rem;line-height:1.5}
+ #mobile-detail .person{font-size:1.5rem}
+ .loan-facts>div{grid-template-columns:minmax(0,1fr);gap:2px}
+ .loan-facts dt{font-size:.8125rem}
+ .loan-facts dd,.loan-note p{font-size:1rem}
+ #mobile-detail .current{padding:0 0 20px}
+ .detail-actions{gap:10px;flex-wrap:wrap}
+ .detail-actions button{min-height:44px;white-space:nowrap}
+}
+
+@media(max-width:650px){html:has(dialog[open]){overflow:hidden}#editor[open],#detail-dialog[open]{width:100vw;max-width:100vw}}

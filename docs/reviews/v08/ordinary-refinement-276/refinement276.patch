@@ -1,0 +1,544 @@
+--- a/docs/demo/demo.js
++++ b/docs/demo/demo.js
+@@ -70,7 +70,7 @@
+ let selectedTicket = state.tickets.some(t=>t.id===returnView.selectedTicket) ? returnView.selectedTicket : state.tickets.find(t=>t.status!=='archived')?.id ?? null;
+ let selectedNote = state.notes.some(n=>n.id===recoveredSelection) ? recoveredSelection : state.notes[0]?.id ?? null;
+ let inboxQuery = '', inboxFilter = 'active', detailOpen = returnView.scene===scene ? returnView.detailOpen===true : scene==='editor'&&state.documentView?.detailOpen===true, notesQuery = '';
+-let range = 14, analyticsView = 'chart', editorPreview = state.documentView?.preview===true;
++let range = 14, analyticsView = 'chart', editorPreview = true;
+ let undoArchive = null, toastTimer;
+ const positions = new Map(state.documentView?.positions);
+ let renderedScene = null;
+@@ -104,7 +104,7 @@
+  return !saved||saved.title!==note.title||saved.body!==note.body||images.length!==previous.length||images.some((image,index)=>image.id!==previous[index]?.id);
+ }
+ function noteImages(note) {
+- return (note.attachments||[]).map(image=>'<figure data-image="'+esc(image.id)+'"><button type="button" class="document-image-link" data-open-image="'+esc(image.id)+'" aria-label="View original '+esc(image.name)+'"><img src="'+esc(image.dataURL)+'" alt="" width="'+image.width+'" height="'+image.height+'"><span>'+esc(image.name)+'</span></button></figure>').join('');
++ return (note.attachments||[]).map(image=>'<figure data-image="'+esc(image.id)+'"><button type="button" class="document-image-link" data-open-image="'+esc(image.id)+'" aria-label="View original '+esc(image.name)+'"><img src="'+esc(image.dataURL)+'" alt="" width="'+image.width+'" height="'+image.height+'"><span>'+esc(image.name)+'</span></button><a class="document-image-download" href="'+esc(image.dataURL)+'" download="'+esc(image.name)+'">Download original</a></figure>').join('');
+ }
+ function refreshNoteImages(){
+  const container=$('#note-images'),note=noteById();if(!container||!note)return;
+@@ -294,6 +294,7 @@
+   if(renderedScene==='editor')rememberDocumentPosition(renderedRecord);
+ }
+ function render() {
++  $('.demo-bar').append($('.demo-options'));
+   rememberWorkspacePosition();
+   if(scene==='inbox'&&!visibleTickets().some(t=>t.id===selectedTicket))selectedTicket=visibleTickets()[0]?.id??null;
+   syncControls();
+@@ -314,7 +315,7 @@
+     if(editorPreview&&reading?.offset===0&&reading.top>=0)region.scrollTop=0;
+     if(area&&saved){area.setSelectionRange(saved.start,saved.end,saved.direction);area.scrollTop=saved.areaScrollTop;}
+   }
+-  placeToast();bindWorkspaceMenus();
++  placeTransfer();placeToast();bindWorkspaceMenus();
+ }
+ function changeScene(next){$('.scene-picker').open=false;if(next===scene)return;const fromSidebar=document.activeElement?.matches('[data-nav]');scene=next;detailOpen=false;render();if(fromSidebar)$('[data-nav="'+scene+'"]')?.focus();}
+ function visibleTickets() {
+@@ -359,7 +360,7 @@
+     const previous=selectedTicket;
+     if(!visibleTickets().some(t=>t.id===selectedTicket))selectedTicket=visibleTickets()[0]?.id??null;
+     $('#ticket-list').innerHTML=ticketList();$('#ticket-list').scrollTop=0;bindTicketList();
+-    if(previous!==selectedTicket){$('#thread').innerHTML=thread();renderedRecord=selectedTicket;bindThread();}
++    if(previous!==selectedTicket){$('.demo-bar').append($('.demo-options'));$('#thread').innerHTML=thread();renderedRecord=selectedTicket;bindThread();placeTransfer();}
+   });
+   $('#inbox-filter').addEventListener('change',e=>{inboxFilter=e.target.value;selectedTicket=visibleTickets()[0]?.id??null;render();$('#inbox-filter').focus();});
+   $$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{inboxFilter=b.dataset.filter;selectedTicket=visibleTickets()[0]?.id??null;render();$('[data-filter="'+inboxFilter+'"]')?.focus();}));
+@@ -410,7 +411,7 @@
+   const rows=state.notes.map(note=>'<button class="note-row '+(note.id===selectedNote?'selected':'')+'" data-note="'+note.id+'" data-record aria-pressed="'+(note.id===selectedNote)+'"><strong>'+esc(note.title||'Untitled')+'</strong><small>'+(dirtyNotes.has(note.id)?'Draft':activityTime('document',note.id))+'</small><p>'+esc(noteExcerpt(note.body,note.title))+'</p></button>').join('');
+   return heading('Documents','Create, organize, and manage your documents in your personal workspace.','<button class="btn" id="new-note">'+icon('plus')+'New</button>'+(linkedConversation?'<button class="btn linked-conversation" id="open-linked-conversation" aria-label="Reply in linked conversation" title="Open linked conversation">'+icon('arrow')+'<span class="linked-desktop-label">Conversation</span><span class="linked-phone-label">Reply</span></button>':'')+'<button class="btn primary" id="save-note"'+(!n||!dirtyNotes.has(n.id)?' disabled':'')+'>'+icon('check')+'<span class="save-label">'+(dirtyNotes.has(n?.id)?'Save':'Saved')+'</span></button><details class="notes-data-menu"><summary aria-label="Document actions" title="Document actions">'+icon('more')+'</summary><div>'+(linkedConversation?'<button type="button" id="unlink-conversation">Unlink conversation</button>':'')+(n?'<button type="button" id="delete-note">Delete document</button>':'')+'</div></details>',state.notes.length+(state.notes.length===1?' note':' notes'))+
+     banner('A home for your ideas','Capture your thoughts, revise your documents, and keep your work together.')+
+-    '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents"><div class="notes-list-head"><label class="note-search">'+icon('search')+'<span class="visually-hidden">Search notes</span><input type="search" id="notes-search" placeholder="Search notes" value="'+esc(notesQuery)+'"></label></div>'+rows+'<p class="notes-empty" hidden>No notes found.</p></section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><button class="icon-btn" id="redo-edit" aria-label="Redo edit" title="Redo">'+icon('redo')+'</button><button class="icon-btn" id="attach-note-image" aria-label="Attach image" title="Attach image">'+icon('image')+'</button><input id="note-image-file" type="file" accept="image/*" multiple hidden><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'<span class="outline-action-label">Outline</span></summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><div id="note-images" class="document-images"'+(n.attachments?.length?'':' hidden')+'>'+noteImages(n)+'</div><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document preview" tabindex="-1"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Edit':'Read')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty document-start"><button class="btn" id="empty-new-note"><span class="start-document-plus" aria-hidden="true">+</span>New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
++    '<div class="editor-workspace '+(detailOpen?'mobile-detail':'')+'" data-workspace data-role="workspace-content"><section class="notes-panel" aria-label="Documents"><div class="notes-list-head"><label class="note-search">'+icon('search')+'<span class="visually-hidden">Search notes</span><input type="search" id="notes-search" placeholder="Search notes" value="'+esc(notesQuery)+'"></label></div>'+rows+'<p class="notes-empty" hidden>No notes found.</p></section><section class="editor-panel" aria-label="Document editor">'+(n?'<div class="document-tools"><button class="btn mobile-back" id="back-notes" aria-label="Back to documents">'+icon('arrow')+'</button><button class="icon-btn" data-format="heading" aria-label="Insert heading" title="Heading"><strong>H</strong></button><span class="separator"></span><button class="icon-btn" data-format="bold" aria-label="Make selection bold" title="Bold"><strong>B</strong></button><button class="icon-btn" data-format="italic" aria-label="Make selection italic" title="Italic"><em>I</em></button><button class="icon-btn" data-format="list" aria-label="Insert list" title="List">'+icon('list')+'</button><span class="separator"></span><button class="icon-btn" id="undo-edit" aria-label="Undo edit" title="Undo">'+icon('undo')+'</button><button class="icon-btn" id="redo-edit" aria-label="Redo edit" title="Redo">'+icon('redo')+'</button><button class="icon-btn" id="attach-note-image" aria-label="Attach image" title="Attach image">'+icon('image')+'</button><input id="note-image-file" type="file" accept="image/*" multiple hidden><details class="outline-menu"><summary aria-label="Document outline" title="Document outline">'+icon('list')+'<span class="outline-action-label">Outline</span></summary><div class="outline-menu-items">'+outline(n.body)+'</div></details></div><div class="document-content"><label class="visually-hidden" for="note-title">Document title</label><textarea class="document-title" id="note-title" rows="1" placeholder="Untitled">'+esc(n.title)+'</textarea><div id="note-images" class="document-images"'+(n.attachments?.length?'':' hidden')+'>'+noteImages(n)+'</div><label class="visually-hidden" for="note-body">Document text</label><textarea class="document-text" id="note-body"'+(editorPreview?' hidden':'')+' spellcheck="false" placeholder="Start writing…">'+esc(n.body)+'</textarea><article class="document-preview" id="document-preview" aria-label="Document text" role="textbox" aria-multiline="true" contenteditable="true" spellcheck="true" tabindex="0"'+(editorPreview?'':' hidden')+'>'+renderMarkdown(n.body)+'</article></div><div class="document-status"><span id="word-count">'+words(n.body)+' words · Markdown</span><button type="button" class="preview-toggle" id="preview-note" aria-controls="document-preview" aria-pressed="'+editorPreview+'">'+(editorPreview?'Edit':'Read')+'</button><span class="'+(dirtyNotes.has(n.id)?'':'saved')+'" id="save-state">'+(dirtyNotes.has(n.id)?'Unsaved changes':'Saved')+'</span></div>':'<div class="empty document-start"><button class="btn" id="empty-new-note"><span class="start-document-plus" aria-hidden="true">+</span>New document</button></div>')+'</section><aside class="outline" aria-label="Document outline"><strong>On this page</strong><div id="outline-links">'+outline(n?.body||'')+'</div></aside></div>';
+ }
+ function filterNotes() {
+   const query=notesQuery.trim().toLocaleLowerCase();
+@@ -424,22 +425,23 @@
+   const selected=$('[data-note="'+selectedNote+'"]');
+   const showSelection=!query||!!(selected&&!selected.hidden);
+   const panel=$('.editor-panel');
+-  if(panel)panel.hidden=!showSelection;
++  if(panel)panel.hidden=mode==='after'&&!matchMedia('(max-width:760px)').matches?false:!showSelection;
+   let empty=$('.editor-search-empty');
+   if(!empty){
+     empty=document.createElement('div');empty.className='editor-search-empty empty';empty.setAttribute('role','status');
+     $('.editor-workspace').append(empty);
+   }
+-  empty.hidden=showSelection;
++  empty.hidden=showSelection||mode==='after'&&!matchMedia('(max-width:760px)').matches;
+   empty.textContent=count?'Choose a document from the results.':'No documents match this search.';
+   syncDocumentOutline();
+ }
+ 
+ function noteExcerpt(body,title='') {
+-  const text=body.split(/\r?\n/).filter(line=>line.replace(/^#{1,6}\s+/,'').trim()!==title.trim()).join(' ').replace(/^#{1,3} /gm,'').replace(/\s+/g,' ').trim();
+-  if(text.length<=100)return text;
+-  const cut=text.slice(0,100),boundary=cut.lastIndexOf(' ');
+-  return cut.slice(0,boundary>65?boundary:100)+'…';
++ const el=document.createElement('div');el.innerHTML=renderMarkdown(body);
++ const text=[...el.children].map(node=>node.textContent).filter(line=>line.trim()!==title.trim()).join(' ').replace(/\s+/g,' ').trim();
++ if(text.length<=100)return text;
++ const cut=text.slice(0,100),boundary=cut.lastIndexOf(' ');
++ return cut.slice(0,boundary>65?boundary:100)+'…';
+ }
+ function renderMarkdown(body) {
+   const inline=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
+@@ -465,15 +467,16 @@
+   flushParagraph();flushList();
+   return output.join('');
+ }
++let richTextValue=null;
+ function syncEditorPreview() {
+   const area=$('#note-body'),preview=$('#document-preview'),button=$('#preview-note');
+   if(!area||!preview||!button)return;
+   area.hidden=editorPreview;preview.hidden=!editorPreview;
+-  $('#note-title').readOnly=editorPreview;
+-  preview.innerHTML=renderMarkdown(noteById()?.body||'');
+-  button.textContent=editorPreview?'Edit':'Read';
++  $('#note-title').readOnly=false;
++  richTextValue=noteById()?.body||'';StillworkMarkdown.mount(preview,richTextValue,renderMarkdown(richTextValue));
++  button.textContent=editorPreview?'Markdown source':'Formatted document';
+   button.setAttribute('aria-pressed',String(editorPreview));
+-  $$('[data-format]').forEach(b=>{b.disabled=editorPreview;});
++  $$('[data-format]').forEach(b=>{b.disabled=false;});
+ }
+ 
+ 
+@@ -526,7 +529,7 @@
+   }
+ }
+ 
+-function placeDocumentMeta(){
++function placeDocumentMetaLegacy(){
+   const status=$('.document-status'),details=$('.notes-data-menu'),menu=$('.notes-data-menu>div');
+   if(!menu)return;
+   const documentHeading=$('.workspace-heading h1')||$('.editor-workspace>.mobile-document-heading');
+@@ -560,6 +563,42 @@
+     $('.editor-panel').prepend(tools);
+   }
+ }
++function placeTransfer(){
++ const transfer=$('.demo-options'),phone=matchMedia('(max-width:760px)').matches;
++ let host=mode==='after'?(scene==='inbox'?(phone&&!detailOpen?$('.demo-bar'):$('.thread-top')||$('.entry-actions')||$('.heading-actions')):$('.heading-actions')):$('.demo-bar');
++ transfer.classList.toggle('work-transfer',mode==='after');(host||$('.demo-bar')).append(transfer);
++}
++function placeDocumentMeta(){
++ if(mode!=='after'){placeDocumentMetaLegacy();return;}
++ const menu=$('.notes-data-menu>div'),actions=$('.heading-actions'),tools=$('.document-tools');
++ if(!menu)return;
++ const phone=matchMedia('(max-width:760px)').matches,compact=phone&&detailOpen;
++ document.body.classList.toggle('compact-document',compact);
++ const heading=$('.workspace-heading h1'),create=$('#new-note'),back=$('#back-notes');
++ if(heading&&!heading.querySelector('button')){
++  heading.innerHTML='<button type="button" class="documents-toggle" id="documents-toggle" aria-expanded="false" aria-controls="document-list">Documents <small>'+state.notes.length+'</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>';
++  $('.notes-panel').id='document-list';
++  $('#documents-toggle').onclick=()=>{const open=$('.editor-workspace').classList.toggle('notes-picker-open');$('#documents-toggle').setAttribute('aria-expanded',String(open));if(open)$('#notes-search').focus();};
++  $('.editor-panel')?.addEventListener('pointerdown',()=>{$('.editor-workspace').classList.remove('notes-picker-open');$('#documents-toggle')?.setAttribute('aria-expanded','false');});
++  $('.notes-panel').addEventListener('keydown',e=>{if(e.key==='Escape'){$('.editor-workspace').classList.remove('notes-picker-open');$('#documents-toggle').setAttribute('aria-expanded','false');$('#documents-toggle').focus();}});
++ }
++ if(phone&&!detailOpen)$('.notes-list-head').append(create);else if(compact)menu.prepend(create);else actions.insertBefore(create,$('#save-note'));
++ if(!tools){placeTransfer();return;}
++ const source=$('#preview-note'),words=$('#word-count'),saved=$('#save-state');
++ menu.append(source,words,saved);$('.document-status').hidden=true;
++ if(compact){$('.workspace-heading').prepend(back);}else tools.prepend(back);
++ $('.editor-panel').prepend(tools);
++ let history=$('.history-actions');if(!history){history=document.createElement('div');history.className='history-actions';menu.append(history);}
++ if(phone)history.append($('#undo-edit'),$('#redo-edit'));else tools.insertBefore($('#undo-edit'),$('.outline-menu')),tools.insertBefore($('#redo-edit'),$('.outline-menu'));
++ syncDocumentOutline();placeTransfer();
++}
++function inputRichNote(event){
++ const field=event.currentTarget,n=noteById(),body=StillworkMarkdown.read(field);
++ if(n.body===body){preparedEdit=null;return;}
++ if(preparedEdit!==field)pushHistory(n,field);
++ n.body=body;richTextValue=body;$('#note-body').value=body;preparedEdit=null;
++ if(editGroup)editGroup.caret=undefined;markDirty(n);
++}
+ function syncDocumentOutline(){
+   const selected=$('[data-note="'+selectedNote+'"]');
+   const show=(mode==='before'||/^#{1,6} /m.test(noteById()?.body||''))&&(!notesQuery.trim()||!!(selected&&!selected.hidden));
+@@ -624,7 +663,7 @@
+   $('#save-state').textContent=dirty?'Unsaved changes':'Saved';$('#save-state').className=dirty?'':'saved';
+   $('.save-label').textContent=dirty?'Save':'Saved';$('#save-note').disabled=!dirty;
+   $('#word-count').textContent=words(n.body)+' words · Markdown';$('#outline-links').innerHTML=outline(n.body);$('.outline-menu-items').innerHTML=outline(n.body);syncDocumentOutline();bindOutline();
+-  if(editorPreview)$('#document-preview').innerHTML=renderMarkdown(n.body);
++  if(editorPreview&&richTextValue!==n.body){richTextValue=n.body;StillworkMarkdown.mount($('#document-preview'),n.body,renderMarkdown(n.body));}
+   const row=$('[data-note="'+n.id+'"]');if(row){$('strong',row).textContent=n.title||'Untitled';$('p',row).textContent=noteExcerpt(n.body,n.title);$('small',row).textContent=dirty?'Draft':n.time;}
+ }
+ function bindOutline() {
+@@ -632,7 +671,7 @@
+ }
+ function newNote(conversationId = null) {
+   rememberWorkspacePosition();
+-  notesQuery='';editorPreview=false;
++  notesQuery='';editorPreview=true;
+   const conversation=state.tickets.find(t=>t.id===conversationId);
+   const id=Math.max(lastNoteId,...state.notes.map(n=>n.id),...savedNotes.map(n=>n.id),...state.activity.filter(e=>e.kind==='document').map(e=>e.recordId))+1;lastNoteId=id;
+   state.notes.unshift({id,title:conversation?.subject||'Untitled',body:'',time:'Created just now',...(conversation?{conversationId:conversation.id}:{})});
+@@ -644,7 +683,7 @@
+ }
+ function openDocument(id) {
+   if(!state.notes.some(n=>n.id===id))return;
+-  selectedNote=id;notesQuery='';scene='editor';detailOpen=true;editorPreview=!!noteById()?.body&&!dirtyNotes.has(id);
++  selectedNote=id;notesQuery='';scene='editor';detailOpen=true;editorPreview=true;
+   render();persist();
+   (editorPreview?$('#document-preview'):$('#note-body'))?.focus({preventScroll:true});
+ }
+@@ -727,7 +766,7 @@
+   const next=from.pop();n.title=next.title;n.body=next.body;if(next.attachments)n.attachments=next.attachments;else delete n.attachments;refreshNoteImages();
+   $('#note-title').value=n.title;$('#note-body').value=n.body;markDirty(n);
+   const target=$('#'+(next.field||field?.id||'note-body'));target?.focus({preventScroll:true});
+-  if(target){const start=Math.min(next.start??target.selectionStart,target.value.length),end=Math.min(next.end??start,target.value.length);target.setSelectionRange(start,end);if(next.scrollTop!==undefined)target.scrollTop=next.scrollTop;}
++  if(editorPreview&&target?.id!=='note-title'){const rich=$('#document-preview');rich.focus();const range=document.createRange();range.selectNodeContents(rich);range.collapse(false);getSelection().removeAllRanges();getSelection().addRange(range);}else if(target){const start=Math.min(next.start??target.selectionStart,target.value.length),end=Math.min(next.end??start,target.value.length);target.setSelectionRange(start,end);if(next.scrollTop!==undefined)target.scrollTop=next.scrollTop;}
+ }
+ function syncHistoryControls(){const h=histories.get(selectedNote);if($('#undo-edit'))$('#undo-edit').disabled=!h?.past.length;if($('#redo-edit'))$('#redo-edit').disabled=!h?.future.length;}
+ function undoEdit(field){moveEdit('undo',field);}
+@@ -810,7 +849,7 @@
+     }
+     inboxQuery='';inboxFilter='active';undoArchive=null;scene='inbox';
+   }
+-  notesQuery='';positions.clear();renderedScene=null;editorPreview=false;detailOpen=false;render();
++  notesQuery='';positions.clear();renderedScene=null;editorPreview=true;detailOpen=false;render();
+   toast(next.kind==='notes'?'Imported '+next.notes.length+' documents.':'Workspace imported.',null,null,true);
+ });
+ $('#notes-import-dialog').addEventListener('close',()=>{pendingBackup=null;});
+@@ -831,24 +870,27 @@
+   dataMenu.addEventListener('toggle',e=>{if(e.target.open){if(outlineMenu)outlineMenu.open=false;if($('#toast').textContent==='Document saved.')$('#toast').hidden=true;}});
+   outlineMenu?.addEventListener('toggle',e=>{if(e.target.open&&!dataMenu.contains(outlineMenu))dataMenu.open=false;});
+   $('#new-note').addEventListener('click',newNote);$('#save-note').addEventListener('click',saveNote);$('#empty-new-note')?.addEventListener('click',newNote);
+-  $$('[data-note]').forEach(b=>b.addEventListener('click',()=>{selectedNote=Number(b.dataset.note);detailOpen=true;editorPreview=!!noteById()?.body&&!dirtyNotes.has(selectedNote);persist();render();if(matchMedia('(max-width:760px)').matches)$('#back-notes')?.focus();else $('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});}));
++  $$('[data-note]').forEach(b=>b.addEventListener('click',()=>{selectedNote=Number(b.dataset.note);detailOpen=true;editorPreview=true;persist();render();if(matchMedia('(max-width:760px)').matches)$('#back-notes')?.focus();else $('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});}));
+   $('#back-notes')?.addEventListener('click',()=>{detailOpen=false;render();$('[data-note="'+selectedNote+'"]')?.focus({preventScroll:true});});
+   $('#note-title')?.addEventListener('input',e=>inputNote(e,'title'));
+   $('#note-title')?.addEventListener('blur',e=>{if(mode==='after')e.target.scrollTop=0;});
+   $('#note-body')?.addEventListener('input',e=>inputNote(e,'body'));
++  $('#document-preview')?.addEventListener('input',inputRichNote);
++  document.execCommand('defaultParagraphSeparator',false,'p');
+   $('#undo-edit')?.addEventListener('click',()=>undoEdit());
+   $('#redo-edit')?.addEventListener('click',()=>redoEdit());syncHistoryControls();
+-  for(const field of [$('#note-title'),$('#note-body')]){
++  for(const field of [$('#note-title'),$('#note-body'),$('#document-preview')]){
+     field?.addEventListener('beforeinput',beginNoteEdit);
+     for(const type of ['pointerdown','blur','compositionstart','compositionend'])field?.addEventListener(type,()=>{editGroup=null;});
+     field?.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key))editGroup=null;});
+   }
+-  for(const field of [$('#note-title'),$('#note-body')]) field?.addEventListener('keydown',e=>{
++  for(const field of [$('#note-title'),$('#note-body'),$('#document-preview')]) field?.addEventListener('keydown',e=>{
+     if(!(e.ctrlKey||e.metaKey)||e.altKey||e.isComposing||e.keyCode===229)return;
+     const key=e.key.toLowerCase();
+     if(key==='z'||key==='y'){e.preventDefault();if(key==='y'||e.shiftKey)redoEdit(field);else undoEdit(field);}
+   });
+-  $$('[data-format]').forEach(b=>b.addEventListener('click',()=>{const n=noteById(),area=$('#note-body');pushHistory(n);const a=area.selectionStart,z=area.selectionEnd,selected=area.value.slice(a,z),kind=b.dataset.format;const insert=kind==='bold'?'**'+(selected||'bold text')+'**':kind==='italic'?'*'+(selected||'italic text')+'*':kind==='heading'?'\n# '+(selected||'Heading')+'\n':'\n- '+(selected||'List item');area.setRangeText(insert,a,z,'end');n.body=area.value;markDirty(n);if(document.body.classList.contains('compact-document'))$('.notes-data-menu').open=false;area.focus();}));
++  $$('[data-format]').forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));
++  $$('[data-format]').forEach(b=>b.addEventListener('click',()=>{const n=noteById(),area=$('#note-body');if(editorPreview){const rich=$('#document-preview');rich.focus({preventScroll:true});const kind=b.dataset.format;document.execCommand(kind==='heading'?'formatBlock':kind==='list'?'insertUnorderedList':kind,false,kind==='heading'?'h2':null);return;}pushHistory(n);const a=area.selectionStart,z=area.selectionEnd,selected=area.value.slice(a,z),kind=b.dataset.format;const insert=kind==='bold'?'**'+(selected||'bold text')+'**':kind==='italic'?'*'+(selected||'italic text')+'*':kind==='heading'?'\n# '+(selected||'Heading')+'\n':'\n- '+(selected||'List item');area.setRangeText(insert,a,z,'end');n.body=area.value;markDirty(n);if(document.body.classList.contains('compact-document'))$('.notes-data-menu').open=false;area.focus();}));
+   bindOutline();
+ }
+ 
+@@ -982,6 +1024,7 @@
+ }
+ addEventListener('resize',()=>document.querySelectorAll('details[open]').forEach(placeWorkspaceMenu));
+ 
++addEventListener('resize',placeTransfer);
+ render();
+ if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+ })();
+--- /dev/null
++++ b/docs/demo/document-editor.js
+@@ -0,0 +1,48 @@
++/* Formatted editing keeps unchanged Markdown blocks byte-for-byte. */
++(()=>{
++ const originals=new WeakMap();
++ function mount(editor,source,html){
++  editor.innerHTML=html||'<p><br></p>';
++  const blocks=[...editor.children];
++  for(let i=0;i<blocks.length;i++){
++   const node=blocks[i],start=Number(node.dataset.previewOffset||0),end=i+1<blocks.length?Number(blocks[i+1].dataset.previewOffset):source.length;
++   originals.set(node,{raw:source.slice(start,end),html:node.innerHTML,tag:node.tagName,hadNext:i+1<blocks.length});
++  }
++ }
++ function inline(node){
++  if(node.nodeType===Node.TEXT_NODE)return node.nodeValue;
++  if(node.nodeType!==Node.ELEMENT_NODE)return '';
++  const text=[...node.childNodes].map(inline).join('');
++  switch(node.tagName){
++   case 'BR':return '\n';
++   case 'STRONG':case 'B':return '**'+text+'**';
++   case 'EM':case 'I':return '*'+text+'*';
++   case 'CODE':return '`'+text+'`';
++   case 'A':return '['+text+']('+node.getAttribute('href')+')';
++   default:return text;
++  }
++ }
++ function block(node){
++  if(node.nodeType===Node.TEXT_NODE)return node.nodeValue;
++  const tag=node.tagName,text=inline(node).replace(/\n$/,'');
++  if(/^H[1-6]$/.test(tag))return '#'.repeat(Number(tag[1]))+' '+text;
++  if(tag==='UL'||tag==='OL')return [...node.children].map((li,i)=>(tag==='UL'?'- ':i+1+'. ')+inline(li).replace(/\n$/,'')).join('\n');
++  if(tag==='BLOCKQUOTE')return text.split('\n').map(x=>'> '+x).join('\n');
++  if(tag==='PRE')return '```\n'+node.textContent.replace(/\n$/,'')+'\n```';
++  return text;
++ }
++ function read(editor){
++  const nodes=[...editor.childNodes].filter(n=>n.nodeType===Node.ELEMENT_NODE||n.nodeValue);
++  const parts=nodes.map((node,i)=>{
++   const old=originals.get(node),last=i===nodes.length-1;
++   if(old&&old.tag===node.tagName&&old.html===node.innerHTML){
++    return old.raw+(!last&&!old.hadNext&&!/\n\n$/.test(old.raw)?(old.raw.endsWith('\n')?'\n':'\n\n'):'');
++   }
++   const tail=old?.raw.match(/\n*$/)?.[0]||'';
++   return block(node)+(last?tail:(tail.length>=2?tail:'\n\n'));
++  });
++  let offset=0;nodes.forEach((node,i)=>{if(node.nodeType===1)node.dataset.previewOffset=String(offset);offset+=parts[i].length;});
++  return parts.join('');
++ }
++ window.StillworkMarkdown={mount,read};
++})();--- a/docs/demo/index.html
++++ b/docs/demo/index.html
+@@ -11,7 +11,8 @@
+ <link rel="stylesheet" href="finish.css?v=35">
+ <link rel="stylesheet" href="v08.css?v=35">
+ <link rel="stylesheet" href="experience.css?v=75">
+-<script src="demo.js?v=214" defer></script>
++<script src="document-editor.js?v=276" defer></script>
++<script src="demo.js?v=276-final" defer></script>
+ <title>Stillwork — Local Conversations and Documents</title>
+ <meta name="description" content="Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.">
+ <link rel="canonical" href="https://susuky.github.io/productive-ui/demo/">
+@@ -27,6 +28,7 @@
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://susuky.github.io/productive-ui/demo/#page","name":"Stillwork — Local Conversations and Documents","description":"Keep conversations, reply drafts and documents on your device. Save and download replies, review your activity, and export or restore your workspace.","url":"https://susuky.github.io/productive-ui/demo/","inLanguage":"en","about":{"@id":"https://susuky.github.io/productive-ui/demo/#app","@type":"WebApplication","name":"Stillwork","url":"https://susuky.github.io/productive-ui/demo/"}}</script>
+ <link rel="stylesheet" href="evolution.css?v=214">
+ <link rel="stylesheet" href="refinement-214.css">
++<link rel="stylesheet" href="refinement-276.css?v=276">
+ </head>
+ <body class="mode-after direction-b design-a">
+ <a class="skip-link" href="#workspace">Skip to workspace</a>
+@@ -38,7 +40,7 @@
+ <button data-scene="analytics" aria-pressed="false">Analytics</button>
+ </nav>
+ <details class="scene-picker"><summary aria-label="Workspace: Conversations; change view" title="Change workspace view"><svg class="workspace-switch-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h5v5h-5z"/></svg><span id="current-scene">Conversations</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><nav aria-label="Workspace"><button data-scene="inbox" aria-pressed="true">Conversations</button><button data-scene="editor" aria-pressed="false">Documents</button><button data-scene="analytics" aria-pressed="false">Analytics</button></nav></details>
+-<details class="demo-options"><summary aria-label="Transfer" title="Transfer"><span class="backup-label">Transfer</span><span class="current-mode"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></summary><div class="demo-options-panel"><div class="mode-switch" aria-label="Interface version" data-comparison hidden>
++<details class="demo-options"><summary aria-label="Transfer" title="Transfer"><span class="backup-label">Transfer</span><span class="current-mode"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16V4m-4 4 4-4 4 4M17 8v12m-4-4 4 4 4-4"/></svg></summary><div class="demo-options-panel"><div class="mode-switch" aria-label="Interface version" data-comparison hidden>
+ <button data-mode="before" aria-pressed="false">Before</button>
+ <button data-mode="after" aria-pressed="true">After</button>
+ </div>
+--- /dev/null
++++ b/docs/demo/refinement-276.css
+@@ -0,0 +1,88 @@
++/* 276: one document surface; navigation and data transfer stay at hand. */
++body.mode-after.design-a .editor-workspace,
++body.mode-after.design-a .editor-workspace:not(.without-outline){display:block;position:relative;min-height:0}
++body.mode-after.design-a .editor-workspace>.outline{display:none!important}
++body.mode-after.design-a .editor-workspace>.editor-panel{width:100%;height:100%;min-width:0;border:0}
++body.mode-after.design-a .editor-workspace>.notes-panel{display:none;position:absolute;inset:0 auto auto 0;width:320px;max-width:100%;max-height:min(70dvh,560px);height:auto;overflow:auto;z-index:24;background:#f7f8f3;border:1px solid #d5ddd3;border-radius:8px;box-shadow:0 12px 32px #1f35241a}
++body.mode-after.design-a .editor-workspace.notes-picker-open>.notes-panel{display:block}
++.documents-toggle{font:inherit;color:inherit;display:flex;align-items:center;gap:.65rem;background:none;border:0;padding:0;min-height:44px;cursor:pointer}
++.documents-toggle small{font:500 .8125rem/1.3 Manrope,sans-serif;color:#57675c;background:#e7ede5;border-radius:5px;padding:.2rem .4rem}
++.documents-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
++body.mode-after.design-a .document-tools{display:flex!important;align-items:center;justify-content:flex-start;gap:4px;padding:8px 28px;background:#f6f8f2;border-bottom:1px solid #dde4da;flex-wrap:wrap}
++body.mode-after.design-a .document-tools .icon-btn,
++body.mode-after.design-a .outline-menu>summary{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:.4rem;font-size:.875rem;padding:0 9px}
++body.mode-after.design-a .document-tools .separator{margin:0 3px}
++body.mode-after.design-a .outline-menu{display:block!important;margin-left:auto;position:relative}
++body.mode-after.design-a .outline-menu>summary svg{width:18px;height:18px}
++body.mode-after.design-a .outline-menu .outline-menu-items{position:absolute;top:100%;right:0;left:auto;width:280px;max-width:calc(100vw - 32px);max-height:60dvh;overflow:auto;padding:8px;background:#fff;border:1px solid #d5ddd3;box-shadow:0 8px 22px #1f352419;z-index:28}
++body.mode-after.design-a .outline-menu-items button{min-height:44px;font-size:.875rem!important}
++body.mode-after.design-a .document-content{display:grid;grid-template-columns:minmax(0,1fr) 248px;grid-template-rows:auto 1fr;align-content:start;align-items:start;column-gap:40px;row-gap:24px;padding:36px 44px 80px;max-width:1120px;margin-inline:auto;width:100%;overflow:auto}
++body.mode-after.design-a .document-content:has(#note-images[hidden]){grid-template-columns:minmax(0,1fr);max-width:860px}
++body.mode-after.design-a #note-title{grid-column:1/-1;width:100%;margin:0;font-size:2rem;line-height:1.3;padding:0;min-height:0;field-sizing:content;height:auto!important;overflow:hidden;color:#203a2b}
++body.mode-after.design-a #document-preview,body.mode-after.design-a #note-body{grid-column:1;grid-row:2;width:100%;min-height:240px;margin:0;padding:0;font-size:1rem;line-height:1.8;max-width:none;white-space:normal;overflow-wrap:anywhere;color:#293d32}
++body.mode-after.design-a #document-preview{outline:none;cursor:text}
++body.mode-after.design-a #document-preview:focus-visible{outline:2px solid #78977c;outline-offset:12px}
++body.mode-after.design-a #document-preview p{margin:0 0 1.15em}
++body.mode-after.design-a #document-preview h1{font-size:1.75rem}
++body.mode-after.design-a #document-preview h2{font-size:1.4rem}
++body.mode-after.design-a #document-preview ul,body.mode-after.design-a #document-preview ol{padding-left:1.3em}
++body.mode-after.design-a #document-preview li{margin:.4em 0}
++body.mode-after.design-a #note-body{white-space:pre-wrap;font-family:ui-monospace,monospace;resize:none;field-sizing:content;height:auto}
++body.mode-after.design-a #note-images{display:block;grid-column:2;grid-row:2;align-self:start;position:sticky;top:0;max-width:none;overflow:visible;margin:0}
++body.mode-after.design-a #note-images[hidden]{display:none}
++body.mode-after.design-a #note-images figure{display:block;width:100%;margin:0 0 24px;background:transparent;border:0;padding:0}
++body.mode-after.design-a #note-images .document-image-link{display:block;width:100%;height:auto;max-width:none;padding:0;border:0;background:transparent;text-align:left;color:#425747}
++body.mode-after.design-a #note-images .document-image-link img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:4px}
++body.mode-after.design-a #note-images .document-image-link span{display:block;padding-top:8px;font-size:.8125rem;line-height:1.5;white-space:normal;overflow-wrap:anywhere;text-overflow:clip;overflow:visible;max-width:none}
++body.mode-after.design-a .document-image-download{display:inline-flex;align-items:center;min-height:44px;font-size:.8125rem;color:#285f3c;text-underline-offset:3px}
++body.mode-after .heading-actions>.demo-options{display:block;position:relative;inset:auto;margin:0;width:auto;align-self:center}
++body.mode-after .heading-actions>.demo-options>summary{position:static;min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #d5ddd3;border-radius:5px;padding:0 10px;background:#fff;color:#3d5141;font-size:.8125rem}
++body.mode-after .heading-actions>.demo-options>summary .backup-label{display:inline}
++body.mode-after .heading-actions>.demo-options>summary .current-mode{display:none}
++body.mode-after .heading-actions>.demo-options .demo-options-panel{z-index:60}
++body.mode-after .notes-data-menu>div>#preview-note{display:block;width:100%;font:inherit;min-height:44px;text-align:left;white-space:normal}
++body.mode-after .notes-data-menu>div>.history-actions{display:flex;gap:8px;padding:4px 0}
++body.mode-after .notes-data-menu>div>.history-actions .icon-btn{min-width:44px;min-height:44px}
++@media(max-width:1050px) and (min-width:761px){
++ body.mode-after.design-a .document-content{grid-template-columns:minmax(0,1fr) 190px;gap:28px;padding:28px}
++}
++@media(max-width:760px){
++ body.mode-after.design-a .editor-workspace>.notes-panel{position:static;display:block;width:100%;max-height:none;height:100%;border:0;box-shadow:none;border-radius:0}
++ body.mode-after.design-a .editor-workspace.mobile-detail>.notes-panel{display:none}
++ body.mode-after.design-a .editor-workspace:not(.mobile-detail)>.editor-panel{display:none}
++ body.mode-after.design-a .workspace-heading h1:has(.documents-toggle){display:none}
++ body.mode-after.design-a .document-tools{padding:4px 12px;gap:2px;flex-wrap:wrap}
++ body.mode-after.design-a .document-tools .separator{display:none}
++ body.mode-after.design-a .outline-menu{margin-left:auto}
++ body.mode-after.design-a .outline-menu>summary{width:44px;padding:0}
++ body.mode-after.design-a .outline-action-label{display:none!important}
++ body.mode-after.design-a .document-content{display:flex;flex-direction:column;gap:20px;padding:24px 20px 64px;max-width:none;margin:0}
++ body.mode-after.design-a #note-title{order:1;font-size:1.75rem;flex:none}
++ body.mode-after.design-a #document-preview,body.mode-after.design-a #note-body{order:2;min-height:180px;font-size:1.0625rem;line-height:1.75;flex:none}
++ body.mode-after.design-a #note-images{order:3;position:static;width:100%;flex:none}
++ body.mode-after.design-a #note-images figure{max-width:480px}
++ body.mode-after .heading-actions>.demo-options>summary{padding:0;width:44px}
++ body.mode-after .heading-actions>.demo-options>summary .backup-label{display:none}
++ body.mode-after.compact-document .workspace-heading>.heading-actions{flex-wrap:wrap;gap:4px}
++ body.mode-after.compact-document .workspace-heading{padding:6px 12px!important;gap:4px;align-items:flex-start!important}
++ body.mode-after.compact-document .workspace-heading .mobile-back{min-width:44px;min-height:44px}
++ body.mode-after.design-a .notes-list-head{padding:16px 20px}
++ body.mode-after.design-a .note-row{padding:18px 20px}
++}
++@media(max-width:340px){
++ body.mode-after.design-a .document-content{padding-inline:16px}
++ body.mode-after.design-a .document-tools{padding-inline:12px}
++}
++
++body.mode-after.design-a #document-preview{font-family:Manrope,system-ui,sans-serif}
++
++body.mode-after .workspace-heading:has(.documents-toggle) .record-count{display:none}
++
++body.mode-after .workspace-heading:has(.documents-toggle) .heading-count{display:none}
++body.mode-after:has(.inbox-workspace) .demo-bar>.demo-options{position:static;inset:auto;margin-left:auto;align-self:center;width:auto}
++
++body.mode-after .demo-options.work-transfer{display:block!important;position:relative!important;inset:auto!important;margin:0!important;width:auto;align-self:center;flex:none}
++body.mode-after .demo-options.work-transfer>summary{min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #d5ddd3;border-radius:5px;padding:0 10px;background:#fff;color:#3d5141;font-size:.8125rem}
++body.mode-after .demo-options.work-transfer>summary .backup-label{display:inline}
++body.mode-after .demo-options.work-transfer>summary .current-mode{display:none}
++@media(max-width:760px){body.mode-after .demo-options.work-transfer>summary{width:44px;padding:0}body.mode-after .demo-options.work-transfer>summary .backup-label{display:none}body.mode-after .thread-top{gap:4px}}
+--- a/docs/demo/sw.js
++++ b/docs/demo/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE='stillwork-canonical-254-v1-polish267';
+-const ASSETS=['refinement-214.css','./','./index.html','./demo.js?v=214','./evolution.css?v=214','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
++const CACHE='stillwork-refinement276-final';
++const ASSETS=['document-editor.js?v=276','refinement-276.css?v=276','refinement-214.css','./','./index.html','./demo.js?v=276-final','./evolution.css?v=214','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+ self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}return r}).catch(async()=>{const c=await caches.open(CACHE);return await c.match(e.request)||e.request.mode==='navigate'&&await c.match('./index.html')}));});
+--- a/docs/studies/borrowed-workshop/candidate-v2/app.js
++++ b/docs/studies/borrowed-workshop/candidate-v2/app.js
+@@ -12,6 +12,19 @@
+ function stateText(t){return t.condition==='maintenance'?'保養中':t.loan?(t.loan.due<today()?'已逾期':'借用中'):t.queue.length?'已保留':'可借用'}
+ function draftKey(mode,id,reservationId){return mode+':'+(id||'new')+(reservationId?':'+reservationId:'')}
+ function hasDraft(id){return Object.values(state.drafts).some(d=>d.toolId===id)}
++function pendingLabel(id){
++ const labels={reserve:'預約',lend:'借出',return:'歸還',edit:'工具更正','loan-edit':'借用更正','reservation-edit':'預約更正'};
++ return [...new Set(Object.values(state.drafts).filter(d=>d.toolId===id).map(d=>labels[d.mode]||'輸入'))].join('、')+'待完成';
++}
++function currentContact(loan){
++ const location=loan.location.replace(/\s/g,'').toLocaleLowerCase();
++ return loan.contact.split(/\s*[·｜|]\s*/).filter(part=>part.trim()&&!location.includes(part.replace(/\s/g,'').toLocaleLowerCase())).join(' · ');
++}
++function loanSummary(loan,overdue){
++ const contact=currentContact(loan);
++ return '<dl class="loan-facts"><div><dt>工具所在地</dt><dd>'+esc(loan.location)+'</dd></div>'+(contact?'<div><dt>聯絡方式</dt><dd>'+esc(contact)+'</dd></div>':'')+'</dl><span class="due '+(overdue?'overdue':'')+'">'+dateLabel(loan.started)+' 借出 → '+dateLabel(loan.due)+' 歸還'+(overdue?' · 逾期'+Math.ceil((Date.parse(today())-Date.parse(loan.due))/86400000)+'天':'')+'</span>'+(loan.note?'<div class="loan-note"><h3>這次借用</h3><p>'+esc(loan.note)+'</p></div>':'');
++}
++
+ function viewTools(){const q=state.prefs.query.trim().toLocaleLowerCase();return state.tools.filter(t=>(state.prefs.filter==='all'||kind(t)===state.prefs.filter)&&(!q||[t.id,t.name,t.category,t.home,t.location,t.loan?.person,t.loan?.location,t.loan?.contact,...t.queue.map(q=>q.person)].join(' ').toLocaleLowerCase().includes(q)))}
+ function persist(next){try{localStorage.setItem(KEY,JSON.stringify(next));state=next;updateStorage();return true}catch(e){if(activeForm){setFormStatus('儲存失敗，請重試。',true)}else{notice='儲存失敗，請重試。';isError=true;renderNotice()}return false}}
+ function updateStorage(){const text=(navigator.onLine?'':'離線 · ')+'儲存於此裝置';if($('#storage-status').textContent!==text)$('#storage-status').textContent=text}
+@@ -23,7 +36,7 @@
+  const core=match?match[1]:String(name);
+  return '<span class="tool-core">'+esc(core).split(' · ').map(part=>'<span class="tool-name-part">'+part+'</span>').join(' · ')+'</span>'+(match?'<span class="tool-accessories">'+esc(match[2])+'</span>':'');
+ }
+-function row(t){const overdue=t.loan&&t.loan.due<today(),mode=t.loan?'return':'lend',label=t.loan?'歸還':'借出';return '<article class="tool-record"><button class="tool-row" data-select="'+esc(t.id)+'" aria-pressed="'+(state.prefs.selected===t.id)+'"><span class="tool-title"><span class="code">'+esc(t.id)+' / '+esc(t.category)+'</span><strong>'+toolName(t.name)+'</strong></span><span class="tool-location">'+esc(t.loan?.person||t.location||t.home)+(t.loan?'<small>'+esc(t.loan.location)+'</small>':'')+'</span><span class="tool-state"><span class="state '+(overdue?'overdue':kind(t)==='hold'?'hold':'')+'">'+(t.loan?dateLabel(t.loan.due)+' 歸還'+(overdue?' · 逾期':''):stateText(t))+'</span><small>'+(t.queue.length?'下一位 '+esc(t.queue[0].person):'無預約')+'</small>'+(hasDraft(t.id)?'<small class="draft-tag">待完成輸入</small>':'')+'</span></button>'+(t.condition!=='maintenance'?'<button class="quick-action" data-quick="'+mode+'" data-tool="'+t.id+'" aria-label="'+label+' '+esc(t.name)+'">'+label+'</button>':'')+'</article>'}
++function row(t){const overdue=t.loan&&t.loan.due<today(),mode=t.loan?'return':'lend',label=t.loan?'歸還':'借出';return '<article class="tool-record"><button class="tool-row" data-select="'+esc(t.id)+'" aria-pressed="'+(state.prefs.selected===t.id)+'"><span class="tool-title"><span class="code">'+esc(t.id)+' / '+esc(t.category)+'</span><strong>'+toolName(t.name)+'</strong></span><span class="tool-location">'+esc(t.loan?.person||t.location||t.home)+(t.loan?'<small>'+esc(t.loan.location)+'</small>':'')+'</span><span class="tool-state"><span class="state '+(overdue?'overdue':kind(t)==='hold'?'hold':'')+'">'+(t.loan?dateLabel(t.loan.due)+' 歸還'+(overdue?' · 逾期':''):stateText(t))+'</span><small>'+(t.queue.length?'下一位 '+esc(t.queue[0].person):'無預約')+'</small>'+(hasDraft(t.id)?'<small class="draft-tag">'+esc(pendingLabel(t.id))+'</small>':'')+'</span></button>'+(t.condition!=='maintenance'?'<button class="quick-action" data-quick="'+mode+'" data-tool="'+t.id+'" aria-label="'+label+' '+esc(t.name)+'">'+label+'</button>':'')+'</article>'}
+ function loanFacts(loan){return '<div class="loan-facts"><p class="history-dates">'+dateLabel(loan.started)+' 借出 → '+dateLabel(loan.due)+' 約定歸還</p><dl><div><dt>聯絡</dt><dd>'+esc(loan.contact)+'</dd></div><div><dt>借用位置</dt><dd>'+esc(loan.location)+'</dd></div></dl>'+(loan.note?'<p class="history-note">'+esc(loan.note)+'</p>':'')+'</div>'}
+ function reservationFacts(reservation){return '<div class="loan-facts"><p class="history-dates">'+dateLabel(reservation.created)+' 預約</p><dl><div><dt>聯絡</dt><dd>'+esc(reservation.contact)+'</dd></div></dl>'+(reservation.note?'<p class="history-note">'+esc(reservation.note)+'</p>':'')+'</div>'}
+ function historyItem(h,i){
+@@ -37,7 +50,7 @@
+  if(!t)return '<div class="empty">選擇工具，查看借還與預約。</div>';
+  const overdue=t.loan&&t.loan.due<today(),q=t.queue;
+  const primary=t.loan?'<button class="primary" data-action="return" data-tool="'+t.id+'">登記歸還</button>':t.condition!=='maintenance'?'<button class="primary" data-action="lend" data-tool="'+t.id+'">'+(state.drafts[draftKey('lend',t.id)]?'續填借出':q.length?'交給 '+esc(q[0].person):'登記借出')+'</button>':'';
+- return '<div class="detail-head"><div class="detail-code"><span>'+t.id+' / '+esc(t.category)+'</span>'+detailFeedback(t)+'</div><h2>'+toolName(t.name)+'</h2></div><div class="detail-body"><div class="current"><div class="current-head"><p class="eyebrow">'+(t.loan?'目前借用人':'目前位置')+'</p>'+(t.loan?'<button class="quiet correction" data-action="loan-edit" data-tool="'+t.id+'">更正借用</button>':'')+'</div><p class="person">'+esc(t.loan?.person||t.location||t.home)+'</p>'+(t.loan?'<p class="muted">'+esc(t.loan.location)+(t.loan.contact!==t.loan.location?' · '+esc(t.loan.contact):'')+'</p><span class="due '+(overdue?'overdue':'')+'">'+dateLabel(t.loan.started)+' 借出 → '+dateLabel(t.loan.due)+' 歸還'+(overdue?' · 逾期'+Math.ceil((Date.parse(today())-Date.parse(t.loan.due))/86400000)+'天':'')+'</span>':'')+'</div><div class="actions detail-actions">'+primary+(t.condition!=='maintenance'?'<button data-action="reserve" data-tool="'+t.id+'">'+(state.drafts[draftKey('reserve',t.id)]?'續填預約':'新增預約')+'</button>':'<p class="muted">保養完成後，可在編輯工具中恢復借用。</p>')+'</div>'+(q.length?'<div class="queue-head"><h3>預約順位 · '+q.length+'</h3></div><ol class="queue-list">'+q.map((p,i)=>'<li><span class="seq">'+String(i+1).padStart(2,'0')+'</span><span><strong>'+esc(p.person)+'</strong><small>'+esc(p.contact)+'</small>'+(p.note?'<small>'+esc(p.note)+'</small>':'')+'</span><span class="queue-actions"><button aria-label="更正 '+esc(p.person)+' 的預約" title="更正預約" data-action="reservation-edit" data-reservation="'+p.id+'" data-tool="'+t.id+'"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15z"/></svg></button><button aria-label="取消 '+esc(p.person)+' 的預約" data-cancel="'+p.id+'" data-tool="'+t.id+'">×</button></span></li>').join('')+'</ol>':'')+(t.note?'<p class="note">'+esc(t.note)+'</p>':'')+'<div class="detail-meta"><p>收納位置<br>'+esc(t.home)+'</p><button class="quiet" data-action="edit" data-tool="'+t.id+'">編輯工具</button></div><details class="history"><summary>借還紀錄 · '+t.history.length+'</summary><ul>'+t.history.map(historyItem).join('')+'</ul></details></div>'
++ return '<div class="detail-head"><div class="detail-code"><span>'+t.id+' / '+esc(t.category)+'</span>'+detailFeedback(t)+'</div><h2>'+toolName(t.name)+'</h2></div><div class="detail-body"><div class="current"><div class="current-head"><p class="eyebrow">'+(t.loan?'目前借用人':'目前位置')+'</p>'+(t.loan?'<button class="quiet correction" data-action="loan-edit" data-tool="'+t.id+'">更正借用</button>':'')+'</div><p class="person">'+esc(t.loan?.person||t.location||t.home)+'</p>'+(t.loan?loanSummary(t.loan,overdue):'')+'</div><div class="actions detail-actions">'+primary+(t.condition!=='maintenance'?'<button data-action="reserve" data-tool="'+t.id+'">'+(state.drafts[draftKey('reserve',t.id)]?'續填預約':'新增預約')+'</button>':'<p class="muted">保養完成後，可在編輯工具中恢復借用。</p>')+'</div>'+(q.length?'<div class="queue-head"><h3>預約順位 · '+q.length+'</h3></div><ol class="queue-list">'+q.map((p,i)=>'<li><span class="seq">'+String(i+1).padStart(2,'0')+'</span><span><strong>'+esc(p.person)+'</strong><small>'+esc(p.contact)+'</small>'+(p.note?'<small>'+esc(p.note)+'</small>':'')+'</span><span class="queue-actions"><button aria-label="更正 '+esc(p.person)+' 的預約" title="更正預約" data-action="reservation-edit" data-reservation="'+p.id+'" data-tool="'+t.id+'"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15z"/></svg></button><button aria-label="取消 '+esc(p.person)+' 的預約" data-cancel="'+p.id+'" data-tool="'+t.id+'">×</button></span></li>').join('')+'</ol>':'')+(t.note?'<p class="note">'+esc(t.note)+'</p>':'')+'<div class="detail-meta">'+(t.loan||t.location!==t.home?'<p>收納位置<br>'+esc(t.home)+'</p>':'')+'<button class="quiet" data-action="edit" data-tool="'+t.id+'">編輯工具</button></div><details class="history"><summary>借還紀錄 · '+t.history.length+'</summary><ul>'+t.history.map(historyItem).join('')+'</ul></details></div>'
+ }
+ function bindDetail(root){
+  root.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>openForm(b.dataset.action,b.dataset.tool,b.dataset.reservation,b));
+@@ -90,18 +103,18 @@
+  let title,body='',submit,defaults={};
+  if(mode==='lend'){
+   title=tool.queue.length?'交給下一位':'登記借出';submit='借出';
+-  defaults={person:tool.queue[0]?.person||'',contact:tool.queue[0]?.contact||'',location:tool.queue[0]?.contact||'',due:afterDays(7),note:tool.queue[0]?.note||''};
+-  body='<div class="context-line">'+esc(tool.name)+(tool.queue.length?'<br>已保留給 '+esc(tool.queue[0].person):'')+'</div>'+field('person','借用人',{required:true,readonly:!!tool.queue.length})+field('contact','戶別 / 聯絡方式',{required:true})+field('location','工具會放在哪裡',{required:true})+field('due','約定歸還日期',{type:'date',required:true,minDate:today()})+field('note','借用備註',{type:'textarea'});
++  defaults={person:tool.queue[0]?.person||'',contact:tool.queue[0]?.contact||'',location:'',due:afterDays(7),note:tool.queue[0]?.note||''};
++  body='<div class="context-line">'+esc(tool.name)+(tool.queue.length?'<br>已保留給 '+esc(tool.queue[0].person):'')+'</div>'+field('person','借用人',{required:true,readonly:!!tool.queue.length})+field('contact','聯絡方式',{required:true})+field('location','工具會放在哪裡',{required:true})+field('due','約定歸還日期',{type:'date',required:true,minDate:today()})+field('note','借用備註',{type:'textarea'});
+  }else if(mode==='reserve'){
+   title='新增預約';submit='預約';defaults={person:'',contact:'',note:''};
+-  body='<div class="context-line">'+esc(tool.name)+'<br>'+(tool.queue.length?'排在 '+esc(tool.queue.at(-1).person)+' 之後':'將成為下一位借用人')+'</div>'+field('person','借用人',{required:true})+field('contact','戶別 / 聯絡方式',{required:true})+field('note','用途 / 交接備註',{type:'textarea'});
++  body='<div class="context-line">'+esc(tool.name)+'<br>'+(tool.queue.length?'排在 '+esc(tool.queue.at(-1).person)+' 之後':'將成為下一位借用人')+'</div>'+field('person','借用人',{required:true})+field('contact','聯絡方式',{required:true})+field('note','用途 / 交接備註',{type:'textarea'});
+  }else if(mode==='loan-edit'){
+   title='更正借用';submit='儲存';defaults={person:tool.loan.person,contact:tool.loan.contact,location:tool.loan.location,due:tool.loan.due,note:tool.loan.note};
+-  body='<div class="context-line">'+esc(tool.name)+'</div>'+field('person','借用人',{required:true})+field('contact','戶別 / 聯絡方式',{required:true})+field('location','工具目前在哪裡',{required:true})+field('due','約定歸還日期',{type:'date',required:true})+field('note','借用備註',{type:'textarea'});
++  body='<div class="context-line">'+esc(tool.name)+'</div>'+field('person','借用人',{required:true})+field('contact','聯絡方式',{required:true})+field('location','工具目前在哪裡',{required:true})+field('due','約定歸還日期',{type:'date',required:true})+field('note','借用備註',{type:'textarea'});
+  }else if(mode==='reservation-edit'){
+   const p=tool.queue.find(p=>p.id===reservationId);
+   title='更正預約';submit='儲存';defaults={person:p.person,contact:p.contact,note:p.note};
+-  body='<div class="context-line">'+esc(tool.name)+' · 第 '+(tool.queue.indexOf(p)+1)+' 位</div>'+field('person','借用人',{required:true})+field('contact','戶別 / 聯絡方式',{required:true})+field('note','用途 / 交接備註',{type:'textarea'});
++  body='<div class="context-line">'+esc(tool.name)+' · 第 '+(tool.queue.indexOf(p)+1)+' 位</div>'+field('person','借用人',{required:true})+field('contact','聯絡方式',{required:true})+field('note','用途 / 交接備註',{type:'textarea'});
+  }else if(mode==='return'){
+   title='登記歸還';submit='歸還';defaults={location:tool.home,note:''};
+   body='<div class="context-line">'+esc(tool.name)+'<br>借用人：'+esc(tool.loan.person)+'</div>'+field('location','歸還位置',{required:true})+field('note','配件與狀況',{type:'textarea',hint:'記下缺件、損壞或已確認的狀況。'})+(tool.queue.length?'<p class="preview">歸還後將保留給 <strong>'+esc(tool.queue[0].person)+'</strong>。</p>':'');
+--- a/docs/studies/borrowed-workshop/candidate-v2/style.css
++++ b/docs/studies/borrowed-workshop/candidate-v2/style.css
+@@ -188,3 +188,46 @@
+  .filters{justify-content:flex-start;gap:2px 4px}
+  .quick-action{min-width:max-content}
+ }
++
++/* 276: present current work completely, with separate place and contact. */
++.current .loan-facts{margin:16px 0;display:grid;gap:12px;font-size:.9375rem;line-height:1.65}
++.loan-facts>div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:12px}
++.loan-facts dt{color:#5c6a60;font-size:.8125rem;padding-top:.15em}
++.loan-facts dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
++.loan-note{margin-top:18px;padding:16px 0 0;border-top:1px solid #d9e1d7}
++.loan-note h3{margin:0 0 7px;font-size:.8125rem;color:#4a6553;font-weight:600}
++.loan-note p{margin:0;line-height:1.8;font-size:.9375rem;white-space:pre-wrap;overflow-wrap:anywhere}
++.detail-code,.detail-meta,.tool-title .code,.tool-location small,.tool-state small,.queue-list small{font-size:.8125rem;line-height:1.6}
++.tool-record .draft-tag{display:inline-flex;align-items:center;align-self:flex-start;justify-self:start;width:fit-content;font-size:.8125rem;font-weight:650;line-height:1.4;color:#714a10;background:#f4e6c6;border:1px solid #e3cca0;border-radius:4px;padding:4px 7px;margin-top:6px}
++#editor textarea{field-sizing:content;min-height:7em;height:auto;max-height:none;resize:vertical;overflow-y:hidden;line-height:1.8}
++#editor .context-line{font-size:.9375rem;line-height:1.65;white-space:normal;overflow-wrap:anywhere}
++#editor form>footer button{white-space:nowrap;flex-shrink:0}
++.detail-meta:has(>button:only-child){justify-content:flex-end;padding-top:8px}
++@media(max-width:650px){
++ #editor[open],#detail-dialog[open]{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none}
++ #editor[open]{display:flex}
++ #editor form,#operation-form{width:100%;height:100%;max-height:none;display:flex;flex-direction:column;min-height:0}
++ #editor form>header{padding:16px;flex:none;border-bottom:1px solid #dde2d9}
++ #editor form>header h2{font-size:1.375rem;line-height:1.35;margin:0}
++ #editor .form-body{padding:20px 16px;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
++ #editor form>footer{padding:12px 16px max(12px,env(safe-area-inset-bottom));flex:none;gap:10px;flex-wrap:wrap;border-top:1px solid #dde2d9}
++ #editor .fields{grid-template-columns:minmax(0,1fr);gap:18px}
++ #editor .fields label{font-size:.9375rem;line-height:1.5}
++ #editor .fields input,#editor .fields select,#editor .fields textarea{font-size:1rem;width:100%;min-width:0}
++ #editor .form-status{flex-basis:100%;font-size:.8125rem;margin:0}
++ #detail-dialog{padding:0}
++ #detail-dialog .mobile-detail-head{padding:8px 16px}
++ #mobile-detail{max-height:none;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
++ #mobile-detail .detail-head{padding:12px 16px 20px}
++ #mobile-detail .detail-body{padding:0 16px 28px}
++ #mobile-detail h2{font-size:1.5rem;line-height:1.5}
++ #mobile-detail .person{font-size:1.5rem}
++ .loan-facts>div{grid-template-columns:minmax(0,1fr);gap:2px}
++ .loan-facts dt{font-size:.8125rem}
++ .loan-facts dd,.loan-note p{font-size:1rem}
++ #mobile-detail .current{padding:0 0 20px}
++ .detail-actions{gap:10px;flex-wrap:wrap}
++ .detail-actions button{min-height:44px;white-space:nowrap}
++}
++
++@media(max-width:650px){html:has(dialog[open]){overflow:hidden}#editor[open],#detail-dialog[open]{width:100vw;max-width:100vw}}
+--- a/docs/studies/borrowed-workshop/candidate-v2/sw.js
++++ b/docs/studies/borrowed-workshop/candidate-v2/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='borrow-room-refinement256-candidate-v2-polish267';
++const CACHE='borrow-room-refinement276-v1';
+ const ROOT=new URL('./',self.location.href);
+ const FILES=['./','./index.html','./style.css','./app.js','../brand/design-system.css','../fixture.json'].map(p=>new URL(p,ROOT).href);
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));

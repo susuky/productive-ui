@@ -1,0 +1,1 @@
+await p.locator('#studio-confirm-import').click();await capture('manri-imported-1440');const initial=await snap('manri-imported-1440');await p.getByLabel('移轉詢問追蹤',{exact:true}).click();const baseline=await grab(()=>p.locator('#studio-export').click(),'manri-imported-native.json');return {initial,baseline};

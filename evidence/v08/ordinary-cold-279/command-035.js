@@ -1,0 +1,1 @@
+await p.locator('#data-open').click();return await snap('frame-data-dialog');

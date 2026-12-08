@@ -49,3 +49,16 @@ body.is-studio .wordmark span{font-size:12px}
  .studio-detail-heading>div{grid-column:1/-1;grid-row:2}
  .studio-detail-open #studio-feedback{position:static;padding:.5rem 0}
 }
+
+/* Follow-up is one reading and editing surface, ending in its existing save. */
+.studio-owner-notes textarea{field-sizing:content;height:auto;min-height:6lh;max-height:none;overflow-y:hidden;resize:vertical}
+.studio-save-row{display:flex;align-items:center;justify-content:flex-end;gap:1rem;margin-top:.75rem;padding:.6rem 0;background:var(--paper);position:sticky;bottom:0;z-index:3}
+.studio-save-row #studio-feedback{position:static;flex:1;margin:0;padding:0;color:var(--ink);font-size:.875rem}
+.studio-save-row #save-followup{flex:none;min-height:44px}
+.studio-save-row #save-followup:disabled{opacity:1;color:var(--muted);background:transparent;border-color:var(--rule)}
+.is-studio .site-header{min-height:0;padding-block:.4rem}
+.is-studio .wordmark{font-size:1.75rem;padding-block:0}
+.is-studio .wordmark>span{display:none}
+@media(max-width:600px){.studio-detail-heading{padding-top:.4rem}.studio-save-row{gap:.75rem;flex-wrap:wrap}.studio-save-row #studio-feedback{min-width:min(100%,8em)}}
+
+.studio-save-row #studio-feedback[hidden]{display:none}

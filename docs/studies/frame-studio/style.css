@@ -171,3 +171,9 @@
 .save-feedback-group{flex:1 1 10em;min-width:min(100%,10em)}
 .save-buttons{margin-inline-start:auto;flex-wrap:wrap}
 .save-buttons button{white-space:nowrap}
+
+/* Give the original filename the row; its extension stays together. */
+.photo-tools #upload-photo:has(svg){display:grid;place-items:center;width:44px;min-width:44px;height:44px;padding:.55rem}
+.photo-tools #upload-photo svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.photo-tools #photo-label .filename-ext{white-space:nowrap}
+.save-feedback-group:has(#save-feedback[hidden]):has(#detail-notice[hidden]){display:none}

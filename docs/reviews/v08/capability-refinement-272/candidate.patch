@@ -1,0 +1,152 @@
+--- baseline/productive-ui/SKILL.md
++++ candidate/productive-ui/SKILL.md
+@@ -51,7 +51,7 @@
+ | Monitor | Exceptions, time context, legible trends, reachable detail | Correct interpretation and investigation |
+ | Glance or act on mobile | One clear decision and the next relevant action | Touch, legibility, safe areas, and short paths |
+ 
+-For creation or a broad visual improvement, state a concrete visual thesis in development notes: primary object, dominant visual move, supporting type/material, and next action. Render two small, materially different compositions using the same real content and viewport. Include a populated record and its frequent correction in each comparison. Make this working relationship convincing before expanding the complete intake form. Keep these as development previews. Change hierarchy, framing, type character, imagery, or interaction; an accent-color swap is one composition. Inspect both at normal viewing size and as thumbnails. Choose the one whose purpose, character, and first action survive that glance, then carry its grammar through the journey. If neither has a clear focal point or recognizable character, change composition or the main asset before polishing details. A specifically scoped local fix inherits the existing direction. For broader work, preserve the current direction when the actual rendered view earns that choice through recognizable character and well-composed content.
++For creation or a broad visual improvement, state a concrete visual thesis in development notes: primary object, dominant visual move, supporting type/material, and next action. Render two small, materially different compositions using the same real content and viewport. For record-based products, include a populated record and its frequent correction in each comparison, and make that working relationship convincing before expanding intake. For other products, compare the first useful action and its active working state. Keep these as development previews. Change hierarchy, framing, type character, imagery, or interaction; an accent-color swap is one composition. Inspect both at normal viewing size and as thumbnails. Choose the one whose purpose, character, and first action survive that glance, then carry its grammar through the journey. If neither has a clear focal point or recognizable character, change composition or the main asset before polishing details. A specifically scoped local fix inherits the existing direction. For broader work, preserve the current direction when the actual rendered view earns that choice through recognizable character and well-composed content.
+ 
+ Choose the representative composition before expanding the implementation. Set a small visual grammar: type roles, spacing rhythm, semantic colors, surface hierarchy, control geometry, and motion behavior. Carry these decisions into shared code. Consult [Typography](references/typography.md), [Color](references/color.md) or [Design systems](references/design-systems.md) when a type, palette or component decision needs more depth. A local refinement inherits the existing rules. Use one or two distinctive decisions with a reason specific to the product. Give details the same care as the hero: selected rows, menus, inline errors, empty results, and long names.
+ 
+@@ -67,7 +67,7 @@
+ 
+ ## Evolve within the delivery and across requests
+ 
+-For a new product or broad redesign, the first working slice is the candidate for an autonomous product pass. Start that pass from active and completed native records. Correct the value the person changes most often, leave and reopen the work, then continue from the same record and context. Inspect the completed state beside the actual saved outcome. Finish the most consequential repeated action or information the person still has to reconstruct under the same brief. Keep the first working output, compare the improved journey with the same native records, and replay its neighboring actions. This pass belongs inside the original delivery and requires no second request from the user. Keep a specifically scoped local fix within its affected flow.
++For a new product or broad redesign, the first working slice is the candidate for an autonomous product pass. Start that pass from active and completed task states. Correct the value the person changes most often, leave and reopen the work, then continue from the same object and context. Inspect the completed state beside the actual saved outcome. Finish the most consequential repeated action or information the person still has to reconstruct under the same brief. Keep the first working output, compare the improved journey with the same native content and task, and replay its neighboring actions. This pass belongs inside the original delivery and requires no second request from the user. Keep a specifically scoped local fix within its affected flow.
+ 
+ For “make this better” or “keep improving,” find the next worthwhile change yourself. Inspect a recurring journey, its difficult state, and what happens when the person returns. Rank the observed opportunities by consequence and recurrence; implement the one with the clearest useful gain. Keep the current identity’s demonstrated strengths: name the actual type relationship, material, composition or selected state worth keeping. When the current view is generic, create its missing character as part of the improvement. Inspect type, composition and active-state character alongside the workflow; revise the weakest relationship before carrying it into another screen. Increased density should retain a deliberate visual hierarchy and a recognizable active state.
+ 
+@@ -106,7 +106,7 @@
+ 
+ Replay the original task using visible controls and inspect the actual result. Check the states the feature exposes: populated, partially populated, empty, filtered-empty, pending, failure, and saved. Include navigation and return, refresh or reopen, undo or correction, keyboard transitions that disable or replace controls, and the supported narrow layout. Create fresh work through the shipped controls with your own plausible long title and substantial writing; include original domain media absent from the examples when the task uses it. Change a neighboring field, save, reopen, and inspect the list, editor, relationships and supported export. Where native transfer is supported, restore the complete output into an empty workspace and complete another edit/save; compare the full records and original media bytes. Keep the original input outside the app so transformations during entry remain visible. Use [the two text-enlargement modes](references/measure.md#measure-two-text-enlargement-states) on the same task: include the root, then enlarge descendants while keeping the root unchanged. Inspect actual reflow and required controls in each state. Retain original/requested/actual font and line-height measurements, native appearance, and post-interaction observations before recapturing a changed DOM. The rendered-audit CLI supports --text-scale 2, --ready and --after-click. In an active toolbar, menu or settings panel, check each required control’s clipped bounds and actual operation; use the control-level recipe in [Measurement](references/measure.md#measure-required-controls-inside-the-active-surface). Inspect the painted label or icon against its current surface. For storage changes, exercise the app's actual failed-write path and check browser errors.
+ 
+-For web work, run [auditInterface](scripts/audit-interface.mjs) on default and active states together with the independent axe engine through the [rendered-audit CLI](scripts/audit-page.mjs) and its --axe option. Use [watch-interface](scripts/watch-interface.mjs) on the edited source directories during live preview work; when a Claude Code project calls for automatic Edit/Write feedback, install the [project edit hook](references/live-design.md#install-edit-feedback), and run the ordinary audit after build in CI. Follow the [independent audit recipe](references/accessibility.md#independent-checks-during-editing) for dependencies, authenticated states and JSON/SARIF output. Resolve relevant findings and inspect incomplete and manual paint cases. Use [measureWorkspace](scripts/measure-workspace.mjs) with explicit selectors when space or visible records matter. Read its geometric and coverage methods before making visibility claims. Use traces or repeated timed tasks for speed claims. For charts, read [Charts](references/charts.md) before choosing a visual encoding; derive summaries, selected observations, detail routes and exports from the same data scope.
++Use [Maintained source auditing](references/source-auditing.md) for deterministic source checks and supported host edit feedback through an external CLI. For web work, run [auditInterface](scripts/audit-interface.mjs) on default and active states together with the independent axe engine through the [rendered-audit CLI](scripts/audit-page.mjs) and its --axe option. Use [watch-interface](scripts/watch-interface.mjs) on the edited source directories during live preview work; when a Claude Code project calls for automatic Edit/Write feedback, install the [project edit hook](references/live-design.md#install-edit-feedback), and run the ordinary audit after build in CI. Follow the [independent audit recipe](references/accessibility.md#independent-checks-during-editing) for dependencies, authenticated states and JSON/SARIF output. Resolve relevant findings and inspect incomplete and manual paint cases. Use [measureWorkspace](scripts/measure-workspace.mjs) with explicit selectors when space or visible records matter. Read its geometric and coverage methods before making visibility claims. Use traces or repeated timed tasks for speed claims. For charts, read [Charts](references/charts.md) before choosing a visual encoding; derive summaries, selected observations, detail routes and exports from the same data scope.
+ 
+ Compare the same content, viewport, zoom, selection, scroll, and settled fonts/data. Judge meaningful outcomes: correct completion, readable content, retained context, action count, response time, or finished visual composition. Give task success and visual quality separate verdicts; both must pass for a finished delivery.
+ 
+@@ -133,6 +133,7 @@
+ | Trends, scales, units, missing data, export scope | [Charts](references/charts.md) |
+ | Apple HIG topic discovery, native and cross-platform framework review | [Apple guidance lookup](references/apple-guidance.md) |
+ | Architecture, flow, editable diagrams, export | [Diagrams](references/diagrams.md) |
++| Brand profiles, publication catalogue, maintained check/render/export | [Publication diagrams](references/publication-diagrams.md) |
+ | Client-facing schedules, dependencies, delays, all critical paths | [Schedule networks](references/schedule-networks.md) |
+ | draw.io, Excalidraw, Mermaid flow/state/ER/sequence/quadrant, PlantUML graph/sequence, native review | [Diagram import](references/diagram-import.md) |
+ | Point at a live element, compare variants, accept and edit source | [Live design](references/live-design.md) |
+--- /dev/null
++++ candidate/productive-ui/references/publication-diagrams.md
+@@ -0,0 +1,51 @@
++# Branded publication diagrams
++
++Use this route for a diagram that needs a reusable brand profile, a suitable publication form, and editable source plus checked exports. Keep the user's ordinary task as the entry point.
++
++## Choose the form and carry the brand
++
++Read the project's tokens, typography, existing examples, and output destination. Save a small project-local profile with the actual colors, font families, line weights, spacing, and title/caption roles. Use the same profile when regenerating the diagram. Keep its editable model and renderer beside the output so a later change can move a node, change a label, or update the brand.
++
++Consult the current [Diagram Design catalogue](https://github.com/cathrynlavery/diagram-design) and read only the selected type's reference plus the [primitive guide](https://raw.githubusercontent.com/cathrynlavery/diagram-design/main/skills/diagram-design/references/primitives-core.md). Choose by the relationship: a swimlane for responsibility and handoffs, a sequence for messages over time, or another listed form when its semantics fit. The current README links the type files and can supply the catalogue when a directory API is rate limited. Preserve the retrieved reference and date rather than inventing an available type.
++
++Use [profiles](https://raw.githubusercontent.com/cathrynlavery/diagram-design/main/skills/diagram-design/references/profiles.md), [style guide](https://raw.githubusercontent.com/cathrynlavery/diagram-design/main/skills/diagram-design/references/style-guide.md), and [output specification](https://raw.githubusercontent.com/cathrynlavery/diagram-design/main/skills/diagram-design/references/output-spec.md) for the relevant production details. Apply the brand in the project output and local profile. Preserve the installed reference files.
++
++Prefer semantic SVG text, groups with stable IDs, and explicit node/edge data. Include a title, description, reading order, and a useful text equivalent. Keep complete domain meaning in the model even when the visible label needs a shorter line or a deliberate break.
++
++## Use the upstream check, render, and export tools
++
++The maintained [MCP server](https://raw.githubusercontent.com/cathrynlavery/diagram-design/main/skills/diagram-design/scripts/mcp_server.py) also runs directly from its Python source. Retrieve its six sibling files into an external project tool cache and retain the upstream MIT license: `mcp_server.py`, `self_check.py`, `verify_geometry.py`, `export_svg.py`, `export_png.py`, and `export_pdf.py`. Record the fetched source URL/date and upstream package version. This dependency route needs no additional installed Skill or global host registration.
++
++Use a Python environment with Playwright and its Chromium runtime. Reuse an available browser installation when compatible; follow Playwright's normal installation instructions when the project needs one. The executed dependency pair was Python Playwright 1.65.2 and the matching existing Chromium. Launch the server with that interpreter:
++
++```sh
++python3 /absolute/tool-cache/diagram-design/scripts/mcp_server.py
++```
++
++Connect over standard input/output, initialize the MCP session, send `notifications/initialized`, then inspect `tools/list`. Invoke the actual schemas returned by the running server. The executed interface accepted:
++
++```json
++{"method":"tools/call","params":{"name":"check","arguments":{"path":"/absolute/project/diagram.html"}}}
++{"method":"tools/call","params":{"name":"render","arguments":{"path":"/absolute/project/diagram.html","scale":1}}}
++{"method":"tools/call","params":{"name":"export","arguments":{"path":"/absolute/project/diagram.html","format":"png"}}}
++```
++
++Each request also needs the MCP transport's JSON-RPC version and unique request ID. The observed export formats are `svg`, `png`, and `pdf`; exports are written beside the HTML. Preserve the first response, correct the editable source, and rerun the affected check and render. Close the server when the work is complete.
++
++## Inspect the rendered result and native exports
++
++Make text size, font family, node geometry, and paint explicit SVG attributes where the selected upstream checks expect them. Its static text-fit check skips CSS-controlled typography/layout. A clean result for such text leaves rendered fit unresolved: inspect the browser's actual bounds and the picture at its intended size. Keep the original content, first output, and actual correction visible in the development evidence.
++
++Open the rendered diagram and follow every edge. Read the longest label, inspect crossings and container edges, and compare the profile's color/type relationships with the source product. Fix the model, geometry, or wrapping while keeping the meaning. Recheck after the real source edit.
++
++For a self-contained SVG with system fonts, use the upstream exporter's supported flag:
++
++```sh
++python3 /absolute/tool-cache/diagram-design/scripts/export_svg.py diagram.html diagram.svg --system-fonts
++```
++
++The observed MCP `export` schema has no font option and its SVG path inserts a remote font import. Choose the standalone flag when offline use or system fonts are part of the output. Keep this choice in the export command; avoid an unrelated post-processing framework.
++
++Deliver the editable model/profile/HTML or SVG together with the requested publication formats. Open the actual SVG, PNG, and PDF files using their normal consumers; inspect paint, dimensions/pages, text, and links relevant to the destination. Record PDF tagging separately when accessibility is required. The executed PDF exporter produced an untagged document, so an accessible-PDF request needs a suitable tagged-document workflow.
++
++Use the existing [diagram workflow](diagrams.md) for ordinary native diagram work and imports. This route adds the upstream publication catalogue and maintained production tools when the output needs them.
+--- /dev/null
++++ candidate/productive-ui/references/source-auditing.md
+@@ -0,0 +1,58 @@
++# Maintained source auditing and edit feedback
++
++Use this route when source-level design checks, CI output, or automatic feedback after an edit would improve the work. Keep the rendered audit and the actual user journey in the ordinary delivery.
++
++## Run the maintained engine
++
++Read the current [CLI contract](https://raw.githubusercontent.com/pbakaus/impeccable/main/docs/CLI-CONTRACT.md) and [hook documentation](https://impeccable.style/docs/hooks/). Use Impeccable's standalone executable as a project tool dependency. Its `install` command manages Skills; invoking `detect` or `hook` requires no second installed Skill.
++
++Resolve an existing executable first. Otherwise install the chosen release into the project's ordinary tool cache and record its version and Apache-2.0 license. This executed example uses npm package 4.13.2; refresh the version and interface from the official source when adopting it:
++
++```sh
++npm install --prefix .tools/impeccable --no-package-lock --ignore-scripts --no-audit --no-fund impeccable@4.13.2
++audit_cli="$PWD/.tools/impeccable/node_modules/impeccable/cli/bin/cli.js"
++node "$audit_cli" --version
++node "$audit_cli" detect --list-rules --json
++node "$audit_cli" detect --json path/to/component.html
++node "$audit_cli" detect --sarif path/to/component.html > source-audit.sarif
++```
++
++Run against the changed source first. Retain the initial output, fix the source, and rerun the same target. Exit 0 means no primary findings, 1 an operational failure, and 2 findings. In CI, preserve that status while publishing the report. Read diagnostics before interpreting an empty report.
++
++The engine parses HTML in a static environment and uses source patterns for CSS/JS. Use the existing rendered audit for active states, browser paint, reflow, keyboard operation, and saved outcomes. A URL target follows the engine's browser-dependent route; read its current contract before configuring it.
++
++Treat style findings as decisions against the project's actual design context. Fix real contrast, typography, hierarchy, and behavior problems. When an established brand requires a flagged value, preserve the unfiltered output and document a narrow value policy through the engine's supported command:
++
++```sh
++node "$audit_cli" ignores add-value overused-font Arial --reason "Agent decision: the existing DESIGN.md specifies Arial for offline workshop controls."
++```
++
++Use the actual source of the decision in that reason. Keep unrelated findings active and replay the real control after the edit.
++
++## Attach an authorized project hook
++
++Reuse the same maintained `hook` executable for host integration. Read the target host's current event, input, output, and exit contract; merge its project configuration with any existing hooks. Keep configuration at the requested scope.
++
++For Claude Code, an authorized project setup can merge this shape into `.claude/settings.local.json`, replacing the executable path with the resolved absolute path:
++
++```json
++{
++  "hooks": {
++    "PostToolUse": [{
++      "matcher": "Edit|Write",
++      "hooks": [{"type": "command", "command": "node /absolute/tool-cache/impeccable/node_modules/impeccable/cli/bin/cli.js hook", "timeout": 30}]
++    }],
++    "Stop": [{
++      "hooks": [{"type": "command", "command": "node /absolute/tool-cache/impeccable/node_modules/impeccable/cli/bin/cli.js hook", "timeout": 30}]
++    }]
++  }
++}
++```
++
++Quote executable paths containing spaces. Enable the engine's project hook configuration according to its documented consent and rule settings; record the authorization that supports setup. The executed project used `hook.enabled: true`, `hook.consent: "accepted"`, `hook.perEditRules: "all"`, and `telemetry: false` in `.impeccable/config.local.json`. Use an existing host's normal permission flow when required.
++
++Send a real changed file through the configured command with the host's native event envelope. Observe the host-specific output and exit code, then perform an actual correction and repeat. A standalone protocol replay demonstrates the command contract; a live host claim requires observing that host invoke it. Codex, Cursor, Copilot, Grok, and Hermes have different integration shapes in the upstream contract—read the selected host's section instead of transplanting the Claude manifest.
++
++With only Productive UI installed, route any upstream hook message that names /impeccable audit or /impeccable hooks to the standalone CLI's documented detect/ignores commands. Those slash-command Skills require their own installation.
++
++Keep the executable, current rule catalogue, license, and upstream maintenance outside this Skill's source. Productive UI chooses and corrects the design; the external engine supplies maintained source checks and host protocol handling. Report which engine, target, hook path, and browser actions actually ran.

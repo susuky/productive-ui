@@ -1,11 +1,37 @@
 # v0.8 review and iteration record
+## Sealed279 — complete276/277 work
+
+[Independent verdict](ordinary-cold-279/VERDICT.md) · [Presealed rubric](ordinary-cold-279/RUBRIC.md) · [Scores](ordinary-cold-279/SCORES.json). Stillwork9.2, Borrowed9.2 and 頁邊9.3/10 meet this reviewer’s world-class rule. Morrow9.1 lacks customer quote output; MANRI8.9 is not adopted for daily intake; Frame5.9 applies the presealed primary-operation cap after an enabled quote request was silently dropped during saving. All six complete full native cold/offline/fresh import and next new work with original content, drafts, media and history retained.
+
+
+
+## Integrated276/277, novice270/274 and materials283
+
+- [Stillwork/Borrowed276](ordinary-refinement-276/comparison.html):9 native pairs,20 runnable files,8 integrated changes. Full formatted editing, original Markdown, visible current notes and original complete work survive cold/native transfer.
+- [Four products277](ordinary-refinement-277/):20 pairs,96 runnable files,13 integrated changes. Eleven native originals are byte-equal; all four workspaces survive actual network-disconnected cold return, fresh import and next submitted edit.
+- [Novice270 product](novice-cold-270/product-verdict.md):built with only frozen Skill272, first useful journey11m38s; builder score89.
+- [Independent274 product](novice-cold-274/product-verdict.md):88, daily Yes, world-class No. Product judgment precedes the Skill and nine-source reading.
+- [Independent274 Skill](novice-cold-274/skill-adoption-review.md):frozen27586, primary Yes, exclusive No. Nine official sources and actual Apple/catalog/material probes are preserved.
+- [Materials283](skill-refinement-283/):6 matched pairs, two integrated Skill source changes. The exact installed-Chrome probe reproduces69/78px narrow text columns and expands both to255px with original content unchanged; direct-file native editing works.
+- These implementations add35 pairs alongside the7 source-audit/cache pairs and the earlier retained catalogues. Sealed279 judges276/277 separately, as linked above. Formal Atlas/Kanso applications remain read-only.
+
+
+## Sealed264/271 and capability272
+
+- [Atlas/Kanso264](actual-cold-264/PRODUCT-VERDICT.md):89/95, daily adoption Yes/Yes, world-class No/Yes. Edited planned-set and pending-weight transfer findings are retained with complete native backups.
+- [Six-product271](ordinary-cold-271/PRODUCT-VERDICT.md):Stillwork90, Bookshop95, MANRI93, Frame96, Borrowed91, Morrow94. All daily Yes; Bookshop, MANRI and Frame world-class Yes. Complete records, originals, cold/offline operation and fresh next saves are preserved.
+- [Capability272 native comparisons](capability-refinement-272/):three matched source-audit pairs and one original/fixed diagram pair. Original overflow and failed commands remain; maintained external CLIs/MCP engines run through two on-demand references.
+- [Existing-browser cache update](release-checks/integration-275/cache-upgrade/):three exact failures and native fixes; full business data survives current-code delivery and offline reopening.
+- [Published273](release-checks/integration-273/PUBLISHED.md):exact d9edd28ca5b9a67e72d7fa69718dd1b480b5f0a8, three original workflows green,443 public files and57 installed files matched.
+- Candidate Skill275 contains59 install files:272 plus the frontend guidance derived from the actual existing-browser cache failures. No new executable is introduced.
+
 
 ## Integrated262/267 and publication263
 
 - [Atlas/Kanso262 comparison](actual-refinement-262/):18 native pairs,20 source changes, exact preimages and patches. Complete91-record/three-original Atlas and12-note/ten-original Kanso workflows retain unfinished work through native transfer and subsequent saves.
 - [Five-product267 comparison](ordinary-polish-267/comparison.html):20 pairs and18 integrated source targets across Stillwork, Bookshop, MANRI, Frame and Borrowed. All65 source preimages matched before integration.
 - [Bookshop267 draft repair](ordinary-polish-267/HANDOFF.md): the older246 source lost the unfinished new-book draft while saving another book. Original failure exports remain; per-book draft ownership passes the original legacy input, simultaneous drafts, fresh restore, subsequent saves and independent discard. The earlier260 score is unchanged.
-- Fresh264 operates frozen262; fresh271 operates frozen267 and Morrow265. Their independent scores are not assigned by this integration.
+- Fresh264 and271 completed their reviews of these exact sources; full sealed results are linked above.
 - [Published263](release-checks/integration-263/PUBLISHED.md): exact899dccfa commit, three original workflows green,252 public files/eight installed files matched.
 - [Integration273 source and native scope](release-checks/integration-273/RESULTS.md).
 

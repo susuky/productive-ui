@@ -1,0 +1,1 @@
+await p.locator('#confirm-notes-import').click();await capture('stillwork-imported-1440');return await snap('stillwork-imported-1440');

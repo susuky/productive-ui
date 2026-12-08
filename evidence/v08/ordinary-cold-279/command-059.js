@@ -1,0 +1,1 @@
+p=pages.bookshop; await p.reload(); await p.setViewportSize({width:1440,height:1000}); await p.getByRole('button',{name:'資料與移轉',exact:true}).click(); return await snap('bookshop-before-cold-transfer');

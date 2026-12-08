@@ -205,11 +205,18 @@ textarea.pui-control { resize: vertical; min-block-size: 6rem; }
 }
 
 
-/* Reflow values beside the record's full reading width when text grows. */
-.pui-preview .pui-collection { container: pui-preview-records / inline-size; }
-@container pui-preview-records (max-width: 16em) {
-  .pui-preview .pui-record { grid-template-columns: minmax(0,1fr); }
-  .pui-preview .pui-record-main { grid-row: auto; }
-  .pui-preview .pui-record-side { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
-  .pui-preview .pui-record-side .pui-badge, .pui-preview .pui-record-value { grid-column: auto; }
+/* Let the complete record keep its reading width before moving its value alongside it. */
+.pui-preview .pui-record {
+  display: flex; flex-wrap: wrap; align-items: flex-start;
+}
+.pui-preview .pui-record-main {
+  flex: 1 1 28ch; min-inline-size: 0;
+}
+.pui-preview .pui-record-side {
+  flex: 0 1 auto; min-inline-size: 0; max-inline-size: 100%;
+  margin-inline-start: auto;
+}
+.pui-preview .pui-record-value,
+.pui-preview .pui-record-side .pui-badge {
+  max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere;
 }

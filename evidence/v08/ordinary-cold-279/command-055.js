@@ -1,0 +1,1 @@
+await p.locator('#editBookNote').fill((await p.locator('#editBookNote').inputValue())+'\n279選書補充：十二條路線適合週末以半日時間分次走訪。');await p.locator('#bookSave').focus();await p.keyboard.press('Enter');const saved=await snap('bookshop-existing-saved');return saved;

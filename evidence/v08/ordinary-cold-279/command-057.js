@@ -1,0 +1,1 @@
+await p.locator('#navShelf').click();await p.locator('#bookSearch').fill('台南巷口');await p.getByRole('button',{name:'查看《台南巷口筆記》',exact:true}).click();await capture('bookshop-book-detail-1440');return await snap('bookshop-book-detail-1440');

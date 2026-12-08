@@ -1,0 +1,1 @@
+p=await s.context.newPage();pages.frame=p;await p.setViewportSize({width:1440,height:1000});await p.goto('http://127.0.0.1:25661/studies/frame-studio/');await capture('frame-first-1440');return await snap('frame-first-1440');

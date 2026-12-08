@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northline — repair desk</title>
+<style>
+:root{color-scheme:light;--ink:#17324a;--accent:#245f88;--paper:#edf3f7;--line:#bccbd5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+header{background:#17324a;color:white;padding:24px max(24px,calc((100vw - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:24px}
+header strong{font-size:22px;letter-spacing:.02em}header span{font-size:16px}
+main{max-width:1128px;margin:auto;padding:32px 24px 64px}
+h1{font-size:36px;line-height:1.15;margin:0 0 12px}p{margin:0 0 16px}
+.summary{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:24px}
+.summary p{margin:0}.jobs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+article{background:white;border:1px solid var(--line);padding:8px}
+h4{font-size:22px;line-height:1.2;margin:0 0 16px}
+.status{display:inline-block;border-bottom:2px solid var(--accent);padding-bottom:4px;margin-bottom:16px;color:var(--accent);font-weight:700}
+.instructions{font-size:11px;line-height:1.15;color:#9aabb7}
+dl{display:grid;grid-template-columns:88px 1fr;gap:8px 16px;margin:0 0 20px}dt{color:#526473}dd{margin:0}
+label{display:block;font-weight:700;margin-bottom:8px}
+textarea{font:inherit;line-height:1.5;width:100%;min-height:128px;border:1px solid #768b9a;padding:12px;color:var(--ink);background:white;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}button{font:inherit;font-weight:700;border:1px solid var(--accent);background:white;color:var(--accent);min-height:44px;padding:10px 16px;cursor:pointer}
+button[type=submit]{background:var(--accent);color:white}
+:focus-visible{outline:3px solid #bf4b24;outline-offset:3px}output{display:block;min-height:28px;margin-top:12px}
+@media(max-width:700px){header{padding:16px 20px;gap:12px}header strong{font-size:20px}header span{font-size:14px}main{padding:24px 20px 40px}h1{font-size:30px}.summary{display:block}.jobs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><strong>Northline Cycle Works</strong><span>Repair desk</span></header>
+<main>
+<div class="summary"><div><h1>Today's repairs</h1><p>Tuesday 8 December · two bikes on the bench</p></div><p>Next collection: 16:30</p></div>
+<section class="jobs" aria-label="Repair jobs">
+<article id="job-104">
+<h4>NL-104 · Rosa Lee</h4>
+<span class="status" data-status>Awaiting approval</span>
+<dl><dt>Bike</dt><dd>Green Brompton C Line</dd><dt>Work</dt><dd>Rear brake service</dd><dt>Collection</dt><dd>10 December, before 17:30</dd></dl>
+<p class="instructions">Rear pads rub after wet rides. Keep the customer's brass bell and front basket in place. Call Rosa before any replacement part above £40. Return the removed pads in the labelled paper bag; collection is through the front counter.</p>
+<form data-job="104"><label for="note-104">Workshop note</label><textarea id="note-104">Rear cable adjusted. Replacement pads quoted at £28; awaiting Rosa's approval.</textarea><div class="actions"><button type="submit">Save note</button><button type="button" data-ready>Ready for collection</button></div><output aria-live="polite"></output></form>
+</article>
+<article id="job-108">
+<h4>NL-108 · Dev Shah</h4>
+<span class="status" data-status>Final check</span>
+<dl><dt>Bike</dt><dd>Blue Trek FX 3</dd><dt>Work</dt><dd>Wheel true and tyre fitting</dd><dt>Collection</dt><dd>8 December, 16:30</dd></dl>
+<p class="instructions">Fit the supplied 700 × 32 tyre to the rear wheel and keep the matching front tyre unchanged. Check spoke tension and ensure the speed sensor clears the valve. Dev will bring the claim ticket; keep the old tube for inspection.</p>
+<form data-job="108"><label for="note-108">Workshop note</label><textarea id="note-108">Wheel trued and supplied tyre fitted. Road test pending; old tube is in the job bag.</textarea><div class="actions"><button type="submit">Save note</button><button type="button" data-ready>Ready for collection</button></div><output aria-live="polite"></output></form>
+</article>
+</section>
+</main>
+<script>
+for(const form of document.querySelectorAll('form[data-job]')){
+const id=form.dataset.job,note=form.querySelector('textarea'),out=form.querySelector('output'),status=form.closest('article').querySelector('[data-status]');
+const saved=localStorage.getItem('northline-note-'+id);if(saved!==null)note.value=saved;
+if(localStorage.getItem('northline-ready-'+id)==='true')status.textContent='Ready for collection';
+form.addEventListener('submit',e=>{e.preventDefault();localStorage.setItem('northline-note-'+id,note.value);out.textContent='Note saved';});
+form.querySelector('[data-ready]').addEventListener('click',()=>{localStorage.setItem('northline-ready-'+id,'true');status.textContent='Ready for collection';out.textContent='Collection status saved';});
+}
+</script>
+</body>
+</html>

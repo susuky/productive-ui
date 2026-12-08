@@ -1,0 +1,1 @@
+await p.locator('#photo-preview').click();await capture('frame-original-open');return await snap('frame-original-open');

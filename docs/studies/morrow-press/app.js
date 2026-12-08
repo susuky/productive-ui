@@ -43,6 +43,7 @@ function renderSummary(){
  if($('#cost-lines').innerHTML!==lines)$('#cost-lines').innerHTML=lines;
  $('#discard').hidden=!state.drafts[selected];
  $('#save-message').disabled=!state.drafts[selected]&&!missing;
+ const saved=!state.drafts[selected]&&!missing&&!writeError; text('#save',saved?'Saved':'Save job'); $('#save').disabled=saved; $('#save').setAttribute('aria-label','Save job');
  setStatus(writeError||(missing?'Artwork missing · choose in Details':state.drafts[selected]?'Pending edits · kept on this device':'Saved on this device'),!!writeError||missing);
 }
 function renderForm(){

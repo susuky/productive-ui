@@ -120,14 +120,17 @@
  #job-form fieldset .field-row{grid-template-columns:repeat(auto-fit,minmax(min(100%,8em),1fr))}
 }
 
-/* At large text sizes, editing keeps the original and Details in a compact bar. */
+/* The complete job identity stays in reading order when text grows. */
 @media(max-width:900px){
  @container work (max-width:18em){
-  .work-heading{grid-template-columns:min(26vw,6rem) minmax(0,1fr)}
+  .work-heading{position:static;grid-template-columns:44px minmax(0,1fr) 44px;gap:.5rem .75rem;align-items:center}
   .work-heading>.specimen{grid-column:1;grid-row:1}
-  .work-heading #edit-details{grid-column:2;grid-row:1;justify-self:end}
-  .work-heading>div{grid-column:1/-1;grid-row:2}
-  .work:has(#job-form:focus-within) .work-heading>div{display:none}
+  .work-heading #edit-details{grid-column:3;grid-row:1;justify-self:end}
+  .work-heading>div{display:contents}
+  .work-heading #job-id{grid-column:2;grid-row:1;margin:0}
+  .work-heading #job-title{grid-column:1/-1;grid-row:2;display:block;-webkit-line-clamp:unset;overflow:visible}
+  .work-heading #job-client{grid-column:1/-1;grid-row:3;margin:0}
+  .work-heading .art-button img{max-height:3.5rem}
  }
 }
 
@@ -171,3 +174,8 @@
  #edit-details .details-icon{display:block;width:20px;height:20px}
  .work-heading h1{word-break:normal;overflow-wrap:break-word}
 }
+
+/* A completed save is visible in its existing action. */
+.save-state:has(#save-message:disabled):not(.error){display:none}
+#save:disabled{opacity:1;background:var(--paper);color:var(--muted);border:1px solid var(--rule);cursor:default}
+@media(max-width:900px){.work-heading h1{display:block;-webkit-line-clamp:unset;overflow:visible}}
