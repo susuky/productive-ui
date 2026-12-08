@@ -1,7 +1,31 @@
 # v0.8 review and iteration record
 
+## Sealed reviews258–266 and working refinements259/265/268
 
-## Latest integrated candidates and sealed reviews250–257
+| Exact input / review | Score | Daily use | World class |
+|---|---:|---|---|
+| Training Atlas257 · cold258 | 93/100 | Yes | No |
+| Kanso255 · cold258 | 95.5/100 | Yes | Yes |
+| Stillwork254 · cold260 | 96/100 | Yes | Yes |
+| 頁邊246 · cold260 | 97/100 | Yes | Yes |
+| MANRI254 · cold260 | 97/100 | Yes | Yes |
+| Morrow254 · cold260 | 95/100 | Yes | No |
+| Frame246 · cold260 | 97/100 | Yes | Yes |
+| 借物所256 · cold260 | 96/100 | Yes | Yes |
+
+- [Actual cold258](actual-cold-258/REVIEW.md): complete original work; Atlas attachment discovery and wide arrangement remain findings.
+- [Ordinary cold260](ordinary-cold-260/product-review.md):191 native screenshots; all six complete daily work; Morrow's original-artwork description blocks its world-class decision.
+- [Novice build261](skill-cold-261/REPORT.md):85.7/100; all native workflow gates pass; primary adoption Yes, exclusive adoption and novice world-class No.
+- [Independent app266](novice-adoption-cold-266/app-review.md):95/100 on the same261 source under its own rubric; daily Yes, world-class No; actual pickup and phone orientation are concrete findings.
+- [Registration259](skill-refinement-259/):six complete native pairs, two structural directions and the frozen source/package.
+- [Morrow265](ordinary-refinement-265/):six pairs, accurate original-art description, complete original transfers and the next saved edit.
+- [Working studio268](skill-refinement-268/):nine pairs; one-field correction using existing storage/drafts, actual completed pickup, restored working place, original media and four enlarged-text cases. The source and Skill workflow change have their own evidence; no new independent grade is assigned.
+- [Published087 release](release-checks/integration-251/PUBLISHED.md):all three original workflows and167 direct public files plus5 installed files verified.
+- [Formal-app read-only scope](release-checks/integration-251/SCOPE-CORRECTION.md).
+
+
+
+## Earlier integrated candidates and sealed reviews250–257
 
 - [Cold250 six-product judgment](ordinary-cold-250/product-verdict-sealed.md):89/94/88/94/95/84; five daily Yes, all six world-class No under its frozen rubric.
 - [Cold250 sole-Skill ordinary build](ordinary-cold-250/phase2-skill-verdict-sealed.md):93/100; primary adoption and autonomous improvement Yes, universal sole adoption and novice world-class No.
@@ -17,7 +41,7 @@
 
 
 [Five-product refinement246: native comparison gallery](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-246/) · [Complete handoff](ordinary-refinement-246/HANDOFF.md).
-## Latest sealed work and delivered refinements
+## Earlier sealed work and delivered refinements
 
 - [Actual cold244](actual-cold-244/03-sealed-final-review.md): Atlas241 8.4/10, Kanso239 8.5/10, original tasks and complete cold reopens.
 - [Five-product cold242](ordinary-cold-242/product-review-sealed.md): 89.25 / 89.25 / 93 / 94 / 97.25, with the original rubric and native evidence.
@@ -28,11 +52,11 @@
 - [Catalog and material245](catalog-density-245/RESULTS.md): operational queries, actual layout selection and readable selected metadata.
 
 
-## Current integrated entries and sealed judgments
+## Earlier integrated entries and sealed judgments
 
 The [fresh cold211 package review](ordinary-cold-211/phase2-report.md) chooses Productive UI as the sole daily UI/UX Skill for its five operated product jobs after reading the current workflows of nine alternatives. Its product scores were sealed before the Skill and upstream sources were read. The delivered Atlas213 and Kanso222 versions have complete native and actual-service evidence; their new independent review is in progress.
 
-| Current entry | Implemented and verified result | Original record |
+| Earlier entry | Implemented and verified result | Original record |
 | --- | --- | --- |
 | Training Atlas 213 | Deployed D3Ba9NyV moves Continue workout from y607.63 to y218.17 at390px, retains91 original records and all3 original images, and applies the complete plan to106 records. | [Actual delivery](release-checks/integration-213/ATLAS-DELIVERY.md) · [Current matched case](../../cases/products/training-atlas/v08/iteration-213/README.md) |
 | Kanso 222 | Deployed DqXwWIqo persists the last native keystroke through immediate Save/reload. Unobscured rows rise4→6 at390px and2→4 at320px. Complete12-note transfer and original media pass. | [Delivery and original failures](release-checks/integration-221/RELEASE.md) · [Current matched case](../../cases/products/kanso/v08/iteration-222/README.md) |
@@ -59,7 +83,7 @@ The six-product catalogue contains **476 matched pairs**: four current Atlas213/
 
 Earlier: The **568,592-byte Book 14 offline ZIP** passes first offline file navigation, whole-Chrome close/reopen and complete saved-plus-pending restoration in a blank profile. [Package and native evidence](release-checks/integration-181/README.md).
 
-### Latest sealed judgments and exact inputs
+### Earlier cold211 judgments and exact inputs
 
 | Operated input / review | Original score | Daily-use and world-class judgment |
 | --- | ---: | --- |

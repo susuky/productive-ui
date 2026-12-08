@@ -102,7 +102,7 @@ def observe(path):
         row['linkObservedOnPublishedBookshopEntry']=True
     return row,references
 
-entries=["docs/index.html","docs/work/index.html","docs/evidence/index.html","docs/cases/index.html","docs/cases/product-data.js","docs/cases/products.js","docs/llms.txt","docs/sitemap.xml","docs/robots.txt","docs/demo/index.html","docs/studies/morrow-press/index.html","docs/studies/plain-brief-photography/index.html","docs/studies/plain-brief-bookshop/index.html","docs/studies/plain-brief-bookshop/packages/bookshop-refinement-18-offline.zip","docs/studies/frame-studio/index.html","docs/studies/borrowed-workshop/candidate-v2/index.html","docs/reviews/v08/ordinary-refinement-246/HANDOFF.md","docs/reviews/v08/material-refinement-249/HANDOFF.md","docs/reviews/v08/actual-integration-255/README.md","docs/reviews/v08/borrowed-refinement-253/HANDOFF.md","docs/reviews/v08/ordinary-cold-250/product-verdict-sealed.md","docs/reviews/v08/ordinary-cold-250/phase2-skill-verdict-sealed.md","docs/reviews/v08/ordinary-cold-250/phase1-reproduction.md","docs/reviews/v08/actual-cold-252/VERDICT.md","docs/reviews/v08/actual-refinement-257/SAVE-REVIEW-QUALIFICATION.md","docs/reviews/v08/release-checks/integration-251/SCOPE-CORRECTION.md"]
+entries=["docs/index.html","docs/work/index.html","docs/evidence/index.html","docs/cases/index.html","docs/cases/product-data.js","docs/cases/products.js","docs/llms.txt","docs/sitemap.xml","docs/demo/index.html","docs/studies/morrow-press/index.html","docs/studies/plain-brief-photography/index.html","docs/studies/plain-brief-bookshop/index.html","docs/studies/plain-brief-bookshop/packages/bookshop-refinement-18-offline.zip","docs/studies/frame-studio/index.html","docs/studies/borrowed-workshop/candidate-v2/index.html","docs/reviews/v08/ordinary-refinement-246/HANDOFF.md","docs/reviews/v08/material-refinement-249/HANDOFF.md","docs/reviews/v08/actual-integration-255/README.md","docs/reviews/v08/borrowed-refinement-253/HANDOFF.md","docs/reviews/v08/ordinary-cold-250/product-verdict-sealed.md","docs/reviews/v08/ordinary-cold-250/phase2-skill-verdict-sealed.md","docs/reviews/v08/ordinary-cold-250/phase1-reproduction.md","docs/reviews/v08/actual-cold-252/VERDICT.md","docs/reviews/v08/actual-refinement-257/SAVE-REVIEW-QUALIFICATION.md","docs/reviews/v08/release-checks/integration-251/SCOPE-CORRECTION.md"]
 published_dirs=["docs/reviews/v08/ordinary-refinement-246","docs/reviews/v08/material-refinement-249","docs/reviews/v08/ordinary-polish-254","docs/reviews/v08/borrowed-refinement-256","docs/cases/products/training-atlas/v08/iteration-248","docs/cases/products/training-atlas/v08/iteration-257","docs/cases/products/kanso/v08/iteration-255","docs/work/assets/ordinary-246"]
 for directory in published_dirs:
     paths=subprocess.check_output(['git','ls-tree','-r','--name-only',REVISION,'--',directory],cwd=ROOT,text=True).splitlines()
@@ -126,6 +126,10 @@ try:
     for path in ['docs/index.html','docs/work/index.html','docs/evidence/index.html','docs/studies/borrowed-workshop/candidate-v2/index.html']:
         row=next(row for row in report['files'] if row['path']==path)
         assert row['indexable'] and row['description'] and row['canonical']==[row['url'].removesuffix('index.html')],row
+    robots_url=urljoin(SITE,'/robots.txt')
+    robots_status,robots_body,robots_headers=fetch(robots_url)
+    (OUT/'origin-robots-response.txt').write_bytes(robots_body)
+    report['originRobots']={'url':robots_url,'status':robots_status,'bytes':len(robots_body),'headers':robots_headers,'scope':'Origin-level response; not a file in this project release.'}
     report['complete']=True
 except Exception as error:
     report['failure']=str(error)

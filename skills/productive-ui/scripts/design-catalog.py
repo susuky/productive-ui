@@ -46,11 +46,13 @@ def search(args):
         description = words(" ".join(str(entry.get(key, "")) for key in
                             ["composition", "use_when", "material", "display_font",
                              "body_font", "creator", "review_actions", "version_scope"]))
+        intended_use = words(entry.get("use_when", ""))
         found = terms & (title | keywords | description)
         if terms and not found:
             continue
+        # Intended use distinguishes task relevance from an ambiguous style name.
         score = sum(8 * (term in title) + 4 * (term in keywords) +
-                    (term in description) for term in found)
+                    4 * (term in intended_use) + (term in description) for term in found)
         item = {**entry, "matched_terms": sorted(found),
                 "unmatched_terms": sorted(terms - found)}
         if args.version and entry["kind"] == "stack" and entry["id"] == version_target:
