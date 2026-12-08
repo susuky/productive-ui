@@ -1,0 +1,37 @@
+--- before/scripts/verify-products.mjs
++++ after/scripts/verify-products.mjs
+@@ -91,16 +91,27 @@
+       record.views.push({ id: view.id, images });
+     }
+     await page.locator('.product-method summary').click();
++    const lastView = product.views.at(-1);
++    const publication = product.currentPublication?.viewIds.includes(lastView.id)
++      ? { ...product, ...product.currentPublication } : product;
+     const links = await page.locator('#evidence-links a').evaluateAll((nodes) => nodes.map((a) => ({ label: a.textContent, href: a.href })));
+-    assert.equal(links.length, product.evidence.length);
++    assert.deepEqual(links, publication.evidence.map(({ label, href }) => ({ label, href: new URL(href, url()).href })));
+     for (const item of links) {
+-      assert.equal(new URL(item.href).origin, new URL(baseURL).origin);
+-      const response = await page.request.get(item.href);
+-      assert.equal(response.status(), 200, item.href); assert.ok((await response.body()).length > 0);
+-      record.evidence.push({ label: item.label, status: response.status() });
++      if (new URL(item.href).origin === new URL(baseURL).origin) {
++        const response = await page.request.get(item.href);
++        assert.equal(response.status(), 200, item.href); assert.ok((await response.body()).length > 0);
++        record.evidence.push({ label: item.label, href: item.href, status: response.status() });
++      } else {
++        const repositoryPrefix = 'https://github.com/susuky/productive-ui/blob/main/';
++        assert.ok(item.href.startsWith(repositoryPrefix), item.href);
++        const evidencePath = resolve(root, decodeURIComponent(item.href.slice(repositoryPrefix.length)));
++        const body = await readFile(evidencePath);
++        assert.ok(body.length > 0, item.href);
++        record.evidence.push({ label: item.label, href: item.href, source: 'repository', path: relative(root, evidencePath), bytes: body.length });
++      }
+     }
+-    await access(resolve(docs, 'cases', product.report));
+-    assert.ok((await page.locator('#report-link').getAttribute('href')).endsWith('/' + product.report));
++    await access(resolve(docs, 'cases', publication.report));
++    assert.ok((await page.locator('#report-link').getAttribute('href')).endsWith('/' + publication.report));
+     results.cases.push(record);
+     await page.locator('.product-method summary').click();
+   }
