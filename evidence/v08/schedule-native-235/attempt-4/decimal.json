@@ -1,0 +1,177 @@
+{
+  "format": "productive-ui.schedule.v1",
+  "source": "/home/nvidia/ping/productive-ui/evidence/v08/schedule-native-235/attempt-4/decimal-input.drawio",
+  "output": "/home/nvidia/ping/productive-ui/evidence/v08/schedule-native-235/attempt-4/decimal.drawio",
+  "page": {
+    "index": 0,
+    "id": "schedule",
+    "name": "Client delivery"
+  },
+  "relation": "FS",
+  "lag": "0",
+  "unit": "days",
+  "start": "0",
+  "finish": "0.6",
+  "duration": "0.6",
+  "critical_paths": [
+    [
+      "A",
+      "B",
+      "D"
+    ],
+    [
+      "A",
+      "C",
+      "D"
+    ]
+  ],
+  "topological_order": [
+    "A",
+    "B",
+    "C",
+    "E",
+    "D"
+  ],
+  "activities": [
+    {
+      "id": "A",
+      "title": "A",
+      "unit": "days",
+      "geometry": {
+        "x": 40,
+        "y": 258,
+        "width": 240,
+        "height": 148
+      },
+      "duration": "0.1",
+      "ES": "0",
+      "EF": "0.1",
+      "LS": "0",
+      "LF": "0.1",
+      "TF": "0",
+      "critical": true
+    },
+    {
+      "id": "B",
+      "title": "B",
+      "unit": "days",
+      "geometry": {
+        "x": 380,
+        "y": 48,
+        "width": 240,
+        "height": 148
+      },
+      "duration": "0.2",
+      "ES": "0.1",
+      "EF": "0.3",
+      "LS": "0.1",
+      "LF": "0.3",
+      "TF": "0",
+      "critical": true
+    },
+    {
+      "id": "C",
+      "title": "C",
+      "unit": "days",
+      "geometry": {
+        "x": 380,
+        "y": 258,
+        "width": 240,
+        "height": 148
+      },
+      "duration": "0.2",
+      "ES": "0.1",
+      "EF": "0.3",
+      "LS": "0.1",
+      "LF": "0.3",
+      "TF": "0",
+      "critical": true
+    },
+    {
+      "id": "E",
+      "title": "E",
+      "unit": "days",
+      "geometry": {
+        "x": 380,
+        "y": 468,
+        "width": 240,
+        "height": 148
+      },
+      "duration": "0.1",
+      "ES": "0.1",
+      "EF": "0.2",
+      "LS": "0.2",
+      "LF": "0.3",
+      "TF": "0.1",
+      "critical": false
+    },
+    {
+      "id": "D",
+      "title": "D",
+      "unit": "days",
+      "geometry": {
+        "x": 720,
+        "y": 258,
+        "width": 240,
+        "height": 148
+      },
+      "duration": "0.3",
+      "ES": "0.3",
+      "EF": "0.6",
+      "LS": "0.3",
+      "LF": "0.6",
+      "TF": "0",
+      "critical": true
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "A-B",
+      "source": "A",
+      "target": "B",
+      "relation": "FS",
+      "lag": "0",
+      "critical": true
+    },
+    {
+      "id": "A-C",
+      "source": "A",
+      "target": "C",
+      "relation": "FS",
+      "lag": "0",
+      "critical": true
+    },
+    {
+      "id": "A-E",
+      "source": "A",
+      "target": "E",
+      "relation": "FS",
+      "lag": "0",
+      "critical": false
+    },
+    {
+      "id": "B-D",
+      "source": "B",
+      "target": "D",
+      "relation": "FS",
+      "lag": "0",
+      "critical": true
+    },
+    {
+      "id": "C-D",
+      "source": "C",
+      "target": "D",
+      "relation": "FS",
+      "lag": "0",
+      "critical": true
+    },
+    {
+      "id": "E-D",
+      "source": "E",
+      "target": "D",
+      "relation": "FS",
+      "lag": "0",
+      "critical": false
+    }
+  ]
+}

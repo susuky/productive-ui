@@ -2,6 +2,6 @@
 window.YEBIAN_SHOP = Object.freeze({
   name: "頁邊",
   address: "台南市中西區示範街 1 號（虛構示範地址）",
-  hours: "週二至週日 13:00–20:00；週一休息",
+  pickupSchedule: {timeZone: "Asia/Taipei", days: [2,3,4,5,6,0], opensAt: "13:00", closesAt: "20:00"},
   demo: true
 });

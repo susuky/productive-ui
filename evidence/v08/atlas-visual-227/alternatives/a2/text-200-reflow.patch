@@ -1,0 +1,21 @@
+diff --git a/apps/web/src/components/AtlasVisual.css b/apps/web/src/components/AtlasVisual.css
+--- a/apps/web/src/components/AtlasVisual.css
++++ b/apps/web/src/components/AtlasVisual.css
+@@ -155,3 +155,17 @@
+ .app-shell .workout-editor .compact-session-top h1 { font-size:1.625rem; line-height:1.35; letter-spacing:-.025em; }
+ .app-shell .routine-block .routine-set-table input { border-color:var(--line); }
+ @media(max-width:760px) { .app-shell .workout-editor .compact-session-top h1 { font-size:1.25rem; } }
++
++/* Keep status and progress on separate rows when text uses the available width. */
++@container atlas-workout (max-width:16em) {
++  .app-shell .main-content .today-overview.atlas-today .today-workout-heading { grid-template-columns:minmax(0,1fr) auto; }
++  .app-shell .main-content .today-overview.atlas-today .today-workout-identity { grid-column:1; grid-row:1; }
++  .app-shell .main-content .today-overview.atlas-today .today-workout-heading>a { grid-column:2; grid-row:1; }
++  .app-shell .main-content .today-overview.atlas-today .today-workout-heading>.today-workout-progress { grid-column:1/-1; grid-row:2; flex-wrap:nowrap; }
++}
++@container atlas-workout (max-width:16rem) {
++  .app-shell .main-content .today-overview.atlas-today .today-workout-heading { grid-template-columns:minmax(0,1fr) auto; }
++  .app-shell .main-content .today-overview.atlas-today .today-workout-identity { grid-column:1; grid-row:1; }
++  .app-shell .main-content .today-overview.atlas-today .today-workout-heading>a { grid-column:2; grid-row:1; }
++  .app-shell .main-content .today-overview.atlas-today .today-workout-heading>.today-workout-progress { grid-column:1/-1; grid-row:2; flex-wrap:nowrap; }
++}

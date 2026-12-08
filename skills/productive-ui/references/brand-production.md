@@ -18,23 +18,74 @@ The agent chooses the direction. The catalog supplies composition, typography, m
 
 Choose a material because it expresses the product's actual subject: paper for a reading or print experience, an exact working specimen for an engineering tool, real food or a useful menu for a restaurant. Produce two compositions with the same content, not two recolorings. The catalog is a starting grammar; modify it when the actual brand and content earn a better one.
 
-## Materialize the chosen grammar
+## Materialize a coherent product system
+
+Write one short intent from the actual brief. The agent chooses these values; ordinary users do not select a mode or fill out this file. Use the existing product's vocabulary and meaningful sample content:
+
+```json
+{
+  "name": "The product name",
+  "task": "Find the next record, understand its state, make a change and resume later.",
+  "object": "Records",
+  "first_action": "Open a record",
+  "reason": "Comparable values lead; details stay beside the selected work.",
+  "layout": "split",
+  "density": "compact",
+  "language": "en",
+  "states": {
+    "positive": "Complete",
+    "attention": "Waiting",
+    "negative": "Needs correction"
+  },
+  "examples": [
+    {"title": "A real-shaped record", "meta": "Owner · today", "value": "24", "state": "attention"},
+    {"title": "A neighboring record with a longer name", "meta": "Owner · yesterday", "value": "108", "state": "positive"}
+  ]
+}
+```
+
+Choose `feature` when a representative object or image earns the entry, `split` for a collection and contextual detail, or `stack` for a reading sequence or narrow task. Density follows the working frequency and content. These are composition inputs, not domain templates. Keep the product's own reason in the intent.
+
+The style provides initial material and palette. When the brief or existing brand calls for different values, the intent can override `colors` (six-digit hex background/text/accent/border), `type.display` and `type.body` (font stacks), `type.title_weight`, `radius` (px), and `content_width`/`reading_width`/`detail_width` (rem). Name colors and states by what they mean in the task. A Chinese, Japanese or Korean language code adds appropriate system font fallbacks.
 
 ```sh
 python3 scripts/design-catalog.py materialize --style field-notes \
-  --asset cypress-landscape --out project/public/brand
+  --intent project/design.intent.json --out project/public/brand
 ```
 
-Output:
+The output combines the same decisions into:
 
-- `design-system.tokens.json` and `design-system.css`, using the existing DTCG exporter.
-- `material.svg`: a small original procedural material.
-- `brand.css`: type, surface, rule, focus and action primitives.
-- `DESIGN.md`: the chosen composition and production decisions.
-- `ATTRIBUTION.json`: the actual asset creator, source, license, local path and download time.
-- An optional locally downloaded image. There is no remote runtime image dependency.
+- DTCG tokens and CSS for palette, semantic states, typography, density, layout and motion.
+- `design-system.intent.json` and `DESIGN.md`, recording the task, composition reason and state meanings.
+- `production.css`: scoped, responsive materials for a hero, workspace, collection, record, summary, form, native controls and dialog.
+- `production.mjs`: small arrival/reposition helpers that leave product state and focus with the application.
+- `material-preview.html`: rendered materials using the actual sample content, including selection, error and form states.
+- `material.svg`, `brand.css` and `ATTRIBUTION.json`; an optional locally downloaded image when `--asset` is selected.
 
-Import the CSS in the existing stack and map its semantic tokens onto real components. Use logical spacing/alignment for RTL. Keep textures quiet around text and data; use the material's strongest moment around the main object. The system-font stacks need no downloaded font. If the brand uses a licensed font, place the supplied font and its license with the project assets, declare `@font-face` and replay the same typography with fonts settled.
+Omitting `--intent` uses the selected direction's defaults. For a new product, supply the task and content so the system describes the actual work. An empty catalog search calls for a reasoned direction and intent from the brief, then a rendered comparison.
+
+## Apply and reuse the materials
+
+Open the preview at desktop and phone sizes before expanding it. Use the generated roles in the existing stack; retain the project's accessible primitives and state owners. `brand.css` imports the generated tokens and production CSS. Put `pui-root` on the application container or body when using the supplied materials.
+
+| Job | Material |
+|---|---|
+| Compact identity and existing actions | `pui-header`, `pui-brand`, `pui-header-actions` |
+| Main object, imagery and next action | `pui-hero`, `pui-display`, `pui-media`, `pui-actions` |
+| Collection and contextual detail | `pui-workspace`, `pui-collection`, `pui-record`, `pui-detail` |
+| Selected work | Real `aria-pressed`/`aria-selected` or `data-selected` on the record |
+| Comparable values | `pui-summary`, `pui-metric`, `pui-number` |
+| Native editing | `pui-form`, `pui-field`, `pui-control`, `pui-button` |
+| Feedback and recovery | `pui-badge`, `pui-message` with the system's positive/attention/negative meanings |
+| Bounded native overlay | `dialog.pui-dialog`, opened through the native dialog API |
+
+Use semantic HTML: a record that performs selection can be a button; navigation remains a link; editable fields retain labels; errors sit beside the affected control. The CSS styles the chosen state. The product owns data, pending/saved transitions, validation, Undo and persistence.
+
+Import `animateArrival` only after committing a usable new item or feedback message. `animateReposition` accepts the previous bounds after the product has changed its order. Animate a wrapper if an element already owns a transform. Reduced motion cancels these presentation effects; actions and saving continue normally.
+
+Apply the same system to a second real record and an adjacent surface. Reuse the meaning of states and values, then operate selected, pending, failed, saved and returning work. Change the shared role only when both consumers improve. For a new identity, render two substantially different compositions with identical content; retain the stronger one and carry its type/material/state language through the journey.
+
+System-font stacks need no external download. When a supplied licensed font is essential, store the font and its license locally, use `@font-face`, and inspect the settled type at both widths.
 
 ## Choose and prepare media
 

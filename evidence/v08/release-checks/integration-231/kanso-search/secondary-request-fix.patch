@@ -1,0 +1,45 @@
+--- a/src/components/CommandPalette.tsx
++++ b/src/components/CommandPalette.tsx
+@@ -104,22 +104,27 @@
+           { signal: controller.signal },
+         );
+         if (!response.offline) {
+-          const links = await api<{ resolved: { name: string; id: string; title: string }[] }>(
+-            "/links/resolve?names=" + encodeURIComponent(JSON.stringify([term])),
+-            { signal: controller.signal },
+-          );
+-          const alias = links.resolved.find(item => item.name === term && item.title !== term);
+-          if (alias) {
+-            let matched = response.notes.find(note => note.id === alias.id);
+-            if (!matched) {
+-              const exact = await api<{ notes: SearchNote[] }>(
+-                "/search?" + new URLSearchParams({ q: alias.id, limit: "1", context: "blocks" }),
+-                { signal: controller.signal },
+-              );
+-              matched = exact.notes.find(note => note.id === alias.id);
++          try {
++            const links = await api<{ resolved: { name: string; id: string; title: string }[] }>(
++              "/links/resolve?names=" + encodeURIComponent(JSON.stringify([term])),
++              { signal: controller.signal },
++            );
++            const alias = links.resolved.find(item => item.name === term && item.title !== term);
++            if (alias) {
++              let matched = response.notes.find(note => note.id === alias.id);
++              if (!matched) {
++                const exact = await api<{ notes: SearchNote[] }>(
++                  "/search?" + new URLSearchParams({ q: alias.id, limit: "1", context: "blocks" }),
++                  { signal: controller.signal },
++                );
++                matched = exact.notes.find(note => note.id === alias.id);
++              }
++              if (matched && !matched.trashed && (includeArchived || !archiveIds.has(matched.notebook_id)))
++                response.notes = [{ ...matched, match_alias: term }, ...response.notes.filter(note => note.id !== alias.id)].slice(0, 30);
+             }
+-            if (matched && !matched.trashed && (includeArchived || !archiveIds.has(matched.notebook_id)))
+-              response.notes = [{ ...matched, match_alias: term }, ...response.notes.filter(note => note.id !== alias.id)].slice(0, 30);
++          } catch (reason) {
++            if (controller.signal.aborted) return;
++            if (!response.notes.length) throw reason;
+           }
+         }
+         if (!controller.signal.aborted)

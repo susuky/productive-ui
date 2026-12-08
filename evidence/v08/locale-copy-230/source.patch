@@ -1,0 +1,83 @@
+--- a/apps/web/src/components/BackupBundles.tsx
++++ b/apps/web/src/components/BackupBundles.tsx
+@@ -10,6 +10,7 @@
+ import { dateTime, fileSize } from '../lib/preferences.ts';
+ import { t } from '../lib/i18n.ts';
+ import { coachText as c } from '../lib/coach-copy.ts';
++import { backupContentsMessage, backupDownloadMessage, backupRestoreMessage } from '../lib/backup-copy.ts';
+ import './BackupBundles.css';
+ 
+ const base64 = (bytes: Uint8Array) => { let value = ''; for (let i = 0; i < bytes.length; i += 16384) value += String.fromCharCode(...bytes.subarray(i, i + 16384)); return btoa(value); };
+@@ -63,7 +64,7 @@
+             const backup = await createOfflineBackup(ctx, current, signal, setProgress);
+             if (current()) {
+                 downloadLocalBackup(backup.file, backup.name);
+-                setNotice(c('已下載 ' + backup.recordCount + ' 筆紀錄的完整備份。', 'Downloaded a complete backup of ' + backup.recordCount + ' records.', backup.recordCount + ' 件の完全バックアップをダウンロードしました。'));
++                setNotice(backupDownloadMessage(backup.recordCount));
+             }
+             return;
+         }
+@@ -110,8 +111,8 @@
+     return <section className="panel backup-bundles"><h2>{t('完整備份')}</h2>
+         <div className="button-row"><Button kind="primary" disabled={!!busy} onClick={create}>{t('建立備份')}</Button><Button disabled={!!busy || !navigator.onLine} onClick={() => run('refresh', async current => load(current))}>{t('更新備份清單')}</Button></div>
+         {displayedError && <p role="alert" className="error-box">{networkFailure.test(displayedError) ? (navigator.onLine ? t('連接失敗，請重試。') : c('離線，連線後可使用備份。', 'Offline. Connect to use backups.', 'オフラインです。接続するとバックアップを利用できます。')) : t(displayedError)}</p>}{notice && <p role="status">{notice}</p>}{busy && <p role="status">{t('處理中')} {progress > 0 && `${Math.round(progress * 100)}%`}</p>}{busy && progress > 0 && <progress value={progress} max="1" aria-label={t('備份處理進度')}/>}
+-        <div className="backup-bundles-list">{backups.slice(0, 20).map(backup => <article key={backup.id}><div><strong>{dateTime(backup.createdAt)}</strong><span>{t(statusLabel(backup.status))}</span>{backup.summary && <small>{backup.summary.recordCount} {t('筆紀錄')}{backup.summary.mediaCount > 0 && <> · {backup.summary.mediaCount} {t('個附件')}</>} · {fileSize(backup.summary.totalBytes)}</small>}{backup.error && <p className="error-box">{t(backup.error)}</p>}</div><div className="button-row">{backup.status === 'ready' && <Button disabled={!!busy} onClick={() => { void run('download', (current, signal) => downloadBundle(ctx, backup, current, signal, setProgress)); }}>{t('下載')}</Button>}{['queued', 'running'].includes(backup.status) && <Button disabled={!!busy} onClick={() => run('cancel', async current => { await ctx.api.request(`/v1/backups/${backup.id}/cancel`, 'POST', {}); if (current()) await load(current); })}>{t('取消備份')}</Button>}</div></article>)}</div>
++        <div className="backup-bundles-list">{backups.slice(0, 20).map(backup => <article key={backup.id}><div><strong>{dateTime(backup.createdAt)}</strong><span>{t(statusLabel(backup.status))}</span>{backup.summary && <small>{backupContentsMessage(backup.summary.recordCount, backup.summary.mediaCount)} · {fileSize(backup.summary.totalBytes)}</small>}{backup.error && <p className="error-box">{t(backup.error)}</p>}</div><div className="button-row">{backup.status === 'ready' && <Button disabled={!!busy} onClick={() => { void run('download', (current, signal) => downloadBundle(ctx, backup, current, signal, setProgress)); }}>{t('下載')}</Button>}{['queued', 'running'].includes(backup.status) && <Button disabled={!!busy} onClick={() => run('cancel', async current => { await ctx.api.request(`/v1/backups/${backup.id}/cancel`, 'POST', {}); if (current()) await load(current); })}>{t('取消備份')}</Button>}</div></article>)}</div>
+         {policy && <details><summary>{t('自動備份與保留策略')}</summary><form onSubmit={event => { event.preventDefault(); void run('settings', async current => { const saved = await ctx.api.request('/v1/backups/settings', 'PUT', validateBackupPolicy(policy)); if (current()) { setPolicy(saved); setNotice(t('備份排程已儲存。')); } }); }}><fieldset disabled={!!busy}><label className="backup-check"><input type="checkbox" checked={policy.enabled} onChange={event => changePolicy({ enabled: event.target.checked })}/>{t('啟用自動備份')}</label><div className="backup-grid"><label>{t('頻率')}<select aria-label={t('頻率')} value={policy.frequency} onChange={event => changePolicy({ frequency: event.target.value as 'daily' | 'weekly' })}><option value="daily">{t('每天')}</option><option value="weekly">{t('每週')}</option></select></label>{policy.frequency === 'weekly' && <label>{t('星期')}<select aria-label={t('星期')} value={policy.weekday} onChange={event => changePolicy({ weekday: Number(event.target.value) })}>{['星期日','星期一','星期二','星期三','星期四','星期五','星期六'].map((label, index) => <option key={index} value={index}>{t(label)}</option>)}</select></label>}<label>{t('時間')}<input type="time" required value={policy.localTime} onChange={event => changePolicy({ localTime: event.target.value })}/></label><label>{t('時區')}<input required value={policy.timezone} onChange={event => changePolicy({ timezone: event.target.value })}/></label><label>{t('備份模式')}<select aria-label={t('備份模式')} value={policy.mode} onChange={event => changePolicy({ mode: event.target.value as 'full' | 'incremental' })}><option value="incremental">{t('增量儲存')}</option><option value="full">{t('完整快照')}</option></select></label><label>{t('最多保留份數')}<input type="number" min="1" max="365" required value={policy.keepCount} onChange={event => changePolicy({ keepCount: Number(event.target.value) })}/></label><label>{t('保留天數')}<input type="number" min="1" max="3650" required value={policy.keepDays} onChange={event => changePolicy({ keepDays: Number(event.target.value) })}/></label></div><p className="small">{t('自動備份保存伺服器已同步資料；最新一份會保留，較舊備份依份數與天數清理。')}</p><Button type="submit" kind="primary">{t('儲存備份排程')}</Button></fieldset></form></details>}
+-        <details><summary>{t('從完整備份還原')}</summary><p>{t('選擇備份檔案並確認內容，還原到空白帳號。中斷後可選取相同檔案接續。')}</p><label className="field"><span>{t('選擇完整備份')}</span><input type="file" accept=".atlas,application/octet-stream" disabled={!!busy} onChange={event => { const file = event.target.files?.[0]; if (file) void choose(file); event.target.value = ''; }}/></label>{selection && <div><p>{selection.file.name} · {dateTime(selection.manifest.createdAt)} · {selection.manifest.recordCount} {t('筆紀錄')} · {selection.manifest.entries.filter(entry => entry.type === 'media').length} {t('個附件')}</p><Button kind="primary" disabled={!!busy} onClick={restore}>{t('確認還原或接續')}</Button></div>}{restoreState && (restoreState.status === 'completed' && restoreState.recordCount != null ? <div className="backup-restore-result"><p role="status">{c('已還原 ' + restoreState.recordCount + ' 筆紀錄', 'Restored ' + restoreState.recordCount + (restoreState.recordCount === 1 ? ' record' : ' records'), restoreState.recordCount + ' 件の記録を復元しました')}{restoreState.mediaCount > 0 && c('與 ' + restoreState.mediaCount + ' 個附件', ' and ' + restoreState.mediaCount + (restoreState.mediaCount === 1 ? ' attachment' : ' attachments'), '・添付 ' + restoreState.mediaCount + ' 件')}{c('。', '.', '。')}</p><details className="backup-restore-details"><summary>{c('還原詳情', 'Restore details', '復元の詳細')}</summary>{restoreState.backupCreatedAt && <p><time dateTime={restoreState.backupCreatedAt}>{dateTime(restoreState.backupCreatedAt)}</time></p>}<p>{restoreState.received?.length || 0}/{restoreState.totalChunks || 0} {t('已驗證區塊')}{restoreState.mediaCount > 0 && <> · {restoreState.completedMedia?.length || 0}/{restoreState.mediaCount} {t('已還原附件')}</>}</p></details></div> : <p role="status">{t(statusLabel(restoreState.status))} · {restoreState.received?.length || 0}/{restoreState.totalChunks || 0} {t('已驗證區塊')}{restoreState.mediaCount > 0 && <> · {restoreState.completedMedia?.length || 0}/{restoreState.mediaCount} {t('已還原附件')}</>}</p>)}</details>
++        <details><summary>{t('從完整備份還原')}</summary><p>{t('選擇備份檔案並確認內容，還原到空白帳號。中斷後可選取相同檔案接續。')}</p><label className="field"><span>{t('選擇完整備份')}</span><input type="file" accept=".atlas,application/octet-stream" disabled={!!busy} onChange={event => { const file = event.target.files?.[0]; if (file) void choose(file); event.target.value = ''; }}/></label>{selection && <div><p>{selection.file.name} · {dateTime(selection.manifest.createdAt)} · {backupContentsMessage(selection.manifest.recordCount, selection.manifest.entries.filter(entry => entry.type === 'media').length)}</p><Button kind="primary" disabled={!!busy} onClick={restore}>{t('確認還原或接續')}</Button></div>}{restoreState && (restoreState.status === 'completed' && restoreState.recordCount != null ? <div className="backup-restore-result"><p role="status">{backupRestoreMessage(restoreState.recordCount, restoreState.mediaCount)}</p><details className="backup-restore-details"><summary>{c('還原詳情', 'Restore details', '復元の詳細')}</summary>{restoreState.backupCreatedAt && <p><time dateTime={restoreState.backupCreatedAt}>{dateTime(restoreState.backupCreatedAt)}</time></p>}<p>{restoreState.received?.length || 0}/{restoreState.totalChunks || 0} {t('已驗證區塊')}{restoreState.mediaCount > 0 && <> · {restoreState.completedMedia?.length || 0}/{restoreState.mediaCount} {t('已還原附件')}</>}</p></details></div> : <p role="status">{t(statusLabel(restoreState.status))} · {restoreState.received?.length || 0}/{restoreState.totalChunks || 0} {t('已驗證區塊')}{restoreState.mediaCount > 0 && <> · {restoreState.completedMedia?.length || 0}/{restoreState.mediaCount} {t('已還原附件')}</>}</p>)}</details>
+     </section>;
+ }
+--- a/apps/web/src/lib/backup-copy.ts
++++ b/apps/web/src/lib/backup-copy.ts
+@@ -0,0 +1,34 @@
++import { coachText as c } from './coach-copy.ts';
++import { number } from './preferences.ts';
++
++const englishPlural = new Intl.PluralRules('en');
++const recordsLabel = (count: number) => englishPlural.select(count) === 'one' ? 'record' : 'records';
++const attachmentsLabel = (count: number) => englishPlural.select(count) === 'one' ? 'attachment' : 'attachments';
++
++export function backupDownloadMessage(recordCount: number) {
++    return c(
++        `已下載 ${number(recordCount)} 筆紀錄的完整備份。`,
++        `Downloaded a complete backup of ${number(recordCount)} ${recordsLabel(recordCount)}.`,
++        `記録 ${number(recordCount)} 件の完全バックアップをダウンロードしました。`,
++    );
++}
++
++export function backupContentsMessage(recordCount: number, mediaCount: number) {
++    return c(
++        `${number(recordCount)} 筆紀錄 · ${number(mediaCount)} 個附件`,
++        `${number(recordCount)} ${recordsLabel(recordCount)} · ${number(mediaCount)} ${attachmentsLabel(mediaCount)}`,
++        `記録 ${number(recordCount)} 件 · 添付ファイル ${number(mediaCount)} 件`,
++    );
++}
++
++export function backupRestoreMessage(recordCount: number, mediaCount: number) {
++    return mediaCount > 0 ? c(
++        `已還原 ${number(recordCount)} 筆紀錄與 ${number(mediaCount)} 個附件。`,
++        `Restored ${number(recordCount)} ${recordsLabel(recordCount)} and ${number(mediaCount)} ${attachmentsLabel(mediaCount)}.`,
++        `記録 ${number(recordCount)} 件と添付ファイル ${number(mediaCount)} 件を復元しました。`,
++    ) : c(
++        `已還原 ${number(recordCount)} 筆紀錄。`,
++        `Restored ${number(recordCount)} ${recordsLabel(recordCount)}.`,
++        `記録 ${number(recordCount)} 件を復元しました。`,
++    );
++}
+--- a/apps/web/src/lib/translations/runtime.ts
++++ b/apps/web/src/lib/translations/runtime.ts
+@@ -1,4 +1,5 @@
+ export const enRuntime: Record<string, string> = {
++    '這份檔案不是完整媒體備份。': 'This is not a full backup. Choose a .atlas file created with Full backup.',
+     'Zone 1–5 下限請依序填入 25–250 bpm 的遞增整數。': 'Enter increasing whole-number lower bounds of 25–250 bpm for Zones 1–5.',
+     "Samsung 共享資料項目": "Samsung shared data",
+     "WHOOP 個人資料": "WHOOP profile",
+@@ -112,6 +113,7 @@
+     '低': 'Low', '中': 'Medium', '高': 'High', '特高': 'Extra high', '最大': 'Max',
+ };
+ export const jaRuntime: Record<string, string> = {
++    '這份檔案不是完整媒體備份。': 'このファイルは完全バックアップではありません。「完全バックアップ」で作成した .atlas ファイルを選択してください。',
+     'Zone 1–5 下限請依序填入 25–250 bpm 的遞增整數。': 'Zone 1〜5の下限を25〜250 bpmの整数で昇順に入力してください。',
+     "Samsung 共享資料項目": "Samsung の共有データ",
+     "WHOOP 個人資料": "WHOOP プロフィール",

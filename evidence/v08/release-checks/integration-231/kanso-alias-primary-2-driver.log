@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/nvidia/ping/productive-ui/docs/reviews/v08/release-checks/integration-231/kanso-alias-primary-qualified.py", line 41, in <module>
+    asyncio.run(main())
+  File "/home/nvidia/miniforge3/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/home/nvidia/miniforge3/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/miniforge3/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/productive-ui/docs/reviews/v08/release-checks/integration-231/kanso-alias-primary-qualified.py", line 12, in main
+    server=ui.OwnServer(ROOT/'.artifacts/kanso-search-layout-229/candidate-dist',work,24660,24661,ev)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/productive-ui/docs/reviews/v08/kanso-search-layout-229/native_support_qualified.py", line 34, in __init__
+    raise RuntimeError("Requested proof ports must both be free and distinct.")
+RuntimeError: Requested proof ports must both be free and distinct.

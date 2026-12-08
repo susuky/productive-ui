@@ -8,6 +8,14 @@ For a new product, choose a small set of decisions that can support its first co
 
 For an existing product, inspect what actually ships. Sample the main workspace, an editing flow, and an overlay or form. Read source tokens, component variants, and computed styles. Find the common rule and the reason for exceptions. A small task can inherit a local convention; a cross-screen change needs a view of shared consumers.
 
+## Produce one reusable system for the first complete flow
+
+For a new app or cross-screen redesign, use [Brand production](brand-production.md#materialize-a-coherent-product-system) to turn the chosen direction and a short product intent into the same DTCG tokens, production materials and state meanings. This applies to working applications as well as image-led sites. Infer the intent from the ordinary brief; keep the user focused on the useful result.
+
+Name the primary object, next action, content density, language and three state meanings before materializing. Let these choices jointly determine the collection/detail layout, text roles, state palette, control geometry and motion. Use actual sample records in the material preview, including one long title and a neighboring state. Inspect the generated desktop and phone views before carrying the system into the product.
+
+Apply the output to the main journey and one adjacent surface. Keep product data, accessible primitives, routing and persistence in their existing owners. Save a real change, reopen it, then use the same materials on another record. Update the intent and shared roles when the product evidence calls for a change; page-specific overrides need a concrete reason.
+
 ## Persist only the context that changes decisions
 
 Use the project's existing design documentation. When a new app or several-screen change needs durable context, keep one compact note in the normal docs location and link to the implementing code. Update that note after the direction has been rendered and exercised.

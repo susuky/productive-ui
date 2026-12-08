@@ -2,6 +2,8 @@
 
 For an existing draw.io, embedded SVG or PNG source, read [Diagram import](diagram-import.md). Extract its pages and relationships before changing the explanation; keep the editable original and inspect the actual document or slide exports.
 
+For a client-facing project schedule, activity durations and dependencies, or a request to show which delays affect completion, use [Schedule networks](schedule-networks.md). Calculate from the editable source and show every equally critical branch.
+
 For a directly authored HTML or SVG figure, use [Editorial diagram inspection](editorial-diagram.md) to measure its actual DOM without converting its source.
 
 ## Choose the form from the question
@@ -14,6 +16,7 @@ Write the question, entities, and relationships before drawing. Preserve the act
 | Who communicates in what order? | Sequence diagram | Participants across the top; time downward |
 | Who owns or contains each part? | Hierarchy or architecture view | Group by meaningful ownership boundary |
 | What depends on what? | Directed graph | Dependencies between layers; emphasize the relevant route |
+| Which work controls the finish? | Schedule network | Keep durations, float and every critical branch visible |
 | How do alternatives differ? | Comparison table or paired schematic | Align equivalent parts and annotate the difference |
 | How do quantities change or divide? | Chart with explicit scale | Encode the actual magnitude consistently |
 

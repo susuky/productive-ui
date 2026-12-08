@@ -34,7 +34,7 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 |---|---|---|
 | [留白 Frame Studio](https://susuky.github.io/productive-ui/studies/frame-studio/) | 放入自己的作品、選裱框材料、比較價格，保存完整報價。 | [原始需求與首次交付](docs/reviews/v08/novice-builder-201/README.md) · [後續改進](docs/reviews/v08/ordinary-evolution-214/HANDOFF.md) |
 | [慢日 MANRI](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) | 帶著原始參考圖準備詢問，並在攝影師工作區安排後續聯絡。 | [原始需求與兩個視覺方向](docs/reviews/v08/brand-first-40/README.md) · [最新改動](docs/reviews/v08/ordinary-evolution-214/HANDOFF.md) |
-| [頁邊書店](https://susuky.github.io/productive-ui/studies/plain-brief-bookshop/refinement-18/) | 找一本書、預約到店取書，再接著完成第二筆預約。 | [前後對比與可攜離線版本](docs/reviews/v08/ordinary-evolution-214/HANDOFF.md) |
+| [頁邊書店](https://susuky.github.io/productive-ui/studies/plain-brief-bookshop/refinement-18/) | 找一本書、預約到店取書，再接著完成第二筆預約。 | [取書日期、完整資料與手機前後對比](docs/reviews/v08/bookshop-date-233/HANDOFF.md) |
 | [Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | 在對話與完整文件間接續工作，保存或移轉整個工作區。 | [最新操作改善](docs/reviews/v08/ordinary-evolution-214/HANDOFF.md) |
 | [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/) | 使用自己的原稿，選印刷細節，在手機上準備完整生產報價。 | [最新前後對比](docs/reviews/v08/ordinary-evolution-214/HANDOFF.md) |
 
@@ -50,7 +50,7 @@ Agent 承擔視覺選擇與完整使用流程：
 4. **親自使用成品。** 操作桌面、手機、長內容、放大文字與被中斷的工作。
 5. **改善最費力的時刻。** 找出反覆設定、遺失上下文或多餘步驟，完成最有價值的改動，再重播相鄰操作。
 
-Training Atlas 在 390 px 手機上，把繼續訓練移到 y218，原本位於 y608。Kanso 首頁完整可見筆記從四筆增為六筆，最後一個輸入字元也能通過立即儲存與重整。兩個實際產品都完成原生作品、原始附件、離線使用與完整還原驗證。[目前前後對比](https://susuky.github.io/productive-ui/cases/) · [實際交付版本與完整證據](docs/reviews/v08/release-checks/integration-221/RELEASE.md)。
+Training Atlas 把進行中的訓練帶到主要位置，完整未存計畫可接續離線冷啟與原生還原。最新 320 px 改版把繼續訓練從 y293 移到 y203。Kanso 收緊可編輯空白段落、支援線上與離線別名搜尋，並在次要查詢失敗時保留正文搜尋結果。[目前前後對比](https://susuky.github.io/productive-ui/cases/) · [實際交付版本與完整證據](docs/reviews/v08/release-checks/integration-231/RESULTS.md)。
 
 Skill 依需求載入視覺方向、字體、色彩、版面、互動、動態、可及性、設計系統、平台、圖表、圖解、前端工程與持續改進章節。[閱讀正式 Skill](skills/productive-ui/SKILL.md)。
 
@@ -67,9 +67,9 @@ Skill 依需求載入視覺方向、字體、色彩、版面、互動、動態�
 | Frame Studio refinement 2 | 97.5/100 | Yes | Yes |
 | Training Atlas，整合202 | 85.2/100 | Yes | No |
 
-[最新五產品冷審](docs/reviews/v08/ordinary-cold-211/phase1-sealed.md) · [歷次評審](docs/reviews/v08/README.md) · [Atlas 冷審](docs/reviews/v08/atlas-cold-205/02-phase1-sealed.md)。
+[第 211 輪五產品冷審](docs/reviews/v08/ordinary-cold-211/phase1-sealed.md) · [歷次評審](docs/reviews/v08/README.md) · [Atlas 冷審](docs/reviews/v08/atlas-cold-205/02-phase1-sealed.md)。
 
-親自操作五個完整產品後，[cold211](docs/reviews/v08/ordinary-cold-211/phase2-report.md) 願意把 Productive UI 作為這五種工作的唯一日常 UIUX Skill，移除九個重疊套件。它接受自主改進與設計新手透過迭代達到世界級的路徑；目前五個產品中，兩個通過它事先固定的世界級門檻。
+親自操作五個完整產品後，[cold211](docs/reviews/v08/ordinary-cold-211/phase2-report.md) 願意把 Productive UI 作為這五種工作的唯一日常 UIUX Skill，移除九個重疊套件。它接受自主改進與設計新手透過迭代達到世界級的路徑；該輪五個受評產品中，兩個通過它事先固定的世界級門檻。
 
 [完整審查紀錄](docs/reviews/v08/README.md) · [比較方法](https://susuky.github.io/productive-ui/compare/) · [原始 benchmark](https://susuky.github.io/productive-ui/arena/) · [前後對比目錄](https://susuky.github.io/productive-ui/cases/)。
 

@@ -34,7 +34,7 @@ Then give your agent an ordinary request:
 |---|---|---|
 | [留白 Frame Studio](https://susuky.github.io/productive-ui/studies/frame-studio/) | Bring an artwork, choose materials, compare prices and save a complete framing quote. | [Ordinary brief and first delivery](docs/reviews/v08/novice-builder-201/README.md) · [Working refinements](docs/reviews/v08/ordinary-evolution-214/HANDOFF.md) |
 | [慢日 MANRI](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) | Prepare an inquiry with original reference images, then manage follow-up in the photographer workspace. | [Original brief and two visual directions](docs/reviews/v08/brand-first-40/README.md) · [Latest changes](docs/reviews/v08/ordinary-evolution-214/HANDOFF.md) |
-| [頁邊 bookshop](https://susuky.github.io/productive-ui/studies/plain-brief-bookshop/refinement-18/) | Discover a book, reserve it for pickup and continue with a second reservation. | [Current before/after and portable edition](docs/reviews/v08/ordinary-evolution-214/HANDOFF.md) |
+| [頁邊 bookshop](https://susuky.github.io/productive-ui/studies/plain-brief-bookshop/refinement-18/) | Discover a book, reserve it for pickup and continue with a second reservation. | [Pickup dates, native data and matched phone layouts](docs/reviews/v08/bookshop-date-233/HANDOFF.md) |
 | [Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | Move between conversations and complete documents, then keep or transfer your work. | [Current working improvements](docs/reviews/v08/ordinary-evolution-214/HANDOFF.md) |
 | [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/) | Use your original artwork, choose print details and prepare a production quote on a phone. | [Current before/after](docs/reviews/v08/ordinary-evolution-214/HANDOFF.md) |
 
@@ -50,7 +50,7 @@ The agent takes responsibility for the visual direction and the user's complete 
 4. **Use the result.** Operate desktop and phone layouts, long content, enlarged text and interrupted work.
 5. **Improve the costly moment.** Find repeated setup, lost context or unnecessary steps; implement the most useful change and replay the adjacent actions.
 
-Training Atlas brings Continue workout forward from y608 to y218 on a 390 px phone. Kanso shows six complete notes instead of four and preserves the last keystroke through immediate Save and reload. Both deployed applications retain complete native work and original media through offline use and restoration. [Current before/after](https://susuky.github.io/productive-ui/cases/) · [Delivered versions and complete evidence](docs/reviews/v08/release-checks/integration-221/RELEASE.md).
+Training Atlas brings the ongoing workout forward and keeps complete unfinished plans through cold offline reopening and native restore. Its latest 320 px revision moves the continuing action from y293 to y203. Kanso keeps editable blank paragraphs compact, resolves aliases online and offline, and retains successful body-search results when an optional lookup fails. [Current before/after](https://susuky.github.io/productive-ui/cases/) · [Delivered versions and complete evidence](docs/reviews/v08/release-checks/integration-231/RESULTS.md).
 
 The Skill loads relevant chapters when needed: art direction, typography, color, layout, interaction, motion, accessibility, design systems, platforms, charts, diagrams, frontend engineering and refinement. [Read the shipping Skill](skills/productive-ui/SKILL.md).
 
@@ -67,9 +67,9 @@ Fresh reviewers operate the product and seal their judgments before reading the 
 | Frame Studio refinement 2 | 97.5/100 | Yes | Yes |
 | Training Atlas, integration202 | 85.2/100 | Yes | No |
 
-[Latest five-product review](docs/reviews/v08/ordinary-cold-211/phase1-sealed.md) · [Earlier reviews](docs/reviews/v08/README.md) · [Atlas review](docs/reviews/v08/atlas-cold-205/02-phase1-sealed.md).
+[Five-product review 211](docs/reviews/v08/ordinary-cold-211/phase1-sealed.md) · [Earlier reviews](docs/reviews/v08/README.md) · [Atlas review](docs/reviews/v08/atlas-cold-205/02-phase1-sealed.md).
 
-After operating all five complete products, [cold211](docs/reviews/v08/ordinary-cold-211/phase2-report.md) chooses Productive UI as the sole daily UI/UX Skill and supports removing the nine overlapping packages for these jobs. It accepts autonomous improvement and a novice's path to world-class results through revision, with two of five current products meeting its fixed world-class gate.
+After operating all five complete products, [cold211](docs/reviews/v08/ordinary-cold-211/phase2-report.md) chooses Productive UI as the sole daily UI/UX Skill and supports removing the nine overlapping packages for these jobs. It accepts autonomous improvement and a novice's path to world-class results through revision, with two of five reviewed products meeting its fixed world-class gate.
 
 [Complete review register](docs/reviews/v08/README.md) · [Comparison method](https://susuky.github.io/productive-ui/compare/) · [Original benchmark](https://susuky.github.io/productive-ui/arena/) · [Before/after catalogue](https://susuky.github.io/productive-ui/cases/).
 
