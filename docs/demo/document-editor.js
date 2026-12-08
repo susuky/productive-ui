@@ -24,7 +24,8 @@
  }
  function block(node){
   if(node.nodeType===Node.TEXT_NODE)return node.nodeValue;
-  const tag=node.tagName,text=inline(node).replace(/\n$/,'');
+  const tag=node.tagName;let text=inline(node);
+  if(node.lastChild?.nodeName==='BR')text=text.replace(/\n$/,'');
   if(/^H[1-6]$/.test(tag))return '#'.repeat(Number(tag[1]))+' '+text;
   if(tag==='UL'||tag==='OL')return [...node.children].map((li,i)=>(tag==='UL'?'- ':i+1+'. ')+inline(li).replace(/\n$/,'')).join('\n');
   if(tag==='BLOCKQUOTE')return text.split('\n').map(x=>'> '+x).join('\n');
