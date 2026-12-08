@@ -35,7 +35,9 @@ console.log(result);
 
 The records selector is relative to the workspace. Omit records or text when that measurement does not apply. If using a browser tool with an evaluate action, read the function and pass it with the same arguments. The function does not click, edit, store, or transmit page content.
 
-Compare clipped geometry, sampled pointer reachability, record counts, text size, and horizontal page overflow at the same viewport, zoom, data and scroll position.
+Compare clipped geometry, sampled pointer reachability, record counts, text size, and horizontal page overflow at the same viewport, zoom, data and scroll position. Compare document scroll width with its client width, and record window inner width separately: the scrollbar gutter is unavailable layout space. Inspect the painted text inside a control as well as its box; a fitting button can still have an overflowing label.
+
+For a finished-state screenshot, let existing finite entrance animations finish and allow the browser to paint. Retain the first capture if it caught an unfinished frame. Keep the viewport, text sizes and motion behavior unchanged while qualifying the capture.
 
 For native browser zoom, record physical and CSS viewport sizes, device pixel ratio and the actual zoom setting. If a capture shows only a background while the working DOM is present, retain that capture, inspect the visible browser state and try the browser’s native screenshot API under the same conditions. Keep the zoom and computed text sizes unchanged. Identify a collection failure separately and judge the painted interface from a qualified capture.
 
