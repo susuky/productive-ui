@@ -56,3 +56,7 @@ Current public entry points link completed evidence and honest source-specific j
 - [Independent274 product verdict](../../novice-cold-274/product-verdict.md)
 - [Independent274 Skill adoption](../../novice-cold-274/skill-adoption-review.md)
 - [Previous273 publication receipt](../integration-273/PUBLISHED.md)
+
+## Native workflow correction
+
+The full existing native suite now completes in an isolated exact-source snapshot. Current editor tests operate the default formatted document and the visible Markdown source, Documents and Outline controls. The original flow also exposed and fixed an inaccessible Transfer entry on the phone document list; its 44px control now shares the existing search/New row. [Native before / after](mobile-transfer.html) · [Full source and execution record](NATIVE-CORRECTION.md). Original failed CI runs and native attempts remain retained.

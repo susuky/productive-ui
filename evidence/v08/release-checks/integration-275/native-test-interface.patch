@@ -1,0 +1,312 @@
+--- a/scripts/verify-demo.mjs
++++ b/scripts/verify-demo.mjs
+@@ -43,7 +43,7 @@
+     mobile:'390 × 844 CSS pixels, touch context, embed=1; first item opened in inbox and editor.',
+     workspace:'Bounding box of [data-workspace], with visible height clipped to viewport and scrolling/hidden ancestors.',
+     records:'Fully visible [data-record] rows only, clipped independently on each axis by viewport and scrolling/hidden ancestors. Initial scroll position.',
+-    editor:'Rendered #note-body height; the initial editor content is identical; the release records each rendered font size separately.',
++    editor:'Rendered visible formatted document or Markdown source height; the initial document content is identical; each rendered font size is recorded separately.',
+     scope:'Rendered geometry and completed local workspace interactions, native downloads, loading and storage failures.'
+   },
+   desktop:{},
+@@ -118,13 +118,36 @@
+   }
+   await control.click();
+ }
++async function showDocuments(target) {
++  if (!(await target.locator('.notes-panel').isVisible())) {
++    if (await target.locator('#documents-toggle').isVisible()) await target.locator('#documents-toggle').click();
++    else await target.locator('#back-notes').click();
++  }
++  await visible(target,'.notes-panel');
++}
++async function selectDocument(target, id) {
++  const note=target.locator('[data-note="'+id+'"]');
++  if (!(await note.isVisible())) await showDocuments(target);
++  await note.click();
++}
++async function openOutline(target) {
++  const summary=target.locator('.outline-menu summary');
++  if (!(await summary.isVisible())) await target.getByLabel('Document actions',{exact:true}).click();
++  await summary.click();
++}
+ async function editSavedDocument(target) {
+-  await visible(target, '#document-preview');
+-  assert.equal(await target.locator('#preview-note').textContent(), 'Edit');
+-  assert.equal(await target.locator('#note-title').getAttribute('readonly'), '');
+-  await togglePreview(target);
++  if (!(await target.locator('#note-body').isVisible())) {
++    await visible(target, '#document-preview');
++    assert.equal(await target.locator('#document-preview').getAttribute('contenteditable'), 'true');
++    assert.equal(await target.locator('#preview-note').textContent(), 'Markdown source');
++    await togglePreview(target);
++  }
+   await visible(target, '#note-body');
+   assert.equal(await target.locator('#note-title').getAttribute('readonly'), null);
++}
++async function fillDocumentSource(target, value) {
++  await editSavedDocument(target);
++  await target.locator('#note-body').fill(value);
+ }
+ async function conversationAction(page, selector) {
+   const control = page.locator(selector);
+@@ -142,10 +165,11 @@
+   assert.ok(widths.document <= widths.viewport + 1 && widths.body <= widths.viewport + 1, 'Unexpected horizontal page overflow: ' + JSON.stringify(widths));
+ }
+ async function measure(page) {
+-  const primary = await page.locator('#note-body').count() ? '#note-body' :
++  const primary = await page.locator('#document-preview').isVisible() ? '#document-preview' :
++    await page.locator('#note-body').isVisible() ? '#note-body' :
+     await page.locator('.message').count() ? '.message' : 'td';
+   const m = await page.evaluate(measureWorkspace, {workspace:'[data-workspace]',records:'[data-record]',text:primary});
+-  const editor = primary === '#note-body' ? m.primaryText.bounds : null;
++  const editor = ['#note-body','#document-preview'].includes(primary) ? m.primaryText.bounds : null;
+   return {
+     viewport:{width:m.viewport.width,height:m.viewport.height},
+     workspaceTopPx:m.workspace.top,
+@@ -231,15 +255,15 @@
+       try{
+         await page.goto(new URL('demo/?scene=editor&mode=after',baseURL).href,{waitUntil:'load'});
+         await visible(page,'.app-shell');assert.equal(await page.locator('[data-note]').count(),0);
+-        await page.locator(control).click();await visible(page,'#note-body');
+-        await page.locator('#note-title').fill(original.title);await page.locator('#note-body').fill(original.body);await page.locator('#save-note').click();
++        await page.locator(control).click();await editSavedDocument(page);
++        await page.locator('#note-title').fill(original.title);await fillDocumentSource(page,original.body);await page.locator('#save-note').click();
+         await openTransfer(page);
+         const firstEvent=page.waitForEvent('download');await page.locator('#export-notes').click();
+         const firstDownload=await firstEvent,first=JSON.parse(await readDownload(firstDownload));
+         await firstDownload.saveAs(resolve(output,'assets','first-document-'+width+'-'+control.slice(1)+'.json'));
+         assert.equal(first.notes.length,1);assert.equal(first.notes[0].title,original.title);assert.equal(first.notes[0].body,original.body);
+         await page.reload({waitUntil:'load'});await visible(page,'.app-shell');
+-        if(!(await page.locator('#note-body').isVisible()))await page.locator('[data-note]').first().click();
++        if(!(await page.locator('#note-title').isVisible()))await page.locator('[data-note]').first().click();
+         assert.equal(await page.locator('#note-title').inputValue(),original.title);assert.equal(await page.locator('#note-body').inputValue(),original.body);
+         await openTransfer(page);
+         const secondEvent=page.waitForEvent('download');await page.locator('#export-notes').click();
+@@ -247,10 +271,10 @@
+         await secondDownload.saveAs(resolve(output,'assets','first-document-'+width+'-'+control.slice(1)+'-reopened.json'));
+         assert.deepEqual(second.notes,first.notes);await noOverflow(page);
+         if(await page.locator('#back-notes').isVisible())await page.locator('#back-notes').click();
+-        await page.locator('#new-note').click();await visible(page,'#note-body');
++        await page.locator('#new-note').click();await editSavedDocument(page);
+         const next={title:'Second document / Continuation',body:original.body+'\nA separate saved record.'};
+-        await page.locator('#note-title').fill(next.title);await page.locator('#note-body').fill(next.body);await page.locator('#save-note').click();
+-        await page.reload({waitUntil:'load'});await visible(page,'#note-body');
++        await page.locator('#note-title').fill(next.title);await fillDocumentSource(page,next.body);await page.locator('#save-note').click();
++        await page.reload({waitUntil:'load'});await visible(page,'#document-preview');
+         assert.equal(await page.locator('#note-title').inputValue(),next.title);assert.equal(await page.locator('#note-body').inputValue(),next.body);
+         await openTransfer(page);
+         const nextEvent=page.waitForEvent('download');await page.locator('#export-notes').click();
+@@ -304,9 +328,9 @@
+       assert.equal(await frame.locator('[data-ticket]').count(),0);
+       await importForEmbeddedPage(page);
+       await chooseScene(page,'editor');
+-      await frame.locator('#note-body').waitFor({state:'visible'});
++      await editSavedDocument(frame);
+       const unsaved = 'An unsaved draft must survive a layout comparison.';
+-      await frame.locator('#note-body').fill(unsaved);
++      await fillDocumentSource(frame,unsaved);
+       await chooseMode(page,'before');
+       await frame.locator('body.mode-before').waitFor({state:'visible'});
+       assert.equal(await frame.locator('#note-body').inputValue(),unsaved);
+@@ -368,23 +392,53 @@
+       assert.equal(await page.locator('[data-ticket]').count(),count);
+     } finally { await context.close(); }
+   });
++  await test('editor: default formatted editing saves complete text through native input and reload', async () => {
++    for(const [width,height] of [[1440,900],[390,844]]) {
++      const {context,page}=await session({width,height},false,width<=760);
++      try {
++        await open(page,demoURL('editor'));
++        if(width<=760)await selectDocument(page,'1');
++        await visible(page,'#document-preview');
++        assert.equal(await page.locator('#note-body').isVisible(),false);
++        assert.equal(await page.locator('#document-preview').getAttribute('contenteditable'),'true');
++        const original=await page.locator('#note-body').inputValue();
++        const addition='A native formatted edit / 港邊記錄 / Café Léa.';
++        await page.locator('#document-preview').focus();
++        await page.keyboard.press('Control+End');
++        await page.keyboard.press('Enter');
++        await page.keyboard.insertText(addition);
++        await textIncludes(page,'#save-state','Unsaved changes');
++        const revised=await page.locator('#note-body').inputValue();
++        assert.ok(revised.includes(original.trimEnd()),'Existing Markdown blocks remain intact');
++        assert.ok(revised.includes(addition));
++        await page.keyboard.press('Control+s');
++        await textIncludes(page,'#save-state','Saved');
++        await page.reload({waitUntil:'load'});
++        await visible(page,'#document-preview');
++        assert.equal(await page.locator('#note-body').inputValue(),revised);
++        assert.ok((await page.locator('#document-preview').innerText()).includes(addition));
++        assert.equal(await page.locator('#preview-note').textContent(),'Markdown source');
++        await noOverflow(page);
++      } finally { await context.close(); }
++    }
++  });
+   await test('editor: save → reload → undo → new note → save → reload', async () => {
+     const {context,page} = await session();
+     try {
+       await open(page,demoURL('editor'));
+       const content = '# Verified note\n\nKeep the useful content visible.';
+-      await page.locator('#note-body').fill(content);
++      await fillDocumentSource(page,content);
+       await textIncludes(page,'#save-state','Unsaved changes');
+       await page.locator('#save-note').click();
+       await textIncludes(page,'#save-state','Saved');
+       await page.reload({waitUntil:'load'});
+       assert.equal(await page.locator('#note-body').inputValue(),content);
+-      await page.locator('#note-body').fill(content+'\nAn accidental edit.');
++      await fillDocumentSource(page,content+'\nAn accidental edit.');
+       await page.locator('#undo-edit').click();
+       assert.equal(await page.locator('#note-body').inputValue(),content);
+       await page.locator('#new-note').click();
+       await page.locator('#note-title').fill('A new saved note');
+-      await page.locator('#note-body').fill('A fresh document with readable content.');
++      await fillDocumentSource(page,'A fresh document with readable content.');
+       await page.reload({waitUntil:'load'});
+       assert.equal(await page.locator('#note-title').inputValue(),'A new saved note');
+       assert.equal(await page.locator('#note-body').inputValue(),'A fresh document with readable content.');
+@@ -400,12 +454,12 @@
+     try {
+       await open(page,demoURL('editor'));
+       const originalA = await page.locator('#note-body').inputValue();
+-      await page.locator('#note-body').fill('Draft A has not been saved.');
+-      await page.locator('[data-note="2"]').click();
++      await fillDocumentSource(page,'Draft A has not been saved.');
++      await selectDocument(page,'2');
+       await editSavedDocument(page);
+-      await page.locator('#note-body').fill('Document B has been saved explicitly.');
++      await fillDocumentSource(page,'Document B has been saved explicitly.');
+       await page.locator('#save-note').click();
+-      await page.locator('[data-note="1"]').click();
++      await selectDocument(page,'1');
+       await textIncludes(page,'#save-state','Unsaved changes');
+       await chooseScene(page,'inbox');
+       await page.locator('#reply-text').fill('An independent inbox draft.');
+@@ -418,7 +472,7 @@
+       await page.locator('#undo-edit').click();
+       assert.equal(await page.locator('#note-body').inputValue(),originalA);
+       await textIncludes(page,'#save-state','Saved');
+-      await page.locator('[data-note="2"]').click();
++      await selectDocument(page,'2');
+       assert.equal(await page.locator('#note-body').inputValue(),'Document B has been saved explicitly.');
+       await chooseScene(page,'inbox');
+       assert.equal(await page.locator('#reply-text').inputValue(),'An independent inbox draft.');
+@@ -428,7 +482,7 @@
+     const {context,page} = await session({width:1440,height:900},true);
+     try {
+       await open(page,demoURL('editor'));
+-      await page.locator('#note-body').fill('Keep this draft when storage fails.');
++      await fillDocumentSource(page,'Keep this draft when storage fails.');
+       await page.locator('#save-note').click();
+       await textIncludes(page,'#save-state','Unsaved changes');
+       await textIncludes(page,'#toast','Browser storage is unavailable');
+@@ -462,19 +516,20 @@
+     try {
+       await open(page,demoURL('editor'));
+       const original=await page.locator('#note-body').inputValue();
+-      await togglePreview(page);
++      await visible(page,'#document-preview');
+       assert.equal(await page.locator('#document-preview h1').first().textContent(),'The goal');
+       assert.equal(await page.locator('#note-body').inputValue(),original);
+       await togglePreview(page);
+       const revised=original+'\n\n# A deliberate edit\nA **clear** preview keeps the source intact.\n- Camera\n- Notebook\n## Next step\nKeep the handoff readable.';
+-      await page.locator('#note-body').fill(revised);
++      await fillDocumentSource(page,revised);
+       await togglePreview(page);
+       assert.equal(await page.locator('#document-preview strong').textContent(),'clear');
+       assert.equal(await page.locator('#document-preview h1').filter({hasText:'A deliberate edit'}).textContent(),'A deliberate edit');
+       assert.equal(await page.locator('#document-preview p').filter({hasText:'A clear preview'}).textContent(),'A clear preview keeps the source intact.');
+       assert.deepEqual(await page.locator('#document-preview ul').last().locator('li').allTextContents(),['Camera','Notebook']);
+       assert.equal(await page.locator('#document-preview h2').last().textContent(),'Next step');
+-      await page.locator('#outline-links').getByRole('button',{name:'A deliberate edit',exact:true}).click();
++      await openOutline(page);
++      await page.locator('.outline-menu-items').getByRole('button',{name:'A deliberate edit',exact:true}).click();
+       assert.equal(await page.evaluate(()=>document.activeElement.textContent),'A deliberate edit');
+       await chooseMode(page,'before');
+       assert.equal(await page.locator('#document-preview').isVisible(),true);
+@@ -493,7 +548,7 @@
+       const {context,page}=await session({width:320,height:568},false,true);
+       try {
+         await open(page,demoURL('editor','after',embed));
+-        await page.locator('[data-note="1"]').click();
++        await selectDocument(page,'1');
+         await editSavedDocument(page);
+         const title='Research notes for the next product planning session';
+         await page.locator('#note-title').fill(title);
+@@ -547,7 +602,7 @@
+       for(const [name,value] of Object.entries({name:'Léa Martin',email:'lea@example.test',subject:'Reading day',body:'原始訊息 / Original message\n'}))await page.locator('#conversation-form [name='+name+']').fill(value);
+       await page.getByRole('button',{name:'Save conversation',exact:true}).click();
+       await chooseScene(page,'editor');
+-      await page.locator('#note-body').fill('# Actual work\nSaved during this verification.\n');await page.locator('#save-note').click();
++      await fillDocumentSource(page,'# Actual work\nSaved during this verification.\n');await page.locator('#save-note').click();
+       await chooseScene(page,'analytics');
+       const today=new Date().toISOString().slice(0,10);
+       for(const range of [7,14,30]){
+@@ -593,10 +648,10 @@
+       await noOverflow(page);
+       await chooseScene(page,'editor');
+       await visible(page,'.notes-panel');
+-      await page.locator('[data-note="1"]').click();
++      await selectDocument(page,'1');
+       await editSavedDocument(page);
+       await visible(page,'#note-body');
+-      await page.locator('#note-body').fill('Saved from the mobile editor.');
++      await fillDocumentSource(page,'Saved from the mobile editor.');
+       await page.locator('#save-note').click();
+       await textIncludes(page,'#save-state','Saved');
+       await page.locator('#back-notes').click();
+@@ -670,10 +725,10 @@
+     try{
+       await open(page,demoURL('editor'));
+       assert.equal(await page.locator('#save-note').isVisible(),false);
+-      await page.locator('[data-note="1"]').click();
++      await selectDocument(page,'1');
+       await editSavedDocument(page);
+       const original=await page.locator('#note-body').inputValue();
+-      await page.locator('#note-body').fill(original+'\nAccidental edit');
++      await fillDocumentSource(page,original+'\nAccidental edit');
+       await page.locator('#note-body').press('Control+z');
+       assert.equal(await page.locator('#note-body').inputValue(),original);
+       await page.locator('#note-body').press('Control+Shift+z');
+@@ -719,21 +774,20 @@
+       await chooseScene(page,'editor');
+       await page.waitForFunction(()=>document.querySelector('[data-scene="editor"]').getAttribute('aria-pressed')==='true');
+       assert.match(await page.locator('#open-demo').getAttribute('href'),/scene=editor/);
+-      await frame.locator('[data-note="1"]').click();
++      await selectDocument(frame,'1');
+       await editSavedDocument(frame);
+-      await frame.locator('#note-body').fill('Keep this original test draft.');
+-      await frame.locator('#back-notes').click();
++      await fillDocumentSource(frame,'Keep this original test draft.');
++      await showDocuments(frame);
+       const workspace=await context.newPage();
+       await workspace.goto(new URL(await page.locator('#open-demo').getAttribute('href'),baseURL).href,{waitUntil:'load'});
+       await workspace.locator('.app-shell').waitFor();
+-      if(!(await workspace.locator('.demo-options>summary').isVisible()))await workspace.locator('#back-notes').click();
+-      await workspace.locator('.demo-options>summary').click();
++      await openTransfer(workspace);
+       await workspace.locator('#reset-data').click();
+       assert.equal(await workspace.locator('[data-note]').count(),1);
+-      await workspace.locator('[data-note="1"]').click();
++      await selectDocument(workspace,'1');
+       assert.equal(await workspace.locator('#note-body').inputValue(),'Keep this original test draft.');
+       await workspace.locator('#toast button').click();
+-      await workspace.locator('#back-notes').click();
++      await showDocuments(workspace);
+       assert.equal(await workspace.locator('[data-note]').count(),6);
+       await workspace.close();
+       await noOverflow(page);
+@@ -761,7 +815,11 @@
+         for(const scene of ['inbox','editor','analytics']){
+           await open(page,demoURL(scene,'after',true));
+           if(width<=760&&scene==='inbox')await page.locator('[data-ticket]').first().click();
+-          if(width<=760&&scene==='editor')await page.locator('[data-note]').first().click();
++          if(width<=760&&scene==='editor'){
++            const transfer=page.getByLabel('Transfer',{exact:true});await transfer.waitFor({state:'visible'});
++            const entry=await transfer.boundingBox();assert.ok(entry.width>=44&&entry.height>=44&&entry.x>=0&&entry.x+entry.width<=width,'Document-list Transfer stays visible in the existing work row');
++            await page.locator('[data-note]').first().click();
++          }
+           await noOverflow(page);
+           if(scene==='inbox'){
+             const jump=page.locator('#jump-reply');await visible(page,'#jump-reply');
