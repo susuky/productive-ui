@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雨停取書桌 — materials</title><link rel="stylesheet" href="brand.css"></head>
+<body class="pui-root" data-density="compact">
+<div class="pui-shell">
+<header class="pui-header"><a class="pui-brand" href="#main">雨停取書桌</a><a class="pui-button pui-button-quiet" href="#edit">查看林以安的預留</a></header>
+<main id="main">
+<section class="pui-hero pui-material" data-layout="split">
+<div><p class="pui-eyebrow">預留紀錄</p><h1 class="pui-display">雨停取書桌</h1><p class="pui-lead">找到今天要取書的預留，核對書名、客戶、電話與金額，記為已取並保留紀錄。</p></div>
+<div class="pui-surface"><p class="pui-meta">Composition</p><p>讓預留清單與目前客戶詳情並排，姓名、書名、日期與金額共同支援取書核對。</p></div>
+</section>
+<div class="pui-workspace" data-layout="split">
+<section aria-label="預留紀錄"><div class="pui-section-head"><h2 class="pui-title">預留紀錄</h2><span class="pui-meta">3</span></div>
+<div class="pui-collection"><button class="pui-record" type="button" aria-pressed="true"><span class="pui-record-main"><strong>林以安 · 沿著河，慢慢走</strong><span class="pui-meta">12/08 今日 · 0912345678</span></span><span class="pui-record-value pui-number">NT$360</span><span class="pui-badge" data-state="attention">待取書</span></button><button class="pui-record" type="button" aria-pressed="false"><span class="pui-record-main"><strong>張祐寧 · 把日子摺成一頁</strong><span class="pui-meta">12/09 明日 · 0988123456</span></span><span class="pui-record-value pui-number">NT$380</span><span class="pui-badge" data-state="attention">待取書</span></button><button class="pui-record" type="button" aria-pressed="false"><span class="pui-record-main"><strong>陳瑋庭 · 城市植物散步筆記</strong><span class="pui-meta">12/06 · 已完成取書</span></span><span class="pui-record-value pui-number">NT$420</span><span class="pui-badge" data-state="positive">已取書</span></button></div></section>
+<form id="edit" class="pui-surface pui-form"><h2 class="pui-title">查看林以安的預留</h2>
+<label class="pui-field"><span>Title</span><input class="pui-control" value="林以安 · 沿著河，慢慢走" required></label>
+<label class="pui-field"><span>Note</span><textarea class="pui-control" rows="3">A neighboring piece of work uses the same type, spacing and state roles.</textarea></label>
+<label class="pui-field"><span>Reference</span><input class="pui-control" aria-invalid="true" aria-describedby="field-error"></label>
+<p id="field-error" class="pui-message" data-state="negative">Add the reference to continue.</p>
+<div class="pui-actions"><button class="pui-button" type="submit">查看林以安的預留</button><button class="pui-button pui-button-quiet" type="reset">Reset</button></div>
+<p class="pui-message" role="status" id="feedback"></p></form></div>
+</main></div>
+<script type="module">
+import { animateArrival } from './production.mjs';
+document.querySelectorAll('.pui-record').forEach(button => button.addEventListener('click', () => {
+  document.querySelectorAll('.pui-record').forEach(row => row.setAttribute('aria-pressed', String(row === button)));
+}));
+document.querySelector('form').addEventListener('submit', event => {
+  event.preventDefault(); const message = document.querySelector('#feedback');
+  message.textContent = 'The native form submitted. Connect this action to the product data owner.';
+  message.dataset.state = 'positive'; animateArrival(message);
+});
+</script></body></html>

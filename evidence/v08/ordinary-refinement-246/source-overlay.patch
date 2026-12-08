@@ -1,0 +1,306 @@
+--- a/docs/demo/demo.js
++++ b/docs/demo/demo.js
+@@ -166,7 +166,9 @@
+   return new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',...(date.getFullYear()!==new Date(now).getFullYear()?{year:'numeric'}:{})}).format(date);
+ }
+ function activityTime(kind,id) {
+-  const at=latestActivity(kind,id);
++  return activityTimestamp(latestActivity(kind,id));
++}
++function activityTimestamp(at) {
+   if(!at)return '';
+   const absolute=new Intl.DateTimeFormat(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(at));
+   return '<time data-activity-time datetime="'+esc(at)+'" title="'+esc(absolute)+'">'+esc(activityLabel(at))+'</time>';
+@@ -336,9 +338,11 @@
+   if(!t)return '<div class="empty"><strong>No conversation selected</strong></div>';
+   const status=t.status==='waiting'?'Waiting':t.status==='archived'?'Archived':'Open';
+   const linked=state.notes.filter(n=>n.conversationId===t.id);
++  const replyEvents=state.activity.filter(item=>item.kind==='reply'&&item.recordId===t.id);
++  const replyTime=i=>activityTimestamp(replyEvents[i-(t.replies.length-replyEvents.length)]?.at);
+   const documentAction=linked.length?'<button class="btn link-document" type="button" data-open-linked-note="'+linked[0].id+'" aria-label="Open document: '+esc(linked[0].title||'Untitled')+'" title="'+esc(linked[0].title||'Untitled')+'">'+icon('note')+'<span class="document-action-label">Open document</span></button>':(state.notes.length?'<button class="btn link-document" id="link-existing-note" type="button" aria-label="Link document" title="Link document">'+icon('note')+'<span class="document-action-label">Link document</span></button>':'');
+   const reply=t.status==='archived'?'':'<form class="reply-box" id="reply-form"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Save reply '+icon('send')+'</button></div></form>';
+-  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to conversations">'+icon('arrow')+'</button>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>') +documentAction+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">'+icon('more')+'</summary><div><button class="linked-document" id="new-linked-note" type="button">New document</button>'+linkedDocumentActions(t.id)+(linked.length?'<button id="link-existing-note" type="button">Link another document</button>':'')+'<button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="conversation-contact"><strong>'+esc(t.name)+'</strong>'+(t.email?'<a href="mailto:'+esc(t.email)+'">'+esc(t.email)+'</a>':'')+'</div><div class="thread-meta"><span class="tag '+t.status+'">'+status+'</span><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<article class="sent-message reply-entry" aria-label="Reply '+(i+1)+'"><button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'" title="Download reply '+(i+1)+'">'+icon('download')+'</button><p>'+esc(r)+'</p></article>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
++  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to conversations">'+icon('arrow')+'</button>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>') +documentAction+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">'+icon('more')+'</summary><div><button class="linked-document" id="new-linked-note" type="button">New document</button>'+linkedDocumentActions(t.id)+(linked.length?'<button id="link-existing-note" type="button">Link another document</button>':'')+'<button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="conversation-contact"><strong>'+esc(t.name)+'</strong>'+(t.email?'<a href="mailto:'+esc(t.email)+'">'+esc(t.email)+'</a>':'')+'</div><div class="thread-meta"><span class="tag '+t.status+'">'+status+'</span><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<article class="sent-message reply-entry" aria-label="Reply '+(i+1)+'"><span class="reply-heading">'+replyTime(i)+'<button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'" title="Download reply '+(i+1)+'">'+icon('download')+'</button></span><p>'+esc(r)+'</p></article>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
+ }
+ function bindTicketList() {
+   $$('[data-ticket]').forEach(b=>b.addEventListener('click',()=>{selectedTicket=Number(b.dataset.ticket);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-inbox')?.focus();else $('[data-ticket="'+selectedTicket+'"]')?.focus({preventScroll:true});}));
+@@ -442,10 +446,10 @@
+   const flushParagraph=()=>{if(paragraph.length)output.push('<p data-preview-offset="'+paragraphOffset+'">'+paragraph.splice(0).map(inline).join('<br>')+'</p>');};
+   const flushList=()=>{if(items.length)output.push('<ul data-preview-offset="'+listOffset+'">'+items.splice(0).map(line=>'<li>'+inline(line)+'</li>').join('')+'</ul>');};
+   for(const raw of body.split('\n')) {
+-    const line=raw.replace(/\r$/,''), heading=/^(#{1,3}) (.*)$/.exec(line);
++    const line=raw.replace(/\r$/,''), heading=/^(#{1,6}) (.*)$/.exec(line);
+     if(heading){
+       flushParagraph();flushList();
+-      const level=heading[1].length===3?'h3':'h2';
++      const level='h'+heading[1].length;
+       output.push('<'+level+' tabindex="-1" data-preview-offset="'+offset+'">'+inline(heading[2])+'</'+level+'>');
+     } else if(/^- /.test(line)) {
+       flushParagraph();if(!items.length)listOffset=offset;items.push(line.slice(2));
+@@ -546,7 +550,8 @@
+   if(compact){
+     $('.workspace-heading').prepend(back);
+     tools.append(undo,redo);
+-    menu.prepend(create,outline,tools);
++    menu.prepend(create,tools);
++    actions.insertBefore(outline,preview);
+   }else{
+     tools.prepend(back);
+     tools.append(undo,redo,outline);
+@@ -555,7 +560,7 @@
+ }
+ function syncDocumentOutline(){
+   const selected=$('[data-note="'+selectedNote+'"]');
+-  const show=(mode==='before'||/^#{1,3} /m.test(noteById()?.body||''))&&(!notesQuery.trim()||!!(selected&&!selected.hidden));
++  const show=(mode==='before'||/^#{1,6} /m.test(noteById()?.body||''))&&(!notesQuery.trim()||!!(selected&&!selected.hidden));
+   $('.editor-workspace')?.classList.toggle('without-outline',!show);
+   const outline=$('.outline'),menu=$('.outline-menu');
+   if(outline)outline.hidden=!show;
+@@ -579,8 +584,9 @@
+ function words(s){let count=0;for(const part of wordSegmenter.segment(s))if(part.isWordLike)count++;return count;}
+ function outline(body) {
+   let offset=0;const headings=[];
+-  body.split('\n').forEach(line=>{if(/^#{1,3} /.test(line))headings.push({offset,title:line.replace(/^#+ /,''),deep:line.startsWith('###')});offset+=line.length+1;});
+-  return headings.length?headings.map(h=>'<button data-offset="'+h.offset+'"'+(h.deep?' class="outline-h3"':'')+'>'+esc(h.title)+'</button>').join(''):'<span style="font-size:11px;color:#95a0af">Add a # heading</span>';
++  body.split('\n').forEach(line=>{const match=/^(#{1,6}) (.*)$/.exec(line);if(match)headings.push({offset,title:match[2],level:match[1].length});offset+=line.length+1;});
++  const base=Math.min(...headings.map(h=>h.level));
++  return headings.length?headings.map(h=>'<button data-offset="'+h.offset+'" data-heading-level="'+h.level+'" class="outline-h'+h.level+'" style="--outline-depth:'+(h.level-base)+'">'+esc(h.title)+'</button>').join(''):'<span style="font-size:11px;color:#95a0af">Add a # heading</span>';
+ }
+ let editGroup=null,preparedEdit=null;
+ function editSnapshot(n,field=document.activeElement){
+--- a/docs/demo/sw.js
++++ b/docs/demo/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='stillwork-canonical-238-v1';
++const CACHE='stillwork-canonical-246-v1';
+ const ASSETS=['refinement-214.css','./','./index.html','./demo.js?v=214','./evolution.css?v=214','demo.css','finish.css?v=35','v08.css?v=35','experience.css?v=75','stillwork-mark.svg','../assets/fonts/manrope-latin.woff2'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+--- a/docs/demo/refinement-214.css
++++ b/docs/demo/refinement-214.css
+@@ -51,3 +51,39 @@
+ body.mode-after.design-a .reply-entry{display:flow-root;margin:0 auto;padding:1rem 0;border:0;border-top:1px solid var(--line,#d3d7cc);background:transparent!important;box-shadow:none}
+ body.mode-after.design-a .reply-entry p{margin:0;white-space:pre-wrap;font-size:1rem;line-height:1.7;color:inherit}
+ body.mode-after.design-a .reply-entry .reply-download{float:inline-end;min-width:44px;min-height:44px;width:44px;padding:.6rem;margin:0 0 .4rem .75rem;border:0;background:transparent!important}
++
++/* Refinement 246: the current document owns its navigation space. */
++body.mode-after.design-a .document-preview h1{font-family:Georgia,serif;font-size:2rem;line-height:1.25;margin:1.4em 0 .65em;font-weight:500;color:#273d35}
++body.mode-after.design-a .document-preview>h1:first-child{margin-top:.25rem}
++body.mode-after.design-a .document-preview h4{font-size:1rem;line-height:1.5;margin:1.5em 0 .5em}
++body.mode-after.design-a .document-preview h5,body.mode-after.design-a .document-preview h6{font-size:.95rem;line-height:1.5;margin:1.4em 0 .5em}
++body.mode-after.design-a :is(#outline-links,.outline-menu-items) button{padding-inline-start:calc(.5rem + var(--outline-depth,0)*.8rem);font-size:.8125rem;line-height:1.5}
++body.mode-after.design-a :is(#outline-links,.outline-menu-items) .outline-h1{font-weight:600}
++body.mode-after.design-a .reply-heading{float:inline-end;display:inline-flex;align-items:center;gap:.25rem;margin:0 0 .3rem .75rem}
++body.mode-after.design-a .reply-heading time{font-size:.75rem;line-height:1.5;color:var(--muted,#617064);white-space:nowrap}
++body.mode-after.design-a .reply-entry .reply-heading .reply-download{float:none;margin:0}
++@media(min-width:761px){
++ body.mode-after.design-a .editor-workspace:not(.without-outline){grid-template-rows:auto minmax(0,1fr)}
++ body.mode-after.design-a .editor-workspace:not(.without-outline)>.notes-panel{align-self:start;max-height:38dvh;min-height:0;width:100%}
++ body.mode-after.design-a .editor-workspace>.outline{max-height:none;min-height:0;padding-top:1rem}
++}
++@media(max-width:760px){
++ body.mode-after.compact-document .app-main:has(.editor-workspace.mobile-detail)>.workspace-heading{position:relative;flex:none;height:auto;align-items:flex-start}
++ body.mode-after.compact-document .workspace-heading>.heading-actions{gap:4px;flex-wrap:wrap;position:static}
++ body.mode-after.compact-document #open-linked-conversation{min-height:44px}
++ body.mode-after.compact-document .heading-actions>.outline-menu{display:block;position:static;margin:0;flex:none}
++ body.mode-after.compact-document .heading-actions>.outline-menu>summary{display:flex;align-items:center;justify-content:center;gap:.3rem;width:auto;min-height:44px;padding-inline:.4rem;font-size:.75rem}
++ body.mode-after.compact-document .heading-actions>.outline-menu>summary .outline-action-label{display:inline}
++ body.mode-after.compact-document .heading-actions>.outline-menu>.outline-menu-items{position:absolute;top:100%;inset-inline:8px;width:auto;max-width:none;max-height:calc(100dvh - 6.5rem);padding:.5rem;overflow:auto;z-index:20}
++ body.mode-after.compact-document .heading-actions>.outline-menu .outline-menu-items button{min-height:44px;white-space:normal}
++}
++
++/* At 320px, the named outline icon keeps every document action available. */
++@media(max-width:360px){
++ body.mode-after.compact-document .app-main:has(.editor-workspace.mobile-detail)>.workspace-heading{padding-inline:8px;gap:4px;align-items:flex-start;position:relative;flex:none;height:auto}
++ body.mode-after.compact-document .workspace-heading>.heading-actions{gap:4px;flex-wrap:wrap;position:static}
++ body.mode-after.compact-document #open-linked-conversation{font-size:12px;line-height:1.5;padding-inline:.25rem;min-width:44px;min-height:44px;flex:none}
++ body.mode-after.compact-document #save-note{padding-inline:.45rem}
++ body.mode-after.compact-document .heading-actions>.outline-menu>summary{width:44px;min-width:44px;padding-inline:0}
++ body.mode-after.compact-document .heading-actions>.outline-menu>summary .outline-action-label{display:none}
++}
+--- a/docs/studies/morrow-press/styles.css
++++ b/docs/studies/morrow-press/styles.css
+@@ -130,3 +130,28 @@
+   .work:has(#job-form:focus-within) .work-heading>div{display:none}
+  }
+ }
++
++/* Refinement 246: specifications and the live commitment share their useful space. */
++@media(min-width:1100px){
++ .work-body{grid-template-columns:minmax(18rem,1fr) minmax(28rem,38rem)}
++ .fields{padding:1.35rem 1.5rem;gap:1rem}
++ .work-body>.specimen{align-self:stretch;justify-content:center}
++}
++@container work (max-width:54rem){
++ .save-area{display:contents}
++ .quote{display:flex;order:3;position:sticky;bottom:0;z-index:4;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:.6rem;padding:.6rem 1rem;background:var(--paper);border-top:1px solid var(--rule);box-shadow:0 -3px 10px #30293410}
++ .quote>div{order:0;flex:1 1 auto;min-width:0;padding:0;border:0}
++ .quote small{display:none}
++ .quote output{font-size:1.5rem;line-height:1.2;white-space:nowrap;margin:0}
++ .quote #save{order:0;position:static;align-self:auto;flex:0 1 auto;max-width:45%;margin:0;box-shadow:none;padding:.7rem .9rem}
++ .save-state{order:2;padding:.25rem 1rem}
++}
++@container form (max-width:20em){
++ .save-area{display:contents}
++ .quote{display:flex;order:3;position:sticky;bottom:0;z-index:4;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:.5rem;padding:.6rem 1rem;background:var(--paper);border-top:1px solid var(--rule);box-shadow:0 -3px 10px #30293410}
++ .quote>div{order:0;flex:1 1 auto;min-width:0;padding:0;border:0}
++ .quote small{display:none}
++ .quote output{font-size:1.5rem;line-height:1.2;white-space:nowrap;margin:0}
++ .quote #save{order:0;position:static;align-self:auto;flex:0 1 auto;max-width:45%;margin:0;box-shadow:none;padding:.7rem .9rem}
++ .save-state{order:2;padding:.25rem 1rem}
++}
+--- a/docs/studies/plain-brief-photography/app.js
++++ b/docs/studies/plain-brief-photography/app.js
+@@ -2,11 +2,11 @@
+ 'use strict';
+ const KEY = 'manri.inquiry.v2';
+ const photos = [
++{id:'family-kitchen',category:'family',title:'小小的世界',description:'和孩子做一件平常喜歡的事。手上的麵粉、專注的眼神，都是一家人的共同記憶。',mood:'日常活動 · 親子互動 · 家庭',creator:'Elina Fairytale',source:'https://www.pexels.com/photo/woman-playing-with-her-children-3806964/',alt:'媽媽與兩個孩子在廚房裡一起準備食物'},
+ {id:'tainan-alley',category:'family',title:'巷口的日常',description:'從熟悉的家門口出發，沿著有樹影的巷子慢慢走。把家人的步調、老屋與街坊的光，一起留在畫面裡。',mood:'台南街巷 · 自然光 · 日常步調',creator:'Sun Taro',source:'https://www.flickr.com/photos/sun_summer/17377483375/',alt:'台南老巷裡，長輩坐在門口，媽媽抱著孩子沿巷子走來',image:'assets/tainan-alley.jpg'},
+ {id:'family-breakfast',category:'family',title:'一起吃早餐',description:'把最熟悉的餐桌留進照片。一個擁抱、一段笑聲，平常的一天也能成為想一直記得的事。',mood:'家中光線 · 互動紀錄 · 家庭',creator:'Elina Fairytale',source:'https://www.pexels.com/photo/happy-mother-and-son-having-breakfast-at-home-3807560/',alt:'媽媽抱著孩子坐在家中餐桌旁，桌上有早餐與茶具'},
+ {id:'brand-hands',category:'brand',title:'手與土之間',description:'不只是一張面向鏡頭的照片。讓雙手、工具與工作中的表情，一起說出你的專業。',mood:'工作場域 · 創作細節 · 個人品牌',creator:'cottonbro studio',source:'https://www.pexels.com/photo/a-woman-doing-pottery-6693563/',alt:'陶藝創作者專注地塑造手中的陶土'},
+ {id:'brand-studio',category:'brand',title:'你正在做的事',description:'把工作空間也放進畫面。讓第一次認識你的人，看見作品背後的環境與投入。',mood:'環境肖像 · 品牌故事 · 個人品牌',creator:'cottonbro studio',source:'https://www.pexels.com/photo/a-woman-sitting-beside-the-the-ceramic-display-shelves-6692607/',alt:'陶藝創作者坐在擺滿陶器的工作室中'},
+-{id:'family-kitchen',category:'family',title:'小小的世界',description:'和孩子做一件平常喜歡的事。手上的麵粉、專注的眼神，都是一家人的共同記憶。',mood:'日常活動 · 親子互動 · 家庭',creator:'Elina Fairytale',source:'https://www.pexels.com/photo/woman-playing-with-her-children-3806964/',alt:'媽媽與兩個孩子在廚房裡一起準備食物'},
+ {id:'portrait-smile',category:'portrait',title:'自己的樣子',description:'讓一個微笑自然發生。光線乾淨，距離剛好，用輕鬆的表情記下現在的你。',mood:'明亮色調 · 自然表情 · 人像',creator:'Michael Dam',source:'https://unsplash.com/photos/closeup-photography-of-woman-smiling-mEZ3PoFGs_k',alt:'綁起深色頭髮的女子穿著珊瑚色上衣，迎著光微笑'},
+ {id:'portrait-sun',category:'portrait',title:'午後，剛剛好',description:'布幕把午後的光變得柔和。讓手與表情自由一點，留下此刻最有生命力的自己。',mood:'自然光 · 自由的姿態 · 人像',creator:'Zura Modebadze',source:'https://www.pexels.com/photo/alluring-woman-in-white-top-5457448/',alt:'穿白色上衣的女子舉起雙手，日光穿過身後的白色布幕'}
+ ];
+@@ -328,9 +328,16 @@
+  return ['To: '+draft.studio.email,'Subject: =?UTF-8?B?'+utf8Base64(inquirySubject())+'?=','X-Unsent: 1','MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+boundary+'"','','--'+boundary,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',base64Lines(inquiryText()),'--'+boundary,'Content-Type: application/json; charset=UTF-8','Content-Disposition: attachment; filename="manri-inquiry.json"','Content-Transfer-Encoding: base64','',base64Lines(JSON.stringify(draft,null,2)),...originals,'--'+boundary+'--',''].join('\r\n');
+ }
+ $('open-handoff').addEventListener('click',()=>{
+- save({edited:false});handoffStatus('');$('email-inquiry').firstChild.textContent=draft.clientReferences.length?'開啟文字郵件 ':'開啟郵件程式 ';document.querySelector('.handoff-hint').textContent=draft.clientReferences.length?'郵件檔含完整詢問與 '+draft.clientReferences.length+' 張原圖。':'在郵件程式確認詢問內容後送出。';$('share-inquiry').hidden=typeof navigator.share!=='function';
++  save({edited:false});handoffStatus('');
++  const hasOriginals=draft.clientReferences.length>0,mail=$('email-inquiry'),download=$('download-email');
++  mail.firstChild.textContent=hasOriginals?'開啟文字郵件 ':'開啟郵件程式 ';
++  mail.classList.toggle('primary',!hasOriginals);mail.classList.toggle('secondary',hasOriginals);
++  download.classList.toggle('primary',hasOriginals);download.classList.toggle('secondary',!hasOriginals);
++  document.querySelector('.handoff-actions').prepend(hasOriginals?download:mail);
++  document.querySelector('.handoff-hint').textContent=hasOriginals?'郵件檔含完整詢問與 '+draft.clientReferences.length+' 張原圖。':'在郵件程式確認詢問內容後送出。';
++  $('share-inquiry').hidden=typeof navigator.share!=='function';
+  $('recipient-name').textContent=draft.studio.name+(draft.studio.demo?' · 示範工作室':'');recipient.textContent=draft.studio.email;
+- handoffDialog.showModal();document.body.classList.add('dialog-open');$('download-email').focus({preventScroll:true});
++ handoffDialog.showModal();document.body.classList.add('dialog-open');(hasOriginals?download:mail).focus({preventScroll:true});
+ });
+ $('close-handoff').addEventListener('click',()=>handoffDialog.close());
+ handoffDialog.addEventListener('close',()=>{document.body.classList.remove('dialog-open');$('open-handoff').focus({preventScroll:true});});
+--- a/docs/studies/plain-brief-photography/index.html
++++ b/docs/studies/plain-brief-photography/index.html
+@@ -39,7 +39,7 @@
+ <section class="hero" aria-labelledby="hero-title">
+ <div class="hero-copy"><p class="eyebrow">台南｜街巷・家・工作桌</p><h1 id="hero-title"><span class="hero-line">把日子，</span><span class="hero-line">留在<span class="place-name">台南。</span></span></h1><p class="hero-description">人像、家庭、個人品牌。<br>從騎樓的光，走到熟悉的工作桌。</p><a class="button primary" href="#work">看作品選輯 <span aria-hidden="true">↗</span></a>
+ <div class="hero-aside"><img src="assets/tainan-shennong.jpg" width="1280" height="853" alt="早晨的台南神農街，老屋、盆栽與手繪燈籠沿著街道排列"><img class="hero-person" src="assets/brand-studio.jpg" width="1400" height="933" alt="陶藝創作者坐在擺滿陶器的工作室中"><div><p>從熟悉的巷口，<br>走回自己的日常。</p><span class="script" lang="en">Just as you are.</span></div></div></div>
+-<figure class="hero-photo"><button class="image-opener" type="button" data-open-photo="tainan-alley" aria-label="查看拍攝方向：巷口的日常"><img src="assets/tainan-alley.jpg" width="960" height="1280" alt="台南老巷裡，長輩坐在門口，媽媽抱著孩子沿巷子走來" fetchpriority="high"><span class="photo-open" aria-hidden="true">↗</span></button><figcaption>巷口的日常 · 家庭</figcaption></figure>
++<figure class="hero-photo"><button class="image-opener" type="button" data-open-photo="family-kitchen" aria-label="查看拍攝方向：小小的世界"><img src="assets/family-kitchen.jpg" width="1400" height="2100" alt="媽媽與兩個孩子在廚房裡一起準備食物" fetchpriority="high"><span class="photo-open" aria-hidden="true">↗</span></button><figcaption>小小的世界 · 家庭</figcaption></figure>
+ </section>
+ 
+ <section class="section works" id="work" aria-labelledby="work-title">
+--- a/docs/studies/plain-brief-bookshop/refinement-18/evolution.css
++++ b/docs/studies/plain-brief-bookshop/refinement-18/evolution.css
+@@ -294,3 +294,11 @@
+ #bookGrid .featured .uploaded-cover>img{height:auto}
+ .book-dialog .dialog-footer .button{white-space:normal}
+ @media(max-width:400px){.book-dialog .dialog-footer{gap:4px;padding-inline:8px}.book-dialog .dialog-footer .button{min-width:44px;padding-inline:4px}.book-dialog .detail-edit{padding-inline:4px}}
++
++/* Refinement 246: the cover wrapper carries its own width in a detail row. */
++.book-dialog .detail-layout>.detail-cover{flex:0 1 12em;min-width:min(100%,12em);width:12em}
++.book-dialog .detail-cover>.cover{flex:none;min-width:0;width:100%}
++@media(max-width:760px){
++ .book-dialog .detail-layout>.detail-cover{flex:0 0 auto;min-width:0;width:100%}
++ .book-dialog .detail-layout>.detail-copy{flex:0 0 auto;min-width:0}
++}
+--- a/docs/studies/morrow-press/app.js
++++ b/docs/studies/morrow-press/app.js
+@@ -93,7 +93,20 @@
+  $('#job-form').addEventListener('input',e=>{if(e.target.matches('input,select,textarea')){$('#ink2').setCustomValidity('');draft(readFields());}});
+  $('#job-form').addEventListener('submit',save);
+  $('#discard').onclick=()=>{const next=clone(state);delete next.drafts[selected];if(persist(next)){state=next;render();$('#quantity').focus();}else renderSummary();};
+- $('#compare').onclick=compareQuantities;
++   $('#compare').onclick=compareQuantities;
++  $('.breakdown').addEventListener('toggle',event=>{
++    if(!event.currentTarget.open)return;
++    requestAnimationFrame(()=>{
++      const detail=$('.breakdown'),form=$('#job-form'),quote=$('.quote');
++      const box=detail.getBoundingClientRect(),bar=quote.getBoundingClientRect();
++      const bottom=Math.min(innerHeight,bar.top>0&&bar.top<innerHeight?bar.top:innerHeight);
++      const overflow=box.bottom-bottom+16;
++      if(overflow>0){
++        if(getComputedStyle(form).overflowY==='auto')form.scrollTop+=overflow;
++        else window.scrollBy({top:overflow,behavior:'instant'});
++      }
++    });
++  });
+  $('#save-message').onclick=()=>hasArtwork(current().art)?reviewChanges():details();
+  $('#compare-options').onclick=e=>{const option=e.target.closest('[data-quantity]');if(!option)return;const j=readFields();j.quantity=Number(option.dataset.quantity);draft(j);renderForm();$('#compare-dialog').close();$('#compare').focus({preventScroll:true});};
+  $('#edit-details').onclick=details;
+--- a/docs/studies/morrow-press/index.html
++++ b/docs/studies/morrow-press/index.html
+@@ -20,7 +20,7 @@
+ <main id="app" class="workspace">
+ <aside class="sidebar" id="jobs-panel" aria-label="Print jobs"><div class="list-heading"><h1>Print jobs</h1><button id="new" class="icon" aria-label="New print job">+</button></div><label class="sr" for="search">Search print jobs</label><input id="search" class="search" type="search" placeholder="Search jobs"><label class="sr" for="filter">Filter jobs by status</label><select id="filter" class="filter"><option value="all">All jobs</option><option>Draft</option><option>Ready</option></select><div id="jobs" class="job-list"></div><div class="studio-footer">17 Harker Lane<br>Tuesday–Saturday · 10–18</div></aside>
+ <section class="work" id="work" aria-label="Selected print job"><div class="work-heading"><button id="back" class="quiet back">← Jobs</button><div><span id="job-id" class="eyebrow"></span><h1 id="job-title"></h1><p id="job-client"></p></div><button id="edit-details" class="quiet">Details</button></div><div class="work-body"><figure class="specimen"><button id="open-art" class="art-button" aria-label="View full artwork"><img id="artwork" alt=""><span id="missing-art" class="missing-art" hidden>Artwork missing — choose in Details</span></button><figcaption><span id="art-caption"></span><span>Two-colour risograph</span></figcaption></figure>
+-<form id="job-form" class="job-form"><div class="fields"><div class="print-fields"><div class="field-row"><div class="quantity-field"><div class="quantity-label"><label for="quantity">Copies</label><button id="compare" class="compare-trigger" type="button">Compare</button></div><input id="quantity" name="quantity" type="number" min="25" max="2000" step="1" required inputmode="numeric"></div><label>Format<select id="format" name="format"><option value="A5">A5 · 148×210</option><option value="A4">A4 · 210×297</option></select></label></div><label>Paper<select id="paper" name="paper"><option value="oat100">Oat · 100 gsm</option><option value="chalk120">Chalk · 120 gsm</option><option value="fern160">Fern · 160 gsm</option></select><small id="paper-note"></small></label><fieldset><legend>Ink colours</legend><div class="field-row"><label><span class="sr">First ink</span><select name="ink1" id="ink1"></select></label><label><span class="sr">Second ink</span><select name="ink2" id="ink2"></select></label></div><div id="ink-samples" class="ink-samples" aria-hidden="true"></div></fieldset><div class="field-row finishing-row"><label>Printed sides<select id="sides" name="sides"><option value="1">One-sided</option><option value="2">Two-sided</option></select></label><div class="finishing-meta"><label class="check"><input id="trim" name="trim" type="checkbox"><span>Trim to size <small>+$8.00</small></span></label><span class="sheet-count"><span id="sheets"></span><small>A4 press sheets</small></span></div></div></div><div class="schedule-fields"><div class="field-row status-row"><label>Due date<input id="due" name="due" type="date" required></label><label>Production state<select id="status" name="status"><option>Draft</option><option>Ready</option></select></label></div><label>Production notes<textarea id="notes" name="notes" rows="3"></textarea></label><details class="breakdown"><summary>Price breakdown</summary><dl id="cost-lines"></dl></details></div></div><footer class="save-area"><div class="quote"><div><small>Estimated total</small><output id="total"></output></div><button type="submit" id="save" class="primary">Save job</button></div><div class="save-state" role="status" aria-live="polite"><button type="button" id="save-message" class="status-review" aria-haspopup="dialog" disabled>Saved on this device</button><button type="button" id="discard" class="text-button" hidden>Discard</button></div></footer></form></div></section>
++<form id="job-form" class="job-form"><div class="fields"><div class="print-fields"><div class="field-row"><div class="quantity-field"><div class="quantity-label"><label for="quantity">Copies</label><button id="compare" class="compare-trigger" type="button">Compare</button></div><input id="quantity" name="quantity" type="number" min="25" max="2000" step="1" required inputmode="numeric"></div><label>Format<select id="format" name="format"><option value="A5">A5 · 148×210</option><option value="A4">A4 · 210×297</option></select></label></div><label>Paper<select id="paper" name="paper"><option value="oat100">Oat · 100 gsm</option><option value="chalk120">Chalk · 120 gsm</option><option value="fern160">Fern · 160 gsm</option></select><small id="paper-note"></small></label><fieldset><legend>Ink colours</legend><div class="field-row"><label><span class="sr">First ink</span><select name="ink1" id="ink1"></select></label><label><span class="sr">Second ink</span><select name="ink2" id="ink2"></select></label></div><div id="ink-samples" class="ink-samples" aria-hidden="true"></div></fieldset><div class="field-row finishing-row"><label>Printed sides<select id="sides" name="sides"><option value="1">One-sided</option><option value="2">Two-sided</option></select></label><div class="finishing-meta"><label class="check"><input id="trim" name="trim" type="checkbox"><span>Trim to size <small>+$8.00</small></span></label><span class="sheet-count"><span id="sheets"></span><small>A4 press sheets</small></span></div></div></div><div class="schedule-fields"><div class="field-row status-row"><label>Due date<input id="due" name="due" type="date" required></label><label>Production state<select id="status" name="status"><option>Draft</option><option>Ready</option></select></label></div><label>Production notes<textarea id="notes" name="notes" rows="3"></textarea></label><details class="breakdown"><summary>Price breakdown</summary><dl id="cost-lines"></dl></details></div></div><footer class="save-area"><div class="quote"><div><small>Estimated total</small><output id="total" aria-label="Estimated total"></output></div><button type="submit" id="save" class="primary">Save job</button></div><div class="save-state" role="status" aria-live="polite"><button type="button" id="save-message" class="status-review" aria-haspopup="dialog" disabled>Saved on this device</button><button type="button" id="discard" class="text-button" hidden>Discard</button></div></footer></form></div></section>
+ <section id="empty" class="empty" hidden><h2>No matching jobs.</h2><button id="clear-search" class="primary">Clear filters</button></section></main>
+ <dialog id="details-dialog" aria-labelledby="details-title"><form id="details-form"><div class="dialog-heading"><h2 id="details-title">Job details</h2><button type="button" class="quiet" data-close="details-dialog" aria-label="Close job details">✕</button></div><label>Job title<input name="title" required></label><label>Client<input name="client" required></label><div class="field-row"><label>Contact<input name="contact"></label><label>Email<input name="email" type="email"></label></div><div class="artwork-field"><label for="detail-art">Artwork</label><div class="artwork-control"><select id="detail-art" name="art" required></select><button id="upload-art" type="button" class="quiet">Add SVG</button></div><input id="art-file" type="file" accept=".svg,image/svg+xml" hidden></div><div class="dialog-footer"><small>Changes stay pending until Save job.</small><button class="primary" type="submit">Apply details</button></div></form></dialog>
+ <dialog id="art-dialog" aria-labelledby="art-dialog-title"><div class="dialog-heading"><h2 id="art-dialog-title">Artwork</h2><button id="download-original" type="button" class="quiet">Original SVG ↓</button><button type="button" class="quiet" data-close="art-dialog" aria-label="Close artwork">✕</button></div><img id="full-art" alt=""></dialog>
+--- a/docs/studies/frame-studio/index.html
++++ b/docs/studies/frame-studio/index.html
+@@ -23,7 +23,7 @@
+ </header>
+ <main id="app" class="workspace">
+   <section id="list-pane" class="list-pane" aria-label="案件清單">
+-    <div class="list-heading"><h1>手上的作品 <span id="open-count"></span></h1><span class="list-meta"><span id="sample-label" class="small muted"></span><span id="list-notice" class="inline-notice" role="status" hidden></span></span></div>
++    <div class="list-heading"><h1>未取件作品 <span id="open-count"></span></h1><span class="list-meta"><span id="sample-label" class="small muted"></span><span id="list-notice" class="inline-notice" role="status" hidden></span></span></div>
+     <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="search" type="search" aria-label="搜尋作品、客人或編號" placeholder="搜尋作品、客人或編號" autocomplete="off"></label>
+     <nav id="filters" class="filters" aria-label="案件狀態"></nav>
+     <div id="records" class="records"></div>
+--- a/docs/studies/frame-studio/app.js
++++ b/docs/studies/frame-studio/app.js
+@@ -34,7 +34,7 @@
+ function routeTo(id,push=true){if(noticeState)notice('');selected=id;active=null;if(push)history.pushState(null,'',id?'#job='+encodeURIComponent(id):'#list');renderAll();if(id&&selectedAvailable()){document.body.classList.add('detail-view');if(matchMedia('(max-width:760px)').matches)window.scrollTo(0,0);}else{document.body.classList.remove('detail-view');}persistSettings();}
+ function selectJob(id){if(!document.body.classList.contains('detail-view'))listScroll=window.scrollY;routeTo(id);$('#detail-pane')?.focus({preventScroll:true});}
+ function newJob(){notice('');const id=crypto.randomUUID();const number=Math.max(100,...allVisibleRecords().map(r=>parseInt(String(r.code).replace(/\D/g,''))||0))+1;const r={id,code:'F-'+String(number).padStart(4,'0'),title:'',customer:'',phone:'',width:'',height:'',frame:'wood',glass:'standard',due:localDate(7),status:'waiting',notes:'',photo:null,sample:false,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};drafts.set(id,r);settings.filter='all';settings.query='';$('#search').value='';selected=id;active=clone(r);queueDraft();routeTo(id);$('#title').focus();}
+-function renderDetail(){const r=active,e=estimate(r);$('#detail-pane').innerHTML='<form id="job-form" class="job-form" novalidate><div class="detail-header"><button type="button" class="mobile-back" id="back-list">← 案件</button><label class="title-field"><span class="sr-only">作品名稱</span><textarea id="title" name="title" rows="1" required placeholder="例如：山霧之間" autocomplete="off"></textarea></label><div class="detail-actions"><button type="button" id="next-stage">'+({waiting:'確認並製作',making:'完成製作',ready:'完成取件',collected:'改回可取件'}[r.status])+'</button><button type="button" class="icon-button danger-button" id="delete-job" aria-label="刪除此案件" title="刪除此案件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button></div></div><details class="identity" '+(!r.customer?'open':'')+'><summary><span id="identity-summary">'+escapeHTML(r.customer||'客人與交件資料')+'</span><span class="record-code">'+escapeHTML(r.code)+'</span><span class="badge '+r.status+'">'+STATUSES[r.status]+'</span><span id="identity-date">'+(r.due?r.due.slice(5).replace('-','/')+' 交件':'')+'</span><span aria-hidden="true">⌄</span></summary><div class="identity-fields"><label>客人姓名<input id="customer" name="customer" required autocomplete="name"></label><label>交件日期<input id="due" name="due" type="date" required></label><label class="contact">聯絡方式<input id="phone" name="phone" type="text" autocomplete="tel" placeholder="手機或 LINE"></label><label class="status-field">進度<select id="status" name="status">'+Object.entries(STATUSES).map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label></div></details><div class="art-and-quote"><div class="photo-area"><button type="button" class="photo-preview" id="photo-preview" aria-label="'+(r.photo?'查看原始作品圖片':'加入原始作品照片')+'">'+(r.photo?'<img src="'+r.photo.data+'" alt="'+escapeHTML(r.title||'作品')+'"><span class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></span>':'<span class="photo-placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5l2-3h4l2 3h5v14H3z"/><circle cx="12" cy="12" r="4"/></svg>加入原始作品照片</span>')+'</button><div class="photo-tools"><span id="photo-label">'+(r.photo?escapeHTML(r.photo.name):'保留完整原始檔')+'</span><button type="button" id="upload-photo">'+(r.photo?'更換照片':'選擇照片')+'</button></div><input id="photo-file" type="file" accept="image/*" hidden><div id="photo-error" class="field-error" role="alert"></div></div><section class="pricing" aria-label="尺寸與估價"><div class="dimensions"><label>作品寬（cm）<input id="width" name="width" type="number" inputmode="decimal" min="0.01" step="any" required></label><label>作品高（cm）<input id="height" name="height" type="number" inputmode="decimal" min="0.01" step="any" required></label></div><input id="frame" name="frame" type="hidden"><input id="glass" name="glass" type="hidden"><fieldset class="materials"><legend>框材與玻璃</legend><div id="material-options" class="material-options"></div></fieldset><details class="breakdown"><summary>計價明細</summary><div id="estimate-lines" class="estimate-lines"></div></details><div class="total-line"><span class="quote-tax">含稅總價</span><strong class="total"><small>NT$</small><span id="total">'+(e?money(e.total):'—')+'</span></strong></div><div id="price-change" class="price-change"></div></section></div><details class="notes" '+(r.notes?'open':'')+'><summary>客戶備註</summary><label class="sr-only" for="notes">客戶備註，會列入報價</label><textarea id="notes" name="notes" placeholder="例如：保留畫作四周白邊，完成後以 LINE 通知。"></textarea></details><p id="form-error" class="field-error" role="alert" hidden></p></form><div class="save-bar"><div class="save-feedback-group"><span id="save-feedback" class="save-feedback" role="status">'+(drafts.has(r.id)?'未完成編輯 · 草稿已保留':'已儲存在本機')+'</span><span id="detail-notice" class="inline-notice" role="status" hidden></span></div><div class="save-buttons"><button id="quote-download">下載報價</button><button id="save-job" class="primary">儲存案件</button></div></div>';
++function renderDetail(){const r=active,e=estimate(r);$('#detail-pane').innerHTML='<form id="job-form" class="job-form" novalidate><div class="detail-header"><button type="button" class="mobile-back" id="back-list">← 案件</button><label class="title-field"><span class="sr-only">作品名稱</span><textarea id="title" name="title" rows="1" required placeholder="例如：山霧之間" autocomplete="off"></textarea></label><div class="detail-actions"><button type="button" id="next-stage">'+({waiting:'確認並製作',making:'完成製作',ready:'完成取件',collected:'改回可取件'}[r.status])+'</button><button type="button" class="icon-button danger-button" id="delete-job" aria-label="刪除此案件" title="刪除此案件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button></div></div><details class="identity" '+(!r.customer?'open':'')+'><summary><span id="identity-summary">'+escapeHTML(r.customer||'客人與交件資料')+'</span><span class="record-code">'+escapeHTML(r.code)+'</span><span class="badge '+r.status+'">'+STATUSES[r.status]+'</span><span id="identity-date">'+(r.due?r.due.slice(5).replace('-','/')+' 交件':'')+'</span><span aria-hidden="true">⌄</span></summary><div class="identity-fields"><label>客人姓名<input id="customer" name="customer" required autocomplete="name"></label><label>交件日期<input id="due" name="due" type="date" required></label><label class="contact">聯絡方式<input id="phone" name="phone" type="text" autocomplete="tel" placeholder="手機或 LINE"></label><label class="status-field">進度<select id="status" name="status">'+Object.entries(STATUSES).map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label></div></details><div class="art-and-quote"><div class="photo-area"><button type="button" class="photo-preview" id="photo-preview" aria-label="'+(r.photo?'查看原始作品圖片':'加入原始作品照片')+'">'+(r.photo?'<img src="'+r.photo.data+'" alt="'+escapeHTML(r.title||'作品')+'"><span class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></span>':'<span class="photo-placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5l2-3h4l2 3h5v14H3z"/><circle cx="12" cy="12" r="4"/></svg>加入原始作品照片</span>')+'</button><div class="photo-tools"><button type="button" id="upload-photo" aria-label="'+(r.photo?'更換照片':'選擇照片')+'" title="'+(r.photo?escapeHTML(r.photo.name):'選擇原始作品照片')+'"><span>'+(r.photo?'更換照片':'選擇照片')+'</span><span id="photo-label" aria-hidden="true">'+(r.photo?escapeHTML(r.photo.name):'')+'</span></button></div><input id="photo-file" type="file" accept="image/*" hidden><div id="photo-error" class="field-error" role="alert"></div></div><section class="pricing" aria-label="尺寸與估價"><div class="dimensions"><label>作品寬（cm）<input id="width" name="width" type="number" inputmode="decimal" min="0.01" step="any" required></label><label>作品高（cm）<input id="height" name="height" type="number" inputmode="decimal" min="0.01" step="any" required></label></div><input id="frame" name="frame" type="hidden"><input id="glass" name="glass" type="hidden"><fieldset class="materials"><legend>框材與玻璃</legend><div id="material-options" class="material-options"></div></fieldset><details class="breakdown"><summary>計價明細</summary><div id="estimate-lines" class="estimate-lines"></div></details><div class="total-line"><span class="quote-tax">含稅總價</span><strong class="total"><small>NT$</small><span id="total">'+(e?money(e.total):'—')+'</span></strong></div><div id="price-change" class="price-change"></div></section></div><details class="notes" '+(r.notes?'open':'')+'><summary>客戶備註</summary><label class="sr-only" for="notes">客戶備註，會列入報價</label><textarea id="notes" name="notes" placeholder="例如：保留畫作四周白邊，完成後以 LINE 通知。"></textarea></details><p id="form-error" class="field-error" role="alert" hidden></p></form><div class="save-bar"><div class="save-feedback-group"><span id="save-feedback" class="save-feedback" role="status">'+(drafts.has(r.id)?'未完成編輯 · 草稿已保留':'已儲存在本機')+'</span><span id="detail-notice" class="inline-notice" role="status" hidden></span></div><div class="save-buttons"><button id="quote-download">下載報價</button><button id="save-job" class="primary">儲存案件</button></div></div>';
+ for(const key of ['title','customer','due','phone','status','width','height','frame','glass','notes'])$('#'+key).value=r[key]??'';
+ fitTitle();fitNotes();renderNotice();updateEstimate();$('#material-options').onclick=e=>{const b=e.target.closest('[data-material]');if(!b)return;const [frame,glass]=b.dataset.material.split(':');$('#frame').value=frame;$('#glass').value=glass;notice('');capture();active.sample=false;queueDraft();updateEstimate();$('#material-options [data-material="'+b.dataset.material+'"]').focus({preventScroll:true});};$('#back-list').onclick=()=>{routeTo(null);requestAnimationFrame(()=>window.scrollTo(0,listScroll));const row=$('[data-id="'+r.id+'"]');row?.focus({preventScroll:true});};$('#job-form').addEventListener('input',onEdit);$('#job-form').addEventListener('submit',e=>{e.preventDefault();save();});$('#job-form').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.isComposing||e.keyCode===229))e.preventDefault();});$('#save-job').onclick=()=>save();$('#quote-download').onclick=downloadQuote;$('#next-stage').onclick=()=>save({waiting:'making',making:'ready',ready:'collected',collected:'ready'}[active.status]);$('#photo-preview').onclick=()=>active.photo?openPhoto():$('#photo-file').click();$('#upload-photo').onclick=()=>$('#photo-file').click();$('#photo-file').onchange=uploadPhoto;$('#delete-job').onclick=deleteJob;}
+ function fitTitle(){const el=$('#title');if(!el)return;el.classList.toggle('long-title',el.value.length>48);el.style.height='auto';if(!CSS.supports('field-sizing','content'))el.style.height=el.scrollHeight+'px';}
+--- a/docs/studies/frame-studio/style.css
++++ b/docs/studies/frame-studio/style.css
+@@ -147,3 +147,9 @@
+  .identity summary .record-code{display:none}
+  .identity{margin:.15rem 0 .65rem}
+ }
++
++/* Refinement 246: the original filename belongs to the existing image action. */
++.photo-tools{justify-content:flex-end;min-height:0}
++.photo-tools #upload-photo{display:inline-flex;align-items:center;gap:.6rem;max-width:100%;min-width:0;text-align:left}
++.photo-tools #upload-photo>span:first-child{flex:none;font-size:.8125rem;color:inherit}
++.photo-tools #photo-label{flex:0 1 auto;max-width:22ch;font-size:.6875rem;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+--- a/docs/studies/plain-brief-bookshop/refinement-18/sw.js
++++ b/docs/studies/plain-brief-bookshop/refinement-18/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='bookshop-refinement-18-v233';
++const CACHE='bookshop-refinement-18-v233-246';
+ const FILES=['./','./index.html','./app.js?v=233','./owner-config.js','./evolution.css?v=233','../refinement-3/catalog.js','../refinement-3/styles.css','../refinement-3/refinement.css','../refinement-3/display.woff2'];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+--- a/docs/studies/plain-brief-photography/sw.js
++++ b/docs/studies/plain-brief-photography/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='manri-canonical-238-v1';
++const CACHE='manri-canonical-238-v1-246';
+ const FILES=['studio.css?v=214',"owner-config.js", "./", "index.html", "credits.html", "app.js?v=206", "offline.js", "evolution.css?v=206", "style.css?v=refinement6b", "assets/tainan-alley.jpg", "assets/tainan-shennong.jpg", "assets/ATTRIBUTION.json", "assets/TAINAN-SOURCES.json", "assets/favicon.svg", "assets/portrait-sun.jpg", "assets/portrait-smile.jpg", "assets/family-breakfast.jpg", "assets/family-kitchen.jpg", "assets/brand-hands.jpg", "assets/brand-studio.jpg", "assets/noto-serif-tc-display.woff2", "assets/cormorant-normal.woff2", "assets/cormorant-italic.woff2", "assets/OFL-NotoSerifTC.txt", "assets/OFL-CormorantGaramond.txt"];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+--- a/docs/studies/morrow-press/sw.js
++++ b/docs/studies/morrow-press/sw.js
+@@ -1 +1 @@
+-const CACHE='morrow-press-current-238';const FILES=['./','index.html','styles.css','app.js','seed.json'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin)e.respondWith(caches.open(CACHE).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));});+const CACHE='morrow-press-current-238-246';const FILES=['./','index.html','styles.css','app.js','seed.json'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin)e.respondWith(caches.open(CACHE).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));});--- a/docs/studies/frame-studio/sw.js
++++ b/docs/studies/frame-studio/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='frame-studio-canonical-238-v1';
++const CACHE='frame-studio-canonical-238-v1-246';
+ const ASSETS=['./','index.html','style.css?v=214','app.js','manifest.webmanifest','assets/icon.svg','assets/mountain.svg','assets/botanical.svg','assets/city.svg','assets/abstract.svg'];
+ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('frame-studio-canonical-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));

@@ -1,0 +1,1 @@
+await page.getByRole('link',{name:'Vesper, API usage billing console',exact:true}).click();await page.waitForTimeout(700);const s=await snap('opened');return {capture:s.capture,aria:s.aria.slice(-14000),frames:page.frames().map(f=>f.url())};

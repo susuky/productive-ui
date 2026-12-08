@@ -1,0 +1,1 @@
+await page.getByRole('button',{name:'Link document',exact:true}).click();const s=await snap('link-dialog');return {capture:s.capture,aria:s.aria};

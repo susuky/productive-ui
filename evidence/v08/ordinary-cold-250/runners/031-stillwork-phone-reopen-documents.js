@@ -1,0 +1,1 @@
+await page.setViewportSize({width:390,height:844});await page.reload({waitUntil:'domcontentloaded'});const s=await snap('phone-reopened');return {capture:s.capture,aria:s.aria};

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雨停取書桌 — 預覽</title><link rel="stylesheet" href="brand.css"></head>
+<body class="pui-root pui-preview" data-density="compact">
+<div class="pui-shell">
+<header class="pui-header"><h1 class="pui-brand">雨停取書桌</h1>
+<div class="pui-header-actions"><span class="pui-meta">預覽</span><button id="show-components" class="pui-button pui-button-quiet" type="button">元件</button></div></header>
+<main id="main">
+<div class="pui-workspace" data-layout="split">
+<section id="record-list" aria-labelledby="records-heading"><div class="pui-section-head"><h2 id="records-heading" class="pui-title">預留紀錄</h2><span class="pui-meta">3</span></div>
+<div class="pui-collection"><button class="pui-record" type="button" data-record="0" aria-controls="record-detail" aria-pressed="true"><span class="pui-record-main"><strong>林以安 · 沿著河，慢慢走</strong><span class="pui-meta">12/08 今日 · 0912345678</span></span><span class="pui-record-side"><span class="pui-record-value pui-number">NT$360</span><span class="pui-badge" data-state="attention">待取書</span></span></button><button class="pui-record" type="button" data-record="1" aria-controls="record-detail" aria-pressed="false"><span class="pui-record-main"><strong>張祐寧 · 把日子摺成一頁</strong><span class="pui-meta">12/09 明日 · 0988123456</span></span><span class="pui-record-side"><span class="pui-record-value pui-number">NT$380</span><span class="pui-badge" data-state="attention">待取書</span></span></button><button class="pui-record" type="button" data-record="2" aria-controls="record-detail" aria-pressed="false"><span class="pui-record-main"><strong>陳瑋庭 · 城市植物散步筆記</strong><span class="pui-meta">12/06 · 已完成取書</span></span><span class="pui-record-side"><span class="pui-record-value pui-number">NT$420</span><span class="pui-badge" data-state="positive">已取書</span></span></button></div></section>
+<section id="record-detail" class="pui-surface pui-detail pui-preview-detail" aria-labelledby="record-title" >
+<div class="pui-preview-detail-head"><button class="pui-button pui-button-quiet pui-preview-back" type="button" id="back-to-records">清單</button><span class="pui-badge" id="record-state" data-state="attention">待取書</span><button class="pui-button pui-button-quiet" type="button" id="edit-record">編輯預覽</button></div>
+<h2 id="record-title" class="pui-title" tabindex="-1">林以安 · 沿著河，慢慢走</h2>
+<p class="pui-preview-meta" id="record-meta">12/08 今日 · 0912345678</p>
+<p class="pui-number pui-preview-value" id="record-value">NT$360</p>
+<p class="pui-message" role="status" id="feedback"></p>
+</section></div>
+</main></div>
+<dialog id="edit-dialog" class="pui-dialog" aria-labelledby="edit-heading">
+<form id="edit" class="pui-form">
+<div class="pui-dialog-head"><h2 class="pui-title" id="edit-heading">編輯預覽</h2><button class="pui-button pui-button-quiet" type="button" id="close-edit">關閉</button></div>
+<label class="pui-field"><span>名稱</span><textarea class="pui-control" id="edit-title" name="title" rows="2" required></textarea></label>
+<label class="pui-field"><span>詳細資訊</span><textarea class="pui-control" id="edit-meta" name="meta" rows="2"></textarea></label>
+<div class="pui-fields"><label class="pui-field"><span>數值</span><input class="pui-control" id="edit-value" name="value"></label>
+<label class="pui-field"><span>狀態</span><select class="pui-control" id="edit-state" name="state"><option value="positive">已取書</option><option value="attention">待取書</option><option value="negative">已逾期</option></select></label></div>
+<div class="pui-actions"><button class="pui-button" type="submit">套用至預覽</button><button class="pui-button pui-button-quiet" type="button" id="cancel-edit">取消</button></div>
+</form></dialog>
+<dialog id="components-dialog" class="pui-dialog" aria-labelledby="components-heading">
+<div class="pui-dialog-head"><h2 id="components-heading" class="pui-title">元件狀態</h2><button class="pui-button pui-button-quiet" type="button" id="close-components">關閉</button></div>
+<div class="pui-detail"><div class="pui-actions"><span class="pui-badge" data-state="positive">已取書</span><span class="pui-badge" data-state="attention">待取書</span><span class="pui-badge" data-state="negative">已逾期</span></div>
+<label class="pui-field"><span>名稱</span><input class="pui-control" id="sample-field" aria-describedby="sample-error"></label>
+<p id="sample-error" class="pui-message" data-state="negative" hidden>請填寫內容</p>
+<div class="pui-actions"><button class="pui-button" type="button" id="check-sample">檢查欄位</button><button class="pui-button pui-button-quiet" type="button" disabled>無法使用</button></div></div>
+</dialog>
+<script type="application/json" id="preview-data">{"records": [{"title": "林以安 · 沿著河，慢慢走", "meta": "12/08 今日 · 0912345678", "value": "NT$360", "state": "attention"}, {"title": "張祐寧 · 把日子摺成一頁", "meta": "12/09 明日 · 0988123456", "value": "NT$380", "state": "attention"}, {"title": "陳瑋庭 · 城市植物散步筆記", "meta": "12/06 · 已完成取書", "value": "NT$420", "state": "positive"}], "states": {"positive": "已取書", "attention": "待取書", "negative": "已逾期"}, "copy": {"preview": "預覽", "components": "元件", "edit": "編輯預覽", "apply": "套用至預覽", "cancel": "取消", "close": "關閉", "back": "清單", "updated": "已更新本頁預覽", "empty": "尚無紀錄", "title": "名稱", "meta": "詳細資訊", "value": "數值", "state": "狀態", "component_title": "元件狀態", "validate": "檢查欄位", "required": "請填寫內容", "disabled": "無法使用"}}</script>
+<script type="module">
+import { animateArrival } from './production.mjs';
+const { records, states, copy } = JSON.parse(document.getElementById('preview-data').textContent);
+const byId = id => document.getElementById(id);
+const rowButtons = [...document.querySelectorAll('[data-record]')];
+const editDialog = byId('edit-dialog');
+const componentDialog = byId('components-dialog');
+let selected = 0;
+let composing = false;
+function renderSelection() {
+  const record = records[selected];
+  rowButtons.forEach((button, index) => {
+    button.setAttribute('aria-pressed', String(index === selected));
+    button.querySelector('strong').textContent = records[index].title;
+    button.querySelector('.pui-meta').textContent = records[index].meta ?? '';
+    button.querySelector('.pui-record-value').textContent = records[index].value ?? '';
+    const badge = button.querySelector('.pui-badge');
+    badge.dataset.state = records[index].state ?? 'attention';
+    badge.textContent = states[badge.dataset.state] ?? badge.dataset.state;
+  });
+  if (!record) return;
+  byId('record-title').textContent = record.title;
+  byId('record-meta').textContent = record.meta ?? '';
+  byId('record-meta').hidden = record.meta === undefined || record.meta === '';
+  byId('record-value').textContent = record.value ?? '';
+  byId('record-value').hidden = record.value === undefined || record.value === '';
+  byId('record-state').dataset.state = record.state ?? 'attention';
+  byId('record-state').textContent = states[byId('record-state').dataset.state] ?? byId('record-state').dataset.state;
+}
+rowButtons.forEach((button, index) => button.addEventListener('click', () => {
+  selected = index;
+  byId('feedback').textContent = '';
+  renderSelection();
+  if (matchMedia('(max-width:45rem)').matches) {
+    byId('record-title').focus({preventScroll:true});
+    byId('record-detail').scrollIntoView({block:'start'});
+  }
+}));
+byId('back-to-records').addEventListener('click', () => {
+  rowButtons[selected].focus({preventScroll:true});
+  byId('record-list').scrollIntoView({block:'start'});
+});
+byId('edit-record').addEventListener('click', () => {
+  const record = records[selected];
+  for (const key of ['title','meta','value']) byId('edit-' + key).value = record[key] ?? '';
+  const state = record.state ?? 'attention';
+  const select = byId('edit-state');
+  if (![...select.options].some(option => option.value === state)) select.add(new Option(state,state));
+  select.value = state;
+  editDialog.showModal();
+  byId('edit-title').focus();
+});
+for (const id of ['close-edit','cancel-edit']) byId(id).addEventListener('click', () => editDialog.close());
+byId('edit').addEventListener('compositionstart', () => { composing = true; });
+byId('edit').addEventListener('compositionend', () => { composing = false; });
+byId('edit').addEventListener('keydown', event => {
+  if (event.key === 'Enter' && (event.isComposing || composing)) event.preventDefault();
+});
+byId('edit').addEventListener('submit', event => {
+  event.preventDefault();
+  if (composing) return;
+  const record = records[selected];
+  for (const key of ['title','meta','value','state']) record[key] = byId('edit-' + key).value;
+  renderSelection();
+  editDialog.close();
+  byId('feedback').textContent = copy.updated;
+  byId('feedback').dataset.state = 'positive';
+  animateArrival(byId('feedback'));
+});
+byId('show-components').addEventListener('click', () => componentDialog.showModal());
+byId('close-components').addEventListener('click', () => componentDialog.close());
+function validateSample() {
+  const invalid = !byId('sample-field').value.trim();
+  byId('sample-field').setAttribute('aria-invalid', String(invalid));
+  byId('sample-error').hidden = !invalid;
+}
+byId('check-sample').addEventListener('click', validateSample);
+byId('sample-field').addEventListener('input', () => {
+  if (byId('sample-field').hasAttribute('aria-invalid')) validateSample();
+});
+renderSelection();
+</script></body></html>

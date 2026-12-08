@@ -1,0 +1,1 @@
+await page.getByRole('button',{name:'返回工具清單',exact:true}).click();await page.locator('summary').filter({hasText:'資料'}).filter({visible:true}).click();const s=await snap('export-options');return {capture:s.capture,aria:s.aria};

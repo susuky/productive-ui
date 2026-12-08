@@ -1,0 +1,1 @@
+await page.setViewportSize({width:1440,height:960});await page.goto('http://127.0.0.1:25106/');await page.waitForTimeout(200);const desktop=await snap('desktop');await page.setViewportSize({width:390,height:844});await page.waitForTimeout(200);const phone=await snap('phone');return {desktop:desktop.capture,phone:phone.capture,aria:phone.aria};

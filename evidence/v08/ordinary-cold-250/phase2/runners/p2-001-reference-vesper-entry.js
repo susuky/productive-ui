@@ -1,0 +1,1 @@
+await page.goto('https://ui.oiloil.org/en/works/vesper/',{waitUntil:'domcontentloaded',timeout:30000}); await page.waitForTimeout(600); const s=await snap('desktop'); return {capture:s.capture,url:s.url,aria:s.aria,controls:s.controls};

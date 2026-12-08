@@ -32,14 +32,20 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 | 產品 | 可以實際操作什麼 | 查看改進過程 |
 |---|---|---|
-| [留白 Frame Studio](https://susuky.github.io/productive-ui/studies/frame-studio/) | 放入自己的作品、選裱框材料、比較價格，保存完整報價。 | [原始需求與首次交付](docs/reviews/v08/novice-builder-201/README.md) · [後續改進](docs/reviews/v08/ordinary-evolution-238/HANDOFF.md) |
-| [慢日 MANRI](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) | 帶著原始參考圖準備詢問，並在攝影師工作區安排後續聯絡。 | [原始需求與兩個視覺方向](docs/reviews/v08/brand-first-40/README.md) · [最新改動](docs/reviews/v08/ordinary-evolution-238/HANDOFF.md) |
+| [留白 Frame Studio](https://susuky.github.io/productive-ui/studies/frame-studio/) | 放入自己的作品、選裱框材料、比較價格，保存完整報價。 | [原始需求與首次交付](docs/reviews/v08/novice-builder-201/README.md) · [後續改進](docs/reviews/v08/ordinary-refinement-246/HANDOFF.md) |
+| [慢日 MANRI](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) | 帶著原始參考圖準備詢問，並在攝影師工作區安排後續聯絡。 | [原始需求與兩個視覺方向](docs/reviews/v08/brand-first-40/README.md) · [最新改動](docs/reviews/v08/ordinary-refinement-246/HANDOFF.md) |
 | [頁邊書店](https://susuky.github.io/productive-ui/studies/plain-brief-bookshop/refinement-18/) | 找一本書、預約到店取書，再接著完成第二筆預約。 | [取書日期、完整資料與手機前後對比](docs/reviews/v08/bookshop-date-233/HANDOFF.md) |
-| [Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | 在對話與完整文件間接續工作，保存或移轉整個工作區。 | [最新操作改善](docs/reviews/v08/ordinary-evolution-238/HANDOFF.md) |
-| [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/) | 使用自己的原稿，選印刷細節，在手機上準備完整生產報價。 | [最新前後對比](docs/reviews/v08/ordinary-evolution-238/HANDOFF.md) |
+| [Stillwork](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) | 在對話與完整文件間接續工作，保存或移轉整個工作區。 | [最新操作改善](docs/reviews/v08/ordinary-refinement-246/HANDOFF.md) |
+| [Morrow Press](https://susuky.github.io/productive-ui/studies/morrow-press/) | 使用自己的原稿，選印刷細節，在手機上準備完整生產報價。 | [最新前後對比](docs/reviews/v08/ordinary-refinement-246/HANDOFF.md) |
 | [借物所](https://susuky.github.io/productive-ui/studies/borrowed-workshop/candidate-v2/) | 借還社區工具、直接更正借用人與預約，接續草稿並完整還原。 | [普通需求與封存評估](docs/reviews/v08/sole-skill-cold-240/PRODUCT-SCORE.md) · [原生前後對比](https://susuky.github.io/productive-ui/reviews/v08/borrowed-evolution-243/) |
 
+[最新原生前後對比](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-246/)：五個作品的 18 組桌面與手機畫面，含文件大綱、書籍詳情、攝影詢問與製作工作區；refinement246 的 37 組實測已完成，前輪封存評分仍標示其確切受評版本。
+
 [完整作品集](https://susuky.github.io/productive-ui/work/)另有影展、志工排班、專案發布工具、圖片編輯器與日用產品改造。
+
+[生成預覽的8組原生比較](https://susuky.github.io/productive-ui/reviews/v08/material-refinement-249/)：使用原有三筆完整資料，在320px首屏由一筆提升為三筆，並可實際選取與編輯。
+
+最新整合讓 MANRI 的家庭照片保留臉部、下一位客戶從乾淨草稿開始；Stillwork 的原圖關閉控制與 Morrow 的數量比較更清楚好用。[五組254原生比較](https://susuky.github.io/productive-ui/reviews/v08/ordinary-polish-254/)。借物所256保留取消預約前後的完整內容與更正姓名，69項業務資料比對通過，[另附三組原生比較](https://susuky.github.io/productive-ui/reviews/v08/borrowed-refinement-256/)。Atlas257 的獨立副本移除重複入口，釋出56px垂直空間；91筆紀錄與3個原始附件跨冷啟動、離線、還原及下一次編輯保留。[完整來源與實際操作](docs/reviews/v08/actual-refinement-257/HANDOFF.md)。
 
 ## 從實際使用中自主改進
 
@@ -51,13 +57,33 @@ Agent 承擔視覺選擇與完整使用流程：
 4. **親自使用成品。** 操作桌面、手機、長內容、放大文字與被中斷的工作。
 5. **改善最費力的時刻。** 找出反覆設定、遺失上下文或多餘步驟，完成最有價值的改動，再重播相鄰操作。
 
-Training Atlas241 讓正在記錄的組數與完整計畫各自清楚，桌面工作區從 768 px 擴為 1,101 px，新增、修正、還原與下一次保存保留原有 91 筆紀錄及三張原圖。Kanso239 讓同一桌面看到九筆完整筆記，原版為五筆；搜尋可直接開啟指定筆記。[Atlas 實際交付](docs/reviews/v08/atlas-refinement-241/RESULTS.md) · [Kanso 實際交付與原生操作](docs/reviews/v08/actual-refinement-239/RESULTS.md) · [目前前後對比](https://susuky.github.io/productive-ui/cases/)。
+Productive UI 的獨立 Atlas248 副本將390 ×667手機的第一個重量欄位從 y348.77 提前到 y292.95，完成操作回到既有命令列；Kanso255 的首段正文從 y232.72 提前到 y179.39。兩者使用完整原生資料進行前後比較。[Atlas 候選與原始結果](docs/reviews/v08/actual-refinement-248/HANDOFF.md) · [Kanso 獨立整合與完整重播](docs/reviews/v08/actual-integration-255/README.md) · [503組原生前後對比](https://susuky.github.io/productive-ui/cases/)。
 
 Skill 依需求載入視覺方向、字體、色彩、版面、互動、動態、可及性、設計系統、平台、圖表、圖解、前端工程與持續改進章節。[閱讀正式 Skill](skills/productive-ui/SKILL.md)。
 
 ## 獨立審查
 
 全新 context 的 reviewer 先操作產品並封存判斷，再閱讀 Skill 與官方替代方案。每份結果都標明確切受評版本、完整原始作品、觀察到的問題與後續修正。
+
+| 確切受評版本 | 分數 | 願意日用 | 世界級判定 |
+|---|---:|---|---|
+| Training Atlas248 · cold252 | 81/100 | No | No |
+| Kanso248 · cold252 | 93/100 | Yes | Yes |
+| Stillwork246 · cold250 | 89/100 | Yes | No |
+| 頁邊246 · cold250 | 94/100 | Yes | No |
+| MANRI246 · cold250 | 88/100 | Yes | No |
+| Morrow246 · cold250 | 94/100 | Yes | No |
+| Frame246 · cold250 | 95/100 | Yes | No |
+| 借物所243 · cold250 | 84/100 | No | No |
+
+[六產品 cold250](docs/reviews/v08/ordinary-cold-250/product-verdict-sealed.md) · [Atlas 與 Kanso cold252](docs/reviews/v08/actual-cold-252/VERDICT.md)
+
+Cold252 原先將兩次中途重整的觀察歸因於完成儲存。後續257的九次基準重播均保留備註，其中兩次在視窗關閉後立即重整；原觀察中的背景狀態可與仍顯示 Saving 的備註視窗同時存在。原始分數保留在封存報告。[儲存時序與判讀修正](docs/reviews/v08/actual-refinement-257/SAVE-REVIEW-QUALIFICATION.md)。Kanso248 完成原文、草稿、原始附件、離線與全新還原後的下一次編輯。Cold250 在借物所243 發現已歸還借用資料遺失；後續253修正另附原生重播，保留原評分。
+
+Cold250 從普通課程報名 brief，只使用這個設計 Skill，完成兩種構圖、可用報名台與自主改進。成品93/100、日常使用通過；視覺25/30低於事前世界級門檻27/30。評審採用為主要 Skill；全面唯一採用與新手世界級判定未通過。[完整 Skill 採用判斷與九套官方比較](docs/reviews/v08/ordinary-cold-250/phase2-skill-verdict-sealed.md)。
+
+<details>
+<summary>較早 cold242／244 與採用判斷</summary>
 
 | 確切受評版本 | 分數 | 願意日用 | 世界級判定 |
 |---|---:|---|---|
@@ -72,6 +98,8 @@ Skill 依需求載入視覺方向、字體、色彩、版面、互動、動態�
 [五產品 cold242](docs/reviews/v08/ordinary-cold-242/product-review-sealed.md) · [Atlas 與 Kanso cold244](docs/reviews/v08/actual-cold-244/03-sealed-final-review.md) · [每份歷史判決](docs/reviews/v08/README.md)。
 
 Cold242 親自操作五個產品，並製作及改進取書工作台後，願意把 Productive UI 作為唯一日常 UIUX Skill；其獨立 [Skill 評估](docs/reviews/v08/ordinary-cold-242/skill-review-sealed.md) 為 85.75/100。從普通需求實作借物工具的 [cold240](docs/reviews/v08/sole-skill-cold-240/ADOPTION.md) 願意採用為主要 Skill，並保留四個專項套件。兩份報告都保留實際執行、官方來源比較與各自的採用理由。較早的 [cold211 唯一 Skill 判決](docs/reviews/v08/ordinary-cold-211/phase2-report.md) 仍對應其當時受評版本。
+
+</details>
 
 [完整審查紀錄](docs/reviews/v08/README.md) · [比較方法](https://susuky.github.io/productive-ui/compare/) · [原始 benchmark](https://susuky.github.io/productive-ui/arena/) · [前後對比目錄](https://susuky.github.io/productive-ui/cases/)。
 

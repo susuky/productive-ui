@@ -1,0 +1,1 @@
+await page.setViewportSize({width:390,height:844});await page.reload({waitUntil:'domcontentloaded'});const saved=await snap('phone-reopened');await page.getByRole('button',{name:'View full artwork',exact:true}).click();const original=await snap('original');return {saved:{capture:saved.capture,aria:saved.aria},original:{capture:original.capture,aria:original.aria}};

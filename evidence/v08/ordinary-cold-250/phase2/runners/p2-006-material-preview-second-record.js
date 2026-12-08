@@ -1,0 +1,1 @@
+await page.getByRole('button',{name:'清單',exact:true}).click();await page.getByRole('button',{name:'底片攝影散步 2027-01-23 09:00–11:30 · 榕樹社區門口集合 6 個名額 開放報名',exact:true}).click();await page.getByRole('button',{name:'編輯預覽',exact:true}).click();const s=await snap('edit');return {capture:s.capture,aria:s.aria,controls:s.controls};

@@ -1,0 +1,1 @@
+await page.getByRole('button',{name:'逛書',exact:true}).click();await page.getByRole('button',{name:'預留《沿著河流散步》',exact:true}).click();await page.getByRole('button',{name:'預留《小屋裡的四季》',exact:true}).click();await page.getByRole('button',{name:'待預留，2 本',exact:true}).click();await page.waitForTimeout(250);const s=await snap('checkout');return {capture:s.capture,aria:s.aria};

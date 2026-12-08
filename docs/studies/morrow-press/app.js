@@ -93,7 +93,20 @@ function wire(){
  $('#job-form').addEventListener('input',e=>{if(e.target.matches('input,select,textarea')){$('#ink2').setCustomValidity('');draft(readFields());}});
  $('#job-form').addEventListener('submit',save);
  $('#discard').onclick=()=>{const next=clone(state);delete next.drafts[selected];if(persist(next)){state=next;render();$('#quantity').focus();}else renderSummary();};
- $('#compare').onclick=compareQuantities;
+   $('#compare').onclick=compareQuantities;
+  $('.breakdown').addEventListener('toggle',event=>{
+    if(!event.currentTarget.open)return;
+    requestAnimationFrame(()=>{
+      const detail=$('.breakdown'),form=$('#job-form'),quote=$('.quote');
+      const box=detail.getBoundingClientRect(),bar=quote.getBoundingClientRect();
+      const bottom=Math.min(innerHeight,bar.top>0&&bar.top<innerHeight?bar.top:innerHeight);
+      const overflow=box.bottom-bottom+16;
+      if(overflow>0){
+        if(getComputedStyle(form).overflowY==='auto')form.scrollTop+=overflow;
+        else window.scrollBy({top:overflow,behavior:'instant'});
+      }
+    });
+  });
  $('#save-message').onclick=()=>hasArtwork(current().art)?reviewChanges():details();
  $('#compare-options').onclick=e=>{const option=e.target.closest('[data-quantity]');if(!option)return;const j=readFields();j.quantity=Number(option.dataset.quantity);draft(j);renderForm();$('#compare-dialog').close();$('#compare').focus({preventScroll:true});};
  $('#edit-details').onclick=details;

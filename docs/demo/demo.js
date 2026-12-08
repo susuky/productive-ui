@@ -166,7 +166,9 @@ function activityLabel(at,now=Date.now()) {
   return new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',...(date.getFullYear()!==new Date(now).getFullYear()?{year:'numeric'}:{})}).format(date);
 }
 function activityTime(kind,id) {
-  const at=latestActivity(kind,id);
+  return activityTimestamp(latestActivity(kind,id));
+}
+function activityTimestamp(at) {
   if(!at)return '';
   const absolute=new Intl.DateTimeFormat(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(at));
   return '<time data-activity-time datetime="'+esc(at)+'" title="'+esc(absolute)+'">'+esc(activityLabel(at))+'</time>';
@@ -336,9 +338,11 @@ function thread() {
   if(!t)return '<div class="empty"><strong>No conversation selected</strong></div>';
   const status=t.status==='waiting'?'Waiting':t.status==='archived'?'Archived':'Open';
   const linked=state.notes.filter(n=>n.conversationId===t.id);
+  const replyEvents=state.activity.filter(item=>item.kind==='reply'&&item.recordId===t.id);
+  const replyTime=i=>activityTimestamp(replyEvents[i-(t.replies.length-replyEvents.length)]?.at);
   const documentAction=linked.length?'<button class="btn link-document" type="button" data-open-linked-note="'+linked[0].id+'" aria-label="Open document: '+esc(linked[0].title||'Untitled')+'" title="'+esc(linked[0].title||'Untitled')+'">'+icon('note')+'<span class="document-action-label">Open document</span></button>':(state.notes.length?'<button class="btn link-document" id="link-existing-note" type="button" aria-label="Link document" title="Link document">'+icon('note')+'<span class="document-action-label">Link document</span></button>':'');
   const reply=t.status==='archived'?'':'<form class="reply-box" id="reply-form"><label class="reply-label" for="reply-text">Reply to '+esc(t.name.split(' ')[0])+'</label><textarea id="reply-text" placeholder="Write a reply…">'+esc(t.draft)+'</textarea><div class="reply-bottom"><span class="shortcut">Ctrl / ⌘ + Enter</span><button type="submit" class="btn primary"'+(!t.draft.trim()?' disabled':'')+' id="send-reply">Save reply '+icon('send')+'</button></div></form>';
-  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to conversations">'+icon('arrow')+'</button>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>') +documentAction+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">'+icon('more')+'</summary><div><button class="linked-document" id="new-linked-note" type="button">New document</button>'+linkedDocumentActions(t.id)+(linked.length?'<button id="link-existing-note" type="button">Link another document</button>':'')+'<button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="conversation-contact"><strong>'+esc(t.name)+'</strong>'+(t.email?'<a href="mailto:'+esc(t.email)+'">'+esc(t.email)+'</a>':'')+'</div><div class="thread-meta"><span class="tag '+t.status+'">'+status+'</span><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<article class="sent-message reply-entry" aria-label="Reply '+(i+1)+'"><button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'" title="Download reply '+(i+1)+'">'+icon('download')+'</button><p>'+esc(r)+'</p></article>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
+  return '<header class="thread-top"><button class="btn mobile-back" id="back-inbox" aria-label="Back to conversations">'+icon('arrow')+'</button>'+(t.status==='archived'?'':'<button class="btn reply-jump" id="jump-reply" type="button">Reply</button>') +documentAction+'<details class="thread-actions"><summary aria-label="Conversation actions" title="Conversation actions">'+icon('more')+'</summary><div><button class="linked-document" id="new-linked-note" type="button">New document</button>'+linkedDocumentActions(t.id)+(linked.length?'<button id="link-existing-note" type="button">Link another document</button>':'')+'<button id="edit-conversation" type="button">Edit conversation</button><button id="archive-ticket" type="button">'+(t.status==='archived'?'Restore conversation':'Archive conversation')+'</button></div></details></header><div class="thread-content"><h2>'+esc(t.subject)+'</h2><div class="conversation-contact"><strong>'+esc(t.name)+'</strong>'+(t.email?'<a href="mailto:'+esc(t.email)+'">'+esc(t.email)+'</a>':'')+'</div><div class="thread-meta"><span class="tag '+t.status+'">'+status+'</span><span>#'+t.id+'</span>'+activityTime('conversation',t.id)+'</div><div class="message original-message">'+esc(t.body)+'</div>'+t.replies.map((r,i)=>'<article class="sent-message reply-entry" aria-label="Reply '+(i+1)+'"><span class="reply-heading">'+replyTime(i)+'<button class="btn reply-download" type="button" data-download-reply="'+i+'" aria-label="Download reply '+(i+1)+'" title="Download reply '+(i+1)+'">'+icon('download')+'</button></span><p>'+esc(r)+'</p></article>').join('')+(mode==='after'?reply:'')+'</div>'+(mode==='before'?reply:'');
 }
 function bindTicketList() {
   $$('[data-ticket]').forEach(b=>b.addEventListener('click',()=>{selectedTicket=Number(b.dataset.ticket);detailOpen=true;render();if(matchMedia('(max-width:760px)').matches)$('#back-inbox')?.focus();else $('[data-ticket="'+selectedTicket+'"]')?.focus({preventScroll:true});}));
@@ -442,10 +446,10 @@ function renderMarkdown(body) {
   const flushParagraph=()=>{if(paragraph.length)output.push('<p data-preview-offset="'+paragraphOffset+'">'+paragraph.splice(0).map(inline).join('<br>')+'</p>');};
   const flushList=()=>{if(items.length)output.push('<ul data-preview-offset="'+listOffset+'">'+items.splice(0).map(line=>'<li>'+inline(line)+'</li>').join('')+'</ul>');};
   for(const raw of body.split('\n')) {
-    const line=raw.replace(/\r$/,''), heading=/^(#{1,3}) (.*)$/.exec(line);
+    const line=raw.replace(/\r$/,''), heading=/^(#{1,6}) (.*)$/.exec(line);
     if(heading){
       flushParagraph();flushList();
-      const level=heading[1].length===3?'h3':'h2';
+      const level='h'+heading[1].length;
       output.push('<'+level+' tabindex="-1" data-preview-offset="'+offset+'">'+inline(heading[2])+'</'+level+'>');
     } else if(/^- /.test(line)) {
       flushParagraph();if(!items.length)listOffset=offset;items.push(line.slice(2));
@@ -546,7 +550,8 @@ function placeDocumentMeta(){
   if(compact){
     $('.workspace-heading').prepend(back);
     tools.append(undo,redo);
-    menu.prepend(create,outline,tools);
+    menu.prepend(create,tools);
+    actions.insertBefore(outline,preview);
   }else{
     tools.prepend(back);
     tools.append(undo,redo,outline);
@@ -555,7 +560,7 @@ function placeDocumentMeta(){
 }
 function syncDocumentOutline(){
   const selected=$('[data-note="'+selectedNote+'"]');
-  const show=(mode==='before'||/^#{1,3} /m.test(noteById()?.body||''))&&(!notesQuery.trim()||!!(selected&&!selected.hidden));
+  const show=(mode==='before'||/^#{1,6} /m.test(noteById()?.body||''))&&(!notesQuery.trim()||!!(selected&&!selected.hidden));
   $('.editor-workspace')?.classList.toggle('without-outline',!show);
   const outline=$('.outline'),menu=$('.outline-menu');
   if(outline)outline.hidden=!show;
@@ -579,8 +584,9 @@ const wordSegmenter=new Intl.Segmenter(undefined,{granularity:'word'});
 function words(s){let count=0;for(const part of wordSegmenter.segment(s))if(part.isWordLike)count++;return count;}
 function outline(body) {
   let offset=0;const headings=[];
-  body.split('\n').forEach(line=>{if(/^#{1,3} /.test(line))headings.push({offset,title:line.replace(/^#+ /,''),deep:line.startsWith('###')});offset+=line.length+1;});
-  return headings.length?headings.map(h=>'<button data-offset="'+h.offset+'"'+(h.deep?' class="outline-h3"':'')+'>'+esc(h.title)+'</button>').join(''):'<span style="font-size:11px;color:#95a0af">Add a # heading</span>';
+  body.split('\n').forEach(line=>{const match=/^(#{1,6}) (.*)$/.exec(line);if(match)headings.push({offset,title:match[2],level:match[1].length});offset+=line.length+1;});
+  const base=Math.min(...headings.map(h=>h.level));
+  return headings.length?headings.map(h=>'<button data-offset="'+h.offset+'" data-heading-level="'+h.level+'" class="outline-h'+h.level+'" style="--outline-depth:'+(h.level-base)+'">'+esc(h.title)+'</button>').join(''):'<span style="font-size:11px;color:#95a0af">Add a # heading</span>';
 }
 let editGroup=null,preparedEdit=null;
 function editSnapshot(n,field=document.activeElement){

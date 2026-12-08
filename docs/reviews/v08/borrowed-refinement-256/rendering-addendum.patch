@@ -1,0 +1,12 @@
+--- a/docs/studies/borrowed-workshop/candidate-v2/app.js
++++ b/docs/studies/borrowed-workshop/candidate-v2/app.js
+@@ -24,7 +24,8 @@
+ function historyItem(h,i){
+  if(!h.loan&&!h.reservation)return '<li>'+esc(h.action)+' · '+esc(h.person)+'<small>'+dateLabel(h.at)+(h.note?'　'+esc(h.note):'')+'</small></li>';
+  const facts=h.loan?loanFacts(h.loan):reservationFacts(h.reservation),previous=h.previousLoan?loanFacts(h.previousLoan):h.previousReservation?reservationFacts(h.previousReservation):'';
+- return '<li><details class="history-entry"'+(i===0?' open':'')+'><summary><strong>'+esc(h.action)+' · '+esc(h.person)+'</strong><time datetime="'+esc(h.at)+'">'+dateLabel(h.at)+'</time></summary>'+facts+(h.action==='歸還'?'<div class="return-check"><p><strong>歸還檢查</strong><span>'+esc(h.location)+'</span></p><p class="history-note">'+esc(h.note)+'</p></div>':'')+(previous?'<details class="previous-loan"><summary>更正前</summary>'+previous+'</details>':'')+'</details></li>'
++ const currentRecord=h.loan||h.reservation,previousRecord=h.previousLoan||h.previousReservation,previousLabel='更正前'+(previousRecord?.person&&previousRecord.person!==currentRecord.person?' · '+esc(previousRecord.person):'');
++ return '<li><details class="history-entry"'+(i===0?' open':'')+'><summary><strong>'+esc(h.action)+' · '+esc(h.person)+'</strong><time datetime="'+esc(h.at)+'">'+dateLabel(h.at)+'</time></summary>'+facts+(h.action==='歸還'?'<div class="return-check"><p><strong>歸還檢查</strong><span>'+esc(h.location)+'</span></p><p class="history-note">'+esc(h.note)+'</p></div>':'')+(previous?'<details class="previous-loan"><summary>'+previousLabel+'</summary>'+previous+'</details>':'')+'</details></li>'
+ }
+ function snapshotLoan(t){if(!t.loan.id)t.loan.id=t.id+'-L'+Date.now();return clone(t.loan)}
+ function detail(t){

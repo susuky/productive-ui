@@ -8,6 +8,240 @@ export const cases = [
     "afterCommit": "Actual153 frontend plus configured-unit correction; deployed 2026-12-07T06:17:38.044240+00:00",
     "views": [
       {
+        "id": "atlas-refinement257-today-desktop",
+        "label": "Today · desktop ·257",
+        "width": 1440,
+        "height": 900,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "description": "Same complete91-record workspace and three original files, Today view and viewport.",
+        "note": "Original unedited native screenshots; final candidate includes its restored original static assets.",
+        "beforeRevision": "Frozen baseline · index-DLy0f7or.js",
+        "afterRevision": "Independent candidate257 · index-Be-AZvBL.js",
+        "before": "products/training-atlas/v08/iteration-257/before-today-desktop.png",
+        "beforeDimensions": {
+          "width": 1440,
+          "height": 900
+        },
+        "originalBefore": "evidence/v08/actual-refinement-257/baseline-matched-today-1440.png",
+        "after": "products/training-atlas/v08/iteration-257/after-today-desktop.png",
+        "afterDimensions": {
+          "width": 1440,
+          "height": 900
+        },
+        "originalAfter": "evidence/v08/actual-refinement-257/candidate-release-today-1440.png"
+      },
+      {
+        "id": "atlas-refinement257-today-phone",
+        "label": "Today · phone ·257",
+        "width": 390,
+        "height": 844,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "description": "Same complete91-record workspace and three original files, Today view and viewport.",
+        "note": "Original unedited native screenshots; final candidate includes its restored original static assets.",
+        "beforeRevision": "Frozen baseline · index-DLy0f7or.js",
+        "afterRevision": "Independent candidate257 · index-Be-AZvBL.js",
+        "before": "products/training-atlas/v08/iteration-257/before-today-phone.png",
+        "beforeDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "originalBefore": "evidence/v08/actual-refinement-257/baseline-matched-today-390.png",
+        "after": "products/training-atlas/v08/iteration-257/after-today-phone.png",
+        "afterDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "originalAfter": "evidence/v08/actual-refinement-257/candidate-release-today-390.png"
+      },
+      {
+        "id": "atlas-refinement257-today-narrow",
+        "label": "Today · narrow ·257",
+        "width": 320,
+        "height": 740,
+        "viewport": {
+          "width": 320,
+          "height": 740
+        },
+        "description": "Same complete91-record workspace and three original files, Today view and viewport.",
+        "note": "Original unedited native screenshots; final candidate includes its restored original static assets.",
+        "beforeRevision": "Frozen baseline · index-DLy0f7or.js",
+        "afterRevision": "Independent candidate257 · index-Be-AZvBL.js",
+        "before": "products/training-atlas/v08/iteration-257/before-today-narrow.png",
+        "beforeDimensions": {
+          "width": 320,
+          "height": 740
+        },
+        "originalBefore": "evidence/v08/actual-refinement-257/baseline-matched-today-320.png",
+        "after": "products/training-atlas/v08/iteration-257/after-today-narrow.png",
+        "afterDimensions": {
+          "width": 320,
+          "height": 740
+        },
+        "originalAfter": "evidence/v08/actual-refinement-257/candidate-release-today-320.png"
+      },
+      {
+        "id": "atlas-refinement248-desktop",
+        "label": "Workout · desktop · 248",
+        "width": 1440,
+        "height": 960,
+        "viewport": {
+          "width": 1440,
+          "height": 960
+        },
+        "description": "Same complete native input, target content and viewport.",
+        "note": "Original native screenshots at the stated viewport.",
+        "beforeRevision": "Frozen baseline · index-BgJ-ZmRi.js",
+        "afterRevision": "Independent candidate248 · index-DLy0f7or.js",
+        "beforeDimensions": {
+          "width": 1440,
+          "height": 960
+        },
+        "before": "products/training-atlas/v08/iteration-248/before-desktop.png",
+        "originalBefore": "evidence/v08/actual-refinement-248/atlas-before-1/screens/editor-1440x960.png",
+        "afterDimensions": {
+          "width": 1440,
+          "height": 960
+        },
+        "after": "products/training-atlas/v08/iteration-248/after-desktop.png",
+        "originalAfter": "evidence/v08/actual-refinement-248/atlas-candidate-2/screens/editor-1440x960.png"
+      },
+      {
+        "id": "atlas-refinement248-phone",
+        "label": "Workout · phone · 248",
+        "width": 390,
+        "height": 844,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "description": "Same complete native input, target content and viewport.",
+        "note": "Original native screenshots at the stated viewport.",
+        "beforeRevision": "Frozen baseline · index-BgJ-ZmRi.js",
+        "afterRevision": "Independent candidate248 · index-DLy0f7or.js",
+        "beforeDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "before": "products/training-atlas/v08/iteration-248/before-phone.png",
+        "originalBefore": "evidence/v08/actual-refinement-248/atlas-before-1/screens/editor-390x844.png",
+        "afterDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "after": "products/training-atlas/v08/iteration-248/after-phone.png",
+        "originalAfter": "evidence/v08/actual-refinement-248/atlas-candidate-2/screens/editor-390x844.png"
+      },
+      {
+        "id": "atlas-refinement248-short-phone",
+        "label": "Workout · compact phone · 248",
+        "width": 390,
+        "height": 667,
+        "viewport": {
+          "width": 390,
+          "height": 667
+        },
+        "description": "Same complete native input, target content and viewport.",
+        "note": "Original native screenshots at the stated viewport.",
+        "beforeRevision": "Frozen baseline · index-BgJ-ZmRi.js",
+        "afterRevision": "Independent candidate248 · index-DLy0f7or.js",
+        "beforeDimensions": {
+          "width": 390,
+          "height": 667
+        },
+        "before": "products/training-atlas/v08/iteration-248/before-short-phone.png",
+        "originalBefore": "evidence/v08/actual-refinement-248/atlas-before-1/screens/editor-390x667.png",
+        "afterDimensions": {
+          "width": 390,
+          "height": 667
+        },
+        "after": "products/training-atlas/v08/iteration-248/after-short-phone.png",
+        "originalAfter": "evidence/v08/actual-refinement-248/atlas-candidate-2/screens/editor-390x667.png"
+      },
+      {
+        "id": "atlas-refinement248-narrow",
+        "label": "Workout · narrow phone · 248",
+        "width": 320,
+        "height": 568,
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "description": "Same complete native input, target content and viewport.",
+        "note": "Original native screenshots at the stated viewport.",
+        "beforeRevision": "Frozen baseline · index-BgJ-ZmRi.js",
+        "afterRevision": "Independent candidate248 · index-DLy0f7or.js",
+        "beforeDimensions": {
+          "width": 320,
+          "height": 568
+        },
+        "before": "products/training-atlas/v08/iteration-248/before-narrow.png",
+        "originalBefore": "evidence/v08/actual-refinement-248/atlas-before-1/screens/editor-320x568.png",
+        "afterDimensions": {
+          "width": 320,
+          "height": 568
+        },
+        "after": "products/training-atlas/v08/iteration-248/after-narrow.png",
+        "originalAfter": "evidence/v08/actual-refinement-248/atlas-candidate-2/screens/editor-320x568.png"
+      },
+      {
+        "id": "atlas-refinement248-analysis-desktop",
+        "label": "Analysis · desktop · 248",
+        "width": 1440,
+        "height": 960,
+        "viewport": {
+          "width": 1440,
+          "height": 960
+        },
+        "description": "Same complete native input, target content and viewport.",
+        "note": "Original native screenshots at the stated viewport.",
+        "beforeRevision": "Frozen baseline · index-BgJ-ZmRi.js",
+        "afterRevision": "Independent candidate248 · index-DLy0f7or.js",
+        "beforeDimensions": {
+          "width": 1440,
+          "height": 960
+        },
+        "before": "products/training-atlas/v08/iteration-248/before-analysis-desktop.png",
+        "originalBefore": "evidence/v08/actual-refinement-248/atlas-before-1/screens/analysis-initial-desktop.png",
+        "afterDimensions": {
+          "width": 1440,
+          "height": 960
+        },
+        "after": "products/training-atlas/v08/iteration-248/after-analysis-desktop.png",
+        "originalAfter": "evidence/v08/actual-refinement-248/atlas-candidate-2/screens/analysis-initial-desktop.png"
+      },
+      {
+        "id": "atlas-refinement248-analysis-phone",
+        "label": "Analysis · phone · 248",
+        "width": 390,
+        "height": 667,
+        "viewport": {
+          "width": 390,
+          "height": 667
+        },
+        "description": "Same complete native input, target content and viewport.",
+        "note": "Original native screenshots at the stated viewport.",
+        "beforeRevision": "Frozen baseline · index-BgJ-ZmRi.js",
+        "afterRevision": "Independent candidate248 · index-DLy0f7or.js",
+        "beforeDimensions": {
+          "width": 390,
+          "height": 667
+        },
+        "before": "products/training-atlas/v08/iteration-248/before-analysis-phone.png",
+        "originalBefore": "evidence/v08/actual-refinement-248/atlas-before-1/screens/analysis-initial-phone.png",
+        "afterDimensions": {
+          "width": 390,
+          "height": 667
+        },
+        "after": "products/training-atlas/v08/iteration-248/after-analysis-phone.png",
+        "originalAfter": "evidence/v08/actual-refinement-248/atlas-candidate-2/screens/analysis-initial-phone.png"
+      },
+      {
         "id": "atlas-refinement241-desktop",
         "label": "Workout · desktop · 241",
         "width": 1440,
@@ -3299,55 +3533,56 @@ export const cases = [
       "phone": "atlas-evolution185-390x844-normal"
     },
     "currentPublication": {
-      "release": "atlas-refinement-241",
-      "report": "products/training-atlas/v08/iteration-241/README.md",
-      "beforeCommit": "Deployed 239 · index-BqW5QURW.js",
-      "afterCommit": "Deployed 241 · index-BgJ-ZmRi.js · 2026-12-08T03:13:39.394083+00:00",
+      "release": "independent-refinement-257",
+      "report": "products/training-atlas/v08/iteration-257/README.md",
+      "beforeCommit": "Frozen baseline · index-DLy0f7or.js",
+      "afterCommit": "Independent candidate257 · index-Be-AZvBL.js",
       "viewIds": [
-        "atlas-refinement241-desktop",
-        "atlas-refinement241-phone",
-        "atlas-refinement241-narrow",
-        "atlas-refinement241-today-desktop",
-        "atlas-refinement241-today-phone"
+        "atlas-refinement257-today-desktop",
+        "atlas-refinement257-today-phone",
+        "atlas-refinement257-today-narrow"
       ],
       "defaultViews": {
-        "desktop": "atlas-refinement241-desktop",
-        "phone": "atlas-refinement241-phone"
+        "desktop": "atlas-refinement257-today-desktop",
+        "phone": "atlas-refinement257-today-phone"
       },
-      "task": "Continue a workout, log a set and read the planned prescription.",
-      "capture": "Same 91-record native workspace and three original images. Desktop viewport: 1440 × 900. Phone viewports: 390 × 800 and 320 × 800. Full-page heights remain visible in each image label.",
+      "task": "Continue the active workout and review today’s records and exercise progress.",
+      "capture": "Same complete91-record/three-original workspace, Today view and1440 ×900,390 ×844,320 ×740 native viewports.",
       "changes": [
-        "Align Today and the workout editor on one wider work surface.",
-        "Label recorded sets separately from the complete linked plan.",
-        "Show Log on the current set, Saved or Save changes for the session, and Finish workout for ending it."
+        "Remove the duplicate full-row empty-log action while retaining the existing title controls and recorded entries.",
+        "Restore the original icon, manifest and reminder worker in the independent package."
       ],
       "checks": [
-        "The desktop editor grows from 768 px to 1101 px; the same content is 66.98 px shorter.",
-        "All original 91 records and three originals survive native import/export. Two newly logged sets produce 93 records.",
-        "A fresh native restore retains all 93 records and originals; the next edit changes only the selected set.",
-        "390/320 px and both forms of 200% text are recorded with the original measurements and responsive-chart qualification.",
-        "The tested frontend is served by the existing actual application process."
+        "Today’s log changes from108px to52px at all three widths; phone Exercise progress moves56px earlier.",
+        "Existing Add entry, Journal, Food, Check-in and Grip controls remain operable.",
+        "Online/offline acknowledged Save, full cold restart, unfinished draft, native export/restore, next edits, cancel and Undo retain complete records.",
+        "The final native archive contains91 original record IDs and three original1200 ×800 files; all five session-note prefixes remain.",
+        "Save logic is unchanged. Nine baseline attempts retain notes; the separate qualification corrects the earlier background-status interpretation."
       ],
-      "kept": "Complete native records, planned values, draft plans, original media and every existing data-saving operation.",
-      "iteration": "A wider daily workout surface with distinct recorded, planned and saved states.",
-      "method": "Normal UI import, real set entry, Save/reload, original-file download, complete native export and fresh restore. Before and after use the same source fixture and viewports.",
-      "review": "Independent scores remain attached to their exact operated versions; this release includes its own native results and delivery receipt.",
+      "kept": "Complete original records, images, notes, unfinished work and their existing native ownership.",
+      "iteration": "Native first-frame refinement followed by complete working continuity.",
+      "method": "Native UI input, private independent backend, full browser/server close and reopen, offline operation and native restoration.",
+      "review": "Implementation evidence; a new independent reviewer operates this frozen candidate.",
       "evidence": [
         {
-          "label": "241 implementation and complete native results",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-refinement-241/RESULTS.md"
+          "label": "Complete handoff",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-257/HANDOFF.md"
         },
         {
-          "label": "Exact delivered frontend source change",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-refinement-241/atlas-actual-source.patch"
+          "label": "Save-state qualification",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-257/SAVE-REVIEW-QUALIFICATION.md"
         },
         {
-          "label": "Actual frontend delivery receipt",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-refinement-241/atlas-deployment/deployment.json"
+          "label": "Source patch",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-257/atlas-today-257.patch"
         },
         {
-          "label": "Original and final native observations",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-refinement-241/RESULTS.json"
+          "label": "Native final inventory",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-257/native-final-inventory.json"
+        },
+        {
+          "label": "Independent source and build",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-257/SOURCE-BUILD-LINKAGE.md"
         }
       ]
     }
@@ -3360,6 +3595,136 @@ export const cases = [
     "beforeCommit": "Actual integrated140; complete original18-note workload",
     "afterCommit": "Actual integrated155 with preserved concurrent mobile CSS; deployed 2026-12-07T05:34:51.233094+00:00",
     "views": [
+      {
+        "id": "kanso-refinement255-desktop",
+        "label": "Document · desktop · 255",
+        "width": 1440,
+        "height": 960,
+        "viewport": {
+          "width": 1440,
+          "height": 960
+        },
+        "description": "Same complete native input, target content and viewport.",
+        "note": "Original native screenshots at the stated viewport.",
+        "beforeRevision": "Frozen baseline · index-DLbdE0LB.js",
+        "afterRevision": "Independent candidate255 · index-CYiIvvnt.js",
+        "beforeDimensions": {
+          "width": 1440,
+          "height": 960
+        },
+        "before": "products/kanso/v08/iteration-255/before-desktop.png",
+        "originalBefore": "evidence/v08/actual-integration-255/kanso-before-1/editor-1440x960.png",
+        "afterDimensions": {
+          "width": 1440,
+          "height": 960
+        },
+        "after": "products/kanso/v08/iteration-255/after-desktop.png",
+        "originalAfter": "evidence/v08/actual-integration-255/kanso-candidate-1/editor-1440x960.png"
+      },
+      {
+        "id": "kanso-refinement255-phone",
+        "label": "Document · phone · 255",
+        "width": 390,
+        "height": 844,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "description": "Same complete native input, target content and viewport.",
+        "note": "Original native screenshots at the stated viewport.",
+        "beforeRevision": "Frozen baseline · index-DLbdE0LB.js",
+        "afterRevision": "Independent candidate255 · index-CYiIvvnt.js",
+        "beforeDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "before": "products/kanso/v08/iteration-255/before-phone.png",
+        "originalBefore": "evidence/v08/actual-integration-255/kanso-before-1/editor-390x844.png",
+        "afterDimensions": {
+          "width": 390,
+          "height": 844
+        },
+        "after": "products/kanso/v08/iteration-255/after-phone.png",
+        "originalAfter": "evidence/v08/actual-integration-255/kanso-candidate-1/editor-390x844.png"
+      },
+      {
+        "id": "kanso-refinement255-short-phone",
+        "label": "Document · compact phone · 255",
+        "width": 390,
+        "height": 667,
+        "viewport": {
+          "width": 390,
+          "height": 667
+        },
+        "description": "Same complete native input, target content and viewport.",
+        "note": "Original native screenshots at the stated viewport.",
+        "beforeRevision": "Frozen baseline · index-DLbdE0LB.js",
+        "afterRevision": "Independent candidate255 · index-CYiIvvnt.js",
+        "beforeDimensions": {
+          "width": 390,
+          "height": 667
+        },
+        "before": "products/kanso/v08/iteration-255/before-short-phone.png",
+        "originalBefore": "evidence/v08/actual-integration-255/kanso-before-1/editor-390x667.png",
+        "afterDimensions": {
+          "width": 390,
+          "height": 667
+        },
+        "after": "products/kanso/v08/iteration-255/after-short-phone.png",
+        "originalAfter": "evidence/v08/actual-integration-255/kanso-candidate-1/editor-390x667.png"
+      },
+      {
+        "id": "kanso-refinement255-narrow",
+        "label": "Document · narrow phone · 255",
+        "width": 320,
+        "height": 568,
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "description": "Same complete native input, target content and viewport.",
+        "note": "Original native screenshots at the stated viewport.",
+        "beforeRevision": "Frozen baseline · index-DLbdE0LB.js",
+        "afterRevision": "Independent candidate255 · index-CYiIvvnt.js",
+        "beforeDimensions": {
+          "width": 320,
+          "height": 568
+        },
+        "before": "products/kanso/v08/iteration-255/before-narrow.png",
+        "originalBefore": "evidence/v08/actual-integration-255/kanso-before-1/editor-320x568.png",
+        "afterDimensions": {
+          "width": 320,
+          "height": 568
+        },
+        "after": "products/kanso/v08/iteration-255/after-narrow.png",
+        "originalAfter": "evidence/v08/actual-integration-255/kanso-candidate-1/editor-320x568.png"
+      },
+      {
+        "id": "kanso-refinement255-cold",
+        "label": "Reading after full restart · 255",
+        "width": 1440,
+        "height": 960,
+        "viewport": {
+          "width": 1440,
+          "height": 960
+        },
+        "description": "Same complete native input, target content and viewport.",
+        "note": "Original native screenshots at the stated viewport.",
+        "beforeRevision": "Frozen baseline · index-DLbdE0LB.js",
+        "afterRevision": "Independent candidate255 · index-CYiIvvnt.js",
+        "beforeDimensions": {
+          "width": 1440,
+          "height": 960
+        },
+        "before": "products/kanso/v08/iteration-255/before-cold.png",
+        "originalBefore": "evidence/v08/actual-integration-255/kanso-before-1/first-online-cold-root.png",
+        "afterDimensions": {
+          "width": 1440,
+          "height": 960
+        },
+        "after": "products/kanso/v08/iteration-255/after-cold.png",
+        "originalAfter": "evidence/v08/actual-integration-255/kanso-candidate-1/first-online-cold-root.png"
+      },
       {
         "id": "kanso-refinement239-desktop",
         "label": "Notes · desktop · 239",
@@ -6355,55 +6720,55 @@ export const cases = [
       "phone": "kanso-evolution165-capture-390x480-2x"
     },
     "currentPublication": {
-      "task": "Find the next note and continue editing directly from search.",
-      "capture": "The same complete 12-note native workspace at 1440 × 1000, with paired editor views at 390 × 800 and 320 × 800.",
-      "changes": [
-        "Restore two-line note titles and compact notebook metadata in the existing virtualized list.",
-        "Focus the opened note title after a command-palette selection; block jumps retain their own destination."
-      ],
-      "checks": [
-        "Complete desktop rows increase from 5 to 9; the measured row height changes from 150 px to 87 px.",
-        "The matched ordinary flow passes 7/7 checks, including search destination, edit, Save/reload, 390/320 px and rendered 200% text.",
-        "The current tested frontend is served by the existing actual application process."
-      ],
-      "kept": "Complete note titles and bodies, notebooks, original media, versions and the original native workspace.",
-      "iteration": "More recognizable notes in the first view and direct keyboard entry into the chosen note.",
-      "method": "The complete native fixture is imported on both builds. Both open the same result, append the same ordinary Chinese sentence, save and reload. Before and after source and first attempts remain available.",
-      "review": "Independent236 sealed the frozen231 version at 84/100: daily adoption Yes, world-class No. The deployed239 refinement has separate matched operated evidence.",
-      "release": "actual-refinement-239",
-      "report": "products/kanso/v08/iteration-239/README.md",
-      "beforeCommit": "Deployed 231 · index-LizwbGVh.js",
-      "afterCommit": "Deployed 239 · index-BIJeqKnW.js · 2026-12-08T01:44:01.467220+00:00",
+      "release": "independent-refinement-255",
+      "report": "products/kanso/v08/iteration-255/README.md",
+      "beforeCommit": "Frozen baseline · index-DLbdE0LB.js",
+      "afterCommit": "Independent candidate255 · index-CYiIvvnt.js",
       "viewIds": [
-        "kanso-refinement239-desktop",
-        "kanso-refinement239-phone",
-        "kanso-refinement239-narrow",
-        "kanso-refinement239-keyboard"
+        "kanso-refinement255-desktop",
+        "kanso-refinement255-phone",
+        "kanso-refinement255-short-phone",
+        "kanso-refinement255-narrow",
+        "kanso-refinement255-cold"
       ],
       "defaultViews": {
-        "desktop": "kanso-refinement239-desktop",
-        "phone": "kanso-refinement239-phone"
+        "desktop": "kanso-refinement255-desktop",
+        "phone": "kanso-refinement255-phone"
       },
+      "task": "Read a complete note, close the browser, reopen at the same paragraph and continue editing.",
+      "capture": "Matched native viewports:1440 ×960,390 ×844,390 ×667 and320 ×568. Both runs use the same complete12-note native archive and original attachments, including its unfinished capture.",
+      "changes": [
+        "Compact the phone title and formatting lead-in while retaining44px controls.",
+        "Retain the five independently captured current-source changes in the rebuilt candidate.",
+        "Preserve reading continuity and explicit search/block navigation through the complete native lifecycle."
+      ],
+      "checks": [
+        "At390 ×667, the first paragraph moves from y232.72 to y179.39; phone formatting controls remain44 ×44px.",
+        "Both baseline and candidate retain scrollTop874 and paragraph y523.515625 after the first complete browser/server restart.",
+        "Both complete27 native checks, including note switching, offline reopen, next edit with Undo/Redo, native restore and another edit.",
+        "All12 notes,10 attachment records and the capture-draft original retain complete values and bytes through native import.",
+        "This is an independently built and tested Productive UI candidate."
+      ],
+      "kept": "Complete native records, original files, unfinished work and data ownership.",
+      "iteration": "Everyday work refined through matched before-and-after operation.",
+      "method": "Normal UI import, complete ordinary operations, full browser/server restart, offline continuation, native export/restore and the next edit.",
+      "review": "Implementation evidence. Independent judgments retain their exact frozen candidate versions.",
       "evidence": [
         {
-          "label": "239 implementation, matched results and actual delivery",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-239/RESULTS.md"
+          "label": "Candidate handoff",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-integration-255/README.md"
         },
         {
-          "label": "Exact actual frontend source change",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-239/kanso-actual-source.patch"
+          "label": "Complete native result",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-integration-255/verification-summary.json"
         },
         {
-          "label": "Actual service delivery receipt",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-239/kanso-deployment/deployment.json"
+          "label": "Source patch",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-integration-255/source.patch"
         },
         {
-          "label": "Complete current operated comparison",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-239/kanso-navigation/candidate-2/result.json"
-        },
-        {
-          "label": "Independent236: sealed scores and complete native use",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-236/REVIEW.md"
+          "label": "Independent-copy scope",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/integration-251/SCOPE-CORRECTION.md"
         }
       ]
     }
