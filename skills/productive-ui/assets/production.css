@@ -174,3 +174,42 @@ textarea.pui-control { resize: vertical; min-block-size: 6rem; }
 @media (prefers-reduced-motion: reduce) {
   .pui-root *, .pui-root *::before, .pui-root *::after { scroll-behavior: auto; transition: none !important; animation: none !important; }
 }
+
+/* The material preview puts authored records before component demonstrations. */
+.pui-preview .pui-shell { inline-size: calc(100% - min(6rem,8vw)); }
+.pui-preview .pui-brand { font-size: 1.1rem; line-height: 1.4; white-space: normal; overflow-wrap: anywhere; }
+.pui-preview .pui-workspace { padding-block: min(var(--space-section),2rem); }
+.pui-preview .pui-record { grid-template-columns: minmax(0,1fr) auto; }
+.pui-record-side { display: grid; justify-items: end; gap: .4rem; }
+.pui-preview-detail { border-block-start: 3px solid var(--color-accent); padding: min(2rem,4vw); }
+.pui-preview-detail-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.pui-preview-detail .pui-title { font-family: var(--type-display); font-size: clamp(1.5rem,2.4vw,2rem); line-height: 1.35; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pui-preview-meta { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pui-preview-value { font-size: clamp(1.75rem,2.4vw,2.25rem); line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }
+.pui-preview-back { display: none; }
+.pui-preview .pui-dialog { inline-size: min(34rem,calc(100% - min(2rem,8vw))); padding: min(1.5rem,4vw); max-block-size: calc(100dvh - min(2rem,8vw)); }
+.pui-preview .pui-dialog-head { margin-block-end: 0; flex-wrap: wrap; }
+.pui-preview .pui-dialog .pui-title { overflow-wrap: anywhere; }
+.pui-preview .pui-form textarea { min-block-size: 4.5rem; }
+.pui-preview .pui-workspace[data-layout="feature"] { grid-template-columns: minmax(0,1.2fr) minmax(17rem,1fr); gap: clamp(2rem,5vw,5rem); }
+.pui-preview .pui-workspace[data-layout="feature"] .pui-preview-detail { grid-column: 1; grid-row: 1; padding: clamp(1.5rem,4vw,3rem); }
+.pui-preview .pui-workspace[data-layout="feature"] .pui-preview-detail .pui-title { font-size: clamp(2rem,5vw,var(--type-size-display)); line-height: 1.15; }
+.pui-preview .pui-workspace[data-layout="feature"] #record-list { grid-column: 2; }
+@media (max-width: 45rem) {
+  .pui-preview .pui-workspace, .pui-preview .pui-workspace[data-layout="feature"] { grid-template-columns: minmax(0,1fr); gap: 1.25rem; padding-block: 1.25rem; }
+  .pui-preview .pui-workspace[data-layout="feature"] #record-list { grid-column: 1; }
+  .pui-preview .pui-workspace[data-layout="feature"] .pui-preview-detail { padding: min(1.5rem,4vw); }
+  .pui-preview .pui-record-main { grid-row: auto; }
+  .pui-preview .pui-record-side .pui-badge, .pui-preview .pui-record-value { grid-column: auto; }
+  .pui-preview-back { display: inline-flex; }
+}
+
+
+/* Reflow values beside the record's full reading width when text grows. */
+.pui-preview .pui-collection { container: pui-preview-records / inline-size; }
+@container pui-preview-records (max-width: 16em) {
+  .pui-preview .pui-record { grid-template-columns: minmax(0,1fr); }
+  .pui-preview .pui-record-main { grid-row: auto; }
+  .pui-preview .pui-record-side { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+  .pui-preview .pui-record-side .pui-badge, .pui-preview .pui-record-value { grid-column: auto; }
+}
