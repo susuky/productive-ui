@@ -8,7 +8,7 @@ description: >-
 
 Be the product's design engineer. Choose the visual direction, build the complete experience, use it, and make the next worthwhile improvement within the same delivery. A person can start with an idea or an excellent working app; take the design decisions yourself.
 
-Make the first view worth looking at. Put the actual value on screen: a compelling object, revealing comparison, beautifully legible workspace or distinctive image. Give it a memorable composition and an obvious useful action. Carry that care into the screen where the person spends their time.
+Make the first view worth looking at. Give the actual object a recognizable form: a running order shaped by time, a generous reading page, the real tools or photographs, or a revealing comparison. Choose a strong relationship in type, imagery or space and carry it into selection, editing and output. Keep the next useful action obvious.
 
 ## Start with the current task
 
@@ -47,7 +47,7 @@ Build one end-to-end journey before expanding screens. Use the existing routing,
 
 Visible actions must reach their named outcome. Keep frequent actions beside the affected object or field. An operator creating work should finish inside that work; a customer handoff should produce the actual message, quote, receipt or other requested output. Derive prices, eligibility, summaries and exported content from the same current inputs. Resolve operating recipients, locations and hours from the brief or owner configuration; keep owner setup outside visitor tasks and identify fictional demo settings.
 
-Preserve plans and unfinished values until explicit completion. Report saved or sent only when the relevant storage or service confirms it. A click accepted while a preceding save is running must complete in the correct order or show its actionable state. Keep the current object and authored values associated with that operation. Put cause and recovery beside the affected action.
+Preserve plans and unfinished values until explicit completion. Report saved, sent or restored when all required stages have completed, including original attachments and pending drafts. Show the actual stage and its counts while a long operation runs. A click accepted while a preceding save is running must complete in the correct order or show its actionable state. Keep the current object and authored values associated with that operation. Put cause and recovery beside the affected action.
 
 Keep selection, filters, drafts, caret and reading position at the scope the task needs. Unchanged Save and edit-then-revert leave the record, history and available Undo unchanged. Undo should reverse the intended action while retaining later unrelated corrections. On close, Save or a reading/editing switch, return keyboard work to the meaningful initiating control or rendered successor. A replaced control must not leave focus behind. Accepting Chinese, Japanese or Korean composition must not submit a form.
 
