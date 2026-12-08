@@ -2,7 +2,7 @@
 
 Use this workflow when the user wants to point at a live interface and choose between real alternatives with the agent. For ordinary autonomous design, the agent chooses the design and implements it directly. No extra mode selection or approval step is required.
 
-The small browser helper adds a temporary element picker and CSS comparison controls. It uses the existing browser session or local Playwright page. Use the agent's normal source edit for autonomous work, or attach the source bridge below when Accept should apply an explicit proposal.
+The small browser helper adds a temporary element picker and comparison controls. Use CSS alternatives for layout styles, or the Svelte workflow below for real component structures. It uses the existing browser session or local Playwright page. Use the agent's normal source edit for autonomous work, or attach the source bridge below when Accept should apply an explicit proposal.
 
 ## Run the picker
 
@@ -95,7 +95,75 @@ Select the exact element named in the proposal; use Parent to move from an inner
 
 Each source region must match once. A stale or ambiguous proposal remains a visible error and the agent refreshes it against current source. Unrelated text edits in the same file remain intact. The bridge resolves existing relative files within the named project and preflights all proposed regions before writing them. It has no shell endpoint or external service.
 
-Use `applySourceVariant(root, variant)` from the same module when another editor supplies the accepted variant. This API writes the explicit proposal; it does not infer an AST transformation. For component structure changes, build and render both real source variants first, then propose their exact source regions alongside the selected CSS preview.
+Use `applySourceVariant(root, variant)` from the same module when another editor supplies the accepted variant. This API writes explicit literal edits. For Svelte component structures, the compiler-backed preparation below creates those edits and renders both alternatives in the existing component scope.
+
+## Compare Svelte component structures
+
+Use the project's own Svelte compiler when alternatives change markup, each/if blocks or form structure. Keep a stable container with a literal id, such as `<section id="orders-view">`. The supplied markup replaces that container's children and uses its existing component variables, event handlers and bindings.
+
+`prepareSvelteVariants` resolves `svelte/compiler` from the project and finds the container in the modern AST. It compiles every complete candidate source and the temporary comparison source before returning any edits. Review the returned `candidates` and use the existing literal source bridge to install the comparison.
+
+~~~js
+import { prepareSvelteVariants } from "<skill>/scripts/svelte-source.mjs";
+import {
+  applySourceVariant, attachSourceDesign
+} from "<skill>/scripts/live-source.mjs";
+
+const root = "/absolute/svelte-project";
+const plan = await prepareSvelteVariants(root, {
+  file: "src/Orders.svelte",
+  elementId: "orders-view",
+  variants: [
+    {
+      id: "compact", label: "Compact rows",
+      markup: `<ul>{#each filtered as order (order.id)}
+        <li><button on:click={() => selectOrder(order.id)}>
+          {order.id} · {order.customer}
+        </button></li>
+      {/each}</ul>`
+    },
+    {
+      id: "details", label: "Summary and details",
+      markup: `<div class="summary-grid">
+        <nav aria-label="Orders">{#each filtered as order (order.id)}
+          <button on:click={() => selectOrder(order.id)}>{order.customer}</button>
+        {/each}</nav>
+        {#if selected}<article><h2>{selected.customer}</h2>
+          <p>{selected.id}</p>
+        </article>{/if}
+      </div>`
+    }
+  ]
+});
+
+await applySourceVariant(root, plan.install);
+await rebuildApp(); // Use this project's normal build or dev-server refresh.
+await page.reload();
+
+let applied = false;
+const controller = await attachSourceDesign(page, {
+  root, variants: plan.variants, previewEvent: plan.previewEvent,
+  onApplied: async () => {
+    applied = true;
+    await rebuildApp();
+  }
+});
+~~~
+
+Select the named container, preview both alternatives and continue using the product. The picker signals a temporary Svelte writable store. Each alternative renders inside the same component scope, so search, selection and bound notes retain their state while the DOM changes. **Original** restores the initial children using that same state.
+
+**Accept** writes the selected children through exact literal source regions and removes the temporary store, listener and conditional scaffold. The outer container and unrelated source edits remain. Let the source binding finish before reloading; its applied result is available in the existing picker.
+
+When the comparison ends, remove the picker, clean an unaccepted comparison with `plan.cancel`, rebuild and reopen:
+
+~~~js
+await controller.dispose();
+if (!applied) await applySourceVariant(root, plan.cancel);
+await rebuildApp();
+await page.reload();
+~~~
+
+Use the product's normal draft persistence for the initial rebuild and final reopen. Check that the accepted structure and unfinished input survive, then prepare a second comparison against the current source and another literal-id container. Candidate markup should preserve the original content and actions; use the project's styles for the two layouts.
 
 ## Install edit feedback
 
@@ -136,7 +204,7 @@ python3 <skill>/scripts/edit-hook.py remove --project /absolute/project
 6. Check that the accepted layout now comes from source, the overlay is absent, and saved work or the product's supported drafts remain. If a static server/browser reused old CSS, use the browser's hard reload and inspect the served stylesheet; then verify a normal reload too.
 7. Reuse the changed interface: search, return to the record, correct input, save and reload. Test the narrow or short working viewport relevant to the task.
 
-Source mapping is performed by the agent/editor. The script returns DOM evidence and the accepted CSS; it does not claim universal AST mapping. Its CSS preview changes styles without replacing form controls or application state.
+For CSS proposals, the agent/editor maps the observed element to its source and the preview changes styles in place. The Svelte helper maps an explicit literal-id container through the project compiler and keeps component state while its children change.
 
 At the end, call `dispose()` or Cancel and close only the browser/context created for this work. The accepted code lives in the project's source files.
 
@@ -144,3 +212,5 @@ At the end, call `dispose()` or Cancel and close only the browser/context create
 
 - [Playwright: evaluating JavaScript](https://playwright.dev/docs/evaluating): the function executes in the page environment and serializable arguments cross the boundary.
 - [MDN: Event.composedPath](https://developer.mozilla.org/en-US/docs/Web/API/Event/composedPath): visible event targets and open shadow paths.
+- [Svelte compiler](https://svelte.dev/docs/svelte/svelte-compiler): modern AST nodes, source positions and compiling full component sources.
+- [Svelte stores](https://svelte.dev/docs/svelte/svelte-store): writable stores and component subscriptions.

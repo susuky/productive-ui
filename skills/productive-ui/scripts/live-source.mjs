@@ -35,7 +35,7 @@ export async function applySourceVariant(root, variant) {
   return {status: 'applied', variant: variant.id, files, appliedAt: new Date().toISOString()};
 }
 
-export async function attachSourceDesign(page, {root, variants, onApplied} = {}) {
+export async function attachSourceDesign(page, {root, variants, onApplied, previewEvent} = {}) {
   if (!root || !variants?.length) throw new Error('Supply project root and source-backed variants.');
   for (const variant of variants) {
     if (!variant.selector || !variant.edits?.length)
@@ -56,6 +56,6 @@ export async function attachSourceDesign(page, {root, variants, onApplied} = {})
     });
   }
   Object.assign(binding, {root, variants: structuredClone(variants), onApplied});
-  await page.evaluate(selectDesign, {variants, sourceBinding: '__puiApplySource'});
+  await page.evaluate(selectDesign, {variants, sourceBinding: '__puiApplySource', previewEvent});
   return {dispose: () => page.evaluate(() => window.__puiDesign?.dispose())};
 }
