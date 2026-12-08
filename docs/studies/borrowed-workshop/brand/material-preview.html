@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>借物所 — materials</title><link rel="stylesheet" href="brand.css"><meta name="robots" content="noindex,follow"></head>
+<body class="pui-root" data-density="compact">
+<div class="pui-shell">
+<header class="pui-header"><a class="pui-brand" href="#main">借物所</a><a class="pui-button pui-button-quiet" href="#edit">登記歸還</a></header>
+<main id="main">
+<section class="pui-hero pui-material" data-layout="split">
+<div><p class="pui-eyebrow">社區工具</p><h1 class="pui-display">借物所</h1><p class="pui-lead">找到工具目前在哪裡，處理借還，並把工具留給下一位鄰居。</p></div>
+<div class="pui-surface"><p class="pui-meta">Composition</p><p>工具台帳顯示持有人、位置與歸還日期；選定工具的交接順序在旁邊直接操作。</p></div>
+</section>
+<div class="pui-workspace" data-layout="split">
+<section aria-label="社區工具"><div class="pui-section-head"><h2 class="pui-title">社區工具</h2><span class="pui-meta">4</span></div>
+<div class="pui-collection"><button class="pui-record" type="button" aria-pressed="true"><span class="pui-record-main"><strong>充電電鑽 · 18V</strong><span class="pui-meta">陳美玲 · A棟 3樓</span></span><span class="pui-record-value pui-number">T01</span><span class="pui-badge" data-state="attention">待交接</span></button><button class="pui-record" type="button" aria-pressed="false"><span class="pui-record-main"><strong>伸縮鋁梯 · 3.8公尺</strong><span class="pui-meta">林家豪 · B棟 5樓</span></span><span class="pui-record-value pui-number">T02</span><span class="pui-badge" data-state="attention">待交接</span></button><button class="pui-record" type="button" aria-pressed="false"><span class="pui-record-main"><strong>高壓清洗機 K3（含延長水管與旋轉刷頭）</strong><span class="pui-meta">工具間 A-03</span></span><span class="pui-record-value pui-number">T03</span><span class="pui-badge" data-state="positive">可借用</span></button><button class="pui-record" type="button" aria-pressed="false"><span class="pui-record-main"><strong>摺疊推車 · 150公斤</strong><span class="pui-meta">工具間 B-04</span></span><span class="pui-record-value pui-number">T04</span><span class="pui-badge" data-state="positive">可借用</span></button></div></section>
+<form id="edit" class="pui-surface pui-form"><h2 class="pui-title">登記歸還</h2>
+<label class="pui-field"><span>Title</span><input class="pui-control" value="充電電鑽 · 18V" required></label>
+<label class="pui-field"><span>Note</span><textarea class="pui-control" rows="3">A neighboring piece of work uses the same type, spacing and state roles.</textarea></label>
+<label class="pui-field"><span>Reference</span><input class="pui-control" aria-invalid="true" aria-describedby="field-error"></label>
+<p id="field-error" class="pui-message" data-state="negative">Add the reference to continue.</p>
+<div class="pui-actions"><button class="pui-button" type="submit">登記歸還</button><button class="pui-button pui-button-quiet" type="reset">Reset</button></div>
+<p class="pui-message" role="status" id="feedback"></p></form></div>
+</main></div>
+<script type="module">
+import { animateArrival } from './production.mjs';
+document.querySelectorAll('.pui-record').forEach(button => button.addEventListener('click', () => {
+  document.querySelectorAll('.pui-record').forEach(row => row.setAttribute('aria-pressed', String(row === button)));
+}));
+document.querySelector('form').addEventListener('submit', event => {
+  event.preventDefault(); const message = document.querySelector('#feedback');
+  message.textContent = 'The native form submitted. Connect this action to the product data owner.';
+  message.dataset.state = 'positive'; animateArrival(message);
+});
+</script></body></html>

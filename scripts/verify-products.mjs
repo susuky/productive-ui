@@ -56,7 +56,8 @@ async function selected(page, product, view) {
   for (let i = 0; i < images.length; i++) {
     const expected=view[i===0?'before':'after']||'products/'+product.id+'/'+(i===0?'before':'after')+'-'+view.id+'.png';
     assert.equal(images[i].src, new URL(expected, url()).pathname, product.id + ' / ' + view.id + ' image URL');
-    assert.deepEqual([images[i].width, images[i].height], [view.width, view.height]);
+    const dimensions = view[(i === 0 ? 'before' : 'after') + 'Dimensions'] || view;
+    assert.deepEqual([images[i].width, images[i].height], [dimensions.width, dimensions.height]);
     assert.ok(images[i].alt.includes(product.title));
   }
   return images;

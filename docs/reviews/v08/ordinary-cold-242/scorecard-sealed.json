@@ -1,0 +1,359 @@
+{
+  "reviewer": "ordinary-cold-242",
+  "decision_locked_at": "2026-12-08T03:16:08Z",
+  "product_skill_read_before_lock": false,
+  "protocol": "docs/reviews/v08/ordinary-cold-242/protocol.md",
+  "inputs": ".artifacts/ordinary-cold-242/inputs.json",
+  "evidence_root": "evidence/v08/ordinary-cold-242/",
+  "execution": "Reviewer wrote all UI scripts and independently read raw UI/screen evidence. Root mechanically executed scripts only. Frozen static source, separate per-app persistent profiles, loopback 24910–24914.",
+  "weights": {
+    "visual": 25,
+    "daily": 30,
+    "continuity": 20,
+    "interaction": 15,
+    "narrow_keyboard": 10
+  },
+  "threshold": {
+    "world_class_total_min": 90,
+    "world_class_category_min": 8,
+    "critical_failure_or_data_loss_allowed": false,
+    "daily_adoption": "Independent qualitative decision; two primary app workflows, continuation, key narrow task and tolerable friction."
+  },
+  "products": [
+    {
+      "id": "stillwork",
+      "name": "Stillwork",
+      "scores": {
+        "visual": 8.5,
+        "daily": 8.5,
+        "continuity": 10,
+        "interaction": 9,
+        "narrow_keyboard": 9
+      },
+      "daily_adopt": true,
+      "world_class": false,
+      "deductions": [
+        {
+          "id": "S1",
+          "points": {
+            "visual": 1,
+            "daily": 1
+          },
+          "reproduce": "1440×960; save the supplied long document, choose Read. With one note, inspect On this page and click 成效觀察.",
+          "observation": "The notes area remains mostly blank while the 11-heading outline is confined to the bottom third, requiring separate scrolling.",
+          "impact": "Long-document navigation gets less space than the mostly empty list, making section scanning and switching slower.",
+          "screens": [
+            "stillwork-10-read-document.jpg",
+            "stillwork-12-outline-jump.jpg"
+          ]
+        },
+        {
+          "id": "S2",
+          "points": {
+            "visual": 0.5,
+            "interaction": 0.5
+          },
+          "reproduce": "Use original inputs with # 冬季書展提案 and ## 活動目標; Save then Read.",
+          "observation": "The different source heading levels appear at the same visual and accessible level.",
+          "impact": "The document's parent/section hierarchy is flattened during reading and outline scanning.",
+          "screens": [
+            "stillwork-10-read-document.jpg"
+          ],
+          "raw": [
+            "stillwork-10-read-document.json"
+          ]
+        },
+        {
+          "id": "S3",
+          "points": {
+            "daily": 0.5,
+            "interaction": 0.5
+          },
+          "reproduce": "Create the supplied conversation, save a reply with Ctrl+Enter, inspect the saved reply.",
+          "observation": "The reply shows its text and download icon, without a visible time for that reply.",
+          "impact": "The user cannot read the timing of that specific follow-up from the conversation surface.",
+          "screens": [
+            "stillwork-06-reply-keyboard-saved.jpg"
+          ]
+        },
+        {
+          "id": "S4",
+          "points": {
+            "narrow_keyboard": 1
+          },
+          "reproduce": "390×844; open document in Read mode, open Document actions, expand Outline.",
+          "observation": "The outline shares a popover with New, a disabled formatting row, Delete and repeated save status; only about six headings fit before another scroll.",
+          "impact": "The primary navigation for a long document requires nested opening and a constrained scrolling area. Selecting 預算 works and closes the popover.",
+          "screens": [
+            "stillwork-17-mobile-document-actions.jpg",
+            "stillwork-18-mobile-outline.jpg",
+            "stillwork-19-mobile-outline-jump.jpg"
+          ]
+        }
+      ],
+      "completed": [
+        "Conversation/contact saved; Ctrl+Enter reply saved and status changed to Waiting",
+        "Original long document saved, read, revised, outline navigation performed",
+        "Same-origin browser reopen retained work",
+        "Mobile document edit/save and outline jump succeeded"
+      ],
+      "decision": "願意用於聯絡紀錄與提案；長文件導覽的空間優先順序尚未達到世界級。",
+      "total": 89.25,
+      "evidence": [
+        "evidence/v08/ordinary-cold-242/stillwork-10-read-document.jpg",
+        "evidence/v08/ordinary-cold-242/stillwork-12-outline-jump.jpg",
+        "evidence/v08/ordinary-cold-242/stillwork-10-read-document.jpg",
+        "evidence/v08/ordinary-cold-242/stillwork-06-reply-keyboard-saved.jpg",
+        "evidence/v08/ordinary-cold-242/stillwork-17-mobile-document-actions.jpg",
+        "evidence/v08/ordinary-cold-242/stillwork-18-mobile-outline.jpg",
+        "evidence/v08/ordinary-cold-242/stillwork-19-mobile-outline-jump.jpg"
+      ]
+    },
+    {
+      "id": "bookshop",
+      "name": "頁邊",
+      "scores": {
+        "visual": 8,
+        "daily": 9,
+        "continuity": 10,
+        "interaction": 8.5,
+        "narrow_keyboard": 9.5
+      },
+      "daily_adopt": true,
+      "world_class": false,
+      "deductions": [
+        {
+          "id": "B1",
+          "points": {
+            "visual": 1.5,
+            "daily": 1,
+            "interaction": 1.5
+          },
+          "reproduce": "1440×960; browse, open 沿著河，慢慢走 details and wait for the settled screen.",
+          "observation": "The cover becomes a thin vertical line in the large details area, while the complete cover remains visible in the underlying catalog.",
+          "impact": "The detail screen loses the image used to recognize and assess the book, leaves a large empty block, and requires closing it to inspect the cover again.",
+          "screens": [
+            "bookshop-02-book-detail.jpg",
+            "bookshop-03-detail-settled.jpg"
+          ]
+        },
+        {
+          "id": "B2",
+          "points": {
+            "visual": 0.5,
+            "narrow_keyboard": 0.5
+          },
+          "reproduce": "390×844; search 把日子, open 把日子摺成一頁.",
+          "observation": "A large blank gap separates metadata from the visible cover.",
+          "impact": "The narrow screen spends substantial first-screen height before showing the cover and reading description.",
+          "screens": [
+            "bookshop-14-mobile-detail.jpg"
+          ]
+        }
+      ],
+      "completed": [
+        "YB-0001 created for 沿著河，慢慢走, NT$360, 2026-12-12",
+        "Pickup desk search, receipt download, mark collected and collected-list retrieval",
+        "Mobile YB-0002 created for 把日子摺成一頁, NT$380, 2026-12-13",
+        "Reopen retained pending 1 and collected 1; mobile collected filter used"
+      ],
+      "decision": "願意給書店每日預留與取書使用；詳情封面破圖使它停在世界級門檻下。",
+      "total": 89.25,
+      "evidence": [
+        "evidence/v08/ordinary-cold-242/bookshop-02-book-detail.jpg",
+        "evidence/v08/ordinary-cold-242/bookshop-03-detail-settled.jpg",
+        "evidence/v08/ordinary-cold-242/bookshop-14-mobile-detail.jpg"
+      ]
+    },
+    {
+      "id": "photography",
+      "name": "慢日 MANRI",
+      "scores": {
+        "visual": 9,
+        "daily": 9,
+        "continuity": 10,
+        "interaction": 9,
+        "narrow_keyboard": 10
+      },
+      "daily_adopt": true,
+      "world_class": true,
+      "deductions": [
+        {
+          "id": "P1",
+          "points": {
+            "visual": 1
+          },
+          "reproduce": "Open homepage, choose family portfolio and 巷口的日常.",
+          "observation": "The largest, leading family image is dominated by a streetscape, with people small within it.",
+          "impact": "For the tested family inquiry, the lead image conveys location more directly than facial expression or family interaction; further portfolio viewing is needed for that decision.",
+          "screens": [
+            "photography-01-first-look.jpg",
+            "photography-02-family-works.jpg",
+            "photography-03-work-detail.jpg"
+          ]
+        },
+        {
+          "id": "P2",
+          "points": {
+            "daily": 1,
+            "interaction": 1
+          },
+          "reproduce": "Fill the family inquiry, save, choose 寄送詢問.",
+          "observation": "The primary action in the handoff dialog is 下載郵件 .eml; 開啟郵件程式 is secondary.",
+          "impact": "A customer trying to send must choose how to handle a mail file/client, and the strongest visual action leads to a file download rather than the most direct handoff.",
+          "screens": [
+            "photography-07-send-inquiry.jpg"
+          ]
+        }
+      ],
+      "completed": [
+        "Family portfolio and work modal viewed; full 3-person January 2027 inquiry saved",
+        "Inquiry text and email draft downloaded; no real email sent",
+        "Current draft collected into studio; contact status, next date and tracking note saved",
+        "Browser reopen retained fields; mobile note update and reload retained content and history count 2"
+      ],
+      "decision": "願意採用，攝影師追蹤頁尤其成熟；寄送彈窗的主次動作仍可更順。",
+      "total": 93,
+      "evidence": [
+        "evidence/v08/ordinary-cold-242/photography-01-first-look.jpg",
+        "evidence/v08/ordinary-cold-242/photography-02-family-works.jpg",
+        "evidence/v08/ordinary-cold-242/photography-03-work-detail.jpg",
+        "evidence/v08/ordinary-cold-242/photography-07-send-inquiry.jpg"
+      ]
+    },
+    {
+      "id": "morrow",
+      "name": "Morrow Press",
+      "scores": {
+        "visual": 9.5,
+        "daily": 9,
+        "continuity": 10,
+        "interaction": 9.5,
+        "narrow_keyboard": 9
+      },
+      "daily_adopt": true,
+      "world_class": true,
+      "deductions": [
+        {
+          "id": "M1",
+          "points": {
+            "visual": 0.5,
+            "daily": 0.5
+          },
+          "reproduce": "1440×960; inspect the saved A5 job with custom artwork and edit production notes.",
+          "observation": "A large artwork pane dominates the working area while the narrow settings pane requires its own scrolling for notes and cost details.",
+          "impact": "The strong artwork presentation costs some working efficiency during repeated specification editing.",
+          "screens": [
+            "morrow-01-first-look.jpg",
+            "morrow-08-revised-ready.jpg"
+          ]
+        },
+        {
+          "id": "M2",
+          "points": {
+            "daily": 0.5,
+            "interaction": 0.5
+          },
+          "reproduce": "In the desktop job settings, click Price breakdown at the bottom of the visible pane.",
+          "observation": "The disclosure opens but its amounts remain below the visible pane until a further scroll.",
+          "impact": "The immediate response does not show the requested numbers; one extra scroll is required. Scrolling reveals all four rows correctly.",
+          "screens": [
+            "morrow-08-revised-ready.jpg",
+            "morrow-17-desktop-visible-breakdown.jpg"
+          ]
+        },
+        {
+          "id": "M3",
+          "points": {
+            "narrow_keyboard": 1
+          },
+          "reproduce": "390×844; open MP-1043 at the top, then scroll down to the total.",
+          "observation": "Save job is fixed and visible before Estimated total is visible; total appears after scrolling down.",
+          "impact": "The user can commit specification changes while the result price is outside the current view, making repeated price checks slower.",
+          "screens": [
+            "morrow-11-mobile-job.jpg",
+            "morrow-16-mobile-total-after-scroll.jpg"
+          ]
+        }
+      ],
+      "completed": [
+        "Custom SVG and client details saved in MP-1043; 300 A5 double-sided copies, total $96",
+        "Quantity comparison opened; change to 350/Ready saved, total $104 and 175 press sheets",
+        "Same-profile reopen retained quantity, state, artwork and notes",
+        "Mobile note update saved and retained on browser reopen; Compare dialog keyboard/Escape used"
+      ],
+      "decision": "願意每日用於兩色印刷工作單；作品、墨色與估價的整體設計有辨識度，捲動配置有小幅改善空間。",
+      "total": 94,
+      "evidence": [
+        "evidence/v08/ordinary-cold-242/morrow-01-first-look.jpg",
+        "evidence/v08/ordinary-cold-242/morrow-08-revised-ready.jpg",
+        "evidence/v08/ordinary-cold-242/morrow-08-revised-ready.jpg",
+        "evidence/v08/ordinary-cold-242/morrow-17-desktop-visible-breakdown.jpg",
+        "evidence/v08/ordinary-cold-242/morrow-11-mobile-job.jpg",
+        "evidence/v08/ordinary-cold-242/morrow-16-mobile-total-after-scroll.jpg"
+      ]
+    },
+    {
+      "id": "frame",
+      "name": "留白 Frame Studio",
+      "scores": {
+        "visual": 9.5,
+        "daily": 9.5,
+        "continuity": 10,
+        "interaction": 10,
+        "narrow_keyboard": 10
+      },
+      "daily_adopt": true,
+      "world_class": true,
+      "deductions": [
+        {
+          "id": "F1",
+          "points": {
+            "visual": 0.5
+          },
+          "reproduce": "1440×960; open the seeded or custom artwork case.",
+          "observation": "The raw image filename occupies a separate row beneath the large artwork, beside the change-image action.",
+          "impact": "The low-priority filename adds visual weight after the title and preview already identify the work; this row could be quieter and tighter.",
+          "screens": [
+            "frame-01-first-look.jpg",
+            "frame-05-revised-quote.jpg"
+          ]
+        },
+        {
+          "id": "F2",
+          "points": {
+            "daily": 0.5
+          },
+          "reproduce": "Open the initial case list and compare 手上的作品5件 with 全部6 and 已取件1.",
+          "observation": "The headline count and All count differ; the active/completed interpretation must be inferred from the filters.",
+          "impact": "I paused to reconcile the workload count on first use.",
+          "screens": [
+            "frame-01-first-look.jpg"
+          ]
+        }
+      ],
+      "completed": [
+        "F-0107 custom image, 30×40 dimensions, client/contact/date and full notes saved",
+        "Material changed from wood/general glass NT$1134 to wood/low-reflective NT$1230 with matching breakdown",
+        "HTML quote downloaded and opened; state advanced to production and retained across reopen",
+        "Mobile note edit saved and retained on browser reopen; dimensions/options/total/save remain usable together"
+      ],
+      "decision": "五者中最願意直接作為每日工作台使用。估價、材料比較、狀態與手機操作形成最完整的工作節奏。",
+      "total": 97.25,
+      "evidence": [
+        "evidence/v08/ordinary-cold-242/frame-01-first-look.jpg",
+        "evidence/v08/ordinary-cold-242/frame-05-revised-quote.jpg",
+        "evidence/v08/ordinary-cold-242/frame-01-first-look.jpg"
+      ]
+    }
+  ],
+  "excluded_from_product_deductions": [
+    "Photography 04 timeout: old 詢問拍攝 locator after UI correctly changed to 繼續詢問.",
+    "Bookshop 06 timeout: desktop status button locator used after mobile UI changed to a status combobox.",
+    "Photography inquiry transition screenshot: settled view returned to top correctly.",
+    "Native date segmented Tab and BODY focus transitions without observed background activation.",
+    "Stillwork repeated title was present in reviewer-authored document.",
+    "Stillwork mobile outline exists and actual 預算 jump succeeded.",
+    "Morrow cost rows are complete and correct after scrolling."
+  ]
+}

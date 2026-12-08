@@ -43,8 +43,10 @@ function render({ updateURL = false, announce = false } = {}) {
     const url = view[phase] || 'products/' + product.id + '/' + phase + '-' + view.id + '.png';
     const picture = byId(phase + '-image');
     picture.src = url;
-    picture.width = view.width;
-    picture.height = view.height;
+    const dimensions = view[phase + 'Dimensions'] || view;
+    picture.width = dimensions.width;
+    picture.height = dimensions.height;
+    picture.closest('figure').querySelector('.shot-size').textContent = dimensions.width + ' × ' + dimensions.height;
     picture.alt = (phase === 'before' ? 'Before' : 'After') + ': ' + product.title + ' — ' + view.description;
     byId(phase + '-link').href = url;
     byId(phase + '-link').tabIndex = mode==='compare' ? -1 : 0;
@@ -53,7 +55,6 @@ function render({ updateURL = false, announce = false } = {}) {
   byId('full-size-link').href=byId((mode==='before'?'before':'after')+'-link').href;
   byId('reveal-position').value=50;
   shots.style.setProperty('--reveal','50%');
-  document.querySelectorAll('.shot-size').forEach((label) => { label.textContent = view.width + ' × ' + view.height; });
   byId('capture-note').textContent = view.note || product.capture;
   textList('changes', product.changes);
   textList('checks', product.checks);

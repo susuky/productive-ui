@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雨停取書桌</title>
+<link rel="stylesheet" href="../variant-split/brand.css">
+<style>
+:root{--color-muted:rgb(64 93 82);--layout-content:76rem;--layout-detail:29rem}
+.pui-header{min-block-size:68px}
+.desk-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding-block:30px 0}
+.desk-heading h1{font-size:36px;letter-spacing:-.035em;font-weight:600;line-height:1.2}
+.pui-workspace{padding-block:26px;gap:2.5rem}
+.pui-section-head{margin-block-end:1rem}
+.pui-section-head h2{font-size:18px}
+.pui-detail{gap:1.4rem}
+.detail-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.detail-book{font-size:30px;line-height:1.3;letter-spacing:-.025em;font-weight:600}
+.pui-facts{gap:.85rem 1.2rem;align-items:baseline}
+.pui-facts dt{font-size:14px}
+.pui-facts dd{font-size:17px}
+.pui-facts dd.price{font-size:25px;font-weight:600}
+.detail-footer{border-block-start:1px solid var(--color-border);padding-block-start:1.3rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.feedback-line{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.feedback-line p{font-size:14px;color:var(--color-positive)}
+.undo{padding:.65rem .8rem;min-block-size:44px;background:transparent;color:var(--color-text);border:1px solid var(--color-border);border-radius:var(--control-radius);cursor:pointer}
+.pui-record{min-block-size:82px}
+@media(max-width:45rem){
+ .pui-header{min-block-size:60px}
+ .desk-heading{padding-block:24px 0}.desk-heading h1{font-size:29px}
+ .pui-workspace{padding-block:20px;gap:22px}
+ .pui-section-head{margin-block-end:12px}
+ .pui-record{min-block-size:84px}
+ .pui-detail{gap:16px}.detail-book{font-size:25px}
+ .pui-facts{gap:.6rem 1rem}.pui-facts dd{font-size:16px}
+ .detail-footer{padding-block-start:16px}
+}
+</style>
+</head>
+<body class="pui-root" data-density="compact">
+<div class="pui-shell">
+<header class="pui-header"><a class="pui-brand" href="#main">雨停取書桌</a><span class="pui-meta">12月8日 · 星期二</span></header>
+<main id="main">
+<div class="desk-heading"><h1>預留取書</h1><span class="pui-meta" id="counts"></span></div>
+<div class="pui-workspace" data-layout="split">
+<section aria-labelledby="records-heading"><div class="pui-section-head"><h2 id="records-heading">預留紀錄</h2><span class="pui-meta">3 筆</span></div><div class="pui-collection" id="records"></div></section>
+<section class="pui-surface pui-detail" aria-labelledby="book">
+<div class="detail-head"><p class="pui-meta" id="reference"></p><span class="pui-badge" id="state"></span></div>
+<h2 class="detail-book" id="book"></h2>
+<dl class="pui-facts">
+<dt>取書人</dt><dd id="customer"></dd>
+<dt>電話</dt><dd id="phone"></dd>
+<dt>預定取書</dt><dd id="date"></dd>
+<dt>金額</dt><dd class="price pui-number" id="price"></dd>
+</dl>
+<div class="detail-footer"><button type="button" class="pui-button" id="collect">記為已取</button><div class="feedback-line"><p role="status" id="feedback"></p><button type="button" class="undo" id="undo" hidden>復原</button></div></div>
+</section>
+</div>
+</main>
+</div>
+<script type="module">
+const seed=[
+{id:'YT001',customer:'林以安',book:'沿著河，慢慢走',phone:'0912345678',date:'12/08',dateLabel:'12/08 今日',price:360,picked:false},
+{id:'YT002',customer:'張祐寧',book:'把日子摺成一頁',phone:'0988123456',date:'12/09',dateLabel:'12/09 明日',price:380,picked:false},
+{id:'YT003',customer:'陳瑋庭',book:'城市植物散步筆記',phone:'—',date:'12/06',dateLabel:'12/06',price:420,picked:true}
+];
+const stored=localStorage.getItem('rain-pickup-desk');
+let state=stored?JSON.parse(stored):{selected:'YT001',records:seed};
+let lastChange=null;
+const byId=id=>document.getElementById(id);
+function save(){localStorage.setItem('rain-pickup-desk',JSON.stringify(state))}
+function selected(){return state.records.find(record=>record.id===state.selected)}
+function render(){
+ const current=selected();
+ const pending=state.records.filter(record=>!record.picked).length;
+ byId('counts').textContent='待取 '+pending+' · 已取 '+(state.records.length-pending);
+ byId('records').replaceChildren();
+ state.records.forEach(record=>{
+  const button=document.createElement('button');
+  button.type='button';button.className='pui-record';button.dataset.id=record.id;
+  button.setAttribute('aria-pressed',String(record.id===state.selected));
+  const main=document.createElement('span');main.className='pui-record-main';
+  const strong=document.createElement('strong');strong.textContent=record.customer+' · '+record.book;
+  const meta=document.createElement('span');meta.className='pui-meta';
+  meta.textContent=record.dateLabel+(record.phone==='—'?' · 已完成取書':' · '+record.phone);
+  main.append(strong,meta);
+  const price=document.createElement('span');price.className='pui-record-value pui-number';price.textContent='NT$'+record.price;
+  const badge=document.createElement('span');badge.className='pui-badge';badge.dataset.state=record.picked?'positive':'attention';badge.textContent=record.picked?'已取書':'待取書';
+  button.append(main,price,badge);
+  button.addEventListener('click',()=>{state.selected=record.id;save();render();document.querySelector('[data-id="'+record.id+'"]').focus()});
+  byId('records').append(button);
+ });
+ byId('reference').textContent=current.id;
+ byId('state').textContent=current.picked?'已取書':'待取書';byId('state').dataset.state=current.picked?'positive':'attention';
+ byId('book').textContent=current.book;byId('customer').textContent=current.customer;
+ byId('phone').textContent=current.phone;byId('date').textContent=current.dateLabel;
+ byId('price').textContent='NT$'+current.price;
+ byId('collect').hidden=current.picked;
+ byId('feedback').textContent=current.picked?'已完成取書':'';
+ byId('undo').hidden=!lastChange||lastChange.id!==current.id;
+}
+byId('collect').addEventListener('click',()=>{
+ const record=selected();lastChange={id:record.id,picked:record.picked};record.picked=true;save();render();byId('undo').focus();
+});
+byId('undo').addEventListener('click',()=>{
+ const change=lastChange;state.records.find(record=>record.id===change.id).picked=change.picked;lastChange=null;save();render();byId('collect').focus();
+});
+render();
+</script>
+</body></html>

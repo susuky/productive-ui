@@ -1,0 +1,135 @@
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const KEY='borrow-room-cold-240';
+const today=()=>new Date().toISOString().slice(0,10);
+const dateLabel=s=>s?Number(s.slice(5,7))+'/'+Number(s.slice(8,10)):'';
+const afterDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+let state,notice='',isError=false,activeForm=null,imported=null;
+const clone=v=>structuredClone(v);
+const editor=$('#editor'),detailDialog=$('#detail-dialog');
+const filterDefs=[['all','全部'],['loan','借用中'],['available','可借'],['hold','待領取'],['maintenance','保養']];
+function kind(t){return t.condition==='maintenance'?'maintenance':t.loan?'loan':t.queue.length?'hold':'available'}
+function stateText(t){return t.condition==='maintenance'?'保養中':t.loan?(t.loan.due<today()?'已逾期':'借用中'):t.queue.length?'已保留':'可借用'}
+function draftKey(mode,id){return mode+':'+(id||'new')}
+function hasDraft(id){return Object.values(state.drafts).some(d=>d.toolId===id)}
+function viewTools(){const q=state.prefs.query.trim().toLocaleLowerCase();return state.tools.filter(t=>(state.prefs.filter==='all'||kind(t)===state.prefs.filter)&&(!q||[t.id,t.name,t.category,t.home,t.location,t.loan?.person,t.loan?.location,t.loan?.contact,...t.queue.map(q=>q.person)].join(' ').toLocaleLowerCase().includes(q)))}
+function persist(next){try{localStorage.setItem(KEY,JSON.stringify(next));state=next;updateStorage();return true}catch(e){if(activeForm){setFormStatus('儲存失敗，請重試。',true)}else{notice='儲存失敗，請重試。';isError=true;renderNotice()}return false}}
+function updateStorage(){const text=(navigator.onLine?'':'離線 · ')+'儲存於此裝置';if($('#storage-status').textContent!==text)$('#storage-status').textContent=text}
+function prefs(update){const next={...state,prefs:{...state.prefs,...update}};try{localStorage.setItem(KEY,JSON.stringify(next))}catch{}state=next}
+function renderNotice(){const box=$('#notice');box.hidden=!notice&&!state.undo;box.classList.toggle('error',isError);$('#notice-message').textContent=notice||(state.undo?'已'+state.undo.description:'');$('#undo').hidden=!state.undo}
+function row(t){const overdue=t.loan&&t.loan.due<today(),mode=t.loan?'return':'lend',label=t.loan?'歸還':'借出';return '<article class="tool-record"><button class="tool-row" data-select="'+esc(t.id)+'" aria-pressed="'+(state.prefs.selected===t.id)+'"><span class="tool-title"><span class="code">'+esc(t.id)+' / '+esc(t.category)+'</span><strong>'+esc(t.name)+'</strong></span><span class="tool-location">'+esc(t.loan?.person||t.location||t.home)+(t.loan?'<small>'+esc(t.loan.location)+'</small>':'')+'</span><span class="tool-state"><span class="state '+(overdue?'overdue':kind(t)==='hold'?'hold':'')+'">'+(t.loan?dateLabel(t.loan.due)+' 歸還'+(overdue?' · 逾期':''):stateText(t))+'</span><small>'+(t.queue.length?'下一位 '+esc(t.queue[0].person):'無預約')+'</small>'+(hasDraft(t.id)?'<small class="draft-tag">待完成輸入</small>':'')+'</span></button>'+(t.condition!=='maintenance'?'<button class="quick-action" data-quick="'+mode+'" data-tool="'+t.id+'" aria-label="'+label+' '+esc(t.name)+'">'+label+'</button>':'')+'</article>'}
+function detail(t){
+ if(!t)return '<div class="empty">選擇工具，查看借還與預約。</div>';
+ const overdue=t.loan&&t.loan.due<today(),q=t.queue;
+ const primary=t.loan?'<button class="primary" data-action="return" data-tool="'+t.id+'">登記歸還</button>':t.condition!=='maintenance'?'<button class="primary" data-action="lend" data-tool="'+t.id+'">'+(state.drafts[draftKey('lend',t.id)]?'續填借出':q.length?'交給 '+esc(q[0].person):'登記借出')+'</button>':'';
+ return '<div class="detail-head"><div class="detail-code"><span>'+t.id+' / '+esc(t.category)+'</span><span class="state-label">'+stateText(t)+'</span></div><h2>'+esc(t.name)+'</h2></div><div class="detail-body"><div class="current"><p class="eyebrow">'+(t.loan?'目前借用人':'目前位置')+'</p><p class="person">'+esc(t.loan?.person||t.location||t.home)+'</p>'+(t.loan?'<p class="muted">'+esc(t.loan.location)+(t.loan.contact!==t.loan.location?' · '+esc(t.loan.contact):'')+'</p><span class="due '+(overdue?'overdue':'')+'">'+dateLabel(t.loan.started)+' 借出 → '+dateLabel(t.loan.due)+' 歸還'+(overdue?' · 逾期'+Math.ceil((Date.parse(today())-Date.parse(t.loan.due))/86400000)+'天':'')+'</span>':'')+'</div><div class="actions detail-actions">'+primary+(t.condition!=='maintenance'?'<button data-action="reserve" data-tool="'+t.id+'">'+(state.drafts[draftKey('reserve',t.id)]?'續填預約':'新增預約')+'</button>':'<p class="muted">保養完成後，可在編輯工具中恢復借用。</p>')+'</div><div class="queue-head"><h3>預約順位'+(q.length?' · '+q.length:'')+'</h3></div>'+(q.length?'<ol class="queue-list">'+q.map((p,i)=>'<li><span class="seq">'+String(i+1).padStart(2,'0')+'</span><span><strong>'+esc(p.person)+'</strong><small>'+esc(p.contact)+'</small>'+(p.note?'<small>'+esc(p.note)+'</small>':'')+'</span><button aria-label="取消 '+esc(p.person)+' 的預約" data-cancel="'+p.id+'" data-tool="'+t.id+'">×</button></li>').join('')+'</ol>':'<p class="queue-empty">尚無預約</p>')+(t.note?'<p class="note">'+esc(t.note)+'</p>':'')+'<div class="detail-meta"><p>收納位置<br>'+esc(t.home)+'</p><button class="quiet" data-action="edit" data-tool="'+t.id+'">編輯工具</button></div><details class="history"><summary>借還紀錄 · '+t.history.length+'</summary><ul>'+t.history.map(h=>'<li>'+esc(h.action)+' · '+esc(h.person)+'<small>'+dateLabel(h.at)+(h.note?'　'+esc(h.note):'')+'</small></li>').join('')+'</ul></details></div>'
+}
+function bindDetail(root){
+ root.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>openForm(b.dataset.action,b.dataset.tool));
+ root.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{const tool=state.tools.find(t=>t.id===b.dataset.tool),p=tool.queue.find(x=>x.id===b.dataset.cancel);commit(next=>{const t=next.tools.find(x=>x.id===tool.id);t.queue=t.queue.filter(x=>x.id!==p.id);t.history.unshift({at:today(),action:'取消預約',person:p.person,note:p.note})},'取消 '+p.person+' 的預約')});
+}
+function render(){
+ const tools=viewTools();if(!tools.some(t=>t.id===state.prefs.selected)){prefs({selected:tools[0]?.id||null});if(detailDialog.open)detailDialog.close()}
+ $('#new-tool').textContent=state.drafts['new:new']?'繼續新增':'＋ 工具';$('#new-tool').setAttribute('aria-label',state.drafts['new:new']?'繼續新增工具':'新增工具');
+ $('.filters').innerHTML=filterDefs.map(([id,label])=>'<button data-filter="'+id+'" aria-pressed="'+(state.prefs.filter===id)+'">'+label+'<span class="count">'+state.tools.filter(t=>id==='all'||kind(t)===id).length+'</span></button>').join('');
+ $('.filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{prefs({filter:b.dataset.filter});render();$('.filters [data-filter="'+b.dataset.filter+'"]')?.focus()});
+ $('#list').innerHTML=tools.length?tools.map(row).join(''):'<div class="empty"><strong>'+(state.tools.length?'沒有符合的工具':'還沒有工具')+'</strong><span>'+(state.tools.length?'換個關鍵字，或查看所有工具。':'新增第一件工具，或從「資料」還原台帳。')+'</span><br><button data-empty="'+(state.tools.length?'reset':'new')+'">'+(state.tools.length?'顯示全部工具':'新增工具')+'</button></div>';
+ $('#list').querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>select(b.dataset.select));
+ $('#list').querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>{const mode=b.dataset.quick,id=b.dataset.tool;prefs({selected:id});render();openForm(mode,id)});
+ $('#list [data-empty]')?.addEventListener('click',e=>{if(e.currentTarget.dataset.empty==='new')openForm('new');else{$('#query').value='';prefs({filter:'all',query:''});render();$('#query').focus()}});
+ const selected=tools.find(t=>t.id===state.prefs.selected);$('#detail').innerHTML=detail(selected);bindDetail($('#detail'));
+ if(detailDialog.open){$('#mobile-detail').innerHTML=detail(selected);bindDetail($('#mobile-detail'))}
+ renderNotice();
+}
+function select(id){prefs({selected:id});render();if(matchMedia('(max-width:1000px)').matches){$('#mobile-detail').innerHTML=detail(state.tools.find(t=>t.id===id));bindDetail($('#mobile-detail'));detailDialog.showModal();$('.detail-close').focus()}}
+function focusSelected(){requestAnimationFrame(()=>{if(detailDialog.open){$('#mobile-detail [data-action]')?.focus()}else{$('#list [data-select="'+state.prefs.selected+'"]')?.focus()}})}
+function commit(mutate,label,draft){
+ const before=clone(state),next=clone(state);mutate(next);if(draft)delete next.drafts[draft];
+ next.undo={tools:before.tools,drafts:before.drafts,description:label};next.revision=(next.revision||0)+1;
+ if(!persist(next))return false;notice='已'+label;isError=false;render();return true
+}
+function field(name,label,options={}){
+ const type=options.type||'text';return '<label class="field"><span>'+esc(label)+'</span>'+(type==='textarea'?'<textarea name="'+name+'" rows="'+(options.rows||3)+'"></textarea>':type==='select'?'<select name="'+name+'">'+options.choices.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('')+'</select>':'<input name="'+name+'" type="'+type+'"'+(options.required?' required':'')+(options.readonly?' readonly':'')+(type==='date'?' min="'+today()+'"':'')+'>')+(options.hint?'<small>'+esc(options.hint)+'</small>':'')+'</label>'
+}
+function setFormStatus(message,error=false){const el=editor.querySelector('.form-status');if(el){if(el.textContent!==message)el.textContent=message;el.classList.toggle('error',error)}}
+function formValues(form){const result={};for(const el of form.elements)if(el.name)result[el.name]=el.value;return result}
+function closeEditor(){editor.close();activeForm=null;render();focusSelected()}
+function openForm(mode,id){
+ $('#data-menu').open=false;
+ const tool=state.tools.find(t=>t.id===id),key=draftKey(mode,id),savedDraft=state.drafts[key];
+ let title,body='',submit,defaults={};
+ if(mode==='lend'){
+  title=tool.queue.length?'交給下一位':'登記借出';submit='借出';
+  defaults={person:tool.queue[0]?.person||'',contact:tool.queue[0]?.contact||'',location:tool.queue[0]?.contact||'',due:afterDays(7),note:tool.queue[0]?.note||''};
+  body='<div class="context-line">'+esc(tool.name)+(tool.queue.length?'<br>已保留給 '+esc(tool.queue[0].person):'')+'</div>'+field('person','借用人',{required:true,readonly:!!tool.queue.length})+field('contact','戶別 / 聯絡方式',{required:true})+field('location','工具會放在哪裡',{required:true})+field('due','約定歸還日期',{type:'date',required:true})+field('note','借用備註',{type:'textarea'});
+ }else if(mode==='reserve'){
+  title='新增預約';submit='預約';defaults={person:'',contact:'',note:''};
+  body='<div class="context-line">'+esc(tool.name)+'<br>'+(tool.queue.length?'排在 '+esc(tool.queue.at(-1).person)+' 之後':'將成為下一位借用人')+'</div>'+field('person','借用人',{required:true})+field('contact','戶別 / 聯絡方式',{required:true})+field('note','用途 / 交接備註',{type:'textarea'});
+ }else if(mode==='return'){
+  title='登記歸還';submit='歸還';defaults={location:tool.home,note:''};
+  body='<div class="context-line">'+esc(tool.name)+'<br>借用人：'+esc(tool.loan.person)+'</div>'+field('location','歸還位置',{required:true})+field('note','配件與狀況',{type:'textarea',hint:'記下缺件、損壞或已確認的狀況。'})+(tool.queue.length?'<p class="preview">歸還後將保留給 <strong>'+esc(tool.queue[0].person)+'</strong>。</p>':'');
+ }else if(mode==='edit'||mode==='new'){
+  title=mode==='new'?'新增工具':'編輯工具';submit=mode==='new'?'新增':'儲存';defaults={name:tool?.name||'',category:tool?.category||'手工具',home:tool?.home||'',condition:tool?.condition||'ready',note:tool?.note||''};
+  body=field('name','工具名稱',{required:true})+'<div class="form-grid">'+field('category','分類',{required:true})+field('home','收納位置',{required:true})+'</div>'+field('condition','工具狀態',{type:'select',choices:[['ready','可正常使用'],['maintenance','保養中']]})+field('note','配件與使用提醒',{type:'textarea',rows:4});
+ }
+ activeForm={mode,id,key};
+ editor.innerHTML='<form id="operation-form"><div class="editor-head"><div><h2 id="editor-title">'+title+'</h2></div><button type="button" class="icon-button" id="close-editor" aria-label="關閉，保留未完成輸入">×</button></div><div class="form-body">'+body+'</div><div class="form-footer"><p class="form-status" role="status">'+(savedDraft?'已恢復未完成輸入':'輸入自動保留')+'</p><div class="actions"><button type="button" id="discard-draft">放棄</button><button class="primary" type="submit">'+submit+'</button></div></div></form>';
+ const form=$('#operation-form');const values=savedDraft?.values||defaults;
+ for(const [name,value] of Object.entries(values))if(form.elements.namedItem(name))form.elements.namedItem(name).value=value;
+ $('#close-editor').onclick=closeEditor;
+ $('#discard-draft').onclick=()=>{const next=clone(state);delete next.drafts[key];if(persist(next))closeEditor()};
+ let composing=false;
+ form.addEventListener('compositionstart',()=>composing=true);form.addEventListener('compositionend',()=>composing=false);
+ form.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.isComposing||composing))e.preventDefault()});
+ form.oninput=()=>{const next=clone(state);next.drafts[key]={mode,toolId:id||null,values:formValues(form)};if(persist(next)&&editor.querySelector('.form-status').classList.contains('error'))setFormStatus(savedDraft?'已恢復未完成輸入':'輸入自動保留')};
+ form.onchange=form.oninput;
+ form.onsubmit=e=>{e.preventDefault();if(composing)return;submitForm(form)};
+ editor.showModal();
+ const first=form.querySelector('input:not([readonly]),textarea,select');first?.focus();
+}
+function submitForm(form){
+ const {mode,id,key}=activeForm,values=formValues(form),tool=state.tools.find(t=>t.id===id);
+ const required=mode==='new'||mode==='edit'?['name','category','home']:mode==='return'?['location']:mode==='lend'?['person','contact','location','due']:['person','contact'];
+ for(const name of required){if(!values[name]?.trim()){setFormStatus('請填寫'+form.elements.namedItem(name).closest('label').querySelector('span').textContent+'。',true);form.elements.namedItem(name).focus();return}}
+ if((mode==='new'||mode==='edit')&&values.condition==='maintenance'&&tool?.loan){setFormStatus('請先登記歸還，再將工具設為保養中。',true);return}
+ let newId;
+ const labels={lend:'借出 '+(tool?.name||''),reserve:'保留 '+(tool?.name||'')+' 給 '+values.person,return:'登記 '+(tool?.name||'')+' 歸還',edit:'更新工具',new:'新增工具'};
+ const ok=commit(next=>{
+  const t=next.tools.find(t=>t.id===id);
+  if(mode==='lend'){t.loan={person:values.person,contact:values.contact,location:values.location,due:values.due,started:today(),note:values.note};if(t.queue.length)t.queue.shift();t.history.unshift({at:today(),action:'借出',person:values.person,note:values.note})}
+  if(mode==='reserve'){t.queue.push({id:'Q'+Date.now(),person:values.person,contact:values.contact,note:values.note,created:today()});t.history.unshift({at:today(),action:'預約',person:values.person,note:values.note})}
+  if(mode==='return'){t.history.unshift({at:today(),action:'歸還',person:t.loan.person,note:values.note});t.location=values.location;t.loan=null}
+  if(mode==='edit'){if(!t.loan&&(!t.location||t.location===t.home))t.location=values.home;Object.assign(t,values)}
+  if(mode==='new'){newId='T'+String(Math.max(0,...next.tools.map(t=>Number(t.id.slice(1))||0))+1).padStart(2,'0');next.tools.push({id:newId,...values,loan:null,queue:[],history:[]});next.prefs={...next.prefs,filter:'all',query:'',selected:newId}}
+ },labels[mode],key);
+ if(ok){editor.close();activeForm=null;if(newId)$('#query').value='';render();focusSelected()}
+}
+function simpleDialog(title,body,button,action){
+ activeForm=null;editor.innerHTML='<div class="editor-head"><h2 id="editor-title">'+title+'</h2><button class="icon-button" id="close-editor" aria-label="關閉">×</button></div><div class="form-body">'+body+'</div><div class="form-footer"><p class="form-status" role="status"></p><div class="actions"><button id="cancel-simple">取消</button><button class="primary" id="confirm-simple">'+button+'</button></div></div>';
+ $('#close-editor').onclick=()=>editor.close();$('#cancel-simple').onclick=()=>editor.close();$('#confirm-simple').onclick=action;$('#data-menu').open=false;editor.showModal()
+}
+$('#query').addEventListener('input',e=>{prefs({query:e.target.value});render()});
+$('#new-tool').onclick=()=>openForm('new');
+$('.detail-close').onclick=()=>{detailDialog.close();focusSelected()};
+detailDialog.addEventListener('close',()=>focusSelected());
+editor.addEventListener('cancel',()=>{activeForm=null;requestAnimationFrame(()=>{render();focusSelected()})});
+$('#dismiss-notice').onclick=()=>{notice='';isError=false;$('#notice').hidden=true};
+$('#undo').onclick=()=>{if(!state.undo)return;const next=clone(state);next.tools=next.undo.tools;next.drafts=next.undo.drafts;next.undo=null;next.revision++;if(persist(next)){notice='已復原上一個動作';isError=false;render();focusSelected()}};
+$('#export').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)+'\n'],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='借物所-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#data-menu').open=false;notice='已匯出 '+state.tools.length+' 件工具與 '+Object.keys(state.drafts).length+' 份未完成輸入';isError=false;renderNotice()};
+$('#import').onclick=()=>$('#import-file').click();
+$('#import-file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{imported=JSON.parse(await file.text());if(imported.format!=='borrow-room/1'||!Array.isArray(imported.tools)||!imported.drafts||!imported.prefs)throw new Error('format');
+ simpleDialog('還原工具台帳','<p class="preview">'+esc(file.name)+'</p><p>內含 <strong>'+imported.tools.length+' 件工具</strong>、'+imported.tools.reduce((n,t)=>n+t.queue.length,0)+' 筆預約與 '+Object.keys(imported.drafts).length+' 份未完成輸入。</p><p class="muted">還原後會取代目前的台帳。</p>','還原資料',()=>{
+ if(persist(imported)){editor.close();imported=null;notice='已還原完整台帳';isError=false;$('#query').value=state.prefs.query;render()}
+ })}catch{simpleDialog('讀取失敗','<p>請選擇由借物所匯出的 JSON 資料檔。</p>','重新選擇',()=>{editor.close();$('#import-file').click()})}
+ e.target.value=''
+};
+$('#clear').onclick=()=>simpleDialog('清空資料','<p>將清除這個裝置的 '+state.tools.length+' 件工具、借還紀錄、預約與未完成輸入。</p><p class="muted">需要保留時，先從「資料」匯出。</p>','清空全部資料',()=>{const next={format:'borrow-room/1',tools:[],drafts:{},prefs:{filter:'all',query:'',selected:null},revision:0};if(persist(next)){editor.close();if(detailDialog.open)detailDialog.close();notice='台帳已清空';$('#query').value='';render()}});
+window.addEventListener('online',updateStorage);window.addEventListener('offline',updateStorage);
+window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue&&!activeForm){state=JSON.parse(e.newValue);$('#query').value=state.prefs.query;render()}});
+try{
+ const stored=localStorage.getItem(KEY);state=stored?JSON.parse(stored):await fetch('../fixture.json').then(r=>r.json());
+ if(!stored)persist(state);$('#query').value=state.prefs.query;updateStorage();render();
+ if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
+}catch(e){$('#list').innerHTML='<div class="empty"><strong>台帳尚未載入</strong><p>重新整理以再次讀取。</p><button onclick="location.reload()">重新整理</button></div>';console.error(e)}
