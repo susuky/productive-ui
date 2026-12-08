@@ -1,0 +1,104 @@
+{
+  "version": "candidate-v2",
+  "run": "run1",
+  "results": [
+    {
+      "name": "phone direct lend hands the same reserved tool to the next person",
+      "status": "passed",
+      "detail": {
+        "before": "/home/nvidia/ping/productive-ui/evidence/v08/borrowed-evolution-243/candidate-v2-operations-run1/02-before-handoff.json",
+        "after": "/home/nvidia/ping/productive-ui/evidence/v08/borrowed-evolution-243/candidate-v2-operations-run1/03-after-handoff.json",
+        "queueIds": [
+          "Q05"
+        ],
+        "focus": {
+          "tag": "BUTTON",
+          "action": null,
+          "selected": "T04",
+          "reservation": null,
+          "text": "T04 / 搬運工具摺疊推車 · 150公斤王思瑜C棟 10樓，共用回收區12/15 歸還下一位 何承翰"
+        }
+      }
+    },
+    {
+      "name": "phone direct return preserves the following reservation and actual history",
+      "status": "passed",
+      "detail": {
+        "before": "/home/nvidia/ping/productive-ui/evidence/v08/borrowed-evolution-243/candidate-v2-operations-run1/04-before-return.json",
+        "after": "/home/nvidia/ping/productive-ui/evidence/v08/borrowed-evolution-243/candidate-v2-operations-run1/05-after-return.json",
+        "queueIds": [
+          "Q05"
+        ],
+        "focus": {
+          "tag": "BUTTON",
+          "action": null,
+          "selected": "T04",
+          "reservation": null,
+          "text": "T04 / 搬運工具摺疊推車 · 150公斤工具間 B-04已保留下一位 何承翰"
+        }
+      }
+    },
+    {
+      "name": "phone new reservation appends after the retained next person",
+      "status": "passed",
+      "detail": {
+        "before": "/home/nvidia/ping/productive-ui/evidence/v08/borrowed-evolution-243/candidate-v2-operations-run1/06-before-new-reservation.json",
+        "after": "/home/nvidia/ping/productive-ui/evidence/v08/borrowed-evolution-243/candidate-v2-operations-run1/07-after-new-reservation.json",
+        "openModals": 1,
+        "focus": {
+          "tag": "BUTTON",
+          "action": "reserve",
+          "selected": null,
+          "reservation": null,
+          "text": "新增預約"
+        },
+        "queue": [
+          {
+            "id": "Q05",
+            "person": "何承翰",
+            "contact": "A棟 4樓",
+            "note": "搬盆栽",
+            "created": "2026-12-07"
+          },
+          {
+            "id": "Q1796700077515",
+            "person": "張維庭・週末木工共學小組（D棟三樓）",
+            "contact": "D棟 3樓",
+            "note": "\n還在確認借用日期。\n希望保留完整配件，收到老師回覆後再完成登記。",
+            "created": "2026-12-08"
+          }
+        ]
+      }
+    },
+    {
+      "name": "phone cancellation Undo restores complete order in the active workspace",
+      "status": "passed",
+      "detail": {
+        "before": "/home/nvidia/ping/productive-ui/evidence/v08/borrowed-evolution-243/candidate-v2-operations-run1/08-before-cancel.json",
+        "after": "/home/nvidia/ping/productive-ui/evidence/v08/borrowed-evolution-243/candidate-v2-operations-run1/09-after-cancel-undo.json",
+        "undoInsideDetail": true,
+        "extraCloseActivations": 0,
+        "focus": {
+          "tag": "BUTTON",
+          "action": "lend",
+          "selected": null,
+          "reservation": null,
+          "text": "交給 何承翰"
+        }
+      }
+    },
+    {
+      "name": "existing-loan field native middle insertion Undo Redo Save and Reload",
+      "status": "passed",
+      "detail": {
+        "original": "B棟 5樓",
+        "typed": "B棟 updated 5樓",
+        "undo": "B棟 5樓",
+        "redo": "B棟 updated 5樓",
+        "before": "/home/nvidia/ping/productive-ui/evidence/v08/borrowed-evolution-243/candidate-v2-operations-run1/10-before-native-correction.json",
+        "after": "/home/nvidia/ping/productive-ui/evidence/v08/borrowed-evolution-243/candidate-v2-operations-run1/11-native-correction-reloaded.json"
+      }
+    }
+  ],
+  "pageErrors": []
+}

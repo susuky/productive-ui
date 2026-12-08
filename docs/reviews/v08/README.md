@@ -1,5 +1,16 @@
 # v0.8 review and iteration record
 
+## Latest sealed work and delivered refinements
+
+- [Actual cold244](actual-cold-244/03-sealed-final-review.md): Atlas241 8.4/10, Kanso239 8.5/10, original tasks and complete cold reopens.
+- [Five-product cold242](ordinary-cold-242/product-review-sealed.md): 89.25 / 89.25 / 93 / 94 / 97.25, with the original rubric and native evidence.
+- [Skill cold242](ordinary-cold-242/skill-review-sealed.md): 85.75/100 and independent sole-Skill adoption.
+- [Ordinary-build cold240](sole-skill-cold-240/PRODUCT-SCORE.md) and [adoption](sole-skill-cold-240/ADOPTION.md): original 89/100 product and specialist retention decisions.
+- [Atlas241 actual delivery](atlas-refinement-241/RESULTS.md): complete source, native records and five new paired views.
+- [Borrowed243](borrowed-evolution-243/HANDOFF.md): direct loan/queue correction, complete native continuity and public archived-source replay.
+- [Catalog and material245](catalog-density-245/RESULTS.md): operational queries, actual layout selection and readable selected metadata.
+
+
 ## Current integrated entries and sealed judgments
 
 The [fresh cold211 package review](ordinary-cold-211/phase2-report.md) chooses Productive UI as the sole daily UI/UX Skill for its five operated product jobs after reading the current workflows of nine alternatives. Its product scores were sealed before the Skill and upstream sources were read. The delivered Atlas213 and Kanso222 versions have complete native and actual-service evidence; their new independent review is in progress.

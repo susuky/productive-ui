@@ -1,0 +1,21 @@
+--- a/skills/productive-ui/scripts/material-system.py
++++ b/skills/productive-ui/scripts/material-system.py
+@@ -189,7 +189,7 @@
+ <div><p class="pui-eyebrow">{object}</p><h1 class="pui-display">{name}</h1><p class="pui-lead">{task}</p></div>
+ <div class="pui-surface"><p class="pui-meta">Composition</p><p>{reason}</p></div>
+ </section>
+-<div class="pui-workspace" data-layout="split">
++<div class="pui-workspace" data-layout="{layout}">
+ <section aria-label="{object}"><div class="pui-section-head"><h2 class="pui-title">{object}</h2><span class="pui-meta">{count}</span></div>
+ <div class="pui-collection">{rows}</div></section>
+ <form id="edit" class="pui-surface pui-form"><h2 class="pui-title">{action}</h2>
+--- a/skills/productive-ui/assets/production.css
++++ b/skills/productive-ui/assets/production.css
+@@ -76,6 +76,7 @@
+ button.pui-record:hover, a.pui-record:hover { background: var(--color-surface); }
+ .pui-record[aria-pressed="true"], .pui-record[aria-selected="true"], .pui-record[data-selected="true"] {
+   background: var(--color-selection); color: var(--color-selection-text); border-inline-start-color: var(--color-accent);
++  --color-muted: var(--color-selection-text);
+ }
+ .pui-record-main { display: grid; min-inline-size: 0; gap: .25rem; }
+ .pui-record-main strong { font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }

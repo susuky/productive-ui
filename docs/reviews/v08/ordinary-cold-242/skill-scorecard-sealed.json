@@ -1,0 +1,95 @@
+{
+  "reviewer": "ordinary-cold-242",
+  "phase": "installed-skill-adoption",
+  "sealed_on": "2026-12-08",
+  "protocol": "docs/reviews/v08/ordinary-cold-242/skill-protocol.md",
+  "product_phase1_unchanged": true,
+  "package": {
+    "path": ".artifacts/ordinary-cold-242/installed-package/skills/productive-ui",
+    "published_commit": "af282d79147d870c02ead72275bd4c9d07266b06",
+    "files": 57,
+    "origin_record": "evidence/v08/ordinary-cold-242/installed-package-origin.json"
+  },
+  "questions": {
+    "sole_ui_ux_skill": {
+      "answer": "是",
+      "reason": "我願意讓它作唯一 UI/UX 方法入口，由能讀畫面與操作工具的代理承擔設計。任務、構圖、實作、接續和修整在同一工作方法內；框架與平台官方文件仍依 protocol 作查詢來源。"
+    },
+    "novice_world_class": {
+      "answer": "有可行路徑",
+      "reason": "非設計背景使用者可以只給目標，代理依具體構圖、字體、首屏、狀態與真實任務方法做取捨。實測支持一輪有效改善；本輪沒有新手群體成功率或同模型多 Skill 生成實驗，結論是路徑可行。"
+    },
+    "autonomous_improvement": {
+      "answer": "是，本輪已完成一個具體演練",
+      "reason": "reviewer 看材料預覽後自行發現工作內容過低、預覽結構差異不足與對比問題，選擇並實作修整；root 無設計介入，按 runner 執行。phone 核對內容與主要動作進入首屏，取書、復原、鍵盤與同 profile 重開通過。"
+    }
+  },
+  "dimensions": [
+    {
+      "id": "design_decisions",
+      "name": "設計判斷的具體程度",
+      "weight": 30,
+      "score": 9,
+      "weighted": 27,
+      "reason": "任務到構圖、字體、狀態與修理表可落成決策；書店與工作台 worked examples 具體。材料預覽的 split/stack 語意仍留給代理再轉譯。"
+    },
+    {
+      "id": "autonomous_feedback",
+      "name": "自主回饋與修正",
+      "weight": 25,
+      "score": 8.5,
+      "weighted": 21.25,
+      "reason": "能依畫面與任務完成一輪有可見收益的修整；看圖、取捨與實作由代理執行，audit 的結果範圍清楚。本輪只跑一項小型新 fixture 的修整路徑。"
+    },
+    {
+      "id": "novice_usability",
+      "name": "非設計背景的可用性",
+      "weight": 15,
+      "score": 8,
+      "weighted": 12,
+      "reason": "普通語言入口、代理負責決策、範例與修理表降低使用者設計負擔。英文核心篇幅與多章路由、intent 和命令參數仍給執行代理較高閱讀與整合成本。"
+    },
+    {
+      "id": "sole_coverage",
+      "name": "唯一 skill 的涵蓋與取捨",
+      "weight": 15,
+      "score": 8.5,
+      "weighted": 12.75,
+      "reason": "日用 web 產品從 brief 到返訪與視覺修整的主線完整，且有平台、圖表與圖解路由。比較九個官方來源後，我仍選它作日用單一方法入口；專門平台分支的判斷來自文件閱讀。"
+    },
+    {
+      "id": "commands",
+      "name": "命令的實際可用性與成本",
+      "weight": 10,
+      "score": 8,
+      "weighted": 8,
+      "reason": "搜尋、materialize、CLI audit/axe、函式 audit/measure 都產出可讀結果。print production workbench 無搜尋結果；split/stack 未改變我預期的工作區關係；預覽有 4.48 對比 finding 與英語通用表單。"
+    },
+    {
+      "id": "evidence",
+      "name": "證據與結論的連結",
+      "weight": 5,
+      "score": 9.5,
+      "weighted": 4.75,
+      "reason": "Skill 明確要求真實畫面、同內容前後與獨立觀察。CLI 保留 executionSuccessful、finding、manual 與 geometry 範圍；本輪可直接定位到圖、JSON 和日誌。"
+    }
+  ],
+  "total": 85.75,
+  "practical_exercises": [
+    "10-skill-command-exercise.mjs: catalog queries, rendered audit CLI with axe, auditInterface, measureWorkspace",
+    "11-skill-material-previews.mjs: split/stack materialization and desktop/mobile native previews",
+    "12-skill-refinement.mjs: authored pickup fixture, matched geometry, keyboard selection, collect/undo/recollect, same-profile reopen"
+  ],
+  "competitor_evidence": {
+    "official_repositories_read": 9,
+    "competitor_runtimes_executed": 0,
+    "type": "官方文件方法比較",
+    "source_record": "docs/reviews/v08/ordinary-cold-242/skill-official-sources.json"
+  },
+  "causal_interpretation": "五個產品分數是使用成品的獨立觀察；本輪 Skill 演練是單一代理依 frozen package 完成修整。沒有以分數推估 Skill 的因果增益或競品實測排名。",
+  "remaining_observed_costs": [
+    "layout=stack 的生成材料未給出預期的清單／明細上下工作區。",
+    "材料預覽要由代理改成產品語彙與狀態 owner；phone 首屏初始有大量任務與構圖說明。",
+    "catalog 的工作台查詢未命中，需要代理回到 brief 自行形成方向。"
+  ]
+}

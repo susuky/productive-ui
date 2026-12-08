@@ -189,7 +189,7 @@ def preview(system):
 <div><p class="pui-eyebrow">{object}</p><h1 class="pui-display">{name}</h1><p class="pui-lead">{task}</p></div>
 <div class="pui-surface"><p class="pui-meta">Composition</p><p>{reason}</p></div>
 </section>
-<div class="pui-workspace" data-layout="split">
+<div class="pui-workspace" data-layout="{layout}">
 <section aria-label="{object}"><div class="pui-section-head"><h2 class="pui-title">{object}</h2><span class="pui-meta">{count}</span></div>
 <div class="pui-collection">{rows}</div></section>
 <form id="edit" class="pui-surface pui-form"><h2 class="pui-title">{action}</h2>

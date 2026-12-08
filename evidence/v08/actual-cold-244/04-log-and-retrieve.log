@@ -1,0 +1,31 @@
+{"start":"atlas","service":"private","pid":2778465}
+{"capture":"04-atlas-reopened-draft","url":"http://127.0.0.1:25010/#/train?session=3a14f43f-c23d-4f4e-99a7-a4d84227c4ed","title":"Workouts · Training Atlas","viewport":{"w":1440,"h":960}}
+{"capture":"04-atlas-two-sets-logged","url":"http://127.0.0.1:25010/#/train?session=3a14f43f-c23d-4f4e-99a7-a4d84227c4ed","title":"Workouts · Training Atlas","viewport":{"w":1440,"h":960}}
+{"closed":"atlas","component":"entire persistent browser"}
+{"closed":"atlas","component":"owned server","pid":2778465,"exitCode":0}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 12000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: 'Save changes', exact: true }).first()[22m
+[2m    - locator resolved to <button type="button" aria-label="Save changes" data-ux-action="save_workout" class="btn primary small session-save-inline">Save</button>[22m
+[2m  - attempting click action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m  - element was detached from the DOM, retrying[22m
+
+    at withProduct.prefix (/home/nvidia/ping/productive-ui/.artifacts/actual-cold-244/04-log-and-retrieve.mjs:15:164)
+    at async withProduct (/home/nvidia/ping/productive-ui/.artifacts/actual-cold-244/review-runtime.mjs:40:3)
+    at async file:///home/nvidia/ping/productive-ui/.artifacts/actual-cold-244/04-log-and-retrieve.mjs:2:1 {
+  log: [
+    "  - waiting for getByRole('button', { name: 'Save changes', exact: true }).first()",
+    '    - locator resolved to <button type="button" aria-label="Save changes" data-ux-action="save_workout" class="btn primary small session-save-inline">Save</button>',
+    '  - attempting click action',
+    '    - waiting for element to be visible, enabled and stable',
+    '  - element was detached from the DOM, retrying'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.15.0

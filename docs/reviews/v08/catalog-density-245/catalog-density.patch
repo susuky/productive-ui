@@ -1,0 +1,43 @@
+--- a/skills/productive-ui/scripts/design-catalog.py
++++ b/skills/productive-ui/scripts/design-catalog.py
+@@ -42,7 +42,7 @@
+         if args.density and entry.get("density") != args.density:
+             continue
+         title = words(entry["id"] + " " + entry["title"])
+-        keywords = words(" ".join(entry.get("keywords", [])))
++        keywords = words(" ".join([*entry.get("keywords", []), entry.get("density", "")]))
+         description = words(" ".join(str(entry.get(key, "")) for key in
+                             ["composition", "use_when", "material", "display_font",
+                              "body_font", "creator", "review_actions", "version_scope"]))
+--- a/skills/productive-ui/data/design-catalog.json
++++ b/skills/productive-ui/data/design-catalog.json
+@@ -65,7 +65,8 @@
+         "訓練",
+         "訓練紀錄",
+         "儀表板",
+-        "紀錄"
++        "紀錄",
++        "operations"
+       ],
+       "density": "compact",
+       "rtl": true,
+@@ -129,7 +130,8 @@
+         "metrics",
+         "監測",
+         "儀表板",
+-        "分析"
++        "分析",
++        "operations"
+       ],
+       "density": "compact",
+       "rtl": true,
+@@ -221,7 +223,8 @@
+         "inventory",
+         "maintenance records",
+         "工單",
+-        "庫存"
++        "庫存",
++        "operations"
+       ],
+       "density": "compact",
+       "rtl": true,

@@ -1,0 +1,66 @@
+import fs from 'node:fs';
+import {withApp,capture,BASE,EVIDENCE} from './harness.mjs';
+const inputs=JSON.parse(fs.readFileSync(BASE+'/inputs.json','utf8'));
+await withApp('stillwork',async page=>{
+ await page.getByRole('button',{name:'Documents',exact:true}).click();
+ await capture(page,'stillwork','08-reopened-document-draft');
+ await page.getByRole('textbox',{name:'Document title',exact:true}).fill('冬季書展提案 — 工作稿');
+ await page.getByRole('textbox',{name:'Document text',exact:true}).fill(inputs.stillwork.document);
+ await page.getByRole('button',{name:'Save',exact:true}).click();
+ await page.getByRole('textbox',{name:'Document text',exact:true}).press('Control+Home');
+ await capture(page,'stillwork','09-saved-long-document');
+ await page.getByRole('button',{name:'Read',exact:true}).click();
+ await capture(page,'stillwork','10-read-document');
+});
+await withApp('bookshop',async page=>{
+ await page.getByRole('button',{name:'待預留，1 本',exact:true}).click();
+ await capture(page,'bookshop','06-reopened-list');
+ await page.getByRole('textbox',{name:'怎麼稱呼你',exact:true}).fill(inputs.bookshop.name);
+ await page.getByRole('textbox',{name:'電話或 Email',exact:true}).fill(inputs.bookshop.phone);
+ await page.getByRole('textbox',{name:'哪天來取書',exact:true}).fill('2026-12-12');
+ await page.getByRole('textbox',{name:'給書店的備註 選填',exact:true}).fill(inputs.bookshop.note);
+ await capture(page,'bookshop','07-filled-reservation');
+ await page.getByRole('button',{name:'確認預留',exact:true}).click();
+ await capture(page,'bookshop','08-reservation-confirmed');
+ await page.keyboard.press('Escape');
+ await page.getByRole('button',{name:'取書台',exact:true}).click();
+ await capture(page,'bookshop','09-pickup-desk');
+});
+await withApp('photography',async page=>{
+ await page.getByRole('link',{name:'詢問拍攝',exact:true}).click();
+ await page.waitForTimeout(400);
+ await capture(page,'photography','08-reopened-inquiry');
+ await page.getByRole('button',{name:'寄送詢問',exact:true}).click();
+ const download=page.waitForEvent('download');
+ await page.getByRole('button',{name:'下載郵件 .eml ↓',exact:true}).click();
+ const file=await download;await file.saveAs(EVIDENCE+'/photography-inquiry.eml');
+ console.log(JSON.stringify({app:'photography',download:file.suggestedFilename(),saved:'photography-inquiry.eml'}));
+ await page.keyboard.press('Escape');
+ await page.getByRole('link',{name:'工作室',exact:true}).click();
+ await page.waitForTimeout(400);
+ await capture(page,'photography','09-studio');
+});
+await withApp('morrow',async page=>{
+ await page.getByRole('searchbox',{name:'Search print jobs',exact:true}).fill('冬季書展');
+ await page.getByRole('button',{name:/^冬季書展 A5 導覽單 300/}).click();
+ await capture(page,'morrow','06-reopened-job');
+ await page.getByRole('button',{name:'Compare',exact:true}).click();
+ await capture(page,'morrow','07-compare');
+ await page.keyboard.press('Escape');
+ await page.getByRole('spinbutton',{name:'Copies',exact:true}).fill('350');
+ await page.getByRole('combobox',{name:'Production state',exact:true}).selectOption({label:'Ready'});
+ await page.getByRole('button',{name:'Save job',exact:true}).click();
+ await page.getByText('Price breakdown',{exact:true}).click();
+ await capture(page,'morrow','08-revised-ready');
+});
+await withApp('frame',async (page,context)=>{
+ await page.getByRole('searchbox',{name:'搜尋作品、客人或編號',exact:true}).fill('許若青');
+ await page.getByRole('button',{name:/^海邊散步 許若青/}).click();
+ await capture(page,'frame','06-reopened-case');
+ await page.getByRole('button',{name:'確認並製作',exact:true}).click();
+ await capture(page,'frame','07-production');
+ const quote=await context.newPage();
+ await quote.goto('file://'+EVIDENCE+'/frame-quote.html',{waitUntil:'load'});
+ await capture(quote,'frame','08-downloaded-quote');
+ await quote.close();
+});
