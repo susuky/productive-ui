@@ -40,3 +40,11 @@ The `screens/` evidence directory contains the same pair for Borrowed, Morrow, M
 The original controller and phase scripts are kept beside this report. `controller.cjs` uses the complete native fixtures and an independent Chrome executable matching Playwright. `cache-before.cjs` starts the owned server and installs the original runtime; `cache-without-worker-update.cjs` records the retained-old-worker behavior; `cache-after-first.cjs` requests the actual installed updates; `final-cold.cjs` closes the whole browser/server, restarts offline before first navigation, and reads the native exports. `finalize-evidence.py` compares the complete downloaded values and summarizes the unchanged quality checks.
 
 The recorded source roots, native downloads, actual network observations and process IDs are retained under the evidence directory. Original owned ports 26520–26524 and both Chrome processes were closed after the replay; the controller exited 0. Formal Training Atlas and Kanso applications were unchanged.
+
+## Public delivery and search notification
+
+At Git revision `7a4ed5f6ee6b8ce4d19feefe96c332c02437532b`, the published site was requested over real HTTP: all **273 requests** matched the built publication, including 26 sitemap routes and the current app sources. [Actual public result](../../../../../evidence/v08/release-checks/cache-update-331/public-http-current.json).
+
+The 13 genuinely changed indexable URLs were submitted through the existing IndexNow workflow. The service returned HTTP **200**, outcome **received**. [Original receipt](../../../../../evidence/v08/release-checks/cache-update-331/indexnow-receipt/indexnow-response.json). Search-position acceptance remains open.
+
+The following case-viewer test repair and complete existing CI follow-through are recorded in [case-links-333](../case-links-333/README.md).
