@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "/home/nvidia/ping/productive-ui/.artifacts/atlas-cold-343/phase2/official/nextlevelbuilder--ui-ux-pro-max-skill/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/search.py",
+    "focus keyboard navigation",
+    "--stack",
+    "winui"
+  ],
+  "exitCode": 0,
+  "stdout": "## UI Pro Max Stack Guidelines\n**Stack:** winui | **Query:** focus keyboard navigation\n**Source:** stacks/winui.csv | **Found:** 3 results\n\n### Result 1\n- **Category:** Accessibility\n- **Guideline:** Support keyboard navigation\n- **Description:** Full keyboard accessibility\n- **Do:** Tab navigation and access keys for all controls\n- **Don't:** Mouse-only interactions\n- **Code Good:** <Button AccessKey=\"S\" Content=\"Save\"/>\n- **Code Bad:** Interactive elements unreachable by keyboard\n- **Severity:** High\n- **Docs URL:** https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions\n- **Applies To:** winui current windows app sdk\n- **Status:** active\n- **Verified At:** 2026-08-13\n\n### Result 2\n- **Category:** Controls\n- **Guideline:** Use ContentDialog for modal interactions\n- **Description:** Standard modal dialog pattern\n- **Do:** ContentDialog for confirmations and input\n- **Don't:** Custom overlay Panel as dialog\n- **Code Good:** <ContentDialog Title=\"Delete?\" PrimaryButtonText=\"Delete\" CloseButtonText=\"Cancel\"/>\n- **Code Bad:** Grid overlay with manual focus trapping\n- **Severity:** Medium\n- **Docs URL:** https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/dialogs-and-flyouts/dialogs\n- **Applies To:** winui current windows app sdk\n- **Status:** active\n- **Verified At:** 2026-08-13\n\n### Result 3\n- **Category:** Navigation\n- **Guideline:** Handle back navigation\n- **Description:** WinUI 3 uses NavigationView.BackRequested instead of UWP SystemNavigationManager\n- **Do:** Register NavigationView.BackRequested handler and manage back stack\n- **Don't:** Ignoring back navigation\n- **Code Good:** navigationView.BackRequested += OnBackRequested;\n- **Code Bad:** No back button support\n- **Severity:** Medium\n- **Docs URL:** https://learn.microsoft.com/en-us/windows/apps/develop/ui/navigation/navigation-history-and-backwards-navigation\n- **Applies To:** winui current windows app sdk\n- **Status:** active\n- **Verified At:** 2026-08-13\n\n",
+  "stderr": ""
+}

@@ -1,0 +1,19 @@
+import os
+import os,json,socket,pathlib,sys,datetime
+E=pathlib.Path(os.environ.get('KANSO_REVIEW_EVIDENCE',str(Path(__file__).resolve().parents[1]/'evidence')))
+label=sys.argv[1]
+ids=json.loads((E/'owned-close-pids.json').read_text()) if (E/'owned-close-pids.json').exists() else []
+alive=[]
+for pid in ids:
+ p=pathlib.Path('/proc')/str(pid)/'stat'
+ if p.exists():
+  raw=p.read_text();state=raw.split(') ')[1].split()[0]
+  if state!='Z':alive.append({'pid':pid,'state':state})
+ports=[]
+for port in range(26740,26760):
+ s=socket.socket();s.settimeout(.15)
+ opened=s.connect_ex(('127.0.0.1',port))==0;s.close()
+ ports.append({'port':port,'listening':opened,'preexistingException':port==26750})
+out={'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'trackedOwnedPids':ids,'ownedAlive':alive,'ports':ports,'allOwnedClosed':not alive,'expectedFreePortsClosed':all(not p['listening'] for p in ports if p['port']!=26750),'preexisting26750':'PID2065 python, started2026-12-04, root independently observed; preserved'}
+(E/(label+'.json')).write_text(json.dumps(out,indent=2))
+print(json.dumps(out))

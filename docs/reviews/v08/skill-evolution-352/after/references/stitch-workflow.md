@@ -1,0 +1,66 @@
+# Move a working screen through Stitch and back into source
+
+Use this route when the user wants an existing screen in Stitch, a design-system/screen workflow on its canvas, or variants generated from that project. Use the connected Stitch MCP tools and their actual schemas. A separate instruction package is unnecessary.
+
+## Capture the actual state
+
+Open the working app in the existing browser, finish its save/draft flow and operate the state to capture. For a new design, render the representative slice first. Capture desktop and phone separately when both are part of the brief.
+
+```js
+import { captureDesign } from "<skill>/scripts/capture-design.mjs";
+
+const capture = await captureDesign(page, {
+  out: ".stitch/intake-desktop",
+  title: "/intake",
+  notes: "Primary object: today's pending intake. Keep the selected record, full note and Save behavior."
+});
+```
+
+The helper exports the rendered DOM with computed styling, complete current form values, canvas images, visible pseudo-elements and readable type-role metadata. Its fixed presentation replay restores native dialog/popover state, backdrop, focus, caret/selection and element/window scroll at the captured viewport. Referenced image and CSS assets become local data URLs. It writes:
+
+- `screen.html`: a static version of the operated state.
+- `screen.png`: the actual current browser view.
+- `DESIGN.md`: observed roles and the implementation notes supplied by the agent.
+- `capture.json`: source route, viewport, actual asset reads, exact offline presentation comparison and incomplete items.
+
+Inspect `status`, `verification`, `failed` and `warnings`. Before reporting complete, the helper opens the file in an independent browser context with offline mode set before its first navigation. It compares every captured full form value, element bound, scroll position, focus/selection, native top-layer state and backdrop style. A mismatch or unexecuted verification returns `partial` with the exact difference. Small CSS pixel-serialization errors are corrected to the sampled geometry and then compared exactly.
+
+The exported executable code is a fixed presentation routine using inert captured data. Original application scripts and event handlers are removed. The source application continues to own editing and saving. Open the result in a fresh profile already offline, at the recorded viewport, DPR and scale; inspect its screenshot beside the source and compare the complete operated values. Preserve leading/trailing newlines and non-empty selections in the input.
+
+An inaccessible resource, iframe or open shadow component needs a component-specific export. Multiple open top-layer surfaces report their unresolved stacking-order check. Resolve the reported item, recapture and inspect the actual recipient result. Desktop and phone captures have their own sampled geometry.
+
+Read the project's source tokens and components. Complete DESIGN.md with the product's visual thesis, semantic colors, typography, density, geometry, meaningful motion, component states and responsive behavior. Link shared token files or export the actual DTCG system through the existing `export-design-system.py`. Keep product behavior and data contracts in the handoff.
+
+## Use the connected project
+
+Discover the available Stitch tools before issuing mutations. The current [official code-to-design workflow](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-design/skills/code-to-design/SKILL.md) and [upload workflow](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-design/skills/upload-to-stitch/SKILL.md) distinguish two MCP generations:
+
+| Connected API | Project and file route |
+|---|---|
+| `/mcp/v2` | Use `project_list` to identify the authorized project. Save UTF-8 HTML and DESIGN.md through `file_save`, then place each user-visible file through `canvas_add`. |
+| `/mcp/v1` | Use `list_projects`; use the service's available upload/screen tools or the official upload utility for binary/large files. Read the actual tool schema and returned resource IDs. |
+
+For v2, `file_save` accepts the project and a files array with path, content and MIME type. Use `canvas_add` with the saved resource identifiers returned by that call:
+
+- Screen: `source_type: "SCREEN"`, its route title and actual desktop/mobile size.
+- Design system: `source_type: "DESIGN_SYSTEM"`, title “Design System”.
+- Standalone HTML prototype: `source_type: "HTML"`.
+- A supporting document: `source_type: "DOCUMENT"`.
+
+Place each visible file once. Updating that file updates its existing canvas object; do not create duplicate screens for a revision. A legacy project that the v2 service rejects needs its documented Canvas migration or a new authorized Canvas project. Retain the exact service response and follow its project-level action.
+
+For binary or large files, use the available service/official utility's file transport instead of placing base64 in the model context. Let the connected integration supply authentication; keep credentials out of commands, reports and project files.
+
+## Generate, compare and implement
+
+Use the connected screen-generation or screen-editing tools, as exposed by the current service. Supply the actual project, design system, screen IDs, relevant screenshot and the user's task. Request materially different hierarchies with the same deciding content. Describe what must survive: records, authored text, states, actions and compact layout.
+
+Open the actual returned screens. Compare first impression and the main task at the intended size. Choose the stronger composition, inspect its generated HTML or framework output, then implement the decision in the existing source architecture. Map its palette and geometry to shared tokens; retain the app's routing, storage, accessibility and interaction contracts. Use [Live design](live-design.md) for source-backed acceptance when the user is selecting together with the agent.
+
+Reload the app from source and operate the completed journey, including a short phone and relevant failure/recovery states. Record the accepted screen/project identifiers, changed files and actual service operations alongside before/after views.
+
+If Stitch is not connected in the active environment, complete the local screen, design-system capture and source implementation. Record the remote operation as unexecuted and retain the concrete files ready for the connected service. A local capture is recorded as a local capture.
+
+## Deliver native screens and product movies
+
+Use [Screen outputs](screen-outputs.md) for a controlled React Native component, complete data/asset handoff and an actually rendered Remotion walkthrough. The worked example includes source capture, native component code, portable browser execution, complete transfer and playback evidence.

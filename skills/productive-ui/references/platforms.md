@@ -94,4 +94,17 @@ Attach evidence to the surface exercised: browser viewport for layout, mobile br
 
 ## Query the implementation stack
 
-When a platform-specific implementation detail changes the design, use `scripts/design-catalog.py search STACK TASK --kind stack`. The small catalog includes JavaFX, WPF, WinUI and Avalonia alongside web, native Apple and cross-platform stacks. Each result states the installed-version constraint and primary documentation route. Pass `--version` for a versioned JavaFX or React Native source. Read that route, inspect the project's actual SDK/runtime and operate its native controls; keep the existing platform workflow above.
+Read the project's actual SDK/runtime, then bind that platform while looking up its task:
+
+~~~sh
+python3 scripts/design-catalog.py search "focus keyboard navigation" --kind stack --stack winui
+python3 scripts/design-catalog.py search winui "focus keyboard navigation" --kind stack
+python3 scripts/design-catalog.py search "Windows App SDK keyboard focus" --kind stack
+python3 scripts/design-catalog.py search "OpenJFX table focus" --kind stack --version 21
+~~~
+
+An explicit `--stack` ID or recognized name constrains the result before task ranking. A framework named in the query also binds it. `WinUI 3` and `Windows App SDK` resolve to WinUI; `Windows Presentation Foundation` resolves to WPF; `Avalonia UI` and `OpenJFX` retain their own platform routes. A longer framework name such as React Native takes precedence over its embedded React word. Use `--stack react` when “native dialog” describes a browser control in a React project. An unknown explicit stack produces an error; unmatched task words remain visible in the result.
+
+When a query deliberately names two frameworks, inspect both returned routes. Generic words such as “Windows” leave framework choice open. `--version` selects versioned JavaFX and React Native documentation when one platform is bound. Keep the current installed-version check with every source read.
+
+For WinUI keyboard work, read the returned Microsoft keyboard, dialog and back-navigation references. Operate Tab/Shift+Tab order and the relevant AccessKey commands. Use `ContentDialog` with the correct `XamlRoot`, inspect initial/default-button focus and dismissal, and wire the actual `NavigationView.BackRequested`/Frame back-stack behavior. Exercise the controls in the project's native runtime. The catalog returns those concrete Windows routes instead of allowing general keyboard words to outrank the explicit platform.

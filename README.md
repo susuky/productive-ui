@@ -44,6 +44,30 @@ Then give your agent an ordinary request:
 
 ## Latest operated results
 
+[Skill 352](docs/reviews/v08/skill-evolution-352/README.md) ships a complete **60-file design-engineering package**. Actual cases cover active-form portable capture, interruption-safe motion, complete editable brand materials and platform-specific implementation routes.
+
+| Exact product and independent review | Score | Daily use | First-view wow | Novice world-class |
+|---|---:|---|---|---|
+| [Training Atlas 349 · review 354](docs/reviews/v08/atlas-cold-354/phase1-product-review.md) | **96/100** | Yes | Yes | Yes |
+| [Kanso 344 · review 353](docs/reviews/v08/kanso-cold-353/PHASE1-REPORT-SEALED.md) | **93/100** | Yes | No | No |
+| [Silver Room 340 · review 345](docs/reviews/v08/novice-product-cold-345/review.md) | **94/100** | Yes | No | No |
+
+Two reviewers separately operated ordinary products using the complete 352 package. [Review 353](docs/reviews/v08/kanso-cold-353/phase2/PHASE2-REPORT-SEALED.md) scored it **90/100**; [review 354](docs/reviews/v08/atlas-cold-354/phase2-skill-adoption-review.md) scored it **91/100**. Both chose it as their main UI Skill and judged autonomous design engineering Yes. Both answered uninstall-all No; their novice-world-class judgments were No and Yes respectively. The actual criteria, first impressions, source comparisons and failures remain public.
+
+### Operate the complete refinements
+
+- [Training Atlas 349](docs/reviews/v08/actual-refinement-349/README.md): athletic typography, a working workout surface and complete original records. Its later independent 354 review preserves 183 records, three original media files and three drafts through real new work, cold offline use and two empty restores.
+- [Kanso 344](docs/reviews/v08/actual-refinement-344/IMPLEMENTATION.md): complete visible pending work in native export, stable history and full original attachments. The complete 353 review uses 20 notes, 59 versions and 14 attachments.
+- [Kanso 356](docs/reviews/v08/actual-refinement-356/FINAL-REPORT.md): a complete Folio writing workspace, explicit file insertion and continuous version/difference reading. Actual final work preserves 22 notes, 69 versions, 16 attachments and the original draft. A new independent review is operating this exact candidate.
+- [Silver Room 351](docs/reviews/v08/novice-refinement-351/README.md): a wider film-processing workbench, serialized incoming updates, durable synchronization acknowledgement and immutable new history snapshots. Its actual final work contains 15 orders, four drafts, 104 history entries and 33 original files; both final-source empty restores and the whole-browser/server offline cold start pass complete-value comparisons.
+- [Cue Desk and Shoe Repair 346](docs/reviews/v08/cue-shoe-refinement-346/README.md): complete maintained product sources, two visual directions, actual original work and customer handoffs. The live static products use the operated application sources with their existing discovery metadata preserved.
+
+[Complete portable materials](docs/reviews/v08/release-checks/verified-candidates-362/README.md) contain runnable source, original inputs and retained outputs. Newer candidates keep their own evidence; scores above belong to the exact sources that were independently reviewed.
+
+<details>
+<summary>Earlier native improvements and original evidence</summary>
+
+
 [Skill 342](docs/reviews/v08/skill-evolution-342/README.md) adds **complete offline Apple guidance, searchable brand materials, editable publication diagrams, and focused critique/refinement**. Five complete Apple articles were read online and offline with identical content and no offline network calls. A real diagram retained its native model through editing and SVG/PNG/PDF export; its final checker reported zero problems. The 60-file install includes the tools and focused guidance; project-specific source material is acquired when needed.
 
 | Actual product | Latest operated outcome | Complete source and evidence |
@@ -54,8 +78,7 @@ Then give your agent an ordinary request:
 
 Fresh reviewers are operating Atlas 338 and Silver Room 340. Kanso 344 is the first product repair using the frozen 342 Skill; its implementation and subsequent independent review are in progress. The earlier sealed scores remain attached to their exact evaluated versions.
 
-<details>
-<summary>Earlier native improvements and original evidence</summary>
+
 
 [Skill330](docs/reviews/v08/skill-evolution-330/README.md) makes shared access and pending-work preservation explicit. Its fresh-agent [film-lab execution329](docs/reviews/v08/novice-evolution-329/report.md) operates two independent clients, complete customer delivery and two empty restores with1,051native values/10original files retained. [Independent product review336](docs/reviews/v08/novice-product-cold-336/phase1-sealed-score.json) seals84/100, daily useYes, first-view wowNo and world-classNo. Root contributions and first failures remain attributed.
 

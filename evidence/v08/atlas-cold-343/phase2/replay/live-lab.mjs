@@ -1,0 +1,78 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import http from 'node:http';
+import {spawn} from 'node:child_process';
+import {createRequire} from 'node:module';
+import {attachSourceDesign} from './skill342/scripts/live-source.mjs';
+import {captureDesign} from './skill342/scripts/capture-design.mjs';
+import {auditInterface} from './skill342/scripts/audit-interface.mjs';
+import {measureWorkspace} from './skill342/scripts/measure-workspace.mjs';
+const root='/home/nvidia/ping/productive-ui', own=root+'/.artifacts/atlas-cold-343/phase2',lab=own+'/lab',ev=root+'/evidence/v08/atlas-cold-343/phase2';
+const req=createRequire(lab+'/package.json'),{chromium}=req('playwright');
+const save=(name,value)=>fs.writeFile(ev+'/'+name+'.json',JSON.stringify(value,null,2));
+const run=argv=>new Promise(resolve=>{let stdout='',stderr='';const p=spawn(argv[0],argv.slice(1),{cwd:lab,env:process.env});p.stdout.on('data',v=>stdout+=v);p.stderr.on('data',v=>stderr+=v);p.on('close',exitCode=>resolve({argv,exitCode,stdout,stderr}));});
+await fs.cp(lab+'/B',lab+'/C',{recursive:true});
+let source=await fs.readFile(lab+'/C/material-preview.html','utf8');
+source=source.replace('<div class="pui-workspace"','<div id="workspace" class="pui-workspace"');
+await fs.writeFile(lab+'/C/material-preview.html',source);
+await fs.writeFile(ev+'/live-source-before.html',source);
+const server=http.createServer(async(req,res)=>{try{const f=path.join(lab,new URL(req.url,'http://127.0.0.1:26723').pathname);res.setHeader('Content-Type',f.endsWith('.css')?'text/css':f.endsWith('.mjs')?'text/javascript':f.endsWith('.svg')?'image/svg+xml':'text/html');res.end(await fs.readFile(f));}catch{res.statusCode=404;res.end('Not found');}});
+await new Promise(resolve=>server.listen(26723,'127.0.0.1',resolve));
+let context;
+const errors=[],summary=[];
+try{
+ context=await chromium.launchPersistentContext(own+'/profile-live',{executablePath:'/home/nvidia/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome',headless:true,viewport:{width:1440,height:900},hasTouch:true,args:['--no-sandbox']});
+ const page=context.pages()[0];page.on('pageerror',e=>errors.push(String(e)));
+ const url='http://127.0.0.1:26723/C/material-preview.html';await page.goto(url);
+ const roleSizes=await page.evaluate(()=>Object.fromEntries(['body','h1','#records-heading','#record-title','.pui-meta'].map(s=>{const e=document.querySelector(s),c=getComputedStyle(e);return[s,{fontSize:c.fontSize,lineHeight:c.lineHeight,fontFamily:c.fontFamily}]})));
+ await save('rendered-type-sizes',roleSizes);
+ const before=await page.evaluate(measureWorkspace,{workspace:'#workspace',records:'.pui-record',text:'#record-title'});
+ const variants=[{id:'split',label:'List beside detail',selector:'#workspace',css:'$target {grid-template-columns:minmax(0,1fr) minmax(17rem,var(--layout-detail));}@media(max-width:45rem){$target{grid-template-columns:minmax(0,1fr);}}',edits:[{path:'C/material-preview.html',before:'data-layout="stack"',after:'data-layout="split"'}]},{id:'feature',label:'Detail first',selector:'#workspace',css:'$target{grid-template-columns:minmax(0,1.2fr) minmax(17rem,1fr);}$target #record-detail{grid-column:1;grid-row:1;}$target #record-list{grid-column:2;}@media(max-width:45rem){$target{grid-template-columns:1fr;}$target #record-list{grid-column:1;}}',edits:[{path:'C/material-preview.html',before:'data-layout="stack"',after:'data-layout="feature"'}]}];
+ let controller=await attachSourceDesign(page,{root:lab,variants});
+ await page.locator('#records-heading').click();
+ for(let i=0;i<4;i++){const s=await page.evaluate(()=>window.__puiDesign.getState());if(s.selection.selector==='#workspace')break;await page.getByRole('button',{name:'Parent',exact:true}).click();}
+ await page.getByRole('button',{name:'Detail first',exact:true}).click();await page.screenshot({path:ev+'/live-feature-preview.png'});
+ await page.getByRole('button',{name:'List beside detail',exact:true}).click();await page.screenshot({path:ev+'/live-split-preview.png'});
+ await page.getByRole('button',{name:'Accept',exact:true}).click();await page.waitForFunction(()=>window.__puiDesign?.getState().phase==='applied');
+ const accepted=await page.evaluate(()=>window.__puiDesign.getState());await save('live-source-accepted',accepted);
+ await controller.dispose();await page.reload();
+ const after=await page.evaluate(measureWorkspace,{workspace:'#workspace',records:'.pui-record',text:'#record-title'});
+ const reload={layout:await page.locator('#workspace').getAttribute('data-layout'),overlayCount:await page.locator('[data-pui-design-overlay]').count(),sourceUpdated:(await fs.readFile(lab+'/C/material-preview.html','utf8')).includes('data-layout="split"'),recordCount:await page.locator('.pui-record').count()};
+ await page.screenshot({path:ev+'/live-source-reopened.png'});
+ await save('live-source-verification',{before,after,reload,accepted});
+ summary.push({step:'source-backed-accept',...reload});
+ await page.locator('[data-record="1"]').click();
+ await page.locator('#edit-record').click();
+ const note='\n\nEllis returned at 11:15. Keep the original inscription and the old pendulum together. Shelf D3 is now reserved.\n原始刻字與木殼都要保留；回電後才更換零件。\n\n'+('The repaired clock must keep its family story with the object. ').repeat(9)+'\nFinal instruction: call Ellis before collection.\n';
+ await page.locator('#edit-meta').fill(note);
+ const beforeValue=await page.locator('#edit-meta').inputValue();
+ const capture=await captureDesign(page,{out:ev+'/capture-dialog',title:'Harbour repair correction',notes:'Complete operated correction with two leading newlines, Traditional Chinese, paragraph breaks and terminal newline. Source application is an in-memory material preview.'});
+ const measure=()=>Object.fromEntries(['#edit-dialog','#edit-title','#edit-meta','#edit-state'].map(s=>{const e=document.querySelector(s),b=e.getBoundingClientRect();return[s,{x:b.x,y:b.y,width:b.width,height:b.height,value:'value'in e?e.value:null,display:getComputedStyle(e).display}]}));
+ const originalGeometry=await page.evaluate(measure);
+ const capturedPage=await context.newPage();const requests=[];capturedPage.on('requestfailed',r=>requests.push({url:r.url(),error:r.failure()?.errorText}));
+ await context.setOffline(true);await capturedPage.goto('file://'+ev+'/capture-dialog/screen.html');await capturedPage.screenshot({path:ev+'/capture-dialog/reopened-offline.png',fullPage:true});
+ const capturedValue=await capturedPage.locator('#edit-meta').inputValue();const offlineGeometry=await capturedPage.evaluate(measure);
+ await save('capture-dialog-verification',{capture,input:note,beforeValue,capturedValue,exact:beforeValue===capturedValue,originalGeometry,offlineGeometry,requestFailures:requests});
+ summary.push({step:'offline-capture',status:capture.status,valueExact:capturedValue===note,originalDialog:originalGeometry['#edit-dialog'],capturedDialog:offlineGeometry['#edit-dialog']});
+ await capturedPage.close();await context.setOffline(false);
+ await page.getByRole('button',{name:'Apply to preview',exact:true}).click();const completeAfter=await page.locator('#record-meta').textContent();
+ await save('live-complete-edit',{input:note,actual:completeAfter,exact:note===completeAfter});
+ await page.setViewportSize({width:320,height:740});await page.locator('#back-to-records').click();await page.locator('[data-record="1"]').tap();await page.locator('#edit-record').tap();
+ const editorBefore=await page.locator('#edit-meta').boundingBox();
+ await page.screenshot({path:ev+'/live-editor-before-second-round.png'});
+ await page.keyboard.press('Escape');
+ const round2Variants=[{id:'writing-room',label:'Five lines for correction',selector:'#edit-meta',css:'$target{min-height:9rem;}',edits:[{path:'C/material-preview.html',before:'id="edit-meta" name="meta" rows="2"',after:'id="edit-meta" name="meta" rows="5"'}]},{id:'large-writing-room',label:'Eight lines for correction',selector:'#edit-meta',css:'$target{min-height:14rem;}',edits:[{path:'C/material-preview.html',before:'id="edit-meta" name="meta" rows="2"',after:'id="edit-meta" name="meta" rows="8"'}]}];
+ // The picker is attached after opening the native dialog so its overlay remains reachable in that modal.
+ // Source API is used for round two because a document overlay cannot take focus over a native top layer.
+ const {applySourceVariant}=await import('./skill342/scripts/live-source.mjs');
+ const applied=await applySourceVariant(lab,round2Variants[0]);await page.reload();await page.locator('[data-record="1"]').tap();await page.locator('#edit-record').tap();await page.locator('#edit-meta').fill(note);
+ const editorAfter=await page.locator('#edit-meta').boundingBox();await page.screenshot({path:ev+'/live-editor-after-second-round.png'});
+ const audit=await page.evaluate(auditInterface,{root:'#edit-dialog'});
+ await page.locator('#edit-dialog button[type="submit"]').scrollIntoViewIfNeeded();await page.locator('#edit-dialog button[type="submit"]').tap();
+ await save('live-second-round',{hypothesis:'A complete repair correction deserves more writing area at 320px without losing the Apply action.',applied,editorBefore,editorAfter,exact:(await page.locator('#record-meta').textContent())===note,audit});
+ summary.push({step:'second-round',beforeEditorHeight:editorBefore.height,afterEditorHeight:editorAfter.height,findings:audit.findings.length});
+ await fs.writeFile(ev+'/live-source-after.html',await fs.readFile(lab+'/C/material-preview.html'));
+ const detector=await run([process.execPath,own+'/tools/node_modules/impeccable/cli/bin/cli.js','detect','--json',lab+'/A']);await save('source-engine-folder',detector);summary.push({step:'source-engine-directory',exitCode:detector.exitCode,stdout:detector.stdout.slice(0,1500)});
+ await save('live-lab-summary',{summary,errors});console.log(JSON.stringify({summary,errors}));
+}catch(error){await save('live-lab-first-failure',{error:String(error),stack:error.stack,summary,errors});throw error}
+finally{if(context)await context.close();await new Promise(resolve=>server.close(resolve));}

@@ -1,0 +1,296 @@
+{
+  "interfaces": [
+    {
+      "file": "scripts/ReadPlantuml.java",
+      "opening": "import java.nio.file.*;\nimport java.nio.charset.StandardCharsets;\nimport java.io.*;\nimport javax.xml.parsers.DocumentBuilderFactory;\nimport javax.xml.transform.*;\nimport javax.xml.transform.dom.DOMSource;\nimport javax.xml.transform.stream.StreamResult;\nimport ",
+      "interfaces": [
+        "class ReadPlantuml {"
+      ]
+    },
+    {
+      "file": "scripts/apple-guidance.py",
+      "opening": "#!/usr/bin/env python3\n\"\"\"Find focused Apple guidance and read the current official source. Stdlib only.\"\"\"\nimport argparse\nimport json\nimport re\nimport sys\nimport urllib.error\nimport urllib.request\nfrom datetime import datetime, timezone\nfrom pathlib import P",
+      "interfaces": [
+        "def platform(value):",
+        "def framework(value):",
+        "def words(value):",
+        "def applies(entry, selected_platform, selected_framework):",
+        "def lookup(entries, query, selected_platform, selected_framework, topic, entry_id, limit):",
+        "def read_source(entry, timeout, include_article=False):",
+        "def main():",
+        "    parser = argparse.ArgumentParser(description=__doc__)",
+        "    parser.add_argument(\"query\", nargs=\"*\", help=\"Problem terms, English or Traditional Chinese.\")",
+        "    parser.add_argument(\"--platform\", type=platform)",
+        "    parser.add_argument(\"--framework\", type=framework)",
+        "    parser.add_argument(\"--topic\", help=\"Focused review topic or an Apple HIG category, e.g. accessibility, widgets, components.\")",
+        "    parser.add_argument(\"--id\", dest=\"entry_id\", help=\"Retrieve one stable index entry.\")",
+        "    parser.add_argument(\"--limit\", type=int, default=5)",
+        "    parser.add_argument(\"--read\", action=\"store_true\", help=\"Read each current official Markdown page.\")"
+      ]
+    },
+    {
+      "file": "scripts/audit-interface.mjs",
+      "opening": "// Read-only rendered checks. Run with page.evaluate(auditInterface, options).\nexport function auditInterface({root = 'body', minTextPx = 12, targetPx = 24} = {}) {\n  const host = document.querySelector(root);\n  if (!host) throw new Error('Audit root did not m",
+      "interfaces": [
+        "export function auditInterface({root = 'body', minTextPx = 12, targetPx = 24} = {}) {"
+      ]
+    },
+    {
+      "file": "scripts/audit-page.mjs",
+      "opening": "#!/usr/bin/env node\nimport {createRequire} from 'node:module';\nimport {mkdir, writeFile} from 'node:fs/promises';\nimport {resolve, dirname} from 'node:path';\nimport {auditInterface} from './audit-interface.mjs';\nimport {enlargeText, observeEnlargedText} from '",
+      "interfaces": []
+    },
+    {
+      "file": "scripts/capture-design.mjs",
+      "opening": "/** Capture an operated Playwright page for a static design canvas. The live app stays unchanged. */\nimport fs from 'node:fs/promises';\nimport path from 'node:path';\nimport {pathToFileURL} from 'node:url';\n\n/* This is the entire executable payload in an export",
+      "interfaces": [
+        "export async function captureDesign(page, {out, title = 'Screen', notes = ''} = {}) {"
+      ]
+    },
+    {
+      "file": "scripts/design-catalog.py",
+      "opening": "#!/usr/bin/env python3\n\"\"\"Search original directions and official stack routes; materialize a small licensed brand kit.\"\"\"\nimport argparse\nimport importlib.util\nimport json\nimport re\nimport urllib.request\nimport urllib.parse\nfrom html.parser import HTMLParser\n",
+      "interfaces": [
+        "def entries():",
+        "def words(value):",
+        "def stack_names(entry):",
+        "def stack_constraints(query, explicit, catalog):",
+        "def search(args):",
+        "class MetadataText(HTMLParser):",
+        "def plain_metadata(value):",
+        "def hallmark_selection(query, limit):",
+        "def fetch_material_source(url):",
+        "def theme_catalog():",
+        "def themes(args):",
+        "def theme(args):",
+        "def photos(args):",
+        "def rgb(value):",
+        "def kit_tokens(style):"
+      ]
+    },
+    {
+      "file": "scripts/diagram-workspace.py",
+      "opening": "#!/usr/bin/env python3\n\"\"\"Prepare the maintained publication-diagram references and tools in one project directory.\"\"\"\nimport argparse\nfrom concurrent.futures import ThreadPoolExecutor\nfrom datetime import datetime, timezone\nimport json\nfrom pathlib import Pat",
+      "interfaces": [
+        "def fetch(url):",
+        "def catalogue():",
+        "def main():",
+        "    parser = argparse.ArgumentParser(description=__doc__)",
+        "    query = commands.add_parser(\"catalog\", help=\"List the current publication types and source references.\")",
+        "    query.add_argument(\"query\", nargs=\"*\")",
+        "    prepare = commands.add_parser(\"prepare\", help=\"Save selected type references, shared production guidance and maintained tools locally.\")",
+        "    prepare.add_argument(\"--type\", action=\"append\", required=True, dest=\"types\")",
+        "    prepare.add_argument(\"--out\", required=True, type=Path)"
+      ]
+    },
+    {
+      "file": "scripts/edit-hook.py",
+      "opening": "#!/usr/bin/env python3\n\"\"\"Install a project-local Claude Code edit hook for Productive UI's existing rendered audit.\"\"\"\nimport argparse\nimport json\nimport shlex\nimport subprocess\nimport sys\nfrom datetime import datetime, timezone\nfrom pathlib import Path\n\nSCRI",
+      "interfaces": [
+        "def write_json(path, value):",
+        "def install(args):",
+        "def remove(args):",
+        "def run(args):",
+        "def main():",
+        "    parser = argparse.ArgumentParser(description=__doc__)",
+        "    setup = actions.add_parser(\"install\")",
+        "    setup.add_argument(\"--project\", required=True)",
+        "    setup.add_argument(\"--url\", required=True)",
+        "    setup.add_argument(\"--runtime-root\", help=\"Project providing Playwright and optional axe.\")",
+        "    setup.add_argument(\"--viewport\", default=\"390x640\")",
+        "    setup.add_argument(\"--ready\")",
+        "    setup.add_argument(\"--axe\", action=\"store_true\")",
+        "    uninstall = actions.add_parser(\"remove\")",
+        "    uninstall.add_argument(\"--project\", required=True)"
+      ]
+    },
+    {
+      "file": "scripts/export-design-system.py",
+      "opening": "#!/usr/bin/env python3\n\"\"\"Export a small DTCG design system and an optional page override to CSS.\"\"\"\nimport argparse\nimport copy\nimport json\nimport re\nfrom pathlib import Path\n\ndef merge(base, override):\n    result = copy.deepcopy(base)\n    for key, value in o",
+      "interfaces": [
+        "def merge(base, override):",
+        "def tokens(document, path=(), inherited=None):",
+        "def css_name(path, token):",
+        "def alias(value):",
+        "def resolved(path, index, trail=()):",
+        "def font_family_to_css(name):",
+        "def value_to_css(kind, value):",
+        "def export(master, page=None, selector=\":root\"):",
+        "def main():",
+        "    parser = argparse.ArgumentParser(description=__doc__)",
+        "    parser.add_argument(\"master\", type=Path)",
+        "    parser.add_argument(\"--page\", type=Path)",
+        "    parser.add_argument(\"--out\", type=Path, required=True)",
+        "    parser.add_argument(\"--selector\", default=\":root\")"
+      ]
+    },
+    {
+      "file": "scripts/export-diagram.mjs",
+      "opening": "#!/usr/bin/env node\n/** Readable editorial HTML, unchanged SVG and an actual browser PNG. */\nimport fs from 'node:fs/promises';\nimport path from 'node:path';\nimport {createRequire} from 'node:module';\nconst args=process.argv.slice(2),options={width:1000,page:0",
+      "interfaces": []
+    },
+    {
+      "file": "scripts/live-source.mjs",
+      "opening": "/**\n * Attach the existing visual picker to explicit source edits.\n * Dependencies: the caller's existing Playwright page. No server or new package.\n */\nimport fs from 'node:fs/promises';\nimport path from 'node:path';\nimport {selectDesign} from './select-desig",
+      "interfaces": [
+        "export async function applySourceVariant(root, variant) {",
+        "export async function attachSourceDesign(page, {root, variants, onApplied, previewEvent} = {}) {"
+      ]
+    },
+    {
+      "file": "scripts/material-system.py",
+      "opening": "#!/usr/bin/env python3\n\"\"\"Turn an agent's product intent and an existing direction into reusable materials.\"\"\"\nimport html\nimport json\nimport re\nimport shutil\n\nDENSITY = {\n    \"compact\": {\"body\": 16, \"label\": 13, \"title\": 28, \"display\": 48,\n                \"co",
+      "interfaces": [
+        "def channels(value):",
+        "def blend(a, b, portion):",
+        "def luminance(value):",
+        "def contrast(a, b):",
+        "def readable_ink(background, preferred):",
+        "def color(value):",
+        "def dimension(value, unit=\"px\"):",
+        "def family(value, language):",
+        "def preview_copy(language):",
+        "def build_system(style, supplied):",
+        "def design_note(system):",
+        "def preview(system):",
+        "def write_resources(root, output, system):"
+      ]
+    },
+    {
+      "file": "scripts/measure-workspace.mjs",
+      "opening": "// Use with page.evaluate(measureWorkspace, { workspace, records, text }).\n// Geometry and sampled pointer reachability are reported separately.\nexport function measureWorkspace({workspace, records, text}) {\n  const clip = new Set(['auto', 'scroll', 'hidden', ",
+      "interfaces": [
+        "export function measureWorkspace({workspace, records, text}) {"
+      ]
+    },
+    {
+      "file": "scripts/read-diagram-native.mjs",
+      "opening": "#!/usr/bin/env node\n/** Official renderer bridge used by read-diagram.py. Request and result are JSON files. */\nimport fs from 'node:fs/promises';\nimport path from 'node:path';\nimport os from 'node:os';\nimport http from 'node:http';\nimport {createRequire} from",
+      "interfaces": []
+    },
+    {
+      "file": "scripts/read-diagram.py",
+      "opening": "#!/usr/bin/env python3\n\"\"\"Read draw.io, Excalidraw, Mermaid and PlantUML into traceable graph records.\n\nUsage: read-diagram.py drawing.drawio --list\n       read-diagram.py drawing.drawio --page all --output drawing.json\ndraw.io and Excalidraw source reading us",
+      "interfaces": [
+        "class DiagramError(ValueError):",
+        "def local_name(tag):",
+        "def children(element, name):",
+        "def xml_payload(value):",
+        "def png_payload(data):",
+        "def load_container(path):",
+        "def page_catalog(root):",
+        "def choose_pages(catalog, selectors):",
+        "def page_model(page):",
+        "class LabelText(HTMLParser):",
+        "def plain_label(value, is_html):",
+        "def style_values(raw):",
+        "def numeric(value):",
+        "def geometry(cell):",
+        "def extract_page(page):"
+      ]
+    },
+    {
+      "file": "scripts/read-editorial-diagram.mjs",
+      "opening": "/** Measure authored HTML/SVG without changing its source or inventing relationships. */\nimport {pathToFileURL} from 'node:url';\n\nexport async function measureEditorial(page, request) {\n  const mapping = request.editorial_map || {};\n  const viewport = mapping.",
+      "interfaces": [
+        "export async function measureEditorial(page, request) {"
+      ]
+    },
+    {
+      "file": "scripts/schedule-drawio.py",
+      "opening": "#!/usr/bin/env python3\n\"\"\"Recalculate a finish-to-start draw.io schedule from native duration properties.\"\"\"\nimport argparse\nfrom collections import deque\nfrom decimal import Decimal, InvalidOperation, localcontext\nimport importlib.util\nimport json\nfrom pathli",
+      "interfaces": [
+        "def number(value, field):",
+        "def decimal_text(value):",
+        "def load_reader(path):",
+        "def entries(model, reader):",
+        "def property_value(pair, name, default=None):",
+        "def put_style(cell, updates):",
+        "def collect(model, selected, reader, start_override=None):",
+        "def calculate(activities, dependencies, start):",
+        "def update_native(model, activities, dependencies, native, times, start, finish, unit):",
+        "def recalculate(source, output, reader, selector=None, start_override=None):",
+        "def main(argv=None):",
+        "    parser = argparse.ArgumentParser(description=__doc__)",
+        "    parser.add_argument(\"source\", type=Path)",
+        "    parser.add_argument(\"--output\", \"-o\", type=Path, required=True, help=\"A separate editable .drawio output.\")",
+        "    parser.add_argument(\"--report\", type=Path, help=\"Write exact decimal values and all critical paths as JSON.\")"
+      ]
+    },
+    {
+      "file": "scripts/select-design.mjs",
+      "opening": "/**\n * Temporary, page-local design picker. Pass the exported function directly to\n * Playwright page.evaluate(selectDesign, { variants: [...] }).\n *\n * Each variant is { id, label, css }; CSS uses $target for the selected element.\n * window.__puiDesign expose",
+      "interfaces": [
+        "export function selectDesign(options = {}) {"
+      ]
+    },
+    {
+      "file": "scripts/svelte-source.mjs",
+      "opening": "/**\n * Compile real Svelte markup alternatives in the project's component scope.\n * The caller installs the returned literal edits with applySourceVariant(),\n * rebuilds the app, then attaches the existing source-backed picker.\n */\nimport fs from 'node:fs/prom",
+      "interfaces": [
+        "export async function prepareSvelteVariants(root, {"
+      ]
+    },
+    {
+      "file": "scripts/text-enlargement.mjs",
+      "opening": "/**\n * Temporary text-only enlargement for a live page. Pass these functions directly\n * to Playwright page.evaluate; they have no dependencies in the page.\n */\nexport async function enlargeText(options = 2) {\n  const factor = typeof options === \"number\" ? opt",
+      "interfaces": [
+        "export async function enlargeText(options = 2) {",
+        "export async function observeEnlargedText(label = 'after-rerender') {",
+        "export function restoreText() {"
+      ]
+    },
+    {
+      "file": "scripts/watch-interface.mjs",
+      "opening": "#!/usr/bin/env node\nimport {watch} from 'node:fs';\nimport {stat} from 'node:fs/promises';\nimport {resolve} from 'node:path';\nimport {fileURLToPath} from 'node:url';\nimport {spawn} from 'node:child_process';\n\nconst args=process.argv.slice(2), paths=[], auditArg",
+      "interfaces": []
+    }
+  ],
+  "data": [
+    {
+      "file": "data/apple-frameworks.json",
+      "keys": [
+        "flutter",
+        "react-native",
+        "tauri",
+        "electron",
+        "widgetkit",
+        "activitykit"
+      ],
+      "collections": {}
+    },
+    {
+      "file": "data/apple-guidance.json",
+      "keys": [
+        "reviewed_at",
+        "scope",
+        "entries"
+      ],
+      "collections": {
+        "entries": 18
+      }
+    },
+    {
+      "file": "data/apple-topics.json",
+      "keys": [
+        "reviewed_at",
+        "source",
+        "entries"
+      ],
+      "collections": {
+        "entries": 166
+      }
+    },
+    {
+      "file": "data/design-catalog.json",
+      "keys": [
+        "reviewed_at",
+        "ownership",
+        "entries"
+      ],
+      "collections": {
+        "entries": 30
+      }
+    }
+  ]
+}

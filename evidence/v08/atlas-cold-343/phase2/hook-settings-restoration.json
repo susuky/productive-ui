@@ -1,0 +1,68 @@
+{
+  "original": {
+    "env": {
+      "REVIEW_LAB": "343"
+    },
+    "hooks": {
+      "PostToolUse": [
+        {
+          "matcher": "Bash",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "printf keeper"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "installed": {
+    "env": {
+      "REVIEW_LAB": "343"
+    },
+    "hooks": {
+      "PostToolUse": [
+        {
+          "matcher": "Bash",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "printf keeper"
+            }
+          ]
+        },
+        {
+          "matcher": "Edit|Write",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "/usr/bin/python3 /home/nvidia/ping/productive-ui/.artifacts/atlas-cold-343/phase2/skill342/scripts/edit-hook.py run --config /home/nvidia/ping/productive-ui/.artifacts/atlas-cold-343/phase2/lab/.productive-ui/edit-hook.json",
+              "timeout": 90
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "restored": {
+    "env": {
+      "REVIEW_LAB": "343"
+    },
+    "hooks": {
+      "PostToolUse": [
+        {
+          "matcher": "Bash",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "printf keeper"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "exact": true,
+  "invocation": "Manual replay of documented Claude PostToolUse payload; current host is webcodex, not an observed Claude host event."
+}
