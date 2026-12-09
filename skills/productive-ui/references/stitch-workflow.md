@@ -16,14 +16,18 @@ const capture = await captureDesign(page, {
 });
 ```
 
-The helper exports the rendered DOM with computed styling, current form values, canvas images, visible pseudo-elements and readable type-role metadata. Referenced image and CSS assets become local data URLs. It writes:
+The helper exports the rendered DOM with computed styling, complete current form values, canvas images, visible pseudo-elements and readable type-role metadata. Its fixed presentation replay restores native dialog/popover state, backdrop, focus, caret/selection and element/window scroll at the captured viewport. Referenced image and CSS assets become local data URLs. It writes:
 
 - `screen.html`: a static version of the operated state.
 - `screen.png`: the actual current browser view.
 - `DESIGN.md`: observed roles and the implementation notes supplied by the agent.
-- `capture.json`: source route, viewport, actual asset reads and incomplete items.
+- `capture.json`: source route, viewport, actual asset reads, exact offline presentation comparison and incomplete items.
 
-Inspect `status`, `failed` and `warnings`. An inaccessible resource, iframe or open shadow component needs a component-specific export. Capture again after fixing the actual missing asset. Open the HTML with network requests disabled and compare its image, text, control values and bounds at the same viewport. The static file represents the captured screen; the product source retains its behavior.
+Inspect `status`, `verification`, `failed` and `warnings`. Before reporting complete, the helper opens the file in an independent browser context with offline mode set before its first navigation. It compares every captured full form value, element bound, scroll position, focus/selection, native top-layer state and backdrop style. A mismatch or unexecuted verification returns `partial` with the exact difference. Small CSS pixel-serialization errors are corrected to the sampled geometry and then compared exactly.
+
+The exported executable code is a fixed presentation routine using inert captured data. Original application scripts and event handlers are removed. The source application continues to own editing and saving. Open the result in a fresh profile already offline, at the recorded viewport, DPR and scale; inspect its screenshot beside the source and compare the complete operated values. Preserve leading/trailing newlines and non-empty selections in the input.
+
+An inaccessible resource, iframe or open shadow component needs a component-specific export. Multiple open top-layer surfaces report their unresolved stacking-order check. Resolve the reported item, recapture and inspect the actual recipient result. Desktop and phone captures have their own sampled geometry.
 
 Read the project's source tokens and components. Complete DESIGN.md with the product's visual thesis, semantic colors, typography, density, geometry, meaningful motion, component states and responsive behavior. Link shared token files or export the actual DTCG system through the existing `export-design-system.py`. Keep product behavior and data contracts in the handoff.
 
