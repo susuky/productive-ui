@@ -1,0 +1,96 @@
+# Art direction: make the working object distinctive
+
+Use this chapter when the composition is the unresolved decision. Keep the person's complete object in view: the specimen, invoice, document, reading, appointment or selected work. Its shape, scale and useful relationships should explain the product before extra copy does.
+
+## Choose a reference for a specific decision
+
+A reference earns its place through the state you can inspect.
+
+| Decision | Useful evidence | Transfer |
+|---|---|---|
+| Selection, correction, return or handoff | An operated example with the relevant input and resulting state | The relationship between object, action and retained context |
+| Composition and visual craft | An excellent populated working screen at actual size and as a thumbnail | Subject scale, type character, contrast, alignment or material |
+| Domain meaning | An authoritative example of the actual quantities, units or relationships | The valid encoding and interpretation |
+
+One source can answer several decisions. A precise domain diagram may settle the scale while a different working product provides the stronger type and composition. Open the actual selected record, editor or result. Prefer the frame that contains real work over an attractive introduction. [Reference examples](reference-examples.md) provides direct candidates when one is missing.
+
+Name the visible mechanism in a sentence: “the selected document owns the lightest, widest surface; its condensed title and ruled margin remain in the active editor.” Then test that mechanism with this product's complete content. “Premium,” a palette name and a familiar font stack leave the composition undecided.
+
+For an existing product, preserve the strengths that survive this inspection: a distinctive type relationship, selected state, image treatment or reading sequence. Recompose the weak region around its real next action.
+
+## Give the object a convincing representation
+
+Write a short visual thesis:
+
+**[Working object] dominates through [composition]; [type or asset] gives it character; [ordinary action] starts useful work.**
+
+Choose a representation from the task:
+
+| Work | One composition | A genuinely different composition |
+|---|---|---|
+| Compare measured observations | Aligned instruments or specimens on a common scale | One selected observation beside a generous record, with the remaining values in a compact comparison |
+| Read and correct a document | Source index beside an open document | A selected folio whose identity and correction occupy one continuous surface |
+| Process invoices | Precisely aligned amounts and statuses with contextual detail | A selected invoice as the main object, with the remaining queue at its edge |
+| Schedule people or resources | Sessions positioned on a shared time axis | A selected assignment with an ordered agenda and directly editable duration |
+| Discover a collection | One immersive object with a compact index | An editorial spread with unequal object scales and a deliberate reading order |
+
+Use the same complete content and active correction in both. Change the spatial relationship, the dominant subject or its type character. View the early read and edit pair on desktop and the narrow phone before expanding the product. If both frames resemble a default dashboard or plain form, replace the main representation or asset before polishing spacing.
+
+Judge the first action with the image. A winning composition can absorb a useful relationship from the other route: aligned comparison marks in the existing observation band, or a persistent source beside the chosen document. Render the combination at its actual size; the addition should help the existing work.
+
+### Worked example: three spot measurements
+
+Three discrete readings support comparison at their actual times. A shared vertical staff makes their relative heights immediately visible. An alternative folio can give the selected reading a large numeric identity while the full field note owns the main surface. A narrow comparison mark in each existing observation can retain the common scale.
+
+Choose a scale that includes the supplied values and label its unit. Keep the observations discrete. Add a trend only when the underlying observations and meaning support that relationship.
+
+For a precision-led direction, try a clear light canvas, one decisive selected band, a condensed display face for the observed value and a readable text face for the actual note. Derive these choices from instruments, field documentation or the chosen craft reference. Reuse an established palette when it strengthens this object; make another material decision when it sends the work toward an unrelated familiar template.
+
+On a phone, the selected record and editable text take priority. Reduce the width of the value-and-unit group before squeezing the title. Give long titles natural wrapping. Use the available editor height between its identity and the existing Read/Save row; keep occasional actions in the existing menu.
+
+## Carry the identity into the ordinary correction
+
+Open the real field while choosing the direction. Its current value, pending work and useful action belong in the composition.
+
+For a participant desk, the name and party-size inputs can carry the same weight and quantity alignment as the selected record. For an invoice, align its editable amount with the displayed amount and retain the invoice's identity. For a document, continue its type, measure and source relationship into the writing surface. Keep native input behavior, validation, history and the existing save owner.
+
+The identity should be visible in three connected decisions:
+
+- **Subject and scale:** the deciding number, image, name or passage has visual precedence.
+- **Type and alignment:** content, controls and comparable values have intentional roles and shared edges.
+- **State and surface:** selection, editing and completion reuse a recognizable geometry and semantic color.
+
+Use frames for actual groups and interactions. Let connected content sit directly on the page when a box adds no relationship. A branded strip above an ordinary form spends space without improving the field people use.
+
+Compose long notes, pending content and the real error beside that field. At enlarged text, let the identity reflow and allocate the remaining viewport to the work. Read labels and units in the painted image; a control's bounding box can be inside the viewport while its text is squeezed or covered.
+
+## Choose and load the asset that does the work
+
+Inspect supplied and repository assets first. Select the actual typeface, image or object before polishing its surrounding frame.
+
+| Asset's job | Useful source or production | Inspect in the product |
+|---|---|---|
+| Give working content a voice | Licensed font files with suitable weights and script coverage | Actual painted title, text, numeric value and active native input |
+| Demonstrate software | A real populated product view | Readable content and an actual useful action |
+| Compare physical objects | Accurate photography or faithful renders | Relevant details, consistent framing and useful scale |
+| Establish place or craft | Specific photography with a deliberate subject | Crop, light and relationship to the actual service |
+| Explain values or relationships | Data-backed chart, editable SVG or native diagram | Meaning, units, geometry and reading at the delivered size |
+
+For original imagery, specify the subject, viewpoint, material, light, crop and space reserved for live text. Keep controls and labels as live UI. Inspect the generated result before use, then check the desktop and phone crops. Reserve dimensions and include the required license or attribution with the asset.
+
+For typography, use the actual available files and weights. Wait for font loading, then inspect the painted family, including fallback scripts and the native editor's text. Keep that font available in the product's intended offline mode. [Typography](typography.md) describes specimen and loading choices.
+
+## Repair the visible weakness
+
+| Observed weakness | Next useful change |
+|---|---|
+| Every region has equal importance | Enlarge the deciding object; reduce competing framing and emphasis |
+| The product is competent but anonymous | Replace the generic representation or asset with one tied to its real work |
+| Entry is distinctive, editing is plain | Apply the same scale, type and alignment to the actual fields |
+| Dense content feels weak | Strengthen type roles and stable alignments; reclaim surrounding chrome |
+| Phone identity crowds out the task | Compact the existing identity and move occasional actions into its menu |
+| Whitespace feels accidental | Establish shared edges and grouping around a meaningful object |
+
+Choose the weakness visible in the actual frame. Operate the affected action, inspect the settled result and keep the useful gain. The finished product should offer a recognizable reason to stay while making ordinary work straightforward.
+
+Design influences: [Taste Skill](https://github.com/Leonxlnx/taste-skill) and [Hallmark](https://github.com/Nutlope/hallmark). The task compositions and working-state applications above are original.

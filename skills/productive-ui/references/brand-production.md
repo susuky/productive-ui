@@ -32,6 +32,20 @@ The search returns each direction's complete metadata, preview URL, reference UR
 
 Use a theme's type, palette balance and surface relationships as material. Compose the actual product around its own strongest subject, working object or offer. Render two different arrangements of the same complete content; a palette swap leaves the arrangement unresolved. Carry the chosen material into active controls, full content and the resulting customer output. Keep the acquired source and license alongside adopted tokens and assets. Fetch and license any required font through its original provider, or choose the project's appropriate available face and record that design choice.
 
+## Use Taste's type and material tools when they fit
+
+For a company site that needs a stronger type or material starting point, read Taste's current [tool contract](https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill/scripts/start.mjs) and the [reference for the asset family](https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill/SKILL.md#3-what-serves-which-page). Resolve its tools in the project's tool cache. Acquire the selected scripts, data and assets with their MIT notice; preserve relative paths. Productive UI remains the installed Skill and owns the design decisions.
+
+The Node 22+ material route needs `scripts/start.mjs`, `library/palettes.json`, `library/type.json` and its imported `assets/effects/fx.js`. List compatible type pairings, choose a palette from the library and a type ID from that output, then emit their font links and tokens:
+
+```sh
+node /absolute/tool-cache/taste/scripts/start.mjs types --page software
+node /absolute/tool-cache/taste/scripts/start.mjs css --page software \
+  --palette "$palette_id" --type "$type_id"
+```
+
+Set the two IDs to the agent's selected entries and use the actual page kind. Run from the project; `css` records the choice in its local history. Map the emitted tokens into existing roles. When adopting the emitted stylesheet links, acquire those files and their referenced assets; for a selected layout or motion fragment, read its upstream recipe and use its documented markup. Inspect the real text, crop and action in the product. This route uses `types`/`css`; Taste's `deal` operation also initializes its separate finish-gate state.
+
 ## Compose the first useful frame from the working object
 
 Start with the complete source material: exact records, dates, units, authored notes, photographs or offers, plus the action that changes or delivers them. Choose one relationship that belongs to that material. A harbour log can give its independent observations precise marks on a shared ruled scale; a collection can let actual objects establish scale and rhythm; a reading product can make the typography and annotation its main image. Keep that relationship recognizable in empty, loaded and active work.
@@ -46,11 +60,9 @@ python3 scripts/design-catalog.py materialize --style field-notes \
   --intent project/design.intent.json --out project/public/brand
 ~~~
 
-The original input contains three observations with times, measured water levels, observers and full bilingual notes. The first composition gives the day's chart the large pale sheet and places the selected reading beside it. The second gives a vertical observation ledger priority, with the chart below. Both retain every value and paragraph at the same desktop and 320 px viewports. Choose by the product's purpose: the chart makes the day's shape and moving selection immediately visible; the ledger gives repeated record scanning more space.
+The complete input contains three observations, measured levels, times, observers and bilingual notes. Compare a chart-led sheet with a ledger-led reading surface at the same desktop and 320px viewports. A later instrument composition uses a dark field, pale marks, brass selection and aligned values; its alternative gives the full field note more space. Choose from the recurring work: comparison benefits from the shared instrument, sustained annotation from the wider reading sheet. Carry the selected motif into identity and correction; retain every paragraph and readable axis label.
 
-For a further refinement, compare a dark measuring instrument beside an open field note with a narrow observation ledger beside a wider reading sheet. In the first, the dark field, pale marks, brass selection and aligned numeric tabs make the three measurements recognizable together; in the second, the complete note leads. Use the actual brass-marker/reading-staff motif to draw one small identity mark and repeat its line weight in selection and editing tools. Render the full bilingual note and its saved correction in both. The instrument route earns its contrast when comparing observations is the recurring task; the ledger earns its larger reading area when sustained annotation dominates. Keep the 320px axis labels at their rendered reading size and carry the chosen prose type into the native editor.
-
-Carry the acquired material's relationships into production: cool paper, a lighter working sheet, dark ink, two rule weights and one magenta selection accent. The example chooses available system sans for navigation/headings, Georgia for the observation prose and a monospace face for measured values. It keeps the original font recommendations in the source record and records this local-font choice. Inspect computed fonts and the actual first frame: inherited body styles can flatten the intended type contrast even when the tokens are correct.
+The acquired material supplies cool paper, a lighter working sheet, dark ink, two rule weights and a magenta selection accent. The example records its local-font choice: system sans for navigation, Georgia for prose and monospace for values. Inspect the painted first frame and native editor; inheritance can flatten these roles.
 
 Develop the three moments together:
 

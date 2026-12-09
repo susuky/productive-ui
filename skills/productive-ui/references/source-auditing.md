@@ -1,12 +1,12 @@
 # Maintained source auditing and edit feedback
 
-Use this route when source-level design checks, CI output, or automatic feedback after an edit would improve the work. Keep the rendered audit and the actual user journey in the ordinary delivery.
+Choose an optional engine for the observed need: Impeccable for source diagnostics or host feedback; Hallmark for its composition rules. Use the changed target and existing task replay.
 
-## Run the maintained engine
+## Run Impeccable's maintained engine
 
-Read the current [CLI contract](https://raw.githubusercontent.com/pbakaus/impeccable/main/docs/CLI-CONTRACT.md) and [hook documentation](https://impeccable.style/docs/hooks/). Use Impeccable's standalone executable as a project tool dependency. Its `install` command manages Skills; invoking `detect` or `hook` requires no second installed Skill.
+Read the current [CLI contract](https://raw.githubusercontent.com/pbakaus/impeccable/main/docs/CLI-CONTRACT.md) and [hook documentation](https://impeccable.style/docs/hooks/). Invoke its standalone `detect` or `hook` executable as a project tool dependency.
 
-Resolve an existing executable first. Otherwise install the chosen release into the project's ordinary tool cache and record its version and Apache-2.0 license. This executed example uses npm package 4.13.2; refresh the version and interface from the official source when adopting it:
+Resolve the executable or install a chosen release in the project's tool cache with its version and Apache-2.0 license. This executed example uses 4.13.2; refresh it from the official contract:
 
 ```sh
 npm install --prefix .tools/impeccable --no-package-lock --ignore-scripts --no-audit --no-fund impeccable@4.13.2
@@ -29,9 +29,23 @@ node "$audit_cli" ignores add-value overused-font Arial --reason "Agent decision
 
 Use the actual source of the decision in that reason. Keep unrelated findings active and replay the real control after the edit.
 
+## Inspect a Hallmark composition
+
+When Hallmark's material or composition rules fit the chosen direction, use its maintained [sloplint CLI](https://github.com/Nutlope/hallmark/blob/main/skills/hallmark/scripts/sloplint.mjs). Acquire the required scripts and MIT notice in the project's tool cache. Static analysis needs Node 18+; the rendered route also needs sibling `sloplint-render.mjs`, Chrome and the upstream [puppeteer-core setup](https://github.com/Nutlope/hallmark#install).
+
+Choose the source or live-preview operation needed for the changed surface, using its actual scope:
+
+```sh
+node /absolute/tool-cache/hallmark/scripts/sloplint.mjs path/to/changed-source --scope app --json
+node /absolute/tool-cache/hallmark/scripts/sloplint.mjs path/to/changed-source \
+  --scope app --url http://localhost:3000 --json
+```
+
+Use the running product's URL; `--url` enables browser analysis. Parse JSON from stdout; the renderer writes screenshot locations to stderr, so keep the streams separate. Read the findings, process status and `summary.render` together: it reports `ran`, `off` or `not run: …`. Keep an unexecuted render path marked as such. Apply useful findings to the actual paint and replay the existing affected action. Choose rules against the product's design context; retain the selected engine's initial output and the correction.
+
 ## Attach an authorized project hook
 
-Reuse the same maintained `hook` executable for host integration. Read the target host's current event, input, output, and exit contract; merge its project configuration with any existing hooks. Keep configuration at the requested scope.
+For Impeccable host integration, reuse its maintained `hook` executable. Read the target host's current event, input, output, and exit contract; merge its project configuration with any existing hooks. Keep configuration at the requested scope.
 
 For Claude Code, an authorized project setup can merge this shape into `.claude/settings.local.json`, replacing the executable path with the resolved absolute path:
 
@@ -55,4 +69,4 @@ Send a real changed file through the configured command with the host's native e
 
 With only Productive UI installed, route any upstream hook message that names /impeccable audit or /impeccable hooks to the standalone CLI's documented detect/ignores commands. Those slash-command Skills require their own installation.
 
-Keep the executable, current rule catalogue, license, and upstream maintenance outside this Skill's source. Productive UI chooses and corrects the design; the external engine supplies maintained source checks and host protocol handling. Report which engine, target, hook path, and browser actions actually ran.
+Keep tools, rule data and licenses in the project dependency cache. Productive UI chooses and corrects the design. Report the engine, target, output and browser or host actions actually run.
