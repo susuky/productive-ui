@@ -4,11 +4,16 @@
  */
 export async function enlargeText(options = 2) {
   const factor = typeof options === "number" ? options : (options.factor ?? 2);
-  const includeRoot = typeof options === "number" || options.includeRoot !== false;
+  const directText = typeof options === "object" && options.directText === true;
+  const includeRoot = !directText && (typeof options === "number" || options.includeRoot !== false);
   if (!Number.isFinite(factor) || factor <= 0) throw new Error('Text scale must be positive.');
   window.__puiTextEnlargement?.restore();
   const originalRootFontSize = getComputedStyle(document.documentElement).fontSize;
-  const eligible = el => el instanceof Element && (includeRoot || el !== document.documentElement);
+  const originalBodyFontSize = getComputedStyle(document.body).fontSize;
+  const eligible = el => el instanceof Element && (includeRoot || el !== document.documentElement)
+    && (!directText || el !== document.body && !el.matches("script,style,template,noscript")
+      && ([...el.childNodes].some(node => node.nodeType === 3 && node.textContent.trim())
+        || el.matches("button,input,textarea,select,summary")));
   // Use a constructed stylesheet so editors do not parse injected inline styles
   // as authored formatting or replace their DOM in response to those mutations.
   const readFonts = () => [...document.querySelectorAll('*')].filter(eligible)
@@ -82,7 +87,7 @@ export async function enlargeText(options = 2) {
       });
     const connected = measurements.filter(record => record.connected);
     return {
-      label, factor, rootFontSize: {original: originalRootFontSize, actual: getComputedStyle(document.documentElement).fontSize}, originalSettled: originalStableFrames >= 2, method: 'constructed stylesheet; all Element originals captured together', roundingTolerancePx: 0.001, includesHTML: records.some(record => record.el === document.documentElement),
+      label, factor, directText, bodyFontSize: {original: originalBodyFontSize, actual: getComputedStyle(document.body).fontSize}, rootFontSize: {original: originalRootFontSize, actual: getComputedStyle(document.documentElement).fontSize}, originalSettled: originalStableFrames >= 2, method: directText ? 'constructed stylesheet; direct text and controls, fixed layout-container fonts' : 'constructed stylesheet; all Element originals captured together', roundingTolerancePx: 0.001, includesHTML: records.some(record => record.el === document.documentElement),
       elementCount: records.length, connectedCount: connected.length,
       disconnectedCount: measurements.length - connected.length, addedCount: added.length,
       fontMismatchCount: connected.filter(record => !record.fontMatches).length,

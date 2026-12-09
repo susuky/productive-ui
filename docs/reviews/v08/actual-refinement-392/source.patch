@@ -1,0 +1,442 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -3,6 +3,7 @@
+ import OfflineManager from "./components/OfflineManager";
+ import LanguageSelector from "./components/LanguageSelector";
+ import { t as uiText, useLocale } from "./lib/i18n";
++import { chooseSaveDestination, type SaveDestination } from "./lib/saveFile";
+ import { downloadOfflineWorkspace, downloadWorkspaceWithLocalChanges, restoreWorkspaceCaptureDrafts, saveDisplayPreference, maintainOfflineWorkspace } from "./lib/offlineWorkspace";
+ import type { SearchPanelState } from "./components/SearchPanel";
+ import { importableCanvasFile } from "./lib/nativeCanvasImport";
+@@ -1959,7 +1960,7 @@
+   const backupRequest = useRef<{
+     id: string; selected: boolean; frame?: HTMLIFrameElement;
+     controller?: AbortController; timer?: number; downloadStarted?: boolean;
+-    captureDrafts?: CaptureDraftBackup[]; clientDownload?: boolean; completion?: BackupUpdate;
++    captureDrafts?: CaptureDraftBackup[]; clientDownload?: boolean; completion?: BackupUpdate; destination?: SaveDestination;
+   } | null>(null);
+   function releaseBackupRequest(removeFrame = false) {
+     const request = backupRequest.current;
+@@ -2009,7 +2010,7 @@
+       if (!request.selected) {
+         request.clientDownload = true;
+         setTransferFeedback({ title: uiText("備份已備妥，正在下載…"), pending: true });
+-        void downloadWorkspaceWithLocalChanges(data.downloadUrl, request.captureDrafts || [], request.controller?.signal)
++        void downloadWorkspaceWithLocalChanges(data.downloadUrl, request.captureDrafts || [], request.controller?.signal, request.destination)
+           .then(() => receiveBackup({ ...data, ...request.completion, state: "completed" }, true))
+           .catch((reason: Error) => {
+             if (backupRequest.current === request)
+@@ -2071,12 +2072,23 @@
+   }
+   async function downloadBackup(ids?: string[], retryId?: string) {
+     if (backupRequest.current) return;
++    let destination: SaveDestination;
++    if (!ids) {
++      try {
++        const chosen = await chooseSaveDestination("kanso-workspace-" + new Date().toISOString().slice(0, 10) + ".zip");
++        if (chosen === null) { setTransferFeedback({ title: uiText("已取消匯出") }); return; }
++        destination = chosen;
++      } catch (reason) {
++        setTransferFeedback({ title: uiText("匯出失敗"), problems: [{ name: "", error: (reason as Error).message }], backupRetry: {} });
++        return;
++      }
++    }
+     const exportOfflineWorkspace = async () => {
+       setTransferFeedback({ title: uiText("正在匯出這台裝置的完整工作區…"), pending: true });
+       try {
+         await flushEditors(); await flushTitle();
+         await captureStore.current?.flush(); await captureDraftWrites.current;
+-        const { notes: count } = await downloadOfflineWorkspace();
++        const { notes: count } = await downloadOfflineWorkspace(destination);
+         setTransferFeedback({ title: uiText("已匯出完整工作區 · ") + count + uiText(" 篇，含目前離線編輯") });
+       } catch (reason) {
+         setTransferFeedback({ title: uiText("工作區尚未完整備妥"), problems: [{ name: "", error: (reason as Error).message }], backupRetry: {} });
+@@ -2087,7 +2099,7 @@
+       return;
+     }
+     const id = retryId || uuidv4();
+-    const request: NonNullable<typeof backupRequest.current> = { id, selected: Boolean(ids), controller: new AbortController() };
++    const request: NonNullable<typeof backupRequest.current> = { id, selected: Boolean(ids), controller: new AbortController(), destination };
+     backupRequest.current = request;
+     setTransferFeedback({ title: uiText("正在建立備份…"), pending: true });
+     if (ids) {
+--- a/src/components/BlockEditor.tsx
++++ b/src/components/BlockEditor.tsx
+@@ -132,8 +132,7 @@
+     setBusy(true);
+     try {
+       editor.focus();
+-      const source = editor.resolveFileUrl ? await editor.resolveFileUrl(file.url) : file.url;
+-      await downloadFileAttachment(source, file.name);
++      await downloadFileAttachment(file.url, file.name, editor.resolveFileUrl ? source => editor.resolveFileUrl!(source) : undefined);
+     } catch (reason) { onError(reason instanceof Error ? reason.message : String(reason)); }
+     finally { setBusy(false); }
+   }
+--- a/src/components/FileAttachment.tsx
++++ b/src/components/FileAttachment.tsx
+@@ -4,20 +4,20 @@
+ import { Download, FileText } from "lucide-react";
+ import { useState, type PointerEvent } from "react";
+ import "./file-attachment.css";
++import { chooseSaveDestination, saveFile } from "../lib/saveFile";
+ 
+ function keepFileAction(event: PointerEvent<HTMLAnchorElement>) {
+   event.preventDefault();
+   event.stopPropagation();
+ }
+ 
+-export async function downloadFileAttachment(source: string, name?: string) {
+-  const response = await fetch(source);
++export async function downloadFileAttachment(source: string, name?: string, resolveFileUrl?: (url: string) => Promise<string>) {
++  const filename = name || decodeURIComponent(new URL(source, location.href).pathname.split("/").at(-1) || "download");
++  const destination = await chooseSaveDestination(filename);
++  if (destination === null) return;
++  const response = await fetch(resolveFileUrl ? await resolveFileUrl(source) : source);
+   if (!response.ok) throw new Error(uiText("下載失敗（") + response.status + "）");
+-  const url = URL.createObjectURL(await response.blob()), link = document.createElement("a");
+-  link.href = url;
+-  link.download = name || decodeURIComponent(new URL(source, location.href).pathname.split("/").at(-1) || "download");
+-  document.body.append(link); link.click(); link.remove();
+-  setTimeout(() => URL.revokeObjectURL(url), 1000);
++  await saveFile(await response.blob(), filename, destination);
+ }
+ 
+ function FileDownloadLink({ url, name, label, resolveFileUrl }: {
+@@ -32,7 +32,7 @@
+       if (busy) return;
+       setBusy(true); setError("");
+       try {
+-        await downloadFileAttachment(resolveFileUrl ? await resolveFileUrl(url) : url, name);
++        await downloadFileAttachment(url, name, resolveFileUrl);
+       } catch (reason) {
+         setError(reason instanceof Error ? reason.message : String(reason));
+       } finally { setBusy(false); }
+--- a/src/lib/offlineWorkspace.ts
++++ b/src/lib/offlineWorkspace.ts
+@@ -1,4 +1,5 @@
+ import { unzipSync, zipSync, strFromU8, strToU8 } from "fflate";
++import { saveFile, type SaveDestination } from "./saveFile";
+ import * as Y from "yjs";
+ import { api, type Note, type Notebook } from "./api";
+ import { getCollab, flushCollab } from "./collab";
+@@ -111,17 +112,17 @@
+     })),
+   };
+ }
+-export async function downloadOfflineWorkspace() {
++export async function downloadOfflineWorkspace(destination?: SaveDestination) {
+   const cache = await caches.open(CACHE);
+   const pack = await fullPack(cache), response = await cache.match(OFFLINE_WORKSPACE);
+   if (!pack || !response) throw new Error("請連線並下載完整工作區，之後就能離線匯出 ZIP。");
+-  return downloadCurrentWorkspace(response);
++  return downloadCurrentWorkspace(response, undefined, destination);
+ }
+ 
+ // The server (or complete offline archive) supplies history, relationships and
+ // original assets. The existing local stores own the latest work on this device,
+ // including edits whose collaboration acknowledgement has not arrived.
+-async function downloadCurrentWorkspace(response: Response, captureDrafts?: CaptureDraftBackup[]) {
++async function downloadCurrentWorkspace(response: Response, captureDrafts?: CaptureDraftBackup[], destination?: SaveDestination) {
+   await flushCollab();
+   const entries = unzipSync(new Uint8Array(await response.arrayBuffer()));
+   const manifest: Archive = JSON.parse(strFromU8(entries["workspace.json"]));
+@@ -182,7 +183,7 @@
+   const { writeNativeNoteFiles } = await import("./offlineArchive.mjs");
+   writeNativeNoteFiles(entries, manifest, previous);
+   appendCaptureDrafts(entries, manifest, captureDrafts ?? await readCaptureDrafts());
+-  downloadArchive(entries, manifest);
++  await downloadArchive(entries, manifest, destination);
+   return { notes: manifest.notes.length, cachedAt: previous.exported_at, exportedAt: manifest.exported_at };
+ }
+ 
+@@ -197,19 +198,16 @@
+   }));
+ }
+ 
+-function downloadArchive(entries: Record<string, Uint8Array>, manifest: Archive) {
++async function downloadArchive(entries: Record<string, Uint8Array>, manifest: Archive, destination?: SaveDestination) {
+   entries["workspace.json"] = strToU8(JSON.stringify(manifest, null, 2));
+   const zip = zipSync(entries), blob = new Blob([new Uint8Array(zip).buffer], { type: "application/zip" });
+-  const url = URL.createObjectURL(blob), link = document.createElement("a");
+-  link.href = url; link.download = "kanso-workspace-" + manifest.exported_at.slice(0, 10) + ".zip";
+-  document.body.append(link); link.click(); link.remove();
+-  setTimeout(() => URL.revokeObjectURL(url), 60000);
+-}
+-
+-export async function downloadWorkspaceWithLocalChanges(url: string, drafts: CaptureDraftBackup[], signal?: AbortSignal) {
++  await saveFile(blob, "kanso-workspace-" + manifest.exported_at.slice(0, 10) + ".zip", destination);
++}
++
++export async function downloadWorkspaceWithLocalChanges(url: string, drafts: CaptureDraftBackup[], signal?: AbortSignal, destination?: SaveDestination) {
+   const response = await fetch(url, { credentials: "same-origin", signal });
+   if (!response.ok) throw new Error("備份下載失敗，請重試。");
+-  await downloadCurrentWorkspace(response, drafts);
++  await downloadCurrentWorkspace(response, drafts, destination);
+ }
+ 
+ export async function restoreWorkspaceCaptureDrafts(files: File[], previousNotebooks: Set<string>) {
+--- /dev/null
++++ b/src/lib/saveFile.ts
+@@ -0,0 +1,21 @@
++/** Choose a destination while the original user action is still active. */
++export type SaveDestination = { createWritable(): Promise<{ write(blob: Blob): Promise<void>; close(): Promise<void> }> } | undefined;
++type SavePicker = (options: { suggestedName: string }) => Promise<NonNullable<SaveDestination>>;
++export async function chooseSaveDestination(name: string): Promise<SaveDestination | null> {
++  const picker = (window as Window & { showSaveFilePicker?: SavePicker }).showSaveFilePicker;
++  if (!picker) return undefined;
++  try { return await picker.call(window, { suggestedName: name }); }
++  catch (reason) { if ((reason as DOMException).name === "AbortError") return null; throw reason; }
++}
++export async function saveFile(blob: Blob, name: string, destination: SaveDestination) {
++  if (destination) {
++    const writable = await destination.createWritable();
++    await writable.write(blob);
++    await writable.close();
++    return;
++  }
++  const url = URL.createObjectURL(blob), link = document.createElement("a");
++  link.href = url; link.download = name;
++  document.body.append(link); link.click(); link.remove();
++  setTimeout(() => URL.revokeObjectURL(url), 60000);
++}
+--- a/src/writer-controls.css
++++ b/src/writer-controls.css
+@@ -53,21 +53,21 @@
+  .kind-document .block-formatting .formatting-extra button::after { content:none; }
+  .kind-document .block-formatting .formatting-extra .formatting-label { display:block; font-size:.875rem; line-height:1.3; text-align:center; }
+ }
+-@container document-editor (max-width:22rem) {
+- .kind-document .markdown-formatting.block-formatting { gap:2px; }
++@container document-editor (max-width:352px) {
++ .kind-document .markdown-formatting.block-formatting { gap:2px; flex-wrap:wrap; }
+  .kind-document .block-formatting > button,
+  .kind-document .block-formatting .formatting-more-trigger { inline-size:40px; min-inline-size:40px; block-size:44px; flex:0 0 40px; }
+  .kind-document .block-formatting > .writing-insert-trigger { inline-size:40px; min-inline-size:40px; flex:0 0 40px; padding-inline:0; white-space:nowrap; }
+  .kind-document .block-formatting > .writing-insert-trigger > span { display:none; }
+  .kind-document .block-formatting .paragraph-style-control { flex:0 0 auto; }
+- .kind-document .block-formatting .paragraph-style-control > select { inline-size:52px; min-inline-size:52px; max-inline-size:52px; padding-inline:3px; }
++ .kind-document .block-formatting .paragraph-style-control > select { inline-size:3.8em; min-inline-size:3.8em; max-inline-size:none; padding-inline:3px; white-space:nowrap; }
+ }
+-@container document-editor (max-width:17rem) {
++@container document-editor (max-width:272px) {
+  .kind-document .markdown-formatting.block-formatting { gap:0; }
+  .kind-document .markdown-formatting.block-formatting > button,
+  .kind-document .markdown-formatting.block-formatting .formatting-more-trigger { inline-size:44px; min-inline-size:44px; flex-basis:44px; padding-inline:0; }
+- .kind-document .block-formatting .paragraph-style-control > svg { display:block; inset-inline-start:12px; }
+- .kind-document .block-formatting .paragraph-style-control > select { inline-size:44px; min-inline-size:44px; max-inline-size:44px; font-size:0; padding-inline:28px 3px; }
++ .kind-document .block-formatting .paragraph-style-control > svg { display:none; }
++ .kind-document .block-formatting .paragraph-style-control > select { inline-size:3.6em; min-inline-size:3.6em; max-inline-size:none; font-size:.875rem; padding-inline:3px; white-space:nowrap; }
+ }
+ 
+ /* The complete title and version contents share one reading scroll area. */
+@@ -85,3 +85,7 @@
+ .history-panel .version-reading > .version-document { font-size:1rem; line-height:1.7; overflow-wrap:anywhere; }
+ .history-panel .version-reading > .version-grid-wrap { overflow-x:auto; }
+ .history-panel .version-preview > .primary-button { margin-block-start:10px; }
++
++.kind-document .block-formatting .paragraph-style-control > select, .kind-document .block-formatting > .writing-insert-trigger { white-space:nowrap; }
++
++@container document-editor (max-width:352px) { .kind-document .markdown-formatting.block-formatting:has(.formatting-more) { flex-wrap:wrap; } }
+--- a/src/components/GraphView.tsx
++++ b/src/components/GraphView.tsx
+@@ -211,10 +211,10 @@
+           data.open();
+         }}
+       >
+-        <small>
++        {(data.cluster || data.course) && <small>
+           <Icon size={12} aria-hidden="true" />
+           {data.kind}
+-        </small>
++        </small>}
+         <span>{data.label}</span>
+       </button>
+       <button type="button" className="ks-graph-menu nodrag nopan" aria-label={"「" + data.label + uiText("」的選單")}
+@@ -299,7 +299,8 @@
+   if (vertical && Math.abs(targetX - sourceX) < nodeWidth && (sourceY >= targetY || targetY - sourceY > 120)) {
+     const lane = Number(props.data?.lane) || 0;
+     const side = lane % 2 ? -1 : 1;
+-    const clearance = nodeWidth / 2 + 32 + Math.floor(lane / 2) % 3 * 14;
++    const labelWidth = Array.from(String(props.label || "")).length * 11 + 16;
++    const clearance = nodeWidth / 2 + Math.max(32, labelWidth / 2 + 16) + Math.floor(lane / 2) % 3 * 14;
+     const laneX = side > 0 ? Math.max(sourceX, targetX) + clearance : Math.min(sourceX, targetX) - clearance;
+     path = `M ${sourceX},${sourceY} C ${sourceX},${sourceY + 16} ${laneX},${sourceY + 16} ${laneX},${sourceY + 32} L ${laneX},${targetY - 32} C ${laneX},${targetY - 16} ${targetX},${targetY - 16} ${targetX},${targetY}`;
+     x = laneX;
+@@ -761,6 +762,10 @@
+     }
+     return new Set([focusNode, ...(adjacency.get(focusNode) || [])]);
+   }, [focusNode, groups, graph.edges, depth, centerId, relationFilter, showStructure]);
++  const nodeWidth = narrow ? 220 : 240;
++  const nodeHeight = Math.max(84, ...flowNodes.map(node => Number(node.measured?.height) || 0));
++  const rowStep = nodeHeight + 72;
++  const columnStep = nodeWidth + 120;
+   const nodes = useMemo(() => {
+     const courseLayout = !depth && groups.length <= 8 && groups.some((group) => group.course);
+     const rows = new Map<number, string[]>();
+@@ -775,7 +780,7 @@
+     const localPositions = new Map<string, { x: number; y: number }>();
+     const levels = [...rows.keys()];
+     const vertical = narrow || (!!depth && groups.length <= 8 && levels.length > 1
+-      && (stageSize.canvasWidth || stageSize.width) < (Math.max(...levels) - Math.min(...levels) + 1) * 275 * 0.85);
++      && (stageSize.canvasWidth || stageSize.width) < (Math.max(...levels) - Math.min(...levels) + 1) * columnStep * 0.85);
+     if (vertical && rows.size) {
+       localPositions.set(centerId!, { x: 0, y: 0 });
+       for (const direction of [-1, 1]) {
+@@ -788,10 +793,10 @@
+               columns,
+               ids.length - Math.floor(i / columns) * columns,
+             );
+-            const x = ((i % columns) - (countInRow - 1) / 2) * (narrow ? 220 : 244);
++            const x = ((i % columns) - (countInRow - 1) / 2) * columnStep;
+             localPositions.set(id, {
+               x,
+-              y: direction * (nextRow + Math.floor(i / columns)) * (narrow ? groups.length <= 3 ? 124 : 140 : 132),
++              y: direction * (nextRow + Math.floor(i / columns)) * rowStep,
+             });
+           });
+           if (ids.length) nextRow += Math.ceil(ids.length / columns);
+@@ -801,7 +806,7 @@
+       const ranked = new Map(neighbors.map((item, index) => [item.id, index]));
+       for (const id of rows.get(0) || []) localPositions.set(id, { x: 0, y: 0 });
+       for (const direction of [-1, 1]) {
+-        let columnStart = 275;
++        let columnStart = columnStep;
+         for (let distance = 1; distance <= depth; distance++) {
+           const ids = rows.get(direction * distance) || [];
+           ids.sort((a, b) => (ranked.get(a) ?? 10000) - (ranked.get(b) ?? 10000));
+@@ -809,9 +814,9 @@
+             const row = index % 7;
+             // Useful neighbors stay near the center. Each depth reserves its full width.
+             const offset = row === 0 ? 0 : Math.ceil(row / 2) * (row % 2 ? -1 : 1);
+-            localPositions.set(id, { x: direction * (columnStart + Math.floor(index / 7) * 232), y: offset * 99 });
++            localPositions.set(id, { x: direction * (columnStart + Math.floor(index / 7) * columnStep), y: offset * rowStep });
+           });
+-          columnStart += Math.max(1, Math.ceil(ids.length / 7)) * 232 + 80;
++          columnStart += Math.max(1, Math.ceil(ids.length / 7)) * columnStep + 80;
+         }
+       }
+     }
+@@ -827,8 +832,8 @@
+       for (const rank of [...ranks.keys()].sort((a,b) => a-b)) {
+         const items = ranks.get(rank)!;
+         items.forEach((group, index) => localPositions.set(group.id, narrow
+-          ? { x: (index % (stageSize.width < 400 ? 1 : 2)) * 220, y: (row + Math.floor(index / (stageSize.width < 400 ? 1 : 2))) * 140 }
+-          : { x: rank * 232, y: (index - (items.length - 1) / 2) * 110 }));
++          ? { x: (index % (stageSize.width < 400 ? 1 : 2)) * columnStep, y: (row + Math.floor(index / (stageSize.width < 400 ? 1 : 2))) * rowStep }
++          : { x: rank * columnStep, y: (index - (items.length - 1) / 2) * rowStep }));
+         row += Math.ceil(items.length / (stageSize.width < 400 ? 1 : 2));
+       }
+     }
+@@ -836,7 +841,7 @@
+       groups,
+       graph.edges.filter(edge => relationFilter ? edge.type === relationFilter : showStructure || edge.type !== "contains"),
+       stageSize.canvasWidth || stageSize.width,
+-      narrow,
++      narrow, { nodeWidth, nodeHeight, stepX: columnStep, stepY: rowStep },
+     ) : new Map<string, { x: number; y: number }>();
+     const memberGroups = new Map<string, string>();
+     for (const group of groups) for (const id of group.members) memberGroups.set(id, group.id);
+@@ -876,7 +881,7 @@
+       };
+     });
+   }, [
+-    groups,
++    groups, nodeWidth, nodeHeight, rowStep, columnStep,
+     depth,
+     currentId,
+     centerId,
+@@ -949,7 +954,7 @@
+         type: "relation",
+         selected: Boolean(pickedEdge),
+         reconnectable: relations.length === 1 && editableRelation(edge),
+-        data: { relations, offset, lane, nodeWidth: narrow ? 180 : 192 },
++        data: { relations, offset, lane, nodeWidth: narrow ? 220 : 240 },
+       };
+     });
+   }, [graph.edges, groups, depth, relationFilter, showStructure, focusedGroups, selected, narrow, getLocale()]);
+@@ -1020,7 +1025,7 @@
+           const width = stageSize.canvasWidth || stageSize.width;
+           const centerHeight = flowNodes.find(node => node.id === center.id)?.measured?.height || 92;
+           flow.current?.setViewport({
+-            x: width / 2 - (center.position.x + (narrow ? 90 : 96)) * zoom,
++            x: width / 2 - (center.position.x + nodeWidth / 2) * zoom,
+             y: narrow ? 44 + Math.max(0, height - 108) / 2 - (center.position.y + centerHeight / 2) * zoom
+               : height / 2 - (center.position.y + 32) * zoom,
+             zoom,
+@@ -1035,8 +1040,8 @@
+         const width = stageSize.canvasWidth || stageSize.width;
+         const height = stageSize.canvasHeight || stageSize.height;
+         flow.current?.setViewport({
+-          x: width / 2 - (center.position.x + 90) * zoom,
+-          y: center.id === currentId ? height / 2 - (center.position.y + 45) * zoom : 24 - center.position.y * zoom,
++          x: width / 2 - (center.position.x + nodeWidth / 2) * zoom,
++          y: center.id === currentId ? height / 2 - (center.position.y + nodeHeight / 2) * zoom : 24 - center.position.y * zoom,
+           zoom,
+         });
+       } else {
+--- a/src/components/GraphView.css
++++ b/src/components/GraphView.css
+@@ -135,7 +135,7 @@
+   gap: 2px 5px;
+   padding: 7px 16px;
+   border-radius: 10px;
+-  inline-size: 192px;
++  inline-size: 240px;
+   min-block-size: 72px;
+   box-shadow: 0 2px 6px color-mix(in srgb, var(--text) 7%, transparent);
+ }
+@@ -199,12 +199,9 @@
+   line-height: 1.3;
+ }
+ .ks-graph-node .ks-graph-open span {
+-  display: -webkit-box;
+-  -webkit-line-clamp: 2;
+-  -webkit-box-orient: vertical;
+-  overflow: hidden;
++  display: block;
+   overflow-wrap: anywhere;
+-  font-size: 13px;
++  font-size: 14px;
+   line-height: 1.5;
+   font-weight: 550;
+ }
+@@ -407,7 +404,7 @@
+   min-block-size: 0;
+ }
+ .ks-graph-narrow .ks-graph-node {
+-  inline-size: 180px;
++  inline-size: 220px;
+   min-block-size: 72px;
+   padding: 7px 16px;
+ }
+--- a/src/lib/connectedGraphLayout.ts
++++ b/src/lib/connectedGraphLayout.ts
+@@ -3,7 +3,7 @@
+ type Point = { x: number; y: number };
+ 
+ // Only actual, visible relations affect proximity. User positions are applied by GraphView.
+-export function connectedGraphLayout(groups: GraphGroup[], links: GraphLink[], width: number, narrow: boolean) {
++export function connectedGraphLayout(groups: GraphGroup[], links: GraphLink[], width: number, narrow: boolean, size = { nodeWidth: narrow ? 180 : 192, nodeHeight: 84, stepX: narrow ? 220 : 252, stepY: narrow ? 140 : 132 }) {
+   const owners = new Map(groups.flatMap(group => group.members.map(id => [id, group.id] as const)));
+   const adjacency = new Map(groups.map(group => [group.id, new Set<string>()]));
+   for (const edge of links) {
+@@ -29,7 +29,7 @@
+   }
+   components.sort((a, b) => b.length - a.length || a[0].localeCompare(b[0]));
+   const positions = new Map<string, Point>();
+-  const stepX = narrow ? 220 : 252, stepY = narrow ? 140 : 132;
++  const { stepX, stepY } = size;
+   const available = Math.max(stepX, width - 72);
+   let left = 0, top = 0, rowHeight = 0;
+   for (const ids of components) {
+@@ -104,8 +104,8 @@
+       }
+     }
+     const minX = Math.min(...points.map(point => point.x)), minY = Math.min(...points.map(point => point.y));
+-    const componentWidth = (Math.max(...points.map(point => point.x)) - minX) * stepX + (narrow ? 180 : 192);
+-    const componentHeight = (Math.max(...points.map(point => point.y)) - minY) * stepY + 84;
++    const componentWidth = (Math.max(...points.map(point => point.x)) - minX) * stepX + size.nodeWidth;
++    const componentHeight = (Math.max(...points.map(point => point.y)) - minY) * stepY + size.nodeHeight;
+     if (left && left + componentWidth > available) { left = 0; top += rowHeight + 100; rowHeight = 0; }
+     points.forEach(point => positions.set(point.id, { x: left + (point.x - minX) * stepX, y: top + (point.y - minY) * stepY }));
+     left += componentWidth + 100;

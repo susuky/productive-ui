@@ -38,7 +38,7 @@ Productive UI connects the decisions a design engineer makes across the whole pr
 | The ordinary task | Implements the complete flow, keeps primary work visible, and tests editing, undo, history, handoff and original files with real content. |
 | The next improvement | Uses the product, identifies the most consequential friction, repairs it and repeats the same task on desktop and phone. |
 
-The installed [60-file package](docs/reviews/v08/top-layer-measurement-390/REVIEWER-START.md) loads the relevant guidance and tools for the current task: visual direction, brand material, interaction, accessibility, motion, charts, editable diagrams, Apple platforms and frontend implementation.
+The installed [60-file package](docs/reviews/v08/skill-refinement-405/PUBLIC-PACKAGE.md) loads the relevant guidance and tools for the current task: visual direction, brand material, interaction, accessibility, motion, charts, editable diagrams, Apple platforms and frontend implementation.
 
 ## From a brief to something you can use
 
@@ -53,9 +53,11 @@ The installed [60-file package](docs/reviews/v08/top-layer-measurement-390/REVIE
 
 ## Improve the product through use
 
-**Training Atlas:** one Undo now removes a continuously typed sentence; the exercise menu stays operable at 320px with doubled text. Japanese Health, narrow Analysis and complete work continue through offline restart and two empty restores: 344 records, six attachments and eleven drafts. [Matched before/after and complete material](docs/reviews/v08/actual-refinement-384/BENCHMARK.md).
+**Training Atlas:** the daily log moves from663.5px to312.75px on a390px phone; the320px active-workout card shrinks from573.56px to196.31px while retaining its full content. The complete365-record input,6original attachments and12drafts continue through whole-process cold offline and two empty recipients. [Matched before/after and complete work](docs/reviews/v08/actual-refinement-396/README.md).
 
-**Kanso:** the 320px toolbar falls from 99px to 53px. With 200% text, its history reading viewport grows from 63px to 262px while complete text stays readable. Long-note replacement, native Undo/Redo, offline work and two empty restores retain all original notes, versions and media. The final workspace contains 28 notes, 109 versions and 22 attachments. [Matched measurements](docs/reviews/v08/actual-refinement-379/BENCHMARK.md) · [Operate the complete candidate](docs/reviews/v08/actual-refinement-379/REVIEWER-START.md).
+**Kanso:** read and edit a complete reference beside your main note without losing its position. With direct text200%, the new-note action falls from180px to54px. All original35notes,136versions,25attachments, aliases, links and draft survive complete daily work; the400output contains38notes and144versions. [Matched conditions](docs/reviews/v08/skill-cold-400/PUBLICATION-HANDOFF.md) · [Build and run the complete source](docs/reviews/v08/skill-cold-400/PORTABLE.md).
+
+**Cue Desk:** the first cue rises from608.39px to248.61px at320px. Full-length notes retain their editing position; cancellation, undo and later unrelated work remain consistent. Complete original work survives installed update, offline-first cold navigation and two empty recipients; the final native workspace has8shows,30cues,3drafts and113history entries. [Two compositions and complete before/after](docs/reviews/v08/actual-refinement-402/README.md) · [Operate the candidate](docs/reviews/v08/actual-refinement-402/candidate/index.html).
 
 **Silver Room:** scan-only rolls follow the correct workflow, reversals remain visible in history, and customer delivery stays with the complete work order. The final workspace contains 22 orders, 147 history entries, seven drafts and 42 original files. [Before/after, preserved failures and complete replay](docs/reviews/v08/film-refinement-383/REPORT.md).
 
@@ -68,13 +70,15 @@ Reviewers receive ordinary tasks and complete workspaces, seal their own criteri
 | Exact reviewed product | Score | Daily use | World-class judgment |
 | --- | ---: | --- | --- |
 | [Cue 380 · review 388](docs/reviews/v08/cue-cold-388/phase1-review.md) | 85.4/100 | Yes | No |
-| [Atlas 369 · review 381](docs/reviews/v08/atlas-cold-381/FINAL-REVIEW.md) | 8.19/10 | Yes | No |
+| [Atlas396 · review401](docs/reviews/v08/atlas-cold-401/product-verdict-sealed.md) | 90.62/100 | Yes | No |
+| [Atlas369 · review381](docs/reviews/v08/atlas-cold-381/FINAL-REVIEW.md) | 8.19/10 | Yes | No |
+| [Kanso400 · review403](docs/reviews/v08/kanso-cold-403/PRODUCT-VERDICT.md) | 89.3/100 | Yes | No |
 | [Kanso 379 · review 382](docs/reviews/v08/kanso-cold-382/score-sealed.md) | 93/100 | Yes, verified Chromium 159 | No |
 | [Silver Room 351 · review 375](docs/reviews/v08/film-cold-375/REPORT.md) | 86/100 | Not as the sole studio system | No |
 
-Each score belongs to the exact source and the reviewer's original scale. The subsequent Kanso 379, Silver Room 383 and Cue 380 refinements retain their own complete before/after work. [Latest delivery record](docs/reviews/v08/release-checks/completed-reviews-386/README.md).
+Each score belongs to the exact source and the reviewer's original scale. The400operator's [91/100 outcome](docs/reviews/v08/skill-cold-400/product-outcome-sealed.md) and the later fresh403review's89.3/100 remain separate. Cue402 has complete implementation evidence and awaits its own independent judgment.
 
-The current 60-file Skill combines the [shorter design workflow and observed product refinement](docs/reviews/v08/skill-refinement-374/BUILD-REPORT.md) with [native dialog and popover measurement repairs](docs/reviews/v08/top-layer-measurement-390/README.md). Its new adoption review is separate from the earlier Skill 359 judgments of [88/100](docs/reviews/v08/kanso-cold-361/phase2/adoption-report-sealed.md) and [86/100](docs/reviews/v08/atlas-cold-364/phase2-final.md). Both earlier reviewers chose it as their main UI Skill, retained specialists and judged their novice results below world-class. Their separately built products scored 90/100 and 91/100; [all original outcomes remain](docs/reviews/v08/release-checks/completed-reviews-378/README.md).
+The current [fixed60-file Skill405](docs/reviews/v08/skill-refinement-405/PUBLIC-PACKAGE.md) starts existing-product work with one actual task, loads further guidance when a real decision needs it, and distinguishes native browser zoom from three text-enlargement modes. Its native-modal correction passes13measurement cases and preserves the entire119,104-byte Cue workspace. The earlier Skill399 adoption judgments remain [89/100](docs/reviews/v08/skill-cold-400/skill-adoption-sealed.md) and [82.15/100](docs/reviews/v08/atlas-cold-401/phase2-verdict-sealed.md); both chose it as a main UI Skill and retained specialists. The fixed405ordinary-brief experiment is recorded separately.
 
 [Complete review register](docs/reviews/v08/README.md) · [Comparison method](https://susuky.github.io/productive-ui/compare/) · [Earlier release notes and judgments](https://github.com/susuky/productive-ui/blob/ec3913c63bd83caae203ee4e93f6a56a5f0263c1/README.md).
 
@@ -86,7 +90,7 @@ Start from a running app, a screenshot, existing brand material or a native diag
 
 The public site has readable initial HTML, canonical and social metadata, structured data, a sitemap and traceable evidence. [Public observations](docs/discoverability/README.md).
 
-This work produced the separate [AI Discoverability repository](https://github.com/susuky/ai-discoverability) for traditional SEO, GEO and LLMO. Its [actual publication case](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/promotion-362) preserves route identity when complete app candidates go live. Google rank one for the unquoted query productive-ui remains an unmet target in the retained observation.
+This work produced the separate [AI Discoverability repository](https://github.com/susuky/ai-discoverability) for traditional SEO, GEO and LLMO. Its [actual publication case](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/evidence-navigation-391) records readable initial HTML, current evidence navigation and observed public responses. Google rank one for the unquoted query productive-ui remains an unmet target in the retained observation.
 
 ## Contribute
 

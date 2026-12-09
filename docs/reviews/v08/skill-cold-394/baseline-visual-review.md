@@ -1,0 +1,9 @@
+# Baseline personally inspected
+
+The frozen 380 app was measured using the exact Skill390 helper. At 1440×900, 390×844 and 320×640, fixed text200 kept the root at 16px; root text200 changed it to 32px. All 12 default/editor measurements were complete, with no font-size mismatch or native-appearance change; all original editor values were retained. The complete native export stayed byte-equal at 51,958 bytes.
+
+I personally opened the 12 fixed/root PNGs and six native-Chrome200 PNGs, not just geometry output. Fixed/root reading screenshots visibly matched here because this app uses px for its main spacing and text. Desktop has a clear dark next-cue anchor and ordered list, but its 351-character next-cue note keeps the main completion action below the first screen. Mobile leaves the same dark block ahead of the full list, and the 320px fixed-text screen reaches only the next-cue header. The editor footer remains visible; its title and full notes remain scrollable at all sizes. At native200, 320px becomes an actual 160 CSS-pixel viewport and the first screen spends almost all its height on identity/navigation. The active editor keeps Save/Discard visible but requires scrolling past the title to reach notes. No horizontal clipping was seen in these captured states.
+
+Native zoom used real X394 keyboard Ctrl+0 followed by five Ctrl+equal events. DPR changed 1→2 and CSS width 1440→720, 390→195, 320→160. Axe 4.14.1 returned zero violations in baseline default and open original LX41 editor.
+
+QLab official masthead and cue-list PNGs were personally inspected. The transferable relationship is immediate action next to current cue identity, then a stable ordered list; QLab itself was not operated and no QLab code/image is included in the product. The two original composition proposals apply this relationship to complete Chinese notes and the supplied native data.

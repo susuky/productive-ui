@@ -1,0 +1,5 @@
+{
+  "reason": "Actual global search found the original completed work, but following the result inherited the pending-only filter and showed no tasks. Global task hits now select All while carrying the query.",
+  "before": "view({selected:b.dataset.show,taskQuery,taskSearchOpen:!!taskQuery})",
+  "after": "view({selected:b.dataset.show,taskQuery,taskSearchOpen:!!taskQuery,filter:taskQuery?'all':state.view.filter})"
+}

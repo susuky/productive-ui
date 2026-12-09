@@ -1,0 +1,56 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import cp from 'node:child_process';
+import readline from 'node:readline';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const {chromium}=require('/home/nvidia/ping/kanso/node_modules/playwright');
+Object.assign(globalThis,{fs,path,cp,chromium});
+globalThis.root='/home/nvidia/ping/productive-ui';
+globalThis.A=path.join(root,'.artifacts/kanso-cold-403');
+globalThis.E=path.join(root,'evidence/v08/kanso-cold-403');
+globalThis.R=path.join(root,'docs/reviews/v08/kanso-cold-403');
+for(const d of [A,E,R,path.join(E,'screens'),path.join(E,'natives')])fs.mkdirSync(d,{recursive:true});
+globalThis.event=(kind,data={})=>fs.appendFileSync(path.join(E,'actions.ndjson'),JSON.stringify({time:new Date().toISOString(),kind,...data})+'\n');
+globalThis.save=(name,value)=>fs.writeFileSync(path.join(E,name),typeof value==='string'?value:JSON.stringify(value,null,2));
+globalThis.sleep=ms=>new Promise(r=>setTimeout(r,ms));
+globalThis.sh=(exe,args=[],options={})=>cp.execFileSync(exe,args,{encoding:'utf8',...options});
+globalThis.ownedChildren=[];
+globalThis.startServer=async(label,port)=>{
+ const logfile=path.join(E,label+'-server.log');const fd=fs.openSync(logfile,'a');
+ const child=cp.spawn('node',[path.join(root,'.artifacts/actual-refinement-392/frozen/tools/review-runtime.mjs'),'.',String(port)],{cwd:root,env:{...process.env,KANSO_REVIEW_ROOT:path.join(root,'.artifacts/skill-cold-400'),DATA_DIR:path.join(A,'runtime',label)},stdio:['ignore',fd,fd]});
+ fs.closeSync(fd);ownedChildren.push(child);
+ const info={label,port,child,pid:child.pid,exit:null};child.once('exit',(code,signal)=>{info.exit={code,signal,time:new Date().toISOString()};event('server-exit',{label,pid:info.pid,...info.exit});});
+ for(let i=0;i<60;i++){if(child.exitCode!==null)throw new Error('server exited '+child.exitCode);try{const res=await fetch('http://127.0.0.1:'+port);if(res.ok){event('server-start',{label,port,pid:child.pid});return info;}}catch{}await sleep(250);}
+ throw new Error('server launch not ready; original log retained');
+};
+globalThis.closeServer=async(info)=>{info.child.kill('SIGTERM');for(let i=0;i<80&&info.exit===null;i++)await sleep(100);if(!info.exit)throw new Error('server did not close normally');event('server-close-observed',{label:info.label,pid:info.pid,...info.exit});return info.exit;};
+globalThis.ownChromePids=(profile)=>fs.readdirSync('/proc').filter(x=>/^\d+$/.test(x)).flatMap(pid=>{try{const cmd=fs.readFileSync('/proc/'+pid+'/cmdline','utf8');return cmd.includes('--user-data-dir='+profile)?[{pid:Number(pid),cmd:cmd.replace(/\0/g,' ')}]:[];}catch{return[];}});
+globalThis.launch=async(label,{offline=false,viewport={width:1440,height:900}}={})=>{
+ const profile=path.join(A,'profiles',label);fs.mkdirSync(profile,{recursive:true});
+ const context=await chromium.launchPersistentContext(profile,{headless:false,executablePath:'/home/nvidia/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome',viewport,acceptDownloads:true,env:{...process.env,DISPLAY:':403'},args:['--no-sandbox','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check']});
+ const pages=context.pages();const before=pages.map(x=>x.url());await context.setOffline(offline);
+ const page=pages[0]||await context.newPage();
+ const info={label,profile,context,page,before,pids:ownChromePids(profile)};event('browser-launched',{label,profile,offline,initialPages:before,pids:info.pids});
+ page.on('console',m=>{if(m.type()==='error')event('console-error',{label,text:m.text()});});
+ page.on('pageerror',e=>event('pageerror',{label,error:e.message}));
+ return info;
+};
+globalThis.closeBrowser=async(info)=>{
+ const pids=ownChromePids(info.profile);await info.context.close();await sleep(250);
+ const remain=ownChromePids(info.profile);const result={label:info.label,pidsBefore:pids,pidsAfter:remain,closed:remain.length===0};event('browser-close-observed',result);return result;
+};
+globalThis.snap=async(page,name)=>{await page.screenshot({path:path.join(E,'screens',name+'.jpg'),type:'jpeg',quality:86,fullPage:false});event('screenshot',{name,url:page.url(),viewport:page.viewportSize()});return 'evidence/v08/kanso-cold-403/screens/'+name+'.jpg';};
+globalThis.ui=async(page)=>({url:page.url(),text:(await page.locator('body').innerText()).slice(0,24000),controls:await page.locator('button,input,textarea,select,[contenteditable="true"],a').evaluateAll(els=>els.map(el=>({tag:el.tagName,role:el.getAttribute('role'),text:el.innerText?.slice(0,100),label:el.getAttribute('aria-label'),title:el.getAttribute('title'),placeholder:el.getAttribute('placeholder'),type:el.getAttribute('type')})))});
+globalThis.xkey=(...keys)=>sh('xdotool',['key','--clearmodifiers',...keys],{env:{...process.env,DISPLAY:':403'}});
+globalThis.xtype=text=>sh('xdotool',['type','--clearmodifiers','--delay','1',text],{env:{...process.env,DISPLAY:':403'}});
+event('controller-start',{pid:process.pid});
+const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
+const rl=readline.createInterface({input:process.stdin,crlfDelay:Infinity});
+console.log(JSON.stringify({ready:true,pid:process.pid,root,A,E}));
+for await(const line of rl){
+ if(!line.trim())continue;let req;
+ try{req=JSON.parse(line);event('command-start',{id:req.id,code:req.code});const result=await new AsyncFunction(req.code)();event('command-end',{id:req.id,ok:true});console.log(JSON.stringify({id:req.id,ok:true,result}));if(req.close)break;}
+ catch(e){event('command-end',{id:req?.id,ok:false,error:String(e),stack:e.stack});console.log(JSON.stringify({id:req?.id,ok:false,error:String(e),stack:e.stack}));}
+}
+event('controller-input-ended');
