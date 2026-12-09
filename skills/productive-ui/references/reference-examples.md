@@ -12,6 +12,17 @@ A domain authority can settle the correct chart or terminology. Pair it with a s
 
 Record the exact source, operated state and transferred relationship in the existing development note. Compose the current product's own complete content.
 
+## Mature working products
+
+Use an available working instance or its official documented state to settle the named decision. Record whether the relationship was operated or observed in documentation. Select the primary object for this visit: an active or historical object earns prominence when it supports the person's current next action.
+
+| Working object and decision | Official reference | State and relationship to inspect |
+|---|---|---|
+| Cue sequence: what runs next? | [QLab workspace](https://qlab.app/docs/v5/fundamentals/workspace/) | Inspect standby identity, GO, cue notes and the ordered list. Select another cue and compare editing with running the sequence. Keep the action visibly attached to the specific next item. |
+| Issue queue: which item needs attention? | [Linear display options](https://linear.app/docs/display-options) | Compare list/board views with the same items and visible properties. Inspect how grouping, ordering and density change the next decision while retaining item identity. |
+| Note with sources: where did this passage come from? | [Obsidian backlinks](https://help.obsidian.md/Plugins/Backlinks) | Open a linked mention, expand its paragraph context and return to the note. Inspect source proximity and whether the relevant passage stays recognizable. |
+| Edited document: what changed and what should stay? | [VS Code diff editor](https://code.visualstudio.com/docs/sourcecontrol/staging-commits#review-changes-with-the-diff-editor) | Compare the same original/modified content side by side and inline, then navigate a changed passage. Inspect useful context, change-local actions and the narrow-layout transition. |
+
 ## Direct candidates
 
 The gallery examples below come from [Oil UI](https://ui.oiloil.org/en/) and its [task collections](https://ui.oiloil.org/en/inspiration/). The [repository](https://github.com/oil-oil/oil-ui) publishes its [license](https://github.com/oil-oil/oil-ui/blob/main/LICENSE). Check an individual asset's license before incorporating it.

@@ -1,6 +1,6 @@
 # Layout: give work the screen
 
-[Workspace](#find-the-space-that-matters) · [Height](#spend-height-deliberately) · [Hierarchy](#build-hierarchy-with-fewer-containers) · [Composition](#choose-the-composition-from-the-task) · [Sizing](#size-panes-from-the-content) · [Mobile](#adapt-to-short-screens-and-phones) · [Checks](#finish-checks)
+[Workspace](#find-the-space-that-matters) · [Height](#spend-height-deliberately) · [Hierarchy](#build-hierarchy-with-fewer-containers) · [Composition](#choose-the-composition-from-the-task) · [Sizing](#size-panes-from-the-content) · [Mobile](#adapt-to-short-screens-and-phones) · [RTL](#compose-and-operate-right-to-left-work) · [Checks](#finish-checks)
 
 ## Find the space that matters
 
@@ -112,6 +112,24 @@ WCAG 2.2's target-size minimum uses 24 × 24 CSS pixels with defined exceptions.
 For important touch controls, aim for the larger 44 × 44 target.
 Use actual hit areas, not just icon dimensions.
 Source: [W3C target size guidance](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html).
+
+## Compose and operate right-to-left work
+
+For Arabic, Hebrew, Persian, Urdu or an explicit RTL request, identify the reading direction and the next decision before choosing a composition. Inspect a complete mixed-direction record: prose, Latin identifiers, quantities, times, punctuation and a useful correction. Choose a representation whose navigation and sequence keep their meaning in that direction.
+
+For catalogue discovery, the [maintained UI UX Pro Max search contract](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md) accepts `--rtl` for `style` and `product` searches; `--rtl=full` selects fully compatible entries. Inspect `rtl_level`: check the affected components for `partial`; when a `caveats` result depends on LTR reading, choose an adaptable alternative for a strict RTL brief.
+
+| Decision | Implementation and operated check |
+|---|---|
+| Document, layout and focus | Set the actual `lang` and `dir="rtl"` in markup. Use logical start/end alignment, margins, padding and inset properties. Keep DOM order in task order; inspect the resulting visual and Tab sequence together. |
+| Mixed-direction content | Give a known opposite-direction phrase its own `dir`; wrap unknown inserted inline content in `bdi` or an existing element with `dir="auto"`. Use `dir="auto"` for free text where its own content decides direction. Keep numbers, IDs and authored strings in their original logical order. Inspect parentheses, signs, units and adjacent counts. |
+| Navigation and icons | Mirror back/forward and text-direction symbols according to their meaning and platform conventions. Keep physical-direction arrows, logos, photographs, clocks and universal marks faithful to their subject. Prefer the component/icon library's supported directional variant. |
+| Carousels, progress and motion | Keep the item's identity and logical sequence stable. Make Next/Previous, swipes, keyboard behavior, endpoint labels and movement agree with logical start/end. A detail arrives from its owning edge. Exercise both endpoints and a reversed action mid-transition, including reduced motion. |
+| Charts and timelines | Choose axis direction from the quantity, chronology and domain convention. Align ticks, legend, selection, tooltip and keyboard/touch inspection with that decision. Preserve each value, date and identity; read the first, last and selected observations after a locale switch. |
+
+Use [W3C structural direction](https://www.w3.org/International/questions/qa-html-dir), [inline bidirectional markup](https://www.w3.org/International/articles/inline-bidi-markup/) and the target platform's [RTL guidance](https://developer.apple.com/design/human-interface-guidelines/right-to-left) for the specific mapping.
+
+Operate the same full record in both supported directions: open, correct mixed text, copy it to an ordinary text field, Undo/Redo, Save and reload. Compare the complete values and punctuation; inspect the actual rendered selection, glyphs, narrow layout and enlarged text. Record the per-component direction choices beside the existing implementation note.
 
 ## Finish checks
 

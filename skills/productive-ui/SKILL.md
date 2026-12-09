@@ -94,7 +94,7 @@ Return to implementation after resolving the decision.
 |---|---|
 | Composition, assets, identity and useful examples | [Art direction](references/art-direction.md), [reference examples](references/reference-examples.md) |
 | Next gain in an excellent product; critique or simplify | [Refinement](references/refinement.md), [quality frontier](references/quality-frontier.md), [review](references/review.md) |
-| Type/CJK, color, responsive space | [Typography](references/typography.md), [color](references/color.md), [layout](references/layout.md) |
+| Type/CJK, color, responsive space and RTL | [Typography](references/typography.md), [color](references/color.md), [layout](references/layout.md), [RTL decisions](references/layout.md#compose-and-operate-right-to-left-work) |
 | Shared components and persistent design context | [Design systems](references/design-systems.md) |
 | Feedback, interruption, reduced motion | [Motion](references/motion.md) |
 | Licensed media, brand materials, stack guidance | [Brand production](references/brand-production.md) |
